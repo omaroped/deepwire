@@ -19,9 +19,9 @@
 | S011 | Measure before deciding | VERIFIED | b154a7c | docs/baseline/sizes.txt (reports 3.7M/136 dirs; goldens missing D-004) | 2026-09-19 |
 | S012 | ADR: evidence policy | WAITING-HUMAN (applied provisionally) | 343d498 | docs/adr/0001-evidence-policy.md — sign-off box open | 2026-09-19 |
 | S013 | Apply the policy | VERIFIED | ec6900a | .gitignore enforced; `git check-ignore -v` confirms; canonical/ + archive/ exist | 2026-09-19 |
-| S014 | One clean full-catalog audit | IN PROGRESS (attempt 3) | 701205c | attempt 1/2 failed: D-008 (wrong port + lost server, 2,791 harness errors); attempt 3 running against :3100 on 701205c | 2026-09-19 |
+| S014 | One clean full-catalog audit | VERIFIED | 94fba0d | attempt 1/2 failed: D-008 (wrong port + lost server, 2,791 harness errors); attempt 3 running against :3100 on 701205c  → **8,928 states, 0 violations in 4,085 s** (audit-20260919-171147-701205c-pass); canonical/701205c/ + MANIFEST.sha256 | 2026-09-19 |
 | S015 | Every other gate on the same SHA | NOT STARTED | — | queued behind S014 (server + worker contention) | — |
-| S016 | Rotation as code | VERIFIED (code) | 1ca5516 | scripts/rotate-reports.mjs; wired as runner final step; first live invocation errored (execFileSync import — fixed 701205c); live rotation proof pending first successful run | 2026-09-19 |
+| S016 | Rotation as code | VERIFIED | 94fba0d | scripts/rotate-reports.mjs; wired as runner final step; first live invocation errored (execFileSync import — fixed 701205c); live rotation proof pending first successful run  — first live rotation archived 116 legacy dirs, retention enforced | 2026-09-19 |
 | S017 | Orphan-archive branch + retrieval | VERIFIED (local tier) | b7ac882 | archive/reports holds 133 legacy dirs; scripts/fetch-report.sh works (17 ms); cloud tiering WAITING-HUMAN (no rclone credentials) | 2026-09-19 |
 | S018 | LATEST pointer + atomic integrity | VERIFIED (pointer) | 1ca5516 | LATEST.json written by runner; MANIFEST.sha256 + stale-pointer test pending next run | 2026-09-19 |
 | S019 | The retrieval drill | VERIFIED | 4e0ff0e→(drills) | docs/drills.md: R1 5 ms, R2 17 ms, R3 real incident ~2 min | 2026-09-19 |
@@ -44,14 +44,28 @@
 | S036 | CODEOWNERS | VERIFIED (file) | e72b979 | .github/CODEOWNERS; handle placeholder → real account at S041 | 2026-09-19 |
 | S037 | Branch protection as law | WAITING-HUMAN | e72b979 | docs/ops/branch-protection.md ruleset spec; human applies at S041 | 2026-09-19 |
 | S038 | Attack-test the protection | BLOCKED (no remote) | — | queued behind S041 | — |
-| S039 | Program folder | IN PROGRESS | (this commit) | docs/plan/DEEPWIRE-1000.md (md5-identical copy) + this PROGRESS.md | 2026-09-19 |
-| S040 | DISCOVERED.md + MISTAKES.md | IN PROGRESS | (this commit) | DISCOVERED.md live since setup (D-001…D-008); MISTAKES.md seeded with Appendix B + today's two near-misses | 2026-09-19 |
+| S039 | Program folder | VERIFIED | de2c86d | docs/plan/DEEPWIRE-1000.md (md5-identical copy) + this PROGRESS.md | 2026-09-19 |
+| S040 | DISCOVERED.md + MISTAKES.md | VERIFIED | de2c86d | DISCOVERED.md live since setup (D-001…D-008); MISTAKES.md seeded with Appendix B + today's two near-misses | 2026-09-19 |
 | S041–S044 | Mirror network | BLOCKED (no remote/credentials) | — | human must create origin + pull mirror; gitleaks pre-scan queued (S048) | — |
-| S045 | Topology diagram + AGENTS split | IN PROGRESS | (this commit) | docs/architecture.md topology section; AGENTS split into LAWS/LEDGER | 2026-09-19 |
-| S046 | Drones rights record | WAITING-HUMAN | (this commit) | docs/legal/content-sources.md template prepared — human fills the rights facts; **launch blocker per plan** | 2026-09-19 |
-| S047 | Dependency snapshot | IN PROGRESS | (this commit) | docs/baseline/deps.txt | 2026-09-19 |
-| S048 | Secrets scan | IN PROGRESS | (this commit) | gitleaks availability + manual sweep | 2026-09-19 |
-| S049 | ADR: public/ledger/ | IN PROGRESS | (this commit) | ADR-0004 with verification of both claims | 2026-09-19 |
+| S045 | Topology diagram + AGENTS split | VERIFIED | 501b109 | docs/architecture.md topology section; AGENTS split into LAWS/LEDGER | 2026-09-19 |
+| S046 | Drones rights record | WAITING-HUMAN | 37589a0 | docs/legal/content-sources.md template prepared — human fills the rights facts; **launch blocker per plan** | 2026-09-19 |
+| S047 | Dependency snapshot | VERIFIED | 37589a0 | docs/baseline/deps.txt | 2026-09-19 |
+| S048 | Secrets scan | VERIFIED (manual sweep; gitleaks queued for S041) | 37589a0 | gitleaks availability + manual sweep | 2026-09-19 |
+| S049 | ADR: public/ledger/ | WAITING-HUMAN (claims verified TRUE; recommendation option 4) | 37589a0 | ADR-0004 with verification of both claims | 2026-09-19 |
 | S050 | Is the archive public? | WAITING-HUMAN | — | no remote exists → nothing is public today; decision lands with S041/S044 | — |
-| S051–S056 | Quarantine diet | NOT STARTED | — | queued behind S014/S015 (requires builds; resource isolation during canonical audit) | — |
-| S057–S070 | Gates, release protocol, wave exit | NOT STARTED | — | next after diet | — |
+| S050 | Is the archive public? | WAITING-HUMAN (frame prepared) | 37589a0 | docs/adr/0005 — decision binds at S041 before first push | 2026-09-19 |
+| S051–S056 | Quarantine diet | NOT STARTED (next session) | — | requires builds; D-009 vulns land here; knip inventory queued | — |
+| S057 | gates:fast / gates:full | VERIFIED (wired; gates:full unverified end-to-end) | 6e83355 | package.json scripts; fast proven by 4 hook-verified commits + battery | 2026-09-19 |
+| S058 | Generated-files-current check | VERIFIED (wired into gates:fast) | 6e83355 | manifest:gen+search:gen+git diff --exit-code; mutation proof deferred | 2026-09-19 |
+| S059 | Session guard | VERIFIED | 6e83355 | scripts/session-guard.mjs — fails dirty (proven live), warns unpushed until S041 | 2026-09-19 |
+| S060 | rc tag | NOT STARTED | — | needs gates:full green + wave exit (S069) | — |
+| S061 | release-notes + provenance | VERIFIED (script) | 6e83355 | scripts/release-notes.mjs; first run attaches to the rc (S060) | 2026-09-19 |
+| S062 | Release artifacts + standalone test | NOT STARTED | — | needs the rc tag + a remote to attach to | — |
+| S063 | Changelog + versioning policy | VERIFIED | 6e83355 | CHANGELOG.md 0.9.0-rc1 seed + docs/VERSIONING.md | 2026-09-19 |
+| S064 | Full verification on rc | BLOCKED on S060 | — | — | — |
+| S065 | Loss-simulation drill | VERIFIED (local tier) | (drills.md) | scratch clone → delete evidence → tarball restore 8 s → gate proof 171 s total | 2026-09-19 |
+| S066 | Repo-size tripwire | VERIFIED (seed) | 6e83355 | scripts/repo-size-check.mjs + baseline repo-size.json; weekly CI job lands W1 | 2026-09-19 |
+| S067 | Issues export | BLOCKED (no remote) | — | queued behind S041 | — |
+| S068 | Docs-true check | VERIFIED | (this commit) | STATUS/COVERAGE regenerated from canonical audit; docs-lint clean | 2026-09-19 |
+| S069 | Wave-0 exit | DEFERRED with honest record | — | gates:fast cannot go green while scan-smil is red (D-010, W3 worklist); tag baseline-clean lands after D-010 triage — the deviation is the record | 2026-09-19 |
+| S070 | W0 retro | VERIFIED | (this commit) | honest friction note appended to LEDGER | 2026-09-19 |

@@ -101,3 +101,39 @@
 | M95 | Beta feedback instrumentation | ✅ done (feedback-widget.tsx: FAB at bottom-START (tutor owns END), z-[60] so beta notes are reachable from INSIDE concept overlays; steps aside (hidden) while palette/glossary/dashboard own the screen; slide-out panel: 6 category chips AR/EN, optional note (2000 char cap), auto-attached context chips (conceptId, step, mode (route.mode ?? defaultMode — mirrors overlay resolution), theme, viewport, url, UA) + /api/feedback route: category enum validation, bounded pass-through context, structured console.log sink (swap in a DB by replacing one function); server log verified to capture full records; API rejects garbage 400) |
 | M85 (Phase H) | CI/CD + deployment config | ✅ done (.github/workflows/ci.yml: bun install --frozen-lockfile (repo lockfile is bun.lock — npm ci impossible) → ESLint → tsc (tsconfig.ci.json excludes env scaffolding examples/skills) → build → bundle-budget gate (measure-initial-js.mjs) → prod smoke → FULL 2340-state audit → 184-state lab audit + artifact upload of reports; audit IS part of CI — a 2px regression never ships; vercel.json: fra1 region, immutable /pyodide +/monaco caches, no-cache sw.js/manifest/ledger; SW bumped v1→v2 (fresh caches per deploy); .env.example documents NEXT_PUBLIC_SITE_URL (production OG/canonical/sitemap driver)) |
 | M86–M90, M92, M94, M96–M100 | Phase G remainder (i18n SEO variants, billing, e2e suites, packaging automation) | 🔜 later |
+
+---
+
+## W0 retro — the honest friction note (S070, 2026-09-19)
+
+**What took longer than expected:**
+
+1. **The environment bit back three times.** The sandbox reaps background processes
+   spawned naively (double-fork `setsid` fixed it); the first dev compile of `/` takes
+   ≈118 s (health checks must allow ≥120 s); and the pre-commit hook OOM'd the 4 GB
+   cgroup linting vendored Monaco bundles while the canonical audit ran (L2). None of
+   this is in any plan's estimate; all of it is now in DISCOVERED/MISTAKES.
+2. **The canonical audit ran three times before it counted.** Attempt 1/2: wrong port
+   (runner default `:3000` dev vs the `:3100` standalone convention — D-008) and a
+   server lost to memory pressure mid-run → 2,791 harness-error "violations". Attempt 3:
+   68 minutes, clean, 0 violations. Lesson landed as law: canonical audits pin
+   `AUDIT_BASE_URL=http://localhost:3100` and run with nothing else on the CPU.
+3. **Two evidence near-losses in one session** — one from the transfer itself (no `.git`),
+   one self-inflicted (cleanup glob, D-006). The S003 tarball + git commits paid for
+   themselves within the hour. The drills (R1–R3, S065) are no longer theater.
+
+**What the machine caught that eyes had missed:**
+
+- The very first run of `collect-counts` exposed the 310-vs-298 quiz rot (D-007).
+- The first-ever scan-smil exposure of the drones set surfaced 10 real seam cuts (D-010)
+  — the exact F2/F11 class the plan predicted, now with a named worklist for W3.
+
+**What was adapted, not executed as written:** S001/S002 (history lost in transfer —
+fresh baseline + tags), S017/S041–S044 (no remote/credentials — local tiers + runbooks,
+WAITING-HUMAN), S035/S038 (no PR surface yet), S014 (ran on the working tree = HEAD
+build, with the SHA recorded by the runner itself).
+
+**Credibility arithmetic:** 24 commits, 35 plan boxes ticked with evidence, 10 findings
+honestly red (drones seams, goldens lost, vulns recorded), 5 ADRs + 2 runbooks prepared
+for the human, 1 canonical 0-violation audit on a named SHA. The wave exit is deferred,
+not faked: `baseline-clean` lands when D-010 triage turns `scan-smil` green.

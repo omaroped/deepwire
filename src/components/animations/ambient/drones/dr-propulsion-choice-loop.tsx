@@ -22,7 +22,8 @@ function DrPropulsionChoiceLoopBase({ labels }: { labels: Record<string, string>
       {/* BalanceBeam — tips then settles level */}
       <g transform="translate(240 108)">
         <g>
-          <animateTransform attributeName="transform" type="rotate" values="7 0 0;-6 0 0;0 0 0;0 0 0" keyTimes="0;0.25;0.45;1" dur={`${DUR}s`} repeatCount="indefinite" />
+          {/* D-010: after the settled hold, the beam rebounds to its rest tip (0.7→1) — the next weighing begins; no restart snap */}
+          <animateTransform attributeName="transform" type="rotate" values="7 0 0;-6 0 0;0 0 0;0 0 0;7 0 0" keyTimes="0;0.2;0.4;0.7;1" dur={`${DUR}s`} repeatCount="indefinite" />
           <line x1={-180} y1={0} x2={180} y2={0} stroke="var(--ink-2)" strokeWidth={4} strokeLinecap="round" />
           {/* hanger lines + pans */}
           <line x1={-160} y1={0} x2={-186} y2={52} stroke="var(--ink-3)" strokeWidth={1.4} />
@@ -46,7 +47,8 @@ function DrPropulsionChoiceLoopBase({ labels }: { labels: Record<string, string>
         <line x1={-14} y1={0} x2={14} y2={0} stroke="var(--ink-3)" strokeWidth={1.4} />
         <line x1={0} y1={0} x2={0} y2={-26} stroke="var(--ink-3)" strokeWidth={1.4} />
         <g>
-          <animateTransform attributeName="transform" type="rotate" values="-42 0 0;36 0 0;0 0 0;0 0 0" keyTimes="0;0.25;0.45;1" dur={`${DUR}s`} repeatCount="indefinite" />
+          {/* D-010: needle rewinds with the beam (0.7→1), seamless at restart */}
+          <animateTransform attributeName="transform" type="rotate" values="-42 0 0;36 0 0;0 0 0;0 0 0;-42 0 0" keyTimes="0;0.2;0.4;0.7;1" dur={`${DUR}s`} repeatCount="indefinite" />
           <line x1={0} y1={0} x2={0} y2={-24} stroke="var(--net-green)" strokeWidth={2.6} strokeLinecap="round" />
         </g>
         <circle r={3.4} fill="var(--net-green)" />

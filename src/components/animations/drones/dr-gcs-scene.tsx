@@ -212,7 +212,8 @@ function StepPlanning({ labels }: { labels: Record<string, string> }) {
       <path d="M 420 240 C 470 225 520 250 570 235" fill="none" stroke="var(--ink-3)" strokeWidth={1.2} opacity={0.5} />
       {/* the route: waypoints + connecting line, drawn one by one */}
       <path d={`M ${wps.map((p) => p.join(" ")).join(" L ")}`} fill="none" stroke={DR_ACCENT} strokeWidth={2.4}>
-        <animate attributeName="stroke-dasharray" values="0 760;760 0" keyTimes="0;1" dur="6s" repeatCount="indefinite" />
+        {/* D-010: draw → hold → erase — no empty-route snap at restart */}
+        <animate attributeName="stroke-dasharray" values="0 760;760 0;760 0;0 760" keyTimes="0;0.4;0.8;1" dur="6s" repeatCount="indefinite" />
       </path>
       {wps.map((p, i) => (
         <g key={i}>

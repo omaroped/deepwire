@@ -31,7 +31,8 @@ function DrGcsLoopBase({ labels }: { labels: Record<string, string> }) {
 
       {/* MissionPath — the route drawing itself over the first 60% */}
       <path d={ROUTE} fill="none" stroke="var(--mod-drones)" strokeWidth={2.4}>
-        <animate attributeName="stroke-dasharray" values="0 520;520 0;520 0" keyTimes="0;0.6;1" dur={`${DUR}s`} repeatCount="indefinite" />
+        {/* D-010: draw → hold → erase — the mission resets itself instead of snapping empty at restart */}
+        <animate attributeName="stroke-dasharray" values="0 520;520 0;520 0;0 520" keyTimes="0;0.6;0.9;1" dur={`${DUR}s`} repeatCount="indefinite" />
       </path>
       {/* the waypoints, lighting as the line reaches them */}
       {[
@@ -45,7 +46,8 @@ function DrGcsLoopBase({ labels }: { labels: Record<string, string> }) {
             <animate attributeName="fill" values="var(--card);var(--card)" keyTimes="0;1" dur={`${DUR}s`} repeatCount="indefinite" />
           </circle>
           <circle cx={wp.x} cy={wp.y} r={2.6} fill="var(--mod-drones)">
-            <animate attributeName="opacity" values={`0;0;1;1`} keyTimes={`0;${Math.max(0.01, wp.t - 0.03)};${wp.t + 0.04};1`} dur={`${DUR}s`} repeatCount="indefinite" />
+            {/* D-010: dots fade out with the route erase — born and buried inside the cycle */}
+            <animate attributeName="opacity" values={`0;0;1;1;0`} keyTimes={`0;${Math.max(0.01, wp.t - 0.03)};${wp.t + 0.04};0.9;1`} dur={`${DUR}s`} repeatCount="indefinite" />
           </circle>
         </g>
       ))}
@@ -70,7 +72,8 @@ function DrGcsLoopBase({ labels }: { labels: Record<string, string> }) {
 
       {/* RtlLine — the return home, drawn in the final third */}
       <path d="M 400 130 C 380 216 240 240 100 220" fill="none" stroke="var(--net-green)" strokeWidth={2} strokeDasharray="7 6" opacity={0}>
-        <animate attributeName="opacity" values="0;0;0.9;0.9" keyTimes="0;0.62;0.72;1" dur={`${DUR}s`} repeatCount="indefinite" />
+        {/* D-010: RTL line fades with the map reset (0.9→1) — first==last==0 */}
+        <animate attributeName="opacity" values="0;0;0.9;0.9;0" keyTimes="0;0.62;0.72;0.9;1" dur={`${DUR}s`} repeatCount="indefinite" />
       </path>
       {/* home point */}
       <path d="M 92 220 L 96 212 L 100 220 Z" fill="var(--net-green)" />

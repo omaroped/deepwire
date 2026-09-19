@@ -137,3 +137,5 @@ build, with the SHA recorded by the runner itself).
 honestly red (drones seams, goldens lost, vulns recorded), 5 ADRs + 2 runbooks prepared
 for the human, 1 canonical 0-violation audit on a named SHA. The wave exit is deferred,
 not faked: `baseline-clean` lands when D-010 triage turns `scan-smil` green.
+
+| W0 exit | baseline-clean tag | ✅ done (2026-09-20: D-010 triage — all 10 drones SMIL seams fixed with law-faithful choreography (windowed resets, draw→hold→erase routes, beam rebound beat), scan-smil 0/364; D-011 instrument fix — concept-manifest generator made deterministic after the freshness gate caught its false-positive mode on first live run (also caught: stale search index missing all drones terms +1,126 lines, public LEDGER mirror 36 lines behind); gates:fast green end-to-end on clean tree; tag baseline-clean — Wave 0 CLOSED) |

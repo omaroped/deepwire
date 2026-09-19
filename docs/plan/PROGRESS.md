@@ -67,5 +67,5 @@
 | S066 | Repo-size tripwire | VERIFIED (seed) | 6e83355 | scripts/repo-size-check.mjs + baseline repo-size.json; weekly CI job lands W1 | 2026-09-19 |
 | S067 | Issues export | BLOCKED (no remote) | — | queued behind S041 | — |
 | S068 | Docs-true check | VERIFIED | (this commit) | STATUS/COVERAGE regenerated from canonical audit; docs-lint clean | 2026-09-19 |
-| S069 | Wave-0 exit | DEFERRED with honest record | — | gates:fast cannot go green while scan-smil is red (D-010, W3 worklist); tag baseline-clean lands after D-010 triage — the deviation is the record | 2026-09-19 |
+| S069 | Wave-0 exit | VERIFIED | ea69a7b | D-010 triage landed (10/10 seams fixed with choreography, DISCOVERED D-010-fix row); gates:fast green end-to-end on clean tree (scan-smil 0/364, freshness gate byte-identical, docs-lint clean); tag `baseline-clean` | 2026-09-20 |
 | S070 | W0 retro | VERIFIED | (this commit) | honest friction note appended to LEDGER | 2026-09-19 |

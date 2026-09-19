@@ -61,3 +61,8 @@ tool-results/
 tests/visual/current/
 tests/visual/diffs/
 tests/visual/sequences/
+
+# transfer artifacts (the zip source tree + zip itself; never ship)
+upload/workspace-deepwire-extracted/
+upload/workspace-deepwire-compressed.zip
+tool-results/clone-test/

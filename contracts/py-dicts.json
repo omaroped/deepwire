@@ -1,0 +1,39 @@
+{
+  "concept": "py-dicts",
+  "version": 1,
+  "teaches": "A dict maps keys to values (no numeric position); lookup jumps directly; KeyError crashes, get() returns a fallback; insertion order is preserved; comprehensions build in one line",
+  "clauses": [
+    {
+      "id": "direct-lookup",
+      "kind": "textPresent",
+      "match": "user[\"المدينة\"]",
+      "step": 1,
+      "note": "the key lookup expression"
+    },
+    {
+      "id": "keyerror",
+      "kind": "textPresent",
+      "match": "KeyError",
+      "step": 2,
+      "note": "the crash when the key is missing"
+    },
+    {
+      "id": "safe-get",
+      "kind": "textPresent",
+      "match": "get",
+      "step": 2,
+      "note": "the safe alternative"
+    },
+    {
+      "id": "loop-city-before-age",
+      "kind": "loopOrder",
+      "a": {
+        "text": "user[\"المدينة\"]"
+      },
+      "b": {
+        "text": "user[\"العمر\"]"
+      },
+      "note": "the loop looks up city before age — in insertion order"
+    }
+  ]
+}

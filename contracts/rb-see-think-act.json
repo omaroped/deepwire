@@ -1,0 +1,47 @@
+{
+  "concept": "rb-see-think-act",
+  "version": 1,
+  "teaches": "The cycle in its purest form: see → think → act with feedback; open-loop repeats blindly and crashes; closed-loop squeezes the error band; cycle rate scales with domain (5 Hz home, 50 Hz car, 8 kHz racing drone)",
+  "clauses": [
+    {
+      "id": "pipeline-order",
+      "kind": "textOrder",
+      "texts": [
+        "ارَ",
+        "فكّر",
+        "تحرَّك"
+      ],
+      "step": 0,
+      "note": "the pipeline reads see → think → act",
+      "axis": "x"
+    },
+    {
+      "id": "open-loop-crash",
+      "kind": "textPresent",
+      "match": "تصادم!",
+      "step": 1,
+      "note": "the open loop ends in a crash"
+    },
+    {
+      "id": "closed-loop",
+      "kind": "textPresent",
+      "match": "حلقة مغلقة",
+      "step": 2,
+      "note": "the closed loop is named"
+    },
+    {
+      "id": "hz-ladder-low",
+      "kind": "textPresent",
+      "match": "5 Hz",
+      "step": 3,
+      "note": "the home robot's cycle rate"
+    },
+    {
+      "id": "hz-ladder-high",
+      "kind": "textPresent",
+      "match": "8 kHz",
+      "step": 3,
+      "note": "the racing drone's cycle rate"
+    }
+  ]
+}

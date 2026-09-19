@@ -1,0 +1,44 @@
+{
+  "concept": "router-switch",
+  "version": 1,
+  "teaches": "A switch learns MAC→port pairs, floods broadcasts within the LAN; a router routes between networks via its routing table and default gateway",
+  "clauses": [
+    {
+      "id": "mac-table",
+      "kind": "textPresent",
+      "match": "جدول MAC",
+      "step": 1,
+      "note": "the switch's MAC learning table is on screen"
+    },
+    {
+      "id": "default-gateway",
+      "kind": "textPresent",
+      "match": "البوابة الافتراضية",
+      "step": 3,
+      "note": "external destinations go to the default gateway"
+    },
+    {
+      "id": "routing-entry",
+      "kind": "textPresent",
+      "match": "192.168.1.0/24",
+      "step": 3,
+      "note": "the routing table maps the LAN prefix"
+    },
+    {
+      "id": "loop-switch-phase",
+      "kind": "loopWindow",
+      "match": "L2 · MAC",
+      "from": 0,
+      "to": 0.5,
+      "note": "the loop's first half is the switch (L2/MAC) story"
+    },
+    {
+      "id": "loop-broadcast-phase",
+      "kind": "loopWindow",
+      "match": "BROADCAST",
+      "from": 0.5,
+      "to": 1,
+      "note": "the second half is the broadcast flood story"
+    }
+  ]
+}

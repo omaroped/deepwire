@@ -1,0 +1,44 @@
+{
+  "concept": "dns",
+  "version": 1,
+  "teaches": "DNS translates names to addresses via an iterative chain (resolver → root → TLD → authoritative), and the cache answers repeats instantly",
+  "clauses": [
+    {
+      "id": "name-and-address",
+      "kind": "textPresent",
+      "match": "example.com",
+      "step": 0,
+      "note": "the human name and its address coexist — DNS is the translator"
+    },
+    {
+      "id": "root-refers",
+      "kind": "textPresent",
+      "match": "من",
+      "step": 2,
+      "note": "the root refers instead of answering (it never knows the final address)",
+      "minOpacity": 0.15
+    },
+    {
+      "id": "a-record",
+      "kind": "textPresent",
+      "match": "example.com → 93.184.216.34",
+      "step": 3,
+      "note": "the authoritative server returns the A record — its answer is final"
+    },
+    {
+      "id": "cache-ttl",
+      "kind": "textPresent",
+      "match": "TTL 3600s",
+      "step": 4,
+      "note": "the cached answer carries its TTL"
+    },
+    {
+      "id": "loop-answer-late",
+      "kind": "loopWindow",
+      "match": "93.184.216.34",
+      "from": 0.5,
+      "to": 1,
+      "note": "the answer appears only in the second half — after the chain has climbed"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "concept": "http-https",
+  "version": 1,
+  "teaches": "HTTP is a request (method, path, headers) and a response (status line, content type, body); the same dialogue inside TLS is opaque to middlemen",
+  "clauses": [
+    {
+      "id": "request-line",
+      "kind": "textPresent",
+      "match": "GET /weather",
+      "step": 0,
+      "note": "the request line: method then path"
+    },
+    {
+      "id": "host-header",
+      "kind": "textPresent",
+      "match": "Host: example.com",
+      "step": 0,
+      "note": "headers follow the request line"
+    },
+    {
+      "id": "status-line",
+      "kind": "textPresent",
+      "match": "HTTP/1.1 200 OK",
+      "step": 1,
+      "note": "the response starts with the status line"
+    },
+    {
+      "id": "status-families",
+      "kind": "textPresent",
+      "match": "404",
+      "step": 3,
+      "note": "the 4xx family is on the status board"
+    },
+    {
+      "id": "tls-tunnel",
+      "kind": "textPresent",
+      "match": "نفق TLS",
+      "step": 4,
+      "note": "the dialogue travels inside the TLS tunnel"
+    },
+    {
+      "id": "opaque-bytes",
+      "kind": "textPresent",
+      "match": "بايتات مبهمة",
+      "step": 4,
+      "note": "inside the tunnel the bytes are unreadable to middlemen"
+    }
+  ]
+}

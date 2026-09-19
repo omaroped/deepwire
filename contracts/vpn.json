@@ -1,0 +1,35 @@
+{
+  "concept": "vpn",
+  "version": 1,
+  "teaches": "A VPN encapsulates the original packet inside an outer packet addressed to the gateway; it crosses an encrypted tunnel; the gateway unwraps and the reply returns the same way",
+  "clauses": [
+    {
+      "id": "outer-packet",
+      "kind": "textPresent",
+      "match": "الحزمة الخارجية",
+      "step": 1,
+      "note": "encapsulation wraps the original packet"
+    },
+    {
+      "id": "inner-packet",
+      "kind": "textPresent",
+      "match": "الحزمة الأصلية",
+      "step": 1,
+      "note": "the original packet rides inside"
+    },
+    {
+      "id": "tunnel",
+      "kind": "textPresent",
+      "match": "نفق مشفَّر",
+      "step": 2,
+      "note": "the crossing is an encrypted tunnel"
+    },
+    {
+      "id": "unwrap",
+      "kind": "textPresent",
+      "match": "نُزع الغلاف",
+      "step": 3,
+      "note": "the gateway strips the outer envelope"
+    }
+  ]
+}

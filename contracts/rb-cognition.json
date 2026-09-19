@@ -1,0 +1,35 @@
+{
+  "concept": "rb-cognition",
+  "version": 1,
+  "teaches": "Deliberation: exhaustive search finds the answer at full cost; A* with a heuristic promises the same path at a fraction; reflex layers bypass planning for safety; behavior trees sequence and fall back",
+  "clauses": [
+    {
+      "id": "exhaustive",
+      "kind": "textPresent",
+      "match": "بحث شامل",
+      "step": 1,
+      "note": "the exhaustive search is named"
+    },
+    {
+      "id": "astar",
+      "kind": "textPresent",
+      "match": "A*",
+      "step": 2,
+      "note": "the heuristic search is named"
+    },
+    {
+      "id": "heuristic-line",
+      "kind": "textPresent",
+      "match": "خط التقدير",
+      "step": 2,
+      "note": "the heuristic beacon pulls toward the goal"
+    },
+    {
+      "id": "reflex-stop",
+      "kind": "textPresent",
+      "match": "توقّف فوري",
+      "step": 3,
+      "note": "the reflex layer stops the robot immediately"
+    }
+  ]
+}

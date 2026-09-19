@@ -1,0 +1,35 @@
+{
+  "concept": "rb-industrial",
+  "version": 1,
+  "teaches": "Unimate (1961, GM Ternstedt): a 3-joint hydraulic arm (shoulder θ1, elbow θ2, wrist θ3) running a full pick-and-place cycle with ±0.05 inch repeatability, 24/7",
+  "clauses": [
+    {
+      "id": "joint-1",
+      "kind": "textPresent",
+      "match": "θ1",
+      "step": 1,
+      "note": "the shoulder joint is named"
+    },
+    {
+      "id": "joint-2",
+      "kind": "textPresent",
+      "match": "θ2",
+      "step": 1,
+      "note": "the elbow joint is named"
+    },
+    {
+      "id": "full-cycle",
+      "kind": "textPresent",
+      "match": "استعداد ← وصول ← إمساك ← نقل ← إفلات",
+      "step": 2,
+      "note": "the full cycle phases are enumerated in order"
+    },
+    {
+      "id": "repeatability",
+      "kind": "textPresent",
+      "match": "±0.05",
+      "step": 3,
+      "note": "the ±0.05 inch repeatability spec is shown"
+    }
+  ]
+}

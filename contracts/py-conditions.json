@@ -1,0 +1,39 @@
+{
+  "concept": "py-conditions",
+  "version": 1,
+  "teaches": "A condition evaluates truthy/falsy; the indented branch runs and the other is skipped; if/elif/else chains test in order; nesting opens deeper blocks; the ternary picks in one line",
+  "clauses": [
+    {
+      "id": "condition-expr",
+      "kind": "textPresent",
+      "match": "score >= 90",
+      "step": 0,
+      "note": "the condition expression"
+    },
+    {
+      "id": "if-branch",
+      "kind": "textPresent",
+      "match": "if score >= 90:",
+      "step": 1,
+      "note": "the if branch"
+    },
+    {
+      "id": "else-branch",
+      "kind": "textPresent",
+      "match": "else:",
+      "step": 1,
+      "note": "the else branch"
+    },
+    {
+      "id": "loop-true-before-false",
+      "kind": "loopOrder",
+      "a": {
+        "text": "score = 95"
+      },
+      "b": {
+        "text": "score = 42"
+      },
+      "note": "the loop demonstrates the True branch first, then the False branch"
+    }
+  ]
+}

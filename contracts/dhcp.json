@@ -1,0 +1,42 @@
+{
+  "concept": "dhcp",
+  "version": 1,
+  "teaches": "DHCP DORA: a client with nothing broadcasts DISCOVER; the server OFFERs; the client broadcast-REQUESTS; the lease is acknowledged; renewal begins at T1 (half-life)",
+  "clauses": [
+    {
+      "id": "empty-card",
+      "kind": "textPresent",
+      "match": "فارغ",
+      "step": 0,
+      "note": "the client starts with no address at all"
+    },
+    {
+      "id": "discover",
+      "kind": "textPresent",
+      "match": "DISCOVER",
+      "step": 1,
+      "note": "step 1 is the DISCOVER broadcast"
+    },
+    {
+      "id": "offer",
+      "kind": "textPresent",
+      "match": "OFFER",
+      "step": 2,
+      "note": "step 2 is the OFFER"
+    },
+    {
+      "id": "request",
+      "kind": "textPresent",
+      "match": "REQUEST",
+      "step": 3,
+      "note": "step 3 is the REQUEST (acceptance)"
+    },
+    {
+      "id": "t1-renewal",
+      "kind": "textPresent",
+      "match": "T1",
+      "step": 4,
+      "note": "the lease renews at its half-life (T1)"
+    }
+  ]
+}

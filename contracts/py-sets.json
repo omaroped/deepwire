@@ -1,0 +1,39 @@
+{
+  "concept": "py-sets",
+  "version": 1,
+  "teaches": "A set dissolves duplicates; add/discard without order or index; | unions, & intersects; membership is O(1) via hash while lists scan O(n)",
+  "clauses": [
+    {
+      "id": "duplicates-dissolve",
+      "kind": "textPresent",
+      "match": "{3, 7, 9}",
+      "step": 0,
+      "note": "the deduplicated result"
+    },
+    {
+      "id": "union",
+      "kind": "textPresent",
+      "match": "s1 | s2",
+      "step": 2,
+      "note": "the union operator"
+    },
+    {
+      "id": "intersection",
+      "kind": "textPresent",
+      "match": "التقاطع &",
+      "step": 3,
+      "note": "the intersection operator"
+    },
+    {
+      "id": "loop-intersect-before-union",
+      "kind": "loopOrder",
+      "a": {
+        "text": "s1 & s2 = {3}"
+      },
+      "b": {
+        "text": "union"
+      },
+      "note": "the loop shows intersection before union"
+    }
+  ]
+}

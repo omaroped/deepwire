@@ -1,0 +1,46 @@
+{
+  "concept": "firewall",
+  "version": 1,
+  "teaches": "A firewall is the single gate; rules are evaluated top-down and the first match wins; stateless walls reject legitimate replies, stateful tables remember; default is deny",
+  "clauses": [
+    {
+      "id": "rules-top-down",
+      "kind": "textOrder",
+      "texts": [
+        "1 · DENY port 23",
+        "2 · ALLOW port 443"
+      ],
+      "step": 1,
+      "note": "rules are listed in evaluation order — first match wins",
+      "axis": "y"
+    },
+    {
+      "id": "first-match",
+      "kind": "textPresent",
+      "match": "أول تطابق يحسم",
+      "step": 1,
+      "note": "the first-match-wins law is stated on screen"
+    },
+    {
+      "id": "stateless-forgets",
+      "kind": "textPresent",
+      "match": "لا يتذكر",
+      "step": 2,
+      "note": "the stateless wall does not remember the request"
+    },
+    {
+      "id": "state-table",
+      "kind": "textPresent",
+      "match": "جدول الاتصالات",
+      "step": 3,
+      "note": "the stateful table remembers connections"
+    },
+    {
+      "id": "default-deny",
+      "kind": "textPresent",
+      "match": "المنع الافتراضي",
+      "step": 4,
+      "note": "everything is denied by default"
+    }
+  ]
+}

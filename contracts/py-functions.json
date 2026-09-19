@@ -1,0 +1,39 @@
+{
+  "concept": "py-functions",
+  "version": 1,
+  "teaches": "def builds and does not run; the call opens a frame with the argument bound; return exits and everything after it is dead code; defaults fill missing args; docstrings document",
+  "clauses": [
+    {
+      "id": "def-not-run",
+      "kind": "textPresent",
+      "match": "def ≠ run",
+      "step": 0,
+      "note": "defining is not running"
+    },
+    {
+      "id": "call-frame",
+      "kind": "textPresent",
+      "match": "name = \"سارة\"",
+      "step": 1,
+      "note": "the local frame binds the argument"
+    },
+    {
+      "id": "dead-code",
+      "kind": "textPresent",
+      "match": "لن يعمل",
+      "step": 2,
+      "note": "code after return is marked dead"
+    },
+    {
+      "id": "loop-call-before-return",
+      "kind": "loopOrder",
+      "a": {
+        "text": "نداء"
+      },
+      "b": {
+        "text": "إرجاع"
+      },
+      "note": "the call happens before the return — the frame's lifetime"
+    }
+  ]
+}

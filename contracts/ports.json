@@ -1,0 +1,47 @@
+{
+  "concept": "ports",
+  "version": 1,
+  "teaches": "A port is a 16-bit number (0–65535); well-known doors are fixed; a socket is the IP:port pair on each side",
+  "clauses": [
+    {
+      "id": "port-max",
+      "kind": "textPresent",
+      "match": "65535",
+      "step": 1,
+      "note": "the 16-bit range ceiling is stated"
+    },
+    {
+      "id": "well-known-stack",
+      "kind": "textOrder",
+      "texts": [
+        {
+          "text": "80",
+          "exact": true
+        },
+        {
+          "text": "443",
+          "exact": true
+        },
+        {
+          "text": "53",
+          "exact": true
+        },
+        {
+          "text": "22",
+          "exact": true
+        }
+      ],
+      "step": 2,
+      "note": "the famous doors are enumerated as a stable list",
+      "axis": "y",
+      "tol": 4
+    },
+    {
+      "id": "socket-pair",
+      "kind": "textPresent",
+      "match": "93.184.216.34:443 · 192.168.1.10:51234",
+      "step": 3,
+      "note": "the two sockets of one conversation are shown together"
+    }
+  ]
+}

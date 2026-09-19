@@ -1,0 +1,62 @@
+{
+  "concept": "ip-address",
+  "version": 1,
+  "teaches": "An IPv4 address is four octets 0–255; bits light up to compose each octet; the address splits into network part and host part",
+  "clauses": [
+    {
+      "id": "octets-left-to-right",
+      "kind": "textOrder",
+      "texts": [
+        {
+          "text": "192",
+          "exact": true
+        },
+        {
+          "text": "168",
+          "exact": true
+        },
+        {
+          "text": "1",
+          "exact": true
+        },
+        {
+          "text": "10",
+          "exact": true
+        }
+      ],
+      "step": 1,
+      "note": "the four octets read left-to-right in reading order",
+      "axis": "x"
+    },
+    {
+      "id": "bit-math",
+      "kind": "textPresent",
+      "match": "8 + 2 = 10",
+      "step": 2,
+      "note": "the lit bits 8+2 compose the octet 10 — arithmetic on screen"
+    },
+    {
+      "id": "network-address",
+      "kind": "textPresent",
+      "match": "192.168.1.0",
+      "step": 4,
+      "note": "the network address (host bits zeroed) is derivable from the split"
+    },
+    {
+      "id": "loop-network-half",
+      "kind": "loopWindow",
+      "match": "جزء الشبكة",
+      "from": 0,
+      "to": 0.5,
+      "note": "first loop half highlights the network part"
+    },
+    {
+      "id": "loop-host-half",
+      "kind": "loopWindow",
+      "match": "جزء المضيف",
+      "from": 0.5,
+      "to": 1,
+      "note": "second loop half highlights the host part — the two halves alternate in place"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "concept": "tls",
+  "version": 1,
+  "teaches": "TLS 1.3: ClientHello (cipher suites + ephemeral key) → ServerHello + certificate → ECDHE key agreement (g^a, g^b → shared g^ab) → symmetric session, Finished in one round",
+  "clauses": [
+    {
+      "id": "client-hello",
+      "kind": "textPresent",
+      "match": "ClientHello",
+      "step": 0,
+      "note": "the handshake opens with ClientHello"
+    },
+    {
+      "id": "server-hello",
+      "kind": "textPresent",
+      "match": "ServerHello",
+      "step": 1,
+      "note": "the server answers with ServerHello + certificate"
+    },
+    {
+      "id": "ecdhe-a",
+      "kind": "textPresent",
+      "match": "g^a",
+      "step": 2,
+      "note": "the client's ephemeral public value"
+    },
+    {
+      "id": "ecdhe-shared",
+      "kind": "textPresent",
+      "match": "g^ab",
+      "step": 2,
+      "note": "the shared key forms identically at both ends"
+    },
+    {
+      "id": "finished",
+      "kind": "textPresent",
+      "match": "Finished",
+      "step": 4,
+      "note": "the handshake closes with Finished messages"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "concept": "py-tuples",
+  "version": 1,
+  "teaches": "A tuple is frozen: reading by index works, writing raises TypeError; packing bundles values, unpacking distributes them; a, b = b, a swaps via unpacking; frozen means hashable, so tuples key dicts",
+  "clauses": [
+    {
+      "id": "typeerror",
+      "kind": "textPresent",
+      "match": "TypeError!",
+      "step": 0,
+      "note": "mutating a tuple raises"
+    },
+    {
+      "id": "swap",
+      "kind": "textPresent",
+      "match": "a, b = b, a",
+      "step": 3,
+      "note": "the one-line swap"
+    },
+    {
+      "id": "loop-pack-before-unpack",
+      "kind": "loopOrder",
+      "a": {
+        "text": "تعبئة",
+        "exact": true
+      },
+      "b": {
+        "text": "تفريغ",
+        "exact": true
+      },
+      "note": "the loop packs the tuple before unpacking it"
+    }
+  ]
+}

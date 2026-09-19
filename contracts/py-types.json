@@ -1,0 +1,39 @@
+{
+  "concept": "py-types",
+  "version": 1,
+  "teaches": "The type tag lives on the VALUE not the name; int is unbounded; float is IEEE 754 (0.1 + 0.2 = 0.30000000000000004); str is immutable Unicode; the name may change type by pointing elsewhere",
+  "clauses": [
+    {
+      "id": "float-tail",
+      "kind": "textPresent",
+      "match": "0.30000000000000004",
+      "step": 2,
+      "note": "the famous float tail is shown in full"
+    },
+    {
+      "id": "ieee",
+      "kind": "textPresent",
+      "match": "IEEE 754",
+      "step": 2,
+      "note": "the standard behind the tail"
+    },
+    {
+      "id": "tag-on-value",
+      "kind": "textPresent",
+      "match": "الشارة على القيمة",
+      "step": 0,
+      "note": "the badge lives on the value"
+    },
+    {
+      "id": "loop-int-before-str",
+      "kind": "loopOrder",
+      "a": {
+        "text": "0.1"
+      },
+      "b": {
+        "text": "hi"
+      },
+      "note": "the loop tours int, then float, then str — in curriculum order"
+    }
+  ]
+}

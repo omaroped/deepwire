@@ -1,0 +1,47 @@
+{
+  "concept": "rb-localization",
+  "version": 1,
+  "teaches": "Localization: odometry drifts (±0.1%/m), GPS fails indoors (±3 m outdoor, blocked inside), particle clouds scatter with motion and converge with scans; AMCL fuses map+scan into a live pose",
+  "clauses": [
+    {
+      "id": "odom-drift",
+      "kind": "textPresent",
+      "match": "±0.1% / m",
+      "step": 1,
+      "note": "the odometry drift spec"
+    },
+    {
+      "id": "gps-indoors",
+      "kind": "textPresent",
+      "match": "السقف يحجب الأقمار",
+      "step": 2,
+      "note": "GPS dies under the roof"
+    },
+    {
+      "id": "amcl-pose",
+      "kind": "textPresent",
+      "match": "x 4.2 · y 7.8 · θ 12°",
+      "step": 4,
+      "note": "AMCL's live pose estimate"
+    },
+    {
+      "id": "loop-scatter-before-converge",
+      "kind": "loopOrder",
+      "a": {
+        "text": "الحركة تبعثر"
+      },
+      "b": {
+        "text": "الاستشعار يقرّب"
+      },
+      "note": "in the loop, motion scatters the cloud BEFORE sensing converges it — the particle filter's causality"
+    },
+    {
+      "id": "loop-scatter-window",
+      "kind": "loopWindow",
+      "match": "الحركة تبعثر",
+      "from": 0.05,
+      "to": 0.45,
+      "note": "the scatter phase occupies the first window"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "concept": "py-files",
+  "version": 1,
+  "teaches": "open modes r/w/a; write passes through the buffer to disk; read degrees (all/line/list); with closes on exit even on error; without encoding Arabic text garbles",
+  "clauses": [
+    {
+      "id": "mode-read",
+      "kind": "textPresent",
+      "match": "read only",
+      "step": 0,
+      "note": "the r mode's meaning"
+    },
+    {
+      "id": "mode-append",
+      "kind": "textPresent",
+      "match": "add at end",
+      "step": 0,
+      "note": "the a mode's meaning"
+    },
+    {
+      "id": "with-closes",
+      "kind": "textPresent",
+      "match": "with يغلق عنكم",
+      "step": 3,
+      "note": "the with statement's promise"
+    },
+    {
+      "id": "loop-lines-in-order",
+      "kind": "loopOrder",
+      "a": {
+        "text": "line 1 ✓"
+      },
+      "b": {
+        "text": "line 3 ✓"
+      },
+      "note": "the loop reads the file line by line — 1 before 2 before 3"
+    }
+  ]
+}

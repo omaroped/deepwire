@@ -1,0 +1,39 @@
+{
+  "concept": "py-exceptions",
+  "version": 1,
+  "teaches": "An uncaught error stops everything; try/except nets it and the program continues; catching the specific type matters; else runs on success, finally always; raise throws your own",
+  "clauses": [
+    {
+      "id": "valueerror",
+      "kind": "textPresent",
+      "match": "ValueError",
+      "step": 0,
+      "note": "the error type is named"
+    },
+    {
+      "id": "try-except",
+      "kind": "textPresent",
+      "match": "except ValueError:",
+      "step": 1,
+      "note": "the net is typed"
+    },
+    {
+      "id": "finally",
+      "kind": "textPresent",
+      "match": "finally",
+      "step": 3,
+      "note": "the always-run clause"
+    },
+    {
+      "id": "loop-error-before-cleanup",
+      "kind": "loopOrder",
+      "a": {
+        "text": "Err"
+      },
+      "b": {
+        "text": "finally"
+      },
+      "note": "the error lands before the cleanup runs — finally comes last"
+    }
+  ]
+}

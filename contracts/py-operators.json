@@ -1,0 +1,48 @@
+{
+  "concept": "py-operators",
+  "version": 1,
+  "teaches": "Arithmetic: / is always float, // is floor, % is remainder; ** powers; comparisons return bool; and/or/not gate truth; parentheses decide (2+3*4=14, (2+3)*4=20)",
+  "clauses": [
+    {
+      "id": "floor-div",
+      "kind": "textPresent",
+      "match": "7 // 2",
+      "step": 1,
+      "note": "floor division expression"
+    },
+    {
+      "id": "modulus",
+      "kind": "textPresent",
+      "match": "7 % 2",
+      "step": 1,
+      "note": "remainder expression"
+    },
+    {
+      "id": "precedence-14",
+      "kind": "textPresent",
+      "match": "14",
+      "step": 4,
+      "note": "2+3*4 evaluates to 14 under default precedence"
+    },
+    {
+      "id": "precedence-20",
+      "kind": "textPresent",
+      "match": "20",
+      "step": 4,
+      "note": "(2+3)*4 evaluates to 20 with parentheses"
+    },
+    {
+      "id": "loop-plus-before-floor",
+      "kind": "loopOrder",
+      "a": {
+        "text": "+",
+        "exact": true
+      },
+      "b": {
+        "text": "//",
+        "exact": true
+      },
+      "note": "the loop tours the operator families in teaching order: + first, // last"
+    }
+  ]
+}

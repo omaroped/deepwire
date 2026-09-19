@@ -1,0 +1,35 @@
+{
+  "concept": "py-libraries",
+  "version": 1,
+  "teaches": "Batteries included: PyPI is the global warehouse; pip install downloads; from import to use; virtual environments isolate (storyboard concept — titles carry the teaching)",
+  "clauses": [
+    {
+      "id": "batteries",
+      "kind": "textPresent",
+      "match": "البطاريات مرفقة",
+      "step": 0,
+      "note": "step title: batteries included"
+    },
+    {
+      "id": "pypi",
+      "kind": "textPresent",
+      "match": "PyPI",
+      "step": 1,
+      "note": "step title: the warehouse"
+    },
+    {
+      "id": "pip",
+      "kind": "textPresent",
+      "match": "pip install",
+      "step": 2,
+      "note": "step title: the installer"
+    },
+    {
+      "id": "venv",
+      "kind": "textPresent",
+      "match": "البيئة الافتراضية",
+      "step": 4,
+      "note": "step title: isolation"
+    }
+  ]
+}

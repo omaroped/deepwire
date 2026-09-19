@@ -1,0 +1,54 @@
+{
+  "concept": "mac-address",
+  "version": 1,
+  "teaches": "A MAC address is 48 bits (six hex pairs): the first half is the manufacturer OUI, the second the NIC serial; it is fixed at birth",
+  "clauses": [
+    {
+      "id": "six-pairs",
+      "kind": "textPresent",
+      "match": "3C:5A:B4:9F:1E:02",
+      "step": 1,
+      "note": "the full 48-bit address is shown as six pairs"
+    },
+    {
+      "id": "oui-half",
+      "kind": "textPresent",
+      "match": "OUI",
+      "step": 2,
+      "note": "the first half is labeled OUI (manufacturer)"
+    },
+    {
+      "id": "nic-half",
+      "kind": "textPresent",
+      "match": "NIC",
+      "step": 2,
+      "note": "the second half is labeled NIC (serial)"
+    },
+    {
+      "id": "loop-assembles-in-order",
+      "kind": "loopOrder",
+      "a": {
+        "text": "3C",
+        "exact": true
+      },
+      "b": {
+        "text": "5A",
+        "exact": true
+      },
+      "note": "the loop assembles the address pair by pair in reading order"
+    },
+    {
+      "id": "loop-pair2-before-pair6",
+      "kind": "loopOrder",
+      "a": {
+        "text": "B4",
+        "exact": true
+      },
+      "b": {
+        "text": "02",
+        "exact": true
+      },
+      "note": "middle pairs complete before the final pair"
+    }
+  ]
+}

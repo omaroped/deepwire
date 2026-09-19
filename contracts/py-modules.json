@@ -1,0 +1,39 @@
+{
+  "concept": "py-modules",
+  "version": 1,
+  "teaches": "A file becomes a module; import brings the whole namespace under its roof; from…import…as pulls and renames a single name; __main__ guards direct runs; packages are folders with __init__.py",
+  "clauses": [
+    {
+      "id": "import-math",
+      "kind": "textPresent",
+      "match": "import math",
+      "step": 1,
+      "note": "the import statement"
+    },
+    {
+      "id": "main-guard",
+      "kind": "textPresent",
+      "match": "if __name__ == \"__main__\":",
+      "step": 3,
+      "note": "the direct-run guard"
+    },
+    {
+      "id": "package",
+      "kind": "textPresent",
+      "match": "__init__.py",
+      "step": 4,
+      "note": "the package marker"
+    },
+    {
+      "id": "loop-names-arrive",
+      "kind": "loopOrder",
+      "a": {
+        "text": "math.pi"
+      },
+      "b": {
+        "text": "math.floor"
+      },
+      "note": "names arrive under the module roof one by one"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "concept": "rb-architectures",
+  "version": 1,
+  "teaches": "Robot architectures: NOS (independent OS per device), DOS (one logical OS across devices), client/server (robot exposes a service board), subsumption (bottom layers always on, top layers veto)",
+  "clauses": [
+    {
+      "id": "nos",
+      "kind": "textPresent",
+      "match": "NOS",
+      "step": 1,
+      "note": "the networked-OS pattern"
+    },
+    {
+      "id": "dos",
+      "kind": "textPresent",
+      "match": "DOS",
+      "step": 2,
+      "note": "the distributed-OS pattern"
+    },
+    {
+      "id": "service-board",
+      "kind": "textPresent",
+      "match": "لوحة الخدمات",
+      "step": 3,
+      "note": "the robot's service board"
+    },
+    {
+      "id": "loop-clientserver-then-subsumption",
+      "kind": "loopOrder",
+      "a": {
+        "text": "عميل وخادم"
+      },
+      "b": {
+        "text": "طبقات الإخضع"
+      },
+      "note": "the loop cycles the client/server pattern before the subsumption pattern"
+    }
+  ]
+}

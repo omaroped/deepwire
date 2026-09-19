@@ -1,0 +1,35 @@
+{
+  "concept": "rb-timeline",
+  "version": 1,
+  "teaches": "Six decades: 1961 hydraulic Unimate → 1969/1978 electric arms (Stanford, SCARA) → 1999 home companions (AIBO) → 2002 Roomba → 2020s cobots and humanoids",
+  "clauses": [
+    {
+      "id": "decade-1961",
+      "kind": "textPresent",
+      "match": "1961",
+      "step": 0,
+      "note": "the decade of the first arm"
+    },
+    {
+      "id": "decade-1999",
+      "kind": "textPresent",
+      "match": "1999",
+      "step": 2,
+      "note": "the companion decade"
+    },
+    {
+      "id": "decade-2002",
+      "kind": "textPresent",
+      "match": "2002",
+      "step": 3,
+      "note": "the vacuum decade"
+    },
+    {
+      "id": "decade-2020s",
+      "kind": "textPresent",
+      "match": "2020s",
+      "step": 4,
+      "note": "the modern decade"
+    }
+  ]
+}

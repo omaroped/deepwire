@@ -1,0 +1,40 @@
+{
+  "concept": "py-variables",
+  "version": 1,
+  "teaches": "A variable is a name label on an object; assignment binds, reassignment replaces (the old value is forgotten); a = 100 · b = a makes two labels on one object",
+  "clauses": [
+    {
+      "id": "assignment",
+      "kind": "textPresent",
+      "match": "x = 5",
+      "step": 1,
+      "note": "the assignment statement is shown"
+    },
+    {
+      "id": "reassignment",
+      "kind": "textPresent",
+      "match": "x = 7",
+      "step": 2,
+      "note": "reassignment shows the new value"
+    },
+    {
+      "id": "loop-5-before-7",
+      "kind": "loopOrder",
+      "a": {
+        "text": "x = 5"
+      },
+      "b": {
+        "text": "x = 7"
+      },
+      "note": "the loop binds 5 before rebinding to 7 — replacement, not accumulation"
+    },
+    {
+      "id": "loop-y-label",
+      "kind": "loopWindow",
+      "match": "y = x",
+      "from": 0.55,
+      "to": 1,
+      "note": "the second label appears only after the value exists"
+    }
+  ]
+}

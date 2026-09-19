@@ -1,0 +1,48 @@
+{
+  "concept": "py-oop",
+  "version": 1,
+  "teaches": "A class is a blueprint; __init__ births instances with their card of attributes; methods act on the data; inheritance extends; super() calls the parent first",
+  "clauses": [
+    {
+      "id": "blueprint",
+      "kind": "textPresent",
+      "match": "class Robot:",
+      "step": 0,
+      "note": "the class definition"
+    },
+    {
+      "id": "init-birth",
+      "kind": "textPresent",
+      "match": "__init__",
+      "step": 1,
+      "note": "the constructor"
+    },
+    {
+      "id": "inheritance",
+      "kind": "textPresent",
+      "match": "الوراثة",
+      "step": 3,
+      "note": "inheritance is drawn"
+    },
+    {
+      "id": "super",
+      "kind": "textPresent",
+      "match": "super().__init__(name)",
+      "step": 4,
+      "note": "super() calls the parent constructor"
+    },
+    {
+      "id": "loop-r1-before-r2",
+      "kind": "loopOrder",
+      "a": {
+        "text": "r1",
+        "exact": true
+      },
+      "b": {
+        "text": "r2",
+        "exact": true
+      },
+      "note": "instances are born one at a time — r1 before r2 before r3"
+    }
+  ]
+}

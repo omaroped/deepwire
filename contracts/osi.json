@@ -1,0 +1,42 @@
+{
+  "concept": "osi",
+  "version": 1,
+  "teaches": "OSI is seven layers, one function each, numbered 7 (application) down to 1 (physical); data is encapsulated downward and decapsulated upward",
+  "clauses": [
+    {
+      "id": "layers-descend",
+      "kind": "textOrder",
+      "texts": [
+        {
+          "text": "7",
+          "exact": true
+        },
+        {
+          "text": "4",
+          "exact": true
+        },
+        {
+          "text": "1",
+          "exact": true
+        }
+      ],
+      "step": 0,
+      "note": "layer numbers descend the stack top-to-bottom (7 application above 1 physical)",
+      "axis": "y"
+    },
+    {
+      "id": "encapsulation",
+      "kind": "textPresent",
+      "match": "غلاف",
+      "step": 3,
+      "note": "each layer adds its own envelope on the way down"
+    },
+    {
+      "id": "decapsulation",
+      "kind": "textPresent",
+      "match": "التعرية (Decapsulation)",
+      "step": 4,
+      "note": "each layer strips its peer's envelope on the way up"
+    }
+  ]
+}

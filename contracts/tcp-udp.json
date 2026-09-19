@@ -1,0 +1,56 @@
+{
+  "concept": "tcp-udp",
+  "version": 1,
+  "teaches": "TCP opens with the three-way handshake (SYN seq=1000 → SYN-ACK seq=2000 ack=1001 → ACK ack=2001) — each reply departs exactly when its predecessor arrives; retransmission follows a timeout; UDP never waits",
+  "clauses": [
+    {
+      "id": "handshake-causal-chain",
+      "kind": "textOrder",
+      "texts": [
+        "SYN seq=1000",
+        "SYN-ACK",
+        "ACK ack=2001"
+      ],
+      "step": 1,
+      "note": "the three handshake messages stack in departure order — reading down is reading time",
+      "stepT": 1
+    },
+    {
+      "id": "syn",
+      "kind": "textPresent",
+      "match": "SYN seq=1000",
+      "step": 1,
+      "note": "the client's SYN carries seq=1000"
+    },
+    {
+      "id": "ack-lost",
+      "kind": "textPresent",
+      "match": "seq=2000 ✗",
+      "step": 2,
+      "note": "the second segment is lost"
+    },
+    {
+      "id": "no-retry-udp",
+      "kind": "textPresent",
+      "match": "ضاعت — ولا إعادة إرسال",
+      "step": 3,
+      "note": "UDP does not retransmit its loss"
+    },
+    {
+      "id": "loop-handshake-half",
+      "kind": "loopWindow",
+      "match": "SYN-ACK",
+      "from": 0,
+      "to": 0.5,
+      "note": "the loop's first half is the handshake"
+    },
+    {
+      "id": "loop-udp-half",
+      "kind": "loopWindow",
+      "match": "UDP",
+      "from": 0.5,
+      "to": 1,
+      "note": "the second half is the UDP stream — the two philosophies alternate"
+    }
+  ]
+}

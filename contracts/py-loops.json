@@ -1,0 +1,39 @@
+{
+  "concept": "py-loops",
+  "version": 1,
+  "teaches": "for sweeps iterables item by item; range(5) opens 0..4 (bound excluded); while tests before each cycle; continue jumps and break stops; the else runs only when no break fired",
+  "clauses": [
+    {
+      "id": "range",
+      "kind": "textPresent",
+      "match": "range(5)",
+      "step": 1,
+      "note": "the range factory"
+    },
+    {
+      "id": "bound-excluded",
+      "kind": "textPresent",
+      "match": "الحد مستثنى",
+      "step": 1,
+      "note": "the excluded bound is stated"
+    },
+    {
+      "id": "break",
+      "kind": "textPresent",
+      "match": "break",
+      "step": 3,
+      "note": "the break keyword"
+    },
+    {
+      "id": "loop-items-in-order",
+      "kind": "loopOrder",
+      "a": {
+        "text": "item = \"تمر\""
+      },
+      "b": {
+        "text": "item = \"هيل\""
+      },
+      "note": "the loop sweeps basket items in their iterable order"
+    }
+  ]
+}

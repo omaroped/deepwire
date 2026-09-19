@@ -1,0 +1,51 @@
+{
+  "concept": "subnetting",
+  "version": 1,
+  "teaches": "Borrowing host bits multiplies subnets and divides size; addresses are conserved (4×64=256); two addresses per subnet are reserved; broadcast domains are isolated",
+  "clauses": [
+    {
+      "id": "conservation",
+      "kind": "textPresent",
+      "match": "4 × 64 = 256",
+      "step": 2,
+      "note": "address conservation: the parts sum back to the original"
+    },
+    {
+      "id": "division",
+      "kind": "textPresent",
+      "match": "256 ÷ 4 = 64",
+      "step": 2,
+      "note": "each subnet holds 64 addresses"
+    },
+    {
+      "id": "reserved",
+      "kind": "textPresent",
+      "match": "62 عنوانًا صالحًا",
+      "step": 3,
+      "note": "two reserved addresses leave 62 usable"
+    },
+    {
+      "id": "loop-full-before-split",
+      "kind": "loopOrder",
+      "a": {
+        "text": "1 × 256"
+      },
+      "b": {
+        "text": "64",
+        "exact": true
+      },
+      "note": "the loop shows the whole /24 first, then the divided subnets"
+    },
+    {
+      "id": "loop-64-late",
+      "kind": "loopWindow",
+      "match": {
+        "text": "64",
+        "exact": true
+      },
+      "from": 0.55,
+      "to": 1,
+      "note": "the smallest subnet appears in the final loop window"
+    }
+  ]
+}

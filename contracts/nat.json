@@ -1,0 +1,35 @@
+{
+  "concept": "nat",
+  "version": 1,
+  "teaches": "NAT maps many private addresses onto one public address using a port translation table; replies find their owner through the table; unsolicited packets are rejected",
+  "clauses": [
+    {
+      "id": "private-source",
+      "kind": "textPresent",
+      "match": "192.168.1.10:51723",
+      "step": 2,
+      "note": "the outgoing packet carries the private source before the gateway"
+    },
+    {
+      "id": "translated-source",
+      "kind": "textPresent",
+      "match": "203.0.113.7:40001",
+      "step": 2,
+      "note": "after the gateway the source is the public address with a table port"
+    },
+    {
+      "id": "table-port",
+      "kind": "textPresent",
+      "match": "40001",
+      "step": 3,
+      "note": "the reply is routed by its table port"
+    },
+    {
+      "id": "unsolicited-reject",
+      "kind": "textPresent",
+      "match": "لا مقابلة",
+      "step": 4,
+      "note": "the unsolicited packet has no table match and is rejected"
+    }
+  ]
+}

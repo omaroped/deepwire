@@ -1,0 +1,72 @@
+{
+  "concept": "dr-propulsion-choice",
+  "version": 1,
+  "teaches": "Propulsion is chosen backwards from weight: budget the grams first, then apply the 2:1 thrust-to-weight law (hover at half power leaves maneuver margin), balance KV against propeller size, and read the datasheet — bigger props pull more current",
+  "clauses": [
+    {
+      "id": "weight-budget",
+      "kind": "textPresent",
+      "match": "ميزانية الوزن",
+      "step": 0,
+      "note": "step 1: every gram is counted before choosing motor and props"
+    },
+    {
+      "id": "budget-numbers",
+      "kind": "textPresent",
+      "match": "500g",
+      "step": 0,
+      "note": "the frame/battery grams are on stage (Latin-stable token)"
+    },
+    {
+      "id": "two-to-one-law",
+      "kind": "textPresent",
+      "match": "قاعدة الضعف 2:1",
+      "step": 1,
+      "note": "step 2: thrust capacity = twice the all-up weight"
+    },
+    {
+      "id": "hover-margin",
+      "kind": "textPresent",
+      "match": "الهامش",
+      "step": 1,
+      "note": "hovering at half capacity leaves the other half for maneuvering and wind"
+    },
+    {
+      "id": "kv-balance",
+      "kind": "textPresent",
+      "match": "KV منخفض",
+      "step": 2,
+      "note": "low KV + big prop = torque and lift"
+    },
+    {
+      "id": "kv-high",
+      "kind": "textPresent",
+      "match": "KV عالٍ",
+      "step": 2,
+      "note": "high KV + small prop = speed — the two builds side by side"
+    },
+    {
+      "id": "propeller-law",
+      "kind": "textPresent",
+      "match": "الداتاشيت",
+      "step": 3,
+      "note": "step 4: the datasheet row gives thrust and current per prop size"
+    },
+    {
+      "id": "esc-servo",
+      "kind": "textPresent",
+      "match": "ESC 80–100A",
+      "step": 4,
+      "note": "step 5: a 70A motor pairs with an 80–100A ESC; the servo moves surfaces on PWM"
+    },
+    {
+      "id": "title-above-budget",
+      "kind": "geometry",
+      "a": { "text": "ميزانية الوزن" },
+      "b": { "text": "هيكل 500g" },
+      "rel": "above",
+      "step": 0,
+      "note": "the note card stacks its title above the numbers (top-to-bottom reading law)"
+    }
+  ]
+}

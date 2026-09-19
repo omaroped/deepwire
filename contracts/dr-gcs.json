@@ -1,0 +1,72 @@
+{
+  "concept": "dr-gcs",
+  "version": 1,
+  "teaches": "The ground control station: laptop + telemetry over USB, HUD readings (attitude, ground speed, battery), waypoint route planning around a no-fly zone with an RTL line home, open-source software, and the manual sticks as the safety valve",
+  "clauses": [
+    {
+      "id": "station-parts",
+      "kind": "textPresent",
+      "match": "مكونات المحطة",
+      "step": 0,
+      "note": "step 1: the station is a computer + air telemetry pair"
+    },
+    {
+      "id": "usb-link",
+      "kind": "textPresent",
+      "match": "USB",
+      "step": 0,
+      "note": "the ground telemetry unit connects over USB (Latin-stable token)"
+    },
+    {
+      "id": "hud-readings",
+      "kind": "textPresent",
+      "match": "قراءات الواجهة",
+      "step": 1,
+      "note": "step 2: the interface shows attitude, speeds and battery"
+    },
+    {
+      "id": "battery-bar",
+      "kind": "textPresent",
+      "match": "البطارية",
+      "step": 1,
+      "note": "the battery bar is one of the live readings"
+    },
+    {
+      "id": "route-planning",
+      "kind": "textPresent",
+      "match": "تخطيط المسار",
+      "step": 2,
+      "note": "step 3: waypoints connect as one line around the no-fly zone"
+    },
+    {
+      "id": "no-fly-zone",
+      "kind": "textPresent",
+      "match": "منطقة ممنوعة",
+      "step": 2,
+      "note": "the sensitive area the route must avoid"
+    },
+    {
+      "id": "home-below-nofly",
+      "kind": "geometry",
+      "a": { "text": "نقطة الإقلاع" },
+      "b": { "text": "منطقة ممنوعة" },
+      "rel": "below",
+      "step": 2,
+      "note": "on the map card the launch point sits below the no-fly ring (route bends around the ring, then returns home)"
+    },
+    {
+      "id": "open-source-sw",
+      "kind": "textPresent",
+      "match": "QGroundControl",
+      "step": 3,
+      "note": "step 4 names the open-source GCS suite (Latin-stable)"
+    },
+    {
+      "id": "manual-safety",
+      "kind": "textPresent",
+      "match": "اليدوي صمام الأمان",
+      "step": 4,
+      "note": "step 5: in an emergency the decision returns to the pilot's sticks"
+    }
+  ]
+}

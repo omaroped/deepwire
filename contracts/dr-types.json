@@ -1,0 +1,87 @@
+{
+  "concept": "dr-types",
+  "version": 1,
+  "teaches": "Three drone families with different philosophies: the multirotor lifts vertically and hovers precisely, the fixed-wing generates lift from its wing so it flies far longer, and VTOL combines both — family choice follows the mission",
+  "clauses": [
+    {
+      "id": "definition",
+      "kind": "textPresent",
+      "match": "بلا طيّار",
+      "step": 0,
+      "note": "step 1 opens with the definition: no pilot on board, flown wirelessly or autonomously"
+    },
+    {
+      "id": "multirotor-hover",
+      "kind": "textPresent",
+      "match": "متعدد المراوح",
+      "step": 1,
+      "note": "family 1: vertical lift and precise hover in tight spaces"
+    },
+    {
+      "id": "multirotor-hover-chip",
+      "kind": "textPresent",
+      "match": "تحويم",
+      "step": 1,
+      "note": "hover is the multirotor's signature capability on stage"
+    },
+    {
+      "id": "fixed-wing-lift",
+      "kind": "textPresent",
+      "match": "الجناح الثابت",
+      "step": 2,
+      "note": "family 2: lift is born on the wing itself during forward flight"
+    },
+    {
+      "id": "fixed-wing-endurance-chip",
+      "kind": "textPresent",
+      "match": "زمن طيران أطول",
+      "step": 2,
+      "note": "the endurance payoff chip rides with the fixed-wing step"
+    },
+    {
+      "id": "vtol-hybrid",
+      "kind": "textPresent",
+      "match": "الإقلاع العمودي VTOL",
+      "step": 3,
+      "note": "family 3: takes off like a helicopter, then flies like a fixed-wing"
+    },
+    {
+      "id": "uses-gallery",
+      "kind": "textPresent",
+      "match": "لكل مهمة عائلتها",
+      "step": 4,
+      "note": "the closing gallery maps each mission to its family"
+    },
+    {
+      "id": "loop-multi-window",
+      "kind": "loopWindow",
+      "match": "متعدد المراوح",
+      "from": 0,
+      "to": 0.33,
+      "note": "the multirotor owns the first third of the family cycle"
+    },
+    {
+      "id": "loop-fixed-window",
+      "kind": "loopWindow",
+      "match": "جناح ثابت",
+      "from": 0.4,
+      "to": 0.65,
+      "note": "the fixed-wing glides through the middle third only"
+    },
+    {
+      "id": "loop-vtol-window",
+      "kind": "loopWindow",
+      "match": "VTOL",
+      "from": 0.72,
+      "to": 0.98,
+      "note": "the VTOL transform owns the final third"
+    },
+    {
+      "id": "loop-family-order",
+      "kind": "loopOrder",
+      "a": "متعدد المراوح",
+      "b": "VTOL",
+      "note": "causality: the multirotor appears before the VTOL shift in the cycle"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 /* ============================================================
    M29 — Glossary & Terminology System
-   Every key term from all 45 concepts, grouped by module,
+   Every key term from every catalog concept, grouped by module,
    filterable by module + free-text search (AR + EN + Latin
    term). Arabic-first presentation:
    - AR mode: the Arabic definition leads; the Latin original

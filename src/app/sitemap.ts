@@ -2,8 +2,9 @@ import type { MetadataRoute } from "next";
 import { CONTENT_CONCEPT_IDS } from "@/content";
 
 /* ============================================================
-   M84 — sitemap: home + all 45 statically-generated concept
-   pages, Arabic-first canonical URLs.
+   M84 — sitemap: home + all statically-generated concept pages
+   (manifest-driven; count lives in docs/STATUS.generated.md),
+   Arabic-first canonical URLs.
    ============================================================ */
 
 export default function sitemap(): MetadataRoute.Sitemap {

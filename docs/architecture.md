@@ -6,7 +6,8 @@
 ## 1. What this is
 
 An Arabic-first, RTL-native learning platform teaching **Networking (15),
-Robotics (15), Python (15) = 45 animated concepts**, with three real
+Robotics (15), Python (15), Drones (17) = 62 animated concepts**
+(live counts: [`docs/STATUS.generated.md`](./STATUS.generated.md), never hand-typed), with three real
 interactive playgrounds (offline CPython via self-hosted Pyodide, Monaco,
 a network simulator), a grounded AI tutor, local-first analytics, a beta
 feedback pipeline, and a CI pipeline that mathematically gates every change:
@@ -45,7 +46,7 @@ src/
                               tutor grounding, sandbox
   stores/                     zustand stores (platform, progress, analytics — all
                               versioned persist: { version: 1, data })
-  app/                        routes: /, /concept/[id] (45 SSG), /audit (test-only
+  app/                        routes: /, /concept/[id] (62 SSG, manifest-driven), /audit (test-only
                               probe), /api/explain, /api/feedback, /offline
 ```
 
@@ -85,7 +86,7 @@ Every concept consists of exactly:
 | Scene labels (bilingual) | `.../<id>-labels.ts` | audit (AR+EN both audited) |
 | Ambient loop (480×270, SMIL) | `.../ambient/<module>/<id>-loop.tsx` | full-period audit, goldens, VLM sequences |
 | Quiz bank | `src/content/quizzes/**` | quiz engine + lab audit |
-| Teaching contract | `contracts/<id>.json` | **contract verifier — 45/45 required** |
+| Teaching contract | `contracts/<id>.json` | **contract verifier — every written contract must pass (45 today; 62 target in W1)** |
 | Golden frames | `tests/visual/goldens/<id>/*.png` | **visual regression — 0 drift** |
 | Registrations | eager + lazy registries | sync test + manifest gen |
 
@@ -108,7 +109,7 @@ inflated the audit to 3484 states, which is why this law exists).
 3. **Teaching-contract verifier** — `node tests/contracts/run-contracts.mjs`
    Probes the live artifact through the same freeze discipline and asserts the
    causal clauses in `contracts/*.json`: ordering, visibility windows,
-   monotonicity, geometry relations. 45/45 concepts, 0 failed clauses.
+   monotonicity, geometry relations. 45 written contracts, 197/197 clauses green at last run (live: docs/STATUS.generated.md).
 4. **Visual regression** — `bun run visual:regress`
    Re-captures the golden matrix and pixel-diffs against committed goldens
    (pixelmatch, noise floor 0.15%). Drift = fail; intentional drift is promoted

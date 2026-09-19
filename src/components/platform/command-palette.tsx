@@ -2,7 +2,7 @@
 
 /* ============================================================
    M28 — Search & Command Palette (cmdk + Radix Dialog)
-   - Searches modules, all 45 concepts (AR/EN + taglines),
+   - Searches modules, every catalog concept (AR/EN + taglines),
      and every key term (Latin term + bilingual glosses).
    - RTL discipline: panel anchors to the inline-START edge —
      physically the RIGHT side in RTL — and slides in from

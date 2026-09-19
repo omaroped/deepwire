@@ -128,7 +128,7 @@ export const MODULES: Record<ModuleId, ModuleDef> = {
    manual: six phases follow the source course's own
    system-by-system build order, ending in a single capstone
    where the complete aircraft comes alive. NOT a flat 5×3
-   grid: 2 + 3 + 3 + 3 + 3 + 3 = 17 concepts.
+   grid: 2 + 3 + 3 + 3 + 3 + 3 = 17 concepts in this module.
    ============================================================ */
   drones: {
     id: "drones",

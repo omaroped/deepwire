@@ -12,9 +12,9 @@ name: CI
 #                    (tsconfig.ci.json — src/ + tests/ + config;
 #                    env scaffolding under examples/ and skills/
 #                    is not platform code)
-#     4. build     — next build (52 routes incl. 45 SSG concepts)
+#     4. build     — next build (route count is manifest-driven — see docs/STATUS.generated.md)
 #     5. audit     — THE NON-NEGOTIABLE GATE: the deterministic
-#                    2340-state visual audit (bounds, text-overlap,
+#                    full-catalog deterministic audit (bounds, text-overlap,
 #                    page-errors, AR+EN) against the built artifact.
 #                    A regression that shifts a label by >2px or
 #                    overlaps any text pair NEVER ships.
@@ -38,7 +38,7 @@ concurrency:
 jobs:
   ci:
     runs-on: ubuntu-latest
-    # 180min: a 2-core shared runner executes the 2340-state scene audit
+    # 180min: a 2-core shared runner executes the full-catalog scene audit
     # roughly 2x slower than the reference machine (~27min) plus the
     # 184-state Pyodide lab audit — 90min cut it too close on first run.
     timeout-minutes: 180
@@ -81,7 +81,7 @@ jobs:
       - name: Production smoke
         run: bun run smoke:prod
 
-      - name: Deterministic scene audit (all 45 concepts, AR+EN)
+      - name: Deterministic scene audit (full catalog from manifest, AR+EN)
         # --workers=2: the proven memory-stable configuration (the default
         # 4 Chromium workers can OOM 7GB shared runners); direct node call
         # so the flag is guaranteed to reach the script.

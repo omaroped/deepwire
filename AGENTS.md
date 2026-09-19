@@ -1,6 +1,7 @@
 # DEEPWIRE عربي — Agent Progress Ledger
 
 > The Arabic-first, RTL-native, animation-driven learning platform.
+> **NUMBER POLICY:** milestone rows below record counts *as of their completion date*; live catalog/gate figures live only in `docs/STATUS.generated.md` (generated).
 > Constitution: `upload/DEEPWIRE-AGENT-PROMPT.md` · Master plan: `upload/DEEPWIRE-ARABIC-PLATFORM-PLAN.md`
 
 ## Stack

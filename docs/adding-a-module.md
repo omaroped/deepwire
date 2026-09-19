@@ -102,7 +102,7 @@ the new module purely from the data — no chrome edits.
 - The **manifest generator** fails if a seed/content/module reference is
   missing, duplicated, or AR/EN step counts diverge.
 - The **contract gate** fails if any manifest concept lacks a contract file
-  (45/45 → N/N coverage is enforced, not aspirational).
+  (catalog-complete coverage is enforced, not aspirational — see docs/STATUS.generated.md).
 - The **visual gate** fails if goldens are missing for any concept — new
   concepts must certify goldens in the same PR.
 

@@ -148,4 +148,44 @@ sampler (`bun run visual:sequence`) and the all-day round-robin
 - Add a concept or a module → `docs/adding-a-module.md`
 - Author or edit animations → `docs/animation-laws.md` (SMIL, audit, motion,
   theme laws)
-- The full milestone history lives in `AGENTS.md` and `worklog.md`.
+- The full milestone history lives in `LEDGER.md` and `worklog.md`; stable rules in `LAWS.md` (AGENTS.md is the index).
+
+## Mirror, evidence & release topology (S045)
+
+```mermaid
+graph TD
+    subgraph workstation["this workspace"]
+        WT[git repo · main + tags] --- EV[evidence<br/>tests/audit/reports<br/>canonical + LATEST.json]
+        WT --- TB[backup tarball<br/>download/deepwire-untracked-*.tgz]
+    end
+
+    subgraph providers["git providers (S041 — origin first, mirror second)"]
+        GH[GitHub origin<br/>branch protection S037<br/>title-lint · CI factory W1]
+        GL[GitLab/Bitbucket pull mirror<br/>provider diversity]
+        GH -.pull mirror.-> GL
+    end
+
+    subgraph cold["cold tier (S043 — monthly)"]
+        OS[object storage<br/>mirror tarball + object-lock]
+    end
+
+    subgraph cloud_evidence["evidence tiering (S017 — cloud half WAITING-HUMAN)"]
+        R2[R2/S3 lifecycle<br/>30d→IA · 90d→Archive]
+    end
+
+    ARCH[orphan branch<br/>archive/reports<br/>133 legacy runs] --> WT
+    EV -.rclone.-> R2
+    WT --push--> GH
+    GH --mirror clone verify S042--> GL
+    GL --monthly tarball--> OS
+
+    RUNNER[CI runner W1<br/>PR CI < 25 min · nightly full] --> GH
+    RELEASE[release protocol S060-S063<br/>rc tag + provenance] --> WT
+```
+
+- **Reading the diagram:** solid arrows = flows that exist today; dashed = configured or
+  queued. Evidence flows two directions: runs land in `tests/audit/reports/`, get
+  canonicalized per-SHA (ADR-0001), rotate locally, archive to the orphan branch, and
+  (once credentials exist) tier to object storage.
+- **Restoration:** any machine can reconstruct from (1) a provider clone, (2) the
+  cold tarball, or (3) the S003-class local tarball — drills in `docs/drills.md`.

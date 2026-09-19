@@ -6,3 +6,7 @@
 report dirs: 136
 goldens files: 0
 worktree size: 176M
+# Golden facts — S029 (2026-09-19)
+
+goldens dir: tests/visual/goldens — DOES NOT EXIST (D-004: pre-transfer set of 1,620 PNGs lost with the repo history; W1 regenerates via scripts/visual-capture.mjs)
+file count: 0 (expected post-W1: 2,232 = 62 concepts × 36 frames)

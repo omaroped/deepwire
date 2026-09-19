@@ -1,0 +1,7 @@
+# line-ending law (S029): no CRLF churn, PNGs are binary
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+*.db binary

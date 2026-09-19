@@ -1,0 +1,65 @@
+{
+  "concept": "dr-radio-link",
+  "version": 1,
+  "teaches": "RF is the widest bridge between ground and aircraft: two frequencies carry the link (2.4 GHz control, 5.8 GHz telemetry), antennas shape the range (directed beam versus spread omni), a second signal on the same channel breaks both waves, and the two-way split ends in FPV",
+  "clauses": [
+    {
+      "id": "rf-bridge",
+      "kind": "textPresent",
+      "match": "الراديو الرابط الأشيع",
+      "step": 0,
+      "note": "step 1: RF — the widest bridge between ground and aircraft"
+    },
+    {
+      "id": "rf-channel",
+      "kind": "textPresent",
+      "match": "قناة RF",
+      "step": 0,
+      "note": "the RF channel named on stage (Latin-stable)"
+    },
+    {
+      "id": "two-frequencies",
+      "kind": "textPresent",
+      "match": "الترددات ومعناها",
+      "step": 1,
+      "note": "step 2: two numbers — 2.4 and 5.8 GHz for the radio channels"
+    },
+    {
+      "id": "telemetry-band",
+      "kind": "textPresent",
+      "match": "تليترية · 5.8GHz",
+      "step": 1,
+      "note": "telemetry rides 5.8 GHz (Latin-stable)"
+    },
+    {
+      "id": "antennas-range",
+      "kind": "textPresent",
+      "match": "الهوائيات والمدى",
+      "step": 2,
+      "note": "step 3: a directed antenna is a cone of light toward the aircraft"
+    },
+    {
+      "id": "directed-vs-omni",
+      "kind": "textPresent",
+      "match": "موجّه",
+      "step": 2,
+      "note": "the directed antenna tag against the spread omni"
+    },
+    {
+      "id": "interference",
+      "kind": "textPresent",
+      "match": "التداخل",
+      "step": 3,
+      "note": "step 4: a second signal enters the channel and both waves break"
+    },
+    {
+      "id": "antenna-title-above",
+      "kind": "geometry",
+      "a": { "text": "الهوائيات والمدى" },
+      "b": { "text": "مخروط ضوء" },
+      "rel": "above",
+      "step": 2,
+      "note": "antenna card stacks title above its line (top-to-bottom reading law)"
+    }
+  ]
+}

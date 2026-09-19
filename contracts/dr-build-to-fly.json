@@ -1,0 +1,65 @@
+{
+  "concept": "dr-build-to-fly",
+  "version": 1,
+  "teaches": "Build paths to the sky: 3D printing lays the frame layer by layer, foam is cut by heat or laser, wood+fiberglass uses grain and carbon rods; GrabCAD hosts ~14 million designs; the complete architecture wires power (red) and commands (violet) — then all five systems come alive for takeoff",
+  "clauses": [
+    {
+      "id": "3d-printing",
+      "kind": "textPresent",
+      "match": "الطباعة ثلاثية الأبعاد",
+      "step": 0,
+      "note": "step 1: extruder printers build the frame layer over layer"
+    },
+    {
+      "id": "foam",
+      "kind": "textPresent",
+      "match": "الفلين",
+      "step": 1,
+      "note": "step 2: thermal or laser machines cut foam precisely"
+    },
+    {
+      "id": "wood-fiberglass",
+      "kind": "textPresent",
+      "match": "الخشب وفايبر جلاس",
+      "step": 1,
+      "note": "light wood along the grain plus carbon rods"
+    },
+    {
+      "id": "design-library",
+      "kind": "textPresent",
+      "match": "مكتبة التصاميم",
+      "step": 2,
+      "note": "step 3: ready designs for every family"
+    },
+    {
+      "id": "grabcad",
+      "kind": "textPresent",
+      "match": "GrabCAD",
+      "step": 2,
+      "note": "~14 million designs hosted (Latin-stable)"
+    },
+    {
+      "id": "architecture",
+      "kind": "textPresent",
+      "match": "أحمر: طاقة",
+      "step": 3,
+      "note": "step 4: the wire legend — red is power (violet is commands)"
+    },
+    {
+      "id": "takeoff",
+      "kind": "textPresent",
+      "match": "الطائرة جاهزة",
+      "step": 4,
+      "note": "step 5: all five systems run together — the aircraft is ready"
+    },
+    {
+      "id": "print-title-above",
+      "kind": "geometry",
+      "a": { "text": "الطباعة ثلاثية الأبعاد" },
+      "b": { "text": "طابعات البثق" },
+      "rel": "above",
+      "step": 0,
+      "note": "printing card stacks title above its line (top-to-bottom reading law)"
+    }
+  ]
+}

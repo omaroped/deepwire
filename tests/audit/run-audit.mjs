@@ -27,6 +27,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { execSync } from "node:child_process";
 
 const require = createRequire(import.meta.url);
 
@@ -219,11 +220,17 @@ const secs = ((Date.now() - t0) / 1000).toFixed(1);
 const byType = {};
 for (const v of violations) byType[v.type] = (byType[v.type] || 0) + 1;
 
-const reportDir = path.join(__dirname, "reports", `audit-${ts()}`);
+/* ADR-0001: every evidence file names the commit it proves. */
+let COMMIT = "nogit";
+try { COMMIT = execSync("git rev-parse HEAD", { cwd: path.join(__dirname, "..", "..") }).toString().trim(); } catch {}
+
+const result = violations.length === 0 ? "pass" : "fail";
+const dirName = `audit-${ts()}-${COMMIT.slice(0, 7)}-${result}`;
+const reportDir = path.join(__dirname, "reports", dirName);
 fs.mkdirSync(reportDir, { recursive: true });
 
 const jsonPath = path.join(reportDir, "report.json");
-fs.writeFileSync(jsonPath, JSON.stringify({ generatedAt: new Date().toISOString(), baseUrl: BASE_URL, concepts: CONCEPTS, langs: LANGS, stepT: STEP_TS, loopPhases: `${LOOP_PHASE_STEP}s×full-period`, totalStates: total, durationSec: Number(secs), violationCount: violations.length, byType, violations }, null, 2));
+fs.writeFileSync(jsonPath, JSON.stringify({ generatedAt: new Date().toISOString(), commit: COMMIT, baseUrl: BASE_URL, concepts: CONCEPTS, langs: LANGS, stepT: STEP_TS, loopPhases: `${LOOP_PHASE_STEP}s×full-period`, totalStates: total, durationSec: Number(secs), violationCount: violations.length, byType, violations }, null, 2));
 
 const lines = [];
 lines.push(`# M15 Deterministic Audit Report`);
@@ -276,5 +283,18 @@ if (violations.length) {
 }
 console.log(`  report: ${reportDir}`);
 console.log(`══════════════════════════════════════════════\n`);
+
+/* ADR-0001 / S018: LATEST.json pointer — consumers read the pointer, never glob. */
+fs.writeFileSync(
+  path.join(__dirname, "reports", "LATEST.json"),
+  JSON.stringify({ type: "audit", dir: dirName, commit: COMMIT, states: total, violations: violations.length, durationSec: Number(secs), generatedAt: new Date().toISOString() }, null, 2)
+);
+
+/* S016: rotation as the runner's final step (chores attached to rituals survive). */
+try {
+  execFileSync(process.execPath, [path.join(__dirname, "..", "..", "scripts", "rotate-reports.mjs")], { stdio: "inherit" });
+} catch (err) {
+  console.warn(`[audit] rotation failed (non-fatal): ${err.message}`);
+}
 
 process.exit(violations.length === 0 ? 0 : 1);

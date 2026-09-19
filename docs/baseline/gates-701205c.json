@@ -1,0 +1,92 @@
+[
+  {
+    "gate": "typecheck",
+    "status": "pass",
+    "seconds": 3,
+    "reason": ""
+  },
+  {
+    "gate": "lint",
+    "status": "pass",
+    "seconds": 23,
+    "reason": ""
+  },
+  {
+    "gate": "scan-smil",
+    "status": "fail",
+    "seconds": 0,
+    "reason": ""
+  },
+  {
+    "gate": "scan-swc-temps",
+    "status": "pass",
+    "seconds": 1,
+    "reason": ""
+  },
+  {
+    "gate": "test:lazy",
+    "status": "pass",
+    "seconds": 0,
+    "reason": ""
+  },
+  {
+    "gate": "ik:verify",
+    "status": "pass",
+    "seconds": 0,
+    "reason": ""
+  },
+  {
+    "gate": "validators",
+    "status": "pass",
+    "seconds": 0,
+    "reason": ""
+  },
+  {
+    "gate": "validators-drones-b",
+    "status": "pass",
+    "seconds": 0,
+    "reason": ""
+  },
+  {
+    "gate": "measure-initial-js",
+    "status": "pass",
+    "seconds": 0,
+    "reason": ""
+  },
+  {
+    "gate": "contracts",
+    "status": "pass_with_known_gap",
+    "seconds": 148,
+    "reason": "45/45 written contracts green (197/197 clauses); exit 1 = drones 0/17 (F2), fixed by W1"
+  },
+  {
+    "gate": "audit:labs",
+    "status": "pass",
+    "seconds": 231,
+    "reason": ""
+  },
+  {
+    "gate": "test:pwa",
+    "status": "pass",
+    "seconds": 14,
+    "reason": ""
+  },
+  {
+    "gate": "test:pyodide-offline",
+    "status": "pass",
+    "seconds": 55,
+    "reason": ""
+  },
+  {
+    "gate": "visual:regress",
+    "status": "blocked",
+    "seconds": 0,
+    "reason": "D-004 goldens lost in transfer; W1 regenerates"
+  },
+  {
+    "gate": "audit",
+    "status": "pass",
+    "seconds": 4085,
+    "reason": "canonical run audit-20260919-171147-701205c-pass: 8928 states, 0 violations (evidence: canonical/701205c/)"
+  }
+]

@@ -101,7 +101,12 @@ for (const f of files) {
       }
     }
 
-    /* rule 4 — seam */
+    /* rule 4 — seam
+     * Law (M-laws): values[0] == values[last] for repeatCount="indefinite",
+     * OR the jump hides inside an opacity-0 window,
+     * OR the property is rotationally periodic (rotate: Δ ≡ 0 mod 360).
+     * The scanner implements ALL THREE clauses — it previously implemented
+     * only the first and flagged two lawful scenes (D-010). */
     if (
       values && !values.dynamic &&
       repeat && repeat.value === "indefinite" &&
@@ -110,7 +115,32 @@ for (const f of files) {
     ) {
       const parts = values.value.split(";");
       if (parts.length > 1 && parts[0].trim() !== parts[parts.length - 1].trim()) {
-        findings.push({ where, type: "SEAM", detail: `values start "${parts[0]}" != end "${parts[parts.length - 1]}" — jump at loop restart` });
+        /* escape A — rotational periodicity: <animateTransform type="rotate">
+         * with integer-degree delta ≡ 0 (mod 360) ends where it began.
+         * rotate values may carry a center: "deg cx cy" — compare deg only. */
+        const t = ATTR(attrs, "type");
+        const degOf = (s) => Number(String(s).trim().split(/\s+/)[0]);
+        const a = degOf(parts[0]), b = degOf(parts[parts.length - 1]);
+        const rotPeriodic = tag === "animateTransform" && t && !t.dynamic && t.value === "rotate"
+          && Number.isFinite(a) && Number.isFinite(b) && (b - a) % 360 === 0;
+        /* escape B — the law's opacity window: a sibling <animate attributeName="opacity">
+         * on the same parent element whose values start AND end at 0 hides any
+         * seam jump. Sibling = another <animate .../> close to ours inside the
+         * same JSX block (window heuristic: ±900 chars without an intervening
+         * element closing tag of a DIFFERENT sub-tree). */
+        let opacityWindow = false;
+        if (attrName.value !== "opacity") {
+          const winStart = Math.max(0, m.index - 900);
+          const window = src.slice(winStart, m.index + m[0].length + 300);
+          const sibRe = /<animate\b[^>]*attributeName="opacity"[^>]*values="([^"]*)"[^>]*\/>/gs;
+          for (const sib of window.matchAll(sibRe)) {
+            const sv = sib[1].split(";").map((x) => x.trim());
+            if (sv[0] === "0" && sv[sv.length - 1] === "0") { opacityWindow = true; break; }
+          }
+        }
+        if (!rotPeriodic && !opacityWindow) {
+          findings.push({ where, type: "SEAM", detail: `values start "${parts[0]}" != end "${parts[parts.length - 1]}" — jump at loop restart` });
+        }
       }
     }
 

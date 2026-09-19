@@ -24,3 +24,13 @@
 - Cloud tiering (rclone → R2/S3 with lifecycle rules) remains WAITING-HUMAN (S017):
   no credentials exist in this environment. Until then the 3-2-1 rule is 1.5-1-1:
   working tree + git history + tarball, all on one machine.
+
+## 2026-09-19 — S065 loss-simulation drill (local topology)
+
+| drill | scenario | result | time |
+|---|---|---|---|
+| S065 (full) | scratch clone → delete `tests/audit/reports/` entirely → `bun install --frozen-lockfile` → restore from `download/deepwire-untracked-2026-09-19.tgz` → prove the contracts gate end-to-end from the drill clone | 135 dirs restored; gate 45/45 + 197/197 from the drill clone | **8 s restore · 171 s end-to-end** (budget 30 min) |
+
+Scope note: mirror network (S041) and cold copy (S043) do not exist yet — the drill
+exercises the tarball tier only. Re-run after they land; the plan's < 30 min line
+already has 200× headroom.

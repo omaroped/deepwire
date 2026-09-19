@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-09-07T22:49:47.510Z",
   "generator": "scripts/gen-concept-manifest.ts",
+  "deterministic": true,
   "moduleIds": [
     "networking",
     "robotics",

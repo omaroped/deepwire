@@ -109,8 +109,11 @@ if (problems.length) {
 }
 
 const manifest = {
-  generatedAt: new Date().toISOString(),
+  /* D-011: the wall-clock timestamp broke the freshness gate (gates:fast
+     requires byte-identical re-runs of generated files). generatedAt is
+     gone; provenance lives in this file's git history (ADR-0001). */
   generator: "scripts/gen-concept-manifest.ts",
+  deterministic: true,
   moduleIds: MODULE_IDS as unknown as string[],
   conceptCount: concepts.length,
   concepts,

@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-08-31T20:08:43.240Z",
+  "baseUrl": "http://localhost:3100",
+  "conceptsTotal": 46,
+  "contractsVerified": 1,
+  "missingContracts": [],
+  "orphanContracts": [],
+  "clausesRun": 2,
+  "clausesPassed": 1,
+  "clausesFailed": 1,
+  "durationSec": 1.4,
+  "loopSamples": 24,
+  "failures": [
+    {
+      "concept": "demo-scaffold",
+      "clause": "scaffold-title",
+      "kind": "textPresent",
+      "detail": "text \"مفهوم تجريبي: التوليف الآلي\" not visible at ar:0:0.5",
+      "evidence": [
+        "DWG NET-NEW · DEMO-SCAFFOLD",
+        "الجهاز أ",
+        "الجهاز ب",
+        "الخطوة ١: المقدمة"
+      ]
+    }
+  ]
+}

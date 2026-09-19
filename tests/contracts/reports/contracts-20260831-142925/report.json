@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-08-31T14:29:25.279Z",
+  "baseUrl": "http://localhost:3100",
+  "conceptsTotal": 45,
+  "contractsVerified": 45,
+  "missingContracts": [],
+  "orphanContracts": [],
+  "clausesRun": 197,
+  "clausesPassed": 195,
+  "clausesFailed": 2,
+  "durationSec": 153.4,
+  "loopSamples": 24,
+  "failures": [
+    {
+      "concept": "py-operators",
+      "clause": "loop-plus-before-floor",
+      "kind": "loopOrder",
+      "detail": "causal order violated: a first at 0.00, b first at 0.00 (a must precede b)"
+    },
+    {
+      "concept": "py-tuples",
+      "clause": "loop-pack-before-unpack",
+      "kind": "loopOrder",
+      "detail": "causal order violated: a first at 0.00, b first at 0.00 (a must precede b)"
+    }
+  ]
+}

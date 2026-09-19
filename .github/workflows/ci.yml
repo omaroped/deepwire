@@ -1,0 +1,99 @@
+name: CI
+
+# ============================================================
+#   M85 — Continuous Integration gate for DeepWire عربي
+#
+#   Every push + PR must pass, in order:
+#     1. install   — bun (the repo's lockfile is bun.lock;
+#                    npm ci requires package-lock.json which
+#                    this repo does not track)
+#     2. lint      — ESLint (zero warnings tolerated)
+#     3. typecheck — tsc --noEmit over the app surface
+#                    (tsconfig.ci.json — src/ + tests/ + config;
+#                    env scaffolding under examples/ and skills/
+#                    is not platform code)
+#     4. build     — next build (52 routes incl. 45 SSG concepts)
+#     5. audit     — THE NON-NEGOTIABLE GATE: the deterministic
+#                    2340-state visual audit (bounds, text-overlap,
+#                    page-errors, AR+EN) against the built artifact.
+#                    A regression that shifts a label by >2px or
+#                    overlaps any text pair NEVER ships.
+#     6. lab audit — 184 lab states (network/python/robotics +
+#                    tutor) with real Pyodide execution.
+#
+#   Deploy: Vercel (vercel.json) — see AGENTS.md "Launch & packaging
+#   laws". NEXT_PUBLIC_SITE_URL must be set in the Vercel project
+#   env for correct OG/canonical/sitemap URLs.
+# ============================================================
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    # 180min: a 2-core shared runner executes the 2340-state scene audit
+    # roughly 2x slower than the reference machine (~27min) plus the
+    # 184-state Pyodide lab audit — 90min cut it too close on first run.
+    timeout-minutes: 180
+    env:
+      AUDIT_BASE_URL: http://localhost:3100
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: bunx playwright install --with-deps chromium
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Typecheck
+        run: bunx tsc --noEmit -p tsconfig.ci.json
+
+      - name: Build
+        run: bun run build
+
+      - name: Start production server
+        run: |
+          PORT=3100 NODE_ENV=production nohup bun .next/standalone/server.js > server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3100/ > /dev/null; then echo "server up"; exit 0; fi
+            sleep 1
+          done
+          echo "server failed to boot"; cat server.log; exit 1
+
+      - name: Bundle budget gate (initial JS < 200KB gz)
+        run: bun scripts/measure-initial-js.mjs
+
+      - name: Production smoke
+        run: bun run smoke:prod
+
+      - name: Deterministic scene audit (all 45 concepts, AR+EN)
+        # --workers=2: the proven memory-stable configuration (the default
+        # 4 Chromium workers can OOM 7GB shared runners); direct node call
+        # so the flag is guaranteed to reach the script.
+        run: node tests/audit/run-audit.mjs --all --workers=2
+
+      - name: Lab audit (184 states, real Pyodide)
+        run: bun run audit:labs
+
+      - name: Upload audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-reports
+          path: tests/audit/reports/
+          retention-days: 14

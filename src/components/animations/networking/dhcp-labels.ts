@@ -1,0 +1,103 @@
+/* ============================================================
+   M37 — DHCP scene labels (bilingual contract)
+   ============================================================ */
+
+export interface DhcpLabels {
+  title: string;
+  guestHint: string;
+  idCard: string;
+  ipRow: string;
+  maskRow: string;
+  serverRow: string;
+  empty: string;
+  guestQ: string;
+  guestA: string;
+  discoverHint: string;
+  broadcast: string;
+  srcField: string;
+  dstField: string;
+  offerHint: string;
+  offerBundle: string;
+  bundleAddress: string;
+  bundleMask: string;
+  bundleGateway: string;
+  bundleDns: string;
+  bundleLease: string;
+  requestHint: string;
+  requestChip: string;
+  ackChip: string;
+  leaseOfficial: string;
+  renewHint: string;
+  leaseLabel: string;
+  t1Mark: string;
+  renewAsk: string;
+  poolReturn: string;
+  poolChip: string;
+}
+
+export const DHCP_SCENE_LABELS: Record<"ar" | "en", DhcpLabels> = {
+  ar: {
+    title: "التهيئة الآلية للعناوين DHCP",
+    guestHint: "ضيف جديد بلا شيء: لا عنوان، ولا قناع، ولا يعرف مكان الخادم",
+    idCard: "بطاقة الهوية",
+    ipRow: "عنوان IP",
+    maskRow: "القناع",
+    serverRow: "الخادم",
+    empty: "فارغ",
+    guestQ: "كيف يسأل من لا عنوان له؟",
+    guestA: "الإجابة في الرسالة التالية…",
+    discoverHint: "كيف يسأل من لا عنوان له؟ يبثّ إلى الجميع — والمصدر أصفار",
+    broadcast: "بثّ إلى 255.255.255.255",
+    srcField: "المصدر",
+    dstField: "الوجهة",
+    offerHint: "من عمق الشبكة يجيء العرض — باقة كاملة سطرًا سطرًا",
+    offerBundle: "باقة العرض (Offer)",
+    bundleAddress: "العنوان: 192.168.1.50",
+    bundleMask: "القناع: 255.255.255.0",
+    bundleGateway: "البوابة: 192.168.1.1",
+    bundleDns: "DNS: 8.8.8.8 · 1.1.1.1",
+    bundleLease: "مدة الإيجار: 24 ساعة",
+    requestHint: "القبول يُعلَن بثًّا، فيأتي الإقرار — والإيجار صار رسميًا",
+    requestChip: "REQUEST · أقبل العرض",
+    ackChip: "ACK · الإيجار مثبَّت",
+    leaseOfficial: "الإيجار رسمي: 192.168.1.50",
+    renewHint: "الإيجار ينقص — وعند منتصفه يبادر الجهاز بطلب التجديد",
+    leaseLabel: "إيجار 24 ساعة",
+    t1Mark: "T1 · منتصف المدة",
+    renewAsk: "طلب تجديد هادئ",
+    poolReturn: "لو غادرتم مبكرًا — عاد العنوان إلى المجموعة",
+    poolChip: "مجموعة العناوين",
+  },
+  en: {
+    title: "Dynamic Host Configuration (DHCP)",
+    guestHint: "a new guest with nothing: no address, no mask, no idea where the server is",
+    idCard: "identity card",
+    ipRow: "IP address",
+    maskRow: "mask",
+    serverRow: "server",
+    empty: "empty",
+    guestQ: "How can the address-less even ask?",
+    guestA: "The answer rides the next message…",
+    discoverHint: "how can the address-less ask? Broadcast to everyone — source all zeros",
+    broadcast: "broadcast to 255.255.255.255",
+    srcField: "Source",
+    dstField: "Destination",
+    offerHint: "from deep in the network comes the Offer — a full bundle, line by line",
+    offerBundle: "the Offer bundle",
+    bundleAddress: "Address: 192.168.1.50",
+    bundleMask: "Mask: 255.255.255.0",
+    bundleGateway: "Gateway: 192.168.1.1",
+    bundleDns: "DNS: 8.8.8.8 · 1.1.1.1",
+    bundleLease: "Lease: 24 hours",
+    requestHint: "acceptance is broadcast, the Acknowledgment returns — the lease is official",
+    requestChip: "REQUEST · I accept",
+    ackChip: "ACK · lease confirmed",
+    leaseOfficial: "Lease official: 192.168.1.50",
+    renewHint: "the lease drains — at its halfway mark the device quietly renews",
+    leaseLabel: "24-hour lease",
+    t1Mark: "T1 · halfway",
+    renewAsk: "a quiet renewal request",
+    poolReturn: "leave early — and the address returns to the pool",
+    poolChip: "address pool",
+  },
+};

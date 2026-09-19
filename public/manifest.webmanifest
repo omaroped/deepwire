@@ -1,0 +1,58 @@
+{
+  "name": "ديب وير — تعلَّم التقنية بالعربية",
+  "short_name": "ديب وير",
+  "description": "منصة تعليمية تفاعلية عربية: الشبكات والروبوتات وبايثون عبر رسوم متحركة دقيقة ومختبرات حيّة.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#F7F3EC",
+  "theme_color": "#F7F3EC",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "مختبر الشبكات",
+      "short_name": "الشبكات",
+      "description": "ابنِ حزمة وشاهدها تعبر الشبكة",
+      "url": "/?lab=network",
+      "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "ملعب بايثون",
+      "short_name": "بايثون",
+      "description": "نفِّذ بايثون حقيقية داخل المتصفح",
+      "url": "/?lab=python",
+      "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "ملعب الروبوتات",
+      "short_name": "الروبوتات",
+      "description": "اسحب الهدف وشاهد الذراع تحلّ الزوايا",
+      "url": "/?lab=robotics",
+      "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

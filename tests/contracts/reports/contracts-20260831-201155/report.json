@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-08-31T20:11:55.969Z",
+  "baseUrl": "http://localhost:3100",
+  "conceptsTotal": 46,
+  "contractsVerified": 1,
+  "missingContracts": [],
+  "orphanContracts": [],
+  "clausesRun": 2,
+  "clausesPassed": 2,
+  "clausesFailed": 0,
+  "durationSec": 1.5,
+  "loopSamples": 24,
+  "failures": []
+}

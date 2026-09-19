@@ -1,0 +1,400 @@
+"use client";
+
+/* ============================================================
+   M17 — App shell header
+   Logo · module tabs with live progress rings · coming-soon
+   tabs (honestly locked) · ع/EN + Paper/Terminal toggles ·
+   mobile drawer below lg.
+   ============================================================ */
+
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { Menu, Sun, Moon, Languages, Lock, Cpu, Bot, Network, Code2, Plane, X, Search, BookOpenText, FlaskConical, ChevronDown, BarChart3 } from "lucide-react";
+import { dict as getDict } from "@/lib/i18n/dictionaries";
+import { MODULES, MODULE_IDS, moduleSequence } from "@/content/modules";
+import { useLangStore, useThemeStore, useProgressStore, type ModuleId } from "@/stores/platform";
+import { LAB_METAS } from "@/lib/playground/meta";
+import type { LabId } from "@/lib/playground/types";
+
+const MODULE_ICONS = { network: Network, bot: Bot, code: Code2, plane: Plane } as const;
+const LAB_ICONS = { network: Network, bot: Bot, code: Code2 } as const;
+
+/* ---------- M85: hand-rolled labs menu (radix stays lazy) ---------- */
+
+function LabsMenu({
+  lang,
+  menuTitle,
+  menuDesc,
+  onOpenLab,
+}: {
+  lang: "ar" | "en";
+  menuTitle: string;
+  menuDesc: string;
+  onOpenLab: (labId: LabId) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  /* click-outside + Esc (lightweight stand-in for Radix dismiss) */
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={rootRef} className="relative hidden sm:block">
+      <button
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={menuTitle}
+        onClick={() => setOpen((v) => !v)}
+        className="flex h-10 items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-[var(--card)] px-2.5 text-[var(--ink-2)] transition-colors hover:text-[var(--ink)] sm:px-3"
+      >
+        <FlaskConical className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <span className="hidden text-[13px] font-semibold sm:block">{menuTitle}</span>
+        <ChevronDown
+          className="hidden h-3 w-3 shrink-0 opacity-60 transition-transform sm:block"
+          style={{ transform: open ? "rotate(180deg)" : undefined }}
+          aria-hidden="true"
+        />
+      </button>
+      {open ? (
+        <div
+          role="menu"
+          className="dw-pop-in absolute top-full z-50 mt-2 w-72 rounded-2xl border border-[var(--hairline)] bg-[var(--card)] p-1.5 shadow-xl end-0"
+        >
+          <p className="px-3 pb-1 pt-2 text-xs font-bold text-[var(--ink-3)]">{menuTitle}</p>
+          {LAB_METAS.map((lab) => {
+            const LabIcon = LAB_ICONS[lab.icon];
+            return (
+              <button
+                key={lab.id}
+                role="menuitem"
+                onClick={() => {
+                  setOpen(false);
+                  onOpenLab(lab.id);
+                }}
+                className="flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-start transition-colors hover:bg-[var(--panel)]"
+              >
+                <span
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-lg"
+                  style={{
+                    background: `color-mix(in srgb, var(--mod-${lab.moduleId}) 12%, transparent)`,
+                    color: `var(--mod-${lab.moduleId})`,
+                  }}
+                >
+                  <LabIcon className="h-4 w-4" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-bold text-[var(--ink)]">{lab.title[lang]}</span>
+                  <span className="block truncate text-[11px] leading-snug text-[var(--ink-3)]">{lab.tagline[lang]}</span>
+                </span>
+              </button>
+            );
+          })}
+          <div className="mx-2.5 my-1.5 h-px bg-[var(--hairline)]" />
+          <p className="px-3 pb-2 text-[10px] leading-relaxed text-[var(--ink-3)]">{menuDesc}</p>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export function Header({
+  active,
+  onModule,
+  onOpenPalette,
+  onOpenGlossary,
+  onOpenLab,
+  onOpenAnalytics,
+}: {
+  active: ModuleId;
+  onModule: (m: ModuleId) => void;
+  onOpenPalette: () => void;
+  onOpenGlossary: () => void;
+  onOpenLab: (labId: LabId) => void;
+  onOpenAnalytics: () => void;
+}) {
+  const lang = useLangStore((s) => s.lang);
+  const setLang = useLangStore((s) => s.setLang);
+  const theme = useThemeStore((s) => s.theme);
+  const toggleTheme = useThemeStore((s) => s.toggle);
+  const seen = useProgressStore((s) => s.seen);
+  const d = getDict(lang);
+  const [drawer, setDrawer] = useState(false);
+
+  const Ring = (m: ModuleId) => {
+    const ids = moduleSequence(m);
+    let n = 0;
+    for (const id of ids) if (seen[id]) n++;
+    const R = 9;
+    const C = 2 * Math.PI * R;
+    const pct = n / ids.length;
+    const Icon = MODULE_ICONS[MODULES[m].icon];
+    return (
+      <span className="relative grid h-6 w-6 shrink-0 place-items-center" aria-hidden="true">
+        <svg width={24} height={24} viewBox="0 0 24 24" className="absolute inset-0">
+          <circle cx={12} cy={12} r={R} fill="none" stroke="var(--hairline)" strokeWidth={2.5} />
+          <circle
+            cx={12}
+            cy={12}
+            r={R}
+            fill="none"
+            stroke={`var(${MODULES[m].accentVar})`}
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            strokeDasharray={C}
+            strokeDashoffset={C * (1 - pct)}
+            style={{ transition: "stroke-dashoffset 0.6s cubic-bezier(0.16, 1, 0.3, 1)" }}
+            transform="rotate(-90 12 12)"
+          />
+        </svg>
+        <Icon className="h-3 w-3" style={{ color: `var(${MODULES[m].accentVar})` }} />
+        <span className="sr-only">{`${n} ${d.journey.conceptsSeen}`}</span>
+      </span>
+    );
+  };
+
+  const comingSoon = [
+    { label: d.nav.security, icon: Lock },
+    { label: d.nav.linux, icon: Cpu },
+    { label: d.nav.cloud, icon: Network },
+    { label: d.nav.databases, icon: Lock },
+  ];
+  /* four live tabs: keep ONE locked teaser on desktop so the row
+     stays inside the 390px frame budget (mobile drawer keeps all) */
+  const comingSoonDesktop = comingSoon.slice(0, 1);
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-[var(--hairline)] bg-[var(--bg)]/92 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
+        {/* logo */}
+        <button
+          onClick={() => onModule("networking")}
+          className="flex shrink-0 items-center gap-2.5"
+          aria-label={d.nav.home}
+        >
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--ink)] text-[var(--bg)]">
+            <span className="font-mono text-sm font-bold">DW</span>
+          </span>
+          <span className="hidden font-serif text-lg font-bold text-[var(--ink)] sm:block">
+            {lang === "ar" ? "ديب وير" : "DeepWire"}
+          </span>
+        </button>
+
+        {/* desktop tabs */}
+        <nav className="hidden flex-1 items-center gap-1 lg:flex" aria-label={d.nav.home}>
+          {MODULE_IDS.map((m) => {
+            const isActive = m === active;
+            return (
+              <button
+                key={m}
+                onClick={() => onModule(m)}
+                aria-current={isActive ? "page" : undefined}
+                className={`flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-bold transition-colors ${
+                  isActive ? "bg-[var(--panel)] text-[var(--ink)]" : "text-[var(--ink-2)] hover:bg-[var(--panel)]/60 hover:text-[var(--ink)]"
+                }`}
+              >
+                {Ring(m)}
+                {MODULES[m][lang === "ar" ? "title" : "titleEn"]}
+              </button>
+            );
+          })}
+          <span className="mx-1 h-5 w-px bg-[var(--hairline)]" />
+          {comingSoonDesktop.map((t) => (
+            <span
+              key={t.label}
+              className="flex cursor-not-allowed items-center gap-1.5 rounded-full px-3 py-2 text-sm text-[var(--ink-3)]"
+              title={d.common.soon}
+            >
+              <Lock className="h-3 w-3" />
+              {t.label}
+            </span>
+          ))}
+        </nav>
+
+        {/* toggles — M95 note: the four surface triggers (labs/search/glossary/
+            analytics) collapse below sm because the mobile drawer carries
+            them all; the row stays 18px inside the 390px frame */}
+        <div className="ms-auto flex items-center gap-1 sm:gap-1.5 lg:ms-0 lg:gap-1">
+          {/* M77/M85: playgrounds trigger (hand-rolled menu) */}
+          <LabsMenu lang={lang} menuTitle={d.labs.menuTitle} menuDesc={d.labs.menuDesc} onOpenLab={onOpenLab} />
+          {/* M28: search & command palette trigger (drawer carries it < sm) */}
+          <button
+            onClick={onOpenPalette}
+            aria-label={d.palette.open}
+            aria-keyshortcuts="Meta+K Control+K"
+            className="group hidden h-10 items-center gap-2 rounded-full border border-[var(--hairline)] bg-[var(--card)] px-3 text-[var(--ink-3)] transition-colors hover:text-[var(--ink)] sm:flex"
+          >
+            <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="hidden text-[13px] font-semibold sm:block">{d.palette.searchPlaceholder}</span>
+            <span className="dw-kbd hidden !h-6 !min-w-[2rem] sm:inline-flex" aria-hidden="true">
+              ⌘K
+            </span>
+          </button>
+          {/* M29: glossary trigger (drawer carries it < sm) */}
+          <button
+            onClick={onOpenGlossary}
+            aria-label={d.glossary.open}
+            className="hidden h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)] sm:grid"
+          >
+            <BookOpenText className="h-[18px] w-[18px]" aria-hidden="true" />
+          </button>
+          {/* M82: analytics dashboard trigger (drawer carries it < sm) */}
+          <button
+            onClick={onOpenAnalytics}
+            aria-label={d.analytics.open}
+            title={d.analytics.open}
+            className="hidden h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)] sm:grid"
+          >
+            <BarChart3 className="h-[18px] w-[18px]" aria-hidden="true" />
+          </button>
+          <button
+            onClick={() => setLang(lang === "ar" ? "en" : "ar")}
+            aria-label={lang === "ar" ? "Switch to English" : "التبديل إلى العربية"}
+            className="grid h-10 w-10 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-sm font-bold text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+          >
+            {lang === "ar" ? "EN" : "ع"}
+          </button>
+          <button
+            onClick={toggleTheme}
+            aria-label={lang === "ar" ? "تبديل السمة" : "Toggle theme"}
+            aria-pressed={theme === "terminal"}
+            className="grid h-10 w-10 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+          >
+            <span key={theme} className="dw-pop-in grid place-items-center">
+              {theme === "paper" ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
+            </span>
+          </button>
+          <button
+            onClick={() => setDrawer(true)}
+            aria-label={d.nav.home}
+            className="grid h-10 w-10 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] lg:hidden"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+
+      {/* mobile drawer (M85: CSS enter transition; M95: portaled to body —
+          the header's backdrop-blur is a containing block for fixed children,
+          which anchored bottom-0 to the HEADER box and pushed the sheet
+          off-screen on phones) */}
+      {drawer && typeof document !== "undefined" ? (
+        createPortal(
+          <>
+            <div
+              className="dw-fade fixed inset-0 z-50 bg-black/40 lg:hidden"
+              onClick={() => setDrawer(false)}
+            />
+            <div
+              className="dw-sheet-up fixed inset-x-0 bottom-0 z-50 max-h-[calc(100dvh_-_2.5rem)] overflow-y-auto rounded-t-3xl border-t border-[var(--hairline)] bg-[var(--card)] p-5 pb-8 lg:hidden"
+              role="dialog"
+              aria-modal="true"
+            >
+              <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-[var(--hairline)]" />
+              <div className="flex items-center justify-between">
+                <h2 className="font-serif text-lg font-bold">{lang === "ar" ? "الوحدات" : "Modules"}</h2>
+                <button onClick={() => setDrawer(false)} aria-label={d.common.close} className="grid h-9 w-9 place-items-center rounded-full border border-[var(--hairline)]">
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="mt-3 space-y-2">
+                {MODULE_IDS.map((m) => (
+                  <button
+                    key={m}
+                    onClick={() => {
+                      onModule(m);
+                      setDrawer(false);
+                    }}
+                    className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-[15px] font-bold transition-colors ${
+                      m === active ? "bg-[var(--panel)] text-[var(--ink)]" : "text-[var(--ink-2)]"
+                    }`}
+                  >
+                    {Ring(m)}
+                    {MODULES[m][lang === "ar" ? "title" : "titleEn"]}
+                  </button>
+                ))}
+              </div>
+              <div className="mt-4 space-y-2">
+                <button
+                  onClick={() => {
+                    onOpenLab("network");
+                    setDrawer(false);
+                  }}
+                  className="flex w-full items-center gap-3 rounded-xl bg-[var(--panel)] px-4 py-3 text-start text-[15px] font-bold text-[var(--ink)]"
+                >
+                  <span className="grid h-8 w-8 place-items-center rounded-lg border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)]">
+                    <FlaskConical className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  {d.labs.menuTitle}
+                </button>
+                <button
+                  onClick={() => {
+                    onOpenPalette();
+                    setDrawer(false);
+                  }}
+                  className="flex w-full items-center gap-3 rounded-xl bg-[var(--panel)] px-4 py-3 text-start text-[15px] font-bold text-[var(--ink)]"
+                >
+                  <span className="grid h-8 w-8 place-items-center rounded-lg border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)]">
+                    <Search className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  {d.palette.open}
+                </button>
+                <button
+                  onClick={() => {
+                    onOpenGlossary();
+                    setDrawer(false);
+                  }}
+                  className="flex w-full items-center gap-3 rounded-xl bg-[var(--panel)] px-4 py-3 text-start text-[15px] font-bold text-[var(--ink)]"
+                >
+                  <span className="grid h-8 w-8 place-items-center rounded-lg border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)]">
+                    <BookOpenText className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  {d.glossary.open}
+                </button>
+                <button
+                  onClick={() => {
+                    onOpenAnalytics();
+                    setDrawer(false);
+                  }}
+                  className="flex w-full items-center gap-3 rounded-xl bg-[var(--panel)] px-4 py-3 text-start text-[15px] font-bold text-[var(--ink)]"
+                >
+                  <span className="grid h-8 w-8 place-items-center rounded-lg border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)]">
+                    <BarChart3 className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  {d.analytics.open}
+                </button>
+              </div>
+              <div className="mt-4 border-t border-[var(--hairline)] pt-4">
+                <div className="grid grid-cols-2 gap-2">
+                  {comingSoon.map((t) => (
+                    <span key={t.label} className="flex items-center gap-2 rounded-xl bg-[var(--panel)] px-3 py-2.5 text-sm text-[var(--ink-3)]">
+                      <Lock className="h-3 w-3" />
+                      {t.label}
+                      <span className="ms-auto text-[10px]">{d.common.soon}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </>,
+          document.body
+        )
+      ) : null}
+    </header>
+  );
+}
+
+export { Languages };

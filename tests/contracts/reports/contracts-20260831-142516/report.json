@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-08-31T14:25:16.650Z",
+  "baseUrl": "http://localhost:3100",
+  "conceptsTotal": 45,
+  "contractsVerified": 45,
+  "missingContracts": [],
+  "orphanContracts": [],
+  "clausesRun": 197,
+  "clausesPassed": 189,
+  "clausesFailed": 8,
+  "durationSec": 113.3,
+  "loopSamples": 24,
+  "failures": [
+    {
+      "concept": "subnetting",
+      "clause": "loop-full-before-split",
+      "kind": "loopOrder",
+      "detail": "causal order violated: a first at 0.04, b first at 0.00 (a must precede b)"
+    },
+    {
+      "concept": "subnetting",
+      "clause": "loop-64-late",
+      "kind": "loopWindow",
+      "detail": "visibility window [0.00, 1.00] escapes declared [0.6, 1] (fractions)"
+    },
+    {
+      "concept": "tcp-udp",
+      "clause": "handshake-causal-chain",
+      "kind": "textOrder",
+      "detail": "missing texts at ar:1:1: \"SYN-ACK\" | \"ACK ack=2001\"",
+      "evidence": [
+        "DWG NET-11 · TCP/UDP",
+        "TCP مقابل UDP",
+        "العميل",
+        "الخادم",
+        "SYN seq=1000"
+      ]
+    },
+    {
+      "concept": "tls",
+      "clause": "ecdhe-shared",
+      "kind": "textPresent",
+      "detail": "text \"g^ab\" not visible at ar:2:0.5",
+      "evidence": [
+        "DWG NET-13 · TLS 1.3",
+        "أمان طبقة النقل TLS",
+        "التبادل الإيمائي — المفتاح المشترك يتكوّن عند الطرفين معًا",
+        "مفتاح خاص a",
+        "يُرسل: A = g^a",
+        "مفتاح خاص b",
+        "يُرسل: B = g^b",
+        "A = g^a",
+        "B = g^b",
+        "المفتاح لم يعبر الأسلاك قط"
+      ]
+    },
+    {
+      "concept": "rb-origins",
+      "clause": "unimate-1961",
+      "kind": "textPresent",
+      "detail": "text \"Unimate · 1961\" not visible at ar:4:0.5",
+      "evidence": [
+        "DWG RBT-01 · ROBOT ORIGINS",
+        "ما هو الروبوت؟",
+        "R.U.R.",
+        "1920",
+        "41 عامًا",
+        "من مسرحية براغ إلى خط إنتاج في نيوجيرسي — الفكرة انتظرت التقنية"
+      ]
+    },
+    {
+      "concept": "py-variables",
+      "clause": "loop-y-label",
+      "kind": "loopWindow",
+      "detail": "visibility window [0.58, 0.96] escapes declared [0.4, 0.85] (fractions)"
+    },
+    {
+      "concept": "py-operators",
+      "clause": "loop-plus-before-floor",
+      "kind": "loopOrder",
+      "detail": "causal order violated: a first at 0.00, b first at 0.00 (a must precede b)"
+    },
+    {
+      "concept": "py-tuples",
+      "clause": "loop-pack-before-unpack",
+      "kind": "loopOrder",
+      "detail": "causal order violated: a first at 0.00, b first at 0.00 (a must precede b)"
+    }
+  ]
+}

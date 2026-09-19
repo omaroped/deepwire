@@ -1,0 +1,510 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ============================================================
+   DEEPWIRE عربي — Design Token System (M02)
+   Paper (default) + Terminal themes. All colors are CSS variables.
+   NEVER hardcode hex inside SVG — scenes reference these tokens.
+   Theming flips data-theme on <html>; dark: variants are banned.
+   ============================================================ */
+
+@theme inline {
+  /* shadcn/ui contract mapped onto DeepWire tokens */
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--card);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-on);
+  --color-secondary: var(--panel);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--panel);
+  --color-muted-foreground: var(--ink-2);
+  --color-accent: var(--accent-tint);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: #ffffff;
+  --color-border: var(--hairline);
+  --color-input: var(--hairline);
+  --color-ring: var(--accent);
+
+  /* DeepWire semantic tokens */
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-hairline: var(--hairline);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-brand: var(--accent);
+  --color-brand-deep: var(--accent-deep);
+  --color-brand-tint: var(--accent-tint);
+  --color-net-green: var(--net-green);
+  --color-net-cyan: var(--net-cyan);
+  --color-net-amber: var(--net-amber);
+  --color-net-violet: var(--net-violet);
+  --color-net-pink: var(--net-pink);
+  --color-stage-bg: var(--stage-bg);
+  --color-stage-grid: var(--stage-grid);
+  --color-mod-networking: var(--mod-networking);
+  --color-mod-robotics: var(--mod-robotics);
+  --color-mod-python: var(--mod-python);
+  --color-mod-drones: var(--mod-drones);
+
+  /* Font slots (M03) */
+  --font-sans: var(--font-arabic), var(--font-latin), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-arabic-serif), var(--font-latin), serif;
+  --font-mono: var(--font-mono-latin), var(--font-arabic), ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Theme-independent module accents (M02.1)
+     drones: flight-ops violet — maximum hue separation from net
+     blue / robotics brown / python green and the coral --accent */
+  --mod-networking: #3e7cb1;
+  --mod-robotics: #8c6d46;
+  --mod-python: #4f7a52;
+  --mod-drones: #6d34c9;
+
+  /* Step 8 — module accents FOR TEXT: identical on paper (all pass
+     AA on light), brightened on terminal (base accents are 3.2–4.6:1
+     on warm black — below the 4.5:1 text floor; VLM caught mod-brown
+     labels reading as mud on dark). Non-text strokes keep the base
+     accents (3:1 non-text rule passes). */
+  --mod-networking-text: #3e7cb1;
+  --mod-robotics-text: #8c6d46;
+  --mod-python-text: #4f7a52;
+  /* 6.4–7.0:1 on paper surfaces — AA with margin */
+  --mod-drones-text: #6d34c9;
+
+  /* Motion tokens (M07) */
+  --dur-micro: 150ms;
+  --dur-standard: 250ms;
+  --dur-scene: 400ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- PAPER (light, default) ---------- */
+:root,
+[data-theme="paper"] {
+  color-scheme: light;
+  --bg: #f7f3ec;
+  --panel: #efe8db;
+  --card: #ffffff;
+  --hairline: #e5dfd3;
+
+  --ink: #1f1d1a;
+  --ink-2: #57534e;
+  --ink-3: #a8a29e;
+
+  --accent: #d97757;
+  --accent-deep: #c2543a;
+  --accent-tint: #f6e3db;
+  --accent-on: #ffffff;
+  --danger: #b3261e;
+
+  /* shell-syntax hues (small text ≥4.5:1 on card/stage) */
+  --net-green: #3d7a4e;
+  --net-cyan: #0e7490;
+  --net-amber: #a16207;
+  --net-violet: #6d28d9;
+  --net-pink: #be185d;
+
+  --stage-bg: #fcfaf5;
+  --stage-grid: rgba(31, 29, 26, 0.07);
+  --stage-ink: #1f1d1a;
+  --aura-a: rgba(217, 119, 87, 0.1);
+  --aura-b: rgba(62, 124, 177, 0.08);
+
+  /* Step 8 — scene depth & lighting tokens (paper: print-like,
+     shadows warm and restrained, glows read as soft ink halos) */
+  --stage-vignette: rgba(31, 29, 26, 0.055);
+  --shadow-scene: rgba(31, 29, 26, 0.17);
+  --glow-net: rgba(14, 116, 144, 0.32);
+  --glow-rb: rgba(140, 109, 70, 0.32);
+  --glow-py: rgba(79, 122, 82, 0.32);
+  --glow-drones: rgba(109, 52, 201, 0.34);
+  --glow-accent: rgba(217, 119, 87, 0.32);
+  --glow-green: rgba(61, 122, 78, 0.34);
+  --glow-amber: rgba(161, 98, 7, 0.34);
+  --glow-violet: rgba(109, 40, 217, 0.3);
+}
+
+/* ---------- TERMINAL (dark) ---------- */
+[data-theme="terminal"] {
+  color-scheme: dark;
+  --mod-networking-text: #8bbde0;
+  --mod-robotics-text: #d9b98f;
+  --mod-python-text: #9cc98f;
+  /* 7.4–8.9:1 on terminal surfaces — AA with margin */
+  --mod-drones-text: #b9a2fb;
+  --bg: #141210;
+  --panel: #1e1b18;
+  --card: #26221e;
+  --hairline: #383329;
+
+  --ink: #ede7dc;
+  --ink-2: #a8a29e;
+  --ink-3: #6b6560;
+
+  --accent: #e08a6d;
+  --accent-deep: #f6b9a3;
+  --accent-tint: #3a2721;
+  --accent-on: #1f120c;
+  --danger: #f87171;
+
+  --net-green: #7ec699;
+  --net-cyan: #67c3dc;
+  --net-amber: #e0a458;
+  --net-violet: #a78bfa;
+  --net-pink: #e879b9;
+
+  --stage-bg: #0e0d0b;
+  --stage-grid: rgba(237, 231, 220, 0.11);
+  --stage-ink: #ede7dc;
+  --aura-a: rgba(224, 138, 109, 0.12);
+  --aura-b: rgba(103, 195, 220, 0.08);
+
+  /* Step 8 — scene depth & lighting tokens (terminal: phosphor
+     CRT — deeper vignette, luminous halos on active elements) */
+  --stage-vignette: rgba(0, 0, 0, 0.42);
+  --shadow-scene: rgba(0, 0, 0, 0.62);
+  --glow-net: rgba(103, 195, 220, 0.4);
+  --glow-rb: rgba(228, 192, 146, 0.38);
+  --glow-py: rgba(148, 196, 137, 0.4);
+  --glow-drones: rgba(185, 162, 251, 0.42);
+  --glow-accent: rgba(224, 138, 109, 0.4);
+  --glow-green: rgba(126, 198, 153, 0.42);
+  --glow-amber: rgba(224, 164, 88, 0.42);
+  --glow-violet: rgba(167, 139, 250, 0.4);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-arabic), var(--font-latin), ui-sans-serif, system-ui, sans-serif;
+  /* Arabic type law: body line-height 1.75–1.95 (M03.4) */
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================================================
+   Arabic typography laws (M03.4)
+   ============================================================ */
+html[lang="ar"] body {
+  line-height: 1.9;
+}
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3 {
+  line-height: 1.6;
+}
+/* NEVER letter-space Arabic script — tracking breaks joined glyphs */
+html[lang="ar"] * {
+  letter-spacing: 0 !important;
+}
+html[lang="en"] body {
+  line-height: 1.7;
+}
+
+/* Latin technical tokens inside Arabic prose — never translated, LTR mono */
+.lat-token {
+  font-family: var(--font-mono-latin), var(--font-arabic), ui-monospace, monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ============================================================
+   SVG scene label system (M03.3 — per-glyph fallback chain)
+   Latin protocol tokens render mono; Arabic glyphs fall through.
+   ============================================================ */
+.svg-lbl {
+  font-family: var(--font-mono-latin), var(--font-arabic), ui-monospace, monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
+  paint-order: stroke;
+}
+
+/* Scene dot-grid backdrop */
+.stage-grid-bg {
+  background-image: radial-gradient(var(--stage-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Blueprint house style (M02/4.4) */
+.dwg-title {
+  font-family: var(--font-mono-latin), var(--font-arabic), monospace;
+  direction: ltr;
+  /* Step 8 — AA law: engineering mark stays subordinate but readable
+     (ink-2 @ 0.8 was 4.45:1 — a hair under the 4.5 floor; --ink @ 0.8
+     passes on both themes and keeps the blueprint-mark character) */
+  opacity: 0.8;
+}
+
+/* ============================================================
+   Step 8 — Scene depth & lighting system (guided scenes only)
+   Two mechanisms, both audit-safe BY CONSTRUCTION:
+   - CSS filter drop-shadow: getBoundingClientRect() ignores
+     filters, so the bounds and settle probes are blind to them
+     (verified against in-page-audit.js contract).
+   - SVG radialGradient auras (Aura primitive in the shared
+     toolkit): bounded geometry, SMIL-pulsed — paused and
+     phase-frozen deterministically by the audit runner.
+   LAW: CSS keyframe geometry animation on scene elements is
+   BANNED (settle probe never stabilizes) — scene motion stays
+   SMIL (loops) or framer-motion (guided transitions).
+   Ambient card loops (15 visible at once on the journey grid)
+   take NO filters — filters are a single-guided-scene luxury.
+   ============================================================ */
+.dw-elev {
+  filter: drop-shadow(0 1.5px 3px var(--shadow-scene));
+}
+.dw-glow-net {
+  filter: drop-shadow(0 0 5px var(--glow-net)) drop-shadow(0 0 12px var(--glow-net));
+}
+.dw-glow-rb {
+  filter: drop-shadow(0 0 5px var(--glow-rb)) drop-shadow(0 0 12px var(--glow-rb));
+}
+.dw-glow-py {
+  filter: drop-shadow(0 0 5px var(--glow-py)) drop-shadow(0 0 12px var(--glow-py));
+}
+.dw-glow-drones {
+  filter: drop-shadow(0 0 5px var(--glow-drones)) drop-shadow(0 0 12px var(--glow-drones));
+}
+.dw-glow-accent {
+  filter: drop-shadow(0 0 5px var(--glow-accent)) drop-shadow(0 0 12px var(--glow-accent));
+}
+.dw-glow-green {
+  filter: drop-shadow(0 0 5px var(--glow-green)) drop-shadow(0 0 12px var(--glow-green));
+}
+.dw-glow-amber {
+  filter: drop-shadow(0 0 5px var(--glow-amber)) drop-shadow(0 0 12px var(--glow-amber));
+}
+.dw-glow-violet {
+  filter: drop-shadow(0 0 5px var(--glow-violet)) drop-shadow(0 0 12px var(--glow-violet));
+}
+
+/* ============================================================
+   Accessibility (M14): visible RTL focus, reduced motion
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* SMIL ambient loops pause; stages render their composed static frame */
+  .amb-anim,
+  .amb-anim * {
+    animation: none !important;
+  }
+}
+
+/* Hide scrollbar chrome on horizontal chip rails */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Long-form Arabic reading column */
+.reading-column {
+  max-width: 68ch;
+}
+
+::selection {
+  background: var(--accent-tint);
+  color: var(--ink);
+}
+
+/* thin scrollbars matching the theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
+}
+
+/* ============================================================
+   M28 — Command palette panel slide (logical, RTL-true)
+   The panel anchors to the inline-START edge (physically the
+   RIGHT side in RTL per the platform's RTL discipline) and
+   slides in from that edge. Direction handled by one CSS var,
+   never by physical left/right utilities.
+   ============================================================ */
+.palette-panel {
+  --panel-slide: -30px;
+}
+[dir="rtl"] .palette-panel {
+  --panel-slide: 30px;
+}
+@keyframes dw-panel-in {
+  from {
+    transform: translateX(var(--panel-slide));
+    opacity: 0;
+  }
+}
+@keyframes dw-panel-out {
+  to {
+    transform: translateX(var(--panel-slide));
+    opacity: 0;
+  }
+}
+
+/* kbd chip used by palette footer + header search hint */
+.dw-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.55rem;
+  height: 1.4rem;
+  padding-inline: 0.35rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--hairline);
+  background: var(--card);
+  font-family: var(--font-mono-latin), ui-monospace, monospace;
+  font-size: 0.7rem;
+  line-height: 1;
+  color: var(--ink-3);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* padded list scrollbar (palette / glossary long lists) */
+.dw-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
+}
+.dw-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+.dw-scroll::-webkit-scrollbar-thumb {
+  background: var(--hairline);
+  border-radius: 999px;
+  border: 3px solid var(--bg);
+}
+.dw-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ============================================================
+   Phase F — playground surfaces (M77–M80)
+   ============================================================ */
+
+/* Monaco current-line marker (python playground stepper) */
+.py-active-line {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-radius: 4px;
+}
+.py-active-gutter {
+  background: var(--accent);
+  width: 3px !important;
+  margin-left: 3px;
+  border-radius: 2px;
+}
+
+/* thin scrollbars for lab panels (shared with sandbox panel) */
+.sandbox-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
+}
+.sandbox-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.sandbox-scroll::-webkit-scrollbar-thumb {
+  background: var(--hairline);
+  border-radius: 999px;
+}
+.sandbox-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* xyflow canvases: kill default focus outlines on the lab canvases */
+.react-flow__node {
+  cursor: default;
+}
+.react-flow__attribution {
+  display: none;
+}
+
+/* ============================================================
+   M85 — CSS motion system for the landing shell
+   The initial route is framer-free: entrances, reveals, and
+   presence transitions run on compositor-only keyframes so the
+   motion library stays inside the lazy concept/lab chunks.
+   ============================================================ */
+
+@keyframes dw-rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes dw-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes dw-scale-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes dw-pop-in {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.dw-rise      { animation: dw-rise-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.dw-rise-80   { animation: dw-rise-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
+.dw-fade      { animation: dw-fade-in 0.25s ease-out both; }
+.dw-scale-in  { animation: dw-scale-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.dw-pop-in    { animation: dw-pop-in 0.18s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* scroll reveal (M85 useReveal hook sets data-revealed) */
+.dw-reveal    { opacity: 0; }
+.dw-reveal[data-revealed="true"] {
+  animation: dw-rise-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* reduced-motion: respect the user's preference across the shell */
+@media (prefers-reduced-motion: reduce) {
+  .dw-rise, .dw-rise-80, .dw-fade, .dw-scale-in, .dw-pop-in, .dw-sheet-up, .dw-reveal[data-revealed="true"] {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
+}
+
+/* mobile bottom-sheet enter (header drawer) */
+@keyframes dw-sheet-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+.dw-sheet-up { animation: dw-sheet-up 0.32s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* ============================================================
+   M84 — crawler brief visibility
+   /concept/{id} pages server-render a full concept brief for
+   search engines; the pre-paint bootstrap marks data-js="1" so
+   human visitors (overlay experience) never see the duplicate.
+   ============================================================ */
+[data-js="1"] .concept-seo { display: none; }

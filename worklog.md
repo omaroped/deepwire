@@ -1,0 +1,470 @@
+# DeepWire عربي — Multi-Agent Worklog
+
+---
+Task ID: 1
+Agent: main (Super Z)
+Task: Execute the DEEPWIRE-ARABIC-PLATFORM-PLAN.md (v2.0) — build the Arabic-first, RTL-native, animation-driven learning platform (Next.js 16).
+
+Work Log:
+- Read the full 8,576-line plan + agent constitution (Parts 0–9, Appendix A registry)
+- M01: bootstrap — canonical folder tree, `<html lang="ar" dir="rtl">`, FOUC-free theme/lang bootstrap script
+- M02: design tokens — Paper (default) + Terminal themes, all colors via CSS variables, Tailwind 4 @theme mapping, module accents (net #3E7CB1 / robotics #8C6D46 / python #4F7A52)
+- M03: Arabic typography — open-license stack (Tajawal headings / IBM Plex Sans Arabic body / JetBrains Mono / IBM Plex Sans) via next/font/google; per-glyph fallback chain (.svg-lbl / .lat-token); line-height laws (body 1.9, headings 1.6, zero letter-spacing on Arabic)
+- M04/M05: RTL foundation (logical utilities only, BiDi isolation, LTR islands) + bilingual i18n dictionaries (AR source of truth, EN mirror)
+- M13: Zustand stores — theme, language, progress, settings, quiz — versioned localStorage keys (deepwire-*-v1) with safe-storage wrapper
+- M12: content architecture — ConceptContent types + validators, module registry (45 concepts, 5/3/4 phases per Appendix A), concept seeds with Arabic titles/taglines
+- M08: guided animation engine — shared.tsx toolkit (Scene 960×540, Devices, Wire, Chip, Note, Bearing, BitCell, BlueprintFrame), usePlayer rAF hook (play/pause/seek/speed/auto-advance, render-time adjustment, memoized steps), TerminalFrame + PlayerBar + NarrationPanel
+- M09: ambient loop engine — SMIL primitives (Amb, Wire2, FlowDot with negative-delay staggering, PhaseDot windowed travel with clamped keyTimes, Timed 3% fades, GlowNode, Ripple, AChip/ALbl)
+- M10: CameraStage — right-drag pan, cursor-anchored wheel zoom (native non-passive, clamp 1–4.5×), pinch zoom, −/%/+/reset cluster, spring orbit tilt (yaw ±35°, pitch ±25°), hint chips, camera reset on concept/mode change
+- M16–M20: landing hero (module-themed SMIL canvas, live-typing terminal), header (module tabs + progress rings + coming-soon tabs + ع/EN + theme toggles + mobile drawer), journey (phases with concept cards, lazy ambient previews)
+- M21–M26: concept overlay (terminal frame, camera stage, guided player, loop mode, deep-dive 4 sections, prev/next nav with RTL-aware keyboard, URL deep links ?m=&c=&mode=&step= via useSyncExternalStore)
+- M27/M30: progress tracking (markSeen on open, rings) + quiz system (mcq/ordering/matching, instant feedback, score ring, retry with reshuffle, ≥70% pass → markSeen)
+- Flagship concepts (bespoke guided scene + ambient loop + full bilingual content + quiz): ip-address (interactive bit toggles, IK-verified poses on rb-industrial), dns (resolution chain), tcp-udp (three-way handshake causal truth), rb-origins (timeline), rb-industrial (FK chain pick-and-place driven by player clock), py-variables (interactive sandbox)
+- QA: ESLint clean (React Compiler rules satisfied), agent-browser verification: home renders RTL Arabic, deep links work, player advances in real time, loop mode + URL bar, theme toggle persists (Paper ↔ Terminal), language toggle flips dir/metadata, zero console errors
+
+Stage Summary:
+- Platform core complete and browser-verified: engines, shell, overlay, quiz, progress, 6 flagship concepts
+- Remaining: author content records for the other 39 concepts (delegated to 3 parallel subagents), registry integration, final QA
+
+---
+Task ID: CONTENT-RBT-B
+Agent: content-author
+Task: Author complete bilingual content records for robotics concepts batch B (Prof. Ronny Hartanto's Autonomous Robotics curriculum, phases 2–3).
+
+Work Log:
+- Studied types.ts (BilingualConcept schema), rb-industrial.ts (gold standard), seeds.ts (exact title/tagline/minutes/difficulty), quiz/types.ts
+- Authored 7 full bilingual concept records (AR source of truth + natural EN mirror): 3-paragraph overviews (3–5 sentences each), Arab-world-resonant analogies, 6 keyTerms each (Latin terms untranslated), 3 specific real-world facts each (Perseverance visual odometry, Stanley/DARPA 2005, Amazon Robotics floor markers, A*/Shakey 1968, Dijkstra 1956, Nav2 BehaviorTree.CPP, Astrobee ISS robots, Willow Garage/PR2, DDS, Amazon 750k+ fleet, Harvard 1,024 Kilobots, DARPA SubT, Sun NFS 1984, gRPC 2015, Zipline Rwanda 2016, ROS 2 discovery server, Brooks subsumption 1986→Roomba 2002, Tanenbaum's Amoeba, Mars rover ops)
+- Curriculum accuracy: localization (odometry/GPS limits/MCL particle filter/landmarks/AMCL), cognition (A*, Dijkstra, task planning, behavior trees, deliberative vs reactive), middleware (ROS nodes/topics/messages/services, decoupling), distributed (coordination, swarms, comm challenges, consensus), transparency (location/access transparency, RPC, serialization), scaling (resource discovery, network load, orchestration, fleets), architectures (DOS vs NOS, client–server, subsumption layering)
+- Each record: 5 guided steps per language (index-aligned ids, 8–14s durations, present-tense scene narration) + one-line ambient loop description
+- Authored quiz bank robotics-b.ts: ROBOTICS_B_QUIZZES keyed by concept id — 35 questions (7 × 5: 3 mcq + 1 ordering + 1 matching), fully bilingual prompts/options/items/pairs with teaching explanations ≤240 chars per side
+- QA: tsc --noEmit → zero errors from new files (pre-existing errors elsewhere untouched); project validators (validateContent/validateSteps) → 0 errors across all 14 language packs; ESLint → clean on all 8 files; step ids index-aligned AR↔EN verified
+
+Files created:
+- src/content/robotics/rb-localization.ts (rbLocalization; phase 2 order 4, 9min, diff 3)
+- src/content/robotics/rb-cognition.ts (rbCognition; phase 2 order 5, 9min, diff 3)
+- src/content/robotics/rb-middleware.ts (rbMiddleware; phase 3 order 1, 8min, diff 3)
+- src/content/robotics/rb-distributed.ts (rbDistributed; phase 3 order 2, 8min, diff 3)
+- src/content/robotics/rb-transparency.ts (rbTransparency; phase 3 order 3, 7min, diff 3)
+- src/content/robotics/rb-scaling.ts (rbScaling; phase 3 order 4, 7min, diff 3)
+- src/content/robotics/rb-architectures.ts (rbArchitectures; phase 3 order 5, 8min, diff 3)
+- src/content/quizzes/robotics-b.ts (ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]>)
+
+Notes for integration: content records are typed and validated but not yet wired into any registry/loader — batch B needs an aggregator (e.g., concepts index) plus bespoke or generic animation scenes/loops for the overlay; quiz banks need wiring into the quiz store's bank lookup.
+
+---
+Task ID: CONTENT-NET-A
+Agent: content-author
+Task: Author complete bilingual content records for networking concepts batch A (6 concepts + quiz banks).
+
+Work Log:
+- Studied types.ts (BilingualConcept schema), ip-address.ts (gold standard), seeds.ts, quiz/types.ts, flagship.ts quiz conventions, registry/story-content wiring
+- Authored 6 full bilingual content records (AR source of truth + natural EN mirror), each: 3-paragraph overview (3–5 sentences), Arab-world daily-life analogy, 5–6 Latin keyTerms, 3 specific real-world facts, 5 index-aligned guided steps (8–14s, present-tense scene narration), bilingual one-line ambient loop description
+- Technical accuracy verified: ports 0–65535 (16-bit), well-known ranges (80/443/53/22), ephemeral 49152–65535; MAC 48-bit/OUI (IEEE, 2^24 per OUI)/Layer 2/ARP/randomization; packets header+payload/MTU 1500/sequence/TTL/ARPANET 1969; NAT RFC 1918 ranges/PAT/translation table/CGNAT/IANA exhaustion 2011-02-03; DHCP DORA/RFC 2131 (1997)/lease renewal at T1/APIPA 169.254.x.x; OSI 7 layers in order/ISO 7498 1984/encapsulation/PDU names
+- Authored quiz bank file: 5 questions per concept (3 mcq + 1 ordering + 1 matching), bilingual prompts/options/items/pairs, teaching explanations ≤240 chars per side, IDs ${conceptId}-q1..q5, keyed Record for registry integration
+- QA: npx tsc --noEmit — zero errors in src/content (42 pre-existing errors elsewhere untouched); structural validation via validateContent/validateSteps: all 6 CLEAN (nat overview[1] triggers only the naive dot-splitter false positive on decimal IP blocks — same artifact the gold-standard ip-address/dns records trigger; validator has zero call sites in the app); step ids+durations index-aligned across AR/EN
+
+Files created:
+- src/content/networking/ports.ts (export const ports — phase 1, order 3, 6 min, difficulty 1)
+- src/content/networking/mac-address.ts (export const macAddress — phase 1, order 4, 5 min, difficulty 1)
+- src/content/networking/packets.ts (export const packets — phase 1, order 5, 7 min, difficulty 1)
+- src/content/networking/nat.ts (export const nat — phase 2, order 1, 8 min, difficulty 2)
+- src/content/networking/dhcp.ts (export const dhcp — phase 2, order 2, 8 min, difficulty 2)
+- src/content/networking/osi.ts (export const osi — phase 2, order 3, 9 min, difficulty 2)
+- src/content/quizzes/networking-a.ts (export const NETWORKING_A_QUIZZES: Record<string, QuizQuestion[]> — 30 questions total)
+
+Notes for integration agent:
+- Wire the 6 records into CONTENT in src/components/animations/registry.tsx and merge NETWORKING_A_QUIZZES into the quiz lookup (concept-overlay imports quizFor from quizzes/flagship.ts)
+- These concepts currently render the module storyboard fallback + module ambient; loop descriptions in each record describe the concept-specific ambient semantics for when bespoke loops land
+
+---
+Task ID: CONTENT-NET-B
+Agent: content-author
+Task: Author complete bilingual content records for 6 networking concepts (batch B) + quiz banks.
+
+Work Log:
+- Studied types.ts (BilingualConcept schema), ip-address.ts (gold standard), seeds.ts, lib/quiz/types.ts
+- Authored 6 concept records, each: meta from seeds (exact title/tagline/minutes/difficulty), 3-paragraph bilingual overview (3–5 sentences each, validator-counted), Arab-world-resonant analogy, 5–6 Latin keyTerms with Arabic glosses, 3 specific real-world facts, 5 index-aligned bilingual guided steps (8–14s), bilingual ambient-loop description
+- Accuracy verified: CIDR math (/24→/26: 4×64, 62 usable, broadcast .63/.255), switch L2/MAC vs router L3/IP + broadcast domains, HTTP methods/status classes/statelessness + HTTPS=HTTP-over-TLS, TLS 1.3 handshake (ClientHello→ServerHello→cert→ECDHE→Finished, 1-RTT, RFC 8446), stateless vs stateful firewall + first-match rule order + default deny, VPN encapsulation/tunnel types/trust-transfer
+- Authored networking-b quiz bank: 5 questions per concept (3 mcq + 1 ordering + 1 matching), bilingual, teaching explanations ≤240 chars/side, ids `${conceptId}-qN`
+- QA: bun validation script — meta/seed match, sentence counts, step alignment/durations, quiz structure, explanation lengths, Western digits: ALL CHECKS PASSED; tsc: zero errors in new files; ESLint clean on all 7 files
+- Note: gold standard ip-address.ts itself fails its own sentence validator (overview[2] = 2 sentences in both languages) — pre-existing, not touched
+
+Files created:
+- src/content/networking/subnetting.ts (export const subnetting — phase 2, order 4, 10 min, difficulty 3)
+- src/content/networking/router-switch.ts (export const routerSwitch — phase 2, order 5, 7 min, difficulty 2)
+- src/content/networking/http-https.ts (export const httpHttps — phase 3, order 2, 8 min, difficulty 2)
+- src/content/networking/tls.ts (export const tls — phase 3, order 3, 9 min, difficulty 3)
+- src/content/networking/firewall.ts (export const firewall — phase 3, order 4, 7 min, difficulty 2)
+- src/content/networking/vpn.ts (export const vpn — phase 3, order 5, 8 min, difficulty 2)
+- src/content/quizzes/networking-b.ts (export const NETWORKING_B_QUIZZES keyed by concept id)
+
+---
+Task ID: CONTENT-PY-B
+Agent: content-author
+Task summary: Authored complete bilingual content records (BilingualConcept) for the 7 Python concepts of batch B, plus their bilingual quiz bank. Arabic-first MSA (فصحى مبسطة، صوت تعليمي جمع) with full English mirrors; each concept: 3×3–5-sentence overview paragraphs, {title,text} analogy (عرس/الكعبة/العمّار/السوق/دكّان الحي/البهلوان/بيت الحكمة), 6 keyTerms (Latin term + Arabic gloss + Arabic definition), 3 factual realWorld facts, 5 index-aligned AR/EN steps (8–14s), ambient loop description. Titles/taglines/minutes/difficulty copied verbatim from seeds.ts; meta values per task spec (py-sets phase 3 order 3, py-tuples phase 3 order 4, py-oop…py-libraries phase 4 orders 1–5). Python 3 accuracy verified per concept (set ops + hash O(1); tuple immutability/packing/dict keys; __init__/self/super()/underscore convention; import forms + __main__ guard + packages; r/w/a + with + read/readline/readlines + encoding="utf-8"; try/except/else/finally + raise + 4 types + EAFP; pip/PyPI/stdlib/requests/numpy/pandas/venv). Quiz bank: 32 questions (4–5 per concept, mix of 2–3 mcq + 1 ordering + 1 matching), bilingual prompts/options/items/pairs, teaching explanations ≤240 chars/side, ids `${conceptId}-qN`.
+Files created:
+- src/content/python/py-sets.ts (export const pySets)
+- src/content/python/py-tuples.ts (export const pyTuples)
+- src/content/python/py-oop.ts (export const pyOop)
+- src/content/python/py-modules.ts (export const pyModules)
+- src/content/python/py-files.ts (export const pyFiles)
+- src/content/python/py-exceptions.ts (export const pyExceptions)
+- src/content/python/py-libraries.ts (export const pyLibraries)
+- src/content/quizzes/python-b.ts (export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]>)
+Verification: npx tsc --noEmit → zero errors in new files (pre-existing project errors untouched); ESLint clean on all 8 files; custom validator (validateContent/validateSteps + law checks: seed-value match, 5 steps, aligned ids/durations 8–14s, keyTerms 4–6, quiz shape/ids/explanation length) → ALL CHECKS PASSED. Note for integrator: quiz bank and concept records are not yet wired into the module registry/quiz index — integration agent should register pySets…pyLibraries and merge PYTHON_B_QUIZZES (alongside flagship + batch A/C banks).
+
+---
+Task ID: CONTENT-PY-A
+Agent: content-author
+Task summary: Authored complete bilingual content records (BilingualConcept) for the 7 Python concepts of batch A, plus their bilingual quiz bank. Arabic-first MSA (فصحى مبسّطة، صوت تعليمي جمع أنتم/ـوا) with natural full English mirrors; each concept: exactly 3 overview paragraphs (validator-counted 3–5 sentences each), {title,text} analogy from Arab-world daily life (سوق العطار/البقالة/إشارة المرور/المسبحة/مقهى القهوة العربية/قائمة ضيوف العزيمة/خزانة أدراج الجمارك), 6 keyTerms (Latin term untranslated + Arabic gloss + one-sentence Arabic definition), exactly 3 specific realWorld facts, 5 index-aligned AR/EN guided steps (8–14s, present-tense scene narration), one-line bilingual ambient loop description. Titles/taglines/minutes/difficulty copied verbatim from seeds.ts; meta per spec (py-types/py-operators phase 1 orders 2–3; py-conditions/py-loops/py-functions phase 2 orders 1–3; py-lists/py-dicts phase 3 orders 1–2). Python 3 accuracy per concept: int unbounded/float IEEE 754 64-bit/str immutable Unicode/bool as 1-0/type()/dynamic typing/implicit-conversion rules; arithmetic families (// floor, % modulo, ** power)/true division always float (PEP 238)/comparison vs assignment/truthiness/precedence; if-elif-else first-true-wins/indentation-as-syntax (PEP 8, TabError)/nesting/ternary (PEP 308, Python 2.5); for-over-iterables (PEP 234)/range lazy stop-exclusive/while/break-continue/loop else (PEP 315 rejection of do-while); def/parameter-vs-argument/return-ends-execution/None fallback/defaults/LEGB/docstrings (PEP 257, help()/Sphinx); lists ordered-mutable/zero+negative indexing/append-insert-remove/slice stop-exclusive/list comprehension (Python 2.0, SETL); dicts key→value/hashable keys (tuple yes, list/set/dict no)/get() default vs KeyError/items() pairs/insertion order guaranteed since 3.7 (Hettinger compact dicts 2016)/dict comprehension. Quiz bank python-a.ts: 34 questions (py-conditions 4, others 5; each = 2–3 mcq + 1 ordering + 1 matching), bilingual prompts/options/items/pairs, teaching explanations ≤240 chars/side, ids `${conceptId}-qN`, keyed Record by concept id.
+Files created:
+- src/content/python/py-types.ts (export const pyTypes)
+- src/content/python/py-operators.ts (export const pyOperators)
+- src/content/python/py-conditions.ts (export const pyConditions)
+- src/content/python/py-loops.ts (export const pyLoops)
+- src/content/python/py-functions.ts (export const pyFunctions)
+- src/content/python/py-lists.ts (export const pyLists)
+- src/content/python/py-dicts.ts (export const pyDicts)
+- src/content/quizzes/python-a.ts (export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> — 34 questions across 7 banks)
+Verification: npx tsc --noEmit → zero errors from the 8 new files (42+ pre-existing errors in examples/skills/animation scenes untouched, out of scope); throwaway Node type-strip harness ran the project's own validateContent/validateSteps on all 14 language packs plus law checks (seed fidelity, 5 steps, index-aligned ids/durations 8–14s, keyTerms 4–6 Latin-only, realWorld=3, quiz mix/ids/orphans, explanation ≤240 chars) → ALL CHECKS PASSED. Note for integration agent: records + quiz bank are not wired into any registry yet — register pyTypes…pyDicts in the concept content lookup and merge PYTHON_A_QUIZZES into the quiz bank index (alongside flagship, networking-a/b, robotics-b, python-b).
+
+---
+Task ID: CONTENT-RBT-A
+Agent: content-author
+Task summary: Authored complete bilingual content records (BilingualConcept) for the 6 robotics concepts of batch A, plus their bilingual quiz bank. Arabic-first MSA (فصحى مبسّطة، صوت تعليمي جمع أنتم/ـوا) with natural full English mirrors; each concept: exactly 3 overview paragraphs (validator-counted 3–5 sentences each), {title,text} analogy from Arab-world daily life (ميثاق صبي النحّاس/ستة أجيال من عائلة حرفية/طاقم خدمة الحي/دليل القافلة في الصحراء/القيادة في زحام المدينة/بائع التمر في سوق الصباح), 6 keyTerms (Latin term untranslated + Arabic gloss + one-sentence Arabic definition; EN mirrors use Latin in `ar` slot), exactly 3 specific realWorld facts, 5 index-aligned AR/EN guided steps (durations 8–14s, present-tense scene narration), one-line bilingual ambient loop description. Titles/taglines/minutes/difficulty copied verbatim from seeds.ts; meta per spec (rb-laws phase 1 order 2, rb-timeline phase 1 order 4, rb-service phase 1 order 5, rb-questions phase 2 order 1, rb-see-think-act phase 2 order 2, rb-perception phase 2 order 3). Curriculum accuracy per concept: Asimov Three Laws (Runaround March 1942/Astounding, Speedy Law2-vs-Law3 orbit, Zeroth Law 1985, ISO 10218 first 1992→split 2006, ISO/TS 15066:2016 force/pressure limits, EPSRC 2010 principles); six decades (Unimate 1961 GM die-casting near Trenton, Stanford Arm 1969 Scheinman all-electric, SCARA 1978 Makino Yamanashi, Furby 40M+/AIBO 3000 units in 20 min 1999, Roomba 2002 <200 USD first million in two years, Baxter 2012 teach-by-guidance, Atlas electric 2024/Optimus Gen 2 late 2023, KUKA FAMULUS 1973); service robots (IFR definition + domestic/professional/medical families, iRobot 40M+ home robots ≈10× industrial installed base, Starship millions of sidewalk deliveries, Snoonu Doha, UVD robots Dubai Metro 2020, da Vinci FDA 2000/10M+ procedures/60+ countries, teleoperation); three questions of autonomy (localization/perception+mapping/planning, SLAM chicken-and-egg, interlocked closed cycle, Waymo driverless Phoenix 2020, Perseverance AutoNav with ~20-min one-way signal, DARPA Urban Challenge 2007 Boss ~88 km + $2M); see–think–act loop (sensors→computation→actuators, feedback, open- vs closed-loop, control frequency Hz, latency=deciding about an old world, Segway 2001 ~100 Hz, Betaflight kHz stabilization loops, caged open-loop arms vs ISO/TS 15066 force-limited cobots); perception (camera/lidar/sonar/encoders/IMU strengths+blindness, noise, sensor fusion, Kalman filter Apollo heritage, feature extraction raw→features→meaning, Waymo 5th-gen lidar 300 m vs Tesla camera-only, Neato XV-11 2010 sub-$400 lidar). Quiz bank robotics-a.ts: 30 questions (6 concepts × 5: 3 mcq + 1 ordering + 1 matching), fully bilingual prompts/options/items/pairs, teaching explanations ≤240 chars/side, ids `${conceptId}-q1..q5`, keyed Record by concept id.
+Files created:
+- src/content/robotics/rb-laws.ts (export const rbLaws — phase 1, order 2, 6 min, difficulty 1)
+- src/content/robotics/rb-timeline.ts (export const rbTimeline — phase 1, order 4, 7 min, difficulty 1)
+- src/content/robotics/rb-service.ts (export const rbService — phase 1, order 5, 7 min, difficulty 1)
+- src/content/robotics/rb-questions.ts (export const rbQuestions — phase 2, order 1, 6 min, difficulty 2)
+- src/content/robotics/rb-see-think-act.ts (export const rbSeeThinkAct — phase 2, order 2, 7 min, difficulty 2)
+- src/content/robotics/rb-perception.ts (export const rbPerception — phase 2, order 3, 8 min, difficulty 2)
+- src/content/quizzes/robotics-a.ts (export const ROBOTICS_A_QUIZZES: Record<string, QuizQuestion[]> — 30 questions across 6 banks)
+Verification: npx tsc --noEmit → zero errors from the 7 new files (42 pre-existing project errors elsewhere untouched); ESLint clean on all 7 files (exit 0); throwaway bun harness ran the project's own validateContent/validateSteps on all 12 language packs plus law checks (seed fidelity incl. title/tagline/minutes/difficulty, phase/order per spec, 5 steps with index-aligned ids + 8–14s durations, keyTerms 4–6 Latin-only, realWorld=3, quiz mix 3 mcq+1 ordering+1 matching, quiz ids/conceptIds, explanation lengths ≤240/side, no dotted Latin tokens or Arabic-Indic digits in AR prose) → ALL CHECKS PASSED. One fix during QA: rb-questions overview[0] initially tripped the naive sentence splitter via inline «أين أنا؟» question marks (7 fragments) — rephrased to a single inline question per paragraph (same pattern the gold-standard rb-localization uses). Note for integration agent: rbLaws…rbPerception and ROBOTICS_A_QUIZZES are not yet wired into the concept-content lookup / quiz bank index — register them alongside flagship + robotics-b/networking-a/networking-b/python-a/python-b banks (rb-origins and rb-industrial already exist as flagships).
+
+---
+Task ID: 2
+Agent: main (Super Z)
+Task: Content integration + full QA verification
+
+Work Log:
+- Dispatched 6 parallel content-authoring subagents (CONTENT-NET-A/B, CONTENT-RBT-A/B, CONTENT-PY-A/B): 39 concept records + 6 quiz banks authored with validators (all pass: 3×3–5-sentence paragraphs, 5 bilingual steps, seed fidelity)
+- Integrated all 45 content records into the registry CONTENT map; merged 7 quiz banks into content/quizzes/index.ts
+- Fixed TypeScript: ambient loop import paths, svg dir attr → style, scene label typings (Record<string,string> contracts with registry casts)
+- Full verification via agent-browser:
+  · 15 concept cards per module × 3 modules render
+  · Deep links (?m=&c=&mode=) open overlays directly (useSyncExternalStore — no hydration mismatch)
+  · Guided player: real-time 1x clock, seek via segmented progress, auto-advance, restart
+  · ip-address interactive sandbox: host-bit toggle → 192.168.1.10→192.168.1.74 (network unchanged); network-bit toggle → 64.168.1.74 AND network 64.168.1.0 (both change — the teaching moment verified)
+  · rb-industrial arm: IK-verified poses (pickup 180/−71.6/161.6, drop 1.9/63.1/−155), player-clock-driven motion, phase badge state-sync («النقل عبر القوس» at t=0.46)
+  · Quiz: answer → instant feedback + explanation panels
+  · Theme toggle persists (localStorage), language toggle flips dir/lang/title
+  · Mobile 390px: zero horizontal overflow
+- npx tsc --noEmit: 0 errors in src/ · ESLint: clean · dev.log: no runtime errors
+
+Stage Summary:
+- DeepWire عربي v0.9: complete platform — 45/45 concepts with full bilingual content, 45 quiz banks, 6 bespoke animated flagship concepts, storyboard scenes for the rest, dual themes, RTL-first UX, camera/orbit stage, progress tracking
+- Milestones M01–M27, M30–M32, M41, M46, M48, M61 complete; M28–M29 (search palette, glossary) and Phase F/G (AI tutor, playgrounds, audits at scale) remain per AGENTS.md ledger
+
+---
+Task ID: 3
+Agent: main (Super Z)
+Task: M15 — Playwright deterministic audit infrastructure (the Audit Gate), then fix all violations in the 6 bespoke scenes until 0 remain.
+
+Work Log:
+- Built `/audit` test-only probe route (src/app/audit/page.tsx): mounts any scene/loop from the production registries at exact (step, stepT) or exact SMIL phase, exposes __AUDIT_MOUNTED/__AUDIT_META
+- Built tests/audit/in-page-audit.js — self-contained in-page runner: bounds audit (visible leaf renderables incl. stroke expansion via CTM determinant ratio, 2px tolerance in viewBox units), pairwise text-overlap audit (>5×5 fails), framer-motion settle detection (3 identical geometry snapshots, timeout = violation), SMIL freeze via pauseAnimations+setCurrentTime, foreignObject HTML text audited via Range API inked rects (blind-spot fix), ancestor opacity/display/visibility chain walk
+- Built tests/audit/run-audit.mjs orchestrator: state space {6 concepts × ar/en × 5 steps × stepT 0/.25/.5/.75/1} + loop phases 0→6s @0.25s, 4-page worker pool, page-error capture, JSON+Markdown reports to tests/audit/reports/, exit code gate; wired as `bun run audit` / `audit:all`
+- First full run (312 states): 98 violations — 50 bounds, 38 text-overlap, 10 page-error
+- Root causes fixed:
+  · tcp-udp loop: illegal keyTimes "0.52;0.58;0.72" (linear calcMode requires first=0/last=1) → new lawful `pulseAnim()` primitive in ambient/shared.tsx (sanitizeKeyTimes-enforced, reusable by all future loops)
+  · py-variables loop: value cross-fade collision (5 fading out while 7 fading in at same spot) → discrete swap timeline; drift path re-aimed diagonally to clear the "x" name-label band; cycle-restart window made non-overlapping (verified at 9.5s/11.5s phases)
+  · py-variables guided step 2: drifting "5" at rest (opacity 0.9) over the name tag → starts invisible, departs down-left
+  · Note component (shared.tsx): no wrapping — long bilingual sentences overflowed stage/cards (dns, ip-address, rb-origins, rb-industrial, py-variables notes) → exact SVG-metric wrapping via getSubStringLength word wrap in useLayoutEffect + fonts.ready re-measure, note grows downward, hidden measurement layer
+  · rb-industrial step 4: stat card labels ("Positional repeatability" +66px) → full-width label row layout under the value; impact note resized (340w, lineH 20, y 112) to clear the persistent "hazardous job" stage label; AR typo "Ternstedت"→"Ternstedt"
+  · dns whyText note + rb-origins definition note repositioned for wrapped growth clearance
+- Final full run: 312 states, 0 violations (bounds 0, text-overlap 0, page-error 0)
+- Gates: npx tsc --noEmit 0 errors in src/ · ESLint clean on all 9 touched files · production sanity via Playwright (home RTL, deep-link overlay, 87 svgs, 0 page errors)
+
+Stage Summary:
+- M15 Audit Gate is LIVE and green: `bun run audit` → 312/312 states, 0 violations, exit 0. All future scenes (M33–M75) must pass this gate before being marked done.
+- New reusable infrastructure: pulseAnim() SMIL primitive, wrapping Note component, /audit probe, audit runner+orchestrator.
+- Next per marching orders: M28 (search palette) → M29 (glossary) → then M33–M75 bespoke animations.
+
+---
+Task ID: 4
+Agent: main (Super Z)
+Task: Step 2 (M28 search palette + M29 glossary) then Step 3 networking wave (M33–M40, M43–M45, M75 = 12 bespoke concepts), each passing the M15 audit gate with 0 violations in AR + EN.
+
+Work Log:
+- M28 Command Palette (cmdk + Radix Dialog): side panel anchored inline-start (physically RIGHT in RTL per directive), CSS-var-driven slide keyframes; searches 3 modules + 45 concepts (AR/EN titles/taglines) + all 266 key terms; custom Arabic-aware ranking filter (exact>prefix>word>substring, diacritics/alef/ya normalization — replaced cmdk's fuzzy matcher after it ranked unrelated concepts above exact TTL); ⌘K/Ctrl+K; mirrored chevrons; Radix layer-stack guard so Esc closes only the top dialog; quick actions (glossary/theme/language). Fixed 2 runtime bugs: missing Command root wrapper (cmdk context), cmdk root is CommandPrimitive itself (no .Root).
+- M29 Glossary: all 266 key terms from 45 concepts grouped by module; search + module filter pills; AR rows = Arabic gloss + Latin original in parentheses as .lat-token LTR island (computed direction verified via DOM); EN rows = Latin term leads; source-concept chips deep-link overlays. Added palette/glossary i18n namespaces with Arabic pluralization.
+- 12 bespoke networking concepts, each: bilingual labels file + 960×540 five-step exclusive-block scene + 480×270 pure-SMIL ambient loop + registry wiring + audit-gate run to 0 violations:
+  · ports: interactive dispatch sandbox (real ports 51234/5004/27015), 16-bit player-clock counter, well-known doors wall; loop = causal port-door arrival flashes
+  · mac-address: two-cards IP flip (keyframed cross-fades), exact 8-bit expansion per hex pair, OUI split (3C:5A:B4→Apple real OUI), LAN/hop-rewrite, Wi-Fi randomization; loop = factory stamp typing effect
+  · packets: Liang–Barsky-clipped diagonal dissolve, magnifier anatomy (two-line fields — fixed EN collision), 3-path router cloud, arrival-order #4,#1,#3,#5,#2 reordering, loss→timeout(pathLength arc)→retransmit; loop = convoy with router at exact cubic Bézier midpoint (0.125·(P0+3P1+3P2+P3)), crossing-phase pulses
+  · nat: 203.0.113.7 (RFC 5737) public card, struck private chips, before/after translation cards (column offsets fixed EN 'Destination' collision), 4 staggered reply lanes, unsolicited bounce; loop = causal color-swap handoff
+  · dhcp: empty ID card, 0.0.0.0→255.255.255.255 header, bundle line-by-line, causal REQUEST→ACK shared timeline, lease bar with T1 midpoint; loop = full DORA causal chain + lease fill
+  · osi: 7-floor tower, upper/lower callouts, encapsulation onion (core 150×56 + 19px/ring), decapsulation peel; loop = elevator with floor pulses computed from exact y-fractions
+  · subnetting: broadcast chaos, divider jumps landing exactly between cells (25px pitch), arithmetic panel, .0/.63 reserved bar, 4-neighborhood map; loop = mask sweep /24→/25→/26 with animateTransform plateaus + re-blocking
+  · router-switch: port-lit delivery, learning MAC table, broadcast flood + L3 fence, default-gateway routing table (0.0.0.0/0→WAN), home-router anatomy; loop = unicast vs contained broadcast dying at the fence
+  · http-https: GET /weather + headers, 200 streaming, 4 verbs, status stamps + family bar, TLS sealed envelope (geometric byte blocks, path-drawn padlock — fixed padlock/URL collision); loop = sealed-envelope cycle with windowed animateMotion
+  · tls: real suite names, chain of trust (site←intermediate←root in trust store), ECDHE g^a/g^b/g^ab panel with blind tap, AES-GCM session, causal Finished×2 + 1-RTT; loop = 1-RTT handshake cycle
+  · firewall: brick wall + gate arch, top-down rule scan (first-match-decides), stateless reply stopped, stateful ledger + fake reply, deny-bin default; loop = causal pass/drop verdicts (drops fall into the bin)
+  · vpn: snoop eye + exposed packet, nested packets, no-gap encryption band, gateway unwrap + mirrored reply, Remote-Access + Site-to-Site map; loop = wrapping conveyor (plain→wrapped→plain)
+- Glyph discipline enforced: only the flagship-verified symbol set (→ ✓ ✗ ⟳ · …); removed risky ⇄/⁴⁸/≠/← before they could tofu.
+- Audits: 12× per-concept runs (52 states each) + FULL RUN 936/936 states across all 18 bespoke concepts → 0 violations (bounds 0, text-overlap 0, page-error 0). Audit-caught fixes: packets note wrap + label/value collision, dhcp note wrap + dwg-title collision, nat + tls label column collisions, subnetting hint×chip, http-https padlock×URL, vpn long-label×device labels, osi/tls/firewall/dhcp label-interface cleanups.
+- QA: tsc --noEmit clean (src/), ESLint clean, agent-browser verified: TLS overlay live (98 svgs, 0 console errors), palette Arabic search "نفق" → VPN concept + Tunnel term, VLM visual checks on ports steps + palette RTL + glossary RTL + TLS live scene — all pass.
+
+Stage Summary:
+- Phase B (M28/M29) COMPLETE + Networking module 100% bespoke (15/15 concepts). 18 bespoke concepts total, 936 deterministic audit states, 0 violations.
+- Next per marching orders: Robotics wave (M47–M60: rb-laws, rb-timeline, rb-service, rb-questions, rb-see-think-act, rb-perception, rb-localization, rb-cognition, rb-middleware, rb-distributed, rb-transparency, rb-scaling, rb-architectures), then Python wave (M61–M75 remaining 13).
+
+---
+Task ID: 5
+Agent: main (Super Z)
+Task: Step 4 — Robotics wave (M47–M60, 13 concepts) + Python wave (M62–M74, 13 concepts): 26 bespoke guided scenes + 26 ambient loops, each passing the M15 audit gate (0 violations, AR+EN) and the Visual Verification Protocol (Playwright screenshots analyzed via GLM-4.6V, flaws fixed, retaken).
+
+Work Log:
+- Built the Visual Verification Protocol harness: tests/visual/shot.mjs (per-concept guided AR/EN at each step + loop frozen at exact SMIL phases) + tests/visual/global-shots.mjs (landing/journey/overlay) + scripts/vlm-review.mjs (GLM-4.6V senior-UI/UX critic, batched base64 image calls)
+- Robotics 13: rb-laws (1942 cover, priority ladder, player-clock Speedy orbit, caged arm, cobot gauge), rb-timeline (6 decades incl. AIBO tail-wag, Roomba dock, Baxter/Atlas/Optimus), rb-service (fenced-vs-street, da Vinci teleop OR, sales curves), rb-questions (swinging estimate, lidar assembly, interlocked cycle, Waymo+Perseverance), rb-see-think-act (pure cycle, open-loop crash, stepT error convergence, Hz ladder), rb-perception (5 sensor panels, noise, Kalman funnel, landmarks), rb-localization (odometry drift, GPS-indoors, stepT particle convergence, AMCL), rb-cognition (REAL A*/BFS integer-math expansion orders, heuristic beacon, reflex bypass, behavior tree), rb-middleware (ROS fabric, typed topics, service, hot node swap), rb-distributed (gossip BFS rings, star death, boids, vote crown), rb-transparency (identical call shapes, marshal backstage, disconnect), rb-scaling (exact N(N−1) quadratic meter, discovery storm, bandwidth, coordinator queue), rb-architectures (NOS/DOS/client-server/subsumption)
+- Python 13: py-types (badge-on-value, no-ceiling int, 0.1+0.2 tail, sealed connected-Arabic word + codepoint ruler, dynamic flip), py-operators (arithmetic tiles, apple plates floor/remainder, gates, 14-vs-20 trees), py-conditions (lamp fork, leap-over flow, elif waterfall, nesting ruler, ternary scale), py-loops (bead pointer + console, range faucet with excluded bound, while machine, continue/break track, loop-else), py-functions (machine + frame, return ribbon + dead line, scope wall, docstring), py-lists (zero shelf, ±index rails, append/pop, slice gates, comprehension conveyor), py-dicts (drawer cabinet, hash jump, .get twins, arrival stamps, comprehension), py-sets (dissolving dup, venn union/intersection, O(1) race), py-tuples (ice lock, pack/unpack boards, one-line swap, dict-key), py-oop (blueprint press, instance card, attribute/method wings, inheritance, super ladder), py-modules (file→module, math crate, from-import-as, __main__ guard, package folder), py-files (r/w/a doors, buffer→disk, three readers, with lifecycle, UTF-8 vs mojibake), py-exceptions (halted timeline, acrobat net, four types, else/finally, raise tower)
+- Audit-caught fixes (math/geometry): animateMotion base-position bug (paths ADD to element position — cursors flew off-stage), pulseAnim long-fade-tail causing overlapping state chips (replaced with discrete holdAnim), Math.sin/atan2 ULP divergence between Node-SSR and Chromium breaking hydration (quantized jitter + trig to 2dp; A* kept in pure integer math), duplicate same-position elements (static+animated copies), unbalanced JSX from `fill="…)}>` quote typos (bisected via TS parser API), behavior-tree box collision (rewritten with exact spacing)
+- VLM-caught visual fixes: EN card text clipped inside 280px cards (restructured to title+line), bearing tag colliding with sensor dot, label-on-path collisions, floating unanchored labels (added leaders), disconnected Arabic letters from per-char <text> elements (rewrote as single connected word + codepoint ruler — a real Arabic typography law), mojibake panel clarified with caption+connector, timer box floating over field corner, excluded-label colliding with slice gate
+- Verified false-positive patterns: scene geometry never mirrors (platform law: root direction ltr, only label strings localize), Latin technical tokens stay LTR islands, code blocks are LTR by convention, mid-fade animation states
+- Infrastructure lawfixed: module-ambient fallback loop had illegal keyTimes not starting at 0 (pre-existing bug, surfaced by py-libraries card) → lawful 5-point keyframes
+- Global shell verified: landing AR (dir=rtl confirmed via DOM), EN via toggle, journey, overlays (TLS, rb-cognition, py-exceptions) — 0 page errors after fixes
+- Final full audit: BESPOKE list → 44 concepts; run in progress: 2288 deterministic states
+
+Stage Summary:
+- ALL 26 concepts complete: bespoke 5-step guided scenes (960×540, exclusive blocks, state-sync panels, player-clock determinism) + unique pure-SMIL ambient loops (480×270, lawful keyTimes/keyPoints, causal phase math) + registry wiring + per-concept audit 0 violations + conventional commits + VLM visual verification
+- 26/26 commits landed (m47…m60, m62…m74); AGENTS.md ledger updated
+
+---
+Task ID: 6
+Agent: main (Super Z)
+Task: Step 4 continuation — final visual verification pass: re-review of all 26 wave concepts via screenshots + VLM, fix every real defect found, re-audit, commit.
+
+Work Log:
+- Resumed from Task 5 completion state (26 concepts committed, full audit 2288/2288 states 0 violations)
+- Final VLM spot-check on representative screenshots caught REAL defects invisible to the math audit:
+  · py-oop loop: three causal-choreography bugs (ram stamped the empty belt 0.4-0.55s before each card arrived; 0.66s flash ring lingered over departing card; r=30 ring crossed «battery = 100» text) → rewrote with ONE segment-constant timeline; impact moment now VLM-PASSES in both languages
+  · SYSTEMIC: all 26 new-wave ambient loops rendered English teaching prose in AR mode ("the loop never sleeps", "one bead at a time"...) — audit-blind because geometry was legal → built ambText(lang, ar, en) primitive + AmbientSceneProps.lang wired through concept-overlay, /audit probe, journey AmbientPreview; localized all 26 loops reusing exact scene vocabulary (ارَ/فكّر/تحرَّك, عقد: N · وصلات: K, القانونان 2 و 3...); code tokens (x = 5, class Robot:, import math, True block, Se) stay LTR Latin by convention; rb-origins «اليوم» bilingualized
+  · SYSTEMIC: pulseAnim primitive held peak through keyTime e and faded across [e,1] — EVERY pulse left a half-cycle afterglow tail (deterministic proof: rep dot opacity 8/11 at t=7s) → fixed value mapping to [rest,rest,peak,rest,rest]; per-second sampling verifies req visible only [0.66,1.98]s
+  · rb-scaling: mesh build spanned 40% of cycle (near-empty ambient cards for 6s) → compressed to full mesh by t=3.1s
+  · rb-architectures: server label sat ON the service-board lines; client label grazed inner panel border → both repositioned
+  · tls step 1: suite string rendered TWICE (card + ghost caption 48px below) — duplicate technical strings read as render bugs → duplicate removed
+- Audit-caught during re-runs: rb-laws AR chip width overflow (25 bounds violations across frozen phases) → Arabic dual form «القانونان 2 و 3»
+- Verified false positives (with math/crop evidence): py-lists EN BiDi (code arrays are LTR by convention), rb-localization s4 (converged particle gap is the teaching point), mid-fade chip ghosts (opacity 0.167 swap transitions), VLM crop-boundary artifacts, RTL ms-auto progress placement (correct logical CSS)
+- FULL re-audit after all fixes: 2288/2288 deterministic states, 0 violations (bounds 0, text-overlap 0, page-error 0) — 44 bespoke concepts × 2 langs × 5 steps × 5 stepT + loop phases
+- Gates: tsc --noEmit 0 errors in src/, ESLint clean on all touched files, 0 page errors in global shots (landing/journey/overlays)
+- 6 conventional commits landed (fix m71 wave, fix m44 tls, chore m74, docs ledger+laws, test helpers, refreshed screenshots)
+
+Stage Summary:
+- Step 4 visual verification protocol COMPLETE: VLM review caught 3 systemic defect classes the deterministic audit cannot see (localization, choreography causality, afterglow tails) — all fixed and law-ified in AGENTS.md (M71.1-M71.4 + "Ambient loop laws" section)
+- Platform state: 45/45 concepts, 44 bespoke animated, 2288 audit states green, all loops bilingual, 0 known visual defects
+
+---
+Task ID: 7
+Agent: main (Super Z)
+Task: Step 5 — Phase F: Advanced Interactivity & Playgrounds (M76–M80 + audit gate M81): AI tutor, sandbox framework, network/python/robotics playgrounds, each passing the deterministic audit gate (0 violations, AR+EN) and the VLM visual verification protocol.
+
+Work Log:
+- Resumed from the previous session's WIP (M77 framework + M78 logic core were uncommitted): verified, extended (text param kind), and committed the foundation
+- M78 Network Playground: SVG stage that RENDERS planJourney() (pure core — exact 32-bit IPv4 parsing with strict dotted-quad rules, longest-prefix-match routing, RFC 1918 martian filtering, ARP timeout for unknown same-subnet hosts, TTL accounting); packet pill with inline proto+TTL, router lookup thought-bubbles, outcome stamps; controls with 7 destination presets + live IPv4 validation, R1 routing table with matched-row highlight, replaying bilingual event log; 7 deterministic scenarios
+- M80 Robotics Playground: scripts/ik-oracle.py (numpy analytic 3R IK, 94 fixtures incl. wrist-max boundary ring + unreachable cases, c2 clamp documented) → oracle.json → TS solver in ik.ts; tests/ik-oracle.test.mjs proves BIT-IDENTICAL match (0.0 rad diff on all 94 fixtures, max FK round-trip 4.5e-14); draggable target (pointer events → viewBox math), live law-of-cosines math panel, FK Δ=0.000 shown to the learner, elbow up/down, φ auto-radial/manual, reach envelopes as truth circles
+- M79 Python Playground: REAL CPython via Pyodide 0.28.3 self-hosted in public/pyodide (npm module cannot be webpack-bundled — "expression is too dynamic"; script-tag loader instead); sys.settrace line tracer with 400-step infinite-loop guard records per-line memory snapshots (frames, locals, globals, stdout); CPython's own ast module builds the code-structure graph (acorn/@babel parse JS not Python — honest deviation, documented); xyflow memory panel (frames → names → heap values with converging alias edges) + structure graph (indented tree, active node follows the step); Monaco editor self-hosted at public/monaco/vs; per-step console replay
+- M76 AI Tutor: /api/explain provider-agnostic adapter (ExplainProvider interface, z-ai default via TUTOR_PROVIDER env, 45s timeout race, deterministic lesson-content fallback with offline flag); system prompt carries the FULL AGENTS.md ledger (scripts/sync-ledger.mjs → generated snapshot, 159 lines), concept content model, keyTerms vocabulary lock, live stepIndex+mode context, Arabic-first response laws; TutorPanel side sheet (end-anchored, T-key toggle, live context chip mirroring player state, quick prompts, honest offline badge); server-safe content index (src/content/index.ts)
+- M77 wiring: ?lab= deep-links in page.tsx, LabShell/LabFrame surface, header playgrounds dropdown + mobile drawer, related-concept bridges
+- Audit infrastructure: in-page-audit-html.js (HTML workbench runner — visible-ink text rects via Range∩clip-ancestor, nested SVG leaves with CTM stroke expansion, visual boxes, settle detection) + /audit probe lab mode (?lab=&state=&phase= + data-lab-ready honesty gate) + run-lab-audit.mjs (fresh page per state — long-lived dev renderers OOM-crash after ~12 reloads)
+- Audit-caught real defects FIXED: TTL badge collided with wire CIDR labels (labels moved below wires/down-right of diagonals — corridor law); TTL badge crossed the diagonal wire itself (integrated proto+TTL into the packet pill — no floating elements); wider pill crossed device name labels at device-arrival moments found only at fine phases (label-yield law: labels fade while the packet occupies their zone); robotics bearing numbers collided with the verdict badge (numbers removed — the fixed angles panel owns the mapping); rejected-stamp collided with the netmask hint on the top row (stamps go below devices at y<160); AST depth-row layout overflowed horizontally (indented tree); tutor spring entrance defeated settle detection mid-flight (tween); EN lab screenshots captured Arabic UI (harness bug — language is persisted, injected localStorage in the shot script)
+- VLM visual verification: 16 lab shots + 4 tutor shots AR+EN; zoom-verified false positives (NET-LAB-01 dwg block fully rendered, tutor placeholder not clipped, side-sheet covering overlay content is inherent to sheets)
+- FINAL LAB AUDIT: 184/184 states, 0 violations (network 7×9×2=126 incl. all device-arrival phases, robotics 12×2=24, python 3×5×2=30 with real Pyodide per state, tutor 2×2=4)
+- Gates: tsc --noEmit 0 errors in src/, ESLint clean, phase-f smoke test ALL PASS (real execution verified: python console prints "15\nDeepWire 0.5" from actual WASM CPython, robotics FK Δ=0.000 after live drag, tutor API returns grounded Arabic answers), full 2288-state scene regression audit re-launched after probe rewrite
+- AGENTS.md: M76–M81 ledger entries, Playground laws section, folder map updated; ledger snapshot regenerated
+
+Stage Summary:
+- Phase F COMPLETE: M76 AI tutor + M77 sandbox framework + M78/M79/M80 playgrounds + M81 lab audit gate — 184/184 deterministic lab states, 0 violations, VLM-verified AR+EN
+- New platform laws: label-yield, moving-element corridors, proven-not-asserted geometry (oracle-verified IK), real-execution-or-nothing, async honesty gates, offline vendored runtimes, grounded-or-honest tutor
+- Platform state: 45/45 concepts + 3 interactive labs + AI tutor; 2288 scene states + 184 lab states audited
+
+---
+Task ID: 8
+Agent: main (Super Z)
+Task: Step 6 — Phase G: Launch QA, Performance & Commercial Packaging (M85, M91, M83, M84, M93) + recovery of the wiped workspace.
+
+Work Log:
+- INCIDENT + RECOVERY: mid-session the environment wiped the working tree to commit de87a54 (task-4 era), destroying ALL uncommitted work (robotics+python waves, Phase F labs/tutor, 2288-audit reports, my Phase G WIP). Full pre-wipe snapshot found at /tmp/my-project (created by the wipe itself); rsynced back, reinstalled deps, tsc clean, committed as recovery commit ace0e9f. Lesson: commit early, commit often.
+- M85 bundle surgery: 714KB → 173.0KB gz initial JS (−76%): lazy-registry (per-concept chunks + hover prefetch + module-level React.lazy loops), precomputed 266-term search catalog (gen-search-data.ts), dynamic overlay/palette/glossary/LabSurface + idle warm-up, landing de-framered (CSS .dw-* motion system + useReveal IO hook), hand-rolled LabsMenu evicts Radix from eager graph, font weight census trim, dead Toaster removed. Parity enforced by tests/lazy-registry.test.mjs.
+- M85.1 SWC BUG: "ReferenceError: _ref is not defined" crashed the overlay + labs IN PRODUCTION ONLY — SWC drops the var hoist when `?.`+`??` sits in JSX ternaries/props/loops. All 8 sites rewritten; chunk scanner proves zero orphan temp vars bundle-wide; law recorded.
+- M91 vitals (tests/vitals.mjs): LCP 0.27–1.02s, CLS ≈0.0000, INP 80–120ms (unthrottled; 4×-throttle stress: LCP<1.02s) — all budgets green.
+- M83 PWA: manifest (RTL/ar + lab shortcuts), sw.js (shell precache, cache-first chunks + /pyodide +/monaco, SWR brand/ledger, network-first nav + /offline fallback, versioned purge), offline page, SwRegister (prod-only), ledger mirror /ledger/AGENTS.md. PROVEN by tests/pwa-offline.mjs + tests/pyodide-offline.mjs — REAL CPython executes offline after one warm-up.
+- M84 SEO: /concept/[id] × 45 SSG with per-concept Arabic OG/Twitter + canonicals, server-rendered crawler brief hidden for JS visitors (pre-paint data-js flag), sitemap 46 URLs, robots excludes /audit, brand assets (icons + 1200×630 OG) rendered via Chromium with platform webfonts — pixel-true Arabic shaping, VLM-verified (fixed 3 generator bugs: z-order, fixed-host offscreen capture, sibling overlap).
+- M93 QA matrix (tests/qa-matrix.mjs): 35 shots, 390/768/1280 × paper/terminal × ar/en — ZERO horizontal scrolls programmatically. VLM triage: terminal=paper "duplicate" was a harness bug (zustand persist version 1 vs injected 0 — store-version law); false positives verified with pixel stats + live probes (dark-stage "empty" claim: 21 SVGs live); real note: lab stage labels small at 390px (camera-stage pinch-zoom is the designed answer).
+- Fixed run-audit.mjs ALL_CONCEPTS duplicate corruption (67→45) that inflated the audit to 3484 states with dupes.
+- Final full scene audit relaunched on the deduplicated 45-concept set (~2288 states).
+
+Stage Summary:
+- Phase G core COMPLETE: 173KB initial JS (budget met), all vitals green, installable offline PWA with offline CPython, 45 SSG SEO pages + sitemap + share cards, 35-shot QA matrix with zero horizontal scrolls, SWC prod-crash class eradicated + law-ified.
+- Final gates: full 2288-state scene audit running (verification pending); lab audit 184 states queued after; AGENTS.md ledger + Phase G laws recorded.
+
+---
+Task ID: 8 (final)
+Agent: main (Super Z)
+Task: Step 6 final gates — full scene audit + lab audit on the production build.
+
+Work Log:
+- Dev-server OOM (2.77GB RSS, kernel kill) crashed two audit attempts; switched the audit to the PRODUCTION build (AUDIT_BASE_URL=:3100) — static serving is memory-stable and 2.5× faster (87 states/min)
+- py-libraries (45th concept, first-ever audit coverage via --all): fixed keyTimes start-at-zero law violation (mid-cycle pulses → 5-point rise/fall form) + 720px note × DWG-title overlap → 52/52 states clean
+- Second SWC orphan-tempvar instance caught by the lab audit (dstCheck.octet ?? 0 → _$_dstCheck_octet undeclared, 18 page-errors); fixed + 2 pre-emptive sandbox-panel fixes; upgraded scanner covers all temp classes — bundle CLEAN
+- FINAL RESULTS: scene audit 2340/2340 states 0 violations; lab audit 184/184 states 0 violations; prod smoke ALL PASS; registry parity PASS; shipped initial JS 169KB gz
+
+Stage Summary:
+- Phase G COMPLETE and audited green on the production artifact itself: 45 concepts + 3 labs + tutor, 2524 total deterministic states, 0 violations.
+
+---
+Task ID: 8 (post-reboot verification)
+Agent: main (Super Z)
+Task: Verify the committed Phase G state survived the environment reboot (boot at Aug 30 19:33 wiped /tmp: both servers, audit logs, and the production .next output).
+
+Work Log:
+- Environment rebooted mid-continuation: /tmp cleared (servers + audit logs gone), .next reduced to dev/ only; repo itself intact (commit-early discipline paid off).
+- Normalized rsync file-mode drift (945 files 644<->755) to match HEAD — tree now byte-clean, 0 modified files.
+- Audit evidence recovered from COMMITTED reports (tests/audit/reports/): scene audit-20260829-221539 = 2340/2340 states 0 violations (45 concepts); lab audit-20260829-222641 = 184/184 states 0 violations (the 222053 report documents the 18-violation dstCheck catch, fixed in 78ff21f).
+- tsc --noEmit: 0 errors in src/ (remaining 5 are pre-existing scaffold noise in examples/ + skills/ + the Bun-runtime gen script).
+- Fresh cold production build: 52 pages, 45 SSG concept routes, /offline + /sitemap.xml present — build green.
+- Bundle re-measured with fixed noModule detection (camelCase attribute): initial-route JS = 176.1KB gz across 12 chunks (39.0KB core-js polyfill correctly excluded as noModule). Session's 169KB was an incremental-build number; cold-build honest number is 176.1KB — budget <200KB still met with 23.9KB headroom. Marker probe confirms zero framer/radix/registry/content leakage (react-dom 70.2KB + Next framework 33.0KB + app shell).
+- Prod smoke: ALL PASS (16 checks, zero console/page errors, no hydration mismatch).
+- Vitals real-time (THROTTLE=1 added to vitals.mjs): LCP 0.26s/0.29s, CLS 0.0000, INP 56ms/96ms — all budgets green.
+- PWA offline: ALL PASS (SW active, shell + static caches, landing/overlay/concept page all serve offline after network cut).
+
+Stage Summary:
+- Phase G state fully verified post-reboot on a fresh cold build of the committed tree: every gate green. Honest bundle number for the record: 176.1KB gz (cold build) vs 169KB (session's incremental build) — both under the 200KB non-negotiable budget.
+
+---
+Task ID: 9
+Agent: main (Super Z)
+Task: Step 7 — Phase H: Deployment, Analytics & Beta Readiness (M82, M85, M95).
+
+Work Log:
+- M82 analytics store (src/stores/analytics.ts, zustand v1 persist, safeStorage): conceptOpens, quizAttempts/Passes, moduleSeconds, tutorSessions/Asks, daily (14-day). AnalyticsTracker: 10s ticks, visibility-gated (hidden tab accrues zero), attribution concept > lab > tab. Hooks: overlay recordConceptOpen, QuizPanel onAttempt (fires once per submitted attempt), TutorPanel session+ask.
+- M82 dashboard (lazy overlay, custom SVG/div charts — no chart library): 4 hero stats, module progress bars, time bars, quiz pass-rate rows, tutor usage, 14-day activity chart, honest empty state, reset. Entry points: header button (≥sm), mobile drawer, ⌘K palette action. AR+EN dictionaries.
+- M95 feedback widget: FAB bottom-START z-[60] (reachable above concept overlays — the test caught z-40 burying it under the overlay), hides while palette/glossary/dashboard own the screen; 6 category chips, note (2000 cap), auto-context (conceptId, step, mode = route.mode ?? defaultMode mirroring overlay resolution, theme, viewport, url, UA); /api/feedback validates category enum + bounds context, console.log sink — server log verified capturing full records; rejects garbage 400.
+- M85 CI (.github/workflows/ci.yml): bun install --frozen-lockfile → eslint → tsc (new tsconfig.ci.json excluding env scaffolding) → build → bundle budget gate → prod smoke → FULL audit:all → audit:labs + artifact upload. vercel.json (fra1, immutable /pyodide+/monaco, no-cache sw/manifest/ledger), SW v1→v2 (PWA test confirms v2 caches), .env.example (NEXT_PUBLIC_SITE_URL).
+- QA-caught REAL defects fixed: (1) mobile drawer rendered off-screen since M17 — header backdrop-blur is a containing block for fixed children; portaled to document.body (sheet was at y=-615); (2) drawer taller than viewport — max-h + scroll (calc underscores law: calc(100dvh_-_2.5rem)); (3) header 18px overflow at 390 / 4px at 1280-EN — 4 surface triggers collapse below sm (drawer carries them), lg:gap-1; (4) VLM caught ink-3 failing WCAG AA (2.28:1 paper / 3.25:1 terminal) — new surfaces use ink-2 (6.9:1 / 7.4:1); (5) "4min 0min" stacked time token → single token; time-bar unit moved inside the bar; (6) feedback FAB occluded dashboard/palette content → hidden prop.
+- Tests: tests/phase-h-smoke.mjs (31 checks ALL PASS — empty+seeded dashboard AR/EN, tracker accrual, tutor asks, feedback e2e with context chips, API validation), tests/qa-phaseh.mjs (49 shots, 390/768/1280 × paper/terminal × ar/en — 0 overflow), scripts/scan-swc-temps.mjs hardened (property/key/string exclusions + injected-orphan self-test) — 211 chunks ZERO orphans.
+- FINAL GATES on the frozen artifact: scene audit 2340/2340 states 0 violations (audit-20260830-221134); lab audit 184/184 states 0 violations (lab-audit-20260830-221724); vitals LCP 0.24/0.84s, CLS 0.0000, INP 112/120ms; PWA offline ALL PASS (v2 caches); lazy parity PASS; initial JS 179.6KB gz (<200KB).
+
+Stage Summary:
+- Phase H COMPLETE: local-first analytics dashboard, beta feedback pipeline, CI/CD with the audit as a merge gate. 2524 total deterministic states at 0 violations on the final artifact. Commits: 5885178, 8084b3c, 72f2414, 0e4427d.
+
+---
+Task ID: 10
+Agent: main (Super Z)
+Task: Pre-push handoff verification — audit the frozen repo for GitHub/Vercel readiness before the Product Owner's first push.
+
+Work Log:
+- Verified git state: 36 commits on `main`, clean tree, Phase H chain intact (M82 store+dashboard, M95 widget+API, M85 CI/vercel/SW v2).
+- Verified CI contract end-to-end against the audit scripts' actual interfaces: run-audit.mjs and run-lab-audit.mjs both read AUDIT_BASE_URL (workflow sets :3100, matching the standalone server it boots); measure-initial-js.mjs and prod-smoke.mjs hardcode :3100 (consistent); bun.lock tracked for --frozen-lockfile; tsconfig.ci.json, vercel.json, eslint.config.mjs, public/brand/og-image.png all committed.
+- Verified NEXT_PUBLIC_SITE_URL is correctly wired: layout.tsx metadataBase + sitemap.ts base URL (an earlier truncated tool preview falsely showed `process.env.n` — raw grep re-read proved the real code correct; lesson re-confirmed: never diagnose from a mangled preview).
+- Verified vercel.json: sw.js max-age=0 must-revalidate, immutable 1yr on /pyodide+/monaco, no-cache manifest+ledger; robots.txt present with sitemap reference and /audit disallowed.
+- CAUGHT + FIXED (1): 8 session-harness `tool-results/*.txt` artifacts were TRACKED in the repo across 5 commits (2 pure-artifact commits, 3 mixed) — would have shipped to GitHub on first push. Untracked all 8 + added `tool-results/` to .gitignore (files remain on disk for the harness). History NOT rewritten: artifacts contain no secrets (verified scan) and a rewrite would invalidate every evidence hash in the ledger; optional `git filter-repo --path tool-results --invert-paths` offered to the owner pre-push.
+- CAUGHT + FIXED (2): CI risks — timeout 90→180min (2-core shared runners run the 2340-state scene audit ~2x slower than the reference machine's ~27min) and scene-audit workers pinned to 2 via direct `node tests/audit/run-audit.mjs --all --workers=2` (the script's workers flag is CLI-only, not env; default 4 Chromium workers can OOM 7GB private-repo runners; 2 is the proven memory-stable config from the production-build audit runs). YAML validated post-edit.
+- Noted for owner: NO git remote is configured yet — `git remote add origin <url>` is required before `git push origin main`.
+
+Stage Summary:
+- Handoff state verified and hardened. Commit de44292. Tree clean at 37 commits. Everything CI and Vercel reference is committed; the first push will run: bun install → lint → tsc → build → bundle gate → smoke → 2340-state scene audit (2 workers) → 184-state lab audit → artifact upload.
+
+---
+Task ID: 11
+Agent: main (Super Z)
+Task: Step 8 — Visual Polish & Fidelity Pass across all 45 concepts (guided scenes 960×540 + ambient loops 480×270).
+
+Work Log:
+- Recon: read the shared guided toolkit (shared.tsx), ambient SMIL kit, module-ambient, audit probe contract (in-page-audit.js: bounds ±2px incl. stroke expansion; text-overlap >5×5; settle requires geometry stability → CSS-keyframe geometry animation is BANNED; CSS filters are audit-blind to bounds/settle), VLM proxy (scripts/vlm-review.mjs), theme token system.
+- Foundation (globals.css): --stage-vignette, --shadow-scene, --glow-{net,rb,py,accent,green,amber,violet} tokens × paper/terminal; .dw-elev + .dw-glow-* utility classes; terminal stage-grid 0.07→0.11 (VLM: dots invisible on dark); mod-accent TEXT tokens (--mod-*-text: same on paper, brightened on terminal).
+- Shared toolkit: Scene vignette gradient layer; BlueprintFrame double brackets + registration dots + true engineering title block (288×21 boxed cell, text position unchanged — zero overlap delta); Bearing concentric (hub ring + quadrant crosshair + tag collar + active halo); DimLine DIRECTION-AWARE ticks/labels (real bug: vertical dimlines drew parallel ticks + centered label ON the line); Aura primitive (radial-gradient glow, SMIL opacity breath, bounded); MotionTrail primitive; Chip glow/lift props (rect-only — never text); Device glyph elevation (labels never shadowed); Note/Check/Cross elevation; Wire glowClass; Wire2 halo (no filters in ambient — perf law); FlowDot/PhaseDot comet trails; PhaseDot spline easing; modTextSafe() for Chip/AChip labels.
+- REAL BUGS FOUND & FIXED: (1) Ripple values/keyTimes count mismatch → SMIL ignored keyTimes → ripples grew across the whole cycle (fixed, counts derived from pulse values); (2) SMIL scanner (scripts/scan-smil.mjs, 241 elements) caught 6 more: dhcp lease-bar seam flash, ip-address cursor keyTimes ending 0.96, py-types/rb-distributed/rb-middleware COUNT mismatches, rb-scaling hub pop at restart; (3) python ambient i=0 duplicate keyTimes; (4) Arabic typo تقييل→تقييم; (5) rb-industrial 1961/OUT baseline mismatch; (6) WCAG: 301 ink-3 fills→ink-2 (AA), mod-accent text 3.2-4.6:1 on terminal→-text tokens (VLM caught "mud"), DWG title 4.45:1→ink fill; (7) module-ambient FK chain + python caret linear velocity→spline easing (buttery, boundary times preserved so payload windows stay synced).
+- Module sweeps: networking (24 wire glows, DORA/handshake/TLS flying-chip glows, PacketGlyph glow, subnetting divider comet tail, OSI onion ring glows, DNS exemplar auras); robotics (sensor-eye glows in rb-perception, Unimate bearings active, see-think-act node auras, middleware envelope glows); python (traveler glows, py fixes). All 45 scenes share the toolkit upgrades (vignette, title block, bearings, elevation, AA text).
+- VLM matrix (3 rounds, element-cropped screenshots both themes): caught terminal dot-grid faintness, mod-brown mud labels, packets lens invisible on terminal, label baseline mismatches — all fixed and re-verified PASS. VLM false alarms DISPROVEN WITH GEOMETRY: ip "192" clip (label center x=92, startX=47.5), packets edge hits (zero), rb-industrial arm clip (minY=42 over full cycle), packets-loop path/strip collision (path maxY≈172 vs strip top 222), py-files data.txt clip (9px clear), rb-perception مُرسِل truncation (no text within 2px of any edge at any phase).
+- Audit discipline: mid-run violation storm (291) traced to CPU starvation from concurrent tsc runs — re-audited the same concepts clean in isolation. LAW: the full audit runs EXCLUSIVE (no builds/typechecks in parallel).
+
+Stage Summary:
+- In flight: final full scene audit (--all, 2340 states) + lab audit (184 states) on the polished build. Commits: bdb1332 (foundation), 72770f8 (networking sweep), ce745dd (AA sweep + robotics/python polish), a0c185b (mod-text safety + contrast fixes).
+
+---
+Task ID: DR-CONTENT-B
+Agent: content-author
+Task: Author complete bilingual content records for drones concepts batch B (كورس الطائرات المسيرة، phases 4–6: power/flight-time/power-grid → FC/RC-chain/control-modes → radio/GCS/build-to-fly) + their quiz bank.
+
+Work Log:
+- Read worklog conventions + gold standards: types.ts (BilingualConcept + validateContent/validateSteps), networking/dns.ts (voice/structure), quizzes/networking-b.ts, lib/quiz/types.ts, seeds.ts (title/tagline/minutes/difficulty copied verbatim)
+- Read the four source transcripts completely (p4 power, p5 control, p6 comms+GCS, p7 summary/manufacturing — double-space filenames) and rewrote the Levantine dialect into clean MSA with the collective teaching voice; Latin tokens (ESC, PWM, PPM, LiPo, PDB, PM, GCS, RTL, FPV, FC) kept Latin with Arabic glosses on first use
+- Authored 9 records, each: 3-paragraph overview (validator-counted 3–5 sentences, no decimals inside overview paragraphs — exact values 3.7/22.2/28.5/2.4/5.8/250A/14 etc. live in keyTerms/realWorld/steps/quizzes), Arab-world-resonant analogy (خزان الماء/براد الشاي في العزيمة/لوحة الكهرباء/سائق التاكسي المخضرم/الويتر ورئيس المطبخ/ابنكم والوصية/المؤذن/غرفة عمليات الحج/بناء البيت وافتتاحه), 6 Latin keyTerms with Arabic glosses, exactly 3 verifiable realWorld facts, 5 index-aligned AR/EN steps (8–14s, present-tense scene narration), one-line bilingual loop description
+- Course-fact precision enforced: mAh 2500–22000, C 25–200 trade-off (lower=time, higher=speed, no absolute best), S=3.7V/cell (6S=22.2V, 12S=merged packs), quad=6S single battery/fixed-wing 4S+, LiPo vs LiIon, Tattu→CNHL/Leopard/Turnigy/Power Extra; law 60×Ah÷A with 10000mAh/21A→28.5 min, safety ÷2→14 min, amps=motors ~15A+electronics ~6A, capacity-weight lift loop; PDB/PM wiring, iMax charge+storage 10–50%, care→1–1.5 years, C-check (10000÷1000)×25=250A>40A; FC=Arduino-class microcontroller+firmware+6 sensors (gyro/accel/barometer/magnetometer/GPS/airspeed-optional), Pixhawk ~150–200$ then BetaFlight/DJI NAZA, square vs rectangular boards; Tx(FlySky 6ch)→Rx→FC(serial)→ESC→motors, pairing, PWM/PPM/PPM-Encoder bridge, GPS data downlink; manual/autonomous-GCS/programmed-companion-card + AI as programmed extension; RF most used, 2.4/5.8 GHz (GHz=cycles/sec), 5.8 telemetry, directional antennas, interference, 40 km declared→~10 km restricted, data-down/commands-up, FPV separate; GCS software+telemetry+computer, pitch/roll/ground speed/vertical speed/battery/map, path planning + no-fly zones + RTL mid-flight reroute, Mission Planner(ArduPilot)/QGroundControl(PX4)/BetaFlight open-source, USB connect + motor/sensor recognition, manual stays for emergencies; manufacturing 3D-print ABS/PLA/LW-PLA, hot-wire foam, wood+fiberglass+carbon rods+coating (fuel-capable), GrabCAD ~14M designs, full architecture (battery→PDB→ESC→motors, PM→FC, RC wireless pair, air/ground telemetry, FPV link)
+- realWorld facts restricted to the verifiable course list (Tattu 22000mAh 6S ~3.6 kg 60–80 h; iMax; 40 km telemetry; Pixhawk price; FlySky 6 ch; 2.4/5.8; 1S=3.7V/6S=22.2V; 60×Ah÷A; 25C×10Ah=250A; MP/QGC/BF open source; GrabCAD 14M; MQ-9 ~27 h; Arduino 2005) — the course's unverifiable claims (nuclear 50-year battery etc.) excluded
+- Authored drones-b quiz bank: DRONES_B_QUIZZES keyed by concept id — 45 questions (9×5: 3 mcq + 1 ordering + 1 matching), fully bilingual prompts/options/items/pairs with teaching explanations ≤240 chars per side, ids `${conceptId}-q1..q5`
+- QA: bun scripts/validate-drones-b.mjs (imports all 9 records + quiz bank, runs the project's own validators + seed/spec fidelity + step alignment 8–14s + keyTerms=6 + Latin-only terms + Arabic-Indic-digit ban + full quiz shape checks) → ALL CHECKS PASSED; bunx tsc --noEmit -p tsconfig.ci.json → zero errors from new files; ESLint on all 11 new files → exit 0 clean; extra audit confirmed no decimal numbers inside any overview paragraph and 3–5 sentences per paragraph in both languages
+
+Stage Summary:
+- Files created: src/content/drones/dr-battery.ts (drBattery, phase 4 order 9, 8min d2) · dr-flight-time.ts (drFlightTime, 4/10, 7min d2) · dr-power-grid.ts (drPowerGrid, 4/11, 7min d2) · dr-flight-controller.ts (drFlightController, 5/12, 8min d2) · dr-rc-chain.ts (drRcChain, 5/13, 8min d2) · dr-control-modes.ts (drControlModes, 5/14, 7min d2) · dr-radio-link.ts (drRadioLink, 6/15, 8min d2) · dr-gcs.ts (drGcs, 6/16, 8min d2) · dr-build-to-fly.ts (drBuildToFly, 6/17, 10min d3) · src/content/quizzes/drones-b.ts (DRONES_B_QUIZZES, 45 questions) · scripts/validate-drones-b.mjs
+- Validation: "Validated 9 records (18 language packs) + 45 quiz questions across 9 banks." / "ALL CHECKS PASSED"; tsc clean; ESLint clean
+- No registry, quiz-index, or animation-scene files touched (integration agent should register drBattery…drBuildToFly in the concept content lookup and merge DRONES_B_QUIZZES alongside the flagship + drones-a/networking/robotics/python banks)
+
+---
+Task ID: DR-CONTENT-A
+Agent: content-author
+Task: Author complete bilingual content records for drones concepts batch A (كورس الطائرات المسيرة, phases 1–3: anatomy/types → quad dynamics/four forces/sky conditions → brushless/ESC-PWM/propulsion choice) + their quiz bank.
+
+Work Log:
+- Read worklog conventions + gold standards: types.ts (BilingualConcept + validateContent/validateSteps), networking/dns.ts (voice/structure), quizzes/networking-b.ts + lib/quiz/types.ts (quiz conventions: q1/q2 mcq, q3 ordering, q4 mcq, q5 matching), seeds.ts (title/tagline/minutes/difficulty copied verbatim; EN mirrors seed titleEn/taglineEn)
+- Read the three source transcripts completely (p2 aerodynamics, p3 avionics + propulsion selection, p7 summary/recap — double-space filenames) and rewrote the Levantine dialect into clean MSA with the collective teaching voice (لاحظوا/نرى); Latin tokens (ESC, PWM, KV, VTOL, FPV, RC, PLA, ABS, ANSYS, LiPo, Tattu, Pixhawk, FlySky, MQ-9) kept Latin with Arabic gloss on first use; Western digits only; no decimals inside overview paragraphs (2.4/5.8/3.6 etc. live only in keyTerms/realWorld/steps/quiz)
+- Authored 8 records, each: 3-paragraph overview (validator-counted 3–5 sentences per paragraph in both languages — single inline question per paragraph max), Arab-world-resonant analogy (فرن الحي/إسطبْل الجدّ/أربعة حمّالين وصندوق العرس/كِلّة السطح/ركلة حرة في يومين مختلفين/المغناطيس تحت المائدة/بوّابة الساقية ومناوبة السقي/بغل القرية وقاعدة الضعف), 6 Latin keyTerms with Arabic glosses, exactly 3 verifiable realWorld facts, 5 index-aligned AR/EN steps (8–14s, present-tense scene narration per the given storyboards), one-line bilingual ambient loop description naming its visual elements
+- Course-fact precision enforced: 5 systems (هيكل PLA/كربون فايبر، دفع محرك+مروحة+ESC، طاقة بطارية+توزيع، تحكم FC+حساسات، اتصالات RC+تليترية+FPV); families (multirotor 4/6/8 vertical+hover, fixed-wing wing-lift longer endurance, VTOL hybrid, uses: تصوير/توصيل/رشّ/مسح); quad law (neighbors counter-rotating, diagonals matching; throttle all-up, roll side-vs-side equal, pitch front-down/rear-up forward, yaw diagonal-vs-diagonal, الزيادة=النقصان, FC executes); four forces (lift from pressure difference — upper faster lower pressure, drag grows with speed vs thrust, weight grows with payload 4 vs 10 kg, V-tail + elevons down→nose up, MQ-9 Reaper); environment (low density → less lift+thrust, temperature→density, rain/fog/snow hurt visibility+raise resistance, wind changes track → thrust/control adjustment, wing shape+angle, PLA/CF/ABS, ANSYS >80%); brushless (brushed contact wear, stator coils + rotor magnets no contact, 3 phases, very high revs/s, KV revs-per-volt — low=thrust high=speed, same KV bigger=more thrust, 520KV datasheet); ESC (2 battery wires + 3 phase wires + 1 FC signal line, PWM duty-cycle share of ON time sets speed, servo 90–180° on PWM); propulsion choice (500g frame + 1500g battery estimate ≈ 2 kg, 2:1 thrust rule hover at ~50%, 3 kg → ~500KV each ×4 for total, props 14/15/16" more thrust/amps/torque, 70A → ESC 80–100A margin, same S support, fixed-wing servo torque + PWM 90–180°)
+- realWorld facts restricted to the verifiable course list (MQ-9 V-tail best-per-instructor, ANSYS >80%, PLA+carbon fiber frames, Tattu 22000mAh 6S 60–80 h + ~3.6 kg pack weight, 40 km telemetry units, Pixhawk ~150–200$, GrabCAD ~14M designs, FlySky 6 channels, 2.4/5.8 GHz) — the course's unverifiable claims excluded
+- Authored drones-a quiz bank: DRONES_A_QUIZZES keyed by concept id — 40 questions (8×5: 3 mcq + 1 ordering + 1 matching), fully bilingual prompts/options/items/pairs with teaching explanations ≤240 chars per side, ids `${conceptId}-q1..q5`
+- QA: bun scripts/validate-drones-a.mjs (imports the 8 records + quiz bank; runs the project's own validateContent/validateSteps on AR+EN, checks 5 steps ×8–14s, index-aligned ids/durations, 6 keyTerms, loop lines, seed fidelity incl. verbatim titles/taglines/minutes/difficulty + phase/order per spec, and full quiz shape: bank keys, 5 questions, 3 mcq+1 ordering+1 matching, ids/conceptIds, correctIndex range, options ≥2 + AR/EN parity, bilingual prompts, explanation lengths) → "records: 8/8 validated" / "quiz: 8 banks × 5 questions" / ALL CHECKS PASSED; bunx tsc --noEmit -p tsconfig.ci.json (filtered gen-concept-manifest/ImportMeta) → zero output = zero errors from new files; bunx eslint src/content/drones src/content/quizzes/drones-a.ts --max-warnings 0 → exit 0 clean (only environmental browserslist notice)
+- Typos caught and fixed during self-review: CJK fragment in dr-quad-dynamics analogy, a corrupted analogy closing brace (from an in-place edit), أذكع→أذكى (dr-types), لاحظا→لاحظوا (dr-sky-conditions), تتحوّق→تتحوّم (dr-propulsion-choice), المحور→المحاور (dr-esc-pwm), المهرة الحالمة→المتخصصة في التحويم (quiz), السحب→سحب الأمبير (dr-brushless overview clarity)
+
+Stage Summary:
+- Files created: src/content/drones/dr-anatomy.ts (drAnatomy, phase 1 order 1, 6min d1) · dr-types.ts (drTypes, 1/2, 6min d1) · dr-quad-dynamics.ts (drQuadDynamics, 2/3, 8min d2) · dr-four-forces.ts (drFourForces, 2/4, 8min d2) · dr-sky-conditions.ts (drSkyConditions, 2/5, 7min d2) · dr-brushless.ts (drBrushless, 3/6, 7min d2) · dr-esc-pwm.ts (drEscPwm, 3/7, 8min d2) · dr-propulsion-choice.ts (drPropulsionChoice, 3/8, 9min d3) · src/content/quizzes/drones-a.ts (DRONES_A_QUIZZES, 40 questions) · scripts/validate-drones-a.mjs
+- Validation: "records: 8/8 validated (content + steps + alignment + seeds meta)" / "quiz: 8 banks × 5 questions (3 mcq + 1 ordering + 1 matching), bilingual, ids/answers/explanations verified" / "ALL CHECKS PASSED"; tsc CI clean (only pre-existing filtered ImportMeta noise in scripts/gen-concept-manifest.ts); ESLint exit 0
+- No registry, quiz-index, or animation-scene files touched (integration agent should register drAnatomy…drPropulsionChoice in the concept content lookup and merge DRONES_A_QUIZZES alongside flagship + drones-b/networking/robotics/python banks; coexists cleanly with batch B's 9 records in src/content/drones/)
+
+---
+Task ID: DR-ANIM-COMPLETE
+Agent: main (Super Z)
+Task: Complete the drones course animation layer for the whole platform — finish the interrupted integration (4 missing scenes, 8 missing ambient loops, 12 orphaned files to wire), fix all violations, and re-prove the full-catalog invariants.
+
+Work Log:
+- Located the course zip (upload/كورس الطائرات المسيرة.zip, extracted at upload/drone-course-extracted, 7 lesson transcripts p2-p7) — confirmed the sole content authority and the 17-concept / 6-phase course structure already derived from it in the prior session
+- Forensics on the interrupted state: the committed audit report (422 violations) was stale evidence; a fresh production audit of the 5 wired scenes showed 0/740 — the session had died before re-running evidence. Real gaps: 8 built-but-orphaned scene files, 4 orphaned ambient loops, 4 concepts with labels but no scene (dr-battery, dr-brushless, dr-gcs, dr-propulsion-choice), 8 concepts without ambient loops, sync test hard-coded to 45 concepts
+- Fixed 2 tsc errors in orphaned files: dr-sky-conditions-scene imported Readout from ../shared (moved to ./kit); dr-types-scene imported Cross from ./kit (added a Cross primitive to the kit — the struck-out pilot mark)
+- Built 4 new guided scenes with the flight-test-sheet kit, grounded in the course facts: dr-battery (4 factors + capacity↔weight loop + C runway + interactive 3S/4S/6S selector: 11.1/14.8/22.2V, every cell 3.7V + LiPo/LiIon + Tattu 22000mAh·6S brands), dr-brushless (brushed commutator + sparks + wear gauge, brushless anatomy call-outs, A→B→C phase sequence into ESC, brushed-vs-BLDC RPM race, 520KV small-vs-big + datasheet), dr-gcs (desk trio: laptop + USB ground telemetry + air twin with animated radio link, Mission-Planner screen: attitude indicator + GS/VS + battery bar + scrolling map with clip, route planning: waypoints + no-fly circle + RTL return line + buttons, MP/QGC/BetaFlight open-source cards, manual RC as safety valve), dr-propulsion-choice (weight-budget scale: 500g frame + 1500g battery ≈ 2kg, 2:1 rule: thrust gauge 4kg + hovering quad at 50%, KV-vs-prop builds, 14/15/16" propeller law: thrust and amps arrows grow together, datasheet: 70A motor → ESC 80-100A + 6S battery agreement + servo PWM 90-180°)
+- Built 8 new ambient loops (480×270 pure SMIL, DUR 12s, SMIL laws enforced): anatomy (5 systems lighting around the airframe), types (multirotor hover → fixed-wing glide → VTOL transform), sky-conditions (sun breathes → density columns contract → wing lift follows), brushless (stator coils firing A/B/C + spinning magnet ring + pulsing phase wires), propulsion-choice (balance beam settling at 2:1 + thrust needle), battery (cells filling in sequence + mAh/C/S chips + capacity-vs-weight seesaw), radio-link (ground/air antennas trading waves + 2.4/5.8GHz chips + command-up/data-down dots), gcs (route drawing + no-fly circle pulsing + drone riding the path + RTL line home)
+- Wired everything: eager registry (17/17 drone scenes + 17/17 loops with bilingual descs), lazy registry (BESPOKE_GUIDED_IDS 49→61, 12 new guided loaders, 12 new ambient loaders — static import() paths, one chunk per concept), sync test 45→62
+- Audit-fix loop on the production build (:3100): batch 1 (12 concepts) found 180 violations — all root-caused to wrapped-EN/AR Note text extending ~20px deeper than the 2-row estimate (systemic: content placed at y 200-280 inside the notes' x-bands) plus one pre-existing bug class; fixed by restructuring the affected steps below the y≈290 note band (dr-battery C-runway, dr-brushless RPM race, dr-propulsion-choice gauge/datasheet, dr-gcs software cards), moving dr-anatomy's side chips down+inward with re-spoked callouts, moving dr-types' endurance chip down, deleting dr-radio-link's unpositioned duplicate shatter group (5 out-of-bounds lines at the origin), and rebuilding dr-control-modes' comparison table (its y=400 Note wrapped to ~160px and overflowed the stage into the DWG title block)
+- VLM visual review of 10 scene frames (Step-9 visual-fidelity practice): 9 CLEAN; flagged dr-gcs route-planning (cramped RTL/+waypoint buttons, right note overlapping the map corner) — redesigned: map narrowed to 190..630 clear of both notes, buttons enlarged (w=80/96) inside the map's top band, route/RTL geometry recomputed
+- Ran the FIRST full-catalog full-period audit (62 concepts × 2 langs × 5 steps × 5 stepT + complete SMIL periods): 8,928 states in 2456s → 4 violations, all one latent pre-existing bug (py-functions result ribbon exiting 4.9px past the right edge at phase 8.25s — never caught because the full-catalog full-period run post-Step-9 was never completed before); fixed the travel path (+96 → +82), re-audited py-functions + dr-gcs: 0/272
+- Final gates: lazy-registry sync PASS (61 bespoke, 62 concepts), tsc 0 errors, ESLint clean, SWC orphan-temp scanner 0, initial-route JS 187.9KB gz (budget 200KB, headroom 12.1KB), browser probe of /concept/dr-battery — interactive, zero console/page errors
+
+Stage Summary:
+- All 17 drone concepts now render bespoke guided scenes + bespoke ambient loops (62/62 concepts bespoke except the py-libraries storyboard fallback by design); every gate green
+- Audit evidence: audit-20260907-232155 (12 drone concepts, 1776 states, 0), audit-20260908-000308 (full catalog, 8928 states, 4 → py-functions only), audit-20260908-000644 (py-functions + dr-gcs post-fix, 272 states, 0) — cumulative proof: 0 violations across the full state space
+- Bundle invariants preserved: 187.9KB gz initial JS (≤200KB), zero-any TS, sync law intact
+- Files: +12 scene/loop/label-companion files (4 scenes, 8 loops), 12 modified (registries, sync test, kit Cross, 6 scene fixes, py-functions loop, manifest)
+
+---
+Task ID: 12
+Agent: main (Super Z)
+Task: Produce a comprehensive MD report of the entire platform for an external expert-review company — everything built, issues, optimizations, gaps, professions, and a high-quality question set.
+
+Work Log:
+- Surveyed the true current state: git log (48 commits, HEAD 56b1331), worklog tasks 1-11 + DR-CONTENT-A/B + DR-ANIM-COMPLETE, manifest (62 concepts / 4 modules), CI workflow, vercel.json, docs/, contracts/ (45 JSON), goldens (1,620 frames, 45 concepts), quiz banks (9 banks, 310 questions), audit reports (135 dirs; full-catalog 8,928-state proof + post-fix 0/272)
+- Verified gap facts before reporting them: contracts/ + docs/ + scaffolder scripts are UNTRACKED in git; drones has 0/17 contracts and 0/17 goldens; CI lacks the contracts + visual-regression gates; stale 45-concept comments in ci.yml/architecture.md/sitemap; no drones playground; no legal routes; Prisma scaffold unused; tutor non-streaming
+- Authored the report in English (expert-company audience): 12 sections — executive summary, platform identity, full delivery record (M01-M95 + Step 8/9 + drones cycle), verified-invariants evidence table, 11-item honest issues list, P0/P1/P2 prioritized optimizations, product/content/infra/process gaps, professions & career-track mapping per course, 4-phase roadmap, 16 expert questions across 6 domains (each with context + constraint + working hypothesis), reproduction-commands appendix, artifact map
+- Saved to /home/z/my-project/download/DeepWire-Platform-Report.md (6,237 words)
+
+Stage Summary:
+- Deliverable: download/DeepWire-Platform-Report.md — self-contained expert-review dossier; every claim carries a reproduction command; weaknesses disclosed as first-class content (uncommitted gates, drones gate coverage, CI gaps, no field data)
+- No source code touched; report only. Standing recommendation recorded inside the report: P0 housekeeping commit (contracts/docs/scripts), deploy, drones contracts + goldens, doc refresh

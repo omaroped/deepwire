@@ -1,0 +1,273 @@
+"use client";
+
+/* ============================================================
+   M08.5 / M22 — Terminal window frame + guided player UX
+   The chrome learners always see: traffic dots, the LTR
+   deepwire:// URL bar, Guided/Loop toggle, player bar
+   (play/pause, prev/next, restart, speed, segmented clickable
+   progress) and the sticky narration panel with aria-live.
+   ============================================================ */
+
+import React from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Play, Pause, SkipBack, SkipForward, RotateCcw, Gauge } from "lucide-react";
+import type { Dictionary } from "@/lib/i18n/dictionaries";
+import type { GuidedStep } from "@/content/types";
+
+export interface TerminalFrameProps {
+  lang: "ar" | "en";
+  dict: Dictionary;
+  /** deepwire://{module}/{concept}/visualizer or /loop */
+  url: string;
+  mode: "guided" | "loop";
+  onModeChange: (m: "guided" | "loop") => void;
+  children: React.ReactNode;
+}
+
+export function TerminalFrame({ dict, url, mode, onModeChange, children }: TerminalFrameProps) {
+  return (
+    <div className="overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)] shadow-sm">
+      {/* title bar */}
+      <div className="flex items-center gap-3 border-b border-[var(--hairline)] px-4 py-2.5" dir="ltr">
+        {/* traffic dots */}
+        <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+          <span className="h-3 w-3 rounded-full bg-[var(--accent)] opacity-90" />
+          <span className="h-3 w-3 rounded-full bg-[var(--net-amber)] opacity-90" />
+          <span className="h-3 w-3 rounded-full bg-[var(--net-green)] opacity-90" />
+        </div>
+        {/* URL bar — LTR island */}
+        <div className="min-w-0 flex-1 rounded-lg border border-[var(--hairline)] bg-[var(--card)] px-3 py-1.5">
+          <span className="block truncate font-mono text-xs text-[var(--ink-2)]" dir="ltr">
+            {url}
+          </span>
+        </div>
+        {/* mode toggle */}
+        <div className="flex shrink-0 items-center rounded-lg border border-[var(--hairline)] bg-[var(--card)] p-0.5" role="tablist">
+          <ModeTab active={mode === "guided"} onClick={() => onModeChange("guided")} label={dict.concept.guidedMode} />
+          <ModeTab active={mode === "loop"} onClick={() => onModeChange("loop")} label={dict.concept.loopMode} live />
+        </div>
+      </div>
+      {/* stage */}
+      <div className="bg-[var(--panel)] p-2 sm:p-3">{children}</div>
+    </div>
+  );
+}
+
+function ModeTab({
+  active,
+  onClick,
+  label,
+  live,
+}: {
+  active: boolean;
+  onClick: () => void;
+  label: string;
+  live?: boolean;
+}) {
+  return (
+    <button
+      role="tab"
+      aria-selected={active}
+      onClick={onClick}
+      className={`relative flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+        active ? "bg-[var(--accent-tint)] text-[var(--accent-deep)]" : "text-[var(--ink-2)] hover:text-[var(--ink)]"
+      }`}
+    >
+      {live && active ? (
+        <span className="relative flex h-1.5 w-1.5">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-60" />
+          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+        </span>
+      ) : null}
+      {label}
+    </button>
+  );
+}
+
+/* ============================================================
+   Player bar + narration (M22)
+   ============================================================ */
+
+export function PlayerBar({
+  steps,
+  stepIndex,
+  stepT,
+  progress,
+  playing,
+  speed,
+  dict,
+  onToggle,
+  onPrev,
+  onNext,
+  onRestart,
+  onCycleSpeed,
+  onSeekFraction,
+}: {
+  steps: GuidedStep[];
+  stepIndex: number;
+  stepT: number;
+  progress: number;
+  playing: boolean;
+  speed: number;
+  dict: Dictionary;
+  onToggle: () => void;
+  onPrev: () => void;
+  onNext: () => void;
+  onRestart: () => void;
+  onCycleSpeed: () => void;
+  onSeekFraction: (f: number) => void;
+}) {
+  const total = steps.length;
+  return (
+    <div className="rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-3">
+      {/* segmented progress — one segment per step, click to seek */}
+      <div className="flex gap-1" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} aria-label={dict.player.progress}>
+        {steps.map((s, i) => {
+          const fill = i < stepIndex ? 1 : i === stepIndex ? stepT : 0;
+          return (
+            <button
+              key={s.id}
+              className="group relative h-2.5 flex-1 overflow-hidden rounded-full bg-[var(--panel)]"
+              onClick={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                const isRtl = document.documentElement.dir === "rtl";
+                const raw = (e.clientX - rect.left) / rect.width;
+                const local = isRtl ? 1 - raw : raw;
+                onSeekFraction((i + local) / total);
+              }}
+              aria-label={dict.player.stepOf(i + 1, total)}
+            >
+              <span
+                className="absolute inset-y-0 start-0 rounded-full bg-[var(--accent)]"
+                style={{ width: `${fill * 100}%` }}
+              />
+            </button>
+          );
+        })}
+      </div>
+
+      {/* controls row */}
+      <div className="mt-3 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5">
+          <PlayerButton onClick={onPrev} label={dict.player.prevStep} disabled={stepIndex === 0}>
+            <SkipBack className="h-4 w-4 rtl:-scale-x-100" />
+          </PlayerButton>
+          <button
+            onClick={onToggle}
+            aria-label={playing ? dict.common.pause : dict.common.play}
+            className="grid h-11 w-11 place-items-center rounded-full bg-[var(--accent)] text-[var(--accent-on)] shadow-sm transition-transform hover:scale-105 active:scale-95"
+          >
+            {playing ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 ms-0.5 rtl:ms-0 rtl:me-0.5" />}
+          </button>
+          <PlayerButton onClick={onNext} label={dict.player.nextStep} disabled={stepIndex >= total - 1 && stepT >= 1}>
+            <SkipForward className="h-4 w-4 rtl:-scale-x-100" />
+          </PlayerButton>
+          <PlayerButton onClick={onRestart} label={dict.player.restart}>
+            <RotateCcw className="h-4 w-4" />
+          </PlayerButton>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <span className="font-mono text-xs text-[var(--ink-3)]" aria-hidden="true">
+            {stepIndex + 1}/{total}
+          </span>
+          <button
+            onClick={onCycleSpeed}
+            aria-label={`${dict.player.speed}: ${speed}x`}
+            className="flex items-center gap-1 rounded-full border border-[var(--hairline)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-2)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-deep)]"
+          >
+            <Gauge className="h-3.5 w-3.5" />
+            <span className="font-mono">{speed}x</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PlayerButton({
+  children,
+  onClick,
+  label,
+  disabled,
+}: {
+  children: React.ReactNode;
+  onClick: () => void;
+  label: string;
+  disabled?: boolean;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      aria-label={label}
+      disabled={disabled}
+      className="grid h-9 w-9 place-items-center rounded-full text-[var(--ink-2)] transition-colors hover:bg-[var(--panel)] hover:text-[var(--ink)] disabled:opacity-30 disabled:hover:bg-transparent"
+    >
+      {children}
+    </button>
+  );
+}
+
+/* ---------- narration panel (sticky, aria-live) ---------- */
+
+export function NarrationPanel({
+  step,
+  dict,
+  stepIndex,
+  total,
+}: {
+  step: GuidedStep | undefined;
+  dict: Dictionary;
+  stepIndex: number;
+  total: number;
+}) {
+  return (
+    <div className="rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-4">
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="font-serif text-lg font-bold text-[var(--ink)]">{step ? step.title : ""}</h3>
+        <span className="shrink-0 font-mono text-xs text-[var(--ink-3)]" aria-hidden="true">
+          {stepIndex + 1}/{total}
+        </span>
+      </div>
+      <p aria-live="polite" className="mt-2 text-[15px] leading-[1.9] text-[var(--ink-2)]">
+        {step ? step.narration : ""}
+      </p>
+      <p className="mt-2 text-xs text-[var(--ink-3)]">{dict.concept.narration}</p>
+    </div>
+  );
+}
+
+/* ---------- loop-mode description panel ---------- */
+
+export function LoopPanel({ desc, live }: { desc: string; live: string }) {
+  return (
+    <div className="rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-4">
+      <div className="flex items-center gap-2">
+        <span className="relative flex h-2 w-2">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--net-green)] opacity-60" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--net-green)]" />
+        </span>
+        <span className="text-sm font-bold text-[var(--ink)]">{live}</span>
+      </div>
+      <p className="mt-2 text-[15px] leading-[1.9] text-[var(--ink-2)]">{desc}</p>
+    </div>
+  );
+}
+
+/* ---------- step transition wrapper ---------- */
+
+export function StepFade({ stepKey, children }: { stepKey: string | number; children: React.ReactNode }) {
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={stepKey}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -8 }}
+        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+      >
+        {children}
+      </motion.div>
+    </AnimatePresence>
+  );
+}

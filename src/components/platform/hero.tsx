@@ -1,0 +1,171 @@
+"use client";
+
+/* ============================================================
+   M16 — Landing hero
+   Arsenica-role serif headline · module ambient canvas (SMIL,
+   zero JS/frame) · live-typing terminal cycling concept names.
+   ============================================================ */
+
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowDown, Compass } from "lucide-react";
+import { dict as getDict } from "@/lib/i18n/dictionaries";
+import { MODULES, moduleSequence } from "@/content/modules";
+import { CONCEPT_SEEDS } from "@/content/seeds";
+import { useLangStore, type ModuleId } from "@/stores/platform";
+import { NetworkingAmbient, RoboticsAmbient, PythonAmbient, DronesAmbient } from "@/components/animations/ambient/module-ambient";
+
+/* ---------- live-typing terminal (M16.3) ---------- */
+
+function LiveTerminal({ titles, label }: { titles: string[]; label: string }) {
+  const [text, setText] = useState("");
+  const [idx, setIdx] = useState(0);
+  const [phase, setPhase] = useState<"typing" | "holding" | "deleting">("typing");
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const full = titles[idx % titles.length] ?? "";
+    let delay = 55;
+    if (phase === "typing" && text === full) delay = 1400;
+    else if (phase === "holding") delay = 200;
+    else if (phase === "deleting" && text.length === 0) delay = 350;
+    else if (phase === "deleting") delay = 26;
+
+    const t = setTimeout(() => {
+      if (phase === "typing") {
+        if (text === full) setPhase("holding");
+        else setText(full.slice(0, text.length + 1));
+      } else if (phase === "holding") {
+        setPhase("deleting");
+      } else if (phase === "deleting") {
+        if (text.length === 0) {
+          setPhase("typing");
+          setIdx((i) => i + 1);
+        } else {
+          setText(full.slice(0, Math.max(0, text.length - 1)));
+        }
+      }
+    }, delay);
+    return () => clearTimeout(t);
+  }, [text, phase, idx, titles]);
+
+  return (
+    <div className="overflow-hidden rounded-xl border border-[var(--hairline)] bg-[var(--card)] shadow-sm" dir="ltr">
+      <div className="flex items-center gap-1.5 border-b border-[var(--hairline)] px-3.5 py-2" aria-hidden="true">
+        <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[var(--net-amber)]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[var(--net-green)]" />
+      </div>
+      <div className="flex items-center gap-2 px-4 py-3.5">
+        <span className="font-mono text-sm text-[var(--net-green)]">$</span>
+        <span className="min-w-0 truncate font-mono text-sm text-[var(--ink-2)]">
+          {text}
+          <span className="animate-pulse text-[var(--accent)]">▍</span>
+        </span>
+        <span className="ms-auto hidden shrink-0 font-mono text-[10px] text-[var(--ink-3)] sm:block">{label}</span>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- hero ---------- */
+
+export function Hero({ moduleId, onStart }: { moduleId: ModuleId; onStart: () => void }) {
+  const lang = useLangStore((s) => s.lang);
+  const d = getDict(lang);
+  const mod = MODULES[moduleId];
+
+  const titles = useMemo(
+    () => moduleSequence(moduleId).map((id) => (lang === "ar" ? CONCEPT_SEEDS[id]?.title : CONCEPT_SEEDS[id]?.titleEn)),
+    [moduleId, lang]
+  );
+
+  const Ambient =
+    moduleId === "networking"
+    ? NetworkingAmbient
+    : moduleId === "robotics"
+      ? RoboticsAmbient
+      : moduleId === "drones"
+        ? DronesAmbient
+        : PythonAmbient;
+
+  return (
+    <section className="relative overflow-hidden border-b border-[var(--hairline)]">
+      {/* auras — inset-inline so they mirror */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 start-[-10%] h-96 w-96 rounded-full blur-3xl"
+        style={{ background: "var(--aura-a)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-40 end-[-8%] h-[28rem] w-[28rem] rounded-full blur-3xl"
+        style={{ background: "var(--aura-b)" }}
+      />
+
+      <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+        {/* copy */}
+        <div>
+          <span
+            key={`badge-${moduleId}`}
+            className="dw-rise inline-flex items-center gap-2 rounded-full border border-[var(--hairline)] bg-[var(--card)] px-3.5 py-1.5 text-xs font-bold text-[var(--ink-2)]"
+          >
+            <span className="h-2 w-2 rounded-full" style={{ background: `var(${mod.accentVar})` }} />
+            {d.hero.badge} · {mod[lang === "ar" ? "title" : "titleEn"]}
+          </span>
+
+          <h1
+            key={`title-${moduleId}-${lang}`}
+            className="dw-rise mt-5 font-serif text-4xl font-bold leading-[1.35] text-[var(--ink)] sm:text-5xl sm:leading-[1.3]"
+          >
+            {d.hero.title}
+          </h1>
+
+          <p
+            key={`sub-${lang}`}
+            className="dw-rise-80 mt-5 max-w-xl text-[16.5px] leading-[1.9] text-[var(--ink-2)]"
+          >
+            {d.hero.sub}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <button
+              onClick={onStart}
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-7 py-3.5 font-bold text-[var(--accent-on)] shadow-sm transition-all hover:scale-[1.03] hover:bg-[var(--accent-deep)] active:scale-95"
+            >
+              {d.hero.cta}
+              <ArrowDown className="h-4 w-4" />
+            </button>
+            <span className="inline-flex items-center gap-2 text-sm text-[var(--ink-3)]">
+              <Compass className="h-4 w-4" />
+              {`6–10 ${d.hero.time}`}
+            </span>
+          </div>
+
+          <div className="mt-8">
+            <LiveTerminal titles={titles as string[]} label={`deepwire://${moduleId}`} />
+          </div>
+        </div>
+
+        {/* module ambient canvas */}
+        <div
+          key={`amb-${moduleId}`}
+          className="dw-scale-in relative overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--card)] shadow-sm"
+        >
+          <Ambient />
+          <div className="absolute bottom-0 inset-x-0 flex items-center justify-between bg-[var(--card)]/85 px-4 py-2.5 backdrop-blur">
+            <span className="font-mono text-[11px] text-[var(--ink-3)]" dir="ltr">
+              {`deepwire://${moduleId}/ambient`}
+            </span>
+            <span className="flex items-center gap-1.5 text-[11px] font-bold text-[var(--net-green)]">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--net-green)] opacity-60" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--net-green)]" />
+              </span>
+              {`${d.common.live} ∞`}
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

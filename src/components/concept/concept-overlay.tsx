@@ -1,0 +1,404 @@
+"use client";
+
+/* ============================================================
+   M21 — Concept overlay: the full-screen learning surface
+   Esc-closable, focus-trapped, deep-linkable. Integrates the
+   terminal frame, camera stage, guided player, loop mode,
+   deep-dive sections, quiz, and prev/next navigation with
+   RTL-aware keyboard controls.
+   ============================================================ */
+
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight, X, Clock, BarChart3, Sparkles } from "lucide-react";
+import { dict as getDict } from "@/lib/i18n/dictionaries";
+import { useLangStore, useProgressStore, useSettingsStore, useQuizStore } from "@/stores/platform";
+import { useAnalyticsStore } from "@/stores/analytics";
+import { useConceptAssets } from "@/components/animations/lazy-registry";
+import { moduleOfConcept, neighbors } from "@/content/modules";
+import { CONCEPT_SEEDS } from "@/content/seeds";
+import { usePlayer } from "@/hooks/usePlayer";
+import { CameraStage } from "./camera-stage";
+import { TerminalFrame, PlayerBar, NarrationPanel, LoopPanel } from "./terminal-frame";
+import { DeepDive } from "./deep-dive";
+import { QuizPanel } from "./quiz/quiz-panel";
+import { TutorPanel } from "./tutor-panel";
+
+export interface ConceptOverlayProps {
+  conceptId: string;
+  initialMode?: "guided" | "loop";
+  initialStep?: number;
+  onClose: () => void;
+  onNavigate: (conceptId: string) => void;
+}
+
+export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, onNavigate }: ConceptOverlayProps) {
+  const lang = useLangStore((s) => s.lang);
+  const d = useMemo(() => getDict(lang), [lang]);
+  const markSeen = useProgressStore((s) => s.markSeen);
+  const seen = useProgressStore((s) => s.seen);
+  const settings = useSettingsStore();
+  const recordBest = useQuizStore((s) => s.recordBest);
+  const best = useQuizStore((s) => s.best[conceptId]);
+  const recordConceptOpen = useAnalyticsStore((s) => s.recordConceptOpen);
+  const recordQuizAttempt = useAnalyticsStore((s) => s.recordQuizAttempt);
+
+  /* M85 — concept bundle (content + scenes + quiz) loads in one
+     per-concept chunk; the overlay shows an honest loading shell. */
+  const assets = useConceptAssets(conceptId);
+  const content = assets?.content;
+  const guided = assets?.guided;
+  const ambient = assets?.ambient;
+  const quiz = assets?.quiz;
+  const conceptModule = moduleOfConcept(conceptId);
+  const seed = CONCEPT_SEEDS[conceptId];
+
+  const [mode, setMode] = useState<"guided" | "loop">(initialMode ?? settings.defaultMode);
+  const [tutorOpen, setTutorOpen] = useState(false);
+  const steps = useMemo(
+    () => (content ? content.steps[lang] : []),
+    [content, lang]
+  );
+
+  const player = usePlayer(steps, { autoAdvance: true, defaultSpeed: settings.defaultSpeed });
+
+  /* deep-link initial step — only once the lazy steps exist */
+  useEffect(() => {
+    if (initialStep && initialStep > 0 && steps.length > 0) player.actions.seekStep(initialStep - 1);
+  }, [conceptId, initialStep, steps.length, player.actions]);
+
+  /* mark seen on open (M27 concept-open semantics) + M82 open count */
+  useEffect(() => {
+    if (content) {
+      markSeen(conceptId);
+      recordConceptOpen(conceptId);
+    }
+  }, [conceptId, content, markSeen, recordConceptOpen]);
+
+  const { prev, next } = conceptModule ? neighbors(conceptModule.id, conceptId) : {};
+  const accentVar = conceptModule ? `var(${conceptModule.accentVar})` : "var(--accent)";
+
+  /* ---------- keyboard controls (M14.3/M26.3, RTL-aware) ---------- */
+  const overlayRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      /* M28: never hijack modifier combos (⌘K/Ctrl+K opens the palette) */
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      /* M28/M29: a Radix dialog layer above (palette / glossary) owns the
+         keyboard while it is open — overlay shortcuts must stay silent,
+         including Escape, so the top layer closes alone. */
+      if (document.querySelector('[data-state="open"][role="dialog"]')) return;
+      /* M76: while the tutor panel owns focus/Escape, stay silent */
+      if (document.querySelector('[data-tutor-open="true"]')) return;
+      const rtl = document.documentElement.dir === "rtl";
+      switch (e.key) {
+        case "Escape":
+          onClose();
+          break;
+        case "t":
+        case "T":
+          e.preventDefault();
+          setTutorOpen((v) => !v);
+          break;
+        case " ":
+        case "k":
+        case "K":
+          e.preventDefault();
+          player.actions.toggle();
+          break;
+        case "ArrowRight":
+          if (rtl) player.actions.next();
+          else player.actions.prev();
+          break;
+        case "ArrowLeft":
+          if (rtl) player.actions.prev();
+          else player.actions.next();
+          break;
+        case "Home":
+          player.actions.seekStep(0);
+          break;
+        case "End":
+          player.actions.seekStep(steps.length - 1);
+          break;
+        case "r":
+        case "R":
+          player.actions.restart();
+          break;
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [player.actions, steps.length, onClose]);
+
+  /* body scroll lock while open */
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
+
+  const closeFromBackdrop = useCallback(() => onClose(), [onClose]);
+
+  if (!conceptModule || !seed) {
+    return (
+      <div className="fixed inset-0 z-50 grid place-items-center bg-[var(--bg)] p-6">
+        <p className="text-lg text-[var(--ink-2)]">{d.concept.notFound}</p>
+        <button onClick={onClose} className="mt-4 rounded-full bg-[var(--accent)] px-6 py-2.5 font-bold text-[var(--accent-on)]">
+          {d.common.close}
+        </button>
+      </div>
+    );
+  }
+
+  /* M85 — per-concept chunk still loading: honest loading shell */
+  if (!content) {
+    return (
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.25 }}
+        className="fixed inset-0 z-50 overflow-y-auto bg-[var(--bg)]"
+        role="dialog"
+        aria-modal="true"
+        aria-label={seed.title}
+      >
+        <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col items-center justify-center gap-6 px-4">
+          <div className="flex items-center gap-3">
+            <span className="rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: conceptModule ? `var(${conceptModule.accentVar})` : "var(--accent)" }}>
+              {conceptModule.title}
+            </span>
+            <h1 className="font-serif text-lg font-bold text-[var(--ink)] sm:text-xl">{lang === "ar" ? seed.title : seed.titleEn}</h1>
+          </div>
+          <div className="h-10 w-10 animate-spin rounded-full border-2 border-[var(--hairline)] border-t-[var(--accent)]" aria-hidden="true" />
+          <p className="text-sm text-[var(--ink-3)]">{lang === "ar" ? "جارٍ تجهيز الدرس…" : "Preparing the lesson…"}</p>
+        </div>
+      </motion.div>
+    );
+  }
+
+  const localeContent = content[lang];
+  const step = steps[player.state.stepIndex];
+  const url = `deepwire://${conceptModule.id}/${conceptId}/${mode === "guided" ? "visualizer" : "loop"}`;
+
+  /* prev/next titles computed before JSX — avoids the SWC optional-chain
+     temp bug that crashed the overlay in production (M85 hotfix) */
+  const seedTitle = (id: string): string => {
+    const s = CONCEPT_SEEDS[id];
+    if (!s) return "";
+    return lang === "ar" ? s.title : s.titleEn;
+  };
+
+  /* scene labels: bespoke labels or storyboard labels + concept identity */
+  const sceneLabels = guided?.bespoke
+    ? (guided.labels[lang] as Record<string, string>)
+    : guided
+      ? { ...(guided.labels[lang] as Record<string, string>), conceptTitle: localeContent.title, tagline: localeContent.tagline }
+      : {};
+
+  return (
+    <motion.div
+      ref={overlayRef}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
+      className="fixed inset-0 z-50 overflow-y-auto bg-[var(--bg)]"
+      role="dialog"
+      aria-modal="true"
+      aria-label={localeContent.title}
+    >
+      <div className="mx-auto w-full max-w-5xl px-4 pb-16 pt-4 sm:px-6">
+        {/* overlay header */}
+        <div className="sticky top-0 z-20 -mx-4 mb-5 flex items-center justify-between gap-3 bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="shrink-0 rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: accentVar }}>
+              {conceptModule.title}
+            </span>
+            <h1 className="truncate font-serif text-lg font-bold text-[var(--ink)] sm:text-xl">{localeContent.title}</h1>
+            {seen[conceptId] ? <Sparkles className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-label={d.common.completed} /> : null}
+          </div>
+          <button
+            onClick={onClose}
+            aria-label={d.common.close}
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* stage: terminal frame + camera */}
+        <TerminalFrame
+          lang={lang}
+          dict={d}
+          url={url}
+          mode={mode}
+          onModeChange={setMode}
+        >
+          <CameraStage
+            resetKey={`${conceptId}:${mode}`}
+            hintPan={d.concept.hintPan}
+            hintTilt={d.concept.hintTilt}
+            a11y={{ zoomIn: d.common.zoomIn, zoomOut: d.common.zoomOut, reset: d.common.reset, tilt: d.common.tilt }}
+            hintDismissed={settings.cameraHintDismissed}
+            tiltHintDismissed={settings.tiltHintDismissed}
+            onHintDismiss={settings.dismissCameraHint}
+            onTiltHintDismiss={settings.dismissTiltHint}
+          >
+            {mode === "guided" && guided ? (
+              <guided.Scene
+                step={player.state.stepIndex}
+                stepT={player.state.stepT}
+                labels={sceneLabels}
+                stepTitle={step?.title}
+                narration={step?.narration}
+              />
+            ) : null}
+            {mode === "loop" && ambient ? <ambient.Loop lang={lang} /> : null}
+          </CameraStage>
+        </TerminalFrame>
+
+        {/* player + narration (guided) / loop description (loop) */}
+        {mode === "guided" ? (
+          <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_1fr]">
+            <PlayerBar
+              steps={steps}
+              stepIndex={player.state.stepIndex}
+              stepT={player.state.stepT}
+              progress={player.state.progress}
+              playing={player.state.playing}
+              speed={player.actions.speed}
+              dict={d}
+              onToggle={player.actions.toggle}
+              onPrev={player.actions.prev}
+              onNext={player.actions.next}
+              onRestart={player.actions.restart}
+              onCycleSpeed={player.actions.cycleSpeed}
+              onSeekFraction={player.actions.seekFraction}
+            />
+            <NarrationPanel step={step} dict={d} stepIndex={player.state.stepIndex} total={steps.length} />
+          </div>
+        ) : (
+          <div className="mt-4">
+            <LoopPanel desc={ambient ? ambient.desc[lang] : content.loop[lang]} live={`${d.common.live} ∞`} />
+          </div>
+        )}
+
+        {/* meta strip */}
+        <div className="mt-5 flex flex-wrap items-center gap-2.5 text-xs text-[var(--ink-3)]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-[var(--card)] px-3 py-1.5">
+            <Clock className="h-3.5 w-3.5" />
+            {content.meta.minutes} {d.common.minutes}
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-[var(--card)] px-3 py-1.5">
+            <BarChart3 className="h-3.5 w-3.5" />
+            {d.card.difficulty[content.meta.difficulty]}
+          </span>
+          <span dir="ltr" className="lat-token rounded-full border border-[var(--hairline)] bg-[var(--card)] px-3 py-1.5">
+            {url}
+          </span>
+        </div>
+
+        {/* deep-dive + quiz */}
+        <div className="mt-12 space-y-14">
+          <DeepDive content={localeContent} dict={d} />
+          {quiz ? (
+            <QuizPanel
+              questions={quiz}
+              lang={lang}
+              dict={d}
+              accentVar={accentVar}
+              bestScore={best}
+              onAttempt={(passed) => recordQuizAttempt(conceptId, passed)}
+              onPass={() => {
+                markSeen(conceptId);
+                recordBest(conceptId, 1);
+              }}
+            />
+          ) : null}
+        </div>
+
+        {/* M76 — AI tutor: knows the concept, the step, and the mode */}
+        <TutorPanel
+          open={tutorOpen}
+          onOpenChange={setTutorOpen}
+          lang={lang}
+          conceptId={conceptId}
+          conceptTitle={localeContent.title}
+          stepIndex={player.state.stepIndex}
+          totalSteps={steps.length}
+          mode={mode}
+          stepTitle={step?.title}
+        />
+
+        {/* prev / next navigation */}
+        <ConceptNav
+          lang={lang}
+          dict={d}
+          prev={prev ? { id: prev, title: seedTitle(prev) } : undefined}
+          next={next ? { id: next, title: seedTitle(next) } : undefined}
+          onNavigate={onNavigate}
+        />
+      </div>
+    </motion.div>
+  );
+}
+
+/* ---------- prev/next bar (M26.2) ---------- */
+
+function ConceptNav({
+  lang,
+  dict,
+  prev,
+  next,
+  onNavigate,
+}: {
+  lang: "ar" | "en";
+  dict: ReturnType<typeof getDict>;
+  prev?: { id: string; title: string };
+  next?: { id: string; title: string };
+  onNavigate: (id: string) => void;
+}) {
+  return (
+    <div className="mt-14 grid grid-cols-2 gap-3">
+      {prev ? (
+        <button
+          onClick={() => onNavigate(prev.id)}
+          aria-label={`${dict.common.previous}: ${prev.title}`}
+          className="group flex items-center gap-3 rounded-2xl border border-[var(--hairline)] bg-[var(--card)] p-4 text-start transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]"
+        >
+          <ChevronRight className="h-5 w-5 shrink-0 text-[var(--ink-3)] transition-colors group-hover:text-[var(--accent)] rtl:-scale-x-100" />
+          <span className="min-w-0">
+            <span className="block text-xs text-[var(--ink-3)]">{dict.common.previous}</span>
+            <span className="block truncate text-sm font-bold text-[var(--ink)]">{prev.title}</span>
+          </span>
+        </button>
+      ) : (
+        <span />
+      )}
+      {next ? (
+        <button
+          onClick={() => onNavigate(next.id)}
+          aria-label={`${dict.common.next}: ${next.title}`}
+          className="group flex items-center justify-end gap-3 rounded-2xl border border-[var(--hairline)] bg-[var(--card)] p-4 text-end transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]"
+        >
+          <span className="min-w-0">
+            <span className="block text-xs text-[var(--ink-3)]">{dict.common.next}</span>
+            <span className="block truncate text-sm font-bold text-[var(--ink)]">{next.title}</span>
+          </span>
+          <ChevronLeft className="h-5 w-5 shrink-0 text-[var(--ink-3)] transition-colors group-hover:text-[var(--accent)] rtl:-scale-x-100" />
+        </button>
+      ) : (
+        <span className="flex items-center justify-end">
+          <span className="rounded-2xl border border-dashed border-[var(--hairline)] px-4 py-3 text-xs text-[var(--ink-3)]">
+            {lang === "ar" ? "المفهوم الأخير في الوحدة" : "Last concept in this module"}
+          </span>
+        </span>
+      )}
+    </div>
+  );
+}

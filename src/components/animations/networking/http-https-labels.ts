@@ -1,0 +1,112 @@
+/* ============================================================
+   M43 — HTTP/HTTPS scene labels (bilingual contract)
+   ============================================================ */
+
+export interface HttpHttpsLabels {
+  title: string;
+  requestHint: string;
+  browser: string;
+  server: string;
+  requestLine: string;
+  hostRow: string;
+  agentRow: string;
+  langRow: string;
+  responseHint: string;
+  statusOk: string;
+  contentTypeRow: string;
+  bodyLabel: string;
+  weatherPage: string;
+  methodsHint: string;
+  methodGet: string;
+  methodPost: string;
+  methodPut: string;
+  methodDelete: string;
+  resource: string;
+  codesHint: string;
+  code200: string;
+  code301: string;
+  code404: string;
+  code500: string;
+  family2: string;
+  family3: string;
+  family4: string;
+  family5: string;
+  httpsHint: string;
+  tunnelLabel: string;
+  scrambled: string;
+  padlockLabel: string;
+  sameDialogue: string;
+}
+
+export const HTTP_HTTPS_SCENE_LABELS: Record<"ar" | "en", HttpHttpsLabels> = {
+  ar: {
+    title: "HTTP و HTTPS",
+    requestHint: "السطر الأول: الطريقة ثم المسار — وتحته الترويسات",
+    browser: "المتصفح",
+    server: "الخادم",
+    requestLine: "GET /weather",
+    hostRow: "Host: example.com",
+    agentRow: "User-Agent: Firefox",
+    langRow: "Accept-Language: ar",
+    responseHint: "رمز الحالة ثم نوع المحتوى ثم الجسم يتدفق",
+    statusOk: "HTTP/1.1 200 OK",
+    contentTypeRow: "Content-Type: text/html",
+    bodyLabel: "الجسم: صفحة الطقس",
+    weatherPage: "صفحة الطقس",
+    methodsHint: "أفعال الطلب — كل فعل تصرف مختلف على المورد نفسه",
+    methodGet: "يجلب المورد",
+    methodPost: "يرسل بيانات جديدة",
+    methodPut: "يحدِّث المورد",
+    methodDelete: "يحذف المورد",
+    resource: "المورد: /articles/7",
+    codesHint: "أختام الحالة — تذكّروا التقسيم",
+    code200: "نجاح",
+    code301: "تحويل دائم",
+    code404: "لا وجود للعنوان",
+    code500: "تعثر في الخادم",
+    family2: "2xx نجاح",
+    family3: "3xx إعادة توجيه",
+    family4: "4xx خطأ من طرفكم",
+    family5: "5xx خطأ من الخادم",
+    httpsHint: "الحوار ذاته داخل نفق TLS — لا وسيط يقرأه",
+    tunnelLabel: "نفق TLS",
+    scrambled: "بايتات مبهمة",
+    padlockLabel: "القفل",
+    sameDialogue: "HTTPS: الحوار نفسه، مغلقًا",
+  },
+  en: {
+    title: "HTTP & HTTPS",
+    requestHint: "the first line: method then path — headers below",
+    browser: "browser",
+    server: "server",
+    requestLine: "GET /weather",
+    hostRow: "Host: example.com",
+    agentRow: "User-Agent: Firefox",
+    langRow: "Accept-Language: ar",
+    responseHint: "status code, content type, then the body streams",
+    statusOk: "HTTP/1.1 200 OK",
+    contentTypeRow: "Content-Type: text/html",
+    bodyLabel: "body: the weather page",
+    weatherPage: "weather page",
+    methodsHint: "the request verbs — each a different action on the same resource",
+    methodGet: "fetches the resource",
+    methodPost: "submits new data",
+    methodPut: "updates the resource",
+    methodDelete: "removes the resource",
+    resource: "resource: /articles/7",
+    codesHint: "the status stamps — remember the split",
+    code200: "success",
+    code301: "permanent redirect",
+    code404: "not found",
+    code500: "server stumbled",
+    family2: "2xx success",
+    family3: "3xx redirection",
+    family4: "4xx your side's error",
+    family5: "5xx server's error",
+    httpsHint: "the same dialogue inside a TLS tunnel — no intermediary reads it",
+    tunnelLabel: "TLS tunnel",
+    scrambled: "scrambled bytes",
+    padlockLabel: "padlock",
+    sameDialogue: "HTTPS: the same dialogue, sealed",
+  },
+};

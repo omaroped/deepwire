@@ -1,0 +1,986 @@
+# DeepWire عربي — The 500-Step Upgrade Program
+
+> **For:** the implementation agent (executor) and Gorg (product owner, decides every 🤝/🧑 step)
+> **Baseline:** `main@56b1331`† (48 commits)† + uncommitted gate artifacts · **Written:** 2026-09-19
+> **Source:** *DeepWire عربي — Comprehensive Platform Report* (2026-09-19) · **House rule:** proven, not asserted
+> **BUILD STATUS:** <!-- BUILD-STATUS -->COMPLETE — 500/500 steps (S001–S500, contiguous, each with an acceptance check) · Appendices A–D · † items still need checking against the report<!-- /BUILD-STATUS -->
+
+**Honest limits of this plan.** It was written from the report, not from the code. Anything marked *verify first* is a hypothesis: confirm it in the repo, and if it is false, record that and skip — a valid outcome. Steps that depend on a human are marked so the agent never stalls on them.
+
+**Source note.** The original report attachment could not be re-opened when this plan was finalised — only a compacted summary of it was available. Report-derived specifics beyond that summary (commit hash, audit run ids, exact counts, file names, quoted figures, the drones source archive, past-defect history) are marked **†**: confirm each against the report or the `AGENTS.md` ledger before an agent acts on it. Steps that depend on a † item begin with a verification action or say *verify first*.
+
+---
+
+## 0 · Agent protocol (read before S001)
+
+1. **Copy** this file to `docs/plan/DEEPWIRE-500.md` (S031) and tick boxes there. Never renumber; if a step is too big, append `S153a`, `S153b` and log the split.
+2. **Order:** waves run W0→W9. Inside a wave go top-to-bottom unless two steps touch disjoint files.
+3. **One step = one commit**, message `S153: keyTime-edge sampling`.
+4. **Proven, not asserted:** tick a step only after its ✅ check ran; add one evidence line (command · result · SHA) to `docs/plan/PROGRESS.md`. Use the evidence-status vocabulary already in `AGENTS.md`; if absent: `NOT STARTED · IN PROGRESS · CLAIMED DONE · VERIFIED · BLOCKED` (+ `WAITING-HUMAN` for 🧑/🤝 steps).
+5. **Never weaken a gate** (threshold, tolerance, sampling rate, exclusion list) to get green. Changing one needs an ADR and human approval.
+6. **A gate fails →** root-cause → fix code → if the gate was blind, add the missing detector → add a row to `docs/plan/MISTAKES.md`. After 3 failed attempts stop and write the state to `DISCOVERED.md`.
+7. **Found something else?** Log it in `docs/plan/DISCOVERED.md` (it doubles as the carried-debt table: id · severity · age · owner). Fix inline only if it blocks the current step.
+8. **Generated files are never hand-edited:** manifest, search index, ledger mirror, `STATUS.generated.md`, `COVERAGE.md`.
+9. **Stop and ask the human** before: spending money, credentials/DNS, anything legal/IP/minors, changing an educational fact, deleting git history or user data, or any refactor crossing waves.
+10. **Human steps (🧑/🤝):** prepare everything (script, draft, checklist), mark `WAITING-HUMAN`, continue elsewhere. Never fake a sign-off.
+11. **Ratchets only tighten:** every `baseline.json` may improve, never regress.
+12. **Cadence:** `gates:fast` before every commit · relevant subset before merge · `gates:full` nightly and at each wave exit.
+13. **Session end:** `scripts/session-guard.mjs` must pass (clean tree, pushed).
+14. **No invented facts:** any educational, legal or numeric claim needs a source (facts registry, S403).
+
+## 1 · Legend
+
+`- [ ] **S### ** [TAG] marker effort — **title.** instruction. ✅ proof.`
+**Markers:** 🤖 agent alone · 🤝 agent prepares, human decides · 🧑 human acts, agent prepares materials
+**Effort:** S ≤ 30 min · M ≤ 2 h · L ≤ 1 day (split if larger)
+**ADR** = one-page decision record in `docs/adr/` (context · options · decision · consequences).
+
+## 2 · Fact ledger (so nothing from the report is lost)
+
+**Stack:** Next.js 16 · React 19 · strict TypeScript (zero `any`) · Tailwind 4 · Bun · Zustand ×7 persisted stores† (`{version, data}`, safe-storage wrapper) · standalone output · Vercel `fra1` planned† · SW cache `deepwire-v2` · `<html lang=ar dir=rtl>` · themes Paper / Terminal.
+**Catalog:** 62 concepts — Networking 15 · Robotics 15 · Python 15 · Drones 17 (6 phases: 2+3+3+3+3+3). 61/62 bespoke guided scenes (`py-libraries` = storyboard fallback) · 62/62 ambient loops · 310 quiz questions (5/concept: 3 MCQ + 1 ordering + 1 matching).
+**Scenes:** guided 960×540 (React + framer-motion, exactly 5 exclusive steps, 8–14 s each, `usePlayer`); ambient 480×270 pure SMIL (`const DUR`, `loopPeriodSec` 9–14 s, 241 `<animate>` in total†). Toolkit: `Scene, Device, Wire, Chip, Bearing, DimLine, Aura, MotionTrail, BlueprintFrame, TerminalFrame`†. Camera stage = pan/zoom†.
+**Labs:** Python (self-hosted Pyodide + Monaco, `sys.settrace` memory panel†) · Network simulator · Robotics IK (bit-identical to NumPy oracle, `ik:verify`).
+**Tutor:** `/api/explain`, provider-agnostic (`TUTOR_PROVIDER`, default zai), 45 s timeout, 600-char question cap, 6-turn history, honest offline fallback, grounded on a full engineering-ledger snapshot†. `/api/feedback` only logs server-side.
+**Gates:**
+
+| Gate | Today | Note |
+|---|---|---|
+| Geometry audit | 8,928 states (≈3,100 guided + ≈5,828 ambient; ≈144/concept), 0 violations | ≈41 min reference, ≈82 min on 2-core; CI timeout 180 min; thresholds†: ±2 units bounds, >5×5 px overlap, page errors |
+| Lab audit | 184 states, 0 violations | `data-lab-ready` |
+| Teaching contracts | 45/45 concepts | **Drones 0/17**; clause kinds†: textPresent/Absent, textOrder, geometry, loopWindow/Monotonic/Order |
+| Visual regression | 1,620 goldens (36 frames/concept; breakdown 2 langs×2 themes×9 frames†), 0.15 % threshold† | **Drones 612 missing**; local-only |
+| Scanners | SMIL (241 animates†), SWC orphan temps†, `test:lazy`, `test:pwa`, `test:pyodide-offline` | |
+| JS budget | 187.9 KB gz ≤ 200 (12.1 KB headroom) | initial route; `noModule` chunk excluded by law |
+
+**Commands†:** `bun run typecheck|lint|build` · `bun scripts/measure-initial-js.mjs` · `node tests/audit/run-audit.mjs --all --workers=2` · `bun run audit:labs` · `bun run contracts` · `bun run visual:regress [--promote]` · `bun run test:lazy` · `bun scripts/scan-smil.mjs` · `bun scripts/scan-swc-temps.mjs` · `bun run ik:verify` · `bun run manifest:gen` · `bun run search:gen` · `bun scripts/new-concept.ts`.
+**Paths†:** `src/content/{networking,robotics,python,drones}/` · `src/content/quizzes/` · `src/components/animations/` · `src/components/playground/` · `src/app/api/{explain,feedback}/` · `src/app/audit/` (probe route) · `src/lib/tutor/` · `src/stores/` · `tests/{audit,visual,contracts}/` · `contracts/` · `.github/workflows/ci.yml` · `AGENTS.md` (mirrored to `public/ledger/`) · `vercel.json` · `upload/` (instructor archive).
+**Laws†:** lazy-everything · NO MEANINGLESS MOTION · local-truth (zero telemetry) · crawler-brief · label-yield · FAB zoning (feedback bottom-start z-60, tutor bottom-end) · manifest-driven discovery · five SMIL laws · logical CSS only · Latin tokens stay Latin (`dir=ltr` islands) · zero letter-spacing on Arabic.
+**Drones numbers† (single source of truth needed, S040):** 3.7 V/cell · 3S/4S/6S = 11.1/14.8/22.2 V · endurance ≈ 60×Ah÷A · 10,000 mAh at 21 A → 60×10÷21 = **28.57 min** (report prints 28.5) → ÷2 safety ≈ 14 min · 25C×10 Ah = 250 A · 2:1 thrust:weight · 70 A motor → 80–100 A ESC · 520 KV · 2.4 / 5.8 GHz links.
+**Known gaps (report §5, §7):** untracked gate data · drones outside 2 of 4 gates · CI runs 2/4 gates · never deployed (no field data) · feedback not persisted · no legal pages · tutor non-streaming, no rate limit · Prisma/Radix dead weight · docs drift · no accounts/sync · no credentials/capstones/career pages · no drone-regulation module · no native-Arabic editorial pass · no screen-reader testing · no beta/consent plan (minors).
+
+## 3 · Critical findings (honest assessment — ordered by severity)
+
+| # | Finding | Evidence / status | Fixed by |
+|---|---|---|---|
+| F1 | **Evidence contradicts itself.** Summary says "0 violations, reports committed"; §5.1 says report dirs are untracked; the last full run (`audit-20260908-000308`) found 4 violations and only 272 states were re-run afterwards.† | Report §1 vs §4 vs §5.1 (re-check †) | S006–S012 |
+| F2 | 17 of 62 concepts (27 %) sit outside two of four gates. | Report §5.2 | Wave 1 |
+| F3 | **Phone legibility (verify first).** 12–16-unit† Arabic labels in a 960-wide viewBox render at ≈4.5–6 px on a 360 px phone (×0.375). The audit checks viewBox units, not effective pixels. | Report §10 Q6 + arithmetic | S158, S173–S186 |
+| F4 | LLM endpoints have no rate/spend cap (denial-of-wallet); minors are in scope. | Report §5.8 | S115–S120, S337–S360 |
+| F5 | Drones course derives from one instructor's transcript archive stored in the repo; rights unknown.† | Report App. B | S029–S030, S406 |
+| F6 | The audit certifies the **standalone build on localhost**†, not what Vercel serves (`standalone` is unnecessary on Vercel). | Report §3 | S093, S102 |
+| F7 | "Immutable" caching on Pyodide/Monaco needs versioned URLs, a SW update strategy and a kill-switch.† | Report §3 | S106–S114 |
+| F8 | Monaco has no mobile support; Pyodide must run in a Worker with a Stop button (verify first). | Report §2 | S275–S276, S433 |
+| F9 | Bilingual SEO: language is client state → one URL, no hreflang, crawler sees one language. (verify first †) | Report §2 | S331–S334, S477 |
+| F10 | Auto-playing loops may lack a pause control (WCAG 2.2.2, Level A — verify first); no screen-reader testing. | Report §7 | S207, S306 |
+| F11 | **Self-graded QA:** the same agent authors scenes, gates and VLM review†; gate sensitivity never measured; no human or real-device evidence. | Report §4 | S167, S171–S172, S186 |
+| F12 | CI feedback loop ≈ 82 min; two gates local-only; goldens can't run on other machines. | Report §5.3–5.4 | Wave 1 CI |
+| F13 | Numbers hard-coded in scenes/content/quizzes; 60×10÷21 = 28.57 but the report says 28.5†. | Report §2 | S039–S041 |
+| F14 | Accuracy risks†: "silent overflow" as CPython behaviour (ints never overflow; floats saturate to `inf`); LiPo 3.7 V nominal without 4.2 V / ≈3.3 V limits; 60×Ah÷A is a first-order estimate. | Report §2 | S234, S237, S407–S408 |
+| F15 | Rigid templates (5 steps × 8–14 s†, 3 facts†, 6 terms†) enforce uniformity, not pedagogy; dwell may be too short for Arabic reading speed (≈2.2 words/s). | Report §2 | S217–S226, S399 |
+| F16 | Core thesis ("causality shown beats told") untested with learners; budgets are lab-only; 187.9 KB gz is heavy for low-end CPUs. | Report §5.5 | S251–S286, S399 |
+| F17 | Repo hygiene: ~135 report dirs, PNG goldens, dead Prisma, `public/ledger/` exposes the engineering ledger†, tutor prompt carries it†. | Report §5 | S018–S019, S028, S338, S457 |
+| F18 | Regulator names: report says "GCAA/SCAA"; Saudi Arabia's authority is usually written **GACA** — confirm. | Report §7 | S417 |
+
+*† = specific not re-verifiable in this session — see the Source note.*
+
+## 4 · Wave map
+
+| Wave | Steps | Theme | Exit / tag |
+|---|---|---|---|
+| W0 | S001–S036 | Stabilize & prove the baseline | clean tree, one canonical audit, docs true · `baseline-clean` |
+| W1 | S037–S090 | Close the gates & fix CI | `gate-matrix --strict` green 62/62; PR CI < 25 min · `gates-62-complete` |
+| W2 | S091–S150 | Production foundation (deploy, security, SW, legal minimum) | `live-check` green on prod · `beta-ready-0` |
+| W3 | S151–S250 | Animation system v2 | audit v2 + legibility + motion ratchets in CI · `animation-system-v2` |
+| W4 | S251–S286 | Performance & low-end Android | Lighthouse CI budgets green · `perf-baseline-v1` |
+| W5 | S287–S336 | Accessibility, Arabic & RTL | a11y job green, locale routes live · `a11y-rtl-v1` |
+| W6 | S337–S380 | Tutor, data & privacy | evals met, red-team 0 critical · `tutor-data-v1` |
+| W7 | S381–S432 | Pedagogy, content ops, credentials, drones regulation & lab | `content-v2` |
+| W8 | S433–S466 | Labs, testing pyramid, code health | `engineering-v2` |
+| W9 | S467–S500 | Company ops, growth, launch, scale | soft launch + retro · `launch-v1` |
+
+**Parallelism:** W0→W1→W2 are strictly sequential. After W2: W3 ∥ W4 ∥ W5 are safe in parallel if agents own disjoint files; W6 ∥ W7 likewise. **Public launch is blocked by S029 (drones rights) and S143–S144 (minors + legal review).**
+
+---
+
+## 5 · The 500 steps
+
+### WAVE 0 — Stabilize & prove the baseline (S001–S036)
+
+- [ ] **S001** [GIT] 🤖 S — **Snapshot before touching anything.** `git status --porcelain=v1 -uall > docs/baseline/git-status.txt`; record `git rev-parse HEAD` and the commit count (the report† says `56b1331…` and 48 — record the actual values); `git tag baseline-2026-09-19`. ✅ Tag exists, snapshot saved.
+- [ ] **S002** [GIT] 🤝 S — **Back up the untracked gate data first.** `tar czf ../deepwire-untracked-2026-09-19.tgz contracts docs scripts/new-concept.ts scripts/hardening-sweep.mjs scripts/validate-drones-a.mjs scripts/validate-drones-b.mjs tests/audit/reports`; human copies it to a second location. ✅ `tar tzf` lists ≥ 45 contract files; second copy confirmed.
+- [ ] **S003** [GIT] 🤖 S — **Commit `contracts/`** (the whole semantic gate's data) alone: `feat(contracts): commit 45 teaching contracts`. ✅ `git ls-files contracts | wc -l` = 45 (+ schema file if any).
+- [ ] **S004** [GIT] 🤖 S — **Commit `docs/`** (`architecture.md`, `animation-laws.md`, `adding-a-module.md`) as `docs: onboarding guides`. ✅ Files tracked.
+- [ ] **S005** [GIT] 🤖 S — **Commit the four untracked scripts** (`new-concept.ts`, `hardening-sweep.mjs`, `validate-drones-a.mjs`, `validate-drones-b.mjs`) after `bun run typecheck && bun run lint` pass. ✅ Both exit 0; scripts tracked.
+- [ ] **S006** [EVID] 🤖 S — **Measure before deciding.** `du -sh tests/audit/reports tests/visual/goldens .git`; `ls tests/audit/reports | wc -l` (expect ≈135) → `docs/baseline/sizes.txt`. ✅ File committed with the numbers.
+- [ ] **S007** [EVID] 🤝 M — **ADR: evidence policy.** Proposal: keep `tests/audit/reports/canonical/<git-sha>/summary.json` + violation list per wave exit, keep the last 3 runs, git-ignore the rest; every evidence file names the commit SHA it proves (today "which tree does this prove?" is unanswerable). ✅ ADR merged with human approval.
+- [ ] **S008** [EVID] 🤖 S — **Preserve the historical full-catalog runs** (the report† names `audit-20260908-000308` = 4 violations found and `audit-20260908-000644` = a post-fix re-run of 272 states; use the actual newest run dirs if the names differ) with `git add -f` and write `EVIDENCE.md` stating exactly what they do *not* prove (a 272-state re-run is not a full-catalog pass). ✅ Both tracked; EVIDENCE.md explains the gap.
+- [ ] **S009** [EVID] 🤖 S — **Apply the policy:** git-ignore the remaining report dirs; keep `canonical/` and `archive/`. ✅ `git status` clean; `git check-ignore -v` confirms.
+- [ ] **S010** [EVID] 🤖 L — **One clean full-catalog audit on the committed tree.** `node tests/audit/run-audit.mjs --all --workers=2` on a clean checkout of the S009 commit. Expect 8,928 states (verify the ≈3,100 + ≈5,828 split) and 0 violations. Store under `canonical/<sha>/`. ✅ A *single* run, clean tree, 0 violations. If not 0: stop, log every violation in DISCOVERED.md as new steps.
+- [ ] **S011** [EVID] 🤖 M — **Run every other gate on the same SHA** → `docs/baseline/gates-<sha>.json` (gate · result · seconds): lab audit (184), contracts (45/45), visual regress (1,620 / 0 drift), `test:lazy`, `scan-smil` (241), `scan-swc-temps`, `ik:verify`, `test:pwa`, `test:pyodide-offline`, `measure-initial-js` (187.9), typecheck, lint. ✅ 12 gates recorded; failures listed, not fixed here.
+- [ ] **S012** [EVID] 🤖 M — **Coverage matrix** `scripts/gate-matrix.mjs`: rows = 62 concepts (from manifest), columns = content · quiz · guided · ambient · audit · contract · golden · lazy; writes `docs/COVERAGE.md`; `--strict` exits 1 on any gap. ✅ Today it is honestly red for 17 drones (contract, golden).
+- [ ] **S013** [DOCS] 🤖 S — **Generated status** `scripts/gen-status.mjs` → `docs/STATUS.generated.md` (concepts, states, goldens, quiz count, JS KB) from manifest + gate JSON; README/architecture link to it instead of hard-coding numbers. ✅ Regenerates byte-identical twice.
+- [ ] **S014** [DOCS] 🤖 S — **List stale claims:** `rg -n "45 (animated )?concepts|2,?340|45/45" docs .github src README.md AGENTS.md` → `docs/baseline/stale-claims.txt`. ✅ Committed (known: architecture.md, ci.yml header, sitemap header).
+- [ ] **S015** [DOCS] 🤖 S — **Fix `docs/architecture.md`:** catalog = 62 (from manifest); "45" survives only where it means "contracts written so far" until S059. ✅ `rg` finds no wrong "45".
+- [ ] **S016** [DOCS] 🤖 S — **Fix the `ci.yml` header comment** (manifest-driven, link to STATUS; no hard-coded counts). ✅ No numeric claim left.
+- [ ] **S017** [DOCS] 🤖 S — **Fix the sitemap module's header comment** (says 45; code emits 62). ✅ Comment matches code; local `/sitemap.xml` has 62 concept URLs.
+- [ ] **S018** [GIT] 🤖 S — **Golden facts:** `du -sh tests/visual/goldens`, file count (1,620), add `.gitattributes` (`*.png binary`). ✅ Numbers in `sizes.txt`.
+- [ ] **S019** [GIT] 🤝 M — **ADR: where goldens live.** Options: plain git (fine < ~100 MB) · Git LFS (GitHub free tier: 1 GB storage / 1 GB monthly bandwidth — CI clones can burn it) · separate `deepwire-goldens` repo · release asset/R2. With drones the set grows 1,620 → 2,232. ✅ ADR merged.
+- [ ] **S020** [GIT] 🤖 S — **`.gitignore` audit:** `.next/`, `node_modules/`, `test-results/`, `*.tgz`, `.env*` (keep `.env.example`); check if `upload/` is tracked: `git ls-files upload | head`. ✅ Result in `docs/baseline/upload-tracked.txt`.
+- [ ] **S021** [GIT] 🤖 S — **Git hooks** (simple-git-hooks or husky): pre-commit = lint-staged + typecheck (< 20 s); pre-push = `scan-smil`, `scan-swc-temps`, `test:lazy`, manifest-fresh check. ✅ A commit with a type error is blocked.
+- [ ] **S022** [GIT] 🤖 S — **Conventions:** Conventional Commits (+ `S###:` prefix) and `.github/pull_request_template.md` (gates run · evidence link · scene checklist A9 · RTL check · a11y check · docs updated). ✅ Template shows on a test PR.
+- [ ] **S023** [GIT] 🤖 S — **CODEOWNERS:** `contracts/`, `tests/audit/`, `tests/visual/`, `src/content/`, `.github/` need owner review so gates cannot be weakened silently. ✅ File committed.
+- [ ] **S024** [GIT] 🤝 S — **Branch protection** doc `docs/ops/branch-protection.md` with exact settings + `gh api` command (PR required, checks from S089, linear history, no force-push). Human applies. ✅ Settings visible in the repo UI.
+- [ ] **S025** [GIT] 🤖 S — **Session guard** `scripts/session-guard.mjs`: fails on dirty tree or unpushed commits; documented in AGENTS.md as the last action of every session (prevents the §5.1 class of loss). ✅ Fails dirty, passes clean.
+- [ ] **S026** [DEPS] 🤖 S — **Dependency snapshot:** `bun outdated` + vulnerability scan (`bun audit` or OSV-Scanner on the lockfile — verify support for your Bun version) → `docs/baseline/deps.txt`. ✅ Stored; criticals go to DISCOVERED.
+- [ ] **S027** [SEC] 🤝 S — **Secrets scan** of full history (`gitleaks detect --redact`); also read `worklog.md`, `AGENTS.md`, `public/ledger/` for keys/endpoints. ✅ 0 findings, or keys rotated by the human.
+- [ ] **S028** [SEC] 🤝 S — **ADR: `public/ledger/`.** The report† says it publishes the engineering ledger on the live site and feeds the tutor prompt — verify both. Keep as deliberate transparency page, or make it server-side only. ✅ ADR merged; if kept, content reviewed for internal notes/prompts.
+- [ ] **S029** [IP] 🧑 S — **Rights record for the drones source† (the report says the course derives from an instructor's transcript archive in `upload/`):** who is the instructor, what written permission exists to derive and publish the 17 concepts, attribution wording → `docs/legal/content-sources.md`. **Public launch of the Drones course is blocked until resolved.** ✅ File has source · author · permission evidence · date.
+- [ ] **S030** [IP] 🤝 S — **Is the archive public?** If `upload/` is tracked and the remote is or will be public: remove from index and purge history (`git filter-repo`) after the S002 backup; move the zip to private storage. ✅ `git log --all -- upload` empty, or repo confirmed private and noted.
+- [ ] **S031** [DOCS] 🤖 S — **Program folder:** `docs/plan/` with this file as `DEEPWIRE-500.md` and `PROGRESS.md` (id · status · SHA · evidence · date). ✅ Both committed.
+- [ ] **S032** [DOCS] 🤖 S — **`docs/plan/DISCOVERED.md`** (id · symptom · evidence · severity · proposed step), linked from AGENTS.md. ✅ Exists.
+- [ ] **S033** [DOCS] 🤖 S — **`docs/plan/MISTAKES.md`** seeded from Appendix B (verify each row against the ledger first); each new defect class = symptom → root cause → detector added → date. ✅ Seeded.
+- [ ] **S034** [DOCS] 🤖 M — **Split AGENTS.md** into `LAWS` (stable rules, target < 300 lines) and `LEDGER` (milestone history). Tutor and `public/ledger/` consume only what they need (S338). ✅ Both files exist; laws fit a quick read.
+- [ ] **S035** [HOOK] 🤖 S — **Two gate scripts:** `gates:fast` (typecheck, lint, scan-smil, scan-swc-temps, test:lazy, validators, manifest-fresh; target < 90 s) and `gates:full` (everything incl. build, budget, smoke, audit, labs, contracts, visual, `gate-matrix --strict`). ✅ Both run; timings in AGENTS.md.
+- [ ] **S036** [EVID] 🤖 S — **Generated-files-current check** in `gates:fast`: `bun run manifest:gen && bun run search:gen && git diff --exit-code` (prevents stale-manifest drift). ✅ Fails when a concept is added without regenerating.
+
+### WAVE 1 — Close the gates & fix CI (S037–S090)
+
+**1A · Contract infrastructure**
+- [ ] **S037** [CONTRACT] 🤖 S — **Enumerate the 17 drone concepts** from the manifest into `docs/drones-concepts.md` (id · phase · AR/EN title · interactive elements). ✅ 17 rows matching phases 2+3+3+3+3+3.
+- [ ] **S038** [CONTRACT] 🤖 M — **Write `docs/contracts-guide.md`:** clause kinds, the freeze discipline, three worked examples copied from Networking (SYN→SYN-ACK→ACK order; lease bar monotonic). ✅ A reviewer can author a contract from the guide alone.
+- [ ] **S039** [CONTRACT] 🤖 M — **Add clause kind `readoutEquals`** (selector + expression evaluated from the shared constants module) so a *displayed number* must equal the domain formula — `textPresent` cannot catch a wrong number. ✅ Unit test: a deliberately wrong readout fails.
+- [ ] **S040** [CONTRACT] 🤖 M — **Single source of truth for numbers:** `src/lib/course-constants/` (cell voltage, endurance law, C-rating, thrust ratio, ESC margin, KV→RPM). Scenes, content, quizzes and contracts import from it; add a scanner that extracts numbers from AR/EN content + quizzes and cross-checks them. ✅ Scanner passes; a planted mismatch fails.
+- [ ] **S041** [CONTRACT] 🤝 S — **ADR: rounding.** 60×10÷21 = 28.571…; the report prints 28.5 (truncation). Choose round-half-up to 1 decimal (28.6) or "≈ 28–29 min"; align scene, narration, quiz, contract, tutor. ✅ ADR merged; `rg "28\.5"` finds no stale copy.
+- [ ] **S042** [CONTRACT] 🤖 M — **`contracts:lint`:** schema-valid, every selector exists, ≥ 3 clauses per concept incl. ≥ 1 causal (order/monotonic) and both languages covered, numeric scenes have ≥ 1 `readoutEquals`. ✅ Passes on the 45 existing contracts (fix or waive with reason).
+
+**1B · The 17 drone contracts** *(map topic → real id via S037; confirm every clause against scene + source transcript; propose, then verify)*
+- [ ] **S043** [CONTRACT] 🤖 M — **Drone anatomy:** parts introduced in narration order; each label inside its part's bbox with clearance; a part is highlighted only in the step that introduces it (`loopWindow`). ✅ Contract passes, mutation (label moved 10 units) fails.
+- [ ] **S044** [CONTRACT] 🤖 M — **Drone families:** each family name present AR+EN; silhouettes don't overlap; comparison order stable across steps. ✅ Passes.
+- [ ] **S045** [CONTRACT] 🤖 M — **Quad dynamics:** command → motor-speed change → attitude change (cause before effect); roll/pitch/yaw arrows monotonic with speed difference; props alternate CW/CCW around the frame (`loopOrder`). ✅ Passes.
+- [ ] **S046** [CONTRACT] 🤖 M — **Four forces:** hover ⇒ thrust = weight; climb ⇒ thrust > weight; descent ⇒ thrust < weight (arrow lengths); drag opposes the velocity vector. ✅ Passes.
+- [ ] **S047** [CONTRACT] 🤖 M — **Sky conditions:** wind arrow ↑ ⇒ compensating tilt ↑ (monotonic); altitude/temperature ↑ ⇒ air density ↓ ⇒ thrust margin ↓; cause→effect text order. ✅ Passes.
+- [ ] **S048** [CONTRACT] 🤖 M — **Brushless motors:** brushed vs BLDC commutation race — documented winner finishes first (`loopOrder`); if RPM shown, `readoutEquals` KV×V (520×14.8 = 7,696 no-load); higher KV ⇒ higher RPM / lower torque. ✅ Passes.
+- [ ] **S049** [CONTRACT] 🤖 M — **ESC & PWM:** duty ↑ ⇒ average voltage ↑; waveform pulse width equals readout %; 70 A motor ⇒ ESC band 80–100 A (`readoutEquals`); order throttle signal → ESC → motor phases. ✅ Passes.
+- [ ] **S050** [CONTRACT] 🤖 M — **Propulsion selection:** thrust:weight gauge flips at exactly 2.0 (test 2.00 pass, 1.99 warn); total thrust = 4 × per-motor thrust; AUW change moves the gauge. ✅ Passes.
+- [ ] **S051** [CONTRACT] 🤖 M — **Battery:** 3S/4S/6S ⇒ 11.1/14.8/22.2 V from 3.7 V/cell; 25C × 10 Ah = 250 A; more cells ⇒ higher voltage (monotonic). ✅ Passes.
+- [ ] **S052** [CONTRACT] 🤖 M — **Flight-time math:** `readoutEquals` 60×Ah÷A using the S041 rule (10 Ah, 21 A → 28.6) then ÷2 → 14; current ↑ ⇒ time ↓; order formula → substitution → result → safety margin. ✅ Passes; the old "28.5" would fail.
+- [ ] **S053** [CONTRACT] 🤖 M — **Power distribution:** branch currents sum to the total (`readoutEquals`); wire heat/glow monotonic with current; rails labelled as in the transcript (confirm). ✅ Passes.
+- [ ] **S054** [CONTRACT] 🤖 M — **Flight controller:** order sense → estimate → PID → mix → output; signal arrows end within 4 units of the FC/ESC port centres. ✅ Passes.
+- [ ] **S055** [CONTRACT] 🤖 M — **RC chain:** transmitter → radio → receiver → FC order; stick direction ↔ channel value monotonic for throttle/roll/pitch/yaw. ✅ Passes.
+- [ ] **S056** [CONTRACT] 🤖 M — **Control modes:** each mode name present AR+EN (confirm list: Stabilize/AltHold/Loiter/RTL…); mode switch changes the active-sensor lights; order pilot input → mode logic → FC action. ✅ Passes.
+- [ ] **S057** [CONTRACT] 🤖 M — **Radio link:** 2.4 vs 5.8 GHz trade-off labels present; signal strength ↓ with distance (monotonic); antenna orientation labels present. ✅ Passes.
+- [ ] **S058** [CONTRACT] 🤖 M — **Ground control station:** waypoint numbers monotonic; drone marker never enters the no-fly circle at any sampled t (geometry: distance ≥ radius); RTL line appears only after the RTL trigger (`loopWindow`); battery % non-increasing. ✅ Passes.
+- [ ] **S059** [CONTRACT] 🤖 M — **Build-to-fly capstone:** checklist order frame → motors → ESC → FC → receiver → props last → arm; props-off bench test precedes arming (`textOrder`); go/no-go readout matches the lab preset (S430). ✅ 17/17 contracts pass; `bun run contracts` reports 62/62.
+
+**1C · Visual goldens in a pinned renderer**
+- [ ] **S060** [GOLD] 🤖 S — **Make `visual:regress` manifest-driven** (no hand-kept concept list — such lists silently corrupt or go stale) and add `--only <id>` / `--module`. ✅ Adding a concept needs zero edits to the script.
+- [ ] **S061** [GOLD] 🤖 M — **Pinned renderer:** `docker/render/Dockerfile` on the official Playwright image (exact version tag), fonts loaded from the repo, Chromium flags `--font-render-hinting=none --disable-lcd-text --force-color-profile=srgb`, DPR 1. Goldens may only be produced inside it. ✅ `bun run visual:regress:docker` works on a laptop.
+- [ ] **S062** [GOLD] 🤝 M — **Measure the noise floor:** run the container on two different machines/runners; record max per-frame diff. ✅ Table in `docs/perf/visual-noise.md`; if > 0.05 % investigate before re-baselining.
+- [ ] **S063** [GOLD] 🤖 L — **Re-baseline the existing 1,620 goldens in the container** in one commit; report the per-frame difference vs the old goldens — anything > 0.5 % is a real change to explain, not noise. ✅ 0 drift on a second container run.
+- [ ] **S064** [GOLD] 🤖 L — **Capture drones goldens, phases 1–3** (`--only`, container). ✅ 9 concepts × 36 frames present.
+- [ ] **S065** [GOLD] 🤖 L — **Capture drones goldens, phases 4–6.** ✅ 612 drones frames total.
+- [ ] **S066** [GOLD] 🤝 M — **Contact-sheet review:** `scripts/visual-contact-sheet.mjs` builds one montage per concept; human skims all 17 before promotion (never promote blind). ✅ Reviewer initials in PROGRESS.md.
+- [ ] **S067** [GOLD] 🤖 S — **Promote + verify determinism:** commit goldens; run `visual:regress` twice, with 1 and 4 workers. ✅ 2,232 frames, 0 drift both times.
+- [ ] **S068** [GOLD] 🤖 S — **Document the rule:** `--promote` only inside the container, only after contact-sheet review (AGENTS.md + adding-a-module.md). ✅ Docs updated.
+
+**1D · Gate completeness**
+- [ ] **S069** [GATE] 🤖 S — **`gate-matrix --strict`** across all 62 concepts × all columns. ✅ Exit 0.
+- [ ] **S070** [GATE] 🤖 S — **Regenerate STATUS/COVERAGE, correct every claim** in README/report to the generated numbers; `git tag gates-62-complete`. ✅ Tag pushed; no hand-typed count remains.
+
+**1E · CI re-architecture** *(target: PR feedback < 25 min, nightly full < 60 min)*
+- [ ] **S071** [CI] 🤖 S — **Least privilege:** workflow `permissions: contents: read`; pin third-party actions by commit SHA; Dependabot for actions. ✅ Workflow lints clean (`actionlint`).
+- [ ] **S072** [CI] 🤖 S — **Concurrency:** cancel superseded runs per PR/branch. ✅ Two quick pushes cancel the first run.
+- [ ] **S073** [CI] 🤖 M — **Split into jobs:** `static` · `build` (build + budget + smoke, uploads the standalone artifact) · `audit` (matrix) · `labs` · `contracts` · `visual` · `offline`. Downstream jobs download the artifact — build once. ✅ Green run with a job graph.
+- [ ] **S074** [CI] 🤖 S — **Caching:** Bun install cache (key = lockfile hash), `.next/cache`, Playwright browsers. ✅ Second run's install step < 20 s.
+- [ ] **S075** [CI] 🤖 M — **`run-audit.mjs --shard i/N`:** deterministic assignment by hash(conceptId). ✅ Union of shards = full catalog, intersection empty (unit test).
+- [ ] **S076** [CI] 🤖 M — **Expected-state assertion + merge job:** expected = Σ(50 guided + 2·loopSamples) derived from the manifest; the merge job fails if any shard is missing or the total ≠ expected (a silently skipped shard must be impossible). ✅ Deleting a shard's report fails the merge.
+- [ ] **S077** [CI] 🤖 S — **Isolation:** ephemeral port per shard/worker, no shared temp dirs. ✅ 4 shards run concurrently on one runner without collision.
+- [ ] **S078** [CI] 🤖 M — **Audit matrix N=4:** per-shard timeout 60 min, upload reports (14-day retention), on failure upload a screenshot of the offending state. ✅ Full audit wall-clock recorded.
+- [ ] **S079** [CI] 🤖 S — **Contracts job** (matrix by module) — the first time this gate runs in CI. ✅ Required check.
+- [ ] **S080** [CI] 🤖 M — **Visual job inside the S061 container** on the same runner class. ✅ Required check; diff artifacts uploaded on failure.
+- [ ] **S081** [CI] 🤖 S — **Labs job** with Pyodide assets cached between runs. ✅ Lab audit (184) green in CI.
+- [ ] **S082** [CI] 🤖 S — **Offline job:** `test:pwa` + `test:pyodide-offline`. ✅ Green.
+- [ ] **S083** [CI] 🤖 M — **PR strategy:** audit = changed concepts + seeded 10 % sample (seed = PR number) + **full** if `src/components/animations/toolkit/**`, `usePlayer` or `tests/audit/**` changed. Note in PR comment that the "all states proven" claim lives on nightly/main, not per PR. ✅ Toolkit-touching PR triggers full run.
+- [ ] **S084** [CI] 🤖 S — **Nightly full** (audit + visual + contracts + a11y later) on `main`; failure opens a GitHub issue automatically. ✅ Forced failure creates an issue.
+- [ ] **S085** [CI] 🤖 S — **Reporting:** gate table in `$GITHUB_STEP_SUMMARY` and as a PR comment (diff vs main). ✅ Visible on a test PR.
+- [ ] **S086** [CI] 🤖 S — **Flake policy:** retry only infrastructure failures (browser launch), never audit/visual results; quarantine list with expiry date; non-determinism is a P1 bug. ✅ Policy in `docs/testing.md`.
+- [ ] **S087** [CI] 🤖 S — **Timing ledger:** job durations appended to `docs/ops/ci-timings.csv`; alert when an audit shard > 40 min (states grow ≈144 per concept). ✅ Script + threshold documented.
+- [ ] **S088** [CI] 🤖 S — **`scripts/ci-local.sh`** reproduces the CI job graph in Docker so "works locally" = "works in CI". ✅ Runs the static + build jobs locally.
+- [ ] **S089** [CI] 🤝 S — **Required-checks list** for branch protection (from S024): static, build, audit, contracts, visual, labs, offline. ✅ Human confirms in repo settings.
+- [ ] **S090** [CI] 🤖 M — **Dry-run the whole pipeline** on a throwaway branch; record wall-clock. ✅ PR path < 25 min, nightly < 60 min, or a written plan why not.
+
+### WAVE 2 — Production foundation (S091–S150)
+
+**2A · Deploy**
+- [ ] **S091** [DEPLOY] 🧑 S — **Create the Vercel project.** Hobby is for non-commercial use only; choose Pro if any monetisation is planned. Confirm the plan's function `maxDuration` limit (tutor needs > 45 s). ✅ Project exists; plan decision recorded.
+- [ ] **S092** [DEPLOY] 🤖 S — **Build config:** `installCommand: bun install --frozen-lockfile`, `buildCommand: bun run build`, Node version pinned in `engines` and Vercel settings (Next 16 needs a current LTS). ✅ Preview build succeeds from a clean clone.
+- [ ] **S093** [DEPLOY] 🤖 S — **ADR: `output: 'standalone'`.** It is for Docker/self-hosting; Vercel doesn't need it. Keep it only if CI audits the standalone artifact; document that Vercel's output can differ (headers, functions, image optimisation). ✅ ADR merged.
+- [ ] **S094** [DEPLOY] 🤝 S — **First preview deploy** from a branch. ✅ URL recorded in `docs/ops/deploy.md`.
+- [ ] **S095** [DEPLOY] 🤖 M — **`scripts/live-check.mjs <baseUrl>`** (the report's P0 checklist as code): 62 concept pages 200; crawler-brief text present in raw HTML (fetch, no JS); sitemap = 62 + static routes; robots; OG image 200 + content-type; manifest; `sw.js` headers; Pyodide/Monaco `Cache-Control` + `application/wasm` + `content-encoding: br`; `/api/explain` and `/api/feedback` shape; `/audit` = 404; security headers present. ✅ JSON report, exit ≠ 0 on any failure.
+- [ ] **S096** [DEPLOY] 🤖 S — **Post-deploy CI job** on `deployment_status`: run live-check + Lighthouse CI against the preview URL. ✅ Runs on a test PR.
+- [ ] **S097** [DEPLOY] 🧑 S — **Environment variables** per environment: `NEXT_PUBLIC_SITE_URL`, `TUTOR_PROVIDER`, provider keys (server-only, never `NEXT_PUBLIC_`), rate-limit store credentials. Agent writes `.env.example` and a bundle check: `rg <key-prefix> .next/static` = 0. ✅ No secret in the client bundle.
+- [ ] **S098** [DEPLOY] 🧑 S — **Domain + DNS**, www→apex redirect, HTTPS verified (HSTS comes in S103). ✅ `curl -I` shows the redirect and valid TLS.
+- [ ] **S099** [DEPLOY] 🤖 M — **Region by data, not habit:** only the two API routes run in a region; probe tutor round-trip from ≥ 3 Middle-East vantage points (WebPageTest/Checkly/RIPE Atlas) for `fra1` vs a Gulf region if your plan offers one (e.g. `dxb1` — check availability). ✅ p50/p95 table; region chosen.
+- [ ] **S100** [DEPLOY] 🤖 S — **Rollback runbook + drill:** Vercel instant rollback; rule that a new SW never assumes assets that are not yet deployed. ✅ Rollback rehearsed on preview; `docs/runbooks/rollback.md`.
+- [ ] **S101** [DEPLOY] 🤖 S — **`export const maxDuration`** on `/api/explain` above the 45 s timeout, `runtime = 'nodejs'`; measure cold start. ✅ A 40 s mocked provider call completes on preview.
+- [ ] **S102** [DEPLOY] 🤖 M — **Parity smoke on the Vercel URL**, not just localhost: 5 concepts × 2 languages × 2 themes through the audit harness. ✅ 0 violations; note in EVIDENCE.md that full-catalog proof is for the standalone build, parity-checked on Vercel.
+
+**2B · Headers, caching, service worker**
+- [ ] **S103** [HDR] 🤖 S — **Security headers** (`next.config.ts`/`vercel.json`): HSTS (after S098), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (camera, microphone, geolocation, payment = `()`), `frame-ancestors 'none'`, `Cross-Origin-Opener-Policy: same-origin`. ✅ live-check asserts each.
+- [ ] **S104** [HDR] 🤖 M — **CSP in Report-Only first.** Baseline `default-src 'self'`; `worker-src 'self' blob:` (Monaco); `connect-src 'self'`; `img-src 'self' data: blob:`; Pyodide needs `'wasm-unsafe-eval'` (verify whether anything else is needed). Static pages can't use per-request nonces — evaluate hashes vs `'unsafe-inline'` for the one static bootstrap script and document the trade-off. ✅ Header live in Report-Only.
+- [ ] **S105** [HDR] 🤖 M — **CSP test:** Playwright walks all 62 pages + 3 labs, collects `securitypolicyviolation`; 0 violations → flip to enforcing. ✅ Enforcing header live, test in CI.
+- [ ] **S106** [HDR] 🤖 S — **Cache-Control matrix:** HTML `max-age=0, must-revalidate`; hashed `_next/static` immutable 1 y; `sw.js` no-cache; manifest 1 day; heavy assets immutable **only under versioned paths**. ✅ live-check asserts the matrix.
+- [ ] **S107** [HDR] 🤖 M — **Version the heavy assets:** `public/pyodide/<version>/…`, `public/monaco/<version>/…`; update loaders, SW rules; `scripts/bump-heavy-asset.mjs`. Immutable caching on an unversioned URL means users are stuck on the old file forever. ✅ A bump test serves the new version to a returning browser.
+- [ ] **S108** [SW] 🤖 M — **SW update strategy:** new SW waits; user sees a small "Update available" toast (RTL); never `skipWaiting` during a lab session (unsaved code). Cover version skew (old HTML asking for removed chunks): SW keeps previous build's chunks for N days, or use Vercel Skew Protection if your plan has it. ✅ Test A→B: open tab on A, deploy B, no ChunkLoadError.
+- [ ] **S109** [SW] 🤖 M — **Chunk-load recovery:** global handler for failed dynamic imports → one "reload to update" prompt, retry with backoff, then fall back to the crawler brief/storyboard. ✅ Playwright blocks one chunk; UI recovers.
+- [ ] **S110** [SW] 🤖 M — **SW kill-switch:** build flag `SW_KILL=1` ships a `sw.js` that unregisters itself and deletes `deepwire-*` caches; runbook + rehearsal. ✅ Rehearsed on preview.
+- [ ] **S111** [SW] 🤖 M — **Opt-in offline packs (verify first what the SW precaches today):** don't auto-download tens of MB (Pyodide + Monaco) on first visit; show size, ask, respect `Save-Data`/cellular; show `navigator.storage.estimate()` with a remove button. Data cost matters on MENA mobile plans. ✅ First visit transfers < shell budget.
+- [ ] **S112** [SW] 🤖 S — **Range/encoding behaviour:** test `.wasm`/`.zip` fetches through the SW (Cache API ignores `Range`), `Accept-Encoding` variants, iOS Safari. ✅ Lab boots offline on Chrome + Safari.
+- [ ] **S113** [SW] 🤖 M — **Offline UX:** banner; matrix of what works offline; tutor/feedback degrade gracefully; feedback queued in IndexedDB and sent when online (visible to the user). ✅ Offline test passes.
+- [ ] **S114** [SW] 🤖 M — **iOS PWA reality:** Safari deletes script-writable storage after ≈7 days without interaction unless the app is installed. Add an "Add to Home Screen" nudge, request `navigator.storage.persist()` where supported, and point to backup (S365). ✅ Documented + nudge shown on iOS Safari only.
+
+**2C · Security & abuse**
+- [ ] **S115** [SEC] 🤖 M — **Threat model** (`docs/security/threat-model.md`): assets (LLM key/quota, learner data, content integrity), the 2 API routes, SW, labs; ranked top-10 risks. ✅ Reviewed by the human.
+- [ ] **S116** [SEC] 🤖 M — **Rate-limit `/api/explain`:** sliding window per IP **and** per signed anonymous session token (mobile carriers share IPs, so IP-only punishes real users); 429 + `Retry-After`; UI shows a friendly Arabic message and the deterministic fallback. Bot challenge only if abused. ✅ Load test hits the limit; normal use unaffected.
+- [ ] **S117** [SEC] 🤖 S — **Spend guard:** daily token budget counter; over budget ⇒ deterministic fallback; provider-side hard cap; alert at 50/80 %. ✅ Simulated overspend degrades, doesn't fail.
+- [ ] **S118** [SEC] 🤖 S — **Input hardening:** schema validation, max body bytes enforced before parsing, NFC-normalise, strip control and bidi-override characters (U+202A–202E, U+2066–2069) from questions. ✅ Fuzz tests pass.
+- [ ] **S119** [SEC] 🤖 S — **Prompt-injection posture:** question is untrusted data, separated from the system prompt; output rendered as plain text/limited markdown (no HTML, no images, links allow-listed). ✅ Payload suite (S345) shows no XSS/leak.
+- [ ] **S120** [SEC] 🤖 S — **Harden `/api/feedback`:** honeypot, size cap, rate limit, dedupe, no full IP in logs. ✅ Tests.
+- [ ] **S121** [SEC] 🤖 S — **Gate the `/audit` probe route:** 404 unless a runtime env token matches; unset on Vercel; out of sitemap/robots, `noindex`. ✅ live-check: prod returns 404; local audit still works.
+- [ ] **S122** [SEC] 🤖 M — **Dependency hygiene:** Renovate/Dependabot (weekly, grouped); nightly vulnerability scan (block high/critical prod deps); license check (fail on GPL/AGPL in the bundle); CycloneDX SBOM as release artifact. ✅ All wired.
+- [ ] **S123** [SEC] 🤖 S — **Supply chain:** CI uses `--frozen-lockfile`; review Bun `trustedDependencies` (lifecycle scripts). ✅ List reviewed and minimal.
+- [ ] **S124** [SEC] 🤖 S — **Framework advisories:** confirm installed `next`/`react`/`react-server-dom-*` include the fixes for the Dec-2025 React Server Components RCE (CVE-2025-55182 / Next.js CVE-2025-66478 — check the official advisory) and subscribe to advisories. ✅ Versions noted in `docs/security/`.
+- [ ] **S125** [SEC] 🤖 S — **SW scope safety:** cache same-origin GET only; never `/api/*`; validate cache keys. ✅ Test.
+- [ ] **S126** [SEC] 🤖 S — **robots/sitemap:** disallow `/api/`, `/audit`, `/admin`; `X-Robots-Tag: noindex` on those. ✅ live-check.
+- [ ] **S127** [SEC] 🤖 S — **Storage inventory** `docs/privacy/storage-inventory.md`: every localStorage/IndexedDB/Cache key (the persisted stores, SW caches) with purpose and retention. ✅ Feeds the privacy page (S138).
+- [ ] **S128** [SEC] 🤖 M — **Baseline scan:** OWASP ZAP baseline + a small nuclei template set against the preview; fix medium+. ✅ Reports stored.
+
+**2D · Observability (privacy-first)**
+- [ ] **S129** [OBS] 🤝 M — **ADR: field data.** Options: none · Vercel Web Analytics (cookieless) · own `web-vitals` beacon, sampled and opt-in. Must be consistent with the "zero telemetry" promise and stated in the privacy page. ✅ ADR merged.
+- [ ] **S130** [OBS] 🤖 M — **Collect LCP/INP/CLS/TTFB locally** (attribution build) into the analytics store and a hidden "Performance" panel; send only if S129 allows and the user opts in. ✅ Values visible on a real phone.
+- [ ] **S131** [OBS] 🤖 S — **Error capture:** `onerror`/`unhandledrejection`/boundaries → local ring buffer (last 50), attachable to feedback with a preview. ✅ Injected error appears.
+- [ ] **S132** [OBS] 🤖 S — **Structured server logs** (JSON: route, status, latency_ms, provider, fallback, tokens, request_id) — no question text. ✅ Log sample reviewed.
+- [ ] **S133** [OBS] 🤖 S — **`/api/health`** (build SHA, SW version, provider reachability cached) + external monitor every 5 min from ≥ 2 regions on `/`, one concept, `/api/health`. ✅ Alert fires on a forced failure.
+- [ ] **S134** [OBS] 🤖 S — **Dashboards:** tutor fallback rate, p50/p95 latency, 429 rate, spend/day, feedback count, error rate per route. ✅ One page shows all.
+- [ ] **S135** [OBS] 🤖 S — **Alert rules + on-call:** thresholds, who is paged, runbook links. ✅ `docs/runbooks/alerts.md`.
+- [ ] **S136** [OBS] 🤖 S — **Optional public status page** (free tier) wired to the monitor. ✅ Live or explicitly deferred.
+
+**2E · Legal minimum**
+- [ ] **S137** [LEGAL] 🧑 S — **Operator & jurisdiction:** legal entity, data controller, contact address → `docs/legal/operator.md`. ✅ Filled in.
+- [ ] **S138** [LEGAL] 🤝 M — **Privacy policy (AR+EN)** generated from S127 + real API behaviour: local-first, what leaves the device (tutor questions → provider; feedback → server), providers, retention, rights, contact. No boilerplate that contradicts the code. ✅ Published, linked in footer.
+- [ ] **S139** [LEGAL] 🤝 S — **Terms of use (AR+EN):** educational use, no warranty (drone content is not legal or safety advice), AI-tutor disclaimer, acceptable use. ✅ Published.
+- [ ] **S140** [LEGAL] 🤖 S — **About page (AR+EN):** mission, method in plain language, sources and credits, build/version. ✅ Published.
+- [ ] **S141** [LEGAL] 🤝 S — **Imprint route if the operator is in Germany/EU** (a public educational service run from Germany needs an Impressum under §5 DDG, and GDPR duties apply regardless of where learners live). ✅ Route exists or "not applicable" recorded.
+- [ ] **S142** [LEGAL] 🤖 S — **Footer links, sitemap and SW offline availability** for all legal pages, both languages. ✅ Offline test opens them.
+- [ ] **S143** [LEGAL] 🧑 M — **Minors policy:** age threshold, parental consent for the beta, tutor default-off for younger users, no personal data beyond opt-in feedback (options in `docs/legal/minors.md`). ✅ Decision recorded.
+- [ ] **S144** [LEGAL] 🧑 S — **Counsel review** of privacy/terms/minors in the operator's jurisdiction plus UAE/KSA/Egypt data-protection notes. ✅ Sign-off date recorded.
+
+**2F · Configuration**
+- [ ] **S145** [CFG] 🤖 S — **Typed env** `src/lib/env.ts` (zod): fail fast in prod, warn in dev; complete `.env.example`. ✅ Missing var fails the build with a clear message.
+- [ ] **S146** [CFG] 🤖 M — **Feature flags** (env + Edge Config): tutor, feedback, labs, RUM opt-in, drones visible — a kill switch without redeploy. ✅ Flip tested on preview.
+- [ ] **S147** [CFG] 🤖 S — **Version stamp:** `/api/version`, shown in About and attached to feedback. ✅ Matches `VERCEL_GIT_COMMIT_SHA`.
+- [ ] **S148** [CFG] 🤖 M — **Branded error UX:** `not-found`, `error`, `global-error`, `loading` skeletons (AR/EN, RTL, offline-aware). ✅ Tests inject each state.
+- [ ] **S149** [CFG] 🤖 S — **`next.config.ts` review:** `poweredByHeader:false`, strict mode, image config, remove unneeded experimental flags, source-map policy. ✅ Diff reviewed.
+- [ ] **S150** [GATE] 🤖 S — **Wave-2 exit:** `live-check` green on production URL; tag `beta-ready-0`; regenerate STATUS. ✅ Tag pushed.
+
+### WAVE 3 — Animation system v2 (S151–S250)
+
+> Read **Appendix A (Animation Playbook)** and **Appendix B (Mistakes register)** first. The pattern behind most animation defects in a system like this: *the gates prove internal consistency of what the agent authored; they do not yet prove that a learner can read, follow and learn from it.* Wave 3 closes that gap in three moves: make the audit sharper (3A), fix what real screens expose (3B, 3D), raise the craft (3C, 3E–3G).
+
+**3A · Sharpen the auditor (find what it is blind to)**
+- [ ] **S151** [ANIM] 🤖 S — **Publish the Playbook:** copy Appendix A to `docs/animation-playbook.md`; AGENTS.md "read first" line. ✅ Linked from `adding-a-module.md`.
+- [ ] **S152** [ANIM] 🤖 M — **Detector inventory:** for each Appendix-B defect class confirm a detector exists *and* runs in `gates:fast`/CI; list the missing ones in DISCOVERED as new steps. ✅ Table in `docs/plan/MISTAKES.md`.
+- [ ] **S153** [AUDIT] 🤖 M — **keyTime-edge sampling:** parse every `<animate>/<animateTransform>/<set>` (begin, dur, keyTimes, repeatCount) and add sample times at each boundary ±1 frame (16.7 ms) on top of the 0.25 s grid; dedupe. A 0.25 s grid can miss a 0.2 s event entirely (temporal aliasing). ✅ State count rises; re-run is 0 violations or new ones logged.
+- [ ] **S154** [AUDIT] 🤖 M — **Declared-vs-actual period:** compute the true loop period (LCM of `dur`s incl. begin offsets, exact rationals) and fail if it ≠ `loopPeriodSec`. If the audit trusts the declared period (verify first), a wrong declaration silently hides part of the cycle. ✅ Planted wrong period fails.
+- [ ] **S155** [AUDIT] 🤖 M — **Seam continuity:** state(t=0) ≈ state(t=period) for every animated attribute (Δ ≤ 0.5 units / 0.02 opacity). ✅ Passes on 62 loops or violators listed.
+- [ ] **S156** [AUDIT] 🤖 M — **Occlusion/z-order:** per state, for every text element sample `elementsFromPoint` at centre + 4 corners; text must be topmost within its group; flag any foreign element covering > 20 % of it. ✅ Planted z-order swap fails.
+- [ ] **S157** [AUDIT] 🤖 M — **Measured contrast:** compute text contrast (≥ 4.5:1) and meaningful-graphic contrast (≥ 3:1: wires, arrows, gauges, WCAG 1.4.11) against the *actual* rendered background, per theme — not against tokens. ✅ Report per concept; baseline = ratchet (S159).
+- [ ] **S158** [AUDIT] 🤖 M — **Effective font size:** rendered px = font-size × CTM scale × (rendered width ÷ viewBox width) at 360×640, 390×844, 412×915 and grid-card widths. Targets: labels ≥ 11 px, annotations ≥ 9 px. Start as WARN with baseline. ✅ Histogram + % below target in `docs/baseline/legibility.md`.
+- [ ] **S159** [AUDIT] 🤖 M — **Ratchet mechanism:** any WARN metric writes `baseline.json`; CI fails on regression, auto-tightens on improvement. ✅ Used by S157, S158, S160, S161.
+- [ ] **S160** [AUDIT] 🤖 S — **Budgets:** DOM nodes per guided scene (≤ 400), per ambient loop (≤ 150), `<animate>` per loop (≤ 10; today ≈ 3.9 avg), filters per guided scene (≤ 3), ambient filters 0. ✅ Baseline recorded, ratchet on.
+- [ ] **S161** [AUDIT] 🤖 L — **Motion-quality gate:** step SMIL (`pauseAnimations` + `setCurrentTime`) and the framer timeline (`usePlayer` seek) at 60 fps; per moving element track transform/opacity; detect velocity spikes (> 3× median outside declared step boundaries), direction reversals, overshoot > 4 %, and "declared moving but static" (< 0.5 unit over 40 % of its window). Start WARN. ✅ Per-concept motion report + ratchet.
+- [ ] **S162** [AUDIT] 🤖 M — **Meaningful-motion, measurable:** every moving element carries `data-concept-term`; audit fails if a mover has no term, or a keyTerm named in a step's narration has no highlighted/moving element in that step (the NO MEANINGLESS MOTION law as a test). ✅ Planted decorative mover fails.
+- [ ] **S163** [AUDIT] 🤖 S — **Narration↔picture sync:** each keyTerm in a step's narration is visible (in DOM, inside viewBox) for stepT ∈ [0.5, 1]. ✅ Passes or violators listed.
+- [ ] **S164** [AUDIT] 🤖 S — **Pseudo-locale stress:** run the overlap audit with strings inflated 30 % and with full-tashkeel Arabic (diacritics overshoot `getBBox`). ✅ Report; fixes become S-steps.
+- [ ] **S165** [AUDIT] 🤖 M — **Font-determinism guard:** fail the audit if used families aren't loaded at capture (`document.fonts.check`) or a fallback glyph is detected; otherwise overlap tests pass on the wrong font. ✅ Blocking fonts in a test run fails the audit.
+- [ ] **S166** [AUDIT] 🤖 S — **Determinism self-test:** 50 random states × 5 runs → identical measurement hash; nightly. ✅ Hashes equal.
+- [ ] **S167** [AUDIT] 🤖 L — **Test the tester (mutation testing):** in a sandbox copy plant 12 defects (label +8 units out of bounds; two labels overlapped; keyTimes count broken; z-order swap; font 6 px; wire removed; loop reversed; seam jump; step 30 % faster; contrast drop; mover with no term; label on wire) and record which gates catch each. ✅ Catch-rate table in `docs/testing.md`; every uncaught defect becomes a new detector step.
+- [ ] **S168** [AUDIT] 🤖 S — **Clearance rule:** label boxes keep ≥ 2 units from other labels and ≥ 1 unit from wires (today only > 5×5 px overlap fails, so touching text passes). Ratchet. ✅ Baseline + planted touching labels fail.
+- [ ] **S169** [AUDIT] 🤖 S — **Label-on-wire check:** sample along wire paths (`isPointInStroke`); labels crossing wires need a halo (`paint-order: stroke`). ✅ Warn count baselined.
+- [ ] **S170** [AUDIT] 🤖 S — **Console hygiene:** React key/hydration/other console warnings fail the audit (page errors already do). ✅ 0 warnings.
+- [ ] **S171** [VLM] 🤖 M — **Restructure the VLM review (exists per the report†):** fixed 12-question rubric, JSON output (0–2 + evidence rectangle), calibrated on the S167 planted defects to measure recall; findings enter DISCOVERED with measured geometry (house law). Note: an LLM judge shares blind spots with the LLM author — use a different model family for review and human spot-checks (S172). ✅ Recall ≥ 70 % on planted defects.
+- [ ] **S172** [HUMAN] 🧑 M — **Human visual round:** Gorg or a designer flips through contact sheets (62 concepts × 2 themes × 5 steps) and lists "feels wrong" items; each becomes a DISCOVERED entry. Machine-checked is not the same as good. ✅ List logged with concept ids.
+
+**3B · Phone legibility & responsive scenes**
+- [ ] **S173** [MOBILE] 🤖 M — **Measure first:** `scripts/scene-legibility.mjs` for all 62 guided scenes at 360×640, 412×915, 640×360, 1280×720 → effective-px histogram, % labels below 11 px, screenshots (feeds S158). ✅ `docs/baseline/legibility.md`.
+- [ ] **S174** [MOBILE] 🤝 M — **ADR: mobile strategy.** (A) portrait viewBox variant per scene — costly ×62; (B) **camera focus mode** — each step declares a `focusRect`, the camera frames it on small screens, with an "Overview" button; (C) HTML label layer in CSS px positioned over the SVG with collision solving; (D) horizontal scroll — rejected. Recommend B first (reuses the camera stage), C for critical labels. ✅ ADR merged with S173 numbers.
+- [ ] **S175** [MOBILE] 🤖 M — **`focusRect` in the step schema** (optional at first) + validator: inside viewBox, aspect ≈ container aspect, contains every element flagged active for that step (audit checks containment). ✅ Validator + audit rule.
+- [ ] **S176** [MOBILE] 🤖 L — **Focus mode (< 640 px):** on step change the camera springs to `focusRect` (scene spring 200/26); user pan/zoom wins for 1.2 s; "Overview" toggle; reduced-motion = instant cut. ✅ Works on 3 pilot scenes at 360 px.
+- [ ] **S177** [MOBILE] 🤖 L — **Author `focusRect`s — Networking** (15 × 5 = 75), audit-gated. ✅ 75/75, audit 0 violations in overview and focus modes.
+- [ ] **S178** [MOBILE] 🤖 L — **Author `focusRect`s — Robotics** (75). ✅ Same.
+- [ ] **S179** [MOBILE] 🤖 L — **Author `focusRect`s — Python** (75). ✅ Same.
+- [ ] **S180** [MOBILE] 🤖 L — **Author `focusRect`s — Drones** (85). ✅ Same.
+- [ ] **S181** [MOBILE] 🤖 M — **Minimum sizes enforced in focus mode:** labels ≥ 12 px, annotations ≥ 10 px at 360 px width → FAIL (overview stays WARN). ✅ CI blocks a regression.
+- [ ] **S182** [MOBILE] 🤖 M — **Touch controls:** seek/step/play targets ≥ 44×44 CSS px (min 24, WCAG 2.5.8); swipe next/prev with RTL-correct direction; pinch allowed in scene. ✅ Playwright `boundingBox` checks.
+- [ ] **S183** [MOBILE] 🤖 M — **Landscape phones (640×360):** scene fills width, chrome collapses, narration to a side/bottom sheet. ✅ Screenshots reviewed.
+- [ ] **S184** [MOBILE] 🤖 M — **Bottom-sheet narration** with peek/half/full snap points so text never covers the active region; `aria-live` unaffected. ✅ Keyboard + touch tests.
+- [ ] **S185** [MOBILE] 🤖 S — **Safe areas & dynamic viewport:** `100dvh`, `env(safe-area-inset-*)`, `visualViewport` handling for the tutor input; fix FAB overlaps. ✅ Verified on iOS Safari + Chrome Android.
+- [ ] **S186** [MOBILE] 🧑 M — **Real-device pass:** one low-end Android (2–3 GB RAM class), one mid Android, one iPhone; walk all 62 concepts with a checklist (or use a real-device cloud). ✅ Findings logged; no "unreadable" items left open.
+
+**3C · Motion craft (raise the quality, not just the correctness)**
+- [ ] **S187** [CRAFT] 🤖 M — **Motion tokens** `src/lib/motion/tokens.ts`: durations (120/200/320/480/800 ms), easings (standard `0.4,0,0.2,1`; enter `0,0,0.2,1`; exit `0.4,0,1,1`), springs (ui 300/20, scene 200/26), stagger 80 ms. Replace literals in the toolkit; scanner bans raw durations/easings in scenes. ✅ Scanner passes.
+- [ ] **S188** [CRAFT] 🤖 M — **Signalling, done right:** `useStepFocus()` dims *shapes* of non-active elements to 35–45 % over 320 ms and adds an Aura to the active one; **never dim text below contrast** (colour, not opacity). ✅ Contrast audit (S157) still passes.
+- [ ] **S189** [CRAFT] 🤖 M — **Anticipation + settle** for travelling objects (packets, particles): 120 ms charge before launch, 160 ms settle on arrival, in `MotionTrail`/packet primitive. ✅ Motion gate shows no velocity spike at start/stop.
+- [ ] **S190** [CRAFT] 🤖 M — **Arcs, not straights:** `arcPath(a, b, bulge)` helper (control-point offset 12 % of distance, perpendicular, alternating per lane); straight only when following a wire. Unit tests for a = b and collinear points. ✅ Helper adopted by the toolkit.
+- [ ] **S191** [CRAFT] 🤖 M — **Step beats:** establish (≥ 1.2 s static context) → action → hold (≥ 1.5 s with the result visible) as `stepBeats` in the schema and `usePlayer`; auto-advance only after the hold. ✅ Contracts still pass; result present at stepT ≥ 0.85.
+- [ ] **S192** [CRAFT] 🤖 S — **Stagger discipline:** ≤ 3 simultaneous entrances, order = narration order, 80 ms apart; lint bans `staggerChildren` > 0.12. ✅ Lint rule.
+- [ ] **S193** [CRAFT] 🤖 M — **Identity continuity:** objects that persist across steps keep the same key/`layoutId` and move instead of remounting; audit rule: an element with `data-id` in consecutive steps may not teleport unless `data-cut`. ✅ Rule + baseline.
+- [ ] **S194** [CRAFT] 🤖 M — **JS-animation budget:** ≤ 12 concurrently animating framer nodes per guided step (instrumented); continuous decorative motion moves to SMIL/CSS. ✅ Report per concept, ratchet.
+- [ ] **S195** [CRAFT] 🤖 M — **Attribute → transform:** find animation of `x/y/cx/cy/width/height/d` on many nodes; convert to `transform` with `transform-box: fill-box; transform-origin: center`. ✅ Before/after frame-time table (S269 method).
+- [ ] **S196** [CRAFT] 🤖 M — **Cross-browser matrix:** Playwright WebKit + Firefox projects run smoke + a 10-concept audit sample nightly (every iOS browser is WebKit). ✅ Differences listed; top ones fixed.
+- [ ] **S197** [CRAFT] 🤝 M — **ADR: diagram direction policy.** Physical layouts (topologies, mechanisms, flight paths) do **not** mirror; reading-order sequences (timelines, step chips, quiz order) do; code/protocol/math stay LTR; SVG `text-anchor: start/end` flips with direction — verify each label. ✅ ADR + audit check per scene.
+- [ ] **S198** [CRAFT] 🤖 S — **Numbers inside scenes:** Western digits, `dir=ltr` islands, NBSP before units, optional Eastern-digit setting for prose only. ✅ Test page.
+- [ ] **S199** [CRAFT] 🤖 S — **Formula typography:** `×` `÷` `−` (U+00D7/00F7/2212) not `x`/`/`/`-`; `3.7 V`, `25C`, `2:1` isolated with `<bdi>`; scanner over content JSON. ✅ Scanner passes.
+- [ ] **S200** [CRAFT] 🤖 M — **Interactive controls:** real buttons/`role="button"` + keyboard handlers inside SVG, 120 ms press feedback, visible focus, optional `navigator.vibrate(10)`. ✅ Keyboard-only walkthrough passes.
+- [ ] **S201** [CRAFT] 🤖 M — **`FormulaReadout` primitive:** shows what can change → live formula with substituted values → result with unit → pass/warn state (icon + text, never colour alone); adopted by drones, subnetting and Python-number scenes. ✅ Contract `readoutEquals` works on it.
+- [ ] **S202** [CRAFT] 🤖 S — **Loading states:** skeleton keeps the exact viewBox aspect; 200 ms fade-in; reduced-motion = instant. ✅ CLS = 0 when opening a concept.
+
+**3D · Ambient loops & the journey grid**
+- [ ] **S203** [AMB] 🤖 M — **Profile before deciding:** 15 loops on the grid at 6× CPU throttle (CDP `Emulation.setCPUThrottlingRate`) — main-thread busy %, dropped frames, LoAF entries, layer count → `docs/baseline/ambient-perf.json`. ✅ Numbers exist.
+- [ ] **S204** [AMB] 🤖 M — **Visibility-gated playback:** IntersectionObserver → `svg.pauseAnimations()` off-screen, `unpauseAnimations()` on-screen; also pause on `document.hidden`. (verify first) if previews mount once and never unmount (`useInView once`), loops keep running forever after the first view. ✅ Scrolling test: running loops ≤ visible loops.
+- [ ] **S205** [AMB] 🤖 S — **Concurrency cap:** K = 6 when `hardwareConcurrency ≤ 4` or `deviceMemory ≤ 2`, else 9; others show a poster (same SVG paused at `posterT`). ✅ Verified in test.
+- [ ] **S206** [AMB] 🤖 S — **Tap/hover-to-play on touch:** one preview plays at a time; reduced-motion = static. ✅ Test.
+- [ ] **S207** [AMB] 🤖 M — **Global "Pause animations"** control (WCAG 2.2.2, Level A): header/settings + shortcut, persisted, pauses ambient loops and guided auto-advance, announced via live region. ✅ E2E.
+- [ ] **S208** [AMB] 🤖 S — **Period grid:** loop periods must be multiples of 0.25 s (audit grid); scanner rule; fix violators. ✅ Scanner passes.
+- [ ] **S209** [AMB] 🤖 S — **Quietness budget:** ≤ 2 elements moving at any t, amplitude ≤ 12 % of the viewBox — the grid is a menu, not a show. ✅ Metric baselined via S161.
+- [ ] **S210** [AMB] 🤝 M — **ADR: Canvas/WebGL threshold (Q1).** Migrate ambient to a single canvas only if, *after* S204–S209, p95 main-thread busy > 35 % at 6× throttle, or > 10 % dropped frames, or > 2,000 animated nodes on screen. Not preemptively. ✅ ADR merged.
+- [ ] **S211** [AMB] 🤖 L — **Time-boxed spike (1 day):** compare (a) pre-rendered WebM/AV1 loops (hardware decode, tiny, but 2 themes × 2 languages of variants), (b) canvas replay of a build-time keyframe JSON, (c) gated SVG. **Keep SVG as the source of truth**; any canvas/video output must pass a pixel-parity gate vs the SVG at sampled t so the audit's freeze guarantee survives. ✅ Written result; no migration unless S210 triggers.
+- [ ] **S212** [AMB] 🤖 S — **Poster frames:** generate a static poster per loop at build (inline SVG snapshot) for SSR/first paint/reduced-motion — no CLS. ✅ Present for 62 loops.
+- [ ] **S213** [AMB] 🤖 S — **Containment:** `contain: layout paint style` per card, `content-visibility: auto` + `contain-intrinsic-size` for grid rows; `will-change` only on wrappers. ✅ S203 re-run shows the effect.
+- [ ] **S214** [AMB] 🤖 S — **SMIL syncbase scan:** flag `begin="id.end"` chains deeper than 2 (fragile for freeze/seek and across browsers). ✅ Scanner rule.
+- [ ] **S215** [AMB] 🤖 S — **Re-profile** (S203 method) after S204–S213 and publish before/after in `docs/perf/ambient.md`; ratchet. ✅ Table committed.
+- [ ] **S216** [AMB] 🧑 S — **Low-end device check:** scroll the journey page for 60 s; no lag or heat. ✅ Logged.
+
+**3E · Narration, timing & learning design**
+- [ ] **S217** [NARR] 🤖 M — **Reading-time model** `dwellSeconds(text, lang)`: Arabic ≈ words ÷ 2.2 + 1.5 s, English ≈ words ÷ 3.3 + 1.2 s, slow-reader ×1.35 (heuristics — validate in S226). Script over all 310 step narrations flags steps whose duration (8–14 s) is shorter. ✅ Report; WARN + ratchet.
+- [ ] **S218** [NARR] 🤖 M — **Fix the shortfalls:** prefer shortening narration (≤ 28 Arabic words, ≤ 2 short sentences per step) over lengthening steps; re-run contracts (loopWindow times) and audit. ✅ Shortfall count = 0 or justified.
+- [ ] **S219** [NARR] 🤖 S — **Player defaults:** auto-advance OFF for first-time learners (or ON only with hold beat), persisted; speeds 0.5×/0.75×/1×/1.25× stretch animation only, never the reading time of the text. ✅ E2E.
+- [ ] **S220** [NARR] 🤖 S — **Live-region hygiene:** announce once per step, debounce 400 ms during scrubs, no double announcement on language flip; "announce steps" setting. ✅ Guidepup/manual test.
+- [ ] **S221** [NARR] 🤖 S — **Redundancy-ready settings:** `narration: { audio, captions }` in the settings schema now (Mayer: don't show the full text *and* play the same audio by default). ✅ Schema + migration.
+- [ ] **S222** [NARR] 🤖 M — **`objective` field** (AR/EN, ≤ 90 chars, Bloom verb) in the concept schema, validator, shown in the overlay header (authoring in S381–S384). ✅ Validator + UI.
+- [ ] **S223** [NARR] 🤖 S — **Cognitive-load check:** ≤ 4 *new* named elements per step (first appearance by `data-id`, Cowan 4±1); WARN + ratchet. ✅ Report.
+- [ ] **S224** [NARR] 🤖 S — **Sentence highlighting:** karaoke-style highlight of the narration sentence matching the current action window (signalling). ✅ Works in RTL.
+- [ ] **S225** [NARR] 🤖 S — **Pre-training rule:** step 1 introduces ≤ 2 keyTerms and no new jargon beyond them. ✅ Checker.
+- [ ] **S226** [NARR] 🧑 M — **Learner test (5–8 people, think-aloud, 15 min):** 3 concepts (easy, formula-heavy, dense) on real phones, ages 13–24, mixed dialect backgrounds; log confusion points, reading pace, timing feel. ✅ Backlog created; S217 constants adjusted.
+
+**3F · Course-by-course review** *(each ends with new gate/contract clauses, not just fixes)*
+- [ ] **S227** [NET] 🤖 M — **Networking — packets follow wires:** audit clause "packet centre within 4 units of the wire centreline at every sampled t"; fix violators. ✅ Rule live, 0 violations.
+- [ ] **S228** [NET] 🤖 M — **Networking — protocol accuracy table:** every handshake/message claim → RFC section (DHCP RFC 2131, TCP RFC 9293, TLS 1.3 RFC 8446, DNS RFC 1034/1035, ARP RFC 826, IPv4 RFC 791) in `docs/content/net-claims.md`. ✅ Each claim has a citation or is flagged.
+- [ ] **S229** [NET] 🤖 M — **Networking — subnetting property tests:** random CIDRs vs a BigInt reference (network, broadcast, host count, mask) for every interactive scene. ✅ 1,000 random cases match.
+- [ ] **S230** [NET] 🤖 S — **Networking — tokens & direction:** ports/flags/addresses from one table; `client → server` diagrams keep LTR; timelines follow S197. ✅ Audit of anchors passes.
+- [ ] **S231** [ROB] 🤖 M — **Robotics — move A*/BFS to build time:** if they compute "at module load" (verify first), that costs client CPU on chunk load; precompute to JSON; property test A* length = BFS length on unweighted grids. ✅ Chunk parse time drops; test passes.
+- [ ] **S232** [ROB] 🤖 M — **Robotics — kinematics conventions:** degrees vs radians, sign conventions, reach limits and singularities visible in UI and covered by `ik:verify` fixtures. ✅ Fixtures added.
+- [ ] **S233** [ROB] 🤖 S — **Robotics — sensor/filter scenes:** noise from the seeded PRNG only; numeric assertions that estimated uncertainty shrinks where the narration claims it does. ✅ Contract clauses added.
+- [ ] **S234** [PY] 🤖 S — **Python — "silent overflow" (verify first):** Python ints are arbitrary-precision and never overflow; floats saturate to `inf` (some functions raise `OverflowError`). Confirm the scene teaches exactly that, not int overflow. ✅ Text/scene corrected or claim verified against a lab run.
+- [ ] **S235** [PY] 🤖 S — **Python — runtime facts:** show the Pyodide/Python version; recursion limit (`sys.getrecursionlimit()`) and `RecursionError` behaviour match what the scene says in Pyodide. ✅ Lab assertion + note in UI.
+- [ ] **S236** [PY] 🤖 L — **Python — the 62nd bespoke scene:** replace the `py-libraries` storyboard fallback (e.g. `import` as ordering parts from a warehouse; `sys.modules` cache as a conveyor); scaffold via `new-concept.ts`; contract + goldens + audit. ✅ 62/62 bespoke; gate-matrix green.
+- [ ] **S237** [DRN] 🤖 M — **Drones — fact table:** every numeric/technical claim in scenes and quizzes → transcript line + one independent source; include LiPo limits the course may omit (nominal 3.7 V, full 4.2 V, storage ≈3.8 V, avoid discharging below ≈3.3–3.5 V under load). ✅ `docs/content/drones-facts.md`.
+- [ ] **S238** [DRN] 🤝 M — **Drones — safety review of scenes:** props-off bench testing, arming, LiPo handling and failsafe shown correctly; SME sign-off (S418). ✅ Findings closed.
+- [ ] **S239** [DRN] 🤖 S — **Drones — sky conditions:** wind/temperature/altitude claims checked against air-density physics; numbers in constants. ✅ Cited.
+- [ ] **S240** [DRN] 🤖 S — **Drones — idiom fit:** the flight-test-sheet look stays distinct from the other three idioms without visual overload; ambient loops distinguishable on the grid. ✅ Reviewed on contact sheet.
+- [ ] **S241** [X] 🤖 S — **Determinism lint:** ESLint `no-restricted-properties` for `Math.random`, `Date.now`, `performance.now` (outside `usePlayer`), `new Date()` in scene modules; seeded PRNG helper (mulberry32). ✅ Lint passes; helper documented.
+- [ ] **S242** [X] 🤖 M — **Idiom style guides:** one page per course (Networking blueprint · Robotics mechanism · Python machines · Drones test-sheet) with tokens, stroke widths, 10 do/don't. ✅ 4 pages in `docs/design/`.
+- [ ] **S243** [X] 🤖 M — **Colour-blind safety:** Chromium CDP `Emulation.setEmulatedVisionDeficiency` (deuteranopia/protanopia/tritanopia/achromatopsia) screenshots for 10 concepts; state is never colour-only (icon/label/pattern). ✅ Report + fixes.
+- [ ] **S244** [X] 🤖 S — **Interaction affordances:** every interactive scene has a "Try it" badge, Reset, and a deterministic default state (goldens depend on it). ✅ Checker over the manifest.
+
+**3G · Design system**
+- [ ] **S245** [DS] 🤖 M — **Tokens single source** `src/design/tokens.ts` → CSS variables → Tailwind theme; lint bans raw hex outside tokens; unit test: every text token × surface × theme ≥ 4.5:1, UI tokens ≥ 3:1. ✅ Matrix test green.
+- [ ] **S246** [DS] 🤖 S — **Lighting rule:** one light direction (top-left) for all shadows/gradients; shadows never mirror in RTL. ✅ Documented, scanner for `drop-shadow` offsets.
+- [ ] **S247** [DS] 🤖 M — **Toolkit showroom** (`/dev/kit`, dev-only): every primitive × theme × language × state, with its own goldens so toolkit regressions surface before 62 scenes fail. ✅ Goldens in the container.
+- [ ] **S248** [DS] 🤖 S — **Glyph library:** one 24×24-grid set (router, switch, server, drone parts…), 1.5 stroke; ban duplicated inline glyphs. ✅ Duplicates removed, bundle delta noted.
+- [ ] **S249** [DS] 🤖 S — **Brand kit:** Arabic + Latin wordmark, favicon set, maskable icons, OG template, type scale → `docs/brand.md`. ✅ Assets committed.
+- [ ] **S250** [GATE] 🤖 M — **Wave-3 exit:** audit v2 + legibility + motion ratchets in CI, baselines committed, Playbook updated with lessons, residual WARN counts listed; tag `animation-system-v2`. ✅ Tag pushed.
+
+### WAVE 4 — Performance & low-end Android (S251–S286)
+
+- [ ] **S251** [PERF] 🤖 M — **Lighthouse CI config** (`lighthouserc.json`): mobile preset (Moto G Power emulation, 4× CPU slowdown, simulated slow 4G), 8 routes — home, one module page, 3 concepts (light, heavy, interactive), 3 labs; 3 runs each, median. ✅ Runs inside the S096 post-deploy job.
+- [ ] **S252** [PERF] 🤖 S — **Synthetic runs from ≥ 3 Middle-East-adjacent locations** (WebPageTest/Checkly/SpeedCurve; use Frankfurt + Mumbai as proxies if nothing nearer). ✅ Table in `docs/perf/synthetic.md`.
+- [ ] **S253** [PERF] 🤖 S — **`perf-budget.json`:** LCP ≤ 2.5 s (lab, slow-4G mid-tier), INP ≤ 200 ms, CLS ≤ 0.1, TBT ≤ 300 ms, initial JS ≤ 170 KB gz (tightened from 200 — 187.9 KB gz is a lot of parse time for a low-end CPU), first-route transfer ≤ 350 KB. ✅ CI fails on regression.
+- [ ] **S254** [PERF] 🤖 M — **Profile a real low-end Android** over USB remote debugging: cold load of home and one concept; list the top 5 long tasks by script URL. ✅ Traces + summary in `docs/baseline/lowend-trace.md`.
+- [ ] **S255** [PERF] 🤖 M — **Bundle analysis of the initial route** (`@next/bundle-analyzer`, or Next's built-in analyzer if your version has it): top 15 modules by gz size. ✅ Ranked table in `docs/perf/initial-js.md`.
+- [ ] **S256** [PERF] 🤖 M — **framer-motion diet:** `LazyMotion` + `m.*` with `domAnimation`; keep the animation engine out of the initial route. ✅ Analyzer shows the delta (or "already done" recorded).
+- [ ] **S257** [PERF] 🤖 S — **Import hygiene:** per-icon imports (`lucide-react`), `optimizePackageImports`, no barrel imports of Radix or others in the initial route. ✅ Analyzer clean.
+- [ ] **S258** [PERF] 🤖 M — **Store hydration cost:** the persisted stores (seven per the report†) hydrate at startup — measure; read storage once, defer analytics/sandbox stores to idle (`requestIdleCallback`); no hydration mismatch. ✅ Startup scripting time down (before/after).
+- [ ] **S259** [PERF] 🤖 M — **Chunk shape:** opening a concept loads only its chunk + the shared toolkit chunk; measure the toolkit's gz size and consider splitting it per idiom. ✅ Chunk-size table per concept.
+- [ ] **S260** [PERF] 🤖 S — **Prefetch policy:** prefetch the next/previous concept chunk on idle/hover — never on `Save-Data` or effectiveType ≤ 3g (where supported). ✅ Network-panel test.
+- [ ] **S261** [PERF] 🤖 S — **Inline bootstrap audit:** the theme/lang (FOUC) script ≤ 1 KB, hash-allowed in CSP, no third-party scripts anywhere. ✅ Measured.
+- [ ] **S262** [PERF] 🤖 M — **Home render cost:** render only the active module's cards eagerly (others collapsed/virtualised), `content-visibility: auto`. ✅ Hydration time and node count down.
+- [ ] **S263** [PERF] 🤖 S — **Search index loading:** fetch on first focus, brotli'd, cache headers; ranking in a Worker if the index > 200 KB; query latency < 50 ms on the low-end device. ✅ Measured.
+- [ ] **S264** [PERF] 🤖 M — **Fonts:** self-hosted woff2 subset to used glyphs, `unicode-range` split (Arabic vs Latin), `font-display: swap` with metric-adjusted fallbacks (`size-adjust`, `ascent-override`), preload only the 2 critical weights; target ≤ 120 KB on the first route. ✅ No font-caused CLS; budget in `perf-budget.json`.
+- [ ] **S265** [PERF] 🤖 S — **Zero-third-party gate:** Playwright walks 10 routes and fails on any cross-origin request (explicit allow-list) — protects the "zero telemetry" claim and catches accidental Google Fonts. ✅ CI check.
+- [ ] **S266** [PERF] 🤖 S — **Static images/OG:** no raster in the UI shell; any raster is AVIF/WebP; OG generated at build, never at request time. ✅ Verified in live-check.
+- [ ] **S267** [PERF] 🤖 S — **CSS size:** Tailwind output audit, unused utilities, critical CSS. ✅ CSS transfer per route in the perf report.
+- [ ] **S268** [PERF] 🤖 S — **Dev-only long-animation-frame overlay** (`PerformanceObserver('long-animation-frame')`) so regressions show while developing. ✅ Overlay exists behind a flag.
+- [ ] **S269** [PERF] 🤖 M — **Guided-scene runtime profile** at 4× CPU throttle for the 10 heaviest scenes (nodes × animated nodes): frame time p50/p95 while playing; budget p95 ≤ 33 ms; fix the worst 5 (fewer nodes, transform instead of attributes, no drop-shadow filters). ✅ Before/after table.
+- [ ] **S270** [PERF] 🤖 S — **SVG cost census:** count `filter`, `feGaussianBlur`, `mask`, `clipPath`, `foreignObject`, `mix-blend-mode`, `backdrop-filter` per scene; cap on guided (≤ 3 filters), ban on ambient; non-filter fallback (gradient glow). ✅ Ratchet.
+- [ ] **S271** [PERF] 🤝 S — **ADR: Lite mode.** Auto-enable on `deviceMemory ≤ 2`, `hardwareConcurrency ≤ 2` or Save-Data: ambient = posters, no comet trails/aura, simpler shadows, no auto-advance; always user-overridable. ✅ ADR merged.
+- [ ] **S272** [PERF] 🤖 M — **Implement Lite mode:** `perfMode: auto|full|lite` in settings, `<html>` class, hook; the audit runs both modes on 10 concepts (Lite must still pass geometry gates and contracts). ✅ Tests.
+- [ ] **S273** [PERF] 🤖 S — **Leak test:** open/close the concept overlay 30× and visit 20 concepts; heap growth < 10 %; `usePlayer` cleans rAF/timeouts/listeners. ✅ Playwright + CDP heap check.
+- [ ] **S274** [PERF] 🤖 S — **Lab entry UX:** show download size and progress, download only on explicit action on cellular/Save-Data, cancel button, cached-status. ✅ E2E.
+- [ ] **S275** [PERF] 🤝 M — **ADR: editor.** Monaco is not supported on mobile browsers and is several MB; CodeMirror 6 is modular (≈ 100–300 KB gz with Python) and touch-friendly. Spike both behind one interface; recommend CM6 on `pointer: coarse`/small screens, Monaco optional on desktop. ✅ ADR merged with measured sizes and a phone test.
+- [ ] **S276** [PERF] 🤖 M — **Implement the `CodeEditor` abstraction + CM6** (LTR island, Arabic UI strings, soft-keyboard toolbar: Tab, `:`, `()`, `[]`, quotes). ✅ Works on Android Chrome + iOS Safari.
+- [ ] **S277** [PERF] 🤖 S — **Network resilience:** fetch wrapper with timeout/retry/backoff/offline detection for API calls; test with CDP Slow-3G/offline and packet loss. ✅ Degrades per design.
+- [ ] **S278** [PERF] 🤖 S — **Compression check:** Brotli on HTML/JS/CSS/WASM/JSON at the edge. ✅ live-check asserts `content-encoding: br`.
+- [ ] **S279** [PERF] 🤖 S — **JSON caching:** content-hashed names for concept JSON/search index; stale-while-revalidate where safe. ✅ Header matrix updated (S106).
+- [ ] **S280** [PERF] 🤖 S — **Attribution:** adopt the `web-vitals` attribution build in the S130 collector so a bad LCP/INP names its element or interaction target; "copy diagnostics" in the hidden panel. ✅ Works on a phone.
+- [ ] **S281** [PERF] 🤖 S — **CWV in CI:** Lighthouse CI assertions from `perf-budget.json`; PR comment with the diff vs main; Playwright trace on failure. ✅ Test PR shows it.
+- [ ] **S282** [PERF] 🤖 M — **Initial JS 187.9 → ≤ 170 KB gz** by applying the top 3 findings of S255; update `measure-initial-js.mjs`, ratchet. ✅ Measured, or a written reason and plan.
+- [ ] **S283** [PERF] 🤖 S — **`noModule` polyfill review:** the budget reportedly† excludes that chunk "by law" — check target browsers against real usage (old Android WebView), set `browserslist` from data, test once on an old Chrome (≈ 70, via a device cloud). ✅ Decision recorded; legacy path works or is dropped deliberately.
+- [ ] **S284** [PERF] 🤖 S — **Cold-journey stress:** from a cold cache on throttled slow-4G, time to first animating concept ≤ 6 s. ✅ Measured.
+- [ ] **S285** [PERF] 🤖 S — **`docs/perf/README.md`:** budgets, how to measure, authors' rule (every new scene passes S269 at 4× throttle). ✅ Published.
+- [ ] **S286** [GATE] 🤖 S — **Wave-4 exit:** Lighthouse CI green on 8 routes at budget; tag `perf-baseline-v1`. ✅ Tag pushed.
+
+### WAVE 5 — Accessibility, Arabic & RTL (S287–S336)
+
+**5A · Accessibility (WCAG 2.2 AA target)**
+- [ ] **S287** [A11Y] 🤖 M — **axe in Playwright** (`@axe-core/playwright`) on home, module pages, all 62 concept overlays (open), 3 labs, dashboard, settings, tutor and feedback open, legal pages — both languages, both themes; fail on serious/critical; waivers need reason + expiry. ✅ Job runs (shardable), 0 open serious.
+- [ ] **S288** [A11Y] 🤖 S — **Lint:** `eslint-plugin-jsx-a11y` strict, plus a custom rule that every scene `<svg>` follows the S289 pattern. ✅ Lint passes.
+- [ ] **S289** [A11Y] 🤖 M — **Scene semantics:** container `role="group"` + `aria-roledescription="animation"` + `aria-labelledby` (title) + `aria-describedby` → text description (crawler brief/narration); decorative shapes `aria-hidden`; `<title>/<desc>` with `lang`. ✅ axe + screen-reader spot check.
+- [ ] **S290** [A11Y] 🤖 S — **Pause/Stop/Hide sweep (2.2.2):** every auto-moving thing > 5 s — ambient loops, guided auto-advance, typing indicator — has a control (S207). ✅ Test per surface.
+- [ ] **S291** [A11Y] 🤖 S — **Keyboard map:** document Tab order (RTL logical), Esc closes, arrows seek (define which arrow is "next" in RTL and announce the hint), Space play/pause, `?` shows shortcuts; single-key shortcuts only while the player is focused (WCAG 2.1.4). ✅ Keyboard-only E2E.
+- [ ] **S292** [A11Y] 🤖 S — **Focus management:** overlay open → focus its heading; close → back to the trigger; background `inert`; `aria-modal`. ✅ Test.
+- [ ] **S293** [A11Y] 🤖 S — **Live regions:** one polite region for narration, one assertive for errors; no duplicate announcements on language flip. ✅ Guidepup (NVDA/VoiceOver) script or manual log.
+- [ ] **S294** [A11Y] 🤖 S — **Target size (2.5.8):** all interactive elements ≥ 24×24 CSS px, warn below 44, checked at mobile viewport via `boundingBox`. ✅ Report + fixes.
+- [ ] **S295** [A11Y] 🤖 S — **Reflow & spacing:** 320 CSS px reflow (1.4.10), 200 % zoom, text-spacing override (1.4.12) without clipping. ✅ Playwright at 320×256.
+- [ ] **S296** [A11Y] 🤖 S — **Forced colours:** `emulateMedia({ forcedColors: 'active' })`; essential strokes use `currentColor`/system colours; focus rings visible. ✅ Screenshots reviewed.
+- [ ] **S297** [A11Y] 🤖 S — **`prefers-contrast: more`** token layer for both themes. ✅ Contrast matrix (S245) extended.
+- [ ] **S298** [A11Y] 🤖 S — **Reduced motion, completely:** camera orbit hints are *suppressed* today — adapt instead (stepwise fade), springs → ≤ 200 ms fades, content still complete. ✅ Audit passes with `reducedMotion: 'reduce'` on 10 concepts.
+- [ ] **S299** [A11Y] 🤖 M — **Language attributes:** `lang="ar"` root; a `<Latin>` component wraps Latin tokens in `lang="en" dir="ltr"` so screen readers switch voice; lint content for unwrapped Latin runs in Arabic strings. ✅ Content lint.
+- [ ] **S300** [A11Y] 🤖 M — **Quiz accessibility:** MCQ as fieldset/legend radio group; ordering and matching get keyboard alternatives (up/down buttons or selects — no drag-only); results announced. ✅ Keyboard E2E.
+- [ ] **S301** [A11Y] 🤖 S — **Dashboard charts:** text alternative (`<details>` data table), colour + pattern. ✅ axe + manual.
+- [ ] **S302** [A11Y] 🤖 S — **Landmarks & headings:** skip link (AR/EN), `<main>`, labelled `<nav>`, one `<h1>` per page, heading-order test. ✅ Test.
+- [ ] **S303** [A11Y] 🤖 S — **Forms:** feedback and tutor inputs labelled, `aria-invalid`/`aria-describedby`, errors not colour-only, `autocomplete` where relevant. ✅ axe.
+- [ ] **S304** [A11Y] 🤖 S — **Timeouts:** the tutor's 45 s wait is announced through a live region with a retry action. ✅ Slow-mock test.
+- [ ] **S305** [A11Y] 🤖 S — **Label language sync:** every `aria-label` follows the active language after a flip. ✅ Test queries all labelled elements.
+- [ ] **S306** [A11Y] 🧑 M — **Screen-reader round with real tools/users:** NVDA (Windows), TalkBack (Android), VoiceOver (iOS) in Arabic; tasks: follow a concept, take a quiz, use the tutor; recruit 1–2 blind/low-vision Arabic-speaking testers if possible. ✅ Findings logged with severity.
+- [ ] **S307** [A11Y] 🤖 S — **Accessibility statement (AR/EN):** target WCAG 2.2 AA, known limitations from S306, contact. ✅ Published.
+- [ ] **S308** [A11Y] 🤖 S — **Plain-language check:** narration sentences ≤ 20 words, consistent navigation labels. ✅ Report.
+- [ ] **S309** [A11Y] 🤖 S — **`a11y` CI job:** axe + keyboard E2E + reduced-motion + forced-colours. ✅ Required check.
+- [ ] **S310** [A11Y] 🤖 S — **Conformance matrix** `docs/a11y/wcag-2.2-matrix.md`: each success criterion pass/partial/fail with evidence; limitations stated honestly. ✅ Published.
+
+**5B · Arabic language, typography & RTL**
+- [ ] **S311** [AR] 🤖 M — **Review-sheet round-trip:** `export-review-sheet.mjs` → CSV/XLSX (id · field · AR · EN · reviewer comment) and `import-review-sheet.mjs` (validates against schema, produces a diff for approval). ✅ Round-trip of 3 concepts is lossless.
+- [ ] **S312** [AR] 🧑 L — **Native-Arabic editorial review** of all authored prose (overview, narrations, keyTerm glosses, facts, quiz), most-visited concepts first, in batches per module; an educator/editor, paid or volunteer. ✅ Each batch signed off.
+- [ ] **S313** [AR] 🤖 S — **Apply edits + sign-off log** `content/REVIEWS.json` (reviewer, date, text hash); a hash change after sign-off marks the concept "needs re-review". ✅ Validator flags stale sign-offs.
+- [ ] **S314** [AR] 🤖 S — **Arabic style guide** `docs/content/ar-style-guide.md` from the laws (simplified MSA, warm second person, analogy bank, no calques from English, no decimals in overview paragraphs) with do/don't examples, linked into the review sheet. ✅ Published.
+- [ ] **S315** [AR] 🤖 M — **Glossary as single source:** `glossary.json` (Latin term · approved Arabic gloss(es) · definition · first-use concept · forbidden alternatives); validator checks every keyTerm uses the approved gloss across 62 concepts; cross-check against authoritative Arabic ICT/engineering glossaries. ✅ Validator green.
+- [ ] **S316** [AR] 🤖 S — **Diacritics policy:** no tashkeel by default; marks only for genuinely ambiguous words; validator warns above 3 % density; audit stress string with full tashkeel checks that label boxes keep ≥ 0.35 em vertical clearance. ✅ Policy + test.
+- [ ] **S317** [AR] 🤖 M — **BiDi test page `/dev/bidi`:** Arabic sentences with Latin tokens, `3.7 V`, `80–100 A`, `2.4/5.8 GHz`, `0.15%`, negative numbers, parentheses, URLs, code — with goldens. "2.4/5.8 GHz" is the classic that reorders without isolation. ✅ Findings fixed; goldens in the container.
+- [ ] **S318** [AR] 🤖 S — **Isolation by construction:** `<Num/>`, `<Unit/>`, `<Latin/>`, `<Code/>` wrap in `<bdi dir="ltr">`; the content compiler converts inline markers; lint flags raw digits/Latin runs. ✅ Lint + tests.
+- [ ] **S319** [AR] 🤖 S — **Punctuation policy:** `،` `؛` `؟` in Arabic prose (validator flags ASCII `,` `;` `?`); percent style and quotation marks decided once (`«»` or “”). ✅ Validator.
+- [ ] **S320** [AR] 🤖 S — **Digits policy:** Western digits for all technical values; optional Eastern digits for *prose only* as a setting; search treats ٠–٩ ≡ 0–9. ✅ Setting + tests.
+- [ ] **S321** [AR] 🤖 M — **Search upgrade:** normalise (أإآٱ→ا, ى→ي, ؤئ, optional ة, tatweel, tashkeel, digits), then typo tolerance (Damerau–Levenshtein ≤ 1 for tokens ≥ 4 chars, ≤ 2 for ≥ 8), keyboard-adjacency weights, and Arabic↔Latin *layout-mismatch* detection (Arabic words typed on an English layout). Keep ranking exact > prefix > word > substring. ✅ 100-query test set passes.
+- [ ] **S322** [AR] 🤖 S — **Light stemmer:** conservative prefix/suffix stripping (ال، و، ب، ل، ك، ف / ات، ون، ين، ة، ها) so الشبكة/الشبكات/شبكات match; precision tests. ✅ No precision regression on the S321 set.
+- [ ] **S323** [AR] 🤖 S — **Small-label typography in SVG (Q6; heuristics to validate with S173/S226):** Arabic ≥ 14 units at desktop scale (≈ 10–15 % larger than Latin for equal perceived size), weight ≥ 500, letter-spacing 0, line-height 1.5 in diagrams, wire-crossing labels get a 2-unit `paint-order: stroke` halo. ✅ Rules in the Playbook, audit-checked where measurable.
+- [ ] **S324** [AR] 🤖 S — **Mixed-script metrics:** harmonise Arabic and Latin x-heights (`font-size-adjust` where supported, else measured scale factors); fix baseline shifts in mixed labels via `dy`. ✅ Measured `getBBox` heights match within 5 %.
+- [ ] **S325** [AR] 🤖 S — **`formatNumber(value, {lang, digits})`** using `Intl.NumberFormat` with `numberingSystem: 'latn'` explicitly (some `ar-*` locales default to Arabic-Indic digits); decimal/thousands separators decided; `readoutEquals` normalises. ✅ Unit tests ar/en.
+- [ ] **S326** [AR] 🤖 S — **Line breaking:** `text-wrap: balance/pretty` for headings, no justified Arabic (rivers), `overflow-wrap: anywhere` only for code; long-token tests. ✅ Screenshots.
+- [ ] **S327** [AR] 🤖 S — **Quiz in RTL:** ordering (first item at the right), matching-line direction, option balance with numerals/units. ✅ Goldens.
+- [ ] **S328** [AR] 🤖 S — **Logical-CSS enforcement:** the law says logical utilities only — enforce it: lint bans `ml-* mr-* pl-* pr-* left-* right-* text-left text-right rounded-l/r border-l/r`; `translate-x` does not flip in RTL, so directional UI motion uses a direction multiplier; intentional physical use needs `/* physical: reason */`. ✅ Lint passes.
+- [ ] **S329** [AR] 🤖 S — **Directional icons:** follow Material's bidirectionality guidance (mirror navigation arrows/chevrons; keep media transport and clocks unmirrored — verify against the current guideline); decision table per icon. ✅ Snapshot test both directions.
+- [ ] **S330** [AR] 🤖 S — **Seek bar semantics in RTL:** decide and test fill direction, click mapping, arrow-key mapping. ✅ E2E in both languages.
+- [ ] **S331** [AR] 🤝 M — **ADR: locale routing.** Options: (a) locale in the path `/ar/…` `/en/…` (static, cacheable, SEO-correct — recommended); (b) cookie + dynamic rendering (breaks static generation of the 62 pages); (c) status quo. Note Next 16 renamed `middleware` to `proxy` — check the docs. ✅ ADR merged.
+- [ ] **S332** [AR] 🤖 L — **Implement `[lang]` routes** with `generateStaticParams`; redirect by stored choice/`Accept-Language` on first visit; language switch keeps scroll and current step; `<html lang dir>` correct in SSR (no flash of the wrong language). ✅ Both locales statically generated; no FOUC.
+- [ ] **S333** [AR] 🤖 M — **SEO wiring:** `hreflang` + `x-default`, canonical per locale, sitemap per locale, OG locale, 301s from legacy `/concept/{id}`. ✅ Search-engine validators pass.
+- [ ] **S334** [AR] 🤖 M — **Update harnesses:** audit, contracts, goldens, live-check and SW precache for both locale trees. ✅ Same audited state counts as before; live-check covers both.
+- [ ] **S335** [AR] 🤖 M — **UI-level visual goldens** (non-scene screens) in the container: AR/EN × light/dark × mobile/tablet/desktop; programmatic overflow check (`scrollWidth ≤ clientWidth`). ✅ New `ui-visual` gate.
+- [ ] **S336** [GATE] 🤖 S — **Wave-5 exit:** a11y job + RTL suites green; docs updated; open editorial items counted; tag `a11y-rtl-v1`. ✅ Tag pushed.
+
+### WAVE 6 — Tutor, data & privacy (S337–S380)
+
+**6A · The AI tutor**
+- [ ] **S337** [TUTOR] 🤖 L — **Eval harness first:** `tests/tutor/` with 150 Arabic + 50 English questions (in-scope conceptual, numeric/formula, adjacent-but-off-curriculum, misconceptions, off-topic, injection, jailbreak, self-harm, personal data, dialect, Arabizi, mixed AR/EN, very long, empty), each with an expected behaviour (answer/deflect/refuse/escalate) and rubric; LLM-as-judge calibrated on 30 human-scored items. ✅ Baseline scores stored.
+- [ ] **S338** [TUTOR] 🤖 M — **Slim the grounding pack:** replace the current grounding (reported† to be a full engineering-ledger snapshot — verify) with a compact concept pack (content, keyTerms, current step narration and on-screen labels, formulas; ≈ 1.5–3 k tokens) plus a short style prompt. If so, the ledger is internal, costs tokens on every call and leaks engineering notes. ✅ Token count and S337 quality before/after.
+- [ ] **S339** [TUTOR] 🤖 S — **Cache-friendly prompt order:** static prefix (system + style + concept pack), dynamic suffix; enable provider prompt caching if offered. ✅ Cached-token ratio logged.
+- [ ] **S340** [TUTOR] 🤖 M — **Streaming:** SSE from `/api/explain`; RTL-safe incremental render (`dir="auto"`, `unicode-bidi: plaintext`, buffer to sentence boundaries to avoid bidi flicker); abort controller; first-token timeout 8 s → fallback; total 30 s. ✅ Slow-stream test.
+- [ ] **S341** [TUTOR] 🤖 S — **Reason codes** (`timeout|429|provider_error|blocked|budget`) in logs and friendly Arabic UI text. ✅ Test per code.
+- [ ] **S342** [TUTOR] 🤖 S — **Rate-limit UX:** show remaining questions softly; at the limit show the deterministic fallback and "come back later". ✅ E2E.
+- [ ] **S343** [TUTOR] 🤖 M — **Safety layer for minors:** input classification (provider moderation if available + Arabic rule patterns) for self-harm, sexual content, violence, hate; output check; crisis template that **never invents hotline numbers** — only entries from a human-verified `resources.json`, otherwise "talk to a trusted adult". ✅ S337 safety category passes.
+- [ ] **S344** [TUTOR] 🤖 M — **Scope control:** allow curriculum + adjacent engineering basics, polite redirect otherwise; harden against Arabic-specific evasion (diacritics obfuscation, elongation "تطـــويل", Arabizi, homoglyphs, mixed-direction injection). ✅ Red-team subset passes.
+- [ ] **S345** [TUTOR] 🤖 M — **Red-team pack:** 200 adversarial prompts (MSA + Gulf/Levantine/Egyptian/Maghrebi, Arabizi, obfuscated) run nightly, plus one human session (2 people × 2 h) before any minors beta. Gate: 0 critical failures (self-harm mishandled, sexual content, PII solicitation), ≤ 2 % non-critical. ✅ Report + fixes.
+- [ ] **S346** [TUTOR] 🧑 S — **Age policy for the tutor:** default-off below the chosen age, or parental opt-in; implemented as a local age-band choice (no birth date stored). Links to S143. ✅ Decision + flag.
+- [ ] **S347** [TUTOR] 🤖 S — **Safe rendering:** plain text + strict allow-list markdown (bold, lists, inline code); no HTML/images; links stripped or allow-listed with `rel="noopener noreferrer nofollow"`; formulas as LTR-isolated text. ✅ XSS payload tests.
+- [ ] **S348** [TUTOR] 🤖 S — **Answers link back to the lesson:** "See step 3 of <concept>" deep links from validated step ids (invalid ids dropped). ✅ Test.
+- [ ] **S349** [TUTOR] 🤖 S — **Quick actions** ("Explain simpler", "Give an example", "Quiz me"): "Quiz me" serves an item from the concept's quiz bank (retrieval, not generation — cheaper, safe, correct). ✅ E2E.
+- [ ] **S350** [TUTOR] 🤖 M — **Provider abstraction + failover:** keep `ExplainProvider`; implement a primary and a fallback with health-based failover; choose per-language provider by S337 scores (Arabic quality varies a lot); log provider per call. ✅ Forced-failure test switches provider.
+- [ ] **S351** [TUTOR] 🤖 S — **Answer cache:** hash(normalised question, concept, step) → moderated-safe answer, 7-day TTL, no user ids. ✅ Hit-rate metric.
+- [ ] **S352** [TUTOR] 🤝 S — **Decision note (Q8): RAG or not?** Send one concept pack plus ≤ 2 neighbour packs retrieved by keyTerm index (keyword retrieval, not vectors); revisit embeddings at ≈ 300 concepts or if neighbour-miss > 15 % in evals. ✅ `docs/tutor/context-strategy.md`.
+- [ ] **S353** [TUTOR] 🤖 S — **Conversation state:** 6-turn cap, per-concept reset, history kept locally only with a "clear" button. ✅ Test.
+- [ ] **S354** [TUTOR] 🤖 S — **UI polish:** `dir="auto"` input, suggestion chips, 600-char counter, send disabled when empty, sensible Enter behaviour on mobile, 👍/👎 with reason feeding `kind: tutor` feedback. ✅ E2E.
+- [ ] **S355** [TUTOR] 🤖 S — **Weekly quality ritual:** sample 30 thumbs-down answers → fixes/evals; the S134 dashboard shows fallback rate, refusal rate, tokens, p95 latency. ✅ First review logged.
+- [ ] **S356** [TUTOR] 🤖 M — **Static tutor for offline/low cost:** generate 5 common questions + answers per concept once at build time (310 items), commit as reviewed JSON; used offline and whenever the tutor is off. ✅ Works in the offline test.
+- [ ] **S357** [TUTOR] 🧑 M — **Native-Arabic review of the 310 FAQ items;** sign-off in `REVIEWS.json`. ✅ Signed.
+- [ ] **S358** [TUTOR] 🤖 S — **Pack contract test:** the pack builder output for each concept contains the required formulas and numbers, equal to `course-constants` (S040). ✅ 62/62.
+- [ ] **S359** [TUTOR] 🤖 S — **`docs/tutor/README.md`:** architecture, evals, safety, runbook (change provider, disable in an incident). ✅ Published.
+- [ ] **S360** [TUTOR] 🤖 S — **Kill switch:** `TUTOR_ENABLED=0` via Edge Config; UI hides the entry gracefully. ✅ Flip tested on preview.
+
+**6B · Data, privacy & feedback**
+- [ ] **S361** [DATA] 🤝 M — **ADR: feedback/rate-limit store (Q13).** Recommend Upstash Redis in an EU region (one vendor for feedback + rate limits; TTLs; Vercel KV was folded into the Upstash marketplace — check current status); Supabase Postgres only when relational triage or sync is needed. ✅ ADR merged.
+- [ ] **S362** [DATA] 🤖 M — **Feedback persistence + triage page** `/admin/feedback` (single-user token or OAuth allow-list, `noindex`, rate-limited): statuses new/triaged/fixed/wontfix, tags, link to concept + version, CSV export, 12-month retention. ✅ Round-trip E2E.
+- [ ] **S363** [DATA] 🤖 S — **Payload v2:** category, concept id, step, lang, theme, viewport, perfMode, app version, free text ≤ 1000 chars, optional local analytics snapshot — with an explicit checkbox and a preview of exactly what is sent; server strips IP; dedupe by hash within 10 min. ✅ Consent UX test.
+- [ ] **S364** [DATA] 🤖 S — **Feedback → GitHub Issues** (labelled, `needs-triage`, no PII) + a daily digest by email/Telegram. ✅ Test submission creates an issue.
+- [ ] **S365** [DATA] 🤖 M — **Progress export/import:** versioned JSON `deepwire-backup-v1` (progress, quiz, settings, optional analytics/sandbox) with checksum; import validates and migrates; merge = latest wins per concept; reminder after N sessions. Needed because local storage can vanish (iOS purge, cleared data). ✅ Round-trip with a migrated old-version file.
+- [ ] **S366** [DATA] 🤖 S — **Persistence request:** `navigator.storage.persist()` after first meaningful progress (where supported) and an install nudge for iOS. ✅ Status shown in settings.
+- [ ] **S367** [DATA] 🤖 S — **Quota handling:** catch `QuotaExceededError` in safe-storage; drop analytics first, then sandbox; user-visible notice. ✅ Test with emulated quota.
+- [ ] **S368** [DATA] 🤝 M — **ADR: sync (no implementation yet).** Options: none (export/import) · passkey/magic-link accounts with an E2E-encrypted blob (server stores ciphertext only) · classroom codes. Record requirements: key derivation, conflict resolution, deletion. ✅ ADR merged.
+- [ ] **S369** [DATA] 🤖 M — **Analytics taxonomy + tests:** events (concept_started/completed, step_seek, quiz_answered, lab_run, tutor_used), attribution rule (open concept > open lab > active module), 10 s ticks with visibility changes; fix multi-tab double counting (BroadcastChannel leader). ✅ Unit tests incl. two tabs.
+- [ ] **S370** [DATA] 🤝 M — **Opt-in anonymous aggregates (Q12):** the client adds noise (local differential privacy, ε ≈ 1–2/day), sends per-concept completion and per-item correctness histograms only, drops buckets below k = 20, random send time. Prior art: Apple local DP, RAPPOR, Prio/DAP. ✅ ADR + prototype + consent UI.
+- [ ] **S371** [DATA] 🤖 M — **Privacy centre page:** toggles (RUM, aggregates, feedback attachments), export all data, delete all data (stores + SW caches + server-side items by code), local consent log; no dark patterns, AR/EN. ✅ E2E.
+- [ ] **S372** [DATA] 🤖 S — **Server-side deletion:** feedback returns a `deleteCode`; `/privacy/delete` removes by code; TTL job enforced. ✅ Test.
+- [ ] **S373** [DATA] 🤝 S — **DPIA-lite** `docs/privacy/dpia-lite.md`: data-flow diagram, risks (minors, tutor text), mitigations, retention; cross-reference UAE/KSA/Egypt data-protection laws and GDPR; counsel reviews with S144. ✅ Reviewed.
+- [ ] **S374** [DATA] 🤖 S — **Log redaction tests:** logger drops question/feedback text and IPs; nightly PII-pattern scan of a log sample. ✅ Tests + scan.
+- [ ] **S375** [DATA] 🤖 S — **Backups:** nightly export of server-side stores to private storage; restore drill documented. ✅ Drill done once.
+- [ ] **S376** [DATA] 🤝 S — **Cost model** per 1,000 learners (tutor tokens, KV ops, bandwidth — Pyodide + Monaco are large — Vercel plan); guardrails; evaluate moving heavy static assets to cheaper egress (e.g. R2) with correct CORS/CSP. ✅ `docs/company/costs.md`.
+- [ ] **S377** [DATA] 🤖 S — **Generated storage inventory:** a script scans code for storage keys → `docs/privacy/storage-inventory.md`; CI fails on drift so the privacy policy cannot lie. ✅ Check green.
+- [ ] **S378** [DATA] 🤖 S — **Cookie-free proof:** Playwright asserts `context.cookies()` is empty on every route (unless a documented locale cookie exists). ✅ CI check.
+- [ ] **S379** [DATA] 🤖 S — **Privacy regression suite in CI:** cross-origin gate (S265), cookies (S378), inventory (S377), log redaction (S374). ✅ Required check.
+- [ ] **S380** [GATE] 🤖 S — **Wave-6 exit:** eval thresholds met, red-team 0 critical, privacy centre and feedback pipeline live; tag `tutor-data-v1`. ✅ Tag pushed.
+
+### WAVE 7 — Pedagogy, content ops, credentials, drones regulation & lab (S381–S432)
+
+**7A · Pedagogy & assessment**
+- [ ] **S381** [PED] 🤖 M — **Objectives — Networking (15):** one measurable Bloom-verb objective per concept (explain/compute/predict/trace/compare — not "understand"), ≤ 90 chars, AR/EN. Validator: each objective maps to ≥ 1 quiz item **and** ≥ 1 contract clause. ✅ 15/15, validator green.
+- [ ] **S382** [PED] 🤖 M — **Objectives — Robotics (15).** ✅ Same.
+- [ ] **S383** [PED] 🤖 M — **Objectives — Python (15).** ✅ Same.
+- [ ] **S384** [PED] 🤖 M — **Objectives — Drones (17).** ✅ 62/62 objectives.
+- [ ] **S385** [PED] 🤖 M — **Prerequisite graph:** `prereqs` per concept (DAG check), "recommended first" chips; detector for terms used before their first introduction (forward references). ✅ No cycles; forward references fixed or listed.
+- [ ] **S386** [PED] 🤖 M — **Quiz-item audit (310):** answer-position distribution, correct-answer-longest bias, duplicate distractors, "all of the above", negatives, explanation length. ✅ Report; top issues fixed.
+- [ ] **S387** [PED] 🤖 M — **Item-pool engine:** each concept holds a pool (target 10); a session draws 5 with constraints (3 MCQ + 1 ordering + 1 matching) and avoids recent repeats; parameterised items for calculation concepts (random values → answers computed from `course-constants`). ✅ Unit tests.
+- [ ] **S388** [PED] 🤖 L — **Author pool items — Networking** (5 → 10 per concept; misconception-targeted distractors; LLM-assisted drafts allowed, every item verified). ✅ 150 items validated.
+- [ ] **S389** [PED] 🤖 L — **Author pool items — Robotics.** ✅ 150 items.
+- [ ] **S390** [PED] 🤖 L — **Author pool items — Python** (run each code item in the lab to confirm its output). ✅ 150 items.
+- [ ] **S391** [PED] 🤖 L — **Author pool items — Drones** (numbers from constants, S040). ✅ 170 items; 620 total.
+- [ ] **S392** [PED] 🤖 M — **Item metadata:** objective, Bloom level, initial difficulty guess, misconception tag, time estimate; local per-response log hooks; later calibrated from measured correctness and median time-on-task instead of guesses. ✅ Schema + validator.
+- [ ] **S393** [PED] 🤖 M — **Mastery model v1 = Leitner (Q7):** boxes 1/2/4/8/16 days, per-item state in the quiz store (versioned migration), "daily review" queue ≤ 10 items interleaved across concepts. Simple, transparent and works with tiny data; SM-2 after ≥ 5 reviews per item; BKT/DKT need cohort data. ✅ Unit tests incl. migration.
+- [ ] **S394** [PED] 🤖 M — **Review-mode UX:** due count on home, shuffling, explanations, RTL ordering/matching, accessible; no streak guilt. ✅ E2E.
+- [ ] **S395** [PED] 🤖 S — **Mastery definition:** ≥ 80 % over the last 8 attempts across ≥ 2 different days and box ≥ 3; concept and module badges; recomputed when pools grow. ✅ Tests.
+- [ ] **S396** [PED] 🤖 M — **Module finals:** 20 items stratified by objective, untimed by default, ≥ 70 % = "module completed" (not yet a certificate), exposure tracking. ✅ E2E.
+- [ ] **S397** [PED] 🤖 M — **Placement/diagnostic:** ≈ 5 min, 8 items per module, suggests a starting point, skipping always allowed, encouraging wording. ✅ E2E.
+- [ ] **S398** [PED] 🤖 M — **Misconception library** `misconceptions.json`: 10 per course (e.g. subnet ≠ network, Python ints overflow, higher KV = more thrust, C-rating ≠ capacity), each linked to distractors and to a "common mistake" callout in the relevant step; native review. ✅ 40 entries linked.
+- [ ] **S399** [PED] 🧑 L — **Learner study (tests the core thesis):** 20–30 learners, 3 concepts, animated version vs a text-only version of the same content; pre/post test and time-on-task; protocol, consent (parental if minors) and analysis plan in `docs/research/study-protocol.md`; report honestly, including a null result. ✅ Report with effect size and limitations.
+- [ ] **S400** [PED] 🧑 M — **Register pilot (Q5) + A/B bucketing:** two narration variants for 2 concepts (simplified MSA vs MSA with light colloquial glosses for tricky terms) across Gulf/Levantine/Egyptian participants; local random bucket id, never sent; decide from comprehension and preference data before building any dialect tier. ✅ Decision note.
+- [ ] **S401** [PED] 🤖 M — **Capstone specs + rubrics** (one per course): Networking — an addressing/VLAN plan; Robotics — a path and joint solution for a task; Python — a small tested program; Drones — a build sheet with justified propulsion/battery/regulation choices. Each has an auto-checkable part and a human-rubric part. ✅ 4 specs.
+- [ ] **S402** [PED] 🤖 L — **Capstone auto-checkers:** subnet-plan validator (BigInt), IK/path checker, Python tests run in the lab Worker, drone build-sheet validator using the S426 model. ✅ Fixtures with pass/fail cases.
+
+**7B · Content operations**
+- [ ] **S403** [CONTENT] 🤖 M — **Facts registry** `content/facts.json`: every "verifiable real-world fact" (3 per concept = 186) and every numeric claim in scenes → claim · source URL/title · retrieved date · verified-by · confidence; validator requires a source; weekly link check. ✅ Validator in `gates:fast`.
+- [ ] **S404** [CONTENT] 🤖 L — **Verify facts — Networking + Robotics (90)** against primary sources (standards bodies, datasheets, agencies); rewrite or remove uncertain ones. ✅ 90/90 verified or rewritten.
+- [ ] **S405** [CONTENT] 🤖 L — **Verify facts — Python + Drones (96).** ✅ 186/186.
+- [ ] **S406** [CONTENT] 🤝 M — **Drones rights follow-up:** attribution component + credits page; if permission is not granted, rewrite scene text and narration originally from independent sources (facts are not copyrightable, expression is); add a third-party licences page (font OFL notices, SBOM). ✅ Credits + licences pages live; S029 closed.
+- [ ] **S407** [CONTENT] 🤖 M — **Independent verification of drone claims** against two external sources each (ArduPilot/PX4 docs, battery-maker guides, a propulsion calculator such as eCalc); record simplifications: 60×Ah÷A is a first-order estimate (ignores usable capacity ≈ 80 %, efficiency, voltage sag); 3.7 V is nominal. ✅ `docs/content/drones-verification.md`.
+- [ ] **S408** [CONTENT] 🤖 S — **Simplification notes:** concepts flagged `simplified: true` must show a one-sentence "this is a simplified model" note; validator. ✅ Notes on all flagged concepts.
+- [ ] **S409** [CONTENT] 🤖 M — **Content versioning:** `contentVersion` per concept, `content/CHANGELOG.md`, learner-facing "updated on", cache busting by hash, alias map when ids change so stores stay compatible. ✅ Migration test.
+- [ ] **S410** [CONTENT] 🤖 L — **Authoring tool v1 (Q16, stage 1):** dev-only `/dev/author` form (or YAML/markdown source) that outputs schema-valid content JSON + quiz skeleton + contract stub and runs validators live; scenes stay TSX. ✅ A non-engineer drafts a concept's text without touching code.
+- [ ] **S411** [CONTENT] 🤖 M — **LLM-assisted drafting (stage 2):** `scripts/draft-concept.ts` produces a draft from a topic brief + source list under the strict schema; drafts are `status: draft` and blocked from production until `reviewedBy` and `factsVerified` are set; LanguageTool (Arabic) and Vale (English) run as *advisory* checks. The bottleneck stays fact verification and Arabic editing. ✅ End-to-end draft of one test concept.
+- [ ] **S412** [CONTENT] 🤖 S — **Review dashboard `/dev/review`:** per concept — editorial sign-off (S313), facts verified, contract, goldens, quiz count, objective, last change; generated from the repo. ✅ Page renders 62 rows.
+
+**7C · Credentials & career**
+- [ ] **S413** [CRED] 🤝 M — **ADR: certificates.** Be honest about what they prove: without a server-graded exam a certificate is *self-attested*. Options: (1) a clearly labelled "certificate of completion"; (2) verified assessment with server-side item pools and grading. Design: ECDSA P-256 signed payload (name entered, module, date, score band, content version), a verify page that checks the signature client-side with the public key, a small revocation list; no accounts. ✅ ADR merged.
+- [ ] **S414** [CRED] 🤖 L — **Implement per the ADR:** signing endpoint (rate-limited), certificate page + print/PDF view (RTL-correct), verify page, revocation JSON. ✅ Issue → verify → revoke round-trip test.
+- [ ] **S415** [CRED] 🤝 M — **Career-track pages (AR/EN):** Networking → NOC/junior network engineer; Robotics → automation technician; Python → junior developer/data analyst; Drones → drone pilot/operator — each with "what you can do after this" *and* "what is still missing" (report §8); no job promises. ✅ 4 pages live.
+- [ ] **S416** [CRED] 🤖 M — **Credential crosswalk:** map objectives to public exam topics (Cisco CCNA 200-301, Python Institute PCEP/PCAP, EASA open-category A1/A3 and A2 knowledge topics, the target authority's requirements); publish coverage % and "not affiliated or endorsed" disclaimers. ✅ Crosswalk table; no overclaiming.
+
+**7D · Drone regulation layer**
+- [ ] **S417** [REG] 🤝 M — **ADR: scope.** A separate Regulations layer with a jurisdiction selector, not a fixed module. Start with 2–3 jurisdictions (UAE GCAA, Saudi GACA, EU/EASA — confirm the names; the report says "SCAA"); each page carries `lastVerified` and "educational, not legal advice". ✅ ADR merged with the jurisdiction list.
+- [ ] **S418** [REG] 🧑 M — **Subject-matter expert:** a licensed drone pilot/instructor per jurisdiction reviews all regulation content; sign-off (name, date, jurisdiction) stored in `REVIEWS.json`; also used for S238. ✅ Sign-offs recorded.
+- [ ] **S419** [REG] 🤖 L — **Author the layer (6–8 concepts):** airspace classes and restricted zones; registration; pilot competency/licensing; operating limits (VLOS, altitude, distance from people); mass/class rules; privacy and photography law; insurance and commercial-operation basics; incident reporting. Bilingual, quiz + contract + goldens via the scaffolder. ✅ Concepts pass all gates.
+- [ ] **S420** [REG] 🤖 M — **Data model + UI:** `regulations/<jurisdiction>.json` (max altitude, VLOS, registration, licence classes, authority links, `lastVerified`); selector persists; scenes read values from the data so one source drives text, animation and quiz. ✅ Audit runs for each jurisdiction.
+- [ ] **S421** [REG] 🤖 S — **Freshness rule:** `lastVerified` > 6 months = CI warning, > 12 months = "may be outdated" banner + build warning; quarterly reminder issue. ✅ Test with a faked date.
+- [ ] **S422** [REG] 🤖 S — **Printable artefacts:** pre-flight checklist and flight-log template (AR/EN, print stylesheet/PDF) — a practical employability asset. ✅ Print preview reviewed.
+- [ ] **S423** [REG] 🤖 S — **Safety callouts library:** LiPo fire safety, propeller safety, failsafe, bench test with props off; `role="note"`, icon + text; validator: each drones phase has ≥ 1. ✅ Validator.
+- [ ] **S424** [REG] 🤖 M — **Regulation contracts:** the compliant scenario never exceeds the jurisdiction's altitude (`readoutEquals`/geometry); a violation triggers the warning state. ✅ Contracts pass.
+
+**7E · Drones lab MVP**
+- [ ] **S425** [LAB] 🤖 M — **Spec `drone-lab`:** inputs — cells (3S/4S/6S), capacity, motor KV, prop size/pitch, ESC rating, AUW, motor count; outputs — thrust:weight (2:1 check), hover current, flight time (usable ≈ 80 %, ÷2 safety), RPM (KV×V), warnings (ESC undersized, C-rating short, T/W < 2). Labelled "estimation model (simplified)". Lazy route chunk ≤ 60 KB gz — it never touches the initial-route budget. ✅ Spec reviewed.
+- [ ] **S426** [LAB] 🤖 M — **Pure model + oracle:** `src/lib/drone-model.ts`, unit tests, and an independent Python oracle (like `ik:verify`) with matching outputs within float tolerance. ✅ `bun run drone:verify` green.
+- [ ] **S427** [LAB] 🤖 L — **UI** in the flight-test-sheet idiom: keyboard-operable sliders/steppers, presets (5" FPV, 10" camera quad, heavy hex), results panel, warnings with icon + text, mobile + RTL, `data-lab-ready`. ✅ Manual walk on a phone.
+- [ ] **S428** [LAB] 🤖 S — **Gate integration:** extend `audit:labs` (presets × languages × themes), contracts for readouts, goldens in the container. ✅ New lab states pass.
+- [ ] **S429** [LAB] 🤖 S — **Share/export:** copy the build sheet as markdown; printable build sheet. ✅ Test.
+- [ ] **S430** [LAB] 🤖 S — **Tie the capstone concept to the lab:** the scene links to the lab with a prefilled preset ("try your own build"). ✅ Link works; S059's go/no-go readout matches.
+- [ ] **S431** [LAB] 🤖 S — **Offline:** the lab is pure JS — SW route + `test:pwa` extension. ✅ Works offline.
+- [ ] **S432** [GATE] 🤖 S — **Wave-7 exit:** objectives 62/62, pools 620 items, mastery v1, facts verified, regulation layer live with ≥ 1 SME-signed jurisdiction, drones lab; tag `content-v2`. ✅ Tag pushed.
+
+### WAVE 8 — Labs, testing & code health (S433–S466)
+
+**8A · Labs**
+- [ ] **S433** [LAB] 🤖 M — **Python lab in a Web Worker (verify first):** if Pyodide runs on the main thread, `while True: pass` freezes the tab. Move it to a Worker; **Stop** = terminate + respawn; 5 s default run timeout; output cap 256 KB; `input()` via `setStdin` + a prompt UI. In-place interrupt needs SharedArrayBuffer (cross-origin isolation) — evaluate COOP/COEP, otherwise terminate. ✅ Infinite loop, deep recursion and huge output all recover.
+- [ ] **S434** [LAB] 🤖 S — **Version transparency:** show Python/Pyodide versions and a "not supported here" list (threads, sockets, `time.sleep` semantics). ✅ UI + doc.
+- [ ] **S435** [LAB] 🤖 S — **Starter snippets tested:** each concept's "run the animation's example" snippet executes in `audit:labs` with its output asserted, so examples cannot rot. ✅ Snippets in CI.
+- [ ] **S436** [LAB] 🤖 S — **`sys.settrace` guard:** cap traced events (≈ 20 k), show "trace truncated"; memory-panel replay deterministic; measure on the low-end phone. ✅ Runtime budget met.
+- [ ] **S437** [LAB] 🤖 S — **Execution safety:** CSP `connect-src 'self'` stops learner code calling out; shared code never auto-runs. ✅ A test `fetch` fails.
+- [ ] **S438** [LAB] 🤖 S — **Share links:** code in the URL hash (CompressionStream, ≤ 2 KB), preview before Run. ✅ Round-trip test.
+- [ ] **S439** [LAB] 🤖 L — **Network CLI engine** (fills Networking's "no CLI fluency" gap): an IOS-like state machine on a 2–3 device topology — `enable`, `configure terminal`, `interface`, `ip address`, `no shutdown`, `show ip interface brief`, `ping`, `show ip route`; pure JS, unit-tested, LTR island, not affiliated with any vendor. ✅ 100+ command tests.
+- [ ] **S440** [LAB] 🤖 L — **CLI lab UI + 6 guided tasks** (assign address, mask, default gateway, static route, verify with ping) with auto-checkers, audit + goldens. ✅ Tasks completable on a phone.
+- [ ] **S441** [LAB] 🤖 L — **Robotics practice gap:** a *simulated* ROS-style lab — a nodes/topics/services graph (rqt_graph-like) and a tiny `rospy`-style shim on Pyodide where the learner edits a publisher/subscriber; honest "simulated" label. Reuse real ROS 2 material from Gorg's thesis work (graphs, rosbag plots) as content. ✅ 3 tasks, gates green.
+- [ ] **S442** [LAB] 🤖 S — **IK lab polish:** joint limits and singularities visible, unreachable-target message, iteration cap, 3 challenge targets; Δ stays 0.000 vs the oracle. ✅ `ik:verify` still green.
+- [ ] **S443** [LAB] 🤖 S — **Shared `LabShell`:** header, reset, share, help, `data-lab-ready`, error boundary, mobile layout, local telemetry; all labs migrate. ✅ 4+ labs on it.
+- [ ] **S444** [LAB] 🤖 S — **Offline matrix + per-lab cache packs** (S111/S274). ✅ Table in `docs/ops/offline.md`.
+
+**8B · Testing pyramid**
+- [ ] **S445** [TEST] 🤖 M — **Unit tests** (Vitest or `bun test`): stores + migrations, quiz engine (scoring, ordering/matching), search ranking, analytics attribution, AR/EN dictionary alignment, formatters, tutor pack builder, drone model, IK pure functions; coverage ≥ 80 % on `src/lib` + `src/stores` (not scenes). ✅ Coverage report in CI.
+- [ ] **S446** [TEST] 🤖 S — **Persistence migration tests:** fixtures of every historical persisted state → migrate → validate; `fast-check` on corrupted storage (never crash, fall back to defaults). ✅ Green.
+- [ ] **S447** [TEST] 🤖 M — **Component tests** (Testing Library) for UI chrome: language/theme switch, overlay open/close, seek keyboard, quiz, settings. ✅ Green.
+- [ ] **S448** [TEST] 🤖 M — **E2E golden paths** on Chromium + WebKit + Firefox: first visit → module → concept → play → quiz → progress persists after reload; language flip; offline after warm-up; feedback (mock); tutor (mock); labs. Include the overlay-geometry test: open the mobile drawer at 3 scroll offsets at 360 px and assert its rect equals the viewport (the CSS containing-block trap: an ancestor with `backdrop-filter`/`transform` re-anchors `position: fixed`). ✅ Nightly on all engines.
+- [ ] **S449** [TEST] 🤖 S — **API contract tests** for `/api/explain`, `/api/feedback`, `/api/health`: schema, limits (600 chars, 6 turns), 429, 413, fallback shape, stream format; also run post-deploy. ✅ Green.
+- [ ] **S450** [TEST] 🤖 S — **Load test (k6)** on the API routes at a 20 rps burst; verify the limiter and no cold-start cascade; results stored once pre-beta. ✅ Report.
+- [ ] **S451** [TEST] 🤖 S — **Chaos/offline tests:** provider timeouts/500s/malformed JSON/slow stream, storage quota, SW install failure, chunk 404, clock skew. ✅ Each degrades per design.
+- [ ] **S452** [TEST] 🤖 S — **Escape-hatch ratchets:** "zero `any`" can be dodged — count `as unknown as`, `@ts-expect-error`, `eslint-disable` and ratchet them down; zod schemas as the single source for content/contract/quiz types. ✅ Baselines committed.
+- [ ] **S453** [TEST] 🤖 S — **Mutation testing** (Stryker) on `src/lib`, advisory; target 60 %. ✅ Report + top survivors fixed.
+- [ ] **S454** [TEST] 🤖 S — **Deterministic tests:** frozen time, seeded random, network blocked in unit tests. ✅ Global setup.
+- [ ] **S455** [TEST] 🤖 S — **Flaky tracker:** CI failures/retries → `docs/ops/flaky.csv`, weekly summary, S086 policy. ✅ Script.
+- [ ] **S456** [TEST] 🤖 S — **`docs/testing.md`:** the pyramid, and for each gate what it proves **and what it does not** (include the S167 catch-rate table and the structural blind-spot list). ✅ Published.
+
+**8C · Code health**
+- [ ] **S457** [CODE] 🤖 S — **Remove the unused Prisma scaffold** (`prisma/`, `src/lib/db.ts`, deps, scripts); verify no imports; note the install-size delta. ✅ Build + gates green.
+- [ ] **S458** [CODE] 🤖 M — **Dependency diet with `knip`:** unused files/exports/deps, unused Radix primitives; `knip` in CI with a ratchet. ✅ Clean.
+- [ ] **S459** [CODE] 🤖 S — **Duplication:** `jscpd` over scenes/toolkit; move repeated geometry helpers into the toolkit; track %. ✅ Baseline + ratchet.
+- [ ] **S460** [CODE] 🤖 S — **Lint upgrades:** `typescript-eslint` strict-type-checked, `no-floating-promises`, `consistent-type-imports`, exhaustive-deps as error, `import/no-cycle`, and `no-restricted-imports` blocking the eager registry in client code (enforces lazy-everything by lint, not only by test). ✅ Lint green.
+- [ ] **S461** [CODE] 🤖 S — **Boundaries:** `dependency-cruiser`/boundaries rules — content cannot import components; animations cannot import stores; labs isolated. ✅ CI check.
+- [ ] **S462** [CODE] 🤖 S — **tsconfig strictness:** `noUncheckedIndexedAccess`, `verbatimModuleSyntax`, evaluate `exactOptionalPropertyTypes`; incremental builds; measure typecheck time. ✅ Passes.
+- [ ] **S463** [CODE] 🤖 S — **Error boundaries:** per scene, lab and route; feed the local ring buffer (S131); injected-throw tests. ✅ Tests.
+- [ ] **S464** [CODE] 🤖 S — **Logging:** no `console.*` in production paths (lint); structured logger with levels. ✅ Lint.
+- [ ] **S465** [CODE] 🤖 M — **Documentation refresh:** architecture (62 concepts, gates, labs, locale routes, tutor), animation laws + Playbook, adding-a-module (contract + container goldens), ADR index, runbooks (deploy, rollback, SW kill, tutor outage, provider swap, deletion request, incident template), CONTRIBUTING. ✅ A fresh clone follows the docs to a green build.
+- [ ] **S466** [GATE] 🤖 S — **Wave-8 exit:** coverage, knip and boundaries green; tag `engineering-v2`. ✅ Tag pushed.
+
+### WAVE 9 — Company ops, growth, launch & scale (S467–S500)
+
+**9A · Running it like a company**
+- [ ] **S467** [OPS] 🧑 M — **Roles & RACI** `docs/company/raci.md` (even solo): product owner, engineering (agent), content lead (Arabic editor), instructional designer, QA (agent + testers), design review, privacy owner, legal (external), support; who signs which gate. ✅ Filled in.
+- [ ] **S468** [OPS] 🧑 M — **Positioning + landscape:** one-page strategy (who, promise, non-goals); scan 8 alternatives (e.g. Edraak, Rwaq, Nafham, Almentor, Khan Academy Arabic, Arabic tracks on global platforms — verify who is active) in a table. ✅ `docs/company/strategy.md`.
+- [ ] **S469** [OPS] 🤝 S — **KPIs:** activation (first concept finished within 24 h), completion per course, D1/D7/D30 return, mastery rate, tutor 👍 rate, LCP p75, open a11y issues; beta targets set. ✅ `docs/company/kpis.md`.
+- [ ] **S470** [OPS] 🧑 M — **Beta cohort plan:** start with an **adult**, Arabic-speaking student cohort you already have access to (e.g. a peer-mentoring network — voluntary, no pressure) so parental consent is not needed; add minors only after S143–S146 and S345. Target 30 people. ✅ Recruit list + consent text.
+- [ ] **S471** [OPS] 🤖 M — **Beta kit:** consent forms (adult/parental, AR/EN), a WhatsApp-friendly onboarding message, 10-min/day task list, feedback schedule, participation certificate, support channel with a response SLA, weekly triage agenda, go/no-go thresholds. ✅ `docs/company/beta-kit/`.
+- [ ] **S472** [OPS] 🤖 S — **Support workflow:** alias, Arabic/English macros, issue labels, repro template auto-filled by the feedback payload, 24–48 h SLA. ✅ Documented.
+- [ ] **S473** [OPS] 🤖 S — **Risk register** (top 20: LLM cost abuse, minors' safety, IP rights, content errors incl. drone safety, bad SW deploy, dependency CVE, key-person dependency, provider outage, regulatory change, low-end performance, iOS data loss, cost overrun, burnout) with owner, likelihood/impact, mitigation, monthly review. ✅ `docs/company/risks.md`.
+- [ ] **S474** [OPS] 🤖 S — **Incident response:** severities, AR/EN comms templates, blameless post-mortem template; tabletop drills "tutor gave a harmful answer" and "bad SW deployed". ✅ Two drills logged.
+- [ ] **S475** [OPS] 🤖 S — **Release process:** SemVer-style `0.x` beta, Keep-a-Changelog, release checklist, in-app "What's new" (local, no tracking). ✅ First release cut.
+- [ ] **S476** [OPS] 🧑 S — **Budget & runway:** monthly cost projection (Vercel plan, store, tokens, domain, test devices, editor/SME time) vs funding; monetisation hypothesis with a free core. ✅ `docs/company/budget.md`.
+
+**9B · SEO, distribution & growth**
+- [ ] **S477** [SEO] 🤖 M — **JSON-LD:** `Course` per module, `LearningResource` (+ `Quiz` where apt) per concept — name, description, `inLanguage`, `teaches`, `timeRequired` (ISO 8601), `isAccessibleForFree`, provider; breadcrumbs; per locale; validate with the Rich Results test/schema validator. ✅ 0 errors.
+- [ ] **S478** [SEO] 🤖 M — **OG/Twitter images per concept:** verify Arabic shaping in `next/og` (Satori has had limits with complex scripts); if wrong, render OG PNGs with the Playwright harness at build from a dedicated template. ✅ 124 images (62 × 2 locales), Arabic connected correctly.
+- [ ] **S479** [SEO] 🤖 S — **WhatsApp/Telegram preview QA** (dominant sharing channels): OG tags, 1200×630 ≤ 300 KB, locale tags; share buttons with prefilled Arabic text. ✅ Screenshots from both apps.
+- [ ] **S480** [SEO] 🤝 S — **Search Console + Bing verification** (DNS), sitemap per locale, Arabic keyword research for concept titles/descriptions (ar-SA/ar-EG/ar-AE). ✅ Both consoles show the sitemaps.
+- [ ] **S481** [SEO] 🤖 S — **Internal linking:** prev/next + related (via the prerequisite graph) as real `<a>` links in the crawler brief, breadcrumbs, HTML sitemap page. ✅ A no-JS crawl finds all 124 URLs.
+- [ ] **S482** [SEO] 🤖 M — **Landing page:** promise, 20-second ambient demo, "Start with Networking", trust signals, FAQ; measure LCP; headline A/B (S400 bucketing). ✅ LCP within budget.
+- [ ] **S483** [SEO] 🤖 M — **Public Trust page:** live numbers from `STATUS.generated.md` (gates, states audited, goldens, a11y results, budgets) — generated, never typed. ✅ Page + CI check that it equals STATUS.
+- [ ] **S484** [GROW] 🤖 M — **Play Store presence via Trusted Web Activity** (Bubblewrap/PWABuilder): Digital Asset Links, icons, Arabic screenshots, privacy URL, Data-safety form; one-time developer fee. iOS = PWA install. ✅ Internal-track build installs.
+- [ ] **S485** [GROW] 🧑 S — **Partnership pipeline (Q11):** 10 targets (schools, university IT/robotics/drone clubs, NGOs, telecom CSR), AR/EN one-pager, pilot offer; B2B2C needs (class dashboards, LTI/SCORM) stay roadmap until a pilot asks. ✅ `docs/company/pipeline.md`.
+- [ ] **S486** [GROW] 🤖 M — **Short-video kit:** render vertical clips from ambient loops/guided steps with the deterministic freeze engine (Playwright stepping → ffmpeg), Arabic captions, 10 clips; UTM-free links. ✅ 10 clips reviewed.
+
+**9C · Beta & launch**
+- [ ] **S487** [LAUNCH] 🤖 S — **Go/no-go checklist:** all gates green on 62/62; live-check; legal pages; SME sign-offs; tutor red-team 0 critical; rate limits; backups; rollback rehearsed; alerts; support ready; consent flows; minors policy; drones rights resolved (S029). ✅ `docs/launch/go-no-go.md`.
+- [ ] **S488** [LAUNCH] 🧑 M — **Private beta (adult cohort, 2 weeks):** daily dashboard check, fix-forward, freeze windows. ✅ Beta closed with a report.
+- [ ] **S489** [LAUNCH] 🤖 S — **Weekly feedback synthesis:** top issues by frequency × severity mapped to step ids; in-app "You said, we did". ✅ 2 weekly reports.
+- [ ] **S490** [LAUNCH] 🤖 M — **Fix cycle:** top 15 issues, each with a regression test; update MISTAKES.md. ✅ Closed with evidence.
+- [ ] **S491** [LAUNCH] 🧑 M — **Minors beta (only if S143–S146 are approved):** parental consent flow, tutor age-gate, moderation on, extra monitoring, safety reviews at day 3 and day 10. ✅ Two reviews logged.
+- [ ] **S492** [LAUNCH] 🤖 S — **Public soft launch:** remove beta `noindex`, submit sitemaps, announce; compare day-1/day-7 metrics to S469. ✅ Report.
+- [ ] **S493** [LAUNCH] 🤖 S — **30-day retro:** metrics vs KPIs, top learnings, next-100-steps backlog appended to this plan. ✅ Retro doc.
+- [ ] **S494** [LAUNCH] 🤖 S — **Maintenance calendar:** facts review (S403), regulation review (S421), dependency updates, domain renewal, Pyodide/editor bumps (S107), browserslist, a11y re-audit, red-team refresh, restore drill. ✅ `docs/ops/calendar.md`.
+
+**9D · Scale-out**
+- [ ] **S495** [SCALE] 🤖 M — **New-module dry run** (e.g. cybersecurity fundamentals or AI/ML basics, 3 concepts) using only docs + tooling; measure time and friction, fix doc/tool gaps. This is the exit criterion "a second course added using tooling alone". ✅ 3 concepts pass all gates.
+- [ ] **S496** [SCALE] 🤖 M — **CI at 100+ concepts:** simulate by duplicating ≈ 40 concepts on a branch; confirm the wall-clock model (144 states ≈ 2 min per concept ⇒ nightly ≈ 3.8 h unsharded / ≈ 1 h at 4 shards for 100 concepts); document when to add shards. ✅ `docs/ops/capacity.md`.
+- [ ] **S497** [SCALE] 🤝 L — **Arabic TTS evaluation:** compare neural voices for MSA (cloud vendors and open-source options), pre-generate static audio at build (offline-friendly, no runtime cost), pronunciation lexicon for Latin tokens, sync timestamps to steps, redundancy rule (S221); 5 native listeners; check the commercial-use licence. ✅ Decision + cost per hour of audio.
+- [ ] **S498** [SCALE] 🧑 S — **Authoring-tool usability test** (S410): one SME drafts a concept's content and quiz without engineer help; time and friction logged. ✅ Backlog from the session.
+- [ ] **S499** [SCALE] 🤝 S — **Revisit sync (S368) with beta data:** implement E2E-encrypted sync only if ≥ 15 % of beta users lost data or asked for it. ✅ Decision note.
+- [ ] **S500** [GATE] 🤖 M — **Program close-out:** regenerate STATUS/COVERAGE/PROGRESS (500/500 or explicit deferrals with reasons), publish "State of DeepWire v2" (generated numbers only, evidence links), archive this plan, open the next 100 steps; tag `launch-v1`. ✅ Tag pushed; nothing untracked.
+
+---
+
+## Appendix A · Animation Playbook *(copy to `docs/animation-playbook.md` in S151)*
+
+> Numbers are starting heuristics. Validate them with S173 (legibility), S217/S226 (reading time) and S269 (frame time); when a number and a learner test disagree, the test wins. Everything here serves one aim: **a learner can read it, follow the cause, and remember it.**
+
+### A1 · Twelve principles → DeepWire rules
+| Principle | Rule for a scene |
+|---|---|
+| Staging | One focal element per beat. Dim the *shapes* of everything else; never dim text below contrast. The active element gets an Aura. |
+| Timing | Time is set by **reading time first** (A3), then by motion. State changes 200–800 ms; travel across the scene 1.2–3 s. |
+| Slow in / slow out | Standard curve `0.4 0 0.2 1`; entering `0 0 0.2 1`; leaving `0.4 0 1 1`. Linear only for constant flow (conveyor, ambient drift). |
+| Anticipation / follow-through | 120 ms charge before launch, 160 ms settle on arrival. No instant stops. |
+| Arcs | Travel on Bézier arcs (bulge ≈ 12 % of distance) unless following a wire. |
+| Secondary action | At most one (a glow, a counter tick) and never competing with the causal action. |
+| Exaggeration | Exaggerate the *cause* (packet size, arrow weight), never the *value* — numbers stay exact. |
+| Overlap | Children start 80 ms apart; ≤ 3 entering at once. |
+| Continuity | Persistent objects keep identity across steps (stable keys / `layoutId`); no teleporting. |
+| Solid drawing | One stroke-width set per idiom, one glyph grid, one light direction (top-left, never mirrored). |
+| Pose-to-pose | Author the 5 key poses (steps) first, then the in-betweens. |
+| Appeal | Ambient loops are quiet — the grid is a menu, not a show. |
+
+### A2 · Timing tokens
+Micro 120 ms (press) · 200 ms (hover/fade) · 320 ms (dim/undim, panels) · 480 ms (entrance) · 800 ms (emphasis) · travel 1.2–3 s · stagger 80 ms · springs UI 300/20, scene 200/26 · establish ≥ 1.2 s · **hold ≥ 1.5 s** with the result visible.
+
+### A3 · Step anatomy and reading time
+Beats: establish (≈ 15 %) → action (≈ 70 %) → hold (≈ 15 %). Dwell (s) ≥ words ÷ 2.2 + 1.5 for Arabic, words ÷ 3.3 + 1.2 for English; slow-reader ×1.35. Example: 24 Arabic words → 12.4 s; 28 words → 14.2 s (19 s for a slow reader) — so narration beyond ≈ 26 words does not fit a 13 s step. Auto-advance only after the hold; never stretch reading time with the speed control.
+
+### A4 · Multimedia-learning rules (Mayer) as checks
+Coherence (delete decoration) · signalling (highlight the active element and the narration sentence) · redundancy (don't show the full text *and* play identical audio by default) · spatial contiguity (label beside its object, no legend hopping) · temporal contiguity (event and sentence together) · segmenting (5 steps, learner-paced) · pre-training (keyTerms first, ≤ 2 in step 1) · modality (audio + picture beats text + picture — S497) · personalisation (second person). Working memory: ≤ 4 *new* named elements per step.
+
+### A5 · SVG / SMIL performance
+**Do:** animate `transform` (translate/scale/rotate) with `transform-box: fill-box; transform-origin: center`; animate opacity; use `stroke-dashoffset` for draw-on; pause off-screen loops (`pauseAnimations`); `contain: layout paint` per card. **Budgets:** ≤ 10 `<animate>` and ≤ 150 nodes per ambient loop; ≤ 400 nodes and ≤ 3 filters per guided scene; 0 filters in ambient.
+**Don't:** animate `x/y/cx/cy/width/height/d` on many nodes; blur/drop-shadow on moving nodes; `mask` on animated groups; `foreignObject` in scenes; `mix-blend-mode`; `backdrop-filter` near scenes; syncbase chains deeper than 2; `Math.random`/`Date.now`.
+**Measure:** guided p95 frame ≤ 33 ms at 4× CPU throttle (S269); ambient grid main-thread ≤ 35 % at 6× (S203).
+
+### A6 · Phone legibility arithmetic
+Rendered px = font units × (rendered width ÷ viewBox width). A 960-wide scene on a 360 px phone scales ×0.375, so 14 units → 5.3 px. Target labels ≥ 12 px ⇒ required zoom = 12 ÷ (14 × 0.375) ≈ **2.3×** — hence *focus mode* (S174–S181). Arabic labels ≥ 14 units at desktop scale, weight ≥ 500, 2-unit `paint-order: stroke` halo on wires, line-height 1.5, letter-spacing 0. Touch targets ≥ 24 px (minimum), 44 px (target).
+
+### A7 · RTL / BiDi inside scenes
+Physical layouts (topologies, mechanisms, flight paths) don't mirror; reading-order sequences (timelines, step chips) do; code, protocol tokens and math stay LTR islands. Isolate numbers and units (`<bdi dir="ltr">`, NBSP before units, `× ÷ −` not `x / -`). SVG `text-anchor: start/end` flips with direction; `translate-x` does not — use a direction multiplier for UI motion. Western digits for technical values.
+
+### A8 · Determinism and audit-friendliness
+Seeded PRNG only · no wall-clock in scenes · every mover has `data-id` and `data-concept-term` · loop period = multiple of 0.25 s and equal to the computed LCM of its `dur`s · first and last frame equal · interactive defaults deterministic · `data-lab-ready` for async labs · numbers imported from `course-constants`.
+
+### A9 · Scene PR checklist *(paste into the PR description)*
+**Pedagogy**
+- [ ] Objective ≤ 90 chars with a Bloom verb; covered by ≥ 1 quiz item and ≥ 1 contract clause
+- [ ] ≤ 4 new named elements per step; ≤ 2 new keyTerms in step 1
+- [ ] Dwell ≥ reading-time formula in both languages (≤ ≈ 26 Arabic words per step)
+- [ ] Every mover maps to a keyTerm; every narrated keyTerm is visible in its step
+- [ ] Numbers come from `course-constants`, rounded per the ADR; simplified models carry a note
+
+**Motion**
+- [ ] Tokens only (no raw durations/easings); anticipation + settle on travelling objects; arcs unless on a wire
+- [ ] ≤ 3 simultaneous entrances, 80 ms stagger; stable identity across steps
+- [ ] Reduced motion: only ≤ 200 ms fades, content complete
+- [ ] Beats: establish ≥ 1.2 s, hold ≥ 1.5 s
+
+**Layout & legibility**
+- [ ] Focus mode: labels ≥ 12 px, annotations ≥ 10 px at 360 px; `focusRect` covers every active element
+- [ ] No overlap (≥ 2 units clearance), no clipping in AR, EN, +30 % pseudo-locale and full-tashkeel stress
+- [ ] Labels topmost (z-order); halo where crossing wires
+- [ ] Contrast: text ≥ 4.5:1, graphics ≥ 3:1, both themes; meaning never colour-only (colour-blind emulation checked)
+
+**RTL**
+- [ ] Direction follows the ADR; anchors verified; Latin/number tokens isolated
+
+**Performance & determinism**
+- [ ] Node/animate/filter budgets respected; p95 frame ≤ 33 ms at 4× throttle
+- [ ] No `Math.random`/`Date.now`; ambient period multiple of 0.25 s and seam-continuous
+
+**Gates**
+- [ ] Contract (≥ 3 clauses: 1 causal, 1 readout if numeric) · goldens produced in the container · audit 0 violations · motion report no worse than baseline
+- [ ] Human looked at both themes × both languages on a phone-sized viewport
+
+### A10 · Ambient loops
+480×270 · period 9–14 s, multiple of 0.25 s · ≤ 2 elements moving at once · amplitude ≤ 12 % of the viewBox · no text that must be read · no filters · poster frame provided · pauses off-screen, when the tab is hidden, under reduced motion, in Lite mode and via the global pause control.
+
+---
+
+## Appendix B · Defect classes to keep permanently closed
+
+*Source:* **Summary ✓** = stated in the compacted report summary; **Report †** = as I read it in the report, not re-verifiable this session (check against the `AGENTS.md` ledger before seeding MISTAKES.md, S033); **Generic** = a common failure class, not claimed as this project's history.
+
+| # | Defect class | Source | Root cause | Permanent prevention |
+|---|---|---|---|---|
+| 1 | SMIL `values`/`keyTimes` length mismatch (browser ignores keyTimes → motion spans the whole cycle) | Report † | hand-authored parallel arrays | scanner (exists) · S153–S155 · S214 |
+| 2 | Direction-blind primitive (vertical dimension lines drew parallel ticks) | Report † | primitive assumed horizontal | S247 (toolkit goldens for all 4 directions) |
+| 3 | Audit window shorter than the loop period (second half never seen) | Report † | fixed window instead of true period | S154, S155 |
+| 4 | Hand-maintained concept list corrupted or stale | Report † | duplicated source of truth | manifest-driven discovery (exists) · S036 · S060 |
+| 5 | Low-contrast text fills (`ink-3`, module accents on Terminal) | Report † | tokens chosen by eye | S157, S245 |
+| 6 | Ancestor with `backdrop-filter`/`transform` re-anchors `position: fixed` (mobile drawer) | Report † | CSS containing-block trap | portal all overlays · S448 |
+| 7 | Overflow visible in only one state of a long loop | Report † | sparse sampling | S153, S168 |
+| 8 | SWC orphan temp-variable production crash class | Report † | toolchain bug | scanner (exists) · pinned toolchain · S102 |
+| 9 | Docs/comments drift from code ("45 concepts" vs 62) | Summary ✓ | hand-typed numbers | S013–S017, S036 |
+| 10 | Untracked audit reports / evidence not tied to a tree | Summary ✓ | no evidence policy | S006–S011 |
+| 11 | Gates cover a subset while the headline says "proven" | Summary ✓ | no coverage matrix | S012, S069–S070 |
+| 12 | Uncommitted work at risk of deletion | Summary ✓ | no session-end discipline | S021, S025 |
+| 13 | Storyboard fallback instead of a bespoke scene (`py-libraries`) | Summary ✓ | unfinished scene | S236 |
+| 14 | Agent grades its own homework | Report † | authoring and verification share blind spots | S167, S171–S172, S186 |
+| 15 | Template rigidity: conformity mistaken for quality | Report † | schema-driven uniformity | S217–S226, S399 |
+| 16 | Numbers duplicated across scene, content and quiz | Report † | no single source | S039–S041 |
+| 17 | Certifying a different artifact than production serves | Report † | localhost standalone vs Vercel output | S093, S102 |
+| 18 | Off-screen loops keep running | Generic | mount-once semantics | S204–S206 |
+| 19 | Heavy runtime on the main thread; desktop editor on phones | Generic | unverified assumptions | S433, S275–S276 |
+
+---
+
+## Appendix C · Positions on the report's 16 open questions
+
+*Numbered in the order the report's §10 was summarised to me — confirm the numbering against the report.*
+
+| Q | Topic | Position | Steps |
+|---|---|---|---|
+| 1 | SMIL → Canvas/WebGL | Don't migrate on node count. Gate visibility and concurrency first; migrate only if p95 main-thread > 35 % at 6× throttle, > 10 % dropped frames or > 2,000 animated nodes *after* gating. Keep SVG as source of truth; canvas/video output must pass pixel parity vs SVG at sampled t. | S203–S215 |
+| 2 | Animation QA blind spots | Temporal aliasing, declared-period drift, seam jumps, z-order, non-text contrast, effective pixel size, motion smoothness, meaning↔narration sync, and — above all — measured gate sensitivity (mutation testing) and non-self review. | S153–S172 |
+| 3 | Cross-machine visual regression | Pinned Playwright container + repo-hosted fonts + deterministic flags; goldens only ever produced in the container; same image locally and in CI. | S061–S068, S080 |
+| 4 | CI scaling | 4-way shard by concept hash with an expected-state assertion; PRs run changed + seeded sample (full if the toolkit changes); nightly full. The "all states proven" claim lives on nightly/main. Re-check at ≈ 150 concepts. | S075–S084, S496 |
+| 5 | MSA vs dialect | Keep simplified MSA; decide any dialect layer from a pilot, not opinion. | S400 |
+| 6 | Small Arabic labels in SVG | ≥ 14 units, weight ≥ 500, halo, line-height 1.5 — heuristics, validated on phones and with learners; the real fix is focus-mode zoom. | S173–S186, S323–S324 |
+| 7 | Mastery model | Leitner now; SM-2 after ≥ 5 reviews per item; BKT/DKT only with cohort data; ≥ 8–10 items per concept. | S387–S395 |
+| 8 | Context scale vs RAG | One concept pack + ≤ 2 keyword-retrieved neighbours; no ledger; revisit embeddings at ≈ 300 concepts or neighbour-miss > 15 %. | S338, S352 |
+| 9 | Minor safety in Arabic | 200-prompt Arabic red-team (dialects, Arabizi, obfuscation), moderation, age gate, no hotline numbers unless human-verified, logging without content. | S343–S346 |
+| 10 | Certificate credibility | Be honest: self-attested unless server-graded; sign and verify; align objectives to public exams; capstones matter more than badges. | S401–S402, S413–S416 |
+| 11 | Distribution | Pilots with schools/clubs/NGOs first, Play Store TWA, WhatsApp sharing; LTI/SCORM only when a pilot asks. | S484–S485 |
+| 12 | Privacy-compatible telemetry | Local by default; opt-in aggregates with client-side noise and k-anonymity. | S129–S131, S370 |
+| 13 | KV / Upstash / Supabase | Upstash Redis (EU) for feedback + rate limits; Supabase when relational triage or sync is needed. | S361–S362 |
+| 14 | PWA / Vercel pitfalls | Versioned heavy assets, SW update + kill-switch, skew protection, iOS storage purge, parity smoke on the real URL. | S093, S102, S106–S114 |
+| 15 | Drone regulation scope | Jurisdiction-parameterised layer with `lastVerified`, SME sign-off, freshness rules. | S417–S424 |
+| 16 | Non-engineer authoring | Content compiler + dev-only authoring form; LLM drafts blocked until facts and Arabic are human-verified. | S403–S412, S498 |
+
+
+---
+
+## Appendix D · Index *(generated from the step list — do not edit by hand)*
+
+**Totals:** 500 steps · 🤖 437 agent-only · 🤝 37 need a human decision · 🧑 26 need a human action · effort S 266 / M 202 / L 32.
+
+| Wave | Steps | Count | 🤖 | 🤝 | 🧑 |
+|---|---|---|---|---|---|
+| W0 Stabilize & baseline | S001–S036 | 36 | 28 | 7 | 1 |
+| W1 Close the gates & CI | S037–S090 | 54 | 50 | 4 | 0 |
+| W2 Production foundation | S091–S150 | 60 | 49 | 5 | 6 |
+| W3 Animation system v2 | S151–S250 | 100 | 92 | 4 | 4 |
+| W4 Performance & low-end Android | S251–S286 | 36 | 34 | 2 | 0 |
+| W5 Accessibility, Arabic & RTL | S287–S336 | 50 | 47 | 1 | 2 |
+| W6 Tutor, data & privacy | S337–S380 | 44 | 36 | 6 | 2 |
+| W7 Pedagogy, content, credentials, drones | S381–S432 | 52 | 45 | 4 | 3 |
+| W8 Labs, testing, code health | S433–S466 | 34 | 34 | 0 | 0 |
+| W9 Company ops, growth, launch | S467–S500 | 34 | 22 | 4 | 8 |
+
+### Index by tag
+
+| Tag | Steps |
+|---|---|
+| `A11Y` (24) | S287–S310 |
+| `AMB` (14) | S203–S216 |
+| `ANIM` (2) | S151–S152 |
+| `AR` (25) | S311–S335 |
+| `AUDIT` (18) | S153–S170 |
+| `CFG` (5) | S145–S149 |
+| `CI` (20) | S071–S090 |
+| `CODE` (9) | S457–S465 |
+| `CONTENT` (10) | S403–S412 |
+| `CONTRACT` (23) | S037–S059 |
+| `CRAFT` (16) | S187–S202 |
+| `CRED` (4) | S413–S416 |
+| `DATA` (19) | S361–S379 |
+| `DEPLOY` (12) | S091–S102 |
+| `DEPS` (1) | S026 |
+| `DOCS` (9) | S013–S017, S031–S034 |
+| `DRN` (4) | S237–S240 |
+| `DS` (5) | S245–S249 |
+| `EVID` (8) | S006–S012, S036 |
+| `GATE` (10) | S069–S070, S150, S250, S286, S336, S380, S432, S466, S500 |
+| `GIT` (13) | S001–S005, S018–S025 |
+| `GOLD` (9) | S060–S068 |
+| `GROW` (3) | S484–S486 |
+| `HDR` (5) | S103–S107 |
+| `HOOK` (1) | S035 |
+| `HUMAN` (1) | S172 |
+| `IP` (2) | S029–S030 |
+| `LAB` (19) | S425–S431, S433–S444 |
+| `LAUNCH` (8) | S487–S494 |
+| `LEGAL` (8) | S137–S144 |
+| `MOBILE` (14) | S173–S186 |
+| `NARR` (10) | S217–S226 |
+| `NET` (4) | S227–S230 |
+| `OBS` (8) | S129–S136 |
+| `OPS` (10) | S467–S476 |
+| `PED` (22) | S381–S402 |
+| `PERF` (35) | S251–S285 |
+| `PY` (3) | S234–S236 |
+| `REG` (8) | S417–S424 |
+| `ROB` (3) | S231–S233 |
+| `SCALE` (5) | S495–S499 |
+| `SEC` (16) | S027–S028, S115–S128 |
+| `SEO` (7) | S477–S483 |
+| `SW` (7) | S108–S114 |
+| `TEST` (12) | S445–S456 |
+| `TUTOR` (24) | S337–S360 |
+| `VLM` (1) | S171 |
+| `X` (4) | S241–S244 |
+
+### Human decisions and actions, by wave *(the agent prepares; you decide or act)*
+
+**W0 · Stabilize & baseline**
+- S002 🤝 Back up the untracked gate data first
+- S007 🤝 ADR: evidence policy
+- S019 🤝 ADR: where goldens live
+- S024 🤝 Branch protection
+- S027 🤝 Secrets scan
+- S028 🤝 ADR: `public/ledger/`
+- S029 🧑 Rights record for the drones source†
+- S030 🤝 Is the archive public?
+
+**W1 · Close the gates & CI**
+- S041 🤝 ADR: rounding
+- S062 🤝 Measure the noise floor
+- S066 🤝 Contact-sheet review
+- S089 🤝 Required-checks list
+
+**W2 · Production foundation**
+- S091 🧑 Create the Vercel project
+- S094 🤝 First preview deploy
+- S097 🧑 Environment variables
+- S098 🧑 Domain + DNS
+- S129 🤝 ADR: field data
+- S137 🧑 Operator & jurisdiction
+- S138 🤝 Privacy policy (AR+EN)
+- S139 🤝 Terms of use (AR+EN)
+- S141 🤝 Imprint route if the operator is in Germany/EU
+- S143 🧑 Minors policy
+- S144 🧑 Counsel review
+
+**W3 · Animation system v2**
+- S172 🧑 Human visual round
+- S174 🤝 ADR: mobile strategy
+- S186 🧑 Real-device pass
+- S197 🤝 ADR: diagram direction policy
+- S210 🤝 ADR: Canvas/WebGL threshold (Q1)
+- S216 🧑 Low-end device check
+- S226 🧑 Learner test (5–8 people, think-aloud, 15 min)
+- S238 🤝 Drones — safety review of scenes
+
+**W4 · Performance & low-end Android**
+- S271 🤝 ADR: Lite mode
+- S275 🤝 ADR: editor
+
+**W5 · Accessibility, Arabic & RTL**
+- S306 🧑 Screen-reader round with real tools/users
+- S312 🧑 Native-Arabic editorial review
+- S331 🤝 ADR: locale routing
+
+**W6 · Tutor, data & privacy**
+- S346 🧑 Age policy for the tutor
+- S352 🤝 Decision note (Q8): RAG or not?
+- S357 🧑 Native-Arabic review of the 310 FAQ items;
+- S361 🤝 ADR: feedback/rate-limit store (Q13)
+- S368 🤝 ADR: sync (no implementation yet)
+- S370 🤝 Opt-in anonymous aggregates (Q12)
+- S373 🤝 DPIA-lite
+- S376 🤝 Cost model
+
+**W7 · Pedagogy, content, credentials, drones**
+- S399 🧑 Learner study (tests the core thesis)
+- S400 🧑 Register pilot (Q5) + A/B bucketing
+- S406 🤝 Drones rights follow-up
+- S413 🤝 ADR: certificates
+- S415 🤝 Career-track pages (AR/EN)
+- S417 🤝 ADR: scope
+- S418 🧑 Subject-matter expert
+
+**W9 · Company ops, growth, launch**
+- S467 🧑 Roles & RACI
+- S468 🧑 Positioning + landscape
+- S469 🤝 KPIs
+- S470 🧑 Beta cohort plan
+- S476 🧑 Budget & runway
+- S480 🤝 Search Console + Bing verification
+- S485 🧑 Partnership pipeline (Q11)
+- S488 🧑 Private beta (adult cohort, 2 weeks)
+- S491 🧑 Minors beta (only if S143–S146 are approved)
+- S497 🤝 Arabic TTS evaluation
+- S498 🧑 Authoring-tool usability test
+- S499 🤝 Revisit sync (S368) with beta data

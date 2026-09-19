@@ -1,0 +1,219 @@
+"use client";
+
+/* ============================================================
+   M13 — State & Persistence (Zustand, versioned localStorage)
+   SSR-safe: initial state never touches localStorage; the persist
+   middleware rehydrates after mount. Hostile-storage environments
+   degrade to in-memory state, never a crash.
+   ============================================================ */
+
+import { create } from "zustand";
+import { persist, createJSONStorage } from "zustand/middleware";
+import type { Lang } from "@/lib/i18n/dictionaries";
+
+/* ---------- safe storage wrapper (M13.2) ---------- */
+function safeStorage() {
+  const mem = new Map<string, string>();
+  return {
+    getItem: (name: string) => {
+      try {
+        return window.localStorage.getItem(name);
+      } catch {
+        return mem.get(name) ?? null;
+      }
+    },
+    setItem: (name: string, value: string) => {
+      try {
+        window.localStorage.setItem(name, value);
+      } catch {
+        mem.set(name, value);
+      }
+    },
+    removeItem: (name: string) => {
+      try {
+        window.localStorage.removeItem(name);
+      } catch {
+        mem.delete(name);
+      }
+    },
+  };
+}
+
+export type ThemeName = "paper" | "terminal";
+
+interface ThemeState {
+  theme: ThemeName;
+  setTheme: (t: ThemeName) => void;
+  toggle: () => void;
+}
+
+export const useThemeStore = create<ThemeState>()(
+  persist(
+    (set, get) => ({
+      theme: "paper",
+      setTheme: (theme) => {
+        if (typeof document !== "undefined") {
+          document.documentElement.dataset.theme = theme;
+        }
+        set({ theme });
+      },
+      toggle: () => get().setTheme(get().theme === "paper" ? "terminal" : "paper"),
+    }),
+    {
+      name: "deepwire-theme-v1",
+      version: 1,
+      storage: createJSONStorage(safeStorage),
+      onRehydrateStorage: () => (state) => {
+        if (state && typeof document !== "undefined") {
+          document.documentElement.dataset.theme = state.theme;
+        }
+      },
+    }
+  )
+);
+
+/* Stable hook so only localized/theme trees re-render (M05.3 law) */
+export function useTheme(): ThemeName {
+  return useThemeStore((s) => s.theme);
+}
+
+interface LangState {
+  lang: Lang;
+  setLang: (l: Lang) => void;
+}
+
+export const useLangStore = create<LangState>()(
+  persist(
+    (set) => ({
+      lang: "ar",
+      setLang: (lang) => {
+        if (typeof document !== "undefined") {
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+          document.title =
+            lang === "ar"
+              ? "ديب وير — تعلَّم التقنية بالعربية"
+              : "DeepWire — Learn tech in Arabic";
+        }
+        set({ lang });
+      },
+    }),
+    {
+      name: "deepwire-lang-v1",
+      version: 1,
+      storage: createJSONStorage(safeStorage),
+    }
+  )
+);
+
+export function useLang(): Lang {
+  return useLangStore((s) => s.lang);
+}
+
+/* ---------- M13.3 — progress store ---------- */
+export type ModuleId = "networking" | "robotics" | "python" | "drones";
+
+interface ProgressState {
+  seen: Record<string, true>; // conceptId -> seen
+  markSeen: (conceptId: string) => void;
+  reset: () => void;
+}
+
+export const useProgressStore = create<ProgressState>()(
+  persist(
+    (set) => ({
+      seen: {},
+      markSeen: (conceptId) =>
+        set((s) => (s.seen[conceptId] ? s : { seen: { ...s.seen, [conceptId]: true } })),
+      reset: () => set({ seen: {} }),
+    }),
+    {
+      name: "deepwire-progress-v1",
+      version: 1,
+      storage: createJSONStorage(safeStorage),
+    }
+  )
+);
+
+/* memoized derived selectors (stable references) */
+export function moduleProgress(
+  seen: Record<string, true>,
+  ids: readonly string[]
+): { seen: number; total: number } {
+  let n = 0;
+  for (const id of ids) if (seen[id]) n++;
+  return { seen: n, total: ids.length };
+}
+
+/* ---------- M13.4 — settings store ---------- */
+export type PlaybackMode = "guided" | "loop";
+
+interface SettingsState {
+  cameraHintDismissed: boolean;
+  tiltHintDismissed: boolean;
+  defaultSpeed: number; // 0.5–2
+  defaultMode: PlaybackMode;
+  dismissCameraHint: () => void;
+  dismissTiltHint: () => void;
+  setDefaultSpeed: (s: number) => void;
+  setDefaultMode: (m: PlaybackMode) => void;
+}
+
+function validSpeed(s: unknown): number {
+  return typeof s === "number" && s >= 0.5 && s <= 2 ? s : 1;
+}
+function validMode(m: unknown): PlaybackMode {
+  return m === "loop" ? "loop" : "guided";
+}
+
+export const useSettingsStore = create<SettingsState>()(
+  persist(
+    (set) => ({
+      cameraHintDismissed: false,
+      tiltHintDismissed: false,
+      defaultSpeed: 1,
+      defaultMode: "guided",
+      dismissCameraHint: () => set({ cameraHintDismissed: true }),
+      dismissTiltHint: () => set({ tiltHintDismissed: true }),
+      setDefaultSpeed: (defaultSpeed) => set({ defaultSpeed: validSpeed(defaultSpeed) }),
+      setDefaultMode: (defaultMode) => set({ defaultMode: validMode(defaultMode) }),
+    }),
+    {
+      name: "deepwire-settings-v1",
+      version: 1,
+      storage: createJSONStorage(safeStorage),
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<SettingsState>;
+        return {
+          ...current,
+          ...p,
+          defaultSpeed: validSpeed(p.defaultSpeed),
+          defaultMode: validMode(p.defaultMode),
+        };
+      },
+    }
+  )
+);
+
+/* ---------- quiz best scores (M30.4) ---------- */
+interface QuizState {
+  best: Record<string, number>; // conceptId -> best score (0–1)
+  recordBest: (conceptId: string, score: number) => void;
+}
+
+export const useQuizStore = create<QuizState>()(
+  persist(
+    (set) => ({
+      best: {},
+      recordBest: (conceptId, score) =>
+        set((s) => ({
+          best: { ...s.best, [conceptId]: Math.max(score, s.best[conceptId] ?? 0) },
+        })),
+    }),
+    {
+      name: "deepwire-quiz-v1",
+      version: 1,
+      storage: createJSONStorage(safeStorage),
+    }
+  )
+);

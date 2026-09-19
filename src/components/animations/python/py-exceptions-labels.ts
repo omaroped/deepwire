@@ -1,0 +1,64 @@
+/* ============================================================
+   M74 — py-exceptions scene labels (bilingual contract)
+   ============================================================ */
+
+export interface PyExceptionsLabels {
+  title: string;
+  s1Hint: string;
+  s2Hint: string;
+  s3Hint: string;
+  s4Hint: string;
+  s5Hint: string;
+  haltEverything: string;
+  traceback: string;
+  theNet: string;
+  caught: string;
+  programContinues: string;
+  specificType: string;
+  elseChip: string;
+  finallyChip: string;
+  raiseChip: string;
+  yourError: string;
+  valueError: string;
+}
+
+export const PY_EXCEPTIONS_SCENE_LABELS: Record<"ar" | "en", PyExceptionsLabels> = {
+  ar: {
+    title: "الاستثناءات في بايثون",
+    s1Hint: "الخطأ يوقف كل شيء: int(\"\") يطلق ValueError فيتوقف البرنامج كاملًا",
+    s2Hint: "شبكة try / except: الخطير محتمٍ والخطأ يقع في الشبكة فيكمل البرنامج",
+    s3Hint: "التقطوا النوع المحدد: كل خطأ يحمل اسمه — ValueError و KeyError وغيرها",
+    s4Hint: "else و finally: مسار النجاح ومسار الخروج دائمًا",
+    s5Hint: "raise تبثّ خطأكم: الشرط اكتشف المستحيل فأطلق الاستثناء عمدًا",
+    haltEverything: "توقف كل شيء",
+    traceback: "Traceback",
+    theNet: "الشبكة",
+    caught: "أُلتقط",
+    programContinues: "البرنامج يكمل",
+    specificType: "النوع المحدد",
+    elseChip: "else",
+    finallyChip: "finally",
+    raiseChip: "raise",
+    yourError: "خطأكم",
+    valueError: "ValueError",
+  },
+  en: {
+    title: "Exceptions in Python",
+    s1Hint: "the error halts everything: int(\"\") raises ValueError and the whole program stops",
+    s2Hint: "the try / except net: the dangerous line is sheltered, the error lands in the net, the program continues",
+    s3Hint: "catch the specific type: every error carries its name — ValueError, KeyError and friends",
+    s4Hint: "else and finally: the success path and the always-exit path",
+    s5Hint: "raise broadcasts your error: the condition caught the impossible and fires the exception on purpose",
+    haltEverything: "everything halted",
+    traceback: "Traceback",
+    theNet: "the net",
+    caught: "caught",
+    programContinues: "the program continues",
+    specificType: "the specific type",
+    elseChip: "else",
+    finallyChip: "finally",
+    raiseChip: "raise",
+    yourError: "your error",
+    valueError: "ValueError",
+  },
+};

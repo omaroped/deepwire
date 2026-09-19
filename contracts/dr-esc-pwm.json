@@ -1,0 +1,58 @@
+{
+  "concept": "dr-esc-pwm",
+  "version": 1,
+  "teaches": "The ESC sits between battery and motor as the power gate: PWM pulses arrive from the controller and the pulse WIDTH is the message — duty cycle inside each cycle translates directly into rotation speed (a live sandbox proves it)",
+  "clauses": [
+    {
+      "id": "esc-position",
+      "kind": "textPresent",
+      "match": "موقع ESC",
+      "step": 0,
+      "note": "step 1: ESC between battery and motor, plus the signal line from the controller"
+    },
+    {
+      "id": "power-gate",
+      "kind": "textPresent",
+      "match": "بوابة الطاقة",
+      "step": 1,
+      "note": "step 2: fetches energy from the battery and conditions it for the motor"
+    },
+    {
+      "id": "pwm-definition",
+      "kind": "textPresent",
+      "match": "تعديل عرض النبضة",
+      "step": 2,
+      "note": "step 3: PWM — on-time ratio inside the cycle"
+    },
+    {
+      "id": "pulse-message",
+      "kind": "textPresent",
+      "match": "العرض هو الرسالة",
+      "step": 2,
+      "note": "the width of successive pulses carries the command"
+    },
+    {
+      "id": "width-to-speed",
+      "kind": "textPresent",
+      "match": "سرعة الدوران",
+      "step": 3,
+      "note": "step 4: pulse width translates directly into rotation speed"
+    },
+    {
+      "id": "duty-sandbox",
+      "kind": "textPresent",
+      "match": "حرّكوا المؤشر",
+      "step": 4,
+      "note": "step 5: move the slider — pulse, rotation and readout respond together"
+    },
+    {
+      "id": "role-title-above",
+      "kind": "geometry",
+      "a": { "text": "بوابة الطاقة" },
+      "b": { "text": "يجلب الطاقة" },
+      "rel": "above",
+      "step": 1,
+      "note": "gate card stacks title above its line (top-to-bottom reading law)"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "concept": "dr-sky-conditions",
+  "version": 1,
+  "teaches": "The sky is a fluid whose density sets what wings and props can grip: heat thins the air (heat → density → lift chain), rain/fog/snow kill visibility, crosswind bends the track while thrust corrects, and good designs answer with angle, materials and simulation",
+  "clauses": [
+    {
+      "id": "density",
+      "kind": "textPresent",
+      "match": "الكثافة",
+      "step": 0,
+      "note": "step 1: two air columns, two lift answers — density is the difference"
+    },
+    {
+      "id": "dense-chip",
+      "kind": "textPresent",
+      "match": "كثافة عالية",
+      "step": 0,
+      "note": "the dense-air chip on stage"
+    },
+    {
+      "id": "heat-chain",
+      "kind": "textPresent",
+      "match": "الحرارة",
+      "step": 1,
+      "note": "step 2: heat spreads molecules, density falls — before it touches the aircraft"
+    },
+    {
+      "id": "effect-chain",
+      "kind": "textPresent",
+      "match": "سلسلة الأثر",
+      "step": 1,
+      "note": "hot air rises and spreads — a live causal chain"
+    },
+    {
+      "id": "weather-hazards",
+      "kind": "textPresent",
+      "match": "الأمطار والضباب والثلوج",
+      "step": 2,
+      "note": "step 3: visibility drops toward zero for the camera"
+    },
+    {
+      "id": "fog-chip",
+      "kind": "textPresent",
+      "match": "ضباب",
+      "step": 2,
+      "note": "fog among the hazard chips"
+    },
+    {
+      "id": "crosswind",
+      "kind": "textPresent",
+      "match": "الرياح",
+      "step": 3,
+      "note": "step 4: crosswind bends the track — thrust corrects continuously"
+    },
+    {
+      "id": "design-answers",
+      "kind": "textPresent",
+      "match": "سماء عاصفة",
+      "step": 3,
+      "note": "the stormy-sky card anchors the correction beat"
+    },
+    {
+      "id": "title-above-density",
+      "kind": "geometry",
+      "a": { "text": "الكثافة" },
+      "b": { "text": "جزيئات أكثر" },
+      "rel": "above",
+      "step": 0,
+      "note": "the density card stacks title above its line (top-to-bottom reading law)"
+    }
+  ]
+}

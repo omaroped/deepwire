@@ -1,0 +1,72 @@
+{
+  "concept": "dr-brushless",
+  "version": 1,
+  "teaches": "Why brushless motors: brushes wear by contact, while the brushless stator's copper coils push the rotor with a magnetic field alone; three phases (A→B→C) rotate the field, delivering far higher RPM at less weight per watt — that is what aircraft need",
+  "clauses": [
+    {
+      "id": "brush-problem",
+      "kind": "textPresent",
+      "match": "مشكلة الفرش",
+      "step": 0,
+      "note": "step 1: carbon brushes rub the commutator — friction consumes"
+    },
+    {
+      "id": "wear",
+      "kind": "textPresent",
+      "match": "التآكل",
+      "step": 0,
+      "note": "brushes get replaced over time and damage the commutator"
+    },
+    {
+      "id": "brushed-chip",
+      "kind": "textPresent",
+      "match": "محرك بفرش",
+      "step": 0,
+      "note": "the brushed-motor chip anchors the old world"
+    },
+    {
+      "id": "anatomy",
+      "kind": "textPresent",
+      "match": "تشريح البراشلس",
+      "step": 1,
+      "note": "step 2: the stator's static copper coils generate the field"
+    },
+    {
+      "id": "stator-chip",
+      "kind": "textPresent",
+      "match": "الستاتور",
+      "step": 1,
+      "note": "stator named on stage"
+    },
+    {
+      "id": "rotor-chip",
+      "kind": "textPresent",
+      "match": "الروتور",
+      "step": 1,
+      "note": "rotor named on stage — field alone pushes it, no contact"
+    },
+    {
+      "id": "three-phases",
+      "kind": "textPresent",
+      "match": "الأطوار الثلاثة",
+      "step": 2,
+      "note": "step 3: three wires leave the motor to the ESC"
+    },
+    {
+      "id": "why-needed",
+      "kind": "textPresent",
+      "match": "لماذا تحتاجه الطائرة",
+      "step": 3,
+      "note": "step 4: far higher cycles, less weight per unit of power"
+    },
+    {
+      "id": "anat-title-above",
+      "kind": "geometry",
+      "a": { "text": "تشريح البراشلس" },
+      "b": { "text": "ملفات نحاس" },
+      "rel": "above",
+      "step": 1,
+      "note": "anatomy card stacks title above the stator line (top-to-bottom reading law)"
+    }
+  ]
+}

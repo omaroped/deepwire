@@ -1,0 +1,8 @@
+# Baseline sizes — S011 (2026-09-19)
+
+3.7M	tests/audit/reports
+38M	.git
+
+report dirs: 136
+goldens files: 0
+worktree size: 176M

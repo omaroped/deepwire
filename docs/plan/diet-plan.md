@@ -97,3 +97,17 @@ Deviation record: S052(c)/(d) produced no code deltas (zero imports found; no
 `serverExternalPackages` entry exists) — evidence lives in this file instead of
 empty commits; S053's "layer 1/2" = the devDeps audit found every devDep live and
 Prismaectomy already removed the only server-side ghost.
+
+## After (2026-09-20, measured)
+
+| metric | before | after | delta |
+|---|---|---|---|
+| node_modules | 1.3 G | 1.1 G | −~200 MB |
+| dependencies | 67 | 17 | −50 |
+| packages installed (frozen) | 514 | 499 across 433 | −15 top-level, transitive pruned |
+| frozen install | — | 114 ms (no changes) | — |
+| warm rebuild | — | 25 s (Turbopack, incremental) | build green post-diet |
+| initial JS (route `/`, gz) | 187.9 KB ≤ 200 | ~189.1 KB ≤ 200 (PASS, 10.9 KB headroom) | +1.2 KB chunk-hash noise, budget unchanged |
+| vulns (D-009 criticals) | 3 critical (next-auth + Next AVIF) | next-auth advisories eliminated at root (package gone) | Next AVIF fix still queued (semver bump, W2) |
+
+S051 ✅ plan committed · S052 ✅ prismaectomy (files → uninstall; (c)/(d) documented zero-deltas) · S053 ✅ layered (devDeps audited live → prisma → client suspects) · S054 ✅ receipt + tripwire (mutation-proven) · S055 ✅ verdict table + measurements above · S056 ✅ frozen install/typecheck/lint/build green, budget held, architecture.md verified ghost-free.

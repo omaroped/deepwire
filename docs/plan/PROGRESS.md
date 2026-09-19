@@ -54,7 +54,7 @@
 | S049 | ADR: public/ledger/ | WAITING-HUMAN (claims verified TRUE; recommendation option 4) | 37589a0 | ADR-0004 with verification of both claims | 2026-09-19 |
 | S050 | Is the archive public? | WAITING-HUMAN | — | no remote exists → nothing is public today; decision lands with S041/S044 | — |
 | S050 | Is the archive public? | WAITING-HUMAN (frame prepared) | 37589a0 | docs/adr/0005 — decision binds at S041 before first push | 2026-09-19 |
-| S051–S056 | Quarantine diet | NOT STARTED (next session) | — | requires builds; D-009 vulns land here; knip inventory queued | — |
+| S051–S056 | Quarantine diet | VERIFIED | (diet-plan.md 'After') | 50 dead deps removed (prisma/next-auth/24 radix/23 others), 47 ui files + dead TW3 config deleted, node_modules 1.3G→1.1G, ESLint tripwire mutation-proven, initial JS 189.1KB PASS; next-auth criticals eliminated at root | 2026-09-20 |
 | S057 | gates:fast / gates:full | VERIFIED (wired; gates:full unverified end-to-end) | 6e83355 | package.json scripts; fast proven by 4 hook-verified commits + battery | 2026-09-19 |
 | S058 | Generated-files-current check | VERIFIED (wired into gates:fast) | 6e83355 | manifest:gen+search:gen+git diff --exit-code; mutation proof deferred | 2026-09-19 |
 | S059 | Session guard | VERIFIED | 6e83355 | scripts/session-guard.mjs — fails dirty (proven live), warns unpushed until S041 | 2026-09-19 |

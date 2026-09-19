@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-09-19T17:41:45.175Z",
-  "head": "6e83355",
+  "generatedAt": "2026-09-19T20:00:04.382Z",
+  "head": "cca6bff",
   "concepts": 62,
   "conceptsByModule": {
     "networking": 15,
@@ -17,9 +17,9 @@
   "ambientLoopsFallback": 1,
   "contracts": 45,
   "goldens": 0,
-  "auditStates": 8928,
-  "auditViolations": 0,
+  "auditStates": null,
+  "auditViolations": null,
   "auditDir": "audit-20260919-171147-701205c-pass",
-  "auditCommit": "701205cae14519c13d435b043369dd07fac5af81",
+  "auditCommit": null,
   "initialJsKb": null
 }

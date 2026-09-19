@@ -67,5 +67,6 @@
 | S066 | Repo-size tripwire | VERIFIED (seed) | 6e83355 | scripts/repo-size-check.mjs + baseline repo-size.json; weekly CI job lands W1 | 2026-09-19 |
 | S067 | Issues export | BLOCKED (no remote) | — | queued behind S041 | — |
 | S068 | Docs-true check | VERIFIED | (this commit) | STATUS/COVERAGE regenerated from canonical audit; docs-lint clean | 2026-09-19 |
+| W1-F2 | Drones contracts 0/17 → 17/17 | VERIFIED | d091f64 | full gate 62/62 concepts, 344/344 clauses PASS on :3100; F2 closed (no concept outside the contracts gate); drones loop windows + numeric laws (2:1, 60×Ah÷A, 2.4/5.8 GHz) pinned with Latin-stable matchers | 2026-09-20 |
 | S069 | Wave-0 exit | VERIFIED | ea69a7b | D-010 triage landed (10/10 seams fixed with choreography, DISCOVERED D-010-fix row); gates:fast green end-to-end on clean tree (scan-smil 0/364, freshness gate byte-identical, docs-lint clean); tag `baseline-clean` | 2026-09-20 |
 | S070 | W0 retro | VERIFIED | (this commit) | honest friction note appended to LEDGER | 2026-09-19 |

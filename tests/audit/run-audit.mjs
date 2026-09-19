@@ -27,7 +27,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import { execSync } from "node:child_process";
+import { execSync, execFileSync } from "node:child_process";
 
 const require = createRequire(import.meta.url);
 

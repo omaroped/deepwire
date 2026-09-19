@@ -1,0 +1,65 @@
+{
+  "concept": "dr-battery",
+  "version": 1,
+  "teaches": "A LiPo pack is chosen on four factors at once — capacity (mAh), discharge rate (C), cell count (S) and the weight they bring: capacity buys flight time but every added mAh must also be lifted, there is no absolute best C-rate (mission-dependent), and S builds the voltage",
+  "clauses": [
+    {
+      "id": "four-factors",
+      "kind": "textPresent",
+      "match": "العوامل الأربعة",
+      "step": 0,
+      "note": "step 1: four factors define your battery"
+    },
+    {
+      "id": "mah-token",
+      "kind": "textPresent",
+      "match": "mAh",
+      "step": 0,
+      "note": "capacity in milliamp-hours on stage (Latin-stable)"
+    },
+    {
+      "id": "capacity-weight",
+      "kind": "textPresent",
+      "match": "السعة والوزن",
+      "step": 1,
+      "note": "step 2: more capacity = more mAh — and more weight to lift (the full loop)"
+    },
+    {
+      "id": "balance-card",
+      "kind": "textPresent",
+      "match": "الموازنة",
+      "step": 1,
+      "note": "capacity serves flight time — balanced against weight"
+    },
+    {
+      "id": "c-rate",
+      "kind": "textPresent",
+      "match": "معدل التفريغ C",
+      "step": 2,
+      "note": "step 3: discharge rate — no absolute best value"
+    },
+    {
+      "id": "no-best-chip",
+      "kind": "textPresent",
+      "match": "لا أفضل مطلقًا",
+      "step": 2,
+      "note": "the honest verdict chip: it depends on the mission"
+    },
+    {
+      "id": "voltage-cells",
+      "kind": "textPresent",
+      "match": "الجهد وS",
+      "step": 3,
+      "note": "step 4: cell count builds the voltage (interactive selector)"
+    },
+    {
+      "id": "title-above-factors",
+      "kind": "geometry",
+      "a": { "text": "العوامل الأربعة" },
+      "b": { "text": "السعة mAh" },
+      "rel": "above",
+      "step": 0,
+      "note": "factors card stacks title above its line (top-to-bottom reading law)"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "concept": "dr-flight-time",
+  "version": 1,
+  "teaches": "One law rules endurance — minutes = 60 × Ah ÷ A; the worked example (10000 mAh at 21 A → ≈28.6 min) then divides by a safety factor of 2 before design; the amps come mostly from the motors; the live calculator shows capacity raising time and weight together",
+  "clauses": [
+    {
+      "id": "the-law",
+      "kind": "textPresent",
+      "match": "قانون واحد",
+      "step": 0,
+      "note": "step 1: minutes = 60 × Ah ÷ A — one law"
+    },
+    {
+      "id": "ah-token",
+      "kind": "textPresent",
+      "match": "Ah",
+      "step": 0,
+      "note": "capacity in amp-hours on stage (Latin-stable)"
+    },
+    {
+      "id": "worked-example",
+      "kind": "textPresent",
+      "match": "10000 mAh",
+      "step": 1,
+      "note": "step 2: the course's canonical battery on stage (Latin-stable)"
+    },
+    {
+      "id": "current-draw",
+      "kind": "textPresent",
+      "match": "21 A",
+      "step": 1,
+      "note": "the aircraft draws 21 A in the worked example (Latin-stable)"
+    },
+    {
+      "id": "safety-factor",
+      "kind": "textPresent",
+      "match": "معامل الأمان",
+      "step": 2,
+      "note": "step 3: divide the result by two before designing"
+    },
+    {
+      "id": "why-divide",
+      "kind": "textPresent",
+      "match": "لماذا نقسم؟",
+      "step": 2,
+      "note": "weight may exceed estimates — that is why"
+    },
+    {
+      "id": "amps-source",
+      "kind": "textPresent",
+      "match": "من أين يأتي الأمبير؟",
+      "step": 3,
+      "note": "step 4: motors draw the biggest share (~15 A)"
+    },
+    {
+      "id": "live-calculator",
+      "kind": "textPresent",
+      "match": "حاسبة حيّة",
+      "step": 4,
+      "note": "step 5: capacity raises time and weight together, live"
+    },
+    {
+      "id": "law-title-above",
+      "kind": "geometry",
+      "a": { "text": "قانون واحد" },
+      "b": { "text": "60" },
+      "rel": "above",
+      "step": 0,
+      "note": "the law card stacks its title above the formula line (top-to-bottom reading law)"
+    }
+  ]
+}

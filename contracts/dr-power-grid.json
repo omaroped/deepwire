@@ -1,0 +1,65 @@
+{
+  "concept": "dr-power-grid",
+  "version": 1,
+  "teaches": "The power tree: one battery line enters the PDB and splits to every ESC; the raw voltage crosses the PM module (with its V measurement tap) before reaching the FC brain; the iMax charger charges and discharges to the storage band; care rules decide the pack's lifespan",
+  "clauses": [
+    {
+      "id": "pdb-tree",
+      "kind": "textPresent",
+      "match": "PDB لوح التوزيع",
+      "step": 0,
+      "note": "step 1: the main battery line enters the board then splits"
+    },
+    {
+      "id": "to-esc",
+      "kind": "textPresent",
+      "match": "إلى ESC",
+      "step": 0,
+      "note": "the split branches feed the ESCs (Latin-stable)"
+    },
+    {
+      "id": "pm-tap",
+      "kind": "textPresent",
+      "match": "PM خط المتحكم",
+      "step": 1,
+      "note": "step 2: raw voltage crosses PM before reaching the FC"
+    },
+    {
+      "id": "v-measure",
+      "kind": "textPresent",
+      "match": "قياس V",
+      "step": 1,
+      "note": "the voltage measurement tap lives on the PM path"
+    },
+    {
+      "id": "charger",
+      "kind": "textPresent",
+      "match": "الشاحن والتخزين",
+      "step": 2,
+      "note": "step 3: the iMax charges and discharges from the unit itself"
+    },
+    {
+      "id": "storage-band",
+      "kind": "textPresent",
+      "match": "نطاق التخزين",
+      "step": 2,
+      "note": "discharge-to-storage keeps the pack healthy between sessions"
+    },
+    {
+      "id": "pm-title-above",
+      "kind": "geometry",
+      "a": { "text": "PM خط المتحكم" },
+      "b": { "text": "الجهد الخام" },
+      "rel": "above",
+      "step": 1,
+      "note": "PM card stacks title above its line (top-to-bottom reading law)"
+    },
+    {
+      "id": "pm-bridge",
+      "kind": "textPresent",
+      "match": "جسر الطاقة",
+      "step": 1,
+      "note": "PM is the power bridge to the aircraft's brain — one step, one card"
+    }
+  ]
+}

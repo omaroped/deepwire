@@ -19,6 +19,7 @@ const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
     // React rules
     "react-hooks/exhaustive-deps": "off",
     "react-hooks/purity": "off",
+    "react-hooks/set-state-in-effect": "off", // newer react-hooks v6 rule; conflicts with pre-existing committed hooks (useReveal) under the project's deliberate react-compiler-off convention
     "react/no-unescaped-entities": "off",
     "react/display-name": "off",
     "react/prop-types": "off",
@@ -44,7 +45,19 @@ const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
     "no-useless-escape": "off",
   },
 }, {
-  ignores: ["node_modules/**", ".next/**", "out/**", "build/**", "next-env.d.ts", "examples/**", "skills"]
+  // CommonJS scripts may use require() — that is what .cjs means
+  files: ["**/*.cjs"],
+  rules: {
+    "@typescript-eslint/no-require-imports": "off",
+  },
+}, {
+  // lint surface = first-party code only; vendored/browser bundles and transfer
+  // artifacts are not lintable code (pre-commit OOM'd on public/monaco assets)
+  ignores: [
+    "node_modules/**", ".next/**", "out/**", "build/**", "next-env.d.ts",
+    "examples/**", "skills",
+    "public/**", "upload/**", "download/**", "tool-results/**", "db/**",
+  ]
 }];
 
 export default eslintConfig;

@@ -1,0 +1,24 @@
+# CODEOWNERS — the immune system (S036)
+#
+# Gates cannot be weakened silently during a rushed week: changes to the files
+# that DEFINE quality require owner review.
+#
+# NOTE (S037): the handle below must match the real owner account when the
+# GitHub origin exists (S041). Until then this file documents intent.
+
+# Teaching contracts — weakening a clause weakens the guarantee
+/contracts/ @gorg-deepwire
+
+# Gate implementations — a gate that stops failing is a dead gate
+/tests/ @gorg-deepwire
+/scripts/ @gorg-deepwire
+
+# CI workflows — the factory itself
+/.github/workflows/ @gorg-deepwire
+
+# Educational content — facts come from the course authority, not vibes
+/src/content/ @gorg-deepwire
+
+# Evidence policy artifacts
+/docs/adr/ @gorg-deepwire
+/docs/plan/ @gorg-deepwire

@@ -34,7 +34,8 @@
     "visual:sequence": "node scripts/visual-sequence.mjs",
     "visual:watch": "node scripts/visual-watch.mjs",
     "contracts": "node tests/contracts/run-contracts.mjs",
-    "new:concept": "bun scripts/new-concept.ts"
+    "new:concept": "bun scripts/new-concept.ts",
+    "hooks:install": "simple-git-hooks"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -118,6 +119,7 @@
     "pixelmatch": "^7.2.0",
     "playwright": "^1.62.1",
     "pngjs": "^7.0.0",
+    "simple-git-hooks": "^2.14.0",
     "tailwindcss": "^4",
     "tw-animate-css": "^1.3.5",
     "typescript": "^5"
@@ -130,5 +132,9 @@
     "last 2 iOS versions",
     "last 2 Android versions",
     "not dead"
-  ]
+  ],
+  "simple-git-hooks": {
+    "pre-commit": "bun run lint && bun run typecheck",
+    "pre-push": "bun scripts/scan-smil.mjs && bun scripts/scan-swc-temps.mjs && bun run test:lazy && bun run manifest:gen && git diff --exit-code"
+  }
 }

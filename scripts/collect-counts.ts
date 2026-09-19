@@ -9,6 +9,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { execSync } from "node:child_process";
 
 const ROOT = path.join(import.meta.dir, "..");
 const readJson = (p: string) => JSON.parse(fs.readFileSync(p, "utf8"));
@@ -80,7 +81,7 @@ for (const c of concepts) byModule[c.module] = (byModule[c.module] ?? 0) + 1;
 const counts = {
   generatedAt: new Date().toISOString(),
   head: fs.existsSync(path.join(ROOT, ".git"))
-    ? require("node:child_process").execSync("git rev-parse HEAD", { cwd: ROOT }).toString().trim().slice(0, 7)
+    ? execSync("git rev-parse HEAD", { cwd: ROOT }).toString().trim().slice(0, 7)
     : "nogit",
   concepts: concepts.length,
   conceptsByModule: byModule,

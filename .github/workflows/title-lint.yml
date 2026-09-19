@@ -1,0 +1,35 @@
+name: title-lint
+
+on:
+  pull_request:
+    types: [opened, edited, reopened]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  title:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce Conventional Commit + step id (S035)
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          PAT='^(feat|fix|docs|diet|gates|ci|perf|content|chore|test)(\(.+\))?: S[0-9]+(a|b)?: .+[^.]$'
+          if ! echo "$TITLE" | grep -qE "$PAT"; then
+            echo "✗ PR title does not match the convention:"
+            echo "  ${TITLE}"
+            echo ""
+            echo "  required:  <type>(<scope>)?: S<nnn>[a|b]: <imperative subject>"
+            echo "  types:     feat|fix|docs|diet|gates|ci|perf|content|chore|test"
+            echo "  subject:   ≤ 72 chars, imperative, no trailing period"
+            echo "  examples:  feat(contracts): S085: quad-dynamics causal clauses"
+            echo "             diet(deps): S052: prismaectomy step (a) delete schema"
+            exit 1
+          fi
+          LEN=$(echo -n "$TITLE" | wc -c)
+          if [ "$LEN" -gt 72 ]; then
+            echo "✗ subject too long (${LEN} > 72): keep git log --oneline readable"
+            exit 1
+          fi
+          echo "✓ title ok"

@@ -38,7 +38,8 @@ const COUNT_PATTERNS = [
  * Rows: { pattern: substring, reason } — checked against `file:line` content.
  */
 const ALLOWLIST = [
-  { file: /^AGENTS\.md$/, reason: "historical milestone ledger — NUMBER POLICY note at top covers all rows" },
+  { file: /^AGENTS\.md$/, reason: "thin index — NUMBER POLICY note covers all rows" },
+  { file: /^LEDGER\.md$/, reason: "historical milestone ledger — NUMBER POLICY note at top covers all rows" },
   { file: /^docs\/postmortems\//, reason: "historical narrative — dates and past states are the point" },
   { file: /^src\/content\/ledger-snapshot\.ts$/, reason: "generated file (law: never hand-edit)" },
   { file: /^docs\/baseline\//, reason: "evidence snapshots — must record the past, stale on purpose" },

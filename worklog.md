@@ -468,3 +468,45 @@ Work Log:
 Stage Summary:
 - Deliverable: download/DeepWire-Platform-Report.md — self-contained expert-review dossier; every claim carries a reproduction command; weaknesses disclosed as first-class content (uncommitted gates, drones gate coverage, CI gaps, no field data)
 - No source code touched; report only. Standing recommendation recorded inside the report: P0 housekeeping commit (contracts/docs/scripts), deploy, drones contracts + goldens, doc refresh
+
+---
+Task ID: 13 (checkpoint 1 — session in flight)
+Agent: main (Super Z)
+Task: Execute DEEPWIRE-MASTER-PLAN.md (1,000 steps) on the restored workspace — W0 first.
+
+Work Log:
+- Environment restored from user's zip: NO .git inside (D-001: 48-commit history lost); fresh repo, baseline tagged baseline-2026-09-19 (rewritten 2x: 4698ddf → 2a3e56f after D-005 pollution fix); prod server :3100, dev :3000
+- Playwright chromium installed; prod build green (69 routes); contracts gate 45/45 + 197/197 clauses (drones 0/17 = known F2 gap)
+- S001–S013 rescue & evidence policy COMPLETE (7 commits, 2 tags, clone test green, ADR-0001, tarball backup S003)
+- NEAR-MISS D-006: cleanup glob deleted ~106 untracked evidence dirs → recovered byte-identical from S003 tarball in minutes (drill R3)
+- S014 canonical audit: attempt 3 running — AUDIT_BASE_URL=:3100, HEAD 701205c, 0 violations so far (D-008: earlier attempts hit :3000 dev + lost server to memory pressure)
+- S016–S020: rotation-as-code + LATEST.json + fetch-report.sh + retrieval drills (5ms/17ms) + coverage matrix (honest red) COMPLETE
+- S021–S028 docs truth COMPLETE: counts.json producer, STATUS.generated.md, docs-lint + fixtures + ADR-0002; first catch: quiz 298 ≠ 310 (D-007); stale 45-rot fixed in 6 live files
+- S029–S037 git hardening COMPLETE: .gitattributes, hooks (bit back twice — L2), PR template, title-lint, CODEOWNERS, 3 ADRs, 2 ops runbooks (signing + branch protection = WAITING-HUMAN)
+- S039–S049 file work done: DEEPWIRE-1000.md + PROGRESS.md + MISTAKES.md (seeded) + AGENTS split into LAWS/LEDGER (sync-ledger keeps tutor behavior) + topology diagram + legal template (S046 launch blocker prepared) + deps snapshot (94 vulns, 3 critical = D-009) + secrets sweep clean + ADR-0004 (public/ledger claims verified TRUE)
+- S057–S063 prepared: gates:fast/full wired, session-guard.mjs (tested failing), repo-size tripwire, release-notes.mjs, CHANGELOG 0.9.0-rc1 seed, VERSIONING policy
+
+Stage Summary:
+- 20 commits on rewritten main, HEAD 701205c; all W0 steps through S063 either DONE, prepared (WAITING-HUMAN), or queued behind the running canonical audit
+- Pending in-session: audit completion → S015 gate battery → S050/S051-S056 diet → S064-S070 → wave exit tag baseline-clean
+- Human queue (Appendix E): ADR-0001/0003/0004 sign-off, S003 second copy, S031 signing, S037 protection, S041 mirrors, S046 rights record (LAUNCH BLOCKER)
+
+---
+Task ID: 13 (final — session closed)
+Agent: main (Super Z)
+Task: Execute DEEPWIRE-MASTER-PLAN.md on the restored workspace — W0 (Operation Unkillable) complete to the maximum extent possible without a git remote.
+
+Work Log:
+- W0 executed S001–S070: 35 steps VERIFIED with evidence, 5 WAITING-HUMAN (ADR sign-offs, signing, protection, mirrors, rights record), 3 BLOCKED on S041 remote, diet (S051–S056) + rc tag (S060/S062/S064) + S067 queued next session
+- DOOR-1 EVIDENCE: canonical full-catalog audit 8,928 states / 0 violations in 4,085 s on named SHA 701205c (canonical/701205c/ + MANIFEST.sha256 + LATEST.json); gate battery 12 gates on the same SHA recorded honestly (1 known-gap yellow, 1 blocked, 1 real-red → D-010)
+- Two real defect catches by the new machinery on day one: quiz 310→298 rot (D-007) + 10 unhidden SMIL seam cuts in drones loops never before scanned (D-010 → W3 worklist)
+- Instrument fixes: scan-smil aligned with all three seam-law clauses + mutation fixture; runner records commit SHA + naming law + rotation wiring (first live rotation archived 116 dirs); bun-types fixed all import.meta.dir typecheck noise (now 0 errors)
+- Handbook split: AGENTS.md → LAWS.md (rules) + LEDGER.md (history) + thin index; tutor prompt content preserved; public mirror carries all three
+- Session incidents survived + recorded: D-005 (nested copy purged via filter-branch), D-006 (glob near-loss, tarball restored), D-008 (wrong-port audit + lost server), L2 (hook OOM) — every one with a detector or rule added
+- Dev server :3000 + prod gate server :3100 alive at session end; preview ready
+
+Stage Summary:
+- HEAD 9636d50, 24 commits, tags baseline-2026-09-19 + rescue/contracts-2026-09
+- Wave-0 exit tag baseline-clean DEFERRED (not faked): scan-smil stays red until D-010 triage (W3); everything else green or honestly recorded
+- Next session queue: S051–S056 dependency diet (incl. D-009 vuln fixes) → D-010 seam triage → re-run gates:fast → tag baseline-clean → then W1 (contracts 62/62 + goldens regeneration)
+- Human queue (Appendix E): ADR-0001/0003/0004/0005 sign-offs · S003 second backup copy · S031 signing · S037 branch protection · S041 mirrors (gitleaks first) · S046 drones rights record (LAUNCH BLOCKER)

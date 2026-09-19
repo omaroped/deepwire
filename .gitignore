@@ -66,3 +66,11 @@ tests/visual/sequences/
 upload/workspace-deepwire-extracted/
 upload/workspace-deepwire-compressed.zip
 tool-results/clone-test/
+
+# Evidence policy (ADR-0001): only canonical runs + pointers are tracked;
+# routine report dirs rotate locally and archive to the orphan branch
+tests/audit/reports/*
+!tests/audit/reports/canonical/
+!tests/audit/reports/LATEST.json
+!tests/audit/reports/MANIFEST.sha256
+!tests/audit/reports/EVIDENCE.md

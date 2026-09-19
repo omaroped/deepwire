@@ -1,0 +1,67 @@
+{
+  "concept": "dr-quad-dynamics",
+  "version": 1,
+  "teaches": "Quad movement is speed arithmetic on four motors: adjacent motors counter-rotate, diagonal pairs share direction; equal speeds hover, one side slows to roll, the front pair slows to pitch, and one diagonal speeding against the other yaws",
+  "clauses": [
+    {
+      "id": "rotation-law",
+      "kind": "textPresent",
+      "match": "قانون اتجاه الدوران",
+      "step": 0,
+      "note": "step 1: adjacent motors spin opposite ways"
+    },
+    {
+      "id": "diagonal-pairs",
+      "kind": "textPresent",
+      "match": "القطريتان",
+      "step": 0,
+      "note": "diagonal partners share the same direction"
+    },
+    {
+      "id": "balance",
+      "kind": "textPresent",
+      "match": "التوازن",
+      "step": 1,
+      "note": "step 2: equal speeds = total balance, tuned per motor"
+    },
+    {
+      "id": "roll",
+      "kind": "textPresent",
+      "match": "الرول",
+      "step": 2,
+      "note": "step 3: slow the right side to move right"
+    },
+    {
+      "id": "pitch",
+      "kind": "textPresent",
+      "match": "البيتش",
+      "step": 3,
+      "note": "step 4: front pair slows, the nose tilts forward"
+    },
+    {
+      "id": "yaw",
+      "kind": "textPresent",
+      "match": "الياو",
+      "step": 4,
+      "note": "step 5: one diagonal accelerates against the other to rotate"
+    },
+    {
+      "id": "title-above-law",
+      "kind": "geometry",
+      "a": { "text": "قانون اتجاه الدوران" },
+      "b": { "text": "المحركان المتجاوران" },
+      "rel": "above",
+      "step": 0,
+      "note": "note card stacks title above its line (top-to-bottom reading law)"
+    },
+    {
+      "id": "roll-title-above-line",
+      "kind": "geometry",
+      "a": { "text": "الرول — الحركة الجانبية" },
+      "b": { "text": "محركات اليمين" },
+      "rel": "above",
+      "step": 2,
+      "note": "the roll card stacks its title above the causal line (top-to-bottom reading law)"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "concept": "dr-four-forces",
+  "version": 1,
+  "teaches": "Four forces run the flight: the curved upper wing surface splits the air so pressure gives birth to lift, drag grows with speed and thrust answers it, weight (plus payload) always pulls down, and the V-tail with elevons steers it all",
+  "clauses": [
+    {
+      "id": "air-meets-wing",
+      "kind": "textPresent",
+      "match": "لقاء الهواء",
+      "step": 0,
+      "note": "step 1: the air meets the wing and splits into two streams"
+    },
+    {
+      "id": "curved-top",
+      "kind": "textPresent",
+      "match": "الوجه العلوي مقوّس",
+      "step": 0,
+      "note": "curved top, flat bottom — the wing's asymmetric cross-section"
+    },
+    {
+      "id": "lift-born",
+      "kind": "textPresent",
+      "match": "ولادة الرفع",
+      "step": 1,
+      "note": "step 2: the pressure difference pushes the wing up"
+    },
+    {
+      "id": "drag-vs-thrust",
+      "kind": "textPresent",
+      "match": "السحب يقابل الدفع",
+      "step": 2,
+      "note": "step 3: more speed, more backward drag — thrust answers"
+    },
+    {
+      "id": "weight-payload",
+      "kind": "textPresent",
+      "match": "الوزن والحمولة",
+      "step": 3,
+      "note": "step 4: weight always pulls the aircraft down"
+    },
+    {
+      "id": "vtail-elevons",
+      "kind": "textPresent",
+      "match": "ذيل V والحراشف",
+      "step": 4,
+      "note": "step 5: elevon down, air strikes, nose rises"
+    },
+    {
+      "id": "lift-title-above-line",
+      "kind": "geometry",
+      "a": { "text": "ولادة الرفع" },
+      "b": { "text": "فرق الضغط" },
+      "rel": "above",
+      "step": 1,
+      "note": "the lift card stacks its title above the pressure-split line (top-to-bottom reading law)"
+    }
+  ]
+}

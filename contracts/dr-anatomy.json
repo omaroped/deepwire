@@ -1,0 +1,79 @@
+{
+  "concept": "dr-anatomy",
+  "version": 1,
+  "teaches": "A drone is one system of five: frame, propulsion, power, control, comms — nothing flies alone. Power feeds everyone while the flight controller decides; commands go up, data and video come down on 2.4/5.8 GHz",
+  "clauses": [
+    {
+      "id": "one-system",
+      "kind": "textPresent",
+      "match": "منظومة لا قطعة",
+      "step": 0,
+      "note": "step 1: five zones glow around the aircraft — no part flies alone"
+    },
+    {
+      "id": "five-systems-list",
+      "kind": "textPresent",
+      "match": "النظم الخمسة",
+      "step": 0,
+      "note": "the five subsystems card sits beside the aircraft"
+    },
+    {
+      "id": "frame-and-propulsion",
+      "kind": "textPresent",
+      "match": "الهيكل والدفع",
+      "step": 1,
+      "note": "step 2: frame bones (PLA/carbon) carry, propulsion lifts"
+    },
+    {
+      "id": "pla-material",
+      "kind": "textPresent",
+      "match": "PLA",
+      "step": 1,
+      "note": "frame material chip (Latin-stable)"
+    },
+    {
+      "id": "power-and-control",
+      "kind": "textPresent",
+      "match": "الطاقة والتحكم",
+      "step": 2,
+      "note": "step 3: battery + distribution feed everyone without exception"
+    },
+    {
+      "id": "fc-brain",
+      "kind": "textPresent",
+      "match": "العقل",
+      "step": 2,
+      "note": "the flight controller reads sensors and pilot commands every instant"
+    },
+    {
+      "id": "comms-up-down",
+      "kind": "textPresent",
+      "match": "الاتصالات",
+      "step": 3,
+      "note": "step 4: commands ascend to the RC receiver"
+    },
+    {
+      "id": "band-split",
+      "kind": "textPresent",
+      "match": "2.4GHz",
+      "step": 3,
+      "note": "control on 2.4 GHz, telemetry on 5.8 GHz (Latin-stable)"
+    },
+    {
+      "id": "unit-map",
+      "kind": "textPresent",
+      "match": "خريطة الوحدة",
+      "step": 4,
+      "note": "step 5: the unit map pulses chips in phase order"
+    },
+    {
+      "id": "title-above-systems",
+      "kind": "geometry",
+      "a": { "text": "منظومة لا قطعة" },
+      "b": { "text": "لا يطير أي نظام وحده" },
+      "rel": "above",
+      "step": 0,
+      "note": "note card stacks title above its line (top-to-bottom reading law)"
+    }
+  ]
+}

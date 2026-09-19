@@ -1,0 +1,16 @@
+{
+  "gate": "audit",
+  "status": "VERIFIED",
+  "commit": "701205cae14519c13d435b043369dd07fac5af81",
+  "date": "2026-09-19T17:11:47.003Z",
+  "states": 8928,
+  "violations": 0,
+  "durationSec": 4085.4,
+  "concepts": 62,
+  "langs": [
+    "ar",
+    "en"
+  ],
+  "evidence": "canonical/701205c/report.json (+ report.md), run dir audit-20260919-171147-701205c-pass",
+  "notes": "first canonical run on the restored tree; master plan S014 acceptance: single run, clean tree, 0 violations"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "audit",
+  "dir": "audit-20260919-171147-701205c-pass",
+  "commit": "701205cae14519c13d435b043369dd07fac5af81",
+  "states": 8928,
+  "violations": 0,
+  "durationSec": 4085.4,
+  "generatedAt": "2026-09-19T17:11:47.003Z"
+}

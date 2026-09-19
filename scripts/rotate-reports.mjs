@@ -16,6 +16,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const REPORTS = path.join(__dirname, "..", "tests", "audit", "reports");
 const ARCHIVE = path.join(REPORTS, "archive");

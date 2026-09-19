@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-09-19T15:45:24.609Z",
+  "head": "1a13ae6",
+  "concepts": 62,
+  "conceptsByModule": {
+    "networking": 15,
+    "robotics": 15,
+    "python": 15,
+    "drones": 17
+  },
+  "contentRecords": 62,
+  "quizQuestions": 298,
+  "quizBanks": 62,
+  "guidedScenesBespoke": 61,
+  "guidedScenesFallback": 1,
+  "ambientLoopsBespoke": 61,
+  "ambientLoopsFallback": 1,
+  "contracts": 45,
+  "goldens": 0,
+  "auditStates": null,
+  "auditViolations": null,
+  "auditDir": null,
+  "auditCommit": null,
+  "initialJsKb": null
+}

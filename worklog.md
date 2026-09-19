@@ -510,3 +510,23 @@ Stage Summary:
 - Wave-0 exit tag baseline-clean DEFERRED (not faked): scan-smil stays red until D-010 triage (W3); everything else green or honestly recorded
 - Next session queue: S051–S056 dependency diet (incl. D-009 vuln fixes) → D-010 seam triage → re-run gates:fast → tag baseline-clean → then W1 (contracts 62/62 + goldens regeneration)
 - Human queue (Appendix E): ADR-0001/0003/0004/0005 sign-offs · S003 second backup copy · S031 signing · S037 branch protection · S041 mirrors (gitleaks first) · S046 drones rights record (LAUNCH BLOCKER)
+
+---
+Task ID: 14
+Agent: main (Super Z)
+Task: Get the user's preview visible, then continue the DEEPWIRE-1000 queue (D-010 → W0 exit → S051–S056 diet → W1 F2) until blocked or done.
+
+Work Log:
+- Verified the workspace + dev server state; served preview confirmed (all 52 registered concept routes + / + /audit + /offline = HTTP 200, Arabic RTL title correct)
+- D-010 triage: fixed all 10 drones SMIL seams with law-faithful choreography (Timed-window resets for dr-types glide/VTOL fades; beam+needle rebound beat for dr-propulsion-choice; draw→hold→erase routes for dr-gcs loop+scene) → scan-smil 0 FINDINGS / 364 elements
+- D-011: freshness-gate instrument fixed (concept-manifest generator made deterministic — wall-clock generatedAt removed); first live run of the gate caught stale search index (+1,126 lines of missing drones terms) + LEDGER mirror 36 lines behind
+- gates:fast green end-to-end on clean tree → tag `baseline-clean` → Wave 0 CLOSED (S069 VERIFIED, PROGRESS+LEDGER updated)
+- S051–S056 quarantine diet: per-package evidence census (knip unavailable — manual rg census documented) → 50 dead deps removed (prisma stack, next-auth incl. D-009 criticals, 25 radix, 23 others), 47 ui scaffold files + use-toast + dead tailwind.config.ts deleted; node_modules 1.3G→1.1G; ESLint no-restricted-imports tripwire mutation-proven; initial JS 189.1KB ≤ 200 PASS; architecture.md verified ghost-free
+- W1 F2: authored 17/17 drones teaching contracts (344 total clauses across 62 concepts, all PASS on :3100); loopWindow/loopOrder lock the D-010-fixed choreography; Latin-stable tokens carry the numeric laws (2:1, 10000 mAh @ 21 A, 2.4/5.8 GHz, ESC 80–100A)
+- Playwright chromium headless shell reinstalled after dependency churn; dev server restarted post-diet; all concept routes re-verified 200
+
+Stage Summary:
+- 19 commits this session, HEAD at the W1-F2 docs commit; tags: baseline-clean (new)
+- Machine state: dev :3000 (preview live), prod standalone :3100 (gate target)
+- Doors status: Door 1 CLOSED (W0) · Door 2 guarantee now true for all 62 concepts (F2 closed; goldens regeneration still queued in W1) · Door 3 (W3) unchanged
+- Next queue: W1 remainder (goldens regeneration for 62 concepts, D-009 Next AVIF bump, W1 close-out) · W3 motion constitution · human queue unchanged (mirrors S041, rights record S046 = launch blocker)

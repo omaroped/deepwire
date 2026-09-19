@@ -1,0 +1,65 @@
+{
+  "concept": "dr-flight-controller",
+  "version": 1,
+  "teaches": "The FC is a microcontroller brain (Arduino-class MCU with built-in sensors) performing four jobs every second — translate commands, position, altitude, autonomy; gyroscope measures rotation rates, barometer and magnetometer add altitude and heading; form factor follows the airframe",
+  "clauses": [
+    {
+      "id": "the-brain",
+      "kind": "textPresent",
+      "match": "العقل: مايكرو كنترولر",
+      "step": 0,
+      "note": "step 1: board, MCU, layer stack — the brain named"
+    },
+    {
+      "id": "arduino-class",
+      "kind": "textPresent",
+      "match": "Arduino",
+      "step": 0,
+      "note": "the MCU is Arduino-class (Latin-stable)"
+    },
+    {
+      "id": "four-functions",
+      "kind": "textPresent",
+      "match": "الوظائف الأربع",
+      "step": 1,
+      "note": "step 2: commands, position, altitude, autonomy — four jobs per second"
+    },
+    {
+      "id": "motion-sensors",
+      "kind": "textPresent",
+      "match": "حساسات الحركة",
+      "step": 2,
+      "note": "step 3: the gyroscope measures rotation rate on the axes"
+    },
+    {
+      "id": "faster-than-observation",
+      "kind": "textPresent",
+      "match": "تصحيح أسرع من الملاحظة",
+      "step": 2,
+      "note": "correction runs faster than any human can observe"
+    },
+    {
+      "id": "altitude-position",
+      "kind": "textPresent",
+      "match": "حساسات الارتفاع والموقع",
+      "step": 3,
+      "note": "step 4: barometer for pressure, magnetometer for heading"
+    },
+    {
+      "id": "forms",
+      "kind": "textPresent",
+      "match": "الأنواع والاختيار",
+      "step": 4,
+      "note": "step 5: square for copters, rectangular for hybrids; the sensor count is the last balance"
+    },
+    {
+      "id": "brain-title-above",
+      "kind": "geometry",
+      "a": { "text": "العقل: مايكرو كنترولر" },
+      "b": { "text": "قلب FC" },
+      "rel": "above",
+      "step": 0,
+      "note": "brain card stacks title above its line (top-to-bottom reading law)"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "concept": "dr-control-modes",
+  "version": 1,
+  "teaches": "Three command sources fly one aircraft: manual sticks respond instantly (~0 latency), the autonomous mode climbs a plan from the ground station while readings descend (tens of km), and the programmed mode runs pre-written code on a companion board with no external link — the comparison table closes it",
+  "clauses": [
+    {
+      "id": "three-sources",
+      "kind": "textPresent",
+      "match": "ثلاثة مصادر للأوامر",
+      "step": 0,
+      "note": "step 1: remote in hand, ground station, code card"
+    },
+    {
+      "id": "manual-instant",
+      "kind": "textPresent",
+      "match": "اليدوي: استجابة فورية",
+      "step": 1,
+      "note": "step 2: the stick moves, the aircraft tilts the same instant"
+    },
+    {
+      "id": "zero-latency",
+      "kind": "textPresent",
+      "match": "زمن استجابة ≈0",
+      "step": 1,
+      "note": "manual latency tag: approximately zero"
+    },
+    {
+      "id": "autonomous-plan",
+      "kind": "textPresent",
+      "match": "الذاتي: خطة وتليترية",
+      "step": 2,
+      "note": "step 3: the route ascends from the station, the readings descend"
+    },
+    {
+      "id": "tens-of-km",
+      "kind": "textPresent",
+      "match": "عشرات كم",
+      "step": 2,
+      "note": "the ground-station link reaches tens of kilometers"
+    },
+    {
+      "id": "programmed-code",
+      "kind": "textPresent",
+      "match": "المبرمج: كود مسبق",
+      "step": 3,
+      "note": "step 4: code descends to a companion board beside the flight board"
+    },
+    {
+      "id": "no-link-tag",
+      "kind": "textPresent",
+      "match": "لا اتصال خارجي",
+      "step": 3,
+      "note": "the programmed mode needs no external link"
+    },
+    {
+      "id": "mission-code",
+      "kind": "textPresent",
+      "match": "MISSION CODE",
+      "step": 3,
+      "note": "the code card's Latin token on stage"
+    },
+    {
+      "id": "comparison-table",
+      "kind": "textPresent",
+      "match": "مقارنة",
+      "step": 4,
+      "note": "step 5 closes with the three-way comparison"
+    },
+    {
+      "id": "manual-title-above",
+      "kind": "geometry",
+      "a": { "text": "اليدوي: استجابة فورية" },
+      "b": { "text": "العصا تتحرك" },
+      "rel": "above",
+      "step": 1,
+      "note": "manual card stacks title above its line (top-to-bottom reading law)"
+    }
+  ]
+}

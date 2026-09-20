@@ -18,9 +18,17 @@
    Diff images for drifted frames land in tests/visual/diffs/
    so the failure is SEEN, not just counted.
 
+   S103: selection, frame naming and the frame matrix come from
+   scripts/visual-matrix.mjs (ONE definition shared with the
+   capture engine — there is no "must mirror" copy anymore). The
+   capture contract itself (audit route, __AUDIT_MOUNTED gate,
+   fonts.ready → SMIL freeze → settle → 0-violation state) lives
+   there too, documented once.
+
    Usage:
      bun run visual:regress                     # full matrix
-     node scripts/visual-regress.mjs --concepts=dns,tls
+     node scripts/visual-regress.mjs --module=drones
+     node scripts/visual-regress.mjs --only=dns,tls
      node scripts/visual-regress.mjs --promote  # accept drift → golden
    Env: AUDIT_BASE_URL (default http://localhost:3100)
    ============================================================ */
@@ -38,27 +46,16 @@ const BASE_URL = process.env.AUDIT_BASE_URL || "http://localhost:3100";
    fingerprint before spending a capture, and forwards --unpinned. */
 const { assertPinnedOrFlag } = await import("./render-env.mjs");
 
+/* S103: selection + frame matrix — ONE shared definition. */
+const { loadManifest, selectConcepts, buildFrames } = await import("./visual-matrix.mjs");
+
 /* pixel-truth layer */
 const pixelmatch = require("pixelmatch").default ?? require("pixelmatch");
 const { PNG } = require("pngjs");
 
 /* ---------- CLI ---------- */
 const argv = process.argv.slice(2);
-const flag = (name) => argv.find((a) => a.startsWith(`--${name}=`));
-const val = (name, dflt) => {
-  const f = flag(name);
-  return f ? f.split("=").slice(1).join("=") : dflt;
-};
 const PROMOTE = argv.includes("--promote");
-/* S100: selection is manifest-driven ONLY — filters compose, no hand-kept
-   concept list exists anywhere. `--module=` filters by manifest module;
-   `--only=` / `--concepts=` pin explicit ids (alias of each other). */
-const MODULE = flag("module") ? val("module") : null;
-const EXPLICIT = (flag("only") ? val("only") : flag("concepts") ? val("concepts") : null);
-const LANGS = val("langs", "ar,en").split(",");
-const THEMES = val("themes", "paper,terminal").split(",");
-const GUIDED_TS = val("guided-ts", "0.5").split(",").map(Number);
-const LOOP_FRACTIONS = val("loop-fractions", "0.1,0.35,0.6,0.85").split(",").map(Number);
 
 /* per-pixel YIQ distance threshold — small enough to catch a 2px
    label shift, loose enough to survive AA rasterization variance
@@ -68,66 +65,21 @@ const MATCH_THRESHOLD = Number(val("pixelThreshold", "0.1"));
    Calibrated: identical-machine re-capture measures ~0.00–0.02%. */
 const NOISE_FLOOR = Number(val("noise", "0.0015"));
 
+function flag(name) {
+  return argv.find((a) => a.startsWith(`--${name}=`));
+}
+function val(name, dflt) {
+  const f = flag(name);
+  return f ? f.split("=").slice(1).join("=") : dflt;
+}
+
 const GOLDENS = path.resolve(__dirname, "../tests/visual/goldens");
 const CURRENT = path.resolve(__dirname, "../tests/visual/current");
 const DIFFS = path.resolve(__dirname, "../tests/visual/diffs");
 
-/* ---------- manifest auto-discovery ---------- */
-const MANIFEST_PATH = path.resolve(__dirname, "../tests/audit/concept-manifest.json");
-if (!fs.existsSync(MANIFEST_PATH)) {
-  console.error("✗ concept-manifest.json missing — run bun run manifest:gen");
-  process.exit(2);
-}
-const MANIFEST = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
-const MODULES = [...new Set(MANIFEST.concepts.map((c) => c.module))];
-if (MODULE && !MODULES.includes(MODULE)) {
-  console.error(`✗ unknown module '${MODULE}' — manifest modules: ${MODULES.join(", ")}`);
-  process.exit(2);
-}
-let CONCEPTS = MANIFEST.concepts.map((c) => c.id);
-if (MODULE) CONCEPTS = CONCEPTS.filter((id) => MANIFEST.concepts.find((c) => c.id === id).module === MODULE);
-if (EXPLICIT) {
-  const wanted = EXPLICIT.split(",");
-  const unknown = wanted.filter((id) => !CONCEPTS.includes(id));
-  if (unknown.length) {
-    console.error(`✗ --only/--concepts ids not in the ${MODULE ? MODULE + " module " : "manifest"}: ${unknown.join(", ")}`);
-    process.exit(2);
-  }
-  CONCEPTS = wanted;
-}
-if (!CONCEPTS.length) {
-  console.error("✗ concept selection is empty — nothing to regress");
-  process.exit(2);
-}
-const STEP_COUNTS = Object.fromEntries(MANIFEST.concepts.map((c) => [c.id, c.steps]));
-const LOOP_PERIODS = Object.fromEntries(MANIFEST.concepts.map((c) => [c.id, c.loopPeriodSec ?? 12]));
-function loopPhasesFor(concept) {
-  const period = LOOP_PERIODS[concept] ?? 12;
-  return LOOP_FRACTIONS.map((f) => Math.round(period * f * 100) / 100);
-}
-
-/* ---------- frame matrix (must mirror visual-capture.mjs) ---------- */
-function frameName(concept, kind, lang, theme, extra) {
-  if (kind === "guided") {
-    const t = String(extra.stepT).replace("0.", "t").replace(".", "p");
-    return `${concept}/guided-${lang}-${theme}-s${extra.step}-${t === "0" ? "t0" : t.startsWith("t") ? t : "t" + t}`;
-  }
-  const p = String(extra.phase).replace(".", "p");
-  return `${concept}/loop-${lang}-${theme}-p${p}`;
-}
-
-const frames = [];
-for (const concept of CONCEPTS) {
-  const steps = STEP_COUNTS[concept] ?? 5;
-  for (const lang of LANGS) {
-    for (const theme of THEMES) {
-      for (let step = 0; step < steps; step++) {
-        for (const stepT of GUIDED_TS) frames.push(frameName(concept, "guided", lang, theme, { step, stepT }));
-      }
-      for (const phase of loopPhasesFor(concept)) frames.push(frameName(concept, "loop", lang, theme, { phase }));
-    }
-  }
-}
+const MANIFEST = loadManifest();
+const { MODULE, EXPLICIT, CONCEPTS } = selectConcepts(MANIFEST);
+const { frames } = buildFrames(MANIFEST, CONCEPTS);
 
 /* ---------- capture (reuses the golden engine) ---------- */
 const { spawnSync } = require("node:child_process");
@@ -144,10 +96,10 @@ const capArgs = [
   path.resolve(__dirname, "visual-capture.mjs"),
   "--current",
   `--concepts=${CONCEPTS.join(",")}`,
-  `--langs=${LANGS.join(",")}`,
-  `--themes=${THEMES.join(",")}`,
-  `--guided-ts=${GUIDED_TS.join(",")}`,
-  `--loop-fractions=${LOOP_FRACTIONS.join(",")}`,
+  `--langs=${val("langs", "ar,en")}`,
+  `--themes=${val("themes", "paper,terminal")}`,
+  `--guided-ts=${val("guided-ts", "0.5")}`,
+  `--loop-fractions=${val("loop-fractions", "0.1,0.35,0.6,0.85")}`,
   ...(argv.includes("--unpinned") ? ["--unpinned"] : []),
 ];
 const cap = spawnSync(capArgs[0], capArgs.slice(1), { stdio: "inherit", env: { ...process.env, AUDIT_BASE_URL: BASE_URL } });
@@ -161,13 +113,12 @@ fs.rmSync(DIFFS, { recursive: true, force: true });
 fs.mkdirSync(DIFFS, { recursive: true });
 
 const results = [];
-let missing = 0;
-for (const name of frames) {
+for (const frame of frames) {
+  const name = frame.name;
   const goldenPath = path.join(GOLDENS, name + ".png");
   const currentPath = path.join(CURRENT, name + ".png");
 
   if (!fs.existsSync(goldenPath)) {
-    missing++;
     results.push({ frame: name, status: "missing-golden", ratio: null });
     if (PROMOTE && fs.existsSync(currentPath)) {
       fs.mkdirSync(path.dirname(goldenPath), { recursive: true });

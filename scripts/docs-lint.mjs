@@ -40,6 +40,7 @@ const COUNT_PATTERNS = [
 const ALLOWLIST = [
   { file: /^AGENTS\.md$/, reason: "thin index — NUMBER POLICY note covers all rows" },
   { file: /^LEDGER\.md$/, reason: "historical milestone ledger — NUMBER POLICY note at top covers all rows" },
+  { file: /^docs\/drones-concepts\.md$/, reason: "17 = the drones-module count (manifest slice), generated+asserted by scripts/gen-drones-doc.ts which throws unless exactly 17; not the catalog total" },
   { file: /^docs\/postmortems\//, reason: "historical narrative — dates and past states are the point" },
   { file: /^src\/content\/ledger-snapshot\.ts$/, reason: "generated file (law: never hand-edit)" },
   { file: /^docs\/baseline\//, reason: "evidence snapshots — must record the past, stale on purpose" },

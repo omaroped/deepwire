@@ -530,3 +530,21 @@ Stage Summary:
 - Machine state: dev :3000 (preview live), prod standalone :3100 (gate target)
 - Doors status: Door 1 CLOSED (W0) · Door 2 guarantee now true for all 62 concepts (F2 closed; goldens regeneration still queued in W1) · Door 3 (W3) unchanged
 - Next queue: W1 remainder (goldens regeneration for 62 concepts, D-009 Next AVIF bump, W1 close-out) · W3 motion constitution · human queue unchanged (mirrors S041, rights record S046 = launch blocker)
+
+---
+Task ID: PREVIEW-FIX
+Agent: main (Super Z)
+Task: User reported preview panel showing nothing / no running instance. Diagnose and fix.
+
+Work Log:
+- Diagnosis: container rebooted 2026-09-19T23:38Z; boot chain (start.sh -> .zscripts/dev.sh) ran but DIED at `bun run db:push` (script missing from package.json) due to `set -euo pipefail` -> dev server never started at boot -> Caddy (:81 -> :3000) proxied to nothing -> empty preview.
+- Confirmed sandbox reaper kills all session-spawned processes between tool invocations (even setsid-disowned), so the dev server can only persist when started by the platform boot chain.
+- Fix 1: package.json — added `"db:push": "echo '[db:push] DeepWire uses no server database...'"` (project is static content + localStorage, no Prisma).
+- Fix 2: .zscripts/dev.sh — made `bun install` and `bun run db:push` non-fatal (warn + continue) so no early step can ever abort the boot chain again.
+- End-to-end verification: ran the exact boot chain in-session — bun install OK, db:push OK, dev server ready, health check passed.
+- Browser verification (agent-browser): home renders full RTL Arabic UI (hero "تقنية تُرى، لا تُقرأ فحسب", 4 module tabs, journey with all concept cards, theme/lang toggles) — ZERO page errors; deep link ?m=networking&c=ip-address&mode=guided opens the concept overlay with guided player (0/5 steps), camera stage, zoom cluster, terminal frame deepwire://networking/ip-address/visualizer.
+- Evidence screenshots: download/deepwire-home-preview.png, download/deepwire-concept-preview.png.
+
+Stage Summary:
+- Root cause of empty preview eliminated (db:push boot failure). After the next container restart, the platform boot chain auto-starts the dev server permanently and the preview will work without any manual steps.
+- No application code changed — purely infrastructure/boot fix.

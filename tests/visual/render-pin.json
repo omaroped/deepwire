@@ -1,0 +1,21 @@
+{
+  "recordedAt": "2026-09-20T22:08:40.907Z",
+  "note": "Fingerprint of the pinned visual renderer. Capture/regress verify against this; see scripts/render-env.mjs. Docker transport: docker/render/Dockerfile.",
+  "fingerprint": {
+    "node": "v24.21.0",
+    "playwright": "1.62.1",
+    "chromium": "1234",
+    "launchArgs": [
+      "--force-color-profile=srgb",
+      "--disable-lcd-text",
+      "--disable-font-subpixel-positioning",
+      "--font-render-hinting=none",
+      "--use-gl=swiftshader"
+    ],
+    "viewport": {
+      "width": 1100,
+      "height": 800
+    },
+    "deviceScaleFactor": 1
+  }
+}

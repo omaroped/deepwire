@@ -34,6 +34,10 @@ const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BASE_URL = process.env.AUDIT_BASE_URL || "http://localhost:3100";
 
+/* S101: the pinned renderer as code — regress checks the environment
+   fingerprint before spending a capture, and forwards --unpinned. */
+const { assertPinnedOrFlag } = await import("./render-env.mjs");
+
 /* pixel-truth layer */
 const pixelmatch = require("pixelmatch").default ?? require("pixelmatch");
 const { PNG } = require("pngjs");
@@ -131,6 +135,9 @@ console.log(`\n▶ visual regression — ${frames.length} frames vs committed go
 console.log(`  selection: ${MODULE ? `module=${MODULE} · ` : ""}${EXPLICIT ? "only=" + EXPLICIT : "full manifest"} — ${CONCEPTS.length} concepts`);
 console.log(`  pixelmatch threshold ${MATCH_THRESHOLD} · noise floor ${(NOISE_FLOOR * 100).toFixed(2)}%${PROMOTE ? " · PROMOTE MODE" : ""}\n`);
 
+/* S101/S115: refuse an environment that disagrees with render-pin.json */
+await assertPinnedOrFlag(argv, "visual-regress");
+
 /* capture current frames into tests/visual/current/ */
 const capArgs = [
   process.execPath,
@@ -141,6 +148,7 @@ const capArgs = [
   `--themes=${THEMES.join(",")}`,
   `--guided-ts=${GUIDED_TS.join(",")}`,
   `--loop-fractions=${LOOP_FRACTIONS.join(",")}`,
+  ...(argv.includes("--unpinned") ? ["--unpinned"] : []),
 ];
 const cap = spawnSync(capArgs[0], capArgs.slice(1), { stdio: "inherit", env: { ...process.env, AUDIT_BASE_URL: BASE_URL } });
 if (cap.status !== 0) {

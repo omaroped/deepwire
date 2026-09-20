@@ -41,6 +41,10 @@ const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BASE_URL = process.env.AUDIT_BASE_URL || "http://localhost:3100";
 
+/* S101: every rendering-relevant constant lives in render-env.mjs — the
+   pinned renderer as code. This script may not pick its own flags. */
+const { launchOptions, contextOptions, assertPinnedOrFlag } = await import("./render-env.mjs");
+
 /* ---------- CLI ---------- */
 const argv = process.argv.slice(2);
 const flag = (name) => argv.find((a) => a.startsWith(`--${name}=`));
@@ -141,10 +145,7 @@ const OUT_ROOT = CURRENT
 
 /* ---------- worker ---------- */
 async function shoot(browser, task, results) {
-  const ctx = await browser.newContext({
-    viewport: { width: 1100, height: 800 },
-    deviceScaleFactor: 1,
-  });
+  const ctx = await browser.newContext(contextOptions());
   const page = await ctx.newPage();
   const rec = { ...task, file: frameName(task.concept, task.kind, task.lang, task.theme, task.kind === "guided" ? { step: task.step, stepT: task.stepT } : { phase: task.phase }) };
   try {
@@ -184,8 +185,12 @@ try {
   process.exit(2);
 }
 
+/* S101/S115: refuse an environment that disagrees with the committed
+   render-pin.json — an unpinned golden run manufactures false confidence. */
+await assertPinnedOrFlag(argv, "visual-capture");
+
 const t0 = Date.now();
-const browser = await chromium.launch();
+const browser = await chromium.launch(launchOptions());
 const results = [];
 const queue = [...tasks];
 let done = 0;

@@ -145,8 +145,8 @@ function StepRule({ labels }: { labels: Record<string, string> }) {
         <Lbl x={735} y={284} size={11.5} fill="var(--ink-3)">
           kg
         </Lbl>
-        {/* the needle resting at 4 — double */}
-        <line x1={700} y1={296} x2={776} y2={296} stroke="var(--net-green)" strokeWidth={3.4} strokeLinecap="round" />
+        {/* the needle resting at 4 — double (S090: classed for the contract) */}
+        <line x1={700} y1={296} x2={776} y2={296} stroke="var(--net-green)" strokeWidth={3.4} strokeLinecap="round" className="thrust-needle" />
         <circle cx={776} cy={296} r={5} fill="var(--net-green)" />
         <Lbl x={735} y={458} size={12.5} weight={700} fill="var(--net-green)">
           {labels.thrustTxt}
@@ -154,6 +154,10 @@ function StepRule({ labels }: { labels: Record<string, string> }) {
       </g>
       {/* the hovering quad — motors at half power */}
       <QuadTop x={430} y={252} arm={70} motorSpeeds={[0.5, 0.5, 0.5, 0.5]} bodyLabel={labels.gaugeLabel} />
+      {/* S090: the per-motor share of the 2:1 law — 4 kg total across 4 rotors */}
+      <Lbl x={585} y={300} size={12.5} weight={700} fill="var(--net-green)" className="per-motor-law">
+        {"4 × 1 kg"}
+      </Lbl>
       {/* the 2:1 ratio chip */}
       <Chip x={430} y={420} label={labels.chipRatio} color="var(--net-amber)" fontSize={15} h={36} w={80} />
       <Lbl x={430} y={462} size={12.5} fill="var(--ink-3)">

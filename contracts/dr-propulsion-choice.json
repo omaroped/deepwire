@@ -1,6 +1,6 @@
 {
   "concept": "dr-propulsion-choice",
-  "version": 1,
+  "version": 2,
   "teaches": "Propulsion is chosen backwards from weight: budget the grams first, then apply the 2:1 thrust-to-weight law (hover at half power leaves maneuver margin), balance KV against propeller size, and read the datasheet — bigger props pull more current",
   "clauses": [
     {
@@ -85,6 +85,89 @@
       },
       "step": 1,
       "note": "the displayed thrust must equal the 2:1 rule applied to the displayed weight — a gauge reading 1.99 or 2.1 can never ship (S078)"
+    },
+    {
+      "id": "auw-total-law",
+      "kind": "readoutEquals",
+      "match": {
+        "text": "≈ 2 kg"
+      },
+      "expr": "(frameG + battG) / kgG",
+      "consts": {
+        "frameG": 500,
+        "battG": 1500,
+        "kgG": 1000
+      },
+      "step": 0,
+      "note": "S090: the AUW total must equal the component sum (500 g frame + 1500 g battery = 2 kg) — the budget estimate that feeds the gauge"
+    },
+    {
+      "id": "weight-block-present",
+      "kind": "textPresent",
+      "match": "2 kg",
+      "step": 1,
+      "note": "S090: the gauge's weight input is on stage as its own block"
+    },
+    {
+      "id": "needle-passes-3mark",
+      "kind": "geometry",
+      "a": {
+        "cls": "thrust-needle"
+      },
+      "b": {
+        "text": "3",
+        "exact": true
+      },
+      "rel": "above",
+      "gap": 0,
+      "step": 1,
+      "note": "S090: the needle rests at the 4 mark (2.00 = pass), fully above the 3 mark — the pass branch of the 2.0 threshold"
+    },
+    {
+      "id": "per-motor-share",
+      "kind": "readoutEquals",
+      "match": {
+        "cls": "per-motor-law"
+      },
+      "expr": "(weight * ratio) / motors",
+      "consts": {
+        "weight": 2,
+        "ratio": 2,
+        "motors": 4
+      },
+      "step": 1,
+      "note": "S090: total thrust = 4 × per-motor — the readout's trailing number must equal (2 kg × 2) ÷ 4 = 1 kg per rotor"
+    },
+    {
+      "id": "ratio-chain",
+      "kind": "textOrder",
+      "texts": [
+        "قاعدة الضعف 2:1",
+        {
+          "text": "2:1",
+          "exact": true
+        },
+        "التحويم عند نصف القدرة"
+      ],
+      "axis": "y",
+      "step": 1,
+      "note": "S090: the 2:1 law title → the ratio chip → the hover-margin consequence, read top-to-bottom"
+    },
+    {
+      "id": "budget-en",
+      "kind": "textPresent",
+      "match": "The weight budget",
+      "lang": "en",
+      "step": 0,
+      "note": "S090: EN mirror — the budget card"
+    },
+    {
+      "id": "rule-en",
+      "kind": "textPresent",
+      "match": "The 2:1 rule",
+      "lang": "en",
+      "step": 1,
+      "note": "S090: EN mirror — the rule card"
     }
   ]
 }

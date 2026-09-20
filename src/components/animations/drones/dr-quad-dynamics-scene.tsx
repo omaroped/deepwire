@@ -119,14 +119,18 @@ function StepBalance({ labels, stepT }: { labels: Record<string, string>; stepT?
 function StepRoll({ labels, stepT }: { labels: Record<string, string>; stepT?: number }) {
   const t = stepT ?? 1;
   const slide = 26 + t * 90;
-  const speeds: Speeds = [0.85, 0.35, 0.35, 0.85];
+  /* S085: the response follows the command — speeds interpolate from the
+     hover baseline toward the roll law as the command ramps (cause grows
+     before effect), so the arrow/tilt stay monotonic with the difference */
+  const k = Math.max(0, Math.min(1, t));
+  const speeds: Speeds = [0.55 + k * 0.3, 0.55 - k * 0.2, 0.55 - k * 0.2, 0.55 + k * 0.3];
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
-      <QuadTop x={480 + slide} y={258} arm={86} motorSpeeds={speeds} labels color={DR_ACCENT} tilt={{ x: 14, y: 0 }} />
-      {/* motion arrow pointing right */}
+      <QuadTop x={480 + slide} y={258} arm={86} motorSpeeds={speeds} labels color={DR_ACCENT} tilt={{ x: 14 * k, y: 0 }} />
+      {/* motion arrow pointing right — length encodes the speed difference */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, ...DR_EASE }}>
-        <path d="M 300 258 L 350 258" stroke="var(--net-amber)" strokeWidth={3.5} strokeLinecap="round" />
-        <path d="M 350 258 l -11 -7 v 14 Z" fill="var(--net-amber)" />
+        <path d={`M 300 258 L ${350 + 40 * k} 258`} stroke="var(--net-amber)" strokeWidth={3.5} strokeLinecap="round" className="roll-arrow-shaft" />
+        <path d={`M ${350 + 40 * k} 258 l -11 -7 v 14 Z`} fill="var(--net-amber)" />
         <Lbl x={325} y={236} size={13} weight={700} fill="var(--net-amber)">
           {labels.rollDir}
         </Lbl>
@@ -144,14 +148,16 @@ function StepRoll({ labels, stepT }: { labels: Record<string, string>; stepT?: n
 function StepPitch({ labels, stepT }: { labels: Record<string, string>; stepT?: number }) {
   const t = stepT ?? 1;
   const slide = 26 + t * 90;
-  const speeds: Speeds = [0.35, 0.35, 0.85, 0.85];
+  /* S085: same command→response ramp as the roll step, pitch law */
+  const k = Math.max(0, Math.min(1, t));
+  const speeds: Speeds = [0.55 - k * 0.2, 0.55 - k * 0.2, 0.55 + k * 0.3, 0.55 + k * 0.3];
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
-      <QuadTop x={480} y={262 + slide} arm={86} motorSpeeds={speeds} labels color={DR_ACCENT} tilt={{ y: 14 }} />
-      {/* motion arrow pointing forward (up) */}
+      <QuadTop x={480} y={262 + slide} arm={86} motorSpeeds={speeds} labels color={DR_ACCENT} tilt={{ y: 14 * k }} />
+      {/* motion arrow pointing forward (up) — length encodes the difference */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, ...DR_EASE }}>
-        <path d="M 480 448 L 480 398" stroke="var(--net-amber)" strokeWidth={3.5} strokeLinecap="round" />
-        <path d="M 480 398 l -7 11 h 14 Z" fill="var(--net-amber)" />
+        <path d={`M 480 448 L 480 ${398 - 40 * k}`} stroke="var(--net-amber)" strokeWidth={3.5} strokeLinecap="round" className="pitch-arrow-shaft" />
+        <path d={`M 480 ${398 - 40 * k} l -7 11 h 14 Z`} fill="var(--net-amber)" />
         <Lbl x={620} y={420} size={13} weight={700} fill="var(--net-amber)">
           {labels.pitchDir}
         </Lbl>

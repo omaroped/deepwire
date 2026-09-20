@@ -1,6 +1,6 @@
 {
   "concept": "dr-quad-dynamics",
-  "version": 1,
+  "version": 2,
   "teaches": "Quad movement is speed arithmetic on four motors: adjacent motors counter-rotate, diagonal pairs share direction; equal speeds hover, one side slows to roll, the front pair slows to pitch, and one diagonal speeding against the other yaws",
   "clauses": [
     {
@@ -62,6 +62,143 @@
       "rel": "above",
       "step": 2,
       "note": "the roll card stacks its title above the causal line (top-to-bottom reading law)"
+    },
+    {
+      "id": "roll-causal-order",
+      "kind": "textOrder",
+      "texts": [
+        "الرول — الحركة الجانبية",
+        "لتتحرك الطائرة يمينًا",
+        "وترتفع سرعة محركات اليسار",
+        { "text": "يمين", "exact": true }
+      ],
+      "axis": "y",
+      "step": 2,
+      "note": "S085: command → motor-speed change → attitude change, cause before effect on the page (title → right motors slow → left motors rise → the motion arrow)"
+    },
+    {
+      "id": "pitch-causal-order",
+      "kind": "textOrder",
+      "texts": [
+        "البيتش — للأمام",
+        "المحركان الأماميان يتباطآن",
+        "الخلفان يتسارعان",
+        { "text": "أمام", "exact": true }
+      ],
+      "axis": "y",
+      "step": 3,
+      "note": "S085: front motors slow (cause) → rear pair rises equally → nose forward (effect), read top-to-bottom"
+    },
+    {
+      "id": "yaw-causal-order",
+      "kind": "textOrder",
+      "texts": [
+        "الياو — الدوران",
+        "قطري واحد يتسارع",
+        "فرق العزم يدير الجسم"
+      ],
+      "axis": "y",
+      "step": 4,
+      "note": "S085: the diagonal speeds up (cause) → torque difference spins the body (effect)"
+    },
+    {
+      "id": "roll-arrow-grows",
+      "kind": "stepMonotonic",
+      "match": { "cls": "roll-arrow-shaft" },
+      "measure": "w",
+      "dir": "nonDecreasing",
+      "step": 2,
+      "tol": 1.5,
+      "note": "S085: the roll arrow lengthens monotonically as the command (and with it the speed difference) ramps — response magnitude follows cause magnitude"
+    },
+    {
+      "id": "pitch-arrow-grows",
+      "kind": "stepMonotonic",
+      "match": { "cls": "pitch-arrow-shaft" },
+      "measure": "h",
+      "dir": "nonDecreasing",
+      "step": 3,
+      "tol": 1.5,
+      "note": "S085: the pitch arrow lengthens monotonically with the command ramp — same law, forward axis"
+    },
+    {
+      "id": "yaw-golden-rule-label",
+      "kind": "textPresent",
+      "match": "القاعدة الذهبية",
+      "step": 4,
+      "note": "S085: the interactive lab names the golden rule"
+    },
+    {
+      "id": "yaw-golden-rule-value",
+      "kind": "textPresent",
+      "match": "Δ+ = Δ−",
+      "step": 4,
+      "note": "S085: the lab shows the rule itself — equal increase, equal decrease"
+    },
+    {
+      "id": "fam-title-en",
+      "kind": "textPresent",
+      "match": "The rotation law",
+      "lang": "en",
+      "step": 0,
+      "note": "S085: EN mirror — the rotation law note"
+    },
+    {
+      "id": "balance-en",
+      "kind": "textPresent",
+      "match": "Balance",
+      "lang": "en",
+      "step": 1,
+      "note": "S085: EN mirror — the balance card"
+    },
+    {
+      "id": "roll-en",
+      "kind": "textPresent",
+      "match": "Roll — lateral motion",
+      "lang": "en",
+      "step": 2,
+      "note": "S085: EN mirror — the roll card"
+    },
+    {
+      "id": "pitch-en",
+      "kind": "textPresent",
+      "match": "Pitch — forward",
+      "lang": "en",
+      "step": 3,
+      "note": "S085: EN mirror — the pitch card"
+    },
+    {
+      "id": "yaw-en",
+      "kind": "textPresent",
+      "match": "Yaw — rotation",
+      "lang": "en",
+      "step": 4,
+      "note": "S085: EN mirror — the yaw card"
+    },
+    {
+      "id": "loop-alternation-window",
+      "kind": "loopWindow",
+      "match": "CW / CCW",
+      "from": 0,
+      "to": 0.5,
+      "minOpacity": 0.05,
+      "note": "S085: the alternation label owns the first half of the loop only"
+    },
+    {
+      "id": "loop-diagonals-window",
+      "kind": "loopWindow",
+      "match": "M1·M3 — M2·M4",
+      "from": 0.5,
+      "to": 1,
+      "minOpacity": 0.05,
+      "note": "S085: the diagonal-pairing label owns the second half only"
+    },
+    {
+      "id": "loop-alternation-before-diagonals",
+      "kind": "loopOrder",
+      "a": "CW / CCW",
+      "b": "M1·M3 — M2·M4",
+      "note": "S085: props alternate CW/CCW is taught before the diagonal pairing — the lesson's causal ladder in the cycle"
     }
   ]
 }

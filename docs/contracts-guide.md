@@ -108,6 +108,28 @@ The same contract pins the loop's two philosophies with windows (copied verbatim
   "note": "the second half is the UDP stream — the two philosophies alternate" }
 ```
 
+## 4b · The monotonic-gauge law (S082)
+
+A gauge — a fill, bar or needle whose motion **carries the domain law** — must be asserted
+at **two points**: the scaffolder emits a `stepMonotonic` template clause at authoring time
+(fail fast), and the verifier re-checks it in CI against the live artifact (fail safe).
+A numeric scene without a monotonic clause either carries one or lives in
+`contracts/gauge-whitelist.json` **with a reason** — exceptions with reasons stay auditable;
+silent exceptions are how gates rot.
+
+Copy-pasteable assertion (replace class/measure/direction/step):
+
+```jsonc
+{ "id": "gauge-moves-with-input", "kind": "stepMonotonic",
+  "match": { "cls": "gauge-fill" }, "measure": "w", "dir": "nonIncreasing",
+  "step": 4, "stepFrom": 0.2,
+  "note": "the bar drains toward the mark across the step — width never increases" }
+```
+
+Legit reasons to whitelist instead: user-input-driven values (frozen sampling sees a static
+state), threshold-flip gauges (the law is the flip AT the threshold, not the motion), and
+scenes with no gauge at all.
+
 ## 5 · Worked example 2 — a state chain (copied from `contracts/dhcp.json`)
 
 DHCP's DORA ladder, one clause per step; step 5 carries the **first real `stepMonotonic`

@@ -1,0 +1,36 @@
+{
+  "$schema": "gauge-whitelist/v1",
+  "meta": {
+    "step": "S082",
+    "law": "Every monotonic gauge (a fill/bar/needle whose motion carries the domain law) must carry a stepMonotonic or loopMonotonic clause. A gauge excused from the law lives here, with a reason. Exceptions with reasons stay auditable; silent exceptions are how gates rot.",
+    "guideRef": "docs/contracts-guide.md §4b",
+    "verifierKinds": ["stepMonotonic", "loopMonotonic"]
+  },
+  "entries": [
+    {
+      "concept": "dr-esc-pwm",
+      "gauge": "duty→RPM lab readout",
+      "reason": "duty is USER-input driven (frozen stepT sampling sees a static state) and the scene's max-RPM constant contradicts KV×V (D-013) — the duty↑⇒voltage↑ stepMonotonic lands with S089 after human sign-off"
+    },
+    {
+      "concept": "dr-flight-time",
+      "gauge": "endurance lab readouts (raw/safe)",
+      "reason": "values are USER-input driven (mah/amps sliders); the stepT timeline carries no gauge motion to assert — the S092 contract pins the formula chain with readoutEquals instead (after the S077 rounding sign-off: 28.6)"
+    },
+    {
+      "concept": "dr-propulsion-choice",
+      "gauge": "thrust-vs-weight beam (flips at 2.0)",
+      "reason": "threshold-flip archetype: the law is the flip AT exactly 2.0 (pass/warn branches), not monotonic motion — pinned by readoutEquals thrust-ratio-readout (S078); a monotonic assertion would codify the wrong law"
+    },
+    {
+      "concept": "dr-brushless",
+      "gauge": "none (KV telemetry + commutation race)",
+      "reason": "no gauge fill exists; the commutation race is ordered by loopOrder semantics in the ambient loop — S088 owns the race clause"
+    },
+    {
+      "concept": "dr-battery",
+      "gauge": "cell-count selector row",
+      "reason": "discrete selector (3S/4S/6S), not a continuous gauge; each state's derived voltage is pinned by readoutEquals voltage-readout-formula (S075); S091 owns the cells↑⇒voltage↑ monotonic pair"
+    }
+  ]
+}

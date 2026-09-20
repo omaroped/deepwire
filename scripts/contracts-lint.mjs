@@ -76,6 +76,15 @@ const L3_WAIVERS = new Map([
 const failures = [];
 const warnings = [];
 
+/* gauge whitelist (S082) — monotonic-gauge law exceptions with reasons */
+const GAUGE_WHITELIST = (() => {
+  const p = path.join(CONTRACTS_DIR, "gauge-whitelist.json");
+  if (!fs.existsSync(p)) return new Map();
+  const j = JSON.parse(fs.readFileSync(p, "utf8"));
+  return new Map(j.entries.map((e) => [e.concept, e.reason]));
+})();
+const MONOTONIC = new Set(["stepMonotonic", "loopMonotonic"]);
+
 const files = fs.readdirSync(CONTRACTS_DIR).filter((f) => f.endsWith(".json"));
 for (const f of files) {
   const full = path.join(CONTRACTS_DIR, f);
@@ -128,6 +137,22 @@ for (const f of files) {
   /* L6 — EN coverage (WARN; W5 owns the editorial pass) */
   if (!clauses.some((c) => c.lang === "en")) {
     warnings.push(`L6 ${id}: no lang:"en" clause — probes cover the AR render only (W5 editorial pass will add EN coverage)`);
+  }
+
+  /* L7 — monotonic-gauge law (S082): a numeric scene's gauge motion must be
+     asserted (stepMonotonic/loopMonotonic) or whitelisted with a reason.
+     Errors link to the guide and carry a copy-pasteable clause. */
+  if (NUMERIC_SCENES.has(id)) {
+    const hasMonotonic = clauses.some((c) => MONOTONIC.has(c.kind));
+    if (!hasMonotonic) {
+      if (GAUGE_WHITELIST.has(id)) {
+        warnings.push(`L7 ${id}: no monotonic gauge clause — whitelisted: ${GAUGE_WHITELIST.get(id)}`);
+      } else {
+        failures.push(
+          `L7 ${id}: numeric scene without a monotonic gauge clause — the law (docs/contracts-guide.md §4b) requires one, or a reasoned entry in contracts/gauge-whitelist.json. Copy-paste: {"id":"<gauge>-moves-with-input","kind":"stepMonotonic","match":{"cls":"<gauge-fill-class>"},"measure":"w","dir":"nonDecreasing","step":<n>}`
+        );
+      }
+    }
   }
 }
 

@@ -440,6 +440,15 @@ const contractFile = `{
       "a": { "cls": "scaffold-pulse-a" },
       "b": { "cls": "scaffold-pulse-b" },
       "note": "scaffold loop: the cyan pulse departs before the green answer — replace with your concept's real causal invariant"
+    },
+    {
+      "id": "scaffold-gauge-monotonic",
+      "kind": "stepMonotonic",
+      "match": { "cls": "scaffold-gauge-fill" },
+      "measure": "w",
+      "dir": "nonDecreasing",
+      "step": 1,
+      "note": "S082 monotonic-gauge law: a gauge fill must move WITH its input — replace the class/measure/direction with your real gauge (docs/contracts-guide.md §4b); delete only if the scene has no gauge"
     }
   ]
 }

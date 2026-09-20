@@ -1,6 +1,6 @@
 {
   "concept": "dr-control-modes",
-  "version": 1,
+  "version": 2,
   "teaches": "Three command sources fly one aircraft: manual sticks respond instantly (~0 latency), the autonomous mode climbs a plan from the ground station while readings descend (tens of km), and the programmed mode runs pre-written code on a companion board with no external link — the comparison table closes it",
   "clauses": [
     {
@@ -69,11 +69,87 @@
     {
       "id": "manual-title-above",
       "kind": "geometry",
-      "a": { "text": "اليدوي: استجابة فورية" },
-      "b": { "text": "العصا تتحرك" },
+      "a": {
+        "text": "اليدوي: استجابة فورية"
+      },
+      "b": {
+        "text": "العصا تتحرك"
+      },
       "rel": "above",
       "step": 1,
       "note": "manual card stacks title above its line (top-to-bottom reading law)"
+    },
+    {
+      "id": "mode-readout-manual",
+      "kind": "textPresent",
+      "match": "MAN",
+      "step": 1,
+      "note": "S096: the mode readout carries the Latin-stable token MAN on the manual step"
+    },
+    {
+      "id": "mode-readout-auto",
+      "kind": "textPresent",
+      "match": "AUTO",
+      "step": 2,
+      "note": "S096: AUTO on the autonomous step"
+    },
+    {
+      "id": "mode-readout-prog",
+      "kind": "textPresent",
+      "match": "PROG",
+      "step": 3,
+      "note": "S096: PROG on the programmed step"
+    },
+    {
+      "id": "comparison-row-order",
+      "kind": "textOrder",
+      "texts": [
+        "اليدوي",
+        "الذاتي",
+        "المبرمج"
+      ],
+      "axis": "y",
+      "step": 4,
+      "note": "S096: the comparison table keeps the manual/autonomous/programmed row order — the scene's three-sources design (the plan's Stabilize/AltHold/Loiter list belongs to no scene in this module — D-018)"
+    },
+    {
+      "id": "comparison-column-order",
+      "kind": "textOrder",
+      "texts": [
+        "زمن الاستجابة",
+        "المرونة",
+        "المدى"
+      ],
+      "axis": "x",
+      "step": 4,
+      "note": "S096: latency, flexibility, range — the comparison's three axes in their column order"
+    },
+    {
+      "id": "comparison-title-order",
+      "kind": "textOrder",
+      "texts": [
+        "مقارنة الأنماط",
+        "مقارنة"
+      ],
+      "axis": "y",
+      "step": 4,
+      "note": "S096: the table title sits above its body"
+    },
+    {
+      "id": "modes-manual-en",
+      "kind": "textPresent",
+      "match": "Manual: instant response",
+      "lang": "en",
+      "step": 1,
+      "note": "S096: EN mirror — the manual card"
+    },
+    {
+      "id": "modes-compare-en",
+      "kind": "textPresent",
+      "match": "Comparing the modes",
+      "lang": "en",
+      "step": 4,
+      "note": "S096: EN mirror — the comparison card"
     }
   ]
 }

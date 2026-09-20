@@ -102,7 +102,7 @@ function StepPressure({ labels, stepT }: { labels: Record<string, string>; stepT
 
       {/* the lift vector grows with stepT */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, ...DR_EASE }}>
-        <ForceArrow x={480} y={232} dx={0} dy={-liftLen} label={labels.lift} color={DR_ACCENT} width={4} />
+        <ForceArrow x={480} y={232} dx={0} dy={-liftLen} label={labels.lift} color={DR_ACCENT} width={4} shaftClass="lift-vector" />
       </motion.g>
       <Note x={62} y={140} w={250} title={labels.liftTitle} lines={[labels.liftLine1, labels.liftLine2]} color={DR_ACCENT} />
     </motion.g>
@@ -117,9 +117,9 @@ function StepDragThrust({ labels, stepT }: { labels: Record<string, string>; ste
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       <PlaneSide x={470} y={250} scale={1.15} elevon={0} />
       {/* thrust: forward arrow from the propeller */}
-      <ForceArrow x={610} y={250} dx={110 + t * 26} dy={0} label={labels.thrust} color="var(--net-green)" width={4} />
+      <ForceArrow x={610} y={250} dx={110 + t * 26} dy={0} label={labels.thrust} color="var(--net-green)" width={4} shaftClass="thrust-vector" />
       {/* drag: backward resistance arrow */}
-      <ForceArrow x={330} y={250} dx={-(90 + t * 22)} dy={0} label={labels.drag} color="var(--danger)" width={4} dashed />
+      <ForceArrow x={330} y={250} dx={-(90 + t * 22)} dy={0} label={labels.drag} color="var(--danger)" width={4} dashed shaftClass="drag-vector" />
       {/* speed note */}
       <Note x={62} y={140} w={250} title={labels.dragTitle} lines={[labels.dragLine1, labels.dragLine2]} color="var(--danger)" />
       <Lbl x={480} y={396} size={14} fill="var(--ink-2)">
@@ -136,9 +136,9 @@ function StepWeight({ labels }: { labels: Record<string, string> }) {
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       <PlaneSide x={470} y={228} scale={1.15} elevon={0} />
       {/* weight vector */}
-      <ForceArrow x={470} y={266} dx={0} dy={128} label={labels.weight} color="var(--danger)" width={4} />
+      <ForceArrow x={470} y={266} dx={0} dy={128} label={labels.weight} color="var(--danger)" width={4} shaftClass="weight-vector" />
       {/* lift balancing */}
-      <ForceArrow x={470} y={240} dx={0} dy={-120} label={labels.lift} color={DR_ACCENT} width={4} />
+      <ForceArrow x={470} y={240} dx={0} dy={-120} label={labels.lift} color={DR_ACCENT} width={4} shaftClass="lift-vector-balance" />
       {/* payload chips */}
       <Chip x={200} y={150} label={labels.payloadLight} color="var(--net-green)" fontSize={13} h={28} />
       <Chip x={200} y={200} label={labels.payloadHeavy} color="var(--danger)" fontSize={13} h={28} />
@@ -160,7 +160,7 @@ function StepVTail({ labels }: { labels: Record<string, string> }) {
       <FlowDot path="M 660 250 C 600 250 560 250 520 250" dur={2.4} index={0} count={3} color="var(--net-cyan)" r={3} trail />
       <FlowDot path="M 660 250 C 600 250 560 250 520 250" dur={2.4} index={1} count={3} color="var(--net-cyan)" r={3} trail />
       {/* the reaction: nose up */}
-      <ForceArrow x={430} y={222} dx={0} dy={-96} label={labels.climb} color="var(--net-green)" width={4} />
+      <ForceArrow x={430} y={222} dx={0} dy={-96} label={labels.climb} color="var(--net-green)" width={4} shaftClass="climb-vector" />
       {/* V-tail zoom chip */}
       <Chip x={756} y={150} label={labels.vtailChip} color={DR_ACCENT} fontSize={13} h={28} />
       <Chip x={790} y={200} label={labels.mq9Chip} color="var(--net-amber)" fontSize={12} h={26} />

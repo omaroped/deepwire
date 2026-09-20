@@ -1,6 +1,6 @@
 {
   "concept": "dr-four-forces",
-  "version": 1,
+  "version": 2,
   "teaches": "Four forces run the flight: the curved upper wing surface splits the air so pressure gives birth to lift, drag grows with speed and thrust answers it, weight (plus payload) always pulls down, and the V-tail with elevons steers it all",
   "clauses": [
     {
@@ -48,11 +48,196 @@
     {
       "id": "lift-title-above-line",
       "kind": "geometry",
-      "a": { "text": "ولادة الرفع" },
-      "b": { "text": "فرق الضغط" },
+      "a": {
+        "text": "ولادة الرفع"
+      },
+      "b": {
+        "text": "فرق الضغط"
+      },
       "rel": "above",
       "step": 1,
       "note": "the lift card stacks its title above the pressure-split line (top-to-bottom reading law)"
+    },
+    {
+      "id": "pressure-zones-order",
+      "kind": "textOrder",
+      "texts": [
+        "ضغط أقل — جري أسرع",
+        "ضغط أعلى — جري أبطأ"
+      ],
+      "axis": "y",
+      "step": 1,
+      "note": "S086: low pressure sits above the wing, high pressure below — the physics stack, read top-to-bottom"
+    },
+    {
+      "id": "pressure-causal-order",
+      "kind": "textOrder",
+      "texts": [
+        "ولادة الرفع",
+        "فرق الضغط بين الوجهين",
+        "قوة ربّانية لا تستهلك"
+      ],
+      "axis": "y",
+      "step": 1,
+      "note": "S086: pressure difference (cause) pushes the wing up (effect) — and the force costs no motor energy"
+    },
+    {
+      "id": "lift-vector-grows",
+      "kind": "stepMonotonic",
+      "match": {
+        "cls": "lift-vector"
+      },
+      "measure": "h",
+      "dir": "nonDecreasing",
+      "step": 1,
+      "tol": 1.5,
+      "note": "S086: the lift vector lengthens monotonically as the pressure story unfolds — the arrow IS the growing force"
+    },
+    {
+      "id": "drag-causal-order",
+      "kind": "textOrder",
+      "texts": [
+        "السحب يقابل الدفع",
+        "كلما زادت السرعة",
+        "المحرك يولّد دفعًا",
+        "في الطيران المستقر"
+      ],
+      "axis": "y",
+      "step": 2,
+      "note": "S086: speed raises drag (cause) → thrust exists to defeat it → steady flight ends the story with thrust = drag"
+    },
+    {
+      "id": "drag-grows-with-speed",
+      "kind": "stepMonotonic",
+      "match": {
+        "cls": "drag-vector"
+      },
+      "measure": "w",
+      "dir": "nonDecreasing",
+      "step": 2,
+      "tol": 1.5,
+      "note": "S086: the drag arrow lengthens monotonically with airspeed — the drag-speed law rendered as geometry"
+    },
+    {
+      "id": "drag-opposes-thrust",
+      "kind": "geometry",
+      "a": {
+        "cls": "thrust-vector"
+      },
+      "b": {
+        "cls": "drag-vector"
+      },
+      "rel": "leftOf",
+      "gap": 100,
+      "step": 2,
+      "note": "S086: drag opposes the velocity vector — it points fully backward while thrust points forward, one clean opposing pair"
+    },
+    {
+      "id": "steady-flight-balance",
+      "kind": "textPresent",
+      "match": "في الطيران المستقر",
+      "step": 2,
+      "note": "S086: the steady-flight law is stated on stage: thrust = drag in cruise"
+    },
+    {
+      "id": "weight-lift-opposed",
+      "kind": "geometry",
+      "a": {
+        "cls": "weight-vector"
+      },
+      "b": {
+        "cls": "lift-vector-balance"
+      },
+      "rel": "below",
+      "gap": 10,
+      "step": 3,
+      "note": "S086: lift and weight form one opposing vertical stack through the airframe"
+    },
+    {
+      "id": "payload-light-above-heavy",
+      "kind": "geometry",
+      "a": {
+        "text": "حمولة 10 كغ — رفع أصعب"
+      },
+      "b": {
+        "text": "حمولة 4 كغ — رفع أسهل"
+      },
+      "rel": "below",
+      "gap": 5,
+      "step": 3,
+      "note": "S086: the payload ladder reads light first, heavy second — increasing load descends the list"
+    },
+    {
+      "id": "weight-causal-order",
+      "kind": "textOrder",
+      "texts": [
+        "الوزن والحمولة",
+        "الوزن يجذب الطائرة",
+        "حمولة أكبر تعني"
+      ],
+      "axis": "y",
+      "step": 3,
+      "note": "S086: weight always pulls down (law) → more payload demands more lift (consequence)"
+    },
+    {
+      "id": "vtail-causal-order",
+      "kind": "textOrder",
+      "texts": [
+        "ذيل V والحراشف",
+        "حرشفة تهبط",
+        "وترتفع فتنخفض",
+        "الحرشفة تنزل — الطائرة تصعد"
+      ],
+      "axis": "y",
+      "step": 4,
+      "note": "S086: elevon down → air strikes it → nose rises → the control rule stated — control-surface causality in order"
+    },
+    {
+      "id": "climb-present",
+      "kind": "textPresent",
+      "match": "صعود",
+      "step": 4,
+      "note": "S086: the climb response is labelled on the V-tail step"
+    },
+    {
+      "id": "forces-air-en",
+      "kind": "textPresent",
+      "match": "Meeting the air",
+      "lang": "en",
+      "step": 0,
+      "note": "S086: EN mirror — airflow card"
+    },
+    {
+      "id": "forces-lift-en",
+      "kind": "textPresent",
+      "match": "Lift is born",
+      "lang": "en",
+      "step": 1,
+      "note": "S086: EN mirror — lift card"
+    },
+    {
+      "id": "forces-drag-en",
+      "kind": "textPresent",
+      "match": "Drag against thrust",
+      "lang": "en",
+      "step": 2,
+      "note": "S086: EN mirror — drag/thrust card"
+    },
+    {
+      "id": "forces-weight-en",
+      "kind": "textPresent",
+      "match": "Weight and payload",
+      "lang": "en",
+      "step": 3,
+      "note": "S086: EN mirror — weight card"
+    },
+    {
+      "id": "forces-vtail-en",
+      "kind": "textPresent",
+      "match": "The V-tail and elevons",
+      "lang": "en",
+      "step": 4,
+      "note": "S086: EN mirror — V-tail card"
     }
   ]
 }

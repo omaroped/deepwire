@@ -442,6 +442,7 @@ export function ForceArrow({
   color = DR_ACCENT,
   dashed = false,
   width = 3,
+  shaftClass,
 }: {
   x: number;
   y: number;
@@ -451,6 +452,8 @@ export function ForceArrow({
   color?: string;
   dashed?: boolean;
   width?: number;
+  /** S086: stable class on the shaft line — lets teaching contracts measure vector length */
+  shaftClass?: string;
 }) {
   const len = Math.hypot(dx, dy);
   if (len < 4) return null;
@@ -473,6 +476,7 @@ export function ForceArrow({
         strokeWidth={width}
         strokeLinecap="round"
         strokeDasharray={dashed ? "6 5" : undefined}
+        className={shaftClass}
       />
       <path d={`M ${x + dx} ${y + dy} L ${bx - uy * head * 0.6} ${by + ux * head * 0.6} L ${bx + uy * head * 0.6} ${by - ux * head * 0.6} Z`} fill={color} />
       {label ? (

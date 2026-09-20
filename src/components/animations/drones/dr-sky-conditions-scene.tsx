@@ -65,7 +65,7 @@ export function DrSkyConditionsScene({ step, stepT, labels }: GuidedSceneProps) 
       {step === 0 ? <StepDensity labels={labels} /> : null}
       {step === 1 ? <StepTemperature labels={labels} stepT={stepT} /> : null}
       {step === 2 ? <StepWeather labels={labels} /> : null}
-      {step === 3 ? <StepWind labels={labels} /> : null}
+      {step === 3 ? <StepWind labels={labels} stepT={stepT} /> : null}
       {step === 4 ? <StepDesign labels={labels} stepT={stepT} /> : null}
     </Sheet>
   );
@@ -102,8 +102,8 @@ function StepDensity({ labels }: { labels: Record<string, string> }) {
       {/* same wing, different lift */}
       <WingSection x={400} y={298} w={110} />
       <WingSection x={580} y={298} w={110} />
-      <ForceArrow x={400} y={272} dx={0} dy={-80} label={labels.liftBig} color="var(--net-green)" width={4} />
-      <ForceArrow x={580} y={272} dx={0} dy={-34} label={labels.liftSmall} color="var(--danger)" width={4} />
+      <ForceArrow x={400} y={272} dx={0} dy={-80} label={labels.liftBig} color="var(--net-green)" width={4} shaftClass="lift-dense" />
+      <ForceArrow x={580} y={272} dx={0} dy={-34} label={labels.liftSmall} color="var(--danger)" width={4} shaftClass="lift-thin" />
       <Chip x={400} y={130} label={labels.chipDense} color="var(--net-green)" fontSize={13} h={30} />
       <Chip x={580} y={130} label={labels.chipThin} color="var(--danger)" fontSize={13} h={30} />
       <Note x={62} y={140} w={250} title={labels.densTitle} lines={[labels.densLine1, labels.densLine2]} color={DR_ACCENT} />
@@ -130,7 +130,7 @@ function StepTemperature({ labels, stepT }: { labels: Record<string, string>; st
       {/* thermometer */}
       <g>
         <rect x={342} y={168} width={16} height={122} rx={8} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.6} className="dw-elev" />
-        <rect x={345} y={290 - h} width={10} height={h} rx={5} fill={DR_ACCENT} />
+        <rect x={345} y={290 - h} width={10} height={h} rx={5} fill={DR_ACCENT} className="thermometer-column" />
         <circle cx={350} cy={296} r={11} fill={DR_ACCENT} />
         <line x1={358} y1={224} x2={364} y2={224} stroke="var(--ink-3)" strokeWidth={1.2} />
         <line x1={358} y1={192} x2={364} y2={192} stroke="var(--ink-3)" strokeWidth={1.2} />
@@ -204,16 +204,21 @@ function StepWeather({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 4: crosswind bends the track, thrust corrects ---------- */
 
-function StepWind({ labels }: { labels: Record<string, string> }) {
+function StepWind({ labels, stepT }: { labels: Record<string, string>; stepT?: number }) {
+  /* S087: the wind strengthens with the beat and the compensating push
+     grows WITH it — wind ↑ ⇒ correction ↑, the scene's monotonic law */
+  const t = stepT ?? 1;
+  const gust = 55 + t * 55;
+  const push = 50 + t * 85;
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       <Lbl x={480} y={116} size={15} fill="var(--ink-2)">
         {labels.windHint}
       </Lbl>
       {/* wind arrows sweeping from the side */}
-      <ForceArrow x={150} y={260} dx={100} dy={0} color="var(--net-cyan)" width={3.5} />
-      <ForceArrow x={150} y={305} dx={100} dy={0} label={labels.windLabel} color="var(--net-cyan)" width={3.5} />
-      <ForceArrow x={150} y={350} dx={100} dy={0} color="var(--net-cyan)" width={3.5} />
+      <ForceArrow x={150} y={260} dx={gust} dy={0} color="var(--net-cyan)" width={3.5} />
+      <ForceArrow x={150} y={305} dx={gust} dy={0} label={labels.windLabel} color="var(--net-cyan)" width={3.5} shaftClass="wind-vector" />
+      <ForceArrow x={150} y={350} dx={gust} dy={0} color="var(--net-cyan)" width={3.5} />
       <PlaneSide x={480} y={290} scale={0.95} />
       {/* the bent track + the target */}
       <path d="M 579 290 C 650 300 684 338 676 388" fill="none" stroke="var(--net-amber)" strokeWidth={2.4} strokeDasharray="7 6" opacity={0.9} />
@@ -223,8 +228,8 @@ function StepWind({ labels }: { labels: Record<string, string> }) {
       <Lbl x={676} y={424} size={12.5} fill="var(--net-amber)">
         {labels.targetLabel}
       </Lbl>
-      {/* the correction arrow */}
-      <ForceArrow x={460} y={262} dx={120} dy={-50} label={labels.corrLabel} color="var(--net-green)" width={4} />
+      {/* the correction arrow — length follows the wind */}
+      <ForceArrow x={460} y={262} dx={push} dy={-(20 + t * 36)} label={labels.corrLabel} color="var(--net-green)" width={4} shaftClass="corr-vector" />
       <Note x={62} y={150} w={250} title={labels.windTitle} lines={[labels.windLine1, labels.windLine2]} color="var(--net-cyan)" />
       <Note x={646} y={150} w={250} title={labels.wind2Title} lines={[labels.wind2Line1, labels.wind2Line2]} color="var(--net-green)" />
     </motion.g>
@@ -252,7 +257,7 @@ function StepDesign({ labels, stepT }: { labels: Record<string, string>; stepT?:
       <FlowDot path="M 160 288 C 220 286 250 284 272 282" dur={4.6} index={0} count={2} color="var(--ink-3)" r={2.6} />
       <FlowDot path="M 160 288 C 220 286 250 284 272 282" dur={4.6} index={1} count={2} color="var(--ink-3)" r={2.6} />
       {/* lift grows with the angle */}
-      <ForceArrow x={400} y={250} dx={0} dy={-(55 + t * 45)} label={labels.liftLabel} color="var(--net-green)" width={4} />
+      <ForceArrow x={400} y={250} dx={0} dy={-(55 + t * 45)} label={labels.liftLabel} color="var(--net-green)" width={4} shaftClass="design-lift-vector" />
       <Chip x={400} y={355} label={labels.chipAoA} color={DR_ACCENT} fontSize={13} h={30} />
       <Lbl x={400} y={386} size={14} weight={700} fill={DR_ACCENT}>
         {`${aoa}°`}

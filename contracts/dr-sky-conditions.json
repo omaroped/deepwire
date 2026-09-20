@@ -1,6 +1,6 @@
 {
   "concept": "dr-sky-conditions",
-  "version": 1,
+  "version": 2,
   "teaches": "The sky is a fluid whose density sets what wings and props can grip: heat thins the air (heat → density → lift chain), rain/fog/snow kill visibility, crosswind bends the track while thrust corrects, and good designs answer with angle, materials and simulation",
   "clauses": [
     {
@@ -62,11 +62,170 @@
     {
       "id": "title-above-density",
       "kind": "geometry",
-      "a": { "text": "الكثافة" },
-      "b": { "text": "جزيئات أكثر" },
+      "a": {
+        "text": "الكثافة"
+      },
+      "b": {
+        "text": "جزيئات أكثر"
+      },
       "rel": "above",
       "step": 0,
       "note": "the density card stacks title above its line (top-to-bottom reading law)"
+    },
+    {
+      "id": "temp-causal-order",
+      "kind": "textOrder",
+      "texts": [
+        {
+          "text": "الحرارة",
+          "exact": true
+        },
+        "الحرارة تباعد الجزيئات",
+        "سلسلة الأثر تتوالى"
+      ],
+      "axis": "y",
+      "step": 1,
+      "note": "S087: heat spreads the molecules (cause) → density falls → the chain of effect unfolds, read top-to-bottom"
+    },
+    {
+      "id": "chain-row-order",
+      "kind": "textOrder",
+      "texts": [
+        {
+          "text": "حرارة",
+          "exact": true
+        },
+        {
+          "text": "كثافة",
+          "exact": true
+        },
+        {
+          "text": "رفع ودفع",
+          "exact": true
+        }
+      ],
+      "axis": "x",
+      "step": 1,
+      "note": "S087: the chain of effect holds its drawn order heat → density → force across every render (arrowheads point along it; D-016 records the RTL-flow question for the human)"
+    },
+    {
+      "id": "thermometer-rises",
+      "kind": "stepMonotonic",
+      "match": {
+        "cls": "thermometer-column"
+      },
+      "measure": "h",
+      "dir": "nonDecreasing",
+      "step": 1,
+      "tol": 1.5,
+      "note": "S087: the cause itself ramps — the mercury column rises monotonically with the beat before the effects follow"
+    },
+    {
+      "id": "wind-causal-order",
+      "kind": "textOrder",
+      "texts": [
+        {
+          "text": "الرياح",
+          "exact": true
+        },
+        "الرياح الجانبية تحني",
+        "تعديل الدفع والتحكم"
+      ],
+      "axis": "y",
+      "step": 3,
+      "note": "S087: crosswind bends the track (cause) → thrust and control adjust continuously (effect)"
+    },
+    {
+      "id": "wind-steps-up",
+      "kind": "stepMonotonic",
+      "match": {
+        "cls": "wind-vector"
+      },
+      "measure": "w",
+      "dir": "nonDecreasing",
+      "step": 3,
+      "tol": 1.5,
+      "note": "S087: the wind vector strengthens monotonically with the beat"
+    },
+    {
+      "id": "correction-steps-up",
+      "kind": "stepMonotonic",
+      "match": {
+        "cls": "corr-vector"
+      },
+      "measure": "w",
+      "dir": "nonDecreasing",
+      "step": 3,
+      "tol": 1.5,
+      "note": "S087: the compensating push grows WITH the wind — wind up ⇒ correction up, the scene's monotonic law"
+    },
+    {
+      "id": "dense-chip-over-big-lift",
+      "kind": "geometry",
+      "a": {
+        "cls": "lift-dense"
+      },
+      "b": {
+        "text": "كثافة عالية"
+      },
+      "rel": "below",
+      "gap": 10,
+      "step": 0,
+      "note": "S087: the high-density label sits above the big lift vector it explains"
+    },
+    {
+      "id": "thin-chip-over-small-lift",
+      "kind": "geometry",
+      "a": {
+        "cls": "lift-thin"
+      },
+      "b": {
+        "text": "كثافة منخفضة"
+      },
+      "rel": "below",
+      "gap": 10,
+      "step": 0,
+      "note": "S087: the low-density label sits above the small lift vector it explains"
+    },
+    {
+      "id": "design-lift-grows",
+      "kind": "stepMonotonic",
+      "match": {
+        "cls": "design-lift-vector"
+      },
+      "measure": "h",
+      "dir": "nonDecreasing",
+      "step": 4,
+      "tol": 1.5,
+      "note": "S087: as the wing pitches, its lift vector lengthens monotonically — design answer made visible"
+    },
+    {
+      "id": "design-causal-order",
+      "kind": "textOrder",
+      "texts": [
+        "التصميم والمحاكاة",
+        "شكل الجناح وزاويته",
+        "مواد الهيكل"
+      ],
+      "axis": "y",
+      "step": 4,
+      "note": "S087: wing shape and angle produce the lift, materials set the weight and drag — engineering order"
+    },
+    {
+      "id": "sky-en-title",
+      "kind": "textPresent",
+      "match": "The Sky We Fly In",
+      "lang": "en",
+      "step": 0,
+      "note": "S087: EN mirror — the sheet title"
+    },
+    {
+      "id": "chain-en",
+      "kind": "textPresent",
+      "match": "The chain of effect",
+      "lang": "en",
+      "step": 1,
+      "note": "S087: EN mirror — the chain card"
     }
   ]
 }

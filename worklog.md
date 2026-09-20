@@ -590,3 +590,20 @@ Stage Summary:
 - Human sign-offs pending: ADR-0006 (rounding 28.6) → unblocks S092 alignment
 - Known env facts: rebuild requires killing stale :3100 server; gates:fast needs
   staged tree; audit-mount needs fresh server matching the build
+---
+Task ID: W1-1B-CONT
+Agent: main (Super Z)
+Task: User demanded exact honesty about the 1000-step percentage; continue DEEPWIRE-1000 Wave 1 section 1B (S084–S099) to completion, one step = one commit with tick + ledger row.
+
+Work Log:
+- Ledger reconciliation first (commit ac5749a): S073's missing PROGRESS row added, 18 VERIFIED steps late-ticked in the plan (scripts/tick-steps.py one-off), honest BUILD-STATUS marker written ("plan complete ≠ build complete — read the ledger"), M-006/L6 logged: every step now closes tick + row in the SAME commit.
+- S084–S099 landed, 16 commits, each with live verification on :3100 + mutation proof + ledger row + plan tick:
+  S084 dr-types (11→23 clauses, EN mirror, gallery no-overlap geometry), S085 quad-dynamics (8→23, causal chains + stepMonotonic arrows + CW/CCW loop ladder; scene now ramps the response with the command), S086 four-forces (7→24, D-015 adaptation: thrust=drag replaces hover thrust=weight; kit ForceArrow gained additive shaftClass), S087 sky-conditions (9→21, wind↑⇒correction↑ ramps; D-016: chain arrows flow LTR — human question), S088 brushless (10→21, the plan's exact KV×V readout made real: RPM 7696 = 520×14.8 from course-constants; ABC commutation loopOrder), S089 esc-pwm (7→18, D-013 FIXED: 8600 → KV×V-derived 5772 scale; ESC band 80–100A readout from constants), S090 propulsion-choice (10→17, AUW chain 500g+1500g→2kg→4kg thrust pinned end-to-end), S091 battery (9→16, C-rate law 25C×10Ah=250A + the full S→V ladder making cells↑⇒voltage↑ machine-checkable), S092 flight-time (9→16, 60×Ah÷A=28.6 + ÷2=14.3 pinned per the S077 rule; result chip reordered below the substitution — the plan's order law), S093 power-grid (8→19, D-017 FIXED: PM readout 12.4V → 22.2V derived; rails pinned; branch-sum honestly deferred to W7 facts), S094 flight-controller (8→20, four-duties loop laws; matcher-collision lesson: FC text matched a telemetry element — re-anchored), S095 rc-chain (9→15, five-station chain order; one false y-order candidate dropped honestly), S096 control-modes (10→18, MAN/AUTO/PROG tokens + comparison table; D-018: the plan's Stabilize/AltHold list belongs to no scene), S097 radio-link (8→15, signal bar now distance-driven — strength↓ with distance as a real ramp), S098 gcs (9→14, NEW loopClearance verifier kind: drone marker keeps ≥5 units from the no-fly zone at every loop sample, measured worst 8.4; RTL line+chip windowed to the trigger; battery bar made honestly non-increasing), S099 build-to-fly (8→15, assembly chain order, go/no-go 5/5 readout, D-019 FIXED: 12.6V → 14.8V on the 4S build).
+- S099 closure: FULL 62/62 SEMANTIC GATE GREEN — 517/517 clauses (344 at W1-F2 → 517); counts.json now carries contractClauses=517 from a single producer (schema-based counting, fixed a filename-based 64 miscount); homepage hero gained the machine-verified claim badge wired to the count token (never hand-typed); gates:fast green on the staged tree.
+- Infrastructure fixes this session: core.fileMode=false (sandbox chmod churn), playwright chromium headless shell reinstalled (post-diet), dev server revived after memory-pressure death (final check :3000 = 200).
+- Warnings census: contracts:lint 98 → 64 recorded warnings (34 retired by EN-mirror + causal clauses across 1B).
+
+Stage Summary:
+- Wave 1 section 1B (S083–S099) COMPLETE: all 17 drone concepts carry deep teaching contracts (517 clauses total, 62/62 green on :3100).
+- HONEST PROGRESS: 81/1000 steps VERIFIED = 8.1% (66 at session start → 81; plus 8 WAITING-HUMAN prepared, 7 BLOCKED on remote/credentials, 917 untouched).
+- Next queue: W1 1C (goldens regeneration for 62 concepts), 1D/1E (CI factory), then W1 close-out to Door 2; human queue: ADR-0006 sign-off (28.6 rounding prose/quiz alignment), mirrors S041, rights record S046 (launch blocker), D-016/D-018 design decisions.

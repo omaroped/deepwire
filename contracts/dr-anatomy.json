@@ -78,6 +78,189 @@
       "rel": "above",
       "step": 0,
       "note": "note card stacks title above its line (top-to-bottom reading law)"
+    },
+    {
+      "id": "glow-window-frame",
+      "kind": "loopWindow",
+      "match": {
+        "cls": "anatomy-glow-0"
+      },
+      "from": 0,
+      "to": 0.222,
+      "minOpacity": 0.05,
+      "note": "system 1 (frame) is highlighted ONLY in its fifth of the cycle — the anatomy ring lights one system at a time (S083)"
+    },
+    {
+      "id": "glow-window-prop",
+      "kind": "loopWindow",
+      "match": {
+        "cls": "anatomy-glow-1"
+      },
+      "from": 0.17,
+      "to": 0.4,
+      "minOpacity": 0.05,
+      "note": "system 2 (prop) is highlighted ONLY in its fifth of the cycle — the anatomy ring lights one system at a time (S083)"
+    },
+    {
+      "id": "glow-window-power",
+      "kind": "loopWindow",
+      "match": {
+        "cls": "anatomy-glow-2"
+      },
+      "from": 0.36,
+      "to": 0.59,
+      "minOpacity": 0.05,
+      "note": "system 3 (power) is highlighted ONLY in its fifth of the cycle — the anatomy ring lights one system at a time (S083)"
+    },
+    {
+      "id": "glow-window-ctrl",
+      "kind": "loopWindow",
+      "match": {
+        "cls": "anatomy-glow-3"
+      },
+      "from": 0.55,
+      "to": 0.78,
+      "minOpacity": 0.05,
+      "note": "system 4 (ctrl) is highlighted ONLY in its fifth of the cycle — the anatomy ring lights one system at a time (S083)"
+    },
+    {
+      "id": "glow-window-comms",
+      "kind": "loopWindow",
+      "match": {
+        "cls": "anatomy-glow-4"
+      },
+      "from": 0.74,
+      "to": 0.97,
+      "minOpacity": 0.05,
+      "note": "system 5 (comms) is highlighted ONLY in its fifth of the cycle — the anatomy ring lights one system at a time (S083)"
+    },
+    {
+      "id": "ring-order-frame-before-prop",
+      "kind": "loopOrder",
+      "a": {
+        "cls": "anatomy-glow-0"
+      },
+      "b": {
+        "cls": "anatomy-glow-1"
+      },
+      "minOpacity": 0.05,
+      "note": "the ring lights systems in narration order: frame before prop (S083)"
+    },
+    {
+      "id": "ring-order-prop-before-power",
+      "kind": "loopOrder",
+      "a": {
+        "cls": "anatomy-glow-1"
+      },
+      "b": {
+        "cls": "anatomy-glow-2"
+      },
+      "minOpacity": 0.05,
+      "note": "the ring lights systems in narration order: prop before power (S083)"
+    },
+    {
+      "id": "ring-order-power-before-ctrl",
+      "kind": "loopOrder",
+      "a": {
+        "cls": "anatomy-glow-2"
+      },
+      "b": {
+        "cls": "anatomy-glow-3"
+      },
+      "minOpacity": 0.05,
+      "note": "the ring lights systems in narration order: power before ctrl (S083)"
+    },
+    {
+      "id": "ring-order-ctrl-before-comms",
+      "kind": "loopOrder",
+      "a": {
+        "cls": "anatomy-glow-3"
+      },
+      "b": {
+        "cls": "anatomy-glow-4"
+      },
+      "minOpacity": 0.05,
+      "note": "the ring lights systems in narration order: ctrl before comms (S083)"
+    },
+    {
+      "id": "label-inside-chip-frame",
+      "kind": "geometry",
+      "a": {
+        "text": "الهيكل"
+      },
+      "b": {
+        "cls": "anatomy-chip-0"
+      },
+      "rel": "inside",
+      "gap": 3,
+      "lang": "ar",
+      "note": "the الهيكل label sits fully inside its chip's bbox with clearance (S083)",
+      "mode": "loop",
+      "phase": 0.5
+    },
+    {
+      "id": "label-inside-chip-prop",
+      "kind": "geometry",
+      "a": {
+        "text": "الدفع"
+      },
+      "b": {
+        "cls": "anatomy-chip-1"
+      },
+      "rel": "inside",
+      "gap": 3,
+      "lang": "ar",
+      "note": "the الدفع label sits fully inside its chip's bbox with clearance (S083)",
+      "mode": "loop",
+      "phase": 0.5
+    },
+    {
+      "id": "label-inside-chip-power",
+      "kind": "geometry",
+      "a": {
+        "text": "الطاقة"
+      },
+      "b": {
+        "cls": "anatomy-chip-2"
+      },
+      "rel": "inside",
+      "gap": 3,
+      "lang": "ar",
+      "note": "the الطاقة label sits fully inside its chip's bbox with clearance (S083)",
+      "mode": "loop",
+      "phase": 0.5
+    },
+    {
+      "id": "label-inside-chip-ctrl",
+      "kind": "geometry",
+      "a": {
+        "text": "التحكم"
+      },
+      "b": {
+        "cls": "anatomy-chip-3"
+      },
+      "rel": "inside",
+      "gap": 3,
+      "lang": "ar",
+      "note": "the التحكم label sits fully inside its chip's bbox with clearance (S083)",
+      "mode": "loop",
+      "phase": 0.5
+    },
+    {
+      "id": "label-inside-chip-comms",
+      "kind": "geometry",
+      "a": {
+        "text": "الاتصال"
+      },
+      "b": {
+        "cls": "anatomy-chip-4"
+      },
+      "rel": "inside",
+      "gap": 3,
+      "lang": "ar",
+      "note": "the الاتصال label sits fully inside its chip's bbox with clearance (S083)",
+      "mode": "loop",
+      "phase": 0.5
     }
   ]
 }

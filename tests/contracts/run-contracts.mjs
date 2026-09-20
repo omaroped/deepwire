@@ -257,8 +257,8 @@ async function probeLoopTimeline(page, concept, lang, periodSec) {
 
 /* ---------- clause evaluators ---------- */
 
-function evalGuidedClause(concept, clause, probes) {
-  /* probes: { "ar:2:0.5": elements, ... } */
+function evalGuidedClause(concept, clause, probes, loopData) {
+  /* probes: { "ar:2:0.5": elements, ... }; loopData = ambient timeline when probed */
   const stepT = clause.stepT ?? 0.5;
   const langs = clause.lang === "en" ? ["en"] : clause.lang === "ar" ? ["ar"] : ["ar"];
   for (const lang of langs) {
@@ -300,6 +300,15 @@ function evalGuidedClause(concept, clause, probes) {
       return pass(concept, clause);
     }
     if (clause.kind === "geometry") {
+      /* S083: a geometry clause may target the AMBIENT loop stage with
+         mode:"loop" + phase (fraction of the period); default = guided state */
+      let elements;
+      if (clause.mode === "loop") {
+        if (!loopData) return fail(concept, clause, "mode:\"loop\" geometry but no loop timeline was probed (add a loop clause or set loopPeriodSec)");
+        elements = loopData[Math.round((clause.phase ?? 0.5) * LOOP_SAMPLES)].elements;
+      } else {
+        elements = probes[key];
+      }
       const ea = bestFind(elements, clause.a);
       const eb = bestFind(elements, clause.b);
       if (!ea || !eb) return fail(concept, clause, `matcher not found at ${key}: a=${describeMatch(clause.a)} b=${describeMatch(clause.b)}`, visibleTexts(elements));
@@ -310,6 +319,12 @@ function evalGuidedClause(concept, clause, probes) {
       else if (clause.rel === "above") { ok = eb.y >= ea.y + ea.h + gap - 1.5; where = `a.top=${ea.y.toFixed(1)} b.bottom=${(eb.y + eb.h).toFixed(1)}`; }
       else if (clause.rel === "rightOf") { ok = eb.x >= ea.x + ea.w + gap - 1.5; where = `a.right=${(ea.x + ea.w).toFixed(1)} b.left=${eb.x.toFixed(1)}`; }
       else if (clause.rel === "leftOf") { ok = eb.x + eb.w + gap <= ea.x + 1.5; where = `a.left=${ea.x.toFixed(1)} b.right=${(eb.x + eb.w).toFixed(1)}`; }
+      else if (clause.rel === "inside") {
+        /* S083: label sits fully inside its part's bbox, inset by `gap` (clearance) */
+        const m = gap - 1.5;
+        ok = ea.x >= eb.x + m && ea.y >= eb.y + m && ea.x + ea.w <= eb.x + eb.w - m && ea.y + ea.h <= eb.y + eb.h - m;
+        where = `a=[${ea.x.toFixed(1)},${ea.y.toFixed(1)} ${ea.w.toFixed(1)}x${ea.h.toFixed(1)}] b=[${eb.x.toFixed(1)},${eb.y.toFixed(1)} ${eb.w.toFixed(1)}x${eb.h.toFixed(1)}] clearance=${gap}`;
+      }
       else return fail(concept, clause, `unknown rel ${clause.rel}`);
       if (!ok) return fail(concept, clause, `geometry ${clause.rel} violated at ${key} (${where})`, { a: ea, b: eb });
       return pass(concept, clause);
@@ -746,7 +761,7 @@ async function main() {
         } else if (c.kind === "readoutEquals") {
           evalReadoutEquals(id, c, probes, c.lang === "en" ? "en" : "ar");
         } else {
-          evalGuidedClause(id, c, probes);
+          evalGuidedClause(id, c, probes, loopData);
         }
       }
     }

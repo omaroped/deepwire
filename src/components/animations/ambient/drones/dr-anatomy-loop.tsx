@@ -60,8 +60,8 @@ function DrAnatomyLoopBase({ labels }: { labels: Record<string, string> }) {
         const t2 = Math.min(1, t1 + 0.08);
         return (
           <g key={s.name}>
-            <rect x={s.x - 46} y={s.y - 14} width={92} height={28} rx={14} fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={1.3} />
-            <rect x={s.x - 46} y={s.y - 14} width={92} height={28} rx={14} fill="var(--mod-drones)">
+            <rect x={s.x - 46} y={s.y - 14} width={92} height={28} rx={14} fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={1.3} className={`anatomy-chip-${i}`} />
+            <rect x={s.x - 46} y={s.y - 14} width={92} height={28} rx={14} fill="var(--mod-drones)" className={`anatomy-glow-${i}`}>
               <animate attributeName="opacity" values="0;0;0.35;0;0" keyTimes={`0;${t0};${t1};${t2};1`} dur={`${DUR}s`} repeatCount="indefinite" />
             </rect>
             <ALbl x={s.x} y={s.y + 0.5} size={11.5} fill="var(--mod-drones-text)">

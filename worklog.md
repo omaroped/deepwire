@@ -548,3 +548,27 @@ Work Log:
 Stage Summary:
 - Root cause of empty preview eliminated (db:push boot failure). After the next container restart, the platform boot chain auto-starts the dev server permanently and the preview will work without any manual steps.
 - No application code changed — purely infrastructure/boot fix.
+
+---
+Task ID: W1-1A
+Agent: main (Super Z)
+Task: Execute DEEPWIRE-1000 Wave 1 section 1A (S071–S082) — contract infrastructure.
+
+Work Log:
+- S071: docs/drones-concepts.md generated (gen-drones-doc.ts) — 17 rows, phases 2+3+3+3+3+3, interactive-scene column
+- S072: docs/contracts-guide.md — all 7 clause kinds from verifier source + worked examples; 11/11 live-verified
+- S073: contracts/clause-menu.json — 9 archetypes traced to real scenes, 36 templates with {labelRef} holes
+- S074: verifier v2 — stepMonotonic kind (guided counterpart of loopMonotonic); dhcp-lease-fill class + first real clause; mutation proof (6 breaks); schema-based contract discovery fix; full 62-green on :3100 (chunked 10+5+15+15+17); D-012 resolved
+- S075: readoutEquals + safe recursive-descent expr evaluator (injection-proof); dr-battery voltage clause; mutation 22.2 vs 25.2 proof
+- S076: src/lib/course-constants + scan-course-numbers.ts (R1 derivation, R2 scene literals, R3 decimal near-miss ±5%); scenes wired; plant test 22.2→22.4 bites; in gates:fast
+- S077: ADR-0006 endurance rounding prepared (28.5/28.6/14/14.3 inconsistency evidenced) — WAITING-HUMAN
+- S078: contracts:lint (L1–L6) + D-014 (29 presence-only contracts measured, waivers with owners) + D-013 (esc-pwm 8600 vs KV×V 5772, S089)
+- S079: --vacuous killer + causal-pair law in guide; planted proof
+- S080: --copycheck full corpus 62/62 clean — copy-strings discipline mechanical
+- S081: intent lines enforced (lint L1); failures triaged into D-013/D-014
+- S082: monotonic-gauge law at two points (scaffolder template + lint L7 + gauge-whitelist.json ×5 audited reasons)
+
+Stage Summary:
+- W1 1A complete: 12/12 steps committed with receipts; verifier carries 3 new clause kinds (stepMonotonic, readoutEquals, copycheck/vacuous modes); 2 new scanners in gates:fast (course-numbers, contracts:lint); 3 discoveries logged (D-012 resolved, D-013→S089, D-014→S083–S099+1F); 1 ADR prepared for human sign-off (ADR-0006)
+- Infra learnings: build required for scan-swc-temps; staged-then-gate workflow for the freshness step; stale :3100 server after rebuild breaks audit mounts (EADDRINUSE + BAILOUT_TO_CLIENT_SIDE_RENDERING); timeout-KILL orphan trick keeps long gates alive across invocations
+- Next: 1B (S083–S099) — the 17 drone contract steps; 1C goldens; 1E CI factory

@@ -271,7 +271,7 @@
 **1B · The 17 drone contracts (S083–S099)** *(map topic → real id via S071; confirm every clause against scene + source transcript; propose, then verify)*
 
 - [x] **S083** [CONTRACT] 🤖 M — **Drone anatomy:** parts in narration order; each label inside its part's bbox with clearance; a part highlighted only in its introducing step (`loopWindow`). ✅ Passes; mutation (label +10 units) fails.
-- [ ] **S084** [CONTRACT] 🤖 M — **Drone families:** family names present AR+EN; silhouettes don't overlap; comparison order stable across steps. ✅ Passes.
+- [x] **S084** [CONTRACT] 🤖 M — **Drone families:** family names present AR+EN; silhouettes don't overlap; comparison order stable across steps. ✅ Passes.
 - [ ] **S085** [CONTRACT] 🤖 M — **Quad dynamics:** command → motor-speed change → attitude change (cause before effect); roll/pitch/yaw arrows monotonic with speed difference; props alternate CW/CCW (`loopOrder`). ✅ Passes.
 - [ ] **S086** [CONTRACT] 🤖 M — **Four forces:** hover ⇒ thrust = weight; climb ⇒ >; descent ⇒ < (arrow lengths); drag opposes the velocity vector. ✅ Passes.
 - [ ] **S087** [CONTRACT] 🤖 M — **Sky conditions:** wind ↑ ⇒ compensating tilt ↑ (monotonic); altitude/temperature ↑ ⇒ density ↓ ⇒ thrust margin ↓; cause→effect text order. ✅ Passes.

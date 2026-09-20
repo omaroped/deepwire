@@ -38,6 +38,7 @@ Each clause carries: `id` (stable, human-readable), `kind`, the kind's fields, a
 | `textAbsent` | `{ match, step?, stepT?, lang? }` | no text matching `match` is present in that step |
 | `textOrder` | `{ texts: […], step?, stepT?, lang?, axis: "y"\|"x" }` | the texts stack in ascending `axis` order — reading down = reading time/causality |
 | `geometry` | `{ a, b, rel: below\|above\|leftOf\|rightOf, gap?, step?, stepT?, lang? }` | element `a` stands in relation `rel` to element `b`, at least `gap` units apart |
+| `stepMonotonic` | `{ match, measure: w\|h\|x\|y\|o, dir: nonIncreasing\|nonDecreasing, step, stepFrom?, stepTo?, tol?, lang? }` | the measured property of ONE element moves monotonically in `dir` across the step's `stepT` window `[stepFrom, stepTo]` (default 0→1; ≥3 visible samples of `--stepSamples=6`; tol default 1.5 units) — the guided counterpart of `loopMonotonic` (S074) |
 
 ### Ambient-loop kinds (sampled across the full loop period)
 
@@ -47,12 +48,13 @@ Each clause carries: `id` (stable, human-readable), `kind`, the kind's fields, a
 | `loopMonotonic` | `{ match, measure: x\|y\|w\|h\|o, from, to, dir: nonIncreasing\|nonDecreasing, tol? }` | the measured property moves monotonically in `dir` across `[from, to]` |
 | `loopOrder` | `{ a, b }` | `a`'s first-visible phase precedes `b`'s — "request departs before response departs" |
 
-**Usage census at time of writing (62 contracts, 344 clauses):** `textPresent` ×278,
-`geometry` ×17, `loopOrder` ×25, `loopWindow` ×15, `textOrder` ×9. `textAbsent` and
-`loopMonotonic` are implemented in the verifier but not yet used in any contract —
-see DISCOVERED **D-012**: guided steps have no step-scoped monotonic kind yet
-(`stepMonotonic` lands with S074's verifier v2), which is why the DHCP lease-bar
-clause below is written as a `loopWindow`-era placeholder.
+**Usage census at time of writing (62 contracts, 345 clauses):** `textPresent` ×278,
+`geometry` ×17, `loopOrder` ×25, `loopWindow` ×15, `textOrder` ×9, `stepMonotonic` ×1
+(`textAbsent` and `loopMonotonic` are implemented in the verifier but not yet used in any
+contract). S074 added `stepMonotonic` after discovery on the DHCP lease bar — recorded as
+D-012, resolved in the same step: the bar got `className="dhcp-lease-fill"` and the verifier
+got the guided-window monotonic kind. Mutation proof: flipping `dir` to `nonDecreasing`
+fails with `6 breaks (tol 1.5)`.
 
 ### Matchers (how `match`, `a`, `b`, `texts` find elements)
 
@@ -106,16 +108,19 @@ The same contract pins the loop's two philosophies with windows (copied verbatim
 
 ## 5 · Worked example 2 — a state chain (copied from `contracts/dhcp.json`)
 
-DHCP's DORA ladder, one clause per step — the lease bar (which drains toward the T1 mark)
-is addressed by the step-5 `T1` presence clause today; a width-monotonic assertion on the
-bar itself is pending S074's `stepMonotonic` (D-012):
+DHCP's DORA ladder, one clause per step; step 5 carries the **first real `stepMonotonic`
+clause** — the lease bar (which drains toward the T1 mark) must never grow, sampled across
+the step's `stepT` window (copied verbatim from `contracts/dhcp.json`):
 
 ```jsonc
 { "id": "empty-card",  "kind": "textPresent", "match": "فارغ",    "step": 0, "note": "the client starts with no address at all" },
 { "id": "discover",    "kind": "textPresent", "match": "DISCOVER", "step": 1, "note": "step 1 is the DISCOVER broadcast" },
 { "id": "offer",       "kind": "textPresent", "match": "OFFER",    "step": 2, "note": "step 2 is the OFFER" },
 { "id": "request",     "kind": "textPresent", "match": "REQUEST",  "step": 3, "note": "step 3 is the REQUEST (acceptance)" },
-{ "id": "t1-renewal",  "kind": "textPresent", "match": "T1",       "step": 4, "note": "the lease renews at its half-life (T1)" }
+{ "id": "t1-renewal",  "kind": "textPresent", "match": "T1",       "step": 4, "note": "the lease renews at its half-life (T1)" },
+{ "id": "lease-bar-drains", "kind": "stepMonotonic", "match": { "cls": "dhcp-lease-fill" },
+  "measure": "w", "dir": "nonIncreasing", "step": 4, "stepFrom": 0.2,
+  "note": "the lease bar drains toward the T1 mark across the step — width never increases" }
 ```
 
 ## 6 · Authoring workflow (the only safe order)

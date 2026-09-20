@@ -58,6 +58,8 @@ const CONCEPTS_FILTER = flag("concepts") ? val("concepts").split(",") : null;
 const WORKERS = Number(val("workers", "2"));
 /* loop timeline resolution: samples across the FULL period */
 const LOOP_SAMPLES = Number(val("loopSamples", "24"));
+/* stepMonotonic resolution: samples across a guided step's stepT window (S074) */
+const STEP_SAMPLES = Number(val("stepSamples", "6"));
 const OPACITY_FLOOR = 0.06; /* "visible" for clause purposes */
 /* loop clauses default to a stricter floor: ambient scenes keep ghost
    (pre-fade) copies of chips at ~0.07-0.1 opacity — below 0.15 they
@@ -219,6 +221,9 @@ function checkContractShape(conceptId, contract) {
     if (c.kind === "loopMonotonic" && (c.match === undefined || !c.measure || !c.dir)) {
       errs.push(`clause ${c.id}: loopMonotonic needs match, measure, dir`);
     }
+    if (c.kind === "stepMonotonic" && (c.match === undefined || !c.measure || !c.dir || c.step === undefined)) {
+      errs.push(`clause ${c.id}: stepMonotonic needs match, measure, dir, step`);
+    }
   }
   return errs;
 }
@@ -305,6 +310,40 @@ function evalGuidedClause(concept, clause, probes) {
     }
     return fail(concept, clause, `unknown guided clause kind ${clause.kind}`);
   }
+}
+
+/* stepMonotonic (S074): a property of ONE element must move monotonically
+   across a guided step's stepT window — the guided counterpart of
+   loopMonotonic (same semantics: ≥3 visible samples, per-interval breaks
+   against tol). This is what catches a gauge whose displayed direction
+   contradicts the domain law ("duty ↑ ⇒ average voltage ↑"). */
+function evalStepMonotonic(concept, clause, probes, langsFor) {
+  const from = clause.stepFrom ?? 0;
+  const to = clause.stepTo ?? 1;
+  const tol = clause.tol ?? 1.5;
+  const seq = [];
+  for (let i = 0; i <= STEP_SAMPLES; i++) {
+    const stepT = from + ((to - from) * i) / STEP_SAMPLES;
+    /* round to 2 decimals to match the probe-key space */
+    const key = `${langsFor}:${clause.step ?? 0}:${Math.round(stepT * 100) / 100}`;
+    const elements = probes[key];
+    if (!elements) return fail(concept, clause, `no probe for ${key} (stepMonotonic window out of gathered range?)`);
+    const hit = bestFind(elements, clause.match, clause.minOpacity ?? OPACITY_FLOOR);
+    if (hit) seq.push({ key, v: hit[clause.measure] });
+  }
+  if (seq.length < 3) {
+    return fail(concept, clause, `only ${seq.length}/${STEP_SAMPLES + 1} samples visible across stepT [${from}, ${to}] — measure ${clause.measure} not verifiable`, seq);
+  }
+  let breaks = 0;
+  for (let i = 1; i < seq.length; i++) {
+    const d = seq[i].v - seq[i - 1].v;
+    if (clause.dir === "nonIncreasing" && d > tol) breaks++;
+    if (clause.dir === "nonDecreasing" && d < -tol) breaks++;
+  }
+  if (breaks) {
+    return fail(concept, clause, `${clause.measure} not ${clause.dir} across stepT [${from}, ${to}] of step ${clause.step}: ${breaks} breaks (tol ${tol})`, seq);
+  }
+  return pass(concept, clause);
 }
 
 function visibleTexts(elements) {
@@ -436,7 +475,14 @@ async function main() {
 
   /* contract coverage law: EVERY concept in the manifest must have one */
   const contractFiles = fs.existsSync(CONTRACTS_DIR) ? fs.readdirSync(CONTRACTS_DIR).filter((f) => f.endsWith(".json")) : [];
-  const contractById = Object.fromEntries(contractFiles.map((f) => [f.replace(/\.json$/, ""), JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, f), "utf8"))]));
+  /* auto-discovery discriminates by SCHEMA, not filename: a contract JSON
+     carries a `concept` field; data files living beside contracts
+     (clause-menu.json, gauge-whitelist.json, …) do not and are skipped */
+  const contractById = Object.fromEntries(
+    contractFiles
+      .map((f) => [f.replace(/\.json$/, ""), JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, f), "utf8"))])
+      .filter(([, json]) => json && typeof json === "object" && json.concept)
+  );
   const missing = MANIFEST.concepts.filter((c) => !contractById[c.id]).map((c) => c.id);
   const orphan = Object.keys(contractById).filter((id) => !CONCEPT_META[id]);
 
@@ -480,6 +526,18 @@ async function main() {
       const needsLoop = (contract.clauses || []).some((c) => String(c.kind).startsWith("loop"));
       for (const c of contract.clauses || []) {
         if (String(c.kind).startsWith("loop")) continue;
+        if (c.kind === "stepMonotonic") {
+          const langs = ["ar"];
+          const from = c.stepFrom ?? 0;
+          const to = c.stepTo ?? 1;
+          for (const lang of langs) {
+            for (let i = 0; i <= STEP_SAMPLES; i++) {
+              const stepT = Math.round((from + ((to - from) * i) / STEP_SAMPLES) * 100) / 100;
+              guidedKeys.add(`${lang}:${c.step ?? 0}:${stepT}`);
+            }
+          }
+          continue;
+        }
         const stepT = c.stepT ?? 0.5;
         const langs = c.lang === "en" ? ["en"] : ["ar"];
         for (const lang of langs) guidedKeys.add(`${lang}:${c.step ?? 0}:${stepT}`);
@@ -522,6 +580,8 @@ async function main() {
         if (isLoop) {
           if (!loopData) { fail(id, c, "no loop timeline (loopPeriodSec missing?)"); continue; }
           evalLoopClause(id, c, loopData, meta.loopPeriodSec);
+        } else if (c.kind === "stepMonotonic") {
+          evalStepMonotonic(id, c, probes, c.lang === "en" ? "en" : "ar");
         } else {
           evalGuidedClause(id, c, probes);
         }

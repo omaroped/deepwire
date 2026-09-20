@@ -37,6 +37,18 @@
       "match": "T1",
       "step": 4,
       "note": "the lease renews at its half-life (T1)"
+    },
+    {
+      "id": "lease-bar-drains",
+      "kind": "stepMonotonic",
+      "match": {
+        "cls": "dhcp-lease-fill"
+      },
+      "measure": "w",
+      "dir": "nonIncreasing",
+      "step": 4,
+      "stepFrom": 0.2,
+      "note": "the lease bar drains toward the T1 mark across the step — width never increases (first stepMonotonic clause, S074 discovery)"
     }
   ]
 }

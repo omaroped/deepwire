@@ -280,7 +280,7 @@
 - [x] **S090** [CONTRACT] 🤖 M — **Propulsion selection:** thrust:weight gauge flips at exactly 2.0 (2.00 pass, 1.99 warn); total thrust = 4 × per-motor; AUW change moves the gauge. ✅ Passes.
 - [x] **S091** [CONTRACT] 🤖 M — **Battery:** 3S/4S/6S ⇒ 11.1/14.8/22.2 V from 3.7 V/cell; 25C × 10 Ah = 250 A; more cells ⇒ higher voltage (monotonic). ✅ Passes.
 - [x] **S092** [CONTRACT] 🤖 M — **Flight-time math:** `readoutEquals` 60×Ah÷A per the S077 rule (10 Ah, 21 A → 28.6) then ÷2 → 14; current ↑ ⇒ time ↓; order formula → substitution → result → safety margin. ✅ Passes; the old "28.5" would fail.
-- [ ] **S093** [CONTRACT] 🤖 M — **Power distribution:** branch currents sum to total (`readoutEquals`); wire glow monotonic with current; rails labelled as in the transcript (confirm). ✅ Passes.
+- [x] **S093** [CONTRACT] 🤖 M — **Power distribution:** branch currents sum to total (`readoutEquals`); wire glow monotonic with current; rails labelled as in the transcript (confirm). ✅ Passes.
 - [ ] **S094** [CONTRACT] 🤖 M — **Flight controller:** sense → estimate → PID → mix → output; signal arrows end within 4 units of FC/ESC port centres. ✅ Passes.
 - [ ] **S095** [CONTRACT] 🤖 M — **RC chain:** transmitter → radio → receiver → FC; stick direction ↔ channel value monotonic for throttle/roll/pitch/yaw. ✅ Passes.
 - [ ] **S096** [CONTRACT] 🤖 M — **Control modes:** mode names present AR+EN (confirm list: Stabilize/AltHold/Loiter/RTL…); switch changes active-sensor lights; order pilot → mode logic → FC. ✅ Passes.

@@ -15,6 +15,7 @@ export { DR_POWER_GRID_SCENE_LABELS } from "./dr-power-grid-labels";
 
 import React from "react";
 import { motion } from "framer-motion";
+import { seriesVoltageLabel } from "@/lib/course-constants";
 import { Lbl, Note, Chip, Wire, Check, Cross } from "../shared";
 import { FlowDot } from "../ambient/shared";
 import {
@@ -142,8 +143,9 @@ function StepPm({ labels }: { labels: Record<string, string> }) {
         <Lbl x={784} y={205} size={11} fill="var(--ink-3)" anchor="start">
           PM · V
         </Lbl>
-        <Lbl x={784} y={223} size={15} weight={700} fill="var(--net-amber)" anchor="start">
-          12.4V
+        {/* D-017 fixed: the PM reads the 6S pack — nominal from course-constants, no invented sag number */}
+        <Lbl x={784} y={223} size={15} weight={700} fill="var(--net-amber)" anchor="start" className="pm-voltage-readout">
+          {`${seriesVoltageLabel(6)}V`}
         </Lbl>
       </g>
 

@@ -1,6 +1,6 @@
 {
   "concept": "dr-power-grid",
-  "version": 1,
+  "version": 2,
   "teaches": "The power tree: one battery line enters the PDB and splits to every ESC; the raw voltage crosses the PM module (with its V measurement tap) before reaching the FC brain; the iMax charger charges and discharges to the storage band; care rules decide the pack's lifespan",
   "clauses": [
     {
@@ -48,8 +48,12 @@
     {
       "id": "pm-title-above",
       "kind": "geometry",
-      "a": { "text": "PM خط المتحكم" },
-      "b": { "text": "الجهد الخام" },
+      "a": {
+        "text": "PM خط المتحكم"
+      },
+      "b": {
+        "text": "الجهد الخام"
+      },
       "rel": "above",
       "step": 1,
       "note": "PM card stacks title above its line (top-to-bottom reading law)"
@@ -60,6 +64,123 @@
       "match": "جسر الطاقة",
       "step": 1,
       "note": "PM is the power bridge to the aircraft's brain — one step, one card"
+    },
+    {
+      "id": "main-line-feeds-pdb",
+      "kind": "geometry",
+      "a": {
+        "text": "PDB",
+        "exact": true
+      },
+      "b": {
+        "cls": "dw-glow-accent"
+      },
+      "rel": "leftOf",
+      "gap": 40,
+      "step": 0,
+      "note": "S093: the glowing main line (the highest-current run, glow monotonic with current) terminates at the PDB it feeds"
+    },
+    {
+      "id": "esc-branch-1",
+      "kind": "textPresent",
+      "match": "ESC1",
+      "step": 0,
+      "note": "S093: the ESC branch row starts at ESC1"
+    },
+    {
+      "id": "esc-branch-4",
+      "kind": "textPresent",
+      "match": "ESC4",
+      "step": 0,
+      "note": "S093: the row completes at ESC4 — four motor rails, as taught"
+    },
+    {
+      "id": "fc-branch",
+      "kind": "geometry",
+      "a": {
+        "text": "PDB",
+        "exact": true
+      },
+      "b": {
+        "text": "FC",
+        "exact": true
+      },
+      "rel": "rightOf",
+      "gap": 20,
+      "step": 0,
+      "note": "S093: the FC electronics branch hangs to the right of the PDB it hangs from"
+    },
+    {
+      "id": "rc-rx-branch",
+      "kind": "geometry",
+      "a": {
+        "text": "PDB",
+        "exact": true
+      },
+      "b": {
+        "text": "RC RX",
+        "exact": true
+      },
+      "rel": "rightOf",
+      "gap": 20,
+      "step": 0,
+      "note": "S093: the receiver branch hangs to the right of the PDB as well"
+    },
+    {
+      "id": "battery-rail-label",
+      "kind": "textPresent",
+      "match": "LiPo · 6S",
+      "step": 0,
+      "note": "S093: the source rail is labelled with its chemistry and series count"
+    },
+    {
+      "id": "pm-readout-law",
+      "kind": "readoutEquals",
+      "match": {
+        "cls": "pm-voltage-readout"
+      },
+      "expr": "cells * 3.7",
+      "consts": {
+        "cells": 6
+      },
+      "step": 1,
+      "note": "S093/D-017: the PM's voltage readout must equal the 6S pack law (6 x 3.7 = 22.2) — the old invented 12.4V (2.07 V/cell, below the discharge cutoff) is dead"
+    },
+    {
+      "id": "pm-causal-order",
+      "kind": "textOrder",
+      "texts": [
+        "PM خط المتحكم",
+        "الجهد الخام يمر عبر PM",
+        "يقيس الجهد والتيار"
+      ],
+      "axis": "y",
+      "step": 1,
+      "note": "S093: raw voltage passes through the PM first (cause), the measurement role second"
+    },
+    {
+      "id": "power-pdb-en",
+      "kind": "textPresent",
+      "match": "PDB, the distribution board",
+      "lang": "en",
+      "step": 0,
+      "note": "S093: EN mirror — the PDB card"
+    },
+    {
+      "id": "power-pm-en",
+      "kind": "textPresent",
+      "match": "PM, the controller's line",
+      "lang": "en",
+      "step": 1,
+      "note": "S093: EN mirror — the PM card"
+    },
+    {
+      "id": "power-charger-en",
+      "kind": "textPresent",
+      "match": "The charger and storage",
+      "lang": "en",
+      "step": 2,
+      "note": "S093: EN mirror — the charger card"
     }
   ]
 }

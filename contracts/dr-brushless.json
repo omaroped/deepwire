@@ -62,11 +62,28 @@
     {
       "id": "anat-title-above",
       "kind": "geometry",
-      "a": { "text": "تشريح البراشلس" },
-      "b": { "text": "ملفات نحاس" },
+      "a": {
+        "text": "تشريح البراشلس"
+      },
+      "b": {
+        "text": "ملفات نحاس"
+      },
       "rel": "above",
       "step": 1,
       "note": "anatomy card stacks title above the stator line (top-to-bottom reading law)"
+    },
+    {
+      "id": "kv-constant-readout",
+      "kind": "readoutEquals",
+      "match": {
+        "text": "520"
+      },
+      "expr": "kv",
+      "consts": {
+        "kv": 520
+      },
+      "step": 4,
+      "note": "the displayed KV must equal the course constant 520 (course-constants MOTOR_KV) — step 5 telemetry (S078)"
     }
   ]
 }

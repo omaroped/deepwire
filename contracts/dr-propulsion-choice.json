@@ -62,11 +62,29 @@
     {
       "id": "title-above-budget",
       "kind": "geometry",
-      "a": { "text": "ميزانية الوزن" },
-      "b": { "text": "هيكل 500g" },
+      "a": {
+        "text": "ميزانية الوزن"
+      },
+      "b": {
+        "text": "هيكل 500g"
+      },
       "rel": "above",
       "step": 0,
       "note": "the note card stacks its title above the numbers (top-to-bottom reading law)"
+    },
+    {
+      "id": "thrust-ratio-readout",
+      "kind": "readoutEquals",
+      "match": {
+        "text": "4 kg"
+      },
+      "expr": "weight * ratio",
+      "consts": {
+        "weight": 2,
+        "ratio": 2
+      },
+      "step": 1,
+      "note": "the displayed thrust must equal the 2:1 rule applied to the displayed weight — a gauge reading 1.99 or 2.1 can never ship (S078)"
     }
   ]
 }

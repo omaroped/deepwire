@@ -1,6 +1,6 @@
 {
   "concept": "dr-radio-link",
-  "version": 1,
+  "version": 2,
   "teaches": "RF is the widest bridge between ground and aircraft: two frequencies carry the link (2.4 GHz control, 5.8 GHz telemetry), antennas shape the range (directed beam versus spread omni), a second signal on the same channel breaks both waves, and the two-way split ends in FPV",
   "clauses": [
     {
@@ -55,11 +55,89 @@
     {
       "id": "antenna-title-above",
       "kind": "geometry",
-      "a": { "text": "الهوائيات والمدى" },
-      "b": { "text": "مخروط ضوء" },
+      "a": {
+        "text": "الهوائيات والمدى"
+      },
+      "b": {
+        "text": "مخروط ضوء"
+      },
       "rel": "above",
       "step": 2,
       "note": "antenna card stacks title above its line (top-to-bottom reading law)"
+    },
+    {
+      "id": "freq-chip-order",
+      "kind": "textOrder",
+      "texts": [
+        {
+          "text": "2.4GHz"
+        },
+        {
+          "text": "5.8GHz"
+        }
+      ],
+      "axis": "x",
+      "step": 1,
+      "note": "S097: the two link bands hold their 2.4 / 5.8 order (LINK_FREQS_GHZ) in the trade-off pair"
+    },
+    {
+      "id": "ghz-definition",
+      "kind": "textPresent",
+      "match": "GHz = 10",
+      "step": 1,
+      "note": "S097: the unit law is stated — GHz is 10⁹ cycles per second"
+    },
+    {
+      "id": "freq-tradeoff-chain",
+      "kind": "textOrder",
+      "texts": [
+        "الترددات ومعناها",
+        "2.4GHz",
+        "GHz = 10"
+      ],
+      "axis": "y",
+      "step": 1,
+      "note": "S097: the frequencies card leads to the two bands, then the unit law — read top-to-bottom"
+    },
+    {
+      "id": "antenna-labels-order",
+      "kind": "textOrder",
+      "texts": [
+        "موجّه",
+        "منتشر"
+      ],
+      "axis": "y",
+      "step": 2,
+      "tol": 2,
+      "note": "S097: the directional and spread (omni) antenna labels hold their positions on the antenna step"
+    },
+    {
+      "id": "signal-falls-with-distance",
+      "kind": "stepMonotonic",
+      "match": {
+        "cls": "signal-bar"
+      },
+      "measure": "w",
+      "dir": "nonIncreasing",
+      "step": 2,
+      "tol": 1.5,
+      "note": "S097: the signal bar shrinks monotonically as the aircraft recedes with the beat — strength ↓ with distance, the range law as geometry"
+    },
+    {
+      "id": "radio-freq-en",
+      "kind": "textPresent",
+      "match": "The frequencies and their meaning",
+      "lang": "en",
+      "step": 1,
+      "note": "S097: EN mirror — the frequencies card"
+    },
+    {
+      "id": "radio-antenna-en",
+      "kind": "textPresent",
+      "match": "Antennas and range",
+      "lang": "en",
+      "step": 2,
+      "note": "S097: EN mirror — the antennas card"
     }
   ]
 }

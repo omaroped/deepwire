@@ -28,7 +28,7 @@ import {
   type GuidedSceneProps,
 } from "./kit";
 
-export function DrRadioLinkScene({ step, labels }: GuidedSceneProps) {
+export function DrRadioLinkScene({ step, stepT, labels }: GuidedSceneProps) {
   return (
     <Sheet
       title={labels.title}
@@ -42,7 +42,7 @@ export function DrRadioLinkScene({ step, labels }: GuidedSceneProps) {
     >
       {step === 0 ? <StepRf labels={labels} /> : null}
       {step === 1 ? <StepFreq labels={labels} /> : null}
-      {step === 2 ? <StepAntenna labels={labels} /> : null}
+      {step === 2 ? <StepAntenna labels={labels} stepT={stepT} /> : null}
       {step === 3 ? <StepInterference labels={labels} /> : null}
       {step === 4 ? <StepTwoWay labels={labels} /> : null}
     </Sheet>
@@ -137,7 +137,10 @@ function StepFreq({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 3: antennas and range ---------- */
 
-function StepAntenna({ labels }: { labels: Record<string, string> }) {
+function StepAntenna({ labels, stepT }: { labels: Record<string, string>; stepT?: number }) {
+  /* S097: the aircraft recedes with the beat and the signal bar follows —
+     strength ↓ as distance ↑, the range law rendered as geometry */
+  const t = stepT ?? 1;
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       {/* the directional antenna focuses a cone at the aircraft */}
@@ -158,17 +161,16 @@ function StepAntenna({ labels }: { labels: Record<string, string> }) {
         {labels.omniTag}
       </Lbl>
 
-      {/* the aircraft receiving the focused cone */}
-      <QuadTop x={760} y={250} arm={40} motorSpeeds={[0.6, 0.6, 0.6, 0.6]} />
+      {/* the aircraft receiving the focused cone — it recedes with the beat */}
+      <QuadTop x={700 + 120 * t} y={250} arm={40} motorSpeeds={[0.6, 0.6, 0.6, 0.6]} />
 
       {/* the two live gauges and the range bar they drive */}
       <Lbl x={545} y={400} size={12} fill="var(--ink-2)" anchor="end">
         {labels.gaugeSignal}
       </Lbl>
       <rect x={560} y={392} width={300} height={16} rx={8} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1} />
-      <rect x={560} y={392} width={240} height={16} rx={8} fill="var(--net-green)">
-        <animate attributeName="width" values="180;260;180" dur="4.5s" repeatCount="indefinite" />
-      </rect>
+      {/* the signal bar falls as the aircraft recedes (S097 law) */}
+      <rect x={560} y={392} width={240 - 160 * t} height={16} rx={8} fill="var(--net-green)" className="signal-bar" />
       <Lbl x={545} y={440} size={12} fill="var(--ink-2)" anchor="end">
         {labels.gaugeAnt}
       </Lbl>

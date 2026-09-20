@@ -55,11 +55,28 @@
     {
       "id": "title-above-factors",
       "kind": "geometry",
-      "a": { "text": "العوامل الأربعة" },
-      "b": { "text": "السعة mAh" },
+      "a": {
+        "text": "العوامل الأربعة"
+      },
+      "b": {
+        "text": "السعة mAh"
+      },
       "rel": "above",
       "step": 0,
       "note": "factors card stacks title above its line (top-to-bottom reading law)"
+    },
+    {
+      "id": "voltage-readout-formula",
+      "kind": "readoutEquals",
+      "match": {
+        "text": "× 3.7 ="
+      },
+      "expr": "cells * 3.7",
+      "consts": {
+        "cells": 6
+      },
+      "step": 3,
+      "note": "the displayed pack voltage must equal cells x 3.7 V — a wrong number can now never ship (first readoutEquals clause, S075)"
     }
   ]
 }

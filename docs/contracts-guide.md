@@ -39,6 +39,7 @@ Each clause carries: `id` (stable, human-readable), `kind`, the kind's fields, a
 | `textOrder` | `{ texts: […], step?, stepT?, lang?, axis: "y"\|"x" }` | the texts stack in ascending `axis` order — reading down = reading time/causality |
 | `geometry` | `{ a, b, rel: below\|above\|leftOf\|rightOf, gap?, step?, stepT?, lang? }` | element `a` stands in relation `rel` to element `b`, at least `gap` units apart |
 | `stepMonotonic` | `{ match, measure: w\|h\|x\|y\|o, dir: nonIncreasing\|nonDecreasing, step, stepFrom?, stepTo?, tol?, lang? }` | the measured property of ONE element moves monotonically in `dir` across the step's `stepT` window `[stepFrom, stepTo]` (default 0→1; ≥3 visible samples of `--stepSamples=6`; tol default 1.5 units) — the guided counterpart of `loopMonotonic` (S074) |
+| `readoutEquals` | `{ match, expr, consts?, step, stepT?, tol?, lang? }` | the TRAILING number in the matched element's text must equal `expr` evaluated over `consts` (safe recursive-descent parser: numbers, + − × ÷ % ( ), names bound to `consts`; no eval; unknown names fail loudly; tol default 0.051) — a wrong displayed number can never ship (S075) |
 
 ### Ambient-loop kinds (sampled across the full loop period)
 
@@ -48,8 +49,9 @@ Each clause carries: `id` (stable, human-readable), `kind`, the kind's fields, a
 | `loopMonotonic` | `{ match, measure: x\|y\|w\|h\|o, from, to, dir: nonIncreasing\|nonDecreasing, tol? }` | the measured property moves monotonically in `dir` across `[from, to]` |
 | `loopOrder` | `{ a, b }` | `a`'s first-visible phase precedes `b`'s — "request departs before response departs" |
 
-**Usage census at time of writing (62 contracts, 345 clauses):** `textPresent` ×278,
-`geometry` ×17, `loopOrder` ×25, `loopWindow` ×15, `textOrder` ×9, `stepMonotonic` ×1
+**Usage census at time of writing (62 contracts, 346 clauses):** `textPresent` ×278,
+`geometry` ×17, `loopOrder` ×25, `loopWindow` ×15, `textOrder` ×9, `stepMonotonic` ×1,
+`readoutEquals` ×1
 (`textAbsent` and `loopMonotonic` are implemented in the verifier but not yet used in any
 contract). S074 added `stepMonotonic` after discovery on the DHCP lease bar — recorded as
 D-012, resolved in the same step: the bar got `className="dhcp-lease-fill"` and the verifier

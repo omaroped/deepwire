@@ -224,6 +224,9 @@ function checkContractShape(conceptId, contract) {
     if (c.kind === "stepMonotonic" && (c.match === undefined || !c.measure || !c.dir || c.step === undefined)) {
       errs.push(`clause ${c.id}: stepMonotonic needs match, measure, dir, step`);
     }
+    if (c.kind === "readoutEquals" && (c.match === undefined || !c.expr || c.step === undefined)) {
+      errs.push(`clause ${c.id}: readoutEquals needs match, expr, step`);
+    }
   }
   return errs;
 }
@@ -342,6 +345,95 @@ function evalStepMonotonic(concept, clause, probes, langsFor) {
   }
   if (breaks) {
     return fail(concept, clause, `${clause.measure} not ${clause.dir} across stepT [${from}, ${to}] of step ${clause.step}: ${breaks} breaks (tol ${tol})`, seq);
+  }
+  return pass(concept, clause);
+}
+
+/* ---------- readoutEquals (S075) ----------
+   A DISPLAYED number must equal the domain formula. textPresent cannot
+   catch a wrong number; this kind parses the trailing number from the
+   element's text (Western digits per the content law) and evaluates the
+   clause expression against the clause's constants with a SAFE recursive
+   descent parser (numbers, + - * / % ( ), names bound to clause.consts —
+   no eval, no functions). An unknown name fails loudly: a typo'd constant
+   must never silently pass. */
+const NUM_RE = /-?\d+(?:\.\d+)?/g;
+
+function evalExpr(expr, consts) {
+  let i = 0;
+  const src = String(expr);
+  const skip = () => {
+    while (i < src.length && /\s/.test(src[i])) i++;
+  };
+  function parseExpr() {
+    let v = parseTerm();
+    for (;;) {
+      skip();
+      if (src[i] === "+") { i++; v += parseTerm(); }
+      else if (src[i] === "-") { i++; v -= parseTerm(); }
+      else return v;
+    }
+  }
+  function parseTerm() {
+    let v = parseFactor();
+    for (;;) {
+      skip();
+      if (src[i] === "*") { i++; v *= parseFactor(); }
+      else if (src[i] === "/") { i++; const d = parseFactor(); if (d === 0) throw new Error("division by zero"); v /= d; }
+      else if (src[i] === "%") { i++; v %= parseFactor(); }
+      else return v;
+    }
+  }
+  function parseFactor() {
+    skip();
+    if (src[i] === "-") { i++; return -parseFactor(); }
+    if (src[i] === "+") { i++; return parseFactor(); }
+    if (src[i] === "(") {
+      i++;
+      const v = parseExpr();
+      skip();
+      if (src[i] !== ")") throw new Error(`expected ) at ${i}`);
+      i++;
+      return v;
+    }
+    const num = /^\d+(?:\.\d+)?/.exec(src.slice(i));
+    if (num) { i += num[0].length; return parseFloat(num[0]); }
+    const id = /^[A-Za-z_][A-Za-z0-9_]*/.exec(src.slice(i));
+    if (id) {
+      i += id[0].length;
+      if (!(id[0] in consts)) throw new Error(`unknown constant "${id[0]}" (consts: ${Object.keys(consts).join(", ") || "none"})`);
+      return consts[id[0]];
+    }
+    throw new Error(`unexpected character "${src[i]}" at ${i}`);
+  }
+  const v = parseExpr();
+  skip();
+  if (i < src.length) throw new Error(`trailing input at ${i}: "${src.slice(i)}"`);
+  return v;
+}
+
+function evalReadoutEquals(concept, clause, probes, langsFor) {
+  const key = `${langsFor}:${clause.step ?? 0}:${clause.stepT ?? 0.5}`;
+  const elements = probes[key];
+  if (!elements) return fail(concept, clause, `no probe for ${key}`);
+  const hit = bestFind(elements, clause.match, clause.minOpacity ?? OPACITY_FLOOR);
+  if (!hit) {
+    return fail(concept, clause, `readout not found at ${key}: ${describeMatch(clause.match)}`, visibleTexts(elements));
+  }
+  const nums = String(hit.txt || "").match(NUM_RE);
+  if (!nums || !nums.length) {
+    return fail(concept, clause, `no number in readout text "${hit.txt}" at ${key}`);
+  }
+  const shown = parseFloat(nums[nums.length - 1]); /* trailing number = the asserted value */
+  let expected;
+  try {
+    expected = evalExpr(clause.expr, clause.consts ?? {});
+  } catch (err) {
+    return fail(concept, clause, `expr "${clause.expr}" failed: ${err.message}`);
+  }
+  const tol = clause.tol ?? 0.051;
+  if (Math.abs(shown - expected) > tol) {
+    return fail(concept, clause, `readout "${hit.txt}" shows ${shown} but the domain law (${clause.expr} with ${JSON.stringify(clause.consts ?? {})}) says ${expected} (tol ${tol})`);
   }
   return pass(concept, clause);
 }
@@ -582,6 +674,8 @@ async function main() {
           evalLoopClause(id, c, loopData, meta.loopPeriodSec);
         } else if (c.kind === "stepMonotonic") {
           evalStepMonotonic(id, c, probes, c.lang === "en" ? "en" : "ar");
+        } else if (c.kind === "readoutEquals") {
+          evalReadoutEquals(id, c, probes, c.lang === "en" ? "en" : "ar");
         } else {
           evalGuidedClause(id, c, probes);
         }

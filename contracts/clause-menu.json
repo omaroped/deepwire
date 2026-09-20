@@ -1,0 +1,127 @@
+{
+  "$schema": "clause-menu/v1",
+  "meta": {
+    "step": "S073",
+    "purpose": "Authoring menu for teaching contracts: every drones interactive/visual archetype with its clause templates. Authoring from this menu is assembly; authoring without it is seventeen blank pages. Fill every {hole} from the audit text dump (docs/contracts-guide.md §6) — never retype.",
+    "sources": [
+      "src/components/animations/drones/dr-*-scene.tsx (17 scenes)",
+      "contracts/dr-*.json (17 contracts, 147 clauses)",
+      "docs/drones-concepts.md (S071 enumeration)"
+    ],
+    "censusAtAuthoring": { "textPresent": 126, "geometry": 17, "loopWindow": 3, "loopOrder": 1 },
+    "planAliases": {
+      "cell-selector": "state-selector",
+      "endurance-gauge": "monotonic-gauge",
+      "thrust-gauge": "threshold-flip",
+      "commutation-race": "sequence-protocol",
+      "waypoint-sequence": "sequence-protocol",
+      "esc-margin": "monotonic-gauge",
+      "checklist-sequence": "sequence-protocol",
+      "weight-scale": "threshold-flip",
+      "link-strength": "monotonic-gauge"
+    }
+  },
+  "archetypes": [
+    {
+      "id": "labeled-diagram",
+      "scenes": ["dr-anatomy", "dr-flight-controller", "dr-rc-chain", "dr-brushless"],
+      "essence": "Parts of one system introduced in narration order; each step highlights its own part; a title block anchors the diagram.",
+      "templates": [
+        { "kind": "textPresent", "match": "{partLabel_ar}", "step": "{stepN}", "note": "{partName} label visible in its introducing step" },
+        { "kind": "textPresent", "match": "{latinToken}", "step": "{stepN}", "note": "Latin-stable token (part name) — survives BiDi wrapping" },
+        { "kind": "textOrder", "texts": ["{partA}", "{partB}", "{partC}"], "step": "{stepN}", "axis": "y", "note": "parts stack in narration order — reading down is reading the lesson" },
+        { "kind": "geometry", "a": { "text": "{titleBlock}" }, "b": { "text": "{contentBlock}" }, "rel": "above", "gap": "{minGap}", "step": "{stepN}", "note": "title anchors above content with clearance" },
+        { "kind": "textPresent", "match": "{systemCountLabel}", "step": 0, "note": "the framing claim (e.g. five systems, one aircraft) opens the scene" }
+      ]
+    },
+    {
+      "id": "family-catalog",
+      "scenes": ["dr-types"],
+      "essence": "A cycle of categories (multirotor / fixed-wing / VTOL) taking turns inside one ambient loop; each family owns a window.",
+      "templates": [
+        { "kind": "loopWindow", "match": "{familyA}", "from": "{t0}", "to": "{t1}", "note": "{familyA} owns the first window of the cycle" },
+        { "kind": "loopWindow", "match": "{familyB}", "from": "{t1}", "to": "{t2}", "note": "{familyB} owns the second window — no overlap" },
+        { "kind": "loopOrder", "a": "{familyA}", "b": "{familyB}", "note": "catalog order stable across every cycle" },
+        { "kind": "textPresent", "match": "{familyTraitLabel}", "step": "{stepN}", "note": "each family shows its defining trait in the guided scene" }
+      ]
+    },
+    {
+      "id": "state-selector",
+      "scenes": ["dr-battery", "dr-quad-dynamics", "dr-propulsion-choice"],
+      "essence": "A discrete selector (3S/4S/6S, throttle/roll/pitch/yaw) where each state asserts a derived quantity — select THEN read.",
+      "templates": [
+        { "kind": "textPresent", "match": "{stateN_label}", "step": "{stateN_step}", "note": "state {stateN} selector shows its label" },
+        { "kind": "textPresent", "match": "{stateN_derivedValue}", "step": "{stateN_step}", "note": "state {stateN} shows its derived value (e.g. 4S → 14.8 V)" },
+        { "kind": "textOrder", "texts": ["{selectorLabel}", "{derivedValue}"], "step": "{stateN_step}", "axis": "y", "note": "cause (selection) precedes effect (readout) — the causal pair law" },
+        { "kind": "geometry", "a": { "text": "{selectorLabel}" }, "b": { "text": "{readoutPanel}" }, "rel": "above", "gap": "{minGap}", "step": "{stateN_step}", "note": "selector sits above its readout with clearance" }
+      ],
+      "futureClause": "S074 stepMonotonic: switching states moves the gauge monotonically — needs the verifier v2 kind (D-012)."
+    },
+    {
+      "id": "monotonic-gauge",
+      "scenes": ["dr-esc-pwm", "dr-flight-time", "dr-sky-conditions", "dr-radio-link"],
+      "essence": "A bar/needle driven by one input (duty, current, wind, distance) with a numeric readout; the domain law ties them.",
+      "templates": [
+        { "kind": "textPresent", "match": "{inputLabel}", "step": "{stepN}", "note": "the input (duty/current/wind) is labelled" },
+        { "kind": "textPresent", "match": "{readoutValue}", "step": "{stepN}", "note": "the readout shows the domain-correct value (from course-constants, S076)" },
+        { "kind": "textOrder", "texts": ["{formulaToken}", "{substitutionToken}", "{resultToken}"], "step": "{stepN}", "axis": "y", "note": "formula → substitution → result — the math is readable as an argument" },
+        { "kind": "loopWindow", "match": "{warningStateLabel}", "from": "{t0}", "to": "{t1}", "note": "the warn/limit state appears only in its window" }
+      ],
+      "futureClause": "S074 stepMonotonic: {measure} of the fill increases/decreases with the input across stepT — the displayed number must equal the formula (readoutEquals, S075)."
+    },
+    {
+      "id": "formula-chain",
+      "scenes": ["dr-flight-time", "dr-battery", "dr-brushless"],
+      "essence": "A domain law rendered as text tokens in strict order (endurance law, C-rating, KV×V) — the numeric spine of the course.",
+      "templates": [
+        { "kind": "textPresent", "match": "{constantToken}", "step": "{stepN}", "note": "the constant appears (3.7 V/cell, 520 KV, 25C)" },
+        { "kind": "textOrder", "texts": ["{formulaToken}", "{substitutionToken}", "{resultToken}"], "step": "{stepN}", "axis": "y", "note": "the argument reads in order — no number appears before its formula" },
+        { "kind": "textPresent", "match": "{sanityMarginLabel}", "step": "{stepN}", "note": "the safety margin (÷2) is part of the shown chain" }
+      ]
+    },
+    {
+      "id": "tradeoff-pair",
+      "scenes": ["dr-radio-link", "dr-propulsion-choice", "dr-control-modes"],
+      "essence": "Two options compared side by side (2.4 vs 5.8 GHz; thrust vs weight; manual vs autonomous) with stable comparison order.",
+      "templates": [
+        { "kind": "textPresent", "match": "{optionA_label}", "step": "{stepN}", "note": "option A named" },
+        { "kind": "textPresent", "match": "{optionB_label}", "step": "{stepN}", "note": "option B named" },
+        { "kind": "textPresent", "match": "{tradeoffToken}", "step": "{stepN}", "note": "the tradeoff axis (range↔penetration, stability↔agility) is named" },
+        { "kind": "geometry", "a": { "text": "{optionA_label}" }, "b": { "text": "{optionB_label}" }, "rel": "rightOf", "gap": "{minGap}", "step": "{stepN}", "note": "comparison order stable — A stands beside B, never stacked randomly" }
+      ]
+    },
+    {
+      "id": "sequence-protocol",
+      "scenes": ["dr-build-to-fly", "dr-gcs", "dr-power-grid"],
+      "essence": "An ordered protocol (checklist, waypoints, power rails) where order IS the teaching; each item gated to its phase.",
+      "templates": [
+        { "kind": "textOrder", "texts": ["{item1}", "{item2}", "{item3}"], "step": "{stepN}", "axis": "y", "note": "protocol order — frame before motors before props last" },
+        { "kind": "textPresent", "match": "{gateLabel}", "step": "{gateStep}", "note": "the gate item (bench test, arm, RTL) shows only at its step" },
+        { "kind": "loopWindow", "match": "{phaseItem}", "from": "{t0}", "to": "{t1}", "note": "the phase item owns its loop window and vanishes outside it" },
+        { "kind": "textPresent", "match": "{finalStateLabel}", "step": "{lastStep}", "note": "the protocol ends in its terminal state (armed / RTL / powered)" }
+      ]
+    },
+    {
+      "id": "cause-effect-arrow",
+      "scenes": ["dr-four-forces", "dr-quad-dynamics", "dr-sky-conditions"],
+      "essence": "A physical cause rendered as an arrow whose magnitude answers a question (hover=weight, wind↑=tilt↑) — direction and magnitude both labeled.",
+      "templates": [
+        { "kind": "textPresent", "match": "{causeLabel}", "step": "{stepN}", "note": "the cause named at its step" },
+        { "kind": "textPresent", "match": "{effectLabel}", "step": "{stepN}", "note": "the effect named in the SAME step — never earlier" },
+        { "kind": "textOrder", "texts": ["{causeLabel}", "{effectLabel}"], "step": "{stepN}", "axis": "y", "note": "cause before effect — the causal pair law" },
+        { "kind": "geometry", "a": { "text": "{arrowLabel}" }, "b": { "text": "{bodyLabel}" }, "rel": "above", "gap": "{minGap}", "step": "{stepN}", "note": "the arrow clears the body it acts on" }
+      ]
+    },
+    {
+      "id": "threshold-flip",
+      "scenes": ["dr-propulsion-choice", "dr-battery"],
+      "essence": "A gauge that flips state at an exact threshold (thrust:weight 2.00 pass vs 1.99 warn; C-rating amp ceiling) — both branches labeled.",
+      "templates": [
+        { "kind": "textPresent", "match": "{passBranchLabel}", "step": "{passStep}", "note": "the pass branch (≥ threshold) shows its verdict" },
+        { "kind": "textPresent", "match": "{warnBranchLabel}", "step": "{warnStep}", "note": "the warn branch (< threshold) shows its verdict" },
+        { "kind": "textPresent", "match": "{thresholdToken}", "step": "{passStep}", "note": "the exact threshold value (2:1, 250 A) is visible — from course-constants, S076" },
+        { "kind": "textOrder", "texts": ["{gaugeLabel}", "{verdictLabel}"], "step": "{passStep}", "axis": "y", "note": "the gauge reads before the verdict — measurement then judgment" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$note": "S109 interaction-state policy — which concepts need extra captures beyond the pinned step/loop matrix, and which state to capture. Encoded here per-concept so the policy lives in config, never in memory.",
+  "$law": "Selector scenes capture the DEFAULT matrix plus one representative selected state each. A state is addressable only if the audit URL can reach it deterministically.",
+  "policyVersion": 1,
+  "defaultMatrix": "see scripts/visual-matrix.mjs DEFAULT_MATRIX (ar,en × paper,terminal × guided-0..steps-1 @ stepT 0.5 + loop-0..3)",
+  "concepts": [
+    { "id": "dr-battery", "selector": "cell-selector (3S/4S/6S)", "desiredExtraStates": [{ "name": "guided-4S", "how": "select 4S then freeze" }], "status": "queued" },
+    { "id": "dr-flight-time", "selector": "ah/amp input lab", "desiredExtraStates": [{ "name": "lab-preset-10Ah-21A", "how": "set lab preset then freeze" }], "status": "queued" },
+    { "id": "dr-esc-pwm", "selector": "duty slider", "desiredExtraStates": [{ "name": "duty-100", "how": "set duty 100% then freeze" }], "status": "queued" },
+    { "id": "dr-propulsion-choice", "selector": "payload input", "desiredExtraStates": [{ "name": "payload-2kg-fail-branch", "how": "set payload above threshold then freeze" }], "status": "queued" }
+  ],
+  "blockedOn": "the audit route exposes step/stepT/state/phase only — there is no &sel= hook that deterministically drives an in-scene selector before the freeze (DISCOVERED D-020). The extra states are queued, not silently dropped; implementing the hook is W3 worklist territory (app code + re-baseline of the affected concepts)."
+}

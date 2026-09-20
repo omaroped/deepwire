@@ -572,3 +572,21 @@ Stage Summary:
 - W1 1A complete: 12/12 steps committed with receipts; verifier carries 3 new clause kinds (stepMonotonic, readoutEquals, copycheck/vacuous modes); 2 new scanners in gates:fast (course-numbers, contracts:lint); 3 discoveries logged (D-012 resolved, D-013→S089, D-014→S083–S099+1F); 1 ADR prepared for human sign-off (ADR-0006)
 - Infra learnings: build required for scan-swc-temps; staged-then-gate workflow for the freshness step; stale :3100 server after rebuild breaks audit mounts (EADDRINUSE + BAILOUT_TO_CLIENT_SIDE_RENDERING); timeout-KILL orphan trick keeps long gates alive across invocations
 - Next: 1B (S083–S099) — the 17 drone contract steps; 1C goldens; 1E CI factory
+
+---
+Task ID: W1-1B-start
+Agent: main (Super Z)
+Task: Begin Wave 1 section 1B (S083–S099) — the 17 drone contract steps.
+
+Work Log:
+- S083 (dr-anatomy) COMPLETE: verifier gained geometry rel:'inside' + mode:'loop' targeting; loop gained anatomy-chip-N/glow-N classes; contract grew to 24 clauses (5 loopWindow highlights, 4 loopOrder narration pairs, 5 bbox-containment); live green on :3100; mutation (labels +10) fails all 5 containment clauses with box evidence
+
+Stage Summary:
+- Session total: S071–S083 landed (13 numbered steps) + preview-infrastructure fix
+- Next session resumes at S084 (dr-types) — the per-concept pattern is established:
+  read scene+loop → add machine-addressable classes if needed → author clauses per the
+  clause-menu archetypes → live verify on :3100 → mutation test → ledger+commit
+- Lint waivers (L3 causal, in scripts/contracts-lint.mjs) retire as S084–S099 land
+- Human sign-offs pending: ADR-0006 (rounding 28.6) → unblocks S092 alignment
+- Known env facts: rebuild requires killing stale :3100 server; gates:fast needs
+  staged tree; audit-mount needs fresh server matching the build

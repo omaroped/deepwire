@@ -1,6 +1,6 @@
 {
   "concept": "dr-brushless",
-  "version": 1,
+  "version": 2,
   "teaches": "Why brushless motors: brushes wear by contact, while the brushless stator's copper coils push the rotor with a magnetic field alone; three phases (A→B→C) rotate the field, delivering far higher RPM at less weight per watt — that is what aircraft need",
   "clauses": [
     {
@@ -84,6 +84,116 @@
       },
       "step": 4,
       "note": "the displayed KV must equal the course constant 520 (course-constants MOTOR_KV) — step 5 telemetry (S078)"
+    },
+    {
+      "id": "rpm-noload-law",
+      "kind": "readoutEquals",
+      "match": {
+        "text": "7696"
+      },
+      "expr": "kv * volts",
+      "consts": {
+        "kv": 520,
+        "volts": 14.8
+      },
+      "step": 4,
+      "note": "S088: the displayed no-load RPM must equal KV x V (520 x 14.8 = 7696) — the scene computes it from course-constants (MOTOR_KV, SERIES_VOLTAGES[4], rpmNoLoad)"
+    },
+    {
+      "id": "kv-torque-speed-law",
+      "kind": "textPresent",
+      "match": "قليل عزم",
+      "step": 4,
+      "note": "S088: higher KV means higher revs and lower torque — the trade-off stated on stage (matcher stays inside one visual line of the wrapped note)"
+    },
+    {
+      "id": "kv-causal-order",
+      "kind": "textOrder",
+      "texts": [
+        "KV والحجم",
+        "KV = دورات لكل فولت",
+        "المحرك الأكبر يرفع"
+      ],
+      "axis": "y",
+      "step": 4,
+      "note": "S088: KV definition → the torque/speed trade-off → the same-KV size law, read top-to-bottom"
+    },
+    {
+      "id": "race-causal-order",
+      "kind": "textOrder",
+      "texts": [
+        "لماذا تحتاجه الطائرة",
+        "دورات أعلى بكثير",
+        "بلا فرش تُستبدل"
+      ],
+      "axis": "y",
+      "step": 3,
+      "note": "S088: the performance claim (far higher revs) precedes the reliability claim (no brushes to wear)"
+    },
+    {
+      "id": "race-winner-label",
+      "kind": "textPresent",
+      "match": "دورات عالية جدًّا",
+      "step": 3,
+      "note": "S088: the race outcome is labelled — the brushless side 'very high revs'"
+    },
+    {
+      "id": "race-loser-label",
+      "kind": "textPresent",
+      "match": "دورات محدودة",
+      "step": 3,
+      "note": "S088: the brushed side 'limited revs' — the comparison is explicit, not implied"
+    },
+    {
+      "id": "loop-commutation-a",
+      "kind": "loopWindow",
+      "match": {
+        "cls": "phase-wire-A"
+      },
+      "from": 0,
+      "to": 0.22,
+      "minOpacity": 0.6,
+      "note": "S088: phase A's pulse owns the opening of the commutation cycle"
+    },
+    {
+      "id": "loop-commutation-order-ab",
+      "kind": "loopOrder",
+      "a": {
+        "cls": "phase-wire-A"
+      },
+      "b": {
+        "cls": "phase-wire-B"
+      },
+      "minOpacity": 0.75,
+      "note": "S088: the commutation race runs A before B — the field rotation's causal direction"
+    },
+    {
+      "id": "loop-commutation-order-bc",
+      "kind": "loopOrder",
+      "a": {
+        "cls": "phase-wire-B"
+      },
+      "b": {
+        "cls": "phase-wire-C"
+      },
+      "minOpacity": 0.75,
+      "note": "S088: B before C — the ABC sequence the loop title narrates"
+    },
+    {
+      "id": "brushless-why-en",
+      "kind": "textPresent",
+      "match": "Why aircraft need it",
+      "lang": "en",
+      "step": 3,
+      "note": "S088: EN mirror — the race card"
+    },
+    {
+      "id": "brushless-kv-en",
+      "kind": "textPresent",
+      "match": "KV = revs per volt",
+      "lang": "en",
+      "step": 4,
+      "note": "S088: EN mirror — the KV law"
     }
   ]
 }

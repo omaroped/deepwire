@@ -15,6 +15,7 @@ export { DR_BRUSHLESS_SCENE_LABELS } from "./dr-brushless-labels";
 import React from "react";
 import { motion } from "framer-motion";
 import { Lbl, Note, Chip } from "../shared";
+import { MOTOR_KV, SERIES_VOLTAGES, rpmNoLoad } from "@/lib/course-constants";
 import {
   Sheet,
   MotorGlyph,
@@ -272,17 +273,20 @@ function StepKv({ labels }: { labels: Record<string, string> }) {
       <Lbl x={660} y={458} size={12.5} weight={700} fill="var(--net-green)">
         {labels.thrustB}
       </Lbl>
-      {/* the datasheet card */}
+      {/* the datasheet card — with the no-load RPM law computed from course-constants */}
       <g>
-        <rect x={404} y={280} width={152} height={104} rx={12} fill="var(--card)" stroke="var(--net-violet)" strokeWidth={1.8} className="dw-elev" />
+        <rect x={404} y={280} width={152} height={112} rx={12} fill="var(--card)" stroke="var(--net-violet)" strokeWidth={1.8} className="dw-elev" />
         <Lbl x={480} y={304} size={13} weight={700} fill="var(--net-violet)">
           {labels.dsChip}
         </Lbl>
         <Lbl x={480} y={330} size={12} fill="var(--ink-2)">
           {"520KV · 14\""}
         </Lbl>
-        <Lbl x={480} y={356} size={12} fill="var(--ink-2)">
+        <Lbl x={480} y={354} size={12} fill="var(--ink-2)">
           {"thrust / amps"}
+        </Lbl>
+        <Lbl x={480} y={378} size={11.5} weight={700} fill="var(--net-violet)">
+          {`RPM ${Math.round(rpmNoLoad(MOTOR_KV, SERIES_VOLTAGES[4]))} = KV × V`}
         </Lbl>
       </g>
       <Note x={62} y={150} w={250} title={labels.kvTitle} lines={[labels.kvLine1, labels.kvLine2]} color={DR_ACCENT} />

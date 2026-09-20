@@ -58,7 +58,8 @@ function DrBrushlessLoopBase({ labels }: { labels: Record<string, string> }) {
         const t1 = t0 + 0.15;
         return (
           <g key={w.name}>
-            <path d={w.d} fill="none" stroke={w.color} strokeWidth={2}>
+            {/* S088: stable class lets the contract pin the commutation sequence A→B→C */}
+            <path d={w.d} fill="none" stroke={w.color} strokeWidth={2} className={`phase-wire-${w.name}`}>
               <animate attributeName="opacity" values="0.3;1;0.3;0.3" keyTimes={`0;${t0};${t1};1`} dur={`${DUR}s`} repeatCount="indefinite" />
             </path>
             <ALbl x={i === 0 ? 132 : i === 1 ? 240 : 348} y={238} size={12} weight={700} fill={w.color}>

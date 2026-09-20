@@ -18,7 +18,7 @@
     {
       "concept": "dr-flight-time",
       "gauge": "endurance lab readouts (raw/safe)",
-      "reason": "values are USER-input driven (mah/amps sliders); the stepT timeline carries no gauge motion to assert — the S092 contract pins the formula chain with readoutEquals instead (after the S077 rounding sign-off: 28.6)"
+      "reason": "values are USER-input driven (mah/amps sliders); the stepT timeline carries no gauge motion to assert — DELIVERED in S092: the formula chain is pinned by readoutEquals (raw 28.6 = 60xAh/A and safe 14.3 = /2 at the default state) plus the formula/substitution/result textOrder; the scene's static chips now derive from enduranceMinutes (S077 rule) — prose/quiz alignment elsewhere still awaits the human sign-off"
     },
     {
       "concept": "dr-propulsion-choice",

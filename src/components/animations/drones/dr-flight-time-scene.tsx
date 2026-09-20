@@ -3,8 +3,8 @@
 /* ============================================================
    DR-FLIGHT-TIME — guided scene (960×540, VIEW: SYSTEM)
    The course's one law: minutes = 60 × (mAh ÷ 1000) ÷ amps.
-   Worked example (10000mAh, 21A → ≈28.5 min), the safety
-   factor (÷2 → 14 min), and a live calculator: capacity and
+   Worked example (10000mAh, 21A → ≈28.6 min), the safety
+   factor (÷2 → 14.3 min), and a live calculator: capacity and
    current sliders drive both raw and safety-halved minutes.
    ============================================================ */
 
@@ -12,6 +12,7 @@ export { DR_FLIGHT_TIME_SCENE_LABELS } from "./dr-flight-time-labels";
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { enduranceMinutes, ENDURANCE_SAFETY_FACTOR } from "@/lib/course-constants";
 import { Lbl, Note, Chip } from "../shared";
 import {
   Sheet,
@@ -25,15 +26,12 @@ import {
   type GuidedSceneProps,
 } from "./kit";
 
-function minutes(mah: number, amps: number): number {
-  return (60 * (mah / 1000)) / amps;
-}
-
 export function DrFlightTimeScene({ step, labels }: GuidedSceneProps) {
   const [mah, setMah] = useState(10000);
   const [amps, setAmps] = useState(21);
-  const raw = minutes(mah, amps);
-  const safe = raw / 2;
+  /* S092: the numbers come from the course-constants law — one source of truth */
+  const raw = enduranceMinutes(mah / 1000, amps);
+  const safe = raw / ENDURANCE_SAFETY_FACTOR;
 
   return (
     <Sheet
@@ -82,15 +80,15 @@ function StepExample({ labels }: { labels: Record<string, string> }) {
       <BatteryGlyph x={170} y={250} cells={6} level={1} label="10000 mAh · 6S" />
       <Readout x={62} y={150} label={labels.stepCapacity} value="10 Ah" color={DR_ACCENT} w={150} />
       <Readout x={62} y={330} label={labels.stepCurrent} value="21 A" color="var(--danger)" w={150} />
-      {/* the division chain */}
+      {/* the division chain — formula → substitution → result, top to bottom (S092 order law) */}
       <Lbl x={400} y={200} size={20} weight={700} fill="var(--mod-drones-text)">
         {"60 × 10 = 600"}
       </Lbl>
       <Lbl x={400} y={250} size={20} weight={700} fill="var(--mod-drones-text)">
-        {"600 ÷ 21 ≈ 28.5"}
+        {`600 ÷ 21 ≈ ${enduranceMinutes(10, 21).toFixed(1)}`}
       </Lbl>
-      <Chip x={640} y={225} label="≈ 28.5 min" color="var(--net-green)" fontSize={15} h={36} w={140} />
-      <Note x={620} y={300} w={280} title={labels.exampleTitle} lines={[labels.exampleLine1, labels.exampleLine2]} color="var(--net-green)" />
+      <Chip x={640} y={290} label={`≈ ${enduranceMinutes(10, 21).toFixed(1)} min`} color="var(--net-green)" fontSize={15} h={36} w={140} />
+      <Note x={620} y={330} w={280} title={labels.exampleTitle} lines={[labels.exampleLine1, labels.exampleLine2]} color="var(--net-green)" />
       <Lbl x={430} y={340} size={13} fill="var(--ink-3)">
         {labels.exampleHint}
       </Lbl>
@@ -103,11 +101,11 @@ function StepExample({ labels }: { labels: Record<string, string> }) {
 function StepSafety({ labels }: { labels: Record<string, string> }) {
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
-      <Chip x={300} y={170} label="28.5 min" color="var(--net-green)" fontSize={15} h={34} w={130} />
+      <Chip x={300} y={170} label={`${enduranceMinutes(10, 21).toFixed(1)} min`} color="var(--net-green)" fontSize={15} h={34} w={130} />
       <Lbl x={480} y={170} size={22} weight={700} fill="var(--mod-drones-text)">
         {"÷ 2"}
       </Lbl>
-      <Chip x={660} y={170} label="14 min" color="var(--net-amber)" fontSize={15} h={34} w={110} />
+      <Chip x={660} y={170} label={`${(enduranceMinutes(10, 21) / ENDURANCE_SAFETY_FACTOR).toFixed(1)} min`} color="var(--net-amber)" fontSize={15} h={34} w={110} />
       {/* the guaranteed-minutes bar */}
       <rect x={240} y={250} width={480} height={26} rx={13} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1} />
       <rect x={240} y={250} width={240} height={26} rx={13} fill="var(--net-amber)" opacity={0.85} />

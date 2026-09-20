@@ -46,6 +46,11 @@ const val = (name, dflt) => {
   return f ? f.split("=").slice(1).join("=") : dflt;
 };
 const PROMOTE = argv.includes("--promote");
+/* S100: selection is manifest-driven ONLY — filters compose, no hand-kept
+   concept list exists anywhere. `--module=` filters by manifest module;
+   `--only=` / `--concepts=` pin explicit ids (alias of each other). */
+const MODULE = flag("module") ? val("module") : null;
+const EXPLICIT = (flag("only") ? val("only") : flag("concepts") ? val("concepts") : null);
 const LANGS = val("langs", "ar,en").split(",");
 const THEMES = val("themes", "paper,terminal").split(",");
 const GUIDED_TS = val("guided-ts", "0.5").split(",").map(Number);
@@ -70,9 +75,26 @@ if (!fs.existsSync(MANIFEST_PATH)) {
   process.exit(2);
 }
 const MANIFEST = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
-const CONCEPTS = flag("concepts")
-  ? val("concepts").split(",")
-  : MANIFEST.concepts.map((c) => c.id);
+const MODULES = [...new Set(MANIFEST.concepts.map((c) => c.module))];
+if (MODULE && !MODULES.includes(MODULE)) {
+  console.error(`✗ unknown module '${MODULE}' — manifest modules: ${MODULES.join(", ")}`);
+  process.exit(2);
+}
+let CONCEPTS = MANIFEST.concepts.map((c) => c.id);
+if (MODULE) CONCEPTS = CONCEPTS.filter((id) => MANIFEST.concepts.find((c) => c.id === id).module === MODULE);
+if (EXPLICIT) {
+  const wanted = EXPLICIT.split(",");
+  const unknown = wanted.filter((id) => !CONCEPTS.includes(id));
+  if (unknown.length) {
+    console.error(`✗ --only/--concepts ids not in the ${MODULE ? MODULE + " module " : "manifest"}: ${unknown.join(", ")}`);
+    process.exit(2);
+  }
+  CONCEPTS = wanted;
+}
+if (!CONCEPTS.length) {
+  console.error("✗ concept selection is empty — nothing to regress");
+  process.exit(2);
+}
 const STEP_COUNTS = Object.fromEntries(MANIFEST.concepts.map((c) => [c.id, c.steps]));
 const LOOP_PERIODS = Object.fromEntries(MANIFEST.concepts.map((c) => [c.id, c.loopPeriodSec ?? 12]));
 function loopPhasesFor(concept) {
@@ -106,6 +128,7 @@ for (const concept of CONCEPTS) {
 /* ---------- capture (reuses the golden engine) ---------- */
 const { spawnSync } = require("node:child_process");
 console.log(`\n▶ visual regression — ${frames.length} frames vs committed goldens`);
+console.log(`  selection: ${MODULE ? `module=${MODULE} · ` : ""}${EXPLICIT ? "only=" + EXPLICIT : "full manifest"} — ${CONCEPTS.length} concepts`);
 console.log(`  pixelmatch threshold ${MATCH_THRESHOLD} · noise floor ${(NOISE_FLOOR * 100).toFixed(2)}%${PROMOTE ? " · PROMOTE MODE" : ""}\n`);
 
 /* capture current frames into tests/visual/current/ */
@@ -190,6 +213,7 @@ const report = {
   generatedAt: tStamp.toISOString(),
   mode: PROMOTE ? "promote" : "regress",
   baseUrl: BASE_URL,
+  selection: { module: MODULE, only: EXPLICIT ? EXPLICIT.split(",") : null, concepts: CONCEPTS.length },
   frames: frames.length,
   pass: pass.length,
   drift: drift.length,

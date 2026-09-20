@@ -12,7 +12,7 @@
 export { DR_BATTERY_SCENE_LABELS } from "./dr-battery-labels";
 
 import React, { useState } from "react";
-import { CELL_VOLTAGE_V, seriesVoltageLabel, type CellCount } from "@/lib/course-constants";
+import { CELL_VOLTAGE_V, seriesVoltageLabel, maxDischargeA, WORKED_C_RATING, type CellCount } from "@/lib/course-constants";
 import { motion } from "framer-motion";
 import { Lbl, Note, Chip } from "../shared";
 import {
@@ -184,6 +184,10 @@ function StepCRate({ labels }: { labels: Record<string, string> }) {
       <Lbl x={480} y={274} size={12} fill="var(--ink-3)">
         C
       </Lbl>
+      {/* S091: the C-rate discharge law, computed from course-constants */}
+      <Lbl x={480} y={348} size={13} weight={700} fill="var(--mod-drones-text)" className="crate-law">
+        {`${WORKED_C_RATING}C \u00d7 10Ah = ${maxDischargeA(WORKED_C_RATING, 10)} A`}
+      </Lbl>
       {/* two stations on the runway: low C and high C */}
       <Chip x={240} y={300} label="25C" color="var(--net-green)" fontSize={13} h={30} w={70} />
       <Chip x={720} y={300} label="200C" color="var(--net-amber)" fontSize={13} h={30} w={78} />
@@ -245,6 +249,18 @@ function StepVoltage({
       <Lbl x={480} y={166} size={12} fill="var(--ink-3)">
         {`${labels.cellCount} · ${cells}`}
       </Lbl>
+      {/* S091: the full S→V ladder — more cells ⇒ higher voltage, all three states visible and classed */}
+      <g>
+        <Lbl x={330} y={258} size={12} fill="var(--ink-2)" className="volt-3s">
+          {`3S = ${seriesVoltageLabel(3)} V`}
+        </Lbl>
+        <Lbl x={480} y={258} size={12} fill="var(--ink-2)" className="volt-4s">
+          {`4S = ${seriesVoltageLabel(4)} V`}
+        </Lbl>
+        <Lbl x={630} y={258} size={12} fill="var(--ink-2)" className="volt-6s">
+          {`6S = ${seriesVoltageLabel(6)} V`}
+        </Lbl>
+      </g>
       {/* the voltage equation */}
       <Lbl x={480} y={286} size={20} weight={700} fill="var(--mod-drones-text)">
         {`${cells} × 3.7 = ${VOLT[cells]} V`}

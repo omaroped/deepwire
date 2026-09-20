@@ -513,6 +513,7 @@ export function PwmTrace({
   duty = 0.5,
   color = "var(--net-amber)",
   activeDuty,
+  traceClass,
 }: {
   x: number;
   y: number;
@@ -524,13 +525,15 @@ export function PwmTrace({
   color?: string;
   /** when set, draws a second ghost trace at the previous duty */
   activeDuty?: number;
+  /** additive (S089): stable class on the active trace path for the contracts */
+  traceClass?: string;
 }) {
   return (
     <g>
       {activeDuty !== undefined ? (
         <path d={pwmPath(x, y, w, h, cycles, activeDuty)} fill="none" stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="3 4" opacity={0.7} />
       ) : null}
-      <path d={pwmPath(x, y, w, h, cycles, duty)} fill="none" stroke={color} strokeWidth={2.2} strokeLinejoin="miter" className="dw-glow-amber" />
+      <path d={pwmPath(x, y, w, h, cycles, duty)} fill="none" stroke={color} strokeWidth={2.2} strokeLinejoin="miter" className={traceClass ? `dw-glow-amber ${traceClass}` : "dw-glow-amber"} />
       {/* baseline */}
       <line x1={x - 8} y1={y} x2={x + w + 8} y2={y} stroke="var(--ink-3)" strokeWidth={1} opacity={0.6} />
     </g>

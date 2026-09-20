@@ -206,6 +206,7 @@ export function Lbl({
   weight = 400,
   anchor = "middle",
   opacity = 1,
+  className,
 }: {
   x: number;
   y: number;
@@ -215,12 +216,14 @@ export function Lbl({
   weight?: number;
   anchor?: "start" | "middle" | "end";
   opacity?: number;
+  /** additive (S089): merge a stable contract class into the svg-lbl class */
+  className?: string;
 }) {
   return (
     <text
       x={x}
       y={y}
-      className="svg-lbl"
+      className={className ? `svg-lbl ${className}` : "svg-lbl"}
       fontSize={size}
       fontWeight={weight}
       textAnchor={anchor}

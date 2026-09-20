@@ -12,7 +12,7 @@
 export { DR_ESC_PWM_SCENE_LABELS } from "./dr-esc-pwm-labels";
 
 import React, { useState } from "react";
-import { seriesVoltageLabel } from "@/lib/course-constants";
+import { seriesVoltageLabel, MOTOR_KV, SERIES_VOLTAGES, rpmNoLoad, escBandA, ESC_MOTOR_REF_A } from "@/lib/course-constants";
 import { motion } from "framer-motion";
 import { Lbl, Note, Chip, Wire } from "../shared";
 import { FlowDot } from "../ambient/shared";
@@ -33,7 +33,10 @@ import {
 
 export function DrEscPwmScene({ step, labels }: GuidedSceneProps) {
   const [duty, setDuty] = useState(0.5);
-  const rpm = Math.round(duty * 8600);
+  /* D-013 fixed: the RPM ceiling is the course law — no-load KV × V on the
+     3S reference battery (520 × 11.1 = 5772), never an invented number */
+  const rpmNoLoadMax = rpmNoLoad(MOTOR_KV, SERIES_VOLTAGES[3]);
+  const rpm = Math.round(duty * rpmNoLoadMax);
 
   return (
     <Sheet
@@ -42,7 +45,7 @@ export function DrEscPwmScene({ step, labels }: GuidedSceneProps) {
       view="SYSTEM"
       telemetry={[
         { label: labels.telDuty, value: step === 4 ? `${Math.round(duty * 100)}%` : "50%" },
-        { label: labels.telRpm, value: step === 4 ? `${rpm}` : "4300" },
+        { label: labels.telRpm, value: step === 4 ? `${rpm}` : `${Math.round(0.5 * rpmNoLoadMax)}` },
       ]}
     >
       {step === 0 ? <StepWires labels={labels} /> : null}
@@ -121,6 +124,10 @@ function StepRole({ labels }: { labels: Record<string, string> }) {
       <FlowDot path="M 330 250 C 260 250 190 250 150 250" dur={1.8} index={3} count={4} color="var(--net-amber)" r={3} trail />
       <BatteryGlyph x={852} y={250} cells={3} level={0.7} />
       <MotorGlyph x={110} y={250} spinning />
+      {/* S089/D-013: the ESC sizing law, computed from course-constants (70 A motor → 80–100 A band) */}
+      <Lbl x={480} y={326} size={13} weight={700} fill="var(--net-amber)" className="esc-band-readout">
+        {`${escBandA(ESC_MOTOR_REF_A)[0]}–${escBandA(ESC_MOTOR_REF_A)[1]} A`}
+      </Lbl>
       <Lbl x={824} y={316} size={12} fill="var(--ink-3)">
         {labels.energyIn}
       </Lbl>
@@ -164,7 +171,7 @@ function StepSpeed({ labels }: { labels: Record<string, string> }) {
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       {/* two traces: narrow → slow, wide → fast */}
-      <PwmTrace x={120} y={330} w={330} h={56} cycles={4} duty={0.25} />
+      <PwmTrace x={120} y={330} w={330} h={56} cycles={4} duty={0.25} traceClass="pwm-trace-narrow" />
       <Lbl x={285} y={404} size={13} fill="var(--ink-2)">
         {labels.narrow}
       </Lbl>
@@ -172,7 +179,7 @@ function StepSpeed({ labels }: { labels: Record<string, string> }) {
       <Lbl x={120} y={258} size={13} weight={700} fill="var(--mod-drones-text)">
         {labels.slow}
       </Lbl>
-      <PwmTrace x={560} y={330} w={330} h={56} cycles={4} duty={0.75} />
+      <PwmTrace x={560} y={330} w={330} h={56} cycles={4} duty={0.75} traceClass="pwm-trace-wide" />
       <Lbl x={725} y={404} size={13} fill="var(--ink-2)">
         {labels.wide}
       </Lbl>

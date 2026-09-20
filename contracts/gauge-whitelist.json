@@ -4,13 +4,16 @@
     "step": "S082",
     "law": "Every monotonic gauge (a fill/bar/needle whose motion carries the domain law) must carry a stepMonotonic or loopMonotonic clause. A gauge excused from the law lives here, with a reason. Exceptions with reasons stay auditable; silent exceptions are how gates rot.",
     "guideRef": "docs/contracts-guide.md §4b",
-    "verifierKinds": ["stepMonotonic", "loopMonotonic"]
+    "verifierKinds": [
+      "stepMonotonic",
+      "loopMonotonic"
+    ]
   },
   "entries": [
     {
       "concept": "dr-esc-pwm",
       "gauge": "duty→RPM lab readout",
-      "reason": "duty is USER-input driven (frozen stepT sampling sees a static state) and the scene's max-RPM constant contradicts KV×V (D-013) — the duty↑⇒voltage↑ stepMonotonic lands with S089 after human sign-off"
+      "reason": "duty is USER-input driven (frozen stepT sampling sees a static state, so a stepMonotonic would be vacuous); D-013's invented 8600 scale is FIXED in S089 — the RPM readout now derives from KV×V and is pinned by readoutEquals rpm-noload-law"
     },
     {
       "concept": "dr-flight-time",

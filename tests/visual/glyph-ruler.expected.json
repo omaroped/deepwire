@@ -1,0 +1,17 @@
+{
+  "note": "Committed glyph-ruler hashes — see scripts/glyph-ruler.mjs. A diff here means the text renderer changed; explain it in the re-baseline commit.",
+  "hashes": {
+    "gr-body-arabic": "48f6a18c924c70d9",
+    "gr-heading-tajawal": "71d542aab3f3addd",
+    "gr-latin-plex": "52c660b98a1bfaa9",
+    "gr-mono-jetbrains": "737f9f01180b15f8"
+  },
+  "fonts": [
+    "Tajawal 400 normal",
+    "Tajawal 400 normal",
+    "IBM Plex Sans Arabic 400 normal",
+    "IBM Plex Sans Arabic 400 normal",
+    "IBM Plex Sans 400 normal",
+    "JetBrains Mono 400 normal"
+  ]
+}

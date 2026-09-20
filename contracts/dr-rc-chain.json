@@ -1,6 +1,6 @@
 {
   "concept": "dr-rc-chain",
-  "version": 1,
+  "version": 2,
   "teaches": "The control chain runs hand-to-motor in five stations in under a blink: sticks → transmitter → receiver → FC → ESC/motor; pairing makes TX and RX read each other; PPM is precise between Rx and FC while PWM drives the motor; and telemetry brings GPS coordinates back down",
   "clauses": [
     {
@@ -62,11 +62,76 @@
     {
       "id": "chain-title-above",
       "kind": "geometry",
-      "a": { "text": "السلسلة كاملة" },
-      "b": { "text": "من عصا المرسال" },
+      "a": {
+        "text": "السلسلة كاملة"
+      },
+      "b": {
+        "text": "من عصا المرسال"
+      },
       "rel": "above",
       "step": 0,
       "note": "chain card stacks title above its line (top-to-bottom reading law)"
+    },
+    {
+      "id": "chain-station-order",
+      "kind": "textOrder",
+      "texts": [
+        "Tx · 6CH",
+        "RC Rx",
+        {
+          "text": "FC",
+          "exact": true
+        },
+        "ESC1"
+      ],
+      "axis": "x",
+      "step": 0,
+      "note": "S095: the command chain order — transmitter, then the air, then the receiver, then the FC, then the ESCs — pinned left-to-right across the five stations"
+    },
+    {
+      "id": "esc-column-order",
+      "kind": "textOrder",
+      "texts": [
+        "ESC1",
+        "ESC4"
+      ],
+      "axis": "y",
+      "step": 0,
+      "note": "S095: the ESC column keeps its 1-to-4 order beside the FC"
+    },
+    {
+      "id": "channel-row-order",
+      "kind": "textOrder",
+      "texts": [
+        "CH1",
+        "CH6"
+      ],
+      "axis": "y",
+      "step": 1,
+      "note": "S095: the six-channel panel reads CH1 to CH6 top to bottom"
+    },
+    {
+      "id": "flysky-tag",
+      "kind": "textPresent",
+      "match": "FlySky · 6CH",
+      "step": 1,
+      "note": "S095: the course's reference radio is on the panel (the 6-channel FlySky fact)"
+    },
+    {
+      "id": "rc-chain-en",
+      "kind": "textPresent",
+      "match": "The full chain",
+      "lang": "en",
+      "step": 0,
+      "note": "S095: EN mirror — the chain card"
+    },
+    {
+      "id": "rc-pairing-en",
+      "kind": "textPresent",
+      "match": "Channels and pairing",
+      "lang": "en",
+      "step": 1,
+      "note": "S095: EN mirror — the pairing card"
     }
   ]
 }

@@ -282,7 +282,7 @@
 - [x] **S092** [CONTRACT] 🤖 M — **Flight-time math:** `readoutEquals` 60×Ah÷A per the S077 rule (10 Ah, 21 A → 28.6) then ÷2 → 14; current ↑ ⇒ time ↓; order formula → substitution → result → safety margin. ✅ Passes; the old "28.5" would fail.
 - [x] **S093** [CONTRACT] 🤖 M — **Power distribution:** branch currents sum to total (`readoutEquals`); wire glow monotonic with current; rails labelled as in the transcript (confirm). ✅ Passes.
 - [x] **S094** [CONTRACT] 🤖 M — **Flight controller:** sense → estimate → PID → mix → output; signal arrows end within 4 units of FC/ESC port centres. ✅ Passes.
-- [ ] **S095** [CONTRACT] 🤖 M — **RC chain:** transmitter → radio → receiver → FC; stick direction ↔ channel value monotonic for throttle/roll/pitch/yaw. ✅ Passes.
+- [x] **S095** [CONTRACT] 🤖 M — **RC chain:** transmitter → radio → receiver → FC; stick direction ↔ channel value monotonic for throttle/roll/pitch/yaw. ✅ Passes.
 - [ ] **S096** [CONTRACT] 🤖 M — **Control modes:** mode names present AR+EN (confirm list: Stabilize/AltHold/Loiter/RTL…); switch changes active-sensor lights; order pilot → mode logic → FC. ✅ Passes.
 - [ ] **S097** [CONTRACT] 🤖 M — **Radio link:** 2.4 vs 5.8 GHz trade-off labels; strength ↓ with distance (monotonic); antenna orientation labels. ✅ Passes.
 - [ ] **S098** [CONTRACT] 🤖 M — **Ground control station:** waypoint numbers monotonic; drone marker never enters the no-fly circle at any sampled t (distance ≥ radius); RTL line only after the RTL trigger (`loopWindow`); battery % non-increasing. ✅ Passes.

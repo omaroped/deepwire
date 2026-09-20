@@ -12,6 +12,7 @@
 export { DR_ESC_PWM_SCENE_LABELS } from "./dr-esc-pwm-labels";
 
 import React, { useState } from "react";
+import { seriesVoltageLabel } from "@/lib/course-constants";
 import { motion } from "framer-motion";
 import { Lbl, Note, Chip, Wire } from "../shared";
 import { FlowDot } from "../ambient/shared";
@@ -59,7 +60,7 @@ function StepWires({ labels }: { labels: Record<string, string> }) {
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       {/* battery on the right */}
-      <BatteryGlyph x={816} y={250} cells={3} level={0.85} label="11.1V · 3S" />
+      <BatteryGlyph x={816} y={250} cells={3} level={0.85} label={`${seriesVoltageLabel(3)}V · 3S`} />
       {/* ESC in the middle */}
       <rect x={396} y={222} width={168} height={56} rx={12} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={2} className="dw-elev" />
       <Lbl x={480} y={242} size={15} weight={700} fill="var(--mod-drones-text)">

@@ -33,7 +33,7 @@
     "contracts": "node tests/contracts/run-contracts.mjs",
     "new:concept": "bun scripts/new-concept.ts",
     "hooks:install": "simple-git-hooks",
-    "gates:fast": "bun run typecheck && bun run lint && bun scripts/scan-smil.mjs && bun scripts/scan-swc-temps.mjs && bun run test:lazy && node scripts/validate-drones-a.mjs && node scripts/validate-drones-b.mjs && bun run manifest:gen && bun run search:gen && git diff --exit-code && node scripts/docs-lint.mjs",
+    "gates:fast": "bun run typecheck && bun run lint && bun scripts/scan-smil.mjs && bun scripts/scan-swc-temps.mjs && bun scripts/scan-course-numbers.ts && bun run test:lazy && node scripts/validate-drones-a.mjs && node scripts/validate-drones-b.mjs && bun run manifest:gen && bun run search:gen && git diff --exit-code && node scripts/docs-lint.mjs",
     "gates:full": "bun run gates:fast && bun run build && bun scripts/measure-initial-js.mjs && bun run contracts && bun run audit:all && bun run audit:labs && bun run visual:regress && node scripts/gate-matrix.mjs --strict && bun run smoke:prod && node scripts/repo-size-check.mjs",
     "session:guard": "node scripts/session-guard.mjs",
     "status:gen": "bun scripts/collect-counts.ts && bun scripts/gen-status.ts",

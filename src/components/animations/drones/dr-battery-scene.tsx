@@ -12,6 +12,7 @@
 export { DR_BATTERY_SCENE_LABELS } from "./dr-battery-labels";
 
 import React, { useState } from "react";
+import { CELL_VOLTAGE_V, seriesVoltageLabel, type CellCount } from "@/lib/course-constants";
 import { motion } from "framer-motion";
 import { Lbl, Note, Chip } from "../shared";
 import {
@@ -27,8 +28,7 @@ import {
   type GuidedSceneProps,
 } from "./kit";
 
-type CellCount = 3 | 4 | 6;
-const VOLT: Record<CellCount, string> = { 3: "11.1", 4: "14.8", 6: "22.2" };
+const VOLT: Record<CellCount, string> = { 3: seriesVoltageLabel(3), 4: seriesVoltageLabel(4), 6: seriesVoltageLabel(6) };
 
 export function DrBatteryScene({ step, stepT, labels }: GuidedSceneProps) {
   const [cells, setCells] = useState<CellCount>(6);
@@ -237,7 +237,7 @@ function StepVoltage({
         <g key={i}>
           <rect x={startX + i * spacing - 20} y={180} width={40} height={64} rx={7} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={2} className="dw-elev" />
           <Lbl x={startX + i * spacing} y={212} size={12} weight={700} fill="var(--mod-drones-text)">
-            {"3.7"}
+            {CELL_VOLTAGE_V.toFixed(1)}
           </Lbl>
           {i < cells - 1 ? <line x1={startX + i * spacing + 20} y1={212} x2={startX + (i + 1) * spacing - 20} y2={212} stroke="var(--ink-2)" strokeWidth={2.4} /> : null}
         </g>

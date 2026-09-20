@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-09-20T22:30:55.103Z",
+  "mode": "goldens",
+  "baseUrl": "http://localhost:3100",
+  "frames": 180,
+  "ok": 180,
+  "errors": 0,
+  "durationSec": 175.8,
+  "matrix": {
+    "concepts": 5,
+    "langs": [
+      "ar",
+      "en"
+    ],
+    "themes": [
+      "paper",
+      "terminal"
+    ],
+    "guidedTs": [
+      0.5
+    ],
+    "loopFractions": [
+      0.1,
+      0.35,
+      0.6,
+      0.85
+    ]
+  },
+  "failed": []
+}

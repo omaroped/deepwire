@@ -515,6 +515,31 @@ function evalLoopClause(concept, clause, timeline, periodSec) {
     return pass(concept, clause);
   }
 
+  if (clause.kind === "loopClearance") {
+    /* S098: a must keep at least `minGap` (viewBox units, edge-to-edge) from b
+       at EVERY sampled instant where both are visible — "the drone marker
+       never enters the no-fly circle". */
+    const ma = typeof clause.a === "string" ? { text: clause.a } : clause.a;
+    const mb = typeof clause.b === "string" ? { text: clause.b } : clause.b;
+    let worst = null;
+    let seen = 0;
+    for (const snap of timeline) {
+      const ea = bestFind(snap.elements, ma, clause.minOpacity ?? LOOP_OPACITY_FLOOR);
+      const eb = bestFind(snap.elements, mb, clause.minOpacity ?? LOOP_OPACITY_FLOOR);
+      if (!ea || !eb) continue; /* hidden phases don't carry the law */
+      seen++;
+      const dx = Math.max(0, Math.max(ea.x - (eb.x + eb.w), eb.x - (ea.x + ea.w)));
+      const dy = Math.max(0, Math.max(ea.y - (eb.y + eb.h), eb.y - (ea.y + ea.h)));
+      const dist = Math.hypot(dx, dy);
+      if (!worst || dist < worst.dist) worst = { t: snap.t, dist };
+    }
+    if (seen < 3) return fail(concept, clause, `only ${seen} samples had both elements visible — clearance not verifiable`);
+    if (worst.dist < (clause.minGap ?? 0)) {
+      return fail(concept, clause, `minimum edge-to-edge distance ${worst.dist.toFixed(1)} < required ${clause.minGap} (worst at t=${worst.t})`, worst);
+    }
+    return pass(concept, clause);
+  }
+
   if (clause.kind === "loopOrder") {
     const firstVis = (mm) => {
       const m = typeof mm === "string" ? { text: mm } : mm;

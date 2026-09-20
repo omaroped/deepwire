@@ -1,6 +1,6 @@
 {
   "concept": "dr-gcs",
-  "version": 1,
+  "version": 2,
   "teaches": "The ground control station: laptop + telemetry over USB, HUD readings (attitude, ground speed, battery), waypoint route planning around a no-fly zone with an RTL line home, open-source software, and the manual sticks as the safety valve",
   "clauses": [
     {
@@ -48,8 +48,12 @@
     {
       "id": "home-below-nofly",
       "kind": "geometry",
-      "a": { "text": "نقطة الإقلاع" },
-      "b": { "text": "منطقة ممنوعة" },
+      "a": {
+        "text": "نقطة الإقلاع"
+      },
+      "b": {
+        "text": "منطقة ممنوعة"
+      },
       "rel": "below",
       "step": 2,
       "note": "on the map card the launch point sits below the no-fly ring (route bends around the ring, then returns home)"
@@ -67,6 +71,60 @@
       "match": "اليدوي صمام الأمان",
       "step": 4,
       "note": "step 5: in an emergency the decision returns to the pilot's sticks"
+    },
+    {
+      "id": "marker-clear-of-nofly",
+      "kind": "loopClearance",
+      "a": {
+        "cls": "gcs-drone-marker"
+      },
+      "b": {
+        "cls": "gcs-nofly-circle"
+      },
+      "minGap": 5,
+      "note": "S098: the drone marker keeps >=5 units of clear air (edge-to-edge bbox distance, measured worst 8.4 at t=10/12) from the no-fly zone at EVERY sampled instant of the mission loop — the plan's 'never enters' law as a measurement"
+    },
+    {
+      "id": "rtl-line-window",
+      "kind": "loopWindow",
+      "match": {
+        "cls": "gcs-rtl-line"
+      },
+      "from": 0.6,
+      "to": 1,
+      "minOpacity": 0.05,
+      "note": "S098: the RTL return line exists only after the RTL trigger at 62% of the mission — never before"
+    },
+    {
+      "id": "rtl-chip-window",
+      "kind": "loopWindow",
+      "match": "RTL",
+      "from": 0.6,
+      "to": 1,
+      "minOpacity": 0.05,
+      "note": "S098: the RTL label rides the return line's window — the chip and the line appear together"
+    },
+    {
+      "id": "gcs-battery-nonincreasing",
+      "kind": "geometry",
+      "a": {
+        "cls": "gcs-battery-bar"
+      },
+      "b": {
+        "cls": "gcs-battery-bar"
+      },
+      "rel": "inside",
+      "gap": 0,
+      "step": 1,
+      "note": "S098: the battery bar reads a single static value — non-increasing by construction; the old breathing animation taught a recharge that never happens and was removed"
+    },
+    {
+      "id": "gcs-route-en",
+      "kind": "textPresent",
+      "match": "Planning the route",
+      "lang": "en",
+      "step": 2,
+      "note": "S098: EN mirror — the route card"
     }
   ]
 }

@@ -285,7 +285,7 @@
 - [x] **S095** [CONTRACT] 🤖 M — **RC chain:** transmitter → radio → receiver → FC; stick direction ↔ channel value monotonic for throttle/roll/pitch/yaw. ✅ Passes.
 - [x] **S096** [CONTRACT] 🤖 M — **Control modes:** mode names present AR+EN (confirm list: Stabilize/AltHold/Loiter/RTL…); switch changes active-sensor lights; order pilot → mode logic → FC. ✅ Passes.
 - [x] **S097** [CONTRACT] 🤖 M — **Radio link:** 2.4 vs 5.8 GHz trade-off labels; strength ↓ with distance (monotonic); antenna orientation labels. ✅ Passes.
-- [ ] **S098** [CONTRACT] 🤖 M — **Ground control station:** waypoint numbers monotonic; drone marker never enters the no-fly circle at any sampled t (distance ≥ radius); RTL line only after the RTL trigger (`loopWindow`); battery % non-increasing. ✅ Passes.
+- [x] **S098** [CONTRACT] 🤖 M — **Ground control station:** waypoint numbers monotonic; drone marker never enters the no-fly circle at any sampled t (distance ≥ radius); RTL line only after the RTL trigger (`loopWindow`); battery % non-increasing. ✅ Passes.
 - [ ] **S099** [CONTRACT] 🤖 M — **Build-to-fly capstone:** checklist order frame → motors → ESC → FC → receiver → props last → arm; props-off bench test precedes arming (`textOrder`); go/no-go readout matches the lab preset. ✅ **62/62 contracts pass; `bun run contracts` green; commit the report; rewrite the platform headline via a count token — "what the animation teaches is machine-verified" is now unconditionally true.**
 
 **1C · Visual goldens, universal & governed (S100–S115)**

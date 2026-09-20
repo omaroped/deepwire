@@ -13,7 +13,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, AChip } from "../shared";
+import { Amb, ALbl, AChip, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 12;
@@ -55,7 +55,7 @@ function DrGcsLoopBase({ labels }: { labels: Record<string, string> }) {
       {/* NoFlyZone — the sensitive circle, breathing */}
       <g>
         <circle cx={252} cy={212} r={26} fill="var(--danger)" opacity={0.1} />
-        <circle cx={252} cy={212} r={26} fill="none" stroke="var(--danger)" strokeWidth={1.8} strokeDasharray="6 4">
+        <circle cx={252} cy={212} r={26} fill="none" stroke="var(--danger)" strokeWidth={1.8} strokeDasharray="6 4" className="gcs-nofly-circle">
           <animate attributeName="opacity" values="1;0.4;1" dur="2.8s" repeatCount="indefinite" />
         </circle>
       </g>
@@ -65,13 +65,14 @@ function DrGcsLoopBase({ labels }: { labels: Record<string, string> }) {
 
       {/* DroneIcon — riding the route */}
       <g>
-        <path d="M -9 -2 L 9 -2 L 7 5 L -7 5 Z" fill="var(--mod-drones)" />
+        {/* S098: classed for the loopClearance law (never enters the no-fly circle) */}
+        <path d="M -9 -2 L 9 -2 L 7 5 L -7 5 Z" fill="var(--mod-drones)" className="gcs-drone-marker" />
         <circle r={2.2} fill="var(--card)" />
         <animateMotion dur={`${DUR * 0.6}s`} repeatCount="indefinite" path={ROUTE} />
       </g>
 
       {/* RtlLine — the return home, drawn in the final third */}
-      <path d="M 400 130 C 380 216 240 240 100 220" fill="none" stroke="var(--net-green)" strokeWidth={2} strokeDasharray="7 6" opacity={0}>
+      <path d="M 400 130 C 380 216 240 240 100 220" fill="none" stroke="var(--net-green)" strokeWidth={2} strokeDasharray="7 6" opacity={0} className="gcs-rtl-line">
         {/* D-010: RTL line fades with the map reset (0.9→1) — first==last==0 */}
         <animate attributeName="opacity" values="0;0;0.9;0.9;0" keyTimes="0;0.62;0.72;0.9;1" dur={`${DUR}s`} repeatCount="indefinite" />
       </path>
@@ -83,7 +84,9 @@ function DrGcsLoopBase({ labels }: { labels: Record<string, string> }) {
 
       {/* the mission + RTL chips */}
       <AChip x={140} y={64} label={labels.mission} color="var(--mod-drones)" fontSize={11} />
-      <AChip x={352} y={216} label="RTL" color="var(--net-green)" fontSize={11} />
+      <Timed start={0.6} end={1} dur={DUR}>
+        <AChip x={352} y={216} label="RTL" color="var(--net-green)" fontSize={11} />
+      </Timed>
     </Amb>
   );
 }

@@ -165,9 +165,8 @@ function StepReadings({ labels }: { labels: Record<string, string> }) {
         {labels.batTag}
       </Lbl>
       <rect x={560} y={340} width={130} height={14} rx={7} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1} />
-      <rect x={560} y={340} width={84} height={14} rx={7} fill="var(--net-green)" opacity={0.75}>
-        <animate attributeName="width" values="100;66;100" keyTimes="0;0.5;1" dur="8s" repeatCount="indefinite" />
-      </rect>
+      {/* S098: battery is non-increasing in flight — the old breathing animation taught a recharge that never happens */}
+      <rect x={560} y={340} width={84} height={14} rx={7} fill="var(--net-green)" opacity={0.75} className="gcs-battery-bar" />
       {/* the map strip scrolling beneath the drone icon */}
       <g>
         <clipPath id="gcs-map-clip">

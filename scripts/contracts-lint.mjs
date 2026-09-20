@@ -30,7 +30,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CONTRACTS_DIR = path.join(__dirname, "..", "contracts");
 
-const CAUSAL = new Set(["textOrder", "loopOrder", "loopMonotonic", "stepMonotonic"]);
+const CAUSAL = new Set(["textOrder", "loopOrder", "loopMonotonic", "stepMonotonic", "loopClearance"]);
 const NUMERIC_SCENES = new Set(["dr-battery", "dr-flight-time", "dr-esc-pwm", "dr-propulsion-choice", "dr-brushless"]);
 const WAIVERS = new Map([
   ["dr-flight-time", "readoutEquals lands with S092 + S077 sign-off (rounding decision: 28.6)"],

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-09-19T20:00:04.382Z",
-  "head": "cca6bff",
+  "generatedAt": "2026-09-20T12:08:01.771Z",
+  "head": "ed25403",
   "concepts": 62,
   "conceptsByModule": {
     "networking": 15,
@@ -15,7 +15,8 @@
   "guidedScenesFallback": 1,
   "ambientLoopsBespoke": 61,
   "ambientLoopsFallback": 1,
-  "contracts": 45,
+  "contracts": 62,
+  "contractClauses": 517,
   "goldens": 0,
   "auditStates": null,
   "auditViolations": null,

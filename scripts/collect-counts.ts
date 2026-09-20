@@ -42,8 +42,28 @@ const guidedFallback = concepts.filter((c) => STORYBOARD_FALLBACK.has(c.id) && !
 const ambientBespoke = concepts.filter((c) => fs.existsSync(path.join(ambientDir, c.module, `${c.id}-loop.tsx`))).length;
 const ambientFallback = concepts.filter((c) => STORYBOARD_FALLBACK.has(c.id) && !fs.existsSync(path.join(ambientDir, c.module, `${c.id}-loop.tsx`))).length;
 
-const contractCount = fs.existsSync(contractsDir)
-  ? fs.readdirSync(contractsDir).filter((f) => f.endsWith(".json")).length : 0;
+/* count by SCHEMA (files carrying a `concept` field), exactly like the
+   verifier's auto-discovery — data files beside them are not contracts */
+const contractJsons: Array<{ concept?: string; clauses?: unknown[] }> = fs.existsSync(contractsDir)
+  ? fs
+      .readdirSync(contractsDir)
+      .filter((f) => f.endsWith(".json"))
+      .map((f) => {
+        try {
+          return JSON.parse(fs.readFileSync(path.join(contractsDir, f), "utf8"));
+        } catch {
+          return {};
+        }
+      })
+  : [];
+const contractCount = contractJsons.filter((j) => j && typeof j === "object" && j.concept).length;
+
+/* S099: one producer for the machine-verified claim — sum the clauses across
+   concept contracts (files with a `concept` field only, per the verifier's
+   own auto-discovery rule; data files beside them carry no clause count). */
+const contractClauses = contractJsons
+  .filter((j) => j && typeof j === "object" && j.concept && Array.isArray(j.clauses))
+  .reduce((a, j) => a + (j.clauses as unknown[]).length, 0);
 
 let goldenCount = 0;
 if (fs.existsSync(goldensDir)) {
@@ -93,6 +113,7 @@ const counts = {
   ambientLoopsBespoke: ambientBespoke,
   ambientLoopsFallback: ambientFallback,
   contracts: contractCount,
+  contractClauses,
   goldens: goldenCount,
   auditStates: audit.states ?? null,
   auditViolations: audit.violations ?? null,
@@ -102,4 +123,4 @@ const counts = {
 };
 
 fs.writeFileSync(path.join(ROOT, "docs", "counts.json"), JSON.stringify(counts, null, 2) + "\n");
-console.log(`counts.json → concepts=${counts.concepts} quiz=${counts.quizQuestions} contracts=${counts.contracts} guided=${guidedBespoke}+${guidedFallback}fb ambient=${ambientBespoke}+${ambientFallback}fb goldens=${counts.goldens} audit=${counts.auditStates ?? "n/a"}/${counts.auditViolations ?? "n/a"}`);
+console.log(`counts.json → concepts=${counts.concepts} quiz=${counts.quizQuestions} contracts=${counts.contracts} clauses=${counts.contractClauses} guided=${guidedBespoke}+${guidedFallback}fb ambient=${ambientBespoke}+${ambientFallback}fb goldens=${counts.goldens} audit=${counts.auditStates ?? "n/a"}/${counts.auditViolations ?? "n/a"}`);

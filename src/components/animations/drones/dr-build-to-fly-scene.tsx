@@ -13,6 +13,7 @@ export { DR_BUILD_TO_FLY_SCENE_LABELS } from "./dr-build-to-fly-labels";
 
 import React from "react";
 import { motion } from "framer-motion";
+import { seriesVoltageLabel } from "@/lib/course-constants";
 import { Lbl, Note, Chip, Wire } from "../shared";
 import { FlowDot } from "../ambient/shared";
 import {
@@ -38,7 +39,7 @@ export function DrBuildToFlyScene({ step, stepT, labels }: GuidedSceneProps) {
         step === 4
           ? [
               { label: labels.telLink, value: labels.linkUp },
-              { label: labels.telBat, value: "12.6V" },
+              { label: labels.telBat, value: `${seriesVoltageLabel(4)}V` },
               { label: labels.telAlt, value: `${Math.round((stepT ?? 0) * 40)} m` },
             ]
           : [
@@ -270,7 +271,7 @@ function StepTakeoff({ labels, stepT }: { labels: Record<string, string>; stepT?
       <FlowDot path="M 840 300 C 740 300 640 310 568 318" dur={2.2} index={1} count={3} color="var(--net-cyan)" r={3.2} trail />
       <Chip x={830} y={300} label="GCS" color="var(--net-cyan)" fontSize={12} h={26} />
       {/* power chip below */}
-      <Chip x={480} y={480} label="PWR · 12.6V" color="var(--danger)" fontSize={12} h={26} />
+      <Chip x={480} y={480} label={`PWR · ${seriesVoltageLabel(4)}V`} color="var(--danger)" fontSize={12} h={26} />
       <Readout x={68} y={150} label={labels.systemsLabel} value="5 / 5" color="var(--net-green)" w={170} />
       <Lbl x={480} y={200} size={15} weight={700} fill="var(--mod-drones-text)">
         {labels.takeoffHint}

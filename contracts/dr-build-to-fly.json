@@ -1,6 +1,6 @@
 {
   "concept": "dr-build-to-fly",
-  "version": 1,
+  "version": 2,
   "teaches": "Build paths to the sky: 3D printing lays the frame layer by layer, foam is cut by heat or laser, wood+fiberglass uses grain and carbon rods; GrabCAD hosts ~14 million designs; the complete architecture wires power (red) and commands (violet) — then all five systems come alive for takeoff",
   "clauses": [
     {
@@ -55,11 +55,91 @@
     {
       "id": "print-title-above",
       "kind": "geometry",
-      "a": { "text": "الطباعة ثلاثية الأبعاد" },
-      "b": { "text": "طابعات البثق" },
+      "a": {
+        "text": "الطباعة ثلاثية الأبعاد"
+      },
+      "b": {
+        "text": "طابعات البثق"
+      },
       "rel": "above",
       "step": 0,
       "note": "printing card stacks title above its line (top-to-bottom reading law)"
+    },
+    {
+      "id": "power-chain-order",
+      "kind": "textOrder",
+      "texts": [
+        "LiPo 4S",
+        "PDB",
+        {
+          "text": "PM",
+          "exact": true
+        },
+        "متحكم الطيران FC"
+      ],
+      "axis": "x",
+      "step": 3,
+      "note": "S099: the assembly chain reads battery, then PDB, then PM, then the Flight Controller — the build order the architecture step draws"
+    },
+    {
+      "id": "esc-row-order",
+      "kind": "textOrder",
+      "texts": [
+        "ESC1",
+        "ESC4"
+      ],
+      "axis": "x",
+      "step": 3,
+      "note": "S099: the four ESCs keep their 1-to-4 order on the frame"
+    },
+    {
+      "id": "rx-installed",
+      "kind": "textPresent",
+      "match": "RC Rx",
+      "step": 3,
+      "note": "S099: the receiver takes its place in the build before flight"
+    },
+    {
+      "id": "systems-go-readout",
+      "kind": "readoutEquals",
+      "match": {
+        "text": "5 / 5"
+      },
+      "expr": "systems",
+      "consts": {
+        "systems": 5
+      },
+      "step": 4,
+      "note": "S099: the go/no-go readout must show all five systems green — the lab's preset"
+    },
+    {
+      "id": "power-readout-law",
+      "kind": "readoutEquals",
+      "match": {
+        "text": "14.8V"
+      },
+      "expr": "cells * 3.7",
+      "consts": {
+        "cells": 4
+      },
+      "step": 4,
+      "note": "S099/D-019: the power readout must equal the 4S pack law (4 x 3.7 = 14.8) — the old invented 12.6V (a 3S value on the 4S build) is dead"
+    },
+    {
+      "id": "btf-print-en",
+      "kind": "textPresent",
+      "match": "3D printing",
+      "lang": "en",
+      "step": 0,
+      "note": "S099: EN mirror — the printing card"
+    },
+    {
+      "id": "btf-takeoff-en",
+      "kind": "textPresent",
+      "match": "all five systems running together — the aircraft is ready",
+      "lang": "en",
+      "step": 4,
+      "note": "S099: EN mirror — the takeoff hint (the ready verdict)"
     }
   ]
 }

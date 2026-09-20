@@ -152,9 +152,18 @@ the step's `stepT` window (copied verbatim from `contracts/dhcp.json`):
 
 ## 8 · Command reference
 
+**The causal-pair law (S079).** Every cause→effect clause carries its negative
+precondition — "voltage reads 11.1 BEFORE selection" AND "14.8 after". A clause that
+still passes when the cause is removed is decorating, not testing. Author the pair in
+the same commit or don't author the clause.
+
 ```bash
 bun run contracts                                # all 62 concepts against :3100
 bun run contracts --concepts=tcp-udp,dns         # subset
 node tests/contracts/run-contracts.mjs --dump    # evidence dump (copy strings from here)
+node tests/contracts/run-contracts.mjs --vacuous # the vacuous-pass killer: every
+                                                 # textAbsent target must exist
+                                                 # somewhere, or it is a typo that
+                                                 # passes forever
 AUDIT_BASE_URL=http://localhost:3100 …           # the canonical target (built artifact)
 ```

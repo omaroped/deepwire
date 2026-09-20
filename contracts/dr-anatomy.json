@@ -69,8 +69,12 @@
     {
       "id": "title-above-systems",
       "kind": "geometry",
-      "a": { "text": "منظومة لا قطعة" },
-      "b": { "text": "لا يطير أي نظام وحده" },
+      "a": {
+        "text": "منظومة لا قطعة"
+      },
+      "b": {
+        "text": "لا يطير أي نظام وحده"
+      },
       "rel": "above",
       "step": 0,
       "note": "note card stacks title above its line (top-to-bottom reading law)"

@@ -80,14 +80,25 @@ export function selectConcepts(MANIFEST) {
   return { MODULE, EXPLICIT, CONCEPTS };
 }
 
-/* ---------- frame naming: golden-identifiable, hole-visible ---------- */
+/* ---------- frame naming: golden-identifiable, hole-visible ----------
+   S104 schema: goldens/{concept}/{lang}/{theme}/{kind}-{n}.png
+     kind ∈ guided-0..steps-1 | loop-0..3
+   The stepT/phase details live in the frame object and the pinned matrix
+   constants, NOT in the filename — the directory schema makes holes visible
+   and the completeness linter (scripts/visual-goldens-lint.mjs) asserts the
+   exact expected set. */
+export const DEFAULT_MATRIX = {
+  langs: ["ar", "en"],
+  themes: ["paper", "terminal"],
+  guidedTs: [0.5],
+  loopFractions: [0.1, 0.35, 0.6, 0.85],
+};
+
 export function frameName(concept, kind, lang, theme, extra) {
   if (kind === "guided") {
-    const t = String(extra.stepT).replace("0.", "t").replace(".", "p");
-    return `${concept}/guided-${lang}-${theme}-s${extra.step}-${t === "0" ? "t0" : t.startsWith("t") ? t : "t" + t}`;
+    return `${concept}/${lang}/${theme}/guided-${extra.step}`;
   }
-  const p = String(extra.phase).replace(".", "p");
-  return `${concept}/loop-${lang}-${theme}-p${p}`;
+  return `${concept}/${lang}/${theme}/loop-${extra.loopIndex}`;
 }
 
 export function frameUrl(BASE_URL, concept, kind, lang, theme, extra) {
@@ -97,14 +108,45 @@ export function frameUrl(BASE_URL, concept, kind, lang, theme, extra) {
   return `${BASE_URL}/audit?scene=${concept}&lang=${lang}&theme=${theme}&mode=loop`;
 }
 
+
+/* ---------- S104: lossless capture-path compression ----------
+   oxipng/pngquant are not available in this environment (recorded
+   honestly in PROGRESS.md), and pngquant would be LOSSY anyway —
+   pixel identity is the law here. pngjs re-encode at zlib level 9
+   with adaptive filtering is lossless and verifiably so: the decoder
+   result must be byte-identical to the original decode or we fail. */
+import { createRequire } from "node:module";
+const _require = createRequire(import.meta.url);
+function _pngjs() {
+  return _require("pngjs");
+}
+export function optimizePngBuffer(buf, label = "") {
+  const { PNG } = _pngjs();
+  const original = PNG.sync.read(buf);
+  const optimized = PNG.sync.write(original, { compressionLevel: 9, filterType: -1 });
+  const roundtrip = PNG.sync.read(optimized);
+  if (roundtrip.width !== original.width || roundtrip.height !== original.height || Buffer.compare(Buffer.from(roundtrip.data), Buffer.from(original.data)) !== 0) {
+    throw new Error(`optimizePng: pixel identity violated for ${label} — refusing to write`);
+  }
+  return optimized.length < buf.length ? optimized : buf;
+}
+
 /* ---------- the matrix: ONE definition of the frame universe ---------- */
 export function buildFrames(MANIFEST, CONCEPTS, opts = {}) {
-  const LANGS = (opts.langs ?? val("langs", "ar,en")).split(",");
-  const THEMES = (opts.themes ?? val("themes", "paper,terminal")).split(",");
-  const GUIDED_TS = (opts.guidedTs ?? val("guided-ts", "0.5")).split(",").map(Number);
-  const LOOP_FRACTIONS = (opts.loopFractions ?? val("loop-fractions", "0.1,0.35,0.6,0.85")).split(",").map(Number);
+  const LANGS = (opts.langs ?? val("langs", DEFAULT_MATRIX.langs.join(","))).split(",");
+  const THEMES = (opts.themes ?? val("themes", DEFAULT_MATRIX.themes.join(","))).split(",");
+  const GUIDED_TS = (opts.guidedTs ?? val("guided-ts", DEFAULT_MATRIX.guidedTs.join(","))).split(",").map(Number);
+  const LOOP_FRACTIONS = (opts.loopFractions ?? val("loop-fractions", DEFAULT_MATRIX.loopFractions.join(","))).split(",").map(Number);
   const STEP_COUNTS = Object.fromEntries(MANIFEST.concepts.map((c) => [c.id, c.steps]));
   const LOOP_PERIODS = Object.fromEntries(MANIFEST.concepts.map((c) => [c.id, c.loopPeriodSec ?? 12]));
+
+  /* S104 schema maps guided-{n} to one frame per step — that is only
+     unambiguous under the PINNED matrix. Deviating from the pinned
+     guidedTs silently collides filenames; refuse instead. */
+  if (GUIDED_TS.length !== DEFAULT_MATRIX.guidedTs.length || GUIDED_TS.some((t, i) => t !== DEFAULT_MATRIX.guidedTs[i])) {
+    console.error(`✗ --guided-ts deviates from the pinned matrix [${DEFAULT_MATRIX.guidedTs}] — the S104 filename schema (guided-{step}) cannot represent multiple stepT values. Re-pin the matrix in code (DEFAULT_MATRIX) with a reviewed re-baseline, never via a flag.`);
+    process.exit(2);
+  }
 
   const frames = [];
   for (const concept of CONCEPTS) {
@@ -119,8 +161,8 @@ export function buildFrames(MANIFEST, CONCEPTS, opts = {}) {
             frames.push({ concept, kind: "guided", lang, theme, ...extra, name: frameName(concept, "guided", lang, theme, extra), url: frameUrl("", concept, "guided", lang, theme, extra) });
           }
         }
-        for (const phase of phases) {
-          const extra = { phase };
+        for (let i = 0; i < phases.length; i++) {
+          const extra = { phase: phases[i], loopIndex: i };
           frames.push({ concept, kind: "loop", lang, theme, ...extra, name: frameName(concept, "loop", lang, theme, extra), url: frameUrl("", concept, "loop", lang, theme, extra) });
         }
       }

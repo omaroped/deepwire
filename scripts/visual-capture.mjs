@@ -58,7 +58,7 @@ const WORKERS = Number(val("workers", "2"));
 /* S103: selection + frame matrix — ONE shared definition with regress.
    The capture contract (audit route, mount gate, fonts→SMIL-freeze→settle
    → 0-violation state) is documented once in scripts/visual-matrix.mjs. */
-const { loadManifest, selectConcepts, buildFrames } = await import("./visual-matrix.mjs");
+const { loadManifest, selectConcepts, buildFrames, optimizePngBuffer } = await import("./visual-matrix.mjs");
 const MANIFEST = loadManifest();
 const { MODULE, EXPLICIT, CONCEPTS } = selectConcepts(MANIFEST);
 const { frames: tasks, LANGS, THEMES, GUIDED_TS, LOOP_FRACTIONS } = buildFrames(MANIFEST, CONCEPTS);
@@ -93,7 +93,12 @@ async function shoot(browser, task, results) {
     if (bad.length) throw new Error(`state not clean: ${bad.length} violations (${bad[0].type})`);
 
     const el = page.locator("[data-audit-root] > svg").first();
-    await el.screenshot({ path: path.join(OUT_ROOT, rec.file + ".png"), type: "png" });
+    const shot = await el.screenshot({ type: "png" });
+    /* S104: lossless compression with a pixel-identity assertion — a
+       smaller PNG that decodes to the exact same pixels, or nothing. */
+    const optimized = optimizePngBuffer(shot, rec.file);
+    fs.mkdirSync(path.dirname(path.join(OUT_ROOT, rec.file)), { recursive: true });
+    fs.writeFileSync(path.join(OUT_ROOT, rec.file + ".png"), optimized);
     rec.status = "ok";
   } catch (err) {
     rec.status = "error";

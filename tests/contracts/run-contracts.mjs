@@ -55,6 +55,7 @@ const flag = (n) => argv.find((a) => a.startsWith(`--${n}=`));
 const val = (n, d) => (flag(n) ? flag(n).split("=").slice(1).join("=") : d);
 const DUMP = argv.includes("--dump");
 const VACUOUS = argv.includes("--vacuous");
+const COPYCHECK = argv.includes("--copycheck");
 let VACUOUS_FAILURES = 0;
 const CONCEPTS_FILTER = flag("concepts") ? val("concepts").split(",") : null;
 const WORKERS = Number(val("workers", "2"));
@@ -523,47 +524,62 @@ function evalLoopClause(concept, clause, timeline, periodSec) {
 
 /* ---------- dump mode (evidence for authoring) ---------- */
 
-/* vacuousCheck (S079): an assertion of ABSENCE is only meaningful when the
-   target EXISTS somewhere else — a typo'd textAbsent target that never
-   appears in any state passes forever, which is the worst failure a gate
-   can hide. This self-check walks every concept's every step + loop sample
-   (same machinery as --dump) and fails any textAbsent whose match string is
-   nowhere to be found. Run in CI as: bun run contracts --vacuous */
-async function vacuousCheck(browser, contractById) {
+/* copycheck (S079/S080): the copy-strings discipline made mechanical.
+   Every text-matcher target (textPresent / textAbsent / textOrder texts /
+   loopWindow match) must appear in the concept's dumped universe — the texts
+   the live scene actually shows across ALL steps and the full loop period.
+   A target that exists nowhere is a retype or a wrong-concept paste: it can
+   never match honestly. absenceOnly mode (S079 --vacuous) checks just the
+   textAbsent class. Solo second-read per protocol §0.15: the mechanical
+   cross-check IS the review record, tagged agent. */
+async function copycheck(browser, contractById, { absenceOnly = false } = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1400, height: 1000 } });
   const page = await ctx.newPage();
-  console.log("\n▶ vacuous-pass killer — every textAbsent target must exist somewhere");
+  console.log(absenceOnly
+    ? "\n▶ vacuous-pass killer — every textAbsent target must exist somewhere"
+    : "\n▶ copy-check — every text target must exist in the scene's live universe");
   for (const c of MANIFEST.concepts) {
     const contract = contractById[c.id];
     if (!contract) continue;
-    const absentClauses = (contract.clauses || []).filter((cl) => cl.kind === "textAbsent");
-    if (!absentClauses.length) continue;
+    const clauses = contract.clauses || [];
+    const targets = [];
+    for (const cl of clauses) {
+      if (absenceOnly && cl.kind !== "textAbsent") continue;
+      if (cl.kind === "textPresent" || cl.kind === "textAbsent" || cl.kind === "loopWindow") {
+        const t = typeof cl.match === "string" ? cl.match : cl.match?.text;
+        if (t) targets.push({ id: cl.id, kind: cl.kind, target: t });
+      } else if (cl.kind === "textOrder") {
+        for (const t of cl.texts || []) {
+          const s2 = typeof t === "string" ? t : t?.text;
+          if (s2) targets.push({ id: cl.id, kind: cl.kind, target: s2 });
+        }
+      }
+    }
+    if (!targets.length) continue;
 
     /* gather every text the concept ever shows (all steps + loop samples) */
     const universe = new Set();
-    for (let s = 0; s < c.steps; s++) {
-      const snap = await probeGuided(page, c.id, s, 0.5, "ar");
+    for (let s2 = 0; s2 < c.steps; s2++) {
+      const snap = await probeGuided(page, c.id, s2, 0.5, "ar");
       for (const e of snap.elements || []) if (e.txt) universe.add(e.txt);
     }
     const tl = await probeLoopTimeline(page, c.id, "ar", c.loopPeriodSec);
     if (!tl.fatal) for (const snap of tl.timeline) for (const e of snap.elements) if (e.txt) universe.add(e.txt);
     const all = [...universe].join("\n");
 
-    for (const cl of absentClauses) {
-      const target = typeof cl.match === "string" ? cl.match : cl.match?.text;
-      if (!target) continue;
+    for (const { id, kind, target } of targets) {
       if (!all.includes(target)) {
         VACUOUS_FAILURES++;
-        fail(c.id, cl, `VACUOUS textAbsent: "${target}" appears in NO state of this concept — the absence assertion can never fail, so it tests nothing (typo? wrong concept?)`);
+        fail(c.id, { id, kind }, `target "${target}" appears in NO state of this concept (${kind}) — a retype or a wrong-concept paste; copy from --dump (S080)`);
       }
     }
-    console.log(`  · ${c.id}: ${absentClauses.length} absence clause(s) checked against ${universe.size} distinct texts`);
+    console.log(`  · ${c.id}: ${targets.length} text target(s) checked against ${universe.size} distinct texts`);
   }
   await ctx.close();
   if (VACUOUS_FAILURES) {
-    console.error(`  ✗ vacuous check: ${VACUOUS_FAILURES} absence clause(s) assert something that never exists`);
+    console.error(`  ✗ copy-check: ${VACUOUS_FAILURES} target(s) assert text the scene never shows`);
   } else {
-    console.log("  ✅ no vacuous absence assertions");
+    console.log("  ✅ every text target exists in its scene's universe");
   }
 }
 
@@ -638,8 +654,8 @@ async function main() {
     process.exit(0);
   }
 
-  if (VACUOUS) {
-    await vacuousCheck(browser, contractById);
+  if (VACUOUS || COPYCHECK) {
+    await copycheck(browser, contractById, { absenceOnly: VACUOUS });
     await browser.close();
     process.exit(VACUOUS_FAILURES ? 1 : 0);
   }

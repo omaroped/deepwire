@@ -445,7 +445,7 @@
 
 **2C · Heavy assets & the service worker (S215–S224)**
 
-- [ ] **S215** [HDR] 🤖 S — **Cache-Control matrix:** HTML `max-age=0, must-revalidate`; hashed `_next/static` immutable 1 y; `sw.js` no-cache; manifest 1 day; heavy assets immutable **only under versioned paths**. ✅ live-verify asserts the matrix.
+-[x] **S215** [HDR] 🤖 S — **Cache-Control matrix:** HTML `max-age=0, must-revalidate`; hashed `_next/static` immutable 1 y; `sw.js` no-cache; manifest 1 day; heavy assets immutable **only under versioned paths**. ✅ live-verify asserts the matrix.
 - [ ] **S216** [HDR] 🤖 M — **Version the heavy assets:** `public/pyodide/<version>/…`, `public/monaco/<version>/…`; loaders + SW rules updated; `scripts/bump-heavy-asset.mjs`. Immutable caching on an unversioned URL means users are stuck on the old file forever. ✅ A bump test serves the new version to a returning browser.
 - [ ] **S217** [SW] 🤖 M — **SW update strategy:** new SW waits; user sees a small "Update available" toast (RTL); never `skipWaiting` during a lab session (unsaved code); cover version skew (old HTML asking for removed chunks — keep previous build's chunks N days, or Vercel Skew Protection if the plan has it). ✅ Test A→B: open tab on A, deploy B, no ChunkLoadError.
 - [ ] **S218** [SW] 🤖 M — **Chunk-load recovery:** global handler for failed dynamic imports → one "reload to update" prompt, retry with backoff, then fall back to the crawler brief/storyboard. ✅ Playwright blocks one chunk; UI recovers.

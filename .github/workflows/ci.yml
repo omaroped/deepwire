@@ -402,7 +402,7 @@ jobs:
         with:
           name: contracts-report-${{ matrix.module }}
           path: tests/contracts/reports/
-          retention-days: 14
+          retention-days: 90
           if-no-files-found: ignore
 
       - name: Gate report (S133)
@@ -605,7 +605,7 @@ jobs:
         with:
           name: audit-reports-${{ matrix.shard }}
           path: tests/audit/reports/
-          retention-days: 14
+          retention-days: 90
 
       - name: Gate report (S133)
         if: always()
@@ -797,7 +797,7 @@ jobs:
         with:
           name: lab-audit-reports
           path: tests/audit/reports/
-          retention-days: 14
+          retention-days: 90
 
       - name: Gate report (S133)
         if: always()
@@ -1090,7 +1090,7 @@ jobs:
         with:
           name: visual-reports
           path: tests/visual/reports/
-          retention-days: 14
+          retention-days: 90
 
       - name: Gate report (S133)
         if: always()

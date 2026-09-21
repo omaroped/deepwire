@@ -12,6 +12,12 @@
 - [ ] `bun scripts/measure-initial-js.mjs` (bundle-adjacent touched?)
 - [ ] `gates:full` (wave exit only)
 
+## Review the preview, not the diff (S162)
+
+- [ ] Behavior judged on the PREVIEW URL first (what it does), then the code (how it was done).
+- [ ] The deployment is what ships — a green build of the branch is not a green preview
+      (env, headers and edge behavior differ; the preview smoke asserts the stub tutor, S160).
+
 ## Evidence
 
 - link/quote the gate output and the commit SHA it proves (ADR-0001: a report without a

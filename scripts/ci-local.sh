@@ -111,6 +111,11 @@ job_visual() {
   AUDIT_BASE_URL=http://localhost:3100 node scripts/visual-regress.mjs ${VISUAL_CONCEPTS:+--concepts=$VISUAL_CONCEPTS} || die "visual"
 }
 
+job_audit_merge() {
+  log "audit merge — every shard present, Σ states = manifest-derived expectation"
+  node scripts/audit-merge.mjs --shards="${SHARDS:-4}" ${MERGE_COMMIT:+--commit=$MERGE_COMMIT} ${MERGE_CONCEPTS:+--concepts=$MERGE_CONCEPTS} ${MERGE_LANGS:+--langs=$MERGE_LANGS} ${MERGE_LOOPMAX:+--loopMax=$MERGE_LOOPMAX} || die "audit merge"
+}
+
 job_audit() {
   [[ -f .next/standalone/server.js ]] || { echo "no build — run: ci-local.sh build"; exit 2; }
   log "shard invariants (S144 — union/disjoint/goldens, no server needed)"
@@ -158,6 +163,7 @@ case "${1:-default}" in
   smoke)     job_smoke ;;
   audit)     job_audit ;;
   visual)    job_visual ;;
+  audit-merge) job_audit_merge ;;
   labs)      job_labs ;;
   offline)   job_offline ;;
   docker)    job_docker ;;

@@ -114,15 +114,12 @@ async function fetchStepsCount(browser, conceptId) {
   return manifestSteps;
 }
 
-/* Step 9 law: loop phases must cover the FULL SMIL period of each
-   loop (manifest loopPeriodSec — 9-14s across concepts). The old
-   fixed 6s window never audited the second half of any cycle. */
-function phaseListFor(periodSec) {
-  const out = [];
-  const max = Math.min(periodSec || 6, LOOP_PHASE_MAX_OVERRIDE || periodSec || 6);
-  for (let t = LOOP_PHASE_MIN; t <= max + 1e-9; t += LOOP_PHASE_STEP) out.push(Math.round(t * 100) / 100);
-  return out;
-}
+/* S145 — phase math moved to state-math.mjs (the ONE definition shared
+   with the merge job's expected-state derivation). This wrapper binds the
+   runner's CLI parameters; the semantics live in exactly one place. */
+import { phaseListFor as phaseListImpl } from "./state-math.mjs";
+const phaseListFor = (periodSec) =>
+  phaseListImpl({ loopPeriodSec: periodSec }, { loopStep: LOOP_PHASE_STEP, loopMin: LOOP_PHASE_MIN, loopMax: LOOP_PHASE_MAX_OVERRIDE });
 
 /* ---------- worker ---------- */
 

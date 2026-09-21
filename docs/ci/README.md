@@ -10,7 +10,7 @@
 
 ```
 build ─┬→ contracts (matrix ×4: networking·robotics·python·drones)
-       ├→ scanners        ├→ audit
+       ├→ scanners        ├→ audit (shards ×4) ─→ audit-merge
        ├→ labs            ├→ offline
        ├→ bundle-budget   └→ summary (always — reports on the rest)
 ```
@@ -46,7 +46,8 @@ cache-policy-lint violation, not a review note.
 | `build` | lint + typecheck + the ONE build; emits the module matrix DERIVED from the canonical registry | 4–6 min | — | compile-class regression; SWC codegen suspect if scanners passed | [build](runbooks/build.md) |
 | `scanners` | trio: lazy-registry sync · SMIL choreography law · SWC orphan tempvars (built chunks) | < 1 min | 5 min | a REAL production-crash-class finding — never a retry | [scanners](runbooks/scanners.md) |
 | `contracts (×4)` | 517 teaching clauses probed against the live DOM, AR+EN, per module | ~5 min/leg | 20 min | an animation stopped TEACHING something — clause carries measured evidence | [contracts](runbooks/contracts.md) |
-| `audit` | full-catalog deterministic scene audit (bounds, text-overlap, page-errors, AR+EN, workers=2) | 27–68 min | 100 min | a label moved >2px, texts overlap, or a page error — never ships | [audit](runbooks/audit.md) |
+| `audit (×4)` | deterministic scene audit, ¼ catalog per shard (bounds, text-overlap, page-errors, AR+EN, workers=2, sha256-assigned slices) | 7–17 min/leg | 60 min/leg | a label moved >2px, texts overlap, or a page error — never ships | [audit](runbooks/audit.md) |
+| `audit-merge` | a silently skipped shard is IMPOSSIBLE: all 4 shard reports present, Σ states = manifest-derived expectation, disjoint concept ownership, 0 violations → the merged "all states proven" verdict | < 1 min | 10 min | a shard is missing, under-ran, or reported violations — the full-catalog proof is REFUSED | [audit](runbooks/audit.md) |
 | `labs` | 184 lab states with REAL Pyodide execution (runtime ships in-repo) | ~6 min (measured 2026-09-21: 360.9s) | 30 min | a lab broke its state machine or Pyodide execution | [labs](runbooks/labs.md) |
 | `offline` | PWA: SW caches shell, platform boots network-cut; python lab executes real CPython offline | ~3 min | 15 min | the offline promise broke (SW precache vs routes) | [offline](runbooks/offline.md) |
 | `bundle-budget` | initial-route JS: warn >190 KB, fail >200 KB, reported as a DELTA vs `docs/perf/bundle-baseline.json` (baseline 189.61 KB, 2026-09-21) | ~2 min | 10 min | an unexplained chunk grew — dependency leak until proven otherwise | [bundle-budget](runbooks/bundle-budget.md) |

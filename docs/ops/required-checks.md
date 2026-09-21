@@ -13,10 +13,10 @@ required, not the parent:
 |---|---|
 | `build` | lint + typecheck + build + artifact |
 | `scanners` | lazy-registry + scan-smil + scan-swc-temps |
-| `contracts (networking)` | 15 concepts, 2 langs |
-| `contracts (robotics)` | 15 concepts, 2 langs |
-| `contracts (python)` | 15 concepts, 2 langs |
-| `contracts (drones)` | 17 concepts, 2 langs |
+| `contracts (networking)` | networking shard, AR+EN |
+| `contracts (robotics)` | robotics shard, AR+EN |
+| `contracts (python)` | python shard, AR+EN |
+| `contracts (drones)` | drones shard, AR+EN |
 | `audit` | full-catalog deterministic scene audit |
 | `labs` | 184 lab states, real Pyodide |
 | `offline` | PWA + pyodide-offline |

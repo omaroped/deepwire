@@ -121,8 +121,24 @@ console.log(`\n▶ visual regression — ${frames.length} frames vs committed go
 console.log(`  selection: ${MODULE ? `module=${MODULE} · ` : ""}${EXPLICIT ? "only=" + EXPLICIT : "full manifest"} — ${CONCEPTS.length} concepts`);
 console.log(`  pixelmatch threshold ${MATCH_THRESHOLD} · noise floor ${(NOISE_FLOOR * 100).toFixed(2)}%${PROMOTE ? " · PROMOTE MODE" : ""}\n`);
 
-/* S101/S115: refuse an environment that disagrees with render-pin.json */
-await assertPinnedOrFlag(argv, "visual-regress");
+/* S101/S115: refuse an environment that disagrees with render-pin.json.
+   The skip-is-honest rule: --skip-if-unpinned exits 0 with a loud SKIPPED
+   annotation (the CI answer when the pinned runner is down); --unpinned
+   proceeds WITHOUT golden comparability but may NEVER promote (refused
+   below, after the gate); a plain mismatched env still refuses (exit 3). */
+const pin = await assertPinnedOrFlag(argv, "visual-regress");
+if (!pin.pinned && argv.includes("--skip-if-unpinned")) {
+  console.log("\n⏭  SKIPPED (honest annotation): renderer is UNPINNED — visual regression not run.");
+  console.log("   The pinned runner is down or the environment drifted; an unpinned golden run");
+  console.log("   manufactures false confidence. Fix the environment (docker/render/) and re-run.");
+  process.exit(0);
+}
+if (PROMOTE && !pin.pinned) {
+  console.error("✗ promotion refused (S115): this run is UNPINNED — its captures are not");
+  console.error("  comparable to committed goldens, so they can never become goldens.");
+  console.error("  Re-run promotion on the pinned renderer (or fix render-pin.json first).");
+  process.exit(2);
+}
 
 /* capture current frames into tests/visual/current/ */
 const capArgs = [
@@ -233,6 +249,7 @@ const report = {
   generatedAt: tStamp.toISOString(),
   mode: PROMOTE ? "promote" : "regress",
   baseUrl: BASE_URL,
+  pinned: pin.pinned,
   selection: { module: MODULE, only: EXPLICIT ? EXPLICIT.split(",") : null, concepts: CONCEPTS.length },
   frames: frames.length,
   pass: pass.length,

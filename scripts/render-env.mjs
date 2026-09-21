@@ -78,14 +78,19 @@ export async function fingerprint() {
 }
 
 /* S115's skip-is-honest rule, enforced at the door:
-   - pin file absent  → proceed (first capture writes it) but say so loudly
-   - pin file matches → proceed silently
-   - pin file differs → REFUSE unless --unpinned is passed explicitly */
+   - pin file absent  → proceed (first capture writes it) but say so loudly (UNPINNED)
+   - pin file matches → proceed silently (PINNED)
+   - pin file differs → REFUSE unless --unpinned is passed explicitly (UNPINNED, loud)
+   Returns the fingerprint PLUS `pinned: boolean` — callers annotate their evidence
+   with it, and regress refuses --promote from any unpinned run: an unpinned golden
+   run manufactures false confidence, the most dangerous product a quality system
+   can output. CI jobs pass --skip-if-unpinned to SKIP with an annotation when the
+   pinned runner is down — skipped-and-said, never silently unpinned. */
 export async function assertPinnedOrFlag(argv, scriptName) {
   const current = await fingerprint();
   if (!fs.existsSync(PIN_PATH)) {
     console.log(`  ⚠ ${scriptName}: no render-pin.json yet — environment is UNPINNED. Run scripts/render-pin.mjs to commit the fingerprint.`);
-    return current;
+    return { ...current, pinned: false };
   }
   const committed = JSON.parse(fs.readFileSync(PIN_PATH, "utf8")).fingerprint;
   const diffs = [];
@@ -93,16 +98,26 @@ export async function assertPinnedOrFlag(argv, scriptName) {
     if (JSON.stringify(committed[k]) !== JSON.stringify(current[k])) diffs.push(`${k}: ${JSON.stringify(committed[k])} → ${JSON.stringify(current[k])}`);
   }
   if (diffs.length) {
+    if (argv.includes("--skip-if-unpinned")) {
+      /* S115: the honest CI answer — SKIP with an annotation, never run unpinned.
+         Exit 0: the job did not fail; the evidence gap is loudly declared instead. */
+      console.log(`\n⏭  SKIPPED (honest annotation): ${scriptName} not run — renderer is UNPINNED:`);
+      for (const d of diffs) console.log(`      ${d}`);
+      console.log(`   An unpinned golden run manufactures false confidence; fix the environment`);
+      console.log(`   (docker/render/) or the pin (scripts/render-pin.mjs) and re-run.`);
+      process.exit(0);
+    }
     if (argv.includes("--unpinned")) {
       console.log(`  ⚠ ${scriptName}: UNPINNED RUN (--unpinned) — renderer differs from render-pin.json:`);
       for (const d of diffs) console.log(`      ${d}`);
       console.log(`      results are NOT comparable to committed goldens; promotion from this run is forbidden.`);
-      return current;
+      return { ...current, pinned: false };
     }
     console.error(`✗ ${scriptName}: environment differs from the pinned renderer (tests/visual/render-pin.json):`);
     for (const d of diffs) console.error(`    ${d}`);
-    console.error(`  Fix the environment (see docker/render/) or run with --unpinned to proceed WITHOUT golden comparability.`);
+    console.error(`  Fix the environment (see docker/render/) or run with --unpinned to proceed WITHOUT golden comparability,`);
+    console.error(`  or with --skip-if-unpinned to SKIP with an annotation (the honest CI answer when the pinned runner is down).`);
     process.exit(3);
   }
-  return current;
+  return { ...current, pinned: true };
 }

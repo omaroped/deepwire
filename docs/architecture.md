@@ -130,6 +130,17 @@ sampler (`bun run visual:sequence`) and the all-day round-robin
 - PWA: service worker (current cache version `deepwire-v2`), offline shell,
   self-hosted `/pyodide/` + `/monaco/` (immutable caching, `vercel.json`).
 
+## 6b. Invariants — the disk→DOM closure
+
+Every concept id that exists on disk exists in the running app, and vice
+versa: the manifest, the content directory, the animation registry and the
+goldens tree are normalized to SETS of concept ids by `scripts/count-census.mjs`,
+which asserts set equality (a count can collide by coincidence; a set cannot).
+The single declared exception is `py-libraries` (storyboard-guided fallback by
+design — `guided=61+1fb` in counts.json). This closure is what makes the
+headline numbers honest: "62 concepts" means 62 ids in ALL four sources,
+diffed by set, not summed by hand.
+
 ## 7. Conventions that matter
 
 - **Arabic is the source of truth.** EN mirrors index-aligned. Latin technical

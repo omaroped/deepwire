@@ -52,6 +52,17 @@ on:
   push:
     branches: [main]
   pull_request:
+  # S135 — NIGHTLY: the full pipeline also runs off the clock (02:17 UTC,
+  # deliberately off the hour — on-the-hour is when everyone's cron
+  # fights for shared runners). The nightly is the drift detector for
+  # things PRs cannot see: source-rot, dependency drift, flaky.csv
+  # weekly aggregation (S137), and the ci-timings trend (S138).
+  schedule:
+    - cron: "17 2 * * *"
+  # S135 — MANUAL DISPATCH: the same pipeline must be triggerable by
+  # hand when a release is near — a pre-release full run is part of the
+  # launch checklist (AGENTS.md), not an act of faith.
+  workflow_dispatch:
 
 # S130 — CONCURRENCY SEMANTICS: the asymmetry is DELIBERATE.
 #   • pull_request runs: cancel-in-progress — three quick pushes to one

@@ -122,7 +122,8 @@ if (ids.length !== 62) fail("D", `manifest concepts: ${ids.length} (expected 62)
 
 /* ---------- report + verdict ---------- */
 const report = {
-  generatedAt: new Date().toISOString(),
+  /* deterministic by law (D-011 precedent): no wall-clock field — same data
+     in, same bytes out, so the freshness gate can hold this file to account */
   manifestConcepts: ids.length,
   banksFound,
   orphanBanks: bankIds.filter((b) => !ids.includes(b)).length,

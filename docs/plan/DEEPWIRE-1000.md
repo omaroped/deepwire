@@ -361,7 +361,7 @@
 
 **1G · Runbooks, previews & the factory's own discipline (S159–S170)**
 
-- [ ] **S159** [OPS] 🤖 M — **The failure runbook template.** `{gate, proves, copy-pasteable first commands, common failures ×3 with fixes, owner, expected duration, escalation}` — the common-failures section is written from the first three *real* failures; the summary bot embeds its first three lines. ✅ Every gate has a runbook.
+- [x] **S159** [OPS] 🤖 M — **The failure runbook template.** `{gate, proves, copy-pasteable first commands, common failures ×3 with fixes, owner, expected duration, escalation}` — the common-failures section is written from the first three *real* failures; the summary bot embeds its first three lines. ✅ Every gate has a runbook.
 - [ ] **S160** [CI] 🤖 S — **Preview smoke wiring + cost policy.** The Vercel preview URL feeds the smoke job via workflow outputs — the *deployment* is tested, never the branch; previews use a stub tutor provider (never the paid one) — preview cost leaks are real and silent. ✅ Smoke runs on a test PR.
 - [ ] **S161** [OPS] 🤖 S — **The nightly diary + the deploy-freeze rule.** A weekly tracking issue: nightly results auto-comment; green closes, red opens with runbook links. Red nightly on main = deploy freeze until resolved, written into the runbooks — CI truth outranks release enthusiasm; this is the quality system's constitution. ✅ Diary issue exists; rule in runbooks.
 - [ ] **S162** [OPS] 🤖 S — **Review the preview, not the diff** (PR template instructs: behavior on the preview URL first, then the code). Artifact retention classes: evidence 90 days, caches 7, release evidence forever. ✅ Template updated; retention set.

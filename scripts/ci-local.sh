@@ -67,6 +67,8 @@ job_static() {
   ok "concept-of-path mapper green (escalation law + manifest validation)"
   node tests/ci/audit-outputs.test.mjs || die "audit-outputs contract (S149)"
   ok "audit-outputs contract green (fail-open + sampling confession)"
+  node tests/ci/runbook-template.test.mjs || die "runbook template (S159)"
+  ok "runbook template enforced (every gate: proves+commands+owner+escalation)"
 }
 
 job_scanners() {

@@ -10,7 +10,7 @@
 
 | store key | version | state shape | merge discipline | migration path |
 |-----------|---------|-------------|------------------|----------------|
-| `deepwire-theme-v1` | 1 | `{ theme }` | plain rehydrate | migrate fn required at any bump |
+| `deepwire-theme-v1` | **2** | `{ theme, migratedFrom }` | migrate fn adds `migratedFrom` (the S125 rehearsal — the first real bump) | **migrated** — v1 envelopes migrate on rehydration; the round trip is proven by tests/migration-dryrun.mjs |
 | `deepwire-lang-v1` | 1 | `{ lang }` | plain rehydrate | migrate fn required at any bump |
 | `deepwire-progress-v1` | 1 | `{ seen: Record<conceptId, true> }` | plain rehydrate | migrate fn required at any bump |
 | `deepwire-settings-v1` | 1 | `{ cameraHintDismissed, tiltHintDismissed, defaultSpeed, defaultMode }` | custom merge coerces speed/mode into the valid domain at EVERY rehydration | migrate fn required; keep the coercion |
@@ -58,6 +58,6 @@
   a version mismatch has no migrator. The S116 harness treats it as a FAILURE
   (the meta-test depends on this) — by design, because it means the
   everything-forgotten trap just fired.
-- **`migratedFrom`**: not yet present in any store (all are v1, no migration
-  has ever run). It becomes mandatory with the first version bump, per the
-  ceremony above.
+- **`migratedFrom`**: LIVE in the theme store (v2, the S125 rehearsal) —
+  v1 envelopes migrate on rehydration with `migratedFrom: 1` recorded; the
+  round trip (clean, write-back, hostile) is proven by tests/migration-dryrun.mjs.

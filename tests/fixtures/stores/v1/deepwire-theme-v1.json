@@ -1,6 +1,7 @@
 {
   "state": {
-    "theme": "paper"
+    "theme": "paper",
+    "migratedFrom": 1
   },
-  "version": 1
+  "version": 2
 }

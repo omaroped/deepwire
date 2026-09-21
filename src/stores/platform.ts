@@ -60,9 +60,16 @@ export const useThemeStore = create<ThemeState>()(
       toggle: () => get().setTheme(get().theme === "paper" ? "terminal" : "paper"),
     }),
     {
+      /* S125 — the first REAL version bump (migration rehearsal):
+         v2 adds `migratedFrom` so "migrated" is forever distinguishable
+         from "empty" (the ceremony: docs/testing/store-versioning.md). */
       name: "deepwire-theme-v1",
-      version: 1,
+      version: 2,
       storage: createJSONStorage(safeStorage),
+      migrate: (persisted, fromVersion) => ({
+        ...(persisted as ThemeState),
+        migratedFrom: fromVersion,
+      }),
       onRehydrateStorage: () => (state) => {
         if (state && typeof document !== "undefined") {
           document.documentElement.dataset.theme = state.theme;

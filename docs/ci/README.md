@@ -77,6 +77,16 @@ cache-policy-lint violation, not a review note.
   (`scripts/ci-timings.mjs`); an audit run > 40 min alerts (states grow
   ≈144 per concept) (S138); weekly cache hygiene in `hygiene.yml` (S140).
 
+
+## The constitution (S161)
+
+**A RED NIGHTLY ON MAIN = DEPLOY FREEZE until the tracking issue closes.**
+CI truth outranks release enthusiasm — always. The nightly responder
+(S152) owns the diary: every nightly result auto-comments on the tracking
+issue, green closes it, red opens it with the runbook's first three lines.
+A deploy made under an open red-nightly issue is a PROCEDURAL INCIDENT
+even if the release itself succeeds.
+
 ## Reproduce locally
 
 `bash scripts/ci-local.sh [job]` — `static`, `build`, `scanners`,

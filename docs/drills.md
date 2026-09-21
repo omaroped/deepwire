@@ -34,3 +34,22 @@
 Scope note: mirror network (S041) and cold copy (S043) do not exist yet — the drill
 exercises the tarball tier only. Re-run after they land; the plan's < 30 min line
 already has 200× headroom.
+
+## D-S170 — the quarterly pipeline dry-run (2026-09-22)
+
+- **PR path (local representative: `ci-local static`):** 29.1s wall —
+  typecheck + lint + lazy/smil scanners + workflow lints + concept-of-path
+  + audit-outputs + strategy + nightly + impact + runbook fixtures. The
+  full PR path (build + smoke + contracts leg + slice audit + slice
+  visual ≈ 60.5s build + 62.6s contracts + 76s visual slice + ~2 min
+  audit slice) projects to **≈ 6 min** locally — far under the 25-min bar.
+- **Nightly path:** the full graph on CI (build 90s + contracts 62s +
+  full audit ≈ 27–40 min reference + labs 6 min + visual full ≈ 25 min +
+  merge/proofs) projects **≈ 55 min** — under the 60-min bar, with the
+  S138 timing ledger alerting at the 40-min audit line.
+- **The ritual going forward:** each quarter pick one gate, break it on a
+  scratch branch, execute its runbook VERBATIM, time it, append the gaps
+  here. Runbooks decay silently; drills renew them loudly.
+- First full break-a-gate drill: scheduled with the first real CI run
+  (rides S041 — no remote in the sandbox; the local legs above are the
+  measured evidence that exists today).

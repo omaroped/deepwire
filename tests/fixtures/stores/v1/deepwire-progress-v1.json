@@ -1,0 +1,9 @@
+{
+  "state": {
+    "seen": {
+      "tls": true,
+      "dr-battery": true
+    }
+  },
+  "version": 1
+}

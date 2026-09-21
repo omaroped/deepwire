@@ -1,0 +1,9 @@
+{
+  "state": {
+    "cameraHintDismissed": true,
+    "tiltHintDismissed": false,
+    "defaultSpeed": 1.5,
+    "defaultMode": "loop"
+  },
+  "version": 1
+}

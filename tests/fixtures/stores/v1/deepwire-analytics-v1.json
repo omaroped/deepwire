@@ -1,0 +1,26 @@
+{
+  "state": {
+    "conceptOpens": {
+      "tls": 1,
+      "dr-battery": 1
+    },
+    "quizAttempts": {},
+    "quizPasses": {},
+    "moduleSeconds": {
+      "networking": 0,
+      "robotics": 0,
+      "python": 0,
+      "drones": 0
+    },
+    "tutorSessions": 1,
+    "tutorAsks": 3,
+    "daily": {
+      "2026-09-21": {
+        "minutes": 0,
+        "concepts": 2,
+        "quizzes": 0
+      }
+    }
+  },
+  "version": 1
+}

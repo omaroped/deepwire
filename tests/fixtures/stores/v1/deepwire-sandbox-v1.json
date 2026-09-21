@@ -1,0 +1,10 @@
+{
+  "state": {
+    "params": {
+      "dr-battery": {
+        "cells": 4
+      }
+    }
+  },
+  "version": 1
+}

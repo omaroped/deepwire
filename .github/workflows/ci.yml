@@ -1,6 +1,13 @@
 name: CI
 
 # ============================================================
+#   GUARD (S167): changed this graph? CHANGE THE DIAGRAM —
+#   docs/adr/0010-ci-topology.md §Decision (mermaid). The ADR carries
+#   the revisit triggers; the diagram is the cheapest drift alarm ever
+#   built. Also re-prove the naming schema (S165) and the summary bot
+#   needs-list (S133) when adding/removing jobs.
+# ============================================================
+# ============================================================
 #   DeepWire عربي — CI job graph (W1-1E: S126–S140)
 #
 #   S126  build ONCE, then `contracts` runs as its OWN parallel

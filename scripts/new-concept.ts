@@ -31,6 +31,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { buildChecklist } from "./lib/checklist";
 
 /* ---------- CLI ---------- */
 const argv = process.argv.slice(2);
@@ -50,7 +51,7 @@ if (!MODULE || !ID) {
   process.exit(2);
 }
 
-const MODULE_IDS = ["networking", "robotics", "python"] as const;
+const MODULE_IDS = ["networking", "robotics", "python", "drones"] as const;
 if (!MODULE_IDS.includes(MODULE as (typeof MODULE_IDS)[number])) {
   console.error(`✗ unknown module "${MODULE}" — expected one of ${MODULE_IDS.join(", ")}`);
   process.exit(2);
@@ -71,8 +72,9 @@ const modAccent: Record<string, string> = {
   networking: "var(--mod-networking)",
   robotics: "var(--mod-robotics)",
   python: "var(--mod-python)",
+  drones: "var(--mod-drones)",
 };
-const modDwg: Record<string, string> = { networking: "NET", robotics: "RB", python: "PY" };
+const modDwg: Record<string, string> = { networking: "NET", robotics: "RB", python: "PY", drones: "DR" };
 const DWG_NO = "NEW";
 
 const TITLE = flags["title"] ?? `مفهوم جديد: ${ID}`;
@@ -88,6 +90,8 @@ const toCreate = [
   SRC(`components/animations/ambient/${MODULE}/${ID}-loop.tsx`),
   SRC(`content/quizzes/generated/${ID}.ts`),
   path.join(ROOT, "contracts", `${ID}.json`),
+  path.join(ROOT, "contracts", `${ID}.menu.md`), // S171: clause-menu digest, pre-filtered by module (a .md sidecar — both contract tools glob *.json only)
+  path.join(ROOT, "docs", "checklists", `${ID}.md`), // S171: the per-concept checklist (nine artifacts + polish list)
 ];
 const existing = toCreate.filter((p) => fs.existsSync(p));
 if (existing.length) {
@@ -454,13 +458,59 @@ const contractFile = `{
 }
 `;
 
+/* ============================================================
+   7 — S171: the clause menu, pre-filtered by module.
+   contracts/clause-menu.json was authored from the drones scenes
+   (S073) — for a drones concept every archetype applies; for
+   other modules the digest carries the honest note + the
+   planAliases bridge. Emitted as a .md sidecar beside the
+   contract so the process starts at assembly, not a blank page.
+   ============================================================ */
+function buildMenuDigest(module: string): string {
+  const menuPath = path.join(ROOT, "contracts", "clause-menu.json");
+  const menu = JSON.parse(fs.readFileSync(menuPath, "utf8")) as {
+    archetypes: Array<{ id: string; scenes: string[]; essence: string; templates: unknown[] }>;
+    meta: { planAliases?: Record<string, string> };
+  };
+  const isDrones = module === "drones";
+  const applicable = isDrones
+    ? menu.archetypes
+    : menu.archetypes.filter((a) => a.scenes.some((s) => s.startsWith(`${module.slice(0, 2)}-`)));
+  const lines: string[] = [];
+  lines.push(`# Clause menu — pre-filtered for \`${module}\` (S171 sidecar for contracts/${ID}.json)`);
+  lines.push("");
+  if (isDrones) {
+    lines.push(`Authored from the 17 drones scenes (S073) — ALL ${menu.archetypes.length} archetypes apply. Authoring is assembly: fill every {hole} from the audit text dump (docs/contracts-guide.md §6) — never retype.`);
+  } else {
+    lines.push(`HONEST NOTE: clause-menu.json was authored from the drones scenes (S073); no ${module}-specific archetypes exist yet. The menu grows when ${module} contracts are authored — until then author from docs/contracts-guide.md §clause-kinds and record reusable archetypes back into clause-menu.json (that is how the menu stays one source).`);
+  }
+  lines.push("");
+  for (const a of applicable) {
+    lines.push(`## ${a.id}`);
+    lines.push(`- scenes: ${a.scenes.join(", ")}`);
+    lines.push(`- essence: ${a.essence}`);
+    lines.push(`- template[0]: \`${JSON.stringify(a.templates[0])}\``);
+    lines.push("");
+  }
+  if (menu.meta.planAliases) {
+    lines.push("## planAliases (course-plan name → menu archetype)");
+    lines.push("");
+    for (const [k, v] of Object.entries(menu.meta.planAliases)) lines.push(`- ${k} → ${v}`);
+    lines.push("");
+  }
+  return lines.join("\n");
+}
+
 /* ---------- write new files ---------- */
 fs.mkdirSync(path.dirname(toCreate[4]), { recursive: true });
+fs.mkdirSync(path.dirname(toCreate[7]), { recursive: true });
+const written = [contentFile, sceneFile, labelsFile, loopFile, quizFile, contractFile, buildMenuDigest(MODULE), buildChecklist({ id: ID, module: MODULE, title: TITLE })];
 for (let i = 0; i < toCreate.length; i++) {
-  const content = [contentFile, sceneFile, labelsFile, loopFile, quizFile, contractFile][i];
-  fs.writeFileSync(toCreate[i], content);
+  if (written[i] === "") continue; // placeholder slots
+  fs.writeFileSync(toCreate[i], written[i]);
   console.log(`✓ created ${path.relative(ROOT, toCreate[i])}`);
 }
+console.log(`✓ S171: contract sidecar (clause menu, ${MODULE}-filtered) + checklist written; golden-capture command inside the checklist`);
 
 /* ---------- patch registries ---------- */
 
@@ -567,14 +617,21 @@ run(["bun", "run", "search:gen"], "search:gen");
 console.log(`
 Concept "${ID}" scaffolded into ${MODULE}.
 
-Next steps (the machine handles the wiring; you author):
+S171 outputs:
+  · contract template      contracts/${ID}.json
+  · clause-menu sidecar    contracts/${ID}.menu.md   (pre-filtered for ${MODULE})
+  · per-concept checklist  docs/checklists/${ID}.md  (nine artifacts + polish list)
+
+Next steps (the machine handles the wiring; you author — the checklist IS the process):
   1. Replace placeholder prose in src/content/${MODULE}/${ID}.ts
   2. Build the real scene (src/components/animations/${MODULE}/${ID}-scene.tsx)
      and ambient loop (…/ambient/${MODULE}/${ID}-loop.tsx) — keep \`const DUR\`.
-  3. Author the teaching contract: contracts/${ID}.json
+  3. Author the teaching contract: contracts/${ID}.json (menu sidecar beside it)
   4. bun run lint && bunx tsc --noEmit -p tsconfig.ci.json
   5. bun run build && node tests/audit/run-audit.mjs --concepts=${ID}
   6. node tests/contracts/run-contracts.mjs --concepts=${ID}
-  7. node scripts/visual-capture.mjs --concepts=${ID}   (goldens)
+  7. Golden capture (the command the checklist carries):
+       node scripts/visual-capture.mjs --concepts=${ID}
+     then regress; promotion only via --promote --reason "…" --tag …
   8. Author real quiz questions in src/content/quizzes/generated/${ID}.ts
 `);

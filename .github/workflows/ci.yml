@@ -81,6 +81,10 @@ jobs:
     outputs:
       modules_json: ${{ steps.modules.outputs.json }}
     steps:
+      - name: "⏱ clock (S133)"
+        id: clock
+        run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v4
 
       - uses: oven-sh/setup-bun@v2
@@ -128,6 +132,24 @@ jobs:
           path: .next/standalone/
           retention-days: 7
 
+      - name: Gate report (S133)
+        if: always()
+        env:
+          GATE: build
+          START: ${{ steps.clock.outputs.start }}
+        run: |
+          mkdir -p gate-reports
+          NOW=$(date +%s); DUR=$((NOW - ${START:-$NOW}))
+          printf '{"gate":"%s","status":"%s","duration_s":%s,"counts":{}}' "$GATE" "${{ job.status }}" "$DUR" > "gate-reports/$GATE.json"
+
+      - name: Upload gate report (S133)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-report-build
+          path: gate-reports/
+          retention-days: 1
+
   # ------------------------------------------------------------
   # contracts — THE SEMANTIC TRUTH GATE, now parallel + sharded
   # (S126). Four matrix jobs run simultaneously, one per module,
@@ -150,6 +172,10 @@ jobs:
       matrix:
         module: ${{ fromJson(needs.build.outputs.modules_json) }}
     steps:
+      - name: "⏱ clock (S133)"
+        id: clock
+        run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v4
 
       - uses: oven-sh/setup-bun@v2
@@ -191,6 +217,24 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+      - name: Gate report (S133)
+        if: always()
+        env:
+          GATE: contracts-${{ matrix.module }}
+          START: ${{ steps.clock.outputs.start }}
+        run: |
+          mkdir -p gate-reports
+          NOW=$(date +%s); DUR=$((NOW - ${START:-$NOW}))
+          printf '{"gate":"%s","status":"%s","duration_s":%s,"counts":{}}' "$GATE" "${{ job.status }}" "$DUR" > "gate-reports/$GATE.json"
+
+      - name: Upload gate report (S133)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-report-contracts-${{ matrix.module }}
+          path: gate-reports/
+          retention-days: 1
+
   # ------------------------------------------------------------
   # scanners — THE FAST TRIO (S128). Each scanner has already caught
   # a real production-crash class (lazy-registry drift, SMIL seam
@@ -203,6 +247,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: "⏱ clock (S133)"
+        id: clock
+        run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v4
 
       - uses: oven-sh/setup-bun@v2
@@ -230,6 +278,24 @@ jobs:
         # at the artifact's chunk tree explicitly.
         run: bun scripts/scan-swc-temps.mjs .next/standalone/.next/static/chunks
 
+      - name: Gate report (S133)
+        if: always()
+        env:
+          GATE: scanners
+          START: ${{ steps.clock.outputs.start }}
+        run: |
+          mkdir -p gate-reports
+          NOW=$(date +%s); DUR=$((NOW - ${START:-$NOW}))
+          printf '{"gate":"%s","status":"%s","duration_s":%s,"counts":{}}' "$GATE" "${{ job.status }}" "$DUR" > "gate-reports/$GATE.json"
+
+      - name: Upload gate report (S133)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-report-scanners
+          path: gate-reports/
+          retention-days: 1
+
   # ------------------------------------------------------------
   # audit — the deterministic full-catalog scene audit (S127:
   # artifact diet — downloads the ONE build, never rebuilds).
@@ -247,6 +313,10 @@ jobs:
     env:
       AUDIT_BASE_URL: http://localhost:3100
     steps:
+      - name: "⏱ clock (S133)"
+        id: clock
+        run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v4
 
       - uses: oven-sh/setup-bun@v2
@@ -284,6 +354,24 @@ jobs:
           path: tests/audit/reports/
           retention-days: 14
 
+      - name: Gate report (S133)
+        if: always()
+        env:
+          GATE: audit
+          START: ${{ steps.clock.outputs.start }}
+        run: |
+          mkdir -p gate-reports
+          NOW=$(date +%s); DUR=$((NOW - ${START:-$NOW}))
+          printf '{"gate":"%s","status":"%s","duration_s":%s,"counts":{}}' "$GATE" "${{ job.status }}" "$DUR" > "gate-reports/$GATE.json"
+
+      - name: Upload gate report (S133)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-report-audit
+          path: gate-reports/
+          retention-days: 1
+
   # ------------------------------------------------------------
   # labs — S131. 184 lab states (network/python/robotics + tutor)
   # with REAL Pyodide execution, as an independent job. Pyodide
@@ -297,6 +385,10 @@ jobs:
     env:
       AUDIT_BASE_URL: http://localhost:3100
     steps:
+      - name: "⏱ clock (S133)"
+        id: clock
+        run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v4
 
       - uses: oven-sh/setup-bun@v2
@@ -334,6 +426,24 @@ jobs:
           path: tests/audit/reports/
           retention-days: 14
 
+      - name: Gate report (S133)
+        if: always()
+        env:
+          GATE: labs
+          START: ${{ steps.clock.outputs.start }}
+        run: |
+          mkdir -p gate-reports
+          NOW=$(date +%s); DUR=$((NOW - ${START:-$NOW}))
+          printf '{"gate":"%s","status":"%s","duration_s":%s,"counts":{}}' "$GATE" "${{ job.status }}" "$DUR" > "gate-reports/$GATE.json"
+
+      - name: Upload gate report (S133)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-report-labs
+          path: gate-reports/
+          retention-days: 1
+
   # ------------------------------------------------------------
   # offline — S132. The platform's offline PROMISE, proven against
   # the real built artifact: the service worker must cache the
@@ -349,6 +459,10 @@ jobs:
     env:
       AUDIT_BASE_URL: http://localhost:3100
     steps:
+      - name: "⏱ clock (S133)"
+        id: clock
+        run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v4
 
       - uses: oven-sh/setup-bun@v2
@@ -381,6 +495,24 @@ jobs:
       - name: Pyodide offline execution
         run: bun run test:pyodide-offline
 
+      - name: Gate report (S133)
+        if: always()
+        env:
+          GATE: offline
+          START: ${{ steps.clock.outputs.start }}
+        run: |
+          mkdir -p gate-reports
+          NOW=$(date +%s); DUR=$((NOW - ${START:-$NOW}))
+          printf '{"gate":"%s","status":"%s","duration_s":%s,"counts":{}}' "$GATE" "${{ job.status }}" "$DUR" > "gate-reports/$GATE.json"
+
+      - name: Upload gate report (S133)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-report-offline
+          path: gate-reports/
+          retention-days: 1
+
   # ------------------------------------------------------------
   # bundle-budget — S129. Warn at 190, fail at 200, report the
   # DELTA against the committed baseline. The comment is idempotent
@@ -394,6 +526,10 @@ jobs:
       contents: read
       pull-requests: write
     steps:
+      - name: "⏱ clock (S133)"
+        id: clock
+        run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v4
 
       - uses: oven-sh/setup-bun@v2
@@ -448,4 +584,79 @@ jobs:
             gh api "repos/${REPO}/issues/${PR}/comments" \
               --method POST -f body="$BODY" > /dev/null
             echo "comment created"
+          fi
+
+      - name: Gate report (S133)
+        if: always()
+        env:
+          GATE: bundle-budget
+          START: ${{ steps.clock.outputs.start }}
+        run: |
+          mkdir -p gate-reports
+          NOW=$(date +%s); DUR=$((NOW - ${START:-$NOW}))
+          printf '{"gate":"%s","status":"%s","duration_s":%s,"counts":{}}' "$GATE" "${{ job.status }}" "$DUR" > "gate-reports/$GATE.json"
+
+      - name: Upload gate report (S133)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-report-bundle-budget
+          path: gate-reports/
+          retention-days: 1
+
+  # ------------------------------------------------------------
+  # summary — S133: THE GATE-SUMMARY BOT. One idempotent PR comment
+  # (HTML marker <!-- gates-bot -->) that delivers TRIAGE, not just
+  # status: red first, cancelled renders "— skipped" (red must mean
+  # FAILED, always), the failing gate's runbook first three lines
+  # inlined, artifact links on every row. Minimal permissions —
+  # the built-in token, comments scope only. NO [skip-gates] token
+  # exists in this repo: every path to merge passes the gates.
+  # Presentation laws chaos-tested in tests/gate-summary.test.mjs.
+  # ------------------------------------------------------------
+  summary:
+    needs: [build, scanners, contracts, audit, labs, offline, bundle-budget]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect gate reports
+        uses: actions/download-artifact@v4
+        with:
+          pattern: gate-report-*
+          merge-multiple: true
+          path: gate-reports/
+
+      - name: Render the summary
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: |
+          node scripts/gate-summary.mjs \
+            --dir gate-reports \
+            --needs "$NEEDS_JSON" \
+            --artifacts-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}#artifacts" \
+            --out comment.md
+          cat comment.md
+
+      - name: Post the summary (idempotent — one thread, updated in place)
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          BODY="$(cat comment.md)"
+          FOUND=$(gh api "repos/${REPO}/issues/${PR}/comments" --paginate \
+            --jq '.[] | select(.body | startswith("<!-- gates-bot -->")) | .id' | head -1)
+          if [ -n "$FOUND" ]; then
+            gh api "repos/${REPO}/issues/comments/${FOUND}" --method PATCH -f body="$BODY" > /dev/null
+            echo "summary comment ${FOUND} updated in place"
+          else
+            gh api "repos/${REPO}/issues/${PR}/comments" --method POST -f body="$BODY" > /dev/null
+            echo "summary comment created"
           fi

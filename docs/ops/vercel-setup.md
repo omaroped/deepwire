@@ -51,3 +51,20 @@ Decision box (fill at DNS):
 
 Continue with S189–S193 in order (project wiring is already committed; the
 first deploy is the S200 war room, runbook at `docs/ops/deploy-runbook.md`).
+
+## S193 — Domain apply (🧑, after S188 propagation)
+
+1. Vercel project → Settings → Domains → add apex + `www`.
+2. Set **www → apex redirect** (301) in the domain settings — one canonical host
+   or every share card splits its equity.
+3. Wait for certificate issuance (Let's Encrypt via Vercel; CAA already limits
+   issuers per S188). Verify: `curl -sI https://<domain>` shows a valid chain
+   and HTTP→HTTPS.
+4. **HTTPS verified, HSTS deliberately STAGED** (S208): HSTS arrives only after
+   a week of confident HTTPS — a premature HSTS header is a lockout you cannot
+   recall.
+
+```
+Decision box (fill at apply):
+  date: ______  redirect live: yes  cert issued: yes  HSTS: NOT YET (staged S208)
+```

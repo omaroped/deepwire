@@ -6,6 +6,13 @@ import { moduleOfConcept } from "@/content/modules";
 import type { ExplainRequestBody, ExplainResponseBody, TutorTurn } from "@/lib/tutor/types";
 import type { BilingualConcept, GuidedStep } from "@/content/types";
 
+/* S203 — the tutor function runs long (streamed multi-turn explanations);
+ * the platform default (10 s on Vercel hobby) kills it mid-thought.
+ * maxDuration 60 s covers the S187 plan check ("tutor needs > 45 s");
+ * runtime = nodejs (kept at the existing export below — the SDK needs
+ * node APIs that edge cannot provide). */
+export const maxDuration = 60;
+
 /* ============================================================
    M76 — /api/explain : the Arabic-first AI tutor adapter.
 

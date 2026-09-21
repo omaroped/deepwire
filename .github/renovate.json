@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommits", ":semanticCommitScope(deps)"],
+  "timezone": "Europe/Berlin",
+  "schedule": ["weekly"],
+  "rangeStrategy": "pin",
+  "lockFileMaintenance": { "enabled": true, "schedule": ["monthly"] },
+  "packageRules": [
+    { "matchUpdateTypes": ["patch", "minor"], "groupName": "all patch+minor", "automerge": false },
+    { "matchUpdateTypes": ["major"], "groupName": null, "labels": ["major"], "automerge": false },
+    { "matchPackageNames": ["next", "react", "react-dom", "playwright", "@playwright/test"], "automerge": false, "labels": ["rendering-critical"], "description": "S157/ADR-0008: these ARE the rendering environment — a bump is an image-version event" }
+  ],
+  "automerge": true,
+  "automergeType": "pr",
+  "platformAutomerge": true,
+  "description": "S169: automerge ONLY when every required check is green (platformAutomerge honors branch protection — the quality system governs its own supply chain). First automerge observation rides S041 (no remote yet)."
+}

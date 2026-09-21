@@ -508,6 +508,12 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      # S144 — shard invariants run in the audit job: the matrix legs are
+      # about to slice the catalog, so the union/disjoint contract is
+      # re-proven on the exact manifest being shipped.
+      - name: Shard invariants (S144)
+        run: node tests/audit/shard.test.mjs
+
       - name: Cache hit-rate (S143)
         env:
           BUN_HIT: ${{ steps.bun-cache.outputs.cache-hit }}

@@ -18,6 +18,7 @@
      node tests/audit/run-audit.mjs                 # bespoke concepts
      node tests/audit/run-audit.mjs --all           # all 45 (incl. storyboard fallbacks)
      node tests/audit/run-audit.mjs --concepts=dns,tls
+     node tests/audit/run-audit.mjs --shard=2/4        # deterministic slice (S144)
    Env:
      AUDIT_BASE_URL (default http://localhost:3000)
    ============================================================ */
@@ -27,6 +28,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { shardOf, parseShardFlag } from "./shard.mjs";
 import { execSync, execFileSync } from "node:child_process";
 
 const require = createRequire(import.meta.url);
@@ -56,9 +58,25 @@ const MANIFEST = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
 const ALL_CONCEPTS = MANIFEST.concepts.map((c) => c.id);
 const STEP_COUNTS = Object.fromEntries(MANIFEST.concepts.map((c) => [c.id, c.steps]));
 
-const CONCEPTS = flag("concepts")
+let CONCEPTS = flag("concepts")
   ? val("concepts").split(",").map((s) => s.trim()).filter(Boolean)
   : ALL_CONCEPTS;
+
+/* S144 — deterministic sharding: membership is sha256(id) mod N (see
+   shard.mjs). Composable with --concepts (a sliced+sharded run audits
+   the intersection — the merge job's expected-state math accounts for
+   the slice via the report's shard + concepts fields). */
+let SHARD = null;
+if (flag("shard")) {
+  let parsed;
+  try { parsed = parseShardFlag(val("shard", "")); }
+  catch (e) { console.error(`✗ ${e.message}`); process.exit(2); }
+  const before = CONCEPTS.length;
+  CONCEPTS = CONCEPTS.filter((id) => shardOf(id, parsed.N) === parsed.i);
+  SHARD = { index: parsed.i, total: parsed.N, concepts: CONCEPTS.length, of: before };
+  console.log(`  shard ${parsed.i}/${parsed.N}: ${CONCEPTS.length}/${before} concepts (sha256 mod N — deterministic across machines)`);
+  if (CONCEPTS.length === 0) console.warn(`  ⚠ shard ${parsed.i}/${parsed.N} is EMPTY (legal; the merge job's union math will surface it)`);
+}
 
 /* --all is accepted for backward compatibility (the manifest now
    always supplies the full 45-concept list; default = all) */
@@ -225,18 +243,21 @@ let COMMIT = "nogit";
 try { COMMIT = execSync("git rev-parse HEAD", { cwd: path.join(__dirname, "..", "..") }).toString().trim(); } catch {}
 
 const result = violations.length === 0 ? "pass" : "fail";
-const dirName = `audit-${ts()}-${COMMIT.slice(0, 7)}-${result}`;
+/* S144: shard identity in the dir name — two shards finishing in the same
+   second used to collide into ONE dir (the second silently overwrote the
+   first: real catch on the first 4-shard live run). */
+const dirName = `audit-${ts()}${SHARD ? `-s${SHARD.index}of${SHARD.total}` : ""}-${COMMIT.slice(0, 7)}-${result}`;
 const reportDir = path.join(__dirname, "reports", dirName);
 fs.mkdirSync(reportDir, { recursive: true });
 
 const jsonPath = path.join(reportDir, "report.json");
-fs.writeFileSync(jsonPath, JSON.stringify({ generatedAt: new Date().toISOString(), commit: COMMIT, baseUrl: BASE_URL, concepts: CONCEPTS, langs: LANGS, stepT: STEP_TS, loopPhases: `${LOOP_PHASE_STEP}s×full-period`, totalStates: total, durationSec: Number(secs), violationCount: violations.length, byType, violations }, null, 2));
+fs.writeFileSync(jsonPath, JSON.stringify({ generatedAt: new Date().toISOString(), commit: COMMIT, baseUrl: BASE_URL, shard: SHARD, concepts: CONCEPTS, langs: LANGS, stepT: STEP_TS, loopPhases: `${LOOP_PHASE_STEP}s×full-period`, totalStates: total, durationSec: Number(secs), violationCount: violations.length, byType, violations }, null, 2));
 
 const lines = [];
 lines.push(`# M15 Deterministic Audit Report`);
 lines.push(``);
 lines.push(`- generated: ${new Date().toISOString()}`);
-lines.push(`- concepts: ${CONCEPTS.join(", ")}`);
+lines.push(`- concepts: ${CONCEPTS.join(", ")}${SHARD ? ` (shard ${SHARD.index}/${SHARD.total})` : ""}`);
 lines.push(`- languages: ${LANGS.join(", ")}`);
 lines.push(`- guided state space: steps × stepT ∈ {${STEP_TS.join(", ")}}`);
 lines.push(`- loop SMIL phases: 0→full period @ ${LOOP_PHASE_STEP}s (per-concept loopPeriodSec)`);
@@ -287,7 +308,7 @@ console.log(`══════════════════════�
 /* ADR-0001 / S018: LATEST.json pointer — consumers read the pointer, never glob. */
 fs.writeFileSync(
   path.join(__dirname, "reports", "LATEST.json"),
-  JSON.stringify({ type: "audit", dir: dirName, commit: COMMIT, states: total, violations: violations.length, durationSec: Number(secs), generatedAt: new Date().toISOString() }, null, 2)
+  JSON.stringify({ type: "audit", dir: dirName, commit: COMMIT, shard: SHARD, states: total, violations: violations.length, durationSec: Number(secs), generatedAt: new Date().toISOString() }, null, 2)
 );
 
 /* S016: rotation as the runner's final step (chores attached to rituals survive). */

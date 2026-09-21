@@ -41,7 +41,8 @@
     "contracts:lint": "node scripts/contracts-lint.mjs",
     "visual:glyph": "node scripts/glyph-ruler.mjs",
     "visual:lint-goldens": "node scripts/visual-goldens-lint.mjs",
-    "workflows:lint": "bash scripts/workflow-lint.sh"
+    "workflows:lint": "bash scripts/workflow-lint.sh",
+    "audit:shard-test": "node tests/audit/shard.test.mjs"
   },
   "dependencies": {
     "@monaco-editor/react": "4.7.0",

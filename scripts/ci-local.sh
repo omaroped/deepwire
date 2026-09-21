@@ -113,6 +113,8 @@ job_visual() {
 
 job_audit() {
   [[ -f .next/standalone/server.js ]] || { echo "no build — run: ci-local.sh build"; exit 2; }
+  log "shard invariants (S144 — union/disjoint/goldens, no server needed)"
+  node tests/audit/shard.test.mjs || die "shard invariants"
   start_server
   log "audit — full catalog, workers=2 (LONG)"
   AUDIT_BASE_URL=http://localhost:3100 node tests/audit/run-audit.mjs --all --workers=2 || die "audit"

@@ -152,7 +152,7 @@
 
 | Claim | Value | Producer / report directory | Date |
 |---|---|---|---|
-| Teaching contracts verified | 62/62 concepts · 517/517 clauses PASS | `tests/contracts/run-contracts.mjs` → `tests/contracts/reports/contracts-20260921-215308/` (report.json + report.md) | 2026-09-21 |
+| Teaching contracts verified | 62/62 concepts · 517/517 clauses PASS | `tests/contracts/run-contracts.mjs` → `tests/contracts/reports/canonical/` (report.json + report.md, S177 canonical run contracts-20260921-215308: 62/62 · 517/517) | 2026-09-21 |
 | Deterministic scene audit (canonical) | 8,928 states · 0 violations | `tests/audit/run-audit.mjs --all` → `tests/audit/reports/canonical/701205c/` (report.json + MANIFEST.sha256) | 2026-09-19 |
 | Visual goldens (the 2,232) | 2,232 PNGs · 62 concept dirs · 9 frames/concept (guided-0..4 + loop-0..3 ×1 theme/lang set per S104 schema) | `scripts/visual-capture.mjs` → `tests/visual/goldens/` (131 MB, completeness-linted by `scripts/visual-goldens-lint.mjs`) | 2026-09-21 |
 | Visual regression (drift) | 0 drift, max noise 0.000% on the D-023 recovery triptych | `scripts/visual-regress.mjs` → `tests/visual/reports/regress-check-*.json` | 2026-09-21 |

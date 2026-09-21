@@ -183,12 +183,33 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       modules_json: ${{ steps.modules.outputs.json }}
+      audit_concepts: ${{ steps.strategy.outputs.concepts }}
+      audit_mode: ${{ steps.strategy.outputs.mode }}
+      audit_sampled: ${{ steps.strategy.outputs.sampled }}
     steps:
       - name: "⏱ clock (S133)"
         id: clock
         run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (S141 pin)
+        with:
+          fetch-depth: 0 # S151: the PR strategy needs the merge-base diff
+
+      # S151 — the PR audit strategy: changed ∪ seeded stratified sample;
+      # full when the toolkit/player/audit machinery moved (or fail-open).
+      # On non-PR events the step is skipped and outputs are EMPTY —
+      # the audit job treats empty as FULL (fail-open by construction).
+      - name: PR audit strategy (S151)
+        id: strategy
+        if: github.event_name == 'pull_request'
+        run: |
+          git diff --name-only "${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}" > /tmp/pr-paths.txt
+          echo "changed paths: $(wc -l < /tmp/pr-paths.txt)"
+          node scripts/pr-audit-strategy.mjs \
+            --pr "${{ github.event.pull_request.number }}" \
+            --paths-file /tmp/pr-paths.txt \
+            --out "$GITHUB_OUTPUT" > /tmp/pr-audit-comment.md
+          cat /tmp/pr-audit-comment.md >> "$GITHUB_STEP_SUMMARY"
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0 (S141 pin)
         with:
@@ -558,7 +579,21 @@ jobs:
         # --workers=2: the proven memory-stable configuration (the default
         # 4 Chromium workers can OOM 7GB shared runners); direct node call
         # so the flags are guaranteed to reach the script.
-        run: node tests/audit/run-audit.mjs --all --shard=${{ matrix.shard }}/4 --workers=2
+        # S151: on PRs the strategy narrows the run to changed ∪ seeded
+        # sample (audit_concepts from the build job); EMPTY on main/nightly
+        # means the FULL catalog — fail-open by construction. A sampled
+        # slice is annotated so its report can never claim the full proof.
+        run: |
+          FLAGS="--all --shard=${{ matrix.shard }}/4 --workers=2"
+          if [ -n "${{ needs.build.outputs.audit_concepts }}" ]; then
+            FLAGS="--concepts=${{ needs.build.outputs.audit_concepts }} --shard=${{ matrix.shard }}/4 --workers=2"
+          fi
+          if [ "${{ needs.build.outputs.audit_sampled }}" = "true" ]; then
+            FLAGS="$FLAGS --sampled"
+          fi
+          echo "audit flags: $FLAGS"
+          # shellcheck disable=SC2086 — FLAGS is word-split on purpose
+          node tests/audit/run-audit.mjs $FLAGS
 
       - name: Upload audit reports (shard ${{ matrix.shard }})
         if: always()
@@ -596,7 +631,7 @@ jobs:
   # verdict: the artifact that may honestly say "all states proven".
   # ------------------------------------------------------------
   audit-merge:
-    needs: audit
+    needs: [build, audit] # build's strategy outputs are consumed below (S151)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -636,7 +671,15 @@ jobs:
           merge-multiple: true
 
       - name: The merge gate (S145)
-        run: node scripts/audit-merge.mjs --shards=4
+        # S151: on a PR slice the expected-state math must mirror the slice
+        # (MERGE_CONCEPTS), and the sampled annotation rides through.
+        run: |
+          ARGS="--shards=4"
+          if [ -n "${{ needs.build.outputs.audit_concepts }}" ]; then
+            export MERGE_CONCEPTS="${{ needs.build.outputs.audit_concepts }}"
+          fi
+          echo "merge args: $ARGS (concepts=${MERGE_CONCEPTS:-full})"
+          node scripts/audit-merge.mjs $ARGS
 
       # S150 — provable slicing: run the real audit on a pinned 2-concept
       # slice against the standalone build and assert the report is EXACTLY

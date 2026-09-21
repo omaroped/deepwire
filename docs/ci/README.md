@@ -1,0 +1,55 @@
+# CI — DeepWire عربي gate graph
+
+> The on-call reads a TABLE, not YAML. Everything below is wired in
+> `.github/workflows/ci.yml` (workflow `CI`) + `title-lint.yml`.
+> Durations are reference figures from the 2026-09-21 local verification
+> runs on the real build (shared runners run ~2× slower than the
+> reference machine — the leashes in ci.yml already account for that).
+
+## The one graph
+
+```
+build ─┬→ contracts (matrix ×4: networking·robotics·python·drones)
+       ├→ scanners        ├→ audit
+       ├→ labs            ├→ offline
+       ├→ bundle-budget   └→ summary (always — reports on the rest)
+```
+
+**ONE build in the graph** (S127). Every downstream job downloads
+`build-standalone` and boots it on `:3100` — nobody rebuilds.
+
+## The table
+
+| job | gate (what it proves) | reference duration | leash | what a FAILURE means | runbook |
+|---|---|---|---|---|---|
+| `build` | lint + typecheck + the ONE build; emits the module matrix DERIVED from the canonical registry | 4–6 min | — | compile-class regression; SWC codegen suspect if scanners passed | [build](runbooks/build.md) |
+| `scanners` | trio: lazy-registry sync · SMIL choreography law · SWC orphan tempvars (built chunks) | < 1 min | 5 min | a REAL production-crash-class finding — never a retry | [scanners](runbooks/scanners.md) |
+| `contracts (×4)` | 517 teaching clauses probed against the live DOM, AR+EN, per module | ~5 min/leg | 20 min | an animation stopped TEACHING something — clause carries measured evidence | [contracts](runbooks/contracts.md) |
+| `audit` | full-catalog deterministic scene audit (bounds, text-overlap, page-errors, AR+EN, workers=2) | 27–68 min | 100 min | a label moved >2px, texts overlap, or a page error — never ships | [audit](runbooks/audit.md) |
+| `labs` | 184 lab states with REAL Pyodide execution (runtime ships in-repo) | ~6 min (measured 2026-09-21: 360.9s) | 30 min | a lab broke its state machine or Pyodide execution | [labs](runbooks/labs.md) |
+| `offline` | PWA: SW caches shell, platform boots network-cut; python lab executes real CPython offline | ~3 min | 15 min | the offline promise broke (SW precache vs routes) | [offline](runbooks/offline.md) |
+| `bundle-budget` | initial-route JS: warn >190 KB, fail >200 KB, reported as a DELTA vs `docs/perf/bundle-baseline.json` (baseline 189.61 KB, 2026-09-21) | ~2 min | 10 min | an unexplained chunk grew — dependency leak until proven otherwise | [bundle-budget](runbooks/bundle-budget.md) |
+| `summary` | the gates-bot: ONE idempotent PR comment, red first, runbook triage inlined; never required | < 1 min | 5 min | cannot fail the pipeline (it exists to report on failures) | — |
+
+`title-lint / title` — Conventional-Commit + step-id PR titles (S035), 72 chars.
+
+## Laws the graph encodes
+
+- **Red means FAILED. Cancelled means "— skipped".** Never conflated (S133).
+- **fail-fast: false** on the contracts matrix — one flaky module cannot mask
+  the rest (S128).
+- **Concurrency is asymmetric on purpose** — PRs cancel superseded runs;
+  `main` ALWAYS runs to completion (it feeds S138 timings + S129 baseline) (S130).
+- **No `[skip-gates]` token exists.** Every path to merge passes the gates (S133).
+- **Triggers**: every push/PR · nightly 02:17 UTC (off the hour on purpose) ·
+  `workflow_dispatch` for pre-release full runs (S135).
+- **Costs are watched**: durations land in `docs/ops/ci-timings.csv`
+  (`scripts/ci-timings.mjs`); an audit run > 40 min alerts (states grow
+  ≈144 per concept) (S138); weekly cache hygiene in `hygiene.yml` (S140).
+
+## Reproduce locally
+
+`bash scripts/ci-local.sh [job]` — `static`, `build`, `scanners`,
+`contracts MODULE`, `budget`, `smoke`, or no-arg for static+build (S139).
+The local runs exercise the SAME commands the jobs run; "works locally"
+and "works in CI" are the same sentence.

@@ -16,6 +16,7 @@ cd "$(dirname "$0")/.."
 MODE="${1:-local}"
 
 node scripts/workflow-security-lint.mjs
+node scripts/cache-policy-lint.mjs
 
 if ! bash scripts/install-actionlint.sh $([ "$MODE" = "--ci" ] && echo "" || echo "--lazy"); then
     echo "[workflow-lint] FATAL: actionlint provisioning failed" >&2

@@ -342,7 +342,7 @@
 
 - [x] **S141** [CI] 🤖 S — **Least privilege + the factory inspects itself.** Workflow `permissions: contents: read`; third-party actions pinned by commit SHA; Dependabot for actions; `actionlint` on workflow syntax plus a workflow-security lint (the `pull_request_target` danger class). ✅ Lints clean.
 - [x] **S142** [CI] 🤖 M — **Split into jobs:** `static` · `build` (build + budget + smoke, uploads the artifact) · `audit` (matrix) · `labs` · `contracts` · `visual` · `offline` — downstream jobs download the artifact. ✅ Green run with a job graph.
-- [ ] **S143** [CI] 🤖 S — **Caching with documented keys:** `bun-{lockhash}` deps; `nextbuild-{sha}` short-lived; `pyodide-v{pinned}` effectively forever; `.next/cache`, Playwright browsers; hit-rate logged per run (degradation becomes visible instead of mysterious). ✅ Second run's install < 20 s.
+- [x] **S143** [CI] 🤖 S — **Caching with documented keys:** `bun-{lockhash}` deps; `nextbuild-{sha}` short-lived; `pyodide-v{pinned}` effectively forever; `.next/cache`, Playwright browsers; hit-rate logged per run (degradation becomes visible instead of mysterious). ✅ Second run's install < 20 s.
 - [ ] **S144** [CI] 🤖 M — **`run-audit.mjs --shard i/N`:** deterministic assignment by hash(conceptId). ✅ Union of shards = full catalog, intersection empty (unit test).
 - [ ] **S145** [CI] 🤖 M — **Expected-state assertion + merge job:** expected = Σ(50 guided + 2·loopSamples) derived from the manifest; the merge job fails if any shard is missing or the total ≠ expected — a silently skipped shard must be impossible. ✅ Deleting a shard's report fails the merge.
 - [ ] **S146** [CI] 🤖 S — **Isolation:** ephemeral port per shard/worker, no shared temp dirs. ✅ 4 shards run concurrently without collision.

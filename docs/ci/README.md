@@ -18,6 +18,27 @@ build ─┬→ contracts (matrix ×4: networking·robotics·python·drones)
 **ONE build in the graph** (S127). Every downstream job downloads
 `build-standalone` and boots it on `:3100` — nobody rebuilds.
 
+## The cache policy (S143)
+
+Caches speed builds and dependencies; the evidence (audits, contracts,
+goldens, census) regenerates every run, always. Every cache step is
+mechanically governed by `scripts/cache-policy-lint.mjs` (in gates:fast
+via `scripts/workflow-lint.sh`) and every job logs its hit-rate to the
+run summary — degradation becomes VISIBLE instead of mysterious.
+
+| key prefix | path | scope | lifetime policy | why |
+|---|---|---|---|---|
+| `bun-{runner.os}-{bun.lock hash}` | `~/.bun/install/cache` | every job that installs | lockfile-hash: bump = invalidate | install seconds, not minutes |
+| `pw-{runner.os}-{bun.lock hash}` | `~/.cache/ms-playwright` | jobs driving a browser | lockfile-hash | the one heavyweight (~150 MB) |
+| `nextbuild-{runner.os}-{sha}` (restore-keys: sha prefix) | `.next/cache` | build job ONLY | per-SHA primary key — short-lived BY CONSTRUCTION; LRU evicts at 7 days idle | incremental rebuild feed; a fresh commit never directly reuses a stale entry |
+| pyodide runtime | — | — | NO cache — it ships IN-REPO (S131) and rides the artifact | a cache entry for something already versioned in the repo is a second source of truth |
+
+Hit-rate line format: `cache hit-rate: bun=<HIT\|MISS\|none> pw=… nb=…` —
+`none` means the job has no such cache. A cache step without an id, an
+ungoverned key prefix, a browser install without a `pw-` restore, a job
+with caches but no hit-rate step, or a second `nextbuild-` consumer is a
+cache-policy-lint violation, not a review note.
+
 ## The table
 
 | job | gate (what it proves) | reference duration | leash | what a FAILURE means | runbook |

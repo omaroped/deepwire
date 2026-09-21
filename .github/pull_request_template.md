@@ -17,6 +17,28 @@
 - link/quote the gate output and the commit SHA it proves (ADR-0001: a report without a
   SHA is not evidence). Screenshots/VLM frames for visual changes.
 
+## Visual drift review rubric (if goldens drifted — review the WALL, not the diff numbers)
+
+The wall (`node scripts/montage.mjs --base=<base-dir> --head=<head-dir> --out=<sheet-dir>`,
+one sheet per concept, per-frame INDEX badges) is the review artifact. Walk every drifted
+frame and classify:
+
+- [ ] **Label shift only** — text moved within its band, geometry intact → low severity
+- [ ] **Layout break** — overlap, clipping, out-of-bounds, missing element → must fix, never promote
+- [ ] **Theme parity** — did the change render in BOTH paper and terminal? (a change in one
+      theme only is a token/selector bug, not a design)
+- [ ] **Language coherence** — did AR and EN both change coherently? (EN-only or AR-only drift
+      in shared geometry means the scene diverged from the RTL/LTR twin)
+- [ ] **Cross-theme element tracking** — did the same element move in both themes? (an element
+      moving in one theme only is a layout coincidence, not a designed change)
+
+**Graduated approval:** drift caused by the shared toolkit (`shared.tsx`, `kit/`, animation
+primitives, render pipeline) = **2 approvals** (it touches every concept); leaf-scene content
+= **1 approval**. The approval counts the REVIEWED WALL FRAMES, cited by sheet + frame index.
+
+**Promotion:** every promoted frame needs a row in `tests/visual/PROMOTIONS.md` (S114) with a
+tag — `intended-change | toolkit-change | dependency-update`. `unexplained` = the PR fails.
+
 ## Scene checklist (if a guided scene or ambient loop changed)
 
 - [ ] 960×540 stage, no element out of bounds at any audited state

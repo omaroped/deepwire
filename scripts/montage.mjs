@@ -90,15 +90,18 @@ function triptychHtml(concept, names) {
 function conceptHtml(concept, names) {
   if (TRIPTYCH) return triptychHtml(concept, names);
   const cells = [];
-  for (const name of names) {
+  names.forEach((name, i) => {
     const b = BASE && fs.existsSync(path.join(BASE, name + ".png")) ? path.join(BASE, name + ".png") : null;
     const h = HEAD && fs.existsSync(path.join(HEAD, name + ".png")) ? path.join(HEAD, name + ".png") : null;
-    if (!b && !h) continue;
+    if (!b && !h) return;
+    /* S113: per-frame INDEX in every label — a reviewer cites "sheet 12, frame 3",
+       not a 60-character path; the index maps 1:1 to the regress report rows */
+    const idx = `<span class="idx">${String(i + 1).padStart(2, "0")}</span>`;
     const imgs = PAIRED
       ? `<div class="pair"><figure><img src="${fileUrl(b ?? h)}"/><figcaption>base${b ? "" : " (absent)"}</figcaption></figure><figure><img src="${fileUrl(h ?? b)}"/><figcaption>head${h ? "" : " (absent)"}</figcaption></figure></div>`
       : `<figure><img src="${fileUrl(b ?? h)}"/></figure>`;
-    cells.push(`<div class="cell">${imgs}<div class="lbl">${esc(name.split("/").slice(1).join(" · "))}</div></div>`);
-  }
+    cells.push(`<div class="cell">${imgs}<div class="lbl">${idx} ${esc(name.split("/").slice(1).join(" · "))}</div></div>`);
+  });
   return `<!doctype html><html><head><meta charset="utf-8"><style>
     body { margin: 0; background: #fff; font: 11px/1.3 monospace; color: #000; }
     h1 { font: bold 14px monospace; margin: 6px 10px; }
@@ -108,6 +111,7 @@ function conceptHtml(concept, names) {
     figure { margin: 0; }
     .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
     .lbl { padding: 1px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: ltr; }
+    .idx { font-weight: bold; color: #fff; background: #333; padding: 0 3px; margin-right: 2px; }
     figcaption { text-align: center; color: #555; }
   </style></head><body>
   <h1>${esc(concept)}${MODULE ? " · " + esc(MODULE) : ""}${PAIRED ? " · base vs head" : " · contact sheet"}</h1>

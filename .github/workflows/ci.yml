@@ -209,6 +209,10 @@ jobs:
             --pr "${{ github.event.pull_request.number }}" \
             --paths-file /tmp/pr-paths.txt \
             --out "$GITHUB_OUTPUT" > /tmp/pr-audit-comment.md
+          # S153 — the proof-surface annotation: states added/removed +
+          # projected nightly impact, derived from the manifest diff.
+          git show "${{ github.event.pull_request.base.sha }}:tests/audit/concept-manifest.json" > /tmp/base-manifest.json 2>/dev/null || cp tests/audit/concept-manifest.json /tmp/base-manifest.json
+          node scripts/pr-impact.mjs --base /tmp/base-manifest.json >> /tmp/pr-audit-comment.md || true
           cat /tmp/pr-audit-comment.md >> "$GITHUB_STEP_SUMMARY"
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0 (S141 pin)

@@ -1,10 +1,10 @@
 {
   "type": "audit",
-  "dir": "audit-20260921-154447-16c5a14-fail",
-  "commit": "16c5a140ea8e36842ac801d6bcaa4b8321586ba9",
+  "dir": "audit-20260921-173116-4a9f4c6-pass",
+  "commit": "4a9f4c606d20a997a741327edb9ed2dcfc2d43a4",
   "shard": null,
-  "states": 3,
-  "violations": 1,
-  "durationSec": 60.3,
-  "generatedAt": "2026-09-21T15:44:47.009Z"
+  "states": 296,
+  "violations": 0,
+  "durationSec": 157.1,
+  "generatedAt": "2026-09-21T17:31:16.777Z"
 }

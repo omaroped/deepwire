@@ -148,6 +148,13 @@ job_audit_parallel() {
   SHARDS="$N" MERGE_CONCEPTS="${CONCEPTS:-}" MERGE_LANGS=ar MERGE_LOOPMAX=1 job_audit_merge || die "merge after concurrent run"
 }
 
+job_slice_proof() {
+  # S150 — provable slicing: pinned 2-concept live run asserted against the
+  # canonical state math (needs a server; dev :3000 or standalone :3100)
+  log "slice proof — --concepts=dns,tls must produce EXACTLY the derived states"
+  AUDIT_BASE_URL="${AUDIT_BASE_URL:-http://localhost:3000}" node scripts/audit-slice-proof.mjs "$@" || die "slice proof"
+}
+
 job_audit() {
   [[ -f .next/standalone/server.js ]] || { echo "no build — run: ci-local.sh build"; exit 2; }
   log "shard invariants (S144 — union/disjoint/goldens, no server needed)"
@@ -197,6 +204,7 @@ case "${1:-default}" in
   audit-parallel) job_audit_parallel ;;
   visual)    job_visual ;;
   audit-merge) job_audit_merge ;;
+  slice-proof) shift; job_slice_proof "$@" ;;
   labs)      job_labs ;;
   offline)   job_offline ;;
   docker)    job_docker ;;

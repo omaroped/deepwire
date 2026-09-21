@@ -10,9 +10,14 @@ name: CI
 #         canonical MODULES registry (src/content/modules.ts) so
 #         the CI matrix can never drift from the concept truth.
 #
-#   Job graph (S126 …):  build ─┬→ contracts (matrix ×4)
-#                               └→ audit      (S127 converts it
-#                                              to artifact diet)
+#   S127  build once, artifact EVERYWHERE — the graph contains exactly
+#         ONE build job; contracts, audit, labs, offline all download
+#         `build-standalone` and boot it. Building three times per
+#         pipeline is the amateur CI tax — abolished.
+#
+#   Job graph:  build ─┬→ contracts (matrix ×4)
+#                      ├→ audit (+ smoke, labs, budget)
+#                      └→ (offline joins at S132)
 #
 #   Deploy: Vercel (vercel.json) — see AGENTS.md "Launch & packaging
 #   laws". NEXT_PUBLIC_SITE_URL must be set in the Vercel project
@@ -151,11 +156,11 @@ jobs:
           if-no-files-found: ignore
 
   # ------------------------------------------------------------
-  # audit — the deterministic full-catalog scene audit. STILL a
-  # monolith below (its own build) — S127 converts it to the
-  # artifact diet so the graph shows exactly one build.
+  # audit — the deterministic full-catalog scene audit (S127:
+  # artifact diet — downloads the ONE build, never rebuilds).
   # ------------------------------------------------------------
   audit:
+    needs: build
     runs-on: ubuntu-latest
     # 180min: a 2-core shared runner executes the full-catalog scene audit
     # roughly 2x slower than the reference machine (~27min) plus the
@@ -176,17 +181,13 @@ jobs:
       - name: Install Playwright Chromium
         run: bunx playwright install --with-deps chromium
 
-      - name: Build
-        run: bun run build
+      - name: Download build artifact (S127 — one build in the graph)
+        uses: actions/download-artifact@v4
+        with:
+          name: build-standalone
+          path: .next/standalone
 
-      - name: Start production server
-        run: |
-          PORT=3100 NODE_ENV=production nohup bun .next/standalone/server.js > server.log 2>&1 &
-          for i in $(seq 1 30); do
-            if curl -sf http://localhost:3100/ > /dev/null; then echo "server up"; exit 0; fi
-            sleep 1
-          done
-          echo "server failed to boot"; cat server.log; exit 1
+      - uses: ./.github/actions/boot-server
 
       - name: Bundle budget gate (initial JS < 200KB gz)
         run: bun scripts/measure-initial-js.mjs

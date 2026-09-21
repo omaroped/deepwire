@@ -1,0 +1,59 @@
+name: Hygiene
+
+# ============================================================
+#   S140 — Determinism & hygiene guards.
+#
+#   Artifact and cache accumulation is its own reliability problem:
+#   caches poison runs (a stale browser breaks Playwright in ways
+#   that look like flakes — see the flake law, docs/testing.md) and
+#   artifacts eat the storage that real evidence needs.
+#
+#   Weekly, off the hour (03:33 UTC Mondays) + on demand:
+#     • cache-hygiene — evict caches untouched for 14 days
+#     • cost-cap      — the monthly CI cost cap alert (3000 gate-min,
+#                       from scripts/ci-cost-cap.mjs over the timing
+#                       ledger; a WARNING, never red — red means FAILED)
+#
+#   Audit determinism (the standing claim, documented):
+#   the scene audit runs at --workers=2 — the proven memory-stable
+#   configuration. There has been NO cross-worker flakiness at 2.
+#   A violation of that sentence is a P1 bug per the flake law.
+# ============================================================
+
+on:
+  schedule:
+    - cron: "33 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  cache-hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Evict caches untouched for 14 days
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          CUTOFF=$(date -d '14 days ago' --iso-8601=seconds)
+          gh cache list --repo "$REPO" --json id,lastAccessedAt,key \
+            --jq --arg cutoff "$CUTOFF" \
+            '.[] | select(.lastAccessedAt < $cutoff) | "\(.id) \(.key)"' > stale.txt
+          COUNT=$(wc -l < stale.txt)
+          echo "stale caches: $COUNT"
+          while read -r ID KEY; do
+            gh cache delete "$ID" --repo "$REPO" && echo "evicted: $KEY" || echo "eviction failed: $KEY (already gone)"
+          done < stale.txt
+          echo "hygiene done — playwright caches (pw-*) refresh on the bun.lock hash when next needed"
+
+  cost-cap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Monthly CI cost cap (S140)
+        run: node scripts/ci-cost-cap.mjs

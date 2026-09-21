@@ -23,9 +23,12 @@ file it, reproduce it at workers=2, and fix the gate, not the run.
 
 ## Determinism anchors (already encoded, kept honest)
 
-- The scene audit pins `--workers=2` — the proven memory-stable configuration;
-  no cross-worker interference has ever been observed at 2 (S140 documents this
-  as a standing claim — a violation of it is the P1 above).
+- **The workers=2 standing claim (S140):** the scene audit pins
+  `--workers=2` — the proven memory-stable configuration, chosen after the
+  default 4-Chromium-worker pool OOM'd 7 GB shared runners. At 2 workers
+  there has been **no cross-worker flakiness, ever** — this sentence IS the
+  claim. A single run that contradicts it (same SHA, same input, different
+  verdict across workers) is a **P1 bug** and stops releases until explained.
 - The deterministic audit freezes animations (`pauseAnimations` +
   `setCurrentTime`), waits for fonts + settle — same input, same verdict.
 - Generated files (manifest, search index, STATUS) are byte-deterministic;

@@ -63,7 +63,7 @@ const expected = expectedStates(manifest, opts);
 /* locate shard reports: dirName = audit-<ts>-s<i>of<N>-<commit7>-<result> */
 const found = new Map();
 for (const d of fs.readdirSync(reportsDir)) {
-  const m = d.match(/^audit-\d{8}-\d{6}-s(\d+)of(\d+)-([0-9a-f]{7})-(pass|fail)$/);
+  const m = d.match(/^audit-\d{8}-\d{6}-s(\d+)of(\d+)-([0-9a-f]{7})-(pass|fail)(\.\d+(\.\d+)?)?$/); // (\.PID suffix = S146 collision fallback
   if (!m) continue;
   const [, i, dn, c7] = m;
   if (Number(dn) !== N || c7 !== commit) continue;

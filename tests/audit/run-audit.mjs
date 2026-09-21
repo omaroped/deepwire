@@ -244,8 +244,18 @@ const result = violations.length === 0 ? "pass" : "fail";
    second used to collide into ONE dir (the second silently overwrote the
    first: real catch on the first 4-shard live run). */
 const dirName = `audit-${ts()}${SHARD ? `-s${SHARD.index}of${SHARD.total}` : ""}-${COMMIT.slice(0, 7)}-${result}`;
-const reportDir = path.join(__dirname, "reports", dirName);
-fs.mkdirSync(reportDir, { recursive: true });
+/* S146 — exclusive creation: if the dir somehow exists (same-second
+   run in a shared tree), the dir gains a .PID (then .2.PID, …) suffix
+   instead of silently merging with a stranger's report. Sharded and
+   concurrent runs can no longer collide BY CONSTRUCTION. */
+let reportDir = path.join(__dirname, "reports", dirName);
+for (let attempt = 0; ; attempt++) {
+  try { fs.mkdirSync(reportDir); break; }
+  catch (e) {
+    if (e.code !== "EEXIST") throw e;
+    reportDir = `${path.join(__dirname, "reports", dirName)}.${process.pid}${attempt ? `.${attempt}` : ""}`;
+  }
+}
 
 const jsonPath = path.join(reportDir, "report.json");
 fs.writeFileSync(jsonPath, JSON.stringify({ generatedAt: new Date().toISOString(), commit: COMMIT, baseUrl: BASE_URL, shard: SHARD, concepts: CONCEPTS, langs: LANGS, stepT: STEP_TS, loopPhases: `${LOOP_PHASE_STEP}s×full-period`, totalStates: total, durationSec: Number(secs), violationCount: violations.length, byType, violations }, null, 2));

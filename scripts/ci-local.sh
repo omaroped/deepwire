@@ -116,6 +116,34 @@ job_audit_merge() {
   node scripts/audit-merge.mjs --shards="${SHARDS:-4}" ${MERGE_COMMIT:+--commit=$MERGE_COMMIT} ${MERGE_CONCEPTS:+--concepts=$MERGE_CONCEPTS} ${MERGE_LANGS:+--langs=$MERGE_LANGS} ${MERGE_LOOPMAX:+--loopMax=$MERGE_LOOPMAX} || die "audit merge"
 }
 
+job_audit_parallel() {
+  # S146 ACCEPTANCE — 4 shards run CONCURRENTLY without collision.
+  # The plan's isolation clauses, mapped honestly onto this codebase:
+  #   • browser isolation: Playwright contexts are ephemeral per task and
+  #     get ephemeral debug ports — the client never binds a fixed port
+  #   • shared temp dirs: none — the ONE shared resource on a single
+  #     machine is tests/audit/reports/, made collision-impossible by the
+  #     exclusive-mkdir guard in run-audit.mjs (S146)
+  #   • the shared :3100 server is a read-only probe target (stateless)
+  # Then the S145 merge gate proves the union still adds up.
+  [[ -f .next/standalone/server.js ]] || { echo "no build — run: ci-local.sh build"; exit 2; }
+  start_server
+  local N="${SHARDS:-4}"
+  log "audit-parallel — ${N} shards CONCURRENTLY, then the merge gate"
+  local pids=()
+  for i in $(seq 1 "$N"); do
+    AUDIT_BASE_URL=http://localhost:3100 node tests/audit/run-audit.mjs ${CONCEPTS:+--concepts=$CONCEPTS} --shard=$i/"$N" --workers=2 --langs=ar --loopMax=1 > /tmp/ci-parallel-shard$i.log 2>&1 &
+    pids+=($!)
+  done
+  local rc=0
+  for p in "${pids[@]}"; do wait "$p" || rc=1; done
+  [ "$rc" = 0 ] || die "a concurrent shard failed (see /tmp/ci-parallel-shard*.log)"
+  ok "${N} concurrent shards, 0 collisions"
+  # forward the slice parameters so the merge's expected-state math
+  # mirrors exactly what the shards executed
+  SHARDS="$N" MERGE_CONCEPTS="${CONCEPTS:-}" MERGE_LANGS=ar MERGE_LOOPMAX=1 job_audit_merge || die "merge after concurrent run"
+}
+
 job_audit() {
   [[ -f .next/standalone/server.js ]] || { echo "no build — run: ci-local.sh build"; exit 2; }
   log "shard invariants (S144 — union/disjoint/goldens, no server needed)"
@@ -162,6 +190,7 @@ case "${1:-default}" in
   budget)    job_budget ;;
   smoke)     job_smoke ;;
   audit)     job_audit ;;
+  audit-parallel) job_audit_parallel ;;
   visual)    job_visual ;;
   audit-merge) job_audit_merge ;;
   labs)      job_labs ;;

@@ -119,6 +119,35 @@ for (const f of SCAN_FILES) {
   if (fs.existsSync(abs)) scanFile(abs, f);
 }
 
+/* ---------- S172: guide–tool convergence ----------
+ * Every --flag documented in docs/adding-a-module.md §1 (the scaffolder
+ * section) must exist in the tool's --help block (HELP-BEGIN…HELP-END in
+ * scripts/new-concept.ts). Guides and tools that drift are two lies
+ * instead of one truth — this makes the drift a gate failure. Runs in
+ * full-scan mode only (the fixture test narrows the root). */
+if (!FIXTURE_ROOT) {
+  const GUIDE = path.join(ROOT, "docs", "adding-a-module.md");
+  const TOOL = path.join(ROOT, "scripts", "new-concept.ts");
+  if (fs.existsSync(GUIDE) && fs.existsSync(TOOL)) {
+    const guide = stripCodeFences(fs.readFileSync(GUIDE, "utf8"));
+    const tool = fs.readFileSync(TOOL, "utf8");
+    const hm = tool.match(/\/\* HELP-BEGIN \*\/([\s\S]*?)\/\* HELP-END \*\//);
+    if (!hm) {
+      offenders.push({ rel: "scripts/new-concept.ts", line: 0, text: "HELP block missing", label: "guide–tool convergence", msg: "HELP-BEGIN/HELP-END markers gone — docs-lint cannot verify the guide against the tool" });
+    } else {
+      const help = hm[1];
+      const sec = guide.match(/## 1\. Add a concept[\s\S]*?(?=## 2\.)/);
+      const scope = sec ? sec[0] : guide;
+      const docFlags = new Set([...scope.matchAll(/--([a-z][\w-]*)/g)].map((m) => m[1]).filter((f) => f !== "help" && f !== "h"));
+      for (const f of docFlags) {
+        if (!help.includes(`--${f}`)) {
+          offenders.push({ rel: "docs/adding-a-module.md", line: 0, text: `--${f}`, label: "guide–tool convergence", msg: `flag documented in adding-a-module.md but absent from new-concept.ts --help — update the guide or the tool, never one` });
+        }
+      }
+    }
+  }
+}
+
 /* allowlist filter */
 const final = offenders.filter((o) => !allowed(o.rel, o.line));
 

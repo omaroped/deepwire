@@ -10,7 +10,21 @@
 bun run new:concept networking demo-scaffold
 bun run new:concept python py-generators --phase=advanced \
   --title="المولِّدات" --title-en="Generators" --minutes=8 --difficulty=2
+bun run new:concept drones drone-x          # drones is scaffoldable too
+bun run new:concept --help                  # the flags below, from the tool
 ```
+
+Flags (each one exists in the tool's `--help`; docs-lint verifies the
+convergence mechanically — a flag documented here but missing from the
+tool, or vice versa, fails the gate):
+
+| Flag | Meaning | Default |
+|---|---|---|
+| `--phase=<id>` | target phase inside the module | the module's last phase |
+| `--title="…"` | Arabic title | placeholder |
+| `--title-en="…"` | English title | placeholder |
+| `--minutes=N` | estimated minutes | 8 |
+| `--difficulty=1\|2\|3` | difficulty tier | 2 |
 
 The generator creates, in one pass:
 
@@ -22,6 +36,8 @@ The generator creates, in one pass:
 | `src/components/animations/ambient/<module>/<id>-loop.tsx` | ambient loop skeleton (480×270, pure SMIL, `const DUR = 12`) |
 | `src/content/quizzes/generated/<id>.ts` | starter quiz bank (3 bilingual MCQs) |
 | `contracts/<id>.json` | teaching-contract template |
+| `contracts/<id>.menu.md` | clause-menu digest pre-filtered by module (S171) — drones concepts get all 9 S073 archetypes; other modules get the honest note + planAliases bridge |
+| `docs/checklists/<id>.md` | the per-concept checklist (S171/S173): the nine artifacts as checkboxes + the polish list + the golden-capture command — the process as a document, not a memory exercise |
 
 And patches (idempotently guarded — refuses if the id already exists):
 
@@ -49,6 +65,15 @@ structurally gone.
    reads it to size audit/golden/sequence windows to the FULL cycle).
 3. Author the teaching contract (`contracts/<id>.json`) — state the causal
    invariants the animation must teach; the verifier will hold you to them.
+   Start from the sidecar menu (`contracts/<id>.menu.md`), assemble holes
+   from the audit text dump — never retype.
+
+> **Mandatory at creation (no exceptions):** a concept PR without a
+> teaching contract (≥3 clauses, ≥1 causal) and certified goldens is not
+> shippable — the contract gate fails on a missing/clauseless contract and
+> the visual gate fails on missing goldens (§3 below). The checklist
+> `docs/checklists/<id>.md` enumerates the nine artifacts; tick them with
+> evidence, not intention.
 4. Prove it green, in order:
 
 ```bash

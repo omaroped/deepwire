@@ -35,6 +35,44 @@ import { buildChecklist } from "./lib/checklist";
 
 /* ---------- CLI ---------- */
 const argv = process.argv.slice(2);
+
+/* S172 guide–tool convergence: this block is read MECHANICALLY by
+ * docs-lint — every --flag documented in docs/adding-a-module.md §1
+ * must appear here, or the gate fails (guides and tools that drift
+ * are two lies instead of one truth). */
+/* HELP-BEGIN */
+const HELP = `bun run new:concept <module> <id> [flags]
+
+  modules: networking · robotics · python · drones
+  id:      kebab-case, latin only (e.g. drone-x)
+
+flags:
+  --phase=<id>       target phase (default: the module's last phase)
+  --title="..."      Arabic title (default: placeholder)
+  --title-en="..."   English title (default: placeholder)
+  --minutes=N        estimated minutes (default: 8)
+  --difficulty=1|2|3 difficulty (default: 2)
+
+emits (files + registry wiring + regenerated manifest/search):
+  src/content/<module>/<id>.ts                    content record
+  src/components/animations/<module>/<id>-scene.tsx   guided scene
+  src/components/animations/<module>/<id>-labels.ts   bilingual labels
+  src/components/animations/ambient/<module>/<id>-loop.tsx  ambient loop
+  src/content/quizzes/generated/<id>.ts           starter quiz bank
+  contracts/<id>.json                             teaching contract template
+  contracts/<id>.menu.md                          clause menu, module-filtered (S171)
+  docs/checklists/<id>.md                         nine-artifact checklist (S171)
+
+authoring is not optional: the contract (>=3 clauses, >=1 causal) and the
+goldens (visual-capture + governed promote) are MANDATORY before a concept
+ships — the gates enforce it, docs/checklists/<id>.md walks it.`;
+/* HELP-END */
+
+if (argv.includes("--help") || argv.includes("-h")) {
+  console.log(HELP);
+  process.exit(0);
+}
+
 const flags: Record<string, string> = {};
 const positional: string[] = [];
 for (const a of argv) {

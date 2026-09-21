@@ -377,7 +377,7 @@
 **1H · Seal the cycle — v0.9.1 (S171–S186)**
 
 - [x] **S171** [CONTRACT] 🤖 S — **The scaffolder grows.** `new-concept.ts --id drone-x --module drones` emits: contract template (clause menu pre-filtered by module), the golden-capture command, and a per-concept checklist file. ✅ Scaffolder output complete.
-- [ ] **S172** [DOCS] 🤖 S — **`adding-a-module.md` updated + guide–tool convergence:** each documented flag must exist in the tool's `--help` (docs-lint partially verifies) — guides and tools that drift are two lies instead of one truth. Contracts + goldens mandatory at concept creation. ✅ Docs match tool.
+- [x] **S172** [DOCS] 🤖 S — **`adding-a-module.md` updated + guide–tool convergence:** each documented flag must exist in the tool's `--help` (docs-lint partially verifies) — guides and tools that drift are two lies instead of one truth. Contracts + goldens mandatory at concept creation. ✅ Docs match tool.
 - [ ] **S173** [DOCS] 🤖 S — **Per-concept checklist files generated** (`docs/checklists/{id}.md`): the nine artifacts as checkboxes + the polish list — process becomes a per-artifact document instead of a memory exercise. ✅ 62 files render.
 - [ ] **S174** [EVID] 🤖 S — **Evidence table + ledger continuity.** Update the §4 evidence table (contracts 62/62; 2,232 frames) with links into report directories; write M96+ milestone entries in the LEDGER's established voice — the drones cycle gets its chapter. ✅ Rows + entries committed.
 - [ ] **S175** [DOCS] 🤖 S — **README headline via tokens.** "62 concepts · all four gates" rendered from the registry — the front page can never again claim a stale number. ✅ Token rendered.

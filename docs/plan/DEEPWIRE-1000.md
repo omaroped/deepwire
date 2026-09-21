@@ -334,7 +334,7 @@
 - [x] **S135** [CI] 🤖 S — **Nightly + manual dispatch.** `schedule` for the nightly; `workflow_dispatch` for pre-release full runs — the same pipeline must be triggerable by hand when a release is near. ✅ Both triggers tested.
 - [x] **S136** [CI] 🤖 S — **The CI README table.** One table: job → gate → duration → what failure means → runbook link. The on-call (you, at some bad hour) reads a table, not YAML. ✅ Published.
 - [x] **S137** [CI] 🤖 S — **Flake policy:** retry only infrastructure failures (browser launch), never audit/visual results; quarantine list with expiry date; non-determinism is a P1 bug; failures/retries tracked to `docs/ops/flaky.csv` with a weekly summary. ✅ Policy in `docs/testing.md`.
-- [ ] **S138** [CI] 🤖 S — **Timing ledger:** job durations appended to `docs/ops/ci-timings.csv`; alert when an audit shard > 40 min (states grow ≈144 per concept); total gate-minutes per PR appended to a `ci-metrics` branch — free CI-cost trending. ✅ Script + threshold documented.
+- [x] **S138** [CI] 🤖 S — **Timing ledger:** job durations appended to `docs/ops/ci-timings.csv`; alert when an audit shard > 40 min (states grow ≈144 per concept); total gate-minutes per PR appended to a `ci-metrics` branch — free CI-cost trending. ✅ Script + threshold documented.
 - [ ] **S139** [CI] 🤖 S — **`scripts/ci-local.sh`** reproduces the CI job graph in Docker so "works locally" = "works in CI". ✅ Runs the static + build jobs locally.
 - [ ] **S140** [CI] 🤖 S — **Determinism & hygiene guards:** document audit determinism at workers=2 (no cross-worker flakiness); monthly CI cost cap alert; runner disk-hygiene job (artifact and cache accumulation is its own reliability problem). ✅ Doc + alerts live.
 

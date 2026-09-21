@@ -654,6 +654,26 @@ jobs:
             --out comment.md
           cat comment.md
 
+      # S138 — free CI-cost trending: every run appends its per-gate
+      # durations to the timing ledger artifact; TOTAL_GATE_MIN is the
+      # line the trend greps. The branch-push to ci-metrics is the
+      # S041 satellite (needs a remote); the CSV rides artifacts until
+      # then. The 40-min audit alert prints here on every run.
+      - name: Timing ledger (S138)
+        env:
+          RUN_ID: ${{ github.run_id }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          node scripts/ci-timings.mjs --dir gate-reports --run-id "$RUN_ID" --event "$EVENT" --csv ci-timings.csv
+
+      - name: Upload timing ledger (S138)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-timings
+          path: ci-timings.csv
+          retention-days: 90
+
       - name: Post the summary (idempotent — one thread, updated in place)
         if: github.event_name == 'pull_request'
         env:

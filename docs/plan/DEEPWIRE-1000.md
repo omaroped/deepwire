@@ -392,7 +392,7 @@
 - [x] **S173** [DOCS] 🤖 S — **Per-concept checklist files generated** (`docs/checklists/{id}.md`): the nine artifacts as checkboxes + the polish list — process becomes a per-artifact document instead of a memory exercise. ✅ 62 files render.
 - [x] **S174** [EVID] 🤖 S — **Evidence table + ledger continuity.** Update the §4 evidence table (contracts 62/62; 2,232 frames) with links into report directories; write M96+ milestone entries in the LEDGER's established voice — the drones cycle gets its chapter. ✅ Rows + entries committed.
 - [x] **S175** [DOCS] 🤖 S — **README headline via tokens.** "62 concepts · all four gates" rendered from the registry — the front page can never again claim a stale number. ✅ Token rendered.
-- [ ] **S176** [OPS] 🤖 S — **The beta-candidate memo.** One page: what v0.9.1 claims (each claim → its gate), what it does *not* claim (field truth — none exists), top-5 risks. The document you hand an expert panel; writing it now makes due-diligence-ready a *property* of the repo, not an event. ✅ Memo committed.
+- [x] **S176** [OPS] 🤖 S — **The beta-candidate memo.** One page: what v0.9.1 claims (each claim → its gate), what it does *not* claim (field truth — none exists), top-5 risks. The document you hand an expert panel; writing it now makes due-diligence-ready a *property* of the repo, not an event. ✅ Memo committed.
 - [ ] **S177** [CONTRACT] 🤖 S — **`bun run contracts` → 62/62 green; commit the report** as the canonical evidence row. ✅ Report committed.
 - [ ] **S178** [GATE] 🤖 S — **`gate-matrix --strict` across all 62 × all columns.** ✅ Exit 0.
 - [ ] **S179** [GATE] 🤖 S — **Regenerate STATUS/COVERAGE; correct every claim** in README/report to the generated numbers. ✅ No hand-typed count remains.

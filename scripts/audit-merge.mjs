@@ -84,7 +84,7 @@ for (let i = 1; i <= N; i++) {
   const { dir, report } = found.get(i);
   const ids = report.concepts ?? [];
   totalStates += report.totalStates ?? 0;
-  rows.push({ shard: i, dir, states: report.totalStates, violations: report.violationCount, concepts: ids });
+  rows.push({ shard: i, dir, states: report.totalStates, violations: report.violationCount, durationSec: report.durationSec ?? null, concepts: ids });
   if (report.violationCount !== 0) die(`shard ${i} reports ${report.violationCount} violation(s) — merge only proves clean shards`);
   /* 3 — disjointness through ownership */
   for (const id of ids) {

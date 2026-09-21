@@ -92,6 +92,11 @@ const LOOP_PHASE_MAX_OVERRIDE = flag("loopMax") ? Number(val("loopMax", "6")) : 
 const LOOP_PHASE_MIN = Number(val("loopMin", "0"));
 /* --modes=loop: audit ambient loops only (guided scenes untouched) */
 const MODES = (val("modes", "guided,loop")).split(",");
+/* S147 — the sensitivity dial: tol is the bounds/overlap tolerance in
+   viewBox units (default 2px, the AA-noise floor). --tol=0 audits at
+   zero tolerance — also the honest way to prove the screenshot path
+   (real violations → real screenshots, no fault injection needed). */
+const TOL = Number(val("tol", "2"));
 
 const runnerFn = require("./in-page-audit.js");
 if (typeof runnerFn !== "function") throw new Error("in-page-audit.js must export a function");
@@ -123,7 +128,12 @@ const phaseListFor = (periodSec) =>
 
 /* ---------- worker ---------- */
 
-async function runTask(browser, task, violations) {
+const SCREENSHOT_CAP = 20; // per run — evidence, not an archive
+let screenshotsTaken = 0;
+const shotName = (task, extra) =>
+  `${[task.concept, task.lang, task.mode, task.mode === "guided" ? `step${task.step}-t${task.stepT}` : (extra?.phase != null ? `phase${extra.phase}` : "loop")].join("-")}`.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+async function runTask(browser, task, violations, reportDir) {
   const ctx = await browser.newContext({ viewport: { width: 1400, height: 1000 } });
   const page = await ctx.newPage();
   const pageErrors = [];
@@ -147,7 +157,7 @@ async function runTask(browser, task, violations) {
       const url = `${BASE_URL}/audit?scene=${task.concept}&lang=${task.lang}&mode=guided&step=${task.step}&stepT=${task.stepT}`;
       await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
       await page.waitForFunction("window.__AUDIT_MOUNTED === true", null, { timeout: 60000 });
-      const res = await page.evaluate(runnerFn, { mode: "guided", phase: 0, tol: 2 });
+      const res = await page.evaluate(runnerFn, { mode: "guided", phase: 0, tol: TOL });
       for (const v of res.violations || []) violations.push({ ...where({}), ...v });
       if (res.fatal) violations.push({ ...where({}), type: "fatal", detail: res.fatal });
       for (const e of pageErrors) violations.push({ ...where({}), type: "page-error", detail: e });
@@ -156,7 +166,7 @@ async function runTask(browser, task, violations) {
       await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
       await page.waitForFunction("window.__AUDIT_MOUNTED === true", null, { timeout: 60000 });
       for (const phase of task.phases) {
-        const res = await page.evaluate(runnerFn, { mode: "loop", phase, tol: 2 });
+        const res = await page.evaluate(runnerFn, { mode: "loop", phase, tol: TOL });
         for (const v of res.violations || []) violations.push({ ...where({ phase }), ...v });
         if (res.fatal) violations.push({ ...where({ phase }), type: "fatal", detail: res.fatal });
       }
@@ -165,6 +175,21 @@ async function runTask(browser, task, violations) {
   } catch (err) {
     violations.push({ ...where({}), type: "harness-error", detail: String(err).split("\n")[0] });
   } finally {
+    /* S147 — on failure, the offending state gets a screenshot: the CI leg
+       uploads it with the reports (artifact step is if:always()), so a red
+       audit arrives with its picture, not just its numbers. Capped: the
+       first SCREENSHOT_CAP violating states per run. */
+    const before = violations.length - pageErrors.length; // violations from THIS task are appended last
+    if (reportDir && screenshotsTaken < SCREENSHOT_CAP) {
+      try {
+        const hadViolation = violations.some((v) => v.concept === task.concept && v.lang === task.lang);
+        if (hadViolation) {
+          fs.mkdirSync(reportDir, { recursive: true });
+          await page.screenshot({ path: path.join(reportDir, `${shotName(task)}-${Date.now()}.png`), fullPage: false });
+          screenshotsTaken++;
+        }
+      } catch { /* the screenshot must never mask the verdict */ }
+    }
     await ctx.close().catch(() => {});
   }
 }
@@ -189,6 +214,11 @@ try {
 }
 
 browser = await chromium.launch();
+
+/* S147 — screenshots land in a scratch dir DURING the run (the report
+   dir name needs the verdict, which only exists after the run), then
+   move into the report at reporting time. */
+const SCRATCH_SHOTS = path.join(__dirname, "reports", `.shots-${ts()}-${process.pid}`);
 
 /* build task list (needs browser for step counts) */
 const builtTasks = [];
@@ -221,7 +251,7 @@ const workers = Array.from({ length: Math.min(WORKERS, queue.length) }, async ()
   while (queue.length) {
     const task = queue.shift();
     if (!task) break;
-    await runTask(browser, task, violations);
+    await runTask(browser, task, violations, SCRATCH_SHOTS);
     done += task.mode === "loop" ? task.phases.length : 1;
     progress();
   }
@@ -254,6 +284,16 @@ for (let attempt = 0; ; attempt++) {
   catch (e) {
     if (e.code !== "EEXIST") throw e;
     reportDir = `${path.join(__dirname, "reports", dirName)}.${process.pid}${attempt ? `.${attempt}` : ""}`;
+  }
+}
+
+if (fs.existsSync(SCRATCH_SHOTS)) {
+  const shots = fs.readdirSync(SCRATCH_SHOTS);
+  if (shots.length) {
+    try { fs.renameSync(SCRATCH_SHOTS, path.join(reportDir, "screenshots")); }
+    catch { try { fs.rmSync(SCRATCH_SHOTS, { recursive: true, force: true }); } catch {} }
+  } else {
+    try { fs.rmdirSync(SCRATCH_SHOTS); } catch {}
   }
 }
 

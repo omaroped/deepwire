@@ -1,0 +1,55 @@
+name: deploy-verify
+
+# ============================================================
+#   S205 — the post-deploy job. Trigger: deployment_status (Vercel's
+#   GitHub integration emits it on every deploy). Runs the WIRE truth:
+#   live-verify (9 checks, S194–S198) + the parity smoke (S204) against
+#   the deployed URL — a deploy that cannot serve the crawler is red
+#   within minutes, not at the next nightly.
+#
+#   TOPOLOGY NOTE (ADR-0010 guard): this is a SEPARATE workflow on
+#   purpose — the ci.yml graph (S126–S170) is guarded by "change the
+#   diagram"; the deploy-verify job is not part of the PR/nightly graph,
+#   it is bound to deploys. Recorded as an addendum row in the ADR.
+#   Local adaptation: without the remote (S041) this file is INERT —
+#   the same two scripts run by hand (see docs/ops/deploy-runbook.md).
+# ============================================================
+
+on:
+  deployment_status: null
+
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-verify-${{ github.event.deployment.sha }}
+  cancel-in-progress: false
+
+jobs:
+  wire-truth:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (S141 pin)
+        with:
+          ref: ${{ github.event.deployment.sha }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0 (S141 pin)
+      - name: Install (frozen)
+        run: bun install --frozen-lockfile
+      - name: live-verify (the 9 wire checks)
+        env:
+          AUDIT_BASE_URL: ${{ github.event.deployment.payload.target_url || github.event.deployment_status.target_url }}
+        run: node scripts/live-verify.mjs
+      - name: parity smoke (5 × 2 languages + skew)
+        env:
+          PARITY_BASE_URL: ${{ github.event.deployment.payload.target_url || github.event.deployment_status.target_url }}
+        run: node scripts/parity-smoke.mjs
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
+        with:
+          name: deploy-evidence-${{ github.event.deployment.sha }}
+          path: deploy-evidence/
+          retention-days: 90

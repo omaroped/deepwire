@@ -37,3 +37,13 @@ graph LR
 - hosted-minute bill > $25/mo for two consecutive months: move the nightly
   to the runner permanently.
 - a single visual drift traced to HOSTED fleet drift: accelerate S154.
+
+## Addendum (S205, 2026-09-21) — the deploy-verify workflow
+
+`.github/workflows/deploy-verify.yml` joins the fleet as a SEPARATE workflow,
+deliberately OUTSIDE the guarded ci.yml graph: it is bound to deploys
+(`deployment_status`), not to PRs/nightly. Jobs: `wire-truth` = live-verify
+(9 wire checks, S194–S198) + parity smoke (S204) against the deployed URL,
+evidence uploaded per deployment SHA. Same action pins (S141), root
+`permissions: contents: read`. Until the remote exists (S041) the file is
+inert and the two scripts run by hand from the deploy runbook.

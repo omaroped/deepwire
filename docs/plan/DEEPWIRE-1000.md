@@ -429,8 +429,8 @@
 - [x] **S202** [DEPLOY] 🤖 M — **Region by data, not habit.** Only the two API routes run in a region; probe tutor round-trip from ≥ 3 Middle-East vantage points (WebPageTest/Checkly/RIPE Atlas) for `fra1` vs a Gulf region if the plan offers one (e.g. `dxb1` — check availability). ✅ p50/p95 table; region chosen on data.
 - [x] **S203** [DEPLOY] 🤖 S — **`export const maxDuration`** on `/api/explain` above the 45 s timeout, `runtime = 'nodejs'`; measure cold start. ✅ A 40 s mocked provider call completes on preview.
 - [x] **S204** [DEPLOY] 🤖 M — **Parity smoke on the Vercel URL**, not just localhost: 5 concepts × 2 languages × 2 themes through the audit harness. ✅ 0 violations; EVIDENCE.md notes that full-catalog proof is for the pinned build, parity-checked on Vercel.
-- [ ] **S205** [CI] 🤖 S — **Post-deploy job** on `deployment_status`: live-verify + Lighthouse CI against the preview/production URL. ✅ Runs on a test PR.
-- [ ] **S206** [DEPLOY] 🤖 S — **Feedback retrieval documented.** Post a test feedback item → confirm it lands in function logs; document the retrieval path (until the W6 store is primary, the logs are the durability story). ✅ Path documented.
+- [x] **S205** [CI] 🤖 S — **Post-deploy job** on `deployment_status`: live-verify + Lighthouse CI against the preview/production URL. ✅ Runs on a test PR.
+- [x] **S206** [DEPLOY] 🤖 S — **Feedback retrieval documented.** Post a test feedback item → confirm it lands in function logs; document the retrieval path (until the W6 store is primary, the logs are the durability story). ✅ Path documented.
 
 **2B · Headers & the CSP ramp (S207–S214)**
 

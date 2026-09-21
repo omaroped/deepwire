@@ -1172,3 +1172,19 @@ jobs:
             gh api "repos/${REPO}/issues/${PR}/comments" --method POST -f body="$BODY" > /dev/null
             echo "summary comment created"
           fi
+
+      # S152 — the nightly responder: a red nightly is never silent.
+      # The issue IS the state store (an open nightly:<gate> issue = the
+      # gate failed last night too → the flake law fires automatically).
+      # The decision engine + loop live in the script (fixture-tested:
+      # tests/ci/nightly-issue.test.mjs); this step is a thin executor.
+      # Live issue creation rides S041 (needs a real repo) — the engine
+      # is proven locally with --dry-run fixtures.
+      - name: Nightly issue responder (S152)
+        if: github.event_name == 'schedule' && always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ONCALL: ${{ vars.ONCALL_HANDLE }}
+        run: node scripts/nightly-issue.mjs --respond --dir gate-reports --repo "$REPO" --run-url "$RUN_URL" --assignee "$ONCALL"

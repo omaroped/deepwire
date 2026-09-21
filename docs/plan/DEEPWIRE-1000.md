@@ -322,7 +322,7 @@
 
 **1E · Gates graduate to CI (S126–S140)**
 
-- [ ] **S126** [CI] 🤖 S — **Contracts as its own parallel job.** Same build artifact, `needs: [build]`, matrix by module — the first time this gate runs in CI. ✅ Required check.
+- [x] **S126** [CI] 🤖 S — **Contracts as its own parallel job.** Same build artifact, `needs: [build]`, matrix by module — the first time this gate runs in CI. ✅ Required check.
 - [ ] **S127** [CI] 🤖 S — **Build once, artifact everywhere.** Upload the built output + `public/` after build; audit/contracts/lab/visual jobs download. Building three times per pipeline is the amateur CI tax. ✅ Job graph shows one build.
 - [ ] **S128** [CI] 🤖 S — **The scanner trio as one fast job** (`test:lazy` + `scan-smil` + `scan-swc-temps`: under a minute, runs on *every* PR including docs-only ones — each scanner has already caught a real production-crash class). `fail-fast: false` on matrices (one flaky module must not mask the rest); per-job timeouts (audit 100, contracts 20, labs 30, scanners 5 min) — a hung job dies with its name on it. ✅ Trio green on a docs-only PR.
 - [ ] **S129** [CI] 🤖 S — **Bundle budget with deltas:** warn at 190 KB, fail at 200 KB; the budget job posts "187.9 KB (+3.2 KB ⚠️)" on every PR — the delta is the information, the absolute number is context. ✅ Comment visible.

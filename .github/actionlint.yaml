@@ -1,0 +1,6 @@
+# actionlint configuration — declared self-hosted runner labels.
+# S156: the visual-contract runner registers with this custom label
+# (infra/runner/provision.sh); actionlint must know it is intentional.
+self-hosted-runner:
+  labels:
+    - visual-contract

@@ -100,6 +100,7 @@ const capArgs = [
   `--themes=${val("themes", "paper,terminal")}`,
   `--guided-ts=${val("guided-ts", "0.5")}`,
   `--loop-fractions=${val("loop-fractions", "0.1,0.35,0.6,0.85")}`,
+  ...(flag("workers") ? [`--workers=${val("workers", "2")}`] : []),
   ...(argv.includes("--unpinned") ? ["--unpinned"] : []),
 ];
 const cap = spawnSync(capArgs[0], capArgs.slice(1), { stdio: "inherit", env: { ...process.env, AUDIT_BASE_URL: BASE_URL } });
@@ -183,6 +184,9 @@ const report = {
   pixelThreshold: MATCH_THRESHOLD,
   noiseFloor: NOISE_FLOOR,
   maxPassRatio: pass.reduce((m, r) => Math.max(m, r.ratio ?? 0), 0),
+  /* S105: every frame's ratio — the noise-floor protocol needs the full
+     distribution across consecutive zero-code-change runs, not just failures */
+  ratios: Object.fromEntries(results.map((r) => [r.frame, Number((r.ratio ?? 0).toFixed(6))])),
   results: results.filter((r) => r.status !== "pass"),
 };
 

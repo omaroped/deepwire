@@ -112,7 +112,7 @@ function Step1961({ labels: L }: { labels: RbTimelineLabels }) {
           strokeWidth={4}
           initial={{ opacity: 0.35 }}
           animate={{ opacity: [0.35, 0.85, 0.35] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 1.6, ease: "easeInOut" }} /* one-shot glow → hold (motion law: guided quiescence, D-022) */
         />
         <Lbl x={446} y={400} size={10.5} fill={DANGER}>
           {L.hydraulic}

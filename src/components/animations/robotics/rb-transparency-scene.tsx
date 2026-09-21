@@ -241,7 +241,7 @@ function StepBackstage({ labels: L }: { labels: RbTransparencyLabels }) {
           {L.networkCrossing}
         </Lbl>
         {/* moving shimmer (opacity pulse, settle-safe) */}
-        <motion.rect x={444} y={286} width={26} height={48} rx={8} fill={AMBER} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.35, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: "linear" }} />
+        <motion.rect x={444} y={286} width={26} height={48} rx={8} fill={AMBER} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.35, 0] }} transition={{ duration: 1.8, ease: "linear" }} /> {/* one crossing, then gone (motion law: guided quiescence, D-022 — the old "settle-safe" belief is falsified: settle was geometry-blind) */}
       </motion.g>
 
       {/* unmarshal box */}

@@ -99,7 +99,7 @@ function StepWhere({ labels: L, placeLabels }: { labels: RbArchitecturesLabels; 
             fill={ACC}
             initial={{ opacity: 0 }}
             animate={{ opacity: [0.35, 0.9, 0.35] }}
-            transition={{ duration: 2, repeat: Infinity, delay: i * 0.5, ease: "easeInOut" }}
+            transition={{ duration: 1.6, delay: i * 0.5, ease: "easeInOut" }} /* one-shot → hold (motion law: guided quiescence, D-022) */
           >
             ?
           </motion.text>

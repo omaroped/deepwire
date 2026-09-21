@@ -97,8 +97,10 @@ function StepOne({ labels }: { labels: SubnettingLabels }) {
             stroke={DANGER}
             strokeWidth={2}
             initial={{ opacity: 0 }}
-            animate={{ opacity: [0, 0.8, 0.3, 0.8, 0.3] }}
-            transition={{ duration: 2.6, times: [0, 0.25, 0.5, 0.75, 1], repeat: Infinity }}
+            /* one-shot entrance pulse → hold at the active opacity (motion law:
+               guided scenes must reach quiescence — S111/D-022) */
+            animate={{ opacity: [0, 0.8, 0.3] }}
+            transition={{ duration: 1.6, times: [0, 0.5, 1] }}
           />
         ))}
       </motion.g>
@@ -371,8 +373,9 @@ function StepMap({ labels }: { labels: SubnettingLabels }) {
           stroke={CYAN}
           strokeWidth={2}
           initial={{ opacity: 0 }}
-          animate={{ opacity: [0, 0.8, 0.3, 0.8, 0.3] }}
-          transition={{ duration: 2.4, times: [0, 0.25, 0.5, 0.75, 1], repeat: Infinity }}
+          /* one-shot entrance pulse → hold (motion law: guided quiescence, D-022) */
+          animate={{ opacity: [0, 0.8, 0.3] }}
+          transition={{ duration: 1.6, times: [0, 0.5, 1] }}
         />
         <Chip x={220} y={298} label={labels.containedChip} color={CYAN} fontSize={10.5} h={22} />
       </motion.g>

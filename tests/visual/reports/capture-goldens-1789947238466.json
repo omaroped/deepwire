@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-09-20T23:33:58.466Z",
+  "mode": "goldens",
+  "baseUrl": "http://localhost:3100",
+  "frames": 180,
+  "ok": 176,
+  "errors": 4,
+  "durationSec": 189.3,
+  "matrix": {
+    "concepts": 5,
+    "langs": [
+      "ar",
+      "en"
+    ],
+    "themes": [
+      "paper",
+      "terminal"
+    ],
+    "guidedTs": [
+      0.5
+    ],
+    "loopFractions": [
+      0.1,
+      0.35,
+      0.6,
+      0.85
+    ]
+  },
+  "failed": [
+    {
+      "concept": "mac-address",
+      "kind": "guided",
+      "lang": "ar",
+      "theme": "paper",
+      "step": 4,
+      "stepT": 0.5,
+      "name": "mac-address/ar/paper/guided-4",
+      "url": "/audit?scene=mac-address&lang=ar&theme=paper&mode=guided&step=4&stepT=0.5",
+      "file": "mac-address/ar/paper/guided-4",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    },
+    {
+      "concept": "mac-address",
+      "kind": "guided",
+      "lang": "ar",
+      "theme": "terminal",
+      "step": 4,
+      "stepT": 0.5,
+      "name": "mac-address/ar/terminal/guided-4",
+      "url": "/audit?scene=mac-address&lang=ar&theme=terminal&mode=guided&step=4&stepT=0.5",
+      "file": "mac-address/ar/terminal/guided-4",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    },
+    {
+      "concept": "mac-address",
+      "kind": "guided",
+      "lang": "en",
+      "theme": "paper",
+      "step": 4,
+      "stepT": 0.5,
+      "name": "mac-address/en/paper/guided-4",
+      "url": "/audit?scene=mac-address&lang=en&theme=paper&mode=guided&step=4&stepT=0.5",
+      "file": "mac-address/en/paper/guided-4",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    },
+    {
+      "concept": "mac-address",
+      "kind": "guided",
+      "lang": "en",
+      "theme": "terminal",
+      "step": 4,
+      "stepT": 0.5,
+      "name": "mac-address/en/terminal/guided-4",
+      "url": "/audit?scene=mac-address&lang=en&theme=terminal&mode=guided&step=4&stepT=0.5",
+      "file": "mac-address/en/terminal/guided-4",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    }
+  ]
+}

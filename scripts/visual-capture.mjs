@@ -93,6 +93,11 @@ async function shoot(browser, task, results) {
     if (bad.length) throw new Error(`state not clean: ${bad.length} violations (${bad[0].type})`);
 
     const el = page.locator("[data-audit-root] > svg").first();
+    /* NO `animations:"disabled"` here — triaged in S111/D-021: Playwright's
+       flag CANCELS finished WAAPI animations (framer's one-shot keyframes),
+       snapping their opacity off the settled value the freeze guaranteed.
+       Determinism comes from the freeze itself: opacity-aware settle (the
+       S111 fix) + SMIL pause + fonts.ready. */
     const shot = await el.screenshot({ type: "png" });
     /* S104: lossless compression with a pixel-identity assertion — a
        smaller PNG that decodes to the exact same pixels, or nothing. */

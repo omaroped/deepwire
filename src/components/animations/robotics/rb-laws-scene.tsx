@@ -69,7 +69,7 @@ function StepStory({ labels: L }: { labels: RbLawsLabels }) {
         <circle cx={278} cy={288} r={9} fill="none" stroke={ACC} strokeWidth={1.2} opacity={0.5} />
         <circle cx={312} cy={312} r={6} fill="none" stroke={ACC} strokeWidth={1.2} opacity={0.5} />
         {/* the date that glows */}
-        <motion.g initial={{ opacity: 0.4 }} animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}>
+        <motion.g initial={{ opacity: 0.4 }} animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 2.4, ease: "easeInOut" }}> {/* one-shot glow → hold (motion law: guided quiescence, D-022) */}
           <rect x={212} y={396} width={166} height={38} rx={8} fill={ACC} opacity={0.16} />
           <text x={295} y={416} className="svg-lbl" fontSize={15} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={ACC}>
             {L.coverDate}

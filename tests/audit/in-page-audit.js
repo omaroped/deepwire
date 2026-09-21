@@ -148,7 +148,13 @@ async function __runAudit(opts) {
         continue;
       }
       const r = el.getBoundingClientRect();
-      parts.push(Math.round(r.left * 10) + "," + Math.round(r.top * 10) + "," + Math.round(r.width * 10) + "," + Math.round(r.height * 10));
+      /* S111 triage: geometry alone cannot see an OPACITY fade — a card
+         fading out has identical getBoundingClientRect at every moment,
+         so settle passed while the fade was mid-flight and captures were
+         nondeterministic (5 solo runs → 5 distinct hashes on py-loops
+         guided-4). Quantized opacity joins the snapshot so settle waits
+         for fades to FINISH, not just springs to stop moving. */
+      parts.push(Math.round(r.left * 10) + "," + Math.round(r.top * 10) + "," + Math.round(r.width * 10) + "," + Math.round(r.height * 10) + ";o" + Math.round(vis * 100));
     }
     return parts.join("|");
   }

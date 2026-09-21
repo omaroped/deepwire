@@ -77,9 +77,9 @@ function StepTooBig({ labels: L }: { labels: RbDistributedLabels }) {
         <Lbl x={480} y={186} size={11} fill="var(--ink-2)">
           {L.searchField}
         </Lbl>
-        {/* the glittering targets */}
+        {/* the glittering targets — one-shot → hold (motion law: guided quiescence, D-022) */}
         {targets.map((t, i) => (
-          <motion.circle key={i} cx={t.x} cy={t.y} r={4.6} fill={AMBER} initial={{ opacity: 0 }} animate={{ opacity: [0.35, 0.9, 0.35] }} transition={{ duration: 2.2, repeat: Infinity, delay: i * 0.12, ease: "easeInOut" }} />
+          <motion.circle key={i} cx={t.x} cy={t.y} r={4.6} fill={AMBER} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.9, 0.35] }} transition={{ duration: 1.8, delay: i * 0.12, ease: "easeInOut" }} />
         ))}
         {/* visited targets (checked) */}
         {[0, 1, 2].map((i) => (
@@ -126,8 +126,8 @@ function StepChannel({ labels: L }: { labels: RbDistributedLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.5 }}>
         <line x1={R1.x} y1={R1.y} x2={R2.x} y2={R2.y} stroke={CYAN} strokeWidth={2} />
         <line x1={R1.x} y1={R1.y} x2={R3.x} y2={R3.y} stroke={CYAN} strokeWidth={2} />
-        {/* the doomed link — fading */}
-        <motion.line x1={R2.x} y1={R2.y} x2={R3.x} y2={R3.y} stroke={DANGER} strokeWidth={2} initial={{ opacity: 1 }} animate={{ opacity: [1, 0.25, 1] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }} />
+        {/* the doomed link — fades once and STAYS dead (motion law: guided quiescence, D-022) */}
+        <motion.line x1={R2.x} y1={R2.y} x2={R3.x} y2={R3.y} stroke={DANGER} strokeWidth={2} initial={{ opacity: 1 }} animate={{ opacity: [1, 0.25] }} transition={{ duration: 1.4, ease: "easeInOut" }} />
       </motion.g>
 
       {/* message dots on the healthy links */}

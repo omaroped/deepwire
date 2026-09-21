@@ -74,8 +74,9 @@ function StepGuest({ labels }: { labels: DhcpLabels }) {
           strokeWidth={2.2}
           strokeLinecap="round"
           initial={{ opacity: 0 }}
-          animate={{ opacity: [0, 0.75, 0.35, 0.75, 0.35] }}
-          transition={{ duration: 3.6, times: [0, 0.2, 0.45, 0.7, 1], delay: i * 0.25, repeat: Infinity }}
+          /* one-shot entrance pulse → hold (motion law: guided quiescence, D-022) */
+          animate={{ opacity: [0, 0.75, 0.35] }}
+          transition={{ duration: 1.8, times: [0, 0.5, 1], delay: i * 0.25 }}
         />
       ))}
 

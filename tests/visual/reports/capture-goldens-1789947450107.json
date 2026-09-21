@@ -1,0 +1,239 @@
+{
+  "generatedAt": "2026-09-20T23:37:30.107Z",
+  "mode": "goldens",
+  "baseUrl": "http://localhost:3100",
+  "frames": 180,
+  "ok": 164,
+  "errors": 16,
+  "durationSec": 211.3,
+  "matrix": {
+    "concepts": 5,
+    "langs": [
+      "ar",
+      "en"
+    ],
+    "themes": [
+      "paper",
+      "terminal"
+    ],
+    "guidedTs": [
+      0.5
+    ],
+    "loopFractions": [
+      0.1,
+      0.35,
+      0.6,
+      0.85
+    ]
+  },
+  "failed": [
+    {
+      "concept": "dhcp",
+      "kind": "guided",
+      "lang": "ar",
+      "theme": "paper",
+      "step": 0,
+      "stepT": 0.5,
+      "name": "dhcp/ar/paper/guided-0",
+      "url": "/audit?scene=dhcp&lang=ar&theme=paper&mode=guided&step=0&stepT=0.5",
+      "file": "dhcp/ar/paper/guided-0",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    },
+    {
+      "concept": "dhcp",
+      "kind": "guided",
+      "lang": "ar",
+      "theme": "terminal",
+      "step": 0,
+      "stepT": 0.5,
+      "name": "dhcp/ar/terminal/guided-0",
+      "url": "/audit?scene=dhcp&lang=ar&theme=terminal&mode=guided&step=0&stepT=0.5",
+      "file": "dhcp/ar/terminal/guided-0",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    },
+    {
+      "concept": "dhcp",
+      "kind": "guided",
+      "lang": "en",
+      "theme": "paper",
+      "step": 0,
+      "stepT": 0.5,
+      "name": "dhcp/en/paper/guided-0",
+      "url": "/audit?scene=dhcp&lang=en&theme=paper&mode=guided&step=0&stepT=0.5",
+      "file": "dhcp/en/paper/guided-0",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    },
+    {
+      "concept": "dhcp",
+      "kind": "guided",
+      "lang": "en",
+      "theme": "terminal",
+      "step": 0,
+      "stepT": 0.5,
+      "name": "dhcp/en/terminal/guided-0",
+      "url": "/audit?scene=dhcp&lang=en&theme=terminal&mode=guided&step=0&stepT=0.5",
+      "file": "dhcp/en/terminal/guided-0",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    },
+    {
+      "concept": "subnetting",
+      "kind": "guided",
+      "lang": "ar",
+      "theme": "paper",
+      "step": 0,
+      "stepT": 0.5,
+      "name": "subnetting/ar/paper/guided-0",
+      "url": "/audit?scene=subnetting&lang=ar&theme=paper&mode=guided&step=0&stepT=0.5",
+      "file": "subnetting/ar/paper/guided-0",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    },
+    {
+      "concept": "subnetting",
+      "kind": "guided",
+      "lang": "ar",
+      "theme": "paper",
+      "step": 4,
+      "stepT": 0.5,
+      "name": "subnetting/ar/paper/guided-4",
+      "url": "/audit?scene=subnetting&lang=ar&theme=paper&mode=guided&step=4&stepT=0.5",
+      "file": "subnetting/ar/paper/guided-4",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    },
+    {
+      "concept": "subnetting",
+      "kind": "guided",
+      "lang": "ar",
+      "theme": "terminal",
+      "step": 0,
+      "stepT": 0.5,
+      "name": "subnetting/ar/terminal/guided-0",
+      "url": "/audit?scene=subnetting&lang=ar&theme=terminal&mode=guided&step=0&stepT=0.5",
+      "file": "subnetting/ar/terminal/guided-0",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    },
+    {
+      "concept": "subnetting",
+      "kind": "guided",
+      "lang": "ar",
+      "theme": "terminal",
+      "step": 4,
+      "stepT": 0.5,
+      "name": "subnetting/ar/terminal/guided-4",
+      "url": "/audit?scene=subnetting&lang=ar&theme=terminal&mode=guided&step=4&stepT=0.5",
+      "file": "subnetting/ar/terminal/guided-4",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    },
+    {
+      "concept": "subnetting",
+      "kind": "guided",
+      "lang": "en",
+      "theme": "paper",
+      "step": 0,
+      "stepT": 0.5,
+      "name": "subnetting/en/paper/guided-0",
+      "url": "/audit?scene=subnetting&lang=en&theme=paper&mode=guided&step=0&stepT=0.5",
+      "file": "subnetting/en/paper/guided-0",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    },
+    {
+      "concept": "subnetting",
+      "kind": "guided",
+      "lang": "en",
+      "theme": "paper",
+      "step": 4,
+      "stepT": 0.5,
+      "name": "subnetting/en/paper/guided-4",
+      "url": "/audit?scene=subnetting&lang=en&theme=paper&mode=guided&step=4&stepT=0.5",
+      "file": "subnetting/en/paper/guided-4",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    },
+    {
+      "concept": "subnetting",
+      "kind": "guided",
+      "lang": "en",
+      "theme": "terminal",
+      "step": 0,
+      "stepT": 0.5,
+      "name": "subnetting/en/terminal/guided-0",
+      "url": "/audit?scene=subnetting&lang=en&theme=terminal&mode=guided&step=0&stepT=0.5",
+      "file": "subnetting/en/terminal/guided-0",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    },
+    {
+      "concept": "subnetting",
+      "kind": "guided",
+      "lang": "en",
+      "theme": "terminal",
+      "step": 4,
+      "stepT": 0.5,
+      "name": "subnetting/en/terminal/guided-4",
+      "url": "/audit?scene=subnetting&lang=en&theme=terminal&mode=guided&step=4&stepT=0.5",
+      "file": "subnetting/en/terminal/guided-4",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    },
+    {
+      "concept": "router-switch",
+      "kind": "guided",
+      "lang": "ar",
+      "theme": "paper",
+      "step": 2,
+      "stepT": 0.5,
+      "name": "router-switch/ar/paper/guided-2",
+      "url": "/audit?scene=router-switch&lang=ar&theme=paper&mode=guided&step=2&stepT=0.5",
+      "file": "router-switch/ar/paper/guided-2",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    },
+    {
+      "concept": "router-switch",
+      "kind": "guided",
+      "lang": "ar",
+      "theme": "terminal",
+      "step": 2,
+      "stepT": 0.5,
+      "name": "router-switch/ar/terminal/guided-2",
+      "url": "/audit?scene=router-switch&lang=ar&theme=terminal&mode=guided&step=2&stepT=0.5",
+      "file": "router-switch/ar/terminal/guided-2",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    },
+    {
+      "concept": "router-switch",
+      "kind": "guided",
+      "lang": "en",
+      "theme": "paper",
+      "step": 2,
+      "stepT": 0.5,
+      "name": "router-switch/en/paper/guided-2",
+      "url": "/audit?scene=router-switch&lang=en&theme=paper&mode=guided&step=2&stepT=0.5",
+      "file": "router-switch/en/paper/guided-2",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    },
+    {
+      "concept": "router-switch",
+      "kind": "guided",
+      "lang": "en",
+      "theme": "terminal",
+      "step": 2,
+      "stepT": 0.5,
+      "name": "router-switch/en/terminal/guided-2",
+      "url": "/audit?scene=router-switch&lang=en&theme=terminal&mode=guided&step=2&stepT=0.5",
+      "file": "router-switch/en/terminal/guided-2",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (unsettled)"
+    }
+  ]
+}

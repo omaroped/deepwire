@@ -1,0 +1,96 @@
+{
+  "_meta": {
+    "protocol": "S105 \u2014 five consecutive regressions, zero code changes, 6-concept sample across all 4 modules (216 frames: ip-address tls rb-see-think-act py-loops dr-battery dr-gcs), pinned renderer, one machine (sandbox \u2014 the two-machine leg is the Docker runner, WAITING-HUMAN)",
+    "runs": 5,
+    "driftAnyRun": 0,
+    "law": "threshold must be >= 3x the measured worst-class floor; investigate before re-baselining if the floor is high",
+    "reports": "tests/visual/reports/floor1..5.json"
+  },
+  "thresholdInUse": 0.0015,
+  "globalMaxRatio": 1.5e-05,
+  "globalMaxRange": 1.5e-05,
+  "worstClasses": [
+    {
+      "class": "loop/dr-gcs",
+      "maxRatio": 1.5e-05,
+      "frames": 16
+    },
+    {
+      "class": "guided/dr-battery",
+      "maxRatio": 0,
+      "frames": 20
+    },
+    {
+      "class": "loop/dr-battery",
+      "maxRatio": 0,
+      "frames": 16
+    },
+    {
+      "class": "guided/dr-gcs",
+      "maxRatio": 0,
+      "frames": 20
+    },
+    {
+      "class": "guided/ip-address",
+      "maxRatio": 0,
+      "frames": 20
+    },
+    {
+      "class": "loop/ip-address",
+      "maxRatio": 0,
+      "frames": 16
+    },
+    {
+      "class": "guided/py-loops",
+      "maxRatio": 0,
+      "frames": 20
+    },
+    {
+      "class": "loop/py-loops",
+      "maxRatio": 0,
+      "frames": 16
+    }
+  ],
+  "worstFrames": [
+    {
+      "frame": "dr-gcs/ar/paper/loop-0",
+      "maxRatio": 1.5e-05
+    },
+    {
+      "frame": "dr-gcs/en/paper/loop-0",
+      "maxRatio": 1.5e-05
+    },
+    {
+      "frame": "dr-gcs/en/paper/loop-1",
+      "maxRatio": 1.5e-05
+    },
+    {
+      "frame": "dr-gcs/ar/paper/loop-2",
+      "maxRatio": 8e-06
+    },
+    {
+      "frame": "dr-gcs/en/paper/loop-2",
+      "maxRatio": 8e-06
+    },
+    {
+      "frame": "dr-battery/ar/paper/guided-0",
+      "maxRatio": 0
+    },
+    {
+      "frame": "dr-battery/ar/paper/guided-1",
+      "maxRatio": 0
+    },
+    {
+      "frame": "dr-battery/ar/paper/guided-2",
+      "maxRatio": 0
+    },
+    {
+      "frame": "dr-battery/ar/paper/guided-3",
+      "maxRatio": 0
+    },
+    {
+      "frame": "dr-battery/ar/paper/guided-4",
+      "maxRatio": 0
+    }
+  ]
+}

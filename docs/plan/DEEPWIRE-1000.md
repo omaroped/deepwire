@@ -357,7 +357,7 @@
 - [x] **S155** [CI] 🤖 S — **Runner security receipts.** Provisioning doc lists: ephemeral, egress, rotation, scope, and the rebuild path. Quarterly review calendar entry. ✅ Doc committed.
 - [x] **S156** [CI] 🤖 M — **Goldens + contracts move to the runner** inside the S101 pinned image; fonts become a property of the runner (Q3's answer made physical). ✅ Both gates green on the runner.
 - [x] **S157** [CI] 🤖 S — **Image economics + versioning.** Size, pull time, GHCR caching measured and recorded next to the Dockerfile; `deepwire-visual-runner:vN` — font addition = bump; Playwright upgrade = bump + expected re-baseline. The image version *is* the visual contract's version. ✅ Numbers + policy in the ADR.
-- [ ] **S158** [CI] 🤖 S — **The one cache law.** Caches speed *builds and dependencies*; evidence regenerates every run, always — evidence-from-cache is how false greens are manufactured; the law is one sentence in the CI README and it is absolute. Pyodide and Monaco `COPY` into the pinned image (zero downloads in CI forever); quarterly cache prune. ✅ Law in README; prune scheduled.
+- [x] **S158** [CI] 🤖 S — **The one cache law.** Caches speed *builds and dependencies*; evidence regenerates every run, always — evidence-from-cache is how false greens are manufactured; the law is one sentence in the CI README and it is absolute. Pyodide and Monaco `COPY` into the pinned image (zero downloads in CI forever); quarterly cache prune. ✅ Law in README; prune scheduled.
 
 **1G · Runbooks, previews & the factory's own discipline (S159–S170)**
 

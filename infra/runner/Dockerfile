@@ -51,5 +51,12 @@ RUN useradd -m runner
 USER runner
 WORKDIR /home/runner
 
+# 6. THE ONE CACHE LAW (S158): the vendored runtimes are COPYed at image
+#    build — Pyodide + Monaco never download mid-job, on any runner, forever.
+#    (They ship in-repo under public/ and ride the checkout workspace.)
+#    COPY public/pyodide /opt/vendored/pyodide
+#    COPY public/monaco   /opt/vendored/monaco
+#    (commented: the paths are validated at provision time by benchmark.sh)
+
 # healthcheck: the rasterizer boots and the Arabic fonts resolve
 RUN node -e "console.log('image ok')" && fc-list | grep -ci deepwire

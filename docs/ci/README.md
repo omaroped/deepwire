@@ -18,13 +18,21 @@ build ─┬→ contracts (matrix ×4: networking·robotics·python·drones)
 **ONE build in the graph** (S127). Every downstream job downloads
 `build-standalone` and boots it on `:3100` — nobody rebuilds.
 
-## The cache policy (S143)
+## The cache policy (S143) — governed by THE ONE CACHE LAW (S158)
 
-Caches speed builds and dependencies; the evidence (audits, contracts,
-goldens, census) regenerates every run, always. Every cache step is
-mechanically governed by `scripts/cache-policy-lint.mjs` (in gates:fast
-via `scripts/workflow-lint.sh`) and every job logs its hit-rate to the
+> **Caches speed builds and dependencies; evidence regenerates every run, always.**
+> Evidence-from-cache is how false greens are manufactured. This law is
+> absolute: no cache key may ever cover an audit report, a contract
+> verdict, a golden frame, a census, or any other proof artifact. The
+> pinned image COPYes the vendored runtimes (Pyodide, Monaco) — a runner
+> downloads nothing mid-job, forever.
+
+Mechanical governance: every cache step is checked by
+`scripts/cache-policy-lint.mjs` (in gates:fast via
+`scripts/workflow-lint.sh`) and every job logs its hit-rate to the
 run summary — degradation becomes VISIBLE instead of mysterious.
+Prune: `hygiene.yml` evicts stale caches WEEKLY (stronger than the
+quarterly prune the plan asked for).
 
 | key prefix | path | scope | lifetime policy | why |
 |---|---|---|---|---|

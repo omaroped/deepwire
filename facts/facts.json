@@ -8,7 +8,11 @@
         "en": "A single LiPo cell has a nominal voltage of 3.7 V; total pack voltage multiplies with the cells in series."
       },
       "value": 3.7,
-      "tags": ["drones", "power", "battery"],
+      "tags": [
+        "drones",
+        "power",
+        "battery"
+      ],
       "source": {
         "title": "كورس الطائرات المسيرة — نظام الطاقة في الطائرات المسيرة الكهربائية (p4)",
         "locator": "transcript p4 · cell-voltage section",
@@ -19,11 +23,30 @@
     },
     "series-voltages": {
       "fact": {
-        "ar": "البطاريات الشائعة للمسيرات: 3S تساوي 11.1 فولت، 4S تساوي 14.8 فولت، 6S تساوي 22.2 فولت.",
-        "en": "Common drone packs: 3S = 11.1 V, 4S = 14.8 V, 6S = 22.2 V."
+        "ar": "البطاريات الشائعة للمسيرات: 3S تساوي 11.1 فولت، 4S تساوي 14.8 فولت، 6S تساوي 22.2 فولت (الجهد = 3.7 × عدد الخلايا).",
+        "en": "Common drone packs: 3S = 11.1 V, 4S = 14.8 V, 6S = 22.2 V (voltage = 3.7 V × cell count)."
       },
-      "value": [11.1, 14.8, 22.2],
-      "tags": ["drones", "power", "battery"],
+      "value": {
+        "packs": [
+          {
+            "cells": 3,
+            "volts": 11.1
+          },
+          {
+            "cells": 4,
+            "volts": 14.8
+          },
+          {
+            "cells": 6,
+            "volts": 22.2
+          }
+        ]
+      },
+      "tags": [
+        "drones",
+        "power",
+        "battery"
+      ],
       "source": {
         "title": "كورس الطائرات المسيرة — نظام الطاقة في الطائرات المسيرة الكهربائية (p4)",
         "locator": "transcript p4 · pack voltage section",
@@ -38,7 +61,11 @@
         "en": "Flight minutes = 60 × Ah ÷ A; only half of the computed endurance is flown as a safety margin."
       },
       "value": "60 × Ah ÷ A (÷2 safety)",
-      "tags": ["drones", "power", "flight-time"],
+      "tags": [
+        "drones",
+        "power",
+        "flight-time"
+      ],
       "source": {
         "title": "كورس الطائرات المسيرة — نظام الطاقة في الطائرات المسيرة الكهربائية (p4)",
         "locator": "transcript p4 · endurance computation section",
@@ -53,7 +80,11 @@
         "en": "Discharge rate (C) × capacity in Ah gives max continuous discharge amps; the course example: a 10000 mAh pack at 25C."
       },
       "value": "C × Ah = A",
-      "tags": ["drones", "power", "battery"],
+      "tags": [
+        "drones",
+        "power",
+        "battery"
+      ],
       "source": {
         "title": "كورس الطائرات المسيرة — نظام الطاقة في الطائرات المسيرة الكهربائية (p4)",
         "locator": "transcript p4 · discharge-rate section",
@@ -67,8 +98,15 @@
         "ar": "معدلات التفريغ الشائعة للبطاريات في السوق تقع تقريباً بين 25 و200.",
         "en": "Common pack discharge rates on the market range roughly from 25 to 200."
       },
-      "value": [25, 200],
-      "tags": ["drones", "power", "battery"],
+      "value": [
+        25,
+        200
+      ],
+      "tags": [
+        "drones",
+        "power",
+        "battery"
+      ],
       "source": {
         "title": "كورس الطائرات المسيرة — نظام الطاقة في الطائرات المسيرة الكهربائية (p4)",
         "locator": "transcript p4 · discharge-rate section",
@@ -82,8 +120,17 @@
         "ar": "بطارية تاتو بسعة 22000 ملي أمبير-ساعة تعمل 6S ويزن حوالي 3.6 كيلوغرام، وتُستخدم في التطبيقات الاحترافية.",
         "en": "A Tattu 22000 mAh pack runs 6S and weighs about 3.6 kg; used in professional applications."
       },
-      "value": { "mah": 22000, "s": 6, "kg": 3.6 },
-      "tags": ["drones", "power", "battery", "real-world"],
+      "value": {
+        "mah": 22000,
+        "s": 6,
+        "kg": 3.6
+      },
+      "tags": [
+        "drones",
+        "power",
+        "battery",
+        "real-world"
+      ],
       "source": {
         "title": "كورس الطائرات المسيرة — نظام الطاقة في الطائرات المسيرة الكهربائية (p4)",
         "locator": "transcript p4 · Tattu example section",
@@ -97,8 +144,15 @@
         "ar": "لكي يتحمل الـESC سحب المحرك بأمان يُختار بحدود إضافية من 80% إلى 100% فوق تيار المحرك؛ مثال الدورة: محرك يسحب حتى 70 أمبير يحتاج ESC من 80 إلى 100 أمبير.",
         "en": "An ESC is sized with roughly 80–100% headroom above the motor's draw; the course example: a 70 A motor needs an 80–100 A ESC."
       },
-      "value": [80, 100],
-      "tags": ["drones", "power", "esc"],
+      "value": [
+        80,
+        100
+      ],
+      "tags": [
+        "drones",
+        "power",
+        "esc"
+      ],
       "source": {
         "title": "كورس الطائرات المسيرة — نظام الطاقة في الطائرات المسيرة الكهربائية (p4)",
         "locator": "transcript p4 · ESC sizing section",
@@ -113,7 +167,11 @@
         "en": "The KV constant is the motor's revolutions per volt; the course example: a 520 KV motor whose no-load RPM = KV × pack voltage."
       },
       "value": 520,
-      "tags": ["drones", "propulsion", "motor"],
+      "tags": [
+        "drones",
+        "propulsion",
+        "motor"
+      ],
       "source": {
         "title": "كورس الطائرات المسيرة — نظام الطاقة في الطائرات المسيرة الكهربائية (p4)",
         "locator": "transcript p4 · motor example section",
@@ -127,8 +185,14 @@
         "ar": "أنظمة التحكم اللاسلكي تعمل على ترددين شائعين: 2.4 جيجاهرتز للتحكم، و5.8 جيجاهرتز عادة لصورة الفيديو.",
         "en": "RC systems use two common frequencies: 2.4 GHz for control and typically 5.8 GHz for the video image."
       },
-      "value": [2.4, 5.8],
-      "tags": ["drones", "comms"],
+      "value": [
+        2.4,
+        5.8
+      ],
+      "tags": [
+        "drones",
+        "comms"
+      ],
       "source": {
         "title": "كورس الطائرات المسيرة — نظام الاتصالات ومحطة التحكم الأرضية (p6)",
         "locator": "transcript p6 · frequency bands section",
@@ -143,7 +207,10 @@
         "en": "Training transmitters use six channels, enough for full drone control."
       },
       "value": 6,
-      "tags": ["drones", "control"],
+      "tags": [
+        "drones",
+        "control"
+      ],
       "source": {
         "title": "كورس الطائرات المسيرة — نظام التحكم (p5)",
         "locator": "transcript p5 · transmitter channels section",
@@ -158,10 +225,69 @@
         "en": "The minimum thrust-to-weight ratio for controllable flight is 2:1 — the power system generates twice the aircraft's weight."
       },
       "value": 2,
-      "tags": ["drones", "propulsion"],
+      "tags": [
+        "drones",
+        "propulsion"
+      ],
       "source": {
         "title": "كورس الطائرات المسيرة — تعريف بإلكترونيات الطيران وأساسيات نظام الحركة (p3) + الملخص (p7)",
         "locator": "transcript p3 · motor-selection discussion (human-verified; no mechanical quote — the ratio is spoken, not written verbatim, in the corpus)",
+        "verifiedAt": "2026-09-21",
+        "verifier": "human:founder"
+      }
+    },
+    "brushless-three-phase": {
+      "fact": {
+        "ar": "المحرك بلا فرش يخرج ثلاث فازات، بينما البطارية تعطي تياراً مستمراً.",
+        "en": "A brushless motor outputs three phases while the battery supplies direct current."
+      },
+      "value": 3,
+      "tags": [
+        "drones",
+        "propulsion",
+        "motor"
+      ],
+      "source": {
+        "title": "كورس الطائرات المسيرة — تعريف بإلكترونيات الطيران وأساسيات نظام الحركة (p3)",
+        "locator": "transcript p3 · brushless motor section",
+        "quote": "بيطلع منه ثلاث فازات",
+        "verifiedAt": "2026-09-21",
+        "verifier": "human:founder"
+      }
+    },
+    "worked-current-40a": {
+      "fact": {
+        "ar": "في مثال الدورة العملي، البطارية تطلب نحو 40 أمبير أثناء التشغيل.",
+        "en": "In the course's worked example the battery draws about 40 A in operation."
+      },
+      "value": 40,
+      "tags": [
+        "drones",
+        "power"
+      ],
+      "source": {
+        "title": "كورس الطائرات المسيرة — نظام الطاقة في الطائرات المسيرة الكهربائية (p4)",
+        "locator": "transcript p4 · current-draw example",
+        "quote": "البطاريه تبعتنا بتطلب 40 تستعمل عفوا 40 امبير",
+        "verifiedAt": "2026-09-21",
+        "verifier": "human:founder"
+      }
+    },
+    "worked-current-21a": {
+      "fact": {
+        "ar": "في مثال الدورة لحساب مدة الطيران، السحب المفترض 21 أمبير من بطارية 10 أمبير-ساعة.",
+        "en": "In the course's flight-time worked example, the assumed draw is 21 A from a 10 Ah pack."
+      },
+      "value": 21,
+      "tags": [
+        "drones",
+        "power",
+        "flight-time"
+      ],
+      "source": {
+        "title": "كورس الطائرات المسيرة — نظام الطاقة في الطائرات المسيرة الكهربائية (p4)",
+        "locator": "transcript p4 · flight-time worked example",
+        "quote": "بتكون 21 ف خلينا نقول",
         "verifiedAt": "2026-09-21",
         "verifier": "human:founder"
       }

@@ -394,7 +394,7 @@
 - [x] **S175** [DOCS] 🤖 S — **README headline via tokens.** "62 concepts · all four gates" rendered from the registry — the front page can never again claim a stale number. ✅ Token rendered.
 - [x] **S176** [OPS] 🤖 S — **The beta-candidate memo.** One page: what v0.9.1 claims (each claim → its gate), what it does *not* claim (field truth — none exists), top-5 risks. The document you hand an expert panel; writing it now makes due-diligence-ready a *property* of the repo, not an event. ✅ Memo committed.
 - [ ] **S177** [CONTRACT] 🤖 S — **`bun run contracts` → 62/62 green; commit the report** as the canonical evidence row. ✅ Report committed.
-- [ ] **S178** [GATE] 🤖 S — **`gate-matrix --strict` across all 62 × all columns.** ✅ Exit 0.
+- [x] **S178** [GATE] 🤖 S — **`gate-matrix --strict` across all 62 × all columns.** ✅ Exit 0.
 - [ ] **S179** [GATE] 🤖 S — **Regenerate STATUS/COVERAGE; correct every claim** in README/report to the generated numbers. ✅ No hand-typed count remains.
 - [ ] **S180** [OPS] 🤖 S — **Release protocol on v0.9.1:** `release-notes.mjs` + provenance + artifacts — each release makes the next release cheaper; that's the design. By the third run it takes twenty minutes, and that's the point. ✅ Release cut.
 - [ ] **S181** [OPS] 🤖 M — **Full Appendix-A suite on v0.9.1** (or the explicit W2-deployable split); publish the updated report; attach to the release. ✅ Suite report attached.

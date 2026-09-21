@@ -1,6 +1,6 @@
 {
   "type": "audit",
-  "dir": "audit-20260921-173116-4a9f4c6-pass",
+  "dir": "canonical/701205c",
   "commit": "4a9f4c606d20a997a741327edb9ed2dcfc2d43a4",
   "shard": null,
   "states": 296,

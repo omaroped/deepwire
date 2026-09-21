@@ -64,14 +64,18 @@ if (fs.existsSync(latestPath)) {
   }
 }
 
-/* goldens: file-per-concept layout under goldens/<module>/<id>/… — discover dynamically */
+/* goldens: S104 schema is FLAT — goldens/<concept-id>/<lang>/<theme>/<kind>-<n>.png
+ * (the old <module>/<id> nesting never existed on disk; first strict run caught it).
+ * Discovery accepts flat concept dirs and, defensively, one nested level. */
 let goldenIds = new Set();
 let goldenNote = "goldens dir missing";
 if (fs.existsSync(goldensDir)) {
   goldenNote = "";
-  for (const mod of fs.readdirSync(goldensDir, { withFileTypes: true })) {
-    if (!mod.isDirectory()) continue;
-    for (const cid of fs.readdirSync(path.join(goldensDir, mod.name), { withFileTypes: true })) {
+  const conceptIds = new Set(manifest.concepts.map((c) => c.id));
+  for (const e of fs.readdirSync(goldensDir, { withFileTypes: true })) {
+    if (!e.isDirectory()) continue;
+    if (conceptIds.has(e.name)) { goldenIds.add(e.name); continue; }
+    for (const cid of fs.readdirSync(path.join(goldensDir, e.name), { withFileTypes: true })) {
       if (cid.isDirectory()) goldenIds.add(cid.name);
     }
   }

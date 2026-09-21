@@ -57,6 +57,40 @@ const { PNG } = require("pngjs");
 const argv = process.argv.slice(2);
 const PROMOTE = argv.includes("--promote");
 
+/* ---------- S114: promotion governance ----------
+   A promotion without a recorded reason is how bad goldens are born (D-023).
+   --promote therefore REQUIRES --reason (who/what/why, ≥ 10 chars) and
+   --tag ∈ {intended-change, toolkit-change, dependency-update}. The tag
+   `unexplained` is refused outright: drift found in review without a reason
+   fails the PR — it never gets to silently become the new truth. Every
+   promotion appends a row to tests/visual/PROMOTIONS.md (date, tag, frames,
+   reason, report, revert command). Branch protection (no remote yet) makes
+   direct-to-main impossible later; this gate is the local half of that law. */
+const PROMOTE_TAGS = ["intended-change", "toolkit-change", "dependency-update"];
+const flagVal = (name) => {
+  const f = argv.find((a) => a.startsWith(`--${name}=`));
+  return f ? f.split("=").slice(1).join("=") : null;
+};
+const PROMOTE_REASON = flagVal("reason");
+const PROMOTE_TAG = flagVal("tag");
+if (PROMOTE) {
+  const problems = [];
+  if (!PROMOTE_REASON || PROMOTE_REASON.trim().length < 10)
+    problems.push("--reason=<who/what/why, ≥ 10 chars> is required for every promotion");
+  if (!PROMOTE_TAG) problems.push(`--tag=<${PROMOTE_TAGS.join("|")}> is required`);
+  else if (PROMOTE_TAG === "unexplained")
+    problems.push('tag "unexplained" can never be promoted — investigate the drift first, then re-run with the real tag (or fix the code)');
+  else if (!PROMOTE_TAGS.includes(PROMOTE_TAG))
+    problems.push(`unknown tag "${PROMOTE_TAG}" — valid: ${PROMOTE_TAGS.join(" | ")}`);
+  if (problems.length) {
+    console.error("✗ promotion refused (S114 governance):");
+    for (const p of problems) console.error(`  · ${p}`);
+    console.error("\n  a golden is a contract with every future reviewer — promote with a reason or do not promote.");
+    process.exit(2);
+  }
+}
+const PROMOTIONS_LEDGER = path.resolve(__dirname, "../tests/visual/PROMOTIONS.md");
+
 /* per-pixel YIQ distance threshold — small enough to catch a 2px
    label shift, loose enough to survive AA rasterization variance
    between identical Chromium builds */
@@ -233,10 +267,39 @@ for (const r of drift.slice(0, 30)) {
 }
 if (missingGolden.length) console.log(`  ⚠ ${missingGolden.length} frames have no golden yet${PROMOTE ? "" : " — run with --promote to certify"}`);
 if (drift.length && !PROMOTE) console.log(`\n  drift = pixel truth says the rendering changed.`);
-console.log(`    intentional? → bun run visual:regress -- --promote`);
+console.log(`    intentional? → bun run visual:regress -- --promote --reason="..." --tag=<intended-change|toolkit-change|dependency-update>`);
 console.log(`    regression?  → fix the code, re-run.`);
 console.log(`  report: ${reportPath}`);
 console.log(`  diffs:  tests/visual/diffs/ (golden vs current, red = changed)`);
+
+/* ---------- S114: the promotion ledger row is written by the tool, not by memory ---------- */
+if (PROMOTE && promoted.length) {
+  const stampHuman = tStamp.toISOString().slice(0, 10);
+  const frameList = promoted.map((r) => r.frame).join(", ");
+  const revertCmd = `git checkout HEAD~1 -- tests/visual/goldens/${promoted[0].frame.split("/")[0]}/  # per-frame: git show HEAD~1:<golden-path> > <golden-path>`;
+  const row = `| ${stampHuman} | ${PROMOTE_TAG} | ${promoted.length} | ${frameList} | ${PROMOTE_REASON.replace(/\|/g, "\\|")} | \`${path.basename(reportPath)}\` | ${revertCmd} |`;
+  if (!fs.existsSync(PROMOTIONS_LEDGER)) {
+    fs.writeFileSync(
+      PROMOTIONS_LEDGER,
+      [
+        "# PROMOTIONS — every golden that changed and why",
+        "",
+        "> Law (S114): a promotion without a reason row is a defect even when nobody is watching",
+        "> (D-023). Rows are appended mechanically by `visual:regress -- --promote --reason=… --tag=…`.",
+        "> Tag vocabulary: `intended-change` (designed visual change) · `toolkit-change` (shared",
+        "> animation/render pipeline) · `dependency-update` (upstream). `unexplained` can never be",
+        "> promoted — the gate refuses it. Branch protection (when a remote exists, S041) is the",
+        "> other half: direct-to-main promotions become impossible there.",
+        "",
+        "| date | tag | frames | frame ids | reason | report | revert |",
+        "|------|-----|--------|-----------|--------|--------|--------|",
+        "",
+      ].join("\n"),
+    );
+  }
+  fs.appendFileSync(PROMOTIONS_LEDGER, row + "\n");
+  console.log(`  ledger: tests/visual/PROMOTIONS.md ← ${promoted.length} row(s) [${PROMOTE_TAG}]`);
+}
 console.log(`══════════════════════════════════════════════\n`);
 
 const fail = drift.length > 0 || missingGolden.length > 0 || missingCurrent.length > 0 || sizeDrift.length > 0;

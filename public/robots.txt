@@ -16,4 +16,7 @@ Allow: /
 # M84 — audit probe is an internal QA surface, keep it out of the index
 Disallow: /audit
 
+# S194/S236 — the two API routes are functions, not pages
+Disallow: /api/
+
 Sitemap: /sitemap.xml

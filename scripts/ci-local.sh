@@ -63,6 +63,8 @@ job_static() {
   ok "lazy-registry + scan-smil green (SWC chunk scan rides 'scanners' — needs a build)"
   bash scripts/workflow-lint.sh --ci || die "workflow lints (S141)"
   ok "workflow lints: security + actionlint clean"
+  node tests/ci/concept-of-path.test.mjs || die "concept-of-path mapper (S148)"
+  ok "concept-of-path mapper green (escalation law + manifest validation)"
 }
 
 job_scanners() {

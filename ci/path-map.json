@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "protocol": "S148 — reviewed mapping data: repository path → affected audit slice.",
+  "law": "This file is DATA, not logic. The mapper (scripts/concept-of-path.mjs) only implements the glob engine and the scope verbs; every mapping decision lives here and is reviewed like code. Rules are evaluated IN ORDER and the FIRST match wins — put specific rules before general ones. Captures (:id, :module) are validated against the canonical manifest; a capture that names something the manifest does not know makes the rule NOT match (the path stays unknown, which fails open to a full audit — S149).",
+  "safety-direction": "Over-approximation is acceptable and expected (a quiz bank mapped to its whole module); UNDER-approximation is a defect. The escalation rules for the shared toolkits are the load-bearing beams of this map — the unit test fails loudly if they ever stop matching.",
+  "rules": [
+    { "glob": "src/components/animations/shared.tsx", "scope": "all", "reason": "guided-toolkit: every bespoke guided scene imports it — blast radius is the whole catalog" },
+    { "glob": "src/components/animations/ambient/shared.tsx", "scope": "all", "reason": "ambient-toolkit: every ambient loop imports the SMIL primitives" },
+    { "glob": "src/components/animations/storyboards.tsx", "scope": "all", "reason": "storyboard fallback is the render path of last resort for every concept" },
+    { "glob": "src/components/animations/story-content.ts", "scope": "all", "reason": "story content types flow into every scene" },
+    { "glob": "src/components/animations/registry.tsx", "scope": "all", "reason": "the scene registry wires every concept" },
+    { "glob": "src/components/animations/lazy-registry.tsx", "scope": "all", "reason": "lazy loaders route every bespoke concept" },
+    { "glob": "src/components/animations/ambient/module-ambient.tsx", "scope": "all", "reason": "module ambient fallback renders for every module" },
+    { "glob": "src/hooks/usePlayer.ts", "scope": "all", "reason": "the player clock drives every guided scene" },
+    { "glob": "src/hooks/*.ts", "scope": "all", "reason": "shared hooks (player, storage) are platform-wide infrastructure" },
+
+    { "glob": "src/lib/search-index.ts", "scope": "all", "reason": "search/glossary regeneration indexes every concept by definition" },
+    { "glob": "src/lib/search-data.ts", "scope": "all", "reason": "precomputed search catalog covers every concept" },
+    { "glob": "scripts/gen-search-data.ts", "scope": "all", "reason": "regenerating the search catalog touches everything" },
+    { "glob": "scripts/gen-concept-manifest.ts", "scope": "all", "reason": "the manifest feeds the audit runner, the census and this mapper" },
+    { "glob": "tests/audit/**", "scope": "all", "reason": "audit machinery change → the proof itself must re-run over everything" },
+
+    { "glob": "src/content/types.ts", "scope": "all", "reason": "content schema shapes every concept record" },
+    { "glob": "src/content/seeds.ts", "scope": "all", "reason": "the seed registry is the single source of every concept meta" },
+    { "glob": "src/content/modules.ts", "scope": "all", "reason": "module structure orders every concept" },
+    { "glob": "src/content/index.ts", "scope": "all", "reason": "content index serves every concept" },
+    { "glob": "src/content/quizzes/types.ts", "scope": "all", "reason": "quiz schema shapes every bank" },
+    { "glob": "src/content/quizzes/index.ts", "scope": "all", "reason": "the quiz index merges every bank" },
+    { "glob": "src/content/quizzes/:module-*.ts", "scope": "module", "capture": "module", "reason": "a module quiz bank over-approximates to its whole module (safe direction) — the bank→concept relation lives inside the file, not the manifest" },
+    { "glob": "src/content/quizzes/*.ts", "scope": "all", "reason": "any other quiz file (flagship banks, helpers) participates in the shared lookup" },
+
+    { "glob": "src/content/:module/:id.ts", "scope": "concept", "capture": "id", "reason": "a concept content record maps to its own concept (module capture cross-checked against the manifest)" },
+    { "glob": "contracts/:id.json", "scope": "concept", "capture": "id", "reason": "a teaching contract binds to exactly its concept" },
+    { "glob": "src/components/animations/:module/:id-scene.tsx", "scope": "concept", "capture": "id", "reason": "a guided scene maps to its own concept" },
+    { "glob": "src/components/animations/:module/:id-labels.ts", "scope": "concept", "capture": "id", "reason": "a label pack maps to its own concept" },
+    { "glob": "src/components/animations/ambient/:module/:id-loop.tsx", "scope": "concept", "capture": "id", "reason": "an ambient loop maps to its own concept" },
+
+    { "glob": "src/components/animations/:module/**", "scope": "module", "capture": "module", "reason": "any other file under a module animation directory sweeps that module" },
+    { "glob": "src/components/animations/ambient/:module/**", "scope": "module", "capture": "module", "reason": "any other file under an ambient module directory sweeps that module" },
+    { "glob": "src/content/:module/**", "scope": "module", "capture": "module", "reason": "any other file under a module content directory sweeps that module" },
+
+    { "glob": "src/**", "scope": "all", "reason": "unmapped application source is platform-wide by default — fail toward the full audit" },
+
+    { "glob": "docs/**", "scope": "none", "reason": "documentation-only changes re-prove nothing" },
+    { "glob": "*.md", "scope": "none", "reason": "root markdown cannot change runtime behavior" },
+    { "glob": "upload/**", "scope": "none", "reason": "source material, not shipped code" },
+    { "glob": "download/**", "scope": "none", "reason": "deliverables, not shipped code" },
+    { "glob": "tool-results/**", "scope": "none", "reason": "session harness artifacts" },
+    { "glob": "tests/visual/**", "scope": "none", "reason": "visual harness helpers: capture-only, no scene math (run-audit/state-math live in tests/audit, already mapped to all)" }
+  ]
+}

@@ -42,6 +42,7 @@
     "visual:glyph": "node scripts/glyph-ruler.mjs",
     "visual:lint-goldens": "node scripts/visual-goldens-lint.mjs",
     "workflows:lint": "bash scripts/workflow-lint.sh",
+    "test:concept-of-path": "node tests/ci/concept-of-path.test.mjs",
     "audit:shard-test": "node tests/audit/shard.test.mjs"
   },
   "dependencies": {

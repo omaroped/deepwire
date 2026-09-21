@@ -150,6 +150,12 @@ jobs:
       - name: Workflow lints (S141)
         run: bash scripts/workflow-lint.sh --ci
 
+      # S148 — the affected-slice mapper: escalation law (shared toolkit →
+      # full catalog) + manifest validation, unit-tested. This job decides
+      # which concepts the audit job later proves.
+      - name: Concept-of-path mapper (S148)
+        run: node tests/ci/concept-of-path.test.mjs
+
       - name: Gate report (S133)
         if: always()
         env:

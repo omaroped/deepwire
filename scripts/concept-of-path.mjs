@@ -228,6 +228,7 @@ export function mapPaths(paths, { mapPath = MAP_PATH, manifestPath = MANIFEST_PA
   return {
     mode,
     concepts,
+    catalogSize: allIds.length, // S149: the anchor for coverage meta + sampling math
     estimatedStates,
     matches: matches.map((m) => ({ path: m.path, glob: m.glob, scope: m.scope, reason: m.reason })),
     unknownPaths,

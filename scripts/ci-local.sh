@@ -65,6 +65,8 @@ job_static() {
   ok "workflow lints: security + actionlint clean"
   node tests/ci/concept-of-path.test.mjs || die "concept-of-path mapper (S148)"
   ok "concept-of-path mapper green (escalation law + manifest validation)"
+  node tests/ci/audit-outputs.test.mjs || die "audit-outputs contract (S149)"
+  ok "audit-outputs contract green (fail-open + sampling confession)"
 }
 
 job_scanners() {

@@ -19,6 +19,7 @@
      node tests/audit/run-audit.mjs --all           # all 45 (incl. storyboard fallbacks)
      node tests/audit/run-audit.mjs --concepts=dns,tls
      node tests/audit/run-audit.mjs --shard=2/4        # deterministic slice (S144)
+     node tests/audit/run-audit.mjs --sampled          # S149: annotate the report as a sampled (non-full) proof
    Env:
      AUDIT_BASE_URL (default http://localhost:3000)
    ============================================================ */
@@ -29,6 +30,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { shardOf, parseShardFlag } from "./shard.mjs";
+import { coverageMeta } from "../../scripts/audit-outputs.mjs";
 import { execSync, execFileSync } from "node:child_process";
 
 const require = createRequire(import.meta.url);
@@ -298,13 +300,19 @@ if (fs.existsSync(SCRATCH_SHOTS)) {
 }
 
 const jsonPath = path.join(reportDir, "report.json");
-fs.writeFileSync(jsonPath, JSON.stringify({ generatedAt: new Date().toISOString(), commit: COMMIT, baseUrl: BASE_URL, shard: SHARD, concepts: CONCEPTS, langs: LANGS, stepT: STEP_TS, loopPhases: `${LOOP_PHASE_STEP}s×full-period`, totalStates: total, durationSec: Number(secs), violationCount: violations.length, byType, violations }, null, 2));
+/* S149 — the coverage confession: a report carries its own scope so a slice
+   can never masquerade as a full-catalog proof. mode is DERIVED here (one
+   definition lives in audit-outputs.coverageMeta); `sampled` arrives via
+   --sampled from the CI strategy (S151) when the slice exceeded the cap. */
+const COVERAGE = coverageMeta({ catalogSize: ALL_CONCEPTS.length, requested: CONCEPTS, sampled: flag("sampled") });
+fs.writeFileSync(jsonPath, JSON.stringify({ generatedAt: new Date().toISOString(), commit: COMMIT, baseUrl: BASE_URL, coverage: COVERAGE, shard: SHARD, concepts: CONCEPTS, langs: LANGS, stepT: STEP_TS, loopPhases: `${LOOP_PHASE_STEP}s×full-period`, totalStates: total, durationSec: Number(secs), violationCount: violations.length, byType, violations }, null, 2));
 
 const lines = [];
 lines.push(`# M15 Deterministic Audit Report`);
 lines.push(``);
 lines.push(`- generated: ${new Date().toISOString()}`);
 lines.push(`- concepts: ${CONCEPTS.join(", ")}${SHARD ? ` (shard ${SHARD.index}/${SHARD.total})` : ""}`);
+lines.push(`- coverage: ${COVERAGE.proven}${COVERAGE.sampled ? " — SAMPLED: not a full-catalog proof" : ""}`);
 lines.push(`- languages: ${LANGS.join(", ")}`);
 lines.push(`- guided state space: steps × stepT ∈ {${STEP_TS.join(", ")}}`);
 lines.push(`- loop SMIL phases: 0→full period @ ${LOOP_PHASE_STEP}s (per-concept loopPeriodSec)`);

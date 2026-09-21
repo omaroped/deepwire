@@ -43,6 +43,7 @@
     "visual:lint-goldens": "node scripts/visual-goldens-lint.mjs",
     "workflows:lint": "bash scripts/workflow-lint.sh",
     "test:concept-of-path": "node tests/ci/concept-of-path.test.mjs",
+    "test:audit-outputs": "node tests/ci/audit-outputs.test.mjs",
     "audit:shard-test": "node tests/audit/shard.test.mjs"
   },
   "dependencies": {

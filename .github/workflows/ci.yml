@@ -156,6 +156,11 @@ jobs:
       - name: Concept-of-path mapper (S148)
         run: node tests/ci/concept-of-path.test.mjs
 
+      # S149 — the publishing boundary: fail-open re-assertion + the
+      # sampled-annotation contract that keeps a slice report honest.
+      - name: Audit-outputs contract (S149)
+        run: node tests/ci/audit-outputs.test.mjs
+
       - name: Gate report (S133)
         if: always()
         env:

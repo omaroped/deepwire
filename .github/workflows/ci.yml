@@ -1081,8 +1081,19 @@ jobs:
 
       - uses: ./.github/actions/boot-server
 
-      - name: Visual regression vs committed goldens
-        run: bun run visual:regress
+      # S163 — affected-goldens quick job: on PRs the strategy narrows the
+      # regression to the affected ∪ seeded-sample slice (fast visual
+      # feedback without the nightly's full-catalog cost); EMPTY on
+      # main/nightly = the full golden set (fail-open by construction).
+      - name: Visual regression vs committed goldens (affected slice on PRs, S163)
+        run: |
+          # direct node call so the flags are guaranteed to reach the script
+          if [ -n "${{ needs.build.outputs.audit_concepts }}" ]; then
+            echo "visual slice: ${{ needs.build.outputs.audit_concepts }}"
+            node scripts/visual-regress.mjs --concepts="${{ needs.build.outputs.audit_concepts }}"
+          else
+            node scripts/visual-regress.mjs
+          fi
 
       - name: Upload visual reports
         if: always()

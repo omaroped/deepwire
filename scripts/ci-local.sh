@@ -61,6 +61,8 @@ job_static() {
   bun tests/lazy-registry.test.mjs || die "scanner lazy-registry"
   bun scripts/scan-smil.mjs || die "scanner scan-smil"
   ok "lazy-registry + scan-smil green (SWC chunk scan rides 'scanners' — needs a build)"
+  bash scripts/workflow-lint.sh --ci || die "workflow lints (S141)"
+  ok "workflow lints: security + actionlint clean"
 }
 
 job_scanners() {

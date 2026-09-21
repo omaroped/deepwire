@@ -78,3 +78,4 @@ tests/audit/reports/*
 # contracts gate reports — same evidence class as audit reports (ADR-0001)
 # routine runs rotate locally; the battery JSON (docs/baseline/gates-*.json) is the tracked record
 tests/contracts/reports/
+.tools/

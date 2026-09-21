@@ -5,6 +5,8 @@ on:
     types: [opened, edited, reopened]
 
 permissions:
+  # S141-justified: reads PR metadata for the title check (least privilege
+  # that lets this workflow exist without `contents`).
   pull-requests: read
 
 jobs:

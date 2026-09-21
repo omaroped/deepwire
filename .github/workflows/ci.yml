@@ -96,9 +96,9 @@ jobs:
         id: clock
         run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (S141 pin)
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0 (S141 pin)
         with:
           bun-version: latest
 
@@ -107,7 +107,7 @@ jobs:
       # else hits. The `install` step still runs on cache hits — as a
       # fast no-op validation, not a download.
       - name: Cache Playwright browsers
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0 (S141 pin)
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ hashFiles('bun.lock') }}
@@ -124,6 +124,12 @@ jobs:
       - name: Typecheck
         run: bunx tsc --noEmit -p tsconfig.ci.json
 
+      # S141 — the factory inspects itself: workflow syntax (actionlint,
+      # pinned+checksum-verified binary) and the security lint (the
+      # pull_request_target / unpinned-action danger classes).
+      - name: Workflow lints (S141)
+        run: bash scripts/workflow-lint.sh --ci
+
       - name: Build
         run: bun run build
 
@@ -137,7 +143,7 @@ jobs:
       # copied in by the build script). One artifact feeds every
       # downstream job — nobody rebuilds (S127 finishes this).
       - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
         with:
           name: build-standalone
           path: .next/standalone/
@@ -155,7 +161,7 @@ jobs:
 
       - name: Upload gate report (S133)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
         with:
           name: gate-report-build
           path: gate-reports/
@@ -187,9 +193,9 @@ jobs:
         id: clock
         run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (S141 pin)
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0 (S141 pin)
         with:
           bun-version: latest
 
@@ -200,7 +206,7 @@ jobs:
         run: bunx playwright install --with-deps chromium
 
       - name: Download build artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0 (S141 pin)
         with:
           name: build-standalone
           path: .next/standalone
@@ -221,7 +227,7 @@ jobs:
 
       - name: Upload contracts report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
         with:
           name: contracts-report-${{ matrix.module }}
           path: tests/contracts/reports/
@@ -240,7 +246,7 @@ jobs:
 
       - name: Upload gate report (S133)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
         with:
           name: gate-report-contracts-${{ matrix.module }}
           path: gate-reports/
@@ -262,9 +268,9 @@ jobs:
         id: clock
         run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (S141 pin)
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0 (S141 pin)
         with:
           bun-version: latest
 
@@ -272,7 +278,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Download build artifact (for the SWC chunk scan)
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0 (S141 pin)
         with:
           name: build-standalone
           path: .next/standalone
@@ -301,7 +307,7 @@ jobs:
 
       - name: Upload gate report (S133)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
         with:
           name: gate-report-scanners
           path: gate-reports/
@@ -328,9 +334,9 @@ jobs:
         id: clock
         run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (S141 pin)
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0 (S141 pin)
         with:
           bun-version: latest
 
@@ -341,7 +347,7 @@ jobs:
         run: bunx playwright install --with-deps chromium
 
       - name: Download build artifact (S127 — one build in the graph)
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0 (S141 pin)
         with:
           name: build-standalone
           path: .next/standalone
@@ -359,7 +365,7 @@ jobs:
 
       - name: Upload audit reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
         with:
           name: audit-reports
           path: tests/audit/reports/
@@ -377,7 +383,7 @@ jobs:
 
       - name: Upload gate report (S133)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
         with:
           name: gate-report-audit
           path: gate-reports/
@@ -400,14 +406,14 @@ jobs:
         id: clock
         run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (S141 pin)
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0 (S141 pin)
         with:
           bun-version: latest
 
       - name: Cache Playwright browsers (S131 — the between-runs asset)
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0 (S141 pin)
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ hashFiles('bun.lock') }}
@@ -419,7 +425,7 @@ jobs:
         run: bunx playwright install --with-deps chromium
 
       - name: Download build artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0 (S141 pin)
         with:
           name: build-standalone
           path: .next/standalone
@@ -431,7 +437,7 @@ jobs:
 
       - name: Upload lab audit reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
         with:
           name: lab-audit-reports
           path: tests/audit/reports/
@@ -449,7 +455,7 @@ jobs:
 
       - name: Upload gate report (S133)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
         with:
           name: gate-report-labs
           path: gate-reports/
@@ -474,14 +480,14 @@ jobs:
         id: clock
         run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (S141 pin)
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0 (S141 pin)
         with:
           bun-version: latest
 
       - name: Cache Playwright browsers
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0 (S141 pin)
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ hashFiles('bun.lock') }}
@@ -493,7 +499,7 @@ jobs:
         run: bunx playwright install --with-deps chromium
 
       - name: Download build artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0 (S141 pin)
         with:
           name: build-standalone
           path: .next/standalone
@@ -518,7 +524,7 @@ jobs:
 
       - name: Upload gate report (S133)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
         with:
           name: gate-report-offline
           path: gate-reports/
@@ -541,9 +547,9 @@ jobs:
         id: clock
         run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (S141 pin)
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0 (S141 pin)
         with:
           bun-version: latest
 
@@ -551,7 +557,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Download build artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0 (S141 pin)
         with:
           name: build-standalone
           path: .next/standalone
@@ -609,7 +615,7 @@ jobs:
 
       - name: Upload gate report (S133)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
         with:
           name: gate-report-bundle-budget
           path: gate-reports/
@@ -634,10 +640,10 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (S141 pin)
 
       - name: Collect gate reports
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0 (S141 pin)
         with:
           pattern: gate-report-*
           merge-multiple: true
@@ -668,7 +674,7 @@ jobs:
 
       - name: Upload timing ledger (S138)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
         with:
           name: ci-timings
           path: ci-timings.csv

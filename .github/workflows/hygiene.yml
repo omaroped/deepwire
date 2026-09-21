@@ -27,6 +27,9 @@ on:
 
 permissions:
   contents: read
+  # S141-justified: `gh cache delete` is the entire point of cache-hygiene —
+  # cache eviction requires the `actions: write` scope. Nothing else in this
+  # workflow gets elevation, and the scope never travels to ci.yml.
   actions: write
 
 jobs:
@@ -54,6 +57,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (S141 pin)
       - name: Monthly CI cost cap (S140)
         run: node scripts/ci-cost-cap.mjs

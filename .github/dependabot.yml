@@ -1,0 +1,27 @@
+# S141 — the factory inspects itself.
+#
+# GitHub Actions dependencies: weekly review, version-bump PRs are then
+# re-pinned by commit SHA before merge (a Dependabot PR carries the tag ref;
+# the workflow-security lint refuses tag refs, so the pinning is mechanical,
+# not aspirational).
+#
+# Honest scope note: the application itself installs with bun (bun.lock).
+# Dependabot supports neither bun nor bun.lock today, so JS dependencies are
+# deliberately NOT configured here — a fake ecosystem entry that silently
+# does nothing would be worse than an honest absence. JS dependency review
+# is a human ritual (bun upgrade + gates:fast) until tooling catches up.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "UTC"
+    labels:
+      - "ci"
+      - "dependencies"
+    commit-message:
+      prefix: "ci"
+    open-pull-requests-limit: 5

@@ -636,3 +636,34 @@ Stage Summary:
 - Real catches this session: wrong-step golden promotion (D-023), flagship quiz id convention violations, 3 flagship banks below the standard mix, quiz-census report nondeterminism — every instrument introduced did real work on its first run
 - Human queue additions: ADR-0007 sign-off (sources in-app); S114 branch-protection half rides S041 (remote)
 - Next queue: W1-1E (S126–S140, gates graduate to CI — 15 steps) → 1F proof factory (S141–S158) → 1G runbooks/previews (S159–S170) → 1H seal v0.9.1 (S171–S186, wave exit tag gates-62-complete)
+
+---
+Task ID: 16
+Agent: main (Super Z)
+Task: Execute DEEPWIRE-1000 Wave 1 section 1E (S126–S140, "gates graduate to CI") — one step = one commit with tick + ledger row; exact honest percentage reporting.
+
+Work Log:
+- S126 (5349759): ci.yml split — build job + contracts as its OWN parallel job, matrix ×4 from fromJson(build.outputs); scripts/module-concepts.mjs DERIVES module→concept lists from the canonical MODULES registry (bun imports TS directly; 62=15+15+15+17); .github/actions/boot-server composite; pw browser cache on bun.lock hash.
+- S127 (03cdf96): build once, artifact EVERYWHERE — audit job takes the artifact diet; acceptance proven MECHANICALLY (parsed-YAML scan: exactly 1 `bun run build`, 2 download consumers).
+- S128 (e773d10): scanner trio as ONE fast job (timeout 5); trio green live (lazy PASS, smil 0 findings, swc 0 orphans on 264 chunks, 0.2s); fail-fast:false on contracts matrix; timeouts per plan (contracts 20, scanners 5, audit 100); honest adaptation: scan-swc-temps inspects BUILT chunks by design → artifact-fed, no path filters anywhere.
+- S129 (18f5b0b): bundle budget WITH deltas — ONE measurement definition (scripts/lib/measure-initial-js.mjs) shared by CLI + delta engine; REAL first baseline measured live: 189.61 KB (0.4 KB under warn); 12-assertion contract test incl. the plan's exact "187.9 KB (+3.2 KB ⚠️)" through the real CLI; dedicated bundle-budget job with idempotent marker comment (PATCH thread, never spam).
+- S130 (1267ec1): concurrency asymmetry — cancel-in-progress only for pull_request (documented above the block; main = the record: S138 timings + S129 baseline re-anchors).
+- S131 (f384238): labs its OWN job (timeout 30); pyodide "caching" resolved honestly (12MB runtime ships IN-REPO, rides the artifact; the real cache = browsers); FULL LOCAL LAB AUDIT: 184/184 states, 0 violations, 360.9s; env repair en route: chromium headless shell reinstalled post-reboot.
+- S132 (f6dbe9b): offline job; BOTH tests green live against the real build (PWA: 22 shell entries, network cut, landing/overlay/page offline, 0 errors; pyodide: 24 files cached, REAL CPython executed offline).
+- S133 (6611546): THE GATE-SUMMARY BOT — all 7 gates write {gate,status,duration_s,counts} + upload; summary job needs ALL ×7 if:always(), renders via scripts/gate-summary.mjs, posts idempotently on <!-- gates-bot -->; presentation laws chaos-tested (11 assertions): red-first, cancelled→"— skipped" never red, runbook first-3-lines inlined (docs/ci/runbooks ×7), needs-backstop, byte-identical determinism, NO skip-token machinery; minimal permissions.
+- S134 (0461cde): WAITING-HUMAN — docs/ops/required-checks.md: the exact 10 check names (matrix legs enumerated; summary deliberately never required) + 6-step attack procedure; needs remote + human.
+- S135 (d4834c5): nightly cron "17 2 * * *" (off the hour on purpose) + workflow_dispatch; YAML-asserted; live-fire rides S041.
+- S136 (4ffcda4): docs/ci/README.md — the one table (job→gate→duration→failure-meaning→runbook) + the laws the graph encodes; on-call reads a table, not YAML.
+- S137 (cd790ae): docs/testing.md — THE FLAKE LAW (retry ONLY infra, never a result; non-determinism = P1; 14-day quarantine ceiling; tests-only, gates never); docs/ops/flaky.csv created.
+- S138 (256a4cb): scripts/ci-timings.mjs — append-only timing ledger + TOTAL_GATE_MIN + the 40-min audit alert (WARNING, never red); 13-assertion contract test; wired into summary job (ci-metrics branch-push = S041 satellite; CSV rides artifacts 90d).
+- S139 (bb7c62f): scripts/ci-local.sh — 10 subcommands 1:1 with ci.yml; LIVE ACCEPTANCE: static+build green 60.5s; contracts networking green 62.6s through the real matrix path (report contracts-20260921-133359); its own first run caught its own bug (boot predicate -x→-f).
+- S140 (b1b2e8f): workers=2 standing claim documented as falsifiable (one contradicting run = P1); hygiene.yml (weekly cache eviction + cost-cap); scripts/ci-cost-cap.mjs proven on 4 fixture paths; real catch: my own test calls used space-separated flags against the = interface.
+- Gates graduation en route: docs-lint caught the reserved "N concepts" pattern in the S134 runbook (fixed by rewording — the gate works in 1E too).
+- Close-out: gates:fast exit 0 on the full tree.
+
+Stage Summary:
+- Wave 1 section 1E (S126–S140) EXECUTED COMPLETE: ci.yml is now a real job graph (build → contracts×4 · scanners · audit · labs · offline · bundle-budget · summary), one build, artifact-fed, leashed, asymmetry-concurrent, nightly+dispatch, bot-summarized, timing-ledgered, locally reproducible.
+- HONEST PROGRESS: 122/1000 steps ticked+VERIFIED = 12.2% (108 at session start → +14: S126, S127, S128, S129, S130, S131, S132, S133, S135, S136, S137, S138, S139, S140); S134 = WAITING-HUMAN (runbook prepared, needs remote + human).
+- Satellite legs parked on S041 (no git remote — nothing fake): required-checks settings, docs-only-PR trigger proof, live PR comments, two-push cancellation, CI-green badges, scratch-branch chaos, ci-metrics branch push, cost alerts live-fire. Every locally-provable leg WAS proven live.
+- Real catches this session: scan-swc-temps needs built chunks (trio design decision recorded), chromium shell lost to reboot, docs-lint reserved-pattern violation, ci-local -x predicate, cost-cap string-flag coercion.
+- Next queue: W1-1F proof factory (S141–S158) → 1G runbooks/previews (S159–S170) → 1H seal v0.9.1 (S171–S186, wave exit tag gates-62-complete); human queue: S041 remote/credentials (unblocks 9 satellite legs), ADR-0006/0007 sign-offs, mirrors S041, rights record S046.

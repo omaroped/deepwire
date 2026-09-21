@@ -15,7 +15,18 @@ name: CI
 #         `build-standalone` and boot it. Building three times per
 #         pipeline is the amateur CI tax — abolished.
 #
-#   Job graph:  build ─┬→ contracts (matrix ×4)
+#   S128  the scanner trio as ONE fast job: test:lazy + scan-smil +
+#         scan-swc-temps. fail-fast:false on matrices — one flaky module
+#         must not mask the rest. Per-job timeouts: audit 100, contracts
+#         20, labs 30, scanners 5 — a hung job dies with its name on it.
+#         (scan-swc-temps inspects BUILT chunks by design — the SWC
+#         orphan-tempvar crash class only exists in compiled output —
+#         so the trio downloads the artifact; it never rebuilds, and it
+#         still runs on EVERY PR including docs-only ones: nothing in
+#         this workflow is path-filtered.)
+#
+#   Job graph:  build ─┬→ contracts (matrix ×4, fail-fast:false)
+#                      ├→ scanners (trio, 5-min leash)
 #                      ├→ audit (+ smoke, labs, budget)
 #                      └→ (offline joins at S132)
 #
@@ -108,9 +119,14 @@ jobs:
   contracts:
     needs: build
     runs-on: ubuntu-latest
+    # S128 — a hung contracts job dies with its name on it at 20min.
+    timeout-minutes: 20
     env:
       AUDIT_BASE_URL: http://localhost:3100
     strategy:
+      # S128 — one flaky module must not mask the rest: a networking
+      # failure must NOT cancel in-flight robotics/python/drones runs.
+      fail-fast: false
       matrix:
         module: ${{ fromJson(needs.build.outputs.modules_json) }}
     steps:
@@ -156,16 +172,55 @@ jobs:
           if-no-files-found: ignore
 
   # ------------------------------------------------------------
+  # scanners — THE FAST TRIO (S128). Each scanner has already caught
+  # a real production-crash class (lazy-registry drift, SMIL seam
+  # cuts D-010, SWC orphan tempvars). One job, one 5-minute leash,
+  # artifact-fed (no rebuild). docs-only PRs still run it: this
+  # workflow has no path filters — by design.
+  # ------------------------------------------------------------
+  scanners:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Download build artifact (for the SWC chunk scan)
+        uses: actions/download-artifact@v4
+        with:
+          name: build-standalone
+          path: .next/standalone
+
+      - name: Scanner — lazy registry sync
+        run: bun tests/lazy-registry.test.mjs
+
+      - name: Scanner — SMIL choreography law
+        run: bun scripts/scan-smil.mjs
+
+      - name: Scanner — SWC orphan tempvars (built chunks)
+        # scan-swc-temps reads .next/static/chunks from the repo root;
+        # the artifact lands in .next/standalone, so point the scanner
+        # at the artifact's chunk tree explicitly.
+        run: bun scripts/scan-swc-temps.mjs .next/standalone/.next/static/chunks
+
+  # ------------------------------------------------------------
   # audit — the deterministic full-catalog scene audit (S127:
   # artifact diet — downloads the ONE build, never rebuilds).
   # ------------------------------------------------------------
   audit:
     needs: build
     runs-on: ubuntu-latest
-    # 180min: a 2-core shared runner executes the full-catalog scene audit
-    # roughly 2x slower than the reference machine (~27min) plus the
-    # 184-state Pyodide lab audit — 90min cut it too close on first run.
-    timeout-minutes: 180
+    # S128 — 100min leash (the reference full-catalog run is ~27min on
+    # the reference machine, ~2x on shared runners; 100 leaves headroom
+    # without letting a hung run eat the 6-hour job limit).
+    timeout-minutes: 100
     env:
       AUDIT_BASE_URL: http://localhost:3100
     steps:

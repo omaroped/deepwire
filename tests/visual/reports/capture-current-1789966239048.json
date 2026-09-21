@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-09-21T04:50:39.048Z",
+  "mode": "current",
+  "baseUrl": "http://localhost:3100",
+  "frames": 9,
+  "ok": 9,
+  "errors": 0,
+  "durationSec": 7.5,
+  "matrix": {
+    "concepts": 1,
+    "langs": [
+      "ar"
+    ],
+    "themes": [
+      "paper"
+    ],
+    "guidedTs": [
+      0.5
+    ],
+    "loopFractions": [
+      0.1,
+      0.35,
+      0.6,
+      0.85
+    ]
+  },
+  "failed": []
+}

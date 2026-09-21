@@ -158,7 +158,6 @@ for (const frame of frames) {
 }
 
 /* ---------- reporting ---------- */
-/* ---------- reporting ---------- */
 const pass = results.filter((r) => r.status === "pass");
 const drift = results.filter((r) => r.status === "drift");
 const promoted = results.filter((r) => r.status === "promoted" || r.status === "promoted-new-golden");
@@ -169,6 +168,7 @@ const sizeDrift = results.filter((r) => r.status === "size-drift");
 /* ---------- S112: drift evidence as artifacts, not re-run hope ----------
    Every drifted frame gets a golden|current|diff triptych sheet per concept,
    composed by the SAME montage engine the review walls use. */
+let triptych = null;
 if (drift.length && !PROMOTE) {
   const { spawnSync: spawn2 } = require("node:child_process");
   const tri = spawn2(process.execPath, [
@@ -180,6 +180,13 @@ if (drift.length && !PROMOTE) {
     "--out=tests/visual/diffs/triptychs",
     `--frames=${drift.map((r) => r.frame).join(",")}`,
   ], { stdio: "inherit" });
+  /* the report records the artifact so CI and humans can find the evidence
+     without re-running anything (debug from artifacts, not from hope) */
+  triptych = {
+    emitted: tri.status === 0,
+    dir: "tests/visual/diffs/triptychs",
+    frames: drift.map((r) => r.frame),
+  };
   if (tri.status !== 0) console.error("  ⚠ triptych emission failed (diffs still on disk)");
 }
 
@@ -197,6 +204,7 @@ const report = {
   pass: pass.length,
   drift: drift.length,
   promoted: promoted.length,
+  triptych,
   missingGolden: missingGolden.length,
   missingCurrent: missingCurrent.length,
   sizeDrift: sizeDrift.length,

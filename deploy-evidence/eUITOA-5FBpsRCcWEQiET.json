@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-09-21T23:29:30.353Z",
+  "generatedAt": "2026-09-21T23:56:20.226Z",
   "base": "http://localhost:3100",
   "buildId": "eUITOA-5FBpsRCcWEQiET",
-  "sha": "57aec10fc808e92a73e5dd031360f93a40c2cfe9",
+  "sha": "925c7476e3c81c055ba992689ceeccfbaab257b8",
   "verdict": "GREEN",
   "checks": [
     {
@@ -10,7 +10,7 @@
       "check": "home 200 no-JS",
       "url": "/",
       "pass": true,
-      "detail": "200 · 50ms"
+      "detail": "200 · 51ms"
     },
     {
       "step": "S195",
@@ -21,67 +21,67 @@
         {
           "id": "ip-address",
           "status": 200,
-          "ms": 10
+          "ms": 7
         },
         {
           "id": "dns",
           "status": 200,
-          "ms": 4
+          "ms": 5
         },
         {
           "id": "ports",
           "status": 200,
-          "ms": 13
+          "ms": 9
         },
         {
           "id": "mac-address",
           "status": 200,
-          "ms": 6
+          "ms": 4
         },
         {
           "id": "packets",
           "status": 200,
-          "ms": 6
+          "ms": 4
         },
         {
           "id": "nat",
           "status": 200,
-          "ms": 5
+          "ms": 6
         },
         {
           "id": "dhcp",
           "status": 200,
-          "ms": 4
+          "ms": 3
         },
         {
           "id": "osi",
           "status": 200,
-          "ms": 8
+          "ms": 4
         },
         {
           "id": "subnetting",
           "status": 200,
-          "ms": 5
+          "ms": 6
         },
         {
           "id": "router-switch",
           "status": 200,
-          "ms": 4
+          "ms": 5
         },
         {
           "id": "tcp-udp",
           "status": 200,
-          "ms": 21
+          "ms": 4
         },
         {
           "id": "http-https",
           "status": 200,
-          "ms": 6
+          "ms": 4
         },
         {
           "id": "tls",
           "status": 200,
-          "ms": 4
+          "ms": 21
         },
         {
           "id": "firewall",
@@ -91,7 +91,7 @@
         {
           "id": "vpn",
           "status": 200,
-          "ms": 8
+          "ms": 5
         },
         {
           "id": "rb-origins",
@@ -106,17 +106,17 @@
         {
           "id": "rb-industrial",
           "status": 200,
-          "ms": 5
+          "ms": 6
         },
         {
           "id": "rb-timeline",
           "status": 200,
-          "ms": 4
+          "ms": 3
         },
         {
           "id": "rb-service",
           "status": 200,
-          "ms": 4
+          "ms": 3
         },
         {
           "id": "rb-questions",
@@ -126,47 +126,47 @@
         {
           "id": "rb-see-think-act",
           "status": 200,
-          "ms": 6
+          "ms": 3
         },
         {
           "id": "rb-perception",
           "status": 200,
-          "ms": 4
+          "ms": 3
         },
         {
           "id": "rb-localization",
           "status": 200,
-          "ms": 3
+          "ms": 4
         },
         {
           "id": "rb-cognition",
           "status": 200,
-          "ms": 4
+          "ms": 5
         },
         {
           "id": "rb-middleware",
           "status": 200,
-          "ms": 6
+          "ms": 4
         },
         {
           "id": "rb-distributed",
           "status": 200,
-          "ms": 4
+          "ms": 3
         },
         {
           "id": "rb-transparency",
           "status": 200,
-          "ms": 3
+          "ms": 4
         },
         {
           "id": "rb-scaling",
           "status": 200,
-          "ms": 4
+          "ms": 3
         },
         {
           "id": "rb-architectures",
           "status": 200,
-          "ms": 5
+          "ms": 4
         },
         {
           "id": "py-variables",
@@ -181,12 +181,12 @@
         {
           "id": "py-operators",
           "status": 200,
-          "ms": 13
+          "ms": 4
         },
         {
           "id": "py-conditions",
           "status": 200,
-          "ms": 3
+          "ms": 4
         },
         {
           "id": "py-loops",
@@ -196,52 +196,52 @@
         {
           "id": "py-functions",
           "status": 200,
-          "ms": 3
+          "ms": 4
         },
         {
           "id": "py-lists",
           "status": 200,
-          "ms": 6
+          "ms": 3
         },
         {
           "id": "py-dicts",
           "status": 200,
-          "ms": 3
+          "ms": 7
         },
         {
           "id": "py-sets",
           "status": 200,
-          "ms": 4
+          "ms": 3
         },
         {
           "id": "py-tuples",
           "status": 200,
-          "ms": 4
+          "ms": 3
         },
         {
           "id": "py-oop",
           "status": 200,
-          "ms": 4
+          "ms": 3
         },
         {
           "id": "py-modules",
           "status": 200,
-          "ms": 4
+          "ms": 5
         },
         {
           "id": "py-files",
           "status": 200,
-          "ms": 3
+          "ms": 4
         },
         {
           "id": "py-exceptions",
           "status": 200,
-          "ms": 4
+          "ms": 3
         },
         {
           "id": "py-libraries",
           "status": 200,
-          "ms": 6
+          "ms": 4
         },
         {
           "id": "dr-anatomy",
@@ -251,22 +251,22 @@
         {
           "id": "dr-types",
           "status": 200,
-          "ms": 3
+          "ms": 4
         },
         {
           "id": "dr-quad-dynamics",
           "status": 200,
-          "ms": 4
+          "ms": 3
         },
         {
           "id": "dr-four-forces",
           "status": 200,
-          "ms": 3
+          "ms": 4
         },
         {
           "id": "dr-sky-conditions",
           "status": 200,
-          "ms": 5
+          "ms": 3
         },
         {
           "id": "dr-brushless",
@@ -276,17 +276,17 @@
         {
           "id": "dr-esc-pwm",
           "status": 200,
-          "ms": 3
+          "ms": 5
         },
         {
           "id": "dr-propulsion-choice",
           "status": 200,
-          "ms": 4
+          "ms": 7
         },
         {
           "id": "dr-battery",
           "status": 200,
-          "ms": 5
+          "ms": 3
         },
         {
           "id": "dr-flight-time",
@@ -296,22 +296,22 @@
         {
           "id": "dr-power-grid",
           "status": 200,
-          "ms": 3
+          "ms": 4
         },
         {
           "id": "dr-flight-controller",
           "status": 200,
-          "ms": 8
+          "ms": 4
         },
         {
           "id": "dr-rc-chain",
           "status": 200,
-          "ms": 4
+          "ms": 3
         },
         {
           "id": "dr-control-modes",
           "status": 200,
-          "ms": 3
+          "ms": 4
         },
         {
           "id": "dr-radio-link",
@@ -321,7 +321,7 @@
         {
           "id": "dr-gcs",
           "status": 200,
-          "ms": 6
+          "ms": 4
         },
         {
           "id": "dr-build-to-fly",
@@ -374,7 +374,37 @@
       "step": "S196",
       "check": "/offline 200",
       "pass": true,
-      "detail": "200 · 2ms"
+      "detail": "200 · 3ms"
+    },
+    {
+      "step": "S214",
+      "check": "declared X-Content-Type-Options",
+      "pass": true,
+      "detail": "vercel.json=\"nosniff\" (want *nosniff*) — served assertion at S284"
+    },
+    {
+      "step": "S214",
+      "check": "declared X-Frame-Options",
+      "pass": true,
+      "detail": "vercel.json=\"DENY\" (want *DENY*) — served assertion at S284"
+    },
+    {
+      "step": "S214",
+      "check": "declared Referrer-Policy",
+      "pass": true,
+      "detail": "vercel.json=\"strict-origin-when-cross-origin\" (want *strict-origin-when-cross-origin*) — served assertion at S284"
+    },
+    {
+      "step": "S214",
+      "check": "declared Permissions-Policy",
+      "pass": true,
+      "detail": "vercel.json=\"camera=(), microphone=(), geolocation=(), interest-cohort=()\" (want *camera=()*) — served assertion at S284"
+    },
+    {
+      "step": "S214",
+      "check": "declared Strict-Transport-Security",
+      "pass": true,
+      "detail": "vercel.json=\"max-age=300\" (want *max-age=*) — served assertion at S284"
     }
   ]
 }

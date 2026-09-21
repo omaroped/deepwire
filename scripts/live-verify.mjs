@@ -132,6 +132,31 @@ for (const [label, p, law] of [
 const off = await head(`${BASE}/offline`);
 results.push({ step: "S196", check: "/offline 200", pass: off.status === 200, detail: `${off.status} · ${off.ms}ms` });
 
+/* ---- S214: headers as a permanent gate — the full declared/served matrix ---- */
+const HEADER_MATRIX = [
+  ["X-Content-Type-Options", "nosniff"],
+  ["X-Frame-Options", "DENY"],
+  ["Referrer-Policy", "strict-origin-when-cross-origin"],
+  ["Permissions-Policy", "camera=()"],
+  ["Strict-Transport-Security", "max-age="],
+];
+{
+  const isProd = /localhost|127\.0\.0\.1/.test(BASE) ? false : true;
+  const vj = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
+  const g = (vj.headers ?? []).find((h) => h.source === "/(.*)");
+  for (const [key, want] of HEADER_MATRIX) {
+    const declaredRow = g?.headers.find((x) => x.key === key);
+    if (isProd) {
+      const homeH = (await head(`${BASE}/`)).headers;
+      const served = homeH[key.toLowerCase()] ?? "";
+      results.push({ step: "S214", check: `served ${key}`, pass: served.includes(want), detail: `served="${served || "ABSENT"}" (want *${want}*)` });
+    } else {
+      const ok = declaredRow && declaredRow.value.includes(want);
+      results.push({ step: "S214", check: `declared ${key}`, pass: Boolean(ok), detail: `vercel.json="${declaredRow?.value ?? "ABSENT"}" (want *${want}*) — served assertion at S284` });
+    }
+  }
+}
+
 /* ---- verdict ---- */
 const red = results.filter((r) => !r.pass);
 const verdict = red.length === 0 ? "GREEN" : `RED (${red.length})`;

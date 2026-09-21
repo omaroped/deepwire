@@ -25,9 +25,15 @@ name: CI
 #         still runs on EVERY PR including docs-only ones: nothing in
 #         this workflow is path-filtered.)
 #
+#   S129  bundle budget WITH deltas — warn 190 KB, fail 200 KB; the
+#         budget job reports "189.6 KB (+3.2 KB ⚠️)" on every PR —
+#         the delta is the information, the absolute number is
+#         context. Baseline: docs/perf/bundle-baseline.json.
+#
 #   Job graph:  build ─┬→ contracts (matrix ×4, fail-fast:false)
 #                      ├→ scanners (trio, 5-min leash)
 #                      ├→ audit (+ smoke, labs, budget)
+#                      ├→ bundle-budget (S129: own job, own voice)
 #                      └→ (offline joins at S132)
 #
 #   Deploy: Vercel (vercel.json) — see AGENTS.md "Launch & packaging
@@ -40,11 +46,18 @@ on:
     branches: [main]
   pull_request:
 
-# S130 will make this asymmetric (PRs cancel, main never). Kept
-# simple until that step lands; see the concurrency block below.
+# S130 — CONCURRENCY SEMANTICS: the asymmetry is DELIBERATE.
+#   • pull_request runs: cancel-in-progress — three quick pushes to one
+#     branch leave exactly ONE pipeline (the newest); intermediate runs
+#     would only burn shared-runner minutes re-proving stale code.
+#   • main runs: NEVER cancelled — every push to main runs to completion
+#     and produces a full verdict. Main is the record: its durations feed
+#     the timing ledger (S138), its runs re-anchor the bundle baseline
+#     (S129) — killing a main run mid-flight would punch a hole in that
+#     history to save minutes we chose to spend.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -244,9 +257,6 @@ jobs:
 
       - uses: ./.github/actions/boot-server
 
-      - name: Bundle budget gate (initial JS < 200KB gz)
-        run: bun scripts/measure-initial-js.mjs
-
       - name: Production smoke
         run: bun run smoke:prod
 
@@ -266,3 +276,72 @@ jobs:
           name: audit-reports
           path: tests/audit/reports/
           retention-days: 14
+
+  # ------------------------------------------------------------
+  # bundle-budget — S129. Warn at 190, fail at 200, report the
+  # DELTA against the committed baseline. The comment is idempotent
+  # (HTML marker) so force-pushes update one thread, never spam.
+  # ------------------------------------------------------------
+  bundle-budget:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: build-standalone
+          path: .next/standalone
+
+      - uses: ./.github/actions/boot-server
+
+      - name: Bundle budget with delta
+        id: budget
+        run: |
+          OUT=$(bun scripts/bundle-delta.mjs)
+          echo "$OUT"
+          LINE=$(echo "$OUT" | grep '^Bundle budget:')
+          echo "line=${LINE}" >> "$GITHUB_OUTPUT"
+
+      - name: Report on the PR (idempotent — one thread, updated in place)
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LINE: ${{ steps.budget.outputs.line }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          BODY="<!-- bundle-budget -->
+          ## 📦 Bundle budget (S129)
+
+          \`\`\`
+          ${LINE}
+          \`\`\`
+
+          thresholds: warn > 190 KB · fail > 200 KB (gzipped initial route)
+          baseline: \`docs/perf/bundle-baseline.json\` — bump it on \`main\` only,
+          with the budget conversation in the commit message."
+          # idempotency: find the ONE existing comment carrying the marker
+          FOUND=$(gh api "repos/${REPO}/issues/${PR}/comments" --paginate \
+            --jq '.[] | select(.body | startswith("<!-- bundle-budget -->")) | .id' | head -1)
+          if [ -n "$FOUND" ]; then
+            gh api "repos/${REPO}/issues/comments/${FOUND}" \
+              --method PATCH -f body="$BODY" > /dev/null
+            echo "comment ${FOUND} updated in place"
+          else
+            gh api "repos/${REPO}/issues/${PR}/comments" \
+              --method POST -f body="$BODY" > /dev/null
+            echo "comment created"
+          fi

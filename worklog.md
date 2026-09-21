@@ -686,3 +686,18 @@ Stage Summary:
 - D-024 recorded (corrupted push filter since S126 — fixed + linted into impossibility)
 - Next queue: S146 (isolation/concurrent-shard proof) → S147 (retention+failure-screenshot polish) → S148 (concept-of-path blast radius) → S149–S153 → S154–S157 (runner: likely WAITING-HUMAN — no Docker/second machine) → S158 (cache law) → 1G
 - Human queue unchanged: S041 remote/credentials (unblocks 9+ satellite legs), ADR-0006/0007 sign-offs, mirrors S041, rights record S046
+
+---
+Task ID: 17 (addendum — session close)
+Agent: main (Super Z)
+Task: Close out session 17 with exact numbers.
+
+Work Log:
+- S146 (16c5a14): isolation — exclusive report-dir creation (.PID/.n.PID EEXIST fallback; collision impossible BY CONSTRUCTION), audit-merge regex tolerates the suffix; NEW ci-local audit-parallel acceptance; HONEST mapping of the plan's port clause (browsers = ephemeral Playwright contexts/ports, CI legs = separate machines, the one shared single-machine resource = the reports dir → made structurally collision-proof); LIVE: 4 concurrent shards, 0 collisions, MERGE CLEAN 240/240 states 8/8 concepts
+- S147 (7d0e1c7): failure evidence + wall-clock — violation screenshots (cap 20/run, scratch-dir rename flow, empty-scratch rmdir), CI if:always() upload carries them; --tol sensitivity dial (default 2 = AA-noise floor; ip-address at tol=0 = 0 violations — genuinely clean); PROVEN by controlled fault injection (wrong-server → harness-error → PNG in report/screenshots/); per-shard durationSec in merged verdict rows; matrix/60-min-leash/14d-retention legs recorded under S145 (landed with the matrix restructure)
+
+Stage Summary:
+- HONEST PROGRESS: 129/1000 steps VERIFIED = 12.9% (122 at session start → +7: S141, S142, S143, S144, S145, S146, S147; plan checkbox count = 129)
+- 1F remaining: S148 (concept-of-path blast radius) → S149–S153 → S154–S157 (runner provisioning/image — expected WAITING-HUMAN, no Docker/second machine in sandbox) → S158 (the one cache law)
+- Real catches this session: D-024 (corrupted push filter since S126), actionlint's forward-reference catch on my own injection, the report-dir collision, the hasFlag/--flag=value parsing bug, double-nesting + empty-rename in the screenshot flow — every instrument did real work on first contact
+- Human queue unchanged: S041 remote/credentials (unblocks the satellite legs), ADR-0006/0007 sign-offs, mirrors S041, rights record S046

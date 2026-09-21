@@ -1,0 +1,66 @@
+# S156 — the visual-contract gates ON THE PINNED RUNNER.
+#
+# INERT UNTIL THE OPERATOR FLIPS THE SWITCH: the jobs are pinned to
+# [self-hosted, visual-contract] AND gated on the repo variable
+# VISUAL_RUNNER_READY == "true" (Settings → Secrets → Variables).
+# Before that, this workflow no-ops — shared runners keep owning the PR
+# visual leg. After the flip, the pixel contract runs where the fonts are
+# a physical property of the machine (ADR-0008).
+#
+# Live proof (both gates green on the runner) is the S156 WAITING-HUMAN
+# leg — the sandbox has no runner; the wiring is what this file delivers.
+
+name: visual-contract
+
+on:
+  workflow_dispatch: # the operator's first live proof runs by hand
+  schedule:
+    - cron: "43 3 * * *" # nightly, off the hour on purpose (S135 convention)
+
+permissions:
+  contents: read # the contract only reads + uploads artifacts
+
+concurrency:
+  group: visual-contract
+  cancel-in-progress: false # the pixel contract is never cancelled mid-flight
+
+jobs:
+  visual-contract:
+    if: vars.VISUAL_RUNNER_READY == 'true'
+    runs-on: [self-hosted, visual-contract]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (S141 pin)
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0 (S141 pin)
+        with:
+          bun-version: latest
+
+      - name: Build (the runner's image owns fonts — build happens HERE so fonts resolve)
+        run: bun run build
+
+      - name: Boot the standalone server
+        run: |
+          PORT=3100 NODE_ENV=production HOSTNAME=127.0.0.1 \
+            nohup node .next/standalone/server.js > server.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3100/ > /dev/null && exit 0
+            sleep 1
+          done
+          echo "server failed to boot"; cat server.log; exit 1
+
+      - name: Contracts + visual regression inside the pinned image (S156)
+        env:
+          AUDIT_BASE_URL: http://localhost:3100
+          VISUAL_RUNNER_VERSION: "1"
+        run: bash scripts/runner-gates.sh
+
+      - name: Upload receipts + reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
+        with:
+          name: visual-contract-receipts
+          path: |
+            /tmp/runner-gate-receipt.txt
+            tests/visual/**
+          retention-days: 90

@@ -148,6 +148,17 @@
 
 **Anchor registry** (steps referenced across waves — keep these ids stable): S012 evidence-policy ADR · S037 branch protection · S039 plan-copy · S046 drones rights (a launch blocker) · S076 course constants · S077 rounding ADR · S101 pinned renderer · S178 gate-matrix strict · S187 Vercel project · S194 live-verify · S212 CSP enforcement · S261 minors policy · S262 counsel review · S287 playbook publish · S325 focus mode · S439 editor ADR · S443 Lite mode · S533 locale-routing ADR · S559 tutor eval harness · S577 red-team corpus · S632 sync ADR · S686 certificates ADR · S713 regulation ADR · S819 TTS ADR · S867 class codes · S987 course-#5 decision · S998 program close-out.
 
+**The evidence table** (S174 — every claim links into the report directory that produced it; the LATEST pointer and the reports themselves are the receipts):
+
+| Claim | Value | Producer / report directory | Date |
+|---|---|---|---|
+| Teaching contracts verified | 62/62 concepts · 517/517 clauses PASS | `tests/contracts/run-contracts.mjs` → `tests/contracts/reports/contracts-20260921-215308/` (report.json + report.md) | 2026-09-21 |
+| Deterministic scene audit (canonical) | 8,928 states · 0 violations | `tests/audit/run-audit.mjs --all` → `tests/audit/reports/canonical/701205c/` (report.json + MANIFEST.sha256) | 2026-09-19 |
+| Visual goldens (the 2,232) | 2,232 PNGs · 62 concept dirs · 9 frames/concept (guided-0..4 + loop-0..3 ×1 theme/lang set per S104 schema) | `scripts/visual-capture.mjs` → `tests/visual/goldens/` (131 MB, completeness-linted by `scripts/visual-goldens-lint.mjs`) | 2026-09-21 |
+| Visual regression (drift) | 0 drift, max noise 0.000% on the D-023 recovery triptych | `scripts/visual-regress.mjs` → `tests/visual/reports/regress-check-*.json` | 2026-09-21 |
+| Quiz census | 62/62 coverage · shape law enforced | `scripts/quiz-census.mjs` → `tests/quiz-census-report.json` | 2026-09-21 |
+| Gates evidence index | per-run verdicts + coverageMeta | `scripts/audit-outputs.mjs` (the ONE coverage block law, S149) → every `report.json` above | — |
+
 ---
 
 ## 5 · The 1,000 steps
@@ -379,7 +390,7 @@
 - [x] **S171** [CONTRACT] 🤖 S — **The scaffolder grows.** `new-concept.ts --id drone-x --module drones` emits: contract template (clause menu pre-filtered by module), the golden-capture command, and a per-concept checklist file. ✅ Scaffolder output complete.
 - [x] **S172** [DOCS] 🤖 S — **`adding-a-module.md` updated + guide–tool convergence:** each documented flag must exist in the tool's `--help` (docs-lint partially verifies) — guides and tools that drift are two lies instead of one truth. Contracts + goldens mandatory at concept creation. ✅ Docs match tool.
 - [x] **S173** [DOCS] 🤖 S — **Per-concept checklist files generated** (`docs/checklists/{id}.md`): the nine artifacts as checkboxes + the polish list — process becomes a per-artifact document instead of a memory exercise. ✅ 62 files render.
-- [ ] **S174** [EVID] 🤖 S — **Evidence table + ledger continuity.** Update the §4 evidence table (contracts 62/62; 2,232 frames) with links into report directories; write M96+ milestone entries in the LEDGER's established voice — the drones cycle gets its chapter. ✅ Rows + entries committed.
+- [x] **S174** [EVID] 🤖 S — **Evidence table + ledger continuity.** Update the §4 evidence table (contracts 62/62; 2,232 frames) with links into report directories; write M96+ milestone entries in the LEDGER's established voice — the drones cycle gets its chapter. ✅ Rows + entries committed.
 - [ ] **S175** [DOCS] 🤖 S — **README headline via tokens.** "62 concepts · all four gates" rendered from the registry — the front page can never again claim a stale number. ✅ Token rendered.
 - [ ] **S176** [OPS] 🤖 S — **The beta-candidate memo.** One page: what v0.9.1 claims (each claim → its gate), what it does *not* claim (field truth — none exists), top-5 risks. The document you hand an expert panel; writing it now makes due-diligence-ready a *property* of the repo, not an event. ✅ Memo committed.
 - [ ] **S177** [CONTRACT] 🤖 S — **`bun run contracts` → 62/62 green; commit the report** as the canonical evidence row. ✅ Report committed.

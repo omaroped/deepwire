@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-09-21T06:05:20.243Z",
+  "manifestConcepts": 62,
+  "banksFound": 62,
+  "orphanBanks": 0,
+  "totalQuestions": 301,
+  "drones": {
+    "banks": 17,
+    "questions": 85,
+    "expected": 85
+  },
+  "byModule": {
+    "networking": 73,
+    "drones": 85,
+    "python": 70,
+    "robotics": 73
+  }
+}

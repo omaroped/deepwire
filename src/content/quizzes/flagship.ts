@@ -8,7 +8,7 @@ import type { QuizQuestion } from "@/lib/quiz/types";
 
 export const ipAddressQuiz: QuizQuestion[] = [
   {
-    id: "ip-q1",
+    id: "ip-address-q1",
     conceptId: "ip-address",
     type: "mcq",
     prompt: {
@@ -26,7 +26,7 @@ export const ipAddressQuiz: QuizQuestion[] = [
     },
   },
   {
-    id: "ip-q2",
+    id: "ip-address-q2",
     conceptId: "ip-address",
     type: "mcq",
     prompt: {
@@ -44,7 +44,7 @@ export const ipAddressQuiz: QuizQuestion[] = [
     },
   },
   {
-    id: "ip-q3",
+    id: "ip-address-q3",
     conceptId: "ip-address",
     type: "ordering",
     prompt: {
@@ -61,7 +61,7 @@ export const ipAddressQuiz: QuizQuestion[] = [
     },
   },
   {
-    id: "ip-q4",
+    id: "ip-address-q4",
     conceptId: "ip-address",
     type: "matching",
     prompt: {
@@ -88,7 +88,7 @@ export const ipAddressQuiz: QuizQuestion[] = [
     },
   },
   {
-    id: "ip-q5",
+    id: "ip-address-q5",
     conceptId: "ip-address",
     type: "mcq",
     prompt: {
@@ -192,7 +192,7 @@ export const dnsQuiz: QuizQuestion[] = [
 
 export const tcpUdpQuiz: QuizQuestion[] = [
   {
-    id: "tu-q1",
+    id: "tcp-udp-q1",
     conceptId: "tcp-udp",
     type: "ordering",
     prompt: {
@@ -209,7 +209,7 @@ export const tcpUdpQuiz: QuizQuestion[] = [
     },
   },
   {
-    id: "tu-q2",
+    id: "tcp-udp-q2",
     conceptId: "tcp-udp",
     type: "mcq",
     prompt: {
@@ -227,7 +227,7 @@ export const tcpUdpQuiz: QuizQuestion[] = [
     },
   },
   {
-    id: "tu-q3",
+    id: "tcp-udp-q3",
     conceptId: "tcp-udp",
     type: "matching",
     prompt: {
@@ -254,7 +254,7 @@ export const tcpUdpQuiz: QuizQuestion[] = [
     },
   },
   {
-    id: "tu-q4",
+    id: "tcp-udp-q4",
     conceptId: "tcp-udp",
     type: "mcq",
     prompt: {
@@ -275,7 +275,7 @@ export const tcpUdpQuiz: QuizQuestion[] = [
 
 export const rbOriginsQuiz: QuizQuestion[] = [
   {
-    id: "ro-q1",
+    id: "rb-origins-q1",
     conceptId: "rb-origins",
     type: "mcq",
     prompt: {
@@ -293,7 +293,7 @@ export const rbOriginsQuiz: QuizQuestion[] = [
     },
   },
   {
-    id: "ro-q2",
+    id: "rb-origins-q2",
     conceptId: "rb-origins",
     type: "matching",
     prompt: {
@@ -318,7 +318,7 @@ export const rbOriginsQuiz: QuizQuestion[] = [
     },
   },
   {
-    id: "ro-q3",
+    id: "rb-origins-q3",
     conceptId: "rb-origins",
     type: "mcq",
     prompt: {
@@ -335,11 +335,28 @@ export const rbOriginsQuiz: QuizQuestion[] = [
       en: "The washer runs a fixed program: no environmental sensing and no changing decisions — it lacks the sense and think pillars.",
     },
   },
+  {
+    id: "rb-origins-q4",
+    conceptId: "rb-origins",
+    type: "ordering",
+    prompt: {
+      ar: "رتّبوا محطات التاريخ من الأقدم إلى الأحدث:",
+      en: "Order these milestones from earliest to latest:",
+    },
+    items: {
+      ar: ["Unimate يدخل مصنع جنرال موتورز (1961)", "ذراع ستانفورد الكهربائي (1969)", "ذراع SCARA للتجميع (1978)", "مكنسة Roomba المنزلية (2002)"],
+      en: ["Unimate enters a GM plant (1961)", "The all-electric Stanford Arm (1969)", "The SCARA assembly arm (1978)", "The home Roomba vacuum (2002)"],
+    },
+    explanation: {
+      ar: "من ذراع المصنع المقيّد (1961) إلى الذراع الكهربائية للبحث (1969) فذراع التجميع (1978) حتى أنجح روبوت منزلي (2002) — القصة من الصناعة إلى البيت.",
+      en: "From the caged factory arm (1961) to the research arm (1969), the assembly arm (1978), then the most successful home robot (2002) — the story runs industry to home.",
+    },
+  },
 ];
 
 export const rbIndustrialQuiz: QuizQuestion[] = [
   {
-    id: "ri-q1",
+    id: "rb-industrial-q1",
     conceptId: "rb-industrial",
     type: "ordering",
     prompt: {
@@ -356,7 +373,7 @@ export const rbIndustrialQuiz: QuizQuestion[] = [
     },
   },
   {
-    id: "ri-q2",
+    id: "rb-industrial-q2",
     conceptId: "rb-industrial",
     type: "mcq",
     prompt: {
@@ -374,7 +391,7 @@ export const rbIndustrialQuiz: QuizQuestion[] = [
     },
   },
   {
-    id: "ri-q3",
+    id: "rb-industrial-q3",
     conceptId: "rb-industrial",
     type: "mcq",
     prompt: {
@@ -391,11 +408,38 @@ export const rbIndustrialQuiz: QuizQuestion[] = [
       en: "Repeatability is the arm's key production metric: a tenth of an inch or less means every part lands exactly where its predecessor did.",
     },
   },
+  {
+    id: "rb-industrial-q4",
+    conceptId: "rb-industrial",
+    type: "matching",
+    prompt: {
+      ar: "طابقوا كل مفصل بدوره في سلسلة الحركة:",
+      en: "Match each joint to its role in the motion chain:",
+    },
+    pairs: {
+      ar: [
+        { term: "القاعدة الدوّارة", def: "توجّه الذراع حول المحور العمودي" },
+        { term: "الكتف", def: "يرفع الذراع ويخفضه" },
+        { term: "الكوع", def: "يمدّ الذراع ويقوّصه" },
+        { term: "الرسغ", def: "يوجّه القابض بزاوية الإمساك" },
+      ],
+      en: [
+        { term: "Rotating base", def: "Aims the arm around the vertical axis" },
+        { term: "Shoulder", def: "Raises and lowers the arm" },
+        { term: "Elbow", def: "Extends or folds the reach" },
+        { term: "Wrist", def: "Orients the gripper to the grasp angle" },
+      ],
+    },
+    explanation: {
+      ar: "سلسلة الحركة الافقية: القاعدة توجّه، الكتف يرفع، الكوع يمدّ، الرسغ يوجّه — كل مفصل يضيف إحداثية حتى تصل الأداة إلى الوضع المطلوب.",
+      en: "The FK chain: base aims, shoulder lifts, elbow extends, wrist orients — each joint adds a coordinate until the tool reaches the pose.",
+    },
+  },
 ];
 
 export const pyVariablesQuiz: QuizQuestion[] = [
   {
-    id: "pv-q1",
+    id: "py-variables-q1",
     conceptId: "py-variables",
     type: "mcq",
     prompt: {
@@ -413,7 +457,7 @@ export const pyVariablesQuiz: QuizQuestion[] = [
     },
   },
   {
-    id: "pv-q2",
+    id: "py-variables-q2",
     conceptId: "py-variables",
     type: "mcq",
     prompt: {
@@ -431,7 +475,7 @@ export const pyVariablesQuiz: QuizQuestion[] = [
     },
   },
   {
-    id: "pv-q3",
+    id: "py-variables-q3",
     conceptId: "py-variables",
     type: "matching",
     prompt: {
@@ -453,6 +497,23 @@ export const pyVariablesQuiz: QuizQuestion[] = [
     explanation: {
       ar: "الأمثلة الثلاثة تظهر الأوجه المختلفة للإسناد: إنشاء، وإعادة إسناد محسوبة، وربط اسم إضافي.",
       en: "The three examples show assignment's different faces: creation, computed reassignment, and binding an extra name.",
+    },
+  },
+  {
+    id: "py-variables-q4",
+    conceptId: "py-variables",
+    type: "ordering",
+    prompt: {
+      ar: "رتّبوا ما يحدث عند تنفيذ السطر x = x + 3 وكان x = 5:",
+      en: "Order what happens when x = x + 3 runs while x = 5:",
+    },
+    items: {
+      ar: ["قراءة القيمة الحالية لـ x وهي 5", "حساب الجانب الأيمن: 5 + 3 = 8", "ربط الاسم x بالكائن الجديد 8", "يصبح الكائن القديم 5 دون ملصقات"],
+      en: ["Read the current value of x, which is 5", "Evaluate the right side: 5 + 3 = 8", "Bind the name x to the new object 8", "The old object 5 is left with no tags"],
+    },
+    explanation: {
+      ar: "الإسناد دائمًا يمينًا ثم يسارًا: يُقرأ الحالي، يُحسب الجديد، يُربط الاسم، ويُترك القديم ليجمعه جامع المخلفات — الترتيب هو قانون اللغة نفسه.",
+      en: "Assignment always runs right then left: read current, compute new, rebind the name, release the old to the garbage collector — that order is the language's own law.",
     },
   },
 ];

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-09-20T12:08:01.771Z",
-  "head": "ed25403",
+  "generatedAt": "2026-09-21T06:05:32.692Z",
+  "head": "e67f315",
   "concepts": 62,
   "conceptsByModule": {
     "networking": 15,
@@ -9,7 +9,7 @@
     "drones": 17
   },
   "contentRecords": 62,
-  "quizQuestions": 298,
+  "quizQuestions": 301,
   "quizBanks": 62,
   "guidedScenesBespoke": 61,
   "guidedScenesFallback": 1,
@@ -17,7 +17,7 @@
   "ambientLoopsFallback": 1,
   "contracts": 62,
   "contractClauses": 517,
-  "goldens": 0,
+  "goldens": 2232,
   "auditStates": null,
   "auditViolations": null,
   "auditDir": "audit-20260919-171147-701205c-pass",

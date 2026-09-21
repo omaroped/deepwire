@@ -79,7 +79,12 @@ if (!fs.existsSync(MANIFEST_PATH)) {
 const MANIFEST = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
 const CONCEPT_META = Object.fromEntries(MANIFEST.concepts.map((c) => [c.id, c]));
 
-const CONTRACTS_DIR = path.join(__dirname, "..", "..", "contracts");
+/* S164: --contracts-dir= override lets the must-fail corpus point the
+   verifier at mutated contract fixtures WITHOUT ever touching the real
+   contracts/ tree (the corpus must be able to break things safely). */
+const CONTRACTS_DIR = flag("contracts-dir")
+  ? path.resolve(val("contracts-dir"))
+  : path.join(__dirname, "..", "..", "contracts");
 
 /* ---------- in-page probe (self-contained — serialized;
    playwright evaluate() takes ONE argument — opts object) ---------- */

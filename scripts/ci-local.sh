@@ -52,6 +52,15 @@ trap stop_server EXIT
 
 # -- jobs --------------------------------------------------------------------
 
+job_mustfail() {
+  # S164 — the verifier audits itself: 10 planted defects (one per clause
+  # kind) must ALL be caught. Needs a server (uses the live probe path).
+  [[ -f .next/standalone/server.js ]] || { echo "no build — run: ci-local.sh build"; exit 2; }
+  start_server
+  log "must-fail corpus — 10 clause-kind defects, catch-rate must be 10/10"
+  AUDIT_BASE_URL=http://localhost:3100 bun run contracts:must-fail || die "must-fail corpus"
+}
+
 job_static() {
   log "static — typecheck + lint + source scanners"
   bunx tsc --noEmit -p tsconfig.ci.json || die "typecheck"
@@ -207,6 +216,7 @@ case "${1:-default}" in
   visual)    job_visual ;;
   audit-merge) job_audit_merge ;;
   slice-proof) shift; job_slice_proof "$@" ;;
+  must-fail) shift; job_mustfail ;;
   labs)      job_labs ;;
   offline)   job_offline ;;
   docker)    job_docker ;;

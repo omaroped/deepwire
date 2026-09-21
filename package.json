@@ -39,6 +39,7 @@
     "status:gen": "bun scripts/collect-counts.ts && bun scripts/gen-status.ts",
     "test:docs": "bun tests/docs-lint-fixture.test.mjs",
     "contracts:lint": "node scripts/contracts-lint.mjs",
+    "contracts:must-fail": "node tests/contracts/must-fail-corpus.mjs",
     "visual:glyph": "node scripts/glyph-ruler.mjs",
     "visual:lint-goldens": "node scripts/visual-goldens-lint.mjs",
     "workflows:lint": "bash scripts/workflow-lint.sh",

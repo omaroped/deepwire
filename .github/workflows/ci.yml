@@ -405,6 +405,15 @@ jobs:
           retention-days: 90
           if-no-files-found: ignore
 
+      # S164 — the verifier audits itself: one planted defect per clause
+      # kind; catch-rate must be 10/10 (a surviving mutation = a lying
+      # contract could ship green). Runs once (not per matrix leg).
+      - name: Must-fail corpus (S164)
+        if: matrix.module == 'networking'
+        run: bun run contracts:must-fail
+        env:
+          AUDIT_BASE_URL: http://localhost:3100
+
       - name: Gate report (S133)
         if: always()
         env:

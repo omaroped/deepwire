@@ -43,6 +43,12 @@ name: CI
 #                      ├→ bundle-budget (S129: own job, own voice)
 #                      └→ offline (S132: PWA + pyodide-offline)
 #
+#   S142  the job graph takes its final shape: static (compile-class
+#         gates, no build) · build (build + smoke + artifact) ·
+#         audit · labs · contracts · visual (golden regression joins
+#         the graph) · offline — every downstream job downloads the
+#         ONE artifact (S127 law), summary needs ALL verdicts.
+#
 #   Deploy: Vercel (vercel.json) — see AGENTS.md "Launch & packaging
 #   laws". NEXT_PUBLIC_SITE_URL must be set in the Vercel project
 #   env for correct OG/canonical/sitemap URLs.
@@ -87,6 +93,65 @@ jobs:
   # the same tree the build consumes; splitting them off would
   # re-install twice for no parallelism win at this repo size.
   # ------------------------------------------------------------
+  # ------------------------------------------------------------
+  # static (S142) — the compile-class gates that need NO build:
+  # lint, typecheck, the source-level scanners, and the workflow
+  # lints (S141). Fast and first: a syntax error must fail in
+  # ~2 minutes here, not after waiting behind a 6-minute build
+  # feeding six downstream jobs that cannot succeed anyway.
+  # ------------------------------------------------------------
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "⏱ clock (S133)"
+        id: clock
+        run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (S141 pin)
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0 (S141 pin)
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Typecheck
+        run: bunx tsc --noEmit -p tsconfig.ci.json
+
+      - name: Source scanners (no build needed)
+        run: |
+          bun tests/lazy-registry.test.mjs
+          bun scripts/scan-smil.mjs
+
+      # S141 — the factory inspects itself: workflow syntax (actionlint,
+      # pinned+checksum-verified binary) and the security lint (the
+      # pull_request_target / unpinned-action danger classes).
+      - name: Workflow lints (S141)
+        run: bash scripts/workflow-lint.sh --ci
+
+      - name: Gate report (S133)
+        if: always()
+        env:
+          GATE: static
+          START: ${{ steps.clock.outputs.start }}
+        run: |
+          mkdir -p gate-reports
+          NOW=$(date +%s); DUR=$((NOW - ${START:-$NOW}))
+          printf '{"gate":"%s","status":"%s","duration_s":%s,"counts":{}}' "$GATE" "${{ job.status }}" "$DUR" > "gate-reports/$GATE.json"
+
+      - name: Upload gate report (S133)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
+        with:
+          name: gate-report-static
+          path: gate-reports/
+          retention-days: 1
+
   build:
     runs-on: ubuntu-latest
     outputs:
@@ -118,20 +183,18 @@ jobs:
       - name: Install Playwright Chromium
         run: bunx playwright install --with-deps chromium
 
-      - name: Lint
-        run: bun run lint
-
-      - name: Typecheck
-        run: bunx tsc --noEmit -p tsconfig.ci.json
-
-      # S141 — the factory inspects itself: workflow syntax (actionlint,
-      # pinned+checksum-verified binary) and the security lint (the
-      # pull_request_target / unpinned-action danger classes).
-      - name: Workflow lints (S141)
-        run: bash scripts/workflow-lint.sh --ci
-
       - name: Build
         run: bun run build
+
+      # S142 — the smoke rides build: the artifact is freshest here, the
+      # playwright browser is already installed for it, and a build that
+      # cannot serve its own landing page should die INSIDE the build job,
+      # before six downstream jobs download it.
+      - name: Smoke the standalone build (S142)
+        uses: ./.github/actions/boot-server
+
+      - name: Production smoke probes
+        run: bun run smoke:prod
 
       # S126 — derive the module matrix from the canonical registry
       - id: modules
@@ -631,8 +694,73 @@ jobs:
   # exists in this repo: every path to merge passes the gates.
   # Presentation laws chaos-tested in tests/gate-summary.test.mjs.
   # ------------------------------------------------------------
+  # ------------------------------------------------------------
+  # visual (S142) — the golden-image regression gate joins the
+  # graph. The committed goldens are the contract (W1-1C / S103–S115):
+  # this job re-captures the same states from the build artifact and
+  # compares pixels. The gate-summary bot gets a verdict for it like
+  # every other gate; reports ride the 14-day artifact retention.
+  # ------------------------------------------------------------
+  visual:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: "⏱ clock (S133)"
+        id: clock
+        run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (S141 pin)
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0 (S141 pin)
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: bunx playwright install --with-deps chromium
+
+      - name: Download build artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0 (S141 pin)
+        with:
+          name: build-standalone
+          path: .next/standalone
+
+      - uses: ./.github/actions/boot-server
+
+      - name: Visual regression vs committed goldens
+        run: bun run visual:regress
+
+      - name: Upload visual reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
+        with:
+          name: visual-reports
+          path: tests/visual/reports/
+          retention-days: 14
+
+      - name: Gate report (S133)
+        if: always()
+        env:
+          GATE: visual
+          START: ${{ steps.clock.outputs.start }}
+        run: |
+          mkdir -p gate-reports
+          NOW=$(date +%s); DUR=$((NOW - ${START:-$NOW}))
+          printf '{"gate":"%s","status":"%s","duration_s":%s,"counts":{}}' "$GATE" "${{ job.status }}" "$DUR" > "gate-reports/$GATE.json"
+
+      - name: Upload gate report (S133)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
+        with:
+          name: gate-report-visual
+          path: gate-reports/
+          retention-days: 1
+
   summary:
-    needs: [build, scanners, contracts, audit, labs, offline, bundle-budget]
+    needs: [static, build, scanners, contracts, audit, labs, offline, bundle-budget, visual]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

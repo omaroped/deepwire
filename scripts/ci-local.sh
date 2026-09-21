@@ -104,6 +104,13 @@ job_smoke() {
   bun run smoke:prod || die "smoke"
 }
 
+job_visual() {
+  [[ -f .next/standalone/server.js ]] || { echo "no build — run: ci-local.sh build"; exit 2; }
+  start_server
+  log "visual regression vs committed goldens${VISUAL_CONCEPTS:+ (slice: $VISUAL_CONCEPTS)}"
+  AUDIT_BASE_URL=http://localhost:3100 node scripts/visual-regress.mjs ${VISUAL_CONCEPTS:+--concepts=$VISUAL_CONCEPTS} || die "visual"
+}
+
 job_audit() {
   [[ -f .next/standalone/server.js ]] || { echo "no build — run: ci-local.sh build"; exit 2; }
   start_server
@@ -148,6 +155,7 @@ case "${1:-default}" in
   budget)    job_budget ;;
   smoke)     job_smoke ;;
   audit)     job_audit ;;
+  visual)    job_visual ;;
   labs)      job_labs ;;
   offline)   job_offline ;;
   docker)    job_docker ;;

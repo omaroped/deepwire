@@ -3,6 +3,69 @@
 All notable changes to DeepWire عربي are documented here.
 Format: Keep a Changelog; versioning policy in `docs/VERSIONING.md`.
 
+## [0.9.1] — 2026-09-21 (W1 close: the proof extension)
+
+The guarantee grew to the whole catalog: contracts, goldens, strict matrix
+and the CI factory — the W1 exit candidate, tagged with its gate summary.
+
+### Added — contracts (the drones cycle)
+- Drones contracts 17/17 → catalog-wide **62/62 concepts · 517/517 clauses**
+  (M96); clause kinds `stepMonotonic` + `readoutEquals` (safe expression
+  evaluator) (S074–S075); `contracts:lint` L1–L7 (S078); monotonic-gauge law
+  enforced at authoring AND CI with a reasoned whitelist (S082).
+- Single source of truth for course numbers (`src/lib/course-constants`) +
+  the `scan-course-numbers` scanner in `gates:fast` (S076).
+- Authoring accelerants: contracts guide (S072) + `clause-menu.json` 36
+  templates (S073).
+
+### Added — goldens (universal, governed)
+- 2,232 goldens / 62 concept dirs / 9 frames each, S104 schema +
+  completeness lint (M97); glyph-ruler self-test (S102); capture through the
+  audit freeze route (S103); pinned renderer + skip-is-honest + unpinned
+  captures can never promote (S101/S115); promotion governance with reason +
+  tag mandatory, PROMOTIONS.md ledger (S114) — founded on the D-023 incident.
+
+### Added — the CI factory
+- 9-job graph: static (no build, 10-min leash), build+smoke, visual,
+  affected-goldens quick job, nightly matrix; asymmetric concurrency,
+  leashes, fail-open publishing boundary with the ONE coverageMeta block,
+  provable slicing (dns,tls = 296/296 states), PR strategy (changed ∪ 12.5%
+  seeded stratified sample), nightly responder state machine, must-fail
+  corpus (catch-rate 10/10), Renovate with teeth, pipeline dry-run measured
+  (PR ≈6 min vs 25 bar) (S126–S170, M98).
+
+### Added — the scaffolder chapter
+- `new-concept.ts` emits contract template + clause-menu sidecar
+  (module-filtered) + per-concept checklist from ONE shared builder (S171).
+- Guide–tool convergence enforced mechanically: every documented flag must
+  exist in the tool's `--help` (S172).
+- `docs/checklists/{id}.md` ×62 rendered deterministically, wired into the
+  freshness gate (S173).
+
+### Added — release engineering
+- Evidence table in the plan §4 with links into report directories (S174).
+- LEDGER M96–M99 chapter (the drones cycle) (S174).
+- README headline via COUNT tokens rewritten from `docs/counts.json` — the
+  front page cannot claim a stale number (S175).
+- Beta-candidate memo: claims → gates, non-claims, top-5 risks (S176).
+- Canonical contracts report tracked per ADR-0001
+  (`tests/contracts/reports/canonical/`) (S177).
+- `gate-matrix --strict` PASS exit 0 — 62 concepts × 8 columns, 0 gaps (S178).
+- Tag `v0.9.1` annotated with the gate summary + `RELEASE.provenance.json`
+  committed (S180).
+
+### Fixed
+- LATEST.json stale pointer (rotated-away target) → the canonical run (S178).
+- gate-matrix golden discovery: flat S104 layout, not the never-existing
+  `<module>/<id>` nesting (S178).
+- package.json version aligned 0.2.1 → 0.9.1 (stale second source) (S180).
+
+### Known gaps (deliberate, tracked)
+- Mirror network, branch protection, required checks, signing, two-machine
+  proof — runbooks + specs ready, WAITING-HUMAN on the remote (S041 et al.).
+- Drones course rights record — human must complete (S046, launch blocker).
+- `py-libraries` storyboard fallback is the 1/62 non-bespoke guided scene.
+
 ## [0.9.0-rc1] — 2026-09-19 (W0 exit candidate)
 
 The first tagged release candidate. Baseline: the platform as restored from the

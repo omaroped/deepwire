@@ -8,7 +8,8 @@ import { CONTENT_CONCEPT_IDS } from "@/content";
    ============================================================ */
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const rawBase = process.env.NEXT_PUBLIC_SITE_URL || "https://deepwire.vercel.app";
+  const base = (rawBase.startsWith("http://") || rawBase.startsWith("https://") ? rawBase : `https://${rawBase}`).replace(/\/$/, "");
   const now = new Date();
   return [
     {

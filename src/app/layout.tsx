@@ -45,8 +45,20 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+function getMetadataBase(): URL {
+  const raw =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://deepwire.vercel.app");
+  const normalized = raw.startsWith("http://") || raw.startsWith("https://") ? raw : `https://${raw}`;
+  try {
+    return new URL(normalized);
+  } catch {
+    return new URL("https://deepwire.vercel.app");
+  }
+}
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: getMetadataBase(),
   title: "ديب وير — تعلَّم التقنية بالعربية",
   description:
     "منصة تعليمية تفاعلية عربية تشرح مفاهيم الشبكات والروبوتات وبايثون عبر رسوم متحركة دقيقة وموثوقة — DeepWire Arabic Edition.",

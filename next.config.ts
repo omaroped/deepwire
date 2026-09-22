@@ -4,9 +4,10 @@ import type { NextConfig } from "next";
  * A Vercel build (VERCEL=1) without a real URL would bake localhost into
  * every metadataBase/canonical/sitemap — wrong share cards everywhere.
  * Local/sandbox builds (no VERCEL) keep the dev fallback but warn loudly. */
-const SITE_URL =
+const rawSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://deepwire.vercel.app");
+const SITE_URL = rawSiteUrl.startsWith("http://") || rawSiteUrl.startsWith("https://") ? rawSiteUrl : `https://${rawSiteUrl}`;
 if (process.env.VERCEL) {
   if (!SITE_URL) throw new Error("S192: NEXT_PUBLIC_SITE_URL must be set before the first Vercel build — it is inlined at build time (see .env.example, the env catalog).");
   if (/localhost|127\.0\.0\.1/.test(SITE_URL)) throw new Error(`S192: NEXT_PUBLIC_SITE_URL="${SITE_URL}" is localhost — a Vercel build would bake it into every canonical URL.`);

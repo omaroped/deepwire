@@ -116,3 +116,27 @@ export function orthogonalStep(x1: number, y1: number, x2: number, y2: number, r
 ```
 *(Use these helpers for all circuit traces, data packet pipes, network topologies, and robot paths).*
 
+---
+
+## 📱 6. Mobile Experience & UI Architecture (Omar's Product Directives)
+
+### A. Immersive Fullscreen / Focus Mode on Phone
+* **The Problem:** Shrunk 16:9 canvas (960×540) inside a 390px mobile viewport makes details and text tiny and hard to read.
+* **The Directive:**
+  - Provide a dedicated **Fullscreen / Focus Mode Toggle** on mobile (`Maximize` icon from `lucide-react`).
+  - Tapping it expands the visualizer edge-to-edge (covering viewport height or offering landscape orientation) so the learner can explore the diagram in rich detail without squinting.
+
+### B. Foldable / Collapsible Camera Dock (Zoom, 3D, Pan)
+* **The Problem:** The current zoom toolbar (`[ ↺ ] [ ⬡ ] [ - ] 100% [ + ]`) is a clunky static rectangular box sitting permanently at the bottom-left corner of the stage, frequently colliding with lower scene cards and drawings.
+* **The Directive:**
+  - Make the Camera Dock a **foldable/collapsible floating pill** using Framer Motion.
+  - **Resting State:** A tiny, elegant frosted glass circular button with a camera/zoom icon (`ZoomIn` from `lucide-react`).
+  - **Hover / Tap State:** Expands with a smooth spring animation (`transition: { type: "spring", stiffness: 350, damping: 25 }`) to reveal the full controls (Zoom in, Zoom out, 3D tilt, Reset).
+  - **Idle State:** Auto-folds after 3s of inactivity so **100% of the canvas remains clear and unobstructed**.
+
+### C. Arabic-First & Zero-Overlap Guarantee
+* Arabic is the platform's primary language.
+* Strict negative margins, checkboxes, and corner badges must never overlap or collide with each other or with scene geometry in Arabic or English.
+* Minimum effective text size floor on phone: **≥ 14px**. No micro-text.
+
+

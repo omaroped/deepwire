@@ -53,10 +53,23 @@ const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
     "no-restricted-imports": ["error", {
       patterns: [{
         regex: "^(prisma|@prisma/client|next-auth|@dnd-kit/(core|sortable|utilities)|@hookform/resolvers|react-hook-form|zod|@mdxeditor/editor|@reactuses/core|@tanstack/(react-query|react-table)|class-variance-authority|date-fns|embla-carousel-react|input-otp|react-day-picker|react-resizable-panels|sonner|vaul|next-intl|next-themes|react-markdown|react-syntax-highlighter|recharts|sharp|uuid|tailwindcss-animate)$",
-        message: "removed in the S051–S056 dependency diet — see docs/plan/diet-plan.md before resurrecting"
+        message: "removed in the S051–S056 dependency diet — see docs/plan/diet-plan.md before resurrecting (exception: zod in src/lib/env.ts per S265)"
       }, {
         regex: "^@radix-ui/react-(accordion|alert-dialog|aspect-ratio|avatar|checkbox|collapsible|context-menu|dropdown-menu|hover-card|label|menubar|navigation-menu|popover|progress|radio-group|scroll-area|select|separator|slider|slot|tabs|toast|toggle|toggle-group|tooltip)$",
         message: "removed in the S051–S056 dependency diet — only react-dialog and react-switch survive; see docs/plan/diet-plan.md"
+      }]
+    }]
+  }
+}, {
+  // S265 reasoned exception: zod (a DIRECT dependency again) is allowed ONLY
+  // in src/lib/env.ts for typed env validation — the diet tripwire stays
+  // fully armed everywhere else. Rationale recorded in docs/plan/diet-plan.md.
+  files: ["src/lib/env.ts"],
+  rules: {
+    "no-restricted-imports": ["error", {
+      patterns: [{
+        regex: "^(prisma|@prisma/client|next-auth|@dnd-kit/(core|sortable|utilities)|@hookform/resolvers|react-hook-form|@mdxeditor/editor|@reactuses/core|@tanstack/(react-query|react-table)|class-variance-authority|date-fns|embla-carousel-react|input-otp|react-day-picker|react-resizable-panels|sonner|vaul|next-intl|next-themes|react-markdown|react-syntax-highlighter|recharts|sharp|uuid|tailwindcss-animate)$",
+        message: "removed in the S051–S056 dependency diet — see docs/plan/diet-plan.md before resurrecting (zod exception is scoped to env.ts only)"
       }]
     }]
   }

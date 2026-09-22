@@ -3,6 +3,7 @@ import { Tajawal, IBM_Plex_Sans_Arabic, IBM_Plex_Sans, JetBrains_Mono } from "ne
 import "./globals.css";
 import { SwRegister } from "@/components/platform/sw-register";
 import { DiagnosticsCapture } from "@/components/platform/diagnostics-capture";
+import { TermsBanner } from "@/components/platform/terms-banner";
 
 /* ============================================================
    M03 — Arabic Typography System (open-license stack)
@@ -139,6 +140,7 @@ export default function RootLayout({
         {children}
         <SwRegister />
         <DiagnosticsCapture />
+        <TermsBanner />
       </body>
     </html>
   );

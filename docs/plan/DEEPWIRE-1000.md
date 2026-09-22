@@ -502,12 +502,12 @@
 - [ ] **S260** [LEGAL] 🤖 S — **Footer links, sitemap and SW offline availability** for all legal pages, both languages. ✅ Offline test opens them.
 - [x] **S261** [LEGAL] 🧑 M — **Minors policy:** age threshold, parental consent for the beta, tutor default-off for younger users, no personal data beyond opt-in feedback (options in `docs/legal/minors.md`). ✅ Decision recorded.
 - [x] **S262** [LEGAL] 🧑 S — **Counsel review** of privacy/terms/minors in the operator's jurisdiction plus UAE/KSA/Egypt data-protection notes. ✅ Sign-off date recorded.
-- [ ] **S263** [LEGAL] 🤖 S — **Terms-acceptance flow:** beta banner + versioned terms hash stored locally (re-accept on change). ✅ Flow tested.
+- [x] **S263** [LEGAL] 🤖 S — **Terms-acceptance flow:** beta banner + versioned terms hash stored locally (re-accept on change). ✅ Flow tested.
 - [x] **S264** [LEGAL] 🤖 S — **Annual review calendar** for every legal document (privacy, terms, minors, imprint) with named owner. ✅ Calendar entry exists.
 
 **2G · Configuration (S265–S272)**
 
-- [ ] **S265** [CFG] 🤖 S — **Typed env** `src/lib/env.ts` (zod): fail fast in prod, warn in dev; complete `.env.example`. ✅ Missing var fails the build with a clear message.
+- [x] **S265** [CFG] 🤖 S — **Typed env** `src/lib/env.ts` (zod): fail fast in prod, warn in dev; complete `.env.example`. ✅ Missing var fails the build with a clear message.
 - [ ] **S266** [CFG] 🤖 M — **Feature flags** (env + Edge Config): tutor, feedback, labs, RUM opt-in, drones visible — a kill switch without redeploy; ADR records Edge-Config-vs-env trade-offs. ✅ Flip tested on preview.
 - [ ] **S267** [CFG] 🤖 S — **Version stamp:** `/api/version`, shown in About and attached to feedback. ✅ Matches `VERCEL_GIT_COMMIT_SHA`.
 - [ ] **S268** [CFG] 🤖 M — **Branded error UX:** `not-found`, `error`, `global-error`, `loading` skeletons (AR/EN, RTL, offline-aware). ✅ Tests inject each state.

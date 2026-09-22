@@ -111,3 +111,10 @@ Prismaectomy already removed the only server-side ghost.
 | vulns (D-009 criticals) | 3 critical (next-auth + Next AVIF) | next-auth advisories eliminated at root (package gone) | Next AVIF fix still queued (semver bump, W2) |
 
 S051 ✅ plan committed · S052 ✅ prismaectomy (files → uninstall; (c)/(d) documented zero-deltas) · S053 ✅ layered (devDeps audited live → prisma → client suspects) · S054 ✅ receipt + tripwire (mutation-proven) · S055 ✅ verdict table + measurements above · S056 ✅ frozen install/typecheck/lint/build green, budget held, architecture.md verified ghost-free.
+
+## S265 resurrection receipt (2026-09-21)
+
+zod is back as a DIRECT dependency — not baggage this time:
+- consumer: src/lib/env.ts ONLY (typed env validation, S265)
+- the ESLint tripwire stays armed everywhere else via a scoped override
+- bundle: server-only import path, client graph untouched

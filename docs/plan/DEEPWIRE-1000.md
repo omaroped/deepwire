@@ -510,7 +510,7 @@
 - [x] **S265** [CFG] 🤖 S — **Typed env** `src/lib/env.ts` (zod): fail fast in prod, warn in dev; complete `.env.example`. ✅ Missing var fails the build with a clear message.
 - [x] **S266** [CFG] 🤖 M — **Feature flags** (env + Edge Config): tutor, feedback, labs, RUM opt-in, drones visible — a kill switch without redeploy; ADR records Edge-Config-vs-env trade-offs. ✅ Flip tested on preview.
 - [x] **S267** [CFG] 🤖 S — **Version stamp:** `/api/version`, shown in About and attached to feedback. ✅ Matches `VERCEL_GIT_COMMIT_SHA`.
-- [ ] **S268** [CFG] 🤖 M — **Branded error UX:** `not-found`, `error`, `global-error`, `loading` skeletons (AR/EN, RTL, offline-aware). ✅ Tests inject each state.
+- [x] **S268** [CFG] 🤖 M — **Branded error UX:** `not-found`, `error`, `global-error`, `loading` skeletons (AR/EN, RTL, offline-aware). ✅ Tests inject each state.
 - [ ] **S269** [CFG] 🤖 S — **`next.config.ts` review:** `poweredByHeader:false`, strict mode, image config, remove unneeded experimental flags, source-map policy (`productionBrowserSourceMaps:false`; maps as CI-only artifacts). ✅ Diff reviewed.
 - [ ] **S270** [OPS] 🤖 S — **The deploy runbook + checklist:** step-by-step (gates green → tag → deploy → live-verify → smoke → announce), with the deploy-freeze rule and maintenance-window toggle referenced. ✅ Published; used for the next real deploy.
 - [ ] **S271** [OPS] 🤖 S — **Skew-protection decision + preview protection.** Evaluate Vercel Skew Protection against the S217 chunk strategy (pick one mechanism, document); protect preview deployments (Vercel authentication) so unindexed previews aren't crawlable. ✅ Decisions recorded.

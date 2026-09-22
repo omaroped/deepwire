@@ -531,7 +531,7 @@
 - [x] **S283** [LEGAL] 🤖 S — **Minors-era checklist prepared:** parental-consent draft, tutor age-gate flag wiring, moderation defaults — the agent prepares everything the human decision (S261) will need on approval. ✅ Drafts attached to the ADR.
 - [x] **S284** [GATE] 🤖 S — **Wave-2 exit evidence:** `live-verify` green on production; all 2A–2G checks green; STATUS regenerated. ✅ Evidence row complete.
 - [x] **S285** [GATE] 🤖 S — **Tag `beta-ready-0`** and attach the boarding pass + evidence JSON to the release. ✅ Tag pushed.
-- [ ] **S286** [OPS] 🤖 S — **W2 retro + ledger entry:** deployment surprises, header/CSP lessons, what the war room caught. ✅ Entry written.
+- [x] **S286** [OPS] 🤖 S — **W2 retro + ledger entry:** deployment surprises, header/CSP lessons, what the war room caught. ✅ Entry written.
 
 
 ### WAVE 3 — The Motion Constitution · *Animation Engineering* (S287–S410)

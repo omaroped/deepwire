@@ -512,9 +512,9 @@
 - [x] **S267** [CFG] 🤖 S — **Version stamp:** `/api/version`, shown in About and attached to feedback. ✅ Matches `VERCEL_GIT_COMMIT_SHA`.
 - [x] **S268** [CFG] 🤖 M — **Branded error UX:** `not-found`, `error`, `global-error`, `loading` skeletons (AR/EN, RTL, offline-aware). ✅ Tests inject each state.
 -[x] **S269** [CFG] 🤖 S — **`next.config.ts` review:** `poweredByHeader:false`, strict mode, image config, remove unneeded experimental flags, source-map policy (`productionBrowserSourceMaps:false`; maps as CI-only artifacts). ✅ Diff reviewed.
-- [ ] **S270** [OPS] 🤖 S — **The deploy runbook + checklist:** step-by-step (gates green → tag → deploy → live-verify → smoke → announce), with the deploy-freeze rule and maintenance-window toggle referenced. ✅ Published; used for the next real deploy.
-- [ ] **S271** [OPS] 🤖 S — **Skew-protection decision + preview protection.** Evaluate Vercel Skew Protection against the S217 chunk strategy (pick one mechanism, document); protect preview deployments (Vercel authentication) so unindexed previews aren't crawlable. ✅ Decisions recorded.
-- [ ] **S272** [OPS] 🤖 S — **Production access policy:** who can deploy, roll back, rotate keys, and read function logs; least-privilege tokens per role; break-glass path referenced. ✅ One-page policy in `docs/ops/`.
+- [x] **S270** [OPS] 🤖 S — **The deploy runbook + checklist:** step-by-step (gates green → tag → deploy → live-verify → smoke → announce), with the deploy-freeze rule and maintenance-window toggle referenced. ✅ Published; used for the next real deploy.
+- [x] **S271** [OPS] 🤖 S — **Skew-protection decision + preview protection.** Evaluate Vercel Skew Protection against the S217 chunk strategy (pick one mechanism, document); protect preview deployments (Vercel authentication) so unindexed previews aren't crawlable. ✅ Decisions recorded.
+- [x] **S272** [OPS] 🤖 S — **Production access policy:** who can deploy, roll back, rotate keys, and read function logs; least-privilege tokens per role; break-glass path referenced. ✅ One-page policy in `docs/ops/`.
 
 **2H · Beta-ready hardening (S273–S286)**
 

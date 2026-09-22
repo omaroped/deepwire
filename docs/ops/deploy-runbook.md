@@ -48,3 +48,27 @@ vercel rollback <latest>      # restore — the rehearsal ends green
 
 gates green → tag (gate-summary message) → deploy → live-verify 9/9 →
 S204 parity smoke → evidence file updated → nightly summary will confirm.
+
+## S271 — Skew protection + preview protection (the decision)
+
+- **Skew protection: OFF for now.** The client is one route + overlays; the
+  worker (S217 update toast) already reconciles old tabs. Vercel skew
+  protection costs extra deployments' cold keys for a problem the SW toast
+  solves at the moment of interaction. Revisit IF the feedback inbox (S206)
+  shows chunk-load reports after deploys (S218's counter is the sensor).
+- **Preview protection: ON (dashboard setting at project creation, S187).**
+  Previews are for reviewers; an unlisted preview URL with a paid-provider
+  stub (S160) is still a crawling surface for bots fishing invite links.
+  Vercel Authentication: "Standard protection" for all preview deployments.
+
+## S272 — Production access policy (solo operator, written anyway)
+
+| capability | who | how | audit |
+|---|---|---|---|
+| deploy to prod | operator only | Vercel dashboard 2FA + git push to main (branch protection, S037) | deploy events |
+| rollback | operator | the rehearsed command (S201) | deploy events |
+| rotate provider key | operator | provider console → env var → redeploy | S277 runbook |
+| read function logs | operator | Vercel log drain + dashboard | drain retention |
+| change DNS | operator + registrar 2FA + registrar lock | S188 posture | registrar history |
+The policy exists BEFORE the second person: every future collaborator
+inherits a written boundary, not a habit.

@@ -496,7 +496,7 @@
 
 - [x] **S255** [LEGAL] 🧑 S — **Operator & jurisdiction:** legal entity, data controller, contact address → `docs/legal/operator.md` (default assumption: Germany/EU until recorded otherwise). ✅ Filled in.
 - [x] **S256** [LEGAL] 🤝 M — **Privacy policy (AR+EN)** generated from S237 + real API behaviour: local-first, what leaves the device (tutor questions → provider; feedback → server), providers, retention, rights, contact. No boilerplate that contradicts the code. ✅ Published, linked in footer.
-- [ ] **S257** [LEGAL] 🤝 S — **Terms of use (AR+EN):** educational use, no warranty (drone content is not legal or safety advice), AI-tutor disclaimer, acceptable use. ✅ Published.
+- [x] **S257** [LEGAL] 🤝 S — **Terms of use (AR+EN):** educational use, no warranty (drone content is not legal or safety advice), AI-tutor disclaimer, acceptable use. ✅ Published.
 - [ ] **S258** [LEGAL] 🤖 S — **About page (AR+EN):** mission, method in plain language, sources and credits, build/version. ✅ Published.
 - [ ] **S259** [LEGAL] 🤝 S — **Imprint route** — a public educational service run from Germany needs an Impressum under §5 DDG, and GDPR duties apply regardless of where learners live. ✅ Route exists or "not applicable" recorded with reasoning.
 - [ ] **S260** [LEGAL] 🤖 S — **Footer links, sitemap and SW offline availability** for all legal pages, both languages. ✅ Offline test opens them.

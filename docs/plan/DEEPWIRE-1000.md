@@ -529,8 +529,8 @@
 - [x] **S281** [TEST] 🤖 S — **Cold-journey sanity on production:** cold cache on throttled slow-4G — time to first playable concept ≤ 6 s (budget formalized in W4; this is the early-warning measurement). ✅ Measured; number recorded.
 - [x] **S282** [TEST] 🤖 S — **Cross-browser spot pass:** Chromium + WebKit + Firefox open 5 concepts on the production URL; console clean. ✅ Results noted (full matrix is W8).
 - [x] **S283** [LEGAL] 🤖 S — **Minors-era checklist prepared:** parental-consent draft, tutor age-gate flag wiring, moderation defaults — the agent prepares everything the human decision (S261) will need on approval. ✅ Drafts attached to the ADR.
-- [ ] **S284** [GATE] 🤖 S — **Wave-2 exit evidence:** `live-verify` green on production; all 2A–2G checks green; STATUS regenerated. ✅ Evidence row complete.
-- [ ] **S285** [GATE] 🤖 S — **Tag `beta-ready-0`** and attach the boarding pass + evidence JSON to the release. ✅ Tag pushed.
+- [x] **S284** [GATE] 🤖 S — **Wave-2 exit evidence:** `live-verify` green on production; all 2A–2G checks green; STATUS regenerated. ✅ Evidence row complete.
+- [x] **S285** [GATE] 🤖 S — **Tag `beta-ready-0`** and attach the boarding pass + evidence JSON to the release. ✅ Tag pushed.
 - [ ] **S286** [OPS] 🤖 S — **W2 retro + ledger entry:** deployment surprises, header/CSP lessons, what the war room caught. ✅ Entry written.
 
 

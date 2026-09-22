@@ -494,7 +494,7 @@
 
 **2F · Legal minimum (S255–S264)**
 
-- [ ] **S255** [LEGAL] 🧑 S — **Operator & jurisdiction:** legal entity, data controller, contact address → `docs/legal/operator.md` (default assumption: Germany/EU until recorded otherwise). ✅ Filled in.
+- [x] **S255** [LEGAL] 🧑 S — **Operator & jurisdiction:** legal entity, data controller, contact address → `docs/legal/operator.md` (default assumption: Germany/EU until recorded otherwise). ✅ Filled in.
 - [ ] **S256** [LEGAL] 🤝 M — **Privacy policy (AR+EN)** generated from S237 + real API behaviour: local-first, what leaves the device (tutor questions → provider; feedback → server), providers, retention, rights, contact. No boilerplate that contradicts the code. ✅ Published, linked in footer.
 - [ ] **S257** [LEGAL] 🤝 S — **Terms of use (AR+EN):** educational use, no warranty (drone content is not legal or safety advice), AI-tutor disclaimer, acceptable use. ✅ Published.
 - [ ] **S258** [LEGAL] 🤖 S — **About page (AR+EN):** mission, method in plain language, sources and credits, build/version. ✅ Published.

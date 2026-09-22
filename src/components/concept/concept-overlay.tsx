@@ -251,6 +251,7 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
           <CameraStage
             resetKey={`${conceptId}:${mode}`}
             hintPan={d.concept.hintPan}
+            hintPanTouch={d.concept.hintPanTouch}
             hintTilt={d.concept.hintTilt}
             a11y={{ zoomIn: d.common.zoomIn, zoomOut: d.common.zoomOut, reset: d.common.reset, tilt: d.common.tilt }}
             hintDismissed={settings.cameraHintDismissed}

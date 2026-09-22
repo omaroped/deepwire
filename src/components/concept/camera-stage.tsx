@@ -29,6 +29,7 @@ export interface CameraStageProps {
   /** changing this value resets the camera (concept or mode switch) */
   resetKey: string;
   hintPan: string;
+  hintPanTouch: string;
   hintTilt: string;
   a11y: {
     zoomIn: string;
@@ -99,6 +100,7 @@ export function CameraStage({
   children,
   resetKey,
   hintPan,
+  hintPanTouch,
   hintTilt,
   a11y,
   hintDismissed,
@@ -245,47 +247,56 @@ export function CameraStage({
     };
   }, [dismissHints, yaw, pitch]);
 
-  /* ---------- touch: two-finger pinch zoom ---------- */
+  /* ---------- touch: two-finger pinch zoom + two-finger pan (Q1.4) ----------
+     the pinch zooms anchored at the fingers' midpoint and pans with it, so
+     the touch hint "drag with two fingers · pinch to zoom" is literally
+     true on a phone — not a mouse instruction read on a touch device. */
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
-    let pinch: { dist: number; zoom: number } | null = null;
+    let gesture: { dist: number; zoom: number; midX: number; midY: number } | null = null;
 
-    const dist = (t: TouchList) =>
-      Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    const mid = (t: TouchList) => ({
+      midX: (t[0].clientX + t[1].clientX) / 2,
+      midY: (t[0].clientY + t[1].clientY) / 2,
+    });
 
     const onStart = (e: TouchEvent) => {
       if (e.touches.length === 2) {
-        pinch = { dist: dist(e.touches), zoom: camRef.current.zoom };
+        const { midX, midY } = mid(e.touches);
+        gesture = { dist: Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY), zoom: camRef.current.zoom, midX, midY };
       }
     };
     const onMove = (e: TouchEvent) => {
-      if (e.touches.length === 2 && pinch) {
+      if (e.touches.length === 2 && gesture) {
         e.preventDefault();
         const rect = el.getBoundingClientRect();
-        const startDist = pinch.dist;
-        const startZoom = pinch.zoom;
-        const cx = rect.width / 2;
-        const cy = rect.height / 2;
+        const d2 = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        const { midX, midY } = mid(e.touches);
+        const startDist = gesture.dist;
+        const startZoom = gesture.zoom;
+        const panDx = midX - gesture.midX;
+        const panDy = midY - gesture.midY;
+        gesture = { dist: d2, zoom: startZoom, midX, midY };
         setCam((cur) => {
           const z2 = Math.max(
             MIN_ZOOM,
-            Math.min(MAX_ZOOM, (startZoom * dist(e.touches)) / startDist)
+            Math.min(MAX_ZOOM, (startZoom * d2) / startDist)
           );
-          if (z2 === cur.zoom) return cur;
+          const rectZoomed = { w: rect.width, h: rect.height };
           return clampPan(
-            cx - (cx - cur.x) * (z2 / cur.zoom),
-            cy - (cy - cur.y) * (z2 / cur.zoom),
+            cur.x + panDx,
+            cur.y + panDy,
             z2,
-            rect.width,
-            rect.height
+            rectZoomed.w,
+            rectZoomed.h
           );
         });
         dismissHints();
       }
     };
     const onEnd = () => {
-      pinch = null;
+      gesture = null;
     };
     el.addEventListener("touchstart", onStart, { passive: true });
     el.addEventListener("touchmove", onMove, { passive: false });
@@ -336,6 +347,20 @@ export function CameraStage({
 
   const zoomPct = Math.round(cam.zoom * 100);
 
+  /* Q1.4: pointer-aware hints — coarse pointers get the touch instruction
+     (two-finger drag + pinch, implemented above); the tilt hint is
+     mouse-only (right-drag orbit), so it never shows on touch. */
+  const [coarsePointer, setCoarsePointer] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(pointer: coarse)");
+    const update = () => setCoarsePointer(mq.matches);
+    update();
+    mq.addEventListener?.("change", update);
+    return () => mq.removeEventListener?.("change", update);
+  }, []);
+
+  const panHint = coarsePointer ? hintPanTouch : hintPan;
+
   return (
     <div ref={wrapRef} className={`relative w-full select-none ${className ?? ""}`}>
       <div
@@ -374,8 +399,8 @@ export function CameraStage({
 
       {/* hint chips — self-contained, keyed by resetKey so they reappear
           on fresh opens; state changes only inside timeout callbacks */}
-      <HintChip key={`pan-${resetKey}`} text={hintPan} dismissed={hintDismissed} onDismiss={dismissHints} delay={700} />
-      {tiltMode ? (
+      <HintChip key={`pan-${resetKey}`} text={panHint} dismissed={hintDismissed} onDismiss={dismissHints} delay={700} />
+      {!coarsePointer && tiltMode ? (
         <HintChip key={`tilt-${resetKey}`} text={hintTilt} dismissed={tiltHintDismissed} onDismiss={dismissHints} delay={300} />
       ) : null}
 

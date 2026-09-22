@@ -78,6 +78,7 @@ export interface Dictionary {
     guidedMode: string;
     loopMode: string;
     hintPan: string;
+    hintPanTouch: string;
     hintTilt: string;
     narration: string;
     fact: string;
@@ -353,6 +354,7 @@ const ar: Dictionary = {
     guidedMode: "جولة مُوجَّهة",
     loopMode: "حلقة متحركة",
     hintPan: "اسحب بالزر الأيمن للتحريك · بعجلة الفأرة للتقريب",
+    hintPanTouch: "اسحب بإصبعين للتحريك · قرّب بإصبعين",
     hintTilt: "أمسك بالزر الأيمن لتمييل المشهد",
     narration: "الشرح",
     fact: "حقيقة",
@@ -629,6 +631,7 @@ const en: Dictionary = {
     guidedMode: "Guided",
     loopMode: "Loop",
     hintPan: "Right-drag to pan · mouse wheel to zoom",
+    hintPanTouch: "Drag with two fingers · pinch to zoom",
     hintTilt: "Right-drag to tilt the scene",
     narration: "Narration",
     fact: "Fact",

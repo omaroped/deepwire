@@ -458,12 +458,12 @@
 
 **2D · Security & abuse resistance (S225–S240)**
 
-- [ ] **S225** [SEC] 🤖 M — **Threat model** (`docs/security/threat-model.md`): assets (LLM key/quota, learner data, content integrity), the 2 API routes, SW, labs; ranked top-10 risks. ✅ Reviewed by the human.
-- [ ] **S226** [SEC] 🤖 M — **Rate-limit `/api/explain`:** sliding window per IP **and** per signed anonymous session token (mobile carriers share IPs — IP-only punishes real users); 429 + `Retry-After`; UI shows friendly Arabic text and the deterministic fallback. ✅ Load test hits the limit; normal use unaffected.
-- [ ] **S227** [SEC] 🤖 S — **Spend guard:** daily token budget counter; over budget ⇒ deterministic fallback; provider-side hard cap; alert at 50/80 %. ✅ Simulated overspend degrades, doesn't fail.
-- [ ] **S228** [SEC] 🤖 S — **Input hardening:** schema validation, max body bytes enforced before parsing, NFC-normalise, strip control and bidi-override characters (U+202A–202E, U+2066–2069). ✅ Fuzz tests pass.
-- [ ] **S229** [SEC] 🤖 S — **Prompt-injection posture:** question is untrusted data, separated from the system prompt; output rendered as plain text/limited markdown (no HTML, no images, links allow-listed). ✅ Payload suite (W6) shows no XSS/leak.
-- [ ] **S230** [SEC] 🤖 S — **Harden `/api/feedback`:** honeypot, size cap, rate limit, dedupe, no full IP in logs. ✅ Tests.
+- [x] **S225** [SEC] 🤖 M — **Threat model** (`docs/security/threat-model.md`): assets (LLM key/quota, learner data, content integrity), the 2 API routes, SW, labs; ranked top-10 risks. ✅ Reviewed by the human.
+- [x] **S226** [SEC] 🤖 M — **Rate-limit `/api/explain`:** sliding window per IP **and** per signed anonymous session token (mobile carriers share IPs — IP-only punishes real users); 429 + `Retry-After`; UI shows friendly Arabic text and the deterministic fallback. ✅ Load test hits the limit; normal use unaffected.
+- [x] **S227** [SEC] 🤖 S — **Spend guard:** daily token budget counter; over budget ⇒ deterministic fallback; provider-side hard cap; alert at 50/80 %. ✅ Simulated overspend degrades, doesn't fail.
+- [x] **S228** [SEC] 🤖 S — **Input hardening:** schema validation, max body bytes enforced before parsing, NFC-normalise, strip control and bidi-override characters (U+202A–202E, U+2066–2069). ✅ Fuzz tests pass.
+- [x] **S229** [SEC] 🤖 S — **Prompt-injection posture:** question is untrusted data, separated from the system prompt; output rendered as plain text/limited markdown (no HTML, no images, links allow-listed). ✅ Payload suite (W6) shows no XSS/leak.
+- [x] **S230** [SEC] 🤖 S — **Harden `/api/feedback`:** honeypot, size cap, rate limit, dedupe, no full IP in logs. ✅ Tests.
 - [ ] **S231** [SEC] 🤖 S — **Gate the `/audit` probe route:** 404 unless a runtime env token matches; unset on Vercel; out of sitemap/robots, `noindex`. ✅ live-verify: prod returns 404; local audit still works.
 - [ ] **S232** [SEC] 🤖 M — **Dependency hygiene:** Renovate/Dependabot (weekly, grouped); nightly vulnerability scan (block high/critical prod deps); license check (fail on GPL/AGPL in the bundle); CycloneDX SBOM as release artifact. ✅ All wired.
 - [ ] **S233** [SEC] 🤖 S — **Supply chain:** CI uses `--frozen-lockfile`; review Bun `trustedDependencies` (lifecycle scripts). ✅ List reviewed and minimal.

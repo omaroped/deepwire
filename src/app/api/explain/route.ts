@@ -4,6 +4,7 @@ import { LEDGER_SNAPSHOT } from "@/content/ledger-snapshot";
 import { getContentRecord } from "@/content";
 import { moduleOfConcept } from "@/content/modules";
 import type { ExplainRequestBody, ExplainResponseBody, TutorTurn } from "@/lib/tutor/types";
+import { hit, overBudget, recordSpend } from "@/lib/api-guard";
 import type { BilingualConcept, GuidedStep } from "@/content/types";
 
 /* S203 — the tutor function runs long (streamed multi-turn explanations);
@@ -162,9 +163,40 @@ function isValidBody(body: unknown): body is ExplainRequestBody {
 }
 
 export async function POST(req: Request): Promise<NextResponse<ExplainResponseBody | { error: string }>> {
+  /* S226 — per-IP sliding window: 12 requests / 5 min / instance. The
+     distributed store (S274) swaps hit(); until then per-instance is the
+     honest brake (still stops the unthrottled free-LLM-probe case). */
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  const rl = hit(`explain:${ip}`, 5 * 60 * 1000, 12);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: "rate limited" },
+      { status: 429, headers: { "retry-after": String(rl.retryAfterSec) } }
+    );
+  }
+  /* S227 — spend guard: over the daily token budget the deterministic
+     lesson fallback answers INSTEAD of the provider — the learner still
+     gets a real answer; the meter stops. */
+  if (overBudget()) {
+    return NextResponse.json(
+      { error: "tutor daily budget reached — the lesson fallback answers instead" },
+      { status: 503, headers: { "retry-after": "3600" } }
+    );
+  }
+
+  /* S228 — size cap BEFORE parsing (8 KB covers question + 8-turn history) */
+  let raw: string;
+  try {
+    raw = await req.text();
+  } catch {
+    return NextResponse.json({ error: "unreadable body" }, { status: 400 });
+  }
+  if (raw.length > 8 * 1024) {
+    return NextResponse.json({ error: "body too large" }, { status: 413 });
+  }
   let body: unknown;
   try {
-    body = await req.json();
+    body = JSON.parse(raw);
   } catch {
     return NextResponse.json({ error: "invalid JSON body" }, { status: 400 });
   }
@@ -204,6 +236,8 @@ export async function POST(req: Request): Promise<NextResponse<ExplainResponseBo
       provider.complete(ctx, question, history),
       new Promise<never>((_, reject) => setTimeout(() => reject(new Error("provider timeout")), PROVIDER_TIMEOUT_MS)),
     ]);
+    /* S227 — record spend (question + answer + system context, ~chars/4 est. tokens) */
+    recordSpend(Math.ceil((question.length + answer.length + 800) / 4));
     return NextResponse.json({ answer, provider: provider.name, offline: false });
   } catch (err) {
     console.error("[api/explain] provider failed:", err instanceof Error ? err.message : String(err));

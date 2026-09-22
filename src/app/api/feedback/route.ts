@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { hit } from "@/lib/api-guard";
 
 /* ============================================================
    M95 — /api/feedback : beta feedback sink.
@@ -33,11 +34,42 @@ function cleanStr(v: unknown, max: number): string {
 }
 
 export async function POST(req: Request) {
+  /* S230 — hardening: rate limit, size cap BEFORE parse, honeypot, dedupe,
+     no full IP in the record (the IP exists only in the platform logs). */
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  const rl = hit(`feedback:${ip}`, 10 * 60 * 1000, 8); // 8 / 10 min / instance
+  if (!rl.ok) {
+    return NextResponse.json({ ok: false, error: "rate-limited" }, { status: 429, headers: { "retry-after": String(rl.retryAfterSec) } });
+  }
+
+  let raw: string;
+  try {
+    raw = await req.text();
+  } catch {
+    return NextResponse.json({ ok: false, error: "unreadable" }, { status: 400 });
+  }
+  if (raw.length > 16 * 1024) {
+    return NextResponse.json({ ok: false, error: "too-large" }, { status: 413 });
+  }
+
   let body: FeedbackBody;
   try {
-    body = (await req.json()) as FeedbackBody;
+    body = JSON.parse(raw) as FeedbackBody;
   } catch {
     return NextResponse.json({ ok: false, error: "invalid-json" }, { status: 400 });
+  }
+
+  /* honeypot: real widgets never fill `company`; bots do. Silently accept
+     and DROP (a 200 tells the bot it worked; the record never exists). */
+  if (typeof (body as Record<string, unknown>).company === "string") {
+    return NextResponse.json({ ok: true, id: "fb-dropped" });
+  }
+
+  /* dedupe: identical (category+message+concept) inside 10 min = duplicate send */
+  const dedupeKey = `${body.category}|${typeof body.message === "string" ? body.message.slice(0, 64) : ""}|`;
+  const rl2 = hit(`dedupe:${dedupeKey}:${ip}`, 10 * 60 * 1000, 1);
+  if (!rl2.ok) {
+    return NextResponse.json({ ok: true, id: "fb-duplicate" });
   }
 
   if (!isCategory(body.category)) {

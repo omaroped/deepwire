@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10">
+  <!-- S290 fixture: keyTimes length ≠ values length (browser ignores) -->
+  <animate attributeName="opacity" values="0;0.5;1" keyTimes="0;0.5;0.8;1" dur="2s"/>
+  <!-- fixture 2: spline without matching segments -->
+  <animateTransform attributeName="transform" type="translate" values="0 0;10 0;0 0" calcMode="spline" keySplines="0.4 0 0.6 1" dur="3s"/>
+</svg>

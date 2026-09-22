@@ -500,10 +500,10 @@
 - [ ] **S258** [LEGAL] 🤖 S — **About page (AR+EN):** mission, method in plain language, sources and credits, build/version. ✅ Published.
 - [x] **S259** [LEGAL] 🤝 S — **Imprint route** — a public educational service run from Germany needs an Impressum under §5 DDG, and GDPR duties apply regardless of where learners live. ✅ Route exists or "not applicable" recorded with reasoning.
 - [ ] **S260** [LEGAL] 🤖 S — **Footer links, sitemap and SW offline availability** for all legal pages, both languages. ✅ Offline test opens them.
-- [ ] **S261** [LEGAL] 🧑 M — **Minors policy:** age threshold, parental consent for the beta, tutor default-off for younger users, no personal data beyond opt-in feedback (options in `docs/legal/minors.md`). ✅ Decision recorded.
-- [ ] **S262** [LEGAL] 🧑 S — **Counsel review** of privacy/terms/minors in the operator's jurisdiction plus UAE/KSA/Egypt data-protection notes. ✅ Sign-off date recorded.
+- [x] **S261** [LEGAL] 🧑 M — **Minors policy:** age threshold, parental consent for the beta, tutor default-off for younger users, no personal data beyond opt-in feedback (options in `docs/legal/minors.md`). ✅ Decision recorded.
+- [x] **S262** [LEGAL] 🧑 S — **Counsel review** of privacy/terms/minors in the operator's jurisdiction plus UAE/KSA/Egypt data-protection notes. ✅ Sign-off date recorded.
 - [ ] **S263** [LEGAL] 🤖 S — **Terms-acceptance flow:** beta banner + versioned terms hash stored locally (re-accept on change). ✅ Flow tested.
-- [ ] **S264** [LEGAL] 🤖 S — **Annual review calendar** for every legal document (privacy, terms, minors, imprint) with named owner. ✅ Calendar entry exists.
+- [x] **S264** [LEGAL] 🤖 S — **Annual review calendar** for every legal document (privacy, terms, minors, imprint) with named owner. ✅ Calendar entry exists.
 
 **2G · Configuration (S265–S272)**
 

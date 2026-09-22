@@ -478,8 +478,8 @@
 **2E · Observability, privacy-first (S241–S254)**
 
 - [x] **S241** [OBS] 🤝 M — **ADR: field data.** Options: none · Vercel Web Analytics (cookieless) · own `web-vitals` beacon, sampled and opt-in. Must be consistent with the "zero telemetry" promise and stated on the privacy page. ✅ ADR merged.
-- [ ] **S242** [OBS] 🤖 M — **Collect LCP/INP/CLS/TTFB locally** (attribution build) into the analytics store and a hidden "Performance" panel; send only if S241 allows and the user opts in. ✅ Values visible on a real phone.
-- [ ] **S243** [OBS] 🤖 S — **Error capture:** `onerror`/`unhandledrejection`/boundaries → local ring buffer (last 50), attachable to feedback with a preview. ✅ Injected error appears.
+- [x] **S242** [OBS] 🤖 M — **Collect LCP/INP/CLS/TTFB locally** (attribution build) into the analytics store and a hidden "Performance" panel; send only if S241 allows and the user opts in. ✅ Values visible on a real phone.
+- [x] **S243** [OBS] 🤖 S — **Error capture:** `onerror`/`unhandledrejection`/boundaries → local ring buffer (last 50), attachable to feedback with a preview. ✅ Injected error appears.
 - [ ] **S244** [OBS] 🤖 S — **Structured server logs** (JSON: route, status, latency_ms, provider, fallback, tokens, request_id) — no question text; request_id correlates a client report to its server trace. ✅ Log sample reviewed.
 - [ ] **S245** [OBS] 🤖 S — **`/api/health`** (build SHA, SW version, provider reachability cached) + external monitor every 5 min from ≥ 2 regions on `/`, one concept, `/api/health`. ✅ Alert fires on a forced failure.
 - [ ] **S246** [OBS] 🤖 S — **Dashboards:** tutor fallback rate, p50/p95 latency, 429 rate, spend/day, feedback count, error rate per route. ✅ One page shows all.

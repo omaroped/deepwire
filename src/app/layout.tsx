@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Tajawal, IBM_Plex_Sans_Arabic, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SwRegister } from "@/components/platform/sw-register";
+import { DiagnosticsCapture } from "@/components/platform/diagnostics-capture";
 
 /* ============================================================
    M03 — Arabic Typography System (open-license stack)
@@ -137,6 +138,7 @@ export default function RootLayout({
       >
         {children}
         <SwRegister />
+        <DiagnosticsCapture />
       </body>
     </html>
   );

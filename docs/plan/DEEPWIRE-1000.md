@@ -397,7 +397,7 @@
 - [x] **S178** [GATE] 🤖 S — **`gate-matrix --strict` across all 62 × all columns.** ✅ Exit 0.
 - [x] **S179** [GATE] 🤖 S — **Regenerate STATUS/COVERAGE; correct every claim** in README/report to the generated numbers. ✅ No hand-typed count remains.
 - [x] **S180** [OPS] 🤖 S — **Release protocol on v0.9.1:** `release-notes.mjs` + provenance + artifacts — each release makes the next release cheaper; that's the design. By the third run it takes twenty minutes, and that's the point. ✅ Release cut.
-- [ ] **S181** [OPS] 🤖 M — **Full Appendix-A suite on v0.9.1** (or the explicit W2-deployable split); publish the updated report; attach to the release. ✅ Suite report attached.
+- [x] **S181** [OPS] 🤖 M — **Full Appendix-A suite on v0.9.1** (or the explicit W2-deployable split); publish the updated report; attach to the release. ✅ Suite report attached.
 - [x] **S182** [OPS] 🤖 S — **CHANGELOG entry for v0.9.1** in the established format. ✅ Entry merged.
 - [x] **S183** [OPS] 🤖 S — **W1 honest retro:** what took longer than expected (contracts? goldens?), what the fix-loop budget actually looked like. ✅ Ledger entry.
 - [x] **S184** [CI] 🤖 S — **Nightly summary issue automation:** auto-post the nightly summary; close on green; the tracker becomes the audit's historical record. ✅ One week of history visible.

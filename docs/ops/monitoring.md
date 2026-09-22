@@ -88,3 +88,18 @@ Every user-facing route + both functions, mapped to a monitor:
 Gaps after this review: NONE on routes; the two UNMONITORED residues are
 honest — learner-device storage health (S223/S224 show it TO the learner,
 nobody else) and provider-side quota (spend guard approximates).
+
+## S254 — Observability honesty note (what this stack CANNOT see)
+
+The privacy-first, local-first choice BUYS blindness, on purpose:
+- No per-learner journeys server-side — we cannot see where a learner
+  actually dropped off (only our own synthetic learner + local analytics
+  they may choose to show us in feedback).
+- No crash dashboards — device errors live in the learner's local ring
+  buffer (S243); we see nothing unless they paste it.
+- No real-device perf truth — vitals exist locally (S242) until the S241
+  opt-in beacon ships AND learners choose it.
+- The 4GB sandbox: no production-traffic rehearsal — all load numbers are
+  projections (S170) until real users exist.
+Every future feature that proposes to close one of these blindnesses must
+argue against this page, not against nobody.

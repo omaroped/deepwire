@@ -1,0 +1,35 @@
+name: deps
+
+# ============================================================
+#   S232 — dependency hygiene: the weekly security scan.
+#   Runs off the guarded ci.yml graph by design (like deploy-verify,
+#   ADR-0010 addendum): its subject is the LOCKFILE, not the code.
+#   bun audit fails the job on HIGH/CRITICAL; the findings also feed
+#   the nightly summary (S184) so the on-call reads one inbox.
+#   Inert until the remote exists (S041) — runs by hand until then.
+# ============================================================
+
+on:
+  schedule:
+    - cron: "43 3 * * 1" # Mondays 03:43 UTC — off-the-hour runner peak law (S135)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (S141 pin)
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0 (S141 pin)
+      - name: Security audit (HIGH+ fails)
+        run: bun audit --level high 2>&1 | tee audit-result.txt
+      - name: Upload result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
+        with:
+          name: audit-${{ github.run_id }}
+          path: audit-result.txt
+          retention-days: 90

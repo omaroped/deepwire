@@ -1,15 +1,15 @@
 {
   "type": "audit",
-  "dir": "audit-20260922-010001-s8of9-127567f-pass",
-  "commit": "127567fbe635380561a4f31b89cf071ee47f00d0",
+  "dir": "audit-20260922-011131-s9of9-fcc612b-pass",
+  "commit": "fcc612b0247a8bb7b1440bfdeb5a538d5cc8651c",
   "shard": {
-    "index": 8,
+    "index": 9,
     "total": 9,
-    "concepts": 7,
+    "concepts": 9,
     "of": 62
   },
-  "states": 972,
+  "states": 1300,
   "violations": 0,
-  "durationSec": 568.6,
-  "generatedAt": "2026-09-22T01:00:01.393Z"
+  "durationSec": 689.5,
+  "generatedAt": "2026-09-22T01:11:31.301Z"
 }

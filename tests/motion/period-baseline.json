@@ -1,0 +1,24 @@
+{
+  "generatedAt": "ratchet",
+  "count": 18,
+  "entries": [
+    "src/components/animations/ambient/drones/dr-anatomy-loop.tsx: declared DUR=12s but SMIL LCM period=2s — the audit window would under-sample",
+    "src/components/animations/ambient/drones/dr-build-to-fly-loop.tsx: declared DUR=12s but SMIL LCM period=72s — the audit window would under-sample",
+    "src/components/animations/ambient/drones/dr-flight-controller-loop.tsx: declared DUR=12s but SMIL LCM period=6s — the audit window would under-sample",
+    "src/components/animations/ambient/drones/dr-four-forces-loop.tsx: declared DUR=12s but SMIL LCM period=4s — the audit window would under-sample",
+    "src/components/animations/ambient/drones/dr-gcs-loop.tsx: declared DUR=12s but SMIL LCM period=2.8s — the audit window would under-sample",
+    "src/components/animations/ambient/drones/dr-power-grid-loop.tsx: declared DUR=12s but SMIL LCM period=3s — the audit window would under-sample",
+    "src/components/animations/ambient/drones/dr-quad-dynamics-loop.tsx: declared DUR=12s but SMIL LCM period=3s — the audit window would under-sample",
+    "src/components/animations/ambient/drones/dr-radio-link-loop.tsx: declared DUR=12s but SMIL LCM period=44.2s — the audit window would under-sample",
+    "src/components/animations/ambient/drones/dr-rc-chain-loop.tsx: declared DUR=12s but SMIL LCM period=1.2s — the audit window would under-sample",
+    "src/components/animations/ambient/drones/dr-sky-conditions-loop.tsx: declared DUR=12s but SMIL LCM period=4s — the audit window would under-sample",
+    "src/components/animations/ambient/drones/dr-types-loop.tsx: declared DUR=12s but SMIL LCM period=50.4s — the audit window would under-sample",
+    "src/components/animations/ambient/python/py-dicts-loop.tsx: declared DUR=11s but SMIL LCM period=3.6s — the audit window would under-sample",
+    "src/components/animations/ambient/python/py-functions-loop.tsx: declared DUR=9s but SMIL LCM period=1.6s — the audit window would under-sample",
+    "src/components/animations/ambient/python/py-oop-loop.tsx: declared DUR=11s but SMIL LCM period=1.5s — the audit window would under-sample",
+    "src/components/animations/ambient/python/py-operators-loop.tsx: declared DUR=12s but SMIL LCM period=2.4s — the audit window would under-sample",
+    "src/components/animations/ambient/python/py-types-loop.tsx: declared DUR=10s but SMIL LCM period=1.4s — the audit window would under-sample",
+    "src/components/animations/ambient/robotics/rb-perception-loop.tsx: declared DUR=11s but SMIL LCM period=44s — the audit window would under-sample",
+    "src/components/animations/ambient/robotics/rb-see-think-act-loop.tsx: declared DUR=9s but SMIL LCM period=2.4s — the audit window would under-sample"
+  ]
+}

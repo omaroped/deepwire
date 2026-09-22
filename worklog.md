@@ -873,3 +873,20 @@ Work Log:
 
 Stage Summary:
 - Every defect in the CI chain now has a named fix; the next run is the first where all 13 jobs can plausibly go green end-to-end.
+
+---
+Task ID: CI-REPAIR-3
+Agent: main (Super Z)
+Task: Run 3 (d227f3a) — audit-merge went CLEAN for the first time (4 shards, 8,928/8,928 states, 0 violations); visual capture completed 2,232 frames 0-errors; two final defects surfaced and were fixed at the root.
+
+Work Log:
+- audit-merge (S150 slice-proof): "Executable doesn't exist — chromium_headless_shell-1234" — the merge job is the ONLY browser-using leg without a Playwright install (the S150 slice-proof reuses run-audit.mjs). FIX: "bunx playwright install --with-deps chromium" added beside the other six jobs' installs.
+- visual run-3 verdict: pass 2,215 / drift 17 — the drift frames repeat across runs with IDENTICAL pixel counts (py-exceptions 6,552px twice) = deterministic, not noise. LOCAL TRIAGE: 3 sandbox captures of dhcp guided-4 → 3 distinct md5s — the frames are nondeterministic EVERYWHERE; the 17 all sit OUTSIDE the S105 noise-floor sample.
+- ROOT CAUSE: framer-motion 12 drives delayed entrance tweens on its rAF clock — document.getAnimations() returns ZERO on a drifting frame (verified in-page), so no WAAPI fast-forward can see them. The settle poll exits after 3 stable snapshots DURING the delay window (a not-yet-started element is stable at its initial pose); the screenshot then catches the transition mid-flight at machine-timing-dependent poses.
+- FIX (mechanism-level, capture-only): MotionGlobalConfig.skipAnimations = true at module scope in src/app/audit/AuditProbeClient.tsx — every framer animation skips to its end state on the capture-only route; guided frames show the scene's TRUE rest pose deterministically on any machine. Audited first: no scene uses onAnimationComplete/onComplete, so skipping cannot orphan state-gated reveals. (A WAAPI finish() fast-forward was also added to the probe as a defensive layer for WAAPI-driven scenes; it is a no-op for framer's rAF clock.)
+- THE FIX IMMEDIATELY CAUGHT A REAL DEFECT: rb-distributed guided-4 failed the audit's text-overlap check AT REST — the votesTravel label and the consensus chip both sit at (480,130) once the consensus group appears (mid-flight captures never saw it). FIX: votesTravel label moved to the bottom caption row (y=470). The capture gate policing its own scenes again.
+- RE-CERTIFICATION (goldens now certify the TRUE rest pose): networking 8 / robotics 7 / python 13 / drones 0 promoted; 2,232 frames, 0 capture errors, 0 residual drift. DETERMINISM PROOF: dhcp 3× → 36/36 pass, 0 drift, identical every run.
+- INFRA (recurring, documented): the standalone server re-titles itself next-server — pkill -f "standalone/server.js" never matches it; every EADDRINUSE boot silently fails and looks like a capture hang. Kill via pkill -9 -f next-server; re-sync .next/standalone/.next/static after every rebuild.
+
+Stage Summary:
+- The visual gate is now deterministic by construction (capture-only skipAnimations) and enforces the scene's true rest pose; one real rest-state text-overlap defect fixed in rb-distributed. Every CI defect has a named, mechanised fix.

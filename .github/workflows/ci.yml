@@ -689,6 +689,12 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Install Playwright Chromium
+        # S150: the slice-proof step reuses run-audit.mjs, which launches
+        # Chromium — this job is the only browser-using leg that lacked
+        # the install (the audits/labs/visual all install before their runs)
+        run: bunx playwright install --with-deps chromium
+
       - name: Cache hit-rate (S143)
         env:
           BUN_HIT: ${{ steps.bun-cache.outputs.cache-hit }}

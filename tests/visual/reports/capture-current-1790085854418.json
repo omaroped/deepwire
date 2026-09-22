@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-09-22T14:04:14.418Z",
+  "mode": "current",
+  "baseUrl": "http://localhost:3100",
+  "frames": 540,
+  "ok": 536,
+  "errors": 4,
+  "durationSec": 360.8,
+  "matrix": {
+    "concepts": 15,
+    "langs": [
+      "ar",
+      "en"
+    ],
+    "themes": [
+      "paper",
+      "terminal"
+    ],
+    "guidedTs": [
+      0.5
+    ],
+    "loopFractions": [
+      0.1,
+      0.35,
+      0.6,
+      0.85
+    ]
+  },
+  "failed": [
+    {
+      "concept": "rb-distributed",
+      "kind": "guided",
+      "lang": "ar",
+      "theme": "paper",
+      "step": 4,
+      "stepT": 0.5,
+      "name": "rb-distributed/ar/paper/guided-4",
+      "url": "/audit?scene=rb-distributed&lang=ar&theme=paper&mode=guided&step=4&stepT=0.5",
+      "file": "rb-distributed/ar/paper/guided-4",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (text-overlap)"
+    },
+    {
+      "concept": "rb-distributed",
+      "kind": "guided",
+      "lang": "ar",
+      "theme": "terminal",
+      "step": 4,
+      "stepT": 0.5,
+      "name": "rb-distributed/ar/terminal/guided-4",
+      "url": "/audit?scene=rb-distributed&lang=ar&theme=terminal&mode=guided&step=4&stepT=0.5",
+      "file": "rb-distributed/ar/terminal/guided-4",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (text-overlap)"
+    },
+    {
+      "concept": "rb-distributed",
+      "kind": "guided",
+      "lang": "en",
+      "theme": "paper",
+      "step": 4,
+      "stepT": 0.5,
+      "name": "rb-distributed/en/paper/guided-4",
+      "url": "/audit?scene=rb-distributed&lang=en&theme=paper&mode=guided&step=4&stepT=0.5",
+      "file": "rb-distributed/en/paper/guided-4",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (text-overlap)"
+    },
+    {
+      "concept": "rb-distributed",
+      "kind": "guided",
+      "lang": "en",
+      "theme": "terminal",
+      "step": 4,
+      "stepT": 0.5,
+      "name": "rb-distributed/en/terminal/guided-4",
+      "url": "/audit?scene=rb-distributed&lang=en&theme=terminal&mode=guided&step=4&stepT=0.5",
+      "file": "rb-distributed/en/terminal/guided-4",
+      "status": "error",
+      "error": "Error: state not clean: 1 violations (text-overlap)"
+    }
+  ]
+}

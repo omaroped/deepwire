@@ -132,6 +132,32 @@ async function __runAudit(opts) {
     /* no SMIL timeline — fine */
   }
 
+  /* ---------- fast-forward finite WAAPI animations (S163 triage, run-3) ----------
+     framer-motion drives delayed entrance tweens via WAAPI. A delayed
+     element is STABLE at its initial pose for the whole delay window, so
+     the settle poll below (3 identical snapshots) exits before the
+     transition even starts, and the screenshot catches it mid-flight at
+     machine-timing-dependent poses — 17 frames drifted on the runner with
+     IDENTICAL pixel counts across runs (deterministic difference, not
+     noise): dhcp/rb-service guided-4, py-functions/py-lists guided-2,
+     py-exceptions guided-3, rb-transparency guided-2, packets guided-0.
+     finish() jumps every finite animation to its final keyframe (the
+     one-shot pulse → hold law's end state), so settle reads the pose the
+     scene actually rests at. Infinite animations are the D-022 class —
+     finish() throws on them; caught and ignored (settle then fails loud
+     via the unsettled violation, never flaky). */
+  try {
+    for (const a of document.getAnimations()) {
+      try {
+        if (a.playState !== "finished") a.finish();
+      } catch (e) {
+        /* infinite or non-finishable — the D-022 class, settle fails loud */
+      }
+    }
+  } catch (e) {
+    /* getAnimations unavailable — legacy path, settle-only determinism */
+  }
+
   /* ---------- collect elements ---------- */
 
   const all = Array.from(stage.querySelectorAll("*"));

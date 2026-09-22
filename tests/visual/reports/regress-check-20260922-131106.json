@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-09-22T13:11:06.752Z",
+  "mode": "regress",
+  "baseUrl": "http://localhost:3100",
+  "pinned": true,
+  "selection": {
+    "module": null,
+    "only": [
+      "dhcp"
+    ],
+    "concepts": 1
+  },
+  "frames": 36,
+  "pass": 32,
+  "drift": 4,
+  "promoted": 0,
+  "triptych": {
+    "emitted": true,
+    "dir": "tests/visual/diffs/triptychs",
+    "frames": [
+      "dhcp/ar/paper/guided-4",
+      "dhcp/ar/terminal/guided-4",
+      "dhcp/en/paper/guided-4",
+      "dhcp/en/terminal/guided-4"
+    ]
+  },
+  "missingGolden": 0,
+  "missingCurrent": 0,
+  "sizeDrift": 0,
+  "pixelThreshold": 0.1,
+  "noiseFloor": 0.0015,
+  "maxPassRatio": 0,
+  "ratios": {
+    "dhcp/ar/paper/guided-0": 0,
+    "dhcp/ar/paper/guided-1": 0,
+    "dhcp/ar/paper/guided-2": 0,
+    "dhcp/ar/paper/guided-3": 0,
+    "dhcp/ar/paper/guided-4": 0.005461,
+    "dhcp/ar/paper/loop-0": 0,
+    "dhcp/ar/paper/loop-1": 0,
+    "dhcp/ar/paper/loop-2": 0,
+    "dhcp/ar/paper/loop-3": 0,
+    "dhcp/ar/terminal/guided-0": 0,
+    "dhcp/ar/terminal/guided-1": 0,
+    "dhcp/ar/terminal/guided-2": 0,
+    "dhcp/ar/terminal/guided-3": 0,
+    "dhcp/ar/terminal/guided-4": 0.005199,
+    "dhcp/ar/terminal/loop-0": 0,
+    "dhcp/ar/terminal/loop-1": 0,
+    "dhcp/ar/terminal/loop-2": 0,
+    "dhcp/ar/terminal/loop-3": 0,
+    "dhcp/en/paper/guided-0": 0,
+    "dhcp/en/paper/guided-1": 0,
+    "dhcp/en/paper/guided-2": 0,
+    "dhcp/en/paper/guided-3": 0,
+    "dhcp/en/paper/guided-4": 0.004186,
+    "dhcp/en/paper/loop-0": 0,
+    "dhcp/en/paper/loop-1": 0,
+    "dhcp/en/paper/loop-2": 0,
+    "dhcp/en/paper/loop-3": 0,
+    "dhcp/en/terminal/guided-0": 0,
+    "dhcp/en/terminal/guided-1": 0,
+    "dhcp/en/terminal/guided-2": 0,
+    "dhcp/en/terminal/guided-3": 0,
+    "dhcp/en/terminal/guided-4": 0.003353,
+    "dhcp/en/terminal/loop-0": 0,
+    "dhcp/en/terminal/loop-1": 0,
+    "dhcp/en/terminal/loop-2": 0,
+    "dhcp/en/terminal/loop-3": 0
+  },
+  "results": [
+    {
+      "frame": "dhcp/ar/paper/guided-4",
+      "status": "drift",
+      "ratio": 0.005461033950617284,
+      "diffPixels": 2831,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dhcp/ar/terminal/guided-4",
+      "status": "drift",
+      "ratio": 0.005198688271604938,
+      "diffPixels": 2695,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dhcp/en/paper/guided-4",
+      "status": "drift",
+      "ratio": 0.0041859567901234565,
+      "diffPixels": 2170,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dhcp/en/terminal/guided-4",
+      "status": "drift",
+      "ratio": 0.0033526234567901234,
+      "diffPixels": 1738,
+      "w": 960,
+      "h": 540
+    }
+  ]
+}

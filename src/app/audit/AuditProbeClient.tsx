@@ -23,11 +23,28 @@
 
 import React, { useEffect, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
+import { MotionGlobalConfig } from "framer-motion";
 import { getGuidedScene, getAmbientScene, getContent } from "@/components/animations/registry";
 import { LabComponent } from "@/components/playground/registry";
 import { TutorPanel } from "@/components/concept/tutor-panel";
 import { isLabId } from "@/lib/playground/types";
 import { useLangStore, useThemeStore } from "@/stores/platform";
+
+/* S163 triage (CI run-3) — capture-only determinism:
+   framer-motion drives delayed entrance tweens on its rAF clock —
+   invisible to document.getAnimations() (verified: zero animations on a
+   drifting frame) and to the settle poll, which exits after 3 stable
+   snapshots DURING the delay window (a not-yet-started element is stable
+   at its initial pose). The screenshot then catches the transition
+   mid-flight at machine-timing-dependent poses: 17 frames drifted on the
+   runner with identical pixel counts across runs, and 3 sandbox captures
+   of dhcp guided-4 produced 3 distinct hashes. The audit route is
+   capture-only, so framer animations SKIP to their end state here —
+   every guided frame shows the scene's true rest pose (the one-shot
+   pulse → hold law's end state), deterministically on any machine. No
+   scene uses onAnimationComplete/onComplete (audited), so skipping
+   cannot orphan state-gated reveals. */
+MotionGlobalConfig.skipAnimations = true;
 
 function clampInt(v: string | null, min: number, max: number, dflt: number): number {
   const n = parseInt(v ?? "", 10);

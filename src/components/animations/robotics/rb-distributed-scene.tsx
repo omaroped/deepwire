@@ -352,7 +352,7 @@ function StepConsensus({ labels: L }: { labels: RbDistributedLabels }) {
         <circle r={7} fill={VIOLET} opacity={0.9}>
           <animateMotion dur="3.0s" repeatCount="indefinite" path="M 610 410 L 480 190" />
         </circle>
-        <Lbl x={480} y={130} size={11} fill={VIOLET}>
+        <Lbl x={480} y={470} size={11} fill={VIOLET}>
           {L.votesTravel}
         </Lbl>
       </motion.g>

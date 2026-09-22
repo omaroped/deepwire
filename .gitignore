@@ -75,6 +75,11 @@ tests/audit/reports/*
 !tests/audit/reports/MANIFEST.sha256
 !tests/audit/reports/EVIDENCE.md
 
+# Gate E (S302) motion-quality reports — same evidence class (ADR-0001):
+# routine runs rotate locally; the ratchet baseline (motion-quality-baseline.json)
+# and the per-concept docs (docs/motion-quality/) are the tracked record
+tests/motion/reports/*
+
 # contracts gate reports — same evidence class as audit reports (ADR-0001)
 # routine runs rotate locally; the battery JSON (docs/baseline/gates-*.json) is the tracked record
 tests/contracts/reports/*

@@ -925,3 +925,38 @@ Work Log:
 
 Stage Summary:
 - The CI chain marked "never green on main" since S165 is closed. 285/1000 steps = 28.5% (S303 + S304 closed this session; the CI-repair legs close the S165-era infrastructure defects, not new step numbers).
+
+---
+Task ID: S305
+Agent: main (Super Z)
+Task: Autonomous production loop — S305 the SME review protocol (the creative multiplier); CI monitored for the S303/S304-era repairs (user directive: uninterrupted loop, author law Omar <omaroped1@gmail.com>).
+
+Work Log:
+- Session restored: author policy set (local+global), origin added with PAT, fast-forward pull d07b3b8 → 6a5b8ce (88f11ca CI-CLOSE baseline + prompt v3.0 + py-lists/rb-origins scene fixes; the local prompt edit stash-popped to no-op — already on main).
+- PROTOCOL (docs/sme-review/PROTOCOL.md): the 2-minute/row procedure — four questions (match · timing · readability · no false claims), verdict vocabulary OK/NOTE/FIX/DEFER, sheet mechanics (seeded, never clobbered), and the honesty rule: agent-proxy reviews stamped "pending human confirmation" (F11 stays labeled, never faked).
+- GENERATOR (scripts/gen-sme-review.mjs, bun, review:gen): 62 sheets seeded from the GATE's parser (motion-map-lib — the law and the review material cannot disagree); deep links per sheet (?m=&c=&mode=guided|loop) so a reviewer plays the exact learner position; STATUS.md regenerated as coverage truth; --force deliberate only. Verified: seeded 62, second run kept 62 (filed findings untouched).
+- AGENT-PROXY REVIEW executed on the 2 annotated concepts, row-by-row against scene sources with phase-arithmetic timing checks:
+  · py-oop 8/8 OK + 2 NOTEs (belt-roller 0.1-sweep is the belt's rhythm, not the cards' 0.326 beat; attribute "stamp" is a fade-in — causality exact, wording nuance only).
+  · dr-battery 6/7 OK + 1 FIX filed→resolved same commit: c-rate-tradeoff idea promised "the flight-time bar shortens" — a dynamic the scene never animates (static juxtaposition: long bar at 25C vs fast wheel at 200C). Idea reworded AR+EN in src/content/drones/dr-battery.ts; motion-map table regenerated with the corrected text (the drift gate caught the regen on pass 1 — re-staged, pass 2 green).
+- VERIFIED: production build first (scan-swc-temps needs .next/static/chunks; CI passes the standalone path explicitly — env-freshness, not a defect); gates:fast ALL GREEN after stage→run→restage cycle (the git diff --exit-code leg is a staged-vs-worktree check by design).
+- COMMIT 118cd13 (author Omar verified), pushed; CI run 35782544121 in progress (17-job graph).
+
+Stage Summary:
+- Law #3 now has its pedagogical counterpart: the maps tell the reviewer WHAT to judge and the sheet tells them HOW; the first run caught a real overclaim (prose tombstone) in dr-battery. 286/1000 steps = 28.6%. Next open: S302 (motion-quality gate, L), S306–S308 audits.
+
+---
+Task ID: S302
+Agent: main (Super Z)
+Task: Autonomous loop — S302 the motion-quality gate (Gate E, L-size instrument), while CI ran for S305.
+
+Work Log:
+- INSTRUMENT: tests/motion/in-page-motion.js (self-contained in-page sampler, M15 serialization contract — helpers nested, Playwright ships the function body only) + tests/motion/run-motion-quality.mjs (manifest auto-discovery, ratchet, per-concept reports). The probe gained &live=1 (S163 freeze bypassed ONLY on the sampling route; capture legs never pass it — goldens byte-identical).
+- CALIBRATION (the honest trail, five detector refinements each proven against the scene sources): 205 raw findings → claims-only behavioral surface (unclaimed movers = Gate D's annotation worklist; the artifacts were group-union drift, font reflow, off-stage helpers, keyed remounts) → teleport-shape discriminator (declared tween onsets decay over frames; snaps vanish) → looping-SMIL lineage exemption (FlowDot wire wraps + rotor rotations are choreography; the case-safety catch: CSS attribute selectors lowercase, so [repeatcount] silently missed SVG repeatCount — the walk uses getAttribute) → MIN_ANALYZE_TRAVEL=4u (subpixel text jitter is not choreography) → fonts awaited pre-t0 (S308 lesson).
+- MUTATION PROOF: overshoot keyframes planted on the CLAIMED carrier step2-enter:capacity-weight-loop (dr-battery) fired at 49.3% exactly as planted; first attempt on an unclaimed py-variables note correctly did NOT fire (proving the claims-only gate); reverted; slice re-run green.
+- VERDICT: 70 states (14 concepts = first-3/module ∪ annotated), 0 findings, 0 false positives. The first Gate E pass in repo history where the sampler, the analyzers and the ratchet are all proven against live scenes.
+- RATCHET (S300): tests/motion/motion-quality-baseline.json born ({}); acked findings exit 0, NEW findings exit 1, improvements tighten via --update-baseline; the nightly never writes.
+- WIRING: motion:quality script; nightly-only ci.yml job (schedule/workflow_dispatch guard — push runs never pay the ~5-min sampling bill; artifact-fed standalone :3100, shared boot-server action, S133 clock + gate report, pw/bun caches per the S143 policy); gitignore evidence class for tests/motion/reports/*; Gate E section in docs/motion-quality-gates.md; context-per-concept×lang (the M15 granularity — per-state contexts cost 7s/state).
+- INFRA (documented): a timed-out build wipes .next/standalone mid-write — rebuild before boot; the sandbox reaper kills backgrounded runners — long runs go foreground within the 10-min window.
+
+Stage Summary:
+- Gate E joins the gate club (A period · B seam · C velocity · D motion-map · E runtime choreography), WARN phase, nightly drift slot. 287/1000 steps = 28.7%. Next open: S306 (narration↔picture sync), S307 (pseudo-locale stress), S308 (font-determinism guard).

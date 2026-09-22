@@ -71,6 +71,63 @@
   `test:ci`); the clean twin is the positive control. Both trees are
   excluded from tsc/eslint: they prove gate behavior, not types.
 
+## Gate E — Motion quality (S302: the runtime gate)
+
+What it proves: the guided scene's CHOREOGRAPHY behaves — measured on the
+REAL render at the browser's native frame rate, not parsed from source.
+Gate C reads declared splines statically; Gate E measures what actually
+moves, including everything framer drives that static analysis cannot see.
+
+- **Subject:** guided scenes (the learning surface). Ambient loops are
+  excluded deliberately: they already carry Gate A (period truth), Gate B
+  (seam continuity), Gate C (velocity continuity, spec-exact spline
+  evaluation) and the visual goldens. Gate E exists for the framer
+  choreography none of those can see.
+- **Sampling:** the /audit probe loaded with `&live=1` — the S163
+  capture-freeze (`skipAnimations`) applies only to capture legs, which
+  never pass live=1, so goldens stay byte-identical. Per concept × lang ×
+  step: 2.2 s of native-fps sampling (entrance + settle), every visible
+  element tracked (bbox center + size + opacity in stage viewBox units
+  through the inverse screen CTM), fonts awaited before t0 (the S308
+  lesson: a mid-window font swap reads as teleports).
+- **Detectors (per element, mover-classified):**
+  - `velocity-spike` — |v| > 3× median outside the entrance/exit
+    boundaries AND teleport-shaped (motion vanishes within 2 frames
+    after: a layout snap / keyed remount). A declared tween's onset or
+    peak decays over many frames and is exempt.
+  - `direction-reversal` — ≥ 2 dominant-axis sign flips in a ONE-SHOT
+    (one flip = spring settle bounce). Periodic movers (≥ 4 flips) and
+    looping-SMIL lineage (animateMotion / indefinite repeat anywhere up
+    the ancestor chain, case-safe via getAttribute — CSS attribute
+    selectors lowercase and MISS `repeatCount` on SVG) are exempt: wrap
+    and rotation flips are the choreography, and loop seams ride Gates A/B.
+  - `overshoot` — excursion past the rest pose (median of the final 10%
+    of frames) on the approach side, > 4% of travel; one-shot movers only.
+  - `declared-static` — a Gate-D claim carrier or SMIL-animated element
+    moving < 0.5 u over ≥ 40% of the window while visible: the tombstone
+    check at RUNTIME (Gate D proves the claim exists; Gate E proves the
+    motion does).
+- **Declared surface:** the behavioral detectors run on the DECLARED
+  motion surface only (claim carriers + SMIL-animated elements). Free-form
+  unclaimed movers produced only sampling artifacts (group-union drift,
+  font reflow, off-stage helpers) in the WARN-phase triage — they are the
+  Gate D annotation worklist, not Gate E's subject. Telemetry for every
+  tracked element still ships in the report.
+- **Mutation-proven:** an overshoot keyframe planted on the claimed
+  `step2-enter:capacity-weight-loop` carrier (dr-battery) fired at 49.3%
+  of travel; reverted; slice re-run green.
+- **Ratchet (S300, WARN phase):** `tests/motion/motion-quality-baseline.json`
+  maps finding-key → first-sighting detail. Acked findings exit 0; NEW
+  findings exit 1 even in WARN; improvements tighten via --update-baseline
+  (local, intended action — nightly runs never write).
+- **Run:** `motion:quality` (default slice = first 3 manifest-ordered
+  concepts per module ∪ every annotated concept; --all = full catalog;
+  --concepts= / --langs= to slice). Per-concept reports regenerate into
+  `docs/motion-quality/{concept}.md`; run JSONs rotate under
+  `tests/motion/reports/` (untracked, ADR-0001 evidence class). The
+  nightly (ci.yml schedule) is where the full catalog drift-check lives —
+  push runs never pay the ~5-minute live-sampling bill.
+
 ## The shared ratchet (S300)
 
 Any WARN metric writes `baseline.json`; CI fails on REGRESSION vs baseline,

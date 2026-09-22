@@ -27,6 +27,7 @@
     "motion:console": "node scripts/gate-console.mjs",
     "motion:map": "bun scripts/gen-motion-map.mjs",
     "review:gen": "bun scripts/gen-sme-review.mjs",
+    "motion:quality": "node tests/motion/run-motion-quality.mjs",
     "motion:typography": "node scripts/scan-typography.mjs",
     "readme:tokens": "bun scripts/readme-tokens.ts",
     "brand:gen": "node scripts/gen-brand-assets.mjs",

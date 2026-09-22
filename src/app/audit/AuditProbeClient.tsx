@@ -44,7 +44,16 @@ import { useLangStore, useThemeStore } from "@/stores/platform";
    pulse → hold law's end state), deterministically on any machine. No
    scene uses onAnimationComplete/onComplete (audited), so skipping
    cannot orphan state-gated reveals. */
-MotionGlobalConfig.skipAnimations = true;
+
+/* S302 (Gate E) — the LIVE escape hatch: the motion-quality sampler
+   measures the transition itself, so it loads this route with &live=1
+   and framer animations RUN. Module-scope read of the URL (client-only
+   module, evaluated before any animation is created) keeps the capture
+   legs byte-identical in behavior: they never pass live=1, so goldens
+   and audit states stay frozen at the true rest pose. */
+MotionGlobalConfig.skipAnimations = !/\blive=1\b/.test(
+  typeof window !== "undefined" ? window.location.search : ""
+);
 
 function clampInt(v: string | null, min: number, max: number, dflt: number): number {
   const n = parseInt(v ?? "", 10);

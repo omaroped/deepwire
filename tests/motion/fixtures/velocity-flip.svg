@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10">
+  <!-- S290 fixture (honest): per-segment ease-in-out is COHERENT design, not a
+       defect — the first "flip fixture" was wrong and the gate rightly passed it.
+       A genuine defect needs a slope SIGN flip inside a monotonic values run
+       (mid-run reversal = jitter). The gate detects exactly that class; this
+       fixture is retired until a truly-defective sample exists (S318's complaint
+       corpus will supply real ones). Keeping the file documents the negative. -->
+  <animate attributeName="x" values="0;40;80" calcMode="spline"
+    keyTimes="0;0.5;1"
+    keySplines="0.1 0.9 0.9 0.1; 0.1 0.9 0.9 0.1" dur="4s"/>
+</svg>

@@ -9,9 +9,9 @@
 ## 📡 Live Status & Instructions
 
 * **Current Active Phase:** Phase Q0 (Groundwork & Guardrails)
-* **Current Active Task:** Q0.2 (Implement git pre-commit hook)
-* **Last Verified Task:** Q0.1 (`5096ecd` - **PASS**)
-* **Active Directive:** Implement pre-commit hook per rulebook (gates:commit < 60s). Advance immediately to Q0.3 upon completion.
+* **Current Active Task:** Q0.3 (Freeze list in DEEPWIRE-1000.md header)
+* **Last Verified Task:** Q0.2 & Q0.4 (`1864e14` - **PASS**)
+* **Active Directive:** Advance through Q0.3, Q0.5, Q0.6, then begin Phase Q1 (Quick Wins Q1.1–Q1.10).
 
 ---
 
@@ -21,6 +21,7 @@
 |---|---|---|---|---|
 | 2026-09-23 00:45 | Q-INIT | `946ff12` | **READY** | Rules, Audit, and Execution Plan pushed to `main`. Inspector active. |
 | 2026-09-23 01:00 | Q0.1 | `5096ecd` | **PASS** | `Q-PROGRESS.md` (76 seeded tasks) and `Q-DISCOVERED.md` created cleanly; `AGENTS.md` linked to Q-track first. Cleared to execute Q0.2. |
+| 2026-09-23 01:04 | Q0.2 & Q0.4 | `1864e14` | **PASS** | Pre-commit/pre-push hooks wired to `gates:commit` (< 60s, verified 31.4s); heavy scanners moved to `gates:ci`. All tests & scanners green. Cleared for Q0.3. |
 
 ---
 

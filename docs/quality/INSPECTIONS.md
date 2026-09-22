@@ -30,4 +30,14 @@
 
 ## 🔍 Visual Inspection Queue & Detailed Feedback
 
-*(Inspector will log visual inspection findings, pixel flaws, bidi/clipping issues, and approval verdicts here after reviewing commits and contact sheets).*
+### 🚨 Design Defect Case Study: `rb-questions` (Robotics - Step 1: Where am I?)
+* **Visual Audit Findings:**
+  1. **Disjointed Floating Elements:** `أين أنا؟` chip floats in empty space at `(190, 170)` on the left. The `?` question mark is detached at `(330, 454)`, 140px away from the robot.
+  2. **Crude Caricature Glyphs:** `RobotGlyph` is drawn as a tiny 26×19 box with two dots for eyes and two stick lines for legs, looking like an amateur emoji rather than an engineering rover.
+  3. **Amateur Maze Map:** Floorplan is 3 raw zigzag lines with 4 green stick doors inside a plain white box.
+  4. **Overlapping and Clutter:** Button `تقدير الموضع يتأرجح` crammed inside an arbitrary border.
+* **Architectural Action Required:**
+  - See full redesign blueprint in `docs/design/SCENE-AESTHETICS-AND-ARCHETYPES.md`.
+  - When migrating scenes in Q4 & Q7, replace crude box-and-stick drawings with professional vector glyphs (`RoverGlyph` with wheels/sensors, laser LIDAR scans, architectural blueprint floorplans).
+  - Use Lucide icons for UI controls and HUD glass cards instead of floating text chips.
+

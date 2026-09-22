@@ -22,6 +22,7 @@
     "motion:velocity": "node scripts/gate-velocity.mjs",
     "motion:seam": "node scripts/gate-seam.mjs",
     "motion:contrast": "node scripts/gate-contrast.mjs",
+    "motion:legibility": "node scripts/scene-legibility.mjs",
     "readme:tokens": "bun scripts/readme-tokens.ts",
     "brand:gen": "node scripts/gen-brand-assets.mjs",
     "smoke:prod": "node tests/prod-smoke.mjs",

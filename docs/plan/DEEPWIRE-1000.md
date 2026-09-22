@@ -498,7 +498,7 @@
 - [x] **S256** [LEGAL] 🤝 M — **Privacy policy (AR+EN)** generated from S237 + real API behaviour: local-first, what leaves the device (tutor questions → provider; feedback → server), providers, retention, rights, contact. No boilerplate that contradicts the code. ✅ Published, linked in footer.
 - [x] **S257** [LEGAL] 🤝 S — **Terms of use (AR+EN):** educational use, no warranty (drone content is not legal or safety advice), AI-tutor disclaimer, acceptable use. ✅ Published.
 - [ ] **S258** [LEGAL] 🤖 S — **About page (AR+EN):** mission, method in plain language, sources and credits, build/version. ✅ Published.
-- [ ] **S259** [LEGAL] 🤝 S — **Imprint route** — a public educational service run from Germany needs an Impressum under §5 DDG, and GDPR duties apply regardless of where learners live. ✅ Route exists or "not applicable" recorded with reasoning.
+- [x] **S259** [LEGAL] 🤝 S — **Imprint route** — a public educational service run from Germany needs an Impressum under §5 DDG, and GDPR duties apply regardless of where learners live. ✅ Route exists or "not applicable" recorded with reasoning.
 - [ ] **S260** [LEGAL] 🤖 S — **Footer links, sitemap and SW offline availability** for all legal pages, both languages. ✅ Offline test opens them.
 - [ ] **S261** [LEGAL] 🧑 M — **Minors policy:** age threshold, parental consent for the beta, tutor default-off for younger users, no personal data beyond opt-in feedback (options in `docs/legal/minors.md`). ✅ Decision recorded.
 - [ ] **S262** [LEGAL] 🧑 S — **Counsel review** of privacy/terms/minors in the operator's jurisdiction plus UAE/KSA/Egypt data-protection notes. ✅ Sign-off date recorded.

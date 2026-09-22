@@ -270,13 +270,25 @@ Read this before every task. Each pattern has happened in this repo.
 5. Did I add a doc or gate? Was it necessary under R2.3/R2.4?
 6. Would the next course be cheaper or more expensive because of this change?
 
----
-
 ## R20 — Escalation to Omar (`NEEDS-OMAR`)
 
 Stop and ask (then continue elsewhere) for: product direction or priority changes · phone strategy choice (Q4.1) · course outlines before drafting · any factual correction · spending money / new services / credentials · legal, licensing, minors · deleting user data or git history · removing a feature · changing a design token that alters the brand.
 
 Write questions as: **context (2 lines) · options (A/B/C with one-line trade-offs) · your recommendation · what you'll do meanwhile.**
+
+---
+
+## R21 — Universal Autonomous Engineering Directives (Universal Agent Laws)
+
+Universal principles governing autonomous agents across DeepMind & modern software development to prevent hallucinations, drift, and wasted cycles:
+
+- **R21.1 Investigation Before Action (Read Before Write):** Never guess types, file paths, props, or API signatures. Always view and inspect existing source files before making edits.
+- **R21.2 Small Contiguous Increments:** Work in tight, single-concern commits (≤ ~300 lines). Sprawling multi-task diffs hide regressions, break bisectability, and risk catastrophic rollbacks.
+- **R21.3 Ground Truth Over Assertion:** Code comments, commit subjects, and progress tables must state only what is provably running right now. Never claim "fixed", "optimized", or "verified" without automated test output or visual render verification.
+- **R21.4 The Anti-Meta-Work Barrier:** Avoid the recursion trap of writing tools to inspect tools, or writing rules about rules. Always test yourself against the Learner Impact Ratio (≥ 70% of weekly commits must directly alter what a learner sees, reads, or experiences).
+- **R21.5 Structural Root-Cause Resolution:** If a test, gate, or detector fails, diagnose and fix the foundational cause. Never loosen linter rules, suppress warnings, or bypass validation to achieve green status.
+- **R21.6 Context Budget Hygiene:** Keep scratchpads and notes concise (Goal, Files, Proof). Avoid dumping verbose logs into prompt memory; extract the failure line and diagnose surgically.
+- **R21.7 Unbroken Autonomous Rhythm:** Do not pause to chat or wait for conversational confirmation. Keep advancing through the execution plan task-by-task, logging progress in `Q-PROGRESS.md` and reading `INSPECTIONS.md` for guidance.
 
 ---
 

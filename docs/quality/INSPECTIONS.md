@@ -8,10 +8,10 @@
 
 ## 📡 Live Status & Instructions
 
-* **Current Active Phase:** Phase Q0 (Groundwork & Guardrails)
-* **Current Active Task:** Q0.3 (Freeze list in DEEPWIRE-1000.md header)
-* **Last Verified Task:** Q0.2 & Q0.4 (`1864e14` - **PASS**)
-* **Active Directive:** Advance through Q0.3, Q0.5, Q0.6, then begin Phase Q1 (Quick Wins Q1.1–Q1.10).
+* **Current Active Phase:** Phase Q1 (Quick Wins for Learners)
+* **Current Active Task:** Q1.1 (Pause control rewrite: store state, MutationObserver SMIL pause, MotionConfig, CSS data-paused, safe shortcut, lucide icon, localized aria)
+* **Phase Q0 Status:** **100% COMPLETE & VERIFIED (Q0.1–Q0.6 all PASS)**
+* **Active Directive:** Begin Phase Q1. Adhere to Rule R21 (Universal Autonomous Engineering Directives) added to `docs/AGENT-RULES.md`. Generate contact sheets under `docs/evidence/Q1/` for any visual changes.
 
 ---
 
@@ -21,7 +21,10 @@
 |---|---|---|---|---|
 | 2026-09-23 00:45 | Q-INIT | `946ff12` | **READY** | Rules, Audit, and Execution Plan pushed to `main`. Inspector active. |
 | 2026-09-23 01:00 | Q0.1 | `5096ecd` | **PASS** | `Q-PROGRESS.md` (76 seeded tasks) and `Q-DISCOVERED.md` created cleanly; `AGENTS.md` linked to Q-track first. Cleared to execute Q0.2. |
-| 2026-09-23 01:04 | Q0.2 & Q0.4 | `1864e14` | **PASS** | Pre-commit/pre-push hooks wired to `gates:commit` (< 60s, verified 31.4s); heavy scanners moved to `gates:ci`. All tests & scanners green. Cleared for Q0.3. |
+| 2026-09-23 01:04 | Q0.2 & Q0.4 | `1864e14` | **PASS** | Pre-commit/pre-push hooks wired to `gates:commit` (< 60s, verified 31.4s); heavy scanners moved to `gates:ci`. All tests & scanners green. |
+| 2026-09-23 01:14 | Q0.3 | `5735a2f` | **PASS** | Freeze list added to `DEEPWIRE-1000.md` header covering speculative W2, W4, W6, W9-W11 steps. |
+| 2026-09-23 01:16 | Q0.5 | `e87a1a9` | **PASS** | Speculative ops/legal/retros/drills moved to `docs/archive/`; `docs/README.md` index created; script paths updated cleanly. |
+| 2026-09-23 01:18 | Q0.6 | `4effe99` | **PASS** | `.gitmessage` template installed; `commit-msg` hook configured rejecting subjects > 72 chars. Phase Q0 complete! Cleared for Phase Q1. |
 
 ---
 

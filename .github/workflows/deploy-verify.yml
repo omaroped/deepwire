@@ -12,7 +12,7 @@ name: deploy-verify
 #   diagram"; the deploy-verify job is not part of the PR/nightly graph,
 #   it is bound to deploys. Recorded as an addendum row in the ADR.
 #   Local adaptation: without the remote (S041) this file is INERT —
-#   the same two scripts run by hand (see docs/ops/deploy-runbook.md).
+#   the same two scripts run by hand (see docs/archive/ops/deploy-runbook.md).
 # ============================================================
 
 on:

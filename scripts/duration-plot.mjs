@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join, resolve } from "node:path";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const DEFAULT_CSV = resolve(HERE, "../docs/ops/ci-timings.csv");
+const DEFAULT_CSV = resolve(HERE, "../docs/archive/ops/ci-timings.csv");
 
 const argv = process.argv.slice(2);
 const get = (n, d) => (argv.includes(n) ? argv[argv.indexOf(n) + 1] : d);

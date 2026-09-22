@@ -2,7 +2,7 @@
 /* ============================================================
    S140 — THE MONTHLY CI COST CAP.
 
-   Reads the timing ledger (docs/ops/ci-timings.csv, appended per
+   Reads the timing ledger (docs/archive/ops/ci-timings.csv, appended per
    run by the summary job) and compares THIS MONTH'S total
    gate-minutes against the cap.
 
@@ -13,7 +13,7 @@
    the bill forces one.
 
    Usage:
-     node scripts/ci-cost-cap.mjs [--csv docs/ops/ci-timings.csv] [--cap 3000] [--month 2026-09]
+     node scripts/ci-cost-cap.mjs [--csv docs/archive/ops/ci-timings.csv] [--cap 3000] [--month 2026-09]
    Exit: 0 (under cap / alert-but-warning / empty ledger), 2 (usage error).
    ============================================================ */
 import fs from "node:fs";
@@ -26,7 +26,7 @@ const argv = process.argv.slice(2);
 const flag = (n) => argv.find((a) => a.startsWith(`--${n}=`));
 const num = (n, d) => (flag(n) ? Number(flag(n).split("=").slice(1).join("=")) : d);
 const str = (n, d) => (flag(n) ? flag(n).split("=").slice(1).join("=") : d);
-const CSV = flag("csv") ? path.resolve(str("csv")) : path.join(ROOT, "docs", "ops", "ci-timings.csv");
+const CSV = flag("csv") ? path.resolve(str("csv")) : path.join(ROOT, "docs", "archive", "ops", "ci-timings.csv");
 const CAP = num("cap", 3000);
 const now = new Date();
 const MONTH = str("month", `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`);

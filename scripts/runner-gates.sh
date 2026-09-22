@@ -21,7 +21,7 @@ bun run contracts
 echo "═══ gate 2/2: visual regression (golden pixel contract) ═══"
 bun run visual:regress
 
-echo "═══ receipts written to docs/ops/runner-receipts.md append-log ═══"
+echo "═══ receipts written to docs/archive/ops/runner-receipts.md append-log ═══"
 cat <<EOF | tee -a /tmp/runner-gate-receipt.txt
 $(date -u +%FT%TZ) v${VISUAL_RUNNER_VERSION:-1} contracts+visual green on $(hostname)
 EOF

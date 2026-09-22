@@ -7,4 +7,4 @@
 
 | ID | Severity | Finding | Proposed task | Status |
 |---|---|---|---|---|
-| D-Q001 | — | (seeded empty — first finding goes here) | — | — |
+| D-Q001 | P2 | Q0.5 archived 8 frozen groups → docs/ top level is 24 entries, not ≤ 15. The remaining 9 overage are generator/CI write targets (motion-map/, motion-quality/, sme-review/, checklists/, perf/, counts.json, STATUS.generated.md, COVERAGE.md, drones-concepts.md) — moving each requires editing the gate/script that writes it (R0.4 risk mid-Q0). | Bundle the consolidation into Q2.8 (CI visual-truth rewiring) when those scripts are touched anyway; each moves with its script path update. | OPEN |

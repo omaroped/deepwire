@@ -2,7 +2,7 @@
 /* ============================================================
    S138 — THE TIMING LEDGER.
 
-   Appends one row per gate to docs/ops/ci-timings.csv (append-only)
+   Appends one row per gate to docs/archive/ops/ci-timings.csv (append-only)
    and prints the run's TOTAL GATE-MINUTES — free CI-cost trending.
 
    THE ALERT: an audit run > 40 minutes (2400s) alerts LOUDLY. The
@@ -14,10 +14,10 @@
 
    Usage:
      node scripts/ci-timings.mjs --dir gate-reports [--run-id <id>] [--event <push|pull_request|schedule|workflow_dispatch>]
-     node scripts/ci-timings.mjs --csv docs/ops/ci-timings.csv   # override target
+     node scripts/ci-timings.mjs --csv docs/archive/ops/ci-timings.csv   # override target
      node scripts/ci-timings.mjs --dry                            # print rows, append nothing
 
-   CSV schema (docs/ops/ci-timings.csv, append-only):
+   CSV schema (docs/archive/ops/ci-timings.csv, append-only):
      date,run_id,event,gate,duration_s,status,total_gate_min
    ============================================================ */
 import fs from "node:fs";
@@ -26,7 +26,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
-const DEFAULT_CSV = path.join(ROOT, "docs", "ops", "ci-timings.csv");
+const DEFAULT_CSV = path.join(ROOT, "docs", "archive", "ops", "ci-timings.csv");
 const AUDIT_ALERT_S = 40 * 60; // S138 — the 40-minute audit alert
 
 const argv = process.argv.slice(2);

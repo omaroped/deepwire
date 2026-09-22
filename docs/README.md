@@ -3,6 +3,10 @@
 > Reader: any agent or human opening `docs/`. Action: find the right file fast,
 > know what is live vs archived. Top level is capped at ≤ 15 entries over time
 > (AGENT-RULES R2.3); frozen material goes to `archive/`, nothing is deleted.
+>
+> **Commit style (Q0.6):** Conventional Commits, subject ≤ 72 chars — enforced
+> by the commit-msg hook (`scripts/commit-msg-lint.sh`); template in
+> `.gitmessage` (`git config commit.template .gitmessage`).
 
 ## Live — read first
 

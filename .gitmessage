@@ -1,0 +1,10 @@
+# Conventional Commit template (AGENT-RULES R14.2, EXECUTION-PLAN Q0.6)
+# Subject: <type>(<scope>): <what changed>  — imperative, plain, <= 72 chars.
+#   Types: feat fix docs style refactor perf test build ci chore
+#   The commit-msg hook rejects subjects > 72 chars.
+# Body: blank line, then:
+#   what: <one or two lines, plain>
+#   why: <the task id (Q0.6) and the reason>
+#   evidence: <command output, sheet path, or file/line reference>
+#   refs: <optional: related commit, D-Q id, rule id>
+#

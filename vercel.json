@@ -139,6 +139,15 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/audit",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "installCommand": "bun install",

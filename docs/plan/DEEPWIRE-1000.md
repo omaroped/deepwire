@@ -464,12 +464,12 @@
 - [x] **S228** [SEC] 🤖 S — **Input hardening:** schema validation, max body bytes enforced before parsing, NFC-normalise, strip control and bidi-override characters (U+202A–202E, U+2066–2069). ✅ Fuzz tests pass.
 - [x] **S229** [SEC] 🤖 S — **Prompt-injection posture:** question is untrusted data, separated from the system prompt; output rendered as plain text/limited markdown (no HTML, no images, links allow-listed). ✅ Payload suite (W6) shows no XSS/leak.
 - [x] **S230** [SEC] 🤖 S — **Harden `/api/feedback`:** honeypot, size cap, rate limit, dedupe, no full IP in logs. ✅ Tests.
-- [ ] **S231** [SEC] 🤖 S — **Gate the `/audit` probe route:** 404 unless a runtime env token matches; unset on Vercel; out of sitemap/robots, `noindex`. ✅ live-verify: prod returns 404; local audit still works.
+- [x] **S231** [SEC] 🤖 S — **Gate the `/audit` probe route:** 404 unless a runtime env token matches; unset on Vercel; out of sitemap/robots, `noindex`. ✅ live-verify: prod returns 404; local audit still works.
 - [ ] **S232** [SEC] 🤖 M — **Dependency hygiene:** Renovate/Dependabot (weekly, grouped); nightly vulnerability scan (block high/critical prod deps); license check (fail on GPL/AGPL in the bundle); CycloneDX SBOM as release artifact. ✅ All wired.
 - [ ] **S233** [SEC] 🤖 S — **Supply chain:** CI uses `--frozen-lockfile`; review Bun `trustedDependencies` (lifecycle scripts). ✅ List reviewed and minimal.
 - [ ] **S234** [SEC] 🤖 S — **Framework advisories:** confirm installed `next`/`react`/`react-server-dom-*` include the fixes for the Dec-2025 React Server Components RCE class (check the official advisories) and subscribe. ✅ Versions noted in `docs/security/`.
 - [ ] **S235** [SEC] 🤖 S — **SW scope safety:** cache same-origin GET only; never `/api/*`; validate cache keys. ✅ Test.
-- [ ] **S236** [SEC] 🤖 S — **robots/sitemap:** disallow `/api/`, `/audit`, `/admin`; `X-Robots-Tag: noindex` on those. ✅ live-verify.
+- [x] **S236** [SEC] 🤖 S — **robots/sitemap:** disallow `/api/`, `/audit`, `/admin`; `X-Robots-Tag: noindex` on those. ✅ live-verify.
 - [ ] **S237** [SEC] 🤖 M — **Storage inventory** `docs/privacy/storage-inventory.md`: every localStorage/IndexedDB/Cache key with purpose and retention — feeds the privacy page and the W6 privacy centre. ✅ Complete; generated check planned (W6).
 - [ ] **S238** [SEC] 🤖 M — **Baseline scan:** OWASP ZAP baseline + a small nuclei template set against the preview; fix medium+. ✅ Reports stored.
 - [ ] **S239** [SEC] 🤖 S — **OWASP-lite against both API routes:** injection, mass assignment, unlimited upload, verb tampering, auth bypass on role checks. ✅ Checklist results stored.

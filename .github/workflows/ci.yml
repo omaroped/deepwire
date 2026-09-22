@@ -700,7 +700,7 @@ jobs:
       - name: Download all shard reports
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0 (S141 pin)
         with:
-          pattern: audit-reports-*
+          pattern: ${{ env.PR_CTX }}-audit-reports--${{ github.run_attempt }} # S165 pair — mirrors the upload name exactly (the bare 'audit-reports-*' pattern could never match the leading-dash name PR_CTX='' produces)
           path: tests/audit/reports
           merge-multiple: true
 

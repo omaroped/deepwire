@@ -828,3 +828,35 @@ Work Log:
 Stage Summary:
 - Law #3 (NO MEANINGLESS MOTION) is now machine-checked data: every mover must name the idea it teaches, every declared idea must be visualized, tombstone claims fail. The gate cannot drift from the components it watches (self-verifying registry).
 - 284/1000 steps = 28.4% (S303 closed; S302 remains the next open audit step, then S304 motion-map tables consume this gate's data).
+
+---
+Task ID: S304
+Agent: main (Super Z)
+Task: Continue Wave 3 — S304 motion-map tables + the idea registry (while CI monitors the S303 run).
+
+Work Log:
+- REFACTOR: parser/registry extracted from gate-motion-map.mjs into scripts/lib/motion-map-lib.mjs (checkRegistry, scanScene, parseMotionIdeas, parseClaim, CLAIM_RE); the gate now imports it — behavior verified identical (main gate 1,674 known / 0 new; broken fixture fails with the same 4 findings; clean twin passes; fixture fallback base became an explicit scanScene argument after the first refactor attempt dropped it and FlowDot capability resolution in fixture mode regressed — caught immediately by re-running the fixture contract).
+- VOCABULARY (src/content/motion-vocabulary.ts): 4 canonical cross-concept ideas with bilingual teaching labels — syn-handshake, packet-travel, current-flow, drain — reserved; concepts adopt them in their own motionIdeas as annotation progresses.
+- GENERATOR (scripts/gen-motion-map.mjs, bun): 62 per-concept tables docs/motion-map/{concept}.md (element → idea → steps → carrier; "generated — edit scenes, not this file" headers; concepts without motionIdeas say so and point at the gate's ratchet baseline) + docs/motion-map/REGISTRY.md (canonical table with claimed-by column, concept vocabularies, automatic cross-concept detector: id claimed by ≥2 concepts surfaces in the registry).
+- WIRING: motion:map into package.json + gates:fast before git diff --exit-code (committed tables cannot drift silently); parseMotionIdeas now captures ar/en labels (first run showed "undefined" teaches — the lib only carried ids+steps).
+- LEDGER: S304 ticked, PROGRESS row; typecheck clean with the new TS file.
+
+Stage Summary:
+- The motion-map data now has its report side: gate (law) and generator (report) share one parser; the S305 SME review hands experts the tables; the W7 contract assistant drafts clauses from them. 285/1000 = 28.5%.
+
+---
+Task ID: CI-REPAIR
+Agent: main (Super Z)
+Task: Monitor GitHub Actions CI for 83b21dd (user directive: hold CI green) — diagnose and fix the two failing jobs.
+
+Work Log:
+- Run 35707252647: static/build/scanners/labs/bundle-budget/offline/audit×4 ALL GREEN (first time the audit legs ran clean); audit-merge FAILED: "missing shard report(s) 1,2,3,4 of 4".
+- ROOT CAUSE (audit-merge): the downloader used bare `pattern: audit-reports-*` while the upload name is `${{ env.PR_CTX }}-audit-reports--${{ github.run_attempt }}` — with PR_CTX='' the artifact is `-audit-reports--1` (leading dash); the bare pattern can never match it. Same S165 name-mirror defect class fixed for build-standalone in e8e15d5, missed here. Sweep of all 10 downloaders found exactly this one mismatch (gate-report pattern is fine — no PR_CTX on those uploads). FIX: pattern now mirrors the upload name exactly.
+- visual FAILED: 2,232 frames vs committed goldens — 70+ drifted frames (0.20%–3.12%).
+- DIAGNOSIS: ran visual:regress LOCALLY on the pinned sandbox renderer — the SAME frames diff pixel-identically (rb-perception loop-1 = 376px both sides, dr-four-forces = 367px both sides) → REAL golden-vs-scene drift, not runner noise. Attribution: the goldens (recorded 2026-09-20 22:08) predate the W3 choreography retimings (e230f04, 13 loops) and the D-022 perpetual-pulse fixes (ad46bf0 partially re-baselined dhcp/rb-transparency but not the rest). The gate was artifact-blocked since S165, so the drift accumulated unseen.
+- FIX (the gate's own doctrine: intended change → --promote): re-certified all goldens at HEAD on the pinned renderer, 4 module runs (networking 6 / robotics 10 / python 7 / drones 48 rows → 71 golden files), PROMOTIONS.md ledger rows [intended-change]. Spot-check afterwards: 216/216 frames, 0 errors, exit 0.
+- INFRA TRAP (documented for the next session): the standalone server process re-titles itself `next-server` — `pkill -f "standalone/server.js"` never matches it; every "fresh" boot silently died on EADDRINUSE and the stale server served a wiped static tree (ChunkLoadError f5c3eb…). Kill by `pkill -9 -f next-server` (or the pid from ss -tlnp), THEN boot. Rebuild hygiene: `rm -rf .next/standalone/.next/static` before the cp, or chunk hashes go stale.
+- Stage: gates:fast green; commit; push; monitor the new run.
+
+Stage Summary:
+- Two CI defects fixed in one leg: the S165 audit-merge pattern pair, and the visual goldens re-certified at HEAD with the promotion ledger documenting why. The CI chain that has never been green on main now has every known defect addressed.

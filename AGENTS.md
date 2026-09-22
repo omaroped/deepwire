@@ -1,5 +1,10 @@
 # DEEPWIRE عربي — Agent Handbook
 
+> **Q-TRACK FIRST.** The binding plan is `docs/quality/EXECUTION-PLAN.md` (Q-track);
+> it supersedes `docs/plan/DEEPWIRE-1000.md` until Q10. Binding rules: `docs/AGENT-RULES.md`.
+> Progress: `docs/plan/Q-PROGRESS.md` (the only progress file, R2.5) ·
+> Findings: `docs/plan/Q-DISCOVERED.md` · Inspector verdicts: `docs/quality/INSPECTIONS.md`.
+>
 > The Arabic-first, RTL-native, animation-driven learning platform.
 > Split per master plan S045: stable rules live in LAWS.md, milestone history in LEDGER.md.
 > **NUMBER POLICY:** live catalog/gate figures live ONLY in `docs/STATUS.generated.md`

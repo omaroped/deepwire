@@ -1,0 +1,85 @@
+# DeepWire عربي — Q-Track Progress
+
+> **Single progress file for the Q-track** (R2.5). Seeded from `docs/quality/EXECUTION-PLAN.md`.
+> **Status vocabulary:** `TODO · DOING · DONE (evidence) · BLOCKED (why) · NEEDS-OMAR (question)`.
+> A task is `DONE` only when its "Done when" checks pass **and** evidence is linked (R4.1).
+> The Inspector (Antigravity IDE) reads this file; verdicts land in `docs/quality/INSPECTIONS.md`.
+
+| ID | Task | Status | Evidence | Commit |
+|---|---|---|---|---|
+| Q0.1 | Create Q-PROGRESS.md + Q-DISCOVERED.md, link from AGENTS.md top | DOING | this file | — |
+| Q0.2 | Implement pre-commit hook per rulebook (gates:commit < 60 s: typecheck, lint, unit, smil scan) | TODO | — | — |
+| Q0.3 | Freeze list: W2 leftovers, W4, W6, W9–W11 + legal/ops/monitoring/runbook steps marked FROZEN (Q-track) in DEEPWIRE-1000.md header | TODO | — | — |
+| Q0.4 | Split gates: `gates:commit` (< 60 s) for pre-commit; rest → `gates:ci`; pre-push runs `gates:commit` only | TODO | — | — |
+| Q0.5 | Docs budget: `docs/README.md` index; move legal/ops/drills/retros/receipts to `docs/archive/` | TODO | — | — |
+| Q0.6 | Commit style: `.gitmessage` template + commit-msg hook rejecting subjects > 72 chars | TODO | — | — |
+| Q1.1 | Pause control rewrite (store state, MutationObserver SMIL pause, MotionConfig, CSS data-paused, safe shortcut, lucide icon, localized aria, no fixed pos) | TODO | — | — |
+| Q1.2 | EN leak: module chip localized (`title: {ar,en}` on module records) | TODO | — | — |
+| Q1.3 | Terms banner: single-language, compact, never overlaps controls; FABs hide while shown | TODO | — | — |
+| Q1.4 | Touch-aware camera hint (`pointer: coarse`); touch strings or pinch/drag support | TODO | — | — |
+| Q1.5 | RTL collision: camera toolbar vs DWG title block → scene safe zones | TODO | — | — |
+| Q1.6 | Fix measured defects: rb-origins s3, py-lists s3 AR, ports s5, dr-sky-conditions s5 EN (by layout, not nudges) | TODO | — | — |
+| Q1.7 | Header: nav never wraps ≥ 1024 px; search placeholder not truncated; test with fake 5th/6th course | TODO | — | — |
+| Q1.8 | Remove template leftovers: `/api` hello world, package rename, gate /glyph-ruler + /audit, remove committed .env | TODO | — | — |
+| Q1.9 | Tutor prompt diet: stop sending LEDGER_SNAPSHOT (41 KB) to /api/explain; ≤ 2 KB pedagogy prompt | TODO | — | — |
+| Q1.10 | Content fix: dr-battery "60–80 hours" → NEEDS-OMAR with source line; do not guess | TODO | — | — |
+| Q2.1 | Contact-sheet tool `bun run review:sheet <concept\|all>` → PNG grid + HTML index | TODO | — | — |
+| Q2.2 | Detector: foreignObject / text-box clipping | TODO | — | — |
+| Q2.3 | Detector: shape occlusion of labeled glyphs (data-dw-key, elementsFromPoint ×9) | TODO | — | — |
+| Q2.4 | Detector: chrome over scene (toolbar/hint/FAB/banner vs scene rects) | TODO | — | — |
+| Q2.5 | Detector: effective text size at 390/1440 px; ratchet from baseline | TODO | — | — |
+| Q2.6 | Detector: bidi & font sanity (Arabic → rtl + Arabic family; Latin prose not mono) | TODO | — | — |
+| Q2.7 | Detector: text-on-text overlap at both viewports (20% threshold) | TODO | — | — |
+| Q2.8 | Wire Q2.2–Q2.7 into CI as `visual-truth` job with sharding + sheet artifacts | TODO | — | — |
+| Q2.9 | Evidence rule enforcement: PR template screenshot section + CI check | TODO | — | — |
+| Q3.1 | Type roles & scale tokens in `typography.ts` (phone-legible sizes) | TODO | — | — |
+| Q3.2 | Font by role: remove mono-first stack from `.svg-lbl`; prose → AR/EN families | TODO | — | — |
+| Q3.3 | Per-string direction: `textDir(s)` helper; SceneText sets direction + isolate | TODO | — | — |
+| Q3.4 | `SceneText` primitive replaces `Lbl` (logical align, maxWidth wrap, fit=shrink) | TODO | — | — |
+| Q3.5 | `Code` primitive for tokens (LTR isolated, mono, tspan isolation) | TODO | — | — |
+| Q3.6 | Migrate primitives: Chip (measure), Note (RTL-aware), foreignObject → SceneParagraph | TODO | — | — |
+| Q3.7 | Migrate scenes module by module (networking → robotics → python → drones) | TODO | — | — |
+| Q3.8 | Ambient loops: migrate `ambText` captions | TODO | — | — |
+| Q4.1 | ADR: phone strategy (focus mode) — 2 prototypes → NEEDS-OMAR | TODO | — | — |
+| Q4.2 | Layout primitives (Box/Row/Column/Grid/Slot/Anchor) measuring after fonts load | TODO | — | — |
+| Q4.3 | Grow-aware cards: Note/Card report measured height; siblings positioned by layout | TODO | — | — |
+| Q4.4 | Layering contract: `layer` declarations; render order derived from layer | TODO | — | — |
+| Q4.5 | Dev overlay `?debug=layout`: bboxes, safe zones, collision warnings | TODO | — | — |
+| Q4.6 | Phone composition in shared stage: toolbar outside, narration below, touch-aware hint, title wraps | TODO | — | — |
+| Q4.7 | Migrate scenes to layout primitives worst-first (Q2 reports rank) | TODO | — | — |
+| Q4.8 | Desktop floor: no scene text < 12 px effective at 1440 px; ratchet to zero | TODO | — | — |
+| Q5.1 | ADR: single i18n model — typed catalogs, AR source of truth, no literals in components | TODO | — | — |
+| Q5.2 | Type labels end-to-end; delete `as unknown as` label casts (≤ 10 justified) | TODO | — | — |
+| Q5.3 | Move inline `lang === "ar"` ternaries (55) and `ambText` into catalogs | TODO | — | — |
+| Q5.4 | Lint rule: no Arabic-script literals in .tsx outside catalogs (105 → 0 files) | TODO | — | — |
+| Q5.5 | Locale in URL `/ar`, `/en`; server-rendered lang/dir; hreflang; redirects | TODO | — | — |
+| Q5.6 | Real routes `/[locale]/[course]/[concept]?step=n`; remove query-string SPA router | TODO | — | — |
+| Q5.7 | Bilingual QA sweep with contact sheets (every string fits both languages) | TODO | — | — |
+| Q6.1 | Motion tokens in `motion.ts`; replace 45× EASE / 44× INTRO | TODO | — | — |
+| Q6.2 | prefers-reduced-motion: MotionConfig + SMIL pause + static frame | TODO | — | — |
+| Q6.3 | Motion review checklist on 10 flagship scenes (before/after webm) | TODO | — | — |
+| Q6.4 | Keyboard & focus: reachable controls, visible focus in RTL, no forced single-key shortcuts | TODO | — | — |
+| Q6.5 | Contrast: finish ink-3 replacement; verify both themes | TODO | — | — |
+| Q7.1 | ADR: course package layout `courses/<id>/` (course.yaml, MDX/YAML concepts, zod) | TODO | — | — |
+| Q7.2 | Generated registry from `courses/**`; delete registry duplication; zero src edits per course | TODO | — | — |
+| Q7.3 | Remove hard-coded module ids (ModuleId → validated string; accents from course.yaml) | TODO | — | — |
+| Q7.4 | Migrate 4 existing courses to packages (parity test, byte-for-byte content) | TODO | — | — |
+| Q7.5 | Scene archetype library (flow, layers, timeline, compare, anatomy, state-machine, sequence, code-trace, formula, map) | TODO | — | — |
+| Q7.6 | Rule: new concepts use archetypes unless ADR-lite note | TODO | — | — |
+| Q7.7 | Ingestion pipeline `bun run ingest <source>` with structured citations | TODO | — | — |
+| Q7.8 | Numeric plausibility checker (flags impossible values; blocks publish) | TODO | — | — |
+| Q7.9 | Update `docs/adding-a-course.md` (one page; dry-run < 30 min) | TODO | — | — |
+| Q8.1 | Re-enable strict lint rules + noImplicitAny; fix 111 findings | TODO | — | — |
+| Q8.2 | Split large files (> 400 lines: drones/kit.tsx, shared.tsx, labs) | TODO | — | — |
+| Q8.3 | page.tsx: collapse 4 nav callbacks into one; single markSeen; zustand selectors | TODO | — | — |
+| Q8.4 | Strip milestone tags from code comments (M85, S359, Step 8) | TODO | — | — |
+| Q8.5 | Unit tests for pure logic (routing, stores, textDir, layout, reading-time, quiz) | TODO | — | — |
+| Q8.6 | Component tests for primitives with RTL/LTR snapshots (DOM) | TODO | — | — |
+| Q9.1 | Move visual goldens to Git LFS; fresh clone < 60 MB | TODO | — | — |
+| Q9.2 | Move upload/ raw sources out; keep manifests only | TODO | — | — |
+| Q9.3 | Lockfile registry host fix; frozen-lockfile install behind strict proxy | TODO | — | — |
+| Q9.4 | Remove z-ai-web-dev-sdk from client graph; document tutor provider interface | TODO | — | — |
+| Q9.5 | Worklog policy: append-only ≤ 15-line summaries; file < 30 KB | TODO | — | — |
+| Q10.1 | Re-sequence 1,000-step plan by learner impact → NEEDS-OMAR approval | TODO | — | — |
+| Q10.2 | Mark steps covered by Q-tasks as SUPERSEDED BY Q… | TODO | — | — |
+| Q10.3 | Tag every remaining step learner-visible yes/no; ≥ 70% ratio per week | TODO | — | — |

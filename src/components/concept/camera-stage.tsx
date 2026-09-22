@@ -404,8 +404,12 @@ export function CameraStage({
         <HintChip key={`tilt-${resetKey}`} text={hintTilt} dismissed={tiltHintDismissed} onDismiss={dismissHints} delay={300} />
       ) : null}
 
-      {/* control cluster: − / % / + / tilt / reset */}
-      <div className="absolute bottom-2 end-2 z-10 flex items-center gap-1 rounded-full border border-[var(--hairline)] bg-[var(--card)]/95 px-1 py-1 shadow-sm backdrop-blur">
+      {/* control cluster: − / % / + / tilt / reset
+          Q1.5 — PHYSICAL right-2, not logical end-2: the DWG title block is
+          drawn inside the scene SVG at physical bottom-left (geometry never
+          mirrors), so a logical `end` toolbar would land on it in RTL. The
+          toolbar owns the bottom-RIGHT safe zone in both directions. */}
+      <div className="absolute bottom-2 right-2 z-10 flex items-center gap-1 rounded-full border border-[var(--hairline)] bg-[var(--card)]/95 px-1 py-1 shadow-sm backdrop-blur">
         <button
           onClick={() => zoomBy(1 / ZOOM_STEP)}
           aria-label={a11y.zoomOut}

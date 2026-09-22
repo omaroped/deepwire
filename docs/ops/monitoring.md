@@ -60,3 +60,14 @@ must hunt for the runbook is an on-call who improvises.
 - Maintenance windows are ANNOUNCED on the status page with start/end and
   suppressed in the alert rules (planned work must not page the person
   doing it).
+
+## S252 — Cert & domain expiry monitors (+ the first false alarm ritual)
+
+- External checks (free tiers): TLS-cert expiry (alert at T-21), domain
+  registration expiry (alert at T-45 — the S188 auto-renew is the primary,
+  the monitor is the backstop), and the HSTS header still at its ladder
+  value (S208 — a silently TRIPLED max-age is a lockout in progress).
+- The FIRST FALSE ALARM is a required ritual: once the monitors run, force
+  one false alarm on purpose (point a test monitor at a dead port) and walk
+  the acknowledge→resolve path. An alert path never exercised is an alert
+  path that will page you wrong at 3 a.m.

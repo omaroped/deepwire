@@ -20,6 +20,7 @@
     "motion:law0": "node scripts/scan-smil-law0.mjs",
     "motion:period": "node scripts/gate-period.mjs",
     "motion:velocity": "node scripts/gate-velocity.mjs",
+    "motion:seam": "node scripts/gate-seam.mjs",
     "readme:tokens": "bun scripts/readme-tokens.ts",
     "brand:gen": "node scripts/gen-brand-assets.mjs",
     "smoke:prod": "node tests/prod-smoke.mjs",

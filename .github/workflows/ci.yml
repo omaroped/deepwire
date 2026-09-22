@@ -190,6 +190,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       modules_json: ${{ steps.modules.outputs.json }}
+      modules_list: ${{ steps.modules.outputs.list }}
       audit_concepts: ${{ steps.strategy.outputs.concepts }}
       audit_mode: ${{ steps.strategy.outputs.mode }}
       audit_sampled: ${{ steps.strategy.outputs.sampled }}
@@ -292,6 +293,11 @@ jobs:
         run: |
           JSON=$(bun scripts/module-concepts.mjs --json)
           echo "json=${JSON}" >> "$GITHUB_OUTPUT"
+          # S145 run-5 triage: fromJson needs an ARRAY for a matrix — the
+          # object form silently expanded to ZERO contracts jobs (the run
+          # conclusion then fails on the absent required job)
+          LIST=$(echo "$JSON" | bun -e 'console.log(JSON.stringify(Object.keys(JSON.parse(require("fs").readFileSync(0,"utf8")))))')
+          echo "list=${LIST}" >> "$GITHUB_OUTPUT"
 
       # The standalone output is self-contained (static + public are
       # copied in by the build script). One artifact feeds every
@@ -348,7 +354,7 @@ jobs:
       # failure must NOT cancel in-flight robotics/python/drones runs.
       fail-fast: false
       matrix:
-        module: ${{ fromJson(needs.build.outputs.modules_json) }}
+        module: ${{ fromJson(needs.build.outputs.modules_list) }} # array of module KEYS — the object form produced an empty matrix (never ran, run-level failure)
     steps:
       - name: "⏱ clock (S133)"
         id: clock

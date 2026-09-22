@@ -900,3 +900,16 @@ Work Log:
 - static FAIL: workflow-lint rule "pw-before-pw" — audit-merge installs Playwright browsers but restores no pw- cache. The linter is RIGHT (the factory inspects itself, S141/S292). FIX: pw-cache block mirrored from the audit job + PW_HIT in the cache hit-rate line.
 - offline FAIL: "concept overlay failed offline (lazy chunk not cached)" — REPRODUCED NOT LOCALLY: bun run test:pwa against the same build passes ALL checks (shell cache, offline landing, overlay chunk from cache, no fatal errors). One-off precache race under runner contention (the offline job runs beside 4 audit shards); the flake-law applies — the next run re-proves it.
 - Commit 82c5027 also carries the S163 determinism fix (skipAnimations in the audit probe) + rb-distributed rest-overlap fix + 28 re-certified goldens; determinism proof 3× dhcp 36/36 identical.
+
+---
+Task ID: CI-REPAIR-5
+Agent: main (Super Z)
+Task: Run 5 (735f61e) — all 13 jobs SUCCESS (audit-merge green for the first time in CI history) but the run conclusion still "failure". Root-caused the last ghost.
+
+Work Log:
+- The needs-JSON in the summary exposed it: "contracts": {result: failure} — the contracts job NEVER MATERIALIZED in any run (verified back through the pre-session history: 13 jobs, no contracts). The build's modules_json is a JSON OBJECT {"networking":[...],...} but the contracts matrix does fromJson() expecting an ARRAY — an object expands to ZERO matrix jobs, silently, every run; summary's needs (if: always()) then records the absent job as failure and the run conclusion follows.
+- FIX: the modules step now also emits modules_list (JSON array of module keys, derived via bun -e from the same canonical script output) and the matrix consumes modules_list. modules_json (object) stays for any future consumer.
+- Verified the one-liner transform locally; the pw-cache fix (linter's pw-before-pw law) also landed this run; static ✓ offline ✓ (the offline failure on run 4 did not reproduce — flake law) labs ✓ scanners ✓ audits ✓ audit-merge ✓ visual ✓ — 13/13 jobs green.
+
+Stage Summary:
+- The next run is the first where the contracts gate actually RUNS (4 module jobs) — the full 17-job graph can close green end-to-end for the first time.

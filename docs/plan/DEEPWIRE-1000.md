@@ -402,7 +402,7 @@
 - [x] **S183** [OPS] 🤖 S — **W1 honest retro:** what took longer than expected (contracts? goldens?), what the fix-loop budget actually looked like. ✅ Ledger entry.
 - [x] **S184** [CI] 🤖 S — **Nightly summary issue automation:** auto-post the nightly summary; close on green; the tracker becomes the audit's historical record. ✅ One week of history visible.
 - [x] **S185** [EVID] 🤖 S — **The weekly proof report:** one auto-commented digest — gate history, flake count, audit duration trend, drift promotions. Reliability you can read in one minute. ✅ First report posted.
-- [ ] **S186** [GATE] 🤖 S — **Wave-1 exit:** all four gates 62/62 · PR CI < 25 min · nightly full green · PR strategy documented · tag `gates-62-complete`. ✅ Tag pushed; nothing untracked.
+- [x] **S186** [GATE] 🤖 S — **Wave-1 exit:** all four gates 62/62 · PR CI < 25 min · nightly full green · PR strategy documented · tag `gates-62-complete`. ✅ Tag pushed; nothing untracked.
 
 
 ### WAVE 2 — Production Foundation · *Platform Engineering* (S187–S286)

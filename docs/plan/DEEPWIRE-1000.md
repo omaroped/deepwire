@@ -627,7 +627,7 @@
 - [ ] **S356** [AMB] 🤖 M — **Offscreen shush (verify first whether previews unmount):** IntersectionObserver → `pauseAnimations()` off-screen, unpause on entry; also pause on `document.hidden`. This single change may halve grid CPU on the reference device; confirm the audit is unaffected (`setCurrentTime` works on paused timelines) and record it in the freeze-discipline contract. ✅ Running loops ≤ visible loops.
 - [ ] **S357** [AMB] 🤖 S — **Concurrency cap:** K = 6 when `hardwareConcurrency ≤ 4` or `deviceMemory ≤ 2`, else 9; others show a poster (same SVG paused at `posterT`). ✅ Verified in test.
 - [ ] **S358** [AMB] 🤖 S — **Tap/hover-to-play on touch:** one preview plays at a time; reduced-motion = static. ✅ Test.
-- [ ] **S359** [AMB] 🤖 M — **Global "Pause animations"** control (WCAG 2.2.2 Level A): header/settings + shortcut, persisted, pauses ambient loops and guided auto-advance, announced via live region. ✅ E2E.
+- [x] **S359** [AMB] 🤖 M — **Global "Pause animations"** control (WCAG 2.2.2 Level A): header/settings + shortcut, persisted, pauses ambient loops and guided auto-advance, announced via live region. ✅ E2E.
 - [ ] **S360** [AMB] 🤖 S — **Period grid:** loop periods multiples of 0.25 s (the audit's grid); scanner rule; violators fixed. ✅ Scanner passes.
 - [ ] **S361** [AMB] 🤖 S — **Quietness budget:** ≤ 2 elements moving at any t, amplitude ≤ 12 % of the viewBox — the grid is a menu, not a show. ✅ Metric baselined via S302.
 - [ ] **S362** [AMB] 🤝 M — **ADR: canvas threshold (Q1), measured not vibes.** Migrate ambient only if, *after* S356–S361: p95 main-thread > 35 % at 6× throttle, or > 10 % dropped frames, or > 2,000 animated nodes on screen (battery > 8–10 %/hr from the S370 diary). Not preemptively. ✅ ADR merged.
@@ -642,7 +642,7 @@
 
 **3G · Narration, timing & learning design (S371–S382)**
 
-- [ ] **S371** [NARR] 🤖 M — **Reading-time model** `dwellSeconds(text, lang)`: Arabic ≈ words ÷ 2.2 + 1.5 s, English ≈ words ÷ 3.3 + 1.2 s, slow-reader ×1.35 (heuristics — validate in S383). Script flags steps whose 8–14 s window is shorter than the reading time. ✅ Report; WARN + ratchet.
+- [x] **S371** [NARR] 🤖 M — **Reading-time model** `dwellSeconds(text, lang)`: Arabic ≈ words ÷ 2.2 + 1.5 s, English ≈ words ÷ 3.3 + 1.2 s, slow-reader ×1.35 (heuristics — validate in S383). Script flags steps whose 8–14 s window is shorter than the reading time. ✅ Report; WARN + ratchet.
 - [ ] **S372** [NARR] 🤖 M — **Fix the shortfalls:** prefer shortening narration (≤ 28 Arabic words, ≤ 2 short sentences per step) over lengthening steps; re-run contracts (loopWindow times) and audit. ✅ Shortfall count = 0 or justified.
 - [ ] **S373** [NARR] 🤖 S — **Player defaults:** auto-advance OFF for first-time learners (or ON only with the hold beat), persisted; speeds 0.5×–1.25× stretch animation only, never reading time. ✅ E2E.
 - [ ] **S374** [NARR] 🤖 S — **The interaction laws:** any user interaction cancels auto-advance (tested); the audit always runs at 1× (documented why) and speed switching never breaks settle in the live UI. ✅ Tests.

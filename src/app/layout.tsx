@@ -4,6 +4,7 @@ import "./globals.css";
 import { SwRegister } from "@/components/platform/sw-register";
 import { DiagnosticsCapture } from "@/components/platform/diagnostics-capture";
 import { TermsBanner } from "@/components/platform/terms-banner";
+import { PauseControl } from "@/components/platform/pause-control";
 
 /* ============================================================
    M03 — Arabic Typography System (open-license stack)
@@ -141,6 +142,7 @@ export default function RootLayout({
         <SwRegister />
         <DiagnosticsCapture />
         <TermsBanner />
+        <PauseControl />
       </body>
     </html>
   );

@@ -41,8 +41,35 @@ function lcmPair([a1, b1], [a2, b2]) {
 }
 
 const TAG_RE = /<(animate|animateTransform|animateMotion|set)\b([\s\S]*?)\/?>/g;
-const durOf = (t) => (t.match(/dur\s*=\s*"([\d.]+)s?"/) || [])[1];
-const beginOf = (t) => (t.match(/begin\s*=\s*"([\d.]+)s?"/) || [])[1];
+
+/* S294 recalibration (session 20): the first-contact fix claimed in the ledger
+ * was never actually in the code — durOf was born single-param, so every
+ * template-literal dur (`dur={`${DUR}s`}`, 228 occurrences) and brace dur
+ * (dur={DUR}, 71) was INVISIBLE to the gate: the audit only ever saw the stray
+ * literal-dur elements and compared their LCM against the declaration. That is
+ * how "2s pulses inside 12s loops" got reported for files whose 2s cycles
+ * legitimately tile the declared period. Fixed here, with the corollary fix:
+ * begin offsets are PHASE, not period — folding begin+dur into the LCM
+ * (the old line 75) computed a number that is not any element's period and
+ * made staggered begins mathematically impossible to satisfy. Begins are PHASE:
+ * excluded from the LCM entirely — their continuity truth belongs to the
+ * browser-evaluated seam gate (Gate B). Expression durs (DUR/2, prop-passed
+ * vars) remain statically unresolvable — documented limit, same owner. */
+function durOf(tag, DUR) {
+  let m = tag.match(/dur\s*=\s*"([\d.]+)s?"/); // literal dur="1.4s" / dur="10"
+  if (m) return m[1];
+  m = tag.match(/dur\s*=\s*\{\s*([\d.]+)\s*\}/); // numeric brace dur={2.6}
+  if (m) return m[1];
+  if (DUR == null) return null;
+  m = tag.match(/dur\s*=\s*\{\s*DUR\s*\}/); // dur={DUR}
+  if (m) return String(DUR);
+  m = tag.match(/dur\s*=\s*\{\s*`\$\{DUR\}s?`\s*\}/); // dur={`${DUR}s`}
+  if (m) return String(DUR);
+  return null;
+}
+
+const GRID = 0.25; // S360: every period is a multiple of 0.25s
+const onGrid = (x) => Math.abs(x / GRID - Math.round(x / GRID)) < 1e-9;
 
 let totalPeriods = 0;
 const files = [];
@@ -67,13 +94,18 @@ for (const f of files) {
   let m; const re = new RegExp(TAG_RE.source, "g");
   while ((m = re.exec(text))) {
     const dur = durOf(m[0], DUR);
-    const begin = beginOf(m[0], DUR);
-    if (!dur) continue; // indefinite / begin-only: not a fixed period member
+    if (!dur) continue; // expression dur: statically unresolvable (documented limit)
     const fd = frac(dur);
     if (!fd) { problems.push(`${path.relative(ROOT, f)}: unparsable dur "${dur}"`); continue; }
     durs.push(fd);
-    if (Number(begin) > 0) durs.push(frac(String(Number(begin) + Number(dur)))); // offset folds in
   }
+  /* S360 grid law at its letter: the LOOP period (the declared DUR) must be a
+   * multiple of the audit's 0.25s grid. Element durs are NOT required to be
+   * on-grid — the period-truth check below (LCM == DUR) already requires each
+   * dur to TILE the period, which is the actual law (a 2.4s cycle inside a
+   * 12s loop is truthful; a 1.4s cycle inside a 10s loop is not). */
+  if (DUR != null && !onGrid(DUR))
+    problems.push(`${path.relative(ROOT, f)}: declared DUR=${DUR}s is off the ${GRID}s grid (S360)`);
   if (!durs.length) continue;
   totalPeriods++;
   const actual = durs.reduce((acc, d) => lcmPair(acc, d));

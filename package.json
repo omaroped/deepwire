@@ -48,8 +48,10 @@
     "contracts": "node tests/contracts/run-contracts.mjs",
     "new:concept": "bun scripts/new-concept.ts",
     "hooks:install": "simple-git-hooks",
-    "gates:fast": "bun run typecheck && bun run lint && bun scripts/scan-smil.mjs && node scripts/scan-smil-law0.mjs && node scripts/gate-period.mjs && node scripts/gate-velocity.mjs && node scripts/gate-motion-map.mjs && bun scripts/scan-swc-temps.mjs && bun scripts/scan-course-numbers.ts && bun run contracts:lint && bun run test:lazy && node scripts/validate-drones-a.mjs && node scripts/validate-drones-b.mjs && bun scripts/quiz-census.mjs && bun run motion:map && bun run manifest:gen && bun run search:gen && bun run checklists:gen && bun run readme:tokens && git diff --exit-code && node scripts/secrets-in-bundle.mjs && node scripts/docs-lint.mjs && node scripts/visual-goldens-lint.mjs && node scripts/verify-sources.mjs && bun run workflows:lint && bun run test:ci",
-    "gates:full": "bun run gates:fast && bun run build && bun scripts/measure-initial-js.mjs && bun run contracts && bun run audit:all && bun run audit:labs && bun run visual:glyph && bun run visual:regress && node scripts/gate-matrix.mjs --strict && bun run smoke:prod && node scripts/repo-size-check.mjs",
+    "gates:commit": "bun run typecheck && bun run lint && bun scripts/scan-smil.mjs && bun run test:lazy && bun run test:ci",
+    "gates:ci": "node scripts/scan-smil-law0.mjs && node scripts/gate-period.mjs && node scripts/gate-velocity.mjs && node scripts/gate-motion-map.mjs && bun scripts/scan-swc-temps.mjs && bun scripts/scan-course-numbers.ts && bun run contracts:lint && node scripts/validate-drones-a.mjs && node scripts/validate-drones-b.mjs && bun scripts/quiz-census.mjs && bun run motion:map && bun run manifest:gen && bun run search:gen && bun run checklists:gen && bun run readme:tokens && git diff --exit-code && node scripts/secrets-in-bundle.mjs && node scripts/docs-lint.mjs && node scripts/visual-goldens-lint.mjs && node scripts/verify-sources.mjs && bun run workflows:lint",
+    "gates:fast": "bun run gates:commit && bun run gates:ci",
+    "gates:full": "bun run gates:commit && bun run gates:ci && bun run build && bun scripts/measure-initial-js.mjs && bun run contracts && bun run audit:all && bun run audit:labs && bun run visual:glyph && bun run visual:regress && node scripts/gate-matrix.mjs --strict && bun run smoke:prod && node scripts/repo-size-check.mjs",
     "session:guard": "node scripts/session-guard.mjs",
     "status:gen": "bun scripts/collect-counts.ts && bun scripts/gen-status.ts",
     "test:docs": "bun tests/docs-lint-fixture.test.mjs",
@@ -109,7 +111,7 @@
     "not dead"
   ],
   "simple-git-hooks": {
-    "pre-commit": "bun run lint && bun run typecheck",
-    "pre-push": "bun scripts/scan-smil.mjs && bun scripts/scan-swc-temps.mjs && bun run test:lazy && bun run manifest:gen && git diff --exit-code"
+    "pre-commit": "bun run gates:commit",
+    "pre-push": "bun run gates:commit"
   }
 }

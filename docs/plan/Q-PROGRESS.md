@@ -7,10 +7,10 @@
 
 | ID | Task | Status | Evidence | Commit |
 |---|---|---|---|---|
-| Q0.1 | Create Q-PROGRESS.md + Q-DISCOVERED.md, link from AGENTS.md top | DOING | this file | — |
-| Q0.2 | Implement pre-commit hook per rulebook (gates:commit < 60 s: typecheck, lint, unit, smil scan) | TODO | — | — |
+| Q0.1 | Create Q-PROGRESS.md + Q-DISCOVERED.md, link from AGENTS.md top | DONE | this file | 5096ecd |
+| Q0.2 | Implement pre-commit hook per rulebook (gates:commit < 60 s: typecheck, lint, unit, smil scan) | DONE | `time bun run gates:commit` → 31.4 s warm (95 s first cold run, disk cache); hooks installed via simple-git-hooks | this commit |
 | Q0.3 | Freeze list: W2 leftovers, W4, W6, W9–W11 + legal/ops/monitoring/runbook steps marked FROZEN (Q-track) in DEEPWIRE-1000.md header | TODO | — | — |
-| Q0.4 | Split gates: `gates:commit` (< 60 s) for pre-commit; rest → `gates:ci`; pre-push runs `gates:commit` only | TODO | — | — |
+| Q0.4 | Split gates: `gates:commit` (< 60 s) for pre-commit; rest → `gates:ci`; pre-push runs `gates:commit` only | DONE | package.json: gates:commit + gates:ci + gates:fast=gates:commit&&gates:ci; pre-commit & pre-push → gates:commit; delivered inside Q0.2 commit (same mechanism) | this commit |
 | Q0.5 | Docs budget: `docs/README.md` index; move legal/ops/drills/retros/receipts to `docs/archive/` | TODO | — | — |
 | Q0.6 | Commit style: `.gitmessage` template + commit-msg hook rejecting subjects > 72 chars | TODO | — | — |
 | Q1.1 | Pause control rewrite (store state, MutationObserver SMIL pause, MotionConfig, CSS data-paused, safe shortcut, lucide icon, localized aria, no fixed pos) | TODO | — | — |

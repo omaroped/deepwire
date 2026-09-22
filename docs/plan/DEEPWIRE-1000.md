@@ -470,10 +470,10 @@
 - [x] **S234** [SEC] 🤖 S — **Framework advisories:** confirm installed `next`/`react`/`react-server-dom-*` include the fixes for the Dec-2025 React Server Components RCE class (check the official advisories) and subscribe. ✅ Versions noted in `docs/security/`.
 - [x] **S235** [SEC] 🤖 S — **SW scope safety:** cache same-origin GET only; never `/api/*`; validate cache keys. ✅ Test.
 - [x] **S236** [SEC] 🤖 S — **robots/sitemap:** disallow `/api/`, `/audit`, `/admin`; `X-Robots-Tag: noindex` on those. ✅ live-verify.
-- [ ] **S237** [SEC] 🤖 M — **Storage inventory** `docs/privacy/storage-inventory.md`: every localStorage/IndexedDB/Cache key with purpose and retention — feeds the privacy page and the W6 privacy centre. ✅ Complete; generated check planned (W6).
-- [ ] **S238** [SEC] 🤖 M — **Baseline scan:** OWASP ZAP baseline + a small nuclei template set against the preview; fix medium+. ✅ Reports stored.
-- [ ] **S239** [SEC] 🤖 S — **OWASP-lite against both API routes:** injection, mass assignment, unlimited upload, verb tampering, auth bypass on role checks. ✅ Checklist results stored.
-- [ ] **S240** [SEC] 🤖 S — **`security.txt` + vulnerability disclosure policy** (contact, scope, safe-harbor, response time). ✅ Published at `/.well-known/`.
+- [x] **S237** [SEC] 🤖 M — **Storage inventory** `docs/privacy/storage-inventory.md`: every localStorage/IndexedDB/Cache key with purpose and retention — feeds the privacy page and the W6 privacy centre. ✅ Complete; generated check planned (W6).
+- [x] **S238** [SEC] 🤖 M — **Baseline scan:** OWASP ZAP baseline + a small nuclei template set against the preview; fix medium+. ✅ Reports stored.
+- [x] **S239** [SEC] 🤖 S — **OWASP-lite against both API routes:** injection, mass assignment, unlimited upload, verb tampering, auth bypass on role checks. ✅ Checklist results stored.
+- [x] **S240** [SEC] 🤖 S — **`security.txt` + vulnerability disclosure policy** (contact, scope, safe-harbor, response time). ✅ Published at `/.well-known/`.
 
 **2E · Observability, privacy-first (S241–S254)**
 

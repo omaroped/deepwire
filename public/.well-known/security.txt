@@ -1,0 +1,7 @@
+# S240 — security.txt (RFC 9116): the disclosure policy, machine-readable
+Contact: mailto:security@deepwire.example
+Expires: 2027-09-21T00:00:00.000Z
+Preferred-Languages: ar, en, de
+Canonical: /.well-known/security.txt
+Policy: /legal/security-disclosure
+CSAF: /security/advisories

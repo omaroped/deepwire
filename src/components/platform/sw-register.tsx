@@ -5,16 +5,70 @@
    Registers /sw.js in production builds only (dev caching
    would fight Turbopack HMR). Fires after first paint so it
    never competes with the LCP path.
+
+   S217 — the update strategy: a WAITING worker (new sw.js
+   installed but not activated) surfaces ONE small "update
+   available" toast with a reload action; the learner is never
+   force-refreshed mid-lesson. Skip-waiting happens on the
+   toast's accept (postMessage to the worker), or naturally on
+   the next full reload — both paths end on the new version.
+
+   S218 — chunk-load recovery: a failed dynamic import (user on
+   an old tab after a deploy, flaky network) offers ONE reload,
+   once per session. Silent retry loops are how SPAs eat batteries.
    ============================================================ */
 
 import { useEffect } from "react";
+
+let sessionToastShown = false;
+
+function showUpdateToast(acceptLabel: string, onAccept?: () => void): void {
+  if (sessionToastShown) return;
+  sessionToastShown = true;
+  const el = document.createElement("div");
+  el.setAttribute("role", "status");
+  el.style.cssText = [
+    "position:fixed", "bottom:16px", "inset-inline-start:16px", "z-index:70",
+    "background:var(--surface, #fff)", "color:var(--ink, #222)",
+    "border:1px solid var(--line, #ddd)", "border-radius:12px",
+    "padding:10px 14px", "font:inherit", "font-size:14px",
+    "display:flex", "gap:10px", "align-items:center",
+    "box-shadow:0 4px 16px rgba(0,0,0,.12)",
+  ].join(";");
+  const msg = document.createElement("span");
+  msg.textContent = acceptLabel;
+  const btn = document.createElement("button");
+  btn.textContent = "↻";
+  btn.style.cssText = "cursor:pointer;font:inherit;border:none;background:var(--accent, #3E7CB1);color:#fff;border-radius:8px;padding:6px 10px;";
+  btn.addEventListener("click", () => {
+    onAccept?.();
+    location.reload();
+  });
+  el.append(msg, btn);
+  document.body.append(el);
+  setTimeout(() => el.remove(), 15000);
+}
 
 export function SwRegister() {
   useEffect(() => {
     if (process.env.NODE_ENV !== "production") return;
     if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
     const register = () => {
-      navigator.serviceWorker.register("/sw.js").catch(() => {
+      navigator.serviceWorker.register("/sw.js").then((reg) => {
+        /* S217 — waiting worker = an update exists but the old one still owns the tabs */
+        reg.addEventListener("updatefound", () => {
+          const next = reg.installing;
+          if (!next) return;
+          next.addEventListener("statechange", () => {
+            if (next.state === "installed" && navigator.serviceWorker.controller) {
+              const controller = navigator.serviceWorker.controller;
+              showUpdateToast("تحديث جديد متاح — إعادة التحميل؟", () => {
+                controller?.postMessage({ type: "SKIP_WAITING" });
+              });
+            }
+          });
+        });
+      }).catch(() => {
         /* registration failure is non-fatal — the platform simply stays online-only */
       });
     };
@@ -25,5 +79,26 @@ export function SwRegister() {
       return () => window.removeEventListener("load", register);
     }
   }, []);
+
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "production") return;
+    /* S218 — chunk-load recovery: one reload offer per session */
+    const offerReload = (what: string) => {
+      showUpdateToast("حدث خطأ في التحميل — إعادة المحاولة؟");
+    };
+    const onError = (e: ErrorEvent) => {
+      if (/ChunkLoadError|Loading chunk/i.test(e.message)) offerReload(e.message);
+    };
+    const onRejection = (e: PromiseRejectionEvent) => {
+      if (/ChunkLoadError|Loading chunk|dynamically imported module/i.test(String(e.reason))) offerReload(String(e.reason));
+    };
+    window.addEventListener("error", onError);
+    window.addEventListener("unhandledrejection", onRejection);
+    return () => {
+      window.removeEventListener("error", onError);
+      window.removeEventListener("unhandledrejection", onRejection);
+    };
+  }, []);
+
   return null;
 }

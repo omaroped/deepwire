@@ -97,7 +97,7 @@ const idxPath = path.join(OUT, "INDEX.md");
 let idx = fs.existsSync(idxPath) ? fs.readFileSync(idxPath, "utf8") : "# Nightly index (S184)\n\n| date | sha | verdict | red gates |\n|---|---|---|---|\n";
 const rowRe = new RegExp(`^\\| ${date} \\|`, "m");
 if (!rowRe.test(idx)) idx += `| ${date} | ${sha} | ${verdict} | ${red.map((r) => r.gate).join(", ") || "—"} |\n`;
-else idx = idx.replace(new RegExp(`^\\| ${date} \\|[^\\n]*`, "m"), `| ${date} | ${sha} | ${verdict} | ${red.map((r) => r.gate).join(", ") || "—"}`);
+else idx = idx.replace(new RegExp(`^\\| ${date} \\|[^\\n]*`, "m"), `| ${date} | ${sha} | ${verdict} | ${red.map((r) => r.gate).join(", ") || "—"} |`);
 fs.writeFileSync(idxPath, idx);
 
 console.log(`nightly-summary: ${date} verdict=${verdict} → docs/ci/nightly/${date}.md (+INDEX.md)`);

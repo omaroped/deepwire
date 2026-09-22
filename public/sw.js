@@ -114,6 +114,11 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  /* S221 — Range/encoding passthrough: a Range request (media seeking, resumable
+     fetches) answers 206 PARTIAL — caching that into a cacheFirst lane would
+     poison the entry with half a resource. Pass through to the network untouched. */
+  if (request.headers.has("range")) return;
+
   /* navigations: network-first → cache → /offline */
   if (request.mode === "navigate") {
     event.respondWith(

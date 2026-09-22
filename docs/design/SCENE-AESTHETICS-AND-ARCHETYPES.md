@@ -62,6 +62,57 @@ Every scene in DeepWire must adhere to four design pillars:
 ---
 
 ## 📦 4. Standard Iconography & Asset Sourcing
-* **UI Controls & Indicators:** Use Lucide icons (`Compass`, `Navigation`, `Cpu`, `Layers`, `Activity`, `ShieldAlert`, `Search`, `Settings`).
+* **UI Controls & Indicators:** Use Lucide icons (`Compass`, `Navigation`, `Cpu`, `Layers`, `Activity`, `ShieldAlert`, `Search`, `Settings`, `Bot`).
 * **Hardware Glyphs:** Standardize shared SVG primitives in `src/components/animations/shared.tsx` (`RoverGlyph`, `DroneGlyph`, `ServerRackGlyph`, `SensorCone`).
 * **Never draw primitive box-and-stick caricatures in production scenes.**
+
+---
+
+## 📐 5. Ready-to-Use Code Primitives for `shared.tsx`
+
+The coder must add and export these two primitives in `shared.tsx` during Phase Q3/Q4 so every scene can use them:
+
+### 1. `SvgIcon` (Universal Lucide Icon Adapter for SVG Canvas)
+```tsx
+import type { LucideIcon } from "lucide-react";
+
+export function SvgIcon({
+  icon: Icon,
+  x,
+  y,
+  size = 24,
+  color = "currentColor",
+  className,
+}: {
+  icon: LucideIcon;
+  x: number;
+  y: number;
+  size?: number;
+  color?: string;
+  className?: string;
+}) {
+  return (
+    <g transform={`translate(${x - size / 2}, ${y - size / 2})`} className={className}>
+      <Icon size={size} color={color} />
+    </g>
+  );
+}
+```
+
+### 2. Flowing Process Curves (React Flow / Excalidraw Style)
+```tsx
+/** Smooth cubic bezier connection between two points */
+export function smoothEdge(x1: number, y1: number, x2: number, y2: number, curvature = 0.45): string {
+  const dx = Math.abs(x2 - x1) * curvature;
+  return `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+}
+
+/** Clean orthogonal bus route with 90° rounded corners */
+export function orthogonalStep(x1: number, y1: number, x2: number, y2: number, r = 8): string {
+  const midX = (x1 + x2) / 2;
+  const dir = y2 > y1 ? 1 : -1;
+  return `M ${x1} ${y1} H ${midX - r} Q ${midX} ${y1} ${midX} ${y1 + dir * r} V ${y2 - dir * r} Q ${midX} ${y2} ${midX + r} ${y2} H ${x2}`;
+}
+```
+*(Use these helpers for all circuit traces, data packet pipes, network topologies, and robot paths).*
+

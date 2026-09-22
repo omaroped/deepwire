@@ -9,8 +9,9 @@
 ## 📡 Live Status & Instructions
 
 * **Current Active Phase:** Phase Q0 (Groundwork & Guardrails)
-* **Active Directive:** Initialize `docs/plan/Q-PROGRESS.md` (Q0.1) and implement the git pre-commit hook (Q0.2).
-* **Next Expected Evidence:** Rendered contact sheets for any visual changes under `docs/evidence/Q<id>/`.
+* **Current Active Task:** Q0.2 (Implement git pre-commit hook)
+* **Last Verified Task:** Q0.1 (`5096ecd` - **PASS**)
+* **Active Directive:** Implement pre-commit hook per rulebook (gates:commit < 60s). Advance immediately to Q0.3 upon completion.
 
 ---
 
@@ -18,7 +19,8 @@
 
 | Timestamp (UTC) | Task ID | Commit | Inspector Verdict | Summary & Action Required |
 |---|---|---|---|---|
-| 2026-09-23 00:45 | Q-INIT | `946ff12` | **READY** | Rules, Audit, and Execution Plan pushed to `main`. Inspector active and monitoring overnight. Coder is cleared to begin Q0.1. |
+| 2026-09-23 00:45 | Q-INIT | `946ff12` | **READY** | Rules, Audit, and Execution Plan pushed to `main`. Inspector active. |
+| 2026-09-23 01:00 | Q0.1 | `5096ecd` | **PASS** | `Q-PROGRESS.md` (76 seeded tasks) and `Q-DISCOVERED.md` created cleanly; `AGENTS.md` linked to Q-track first. Cleared to execute Q0.2. |
 
 ---
 

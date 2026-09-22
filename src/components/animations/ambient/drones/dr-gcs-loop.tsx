@@ -56,19 +56,26 @@ function DrGcsLoopBase({ labels }: { labels: Record<string, string> }) {
       <g>
         <circle cx={252} cy={212} r={26} fill="var(--danger)" opacity={0.1} />
         <circle cx={252} cy={212} r={26} fill="none" stroke="var(--danger)" strokeWidth={1.8} strokeDasharray="6 4" className="gcs-nofly-circle">
-          <animate attributeName="opacity" values="1;0.4;1" dur="2.8s" repeatCount="indefinite" />
+          {/* S294: 3s tiles the 12s loop (4 breaths); values first==last==1
+              == the element's base opacity — no seam discontinuity */}
+          <animate attributeName="opacity" values="1;0.4;1" dur="3s" repeatCount="indefinite" />
         </circle>
       </g>
       <ALbl x={252} y={250} size={10.5} fill="var(--danger)">
         {labels.noFly}
       </ALbl>
 
-      {/* DroneIcon — riding the route */}
-      <g>
+      {/* DroneIcon — rides the route tip while it draws (0→0.6), holds at the
+          goal through the mission hold, fades out with the erase (0.9→1) so
+          the wrap reset to the route start happens hidden. S294/S295: motion
+          period == loop period (the old 7.2s lap = DUR*0.6 never closed at
+          12s — the drone teleported from 2/3 route back to start, visible). */}
+      <g opacity={0}>
         {/* S098: classed for the loopClearance law (never enters the no-fly circle) */}
         <path d="M -9 -2 L 9 -2 L 7 5 L -7 5 Z" fill="var(--mod-drones)" className="gcs-drone-marker" />
         <circle r={2.2} fill="var(--card)" />
-        <animateMotion dur={`${DUR * 0.6}s`} repeatCount="indefinite" path={ROUTE} />
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.03;0.9;1" dur={`${DUR}s`} repeatCount="indefinite" />
+        <animateMotion dur={`${DUR}s`} keyPoints="0;1;1" keyTimes="0;0.6;1" calcMode="linear" repeatCount="indefinite" path={ROUTE} />
       </g>
 
       {/* RtlLine — the return home, drawn in the final third */}

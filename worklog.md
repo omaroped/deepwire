@@ -736,3 +736,74 @@ Stage Summary:
 - The 400-step directive was NOT reached: 118 steps remain (S285 prod-gated + Wave 3's heavy authoring blocks — focusRects ×310, mobile strategy, motion-map data, SME/learner rounds). The session's context ceiling, not the plan, is the binder; every tick is evidence-backed, zero reds silenced
 - Real catches this session: stale LATEST pointer, flat-vs-nested goldens, robots /api/ gap, standalone header split, package.json version drift, type-blind build backdoor, 8 seam discontinuities, 18 period-truth violations, JS-motion nondeterminism, TS18047/pipe-exit-code/uncommitted-checkout near-misses (3 laws recorded)
 - Machine state at close: :3100 standalone serving the 21:50 build (pre-S263/S268 routes — rebuild comes with the next release flow); :3000 via platform boot chain; all work committed; baselines (period 18 / seam 8 / contrast 766 / legibility 21 / typography 25) are the committed W3 worklist
+
+---
+Task ID: W3-C
+Agent: general-purpose subagent
+Task: Fix period-truth + seam choreography in py-dicts-loop, py-functions-loop, py-oop-loop, rb-perception-loop, rb-see-think-act-loop
+
+Work Log:
+- py-dicts-loop.tsx (DUR=11): gate-dial spin dur="1.2s"→"1.1s" (now line 76; 11/1.1=10 tiles; begin="0.6s" KEPT — begins are phase, element is repeatCount="none" one-shot and returns to base after fill-remove). Static LCM 66→11.
+- py-functions-loop.tsx (DUR=9): gear spin dur="1.6s"→"1.8s" (now line 73; 9/1.8=5 tiles; begin=2.7s/end=5.76s kept — one full 360° revolution still lands inside the execute window). Static LCM 72→9.
+- py-oop-loop.tsx (DUR=11): SEAM CULPRIT FOUND — the 9 conveyor rollers (old line 115) ran dur="1.5s" with begin=i·0.16s; roller i=8 has (11−1.28) mod 1.5 = 0.72s → mid-cycle at the wrap, animated opacity 0.1292 vs base 0.35 = exactly the gate's circle:19 Δ0.2208. Repaired per doctrine/reference fix: each roller converted to ONE full-loop windowed dip via shared pulseAnim (imported as loopPulse; local flash pulseAnim untouched) — loopPulse(0.04+i·0.1, 0.05, 0.07, 0.12, 0.35), dur={`${DUR}s`}, begin removed (block now lines 113–123). Values rest at base 0.35 at keyTimes 0 and 1; window ≤0.96; dip depth 0.12 preserved. Static LCM 33→11.
+- rb-perception-loop.tsx (DUR=11): fused-world breathing line dur="4s"→"5.5s" (now line 99; 11/5.5=2 slow breaths/loop, closest lawful rate to the old 4s; values 0.55;1;0.55 kept — state(0)=state(11)=0.55). The 2.2s beam-tip dot is LEGAL (11/2.2=5) and was left untouched. Static LCM 44→11.
+- rb-see-think-act-loop.tsx (DUR=9): motor rotor dur="2.4s"→"2.25s" (now line 98; 9/2.25=4 laps/loop, nearest lawful speed; 360°/rev means the rotation closes exactly at the wrap). Static LCM 36→9.
+- No const DUR changed; no baselines/gate scripts/other files touched; no git write commands run.
+
+Stage Summary:
+- gate-period: ✓ exit 0 — "80 groups, 60 declared-checked — 5 known violation(s) (ratchet baseline), 0 new"; the 5 remaining knowns are the drones files (other owner). All five W3-C entries VANISHED from the problems list (ratchet baseline file still carries 11 stale-known entries; current findings dropped 10→5 counting this task's 5 fixes).
+- Static LCM (dbg-period-one): py-dicts 11=11 ✓, py-functions 9=9 ✓, py-oop 11=11 ✓, rb-perception 11=11 ✓, rb-see-think-act 9=9 ✓ (0 unresolved expression durs each).
+- RESIDUAL SEAM RISK FOR THE BROWSER GATE: ZERO for all five loops — verified LIVE against :3000 with a scratch replica of gate-seam's exact probe (pauseAnimations + setCurrentTime(0) vs setCurrentTime(DUR); sandbox needed --disable-dev-shm-usage/--no-sandbox because gate-seam's plain chromium.launch() crashed pages here): py-oop, py-dicts, py-functions, rb-perception, rb-see-think-act all report 0 elements over tolerance — py-oop circle:19 Δ0.2208 is gone. tsc (tsconfig.ci.json) + eslint on the 5 files: clean.
+- Note for the seam-gate owner: py-types circle:10 entry in seam-baseline.json is stale (code fixed in the reference repair, browser now clean); drones entries remain the open worklist.
+
+---
+Task ID: W3-B
+Agent: general-purpose subagent
+Task: Fix period-truth + seam choreography in dr-types-loop, dr-radio-link-loop, dr-rc-chain-loop
+
+Work Log:
+- dr-types-loop.tsx (DUR=12): rotor spin 1.8s→2s (×6, line 37) and VTOL rotor spin 1.4s→1.5s (×8, line 88) — the two literals that put the file's SMIL LCM at 252s. The 2.4s hover bob was legal (12/2.4=5) and is untouched. All four D-010 full-cycle windowed anims (glide ×2, wing-emergence, rotor-disc) untouched, still dur=12s with values opening/closing at their base.
+- dr-radio-link-loop.tsx (DUR=12): AirMast translate bob 3.4s→3s (×4, line 27; values still open/close at "0 0"). The two .map blink fields (dur={`${1.8 + i*0.4}s`} → 1.8/2.2/2.6s, none tiling; the 2.2s down arc WAS seam finding path:13 Δ0.6364: 12 mod 2.2 = 1.0 → opacity 0.2636 vs 0.9 at the wrap) converted per the py-types pulseAnim reference: one full-loop windowed pulse per arc — base opacity 0.75→0.2 = rest, peak 0.9 (original amplitude kept), dur=12s, starts 0.1+i*0.3 (down) / 0.25+i*0.3 (up), rise 0.04 fall 0.06, all windows within [0.02, 0.98]. Packet hops cx/cy 2.6s→2.4s ×4 (×5; 2.4 keeps hops snappier) and base cx/cy pinned to the first keyframe (amber 150/176, cyan 330/96) per the seam law.
+- dr-rc-chain-loop.tsx (DUR=12): SEAM fix — the "no period finding" was a static-gate blind spot: the .map expression dur={`${2+i*0.4}s`} resolves to 2.8s for i=2, and 12 mod 2.8 = 0.8 put arc 3 at opacity 0.4143 vs 0.7 at the wrap — exactly the browser gate's path:9 Δ0.285714. Durs now [2, 2.4, 3][i] (×6/×5/×4, nearest tiling to the old rhythm 2.0/2.4/2.8), values already open/close at base 0.7. Also found + fixed on inspection: both Wire2 dash-flow lanes passed dur={5} — a resolvable call-site dur that doesn't tile 12 (true file period was LCM(12,5,…)=60s) → dur={6} (×2, nearest divisor; 32px dash cycle ≡ 0 mod 16 stays wrap-exact). Station pulse rects got base opacity={0.06} so the element's base attribute equals pulseAnim's rest (values/base law, zero visual change — the animate applies from t=0). FlowDot begins are negative phase shifts on dur=12 anims (wrap-safe by construction); motor 1.2s already tiled (×10).
+- Verified: dbg-period-one LCM = 12/1 = 12 on all three files; tsc --noEmit (tsconfig.ci) clean; eslint clean on all three; no git commands run, no baselines/gates/other files touched.
+
+Stage Summary:
+- gate-period: W3-B's entries (dr-types 252s, dr-radio-link 44.2s) are GONE from the fresh report — current problem count dropped 11→1, and the 1 residual is dr-four-forces-loop (sibling W3 agent's file, mid-edit LCM 4s→3s — 3 tiles 12 but LCM must equal 12; not W3-B's target). gate-period's "0 new" end-state arrives when the sibling lands; W3-B introduces 0 new violations (proved by enumerating the full fresh problem list: my 3 files absent).
+- LCM after fix: dr-types 12, dr-radio-link 12, dr-rc-chain 12 (static). In-browser resolvable durs additionally: rc-chain arcs 2/2.4/3 ✓ tile, Wire2 6 ✓ tiles.
+- Residual seam risk for the browser gate: could not re-run gate-seam live (:3100 standalone is down; :3000 dev pages crash Chromium in this sandbox — harness errors on unrelated scenes too). Both W3-B seam findings are eliminated by exact phase arithmetic: every remaining opacity carrier now satisfies 12 mod dur = 0 (arcs 2/2.4/3, pulses/hops/bobs at dur 2/2.4/3/1.2/12) or is a dur=12 windowed pulse resting at base at both ends — path:9 Δ0.2857 and path:13 Δ0.6364 cannot recur. Residual risk rated low; next :3100 boot should show seam known-count 8→6 from W3-B alone (plus sibling drops).
+
+---
+Task ID: W3-A
+Agent: general-purpose subagent
+Task: Fix period-truth + seam Choreography in dr-build-to-fly-loop, dr-four-forces-loop, dr-gcs-loop
+
+Work Log:
+- dr-build-to-fly-loop (DUR=12): dur="3.6s" (LinkWave arc 2, pulse 0.1;0.5;0.1 — the seam gate's path:24 Δ0.2667) → dur="4s" (3 laps; keeps the 3:4 two-frequency breathing with arc 1, re-syncs exactly at the seam). dur="1.6s" ×4 (rotor animateTransform rotate "0;±360") → dur="1.5s" (8 laps; 360°≡0° so the spin stays continuous). Arc 1 kept at dur="3s" (already tiles, 4 laps). Seam doctrine: both arcs' values rested at 0.15/0.1 while their base opacity attrs were 0.8/0.5 (never return to base) → aligned the base attrs to the animated rest (opacity={0.15}, opacity={0.1}); values strings untouched — first==last==base now, zero visual change while SMIL runs.
+- dr-four-forces-loop (DUR=12): FlowDot dur={3.2} ×4 (upper cyan convoy — the seam gate's circle:8 Δ1.0) → dur={3} (4 laps); FlowDot dur={6.4} ×3 (lower slow lane) → dur={6} (2 laps) — both JSX props, invisible to the static gate, tiling verified mathematically. dur="4s" ×2 (LiftVector y2 line + arrowhead d morph) → full-loop windowed pulse per the py-types reference: pulseAnim(0.08, 0.12, 0.2, peak=52, rest=70) with dur={`${DUR}s`} on BOTH animates sharing keyTimes (arrowhead tracks the line tip; window 0.08→0.4 sits inside the LIFT half of the ForceQuarter cycle; start ≥0.02, start+rise+fall=0.4 ≤0.98). Doctrine offered 4.0→3.0/6.0, but with the FlowDot props statically invisible the LiftVector pair is the only resolved durs — any equal pair d<12 leaves LCM(d,d)=d≠12 (fresh violation), so the doctrine's other path (full-loop window, dur=DUR) is the one that satisfies the verify step. values first==last==base (y2=70, base d drawn at 70) — seam-safe.
+- dr-gcs-loop (DUR=12): dur="2.8s" (NoFlyZone breathing stroke circle, values 1;0.4;1 — the seam gate's circle:21 Δ0.3429) → dur="3s" (4 laps); values first==last==1 == the element's resolved base opacity — aligned by construction.
+
+Stage Summary:
+- gate-period after fixes: "✓ gate-period: 80 groups, 60 declared-checked — 0 known violation(s) (ratchet baseline), 0 new" (5 known at task start; my 3 files' entries are no longer produced; the remaining 2 were cleared concurrently by sibling W3 agents — baselines never touched).
+- Static LCM (dbg-period-one): dr-build-to-fly 12 ✓, dr-four-forces 12 ✓ (two `${DUR}s` LiftVector durs), dr-gcs 12 ✓ (1 expression dur unresolved, documented limit).
+- Residual risks for the browser seam gate: (1) dr-gcs DroneIcon animateMotion dur={`${DUR * 0.6}s`} = 7.2s — expression dur invisible to the static gate; 12/7.2 = 5/3 does NOT tile, so the marker jumps ~1/3 of the route at each 12s seam; the seam gate cannot see it (it reads transform.baseVal, which animateMotion's motion transform does not populate; opacity is continuous). Nearest tilings (6s/12s) would break the designed draw-sync (drone completes the route exactly as the path finishes drawing at phase 0.6) — needs a windowed-motion redesign, left to the owner. (2) FlowDot head circles (shared.tsx, out of scope) have no base opacity attr (resolved base 1 vs animated rest 0) — seam gate passes with tiling durs (computed 0==0), but the SMIL-off fallback shows dots at the path origin. (3) Retimed FlowDot durs 3/6 never appear in static output — tiling proven mathematically (12/3=4 laps, 12/6=2 laps).
+- Hygiene: only the 3 target files modified; tsc --noEmit clean for all three (only pre-existing scripts/scan-course-numbers.ts import.meta.dir errors remain repo-wide); Law-0 SMIL static check ✓.
+
+---
+Task ID: W3-SEAM-PERIOD-CLOSE
+Agent: main (Super Z)
+Task: User directive — connect to github.com/omaroped/deepwire, sync main, continue Wave 3 addressing the 8 seam breaks + 18 cycle distortions, push and hold CI green.
+
+Work Log:
+- Remote origin configured (credentials in the remote URL, never committed to any tracked file); pulled 4a74f12 (fast-forward, tsconfig/shellcheck CI fix).
+- S301 late tick closed first (b4f4fdd): gate-budgets verified green (122 sources, 0 over), plan tick + ledger row in the same commit.
+- INSTRUMENT TRUTH (19269a6): gate-period's ledger claim "template-literal aware" was false — durOf was born single-param (228 dur={`${DUR}s`} + 71 dur={DUR} occurrences invisible); the begin+dur LCM folding computed a non-period. Fixed: 4-tier dur resolution, LCM = durs only, DUR on the S360 0.25s grid; baseline regenerated 18 → TRUE 11 (dr-anatomy/four-forces-class 2s|4s cycles tile 12s legitimately — artifacts); L7 recorded in MISTAKES.md (claims verified against the diff; ratchet string-identity masks still-real findings after instrument fixes — recount in full, never trust the fresh delta).
+- Choreography fixes (D-010 doctrine, choreography not patches): reference fix py-types by hand (belt shimmer → full-loop windowed pulseAnim sweep), then 3 parallel subagents (W3-A drones gcs/build-to-fly/four-forces; W3-B types/radio-link/rc-chain; W3-C dicts/functions/oop/perception/see-think-act) fixed 12 loops: durs retimed to tile DUR (3.6→4, 1.6→1.5, 2.8→3, 3.2→3, 6.4→6, 4→5.5/12-window, 1.8→2, 1.4→1.5, 3.4→3, 2.6→2.4, 1.2→1.1, 1.6→1.8, 1.5→windowed, 2.4→2.25), blink fields converted to pulseAnim full-loop windows, values/base mismatches aligned (LinkWave arcs, packet hops, station rects), dr-rc-chain's hidden expression dur (2+i*0.4 → 2.8s for i=2) root-caused as seam path:9 Δ0.285714 exactly.
+- dr-gcs marker (my fix): animateMotion 7.2s lap = DUR*0.6 teleported the visible drone 2/3-route→0 every wrap → keyPoints windowed motion (rides the draw tip 0→0.6, holds at goal, fades with the erase; calcMode=linear), motion period == loop period.
+- dr-flight-controller (my fix): GlowNode dur 3.2→3 — the last live seam (Δ0.275).
+- gate-seam hardening: env-driven CHROMIUM_ARGS (root containers), domcontentloaded+mount-signal (networkidle never settles vs HMR), crash-retry with fresh context, harness failures SEPARATED from seam findings (never ratcheted; >25% failures = environment broken, verdict withheld). One-shot runner (run-seam-oneshot.sh) defeats the sandbox reaper: server+gate in one call.
+- RESULTS: gate-period 0 known / 0 new (60 declared-checked); gate-seam 0 findings across 61 loops, 2 passes (regenerate + verify), 0 harness failures; gates:fast exit 0 (99 green assertions) on a fresh production build.
+- tsconfig.json: "scripts" excluded from the NEXT build typecheck (scripts are bun-API users, typechecked by tsconfig.ci.json with bun-types — CI coverage unchanged; next build was broken on main for scripts/collect-counts.ts import.meta.dir).
+
+Stage Summary:
+- The committed W3 worklist baselines period 18(→true 11) / seam 8 are now ZERO with machine proof; 13 loop files carry law-faithful choreography; both motion ratchets stay armed (any new violation fails CI).
+- 283/1000 steps = 28.3% (S301 closed; the seam/period work closes the S294/S295 worklists, not new step numbers; instrument work recorded as L7).

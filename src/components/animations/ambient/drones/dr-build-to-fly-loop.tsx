@@ -49,12 +49,16 @@ function DrBuildToFlyLoopBase({ labels }: { labels: Record<string, string> }) {
         );
       })}
 
-      {/* LinkWaves — the radio arcs breathing */}
-      <path d="M 200 216 a 26 26 0 0 1 48 0" fill="none" stroke="var(--net-cyan)" strokeWidth={1.6} opacity={0.8}>
+      {/* LinkWaves — the radio arcs breathing.
+          S294 period truth: 3s and 4s both tile the 12s loop (4 and 3 laps,
+          and 3:4 re-syncs exactly at the seam). S295 seam law: the base
+          opacity attribute equals each pulse's rest value (first==last),
+          so the element's static state matches its animated rest. */}
+      <path d="M 200 216 a 26 26 0 0 1 48 0" fill="none" stroke="var(--net-cyan)" strokeWidth={1.6} opacity={0.15}>
         <animate attributeName="opacity" values="0.15;0.85;0.15" dur="3s" repeatCount="indefinite" />
       </path>
-      <path d="M 232 216 a 26 26 0 0 1 48 0" fill="none" stroke="var(--net-cyan)" strokeWidth={1.6} opacity={0.5}>
-        <animate attributeName="opacity" values="0.1;0.5;0.1" dur="3.6s" repeatCount="indefinite" />
+      <path d="M 232 216 a 26 26 0 0 1 48 0" fill="none" stroke="var(--net-cyan)" strokeWidth={1.6} opacity={0.1}>
+        <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4s" repeatCount="indefinite" />
       </path>
 
       {/* AirframeGlyph — alive in the last quarter: rotors spin */}
@@ -70,7 +74,9 @@ function DrBuildToFlyLoopBase({ labels }: { labels: Record<string, string> }) {
             <g key={`r${sx}${sy}`} transform={`translate(${sx * 14} ${sy * 14})`}>
               <circle r={11} fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={1.1} opacity={0.95} />
               <g>
-                <animateTransform attributeName="transform" type="rotate" values={`0;${sx * sy * 360}`} keyTimes="0;1" dur="1.6s" repeatCount="indefinite" />
+                {/* S294: 1.5s tiles the 12s loop (8 laps); 0;360 is seam-safe
+                    (360° ≡ 0°) so the spin stays continuous across the reset */}
+                <animateTransform attributeName="transform" type="rotate" values={`0;${sx * sy * 360}`} keyTimes="0;1" dur="1.5s" repeatCount="indefinite" />
                 <line x1={-8} y1={0} x2={8} y2={0} stroke="var(--mod-drones)" strokeWidth={1.6} strokeLinecap="round" opacity={0.85} />
               </g>
             </g>

@@ -72,7 +72,8 @@ export function PyDictsLoop({ lang }: AmbientSceneProps) {
           <g>
             <line x1={-4} y1={0} x2={13} y2={0} stroke={AMBER} strokeWidth={2.4} strokeLinecap="round" />
             <circle r={5.5} fill="var(--panel)" stroke={AMBER} strokeWidth={1.6} />
-            <animateTransform attributeName="transform" type="rotate" from="0" to="1080" dur="1.2s" begin="0.6s" repeatCount="none" />
+            {/* 1.1s tiles DUR=11 exactly (S294) — was 1.2s; begin stays (phase, not period) */}
+            <animateTransform attributeName="transform" type="rotate" from="0" to="1080" dur="1.1s" begin="0.6s" repeatCount="none" />
           </g>
         </g>
         <ALbl x={GATE.x} y={GATE.y + 44} size={9} fill={AMBER}>

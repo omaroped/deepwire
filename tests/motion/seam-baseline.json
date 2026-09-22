@@ -1,14 +1,5 @@
 {
   "generatedAt": "ratchet",
-  "count": 8,
-  "entries": [
-    "py-types: seam discontinuity at t=0 vs t=10s — element circle:10 (Δ 0.22857100000000002)",
-    "py-oop: seam discontinuity at t=0 vs t=11s — element circle:19 (Δ 0.22079999999999997)",
-    "dr-four-forces: seam discontinuity at t=0 vs t=12s — element circle:8 (Δ 1)",
-    "dr-flight-controller: seam discontinuity at t=0 vs t=12s — element circle:6 (Δ 0.275)",
-    "dr-rc-chain: seam discontinuity at t=0 vs t=12s — element path:9 (Δ 0.28571399999999997)",
-    "dr-radio-link: seam discontinuity at t=0 vs t=12s — element path:13 (Δ 0.636364)",
-    "dr-gcs: seam discontinuity at t=0 vs t=12s — element circle:21 (Δ 0.34285699999999997)",
-    "dr-build-to-fly: seam discontinuity at t=0 vs t=12s — element path:24 (Δ 0.266667)"
-  ]
+  "count": 0,
+  "entries": []
 }

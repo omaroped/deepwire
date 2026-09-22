@@ -29,10 +29,14 @@ function DrRcChainLoopBase({ labels }: { labels: Record<string, string> }) {
   const cmdPath = "M 88 135 L 138 135 L 155 135 L 197 135 L 237 135 L 275 135 L 315 135 L 357 135 L 396 135";
   return (
     <Amb title={labels.title}>
-      {/* the chain lane */}
-      <Wire2 d={cmdPath} color="var(--net-violet)" width={1.6} dur={5} />
+      {/* the chain lane — W3-B: dash flow 5s→6s, the only resolvable dur that
+          didn't tile 12 (5 left the true loop at 60s); 32px dash cycle stays wrap-exact */}
+      <Wire2 d={cmdPath} color="var(--net-violet)" width={1.6} dur={6} />
 
-      {/* AirWaves — the radio arcs between Tx and Rx */}
+      {/* AirWaves — the radio arcs between Tx and Rx.
+          W3-B (seam path:9 Δ0.2857): the 3rd arc's 2.8s blink broke the 12s
+          wrap (12 mod 2.8 = 0.8 → opacity 0.414 vs 0.7); durs now all tile:
+          2s ×6, 2.4s ×5, 3s ×4. Values already open/close at base 0.7. */}
       {[0, 1, 2].map((i) => (
         <path
           key={i}
@@ -42,7 +46,7 @@ function DrRcChainLoopBase({ labels }: { labels: Record<string, string> }) {
           strokeWidth={1.6}
           opacity={0.7}
         >
-          <animate attributeName="opacity" values="0.7;0.2;0.7" dur={`${2 + i * 0.4}s`} repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.7;0.2;0.7" dur={`${[2, 2.4, 3][i]}s`} repeatCount="indefinite" />
         </path>
       ))}
 
@@ -51,7 +55,7 @@ function DrRcChainLoopBase({ labels }: { labels: Record<string, string> }) {
         const pulse = pulseAnim(s.at, 0.02, 0.07, 0.55, 0.06);
         return (
           <g key={s.name}>
-            <rect x={s.x - 25} y={123} width={50} height={24} rx={12} fill="var(--mod-drones)">
+            <rect x={s.x - 25} y={123} width={50} height={24} rx={12} fill="var(--mod-drones)" opacity={0.06}>
               <animate attributeName="opacity" values={pulse.values} keyTimes={pulse.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
             </rect>
             <rect x={s.x - 25} y={123} width={50} height={24} rx={12} fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={1.4} />
@@ -76,8 +80,8 @@ function DrRcChainLoopBase({ labels }: { labels: Record<string, string> }) {
       {/* CommandDot — the pulse riding the chain */}
       <FlowDot path={cmdPath} dur={DUR} index={0} count={1} color="var(--net-violet)" r={4} trail />
 
-      {/* TelemetryReturn — data travels home beneath the chain */}
-      <Wire2 d="M 396 185 L 88 185" color="var(--net-green)" width={1.4} dur={5} />
+      {/* TelemetryReturn — data travels home beneath the chain (dash flow 5s→6s, W3-B) */}
+      <Wire2 d="M 396 185 L 88 185" color="var(--net-green)" width={1.4} dur={6} />
       <FlowDot path="M 396 185 L 88 185" dur={DUR} index={0} count={1} color="var(--net-green)" r={3.4} trail />
 
       <ALbl x={240} y={106} size={11} fill="var(--net-violet)">

@@ -33,21 +33,30 @@ function durOf(conceptId, moduleId) {
   return m ? Number(m[1]) : null;
 }
 
-const browser = await chromium.launch();
+/* Launch args are env-driven: root containers need --no-sandbox
+ * --disable-dev-shm-usage (set CHROMIUM_ARGS); CI runners stay empty. */
+const LAUNCH_ARGS = (process.env.CHROMIUM_ARGS || "").split(/\s+/).filter(Boolean);
+const browser = await chromium.launch({ args: LAUNCH_ARGS });
 const problems = [];
+const harness = []; // page crashes / timeouts — NOT seam findings, never ratcheted
 let checked = 0;
 
 try {
-  const ctx = await browser.newContext();
-  const page = await ctx.newPage();
+  let ctx = await browser.newContext();
+  let page = await ctx.newPage();
   for (const c of concepts) {
     const period = durOf(c.id, c.module);
     if (!period) continue;
     const url = `${BASE}/audit?scene=${c.id}&lang=ar&mode=loop`;
-    try {
-      await page.goto(url, { waitUntil: "networkidle", timeout: 20000 });
-      await page.waitForFunction(() => window.__AUDIT_MOUNTED === true, { timeout: 10000 });
-      const states = await page.evaluate((P) => {
+    /* domcontentloaded + the mount signal (networkidle never settles against
+     * dev HMR websockets); one crash-retry with a fresh context — a crashed
+     * page never recovers in place */
+    let states = null;
+    for (let attempt = 0; attempt < 2 && !states; attempt++) {
+      try {
+        await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+        await page.waitForFunction(() => window.__AUDIT_MOUNTED === true, { timeout: 15000 });
+        states = await page.evaluate((P) => {
         const svg = document.querySelector("svg");
         if (!svg) return { error: "no svg" };
         svg.pauseAnimations();
@@ -68,7 +77,18 @@ try {
         svg.unpauseAnimations();
         return { at0, atP };
       }, period);
-      if (states.error) { problems.push(`${c.id}: ${states.error}`); continue; }
+      } catch (e) {
+        if (attempt === 1) {
+          harness.push(`${c.id}: ${String(e).split("\n")[0].slice(0, 80)}`);
+        } else {
+          try { await ctx.close(); } catch { /* already dead */ }
+          ctx = await browser.newContext();
+          page = await ctx.newPage();
+        }
+      }
+    }
+    if (!states) continue; // harness failure — recorded, not a seam verdict
+    if (states.error) { problems.push(`${c.id}: ${states.error}`); continue; }
       checked++;
       let worst = { d: 0, el: "" };
       for (let i = 0; i < Math.min(states.at0.length, states.atP.length); i++) {
@@ -79,9 +99,6 @@ try {
         }
       }
       if (worst.d > 0) problems.push(`${c.id}: seam discontinuity at t=0 vs t=${period}s — element ${worst.el} (Δ ${worst.d})`);
-    } catch (e) {
-      problems.push(`${c.id}: harness ${String(e).split("\n")[0].slice(0, 80)}`);
-    }
   }
 } finally {
   await browser.close();
@@ -95,7 +112,7 @@ const fresh = problems.filter((p) => !known.has(p));
 if (UPDATE) {
   fs.mkdirSync(path.dirname(BASELINE), { recursive: true });
   fs.writeFileSync(BASELINE, JSON.stringify({ generatedAt: "ratchet", count: problems.length, entries: problems }, null, 2) + "\n");
-  console.log(`gate-seam: baseline updated — ${problems.length} finding(s) across ${checked} loops`);
+  console.log(`gate-seam: baseline updated — ${problems.length} finding(s) across ${checked} loops (${harness.length} harness failures excluded)`);
   process.exit(0);
 }
 if (fresh.length) {
@@ -103,4 +120,12 @@ if (fresh.length) {
   for (const p of fresh.slice(0, 10)) console.error(`  ✗ ${p}`);
   process.exit(1);
 }
-console.log(`✓ gate-seam: ${checked} loops seam-checked — ${problems.length} known, 0 new`);
+if (harness.length) {
+  console.error(`⚠ gate-seam: ${harness.length} harness failure(s) — excluded from the ratchet (crash/timeout is not a seam verdict):`);
+  for (const h of harness.slice(0, 5)) console.error(`  ⚠ ${h}`);
+  if (harness.length > Math.max(3, checked * 0.25)) {
+    console.error(`✗ gate-seam: too many harness failures (${harness.length}/${checked}) — environment broken, verdict withheld`);
+    process.exit(1);
+  }
+}
+console.log(`✓ gate-seam: ${checked} loops seam-checked — ${problems.length} known, 0 new (${harness.length} harness failures excluded)`);

@@ -33,7 +33,8 @@ function DrTypesLoopBase({ labels }: { labels: Record<string, string> }) {
               <g key={`r${sx}${sy}`} transform={`translate(${sx * 24} ${sy * 24})`}>
                 <circle r={12} fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={1.2} />
                 <g>
-                  <animateTransform attributeName="transform" type="rotate" values={`0;${sx * sy * 360}`} keyTimes="0;1" dur="1.8s" repeatCount="indefinite" />
+                  {/* W3-B: rotor spin 1.8s→2s — tiles the 12s loop (×6; 1.8 left LCM=252) */}
+                  <animateTransform attributeName="transform" type="rotate" values={`0;${sx * sy * 360}`} keyTimes="0;1" dur="2s" repeatCount="indefinite" />
                   <line x1={-8} y1={0} x2={8} y2={0} stroke="var(--mod-drones)" strokeWidth={1.7} strokeLinecap="round" opacity={0.85} />
                 </g>
               </g>
@@ -83,7 +84,8 @@ function DrTypesLoopBase({ labels }: { labels: Record<string, string> }) {
           {[-40, 40].map((rx) => (
             <g key={rx} transform={`translate(${rx} -14)`}>
               <g>
-                <animateTransform attributeName="transform" type="rotate" values="0;1080" keyTimes="0;1" dur="1.4s" repeatCount="indefinite" />
+                {/* W3-B: rotor spin 1.4s→1.5s — tiles the 12s loop (×8) */}
+                <animateTransform attributeName="transform" type="rotate" values="0;1080" keyTimes="0;1" dur="1.5s" repeatCount="indefinite" />
                 <line x1={-10} y1={0} x2={10} y2={0} stroke="var(--mod-drones)" strokeWidth={1.8} strokeLinecap="round" />
               </g>
               <circle r={12} fill="none" stroke="var(--mod-drones)" strokeWidth={1.2}>

@@ -10,7 +10,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, FlowDot, Timed } from "../shared";
+import { Amb, ALbl, FlowDot, Timed, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 12;
@@ -18,6 +18,13 @@ const DUR = 12;
 function DrFourForcesLoopBase({ labels }: { labels: Record<string, string> }) {
   const upper = "M 40 96 C 140 84 240 80 300 84 C 260 74 180 74 110 86";
   const lower = "M 40 176 C 150 180 260 180 300 176";
+  /* LiftVector breathes ONCE per loop, inside the LIFT half of the
+   * ForceQuarter cycle (S294/S295 reference pattern, as landed in
+   * py-types-loop): a full-loop windowed pulse — dur={`${DUR}s`} resolves
+   * statically and tiles by construction; y2 and the arrowhead morph share
+   * keyTimes so the tip tracks the line; values start and end at each
+   * element's base (y2=70, d drawn at 70) — seam-safe. */
+  const liftY = pulseAnim(0.08, 0.12, 0.2, 52, 70);
   return (
     <Amb title={labels.title}>
       {/* WingAirfoil — the cambered section */}
@@ -31,22 +38,32 @@ function DrFourForcesLoopBase({ labels }: { labels: Record<string, string> }) {
         />
       </g>
 
-      {/* StreamField — fast lane above, slow lane below */}
-      <FlowDot path={upper} dur={3.2} index={0} count={4} color="var(--net-cyan)" r={2.8} trail />
-      <FlowDot path={upper} dur={3.2} index={1} count={4} color="var(--net-cyan)" r={2.8} trail />
-      <FlowDot path={upper} dur={3.2} index={2} count={4} color="var(--net-cyan)" r={2.8} trail />
-      <FlowDot path={upper} dur={3.2} index={3} count={4} color="var(--net-cyan)" r={2.8} trail />
-      <FlowDot path={lower} dur={6.4} index={0} count={3} color="var(--ink-3)" r={2.4} />
-      <FlowDot path={lower} dur={6.4} index={1} count={3} color="var(--ink-3)" r={2.4} />
-      <FlowDot path={lower} dur={6.4} index={2} count={3} color="var(--ink-3)" r={2.4} />
+      {/* StreamField — fast lane above, slow lane below.
+          S294 period truth (FlowDot durs are JSX props, invisible to the
+          static gate): 3s tiles the 12s loop (4 laps), 6s tiles it (2 laps);
+          the head's opacity window 0;1;1;0 starts and ends at 0, so tiling
+          durs make every dot seam-continuous. */}
+      <FlowDot path={upper} dur={3} index={0} count={4} color="var(--net-cyan)" r={2.8} trail />
+      <FlowDot path={upper} dur={3} index={1} count={4} color="var(--net-cyan)" r={2.8} trail />
+      <FlowDot path={upper} dur={3} index={2} count={4} color="var(--net-cyan)" r={2.8} trail />
+      <FlowDot path={upper} dur={3} index={3} count={4} color="var(--net-cyan)" r={2.8} trail />
+      <FlowDot path={lower} dur={6} index={0} count={3} color="var(--ink-3)" r={2.4} />
+      <FlowDot path={lower} dur={6} index={1} count={3} color="var(--ink-3)" r={2.4} />
+      <FlowDot path={lower} dur={6} index={2} count={3} color="var(--ink-3)" r={2.4} />
 
-      {/* LiftVector — breathing upward arrow */}
+      {/* LiftVector — one full-loop windowed breath (see liftY above) */}
       <g stroke="var(--mod-drones)" strokeWidth={2.6} strokeLinecap="round">
         <line x1={170} y1={122} x2={170} y2={70}>
-          <animate attributeName="y2" values="70;52;70" dur="4s" repeatCount="indefinite" />
+          <animate attributeName="y2" values={liftY.values} keyTimes={liftY.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         </line>
         <path d="M 170 70 l -6 10 h 12 Z" fill="var(--mod-drones)" stroke="none">
-          <animate attributeName="d" values="M 170 70 l -6 10 h 12 Z; M 170 52 l -6 10 h 12 Z; M 170 70 l -6 10 h 12 Z" dur="4s" repeatCount="indefinite" />
+          <animate
+            attributeName="d"
+            values={`M 170 70 l -6 10 h 12 Z; M 170 70 l -6 10 h 12 Z; M 170 52 l -6 10 h 12 Z; M 170 70 l -6 10 h 12 Z; M 170 70 l -6 10 h 12 Z`}
+            keyTimes={liftY.keyTimes}
+            dur={`${DUR}s`}
+            repeatCount="indefinite"
+          />
         </path>
       </g>
 

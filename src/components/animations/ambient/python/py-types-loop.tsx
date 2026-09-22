@@ -36,11 +36,18 @@ export function PyTypesLoop({ lang }: AmbientSceneProps) {
     <Amb title="Values riding the belt, each wearing its own type badge — the badge never transfers">
       {/* the conveyor belt */}
       <rect x={40} y={BELT_Y + 26} width={400} height={14} rx={7} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.4} />
-      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
-        <circle key={i} cx={62 + i * 38} cy={BELT_Y + 33} r={2.6} fill="var(--ink-2)" opacity={0.4}>
-          <animate attributeName="opacity" values="0.4;0.15;0.4" dur="1.4s" begin={`${i * 0.14}s`} repeatCount="indefinite" />
-        </circle>
-      ))}
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => {
+        /* the shimmer sweeps the belt ONCE per loop: dot i dips inside its
+         * own window of the full 10s cycle (S294 period-truth: dur tiles
+         * DUR; S295 seam law: values return to base, no begin phase —
+         * replaces the 1.4s self-pulse that never closed at t=10s) */
+        const dip = pulseAnim(0.06 + i * 0.088, 0.05, 0.07, 0.15, 0.4);
+        return (
+          <circle key={i} cx={62 + i * 38} cy={BELT_Y + 33} r={2.6} fill="var(--ink-2)" opacity={0.4}>
+            <animate attributeName="opacity" values={dip.values} keyTimes={dip.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
+          </circle>
+        );
+      })}
       <ALbl x={90} y={BELT_Y + 62} size={9.5} fill="var(--ink-2)">
         {ambText(lang, "قيم", "values")}
       </ALbl>

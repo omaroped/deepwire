@@ -45,7 +45,7 @@ function DrFlightControllerLoopBase({ labels }: { labels: Record<string, string>
       ))}
 
       {/* FcCore — the pulsing heart */}
-      <GlowNode x={cx} y={cy} r={9} color="var(--mod-drones)" dur={3.2} />
+      <GlowNode x={cx} y={cy} r={9} color="var(--mod-drones)" dur={3} />
       <rect x={cx - 30} y={cy - 17} width={60} height={34} rx={8} fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={1.6} />
       <ALbl x={cx} y={cy} size={13} fill="var(--mod-drones-text)" weight={700}>
         FC

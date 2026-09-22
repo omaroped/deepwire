@@ -41,3 +41,25 @@
 Any WARN metric writes `baseline.json`; CI fails on REGRESSION vs baseline,
 never on absolute value. Improvements reset the floor. The ratchet file is
 committed per wave, diffed in review.
+
+## The kill lists (S291) — which historical defects each gate would have caught
+
+| gate | kills (Appendix-B # + named incidents) | would have caught |
+|---|---|---|
+| Law-0 (S293) | **#1** values/keyTimes mismatch (browser ignores) · **#7** (partially: malformed arrays that survive sparse sampling are caught at SOURCE instead) | every hand-edited keyTimes block; the D-010 seam class entered through exactly this door |
+| Period truth (S294) | **#3** audit window shorter than the true loop (the D-010 near-miss class: compressed loops under-sampled) | any dur edit that desynchronizes the declared window |
+| Seam continuity (S295) | **#7** overflow visible in ONE state (edges sampled at t=0/t=period) · **D-010** SMIL seams (all 10 fixes would have been caught pre-merge) | the entire seam class the 2026-09 triage fixed by hand |
+| Velocity continuity (S296) | **#1** (again: splines silently dropped) · invisible velocity flips that read as "jitter" complaints (the VLM class S318 tracks) | bezier edits that break easing continuity |
+| Runtime contrast (S298) | **#5** ink-3 low-contrast fills (the M82 VLM catch becomes a MACHINE gate) | any future token drift below AA |
+
+The kill list is the gate's résumé: a gate whose list is empty is a gate
+nobody needs — candidates for deletion, not additions.
+
+## The quarterly doc-implementation audit (S292)
+
+`node scripts/motion-gates-audit.mjs` (wired quarterly in the deps workflow)
+re-reads THIS file against the code: every spec number here (thresholds,
+budgets, verdict constants) is grepped in the gate scripts and must match —
+docs and implementation that drift are two lies instead of one truth (the
+S172 law applied to gates). The script exits 1 on drift, listing each stale
+constant.

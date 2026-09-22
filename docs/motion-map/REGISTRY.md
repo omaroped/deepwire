@@ -1,0 +1,31 @@
+<!-- generated — edit src/content/motion-vocabulary.ts and the content files, not this file (regenerate: bun run motion:map) -->
+
+# Motion-idea registry (S304)
+
+The shared vocabulary of motion ideas. Canonical cross-concept ids live in
+`src/content/motion-vocabulary.ts`; concept-local ideas live in each concept's
+`motionIdeas[]`. A claim always references the concept's OWN declaration —
+reuse a canonical id there when the concept visualizes a canonical idea.
+
+## Canonical cross-concept ideas
+
+| id | teaches (ar) | teaches (en) | visualized by |
+|---|---|---|---|
+| `syn-handshake` | المصافحة ثلاثية الاتجاهات: SYN ثم SYN-ACK ثم ACK | the three-way handshake — SYN, SYN-ACK, ACK — two parties agreeing to talk before any payload moves | — (reserved, not yet claimed) |
+| `packet-travel` | الحزمة تسلك السلك من مصدر إلى وجهة عبر وسيط | a packet rides the wire from source to destination through some mediating node | — (reserved, not yet claimed) |
+| `current-flow` | التيار يسري في دائرة مغلقة من المصب إلى المصدر | current flowing around a closed loop, from supply through the load and back | — (reserved, not yet claimed) |
+| `drain` | التفريغ: مخزن يفرغ مشحونه عبر مسار مضلّع المقاومة | the drain — a store emptying its charge through a resistance-gated path | — (reserved, not yet claimed) |
+
+## Concept vocabularies
+
+| concept | ideas declared | claims |
+|---|---|---|
+| `py-oop` | `class-stamp`, `card-birth`, `attribute-stamp`, `impact-flash`, `belt-flow` | 8 |
+| `dr-battery` | `factors-overview`, `capacity-weight-loop`, `c-rate-tradeoff`, `voltage-selector`, `chemistry-choice` | 7 |
+
+## Cross-concept usage (id → concepts, ≥2 = cross-concept)
+
+_None yet — canonical ids above are reserved; concepts adopt them as their
+motion is annotated. The detector is automatic: an id claimed by two concepts
+appears here._
+

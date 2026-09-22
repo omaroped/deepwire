@@ -178,7 +178,7 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
         <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col items-center justify-center gap-6 px-4">
           <div className="flex items-center gap-3">
             <span className="rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: conceptModule ? `var(${conceptModule.accentVar})` : "var(--accent)" }}>
-              {conceptModule.title}
+              {conceptModule ? (lang === "ar" ? conceptModule.title : conceptModule.titleEn) : ""}
             </span>
             <h1 className="font-serif text-lg font-bold text-[var(--ink)] sm:text-xl">{lang === "ar" ? seed.title : seed.titleEn}</h1>
           </div>
@@ -225,7 +225,7 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
         <div className="sticky top-0 z-20 -mx-4 mb-5 flex items-center justify-between gap-3 bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <span className="shrink-0 rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: accentVar }}>
-              {conceptModule.title}
+              {lang === "ar" ? conceptModule.title : conceptModule.titleEn}
             </span>
             <h1 className="truncate font-serif text-lg font-bold text-[var(--ink)] sm:text-xl">{localeContent.title}</h1>
             {seen[conceptId] ? <Sparkles className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-label={d.common.completed} /> : null}

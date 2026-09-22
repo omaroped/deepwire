@@ -493,7 +493,9 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0 (S141 pin)
         with:
           name: ${{ env.PR_CTX }}-build-standalone-${{ github.run_attempt }} # S165 pair — mirrors the upload name exactly
-          path: .next/standalone
+          path: artifact-build
+      - name: Unpack the standalone build (tar preserves the .next/** dotdirs)
+        run: mkdir -p .next/standalone && tar -C .next/standalone -xf artifact-build/standalone-build.tar
 
       - name: Scanner — lazy registry sync
         run: bun tests/lazy-registry.test.mjs
@@ -598,7 +600,9 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0 (S141 pin)
         with:
           name: ${{ env.PR_CTX }}-build-standalone-${{ github.run_attempt }} # S165 pair — mirrors the upload name exactly
-          path: .next/standalone
+          path: artifact-build
+      - name: Unpack the standalone build (tar preserves the .next/** dotdirs)
+        run: mkdir -p .next/standalone && tar -C .next/standalone -xf artifact-build/standalone-build.tar
 
       - uses: ./.github/actions/boot-server
 
@@ -718,7 +722,9 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0 (S141 pin)
         with:
           name: ${{ env.PR_CTX }}-build-standalone-${{ github.run_attempt }} # S165 pair — mirrors the upload name exactly
-          path: .next/standalone
+          path: artifact-build
+      - name: Unpack the standalone build (tar preserves the .next/** dotdirs)
+        run: mkdir -p .next/standalone && tar -C .next/standalone -xf artifact-build/standalone-build.tar
 
       - uses: ./.github/actions/boot-server
 
@@ -1102,6 +1108,11 @@ jobs:
           echo "$LINE" >> "$GITHUB_STEP_SUMMARY"
 
 
+
+      - name: Pin the renderer's Node (goldens were captured on v24.21.0 — tests/visual/render-pin.json)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (S141 pin)
+        with:
+          node-version: 24.21.0
       - name: Install Playwright Chromium
         run: bunx playwright install --with-deps chromium
 

@@ -4,7 +4,7 @@ import "./globals.css";
 import { SwRegister } from "@/components/platform/sw-register";
 import { DiagnosticsCapture } from "@/components/platform/diagnostics-capture";
 import { TermsBanner } from "@/components/platform/terms-banner";
-import { PauseControl } from "@/components/platform/pause-control";
+import { PauseProvider } from "@/components/platform/pause-control";
 
 /* ============================================================
    M03 — Arabic Typography System (open-license stack)
@@ -150,11 +150,12 @@ export default function RootLayout({
       <body
         className={`${tajawal.variable} ${plexArabic.variable} ${plexSans.variable} ${jetbrainsMono.variable} antialiased bg-bg text-ink font-sans`}
       >
-        {children}
-        <SwRegister />
-        <DiagnosticsCapture />
-        <TermsBanner />
-        <PauseControl />
+        <PauseProvider>
+          {children}
+          <SwRegister />
+          <DiagnosticsCapture />
+          <TermsBanner />
+        </PauseProvider>
       </body>
     </html>
   );

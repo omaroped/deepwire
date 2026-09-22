@@ -324,6 +324,18 @@ html[lang="en"] body {
   }
 }
 
+/* Global pause (Q1.1): <html data-paused="true"> set by PauseProvider.
+   CSS animations freeze on their current frame (play-state, not removal);
+   transitions stop entirely. SMIL clocks and framer-motion are paused by
+   PauseProvider itself (svg.pauseAnimations + MotionConfig reducedMotion). */
+html[data-paused="true"] *,
+html[data-paused="true"] *::before,
+html[data-paused="true"] *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
 /* Hide scrollbar chrome on horizontal chip rails */
 .no-scrollbar {
   scrollbar-width: none;

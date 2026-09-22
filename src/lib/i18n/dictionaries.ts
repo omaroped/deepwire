@@ -23,6 +23,7 @@ export interface Dictionary {
     tilt: string;
     play: string;
     pause: string;
+    resume: string;
     restart: string;
     speed: string;
     step: string;
@@ -295,6 +296,7 @@ const ar: Dictionary = {
     tilt: "تمييل",
     play: "تشغيل",
     pause: "إيقاف مؤقت",
+    resume: "استئناف الحركة",
     restart: "من البداية",
     speed: "السرعة",
     step: "خطوة",
@@ -568,6 +570,7 @@ const en: Dictionary = {
     tilt: "Tilt",
     play: "Play",
     pause: "Pause",
+    resume: "Resume animations",
     restart: "Restart",
     speed: "Speed",
     step: "step",

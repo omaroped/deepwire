@@ -12,6 +12,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, X, Clock, BarChart3, Sparkles } from "lucide-react";
 import { dict as getDict } from "@/lib/i18n/dictionaries";
+import { PauseButton } from "@/components/platform/pause-control";
 import { useLangStore, useProgressStore, useSettingsStore, useQuizStore } from "@/stores/platform";
 import { useAnalyticsStore } from "@/stores/analytics";
 import { useConceptAssets } from "@/components/animations/lazy-registry";
@@ -38,6 +39,7 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
   const markSeen = useProgressStore((s) => s.markSeen);
   const seen = useProgressStore((s) => s.seen);
   const settings = useSettingsStore();
+  const paused = useSettingsStore((s) => s.paused);
   const recordBest = useQuizStore((s) => s.recordBest);
   const best = useQuizStore((s) => s.best[conceptId]);
   const recordConceptOpen = useAnalyticsStore((s) => s.recordConceptOpen);
@@ -66,6 +68,12 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
   useEffect(() => {
     if (initialStep && initialStep > 0 && steps.length > 0) player.actions.seekStep(initialStep - 1);
   }, [conceptId, initialStep, steps.length, player.actions]);
+
+  /* Q1.1: when the global pause is on, a lesson must not keep auto-advancing
+     steps — the player stops while the pause setting is active */
+  useEffect(() => {
+    if (paused) player.actions.pause();
+  }, [paused, player.actions]);
 
   /* mark seen on open (M27 concept-open semantics) + M82 open count */
   useEffect(() => {
@@ -222,6 +230,7 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
             <h1 className="truncate font-serif text-lg font-bold text-[var(--ink)] sm:text-xl">{localeContent.title}</h1>
             {seen[conceptId] ? <Sparkles className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-label={d.common.completed} /> : null}
           </div>
+          <PauseButton />
           <button
             onClick={onClose}
             aria-label={d.common.close}

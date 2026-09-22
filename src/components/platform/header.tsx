@@ -11,6 +11,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Menu, Sun, Moon, Languages, Lock, Cpu, Bot, Network, Code2, Plane, X, Search, BookOpenText, FlaskConical, ChevronDown, BarChart3 } from "lucide-react";
 import { dict as getDict } from "@/lib/i18n/dictionaries";
+import { PauseButton } from "@/components/platform/pause-control";
 import { MODULES, MODULE_IDS, moduleSequence } from "@/content/modules";
 import { useLangStore, useThemeStore, useProgressStore, type ModuleId } from "@/stores/platform";
 import { LAB_METAS } from "@/lib/playground/meta";
@@ -228,6 +229,9 @@ export function Header({
             analytics) collapse below sm because the mobile drawer carries
             them all; the row stays 18px inside the 390px frame */}
         <div className="ms-auto flex items-center gap-1 sm:gap-1.5 lg:ms-0 lg:gap-1">
+          {/* Q1.1: pause control lives in the header toggles row — never
+              position:fixed, so it cannot cover the overlay close */}
+          <PauseButton />
           {/* M77/M85: playgrounds trigger (hand-rolled menu) */}
           <LabsMenu lang={lang} menuTitle={d.labs.menuTitle} menuDesc={d.labs.menuDesc} onOpenLab={onOpenLab} />
           {/* M28: search & command palette trigger (drawer carries it < sm) */}

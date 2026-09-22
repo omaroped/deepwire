@@ -160,10 +160,12 @@ interface SettingsState {
   tiltHintDismissed: boolean;
   defaultSpeed: number; // 0.5–2
   defaultMode: PlaybackMode;
+  paused: boolean;
   dismissCameraHint: () => void;
   dismissTiltHint: () => void;
   setDefaultSpeed: (s: number) => void;
   setDefaultMode: (m: PlaybackMode) => void;
+  setPaused: (paused: boolean) => void;
 }
 
 function validSpeed(s: unknown): number {
@@ -179,11 +181,13 @@ export const useSettingsStore = create<SettingsState>()(
       cameraHintDismissed: false,
       tiltHintDismissed: false,
       defaultSpeed: 1,
-      defaultMode: "guided",
+      defaultMode: "guided" as PlaybackMode,
+      paused: false,
       dismissCameraHint: () => set({ cameraHintDismissed: true }),
       dismissTiltHint: () => set({ tiltHintDismissed: true }),
       setDefaultSpeed: (defaultSpeed) => set({ defaultSpeed: validSpeed(defaultSpeed) }),
       setDefaultMode: (defaultMode) => set({ defaultMode: validMode(defaultMode) }),
+      setPaused: (paused) => set({ paused }),
     }),
     {
       name: "deepwire-settings-v1",

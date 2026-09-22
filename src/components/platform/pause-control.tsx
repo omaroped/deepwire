@@ -1,66 +1,112 @@
 "use client";
 
 /* ============================================================
-   S359 — the global "Pause animations" control (WCAG 2.2.2 Level A):
-   a header/settings toggle + the `p` shortcut that pauses EVERY SMIL
-   clock and every framer/JS animation via a body class. The design
-   token `--dw-paused` gates the CSS transitions; the SMIL clocks use
-   pauseAnimations/unpauseAnimations on all svg roots. Persistence via
-   the settings store key (deepwire-settings-v1 — no new storage key;
-   the S237 inventory stays complete).
+   Global pause system (WCAG 2.2.2 Level A).
+
+   PauseProvider (mount once, wraps the app):
+   - owns the SMIL clock: pause/unpause every SVG present, and via a
+     MutationObserver every SVG mounted LATER (a concept opened after
+     the toggle animates no more).
+   - sets <html data-paused> which globals.css reads to freeze CSS
+     animations and transitions.
+   - wraps the tree in framer-motion's MotionConfig so reduced motion
+     ("always" while paused, "user" otherwise) applies to every motion
+     element without touching scene code.
+   - the `p` shortcut is ignored while focus sits in any text entry
+     surface (input, textarea, select, contenteditable, .monaco-editor).
+
+   PauseButton (rendered inside the home header toggles row and the
+   concept overlay header row — never position:fixed, so it can never
+   cover the overlay close button): lucide Pause/Play glyphs,
+   single-language aria-label, state from the settings store
+   (deepwire-settings-v1 — no direct localStorage writes).
    ============================================================ */
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { MotionConfig } from "framer-motion";
+import { Pause, Play } from "lucide-react";
+import { useSettingsStore, useLangStore } from "@/stores/platform";
+import { dict } from "@/lib/i18n/dictionaries";
 
-const KEY = "dw-paused";
+const PAUSE_SELECTOR = "input, textarea, select, [contenteditable], .monaco-editor";
 
-export function PauseControl() {
-  const [paused, setPaused] = useState(false);
+function applySmilPause(on: boolean, root: ParentNode = document) {
+  const svgs = root.querySelectorAll("svg");
+  for (const svg of svgs) {
+    try {
+      if (on) (svg as SVGSVGElement).pauseAnimations();
+      else (svg as SVGSVGElement).unpauseAnimations();
+    } catch {
+      /* SVG without SMIL clock — nothing to pause */
+    }
+  }
+}
 
+export function PauseProvider({ children }: { children?: React.ReactNode }) {
+  const paused = useSettingsStore((s) => s.paused);
+
+  /* <html data-paused> + SMIL clocks + future SVGs */
   useEffect(() => {
-    const saved = window.localStorage.getItem("deepwire-settings-v1");
-    let initial = false;
-    try { initial = Boolean(JSON.parse(saved ?? "{}").state?.[KEY]); } catch {}
-    setPaused(initial);
-    document.documentElement.dataset.paused = String(initial);
-    const apply = (on: boolean) => {
-      for (const svg of document.querySelectorAll("svg")) {
-        try { on ? svg.pauseAnimations() : svg.unpauseAnimations(); } catch { /* no SMIL inside */ }
+    document.documentElement.dataset.paused = String(paused);
+    applySmilPause(paused);
+
+    if (!paused) return;
+
+    const observer = new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (node.nodeType !== Node.ELEMENT_NODE) continue;
+          const el = node as Element;
+          if (el.tagName === "svg") {
+            try {
+              (el as SVGSVGElement).pauseAnimations();
+            } catch {
+              /* no SMIL */
+            }
+          } else if (el.querySelector?.("svg")) {
+            applySmilPause(true, el);
+          }
+        }
       }
-    };
-    apply(initial);
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [paused]);
+
+  /* `p` shortcut — inert inside any text entry surface */
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.key === "p" || e.key === "P") && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        setPaused((v) => {
-          const next = !v;
-          document.documentElement.dataset.paused = String(next);
-          apply(next);
-          try {
-            const raw = window.localStorage.getItem("deepwire-settings-v1");
-            const doc = raw ? JSON.parse(raw) : { state: {} };
-            doc.state = doc.state ?? {};
-            doc.state[KEY] = next;
-            window.localStorage.setItem("deepwire-settings-v1", JSON.stringify(doc));
-          } catch {}
-          return next;
-        });
-      }
+      if (e.key !== "p" && e.key !== "P") return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const active = document.activeElement;
+      if (active && active.closest(PAUSE_SELECTOR)) return;
+      const setPaused = useSettingsStore.getState().setPaused;
+      setPaused(!useSettingsStore.getState().paused);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  return <MotionConfig reducedMotion={paused ? "always" : "user"}>{children}</MotionConfig>;
+}
+
+export function PauseButton({ className }: { className?: string }) {
+  const paused = useSettingsStore((s) => s.paused);
+  const setPaused = useSettingsStore((s) => s.setPaused);
+  const lang = useLangStore((s) => s.lang);
+  const d = dict(lang);
+
   return (
     <button
-      onClick={() => {
-        const ev = new KeyboardEvent("keydown", { key: "p" });
-        window.dispatchEvent(ev);
-      }}
-      data-paused={paused}
-      aria-label={paused ? "استئناف الحركة · Resume animations" : "إيقاف الحركة مؤقتًا · Pause animations"}
-      style={{ position: "fixed", top: 12, insetInlineEnd: 12, zIndex: 62, font: "inherit", fontSize: 12, padding: "6px 10px", borderRadius: 8, border: "1px solid var(--line, #ddd)", background: "var(--surface, #fff)", color: "var(--ink, #222)", cursor: "pointer" }}
+      onClick={() => setPaused(!paused)}
+      aria-pressed={paused}
+      aria-label={paused ? d.common.resume : d.common.pause}
+      className={
+        className ??
+        "grid h-10 w-10 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+      }
     >
-      {paused ? "▶" : "⏸"}
+      {paused ? <Play className="h-[18px] w-[18px]" aria-hidden="true" /> : <Pause className="h-[18px] w-[18px]" aria-hidden="true" />}
     </button>
   );
 }

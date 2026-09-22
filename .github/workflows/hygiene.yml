@@ -43,6 +43,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           CUTOFF=$(date -d '14 days ago' --iso-8601=seconds)
+          # shellcheck disable=SC2016
           gh cache list --repo "$REPO" --json id,lastAccessedAt,key \
             --jq --arg cutoff "$CUTOFF" \
             '.[] | select(.lastAccessedAt < $cutoff) | "\(.id) \(.key)"' > stale.txt

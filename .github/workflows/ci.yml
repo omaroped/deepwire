@@ -612,7 +612,8 @@ jobs:
             FLAGS="$FLAGS --sampled"
           fi
           echo "audit flags: $FLAGS"
-          # shellcheck disable=SC2086 — FLAGS is word-split on purpose
+          # shellcheck disable=SC2086
+          # FLAGS is word-split on purpose
           node tests/audit/run-audit.mjs $FLAGS
 
       - name: Upload audit reports (shard ${{ matrix.shard }})
@@ -1160,10 +1161,10 @@ jobs:
           NEEDS_JSON: ${{ toJSON(needs) }}
         run: |
           node scripts/gate-summary.mjs \
-            --dir gate-reports \
-            --needs "$NEEDS_JSON" \
-            --artifacts-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}#artifacts" \
-            --out comment.md
+            --dir=gate-reports \
+            --needs="$NEEDS_JSON" \
+            --artifacts-url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}#artifacts" \
+            --out=comment.md
           cat comment.md
 
       # S138 — free CI-cost trending: every run appends its per-gate

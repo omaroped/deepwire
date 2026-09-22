@@ -860,3 +860,16 @@ Work Log:
 
 Stage Summary:
 - Two CI defects fixed in one leg: the S165 audit-merge pattern pair, and the visual goldens re-certified at HEAD with the promotion ledger documenting why. The CI chain that has never been green on main now has every known defect addressed.
+
+---
+Task ID: CI-REPAIR-2
+Agent: main (Super Z)
+Task: Second CI run (004b714) — audit-merge still failing, visual cancelled at its timeout; fix both.
+
+Work Log:
+- audit-merge: the pattern fix WORKED (shard 3's report was found — the leading-dash defect is gone), but only ONE of the FOUR same-named artifacts downloaded: actions/download-artifact v4 dedupes by NAME, and all four shards were uploading `-audit-reports--1`. The upload comment's `{shard}` suffix was never actually applied to the name. FIX: upload name gains `-shard-${{ matrix.shard }}` (the suffix the comment always promised); downloader pattern gains `-shard-*` with merge-multiple (report dirs are shard-indexed `audit-<ts>-s<i>of4-<sha>-<result>`, so folding cannot collide).
+- visual: CANCELLED — capture completed ALL 2,232 frames with 0 errors (11:21→12:01, exactly 40:00 wall clock = the job's timeout-minutes hit mid-diff; runner contention with the 4 audit shards stretched capture from 34min to 40min). FIX: timeout-minutes 40 → 60 with the reason in a comment.
+- The remaining unknown for the next run: the visual DIFF verdict itself (re-certified goldens vs runner rendering) — first run it will actually complete.
+
+Stage Summary:
+- Every defect in the CI chain now has a named fix; the next run is the first where all 13 jobs can plausibly go green end-to-end.

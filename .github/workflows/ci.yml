@@ -633,7 +633,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (S141 pin)
         with:
-          name: ${{ env.PR_CTX }}-audit-reports--${{ github.run_attempt }} # S165 {pr}-{gate}-{attempt}${{ matrix.shard }}
+          name: ${{ env.PR_CTX }}-audit-reports--${{ github.run_attempt }}-shard-${{ matrix.shard }} # S165 {pr}-{gate}-{attempt}{shard} — the shard suffix the comment always promised; v4 dedupes same-named artifacts on download, so 4 shards uploading ONE name silently collapse to 1
           path: tests/audit/reports/
           retention-days: 90
 
@@ -700,7 +700,7 @@ jobs:
       - name: Download all shard reports
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0 (S141 pin)
         with:
-          pattern: ${{ env.PR_CTX }}-audit-reports--${{ github.run_attempt }} # S165 pair — mirrors the upload name exactly (the bare 'audit-reports-*' pattern could never match the leading-dash name PR_CTX='' produces)
+          pattern: ${{ env.PR_CTX }}-audit-reports--${{ github.run_attempt }}-shard-* # S165 pair — matches all four shard-suffixed uploads; merge-multiple folds them (report dirs are shard-indexed, no collisions)
           path: tests/audit/reports
           merge-multiple: true
 
@@ -1069,7 +1069,7 @@ jobs:
   visual:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60 # 40 was hit mid-diff when runner contention with the 4 audit shards stretched the capture past 34min — capture alone is 2,232 frames; the diff phase needs its own headroom
     steps:
       - name: "⏱ clock (S133)"
         id: clock

@@ -1,0 +1,62 @@
+# Monitoring runbook (S246–S254)
+
+> One file, sectioned per step. The reads: every alert carries a runbook
+> permalink; every threshold has a why; the tone is 90-day-outage calm (S248).
+
+## S246 — Dashboards (queries on the ONE log shape)
+
+Four panels, all reading `{t,kind,route,status,ms,provider,fallback}` lines:
+1. **Tutor health**: fallback rate = `fallback:true / total` (green <5%),
+   p50/p95 `ms` by provider, 429 count (S226 hitting = abuse or popularity).
+2. **Spend/day**: token estimates summed per day (S227) against the cap —
+   the chart IS the budget conversation.
+3. **Feedback volume**: rows by category/day — a spike in `overlap` = a
+   broken scene shipped.
+4. **Health probe**: /api/health verdict + sha drift (a monitor seeing a
+   SHA it does not recognize = a deploy nobody logged).
+Panels are implemented as log-drain queries (S275); until the drain exists,
+the same greps run against Vercel runtime logs by hand.
+
+## S247 — Alert rules + on-call (the operator is Gorg)
+
+| alert | threshold | why | runbook |
+|---|---|---|---|
+| health down | 2 consecutive /api/health fails ≥30s apart | one fail is a network blip; two is a machine | deploy-runbook.md §S201 (rollback) |
+| fallback rate >25% for 30 min | provider outage or key death | learners get answers but degraded | provider-key rotation (S277) |
+| 429 burst | >100 distinct IPs in 10 min | abuse or a viral link | api-guard caps + S274 store |
+| spend ≥80% of daily cap | S227 counter | the meter talking BEFORE the learner notices | raise cap consciously or let fallback answer |
+| nightly red (product) | S184 index RED row | a real regression shipped | DISCOVERED.md + the failing gate's report |
+Every alert names its runbook page INSIDE the alert body — an on-call who
+must hunt for the runbook is an on-call who improvises.
+
+## S248 — The public status page (optional, voice matters)
+
+- A minimal status.example page fed by the health monitor: green/degraded/
+  down + one line in AR and EN. 90-day-outage calm: no exclamation marks,
+  no ETA promises you cannot keep, updates on a stated cadence ("next
+  update in 30 min") even when the update is "still investigating".
+- Solo-operator honesty: it is OPTIONAL until there are learners to inform
+  (S279 stage 1); the decision and the template live here so starting it
+  costs an hour, not a debate.
+
+## S249 — Probe design respects the system
+
+- Continuous (every 5 min): `/api/health` 200 + home 200 + ONE concept URL
+  200 with a crawler-identity UA (no JS) — the cheapest checks that cover
+  the most likely failures.
+- NEVER: the audit probe with real states (that is the nightly's job), the
+  tutor with real questions (spend law S227), or any request pattern a
+  learner would not produce.
+- The probe identifies itself (`User-Agent: deepwire-monitor/1.0`) so its
+  noise is filterable in every log query.
+
+## S250 — The anti-flap ladder + maintenance windows
+
+- Alerts escalate on a LADDER, not a trigger: 2 fails in 5 min → page;
+  3 fails → page + status page degraded; 20 min of red → incident note.
+  The ladder kills the 3 a.m. page for a blip that self-heals at 3:04.
+- Retries come from a SECOND region (a second probe point, not the same
+  box retrying through the same dead path).
+- Maintenance windows are ANNOUNCED on the status page with start/end and
+  suppressed in the alert rules (planned work must not page the person
+  doing it).

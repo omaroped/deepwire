@@ -1,10 +1,15 @@
 {
   "type": "audit",
-  "dir": "canonical/701205c",
-  "commit": "4a9f4c606d20a997a741327edb9ed2dcfc2d43a4",
-  "shard": null,
-  "states": 296,
+  "dir": "audit-20260922-001621-s3of9-b0156a7-pass",
+  "commit": "b0156a7b202a8b8c517b00f8ad6cad039067a168",
+  "shard": {
+    "index": 3,
+    "total": 9,
+    "concepts": 6,
+    "of": 62
+  },
+  "states": 824,
   "violations": 0,
-  "durationSec": 157.1,
-  "generatedAt": "2026-09-21T17:31:16.777Z"
+  "durationSec": 574.7,
+  "generatedAt": "2026-09-22T00:16:21.606Z"
 }

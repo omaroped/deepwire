@@ -913,3 +913,15 @@ Work Log:
 
 Stage Summary:
 - The next run is the first where the contracts gate actually RUNS (4 module jobs) — the full 17-job graph can close green end-to-end for the first time.
+
+---
+Task ID: CI-CLOSE
+Agent: main (Super Z)
+Task: Run 6 (5bf699d) — final verification and close.
+
+Work Log:
+- 17/17 jobs SUCCESS, run conclusion SUCCESS — the first fully-green CI run in the repository's history, including the contracts gate's first-ever execution (4 module jobs, all clauses green).
+- Full job roster green: static, build, scanners, bundle-budget, labs, offline, audit ×4, audit-merge (first time), contracts ×4 (first time), visual (first time), summary.
+
+Stage Summary:
+- The CI chain marked "never green on main" since S165 is closed. 285/1000 steps = 28.5% (S303 + S304 closed this session; the CI-repair legs close the S165-era infrastructure defects, not new step numbers).

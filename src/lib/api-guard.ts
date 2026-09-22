@@ -92,3 +92,30 @@ export async function assertJsonBody<T>(
   }
   return { ok: true, value: v.value, respond: null };
 }
+
+/* ---------- S244: the one structured-log shape ----------
+ * Every server surface logs ONE JSON shape: { kind, route, status, ms, …ctx }.
+ * Grep-able, drain-ready (S275), and the dashboards (S246) read the same shape.
+ */
+export function logEvent(fields: {
+  kind: string;
+  route: string;
+  status: number;
+  ms?: number;
+  provider?: string;
+  fallback?: boolean;
+  extra?: Record<string, unknown>;
+}): void {
+  console.log(
+    JSON.stringify({
+      t: new Date().toISOString(),
+      kind: fields.kind,
+      route: fields.route,
+      status: fields.status,
+      ms: fields.ms ?? null,
+      provider: fields.provider ?? null,
+      fallback: fields.fallback ?? null,
+      ...(fields.extra ?? {}),
+    })
+  );
+}

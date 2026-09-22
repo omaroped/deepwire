@@ -9,9 +9,9 @@
 ## 📡 Live Status & Instructions
 
 * **Current Active Phase:** Phase Q1 (Quick Wins for Learners)
-* **Current Active Task:** Q1.3 (Terms banner: single-language, compact, never overlaps controls; FABs hide while shown)
-* **Last Verified Task:** Q1.2 (`1783591` - **PASS**)
-* **Active Directive:** Execute Q1.3 through Q1.10. Generate contact sheets under `docs/evidence/Q1.<id>/` for any visual changes.
+* **Current Active Task:** Q1.4 (Touch-aware camera hint: pointer: coarse, touch strings, pinch/drag)
+* **Last Verified Task:** Q1.3 (`a636161` - **PASS**)
+* **Active Directive:** Execute Q1.4 through Q1.10. Generate contact sheets under `docs/evidence/Q1.<id>/` for any visual changes.
 
 ---
 
@@ -26,7 +26,8 @@
 | 2026-09-23 01:16 | Q0.5 | `e87a1a9` | **PASS** | Speculative ops/legal/retros/drills moved to `docs/archive/`; `docs/README.md` index created; script paths updated cleanly. |
 | 2026-09-23 01:18 | Q0.6 | `4effe99` | **PASS** | `.gitmessage` template installed; `commit-msg` hook configured rejecting subjects > 72 chars. Phase Q0 complete! Cleared for Phase Q1. |
 | 2026-09-23 01:40 | Q1.1 | `50b8cc3` | **PASS** | Pause control rewrite verified. Visual inspection of `home-ar-390.png`, `overlay-ar-390.png`, `overlay-ar-1440.png` confirmed zero collision with nav/close buttons; Lucide `(▷)` / `(||)` cleanly integrated; 11/11 tests pass. |
-| 2026-09-23 01:42 | Q1.2 | `1783591` | **PASS** | EN leak eliminated: module chip accurately localizes (`Robotics` in EN, `الروبوتات` in AR). Verified on `overlay-en-390.png` and `overlay-en-1440.png`. Cleared for Q1.3. |
+| 2026-09-23 01:42 | Q1.2 | `1783591` | **PASS** | EN leak eliminated: module chip accurately localizes (`Robotics` in EN, `الروبوتات` in AR). Verified on `overlay-en-390.png` and `overlay-en-1440.png`. |
+| 2026-09-23 01:50 | Q1.3 | `a636161` | **PASS** | Terms banner single-language & compact; zero overlap verified on `terms-ar-390.png` and `terms-en-390.png`. FABs hide cleanly while banner active. Cleared for Q1.4. |
 
 ---
 

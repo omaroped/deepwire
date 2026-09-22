@@ -175,30 +175,31 @@ function StepGrowShrink({ labels: L }: { labels: PyListsLabels }) {
 
       {/* before: 3 items */}
       <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <Shelf x={330} y={190} items={FRUITS} showIndexes={false} />
-        <Lbl x={318} y={190} size={11} fill="var(--ink-2)" anchor="end">
+        <Shelf x={310} y={170} items={FRUITS} showIndexes={false} />
+        <Lbl x={290} y={170} size={12} fill="var(--ink-2)" anchor="end">
           len 3
         </Lbl>
       </motion.g>
 
       {/* append lands "سكر" at the end */}
       <motion.g initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, ...EASE }}>
-        <Chip x={560} y={120} label={`${L.appendChip}("سكر")`} color={GREEN} fontSize={11} h={26} w={190} />
-        <path d="M 640 132 C 680 150 690 172 660 184" fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="5 4" />
-        <Shelf x={330} y={300} items={[...FRUITS, "سكر"]} showIndexes={false} highlight={3} />
-        <Lbl x={318} y={300} size={11} fill={GREEN} anchor="end">
+        <Chip x={520} y={115} label={`${L.appendChip}("سكر")`} color={GREEN} fontSize={12} h={26} w={180} />
+        <path d="M 610 128 C 660 145 670 230 630 250" fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="5 4" />
+        <Shelf x={310} y={270} items={[...FRUITS, "سكر"]} showIndexes={false} highlight={3} />
+        <Lbl x={290} y={270} size={12} fill={GREEN} anchor="end">
           len 4
         </Lbl>
       </motion.g>
 
       {/* pop lifts the last one */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5, ...EASE }}>
-        <Chip x={560} y={420} label={`${L.popChip}() → "سكر"`} color={AMBER} fontSize={11} h={26} w={190} />
-        <path d="M 470 350 C 460 380 480 400 520 408" fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray="5 4" />
-        <Shelf x={330} y={400} items={FRUITS} showIndexes={false} />
-        <Lbl x={318} y={400} size={11} fill={AMBER} anchor="end">
+        <Shelf x={310} y={375} items={FRUITS} showIndexes={false} />
+        <Lbl x={290} y={375} size={12} fill={AMBER} anchor="end">
           len 3
         </Lbl>
+        <Chip x={670} y={375} label={`${L.popChip}() → "سكر"`} color={AMBER} fontSize={12} h={28} w={180} />
+        <path d="M 605 375 L 660 375" fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray="5 4" />
+        <path d="M 660 370 L 670 375 L 660 380 Z" fill={AMBER} />
       </motion.g>
     </motion.g>
   );

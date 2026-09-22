@@ -120,10 +120,10 @@ function StepDefinition({ labels }: { labels: Record<string, string> }) {
           <line x1={p.x} y1={p.y + 96} x2={480} y2={228} stroke={p.color} strokeWidth={1.2} strokeDasharray="3 5" opacity={0.6} />
         </motion.g>
       ))}
-      <Lbl x={480} y={420} size={15} fill="var(--ink-2)">
+      <Lbl x={480} y={356} size={14} fill="var(--ink-2)">
         {labels.definitionHint}
       </Lbl>
-      <Note x={270} y={440} w={420} title={labels.definitionTitle} lines={[labels.definitionText]} color="var(--mod-robotics)" />
+      <Note x={240} y={382} w={480} title={labels.definitionTitle} lines={[labels.definitionText]} color="var(--mod-robotics)" />
     </motion.g>
   );
 }

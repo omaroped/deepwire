@@ -336,6 +336,13 @@ html[data-paused="true"] *::after {
   scroll-behavior: auto !important;
 }
 
+/* Terms notice is up (Q1.3): floating FABs hide while the consent bar
+   shows, so nothing floats over the notice or the player controls. */
+html[data-terms="1"] [data-feedback-fab],
+html[data-terms="1"] [data-tutor-fab] {
+  display: none;
+}
+
 /* Hide scrollbar chrome on horizontal chip rails */
 .no-scrollbar {
   scrollbar-width: none;

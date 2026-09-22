@@ -32,6 +32,11 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: false,
   },
   reactStrictMode: false,
+  /* Q1.3 test determinism: the Next 16 dev-tools badge renders a portal
+   * that intercepts pointer events over bottom-edge controls, so Playwright
+   * clicks in dev mode land on the badge instead of the UI. Dev-only;
+   * production builds are unaffected. */
+  devIndicators: false,
 };
 
 export default nextConfig;

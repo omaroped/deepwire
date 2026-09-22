@@ -24,6 +24,8 @@ export interface Dictionary {
     play: string;
     pause: string;
     resume: string;
+    termsNotice: string;
+    termsAccept: string;
     restart: string;
     speed: string;
     step: string;
@@ -297,6 +299,8 @@ const ar: Dictionary = {
     play: "تشغيل",
     pause: "إيقاف مؤقت",
     resume: "استئناف الحركة",
+    termsNotice: "بمتابعة استخدامك فأنت توافق على شروط الاستخدام وسياسة الخصوصية",
+    termsAccept: "موافق",
     restart: "من البداية",
     speed: "السرعة",
     step: "خطوة",
@@ -571,6 +575,8 @@ const en: Dictionary = {
     play: "Play",
     pause: "Pause",
     resume: "Resume animations",
+    termsNotice: "By continuing you accept the Terms & Privacy Policy",
+    termsAccept: "OK",
     restart: "Restart",
     speed: "Speed",
     step: "step",

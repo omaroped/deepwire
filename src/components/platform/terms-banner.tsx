@@ -1,18 +1,23 @@
 "use client";
 
 /* ============================================================
-   S263 — the terms-acceptance flow.
- *
- * A slim beta banner: AR/EN one-liner + links, accepted ONCE per
- * version. The accepted terms HASH is stored locally
- * (deepwire-terms-v1); a changed hash → the banner returns
- * (re-acceptance on material change, the S257 clause). No server
- * call — acceptance is a LOCAL fact, matching the local-first law.
- * The hash is computed from the shipped terms TEXT (a constant in
- * this file, not a network fetch — the banner works offline).
- * ============================================================ */
+   S263 — the terms-acceptance flow (compact single-language bar).
+
+   A slim consent-by-continuing notice: one line in the CURRENT
+   language (never bilingual — R8.5), accepted ONCE per version.
+   The accepted terms HASH is stored locally (deepwire-terms-v1);
+   a changed hash → the banner returns (re-acceptance on material
+   change, the S257 clause). No server call — acceptance is a LOCAL
+   fact, matching the local-first law.
+
+   While visible it sets <html data-terms="1">; globals.css hides
+   the floating FABs so nothing floats over the notice or the
+   controls (Q1.3 — audit 4.8: the banner used to block controls).
+   ============================================================ */
 
 import { useEffect, useState } from "react";
+import { useLangStore } from "@/stores/platform";
+import { dict } from "@/lib/i18n/dictionaries";
 
 const TERMS_KEY = "deepwire-terms-v1";
 
@@ -26,18 +31,28 @@ type TermsStore = { version: string; hash: string; acceptedAt: string };
 
 export function TermsBanner() {
   const [visible, setVisible] = useState(false);
+  const lang = useLangStore((s) => s.lang);
+  const d = dict(lang);
 
   useEffect(() => {
+    let show = true;
     try {
       const raw = window.localStorage.getItem(TERMS_KEY);
       const saved = raw ? (JSON.parse(raw) as TermsStore) : null;
-      if (!saved || saved.version !== TERMS_VERSION || saved.hash !== TERMS_HASH) {
-        setVisible(true);
-      }
+      show = !saved || saved.version !== TERMS_VERSION || saved.hash !== TERMS_HASH;
     } catch {
-      setVisible(true); // storage blocked: show the banner, stay silent on decline
+      show = true; // storage blocked: show the banner, stay silent on decline
     }
+    setVisible(show);
   }, []);
+
+  /* signal for CSS: hide floating FABs while the notice is up */
+  useEffect(() => {
+    document.documentElement.dataset.terms = visible ? "1" : "0";
+    return () => {
+      delete document.documentElement.dataset.terms;
+    };
+  }, [visible]);
 
   const accept = () => {
     const record: TermsStore = { version: TERMS_VERSION, hash: TERMS_HASH, acceptedAt: new Date().toISOString() };
@@ -53,13 +68,42 @@ export function TermsBanner() {
   if (!visible) return null;
 
   return (
-    <div role="region" aria-label="terms-banner" style={{ position: "fixed", bottom: 0, insetInline: 0, zIndex: 65, background: "var(--surface, #fff)", borderTop: "1px solid var(--line, #ddd)", padding: "10px 16px", display: "flex", gap: 12, alignItems: "center", justifyContent: "center", flexWrap: "wrap", font: "inherit" }}>
-      <span style={{ color: "var(--ink, #222)", fontSize: 13 }}>
-        بمتابعة استخدامك فأنت توافق على شروط الاستخدام وسياسة الخصوصية ·
-        {" "}By continuing you accept the Terms &amp; Privacy Policy
-      </span>
-      <button onClick={accept} style={{ font: "inherit", fontSize: 13, cursor: "pointer", border: "none", background: "var(--accent, #3E7CB1)", color: "#fff", borderRadius: 8, padding: "6px 14px" }}>
-        موافق · OK
+    <div
+      role="region"
+      aria-label={lang === "ar" ? "إشعار الشروط" : "terms notice"}
+      dir={lang === "ar" ? "rtl" : "ltr"}
+      style={{
+        position: "fixed",
+        bottom: 0,
+        insetInline: 0,
+        zIndex: 65,
+        background: "var(--surface, #fff)",
+        borderTop: "1px solid var(--line, #ddd)",
+        padding: "8px 14px",
+        display: "flex",
+        gap: 10,
+        alignItems: "center",
+        justifyContent: "center",
+        font: "inherit",
+      }}
+    >
+      <span style={{ color: "var(--ink, #222)", fontSize: 12, lineHeight: 1.6 }}>{d.common.termsNotice}</span>
+      <button
+        onClick={accept}
+        style={{
+          font: "inherit",
+          fontSize: 12,
+          fontWeight: 700,
+          cursor: "pointer",
+          border: "none",
+          background: "var(--accent, #3E7CB1)",
+          color: "#fff",
+          borderRadius: 8,
+          padding: "5px 12px",
+          flexShrink: 0,
+        }}
+      >
+        {d.common.termsAccept}
       </button>
     </div>
   );

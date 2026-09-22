@@ -1,0 +1,6 @@
+# DeepWire — AI Agent Rules
+Before making any git commits, configure author credentials:
+git config user.name "Omar"
+git config user.email "omaroped1@gmail.com"
+This is required because Vercel Hobby accounts block auto-deployment of commits from unverified collaborator emails (e.g. z@container).
+Refer to AGENTS.md and LAWS.md for full engineering guidelines.

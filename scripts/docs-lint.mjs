@@ -47,6 +47,7 @@ const ALLOWLIST = [
   { file: /^docs\/(COVERAGE\.md|STATUS\.generated\.md|counts\.json|drills\.md)$/, reason: "generated or drill log" },
   { file: /^docs\/plan\//, reason: "plan/progress/discovered ledgers quote historical states" },
   { file: /^docs\/adr\//, reason: "ADRs are immutable records of context at decision time" },
+  { file: /^docs\/animation-playbook\.md$/, reason: "S287 working copy of the plan's Appendix A — statuses and historical counts are the point; the plan file remains the source" },
   { file: /^(worklog\.md|download\/|upload\/|tests\/|contracts\/)/, reason: "ledger/data/transfer artifacts" },
   { file: /^\.github\/workflows\/ci\.yml$/, line: null, reason: "(unused — ci.yml fixed in S025)" },
 ];

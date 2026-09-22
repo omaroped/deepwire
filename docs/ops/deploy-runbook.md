@@ -15,7 +15,7 @@
    start) → deployment summary → runtime logs tab pinned during the smoke.
 4. **Post-deploy smoke (from the prod URL):** `AUDIT_BASE_URL=https://<domain>
    node scripts/live-verify.mjs` — the same 9 checks, now the wire truth.
-   Then the S204 parity smoke: 5 concepts × 2 languages × paper/terminal on prod.
+   Then the S204 parity smoke: a 5-concept sample × 2 languages × paper/terminal on prod.
 5. **Record:** paste the deployment URL + buildId into
    `deploy-evidence/<buildId>.md` (S198's file grows a prod row).
 6. **The war-room log:** anything surprising gets a DISCOVERED.md row the same

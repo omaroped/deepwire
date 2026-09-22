@@ -23,3 +23,5 @@
 1. NO FALSE GEOMETRY — joints on true pivots, nothing stabs through floors, IK math before shipping.
 2. NO UNREADABLE LABELS — horizontal, ≥12px (titles ≥16px), contrast ≥4.5:1, never clipped.
 3. NO MEANINGLESS MOTION — every moving element maps to a named concept.
+
+- **Read first (animation work):** docs/animation-playbook.md — the motion constitution (S287). A new scene starts there, not at the keyboard.

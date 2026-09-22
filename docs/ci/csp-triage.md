@@ -27,7 +27,7 @@ a violation arrives (docs/ci/nightly + /api/csp-report JSON lines)
 1. One week of Report-Only with ZERO unexplained product violations.
 2. The flip PR: `Content-Security-Policy-Report-Only` → `Content-Security-Policy`
    (single header edit in vercel.json), description links the triage table.
-3. The Playwright walk BEFORE merge (needs the remote, S041): home → 3 concepts
+3. The Playwright walk BEFORE merge (needs the remote, S041): home → a 3-concept sample
    (one per mode) → lab → palette → glossary → settings, asserting zero console
    CSP reports on enforced policy across paper/terminal × ar/en.
 4. Rollback = revert one line; the Report-Only header returns.

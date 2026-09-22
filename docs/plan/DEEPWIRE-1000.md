@@ -540,7 +540,7 @@
 
 **3A · Publish the constitution (S287–S292)**
 
-- [ ] **S287** [ANIM] 🤖 S — **Publish the Playbook:** Appendix A → `docs/animation-playbook.md`; AGENTS.md "read first" line. ✅ Linked from `adding-a-module.md`.
+- [x] **S287** [ANIM] 🤖 S — **Publish the Playbook:** Appendix A → `docs/animation-playbook.md`; AGENTS.md "read first" line. ✅ Linked from `adding-a-module.md`.
 - [ ] **S288** [ANIM] 🤖 M — **Detector inventory:** for each Appendix-B defect class confirm a detector exists *and* runs in `gates:fast`/CI; missing ones become DISCOVERED steps. ✅ Table in `docs/plan/MISTAKES.md`.
 - [ ] **S289** [ANIM] 🤖 M — **Spec the three new motion gates first** (`docs/motion-quality-gates.md`): each gets the defect class *and the historical bug it would have caught*, the math, the pass criterion, and a worked example on one known-good loop and one known-bad (the keyTimes-mismatch ripple). Readers verify understanding against the worked case. ✅ Spec committed before any gate code.
 - [ ] **S290** [ANIM] 🤖 M — **Fixtures-before-trust (the meta-gate).** Every new gate ships with a deliberately-broken fixture that must fail it (`tests/audit/fixtures/broken/`); CI asserts each broken fixture fails its gate. A gate that has never failed at something broken has never proven it can fail at all. ✅ Meta-gate job green.

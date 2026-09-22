@@ -1,0 +1,31 @@
+{
+  "generatedAt": "ratchet",
+  "count": 25,
+  "entries": [
+    "src/content/networking/http-https.ts:16 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/content/networking/http-https.ts:61 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/content/networking/http-https.ts:108 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/content/networking/http-https.ts:145 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/content/quizzes/networking-b.ts:285 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/content/quizzes/networking-b.ts:286 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/content/quizzes/networking-b.ts:287 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/content/quizzes/networking-b.ts:288 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/content/quizzes/networking-b.ts:291 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/content/quizzes/networking-b.ts:292 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/content/quizzes/networking-b.ts:293 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/content/quizzes/networking-b.ts:294 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/content/quizzes/networking-b.ts:299 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/content/quizzes/networking-b.ts:300 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/components/animations/networking/http-https-labels.ts:67 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/components/animations/networking/http-https-labels.ts:68 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/components/animations/networking/http-https-labels.ts:69 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/components/animations/networking/http-https-labels.ts:70 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/components/animations/networking/http-https-labels.ts:102 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/components/animations/networking/http-https-labels.ts:103 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/components/animations/networking/http-https-labels.ts:104 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/components/animations/networking/http-https-labels.ts:105 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/components/animations/networking/http-https-scene.tsx:9 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/components/animations/networking/mac-address-scene.tsx:34 ASCII 'x' used as multiplication (want U+00D7 ×, S349)",
+    "src/components/animations/robotics/rb-transparency-scene.tsx:230 ASCII 'x' used as multiplication (want U+00D7 ×, S349)"
+  ]
+}

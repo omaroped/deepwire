@@ -25,6 +25,7 @@
     "motion:legibility": "node scripts/scene-legibility.mjs",
     "motion:det-selftest": "node scripts/determinism-selftest.mjs",
     "motion:console": "node scripts/gate-console.mjs",
+    "motion:typography": "node scripts/scan-typography.mjs",
     "readme:tokens": "bun scripts/readme-tokens.ts",
     "brand:gen": "node scripts/gen-brand-assets.mjs",
     "smoke:prod": "node tests/prod-smoke.mjs",

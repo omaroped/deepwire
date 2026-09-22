@@ -156,8 +156,8 @@ export const drBattery: BilingualConcept = {
     },
     {
       id: "c-rate-tradeoff",
-      ar: "مقايضة تصريف C: عجلة السرعة تدور بسرعة مقابل شريط زمن أقصر",
-      en: "the C-rate trade: the speed wheel spins fast exactly where the flight-time bar shortens — no absolute best",
+      ar: "مقايضة تصريف C: عند 25C يكون شريط زمن الطيران طويلًا، وعند 200C تدور عجلة السرعة بسرعة — لا أفضل مطلق",
+      en: "the C-rate trade: at 25C the flight-time bar stands long, at 200C the speed wheel spins fast — no absolute best",
       steps: [3],
     },
     {

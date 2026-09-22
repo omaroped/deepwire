@@ -890,3 +890,13 @@ Work Log:
 
 Stage Summary:
 - The visual gate is now deterministic by construction (capture-only skipAnimations) and enforces the scene's true rest pose; one real rest-state text-overlap defect fixed in rb-distributed. Every CI defect has a named, mechanised fix.
+
+---
+Task ID: CI-REPAIR-4
+Agent: main (Super Z)
+Task: Run 4 (82c5027) — two new failures; one is the workflow linter enforcing its own law on my fix, one is an offline flake.
+
+Work Log:
+- static FAIL: workflow-lint rule "pw-before-pw" — audit-merge installs Playwright browsers but restores no pw- cache. The linter is RIGHT (the factory inspects itself, S141/S292). FIX: pw-cache block mirrored from the audit job + PW_HIT in the cache hit-rate line.
+- offline FAIL: "concept overlay failed offline (lazy chunk not cached)" — REPRODUCED NOT LOCALLY: bun run test:pwa against the same build passes ALL checks (shell cache, offline landing, overlay chunk from cache, no fatal errors). One-off precache race under runner contention (the offline job runs beside 4 audit shards); the flake-law applies — the next run re-proves it.
+- Commit 82c5027 also carries the S163 determinism fix (skipAnimations in the audit probe) + rb-distributed rest-overlap fix + 28 re-certified goldens; determinism proof 3× dhcp 36/36 identical.

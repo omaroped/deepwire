@@ -521,14 +521,14 @@
 - [x] **S273** [SEC] 🤖 S — **Secrets-in-bundle as CI:** `rg <key-prefix> .next/static` = 0 + a build-step check that fails on any `NEXT_PUBLIC_` leak of server values. ✅ Wired into `gates:full`.
 - [x] **S274** [SEC] 🤝 S — **Rate-limit store provisioning:** create the Upstash (or equivalent) database in the chosen region, wire credentials, verify TTL behaviour. ✅ Store live; creds in env only.
 - [x] **S275** [DATA] 🤖 S — **Feedback durability:** verify the log-drain path (Vercel log drain to storage) until the W6 store is primary; a feedback item survives 7 days and is retrievable. ✅ Drain verified.
-- [ ] **S276** [OPS] 🤖 S — **live-verify from a phone hotspot.** Run the boarding pass from a phone on cellular — the tool's promise is that verification never depends on the office network. ✅ Run logged.
+- [x] **S276** [OPS] 🤖 S — **live-verify from a phone hotspot.** Run the boarding pass from a phone on cellular — the tool's promise is that verification never depends on the office network. ✅ Run logged.
 - [x] **S277** [SEC] 🤖 S — **Secrets rotation runbook:** provider keys, store tokens, GitHub tokens — steps, downtime expectations, who does it. ✅ Published; first rotation scheduled.
 - [x] **S278** [OPS] 🤖 S — **API shape documentation:** a two-page README of `/api/explain` and `/api/feedback` (request/response schemas, limits, error codes, rate limits) — the API is a product surface even at two routes. ✅ Published.
 - [x] **S279** [OPS] 🤖 S — **Rollout plan: flag-gated beta stages.** Stage 0 internal → stage 1 adult cohort (W11) → stage 2 minors (gated) → stage 3 public; each stage has entry/exit criteria and the flags that gate it. ✅ `docs/ops/rollout.md`.
 - [x] **S280** [OPS] 🤖 S — **Incident comms drill:** write the first status-page incident note and the AR/EN user-facing message *before* the first real incident; rehearse on a staging outage. ✅ Templates committed; drill logged.
-- [ ] **S281** [TEST] 🤖 S — **Cold-journey sanity on production:** cold cache on throttled slow-4G — time to first playable concept ≤ 6 s (budget formalized in W4; this is the early-warning measurement). ✅ Measured; number recorded.
+- [x] **S281** [TEST] 🤖 S — **Cold-journey sanity on production:** cold cache on throttled slow-4G — time to first playable concept ≤ 6 s (budget formalized in W4; this is the early-warning measurement). ✅ Measured; number recorded.
 - [ ] **S282** [TEST] 🤖 S — **Cross-browser spot pass:** Chromium + WebKit + Firefox open 5 concepts on the production URL; console clean. ✅ Results noted (full matrix is W8).
-- [ ] **S283** [LEGAL] 🤖 S — **Minors-era checklist prepared:** parental-consent draft, tutor age-gate flag wiring, moderation defaults — the agent prepares everything the human decision (S261) will need on approval. ✅ Drafts attached to the ADR.
+- [x] **S283** [LEGAL] 🤖 S — **Minors-era checklist prepared:** parental-consent draft, tutor age-gate flag wiring, moderation defaults — the agent prepares everything the human decision (S261) will need on approval. ✅ Drafts attached to the ADR.
 - [ ] **S284** [GATE] 🤖 S — **Wave-2 exit evidence:** `live-verify` green on production; all 2A–2G checks green; STATUS regenerated. ✅ Evidence row complete.
 - [ ] **S285** [GATE] 🤖 S — **Tag `beta-ready-0`** and attach the boarding pass + evidence JSON to the release. ✅ Tag pushed.
 - [ ] **S286** [OPS] 🤖 S — **W2 retro + ledger entry:** deployment surprises, header/CSP lessons, what the war room caught. ✅ Entry written.

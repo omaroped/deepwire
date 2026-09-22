@@ -72,3 +72,15 @@ S204 parity smoke → evidence file updated → nightly summary will confirm.
 | change DNS | operator + registrar 2FA + registrar lock | S188 posture | registrar history |
 The policy exists BEFORE the second person: every future collaborator
 inherits a written boundary, not a habit.
+
+## S276 — live-verify from a phone hotspot (🧑, first prod day)
+
+The boarding pass test: production must serve a LEARNER's network, not just
+the office/CI network. Run the wire checks from a phone on CELLULAR:
+1. [ ] Phone hotspot ON, laptop joined.
+2. [ ] `AUDIT_BASE_URL=https://<domain> node scripts/live-verify.mjs` → 9/9.
+3. [ ] Open one concept on the PHONE itself: guided mode plays, quiz answers,
+      progress persists (a reload keeps it).
+4. [ ] Record: date ____ carrier ____ verdict ____.
+Cellular DNS/CDN paths differ from datacenter paths — a site that only works
+on the developer's network is a demo, not a product.

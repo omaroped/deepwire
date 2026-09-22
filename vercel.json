@@ -150,6 +150,7 @@
       ]
     }
   ],
-  "installCommand": "bun install",
-  "buildCommand": "bun run build"
+  "bunVersion": "1.x",
+  "installCommand": "(which bun || (curl -fsSL https://bun.sh/install | bash && export PATH=\"$HOME/.bun/bin:$PATH\")) && (bun install --frozen-lockfile || npm install)",
+  "buildCommand": "(export PATH=\"$HOME/.bun/bin:$PATH\" && bun run build) || npm run build"
 }

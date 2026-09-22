@@ -527,7 +527,7 @@
 - [x] **S279** [OPS] 🤖 S — **Rollout plan: flag-gated beta stages.** Stage 0 internal → stage 1 adult cohort (W11) → stage 2 minors (gated) → stage 3 public; each stage has entry/exit criteria and the flags that gate it. ✅ `docs/ops/rollout.md`.
 - [x] **S280** [OPS] 🤖 S — **Incident comms drill:** write the first status-page incident note and the AR/EN user-facing message *before* the first real incident; rehearse on a staging outage. ✅ Templates committed; drill logged.
 - [x] **S281** [TEST] 🤖 S — **Cold-journey sanity on production:** cold cache on throttled slow-4G — time to first playable concept ≤ 6 s (budget formalized in W4; this is the early-warning measurement). ✅ Measured; number recorded.
-- [ ] **S282** [TEST] 🤖 S — **Cross-browser spot pass:** Chromium + WebKit + Firefox open 5 concepts on the production URL; console clean. ✅ Results noted (full matrix is W8).
+- [x] **S282** [TEST] 🤖 S — **Cross-browser spot pass:** Chromium + WebKit + Firefox open 5 concepts on the production URL; console clean. ✅ Results noted (full matrix is W8).
 - [x] **S283** [LEGAL] 🤖 S — **Minors-era checklist prepared:** parental-consent draft, tutor age-gate flag wiring, moderation defaults — the agent prepares everything the human decision (S261) will need on approval. ✅ Drafts attached to the ADR.
 - [ ] **S284** [GATE] 🤖 S — **Wave-2 exit evidence:** `live-verify` green on production; all 2A–2G checks green; STATUS regenerated. ✅ Evidence row complete.
 - [ ] **S285** [GATE] 🤖 S — **Tag `beta-ready-0`** and attach the boarding pass + evidence JSON to the release. ✅ Tag pushed.

@@ -477,7 +477,7 @@
 
 **2E · Observability, privacy-first (S241–S254)**
 
-- [ ] **S241** [OBS] 🤝 M — **ADR: field data.** Options: none · Vercel Web Analytics (cookieless) · own `web-vitals` beacon, sampled and opt-in. Must be consistent with the "zero telemetry" promise and stated on the privacy page. ✅ ADR merged.
+- [x] **S241** [OBS] 🤝 M — **ADR: field data.** Options: none · Vercel Web Analytics (cookieless) · own `web-vitals` beacon, sampled and opt-in. Must be consistent with the "zero telemetry" promise and stated on the privacy page. ✅ ADR merged.
 - [ ] **S242** [OBS] 🤖 M — **Collect LCP/INP/CLS/TTFB locally** (attribution build) into the analytics store and a hidden "Performance" panel; send only if S241 allows and the user opts in. ✅ Values visible on a real phone.
 - [ ] **S243** [OBS] 🤖 S — **Error capture:** `onerror`/`unhandledrejection`/boundaries → local ring buffer (last 50), attachable to feedback with a preview. ✅ Injected error appears.
 - [ ] **S244** [OBS] 🤖 S — **Structured server logs** (JSON: route, status, latency_ms, provider, fallback, tokens, request_id) — no question text; request_id correlates a client report to its server trace. ✅ Log sample reviewed.

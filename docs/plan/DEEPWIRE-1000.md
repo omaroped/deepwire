@@ -1,5 +1,24 @@
 # DeepWire عربي — The 1,000-Step Master Program
 
+> ## ⚠️ FROZEN (Q-track) — 2026-09-23
+> **This plan is paused.** The binding plan is now `docs/quality/EXECUTION-PLAN.md` (Q-track);
+> binding rules are `docs/AGENT-RULES.md`; progress lives in `docs/plan/Q-PROGRESS.md`.
+> Independent audit basis: `docs/quality/AUDIT.md` (80% of commits touched no product code;
+> phone scene text renders at ~4.6 px; VERIFIED claims that do not hold). The Q-track
+> resumes the steps below only as re-sequenced in Q10.1 (Omar approval pending).
+>
+> **Frozen ranges — do not execute until Q10 un-freezes them:**
+> - **W2 leftovers** (S187–S286, whatever remains unverified)
+> - **W4** — Device Reality / Performance (S411–S478)
+> - **W6** — Tutor, Data & Privacy (S559–S656)
+> - **W9** — Voice & Narration (S819–S866)
+> - **W10** — Classroom, Community & Contributors (S867–S930)
+> - **W11** — Company, Launch & Scale (S931–S1000)
+> - **All legal / ops / monitoring / runbook / drill steps anywhere in the plan**
+>   (incl. W2 release-ops remnants, key-rotation, HSTS ladder, incident-comms,
+>   cost dashboards, company operations) — frozen per AGENT-RULES R2.2 until
+>   Omar sets a launch date.
+
 > **For:** the implementation agent (executor) and Gorg (product owner, decides every 🤝/🧑 step)
 > **Baseline:** `main@56b1331`† (48 commits)† + uncommitted gate artifacts · **Written:** 2026-09-19
 > **Sources:** ① *DeepWire عربي — The 500-Step Upgrade Program* (the trusted base — its structure and step DNA are kept) · ② *DeepWire — External Review & Full Remediation Plan* (mistake audit, 16 panel answers, its own 500 steps — its content is merged) · ③ *The 10× Expansion, Volume I* (its depth discipline governs every step) · ④ *DeepWire عربي — Comprehensive Platform Report* †

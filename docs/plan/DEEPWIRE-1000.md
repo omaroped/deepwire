@@ -518,7 +518,7 @@
 
 **2H · Beta-ready hardening (S273–S286)**
 
-- [ ] **S273** [SEC] 🤖 S — **Secrets-in-bundle as CI:** `rg <key-prefix> .next/static` = 0 + a build-step check that fails on any `NEXT_PUBLIC_` leak of server values. ✅ Wired into `gates:full`.
+- [x] **S273** [SEC] 🤖 S — **Secrets-in-bundle as CI:** `rg <key-prefix> .next/static` = 0 + a build-step check that fails on any `NEXT_PUBLIC_` leak of server values. ✅ Wired into `gates:full`.
 - [ ] **S274** [SEC] 🤝 S — **Rate-limit store provisioning:** create the Upstash (or equivalent) database in the chosen region, wire credentials, verify TTL behaviour. ✅ Store live; creds in env only.
 - [ ] **S275** [DATA] 🤖 S — **Feedback durability:** verify the log-drain path (Vercel log drain to storage) until the W6 store is primary; a feedback item survives 7 days and is retrievable. ✅ Drain verified.
 - [ ] **S276** [OPS] 🤖 S — **live-verify from a phone hotspot.** Run the boarding pass from a phone on cellular — the tool's promise is that verification never depends on the office network. ✅ Run logged.

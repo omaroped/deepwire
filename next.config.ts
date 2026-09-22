@@ -14,9 +14,19 @@ if (process.env.VERCEL) {
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  /* config options here */
+  /* S269 — review fixes:
+   * 1. poweredByHeader: false — stop advertising the stack (X-Powered-By is
+   *    free recon for an attacker; the security headers already hide the rest).
+   * 2. typescript.ignoreBuildErrors: false — a type-blind production build
+   *    ships bugs the typecheck already knows about. The gates run tsc, but
+   *    the BUILD must not have a backdoor around it.
+   * 3. reactStrictMode stays false FOR NOW, recorded as a W3 item: the
+   *    animation codebase is effect-heavy; flipping strict mode without a
+   *    full dev double-invoke pass would mask (not fix) impurity. Scheduling
+   *    the pass beats flipping blind. */
+  poweredByHeader: false,
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   reactStrictMode: false,
 };

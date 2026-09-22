@@ -489,7 +489,7 @@
 - [x] **S250** [OBS] 🤖 S — **The anti-flap ladder + maintenance windows.** 3 immediate retries from a second region before paging (false positives train humans to ignore pages); monitors check a status flag during deploys — deploys should never self-page. ✅ Ladder configured.
 - [x] **S251** [OBS] 🤖 S — **The synthetic learner (nightly):** one Playwright run — open a concept, play two seconds of animation, assert zero console errors. Nightly, not every minute; its job is *experience* breakage, not availability. ✅ Run exists.
 - [x] **S252** [OBS] 🤖 S — **Cert & domain expiry monitors + the first false alarm.** Both free on every monitoring service (the self-inflicted expired-certificate outage is the most preventable incident in the industry). After the first flap: tune thresholds, write the one-paragraph learning into the runbook — monitoring matures through its first mistake *deliberately*. ✅ Monitors on; protocol in runbook.
-- [ ] **S253** [OBS] 🤖 S — **Monitor coverage review:** every user-facing route + both functions covered; gaps are DECIDED (documented), not accidental. ✅ Checklist complete.
+- [x] **S253** [OBS] 🤖 S — **Monitor coverage review:** every user-facing route + both functions covered; gaps are DECIDED (documented), not accidental. ✅ Checklist complete.
 - [ ] **S254** [OBS] 🤖 S — **Observability honesty note:** what the privacy-first stack deliberately *cannot* see (individual behaviour, real devices without consent) and which W6/W7 mechanisms compensate (consented cohort, error ring, feedback). ✅ Note in `docs/ops/observability.md`.
 
 **2F · Legal minimum (S255–S264)**

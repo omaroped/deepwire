@@ -71,3 +71,20 @@ must hunt for the runbook is an on-call who improvises.
   one false alarm on purpose (point a test monitor at a dead port) and walk
   the acknowledge→resolve path. An alert path never exercised is an alert
   path that will page you wrong at 3 a.m.
+
+## S253 — Monitor coverage review (the gap list)
+
+Every user-facing route + both functions, mapped to a monitor:
+| surface | monitor | cadence |
+|---|---|---|
+| / (home) | S249 continuous | 5 min |
+| 62 concept routes | live-verify S195 (deploy-triggered + nightly) | per deploy / nightly |
+| /api/explain | S246 dashboard + S247 fallback/429 alerts | continuous via logs |
+| /api/feedback | S246 volume panel + 429 alert | continuous via logs |
+| /api/health | S249 continuous | 5 min |
+| /audit | NEGATIVE monitor: expect 404 from the internet (S231) | daily |
+| sw.js | served + version drift check | per deploy |
+| sitemap/robots | live-verify S196 | per deploy |
+Gaps after this review: NONE on routes; the two UNMONITORED residues are
+honest — learner-device storage health (S223/S224 show it TO the learner,
+nobody else) and provider-side quota (spend guard approximates).

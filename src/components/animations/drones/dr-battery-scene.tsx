@@ -82,7 +82,7 @@ function StepFactors({ labels }: { labels: Record<string, string> }) {
     { x: 840, title: labels.cardW, val: "g", color: "var(--danger)" },
   ];
   return (
-    <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
+    <motion.g data-motion-map="step1-enter:factors-overview" initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       <Lbl x={480} y={124} size={15} fill="var(--ink-2)">
         {labels.factorsHint}
       </Lbl>
@@ -114,7 +114,7 @@ function StepCapacityWeight({ labels, stepT }: { labels: Record<string, string>;
   const capY = 380 - t * 220;
   const capVal = Math.round(2500 + t * 19500);
   return (
-    <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
+    <motion.g data-motion-map="step2-enter:capacity-weight-loop" initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       <Lbl x={480} y={124} size={15} fill="var(--ink-2)">
         {labels.cwHint}
       </Lbl>
@@ -167,7 +167,7 @@ function StepCapacityWeight({ labels, stepT }: { labels: Record<string, string>;
 function StepCRate({ labels }: { labels: Record<string, string> }) {
   /* C runway 25 → 200 with a marker; time bar vs speed wheel */
   return (
-    <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
+    <motion.g data-motion-map="step3-enter:c-rate-tradeoff" initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       <Lbl x={480} y={124} size={15} fill="var(--ink-2)">
         {labels.cHint}
       </Lbl>
@@ -200,7 +200,7 @@ function StepCRate({ labels }: { labels: Record<string, string> }) {
       {/* high C: the speed wheel spins fast */}
       <g transform="translate(712 397)">
         <circle r={26} fill="var(--card)" stroke="var(--net-amber)" strokeWidth={2} className="dw-elev" />
-        <g>
+        <g data-motion-map="speed-wheel:c-rate-tradeoff">
           <animateTransform attributeName="transform" type="rotate" values="0;1080" keyTimes="0;1" dur="1.6s" repeatCount="indefinite" />
           <line x1={-18} y1={0} x2={18} y2={0} stroke="var(--net-amber)" strokeWidth={2.6} strokeLinecap="round" />
           <line x1={0} y1={-18} x2={0} y2={18} stroke="var(--net-amber)" strokeWidth={2.6} strokeLinecap="round" opacity={0.6} />
@@ -232,7 +232,7 @@ function StepVoltage({
   const spacing = 52;
   const startX = 480 - ((cells - 1) * spacing) / 2;
   return (
-    <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
+    <motion.g data-motion-map="step4-enter:voltage-selector" initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       <Lbl x={480} y={124} size={15} fill="var(--ink-2)">
         {labels.voltHint}
       </Lbl>
@@ -285,7 +285,7 @@ function StepVoltage({
 
 function StepTypes({ labels }: { labels: Record<string, string> }) {
   return (
-    <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
+    <motion.g data-motion-map="step5-enter:chemistry-choice" initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       <Lbl x={480} y={124} size={15} fill="var(--ink-2)">
         {labels.typesHint}
       </Lbl>
@@ -332,7 +332,7 @@ function StepTypes({ labels }: { labels: Record<string, string> }) {
       <Chip x={710} y={448} label={labels.chipLeopard} color="var(--net-amber)" fontSize={13} h={32} w={110} />
       <Chip x={240} y={500} label={labels.chipTurnigy} color="var(--net-amber)" fontSize={13} h={32} w={110} />
       {/* a small rotor: the mission pulls the choice */}
-      <Rotor x={710} y={500} r={20} dir={1} dur={2.2} />
+      <Rotor x={710} y={500} r={20} dir={1} dur={2.2} data-motion-map="brand-rotor:chemistry-choice" />
       <Note x={62} y={150} w={250} title={labels.typesTitle} lines={[labels.typesLine1, labels.typesLine2]} color={DR_ACCENT} />
       <Note x={646} y={150} w={250} title={labels.types2Title} lines={[labels.types2Line1, labels.types2Line2]} color="var(--net-green)" />
     </motion.g>

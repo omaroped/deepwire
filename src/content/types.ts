@@ -51,6 +51,19 @@ export interface GuidedStep {
   duration: number;
 }
 
+/* ---------- S303 — motion ideas (Law #3 becomes data) ---------- */
+
+export interface MotionIdea {
+  /** canonical kebab id, e.g. "packet-travel"; cross-concept ideas reuse
+      the same id (the S304 registry builds on this) */
+  id: string;
+  /** Arabic label — what the motion TEACHES, not what it looks like */
+  ar: string;
+  en: string;
+  /** which guided steps (1–5) this idea teaches; [] = ambient-only rhythm */
+  steps: number[];
+}
+
 export interface BilingualConcept {
   meta: ConceptMeta;
   ar: ConceptContent;
@@ -58,6 +71,10 @@ export interface BilingualConcept {
   steps: { ar: GuidedStep[]; en: GuidedStep[] };
   /** names every element of the ambient loop (semantic-motion law) */
   loop: { ar: string; en: string };
+  /** S303 — the pedagogical vocabulary scenes claim via
+      data-motion-map="{elementId}:{ideaId}"; gate-motion-map fails
+      unmapped movers, dead ideas and tombstone claims (Law #3). */
+  motionIdeas?: MotionIdea[];
 }
 
 /* ---------- validators (M12.1) ---------- */
@@ -98,6 +115,25 @@ export function validateSteps(steps: GuidedStep[], where: string): string[] {
     if (!(s.duration >= 6 && s.duration <= 20)) {
       errs.push(`${where}: step[${i}] duration ${s.duration}s outside 6–20s`);
     }
+  });
+  return errs;
+}
+
+/** S303 — motion-idea vocabulary: unique kebab ids, steps within 1–5. */
+export function validateMotionIdeas(ideas: MotionIdea[] | undefined, where: string): string[] {
+  if (!ideas?.length) return [];
+  const errs: string[] = [];
+  const seen = new Set<string>();
+  ideas.forEach((idea, i) => {
+    const at = `${where}: motionIdeas[${i}]`;
+    if (!/^[a-z][a-z0-9-]*$/.test(idea.id ?? "")) {
+      errs.push(`${at}: id "${idea.id}" must be kebab-case (^[a-z][a-z0-9-]*$)`);
+    }
+    if (seen.has(idea.id)) errs.push(`${at}: duplicate id "${idea.id}"`);
+    seen.add(idea.id);
+    if (!idea.ar?.trim() || !idea.en?.trim()) errs.push(`${at}: bilingual label missing`);
+    const bad = (idea.steps ?? []).filter((s) => !Number.isInteger(s) || s < 0 || s > 5);
+    if (bad.length) errs.push(`${at}: steps ${bad.join(",")} outside 0–5 (0 = ambient-only)`);
   });
   return errs;
 }

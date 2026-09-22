@@ -77,7 +77,7 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
           during impact, so it never merges with the spark glyph. */}
       <line x1={FRAME.x} y1={116} x2={FRAME.x} y2={144} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="2 3" opacity={0.3} />
       {/* the class frame (the press anvil) — dips 34px on each stamp */}
-      <g>
+      <g data-motion-map="press-frame:class-stamp">
         <animateTransform
           attributeName="transform"
           type="translate"
@@ -94,7 +94,7 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
           name · battery · speak()
         </ALbl>
         {/* the press ram — rides the frame dip + 10px of its own stroke */}
-        <g>
+        <g data-motion-map="press-ram:class-stamp">
           <animateTransform
             attributeName="transform"
             type="translate"
@@ -116,7 +116,7 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
       {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => {
         const dip = loopPulse(0.04 + i * 0.1, 0.05, 0.07, 0.12, 0.35);
         return (
-          <circle key={i} cx={62 + i * 44} cy={BELT_Y + 32} r={2.4} fill="var(--ink-2)" opacity={0.35}>
+          <circle key={i} data-motion-map="belt-roller:belt-flow" cx={62 + i * 44} cy={BELT_Y + 32} r={2.4} fill="var(--ink-2)" opacity={0.35}>
             <animate attributeName="opacity" values={dip.values} keyTimes={dip.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
           </circle>
         );
@@ -130,15 +130,15 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
         const filled = holdAnim(seg0 + 0.155, seg1);
         const flash = pulseAnim(seg0 + 0.12, 0.95, seg0 + 0.15);
         return (
-          <g key={nm} opacity={0}>
+          <g key={nm} data-motion-map="card-appear:card-birth" opacity={0}>
             <animate attributeName="opacity" values={visible.values} keyTimes={visible.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-            <g>
+            <g data-motion-map="card-body:card-birth">
               <rect x={-50} y={-40} width={100} height={80} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
               <ALbl x={0} y={-20} size={11} fill={GREEN}>
                 {nm}
               </ALbl>
               {/* the attributes stamp in AFTER the impact */}
-              <g opacity={0}>
+              <g data-motion-map="card-attributes:attribute-stamp" opacity={0}>
                 <animate attributeName="opacity" values={filled.values} keyTimes={filled.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
                 <ALbl x={0} y={2} size={9.5} fill={VIOLET}>
                   name = "r"
@@ -148,7 +148,7 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
                 </ALbl>
               </g>
               {/* the amber impact flash on the card border (never crosses text) */}
-              <rect x={-50} y={-40} width={100} height={80} rx={12} fill="none" stroke={AMBER} strokeWidth={2.6} opacity={0}>
+              <rect data-motion-map="card-flash:impact-flash" x={-50} y={-40} width={100} height={80} rx={12} fill="none" stroke={AMBER} strokeWidth={2.6} opacity={0}>
                 <animate attributeName="opacity" values={flash.values} keyTimes={flash.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
               </rect>
               <animateMotion
@@ -177,7 +177,7 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
           vals.push("0");
           const kt = sanitizeKeyTimes(kts).join(";");
           return (
-            <g opacity={0}>
+            <g data-motion-map="impact-spark:impact-flash" opacity={0}>
               <animate attributeName="opacity" values={vals.join(";")} keyTimes={kt} dur={`${DUR}s`} repeatCount="indefinite" />
               <line x1={FRAME.x - 5} y1={154} x2={FRAME.x + 5} y2={154} stroke={AMBER} strokeWidth={1.6} strokeLinecap="round" />
               <line x1={FRAME.x} y1={149} x2={FRAME.x} y2={159} stroke={AMBER} strokeWidth={1.6} strokeLinecap="round" />

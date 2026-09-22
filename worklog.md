@@ -807,3 +807,24 @@ Work Log:
 Stage Summary:
 - The committed W3 worklist baselines period 18(→true 11) / seam 8 are now ZERO with machine proof; 13 loop files carry law-faithful choreography; both motion ratchets stay armed (any new violation fails CI).
 - 283/1000 steps = 28.3% (S301 closed; the seam/period work closes the S294/S295 worklists, not new step numbers; instrument work recorded as L7).
+
+---
+Task ID: S303
+Agent: main (Super Z)
+Task: Session restored — pull origin/main, enforce git author policy (Omar <omaroped1@gmail.com>), continue Wave 3 at S303 (meaningful motion becomes data).
+
+Work Log:
+- Author policy configured (matches f3056f3 on main); origin/main already up to date at 741eee1.
+- Read worklog/plan: W3 seam-8 + period worklists closed to zero (283/1000 = 28.3%); next open steps S302/S303 — user directive names S303.
+- SCHEMA (src/content/types.ts): MotionIdea {id, ar, en, steps[]} + BilingualConcept.motionIdeas? + validateMotionIdeas (kebab ids, unique, steps 0–5).
+- REFERENCE ANNOTATIONS (both scene kinds proven end-to-end, zero findings): py-oop — 5 ideas (class-stamp, card-birth, attribute-stamp, impact-flash, belt-flow) claimed by 8 carriers in py-oop-loop.tsx (SMIL side); dr-battery — 5 ideas (factors-overview, capacity-weight-loop, c-rate-tradeoff, voltage-selector, chemistry-choice) claimed by 7 carriers incl. 5 motion.g step wrappers + speed-wheel g + kit Rotor (framer side). Verified: data-motion-map typechecks on motion.g, custom components AND plain SVG under React 19 types — universal claim channel, no prop plumbing.
+- GATE (scripts/gate-motion-map.mjs, Gate D): brace/string/comment-aware JSX walker (fragments, .map callbacks, IIFE children, comparison-< rejection); motion sources = raw SMIL (claim on immediate parent) + framer motion.* + registry components (claim on tag); four ratcheted finding classes (unmapped/tombstone/dead-idea/unknown-idea) + hard schema checks; ratchet baseline tests/motion/motion-map-baseline.json (1,674 honest entries = the progressive annotation worklist; 1,968 motion sources across 122 scene files).
+- INSTRUMENT TRUTH: capability registry (ambient/shared: Wire2/FlowDot/GlowNode/PhaseDot/Timed/Ripple always; animations/shared: Wire flow, Aura pulse, Bearing active; drones/kit: Rotor spin, QuadTop/PlaneSide/MotorGlyph/AntennaGlyph/ServoGlyph) SELF-VERIFIES against the shared files' bodies every run — unregistered animating export, or registered one whose animation vanished, fails the gate itself.
+- BUGS CAUGHT BY THE GATE AGAINST MY OWN WORK (the law working as designed): speed-wheel claim initially on the transform container (tombstone) — moved to the spinning group; capability resolution by import-path string-include failed for "./kit" — fixed to resolve-against-scene-dir with repo fallback; destructuring bug ([, pname, def] on a 2-array) made every conditional component static — 1,674 → 1,674 after fix (Rotor/Wire-flow/Aura/Bearing now correctly demand claims; holes closed).
+- FIXTURES (S290 contract): tests/motion/fixtures/motion-map-{clean,broken}/ self-contained mini-repos (own manifest + content + scenes); broken plants all four defect classes — gate MUST fail it (exit 1, all classes named), clean twin passes; tests/motion-map-fixture.test.mjs asserts both, wired into test:ci. Fixture trees excluded from tsconfig.json/tsconfig.ci.json/eslint (gate fixtures prove behavior, not types).
+- WIRING: gate-motion-map into gates:fast beside gate-velocity; Gate D spec + kill list in docs/motion-quality-gates.md; S303 ticked in DEEPWIRE-1000.md; PROGRESS row added.
+- VERIFIED: gate exit 0 (1,674 known / 0 new, registry verified); fixture test ✓; tsc clean; eslint clean.
+
+Stage Summary:
+- Law #3 (NO MEANINGLESS MOTION) is now machine-checked data: every mover must name the idea it teaches, every declared idea must be visualized, tombstone claims fail. The gate cannot drift from the components it watches (self-verifying registry).
+- 284/1000 steps = 28.4% (S303 closed; S302 remains the next open audit step, then S304 motion-map tables consume this gate's data).

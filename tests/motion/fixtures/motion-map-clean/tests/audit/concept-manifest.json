@@ -1,0 +1,22 @@
+{
+  "generator": "s303-fixture",
+  "deterministic": true,
+  "moduleIds": ["python"],
+  "conceptCount": 1,
+  "concepts": [
+    {
+      "id": "fix-a",
+      "module": "python",
+      "phase": "basics",
+      "phaseTitle": "أساسيات",
+      "phaseTitleEn": "Basics",
+      "order": 1,
+      "steps": 5,
+      "title": "تثبيت",
+      "titleEn": "Fixture",
+      "minutes": 5,
+      "difficulty": 1,
+      "loopPeriodSec": 10
+    }
+  ]
+}

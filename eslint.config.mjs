@@ -86,6 +86,7 @@ const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
     "node_modules/**", ".next/**", "out/**", "build/**", "next-env.d.ts",
     "examples/**", "skills",
     "public/**", "upload/**", "download/**", "tool-results/**", "db/**",
+    "tests/motion/fixtures/motion-map-clean/**", "tests/motion/fixtures/motion-map-broken/**",
   ]
 }];
 

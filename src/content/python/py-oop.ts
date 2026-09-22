@@ -138,4 +138,39 @@ export const pyOop: BilingualConcept = {
     ar: "قالب صنف ينبض، كائن يُصبّ منه بضوء، وسهم وراثة يمدّ من الأب إلى ابنٍ يضيف أسلوبًا جديدًا",
     en: "A class template pulses, an object is cast from it in light, and an inheritance arrow reaches from parent to a child adding a new method",
   },
+  /* S303 — Law #3 as data: every mover in py-oop-loop claims one of
+     these ideas via data-motion-map; gate-motion-map fails unmapped
+     movers, dead ideas and tombstone claims. */
+  motionIdeas: [
+    {
+      id: "class-stamp",
+      ar: "القالب يختم: إطار الصنف يهبط بالمكبس فيولد الكائن",
+      en: "the class frame dips and the press ram strikes — the template stamping an instance into being",
+      steps: [1, 2],
+    },
+    {
+      id: "card-birth",
+      ar: "بطاقة تولد: تقف تحت المكبس ثم تخرج كائنًا يحمل اسمه",
+      en: "a card stops under the press and rolls out as a labeled object — one instance born from one blueprint",
+      steps: [2],
+    },
+    {
+      id: "attribute-stamp",
+      ar: "الخصائص تُختم بعد الارتطام: الاسم والبطارية يظهران على البطاقة",
+      en: "attributes stamp in after the impact — name and battery appear on the card (birth through __init__)",
+      steps: [3],
+    },
+    {
+      id: "impact-flash",
+      ar: "وميض الولادة: شرارة كهرمانية عند لحظة الارتطام",
+      en: "the amber birth flash: a spark at the exact moment the press contacts the card",
+      steps: [2],
+    },
+    {
+      id: "belt-flow",
+      ar: "السير يعمل بإيقاع واحد: بطاقات تمر واحدة بعد أخرى",
+      en: "the conveyor's steady rhythm — cards pass one after another on the same beat",
+      steps: [],
+    },
+  ],
 };

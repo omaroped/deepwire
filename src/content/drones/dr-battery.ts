@@ -139,4 +139,38 @@ export const drBattery: BilingualConcept = {
     ar: "بطارية مركزية تنبض ثم تتفرع أربعة خطوط طاقة إلى المحركات مع قيمتي السعة والجهد تتحدثان فوقها",
     en: "A central battery pulses as four power lines branch to the motors, with live capacity and voltage values updating overhead",
   },
+  /* S303 — Law #3 as data: every mover in dr-battery-scene claims one
+     of these ideas; gate-motion-map enforces the mapping both ways. */
+  motionIdeas: [
+    {
+      id: "factors-overview",
+      ar: "عوامل الاختيار الأربعة: السعة وتصريف C وعدد الخلايا والوزن",
+      en: "the four decision factors enter together: mAh, C-rating, cell count S, and weight",
+      steps: [1],
+    },
+    {
+      id: "capacity-weight-loop",
+      ar: "حلقة السعة والوزن: المؤشر يصعد والعمود يرتفع وسهم الرفع يطول",
+      en: "the capacity↔weight loop: the marker climbs, the weight column rises, the lift arrow grows with it",
+      steps: [2],
+    },
+    {
+      id: "c-rate-tradeoff",
+      ar: "مقايضة تصريف C: عجلة السرعة تدور بسرعة مقابل شريط زمن أقصر",
+      en: "the C-rate trade: the speed wheel spins fast exactly where the flight-time bar shortens — no absolute best",
+      steps: [3],
+    },
+    {
+      id: "voltage-selector",
+      ar: "سلم الجهد: خلايا على التسلسل وقراءة الجهد تتبع الاختيار",
+      en: "the voltage ladder: series cells and the voltage readout follow the interactive S-selector",
+      steps: [4],
+    },
+    {
+      id: "chemistry-choice",
+      ar: "كيمياءان وبطاقة تدور: المهمة هي من يسحب الاختيار",
+      en: "two chemistries with their brands while a rotor spins — the mission pulls the choice",
+      steps: [5],
+    },
+  ],
 };

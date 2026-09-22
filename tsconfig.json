@@ -41,6 +41,8 @@
     "examples",
     "skills",
     "scripts",
-    "upload"
+    "upload",
+    "tests/motion/fixtures/motion-map-clean",
+    "tests/motion/fixtures/motion-map-broken"
   ]
 }

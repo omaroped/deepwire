@@ -6,7 +6,9 @@
     "skills",
     "scripts/gen-search-data.ts",
     ".next",
-    "upload"
+    "upload",
+    "tests/motion/fixtures/motion-map-clean",
+    "tests/motion/fixtures/motion-map-broken"
   ],
   "compilerOptions": {
     "types": [

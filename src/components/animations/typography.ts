@@ -1,0 +1,68 @@
+/* ============================================================
+   Q3.1 — Scene type roles & scale tokens.
+
+   The single source for scene text sizing (R7.5: no new magic
+   numbers in scenes; sizes are picked so text renders ≥ 12 px
+   effective at the phone composition that Q4 establishes, and
+   titles ≥ 16 px). Scene code references these tokens instead of
+   raw font-size literals; the Q2.5 textsize ratchet tracks the
+   catalog while Q3.6/Q3.7 migrate scenes onto the tokens.
+
+   Families are ROLE hints resolved by the SceneText/Code
+   primitives (Q3.4/Q3.5): "arabic" → --font-arabic (Arabic prose
+   and headings), "latin" → --font-latin (English prose), "mono" →
+   --font-mono-latin (code, protocol tokens, hex, IPs, paths,
+   numeric readouts ONLY — R7.1). Geometry/ambience never picks a
+   family directly.
+   ============================================================ */
+
+export const SCENE_TYPOGRAPHY = {
+  /** in-scene step title */
+  sceneTitle: { size: 20, lineHeight: 1.4, weight: 700, family: "inherit" },
+  /** card/pillar headings */
+  heading: { size: 15, lineHeight: 1.4, weight: 700, family: "inherit" },
+  /** explanatory body text inside scenes */
+  body: { size: 13, lineHeight: 1.5, weight: 400, family: "inherit" },
+  /** smallest allowed prose — the 12 px effective floor */
+  caption: { size: 12, lineHeight: 1.5, weight: 400, family: "inherit" },
+  /** labelled chips and pills */
+  chip: { size: 12.5, lineHeight: 1.4, weight: 600, family: "inherit" },
+  /** code/protocol tokens — always mono + LTR isolated */
+  code: { size: 12.5, lineHeight: 1.5, weight: 600, family: "mono" },
+  /** numeric readouts — mono, LTR */
+  numeric: { size: 12.5, lineHeight: 1.4, weight: 600, family: "mono" },
+} as const;
+
+export type SceneTextRole = keyof typeof SCENE_TYPOGRAPHY;
+
+/** the effective-size floor every scene text must meet (R7.5, Q2.5) */
+export const MIN_EFFECTIVE_TEXT_PX = 12;
+
+/**
+ * Per-string direction (Q3.3): the first strong character decides —
+ * Arabic → "rtl", anything Latin/other → "ltr". Geometry may stay LTR;
+ * TEXT never inherits a forced direction (R7.2).
+ */
+export function textDir(s: string): "rtl" | "ltr" {
+  const strongArabic = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+  const strongLatin = /[A-Za-z]/;
+  for (const ch of s) {
+    if (strongArabic.test(ch)) return "rtl";
+    if (strongLatin.test(ch)) return "ltr";
+  }
+  return "ltr";
+}
+
+/**
+ * Logical → physical text-anchor (R7.3): "start" means the reading
+ * start of the STRING's own direction, so an Arabic start-aligned
+ * label anchors at its right edge while a Latin one anchors left.
+ */
+export function anchorFor(
+  align: "start" | "center" | "end",
+  dir: "rtl" | "ltr"
+): "start" | "middle" | "end" {
+  if (align === "center") return "middle";
+  if (dir === "rtl") return align === "start" ? "end" : "start";
+  return align;
+}

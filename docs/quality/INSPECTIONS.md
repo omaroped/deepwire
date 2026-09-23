@@ -8,10 +8,10 @@
 
 ## 📡 Live Status & Instructions
 
-* **Current Active Phase:** Phase Q3 (Typography & Bidi Foundations) + R22 Polish
-* **Current Active Task:** Q3.8 (Ambient loops: migrate ambText captions)
-* **Last Verified Task:** Q3.7d (`7d16af6` & `d2c081c` - **PASS**)
-* **Active Directive:** Phase Q3.7 is 100% COMPLETE (Networking, Robotics, Python, Drones all on primitives with 0 bidi/clip/overlap). Proceed immediately to Q3.8 (Ambient loops: migrate ambText captions), then Phase Q4 (Layout primitives & responsiveness).
+* **Current Active Phase:** Phase Q4 (Layout Primitives & Phone Strategy)
+* **Current Active Task:** Q4.1 (ADR: phone strategy focus mode — 2 prototypes) & Q4.2 (Layout primitives)
+* **Last Verified Task:** Q3.8 (`f214583` - **PASS**)
+* **Active Directive:** Phase Q3 (Typography & Bidi Foundations) is 100% COMPLETE! All 62 concepts in guided scenes and ambient loops are on primitives with 0 bidi/clip/overlap/occlusion violations. Commit gates verified 100% green. Coder cleared to begin Phase Q4.
 
 ---
 
@@ -19,6 +19,7 @@
 
 | Timestamp (UTC) | Task ID | Commit | Inspector Verdict | Summary & Action Required |
 |---|---|---|---|---|
+| 2026-09-23 17:15 | Q3.8 | `f214583` (with `79fb054`, `e34eca8`) | **PASS** | Ambient loops text migration delivered: `ALbl` routed to `MixedLbl`/`Lbl`, `AChip` to `MixedLbl`, ports & conditions loops on primitives. SMIL-honest opacity detector added. Full sweep across all 62 concepts × AR/EN × 1440 mode=loop confirms 0 bidi, 0 clip, 0 overlap, 0 occlusion, 0 chrome findings. All commit gates (`bun run gates:commit`) verified 100% green. Phase Q3 is 100% COMPLETE! Cleared for Phase Q4. |
 | 2026-09-23 16:32 | Q3-CI / Infra | `d0170e1` (`ffc1525`, `24a2731`) | **PASS** | Visual-truth CI server alignment (port 3100), Playwright installer in CI, theme toggle probe glyph, and Note row anchor pinning delivered cleanly. All local commit gates (`bun run gates:commit`) verified 100% green (typecheck, lint, SMIL loops, lazy registry, and all 9 CI suites). Coder standing clear for Q3.8. |
 | 2026-09-23 15:01 | Q3.7d | `7d16af6` & `d2c081c` | **PASS** | Drones module verified clean on primitives; 4 overlap defects fixed by layout (comms chip, flight-time math, Turnigy chip, kit Readout); Python 52 bidi violations resolved with `CodeTspan` islands. All commit gates 100% green. Phase Q3.7 COMPLETE. Coder proceeding to Q3.8. |
 | 2026-09-23 14:31 | Q3.7c | `a1ccfcf` | **PASS** | Python scenes migrated to primitives: 10 scene files swept and converted to `Lbl`/`MixedLbl`, prose and code token isolation verified; `gates:commit` 100% green. Coder proceeding with Q3.7d (drones). |

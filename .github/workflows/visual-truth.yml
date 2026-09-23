@@ -71,6 +71,10 @@ jobs:
           curl -sf http://localhost:3100/ > /dev/null || (cat server.log && exit 1)
 
       - name: Run detectors (shard ${{ matrix.shard }})
+        env:
+          # the standalone server boots on 3100 (same port the sheets job
+          # uses) — the script's default is 3000, which nothing serves here
+          DW_BASE: http://localhost:3100
         run: |
           bun scripts/visual-truth.mjs \
             --concepts all --shard "${{ matrix.shard }}" \

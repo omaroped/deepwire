@@ -9,9 +9,9 @@
 ## 📡 Live Status & Instructions
 
 * **Current Active Phase:** Phase Q1 (Quick Wins for Learners)
-* **Current Active Task:** Q1.8 (Remove template leftovers: /api hello world, package rename, gate /glyph-ruler + /audit, remove committed .env)
-* **Last Verified Task:** Q1.6 & Q1.7 (`a45515b` - **PASS**)
-* **Active Directive:** Execute Q1.8 through Q1.10. Prioritize Omar's mobile full-screen and foldable camera dock requirements.
+* **Current Active Task:** Q1.9 (Tutor prompt diet: stop sending LEDGER_SNAPSHOT (41 KB) to /api/explain; ≤ 2 KB pedagogy prompt)
+* **Last Verified Task:** Q1.8 (`714947d` - **PASS**)
+* **Active Directive:** Execute Q1.9 through Q1.10. Prepare for Phase Q2 detectors and Omar's mobile full-screen / foldable camera dock mandates (R22).
 
 ---
 
@@ -32,6 +32,7 @@
 | 2026-09-23 02:00 | Q1.5 | `cd4de33` | **PASS** | Camera toolbar assigned to physical bottom-right safe zone. Zero collision with DWG title block in RTL Arabic mode (`rb-origins-ar-1440.png`). |
 | 2026-09-23 02:15 | Q1.6 | `138c8a6` | **PASS** | Fix 4 measured scene defects by layout. Visual review of 16 contact sheets under `docs/evidence/Q1.6/` confirms cards content-derived h=134, robot drawn last at y=140, zero overlap with DWG or notes in AR & EN. |
 | 2026-09-23 02:20 | Q1.7 | `a45515b` | **PASS** | Header nav single-line with 6 courses. Visual review of 6 contact sheets under `docs/evidence/Q1.7/` (1024, 1280, 1440) confirms zero wrapping, nav scrollable, search placeholder responsive without clipping. |
+| 2026-09-23 02:30 | Q1.8 | `714947d` | **PASS** | Template leftovers removed: hello-world `/api` deleted; `.env` untracked from git; package renamed to `deepwire`; `/glyph-ruler` server-gated with `AUDIT_TOKEN` matching `/audit`. `gates:commit` 100% green. |
 
 ---
 

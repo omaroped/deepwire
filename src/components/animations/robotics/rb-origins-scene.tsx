@@ -11,6 +11,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Note, Device, Check, Cross } from "../shared";
+import { textDir } from "../typography";
 import type { GuidedSceneProps } from "../registry";
 
 const INTRO = { opacity: 0, y: 14 };
@@ -69,6 +70,7 @@ function StepFiction({ labels }: { labels: Record<string, string> }) {
           <circle cx={e.x} cy={300} r={7} fill="var(--card)" stroke="var(--mod-robotics)" strokeWidth={2.4} />
           <Chip x={e.x} y={240} label={e.year} color="var(--mod-robotics)" fontSize={14} />
           <foreignObject x={e.x - 90} y={326} width={180} height={80}>
+            {/* Q3.2 — font by role (R7.1) + per-string direction (R7.2) */}
             <div
               className="svg-lbl"
               style={{
@@ -76,7 +78,8 @@ function StepFiction({ labels }: { labels: Record<string, string> }) {
                 lineHeight: 1.5,
                 textAlign: "center",
                 color: "var(--ink-2)",
-                fontFamily: "var(--font-mono-latin), var(--font-arabic), monospace",
+                direction: textDir(e.label),
+                unicodeBidi: "isolate",
               }}
             >
               {e.label}
@@ -119,9 +122,10 @@ function StepDefinition({ labels }: { labels: Record<string, string> }) {
             {p.title}
           </Lbl>
           <foreignObject x={p.x - 92} y={p.y + 40} width={184} height={PILLAR_TEXT_H} style={{ overflow: "visible" }}>
+            {/* Q3.2 — font by role (R7.1) + per-string direction (R7.2) */}
             <div
               className="svg-lbl"
-              style={{ fontSize: 12.5, lineHeight: 1.5, color: "var(--ink-2)", fontFamily: "var(--font-mono-latin), var(--font-arabic), monospace" }}
+              style={{ fontSize: 12.5, lineHeight: 1.5, color: "var(--ink-2)", direction: textDir(p.text), unicodeBidi: "isolate" }}
             >
               {p.text}
             </div>
@@ -158,13 +162,18 @@ function StepWhoCounts({ labels }: { labels: Record<string, string> }) {
       {items.map((it, i) => (
         <motion.g key={it.name} initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15 + i * 0.15, ...EASE }} style={{ transformOrigin: `${it.x}px ${it.y + 30}px` }}>
           <rect x={it.x - 160} y={it.y} width={320} height={120} rx={14} fill="var(--card)" stroke={it.robot ? "var(--net-green)" : "var(--hairline)"} strokeWidth={it.robot ? 2 : 1.4} />
-          <text x={it.x} y={it.y + 32} className="svg-lbl" fontSize={17} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+          {/* Q3.2: through Lbl → per-string direction (Arabic card names) */}
+          <Lbl x={it.x} y={it.y + 32} size={17} weight={700}>
             {it.name}
-          </text>
+          </Lbl>
           <foreignObject x={it.x - 140} y={it.y + 48} width={280} height={56}>
+            {/* Q3.2 — font by role (R7.1): prose renders in the text
+                families (the old inline mono-first stack gave Arabic
+                wide monospace gaps), and direction follows the string
+                itself (R7.2) instead of the LTR scene root. */}
             <div
               className="svg-lbl"
-              style={{ fontSize: 12.5, lineHeight: 1.5, textAlign: "center", color: "var(--ink-2)", fontFamily: "var(--font-mono-latin), var(--font-arabic), monospace" }}
+              style={{ fontSize: 12.5, lineHeight: 1.5, textAlign: "center", color: "var(--ink-2)", direction: textDir(it.why), unicodeBidi: "isolate" }}
             >
               {it.why}
             </div>

@@ -39,9 +39,10 @@ function Shelf({ x, y, items, cellW = 96, cellH = 64, showIndexes = true, highli
           <g key={`${it}-${i}`}>
             <rect x={cx} y={y - cellH / 2} width={cellW - 10} height={cellH} rx={10} fill={hot ? ACC : "var(--card)"} opacity={hot ? 0.14 : 1} />
             <rect x={cx} y={y - cellH / 2} width={cellW - 10} height={cellH} rx={10} fill="none" stroke={hot ? ACC : "var(--ink-3)"} strokeWidth={hot ? 2.4 : 1.8} />
-            <text x={cx + (cellW - 10) / 2} y={y + 1} className="svg-lbl" fontSize={14} fontWeight={hot ? 800 : 600} textAnchor="middle" dominantBaseline="middle" fill={hot ? ACC : "var(--ink-2)"}>
+            {/* Q3.2: through Lbl → per-string direction (Arabic fruit names) */}
+            <Lbl x={cx + (cellW - 10) / 2} y={y + 1} size={14} weight={hot ? 800 : 600} fill={hot ? ACC : "var(--ink-2)"}>
               {it}
-            </text>
+            </Lbl>
             {showIndexes ? (
               <text x={cx + (cellW - 10) / 2} y={y + cellH / 2 + 16} className="svg-lbl" fontSize={11} textAnchor="middle" dominantBaseline="middle" fill={hot ? ACC : "var(--ink-3)"}>
                 {i}
@@ -83,9 +84,10 @@ function StepShelf({ labels: L }: { labels: PyListsLabels }) {
 
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
         <Shelf x={330} y={280} items={FRUITS} highlight={0} />
-        {/* the code */}
+        {/* the code — data-dw-code: Python source is intentionally LTR
+            (Q2.6 bidi exemption; the Q3.5 Code primitive owns this) */}
         <rect x={300} y={380} width={360} height={46} rx={10} fill="var(--panel)" />
-        <text x={326} y={404} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        <text x={326} y={404} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>fruits</tspan>
           <tspan fill="var(--ink-2)"> = [</tspan>
           <tspan fill={GREEN}>&quot;تمر&quot;, &quot;قهوة&quot;, &quot;هيل&quot;</tspan>
@@ -156,7 +158,8 @@ function StepAddressing({ labels: L }: { labels: PyListsLabels }) {
       {/* the two results */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.3, duration: 0.5 }}>
         <rect x={380} y={430} width={200} height={46} rx={10} fill="var(--card)" stroke={GREEN} strokeWidth={1.8} />
-        <text x={480} y={454} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+        {/* code result: Python string literals — LTR by role (Q2.6 exemption) */}
+        <text x={480} y={454} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN} data-dw-code="true">
           &quot;تمر&quot; · &quot;هيل&quot;
         </text>
       </motion.g>
@@ -253,7 +256,7 @@ function StepSlice({ labels: L }: { labels: PyListsLabels }) {
       {/* code + result */}
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, ...EASE }}>
         <rect x={280} y={380} width={400} height={46} rx={10} fill="var(--panel)" />
-        <text x={306} y={404} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        <text x={306} y={404} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>fruits</tspan>
           <tspan fill={CYAN}>[1:3]</tspan>
           <tspan fill="var(--ink-2)"> = [</tspan>

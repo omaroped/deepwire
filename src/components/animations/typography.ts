@@ -39,18 +39,17 @@ export type SceneTextRole = keyof typeof SCENE_TYPOGRAPHY;
 export const MIN_EFFECTIVE_TEXT_PX = 12;
 
 /**
- * Per-string direction (Q3.3): the first strong character decides —
- * Arabic → "rtl", anything Latin/other → "ltr". Geometry may stay LTR;
- * TEXT never inherits a forced direction (R7.2).
+ * Per-string direction (Q3.2/Q3.3): ANY strong Arabic character makes the
+ * string rtl — the platform is Arabic-first (Omar directive #2), and a
+ * sentence containing Arabic letters reads RTL even when it embeds Latin
+ * acronyms (DNS, IP…), which the Unicode bidi algorithm renders correctly
+ * as LTR runs inside the RTL base. Strings with no Arabic (Latin prose,
+ * protocol tokens, numerics) stay ltr. Geometry may stay LTR; TEXT never
+ * inherits a forced direction (R7.2).
  */
 export function textDir(s: string): "rtl" | "ltr" {
   const strongArabic = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
-  const strongLatin = /[A-Za-z]/;
-  for (const ch of s) {
-    if (strongArabic.test(ch)) return "rtl";
-    if (strongLatin.test(ch)) return "ltr";
-  }
-  return "ltr";
+  return strongArabic.test(s) ? "rtl" : "ltr";
 }
 
 /**

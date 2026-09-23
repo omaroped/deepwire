@@ -1,7 +1,8 @@
 {
   "checked": 5,
   "vps": [
-    1440
+    1440,
+    390
   ],
   "langs": [
     "ar",
@@ -15,8 +16,7 @@
     5
   ],
   "checks": [
-    "overlap",
-    "clip"
+    "bidi"
   ],
   "totals": {
     "clip": 0,
@@ -28,222 +28,57 @@
   },
   "findings": [
     {
-      "tag": "ip-address/ar/1440/s1",
+      "tag": "dns/ar/390/s1",
       "counts": {
         "clip": 0,
         "overlap": 0,
         "occlusion": 0,
-        "chrome": 0,
-        "textsize": 0,
-        "bidi": 7
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 0
       }
     },
     {
-      "tag": "ip-address/ar/1440/s2",
+      "tag": "dns/ar/390/s2",
       "counts": {
         "clip": 0,
         "overlap": 0,
         "occlusion": 0,
-        "chrome": 0,
-        "textsize": 0,
-        "bidi": 6
-      }
-    },
-    {
-      "tag": "ip-address/ar/1440/s3",
-      "counts": {
-        "clip": 0,
-        "overlap": 0,
-        "occlusion": 0,
-        "chrome": 0,
-        "textsize": 0,
-        "bidi": 2
-      }
-    },
-    {
-      "tag": "ip-address/ar/1440/s4",
-      "counts": {
-        "clip": 0,
-        "overlap": 0,
-        "occlusion": 0,
-        "chrome": 0,
-        "textsize": 0,
-        "bidi": 5
-      }
-    },
-    {
-      "tag": "ip-address/ar/1440/s5",
-      "counts": {
-        "clip": 0,
-        "overlap": 0,
-        "occlusion": 0,
-        "chrome": 0,
-        "textsize": 0,
-        "bidi": 6
-      }
-    },
-    {
-      "tag": "rb-origins/ar/1440/s1",
-      "counts": {
-        "clip": 0,
-        "overlap": 0,
-        "occlusion": 0,
-        "chrome": 0,
-        "textsize": 0,
-        "bidi": 6
-      }
-    },
-    {
-      "tag": "rb-origins/ar/1440/s2",
-      "counts": {
-        "clip": 0,
-        "overlap": 0,
-        "occlusion": 0,
-        "chrome": 0,
-        "textsize": 0,
-        "bidi": 6
-      }
-    },
-    {
-      "tag": "rb-origins/ar/1440/s3",
-      "counts": {
-        "clip": 0,
-        "overlap": 0,
-        "occlusion": 0,
-        "chrome": 0,
-        "textsize": 0,
-        "bidi": 11
-      }
-    },
-    {
-      "tag": "rb-origins/ar/1440/s4",
-      "counts": {
-        "clip": 0,
-        "overlap": 0,
-        "occlusion": 0,
-        "chrome": 0,
-        "textsize": 0,
-        "bidi": 11
-      }
-    },
-    {
-      "tag": "rb-origins/ar/1440/s5",
-      "counts": {
-        "clip": 0,
-        "overlap": 0,
-        "occlusion": 0,
-        "chrome": 0,
-        "textsize": 0,
-        "bidi": 3
-      }
-    },
-    {
-      "tag": "py-lists/ar/1440/s1",
-      "counts": {
-        "clip": 0,
-        "overlap": 0,
-        "occlusion": 0,
-        "chrome": 0,
-        "textsize": 4,
-        "bidi": 7
-      }
-    },
-    {
-      "tag": "py-lists/ar/1440/s2",
-      "counts": {
-        "clip": 0,
-        "overlap": 0,
-        "occlusion": 0,
-        "chrome": 0,
+        "chrome": 2,
         "textsize": 10,
-        "bidi": 10
+        "bidi": 0
       }
     },
     {
-      "tag": "py-lists/ar/1440/s3",
+      "tag": "dns/ar/390/s3",
       "counts": {
         "clip": 0,
         "overlap": 0,
         "occlusion": 0,
-        "chrome": 0,
-        "textsize": 5,
-        "bidi": 14
-      }
-    },
-    {
-      "tag": "py-lists/ar/1440/s4",
-      "counts": {
-        "clip": 0,
-        "overlap": 0,
-        "occlusion": 0,
-        "chrome": 0,
-        "textsize": 8,
-        "bidi": 10
-      }
-    },
-    {
-      "tag": "py-lists/ar/1440/s5",
-      "counts": {
-        "clip": 0,
-        "overlap": 0,
-        "occlusion": 0,
-        "chrome": 0,
-        "textsize": 3,
-        "bidi": 4
-      }
-    },
-    {
-      "tag": "py-lists/en/1440/s1",
-      "counts": {
-        "clip": 0,
-        "overlap": 0,
-        "occlusion": 0,
-        "chrome": 0,
-        "textsize": 4,
-        "bidi": 4
-      }
-    },
-    {
-      "tag": "py-lists/en/1440/s2",
-      "counts": {
-        "clip": 0,
-        "overlap": 0,
-        "occlusion": 0,
-        "chrome": 0,
+        "chrome": 1,
         "textsize": 10,
-        "bidi": 4
+        "bidi": 0
       }
     },
     {
-      "tag": "py-lists/en/1440/s3",
+      "tag": "dns/ar/390/s4",
       "counts": {
         "clip": 0,
         "overlap": 0,
         "occlusion": 0,
-        "chrome": 0,
-        "textsize": 5,
-        "bidi": 12
+        "chrome": 1,
+        "textsize": 9,
+        "bidi": 0
       }
     },
     {
-      "tag": "py-lists/en/1440/s4",
+      "tag": "dns/ar/390/s5",
       "counts": {
         "clip": 0,
         "overlap": 0,
         "occlusion": 0,
-        "chrome": 0,
+        "chrome": 1,
         "textsize": 8,
-        "bidi": 7
-      }
-    },
-    {
-      "tag": "py-lists/en/1440/s5",
-      "counts": {
-        "clip": 0,
-        "overlap": 0,
-        "occlusion": 0,
-        "chrome": 0,
-        "textsize": 3,
         "bidi": 0
       }
     },
@@ -255,7 +90,7 @@
         "occlusion": 0,
         "chrome": 0,
         "textsize": 5,
-        "bidi": 17
+        "bidi": 0
       }
     },
     {
@@ -266,7 +101,7 @@
         "occlusion": 0,
         "chrome": 0,
         "textsize": 9,
-        "bidi": 16
+        "bidi": 0
       }
     },
     {
@@ -277,7 +112,7 @@
         "occlusion": 0,
         "chrome": 0,
         "textsize": 12,
-        "bidi": 16
+        "bidi": 0
       }
     },
     {
@@ -288,7 +123,7 @@
         "occlusion": 0,
         "chrome": 0,
         "textsize": 14,
-        "bidi": 18
+        "bidi": 0
       }
     },
     {
@@ -299,7 +134,337 @@
         "occlusion": 0,
         "chrome": 0,
         "textsize": 5,
-        "bidi": 20
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-battery/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 6,
+        "textsize": 27,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-battery/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 24,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-battery/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 29,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-battery/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 32,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-battery/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 27,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ip-address/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ip-address/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 11,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ip-address/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 15,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ip-address/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ip-address/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 13,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/ar/1440/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/ar/1440/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 12,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/ar/1440/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/ar/1440/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/ar/1440/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 13,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 18,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 18,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 16,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-origins/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-origins/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-origins/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-origins/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-origins/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dns/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dns/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dns/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 11,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dns/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dns/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 8,
+        "bidi": 0
       }
     },
     {
@@ -358,59 +523,280 @@
       }
     },
     {
-      "tag": "dns/ar/1440/s1",
+      "tag": "dr-battery/en/390/s1",
       "counts": {
         "clip": 0,
         "overlap": 0,
         "occlusion": 0,
-        "chrome": 0,
-        "textsize": 0,
-        "bidi": 8
+        "chrome": 6,
+        "textsize": 31,
+        "bidi": 0
       }
     },
     {
-      "tag": "dns/ar/1440/s2",
+      "tag": "dr-battery/en/390/s2",
       "counts": {
         "clip": 0,
         "overlap": 0,
         "occlusion": 0,
-        "chrome": 0,
-        "textsize": 0,
-        "bidi": 12
+        "chrome": 2,
+        "textsize": 26,
+        "bidi": 0
       }
     },
     {
-      "tag": "dns/ar/1440/s3",
+      "tag": "dr-battery/en/390/s3",
       "counts": {
         "clip": 0,
         "overlap": 0,
         "occlusion": 0,
-        "chrome": 0,
-        "textsize": 0,
-        "bidi": 10
+        "chrome": 2,
+        "textsize": 32,
+        "bidi": 0
       }
     },
     {
-      "tag": "dns/ar/1440/s4",
+      "tag": "dr-battery/en/390/s4",
       "counts": {
         "clip": 0,
         "overlap": 0,
         "occlusion": 0,
-        "chrome": 0,
-        "textsize": 0,
-        "bidi": 5
+        "chrome": 2,
+        "textsize": 34,
+        "bidi": 0
       }
     },
     {
-      "tag": "dns/ar/1440/s5",
+      "tag": "dr-battery/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 31,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ip-address/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ip-address/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 11,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ip-address/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 15,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ip-address/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ip-address/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 13,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/en/1440/s1",
       "counts": {
         "clip": 0,
         "overlap": 0,
         "occlusion": 0,
         "chrome": 0,
-        "textsize": 0,
-        "bidi": 5
+        "textsize": 4,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/en/1440/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 12,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/en/1440/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/en/1440/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/en/1440/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 13,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 18,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 18,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 16,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-lists/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-origins/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-origins/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-origins/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-origins/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-origins/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 7,
+        "bidi": 0
       }
     }
-  ]
+  ],
+  "note": "Q3.2 after-run: Q2.6 bidi check on the 5 pilot scenes (dns, dr-battery, ip-address, py-lists, rb-origins) — totals.bidi = 0. AR and EN halves ran as separate processes; counts summed. Per-state textsize/chrome counts inside findings[] are incidental in-page measurements (CHECKS filter = bidi only, they are NOT tallied here); textsize is ratcheted separately (Q2.5)."
 }

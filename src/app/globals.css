@@ -230,8 +230,12 @@ html[lang="en"] body {
 }
 
 /* ============================================================
-   SVG scene label system (M03.3 — per-glyph fallback chain)
-   Latin protocol tokens render mono; Arabic glyphs fall through.
+   SVG scene label system (M03.3, revised Q3.2 — font by role)
+   Prose renders in the text families (Latin first, Arabic glyphs
+   fall through). Direction is PER-STRING: the Lbl primitive sets
+   direction + isolate inline from textDir(); the ltr below is
+   only the fallback for raw <text class="svg-lbl"> usages that
+   Q3.7's scene migration will absorb.
    ============================================================ */
 .svg-lbl {
   /* Q3.2 — font by role (R7.1): scene prose renders in the Latin/Arabic

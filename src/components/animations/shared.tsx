@@ -13,6 +13,7 @@
    ============================================================ */
 
 import React, { useLayoutEffect, useRef, useState } from "react";
+import { textDir } from "./typography";
 
 export const SCENE_W = 960;
 export const SCENE_H = 540;
@@ -207,6 +208,7 @@ export function Lbl({
   anchor = "middle",
   opacity = 1,
   className,
+  baseline = "middle",
 }: {
   x: number;
   y: number;
@@ -218,7 +220,23 @@ export function Lbl({
   opacity?: number;
   /** additive (S089): merge a stable contract class into the svg-lbl class */
   className?: string;
+  /** Q3.2: Note keeps its alphabetic baseline (wrap math depends on it);
+   * everything else centers on y as before. */
+  baseline?: "middle" | "alphabetic";
 }) {
+  /* Q3.2 — font & direction by role (R7.1/R7.2): any strong Arabic
+     character makes the string rtl (Arabic-first law); Latin/neutral
+     strings stay ltr. The .svg-lbl class keeps its latin-first family
+     stack; Arabic glyphs fall through to the Arabic family per-glyph. */
+  const s = typeof children === "string" ? children : null;
+  const dir = s ? textDir(s) : null;
+  /* Preserve pre-Q3.2 physical geometry: SVG resolves text-anchor against
+     the element direction, so an rtl string anchored "start" would grow
+     leftward from x. Flipping start/end for rtl keeps the box exactly
+     where the forced-LTR era put it. Logical anchors per R7.3 arrive with
+     the SceneText primitive (Q3.4), reviewed scene by scene. */
+  const phys: "start" | "middle" | "end" =
+    dir === "rtl" ? (anchor === "start" ? "end" : anchor === "end" ? "start" : "middle") : anchor;
   return (
     <text
       x={x}
@@ -226,11 +244,15 @@ export function Lbl({
       className={className ? `svg-lbl ${className}` : "svg-lbl"}
       fontSize={size}
       fontWeight={weight}
-      textAnchor={anchor}
-      dominantBaseline="middle"
+      textAnchor={phys}
+      dominantBaseline={baseline}
       fill={fill}
       opacity={opacity}
-      style={{ whiteSpace: "pre" }}
+      style={
+        dir
+          ? { whiteSpace: "pre", direction: dir, unicodeBidi: "isolate" }
+          : { whiteSpace: "pre" }
+      }
     >
       {children}
     </text>
@@ -419,18 +441,11 @@ export function Device({
           label text (filters on text smear typography). */}
       <g className={flat ? undefined : "dw-elev"}>{glyphs[kind]}</g>
       {label ? (
-        <text
-          x={0}
-          y={labelBelow ? 44 : -38}
-          className="svg-lbl"
-          fontSize={14}
-          fontWeight={500}
-          textAnchor="middle"
-          dominantBaseline="middle"
-          fill="var(--stage-ink)"
-        >
+        /* Q3.2: route through Lbl so the label gets its per-string
+           direction (device names localize — روتر, خادم …) */
+        <Lbl x={0} y={labelBelow ? 44 : -38} size={14} weight={500} anchor="middle">
           {label}
-        </text>
+        </Lbl>
       ) : null}
     </g>
   );
@@ -584,22 +599,25 @@ export function Note({
       <rect x={x} y={y} width={w} height={h} rx={10} fill="var(--card)" stroke={color} strokeWidth={1.4} className={lift ? "dw-elev" : undefined} />
       <rect x={x} y={y} width={3.5} height={h} rx={2} fill={color} />
       {title ? (
-        <text x={x + 16} y={y + 24} className="svg-lbl" fontSize={14} fontWeight={700} fill="var(--stage-ink)">
+        /* Q3.2: through Lbl → per-string direction; anchor="start" keeps
+           the physical box (Lbl flips start/end for rtl strings) */
+        <Lbl x={x + 16} y={y + 24} size={14} weight={700} anchor="start" baseline="alphabetic">
           {title}
-        </text>
+        </Lbl>
       ) : null}
       {rows.map((lineRows, i) =>
         lineRows.map((row, j) => (
-          <text
+          <Lbl
             key={`${i}-${j}`}
             x={x + 16}
             y={y + (title ? 46 : 26) + (i === 0 ? j : j + rowOffset(rows, i)) * lineH}
-            className="svg-lbl"
-            fontSize={13}
+            size={13}
+            anchor="start"
             fill="var(--ink-2)"
+            baseline="alphabetic"
           >
             {row}
-          </text>
+          </Lbl>
         ))
       )}
       {/* hidden measurement layer: opacity 0, never painted, never audited */}

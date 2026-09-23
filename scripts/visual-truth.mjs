@@ -148,11 +148,20 @@ function pageChecks(rootSelector) {
     if (eff < 12) textsize.push({ kind: "textsize", text: txt(el).slice(0, 30), eff: Number(eff.toFixed(1)) });
   }
 
-  /* Q2.6 — bidi & font sanity: Arabic nodes must be rtl + Arabic font */
+  /* Q2.6 — bidi & font sanity: Arabic nodes must be rtl + Arabic font.
+     Visibility filter (effOpacity >= 0.35) matches the other checks: the
+     Note primitive's hidden measurement layer (opacity 0, offscreen) is
+     never learner-visible, so it is not audited. Nodes inside
+     [data-dw-code] are exempt: code/protocol content is intentionally
+     LTR (Python source reads left-to-right even with Arabic string
+     literals; the UBA shapes the runs correctly). The Q3.5 Code
+     primitive owns this contract. */
   const bidi = [];
   for (const el of root.querySelectorAll("svg text, foreignObject > div")) {
     const t = txt(el);
     if (!/[\u0600-\u06FF]/.test(t)) continue;
+    if (effOpacity(el) < 0.35) continue;
+    if (el.closest("[data-dw-code]")) continue;
     const cs = getComputedStyle(el);
     const dir = cs.direction;
     const fam = cs.fontFamily;

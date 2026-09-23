@@ -91,25 +91,34 @@ function StepFiction({ labels }: { labels: Record<string, string> }) {
   );
 }
 
-/* ---------- Step 3: the definition ---------- */
+/* ---------- Step 3: the definition ----------
+   Q1.6 layout contract for this step: the robot glyph owns the band
+   y≈100..170 (drawn LAST — a key glyph is never covered, R6.10); the
+   three pillar cards own y=220..354 with a content-derived height
+   (header 26 + worst-case 4 wrapped EN lines ≈ 80 + padding) and
+   overflow-visible text boxes, so no language/font metric can clip
+   them (R6.9); the definition note owns the bottom band. */
+
+const PILLAR_CARD_TOP = 220;
+const PILLAR_CARD_H = 134;
+const PILLAR_TEXT_H = 80;
 
 function StepDefinition({ labels }: { labels: Record<string, string> }) {
+  const pillars = [
+    { x: 190, y: PILLAR_CARD_TOP, title: labels.pillarSense, text: labels.pillarSenseText, color: "var(--net-cyan)" },
+    { x: 480, y: PILLAR_CARD_TOP, title: labels.pillarThink, text: labels.pillarThinkText, color: "var(--net-violet)" },
+    { x: 770, y: PILLAR_CARD_TOP, title: labels.pillarAct, text: labels.pillarActText, color: "var(--net-amber)" },
+  ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      {/* robot glyph center */}
-      <Device x={480} y={240} kind="robot" color="var(--mod-robotics)" scale={2.2} labelBelow={false} />
-      {/* three pillars around it */}
-      {[
-        { x: 190, y: 170, title: labels.pillarSense, text: labels.pillarSenseText, color: "var(--net-cyan)" },
-        { x: 480, y: 120, title: labels.pillarThink, text: labels.pillarThinkText, color: "var(--net-violet)" },
-        { x: 770, y: 170, title: labels.pillarAct, text: labels.pillarActText, color: "var(--net-amber)" },
-      ].map((p, i) => (
+      {/* pillar cards first; the robot draws after them (never covered) */}
+      {pillars.map((p, i) => (
         <motion.g key={p.title} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.18, ...EASE }}>
-          <rect x={p.x - 105} y={p.y} width={210} height={96} rx={12} fill="var(--card)" stroke={p.color} strokeWidth={1.6} />
+          <rect x={p.x - 105} y={p.y} width={210} height={PILLAR_CARD_H} rx={12} fill="var(--card)" stroke={p.color} strokeWidth={1.6} />
           <Lbl x={p.x} y={p.y + 26} size={15} fill={p.color} weight={700}>
             {p.title}
           </Lbl>
-          <foreignObject x={p.x - 92} y={p.y + 40} width={184} height={50}>
+          <foreignObject x={p.x - 92} y={p.y + 40} width={184} height={PILLAR_TEXT_H} style={{ overflow: "visible" }}>
             <div
               className="svg-lbl"
               style={{ fontSize: 12.5, lineHeight: 1.5, color: "var(--ink-2)", fontFamily: "var(--font-mono-latin), var(--font-arabic), monospace" }}
@@ -117,13 +126,14 @@ function StepDefinition({ labels }: { labels: Record<string, string> }) {
               {p.text}
             </div>
           </foreignObject>
-          <line x1={p.x} y1={p.y + 96} x2={480} y2={228} stroke={p.color} strokeWidth={1.2} strokeDasharray="3 5" opacity={0.6} />
+          <line x1={p.x} y1={p.y} x2={480} y2={182} stroke={p.color} strokeWidth={1.2} strokeDasharray="3 5" opacity={0.6} />
         </motion.g>
       ))}
-      <Lbl x={480} y={356} size={14} fill="var(--ink-2)">
+      <Lbl x={480} y={196} size={14} fill="var(--ink-2)">
         {labels.definitionHint}
       </Lbl>
-      <Note x={240} y={382} w={480} title={labels.definitionTitle} lines={[labels.definitionText]} color="var(--mod-robotics)" />
+      <Device x={480} y={140} kind="robot" color="var(--mod-robotics)" scale={1.7} labelBelow={false} />
+      <Note x={240} y={392} w={480} title={labels.definitionTitle} lines={[labels.definitionText]} color="var(--mod-robotics)" />
     </motion.g>
   );
 }

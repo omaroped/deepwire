@@ -262,11 +262,14 @@ function StepDesign({ labels, stepT }: { labels: Record<string, string>; stepT?:
       <Lbl x={400} y={386} size={14} weight={700} fill={DR_ACCENT}>
         {`${aoa}°`}
       </Lbl>
-      {/* materials + the simulation chip */}
-      <Chip x={740} y={260} label={labels.chipPla} color="var(--net-amber)" fontSize={13} h={30} />
-      <Chip x={740} y={305} label={labels.chipCarbon} color="var(--net-violet)" fontSize={13} h={30} />
-      <Chip x={740} y={350} label={labels.chipAbs} color="var(--net-amber)" fontSize={13} h={30} />
-      <Chip x={540} y={425} label={labels.chipAnsys} color="var(--net-green)" fontSize={13} h={30} />
+      {/* materials + the simulation chip — Q1.6: the chip stack starts at
+          y=300, below the maximum grown extent of the right-hand note
+          (y=140 + ~150 measured worst case), so no note line can ever
+          reach the PLA chip regardless of language wrap count */}
+      <Chip x={740} y={300} label={labels.chipPla} color="var(--net-amber)" fontSize={13} h={30} />
+      <Chip x={740} y={345} label={labels.chipCarbon} color="var(--net-violet)" fontSize={13} h={30} />
+      <Chip x={740} y={390} label={labels.chipAbs} color="var(--net-amber)" fontSize={13} h={30} />
+      <Chip x={540} y={435} label={labels.chipAnsys} color="var(--net-green)" fontSize={13} h={30} />
       <Note x={62} y={140} w={250} title={labels.designTitle} lines={[labels.designLine1, labels.designLine2]} color={DR_ACCENT} />
       <Note x={646} y={140} w={250} title={labels.design2Title} lines={[labels.design2Line1, labels.design2Line2]} color="var(--net-green)" />
     </motion.g>

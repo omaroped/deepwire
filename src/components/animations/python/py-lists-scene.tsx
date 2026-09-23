@@ -181,10 +181,14 @@ function StepGrowShrink({ labels: L }: { labels: PyListsLabels }) {
         </Lbl>
       </motion.g>
 
-      {/* append lands "سكر" at the end */}
+      {/* append lands "سكر" at the end — the call chip sits beside its
+          result row (Q1.6: it used to share the caption band and collide
+          with the hint in AR; now the chip owns the right margin at the
+          row's height and the arrow points into the highlighted cell) */}
       <motion.g initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, ...EASE }}>
-        <Chip x={520} y={115} label={`${L.appendChip}("سكر")`} color={GREEN} fontSize={12} h={26} w={180} />
-        <path d="M 610 128 C 660 145 670 230 630 250" fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="5 4" />
+        <Chip x={810} y={200} label={`${L.appendChip}("سكر")`} color={GREEN} fontSize={12} h={26} w={180} />
+        <path d="M 782 216 L 700 244" fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="5 4" />
+        <path d="M 700 238 L 689 247 L 703 251 Z" fill={GREEN} />
         <Shelf x={310} y={270} items={[...FRUITS, "سكر"]} showIndexes={false} highlight={3} />
         <Lbl x={290} y={270} size={12} fill={GREEN} anchor="end">
           len 4

@@ -444,7 +444,10 @@ function StepDispatch({
                 stroke={on ? r.color : "transparent"}
                 strokeWidth={1.6}
               />
-              <text x={372} y={r.y + 1} className="svg-lbl" fontSize={16} fontWeight={700} dominantBaseline="middle" fill={r.color}>
+              {/* Q1.6: the number column is right-aligned at a fixed edge
+                  (numbers grow leftward), so a 5-digit port like 51234 can
+                  never reach the → separator that starts at x=418 */}
+              <text x={408} y={r.y + 1} className="svg-lbl" fontSize={16} fontWeight={700} textAnchor="end" dominantBaseline="middle" fill={r.color}>
                 {String(r.port)}
               </text>
               <text x={418} y={r.y + 1} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--ink-2)">

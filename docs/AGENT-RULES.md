@@ -292,6 +292,16 @@ Universal principles governing autonomous agents across DeepMind & modern softwa
 
 ---
 
+## R22 — Omar's Mobile & Visual Experience Mandates
+
+Direct, binding user experience laws from Omar governing mobile responsiveness, visual hierarchy, and camera controls:
+
+- **R22.1 Mobile Readability & Fullscreen / Focus Mode (P0):** On mobile viewports (e.g., 390 px), the dashboard / visualization stage (both Guided player and Ambient loop) must NOT be trapped in a tiny ~192 px card where SVG text becomes microscopic (< 5 px) and illegible. An intuitive, one-tap Fullscreen / Theater Mode toggle (`Maximize2` / `Minimize2` from `lucide-react`) must be provided. When engaged, the stage expands to occupy the maximum available viewport, enabling full two-finger pan and pinch-to-zoom inspection.
+- **R22.2 Arabic-First Zero-Overlap Law:** Arabic is our primary language (`dir="rtl"`). Absolute zero-tolerance for overlapping elements in both Arabic and English. Checkboxes, buttons, corner controls, status chips, title blocks, and cards must maintain guaranteed safe margins and responsive flow. No UI element may ever render on top of, collide with, or obscure another.
+- **R22.3 Foldable Animated Camera Dock (Spring Pill):** The zoom-in, zoom-out, 3D tilt, and reload (reset) controls must NOT be rendered as a static, bulky horizontal bar. They must be implemented as a sleek, foldable floating action pill with a smooth, delightful opening/closing animation. On hover (desktop) or tap (mobile/touch), the dock gracefully spreads / unfolds to reveal the full control suite (Zoom In, Zoom Out, 3D Tilt, Reset). When idle or unhovered, it neatly folds back into a compact, unobtrusive floating pill, freeing canvas real estate.
+
+---
+
 ## Appendix — Definition of Done (paste into every PR)
 
 - [ ] Task ID and plain-language summary of the learner-visible change

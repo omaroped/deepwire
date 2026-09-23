@@ -9,9 +9,9 @@
 ## 📡 Live Status & Instructions
 
 * **Current Active Phase:** Phase Q1 (Quick Wins for Learners)
-* **Current Active Task:** Q1.6 (Fix measured defects: rb-origins s3, py-lists s3 AR, ports s5, dr-sky-conditions s5 EN by layout, not nudges)
-* **Last Verified Task:** Q1.4 & Q1.5 (`cd4de33` - **PASS**)
-* **Active Directive:** Execute Q1.6 through Q1.10. Generate contact sheets under `docs/evidence/Q1.<id>/` for any visual changes.
+* **Current Active Task:** Q1.8 (Remove template leftovers: /api hello world, package rename, gate /glyph-ruler + /audit, remove committed .env)
+* **Last Verified Task:** Q1.6 & Q1.7 (`a45515b` - **PASS**)
+* **Active Directive:** Execute Q1.8 through Q1.10. Prioritize Omar's mobile full-screen and foldable camera dock requirements.
 
 ---
 
@@ -29,7 +29,9 @@
 | 2026-09-23 01:42 | Q1.2 | `1783591` | **PASS** | EN leak eliminated: module chip accurately localizes (`Robotics` in EN, `الروبوتات` in AR). Verified on `overlay-en-390.png` and `overlay-en-1440.png`. |
 | 2026-09-23 01:50 | Q1.3 | `a636161` | **PASS** | Terms banner single-language & compact; zero overlap verified on `terms-ar-390.png` and `terms-en-390.png`. FABs hide cleanly while banner active. |
 | 2026-09-23 02:00 | Q1.4 | `ced3e0f` | **PASS** | Touch-aware camera hint implemented: detects `pointer: coarse` and shows two-finger pan/pinch in AR & EN (`hint-touch-ar-390.png`). |
-| 2026-09-23 02:00 | Q1.5 | `cd4de33` | **PASS** | Camera toolbar assigned to physical bottom-right safe zone. Zero collision with DWG title block in RTL Arabic mode (`rb-origins-ar-1440.png`). Cleared for Q1.6. |
+| 2026-09-23 02:00 | Q1.5 | `cd4de33` | **PASS** | Camera toolbar assigned to physical bottom-right safe zone. Zero collision with DWG title block in RTL Arabic mode (`rb-origins-ar-1440.png`). |
+| 2026-09-23 02:15 | Q1.6 | `138c8a6` | **PASS** | Fix 4 measured scene defects by layout. Visual review of 16 contact sheets under `docs/evidence/Q1.6/` confirms cards content-derived h=134, robot drawn last at y=140, zero overlap with DWG or notes in AR & EN. |
+| 2026-09-23 02:20 | Q1.7 | `a45515b` | **PASS** | Header nav single-line with 6 courses. Visual review of 6 contact sheets under `docs/evidence/Q1.7/` (1024, 1280, 1440) confirms zero wrapping, nav scrollable, search placeholder responsive without clipping. |
 
 ---
 
@@ -45,4 +47,33 @@
   - See full redesign blueprint in `docs/design/SCENE-AESTHETICS-AND-ARCHETYPES.md`.
   - When migrating scenes in Q4 & Q7, replace crude box-and-stick drawings with professional vector glyphs (`RoverGlyph` with wheels/sensors, laser LIDAR scans, architectural blueprint floorplans).
   - Use Lucide icons for UI controls and HUD glass cards instead of floating text chips.
+
+---
+
+## 🎙️ Omar's Directives — Mobile & Visual Experience Mandates (P0)
+
+> **Direct user feedback from Omar (Audio Directive):**
+> 1. *"When you open it in the phone, it doesn't... you cannot read it, it's not clear. Especially the dashboard where the visualization happening, the guided and the loop... it's very small... we need to have an option like full screen, stuff like that."*
+> 2. *"Our main language is Arabic, bro. So overlapping, make sure that there is no overlap neither in Arabic nor in English. Checkboxes, corners, stuff like that, don't put stuff above each other."*
+> 3. *"The zoom-in, the functions which is zoom-in, zoom-out, 3D, reload... make it foldable like or very nice animation of opening and closing. When you hover over it, it will spread and you can..."*
+
+### Architectural Requirements:
+
+1. **Mobile Fullscreen / Focus Mode for Visualization Stage (Guided & Loop):**
+   - On mobile devices (viewports < 640px), the 960×540 SVG stage scaled into a ~192px card produces tiny, unreadable text (~4.9px).
+   - Add a Fullscreen / Expand toggle (`Maximize2` / `Minimize2` from `lucide-react`) in the terminal frame / stage header.
+   - When clicked: The stage expands to fill the entire viewport (`fixed inset-0 z-50 bg-[var(--bg)] flex flex-col p-2`), giving maximum canvas size for pinch-to-zoom and two-finger panning.
+   - Works seamlessly in both Guided visualizer and Ambient loop modes.
+
+2. **Strict Arabic-First Zero-Overlap Law:**
+   - Arabic is the primary language (`dir="rtl"`).
+   - Zero tolerance for overlapping or colliding UI elements: corner buttons, checkboxes, badges, status chips, and cards must maintain guaranteed clearance in both Arabic and English.
+   - Never stack or position elements on top of each other. Use responsive flex-wrapping and safe margin zones.
+
+3. **Foldable Animated Camera Dock (Spring Pill):**
+   - The zoom-in, zoom-out, 3D tilt, and reload controls must NOT sit as an immovable horizontal bar blocking canvas content.
+   - Implement as a sleek, foldable floating action pill with a smooth spring opening/closing animation.
+   - On hover (desktop) or tap (mobile/touch), the pill smoothly expands/spreads to reveal Zoom In (`+`), Zoom Out (`-`), 3D Tilt, and Reset buttons.
+   - On mouse leave or after canvas interaction, it neatly folds back into a single compact pill showing the current zoom % or camera badge.
+
 

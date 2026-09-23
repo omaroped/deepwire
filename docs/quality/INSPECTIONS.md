@@ -9,9 +9,9 @@
 ## 📡 Live Status & Instructions
 
 * **Current Active Phase:** Phase Q3 (Typography & Bidi Foundations) + R22 Polish
-* **Current Active Task:** Q3.7 (Migrate scenes module by module: networking → robotics → python → drones)
-* **Last Verified Task:** Q3.6 (`d91aa03` - **PASS**)
-* **Active Directive:** Execute Q3.7, implement R22.1 Presentation Deck Containment (letterbox fit to 100vw×100vh with Space/Arrow navigation), and R22.3 buttery smooth camera dock spring. Inspection cadence is now 1.0–1.5 hr batched review with zero screenshots.
+* **Current Active Task:** Q3.7d (Migrate scenes module by module: drones)
+* **Last Verified Task:** Q3.7c (`a1ccfcf` - **PASS**)
+* **Active Directive:** Execute Q3.7d (Drones module scenes in `src/components/animations/drones/`), then Q3.8 (Ambient loops), then Phase Q4. Inspection cadence is now 1.0–1.5 hr batched review with zero screenshots.
 
 ---
 
@@ -19,6 +19,7 @@
 
 | Timestamp (UTC) | Task ID | Commit | Inspector Verdict | Summary & Action Required |
 |---|---|---|---|---|
+| 2026-09-23 14:31 | Q3.7c | `a1ccfcf` | **PASS** | Python scenes migrated to primitives: 10 scene files swept and converted to `Lbl`/`MixedLbl`, prose and code token isolation verified; `gates:commit` 100% green. Coder proceeding with Q3.7d (drones). |
 | 2026-09-23 07:22 | Q3.7b | `59b8d17` | **PASS** | Robotics scenes migrated to primitives: all 14 scenes swept, 85 raw-text direction violations fixed with `Lbl`/`MixedLbl`, array-direction preserved; `gates:commit` 100% green. Coder proceeding with python/drones. |
 | 2026-09-23 07:00 | Q3.7a | `a78b50b` | **PASS** | Networking scenes migrated to primitives: all 15 concepts swept, 93 raw-text direction violations fixed with `Lbl`/`MixedLbl`, array-derived direction added to `Lbl`; `gates:commit` 100% green. Coder proceeding with robotics/python/drones. |
 | 2026-09-23 07:35 | Q3.6 | `d91aa03` | **PASS** | Migrate primitives delivered: measured Chip without heuristics, RTL-aware Note with mirrored accent bar, `SceneParagraph` replacing all `<foreignObject>` in `rb-origins`; all unit & commit gates 100% green. Cleared for Q3.7. |

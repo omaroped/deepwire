@@ -11,7 +11,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, Note, Check, CodeTspan } from "../shared";
+import { Scene, Lbl, Chip, Note, Check } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { PyOopLabels } from "./py-oop-labels";
 
@@ -40,9 +40,10 @@ function BlueprintFrame({ x, y, w, h, title }: { x: number; y: number; w: number
         <circle key={i} cx={cx} cy={cy} r={3.4} fill="none" stroke={ACC} strokeWidth={1.4} />
       ))}
       <rect x={x + w / 2 - 92} y={y - 14} width={184} height={28} rx={9} fill={ACC} />
-      <text x={x + w / 2} y={y + 0.5} className="svg-lbl" fontSize={13} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill="var(--card)">
+      <Lbl x={x + w / 2} y={y + 0.5} size={13} weight={800} anchor="middle" fill="var(--card)">
         {title}
-      </text>
+      
+            </Lbl>
     </g>
   );
 }
@@ -76,25 +77,29 @@ function StepBlueprint({ labels: L }: { labels: PyOopLabels }) {
         <BlueprintFrame x={280} y={170} w={400} h={280} title={L.className} />
         {/* the drawn attributes */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.5 }}>
-          <text x={320} y={216} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill={VIOLET}>
+          <Lbl x={320} y={216} size={12.5} anchor="start" fill={VIOLET}>
             name
-          </text>
+          
+            </Lbl>
           <line x1={320} y1={228} x2={420} y2={228} stroke={VIOLET} strokeWidth={1.2} strokeDasharray="3 3" opacity={0.6} />
-          <text x={320} y={256} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill={VIOLET}>
+          <Lbl x={320} y={256} size={12.5} anchor="start" fill={VIOLET}>
             battery
-          </text>
+          
+            </Lbl>
           <line x1={320} y1={268} x2={420} y2={268} stroke={VIOLET} strokeWidth={1.2} strokeDasharray="3 3" opacity={0.6} />
         </motion.g>
         {/* the drawn methods */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.5 }}>
           <rect x={480} y={196} width={170} height={38} rx={9} fill="var(--panel)" stroke={GREEN} strokeWidth={1.6} />
-          <text x={565} y={216} className="svg-lbl" fontSize={11.5} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+          <Lbl x={565} y={216} size={11.5} anchor="middle" fill={GREEN}>
             charge()
-          </text>
+          
+            </Lbl>
           <rect x={480} y={244} width={170} height={38} rx={9} fill="var(--panel)" stroke={GREEN} strokeWidth={1.6} />
-          <text x={565} y={264} className="svg-lbl" fontSize={11.5} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+          <Lbl x={565} y={264} size={11.5} anchor="middle" fill={GREEN}>
             speak()
-          </text>
+          
+            </Lbl>
         </motion.g>
         {/* labels */}
         <Lbl x={370} y={310} size={10.5} fill={VIOLET}>
@@ -108,8 +113,9 @@ function StepBlueprint({ labels: L }: { labels: PyOopLabels }) {
           <rect x={320} y={340} width={330} height={44} rx={9} fill={ACC} opacity={0.1} />
           <rect x={320} y={340} width={330} height={44} rx={9} fill="none" stroke={ACC} strokeWidth={1.8} />
           <Lbl x={485} y={363} size={12.5} weight={700} anchor="middle" fill={ACC}>
-            <CodeTspan text="__init__" /> — {L.birth}
-          </Lbl>
+            {L.initChip} — {L.birth}
+          
+            </Lbl>
         </motion.g>
       </motion.g>
 
@@ -132,21 +138,26 @@ function StepBirth({ labels: L }: { labels: PyOopLabels }) {
       {/* the call line */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={300} y={150} width={360} height={46} rx={10} fill="var(--panel)" />
-        <text x={326} y={174} className="svg-lbl" fontSize={14} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+        {/* code row (Q3.5 data-dw-code exemption) */}
+        <g data-dw-code="true">
+        <Lbl x={326} y={174} size={14} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>r1</tspan>
           <tspan fill="var(--ink-2)"> = Robot(</tspan>
           <tspan fill={GREEN}>&quot;رفيق&quot;</tspan>
           <tspan fill="var(--ink-2)">)</tspan>
-        </text>
+        
+            </Lbl>
+        </g>
       </motion.g>
 
       {/* the blueprint (small, left) */}
       <motion.g initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, ...EASE }}>
         <BlueprintFrame x={170} y={240} w={280} h={190} title={L.className} />
         <rect x={210} y={310} width={200} height={40} rx={9} fill={ACC} opacity={0.12} />
-        <text x={310} y={331} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={ACC}>
+        <Lbl x={310} y={331} size={12} weight={700} anchor="middle" fill={ACC}>
           {L.initChip}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the stamping arrow */}
@@ -163,22 +174,25 @@ function StepBirth({ labels: L }: { labels: PyOopLabels }) {
         <rect x={580} y={236} width={240} height={196} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.4} />
         {/* instance label */}
         <rect x={640} y={222} width={120} height={28} rx={9} fill={GREEN} />
-        <text x={700} y={237} className="svg-lbl" fontSize={12.5} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill="var(--card)">
+        <Lbl x={700} y={237} size={12.5} weight={800} anchor="middle" fill="var(--card)">
           r1
-        </text>
+        
+            </Lbl>
         {/* the robot glyph */}
         <rect x={676} y={266} width={48} height={34} rx={9} fill="var(--panel)" stroke={ACC} strokeWidth={1.8} />
         <circle cx={690} cy={280} r={2.6} fill={CYAN} />
         <circle cx={710} cy={280} r={2.6} fill={CYAN} />
         {/* the filled card */}
         <rect x={600} y={314} width={200} height={34} rx={8} fill="var(--panel)" />
-        <text x={700} y={332} className="svg-lbl" fontSize={11.5} textAnchor="middle" dominantBaseline="middle" fill={VIOLET} data-dw-code="true">
+        <Lbl x={700} y={332} size={11.5} anchor="middle" fill={VIOLET}>
           name = &quot;رفيق&quot;
-        </text>
+        
+            </Lbl>
         <rect x={600} y={356} width={200} height={34} rx={8} fill="var(--panel)" />
-        <text x={700} y={374} className="svg-lbl" fontSize={11.5} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+        <Lbl x={700} y={374} size={11.5} anchor="middle" fill={VIOLET}>
           battery = 100
-        </text>
+        
+            </Lbl>
       </motion.g>
     </motion.g>
   );
@@ -198,9 +212,10 @@ function StepCard({ labels: L }: { labels: PyOopLabels }) {
         {/* the object core */}
         <rect x={400} y={260} width={160} height={120} rx={16} fill="var(--card)" stroke={ACC} strokeWidth={2.6} />
         <rect x={436} y={246} width={88} height={28} rx={9} fill={ACC} />
-        <text x={480} y={261} className="svg-lbl" fontSize={13} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill="var(--card)">
+        <Lbl x={480} y={261} size={13} weight={800} anchor="middle" fill="var(--card)">
           r1
-        </text>
+        
+            </Lbl>
         {/* the robot glyph */}
         <rect x={456} y={290} width={48} height={34} rx={9} fill="var(--panel)" stroke={ACC} strokeWidth={1.8} />
         <circle cx={470} cy={304} r={2.6} fill={CYAN} />
@@ -213,12 +228,14 @@ function StepCard({ labels: L }: { labels: PyOopLabels }) {
           <Lbl x={205} y={214} size={11} fill={VIOLET}>
             {L.attributes}
           </Lbl>
-          <text x={205} y={244} className="svg-lbl" fontSize={11.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)" data-dw-code="true">
+          <Lbl x={205} y={244} size={11.5} anchor="middle" fill="var(--ink-2)">
             name = &quot;رفيق&quot;
-          </text>
-          <text x={205} y={270} className="svg-lbl" fontSize={11.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+          
+            </Lbl>
+          <Lbl x={205} y={270} size={11.5} anchor="middle" fill="var(--ink-2)">
             battery = 100
-          </text>
+          
+            </Lbl>
         </motion.g>
 
         {/* methods wing (actions) */}
@@ -228,24 +245,30 @@ function StepCard({ labels: L }: { labels: PyOopLabels }) {
           <Lbl x={755} y={214} size={11} fill={GREEN}>
             {L.methods}
           </Lbl>
-          <text x={755} y={244} className="svg-lbl" fontSize={11.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+          <Lbl x={755} y={244} size={11.5} anchor="middle" fill="var(--ink-2)">
             r1.charge()
-          </text>
-          <text x={755} y={270} className="svg-lbl" fontSize={11.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+          
+            </Lbl>
+          <Lbl x={755} y={270} size={11.5} anchor="middle" fill="var(--ink-2)">
             r1.speak()
-          </text>
+          
+            </Lbl>
         </motion.g>
       </motion.g>
 
       {/* the method call demo */}
       <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.7, ...EASE }}>
         <rect x={330} y={430} width={300} height={46} rx={10} fill="var(--panel)" />
-        <text x={480} y={454} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+        {/* code row (Q3.5 data-dw-code exemption) */}
+        <g data-dw-code="true">
+        <Lbl x={480} y={454} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>r1</tspan>
           <tspan fill={CYAN}>.speak()</tspan>
           <tspan fill="var(--ink-2)"> → </tspan>
           <tspan fill={GREEN}>&quot;أنا رفيق&quot;</tspan>
-        </text>
+        
+            </Lbl>
+        </g>
         <Check x={670} y={453} size={17} color={GREEN} />
       </motion.g>
     </motion.g>
@@ -264,9 +287,10 @@ function StepInherit({ labels: L }: { labels: PyOopLabels }) {
       {/* the parent blueprint (top) */}
       <motion.g initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
         <BlueprintFrame x={330} y={160} w={300} h={130} title={L.className} />
-        <text x={480} y={216} className="svg-lbl" fontSize={10.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={480} y={216} size={10.5} anchor="middle" fill="var(--ink-2)">
           name · battery · charge() · speak()
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the inheritance arrow */}
@@ -282,15 +306,17 @@ function StepInherit({ labels: L }: { labels: PyOopLabels }) {
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, ...EASE }}>
         <BlueprintFrame x={280} y={340} w={400} h={150} title={L.childClass} />
         {/* inherited items — dimmed, marked */}
-        <text x={320} y={396} className="svg-lbl" fontSize={10.5} dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={320} y={396} size={10.5} anchor="start" fill="var(--ink-2)">
           name · battery · charge() · speak()
-        </text>
+        
+            </Lbl>
         {/* the child's own addition */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.7, duration: 0.5 }}>
           <rect x={500} y={414} width={150} height={38} rx={9} fill="var(--panel)" stroke={AMBER} strokeWidth={1.8} />
-          <text x={575} y={434} className="svg-lbl" fontSize={11.5} textAnchor="middle" dominantBaseline="middle" fill={AMBER}>
+          <Lbl x={575} y={434} size={11.5} anchor="middle" fill={AMBER}>
             fly()
-          </text>
+          
+            </Lbl>
           <Lbl x={430} y={434} size={10.5} fill={AMBER}>
             +
           </Lbl>
@@ -314,41 +340,47 @@ function StepSuper({ labels: L }: { labels: PyOopLabels }) {
       {/* the child's __init__ code */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={240} y={150} width={480} height={80} rx={12} fill="var(--panel)" />
-        <text x={268} y={178} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={268} y={178} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={AMBER}>def</tspan>
           <tspan fill={CYAN}> __init__</tspan>
           <tspan fill="var(--ink-2)">(</tspan>
           <tspan fill={VIOLET}>self, name</tspan>
           <tspan fill="var(--ink-2)">):</tspan>
-        </text>
-        <text x={296} y={208} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        
+            </Lbl>
+        <Lbl x={296} y={208} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={GREEN}>super()</tspan>
           <tspan fill={CYAN}>.__init__</tspan>
           <tspan fill="var(--ink-2)">(</tspan>
           <tspan fill={VIOLET}>name</tspan>
           <tspan fill="var(--ink-2)">)</tspan>
           <tspan fill={AMBER}>   # 1</tspan>
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the execution ladder: super() up to parent, then back down */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, ...EASE }}>
         {/* parent box (top) */}
         <rect x={330} y={280} width={300} height={76} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />
-        <text x={480} y={308} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={ACC}>
+        <Lbl x={480} y={308} size={12.5} weight={700} anchor="middle" fill={ACC}>
           Robot.__init__
-        </text>
-        <text x={480} y={332} className="svg-lbl" fontSize={11} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        
+            </Lbl>
+        <Lbl x={480} y={332} size={11} anchor="middle" fill="var(--ink-2)">
           name · battery = 100
-        </text>
+        
+            </Lbl>
         {/* child box (bottom) */}
         <rect x={330} y={410} width={300} height={76} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={2.2} />
-        <text x={480} y={438} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={AMBER}>
+        <Lbl x={480} y={438} size={12.5} weight={700} anchor="middle" fill={AMBER}>
           Drone.__init__
-        </text>
-        <text x={480} y={462} className="svg-lbl" fontSize={11} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        
+            </Lbl>
+        <Lbl x={480} y={462} size={11} anchor="middle" fill="var(--ink-2)">
           altitude = 0
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the super() call arrow (up) */}

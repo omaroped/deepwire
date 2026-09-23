@@ -64,9 +64,10 @@ function StepDissolve({ labels: L }: { labels: PySetsLabels }) {
             >
               <circle cx={300 + i * 90} cy={210} r={20} fill={dup ? DANGER : "var(--card)"} opacity={dup ? 0.25 : 1} />
               <circle cx={300 + i * 90} cy={210} r={20} fill="none" stroke={dup ? DANGER : CYAN} strokeWidth={1.8} />
-              <text x={300 + i * 90} y={211} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={dup ? DANGER : CYAN}>
+              <Lbl x={300 + i * 90} y={211} size={13} weight={700} anchor="middle" fill={dup ? DANGER : CYAN}>
                 {n}
-              </text>
+              
+            </Lbl>
             </motion.g>
           );
         })}
@@ -92,9 +93,10 @@ function StepDissolve({ labels: L }: { labels: PySetsLabels }) {
         {[3, 7, 9].map((n, i) => (
           <motion.g key={n} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.5 + i * 0.2, ...EASE }} style={{ transformOrigin: `${414 + i * 66}px 396px` }}>
             <circle cx={414 + i * 66} cy={396} r={19} fill="var(--panel)" stroke={CYAN} strokeWidth={1.8} />
-            <text x={414 + i * 66} y={397} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+            <Lbl x={414 + i * 66} y={397} size={13} weight={700} anchor="middle" fill={CYAN}>
               {n}
-            </text>
+            
+            </Lbl>
           </motion.g>
         ))}
       </motion.g>
@@ -119,18 +121,20 @@ function StepAddDiscard({ labels: L }: { labels: PySetsLabels }) {
         {[3, 7].map((n, i) => (
           <g key={n}>
             <circle cx={360 + i * 72} cy={320} r={19} fill="var(--panel)" stroke={CYAN} strokeWidth={1.8} />
-            <text x={360 + i * 72} y={321} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+            <Lbl x={360 + i * 72} y={321} size={13} weight={700} anchor="middle" fill={CYAN}>
               {n}
-            </text>
+            
+            </Lbl>
           </g>
         ))}
         {/* the newly added 5 — glowing */}
         <motion.g initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.0, ...EASE }} style={{ transformOrigin: "576px 320px" }}>
           <circle cx={576} cy={320} r={19} fill={GREEN} opacity={0.2} />
           <circle cx={576} cy={320} r={19} fill="none" stroke={GREEN} strokeWidth={2.2} />
-          <text x={576} y={321} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+          <Lbl x={576} y={321} size={13} weight={700} anchor="middle" fill={GREEN}>
             5
-          </text>
+          
+            </Lbl>
         </motion.g>
       </motion.g>
 
@@ -147,9 +151,10 @@ function StepAddDiscard({ labels: L }: { labels: PySetsLabels }) {
         {/* the 9 — present from the start, dims away when discard fires */}
         <motion.g initial={{ opacity: 1 }} animate={{ opacity: [1, 1, 0.18] }} transition={{ delay: 0.3, duration: 2.4, times: [0, 0.72, 1] }}>
           <circle cx={504} cy={320} r={19} fill="var(--panel)" stroke={DANGER} strokeWidth={1.8} />
-          <text x={504} y={321} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={DANGER}>
+          <Lbl x={504} y={321} size={13} weight={700} anchor="middle" fill={DANGER}>
             9
-          </text>
+          
+            </Lbl>
         </motion.g>
       </motion.g>
 
@@ -177,15 +182,17 @@ function StepUnion({ labels: L }: { labels: PySetsLabels }) {
         {[1, 2].map((n, i) => (
           <g key={n}>
             <circle cx={A.x - 34 + i * 40} cy={A.y - 30} r={16} fill="var(--card)" stroke={CYAN} strokeWidth={1.6} />
-            <text x={A.x - 34 + i * 40} y={A.y - 29} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+            <Lbl x={A.x - 34 + i * 40} y={A.y - 29} size={12} weight={700} anchor="middle" fill={CYAN}>
               {n}
-            </text>
+            
+            </Lbl>
           </g>
         ))}
         <circle cx={A.x - 14} cy={A.y + 34} r={16} fill="var(--card)" stroke={CYAN} strokeWidth={1.6} />
-        <text x={A.x - 14} y={A.y + 35} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+        <Lbl x={A.x - 14} y={A.y + 35} size={12} weight={700} anchor="middle" fill={CYAN}>
           3
-        </text>
+        
+            </Lbl>
         <Lbl x={A.x - 78} y={A.y - 90} size={11} fill={CYAN}>
           s1
         </Lbl>
@@ -198,15 +205,17 @@ function StepUnion({ labels: L }: { labels: PySetsLabels }) {
         {[3, 4].map((n, i) => (
           <g key={n}>
             <circle cx={B.x - 6 + i * 40} cy={B.y - 30} r={16} fill="var(--card)" stroke={VIOLET} strokeWidth={1.6} />
-            <text x={B.x - 6 + i * 40} y={B.y - 29} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+            <Lbl x={B.x - 6 + i * 40} y={B.y - 29} size={12} weight={700} anchor="middle" fill={VIOLET}>
               {n}
-            </text>
+            
+            </Lbl>
           </g>
         ))}
         <circle cx={B.x + 34} cy={B.y + 34} r={16} fill="var(--card)" stroke={VIOLET} strokeWidth={1.6} />
-        <text x={B.x + 34} y={B.y + 35} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+        <Lbl x={B.x + 34} y={B.y + 35} size={12} weight={700} anchor="middle" fill={VIOLET}>
           5
-        </text>
+        
+            </Lbl>
         <Lbl x={B.x + 78} y={B.y - 90} size={11} fill={VIOLET}>
           s2
         </Lbl>
@@ -215,12 +224,13 @@ function StepUnion({ labels: L }: { labels: PySetsLabels }) {
       {/* the union operator + result */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, ...EASE }}>
         <rect x={280} y={480} width={400} height={44} rx={10} fill="var(--panel)" />
-        <text x={480} y={503} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={480} y={503} size={13} anchor="start" fill="var(--stage-ink)">
           <tspan fill={CYAN}>s1</tspan>
           <tspan fill={AMBER}> | </tspan>
           <tspan fill={VIOLET}>s2</tspan>
           <tspan fill="var(--ink-2)"> = {`{1, 2, 3, 4, 5}`}</tspan>
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       <Chip x={480} y={160} label={L.unionChip} color={AMBER} fontSize={12} h={28} w={130} />
@@ -261,9 +271,10 @@ function StepIntersection({ labels: L }: { labels: PySetsLabels }) {
       {/* the shared element 3 in the lens */}
       <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.3, ...EASE }} style={{ transformOrigin: "480px 330px" }}>
         <circle cx={480} cy={330} r={18} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
-        <text x={480} y={331} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+        <Lbl x={480} y={331} size={13} weight={700} anchor="middle" fill={GREEN}>
           3
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* non-shared elements fade */}
@@ -275,21 +286,23 @@ function StepIntersection({ labels: L }: { labels: PySetsLabels }) {
       ].map((e, i) => (
         <motion.g key={e.n} initial={{ opacity: 1 }} animate={{ opacity: 0.3 }} transition={{ delay: 1.3, duration: 0.6 }}>
           <circle cx={e.x} cy={e.y} r={16} fill="var(--card)" stroke={e.c} strokeWidth={1.6} />
-          <text x={e.x} y={e.y + 1} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={e.c}>
+          <Lbl x={e.x} y={e.y + 1} size={12} weight={700} anchor="middle" fill={e.c}>
             {e.n}
-          </text>
+          
+            </Lbl>
         </motion.g>
       ))}
 
       {/* the result */}
       <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.7, ...EASE }}>
         <rect x={280} y={480} width={400} height={44} rx={10} fill="var(--panel)" />
-        <text x={480} y={503} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={480} y={503} size={13} anchor="start" fill="var(--stage-ink)">
           <tspan fill={CYAN}>s1</tspan>
           <tspan fill={AMBER}> &amp; </tspan>
           <tspan fill={VIOLET}>s2</tspan>
           <tspan fill="var(--ink-2)"> = {`{3}`}</tspan>
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       <Chip x={480} y={160} label={L.intersectionChip} color={GREEN} fontSize={12} h={28} w={150} />
@@ -335,9 +348,10 @@ function StepRace({ labels: L }: { labels: PySetsLabels }) {
         </Lbl>
         {/* the hash gate */}
         <rect x={250} y={330} width={70} height={56} rx={10} fill="var(--panel)" stroke={AMBER} strokeWidth={1.8} />
-        <text x={285} y={360} className="svg-lbl" fontSize={10} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={AMBER}>
+        <Lbl x={285} y={360} size={10} weight={700} anchor="middle" fill={AMBER}>
           hash
-        </text>
+        
+            </Lbl>
         {/* the one jump */}
         <motion.path d="M 328 358 C 400 358 480 358 560 358" fill="none" stroke={GREEN} strokeWidth={2.6} strokeDasharray="6 5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.2, duration: 0.7 }} />
         <motion.path d="M 574 358 L 558 350 L 558 366 Z" fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.85, duration: 0.2 }} />
@@ -345,9 +359,10 @@ function StepRace({ labels: L }: { labels: PySetsLabels }) {
         <motion.g initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.9, ...EASE }} style={{ transformOrigin: "620px 358px" }}>
           <rect x={590} y={336} width={60} height={44} rx={9} fill={GREEN} opacity={0.16} />
           <rect x={590} y={336} width={60} height={44} rx={9} fill="none" stroke={GREEN} strokeWidth={2} />
-          <text x={620} y={359} className="svg-lbl" fontSize={12} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+          <Lbl x={620} y={359} size={12} weight={800} anchor="middle" fill={GREEN}>
             5 ✓
-          </text>
+          
+            </Lbl>
         </motion.g>
         <Lbl x={660} y={400} size={10.5} fill={GREEN}>
           {L.inO1}

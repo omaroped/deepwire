@@ -86,12 +86,14 @@ function StepHalt({ labels: L }: { labels: PyExceptionsLabels }) {
         <Lbl x={300} y={358} size={11.5} weight={700} fill={DANGER} anchor="start">
           {L.traceback}
         </Lbl>
-        <text x={300} y={386} className="svg-lbl" fontSize={11.5} textAnchor="start" dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={300} y={386} size={11.5} anchor="start" fill="var(--ink-2)">
           ValueError: invalid literal for int()
-        </text>
-        <text x={300} y={412} className="svg-lbl" fontSize={11} textAnchor="start" dominantBaseline="middle" fill="var(--ink-2)">
+        
+            </Lbl>
+        <Lbl x={300} y={412} size={11} anchor="start" fill="var(--ink-2)">
           Program stopped — no net to catch it
-        </text>
+        
+            </Lbl>
         <Cross x={660} y={398} size={18} />
       </motion.g>
 
@@ -112,19 +114,21 @@ function StepNet({ labels: L }: { labels: PyExceptionsLabels }) {
       {/* the code */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={270} y={150} width={420} height={100} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        <text x={300} y={182} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={300} y={182} size={13} anchor="start" fill="var(--stage-ink)">
           <tspan fill={AMBER}>try</tspan>
           <tspan fill="var(--ink-2)">:</tspan>
           <tspan fill={CYAN}>  n = int(</tspan>
           <tspan fill={GREEN}>&quot;&quot;</tspan>
           <tspan fill={CYAN}>)</tspan>
-        </text>
-        <text x={300} y={218} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
+        
+            </Lbl>
+        <Lbl x={300} y={218} size={13} anchor="start" fill="var(--stage-ink)">
           <tspan fill={AMBER}>except</tspan>
           <tspan fill={VIOLET}> ValueError</tspan>
           <tspan fill="var(--ink-2)">:</tspan>
           <tspan fill={CYAN}>  n = 0</tspan>
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the acrobat scene: the error ball falls into the net */}
@@ -136,9 +140,10 @@ function StepNet({ labels: L }: { labels: PyExceptionsLabels }) {
         {/* the falling error ball */}
         <motion.g initial={{ y: 0, opacity: 0 }} animate={{ y: [0, 96], opacity: [0, 1, 1] }} transition={{ delay: 1.0, duration: 1.1, times: [0, 0.2, 1], ease: "easeIn" }}>
           <circle cx={340} cy={336} r={15} fill={DANGER} />
-          <text x={340} y={337} className="svg-lbl" fontSize={8.5} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill="var(--card)">
+          <Lbl x={340} y={337} size={8.5} weight={800} anchor="middle" fill="var(--card)">
             Err
-          </text>
+          
+            </Lbl>
         </motion.g>
         {/* the net — catches at the bottom of the fall */}
         <motion.path
@@ -199,17 +204,20 @@ function StepTypes({ labels: L }: { labels: PyExceptionsLabels }) {
           <rect x={220} y={t.y - 28} width={520} height={60} rx={12} fill="var(--card)" stroke={t.c} strokeWidth={2} />
           {/* the exception nameplate */}
           <rect x={240} y={t.y - 16} width={190} height={34} rx={8} fill={t.c} opacity={0.12} />
-          <text x={335} y={t.y + 2} className="svg-lbl" fontSize={12.5} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={t.c}>
+          <Lbl x={335} y={t.y + 2} size={12.5} weight={800} anchor="middle" fill={t.c}>
             {t.name}
-          </text>
+          
+            </Lbl>
           {/* the trigger */}
-          <text x={470} y={t.y + 2} className="svg-lbl" fontSize={11.5} textAnchor="start" dominantBaseline="middle" fill="var(--ink-2)">
+          <Lbl x={470} y={t.y + 2} size={11.5} anchor="start" fill="var(--ink-2)">
             {t.when}
-          </text>
+          
+            </Lbl>
           {/* the except clause */}
-          <text x={660} y={t.y + 2} className="svg-lbl" fontSize={10.5} textAnchor="start" dominantBaseline="middle" fill={t.c}>
+          <Lbl x={660} y={t.y + 2} size={10.5} anchor="start" fill={t.c}>
             except {t.name.split("Error")[0]}…
-          </text>
+          
+            </Lbl>
         </motion.g>
       ))}
 
@@ -232,12 +240,14 @@ function StepElseFinally({ labels: L }: { labels: PyExceptionsLabels }) {
         {/* try block */}
         <rect x={170} y={170} width={200} height={130} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={2.2} />
         <Chip x={270} y={198} label="try:" color={AMBER} fontSize={12} h={28} w={100} />
-        <text x={270} y={240} className="svg-lbl" fontSize={11} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={270} y={240} size={11} anchor="middle" fill="var(--ink-2)">
           n = int(input())
-        </text>
-        <text x={270} y={266} className="svg-lbl" fontSize={10.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        
+            </Lbl>
+        <Lbl x={270} y={266} size={10.5} anchor="middle" fill="var(--ink-2)">
           risky work
-        </text>
+        
+            </Lbl>
 
         {/* success arrow → else */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.5 }}>
@@ -251,9 +261,10 @@ function StepElseFinally({ labels: L }: { labels: PyExceptionsLabels }) {
         <motion.g initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2, ...EASE }}>
           <rect x={490} y={170} width={180} height={130} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
           <Chip x={580} y={198} label={`${L.elseChip}:`} color={GREEN} fontSize={12} h={28} w={90} />
-          <text x={580} y={240} className="svg-lbl" fontSize={11} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+          <Lbl x={580} y={240} size={11} anchor="middle" fill="var(--ink-2)">
             runs when no error
-          </text>
+          
+            </Lbl>
         </motion.g>
 
         {/* error arrow → except */}
@@ -268,9 +279,10 @@ function StepElseFinally({ labels: L }: { labels: PyExceptionsLabels }) {
         <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6, ...EASE }}>
           <rect x={490} y={340} width={180} height={110} rx={12} fill="var(--card)" stroke={DANGER} strokeWidth={2.2} />
           <Chip x={580} y={366} label="except:" color={DANGER} fontSize={12} h={28} w={100} />
-          <text x={580} y={404} className="svg-lbl" fontSize={11} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+          <Lbl x={580} y={404} size={11} anchor="middle" fill="var(--ink-2)">
             handles the error
-          </text>
+          
+            </Lbl>
         </motion.g>
       </motion.g>
 
@@ -279,9 +291,10 @@ function StepElseFinally({ labels: L }: { labels: PyExceptionsLabels }) {
         <rect x={170} y={470} width={500} height={44} rx={10} fill={ACC} opacity={0.1} />
         <rect x={170} y={470} width={500} height={44} rx={10} fill="none" stroke={ACC} strokeWidth={2.2} />
         <Chip x={250} y={492} label={`${L.finallyChip}:`} color={ACC} fontSize={12} h={28} w={110} />
-        <text x={470} y={493} className="svg-lbl" fontSize={11.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={470} y={493} size={11.5} anchor="middle" fill="var(--ink-2)">
           always runs — close(), cleanup
-        </text>
+        
+            </Lbl>
         {/* the always-arrows from all three blocks down into finally */}
         <path d="M 270 304 L 270 466" stroke={ACC} strokeWidth={1.4} strokeDasharray="3 5" opacity={0.6} />
         <path d="M 580 306 L 580 340" stroke={ACC} strokeWidth={1.4} strokeDasharray="3 5" opacity={0} />
@@ -305,25 +318,31 @@ function StepRaise({ labels: L }: { labels: PyExceptionsLabels }) {
       {/* the function code */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={230} y={150} width={500} height={120} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        <text x={260} y={182} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={260} y={182} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={AMBER}>def</tspan>
           <tspan fill={CYAN}> set_age</tspan>
           <tspan fill="var(--ink-2)">(</tspan>
           <tspan fill={VIOLET}>age</tspan>
           <tspan fill="var(--ink-2)">):</tspan>
-        </text>
-        <text x={292} y={212} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        
+            </Lbl>
+        <Lbl x={292} y={212} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={AMBER}>if</tspan>
           <tspan fill={VIOLET}> age</tspan>
           <tspan fill="var(--ink-2)"> &lt; 0:</tspan>
-        </text>
+        
+            </Lbl>
         <motion.rect x={310} y={226} width={330} height={32} rx={8} fill={DANGER} initial={{ opacity: 0 }} animate={{ opacity: 0.14 }} transition={{ delay: 1.2, duration: 0.5 }} />
-        <text x={324} y={243} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+        {/* code row (Q3.5 data-dw-code exemption) */}
+        <g data-dw-code="true">
+        <Lbl x={324} y={243} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={DANGER}>raise</tspan>
           <tspan fill={VIOLET}> ValueError(</tspan>
           <tspan fill={GREEN}>&quot;عمر مستحيل&quot;</tspan>
           <tspan fill={VIOLET}>)</tspan>
-        </text>
+        
+            </Lbl>
+        </g>
       </motion.g>
 
       {/* the broadcast tower scene */}
@@ -331,9 +350,10 @@ function StepRaise({ labels: L }: { labels: PyExceptionsLabels }) {
         <rect x={150} y={300} width={660} height={190} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
         {/* the call site */}
         <rect x={190} y={330} width={190} height={60} rx={10} fill="var(--panel)" stroke={CYAN} strokeWidth={1.8} />
-        <text x={285} y={364} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+        <Lbl x={285} y={364} size={12.5} weight={700} anchor="middle" fill={CYAN}>
           set_age(-5)
-        </text>
+        
+            </Lbl>
         {/* the raise beam */}
         <motion.path
           d="M 390 360 L 520 360"
@@ -365,12 +385,14 @@ function StepRaise({ labels: L }: { labels: PyExceptionsLabels }) {
         {/* the received error above */}
         <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.8, ...EASE }}>
           <rect x={610} y={330} width={180} height={60} rx={10} fill="var(--card)" stroke={DANGER} strokeWidth={2} />
-          <text x={700} y={352} className="svg-lbl" fontSize={10.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={DANGER}>
+          <Lbl x={700} y={352} size={10.5} weight={700} anchor="middle" fill={DANGER}>
             {L.valueError}
-          </text>
-          <text x={700} y={374} className="svg-lbl" fontSize={10} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)" data-dw-code="true">
+          
+            </Lbl>
+          <Lbl x={700} y={374} size={10} anchor="middle" fill="var(--ink-2)">
             &quot;عمر مستحيل&quot;
-          </text>
+          
+            </Lbl>
         </motion.g>
         <Lbl x={480} y={452} size={11.5} fill="var(--ink-2)">
           {L.yourError} — بثٌّ عمدًا لمن يعلو في سلسلة النداء

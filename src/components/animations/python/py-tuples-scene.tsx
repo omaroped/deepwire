@@ -12,6 +12,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Note, Check, Cross } from "../shared";
+import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyTuplesLabels } from "./py-tuples-labels";
 
@@ -37,9 +38,10 @@ function FrozenTuple({ x, y, items, w = 90 }: { x: number; y: number; items: str
       {items.map((it, i) => (
         <g key={i}>
           <rect x={x + i * w} y={y - 26} width={w - 8} height={52} rx={8} fill="var(--card)" stroke={ACC} strokeWidth={1.8} />
-          <text x={x + i * w + (w - 8) / 2} y={y + 1} className="svg-lbl" fontSize={15} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)" data-dw-code="true">
+          <Lbl x={x + i * w + (w - 8) / 2} y={y + 1} size={15} weight={700} anchor="middle" fill="var(--ink-2)">
             {it}
-          </text>
+          
+            </Lbl>
           {/* the ice glaze */}
           <line x1={x + i * w + 4} y1={y - 20} x2={x + i * w + w - 16} y2={y - 20} stroke={CYAN} strokeWidth={1.6} opacity={0.6} />
         </g>
@@ -76,12 +78,13 @@ function StepFreeze({ labels: L }: { labels: PyTuplesLabels }) {
       {/* the code */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={310} y={150} width={340} height={46} rx={10} fill="var(--panel)" />
-        <text x={336} y={174} className="svg-lbl" fontSize={14} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={336} y={174} size={14} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>t</tspan>
           <tspan fill="var(--ink-2)"> = (</tspan>
           <tspan fill={CYAN}>10, 20, 30</tspan>
           <tspan fill="var(--ink-2)">)</tspan>
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the frozen tuple */}
@@ -109,12 +112,13 @@ function StepFreeze({ labels: L }: { labels: PyTuplesLabels }) {
       {/* the rejected mutation */}
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4, ...EASE }}>
         <rect x={280} y={440} width={400} height={44} rx={10} fill="var(--panel)" />
-        <text x={350} y={463} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={350} y={463} size={13} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>t</tspan>
           <tspan fill={CYAN}>[0]</tspan>
           <tspan fill="var(--ink-2)"> = </tspan>
           <tspan fill={CYAN}>99</tspan>
-        </text>
+        
+            </Lbl>
         <Cross x={620} y={462} size={19} />
         <Lbl x={700} y={462} size={12} weight={700} fill={DANGER}>
           {L.mutationRejected}
@@ -146,12 +150,13 @@ function StepRead({ labels: L }: { labels: PyTuplesLabels }) {
       {/* the read: t[1] → 20 works */}
       <motion.g initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.8, ...EASE }}>
         <rect x={200} y={360} width={280} height={46} rx={10} fill="var(--panel)" />
-        <text x={226} y={384} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={226} y={384} size={13} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>t</tspan>
           <tspan fill={CYAN}>[1]</tspan>
           <tspan fill="var(--ink-2)"> → </tspan>
           <tspan fill={GREEN}>20</tspan>
-        </text>
+        
+            </Lbl>
         <Check x={520} y={383} size={18} color={GREEN} />
         <path d="M 420 300 C 420 330 380 344 344 352" fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="4 4" />
       </motion.g>
@@ -159,12 +164,13 @@ function StepRead({ labels: L }: { labels: PyTuplesLabels }) {
       {/* the write: rejected */}
       <motion.g initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2, ...EASE }}>
         <rect x={560} y={360} width={280} height={46} rx={10} fill="var(--panel)" />
-        <text x={586} y={384} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={586} y={384} size={13} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>t</tspan>
           <tspan fill={CYAN}>[1]</tspan>
           <tspan fill="var(--ink-2)"> = </tspan>
           <tspan fill={CYAN}>99</tspan>
-        </text>
+        
+            </Lbl>
         <Cross x={824} y={383} size={18} />
         <Lbl x={700} y={428} size={10.5} fill={DANGER}>
           {L.mutationRejected}
@@ -192,18 +198,20 @@ function StepPack({ labels: L }: { labels: PyTuplesLabels }) {
         {[10, 20, 30].map((n, i) => (
           <motion.g key={n} initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 + i * 0.25, ...EASE }}>
             <circle cx={230 + i * 76} cy={270} r={20} fill="var(--panel)" stroke={CYAN} strokeWidth={1.8} />
-            <text x={230 + i * 76} y={271} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+            <Lbl x={230 + i * 76} y={271} size={13} weight={700} anchor="middle" fill={CYAN}>
               {n}
-            </text>
+            
+            </Lbl>
           </motion.g>
         ))}
         {/* the packed tuple below */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.5 }}>
           <FrozenTuple x={205} y={370} items={["10", "20", "30"]} w={80} />
         </motion.g>
-        <text x={305} y={436} className="svg-lbl" fontSize={11} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={305} y={436} size={11} anchor="middle" fill="var(--ink-2)">
           point = 10, 20, 30
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the flow arrow */}
@@ -219,15 +227,17 @@ function StepPack({ labels: L }: { labels: PyTuplesLabels }) {
         {["x", "y", "z"].map((nm, i) => (
           <motion.g key={nm} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.6 + i * 0.2, ...EASE }}>
             <rect x={545 + i * 90} y={330} width={70} height={40} rx={9} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.6} />
-            <text x={580 + i * 90} y={351} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+            <Lbl x={580 + i * 90} y={351} size={12.5} weight={700} anchor="middle" fill={VIOLET}>
               {nm}
-            </text>
+            
+            </Lbl>
             <path d={`M ${581 + i * 90} ${300} L ${581 + i * 90} ${324}`} stroke={GREEN} strokeWidth={1.6} strokeDasharray="3 4" />
           </motion.g>
         ))}
-        <text x={665} y={414} className="svg-lbl" fontSize={11} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={665} y={414} size={11} anchor="middle" fill="var(--ink-2)">
           x, y, z = point
-        </text>
+        
+            </Lbl>
       </motion.g>
     </motion.g>
   );
@@ -245,7 +255,7 @@ function StepSwap({ labels: L }: { labels: PyTuplesLabels }) {
       {/* the one line */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={300} y={150} width={360} height={46} rx={10} fill="var(--panel)" />
-        <text x={326} y={174} className="svg-lbl" fontSize={14} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={326} y={174} size={14} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>a</tspan>
           <tspan fill="var(--ink-2)">, </tspan>
           <tspan fill={VIOLET}>b</tspan>
@@ -253,7 +263,8 @@ function StepSwap({ labels: L }: { labels: PyTuplesLabels }) {
           <tspan fill={VIOLET}>b</tspan>
           <tspan fill="var(--ink-2)">, </tspan>
           <tspan fill={VIOLET}>a</tspan>
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* before boxes */}
@@ -262,16 +273,18 @@ function StepSwap({ labels: L }: { labels: PyTuplesLabels }) {
         <Lbl x={395} y={262} size={10.5} fill="var(--ink-2)">
           a
         </Lbl>
-        <text x={395} y={284} className="svg-lbl" fontSize={16} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+        <Lbl x={395} y={284} size={16} weight={800} anchor="middle" fill={CYAN}>
           5
-        </text>
+        
+            </Lbl>
         <rect x={500} y={240} width={130} height={54} rx={10} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
         <Lbl x={565} y={262} size={10.5} fill="var(--ink-2)">
           b
         </Lbl>
-        <text x={565} y={284} className="svg-lbl" fontSize={16} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={AMBER}>
+        <Lbl x={565} y={284} size={16} weight={800} anchor="middle" fill={AMBER}>
           9
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the crossing arcs */}
@@ -288,16 +301,18 @@ function StepSwap({ labels: L }: { labels: PyTuplesLabels }) {
         <Lbl x={395} y={422} size={10.5} fill="var(--ink-2)">
           a
         </Lbl>
-        <text x={395} y={444} className="svg-lbl" fontSize={16} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={AMBER}>
+        <Lbl x={395} y={444} size={16} weight={800} anchor="middle" fill={AMBER}>
           9
-        </text>
+        
+            </Lbl>
         <rect x={500} y={400} width={130} height={54} rx={10} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
         <Lbl x={565} y={422} size={10.5} fill="var(--ink-2)">
           b
         </Lbl>
-        <text x={565} y={444} className="svg-lbl" fontSize={16} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+        <Lbl x={565} y={444} size={16} weight={800} anchor="middle" fill={CYAN}>
           5
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the intermediate tuple note */}
@@ -317,19 +332,24 @@ function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
         {L.s5Hint}
       </Lbl>
 
-      {/* the code */}
+      {/* the code — data-dw-code (Q3.5 contract); each Arabic literal is a
+          CodeTspan island: the ", " between two RTL runs would otherwise
+          resolve RTL (UAX#9 N1) and display the tuple in reversed order */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={240} y={150} width={480} height={46} rx={10} fill="var(--panel)" />
-        <text x={266} y={174} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+        <g data-dw-code="true">
+        <Lbl x={266} y={174} size={13.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>distances</tspan>
           <tspan fill="var(--ink-2)">{`{`}</tspan>
           <tspan fill={CYAN}>(</tspan>
-          <tspan fill={GREEN}>&quot;جدة&quot;, &quot;مكة&quot;</tspan>
+          <CodeTspan text={'"جدة"'} fill={GREEN} />, <CodeTspan text={'"مكة"'} fill={GREEN} />
           <tspan fill={CYAN}>)</tspan>
           <tspan fill="var(--ink-2)">: </tspan>
           <tspan fill={CYAN}>79</tspan>
           <tspan fill="var(--ink-2)">{`}`}</tspan>
-        </text>
+        
+            </Lbl>
+        </g>
       </motion.g>
 
       {/* the frozen key entering the hash gate */}
@@ -343,12 +363,14 @@ function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
         <path d="M 430 300 L 500 300" stroke={ACC} strokeWidth={2.4} />
         {/* the hash gate */}
         <rect x={504} y={266} width={90} height={68} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <text x={549} y={292} className="svg-lbl" fontSize={10.5} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={AMBER}>
+        <Lbl x={549} y={292} size={10.5} weight={800} anchor="middle" fill={AMBER}>
           hash()
-        </text>
+        
+            </Lbl>
         <Lbl x={549} y={314} size={9.5} anchor="middle" fill="var(--ink-2)">
           {L.hashable}
-        </Lbl>
+        
+            </Lbl>
         <path d="M 598 300 L 660 300" stroke={GREEN} strokeWidth={2.4} />
       </motion.g>
 
@@ -356,25 +378,35 @@ function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
       <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.4, ...EASE }}>
         <rect x={664} y={264} width={210} height={72} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
         <rect x={680} y={250} width={178} height={24} rx={7} fill={VIOLET} />
-        <text x={769} y={263} className="svg-lbl" fontSize={10.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--card)" data-dw-code="true">
-          (&quot;جدة&quot;, &quot;مكة&quot;)
-        </text>
-        <text x={769} y={304} className="svg-lbl" fontSize={17} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+        {/* tuple key — order is the concept: CodeTspan islands keep
+            جدة before مكة under the LTR code contract (Q3.5) */}
+        <g data-dw-code="true">
+        <Lbl x={769} y={263} size={10.5} weight={700} anchor="middle" fill="var(--card)">
+          (<CodeTspan text={'"جدة"'} />, <CodeTspan text={'"مكة"'} />)
+        
+            </Lbl>
+        </g>
+        <Lbl x={769} y={304} size={17} weight={800} anchor="middle" fill={GREEN}>
           79 km
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the contrast: a list key would fail */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.9, ...EASE }}>
         <rect x={240} y={400} width={480} height={44} rx={10} fill="var(--panel)" opacity={0.7} />
-        <text x={310} y={423} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+        {/* code row + CodeTspan islands (UAX#9 N1, Q3.5 contract) */}
+        <g data-dw-code="true">
+        <Lbl x={310} y={423} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>distances</tspan>
           <tspan fill="var(--ink-2)">{`{`}</tspan>
           <tspan fill={CYAN}>[</tspan>
-          <tspan fill={GREEN}>&quot;جدة&quot;, &quot;مكة&quot;</tspan>
+          <CodeTspan text={'"جدة"'} fill={GREEN} />, <CodeTspan text={'"مكة"'} fill={GREEN} />
           <tspan fill={CYAN}>]</tspan>
           <tspan fill="var(--ink-2)">: …{`}`}</tspan>
-        </text>
+        
+            </Lbl>
+        </g>
         <Cross x={700} y={422} size={17} />
         <Lbl x={770} y={422} size={10.5} fill={DANGER}>
           list ✗ unhashable

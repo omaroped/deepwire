@@ -12,6 +12,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Note, Check, Cross, useMeasuredTextWidth } from "../shared";
+import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyDictsLabels } from "./py-dicts-labels";
 
@@ -39,11 +40,13 @@ function Drawer({ x, y, k, v, hot, w = 250 }: { x: number; y: number; k: string;
       <rect x={x + 14} y={y - 14} width={plateW} height={28} rx={8} fill={VIOLET} />
       <Lbl x={x + 14 + plateW / 2} y={y + 0.5} size={11.5} weight={700} anchor="middle" fill="var(--card)">
         {k}
-      </Lbl>
+      
+            </Lbl>
       {measureEl}
-      <text x={x + w / 2 + 10} y={y + 34} className="svg-lbl" fontSize={14} fontWeight={600} textAnchor="middle" dominantBaseline="middle" fill={hot ? ACC : "var(--ink-2)"} data-dw-code="true">
+      <Lbl x={x + w / 2 + 10} y={y + 34} size={14} weight={600} anchor="middle" fill={hot ? ACC : "var(--ink-2)"}>
         {v}
-      </text>
+      
+            </Lbl>
       {/* the drawer handle */}
       <line x1={x + w - 26} y1={y + 29} x2={x + w - 10} y2={y + 29} stroke="var(--ink-3)" strokeWidth={2.6} strokeLinecap="round" />
     </g>
@@ -75,17 +78,22 @@ function StepCabinet({ labels: L }: { labels: PyDictsLabels }) {
         {L.s1Hint}
       </Lbl>
 
-      {/* the code */}
+      {/* the code — data-dw-code: Python source is LTR (Q3.5 contract);
+          each Arabic literal is a CodeTspan island so the ": " separator
+          between two RTL runs cannot flip key/value order (UAX#9 N1) */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={250} y={146} width={460} height={46} rx={10} fill="var(--panel)" />
-        <text x={276} y={170} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+        <g data-dw-code="true">
+        <Lbl x={276} y={170} size={13} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>user</tspan>
           <tspan fill="var(--ink-2)"> = {`{`}</tspan>
-          <tspan fill={GREEN}>&quot;الاسم&quot;</tspan>
+          <CodeTspan text={'"الاسم"'} fill={GREEN} />
           <tspan fill="var(--ink-2)">: </tspan>
-          <tspan fill={CYAN}>&quot;سارة&quot;</tspan>
+          <CodeTspan text={'"سارة"'} fill={CYAN} />
           <tspan fill="var(--ink-2)">, …{`}`}</tspan>
-        </text>
+        
+            </Lbl>
+        </g>
       </motion.g>
 
       {/* the cabinet */}
@@ -116,13 +124,16 @@ function StepJump({ labels: L }: { labels: PyDictsLabels }) {
         {L.s2Hint}
       </Lbl>
 
-      {/* the request */}
+      {/* the request — code row (Q3.5 data-dw-code exemption) */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={300} y={150} width={360} height={46} rx={10} fill="var(--panel)" />
-        <text x={326} y={174} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+        <g data-dw-code="true">
+        <Lbl x={326} y={174} size={13.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>user</tspan>
           <tspan fill={CYAN}>[&quot;المدينة&quot;]</tspan>
-        </text>
+        
+            </Lbl>
+        </g>
       </motion.g>
 
       {/* the cabinet — only "المدينة" highlighted */}
@@ -168,15 +179,19 @@ function StepGet({ labels: L }: { labels: PyDictsLabels }) {
       <motion.g initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={120} y={180} width={380} height={240} rx={14} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} />
         <rect x={140} y={210} width={340} height={44} rx={9} fill="var(--panel)" />
-        <text x={290} y={233} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+        <g data-dw-code="true">
+        <Lbl x={290} y={233} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>user</tspan>
           <tspan fill={CYAN}>[&quot;الهاتف&quot;]</tspan>
-        </text>
+        
+            </Lbl>
+        </g>
         <motion.g initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.9, duration: 0.25 }} style={{ transformOrigin: "290px 320px" }}>
           <Cross x={290} y={320} size={24} />
-          <text x={290} y={364} className="svg-lbl" fontSize={13} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={DANGER}>
+          <Lbl x={290} y={364} size={13} weight={800} anchor="middle" fill={DANGER}>
             KeyError
-          </text>
+          
+            </Lbl>
         </motion.g>
         <Lbl x={290} y={400} size={10.5} fill={DANGER}>
           ✗ crash
@@ -187,19 +202,23 @@ function StepGet({ labels: L }: { labels: PyDictsLabels }) {
       <motion.g initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.55, ...EASE }}>
         <rect x={540} y={180} width={380} height={240} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
         <rect x={560} y={210} width={340} height={44} rx={9} fill="var(--panel)" />
-        <text x={730} y={233} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+        <g data-dw-code="true">
+        <Lbl x={730} y={233} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>user</tspan>
           <tspan fill={CYAN}>.get(</tspan>
-          <tspan fill={GREEN}>&quot;الهاتف&quot;</tspan>
+          <CodeTspan text={'"الهاتف"'} fill={GREEN} />
           <tspan fill={CYAN}>, </tspan>
-          <tspan fill={GREEN}>&quot;—&quot;</tspan>
+          <CodeTspan text={'"—"'} fill={GREEN} />
           <tspan fill={CYAN}>)</tspan>
-        </text>
+        
+            </Lbl>
+        </g>
         <motion.g initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.2, duration: 0.3 }} style={{ transformOrigin: "730px 320px" }}>
           <Check x={730} y={320} size={24} color={GREEN} />
-          <text x={730} y={364} className="svg-lbl" fontSize={14} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+          <Lbl x={730} y={364} size={14} weight={800} anchor="middle" fill={GREEN}>
             &quot;—&quot;
-          </text>
+          
+            </Lbl>
         </motion.g>
         <Lbl x={730} y={400} size={10.5} fill={GREEN}>
           {L.getSafe} · {L.notFound}
@@ -224,19 +243,23 @@ function StepOrder({ labels: L }: { labels: PyDictsLabels }) {
         {L.s4Hint}
       </Lbl>
 
-      {/* the code: insertion order visible in the literal */}
+      {/* the code: insertion order visible in the literal —
+          code row (Q3.5 exemption) + CodeTspan islands (UAX#9 N1) */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={220} y={146} width={520} height={46} rx={10} fill="var(--panel)" />
-        <text x={246} y={170} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+        <g data-dw-code="true">
+        <Lbl x={246} y={170} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>user</tspan>
           <tspan fill="var(--ink-2)"> = {`{`} </tspan>
-          <tspan fill={GREEN}>&quot;الاسم&quot;</tspan>
+          <CodeTspan text={'"الاسم"'} fill={GREEN} />
           <tspan fill="var(--ink-2)">: …, </tspan>
-          <tspan fill={GREEN}>&quot;المدينة&quot;</tspan>
+          <CodeTspan text={'"المدينة"'} fill={GREEN} />
           <tspan fill="var(--ink-2)">: …, </tspan>
-          <tspan fill={GREEN}>&quot;العمر&quot;</tspan>
+          <CodeTspan text={'"العمر"'} fill={GREEN} />
           <tspan fill="var(--ink-2)">: … {`}`}</tspan>
-        </text>
+        
+            </Lbl>
+        </g>
       </motion.g>
 
       {/* the ordered cabinet with arrival stamps */}
@@ -246,9 +269,10 @@ function StepOrder({ labels: L }: { labels: PyDictsLabels }) {
           {/* the arrival stamp */}
           <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.85 + i * 0.28, duration: 0.3 }} style={{ transformOrigin: `${660}px ${259 + i * 84}px` }}>
             <circle cx={660} cy={259 + i * 84} r={15} fill={AMBER} opacity={0.85} />
-            <text x={660} y={260 + i * 84} className="svg-lbl" fontSize={13} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill="var(--card)">
+            <Lbl x={660} y={260 + i * 84} size={13} weight={800} anchor="middle" fill="var(--card)">
               {p.n}
-            </text>
+            
+            </Lbl>
             <Lbl x={660} y={290 + i * 84} size={9} fill={AMBER}>
               arrived
             </Lbl>
@@ -273,7 +297,7 @@ function StepComprehension({ labels: L }: { labels: PyDictsLabels }) {
       {/* the code */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={230} y={150} width={500} height={46} rx={10} fill="var(--panel)" />
-        <text x={256} y={174} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={256} y={174} size={13} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>squares</tspan>
           <tspan fill="var(--ink-2)"> = {`{`}</tspan>
           <tspan fill={VIOLET}>n</tspan>
@@ -284,7 +308,8 @@ function StepComprehension({ labels: L }: { labels: PyDictsLabels }) {
           <tspan fill={AMBER}> in</tspan>
           <tspan fill={CYAN}> (1, 2, 3)</tspan>
           <tspan fill="var(--ink-2)">{`}`}</tspan>
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* source → machine → cabinet */}
@@ -293,21 +318,24 @@ function StepComprehension({ labels: L }: { labels: PyDictsLabels }) {
         {[1, 2, 3].map((n, i) => (
           <motion.g key={n} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.8 + i * 0.2, ...EASE }}>
             <circle cx={210 + i * 56} cy={330} r={18} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
-            <text x={210 + i * 56} y={331} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+            <Lbl x={210 + i * 56} y={331} size={13} weight={700} anchor="middle" fill={CYAN}>
               {n}
-            </text>
+            
+            </Lbl>
           </motion.g>
         ))}
         <path d="M 326 330 L 376 330" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="5 5" />
         {/* the machine */}
         <motion.g initial={{ opacity: 0, scale: 0.88 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.2, ...EASE }} style={{ transformOrigin: "430px 330px" }}>
           <rect x={382} y={296} width={96} height={68} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />
-          <text x={430} y={322} className="svg-lbl" fontSize={12.5} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={ACC}>
+          <Lbl x={430} y={322} size={12.5} weight={800} anchor="middle" fill={ACC}>
             n : n**2
-          </text>
-          <text x={430} y={344} className="svg-lbl" fontSize={9} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+          
+            </Lbl>
+          <Lbl x={430} y={344} size={9} anchor="middle" fill="var(--ink-2)">
             for n in (1,2,3)
-          </text>
+          
+            </Lbl>
         </motion.g>
         <path d="M 486 330 L 536 330" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="5 5" />
         {/* the born cabinet */}

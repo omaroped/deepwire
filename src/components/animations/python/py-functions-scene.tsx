@@ -33,9 +33,10 @@ function Machine({ x, y, w = 340, h = 200, label }: { x: number; y: number; w?: 
       <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={18} fill="var(--card)" stroke={ACC} strokeWidth={2.6} />
       {/* the nameplate */}
       <rect x={x - 70} y={y - h / 2 - 15} width={140} height={30} rx={9} fill={ACC} />
-      <text x={x} y={y - h / 2 + 1} className="svg-lbl" fontSize={13.5} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill="var(--card)">
+      <Lbl x={x} y={y - h / 2 + 1} size={13.5} weight={800} anchor="middle" fill="var(--card)">
         {label}
-      </text>
+      
+            </Lbl>
       {/* input funnel (left) + output slot (right) */}
       <path d={`M ${x - w / 2 - 34} ${y - 18} L ${x - w / 2} ${y - 30} L ${x - w / 2} ${y + 30} L ${x - w / 2 - 34} ${y + 18} Z`} fill="var(--panel)" stroke={ACC} strokeWidth={1.8} />
       <rect x={x + w / 2 - 4} y={y - 14} width={12} height={28} rx={3} fill="var(--panel)" stroke={ACC} strokeWidth={1.6} />
@@ -89,13 +90,14 @@ function StepDef({ labels: L }: { labels: PyFunctionsLabels }) {
       {/* the def code — defined, not executed */}
       <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, ...EASE }}>
         <rect x={270} y={150} width={420} height={50} rx={10} fill="var(--panel)" />
-        <text x={296} y={176} className="svg-lbl" fontSize={14} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={296} y={176} size={14} anchor="start" fill="var(--stage-ink)">
           <tspan fill={AMBER}>def</tspan>
           <tspan fill={CYAN}> greet</tspan>
           <tspan fill="var(--ink-2)">(</tspan>
           <tspan fill={VIOLET}>name</tspan>
           <tspan fill="var(--ink-2)">):</tspan>
-        </text>
+        
+            </Lbl>
         {/* the "defined, not executed" badge */}
         <Chip x={760} y={175} label="def ≠ run" color={AMBER} fontSize={10.5} h={24} w={110} />
       </motion.g>
@@ -119,12 +121,15 @@ function StepCall({ labels: L }: { labels: PyFunctionsLabels }) {
       {/* the call line */}
       <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={270} y={150} width={420} height={50} rx={10} fill="var(--panel)" />
-        <text x={296} y={176} className="svg-lbl" fontSize={14} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+        <g data-dw-code="true">
+        <Lbl x={296} y={176} size={14} anchor="start" fill="var(--stage-ink)">
           <tspan fill={CYAN}>greet</tspan>
           <tspan fill="var(--ink-2)">(</tspan>
           <tspan fill={GREEN}>&quot;سارة&quot;</tspan>
           <tspan fill="var(--ink-2)">)</tspan>
-        </text>
+        
+            </Lbl>
+        </g>
       </motion.g>
 
       {/* the machine with a fresh frame */}
@@ -140,9 +145,13 @@ function StepCall({ labels: L }: { labels: PyFunctionsLabels }) {
           <Lbl x={535} y={316} size={10} fill="var(--ink-2)">
             {L.frame}
           </Lbl>
-          <text x={535} y={342} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET} data-dw-code="true">
+          {/* stack-frame variable — code row (Q3.5 exemption) */}
+          <g data-dw-code="true">
+          <Lbl x={535} y={342} size={12.5} weight={700} anchor="middle" fill={VIOLET}>
             name = &quot;سارة&quot;
-          </text>
+          
+            </Lbl>
+          </g>
         </motion.g>
       </motion.g>
 
@@ -165,16 +174,21 @@ function StepReturn({ labels: L }: { labels: PyFunctionsLabels }) {
       {/* the code with the dead line after return */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.4 }}>
         <rect x={260} y={150} width={300} height={40} rx={9} fill="var(--panel)" />
-        <text x={282} y={171} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={282} y={171} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={AMBER}>return</tspan>
           <tspan fill={CYAN}> greeting</tspan>
-        </text>
+        
+            </Lbl>
         {/* the dead line — dimmed */}
         <motion.g initial={{ opacity: 1 }} animate={{ opacity: 0.5 }} transition={{ delay: 1.3, duration: 0.6 }}>
           <rect x={260} y={198} width={300} height={40} rx={9} fill="var(--panel)" opacity={0.5} />
-          <text x={282} y={219} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--ink-2)" data-dw-code="true">
+          {/* dead code line — code row (Q3.5 exemption) */}
+          <g data-dw-code="true">
+          <Lbl x={282} y={219} size={12.5} anchor="start" fill="var(--ink-2)">
             print(&quot;لن يعمل&quot;)
-          </text>
+          
+            </Lbl>
+          </g>
           <line x1={268} y1={188} x2={556} y2={250} stroke={DANGER} strokeWidth={1.6} opacity={0.6} />
         </motion.g>
       </motion.g>
@@ -185,9 +199,10 @@ function StepReturn({ labels: L }: { labels: PyFunctionsLabels }) {
         {/* the result ribbon exits the slot */}
         <motion.g initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.5, duration: 0.7, ease: "easeOut" }}>
           <rect x={586} y={346} width={200} height={48} rx={10} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
-          <text x={686} y={372} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN} data-dw-code="true">
+          <Lbl x={686} y={372} size={12.5} weight={700} anchor="middle" fill={GREEN}>
             &quot;أهلًا سارة&quot;
-          </text>
+          
+            </Lbl>
           <Lbl x={686} y={414} size={10.5} fill={GREEN}>
             {L.result}
           </Lbl>
@@ -212,7 +227,7 @@ function StepScope({ labels: L }: { labels: PyFunctionsLabels }) {
       {/* the def with default */}
       <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={240} y={150} width={480} height={50} rx={10} fill="var(--panel)" />
-        <text x={266} y={176} className="svg-lbl" fontSize={14} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={266} y={176} size={14} anchor="start" fill="var(--stage-ink)">
           <tspan fill={AMBER}>def</tspan>
           <tspan fill={CYAN}> tea</tspan>
           <tspan fill="var(--ink-2)">(</tspan>
@@ -222,19 +237,21 @@ function StepScope({ labels: L }: { labels: PyFunctionsLabels }) {
           <tspan fill="var(--ink-2)"> = </tspan>
           <tspan fill={CYAN}>3</tspan>
           <tspan fill="var(--ink-2)">):</tspan>
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the call with ONE argument */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.4 }}>
         <rect x={240} y={214} width={480} height={46} rx={10} fill="var(--panel)" />
-        <text x={266} y={238} className="svg-lbl" fontSize={14} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={266} y={238} size={14} anchor="start" fill="var(--stage-ink)">
           <tspan fill={CYAN}>tea</tspan>
           <tspan fill="var(--ink-2)">(</tspan>
           <tspan fill={CYAN}>2</tspan>
           <tspan fill="var(--ink-2)">)  </tspan>
           <tspan fill={GREEN}># cups = 3</tspan>
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* two scopes: global + local */}
@@ -245,9 +262,10 @@ function StepScope({ labels: L }: { labels: PyFunctionsLabels }) {
           {L.globalScope}
         </Lbl>
         <rect x={190} y={346} width={200} height={40} rx={9} fill="var(--panel)" />
-        <text x={290} y={367} className="svg-lbl" fontSize={12.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={290} y={367} size={12.5} anchor="middle" fill="var(--ink-2)">
           tea ✓ · count ✗
-        </text>
+        
+            </Lbl>
         <Lbl x={290} y={414} size={10} fill="var(--ink-2)">
           count = 2
         </Lbl>
@@ -257,9 +275,10 @@ function StepScope({ labels: L }: { labels: PyFunctionsLabels }) {
           {L.localScope}
         </Lbl>
         <rect x={570} y={346} width={200} height={40} rx={9} fill="var(--panel)" />
-        <text x={670} y={367} className="svg-lbl" fontSize={12.5} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+        <Lbl x={670} y={367} size={12.5} anchor="middle" fill={VIOLET}>
           count = 2 · cups = 3
-        </text>
+        
+            </Lbl>
         <Lbl x={670} y={414} size={10} fill={VIOLET}>
           {L.defaultValue}
         </Lbl>
@@ -282,35 +301,42 @@ function StepDoc({ labels: L }: { labels: PyFunctionsLabels }) {
       {/* the code block with the glowing docstring */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={230} y={160} width={500} height={240} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
-        <text x={258} y={196} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={258} y={196} size={13} anchor="start" fill="var(--stage-ink)">
           <tspan fill={AMBER}>def</tspan>
           <tspan fill={CYAN}> greet</tspan>
           <tspan fill="var(--ink-2)">(</tspan>
           <tspan fill={VIOLET}>name</tspan>
           <tspan fill="var(--ink-2)">):</tspan>
-        </text>
+        
+            </Lbl>
         {/* the docstring — glowing */}
         <motion.rect x={244} y={214} width={440} height={58} rx={10} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.14, 0.14] }} transition={{ delay: 0.8, duration: 1.4, times: [0, 0.4, 1] }} />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.5 }}>
-          <text x={258} y={234} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill={GREEN} data-dw-code="true">
+          <Lbl x={258} y={234} size={12.5} anchor="start" fill={GREEN}>
             &quot;&quot;&quot;تحيّة قصيرة للضيف&quot;&quot;&quot;
-          </text>
-          <text x={258} y={256} className="svg-lbl" fontSize={10.5} dominantBaseline="middle" fill="var(--ink-2)">
+          
+            </Lbl>
+          <Lbl x={258} y={256} size={10.5} anchor="start" fill="var(--ink-2)">
             one purpose, one line, human words
-          </text>
+          
+            </Lbl>
         </motion.g>
-        {/* body lines */}
-        <text x={258} y={296} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+        {/* body lines — code row (Q3.5 exemption) */}
+        <g data-dw-code="true">
+        <Lbl x={258} y={296} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>msg</tspan>
           <tspan fill="var(--ink-2)"> = </tspan>
           <tspan fill={GREEN}>&quot;أهلًا&quot;</tspan>
           <tspan fill="var(--ink-2)"> + </tspan>
           <tspan fill={VIOLET}>name</tspan>
-        </text>
-        <text x={258} y={328} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        
+            </Lbl>
+        </g>
+        <Lbl x={258} y={328} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={AMBER}>return</tspan>
           <tspan fill={VIOLET}> msg</tspan>
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* help() reads it */}
@@ -319,9 +345,10 @@ function StepDoc({ labels: L }: { labels: PyFunctionsLabels }) {
         <Lbl x={790} y={226} size={11} fill={GREEN}>
           help(greet)
         </Lbl>
-        <text x={790} y={258} className="svg-lbl" fontSize={10.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)" data-dw-code="true">
+        <Lbl x={790} y={258} size={10.5} anchor="middle" fill="var(--ink-2)">
           &quot;تحيّة قصيرة للضيف&quot;
-        </text>
+        
+            </Lbl>
         <Check x={790} y={292} size={16} color={GREEN} />
       </motion.g>
 

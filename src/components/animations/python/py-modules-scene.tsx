@@ -73,18 +73,21 @@ function StepFileToModule({ labels: L }: { labels: PyModulesLabels }) {
       <motion.g initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.1, ...EASE }}>
         <rect x={580} y={200} width={280} height={200} rx={14} fill="var(--card)" stroke={ACC} strokeWidth={2.6} />
         <rect x={660} y={186} width={120} height={28} rx={9} fill={ACC} />
-        <text x={720} y={201} className="svg-lbl" fontSize={13} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill="var(--card)">
+        <Lbl x={720} y={201} size={13} weight={800} anchor="middle" fill="var(--card)">
           {L.moduleChip}
-        </text>
+        
+            </Lbl>
         {/* the contents: greet function */}
         <rect x={610} y={240} width={220} height={44} rx={9} fill="var(--panel)" stroke={GREEN} strokeWidth={1.8} />
-        <text x={720} y={263} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+        <Lbl x={720} y={263} size={12} weight={700} anchor="middle" fill={GREEN}>
           greet()
-        </text>
+        
+            </Lbl>
         <rect x={610} y={296} width={220} height={44} rx={9} fill="var(--panel)" stroke={GREEN} strokeWidth={1.8} />
-        <text x={720} y={319} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+        <Lbl x={720} y={319} size={12} weight={700} anchor="middle" fill={GREEN}>
           helper()
-        </text>
+        
+            </Lbl>
         <Lbl x={720} y={382} size={10.5} fill="var(--ink-2)">
           {L.wholeModule}
         </Lbl>
@@ -105,25 +108,28 @@ function StepImport({ labels: L }: { labels: PyModulesLabels }) {
       {/* the import line */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={330} y={150} width={300} height={46} rx={10} fill="var(--panel)" />
-        <text x={356} y={174} className="svg-lbl" fontSize={14} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={356} y={174} size={14} anchor="start" fill="var(--stage-ink)">
           <tspan fill={AMBER}>import</tspan>
           <tspan fill={CYAN}> math</tspan>
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the math module crate */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, ...EASE }}>
         <rect x={340} y={230} width={280} height={220} rx={14} fill="var(--card)" stroke={ACC} strokeWidth={2.6} />
         <rect x={420} y={216} width={120} height={28} rx={9} fill={ACC} />
-        <text x={480} y={231} className="svg-lbl" fontSize={13} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill="var(--card)">
+        <Lbl x={480} y={231} size={13} weight={800} anchor="middle" fill="var(--card)">
           math
-        </text>
+        
+            </Lbl>
         {["pi", "sqrt()", "floor()", "sin()"].map((nm, i) => (
           <motion.g key={nm} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.9 + i * 0.16, ...EASE }}>
             <rect x={370} y={262 + i * 44} width={220} height={36} rx={8} fill="var(--panel)" stroke={GREEN} strokeWidth={1.4} />
-            <text x={480} y={281 + i * 44} className="svg-lbl" fontSize={11.5} fontWeight={600} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+            <Lbl x={480} y={281 + i * 44} size={11.5} weight={600} anchor="middle" fill={GREEN}>
               {nm}
-            </text>
+            
+            </Lbl>
           </motion.g>
         ))}
       </motion.g>
@@ -134,18 +140,20 @@ function StepImport({ labels: L }: { labels: PyModulesLabels }) {
         <Lbl x={770} y={276} size={11} fill={VIOLET}>
           {L.namespaced}
         </Lbl>
-        <text x={770} y={306} className="svg-lbl" fontSize={12.5} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={770} y={306} size={12.5} anchor="middle" fill="var(--stage-ink)">
           <tspan fill={CYAN}>math</tspan>
           <tspan fill="var(--ink-2)">.</tspan>
           <tspan fill={GREEN}>pi</tspan>
-        </text>
-        <text x={770} y={336} className="svg-lbl" fontSize={12.5} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+        
+            </Lbl>
+        <Lbl x={770} y={336} size={12.5} anchor="middle" fill="var(--stage-ink)">
           <tspan fill={CYAN}>math</tspan>
           <tspan fill="var(--ink-2)">.</tspan>
           <tspan fill={GREEN}>sqrt(9)</tspan>
           <tspan fill="var(--ink-2)"> → </tspan>
           <tspan fill={CYAN}>3.0</tspan>
-        </text>
+        
+            </Lbl>
         <Check x={770} y={384} size={17} color={GREEN} />
       </motion.g>
 
@@ -166,31 +174,37 @@ function StepFromImport({ labels: L }: { labels: PyModulesLabels }) {
       {/* the line */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={260} y={150} width={440} height={46} rx={10} fill="var(--panel)" />
-        <text x={286} y={174} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+        {/* code row (Q3.5 data-dw-code exemption) */}
+        <g data-dw-code="true">
+        <Lbl x={286} y={174} size={13.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={AMBER}>from</tspan>
           <tspan fill={CYAN}> math</tspan>
           <tspan fill={AMBER}> import</tspan>
           <tspan fill={GREEN}> sqrt</tspan>
           <tspan fill={AMBER}> as</tspan>
           <tspan fill={GREEN}> جذر</tspan>
-        </text>
+        
+            </Lbl>
+        </g>
       </motion.g>
 
       {/* the module crate (left) with one slot extracted */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, ...EASE }}>
         <rect x={180} y={250} width={240} height={180} rx={14} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />
         <rect x={240} y={236} width={120} height={28} rx={9} fill={ACC} />
-        <text x={300} y={251} className="svg-lbl" fontSize={12.5} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill="var(--card)">
+        <Lbl x={300} y={251} size={12.5} weight={800} anchor="middle" fill="var(--card)">
           math
-        </text>
+        
+            </Lbl>
         {["pi", "sqrt()", "floor()"].map((nm, i) => {
           const isSqrt = nm === "sqrt()";
           return (
             <motion.g key={nm} initial={{ opacity: 1 }} animate={{ opacity: isSqrt ? 0.3 : 0.85 }} transition={{ delay: 1.2, duration: 0.5 }}>
               <rect x={205} y={280 + i * 44} width={190} height={36} rx={8} fill="var(--panel)" stroke={isSqrt ? AMBER : GREEN} strokeWidth={isSqrt ? 2 : 1.4} />
-              <text x={300} y={299 + i * 44} className="svg-lbl" fontSize={11.5} fontWeight={600} textAnchor="middle" dominantBaseline="middle" fill={isSqrt ? AMBER : GREEN}>
+              <Lbl x={300} y={299 + i * 44} size={11.5} weight={600} anchor="middle" fill={isSqrt ? AMBER : GREEN}>
                 {nm}
-              </text>
+              
+            </Lbl>
             </motion.g>
           );
         })}
@@ -209,19 +223,22 @@ function StepFromImport({ labels: L }: { labels: PyModulesLabels }) {
           {L.directName}
         </Lbl>
         <rect x={580} y={322} width={110} height={38} rx={9} fill="var(--panel)" stroke={GREEN} strokeWidth={1.8} />
-        <text x={635} y={342} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+        <Lbl x={635} y={342} size={12.5} weight={700} anchor="middle" fill={GREEN}>
           sqrt
-        </text>
+        
+            </Lbl>
         <Lbl x={712} y={342} size={11} fill={AMBER}>
           {L.aliasChip} →
         </Lbl>
         <rect x={748} y={322} width={80} height={38} rx={9} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.8} />
-        <text x={788} y={342} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET} data-dw-code="true">
+        <Lbl x={788} y={342} size={12.5} weight={700} anchor="middle" fill={VIOLET}>
           جذر
-        </text>
-        <text x={700} y={386} className="svg-lbl" fontSize={11} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)" data-dw-code="true">
+        
+            </Lbl>
+        <Lbl x={700} y={386} size={11} anchor="middle" fill="var(--ink-2)">
           جذر(9) → 3.0
-        </text>
+        
+            </Lbl>
       </motion.g>
     </motion.g>
   );
@@ -239,18 +256,23 @@ function StepMainGuard({ labels: L }: { labels: PyModulesLabels }) {
       {/* the guarded file */}
       <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
         <rect x={230} y={160} width={500} height={170} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
-        <text x={258} y={196} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={258} y={196} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={AMBER}>if</tspan>
           <tspan fill={CYAN}> __name__</tspan>
           <tspan fill="var(--ink-2)"> == </tspan>
           <tspan fill={GREEN}>&quot;__main__&quot;</tspan>
           <tspan fill="var(--ink-2)">:</tspan>
-        </text>
+        
+            </Lbl>
         <motion.rect x={248} y={210} width={340} height={34} rx={8} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: 0.12 }} transition={{ delay: 0.9, duration: 0.5 }} />
-        <text x={296} y={228} className="svg-lbl" fontSize={12} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+        {/* code row (Q3.5 data-dw-code exemption) */}
+        <g data-dw-code="true">
+        <Lbl x={296} y={228} size={12} anchor="start" fill="var(--stage-ink)">
           <tspan fill={CYAN}>run_tests()</tspan>
           <tspan fill="var(--ink-2)">   # مباشرة فقط</tspan>
-        </text>
+        
+            </Lbl>
+        </g>
         <Lbl x={480} y={296} size={11} fill="var(--ink-2)">
           {L.mainGuard}
         </Lbl>
@@ -260,17 +282,19 @@ function StepMainGuard({ labels: L }: { labels: PyModulesLabels }) {
       <motion.g initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.9, ...EASE }}>
         <rect x={140} y={390} width={310} height={110} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
         <Chip x={295} y={418} label={L.directRun} color={GREEN} fontSize={11} h={25} w={150} />
-        <text x={295} y={452} className="svg-lbl" fontSize={12} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={295} y={452} size={12} anchor="middle" fill="var(--ink-2)">
           __name__ = &quot;__main__&quot;
-        </text>
+        
+            </Lbl>
         <Check x={295} y={478} size={16} color={GREEN} />
       </motion.g>
       <motion.g initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.3, ...EASE }}>
         <rect x={510} y={390} width={310} height={110} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={2} />
         <Chip x={665} y={418} label={L.imported} color={VIOLET} fontSize={11} h={25} w={150} />
-        <text x={665} y={452} className="svg-lbl" fontSize={12} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={665} y={452} size={12} anchor="middle" fill="var(--ink-2)">
           __name__ = &quot;mytools&quot;
-        </text>
+        
+            </Lbl>
         <Lbl x={665} y={480} size={10.5} fill="var(--ink-2)">
           block skipped ✓
         </Lbl>
@@ -293,16 +317,18 @@ function StepPackages({ labels: L }: { labels: PyModulesLabels }) {
         {/* the folder tab */}
         <path d="M 300 190 L 300 172 L 380 172 L 396 190 L 660 190 L 660 430 L 300 430 Z" fill="var(--card)" stroke={ACC} strokeWidth={2.6} />
         <rect x={440} y={176} width={110} height={28} rx={9} fill={ACC} />
-        <text x={495} y={191} className="svg-lbl" fontSize={13} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill="var(--card)">
+        <Lbl x={495} y={191} size={13} weight={800} anchor="middle" fill="var(--card)">
           {L.packageChip}
-        </text>
+        
+            </Lbl>
         {/* __init__.py — the package marker */}
         <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.8, ...EASE }} style={{ transformOrigin: "480px 236px" }}>
           <rect x={330} y={214} width={300} height={44} rx={9} fill={ACC} opacity={0.1} />
           <rect x={330} y={214} width={300} height={44} rx={9} fill="none" stroke={ACC} strokeWidth={1.8} />
-          <text x={480} y={237} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={ACC}>
+          <Lbl x={480} y={237} size={12} weight={700} anchor="middle" fill={ACC}>
             {L.initFile}
-          </text>
+          
+            </Lbl>
         </motion.g>
         {/* the modules inside */}
         {[
@@ -312,9 +338,10 @@ function StepPackages({ labels: L }: { labels: PyModulesLabels }) {
         ].map((m, i) => (
           <motion.g key={m.nm} initial={{ opacity: 0, x: -14 }} animate={{ opacity: i === 2 ? 0.45 : 1, x: 0 }} transition={{ delay: 1.1 + i * 0.2, ...EASE }}>
             <path d={`M ${350} ${m.y - 14} L ${410} ${m.y - 14} L ${424} ${m.y} L ${424} ${m.y + 16} L ${350} ${m.y + 16} Z`} fill="var(--panel)" stroke={m.c} strokeWidth={1.6} />
-            <text x={488} y={m.y + 2} className="svg-lbl" fontSize={11.5} textAnchor="middle" dominantBaseline="middle" fill={m.c}>
+            <Lbl x={488} y={m.y + 2} size={11.5} anchor="middle" fill={m.c}>
               {m.nm.trim()}
-            </text>
+            
+            </Lbl>
           </motion.g>
         ))}
       </motion.g>
@@ -325,11 +352,12 @@ function StepPackages({ labels: L }: { labels: PyModulesLabels }) {
         <Lbl x={795} y={276} size={10.5} fill={VIOLET}>
           import
         </Lbl>
-        <text x={795} y={304} className="svg-lbl" fontSize={12} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={795} y={304} size={12} anchor="middle" fill="var(--stage-ink)">
           <tspan fill={CYAN}>shop</tspan>
           <tspan fill="var(--ink-2)">.</tspan>
           <tspan fill={GREEN}>cart</tspan>
-        </text>
+        
+            </Lbl>
         <Check x={795} y={332} size={15} color={GREEN} />
       </motion.g>
     </motion.g>

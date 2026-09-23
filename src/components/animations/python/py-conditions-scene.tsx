@@ -29,15 +29,18 @@ const DANGER = "var(--danger)";
 /* a code line with syntax coloring */
 function CodeLine({ x, y, w, parts, active }: { x: number; y: number; w: number; parts: Array<[string, string]>; active?: boolean }) {
   return (
-    <g>
+    /* data-dw-code: Python source reads LTR even with Arabic string
+       literals — the Q2.6 exemption; the Q3.5 Code contract owns this */
+    <g data-dw-code="true">
       <rect x={x} y={y - 17} width={w} height={34} rx={8} fill={active ? "var(--panel)" : "transparent"} stroke={active ? ACC : "transparent"} strokeWidth={1.2} />
-      <text x={x + 14} y={y + 1} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+      <Lbl x={x + 14} y={y + 1} size={13.5} anchor="start" fill="var(--stage-ink)">
         {parts.map((p, i) => (
           <tspan key={i} fill={p[1]}>
             {p[0]}
           </tspan>
         ))}
-      </text>
+      
+            </Lbl>
     </g>
   );
 }
@@ -70,11 +73,12 @@ function StepFork({ labels: L }: { labels: PyConditionsLabels }) {
       {/* the condition lamp */}
       <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={330} y={160} width={300} height={54} rx={12} fill="var(--panel)" stroke={CYAN} strokeWidth={1.8} />
-        <text x={480} y={188} className="svg-lbl" fontSize={15} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={480} y={188} size={15} weight={700} anchor="middle" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>score</tspan>
           <tspan fill="var(--ink-2)"> {">="} </tspan>
           <tspan fill={CYAN}>90</tspan>
-        </text>
+        
+            </Lbl>
         {/* the lamp glow — evaluates then settles true */}
         <motion.circle cx={480} cy={144} r={10} fill={GREEN} initial={{ opacity: 0.25 }} animate={{ opacity: [0.25, 1, 1] }} transition={{ delay: 0.8, duration: 1.1, times: [0, 0.45, 1] }} />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 0.8 }} transition={{ delay: 1.6, duration: 0.4 }}>
@@ -104,9 +108,10 @@ function StepFork({ labels: L }: { labels: PyConditionsLabels }) {
         <Lbl x={750} y={180} size={10.5} fill="var(--ink-2)">
           score
         </Lbl>
-        <text x={750} y={202} className="svg-lbl" fontSize={19} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+        <Lbl x={750} y={202} size={19} weight={800} anchor="middle" fill={VIOLET}>
           95
-        </text>
+        
+            </Lbl>
       </motion.g>
     </motion.g>
   );
@@ -157,22 +162,11 @@ function StepTwo({ labels: L }: { labels: PyConditionsLabels }) {
         <Lbl x={790} y={172} size={10.5} fill="var(--ink-2)">
           grade
         </Lbl>
-        <motion.text
-          x={790}
-          y={200}
-          className="svg-lbl"
-          fontSize={18}
-          fontWeight={800}
-          textAnchor="middle"
-          dominantBaseline="middle"
-          fill={GREEN}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.6, duration: 0.4 }}
-          data-dw-code="true"
-        >
-          "ممتاز"
-        </motion.text>
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6, duration: 0.4 }}>
+          <Lbl x={790} y={200} size={18} weight={800} anchor="middle" fill={GREEN}>
+            "ممتاز"
+          </Lbl>
+        </motion.g>
       </motion.g>
     </motion.g>
   );
@@ -287,9 +281,11 @@ function StepNested({ labels: L }: { labels: PyConditionsLabels }) {
         <Lbl x={775} y={234} size={10.5} fill="var(--ink-2)">
           badge
         </Lbl>
-        <motion.text x={775} y={264} className="svg-lbl" fontSize={19} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.7, duration: 0.4 }} data-dw-code="true">
-          "نجم"
-        </motion.text>
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.7, duration: 0.4 }}>
+          <Lbl x={775} y={264} size={19} weight={800} anchor="middle" fill={GREEN}>
+            "نجم"
+          </Lbl>
+        </motion.g>
       </motion.g>
     </motion.g>
   );
@@ -304,10 +300,11 @@ function StepTernary({ labels: L }: { labels: PyConditionsLabels }) {
         {L.s5Hint}
       </Lbl>
 
-      {/* the one-line ternary */}
+      {/* the one-line ternary — code row (Q2.6 data-dw-code exemption) */}
       <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={170} y={170} width={620} height={56} rx={12} fill="var(--panel)" stroke={ACC} strokeWidth={1.8} />
-        <text x={480} y={199} className="svg-lbl" fontSize={15.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+        <g data-dw-code="true">
+        <Lbl x={480} y={199} size={15.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>label</tspan>
           <tspan fill="var(--ink-2)"> = </tspan>
           <tspan fill={GREEN}>&quot;ناجح&quot;</tspan>
@@ -315,7 +312,9 @@ function StepTernary({ labels: L }: { labels: PyConditionsLabels }) {
           <tspan fill={CYAN}>score {">="} 60</tspan>
           <tspan fill={AMBER}> else </tspan>
           <tspan fill={DANGER}>&quot;راسب&quot;</tspan>
-        </text>
+        
+            </Lbl>
+        </g>
       </motion.g>
 
       {/* the anatomy callouts */}
@@ -334,9 +333,10 @@ function StepTernary({ labels: L }: { labels: PyConditionsLabels }) {
           <motion.g initial={{ rotate: 0 }} animate={{ rotate: [0, -9, -9] }} transition={{ delay: 1.6, duration: 1.1, times: [0, 0.5, 1], ease: "easeInOut" }} style={{ transformOrigin: "480px 400px" }}>
             <line x1={380} y1={400} x2={580} y2={400} stroke={ACC} strokeWidth={3} strokeLinecap="round" />
             <circle cx={400} cy={396} r={13} fill={GREEN} />
-            <text x={400} y={397} className="svg-lbl" fontSize={9} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--card)">
+            <Lbl x={400} y={397} size={9} weight={700} anchor="middle" fill="var(--card)">
               95
-            </text>
+            
+            </Lbl>
             <circle cx={560} cy={396} r={13} fill="var(--ink-2)" opacity={0.4} />
           </motion.g>
           <path d="M 480 400 L 470 424 L 490 424 Z" fill={ACC} />
@@ -356,9 +356,11 @@ function StepTernary({ labels: L }: { labels: PyConditionsLabels }) {
         <Lbl x={805} y={382} size={10.5} fill="var(--ink-2)">
           label
         </Lbl>
-        <motion.text x={805} y={410} className="svg-lbl" fontSize={18} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.5, duration: 0.4 }}>
-          "ناجح"
-        </motion.text>
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.5, duration: 0.4 }}>
+          <Lbl x={805} y={410} size={18} weight={800} anchor="middle" fill={GREEN}>
+            "ناجح"
+          </Lbl>
+        </motion.g>
       </motion.g>
     </motion.g>
   );

@@ -31,18 +31,21 @@ function ExprTile({ x, y, lhs, op, rhs, result, color, resultColor }: { x: numbe
   return (
     <g>
       <rect x={x - 150} y={y - 30} width={300} height={60} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-      <text x={x - 40} y={y + 1} className="svg-lbl" fontSize={17} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+      <Lbl x={x - 40} y={y + 1} size={17} weight={700} anchor="middle" fill="var(--stage-ink)">
         <tspan fill={CYAN}>{lhs}</tspan>
         <tspan fill={color}> {op} </tspan>
         <tspan fill={CYAN}>{rhs}</tspan>
-      </text>
-      <text x={x + 52} y={y + 1} className="svg-lbl" fontSize={15} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+      
+            </Lbl>
+      <Lbl x={x + 52} y={y + 1} size={15} anchor="middle" fill="var(--ink-2)">
         =
-      </text>
+      
+            </Lbl>
       <rect x={x + 76} y={y - 17} width={64} height={34} rx={8} fill="var(--panel)" stroke={resultColor ?? color} strokeWidth={1.8} />
-      <text x={x + 108} y={y + 1} className="svg-lbl" fontSize={15} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={resultColor ?? color}>
+      <Lbl x={x + 108} y={y + 1} size={15} weight={800} anchor="middle" fill={resultColor ?? color}>
         {result}
-      </text>
+      
+            </Lbl>
     </g>
   );
 }
@@ -157,9 +160,10 @@ function StepPower({ labels: L }: { labels: PyOperatorsLabels }) {
         {["2", "4", "8", "16"].map((v, i) => (
           <motion.g key={v} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6 + i * 0.2, ...EASE }}>
             <rect x={172 + i * 78} y={330} width={62} height={34} rx={8} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.4} />
-            <text x={203 + i * 78} y={347} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+            <Lbl x={203 + i * 78} y={347} size={13} weight={700} anchor="middle" fill={VIOLET}>
               {v}
-            </text>
+            
+            </Lbl>
             {i < 3 ? <Lbl x={236 + i * 78} y={347} size={10} fill="var(--ink-2)">{"·"}</Lbl> : null}
           </motion.g>
         ))}
@@ -179,9 +183,10 @@ function StepPower({ labels: L }: { labels: PyOperatorsLabels }) {
         ].map((c, i) => (
           <motion.g key={c.expr} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 + i * 0.18, ...EASE }}>
             <rect x={548} y={c.y - 22} width={130} height={44} rx={9} fill="var(--panel)" />
-            <text x={613} y={c.y + 1} className="svg-lbl" fontSize={15} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+            <Lbl x={613} y={c.y + 1} size={15} weight={700} anchor="middle" fill="var(--stage-ink)">
               {c.expr}
-            </text>
+            
+            </Lbl>
             <Chip x={760} y={c.y} label={c.res} color={c.ok ? GREEN : DANGER} fontSize={11} h={26} w={80} />
           </motion.g>
         ))}
@@ -214,9 +219,10 @@ function StepLogic({ labels: L }: { labels: PyOperatorsLabels }) {
             stroke={g.c}
             strokeWidth={2.2}
           />
-          <text x={g.x - 26} y={g.y + 1} className="svg-lbl" fontSize={15} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={g.c}>
+          <Lbl x={g.x - 26} y={g.y + 1} size={15} weight={800} anchor="middle" fill={g.c}>
             {g.op}
-          </text>
+          
+            </Lbl>
           {/* inputs */}
           <Chip x={g.x - 140} y={g.y - 20} label={g.a} color={g.a === "True" ? GREEN : DANGER} fontSize={10.5} h={24} w={76} />
           {g.b ? <Chip x={g.x - 140} y={g.y + 20} label={g.b} color={g.b === "True" ? GREEN : DANGER} fontSize={10.5} h={24} w={76} /> : null}
@@ -265,13 +271,15 @@ function StepParens({ labels: L }: { labels: PyOperatorsLabels }) {
         {/* evaluation chips */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.5 }}>
           <rect x={172} y={406} width={90} height={30} rx={8} fill="var(--panel)" />
-          <text x={217} y={421} className="svg-lbl" fontSize={12} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+          <Lbl x={217} y={421} size={12} anchor="middle" fill={VIOLET}>
             3*4=12
-          </text>
+          
+            </Lbl>
           <rect x={272} y={406} width={100} height={30} rx={8} fill="var(--panel)" />
-          <text x={322} y={421} className="svg-lbl" fontSize={12} textAnchor="middle" dominantBaseline="middle" fill={AMBER}>
+          <Lbl x={322} y={421} size={12} anchor="middle" fill={AMBER}>
             2+12=14
-          </text>
+          
+            </Lbl>
         </motion.g>
         <Chip x={295} y={456} label="14" color={AMBER} fontSize={15} h={32} w={70} />
       </motion.g>
@@ -298,13 +306,15 @@ function StepParens({ labels: L }: { labels: PyOperatorsLabels }) {
         <motion.ellipse cx={580} cy={292} rx={56} ry={38} fill="none" stroke={GREEN} strokeWidth={1.6} strokeDasharray="4 4" initial={{ opacity: 0 }} animate={{ opacity: 0.9 }} transition={{ delay: 1.0, duration: 0.5 }} />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.5 }}>
           <rect x={542} y={406} width={100} height={30} rx={8} fill="var(--panel)" />
-          <text x={592} y={421} className="svg-lbl" fontSize={12} textAnchor="middle" dominantBaseline="middle" fill={AMBER}>
+          <Lbl x={592} y={421} size={12} anchor="middle" fill={AMBER}>
             2+3=5
-          </text>
+          
+            </Lbl>
           <rect x={652} y={406} width={100} height={30} rx={8} fill="var(--panel)" />
-          <text x={702} y={421} className="svg-lbl" fontSize={12} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+          <Lbl x={702} y={421} size={12} anchor="middle" fill={VIOLET}>
             5*4=20
-          </text>
+          
+            </Lbl>
         </motion.g>
         <Chip x={665} y={456} label="20" color={GREEN} fontSize={15} h={32} w={70} />
       </motion.g>

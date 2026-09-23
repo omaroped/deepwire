@@ -79,9 +79,10 @@ function StepDoors({ labels: L }: { labels: PyFilesLabels }) {
         <motion.g key={d.mode} initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 + i * 0.25, ...EASE }}>
           {/* key shape */}
           <circle cx={d.x} cy={190} r={22} fill="var(--card)" stroke={d.c} strokeWidth={2.4} />
-          <text x={d.x} y={191} className="svg-lbl" fontSize={15} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={d.c}>
+          <Lbl x={d.x} y={191} size={15} weight={800} anchor="middle" fill={d.c}>
             {d.mode}
-          </text>
+          
+            </Lbl>
           <line x1={d.x + 20} y1={198} x2={d.x + 44} y2={222} stroke={d.c} strokeWidth={3} strokeLinecap="round" />
           <Lbl x={d.x} y={244} size={10.5} fill={d.c}>
             {d.note}
@@ -105,15 +106,18 @@ function StepWrite({ labels: L }: { labels: PyFilesLabels }) {
         {L.s2Hint}
       </Lbl>
 
-      {/* the code */}
+      {/* the code — data-dw-code: Python source is LTR (Q3.5 contract) */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={270} y={150} width={420} height={46} rx={10} fill="var(--panel)" />
-        <text x={296} y={174} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+        <g data-dw-code="true">
+        <Lbl x={296} y={174} size={13.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>f</tspan>
           <tspan fill="var(--ink-2)">.write(</tspan>
           <tspan fill={GREEN}>&quot;سجل اليوم&quot;</tspan>
           <tspan fill="var(--ink-2)">)</tspan>
-        </text>
+        
+            </Lbl>
+        </g>
       </motion.g>
 
       {/* the pipeline: text → buffer → disk */}
@@ -139,9 +143,10 @@ function StepWrite({ labels: L }: { labels: PyFilesLabels }) {
         {/* the disk */}
         <motion.g initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 2.2, ...EASE }} style={{ transformOrigin: "680px 310px" }}>
           <FileGlyph x={680} y={310} />
-          <text x={680} y={396} className="svg-lbl" fontSize={10.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+          <Lbl x={680} y={396} size={10.5} anchor="middle" fill="var(--ink-2)">
             data.txt
-          </text>
+          
+            </Lbl>
         </motion.g>
         <Check x={780} y={250} size={19} color={GREEN} />
       </motion.g>
@@ -168,9 +173,10 @@ function StepRead({ labels: L }: { labels: PyFilesLabels }) {
       <motion.g initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, ...EASE }}>
         <FileGlyph x={230} y={300} />
         {lines.map((ln, i) => (
-          <Lbl key={ln} x={230} y={282 + i * 20} size={9.5} anchor="middle" fill="var(--ink-2)">
+          /* file content rows read LTR by role — Q3.5 data-dw-code contract */
+          <text key={ln} x={230} y={282 + i * 20} className="svg-lbl" fontSize={9.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)" data-dw-code="true">
             {ln}
-          </Lbl>
+          </text>
         ))}
       </motion.g>
 
@@ -183,12 +189,14 @@ function StepRead({ labels: L }: { labels: PyFilesLabels }) {
         <motion.g key={r.fn} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6 + i * 0.25, ...EASE }}>
           <rect x={400} y={r.y - 34} width={460} height={72} rx={12} fill="var(--card)" stroke={r.c} strokeWidth={2} />
           <Chip x={470} y={r.y - 8} label={r.fn} color={r.c} fontSize={11} h={25} w={120} />
-          <text x={590} y={r.y - 8} className="svg-lbl" fontSize={10.5} textAnchor="start" dominantBaseline="middle" fill="var(--ink-2)">
+          <Lbl x={590} y={r.y - 8} size={10.5} anchor="start" fill="var(--ink-2)">
             {r.desc}
-          </text>
-          <text x={560} y={r.y + 18} className="svg-lbl" fontSize={10.5} textAnchor="start" dominantBaseline="middle" fill={r.c} data-dw-code="true">
+          
+            </Lbl>
+          <Lbl x={560} y={r.y + 18} size={10.5} anchor="start" fill={r.c}>
             → {r.res.replace("\n", " / ")}
-          </text>
+          
+            </Lbl>
           {/* the link to the file */}
           <path d={`M 288 ${300 + (i - 1) * 26} C 330 ${300 + (i - 1) * 20} 350 ${r.y} 396 ${r.y}`} fill="none" stroke={r.c} strokeWidth={1.3} strokeDasharray="3 5" opacity={0.55} />
         </motion.g>
@@ -209,19 +217,21 @@ function StepWith({ labels: L }: { labels: PyFilesLabels }) {
       {/* the with block */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={250} y={150} width={460} height={120} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
-        <text x={280} y={182} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={280} y={182} size={13} anchor="start" fill="var(--stage-ink)">
           <tspan fill={AMBER}>with</tspan>
           <tspan fill={CYAN}> open(</tspan>
           <tspan fill={GREEN}>&quot;data.txt&quot;</tspan>
           <tspan fill="var(--ink-2)">) as </tspan>
           <tspan fill={VIOLET}>f</tspan>
           <tspan fill="var(--ink-2)">:</tspan>
-        </text>
-        <text x={310} y={214} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        
+            </Lbl>
+        <Lbl x={310} y={214} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={CYAN}>process(</tspan>
           <tspan fill={VIOLET}>f</tspan>
           <tspan fill={CYAN}>)</tspan>
-        </text>
+        
+            </Lbl>
         <Lbl x={480} y={248} size={10.5} fill={GREEN}>
           {L.withCloses}
         </Lbl>
@@ -236,9 +246,10 @@ function StepWith({ labels: L }: { labels: PyFilesLabels }) {
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.4 }}>
           <circle cx={230} cy={380} r={17} fill={GREEN} opacity={0.2} />
           <circle cx={230} cy={380} r={17} fill="none" stroke={GREEN} strokeWidth={2.2} />
-          <text x={230} y={381} className="svg-lbl" fontSize={11} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+          <Lbl x={230} y={381} size={11} weight={800} anchor="middle" fill={GREEN}>
             open
-          </text>
+          
+            </Lbl>
         </motion.g>
         {/* the danger zone */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.4 }}>
@@ -253,9 +264,10 @@ function StepWith({ labels: L }: { labels: PyFilesLabels }) {
         <motion.g initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 1.9, duration: 0.4, ease: "easeIn" }}>
           <rect x={690} y={348} width={26} height={64} rx={5} fill={GREEN} opacity={0.2} />
           <rect x={690} y={348} width={26} height={64} rx={5} fill="none" stroke={GREEN} strokeWidth={2.2} />
-          <text x={703} y={430} className="svg-lbl" fontSize={10.5} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+          <Lbl x={703} y={430} size={10.5} anchor="middle" fill={GREEN}>
             close()
-          </text>
+          
+            </Lbl>
         </motion.g>
         {/* the file token passing through */}
         <motion.circle r={8} fill={ACC} className="dw-glow-accent" initial={{ x: 0, opacity: 0 }} animate={{ x: [0, 460], opacity: [0, 1, 1, 0] }} transition={{ delay: 1.1, duration: 1.4, times: [0, 0.15, 0.85, 1], ease: "linear" }} cx={230} cy={380} />
@@ -276,20 +288,22 @@ function StepEncoding({ labels: L }: { labels: PyFilesLabels }) {
       {/* the same text written two ways */}
       <motion.g initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, ...EASE }}>
         <rect x={130} y={180} width={340} height={250} rx={14} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} />
-        <text x={300} y={214} className="svg-lbl" fontSize={12} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={300} y={214} size={12} anchor="middle" fill="var(--stage-ink)">
           <tspan fill={CYAN}>open(</tspan>
           <tspan fill={GREEN}>&quot;f.txt&quot;</tspan>
           <tspan fill={CYAN}>, </tspan>
           <tspan fill={GREEN}>&quot;w&quot;</tspan>
           <tspan fill={CYAN}>)</tspan>
           <tspan fill={DANGER}>  ✗</tspan>
-        </text>
+        
+            </Lbl>
         {/* mangled bytes */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.5 }}>
           <rect x={160} y={240} width={280} height={54} rx={9} fill="var(--panel)" />
-          <text x={300} y={268} className="svg-lbl" fontSize={12} textAnchor="middle" dominantBaseline="middle" fill={DANGER}>
+          <Lbl x={300} y={268} size={12} anchor="middle" fill={DANGER}>
             Ù…Ø±Ø­Ø¨Ø§
-          </text>
+          
+            </Lbl>
           <Lbl x={300} y={322} size={10.5} fill={DANGER}>
             {L.brokenText}
           </Lbl>
@@ -313,7 +327,7 @@ function StepEncoding({ labels: L }: { labels: PyFilesLabels }) {
 
       <motion.g initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6, ...EASE }}>
         <rect x={510} y={180} width={340} height={250} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
-        <text x={680} y={214} className="svg-lbl" fontSize={12} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={680} y={214} size={12} anchor="middle" fill="var(--stage-ink)">
           <tspan fill={CYAN}>open(</tspan>
           <tspan fill={GREEN}>&quot;f.txt&quot;</tspan>
           <tspan fill={CYAN}>, </tspan>
@@ -321,13 +335,15 @@ function StepEncoding({ labels: L }: { labels: PyFilesLabels }) {
           <tspan fill={CYAN}>, encoding=</tspan>
           <tspan fill={GREEN}>&quot;utf-8&quot;</tspan>
           <tspan fill={CYAN}>)</tspan>
-        </text>
+        
+            </Lbl>
         {/* intact Arabic */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.5 }}>
           <rect x={540} y={240} width={280} height={54} rx={9} fill="var(--panel)" />
           <Lbl x={680} y={268} size={17} anchor="middle" fill={GREEN}>
             مرحبا
-          </Lbl>
+          
+            </Lbl>
           <Lbl x={680} y={322} size={10.5} fill={GREEN}>
             {L.safeArabic}
           </Lbl>

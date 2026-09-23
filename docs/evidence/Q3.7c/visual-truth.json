@@ -1,0 +1,29 @@
+{
+  "task": "Q3.7c — python module bidi sweep",
+  "method": "bun scripts/visual-truth.mjs --concepts <14 python ids> (AR+EN x 1440 x 5 steps); findings summed from per-state counts",
+  "before": {
+    "states_with_findings": 130,
+    "summed": {
+      "clip": 0,
+      "overlap": 0,
+      "occlusion": 0,
+      "chrome": 0,
+      "textsize": 657,
+      "bidi": 52
+    },
+    "checked": 14
+  },
+  "after": {
+    "states_with_findings": 130,
+    "summed": {
+      "clip": 0,
+      "overlap": 0,
+      "occlusion": 0,
+      "chrome": 0,
+      "textsize": 666,
+      "bidi": 0
+    },
+    "checked": 14
+  },
+  "note": "before = after the prior session's mechanical conversion, before Q3.7c bidi fixes; after = current tree. States whose only findings are textsize remain (pre-existing, Q2.5 baseline-covered). py-variables additionally sampled clean in a standalone run (checked:1, 0 findings)."
+}

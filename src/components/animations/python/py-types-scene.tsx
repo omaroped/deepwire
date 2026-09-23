@@ -31,14 +31,16 @@ function TypedValue({ x, y, value, badge, color, w = 120 }: { x: number; y: numb
   return (
     <g>
       <rect x={x - w / 2} y={y - 24} width={w} height={48} rx={10} fill="var(--card)" stroke={color} strokeWidth={2} />
-      <text x={x} y={y + 1} className="svg-lbl" fontSize={17} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+      <Lbl x={x} y={y + 1} size={17} weight={700} anchor="middle" fill="var(--stage-ink)">
         {value}
-      </text>
+      
+            </Lbl>
       {/* the badge clipped on the value's corner */}
       <rect x={x + w / 2 - 34} y={y - 34} width={54} height={21} rx={7} fill={color} />
-      <text x={x + w / 2 - 7} y={y - 23.5} className="svg-lbl" fontSize={11} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill="var(--card)">
+      <Lbl x={x + w / 2 - 7} y={y - 23.5} size={11} weight={800} anchor="middle" fill="var(--card)">
         {badge}
-      </text>
+      
+            </Lbl>
     </g>
   );
 }
@@ -84,14 +86,16 @@ function StepBadge({ labels: L }: { labels: PyTypesLabels }) {
       {/* the names pointing at values — nameless of type */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.5 }}>
         <rect x={280} y={170} width={100} height={32} rx={8} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.4} />
-        <text x={330} y={186} className="svg-lbl" fontSize={14} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+        <Lbl x={330} y={186} size={14} weight={700} anchor="middle" fill={VIOLET}>
           n
-        </text>
+        
+            </Lbl>
         <path d="M 330 202 L 330 252" stroke={VIOLET} strokeWidth={1.6} />
         <rect x={580} y={170} width={100} height={32} rx={8} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.4} />
-        <text x={630} y={186} className="svg-lbl" fontSize={14} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+        <Lbl x={630} y={186} size={14} weight={700} anchor="middle" fill={VIOLET}>
           s
-        </text>
+        
+            </Lbl>
         <path d="M 630 202 L 630 252" stroke={VIOLET} strokeWidth={1.6} />
       </motion.g>
 
@@ -175,9 +179,10 @@ function StepFloat({ labels: L }: { labels: PyTypesLabels }) {
         {/* the output with the long tail */}
         <motion.g initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2, ...EASE }}>
           <rect x={668} y={252} width={224} height={56} rx={10} fill="var(--card)" stroke={DANGER} strokeWidth={2} />
-          <text x={780} y={273} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+          <Lbl x={780} y={273} size={12.5} weight={700} anchor="middle" fill="var(--stage-ink)">
             0.30000000000000004
-          </text>
+          
+            </Lbl>
           <Lbl x={780} y={336} size={10.5} fill={DANGER}>
             {L.unexpectedTail}
           </Lbl>
@@ -207,32 +212,21 @@ function StepStr({ labels: L }: { labels: PyTypesLabels }) {
         <circle cx={300} cy={200} r={17} fill={GREEN} opacity={0.85} />
         <path d="M 300 190 L 307 196 L 304 206 L 296 206 L 293 196 Z" fill="var(--card)" opacity={0.7} />
         {/* the word renders CONNECTED (one text element — Arabic letters must
-            never be isolated); char boundaries shown as ticks on a ruler below */}
-        <motion.text
-          x={480}
-          y={244}
-          className="svg-lbl"
-          fontSize={30}
-          fontWeight={700}
-          textAnchor="middle"
-          dominantBaseline="middle"
-          fill="var(--stage-ink)"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-          /* R7.2: the demo string is Arabic content — per-string direction
-             inline (motion.text keeps its own entrance animation) */
-          style={{ direction: "rtl", unicodeBidi: "isolate" }}
-        >
-          مرحبا
-        </motion.text>
+            never be isolated); char boundaries shown as ticks on a ruler below.
+            Lbl keeps one text node: unicode-bidi isolate never breaks shaping. */}
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.6 }}>
+          <Lbl x={480} y={244} size={30} weight={700} anchor="middle" fill="var(--stage-ink)">
+            مرحبا
+          </Lbl>
+        </motion.g>
         {/* the codepoint ruler — each tick = one Unicode code point */}
         {chars.map((c, i) => (
           <motion.g key={i} initial={{ opacity: 0 }} animate={{ opacity: 0.85 }} transition={{ delay: 0.9 + i * 0.14, duration: 0.3 }}>
             <line x1={351 + i * 62} y1={266} x2={351 + i * 62} y2={274} stroke="var(--ink-3)" strokeWidth={1.2} />
-            <text x={351 + i * 62} y={284} className="svg-lbl" fontSize={8.5} textAnchor="middle" fill="var(--ink-2)">
+            <Lbl x={351 + i * 62} y={284} size={8.5} anchor="middle" baseline="alphabetic" fill="var(--ink-2)">
               {`U+0${c.charCodeAt(0).toString(16).toUpperCase()}`}
-            </text>
+            
+            </Lbl>
           </motion.g>
         ))}
         <Lbl x={480} y={322} size={11} fill="var(--ink-2)">
@@ -243,11 +237,12 @@ function StepStr({ labels: L }: { labels: PyTypesLabels }) {
       {/* the mutation attempt — rejected */}
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4, ...EASE }}>
         <rect x={280} y={370} width={400} height={54} rx={10} fill="var(--panel)" />
-        <text x={470} y={398} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={470} y={398} size={13.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>s</tspan>
           <tspan fill="var(--ink-2)">[0] = </tspan>
           <tspan fill={GREEN}>&quot;z&quot;</tspan>
-        </text>
+        
+            </Lbl>
         <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.9, duration: 0.25 }} style={{ transformOrigin: "700px 397px" }}>
           <Cross x={700} y={397} size={22} />
           <line x1={716} y1={397} x2={736} y2={397} stroke={DANGER} strokeWidth={1.4} strokeDasharray="3 3" />
@@ -271,10 +266,11 @@ function StepDynamic({ labels: L }: { labels: PyTypesLabels }) {
         {L.s5Hint}
       </Lbl>
 
-      {/* the code line */}
+      {/* the code line — code row (Q3.5 data-dw-code exemption) */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.4 }}>
         <rect x={250} y={150} width={460} height={48} rx={10} fill="var(--panel)" />
-        <text x={480} y={175} className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+        <g data-dw-code="true">
+        <Lbl x={480} y={175} size={16} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>x</tspan>
           <tspan fill="var(--ink-2)"> = </tspan>
           <tspan fill={CYAN}>5</tspan>
@@ -282,15 +278,18 @@ function StepDynamic({ labels: L }: { labels: PyTypesLabels }) {
           <tspan fill={VIOLET}>x</tspan>
           <tspan fill="var(--ink-2)"> = </tspan>
           <tspan fill={GREEN}>"خمسة"</tspan>
-        </text>
+        
+            </Lbl>
+        </g>
       </motion.g>
 
       {/* the name tag x (unchanged) */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.4 }}>
         <rect x={430} y={230} width={100} height={34} rx={9} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.6} />
-        <text x={480} y={247} className="svg-lbl" fontSize={15} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+        <Lbl x={480} y={247} size={15} weight={700} anchor="middle" fill={VIOLET}>
           x
-        </text>
+        
+            </Lbl>
         <Lbl x={480} y={196} size={10.5} fill={VIOLET}>
           {L.nameFlips}
         </Lbl>

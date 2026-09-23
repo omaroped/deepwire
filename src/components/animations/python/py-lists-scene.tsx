@@ -12,6 +12,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Note, Cross, Check } from "../shared";
+import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyListsLabels } from "./py-lists-labels";
 
@@ -44,9 +45,10 @@ function Shelf({ x, y, items, cellW = 96, cellH = 64, showIndexes = true, highli
               {it}
             </Lbl>
             {showIndexes ? (
-              <text x={cx + (cellW - 10) / 2} y={y + cellH / 2 + 16} className="svg-lbl" fontSize={11} textAnchor="middle" dominantBaseline="middle" fill={hot ? ACC : "var(--ink-3)"}>
+              <Lbl x={cx + (cellW - 10) / 2} y={y + cellH / 2 + 16} size={11} anchor="middle" fill={hot ? ACC : "var(--ink-3)"}>
                 {i}
-              </text>
+              
+            </Lbl>
             ) : null}
           </g>
         );
@@ -84,13 +86,17 @@ function StepShelf({ labels: L }: { labels: PyListsLabels }) {
 
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
         <Shelf x={330} y={280} items={FRUITS} highlight={0} />
-        {/* the code — data-dw-code: Python source is intentionally LTR
-            (Q2.6 bidi exemption; the Q3.5 Code primitive owns this) */}
+        {/* the code — data-dw-code: Python source is intentionally LTR.
+            Each Arabic literal is a CodeTspan LTR island (Q3.5): without
+            isolation the ", " neutrals between two RTL runs resolve RTL
+            (UAX#9 N1) and the list displays in reversed order. */}
         <rect x={300} y={380} width={360} height={46} rx={10} fill="var(--panel)" />
         <text x={326} y={404} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>fruits</tspan>
           <tspan fill="var(--ink-2)"> = [</tspan>
-          <tspan fill={GREEN}>&quot;تمر&quot;, &quot;قهوة&quot;, &quot;هيل&quot;</tspan>
+          <tspan fill={GREEN}>
+            <CodeTspan text={'"تمر"'} />, <CodeTspan text={'"قهوة"'} />, <CodeTspan text={'"هيل"'} />
+          </tspan>
           <tspan fill="var(--ink-2)">]</tspan>
         </text>
       </motion.g>
@@ -116,9 +122,10 @@ function StepAddressing({ labels: L }: { labels: PyListsLabels }) {
         {/* positive rail above */}
         {FRUITS.map((_, i) => (
           <motion.g key={`p${i}`} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 + i * 0.15, ...EASE }}>
-            <text x={378 + i * 96} y={252} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+            <Lbl x={378 + i * 96} y={252} size={12} weight={700} anchor="middle" fill={CYAN}>
               {i}
-            </text>
+            
+            </Lbl>
           </motion.g>
         ))}
         <Lbl x={276} y={228} size={10.5} fill={CYAN} anchor="end">
@@ -127,9 +134,10 @@ function StepAddressing({ labels: L }: { labels: PyListsLabels }) {
         {/* negative rail below */}
         {FRUITS.map((_, i) => (
           <motion.g key={`n${i}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.0 + i * 0.15, ...EASE }}>
-            <text x={378 + i * 96} y={366} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={AMBER}>
+            <Lbl x={378 + i * 96} y={366} size={12} weight={700} anchor="middle" fill={AMBER}>
               {i - 3}
-            </text>
+            
+            </Lbl>
           </motion.g>
         ))}
         <Lbl x={276} y={366} size={10.5} fill={AMBER} anchor="end">
@@ -158,9 +166,10 @@ function StepAddressing({ labels: L }: { labels: PyListsLabels }) {
       {/* the two results */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.3, duration: 0.5 }}>
         <rect x={380} y={430} width={200} height={46} rx={10} fill="var(--card)" stroke={GREEN} strokeWidth={1.8} />
-        {/* code result: Python string literals — LTR by role (Q2.6 exemption) */}
+        {/* code result: Arabic string literals isolated as LTR islands
+            (CodeTspan, Q3.5) — the " · " separator stays LTR-ordered */}
         <text x={480} y={454} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN} data-dw-code="true">
-          &quot;تمر&quot; · &quot;هيل&quot;
+          <CodeTspan text={'"تمر"'} /> · <CodeTspan text={'"هيل"'} />
         </text>
       </motion.g>
     </motion.g>
@@ -260,7 +269,9 @@ function StepSlice({ labels: L }: { labels: PyListsLabels }) {
           <tspan fill={VIOLET}>fruits</tspan>
           <tspan fill={CYAN}>[1:3]</tspan>
           <tspan fill="var(--ink-2)"> = [</tspan>
-          <tspan fill={GREEN}>&quot;قهوة&quot;, &quot;هيل&quot;</tspan>
+          <tspan fill={GREEN}>
+            <CodeTspan text={'"قهوة"'} />, <CodeTspan text={'"هيل"'} />
+          </tspan>
           <tspan fill="var(--ink-2)">]</tspan>
         </text>
         <Check x={720} y={404} size={18} color={GREEN} />
@@ -284,7 +295,7 @@ function StepComprehension({ labels: L }: { labels: PyListsLabels }) {
       {/* the code */}
       <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={240} y={150} width={480} height={46} rx={10} fill="var(--panel)" />
-        <text x={266} y={174} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={266} y={174} size={13.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>squares</tspan>
           <tspan fill="var(--ink-2)"> = [</tspan>
           <tspan fill={CYAN}>n**2</tspan>
@@ -293,7 +304,8 @@ function StepComprehension({ labels: L }: { labels: PyListsLabels }) {
           <tspan fill={AMBER}> in</tspan>
           <tspan fill={CYAN}> (1, 2, 3)</tspan>
           <tspan fill="var(--ink-2)">]</tspan>
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the transformation conveyor */}
@@ -302,20 +314,23 @@ function StepComprehension({ labels: L }: { labels: PyListsLabels }) {
         {[1, 2, 3].map((n, i) => (
           <motion.g key={n} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.8 + i * 0.2, ...EASE }}>
             <circle cx={260 + i * 70} cy={300} r={19} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
-            <text x={260 + i * 70} y={301} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+            <Lbl x={260 + i * 70} y={301} size={13} weight={700} anchor="middle" fill={CYAN}>
               {n}
-            </text>
+            
+            </Lbl>
           </motion.g>
         ))}
         {/* the squaring machine */}
         <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.2, ...EASE }} style={{ transformOrigin: "500px 300px" }}>
           <rect x={440} y={262} width={120} height={76} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />
-          <text x={500} y={290} className="svg-lbl" fontSize={13} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={ACC}>
+          <Lbl x={500} y={290} size={13} weight={800} anchor="middle" fill={ACC}>
             n**2
-          </text>
-          <text x={500} y={314} className="svg-lbl" fontSize={9.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+          
+            </Lbl>
+          <Lbl x={500} y={314} size={9.5} anchor="middle" fill="var(--ink-2)">
             for n in (1,2,3)
-          </text>
+          
+            </Lbl>
         </motion.g>
         {/* flowing arrows */}
         <path d="M 344 300 L 432 300" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="5 5" />

@@ -13,8 +13,8 @@
    ============================================================ */
 
 import React from "react";
-import { useMeasuredTextWidth } from "../scene-text";
-import { modTextSafe } from "../shared";
+import { useMeasuredTextWidth, MixedLbl } from "../scene-text";
+import { modTextSafe, Lbl } from "../shared";
 
 export const AMB_W = 480;
 export const AMB_H = 270;
@@ -151,19 +151,43 @@ export function ALbl({
   weight?: number;
   anchor?: "start" | "middle" | "end";
 }) {
+  /* Q3.8 — same migration the guided scenes took in Q3.7: pure-string
+     children route through MixedLbl, which enforces the three text
+     laws on ambient captions — per-string direction (R7.2: any strong
+     Arabic character → rtl, matching the Q2.6 bidi detector),
+     unicode-bidi: isolate per node, and Q3.5 code-token islands
+     (dotted/protocol Latin stays a mono LTR tspan inside Arabic
+     prose). Geometry is unchanged: MixedLbl keeps physical x/y and
+     the middle anchor every ambient caller uses (grep: zero
+     anchor=start|end call sites), and dominant-baseline stays
+     middle.
+     Children carrying ELEMENTS (SMIL keyframe animation tags,
+     two-tone tspan rows) must NOT flatten into a string — their
+     animation/tone structure is load-bearing (py-variables' discrete
+     5→7 swap). Those route through Lbl, which renders children
+     verbatim while still deriving per-string direction from the
+     string parts. */
+  const parts = Array.isArray(children) ? children : [children];
+  const s = parts.filter((c): c is string => typeof c === "string").join("");
+  const hasElements = parts.some((c) => React.isValidElement(c));
+  if (!hasElements && s.length > 0) {
+    return (
+      <MixedLbl
+        x={x}
+        y={y}
+        text={s}
+        size={size}
+        fill={fill}
+        weight={weight}
+        anchor={anchor}
+        baseline="middle"
+      />
+    );
+  }
   return (
-    <text
-      x={x}
-      y={y}
-      className="svg-lbl"
-      fontSize={size}
-      fontWeight={weight}
-      textAnchor={anchor}
-      dominantBaseline="middle"
-      fill={fill}
-    >
+    <Lbl x={x} y={y} size={size} fill={fill} weight={weight} anchor={anchor} baseline="middle">
       {children}
-    </text>
+    </Lbl>
   );
 }
 
@@ -188,9 +212,19 @@ export function AChip({
   return (
     <g>
       <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={h / 2} fill="var(--card)" stroke={color} strokeWidth={1.4} />
-      <ALbl x={x} y={y + 0.5} size={fontSize} fill={modTextSafe(color)}>
-        {label}
-      </ALbl>
+      {/* Q3.8 — label through MixedLbl: per-string direction + isolate;
+          protocol-token chips (192.168.1.10, .com) get the Q3.5 mono
+          LTR islands inside Arabic labels. */}
+      <MixedLbl
+        x={x}
+        y={y + 0.5}
+        text={label}
+        size={fontSize}
+        fill={modTextSafe(color)}
+        weight={500}
+        anchor="middle"
+        baseline="middle"
+      />
       {measureEl}
     </g>
   );

@@ -989,3 +989,19 @@ Work Log:
 
 Stage Summary:
 - Python module is bidi-clean under the Q2.6 detector with zero overlap/clip regressions; the UAX#9 N1 reorder hazard (code lines with two+ Arabic literals) is documented in scene comments for the drones sweep to reuse. Next: Q3.7d drones — landed concurrently by the parallel session (7d16af6); Q3.8 ambient loops next.
+---
+Task ID: Q3.8
+Agent: main (Super Z) — the Coder
+Task: Ambient loops — migrate ambText captions to the text primitives (Q3.8 per docs/quality/EXECUTION-PLAN.md).
+
+Work Log:
+- Baseline (R5.4): 17 bidi violations on a 5-loop AR sample (dns/nat/py-loops/dr-radio-link/rb-questions) — Arabic captions rendered through raw ALbl with the Amb root forcing direction:ltr (docs/evidence/Q3.8/visual-truth-before-sample.json).
+- ALbl migrated: pure-string children → MixedLbl (R7.2 per-string rtl + isolate, Q3.5 token islands); children carrying SMIL keyframe/tspan elements → Lbl (children verbatim, direction from string parts). First cut flattened element children and silently dropped py-variables' 5→7 swap animation — caught by the overlap sweep (3 labels co-visible at frac 1.0), fixed before commit. AChip labels → MixedLbl (measured-width law unchanged).
+- Raw <text> converted: ports-loop two-tone rows → Lbl (tspans preserved); py-conditions `if` → Code (ltr + isolate + mono per R7.1).
+- Machinery: visual-truth.mjs --mode loop (role=dialog stage, one visit per lang×vp); review-sheet.mjs --mode=loop for evidence sheets; overlap visibility walk now SMIL-honest (getComputedStyle does not reflect SMIL opacity keyframes — multiplied by the SMIL-held value, strictly ≤ 1, only stops counting invisible nodes; guided results unchanged).
+- Full sweep: 62 concepts × AR/EN × 1440 × mode=loop → 0 bidi / 0 clip / 0 overlap / 0 occlusion / 0 chrome (docs/evidence/Q3.8/visual-truth.json, per-module chunks merged). 9 loop contact sheets in docs/evidence/Q3.8/sheets/ visually inspected (dns .com islands, py-conditions mono `if`, py-variables live swap, ports two-tone rows).
+- gates:commit exit 0 (motion-map registry self-check initially flagged ALbl — the law's regex matched `<animate` inside my code comment; comment reworded, no law change).
+- Next: Phase Q4 — Q4.1 ADR phone strategy (NEEDS-OMAR), Q4.2 layout primitives.
+
+Stage Summary:
+- Ambient loops are on the same text laws as guided scenes: Q2.6 bidi detector green on all 62 loops, zero detector regressions; loop-mode auditing is now a first-class gate flag (--mode loop) for every future sweep.

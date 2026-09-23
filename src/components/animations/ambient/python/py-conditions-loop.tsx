@@ -12,6 +12,7 @@
 
 import React from "react";
 import { Amb, ALbl, pulseAnim, sanitizeKeyTimes, ambText } from "../shared";
+import { Code } from "../../scene-text";
 /** discrete hold: fully visible exactly inside [at, until] */
 function holdAnim(at: number, until: number): { values: string; keyTimes: string } {
   const a = Math.max(0, at);
@@ -50,9 +51,9 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
 
       {/* the diamond */}
       <path d={`M ${CX} ${CY - 30} L ${CX + 40} ${CY} L ${CX} ${CY + 30} L ${CX - 40} ${CY} Z`} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-      <text x={CX} y={CY + 1} className="svg-lbl" fontSize={9.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={AMBER}>
-        if
-      </text>
+      {/* Q3.8 — raw <text> → Code primitive: a standalone code keyword
+          is ALWAYS ltr + isolated + mono (Q3.5/R7.1 law) */}
+      <Code x={CX} y={CY + 1} text="if" align="center" fill={AMBER} />
 
       {/* the lamp — green then red */}
       <circle cx={CX} cy={CY - 44} r={7} fill={GREEN} opacity={0.15} />

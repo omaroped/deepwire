@@ -1,0 +1,74 @@
+{
+  "checked": 5,
+  "vps": [
+    1440
+  ],
+  "langs": [
+    "ar"
+  ],
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "mode": "loop",
+  "checks": [
+    "bidi"
+  ],
+  "totals": {
+    "clip": 0,
+    "overlap": 0,
+    "occlusion": 0,
+    "chrome": 0,
+    "textsize": 0,
+    "bidi": 17
+  },
+  "findings": [
+    {
+      "tag": "dns/ar/1440/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 0,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "py-loops/ar/1440/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 0,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "dr-radio-link/ar/1440/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 0,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "rb-questions/ar/1440/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 0,
+        "bidi": 1
+      }
+    }
+  ]
+}

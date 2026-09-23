@@ -44,6 +44,10 @@ if (shard) {
 }
 const VPS = String(arg("vp", "1440")).split(",").map(Number);
 const STEPS = String(arg("steps", "1,2,3,4,5")).split(",").map(Number);
+/* Q3.8 — loop mode audits the ambient loops (mode=loop renders
+   <ambient.Loop> inside the same role=dialog stage; no steps exist,
+   so the step loop collapses to one visit per lang × viewport). */
+const MODE = arg("mode", "guided");
 const CHECKS = String(arg("checks", "clip,overlap")).split(",");
 const RATCHET = arg("ratchet", null);
 const REPORT = arg("report", null);
@@ -62,6 +66,35 @@ function pageChecks(rootSelector) {
       n = el;
     while (n && n.nodeType === 1) {
       op *= Number(getComputedStyle(n).opacity);
+      /* Q3.8 — SMIL honesty: ambient loops gate text with
+         <animate attributeName="opacity"> keyframes (Timed windows,
+         discrete swaps like py-variables' 5→7). Blink's
+         getComputedStyle does not reflect SMIL presentation
+         animation, so an invisible phase node reads opacity 1 and
+         fires false overlaps. Multiply by the value the SMIL
+         animation actually holds at the sampled instant — a strictly
+         ≤ 1 factor, so the check can only stop counting INVISIBLE
+         nodes, never hide a visible one. */
+      const svg = n.ownerSVGElement;
+      if (svg && typeof svg.getCurrentTime === "function") {
+        for (const a of n.children) {
+          if (a.tagName !== "animate" || a.getAttribute("attributeName") !== "opacity") continue;
+          const vals = (a.getAttribute("values") ?? "").split(";").map(Number);
+          const kts = (a.getAttribute("keyTimes") ?? "").split(";").map(Number);
+          const dur = parseFloat(a.getAttribute("dur")) || 0;
+          if (vals.length === 0 || kts.length !== vals.length || dur <= 0) continue;
+          const t = ((svg.getCurrentTime() % dur) + dur) % dur;
+          let v = vals[0];
+          for (let i = 0; i < kts.length - 1; i++) {
+            if (t >= kts[i] && t <= kts[i + 1]) {
+              const f = (t - kts[i]) / Math.max(1e-6, kts[i + 1] - kts[i]);
+              v = vals[i] + (vals[i + 1] - vals[i]) * f;
+              break;
+            }
+          }
+          op *= Math.max(0, Math.min(1, v));
+        }
+      }
       n = n.parentElement;
     }
     return op;
@@ -222,11 +255,15 @@ for (const conceptId of CONCEPTS) {
           localStorage.setItem("deepwire-lang-v1", JSON.stringify({ state: { lang: "en" }, version: 1 }));
         });
       }
-      for (const step of STEPS) {
-        await page.goto(`${BASE}/?m=${mod.id}&c=${conceptId}&mode=guided&step=${step}`, { waitUntil: "networkidle", timeout: 60_000 });
+      for (const step of MODE === "loop" ? [1] : STEPS) {
+        const url =
+          MODE === "loop"
+            ? `${BASE}/?m=${mod.id}&c=${conceptId}&mode=loop`
+            : `${BASE}/?m=${mod.id}&c=${conceptId}&mode=guided&step=${step}`;
+        await page.goto(url, { waitUntil: "networkidle", timeout: 60_000 });
         await page.waitForTimeout(SLEEP);
         const result = await page.evaluate(pageChecks, '[role="dialog"]');
-        const tag = `${conceptId}/${lang}/${vp}/s${step}`;
+        const tag = `${conceptId}/${lang}/${vp}/${MODE === "loop" ? "loop" : `s${step}`}`;
         const n = (result.clips?.length ?? 0) + (result.overlaps?.length ?? 0) + (result.occlusions?.length ?? 0) + (result.chrome?.length ?? 0) + (result.textsize?.length ?? 0) + (result.bidi?.length ?? 0);
         if (n > 0) {
           findings.push({ tag, result });
@@ -241,7 +278,7 @@ for (const conceptId of CONCEPTS) {
 await browser.close();
 
 /* ---------- report + ratchet ---------- */
-const summary = { checked: CONCEPTS.length, vps: VPS, langs: LANGS, steps: STEPS, checks: CHECKS, totals: TOTALS, findings: findings.map((f) => ({ tag: f.tag, counts: { clip: f.result.clips.length, overlap: f.result.overlaps.length, occlusion: f.result.occlusions.length, chrome: f.result.chrome.length, textsize: f.result.textsize.length, bidi: f.result.bidi.length } })) };
+const summary = { checked: CONCEPTS.length, vps: VPS, langs: LANGS, steps: STEPS, mode: MODE, checks: CHECKS, totals: TOTALS, findings: findings.map((f) => ({ tag: f.tag, counts: { clip: f.result.clips.length, overlap: f.result.overlaps.length, occlusion: f.result.occlusions.length, chrome: f.result.chrome.length, textsize: f.result.textsize.length, bidi: f.result.bidi.length } })) };
 console.log(JSON.stringify(summary, null, 2));
 
 if (REPORT) {

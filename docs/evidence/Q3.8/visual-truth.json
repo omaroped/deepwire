@@ -1,0 +1,35 @@
+{
+  "checked": 62,
+  "vps": [
+    1440
+  ],
+  "langs": [
+    "ar",
+    "en"
+  ],
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "mode": "loop",
+  "checks": [
+    "bidi",
+    "clip",
+    "overlap",
+    "occlusion",
+    "chrome"
+  ],
+  "totals": {
+    "clip": 0,
+    "overlap": 0,
+    "occlusion": 0,
+    "chrome": 0,
+    "textsize": 0,
+    "bidi": 0
+  },
+  "findings": [],
+  "note": "Q3.8 loop-mode full-catalog sweep: 62 concepts x AR/EN x 1440, mode=loop; 0 findings on clip/overlap/occlusion/chrome/bidi"
+}

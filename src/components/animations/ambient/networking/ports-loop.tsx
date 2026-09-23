@@ -12,6 +12,7 @@
 
 import React from "react";
 import { Amb, ALbl, AChip, PhaseDot, pulseAnim } from "../shared";
+import { Lbl } from "../../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 12;
@@ -56,14 +57,17 @@ export function PortsLoop(_: AmbientSceneProps) {
             <path d={path} fill="none" stroke="var(--ink-3)" strokeWidth={1} opacity={0.22} />
             {/* the door */}
             <rect x={341} y={d.cy - 17} width={110} height={34} rx={6} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1.2} />
-            <text x={396} y={d.cy} className="svg-lbl" fontSize={12} textAnchor="middle" dominantBaseline="middle">
+            {/* Q3.8 — raw <text> → Lbl primitive (rich tspan children
+                preserved verbatim; Lbl derives direction from string
+                children and adds isolate only when Arabic is present) */}
+            <Lbl x={396} y={d.cy} size={12} baseline="middle">
               <tspan fill={d.color} fontWeight={700}>
                 {d.port}
               </tspan>
               <tspan fill="var(--ink-2)" fontSize={10.5}>
                 {` ${d.svc}`}
               </tspan>
-            </text>
+            </Lbl>
             {/* arrival flash — causal */}
             <rect x={341} y={d.cy - 17} width={110} height={34} rx={6} fill="none" stroke={d.color} strokeWidth={2.4}>
               <animate attributeName="opacity" values={glow.values} keyTimes={glow.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />

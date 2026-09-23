@@ -23,6 +23,9 @@ const flag = (name, dflt) => {
 };
 const LANGS = flag("lang", ["ar", "en"]);
 const VPS = flag("vp", ["390", "1440"]).map(Number);
+/* Q3.8 — --mode=loop captures the ambient loop stage (one frame per
+   lang × viewport — loops have no steps) for review evidence. */
+const MODE = flag("mode", ["guided"])[0];
 const OUT = resolve(process.env.DW_SHEET_OUT ?? "docs/evidence/sheets");
 const BASE = process.env.DW_BASE ?? "http://localhost:3000";
 const CONCEPTS = target === "all" ? CONTENT_CONCEPT_IDS : [target];
@@ -54,9 +57,14 @@ for (const conceptId of CONCEPTS) {
           localStorage.setItem("deepwire-lang-v1", JSON.stringify({ state: { lang: "en" }, version: 1 }));
         });
       }
-      for (let step = 1; step <= 5; step++) {
-        const file = `${conceptId}-${lang}-${vp}-s${step}.png`;
-        await page.goto(`${BASE}/?m=${mod.id}&c=${conceptId}&mode=guided&step=${step}`, {
+      const steps = MODE === "loop" ? [1] : [1, 2, 3, 4, 5];
+      for (const step of steps) {
+        const file = `${conceptId}-${lang}-${vp}-${MODE === "loop" ? "loop" : `s${step}`}.png`;
+        const url =
+          MODE === "loop"
+            ? `${BASE}/?m=${mod.id}&c=${conceptId}&mode=loop`
+            : `${BASE}/?m=${mod.id}&c=${conceptId}&mode=guided&step=${step}`;
+        await page.goto(url, {
           waitUntil: "networkidle",
           timeout: 60_000,
         });
@@ -75,7 +83,8 @@ for (const conceptId of CONCEPTS) {
   const rows = Object.keys(byStep).sort((a, b) => a - b);
   const cell = (c) => {
     const h = Math.round((CELL_W * (c.vp <= 500 ? 844 : 900)) / c.vp);
-    return `<td class="cell"><div class="tag">${c.lang.toUpperCase()} · ${c.vp}px · step ${c.step}</div><img src="${c.file}" width="${CELL_W}" height="${h}"></td>`;
+    const stepTag = MODE === "loop" ? "loop frame" : `step ${c.step}`;
+    return `<td class="cell"><div class="tag">${c.lang.toUpperCase()} · ${c.vp}px · ${stepTag}</div><img src="${c.file}" width="${CELL_W}" height="${h}"></td>`;
   };
   const grid = rows
     .map(

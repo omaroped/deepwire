@@ -4,12 +4,13 @@
  * mapping: AR start = right, EN start = left").
  * Run: bun tests/ci/scene-text.test.mjs   (bun imports TS natively)
  */
-import { strictEq, failures } from "./assert.mjs";
+import { strictEq, failures, ok } from "./assert.mjs";
 import {
   textDir,
   anchorFor,
   resolveAnchor,
   shrinkSize,
+  splitCodeTokens,
   SCENE_TYPOGRAPHY,
   MIN_EFFECTIVE_TEXT_PX,
 } from "../../src/components/animations/typography.ts";
@@ -74,6 +75,31 @@ strictEq(
   5 > 0 ? Math.max(14, 20 * (100 / 400)) : 14
 );
 strictEq("shrinkSize zero budget → base (no fit requested)", shrinkSize(15, 300, 0), 15);
+
+/* ---------- splitCodeTokens: protocol-token isolation (Q3.5) ---------- */
+{
+  const parts = splitCodeTokens("إحالة إلى خادم .com");
+  strictEq("split: Arabic prose + .com token → 2 parts", parts.length, 2);
+  strictEq("split: token flagged code", parts[1].code, true);
+  strictEq("split: token text", parts[1].text, ".com");
+}
+{
+  const parts = splitCodeTokens("من يعرف example.com ؟");
+  strictEq("split: example.com isolated", parts.some((p) => p.code && p.text === "example.com"), true);
+}
+strictEq(
+  "split: IPv4 isolated",
+  JSON.stringify(splitCodeTokens("→ 93.184.216.34")),
+  JSON.stringify([{ text: "→ ", code: false }, { text: "93.184.216.34", code: true }])
+);
+{
+  const parts = splitCodeTokens("مسرحية R.U.R. تُقدِّم كلمة روبوت");
+  strictEq("split: R.U.R. stays prose (single-letter segments)", parts.some((p) => p.code), false);
+}
+strictEq("split: TTL stays prose", splitCodeTokens("قبل انتهاء مدة TTL").some((p) => p.code), false);
+strictEq("split: prose number 41 stays prose", splitCodeTokens("41 عامًا").some((p) => p.code), false);
+strictEq("split: version 3.5 stays prose", splitCodeTokens("أصدار 3.5").some((p) => p.code), false);
+strictEq("split: pure Arabic → single prose part", splitCodeTokens("أين أنا؟").length, 1);
 
 /* ---------- SCENE_TYPOGRAPHY: role table sanity ---------- */
 strictEq("roles exist with sizes", Object.keys(SCENE_TYPOGRAPHY).length >= 7, true);

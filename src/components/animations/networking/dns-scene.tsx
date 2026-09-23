@@ -10,7 +10,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Device, Wire, Lbl, Chip, Note, Check, Aura } from "../shared";
+import { Scene, Device, Wire, Lbl, Chip, Note, Check, Aura, MixedLbl } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 
 const INTRO = { opacity: 0, y: 14 };
@@ -118,9 +118,9 @@ function StepRoot({ labels }: { labels: Record<string, string> }) {
         transition={{ delay: 1.1, duration: 0.4 }}
       />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.3 }}>
-        <Lbl x={700} y={218} size={14} fill="var(--net-violet)">
-          {labels.referral}
-        </Lbl>
+        {/* Q3.5: MixedLbl isolates ".com" as an LTR mono island — the
+            dot can no longer glue to the Arabic word (R7.1/R7.2) */}
+        <MixedLbl x={700} y={218} size={14} fill="var(--net-violet)" text={labels.referral} />
       </motion.g>
       <Note x={140} y={140} w={280} title={labels.rootNote} lines={[labels.rootNoteText]} color="var(--net-amber)" />
       <Lbl x={480} y={520} size={15} fill="var(--ink-2)">

@@ -92,3 +92,29 @@ export function shrinkSize(
   if (!(measuredWidth > maxWidth) || maxWidth <= 0) return base;
   return Math.max(floor, base * (maxWidth / measuredWidth));
 }
+
+/**
+ * Q3.5 — protocol-token splitter. Isolates DOMAIN-LIKE and IPv4 tokens
+ * only: dotted-Latin names (every dotted segment ≥ 2 chars, so the play
+ * title "R.U.R." stays prose) and IPv4 addresses. Latin words (TTL, DNS,
+ * Cache) and prose numbers (41, 3.5) stay prose — font is by ROLE
+ * (R7.1), and a bare word is not a code token. Pure so the token law is
+ * unit-testable.
+ */
+const CODE_TOKEN_RE =
+  /([A-Za-z][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]{2,})+|\.[A-Za-z]{2,}(?:\.[A-Za-z0-9-]{2,})*|\d{1,3}(?:\.\d{1,3}){3})/g;
+
+export type CodePart = { text: string; code: boolean };
+
+export function splitCodeTokens(s: string): CodePart[] {
+  const parts: CodePart[] = [];
+  let last = 0;
+  for (const m of s.matchAll(CODE_TOKEN_RE)) {
+    const i = m.index ?? 0;
+    if (i > last) parts.push({ text: s.slice(last, i), code: false });
+    parts.push({ text: m[0], code: true });
+    last = i + m[0].length;
+  }
+  if (last < s.length) parts.push({ text: s.slice(last), code: false });
+  return parts.length > 0 ? parts : [{ text: s, code: false }];
+}

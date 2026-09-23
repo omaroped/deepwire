@@ -14,10 +14,11 @@
 
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { textDir } from "./typography";
-/* Q3.4: SceneText is the successor primitive — re-exported so scenes
-   keep a single import surface (../shared) while the module stays
-   under the Q8.2 size budget. */
-export { SceneText } from "./scene-text";
+import { MixedLbl, codeAwareChildren } from "./scene-text";
+/* Q3.4/Q3.5: SceneText + the Code family are the successor primitives —
+   re-exported so scenes keep a single import surface (../shared) while
+   the module stays under the Q8.2 size budget. */
+export { SceneText, Code, CodeTspan, MixedLbl } from "./scene-text";
 
 export const SCENE_W = 960;
 export const SCENE_H = 540;
@@ -447,9 +448,7 @@ export function Device({
       {label ? (
         /* Q3.2: route through Lbl so the label gets its per-string
            direction (device names localize — روتر, خادم …) */
-        <Lbl x={0} y={labelBelow ? 44 : -38} size={14} weight={500} anchor="middle">
-          {label}
-        </Lbl>
+        <MixedLbl x={0} y={labelBelow ? 44 : -38} size={14} weight={500} anchor="middle" text={label} />
       ) : null}
     </g>
   );
@@ -605,23 +604,19 @@ export function Note({
       {title ? (
         /* Q3.2: through Lbl → per-string direction; anchor="start" keeps
            the physical box (Lbl flips start/end for rtl strings) */
-        <Lbl x={x + 16} y={y + 24} size={14} weight={700} anchor="start" baseline="alphabetic">
-          {title}
-        </Lbl>
+        <MixedLbl x={x + 16} y={y + 24} size={14} weight={700} anchor="start" baseline="alphabetic" text={title} />
       ) : null}
       {rows.map((lineRows, i) =>
         lineRows.map((row, j) => (
-          <Lbl
+          <MixedLbl
             key={`${i}-${j}`}
             x={x + 16}
             y={y + (title ? 46 : 26) + (i === 0 ? j : j + rowOffset(rows, i)) * lineH}
             size={13}
             anchor="start"
             fill="var(--ink-2)"
-            baseline="alphabetic"
-          >
-            {row}
-          </Lbl>
+            text={row}
+          />
         ))
       )}
       {/* hidden measurement layer: opacity 0, never painted, never audited */}
@@ -637,7 +632,7 @@ export function Note({
             className="svg-lbl"
             fontSize={13}
           >
-            {l}
+            {codeAwareChildren(l)}
           </text>
         ))}
       </g>

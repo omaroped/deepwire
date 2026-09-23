@@ -296,9 +296,24 @@ Universal principles governing autonomous agents across DeepMind & modern softwa
 
 Direct, binding user experience laws from Omar governing mobile responsiveness, visual hierarchy, and camera controls:
 
-- **R22.1 Mobile Readability & Fullscreen / Focus Mode (P0):** On mobile viewports (e.g., 390 px), the dashboard / visualization stage (both Guided player and Ambient loop) must NOT be trapped in a tiny ~192 px card where SVG text becomes microscopic (< 5 px) and illegible. An intuitive, one-tap Fullscreen / Theater Mode toggle (`Maximize2` / `Minimize2` from `lucide-react`) must be provided. When engaged, the stage expands to occupy the maximum available viewport, enabling full two-finger pan and pinch-to-zoom inspection.
+- **R22.1 Mobile Readability & Fullscreen / Presentation Deck Mode (P0):**
+  - **Perfect Viewport Containment:** The stage in Fullscreen / Focus Mode must fit 100% within `100vw × 100vh` preserving aspect ratio (`object-contain` / letterbox), with zero vertical or horizontal overflow and zero clipping (no F11 required; all controls and text must remain fully visible).
+  - **Interactive Presentation Deck Controls:** When in Fullscreen / Focus Mode, the stage acts as an interactive slide presentation deck:
+    - `Space` or `ArrowRight`: Advance to next guided step.
+    - `ArrowLeft`: Return to previous guided step.
+    - `Esc`: Exit Fullscreen Focus Mode.
+    - Visible, sleek floating left/right navigation arrows for touch and mouse presentation without hunting for bottom bars.
 - **R22.2 Arabic-First Zero-Overlap Law:** Arabic is our primary language (`dir="rtl"`). Absolute zero-tolerance for overlapping elements in both Arabic and English. Checkboxes, buttons, corner controls, status chips, title blocks, and cards must maintain guaranteed safe margins and responsive flow. No UI element may ever render on top of, collide with, or obscure another.
-- **R22.3 Foldable Animated Camera Dock (Spring Pill):** The zoom-in, zoom-out, 3D tilt, and reload (reset) controls must NOT be rendered as a static, bulky horizontal bar. They must be implemented as a sleek, foldable floating action pill with a smooth, delightful opening/closing animation. On hover (desktop) or tap (mobile/touch), the dock gracefully spreads / unfolds to reveal the full control suite (Zoom In, Zoom Out, 3D Tilt, Reset). When idle or unhovered, it neatly folds back into a compact, unobtrusive floating pill, freeing canvas real estate.
+- **R22.3 Smooth Foldable Camera Dock (High-Damping Spring):**
+  - The zoom and camera controls must be an ultra-smooth foldable pill.
+  - Opening and closing transitions must use high-damping, buttery-smooth curves (`stiffness: 160, damping: 26, mass: 0.9` or `cubic-bezier(0.16, 1, 0.3, 1)`), eliminating any abrupt snapping or jarring popups.
+- **R22.4 Cinematic Narrative Camera & Elastic Floating Connectors (Phase Q4):**
+  - **Guided Camera Keyframing:** Each concept step features cinematic camera motion directing learner attention (e.g. DNS Step 1 zooms into the browser and `example.com`, zooms into `.com` with a callout ring; Step 2 pans to the server writing its IP; Step 3 pulls back to reveal the gap with a glowing question mark).
+  - **Elastic Floating Nodes:** Nodes float with spring physics; wires and connectors behave elastically without collision or overlap.
+- **R22.5 Inspection Cadence & Token Conservation Protocol:**
+  - Auditing runs on an on-demand or batched 1.0–1.5 hour cadence.
+  - Zero desktop/screen screenshot captures (inspections rely strictly on git diffs, unit gate logs, and headless SVG fixtures).
+  - Milestone-level reporting only (no noisy micro-reports).
 
 ---
 

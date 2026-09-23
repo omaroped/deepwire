@@ -8,10 +8,10 @@
 
 ## 📡 Live Status & Instructions
 
-* **Current Active Phase:** Phase Q3 (Typography & Bidi Foundations)
+* **Current Active Phase:** Phase Q3 (Typography & Bidi Foundations) + R22 Polish
 * **Current Active Task:** Q3.6 (Migrate primitives: Chip, Note, foreignObject → SceneParagraph)
 * **Last Verified Task:** Q3.5 (`207e7c7` - **PASS**)
-* **Active Directive:** Execute Q3.6 (Migrate primitives: Chip, Note, foreignObject → SceneParagraph) and Q3.7 (Migrate scenes module by module). Phase Q3 is reaching final milestones. Keep Omar's Rule R22 mandates active across all reviews.
+* **Active Directive:** Execute Q3.6, implement R22.1 Presentation Deck Containment (letterbox fit to 100vw×100vh with Space/Arrow navigation), and R22.3 buttery smooth camera dock spring. Inspection cadence is now 1.0–1.5 hr batched review with zero screenshots.
 
 ---
 

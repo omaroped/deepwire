@@ -71,9 +71,10 @@ function TvGlyph({ x, y, label, color }: { x: number; y: number; label?: string;
         <line x1={-14} y1={20} x2={14} y2={20} stroke="currentColor" strokeWidth={2} strokeLinecap="round" />
       </g>
       {label ? (
-        <text x={x} y={y + 44} className="svg-lbl" fontSize={14} fontWeight={500} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={x} y={y + 44} size={14} weight={500} anchor="middle" fill="var(--stage-ink)">
           {label}
-        </text>
+        
+            </Lbl>
       ) : null}
     </g>
   );
@@ -131,9 +132,10 @@ function StepOne({ labels }: { labels: NatLabels }) {
         <Lbl x={GATE.x} y={162} size={11.5} fill="var(--ink-2)">
           {labels.publicCard}
         </Lbl>
-        <text x={GATE.x} y={192} className="svg-lbl" fontSize={19} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={ACC}>
+        <Lbl x={GATE.x} y={192} size={19} weight={700} anchor="middle" fill={ACC}>
           {PUB}
-        </text>
+        
+            </Lbl>
         <line x1={GATE.x} y1={214} x2={GATE.x} y2={258} stroke={ACC} strokeWidth={1.4} strokeDasharray="3 5" />
       </motion.g>
     </motion.g>
@@ -198,18 +200,22 @@ function StepTranslate({ labels }: { labels: NatLabels }) {
         <Lbl x={196} y={172} size={12.5} weight={700} fill={CYAN}>
           {`${labels.outboundPacket} · ${labels.before}`}
         </Lbl>
-        <text x={86} y={208} className="svg-lbl" fontSize={11} dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={86} y={208} size={11} anchor="start" fill="var(--ink-2)">
           {labels.srcLabel}
-        </text>
-        <text x={168} y={208} className="svg-lbl" fontSize={13.5} fontWeight={700} dominantBaseline="middle" fill="var(--ink)">
+        
+            </Lbl>
+        <Lbl x={168} y={208} size={13.5} weight={700} anchor="start" fill="var(--ink)">
           {before.src}
-        </text>
-        <text x={86} y={236} className="svg-lbl" fontSize={11} dominantBaseline="middle" fill="var(--ink-2)">
+        
+            </Lbl>
+        <Lbl x={86} y={236} size={11} anchor="start" fill="var(--ink-2)">
           {labels.dstLabel}
-        </text>
-        <text x={168} y={236} className="svg-lbl" fontSize={13.5} fontWeight={700} dominantBaseline="middle" fill="var(--ink-2)">
+        
+            </Lbl>
+        <Lbl x={168} y={236} size={13.5} weight={700} anchor="start" fill="var(--ink-2)">
           {before.dst}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the gateway transform */}
@@ -228,18 +234,22 @@ function StepTranslate({ labels }: { labels: NatLabels }) {
         <Lbl x={763} y={172} size={12.5} weight={700} fill={AMBER}>
           {`${labels.translatedPacket} · ${labels.after}`}
         </Lbl>
-        <text x={652} y={208} className="svg-lbl" fontSize={11} dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={652} y={208} size={11} anchor="start" fill="var(--ink-2)">
           {labels.srcLabel}
-        </text>
-        <text x={734} y={208} className="svg-lbl" fontSize={13.5} fontWeight={700} dominantBaseline="middle" fill={AMBER}>
+        
+            </Lbl>
+        <Lbl x={734} y={208} size={13.5} weight={700} anchor="start" fill={AMBER}>
           {after.src}
-        </text>
-        <text x={652} y={236} className="svg-lbl" fontSize={11} dominantBaseline="middle" fill="var(--ink-2)">
+        
+            </Lbl>
+        <Lbl x={652} y={236} size={11} anchor="start" fill="var(--ink-2)">
           {labels.dstLabel}
-        </text>
-        <text x={734} y={236} className="svg-lbl" fontSize={13.5} fontWeight={700} dominantBaseline="middle" fill="var(--ink-2)">
+        
+            </Lbl>
+        <Lbl x={734} y={236} size={13.5} weight={700} anchor="start" fill="var(--ink-2)">
           {after.dst}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the table records in the same instant */}
@@ -249,9 +259,10 @@ function StepTranslate({ labels }: { labels: NatLabels }) {
           {labels.natTable}
         </Lbl>
         <rect x={350} y={344} width={260} height={32} rx={8} fill={`color-mix(in srgb, ${AMBER} 14%, var(--card))`} stroke={AMBER} strokeWidth={1.6} />
-        <text x={480} y={361} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={AMBER}>
+        <Lbl x={480} y={361} size={13} weight={700} anchor="middle" fill={AMBER}>
           {labels.tableRowNew}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       <Lbl x={480} y={452} size={13.5} fill="var(--ink-2)">

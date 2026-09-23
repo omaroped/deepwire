@@ -85,15 +85,18 @@ function StepHello({ labels }: { labels: TlsLabels }) {
 
         {/* message contents */}
         <rect x={330} y={252} width={300} height={110} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.5} />
-        <text x={352} y={284} className="svg-lbl" fontSize={11} dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={352} y={284} size={11} anchor="start" fill="var(--ink-2)">
           {labels.suitesRow}
-        </text>
-        <text x={352} y={302} className="svg-lbl" fontSize={12} fontWeight={700} dominantBaseline="middle" fill="var(--ink)">
+        
+            </Lbl>
+        <Lbl x={352} y={302} size={12} weight={700} anchor="start" fill="var(--ink)">
           {labels.suitesValue}
-        </text>
-        <text x={352} y={330} className="svg-lbl" fontSize={11} dominantBaseline="middle" fill="var(--ink-2)">
+        
+            </Lbl>
+        <Lbl x={352} y={330} size={11} anchor="start" fill="var(--ink-2)">
           {labels.keyShareRow}
-        </text>
+        
+            </Lbl>
         <rect x={352} y={340} width={110} height={6} rx={3} fill={VIOLET} opacity={0.8} />
       </motion.g>
     </motion.g>
@@ -108,9 +111,10 @@ function CertCard({ x, y, title, color, w = 200, h = 66 }: { x: number; y: numbe
       <rect x={x} y={y} width={w} height={h} rx={10} fill="var(--card)" stroke={color} strokeWidth={1.8} />
       <rect x={x + w - 26} y={y + h / 2 - 11} width={22} height={22} rx={4} fill={`color-mix(in srgb, ${color} 22%, var(--card))`} stroke={color} strokeWidth={1.2} />
       <path d={`M ${x + w - 22} ${y + h / 2 - 5} l 7 7 l 9 -12`} fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-      <text x={x + 16} y={y + h / 2 + 1} className="svg-lbl" fontSize={13} fontWeight={700} dominantBaseline="middle" fill="var(--ink)">
+      <Lbl x={x + 16} y={y + h / 2 + 1} size={13} weight={700} anchor="start" fill="var(--ink)">
         {title}
-      </text>
+      
+            </Lbl>
     </g>
   );
 }
@@ -182,14 +186,15 @@ function StepKeys({ labels }: { labels: TlsLabels }) {
         <Lbl x={225} y={188} size={13} weight={700} fill={CYAN}>
           {labels.clientPrivate}
         </Lbl>
-        <text x={225} y={222} className="svg-lbl" fontSize={13} dominantBaseline="middle" textAnchor="middle" fill="var(--ink-2)">
+        <Lbl x={225} y={222} size={13} fill="var(--ink-2)">
           {`${labels.sendsLabel}: A = g^a`}
-        </text>
+        </Lbl>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.4 }}>
           <rect x={130} y={244} width={190} height={30} rx={8} fill={`color-mix(in srgb, ${GREEN} 14%, var(--card))`} stroke={GREEN} strokeWidth={1.6} />
-          <text x={225} y={259} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+          <Lbl x={225} y={259} size={12.5} weight={700} anchor="middle" fill={GREEN}>
             {labels.sharedSecret}
-          </text>
+          
+            </Lbl>
         </motion.g>
       </motion.g>
 
@@ -199,14 +204,15 @@ function StepKeys({ labels }: { labels: TlsLabels }) {
         <Lbl x={735} y={188} size={13} weight={700} fill={GREEN}>
           {labels.serverPrivate}
         </Lbl>
-        <text x={735} y={222} className="svg-lbl" fontSize={13} dominantBaseline="middle" textAnchor="middle" fill="var(--ink-2)">
+        <Lbl x={735} y={222} size={13} fill="var(--ink-2)">
           {`${labels.sendsLabel}: B = g^b`}
-        </text>
+        </Lbl>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.4 }}>
           <rect x={640} y={244} width={190} height={30} rx={8} fill={`color-mix(in srgb, ${GREEN} 14%, var(--card))`} stroke={GREEN} strokeWidth={1.6} />
-          <text x={735} y={259} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+          <Lbl x={735} y={259} size={12.5} weight={700} anchor="middle" fill={GREEN}>
             {labels.sharedSecret}
-          </text>
+          
+            </Lbl>
         </motion.g>
       </motion.g>
 
@@ -311,9 +317,10 @@ function StepFinished({ labels }: { labels: TlsLabels }) {
       <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.2, ...EASE }} style={{ transformOrigin: "480px 400px" }}>
         <rect x={350} y={376} width={260} height={48} rx={12} fill={`color-mix(in srgb, ${GREEN} 12%, var(--card))`} stroke={GREEN} strokeWidth={1.8} />
         <Check x={386} y={400} size={17} color={GREEN} />
-        <text x={496} y={400} className="svg-lbl" fontSize={13.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+        <Lbl x={496} y={400} size={13.5} weight={700} anchor="middle" fill={GREEN}>
           {labels.integritySeal}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* padlock + https + 1-RTT */}
@@ -321,9 +328,10 @@ function StepFinished({ labels }: { labels: TlsLabels }) {
         <rect x={330} y={448} width={140} height={34} rx={17} fill="var(--card)" stroke={GREEN} strokeWidth={1.8} />
         <rect x={344} y={462} width={12} height={10} rx={2.5} fill={GREEN} />
         <path d="M 346 462 L 346 458 a 4 4 0 0 1 8 0 L 354 458 L 354 462" fill="none" stroke={GREEN} strokeWidth={2} />
-        <text x={410} y={466} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+        <Lbl x={410} y={466} size={12.5} weight={700} anchor="middle" fill={GREEN}>
           {labels.padlockHttps}
-        </text>
+        
+            </Lbl>
         <Chip x={610} y={465} label={labels.oneRtt} color={AMBER} fontSize={12.5} h={30} w={190} />
       </motion.g>
     </motion.g>

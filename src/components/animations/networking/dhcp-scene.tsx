@@ -88,9 +88,10 @@ function StepGuest({ labels }: { labels: DhcpLabels }) {
         </Lbl>
         {rows.map((r, i) => (
           <motion.g key={r.label} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 + i * 0.2, duration: 0.3 }}>
-            <text x={592} y={r.y} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--ink-2)">
+            <Lbl x={592} y={r.y} size={13.5} anchor="start" fill="var(--ink-2)">
               {r.label}
-            </text>
+            
+            </Lbl>
             <line x1={770} y1={r.y + 10} x2={850} y2={r.y + 10} stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="4 5" />
             <Lbl x={810} y={r.y} size={10.5} fill="var(--ink-2)">
               {labels.empty}
@@ -139,18 +140,22 @@ function StepDiscover({ labels }: { labels: DhcpLabels }) {
         <Lbl x={480} y={326} size={12.5} weight={700} fill="var(--ink)">
           {labels.broadcast}
         </Lbl>
-        <text x={324} y={358} className="svg-lbl" fontSize={11} dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={324} y={358} size={11} anchor="start" fill="var(--ink-2)">
           {labels.srcField}
-        </text>
-        <text x={410} y={358} className="svg-lbl" fontSize={14} fontWeight={700} dominantBaseline="middle" fill={AMBER}>
+        
+            </Lbl>
+        <Lbl x={410} y={358} size={14} weight={700} anchor="start" fill={AMBER}>
           0.0.0.0
-        </text>
-        <text x={324} y={388} className="svg-lbl" fontSize={11} dominantBaseline="middle" fill="var(--ink-2)">
+        
+            </Lbl>
+        <Lbl x={324} y={388} size={11} anchor="start" fill="var(--ink-2)">
           {labels.dstField}
-        </text>
-        <text x={410} y={388} className="svg-lbl" fontSize={14} fontWeight={700} dominantBaseline="middle" fill={CYAN}>
+        
+            </Lbl>
+        <Lbl x={410} y={388} size={14} weight={700} anchor="start" fill={CYAN}>
           255.255.255.255
-        </text>
+        
+            </Lbl>
       </motion.g>
     </motion.g>
   );
@@ -192,9 +197,10 @@ function StepOffer({ labels }: { labels: DhcpLabels }) {
           <motion.g key={b.label} initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.85 + i * 0.28, ...EASE }}>
             <rect x={330} y={336 + i * 28} width={300} height={24} rx={6} fill="var(--panel)" />
             <circle cx={344} cy={348 + i * 28} r={3.2} fill={b.color} />
-            <text x={356} y={348 + i * 28} className="svg-lbl" fontSize={12} fontWeight={600} dominantBaseline="middle" fill="var(--ink)">
+            <Lbl x={356} y={348 + i * 28} size={12} weight={600} anchor="start" fill="var(--ink)">
               {b.label}
-            </text>
+            
+            </Lbl>
           </motion.g>
         ))}
       </motion.g>
@@ -239,9 +245,10 @@ function StepRequest({ labels }: { labels: DhcpLabels }) {
       <motion.g initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.3, ...EASE }} style={{ transformOrigin: "480px 450px" }}>
         <rect x={330} y={424} width={300} height={52} rx={12} fill={`color-mix(in srgb, ${GREEN} 14%, var(--card))`} stroke={GREEN} strokeWidth={2} />
         <Check x={366} y={450} size={18} color={GREEN} />
-        <text x={494} y={450} className="svg-lbl" fontSize={14} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+        <Lbl x={494} y={450} size={14} weight={700} anchor="middle" fill={GREEN}>
           {labels.leaseOfficial}
-        </text>
+        
+            </Lbl>
       </motion.g>
     </motion.g>
   );
@@ -270,9 +277,10 @@ function StepLease({ stepT, labels }: { stepT: number; labels: DhcpLabels }) {
         <Lbl x={480} y={176} size={12} fill="var(--ink-2)">
           {labels.leaseLabel}
         </Lbl>
-        <text x={480} y={208} className="svg-lbl" fontSize={22} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+        <Lbl x={480} y={208} size={22} weight={700} anchor="middle" fill={GREEN}>
           192.168.1.50
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the draining bar */}

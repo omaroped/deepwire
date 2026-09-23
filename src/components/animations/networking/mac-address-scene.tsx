@@ -98,9 +98,10 @@ function StepTwoCards({ labels }: { labels: MacLabels }) {
         <Lbl x={740} y={160} size={14} weight={700} fill={GOLD}>
           {labels.macCard}
         </Lbl>
-        <text x={740} y={204} className="svg-lbl" fontSize={19} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GOLD}>
+        <Lbl x={740} y={204} size={19} weight={700} anchor="middle" fill={GOLD}>
           {MAC}
-        </text>
+        
+            </Lbl>
         <Check x={868} y={148} size={16} color={GOLD} />
       </motion.g>
 
@@ -145,9 +146,10 @@ function StepFormat({ labels }: { labels: MacLabels }) {
         return (
           <motion.g key={p + i} initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 + i * 0.14, ...EASE }}>
             <rect x={x} y={212} width={cardW} height={74} rx={12} fill="var(--card)" stroke="var(--mod-networking)" strokeWidth={1.6} />
-            <text x={cx} y={249} className="svg-lbl" fontSize={26} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+            <Lbl x={cx} y={249} size={26} weight={700} anchor="middle" fill="var(--stage-ink)">
               {p}
-            </text>
+            
+            </Lbl>
             {/* the 8 bits of this pair */}
             {PAIR_BITS[i].map((on, j) => (
               <rect
@@ -232,9 +234,10 @@ function StepOui({ labels }: { labels: MacLabels }) {
         return (
           <motion.g key={p + i} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + i * 0.1, ...EASE }}>
             <rect x={x} y={182} width={cardW} height={96} rx={12} fill={`color-mix(in srgb, ${color} 9%, var(--card))`} stroke={color} strokeWidth={1.8} />
-            <text x={cx} y={232} className="svg-lbl" fontSize={27} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={color}>
+            <Lbl x={cx} y={232} size={27} weight={700} anchor="middle" fill={color}>
               {p}
-            </text>
+            
+            </Lbl>
             <Lbl x={cx} y={262} size={10.5} fill="var(--ink-2)">
               {isOui ? "OUI" : "NIC"}
             </Lbl>
@@ -277,12 +280,14 @@ function StepLocal({ labels }: { labels: MacLabels }) {
         <Lbl x={305} y={324} size={12.5} weight={700} fill="var(--ink)">
           {labels.switchTable}
         </Lbl>
-        <text x={222} y={350} className="svg-lbl" fontSize={12} dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={222} y={350} size={12} anchor="start" fill="var(--ink-2)">
           {labels.tableRowPhone}
-        </text>
-        <text x={222} y={374} className="svg-lbl" fontSize={12} dominantBaseline="middle" fill={GREEN}>
+        
+            </Lbl>
+        <Lbl x={222} y={374} size={12} anchor="start" fill={GREEN}>
           {labels.tableRowLaptop}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* LAN members */}
@@ -365,22 +370,25 @@ function StepPrivacy({ labels }: { labels: MacLabels }) {
         <Lbl x={780} y={138} size={11.5} fill="var(--danger)">
           {labels.originalMac}
         </Lbl>
-        <text x={780} y={160} className="svg-lbl" fontSize={15} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={780} y={160} size={15} weight={700} anchor="middle" fill="var(--ink-2)">
           {MAC}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* discovered networks + randomized MACs */}
       {SSIDS.map((s, i) => (
         <motion.g key={s.name} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 + i * 0.22, ...EASE }}>
           <rect x={s.cx - 120} y={388} width={240} height={120} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} />
-          <text x={s.cx} y={416} className="svg-lbl" fontSize={15} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+          <Lbl x={s.cx} y={416} size={15} weight={700} anchor="middle" fill="var(--stage-ink)">
             {s.name}
-          </text>
+          
+            </Lbl>
           <rect x={s.cx - 104} y={432} width={208} height={34} rx={8} fill="var(--panel)" />
-          <text x={s.cx} y={450} className="svg-lbl" fontSize={13.5} textAnchor="middle" dominantBaseline="middle" fill="var(--net-violet)">
+          <Lbl x={s.cx} y={450} size={13.5} anchor="middle" fill="var(--net-violet)">
             {s.mac}
-          </text>
+          
+            </Lbl>
           <Lbl x={s.cx} y={488} size={10.5} fill="var(--ink-2)">
             {labels.randomTag}
           </Lbl>

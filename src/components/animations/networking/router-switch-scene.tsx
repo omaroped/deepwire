@@ -128,18 +128,21 @@ function StepLearn({ labels }: { labels: RouterSwitchLabels }) {
         <Lbl x={760} y={180} size={13.5} weight={700} fill="var(--ink)">
           {labels.macTable}
         </Lbl>
-        <text x={632} y={210} className="svg-lbl" fontSize={11} dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={632} y={210} size={11} anchor="start" fill="var(--ink-2)">
           {labels.tableHeader}
-        </text>
+        
+            </Lbl>
         {MAC_ROWS.map((r, i) => (
           <motion.g key={r.mac} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.55 + i * 0.3, ...EASE }}>
             <rect x={632} y={224 + i * 30} width={256} height={26} rx={7} fill="var(--panel)" />
-            <text x={646} y={237 + i * 30} className="svg-lbl" fontSize={12.5} fontWeight={700} dominantBaseline="middle" fill={r.color}>
+            <Lbl x={646} y={237 + i * 30} size={12.5} weight={700} anchor="start" fill={r.color}>
               {r.mac}
-            </text>
-            <text x={790} y={237 + i * 30} className="svg-lbl" fontSize={12} dominantBaseline="middle" fill="var(--ink-2)">
+            
+            </Lbl>
+            <Lbl x={790} y={237 + i * 30} size={12} anchor="start" fill="var(--ink-2)">
               {`→ ${r.port}`}
-            </text>
+            
+            </Lbl>
           </motion.g>
         ))}
       </motion.g>
@@ -246,15 +249,17 @@ function StepGateway({ labels }: { labels: RouterSwitchLabels }) {
         </Lbl>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.3 }}>
           <rect x={350} y={402} width={260} height={30} rx={8} fill="var(--panel)" />
-          <text x={480} y={417} className="svg-lbl" fontSize={12} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+          <Lbl x={480} y={417} size={12} anchor="middle" fill="var(--ink-2)">
             {labels.routeRow1}
-          </text>
+          
+            </Lbl>
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.3 }}>
           <rect x={350} y={438} width={260} height={30} rx={8} fill={`color-mix(in srgb, ${GREEN} 14%, var(--card))`} stroke={GREEN} strokeWidth={1.6} />
-          <text x={480} y={453} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+          <Lbl x={480} y={453} size={12} weight={700} anchor="middle" fill={GREEN}>
             {labels.routeRow2}
-          </text>
+          
+            </Lbl>
         </motion.g>
       </motion.g>
 

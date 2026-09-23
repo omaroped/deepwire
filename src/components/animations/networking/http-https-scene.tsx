@@ -103,9 +103,10 @@ function StepRequest({ labels }: { labels: HttpHttpsLabels }) {
       {/* the request message */}
       <motion.g initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.35, ...EASE }}>
         <rect x={330} y={150} width={300} height={160} rx={12} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
-        <text x={352} y={188} className="svg-lbl" fontSize={19} fontWeight={700} dominantBaseline="middle" fill={CYAN}>
+        <Lbl x={352} y={188} size={19} weight={700} anchor="start" fill={CYAN}>
           {labels.requestLine}
-        </text>
+        
+            </Lbl>
         <line x1={352} y1={204} x2={608} y2={204} stroke="var(--hairline)" strokeWidth={1.2} />
         {[labels.hostRow, labels.agentRow, labels.langRow].map((row, i) => (
           <text key={row} x={352} y={228 + i * 27} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--ink-2)">
@@ -137,12 +138,14 @@ function StepResponse({ labels }: { labels: HttpHttpsLabels }) {
       {/* the response message */}
       <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.35, ...EASE }}>
         <rect x={330} y={150} width={300} height={170} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
-        <text x={352} y={186} className="svg-lbl" fontSize={17} fontWeight={700} dominantBaseline="middle" fill={GREEN}>
+        <Lbl x={352} y={186} size={17} weight={700} anchor="start" fill={GREEN}>
           {labels.statusOk}
-        </text>
-        <text x={352} y={216} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--ink-2)">
+        
+            </Lbl>
+        <Lbl x={352} y={216} size={12.5} anchor="start" fill="var(--ink-2)">
           {labels.contentTypeRow}
-        </text>
+        
+            </Lbl>
         <line x1={352} y1={232} x2={608} y2={232} stroke="var(--hairline)" strokeWidth={1.2} />
         {/* the body streaming as bars */}
         {[0, 1, 2].map((k) => (
@@ -191,12 +194,14 @@ function StepMethods({ labels }: { labels: HttpHttpsLabels }) {
       {verbs.map((v, i) => (
         <motion.g key={v.name} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.16, ...EASE }}>
           <rect x={v.x - 175} y={v.y - 20} width={350} height={120} rx={14} fill="var(--card)" stroke={v.color} strokeWidth={1.8} />
-          <text x={v.x - 140} y={v.y + 12} className="svg-lbl" fontSize={22} fontWeight={700} dominantBaseline="middle" fill={v.color}>
+          <Lbl x={v.x - 140} y={v.y + 12} size={22} weight={700} anchor="start" fill={v.color}>
             {v.name}
-          </text>
-          <text x={v.x - 140} y={v.y + 46} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--ink-2)">
+          
+            </Lbl>
+          <Lbl x={v.x - 140} y={v.y + 46} size={13} anchor="start" fill="var(--ink-2)">
             {v.desc}
-          </text>
+          
+            </Lbl>
           <text x={v.x + 120} y={v.y - 2} className="svg-lbl" fontSize={11.5} dominantBaseline="middle" textAnchor="end" fill="var(--ink-2)">
             {"articles/7"}
           </text>
@@ -245,9 +250,10 @@ function StepCodes({ labels }: { labels: HttpHttpsLabels }) {
         return (
           <motion.g key={s.code} initial={{ opacity: 0, scale: 0.85, rotate: -6 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ delay: 0.25 + i * 0.2, ...EASE }} style={{ transformOrigin: `${cx}px 230px` }}>
             <rect x={cx - 85} y={160} width={170} height={140} rx={16} fill="var(--card)" stroke={s.color} strokeWidth={2.2} />
-            <text x={cx} y={214} className="svg-lbl" fontSize={38} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={s.color}>
+            <Lbl x={cx} y={214} size={38} weight={700} anchor="middle" fill={s.color}>
               {s.code}
-            </text>
+            
+            </Lbl>
             <Lbl x={cx} y={252} size={12.5} fill="var(--ink-2)">
               {s.label}
             </Lbl>

@@ -38,17 +38,19 @@ function StepTwoProtocols({ labels }: { labels: Record<string, string> }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       {/* TCP lane */}
       <rect x={110} y={140} width={360} height={330} rx={16} fill="var(--card)" stroke="var(--net-green)" strokeWidth={1.8} />
-      <text x={290} y={186} className="svg-lbl" fontSize={24} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--net-green)">
+      <Lbl x={290} y={186} size={24} weight={700} anchor="middle" fill="var(--net-green)">
         TCP
-      </text>
+      
+            </Lbl>
       <Lbl x={290} y={222} size={14} fill="var(--ink-2)">
         {labels.tcpTraits}
       </Lbl>
       {/* UDP lane */}
       <rect x={490} y={140} width={360} height={330} rx={16} fill="var(--card)" stroke="var(--net-amber)" strokeWidth={1.8} />
-      <text x={670} y={186} className="svg-lbl" fontSize={24} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--net-amber)">
+      <Lbl x={670} y={186} size={24} weight={700} anchor="middle" fill="var(--net-amber)">
         UDP
-      </text>
+      
+            </Lbl>
       <Lbl x={670} y={222} size={14} fill="var(--ink-2)">
         {labels.udpTraits}
       </Lbl>
@@ -251,9 +253,10 @@ function StepUseCases({ labels }: { labels: Record<string, string> }) {
           transition={{ delay: 0.15 + i * 0.1, ...EASE }}
         >
           <rect x={c.x - 130} y={160 + i * 62} width={260} height={46} rx={12} fill="var(--card)" stroke={c.color} strokeWidth={1.6} />
-          <text x={c.x - 100} y={183 + i * 62} className="svg-lbl" fontSize={15} fontWeight={600} dominantBaseline="middle" fill="var(--stage-ink)">
+          <Lbl x={c.x - 100} y={183 + i * 62} size={15} weight={600} anchor="start" fill="var(--stage-ink)">
             {c.label}
-          </text>
+          
+            </Lbl>
           <rect x={c.x + 62} y={167 + i * 62} width={74} height={32} rx={16} fill={c.color} opacity={0.16} />
           <Lbl x={c.x + 99} y={183 + i * 62} size={14} fill={c.color} weight={700}>
             {c.use}

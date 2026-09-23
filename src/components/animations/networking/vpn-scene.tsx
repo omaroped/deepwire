@@ -110,9 +110,10 @@ function StepOpen({ labels }: { labels: VpnLabels }) {
       <Wire d="M 220 320 C 380 320 600 320 766 320" color={DANGER} width={2} flow flowSpeed={3.4} glowClass="dw-glow-accent" />
       <motion.g initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
         <rect x={350} y={230} width={262} height={44} rx={10} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} />
-        <text x={481} y={252} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={DANGER}>
+        <Lbl x={481} y={252} size={12} weight={700} anchor="middle" fill={DANGER}>
           {labels.exposedPacket}
-        </text>
+        
+            </Lbl>
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.35 }}>
         <Lbl x={481} y={298} size={11.5} fill={DANGER}>
@@ -139,9 +140,10 @@ function StepSeal({ labels }: { labels: VpnLabels }) {
           {labels.outerPacket}
         </Lbl>
         <rect x={330} y={218} width={300} height={34} rx={9} fill="var(--panel)" />
-        <text x={480} y={235} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+        <Lbl x={480} y={235} size={12.5} weight={700} anchor="middle" fill={VIOLET}>
           {labels.outerDst}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the inner packet asleep inside */}
@@ -151,9 +153,10 @@ function StepSeal({ labels }: { labels: VpnLabels }) {
           {labels.innerPacket}
         </Lbl>
         <rect x={362} y={330} width={236} height={32} rx={8} fill="var(--panel)" />
-        <text x={480} y={346} className="svg-lbl" fontSize={11.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+        <Lbl x={480} y={346} size={11.5} weight={700} anchor="middle" fill={CYAN}>
           {labels.innerDst}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.4 }}>
@@ -246,9 +249,10 @@ function StepUnwrap({ labels }: { labels: VpnLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85, duration: 0.35 }}>
         <rect x={560} y={200} width={240} height={54} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={1.8} />
         <Check x={588} y={227} size={17} color={GREEN} />
-        <text x={690} y={227} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+        <Lbl x={690} y={227} size={12.5} weight={700} anchor="middle" fill={GREEN}>
           {labels.wrapperRemoved}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* original forwarded inside */}

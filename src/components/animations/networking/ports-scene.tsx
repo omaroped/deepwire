@@ -453,9 +453,9 @@ function StepDispatch({
               <text x={418} y={r.y + 1} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--ink-2)">
                 →
               </text>
-              <text x={444} y={r.y + 1} className="svg-lbl" fontSize={13.5} fontWeight={600} dominantBaseline="middle" fill="var(--ink)">
+              <Lbl x={444} y={r.y + 1} size={13.5} weight={600} anchor="start" fill="var(--ink)">
                 {r.label}
-              </text>
+              </Lbl>
             </motion.g>
           );
         })}
@@ -493,13 +493,13 @@ function StepDispatch({
               strokeWidth={on ? 2.2 : 1.4}
             />
             <circle cx={700} cy={cardY[i]} r={5.5} fill={p.color} />
-            <text x={722} y={cardY[i] + 1} className="svg-lbl" fontSize={15} fontWeight={600} dominantBaseline="middle" fill="var(--ink)">
+            <Lbl x={722} y={cardY[i] + 1} size={15} weight={600} anchor="start" fill="var(--ink)">
               {labels[p.key as ProgKey]}
-            </text>
+            </Lbl>
             {on ? (
-              <text x={880} y={cardY[i] - 17} className="svg-lbl" fontSize={11.5} textAnchor="end" dominantBaseline="middle" fill={p.color}>
+              <Lbl x={880} y={cardY[i] - 17} size={11.5} anchor="end" fill={p.color}>
                 {labels.handedTo}
-              </text>
+              </Lbl>
             ) : null}
           </motion.g>
         );

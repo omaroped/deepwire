@@ -83,12 +83,12 @@ function Tower({ x, w, litFrom, litTo, labels }: { x: number; w: number; litFrom
               stroke={lit ? color : "var(--hairline)"}
               strokeWidth={lit ? 2.2 : 1.4}
             />
-            <text x={x + 26} y={floorY(i) + FLOOR_H / 2} className="svg-lbl" fontSize={19} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={lit ? color : "var(--ink-3)"}>
+            <Lbl x={x + 26} y={floorY(i) + FLOOR_H / 2} size={19} weight={700} fill={lit ? color : "var(--ink-3)"}>
               {num}
-            </text>
-            <text x={x + w / 2 + 8} y={floorY(i) + FLOOR_H / 2} className="svg-lbl" fontSize={14.5} fontWeight={600} textAnchor="middle" dominantBaseline="middle" fill={lit ? "var(--ink)" : "var(--ink-2)"}>
+            </Lbl>
+            <Lbl x={x + w / 2 + 8} y={floorY(i) + FLOOR_H / 2} size={14.5} weight={600} fill={lit ? "var(--ink)" : "var(--ink-2)"}>
               {name}
-            </text>
+            </Lbl>
           </motion.g>
         );
       })}
@@ -134,9 +134,9 @@ function StepUpper({ labels }: { labels: OsiLabels }) {
             <path d={`M 426 ${y} L 480 ${y}`} stroke={FLOOR_COLORS[a.i]} strokeWidth={1.6} strokeDasharray="4 5" />
             <rect x={484} y={y - 21} width={390} height={42} rx={10} fill="var(--card)" stroke={FLOOR_COLORS[a.i]} strokeWidth={1.6} />
             <circle cx={506} cy={y} r={4} fill={FLOOR_COLORS[a.i]} />
-            <text x={524} y={y} className="svg-lbl" fontSize={13.5} fontWeight={600} dominantBaseline="middle" fill="var(--ink)">
+            <Lbl x={524} y={y} size={13.5} weight={600} anchor="start" fill="var(--ink)">
               {a.text}
-            </text>
+            </Lbl>
           </motion.g>
         );
       })}
@@ -168,9 +168,9 @@ function StepLower({ labels }: { labels: OsiLabels }) {
             <path d={`M 534 ${y} L 480 ${y}`} stroke={FLOOR_COLORS[a.i]} strokeWidth={1.6} strokeDasharray="4 5" />
             <rect x={86} y={y - 21} width={390} height={42} rx={10} fill="var(--card)" stroke={FLOOR_COLORS[a.i]} strokeWidth={1.6} />
             <circle cx={108} cy={y} r={4} fill={FLOOR_COLORS[a.i]} />
-            <text x={126} y={y} className="svg-lbl" fontSize={13.5} fontWeight={600} dominantBaseline="middle" fill="var(--ink)">
+            <Lbl x={126} y={y} size={13.5} weight={600} anchor="start" fill="var(--ink)">
               {a.text}
-            </text>
+            </Lbl>
           </motion.g>
         );
       })}

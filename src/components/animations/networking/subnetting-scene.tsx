@@ -237,9 +237,10 @@ function StepMath({ labels }: { labels: SubnettingLabels }) {
         {lines.map((l, i) => (
           <motion.g key={l.y} initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.55 + i * 0.3, ...EASE }}>
             <rect x={306} y={l.y - 22} width={348} height={44} rx={10} fill="var(--panel)" />
-            <text x={480} y={l.y + 1} className="svg-lbl" fontSize={l.size} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={l.color}>
+            <Lbl x={480} y={l.y + 1} size={l.size} weight={700} anchor="middle" fill={l.color}>
               {l.text}
-            </text>
+            
+            </Lbl>
           </motion.g>
         ))}
         <motion.g initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.55, ...EASE }} style={{ transformOrigin: "640px 304px" }}>
@@ -298,9 +299,10 @@ function StepReserved({ labels }: { labels: SubnettingLabels }) {
         <Lbl x={320} y={388} size={13} weight={700} fill={DANGER}>
           {labels.reservedTag}
         </Lbl>
-        <text x={320} y={418} className="svg-lbl" fontSize={13.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--ink)">
+        <Lbl x={320} y={418} size={13.5} weight={700} anchor="middle" fill="var(--ink)">
           192.168.1.0
-        </text>
+        
+            </Lbl>
         <Lbl x={320} y={440} size={11.5} fill="var(--ink-2)">
           {labels.networkAddr}
         </Lbl>
@@ -310,9 +312,10 @@ function StepReserved({ labels }: { labels: SubnettingLabels }) {
         <Lbl x={640} y={388} size={13} weight={700} fill={VIOLET}>
           {labels.reservedTag}
         </Lbl>
-        <text x={640} y={418} className="svg-lbl" fontSize={13.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--ink)">
+        <Lbl x={640} y={418} size={13.5} weight={700} anchor="middle" fill="var(--ink)">
           192.168.1.63
-        </text>
+        
+            </Lbl>
         <Lbl x={640} y={440} size={11.5} fill="var(--ink-2)">
           {labels.broadcastAddr}
         </Lbl>

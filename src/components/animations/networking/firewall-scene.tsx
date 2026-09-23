@@ -138,9 +138,10 @@ function StepRules({ labels }: { labels: FirewallLabels }) {
         {rules.map((r, i) => (
           <motion.g key={r.y} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 + i * 0.25, duration: 0.3 }}>
             <rect x={300} y={r.y - 22} width={260} height={38} rx={9} fill={i === 1 ? `color-mix(in srgb, ${GREEN} 14%, var(--card))` : "var(--panel)"} stroke={i === 1 ? GREEN : "transparent"} strokeWidth={1.6} />
-            <text x={316} y={r.y - 3} className="svg-lbl" fontSize={13.5} fontWeight={700} dominantBaseline="middle" fill={r.color}>
+            <Lbl x={316} y={r.y - 3} size={13.5} weight={700} anchor="start" fill={r.color}>
               {r.text}
-            </text>
+            
+            </Lbl>
           </motion.g>
         ))}
         {/* the evaluation arrow walking down */}
@@ -231,9 +232,10 @@ function StepStateful({ labels }: { labels: FirewallLabels }) {
           animate={{ opacity: 1 }}
           transition={{ delay: 1.1, duration: 0.3 }}
         />
-        <text x={480} y={182} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+        <Lbl x={480} y={182} size={12} weight={700} anchor="middle" fill={GREEN}>
           {labels.connRow}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       <Device x={130} y={320} kind="laptop" color={CYAN} scale={1.25} />

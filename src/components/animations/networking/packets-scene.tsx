@@ -134,9 +134,10 @@ function PacketGlyph({
       <rect x={x} y={y} width={w} height={h} rx={4} fill="var(--card)" stroke={color} strokeWidth={1.4} className={packetClass} />
       <rect x={x} y={y} width={w} height={8} rx={3} fill={color} opacity={0.85} />
       {showSeq && seq !== undefined ? (
-        <text x={x + w / 2} y={y + h / 2 + 5} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" fill="var(--ink-2)">
+        <Lbl x={x + w / 2} y={y + h / 2 + 5} size={12} weight={700} anchor="middle" baseline="alphabetic" fill="var(--ink-2)">
           {`#${seq}`}
-        </text>
+        
+            </Lbl>
       ) : null}
     </g>
   );
@@ -201,12 +202,14 @@ function StepAnatomy({ labels }: { labels: PacketsLabels }) {
         {fields.map((f) => (
           <g key={f.label}>
             <rect x={314} y={f.y - 17} width={182} height={34} rx={6} fill="var(--panel)" />
-            <text x={324} y={f.y - 6} className="svg-lbl" fontSize={10.5} dominantBaseline="middle" fill="var(--ink-2)">
+            <Lbl x={324} y={f.y - 6} size={10.5} anchor="start" fill="var(--ink-2)">
               {f.label}
-            </text>
-            <text x={324} y={f.y + 9} className="svg-lbl" fontSize={11.5} dominantBaseline="middle" fill="var(--ink-2)">
+            
+            </Lbl>
+            <Lbl x={324} y={f.y + 9} size={11.5} anchor="start" fill="var(--ink-2)">
               {f.value}
-            </text>
+            
+            </Lbl>
           </g>
         ))}
       </motion.g>

@@ -234,7 +234,15 @@ export function Lbl({
      character makes the string rtl (Arabic-first law); Latin/neutral
      strings stay ltr. The .svg-lbl class keeps its latin-first family
      stack; Arabic glyphs fall through to the Arabic family per-glyph. */
-  const s = typeof children === "string" ? children : null;
+  /* string children — flat string, or an array of strings/expressions
+     (e.g. {labelA} · {labelB}): concatenate the string parts so mixed
+     children still get their per-string direction (Q3.7 vpn fix) */
+  const s =
+    typeof children === "string"
+      ? children
+      : Array.isArray(children)
+        ? children.filter((c): c is string => typeof c === "string").join("")
+        : null;
   const dir = s ? textDir(s) : null;
   /* Preserve pre-Q3.2 physical geometry: SVG resolves text-anchor against
      the element direction, so an rtl string anchored "start" would grow

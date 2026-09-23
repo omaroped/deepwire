@@ -65,3 +65,30 @@ export function anchorFor(
   if (dir === "rtl") return align === "start" ? "end" : "start";
   return align;
 }
+
+/** Q3.4: composite used by the SceneText primitive — the STRING decides
+ * its own direction, then the logical align resolves to the physical
+ * SVG text-anchor. Pure so the anchor law is unit-testable. */
+export function resolveAnchor(
+  align: "start" | "center" | "end",
+  s: string
+): "start" | "middle" | "end" {
+  return anchorFor(align, textDir(s));
+}
+
+/**
+ * Q3.4 fit="shrink" math: scale the base size proportionally so the
+ * measured width fits maxWidth, but never below the 12 px effective
+ * floor (R7.5). Pure so the floor law is unit-testable without a DOM.
+ * Returns the size to render; at the floor the text may still overflow
+ * (the caller keeps the floor — legibility beats fit).
+ */
+export function shrinkSize(
+  base: number,
+  measuredWidth: number,
+  maxWidth: number,
+  floor: number = MIN_EFFECTIVE_TEXT_PX
+): number {
+  if (!(measuredWidth > maxWidth) || maxWidth <= 0) return base;
+  return Math.max(floor, base * (maxWidth / measuredWidth));
+}

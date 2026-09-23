@@ -14,6 +14,10 @@
 
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { textDir } from "./typography";
+/* Q3.4: SceneText is the successor primitive — re-exported so scenes
+   keep a single import surface (../shared) while the module stays
+   under the Q8.2 size budget. */
+export { SceneText } from "./scene-text";
 
 export const SCENE_W = 960;
 export const SCENE_H = 540;

@@ -8,10 +8,10 @@
 
 ## 📡 Live Status & Instructions
 
-* **Current Active Phase:** Phase Q2 (Truth Machinery) → Phase Q3 (Typography & Bidi Foundations)
-* **Current Active Task:** Q2.5 (Baseline generation for textsize) → Q3.1 (Type roles & scale tokens in typography.ts)
-* **Last Verified Task:** Q2.8 & Q2.9 (`042dc3f` - **PASS**)
-* **Active Directive:** Complete Q2.5 baseline generation, then proceed to Phase Q3 (Q3.1 Type roles & scale tokens in typography.ts). Keep Omar's Rule R22 mandates active across all reviews.
+* **Current Active Phase:** Phase Q3 (Typography & Bidi Foundations)
+* **Current Active Task:** Q3.2 (Font by role: remove mono-first stack from `.svg-lbl`; prose → AR/EN families)
+* **Last Verified Task:** Q2.5 (`5989397` - **PASS**) & Q3.1 (`a08f401` - **PASS**)
+* **Active Directive:** Execute Q3.2 (Remove mono-first stack from `.svg-lbl`; prose → AR/EN families). Phase Q2 is 100% COMPLETE. Keep Omar's Rule R22 mandates active across all reviews.
 
 ---
 
@@ -38,7 +38,9 @@
 | 2026-09-23 02:50 | Omar-P0 | `b921916` | **PASS** | **Omar Directives Delivered:** Fullscreen focus mode toggle (`Maximize2`/`Minimize2`) expands stage to full viewport (`fixed inset-0 z-50`); foldable spring camera dock collapsed into `zoom%` pill by default, smoothly unfolds on hover/tap; FABs auto-hidden; Esc exits; 10/10 Playwright checks pass; verified on 5 contact sheets under `docs/evidence/Omar-P0/`. |
 | 2026-09-23 03:00 | Q2.1 | `b8ae572` | **PASS** | Contact sheet generator `scripts/review-sheet.mjs` (`bun run review:sheet`) captures 5 steps × AR/EN × 390/1440 and composes labeled PNG sheets + HTML index; verified on `ip-address`, `rb-origins`, `py-lists` (20 cells each); visual inspection of `sheet-rb-origins.png` confirms crisp grid layout and zero collision. |
 | 2026-09-23 03:10 | Q2.2–Q2.7 | `7931c43` | **PASS** | Visual-truth truth machinery delivered in `scripts/visual-truth.mjs` (6 detectors: clip, overlap, occlusion, chrome, textsize, bidi). Must-fail fixture test `tests/ci/visual-truth-fixture.test.mjs` passes all 7 assertions. `gates:commit` passes 100% green. Cleared for Q2.8. |
-| 2026-09-23 03:20 | Q2.8 & Q2.9 | `042dc3f` | **PASS** | CI workflow `.github/workflows/visual-truth.yml` verified (4 shards + sheets artifact + evidence-rule); `scripts/pr-evidence-check.mjs` passes both positive and negative cases; PR template updated; `workflow-lint` clean (0 violations). Phase Q2 almost complete. |
+| 2026-09-23 03:20 | Q2.8 & Q2.9 | `042dc3f` | **PASS** | CI workflow `.github/workflows/visual-truth.yml` verified (4 shards + sheets artifact + evidence-rule); `scripts/pr-evidence-check.mjs` passes both positive and negative cases; PR template updated; `workflow-lint` clean (0 violations). |
+| 2026-09-23 03:40 | Q2.5 | `5989397` | **PASS** | Full-catalog textsize baseline sweeps complete (620 states × 1440/390 viewports; reports in `docs/evidence/Q2.5/`); tighten-only ratchets committed (`tests/visual-truth-baseline-{1440,390}.json`). **Phase Q2 100% COMPLETE!** |
+| 2026-09-23 03:45 | Q3.1 | `a08f401` | **PASS** | Scene typography role tokens defined in `src/components/animations/typography.ts` (`sceneTitle: 20`, `heading: 15`, `body: 13`, `caption: 12`, `chip: 12.5`, `code: 12.5`, `numeric: 12.5`); `MIN_EFFECTIVE_TEXT_PX=12`; `textDir()` and `anchorFor()` verified. Cleared for Q3.2. |
 
 ---
 

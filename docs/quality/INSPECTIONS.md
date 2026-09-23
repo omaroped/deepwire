@@ -9,9 +9,9 @@
 ## 📡 Live Status & Instructions
 
 * **Current Active Phase:** Phase Q2 (Truth Machinery — Detectors & Review Tools)
-* **Current Active Task:** Q2.1 (Contact-sheet tool: bun run review:sheet <concept|all> → PNG grid + HTML index)
-* **Last Verified Task:** Q1.10 (`5b8a6a9` - **PASS**) — **Phase Q1 100% Complete!**
-* **Active Directive:** Execute Phase Q2 (Q2.1 through Q2.9) to build automated regression detectors. Keep Omar's Rule R22 mandates active across all reviews.
+* **Current Active Task:** Q2.2 (Detector: foreignObject / text-box clipping)
+* **Last Verified Task:** Q2.1 (`b8ae572` - **PASS**)
+* **Active Directive:** Execute Q2.2 (Detector: foreignObject / text-box clipping). Keep Omar's Rule R22 mandates active across all reviews.
 
 ---
 
@@ -36,6 +36,7 @@
 | 2026-09-23 02:32 | Q1.9 | `4ffe4d5` | **PASS** | Tutor prompt diet: 41 KB `LEDGER_SNAPSHOT` excised; compact pedagogy prompt + context remaining; payload dropped to 3.5–4.2 KB (~1k tokens); 5/5 QA samples pass in AR & EN. |
 | 2026-09-23 02:40 | Q1.10 | `5b8a6a9` | **PASS** | Content fix: implausible 60-80 hours flight claim across 5 drone files neutralized safely to "ساعات طويلة / many hours"; logged D-Q003 in Q-DISCOVERED.md. **Phase Q1 100% COMPLETE!** |
 | 2026-09-23 02:50 | Omar-P0 | `b921916` | **PASS** | **Omar Directives Delivered:** Fullscreen focus mode toggle (`Maximize2`/`Minimize2`) expands stage to full viewport (`fixed inset-0 z-50`); foldable spring camera dock collapsed into `zoom%` pill by default, smoothly unfolds on hover/tap; FABs auto-hidden; Esc exits; 10/10 Playwright checks pass; verified on 5 contact sheets under `docs/evidence/Omar-P0/`. |
+| 2026-09-23 03:00 | Q2.1 | `b8ae572` | **PASS** | Contact sheet generator `scripts/review-sheet.mjs` (`bun run review:sheet`) captures 5 steps × AR/EN × 390/1440 and composes labeled PNG sheets + HTML index; verified on `ip-address`, `rb-origins`, `py-lists` (20 cells each); visual inspection of `sheet-rb-origins.png` confirms crisp grid layout and zero collision. |
 
 ---
 

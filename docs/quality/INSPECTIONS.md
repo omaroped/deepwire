@@ -35,6 +35,7 @@
 | 2026-09-23 02:30 | Q1.8 | `714947d` | **PASS** | Template leftovers removed: hello-world `/api` deleted; `.env` untracked from git; package renamed to `deepwire`; `/glyph-ruler` server-gated with `AUDIT_TOKEN` matching `/audit`. `gates:commit` 100% green. |
 | 2026-09-23 02:32 | Q1.9 | `4ffe4d5` | **PASS** | Tutor prompt diet: 41 KB `LEDGER_SNAPSHOT` excised; compact pedagogy prompt + context remaining; payload dropped to 3.5–4.2 KB (~1k tokens); 5/5 QA samples pass in AR & EN. |
 | 2026-09-23 02:40 | Q1.10 | `5b8a6a9` | **PASS** | Content fix: implausible 60-80 hours flight claim across 5 drone files neutralized safely to "ساعات طويلة / many hours"; logged D-Q003 in Q-DISCOVERED.md. **Phase Q1 100% COMPLETE!** |
+| 2026-09-23 02:50 | Omar-P0 | `b921916` | **PASS** | **Omar Directives Delivered:** Fullscreen focus mode toggle (`Maximize2`/`Minimize2`) expands stage to full viewport (`fixed inset-0 z-50`); foldable spring camera dock collapsed into `zoom%` pill by default, smoothly unfolds on hover/tap; FABs auto-hidden; Esc exits; 10/10 Playwright checks pass; verified on 5 contact sheets under `docs/evidence/Omar-P0/`. |
 
 ---
 

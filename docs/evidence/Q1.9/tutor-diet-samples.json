@@ -1,0 +1,62 @@
+[
+  {
+    "lang": "ar",
+    "conceptId": "ip-address",
+    "mode": "guided",
+    "stepIndex": 0,
+    "q": "ما هو عنوان IP ولماذا نحتاجه؟",
+    "question": "ما هو عنوان IP ولماذا نحتاجه؟",
+    "status": 200,
+    "provider": "zai",
+    "offline": false,
+    "answer": "ما ترونه في هذه الخطوة هو عنوان الـIP، وهو مثل بطاقة تعريف رقمية لجهازكم على الشبكة. نحتاجه لكي تعرف الشبكة أين توجّه البيانات، تمامًا كما يحتاج ساعي البريد للعنوان ليصل بالرسالة إلى وجهتها الصحيحة. كل جهاز متصل بالشبكة يحمل عنوانًا فريدًا خاصًا به، مما يسمح للبيانات بالعودة إليكم بدقة من بين ملايين الأجهزة الأخرى."
+  },
+  {
+    "lang": "ar",
+    "conceptId": "dns",
+    "mode": "guided",
+    "stepIndex": 1,
+    "q": "ماذا يحدث إذا لم يعمل نظام أسماء النطاقات؟",
+    "question": "ماذا يحدث إذا لم يعمل نظام أسماء النطاقات؟",
+    "status": 200,
+    "provider": "zai",
+    "offline": false,
+    "answer": "لنحاول أن نفهم ماذا يحدث إذا تعطل نظام DNS، فتخيلوا معي أن دفتر عناوين الإنترنت قد اختفى فجأة.\n\nعندما تكتبون عنوان موقع مثل example.com في المتصفح، فإنه لن يتمكن من العثور على رقم IP المقابل له، لأن نظام DNS هو المسؤول عن هذا التحويل. بدون هذا النظام، سيظل المتصفح ينتظر إجابة لا تأتي أبدًا، ولن يتمكن من تحميل الصفحة أبدًا.\n\nما ترونه في هذه الخطوة هو أن عملية البحث تبدأ بسلسلة من الأسئلة، وإذا تعطل"
+  },
+  {
+    "lang": "en",
+    "conceptId": "ip-address",
+    "mode": "guided",
+    "stepIndex": 2,
+    "q": "Why does the IP address have to be unique on its network?",
+    "question": "Why does the IP address have to be unique on its network?",
+    "status": 200,
+    "provider": "zai",
+    "offline": false,
+    "answer": "What you're seeing in this step is how an IP address is understood by a machine. Just like in a city, if two houses had the exact same address, the mail wouldn't know which one to deliver to. On a network, if two devices had the same IP address, data sent to one would arrive at the other by mistake. The uniqueness of an IP address ensures that data reaches the correct device every single time. Thi"
+  },
+  {
+    "lang": "en",
+    "conceptId": "py-lists",
+    "mode": "guided",
+    "stepIndex": 0,
+    "q": "How is a Python list different from a single variable?",
+    "question": "How is a Python list different from a single variable?",
+    "status": 200,
+    "provider": "zai",
+    "offline": false,
+    "answer": "What you're seeing in this step is a list holding multiple values (\"dates\", \"coffee\", \"cardamom\") in a specific order, with each item accessible by its index number starting from 0. A single variable, in contrast, holds only one value at a time. The list's key difference is that it's an ordered, mutable sequence—you can store, access, and change multiple values under one name, keeping them in the "
+  },
+  {
+    "lang": "en",
+    "conceptId": "dr-battery",
+    "mode": "loop",
+    "stepIndex": 0,
+    "q": "How do I choose the right battery capacity for my drone?",
+    "question": "How do I choose the right battery capacity for my drone?",
+    "status": 200,
+    "provider": "zai",
+    "offline": false,
+    "answer": "What you're seeing in this step is the complete list of four factors you need to consider when choosing a battery. The capacity, measured in mAh, is the first factor. It determines the amount of charge the battery stores, which directly calculates your flight time. To choose the right capacity, you must decide how long you need your drone to stay in the air. A higher capacity means a longer flight"
+  }
+]

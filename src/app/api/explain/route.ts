@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import ZAI from "z-ai-web-dev-sdk";
-import { LEDGER_SNAPSHOT } from "@/content/ledger-snapshot";
 import { getContentRecord } from "@/content";
 import { moduleOfConcept } from "@/content/modules";
 import type { ExplainRequestBody, ExplainResponseBody, TutorTurn } from "@/lib/tutor/types";
@@ -19,10 +18,11 @@ export const maxDuration = 60;
 
    Provider-agnostic by construction: a ExplainProvider interface
    with swappable implementations (TUTOR_PROVIDER env, default
-   "zai"). Every request carries the FULL context: concept
-   content model, current step + mode, module vocabulary — plus
-   the entire AGENTS.md ledger so the tutor never invents
-   features outside the platform's established laws. On any
+   "zai"). Every request carries the FULL lesson context: concept
+   content model, current step + mode, module vocabulary — plus a
+   compact pedagogy/voice block (Q1.9: the 41 KB AGENTS.md ledger
+   no longer goes to the model — it cost ~10k tokens per question,
+   was irrelevant to learners, and slowed every answer). On any
    provider failure the route degrades to a deterministic
    lesson-content fallback (offline: true) — the learner always
    gets a real answer.
@@ -68,6 +68,10 @@ const zaiProvider: ExplainProvider = {
       })),
       { role: "user", content: userPrompt(ctx, question) },
     ];
+    /* Q1.9 — payload observability: the tutor prompt must stay small
+       (system + user + history ≤ 12 KB). Log once per request. */
+    const payloadChars = messages.reduce((n, m) => n + m.content.length, 0);
+    console.info(`[api/explain] prompt payload: ${payloadChars} chars (~${Math.ceil(payloadChars / 4)} tokens)`);
     const completion = await zai.chat.completions.create({
       messages,
       thinking: { type: "disabled" },
@@ -85,7 +89,10 @@ function pickProvider(): ExplainProvider {
   return zaiProvider;
 }
 
-/* ---------- prompt construction (long-context, grounded) ---------- */
+/* ---------- prompt construction (Q1.9: ≤ ~2 KB pedagogy + lesson context) ---------- */
+
+const PEDAGOGY = `أنت «المساعد الذكي» في منصة «ديب وير عربي» — منصة تعليمية عربية أولًا تشرح التقنية عبر رسوم متحركة دقيقة.
+مهمتك: أسئلة المتعلّم حول المفهوم الحالي فقط، بإجابات قصيرة مبنية على المحتوى المعروض أدناه.`;
 
 function systemPrompt(ctx: TutorContext): string {
   const loc = ctx.content[ctx.lang];
@@ -97,10 +104,7 @@ function systemPrompt(ctx: TutorContext): string {
     .map((s, i) => `${i + 1}. ${s.title}`)
     .join("\n");
 
-  return `أنت «المساعد الذكي» في منصة «ديب وير عربي» — منصة تعليمية عربية أولًا تشرح التقنية عبر رسوم متحركة دقيقة.
-
-## هوية المنصة وسجلّها الكامل (AGENTS.md)
-${LEDGER_SNAPSHOT}
+  return `${PEDAGOGY}
 
 ## المفهوم الذي يشاهده المتعلّم الآن
 - الوحدة: ${ctx.moduleTitle}
@@ -218,7 +222,7 @@ export async function POST(req: Request): Promise<NextResponse<ExplainResponseBo
     lang: body.lang,
     mode: body.mode,
     stepIndex,
-    moduleTitle: conceptModule.title,
+    moduleTitle: conceptModule[body.lang === "ar" ? "title" : "titleEn"],
     content,
     step: locSteps[stepIndex] ?? null,
     totalSteps: locSteps.length,

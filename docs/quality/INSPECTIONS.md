@@ -9,9 +9,9 @@
 ## 📡 Live Status & Instructions
 
 * **Current Active Phase:** Phase Q3 (Typography & Bidi Foundations)
-* **Current Active Task:** Q3.5 (Code primitive for tokens: LTR isolated, mono, tspan isolation)
-* **Last Verified Task:** Q3.3 & Q3.4 (`2f2439f`, `3180828` - **PASS**)
-* **Active Directive:** Execute Q3.5 (`Code` primitive for tokens: LTR isolated, mono, tspan isolation) and Q3.6 (Migrate primitives: Chip, Note, foreignObject → SceneParagraph). Phase Q3 is progressing with high velocity. Keep Omar's Rule R22 mandates active across all reviews.
+* **Current Active Task:** Q3.6 (Migrate primitives: Chip, Note, foreignObject → SceneParagraph)
+* **Last Verified Task:** Q3.5 (`207e7c7` - **PASS**)
+* **Active Directive:** Execute Q3.6 (Migrate primitives: Chip, Note, foreignObject → SceneParagraph) and Q3.7 (Migrate scenes module by module). Phase Q3 is reaching final milestones. Keep Omar's Rule R22 mandates active across all reviews.
 
 ---
 
@@ -44,6 +44,7 @@
 | 2026-09-23 05:40 | Q3.2 | `c9afcb0` | **PASS** | Font by role delivered: mono-first stack removed from `.svg-lbl`; scene prose restored to Plex Sans (Latin) + Plex Sans Arabic (Arabic); eliminates wide Arabic monospace gaps while code keeps mono; visual-truth evidence `docs/evidence/Q3.2/visual-truth.json` confirms 0 clip and 0 overlap regressions across 5 pilots in AR & EN; `gates:commit` 100% green. Cleared for Q3.3. |
 | 2026-09-23 06:50 | Q3.3 | `2f2439f` | **PASS** | Per-string direction via refined Arabic-containment law in `textDir()` (any strong Arabic character → rtl, correctly embedding LTR Latin acronyms like DNS/IP into Arabic RTL prose); `Lbl` preserves physical geometry while isolating bidi (`unicodeBidi: isolate`, `direction: dir`); `Note` title/rows, `Device` labels, and Shelf labels routed through `Lbl` with `baseline` prop preventing vertical shift regressions; visual-truth bidi findings eliminated from 262 to **0** across all 70 test states; verified on `sheet-rb-origins.png` and `sheet-py-lists.png`. |
 | 2026-09-23 06:50 | Q3.4 | `3180828` | **PASS** | `SceneText` primitive created in `src/components/animations/scene-text.tsx` enforcing role tokens (`SCENE_TYPOGRAPHY`), logical `align` resolution (`resolveAnchor`), `maxWidth` + `fit="wrap"` word packing, `fit="shrink"` floored at `MIN_EFFECTIVE_TEXT_PX = 12` (R7.5), and webfont measurement layer; all 25 unit assertions in `tests/ci/scene-text.test.mjs` pass and wired into commit gates; `gates:commit` 100% green. Cleared for Q3.5. |
+| 2026-09-23 07:10 | Q3.5 | `207e7c7` | **PASS** | `Code` primitive family delivered (`Code`, `CodeTspan`, `MixedLbl`, `splitCodeTokens`). Standalone tokens are strictly LTR isolated mono. Protocol tokens (`example.com`, `.com`, IPv4 `93.184.216.34`) embedded within Arabic RTL prose are isolated as mono `tspan` islands via `splitCodeTokens` regex, preventing punctuation flip/glue regressions. Verified on `sheet-dns.png` (s2, s3, s4) and Note/Device rows; all 34 unit assertions in `tests/ci/scene-text.test.mjs` pass; `gates:commit` 100% green. Cleared for Q3.6. |
 
 ---
 

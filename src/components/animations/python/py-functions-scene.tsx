@@ -119,7 +119,7 @@ function StepCall({ labels: L }: { labels: PyFunctionsLabels }) {
       {/* the call line */}
       <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={270} y={150} width={420} height={50} rx={10} fill="var(--panel)" />
-        <text x={296} y={176} className="svg-lbl" fontSize={14} dominantBaseline="middle" fill="var(--stage-ink)">
+        <text x={296} y={176} className="svg-lbl" fontSize={14} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={CYAN}>greet</tspan>
           <tspan fill="var(--ink-2)">(</tspan>
           <tspan fill={GREEN}>&quot;سارة&quot;</tspan>
@@ -140,7 +140,7 @@ function StepCall({ labels: L }: { labels: PyFunctionsLabels }) {
           <Lbl x={535} y={316} size={10} fill="var(--ink-2)">
             {L.frame}
           </Lbl>
-          <text x={535} y={342} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+          <text x={535} y={342} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET} data-dw-code="true">
             name = &quot;سارة&quot;
           </text>
         </motion.g>
@@ -172,7 +172,7 @@ function StepReturn({ labels: L }: { labels: PyFunctionsLabels }) {
         {/* the dead line — dimmed */}
         <motion.g initial={{ opacity: 1 }} animate={{ opacity: 0.5 }} transition={{ delay: 1.3, duration: 0.6 }}>
           <rect x={260} y={198} width={300} height={40} rx={9} fill="var(--panel)" opacity={0.5} />
-          <text x={282} y={219} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--ink-2)">
+          <text x={282} y={219} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--ink-2)" data-dw-code="true">
             print(&quot;لن يعمل&quot;)
           </text>
           <line x1={268} y1={188} x2={556} y2={250} stroke={DANGER} strokeWidth={1.6} opacity={0.6} />
@@ -185,7 +185,7 @@ function StepReturn({ labels: L }: { labels: PyFunctionsLabels }) {
         {/* the result ribbon exits the slot */}
         <motion.g initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.5, duration: 0.7, ease: "easeOut" }}>
           <rect x={586} y={346} width={200} height={48} rx={10} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
-          <text x={686} y={372} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+          <text x={686} y={372} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN} data-dw-code="true">
             &quot;أهلًا سارة&quot;
           </text>
           <Lbl x={686} y={414} size={10.5} fill={GREEN}>
@@ -292,7 +292,7 @@ function StepDoc({ labels: L }: { labels: PyFunctionsLabels }) {
         {/* the docstring — glowing */}
         <motion.rect x={244} y={214} width={440} height={58} rx={10} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.14, 0.14] }} transition={{ delay: 0.8, duration: 1.4, times: [0, 0.4, 1] }} />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.5 }}>
-          <text x={258} y={234} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill={GREEN}>
+          <text x={258} y={234} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill={GREEN} data-dw-code="true">
             &quot;&quot;&quot;تحيّة قصيرة للضيف&quot;&quot;&quot;
           </text>
           <text x={258} y={256} className="svg-lbl" fontSize={10.5} dominantBaseline="middle" fill="var(--ink-2)">
@@ -300,7 +300,7 @@ function StepDoc({ labels: L }: { labels: PyFunctionsLabels }) {
           </text>
         </motion.g>
         {/* body lines */}
-        <text x={258} y={296} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        <text x={258} y={296} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>msg</tspan>
           <tspan fill="var(--ink-2)"> = </tspan>
           <tspan fill={GREEN}>&quot;أهلًا&quot;</tspan>
@@ -319,7 +319,7 @@ function StepDoc({ labels: L }: { labels: PyFunctionsLabels }) {
         <Lbl x={790} y={226} size={11} fill={GREEN}>
           help(greet)
         </Lbl>
-        <text x={790} y={258} className="svg-lbl" fontSize={10.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        <text x={790} y={258} className="svg-lbl" fontSize={10.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)" data-dw-code="true">
           &quot;تحيّة قصيرة للضيف&quot;
         </text>
         <Check x={790} y={292} size={16} color={GREEN} />

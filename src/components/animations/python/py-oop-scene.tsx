@@ -11,7 +11,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, Note, Check } from "../shared";
+import { Scene, Lbl, Chip, Note, Check, CodeTspan } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { PyOopLabels } from "./py-oop-labels";
 
@@ -107,9 +107,9 @@ function StepBlueprint({ labels: L }: { labels: PyOopLabels }) {
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6, duration: 0.5 }}>
           <rect x={320} y={340} width={330} height={44} rx={9} fill={ACC} opacity={0.1} />
           <rect x={320} y={340} width={330} height={44} rx={9} fill="none" stroke={ACC} strokeWidth={1.8} />
-          <text x={485} y={363} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={ACC}>
-            {L.initChip} — {L.birth}
-          </text>
+          <Lbl x={485} y={363} size={12.5} weight={700} anchor="middle" fill={ACC}>
+            <CodeTspan text="__init__" /> — {L.birth}
+          </Lbl>
         </motion.g>
       </motion.g>
 
@@ -132,7 +132,7 @@ function StepBirth({ labels: L }: { labels: PyOopLabels }) {
       {/* the call line */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={300} y={150} width={360} height={46} rx={10} fill="var(--panel)" />
-        <text x={326} y={174} className="svg-lbl" fontSize={14} dominantBaseline="middle" fill="var(--stage-ink)">
+        <text x={326} y={174} className="svg-lbl" fontSize={14} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>r1</tspan>
           <tspan fill="var(--ink-2)"> = Robot(</tspan>
           <tspan fill={GREEN}>&quot;رفيق&quot;</tspan>
@@ -172,7 +172,7 @@ function StepBirth({ labels: L }: { labels: PyOopLabels }) {
         <circle cx={710} cy={280} r={2.6} fill={CYAN} />
         {/* the filled card */}
         <rect x={600} y={314} width={200} height={34} rx={8} fill="var(--panel)" />
-        <text x={700} y={332} className="svg-lbl" fontSize={11.5} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+        <text x={700} y={332} className="svg-lbl" fontSize={11.5} textAnchor="middle" dominantBaseline="middle" fill={VIOLET} data-dw-code="true">
           name = &quot;رفيق&quot;
         </text>
         <rect x={600} y={356} width={200} height={34} rx={8} fill="var(--panel)" />
@@ -213,7 +213,7 @@ function StepCard({ labels: L }: { labels: PyOopLabels }) {
           <Lbl x={205} y={214} size={11} fill={VIOLET}>
             {L.attributes}
           </Lbl>
-          <text x={205} y={244} className="svg-lbl" fontSize={11.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+          <text x={205} y={244} className="svg-lbl" fontSize={11.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)" data-dw-code="true">
             name = &quot;رفيق&quot;
           </text>
           <text x={205} y={270} className="svg-lbl" fontSize={11.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
@@ -240,7 +240,7 @@ function StepCard({ labels: L }: { labels: PyOopLabels }) {
       {/* the method call demo */}
       <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.7, ...EASE }}>
         <rect x={330} y={430} width={300} height={46} rx={10} fill="var(--panel)" />
-        <text x={480} y={454} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        <text x={480} y={454} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>r1</tspan>
           <tspan fill={CYAN}>.speak()</tspan>
           <tspan fill="var(--ink-2)"> → </tspan>

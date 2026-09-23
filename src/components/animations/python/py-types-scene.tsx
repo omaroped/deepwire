@@ -31,7 +31,7 @@ function TypedValue({ x, y, value, badge, color, w = 120 }: { x: number; y: numb
   return (
     <g>
       <rect x={x - w / 2} y={y - 24} width={w} height={48} rx={10} fill="var(--card)" stroke={color} strokeWidth={2} />
-      <text x={x} y={y + 1} className="svg-lbl" fontSize={17} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+      <text x={x} y={y + 1} className="svg-lbl" fontSize={17} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
         {value}
       </text>
       {/* the badge clipped on the value's corner */}
@@ -220,6 +220,9 @@ function StepStr({ labels: L }: { labels: PyTypesLabels }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.6 }}
+          /* R7.2: the demo string is Arabic content — per-string direction
+             inline (motion.text keeps its own entrance animation) */
+          style={{ direction: "rtl", unicodeBidi: "isolate" }}
         >
           مرحبا
         </motion.text>
@@ -271,7 +274,7 @@ function StepDynamic({ labels: L }: { labels: PyTypesLabels }) {
       {/* the code line */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.4 }}>
         <rect x={250} y={150} width={460} height={48} rx={10} fill="var(--panel)" />
-        <text x={480} y={175} className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
+        <text x={480} y={175} className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>x</tspan>
           <tspan fill="var(--ink-2)"> = </tspan>
           <tspan fill={CYAN}>5</tspan>

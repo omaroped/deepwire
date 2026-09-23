@@ -166,7 +166,7 @@ function StepFromImport({ labels: L }: { labels: PyModulesLabels }) {
       {/* the line */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={260} y={150} width={440} height={46} rx={10} fill="var(--panel)" />
-        <text x={286} y={174} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        <text x={286} y={174} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={AMBER}>from</tspan>
           <tspan fill={CYAN}> math</tspan>
           <tspan fill={AMBER}> import</tspan>
@@ -216,10 +216,10 @@ function StepFromImport({ labels: L }: { labels: PyModulesLabels }) {
           {L.aliasChip} →
         </Lbl>
         <rect x={748} y={322} width={80} height={38} rx={9} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.8} />
-        <text x={788} y={342} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+        <text x={788} y={342} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET} data-dw-code="true">
           جذر
         </text>
-        <text x={700} y={386} className="svg-lbl" fontSize={11} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        <text x={700} y={386} className="svg-lbl" fontSize={11} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)" data-dw-code="true">
           جذر(9) → 3.0
         </text>
       </motion.g>
@@ -247,7 +247,7 @@ function StepMainGuard({ labels: L }: { labels: PyModulesLabels }) {
           <tspan fill="var(--ink-2)">:</tspan>
         </text>
         <motion.rect x={248} y={210} width={340} height={34} rx={8} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: 0.12 }} transition={{ delay: 0.9, duration: 0.5 }} />
-        <text x={296} y={228} className="svg-lbl" fontSize={12} dominantBaseline="middle" fill="var(--stage-ink)">
+        <text x={296} y={228} className="svg-lbl" fontSize={12} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={CYAN}>run_tests()</tspan>
           <tspan fill="var(--ink-2)">   # مباشرة فقط</tspan>
         </text>

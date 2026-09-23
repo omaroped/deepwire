@@ -37,7 +37,7 @@ function FrozenTuple({ x, y, items, w = 90 }: { x: number; y: number; items: str
       {items.map((it, i) => (
         <g key={i}>
           <rect x={x + i * w} y={y - 26} width={w - 8} height={52} rx={8} fill="var(--card)" stroke={ACC} strokeWidth={1.8} />
-          <text x={x + i * w + (w - 8) / 2} y={y + 1} className="svg-lbl" fontSize={15} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+          <text x={x + i * w + (w - 8) / 2} y={y + 1} className="svg-lbl" fontSize={15} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)" data-dw-code="true">
             {it}
           </text>
           {/* the ice glaze */}
@@ -320,7 +320,7 @@ function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
       {/* the code */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={240} y={150} width={480} height={46} rx={10} fill="var(--panel)" />
-        <text x={266} y={174} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        <text x={266} y={174} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>distances</tspan>
           <tspan fill="var(--ink-2)">{`{`}</tspan>
           <tspan fill={CYAN}>(</tspan>
@@ -346,9 +346,9 @@ function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
         <text x={549} y={292} className="svg-lbl" fontSize={10.5} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={AMBER}>
           hash()
         </text>
-        <text x={549} y={314} className="svg-lbl" fontSize={9.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={549} y={314} size={9.5} anchor="middle" fill="var(--ink-2)">
           {L.hashable}
-        </text>
+        </Lbl>
         <path d="M 598 300 L 660 300" stroke={GREEN} strokeWidth={2.4} />
       </motion.g>
 
@@ -356,7 +356,7 @@ function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
       <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.4, ...EASE }}>
         <rect x={664} y={264} width={210} height={72} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
         <rect x={680} y={250} width={178} height={24} rx={7} fill={VIOLET} />
-        <text x={769} y={263} className="svg-lbl" fontSize={10.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--card)">
+        <text x={769} y={263} className="svg-lbl" fontSize={10.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--card)" data-dw-code="true">
           (&quot;جدة&quot;, &quot;مكة&quot;)
         </text>
         <text x={769} y={304} className="svg-lbl" fontSize={17} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
@@ -367,7 +367,7 @@ function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
       {/* the contrast: a list key would fail */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.9, ...EASE }}>
         <rect x={240} y={400} width={480} height={44} rx={10} fill="var(--panel)" opacity={0.7} />
-        <text x={310} y={423} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        <text x={310} y={423} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>distances</tspan>
           <tspan fill="var(--ink-2)">{`{`}</tspan>
           <tspan fill={CYAN}>[</tspan>

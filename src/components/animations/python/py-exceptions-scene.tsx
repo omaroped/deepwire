@@ -318,7 +318,7 @@ function StepRaise({ labels: L }: { labels: PyExceptionsLabels }) {
           <tspan fill="var(--ink-2)"> &lt; 0:</tspan>
         </text>
         <motion.rect x={310} y={226} width={330} height={32} rx={8} fill={DANGER} initial={{ opacity: 0 }} animate={{ opacity: 0.14 }} transition={{ delay: 1.2, duration: 0.5 }} />
-        <text x={324} y={243} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        <text x={324} y={243} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={DANGER}>raise</tspan>
           <tspan fill={VIOLET}> ValueError(</tspan>
           <tspan fill={GREEN}>&quot;عمر مستحيل&quot;</tspan>
@@ -368,7 +368,7 @@ function StepRaise({ labels: L }: { labels: PyExceptionsLabels }) {
           <text x={700} y={352} className="svg-lbl" fontSize={10.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={DANGER}>
             {L.valueError}
           </text>
-          <text x={700} y={374} className="svg-lbl" fontSize={10} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+          <text x={700} y={374} className="svg-lbl" fontSize={10} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)" data-dw-code="true">
             &quot;عمر مستحيل&quot;
           </text>
         </motion.g>

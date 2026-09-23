@@ -31,7 +31,7 @@ function CodeLine({ x, y, w, parts, active }: { x: number; y: number; w: number;
   return (
     <g>
       <rect x={x} y={y - 17} width={w} height={34} rx={8} fill={active ? "var(--panel)" : "transparent"} stroke={active ? ACC : "transparent"} strokeWidth={1.2} />
-      <text x={x + 14} y={y + 1} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+      <text x={x + 14} y={y + 1} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
         {parts.map((p, i) => (
           <tspan key={i} fill={p[1]}>
             {p[0]}
@@ -169,6 +169,7 @@ function StepTwo({ labels: L }: { labels: PyConditionsLabels }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.6, duration: 0.4 }}
+          data-dw-code="true"
         >
           "ممتاز"
         </motion.text>
@@ -286,7 +287,7 @@ function StepNested({ labels: L }: { labels: PyConditionsLabels }) {
         <Lbl x={775} y={234} size={10.5} fill="var(--ink-2)">
           badge
         </Lbl>
-        <motion.text x={775} y={264} className="svg-lbl" fontSize={19} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.7, duration: 0.4 }}>
+        <motion.text x={775} y={264} className="svg-lbl" fontSize={19} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.7, duration: 0.4 }} data-dw-code="true">
           "نجم"
         </motion.text>
       </motion.g>
@@ -306,7 +307,7 @@ function StepTernary({ labels: L }: { labels: PyConditionsLabels }) {
       {/* the one-line ternary */}
       <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={170} y={170} width={620} height={56} rx={12} fill="var(--panel)" stroke={ACC} strokeWidth={1.8} />
-        <text x={480} y={199} className="svg-lbl" fontSize={15.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        <text x={480} y={199} className="svg-lbl" fontSize={15.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>label</tspan>
           <tspan fill="var(--ink-2)"> = </tspan>
           <tspan fill={GREEN}>&quot;ناجح&quot;</tspan>

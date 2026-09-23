@@ -77,9 +77,9 @@ function StepFor({ labels: L, stepT }: { labels: PyLoopsLabels; stepT: number })
             <g key={w}>
               <circle cx={cx} cy={300} r={active ? 34 : 26} fill={active ? ACC : "var(--card)"} opacity={active ? 0.16 : 1} />
               <circle cx={cx} cy={300} r={active ? 34 : 26} fill="none" stroke={active ? ACC : "var(--ink-3)"} strokeWidth={active ? 2.4 : 1.6} />
-              <text x={cx} y={301} className="svg-lbl" fontSize={14} fontWeight={active ? 800 : 600} textAnchor="middle" dominantBaseline="middle" fill={active ? ACC : "var(--ink-2)"}>
+              <Lbl x={cx} y={301} size={14} weight={active ? 800 : 600} anchor="middle" fill={active ? ACC : "var(--ink-2)"}>
                 {w}
-              </text>
+              </Lbl>
             </g>
           );
         })}
@@ -103,7 +103,7 @@ function StepFor({ labels: L, stepT }: { labels: PyLoopsLabels; stepT: number })
           output
         </Lbl>
         {WORDS.slice(0, idx + 1).map((w, i) => (
-          <text key={w} x={480} y={424 + i * 22} className="svg-lbl" fontSize={12.5} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+          <text key={w} x={480} y={424 + i * 22} className="svg-lbl" fontSize={12.5} textAnchor="middle" dominantBaseline="middle" fill={GREEN} data-dw-code="true">
             {`print(${w})`}
           </text>
         ))}
@@ -197,9 +197,9 @@ function StepWhile({ labels: L }: { labels: PyLoopsLabels }) {
         {/* the body box */}
         <g>
           <rect x={430} y={288} width={200} height={64} rx={12} fill="var(--panel)" stroke={VIOLET} strokeWidth={2} />
-          <text x={530} y={314} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+          <Lbl x={530} y={314} size={12.5} weight={700} anchor="middle" fill={VIOLET}>
             {L.bodyRuns}
-          </text>
+          </Lbl>
           <text x={530} y={336} className="svg-lbl" fontSize={11} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
             print(count) · count -= 1
           </text>
@@ -316,7 +316,7 @@ function StepElse({ labels: L }: { labels: PyLoopsLabels }) {
           <tspan fill={VIOLET}> …</tspan>
         </text>
         <rect x={260} y={210} width={440} height={50} rx={10} fill="var(--panel)" />
-        <text x={286} y={236} className="svg-lbl" fontSize={14} dominantBaseline="middle" fill="var(--stage-ink)">
+        <text x={286} y={236} className="svg-lbl" fontSize={14} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={AMBER}>else</tspan>
           <tspan fill="var(--ink-2)">:</tspan>
           <tspan fill={VIOLET}> </tspan>
@@ -331,9 +331,9 @@ function StepElse({ labels: L }: { labels: PyLoopsLabels }) {
         {items.map((it, i) => (
           <motion.g key={it} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.8 + i * 0.22, ...EASE }} style={{ transformOrigin: `${250 + i * 150}px 360px` }}>
             <rect x={210 + i * 150} y={330} width={80} height={60} rx={10} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.6} />
-            <text x={250 + i * 150} y={352} className="svg-lbl" fontSize={12.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+            <Lbl x={250 + i * 150} y={352} size={12.5} anchor="middle" fill="var(--ink-2)">
               {it}
-            </text>
+            </Lbl>
             {/* the rejection mark */}
             <line x1={238 + i * 150} y1={368} x2={262 + i * 150} y2={380} stroke={DANGER} strokeWidth={1.6} opacity={0.6} />
           </motion.g>

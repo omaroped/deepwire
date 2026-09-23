@@ -108,7 +108,7 @@ function StepWrite({ labels: L }: { labels: PyFilesLabels }) {
       {/* the code */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={270} y={150} width={420} height={46} rx={10} fill="var(--panel)" />
-        <text x={296} y={174} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+        <text x={296} y={174} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>f</tspan>
           <tspan fill="var(--ink-2)">.write(</tspan>
           <tspan fill={GREEN}>&quot;سجل اليوم&quot;</tspan>
@@ -168,9 +168,9 @@ function StepRead({ labels: L }: { labels: PyFilesLabels }) {
       <motion.g initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, ...EASE }}>
         <FileGlyph x={230} y={300} />
         {lines.map((ln, i) => (
-          <text key={ln} x={230} y={282 + i * 20} className="svg-lbl" fontSize={9.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+          <Lbl key={ln} x={230} y={282 + i * 20} size={9.5} anchor="middle" fill="var(--ink-2)">
             {ln}
-          </text>
+          </Lbl>
         ))}
       </motion.g>
 
@@ -186,7 +186,7 @@ function StepRead({ labels: L }: { labels: PyFilesLabels }) {
           <text x={590} y={r.y - 8} className="svg-lbl" fontSize={10.5} textAnchor="start" dominantBaseline="middle" fill="var(--ink-2)">
             {r.desc}
           </text>
-          <text x={560} y={r.y + 18} className="svg-lbl" fontSize={10.5} textAnchor="start" dominantBaseline="middle" fill={r.c}>
+          <text x={560} y={r.y + 18} className="svg-lbl" fontSize={10.5} textAnchor="start" dominantBaseline="middle" fill={r.c} data-dw-code="true">
             → {r.res.replace("\n", " / ")}
           </text>
           {/* the link to the file */}
@@ -325,9 +325,9 @@ function StepEncoding({ labels: L }: { labels: PyFilesLabels }) {
         {/* intact Arabic */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.5 }}>
           <rect x={540} y={240} width={280} height={54} rx={9} fill="var(--panel)" />
-          <text x={680} y={268} className="svg-lbl" fontSize={17} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+          <Lbl x={680} y={268} size={17} anchor="middle" fill={GREEN}>
             مرحبا
-          </text>
+          </Lbl>
           <Lbl x={680} y={322} size={10.5} fill={GREEN}>
             {L.safeArabic}
           </Lbl>

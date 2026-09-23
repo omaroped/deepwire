@@ -234,7 +234,13 @@ html[lang="en"] body {
    Latin protocol tokens render mono; Arabic glyphs fall through.
    ============================================================ */
 .svg-lbl {
-  font-family: var(--font-mono-latin), var(--font-arabic), ui-monospace, monospace;
+  /* Q3.2 — font by role (R7.1): scene prose renders in the Latin/Arabic
+     text families, never the code font. Latin glyphs come from Plex Sans,
+     Arabic glyphs fall through to Plex Sans Arabic (proper Arabic spaces —
+     the old mono-first stack gave Arabic wide monospace gaps). Protocol
+     tokens keep mono via .lat-token / the Code primitive (Q3.5), and
+     .dwg-title keeps its own mono stack. */
+  font-family: var(--font-latin), var(--font-arabic), sans-serif;
   direction: ltr;
   unicode-bidi: isolate;
   paint-order: stroke;

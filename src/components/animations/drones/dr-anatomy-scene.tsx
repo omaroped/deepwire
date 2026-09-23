@@ -77,7 +77,9 @@ const ZONE_POS: Array<[number, number]> = [
   [630, 250],
   [540, 398],
   [340, 398],
-  [330, 250],
+  /* comms sits lower-left: clear of the sysTitle note card (Q3.7d
+     overlap fix — the (330,250) slot ran under the note's bbox) */
+  [300, 320],
 ];
 
 function StepSystem({ labels }: { labels: Record<string, string> }) {

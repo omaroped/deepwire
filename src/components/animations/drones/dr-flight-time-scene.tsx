@@ -101,11 +101,11 @@ function StepExample({ labels }: { labels: Record<string, string> }) {
 function StepSafety({ labels }: { labels: Record<string, string> }) {
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
-      <Chip x={300} y={170} label={`${enduranceMinutes(10, 21).toFixed(1)} min`} color="var(--net-green)" fontSize={15} h={34} w={130} />
-      <Lbl x={480} y={170} size={22} weight={700} fill="var(--mod-drones-text)">
+      <Chip x={390} y={170} label={`${enduranceMinutes(10, 21).toFixed(1)} min`} color="var(--net-green)" fontSize={15} h={34} w={130} />
+      <Lbl x={545} y={170} size={22} weight={700} fill="var(--mod-drones-text)">
         {"÷ 2"}
       </Lbl>
-      <Chip x={660} y={170} label={`${(enduranceMinutes(10, 21) / ENDURANCE_SAFETY_FACTOR).toFixed(1)} min`} color="var(--net-amber)" fontSize={15} h={34} w={110} />
+      <Chip x={690} y={170} label={`${(enduranceMinutes(10, 21) / ENDURANCE_SAFETY_FACTOR).toFixed(1)} min`} color="var(--net-amber)" fontSize={15} h={34} w={110} />
       {/* the guaranteed-minutes bar */}
       <rect x={240} y={250} width={480} height={26} rx={13} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1} />
       <rect x={240} y={250} width={240} height={26} rx={13} fill="var(--net-amber)" opacity={0.85} />

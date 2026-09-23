@@ -330,12 +330,13 @@ function StepTypes({ labels }: { labels: Record<string, string> }) {
       <Lbl x={480} y={252} size={12.5} weight={700} fill="var(--ink-2)">
         {labels.brandsLabel}
       </Lbl>
-      <Chip x={240} y={448} label={labels.chipCnhl} color="var(--net-amber)" fontSize={13} h={32} w={100} />
-      <Chip x={480} y={448} label={labels.chipTattu} color="var(--net-green)" fontSize={13} h={32} w={190} />
-      <Chip x={710} y={448} label={labels.chipLeopard} color="var(--net-amber)" fontSize={13} h={32} w={110} />
-      <Chip x={240} y={500} label={labels.chipTurnigy} color="var(--net-amber)" fontSize={13} h={32} w={110} />
+      <Chip x={240} y={444} label={labels.chipCnhl} color="var(--net-amber)" fontSize={13} h={32} w={100} />
+      <Chip x={480} y={444} label={labels.chipTattu} color="var(--net-green)" fontSize={13} h={32} w={190} />
+      <Chip x={710} y={444} label={labels.chipLeopard} color="var(--net-amber)" fontSize={13} h={32} w={110} />
+      {/* second chip row lifted clear of the DWG title-block zone (Q3.7d) */}
+      <Chip x={240} y={482} label={labels.chipTurnigy} color="var(--net-amber)" fontSize={13} h={32} w={110} />
       {/* a small rotor: the mission pulls the choice */}
-      <Rotor x={710} y={500} r={20} dir={1} dur={2.2} data-motion-map="brand-rotor:chemistry-choice" />
+      <Rotor x={710} y={482} r={20} dir={1} dur={2.2} data-motion-map="brand-rotor:chemistry-choice" />
       <Note x={62} y={150} w={250} title={labels.typesTitle} lines={[labels.typesLine1, labels.typesLine2]} color={DR_ACCENT} />
       <Note x={646} y={150} w={250} title={labels.types2Title} lines={[labels.types2Line1, labels.types2Line2]} color="var(--net-green)" />
     </motion.g>

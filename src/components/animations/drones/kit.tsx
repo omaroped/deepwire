@@ -806,12 +806,15 @@ export function Readout({
 }) {
   return (
     <g>
-      <rect x={x} y={y} width={w} height={46} rx={8} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.2} className="dw-elev" />
-      <rect x={x} y={y} width={3.5} height={46} rx={2} fill={color} />
-      <Lbl x={x + 14} y={y + 15} size={11} fill="var(--ink-3)" anchor="start">
+      <rect x={x} y={y} width={w} height={54} rx={8} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.2} className="dw-elev" />
+      <rect x={x} y={y} width={3.5} height={54} rx={2} fill={color} />
+      {/* Q3.7d: label/value rows spaced for Arabic line boxes (Plex Sans
+         Arabic bboxes are ~1.6em tall — 18px row gap made label×value
+         bboxes intersect; 24px clears them) */}
+      <Lbl x={x + 14} y={y + 14} size={11} fill="var(--ink-3)" anchor="start">
         {label}
       </Lbl>
-      <Lbl x={x + 14} y={y + 33} size={16} weight={700} fill={modTextSafe(color)} anchor="start">
+      <Lbl x={x + 14} y={y + 38} size={16} weight={700} fill={modTextSafe(color)} anchor="start">
         {value}
       </Lbl>
     </g>

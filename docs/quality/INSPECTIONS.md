@@ -19,6 +19,7 @@
 
 | Timestamp (UTC) | Task ID | Commit | Inspector Verdict | Summary & Action Required |
 |---|---|---|---|---|
+| 2026-09-23 16:32 | Q3-CI / Infra | `d0170e1` (`ffc1525`, `24a2731`) | **PASS** | Visual-truth CI server alignment (port 3100), Playwright installer in CI, theme toggle probe glyph, and Note row anchor pinning delivered cleanly. All local commit gates (`bun run gates:commit`) verified 100% green (typecheck, lint, SMIL loops, lazy registry, and all 9 CI suites). Coder standing clear for Q3.8. |
 | 2026-09-23 15:01 | Q3.7d | `7d16af6` & `d2c081c` | **PASS** | Drones module verified clean on primitives; 4 overlap defects fixed by layout (comms chip, flight-time math, Turnigy chip, kit Readout); Python 52 bidi violations resolved with `CodeTspan` islands. All commit gates 100% green. Phase Q3.7 COMPLETE. Coder proceeding to Q3.8. |
 | 2026-09-23 14:31 | Q3.7c | `a1ccfcf` | **PASS** | Python scenes migrated to primitives: 10 scene files swept and converted to `Lbl`/`MixedLbl`, prose and code token isolation verified; `gates:commit` 100% green. Coder proceeding with Q3.7d (drones). |
 | 2026-09-23 07:22 | Q3.7b | `59b8d17` | **PASS** | Robotics scenes migrated to primitives: all 14 scenes swept, 85 raw-text direction violations fixed with `Lbl`/`MixedLbl`, array-direction preserved; `gates:commit` 100% green. Coder proceeding with python/drones. |

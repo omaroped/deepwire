@@ -630,7 +630,17 @@ export function Note({
         <MixedLbl x={textX} y={y + 24} size={14} weight={700} baseline="alphabetic" anchor="start" text={title} />
       ) : null}
       {rows.map((lineRows, i) =>
-        lineRows.map((row, j) => (
+        lineRows.map((row, j) => {
+          /* Q3.7d fix: rows whose direction differs from the note block
+             (a Latin row inside an rtl note) must still hang from the
+             SAME physical block edge — reading-start anchoring for the
+             row's own direction pushes the glyph run OUT of the card
+             (py-dicts step 2 overflowed the 960px stage by 34px).
+             Same-direction rows keep "start"; opposite rows pin their
+             block edge with "end". */
+          const rowDir = textDir(row);
+          const phys = rowDir === noteDir ? "start" : "end";
+          return (
           <MixedLbl
             key={`${i}-${j}`}
             x={textX}
@@ -638,9 +648,11 @@ export function Note({
             size={13}
             fill="var(--ink-2)"
             anchor="start"
+            phys={phys}
             text={row}
           />
-        ))
+          );
+        })
       )}
       {/* hidden measurement layer: opacity 0, never painted, never audited */}
       <g opacity={0} aria-hidden="true" style={{ pointerEvents: "none" }}>

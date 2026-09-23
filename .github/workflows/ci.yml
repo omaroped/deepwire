@@ -1017,7 +1017,12 @@ jobs:
       - name: Bundle budget with delta
         id: budget
         run: |
-          OUT=$(bun scripts/bundle-delta.mjs)
+          # 2>&1 → a measure-error crash must reach the log (an empty
+          # failure taught us nothing — the S129 verdict lives in stdout)
+          if ! OUT=$(bun scripts/bundle-delta.mjs 2>&1); then
+            echo "$OUT"
+            exit 1
+          fi
           echo "$OUT"
           LINE=$(echo "$OUT" | grep '^Bundle budget:')
           echo "line=${LINE}" >> "$GITHUB_OUTPUT"

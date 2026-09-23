@@ -58,10 +58,10 @@
       "id": "roll-title-above-line",
       "kind": "geometry",
       "a": { "text": "الرول — الحركة الجانبية" },
-      "b": { "text": "محركات اليمين" },
+      "b": { "text": "تُخفَّض سرعة محركات" },
       "rel": "above",
       "step": 2,
-      "note": "the roll card stacks its title above the causal line (top-to-bottom reading law)"
+      "note": "the roll card stacks its title above the causal line (top-to-bottom reading law); b targets row 1 of the line — the old matcher 'محركات اليمين' spans the R6.9 wrap boundary ('…سرعة محركات' / 'اليمين.') and can never match a wrapped row"
     },
     {
       "id": "roll-causal-order",

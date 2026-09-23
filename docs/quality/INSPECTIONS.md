@@ -9,9 +9,9 @@
 ## 📡 Live Status & Instructions
 
 * **Current Active Phase:** Phase Q3 (Typography & Bidi Foundations) + R22 Polish
-* **Current Active Task:** Q3.7d (Migrate scenes module by module: drones)
-* **Last Verified Task:** Q3.7c (`a1ccfcf` - **PASS**)
-* **Active Directive:** Execute Q3.7d (Drones module scenes in `src/components/animations/drones/`), then Q3.8 (Ambient loops), then Phase Q4. Inspection cadence is now 1.0–1.5 hr batched review with zero screenshots.
+* **Current Active Task:** Q3.8 (Ambient loops: migrate ambText captions)
+* **Last Verified Task:** Q3.7d (`7d16af6` & `d2c081c` - **PASS**)
+* **Active Directive:** Phase Q3.7 is 100% COMPLETE (Networking, Robotics, Python, Drones all on primitives with 0 bidi/clip/overlap). Proceed immediately to Q3.8 (Ambient loops: migrate ambText captions), then Phase Q4 (Layout primitives & responsiveness).
 
 ---
 
@@ -19,6 +19,7 @@
 
 | Timestamp (UTC) | Task ID | Commit | Inspector Verdict | Summary & Action Required |
 |---|---|---|---|---|
+| 2026-09-23 15:01 | Q3.7d | `7d16af6` & `d2c081c` | **PASS** | Drones module verified clean on primitives; 4 overlap defects fixed by layout (comms chip, flight-time math, Turnigy chip, kit Readout); Python 52 bidi violations resolved with `CodeTspan` islands. All commit gates 100% green. Phase Q3.7 COMPLETE. Coder proceeding to Q3.8. |
 | 2026-09-23 14:31 | Q3.7c | `a1ccfcf` | **PASS** | Python scenes migrated to primitives: 10 scene files swept and converted to `Lbl`/`MixedLbl`, prose and code token isolation verified; `gates:commit` 100% green. Coder proceeding with Q3.7d (drones). |
 | 2026-09-23 07:22 | Q3.7b | `59b8d17` | **PASS** | Robotics scenes migrated to primitives: all 14 scenes swept, 85 raw-text direction violations fixed with `Lbl`/`MixedLbl`, array-direction preserved; `gates:commit` 100% green. Coder proceeding with python/drones. |
 | 2026-09-23 07:00 | Q3.7a | `a78b50b` | **PASS** | Networking scenes migrated to primitives: all 15 concepts swept, 93 raw-text direction violations fixed with `Lbl`/`MixedLbl`, array-derived direction added to `Lbl`; `gates:commit` 100% green. Coder proceeding with robotics/python/drones. |

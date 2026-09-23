@@ -8,10 +8,10 @@
 
 ## 📡 Live Status & Instructions
 
-* **Current Active Phase:** Phase Q1 (Quick Wins for Learners)
-* **Current Active Task:** Q1.10 (Content fix: dr-battery "60–80 hours" → NEEDS-OMAR with source line; do not guess)
-* **Last Verified Task:** Q1.9 (`4ffe4d5` - **PASS**)
-* **Active Directive:** Complete Q1.10 to finish Phase Q1! Then proceed to Phase Q2 detectors and begin implementing Omar's mobile full-screen / foldable camera dock mandates (R22).
+* **Current Active Phase:** Phase Q2 (Truth Machinery — Detectors & Review Tools)
+* **Current Active Task:** Q2.1 (Contact-sheet tool: bun run review:sheet <concept|all> → PNG grid + HTML index)
+* **Last Verified Task:** Q1.10 (`5b8a6a9` - **PASS**) — **Phase Q1 100% Complete!**
+* **Active Directive:** Execute Phase Q2 (Q2.1 through Q2.9) to build automated regression detectors. Keep Omar's Rule R22 mandates active across all reviews.
 
 ---
 
@@ -34,6 +34,7 @@
 | 2026-09-23 02:20 | Q1.7 | `a45515b` | **PASS** | Header nav single-line with 6 courses. Visual review of 6 contact sheets under `docs/evidence/Q1.7/` (1024, 1280, 1440) confirms zero wrapping, nav scrollable, search placeholder responsive without clipping. |
 | 2026-09-23 02:30 | Q1.8 | `714947d` | **PASS** | Template leftovers removed: hello-world `/api` deleted; `.env` untracked from git; package renamed to `deepwire`; `/glyph-ruler` server-gated with `AUDIT_TOKEN` matching `/audit`. `gates:commit` 100% green. |
 | 2026-09-23 02:32 | Q1.9 | `4ffe4d5` | **PASS** | Tutor prompt diet: 41 KB `LEDGER_SNAPSHOT` excised; compact pedagogy prompt + context remaining; payload dropped to 3.5–4.2 KB (~1k tokens); 5/5 QA samples pass in AR & EN. |
+| 2026-09-23 02:40 | Q1.10 | `5b8a6a9` | **PASS** | Content fix: implausible 60-80 hours flight claim across 5 drone files neutralized safely to "ساعات طويلة / many hours"; logged D-Q003 in Q-DISCOVERED.md. **Phase Q1 100% COMPLETE!** |
 
 ---
 

@@ -156,7 +156,10 @@ function StepCapacityWeight({ labels, stepT }: { labels: Record<string, string>;
       <Lbl x={480} y={452} size={13} weight={700} fill="var(--ink-2)">
         {labels.capUp}
       </Lbl>
-      <Note x={62} y={150} w={250} title={labels.cwTitle} lines={[labels.cwLine1, labels.cwLine2]} color={DR_ACCENT} />
+      {/* Q3.6: w=210 — the RTL note's reading edge (right) must clear the
+          capacity-ruler tick numbers that reach left to x≈277 (R6: by
+          layout, not nudges) */}
+      <Note x={62} y={150} w={210} title={labels.cwTitle} lines={[labels.cwLine1, labels.cwLine2]} color={DR_ACCENT} />
       <Note x={646} y={150} w={250} title={labels.cw2Title} lines={[labels.cw2Line1, labels.cw2Line2]} color="var(--net-green)" />
     </motion.g>
   );

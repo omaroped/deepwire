@@ -14,11 +14,12 @@
 
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { textDir } from "./typography";
-import { MixedLbl, codeAwareChildren } from "./scene-text";
+import { MixedLbl, codeAwareChildren, useMeasuredTextWidth } from "./scene-text";
 /* Q3.4/Q3.5: SceneText + the Code family are the successor primitives —
    re-exported so scenes keep a single import surface (../shared) while
    the module stays under the Q8.2 size budget. */
-export { SceneText, Code, CodeTspan, MixedLbl } from "./scene-text";
+export { SceneText, Code, CodeTspan, MixedLbl, SceneParagraph } from "./scene-text";
+export { useMeasuredTextWidth } from "./scene-text";
 
 export const SCENE_W = 960;
 export const SCENE_H = 540;
@@ -292,7 +293,12 @@ export function Chip({
  *      (text stays clean: filters on text smear typography) */
   glow?: boolean;
 }) {
-  const width = w ?? Math.max(46, label.length * fontSize * 0.68 + 22);
+  /* Q3.6 — width by MEASUREMENT (getComputedTextLength), not a char-count
+     guess: Arabic/Latin proportions made the 0.68 factor lie. SSR paints
+     the min pill; the layout effect corrects BEFORE the client paints
+     (chips fade in via scene INTRO animations, so no visible pop). */
+  const [measured, measureEl] = useMeasuredTextWidth(label, fontSize, 500, w == null);
+  const width = w ?? (measured != null ? Math.max(46, measured + 22) : 46);
   const rectClass = glow ? glowClassOf(color) : lift ? "dw-elev" : undefined;
   return (
     <g>
@@ -310,6 +316,7 @@ export function Chip({
       <Lbl x={x} y={y + 0.5} size={fontSize} fill={modTextSafe(color)} weight={500}>
         {label}
       </Lbl>
+      {measureEl}
     </g>
   );
 }
@@ -597,24 +604,32 @@ export function Note({
   const totalRows = rows.reduce((n, r) => n + r.length, 0);
   const padY = 14;
   const h = (title ? 26 : 0) + totalRows * lineH + padY * 2 - 6;
+  /* Q3.6 — RTL-aware note: the note's dominant direction (title, else
+     first line) decides the READING edge. Padding is logical: 16 px from
+     the reading start, and the accent bar rides that same edge. Rows
+     share the block anchor so mixed-language rows stay coherent. */
+  const noteDir = textDir(title ?? lines[0] ?? "");
+  const padX = 16;
+  /* textX is the READING-START edge: right edge for rtl notes (rows
+     anchored "start" grow leftward into the card), left edge for ltr */
+  const textX = noteDir === "rtl" ? x + w - padX : x + padX;
+  const barX = noteDir === "rtl" ? x + w - 3.5 : x;
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} rx={10} fill="var(--card)" stroke={color} strokeWidth={1.4} className={lift ? "dw-elev" : undefined} />
-      <rect x={x} y={y} width={3.5} height={h} rx={2} fill={color} />
+      <rect x={barX} y={y} width={3.5} height={h} rx={2} fill={color} />
       {title ? (
-        /* Q3.2: through Lbl → per-string direction; anchor="start" keeps
-           the physical box (Lbl flips start/end for rtl strings) */
-        <MixedLbl x={x + 16} y={y + 24} size={14} weight={700} anchor="start" baseline="alphabetic" text={title} />
+        <MixedLbl x={textX} y={y + 24} size={14} weight={700} baseline="alphabetic" anchor="start" text={title} />
       ) : null}
       {rows.map((lineRows, i) =>
         lineRows.map((row, j) => (
           <MixedLbl
             key={`${i}-${j}`}
-            x={x + 16}
+            x={textX}
             y={y + (title ? 46 : 26) + (i === 0 ? j : j + rowOffset(rows, i)) * lineH}
             size={13}
-            anchor="start"
             fill="var(--ink-2)"
+            anchor="start"
             text={row}
           />
         ))

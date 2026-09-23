@@ -15,7 +15,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Play, RotateCcw, Send, CheckCircle2, AlertTriangle } from "lucide-react";
-import { Scene, Lbl, Device, Wire } from "@/components/animations/shared";
+import { Scene, Lbl, Device, Wire, useMeasuredTextWidth } from "@/components/animations/shared";
 import type { Lang } from "@/lib/i18n/dictionaries";
 import type { LabComponentProps } from "@/lib/playground/types";
 import type { SandboxSpec } from "@/lib/sandbox/types";
@@ -294,26 +294,33 @@ function TargetReticle({ x, y }: { x: number; y: number }) {
 }
 
 function LookupBubble({ x, y, text }: { x: number; y: number; text: string }) {
-  const w = Math.max(120, text.length * 6.6 + 24);
+  /* Q3.6 — measured width (no char-count heuristic) */
+  const [measured, measureEl] = useMeasuredTextWidth(text, 11.5, 600, true);
+  const w = measured != null ? Math.max(120, measured + 24) : 120;
   return (
     <g>
       <rect x={x - w / 2} y={y - 17} width={w} height={34} rx={8} fill="var(--card)" stroke="var(--net-cyan)" strokeWidth={1.6} />
       <Lbl x={x} y={y} size={11.5} fill="var(--net-cyan)" weight={600}>
         {text}
       </Lbl>
+      {measureEl}
     </g>
   );
 }
 
 function OutcomeStamp({ x, y, label, tone }: { x: number; y: number; label: string; tone: "ok" | "error" }) {
   const color = tone === "ok" ? "var(--net-green)" : "var(--danger)";
-  const w = Math.max(78, label.length * 8 + 30);
+  /* Q3.6 — measured width; measure the exact painted string (prefix included) */
+  const painted = (tone === "ok" ? "✓ " : "✗ ") + label;
+  const [measured, measureEl] = useMeasuredTextWidth(painted, 12.5, 700, true);
+  const w = measured != null ? Math.max(78, measured + 30) : 78;
   return (
     <g>
       <rect x={x - w / 2} y={y - 15} width={w} height={30} rx={15} fill="var(--card)" stroke={color} strokeWidth={2} />
       <Lbl x={x} y={y + 0.5} size={12.5} fill={color} weight={700}>
-        {(tone === "ok" ? "✓ " : "✗ ") + label}
+        {painted}
       </Lbl>
+      {measureEl}
     </g>
   );
 }

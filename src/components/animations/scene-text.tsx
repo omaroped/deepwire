@@ -34,6 +34,131 @@ import {
 const MONO_STACK =
   "var(--font-mono-latin), var(--font-arabic), ui-monospace, monospace";
 
+/* ------------------------------------------------------------
+   Q3.6 — shared measurement machinery (one implementation, every
+   text primitive): hidden offscreen <text> measured after DOM
+   commit and re-measured once webfonts finish, so geometry is
+   deterministic for SSR paint and the audit runner (M15 law).
+   ------------------------------------------------------------ */
+
+function useFontsTick(): number {
+  const [fontsTick, setFontsTick] = useState(0);
+  useLayoutEffect(() => {
+    if (typeof document !== "undefined" && document.fonts) {
+      let alive = true;
+      document.fonts.ready.then(() => {
+        if (alive) setFontsTick((n) => n + 1);
+      });
+      return () => {
+        alive = false;
+      };
+    }
+  }, []);
+  return fontsTick;
+}
+
+/** single-line width of `text` rendered at fontSize/weight (null until measured) */
+export function useMeasuredTextWidth(
+  text: string,
+  fontSize: number,
+  weight: number,
+  enabled = true
+): readonly [number | null, ReactNode] {
+  const ref = useRef<SVGTextElement | null>(null);
+  const [width, setWidth] = useState<number | null>(null);
+  const fontsTick = useFontsTick();
+  useLayoutEffect(() => {
+    if (!enabled) return;
+    const el = ref.current;
+    if (!el) return;
+    const w = el.getComputedTextLength?.() ?? null;
+    if (w != null) {
+      setWidth((prev) => (prev != null && Math.abs(prev - w) < 0.5 ? prev : w));
+    }
+  }, [text, fontSize, weight, fontsTick, enabled]);
+  const measureEl = enabled ? (
+    <text
+      ref={ref}
+      x={-2000}
+      y={-2000}
+      className="svg-lbl"
+      fontSize={fontSize}
+      fontWeight={weight}
+      opacity={0}
+      aria-hidden="true"
+      style={{ pointerEvents: "none", whiteSpace: "pre" }}
+    >
+      {text}
+    </text>
+  ) : null;
+  return [width, measureEl] as const;
+}
+
+/** greedy word-wrap (+ optional floored shrink) against a hidden layer */
+function useSvgWrap(
+  text: string,
+  maxWidth: number | undefined,
+  size: number,
+  weight: number,
+  mode: "wrap" | "shrink" | undefined
+): { rows: string[] | null; fontSize: number; measureEl: ReactNode } {
+  const ref = useRef<SVGTextElement | null>(null);
+  const [rows, setRows] = useState<string[] | null>(null);
+  const [fontSize, setFontSize] = useState<number>(size);
+  const fontsTick = useFontsTick();
+  const wantsMeasure = Boolean(maxWidth && mode);
+  useLayoutEffect(() => {
+    if (!wantsMeasure) {
+      setRows(null);
+      setFontSize(size);
+      return;
+    }
+    const el = ref.current;
+    const budget = maxWidth ?? 0;
+    if (!el || budget <= 0) return;
+    const width = el.getComputedTextLength?.() ?? 0;
+    if (mode === "shrink") {
+      setRows(null);
+      setFontSize(shrinkSize(size, width, budget, MIN_EFFECTIVE_TEXT_PX));
+      return;
+    }
+    const words = text.split(" ");
+    const out: string[] = [];
+    let line = "";
+    for (const w of words) {
+      const probe = line ? `${line} ${w}` : w;
+      el.textContent = probe;
+      const pw = el.getComputedTextLength?.() ?? 0;
+      if (line && pw > budget) {
+        out.push(line);
+        line = w;
+      } else {
+        line = probe;
+      }
+    }
+    el.textContent = text;
+    if (line) out.push(line);
+    setRows(out.length > 0 ? out : [text]);
+    setFontSize(size);
+  }, [text, maxWidth, mode, size, weight, fontsTick, wantsMeasure]);
+  const measureEl = wantsMeasure ? (
+    <text
+      ref={ref}
+      x={-2000}
+      y={-2000}
+      className="svg-lbl"
+      fontSize={size}
+      fontWeight={weight}
+      opacity={0}
+      aria-hidden="true"
+      style={{ pointerEvents: "none", whiteSpace: "pre" }}
+    >
+      {text}
+    </text>
+  ) : null;
+  return { rows, fontSize, measureEl };
+}
+
 export function SceneText({
   x,
   y,
@@ -65,63 +190,7 @@ export function SceneText({
   const spec = SCENE_TYPOGRAPHY[role];
   const dir = textDir(text);
   const anchor = resolveAnchor(align, text);
-  const wantsMeasure = Boolean(maxWidth && (fit === "wrap" || fit === "shrink"));
-
-  /* measurement layer pattern (same as Note M15): hidden text measured
-     after DOM commit and again once webfonts finish loading, so wrapped
-     geometry is deterministic for SSR paint and the audit runner. */
-  const measureRef = useRef<SVGTextElement | null>(null);
-  const [rows, setRows] = useState<string[] | null>(null);
-  const [fontSize, setFontSize] = useState<number>(spec.size);
-  const [fontsTick, setFontsTick] = useState(0);
-
-  useLayoutEffect(() => {
-    if (typeof document !== "undefined" && document.fonts) {
-      let alive = true;
-      document.fonts.ready.then(() => {
-        if (alive) setFontsTick((n) => n + 1);
-      });
-      return () => {
-        alive = false;
-      };
-    }
-  }, []);
-
-  useLayoutEffect(() => {
-    if (!wantsMeasure) {
-      setRows(null);
-      setFontSize(spec.size);
-      return;
-    }
-    const el = measureRef.current;
-    const budget = maxWidth ?? 0;
-    if (!el || budget <= 0) return;
-    const width = el.getComputedTextLength?.() ?? 0;
-    if (fit === "shrink") {
-      setRows(null);
-      setFontSize(shrinkSize(spec.size, width, budget, MIN_EFFECTIVE_TEXT_PX));
-      return;
-    }
-    // wrap — greedy word packing at the base size
-    const words = text.split(" ");
-    const out: string[] = [];
-    let line = "";
-    for (const w of words) {
-      const probe = line ? `${line} ${w}` : w;
-      el.textContent = probe;
-      const pw = el.getComputedTextLength?.() ?? 0;
-      if (line && pw > budget) {
-        out.push(line);
-        line = w;
-      } else {
-        line = probe;
-      }
-    }
-    el.textContent = text;
-    if (line) out.push(line);
-    setRows(out.length > 0 ? out : [text]);
-    setFontSize(spec.size);
-  }, [text, maxWidth, fit, spec.size, fontsTick, wantsMeasure]);
+  const { rows, fontSize, measureEl } = useSvgWrap(text, maxWidth, spec.size, spec.weight, fit);
 
   const painted = rows ?? [text];
   const lineH = spec.size * spec.lineHeight;
@@ -155,20 +224,7 @@ export function SceneText({
           {row}
         </text>
       ))}
-      {wantsMeasure ? (
-        <text
-          ref={measureRef}
-          x={-2000}
-          y={-2000}
-          className="svg-lbl"
-          fontSize={spec.size}
-          opacity={0}
-          aria-hidden="true"
-          style={{ pointerEvents: "none", whiteSpace: "pre" }}
-        >
-          {text}
-        </text>
-      ) : null}
+      {measureEl}
     </g>
   );
 }
@@ -261,7 +317,9 @@ export function codeAwareChildren(text: string): ReactNode[] {
 
 /** Lbl that isolates protocol tokens (.com, example.com, IPv4) inside
  * the sentence as LTR mono islands. Identical geometry to Lbl when the
- * string carries no token. */
+ * string carries no token. `anchor` is LOGICAL (R7.3) — "start" is the
+ * reading start of the string; pass `phys` to pin the physical anchor
+ * explicitly (block-coherent note rows). */
 export function MixedLbl({
   x,
   y,
@@ -270,6 +328,7 @@ export function MixedLbl({
   fill = "var(--stage-ink)",
   weight = 400,
   anchor = "middle",
+  phys,
   opacity = 1,
   className,
   baseline = "middle",
@@ -280,16 +339,18 @@ export function MixedLbl({
   size?: number;
   fill?: string;
   weight?: number;
+  /** logical align — resolved against the string's own direction */
   anchor?: "start" | "middle" | "end";
+  /** explicit physical anchor — wins over the logical resolution */
+  phys?: "start" | "middle" | "end";
   opacity?: number;
   className?: string;
   /** Note rows keep the alphabetic baseline their wrap math assumes */
   baseline?: "middle" | "alphabetic";
 }) {
   const dir = textDir(text);
-  // the anchor prop keeps Lbl's physical semantics; resolveAnchor flips
-  // start/end per the string's direction exactly like Lbl does
-  const phys = anchor === "middle" ? "middle" : resolveAnchor(anchor, text);
+  const physical: "start" | "middle" | "end" =
+    phys ?? (anchor === "middle" ? "middle" : resolveAnchor(anchor, text));
   const children = codeAwareChildren(text);
   return (
     <text
@@ -298,7 +359,7 @@ export function MixedLbl({
       className={className ? `svg-lbl ${className}` : "svg-lbl"}
       fontSize={size}
       fontWeight={weight}
-      textAnchor={phys}
+      textAnchor={physical}
       dominantBaseline={baseline}
       fill={fill}
       opacity={opacity}
@@ -307,4 +368,123 @@ export function MixedLbl({
       {children}
     </text>
   );
+}
+
+/** Q3.6 — SceneParagraph: top-flowing prose block that replaces
+ * foreignObject divs. Role font (R7.1), per-string direction (R7.2),
+ * logical anchoring (R7.3): "start" rows anchor at the reading start —
+ * for rtl text the block right-aligns inside the budget. Rows wrap
+ * within `w` and flow downward from `y` (row i centers at
+ * y + (i + 0.5) * lineHeight). */
+export function SceneParagraph({
+  x,
+  y,
+  w,
+  text,
+  role = "body",
+  fill = "var(--ink-2)",
+  align = "start",
+  opacity = 1,
+  className,
+}: {
+  /** left edge of the paragraph box */
+  x: number;
+  /** top edge of the paragraph box (row 0 paints just below it) */
+  y: number;
+  /** wrap budget in stage px */
+  w: number;
+  text: string;
+  role?: SceneTextRole;
+  fill?: string;
+  /** logical align of the block */
+  align?: "start" | "center" | "end";
+  opacity?: number;
+  className?: string;
+}) {
+  const spec = SCENE_TYPOGRAPHY[role];
+  const { rows, measureEl } = useSvgWrap(text, w, spec.size, spec.weight, "wrap");
+  const painted = rows ?? [text];
+  const lineH = spec.size * spec.lineHeight;
+  return (
+    <g opacity={opacity}>
+      {painted.map((row, i) => {
+        const rowDir = textDir(row);
+        // SVG text-anchor is direction-aware: "start" = reading start
+        // (right edge for rtl, left edge for ltr). rowX therefore lands
+        // the correct physical edge inside the paragraph box.
+        const rowAnchor =
+          align === "center" ? "middle" : (align as "start" | "end");
+        const rowX =
+          align === "center"
+            ? x + w / 2
+            : align === "start"
+              ? rowDir === "rtl"
+                ? x + w
+                : x
+              : rowDir === "rtl"
+                ? x
+                : x + w;
+        return (
+          <text
+            key={`${i}-${row}`}
+            x={rowX}
+            y={y + (i + 0.5) * lineH}
+            className={className ? `svg-lbl ${className}` : "svg-lbl"}
+            fontSize={spec.size}
+            fontWeight={spec.weight}
+            textAnchor={rowAnchor}
+            dominantBaseline="middle"
+            fill={fill}
+            style={{ direction: rowDir, unicodeBidi: "isolate", whiteSpace: "pre" }}
+          >
+            {row}
+          </text>
+        );
+      })}
+      {measureEl}
+    </g>
+  );
+}
+/** Q3.6 — widths for a STATIC list of strings in one hidden layer (hooks
+ * cannot be called per-item inside maps). Widths[i] corresponds to
+ * texts[i]; all start at 0 until the layout effect measures. */
+export function useMeasuredWidths(
+  texts: string[],
+  fontSize: number,
+  weight: number,
+  enabled = true
+): readonly [number[], ReactNode] {
+  const refs = useRef<Array<SVGTextElement | null>>([]);
+  const [widths, setWidths] = useState<number[]>(() => texts.map(() => 0));
+  const fontsTick = useFontsTick();
+  useLayoutEffect(() => {
+    if (!enabled) return;
+    const next = texts.map((_, i) => refs.current[i]?.getComputedTextLength?.() ?? 0);
+    setWidths((prev) =>
+      prev.length === next.length && prev.every((p, i) => Math.abs(p - (next[i] ?? 0)) < 0.5)
+        ? prev
+        : next
+    );
+  }, [texts, fontSize, weight, fontsTick, enabled]);
+  const measureEl = enabled ? (
+    <g opacity={0} aria-hidden="true" style={{ pointerEvents: "none" }}>
+      {texts.map((t, i) => (
+        <text
+          key={`${i}-${t}`}
+          ref={(el) => {
+            refs.current[i] = el;
+          }}
+          x={-2000}
+          y={-2000 - i * 20}
+          className="svg-lbl"
+          fontSize={fontSize}
+          fontWeight={weight}
+          style={{ whiteSpace: "pre" }}
+        >
+          {t}
+        </text>
+      ))}
+    </g>
+  ) : null;
+  return [widths, measureEl] as const;
 }

@@ -13,6 +13,7 @@
    ============================================================ */
 
 import React from "react";
+import { useMeasuredTextWidth } from "../scene-text";
 import { modTextSafe } from "../shared";
 
 export const AMB_W = 480;
@@ -179,7 +180,10 @@ export function AChip({
   color?: string;
   fontSize?: number;
 }) {
-  const w = Math.max(40, label.length * fontSize * 0.66 + 18);
+  /* Q3.6 — measured width, same law as the guided Chip (no char-count
+     guesses across scripts) */
+  const [measured, measureEl] = useMeasuredTextWidth(label, fontSize, 500, true);
+  const w = measured != null ? Math.max(40, measured + 18) : 40;
   const h = 24;
   return (
     <g>
@@ -187,6 +191,7 @@ export function AChip({
       <ALbl x={x} y={y + 0.5} size={fontSize} fill={modTextSafe(color)}>
         {label}
       </ALbl>
+      {measureEl}
     </g>
   );
 }

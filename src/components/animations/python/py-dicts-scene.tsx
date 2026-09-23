@@ -11,7 +11,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, Note, Check, Cross } from "../shared";
+import { Scene, Lbl, Chip, Note, Check, Cross, useMeasuredTextWidth } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { PyDictsLabels } from "./py-dicts-labels";
 
@@ -28,15 +28,19 @@ const DANGER = "var(--danger)";
 
 /* a labeled drawer */
 function Drawer({ x, y, k, v, hot, w = 250 }: { x: number; y: number; k: string; v: string; hot?: boolean; w?: number }) {
+  /* Q3.6 — key plate MEASURED (no char-count guess) */
+  const [measured, measureEl] = useMeasuredTextWidth(k, 11.5, 700, true);
+  const plateW = measured != null ? Math.max(60, measured + 22) : 60;
   return (
     <g>
       <rect x={x} y={y} width={w} height={58} rx={10} fill={hot ? ACC : "var(--card)"} opacity={hot ? 0.14 : 1} />
       <rect x={x} y={y} width={w} height={58} rx={10} fill="none" stroke={hot ? ACC : "var(--ink-3)"} strokeWidth={hot ? 2.4 : 1.8} />
       {/* the key label plate above the value */}
-      <rect x={x + 14} y={y - 14} width={Math.max(60, k.length * 9 + 22)} height={28} rx={8} fill={VIOLET} />
-      <text x={x + 14 + Math.max(60, k.length * 9 + 22) / 2} y={y + 0.5} className="svg-lbl" fontSize={11.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--card)">
+      <rect x={x + 14} y={y - 14} width={plateW} height={28} rx={8} fill={VIOLET} />
+      <text x={x + 14 + plateW / 2} y={y + 0.5} className="svg-lbl" fontSize={11.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--card)">
         {k}
       </text>
+      {measureEl}
       <text x={x + w / 2 + 10} y={y + 34} className="svg-lbl" fontSize={14} fontWeight={600} textAnchor="middle" dominantBaseline="middle" fill={hot ? ACC : "var(--ink-2)"}>
         {v}
       </text>

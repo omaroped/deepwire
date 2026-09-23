@@ -11,6 +11,7 @@
 
 import React from "react";
 import { Amb, ALbl, sanitizeKeyTimes, ambText } from "../shared";
+import { useMeasuredWidths } from "../../scene-text";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 11;
@@ -45,14 +46,23 @@ export function PyDictsLoop({ lang }: AmbientSceneProps) {
     { t0: 0.04, t1: 0.44, di: 1 },
     { t0: 0.54, t1: 0.94, di: 2 },
   ];
+  /* Q3.6 — measured key-pill widths (one hidden layer for all keys) */
+  const [keyWidths, keyMeasure] = useMeasuredWidths(
+    DRAWERS.map((d) => d.k),
+    9,
+    500,
+    true
+  );
+  const pillW = keyWidths.map((kw) => Math.max(46, kw + 16));
   return (
     <Amb title="The key leaps through the hash gate straight to its drawer — no scanning">
-      {/* the cabinet */}
+      {keyMeasure}
+      {/* the cabinet — Q3.6: pill widths MEASURED (no char-count guess) */}
       {DRAWERS.map((d, i) => (
         <g key={d.k}>
           <rect x={DX} y={d.y - 20} width={DW} height={40} rx={8} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.6} />
-          <rect x={DX + 8} y={d.y - 30} width={Math.max(46, d.k.length * 8 + 16)} height={20} rx={6} fill={VIOLET} />
-          <ALbl x={DX + 8 + Math.max(46, d.k.length * 8 + 16) / 2} y={d.y - 19.5} size={9} fill="var(--card)">
+          <rect x={DX + 8} y={d.y - 30} width={pillW[i]} height={20} rx={6} fill={VIOLET} />
+          <ALbl x={DX + 8 + pillW[i] / 2} y={d.y - 19.5} size={9} fill="var(--card)">
             {d.k}
           </ALbl>
           <ALbl x={DX + DW / 2} y={d.y + 6} size={10.5} fill="var(--ink-2)">

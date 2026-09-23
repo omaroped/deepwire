@@ -53,17 +53,22 @@ export function textDir(s: string): "rtl" | "ltr" {
 }
 
 /**
- * Logical → physical text-anchor (R7.3): "start" means the reading
- * start of the STRING's own direction, so an Arabic start-aligned
- * label anchors at its right edge while a Latin one anchors left.
+ * Logical → physical text-anchor (R7.3).
+ *
+ * SVG text-anchor is DIRECTION-AWARE by spec (Chromium probe, Q3.6):
+ * with direction:rtl, text-anchor:"start" puts the reading start — the
+ * RIGHT edge — at x (glyphs grow leftward), exactly like ltr "start"
+ * puts the left edge at x. The logical mapping is therefore the
+ * IDENTITY; the direction property does the work. (Q3.1 originally
+ * swapped start/end for rtl — the probe disproved that: rtl+end puts
+ * the LEFT edge at x. The legacy physical flip in Lbl remains: it
+ * preserves the forced-LTR era geometry and is sheet-verified.)
  */
 export function anchorFor(
   align: "start" | "center" | "end",
-  dir: "rtl" | "ltr"
+  _dir: "rtl" | "ltr"
 ): "start" | "middle" | "end" {
-  if (align === "center") return "middle";
-  if (dir === "rtl") return align === "start" ? "end" : "start";
-  return align;
+  return align === "center" ? "middle" : align;
 }
 
 /** Q3.4: composite used by the SceneText primitive — the STRING decides

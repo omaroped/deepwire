@@ -27,29 +27,33 @@ strictEq(
 strictEq("textDir empty → ltr", textDir(""), "ltr");
 strictEq("textDir punctuation-only → ltr", textDir("· · ·"), "ltr");
 
-/* ---------- anchorFor: logical → physical ---------- */
-strictEq("anchorFor AR start → end (right edge)", anchorFor("start", "rtl"), "end");
-strictEq("anchorFor AR end → start (left edge)", anchorFor("end", "rtl"), "start");
-strictEq("anchorFor EN start → start (left edge)", anchorFor("start", "ltr"), "start");
-strictEq("anchorFor EN end → end (right edge)", anchorFor("end", "ltr"), "end");
+/* ---------- anchorFor: logical → physical (Q3.6 probe-corrected law) ----------
+ * SVG text-anchor is direction-aware: with direction:rtl, "start" puts the
+ * READING start (right edge) at x — probe-verified in Chromium (rtl+start
+ * bbox right edge == x; rtl+end bbox left edge == x). The mapping is the
+ * identity; per-string direction does the work. */
+strictEq("anchorFor AR start → start (right edge at x)", anchorFor("start", "rtl"), "start");
+strictEq("anchorFor AR end → end (left edge at x)", anchorFor("end", "rtl"), "end");
+strictEq("anchorFor EN start → start (left edge at x)", anchorFor("start", "ltr"), "start");
+strictEq("anchorFor EN end → end (right edge at x)", anchorFor("end", "ltr"), "end");
 strictEq("anchorFor AR center → middle", anchorFor("center", "rtl"), "middle");
 strictEq("anchorFor EN center → middle", anchorFor("center", "ltr"), "middle");
 
 /* ---------- resolveAnchor: the composite SceneText uses ---------- */
 strictEq(
-  "resolveAnchor('start', 'أين أنا؟') → end",
+  "resolveAnchor('start', 'أين أنا؟') → start (rtl renders right-edge-at-x)",
   resolveAnchor("start", "أين أنا؟"),
-  "end"
+  "start"
 );
 strictEq(
-  "resolveAnchor('start', 'example.com') → start",
+  "resolveAnchor('start', 'example.com') → start (ltr renders left-edge-at-x)",
   resolveAnchor("start", "example.com"),
   "start"
 );
 strictEq(
-  "resolveAnchor('end', 'ما هو الروبوت؟') → start",
+  "resolveAnchor('end', 'ما هو الروبوت؟') → end",
   resolveAnchor("end", "ما هو الروبوت؟"),
-  "start"
+  "end"
 );
 strictEq(
   "resolveAnchor('center', any) → middle",

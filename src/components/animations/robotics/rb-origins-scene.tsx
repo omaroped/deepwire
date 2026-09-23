@@ -10,8 +10,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, Note, Device, Check, Cross } from "../shared";
-import { textDir } from "../typography";
+import { Scene, Lbl, Chip, Note, Device, Check, Cross, SceneParagraph } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 
 const INTRO = { opacity: 0, y: 14 };
@@ -69,22 +68,9 @@ function StepFiction({ labels }: { labels: Record<string, string> }) {
         <motion.g key={e.year} initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.18, ...EASE }}>
           <circle cx={e.x} cy={300} r={7} fill="var(--card)" stroke="var(--mod-robotics)" strokeWidth={2.4} />
           <Chip x={e.x} y={240} label={e.year} color="var(--mod-robotics)" fontSize={14} />
-          <foreignObject x={e.x - 90} y={326} width={180} height={80}>
-            {/* Q3.2 — font by role (R7.1) + per-string direction (R7.2) */}
-            <div
-              className="svg-lbl"
-              style={{
-                fontSize: 13,
-                lineHeight: 1.5,
-                textAlign: "center",
-                color: "var(--ink-2)",
-                direction: textDir(e.label),
-                unicodeBidi: "isolate",
-              }}
-            >
-              {e.label}
-            </div>
-          </foreignObject>
+          {/* Q3.6 — SceneParagraph replaces the foreignObject: role font,
+              per-string direction, logical anchoring, no FO clipping */}
+          <SceneParagraph x={e.x - 90} y={326} w={180} align="center" fill="var(--ink-2)" text={e.label} />
         </motion.g>
       ))}
       <Lbl x={480} y={150} size={15} fill="var(--ink-2)">
@@ -104,7 +90,6 @@ function StepFiction({ labels }: { labels: Record<string, string> }) {
 
 const PILLAR_CARD_TOP = 220;
 const PILLAR_CARD_H = 134;
-const PILLAR_TEXT_H = 80;
 
 function StepDefinition({ labels }: { labels: Record<string, string> }) {
   const pillars = [
@@ -121,15 +106,8 @@ function StepDefinition({ labels }: { labels: Record<string, string> }) {
           <Lbl x={p.x} y={p.y + 26} size={15} fill={p.color} weight={700}>
             {p.title}
           </Lbl>
-          <foreignObject x={p.x - 92} y={p.y + 40} width={184} height={PILLAR_TEXT_H} style={{ overflow: "visible" }}>
-            {/* Q3.2 — font by role (R7.1) + per-string direction (R7.2) */}
-            <div
-              className="svg-lbl"
-              style={{ fontSize: 12.5, lineHeight: 1.5, color: "var(--ink-2)", direction: textDir(p.text), unicodeBidi: "isolate" }}
-            >
-              {p.text}
-            </div>
-          </foreignObject>
+          {/* Q3.6 — SceneParagraph replaces the foreignObject */}
+          <SceneParagraph x={p.x - 92} y={p.y + 40} w={184} fill="var(--ink-2)" text={p.text} />
           <line x1={p.x} y1={p.y} x2={480} y2={182} stroke={p.color} strokeWidth={1.2} strokeDasharray="3 5" opacity={0.6} />
         </motion.g>
       ))}
@@ -166,18 +144,8 @@ function StepWhoCounts({ labels }: { labels: Record<string, string> }) {
           <Lbl x={it.x} y={it.y + 32} size={17} weight={700}>
             {it.name}
           </Lbl>
-          <foreignObject x={it.x - 140} y={it.y + 48} width={280} height={56}>
-            {/* Q3.2 — font by role (R7.1): prose renders in the text
-                families (the old inline mono-first stack gave Arabic
-                wide monospace gaps), and direction follows the string
-                itself (R7.2) instead of the LTR scene root. */}
-            <div
-              className="svg-lbl"
-              style={{ fontSize: 12.5, lineHeight: 1.5, textAlign: "center", color: "var(--ink-2)", direction: textDir(it.why), unicodeBidi: "isolate" }}
-            >
-              {it.why}
-            </div>
-          </foreignObject>
+          {/* Q3.6 — SceneParagraph replaces the foreignObject */}
+          <SceneParagraph x={it.x - 140} y={it.y + 48} w={280} align="center" fill="var(--ink-2)" text={it.why} />
           {it.robot ? <Check x={it.x + 130} y={it.y + 24} size={20} color="var(--net-green)" /> : <Cross x={it.x + 130} y={it.y + 24} size={20} color="var(--ink-3)" />}
         </motion.g>
       ))}

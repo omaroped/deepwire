@@ -371,13 +371,14 @@ export function CameraStage({
     <div ref={wrapRef} className={`relative w-full select-none ${className ?? ""}`}>
       <div
         ref={stageRef}
-        className="relative overflow-hidden rounded-xl bg-[var(--stage-bg)]"
+        className="dw-stage-frame relative overflow-hidden rounded-xl bg-[var(--stage-bg)]"
         style={{ touchAction: "pan-y", cursor: "grab" }}
         onDoubleClick={resetCamera}
       >
         {/* perspective wrapper → orbit layer → camera layer */}
-        <div style={{ perspective: 1200 }}>
+        <div className="dw-stage-persp" style={{ perspective: 1200 }}>
           <motion.div
+            className="dw-stage-orbit"
             style={{
               rotateY: yawS,
               rotateX: pitchS,
@@ -386,6 +387,7 @@ export function CameraStage({
             }}
           >
             <div
+              className="dw-stage-cam"
               style={{
                 transform: `translate(${cam.x}px, ${cam.y}px) scale(${cam.zoom})`,
                 transformOrigin: "0 0",
@@ -425,7 +427,7 @@ export function CameraStage({
               initial={{ width: 0, opacity: 0 }}
               animate={{ width: "auto", opacity: 1 }}
               exit={{ width: 0, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 420, damping: 34 }}
+              transition={{ type: "spring", stiffness: 160, damping: 26, mass: 0.9 }}
               className="flex items-center gap-1 overflow-hidden"
             >
               <button

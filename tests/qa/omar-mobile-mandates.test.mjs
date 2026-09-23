@@ -76,7 +76,8 @@ check("hover expands the dock (spring)", zoomOutVisible);
 await desk.screenshot({ path: resolve(EVIDENCE, "dock-open-en-1440.png") });
 /* zoom interaction → canvas interaction → dock folds back */
 await desk.locator('button[aria-label="تقريب"]').first().click();
-await desk.waitForTimeout(500);
+/* R22.3 spring (160/26/0.9) settles slower than the old 420/34 — allow it */
+await desk.waitForTimeout(1400);
 const folded = await desk.locator('button[aria-label="تبعيد"]').first().isHidden();
 check("dock folds back after canvas interaction", folded);
 const zoomBadge = await desk.locator('button[aria-label="125%"]').first().isVisible();

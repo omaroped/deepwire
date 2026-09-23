@@ -115,7 +115,7 @@ export function Amb({
   return (
     <svg
       viewBox={`0 0 ${AMB_W} ${AMB_H}`}
-            className={`amb-anim ${className ?? ""}`}
+            className={`amb-anim dw-stage-svg ${className ?? ""}`}
       role="img"
       aria-label={title}
       style={{ display: "block", width: "100%", height: "auto", direction: "ltr" }}

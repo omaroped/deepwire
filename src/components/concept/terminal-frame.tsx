@@ -17,7 +17,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, Pause, SkipBack, SkipForward, RotateCcw, Gauge, Maximize2, Minimize2 } from "lucide-react";
+import { Play, Pause, SkipBack, SkipForward, RotateCcw, Gauge, Maximize2, Minimize2, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { GuidedStep } from "@/content/types";
 
@@ -29,18 +29,35 @@ export interface TerminalFrameProps {
   mode: "guided" | "loop";
   onModeChange: (m: "guided" | "loop") => void;
   children: React.ReactNode;
+  /** R22.1 — presentation deck controls (guided only): the focused stage
+   * becomes a slide deck — Space/ArrowRight advance, ArrowLeft returns,
+   * Esc exits, and floating arrows mirror the same actions. */
+  deck?: { onPrev: () => void; onNext: () => void; canPrev: boolean; canNext: boolean };
 }
 
-export function TerminalFrame({ dict, url, mode, onModeChange, children }: TerminalFrameProps) {
+export function TerminalFrame({ dict, url, mode, onModeChange, children, deck }: TerminalFrameProps) {
   const [focused, setFocused] = useState(false);
 
-  /* focus mode: lock body scroll, hide floating chrome, Esc exits */
+  /* focus mode: lock body scroll, hide floating chrome, deck keys */
   useEffect(() => {
     if (!focused) return;
     document.body.style.overflow = "hidden";
     document.documentElement.dataset.focus = "1";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setFocused(false);
+      if (e.key === "Escape") {
+        setFocused(false);
+        return;
+      }
+      if (!deck) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      if (e.key === " " || e.key === "Spacebar" || e.key === "ArrowRight") {
+        e.preventDefault();
+        if (deck.canNext) deck.onNext();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        if (deck.canPrev) deck.onPrev();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -48,7 +65,7 @@ export function TerminalFrame({ dict, url, mode, onModeChange, children }: Termi
       delete document.documentElement.dataset.focus;
       window.removeEventListener("keydown", onKey);
     };
-  }, [focused]);
+  }, [focused, deck]);
 
   const focusAria = focused ? dict.concept.exitFocusStage : dict.concept.focusStage;
 
@@ -89,8 +106,35 @@ export function TerminalFrame({ dict, url, mode, onModeChange, children }: Termi
           {focused ? <Minimize2 className="h-4.5 w-4.5" aria-hidden="true" /> : <Maximize2 className="h-4.5 w-4.5" aria-hidden="true" />}
         </button>
       </div>
-      {/* stage — focus mode: fill the remaining viewport */}
-      <div className={`bg-[var(--panel)] p-2 sm:p-3 ${focused ? "min-h-0 flex-1" : ""}`}>{children}</div>
+      {/* stage — focus mode: letterboxed presentation deck (R22.1):
+          100% containment, zero clipping, floating nav arrows */}
+      <div
+        className={`bg-[var(--panel)] p-2 sm:p-3 ${
+          focused ? "dw-stage-holder relative flex min-h-0 flex-1 items-center justify-center overflow-hidden" : ""
+        }`}
+      >
+        {children}
+        {focused && deck && mode === "guided" ? (
+          <>
+            <button
+              onClick={deck.onPrev}
+              disabled={!deck.canPrev}
+              aria-label={dict.player.prevStep}
+              className="absolute start-2 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)]/90 text-[var(--ink-2)] shadow-sm backdrop-blur transition-colors hover:text-[var(--ink)] disabled:opacity-30"
+            >
+              <ChevronLeft className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
+            </button>
+            <button
+              onClick={deck.onNext}
+              disabled={!deck.canNext}
+              aria-label={dict.player.nextStep}
+              className="absolute end-2 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)]/90 text-[var(--ink-2)] shadow-sm backdrop-blur transition-colors hover:text-[var(--ink)] disabled:opacity-30"
+            >
+              <ChevronRight className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
+            </button>
+          </>
+        ) : null}
+      </div>
     </div>
   );
 }

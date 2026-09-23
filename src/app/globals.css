@@ -547,3 +547,21 @@ html[data-focus="1"] [aria-label="terms notice"] {
    human visitors (overlay experience) never see the duplicate.
    ============================================================ */
 [data-js="1"] .concept-seo { display: none; }
+
+/* ============================================================
+   R22.1 — Focus / Presentation Deck mode: perfect viewport
+   containment. The scene svg is sized in VIEWPORT units (definite
+   regardless of the flex/transform ancestor chain) and letterboxes
+   inside 100vw x 100vh via its viewBox aspect — zero overflow,
+   zero clipping. 96px = title bar + paddings chrome allowance.
+   ============================================================ */
+html[data-focus] svg.dw-stage-svg {
+  width: auto !important;
+  height: calc(100vh - 96px) !important;
+  max-width: calc(100vw - 20px) !important;
+}
+@supports (height: 100dvh) {
+  html[data-focus] svg.dw-stage-svg {
+    height: calc(100dvh - 96px) !important;
+  }
+}

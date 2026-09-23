@@ -92,7 +92,7 @@ export function Scene({
   return (
     <svg
       viewBox={`0 0 ${SCENE_W} ${SCENE_H}`}
-            className={className}
+            className={`dw-stage-svg ${className ?? ""}`}
       role="img"
       aria-label={title}
       style={{ display: "block", width: "100%", height: "auto", direction: "ltr" }}

@@ -250,6 +250,16 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
           url={url}
           mode={mode}
           onModeChange={setMode}
+          deck={
+            mode === "guided"
+              ? {
+                  onPrev: player.actions.prev,
+                  onNext: player.actions.next,
+                  canPrev: player.state.stepIndex > 0,
+                  canNext: player.state.stepIndex < steps.length - 1 || player.state.stepT < 1,
+                }
+              : undefined
+          }
         >
           <CameraStage
             resetKey={`${conceptId}:${mode}`}

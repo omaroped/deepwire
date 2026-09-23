@@ -120,8 +120,9 @@ function StepDragThrust({ labels, stepT }: { labels: Record<string, string>; ste
       <ForceArrow x={610} y={250} dx={110 + t * 26} dy={0} label={labels.thrust} color="var(--net-green)" width={4} shaftClass="thrust-vector" />
       {/* drag: backward resistance arrow */}
       <ForceArrow x={330} y={250} dx={-(90 + t * 22)} dy={0} label={labels.drag} color="var(--danger)" width={4} dashed shaftClass="drag-vector" />
-      {/* speed note */}
-      <Note x={62} y={140} w={250} title={labels.dragTitle} lines={[labels.dragLine1, labels.dragLine2]} color="var(--danger)" />
+      {/* speed note — lifted above the drag vector's label reach: the EN
+          line row ran into the "Drag" label at t=1 (audit text-overlap) */}
+      <Note x={62} y={108} w={250} title={labels.dragTitle} lines={[labels.dragLine1, labels.dragLine2]} color="var(--danger)" />
       <Lbl x={480} y={396} size={14} fill="var(--ink-2)">
         {labels.balanceCruise}
       </Lbl>

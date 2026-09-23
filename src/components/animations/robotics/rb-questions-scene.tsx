@@ -106,9 +106,10 @@ function StepWhere({ labels: L, stepT }: { labels: RbQuestionsLabels; stepT: num
           {L.junction}
         </Lbl>
         {/* the question mark linking robot to map */}
-        <text x={330} y={470} className="svg-lbl" fontSize={30} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={ACC}>
+        <Lbl x={330} y={470} size={30} weight={800} anchor="middle" fill={ACC}>
           ?
-        </text>
+        
+            </Lbl>
       </motion.g>
     </motion.g>
   );
@@ -291,9 +292,10 @@ function StepRope({ labels: L }: { labels: RbQuestionsLabels }) {
               <circle cx={p.x - 16} cy={p.y + 12} r={2.6} fill={p.c} stroke="none" />
             </g>
           ) : null}
-          <text x={p.x} y={p.y + 32} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={p.c}>
+          <Lbl x={p.x} y={p.y + 32} size={12.5} weight={700} anchor="middle" fill={p.c}>
             {p.t}
-          </text>
+          
+            </Lbl>
         </motion.g>
       ))}
 

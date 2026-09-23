@@ -79,9 +79,10 @@ function StepPure({ labels: L }: { labels: RbSeeThinkActLabels }) {
         <path d={`M ${eye.x - 30} ${eye.y} a 30 19 0 1 0 60 0 a 30 19 0 1 0 -60 0`} fill="none" stroke={CYAN} strokeWidth={2} />
         <circle cx={eye.x} cy={eye.y} r={10} fill="var(--panel)" stroke={CYAN} strokeWidth={1.6} />
         <circle cx={eye.x} cy={eye.y} r={4} fill={CYAN} />
-        <text x={eye.x} y={eye.y + 76} className="svg-lbl" fontSize={15} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+        <Lbl x={eye.x} y={eye.y + 76} size={15} weight={700} anchor="middle" fill={CYAN}>
           {L.see}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the think box */}
@@ -90,9 +91,10 @@ function StepPure({ labels: L }: { labels: RbSeeThinkActLabels }) {
         <g stroke={VIOLET} strokeWidth={1.8} fill="none">
           <path d={`M ${think.x - 26} ${think.y - 18} L ${think.x + 26} ${think.y - 18} M ${think.x - 26} ${think.y} L ${think.x + 26} ${think.y} M ${think.x - 26} ${think.y + 18} L ${think.x + 8} ${think.y + 18}`} />
         </g>
-        <text x={think.x} y={think.y + 66} className="svg-lbl" fontSize={15} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+        <Lbl x={think.x} y={think.y + 66} size={15} weight={700} anchor="middle" fill={VIOLET}>
           {L.think}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the act motor */}
@@ -104,9 +106,10 @@ function StepPure({ labels: L }: { labels: RbSeeThinkActLabels }) {
           ))}
           <circle cx={act.x} cy={act.y} r={11} fill="var(--panel)" stroke={ACC} strokeWidth={1.8} />
         </g>
-        <text x={act.x} y={act.y + 76} className="svg-lbl" fontSize={15} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={ACC}>
+        <Lbl x={act.x} y={act.y + 76} size={15} weight={700} anchor="middle" fill={ACC}>
           {L.act}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the world — the ground they all act upon */}
@@ -225,9 +228,10 @@ function StepClosed({ labels: L, stepT }: { labels: RbSeeThinkActLabels; stepT: 
         </Lbl>
         <rect x={766} y={286} width={120} height={16} rx={8} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.2} />
         <rect x={768} y={288} width={Math.max(8, (barW / 200) * 116)} height={12} rx={6} fill={err > 0.4 ? DANGER : GREEN} />
-        <text x={825} y={332} className="svg-lbl" fontSize={17} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={err > 0.4 ? DANGER : GREEN}>
+        <Lbl x={825} y={332} size={17} weight={800} anchor="middle" fill={err > 0.4 ? DANGER : GREEN}>
           {`${(err * 100).toFixed(0)}%`}
-        </text>
+        
+            </Lbl>
         <Chip x={825} y={372} label={L.correction} color={CYAN} fontSize={10.5} h={24} w={110} />
       </motion.g>
 
@@ -235,9 +239,10 @@ function StepClosed({ labels: L, stepT }: { labels: RbSeeThinkActLabels; stepT: 
       <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.0, duration: 0.5 }}>
         <path d="M 250 478 a 12 12 0 1 1 -0.01 0" fill="none" stroke={GREEN} strokeWidth={1.8} />
         <path d="M 258 466 L 270 474 L 256 481 Z" fill={GREEN} />
-        <text x={290} y={478} className="svg-lbl" fontSize={12} textAnchor="start" dominantBaseline="middle" fill={GREEN}>
+        <Lbl x={290} y={478} size={12} anchor="start" fill={GREEN}>
           {L.closedLoop}
-        </text>
+        
+            </Lbl>
       </motion.g>
     </motion.g>
   );

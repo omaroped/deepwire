@@ -15,6 +15,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Note, Device } from "../shared";
+import { textDir } from "../typography";
 import type { GuidedSceneProps } from "../registry";
 import type { RbServiceLabels } from "./rb-service-labels";
 
@@ -116,9 +117,10 @@ function StepSplit({ labels: L }: { labels: RbServiceLabels }) {
       {/* the VS divider */}
       <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.9, ...EASE }} style={{ transformOrigin: "480px 310px" }}>
         <circle cx={480} cy={310} r={26} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />
-        <text x={480} y={311} className="svg-lbl" fontSize={13} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={ACC}>
+        <Lbl x={480} y={311} size={13} weight={800} anchor="middle" fill={ACC}>
           VS
-        </text>
+        
+            </Lbl>
       </motion.g>
     </motion.g>
   );
@@ -187,6 +189,7 @@ function StepHome({ labels: L }: { labels: RbServiceLabels }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.4, duration: 0.5 }}
+          style={{ direction: textDir(L.homeCounterVal), unicodeBidi: "isolate" }}
         >
           {L.homeCounterVal}
         </motion.text>

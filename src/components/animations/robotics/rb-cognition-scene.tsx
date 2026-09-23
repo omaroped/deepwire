@@ -371,9 +371,10 @@ function StepTree({ labels: L }: { labels: RbCognitionLabels }) {
       {/* root */}
       <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <circle cx={480} cy={186} r={22} fill="var(--card)" stroke={ACC} strokeWidth={2.4} />
-        <text x={480} y={187} className="svg-lbl" fontSize={11} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={ACC}>
+        <Lbl x={480} y={187} size={11} weight={800} anchor="middle" fill={ACC}>
           {L.root}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* edges from root to the two pills */}
@@ -385,16 +386,18 @@ function StepTree({ labels: L }: { labels: RbCognitionLabels }) {
       {/* the sequence pill */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.75, duration: 0.4 }}>
         <rect x={220} y={258} width={120} height={26} rx={13} fill="var(--card)" stroke={VIOLET} strokeWidth={2} />
-        <text x={280} y={271} className="svg-lbl" fontSize={11} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+        <Lbl x={280} y={271} size={11} weight={700} anchor="middle" fill={VIOLET}>
           {L.sequence}
-        </text>
+        
+            </Lbl>
       </motion.g>
       {/* the selector pill */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.05, duration: 0.4 }}>
         <rect x={580} y={258} width={120} height={26} rx={13} fill="var(--card)" stroke={DANGER} strokeWidth={2} />
-        <text x={640} y={271} className="svg-lbl" fontSize={11} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={DANGER}>
+        <Lbl x={640} y={271} size={11} weight={700} anchor="middle" fill={DANGER}>
           {L.selector}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* sequence children — the tick flows left to right */}
@@ -410,12 +413,14 @@ function StepTree({ labels: L }: { labels: RbCognitionLabels }) {
         ].map((n, i) => (
           <motion.g key={n.cx} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.95 + i * 0.18, ...EASE }}>
             <rect x={n.cx - 65} y={306} width={130} height={64} rx={10} fill="var(--card)" stroke={n.c} strokeWidth={2} />
-            <text x={n.cx} y={330} className="svg-lbl" fontSize={10.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={n.c}>
+            <Lbl x={n.cx} y={330} size={10.5} weight={700} anchor="middle" fill={n.c}>
               {n.title}
-            </text>
-            <text x={n.cx} y={350} className="svg-lbl" fontSize={9.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+            
+            </Lbl>
+            <Lbl x={n.cx} y={350} size={9.5} anchor="middle" fill="var(--ink-2)">
               {n.sub}
-            </text>
+            
+            </Lbl>
           </motion.g>
         ))}
       </motion.g>
@@ -424,12 +429,14 @@ function StepTree({ labels: L }: { labels: RbCognitionLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.4 }}>
         <line x1={640} y1={284} x2={640} y2={306} stroke="var(--ink-3)" strokeWidth={1.6} />
         <rect x={575} y={306} width={130} height={64} rx={10} fill="var(--card)" stroke={DANGER} strokeWidth={2} />
-        <text x={640} y={330} className="svg-lbl" fontSize={10.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={DANGER}>
+        <Lbl x={640} y={330} size={10.5} weight={700} anchor="middle" fill={DANGER}>
           {L.actStop}
-        </text>
-        <text x={640} y={350} className="svg-lbl" fontSize={9.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        
+            </Lbl>
+        <Lbl x={640} y={350} size={9.5} anchor="middle" fill="var(--ink-2)">
           {L.action}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the failure path — condition fails → fallback fires */}

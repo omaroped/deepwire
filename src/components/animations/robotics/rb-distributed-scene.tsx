@@ -99,9 +99,10 @@ function StepTooBig({ labels: L }: { labels: RbDistributedLabels }) {
         <Lbl x={245} y={208} size={11} fill="var(--ink-2)">
           timer
         </Lbl>
-        <text x={245} y={244} className="svg-lbl" fontSize={26} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={DANGER}>
+        <Lbl x={245} y={244} size={26} weight={800} anchor="middle" fill={DANGER}>
           00:00
-        </text>
+        
+            </Lbl>
         <Lbl x={245} y={276} size={9.5} fill={DANGER}>
           {L.timerOut}
         </Lbl>
@@ -287,9 +288,10 @@ function StepSwarm({ labels: L }: { labels: RbDistributedLabels }) {
               <path d={`M 166 ${r.y + 2} L 174 ${r.y + 6} L 166 ${r.y + 10}`} />
             </g>
           ) : null}
-          <text x={250} y={r.y + 1} className="svg-lbl" fontSize={12} fontWeight={600} textAnchor="middle" dominantBaseline="middle" fill={r.c}>
+          <Lbl x={250} y={r.y + 1} size={12} weight={600} anchor="middle" fill={r.c}>
             {r.t}
-          </text>
+          
+            </Lbl>
         </motion.g>
       ))}
 
@@ -368,9 +370,10 @@ function StepConsensus({ labels: L }: { labels: RbDistributedLabels }) {
             transition={{ delay: 1.4 + i * 0.1, duration: 1.2, times: [0, 0.5, 1] }}
           >
             <circle cx={b.x + 24} cy={b.y - 22} r={11} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.4} />
-            <text x={b.x + 24} y={b.y - 21} className="svg-lbl" fontSize={11} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+            <Lbl x={b.x + 24} y={b.y - 21} size={11} weight={800} anchor="middle" fill="var(--ink-2)">
               {b.v}
-            </text>
+            
+            </Lbl>
           </motion.g>
         </motion.g>
       ))}

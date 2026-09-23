@@ -40,9 +40,10 @@ function NodeBox({ x, y, t, c, label }: { x: number; y: number; t: string; c: st
   return (
     <g>
       <rect x={x - 62} y={y - 30} width={124} height={60} rx={12} fill="var(--card)" stroke={c} strokeWidth={2.2} />
-      <text x={x} y={y + 1} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={c}>
+      <Lbl x={x} y={y + 1} size={12.5} weight={700} anchor="middle" fill={c}>
         {label}
-      </text>
+      
+            </Lbl>
     </g>
   );
 }
@@ -162,9 +163,10 @@ function StepTopics({ labels: L }: { labels: RbMiddlewareLabels }) {
           {/* publisher on the left above */}
           <g>
             <rect x={330} y={ch.y - 78} width={130} height={44} rx={10} fill="var(--card)" stroke={ch.pubC} strokeWidth={2} />
-            <text x={395} y={ch.y - 56} className="svg-lbl" fontSize={11.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={ch.pubC}>
+            <Lbl x={395} y={ch.y - 56} size={11.5} weight={700} anchor="middle" fill={ch.pubC}>
               {ch.pub}
-            </text>
+            
+            </Lbl>
             <path d={`M 395 ${ch.y - 34} L 395 ${ch.y - 14}`} stroke={ch.pubC} strokeWidth={1.8} strokeDasharray="4 4" />
             <path d={`M 389 ${ch.y - 18} L 395 ${ch.y - 8} L 401 ${ch.y - 18}`} fill="none" stroke={ch.pubC} strokeWidth={1.8} />
             <Lbl x={452} y={ch.y - 56} size={9.5} fill={ch.pubC}>
@@ -175,21 +177,24 @@ function StepTopics({ labels: L }: { labels: RbMiddlewareLabels }) {
           {ch.subs.map((s) => (
             <g key={s.t}>
               <rect x={620} y={ch.y + 22} width={130} height={54} rx={10} fill="var(--card)" stroke={s.c} strokeWidth={2} />
-              <text x={685} y={ch.y + 42} className="svg-lbl" fontSize={11.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={s.c}>
+              <Lbl x={685} y={ch.y + 42} size={11.5} weight={700} anchor="middle" fill={s.c}>
                 {s.t}
-              </text>
-              <text x={685} y={ch.y + 62} className="svg-lbl" fontSize={9.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+              
+            </Lbl>
+              <Lbl x={685} y={ch.y + 62} size={9.5} anchor="middle" fill="var(--ink-2)">
                 {L.subscribe}
-              </text>
+              
+            </Lbl>
               <path d={`M 685 ${ch.y + 22} L 685 ${ch.y + 6}`} stroke={s.c} strokeWidth={1.8} strokeDasharray="4 4" />
             </g>
           ))}
           {/* a typed message chip riding the bus */}
           <motion.g initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.0 + i * 0.3, duration: 0.9, ease: "linear" }}>
             <rect x={492} y={ch.y - 15} width={116} height={30} rx={8} fill="var(--card)" stroke={ch.c} strokeWidth={1.6} />
-            <text x={550} y={ch.y + 1} className="svg-lbl" fontSize={10.5} fontWeight={600} textAnchor="middle" dominantBaseline="middle" fill={ch.c}>
+            <Lbl x={550} y={ch.y + 1} size={10.5} weight={600} anchor="middle" fill={ch.c}>
               {ch.name === L.topicLidar ? "LaserScan" : ch.name === L.topicMap ? "OccupancyGrid" : "Twist"}
-            </text>
+            
+            </Lbl>
           </motion.g>
         </motion.g>
       ))}
@@ -209,9 +214,10 @@ function StepService({ labels: L }: { labels: RbMiddlewareLabels }) {
       {/* the navigation node (caller) */}
       <motion.g initial={{ opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={130} y={270} width={220} height={120} rx={14} fill="var(--card)" stroke={VIOLET} strokeWidth={2.2} />
-        <text x={240} y={304} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+        <Lbl x={240} y={304} size={13} weight={700} anchor="middle" fill={VIOLET}>
           {L.navNode}
-        </text>
+        
+            </Lbl>
         {/* the waiting clock */}
         <circle cx={240} cy={352} r={18} fill="none" stroke="var(--ink-3)" strokeWidth={1.6} />
         <line x1={240} y1={352} x2={240} y2={340} stroke="var(--ink-3)" strokeWidth={1.6} strokeLinecap="round" />
@@ -225,9 +231,10 @@ function StepService({ labels: L }: { labels: RbMiddlewareLabels }) {
         <path d="M 622 300 L 608 293 L 608 307 Z" fill={CYAN} />
         <motion.g initial={{ x: -60, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.8, duration: 1.0, ease: "linear" }}>
           <rect x={410} y={278} width={150} height={44} rx={10} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} className="dw-glow-net" />
-          <text x={485} y={300} className="svg-lbl" fontSize={11} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+          <Lbl x={485} y={300} size={11} weight={700} anchor="middle" fill={CYAN}>
             {L.request}
-          </text>
+          
+            </Lbl>
         </motion.g>
         <Lbl x={485} y={262} size={10} fill={CYAN}>
           /get_nearest_dock
@@ -241,9 +248,10 @@ function StepService({ labels: L }: { labels: RbMiddlewareLabels }) {
         <path d="M 338 360 L 352 353 L 352 367 Z" fill={GREEN} />
         <motion.g initial={{ x: 60, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 1.8, duration: 1.0, ease: "linear" }}>
           <rect x={410} y={338} width={150} height={44} rx={10} fill="var(--card)" stroke={GREEN} strokeWidth={1.8} className="dw-glow-green" />
-          <text x={485} y={360} className="svg-lbl" fontSize={11} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+          <Lbl x={485} y={360} size={11} weight={700} anchor="middle" fill={GREEN}>
             {L.reply}
-          </text>
+          
+            </Lbl>
         </motion.g>
         <Check x={485} y={408} size={17} color={GREEN} />
       </motion.g>
@@ -251,17 +259,19 @@ function StepService({ labels: L }: { labels: RbMiddlewareLabels }) {
       {/* the service server */}
       <motion.g initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2, ...EASE }}>
         <rect x={630} y={270} width={220} height={120} rx={14} fill="var(--card)" stroke={AMBER} strokeWidth={2.2} />
-        <text x={740} y={304} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={AMBER}>
+        <Lbl x={740} y={304} size={13} weight={700} anchor="middle" fill={AMBER}>
           {L.serviceNode}
-        </text>
+        
+            </Lbl>
         {/* the dock it knows */}
         <g>
           <rect x={700} y={326} width={80} height={34} rx={6} fill="var(--panel)" stroke={GREEN} strokeWidth={1.8} />
           <line x1={712} y1={332} x2={712} y2={354} stroke={GREEN} strokeWidth={1.6} />
           <line x1={768} y1={332} x2={768} y2={354} stroke={GREEN} strokeWidth={1.6} />
-          <text x={740} y={343} className="svg-lbl" fontSize={9.5} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+          <Lbl x={740} y={343} size={9.5} anchor="middle" fill={GREEN}>
             dock
-          </text>
+          
+            </Lbl>
         </g>
       </motion.g>
     </motion.g>
@@ -286,9 +296,10 @@ function StepSwap({ labels: L }: { labels: RbMiddlewareLabels }) {
       {/* the real lidar — sliding OUT (up, dimmed) */}
       <motion.g initial={{ opacity: 1, y: 0 }} animate={{ opacity: 0.28, y: -34 }} transition={{ delay: 0.7, duration: 0.8, ease: "easeIn" }}>
         <rect x={330} y={210} width={180} height={58} rx={12} fill="var(--card)" stroke={CYAN} strokeWidth={2} strokeDasharray="6 5" />
-        <text x={420} y={239} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+        <Lbl x={420} y={239} size={12} weight={700} anchor="middle" fill={CYAN}>
           {L.realLidar}
-        </text>
+        
+            </Lbl>
         {/* the lidar glyph */}
         <circle cx={480} cy={239} r={9} fill="var(--panel)" stroke={CYAN} strokeWidth={1.6} />
         <line x1={480} y1={239} x2={492} y2={231} stroke={CYAN} strokeWidth={1.4} />
@@ -297,9 +308,10 @@ function StepSwap({ labels: L }: { labels: RbMiddlewareLabels }) {
       {/* the simulator — sliding IN */}
       <motion.g initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, duration: 0.8, ease: "easeOut" }}>
         <rect x={330} y={252} width={180} height={58} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={2.4} />
-        <text x={398} y={281} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={AMBER}>
+        <Lbl x={398} y={281} size={12} weight={700} anchor="middle" fill={AMBER}>
           {L.simLidar}
-        </text>
+        
+            </Lbl>
         {/* the sim glyph: a screen with waves */}
         <rect x={456} y={266} width={40} height={30} rx={4} fill="var(--panel)" stroke={AMBER} strokeWidth={1.6} />
         <path d="M 462 284 q 7 -9 14 0 q 7 9 14 0" fill="none" stroke={AMBER} strokeWidth={1.4} />
@@ -314,9 +326,10 @@ function StepSwap({ labels: L }: { labels: RbMiddlewareLabels }) {
         {[{ x: 380, t: L.perceptionNode, c: GREEN }, { x: 660, t: L.planningNode, c: VIOLET }].map((s) => (
           <g key={s.t}>
             <rect x={s.x - 85} y={380} width={170} height={54} rx={12} fill="var(--card)" stroke={s.c} strokeWidth={2} />
-            <text x={s.x} y={407} className="svg-lbl" fontSize={11.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={s.c}>
+            <Lbl x={s.x} y={407} size={11.5} weight={700} anchor="middle" fill={s.c}>
               {s.t}
-            </text>
+            
+            </Lbl>
             <line x1={s.x} y1={380} x2={s.x} y2={300} stroke={s.c} strokeWidth={1.8} strokeDasharray="4 5" opacity={0.7} />
             <circle cx={s.x} cy={300} r={4} fill={s.c} />
             <Check x={s.x + 70} y={372} size={15} color={GREEN} />

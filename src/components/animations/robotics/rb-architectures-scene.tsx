@@ -135,12 +135,14 @@ function StepNOS({ labels: L, placeLabels }: { labels: RbArchitecturesLabels; pl
           </Lbl>
           {/* the independent OS box, firmly bounded */}
           <rect x={p.x - 76} y={p.y - 42} width={152} height={72} rx={10} fill="var(--panel)" stroke={p.c} strokeWidth={2} />
-          <text x={p.x} y={p.y - 14} className="svg-lbl" fontSize={12} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={p.c}>
+          <Lbl x={p.x} y={p.y - 14} size={12} weight={800} anchor="middle" fill={p.c}>
             OS-{i + 1}
-          </text>
-          <text x={p.x} y={p.y + 8} className="svg-lbl" fontSize={9.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+          
+            </Lbl>
+          <Lbl x={p.x} y={p.y + 8} size={9.5} anchor="middle" fill="var(--ink-2)">
             {L.ownOS}
-          </text>
+          
+            </Lbl>
         </motion.g>
       ))}
 
@@ -168,7 +170,7 @@ function StepNOS({ labels: L, placeLabels }: { labels: RbArchitecturesLabels; pl
 function StepDOS({ labels: L, placeLabels }: { labels: RbArchitecturesLabels; placeLabels: string[] }) {
   /* one big OS band across all three; a process migrates */
   const bandY = 278;
-  const procPath = "M 190 314 L 480 314 L 770 314";
+  const procPath = "M 190 326 L 480 326 L 770 326"; /* Q3.7: below the band label (bbox clearance) */
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
@@ -189,18 +191,20 @@ function StepDOS({ labels: L, placeLabels }: { labels: RbArchitecturesLabels; pl
       <motion.g initial={{ opacity: 0, scaleX: 0.3 }} animate={{ opacity: 1, scaleX: 1 }} transition={{ delay: 0.7, duration: 0.8, ease: "easeOut" }} style={{ transformOrigin: "480px 314px" }}>
         <rect x={90} y={bandY} width={780} height={72} rx={14} fill={GREEN} opacity={0.1} />
         <rect x={90} y={bandY} width={780} height={72} rx={14} fill="none" stroke={GREEN} strokeWidth={2.4} />
-        <text x={480} y={bandY + 26} className="svg-lbl" fontSize={13} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+        <Lbl x={480} y={bandY + 26} size={13} weight={800} anchor="middle" fill={GREEN}>
           {L.oneLogicalOS}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* a process migrating across machines */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.4 }}>
         <g>
           <rect x={-20} y={-11} width={40} height={22} rx={6} fill="var(--card)" stroke={VIOLET} strokeWidth={1.8} />
-          <text x={0} y={1} className="svg-lbl" fontSize={9.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+          <Lbl x={0} y={1} size={9.5} weight={700} anchor="middle" fill={VIOLET}>
             proc
-          </text>
+          
+            </Lbl>
           <animateMotion dur="5s" repeatCount="indefinite" path={procPath} />
         </g>
         <Lbl x={480} y={382} size={10.5} fill={VIOLET}>
@@ -249,9 +253,10 @@ function StepClientServer({ labels: L }: { labels: RbArchitecturesLabels }) {
         {services.map((sv, i) => (
           <motion.g key={sv.name} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6 + i * 0.22, ...EASE }}>
             <rect x={280} y={sv.y - 20} width={200} height={40} rx={9} fill="var(--panel)" stroke={sv.c} strokeWidth={1.6} />
-            <text x={380} y={sv.y + 1} className="svg-lbl" fontSize={11.5} fontWeight={600} textAnchor="middle" dominantBaseline="middle" fill={sv.c}>
+            <Lbl x={380} y={sv.y + 1} size={11.5} weight={600} anchor="middle" fill={sv.c}>
               {sv.name}
-            </text>
+            
+            </Lbl>
           </motion.g>
         ))}
       </motion.g>
@@ -302,12 +307,14 @@ function StepSubsumption({ labels: L }: { labels: RbArchitecturesLabels }) {
       {layers.map((ly, i) => (
         <motion.g key={ly.t} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.25, ...EASE }}>
           <rect x={220} y={ly.y - 32} width={420} height={64} rx={12} fill="var(--card)" stroke={ly.c} strokeWidth={2.2} />
-          <text x={430} y={ly.y - 6} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={ly.c}>
+          <Lbl x={430} y={ly.y - 6} size={13} weight={700} anchor="middle" fill={ly.c}>
             {ly.t}
-          </text>
-          <text x={430} y={ly.y + 16} className="svg-lbl" fontSize={9.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+          
+            </Lbl>
+          <Lbl x={430} y={ly.y + 16} size={9.5} anchor="middle" fill="var(--ink-2)">
             {ly.note}
-          </text>
+          
+            </Lbl>
           {/* the suppression arrow from the layer above — box center to box center */}
           {i > 0 ? (
             <motion.path

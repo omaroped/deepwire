@@ -97,9 +97,10 @@ function StepQuestion({ labels: L }: { labels: RbLocalizationLabels }) {
       {/* the linking question */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.5 }}>
         <line x1={480} y1={300} x2={480} y2={340} stroke={ACC} strokeWidth={2} strokeDasharray="4 6" />
-        <text x={530} y={320} className="svg-lbl" fontSize={26} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={ACC}>
+        <Lbl x={530} y={320} size={26} weight={800} anchor="middle" fill={ACC}>
           ?
-        </text>
+        
+            </Lbl>
       </motion.g>
     </motion.g>
   );
@@ -314,9 +315,10 @@ function StepAmcl({ labels: L }: { labels: RbLocalizationLabels }) {
         <Chip x={480} y={276} label={L.amclChip} color={ACC} fontSize={15} h={32} w={110} />
         {/* the live estimate readout — a pose triple */}
         <rect x={410} y={300} width={140} height={54} rx={8} fill="var(--panel)" />
-        <text x={480} y={318} className="svg-lbl" fontSize={11} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        <Lbl x={480} y={318} size={11} anchor="middle" fill="var(--ink-2)">
           {L.liveEstimate}
-        </text>
+        
+            </Lbl>
         <text x={480} y={340} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN} style={{ fontVariantNumeric: "tabular-nums" }}>
           x 4.2 · y 7.8 · θ 12°
         </text>

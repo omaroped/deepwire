@@ -65,9 +65,10 @@ function SensorPanel({ x, y, label, color, children }: { x: number; y: number; l
     <g>
       <rect x={x} y={y} width={160} height={150} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
       {children}
-      <text x={x + 80} y={y + 134} className="svg-lbl" fontSize={11} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={color}>
+      <Lbl x={x + 80} y={y + 134} size={11} weight={700} anchor="middle" fill={color}>
         {label}
-      </text>
+      
+            </Lbl>
     </g>
   );
 }
@@ -191,14 +192,16 @@ function StepBlindness({ labels: L }: { labels: RbPerceptionLabels }) {
           <Chip x={220} y={r.y + 6} label={r.eye} color={r.c} fontSize={11.5} h={26} w={130} />
           {/* power column */}
           <path d={`M 340 ${r.y + 6} l 14 -7 l 0 14 Z`} fill={GREEN} />
-          <text x={368} y={r.y + 7} className="svg-lbl" fontSize={12} dominantBaseline="middle" fill="var(--ink-2)">
+          <Lbl x={368} y={r.y + 7} size={12} anchor="start" fill="var(--ink-2)">
             {r.power}
-          </text>
+          
+            </Lbl>
           {/* blindness column */}
           <path d={`M 620 ${r.y + 6} l 14 -7 l 0 14 Z`} fill="var(--danger)" transform={`rotate(180 627 ${r.y + 6})`} />
-          <text x={648} y={r.y + 7} className="svg-lbl" fontSize={12} dominantBaseline="middle" fill="var(--ink-2)">
+          <Lbl x={648} y={r.y + 7} size={12} anchor="start" fill="var(--ink-2)">
             {r.blind}
-          </text>
+          
+            </Lbl>
         </motion.g>
       ))}
 
@@ -294,9 +297,10 @@ function StepFusion({ labels: L }: { labels: RbPerceptionLabels }) {
         ))}
         {/* the Kalman box */}
         <rect x={440} y={270} width={130} height={60} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
-        <text x={505} y={302} className="svg-lbl" fontSize={12.5} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+        <Lbl x={505} y={302} size={12.5} weight={800} anchor="middle" fill={GREEN}>
           {L.kalman}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* scattered pre-fusion points (left of the wall) */}

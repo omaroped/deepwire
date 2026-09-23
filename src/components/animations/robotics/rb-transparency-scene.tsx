@@ -76,9 +76,10 @@ function StepScatter({ labels: L }: { labels: RbTransparencyLabels }) {
           </Lbl>
           {/* the node inside */}
           <rect x={m.x - 72} y={m.y - 26} width={144} height={52} rx={10} fill="var(--panel)" stroke={m.c} strokeWidth={2} />
-          <text x={m.x} y={m.y + 2} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={m.c}>
+          <Lbl x={m.x} y={m.y + 2} size={12} weight={700} anchor="middle" fill={m.c}>
             {m.node}
-          </text>
+          
+            </Lbl>
           {/* machine address chip */}
           <Chip x={m.x} y={m.y + 90} label={i === 0 ? "10.0.0.2" : i === 1 ? "10.0.0.5" : "203.0.113.9"} color="var(--ink-3)" fontSize={10} h={22} w={100} />
         </motion.g>
@@ -98,13 +99,15 @@ function StepAccess({ labels: L }: { labels: RbTransparencyLabels }) {
         {label}
       </Lbl>
       <rect x={x - 150} y={266} width={300} height={44} rx={10} fill="var(--panel)" />
-      <text x={x} y={289} className="svg-lbl" fontSize={14} fontWeight={600} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+      <Lbl x={x} y={289} size={14} weight={600} anchor="middle" fill="var(--stage-ink)">
         {code}
-      </text>
+      
+            </Lbl>
       <rect x={x - 110} y={324} width={220} height={30} rx={8} fill={c} opacity={0.12} />
-      <text x={x} y={340} className="svg-lbl" fontSize={11} textAnchor="middle" dominantBaseline="middle" fill={c}>
+      <Lbl x={x} y={340} size={11} anchor="middle" fill={c}>
         returns 42
-      </text>
+      
+            </Lbl>
     </g>
   );
   return (
@@ -193,9 +196,10 @@ function StepLocation({ labels: L }: { labels: RbTransparencyLabels }) {
       {/* the program above using names only */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.4, duration: 0.5 }}>
         <rect x={330} y={410} width={300} height={56} rx={12} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1.6} />
-        <text x={480} y={440} className="svg-lbl" fontSize={13} fontWeight={600} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={480} y={440} size={13} weight={600} anchor="middle" fill="var(--stage-ink)">
           read("/lidar")
-        </text>
+        
+            </Lbl>
       </motion.g>
     </motion.g>
   );
@@ -215,20 +219,23 @@ function StepBackstage({ labels: L }: { labels: RbTransparencyLabels }) {
       {/* the caller */}
       <motion.g initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={130} y={270} width={170} height={80} rx={12} fill="var(--card)" stroke={CYAN} strokeWidth={2.2} />
-        <text x={215} y={312} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+        <Lbl x={215} y={312} size={12.5} weight={700} anchor="middle" fill={CYAN}>
           {L.localCall}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* marshal box */}
       <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.55, ...EASE }} style={{ transformOrigin: "360px 310px" }}>
         <rect x={320} y={276} width={100} height={68} rx={10} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <text x={370} y={302} className="svg-lbl" fontSize={10.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={AMBER}>
+        <Lbl x={370} y={302} size={10.5} weight={700} anchor="middle" fill={AMBER}>
           {L.marshal}
-        </text>
-        <text x={370} y={322} className="svg-lbl" fontSize={9.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        
+            </Lbl>
+        <Lbl x={370} y={322} size={9.5} anchor="middle" fill="var(--ink-2)">
           0x7B 0x22 …
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the byte stream crossing the network */}
@@ -247,12 +254,14 @@ function StepBackstage({ labels: L }: { labels: RbTransparencyLabels }) {
       {/* unmarshal box */}
       <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.5, ...EASE }} style={{ transformOrigin: "680px 310px" }}>
         <rect x={620} y={276} width={100} height={68} rx={10} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
-        <text x={670} y={302} className="svg-lbl" fontSize={10.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+        <Lbl x={670} y={302} size={10.5} weight={700} anchor="middle" fill={GREEN}>
           {L.unmarshal}
-        </text>
-        <text x={670} y={322} className="svg-lbl" fontSize={9.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        
+            </Lbl>
+        <Lbl x={670} y={322} size={9.5} anchor="middle" fill="var(--ink-2)">
           {`{value: 42}`}
-        </text>
+        
+            </Lbl>
       </motion.g>
 
       {/* the far node */}
@@ -319,18 +328,20 @@ function StepLimits({ labels: L }: { labels: RbTransparencyLabels }) {
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, ...EASE }}>
         <rect x={280} y={250} width={400} height={120} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
         <rect x={310} y={272} width={340} height={42} rx={10} fill="var(--panel)" />
-        <text x={480} y={294} className="svg-lbl" fontSize={13} fontWeight={600} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={480} y={294} size={13} weight={600} anchor="middle" fill="var(--stage-ink)">
           read("/lidar")
-        </text>
+        
+            </Lbl>
         {/* spinner (opacity pulse) then the error */}
         <motion.g initial={{ opacity: 0.9 }} animate={{ opacity: [0.9, 0.2, 0.9] }} transition={{ delay: 0.9, duration: 0.8, repeat: 2, ease: "easeInOut" }}>
           <path d="M 452 342 a 14 14 0 1 1 14 14" fill="none" stroke={AMBER} strokeWidth={2.4} strokeLinecap="round" />
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.6, duration: 0.3 }}>
           <Cross x={508} y={340} size={19} />
-          <text x={580} y={342} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={DANGER}>
+          <Lbl x={580} y={342} size={12} weight={700} anchor="middle" fill={DANGER}>
             TimeoutError
-          </text>
+          
+            </Lbl>
         </motion.g>
       </motion.g>
 

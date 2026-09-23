@@ -774,13 +774,9 @@ export function DimLine({
       {tick(x2, y2)}
       {label ? (
         horizontal ? (
-          <text x={mx} y={my - 8} className="svg-lbl" fontSize={12} textAnchor="middle" fill={color} stroke="none">
-            {label}
-          </text>
+          <MixedLbl x={mx} y={my - 8} size={12} fill={color} anchor="middle" text={label} />
         ) : (
-          <text x={mx + 8} y={my + 4} className="svg-lbl" fontSize={12} textAnchor="start" fill={color} stroke="none">
-            {label}
-          </text>
+          <MixedLbl x={mx + 8} y={my + 4} size={12} anchor="middle" fill={color} text={label} />
         )
       ) : null}
     </g>

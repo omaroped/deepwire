@@ -263,9 +263,10 @@ function StepWhy({ labels }: { labels: Record<string, string> }) {
         <motion.g key={i} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + i * 0.15, ...EASE }}>
           <rect x={700} y={s.y} width={230} height={64} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} />
           {/* value top-left, unit top-right (M15: value and label never share a band) */}
-          <text x={716} y={s.y + 30} className="svg-lbl" fontSize={26} fontWeight={700} fill="var(--mod-robotics-text)">
+          <Lbl x={716} y={s.y + 30} size={26} weight={700} anchor="start" baseline="alphabetic" fill="var(--mod-robotics-text)">
             {s.v}
-          </text>
+          
+            </Lbl>
           <Lbl x={914} y={s.y + 26} size={12.5} fill="var(--ink-2)" anchor="end">
             {s.unit}
           </Lbl>

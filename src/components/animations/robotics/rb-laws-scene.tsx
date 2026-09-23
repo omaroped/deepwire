@@ -59,9 +59,10 @@ function StepStory({ labels: L }: { labels: RbLawsLabels }) {
       {/* the pulp cover */}
       <motion.g initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={170} y={150} width={250} height={330} rx={10} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={2.2} />
-        <text x={295} y={188} className="svg-lbl" fontSize={19} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={295} y={188} size={19} weight={800} anchor="middle" fill="var(--stage-ink)">
           Astounding
-        </text>
+        
+            </Lbl>
         <line x1={196} y1={204} x2={394} y2={204} stroke="var(--ink-3)" strokeWidth={1.2} />
         {/* retro planet art */}
         <circle cx={295} cy={300} r={52} fill="var(--panel)" stroke={ACC} strokeWidth={2} />
@@ -71,9 +72,10 @@ function StepStory({ labels: L }: { labels: RbLawsLabels }) {
         {/* the date that glows */}
         <motion.g initial={{ opacity: 0.4 }} animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 2.4, ease: "easeInOut" }}> {/* one-shot glow → hold (motion law: guided quiescence, D-022) */}
           <rect x={212} y={396} width={166} height={38} rx={8} fill={ACC} opacity={0.16} />
-          <text x={295} y={416} className="svg-lbl" fontSize={15} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={ACC}>
+          <Lbl x={295} y={416} size={15} weight={800} anchor="middle" fill={ACC}>
             {L.coverDate}
-          </text>
+          
+            </Lbl>
         </motion.g>
         <Lbl x={295} y={138} size={11.5} fill="var(--ink-2)">
           {L.magazine}
@@ -84,9 +86,10 @@ function StepStory({ labels: L }: { labels: RbLawsLabels }) {
       <motion.g initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, ...EASE }}>
         <rect x={530} y={168} width={280} height={292} rx={8} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.6} />
         <line x1={530} y1={168} x2={530} y2={460} stroke="var(--ink-3)" strokeWidth={1} opacity={0.4} />
-        <text x={670} y={212} className="svg-lbl" fontSize={21} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={670} y={212} size={21} weight={800} anchor="middle" fill="var(--stage-ink)">
           {L.storyTitle}
-        </text>
+        
+            </Lbl>
         <Lbl x={670} y={242} size={12.5} fill="var(--ink-2)">
           {L.author}
         </Lbl>
@@ -127,15 +130,18 @@ function StepLadder({ labels: L }: { labels: RbLawsLabels }) {
           <rect x={150} y={b.y} width={b.w} height={92} rx={12} fill="var(--card)" stroke={b.color} strokeWidth={2} />
           {/* rank badge — smaller each step down */}
           <circle cx={196} cy={b.y + 46} r={i === 0 ? 20 : i === 1 ? 17 : 14} fill={b.color} />
-          <text x={196} y={b.y + 47} className="svg-lbl" fontSize={i === 0 ? 18 : i === 1 ? 16 : 13} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill="var(--card)">
+          <Lbl x={196} y={b.y + 47} size={i === 0 ? 18 : i === 1 ? 16 : 13} weight={800} anchor="middle" fill="var(--card)">
             {b.n}
-          </text>
-          <text x={232} y={b.y + 32} className="svg-lbl" fontSize={15} fontWeight={700} textAnchor="start" dominantBaseline="middle" fill={b.color}>
+          
+            </Lbl>
+          <Lbl x={232} y={b.y + 32} size={15} weight={700} anchor="start" fill={b.color}>
             {b.title}
-          </text>
-          <text x={232} y={b.y + 62} className="svg-lbl" fontSize={12} textAnchor="start" dominantBaseline="middle" fill="var(--ink-2)">
+          
+            </Lbl>
+          <Lbl x={232} y={b.y + 62} size={12} anchor="start" fill="var(--ink-2)">
             {b.text}
-          </text>
+          
+            </Lbl>
         </motion.g>
       ))}
       {/* the cascade arrow — upward, higher prevails */}
@@ -167,23 +173,27 @@ function StepLoophole({ labels: L, stepT }: { labels: RbLawsLabels; stepT: numbe
       {/* the two opposing forces as cards (title + text line) */}
       <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={96} y={148} width={280} height={64} rx={10} fill="var(--card)" stroke={GREEN} strokeWidth={1.8} />
-        <text x={236} y={170} className="svg-lbl" fontSize={12.5} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={GREEN}>
+        <Lbl x={236} y={170} size={12.5} weight={800} anchor="middle" fill={GREEN}>
           {L.law2Title}
-        </text>
-        <text x={236} y={194} className="svg-lbl" fontSize={11} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        
+            </Lbl>
+        <Lbl x={236} y={194} size={11} anchor="middle" fill="var(--ink-2)">
           {L.law2Pull}
-        </text>
+        
+            </Lbl>
         <path d="M 376 196 C 430 240 480 270 540 288" fill="none" stroke={GREEN} strokeWidth={2} />
         <path d="M 552 292 L 536 282 L 544 296 Z" fill={GREEN} />
       </motion.g>
       <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, ...EASE }}>
         <rect x={584} y={148} width={280} height={64} rx={10} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} />
-        <text x={724} y={170} className="svg-lbl" fontSize={12.5} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={DANGER}>
+        <Lbl x={724} y={170} size={12.5} weight={800} anchor="middle" fill={DANGER}>
           {L.law3Title}
-        </text>
-        <text x={724} y={194} className="svg-lbl" fontSize={11} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)">
+        
+            </Lbl>
+        <Lbl x={724} y={194} size={11} anchor="middle" fill="var(--ink-2)">
           {L.law3Push}
-        </text>
+        
+            </Lbl>
         <path d="M 584 196 C 530 240 480 270 420 288" fill="none" stroke={DANGER} strokeWidth={2} />
         <path d="M 408 292 L 424 282 L 416 296 Z" fill={DANGER} />
       </motion.g>
@@ -305,9 +315,10 @@ function StepReality({ labels: L }: { labels: RbLawsLabels }) {
         <circle cx={700} cy={260} r={36} fill="var(--card)" stroke={DANGER} strokeWidth={2.4} />
         <circle cx={700} cy={260} r={25} fill={DANGER} />
         <circle cx={700} cy={260} r={25} fill="none" stroke="var(--stage-ink)" strokeWidth={1} opacity={0.25} />
-        <text x={700} y={322} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={DANGER}>
+        <Lbl x={700} y={322} size={12.5} weight={700} anchor="middle" fill={DANGER}>
           {L.estop}
-        </text>
+        
+            </Lbl>
       </motion.g>
       <Chip x={700} y={178} label={L.isoChip} color={ACC} fontSize={12} h={27} w={140} />
 

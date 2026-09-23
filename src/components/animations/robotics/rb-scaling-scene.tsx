@@ -73,13 +73,15 @@ function StepOne({ labels: L }: { labels: RbScalingLabels }) {
         {/* two nodes on the computer */}
         <rect x={540} y={262} width={190} height={86} rx={12} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1.8} />
         <rect x={560} y={278} width={70} height={52} rx={8} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
-        <text x={595} y={306} className="svg-lbl" fontSize={10.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+        <Lbl x={595} y={306} size={10.5} weight={700} anchor="middle" fill={CYAN}>
           node A
-        </text>
+        
+            </Lbl>
         <rect x={644} y={278} width={70} height={52} rx={8} fill="var(--card)" stroke={VIOLET} strokeWidth={1.8} />
-        <text x={679} y={306} className="svg-lbl" fontSize={10.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={VIOLET}>
+        <Lbl x={679} y={306} size={10.5} weight={700} anchor="middle" fill={VIOLET}>
           node B
-        </text>
+        
+            </Lbl>
         {/* calm message dots */}
         <circle r={4} fill={GREEN}>
           <animateMotion dur="2.8s" repeatCount="indefinite" path="M 420 300 C 480 300 510 292 556 296" />
@@ -244,9 +246,10 @@ function StepBandwidth({ labels: L }: { labels: RbScalingLabels }) {
         {cols.slice(0, 3).map((c, i) => (
           <motion.g key={c.x} initial={{ opacity: 0, scaleY: 0.5 }} animate={{ opacity: 1, scaleY: 1 }} transition={{ delay: 0.5 + i * 0.2, ...EASE }} style={{ transformOrigin: `${c.x}px 420px` }}>
             <rect x={c.x - c.w / 2} y={420 - (150 + i * 30)} width={c.w} height={150 + i * 30} rx={6} fill={DANGER} opacity={0.18} stroke={DANGER} strokeWidth={1.6} />
-            <text x={c.x} y={436} className="svg-lbl" fontSize={9.5} textAnchor="middle" fill="var(--ink-2)">
+            <Lbl x={c.x} y={436} size={9.5} anchor="middle" baseline="alphabetic" fill="var(--ink-2)">
               {`${(1.2 + i * 0.4).toFixed(1)} MB`}
-            </text>
+            
+            </Lbl>
           </motion.g>
         ))}
         <line x1={150} y1={420} x2={440} y2={420} stroke="var(--ink-3)" strokeWidth={2} />
@@ -270,9 +273,10 @@ function StepBandwidth({ labels: L }: { labels: RbScalingLabels }) {
         {cols.slice(3).map((c, i) => (
           <motion.g key={c.x} initial={{ opacity: 0, scaleY: 0.5 }} animate={{ opacity: 1, scaleY: 1 }} transition={{ delay: 1.3 + i * 0.2, ...EASE }} style={{ transformOrigin: `${c.x}px 420px` }}>
             <rect x={c.x - c.w / 2} y={420 - (44 + i * 10)} width={c.w} height={44 + i * 10} rx={5} fill={GREEN} opacity={0.25} stroke={GREEN} strokeWidth={1.6} />
-            <text x={c.x} y={436} className="svg-lbl" fontSize={9.5} textAnchor="middle" fill="var(--ink-2)">
+            <Lbl x={c.x} y={436} size={9.5} anchor="middle" baseline="alphabetic" fill="var(--ink-2)">
               {`${28 + i * 8} KB`}
-            </text>
+            
+            </Lbl>
           </motion.g>
         ))}
         <line x1={560} y1={420} x2={850} y2={420} stroke="var(--ink-3)" strokeWidth={2} />

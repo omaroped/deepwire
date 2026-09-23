@@ -38,9 +38,10 @@ function StepWord({ labels }: { labels: Record<string, string> }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2, ...EASE }} style={{ transformOrigin: "480px 200px" }}>
-        <text x={480} y={200} className="svg-lbl" fontSize={56} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)">
+        <Lbl x={480} y={200} size={56} weight={700} anchor="middle" fill="var(--stage-ink)">
           ROBOTA
-        </text>
+        
+            </Lbl>
       </motion.g>
       <Lbl x={480} y={262} size={17} fill="var(--ink-2)">
         {labels.wordMeaning}

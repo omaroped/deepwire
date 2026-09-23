@@ -104,11 +104,18 @@ else ok("network lab mounts via lazy stack (" + labSvg + " svgs)");
 await page.goto(BASE + "/", { waitUntil: "networkidle" });
 await page.waitForTimeout(600);
 const themeBefore = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
-await page.locator('button[aria-pressed]').first().click();
-await page.waitForTimeout(500);
-const themeAfter = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
-if (themeBefore === themeAfter) fail("theme toggle dead (" + themeBefore + ")");
-else ok("Paper/Terminal toggle works (" + themeBefore + " → " + themeAfter + ")");
+/* Q1.1 moved PauseButton ahead of the theme toggle in the header row, so
+   the FIRST aria-pressed button is pause, not theme — target the theme
+   toggle by its Sun/Moon lucide glyph instead (language-independent). */
+const themeBtn = page.locator('button[aria-pressed]:has(svg[class*="lucide-sun"], svg[class*="lucide-moon"])').first();
+if ((await themeBtn.count()) === 0) fail("theme toggle button not found in header");
+else {
+  await themeBtn.click();
+  await page.waitForTimeout(500);
+  const themeAfter = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
+  if (themeBefore === themeAfter) fail("theme toggle dead (" + themeBefore + ")");
+  else ok("Paper/Terminal toggle works (" + themeBefore + " → " + themeAfter + ")");
+}
 
 /* hydration mismatch surface: React 19 logs warnings to console.error */
 const hydration = consoleErrors.filter((e) => /hydrat|did not match/i.test(e));

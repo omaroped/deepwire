@@ -45,13 +45,26 @@ jobs:
       - name: Install
         run: bun install --frozen-lockfile
 
+      # The runner image's preinstalled Playwright browsers drift from the
+      # version the lockfile pins (headless-shell build mismatch broke the
+      # detectors on every run since the runner image update). Install
+      # explicitly, cached on the lockfile like the ci.yml jobs (S143).
+      - name: Cache Playwright browsers
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0 (S141 pin)
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+
+      - name: Install Playwright Chromium
+        run: bunx playwright install --with-deps chromium
+
       - name: Build production
         run: bun run build
 
       - name: Start server
         run: |
           PORT=3100 nohup bun .next/standalone/server.js > server.log 2>&1 &
-          for i in $(seq 1 60); do
+          for _ in $(seq 1 60); do
             curl -sf http://localhost:3100/ > /dev/null && break
             sleep 1
           done
@@ -102,13 +115,16 @@ jobs:
             | sort -u > touched-concepts.txt || true
           wc -l touched-concepts.txt
 
+      - name: Install Playwright Chromium
+        run: bunx playwright install --with-deps chromium
+
       - name: Build production
         run: bun run build
 
       - name: Start server
         run: |
           PORT=3100 nohup bun .next/standalone/server.js > server.log 2>&1 &
-          for i in $(seq 1 60); do
+          for _ in $(seq 1 60); do
             curl -sf http://localhost:3100/ > /dev/null && break
             sleep 1
           done

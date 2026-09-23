@@ -36,7 +36,12 @@ const arg = (name, dflt) => {
 const hasFlag = (name) => args.includes(`--${name}`);
 const fixture = arg("fixture", null);
 const conceptsArg = arg("concepts", fixture ? [] : ["ip-address", "rb-origins", "py-lists"]);
-const CONCEPTS = fixture ? [] : conceptsArg === "all" ? CONTENT_CONCEPT_IDS : conceptsArg.split(",");
+const shard = arg("shard", null); // "i/n" — split the catalog into n even shards
+let CONCEPTS = fixture ? [] : conceptsArg === "all" ? CONTENT_CONCEPT_IDS : conceptsArg.split(",");
+if (shard) {
+  const [i, n] = shard.split("/").map(Number);
+  CONCEPTS = CONTENT_CONCEPT_IDS.filter((_, idx) => idx % n === i);
+}
 const VPS = String(arg("vp", "1440")).split(",").map(Number);
 const STEPS = String(arg("steps", "1,2,3,4,5")).split(",").map(Number);
 const CHECKS = String(arg("checks", "clip,overlap")).split(",");

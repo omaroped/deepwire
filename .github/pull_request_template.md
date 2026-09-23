@@ -3,6 +3,17 @@
 > Title MUST match `^(feat|fix|docs|diet|gates|ci|perf|content|chore|test)(\(.+\))?: S\d+(a|b)?: .+`
 > (conventional type + step id, imperative, ≤ 72 chars, no trailing period).
 
+## Screenshots (AR/EN × 390px + 1440px) — REQUIRED when src/components/** changed
+
+> Enforced by the `visual-truth / evidence-rule` job (Q2.9, AGENT-RULES R5.1).
+> Attach contact sheets (`bun run review:sheet <concept>`) or link the CI
+> `review-sheets` artifact. State what a learner sees differently.
+
+- [ ] AR 390px:
+- [ ] EN 390px:
+- [ ] AR 1440px:
+- [ ] EN 1440px:
+
 ## Gates run (tick what ran; `gates:fast` is the floor, `gates:full` at wave exits)
 
 - [ ] `bun run lint` + `bun run typecheck`

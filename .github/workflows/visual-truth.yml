@@ -1,0 +1,126 @@
+# Q2.8 — the visual-truth CI job: the gates see what a learner sees.
+#
+# Runs the Q2.2–Q2.7 detectors (clip / overlap / occlusion / chrome /
+# textsize / bidi) over the guided catalog in 4 shards, enforces the
+# committed ratchets (tighten-only, R16.3), and — for PRs touching
+# scene/UI code — uploads fresh contact sheets as artifacts so the
+# Inspector can review pixels without a local checkout.
+name: visual-truth
+
+on:
+  pull_request:
+    paths:
+      - "src/components/**"
+      - "src/app/**"
+      - "src/content/**"
+      - "scripts/visual-truth.mjs"
+  push:
+    branches: [main]
+    paths:
+      - "src/components/**"
+      - "src/app/**"
+      - "src/content/**"
+      - "scripts/visual-truth.mjs"
+  workflow_dispatch:
+
+concurrency:
+  group: visual-truth-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  detectors:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["0/4", "1/4", "2/4", "3/4"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (S141 pin)
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0 (S141 pin)
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Build production
+        run: bun run build
+
+      - name: Start server
+        run: |
+          PORT=3100 nohup bun .next/standalone/server.js > server.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:3100/ > /dev/null && break
+            sleep 1
+          done
+          curl -sf http://localhost:3100/ > /dev/null || (cat server.log && exit 1)
+
+      - name: Run detectors (shard ${{ matrix.shard }})
+        run: |
+          bun scripts/visual-truth.mjs \
+            --concepts all --shard "${{ matrix.shard }}" \
+            --vp 1440,390 --checks clip,overlap,occlusion,chrome,bidi \
+            --ratchet tests/visual-truth-baseline-1440.json \
+            --report "docs/evidence/visual-truth/${{ matrix.shard }}"
+
+      - name: Upload findings
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: visual-truth-${{ matrix.shard }}
+          path: docs/evidence/visual-truth/
+
+  evidence-rule:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (S141 pin)
+        with:
+          fetch-depth: 0
+      - name: PR must carry the Screenshots section when components change
+        run: node scripts/pr-evidence-check.mjs "${{ github.event.pull_request.base.sha }}" "${{ github.sha }}"
+
+  sheets:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (S141 pin)
+        with:
+          fetch-depth: 0
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0 (S141 pin)
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Derive touched concepts from changed scene files
+        run: |
+          git diff --name-only "${{ github.event.pull_request.base.sha }}" "${{ github.sha }}" \
+            | grep -oP 'src/components/animations/[a-z]+/\K[a-z0-9-]+(?=-scene|-ambient)' \
+            | sort -u > touched-concepts.txt || true
+          wc -l touched-concepts.txt
+
+      - name: Build production
+        run: bun run build
+
+      - name: Start server
+        run: |
+          PORT=3100 nohup bun .next/standalone/server.js > server.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:3100/ > /dev/null && break
+            sleep 1
+          done
+
+      - name: Render contact sheets for touched concepts
+        run: |
+          CONCEPTS=$(paste -sd, touched-concepts.txt)
+          [ -n "$CONCEPTS" ] && DW_BASE=http://localhost:3100 DW_SHEET_OUT=docs/evidence/sheets-pr bun scripts/review-sheet.mjs "$CONCEPTS" || echo "no touched concepts"
+
+      - name: Upload sheets
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: review-sheets
+          path: docs/evidence/sheets-pr/

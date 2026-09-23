@@ -28,7 +28,7 @@ export const drTypes: BilingualConcept = {
       { term: "Payload", ar: "الحمولة", definition: "كل ما تحمله الطائرة فوق وزنها الأساسي من كاميرا أو أدوية أو طرود أو مواد رشّ." },
     ],
     realWorld: [
-      "طائرات مسيرة من نوع الجناح الثابت ببطاريات Tattu بسعة 22000mAh وست خلايا بقيت في الجو بين 60 و80 ساعة متواصلة — رقم يكشف كم يمنح الجناح من زمن طيران.",
+      "طائرات مسيرة من نوع الجناح الثابت ببطاريات Tattu بسعة 22000mAh وست خلايا تبقى في الجو ساعات طويلة متواصلة — الجناح يمنح زمن طيران ممتدًا.",
       "الطائرة الأمريكية MQ-9 Reaper من عائلة الجناح الثابت وذيلها على شكل V، وهي من أشهر الطائرات المسيرة في العالم وأفضلها بحسب المدرّب.",
       "موقع GrabCAD يستضيف مكتبة تضم نحو 14 مليون تصميم هندسي، ومنها آلاف تصاميم الطائرات المسيرة الجاهزة للاطلاع والاستفادة.",
     ],
@@ -54,7 +54,7 @@ export const drTypes: BilingualConcept = {
       { term: "Payload", ar: "Payload", definition: "Everything the aircraft carries beyond its own base weight: camera, medicine, parcels or spray." },
     ],
     realWorld: [
-      "Fixed-wing drones running Tattu batteries of 22000mAh across six cells have stayed airborne for 60 to 80 continuous hours — a number that reveals how much flight time a wing grants.",
+      "Fixed-wing drones running Tattu batteries of 22000mAh across six cells stay airborne for many continuous hours — a wing grants extended flight time.",
       "The American MQ-9 Reaper belongs to the fixed-wing family with a V-shaped tail, and it ranks among the world's most famous drones — the best, in the instructor's judgment.",
       "GrabCAD hosts a library of roughly 14 million engineering designs, among them thousands of ready drone designs to study and reuse.",
     ],

@@ -31,7 +31,7 @@ export const drBrushless: BilingualConcept = {
     realWorld: [
       "داتا-شيت محرك حقيقي بمعامل 520KV يعرض أمامكم جداول الرفع وسحب الأمبير مع مراوح مختلفة الأحجام — هذه الورقة هي مرجع الاختيار الأول.",
       "المحركان بمعامل KV نفسه لا يتساويان أبدًا إن اختلف حجمهما: الأكبر حجمًا يمنح رفعًا أعلى — قاعدة يثبتها الداتا-شيت قبل الشراء.",
-      "كفاءة المحركات عديمة الفرش جزء من سرّ طائرات جناح ثابت كهربائية ببطاريات Tattu بسعة 22000mAh وست خلايا بقيت في الجو بين 60 و80 ساعة.",
+      "كفاءة المحركات عديمة الفرش جزء من سرّ بقاء الطائرات الكهربائية ذات الجناح الثابت في الجو ساعات طويلة ببطاريات Tattu بسعة 22000mAh وست خلايا.",
     ],
   },
   en: {
@@ -57,7 +57,7 @@ export const drBrushless: BilingualConcept = {
     realWorld: [
       "A real 520KV motor's datasheet lays out thrust and amp-draw tables across different prop sizes — that sheet is the first reference of every choice.",
       "Two motors with the same KV are never equal when their sizes differ: the bigger one delivers more thrust — a rule the datasheet proves before you pay.",
-      "The efficiency of brushless motors is part of why electric fixed-wing drones on Tattu batteries of 22000mAh across six cells have stayed aloft 60 to 80 hours.",
+      "The efficiency of brushless motors is part of why electric fixed-wing drones on Tattu 22000 mAh six-cell batteries stay aloft for many hours.",
     ],
   },
   steps: {

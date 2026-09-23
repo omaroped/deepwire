@@ -28,7 +28,7 @@ export const drBattery: BilingualConcept = {
       { term: "Tattu", ar: "علامة بطاريات", definition: "أفضل علامات LiPo للجناح الثابت، وأشهر بطارياتها 22000mAh بجهد 6S." },
     ],
     realWorld: [
-      "بطارية Tattu بسعة 22000mAh وجهد 6S تزن نحو 3.6 كغ، وقد أبقت طائرات جناح ثابت في الجو ما بين 60 و80 ساعة دون هبوط.",
+      "بطارية Tattu بسعة 22000mAh وجهد 6S تزن نحو 3.6 كغ، وتُستخدم في طائرات الجناح الثابت لما تمنحه من زمن طيران طويل.",
       "كل خلية S واحدة تمنح 3.7 فولت، لذلك تمنح بطارية 6S جهد 22.2 فولت، و12S ليست سوى بطاريتي 6S مدمجتين في علبة واحدة.",
       "بطاريات LiPo هي الخيار الأشيع للطائرات المسيرة عالميًا لأنها تجمع كثافة طاقة عالية مع وزن خفيف، بينما تتفوق LiIon في الأمان والعمر الافتراضي.",
     ],
@@ -54,7 +54,7 @@ export const drBattery: BilingualConcept = {
       { term: "Tattu", ar: "Battery brand", definition: "The best LiPo brand for fixed-wing, most famous for its 22000 mAh 6S pack." },
     ],
     realWorld: [
-      "A Tattu 22000 mAh 6S battery weighs about 3.6 kg and has kept fixed-wing aircraft aloft for 60 to 80 hours without landing.",
+      "A Tattu 22000 mAh 6S battery weighs about 3.6 kg and is used in fixed-wing aircraft for the long flight times it makes possible.",
       "Each single S cell provides 3.7 V, so a 6S battery delivers 22.2 V, and 12S is merely two 6S packs merged into one case.",
       "LiPo batteries are the most common choice for drones worldwide because they pair high energy density with light weight, while LiIon wins on safety and lifespan.",
     ],

@@ -29,7 +29,7 @@ export const drFlightTime: BilingualConcept = {
     ],
     realWorld: [
       "المثال القياسي من الدورة: بطارية 10000mAh مع تيار مسحوب 21A تعطي 60×10÷21 أي نحو 28.5 دقيقة نظرية، تقسم على 2 فتضمن 14 دقيقة.",
-      "بطارية Tattu بسعة 22000mAh أبقت طائرات جناح ثابت في الجو ما بين 60 و80 ساعة متواصلة بوزن يقارب 3.6 كغ.",
+      "بطارية Tattu بسعة 22000mAh بوزن يقارب 3.6 كغ تمنح طائرات الجناح الثابت زمن طيران طويلًا بفضل سعتها العالية.",
       "المسيرة MQ-9 Reaper تبلغ قدرة تحملها في الجو قرابة 27 ساعة متواصلة، بمنظومة دفع ومقاييس تتجاوز طائرات الهواة بكثير.",
     ],
   },
@@ -55,7 +55,7 @@ export const drFlightTime: BilingualConcept = {
     ],
     realWorld: [
       "The course's canonical example: a 10000 mAh battery with 21 A of draw gives 60×10÷21, about 28.5 theoretical minutes, halved to a guaranteed 14.",
-      "A 22000 mAh Tattu battery kept fixed-wing aircraft airborne for 60 to 80 continuous hours at a weight of about 3.6 kg.",
+      "A 22000 mAh Tattu battery at about 3.6 kg gives fixed-wing aircraft long flight times thanks to its high capacity.",
       "The MQ-9 Reaper reaches an endurance of roughly 27 continuous hours, with a propulsion system and scale far beyond hobby aircraft.",
     ],
   },

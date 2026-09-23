@@ -30,7 +30,7 @@ export const drFourForces: BilingualConcept = {
     ],
     realWorld: [
       "الطائرة الأمريكية MQ-9 Reaper من نوع ذيل V، وهي بحسب المدرّب أفضل الطائرات المسيرة في العالم — شاهد حيّ على نجاح هذا التصميم.",
-      "طائرات مسيرة بجناح ثابت ببطاريات Tattu بسعة 22000mAh وست خلايا بقيت في الجو بين 60 و80 ساعة: حين يولّد الجناح الرفع مجانًا يطول الزمن بهذه الدرجة.",
+      "طائرات مسيرة بجناح ثابت ببطاريات Tattu بسعة 22000mAh وست خلايا تبقى في الجو ساعات طويلة: حين يولّد الجناح الرفع مجانًا يطول الزمن.",
       "مواد خفيفة مثل PLA وكربون فايبر تُستخدم في هياكل الطائرات المسيرة لأن كل غرام يوفَّر من الوزن هو رفعٌ أقل مطلوب من الجناح.",
     ],
   },
@@ -56,7 +56,7 @@ export const drFourForces: BilingualConcept = {
     ],
     realWorld: [
       "The American MQ-9 Reaper is a V-tail aircraft and, in the instructor's judgment, the best drone in the world — a living witness to this design's success.",
-      "Fixed-wing drones on Tattu batteries of 22000mAh across six cells have stayed airborne 60 to 80 hours: when the wing generates lift for free, endurance stretches that far.",
+      "Fixed-wing drones on Tattu batteries of 22000mAh across six cells stay airborne for many hours: when the wing generates lift for free, endurance stretches.",
       "Light materials such as PLA and carbon fiber are used in drone frames because every gram saved in weight is lift the wing no longer needs to produce.",
     ],
   },

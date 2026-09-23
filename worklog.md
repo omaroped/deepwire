@@ -1005,3 +1005,11 @@ Work Log:
 
 Stage Summary:
 - Ambient loops are on the same text laws as guided scenes: Q2.6 bidi detector green on all 62 loops, zero detector regressions; loop-mode auditing is now a first-class gate flag (--mode loop) for every future sweep.
+
+---
+## Session summary — CI pipeline repair (unmasked gate failures)
+- Root cause chain: the build job had failed since ~Sep 22 (prod-smoke theme probe clicked the first aria-pressed button = the Q1.1 PauseButton, not the theme toggle), so every artifact-dependent gate (audit/contracts/offline/bundle-budget/visual-truth) was masked-red or skipped. Fixed probe to target the theme toggle by lucide glyph (24a2731) — build green again, gates ran for real.
+- visual-truth workflow had TWO latent bugs: no Playwright browser install (runner-image drift → headless-shell build mismatch) and no DW_BASE (script defaults :3000, server boots :3100). Fixed both (24a2731 + d0170e1). Workflow now runs the full catalog and REPORTS FINDINGS (proven functional on f214583: py-libraries generic-scene bidi + py-tuples 390px chrome — that's Q3.8's active work).
+- Unmasked-and-fixed: kit Note row anchoring — a Latin row inside an RTL note grew out of the card (py-dicts overflowed the 960 stage by 34px; audit shard 3 → green after pinning opposite-direction rows to the block edge with phys:"end") (ffc1525). Contract roll-title-above-line matcher spanned a legal R6.9 wrap boundary → retargeted to a within-row substring (contracts drones green). dr-four-forces EN step-2 note row collided with the Drag vector label at t=1 → note lifted (audit shard 2 clean in probe; CI confirming).
+- bundle-budget self-diagnosed: 201.1 KB (+11.5 since 189.6 baseline — Q3.2-Q3.7 text system + R22 deck mode). Baseline bumped per the S129 law (conversation in commit 79fb054); step now prints its output on failure.
+- Stays red, needs Omar: deploy-verify (D-Q006 — AUDIT_BASE_URL is an expired Vercel preview, 302 on every route) and the D-Q005 lazy-chunk offline question (passed on the last full run; root-cause note corrected — the S219 kill-switch suspicion was my local sw-kill artifact, committed sw.js is the real M83 worker).

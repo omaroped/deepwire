@@ -343,6 +343,16 @@ html[data-terms="1"] [data-tutor-fab] {
   display: none;
 }
 
+/* Fullscreen focus mode (Omar P0): floating FABs hide while the stage
+   fills the viewport — nothing floats above the learning canvas. The
+   terms bar sits in the body stacking context (z-65) above the overlay
+   (z-50), so it must be hidden here too; it returns on exit. */
+html[data-focus="1"] [data-feedback-fab],
+html[data-focus="1"] [data-tutor-fab],
+html[data-focus="1"] [aria-label="terms notice"] {
+  display: none;
+}
+
 /* Hide scrollbar chrome on horizontal chip rails */
 .no-scrollbar {
   scrollbar-width: none;

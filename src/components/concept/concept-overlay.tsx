@@ -100,6 +100,9 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
       if (document.querySelector('[data-state="open"][role="dialog"]')) return;
       /* M76: while the tutor panel owns focus/Escape, stay silent */
       if (document.querySelector('[data-tutor-open="true"]')) return;
+      /* Omar P0: while the stage is in fullscreen focus mode, Escape
+         belongs to the frame (exits focus) — the overlay stays open */
+      if (document.documentElement.dataset.focus === "1") return;
       const rtl = document.documentElement.dir === "rtl";
       switch (e.key) {
         case "Escape":

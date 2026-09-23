@@ -6,11 +6,18 @@
    deepwire:// URL bar, Guided/Loop toggle, player bar
    (play/pause, prev/next, restart, speed, segmented clickable
    progress) and the sticky narration panel with aria-live.
+
+   Omar's P0 mobile mandate (INSPECTIONS.md): a fullscreen focus
+   mode — on phones the 960×540 stage scaled into a small card is
+   unreadable, so a Maximize2 toggle expands the whole frame to
+   fill the viewport (fixed inset-0), in both Guided and Loop
+   modes. Esc or the toggle exits; body scroll is locked while
+   focused; floating FABs hide via html[data-focus].
    ============================================================ */
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, Pause, SkipBack, SkipForward, RotateCcw, Gauge } from "lucide-react";
+import { Play, Pause, SkipBack, SkipForward, RotateCcw, Gauge, Maximize2, Minimize2 } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { GuidedStep } from "@/content/types";
 
@@ -25,8 +32,34 @@ export interface TerminalFrameProps {
 }
 
 export function TerminalFrame({ dict, url, mode, onModeChange, children }: TerminalFrameProps) {
+  const [focused, setFocused] = useState(false);
+
+  /* focus mode: lock body scroll, hide floating chrome, Esc exits */
+  useEffect(() => {
+    if (!focused) return;
+    document.body.style.overflow = "hidden";
+    document.documentElement.dataset.focus = "1";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setFocused(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      delete document.documentElement.dataset.focus;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [focused]);
+
+  const focusAria = focused ? dict.concept.exitFocusStage : dict.concept.focusStage;
+
   return (
-    <div className="overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)] shadow-sm">
+    <div
+      className={
+        focused
+          ? "fixed inset-0 z-[70] flex flex-col gap-0 bg-[var(--bg)] p-2"
+          : "overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)] shadow-sm"
+      }
+    >
       {/* title bar */}
       <div className="flex items-center gap-3 border-b border-[var(--hairline)] px-4 py-2.5" dir="ltr">
         {/* traffic dots */}
@@ -46,9 +79,18 @@ export function TerminalFrame({ dict, url, mode, onModeChange, children }: Termi
           <ModeTab active={mode === "guided"} onClick={() => onModeChange("guided")} label={dict.concept.guidedMode} />
           <ModeTab active={mode === "loop"} onClick={() => onModeChange("loop")} label={dict.concept.loopMode} live />
         </div>
+        {/* Omar P0: fullscreen focus toggle (guided + loop) */}
+        <button
+          onClick={() => setFocused((v) => !v)}
+          aria-label={focusAria}
+          aria-pressed={focused}
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+        >
+          {focused ? <Minimize2 className="h-4.5 w-4.5" aria-hidden="true" /> : <Maximize2 className="h-4.5 w-4.5" aria-hidden="true" />}
+        </button>
       </div>
-      {/* stage */}
-      <div className="bg-[var(--panel)] p-2 sm:p-3">{children}</div>
+      {/* stage — focus mode: fill the remaining viewport */}
+      <div className={`bg-[var(--panel)] p-2 sm:p-3 ${focused ? "min-h-0 flex-1" : ""}`}>{children}</div>
     </div>
   );
 }

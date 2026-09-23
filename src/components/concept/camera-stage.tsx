@@ -16,7 +16,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
 import { ZoomIn, ZoomOut, RotateCcw, Box } from "lucide-react";
 
 const MIN_ZOOM = 1;
@@ -115,6 +115,10 @@ export function CameraStage({
 
   const [cam, setCam] = useState<CamState>(IDENTITY);
   const [tiltMode, setTiltMode] = useState(false);
+  /* Omar P0 — foldable camera dock: the pill expands (spring) to reveal
+     the controls on hover/tap and folds back to a zoom% badge after
+     canvas interaction or mouse leave. */
+  const [dockOpen, setDockOpen] = useState(false);
 
   /* orbit: spring-smoothed motion values */
   const yaw = useMotionValue(0);
@@ -146,6 +150,8 @@ export function CameraStage({
   const dismissHints = useCallback(() => {
     if (!hintDismissed) onHintDismiss();
     if (tiltMode && !tiltHintDismissed) onTiltHintDismiss();
+    /* Omar P0: the camera dock folds back after canvas interaction */
+    setDockOpen(false);
   }, [hintDismissed, onHintDismiss, tiltHintDismissed, onTiltHintDismiss, tiltMode]);
 
   /* ---------- wheel zoom (native, non-passive) ---------- */
@@ -404,53 +410,70 @@ export function CameraStage({
         <HintChip key={`tilt-${resetKey}`} text={hintTilt} dismissed={tiltHintDismissed} onDismiss={dismissHints} delay={300} />
       ) : null}
 
-      {/* control cluster: − / % / + / tilt / reset
-          Q1.5 — PHYSICAL right-2, not logical end-2: the DWG title block is
-          drawn inside the scene SVG at physical bottom-left (geometry never
-          mirrors), so a logical `end` toolbar would land on it in RTL. The
-          toolbar owns the bottom-RIGHT safe zone in both directions. */}
-      <div className="absolute bottom-2 right-2 z-10 flex items-center gap-1 rounded-full border border-[var(--hairline)] bg-[var(--card)]/95 px-1 py-1 shadow-sm backdrop-blur">
+      {/* camera dock — Omar P0: foldable spring pill. Q1.5 safe zone still
+          applies: PHYSICAL right-2, the DWG title block never sits under it. */}
+      <motion.div
+        initial={false}
+        onMouseEnter={coarsePointer ? undefined : () => setDockOpen(true)}
+        onMouseLeave={coarsePointer ? undefined : () => setDockOpen(false)}
+        className="absolute bottom-2 right-2 z-10 flex items-center gap-1 rounded-full border border-[var(--hairline)] bg-[var(--card)]/95 py-1 ps-1 pe-1 shadow-sm backdrop-blur"
+      >
+        <AnimatePresence initial={false}>
+          {dockOpen ? (
+            <motion.div
+              key="dock-controls"
+              initial={{ width: 0, opacity: 0 }}
+              animate={{ width: "auto", opacity: 1 }}
+              exit={{ width: 0, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 420, damping: 34 }}
+              className="flex items-center gap-1 overflow-hidden"
+            >
+              <button
+                onClick={() => zoomBy(1 / ZOOM_STEP)}
+                aria-label={a11y.zoomOut}
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
+              >
+                <ZoomOut className="h-4 w-4" />
+              </button>
+              <button
+                onClick={() => zoomBy(ZOOM_STEP)}
+                aria-label={a11y.zoomIn}
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
+              >
+                <ZoomIn className="h-4 w-4" />
+              </button>
+              <span className="mx-0.5 h-4 w-px shrink-0 bg-[var(--hairline)]" />
+              <button
+                onClick={toggleTilt}
+                aria-label={a11y.tilt}
+                aria-pressed={tiltMode}
+                className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors ${
+                  tiltMode
+                    ? "bg-[var(--accent-tint)] text-[var(--accent-deep)]"
+                    : "text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)]"
+                }`}
+              >
+                <Box className="h-4 w-4" />
+              </button>
+              <button
+                onClick={resetCamera}
+                aria-label={a11y.reset}
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
+              >
+                <RotateCcw className="h-4 w-4" />
+              </button>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
         <button
-          onClick={() => zoomBy(1 / ZOOM_STEP)}
-          aria-label={a11y.zoomOut}
-          className="grid h-8 w-8 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
-        >
-          <ZoomOut className="h-4 w-4" />
-        </button>
-        <span
-          className="min-w-[3.2rem] text-center font-mono text-xs text-[var(--ink-2)]"
-          aria-hidden="true"
+          onClick={() => setDockOpen((v) => !v)}
+          aria-expanded={dockOpen}
+          aria-label={`${zoomPct}%`}
+          className="grid h-8 min-w-[2.6rem] shrink-0 place-items-center rounded-full px-2 font-mono text-xs font-bold text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
         >
           {zoomPct}%
-        </span>
-        <button
-          onClick={() => zoomBy(ZOOM_STEP)}
-          aria-label={a11y.zoomIn}
-          className="grid h-8 w-8 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
-        >
-          <ZoomIn className="h-4 w-4" />
         </button>
-        <span className="mx-0.5 h-4 w-px bg-[var(--hairline)]" />
-        <button
-          onClick={toggleTilt}
-          aria-label={a11y.tilt}
-          aria-pressed={tiltMode}
-          className={`grid h-8 w-8 place-items-center rounded-full transition-colors ${
-            tiltMode
-              ? "bg-[var(--accent-tint)] text-[var(--accent-deep)]"
-              : "text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)]"
-          }`}
-        >
-          <Box className="h-4 w-4" />
-        </button>
-        <button
-          onClick={resetCamera}
-          aria-label={a11y.reset}
-          className="grid h-8 w-8 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
-        >
-          <RotateCcw className="h-4 w-4" />
-        </button>
-      </div>
+      </motion.div>
     </div>
   );
 }

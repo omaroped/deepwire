@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Q2.2–Q2.6 must-fail fixture: a synthetic "scene" carrying one of each
+     defect class the visual-truth detectors exist for. Detectors must FAIL
+     (find violations) on this page before they are trusted on the catalog. -->
+<html lang="ar" dir="rtl">
+  <head><meta charset="utf-8"><style>
+    .svg-lbl { font-family: "JetBrains Mono", monospace; direction: ltr; unicode-bidi: isolate; }
+    .probe { position: absolute; width: 40px; height: 40px; }
+  </style></head>
+  <body>
+    <svg id="scene" width="600" height="400" viewBox="0 0 600 400" style="direction:ltr">
+      <!-- Q2.2 clip: foreignObject 120x40 holding ~3 lines of text -->
+      <foreignObject x="10" y="10" width="120" height="40">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="svg-lbl" style="font-size:12px;line-height:1.5">
+          هذا نص عربي طويل يتجاوز ارتفاع الصندوق المحدود الخاص به بكثير ليجرب كاشف القص
+        </div>
+      </foreignObject>
+
+      <!-- Q2.7 overlap: two text nodes stacked at the same spot -->
+      <text x="300" y="80" class="svg-lbl" font-size="16" text-anchor="middle">overlap test alpha</text>
+      <text x="300" y="82" class="svg-lbl" font-size="14" text-anchor="middle">overlap test beta</text>
+
+      <!-- Q2.3 occlusion: key glyph drawn BEFORE a full cover -->
+      <g data-dw-key="true" transform="translate(500,60)">
+        <rect x="-14" y="-18" width="28" height="22" rx="6" fill="#fff" stroke="#333" stroke-width="2"/>
+      </g>
+      <rect x="470" y="30" width="60" height="60" fill="#ffffff" opacity="1"/>
+
+      <!-- Q2.5 tiny effective text -->
+      <text x="60" y="360" class="svg-lbl" font-size="7">tiny 7px label</text>
+
+      <!-- Q2.6 bidi: Arabic text forced LTR mono via .svg-lbl -->
+      <text x="300" y="150" class="svg-lbl" font-size="14">ما هو الروبوت؟</text>
+
+      <!-- Q2.4 chrome over scene: the dock pill sits over this svg caption -->
+      <text x="300" y="220" class="svg-lbl" font-size="14">scene caption under dock</text>
+    </svg>
+
+    <!-- Q2.4 chrome over scene text: floating control pill over a caption
+         (page coords: the svg sits at ~8,8; the caption box ~308..430 x 206..222) -->
+    <div class="absolute bottom-2" style="position:absolute;right:100px;top:196px;width:160px;height:36px;background:#fff;border:1px solid #ddd;border-radius:99px;z-index:5">dock</div>
+  </body>
+</html>

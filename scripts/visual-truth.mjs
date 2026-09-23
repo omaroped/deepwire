@@ -1,0 +1,259 @@
+/*
+ * visual-truth — the detectors that see what a learner sees (Q2.2–Q2.7).
+ *
+ *   bun scripts/visual-truth.mjs [--concepts ip-address,rb-origins|all]
+ *        [--vp 390,1440] [--steps 1,2,3,4,5] [--checks clip,overlap]
+ *        [--fixture path/to/page.html] [--ratchet docs/visual-truth-baseline.json]
+ *        [--report DIR] [--max N]
+ *
+ * Checks (each was proven on a real or seeded defect before being trusted — R5.4):
+ *   clip     foreignObject content taller/wider than its box (Q2.2)
+ *   overlap  text-on-text bbox intersection > 20% of the smaller box (Q2.7)
+ *   occlusion  elements tagged data-dw-key covered >30% by a later sibling (Q2.3)
+ *   chrome   floating chrome (dock/hint) intersecting scene text (Q2.4)
+ *   textsize effective font size < threshold at each viewport (Q2.5)
+ *   bidi     Arabic text nodes must render rtl with an Arabic-capable font (Q2.6)
+ *
+ * --fixture runs the same checks against a local HTML file (file://) and
+ * EXITS 0 when violations are found (the must-fail harness for tests).
+ * --ratchet compares counts against a baseline: exit 1 on regression.
+ */
+import { chromium } from "playwright";
+import { mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { MODULES, moduleOfConcept } from "../src/content/modules.ts";
+import { CONTENT_CONCEPT_IDS } from "../src/content/index.ts";
+
+/* ---------- args ---------- */
+const args = process.argv.slice(2);
+const arg = (name, dflt) => {
+  const a = args.find((x) => x === `--${name}` || x.startsWith(`--${name}=`));
+  if (!a) return dflt;
+  const i = args.indexOf(a);
+  const v = a.includes("=") ? a.split("=").slice(1).join("=") : args[i + 1];
+  return v ?? dflt;
+};
+const hasFlag = (name) => args.includes(`--${name}`);
+const fixture = arg("fixture", null);
+const conceptsArg = arg("concepts", fixture ? [] : ["ip-address", "rb-origins", "py-lists"]);
+const CONCEPTS = fixture ? [] : conceptsArg === "all" ? CONTENT_CONCEPT_IDS : conceptsArg.split(",");
+const VPS = String(arg("vp", "1440")).split(",").map(Number);
+const STEPS = String(arg("steps", "1,2,3,4,5")).split(",").map(Number);
+const CHECKS = String(arg("checks", "clip,overlap")).split(",");
+const RATCHET = arg("ratchet", null);
+const REPORT = arg("report", null);
+const MAX = Number(arg("max", "3"));
+const BASE = process.env.DW_BASE ?? "http://localhost:3000";
+const LANGS = String(arg("lang", "ar,en")).split(",");
+const SLEEP = Number(arg("sleep", "1800"));
+
+/* ---------- in-page measurement ---------- */
+function pageChecks(rootSelector) {
+  const root = document.querySelector(rootSelector);
+  if (!root) return { scope: "none", clips: [], overlaps: [], occlusions: [], chrome: [], textsize: [], bidi: [] };
+
+  const effOpacity = (el) => {
+    let op = 1,
+      n = el;
+    while (n && n.nodeType === 1) {
+      op *= Number(getComputedStyle(n).opacity);
+      n = n.parentElement;
+    }
+    return op;
+  };
+  const txt = (el) => (el.textContent ?? "").trim();
+  const box = (el) => {
+    const r = el.getBoundingClientRect();
+    return { x: r.x, y: r.y, w: r.width, h: r.height };
+  };
+  const area = (b) => b.w * b.h;
+  const interFrac = (a, b) => {
+    const ix = Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x));
+    const iy = Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+    return (ix * iy) / Math.min(area(a), area(b) || 1);
+  };
+
+  /* Q2.2 — foreignObject clipping: content box exceeds the FO viewport */
+  const clips = [...root.querySelectorAll("foreignObject")]
+    .map((fo) => {
+      const div = fo.querySelector("div");
+      if (!div) return null;
+      const foB = box(fo);
+      const cB = box(div);
+      return cB.h > foB.h + 1 || cB.w > foB.w + 1
+        ? { kind: "clip", text: txt(div).slice(0, 44), fo: { w: Math.round(foB.w), h: Math.round(foB.h) }, content: { w: Math.round(cB.w), h: Math.round(cB.h) } }
+        : null;
+    })
+    .filter(Boolean);
+
+  /* Q2.7 — text-on-text overlap > 20% of the smaller box */
+  const nodes = [...root.querySelectorAll("svg text, foreignObject > div")]
+    .map((el) => ({ el, t: txt(el), b: box(el), op: effOpacity(el) }))
+    .filter((n) => n.t.length > 0 && n.op >= 0.35 && area(n.b) > 1);
+  const overlaps = [];
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const f = interFrac(nodes[i].b, nodes[j].b);
+      if (f > 0.2) overlaps.push({ kind: "overlap", a: nodes[i].t.slice(0, 30), b: nodes[j].t.slice(0, 30), frac: Number(f.toFixed(2)) });
+    }
+  }
+
+  /* Q2.3 — occlusion of key glyphs tagged data-dw-key (9-point sampling) */
+  const occlusions = [];
+  for (const el of root.querySelectorAll('[data-dw-key="true"]')) {
+    const b = box(el);
+    if (area(b) < 4) continue;
+    let covered = 0,
+      total = 0;
+    for (const fx of [0.1, 0.5, 0.9]) {
+      for (const fy of [0.1, 0.5, 0.9]) {
+        total++;
+        const hitEl = document.elementsFromPoint(b.x + fx * b.w, b.y + fy * b.h)[0];
+        if (hitEl && hitEl !== el && !el.contains(hitEl) && !hitEl.contains(el) && effOpacity(hitEl) >= 0.35 && hitEl.getAttribute("data-dw-overlay") !== "true") covered++;
+      }
+    }
+    if (total > 0 && covered / total > 0.3) occlusions.push({ kind: "occlusion", key: el.getAttribute("data-dw-key"), covered, total });
+  }
+
+  /* Q2.4 — chrome over scene: floating dock/hint chips vs scene text nodes */
+  const chromeEls = [...root.querySelectorAll(".absolute.bottom-2, .absolute.top-2")].filter((el) => effOpacity(el) >= 0.35);
+  const chrome = [];
+  for (const c of chromeEls) {
+    const cb = box(c);
+    for (const n of nodes) {
+      if (c.contains(n.el)) continue;
+      const f = interFrac(cb, n.b);
+      if (f > 0.2) chrome.push({ kind: "chrome", chrome: c.className.slice(0, 40), text: n.t.slice(0, 30), frac: Number(f.toFixed(2)) });
+    }
+  }
+
+  /* Q2.5 — effective text size: svg font-size × CTM scale */
+  const textsize = [];
+  for (const el of root.querySelectorAll("svg text")) {
+    if (!txt(el) || effOpacity(el) < 0.35) continue;
+    const fs = Number(getComputedStyle(el).fontSize.replace("px", ""));
+    let scale = 1;
+    try {
+      const ctm = el.getScreenCTM();
+      if (ctm) scale = Math.hypot(ctm.a, ctm.b);
+    } catch {
+      /* detached node */
+    }
+    const eff = fs * scale;
+    if (eff < 12) textsize.push({ kind: "textsize", text: txt(el).slice(0, 30), eff: Number(eff.toFixed(1)) });
+  }
+
+  /* Q2.6 — bidi & font sanity: Arabic nodes must be rtl + Arabic font */
+  const bidi = [];
+  for (const el of root.querySelectorAll("svg text, foreignObject > div")) {
+    const t = txt(el);
+    if (!/[\u0600-\u06FF]/.test(t)) continue;
+    const cs = getComputedStyle(el);
+    const dir = cs.direction;
+    const fam = cs.fontFamily;
+    const arabicFont = /arabic|tajawal|plex/i.test(fam);
+    if (dir !== "rtl" || !arabicFont) bidi.push({ kind: "bidi", text: t.slice(0, 30), dir, font: fam.slice(0, 60) });
+  }
+
+  return { scope: rootSelector, clips, overlaps, occlusions, chrome, textsize, bidi };
+}
+
+const TOTALS = { clip: 0, overlap: 0, occlusion: 0, chrome: 0, textsize: 0, bidi: 0 };
+function tally(page) {
+  if (CHECKS.includes("clip")) TOTALS.clip += page.clips.length;
+  if (CHECKS.includes("overlap")) TOTALS.overlap += page.overlaps.length;
+  if (CHECKS.includes("occlusion")) TOTALS.occlusion += page.occlusions.length;
+  if (CHECKS.includes("chrome")) TOTALS.chrome += page.chrome.length;
+  if (CHECKS.includes("textsize")) TOTALS.textsize += page.textsize.length;
+  if (CHECKS.includes("bidi")) TOTALS.bidi += page.bidi.length;
+}
+function print(page, tag, max) {
+  for (const [key, list] of Object.entries(page)) {
+    if (!Array.isArray(list) || list.length === 0) continue;
+    for (const v of list.slice(0, max)) console.log(`  ${tag} ${v.kind ?? key}: ${JSON.stringify(v).slice(0, 150)}`);
+  }
+}
+
+/* ---------- fixture mode (must-fail harness) ---------- */
+if (fixture) {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(`file://${resolve(fixture)}`);
+  await page.waitForTimeout(300);
+  const result = await page.evaluate(pageChecks, "body");
+  tally(result);
+  print(result, "[fixture]", 10);
+  await browser.close();
+  const found = Object.entries(TOTALS).filter(([, n]) => n > 0);
+  console.log(`fixture violations: ${JSON.stringify(TOTALS)}`);
+  process.exit(found.length > 0 ? 0 : 2); // 0 = violations found (must-fail OK)
+}
+
+/* ---------- live catalog mode ---------- */
+const browser = await chromium.launch();
+const findings = [];
+for (const conceptId of CONCEPTS) {
+  const mod = moduleOfConcept(conceptId);
+  if (!mod) continue;
+  for (const vp of VPS) {
+    for (const lang of LANGS) {
+      const ctx = await browser.newContext({
+        viewport: { width: vp, height: vp <= 500 ? 844 : 900 },
+        hasTouch: vp <= 500,
+        isMobile: vp <= 500,
+      });
+      const page = await ctx.newPage();
+      if (lang === "en") {
+        await page.addInitScript(() => {
+          localStorage.setItem("deepwire-lang-v1", JSON.stringify({ state: { lang: "en" }, version: 1 }));
+        });
+      }
+      for (const step of STEPS) {
+        await page.goto(`${BASE}/?m=${mod.id}&c=${conceptId}&mode=guided&step=${step}`, { waitUntil: "networkidle", timeout: 60_000 });
+        await page.waitForTimeout(SLEEP);
+        const result = await page.evaluate(pageChecks, '[role="dialog"]');
+        const tag = `${conceptId}/${lang}/${vp}/s${step}`;
+        const n = (result.clips?.length ?? 0) + (result.overlaps?.length ?? 0) + (result.occlusions?.length ?? 0) + (result.chrome?.length ?? 0) + (result.textsize?.length ?? 0) + (result.bidi?.length ?? 0);
+        if (n > 0) {
+          findings.push({ tag, result });
+          print(result, tag, MAX);
+        }
+        tally(result);
+      }
+      await ctx.close();
+    }
+  }
+}
+await browser.close();
+
+/* ---------- report + ratchet ---------- */
+const summary = { checked: CONCEPTS.length, vps: VPS, langs: LANGS, steps: STEPS, checks: CHECKS, totals: TOTALS, findings: findings.map((f) => ({ tag: f.tag, counts: { clip: f.result.clips.length, overlap: f.result.overlaps.length, occlusion: f.result.occlusions.length, chrome: f.result.chrome.length, textsize: f.result.textsize.length, bidi: f.result.bidi.length } })) };
+console.log(JSON.stringify(summary, null, 2));
+
+if (REPORT) {
+  mkdirSync(REPORT, { recursive: true });
+  writeFileSync(resolve(REPORT, "visual-truth.json"), JSON.stringify(summary, null, 2));
+}
+
+if (RATCHET) {
+  const rp = resolve(RATCHET);
+  if (!existsSync(rp)) {
+    writeFileSync(rp, JSON.stringify({ totals: TOTALS }, null, 2));
+    console.log(`ratchet baseline created at ${rp}`);
+  } else {
+    const base = JSON.parse(readFileSync(rp, "utf8"));
+    let regressed = false;
+    for (const k of Object.keys(TOTALS)) {
+      if ((base.totals[k] ?? 0) < TOTALS[k]) {
+        console.error(`RATCHET REGRESSION: ${k} ${base.totals[k]} -> ${TOTALS[k]}`);
+        regressed = true;
+      }
+    }
+    if (!regressed) {
+      // ratchets only tighten: record improvements
+      for (const k of Object.keys(TOTALS)) if (TOTALS[k] < (base.totals[k] ?? 0)) base.totals[k] = TOTALS[k];
+      writeFileSync(rp, JSON.stringify(base, null, 2));
+    }
+    process.exit(regressed ? 1 : 0);
+  }
+}

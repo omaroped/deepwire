@@ -194,8 +194,9 @@ export function Header({
           </span>
         </button>
 
-        {/* desktop tabs */}
-        <nav className="hidden flex-1 items-center gap-1 lg:flex" aria-label={d.nav.home}>
+        {/* desktop tabs — Q1.7: labels never wrap (R9.5); the nav scrolls
+            horizontally instead of wrapping when many courses are loaded */}
+        <nav className="no-scrollbar hidden flex-1 items-center gap-1 overflow-x-auto lg:flex" aria-label={d.nav.home}>
           {MODULE_IDS.map((m) => {
             const isActive = m === active;
             return (
@@ -203,7 +204,7 @@ export function Header({
                 key={m}
                 onClick={() => onModule(m)}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-bold transition-colors ${
+                className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-bold transition-colors ${
                   isActive ? "bg-[var(--panel)] text-[var(--ink)]" : "text-[var(--ink-2)] hover:bg-[var(--panel)]/60 hover:text-[var(--ink)]"
                 }`}
               >
@@ -212,11 +213,11 @@ export function Header({
               </button>
             );
           })}
-          <span className="mx-1 h-5 w-px bg-[var(--hairline)]" />
+          <span className="mx-1 h-5 w-px shrink-0 bg-[var(--hairline)]" />
           {comingSoonDesktop.map((t) => (
             <span
               key={t.label}
-              className="flex cursor-not-allowed items-center gap-1.5 rounded-full px-3 py-2 text-sm text-[var(--ink-3)]"
+              className="flex shrink-0 cursor-not-allowed items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-sm text-[var(--ink-3)]"
               title={d.common.soon}
             >
               <Lock className="h-3 w-3" />
@@ -234,16 +235,18 @@ export function Header({
           <PauseButton />
           {/* M77/M85: playgrounds trigger (hand-rolled menu) */}
           <LabsMenu lang={lang} menuTitle={d.labs.menuTitle} menuDesc={d.labs.menuDesc} onOpenLab={onOpenLab} />
-          {/* M28: search & command palette trigger (drawer carries it < sm) */}
+          {/* M28: search & command palette trigger (drawer carries it < sm).
+              Q1.7: the placeholder text shows only at ≥lg — below that the
+              icon-only pill keeps the row single-line even with 6 courses. */}
           <button
             onClick={onOpenPalette}
             aria-label={d.palette.open}
             aria-keyshortcuts="Meta+K Control+K"
-            className="group hidden h-10 items-center gap-2 rounded-full border border-[var(--hairline)] bg-[var(--card)] px-3 text-[var(--ink-3)] transition-colors hover:text-[var(--ink)] sm:flex"
+            className="group hidden h-10 shrink-0 items-center gap-2 rounded-full border border-[var(--hairline)] bg-[var(--card)] px-3 text-[var(--ink-3)] transition-colors hover:text-[var(--ink)] sm:flex"
           >
             <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span className="hidden text-[13px] font-semibold sm:block">{d.palette.searchPlaceholder}</span>
-            <span className="dw-kbd hidden !h-6 !min-w-[2rem] sm:inline-flex" aria-hidden="true">
+            <span className="hidden whitespace-nowrap text-[13px] font-semibold lg:block">{d.palette.searchPlaceholder}</span>
+            <span className="dw-kbd hidden !h-6 !min-w-[2rem] lg:inline-flex" aria-hidden="true">
               ⌘K
             </span>
           </button>

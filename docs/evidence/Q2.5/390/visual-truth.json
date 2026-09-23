@@ -1,0 +1,6795 @@
+{
+  "checked": 62,
+  "vps": [
+    390
+  ],
+  "langs": [
+    "ar",
+    "en"
+  ],
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "checks": [
+    "textsize"
+  ],
+  "totals": {
+    "clip": 0,
+    "overlap": 0,
+    "occlusion": 0,
+    "chrome": 0,
+    "textsize": 8385,
+    "bidi": 0
+  },
+  "findings": [
+    {
+      "tag": "ip-address/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 9,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "ip-address/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 11,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "ip-address/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 15,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "ip-address/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 10,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "ip-address/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 13,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "ip-address/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ip-address/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 11,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ip-address/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 15,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ip-address/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ip-address/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 13,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dns/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "dns/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 12
+      }
+    },
+    {
+      "tag": "dns/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 11,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "dns/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 9,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "dns/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 8,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "dns/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 11,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dns/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dns/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 12,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dns/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dns/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ports/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "ports/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 16,
+        "textsize": 26,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "ports/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "ports/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 16,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "ports/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 22,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "ports/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ports/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 16,
+        "textsize": 26,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ports/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ports/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 17,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "ports/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 22,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "mac-address/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "mac-address/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 19,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "mac-address/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 22,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "mac-address/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 16
+      }
+    },
+    {
+      "tag": "mac-address/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 15,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "mac-address/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "mac-address/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 19,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "mac-address/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 24,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "mac-address/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "mac-address/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 15,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "packets/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 2,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "packets/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 12,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "packets/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "packets/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 21,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "packets/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 5,
+        "textsize": 11,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "packets/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 12,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "packets/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "packets/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 19,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "packets/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 5,
+        "textsize": 11,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "nat/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 2,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "nat/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "nat/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 15,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "nat/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 17,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "nat/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 13,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "nat/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "nat/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 15,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "nat/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 15,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "nat/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 17,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "nat/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 15,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dhcp/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 10,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "dhcp/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "dhcp/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "dhcp/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "dhcp/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dhcp/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dhcp/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dhcp/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dhcp/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "osi/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 2,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "osi/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 20,
+        "bidi": 12
+      }
+    },
+    {
+      "tag": "osi/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 13
+      }
+    },
+    {
+      "tag": "osi/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 15,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "osi/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 18,
+        "bidi": 12
+      }
+    },
+    {
+      "tag": "osi/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "osi/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 20,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "osi/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 13,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "osi/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 18,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "osi/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 16,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "subnetting/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "subnetting/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 13,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "subnetting/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "subnetting/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "subnetting/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 13,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "subnetting/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "subnetting/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 13,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "subnetting/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "subnetting/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "subnetting/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 13,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "router-switch/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "router-switch/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 13,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "router-switch/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 7,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "router-switch/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "router-switch/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "router-switch/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "router-switch/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 15,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "router-switch/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "router-switch/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "router-switch/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "tcp-udp/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "tcp-udp/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "tcp-udp/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 12,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "tcp-udp/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 15,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "tcp-udp/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "tcp-udp/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "tcp-udp/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "tcp-udp/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 12,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "tcp-udp/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 15,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "http-https/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 11,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "http-https/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "http-https/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 15,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "http-https/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "http-https/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "http-https/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "http-https/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "http-https/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "http-https/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "http-https/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "tls/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 9,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "tls/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "tls/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "tls/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "tls/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "tls/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "tls/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "tls/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "tls/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "tls/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "firewall/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "firewall/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "firewall/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 5,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "firewall/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "firewall/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "firewall/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "firewall/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "firewall/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "firewall/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "firewall/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "vpn/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 9,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "vpn/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "vpn/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "vpn/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "vpn/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "vpn/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "vpn/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "vpn/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "vpn/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "vpn/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-origins/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-origins/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 7,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-origins/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 8,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "rb-origins/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 8,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "rb-origins/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 7,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "rb-origins/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-origins/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-origins/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-origins/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-laws/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 2,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-laws/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 13,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "rb-laws/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "rb-laws/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 11,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "rb-laws/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 12,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "rb-laws/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-laws/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-laws/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 11,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-laws/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 15,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-laws/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 12,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-industrial/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "rb-industrial/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 17,
+        "bidi": 12
+      }
+    },
+    {
+      "tag": "rb-industrial/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 9,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "rb-industrial/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 16,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "rb-industrial/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 13
+      }
+    },
+    {
+      "tag": "rb-industrial/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 14,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-industrial/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 20,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-industrial/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-industrial/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 16,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-industrial/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-timeline/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 2,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-timeline/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 15,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-timeline/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "rb-timeline/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "rb-timeline/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-timeline/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-timeline/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 15,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-timeline/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-timeline/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-timeline/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-service/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-service/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 6,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "rb-service/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 6,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "rb-service/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "rb-service/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "rb-service/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-service/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-service/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-service/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-service/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-questions/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-questions/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "rb-questions/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-questions/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-questions/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-questions/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-questions/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-questions/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-questions/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-questions/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-see-think-act/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "rb-see-think-act/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-see-think-act/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "rb-see-think-act/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-see-think-act/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-see-think-act/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-see-think-act/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-see-think-act/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-see-think-act/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-see-think-act/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-perception/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 2,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "rb-perception/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 16,
+        "bidi": 15
+      }
+    },
+    {
+      "tag": "rb-perception/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "rb-perception/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "rb-perception/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "rb-perception/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 16,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-perception/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-perception/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-perception/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-localization/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "rb-localization/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-localization/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-localization/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 6,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "rb-localization/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-localization/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-localization/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-localization/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-localization/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-localization/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-cognition/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-cognition/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "rb-cognition/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "rb-cognition/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "rb-cognition/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 15,
+        "bidi": 14
+      }
+    },
+    {
+      "tag": "rb-cognition/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-cognition/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 13,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-cognition/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 14,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-cognition/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-cognition/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 15,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-middleware/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "rb-middleware/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "rb-middleware/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 19,
+        "bidi": 14
+      }
+    },
+    {
+      "tag": "rb-middleware/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-middleware/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "rb-middleware/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-middleware/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-middleware/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 20,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-middleware/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-middleware/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-distributed/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "rb-distributed/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "rb-distributed/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 4,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "rb-distributed/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-distributed/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "rb-distributed/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-distributed/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-distributed/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 4,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-distributed/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-distributed/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-transparency/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "rb-transparency/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "rb-transparency/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 5,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "rb-transparency/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "rb-transparency/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 6,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "rb-transparency/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-transparency/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-transparency/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-transparency/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-transparency/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-scaling/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 9,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "rb-scaling/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "rb-scaling/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 5,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "rb-scaling/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "rb-scaling/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "rb-scaling/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-scaling/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-scaling/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-scaling/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-scaling/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-architectures/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-architectures/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "rb-architectures/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "rb-architectures/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "rb-architectures/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "rb-architectures/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-architectures/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-architectures/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-architectures/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-architectures/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-variables/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 8,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "py-variables/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 8,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "py-variables/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "py-variables/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-variables/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 13,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-variables/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-variables/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-variables/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 11,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-variables/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-variables/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 13,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-types/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "py-types/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 19,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-types/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 13,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "py-types/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "py-types/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "py-types/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 1
+      }
+    },
+    {
+      "tag": "py-types/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 19,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-types/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 13,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-types/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 1
+      }
+    },
+    {
+      "tag": "py-types/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "py-operators/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 10,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-operators/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "py-operators/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 22,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "py-operators/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 17,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "py-operators/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 23,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-operators/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 17,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-operators/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 16,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-operators/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 22,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-operators/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 17,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-operators/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 23,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-conditions/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "py-conditions/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "py-conditions/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "py-conditions/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 13,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "py-conditions/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-conditions/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-conditions/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-conditions/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-conditions/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 13,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-conditions/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "py-loops/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "py-loops/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-loops/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "py-loops/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-loops/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "py-loops/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-loops/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-loops/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-loops/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-loops/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "py-functions/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-functions/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "py-functions/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "py-functions/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "py-functions/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "py-functions/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-functions/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-functions/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "py-functions/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-functions/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-lists/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 13,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "py-lists/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 16,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "py-lists/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 18,
+        "bidi": 14
+      }
+    },
+    {
+      "tag": "py-lists/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 16,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "py-lists/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-lists/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 13,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-lists/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 16,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-lists/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 18,
+        "bidi": 12
+      }
+    },
+    {
+      "tag": "py-lists/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 16,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "py-lists/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-dicts/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "py-dicts/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "py-dicts/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "py-dicts/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 17,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "py-dicts/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-dicts/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "py-dicts/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "py-dicts/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "py-dicts/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 17,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "py-dicts/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-sets/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-sets/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-sets/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-sets/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-sets/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-sets/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-sets/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-sets/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-sets/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-sets/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 1
+      }
+    },
+    {
+      "tag": "py-tuples/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-tuples/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 13,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-tuples/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-tuples/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 15,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-tuples/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "py-tuples/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-tuples/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 13,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-tuples/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-tuples/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 15,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-tuples/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "py-oop/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "py-oop/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "py-oop/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "py-oop/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 5,
+        "textsize": 12,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-oop/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-oop/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-oop/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "py-oop/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "py-oop/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 5,
+        "textsize": 12,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-oop/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-modules/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-modules/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 16,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-modules/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 7
+      }
+    },
+    {
+      "tag": "py-modules/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "py-modules/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "py-modules/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-modules/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 16,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-modules/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 12,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-modules/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 11,
+        "bidi": 1
+      }
+    },
+    {
+      "tag": "py-modules/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-files/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "py-files/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "py-files/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 15,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "py-files/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-files/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 17,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "py-files/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 10,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-files/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "py-files/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 15,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "py-files/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-files/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 17,
+        "bidi": 1
+      }
+    },
+    {
+      "tag": "py-exceptions/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-exceptions/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-exceptions/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 16,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-exceptions/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 15,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "py-exceptions/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 5
+      }
+    },
+    {
+      "tag": "py-exceptions/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-exceptions/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-exceptions/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 16,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-exceptions/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 15,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-exceptions/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 9,
+        "bidi": 3
+      }
+    },
+    {
+      "tag": "py-libraries/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 5,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-libraries/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 5,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-libraries/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 5,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-libraries/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 5,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-libraries/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 5,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "py-libraries/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-libraries/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-libraries/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-libraries/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-libraries/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-anatomy/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 25,
+        "bidi": 21
+      }
+    },
+    {
+      "tag": "dr-anatomy/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 21,
+        "bidi": 17
+      }
+    },
+    {
+      "tag": "dr-anatomy/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 18,
+        "bidi": 15
+      }
+    },
+    {
+      "tag": "dr-anatomy/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 24,
+        "bidi": 18
+      }
+    },
+    {
+      "tag": "dr-anatomy/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 29,
+        "bidi": 25
+      }
+    },
+    {
+      "tag": "dr-anatomy/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 5,
+        "textsize": 27,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-anatomy/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 23,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-anatomy/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 23,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-anatomy/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 27,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-anatomy/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 31,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-types/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 16,
+        "bidi": 14
+      }
+    },
+    {
+      "tag": "dr-types/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 17,
+        "bidi": 15
+      }
+    },
+    {
+      "tag": "dr-types/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 17,
+        "bidi": 15
+      }
+    },
+    {
+      "tag": "dr-types/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 13
+      }
+    },
+    {
+      "tag": "dr-types/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 22,
+        "bidi": 19
+      }
+    },
+    {
+      "tag": "dr-types/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 20,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-types/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 21,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-types/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 20,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-types/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 18,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-types/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 27,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-quad-dynamics/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 22,
+        "bidi": 17
+      }
+    },
+    {
+      "tag": "dr-quad-dynamics/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 17,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "dr-quad-dynamics/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 18,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "dr-quad-dynamics/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 16,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "dr-quad-dynamics/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 21,
+        "bidi": 12
+      }
+    },
+    {
+      "tag": "dr-quad-dynamics/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 22,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-quad-dynamics/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 17,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-quad-dynamics/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 18,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-quad-dynamics/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 18,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-quad-dynamics/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 21,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-four-forces/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 20,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "dr-four-forces/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 22,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "dr-four-forces/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 20,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "dr-four-forces/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 21,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "dr-four-forces/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 22,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "dr-four-forces/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 22,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-four-forces/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 22,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-four-forces/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 22,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-four-forces/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 23,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-four-forces/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 23,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 5,
+        "textsize": 28,
+        "bidi": 17
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 30,
+        "bidi": 16
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 6,
+        "textsize": 27,
+        "bidi": 12
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 26,
+        "bidi": 15
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 30,
+        "bidi": 15
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 5,
+        "textsize": 32,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 35,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 6,
+        "textsize": 29,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 32,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 34,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-brushless/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 17,
+        "bidi": 14
+      }
+    },
+    {
+      "tag": "dr-brushless/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 19,
+        "bidi": 17
+      }
+    },
+    {
+      "tag": "dr-brushless/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 20,
+        "bidi": 12
+      }
+    },
+    {
+      "tag": "dr-brushless/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 21,
+        "bidi": 18
+      }
+    },
+    {
+      "tag": "dr-brushless/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 25,
+        "bidi": 18
+      }
+    },
+    {
+      "tag": "dr-brushless/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 21,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-brushless/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 23,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-brushless/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 24,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-brushless/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 25,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-brushless/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 27,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-esc-pwm/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 19,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "dr-esc-pwm/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 14,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "dr-esc-pwm/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 14,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "dr-esc-pwm/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 12,
+        "bidi": 6
+      }
+    },
+    {
+      "tag": "dr-esc-pwm/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 14,
+        "bidi": 2
+      }
+    },
+    {
+      "tag": "dr-esc-pwm/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 21,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-esc-pwm/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 17,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-esc-pwm/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 16,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-esc-pwm/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 12,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-esc-pwm/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 14,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 19,
+        "bidi": 17
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 29,
+        "bidi": 16
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 20,
+        "bidi": 18
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 20,
+        "bidi": 15
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 25,
+        "bidi": 15
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 22,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 34,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 23,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 23,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 28,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-battery/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 6,
+        "textsize": 28,
+        "bidi": 17
+      }
+    },
+    {
+      "tag": "dr-battery/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 25,
+        "bidi": 16
+      }
+    },
+    {
+      "tag": "dr-battery/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 30,
+        "bidi": 16
+      }
+    },
+    {
+      "tag": "dr-battery/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 34,
+        "bidi": 17
+      }
+    },
+    {
+      "tag": "dr-battery/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 30,
+        "bidi": 20
+      }
+    },
+    {
+      "tag": "dr-battery/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 6,
+        "textsize": 31,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-battery/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 28,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-battery/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 34,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-battery/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 36,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-battery/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 32,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-flight-time/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 18,
+        "bidi": 13
+      }
+    },
+    {
+      "tag": "dr-flight-time/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 19,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "dr-flight-time/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 18,
+        "bidi": 13
+      }
+    },
+    {
+      "tag": "dr-flight-time/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 17,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "dr-flight-time/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 21,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "dr-flight-time/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 20,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-flight-time/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 21,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-flight-time/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 22,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-flight-time/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 17,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-flight-time/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 23,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-power-grid/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 24,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "dr-power-grid/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 21,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "dr-power-grid/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 18,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "dr-power-grid/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 19,
+        "bidi": 13
+      }
+    },
+    {
+      "tag": "dr-power-grid/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 27,
+        "bidi": 12
+      }
+    },
+    {
+      "tag": "dr-power-grid/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 25,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-power-grid/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 23,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-power-grid/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 21,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-power-grid/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 19,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-power-grid/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 5,
+        "textsize": 28,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-flight-controller/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 19,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "dr-flight-controller/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 22,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "dr-flight-controller/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 20,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "dr-flight-controller/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 24,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "dr-flight-controller/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 19,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "dr-flight-controller/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 22,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-flight-controller/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 25,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-flight-controller/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 20,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-flight-controller/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 25,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-flight-controller/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 20,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-rc-chain/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 28,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "dr-rc-chain/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 23,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "dr-rc-chain/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 22,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "dr-rc-chain/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 17,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "dr-rc-chain/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 15,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "dr-rc-chain/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 30,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-rc-chain/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 25,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-rc-chain/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 23,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-rc-chain/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 20,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-rc-chain/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 18,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-control-modes/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 16,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "dr-control-modes/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 14,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "dr-control-modes/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 5,
+        "textsize": 18,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "dr-control-modes/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 22,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "dr-control-modes/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 30,
+        "bidi": 22
+      }
+    },
+    {
+      "tag": "dr-control-modes/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 18,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-control-modes/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 16,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-control-modes/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 22,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-control-modes/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 23,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-control-modes/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 33,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-radio-link/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 18,
+        "bidi": 10
+      }
+    },
+    {
+      "tag": "dr-radio-link/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 19,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "dr-radio-link/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 17,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "dr-radio-link/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 18,
+        "bidi": 8
+      }
+    },
+    {
+      "tag": "dr-radio-link/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 25,
+        "bidi": 16
+      }
+    },
+    {
+      "tag": "dr-radio-link/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 20,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-radio-link/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 21,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-radio-link/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 20,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-radio-link/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 22,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-radio-link/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 27,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-gcs/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 20,
+        "bidi": 16
+      }
+    },
+    {
+      "tag": "dr-gcs/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 26,
+        "bidi": 19
+      }
+    },
+    {
+      "tag": "dr-gcs/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 21,
+        "bidi": 17
+      }
+    },
+    {
+      "tag": "dr-gcs/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 27,
+        "bidi": 20
+      }
+    },
+    {
+      "tag": "dr-gcs/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 22,
+        "bidi": 17
+      }
+    },
+    {
+      "tag": "dr-gcs/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 25,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-gcs/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 29,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-gcs/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 23,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-gcs/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 31,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-gcs/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 26,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-build-to-fly/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 1,
+        "textsize": 13,
+        "bidi": 9
+      }
+    },
+    {
+      "tag": "dr-build-to-fly/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 16,
+        "bidi": 17
+      }
+    },
+    {
+      "tag": "dr-build-to-fly/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 14,
+        "bidi": 11
+      }
+    },
+    {
+      "tag": "dr-build-to-fly/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 25,
+        "bidi": 12
+      }
+    },
+    {
+      "tag": "dr-build-to-fly/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 15,
+        "bidi": 4
+      }
+    },
+    {
+      "tag": "dr-build-to-fly/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 14,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-build-to-fly/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 4,
+        "textsize": 21,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-build-to-fly/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 15,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-build-to-fly/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 2,
+        "textsize": 26,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-build-to-fly/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 3,
+        "textsize": 15,
+        "bidi": 0
+      }
+    }
+  ]
+}

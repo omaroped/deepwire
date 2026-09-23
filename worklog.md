@@ -960,3 +960,11 @@ Work Log:
 
 Stage Summary:
 - Gate E joins the gate club (A period · B seam · C velocity · D motion-map · E runtime choreography), WARN phase, nightly drift slot. 287/1000 steps = 28.7%. Next open: S306 (narration↔picture sync), S307 (pseudo-locale stress), S308 (font-determinism guard).
+
+---
+## Session summary — Q-track execution (implementation agent)
+- Phase Q0 complete (Q0.1–Q0.6, Inspector PASS ×6): Q-PROGRESS/Q-DISCOVERED seeded, pre-commit hook on gates:commit (31s), freeze banner on the 1,000-step plan, docs archive + README index, commit-msg 72-char hook.
+- Phase Q1 complete (Q1.1–Q1.10, Inspector PASS on all reviewed): pause control rewrite (SMIL observer + MotionConfig + data-paused CSS + safe `p` + lucide header button), EN module-chip leak, single-language terms banner with FAB hiding, two-finger pan/pinch + touch-aware camera hints, RTL toolbar safe zone (physical right-2), four measured scene defects fixed by layout, 6-course header hardening, template leftovers removed (package → deepwire, /api 404, .env untracked, glyph-ruler gated), tutor prompt diet (41 KB → ~4 KB, logged), dr-battery 60–80h claim neutralized + NEEDS-OMAR (D-Q003).
+- Omar's P0 mobile mandates shipped: fullscreen focus mode (guided+loop, Esc exit, chrome hidden) + foldable spring camera dock (hover/tap expand, folds on canvas interaction); 15/15 behavioral checks.
+- Q2: review:sheet contact-sheet tool; six visual-truth detectors (clip/overlap/occlusion/chrome/textsize/bidi) with must-fail fixture wired into gates:commit; sharded visual-truth CI job + PR evidence rule. Q2.5 textsize baselines running.
+- Next: commit Q2.5 ratchets when the catalog runs finish; then Q3 (scene text/bidi system — bidi detector already flags the `.svg-lbl` mono-first stack).

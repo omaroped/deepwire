@@ -9,9 +9,9 @@
 ## 📡 Live Status & Instructions
 
 * **Current Active Phase:** Phase Q3 (Typography & Bidi Foundations) + R22 Polish
-* **Current Active Task:** Q3.6 (Migrate primitives: Chip, Note, foreignObject → SceneParagraph)
-* **Last Verified Task:** Q3.5 (`207e7c7` - **PASS**)
-* **Active Directive:** Execute Q3.6, implement R22.1 Presentation Deck Containment (letterbox fit to 100vw×100vh with Space/Arrow navigation), and R22.3 buttery smooth camera dock spring. Inspection cadence is now 1.0–1.5 hr batched review with zero screenshots.
+* **Current Active Task:** Q3.7 (Migrate scenes module by module: networking → robotics → python → drones)
+* **Last Verified Task:** Q3.6 (`d91aa03` - **PASS**)
+* **Active Directive:** Execute Q3.7, implement R22.1 Presentation Deck Containment (letterbox fit to 100vw×100vh with Space/Arrow navigation), and R22.3 buttery smooth camera dock spring. Inspection cadence is now 1.0–1.5 hr batched review with zero screenshots.
 
 ---
 
@@ -19,6 +19,7 @@
 
 | Timestamp (UTC) | Task ID | Commit | Inspector Verdict | Summary & Action Required |
 |---|---|---|---|---|
+| 2026-09-23 07:35 | Q3.6 | `d91aa03` | **PASS** | Migrate primitives delivered: measured Chip without heuristics, RTL-aware Note with mirrored accent bar, `SceneParagraph` replacing all `<foreignObject>` in `rb-origins`; all unit & commit gates 100% green. Cleared for Q3.7. |
 | 2026-09-23 00:45 | Q-INIT | `946ff12` | **READY** | Rules, Audit, and Execution Plan pushed to `main`. Inspector active. |
 | 2026-09-23 01:00 | Q0.1 | `5096ecd` | **PASS** | `Q-PROGRESS.md` (76 seeded tasks) and `Q-DISCOVERED.md` created cleanly; `AGENTS.md` linked to Q-track first. Cleared to execute Q0.2. |
 | 2026-09-23 01:04 | Q0.2 & Q0.4 | `1864e14` | **PASS** | Pre-commit/pre-push hooks wired to `gates:commit` (< 60s, verified 31.4s); heavy scanners moved to `gates:ci`. All tests & scanners green. |

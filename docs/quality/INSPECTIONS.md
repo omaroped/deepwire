@@ -9,9 +9,9 @@
 ## 📡 Live Status & Instructions
 
 * **Current Active Phase:** Phase Q3 (Typography & Bidi Foundations)
-* **Current Active Task:** Q3.3 (Per-string direction: textDir(s) helper; SceneText sets direction + isolate)
-* **Last Verified Task:** Q3.2 (`c9afcb0` - **PASS**)
-* **Active Directive:** Execute Q3.3 (Per-string direction through primitives) and Q3.4 (`SceneText` primitive replacing `Lbl`). Phase Q2 is 100% COMPLETE. Keep Omar's Rule R22 mandates active across all reviews.
+* **Current Active Task:** Q3.5 (Code primitive for tokens: LTR isolated, mono, tspan isolation)
+* **Last Verified Task:** Q3.3 & Q3.4 (`2f2439f`, `3180828` - **PASS**)
+* **Active Directive:** Execute Q3.5 (`Code` primitive for tokens: LTR isolated, mono, tspan isolation) and Q3.6 (Migrate primitives: Chip, Note, foreignObject → SceneParagraph). Phase Q3 is progressing with high velocity. Keep Omar's Rule R22 mandates active across all reviews.
 
 ---
 
@@ -42,6 +42,8 @@
 | 2026-09-23 03:40 | Q2.5 | `5989397` | **PASS** | Full-catalog textsize baseline sweeps complete (620 states × 1440/390 viewports; reports in `docs/evidence/Q2.5/`); tighten-only ratchets committed (`tests/visual-truth-baseline-{1440,390}.json`). **Phase Q2 100% COMPLETE!** |
 | 2026-09-23 03:45 | Q3.1 | `a08f401` | **PASS** | Scene typography role tokens defined in `src/components/animations/typography.ts` (`sceneTitle: 20`, `heading: 15`, `body: 13`, `caption: 12`, `chip: 12.5`, `code: 12.5`, `numeric: 12.5`); `MIN_EFFECTIVE_TEXT_PX=12`; `textDir()` and `anchorFor()` verified. Cleared for Q3.2. |
 | 2026-09-23 05:40 | Q3.2 | `c9afcb0` | **PASS** | Font by role delivered: mono-first stack removed from `.svg-lbl`; scene prose restored to Plex Sans (Latin) + Plex Sans Arabic (Arabic); eliminates wide Arabic monospace gaps while code keeps mono; visual-truth evidence `docs/evidence/Q3.2/visual-truth.json` confirms 0 clip and 0 overlap regressions across 5 pilots in AR & EN; `gates:commit` 100% green. Cleared for Q3.3. |
+| 2026-09-23 06:50 | Q3.3 | `2f2439f` | **PASS** | Per-string direction via refined Arabic-containment law in `textDir()` (any strong Arabic character → rtl, correctly embedding LTR Latin acronyms like DNS/IP into Arabic RTL prose); `Lbl` preserves physical geometry while isolating bidi (`unicodeBidi: isolate`, `direction: dir`); `Note` title/rows, `Device` labels, and Shelf labels routed through `Lbl` with `baseline` prop preventing vertical shift regressions; visual-truth bidi findings eliminated from 262 to **0** across all 70 test states; verified on `sheet-rb-origins.png` and `sheet-py-lists.png`. |
+| 2026-09-23 06:50 | Q3.4 | `3180828` | **PASS** | `SceneText` primitive created in `src/components/animations/scene-text.tsx` enforcing role tokens (`SCENE_TYPOGRAPHY`), logical `align` resolution (`resolveAnchor`), `maxWidth` + `fit="wrap"` word packing, `fit="shrink"` floored at `MIN_EFFECTIVE_TEXT_PX = 12` (R7.5), and webfont measurement layer; all 25 unit assertions in `tests/ci/scene-text.test.mjs` pass and wired into commit gates; `gates:commit` 100% green. Cleared for Q3.5. |
 
 ---
 

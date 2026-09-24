@@ -63,7 +63,7 @@
     "test:concept-of-path": "node tests/ci/concept-of-path.test.mjs",
     "test:audit-outputs": "node tests/ci/audit-outputs.test.mjs",
     "test:runbook-template": "node tests/ci/runbook-template.test.mjs",
-    "test:ci": "node tests/ci/concept-of-path.test.mjs && node tests/ci/audit-outputs.test.mjs && node tests/ci/pr-audit-strategy.test.mjs && node tests/ci/nightly-issue.test.mjs && node tests/ci/pr-impact.test.mjs && node tests/ci/runbook-template.test.mjs && node tests/motion-map-fixture.test.mjs && node tests/ci/visual-truth-fixture.test.mjs && bun tests/ci/scene-text.test.mjs",
+    "test:ci": "node tests/ci/concept-of-path.test.mjs && node tests/ci/audit-outputs.test.mjs && node tests/ci/pr-audit-strategy.test.mjs && node tests/ci/nightly-issue.test.mjs && node tests/ci/pr-impact.test.mjs && node tests/ci/runbook-template.test.mjs && node tests/motion-map-fixture.test.mjs && node tests/ci/visual-truth-fixture.test.mjs && bun tests/ci/scene-text.test.mjs && bun tests/ci/layout.test.mjs",
     "audit:slice-proof": "node scripts/audit-slice-proof.mjs",
     "audit:shard-test": "node tests/audit/shard.test.mjs",
     "review:sheet": "bun scripts/review-sheet.mjs"

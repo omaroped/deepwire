@@ -30,6 +30,7 @@ import {
   splitCodeTokens,
   MIN_EFFECTIVE_TEXT_PX,
 } from "./typography";
+import { useFontsTick } from "./layout/measure";
 
 const MONO_STACK =
   "var(--font-mono-latin), var(--font-arabic), ui-monospace, monospace";
@@ -40,22 +41,6 @@ const MONO_STACK =
    commit and re-measured once webfonts finish, so geometry is
    deterministic for SSR paint and the audit runner (M15 law).
    ------------------------------------------------------------ */
-
-function useFontsTick(): number {
-  const [fontsTick, setFontsTick] = useState(0);
-  useLayoutEffect(() => {
-    if (typeof document !== "undefined" && document.fonts) {
-      let alive = true;
-      document.fonts.ready.then(() => {
-        if (alive) setFontsTick((n) => n + 1);
-      });
-      return () => {
-        alive = false;
-      };
-    }
-  }, []);
-  return fontsTick;
-}
 
 /** single-line width of `text` rendered at fontSize/weight (null until measured) */
 export function useMeasuredTextWidth(
@@ -94,8 +79,10 @@ export function useMeasuredTextWidth(
   return [width, measureEl] as const;
 }
 
-/** greedy word-wrap (+ optional floored shrink) against a hidden layer */
-function useSvgWrap(
+/** greedy word-wrap (+ optional floored shrink) against a hidden layer.
+ * Q4.2: exported for the layout primitives (BoxText) — one wrap
+ * implementation for the whole text system. */
+export function useSvgWrap(
   text: string,
   maxWidth: number | undefined,
   size: number,

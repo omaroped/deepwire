@@ -82,22 +82,28 @@ export function Scene({
   accentVar = "var(--mod-networking)",
   className,
   title,
+  w = SCENE_W,
+  h = SCENE_H,
 }: {
   children: React.ReactNode;
   dwg?: string;
   accentVar?: string;
   className?: string;
   title?: string;
+  /** Q4.2 — composition size (defaults keep the 960×540 law;
+   * the portrait phone prototype renders 540×960 through this) */
+  w?: number;
+  h?: number;
 }) {
   return (
     <svg
-      viewBox={`0 0 ${SCENE_W} ${SCENE_H}`}
+      viewBox={`0 0 ${w} ${h}`}
             className={`dw-stage-svg ${className ?? ""}`}
       role="img"
       aria-label={title}
       style={{ display: "block", width: "100%", height: "auto", direction: "ltr" }}
     >
-      <rect x={0} y={0} width={SCENE_W} height={SCENE_H} fill="var(--stage-bg)" />
+      <rect x={0} y={0} width={w} height={h} fill="var(--stage-bg)" />
       <defs>
         <pattern id="dw-dots" width={24} height={24} patternUnits="userSpaceOnUse">
           <circle cx={1.5} cy={1.5} r={1.2} fill="var(--stage-grid)" />
@@ -110,9 +116,9 @@ export function Scene({
           <stop offset="100%" stopColor="var(--stage-vignette)" stopOpacity={0.85} />
         </radialGradient>
       </defs>
-      <rect x={0} y={0} width={SCENE_W} height={SCENE_H} fill="url(#dw-dots)" />
-      <rect x={0} y={0} width={SCENE_W} height={SCENE_H} fill="url(#dw-vin)" />
-      <BlueprintFrame dwg={dwg} accentVar={accentVar} />
+      <rect x={0} y={0} width={w} height={h} fill="url(#dw-dots)" />
+      <rect x={0} y={0} width={w} height={h} fill="url(#dw-vin)" />
+      <BlueprintFrame dwg={dwg} accentVar={accentVar} w={w} h={h} />
       {children}
     </svg>
   );
@@ -120,22 +126,32 @@ export function Scene({
 
 /* ---------- Blueprint house style (M02/4.4) ---------- */
 
-export function BlueprintFrame({ dwg, accentVar }: { dwg?: string; accentVar: string }) {
+export function BlueprintFrame({
+  dwg,
+  accentVar,
+  w = SCENE_W,
+  h = SCENE_H,
+}: {
+  dwg?: string;
+  accentVar: string;
+  w?: number;
+  h?: number;
+}) {
   const L = 26;
   const t = 2;
   const corners: Array<[number, number, number, number]> = [
     // [x, y, sx, sy] — corner bracket anchor points
     [14, 14, 1, 1],
-    [SCENE_W - 14, 14, -1, 1],
-    [14, SCENE_H - 14, 1, -1],
-    [SCENE_W - 14, SCENE_H - 14, -1, -1],
+    [w - 14, 14, -1, 1],
+    [14, h - 14, 1, -1],
+    [w - 14, h - 14, -1, -1],
   ];
   /* Step 8 — secondary inner brackets: machined double-line corners */
   const inner: Array<[number, number, number, number]> = [
     [20, 20, 1, 1],
-    [SCENE_W - 20, 20, -1, 1],
-    [20, SCENE_H - 20, 1, -1],
-    [SCENE_W - 20, SCENE_H - 20, -1, -1],
+    [w - 20, 20, -1, 1],
+    [20, h - 20, 1, -1],
+    [w - 20, h - 20, -1, -1],
   ];
   const li = 12;
   /* Step 8 — engineering title block: uniform-width boxed cell
@@ -144,7 +160,7 @@ export function BlueprintFrame({ dwg, accentVar }: { dwg?: string; accentVar: st
      size, and opacity are UNCHANGED — zero text-overlap delta. */
   const tbW = 288;
   const tbH = 21;
-  const tbY = SCENE_H - 38;
+  const tbY = h - 38;
   return (
     <g aria-hidden="true" style={{ pointerEvents: "none" }}>
       {corners.map(([x, y, sx, sy], i) => (
@@ -171,17 +187,17 @@ export function BlueprintFrame({ dwg, accentVar }: { dwg?: string; accentVar: st
       ))}
       {/* crosshair ticks at midpoints */}
       <g stroke="var(--stage-grid)" strokeWidth={1.5}>
-        <line x1={SCENE_W / 2} y1={6} x2={SCENE_W / 2} y2={18} />
-        <line x1={SCENE_W / 2} y1={SCENE_H - 18} x2={SCENE_W / 2} y2={SCENE_H - 6} />
-        <line x1={6} y1={SCENE_H / 2} x2={18} y2={SCENE_H / 2} />
-        <line x1={SCENE_W - 18} y1={SCENE_H / 2} x2={SCENE_W - 6} y2={SCENE_H / 2} />
+        <line x1={w / 2} y1={6} x2={w / 2} y2={18} />
+        <line x1={w / 2} y1={h - 18} x2={w / 2} y2={h - 6} />
+        <line x1={6} y1={h / 2} x2={18} y2={h / 2} />
+        <line x1={w - 18} y1={h / 2} x2={w - 6} y2={h / 2} />
       </g>
       {/* Step 8 — registration dots at the four crosshair centers */}
       <g fill="var(--ink-3)" opacity={0.45}>
-        <circle cx={SCENE_W / 2} cy={12} r={1.8} />
-        <circle cx={SCENE_W / 2} cy={SCENE_H - 12} r={1.8} />
-        <circle cx={12} cy={SCENE_H / 2} r={1.8} />
-        <circle cx={SCENE_W - 12} cy={SCENE_H / 2} r={1.8} />
+        <circle cx={w / 2} cy={12} r={1.8} />
+        <circle cx={w / 2} cy={h - 12} r={1.8} />
+        <circle cx={12} cy={h / 2} r={1.8} />
+        <circle cx={w - 12} cy={h / 2} r={1.8} />
       </g>
       {dwg ? (
         <g>
@@ -189,7 +205,7 @@ export function BlueprintFrame({ dwg, accentVar }: { dwg?: string; accentVar: st
           <rect x={14} y={tbY} width={3} height={tbH} fill={accentVar} opacity={0.75} />
           <text
             x={22}
-            y={SCENE_H - 22}
+            y={h - 22}
             className="dwg-title"
             fontSize={13}
             fill="var(--ink)"

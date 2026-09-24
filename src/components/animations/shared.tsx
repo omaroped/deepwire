@@ -13,8 +13,11 @@
    ============================================================ */
 
 import React, { useLayoutEffect, useRef, useState } from "react";
-import { textDir } from "./typography";
-import { MixedLbl, codeAwareChildren, useMeasuredTextWidth } from "./scene-text";
+import { textDir, SCENE_TYPOGRAPHY } from "./typography";
+import { MixedLbl, SceneParagraph, codeAwareChildren, useMeasuredTextWidth, useSvgWrap } from "./scene-text";
+import { useDeclareSize } from "./layout/Box";
+import { useFontsTick } from "./layout/measure";
+import { cardHeight, noteHeight } from "./layout/geometry";
 /* Q3.4/Q3.5: SceneText + the Code family are the successor primitives —
    re-exported so scenes keep a single import surface (../shared) while
    the module stays under the Q8.2 size budget. */
@@ -577,6 +580,7 @@ export function Note({
   color = "var(--accent)",
   lineH = 22,
   lift = true,
+  onMeasuredHeight,
 }: {
   x: number;
   y: number;
@@ -587,6 +591,10 @@ export function Note({
   lineH?: number;
   /** Step 8 — soft card elevation (rect only — never the text) */
   lift?: boolean;
+  /** Q4.3 grow-aware escape hatch: fires with the measured height
+   * whenever wrapping changes it — position siblings from THIS,
+   * never a fixed y guess. */
+  onMeasuredHeight?: (h: number) => void;
 }) {
   /* M15: sentence lines wrap to the note width with exact SVG
      metrics; the note grows downward. Measured in a layout
@@ -627,7 +635,13 @@ export function Note({
   const rows = wrapped ?? lines.map((l) => [l]);
   const totalRows = rows.reduce((n, r) => n + r.length, 0);
   const padY = 14;
-  const h = (title ? 26 : 0) + totalRows * lineH + padY * 2 - 6;
+  /* Q4.3 — height composed by the pure geometry law (unit-tested);
+     declared to an enclosing Box and reported to the scene. */
+  const h = noteHeight({ titled: Boolean(title), rows: totalRows, lineH, padY });
+  useDeclareSize({ h }, [h, fontsTick, wrapped !== null]);
+  useLayoutEffect(() => {
+    onMeasuredHeight?.(h);
+  }, [h, onMeasuredHeight]);
   /* Q3.6 — RTL-aware note: the note's dominant direction (title, else
      first line) decides the READING edge. Padding is logical: 16 px from
      the reading start, and the accent bar rides that same edge. Rows
@@ -696,6 +710,119 @@ function rowOffset(rows: string[][], i: number): number {
   let n = 0;
   for (let k = 0; k < i; k++) n += rows[k].length;
   return n;
+}
+
+/* ============================================================
+   Q4.3 — Card: the GROW-AWARE scene card.
+
+   A framed card that sizes its HEIGHT from measured content
+   (title band + wrapped body rows) instead of a caller-guessed
+   h — the rb-origins pillar pattern, generalized:
+   - height composed by the pure `cardHeight` law (geometry.ts,
+     unit-tested) from the SAME wrap metrics SceneParagraph
+     uses — deterministic for SSR paint and webfont settle;
+   - declared to an enclosing Box via useDeclareSize (auto-h
+     Box grows around it) and reported via onMeasuredHeight so
+     scenes position SIBLINGS from the real height — never a
+     fixed y guess;
+   - reading direction from the dominant string (title, else
+     body — the Note law): accent bar rides the reading-start
+     edge, body budget is symmetric so no mirroring is needed.
+   ============================================================ */
+
+export function Card({
+  x,
+  y,
+  w,
+  title,
+  text,
+  color = "var(--accent)",
+  titleAlign = "start",
+  bodyAlign = "start",
+  minH = 0,
+  padX = 14,
+  padTop = 14,
+  padBottom = 14,
+  radius = 12,
+  strokeWidth = 1.4,
+  lift = false,
+  onMeasuredHeight,
+}: {
+  x: number;
+  y: number;
+  /** frame width — the card hugs this; height is MEASURED */
+  w: number;
+  title?: string;
+  /** body paragraph — wraps to w − 2·padX, grows the card */
+  text?: string;
+  /** stroke + accent bar + title fill (pillar DNA) */
+  color?: string;
+  titleAlign?: "start" | "center";
+  bodyAlign?: "start" | "center" | "end";
+  /** height floor (e.g. to keep a row of cards uniform) */
+  minH?: number;
+  padX?: number;
+  padTop?: number;
+  padBottom?: number;
+  radius?: number;
+  strokeWidth?: number;
+  /** soft card elevation (rect only — never the text) */
+  lift?: boolean;
+  /** Q4.3 grow-aware escape hatch: fires with the measured
+   * height whenever wrapping changes it. */
+  onMeasuredHeight?: (h: number) => void;
+}) {
+  const bodySpec = SCENE_TYPOGRAPHY.body;
+  const titleSpec = SCENE_TYPOGRAPHY.heading;
+  const fontsTick = useFontsTick();
+  /* the SAME wrap law SceneParagraph applies — measured in a
+     hidden layer, re-ticked when webfonts settle */
+  const budget = Math.max(60, w - padX * 2);
+  const { rows: wrapped, measureEl } = useSvgWrap(text ?? "", budget, bodySpec.size, bodySpec.weight, text ? "wrap" : undefined);
+  const rows = wrapped ?? (text ? [text] : []);
+  const lineH = bodySpec.size * bodySpec.lineHeight;
+  const h = cardHeight({
+    titled: Boolean(title),
+    rows: rows.length,
+    lineH,
+    padTop,
+    padBottom,
+    titleH: titleSpec.size * titleSpec.lineHeight,
+    gap: 8,
+    minH,
+  });
+  useDeclareSize({ h }, [h, fontsTick, wrapped !== null]);
+  useLayoutEffect(() => {
+    onMeasuredHeight?.(h);
+  }, [h, onMeasuredHeight]);
+
+  /* reading edge from the dominant string (the Note law) */
+  const dir = textDir(title ?? text ?? "");
+  const barX = dir === "rtl" ? x + w - 3.5 : x;
+  const bodyTop = y + padTop + (title ? titleSpec.size * titleSpec.lineHeight + 8 : 0);
+  const bodyX = x + padX;
+  const bodyW = w - padX * 2;
+  const titleY = y + padTop + 10; /* alphabetic baseline inside the title band */
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={radius} fill="var(--card)" stroke={color} strokeWidth={strokeWidth} className={lift ? "dw-elev" : undefined} />
+      <rect x={barX} y={y} width={3.5} height={h} rx={2} fill={color} />
+      {title ? (
+        <MixedLbl
+          x={titleAlign === "center" ? x + w / 2 : dir === "rtl" ? x + w - padX : x + padX}
+          y={titleY}
+          size={titleSpec.size}
+          weight={titleSpec.weight}
+          fill={color}
+          baseline="alphabetic"
+          anchor={titleAlign === "center" ? "middle" : "start"}
+          text={title}
+        />
+      ) : null}
+      {text ? <SceneParagraph x={bodyX} y={bodyTop} w={bodyW} align={bodyAlign} fill="var(--ink-2)" text={text} /> : null}
+      {measureEl}
+    </g>
+  );
 }
 
 /* ---------- Status marks ---------- */

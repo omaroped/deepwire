@@ -17,6 +17,9 @@ import {
   rectDist,
   intersects,
   clampRect,
+  noteHeight,
+  cardHeight,
+  afterHeight,
 } from "../../src/components/animations/layout/geometry.ts";
 
 const R = (x, y, w, h) => ({ x, y, w, h });
@@ -155,5 +158,53 @@ const pick6 = pickAnchorSide(R(100, 100, 80, 40), S(200, 16), {
   avoid: [R(60, 148, 260, 40)],
 });
 strictEq("blocked bottom → clear top chosen", pick6.side, "top");
+
+/* ---------- Q4.3: grow-aware card height laws ---------- */
+/* Note law: legacy inline formula was (title?26:0)+rows*lineH+padY*2−6 —
+   the extracted helper MUST reproduce it exactly (shipped == tested). */
+strictEq(
+  "noteHeight untitled single row = legacy formula (22+28−6)",
+  noteHeight({ titled: false, rows: 1, lineH: 22 }),
+  44
+);
+strictEq(
+  "noteHeight titled 2 rows = legacy formula (26+44+22)",
+  noteHeight({ titled: true, rows: 2, lineH: 22 }),
+  92
+);
+strictEq(
+  "noteHeight respects custom lineH/padY",
+  noteHeight({ titled: true, rows: 3, lineH: 20, padY: 16 }),
+  26 + 60 + 32 - 6
+);
+/* Card law: top+title band+gap+rows·lineH+bottom, floored at minH */
+strictEq(
+  "cardHeight titled composes pad+title+gap+rows+pad",
+  cardHeight({ titled: true, rows: 2, lineH: 19.5, titleH: 21 }),
+  96
+);
+strictEq(
+  "cardHeight untitled drops BOTH title band and gap",
+  cardHeight({ titled: false, rows: 2, lineH: 19.5, titleH: 21 }),
+  67
+);
+strictEq(
+  "cardHeight minH floors short content",
+  cardHeight({ titled: false, rows: 0, lineH: 19.5, minH: 80 }),
+  80
+);
+strictEq(
+  "cardHeight minH never floors taller content",
+  cardHeight({ titled: true, rows: 2, lineH: 19.5, titleH: 21, minH: 80 }),
+  96
+);
+/* the positioning law the whole task exists for: the sibling after a
+   grow-aware card starts at measuredH + gap — same number from the
+   afterHeight escape hatch and from the Column kernel */
+strictEq(
+  "afterHeight/colPlace: sibling at measured h + gap",
+  afterHeight(92, 38),
+  colPlace([S(210, 92), S(480, 92)], { gap: 38 })[1].y
+);
 
 process.exit(failures() === 0 ? 0 : 1);

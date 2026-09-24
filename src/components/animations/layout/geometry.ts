@@ -325,3 +325,50 @@ export function pickAnchorSide(
   }
   return best!;
 }
+
+/* ============================================================
+   Q4.3 — Grow-aware card height laws (pure, DOM-free).
+
+   Note and Card measure their TEXT in the DOM (hidden layer,
+   fonts-ready re-tick) but their HEIGHT is composed here so
+   the shipped law and the unit-tested law are one and the
+   same. Siblings position from these heights — never from a
+   fixed y guess.
+   ============================================================ */
+
+/** Height of the scene `Note` card (shared.tsx): title band
+ * (26 px when present) + one line box per wrapped row + 2·padY
+ * − 6 optical trim. `rows` = TOTAL wrapped rows across lines. */
+export function noteHeight(opts: { titled: boolean; rows: number; lineH: number; padY?: number }): number {
+  const padY = opts.padY ?? 14;
+  return (opts.titled ? 26 : 0) + opts.rows * opts.lineH + padY * 2 - 6;
+}
+
+/** Height of the scene `Card` (shared.tsx): top padding + title
+ * band (when titled) + gap under the title + one line box per
+ * wrapped body row + bottom padding, floored at `minH`. An
+ * untitled card drops BOTH the title band and the gap. */
+export function cardHeight(opts: {
+  titled: boolean;
+  rows: number;
+  lineH: number;
+  padTop?: number;
+  padBottom?: number;
+  titleH?: number;
+  gap?: number;
+  minH?: number;
+}): number {
+  const padTop = opts.padTop ?? 14;
+  const padBottom = opts.padBottom ?? 14;
+  const titleH = opts.titled ? (opts.titleH ?? 20) : 0;
+  const gap = opts.titled ? (opts.gap ?? 8) : 0;
+  const content = padTop + titleH + gap + opts.rows * opts.lineH + padBottom;
+  return Math.max(opts.minH ?? 0, content);
+}
+
+/** Where the NEXT sibling goes after a grow-aware card: the
+ * card's measured height plus the stacking gap (the law the
+ * `onMeasuredHeight` escape hatch feeds). */
+export function afterHeight(measuredH: number, gap = 8): number {
+  return measuredH + gap;
+}

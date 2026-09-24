@@ -10,7 +10,8 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, Note, Device, Check, Cross, SceneParagraph } from "../shared";
+import { Scene, Lbl, Chip, Note, Card, Device, Check, Cross, SceneParagraph } from "../shared";
+import { afterHeight } from "../layout/geometry";
 import type { GuidedSceneProps } from "../registry";
 
 const INTRO = { opacity: 0, y: 14 };
@@ -84,39 +85,58 @@ function StepFiction({ labels }: { labels: Record<string, string> }) {
 /* ---------- Step 3: the definition ----------
    Q1.6 layout contract for this step: the robot glyph owns the band
    y≈100..170 (drawn LAST — a key glyph is never covered, R6.10); the
-   three pillar cards own y=220..354 with a content-derived height
-   (header 26 + worst-case 4 wrapped EN lines ≈ 80 + padding) and
-   overflow-visible text boxes, so no language/font metric can clip
-   them (R6.9); the definition note owns the bottom band. */
+   three pillar cards own y=220.. with a MEASURED height (Q4.3 —
+   Card reports its wrapped height, no fixed h guess, R6.9); the
+   definition note sits AFTER the tallest pillar (layout-positioned,
+   not fixed y) so no language/font metric can collide (R6.9). */
 
 const PILLAR_CARD_TOP = 220;
-const PILLAR_CARD_H = 134;
+/** pre-measure default = the Q1.6 worst-case envelope; replaced by
+ * the real max as soon as all three cards report their height */
+const PILLAR_CARD_DEFAULT_H = 134;
+/** visual gap between the pillar band and the definition note */
+const PILLAR_NOTE_GAP = 38;
 
 function StepDefinition({ labels }: { labels: Record<string, string> }) {
   const pillars = [
-    { x: 190, y: PILLAR_CARD_TOP, title: labels.pillarSense, text: labels.pillarSenseText, color: "var(--net-cyan)" },
-    { x: 480, y: PILLAR_CARD_TOP, title: labels.pillarThink, text: labels.pillarThinkText, color: "var(--net-violet)" },
-    { x: 770, y: PILLAR_CARD_TOP, title: labels.pillarAct, text: labels.pillarActText, color: "var(--net-amber)" },
+    { x: 190, title: labels.pillarSense, text: labels.pillarSenseText, color: "var(--net-cyan)" },
+    { x: 480, title: labels.pillarThink, text: labels.pillarThinkText, color: "var(--net-violet)" },
+    { x: 770, title: labels.pillarAct, text: labels.pillarActText, color: "var(--net-amber)" },
   ];
+  /* Q4.3 grow-aware: each Card reports its measured height; the
+     tallest one positions the definition note (shrink-safe on
+     language switch — max of the REPORTED values, not a floor) */
+  const [measured, setMeasured] = React.useState<Record<string, number>>({});
+  const allReported = pillars.every((p) => measured[p.title] != null);
+  const pillarH = allReported
+    ? Math.max(...pillars.map((p) => measured[p.title]))
+    : PILLAR_CARD_DEFAULT_H;
+  const noteY = afterHeight(PILLAR_CARD_TOP + pillarH, PILLAR_NOTE_GAP);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       {/* pillar cards first; the robot draws after them (never covered) */}
       {pillars.map((p, i) => (
         <motion.g key={p.title} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.18, ...EASE }}>
-          <rect x={p.x - 105} y={p.y} width={210} height={PILLAR_CARD_H} rx={12} fill="var(--card)" stroke={p.color} strokeWidth={1.6} />
-          <Lbl x={p.x} y={p.y + 26} size={15} fill={p.color} weight={700}>
-            {p.title}
-          </Lbl>
-          {/* Q3.6 — SceneParagraph replaces the foreignObject */}
-          <SceneParagraph x={p.x - 92} y={p.y + 40} w={184} fill="var(--ink-2)" text={p.text} />
-          <line x1={p.x} y1={p.y} x2={480} y2={182} stroke={p.color} strokeWidth={1.2} strokeDasharray="3 5" opacity={0.6} />
+          <Card
+            x={p.x - 105}
+            y={PILLAR_CARD_TOP}
+            w={210}
+            title={p.title}
+            text={p.text}
+            color={p.color}
+            titleAlign="center"
+            onMeasuredHeight={(h) =>
+              setMeasured((prev) => (prev[p.title] === h ? prev : { ...prev, [p.title]: h }))
+            }
+          />
+          <line x1={p.x} y1={PILLAR_CARD_TOP} x2={480} y2={182} stroke={p.color} strokeWidth={1.2} strokeDasharray="3 5" opacity={0.6} />
         </motion.g>
       ))}
       <Lbl x={480} y={196} size={14} fill="var(--ink-2)">
         {labels.definitionHint}
       </Lbl>
       <Device x={480} y={140} kind="robot" color="var(--mod-robotics)" scale={1.7} labelBelow={false} />
-      <Note x={240} y={392} w={480} title={labels.definitionTitle} lines={[labels.definitionText]} color="var(--mod-robotics)" />
+      <Note x={240} y={noteY} w={480} title={labels.definitionTitle} lines={[labels.definitionText]} color="var(--mod-robotics)" />
     </motion.g>
   );
 }

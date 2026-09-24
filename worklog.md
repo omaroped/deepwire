@@ -1033,3 +1033,19 @@ Stage Summary:
 - The layout system exists and is proven on real content: Box/Row/Column/Grid/Slot/Anchor with deterministic font-ready measurement, 46 unit assertions, specimen + two phone prototypes visually verified in AR/EN at both viewports.
 - Q4.1 is NEEDS-OMAR: ADR 0013 waits for the strategy pick; the ADR records the recommendation (B default + A migration) so Q4.6 can start the stage-level work either way.
 - Next per plan: Q4.3 grow-aware cards (Box's declare machinery is its foundation), Q4.4 layering contract, Q4.5 ?debug=layout overlay (Slot zones already emit data-dw-zones/data-dw-slot hooks).
+---
+Task ID: Q4.3
+Agent: main (Super Z) — the Coder
+Task: Grow-aware cards — Note/Card report measured height; siblings positioned by layout (TASKS.md P0; done-when rb-origins s3 reflow AR/EN).
+
+Work Log:
+- Pure laws in geometry.ts: noteHeight (legacy inline formula, byte-equal), cardHeight (pad+title band+gap+rows·lineH+padBottom, minH floor), afterHeight (sibling start = measured h + gap). Shipped == tested.
+- shared.tsx Note: height routed through noteHeight; declares to enclosing Box via useDeclareSize; new onMeasuredHeight prop (layout-effect, fires on every wrap change).
+- shared.tsx Card (NEW): grow-aware scene card — measured title+paragraph height, reading-edge accent bar (Note DNA, rtl-mirrored), titleAlign/bodyAlign logical, minH floor for uniform rows; declares + reports h.
+- rb-origins s3: pillars → Card (titleAlign center), scene tracks reported heights (shrink-safe max of REPORTED values), note y = afterHeight(220+max, 38). Probe: AR pillar max 96 → note y 354; EN max 115.5 → note y 373.5 (was fixed 134/392). Reflow law proven per-language.
+- 8 unit assertions (54 total) in tests/ci/layout.test.mjs — all green; gates:commit exit 0 (after reinstalling the reaped Playwright headless-shell cache — environmental, not a regression).
+- Evidence docs/evidence/Q4.3/: sheet (AR+EN × 390/1440 × 5 steps), s3 close-ups both langs inspected (R5.2), visual-truth.json: 0 clip/overlap/occlusion/bidi @1440; 390 chrome/textsize = pre-existing phone classes (Q4.6's target).
+
+Stage Summary:
+- Cards now report truth: any scene can position siblings from measured heights (Box-enclosed via useDeclareSize, or the onMeasuredHeight escape hatch).
+- Next OPEN: Q4.4 layering contract (P1, ADR-0014), then Q4.5 ?debug=layout overlay.

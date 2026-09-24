@@ -1,6 +1,6 @@
 # ADR-0013: Phone strategy for the guided/loop stage at 390 px
 
-- **Status:** PROPOSED — **NEEDS-OMAR** (Omar picks the strategy; implementation of the pick is Q4.6)
+- **Status:** ACCEPTED — Option B: spring camera framing (Omar, 2026-09-24) — **NEEDS-OMAR** (Omar picks the strategy; implementation of the pick is Q4.6)
 - **Date:** 2026-09-24
 - **Deciders:** Omar (product owner) · Coder (drafter, prototypes + ADR)
 - **Supersedes:** none. Builds on R22.1 (fullscreen focus mode, shipped) and Q3.1 (type tokens sized for "the phone composition that Q4 establishes").
@@ -90,3 +90,22 @@ reachable from the gated route `/proto/phone`:
 - `docs/evidence/Q4.1/` — AR+EN contact sheets of both prototypes at 390×844 (steps 1–5).
 - `tests/ci/layout.test.mjs` — the pure layout laws the prototypes are built on (46 assertions).
 - The camera fit math is disclosed above and visible live in the `camera ×k` badge.
+
+---
+
+## Decision Record
+
+**Decided:** 2026-09-24 by Omar  
+**Choice:** Option B — Camera-Framing (≥ 1.0 Effective Scale + HTML Narration Below)
+
+**Rationale:**
+- Single authoring pass: all 62 scenes stay in the 1440-unit coordinate system
+- Spring camera guarantees ≥ 1.0 effective scale → zero sub-12 px text at the framed region
+- HTML narration below the stage provides full typographic freedom for Arabic/English prose
+- Option A (portrait re-authoring) reserved as a fallback for scenes with extreme aspect ratios
+
+**Implementation Gate:**
+- Q4.3: Grow-aware cards (so camera framing has accurate content heights)
+- Q4.4: Layering contract (so camera knows which elements to frame)
+- Q4.5: `?debug=layout` overlay showing effective scale at each viewport
+- Q4.6: Phone composition in shared stage (the actual camera + narration wiring)

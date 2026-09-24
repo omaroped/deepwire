@@ -67,7 +67,7 @@ function StepSources({ labels }: { labels: Record<string, string> }) {
       <path d="M 398 282 l -14 -7 l 2 16 Z" fill="var(--net-amber)" />
 
       {/* source 2 — the ground station */}
-      <Device x={760} y={190} kind="laptop" scale={1.5} label={labels.srcGcs} color="var(--net-cyan)" />
+      <Device x={760} y={190} kind="laptop" scale={1.5} label={labels.srcGcs} color="var(--net-cyan)" keyGlyph />
       <Wire d="M 712 216 C 660 250 620 268 576 280" color="var(--net-cyan)" width={2.4} />
       <path d="M 564 282 l 14 -7 l -2 16 Z" fill="var(--net-cyan)" />
 

@@ -222,7 +222,7 @@ function StepLoophole({ labels: L, stepT }: { labels: RbLawsLabels; stepT: numbe
 
       {/* Speedy riding the orbit — player-clock driven rotation */}
       <g transform={`rotate(${angle} ${cx} ${cy})`}>
-        <Device x={cx + orbitR} y={cy} kind="robot" color={ACC} scale={0.95} />
+        <Device x={cx + orbitR} y={cy} kind="robot" color={ACC} scale={0.95} keyGlyph />
       </g>
       <Lbl x={330} y={222} size={11} fill="var(--ink-2)">
         {L.speedy}

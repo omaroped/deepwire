@@ -1049,3 +1049,20 @@ Work Log:
 Stage Summary:
 - Cards now report truth: any scene can position siblings from measured heights (Box-enclosed via useDeclareSize, or the onMeasuredHeight escape hatch).
 - Next OPEN: Q4.4 layering contract (P1, ADR-0014), then Q4.5 ?debug=layout overlay.
+---
+Task ID: Q4.4
+Agent: main (Super Z) — the Coder
+Task: Layering contract — layer props, render order from layer, layer-aware Q2.3 detector, ADR-0014 (TASKS.md P1).
+
+Work Log:
+- ADR-0014 (docs/adr/0014-layer-taxonomy.md): bg/mid/fg/chrome strata; supersedes the 7-value sketch; laws: declaration defaults, bucket paint order, intent = strictly-higher coverer, keyGlyph tagging.
+- geometry.ts: LAYER_ORDER/layerRank/occlusionIntentional (pure, 6 new assertions — 60 total). layout/Layers.tsx: bucket renderer (bg→mid→fg→chrome regardless of JSX order), barrel export.
+- shared.tsx: layer prop + data-dw-layer on Lbl(fg)/Chip/Note/Card/Device(mid); Device keyGlyph → data-dw-key. Scene backdrop rects (bg/dots/vignette) → pointerEvents=none.
+- Detector (visual-truth.mjs): occlusion skips covers on a strictly higher layer; coverer must be INSIDE the stage svg (HTML = Q2.4's jurisdiction); findings record coveredLayer/covererLayer. Must-fail fixture still fires.
+- D-Q007 (Q-DISCOVERED): found + fixed a false-positive class — the transparent vignette rect was the topmost HIT at glyph bbox corners (element opacity 1, invisible gradient) and read as a same-layer cover on every tagged scene.
+- 10 scenes tagged keyGlyph (rb-origins, rb-laws, dns, ip-address, ports, dhcp, firewall, mac-address, packets, tcp-udp). Probe script scripts/q44-probe.mjs mirrored the detector context to identify the coverer rect (vignette) via parent-chain dump.
+- Proof: 50 states × AR/EN @1440 → 0 occlusion findings (docs/evidence/Q4.4/visual-truth.json); gates:commit exit 0. Sandbox battles: Playwright headless-shell cache reaped (reinstalled); dev server killed by tool-shell exit (nohup + disown restart).
+
+Stage Summary:
+- Intent is now declarative: scenes declare layers, the detector distinguishes intentional paint order from defects, Q4.7 migrations inherit the vocabulary.
+- Next OPEN: Q4.5 ?debug=layout overlay (P1), then Q4.6 phone composition (P2, Option B wiring).

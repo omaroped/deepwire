@@ -44,7 +44,7 @@ export function DnsScene({ step, labels }: GuidedSceneProps) {
 function StepName({ labels }: { labels: Record<string, string> }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Device x={300} y={330} kind="laptop" label={labels.browser} color="var(--mod-networking)" scale={1.6} />
+      <Device x={300} y={330} kind="laptop" label={labels.browser} color="var(--mod-networking)" scale={1.6} keyGlyph />
       <Device x={650} y={330} kind="server" label={labels.host} color="var(--mod-robotics)" scale={1.6} />
       {/* domain chip above browser */}
       <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3, ...EASE }} style={{ transformOrigin: "300px 200px" }}>

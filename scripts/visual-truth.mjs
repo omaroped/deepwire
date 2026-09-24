@@ -60,6 +60,15 @@ const SLEEP = Number(arg("sleep", "1800"));
 function pageChecks(rootSelector) {
   const root = document.querySelector(rootSelector);
   if (!root) return { scope: "none", clips: [], overlaps: [], occlusions: [], chrome: [], textsize: [], bidi: [] };
+  /* Q4.4 — layer taxonomy (ADR-0014): resolve the declared layer of an
+     element by walking up to the nearest [data-dw-layer] carrier; the
+     "mid" fallback matches the primitives' default (structure). */
+  const LAYER_RANK = { bg: 0, mid: 1, fg: 2, chrome: 3 };
+  const layerOf = (el) => {
+    const carrier = el && el.closest ? el.closest("[data-dw-layer]") : null;
+    const v = carrier ? carrier.getAttribute("data-dw-layer") : null;
+    return v && v in LAYER_RANK ? v : "mid";
+  };
 
   const effOpacity = (el) => {
     let op = 1,
@@ -136,21 +145,40 @@ function pageChecks(rootSelector) {
     }
   }
 
-  /* Q2.3 — occlusion of key glyphs tagged data-dw-key (9-point sampling) */
+  /* Q2.3 — occlusion of key glyphs tagged data-dw-key (9-point sampling).
+     Q4.4 — layer-aware: a coverer on a STRICTLY HIGHER layer is an
+     intentional paint order (fg label over a mid card, chrome over
+     anything) and is skipped; same-layer or lower-layer cover stays a
+     violation (misdeclared layer or a real defect). */
   const occlusions = [];
+  /* Q4.4 — only SCENE content can occlude: the coverer must live inside
+     the stage svg. HTML above the stage (docks, banners) is the Q2.4
+     chrome detector's jurisdiction, and container divs behind/around
+     the svg are never scene content. */
+  const svgRoot = root.querySelector("svg")?.closest("svg") ?? null;
   for (const el of root.querySelectorAll('[data-dw-key="true"]')) {
     const b = box(el);
     if (area(b) < 4) continue;
+    const coveredLayer = layerOf(el);
     let covered = 0,
-      total = 0;
+      total = 0,
+      covererLayer = null;
     for (const fx of [0.1, 0.5, 0.9]) {
       for (const fy of [0.1, 0.5, 0.9]) {
         total++;
         const hitEl = document.elementsFromPoint(b.x + fx * b.w, b.y + fy * b.h)[0];
-        if (hitEl && hitEl !== el && !el.contains(hitEl) && !hitEl.contains(el) && effOpacity(hitEl) >= 0.35 && hitEl.getAttribute("data-dw-overlay") !== "true") covered++;
+        if (hitEl && hitEl !== el && !el.contains(hitEl) && !hitEl.contains(el) && effOpacity(hitEl) >= 0.35 && hitEl.getAttribute("data-dw-overlay") !== "true") {
+          /* HTML outside the stage svg is not scene content (Q2.4's job) */
+          if (svgRoot && !svgRoot.contains(hitEl)) continue;
+          /* intentional when the coverer's layer ranks strictly higher */
+          if (LAYER_RANK[layerOf(hitEl)] > LAYER_RANK[coveredLayer]) continue;
+          covered++;
+          covererLayer = layerOf(hitEl);
+        }
       }
     }
-    if (total > 0 && covered / total > 0.3) occlusions.push({ kind: "occlusion", key: el.getAttribute("data-dw-key"), covered, total });
+    if (total > 0 && covered / total > 0.3)
+      occlusions.push({ kind: "occlusion", key: el.getAttribute("data-dw-key"), covered, total, coveredLayer, covererLayer });
   }
 
   /* Q2.4 — chrome over scene: floating dock/hint chips vs scene text nodes */

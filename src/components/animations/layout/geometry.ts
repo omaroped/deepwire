@@ -372,3 +372,27 @@ export function cardHeight(opts: {
 export function afterHeight(measuredH: number, gap = 8): number {
   return measuredH + gap;
 }
+
+/* ============================================================
+   Q4.4 — Layer taxonomy (pure law; ADR-0014).
+
+   Four paint strata, bg first. SVG paint order is DOM order,
+   so a node whose layer ranks HIGHER legitimately paints over
+   a lower one — that occlusion is INTENTIONAL. Same-layer or
+   lower-layer cover remains a defect (misdeclared or real).
+   ============================================================ */
+
+export type LayerName = "bg" | "mid" | "fg" | "chrome";
+
+export const LAYER_ORDER: LayerName[] = ["bg", "mid", "fg", "chrome"];
+
+export function layerRank(l: LayerName): number {
+  return LAYER_ORDER.indexOf(l);
+}
+
+/** `true` when the coverer legitimately paints over the covered
+ * glyph (strictly higher layer). Same-layer or lower cover is
+ * a defect the detector must still report. */
+export function occlusionIntentional(covered: LayerName, coverer: LayerName): boolean {
+  return layerRank(coverer) > layerRank(covered);
+}

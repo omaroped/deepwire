@@ -85,7 +85,7 @@ function StepWhat({ labels }: { labels: Record<string, string> }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Wire d="M 330 400 C 420 400 540 400 620 400" color="var(--ink-3)" width={2} flow flowSpeed={5} glowClass="dw-glow-net" />
-      <Device x={280} y={390} kind="laptop" label={labels.yourDevice} color="var(--mod-networking)" scale={1.5} />
+      <Device x={280} y={390} kind="laptop" label={labels.yourDevice} color="var(--mod-networking)" scale={1.5} keyGlyph />
       <Device x={670} y={390} kind="router" label={labels.router} color="var(--mod-robotics)" scale={1.5} />
       <motion.g
         initial={{ opacity: 0, scale: 0.8 }}

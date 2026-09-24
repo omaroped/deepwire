@@ -135,7 +135,7 @@ function StepDefinition({ labels }: { labels: Record<string, string> }) {
       <Lbl x={480} y={196} size={14} fill="var(--ink-2)">
         {labels.definitionHint}
       </Lbl>
-      <Device x={480} y={140} kind="robot" color="var(--mod-robotics)" scale={1.7} labelBelow={false} />
+      <Device x={480} y={140} kind="robot" color="var(--mod-robotics)" scale={1.7} labelBelow={false} keyGlyph />
       <Note x={240} y={noteY} w={480} title={labels.definitionTitle} lines={[labels.definitionText]} color="var(--mod-robotics)" />
     </motion.g>
   );

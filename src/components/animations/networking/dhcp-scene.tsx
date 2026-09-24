@@ -59,7 +59,7 @@ function StepGuest({ labels }: { labels: DhcpLabels }) {
       </Lbl>
 
       {/* the phone + Wi-Fi signal arcs (exact polar points) */}
-      <Device x={280} y={280} kind="phone" color={ACC} scale={1.7} />
+      <Device x={280} y={280} kind="phone" color={ACC} scale={1.7} keyGlyph />
       <circle cx={280} cy={238} r={5} fill={ACC} />
       {[
         { r: 40, d: "M 300 200.4 A 40 40 0 0 1 317.6 221.3" },

@@ -15,3 +15,4 @@ export { Box, BoxText, useDeclareSize, useBoxContent, type BoxFrame } from "./Bo
 export { Row, Column, Grid, type StackItem } from "./Stack";
 export { SlotHost, Slot, useZones, type SlotName } from "./Slot";
 export { Anchor } from "./Anchor";
+export { Layers, type LayerEntry } from "./Layers";

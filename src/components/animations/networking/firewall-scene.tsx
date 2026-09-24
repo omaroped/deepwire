@@ -183,7 +183,7 @@ function StepStateless({ labels }: { labels: FirewallLabels }) {
         {labels.statelessHint}
       </Lbl>
 
-      <Device x={130} y={300} kind="laptop" color={CYAN} scale={1.3} />
+      <Device x={130} y={300} kind="laptop" color={CYAN} scale={1.3} keyGlyph />
       <Wall x={438} y={215} />
       <Device x={824} y={300} kind="cloud" color="var(--ink-2)" scale={1.25} />
 

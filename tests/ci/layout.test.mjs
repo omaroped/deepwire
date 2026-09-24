@@ -207,4 +207,13 @@ strictEq(
   colPlace([S(210, 92), S(480, 92)], { gap: 38 })[1].y
 );
 
+/* ---------- Q4.4: layer taxonomy laws ---------- */
+import { LAYER_ORDER, layerRank, occlusionIntentional } from "../../src/components/animations/layout/geometry.ts";
+strictEq("LAYER_ORDER paints bg first, chrome last", JSON.stringify(LAYER_ORDER), JSON.stringify(["bg", "mid", "fg", "chrome"]));
+strictEq("layerRank monotonic bg<mid<fg<chrome", JSON.stringify(["bg", "mid", "fg", "chrome"].map(layerRank)), JSON.stringify([0, 1, 2, 3]));
+ok("fg label over mid card = intentional", occlusionIntentional("mid", "fg") === true);
+ok("chrome dock over anything = intentional", occlusionIntentional("fg", "chrome") && occlusionIntentional("bg", "chrome"));
+ok("same-layer cover is NOT intentional", occlusionIntentional("mid", "mid") === false);
+ok("lower layer covering higher = NOT intentional", occlusionIntentional("fg", "mid") === false);
+
 process.exit(failures() === 0 ? 0 : 1);

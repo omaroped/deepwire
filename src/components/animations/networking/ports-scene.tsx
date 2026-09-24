@@ -79,7 +79,7 @@ function StepWhy({ labels }: { labels: PortsLabels }) {
 
       {/* internet cloud → device : three packets on three arcs */}
       <Device x={150} y={250} kind="cloud" color="var(--ink-2)" scale={1.15} />
-      <Device x={560} y={235} kind="pc" label={labels.device} color="var(--mod-networking)" scale={1.4} />
+      <Device x={560} y={235} kind="pc" label={labels.device} color="var(--mod-networking)" scale={1.4} keyGlyph />
 
       {wires.map((w, i) => (
         <motion.g key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: w.delay, duration: 0.4 }}>

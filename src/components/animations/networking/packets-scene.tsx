@@ -265,7 +265,7 @@ function StepPaths({ labels }: { labels: PacketsLabels }) {
         {labels.routerReads}
       </Lbl>
 
-      <Device x={120} y={262} kind="laptop" color={ACC} scale={1.2} />
+      <Device x={120} y={262} kind="laptop" color={ACC} scale={1.2} keyGlyph />
       <Device x={846} y={262} kind="server" color={ACC} scale={1.2} />
 
       {PATHS.map((p, i) => (

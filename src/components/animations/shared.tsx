@@ -17,7 +17,7 @@ import { textDir, SCENE_TYPOGRAPHY } from "./typography";
 import { MixedLbl, SceneParagraph, codeAwareChildren, useMeasuredTextWidth, useSvgWrap } from "./scene-text";
 import { useDeclareSize } from "./layout/Box";
 import { useFontsTick } from "./layout/measure";
-import { cardHeight, noteHeight } from "./layout/geometry";
+import { cardHeight, noteHeight, type LayerName } from "./layout/geometry";
 /* Q3.4/Q3.5: SceneText + the Code family are the successor primitives —
    re-exported so scenes keep a single import surface (../shared) while
    the module stays under the Q8.2 size budget. */
@@ -106,7 +106,7 @@ export function Scene({
       aria-label={title}
       style={{ display: "block", width: "100%", height: "auto", direction: "ltr" }}
     >
-      <rect x={0} y={0} width={w} height={h} fill="var(--stage-bg)" />
+      <rect x={0} y={0} width={w} height={h} fill="var(--stage-bg)" pointerEvents="none" />
       <defs>
         <pattern id="dw-dots" width={24} height={24} patternUnits="userSpaceOnUse">
           <circle cx={1.5} cy={1.5} r={1.2} fill="var(--stage-grid)" />
@@ -119,8 +119,13 @@ export function Scene({
           <stop offset="100%" stopColor="var(--stage-vignette)" stopOpacity={0.85} />
         </radialGradient>
       </defs>
-      <rect x={0} y={0} width={w} height={h} fill="url(#dw-dots)" />
-      <rect x={0} y={0} width={w} height={h} fill="url(#dw-vin)" />
+      {/* Q4.4: the backdrop strata (bg + dot grid + vignette) are pure
+          furniture — never hit targets. Without this, the vignette rect
+          (element opacity 1, invisible gradient) was the topmost HIT at
+          key-glyph bbox corners and the occlusion detector read it as
+          a same-layer cover (false positives on every tagged scene). */}
+      <rect x={0} y={0} width={w} height={h} fill="url(#dw-dots)" pointerEvents="none" />
+      <rect x={0} y={0} width={w} height={h} fill="url(#dw-vin)" pointerEvents="none" />
       <BlueprintFrame dwg={dwg} accentVar={accentVar} w={w} h={h} />
       {children}
     </svg>
@@ -234,6 +239,7 @@ export function Lbl({
   opacity = 1,
   className,
   baseline = "middle",
+  layer = "fg",
 }: {
   x: number;
   y: number;
@@ -248,6 +254,9 @@ export function Lbl({
   /** Q3.2: Note keeps its alphabetic baseline (wrap math depends on it);
    * everything else centers on y as before. */
   baseline?: "middle" | "alphabetic";
+  /** Q4.4 layer taxonomy (ADR-0014) — labels are fg content that
+   * must never be covered; the occlusion detector reads this. */
+  layer?: LayerName;
 }) {
   /* Q3.2 — font & direction by role (R7.1/R7.2): any strong Arabic
      character makes the string rtl (Arabic-first law); Latin/neutral
@@ -281,6 +290,7 @@ export function Lbl({
       dominantBaseline={baseline}
       fill={fill}
       opacity={opacity}
+      data-dw-layer={layer}
       style={
         dir
           ? { whiteSpace: "pre", direction: dir, unicodeBidi: "isolate" }
@@ -305,6 +315,7 @@ export function Chip({
   filled = true,
   lift = false,
   glow = false,
+  layer = "mid",
 }: {
   x: number;
   y: number; // center
@@ -319,6 +330,8 @@ export function Chip({
   /** Step 8 — color-matched phosphor glow on the pill body only
  *      (text stays clean: filters on text smear typography) */
   glow?: boolean;
+  /** Q4.4 layer taxonomy (ADR-0014) — token pills are structure */
+  layer?: LayerName;
 }) {
   /* Q3.6 — width by MEASUREMENT (getComputedTextLength), not a char-count
      guess: Arabic/Latin proportions made the 0.68 factor lie. SSR paints
@@ -328,7 +341,7 @@ export function Chip({
   const width = w ?? (measured != null ? Math.max(46, measured + 22) : 46);
   const rectClass = glow ? glowClassOf(color) : lift ? "dw-elev" : undefined;
   return (
-    <g>
+    <g data-dw-layer={layer}>
       <rect
         x={x - width / 2}
         y={y - h / 2}
@@ -371,6 +384,8 @@ export function Device({
   scale = 1,
   labelBelow = true,
   flat = false,
+  layer = "mid",
+  keyGlyph = false,
 }: {
   x: number;
   y: number;
@@ -381,6 +396,12 @@ export function Device({
   labelBelow?: boolean;
   /** Step 8 — pass flat to opt out of glyph elevation */
   flat?: boolean;
+  /** Q4.4 layer taxonomy (ADR-0014) — devices are structure */
+  layer?: LayerName;
+  /** Q4.4 — tag this glyph as a KEY element for the Q2.3 occlusion
+   * detector (data-dw-key): key glyphs are never covered, except
+   * by a strictly higher layer (intentional, skipped). */
+  keyGlyph?: boolean;
 }) {
   const glyphs: Record<DeviceKind, React.ReactNode> = {
     pc: (
@@ -475,7 +496,7 @@ export function Device({
   };
 
   return (
-    <g transform={`translate(${x} ${y}) scale(${scale})`} style={{ color }}>
+    <g transform={`translate(${x} ${y}) scale(${scale})`} style={{ color }} data-dw-layer={layer} data-dw-key={keyGlyph ? "true" : undefined}>
       {/* Step 8 — glyph elevation: shadow the shapes, never the
           label text (filters on text smear typography). */}
       <g className={flat ? undefined : "dw-elev"}>{glyphs[kind]}</g>
@@ -581,6 +602,7 @@ export function Note({
   lineH = 22,
   lift = true,
   onMeasuredHeight,
+  layer = "mid",
 }: {
   x: number;
   y: number;
@@ -595,6 +617,8 @@ export function Note({
    * whenever wrapping changes it — position siblings from THIS,
    * never a fixed y guess. */
   onMeasuredHeight?: (h: number) => void;
+  /** Q4.4 layer taxonomy (ADR-0014) — note cards are structure */
+  layer?: LayerName;
 }) {
   /* M15: sentence lines wrap to the note width with exact SVG
      metrics; the note grows downward. Measured in a layout
@@ -653,7 +677,7 @@ export function Note({
   const textX = noteDir === "rtl" ? x + w - padX : x + padX;
   const barX = noteDir === "rtl" ? x + w - 3.5 : x;
   return (
-    <g>
+    <g data-dw-layer={layer}>
       <rect x={x} y={y} width={w} height={h} rx={10} fill="var(--card)" stroke={color} strokeWidth={1.4} className={lift ? "dw-elev" : undefined} />
       <rect x={barX} y={y} width={3.5} height={h} rx={2} fill={color} />
       {title ? (
@@ -747,6 +771,7 @@ export function Card({
   strokeWidth = 1.4,
   lift = false,
   onMeasuredHeight,
+  layer = "mid",
 }: {
   x: number;
   y: number;
@@ -771,6 +796,8 @@ export function Card({
   /** Q4.3 grow-aware escape hatch: fires with the measured
    * height whenever wrapping changes it. */
   onMeasuredHeight?: (h: number) => void;
+  /** Q4.4 layer taxonomy (ADR-0014) — cards are structure */
+  layer?: LayerName;
 }) {
   const bodySpec = SCENE_TYPOGRAPHY.body;
   const titleSpec = SCENE_TYPOGRAPHY.heading;
@@ -804,7 +831,7 @@ export function Card({
   const bodyW = w - padX * 2;
   const titleY = y + padTop + 10; /* alphabetic baseline inside the title band */
   return (
-    <g>
+    <g data-dw-layer={layer}>
       <rect x={x} y={y} width={w} height={h} rx={radius} fill="var(--card)" stroke={color} strokeWidth={strokeWidth} className={lift ? "dw-elev" : undefined} />
       <rect x={barX} y={y} width={3.5} height={h} rx={2} fill={color} />
       {title ? (

@@ -64,7 +64,7 @@ function StepTwoCards({ labels }: { labels: MacLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       {/* the phone in the middle */}
-      <Device x={480} y={290} kind="phone" color="var(--mod-networking)" scale={1.7} />
+      <Device x={480} y={290} kind="phone" color="var(--mod-networking)" scale={1.7} keyGlyph />
 
       {/* blue IP card — flips per network */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.4 }}>

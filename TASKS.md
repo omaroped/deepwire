@@ -1,0 +1,50 @@
+# TASKS & INCOMING INSTRUCTIONS LEDGER — DeepWire
+
+> Autonomous agent: read this file at the start of every cycle BEFORE touching any code.
+
+---
+
+## 🚨 Priority Injections (Active Tasks)
+
+| ID | Priority | Description | Target | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Q4.3** | **P0** | **Grow-aware cards**: `Note` and `Card` in `shared.tsx` must call `useDeclareSize(h)` so an enclosing `Stack`/`Column` can position siblings after the actual measured height. Add `onMeasuredHeight?: (h: number) => void` prop as the escape hatch for scenes that can't yet use `Box`. Add 8 unit assertions to `tests/ci/layout.test.mjs`. Run `bun run gates:commit` — must exit 0. | `shared.tsx / layout` | `OPEN` |
+| **Q4.4** | **P1** | **Layering contract**: Add `layer` prop to `Lbl`, `Note`, `Device`, `Chip` etc. Values: `"bg" \| "mid" \| "fg" \| "chrome"`. Derive SVG render order from layer (bg first). The occlusion detector (Q2.3) uses `layer` to skip intentional overlaps. Add ADR-0014 documenting the layer taxonomy. | `shared.tsx / layout` | `OPEN` |
+| **Q4.5** | **P1** | **Dev overlay `?debug=layout`**: When the URL has `?debug=layout`, render semi-transparent bounding boxes for every `Box`, `Stack`, `Slot` zone, plus safe-zone margins. Collision warnings (red outline) when `bestAnchorSide` had to pick a suboptimal side. Never visible in production/audit mode. | `layout / debug` | `OPEN` |
+| **Q4.6** | **P2** | **Phone composition** (ACCEPTED: Option B — camera framing): Wire the spring `FocusCamera` from the Q4.1 prototype into the shared stage for real Focus Mode (R22.1). Per-step `focusRect` authored in the worst-first scenes (Q2 ranking). HTML narration panel below stage with RTL/LTR support. Toolbar moves outside the SVG. | `stage / phone` | `OPEN` |
+
+---
+
+## 📋 Autonomous Loop Constitution
+
+```
+[1. git pull --rebase origin main]
+[2. Read TASKS.md — pick the lowest-numbered OPEN task]
+[3. Read the relevant source files BEFORE writing any code]
+[4. Implement → bun run gates:commit (must exit 0)]
+[5. Update Q-PROGRESS.md: mark task DONE with commit hash and evidence]
+[6. Append ≤15 line summary to worklog.md (append-only, never edit old entries)]
+[7. git commit as "Omar <omaroped1@gmail.com>"]
+[8. git push origin main]
+[9. Loop immediately]
+```
+
+---
+
+## 📥 User Instructions
+
+- [ ] Git commits MUST use `Omar <omaroped1@gmail.com>`
+- [ ] Phone strategy decision: **Option B ACCEPTED** (spring camera framing — see `docs/adr/0013-phone-strategy.md`)
+- [ ] NEVER touch Q3 files — Q3 is frozen and fully verified (0 bidi/clip/overlap)
+- [ ] Stack: Next.js, TypeScript, Bun, SVG animations, Playwright
+- [ ] Remote: `https://github.com/omaroped/deepwire.git`
+
+---
+
+## ✅ Completed Tasks Archive
+
+| Task | Commit | Description |
+| :--- | :--- | :--- |
+| Q1–Q3 | Multiple | Typography, bidi, primitives — Phase Q3 100% complete (0 violations) |
+| Q4.1 | ebec9d1 | Phone strategy ADR-0013: **Option B ACCEPTED** (spring camera + HTML narration) |
+| Q4.2 | 0fb1a57 | Layout primitives: geometry.ts, Box/Stack/Grid/Slot/Anchor, 46 unit tests, specimen + prototypes |

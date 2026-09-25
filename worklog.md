@@ -1144,3 +1144,19 @@ Work Log:
 
 Stage Summary:
 - Commit: q4.7c — dr-rc-chain fully green (3/8). Next: dr-propulsion-choice.
+
+---
+Task ID: Q4.7d
+Agent: Coder (Super Z autonomous session)
+Task: Q4.7 worst-first primitive migration — fourth concept (dr-propulsion-choice, Q2 rank #4)
+
+Work Log:
+- Recipe applied: all propulsion text floors 13.5 (weight chips, gauge ticks + kg, thrust/per-motor verdicts, KV chips + captions, prop chips + law captions, S-badge/servo/PWM); Notes size 13.5.
+- Beats re-composed onto compact cores: s1 scale tightened to a 360 band (pans 370/590); s2 rebuilt as the hover triangle — weight block 90×80, QuadTop arm 70→30, gauge 90×96 with 0/2/4 ticks, 2:1 chip under the quad (margin caption rides the right Note); s3 KV builds stacked into two 340×84 cards (r24-slow vs r13-fast contrast kept); s4 prop trio at 130 pitch with short arrows (thrust 30/40/50, amps 18/25/32); s5 datasheet card tightened to 356.
+- 5 rects authored ≤360×202 (k 2.56–2.59, focus-rects.ts); recomposed-law unit list (k ≥ 2.55) now pins four concepts.
+- Official sweep dr-propulsion-choice × AR/EN × 390+1440 × 5 steps: all six detectors 0 on the FIRST pass (docs/evidence/Q4.7/dr-propulsion-choice-after/). Probe: only the out-of-audit-scope ambient ALT chip remains document-wide (13.5, eff 10).
+- Sheets inspected (R5.2): ×2.59 hover triangle and ×2.56 prop gradient crops legible in AR; dock row + narration below verified.
+- Sandbox: Playwright headless-shell cache reaped again — reinstalled (class of 24a2731); standalone server reaped once — setsid relaunch held.
+
+Stage Summary:
+- gates:commit exit 0. Commit: q4.7d — dr-propulsion-choice fully green (4/8). Next: dr-gcs.

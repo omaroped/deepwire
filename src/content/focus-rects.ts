@@ -24,15 +24,15 @@ import type { Rect } from "@/components/animations/layout";
    - dr-sky-conditions — authored from scene geometry (center
      diagram column; side Notes left to the narration panel).
    - The remaining Q2.5 worst-first concepts (dr-anatomy,
-     dr-propulsion-choice, dr-brushless, dr-flight-controller)
-     have NO compact active region — their text-union spans the
-     whole content zone (scripts/derived-focus.json, k ≈ 1.03,
-     no gain) — they stay camera-free until their Q4.7 primitive
-     re-composition (ADR-0013 upgrade path). dr-four-forces left
-     the list in Q4.7a, dr-power-grid in Q4.7b, dr-rc-chain in
-     Q4.7c (worst of the remaining eight by the fresh rank
-     sweep, docs/evidence/Q4.7/rank), re-composed on the
-     primitives with ≤360×200 active cores.
+     dr-brushless, dr-flight-controller) have NO compact active
+     region — their text-union spans the whole content zone
+     (scripts/derived-focus.json, k ≈ 1.03, no gain) — they stay
+     camera-free until their Q4.7 primitive re-composition
+     (ADR-0013 upgrade path). dr-four-forces left the list in
+     Q4.7a, dr-power-grid in Q4.7b, dr-rc-chain in Q4.7c, and
+     dr-propulsion-choice in Q4.7d (worst of the remaining by
+     the fresh rank sweep, docs/evidence/Q4.7/rank),
+     re-composed on the primitives with ≤360×202 active cores.
    ============================================================ */
 
 export const FOCUS_RECTS: Record<string, Rect[]> = {
@@ -118,6 +118,23 @@ export const FOCUS_RECTS: Record<string, Rect[]> = {
     { x: 240, y: 160, w: 360, h: 200 },
     /* s5 manual: Tx + quad + the override arrow */
     { x: 130, y: 150, w: 360, h: 200 },
+  ],
+  /* dr-propulsion-choice — Q4.7d (Q2 rank #4): the scale beat
+     tightened to a 360 band, the 2:1 law rebuilt as the hover
+     triangle, the KV builds stacked into two 340×84 cards, the
+     prop trio pulled into a 130-pitch core; text floors 13.5;
+     rects frame the cores (k 2.56–2.59). */
+  "dr-propulsion-choice": [
+    /* s1 weight budget: the scale — beam, pans, blocks, chips */
+    { x: 302, y: 246, w: 360, h: 188 },
+    /* s2 2:1 rule: weight block + hovering quad + thrust gauge */
+    { x: 302, y: 170, w: 356, h: 200 },
+    /* s3 KV balance: the two stacked build cards */
+    { x: 302, y: 180, w: 356, h: 202 },
+    /* s4 propeller law: the three props + arrows + caption */
+    { x: 292, y: 142, w: 360, h: 200 },
+    /* s5 ESC margin: the datasheet card rows */
+    { x: 158, y: 264, w: 360, h: 146 },
   ],
 };
 

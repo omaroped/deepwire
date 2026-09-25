@@ -19,6 +19,7 @@
 
 import { createContext, useContext, type ReactNode } from "react";
 import type { Rect } from "./geometry";
+import { DebugRectRegister, useDebugId } from "./debug";
 
 export type SlotName = "title" | "caption" | "toolbar" | "stage" | (string & {});
 
@@ -63,10 +64,34 @@ export function SlotHost({
           toolbar: { x: w - 224, y: h - 56, w: 204, h: 44 },
         };
   const merged = { ...zones, ...(overrides ?? {}) };
+  /* Q4.5 — dev overlay (?debug=layout): every named zone (amber
+   * dashed = the safe zone) + the host frame (grey dotted = the
+   * composition margin). Registered through null-rendering
+   * children so each zone gets its own hook site. */
+  const dbgHost = useDebugId("host");
   return (
     <ZonesCtx.Provider value={merged}>
-      <g data-dw-zones={layout}>{children}</g>
+      <g data-dw-zones={layout}>
+        <DebugRectRegister
+          entry={{ id: dbgHost, kind: "safe", rect: { x: 0, y: 0, w, h }, label: `host ${w}×${h}` }}
+          deps={[w, h, layout]}
+        />
+        {Object.entries(merged).map(([name, z]) => (
+          <ZoneDebugRegister key={name} name={name} rect={z} />
+        ))}
+        {children}
+      </g>
     </ZonesCtx.Provider>
+  );
+}
+
+function ZoneDebugRegister({ name, rect }: { name: string; rect: Rect }) {
+  const id = useDebugId(`slot:${name}`);
+  return (
+    <DebugRectRegister
+      entry={{ id, kind: "slot", rect, label: `slot:${name}` }}
+      deps={[rect.x, rect.y, rect.w, rect.h]}
+    />
   );
 }
 

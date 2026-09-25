@@ -1,0 +1,83 @@
+{
+  "base": "http://localhost:3000",
+  "viewport": 1440,
+  "captures": [
+    {
+      "url": "http://localhost:3000/proto/phone?proto=specimen&step=1&lang=ar&debug=layout",
+      "file": "q45-debug-ar-s1.png",
+      "overlayCount": 1
+    },
+    {
+      "url": "http://localhost:3000/proto/phone?proto=specimen&step=1&lang=en&debug=layout",
+      "file": "q45-debug-en-s1.png",
+      "overlayCount": 1
+    },
+    {
+      "url": "http://localhost:3000/proto/phone?proto=specimen&step=2&lang=en&debug=layout",
+      "file": "q45-debug-en-s2.png",
+      "overlayCount": 1
+    },
+    {
+      "url": "http://localhost:3000/proto/phone?proto=specimen&step=3&lang=en&debug=layout",
+      "file": "q45-debug-en-s3.png",
+      "overlayCount": 1
+    },
+    {
+      "url": "http://localhost:3000/proto/phone?proto=specimen&step=4&lang=ar&debug=layout",
+      "file": "q45-debug-ar-s4.png",
+      "overlayCount": 1
+    },
+    {
+      "url": "http://localhost:3000/proto/phone?proto=specimen&step=4&lang=en&debug=layout",
+      "file": "q45-debug-en-s4.png",
+      "overlayCount": 1
+    },
+    {
+      "url": "http://localhost:3000/proto/phone?proto=specimen&step=1&lang=ar",
+      "file": "q45-control-noparam-ar-s1.png",
+      "overlayCount": 0
+    }
+  ],
+  "assertions": [
+    {
+      "name": "overlay mounts with ?debug=layout (AR s1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "overlay mounts with ?debug=layout (EN s1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "overlay mounts with ?debug=layout (EN s2 stacks)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "overlay mounts with ?debug=layout (EN s3 grid)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "overlay mounts with ?debug=layout (AR s4)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "overlay mounts with ?debug=layout (EN s4)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "overlay ABSENT without the param (control)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor-warn marks rendered on step 4",
+      "ok": true,
+      "detail": "kind-tagged=1 groups=16"
+    }
+  ]
+}

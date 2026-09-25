@@ -39,6 +39,7 @@ import {
   type Rect,
   type Size,
 } from "./geometry";
+import { useDebugId, useDebugRect } from "./debug";
 
 /* ---------- declaration machinery ---------- */
 
@@ -125,6 +126,20 @@ export function Box({
   const frameH = Math.max(minH, h ?? innerH + insets.top + insets.bottom);
   const frameRect: Rect = { x, y, w: frameW, h: frameH };
   const content = contentRect(frameRect, insets, dir);
+
+  /* Q4.5 — dev overlay (?debug=layout): the frame box + the dashed
+   * content rect (the band between = the padding margin). No-op
+   * unless the dev overlay provider is mounted. */
+  const dbgFrame = useDebugId("box");
+  const dbgContent = useDebugId("content");
+  useDebugRect(
+    { id: dbgFrame, kind: "box", rect: frameRect },
+    [frameRect.x, frameRect.y, frameRect.w, frameRect.h]
+  );
+  useDebugRect(
+    { id: dbgContent, kind: "content", rect: content },
+    [content.x, content.y, content.w, content.h]
+  );
 
   const ctx = useMemo(() => ({ declare }), [declare]);
 

@@ -10,7 +10,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **Q4.3** | **P0** | **Grow-aware cards**: `Note` and `Card` in `shared.tsx` must call `useDeclareSize(h)` so an enclosing `Stack`/`Column` can position siblings after the actual measured height. Add `onMeasuredHeight?: (h: number) => void` prop as the escape hatch for scenes that can't yet use `Box`. Add 8 unit assertions to `tests/ci/layout.test.mjs`. Run `bun run gates:commit` — must exit 0. | `shared.tsx / layout` | `DONE` |
 | **Q4.4** | **P1** | **Layering contract**: Add `layer` prop to `Lbl`, `Note`, `Device`, `Chip` etc. Values: `"bg" \| "mid" \| "fg" \| "chrome"`. Derive SVG render order from layer (bg first). The occlusion detector (Q2.3) uses `layer` to skip intentional overlaps. Add ADR-0014 documenting the layer taxonomy. | `shared.tsx / layout` | `DONE` |
-| **Q4.5** | **P1** | **Dev overlay `?debug=layout`**: When the URL has `?debug=layout`, render semi-transparent bounding boxes for every `Box`, `Stack`, `Slot` zone, plus safe-zone margins. Collision warnings (red outline) when `bestAnchorSide` had to pick a suboptimal side. Never visible in production/audit mode. | `layout / debug` | `OPEN` |
+| **Q4.5** | **P1** | **Dev overlay `?debug=layout`**: When the URL has `?debug=layout`, render semi-transparent bounding boxes for every `Box`, `Stack`, `Slot` zone, plus safe-zone margins. Collision warnings (red outline) when `bestAnchorSide` had to pick a suboptimal side. Never visible in production/audit mode. | `layout / debug` | `DONE` |
 | **Q4.6** | **P2** | **Phone composition** (ACCEPTED: Option B — camera framing): Wire the spring `FocusCamera` from the Q4.1 prototype into the shared stage for real Focus Mode (R22.1). Per-step `focusRect` authored in the worst-first scenes (Q2 ranking). HTML narration panel below stage with RTL/LTR support. Toolbar moves outside the SVG. | `stage / phone` | `OPEN` |
 
 ---
@@ -50,3 +50,4 @@
 | Q4.2 | 0fb1a57 | Layout primitives: geometry.ts, Box/Stack/Grid/Slot/Anchor, 46 unit tests, specimen + prototypes |
 | Q4.3 | 9500b87 | Grow-aware cards: Note + new Card declare measured height (useDeclareSize + onMeasuredHeight), pure noteHeight/cardHeight/afterHeight laws, rb-origins s3 reflow proven AR/EN, 54 unit assertions |
 | Q4.4 | this commit | Layering contract: ADR-0014 (bg/mid/fg/chrome), layer props + data-dw-layer on primitives, Layers bucket renderer, layer-aware Q2.3 detector, 10 scenes tagged keyGlyph — 0 occlusion on 50 states, 60 unit assertions |
+| Q4.5 | this commit | Dev overlay `?debug=layout`: activation law unit-pinned (never in production/audit), registry + paint-last overlay in Scene, marks for Box/content/Stack/Slot-zones/host-margins, red Anchor flip/blocked warnings — evidence docs/evidence/Q4.5/, 72 unit assertions |

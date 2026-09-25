@@ -18,6 +18,7 @@ import { MixedLbl, SceneParagraph, codeAwareChildren, useMeasuredTextWidth, useS
 import { useDeclareSize } from "./layout/Box";
 import { useFontsTick } from "./layout/measure";
 import { cardHeight, noteHeight, type LayerName } from "./layout/geometry";
+import { LayoutDebugOverlay } from "./layout/debug";
 /* Q3.4/Q3.5: SceneText + the Code family are the successor primitives —
    re-exported so scenes keep a single import surface (../shared) while
    the module stays under the Q8.2 size budget. */
@@ -127,7 +128,10 @@ export function Scene({
       <rect x={0} y={0} width={w} height={h} fill="url(#dw-dots)" pointerEvents="none" />
       <rect x={0} y={0} width={w} height={h} fill="url(#dw-vin)" pointerEvents="none" />
       <BlueprintFrame dwg={dwg} accentVar={accentVar} w={w} h={h} />
-      {children}
+      {/* Q4.5 — dev layout overlay (?debug=layout): renders children
+          unchanged when off (prod/audit/without param); when on it
+          registers primitive rects and paints them LAST, on top. */}
+      <LayoutDebugOverlay>{children}</LayoutDebugOverlay>
     </svg>
   );
 }

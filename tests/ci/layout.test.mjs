@@ -216,4 +216,25 @@ ok("chrome dock over anything = intentional", occlusionIntentional("fg", "chrome
 ok("same-layer cover is NOT intentional", occlusionIntentional("mid", "mid") === false);
 ok("lower layer covering higher = NOT intentional", occlusionIntentional("fg", "mid") === false);
 
+/* ---------- Q4.5: layout debug overlay laws ---------- */
+import { debugLayoutActive, stackBounds } from "../../src/components/animations/layout/geometry.ts";
+strictEq("debug: no param → off (dev)", debugLayoutActive("", "development"), false);
+strictEq("debug: ?debug=layout activates in dev", debugLayoutActive("?debug=layout", "development"), true);
+strictEq("debug: leading ? stripped by URLSearchParams", debugLayoutActive("debug=layout", "development"), true);
+strictEq("debug: coexists with other params", debugLayoutActive("?proto=specimen&debug=layout&lang=ar", "development"), true);
+strictEq("debug: wrong value inert", debugLayoutActive("?debug=grid", "development"), false);
+strictEq("debug: production NEVER — audit law", debugLayoutActive("?debug=layout", "production"), false);
+strictEq("debug: test env without param off", debugLayoutActive("?step=2", "test"), false);
+strictEq("stackBounds: empty → zero rect", JSON.stringify(stackBounds([])), JSON.stringify(R(0, 0, 0, 0)));
+strictEq("stackBounds: single passthrough", JSON.stringify(stackBounds([R(10, 20, 30, 40)])), JSON.stringify(R(10, 20, 30, 40)));
+strictEq("stackBounds: union of two", JSON.stringify(stackBounds([R(10, 10, 20, 20), R(40, 50, 15, 5)])), JSON.stringify(R(10, 10, 45, 45)));
+ok(
+  "stackBounds: order independent",
+  JSON.stringify(stackBounds([R(40, 50, 15, 5), R(10, 10, 20, 20)])) === JSON.stringify(R(10, 10, 45, 45))
+);
+ok(
+  "stackBounds: Stack container outline = union of translated child rects",
+  JSON.stringify(stackBounds([R(0, 0, 40, 34), R(48, 3, 60, 34)])) === JSON.stringify(R(0, 0, 108, 37))
+);
+
 process.exit(failures() === 0 ? 0 : 1);

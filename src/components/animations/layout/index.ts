@@ -16,3 +16,12 @@ export { Row, Column, Grid, type StackItem } from "./Stack";
 export { SlotHost, Slot, useZones, type SlotName } from "./Slot";
 export { Anchor } from "./Anchor";
 export { Layers, type LayerEntry } from "./Layers";
+export {
+  LayoutDebugOverlay,
+  DebugRectRegister,
+  useLayoutDebugEnabled,
+  useDebugRect,
+  useDebugId,
+  type DebugEntry,
+  type DebugKind,
+} from "./debug";

@@ -1066,3 +1066,19 @@ Work Log:
 Stage Summary:
 - Intent is now declarative: scenes declare layers, the detector distinguishes intentional paint order from defects, Q4.7 migrations inherit the vocabulary.
 - Next OPEN: Q4.5 ?debug=layout overlay (P1), then Q4.6 phone composition (P2, Option B wiring).
+
+---
+Task ID: Q4.5
+Agent: main (Super Z) — the Coder
+Task: Dev layout overlay ?debug=layout — bboxes for Box/Stack/Slot zones + safe-zone margins + red Anchor collision warnings, never visible in production/audit (TASKS.md P1).
+
+Work Log:
+- geometry.ts: pure laws debugLayoutActive(search,nodeEnv) (?debug=layout AND non-production — audit builds can never mount) + stackBounds union; 12 new unit assertions (72 total) in tests/ci/layout.test.mjs.
+- layout/debug.tsx: useLayoutDebugEnabled (SSR paints off, post-hydration flip — no mismatch), registry provider, LayoutDebugOverlay paints LAST in the Scene svg (pointerEvents=none, aria-hidden, data-dw-debug-overlay); off = no provider = zero render delta.
+- Instrumented: Box (frame cyan + dashed content = padding band), Row/Column/Grid (violet stackBounds outline), SlotHost (amber slot:name zones + grey host margin frame via per-zone register children), Anchor (RED warning + "anchor flipped · first→picked" / "anchor BLOCKED" meta).
+- Scene (shared.tsx) wraps children in the overlay; barrel exports added.
+- Evidence docs/evidence/Q4.5/: AR+EN × s1 zones/boxes, s2 stacks, s3 grid, s4 anchor warnings @3× raster + no-param control (pristine) + debug-overlay.json DOM assertions — inspected (R5.2): chips legible, RTL flip bottom→start correct, meta chip clear of the warned label.
+- Sandbox: Playwright headless-shell cache reaped again — reinstalled (class of 24a2731); proto shell is 430px so capture runs deviceScaleFactor 3 (scripts/capture-q45-debug.mjs).
+
+Stage Summary:
+- gates:commit exit 0. Q4.5 DONE; next OPEN: Q4.6 phone composition (Option B wiring) — the overlay now gives Omar/Q4.6 the x-ray for the phone Slot composition work.

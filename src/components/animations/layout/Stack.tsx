@@ -19,6 +19,7 @@ import {
   colPlace,
   gridPlace,
   rowPlace,
+  stackBounds,
   translate,
   type AlignCross,
   type AlignMain,
@@ -26,11 +27,24 @@ import {
   type Rect,
   type Size,
 } from "./geometry";
+import { useDebugId, useDebugRect } from "./debug";
 
 export interface StackItem {
   key: string;
   size: Size;
   node: (r: Rect) => ReactNode;
+}
+
+/** Q4.5 — the container outline a Stack registers with the dev
+ * overlay (union of the translated child rects). */
+function useStackDebug(kind: string, rects: Rect[], x: number, y: number): void {
+  const abs = rects.map((r) => translate(r, x, y));
+  const bounds = stackBounds(abs);
+  const id = useDebugId("stack");
+  useDebugRect(
+    { id, kind: "stack", rect: bounds, label: kind },
+    [bounds.x, bounds.y, bounds.w, bounds.h]
+  );
 }
 
 export function Row({
@@ -60,6 +74,7 @@ export function Row({
     items.map((it) => it.size),
     { gap, cross, main, alignMain, alignCross, dir }
   );
+  useStackDebug("Row", rects, x, y);
   return (
     <g>
       {items.map((it, i) => (
@@ -96,6 +111,7 @@ export function Column({
     items.map((it) => it.size),
     { gap, cross, main, alignMain, alignCross, dir }
   );
+  useStackDebug("Column", rects, x, y);
   return (
     <g>
       {items.map((it, i) => (
@@ -130,6 +146,7 @@ export function Grid({
     items.map((it) => it.size),
     { cols, gapH, gapV, cellW, cellH, dir }
   );
+  useStackDebug("Grid", rects, x, y);
   return (
     <g>
       {items.map((it, i) => (

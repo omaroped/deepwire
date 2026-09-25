@@ -21,6 +21,7 @@
 import { pickAnchorSide, translate, type Dir, type Rect, type Side } from "./geometry";
 import { SCENE_TYPOGRAPHY, type SceneTextRole } from "../typography";
 import { MixedLbl, useMeasuredTextWidth } from "../scene-text";
+import { useDebugId, useDebugRect } from "./debug";
 
 export function Anchor({
   shape,
@@ -64,6 +65,25 @@ export function Anchor({
   const obstacles = [shape, ...(avoid ?? [])];
   const pick = pickAnchorSide(shape, labelSize, { gap, prefer, avoid: obstacles, bounds, dir });
   const r = pick.rect;
+
+  /* Q4.5 — dev overlay (?debug=layout): RED warning when the side
+   * choice is suboptimal — the preferred side was not usable
+   * (flipped) or every candidate collides (clearance < 0). */
+  const firstPrefer = prefer && prefer.length > 0 ? prefer[0] : "bottom";
+  const dbgWarn = pick.flipped || pick.clearance < 0;
+  const dbgLabel =
+    pick.clearance < 0
+      ? `anchor BLOCKED · ${pick.side}`
+      : pick.flipped
+        ? `anchor flipped · ${firstPrefer}→${pick.side}`
+        : undefined;
+  const dbgId = useDebugId("anchor-warn");
+  useDebugRect(
+    dbgWarn && dbgLabel
+      ? { id: dbgId, kind: "anchor-warn", rect: pick.rect, label: dbgLabel }
+      : null,
+    [dbgWarn, dbgLabel, pick.rect.x, pick.rect.y, pick.rect.w, pick.rect.h]
+  );
 
   const cx = shape.x + shape.w / 2;
   const cy = shape.y + shape.h / 2;

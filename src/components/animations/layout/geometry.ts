@@ -374,6 +374,43 @@ export function afterHeight(measuredH: number, gap = 8): number {
 }
 
 /* ============================================================
+   Q4.5 — Layout debug overlay laws (pure; debug.tsx consumes).
+
+   Activation law: `?debug=layout` turns the overlay on ONLY in
+   non-production builds. Production / audit-mode bundles are
+   compiled with NODE_ENV=production → the overlay can never
+   mount there, param or not (the law the unit test pins).
+   ============================================================ */
+
+/** `true` when the dev layout overlay may render for this URL
+ * search + build environment. Pure string logic — no DOM. */
+export function debugLayoutActive(search: string, nodeEnv: string): boolean {
+  if (nodeEnv === "production") return false;
+  try {
+    return new URLSearchParams(search).get("debug") === "layout";
+  } catch {
+    return false;
+  }
+}
+
+/** Bounding rect of a set of rects (the Stack outline Row /
+ * Column / Grid register). Empty input → the zero rect. */
+export function stackBounds(rects: Rect[]): Rect {
+  if (rects.length === 0) return { x: 0, y: 0, w: 0, h: 0 };
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const r of rects) {
+    minX = Math.min(minX, r.x);
+    minY = Math.min(minY, r.y);
+    maxX = Math.max(maxX, r.x + r.w);
+    maxY = Math.max(maxY, r.y + r.h);
+  }
+  return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+}
+
+/* ============================================================
    Q4.4 — Layer taxonomy (pure law; ADR-0014).
 
    Four paint strata, bg first. SVG paint order is DOM order,

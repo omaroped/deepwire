@@ -30,9 +30,10 @@ import type { Rect } from "@/components/animations/layout";
      camera-free until their Q4.7 primitive re-composition
      (ADR-0013 upgrade path). dr-four-forces left the list in
      Q4.7a, dr-power-grid in Q4.7b, dr-rc-chain in Q4.7c, and
-     dr-propulsion-choice in Q4.7d (worst of the remaining by
-     the fresh rank sweep, docs/evidence/Q4.7/rank),
-     re-composed on the primitives with ≤360×202 active cores.
+     dr-propulsion-choice in Q4.7d, and dr-gcs in Q4.7e (worst
+     of the remaining by the fresh rank sweep,
+     docs/evidence/Q4.7/rank), re-composed on the primitives
+     with ≤360×202 active cores.
    ============================================================ */
 
 export const FOCUS_RECTS: Record<string, Rect[]> = {
@@ -135,6 +136,22 @@ export const FOCUS_RECTS: Record<string, Rect[]> = {
     { x: 292, y: 142, w: 360, h: 200 },
     /* s5 ESC margin: the datasheet card rows */
     { x: 158, y: 264, w: 360, h: 146 },
+  ],
+  /* dr-gcs — Q4.7e (Q2 rank #5): the desk pair, the planner
+     screen band, the route band, one stacked software panel,
+     and the manual pair; text floors 13.5; rects frame the
+     cores (k 2.56–2.60). */
+  "dr-gcs": [
+    /* s1 components: laptop + USB ground unit + tags */
+    { x: 414, y: 254, w: 356, h: 190 },
+    /* s2 readings: planner title + attitude + speeds + battery */
+    { x: 298, y: 176, w: 360, h: 186 },
+    /* s3 planning: route + no-fly + home inside the map */
+    { x: 242, y: 248, w: 360, h: 196 },
+    /* s4 software: the stacked families panel */
+    { x: 294, y: 190, w: 360, h: 194 },
+    /* s5 manual: RC + quad + the strong link */
+    { x: 200, y: 208, w: 320, h: 186 },
   ],
 };
 

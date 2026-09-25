@@ -1160,3 +1160,19 @@ Work Log:
 
 Stage Summary:
 - gates:commit exit 0. Commit: q4.7d — dr-propulsion-choice fully green (4/8). Next: dr-gcs.
+
+---
+Task ID: Q4.7e
+Agent: Coder (Super Z autonomous session)
+Task: Q4.7 worst-first primitive migration — fifth concept (dr-gcs, Q2 rank #5)
+
+Work Log:
+- Recipe applied: all gcs text floors 13.5 (USB chip, tmGround, MISSION PLANNER, attitudeTag, gs/vs/bat tags, noFlyTag, homeTag, family captions, openTag stamps, rc/gcs link tags, safety caption); Notes size 13.5.
+- Beats re-composed: s1 desk pair (ground unit pulled to 640, USB chip under it, link re-anchored); s2 planner screen 360×230 (attitude r36, readings col x=525, map strip 330×42; framed core keeps the readings band, map rides step 3); s3 text-only (route band already compact); s4 three side-by-side cards re-composed into ONE stacked panel 360×182 (name 14.5 + fam 13.5 + openTag stamp per row, hairline separators; redundant summary chip dropped); s5 manual pair (RC 1.3 @250, quad arm=32 @455, diagonal link + chip).
+- 5 rects authored ≤360×196 (k 2.56–2.60); recomposed-law unit list pins five concepts.
+- Official sweep dr-gcs × AR/EN × 390+1440 × 5 steps: all six detectors 0 on the FIRST pass (docs/evidence/Q4.7/dr-gcs-after/).
+- Sheets inspected (R5.2): ×2.56 families panel legible in AR; dock row + narration below verified.
+- Visual-truth run needs DW_BASE=http://localhost:3100 (script defaults to :3000) — passed env explicitly.
+
+Stage Summary:
+- gates:commit exit 0. Commit: q4.7e — dr-gcs fully green (5/8). Next: dr-anatomy.

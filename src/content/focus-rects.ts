@@ -31,9 +31,10 @@ import type { Rect } from "@/components/animations/layout";
      (ADR-0013 upgrade path). dr-four-forces left the list in
      Q4.7a, dr-power-grid in Q4.7b, dr-rc-chain in Q4.7c, and
      dr-propulsion-choice in Q4.7d, dr-gcs in Q4.7e, and
-     dr-anatomy in Q4.7f (worst of the remaining by the fresh
-     rank sweep, docs/evidence/Q4.7/rank), re-composed on the
-     primitives with ≤360×203 active cores.
+     dr-anatomy in Q4.7f, and dr-control-modes in Q4.7g (worst
+     of the remaining by the fresh rank sweep,
+     docs/evidence/Q4.7/rank), re-composed on the primitives
+     with ≤360×203 active cores.
    ============================================================ */
 
 export const FOCUS_RECTS: Record<string, Rect[]> = {
@@ -168,6 +169,23 @@ export const FOCUS_RECTS: Record<string, Rect[]> = {
     { x: 348, y: 192, w: 252, h: 202 },
     /* s5 map: hub + five pulsing chips + phase captions */
     { x: 303, y: 191, w: 360, h: 202 },
+  ],
+  /* dr-control-modes — Q4.7g (Q2 rank #7): source chips
+     converging on one quad, the manual pair, the relay chain,
+     the code→companion→FC→quad chain, and the tightened
+     comparison table; text floors 13.5; rects frame the cores
+     (k 2.56–2.60). */
+  "dr-control-modes": [
+    /* s1 sources: three chips converging on the quad */
+    { x: 308, y: 200, w: 352, h: 140 },
+    /* s2 manual: sticks + instant arrows + tilting quad */
+    { x: 228, y: 196, w: 360, h: 168 },
+    /* s3 auto: relay + plan/readings wires + waypoint route */
+    { x: 296, y: 207, w: 360, h: 158 },
+    /* s4 programmed: companion → FC → quad + the dead link */
+    { x: 308, y: 130, w: 332, h: 190 },
+    /* s5 compare: the three-mode table */
+    { x: 296, y: 286, w: 360, h: 190 },
   ],
 };
 

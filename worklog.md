@@ -1190,3 +1190,17 @@ Work Log:
 
 Stage Summary:
 - Commit: q4.7f — dr-anatomy fully green (6/8). Next: dr-control-modes.
+
+---
+Task ID: Q4.7g
+Agent: Coder (Super Z autonomous session)
+Task: Q4.7 worst-first primitive migration — seventh concept (dr-control-modes, Q2 rank #7)
+
+Work Log:
+- Recipe applied: all control-modes text floors 13.5 (source chips, latency/plan/range tags, waypoint numbers, code lines, COMPANION/FC/noLink, table headers+cells+names, cmpHint); Notes size 13.5.
+- Beats re-composed: s1 three source chips converging on one quad (glyph trio retired); s2 manual pair pulled together; s3 relay chain tightened (laptop left of core, route beside quad); s4 code→companion→FC→quad chain framed (card left of core); s5 table 560→360 with 38px rows.
+- 5 rects ≤360×190 (k 2.56–2.60); recomposed-law unit list pins seven concepts.
+- Official sweep: all six detectors 0 FIRST pass × AR/EN × 390+1440 × 5 steps (docs/evidence/Q4.7/dr-control-modes-after/). Sheets inspected (R5.2): ×2.56 table legible AR. gates:commit exit 0.
+
+Stage Summary:
+- Commit: q4.7g — dr-control-modes fully green (7/8). Next: dr-flight-controller (the last of the eight).

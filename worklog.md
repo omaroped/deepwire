@@ -1176,3 +1176,17 @@ Work Log:
 
 Stage Summary:
 - gates:commit exit 0. Commit: q4.7e — dr-gcs fully green (5/8). Next: dr-anatomy.
+
+---
+Task ID: Q4.7f
+Agent: Coder (Super Z autonomous session)
+Task: Q4.7 worst-first primitive migration — sixth concept (dr-anatomy, Q2 rank #6)
+
+Work Log:
+- Recipe applied: all anatomy text floors 13.5 (zone chips, PLA/carbon/ESC, fcChip, groundLabel, FPV, screenLabel, phase captions, mapHint); Notes size 13.5.
+- Beats re-composed: s1/s5 rings tightened (quad arm 38, hub r38, chips re-slotted); s2 material chips flank the ring + ESC bus below; s3 power stack compressed (battery 168, ring arm 36, fcChip beside the ring); s4 three labeled links around the quad (RC/ground/FPV screen outside the core).
+- First sweep caught 1 overlap (s4 groundLabel × rcLabel — both langs+vps, deterministic): groundLabel moved 280→335; re-swept: all six detectors 0 (docs/evidence/Q4.7/dr-anatomy-after/).
+- 5 rects ≤360×203 (k 2.55–2.57); recomposed-law unit list pins six concepts. Sheets inspected (R5.2): ×2.56 unit-map ring legible AR. gates:commit exit 0.
+
+Stage Summary:
+- Commit: q4.7f — dr-anatomy fully green (6/8). Next: dr-control-modes.

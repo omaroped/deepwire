@@ -30,10 +30,10 @@ import type { Rect } from "@/components/animations/layout";
      camera-free until their Q4.7 primitive re-composition
      (ADR-0013 upgrade path). dr-four-forces left the list in
      Q4.7a, dr-power-grid in Q4.7b, dr-rc-chain in Q4.7c, and
-     dr-propulsion-choice in Q4.7d, and dr-gcs in Q4.7e (worst
-     of the remaining by the fresh rank sweep,
-     docs/evidence/Q4.7/rank), re-composed on the primitives
-     with ≤360×202 active cores.
+     dr-propulsion-choice in Q4.7d, dr-gcs in Q4.7e, and
+     dr-anatomy in Q4.7f (worst of the remaining by the fresh
+     rank sweep, docs/evidence/Q4.7/rank), re-composed on the
+     primitives with ≤360×203 active cores.
    ============================================================ */
 
 export const FOCUS_RECTS: Record<string, Rect[]> = {
@@ -152,6 +152,22 @@ export const FOCUS_RECTS: Record<string, Rect[]> = {
     { x: 294, y: 190, w: 360, h: 194 },
     /* s5 manual: RC + quad + the strong link */
     { x: 200, y: 208, w: 320, h: 186 },
+  ],
+  /* dr-anatomy — Q4.7f (Q2 rank #6): the five-zone ring, the
+     material chips, the compressed power stack, the three
+     labeled links, and the unit-map ring; text floors 13.5;
+     rects frame the cores (k 2.55–2.57). */
+  "dr-anatomy": [
+    /* s1 system: the five zones around the quad */
+    { x: 299, y: 190, w: 360, h: 202 },
+    /* s2 structure: material chips + quad + ESC bus */
+    { x: 311, y: 199, w: 360, h: 201 },
+    /* s3 power: battery label + ring + FC chip beside it */
+    { x: 382, y: 143, w: 310, h: 203 },
+    /* s4 comms: the three labeled links around the quad */
+    { x: 348, y: 192, w: 252, h: 202 },
+    /* s5 map: hub + five pulsing chips + phase captions */
+    { x: 303, y: 191, w: 360, h: 202 },
   ],
 };
 

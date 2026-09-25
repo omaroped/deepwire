@@ -8,6 +8,18 @@
    zoom into structure+propulsion, power+control and comms,
    and beat 5 is the unit map — the five chips pulsing in
    course-phase sequence (the compass the course returns to).
+
+   Q4.7f — worst-first primitive migration #6 (Q2 rank after
+   the 7a–7e re-ranks): every text floor 13.5 (≥12.3 px
+   effective under the k=2.6 phone camera cap, ≥13.4 at 1440)
+   and each step frames a ≤360×203 active core — s1/s5 the
+   five-zone ring tightened onto the aircraft/hub, s2 the
+   material chips flanking a smaller quad with the ESC bus
+   below, s3 the power stack compressed (battery label, quad,
+   FC chip beside the ring), s4 the three labeled links around
+   the quad (RC, ground hatch and FPV screen ride the
+   narration panel on phone) — focus-rects.ts →
+   docs/adr/0013-phone-strategy.md.
    ============================================================ */
 
 export { DR_ANATOMY_SCENE_LABELS } from "./dr-anatomy-labels";
@@ -72,14 +84,15 @@ export function DrAnatomyScene({ step, labels }: GuidedSceneProps) {
 
 /* ---------- Step 1: five zones glow around the aircraft ---------- */
 
+/* Q4.7e: the ring tightened onto a smaller quad so the five
+   chips frame ≤360×202 (the (300,320)/(630,250) slots ran past
+   the camera budget) */
 const ZONE_POS: Array<[number, number]> = [
-  [480, 158],
-  [630, 250],
-  [540, 398],
-  [340, 398],
-  /* comms sits lower-left: clear of the sysTitle note card (Q3.7d
-     overlap fix — the (330,250) slot ran under the note's bbox) */
-  [300, 320],
+  [480, 208],
+  [582, 272],
+  [565, 378],
+  [395, 378],
+  [378, 272],
 ];
 
 function StepSystem({ labels }: { labels: Record<string, string> }) {
@@ -88,7 +101,7 @@ function StepSystem({ labels }: { labels: Record<string, string> }) {
       <Lbl x={480} y={112} size={15} fill="var(--ink-2)">
         {labels.sysHint}
       </Lbl>
-      <QuadTop x={480} y={272} arm={58} color={DR_ACCENT} />
+      <QuadTop x={480} y={286} arm={38} color={DR_ACCENT} />
       {ZONE_POS.map(([x, y], i) => (
         <motion.g
           key={ZONE_KEYS[i]}
@@ -96,11 +109,11 @@ function StepSystem({ labels }: { labels: Record<string, string> }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.09 * i, ...DR_EASE }}
         >
-          <Chip x={x} y={y} label={labels[ZONE_KEYS[i]]} color={ZONE_COLORS[i]} fontSize={13} h={30} />
+          <Chip x={x} y={y} label={labels[ZONE_KEYS[i]]} color={ZONE_COLORS[i]} fontSize={13.5} h={30} />
         </motion.g>
       ))}
-      <Note x={62} y={140} w={250} title={labels.sysTitle} lines={[labels.sysLine1, labels.sysLine2]} color={DR_ACCENT} />
-      <Note x={646} y={310} w={250} title={labels.sysRightTitle} lines={[labels.sysRightLine1, labels.sysRightLine2]} color="var(--net-amber)" />
+      <Note x={62} y={140} w={250} title={labels.sysTitle} lines={[labels.sysLine1, labels.sysLine2]} color={DR_ACCENT} size={13.5} />
+      <Note x={646} y={310} w={250} title={labels.sysRightTitle} lines={[labels.sysRightLine1, labels.sysRightLine2]} color="var(--net-amber)" size={13.5} />
     </motion.g>
   );
 }
@@ -113,17 +126,18 @@ function StepStructure({ labels }: { labels: Record<string, string> }) {
       <Lbl x={480} y={116} size={15} fill="var(--ink-2)">
         {labels.frameHint}
       </Lbl>
-      <QuadTop x={480} y={300} arm={76} color={DR_ACCENT} />
-      {/* material + ESC wires down to the arms */}
-      <Wire d="M 240 424 C 262 400 322 396 398 396" color="var(--net-amber)" width={1.6} dash="2 5" opacity={0.85} />
-      <Wire d="M 720 424 C 698 400 638 396 562 396" color="var(--net-violet)" width={1.6} dash="2 5" opacity={0.85} />
-      <Wire d="M 462 442 C 440 424 420 412 406 406" color={DR_ACCENT} width={1.4} dash="2 5" opacity={0.8} />
-      <Wire d="M 498 442 C 520 424 540 412 554 406" color={DR_ACCENT} width={1.4} dash="2 5" opacity={0.8} />
-      <Chip x={240} y={440} label={labels.chipPla} color="var(--net-amber)" fontSize={13} h={30} />
-      <Chip x={720} y={440} label={labels.chipCarbon} color="var(--net-violet)" fontSize={13} h={30} />
-      <Chip x={480} y={458} label={labels.chipEsc} color={DR_ACCENT} fontSize={13} h={30} />
-      <Note x={62} y={140} w={250} title={labels.frameTitle} lines={[labels.frameLine1, labels.frameLine2]} color="var(--net-amber)" />
-      <Note x={646} y={140} w={250} title={labels.propTitle} lines={[labels.propLine1, labels.propLine2]} color={DR_ACCENT} />
+      <QuadTop x={480} y={280} arm={52} color={DR_ACCENT} />
+      {/* material chips flank the ring; the ESC bus feeds from
+         below (Q4.7f: pulled in from the 240/720 desk edge) */}
+      <Wire d="M 365 240 C 390 236 405 232 420 230" color="var(--net-amber)" width={1.6} dash="2 5" opacity={0.85} />
+      <Wire d="M 595 240 C 570 236 555 232 540 230" color="var(--net-violet)" width={1.6} dash="2 5" opacity={0.85} />
+      <Wire d="M 470 374 C 464 350 460 320 462 300" color={DR_ACCENT} width={1.4} dash="2 5" opacity={0.8} />
+      <Wire d="M 490 374 C 496 350 500 320 498 300" color={DR_ACCENT} width={1.4} dash="2 5" opacity={0.8} />
+      <Chip x={340} y={240} label={labels.chipPla} color="var(--net-amber)" fontSize={13.5} h={30} />
+      <Chip x={620} y={240} label={labels.chipCarbon} color="var(--net-violet)" fontSize={13.5} h={30} />
+      <Chip x={480} y={388} label={labels.chipEsc} color={DR_ACCENT} fontSize={13.5} h={30} />
+      <Note x={62} y={140} w={250} title={labels.frameTitle} lines={[labels.frameLine1, labels.frameLine2]} color="var(--net-amber)" size={13.5} />
+      <Note x={646} y={140} w={250} title={labels.propTitle} lines={[labels.propLine1, labels.propLine2]} color={DR_ACCENT} size={13.5} />
     </motion.g>
   );
 }
@@ -131,19 +145,21 @@ function StepStructure({ labels }: { labels: Record<string, string> }) {
 /* ---------- Step 3: power feeds everyone, the FC decides ---------- */
 
 function StepPower({ labels }: { labels: Record<string, string> }) {
+  /* Q4.7f: the power stack compressed — battery label up top,
+     the ring below, and the FC chip moved BESIDE the ring so
+     the whole law frames ≤310×203 */
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
-      <BatteryGlyph x={480} y={140} cells={6} level={0.85} color="var(--net-green)" label={labels.battLabel} />
-      <QuadTop x={480} y={300} arm={66} color={DR_ACCENT} />
-      {/* the power bus — battery to every arm and to the FC */}
-      <Wire d="M 440 162 C 424 176 414 190 414 206" color="var(--net-green)" width={2} flow flowSpeed={5} />
-      <Wire d="M 520 162 C 536 176 546 190 546 206" color="var(--net-green)" width={2} flow flowSpeed={5} />
-      <Wire d="M 416 148 C 334 166 332 346 386 366" color="var(--net-green)" width={2} flow flowSpeed={7} />
-      <Wire d="M 544 148 C 626 166 628 346 574 366" color="var(--net-green)" width={2} flow flowSpeed={7} />
-      <Wire d="M 414 394 C 420 412 442 428 466 434" color="var(--net-violet)" width={1.6} dash="2 5" opacity={0.85} />
-      <Chip x={480} y={445} label={labels.fcChip} color="var(--net-violet)" fontSize={13} h={30} />
-      <Note x={62} y={150} w={250} title={labels.powerTitle} lines={[labels.powerLine1, labels.powerLine2]} color="var(--net-green)" />
-      <Note x={646} y={150} w={250} title={labels.ctrlTitle} lines={[labels.ctrlLine1, labels.ctrlLine2]} color="var(--net-violet)" />
+      <BatteryGlyph x={480} y={168} cells={6} level={0.85} color="var(--net-green)" label={labels.battLabel} />
+      <QuadTop x={450} y={284} arm={36} color={DR_ACCENT} />
+      {/* the power bus — battery to the arms, FC wire violet */}
+      <Wire d="M 470 190 C 460 202 440 212 418 220" color="var(--net-green)" width={2} flow flowSpeed={5} />
+      <Wire d="M 490 190 C 496 202 490 212 486 220" color="var(--net-green)" width={2} flow flowSpeed={5} />
+      <Wire d="M 418 180 C 380 210 380 300 412 340" color="var(--net-green)" width={2} flow flowSpeed={7} />
+      <Wire d="M 486 284 C 510 284 530 284 552 284" color="var(--net-violet)" width={1.6} dash="2 5" opacity={0.85} />
+      <Chip x={620} y={284} label={labels.fcChip} color="var(--net-violet)" fontSize={13.5} h={30} />
+      <Note x={62} y={150} w={250} title={labels.powerTitle} lines={[labels.powerLine1, labels.powerLine2]} color="var(--net-green)" size={13.5} />
+      <Note x={646} y={150} w={250} title={labels.ctrlTitle} lines={[labels.ctrlLine1, labels.ctrlLine2]} color="var(--net-violet)" size={13.5} />
     </motion.g>
   );
 }
@@ -151,56 +167,61 @@ function StepPower({ labels }: { labels: Record<string, string> }) {
 /* ---------- Step 4: commands up, data and video down ---------- */
 
 function StepComms({ labels }: { labels: Record<string, string> }) {
+  /* Q4.7f: the three labeled links pull in around the quad;
+     the RC, ground hatch and FPV screen stay right/left of the
+     core (narration carries them on phone). */
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
-      <QuadTop x={480} y={262} arm={60} color={DR_ACCENT} />
+      <QuadTop x={480} y={268} arm={46} color={DR_ACCENT} />
       {/* the RC receiver's antenna on the body */}
-      <AntennaGlyph x={480} y={242} color="var(--net-cyan)" />
+      <AntennaGlyph x={480} y={248} color="var(--net-cyan)" />
       {/* ground station + ground */}
-      <RcGlyph x={230} y={430} scale={1.1} color={DR_ACCENT} label={labels.rcLabel} />
-      <GroundHatch y={462} x1={120} x2={380} />
-      <Lbl x={330} y={486} size={12} fill="var(--ink-3)">
+      <RcGlyph x={250} y={415} scale={1.1} color={DR_ACCENT} label={labels.rcLabel} />
+      <GroundHatch y={446} x1={160} x2={340} />
+      <Lbl x={335} y={470} size={13.5} fill="var(--ink-3)">
         {labels.groundLabel}
       </Lbl>
       {/* the three links */}
-      <ForceArrow x={330} y={400} dx={90} dy={-150} label={labels.cmdLabel} color="var(--net-amber)" width={3.5} />
-      <ForceArrow x={430} y={330} dx={-60} dy={80} label={labels.dataLabel} color="var(--net-cyan)" width={3.5} />
-      <ForceArrow x={546} y={352} dx={140} dy={44} label={labels.fpvLabel} color="var(--net-violet)" width={3.5} />
+      <ForceArrow x={330} y={380} dx={70} dy={-95} label={labels.cmdLabel} color="var(--net-amber)" width={3.5} />
+      <ForceArrow x={530} y={310} dx={-55} dy={75} label={labels.dataLabel} color="var(--net-cyan)" width={3.5} />
+      <ForceArrow x={540} y={290} dx={80} dy={55} label={labels.fpvLabel} color="var(--net-violet)" width={3.5} />
       {/* the FPV screen */}
       <g>
-        <rect x={690} y={388} width={100} height={64} rx={8} fill="var(--card)" stroke="var(--net-violet)" strokeWidth={2} className="dw-elev" />
-        <rect x={700} y={396} width={80} height={40} rx={4} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1} />
-        <Lbl x={740} y={416} size={12} fill="var(--ink-2)">
+        <rect x={612} y={356} width={100} height={64} rx={8} fill="var(--card)" stroke="var(--net-violet)" strokeWidth={2} className="dw-elev" />
+        <rect x={622} y={364} width={80} height={40} rx={4} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1} />
+        <Lbl x={662} y={388} size={13.5} fill="var(--ink-2)">
           FPV
         </Lbl>
-        <line x1={740} y1={452} x2={740} y2={464} stroke="var(--ink-3)" strokeWidth={2} />
-        <line x1={722} y1={464} x2={758} y2={464} stroke="var(--ink-3)" strokeWidth={2} strokeLinecap="round" />
+        <line x1={662} y1={420} x2={662} y2={432} stroke="var(--ink-3)" strokeWidth={2} />
+        <line x1={644} y1={432} x2={680} y2={432} stroke="var(--ink-3)" strokeWidth={2} strokeLinecap="round" />
       </g>
-      <Lbl x={740} y={480} size={12.5} fill="var(--ink-3)">
+      <Lbl x={662} y={452} size={13.5} fill="var(--ink-3)">
         {labels.screenLabel}
       </Lbl>
-      <Note x={62} y={150} w={250} title={labels.commsTitle} lines={[labels.commsLine1, labels.commsLine2]} color="var(--net-cyan)" />
-      <Note x={646} y={150} w={250} title={labels.linkTitle} lines={[labels.linkLine1, labels.linkLine2]} color="var(--net-amber)" />
+      <Note x={62} y={150} w={250} title={labels.commsTitle} lines={[labels.commsLine1, labels.commsLine2]} color="var(--net-cyan)" size={13.5} />
+      <Note x={646} y={150} w={250} title={labels.linkTitle} lines={[labels.linkLine1, labels.linkLine2]} color="var(--net-amber)" size={13.5} />
     </motion.g>
   );
 }
 
 /* ---------- Step 5: the unit map — chips pulse in phase order ---------- */
 
+/* Q4.7f: the ring + hub tightened so all five chips + phase
+   captions frame ≤360×202 */
 const MAP_POS: Array<[number, number]> = [
-  [480, 172],
-  [620, 292],
-  [600, 408],
-  [360, 408],
-  [340, 292],
+  [480, 209],
+  [592, 285],
+  [570, 362],
+  [390, 362],
+  [374, 285],
 ];
 const PHASE_KEYS = ["phaseFrame", "phaseProp", "phasePower", "phaseCtrl", "phaseComms"] as const;
 const SPOKES = [
-  "M 480 252 L 480 189",
-  "M 528 292 L 566 292",
-  "M 514 332 L 562 390",
-  "M 446 332 L 398 390",
-  "M 432 292 L 394 292",
+  "M 480 254 L 480 226",
+  "M 518 290 L 526 290",
+  "M 507 319 L 545 350",
+  "M 453 319 L 415 350",
+  "M 442 290 L 434 290",
 ];
 
 function StepMap({ labels }: { labels: Record<string, string> }) {
@@ -212,37 +233,37 @@ function StepMap({ labels }: { labels: Record<string, string> }) {
       ))}
       {/* the hub — a mini quad inside the circle */}
       <g>
-        <circle cx={480} cy={300} r={48} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={2} className="dw-elev" />
-        <line x1={458} y1={278} x2={502} y2={322} stroke={DR_ACCENT} strokeWidth={2.4} opacity={0.5} />
-        <line x1={502} y1={278} x2={458} y2={322} stroke={DR_ACCENT} strokeWidth={2.4} opacity={0.5} />
+        <circle cx={480} cy={292} r={38} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={2} className="dw-elev" />
+        <line x1={462} y1={274} x2={498} y2={310} stroke={DR_ACCENT} strokeWidth={2.4} opacity={0.5} />
+        <line x1={498} y1={274} x2={462} y2={310} stroke={DR_ACCENT} strokeWidth={2.4} opacity={0.5} />
         {[
-          [458, 278],
-          [502, 278],
-          [502, 322],
-          [458, 322],
+          [462, 274],
+          [498, 274],
+          [498, 310],
+          [462, 310],
         ].map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r={7} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={1.6} />
+          <circle key={i} cx={x} cy={y} r={6} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={1.6} />
         ))}
-        <rect x={472} y={292} width={16} height={16} rx={4} fill="var(--panel)" stroke={DR_ACCENT} strokeWidth={1.4} />
+        <rect x={473} y={285} width={14} height={14} rx={4} fill="var(--panel)" stroke={DR_ACCENT} strokeWidth={1.4} />
       </g>
+      <Lbl x={480} y={343} size={13.5} fill="var(--ink-3)">
+        {labels.mapHint}
+      </Lbl>
       {/* the five chips light in course-phase sequence */}
       {MAP_POS.map(([x, y], i) => {
         const pa = pulseAnim(i * 0.2, 0.05, 0.07, 1, 0.42);
         return (
           <g key={ZONE_KEYS[i]}>
             <animate attributeName="opacity" values={pa.values} keyTimes={pa.keyTimes} dur="12s" repeatCount="indefinite" />
-            <Chip x={x} y={y} label={labels[ZONE_KEYS[i]]} color={ZONE_COLORS[i]} fontSize={13} h={30} />
-            <Lbl x={x} y={y + 29} size={12} fill="var(--ink-3)">
+            <Chip x={x} y={y} label={labels[ZONE_KEYS[i]]} color={ZONE_COLORS[i]} fontSize={13.5} h={30} />
+            <Lbl x={x} y={y + 29} size={13.5} fill="var(--ink-3)">
               {labels[PHASE_KEYS[i]]}
             </Lbl>
           </g>
         );
       })}
-      <Lbl x={480} y={368} size={12.5} fill="var(--ink-3)">
-        {labels.mapHint}
-      </Lbl>
-      <Note x={62} y={138} w={250} title={labels.mapTitle} lines={[labels.mapLine1, labels.mapLine2]} color={DR_ACCENT} />
-      <Note x={646} y={138} w={250} title={labels.map2Title} lines={[labels.map2Line1, labels.map2Line2]} color="var(--net-amber)" />
+      <Note x={62} y={138} w={250} title={labels.mapTitle} lines={[labels.mapLine1, labels.mapLine2]} color={DR_ACCENT} size={13.5} />
+      <Note x={646} y={138} w={250} title={labels.map2Title} lines={[labels.map2Line1, labels.map2Line2]} color="var(--net-amber)" size={13.5} />
     </motion.g>
   );
 }

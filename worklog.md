@@ -1117,3 +1117,17 @@ Stage Summary:
 - Commit: q4.7a — dr-four-forces fully green; 7 concepts queued (dr-power-grid next).
 - Key law pinned: re-composed scenes paint ≥13.5; rects ≤348×194 hit the k=2.6 cap (12px-law budget 12/(13.5×0.355)≈2.52+margin).
 - New evidence: docs/evidence/Q4.7/{rank,dr-four-forces-after,regress-chunk1..4,sheets}.
+
+---
+Task ID: Q4.7b
+Agent: Coder (Super Z autonomous session)
+Task: Q4.7 worst-first primitive migration — second concept (dr-power-grid, Q2 rank #2)
+
+Work Log:
+- Applied the proven 7a recipe: all dr-power-grid text floors → 13.5 (chips, readouts, tags, captions, Notes size prop); care cards tightened to a 360-row (360/480/600) + lifespan readout up 20 px; 5 rects authored ≤360×200 (k 2.56–2.60).
+- focus-rects.ts header + recomposed-law unit list now cover both concepts; bun tests/ci/focus-rects.test.mjs green.
+- Probe: only the out-of-audit-scope ambient ALT chip remains document-wide (13.5, eff 10 — improved, decorative strip outside [role=dialog]).
+- Official sweep dr-power-grid × AR/EN × 390+1440 × 5 steps: all six detectors 0 (docs/evidence/Q4.7/dr-power-grid-after/). Sheets generated + inspected (×2.56 PDB framing, AR s1 legible, dock row correct). gates:commit exit 0.
+
+Stage Summary:
+- Commit: q4.7b — dr-power-grid fully green (2/8). Next: dr-rc-chain.

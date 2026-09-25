@@ -23,16 +23,16 @@ import type { Rect } from "@/components/animations/layout";
    - dr-battery      — authored from rendered steps 1–5 (screens).
    - dr-sky-conditions — authored from scene geometry (center
      diagram column; side Notes left to the narration panel).
-   - The remaining Q2.5 worst-first concepts (dr-gcs, dr-anatomy,
-     dr-propulsion-choice, dr-power-grid, dr-brushless,
+   - The remaining Q2.5 worst-first concepts (dr-anatomy,
+     dr-propulsion-choice, dr-brushless,
      dr-rc-chain, dr-flight-controller) have NO compact active
      region — their text-union spans the whole content zone
      (scripts/derived-focus.json, k ≈ 1.03, no gain) — they stay
      camera-free until their Q4.7 primitive re-composition
      (ADR-0013 upgrade path). dr-four-forces left the list in
-     Q4.7a: worst of the eight (fresh rank sweep, see
-     docs/evidence/Q4.7/rank), re-composed on the layout
-     primitives with a ≤340×200 active core per step.
+     Q4.7a and dr-power-grid in Q4.7b (worst of the remaining
+     eight by the fresh rank sweep, docs/evidence/Q4.7/rank),
+     re-composed on the primitives with ≤360×200 active cores.
    ============================================================ */
 
 export const FOCUS_RECTS: Record<string, Rect[]> = {
@@ -86,6 +86,22 @@ export const FOCUS_RECTS: Record<string, Rect[]> = {
     { x: 320, y: 156, w: 320, h: 192 },
     /* s5 V-tail: plane + climb vector */
     { x: 290, y: 112, w: 330, h: 200 },
+  ],
+  /* dr-power-grid — Q4.7b (Q2 rank #2 of the camera-free eight:
+     306 findings fresh; 218@390, 88@1440). Text floors 13.5, care
+     cards tightened to a 360-row; rects frame the grid's cores
+     (k 2.56–2.60). */
+  "dr-power-grid": [
+    /* s1 PDB: distribution block + ESC branch row */
+    { x: 280, y: 200, w: 360, h: 200 },
+    /* s2 PM→FC: power run + sense arc + FC block */
+    { x: 380, y: 155, w: 360, h: 200 },
+    /* s3 charger: iMax body + charge/storage arrows + pack */
+    { x: 210, y: 220, w: 360, h: 198 },
+    /* s4 care: the three rule cards + lifespan readout */
+    { x: 300, y: 158, w: 360, h: 200 },
+    /* s5 compat: the C math panel + verdict */
+    { x: 270, y: 292, w: 360, h: 152 },
   ],
 };
 

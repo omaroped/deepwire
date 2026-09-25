@@ -1131,3 +1131,16 @@ Work Log:
 
 Stage Summary:
 - Commit: q4.7b — dr-power-grid fully green (2/8). Next: dr-rc-chain.
+
+---
+Task ID: Q4.7c
+Agent: Coder (Super Z autonomous session)
+Task: Q4.7 worst-first primitive migration — third concept (dr-rc-chain, Q2 rank #3)
+
+Work Log:
+- Recipe applied: all rc-chain text floors 13.5; ESC pills widened 46→58; station medallions r9→r11; pilotTag raised 345→330; Notes size 13.5.
+- 5 rects authored ≤360×200 (k 2.55–2.60); registry header + recomposed-law unit list now pin three concepts.
+- Official sweep dr-rc-chain × AR/EN × 390+1440 × 5 steps: all six detectors 0 on the FIRST pass (docs/evidence/Q4.7/dr-rc-chain-after/). Sheets inspected (×2.56 chain framing, AR s1 legible). gates:commit exit 0.
+
+Stage Summary:
+- Commit: q4.7c — dr-rc-chain fully green (3/8). Next: dr-propulsion-choice.

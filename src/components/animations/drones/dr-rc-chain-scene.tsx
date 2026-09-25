@@ -8,6 +8,13 @@
    PPM Encoder bridge, the telemetry flowing back to the
    pilot's screen, and the closing beat — why manual control
    stays the emergency path.
+
+   Q4.7c — worst-first primitive migration #3 (Q2 rank after the
+   7a/7b re-ranks): every text floor 13.5 (≥12.3 px effective
+   under the k=2.6 phone cap, ≥13.4 at 1440), ESC pills widened
+   for the larger digits, station medallions r11, and each step
+   frames a ≤360×200 core for the spring camera
+   (focus-rects.ts → docs/adr/0013-phone-strategy.md).
    ============================================================ */
 
 export { DR_RC_CHAIN_SCENE_LABELS } from "./dr-rc-chain-labels";
@@ -60,7 +67,7 @@ function StepChain({ labels }: { labels: Record<string, string> }) {
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       {/* station 1 — the pilot's transmitter */}
       <RcGlyph x={130} y={260} scale={1.5} stickL={{ x: 0.4, y: -0.3 }} stickR={{ x: -0.3, y: 0.4 }} />
-      <Lbl x={130} y={322} size={12} weight={700} fill="var(--ink-2)">
+      <Lbl x={130} y={322} size={13.5} weight={700} fill="var(--ink-2)">
         Tx · 6CH
       </Lbl>
 
@@ -81,7 +88,7 @@ function StepChain({ labels }: { labels: Record<string, string> }) {
       ))}
 
       {/* stations 3 & 4 — receiver then flight controller */}
-      <Chip x={420} y={250} label="RC Rx" color={DR_ACCENT} fontSize={13} h={28} />
+      <Chip x={420} y={250} label="RC Rx" color={DR_ACCENT} fontSize={13.5} h={28} />
       <rect x={500} y={226} width={80} height={48} rx={10} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={2} className="dw-elev" />
       <Lbl x={540} y={251} size={15} weight={700} fill="var(--mod-drones-text)">
         FC
@@ -91,7 +98,7 @@ function StepChain({ labels }: { labels: Record<string, string> }) {
       {escY.map((y, i) => (
         <g key={y}>
           <Wire d={`M 580 250 C 600 250 612 ${y} 630 ${y}`} color="var(--net-violet)" width={1.6} />
-          <Chip x={655} y={y} label={`ESC${i + 1}`} color="var(--net-amber)" fontSize={11} h={24} w={46} />
+          <Chip x={655} y={y} label={`ESC${i + 1}`} color="var(--net-amber)" fontSize={13.5} h={24} w={58} />
           <Wire d={`M 678 ${y} L 744 ${y}`} color="var(--net-amber)" width={1.8} flow flowSpeed={2.2} />
           <Rotor x={765} y={y} r={13} dir={i % 2 === 0 ? 1 : -1} dur={1.5 + i * 0.2} color="var(--net-amber)" />
         </g>
@@ -112,20 +119,20 @@ function StepChain({ labels }: { labels: Record<string, string> }) {
         [655, 380],
       ].map(([x], i) => (
         <g key={x}>
-          <circle cx={x} cy={380} r={9} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.4} />
-          <Lbl x={x} y={380} size={11} weight={700} fill="var(--ink-3)">
+          <circle cx={x} cy={380} r={11} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.4} />
+          <Lbl x={x} y={380} size={13.5} weight={700} fill="var(--ink-3)">
             {`${i + 1}`}
           </Lbl>
         </g>
       ))}
-      <Lbl x={795} y={380} size={12} fill="var(--ink-3)">
+      <Lbl x={795} y={380} size={13.5} fill="var(--ink-3)">
         1→5
       </Lbl>
 
-      <Lbl x={430} y={430} size={13} fill="var(--ink-2)">
+      <Lbl x={430} y={430} size={13.5} fill="var(--ink-2)">
         {labels.chainHint}
       </Lbl>
-      <Note x={62} y={128} w={250} title={labels.chainTitle} lines={[labels.chainLine1, labels.chainLine2]} color={DR_ACCENT} />
+      <Note x={62} y={128} w={250} title={labels.chainTitle} lines={[labels.chainLine1, labels.chainLine2]} color={DR_ACCENT} size={13.5} />
     </motion.g>
   );
 }
@@ -139,9 +146,9 @@ function StepPairing({ labels }: { labels: Record<string, string> }) {
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       {/* one box around transmitter and receiver = pairing */}
       <rect x={150} y={180} width={320} height={150} rx={16} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={1.8} strokeDasharray="10 7" opacity={0.8} />
-      <Chip x={310} y={163} label={labels.pairTag} color={DR_ACCENT} fontSize={13} h={28} />
+      <Chip x={310} y={163} label={labels.pairTag} color={DR_ACCENT} fontSize={13.5} h={28} />
       <RcGlyph x={240} y={255} scale={1.3} stickL={{ x: -0.35, y: 0.25 }} stickR={{ x: 0.3, y: -0.35 }} />
-      <Chip x={385} y={255} label="RC Rx" color={DR_ACCENT} fontSize={13} h={28} />
+      <Chip x={385} y={255} label="RC Rx" color={DR_ACCENT} fontSize={13.5} h={28} />
       <Wire d="M 285 255 C 310 255 340 255 352 255" color={DR_ACCENT} width={2} dash="4 4" />
 
       {/* the pairing lock */}
@@ -153,10 +160,10 @@ function StepPairing({ labels }: { labels: Record<string, string> }) {
 
       {/* the six channel bars on the transmitter panel */}
       <rect x={540} y={150} width={350} height={200} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} className="dw-elev" />
-      <Chip x={715} y={176} label="FlySky · 6CH" color="var(--net-violet)" fontSize={12.5} h={26} />
+      <Chip x={715} y={176} label="FlySky · 6CH" color="var(--net-violet)" fontSize={13.5} h={26} />
       {chans.map((c) => (
         <g key={c}>
-          <Lbl x={580} y={215 + c * 22} size={11} fill="var(--ink-3)" anchor="start">
+          <Lbl x={580} y={215 + c * 22} size={13.5} fill="var(--ink-3)" anchor="start">
             {`CH${c + 1}`}
           </Lbl>
           <rect x={620} y={210 + c * 22} width={240} height={10} rx={5} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1} />
@@ -165,11 +172,11 @@ function StepPairing({ labels }: { labels: Record<string, string> }) {
           </rect>
         </g>
       ))}
-      <Lbl x={715} y={375} size={12} fill="var(--ink-3)">
+      <Lbl x={715} y={375} size={13.5} fill="var(--ink-3)">
         {labels.chTag}
       </Lbl>
 
-      <Note x={62} y={340} w={250} title={labels.pairTitle} lines={[labels.pairLine1, labels.pairLine2]} color={DR_ACCENT} />
+      <Note x={62} y={340} w={250} title={labels.pairTitle} lines={[labels.pairLine1, labels.pairLine2]} color={DR_ACCENT} size={13.5} />
     </motion.g>
   );
 }
@@ -180,26 +187,26 @@ function StepSignals({ labels }: { labels: Record<string, string> }) {
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       {/* top row: Rx — encoder — FC */}
-      <Chip x={200} y={150} label="RC Rx" color={DR_ACCENT} fontSize={13} h={28} />
-      <Chip x={480} y={150} label="PPM Encoder" color="var(--net-violet)" fontSize={13} h={28} />
-      <Chip x={760} y={150} label="FC" color={DR_ACCENT} fontSize={13} h={28} />
+      <Chip x={200} y={150} label="RC Rx" color={DR_ACCENT} fontSize={13.5} h={28} />
+      <Chip x={480} y={150} label="PPM Encoder" color="var(--net-violet)" fontSize={13.5} h={28} />
+      <Chip x={760} y={150} label="FC" color={DR_ACCENT} fontSize={13.5} h={28} />
       <Wire d="M 236 150 L 419 150" color="var(--net-violet)" width={2} flow flowSpeed={3} />
       <Wire d="M 541 150 L 735 150" color="var(--net-violet)" width={2} flow flowSpeed={3} />
-      <Chip x={620} y={196} label={labels.serialTag} color="var(--net-violet)" fontSize={12} h={24} />
+      <Chip x={620} y={196} label={labels.serialTag} color="var(--net-violet)" fontSize={13.5} h={24} />
 
       {/* the PPM train — packed, precise pulses */}
       <PwmTrace x={250} y={218} w={300} h={40} cycles={6} duty={0.12} color="var(--net-violet)" />
-      <Chip x={430} y={248} label={labels.ppmTag} color="var(--net-violet)" fontSize={12} h={24} />
+      <Chip x={430} y={248} label={labels.ppmTag} color="var(--net-violet)" fontSize={13.5} h={24} />
 
       {/* the PWM train — fast, wide pulses to the motor */}
-      <Chip x={240} y={400} label="ESC" color="var(--net-amber)" fontSize={13} h={28} />
+      <Chip x={240} y={400} label="ESC" color="var(--net-amber)" fontSize={13.5} h={28} />
       <PwmTrace x={320} y={385} w={300} h={44} cycles={5} duty={0.5} />
-      <Chip x={470} y={412} label={labels.pwmTag} color="var(--net-amber)" fontSize={12} h={24} />
+      <Chip x={470} y={412} label={labels.pwmTag} color="var(--net-amber)" fontSize={13.5} h={24} />
       <Wire d="M 275 400 L 316 400" color="var(--net-amber)" width={2} flow flowSpeed={2} />
       <Wire d="M 628 400 C 660 400 690 400 722 400" color="var(--net-amber)" width={2.4} flow flowSpeed={2} glowClass="dw-glow-amber" />
       <MotorGlyph x={760} y={400} spinning label="BLDC" />
 
-      <Note x={62} y={240} w={250} title={labels.sigTitle} lines={[labels.sigLine1, labels.sigLine2]} color={DR_ACCENT} />
+      <Note x={62} y={240} w={250} title={labels.sigTitle} lines={[labels.sigLine1, labels.sigLine2]} color={DR_ACCENT} size={13.5} />
     </motion.g>
   );
 }
@@ -220,7 +227,7 @@ function StepDownlink({ labels }: { labels: Record<string, string> }) {
       <FlowDot path={up} dur={2.6} index={1} count={3} color="var(--net-violet)" r={3.2} trail />
       <FlowDot path={up} dur={2.6} index={2} count={3} color="var(--net-violet)" r={3.2} trail />
       <path d="M 636 230 l -14 -8 l 3 16 Z" fill="var(--net-violet)" />
-      <Chip x={420} y={182} label={labels.cmdTag} color="var(--net-violet)" fontSize={12} h={24} />
+      <Chip x={420} y={182} label={labels.cmdTag} color="var(--net-violet)" fontSize={13.5} h={24} />
 
       {/* GPS data descends back to the pilot */}
       <Wire d={down} color="var(--net-green)" width={2} flow flowSpeed={3.4} />
@@ -228,13 +235,13 @@ function StepDownlink({ labels }: { labels: Record<string, string> }) {
       <FlowDot path={down} dur={2.6} index={1} count={3} color="var(--net-green)" r={3.2} trail />
       <FlowDot path={down} dur={2.6} index={2} count={3} color="var(--net-green)" r={3.2} trail />
       <path d="M 214 303 l 14 8 l -3 -16 Z" fill="var(--net-green)" />
-      <Chip x={420} y={345} label={labels.dataTag} color="var(--net-green)" fontSize={12} h={24} />
+      <Chip x={420} y={345} label={labels.dataTag} color="var(--net-green)" fontSize={13.5} h={24} />
 
       {/* the pilot's little screen showing live coordinates */}
       <g>
         <rect x={68} y={380} width={200} height={46} rx={8} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.2} className="dw-elev" />
         <rect x={68} y={380} width={3.5} height={46} rx={2} fill="var(--net-green)" />
-        <Lbl x={82} y={395} size={11} fill="var(--ink-3)" anchor="start">
+        <Lbl x={82} y={395} size={13.5} fill="var(--ink-3)" anchor="start">
           GPS
         </Lbl>
         <Lbl x={82} y={413} size={15} weight={700} fill="var(--net-green)" anchor="start">
@@ -242,7 +249,7 @@ function StepDownlink({ labels }: { labels: Record<string, string> }) {
         </Lbl>
       </g>
 
-      <Note x={62} y={128} w={250} title={labels.downTitle} lines={[labels.downLine1, labels.downLine2]} color={DR_ACCENT} />
+      <Note x={62} y={128} w={250} title={labels.downTitle} lines={[labels.downLine1, labels.downLine2]} color={DR_ACCENT} size={13.5} />
     </motion.g>
   );
 }
@@ -254,7 +261,7 @@ function StepManual({ labels }: { labels: Record<string, string> }) {
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       {/* the transmitter, bright and large */}
       <RcGlyph x={200} y={270} scale={1.6} stickL={{ x: 0.45, y: -0.4 }} stickR={{ x: -0.45, y: 0.4 }} />
-      <Lbl x={200} y={345} size={12} weight={700} fill="var(--ink-2)">
+      <Lbl x={200} y={330} size={13.5} weight={700} fill="var(--ink-2)">
         {labels.pilotTag}
       </Lbl>
 
@@ -263,7 +270,7 @@ function StepManual({ labels }: { labels: Record<string, string> }) {
 
       {/* the automated systems dim; their link fades out */}
       <g opacity={0.38}>
-        <Chip x={740} y={290} label={labels.autoDim} color="var(--net-cyan)" fontSize={12} h={26} />
+        <Chip x={740} y={290} label={labels.autoDim} color="var(--net-cyan)" fontSize={13.5} h={26} />
         <Wire d="M 672 285 C 640 280 610 272 578 262" color="var(--net-cyan)" width={1.8} dash="4 6" />
       </g>
       <Cross x={620} y={273} size={20} />
@@ -271,9 +278,9 @@ function StepManual({ labels }: { labels: Record<string, string> }) {
       {/* the manual override arrow — bold and instant */}
       <Wire d="M 258 268 L 386 264" color="var(--net-amber)" width={4} glowClass="dw-glow-amber" />
       <path d="M 398 263 l -16 -9 l 2 18 Z" fill="var(--net-amber)" />
-      <Chip x={322} y={230} label={labels.overrideTag} color="var(--net-amber)" fontSize={12.5} h={26} />
+      <Chip x={322} y={230} label={labels.overrideTag} color="var(--net-amber)" fontSize={13.5} h={26} />
 
-      <Note x={646} y={130} w={250} title={labels.manualTitle} lines={[labels.manualLine1, labels.manualLine2]} color={DR_ACCENT} />
+      <Note x={646} y={130} w={250} title={labels.manualTitle} lines={[labels.manualLine1, labels.manualLine2]} color={DR_ACCENT} size={13.5} />
     </motion.g>
   );
 }

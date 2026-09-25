@@ -24,15 +24,15 @@ import type { Rect } from "@/components/animations/layout";
    - dr-sky-conditions — authored from scene geometry (center
      diagram column; side Notes left to the narration panel).
    - The remaining Q2.5 worst-first concepts (dr-anatomy,
-     dr-propulsion-choice, dr-brushless,
-     dr-rc-chain, dr-flight-controller) have NO compact active
-     region — their text-union spans the whole content zone
-     (scripts/derived-focus.json, k ≈ 1.03, no gain) — they stay
-     camera-free until their Q4.7 primitive re-composition
-     (ADR-0013 upgrade path). dr-four-forces left the list in
-     Q4.7a and dr-power-grid in Q4.7b (worst of the remaining
-     eight by the fresh rank sweep, docs/evidence/Q4.7/rank),
-     re-composed on the primitives with ≤360×200 active cores.
+     dr-propulsion-choice, dr-brushless, dr-flight-controller)
+     have NO compact active region — their text-union spans the
+     whole content zone (scripts/derived-focus.json, k ≈ 1.03,
+     no gain) — they stay camera-free until their Q4.7 primitive
+     re-composition (ADR-0013 upgrade path). dr-four-forces left
+     the list in Q4.7a, dr-power-grid in Q4.7b, dr-rc-chain in
+     Q4.7c (worst of the remaining eight by the fresh rank
+     sweep, docs/evidence/Q4.7/rank), re-composed on the
+     primitives with ≤360×200 active cores.
    ============================================================ */
 
 export const FOCUS_RECTS: Record<string, Rect[]> = {
@@ -102,6 +102,22 @@ export const FOCUS_RECTS: Record<string, Rect[]> = {
     { x: 300, y: 158, w: 360, h: 200 },
     /* s5 compat: the C math panel + verdict */
     { x: 270, y: 292, w: 360, h: 152 },
+  ],
+  /* dr-rc-chain — Q4.7c (Q2 rank #3 of the camera-free eight:
+     304 findings fresh; 212@390, 92@1440). Text floors 13.5, ESC
+     pills widened, station medallions r11; rects frame the chain
+     cores (k 2.55–2.60). */
+  "dr-rc-chain": [
+    /* s1 chain: RC Rx + FC + the ESC/motor column */
+    { x: 380, y: 165, w: 360, h: 200 },
+    /* s2 pairing: the dashed pair box + lock + link */
+    { x: 140, y: 150, w: 360, h: 200 },
+    /* s3 signals: encoder → FC + serial tag + PPM train */
+    { x: 300, y: 118, w: 360, h: 200 },
+    /* s4 downlink: the up/down paths + both tags */
+    { x: 240, y: 160, w: 360, h: 200 },
+    /* s5 manual: Tx + quad + the override arrow */
+    { x: 130, y: 150, w: 360, h: 200 },
   ],
 };
 

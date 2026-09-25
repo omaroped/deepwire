@@ -229,7 +229,7 @@ function DronesAmbientBase({ title }: { title: string }) {
     <Amb title={title}>
       {/* horizon band — the sheet lives in the air */}
       <line x1={40} y1={222} x2={440} y2={222} stroke="var(--ink-3)" strokeWidth={1} opacity={0.5} />
-      <ALbl x={46} y={234} size={12} fill="var(--ink-3)">
+      <ALbl x={46} y={234} size={13.5} fill="var(--ink-3)">
         ALT 120 m
       </ALbl>
       {/* drifting airframe */}

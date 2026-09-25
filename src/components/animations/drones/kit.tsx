@@ -56,6 +56,7 @@ export function Sheet({
   dwg,
   view = "TOP",
   horizon = false,
+  ruler = true,
   ground = false,
   telemetry,
   children,
@@ -64,15 +65,19 @@ export function Sheet({
   /** short sheet name, e.g. "QUAD DYNAMICS" */
   dwg: string;
   view?: DrView;
-  /** SIDE views: horizon + altitude ruler on the left */
+  /** SIDE views: horizon line (+ altitude ruler unless ruler=false) */
   horizon?: boolean;
+  /** Q4.7a — false = horizon line alone; sheets whose left column
+      carries a prose note pass false so EN wrap rows never meet the
+      tick labels (dr-four-forces) */
+  ruler?: boolean;
   /** ground hatching at the sheet bottom (SIDE takeoff/landing beats) */
   ground?: boolean;
   telemetry?: TelemetryItem[];
   children?: React.ReactNode;
 }) {
   const dwgCode = `DWG ${dwg} · VIEW: ${view}`;
-  const stripW = telemetry?.length ? telemetry.length * 112 + 48 : 0;
+  const stripW = telemetry?.length ? telemetry.length * 120 + 56 : 0;
   return (
     <Scene title={title} dwg={dwgCode} accentVar="var(--mod-drones)">
       {title ? (
@@ -81,25 +86,29 @@ export function Sheet({
         </Lbl>
       ) : null}
 
-      {/* view badge — the orthographic projection stamp */}
+      {/* view badge — the orthographic projection stamp.
+          Q4.7a: text floor 13.5 — with the camera at k=2.6 (390) the
+          effective size stays ≥ 12.3 px; at 1440 it is ≥ 13.4 px. */}
       <g opacity={0.92}>
-        <rect x={SCENE_W - 150} y={44} width={122} height={24} rx={6} fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={1.2} />
-        <Lbl x={SCENE_W - 89} y={56} size={12} weight={700} fill="var(--mod-drones-text)">
+        <rect x={SCENE_W - 164} y={42} width={136} height={26} rx={6} fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={1.2} />
+        <Lbl x={SCENE_W - 96} y={55} size={13.5} weight={700} fill="var(--mod-drones-text)">
           {`VIEW · ${view}`}
         </Lbl>
       </g>
 
       {/* telemetry strip — the sheet's live readouts (y=76 row,
-          112px per item, values kept compact by the call sites) */}
+          120px per item, values kept compact by the call sites).
+          Q4.7a: label/value floor 13.5 (12px-law headroom under the
+          phone camera cap; ≥13.4 px effective at 1440). */}
       {telemetry?.length ? (
         <g>
-          <rect x={28} y={76} width={stripW} height={26} rx={6} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1} />
+          <rect x={28} y={74} width={stripW} height={30} rx={6} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1} />
           {telemetry.map((t, i) => (
             <g key={i}>
-              <Lbl x={44 + i * 112} y={90} size={11} fill="var(--ink-3)" anchor="start">
+              <Lbl x={44 + i * 120} y={89} size={13.5} fill="var(--ink-3)" anchor="start">
                 {t.label}
               </Lbl>
-              <Lbl x={44 + i * 112 + 48} y={90} size={12.5} weight={700} fill={modTextSafe(t.color ?? "var(--mod-drones)")} anchor="start">
+              <Lbl x={44 + i * 120 + 58} y={89} size={13.5} weight={700} fill={modTextSafe(t.color ?? "var(--mod-drones)")} anchor="start">
                 {t.value}
               </Lbl>
             </g>
@@ -107,8 +116,10 @@ export function Sheet({
         </g>
       ) : null}
 
-      {/* altitude ruler (horizon sheets) */}
-      {horizon ? <AltitudeRuler /> : null}
+      {/* altitude ruler (horizon sheets) — Q4.7a: `ruler={false}`
+          keeps the horizon line alone for sheets whose left column
+          carries a prose note that would meet the tick labels */}
+      {horizon ? <AltitudeRuler ruler={ruler} /> : null}
       {ground ? <GroundHatch /> : null}
 
       {children}
@@ -124,26 +135,34 @@ export function AltitudeRuler({
   y = 330,
   ticks = 5,
   step = 20,
+  ruler = true,
 }: {
   y?: number;
   ticks?: number;
   step?: number;
+  /** Q4.7a — false renders the horizon line alone (no tick labels) */
+  ruler?: boolean;
 }) {
   return (
     <g aria-hidden="true" style={{ pointerEvents: "none" }}>
       <line x1={40} y1={y} x2={SCENE_W - 40} y2={y} stroke="var(--ink-3)" strokeWidth={1.1} opacity={0.55} strokeDasharray="2 6" />
-      {/* ticks */}
-      {Array.from({ length: ticks + 1 }, (_, i) => (
-        <g key={i}>
-          <line x1={40} y1={y - i * step} x2={52} y2={y - i * step} stroke="var(--ink-3)" strokeWidth={1.2} opacity={0.7} />
-          <Lbl x={58} y={y - i * step} size={11} fill="var(--ink-3)" anchor="start">
-            {i * 20}
-          </Lbl>
-        </g>
-      ))}
-      <Lbl x={70} y={y + 16} size={11} fill="var(--ink-3)" anchor="start">
-        ALT · m
-      </Lbl>
+      {/* ticks — Q4.7a: value labels sit LEFT of the tick marks so the
+          13.5 px floor can never reach into a left-column note card */}
+      {ruler
+        ? Array.from({ length: ticks + 1 }, (_, i) => (
+            <g key={i}>
+              <line x1={40} y1={y - i * step} x2={52} y2={y - i * step} stroke="var(--ink-3)" strokeWidth={1.2} opacity={0.7} />
+              <Lbl x={34} y={y - i * step} size={13.5} fill="var(--ink-3)" anchor="end">
+                {i * 20}
+              </Lbl>
+            </g>
+          ))
+        : null}
+      {ruler ? (
+        <Lbl x={70} y={y + 18} size={13.5} fill="var(--ink-3)" anchor="start">
+          ALT · m
+        </Lbl>
+      ) : null}
     </g>
   );
 }
@@ -234,8 +253,8 @@ export function Rotor({
       />
       {label !== undefined ? (
         <g>
-          <circle cx={-r - 7} cy={-r - 7} r={9} fill={color} />
-          <Lbl x={-r - 7} y={-r - 6} size={11} weight={700} fill="var(--card)">
+          <circle cx={-r - 8} cy={-r - 8} r={11} fill={color} />
+          <Lbl x={-r - 8} y={-r - 7} size={13.5} weight={700} fill="var(--card)">
             {label}
           </Lbl>
         </g>
@@ -292,7 +311,7 @@ export function QuadTop({
       {/* body */}
       <rect x={x - body} y={y - body} width={body * 2} height={body * 2} rx={body * 0.35} fill="var(--card)" stroke={color} strokeWidth={2} className="dw-elev" />
       {bodyLabel ? (
-        <Lbl x={x} y={y + body + 16} size={12} fill="var(--ink-2)">
+        <Lbl x={x} y={y + body + 16} size={13.5} fill="var(--ink-2)">
           {bodyLabel}
         </Lbl>
       ) : null}
@@ -381,7 +400,7 @@ export function PlaneSide({
         </g>
       </g>
       {label ? (
-        <Lbl x={0} y={44} size={13} fill="var(--ink-2)">
+        <Lbl x={0} y={44} size={13.5} fill="var(--ink-2)">
           {label}
         </Lbl>
       ) : null}
@@ -421,7 +440,7 @@ export function WingSection({
       {/* chord line */}
       <line x1={-w / 2} y1={h * 0.35} x2={w / 2} y2={h * 0.35} stroke="var(--ink-3)" strokeWidth={1} strokeDasharray="4 5" />
       {chordLabel ? (
-        <Lbl x={0} y={h * 0.35 + 20} size={12} fill="var(--ink-3)">
+        <Lbl x={0} y={h * 0.35 + 20} size={13.5} fill="var(--ink-3)">
           {chordLabel}
         </Lbl>
       ) : null}
@@ -480,7 +499,7 @@ export function ForceArrow({
       />
       <path d={`M ${x + dx} ${y + dy} L ${bx - uy * head * 0.6} ${by + ux * head * 0.6} L ${bx + uy * head * 0.6} ${by - ux * head * 0.6} Z`} fill={color} />
       {label ? (
-        <Lbl x={lx} y={ly} size={13} weight={700} fill={modTextSafe(color)}>
+        <Lbl x={lx} y={ly} size={13.5} weight={700} fill={modTextSafe(color)}>
           {label}
         </Lbl>
       ) : null}
@@ -576,7 +595,7 @@ export function BatteryGlyph({
         <line key={i} x1={-w / 2 + 4 + (i + 1) * cellW} y1={-h / 2 + 5} x2={-w / 2 + 4 + (i + 1) * cellW} y2={h / 2 - 5} stroke="var(--ink-3)" strokeWidth={1} opacity={0.7} />
       ))}
       {label ? (
-        <Lbl x={0} y={h / 2 + 18} size={13} weight={700} fill={modTextSafe(color)}>
+        <Lbl x={0} y={h / 2 + 18} size={13.5} weight={700} fill={modTextSafe(color)}>
           {label}
         </Lbl>
       ) : null}
@@ -643,7 +662,7 @@ export function MotorGlyph({
       {/* shaft */}
       <circle r={5} fill={color} />
       {label ? (
-        <Lbl x={0} y={52} size={13} weight={700} fill={modTextSafe(color)}>
+        <Lbl x={0} y={52} size={13.5} weight={700} fill={modTextSafe(color)}>
           {label}
         </Lbl>
       ) : null}
@@ -694,7 +713,7 @@ export function AntennaGlyph({
         </g>
       ) : null}
       {label ? (
-        <Lbl x={0} y={16} size={12} fill="var(--ink-2)">
+        <Lbl x={0} y={16} size={13.5} fill="var(--ink-2)">
           {label}
         </Lbl>
       ) : null}
@@ -934,7 +953,7 @@ export function RcGlyph({
       {/* antenna */}
       <line x1={30} y1={-20} x2={44} y2={-40} stroke={color} strokeWidth={2} strokeLinecap="round" />
       {label ? (
-        <Lbl x={0} y={40} size={12} fill="var(--ink-2)">
+        <Lbl x={0} y={40} size={13.5} fill="var(--ink-2)">
           {label}
         </Lbl>
       ) : null}
@@ -968,7 +987,7 @@ export function ServoGlyph({
         <rect x={0} y={-2.5} width={26} height={5} rx={2.5} fill="var(--net-amber)" />
       </motion.g>
       {label ? (
-        <Lbl x={0} y={30} size={12} fill="var(--ink-2)">
+        <Lbl x={0} y={30} size={13.5} fill="var(--ink-2)">
           {label}
         </Lbl>
       ) : null}

@@ -1,0 +1,252 @@
+{
+  "checked": 1,
+  "vps": [
+    390,
+    1440
+  ],
+  "langs": [
+    "ar",
+    "en"
+  ],
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "mode": "guided",
+  "checks": [
+    "textsize"
+  ],
+  "totals": {
+    "clip": 0,
+    "overlap": 0,
+    "occlusion": 0,
+    "chrome": 0,
+    "textsize": 290,
+    "bidi": 0
+  },
+  "findings": [
+    {
+      "tag": "dr-propulsion-choice/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 17,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 29,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 19,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 19,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 23,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 21,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 33,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 20,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 23,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 26,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/ar/1440/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/ar/1440/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 12,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/ar/1440/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/ar/1440/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/ar/1440/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/en/1440/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/en/1440/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 12,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/en/1440/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/en/1440/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-propulsion-choice/en/1440/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 0
+      }
+    }
+  ]
+}

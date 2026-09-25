@@ -1,0 +1,186 @@
+{
+  "checked": 1,
+  "vps": [
+    390,
+    1440
+  ],
+  "langs": [
+    "ar",
+    "en"
+  ],
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "mode": "guided",
+  "checks": [
+    "textsize"
+  ],
+  "totals": {
+    "clip": 0,
+    "overlap": 0,
+    "occlusion": 0,
+    "chrome": 0,
+    "textsize": 294,
+    "bidi": 0
+  },
+  "findings": [
+    {
+      "tag": "dr-sky-conditions/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 26,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 28,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 24,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 26,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 30,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 1,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 29,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 32,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 1,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 26,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 29,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 1,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 34,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/ar/1440/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 2,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/ar/1440/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/en/1440/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 2,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-sky-conditions/en/1440/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 0
+      }
+    }
+  ]
+}

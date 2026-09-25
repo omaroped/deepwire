@@ -219,7 +219,7 @@ export function BlueprintFrame({
             x={22}
             y={h - 22}
             className="dwg-title"
-            fontSize={13}
+            fontSize={13.5}
             fill="var(--ink)"
           >
             {dwg}
@@ -607,6 +607,7 @@ export function Note({
   lift = true,
   onMeasuredHeight,
   layer = "mid",
+  size = 13,
 }: {
   x: number;
   y: number;
@@ -623,6 +624,10 @@ export function Note({
   onMeasuredHeight?: (h: number) => void;
   /** Q4.4 layer taxonomy (ADR-0014) — note cards are structure */
   layer?: LayerName;
+  /** Q4.7a — line text size (default 13 unchanged). Camera-framed
+   * scenes pass 13.5 so every row keeps ≥12 px effective under the
+   * k=2.6 phone cap. Wrapping and the height law re-measure. */
+  size?: number;
 }) {
   /* M15: sentence lines wrap to the note width with exact SVG
      metrics; the note grows downward. Measured in a layout
@@ -703,7 +708,7 @@ export function Note({
             key={`${i}-${j}`}
             x={textX}
             y={y + (title ? 46 : 26) + (i === 0 ? j : j + rowOffset(rows, i)) * lineH}
-            size={13}
+            size={size}
             fill="var(--ink-2)"
             anchor="start"
             phys={phys}
@@ -723,7 +728,7 @@ export function Note({
             x={-2000}
             y={-2000}
             className="svg-lbl"
-            fontSize={13}
+            fontSize={size}
           >
             {codeAwareChildren(l)}
           </text>

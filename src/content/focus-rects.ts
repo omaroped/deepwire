@@ -25,11 +25,14 @@ import type { Rect } from "@/components/animations/layout";
      diagram column; side Notes left to the narration panel).
    - The remaining Q2.5 worst-first concepts (dr-gcs, dr-anatomy,
      dr-propulsion-choice, dr-power-grid, dr-brushless,
-     dr-rc-chain, dr-four-forces, dr-flight-controller) have NO
-     compact active region — their text-union spans the whole
-     content zone (scripts/derived-focus.json, k ≈ 1.03, no
-     gain) — they stay camera-free until their Q4.7 portrait
-     re-composition (ADR-0013 upgrade path).
+     dr-rc-chain, dr-flight-controller) have NO compact active
+     region — their text-union spans the whole content zone
+     (scripts/derived-focus.json, k ≈ 1.03, no gain) — they stay
+     camera-free until their Q4.7 primitive re-composition
+     (ADR-0013 upgrade path). dr-four-forces left the list in
+     Q4.7a: worst of the eight (fresh rank sweep, see
+     docs/evidence/Q4.7/rank), re-composed on the layout
+     primitives with a ≤340×200 active core per step.
    ============================================================ */
 
 export const FOCUS_RECTS: Record<string, Rect[]> = {
@@ -66,6 +69,23 @@ export const FOCUS_RECTS: Record<string, Rect[]> = {
     { x: 330, y: 100, w: 360, h: 345 },
     /* s5 design: drone diagram + chip column */
     { x: 330, y: 100, w: 480, h: 370 },
+  ],
+  /* dr-four-forces — Q4.7a: first of the camera-free eight to be
+     re-composed (Q2 rank #1 of the eight: 212 findings @390,
+     104 @1440). Every step now frames a ≤340×200 core (k ≥ 2.59)
+     and the whole module paints text at ≥13.5 (≥12.3 px effective
+     under the k=2.6 cap; side Notes ride the narration panel). */
+  "dr-four-forces": [
+    /* s1 airflow: hint box + wing + chord label */
+    { x: 340, y: 92, w: 340, h: 198 },
+    /* s2 pressure: lift arrow tip + pressure labels + wing */
+    { x: 330, y: 120, w: 300, h: 198 },
+    /* s3 drag/thrust: plane + equilibrium line */
+    { x: 320, y: 180, w: 320, h: 196 },
+    /* s4 weight: plane + both force vectors */
+    { x: 320, y: 156, w: 320, h: 192 },
+    /* s5 V-tail: plane + climb vector */
+    { x: 290, y: 112, w: 330, h: 200 },
   ],
 };
 

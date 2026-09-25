@@ -1098,3 +1098,22 @@ Work Log:
 
 Stage Summary:
 - gates:commit exit 0. Q4.6 DONE — Phase Q4 has no OPEN tasks left; next: Q4.7 worst-first scene migration to primitives (portrait path), Q4.8 desktop text floor.
+
+---
+Task ID: Q4.7a
+Agent: Coder (Super Z autonomous session)
+Task: Q4.7 worst-first primitive migration — first concept (dr-four-forces, Q2 rank #1 of the camera-free eight)
+
+Work Log:
+- Pulled main (already at 21928c9 — Q4.1–Q4.6 were committed by the prior session); read TASKS.md queue: Q4.7 next.
+- Dev server kept getting OOM-killed mid-sweep (4 GB box); switched to CI's strategy — `bun run build` + standalone server on :3100 (PW_BASE via DW_BASE), resilient sweep wrapper `scripts/q47-rank-sweep.sh`.
+- Fresh rank sweep (12 worst concepts × AR/EN × 390+1440, prod server) → dr-four-forces confirmed worst camera-free (316; 212@390, 104@1440). New probe tool `scripts/q47-probe.mjs` dumps per-element effective sizes.
+- Kit text floors → 13.5 (telemetry/VIEW/AltitudeRuler/chord/ForceArrow/rotor labels), BlueprintFrame DWG 13.5, `Note size` prop (additive, default 13), module-ambient ALT chip 13.5. Math: 13.5 × 0.355 × 2.6 = 12.4 px effective at the phone cap; ≥13.4 at 1440.
+- dr-four-forces re-composed on primitives: Box+BoxText hint, measured Columns for payload/V-tail chips, pressure beat lifted 12 px, balance line y=360, vectors ±72; authored 5 rects ≤340×200 (k 2.59–2.60) in focus-rects.ts.
+- Sweep found 2 wrap collisions (EN note rows vs ruler "100" tick): fixed kit-wide by moving tick labels left of the marks + `ruler={false}` for this sheet. Re-swept: clean.
+- Verification: dr-four-forces all six detectors 0 at 390 AND 1440 (first concept ever at 0 textsize @390); full 16-concept drones regression (chunks 1–4): 0 clip/overlap/occlusion/chrome/bidi; module textsize 4,738 → 3,529 (−26%); ratchet holds. 12 unit assertions (focus-rects.test.mjs) wired into test:ci. Sheets + hi-res camera crop inspected (×2.60 framing legible AR+EN).
+
+Stage Summary:
+- Commit: q4.7a — dr-four-forces fully green; 7 concepts queued (dr-power-grid next).
+- Key law pinned: re-composed scenes paint ≥13.5; rects ≤348×194 hit the k=2.6 cap (12px-law budget 12/(13.5×0.355)≈2.52+margin).
+- New evidence: docs/evidence/Q4.7/{rank,dr-four-forces-after,regress-chunk1..4,sheets}.

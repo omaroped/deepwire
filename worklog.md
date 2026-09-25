@@ -1204,3 +1204,17 @@ Work Log:
 
 Stage Summary:
 - Commit: q4.7g — dr-control-modes fully green (7/8). Next: dr-flight-controller (the last of the eight).
+
+---
+Task ID: Q4.7h
+Agent: Coder (Super Z autonomous session)
+Task: Q4.7 worst-first primitive migration — eighth concept (dr-flight-controller, Q2 rank #8, the last)
+
+Work Log:
+- Recipe applied: all flight-controller text floors 13.5 (≈Arduino, layers, fn chips/numbers/hint, GYRO/ACCEL, 1kHz, updateTag, XYZ, BARO/MAG/GPS/AIR + caps + N, ASPD, shape captions, brand chips, choiceHint); Notes size 13.5.
+- Beats re-composed: s1 board core (layers ride narration); s2 duties at y 175/345; s3 streams core (glyphs outside, wires + FC + tags in); s4 crew as four 90-pitch columns; s5 form factors (brand shelf rides panel).
+- 5 rects ≤360×203 (k 2.55–2.60); recomposed-law unit list pins ALL EIGHT concepts.
+- Official sweep: all six detectors 0 FIRST pass × AR/EN × 390+1440 × 5 steps (docs/evidence/Q4.7/dr-flight-controller-after/). Sheets inspected (R5.2): ×2.60 FC board legible AR. gates:commit exit 0.
+
+Stage Summary:
+- Commit: q4.7h — dr-flight-controller fully green. Q4.7 COMPLETE (8/8); Phase Q4 has no OPEN tasks left. Natural next per plan: Phase Q5 per EXECUTION-PLAN.md / Omar's next directive.

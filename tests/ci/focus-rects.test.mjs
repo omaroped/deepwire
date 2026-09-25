@@ -38,7 +38,7 @@ const r0 = focusRectFor("dr-four-forces", 0);
 ok("focusRectFor: authored step returns its rect", r0 != null && r0.w === 340 && r0.h === 198);
 
 /* ---------- the Q4.7a re-composition law: k ≥ 2.55 ---------- */
-const recomposed = ["dr-four-forces", "dr-power-grid", "dr-rc-chain", "dr-propulsion-choice", "dr-gcs", "dr-anatomy", "dr-control-modes"];
+const recomposed = ["dr-four-forces", "dr-power-grid", "dr-rc-chain", "dr-propulsion-choice", "dr-gcs", "dr-anatomy", "dr-control-modes", "dr-flight-controller"];
 for (const concept of recomposed) {
   FOCUS_RECTS[concept].forEach((r, i) => {
     ok(

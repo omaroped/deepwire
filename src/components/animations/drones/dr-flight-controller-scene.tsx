@@ -9,6 +9,17 @@
    airspeed) feeds it from below, and the closing beat weighs
    the two form factors and the brand shelf (Pixhawk,
    BetaFlight, DJI NAZA).
+
+   Q4.7h — worst-first primitive migration #8, the last of the
+   camera-free eight (Q2 rank): every text floor 13.5 (≥12.3 px
+   effective under the k=2.6 phone camera cap, ≥13.4 at 1440)
+   and each step frames a ≤360×203 active core — s1 the FC
+   board itself (the firmware stack rides the narration panel),
+   s2 the four duties tightened around the core, s3 the two
+   sensor streams flowing into the FC (glyphs stay outside),
+   s4 the position crew as four tight columns, s5 the two form
+   factors (brand shelf rides the panel) — focus-rects.ts →
+   docs/adr/0013-phone-strategy.md.
    ============================================================ */
 
 export { DR_FLIGHT_CONTROLLER_SCENE_LABELS } from "./dr-flight-controller-labels";
@@ -53,7 +64,7 @@ function StepBrain({ labels }: { labels: Record<string, string> }) {
   const layers = [labels.layer1, labels.layer2, labels.layer3];
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
-      {/* the FC board */}
+      {/* the FC board — the framed core */}
       <Lbl x={480} y={178} size={20} weight={700} fill="var(--mod-drones-text)">
         FC
       </Lbl>
@@ -77,26 +88,27 @@ function StepBrain({ labels }: { labels: Record<string, string> }) {
       <Lbl x={480} y={282} size={16} weight={700} fill="var(--stage-ink)">
         MCU
       </Lbl>
-      <Lbl x={480} y={304} size={11} fill="var(--ink-3)">
+      <Lbl x={480} y={304} size={13.5} fill="var(--ink-3)">
         ≈ Arduino
       </Lbl>
       <circle cx={480} cy={290} r={96} fill="none" stroke={DR_ACCENT} strokeWidth={1}>
         <animate attributeName="opacity" values="0.35;0;0.35" dur="3.6s" repeatCount="indefinite" />
       </circle>
 
-      {/* the three layers stacked to the side */}
+      {/* the three layers stacked to the side (desktop; the
+         narration panel carries them on phone) */}
       <Wire d="M 630 290 C 652 290 664 290 688 290" color="var(--ink-3)" width={1.6} dash="4 5" />
       {layers.map((name, i) => (
         <motion.g key={name} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.18, ...DR_EASE }}>
           <rect x={690} y={206 + i * 56} width={160} height={40} rx={9} fill="var(--card)" stroke={i === 2 ? DR_ACCENT : "var(--hairline)"} strokeWidth={1.6} />
           <rect x={690} y={206 + i * 56} width={4} height={40} rx={2} fill={DR_ACCENT} opacity={0.8} />
-          <Lbl x={770} y={227 + i * 56} size={13} weight={700} fill="var(--ink-2)">
+          <Lbl x={770} y={227 + i * 56} size={13.5} weight={700} fill="var(--ink-2)">
             {name}
           </Lbl>
         </motion.g>
       ))}
 
-      <Note x={62} y={128} w={250} title={labels.brainTitle} lines={[labels.brainLine1, labels.brainLine2]} color={DR_ACCENT} />
+      <Note x={62} y={128} w={250} title={labels.brainTitle} lines={[labels.brainLine1, labels.brainLine2]} color={DR_ACCENT} size={13.5} />
     </motion.g>
   );
 }
@@ -105,16 +117,16 @@ function StepBrain({ labels }: { labels: Record<string, string> }) {
 
 function StepFunctions({ labels }: { labels: Record<string, string> }) {
   const fns = [
-    { x: 370, y: 170, name: labels.fnCmd },
-    { x: 590, y: 170, name: labels.fnPos },
-    { x: 370, y: 350, name: labels.fnAlt },
-    { x: 590, y: 350, name: labels.fnAuto },
+    { x: 370, y: 175, name: labels.fnCmd },
+    { x: 590, y: 175, name: labels.fnPos },
+    { x: 370, y: 345, name: labels.fnAlt },
+    { x: 590, y: 345, name: labels.fnAuto },
   ];
   const wires = [
-    "M 370 188 C 370 214 402 216 424 232",
-    "M 590 188 C 590 214 558 216 536 232",
-    "M 370 332 C 370 306 402 304 424 288",
-    "M 590 332 C 590 306 558 304 536 288",
+    "M 370 193 C 370 214 402 216 424 232",
+    "M 590 193 C 590 214 558 216 536 232",
+    "M 370 327 C 370 306 402 304 424 288",
+    "M 590 327 C 590 306 558 304 536 288",
   ];
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
@@ -123,7 +135,7 @@ function StepFunctions({ labels }: { labels: Record<string, string> }) {
       <Lbl x={480} y={261} size={17} weight={700} fill="var(--mod-drones-text)">
         FC
       </Lbl>
-      <Lbl x={480} y={283} size={12} fill="var(--ink-3)">
+      <Lbl x={480} y={283} size={13.5} fill="var(--ink-3)">
         {labels.functionsHint}
       </Lbl>
 
@@ -134,14 +146,14 @@ function StepFunctions({ labels }: { labels: Record<string, string> }) {
           <rect x={f.x - 52} y={f.y - 14} width={104} height={28} rx={14} fill={DR_ACCENT}>
             <animate attributeName="opacity" values="0;0.42;0" begin={`${i * 1.1}s`} dur="4.4s" repeatCount="indefinite" />
           </rect>
-          <Chip x={f.x} y={f.y} label={f.name} color={DR_ACCENT} fontSize={13} h={28} w={104} />
-          <Lbl x={f.x + 64} y={f.y - 8} size={11} fill="var(--ink-3)">
+          <Chip x={f.x} y={f.y} label={f.name} color={DR_ACCENT} fontSize={13.5} h={28} w={104} />
+          <Lbl x={f.x + 64} y={f.y - 8} size={13.5} fill="var(--ink-3)">
             {`${i + 1}`}
           </Lbl>
         </g>
       ))}
 
-      <Note x={62} y={340} w={250} title={labels.fnTitle} lines={[labels.fnLine1, labels.fnLine2]} color={DR_ACCENT} />
+      <Note x={62} y={340} w={250} title={labels.fnTitle} lines={[labels.fnLine1, labels.fnLine2]} color={DR_ACCENT} size={13.5} />
     </motion.g>
   );
 }
@@ -151,7 +163,8 @@ function StepFunctions({ labels }: { labels: Record<string, string> }) {
 function StepMotion({ labels }: { labels: Record<string, string> }) {
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
-      {/* the gyroscope — three rotating axis rings */}
+      {/* the gyroscope — three rotating axis rings (left of the
+         core; its stream enters the frame) */}
       <g>
         {[
           { r: 66, dur: 7, dir: 1 },
@@ -166,9 +179,10 @@ function StepMotion({ labels }: { labels: Record<string, string> }) {
         ))}
         <circle cx={300} cy={300} r={7} fill={DR_ACCENT} />
       </g>
-      <Chip x={300} y={398} label="GYRO" color={DR_ACCENT} fontSize={12.5} h={26} />
+      <Chip x={300} y={398} label="GYRO" color={DR_ACCENT} fontSize={13.5} h={26} />
 
-      {/* the accelerometer — three acceleration arrows */}
+      {/* the accelerometer — three acceleration arrows (right of
+         the core; its stream enters the frame) */}
       <rect x={660} y={280} width={40} height={40} rx={7} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={2} className="dw-elev" />
       <g stroke={DR_ACCENT} strokeWidth={2.4} strokeLinecap="round">
         <line x1={700} y1={300} x2={748} y2={300} />
@@ -180,14 +194,14 @@ function StepMotion({ labels }: { labels: Record<string, string> }) {
         <path d="M 680 226 l -6 10 h 12 Z" />
         <path d="M 622 348 l 10 -3.5 l -3.5 10 Z" />
       </g>
-      <Chip x={680} y={398} label="ACCEL" color={DR_ACCENT} fontSize={12.5} h={26} />
+      <Chip x={680} y={398} label="ACCEL" color={DR_ACCENT} fontSize={13.5} h={26} />
 
-      {/* both streams flow into the FC */}
+      {/* both streams flow into the FC — the framed core */}
       <rect x={420} y={250} width={120} height={60} rx={12} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={2.2} className="dw-elev" />
       <Lbl x={480} y={272} size={16} weight={700} fill="var(--mod-drones-text)">
         FC
       </Lbl>
-      <Lbl x={480} y={294} size={11} fill="var(--ink-3)">
+      <Lbl x={480} y={294} size={13.5} fill="var(--ink-3)">
         1kHz
       </Lbl>
       <Wire d="M 366 292 C 386 290 400 286 420 282" color="var(--net-violet)" width={2} flow flowSpeed={2.6} />
@@ -197,13 +211,13 @@ function StepMotion({ labels }: { labels: Record<string, string> }) {
       <FlowDot path="M 658 296 C 620 292 580 292 540 288" dur={1.8} index={0} count={2} color="var(--net-violet)" r={3} trail />
       <FlowDot path="M 658 296 C 620 292 580 292 540 288" dur={1.8} index={1} count={2} color="var(--net-violet)" r={3} trail />
 
-      <Lbl x={480} y={212} size={13} weight={700} fill="var(--net-violet)">
+      <Lbl x={480} y={212} size={13.5} weight={700} fill="var(--net-violet)">
         {labels.updateTag}
       </Lbl>
-      <Lbl x={480} y={352} size={12} fill="var(--ink-3)">
+      <Lbl x={480} y={352} size={13.5} fill="var(--ink-3)">
         X · Y · Z
       </Lbl>
-      <Note x={62} y={128} w={250} title={labels.motionTitle} lines={[labels.motionLine1, labels.motionLine2]} color={DR_ACCENT} />
+      <Note x={62} y={128} w={250} title={labels.motionTitle} lines={[labels.motionLine1, labels.motionLine2]} color={DR_ACCENT} size={13.5} />
     </motion.g>
   );
 }
@@ -211,6 +225,8 @@ function StepMotion({ labels }: { labels: Record<string, string> }) {
 /* ---------- Step 4: the altitude & position crew ---------- */
 
 function StepPosition({ labels }: { labels: Record<string, string> }) {
+  /* Q4.7h: the crew as four tight columns (pitch 90) — the FC
+     stays above the core, its wires entering from the top */
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       {/* FC at the top of the sensing web */}
@@ -220,70 +236,70 @@ function StepPosition({ labels }: { labels: Record<string, string> }) {
       </Lbl>
 
       {/* barometer — a living pressure column */}
-      <Wire d="M 440 207 C 392 240 310 240 252 276" color="var(--net-cyan)" width={1.8} />
-      <rect x={230} y={280} width={22} height={110} rx={5} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.8} />
-      <rect x={233} y={330} width={16} height={57} rx={3} fill="var(--net-cyan)">
-        <animate attributeName="y" values="330;312;330;344;330" dur="5s" repeatCount="indefinite" />
-        <animate attributeName="height" values="57;75;57;43;57" dur="5s" repeatCount="indefinite" />
+      <Wire d="M 440 207 C 390 235 330 260 306 288" color="var(--net-cyan)" width={1.8} />
+      <rect x={299} y={290} width={22} height={80} rx={5} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.8} />
+      <rect x={302} y={330} width={16} height={37} rx={3} fill="var(--net-cyan)">
+        <animate attributeName="y" values="330;318;330;338;330" dur="5s" repeatCount="indefinite" />
+        <animate attributeName="height" values="37;49;37;29;37" dur="5s" repeatCount="indefinite" />
       </rect>
-      <line x1={222} y1={280} x2={260} y2={280} stroke="var(--ink-3)" strokeWidth={1.6} />
-      <Lbl x={240} y={388} size={12} weight={700} fill="var(--mod-drones-text)">
+      <line x1={292} y1={290} x2={328} y2={290} stroke="var(--ink-3)" strokeWidth={1.6} />
+      <Lbl x={310} y={392} size={13.5} weight={700} fill="var(--mod-drones-text)">
         BARO
       </Lbl>
-      <Lbl x={240} y={414} size={12} fill="var(--ink-3)">
+      <Lbl x={310} y={414} size={13.5} fill="var(--ink-3)">
         {labels.baroCap}
       </Lbl>
 
       {/* magnetometer — a compass needle seeking north */}
-      <Wire d="M 470 207 C 448 236 424 256 406 288" color="var(--net-cyan)" width={1.8} />
-      <circle cx={400} cy={330} r={40} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.8} className="dw-elev" />
-      <Lbl x={426} y={300} size={11} fill="var(--ink-3)">
+      <Wire d="M 462 207 C 440 240 410 265 388 294" color="var(--net-cyan)" width={1.8} />
+      <circle cx={395} cy={330} r={36} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.8} className="dw-elev" />
+      <Lbl x={415} y={306} size={13.5} fill="var(--ink-3)">
         N
       </Lbl>
       <g>
-        <animateTransform attributeName="transform" type="rotate" values="-18 400 330; 14 400 330; -18 400 330" dur="6s" repeatCount="indefinite" />
-        <path d="M 400 298 L 408 330 L 400 362 L 392 330 Z" fill="var(--net-violet)" opacity={0.8} />
-        <circle cx={400} cy={330} r={4} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.4} />
+        <animateTransform attributeName="transform" type="rotate" values="-18 395 330; 14 395 330; -18 395 330" dur="6s" repeatCount="indefinite" />
+        <path d="M 395 300 L 403 330 L 395 360 L 387 330 Z" fill="var(--net-violet)" opacity={0.8} />
+        <circle cx={395} cy={330} r={4} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.4} />
       </g>
-      <Lbl x={400} y={388} size={12} weight={700} fill="var(--mod-drones-text)">
+      <Lbl x={395} y={392} size={13.5} weight={700} fill="var(--mod-drones-text)">
         MAG
       </Lbl>
-      <Lbl x={400} y={414} size={12} fill="var(--ink-3)">
+      <Lbl x={395} y={414} size={13.5} fill="var(--ink-3)">
         {labels.magCap}
       </Lbl>
 
       {/* GPS — satellite above a pinned position dot */}
-      <Wire d="M 500 207 C 520 228 540 238 556 246" color="var(--net-cyan)" width={1.8} />
+      <Wire d="M 486 207 C 486 220 486 235 486 248" color="var(--net-cyan)" width={1.8} />
       <g>
-        <rect x={546} y={248} width={30} height={18} rx={4} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={1.8} />
-        <rect x={528} y={250} width={14} height={14} rx={2} fill={DR_ACCENT} opacity={0.6} />
-        <rect x={580} y={250} width={14} height={14} rx={2} fill={DR_ACCENT} opacity={0.6} />
+        <rect x={470} y={250} width={30} height={18} rx={4} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={1.8} />
+        <rect x={452} y={252} width={14} height={14} rx={2} fill={DR_ACCENT} opacity={0.6} />
+        <rect x={504} y={252} width={14} height={14} rx={2} fill={DR_ACCENT} opacity={0.6} />
       </g>
-      <line x1={556} y1={266} x2={560} y2={358} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="3 5" />
-      <circle cx={560} cy={368} r={11} fill="none" stroke={DR_ACCENT} strokeWidth={1.4} opacity={0.6} />
-      <circle cx={560} cy={368} r={5} fill={DR_ACCENT}>
+      <line x1={485} y1={268} x2={486} y2={352} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="3 5" />
+      <circle cx={486} cy={362} r={11} fill="none" stroke={DR_ACCENT} strokeWidth={1.4} opacity={0.6} />
+      <circle cx={486} cy={362} r={5} fill={DR_ACCENT}>
         <animate attributeName="r" values="5;7;5" dur="2.6s" repeatCount="indefinite" />
       </circle>
-      <Lbl x={560} y={388} size={12} weight={700} fill="var(--mod-drones-text)">
+      <Lbl x={486} y={392} size={13.5} weight={700} fill="var(--mod-drones-text)">
         GPS
       </Lbl>
-      <Lbl x={560} y={414} size={12} fill="var(--ink-3)">
+      <Lbl x={486} y={414} size={13.5} fill="var(--ink-3)">
         {labels.gpsCap}
       </Lbl>
 
       {/* airspeed — optional, drawn faded */}
-      <Wire d="M 520 207 C 600 232 680 262 718 312" color="var(--ink-3)" width={1.4} dash="4 5" opacity={0.55} />
+      <Wire d="M 510 207 C 540 240 560 280 572 314" color="var(--ink-3)" width={1.4} dash="4 5" opacity={0.55} />
       <g opacity={0.45}>
-        <Chip x={720} y={330} label="ASPD" color={DR_ACCENT} fontSize={12.5} h={26} />
-        <Lbl x={720} y={388} size={12} weight={700} fill="var(--mod-drones-text)">
+        <Chip x={575} y={330} label="ASPD" color={DR_ACCENT} fontSize={13.5} h={26} />
+        <Lbl x={575} y={392} size={13.5} weight={700} fill="var(--mod-drones-text)">
           AIR
         </Lbl>
       </g>
-      <Lbl x={720} y={414} size={12} fill="var(--ink-3)">
+      <Lbl x={575} y={414} size={13.5} fill="var(--ink-3)">
         {labels.airCap}
       </Lbl>
 
-      <Note x={62} y={128} w={250} title={labels.posTitle} lines={[labels.posLine1, labels.posLine2]} color={DR_ACCENT} />
+      <Note x={62} y={128} w={250} title={labels.posTitle} lines={[labels.posLine1, labels.posLine2]} color={DR_ACCENT} size={13.5} />
     </motion.g>
   );
 }
@@ -294,44 +310,44 @@ function StepModels({ labels }: { labels: Record<string, string> }) {
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       {/* square board — the multirotor shape */}
-      <rect x={325} y={205} width={110} height={110} rx={10} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={2.2} className="dw-elev" />
+      <rect x={350} y={205} width={100} height={100} rx={10} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={2.2} className="dw-elev" />
       {[
-        [341, 221],
-        [419, 221],
-        [341, 299],
-        [419, 299],
+        [364, 219],
+        [436, 219],
+        [364, 291],
+        [436, 291],
       ].map(([x, y]) => (
         <circle key={`${x}${y}`} cx={x} cy={y} r={5} fill="var(--panel)" stroke="var(--ink-2)" strokeWidth={1.4} />
       ))}
-      <rect x={358} y={244} width={44} height={32} rx={5} fill="var(--panel)" stroke="var(--ink-2)" strokeWidth={1.6} />
-      <Lbl x={380} y={345} size={12.5} weight={700} fill="var(--ink-2)">
+      <rect x={377} y={240} width={46} height={30} rx={5} fill="var(--panel)" stroke="var(--ink-2)" strokeWidth={1.6} />
+      <Lbl x={400} y={335} size={13.5} weight={700} fill="var(--ink-2)">
         {labels.shapeSquare}
       </Lbl>
 
       {/* rectangular board — both families */}
-      <rect x={560} y={222} width={160} height={84} rx={10} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={2.2} className="dw-elev" />
+      <rect x={500} y={215} width={140} height={80} rx={10} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={2.2} className="dw-elev" />
       {[
-        [576, 238],
-        [704, 238],
-        [576, 290],
-        [704, 290],
+        [514, 229],
+        [626, 229],
+        [514, 279],
+        [626, 279],
       ].map(([x, y]) => (
         <circle key={`${x}${y}`} cx={x} cy={y} r={5} fill="var(--panel)" stroke="var(--ink-2)" strokeWidth={1.4} />
       ))}
-      <rect x={608} y={248} width={64} height={32} rx={5} fill="var(--panel)" stroke="var(--ink-2)" strokeWidth={1.6} />
-      <Lbl x={640} y={345} size={12.5} weight={700} fill="var(--ink-2)">
+      <rect x={545} y={239} width={50} height={30} rx={5} fill="var(--panel)" stroke="var(--ink-2)" strokeWidth={1.6} />
+      <Lbl x={570} y={335} size={13.5} weight={700} fill="var(--ink-2)">
         {labels.shapeRect}
       </Lbl>
 
-      {/* the brand shelf */}
-      <Chip x={330} y={410} label="Pixhawk · 150–200$" color={DR_ACCENT} fontSize={13} h={30} />
-      <Chip x={520} y={410} label="BetaFlight" color="var(--net-cyan)" fontSize={13} h={30} />
-      <Chip x={700} y={410} label="DJI NAZA" color="var(--net-violet)" fontSize={13} h={30} />
+      {/* the brand shelf (desktop; narration carries it on phone) */}
+      <Chip x={385} y={405} label="Pixhawk · 150–200$" color={DR_ACCENT} fontSize={13.5} h={30} />
+      <Chip x={540} y={405} label="BetaFlight" color="var(--net-cyan)" fontSize={13.5} h={30} />
+      <Chip x={680} y={405} label="DJI NAZA" color="var(--net-violet)" fontSize={13.5} h={30} />
 
-      <Lbl x={480} y={465} size={13} fill="var(--ink-2)">
+      <Lbl x={480} y={460} size={13.5} fill="var(--ink-2)">
         {labels.choiceHint}
       </Lbl>
-      <Note x={62} y={128} w={250} title={labels.modelsTitle} lines={[labels.modelsLine1, labels.modelsLine2]} color={DR_ACCENT} />
+      <Note x={62} y={128} w={250} title={labels.modelsTitle} lines={[labels.modelsLine1, labels.modelsLine2]} color={DR_ACCENT} size={13.5} />
     </motion.g>
   );
 }

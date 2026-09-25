@@ -31,10 +31,9 @@ import type { Rect } from "@/components/animations/layout";
      (ADR-0013 upgrade path). dr-four-forces left the list in
      Q4.7a, dr-power-grid in Q4.7b, dr-rc-chain in Q4.7c, and
      dr-propulsion-choice in Q4.7d, dr-gcs in Q4.7e, and
-     dr-anatomy in Q4.7f, and dr-control-modes in Q4.7g (worst
-     of the remaining by the fresh rank sweep,
-     docs/evidence/Q4.7/rank), re-composed on the primitives
-     with ≤360×203 active cores.
+     dr-anatomy in Q4.7f, dr-control-modes in Q4.7g, and
+     dr-flight-controller in Q4.7h (the last of the eight),
+     re-composed on the primitives with ≤360×203 active cores.
    ============================================================ */
 
 export const FOCUS_RECTS: Record<string, Rect[]> = {
@@ -186,6 +185,22 @@ export const FOCUS_RECTS: Record<string, Rect[]> = {
     { x: 308, y: 130, w: 332, h: 190 },
     /* s5 compare: the three-mode table */
     { x: 296, y: 286, w: 360, h: 190 },
+  ],
+  /* dr-flight-controller — Q4.7h (Q2 rank #8, the last): the
+     FC board, the four duties, the two sensor streams, the
+     position crew columns, and the two form factors; text
+     floors 13.5; rects frame the cores (k 2.55–2.60). */
+  "dr-flight-controller": [
+    /* s1 brain: the FC board + MCU heart */
+    { x: 326, y: 196, w: 310, h: 188 },
+    /* s2 functions: the four duties around the core */
+    { x: 314, y: 158, w: 352, h: 203 },
+    /* s3 motion: both sensor streams flowing into the FC */
+    { x: 362, y: 195, w: 300, h: 162 },
+    /* s4 position: the four sensor columns */
+    { x: 261, y: 246, w: 360, h: 176 },
+    /* s5 models: the two form factors */
+    { x: 346, y: 201, w: 298, h: 145 },
   ],
 };
 

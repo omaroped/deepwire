@@ -1082,3 +1082,19 @@ Work Log:
 
 Stage Summary:
 - gates:commit exit 0. Q4.5 DONE; next OPEN: Q4.6 phone composition (Option B wiring) — the overlay now gives Omar/Q4.6 the x-ray for the phone Slot composition work.
+
+---
+Task ID: Q4.6
+Agent: main (Super Z) — the Coder
+Task: Phone composition (ADR-0013 Option B) — spring FocusCamera in the shared stage, authored per-step focus rects, dock/toolbar below the stage on phone.
+
+Work Log:
+- concept/focus-camera.tsx promoted from the Q4.1 prototype: both-axes fit, k clamped [1, 2.6], onScale telemetry; badge moved out of the stage (it covered the DWG block) into the dock row.
+- src/content/focus-rects.ts: py-lists (Omar-reviewed prototype rects) + dr-battery (authored from 5 rendered steps) + dr-sky-conditions (scene geometry). Derivation pass (scripts/derive-focus-rects.mjs + derive-all.sh, reaper-proof per-concept) proved the other 8 worst-first concepts have text-union ≈ the whole content zone (k≈1.03, no gain) — left camera-free for Q4.7 portrait; the 12px law at 390 needs ≤ ~366×207 stage units, disclosed in the file.
+- CameraStage: phone matchMedia <640, camera mounts only with an authored rect (never guesses); dock pill extracted (dockPill) — phone renders it in a dock row BELOW the stage with the honest ×k badge; desktop byte-identical (Q1.5 overlay pill).
+- Fixed a live Q2.4 chrome class the sweep exposed: the pan-hint chip floated over camera-magnified text at 390 — now docked into the dock row on phone (HintChip docked variant).
+- Proof: tests/qa/q46-phone-composition.test.mjs 14/14; visual-truth 3 concepts × AR/EN × 390/1440 × 5 steps → 0 clip/overlap/occlusion/chrome/bidi, textsize 704@390 vs 8,385 catalog baseline (ratchet holds); sheets docs/evidence/Q4.6/ (60 cells + 3 composed) inspected — framed regions, dock row, badge, RTL narration verified.
+- Sandbox: dev server reaped repeatedly — derive-all.sh + capture scripts now health-check and restart it (nohup+disown); networkidle replaced with selector waits in the derivation script.
+
+Stage Summary:
+- gates:commit exit 0. Q4.6 DONE — Phase Q4 has no OPEN tasks left; next: Q4.7 worst-first scene migration to primitives (portrait path), Q4.8 desktop text floor.

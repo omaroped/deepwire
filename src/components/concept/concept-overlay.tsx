@@ -20,6 +20,7 @@ import { moduleOfConcept, neighbors } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { usePlayer } from "@/hooks/usePlayer";
 import { CameraStage } from "./camera-stage";
+import { focusRectFor } from "@/content/focus-rects";
 import { TerminalFrame, PlayerBar, NarrationPanel, LoopPanel } from "./terminal-frame";
 import { DeepDive } from "./deep-dive";
 import { QuizPanel } from "./quiz/quiz-panel";
@@ -85,6 +86,11 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
 
   const { prev, next } = conceptModule ? neighbors(conceptModule.id, conceptId) : {};
   const accentVar = conceptModule ? `var(${conceptModule.accentVar})` : "var(--accent)";
+
+  /* Q4.6 — the authored active region for the current guided step
+     (ADR-0013 Option B). Null for loop mode and unauthored concepts:
+     the camera stays off, never guesses. */
+  const focusRect = mode === "guided" ? focusRectFor(conceptId, player.state.stepIndex) : null;
 
   /* ---------- keyboard controls (M14.3/M26.3, RTL-aware) ---------- */
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -271,6 +277,7 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
             tiltHintDismissed={settings.tiltHintDismissed}
             onHintDismiss={settings.dismissCameraHint}
             onTiltHintDismiss={settings.dismissTiltHint}
+            focus={focusRect}
           >
             {mode === "guided" && guided ? (
               <guided.Scene

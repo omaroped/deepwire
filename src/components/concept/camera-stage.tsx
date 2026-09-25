@@ -18,11 +18,17 @@ import React, {
 } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
 import { ZoomIn, ZoomOut, RotateCcw, Box } from "lucide-react";
+import { FocusCamera } from "./focus-camera";
+import type { Rect } from "@/components/animations/layout";
 
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 4.5;
 const ZOOM_STEP = 1.25;
 const PAN_SLACK = 80;
+
+/* Q4.6 — the phone composition engages below the sm breakpoint
+   (Omar's P0 mandate: viewports < 640 px). */
+const PHONE_MQ = "(max-width: 639.98px)";
 
 export interface CameraStageProps {
   children: React.ReactNode;
@@ -46,6 +52,10 @@ export interface CameraStageProps {
       panels, HUD chips). Wrapper is pointer-transparent; children opt
       in with pointer-events-auto. Never panned/zoomed/orbited. */
   overlays?: React.ReactNode;
+  /** Q4.6 — authored active region for the current guided step
+      (stage units). When set on a phone viewport, the spring
+      camera frames it (ADR-0013 Option B). Null → no camera. */
+  focus?: Rect | null;
 }
 
 interface CamState {
@@ -62,11 +72,16 @@ function HintChip({
   dismissed,
   onDismiss,
   delay,
+  docked = false,
 }: {
   text: string;
   dismissed: boolean;
   onDismiss: () => void;
   delay: number;
+  /** Q4.6 — phone composition: render as a static chip in the dock row
+   * below the stage instead of floating over it (floating chrome over
+   * camera-magnified scene text is a Q2.4 chrome violation class). */
+  docked?: boolean;
 }) {
   const [shown, setShown] = useState(false);
   useEffect(() => {
@@ -78,7 +93,11 @@ function HintChip({
     <motion.button
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      className="absolute top-2 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-10 rounded-full bg-[var(--card)] border border-[var(--hairline)] px-3 py-1 text-xs text-[var(--ink-2)] shadow-sm"
+      className={
+        docked
+          ? "rounded-full bg-[var(--card)] border border-[var(--hairline)] px-3 py-1 text-xs text-[var(--ink-2)] shadow-sm"
+          : "absolute top-2 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-10 rounded-full bg-[var(--card)] border border-[var(--hairline)] px-3 py-1 text-xs text-[var(--ink-2)] shadow-sm"
+      }
       onClick={onDismiss}
     >
       {text}
@@ -109,6 +128,7 @@ export function CameraStage({
   onTiltHintDismiss,
   className,
   overlays,
+  focus = null,
 }: CameraStageProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -353,6 +373,75 @@ export function CameraStage({
 
   const zoomPct = Math.round(cam.zoom * 100);
 
+  /* the foldable dock pill, placement-parameterized: desktop = absolute
+     overlay inside the stage wrapper (Q1.5 safe zone); phone = a static
+     pill in the dock row BELOW the stage (Q4.6 — toolbar outside the
+     svg so chrome never covers the framed region). */
+  const dockPill = (className: string) => (
+    <motion.div
+      initial={false}
+      onMouseEnter={coarsePointer ? undefined : () => setDockOpen(true)}
+      onMouseLeave={coarsePointer ? undefined : () => setDockOpen(false)}
+      className={className}
+    >
+      <AnimatePresence initial={false}>
+        {dockOpen ? (
+          <motion.div
+            key="dock-controls"
+            initial={{ width: 0, opacity: 0 }}
+            animate={{ width: "auto", opacity: 1 }}
+            exit={{ width: 0, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 160, damping: 26, mass: 0.9 }}
+            className="flex items-center gap-1 overflow-hidden"
+          >
+            <button
+              onClick={() => zoomBy(1 / ZOOM_STEP)}
+              aria-label={a11y.zoomOut}
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
+            >
+              <ZoomOut className="h-4 w-4" />
+            </button>
+            <button
+              onClick={() => zoomBy(ZOOM_STEP)}
+              aria-label={a11y.zoomIn}
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
+            >
+              <ZoomIn className="h-4 w-4" />
+            </button>
+            <span className="mx-0.5 h-4 w-px shrink-0 bg-[var(--hairline)]" />
+            <button
+              onClick={toggleTilt}
+              aria-label={a11y.tilt}
+              aria-pressed={tiltMode}
+              className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors ${
+                tiltMode
+                  ? "bg-[var(--accent-tint)] text-[var(--accent-deep)]"
+                  : "text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)]"
+              }`}
+            >
+              <Box className="h-4 w-4" />
+            </button>
+            <button
+              onClick={resetCamera}
+              aria-label={a11y.reset}
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
+            >
+              <RotateCcw className="h-4 w-4" />
+            </button>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+      <button
+        onClick={() => setDockOpen((v) => !v)}
+        aria-expanded={dockOpen}
+        aria-label={`${zoomPct}%`}
+        className="grid h-8 min-w-[2.6rem] shrink-0 place-items-center rounded-full px-2 font-mono text-xs font-bold text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
+      >
+        {zoomPct}%
+      </button>
+    </motion.div>
+  );
+
   /* Q1.4: pointer-aware hints — coarse pointers get the touch instruction
      (two-finger drag + pinch, implemented above); the tilt hint is
      mouse-only (right-drag orbit), so it never shows on touch. */
@@ -366,6 +455,36 @@ export function CameraStage({
   }, []);
 
   const panHint = coarsePointer ? hintPanTouch : hintPan;
+
+  /* ---------- Q4.6 — phone composition (ADR-0013 Option B) ----------
+     Below 640 px the stage card is width-bound (~352 px of stage for
+     a 960-unit scene → 13 px tokens paint at ~4.9 px). When the step
+     has an authored focus rect, the spring camera frames the active
+     region at effective scale k (honest badge in the dock row); the
+     camera dock moves BELOW the stage (outside the svg) so chrome
+     never covers framed content. Desktop: unchanged. */
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE_MQ);
+    const update = () => setPhone(mq.matches);
+    update();
+    mq.addEventListener?.("change", update);
+    return () => mq.removeEventListener?.("change", update);
+  }, []);
+
+  const cameraOn = phone && focus != null;
+  const [camK, setCamK] = useState(1);
+  const onScale = useCallback((k: number) => {
+    setCamK((prev) => (Math.abs(prev - k) > 0.005 ? k : prev));
+  }, []);
+
+  const stageChildren = cameraOn && focus ? (
+    <FocusCamera focus={focus} onScale={onScale}>
+      {children}
+    </FocusCamera>
+  ) : (
+    children
+  );
 
   return (
     <div ref={wrapRef} className={`relative w-full select-none ${className ?? ""}`}>
@@ -394,7 +513,7 @@ export function CameraStage({
                 willChange: "transform",
               }}
             >
-              {children}
+              {stageChildren}
             </div>
           </motion.div>
         </div>
@@ -406,76 +525,39 @@ export function CameraStage({
       </div>
 
       {/* hint chips — self-contained, keyed by resetKey so they reappear
-          on fresh opens; state changes only inside timeout callbacks */}
-      <HintChip key={`pan-${resetKey}`} text={panHint} dismissed={hintDismissed} onDismiss={dismissHints} delay={700} />
+          on fresh opens; state changes only inside timeout callbacks.
+          Q4.6: on phone the pan hint moves into the dock row below the
+          stage (rendered there) — floating chrome over camera-magnified
+          text is exactly the Q2.4 violation class. */}
+      {!phone ? (
+        <HintChip key={`pan-${resetKey}`} text={panHint} dismissed={hintDismissed} onDismiss={dismissHints} delay={700} />
+      ) : null}
       {!coarsePointer && tiltMode ? (
         <HintChip key={`tilt-${resetKey}`} text={hintTilt} dismissed={tiltHintDismissed} onDismiss={dismissHints} delay={300} />
       ) : null}
 
       {/* camera dock — Omar P0: foldable spring pill. Q1.5 safe zone still
-          applies: PHYSICAL right-2, the DWG title block never sits under it. */}
-      <motion.div
-        initial={false}
-        onMouseEnter={coarsePointer ? undefined : () => setDockOpen(true)}
-        onMouseLeave={coarsePointer ? undefined : () => setDockOpen(false)}
-        className="absolute bottom-2 right-2 z-10 flex items-center gap-1 rounded-full border border-[var(--hairline)] bg-[var(--card)]/95 py-1 ps-1 pe-1 shadow-sm backdrop-blur"
-      >
-        <AnimatePresence initial={false}>
-          {dockOpen ? (
-            <motion.div
-              key="dock-controls"
-              initial={{ width: 0, opacity: 0 }}
-              animate={{ width: "auto", opacity: 1 }}
-              exit={{ width: 0, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 160, damping: 26, mass: 0.9 }}
-              className="flex items-center gap-1 overflow-hidden"
+          applies on desktop: PHYSICAL right-2, the DWG title block never
+          sits under it. Q4.6: on phone the dock + honest camera ×k badge
+          move BELOW the stage (outside the svg) so chrome never covers
+          the framed region. */}
+      {phone ? (
+        <div className="mt-2 flex flex-wrap items-center gap-2" data-dw-dock-row="true">
+          {dockPill("flex items-center gap-1 rounded-full border border-[var(--hairline)] bg-[var(--card)]/95 py-1 ps-1 pe-1 shadow-sm backdrop-blur")}
+          {cameraOn ? (
+            <span
+              data-dw-camera-badge="true"
+              dir="ltr"
+              className="rounded-full border border-[var(--hairline)] bg-[var(--card)]/95 px-2.5 py-1 font-mono text-[11px] font-bold text-[var(--ink-2)] backdrop-blur"
             >
-              <button
-                onClick={() => zoomBy(1 / ZOOM_STEP)}
-                aria-label={a11y.zoomOut}
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
-              >
-                <ZoomOut className="h-4 w-4" />
-              </button>
-              <button
-                onClick={() => zoomBy(ZOOM_STEP)}
-                aria-label={a11y.zoomIn}
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
-              >
-                <ZoomIn className="h-4 w-4" />
-              </button>
-              <span className="mx-0.5 h-4 w-px shrink-0 bg-[var(--hairline)]" />
-              <button
-                onClick={toggleTilt}
-                aria-label={a11y.tilt}
-                aria-pressed={tiltMode}
-                className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors ${
-                  tiltMode
-                    ? "bg-[var(--accent-tint)] text-[var(--accent-deep)]"
-                    : "text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)]"
-                }`}
-              >
-                <Box className="h-4 w-4" />
-              </button>
-              <button
-                onClick={resetCamera}
-                aria-label={a11y.reset}
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
-              >
-                <RotateCcw className="h-4 w-4" />
-              </button>
-            </motion.div>
+              camera ×{camK.toFixed(2)}
+            </span>
           ) : null}
-        </AnimatePresence>
-        <button
-          onClick={() => setDockOpen((v) => !v)}
-          aria-expanded={dockOpen}
-          aria-label={`${zoomPct}%`}
-          className="grid h-8 min-w-[2.6rem] shrink-0 place-items-center rounded-full px-2 font-mono text-xs font-bold text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
-        >
-          {zoomPct}%
-        </button>
-      </motion.div>
+          <HintChip key={`pan-${resetKey}`} text={panHint} dismissed={hintDismissed} onDismiss={dismissHints} delay={700} docked />
+        </div>
+      ) : (
+        dockPill("absolute bottom-2 right-2 z-10 flex items-center gap-1 rounded-full border border-[var(--hairline)] bg-[var(--card)]/95 py-1 ps-1 pe-1 shadow-sm backdrop-blur")
+      )}
     </div>
   );
 }

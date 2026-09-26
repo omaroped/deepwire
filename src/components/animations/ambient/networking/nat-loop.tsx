@@ -38,8 +38,8 @@ export function NatLoop(_: AmbientSceneProps) {
   return (
     <Amb title="حزمة خاصة تصل البوابة فتنطلق عامة، والرد يعود بالعملية المعكوسة">
       {/* endpoints */}
-      <AChip x={70} y={44} label="192.168.1.10" color={CYAN} fontSize={10.5} />
-      <AChip x={410} y={44} label="203.0.113.7" color={AMBER} fontSize={10.5} />
+      <AChip x={70} y={44} label="192.168.1.10" color={CYAN} fontSize={12} />
+      <AChip x={410} y={44} label="203.0.113.7" color={AMBER} fontSize={12} />
       <ALbl x={70} y={TOP_Y} size={11} fill="var(--ink-2)">
         LAN
       </ALbl>
@@ -73,7 +73,7 @@ export function NatLoop(_: AmbientSceneProps) {
 
       {/* the table — pulses exactly at both handoff instants */}
       <rect x={168} y={226} width={144} height={30} rx={8} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.2} />
-      <ALbl x={240} y={241} size={10.5} fill="var(--ink-2)">
+      <ALbl x={240} y={241} size={12} fill="var(--ink-2)">
         40001 · 192.168.1.10
       </ALbl>
       {[

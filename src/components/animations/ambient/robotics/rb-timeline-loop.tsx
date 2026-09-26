@@ -43,10 +43,10 @@ export function RbTimelineLoop({ lang }: AmbientSceneProps) {
       {/* the axis */}
       <line x1={X1} y1={Y} x2={X2} y2={Y} stroke="var(--ink-3)" strokeWidth={1.8} />
       <path d={`M ${X2 + 10} ${Y} L ${X2 - 2} ${Y - 5} L ${X2 - 2} ${Y + 5} Z`} fill="var(--ink-2)" />
-      <ALbl x={54} y={Y + 26} size={9.5} fill="var(--ink-2)">
+      <ALbl x={54} y={Y + 26} size={12} fill="var(--ink-2)">
         1961
       </ALbl>
-      <ALbl x={428} y={Y + 26} size={9.5} fill="var(--ink-2)">
+      <ALbl x={428} y={Y + 26} size={12} fill="var(--ink-2)">
         {ambText(lang, "اليوم", "now")}
       </ALbl>
 
@@ -144,7 +144,7 @@ export function RbTimelineLoop({ lang }: AmbientSceneProps) {
         </g>
       </g>
 
-      <ALbl x={240} y={250} size={9.5} fill="var(--ink-2)">
+      <ALbl x={240} y={250} size={12} fill="var(--ink-2)">
         {ambText(lang, "ستة عقود في خط واحد", "six decades, one line")}
       </ALbl>
     </Amb>

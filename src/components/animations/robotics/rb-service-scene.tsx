@@ -165,7 +165,7 @@ function StepHome({ labels: L }: { labels: RbServiceLabels }) {
           <line x1={364} y1={262} x2={374} y2={262} stroke={AMBER} strokeWidth={1.8} />
           <line x1={364} y1={268} x2={372} y2={274} stroke={AMBER} strokeWidth={1.8} />
         </motion.g>
-        <Lbl x={340} y={300} size={10.5} fill={AMBER}>
+        <Lbl x={340} y={300} size={12} fill={AMBER}>
           {L.bumper}
         </Lbl>
       </motion.g>
@@ -245,7 +245,7 @@ function StepStreet({ labels: L }: { labels: RbServiceLabels }) {
           <line x1={440} y1={356} x2={430} y2={378} />
           <line x1={440} y1={356} x2={450} y2={378} />
         </g>
-        <Lbl x={440} y={296} size={10.5} fill="var(--ink-2)">
+        <Lbl x={440} y={296} size={12} fill="var(--ink-2)">
           {L.pedestrian}
         </Lbl>
         <line x1={440} y1={304} x2={440} y2={312} stroke="var(--ink-3)" strokeWidth={1} opacity={0.6} />
@@ -254,7 +254,7 @@ function StepStreet({ labels: L }: { labels: RbServiceLabels }) {
         {/* the doorstep delivery (right edge) */}
         <rect x={600} y={330} width={56} height={50} rx={6} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1.8} />
         <circle cx={628} cy={366} r={4} fill={AMBER} />
-        <Lbl x={295} y={316} size={10.5} fill={CYAN}>
+        <Lbl x={295} y={316} size={12} fill={CYAN}>
           {L.starship}
         </Lbl>
       </motion.g>
@@ -309,7 +309,7 @@ function StepOR({ labels: L }: { labels: RbServiceLabels }) {
         <Lbl x={260} y={440} size={11} fill="var(--ink-2)">
           {L.consoleUnit}
         </Lbl>
-        <Lbl x={168} y={332} size={10.5} fill="var(--ink-2)">
+        <Lbl x={168} y={332} size={12} fill="var(--ink-2)">
           {L.surgeon}
         </Lbl>
         <line x1={196} y1={334} x2={244} y2={336} stroke="var(--ink-3)" strokeWidth={1} opacity={0.6} />
@@ -326,7 +326,7 @@ function StepOR({ labels: L }: { labels: RbServiceLabels }) {
         animate={{ pathLength: 1 }}
         transition={{ delay: 0.8, duration: 0.8 }}
       />
-      <Lbl x={480} y={272} size={10.5} fill={CYAN}>
+      <Lbl x={480} y={272} size={12} fill={CYAN}>
         teleop
       </Lbl>
 
@@ -359,7 +359,7 @@ function StepOR({ labels: L }: { labels: RbServiceLabels }) {
         <Lbl x={705} y={440} size={11} fill="var(--ink-2)">
           {L.patientTable}
         </Lbl>
-        <Lbl x={700} y={244} size={10.5} fill={ACC}>
+        <Lbl x={700} y={244} size={12} fill={ACC}>
           {L.instruments}
         </Lbl>
       </motion.g>
@@ -395,7 +395,7 @@ function StepCurve({ labels: L }: { labels: RbServiceLabels }) {
         <line x1={240} y1={160} x2={240} y2={400} stroke="var(--ink-3)" strokeWidth={1.6} />
         <line x1={240} y1={400} x2={770} y2={400} stroke="var(--ink-3)" strokeWidth={1.6} />
         {years.map((yr, i) => (
-          <Lbl key={yr} x={x(i)} y={420} size={10} fill="var(--ink-2)">
+          <Lbl key={yr} x={x(i)} y={420} size={12} fill="var(--ink-2)">
             {yr}
           </Lbl>
         ))}

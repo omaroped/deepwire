@@ -75,7 +75,7 @@ function StepDissolve({ labels: L }: { labels: PySetsLabels }) {
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.9, duration: 0.4 }}>
           <line x1={480} y1={194} x2={500} y2={226} stroke={DANGER} strokeWidth={2.2} strokeLinecap="round" />
           <line x1={500} y1={194} x2={480} y2={226} stroke={DANGER} strokeWidth={2.2} strokeLinecap="round" />
-          <Lbl x={490} y={248} size={10} fill={DANGER}>
+          <Lbl x={490} y={248} size={12} fill={DANGER}>
             {L.secondCopy}
           </Lbl>
         </motion.g>
@@ -101,7 +101,7 @@ function StepDissolve({ labels: L }: { labels: PySetsLabels }) {
         ))}
       </motion.g>
 
-      <Chip x={790} y={210} label={L.duplicatesDissolve} color={DANGER} fontSize={10.5} h={25} w={170} />
+      <Chip x={790} y={210} label={L.duplicatesDissolve} color={DANGER} fontSize={12} h={25} w={170} />
     </motion.g>
   );
 }
@@ -234,7 +234,7 @@ function StepUnion({ labels: L }: { labels: PySetsLabels }) {
       </motion.g>
 
       <Chip x={480} y={160} label={L.unionChip} color={AMBER} fontSize={12} h={28} w={130} />
-      <Lbl x={480} y={196} size={10.5} fill="var(--ink-2)">
+      <Lbl x={480} y={196} size={12} fill="var(--ink-2)">
         {L.bothCircles}
       </Lbl>
     </motion.g>
@@ -306,7 +306,7 @@ function StepIntersection({ labels: L }: { labels: PySetsLabels }) {
       </motion.g>
 
       <Chip x={480} y={160} label={L.intersectionChip} color={GREEN} fontSize={12} h={28} w={150} />
-      <Lbl x={480} y={196} size={10.5} fill="var(--ink-2)">
+      <Lbl x={480} y={196} size={12} fill="var(--ink-2)">
         {L.sharedOnly}
       </Lbl>
     </motion.g>
@@ -335,7 +335,7 @@ function StepRace({ labels: L }: { labels: PySetsLabels }) {
         ))}
         {/* the scanner dot */}
         <motion.circle r={7} fill={DANGER} className="dw-glow-accent" initial={{ x: 0, opacity: 0 }} animate={{ x: [0, 484], opacity: [0, 1, 1, 0] }} transition={{ delay: 0.7, duration: 2.6, times: [0, 0.1, 0.9, 1], ease: "linear" }} cx={268} cy={220} />
-        <Lbl x={580} y={258} size={10.5} fill={DANGER}>
+        <Lbl x={580} y={258} size={12} fill={DANGER}>
           O(n) — يفحص كل عنصر
         </Lbl>
       </motion.g>
@@ -348,7 +348,7 @@ function StepRace({ labels: L }: { labels: PySetsLabels }) {
         </Lbl>
         {/* the hash gate */}
         <rect x={250} y={330} width={70} height={56} rx={10} fill="var(--panel)" stroke={AMBER} strokeWidth={1.8} />
-        <Lbl x={285} y={360} size={10} weight={700} anchor="middle" fill={AMBER}>
+        <Lbl x={285} y={360} size={12} weight={700} anchor="middle" fill={AMBER}>
           hash
         
             </Lbl>
@@ -364,7 +364,7 @@ function StepRace({ labels: L }: { labels: PySetsLabels }) {
           
             </Lbl>
         </motion.g>
-        <Lbl x={660} y={400} size={10.5} fill={GREEN}>
+        <Lbl x={660} y={400} size={12} fill={GREEN}>
           {L.inO1}
         </Lbl>
       </motion.g>

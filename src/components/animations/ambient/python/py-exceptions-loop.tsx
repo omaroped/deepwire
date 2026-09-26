@@ -39,7 +39,7 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
     <Amb title="The error ball drops from the try bar, the except net flexes to catch it, the recovered dot rolls on">
       {/* the try trapeze bar */}
       <line x1={BAR.x - 60} y1={BAR.y} x2={BAR.x + 60} y2={BAR.y} stroke="var(--ink-3)" strokeWidth={3} strokeLinecap="round" />
-      <ALbl x={BAR.x} y={BAR.y - 16} size={9.5} fill={AMBER}>
+      <ALbl x={BAR.x} y={BAR.y - 16} size={12} fill={AMBER}>
         try:
       </ALbl>
       <line x1={BAR.x} y1={BAR.y} x2={BAR.x} y2={BAR.y + 16} stroke="var(--ink-3)" strokeWidth={1.4} />
@@ -48,7 +48,7 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
       <g opacity={0}>
         <animate attributeName="opacity" values={fall.values} keyTimes={fall.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <circle r={10} fill={DANGER} />
-        <ALbl x={0} y={0.5} size={8} fill="var(--card)">
+        <ALbl x={0} y={0.5} size={12} fill="var(--card)">
           Err
         </ALbl>
         <animateMotion
@@ -77,7 +77,7 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
           calcMode="spline"
           keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"
         />
-        <ALbl x={NET.x} y={NET.y + 26} size={9.5} fill={GREEN}>
+        <ALbl x={NET.x} y={NET.y + 26} size={12} fill={GREEN}>
           {ambText(lang, "except: أُلتقط", "except: caught")}
         </ALbl>
       </g>
@@ -101,7 +101,7 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
           keyTimes="0;0.62;0.86;1"
         />
       </g>
-      <ALbl x={392} y={132} size={9} fill={GREEN}>
+      <ALbl x={392} y={132} size={12} fill={GREEN}>
         n = 0 — continue
       </ALbl>
 
@@ -109,12 +109,12 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
       <g opacity={0}>
         <animate attributeName="opacity" values={finallyP.values} keyTimes={finallyP.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <line x1={340} y1={96} x2={400} y2={96} stroke={CYAN} strokeWidth={2.4} strokeLinecap="round" />
-        <ALbl x={370} y={84} size={9} fill={CYAN}>
+        <ALbl x={370} y={84} size={12} fill={CYAN}>
           finally: close()
         </ALbl>
       </g>
 
-      <ALbl x={120} y={258} size={9} fill="var(--ink-2)">
+      <ALbl x={120} y={258} size={12} fill="var(--ink-2)">
         {ambText(lang, "البهلوان لا يلامس الأرض أبدًا", "the acrobat never hits the floor")}
       </ALbl>
     </Amb>

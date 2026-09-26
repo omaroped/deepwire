@@ -108,7 +108,7 @@ function StepCabinet({ labels: L }: { labels: PyDictsLabels }) {
       ))}
 
       <Chip x={790} y={280} label={L.pairs} color={VIOLET} fontSize={11} h={26} w={160} />
-      <Lbl x={790} y={316} size={10.5} fill="var(--ink-2)">
+      <Lbl x={790} y={316} size={12} fill="var(--ink-2)">
         {L.key} → {L.value}
       </Lbl>
     </motion.g>
@@ -151,7 +151,7 @@ function StepJump({ labels: L }: { labels: PyDictsLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.5 }}>
         <path d="M 390 173 C 300 200 300 300 408 336" fill="none" stroke={GREEN} strokeWidth={2.6} />
         <path d="M 420 340 L 402 336 L 412 322 Z" fill={GREEN} />
-        <Lbl x={296} y={256} size={10.5} fill={GREEN}>
+        <Lbl x={296} y={256} size={12} fill={GREEN}>
           {L.hashJump}
         </Lbl>
       </motion.g>
@@ -193,7 +193,7 @@ function StepGet({ labels: L }: { labels: PyDictsLabels }) {
           
             </Lbl>
         </motion.g>
-        <Lbl x={290} y={400} size={10.5} fill={DANGER}>
+        <Lbl x={290} y={400} size={12} fill={DANGER}>
           ✗ crash
         </Lbl>
       </motion.g>
@@ -220,7 +220,7 @@ function StepGet({ labels: L }: { labels: PyDictsLabels }) {
           
             </Lbl>
         </motion.g>
-        <Lbl x={730} y={400} size={10.5} fill={GREEN}>
+        <Lbl x={730} y={400} size={12} fill={GREEN}>
           {L.getSafe} · {L.notFound}
         </Lbl>
       </motion.g>
@@ -273,7 +273,7 @@ function StepOrder({ labels: L }: { labels: PyDictsLabels }) {
               {p.n}
             
             </Lbl>
-            <Lbl x={660} y={290 + i * 84} size={9} fill={AMBER}>
+            <Lbl x={660} y={290 + i * 84} size={12} fill={AMBER}>
               arrived
             </Lbl>
           </motion.g>
@@ -332,7 +332,7 @@ function StepComprehension({ labels: L }: { labels: PyDictsLabels }) {
             n : n**2
           
             </Lbl>
-          <Lbl x={430} y={344} size={9} anchor="middle" fill="var(--ink-2)">
+          <Lbl x={430} y={344} size={12} anchor="middle" fill="var(--ink-2)">
             for n in (1,2,3)
           
             </Lbl>

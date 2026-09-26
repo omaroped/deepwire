@@ -184,7 +184,7 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
         aria-modal="true"
         aria-label={seed.title}
       >
-        <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col items-center justify-center gap-6 px-4">
+        <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col items-center justify-center gap-6 px-4">
           <div className="flex items-center gap-3">
             <span className="rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: conceptModule ? `var(${conceptModule.accentVar})` : "var(--accent)" }}>
               {conceptModule ? (lang === "ar" ? conceptModule.title : conceptModule.titleEn) : ""}
@@ -229,7 +229,11 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
       aria-modal="true"
       aria-label={localeContent.title}
     >
-      <div className="mx-auto w-full max-w-5xl px-4 pb-16 pt-4 sm:px-6">
+      {/* Q4.8 — desktop floor: max-w-6xl lifts the stage to ~1078 CSS px
+          (scale 1.12 over the 960 viewBox) so every nominal ≥ 11 px scene
+          text renders ≥ 12 px effective at 1440. The stage column shares the
+          width with narration below (unchanged grid). */}
+      <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-4 sm:px-6">
         {/* overlay header */}
         <div className="sticky top-0 z-20 -mx-4 mb-5 flex items-center justify-between gap-3 bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">

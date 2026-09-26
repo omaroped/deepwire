@@ -45,7 +45,7 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
     <Amb title="A token meets the fork: the lamp's verdict decides which lane it takes">
       {/* incoming lane */}
       <line x1={60} y1={CY} x2={CX - 34} y2={CY} stroke="var(--ink-3)" strokeWidth={1.4} opacity={0.5} />
-      <ALbl x={62} y={CY - 14} size={9.5} fill="var(--ink-2)">
+      <ALbl x={62} y={CY - 14} size={12} fill="var(--ink-2)">
         {ambText(lang, "رمز", "token")}
       </ALbl>
 
@@ -97,23 +97,23 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
       </circle>
 
       {/* outcome chips */}
-      <ALbl x={110} y={244} size={9.5} fill={GREEN}>
+      <ALbl x={110} y={244} size={12} fill={GREEN}>
         {ambText(lang, "كتلة True", "True block")}
       </ALbl>
-      <ALbl x={370} y={244} size={9.5} fill={DANGER}>
+      <ALbl x={370} y={244} size={12} fill={DANGER}>
         {ambText(lang, "كتلة False", "False block")}
       </ALbl>
 
       {/* score readout alternates — discrete holds, no fading overlap */}
       <g opacity={0}>
         <animate attributeName="opacity" values={holdAnim(0.03, 0.3).values} keyTimes={holdAnim(0.03, 0.3).keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={400} y={70} size={10} fill={CYAN}>
+        <ALbl x={400} y={70} size={12} fill={CYAN}>
           score = 95
         </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={holdAnim(0.53, 0.8).values} keyTimes={holdAnim(0.53, 0.8).keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={400} y={70} size={10} fill={CYAN}>
+        <ALbl x={400} y={70} size={12} fill={CYAN}>
           score = 42
         </ALbl>
       </g>

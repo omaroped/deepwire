@@ -139,7 +139,7 @@ function StepNOS({ labels: L, placeLabels }: { labels: RbArchitecturesLabels; pl
             OS-{i + 1}
           
             </Lbl>
-          <Lbl x={p.x} y={p.y + 8} size={9.5} anchor="middle" fill="var(--ink-2)">
+          <Lbl x={p.x} y={p.y + 8} size={12} anchor="middle" fill="var(--ink-2)">
             {L.ownOS}
           
             </Lbl>
@@ -201,13 +201,13 @@ function StepDOS({ labels: L, placeLabels }: { labels: RbArchitecturesLabels; pl
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.4 }}>
         <g>
           <rect x={-20} y={-11} width={40} height={22} rx={6} fill="var(--card)" stroke={VIOLET} strokeWidth={1.8} />
-          <Lbl x={0} y={1} size={9.5} weight={700} anchor="middle" fill={VIOLET}>
+          <Lbl x={0} y={1} size={12} weight={700} anchor="middle" fill={VIOLET}>
             proc
           
             </Lbl>
           <animateMotion dur="5s" repeatCount="indefinite" path={procPath} />
         </g>
-        <Lbl x={480} y={382} size={10.5} fill={VIOLET}>
+        <Lbl x={480} y={382} size={12} fill={VIOLET}>
           {L.processesMigrate}
         </Lbl>
       </motion.g>
@@ -246,7 +246,7 @@ function StepClientServer({ labels: L }: { labels: RbArchitecturesLabels }) {
           <circle cx={205} cy={280} r={2.6} fill={CYAN} />
           <circle cx={233} cy={280} r={2.6} fill={CYAN} />
         </g>
-        <Lbl x={220} y={344} size={10.5} fill="var(--ink-2)">
+        <Lbl x={220} y={344} size={12} fill="var(--ink-2)">
           {L.serviceBoard}
         </Lbl>
         {/* the services list */}
@@ -281,7 +281,7 @@ function StepClientServer({ labels: L }: { labels: RbArchitecturesLabels }) {
           <path d="M 524 290 l 8 -5 M 524 290 l 8 5 M 546 290 l -8 -5 M 546 290 l -8 5" stroke={GREEN} strokeWidth={2} fill="none" strokeLinecap="round" />
         </motion.g>
         <line x1={535} y1={160} x2={535} y2={266} stroke={GREEN} strokeWidth={1} strokeDasharray="2 4" opacity={0.6} />
-        <Lbl x={535} y={148} size={10.5} fill={GREEN}>
+        <Lbl x={535} y={148} size={12} fill={GREEN}>
           {L.handshake}
         </Lbl>
         <Check x={700} y={366} size={18} color={GREEN} />
@@ -311,7 +311,7 @@ function StepSubsumption({ labels: L }: { labels: RbArchitecturesLabels }) {
             {ly.t}
           
             </Lbl>
-          <Lbl x={430} y={ly.y + 16} size={9.5} anchor="middle" fill="var(--ink-2)">
+          <Lbl x={430} y={ly.y + 16} size={12} anchor="middle" fill="var(--ink-2)">
             {ly.note}
           
             </Lbl>

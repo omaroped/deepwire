@@ -35,7 +35,7 @@ export function RbArchitecturesLoop({ lang }: AmbientSceneProps) {
       <g>
         <rect x={30} y={150} width={90} height={50} rx={10} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
         {/* the client label — clears the inner panel border below */}
-        <ALbl x={75} y={164} size={9} fill={CYAN}>
+        <ALbl x={75} y={164} size={12} fill={CYAN}>
           {ambText(lang, "عميل", "client")}
         </ALbl>
         <rect x={52} y={172} width={46} height={20} rx={4} fill="var(--panel)" stroke={CYAN} strokeWidth={1.2} />
@@ -48,7 +48,7 @@ export function RbArchitecturesLoop({ lang }: AmbientSceneProps) {
         <circle cx={254} cy={188} r={5.5} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.2} />
         {/* the server label sits below the service-board lines
             (never on top of them — text-on-line collision fix) */}
-        <ALbl x={288} y={204} size={9} fill={VIOLET}>
+        <ALbl x={288} y={204} size={12} fill={VIOLET}>
           {ambText(lang, "خادم", "server")}
         </ALbl>
         {/* the service board lines */}
@@ -83,7 +83,7 @@ export function RbArchitecturesLoop({ lang }: AmbientSceneProps) {
         return (
           <g key={ly.en}>
             <rect x={352} y={ly.y - 16} width={104} height={32} rx={8} fill="var(--card)" stroke={ly.c} strokeWidth={1.6} />
-            <ALbl x={404} y={ly.y + 1} size={9.5} fill={ly.c}>
+            <ALbl x={404} y={ly.y + 1} size={12} fill={ly.c}>
               {lang === "ar" ? ly.ar : ly.en}
             </ALbl>
             {/* the pulse fill */}
@@ -105,13 +105,13 @@ export function RbArchitecturesLoop({ lang }: AmbientSceneProps) {
       {/* era captions */}
       <g opacity={0}>
         <animate attributeName="opacity" values={pulseAnim(0.08, 0.02, 0.3, 1).values} keyTimes={pulseAnim(0.08, 0.02, 0.3, 1).keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={160} y={252} size={9.5} fill={CYAN}>
+        <ALbl x={160} y={252} size={12} fill={CYAN}>
           {ambText(lang, "عميل وخادم", "client & server")}
         </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={pulseAnim(0.58, 0.02, 0.32, 1).values} keyTimes={pulseAnim(0.58, 0.02, 0.32, 1).keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={404} y={252} size={9.5} fill={GREEN}>
+        <ALbl x={404} y={252} size={12} fill={GREEN}>
           {ambText(lang, "طبقات الإخضع", "subsumption")}
         </ALbl>
       </g>

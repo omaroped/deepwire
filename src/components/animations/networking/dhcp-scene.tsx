@@ -93,7 +93,7 @@ function StepGuest({ labels }: { labels: DhcpLabels }) {
             
             </Lbl>
             <line x1={770} y1={r.y + 10} x2={850} y2={r.y + 10} stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="4 5" />
-            <Lbl x={810} y={r.y} size={10.5} fill="var(--ink-2)">
+            <Lbl x={810} y={r.y} size={12} fill="var(--ink-2)">
               {labels.empty}
             </Lbl>
           </motion.g>

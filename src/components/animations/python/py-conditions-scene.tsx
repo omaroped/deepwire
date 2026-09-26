@@ -105,7 +105,7 @@ function StepFork({ labels: L }: { labels: PyConditionsLabels }) {
       {/* the value of score — 95 makes it true */}
       <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.55, ...EASE }}>
         <rect x={690} y={160} width={120} height={54} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={1.8} />
-        <Lbl x={750} y={180} size={10.5} fill="var(--ink-2)">
+        <Lbl x={750} y={180} size={12} fill="var(--ink-2)">
           score
         </Lbl>
         <Lbl x={750} y={202} size={19} weight={800} anchor="middle" fill={VIOLET}>
@@ -145,7 +145,7 @@ function StepTwo({ labels: L }: { labels: PyConditionsLabels }) {
         {/* LEAP over the else block — lands on the skipped verdict chip */}
         <path d="M 420 253 C 420 330 470 420 536 420" fill="none" stroke={DANGER} strokeWidth={2} strokeDasharray="6 6" />
         <path d="M 548 420 L 534 413 L 534 427 Z" fill={DANGER} />
-        <Lbl x={480} y={382} size={10.5} fill={DANGER}>
+        <Lbl x={480} y={382} size={12} fill={DANGER}>
           {L.skipped}
         </Lbl>
       </motion.g>
@@ -159,7 +159,7 @@ function StepTwo({ labels: L }: { labels: PyConditionsLabels }) {
       {/* the live memory cell — state-sync rulebook */}
       <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.0, ...EASE }}>
         <rect x={700} y={150} width={180} height={76} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={1.8} />
-        <Lbl x={790} y={172} size={10.5} fill="var(--ink-2)">
+        <Lbl x={790} y={172} size={12} fill="var(--ink-2)">
           grade
         </Lbl>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6, duration: 0.4 }}>
@@ -223,7 +223,7 @@ function StepChain({ labels: L }: { labels: PyConditionsLabels }) {
       {/* the memory cell syncs to B */}
       <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.5, ...EASE }}>
         <rect x={680} y={180} width={180} height={76} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={1.8} />
-        <Lbl x={770} y={202} size={10.5} fill="var(--ink-2)">
+        <Lbl x={770} y={202} size={12} fill="var(--ink-2)">
           grade
         </Lbl>
         <motion.text x={770} y={230} className="svg-lbl" fontSize={20} fontWeight={800} textAnchor="middle" dominantBaseline="middle" fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.9, duration: 0.4 }}>
@@ -248,12 +248,12 @@ function StepNested({ labels: L }: { labels: PyConditionsLabels }) {
         {[0, 1].map((i) => (
           <g key={i}>
             <line x1={280 + i * 60} y1={160} x2={280 + i * 60} y2={420} stroke="var(--hairline)" strokeWidth={1.2} strokeDasharray="3 6" />
-            <Lbl x={280 + i * 60} y={148} size={9.5} fill="var(--ink-2)">
+            <Lbl x={280 + i * 60} y={148} size={12} fill="var(--ink-2)">
               {i === 0 ? "1" : "2"}
             </Lbl>
           </g>
         ))}
-        <Lbl x={250} y={148} size={10.5} fill="var(--ink-2)" anchor="end">
+        <Lbl x={250} y={148} size={12} fill="var(--ink-2)" anchor="end">
           {L.indentation}
         </Lbl>
       </motion.g>
@@ -270,7 +270,7 @@ function StepNested({ labels: L }: { labels: PyConditionsLabels }) {
       {/* depth bracket */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 0.7 }} transition={{ delay: 1.0, duration: 0.5 }}>
         <path d="M 402 222 L 394 222 L 394 306 L 402 306" fill="none" stroke={ACC} strokeWidth={1.6} />
-        <Lbl x={378} y={264} size={9.5} fill={ACC} anchor="end">
+        <Lbl x={378} y={264} size={12} fill={ACC} anchor="end">
           {L.deeper}
         </Lbl>
       </motion.g>
@@ -278,7 +278,7 @@ function StepNested({ labels: L }: { labels: PyConditionsLabels }) {
       {/* the memory cell */}
       <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.3, ...EASE }}>
         <rect x={680} y={210} width={190} height={80} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={1.8} />
-        <Lbl x={775} y={234} size={10.5} fill="var(--ink-2)">
+        <Lbl x={775} y={234} size={12} fill="var(--ink-2)">
           badge
         </Lbl>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.7, duration: 0.4 }}>
@@ -333,7 +333,7 @@ function StepTernary({ labels: L }: { labels: PyConditionsLabels }) {
           <motion.g initial={{ rotate: 0 }} animate={{ rotate: [0, -9, -9] }} transition={{ delay: 1.6, duration: 1.1, times: [0, 0.5, 1], ease: "easeInOut" }} style={{ transformOrigin: "480px 400px" }}>
             <line x1={380} y1={400} x2={580} y2={400} stroke={ACC} strokeWidth={3} strokeLinecap="round" />
             <circle cx={400} cy={396} r={13} fill={GREEN} />
-            <Lbl x={400} y={397} size={9} weight={700} anchor="middle" fill="var(--card)">
+            <Lbl x={400} y={397} size={12} weight={700} anchor="middle" fill="var(--card)">
               95
             
             </Lbl>
@@ -342,10 +342,10 @@ function StepTernary({ labels: L }: { labels: PyConditionsLabels }) {
           <path d="M 480 400 L 470 424 L 490 424 Z" fill={ACC} />
           <line x1={450} y1={428} x2={510} y2={428} stroke={ACC} strokeWidth={2.4} />
         </g>
-        <Lbl x={336} y={452} size={10.5} fill={GREEN}>
+        <Lbl x={336} y={452} size={12} fill={GREEN}>
           {L.trueChip}
         </Lbl>
-        <Lbl x={616} y={452} size={10.5} fill="var(--ink-2)">
+        <Lbl x={616} y={452} size={12} fill="var(--ink-2)">
           {L.falseChip}
         </Lbl>
       </motion.g>
@@ -353,7 +353,7 @@ function StepTernary({ labels: L }: { labels: PyConditionsLabels }) {
       {/* memory cell */}
       <motion.g initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 2.0, ...EASE }}>
         <rect x={720} y={360} width={170} height={76} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={1.8} />
-        <Lbl x={805} y={382} size={10.5} fill="var(--ink-2)">
+        <Lbl x={805} y={382} size={12} fill="var(--ink-2)">
           label
         </Lbl>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.5, duration: 0.4 }}>

@@ -64,7 +64,7 @@ function BrowserGlyph({ x, y, w = 190, h = 130, label, showWeather }: { x: numbe
       <circle cx={x + 14} cy={y + 13} r={3.4} fill={DANGER} opacity={0.7} />
       <circle cx={x + 26} cy={y + 13} r={3.4} fill={AMBER} opacity={0.7} />
       <circle cx={x + 38} cy={y + 13} r={3.4} fill={GREEN} opacity={0.7} />
-      <Lbl x={x + w / 2} y={y + 13} size={9.5} fill="var(--ink-2)">
+      <Lbl x={x + w / 2} y={y + 13} size={12} fill="var(--ink-2)">
         {`https://example.com`}
       </Lbl>
       {showWeather ? (
@@ -258,7 +258,7 @@ function StepCodes({ labels }: { labels: HttpHttpsLabels }) {
               {s.label}
             </Lbl>
             <rect x={cx - 62} y={268} width={124} height={24} rx={12} fill={`color-mix(in srgb, ${s.color} 12%, var(--card))`} />
-            <Lbl x={cx} y={280} size={10.5} fill={s.color}>
+            <Lbl x={cx} y={280} size={12} fill={s.color}>
               {s.family}
             </Lbl>
           </motion.g>

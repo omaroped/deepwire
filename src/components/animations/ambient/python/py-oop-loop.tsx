@@ -87,10 +87,10 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
           repeatCount="indefinite"
         />
         <rect x={FRAME.x - 90} y={FRAME.y - 40} width={180} height={80} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.2} strokeDasharray="8 4" />
-        <ALbl x={FRAME.x} y={FRAME.y - 14} size={10.5} fill={ACC}>
+        <ALbl x={FRAME.x} y={FRAME.y - 14} size={12} fill={ACC}>
           class Robot:
         </ALbl>
-        <ALbl x={FRAME.x} y={FRAME.y + 10} size={9} fill="var(--ink-2)">
+        <ALbl x={FRAME.x} y={FRAME.y + 10} size={12} fill="var(--ink-2)">
           name · battery · speak()
         </ALbl>
         {/* the press ram — rides the frame dip + 10px of its own stroke */}
@@ -140,10 +140,10 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
               {/* the attributes stamp in AFTER the impact */}
               <g data-motion-map="card-attributes:attribute-stamp" opacity={0}>
                 <animate attributeName="opacity" values={filled.values} keyTimes={filled.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-                <ALbl x={0} y={2} size={9.5} fill={VIOLET}>
+                <ALbl x={0} y={2} size={12} fill={VIOLET}>
                   name = "r"
                 </ALbl>
-                <ALbl x={0} y={22} size={9.5} fill={VIOLET}>
+                <ALbl x={0} y={22} size={12} fill={VIOLET}>
                   battery = 100
                 </ALbl>
               </g>
@@ -190,7 +190,7 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
         })()}
       </g>
 
-      <ALbl x={240} y={258} size={9.5} fill="var(--ink-2)">
+      <ALbl x={240} y={258} size={12} fill="var(--ink-2)">
         {ambText(lang, "مخطط واحد وكائنات كثيرة", "one blueprint, many instances")}
       </ALbl>
     </Amb>

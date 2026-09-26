@@ -63,7 +63,7 @@ export function PyOperatorsLoop({ lang }: AmbientSceneProps) {
         <circle cx={GATE.x - 26} cy={GATE.y} r={11} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1.6} />
         <animateTransform attributeName="transform" type="rotate" from={`0 ${GATE.x - 26} ${GATE.y}`} to={`360 ${GATE.x - 26} ${GATE.y}`} dur="2.4s" repeatCount="indefinite" />
       </g>
-      <ALbl x={GATE.x + 12} y={GATE.y + 60} size={9} fill="var(--ink-2)">
+      <ALbl x={GATE.x + 12} y={GATE.y + 60} size={12} fill="var(--ink-2)">
         {ambText(lang, "الآلة", "the machine")}
       </ALbl>
 
@@ -136,13 +136,13 @@ export function PyOperatorsLoop({ lang }: AmbientSceneProps) {
         );
       })}
 
-      <ALbl x={90} y={70} size={9.5} fill="var(--ink-2)">
+      <ALbl x={90} y={70} size={12} fill="var(--ink-2)">
         {ambText(lang, "المعاملات", "operands")}
       </ALbl>
-      <ALbl x={410} y={100} size={9.5} fill="var(--ink-2)">
+      <ALbl x={410} y={100} size={12} fill="var(--ink-2)">
         {ambText(lang, "النتائج", "results")}
       </ALbl>
-      <ALbl x={240} y={244} size={9.5} fill="var(--ink-2)">
+      <ALbl x={240} y={244} size={12} fill="var(--ink-2)">
         7 + 2 = 9 · 7 * 2 = 14 · 7 // 2 = 3
       </ALbl>
     </Amb>

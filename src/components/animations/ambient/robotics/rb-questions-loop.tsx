@@ -94,7 +94,7 @@ export function RbQuestionsLoop({ lang }: AmbientSceneProps) {
             {/* question badge while parked */}
             <g opacity={0}>
               <animate attributeName="opacity" values={q.values} keyTimes={q.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-              <ALbl x={p.x} y={p.y < CY ? p.y - 25 : p.y + 27} size={10} fill={s.color}>
+              <ALbl x={p.x} y={p.y < CY ? p.y - 25 : p.y + 27} size={12} fill={s.color}>
                 {lang === "ar" ? s.ar : s.en}
               </ALbl>
             </g>
@@ -110,7 +110,7 @@ export function RbQuestionsLoop({ lang }: AmbientSceneProps) {
         <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={RING} calcMode="linear" keyPoints={KP.map((v) => v.toFixed(4)).join(";")} keyTimes={KT.map((v) => v.toFixed(4)).join(";")} />
       </g>
 
-      <ALbl x={CX} y={252} size={9.5} fill="var(--ink-2)">
+      <ALbl x={CX} y={252} size={12} fill="var(--ink-2)">
         {ambText(lang, "دورة واحدة وثلاثة أسئلة", "one cycle, three questions")}
       </ALbl>
     </Amb>

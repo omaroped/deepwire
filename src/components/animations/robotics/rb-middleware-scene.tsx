@@ -169,7 +169,7 @@ function StepTopics({ labels: L }: { labels: RbMiddlewareLabels }) {
             </Lbl>
             <path d={`M 395 ${ch.y - 34} L 395 ${ch.y - 14}`} stroke={ch.pubC} strokeWidth={1.8} strokeDasharray="4 4" />
             <path d={`M 389 ${ch.y - 18} L 395 ${ch.y - 8} L 401 ${ch.y - 18}`} fill="none" stroke={ch.pubC} strokeWidth={1.8} />
-            <Lbl x={452} y={ch.y - 56} size={9.5} fill={ch.pubC}>
+            <Lbl x={452} y={ch.y - 56} size={12} fill={ch.pubC}>
               {L.publish}
             </Lbl>
           </g>
@@ -181,7 +181,7 @@ function StepTopics({ labels: L }: { labels: RbMiddlewareLabels }) {
                 {s.t}
               
             </Lbl>
-              <Lbl x={685} y={ch.y + 62} size={9.5} anchor="middle" fill="var(--ink-2)">
+              <Lbl x={685} y={ch.y + 62} size={12} anchor="middle" fill="var(--ink-2)">
                 {L.subscribe}
               
             </Lbl>
@@ -191,7 +191,7 @@ function StepTopics({ labels: L }: { labels: RbMiddlewareLabels }) {
           {/* a typed message chip riding the bus */}
           <motion.g initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.0 + i * 0.3, duration: 0.9, ease: "linear" }}>
             <rect x={492} y={ch.y - 15} width={116} height={30} rx={8} fill="var(--card)" stroke={ch.c} strokeWidth={1.6} />
-            <Lbl x={550} y={ch.y + 1} size={10.5} weight={600} anchor="middle" fill={ch.c}>
+            <Lbl x={550} y={ch.y + 1} size={12} weight={600} anchor="middle" fill={ch.c}>
               {ch.name === L.topicLidar ? "LaserScan" : ch.name === L.topicMap ? "OccupancyGrid" : "Twist"}
             
             </Lbl>
@@ -236,7 +236,7 @@ function StepService({ labels: L }: { labels: RbMiddlewareLabels }) {
           
             </Lbl>
         </motion.g>
-        <Lbl x={485} y={262} size={10} fill={CYAN}>
+        <Lbl x={485} y={262} size={12} fill={CYAN}>
           /get_nearest_dock
         </Lbl>
       </motion.g>
@@ -268,7 +268,7 @@ function StepService({ labels: L }: { labels: RbMiddlewareLabels }) {
           <rect x={700} y={326} width={80} height={34} rx={6} fill="var(--panel)" stroke={GREEN} strokeWidth={1.8} />
           <line x1={712} y1={332} x2={712} y2={354} stroke={GREEN} strokeWidth={1.6} />
           <line x1={768} y1={332} x2={768} y2={354} stroke={GREEN} strokeWidth={1.6} />
-          <Lbl x={740} y={343} size={9.5} anchor="middle" fill={GREEN}>
+          <Lbl x={740} y={343} size={12} anchor="middle" fill={GREEN}>
             dock
           
             </Lbl>

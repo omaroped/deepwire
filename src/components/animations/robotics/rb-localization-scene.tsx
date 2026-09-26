@@ -136,10 +136,10 @@ function StepOdometry({ labels: L, stepT }: { labels: RbLocalizationLabels; step
         </g>
         {/* the start gate */}
         <line x1={196} y1={370} x2={196} y2={430} stroke={GREEN} strokeWidth={3} />
-        <Lbl x={214} y={442} size={10.5} fill={GREEN}>
+        <Lbl x={214} y={442} size={12} fill={GREEN}>
           {L.encoders}
         </Lbl>
-        <Lbl x={560} y={356} size={10.5} fill={CYAN}>
+        <Lbl x={560} y={356} size={12} fill={CYAN}>
           {L.odometryTrail}
         </Lbl>
         {/* drift gauge — the growing gap (leader to a fixed chip below) */}
@@ -150,7 +150,7 @@ function StepOdometry({ labels: L, stepT }: { labels: RbLocalizationLabels; step
       </motion.g>
 
       <Note x={610} y={190} w={190} title={L.encoders} lines={["360° · tick", "±0.1% / m"]} color={AMBER} />
-      <Chip x={660} y={478} label={L.drift} color={DANGER} fontSize={10.5} h={24} w={150} />
+      <Chip x={660} y={478} label={L.drift} color={DANGER} fontSize={12} h={24} w={150} />
       {/* leader from the note down to the wheel zone */}
       <line x1={640} y1={280} x2={520} y2={392} stroke={AMBER} strokeWidth={1} strokeDasharray="2 4" opacity={0.5} />
     </motion.g>
@@ -193,7 +193,7 @@ function StepGps({ labels: L }: { labels: RbLocalizationLabels }) {
         </g>
         <circle cx={280} cy={392} r={22} fill="none" stroke={GREEN} strokeWidth={1.4} strokeDasharray="3 4" />
         <Check x={420} y={250} size={19} color={GREEN} />
-        <Lbl x={420} y={284} size={10.5} fill={GREEN}>
+        <Lbl x={420} y={284} size={12} fill={GREEN}>
           ±3 m
         </Lbl>
       </motion.g>
@@ -209,7 +209,7 @@ function StepGps({ labels: L }: { labels: RbLocalizationLabels }) {
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <line key={i} x1={548 + i * 52} y1={212} x2={556 + i * 52} y2={204} stroke="var(--ink-3)" strokeWidth={1.6} />
         ))}
-        <Lbl x={680} y={248} size={10.5} fill={DANGER}>
+        <Lbl x={680} y={248} size={12} fill={DANGER}>
           {L.roofBlocks}
         </Lbl>
         {/* blocked satellite signals — dying at the roof */}
@@ -226,7 +226,7 @@ function StepGps({ labels: L }: { labels: RbLocalizationLabels }) {
           <circle cx={668} cy={408} r={6} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.5} />
         </g>
         <circle cx={660} cy={392} r={80} fill="none" stroke={DANGER} strokeWidth={1.4} strokeDasharray="3 4" opacity={0.7} />
-        <Lbl x={660} y={452} size={10.5} fill={DANGER}>
+        <Lbl x={660} y={452} size={12} fill={DANGER}>
           {L.errorExplodes}
         </Lbl>
       </motion.g>
@@ -270,12 +270,12 @@ function StepParticles({ labels: L, stepT }: { labels: RbLocalizationLabels; ste
         </g>
         {/* the lidar sweep ring */}
         <circle cx={TRUTH.x} cy={TRUTH.y} r={90} fill="none" stroke={GREEN} strokeWidth={1.2} strokeDasharray="2 8" opacity={0.6} />
-        <Chip x={260} y={196} label={L.hypotheses} color={VIOLET} fontSize={10.5} h={24} w={150} />
+        <Chip x={260} y={196} label={L.hypotheses} color={VIOLET} fontSize={12} h={24} w={150} />
       </motion.g>
 
       {/* the two forces */}
-      <Chip x={290} y={492} label={L.motionScatters} color={AMBER} fontSize={10.5} h={24} w={160} />
-      <Chip x={670} y={492} label={L.sensingWeighs} color={GREEN} fontSize={10.5} h={24} w={160} />
+      <Chip x={290} y={492} label={L.motionScatters} color={AMBER} fontSize={12} h={24} w={160} />
+      <Chip x={670} y={492} label={L.sensingWeighs} color={GREEN} fontSize={12} h={24} w={160} />
       <line x1={470} y1={492} x2={490} y2={492} stroke="var(--ink-3)" strokeWidth={1.6} />
     </motion.g>
   );
@@ -341,7 +341,7 @@ function StepAmcl({ labels: L }: { labels: RbLocalizationLabels }) {
         </g>
         <circle cx={740} cy={310} r={5.5} fill={CYAN} />
         <line x1={740} y1={310} x2={758} y2={302} stroke={CYAN} strokeWidth={1.8} />
-        <Lbl x={770} y={356} size={10.5} fill={CYAN}>
+        <Lbl x={770} y={356} size={12} fill={CYAN}>
           {L.poseOut}
         </Lbl>
       </motion.g>

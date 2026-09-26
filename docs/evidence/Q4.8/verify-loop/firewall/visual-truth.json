@@ -1,0 +1,59 @@
+{
+  "checked": 1,
+  "vps": [
+    390,
+    1440
+  ],
+  "langs": [
+    "ar",
+    "en"
+  ],
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "mode": "loop",
+  "checks": [
+    "clip",
+    "overlap",
+    "occlusion",
+    "chrome",
+    "textsize",
+    "bidi"
+  ],
+  "totals": {
+    "clip": 0,
+    "overlap": 0,
+    "occlusion": 0,
+    "chrome": 0,
+    "textsize": 8,
+    "bidi": 0
+  },
+  "findings": [
+    {
+      "tag": "firewall/ar/390/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "firewall/en/390/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 0
+      }
+    }
+  ]
+}

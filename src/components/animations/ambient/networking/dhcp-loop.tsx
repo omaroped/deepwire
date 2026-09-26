@@ -32,8 +32,8 @@ export function DhcpLoop(_: AmbientSceneProps) {
   const stamp = pulseAnim(0.5, 0.03, 0.1, 0.9);
   return (
     <Amb title="دورة DORA: اكتشاف فعرض فطلب فإقرار، ثم يمتلئ شريط الإيجار">
-      <AChip x={CLIENT} y={44} label="CLIENT" color="var(--net-violet)" fontSize={10.5} />
-      <AChip x={SERVER} y={44} label="DHCP" color="var(--net-green)" fontSize={10.5} />
+      <AChip x={CLIENT} y={44} label="CLIENT" color="var(--net-violet)" fontSize={12} />
+      <AChip x={SERVER} y={44} label="DHCP" color="var(--net-green)" fontSize={12} />
 
       {/* lifelines */}
       <line x1={CLIENT} y1={64} x2={CLIENT} y2={232} stroke="var(--ink-3)" strokeWidth={1.1} strokeDasharray="3 5" opacity={0.6} />
@@ -46,7 +46,7 @@ export function DhcpLoop(_: AmbientSceneProps) {
           <g key={m.name}>
             <line x1={Math.min(m.from, m.to)} y1={m.y} x2={Math.max(m.from, m.to)} y2={m.y} stroke={m.color} strokeWidth={1} opacity={0.22} />
             <PhaseDot path={path} start={m.start} travel={m.travel} dur={DUR} color={m.color} r={4.2} />
-            <ALbl x={(m.from + m.to) / 2} y={m.y - 12} size={10.5} fill={m.color}>
+            <ALbl x={(m.from + m.to) / 2} y={m.y - 12} size={12} fill={m.color}>
               {m.name}
             </ALbl>
           </g>
@@ -62,7 +62,7 @@ export function DhcpLoop(_: AmbientSceneProps) {
         <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.03;0.93;1" dur={`${DUR}s`} repeatCount="indefinite" />
         <animate attributeName="width" values="0;0;200;200" keyTimes="0;0.54;0.92;1" dur={`${DUR}s`} repeatCount="indefinite" />
       </rect>
-      <ALbl x={360} y={252} size={10.5} fill="var(--ink-2)">
+      <ALbl x={360} y={252} size={12} fill="var(--ink-2)">
         24h
       </ALbl>
 

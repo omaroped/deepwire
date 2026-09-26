@@ -234,7 +234,7 @@ function StepGoals({ labels: L }: { labels: RbCognitionLabels }) {
         <motion.g key={i} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: g.delay, ...EASE }} style={{ transformOrigin: `${px(g.c)}px ${py(g.r)}px` }}>
           <circle cx={px(g.c)} cy={py(g.r)} r={13} fill="none" stroke={AMBER} strokeWidth={2.2} strokeDasharray="4 3" />
           <circle cx={px(g.c)} cy={py(g.r)} r={5} fill={AMBER} />
-          <Lbl x={px(g.c)} y={py(g.r) - 24} size={10.5} fill={AMBER}>
+          <Lbl x={px(g.c)} y={py(g.r) - 24} size={12} fill={AMBER}>
             {g.label}
           </Lbl>
         </motion.g>
@@ -281,7 +281,7 @@ function StepAStar({ labels: L }: { labels: RbCognitionLabels }) {
         animate={{ opacity: 0.8 }}
         transition={{ delay: 0.3, duration: 0.5 }}
       />
-      <Lbl x={170} y={240} size={10.5} fill={AMBER}>
+      <Lbl x={170} y={240} size={12} fill={AMBER}>
         {L.heuristic}
       </Lbl>
       <Note x={118} y={280} w={120} title={L.astarChip} lines={[L.s3Note]} color={GREEN} />
@@ -327,7 +327,7 @@ function StepReflexes({ labels: L }: { labels: RbCognitionLabels }) {
         <Lbl x={310} y={392} size={12.5} weight={700} fill={VIOLET}>
           {L.planner}
         </Lbl>
-        <Lbl x={310} y={420} size={10.5} fill="var(--ink-2)">
+        <Lbl x={310} y={420} size={12} fill="var(--ink-2)">
           {L.slowChip}
         </Lbl>
         <path d="M 310 434 L 310 448" stroke={VIOLET} strokeWidth={1.6} strokeDasharray="3 4" />
@@ -336,7 +336,7 @@ function StepReflexes({ labels: L }: { labels: RbCognitionLabels }) {
         <Lbl x={670} y={392} size={12.5} weight={700} fill={DANGER}>
           {L.reactive}
         </Lbl>
-        <Lbl x={670} y={420} size={10.5} fill="var(--ink-2)">
+        <Lbl x={670} y={420} size={12} fill="var(--ink-2)">
           {L.fastChip}
         </Lbl>
         {/* the reflex arrow cutting across */}
@@ -413,11 +413,11 @@ function StepTree({ labels: L }: { labels: RbCognitionLabels }) {
         ].map((n, i) => (
           <motion.g key={n.cx} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.95 + i * 0.18, ...EASE }}>
             <rect x={n.cx - 65} y={306} width={130} height={64} rx={10} fill="var(--card)" stroke={n.c} strokeWidth={2} />
-            <Lbl x={n.cx} y={330} size={10.5} weight={700} anchor="middle" fill={n.c}>
+            <Lbl x={n.cx} y={330} size={12} weight={700} anchor="middle" fill={n.c}>
               {n.title}
             
             </Lbl>
-            <Lbl x={n.cx} y={350} size={9.5} anchor="middle" fill="var(--ink-2)">
+            <Lbl x={n.cx} y={350} size={12} anchor="middle" fill="var(--ink-2)">
               {n.sub}
             
             </Lbl>
@@ -429,11 +429,11 @@ function StepTree({ labels: L }: { labels: RbCognitionLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.4 }}>
         <line x1={640} y1={284} x2={640} y2={306} stroke="var(--ink-3)" strokeWidth={1.6} />
         <rect x={575} y={306} width={130} height={64} rx={10} fill="var(--card)" stroke={DANGER} strokeWidth={2} />
-        <Lbl x={640} y={330} size={10.5} weight={700} anchor="middle" fill={DANGER}>
+        <Lbl x={640} y={330} size={12} weight={700} anchor="middle" fill={DANGER}>
           {L.actStop}
         
             </Lbl>
-        <Lbl x={640} y={350} size={9.5} anchor="middle" fill="var(--ink-2)">
+        <Lbl x={640} y={350} size={12} anchor="middle" fill="var(--ink-2)">
           {L.action}
         
             </Lbl>
@@ -450,7 +450,7 @@ function StepTree({ labels: L }: { labels: RbCognitionLabels }) {
         animate={{ opacity: 0.8 }}
         transition={{ delay: 1.5, duration: 0.5 }}
       />
-      <Lbl x={428} y={446} size={10.5} fill={DANGER}>
+      <Lbl x={428} y={446} size={12} fill={DANGER}>
         {L.onFail}
       </Lbl>
     </motion.g>

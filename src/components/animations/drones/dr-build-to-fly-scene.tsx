@@ -199,7 +199,7 @@ function StepArchitecture({ labels }: { labels: Record<string, string> }) {
       {/* four ESC chips */}
       {[0, 1, 2, 3].map((i) => (
         <g key={i}>
-          <Chip x={450 + i * 46} y={150} label={`ESC${i + 1}`} color="var(--net-amber)" fontSize={10.5} h={24} w={42} />
+          <Chip x={450 + i * 46} y={150} label={`ESC${i + 1}`} color="var(--net-amber)" fontSize={12} h={24} w={42} />
           <Wire d={`M ${450 + i * 46} 166 L ${450 + i * 46} 196`} color="var(--net-amber)" width={1.8} />
           <circle cx={450 + i * 46} cy={212} r={13} fill="var(--card)" stroke="var(--net-amber)" strokeWidth={1.8} />
           <line x1={450 + i * 46 - 9} y1={212} x2={450 + i * 46 + 9} y2={212} stroke="var(--net-amber)" strokeWidth={2} />
@@ -212,7 +212,7 @@ function StepArchitecture({ labels }: { labels: Record<string, string> }) {
       <Lbl x={445} y={260} size={15} weight={700} fill="var(--mod-drones-text)">
         {labels.fc}
       </Lbl>
-      <Lbl x={445} y={280} size={10.5} fill="var(--ink-3)">
+      <Lbl x={445} y={280} size={12} fill="var(--ink-3)">
         Pixhawk
       </Lbl>
       {/* ESC signal lines from FC */}

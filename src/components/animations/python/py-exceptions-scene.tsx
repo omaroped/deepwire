@@ -73,7 +73,7 @@ function StepHalt({ labels: L }: { labels: PyExceptionsLabels }) {
         ].map((s, i) => (
           <motion.g key={s.t} initial={{ opacity: 0 }} animate={{ opacity: s.ok === null ? 0.4 : 1 }} transition={{ delay: 0.7 + i * 0.3, duration: 0.3 }}>
             <circle cx={s.x} cy={216} r={5} fill={s.ok === true ? GREEN : s.ok === false ? DANGER : "var(--ink-3)"} />
-            <Lbl x={s.x} y={248} size={10} fill={s.ok === false ? DANGER : "var(--ink-3)"}>
+            <Lbl x={s.x} y={248} size={12} fill={s.ok === false ? DANGER : "var(--ink-3)"}>
               {s.t}
             </Lbl>
           </motion.g>
@@ -140,7 +140,7 @@ function StepNet({ labels: L }: { labels: PyExceptionsLabels }) {
         {/* the falling error ball */}
         <motion.g initial={{ y: 0, opacity: 0 }} animate={{ y: [0, 96], opacity: [0, 1, 1] }} transition={{ delay: 1.0, duration: 1.1, times: [0, 0.2, 1], ease: "easeIn" }}>
           <circle cx={340} cy={336} r={15} fill={DANGER} />
-          <Lbl x={340} y={337} size={8.5} weight={800} anchor="middle" fill="var(--card)">
+          <Lbl x={340} y={337} size={12} weight={800} anchor="middle" fill="var(--card)">
             Err
           
             </Lbl>
@@ -165,7 +165,7 @@ function StepNet({ labels: L }: { labels: PyExceptionsLabels }) {
         ].map(([nx, ny], i) => (
           <line key={i} x1={270} y1={452} x2={nx} y2={ny} stroke={GREEN} strokeWidth={1} opacity={0.5} />
         ))}
-        <Lbl x={340} y={478} size={10.5} fill={GREEN}>
+        <Lbl x={340} y={478} size={12} fill={GREEN}>
           {L.theNet} · except
         </Lbl>
         {/* the recovered program line on the right */}
@@ -175,7 +175,7 @@ function StepNet({ labels: L }: { labels: PyExceptionsLabels }) {
             n = 0
           </Lbl>
           <Check x={645} y={384} size={18} color={GREEN} />
-          <Lbl x={645} y={410} size={10.5} fill={GREEN}>
+          <Lbl x={645} y={410} size={12} fill={GREEN}>
             {L.programContinues}
           </Lbl>
         </motion.g>
@@ -214,14 +214,14 @@ function StepTypes({ labels: L }: { labels: PyExceptionsLabels }) {
           
             </Lbl>
           {/* the except clause */}
-          <Lbl x={660} y={t.y + 2} size={10.5} anchor="start" fill={t.c}>
+          <Lbl x={660} y={t.y + 2} size={12} anchor="start" fill={t.c}>
             except {t.name.split("Error")[0]}…
           
             </Lbl>
         </motion.g>
       ))}
 
-      <Chip x={790} y={150} label={L.specificType} color={ACC} fontSize={10.5} h={24} w={140} />
+      <Chip x={790} y={150} label={L.specificType} color={ACC} fontSize={12} h={24} w={140} />
     </motion.g>
   );
 }
@@ -244,7 +244,7 @@ function StepElseFinally({ labels: L }: { labels: PyExceptionsLabels }) {
           n = int(input())
         
             </Lbl>
-        <Lbl x={270} y={266} size={10.5} anchor="middle" fill="var(--ink-2)">
+        <Lbl x={270} y={266} size={12} anchor="middle" fill="var(--ink-2)">
           risky work
         
             </Lbl>
@@ -253,7 +253,7 @@ function StepElseFinally({ labels: L }: { labels: PyExceptionsLabels }) {
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.5 }}>
           <path d="M 376 210 C 420 210 430 210 470 210" fill="none" stroke={GREEN} strokeWidth={2.2} />
           <path d="M 482 210 L 468 203 L 468 217 Z" fill={GREEN} />
-          <Lbl x={428} y={190} size={10} fill={GREEN}>
+          <Lbl x={428} y={190} size={12} fill={GREEN}>
             success ✓
           </Lbl>
         </motion.g>
@@ -271,7 +271,7 @@ function StepElseFinally({ labels: L }: { labels: PyExceptionsLabels }) {
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.5 }}>
           <path d="M 376 290 C 420 310 440 330 480 346" fill="none" stroke={DANGER} strokeWidth={2.2} strokeDasharray="6 4" />
           <path d="M 492 352 L 476 348 L 484 336 Z" fill={DANGER} />
-          <Lbl x={430} y={322} size={10} fill={DANGER}>
+          <Lbl x={430} y={322} size={12} fill={DANGER}>
             error ✗
           </Lbl>
         </motion.g>
@@ -385,11 +385,11 @@ function StepRaise({ labels: L }: { labels: PyExceptionsLabels }) {
         {/* the received error above */}
         <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.8, ...EASE }}>
           <rect x={610} y={330} width={180} height={60} rx={10} fill="var(--card)" stroke={DANGER} strokeWidth={2} />
-          <Lbl x={700} y={352} size={10.5} weight={700} anchor="middle" fill={DANGER}>
+          <Lbl x={700} y={352} size={12} weight={700} anchor="middle" fill={DANGER}>
             {L.valueError}
           
             </Lbl>
-          <Lbl x={700} y={374} size={10} anchor="middle" fill="var(--ink-2)">
+          <Lbl x={700} y={374} size={12} anchor="middle" fill="var(--ink-2)">
             &quot;عمر مستحيل&quot;
           
             </Lbl>

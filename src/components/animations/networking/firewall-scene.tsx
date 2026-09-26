@@ -153,7 +153,7 @@ function StepRules({ labels }: { labels: FirewallLabels }) {
 
       {/* rule 1 checked — no match; rule 2 matches → passes */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1, duration: 0.3 }}>
-        <Lbl x={206} y={218} size={10.5} fill="var(--ink-2)" anchor="end">
+        <Lbl x={206} y={218} size={12} fill="var(--ink-2)" anchor="end">
           {labels.noMatch}
         </Lbl>
       </motion.g>
@@ -261,7 +261,7 @@ function StepStateful({ labels }: { labels: FirewallLabels }) {
         <path d="M 800 430 C 700 448 620 448 560 434" fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray="5 6" />
         <Chip x={740} y={460} label={labels.fakeReply} color={AMBER} fontSize={11} h={24} />
         <Cross x={546} y={428} size={16} color={DANGER} />
-        <Lbl x={480} y={428} size={10.5} fill={DANGER}>
+        <Lbl x={480} y={428} size={12} fill={DANGER}>
           {labels.stoppedAtThreshold}
         </Lbl>
       </motion.g>

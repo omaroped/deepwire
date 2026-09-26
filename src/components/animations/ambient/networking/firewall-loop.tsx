@@ -36,8 +36,8 @@ const PKTS = [
 export function FirewallLoop(_: AmbientSceneProps) {
   return (
     <Amb title="حزم تصل جدار الحماية: المطابق للقائمة البيضاء يعبر والباقي يسقط في سلّة المنع">
-      <AChip x={90} y={44} label="ALLOW :443" color={GREEN} fontSize={10} />
-      <AChip x={392} y={44} label="deny default" color={DANGER} fontSize={10} />
+      <AChip x={90} y={44} label="ALLOW :443" color={GREEN} fontSize={12} />
+      <AChip x={392} y={44} label="deny default" color={DANGER} fontSize={12} />
 
       {/* the wall */}
       <g>
@@ -45,7 +45,7 @@ export function FirewallLoop(_: AmbientSceneProps) {
         {[0, 1, 2, 3, 4].map((r) => (
           <line key={r} x1={WALL_X - 10} y1={70 + r * 26} x2={WALL_X + 10} y2={70 + r * 26} stroke={DANGER} strokeWidth={1} opacity={0.5} />
         ))}
-        <ALbl x={WALL_X} y={218} size={10.5} fill={DANGER}>
+        <ALbl x={WALL_X} y={218} size={12} fill={DANGER}>
           FW
         </ALbl>
       </g>
@@ -53,7 +53,7 @@ export function FirewallLoop(_: AmbientSceneProps) {
       {/* LAN side */}
       <circle cx={56} cy={LANE_Y} r={9} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
       <circle cx={56} cy={LANE_Y} r={2.8} fill={CYAN} />
-      <ALbl x={56} y={158} size={10.5} fill="var(--ink-2)">
+      <ALbl x={56} y={158} size={12} fill="var(--ink-2)">
         LAN
       </ALbl>
 

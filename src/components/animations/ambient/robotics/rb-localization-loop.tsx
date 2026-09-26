@@ -45,7 +45,7 @@ export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
         <circle cx={TX - 4} cy={TY} r={1.8} fill={CYAN} />
         <circle cx={TX + 4} cy={TY} r={1.8} fill={CYAN} />
       </g>
-      <ALbl x={TX} y={TY + 40} size={9.5} fill="var(--ink-2)">
+      <ALbl x={TX} y={TY + 40} size={12} fill="var(--ink-2)">
         {ambText(lang, "الموقع الحقيقي", "true pose")}
       </ALbl>
 
@@ -77,13 +77,13 @@ export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
       {/* the two phase captions — alternating, causal with the cloud */}
       <g opacity={0}>
         <animate attributeName="opacity" values={scatterPulse.values} keyTimes={scatterPulse.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={120} y={252} size={9.5} fill={GREEN}>
+        <ALbl x={120} y={252} size={12} fill={GREEN}>
           {ambText(lang, "الحركة تبعثر", "motion scatters")}
         </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={convergePulse.values} keyTimes={convergePulse.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={360} y={252} size={9.5} fill={VIOLET}>
+        <ALbl x={360} y={252} size={12} fill={VIOLET}>
           {ambText(lang, "الاستشعار يقرّب", "sensing converges")}
         </ALbl>
       </g>

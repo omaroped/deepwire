@@ -183,7 +183,7 @@ function StepFloat({ labels: L }: { labels: PyTypesLabels }) {
             0.30000000000000004
           
             </Lbl>
-          <Lbl x={780} y={336} size={10.5} fill={DANGER}>
+          <Lbl x={780} y={336} size={12} fill={DANGER}>
             {L.unexpectedTail}
           </Lbl>
         </motion.g>
@@ -223,7 +223,7 @@ function StepStr({ labels: L }: { labels: PyTypesLabels }) {
         {chars.map((c, i) => (
           <motion.g key={i} initial={{ opacity: 0 }} animate={{ opacity: 0.85 }} transition={{ delay: 0.9 + i * 0.14, duration: 0.3 }}>
             <line x1={351 + i * 62} y1={266} x2={351 + i * 62} y2={274} stroke="var(--ink-3)" strokeWidth={1.2} />
-            <Lbl x={351 + i * 62} y={284} size={8.5} anchor="middle" baseline="alphabetic" fill="var(--ink-2)">
+            <Lbl x={351 + i * 62} y={284} size={12} anchor="middle" baseline="alphabetic" fill="var(--ink-2)">
               {`U+0${c.charCodeAt(0).toString(16).toUpperCase()}`}
             
             </Lbl>
@@ -290,7 +290,7 @@ function StepDynamic({ labels: L }: { labels: PyTypesLabels }) {
           x
         
             </Lbl>
-        <Lbl x={480} y={196} size={10.5} fill={VIOLET}>
+        <Lbl x={480} y={196} size={12} fill={VIOLET}>
           {L.nameFlips}
         </Lbl>
       </motion.g>

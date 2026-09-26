@@ -33,8 +33,8 @@ export function SubnettingLoop(_: AmbientSceneProps) {
   const tick2 = pulseAnim(0.62, 0.02, 0.08, 0.9);
   return (
     <Amb title="قناع الشبكة ينزلق من /24 إلى /26 فتنقسم مساحة العناوين إلى أربعة أحياء">
-      <AChip x={90} y={40} label="/24 · 256" color="var(--ink-3)" fontSize={10.5} />
-      <AChip x={392} y={40} label="/26" color="var(--net-green)" fontSize={10.5} />
+      <AChip x={90} y={40} label="/24 · 256" color="var(--ink-3)" fontSize={12} />
+      <AChip x={392} y={40} label="/26" color="var(--net-green)" fontSize={12} />
 
       {/* the 32-bit bar */}
       {Array.from({ length: 32 }).map((_, i) => (
@@ -117,7 +117,7 @@ export function SubnettingLoop(_: AmbientSceneProps) {
       <ALbl x={340} y={226} size={11} fill="var(--ink-2)">
         ×4 ÷4
       </ALbl>
-      <ALbl x={110} y={254} size={10.5} fill="var(--ink-2)">
+      <ALbl x={110} y={254} size={12} fill="var(--ink-2)">
         62 usable / 64
       </ALbl>
     </Amb>

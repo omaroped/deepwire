@@ -54,7 +54,7 @@ export function PySetsLoop(_: AmbientSceneProps) {
           <g opacity={0.85}>
             <circle cx={cx(0, side as 1 | -1) + side * 26} cy={Y - 22} r={11} fill="var(--card)" stroke={side === 1 ? CYAN : VIOLET} strokeWidth={1.4} />
             <animate attributeName="cx" values={`${cx(0, side as 1 | -1) + side * 26};${cx(0.35, side as 1 | -1) + side * 26};${cx(0.55, side as 1 | -1) + side * 26};${cx(0.85, side as 1 | -1) + side * 26};${cx(1, side as 1 | -1) + side * 26}`} keyTimes="0;0.35;0.55;0.85;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" />
-            <ALbl x={cx(0, side as 1 | -1) + side * 26} y={Y - 21} size={9.5} fill={side === 1 ? CYAN : VIOLET}>
+            <ALbl x={cx(0, side as 1 | -1) + side * 26} y={Y - 21} size={12} fill={side === 1 ? CYAN : VIOLET}>
               {side === 1 ? "1" : "4"}
             </ALbl>
             <animate attributeName="x" values={`${cx(0, side as 1 | -1) + side * 26};${cx(0.35, side as 1 | -1) + side * 26};${cx(0.55, side as 1 | -1) + side * 26};${cx(0.85, side as 1 | -1) + side * 26};${cx(1, side as 1 | -1) + side * 26}`} keyTimes="0;0.35;0.55;0.85;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" />
@@ -66,7 +66,7 @@ export function PySetsLoop(_: AmbientSceneProps) {
       <g opacity={0}>
         <animate attributeName="opacity" values={unionPulse.values} keyTimes={unionPulse.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <ellipse cx={240} cy={Y} rx={78} ry={R} fill={AMBER} opacity={0.18} />
-        <ALbl x={240} y={Y + 44} size={9.5} fill={AMBER}>
+        <ALbl x={240} y={Y + 44} size={12} fill={AMBER}>
           union |
         </ALbl>
       </g>
@@ -74,13 +74,13 @@ export function PySetsLoop(_: AmbientSceneProps) {
       {/* phase captions */}
       <g opacity={0}>
         <animate attributeName="opacity" values={lensPulse.values} keyTimes={lensPulse.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={130} y={236} size={9.5} fill={GREEN}>
+        <ALbl x={130} y={236} size={12} fill={GREEN}>
           s1 &amp; s2 = {`{3}`}
         </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={unionPulse.values} keyTimes={unionPulse.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={350} y={236} size={9.5} fill={AMBER}>
+        <ALbl x={350} y={236} size={12} fill={AMBER}>
           s1 | s2 = {`{1, 3, 4}`}
         </ALbl>
       </g>

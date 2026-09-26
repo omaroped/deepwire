@@ -152,7 +152,7 @@ function StepFiveEyes({ labels: L }: { labels: RbPerceptionLabels }) {
         <line x1={200} y1={464} x2={200} y2={476} stroke="var(--ink-3)" strokeWidth={2} />
         <rect x={400} y={446} width={44} height={24} rx={4} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1.6} />
         <circle cx={620} cy={458} r={12} fill={AMBER} opacity={0.5} />
-        <Lbl x={320} y={456} size={9.5} fill="var(--ink-2)">
+        <Lbl x={320} y={456} size={12} fill="var(--ink-2)">
           {L.oneWorld}
         </Lbl>
       </motion.g>
@@ -247,7 +247,7 @@ function StepNoise({ labels: L }: { labels: RbPerceptionLabels }) {
         {pts1.map((p, i) => (
           <circle key={i} cx={p.x} cy={p.y} r={3} fill={CYAN} opacity={0.85} />
         ))}
-        <Chip x={280} y={200} label={L.firstMeasure} color={CYAN} fontSize={10.5} h={24} w={140} />
+        <Chip x={280} y={200} label={L.firstMeasure} color={CYAN} fontSize={12} h={24} w={140} />
         <line x1={344} y1={214} x2={372} y2={236} stroke={CYAN} strokeWidth={1.2} strokeDasharray="3 3" />
       </motion.g>
 
@@ -256,7 +256,7 @@ function StepNoise({ labels: L }: { labels: RbPerceptionLabels }) {
         {pts2.map((p, i) => (
           <circle key={i} cx={p.x} cy={p.y} r={3} fill={PINK} opacity={0.85} />
         ))}
-        <Chip x={590} y={200} label={L.secondMeasure} color={PINK} fontSize={10.5} h={24} w={140} />
+        <Chip x={590} y={200} label={L.secondMeasure} color={PINK} fontSize={12} h={24} w={140} />
         <line x1={526} y1={214} x2={498} y2={236} stroke={PINK} strokeWidth={1.2} strokeDasharray="3 3" />
       </motion.g>
 
@@ -308,7 +308,7 @@ function StepFusion({ labels: L }: { labels: RbPerceptionLabels }) {
         {before.map((p, i) => (
           <circle key={i} cx={p.x} cy={p.y} r={3} fill={i % 3 === 0 ? PINK : i % 3 === 1 ? CYAN : VIOLET} opacity={0.7} />
         ))}
-        <Lbl x={280} y={180} size={10.5} fill="var(--ink-2)">
+        <Lbl x={280} y={180} size={12} fill="var(--ink-2)">
           {L.rawCloud}
         </Lbl>
       </motion.g>
@@ -333,7 +333,7 @@ function StepFusion({ labels: L }: { labels: RbPerceptionLabels }) {
         </Lbl>
         <rect x={690} y={244} width={140} height={14} rx={7} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.2} />
         <motion.rect initial={{ width: 132 }} animate={{ width: 28 }} transition={{ delay: 1.5, duration: 1.1, ease: "easeOut" }} x={692} y={246} height={10} rx={5} fill={GREEN} />
-        <Lbl x={760} y={296} size={10.5} fill={GREEN}>
+        <Lbl x={760} y={296} size={12} fill={GREEN}>
           {L.kalman}
         </Lbl>
       </motion.g>
@@ -375,7 +375,7 @@ function StepLandmarks({ labels: L }: { labels: RbPerceptionLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.5 }}>
         <path d="M 470 315 L 510 315" stroke={ACC} strokeWidth={2.4} />
         <path d="M 522 315 L 508 308 L 508 322 Z" fill={ACC} />
-        <Lbl x={496} y={298} size={10} fill={AMBER}>
+        <Lbl x={496} y={298} size={12} fill={AMBER}>
           {L.features}
         </Lbl>
       </motion.g>
@@ -385,15 +385,15 @@ function StepLandmarks({ labels: L }: { labels: RbPerceptionLabels }) {
         <rect x={530} y={160} width={330} height={310} rx={14} fill="var(--card)" stroke={ACC} strokeWidth={2} />
         {/* golden features */}
         <line x1={570} y1={230} x2={790} y2={230} stroke={AMBER} strokeWidth={3} />
-        <Chip x={680} y={252} label={L.wallLine} color={AMBER} fontSize={10} h={22} w={110} />
+        <Chip x={680} y={252} label={L.wallLine} color={AMBER} fontSize={12} h={22} w={110} />
         <line x1={570} y1={230} x2={570} y2={420} stroke={AMBER} strokeWidth={3} />
         <circle cx={570} cy={230} r={7} fill="none" stroke={AMBER} strokeWidth={2.4} />
-        <Chip x={618} y={330} label={L.corner} color={AMBER} fontSize={10} h={22} w={95} />
+        <Chip x={618} y={330} label={L.corner} color={AMBER} fontSize={12} h={22} w={95} />
         {/* the door edge */}
         <line x1={820} y1={296} x2={820} y2={354} stroke={AMBER} strokeWidth={3} />
         <line x1={806} y1={296} x2={834} y2={296} stroke={AMBER} strokeWidth={2} />
         <line x1={806} y1={354} x2={834} y2={354} stroke={AMBER} strokeWidth={2} />
-        <Chip x={770} y={382} label={L.doorEdge} color={AMBER} fontSize={10} h={22} w={110} />
+        <Chip x={770} y={382} label={L.doorEdge} color={AMBER} fontSize={12} h={22} w={110} />
         <Lbl x={695} y={446} size={11.5} fill="var(--ink-2)">
           {L.compactWorld}
         </Lbl>

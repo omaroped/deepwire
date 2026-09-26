@@ -73,12 +73,12 @@ function StepOne({ labels: L }: { labels: RbScalingLabels }) {
         {/* two nodes on the computer */}
         <rect x={540} y={262} width={190} height={86} rx={12} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1.8} />
         <rect x={560} y={278} width={70} height={52} rx={8} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
-        <Lbl x={595} y={306} size={10.5} weight={700} anchor="middle" fill={CYAN}>
+        <Lbl x={595} y={306} size={12} weight={700} anchor="middle" fill={CYAN}>
           node A
         
             </Lbl>
         <rect x={644} y={278} width={70} height={52} rx={8} fill="var(--card)" stroke={VIOLET} strokeWidth={1.8} />
-        <Lbl x={679} y={306} size={10.5} weight={700} anchor="middle" fill={VIOLET}>
+        <Lbl x={679} y={306} size={12} weight={700} anchor="middle" fill={VIOLET}>
           node B
         
             </Lbl>
@@ -90,7 +90,7 @@ function StepOne({ labels: L }: { labels: RbScalingLabels }) {
           <animateMotion dur="3.4s" repeatCount="indefinite" path="M 560 318 C 500 322 470 316 420 308" />
         </circle>
         <Chip x={250} y={200} label={L.oneRobotChip} color={GREEN} fontSize={11.5} h={26} w={110} />
-        <Lbl x={635} y={252} size={10.5} fill="var(--ink-2)">
+        <Lbl x={635} y={252} size={12} fill="var(--ink-2)">
           {L.twoNodes}
         </Lbl>
         <Lbl x={480} y={414} size={12} fill={GREEN}>
@@ -135,7 +135,7 @@ function StepThousand({ labels: L }: { labels: RbScalingLabels }) {
             transition={{ delay: 0.4 + (i / 84) * 1.4, duration: 0.18 }}
           />
         ))}
-        <Chip x={240} y={428} label={`${L.robotsCount}: 84`} color={ACC} fontSize={10.5} h={24} w={130} />
+        <Chip x={240} y={428} label={`${L.robotsCount}: 84`} color={ACC} fontSize={12} h={24} w={130} />
       </motion.g>
 
       {/* the quadratic meter */}
@@ -246,7 +246,7 @@ function StepBandwidth({ labels: L }: { labels: RbScalingLabels }) {
         {cols.slice(0, 3).map((c, i) => (
           <motion.g key={c.x} initial={{ opacity: 0, scaleY: 0.5 }} animate={{ opacity: 1, scaleY: 1 }} transition={{ delay: 0.5 + i * 0.2, ...EASE }} style={{ transformOrigin: `${c.x}px 420px` }}>
             <rect x={c.x - c.w / 2} y={420 - (150 + i * 30)} width={c.w} height={150 + i * 30} rx={6} fill={DANGER} opacity={0.18} stroke={DANGER} strokeWidth={1.6} />
-            <Lbl x={c.x} y={436} size={9.5} anchor="middle" baseline="alphabetic" fill="var(--ink-2)">
+            <Lbl x={c.x} y={436} size={12} anchor="middle" baseline="alphabetic" fill="var(--ink-2)">
               {`${(1.2 + i * 0.4).toFixed(1)} MB`}
             
             </Lbl>
@@ -259,7 +259,7 @@ function StepBandwidth({ labels: L }: { labels: RbScalingLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.5 }}>
         <path d="M 460 330 L 520 330" stroke="var(--ink-3)" strokeWidth={22} strokeLinecap="round" opacity={0.25} />
         <path d="M 460 330 L 520 330" stroke={DANGER} strokeWidth={4} strokeLinecap="round" strokeDasharray="3 12" />
-        <Lbl x={490} y={372} size={10.5} fill={DANGER}>
+        <Lbl x={490} y={372} size={12} fill={DANGER}>
           {L.bandwidthChoke}
         </Lbl>
       </motion.g>
@@ -273,7 +273,7 @@ function StepBandwidth({ labels: L }: { labels: RbScalingLabels }) {
         {cols.slice(3).map((c, i) => (
           <motion.g key={c.x} initial={{ opacity: 0, scaleY: 0.5 }} animate={{ opacity: 1, scaleY: 1 }} transition={{ delay: 1.3 + i * 0.2, ...EASE }} style={{ transformOrigin: `${c.x}px 420px` }}>
             <rect x={c.x - c.w / 2} y={420 - (44 + i * 10)} width={c.w} height={44 + i * 10} rx={5} fill={GREEN} opacity={0.25} stroke={GREEN} strokeWidth={1.6} />
-            <Lbl x={c.x} y={436} size={9.5} anchor="middle" baseline="alphabetic" fill="var(--ink-2)">
+            <Lbl x={c.x} y={436} size={12} anchor="middle" baseline="alphabetic" fill="var(--ink-2)">
               {`${28 + i * 8} KB`}
             
             </Lbl>
@@ -306,7 +306,7 @@ function StepCoordinator({ labels: L }: { labels: RbScalingLabels }) {
         <Lbl x={512} y={324} size={11} weight={700} fill={VIOLET}>
           {L.coordinator}
         </Lbl>
-        <Lbl x={512} y={344} size={9.5} fill="var(--ink-2)">
+        <Lbl x={512} y={344} size={12} fill="var(--ink-2)">
           1 × {L.bottleneck}
         </Lbl>
       </motion.g>
@@ -327,7 +327,7 @@ function StepCoordinator({ labels: L }: { labels: RbScalingLabels }) {
             transition={{ delay: 1.0 + i * 0.22, ...EASE }}
           />
         ))}
-        <Lbl x={300} y={362} size={10.5} fill={DANGER}>
+        <Lbl x={300} y={362} size={12} fill={DANGER}>
           {L.queueGrows}
         </Lbl>
       </motion.g>
@@ -342,8 +342,8 @@ function StepCoordinator({ labels: L }: { labels: RbScalingLabels }) {
 
       {/* waiting time badges */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2, duration: 0.5 }}>
-        <Chip x={740} y={200} label={`${L.queueGrows}: 3.2s`} color={AMBER} fontSize={10.5} h={24} w={150} />
-        <Chip x={740} y={236} label={`${L.queueGrows}: 9.8s`} color={DANGER} fontSize={10.5} h={24} w={150} />
+        <Chip x={740} y={200} label={`${L.queueGrows}: 3.2s`} color={AMBER} fontSize={12} h={24} w={150} />
+        <Chip x={740} y={236} label={`${L.queueGrows}: 9.8s`} color={DANGER} fontSize={12} h={24} w={150} />
       </motion.g>
 
       <Note x={180} y={180} w={200} title={L.bottleneck} lines={[L.s5Hint]} color={VIOLET} />

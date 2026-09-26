@@ -98,12 +98,12 @@ export function RbPerceptionLoop({ lang }: AmbientSceneProps) {
           {/* 5.5s tiles DUR=11 exactly (S294) — was 4s (44s LCM); 2.2s neighbour is legal, left alone */}
           <animate attributeName="opacity" values="0.55;1;0.55" dur="5.5s" repeatCount="indefinite" />
         </line>
-        <ALbl x={240} y={262} size={9.5} fill={GREEN}>
+        <ALbl x={240} y={262} size={12} fill={GREEN}>
           {ambText(lang, "العالم المدمج", "fused world")}
         </ALbl>
       </g>
 
-      <ALbl x={60} y={70} size={9.5} fill="var(--ink-2)">
+      <ALbl x={60} y={70} size={12} fill="var(--ink-2)">
         {ambText(lang, "مسح", "scan")}
       </ALbl>
     </Amb>

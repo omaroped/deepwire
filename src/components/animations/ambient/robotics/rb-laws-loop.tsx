@@ -30,7 +30,7 @@ export function RbLawsLoop({ lang }: AmbientSceneProps) {
   const push = pulseAnim(0.56, 0.04, 0.3, 0.95);
   return (
     <Amb title="Speedy orbiting the danger zone forever — two laws in equilibrium">
-      <AChip x={74} y={36} label={ambText(lang, "القانونان 2 و 3", "Law 2 · Law 3")} color={AMBER} fontSize={10} />
+      <AChip x={74} y={36} label={ambText(lang, "القانونان 2 و 3", "Law 2 · Law 3")} color={AMBER} fontSize={12} />
 
       {/* the orbit path */}
       <circle cx={CX} cy={CY} r={ORBIT_R} fill="none" stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="3 7" opacity={0.65} />
@@ -55,7 +55,7 @@ export function RbLawsLoop({ lang }: AmbientSceneProps) {
       })}
       {/* selenium crystal */}
       <path d={`M ${CX} ${CY - 9} L ${CX + 7} ${CY} L ${CX} ${CY + 9} L ${CX - 7} ${CY} Z`} fill="var(--card)" stroke={AMBER} strokeWidth={1.4} />
-      <ALbl x={CX} y={CY + 46} size={9.5} fill="var(--ink-2)">
+      <ALbl x={CX} y={CY + 46} size={12} fill="var(--ink-2)">
         Se
       </ALbl>
 
@@ -65,7 +65,7 @@ export function RbLawsLoop({ lang }: AmbientSceneProps) {
         <line x1={CX + ORBIT_R + 6} y1={CY - 44} x2={CX + ORBIT_R - 44} y2={CY - 12} />
         <path d={`M ${CX + ORBIT_R - 52} ${CY - 8} L ${CX + ORBIT_R - 42} ${CY - 20} L ${CX + ORBIT_R - 38} ${CY - 4} Z`} fill={GREEN} stroke="none" />
       </g>
-      <ALbl x={CX + ORBIT_R + 26} y={CY - 58} size={10} fill={GREEN}>
+      <ALbl x={CX + ORBIT_R + 26} y={CY - 58} size={12} fill={GREEN}>
         {ambText(lang, "القانون 2", "Law 2")}
       </ALbl>
 
@@ -75,7 +75,7 @@ export function RbLawsLoop({ lang }: AmbientSceneProps) {
         <line x1={CX - ORBIT_R - 6} y1={CY + 44} x2={CX - ORBIT_R - 44} y2={CY + 62} />
         <path d={`M ${CX - ORBIT_R - 52} ${CY + 66} L ${CX - ORBIT_R - 40} ${CY + 58} L ${CX - ORBIT_R - 42} ${CY + 74} Z`} fill={DANGER} stroke="none" />
       </g>
-      <ALbl x={CX - ORBIT_R - 30} y={CY + 84} size={10} fill={DANGER}>
+      <ALbl x={CX - ORBIT_R - 30} y={CY + 84} size={12} fill={DANGER}>
         {ambText(lang, "القانون 3", "Law 3")}
       </ALbl>
 
@@ -91,7 +91,7 @@ export function RbLawsLoop({ lang }: AmbientSceneProps) {
         </g>
       </g>
 
-      <ALbl x={CX} y={236} size={9.5} fill="var(--ink-2)">
+      <ALbl x={CX} y={236} size={12} fill="var(--ink-2)">
         {ambText(lang, "مدار التوازن", "equilibrium orbit")}
       </ALbl>
     </Amb>

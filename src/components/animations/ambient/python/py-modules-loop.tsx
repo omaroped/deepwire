@@ -50,7 +50,7 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
           <rect key={s} x={CRATE.x - 48} y={CRATE.y - 12 + i * 22} width={96} height={17} rx={5} fill="var(--panel)" stroke={GREEN} strokeWidth={1.1} />
         ))}
         {SYMBOLS.map((s, i) => (
-          <ALbl key={`t${s}`} x={CRATE.x} y={CRATE.y - 3.5 + i * 22} size={9} fill={GREEN}>
+          <ALbl key={`t${s}`} x={CRATE.x} y={CRATE.y - 3.5 + i * 22} size={12} fill={GREEN}>
             {s}
           </ALbl>
         ))}
@@ -59,7 +59,7 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
       {/* the import gate */}
       <g>
         <rect x={GATE.x - 18} y={GATE.y - 34} width={36} height={68} rx={9} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <ALbl x={GATE.x} y={GATE.y - 48} size={9} fill={AMBER}>
+        <ALbl x={GATE.x} y={GATE.y - 48} size={12} fill={AMBER}>
           import
         </ALbl>
       </g>
@@ -67,7 +67,7 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
       {/* the program shelf */}
       <g>
         <rect x={SHELF.x - 44} y={SHELF.y - 8} width={112} height={180} rx={12} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
-        <ALbl x={SHELF.x + 12} y={SHELF.y + 8} size={9.5} fill={CYAN}>
+        <ALbl x={SHELF.x + 12} y={SHELF.y + 8} size={12} fill={CYAN}>
           {ambText(lang, "البرنامج", "program")}
         </ALbl>
         {SYMBOLS.map((s, i) => (
@@ -80,7 +80,7 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
           return (
             <g key={`shl${s}`} opacity={0}>
               <animate attributeName="opacity" values={h.values} keyTimes={h.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-              <ALbl x={SHELF.x + 12} y={SHELF.y + 47 + i * 46} size={8.5} fill={GREEN}>
+              <ALbl x={SHELF.x + 12} y={SHELF.y + 47 + i * 46} size={12} fill={GREEN}>
                 math.{s.replace("()", "")}
               </ALbl>
             </g>
@@ -95,7 +95,7 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
         return (
           <g key={`fly${s}`}>
             <rect x={-26} y={-10} width={52} height={20} rx={6} fill="var(--card)" stroke={GREEN} strokeWidth={1.6} />
-            <ALbl x={0} y={0.5} size={9.5} fill={GREEN}>
+            <ALbl x={0} y={0.5} size={12} fill={GREEN}>
               {s}
             </ALbl>
             <animate attributeName="opacity" values={`0;0;1;1;0;0`} keyTimes={`0;${t0.toFixed(4)};${(t0 + 0.01).toFixed(4)};${(t1 - 0.01).toFixed(4)};${t1.toFixed(4)};1`} dur={`${DUR}s`} repeatCount="indefinite" />
@@ -122,7 +122,7 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
         );
       })}
 
-      <ALbl x={240} y={252} size={9.5} fill="var(--ink-2)">
+      <ALbl x={240} y={252} size={12} fill="var(--ink-2)">
         {ambText(lang, "import math — الأسماء تعبر تحت سقف الوحدة", "import math — symbols cross namespaced")}
       </ALbl>
     </Amb>

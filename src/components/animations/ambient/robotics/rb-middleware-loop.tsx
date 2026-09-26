@@ -42,7 +42,7 @@ export function RbMiddlewareLoop({ lang }: AmbientSceneProps) {
       {/* the publisher node */}
       <g>
         <rect x={30} y={44} width={120} height={44} rx={10} fill="var(--card)" stroke={ACC} strokeWidth={1.8} />
-        <ALbl x={90} y={66} size={10.5} fill={ACC}>
+        <ALbl x={90} y={66} size={12} fill={ACC}>
           {ambText(lang, "ناشر", "publisher")}
         </ALbl>
         <line x1={90} y1={88} x2={90} y2={BUS_Y - 12} stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="3 4" />
@@ -50,7 +50,7 @@ export function RbMiddlewareLoop({ lang }: AmbientSceneProps) {
 
       {/* the bus */}
       <line x1={BUS_X1} y1={BUS_Y} x2={BUS_X2} y2={BUS_Y} stroke="var(--ink-3)" strokeWidth={2} />
-      <AChip x={180} y={106} label="/topic" color={ACC} fontSize={10} />
+      <AChip x={180} y={106} label="/topic" color={ACC} fontSize={12} />
       {/* message drop points */}
       {[tapA, tapB].map((x) => (
         <circle key={x} cx={x} cy={BUS_Y} r={3.4} fill="var(--ink-2)" />
@@ -64,7 +64,7 @@ export function RbMiddlewareLoop({ lang }: AmbientSceneProps) {
         <g key={s.label}>
           <line x1={s.x} y1={BUS_Y} x2={s.x} y2={196} stroke={s.c} strokeWidth={1.4} strokeDasharray="3 4" opacity={0.7} />
           <rect x={s.x - 42} y={196} width={84} height={36} rx={9} fill="var(--card)" stroke={s.c} strokeWidth={1.8} />
-          <ALbl x={s.x} y={214} size={10} fill={s.c}>
+          <ALbl x={s.x} y={214} size={12} fill={s.c}>
             {s.label}
           </ALbl>
         </g>
@@ -116,7 +116,7 @@ export function RbMiddlewareLoop({ lang }: AmbientSceneProps) {
         })
       )}
 
-      <ALbl x={240} y={256} size={9.5} fill="var(--ink-2)">
+      <ALbl x={240} y={256} size={12} fill="var(--ink-2)">
         {ambText(lang, "موضوع واحد يصل كل المشتركين", "one topic, every subscriber")}
       </ALbl>
     </Amb>

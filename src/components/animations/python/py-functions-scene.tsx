@@ -99,7 +99,7 @@ function StepDef({ labels: L }: { labels: PyFunctionsLabels }) {
         
             </Lbl>
         {/* the "defined, not executed" badge */}
-        <Chip x={760} y={175} label="def ≠ run" color={AMBER} fontSize={10.5} h={24} w={110} />
+        <Chip x={760} y={175} label="def ≠ run" color={AMBER} fontSize={12} h={24} w={110} />
       </motion.g>
 
       <Lbl x={480} y={452} size={12} fill="var(--ink-2)">
@@ -142,7 +142,7 @@ function StepCall({ labels: L }: { labels: PyFunctionsLabels }) {
         {/* the fresh stack frame inside */}
         <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.7, ...EASE }} style={{ transformOrigin: "520px 330px" }}>
           <rect x={460} y={296} width={150} height={68} rx={10} fill="var(--panel)" stroke={VIOLET} strokeWidth={2} />
-          <Lbl x={535} y={316} size={10} fill="var(--ink-2)">
+          <Lbl x={535} y={316} size={12} fill="var(--ink-2)">
             {L.frame}
           </Lbl>
           {/* stack-frame variable — code row (Q3.5 exemption) */}
@@ -203,7 +203,7 @@ function StepReturn({ labels: L }: { labels: PyFunctionsLabels }) {
             &quot;أهلًا سارة&quot;
           
             </Lbl>
-          <Lbl x={686} y={414} size={10.5} fill={GREEN}>
+          <Lbl x={686} y={414} size={12} fill={GREEN}>
             {L.result}
           </Lbl>
         </motion.g>
@@ -266,7 +266,7 @@ function StepScope({ labels: L }: { labels: PyFunctionsLabels }) {
           tea ✓ · count ✗
         
             </Lbl>
-        <Lbl x={290} y={414} size={10} fill="var(--ink-2)">
+        <Lbl x={290} y={414} size={12} fill="var(--ink-2)">
           count = 2
         </Lbl>
         {/* local */}
@@ -279,7 +279,7 @@ function StepScope({ labels: L }: { labels: PyFunctionsLabels }) {
           count = 2 · cups = 3
         
             </Lbl>
-        <Lbl x={670} y={414} size={10} fill={VIOLET}>
+        <Lbl x={670} y={414} size={12} fill={VIOLET}>
           {L.defaultValue}
         </Lbl>
         {/* the wall between scopes */}
@@ -316,7 +316,7 @@ function StepDoc({ labels: L }: { labels: PyFunctionsLabels }) {
             &quot;&quot;&quot;تحيّة قصيرة للضيف&quot;&quot;&quot;
           
             </Lbl>
-          <Lbl x={258} y={256} size={10.5} anchor="start" fill="var(--ink-2)">
+          <Lbl x={258} y={256} size={12} anchor="start" fill="var(--ink-2)">
             one purpose, one line, human words
           
             </Lbl>
@@ -345,7 +345,7 @@ function StepDoc({ labels: L }: { labels: PyFunctionsLabels }) {
         <Lbl x={790} y={226} size={11} fill={GREEN}>
           help(greet)
         </Lbl>
-        <Lbl x={790} y={258} size={10.5} anchor="middle" fill="var(--ink-2)">
+        <Lbl x={790} y={258} size={12} anchor="middle" fill="var(--ink-2)">
           &quot;تحيّة قصيرة للضيف&quot;
         
             </Lbl>

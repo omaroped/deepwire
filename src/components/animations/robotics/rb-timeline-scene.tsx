@@ -114,7 +114,7 @@ function Step1961({ labels: L }: { labels: RbTimelineLabels }) {
           animate={{ opacity: [0.35, 0.85, 0.35] }}
           transition={{ duration: 1.6, ease: "easeInOut" }} /* one-shot glow → hold (motion law: guided quiescence, D-022) */
         />
-        <Lbl x={446} y={400} size={10.5} fill={DANGER}>
+        <Lbl x={446} y={400} size={12} fill={DANGER}>
           {L.hydraulic}
         </Lbl>
         <Lbl x={620} y={240} size={11.5} fill="var(--ink-2)">
@@ -236,7 +236,7 @@ function Step1970s({ labels: L }: { labels: RbTimelineLabels }) {
         <circle cx={480} cy={330} r={22} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
         <path d="M 482 316 L 474 332 L 480 332 L 478 346 L 487 329 L 481 329 Z" fill={GREEN} />
       </motion.g>
-      <Lbl x={480} y={370} size={10.5} fill={GREEN}>
+      <Lbl x={480} y={370} size={12} fill={GREEN}>
         {L.electric}
       </Lbl>
     </motion.g>
@@ -339,7 +339,7 @@ function Step2002({ labels: L }: { labels: RbTimelineLabels }) {
         <rect x={140} y={190} width={510} height={290} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
         {/* sofa base (obstacle, top-left) */}
         <rect x={172} y={212} width={170} height={58} rx={10} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1.8} />
-        <Lbl x={257} y={242} size={10.5} fill="var(--ink-2)">
+        <Lbl x={257} y={242} size={12} fill="var(--ink-2)">
           {L.sofa}
         </Lbl>
         {/* round table (obstacle, top-right) */}
@@ -349,7 +349,7 @@ function Step2002({ labels: L }: { labels: RbTimelineLabels }) {
         <rect x={582} y={386} width={56} height={26} rx={6} fill="var(--card)" stroke={GREEN} strokeWidth={1.8} />
         <line x1={594} y1={392} x2={594} y2={406} stroke={GREEN} strokeWidth={1.6} />
         <line x1={626} y1={392} x2={626} y2={406} stroke={GREEN} strokeWidth={1.6} />
-        <Lbl x={610} y={432} size={10.5} fill={GREEN}>
+        <Lbl x={610} y={432} size={12} fill={GREEN}>
           {L.dock}
         </Lbl>
         {/* the survey zigzag — clears both obstacles, ends at the dock */}

@@ -70,7 +70,7 @@ export function PyTuplesLoop({ lang }: AmbientSceneProps) {
         <g key={`in${v}`} opacity={0}>
           <animate attributeName="opacity" values={`0;0;1;1;0;0`} keyTimes={`0;${(0.03 + i * 0.08).toFixed(4)};${(0.06 + i * 0.08).toFixed(4)};${(0.088 + i * 0.08).toFixed(4)};${(0.096 + i * 0.08).toFixed(4)};1`} dur={`${DUR}s`} repeatCount="indefinite" />
           <circle cx={0} cy={0} r={13} fill="var(--card)" stroke={CYAN} strokeWidth={1.6} />
-          <ALbl x={0} y={1} size={10.5} fill={CYAN}>
+          <ALbl x={0} y={1} size={12} fill={CYAN}>
             {v}
           </ALbl>
           <animateMotion
@@ -91,14 +91,14 @@ export function PyTuplesLoop({ lang }: AmbientSceneProps) {
           <g key={`out${nm}`}>
             {/* the name plate */}
             <rect x={TX - CW * 1.5 + i * CW - 6} y={TY + 58} width={CW + 4} height={30} rx={8} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.4} />
-            <ALbl x={TX - CW * 1.5 + i * CW + CW / 2 - 4} y={TY + 73} size={10.5} fill={VIOLET}>
+            <ALbl x={TX - CW * 1.5 + i * CW + CW / 2 - 4} y={TY + 73} size={12} fill={VIOLET}>
               {nm}
             </ALbl>
             {/* the hopping value */}
             <g opacity={0}>
               <animate attributeName="opacity" values={`0;0;1;1;0;0`} keyTimes={`0;${(0.72 + i * 0.04).toFixed(4)};${(0.76 + i * 0.04).toFixed(4)};${(0.86 + i * 0.02).toFixed(4)};${(0.9 + i * 0.02).toFixed(4)};1`} dur={`${DUR}s`} repeatCount="indefinite" />
               <circle cx={0} cy={0} r={12} fill="var(--card)" stroke={GREEN} strokeWidth={1.6} />
-              <ALbl x={0} y={1} size={10} fill={GREEN}>
+              <ALbl x={0} y={1} size={12} fill={GREEN}>
                 {["10", "20", "30"][i]}
               </ALbl>
               <animateMotion
@@ -117,24 +117,24 @@ export function PyTuplesLoop({ lang }: AmbientSceneProps) {
       {/* phase captions */}
       <g opacity={0}>
         <animate attributeName="opacity" values={packP.values} keyTimes={packP.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={80} y={70} size={9.5} fill={CYAN}>
+        <ALbl x={80} y={70} size={12} fill={CYAN}>
           {ambText(lang, "تعبئة", "pack")}
         </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={frozenP.values} keyTimes={frozenP.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={240} y={62} size={9.5} fill={ACC}>
+        <ALbl x={240} y={62} size={12} fill={ACC}>
           {ambText(lang, "مجمّد", "frozen")}
         </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={unpackP.values} keyTimes={unpackP.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={400} y={70} size={9.5} fill={GREEN}>
+        <ALbl x={400} y={70} size={12} fill={GREEN}>
           {ambText(lang, "تفريغ", "unpack")}
         </ALbl>
       </g>
 
-      <ALbl x={240} y={252} size={9.5} fill={AMBER}>
+      <ALbl x={240} y={252} size={12} fill={AMBER}>
         {ambText(lang, "تعبئة · تجميد · تفريغ", "pack → freeze → unpack")}
       </ALbl>
     </Amb>

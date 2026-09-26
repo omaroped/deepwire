@@ -86,7 +86,7 @@ export function RbScalingLoop({ lang }: AmbientSceneProps) {
         return (
           <g key={`c${n}`} opacity={0}>
             <animate attributeName="opacity" values={p.values} keyTimes={p.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-            <ALbl x={58} y={252} size={10} fill={n >= 5 ? DANGER : "var(--ink-2)"}>
+            <ALbl x={58} y={252} size={12} fill={n >= 5 ? DANGER : "var(--ink-2)"}>
               {ambText(lang, `عقد: ${n} · وصلات: ${linkCount(n)}`, `${n} nodes · ${linkCount(n)} links`)}
             </ALbl>
           </g>
@@ -108,7 +108,7 @@ export function RbScalingLoop({ lang }: AmbientSceneProps) {
         })}
         <g opacity={0}>
           <animate attributeName="opacity" values={`0;0;1;1;0`} keyTimes={`0;${HUB_AT};${(HUB_AT + 0.04).toFixed(4)};0.96;1`} dur={`${DUR}s`} repeatCount="indefinite" />
-          <ALbl x={410} y={252} size={10} fill={GREEN}>
+          <ALbl x={410} y={252} size={12} fill={GREEN}>
             {ambText(lang, "المركز: 6 وصلات", "hub: 6 links")}
           </ALbl>
         </g>
@@ -117,13 +117,13 @@ export function RbScalingLoop({ lang }: AmbientSceneProps) {
       {/* phase captions */}
       <g opacity={0}>
         <animate attributeName="opacity" values={pulseAnim(0.3, 0.02, 0.2, 1).values} keyTimes={pulseAnim(0.3, 0.02, 0.2, 1).keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={240} y={30} size={9.5} fill={DANGER}>
+        <ALbl x={240} y={30} size={12} fill={DANGER}>
           {ambText(lang, "الشبكة الكاملة تختنق", "full mesh chokes")}
         </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={pulseAnim(0.86, 0.02, 0.1, 1).values} keyTimes={pulseAnim(0.86, 0.02, 0.1, 1).keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={240} y={30} size={9.5} fill={GREEN}>
+        <ALbl x={240} y={30} size={12} fill={GREEN}>
           {ambText(lang, "النجمة تتنفس", "the star breathes")}
         </ALbl>
       </g>

@@ -138,7 +138,7 @@ function StepBlind({ labels: L }: { labels: RbSeeThinkActLabels }) {
         <rect x={150} y={190} width={660} height={270} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
         {/* the programmed path — a straight repeat */}
         <path d="M 200 410 L 770 410" fill="none" stroke={DANGER} strokeWidth={2} strokeDasharray="10 7" />
-        <Lbl x={330} y={388} size={10.5} fill={DANGER}>
+        <Lbl x={330} y={388} size={12} fill={DANGER}>
           {L.programmedPath}
         </Lbl>
         {/* the box in the way */}
@@ -197,7 +197,7 @@ function StepClosed({ labels: L, stepT }: { labels: RbSeeThinkActLabels; stepT: 
         <rect x={150} y={190} width={560} height={270} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
         {/* desired path */}
         <path d="M 200 400 C 320 340 480 300 660 286" fill="none" stroke={GREEN} strokeWidth={2.6} strokeDasharray="1 0" />
-        <Lbl x={600} y={258} size={10.5} fill={GREEN}>
+        <Lbl x={600} y={258} size={12} fill={GREEN}>
           {L.desiredPath}
         </Lbl>
         {/* actual path — deviating then converging as stepT advances */}
@@ -207,7 +207,7 @@ function StepClosed({ labels: L, stepT }: { labels: RbSeeThinkActLabels; stepT: 
           stroke={CYAN}
           strokeWidth={2.6}
         />
-        <Lbl x={300} y={452} size={10.5} fill={CYAN}>
+        <Lbl x={300} y={452} size={12} fill={CYAN}>
           {L.actualPath}
         </Lbl>
         {/* the error wedge between them */}
@@ -232,7 +232,7 @@ function StepClosed({ labels: L, stepT }: { labels: RbSeeThinkActLabels; stepT: 
           {`${(err * 100).toFixed(0)}%`}
         
             </Lbl>
-        <Chip x={825} y={372} label={L.correction} color={CYAN} fontSize={10.5} h={24} w={110} />
+        <Chip x={825} y={372} label={L.correction} color={CYAN} fontSize={12} h={24} w={110} />
       </motion.g>
 
       {/* the closed-loop note — anchored under the main panel */}

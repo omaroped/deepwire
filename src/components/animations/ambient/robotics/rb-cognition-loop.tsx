@@ -124,7 +124,7 @@ export function RbCognitionLoop({ lang }: AmbientSceneProps) {
 
       {/* the heuristic beacon */}
       <line x1={px(START.c)} y1={py(START.r)} x2={px(GOAL.c)} y2={py(GOAL.r)} stroke={AMBER} strokeWidth={1.2} strokeDasharray="4 6" opacity={0.55} />
-      <ALbl x={60} y={244} size={9.5} fill={AMBER}>
+      <ALbl x={60} y={244} size={12} fill={AMBER}>
         f = g + h
       </ALbl>
 
@@ -144,7 +144,7 @@ export function RbCognitionLoop({ lang }: AmbientSceneProps) {
         );
       })}
 
-      <ALbl x={300} y={244} size={9.5} fill={VIOLET}>
+      <ALbl x={300} y={244} size={12} fill={VIOLET}>
         {ambText(lang, "يضيء المسار", "the path lights up")}
       </ALbl>
     </Amb>

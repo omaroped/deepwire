@@ -64,7 +64,7 @@ export function PortsLoop(_: AmbientSceneProps) {
               <tspan fill={d.color} fontWeight={700}>
                 {d.port}
               </tspan>
-              <tspan fill="var(--ink-2)" fontSize={10.5}>
+              <tspan fill="var(--ink-2)" fontSize={12}>
                 {` ${d.svc}`}
               </tspan>
             </Lbl>

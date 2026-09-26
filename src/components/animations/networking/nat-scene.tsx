@@ -171,7 +171,7 @@ function StepInside({ labels }: { labels: NatLabels }) {
       {DEVICES.map((d, i) => (
         <motion.g key={d.key} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0 + i * 0.12, duration: 0.35 }}>
           <g opacity={0.55}>
-            <Chip x={470} y={GATE.y - 54 + i * 26} label={d.ip} color="var(--ink-3)" fontSize={10.5} h={20} />
+            <Chip x={470} y={GATE.y - 54 + i * 26} label={d.ip} color="var(--ink-3)" fontSize={12} h={20} />
             <line x1={418} y1={GATE.y - 54 + i * 26} x2={522} y2={GATE.y - 54 + i * 26} stroke="var(--danger)" strokeWidth={1.6} />
           </g>
         </motion.g>

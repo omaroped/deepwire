@@ -244,7 +244,7 @@ function StepDown({ labels }: { labels: OsiLabels }) {
       {/* ring tags L6..L1 at the right edge of each ring */}
       {rings.slice(1).map((r, idx) => (
         <motion.g key={`t-${r.k}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 + idx * 0.3, duration: 0.25 }}>
-          <Lbl x={r.x + r.w + 22} y={r.y + 12} size={10.5} fill={r.color}>
+          <Lbl x={r.x + r.w + 22} y={r.y + 12} size={12} fill={r.color}>
             {`L${7 - r.k}`}
           </Lbl>
         </motion.g>
@@ -296,7 +296,7 @@ function StepUp({ labels }: { labels: OsiLabels }) {
         <Lbl x={236} y={280} size={13.5} weight={700} fill={FLOOR_COLORS[0]}>
           {labels.bareMessage}
         </Lbl>
-        <Lbl x={236} y={300} size={10.5} fill="var(--ink-2)">
+        <Lbl x={236} y={300} size={12} fill="var(--ink-2)">
           {labels.asWritten}
         </Lbl>
         <Check x={340} y={266} size={16} color={FLOOR_COLORS[0]} />

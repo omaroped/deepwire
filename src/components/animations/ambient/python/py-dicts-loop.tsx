@@ -62,15 +62,15 @@ export function PyDictsLoop({ lang }: AmbientSceneProps) {
         <g key={d.k}>
           <rect x={DX} y={d.y - 20} width={DW} height={40} rx={8} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.6} />
           <rect x={DX + 8} y={d.y - 30} width={pillW[i]} height={20} rx={6} fill={VIOLET} />
-          <ALbl x={DX + 8 + pillW[i] / 2} y={d.y - 19.5} size={9} fill="var(--card)">
+          <ALbl x={DX + 8 + pillW[i] / 2} y={d.y - 19.5} size={12} fill="var(--card)">
             {d.k}
           </ALbl>
-          <ALbl x={DX + DW / 2} y={d.y + 6} size={10.5} fill="var(--ink-2)">
+          <ALbl x={DX + DW / 2} y={d.y + 6} size={12} fill="var(--ink-2)">
             {d.v}
           </ALbl>
         </g>
       ))}
-      <ALbl x={DX + DW / 2} y={252} size={9.5} fill="var(--ink-2)">
+      <ALbl x={DX + DW / 2} y={252} size={12} fill="var(--ink-2)">
         {ambText(lang, "الخزانة", "the cabinet")}
       </ALbl>
 
@@ -86,7 +86,7 @@ export function PyDictsLoop({ lang }: AmbientSceneProps) {
             <animateTransform attributeName="transform" type="rotate" from="0" to="1080" dur="1.1s" begin="0.6s" repeatCount="none" />
           </g>
         </g>
-        <ALbl x={GATE.x} y={GATE.y + 44} size={9} fill={AMBER}>
+        <ALbl x={GATE.x} y={GATE.y + 44} size={12} fill={AMBER}>
           hash()
         </ALbl>
       </g>
@@ -102,7 +102,7 @@ export function PyDictsLoop({ lang }: AmbientSceneProps) {
             <g opacity={0}>
               <animate attributeName="opacity" values={keyHold.values} keyTimes={keyHold.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
               <rect x={GATE.x - 44} y={GATE.y - 60} width={88} height={24} rx={7} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.4} />
-              <ALbl x={GATE.x} y={GATE.y - 48} size={9.5} fill={VIOLET}>
+              <ALbl x={GATE.x} y={GATE.y - 48} size={12} fill={VIOLET}>
                 {`"${d.k}"`}
               </ALbl>
             </g>
@@ -116,7 +116,7 @@ export function PyDictsLoop({ lang }: AmbientSceneProps) {
             <g opacity={0}>
               <animate attributeName="opacity" values={drawerFlash.values} keyTimes={drawerFlash.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
               <rect x={DX} y={d.y - 20} width={DW} height={40} rx={8} fill="none" stroke={GREEN} strokeWidth={2.2} />
-              <ALbl x={150} y={250} size={9.5} fill={GREEN}>
+              <ALbl x={150} y={250} size={12} fill={GREEN}>
                 {`user["${d.k}"] → ${d.v}`}
               </ALbl>
             </g>

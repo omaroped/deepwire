@@ -29,18 +29,18 @@ export function HttpHttpsLoop(_: AmbientSceneProps) {
   const lockPulse = pulseAnim(0.16, 0.02, 0.3, 0.9);
   return (
     <Amb title="الطلب يسافر مبهمًا داخل نفق TLS والقفل يضيء في شريط المتصفح">
-      <AChip x={BR.x} y={44} label="https://" color={GREEN} fontSize={10.5} />
-      <AChip x={SRV.x} y={44} label=":443" color={GREEN} fontSize={10.5} />
+      <AChip x={BR.x} y={44} label="https://" color={GREEN} fontSize={12} />
+      <AChip x={SRV.x} y={44} label=":443" color={GREEN} fontSize={12} />
 
       {/* endpoints */}
       <circle cx={BR.x} cy={BR.y} r={10} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
       <circle cx={BR.x} cy={BR.y} r={3} fill={CYAN} />
-      <ALbl x={BR.x} y={BR.y + 30} size={10.5} fill="var(--ink-2)">
+      <ALbl x={BR.x} y={BR.y + 30} size={12} fill="var(--ink-2)">
         browser
       </ALbl>
       <circle cx={SRV.x} cy={SRV.y} r={10} fill="var(--card)" stroke={GREEN} strokeWidth={1.8} />
       <circle cx={SRV.x} cy={SRV.y} r={3} fill={GREEN} />
-      <ALbl x={SRV.x} y={SRV.y + 30} size={10.5} fill="var(--ink-2)">
+      <ALbl x={SRV.x} y={SRV.y + 30} size={12} fill="var(--ink-2)">
         server
       </ALbl>
 
@@ -48,7 +48,7 @@ export function HttpHttpsLoop(_: AmbientSceneProps) {
       <line x1={BR.x + 12} y1={BR.y} x2={TUN.x1} y2={BR.y} stroke="var(--ink-3)" strokeWidth={1.2} opacity={0.5} />
       <line x1={TUN.x2} y1={BR.y} x2={SRV.x - 12} y2={BR.y} stroke="var(--ink-3)" strokeWidth={1.2} opacity={0.5} />
       <rect x={TUN.x1} y={BR.y - 30} width={TUN.x2 - TUN.x1} height={60} rx={14} fill="var(--card)" stroke={VIOLET} strokeWidth={1.8} strokeDasharray="6 5" />
-      <ALbl x={(TUN.x1 + TUN.x2) / 2} y={BR.y - 44} size={10.5} fill={VIOLET}>
+      <ALbl x={(TUN.x1 + TUN.x2) / 2} y={BR.y - 44} size={12} fill={VIOLET}>
         TLS
       </ALbl>
       {/* scrambled byte blocks inside the tunnel (static texture) */}
@@ -86,7 +86,7 @@ export function HttpHttpsLoop(_: AmbientSceneProps) {
         <path d={`M ${BR.x - 4.5} 200 L ${BR.x - 4.5} 195 a 4.5 4.5 0 0 1 9 0 L ${BR.x + 4.5} 195 L ${BR.x + 4.5} 200`} fill="none" stroke={GREEN} strokeWidth={2.2} />
         <animate attributeName="opacity" values={lockPulse.values} keyTimes={lockPulse.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
       </g>
-      <ALbl x={BR.x} y={226} size={10} fill="var(--ink-2)">
+      <ALbl x={BR.x} y={226} size={12} fill="var(--ink-2)">
         TLS 1.3
       </ALbl>
     </Amb>

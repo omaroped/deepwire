@@ -28,8 +28,8 @@ export function TlsLoop(_: AmbientSceneProps) {
   const lock = pulseAnim(0.36, 0.02, 0.12, 0.95);
   return (
     <Amb title="مصافحة TLS 1.3 بجولة واحدة ثم بيانات مشفرة تعبر الطريق">
-      <AChip x={CL} y={44} label="client" color={CYAN} fontSize={10.5} />
-      <AChip x={SV} y={44} label="server" color={GREEN} fontSize={10.5} />
+      <AChip x={CL} y={44} label="client" color={CYAN} fontSize={12} />
+      <AChip x={SV} y={44} label="server" color={GREEN} fontSize={12} />
 
       {/* lifelines */}
       <line x1={CL} y1={64} x2={CL} y2={230} stroke="var(--ink-3)" strokeWidth={1.1} strokeDasharray="3 5" opacity={0.6} />
@@ -50,13 +50,13 @@ export function TlsLoop(_: AmbientSceneProps) {
       <PhaseDot path={`M ${CL} 190 L ${SV} 190`} start={0.24} travel={0.1} dur={DUR} color={VIOLET} r={4.4} />
 
       {/* message labels */}
-      <ALbl x={240} y={96} size={10.5} fill={CYAN}>
+      <ALbl x={240} y={96} size={12} fill={CYAN}>
         ClientHello
       </ALbl>
-      <ALbl x={240} y={136} size={10.5} fill={GREEN}>
+      <ALbl x={240} y={136} size={12} fill={GREEN}>
         ServerHello + Certificate
       </ALbl>
-      <ALbl x={240} y={176} size={10.5} fill={VIOLET}>
+      <ALbl x={240} y={176} size={12} fill={VIOLET}>
         Finished
       </ALbl>
 
@@ -66,7 +66,7 @@ export function TlsLoop(_: AmbientSceneProps) {
         <path d="M 232 214 L 232 210 a 4 4 0 0 1 8 0 L 240 210 L 240 214" fill="none" stroke={GREEN} strokeWidth={2} />
         <animate attributeName="opacity" values={lock.values} keyTimes={lock.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
       </g>
-      <ALbl x={266} y={220} size={10.5} fill={GREEN}>
+      <ALbl x={266} y={220} size={12} fill={GREEN}>
         1-RTT
       </ALbl>
 

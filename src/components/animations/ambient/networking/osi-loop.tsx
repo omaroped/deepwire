@@ -67,16 +67,16 @@ export function OsiLoop(_: AmbientSceneProps) {
           </ALbl>
         </g>
       ))}
-      <ALbl x={LX} y={26} size={10.5} fill="var(--ink-2)">
+      <ALbl x={LX} y={26} size={12} fill="var(--ink-2)">
         L7
       </ALbl>
-      <ALbl x={RX} y={26} size={10.5} fill="var(--ink-2)">
+      <ALbl x={RX} y={26} size={12} fill="var(--ink-2)">
         L7
       </ALbl>
 
       {/* the wire */}
       <line x1={LX + 30} y1={WIRE_Y} x2={RX - 30} y2={WIRE_Y} stroke="var(--ink-3)" strokeWidth={1.4} opacity={0.5} />
-      <ALbl x={240} y={WIRE_Y + 16} size={10.5} fill="var(--ink-2)">
+      <ALbl x={240} y={WIRE_Y + 16} size={12} fill="var(--ink-2)">
         L1 · wire
       </ALbl>
 

@@ -380,7 +380,7 @@ function StepMap({ labels }: { labels: SubnettingLabels }) {
           animate={{ opacity: [0, 0.8, 0.3] }}
           transition={{ duration: 1.6, times: [0, 0.5, 1] }}
         />
-        <Chip x={220} y={298} label={labels.containedChip} color={CYAN} fontSize={10.5} h={22} />
+        <Chip x={220} y={298} label={labels.containedChip} color={CYAN} fontSize={12} h={22} />
       </motion.g>
     </motion.g>
   );

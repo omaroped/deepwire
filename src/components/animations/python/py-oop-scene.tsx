@@ -102,10 +102,10 @@ function StepBlueprint({ labels: L }: { labels: PyOopLabels }) {
             </Lbl>
         </motion.g>
         {/* labels */}
-        <Lbl x={370} y={310} size={10.5} fill={VIOLET}>
+        <Lbl x={370} y={310} size={12} fill={VIOLET}>
           {L.attributes}
         </Lbl>
-        <Lbl x={565} y={310} size={10.5} fill={GREEN}>
+        <Lbl x={565} y={310} size={12} fill={GREEN}>
           {L.methods}
         </Lbl>
         {/* the __init__ constructor slot */}
@@ -164,7 +164,7 @@ function StepBirth({ labels: L }: { labels: PyOopLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.5 }}>
         <path d="M 458 330 L 560 330" stroke={ACC} strokeWidth={2.6} strokeDasharray="7 5" />
         <path d="M 574 330 L 558 322 L 558 338 Z" fill={ACC} />
-        <Lbl x={516} y={308} size={10.5} fill={ACC}>
+        <Lbl x={516} y={308} size={12} fill={ACC}>
           {L.birth}
         </Lbl>
       </motion.g>
@@ -287,7 +287,7 @@ function StepInherit({ labels: L }: { labels: PyOopLabels }) {
       {/* the parent blueprint (top) */}
       <motion.g initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
         <BlueprintFrame x={330} y={160} w={300} h={130} title={L.className} />
-        <Lbl x={480} y={216} size={10.5} anchor="middle" fill="var(--ink-2)">
+        <Lbl x={480} y={216} size={12} anchor="middle" fill="var(--ink-2)">
           name · battery · charge() · speak()
         
             </Lbl>
@@ -297,7 +297,7 @@ function StepInherit({ labels: L }: { labels: PyOopLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.5 }}>
         <path d="M 480 292 L 480 322" stroke={ACC} strokeWidth={2.6} />
         <path d="M 480 336 L 472 320 L 488 320 Z" fill={ACC} />
-        <Lbl x={540} y={312} size={10.5} fill={ACC}>
+        <Lbl x={540} y={312} size={12} fill={ACC}>
           {L.inheritance}
         </Lbl>
       </motion.g>
@@ -306,7 +306,7 @@ function StepInherit({ labels: L }: { labels: PyOopLabels }) {
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, ...EASE }}>
         <BlueprintFrame x={280} y={340} w={400} h={150} title={L.childClass} />
         {/* inherited items — dimmed, marked */}
-        <Lbl x={320} y={396} size={10.5} anchor="start" fill="var(--ink-2)">
+        <Lbl x={320} y={396} size={12} anchor="start" fill="var(--ink-2)">
           name · battery · charge() · speak()
         
             </Lbl>
@@ -317,7 +317,7 @@ function StepInherit({ labels: L }: { labels: PyOopLabels }) {
             fly()
           
             </Lbl>
-          <Lbl x={430} y={434} size={10.5} fill={AMBER}>
+          <Lbl x={430} y={434} size={12} fill={AMBER}>
             +
           </Lbl>
         </motion.g>
@@ -387,8 +387,8 @@ function StepSuper({ labels: L }: { labels: PyOopLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.4 }}>
         <path d="M 420 406 L 420 366" stroke={GREEN} strokeWidth={2.6} />
         <path d="M 420 354 L 412 370 L 428 370 Z" fill={GREEN} />
-        <Chip x={420} y={384} label={L.superChip} color={GREEN} fontSize={10.5} h={22} w={100} />
-        <Lbl x={348} y={384} size={9.5} fill={GREEN}>
+        <Chip x={420} y={384} label={L.superChip} color={GREEN} fontSize={12} h={22} w={100} />
+        <Lbl x={348} y={384} size={12} fill={GREEN}>
           ①
         </Lbl>
       </motion.g>
@@ -397,17 +397,17 @@ function StepSuper({ labels: L }: { labels: PyOopLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8, duration: 0.4 }}>
         <path d="M 540 366 L 540 406" stroke={AMBER} strokeWidth={2.6} strokeDasharray="6 5" />
         <path d="M 540 418 L 532 402 L 548 402 Z" fill={AMBER} />
-        <Lbl x={600} y={384} size={9.5} fill={AMBER}>
+        <Lbl x={600} y={384} size={12} fill={AMBER}>
           ②
         </Lbl>
       </motion.g>
 
       {/* phase captions */}
       <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.4, ...EASE }}>
-        <Chip x={770} y={300} label={L.parentRuns} color={GREEN} fontSize={10.5} h={24} w={160} />
+        <Chip x={770} y={300} label={L.parentRuns} color={GREEN} fontSize={12} h={24} w={160} />
       </motion.g>
       <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 2.0, ...EASE }}>
-        <Chip x={770} y={340} label={L.thenChild} color={AMBER} fontSize={10.5} h={24} w={160} />
+        <Chip x={770} y={340} label={L.thenChild} color={AMBER} fontSize={12} h={24} w={160} />
       </motion.g>
     </motion.g>
   );

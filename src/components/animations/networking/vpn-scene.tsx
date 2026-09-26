@@ -259,7 +259,7 @@ function StepUnwrap({ labels }: { labels: VpnLabels }) {
       <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.15, ...EASE }}>
         <Wire d="M 662 300 L 786 300" color={CYAN} width={2.2} flow flowSpeed={2.6} glowClass="dw-glow-net" />
         <Chip x={724} y={260} label="10.0.1.20" color={CYAN} fontSize={11.5} h={24} w={110} />
-        <Lbl x={724} y={390} size={10.5} fill="var(--ink-2)">
+        <Lbl x={724} y={390} size={12} fill="var(--ink-2)">
           {labels.originalForwarded}
         </Lbl>
       </motion.g>

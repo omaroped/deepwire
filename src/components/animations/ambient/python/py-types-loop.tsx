@@ -48,10 +48,10 @@ export function PyTypesLoop({ lang }: AmbientSceneProps) {
           </circle>
         );
       })}
-      <ALbl x={90} y={BELT_Y + 62} size={9.5} fill="var(--ink-2)">
+      <ALbl x={90} y={BELT_Y + 62} size={12} fill="var(--ink-2)">
         {ambText(lang, "قيم", "values")}
       </ALbl>
-      <ALbl x={390} y={BELT_Y + 62} size={9.5} fill="var(--ink-2)">
+      <ALbl x={390} y={BELT_Y + 62} size={12} fill="var(--ink-2)">
         {ambText(lang, "نمضي", "onward")}
       </ALbl>
 
@@ -61,7 +61,11 @@ export function PyTypesLoop({ lang }: AmbientSceneProps) {
         x
       </ALbl>
       <line x1={240} y1={72} x2={240} y2={100} stroke={VIOLET} strokeWidth={1.2} strokeDasharray="3 4" />
-      <ALbl x={310} y={58} size={9} fill="var(--ink-2)">
+      {/* Q4.8: caption parked right of the name tag — at 12px nominal the
+        * EN line spans ~143 units, which reaches the "x" glyph if centered
+        * on x=310 (left edge ≈ 239 vs glyph right edge ≈ 243). x=395 keeps
+        * ≥50 units clearance at both viewports. */}
+      <ALbl x={395} y={58} size={12} fill="var(--ink-2)">
         {ambText(lang, "الاسم لا يحمل شارة", "the name owns no badge")}
       </ALbl>
 
@@ -81,7 +85,7 @@ export function PyTypesLoop({ lang }: AmbientSceneProps) {
               </ALbl>
               {/* the badge welded to the value */}
               <rect x={-32} y={-34} width={40} height={17} rx={6} fill={val.c} />
-              <ALbl x={-12} y={-25.5} size={9.5} fill="var(--card)">
+              <ALbl x={-12} y={-25.5} size={12} fill="var(--card)">
                 {val.b}
               </ALbl>
               <animateMotion
@@ -117,7 +121,7 @@ export function PyTypesLoop({ lang }: AmbientSceneProps) {
         );
       })}
 
-      <ALbl x={240} y={236} size={9.5} fill="var(--ink-2)">
+      <ALbl x={240} y={236} size={12} fill="var(--ink-2)">
         {ambText(lang, "الشارة ترافق القيمة", "the badge rides the value")}
       </ALbl>
     </Amb>

@@ -61,7 +61,7 @@ function DrGcsLoopBase({ labels }: { labels: Record<string, string> }) {
           <animate attributeName="opacity" values="1;0.4;1" dur="3s" repeatCount="indefinite" />
         </circle>
       </g>
-      <ALbl x={252} y={250} size={10.5} fill="var(--danger)">
+      <ALbl x={252} y={250} size={12} fill="var(--danger)">
         {labels.noFly}
       </ALbl>
 
@@ -85,7 +85,7 @@ function DrGcsLoopBase({ labels }: { labels: Record<string, string> }) {
       </path>
       {/* home point */}
       <path d="M 92 220 L 96 212 L 100 220 Z" fill="var(--net-green)" />
-      <ALbl x={96} y={234} size={10.5} fill="var(--net-green)">
+      <ALbl x={96} y={234} size={12} fill="var(--net-green)">
         {labels.home}
       </ALbl>
 

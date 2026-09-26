@@ -102,7 +102,7 @@ function StepFor({ labels: L, stepT }: { labels: PyLoopsLabels; stepT: number })
       {/* the output console — one line per visited item */}
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, ...EASE }}>
         <rect x={330} y={380} width={300} height={104} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        <Lbl x={480} y={402} size={10.5} fill="var(--ink-2)">
+        <Lbl x={480} y={402} size={12} fill="var(--ink-2)">
           output
         </Lbl>
         {WORDS.slice(0, idx + 1).map((w, i) => (
@@ -155,7 +155,7 @@ function StepRange({ labels: L }: { labels: PyLoopsLabels }) {
             </Lbl>
           <line x1={784} y1={272} x2={824} y2={318} stroke={DANGER} strokeWidth={2} strokeLinecap="round" />
           <line x1={824} y1={272} x2={784} y2={318} stroke={DANGER} strokeWidth={2} strokeLinecap="round" />
-          <Lbl x={804} y={340} size={10} fill={DANGER}>
+          <Lbl x={804} y={340} size={12} fill={DANGER}>
             {L.exclusive}
           </Lbl>
         </motion.g>
@@ -194,10 +194,10 @@ function StepWhile({ labels: L }: { labels: PyLoopsLabels }) {
           <circle cx={280} cy={320} r={26} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
           <circle cx={280} cy={320} r={12} fill={GREEN} opacity={0.8} />
           <line x1={280} y1={284} x2={280} y2={268} stroke={GREEN} strokeWidth={2} />
-          <Lbl x={280} y={362} size={10.5} fill={GREEN}>
+          <Lbl x={280} y={362} size={12} fill={GREEN}>
             {L.condLamp}
           </Lbl>
-          <Lbl x={280} y={248} size={9.5} fill="var(--ink-2)">
+          <Lbl x={280} y={248} size={12} fill="var(--ink-2)">
             {L.checkedFirst}
           </Lbl>
         </g>
@@ -223,7 +223,7 @@ function StepWhile({ labels: L }: { labels: PyLoopsLabels }) {
       {/* the counter state — syncs down: 3 → 2 → 1 */}
       <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.9, ...EASE }}>
         <rect x={710} y={270} width={140} height={76} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={1.8} />
-        <Lbl x={780} y={292} size={10.5} fill="var(--ink-2)">
+        <Lbl x={780} y={292} size={12} fill="var(--ink-2)">
           count
         </Lbl>
         <Lbl x={780} y={322} size={20} weight={800} anchor="middle" fill={VIOLET}>

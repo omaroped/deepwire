@@ -35,7 +35,7 @@ function DrBatteryLoopBase({ labels }: { labels: Record<string, string> }) {
               <rect x={cx} y={-18} width={30} height={36} rx={5} fill="var(--net-green)">
                 <animate attributeName="opacity" values={`0;0;${0.5};0;0`} keyTimes={`0;${t0};${t1};${t2};1`} dur={`${DUR}s`} repeatCount="indefinite" />
               </rect>
-              <ALbl x={cx + 15} y={0.5} size={10} fill="var(--ink-3)">
+              <ALbl x={cx + 15} y={0.5} size={12} fill="var(--ink-3)">
                 {"3.7"}
               </ALbl>
               {i < 5 ? <line x1={cx + 30} y1={0} x2={cx + 40} y2={0} stroke="var(--ink-2)" strokeWidth={1.8} /> : null}
@@ -78,10 +78,10 @@ function DrBatteryLoopBase({ labels }: { labels: Record<string, string> }) {
         </g>
         <circle r={4.5} fill="var(--ink-2)" />
       </g>
-      <ALbl x={128} y={254} size={10.5} fill="var(--net-green)">
+      <ALbl x={128} y={254} size={12} fill="var(--net-green)">
         {labels.capacity}
       </ALbl>
-      <ALbl x={352} y={254} size={10.5} fill="var(--danger)">
+      <ALbl x={352} y={254} size={12} fill="var(--danger)">
         {labels.weight}
       </ALbl>
     </Amb>

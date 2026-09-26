@@ -155,7 +155,7 @@ function StepCert({ labels }: { labels: TlsLabels }) {
           <path d="M 650 348 L 662 355 L 650 362" fill="none" stroke="var(--ink-3)" strokeWidth={1.6} strokeLinecap="round" />
           {/* the root sits inside the trust store box */}
           <rect x={640} y={308} width={280} height={94} rx={14} fill="var(--accent-tint)" stroke={ACC} strokeWidth={1.6} strokeDasharray="7 5" />
-          <Lbl x={780} y={326} size={10.5} fill="var(--accent-deep)">
+          <Lbl x={780} y={326} size={12} fill="var(--accent-deep)">
             {labels.trustStore}
           </Lbl>
           <CertCard x={660} y={336} title={labels.rootCert} color={GREEN} w={240} h={54} />

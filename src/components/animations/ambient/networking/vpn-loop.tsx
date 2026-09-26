@@ -32,8 +32,8 @@ export function VpnLoop(_: AmbientSceneProps) {
   const snoop = pulseAnim(0.12, 0.02, 0.2, 0.8);
   return (
     <Amb title="حزمة تُغلَّف عند مدخل النفق وتعبر مبهمة ثم تُفتح عند بوابة الشركة">
-      <AChip x={LT.x} y={44} label="café" color={CYAN} fontSize={10} />
-      <AChip x={GW.x} y={44} label="company" color={GREEN} fontSize={10} />
+      <AChip x={LT.x} y={44} label="café" color={CYAN} fontSize={12} />
+      <AChip x={GW.x} y={44} label="company" color={GREEN} fontSize={12} />
 
       {/* endpoints */}
       <circle cx={LT.x} cy={LT.y} r={9} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
@@ -45,7 +45,7 @@ export function VpnLoop(_: AmbientSceneProps) {
       <line x1={LT.x + 12} y1={LT.y} x2={TUN.x1} y2={LT.y} stroke="var(--ink-3)" strokeWidth={1.1} opacity={0.45} />
       <line x1={TUN.x2} y1={LT.y} x2={GW.x - 12} y2={LT.y} stroke="var(--ink-3)" strokeWidth={1.1} opacity={0.45} />
       <rect x={TUN.x1} y={LT.y - 26} width={TUN.x2 - TUN.x1} height={52} rx={14} fill="var(--card)" stroke={VIOLET} strokeWidth={1.8} strokeDasharray="6 5" />
-      <ALbl x={(TUN.x1 + TUN.x2) / 2} y={LT.y - 40} size={10.5} fill={VIOLET}>
+      <ALbl x={(TUN.x1 + TUN.x2) / 2} y={LT.y - 40} size={12} fill={VIOLET}>
         VPN
       </ALbl>
       {/* tunnel stripes */}
@@ -70,7 +70,7 @@ export function VpnLoop(_: AmbientSceneProps) {
         <circle cx={238} cy={216} r={2.4} fill={DANGER} />
         <animate attributeName="opacity" values={snoop.values} keyTimes={snoop.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
       </g>
-      <ALbl x={296} y={216} size={10} fill="var(--ink-2)">
+      <ALbl x={296} y={216} size={12} fill="var(--ink-2)">
         ????
       </ALbl>
 

@@ -104,7 +104,7 @@ function StepStory({ labels: L }: { labels: RbLawsLabels }) {
       {/* light beam from cover to page */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.5 }}>
         <path d="M 420 330 C 470 300 490 260 528 234" fill="none" stroke={ACC} strokeWidth={1.6} strokeDasharray="5 6" />
-        <Lbl x={480} y={310} size={10.5} fill="var(--ink-2)">
+        <Lbl x={480} y={310} size={12} fill="var(--ink-2)">
           {L.dateGlow}
         </Lbl>
       </motion.g>
@@ -205,7 +205,7 @@ function StepLoophole({ labels: L, stepT }: { labels: RbLawsLabels; stepT: numbe
         const a = (k * Math.PI) / 4;
         return <line key={k} x1={cx + Math.cos(a) * (dangerR - 8)} y1={cy + Math.sin(a) * (dangerR - 8)} x2={cx + Math.cos(a) * dangerR} y2={cy + Math.sin(a) * dangerR} stroke={DANGER} strokeWidth={1.6} opacity={0.6} />;
       })}
-      <Lbl x={cx} y={cy - 34} size={10.5} fill={DANGER}>
+      <Lbl x={cx} y={cy - 34} size={12} fill={DANGER}>
         {L.dangerZone}
       </Lbl>
       {/* selenium target crystal */}
@@ -213,7 +213,7 @@ function StepLoophole({ labels: L, stepT }: { labels: RbLawsLabels; stepT: numbe
         <path d={`M ${cx} ${cy - 14} L ${cx + 11} ${cy} L ${cx} ${cy + 14} L ${cx - 11} ${cy} Z`} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
         <path d={`M ${cx} ${cy - 14} L ${cx} ${cy + 14} M ${cx - 11} ${cy} L ${cx + 11} ${cy}`} stroke={AMBER} strokeWidth={1} opacity={0.6} />
       </motion.g>
-      <Lbl x={cx} y={cy + 34} size={10.5} fill="var(--ink-2)">
+      <Lbl x={cx} y={cy + 34} size={12} fill="var(--ink-2)">
         {L.selenium}
       </Lbl>
 
@@ -305,7 +305,7 @@ function StepReality({ labels: L }: { labels: RbLawsLabels }) {
         <line x1={404} y1={410} x2={404} y2={424} stroke="var(--ink-3)" strokeWidth={1.2} />
         <line x1={476} y1={410} x2={476} y2={424} stroke="var(--ink-3)" strokeWidth={1.2} />
         <SteelArm />
-        <Lbl x={330} y={496} size={10.5} fill="var(--ink-2)">
+        <Lbl x={330} y={496} size={12} fill="var(--ink-2)">
           {L.isoChip}
         </Lbl>
       </motion.g>
@@ -402,10 +402,10 @@ function StepCobot({ labels: L }: { labels: RbLawsLabels }) {
         <motion.rect initial={{ width: 0 }} animate={{ width: 160 }} transition={{ delay: 0.7, duration: 0.9, ease: "easeOut" }} x={292} y={166} height={20} rx={10} fill={GREEN} opacity={0.75} />
         {/* the limit line at 80% */}
         <line x1={594} y1={156} x2={594} y2={196} stroke={DANGER} strokeWidth={2.4} strokeDasharray="4 4" />
-        <Lbl x={594} y={214} size={10.5} fill={DANGER}>
+        <Lbl x={594} y={214} size={12} fill={DANGER}>
           {L.limit}
         </Lbl>
-        <Lbl x={382} y={214} size={10.5} fill={GREEN}>
+        <Lbl x={382} y={214} size={12} fill={GREEN}>
           {L.measured} · 42 N
         </Lbl>
         <Chip x={790} y={176} label={L.isoTs} color={ACC} fontSize={11} h={25} w={130} />

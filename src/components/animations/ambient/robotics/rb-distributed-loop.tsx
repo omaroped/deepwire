@@ -114,7 +114,7 @@ export function RbDistributedLoop({ lang }: AmbientSceneProps) {
               <animate attributeName="opacity" values={p.values} keyTimes={p.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
             </circle>
             {/* the source badge */}
-            {isSrc ? <ALbl x={n.x} y={n.y - 22} size={9} fill={VIOLET}>{ambText(lang, "خبر", "news")}</ALbl> : null}
+            {isSrc ? <ALbl x={n.x} y={n.y - 22} size={12} fill={VIOLET}>{ambText(lang, "خبر", "news")}</ALbl> : null}
           </g>
         );
       })}
@@ -134,7 +134,7 @@ export function RbDistributedLoop({ lang }: AmbientSceneProps) {
         />
       </circle>
 
-      <ALbl x={220} y={256} size={9.5} fill="var(--ink-2)">
+      <ALbl x={220} y={256} size={12} fill="var(--ink-2)">
         {ambText(lang, "الهمس: الجميع يعرف في النهاية", "gossip: everyone eventually knows")}
       </ALbl>
     </Amb>

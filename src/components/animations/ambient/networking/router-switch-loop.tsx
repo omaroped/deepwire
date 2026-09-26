@@ -60,13 +60,13 @@ export function RouterSwitchLoop(_: AmbientSceneProps) {
 
       {/* the fence */}
       <line x1={FENCE_X} y1={66} x2={FENCE_X} y2={214} stroke={AMBER} strokeWidth={1.8} strokeDasharray="6 5" opacity={0.85} />
-      <ALbl x={FENCE_X} y={44} size={10} fill={AMBER}>
+      <ALbl x={FENCE_X} y={44} size={12} fill={AMBER}>
         L3
       </ALbl>
 
       {/* ---- Phase A: unicast ---- */}
       <Timed start={0} end={0.48} dur={DUR}>
-        <AChip x={196} y={44} label="L2 · MAC" color={CYAN} fontSize={10} />
+        <AChip x={196} y={44} label="L2 · MAC" color={CYAN} fontSize={12} />
       </Timed>
       <PhaseDot path={`M ${DEVS[1].x + 10} ${DEVS[1].y} L ${SW.x - 28} ${SW.y}`} start={0.06} travel={0.14} dur={DUR} color={CYAN} r={4} />
       <PhaseDot path={`M ${SW.x + 28} ${SW.y} L ${DEVS[2].x + 12} ${DEVS[2].y}`} start={0.2} travel={0.14} dur={DUR} color={CYAN} r={4} />
@@ -76,7 +76,7 @@ export function RouterSwitchLoop(_: AmbientSceneProps) {
 
       {/* ---- Phase B: broadcast ---- */}
       <Timed start={0.5} end={1} dur={DUR}>
-        <AChip x={196} y={44} label="BROADCAST" color={DANGER} fontSize={10} />
+        <AChip x={196} y={44} label="BROADCAST" color={DANGER} fontSize={12} />
       </Timed>
       <PhaseDot path={`M ${DEVS[0].x + 10} ${DEVS[0].y} L ${SW.x - 28} ${SW.y - 14}`} start={0.54} travel={0.08} dur={DUR} color={DANGER} r={4} />
       {/* the fan: three dots depart together at 0.62 */}

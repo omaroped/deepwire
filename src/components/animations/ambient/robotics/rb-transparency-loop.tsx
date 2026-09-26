@@ -33,7 +33,7 @@ export function RbTransparencyLoop({ lang }: AmbientSceneProps) {
       {[{ x: 140, c: CYAN }, { x: 340, c: VIOLET }].map((b, i) => (
         <g key={i}>
           <rect x={b.x - 70} y={44} width={140} height={44} rx={10} fill="var(--card)" stroke={b.c} strokeWidth={1.8} />
-          <ALbl x={b.x} y={60} size={9} fill="var(--ink-2)">
+          <ALbl x={b.x} y={60} size={12} fill="var(--ink-2)">
             {i === 0 ? "local" : "remote?"}
           </ALbl>
           <ALbl x={b.x} y={76} size={11} fill="var(--stage-ink)">
@@ -41,7 +41,7 @@ export function RbTransparencyLoop({ lang }: AmbientSceneProps) {
           </ALbl>
         </g>
       ))}
-      <ALbl x={240} y={116} size={9.5} fill="var(--ink-2)">
+      <ALbl x={240} y={116} size={12} fill="var(--ink-2)">
         {ambText(lang, "الشكل نفسه", "the same shape")}
       </ALbl>
 
@@ -51,7 +51,7 @@ export function RbTransparencyLoop({ lang }: AmbientSceneProps) {
       {/* beneath: only the remote call has a channel */}
       <line x1={270} y1={VEIL_Y} x2={270} y2={180} stroke={VIOLET} strokeWidth={1.4} strokeDasharray="3 4" opacity={0.6} />
       <rect x={110} y={180} width={260} height={40} rx={10} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.2} />
-      <ALbl x={240} y={200} size={9} fill="var(--ink-2)">
+      <ALbl x={240} y={200} size={12} fill="var(--ink-2)">
         {ambText(lang, "القناة", "the channel")}
       </ALbl>
 
@@ -96,13 +96,13 @@ export function RbTransparencyLoop({ lang }: AmbientSceneProps) {
       {/* status words */}
       <g opacity={0}>
         <animate attributeName="opacity" values={okPulse.values} keyTimes={okPulse.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={150} y={252} size={9.5} fill={GREEN}>
+        <ALbl x={150} y={252} size={12} fill={GREEN}>
           {ambText(lang, "سريع", "fast")}
         </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={warnPulse.values} keyTimes={warnPulse.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={330} y={252} size={9.5} fill={DANGER}>
+        <ALbl x={330} y={252} size={12} fill={DANGER}>
           {ambText(lang, "يتعثر", "stalling")}
         </ALbl>
       </g>

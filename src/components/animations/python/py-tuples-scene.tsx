@@ -172,7 +172,7 @@ function StepRead({ labels: L }: { labels: PyTuplesLabels }) {
         
             </Lbl>
         <Cross x={824} y={383} size={18} />
-        <Lbl x={700} y={428} size={10.5} fill={DANGER}>
+        <Lbl x={700} y={428} size={12} fill={DANGER}>
           {L.mutationRejected}
         </Lbl>
       </motion.g>
@@ -270,7 +270,7 @@ function StepSwap({ labels: L }: { labels: PyTuplesLabels }) {
       {/* before boxes */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.4 }}>
         <rect x={330} y={240} width={130} height={54} rx={10} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
-        <Lbl x={395} y={262} size={10.5} fill="var(--ink-2)">
+        <Lbl x={395} y={262} size={12} fill="var(--ink-2)">
           a
         </Lbl>
         <Lbl x={395} y={284} size={16} weight={800} anchor="middle" fill={CYAN}>
@@ -278,7 +278,7 @@ function StepSwap({ labels: L }: { labels: PyTuplesLabels }) {
         
             </Lbl>
         <rect x={500} y={240} width={130} height={54} rx={10} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <Lbl x={565} y={262} size={10.5} fill="var(--ink-2)">
+        <Lbl x={565} y={262} size={12} fill="var(--ink-2)">
           b
         </Lbl>
         <Lbl x={565} y={284} size={16} weight={800} anchor="middle" fill={AMBER}>
@@ -298,7 +298,7 @@ function StepSwap({ labels: L }: { labels: PyTuplesLabels }) {
       {/* after boxes */}
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6, ...EASE }}>
         <rect x={330} y={400} width={130} height={54} rx={10} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <Lbl x={395} y={422} size={10.5} fill="var(--ink-2)">
+        <Lbl x={395} y={422} size={12} fill="var(--ink-2)">
           a
         </Lbl>
         <Lbl x={395} y={444} size={16} weight={800} anchor="middle" fill={AMBER}>
@@ -306,7 +306,7 @@ function StepSwap({ labels: L }: { labels: PyTuplesLabels }) {
         
             </Lbl>
         <rect x={500} y={400} width={130} height={54} rx={10} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
-        <Lbl x={565} y={422} size={10.5} fill="var(--ink-2)">
+        <Lbl x={565} y={422} size={12} fill="var(--ink-2)">
           b
         </Lbl>
         <Lbl x={565} y={444} size={16} weight={800} anchor="middle" fill={CYAN}>
@@ -355,7 +355,7 @@ function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
       {/* the frozen key entering the hash gate */}
       <motion.g initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6, ...EASE }}>
         <FrozenTuple x={200} y={300} items={['"جدة"', '"مكة"']} w={110} />
-        <Lbl x={255} y={356} size={10.5} fill="var(--ink-2)">
+        <Lbl x={255} y={356} size={12} fill="var(--ink-2)">
           {L.frozen} ✓
         </Lbl>
       </motion.g>
@@ -363,11 +363,11 @@ function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
         <path d="M 430 300 L 500 300" stroke={ACC} strokeWidth={2.4} />
         {/* the hash gate */}
         <rect x={504} y={266} width={90} height={68} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <Lbl x={549} y={292} size={10.5} weight={800} anchor="middle" fill={AMBER}>
+        <Lbl x={549} y={292} size={12} weight={800} anchor="middle" fill={AMBER}>
           hash()
         
             </Lbl>
-        <Lbl x={549} y={314} size={9.5} anchor="middle" fill="var(--ink-2)">
+        <Lbl x={549} y={314} size={12} anchor="middle" fill="var(--ink-2)">
           {L.hashable}
         
             </Lbl>
@@ -381,7 +381,7 @@ function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
         {/* tuple key — order is the concept: CodeTspan islands keep
             جدة before مكة under the LTR code contract (Q3.5) */}
         <g data-dw-code="true">
-        <Lbl x={769} y={263} size={10.5} weight={700} anchor="middle" fill="var(--card)">
+        <Lbl x={769} y={263} size={12} weight={700} anchor="middle" fill="var(--card)">
           (<CodeTspan text={'"جدة"'} />, <CodeTspan text={'"مكة"'} />)
         
             </Lbl>
@@ -408,7 +408,7 @@ function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
             </Lbl>
         </g>
         <Cross x={700} y={422} size={17} />
-        <Lbl x={770} y={422} size={10.5} fill={DANGER}>
+        <Lbl x={770} y={422} size={12} fill={DANGER}>
           list ✗ unhashable
         </Lbl>
       </motion.g>

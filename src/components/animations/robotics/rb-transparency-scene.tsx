@@ -81,7 +81,7 @@ function StepScatter({ labels: L }: { labels: RbTransparencyLabels }) {
           
             </Lbl>
           {/* machine address chip */}
-          <Chip x={m.x} y={m.y + 90} label={i === 0 ? "10.0.0.2" : i === 1 ? "10.0.0.5" : "203.0.113.9"} color="var(--ink-3)" fontSize={10} h={22} w={100} />
+          <Chip x={m.x} y={m.y + 90} label={i === 0 ? "10.0.0.2" : i === 1 ? "10.0.0.5" : "203.0.113.9"} color="var(--ink-3)" fontSize={12} h={22} w={100} />
         </motion.g>
       ))}
     </motion.g>
@@ -167,7 +167,7 @@ function StepLocation({ labels: L }: { labels: RbTransparencyLabels }) {
             <Chip x={300 + i * 190} y={185} label={addr} color="var(--ink-3)" fontSize={11} h={28} w={150} />
           </motion.g>
         ))}
-        <Lbl x={160} y={185} size={10.5} fill="var(--ink-2)" anchor="end">
+        <Lbl x={160} y={185} size={12} fill="var(--ink-2)" anchor="end">
           {L.addressesVanish}
         </Lbl>
       </motion.g>
@@ -188,7 +188,7 @@ function StepLocation({ labels: L }: { labels: RbTransparencyLabels }) {
         ].map((nm, i) => (
           <Chip key={nm.n} x={300 + i * 190} y={321} label={nm.n} color={nm.c} fontSize={12.5} h={32} w={150} />
         ))}
-        <Lbl x={160} y={321} size={10.5} fill={ACC} anchor="end">
+        <Lbl x={160} y={321} size={12} fill={ACC} anchor="end">
           {L.logicalNames}
         </Lbl>
       </motion.g>
@@ -228,11 +228,11 @@ function StepBackstage({ labels: L }: { labels: RbTransparencyLabels }) {
       {/* marshal box */}
       <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.55, ...EASE }} style={{ transformOrigin: "360px 310px" }}>
         <rect x={320} y={276} width={100} height={68} rx={10} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <Lbl x={370} y={302} size={10.5} weight={700} anchor="middle" fill={AMBER}>
+        <Lbl x={370} y={302} size={12} weight={700} anchor="middle" fill={AMBER}>
           {L.marshal}
         
             </Lbl>
-        <Lbl x={370} y={322} size={9.5} anchor="middle" fill="var(--ink-2)">
+        <Lbl x={370} y={322} size={12} anchor="middle" fill="var(--ink-2)">
           0x7B 0x22 …
         
             </Lbl>
@@ -244,7 +244,7 @@ function StepBackstage({ labels: L }: { labels: RbTransparencyLabels }) {
         {bytes.map((b, i) => (
           <motion.rect key={i} x={b.x - 4} y={b.y - 8} width={8} height={16} rx={2} fill={i % 3 === 0 ? AMBER : VIOLET} initial={{ opacity: 0 }} animate={{ opacity: 0.8 }} transition={{ delay: 1.0 + i * 0.05, duration: 0.2 }} />
         ))}
-        <Lbl x={530} y={358} size={10.5} fill="var(--ink-2)">
+        <Lbl x={530} y={358} size={12} fill="var(--ink-2)">
           {L.networkCrossing}
         </Lbl>
         {/* moving shimmer (opacity pulse, settle-safe) */}
@@ -254,11 +254,11 @@ function StepBackstage({ labels: L }: { labels: RbTransparencyLabels }) {
       {/* unmarshal box */}
       <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.5, ...EASE }} style={{ transformOrigin: "680px 310px" }}>
         <rect x={620} y={276} width={100} height={68} rx={10} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
-        <Lbl x={670} y={302} size={10.5} weight={700} anchor="middle" fill={GREEN}>
+        <Lbl x={670} y={302} size={12} weight={700} anchor="middle" fill={GREEN}>
           {L.unmarshal}
         
             </Lbl>
-        <Lbl x={670} y={322} size={9.5} anchor="middle" fill="var(--ink-2)">
+        <Lbl x={670} y={322} size={12} anchor="middle" fill="var(--ink-2)">
           {`{value: 42}`}
         
             </Lbl>
@@ -285,7 +285,7 @@ function StepBackstage({ labels: L }: { labels: RbTransparencyLabels }) {
       {/* the curtain edge */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 0.5 }} transition={{ delay: 2.1, duration: 0.6 }}>
         <line x1={130} y1={238} x2={900} y2={238} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="2 8" />
-        <Lbl x={130} y={222} size={10} fill="var(--ink-2)" anchor="start">
+        <Lbl x={130} y={222} size={12} fill="var(--ink-2)" anchor="start">
           {L.s4Hint}
         </Lbl>
       </motion.g>
@@ -313,12 +313,12 @@ function StepLimits({ labels: L }: { labels: RbTransparencyLabels }) {
         <motion.circle cx={440} cy={187} r={9} fill={AMBER} initial={{ opacity: 0.15 }} animate={{ opacity: [0.15, 1, 1, 0.2] }} transition={{ delay: 0.9, duration: 1.6, times: [0, 0.25, 0.8, 1] }} />
         <motion.circle cx={480} cy={187} r={9} fill={DANGER} initial={{ opacity: 0.15 }} animate={{ opacity: [0.15, 1] }} transition={{ delay: 2.4, duration: 0.4 }} />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.4 }}>
-          <Lbl x={560} y={180} size={10.5} fill={AMBER}>
+          <Lbl x={560} y={180} size={12} fill={AMBER}>
             {L.latency} ↑
           </Lbl>
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.4, duration: 0.4 }}>
-          <Lbl x={560} y={198} size={10.5} fill={DANGER}>
+          <Lbl x={560} y={198} size={12} fill={DANGER}>
             {L.disconnect} ✗
           </Lbl>
         </motion.g>

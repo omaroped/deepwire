@@ -88,7 +88,7 @@ function StepTooBig({ labels: L }: { labels: RbDistributedLabels }) {
         {/* the lone robot with its sparse trail */}
         <path d="M 200 420 C 280 400 340 330 400 260" fill="none" stroke={CYAN} strokeWidth={1.6} strokeDasharray="4 6" opacity={0.7} />
         <MiniRobot x={400} y={260} />
-        <Lbl x={400} y={296} size={10.5} fill="var(--ink-2)">
+        <Lbl x={400} y={296} size={12} fill="var(--ink-2)">
           {L.oneRobot}
         </Lbl>
       </motion.g>
@@ -103,7 +103,7 @@ function StepTooBig({ labels: L }: { labels: RbDistributedLabels }) {
           00:00
         
             </Lbl>
-        <Lbl x={245} y={276} size={9.5} fill={DANGER}>
+        <Lbl x={245} y={276} size={12} fill={DANGER}>
           {L.timerOut}
         </Lbl>
       </motion.g>
@@ -159,12 +159,12 @@ function StepChannel({ labels: L }: { labels: RbDistributedLabels }) {
       <motion.g initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.2, duration: 0.3 }} style={{ transformOrigin: "490px 300px" }}>
         <line x1={486} y1={292} x2={506} y2={308} stroke={DANGER} strokeWidth={3} strokeLinecap="round" />
         <line x1={506} y1={292} x2={486} y2={308} stroke={DANGER} strokeWidth={3} strokeLinecap="round" />
-        <Lbl x={496} y={330} size={10.5} fill={DANGER}>
+        <Lbl x={496} y={330} size={12} fill={DANGER}>
           {L.linkBreaks}
         </Lbl>
       </motion.g>
 
-      <Chip x={760} y={430} label={L.messageLost} color={DANGER} fontSize={10.5} h={24} w={140} />
+      <Chip x={760} y={430} label={L.messageLost} color={DANGER} fontSize={12} h={24} w={140} />
       <Note x={640} y={180} w={220} title={L.message} lines={[L.s2Hint]} color={VIOLET} />
     </motion.g>
   );

@@ -202,7 +202,7 @@ function StepAnatomy({ labels }: { labels: PacketsLabels }) {
         {fields.map((f) => (
           <g key={f.label}>
             <rect x={314} y={f.y - 17} width={182} height={34} rx={6} fill="var(--panel)" />
-            <Lbl x={324} y={f.y - 6} size={10.5} anchor="start" fill="var(--ink-2)">
+            <Lbl x={324} y={f.y - 6} size={12} anchor="start" fill="var(--ink-2)">
               {f.label}
             
             </Lbl>

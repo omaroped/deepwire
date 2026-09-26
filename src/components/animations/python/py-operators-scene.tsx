@@ -87,7 +87,7 @@ function StepArith({ labels: L }: { labels: PyOperatorsLabels }) {
       ))}
       {/* the float badge on the division result */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1, duration: 0.4 }}>
-        <Chip x={650} y={380} label="float" color={DANGER} fontSize={10} h={22} w={90} />
+        <Chip x={650} y={380} label="float" color={DANGER} fontSize={12} h={22} w={90} />
       </motion.g>
       <Lbl x={480} y={440} size={12} fill="var(--ink-2)">
         {L.resultSlot}
@@ -164,7 +164,7 @@ function StepPower({ labels: L }: { labels: PyOperatorsLabels }) {
               {v}
             
             </Lbl>
-            {i < 3 ? <Lbl x={236 + i * 78} y={347} size={10} fill="var(--ink-2)">{"·"}</Lbl> : null}
+            {i < 3 ? <Lbl x={236 + i * 78} y={347} size={12} fill="var(--ink-2)">{"·"}</Lbl> : null}
           </motion.g>
         ))}
         <Lbl x={310} y={414} size={11} fill="var(--ink-2)">
@@ -224,8 +224,8 @@ function StepLogic({ labels: L }: { labels: PyOperatorsLabels }) {
           
             </Lbl>
           {/* inputs */}
-          <Chip x={g.x - 140} y={g.y - 20} label={g.a} color={g.a === "True" ? GREEN : DANGER} fontSize={10.5} h={24} w={76} />
-          {g.b ? <Chip x={g.x - 140} y={g.y + 20} label={g.b} color={g.b === "True" ? GREEN : DANGER} fontSize={10.5} h={24} w={76} /> : null}
+          <Chip x={g.x - 140} y={g.y - 20} label={g.a} color={g.a === "True" ? GREEN : DANGER} fontSize={12} h={24} w={76} />
+          {g.b ? <Chip x={g.x - 140} y={g.y + 20} label={g.b} color={g.b === "True" ? GREEN : DANGER} fontSize={12} h={24} w={76} /> : null}
           <line x1={g.x - 102} y1={g.y - 20} x2={g.x - 90} y2={g.y - 10} stroke="var(--ink-3)" strokeWidth={1.4} />
           {g.b ? <line x1={g.x - 102} y1={g.y + 20} x2={g.x - 90} y2={g.y + 10} stroke="var(--ink-3)" strokeWidth={1.4} /> : null}
           {/* output */}

@@ -46,7 +46,7 @@ export function PyListsLoop({ lang }: AmbientSceneProps) {
           <ALbl x={70 + i * CELL + (CELL - 10) / 2} y={Y + 1} size={11} fill="var(--ink-2)">
             {b}
           </ALbl>
-          <ALbl x={70 + i * CELL + (CELL - 10) / 2} y={Y + 44} size={9} fill="var(--ink-2)">
+          <ALbl x={70 + i * CELL + (CELL - 10) / 2} y={Y + 44} size={12} fill="var(--ink-2)">
             {`${i}`}
           </ALbl>
         </g>
@@ -60,7 +60,7 @@ export function PyListsLoop({ lang }: AmbientSceneProps) {
         <ALbl x={newX + (CELL - 10) / 2} y={Y + 1} size={11} fill={GREEN}>
           {NEW}
         </ALbl>
-        <ALbl x={newX + (CELL - 10) / 2} y={Y + 44} size={9} fill={GREEN}>
+        <ALbl x={newX + (CELL - 10) / 2} y={Y + 44} size={12} fill={GREEN}>
           3
         </ALbl>
       </g>
@@ -76,7 +76,7 @@ export function PyListsLoop({ lang }: AmbientSceneProps) {
         <animate attributeName="opacity" values={holdAnim(0.26, 0.5).values} keyTimes={holdAnim(0.26, 0.5).keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <path d={`M ${newX + 34} ${Y - 52} L ${newX + 34} ${Y - 36}`} stroke={GREEN} strokeWidth={2} />
         <path d={`M ${newX + 34} ${Y - 30} L ${newX + 28} ${Y - 40} L ${newX + 40} ${Y - 40} Z`} fill={GREEN} />
-        <ALbl x={newX + 34} y={Y - 62} size={9.5} fill={GREEN}>
+        <ALbl x={newX + 34} y={Y - 62} size={12} fill={GREEN}>
           append
         </ALbl>
       </g>
@@ -86,7 +86,7 @@ export function PyListsLoop({ lang }: AmbientSceneProps) {
         <animate attributeName="opacity" values={holdAnim(0.72, 0.94).values} keyTimes={holdAnim(0.72, 0.94).keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <path d={`M ${newX + 34} ${Y - 36} L ${newX + 34} ${Y - 52}`} stroke={AMBER} strokeWidth={2} />
         <path d={`M ${newX + 34} ${Y - 58} L ${newX + 28} ${Y - 48} L ${newX + 40} ${Y - 48} Z`} fill={AMBER} />
-        <ALbl x={newX + 34} y={Y - 70} size={9.5} fill={AMBER}>
+        <ALbl x={newX + 34} y={Y - 70} size={12} fill={AMBER}>
           pop
         </ALbl>
       </g>
@@ -103,10 +103,10 @@ export function PyListsLoop({ lang }: AmbientSceneProps) {
         </g>
       ))}
 
-      <ALbl x={90} y={230} size={9.5} fill="var(--ink-2)">
+      <ALbl x={90} y={230} size={12} fill="var(--ink-2)">
         {ambText(lang, "الحالة:", "state:")}
       </ALbl>
-      <ALbl x={240} y={258} size={9} fill={ACC}>
+      <ALbl x={240} y={258} size={12} fill={ACC}>
         {ambText(lang, "تنمو وتنكمش في مكانها", "grows and shrinks in place")}
       </ALbl>
     </Amb>

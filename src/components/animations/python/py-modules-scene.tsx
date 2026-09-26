@@ -64,7 +64,7 @@ function StepFileToModule({ labels: L }: { labels: PyModulesLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.5 }}>
         <path d="M 420 295 L 540 295" stroke={ACC} strokeWidth={2.6} />
         <path d="M 554 295 L 538 287 L 538 303 Z" fill={ACC} />
-        <Lbl x={487} y={272} size={10.5} fill={ACC}>
+        <Lbl x={487} y={272} size={12} fill={ACC}>
           import
         </Lbl>
       </motion.g>
@@ -88,7 +88,7 @@ function StepFileToModule({ labels: L }: { labels: PyModulesLabels }) {
           helper()
         
             </Lbl>
-        <Lbl x={720} y={382} size={10.5} fill="var(--ink-2)">
+        <Lbl x={720} y={382} size={12} fill="var(--ink-2)">
           {L.wholeModule}
         </Lbl>
       </motion.g>
@@ -295,7 +295,7 @@ function StepMainGuard({ labels: L }: { labels: PyModulesLabels }) {
           __name__ = &quot;mytools&quot;
         
             </Lbl>
-        <Lbl x={665} y={480} size={10.5} fill="var(--ink-2)">
+        <Lbl x={665} y={480} size={12} fill="var(--ink-2)">
           block skipped ✓
         </Lbl>
       </motion.g>
@@ -349,7 +349,7 @@ function StepPackages({ labels: L }: { labels: PyModulesLabels }) {
       {/* the import path */}
       <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.7, ...EASE }}>
         <rect x={700} y={250} width={190} height={100} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={2} />
-        <Lbl x={795} y={276} size={10.5} fill={VIOLET}>
+        <Lbl x={795} y={276} size={12} fill={VIOLET}>
           import
         </Lbl>
         <Lbl x={795} y={304} size={12} anchor="middle" fill="var(--stage-ink)">

@@ -75,7 +75,7 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={gearSpin.values} keyTimes={gearSpin.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={M.x - 30} y={M.y + 40} size={8.5} fill={AMBER}>
+        <ALbl x={M.x - 30} y={M.y + 40} size={12} fill={AMBER}>
           {ambText(lang, "يعمل", "working")}
         </ALbl>
       </g>
@@ -84,10 +84,10 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
       <g opacity={0}>
         <animate attributeName="opacity" values={frameGlow.values} keyTimes={frameGlow.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <rect x={M.x - 8} y={M.y - 22} width={104} height={44} rx={8} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.6} />
-        <ALbl x={M.x + 44} y={M.y - 8} size={8} fill="var(--ink-2)">
+        <ALbl x={M.x + 44} y={M.y - 8} size={12} fill="var(--ink-2)">
           {ambText(lang, "الإطار", "frame")}
         </ALbl>
-        <ALbl x={M.x + 44} y={M.y + 10} size={9.5} fill={VIOLET}>
+        <ALbl x={M.x + 44} y={M.y + 10} size={12} fill={VIOLET}>
           name = "سارة"
         </ALbl>
       </g>
@@ -98,7 +98,7 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
           <animate attributeName="opacity" values={`0;0;1;1;0;0`} keyTimes="0;0.04;0.08;0.28;0.32;1" dur={`${DUR}s`} repeatCount="indefinite" />
           <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={`M 60 ${M.y} L ${M.x - W / 2 - 20} ${M.y}`} calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.04;0.3;1" />
         </circle>
-        <ALbl x={60} y={M.y - 16} size={9} fill={GREEN}>
+        <ALbl x={60} y={M.y - 16} size={12} fill={GREEN}>
           "سارة"
         </ALbl>
       </g>
@@ -106,7 +106,7 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
       {/* the result ribbon pops out during the return phase */}
       <g>
         <rect x={-40} y={-13} width={80} height={26} rx={8} fill="var(--card)" stroke={GREEN} strokeWidth={1.8} />
-        <ALbl x={0} y={1} size={9.5} fill={GREEN}>
+        <ALbl x={0} y={1} size={12} fill={GREEN}>
           "أهلًا سارة"
         </ALbl>
         <animate attributeName="opacity" values={`0;0;1;1;0;0`} keyTimes="0;0.62;0.68;0.88;0.92;1" dur={`${DUR}s`} repeatCount="indefinite" />
@@ -116,19 +116,19 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
       {/* phase words */}
       <g opacity={0}>
         <animate attributeName="opacity" values={holdAnim(0.05, 0.3).values} keyTimes={holdAnim(0.05, 0.3).keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={240} y={252} size={9.5} fill={CYAN}>
+        <ALbl x={240} y={252} size={12} fill={CYAN}>
           {ambText(lang, "نداء", "call")}
         </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={holdAnim(0.32, 0.6).values} keyTimes={holdAnim(0.32, 0.6).keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={240} y={252} size={9.5} fill={AMBER}>
+        <ALbl x={240} y={252} size={12} fill={AMBER}>
           {ambText(lang, "تنفيذ", "execute")}
         </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={holdAnim(0.64, 0.9).values} keyTimes={holdAnim(0.64, 0.9).keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={240} y={252} size={9.5} fill={GREEN}>
+        <ALbl x={240} y={252} size={12} fill={GREEN}>
           {ambText(lang, "إرجاع", "return")}
         </ALbl>
       </g>

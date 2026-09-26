@@ -1218,3 +1218,22 @@ Work Log:
 
 Stage Summary:
 - Commit: q4.7h — dr-flight-controller fully green. Q4.7 COMPLETE (8/8); Phase Q4 has no OPEN tasks left. Natural next per plan: Phase Q5 per EXECUTION-PLAN.md / Omar's next directive.
+---
+Task ID: Q4.8
+Agent: Coder (Super Z autonomous session)
+Task: Q4.8 desktop floor — no scene text < 12 px effective at 1440; ratchet to zero (the last OPEN task of Phase Q4)
+
+Work Log:
+- Probed the live stage first (scripts/q48-probe.mjs): at 1440 the overlay container (max-w-5xl=1024, sm:px-6, frame border 2 + stage padding 24) rendered the 960-vb SVG at 950 px → scale 0.9896, so nominal 12 px text measured 11.88 eff; the 1440 ratchet budgeted 2,658 textsize findings.
+- Lever 1: overlay stage column max-w-5xl → max-w-6xl (concept-overlay.tsx, loading twin too, comment documents the law). Stage now 1078 px → scale 1.123: nominal ≥ 11 passes, sceneTitle 20 → ≈22.5 eff (≥16 title law holds). One-line diff, zero 390 impact (max-w never binds at 390), overlap/occlusion/chrome fractions scale-invariant.
+- Lever 2: codemod scripts/q48-bump.mjs — every size/fontSize literal ≤ 10.5 → 12: 374 replacements across 77 files (scenes, ambient loops, shared, layout/debug). Audited before running: all same-line matches sit on text tags (Lbl/MixedLbl/Chip/ALbl/Note/text…); Check/Cross/BitCell glyph-size props have no sub-11 usages.
+- typecheck + lint clean; rebuilt standalone, restarted :3100; probe confirms svgRect 1078 and py-lists 0 sub-12 texts.
+- Verification sweep (scripts/q48-verify.sh, foreground chunks — the sandbox reaper kills background workers, see q47 notes): 37 touched guided concepts @390 steps 1/3/5 × AR/EN + 39 touched loops @390+1440 + 4 diverse 1440 spot-checks (dr-gcs, rb-see-think-act, py-oop, nat) — 80 reports, clip/overlap/occlusion/chrome/bidi 0 everywhere.
+- ONE regression caught and fixed: py-types EN loop caption "the name owns no badge" (bumped 9→12) overlapped the "x" glyph at 390/EN (frac 0.62). Root cause: caption anchored middle at x=310 spans ≈143 scene units at 12px → left edge ≈239 vs glyph right edge ≈243 (desktop survives by 0.1 px; at 390 sub-12px rendering inflates glyph widths ~7% → real overlap). Fix: caption re-parked x=395 (≥50 units clearance both viewports); re-swept loop 390+1440: all gated detectors 0.
+- OFFICIAL sweep (scripts/q48-official.sh + q48-merge.mjs): full catalog 62 concepts × AR/EN × 5 steps = 620 states at 1440, checks=textsize, 4 shards × 2 parallel — merged report docs/evidence/Q4.8/visual-truth.json: textsize 0/620. Ratchet tests/visual-truth-baseline-1440.json textsize 2658 → 0. 390 ratchet untouched (phone floor = Q4.6/Q4.7 rect law; bumps only shrink 390 textsize).
+- Sheets (R5.2): docs/evidence/Q4.8/sheets/ — py-lists + rb-see-think-act 20-cell sheets at 1440 inspected: stage ≈75% of page width, phone columns byte-identical composition (focus framing + dock row intact), no collisions.
+- Discovered out-of-scope defect, logged D-Q008 in Q-DISCOVERED.md: py-libraries AR guided (s2–s5) renders «المكتبات»/«الفكرة الأساسية» Note strings dir=ltr + Latin font — Q3.3 Lbl contract bypass; latent (not a Q4.8 regression; Q4.8 touched neither the file nor Note internals). Proposed task: route both strings through Lbl/MixedLbl.
+- Note on evidence hygiene: stray rm -rf of the tracked docs/evidence/sheets/ default dir was caught and restored via git restore before commit (0 net diff there).
+
+Stage Summary:
+- gates:commit exit 0 (34.3 s). Commit: q4.8 — desktop floor green, textsize 0/620 at 1440, ratchet at zero. PHASE Q4 NOW HAS NO OPEN TASKS (Q4.1–Q4.8 all DONE). Natural next per plan: Phase Q5 (i18n system + locale routing) awaiting Omar's directive/Inspector clearance.

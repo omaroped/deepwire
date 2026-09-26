@@ -73,7 +73,7 @@ export function RbServiceLoop({ lang }: AmbientSceneProps) {
             <circle cx={s.x} cy={s.y} r={12} fill="none" stroke={GREEN} strokeWidth={1.2} opacity={0}>
               <animate attributeName="opacity" values={p.values} keyTimes={p.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
             </circle>
-            <ALbl x={s.x} y={s.y <= 150 ? s.y - 24 : s.y + 30} size={9.5} fill="var(--ink-2)">
+            <ALbl x={s.x} y={s.y <= 150 ? s.y - 24 : s.y + 30} size={12} fill="var(--ink-2)">
               {lang === "ar" ? s.ar : s.en}
             </ALbl>
           </g>
@@ -89,7 +89,7 @@ export function RbServiceLoop({ lang }: AmbientSceneProps) {
         <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={ROUTE} calcMode="linear" keyPoints={CART_KP} keyTimes={CART_KT} />
       </g>
 
-      <ALbl x={240} y={112} size={9.5} fill="var(--ink-2)">
+      <ALbl x={240} y={112} size={12} fill="var(--ink-2)">
         {ambText(lang, "جولة الخدمة", "the service round")}
       </ALbl>
     </Amb>

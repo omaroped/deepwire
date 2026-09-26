@@ -26,7 +26,7 @@ function DrRadioLinkLoopBase({ labels }: { labels: Record<string, string> }) {
           {/* W3-B: bob 3.4s→3s — tiles the 12s loop (×4); values still open/close at 0 0 */}
           <animateTransform attributeName="transform" type="translate" values="0 0; 0 5; 0 0" keyTimes="0;0.5;1" dur="3s" repeatCount="indefinite" />
           <rect x={-30} y={-14} width={60} height={20} rx={6} fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={1.6} />
-          <ALbl x={0} y={-3.5} size={10.5} fill="var(--mod-drones-text)">
+          <ALbl x={0} y={-3.5} size={12} fill="var(--mod-drones-text)">
             {labels.air}
           </ALbl>
           <line x1={0} y1={6} x2={0} y2={22} stroke="var(--mod-drones)" strokeWidth={2.2} strokeLinecap="round" />
@@ -39,7 +39,7 @@ function DrRadioLinkLoopBase({ labels }: { labels: Record<string, string> }) {
         <line x1={0} y1={0} x2={0} y2={-26} stroke="var(--net-violet)" strokeWidth={2.4} strokeLinecap="round" />
         <circle cy={-28} r={3.4} fill="var(--net-violet)" />
         <path d="M -22 8 L 22 8 L 14 0 L -14 0 Z" fill="var(--card)" stroke="var(--net-violet)" strokeWidth={1.6} />
-        <ALbl x={0} y={18} size={10.5} fill="var(--net-violet)">
+        <ALbl x={0} y={18} size={12} fill="var(--net-violet)">
           {labels.ground}
         </ALbl>
       </g>
@@ -93,10 +93,10 @@ function DrRadioLinkLoopBase({ labels }: { labels: Record<string, string> }) {
         <animate attributeName="cy" values="96;176;96" keyTimes="0;0.5;1" dur="2.4s" repeatCount="indefinite" />
         <animate attributeName="cx" values="330;330;330" keyTimes="0;0.5;1" dur="2.4s" repeatCount="indefinite" />
       </circle>
-      <ALbl x={108} y={140} size={10.5} fill="var(--net-amber)">
+      <ALbl x={108} y={140} size={12} fill="var(--net-amber)">
         {labels.cmd}
       </ALbl>
-      <ALbl x={372} y={140} size={10.5} fill="var(--net-cyan)">
+      <ALbl x={372} y={140} size={12} fill="var(--net-cyan)">
         {labels.data}
       </ALbl>
 

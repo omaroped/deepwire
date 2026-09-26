@@ -238,7 +238,7 @@ function StepOui({ labels }: { labels: MacLabels }) {
               {p}
             
             </Lbl>
-            <Lbl x={cx} y={262} size={10.5} fill="var(--ink-2)">
+            <Lbl x={cx} y={262} size={12} fill="var(--ink-2)">
               {isOui ? "OUI" : "NIC"}
             </Lbl>
           </motion.g>
@@ -313,7 +313,7 @@ function StepLocal({ labels }: { labels: MacLabels }) {
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.7, duration: 0.35 }}>
         <Chip x={750} y={178} label={labels.frameHop2} color={GOLD} fontSize={11.5} h={27} w={225} />
-        <Lbl x={750} y={214} size={10.5} fill={GOLD}>
+        <Lbl x={750} y={214} size={12} fill={GOLD}>
           {labels.macReplaced}
         </Lbl>
       </motion.g>
@@ -389,7 +389,7 @@ function StepPrivacy({ labels }: { labels: MacLabels }) {
             {s.mac}
           
             </Lbl>
-          <Lbl x={s.cx} y={488} size={10.5} fill="var(--ink-2)">
+          <Lbl x={s.cx} y={488} size={12} fill="var(--ink-2)">
             {labels.randomTag}
           </Lbl>
         </motion.g>

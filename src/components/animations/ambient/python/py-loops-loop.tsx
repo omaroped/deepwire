@@ -57,7 +57,7 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
         return (
           <g key={b}>
             <circle cx={cx} cy={CHAIN_Y} r={22} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.5} />
-            <ALbl x={cx} y={CHAIN_Y + 1} size={10} fill="var(--ink-2)">
+            <ALbl x={cx} y={CHAIN_Y + 1} size={12} fill="var(--ink-2)">
               {b}
             </ALbl>
             {/* the active glow */}
@@ -73,7 +73,7 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
         <path d="M -14 -34 C -9 -22 9 -22 14 -34" fill="none" stroke={VIOLET} strokeWidth={2} strokeLinecap="round" />
         <line x1={0} y1={-22} x2={0} y2={-12} stroke={VIOLET} strokeWidth={1.8} />
         <rect x={-24} y={-52} width={48} height={20} rx={6} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.2} />
-        <ALbl x={0} y={-41} size={9.5} fill={VIOLET}>
+        <ALbl x={0} y={-41} size={12} fill={VIOLET}>
           {ambText(lang, "العنصر", "item")}
         </ALbl>
         <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={`M ${X0} ${CHAIN_Y} L ${X0 + (BEADS.length - 1) * STEP} ${CHAIN_Y}`} calcMode="linear" keyPoints={KP.map((v) => v.toFixed(4)).join(";")} keyTimes={KT.map((v) => v.toFixed(4)).join(";")} />
@@ -98,7 +98,7 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
         return (
           <g key={`o${b}`} opacity={0}>
             <animate attributeName="opacity" values={h.values} keyTimes={h.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-            <ALbl x={240 + (i % 3) * 90} y={226 + Math.floor(i / 3) * 20} size={9} fill={GREEN}>
+            <ALbl x={240 + (i % 3) * 90} y={226 + Math.floor(i / 3) * 20} size={12} fill={GREEN}>
               {`print(${i + 1})`}
             </ALbl>
           </g>
@@ -106,14 +106,14 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
       })}
 
       {/* console frame label */}
-      <ALbl x={70} y={186} size={9.5} fill="var(--ink-2)">
+      <ALbl x={70} y={186} size={12} fill="var(--ink-2)">
         {ambText(lang, "العنصر:", "item:")}
       </ALbl>
-      <ALbl x={70} y={226} size={9.5} fill="var(--ink-2)">
+      <ALbl x={70} y={226} size={12} fill="var(--ink-2)">
         {ambText(lang, "الخرج:", "output:")}
       </ALbl>
       <rect x={58} y={172} width={384} height={66} rx={10} fill="none" stroke="var(--hairline)" strokeWidth={1.2} opacity={0.7} />
-      <ALbl x={240} y={258} size={9} fill={AMBER}>
+      <ALbl x={240} y={258} size={12} fill={AMBER}>
         {ambText(lang, "حبة واحدة في كل مرة", "one bead at a time")}
       </ALbl>
     </Amb>

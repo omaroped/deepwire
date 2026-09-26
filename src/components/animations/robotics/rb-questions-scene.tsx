@@ -96,7 +96,7 @@ function StepWhere({ labels: L, stepT }: { labels: RbQuestionsLabels; stepT: num
         <circle cx={600 + swing} cy={300} r={5.5} fill={CYAN} />
         {/* the true pose, faint */}
         <circle cx={600} cy={300} r={3} fill="var(--ink-2)" />
-        <Chip x={600} y={396} label={L.estimate} color={CYAN} fontSize={10.5} h={24} w={200} />
+        <Chip x={600} y={396} label={L.estimate} color={CYAN} fontSize={12} h={24} w={200} />
       </motion.g>
 
       {/* the physical robot at the junction below */}
@@ -184,9 +184,9 @@ function StepAround({ labels: L }: { labels: RbQuestionsLabels }) {
             />
           );
         })}
-        <Chip x={380} y={412} label={L.wallsForming} color={GREEN} fontSize={10.5} h={24} w={210} />
-        <Chip x={620} y={340} label={L.boxDetected} color={AMBER} fontSize={10} h={23} w={140} />
-        <Lbl x={560} y={196} size={10.5} fill={GREEN}>
+        <Chip x={380} y={412} label={L.wallsForming} color={GREEN} fontSize={12} h={24} w={210} />
+        <Chip x={620} y={340} label={L.boxDetected} color={AMBER} fontSize={12} h={23} w={140} />
+        <Lbl x={560} y={196} size={12} fill={GREEN}>
           {L.lidarScan}
         </Lbl>
       </motion.g>
@@ -214,7 +214,7 @@ function StepPlan({ labels: L }: { labels: RbQuestionsLabels }) {
           <path d="M 320 180 L 320 420 M 800 180 L 800 420" />
         </g>
         <rect x={470} y={300} width={48} height={34} rx={4} fill="var(--panel)" stroke={AMBER} strokeWidth={1.8} />
-        <Chip x={494} y={356} label={L.avoidBox} color={AMBER} fontSize={10} h={22} w={80} />
+        <Chip x={494} y={356} label={L.avoidBox} color={AMBER} fontSize={12} h={22} w={80} />
         {/* the goal at the corner */}
         <motion.g initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.7, ...EASE }} style={{ transformOrigin: "740px 210px" }}>
           <circle cx={740} cy={210} r={17} fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="4 4" />
@@ -379,7 +379,7 @@ function StepMars({ labels: L }: { labels: RbQuestionsLabels }) {
         <Lbl x={690} y={440} size={11.5} fill={ACC}>
           {L.perseverance}
         </Lbl>
-        <Chip x={650} y={196} label={L.latency} color={DANGER} fontSize={10.5} h={24} w={200} />
+        <Chip x={650} y={196} label={L.latency} color={DANGER} fontSize={12} h={24} w={200} />
       </motion.g>
 
       {/* the shared question ring above both */}

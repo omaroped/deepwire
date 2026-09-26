@@ -128,7 +128,7 @@ function StepAddressing({ labels: L }: { labels: PyListsLabels }) {
             </Lbl>
           </motion.g>
         ))}
-        <Lbl x={276} y={228} size={10.5} fill={CYAN} anchor="end">
+        <Lbl x={276} y={228} size={12} fill={CYAN} anchor="end">
           {L.positiveIndex}
         </Lbl>
         {/* negative rail below */}
@@ -140,7 +140,7 @@ function StepAddressing({ labels: L }: { labels: PyListsLabels }) {
             </Lbl>
           </motion.g>
         ))}
-        <Lbl x={276} y={366} size={10.5} fill={AMBER} anchor="end">
+        <Lbl x={276} y={366} size={12} fill={AMBER} anchor="end">
           {L.negativeIndex}
         </Lbl>
       </motion.g>
@@ -150,7 +150,7 @@ function StepAddressing({ labels: L }: { labels: PyListsLabels }) {
         <path d="M 200 210 C 240 210 330 232 368 254" fill="none" stroke={CYAN} strokeWidth={2.2} />
         <path d="M 376 260 L 360 258 L 372 248 Z" fill={CYAN} />
         <Chip x={180} y={210} label="fruits[0]" color={CYAN} fontSize={11} h={26} w={120} />
-        <Lbl x={180} y={244} size={10} fill={CYAN}>
+        <Lbl x={180} y={244} size={12} fill={CYAN}>
           {L.directJump}
         </Lbl>
       </motion.g>
@@ -158,7 +158,7 @@ function StepAddressing({ labels: L }: { labels: PyListsLabels }) {
         <path d="M 760 420 C 700 420 620 396 576 372" fill="none" stroke={AMBER} strokeWidth={2.2} />
         <path d="M 568 366 L 584 368 L 572 378 Z" fill={AMBER} />
         <Chip x={762} y={420} label="fruits[-1]" color={AMBER} fontSize={11} h={26} w={124} />
-        <Lbl x={762} y={454} size={10} fill={AMBER}>
+        <Lbl x={762} y={454} size={12} fill={AMBER}>
           {L.reverseJump}
         </Lbl>
       </motion.g>
@@ -249,15 +249,15 @@ function StepSlice({ labels: L }: { labels: PyListsLabels }) {
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.4 }}>
           <line x1={548} y1={184} x2={548} y2={286} stroke={DANGER} strokeWidth={2.4} strokeDasharray="5 4" />
           <Cross x={590} y={200} size={14} />
-          <Lbl x={590} y={228} size={10} fill={DANGER}>
+          <Lbl x={590} y={228} size={12} fill={DANGER}>
             {L.excluded}
           </Lbl>
         </motion.g>
         {/* start/end labels */}
-        <Lbl x={366} y={172} size={10.5} fill={GREEN}>
+        <Lbl x={366} y={172} size={12} fill={GREEN}>
           1 · ضمن
         </Lbl>
-        <Lbl x={548} y={172} size={10.5} fill={DANGER}>
+        <Lbl x={548} y={172} size={12} fill={DANGER}>
           3 · خارج
         </Lbl>
       </motion.g>
@@ -327,7 +327,7 @@ function StepComprehension({ labels: L }: { labels: PyListsLabels }) {
             n**2
           
             </Lbl>
-          <Lbl x={500} y={314} size={9.5} anchor="middle" fill="var(--ink-2)">
+          <Lbl x={500} y={314} size={12} anchor="middle" fill="var(--ink-2)">
             for n in (1,2,3)
           
             </Lbl>

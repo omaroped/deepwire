@@ -200,7 +200,7 @@ function DebugMark({ e }: { e: DebugEntry }) {
           <text
             x={lx + 3}
             y={ly}
-            fontSize={8.5}
+            fontSize={12}
             fill={s.stroke}
             style={{ fontFamily: "ui-monospace, monospace", direction: "ltr" }}
           >

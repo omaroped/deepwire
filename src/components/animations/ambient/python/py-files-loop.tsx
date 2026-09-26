@@ -37,7 +37,7 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
     <Amb title="The read head sliding line by line, the consumed text appearing below, then the tape rewinds">
       {/* the file tape */}
       <rect x={70} y={TY - 26} width={340} height={LINES.length * LH + 20} rx={12} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.8} />
-      <ALbl x={100} y={TY - 12} size={9} fill="var(--ink-2)">
+      <ALbl x={100} y={TY - 12} size={12} fill="var(--ink-2)">
         data.txt
       </ALbl>
       {LINES.map((ln, i) => {
@@ -46,7 +46,7 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
           <g key={ln}>
             {/* the line slot */}
             <rect x={86} y={TY + i * LH} width={308} height={LH - 6} rx={6} fill="var(--panel)" />
-            <ALbl x={240} y={TY + i * LH + 12} size={10} fill="var(--ink-2)">
+            <ALbl x={240} y={TY + i * LH + 12} size={12} fill="var(--ink-2)">
               {ln}
             </ALbl>
             {/* active highlight */}
@@ -75,7 +75,7 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
 
       {/* the output console — lines accumulate as consumed */}
       <rect x={70} y={228} width={340} height={34} rx={8} fill="none" stroke="var(--hairline)" strokeWidth={1.2} />
-      <ALbl x={90} y={246} size={8.5} fill="var(--ink-2)">
+      <ALbl x={90} y={246} size={12} fill="var(--ink-2)">
         {ambText(lang, "الخرج:", "out:")}
       </ALbl>
       {LINES.map((_, i) => {
@@ -83,7 +83,7 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
         return (
           <g key={`o${i}`} opacity={0}>
             <animate attributeName="opacity" values={h.values} keyTimes={h.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-            <ALbl x={170 + i * 84} y={246} size={8.5} fill={GREEN}>
+            <ALbl x={170 + i * 84} y={246} size={12} fill={GREEN}>
               {`line ${i + 1} ✓`}
             </ALbl>
           </g>
@@ -93,7 +93,7 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
       {/* the rewind flash at cycle end */}
       <g opacity={0}>
         <animate attributeName="opacity" values={holdAnim(0.96, 1).values} keyTimes={holdAnim(0.96, 1).keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={240} y={216} size={8.5} fill={CYAN}>
+        <ALbl x={240} y={216} size={12} fill={CYAN}>
           f.seek(0) — rewind
         </ALbl>
       </g>

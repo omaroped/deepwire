@@ -1237,3 +1237,18 @@ Work Log:
 
 Stage Summary:
 - gates:commit exit 0 (34.3 s). Commit: q4.8 — desktop floor green, textsize 0/620 at 1440, ratchet at zero. PHASE Q4 NOW HAS NO OPEN TASKS (Q4.1–Q4.8 all DONE). Natural next per plan: Phase Q5 (i18n system + locale routing) awaiting Omar's directive/Inspector clearance.
+---
+Task ID: 5.1
+Agent: Coder (main agent)
+Task: Q5.1 — ADR: single i18n model (typed catalogs, AR source of truth, no literals in components)
+
+Work Log:
+- Pulled main (up to date @ cb5a77a); verified Phase Q4 fully closed (Q4.1–Q4.8 DONE), TASKS.md has no OPEN tasks
+- Checked INSPECTIONS.md: no verdicts beyond Q3.5 — Q4 commits await audit, not blocking
+- Measured the three i18n escape hatches: 118 `as unknown as` casts, 37 `lang === "ar"` ternaries, 115 Arabic-literal .tsx files, 55 *-labels.ts untyped trees, 837-line hand-written M05 dictionaries.ts
+- Wrote docs/adr/0015-single-i18n-model.md: catalog tree {ar,en,index}.ts with `type Catalog = typeof ar` (derived, EN mirror compile-checked), namespaces ui/course/concept, zero-dep ICU-style t(), content stays in src/content, ESLint no-inline-bilingual + no-arabic-literals (allowlist catalog+content), migration ladder Q5.2a–f
+- Updated Q-PROGRESS.md (Q5.1 DONE, NEEDS-OMAR) and TASKS.md (queue row + archive rows for Q4.7/Q4.8/Q5.1)
+
+Stage Summary:
+- ADR-0015 PROPOSED / NEEDS-OMAR — approval is the Q5.1 done-when; Q5.2 advances under the proposal per loop constitution (rollback = git revert)
+- Next: Q5.2 (type labels end-to-end, delete the 118 casts, per-course commits)

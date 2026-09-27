@@ -11,7 +11,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, pulseAnim, cl01, ambText } from "../shared";
+import { Amb, ALbl, pulseAnim, cl01 } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 12;
@@ -54,7 +54,23 @@ for (const f of [fracs[1], fracs[2]]) {
 KT.push(1);
 KP.push(1);
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  oneCycleThree: string;
+};
+
+export const RB_QUESTIONS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    oneCycleThree: "دورة واحدة وثلاثة أسئلة",
+  },
+  en: {
+    oneCycleThree: "one cycle, three questions",
+  },
+};
+
 export function RbQuestionsLoop({ lang }: AmbientSceneProps) {
+  const L = RB_QUESTIONS_LOOP_TEXTS[lang ?? "ar"];
   return (
     <Amb title="One robot, three questions spinning in a circle: where am I, what is around me, what next">
       {/* the mini map backdrop */}
@@ -111,7 +127,7 @@ export function RbQuestionsLoop({ lang }: AmbientSceneProps) {
       </g>
 
       <ALbl x={CX} y={252} size={12} fill="var(--ink-2)">
-        {ambText(lang, "دورة واحدة وثلاثة أسئلة", "one cycle, three questions")}
+        {L.oneCycleThree}
       </ALbl>
     </Amb>
   );

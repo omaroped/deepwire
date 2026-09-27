@@ -10,7 +10,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, sanitizeKeyTimes, ambText } from "../shared";
+import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 10;
@@ -31,7 +31,23 @@ function holdAnim(at: number, until: number): { values: string; keyTimes: string
   return { values: vals.join(";"), keyTimes: kts.join(";") };
 }
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  out: string;
+};
+
+export const PY_FILES_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    out: "الخرج:",
+  },
+  en: {
+    out: "out:",
+  },
+};
+
 export function PyFilesLoop({ lang }: AmbientSceneProps) {
+  const L = PY_FILES_LOOP_TEXTS[lang ?? "ar"];
   /* each line i is read during its third: [0.08+i*0.28, 0.34+i*0.28] */
   return (
     <Amb title="The read head sliding line by line, the consumed text appearing below, then the tape rewinds">
@@ -76,7 +92,7 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
       {/* the output console — lines accumulate as consumed */}
       <rect x={70} y={228} width={340} height={34} rx={8} fill="none" stroke="var(--hairline)" strokeWidth={1.2} />
       <ALbl x={90} y={246} size={12} fill="var(--ink-2)">
-        {ambText(lang, "الخرج:", "out:")}
+        {L.out}
       </ALbl>
       {LINES.map((_, i) => {
         const h = holdAnim(0.34 + i * 0.28, 1);

@@ -10,7 +10,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, sanitizeKeyTimes, ambText } from "../shared";
+import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 10;
@@ -36,7 +36,26 @@ const SHELF = { x: 380, y: 70 };
 
 const SYMBOLS = ["pi", "sqrt()", "floor()"];
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  program: string;
+  importMathSymbols: string;
+};
+
+export const PY_MODULES_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    program: "البرنامج",
+    importMathSymbols: "import math — الأسماء تعبر تحت سقف الوحدة",
+  },
+  en: {
+    program: "program",
+    importMathSymbols: "import math — symbols cross namespaced",
+  },
+};
+
 export function PyModulesLoop({ lang }: AmbientSceneProps) {
+  const L = PY_MODULES_LOOP_TEXTS[lang ?? "ar"];
   return (
     <Amb title="Symbols flowing from the module crate through the import gate into the program's shelf">
       {/* the crate */}
@@ -68,7 +87,7 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
       <g>
         <rect x={SHELF.x - 44} y={SHELF.y - 8} width={112} height={180} rx={12} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
         <ALbl x={SHELF.x + 12} y={SHELF.y + 8} size={12} fill={CYAN}>
-          {ambText(lang, "البرنامج", "program")}
+          {L.program}
         </ALbl>
         {SYMBOLS.map((s, i) => (
           <rect key={`sh${s}`} x={SHELF.x - 30} y={SHELF.y + 30 + i * 46} width={84} height={34} rx={7} fill="var(--panel)" stroke={GREEN} strokeWidth={1.4} />
@@ -123,7 +142,7 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
       })}
 
       <ALbl x={240} y={252} size={12} fill="var(--ink-2)">
-        {ambText(lang, "import math — الأسماء تعبر تحت سقف الوحدة", "import math — symbols cross namespaced")}
+        {L.importMathSymbols}
       </ALbl>
     </Amb>
   );

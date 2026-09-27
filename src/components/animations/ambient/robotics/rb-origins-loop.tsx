@@ -7,7 +7,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, Timed, ambText } from "../shared";
+import { Amb, ALbl, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 12;
@@ -19,7 +19,23 @@ const MILESTONES = [
   { x: 420, year: "1961" },
 ];
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  today: string;
+};
+
+export const RB_ORIGINS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    today: "اليوم",
+  },
+  en: {
+    today: "today",
+  },
+};
+
 export function RbOriginsLoop({ lang }: AmbientSceneProps) {
+  const L = RB_ORIGINS_LOOP_TEXTS[lang ?? "ar"];
   return (
     <Amb title="خط زمني يضيء محطات تاريخ الروبوتات">
       {/* the ribbon */}
@@ -66,7 +82,7 @@ export function RbOriginsLoop({ lang }: AmbientSceneProps) {
       {/* today marker */}
       <Timed start={0.88} end={0.97} dur={DUR}>
         <ALbl x={436} y={112} size={13} fill="var(--accent)">
-          {ambText(lang, "اليوم", "today")}
+          {L.today}
         </ALbl>
       </Timed>
     </Amb>

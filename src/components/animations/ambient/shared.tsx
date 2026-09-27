@@ -19,17 +19,13 @@ import { modTextSafe, Lbl } from "../shared";
 export const AMB_W = 480;
 export const AMB_H = 270;
 
-/* ---------- bilingual caption picker (M71.1 law: loops localize prose) ---------- */
-
-/**
- * Ambient loops are pure-SMIL scenes, but their *teaching prose*
- * must follow the platform language (Arabic-first). Code tokens
- * (x = 5, class Robot:, ClientHello) stay Latin by convention and
- * never pass through here. Defaults to English for prop-less mounts.
- */
-export function ambText(lang: string | undefined, ar: string, en: string): string {
-  return lang === "ar" ? ar : en;
-}
+/* ---------- bilingual caption picker (M71.1 law: loops localize prose) ----------
+   DELETED in Q5.3 (ADR-0015 D4): the ambText(lang, ar, en) helper carried
+   bilingual literals at every call site. Loops now carry typed labels trees
+   (X_LOOP_LABELS, AR truth + EN mirror) picked once per mount —
+   `const L = X_LOOP_LABELS[lang ?? "ar"]` — and eslint's no-inline-bilingual
+   keeps the grave sealed. Code tokens stay Latin by convention and never
+   enter labels. */
 
 /* ---------- keyframe sanitizer (M08.2/M09.3) ---------- */
 

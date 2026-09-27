@@ -10,7 +10,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, pulseAnim, sanitizeKeyTimes, ambText } from "../shared";
+import { Amb, ALbl, pulseAnim, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 9;
@@ -32,7 +32,32 @@ function holdAnim(at: number, until: number): { values: string; keyTimes: string
   return { values: vals.join(";"), keyTimes: kts.join(";") };
 }
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  pack: string;
+  frozen: string;
+  unpack: string;
+  packFreezeUnpack: string;
+};
+
+export const PY_TUPLES_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    pack: "تعبئة",
+    frozen: "مجمّد",
+    unpack: "تفريغ",
+    packFreezeUnpack: "تعبئة · تجميد · تفريغ",
+  },
+  en: {
+    pack: "pack",
+    frozen: "frozen",
+    unpack: "unpack",
+    packFreezeUnpack: "pack → freeze → unpack",
+  },
+};
+
 export function PyTuplesLoop({ lang }: AmbientSceneProps) {
+  const L = PY_TUPLES_LOOP_TEXTS[lang ?? "ar"];
   /* pack [0.04–0.3] · frozen [0.3–0.62] · unpack [0.62–0.92] */
   const packP = holdAnim(0.04, 0.3);
   const frozenP = holdAnim(0.3, 0.62);
@@ -118,24 +143,24 @@ export function PyTuplesLoop({ lang }: AmbientSceneProps) {
       <g opacity={0}>
         <animate attributeName="opacity" values={packP.values} keyTimes={packP.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <ALbl x={80} y={70} size={12} fill={CYAN}>
-          {ambText(lang, "تعبئة", "pack")}
+          {L.pack}
         </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={frozenP.values} keyTimes={frozenP.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <ALbl x={240} y={62} size={12} fill={ACC}>
-          {ambText(lang, "مجمّد", "frozen")}
+          {L.frozen}
         </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={unpackP.values} keyTimes={unpackP.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <ALbl x={400} y={70} size={12} fill={GREEN}>
-          {ambText(lang, "تفريغ", "unpack")}
+          {L.unpack}
         </ALbl>
       </g>
 
       <ALbl x={240} y={252} size={12} fill={AMBER}>
-        {ambText(lang, "تعبئة · تجميد · تفريغ", "pack → freeze → unpack")}
+        {L.packFreezeUnpack}
       </ALbl>
     </Amb>
   );

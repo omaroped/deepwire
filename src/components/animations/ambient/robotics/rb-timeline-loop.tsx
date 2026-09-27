@@ -10,7 +10,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, pulseAnim, cl01, ambText } from "../shared";
+import { Amb, ALbl, pulseAnim, cl01 } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 12;
@@ -30,7 +30,29 @@ const MILESTONES = [
   { x: 406, year: "now" },
 ];
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  now: string;
+  now2: string;
+  sixDecadesOne: string;
+};
+
+export const RB_TIMELINE_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    now: "اليوم",
+    now2: "اليوم",
+    sixDecadesOne: "ستة عقود في خط واحد",
+  },
+  en: {
+    now: "now",
+    now2: "now",
+    sixDecadesOne: "six decades, one line",
+  },
+};
+
 export function RbTimelineLoop({ lang }: AmbientSceneProps) {
+  const L = RB_TIMELINE_LOOP_TEXTS[lang ?? "ar"];
   /* cursor travels [CURSOR_X1, CURSOR_X2] over keyTimes 0→0.94 —
      pulse phase for a milestone at x is the exact keyTime at which
      the cursor reaches it: τ = 0.94 · (x − CURSOR_X1) / span */
@@ -47,7 +69,7 @@ export function RbTimelineLoop({ lang }: AmbientSceneProps) {
         1961
       </ALbl>
       <ALbl x={428} y={Y + 26} size={12} fill="var(--ink-2)">
-        {ambText(lang, "اليوم", "now")}
+        {L.now}
       </ALbl>
 
       {MILESTONES.map((m, i) => {
@@ -58,7 +80,7 @@ export function RbTimelineLoop({ lang }: AmbientSceneProps) {
             {/* milestone tick + year label above */}
             <line x1={m.x} y1={Y - 6} x2={m.x} y2={Y + 6} stroke="var(--ink-3)" strokeWidth={1.6} />
             <ALbl x={m.x} y={Y - 22} size={big ? 11 : 10} fill={big ? GREEN : "var(--ink-2)"}>
-              {m.year === "now" ? ambText(lang, "اليوم", "now") : m.year}
+              {m.year === "now" ? L.now2 : m.year}
             </ALbl>
             {/* the milestone ring on the axis */}
             <circle cx={m.x} cy={Y} r={big ? 7 : 5.5} fill="none" stroke={big ? GREEN : ACC} strokeWidth={1.6} />
@@ -145,7 +167,7 @@ export function RbTimelineLoop({ lang }: AmbientSceneProps) {
       </g>
 
       <ALbl x={240} y={250} size={12} fill="var(--ink-2)">
-        {ambText(lang, "ستة عقود في خط واحد", "six decades, one line")}
+        {L.sixDecadesOne}
       </ALbl>
     </Amb>
   );

@@ -119,10 +119,7 @@ export function TutorPanel(props: TutorPanelProps) {
     }
   };
 
-  const quickPrompts: string[] =
-    lang === "ar"
-      ? ["اشرحوا لي هذه الخطوة ببساطة", "لماذا يحدث هذا هنا؟", "أعطوني مثالًا من حياتي اليومية"]
-      : ["Explain this step simply", "Why does this happen here?", "Give me an everyday example"];
+  const quickPrompts: string[] = d.tutor.quickPrompts;
 
   return (
     <>

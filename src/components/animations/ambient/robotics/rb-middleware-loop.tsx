@@ -11,7 +11,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, AChip, pulseAnim, ambText } from "../shared";
+import { Amb, ALbl, AChip, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 12;
@@ -24,7 +24,32 @@ const BUS_Y = 140;
 const BUS_X1 = 120;
 const BUS_X2 = 400;
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  publisher: string;
+  subA: string;
+  subB: string;
+  oneTopicEvery: string;
+};
+
+export const RB_MIDDLEWARE_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    publisher: "ناشر",
+    subA: "مشترك أ",
+    subB: "مشترك ب",
+    oneTopicEvery: "موضوع واحد يصل كل المشتركين",
+  },
+  en: {
+    publisher: "publisher",
+    subA: "sub A",
+    subB: "sub B",
+    oneTopicEvery: "one topic, every subscriber",
+  },
+};
+
 export function RbMiddlewareLoop({ lang }: AmbientSceneProps) {
+  const L = RB_MIDDLEWARE_LOOP_TEXTS[lang ?? "ar"];
   /* three messages leave the publisher at 0.08 / 0.42 / 0.76,
      each riding to the bus end over 0.2 of the cycle */
   const msgs = [
@@ -43,7 +68,7 @@ export function RbMiddlewareLoop({ lang }: AmbientSceneProps) {
       <g>
         <rect x={30} y={44} width={120} height={44} rx={10} fill="var(--card)" stroke={ACC} strokeWidth={1.8} />
         <ALbl x={90} y={66} size={12} fill={ACC}>
-          {ambText(lang, "ناشر", "publisher")}
+          {L.publisher}
         </ALbl>
         <line x1={90} y1={88} x2={90} y2={BUS_Y - 12} stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="3 4" />
       </g>
@@ -58,8 +83,8 @@ export function RbMiddlewareLoop({ lang }: AmbientSceneProps) {
 
       {/* subscribers below the taps */}
       {[
-        { x: tapA, label: ambText(lang, "مشترك أ", "sub A"), c: GREEN },
-        { x: tapB, label: ambText(lang, "مشترك ب", "sub B"), c: VIOLET },
+        { x: tapA, label: L.subA, c: GREEN },
+        { x: tapB, label: L.subB, c: VIOLET },
       ].map((s) => (
         <g key={s.label}>
           <line x1={s.x} y1={BUS_Y} x2={s.x} y2={196} stroke={s.c} strokeWidth={1.4} strokeDasharray="3 4" opacity={0.7} />
@@ -117,7 +142,7 @@ export function RbMiddlewareLoop({ lang }: AmbientSceneProps) {
       )}
 
       <ALbl x={240} y={256} size={12} fill="var(--ink-2)">
-        {ambText(lang, "موضوع واحد يصل كل المشتركين", "one topic, every subscriber")}
+        {L.oneTopicEvery}
       </ALbl>
     </Amb>
   );

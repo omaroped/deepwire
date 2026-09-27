@@ -6,9 +6,10 @@
    zero JS/frame) · live-typing terminal cycling concept names.
    ============================================================ */
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowDown, Compass } from "lucide-react";
 import { dict as getDict } from "@/lib/i18n/dictionaries";
+import { t } from "@/lib/i18n/catalog";
 import { MODULES, moduleSequence } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { useLangStore, type ModuleId } from "@/stores/platform";
@@ -75,9 +76,11 @@ export function Hero({ moduleId, onStart }: { moduleId: ModuleId; onStart: () =>
   const d = getDict(lang);
   const mod = MODULES[moduleId];
 
-  const titles = useMemo(
-    () => moduleSequence(moduleId).map((id) => (lang === "ar" ? CONCEPT_SEEDS[id]?.title : CONCEPT_SEEDS[id]?.titleEn)),
-    [moduleId, lang]
+  /* Q5.3: plain compute — the react-compiler could not preserve this memo
+     once the component compiled cleanly (bilingual ternary is a content
+     property pick, ADR-0015 D3); mapping the module sequence is cheap. */
+  const titles = moduleSequence(moduleId).map((id) =>
+    lang === "ar" ? CONCEPT_SEEDS[id]?.title : CONCEPT_SEEDS[id]?.titleEn
   );
 
   const Ambient =
@@ -137,9 +140,7 @@ export function Hero({ moduleId, onStart }: { moduleId: ModuleId; onStart: () =>
               className="dw-rise-80 mt-3 inline-flex max-w-xl items-center gap-2 rounded-full border border-[var(--hairline)] bg-[var(--card)] px-3.5 py-1.5 text-[12.5px] font-bold text-[var(--ink-2)]"
             >
               <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: "var(--net-green)" }} />
-              {lang === "ar"
-                ? `${counts.contractClauses} قانونًا آليًا تتحقق مما تشرحه كل حركة — ما تراه مُقاسٌ لا مُدَّعى`
-                : `${counts.contractClauses} machine clauses verify what every animation teaches — measured, not asserted`}
+              {t(d.hero.verifiedClauses, { count: counts.contractClauses })}
             </p>
           ) : null}
 

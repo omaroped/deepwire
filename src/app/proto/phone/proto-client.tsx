@@ -10,13 +10,14 @@
    Default: both, step 1, Arabic.
    ============================================================ */
 
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { PortraitListsScene } from "./portrait-lists";
 import { FocusCamera } from "./focus-camera";
 import { PyListsScene } from "@/components/animations/python/py-lists-scene";
 import { PY_LISTS_SCENE_LABELS } from "@/components/animations/python/py-lists-labels";
 import { pyLists } from "@/content/python/py-lists";
 import { LayoutSpecimenScene } from "@/components/animations/layout/layout-specimen";
+import { getCatalog } from "@/lib/i18n/catalog";
 import type { Rect } from "@/components/animations/layout";
 
 /* authored per-step active regions for py-lists (stage units) —
@@ -57,23 +58,8 @@ export default function ProtoPhoneClient() {
   const focusRect = FOCUS[step] ? FOCUS[step] : FOCUS[0];
   const dir = lang === "ar" ? "rtl" : "ltr";
 
-  const copy = useMemo(() => {
-    return lang === "ar"
-      ? {
-          head: "Q4.1 — نموذجا استراتيجية الهاتف (390px)",
-          protoA: "النموذج أ — تركيب عمودي (540→390 وحدة 1:1)",
-          protoB: "النموذج ب — كاميرا تُؤطّر المنطقة النشطة (المشهد الأفقي الأصلي)",
-          narration: "السرد أسفل المسرح (HTML)",
-          needOmar: "بحاجة لقرار عمر — NEEDS-OMAR",
-        }
-      : {
-          head: "Q4.1 — phone strategy prototypes (390px)",
-          protoA: "Prototype A — portrait composition (stage units 1:1 with CSS px)",
-          protoB: "Prototype B — active camera framing (real landscape scene)",
-          narration: "narration below the stage (HTML)",
-          needOmar: "needs Omar's pick — NEEDS-OMAR",
-        };
-  }, [lang]);
+  /* Q5.3 (ADR-0015): prototype copy from the catalog — ui.proto */
+  const copy = getCatalog(lang).ui.proto;
 
   return (
     <main className="mx-auto max-w-[430px] px-3 pb-16 pt-6" dir={dir} lang={lang}>
@@ -136,9 +122,7 @@ export default function ProtoPhoneClient() {
       <div className="flex flex-col gap-6">
         {proto === "specimen" && (
           <section>
-            <h2 className="mb-2 text-sm font-bold text-[var(--ink)]">
-              {lang === "ar" ? "عينة عائلة التخطيط (Q4.2)" : "Layout primitives specimen (Q4.2)"}
-            </h2>
+            <h2 className="mb-2 text-sm font-bold text-[var(--ink)]">{copy.specimenTitle}</h2>
             <div className="overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)]">
               <LayoutSpecimenScene step={step % 4} lang={lang} />
             </div>
@@ -169,9 +153,7 @@ export default function ProtoPhoneClient() {
       </div>
 
       <p className="mt-8 rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-3 text-xs leading-relaxed text-[var(--ink-2)]">
-        {lang === "ar"
-          ? "النموذجان يعلّمان القوائم (py-lists) بخمس خطوات. القرار المطلوب: أي استراتيجية تعتمد لتطبيقها على المسرح المشترك في Q4.6؟"
-          : "Both prototypes teach py-lists across 5 steps. The decision: which strategy ships in the shared stage (Q4.6)?"}
+        {copy.foot}
       </p>
     </main>
   );

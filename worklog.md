@@ -1280,3 +1280,25 @@ Work Log:
 Stage Summary:
 - Q5.2 DONE — labels path is now compile-checked end to end (scene props ↔ labels tree ↔ registry)
 - Next: Q5.3 (no-inline-bilingual: 37 ternaries + ambText → catalog)
+---
+Task ID: 5.3
+Agent: Coder (main agent)
+Task: Q5.3 — move inline lang ternaries + ambText into catalogs; enable no-inline-bilingual
+
+Work Log:
+- Playwright chromium cache missing (sandbox reset) → npx playwright install chromium; visual-truth fixture gate green again
+- eslint-rules/no-inline-bilingual.mjs (local flat-config rule, ADR-0015 D4): flags lang-compare ternaries with Arabic literals deep in either branch (incl. template quasis), bare-literal pairs outside the closed selector exempt set {ar,en,rtl,ltr,title,titleEn}, ambText calls, literals through pick(); wired at error severity on src/** into eslint.config.mjs
+- First lint inventory: 91 violations / 37 files (scripts/q53-inventory.txt)
+- Catalog additions (byte-verbatim): ui.header.{brand,modulesTitle,langToggleAria,langBadge,themeToggleAria}, common.termsNoticeAria, journey.interactiveChip, concept.{preparing,lastInModule}, tutor.{quickPrompts,tone}, hero.verifiedClauses ({count} via t()), ui.proto.* (Q4.1 page), ui.auditProbe.* (canned tutor fixtures) — ar.ts truth + en.ts mirror
+- Platform chrome migrated (21 sites): header, terms-banner, journey, concept-overlay, tutor-panel, hero (t() interpolation), page.tsx + stores/platform.ts (document.title = getCatalog(lang).ui.meta.title), proto-client (copy = getCatalog(lang).ui.proto), AuditProbeClient, api/explain (tone via catalog)
+- react-compiler surprise: adding the catalog import made Hero compile cleanly, which surfaced preserve-manual-memoization on the pre-existing titles useMemo → plain compute (cheap map)
+- scripts/q53-loops-codemod.mjs (TS-AST): 26 python/robotics loops, 67 ambText literals → typed trees X_LOOP_TEXTS (Record<"ar"|"en", LoopTexts>), single per-mount pick const L = TREE[lang ?? "ar"]; rb-scaling hand-migrated with t() placeholders (nodeStats/hubLinks); codemod collision with registry desc exports caught by tsc → scripts/q53-rename-loop-texts.mjs (_LOOP_LABELS desc kept, trees renamed _LOOP_TEXTS)
+- ambText helper deleted from ambient/shared.tsx (grave-sealing comment left)
+- tests/ci/no-inline-bilingual.test.mjs (RuleTester, 11 valid + 8 invalid) wired as first test:ci link
+- scripts/q53-byte-parity.mjs: moved strings proven byte-verbatim vs HEAD (26/28 regex-direct, 2 verified by hand — regex artifacts)
+- Evidence docs/evidence/Q5.3/: 6 loop contact sheets (py-functions, py-conditions, rb-laws, rb-scaling, rb-see-think-act, rb-questions × AR/EN × 390/1440), 14 chrome captures (home/proto/audit AR+EN), byte-parity.txt
+- Verified: dw/no-inline-bilingual 0 violations, tsc exit 0, gates:commit exit 0, rendered surfaces inspected (brand/hero pill/terms/quick prompts/canned TTL exchange all byte-faithful)
+
+Stage Summary:
+- Q5.3 DONE — the literals law first rule is enforced inside gates:commit; components no longer branch on lang for literals
+- Next: Q5.4 (no-arabic-literals: 115 measured .tsx files with Arabic literals → 0 outside allowlist {catalog, content}; will fold the loops' pair-array picks into the labels trees)

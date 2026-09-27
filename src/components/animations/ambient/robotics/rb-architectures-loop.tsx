@@ -10,7 +10,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, pulseAnim, ambText } from "../shared";
+import { Amb, ALbl, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 11;
@@ -20,7 +20,32 @@ const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  client: string;
+  server: string;
+  clientServer: string;
+  subsumption: string;
+};
+
+export const RB_ARCHITECTURES_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    client: "عميل",
+    server: "خادم",
+    clientServer: "عميل وخادم",
+    subsumption: "طبقات الإخضع",
+  },
+  en: {
+    client: "client",
+    server: "server",
+    clientServer: "client & server",
+    subsumption: "subsumption",
+  },
+};
+
 export function RbArchitecturesLoop({ lang }: AmbientSceneProps) {
+  const L = RB_ARCHITECTURES_LOOP_TEXTS[lang ?? "ar"];
   /* era 1: handshake [0.04, 0.5]; era 2: subsumption [0.54, 0.96] */
   const req = pulseAnim(0.06, 0.02, 0.1, 1);
   const board = pulseAnim(0.2, 0.02, 0.14, 1);
@@ -36,7 +61,7 @@ export function RbArchitecturesLoop({ lang }: AmbientSceneProps) {
         <rect x={30} y={150} width={90} height={50} rx={10} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
         {/* the client label — clears the inner panel border below */}
         <ALbl x={75} y={164} size={12} fill={CYAN}>
-          {ambText(lang, "عميل", "client")}
+          {L.client}
         </ALbl>
         <rect x={52} y={172} width={46} height={20} rx={4} fill="var(--panel)" stroke={CYAN} strokeWidth={1.2} />
       </g>
@@ -49,7 +74,7 @@ export function RbArchitecturesLoop({ lang }: AmbientSceneProps) {
         {/* the server label sits below the service-board lines
             (never on top of them — text-on-line collision fix) */}
         <ALbl x={288} y={204} size={12} fill={VIOLET}>
-          {ambText(lang, "خادم", "server")}
+          {L.server}
         </ALbl>
         {/* the service board lines */}
         {[0, 1, 2].map((i) => (
@@ -106,13 +131,13 @@ export function RbArchitecturesLoop({ lang }: AmbientSceneProps) {
       <g opacity={0}>
         <animate attributeName="opacity" values={pulseAnim(0.08, 0.02, 0.3, 1).values} keyTimes={pulseAnim(0.08, 0.02, 0.3, 1).keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <ALbl x={160} y={252} size={12} fill={CYAN}>
-          {ambText(lang, "عميل وخادم", "client & server")}
+          {L.clientServer}
         </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={pulseAnim(0.58, 0.02, 0.32, 1).values} keyTimes={pulseAnim(0.58, 0.02, 0.32, 1).keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <ALbl x={404} y={252} size={12} fill={GREEN}>
-          {ambText(lang, "طبقات الإخضع", "subsumption")}
+          {L.subsumption}
         </ALbl>
       </g>
 

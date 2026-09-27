@@ -1,0 +1,30 @@
+✓ header.brand ar
+✓ header.langToggleAria ar
+✗ header.langBadge ar — HEAD: "<regex-miss>" vs catalog: "EN"
+✓ header.themeToggleAria ar
+✓ header.modulesTitle ar
+✓ terms.aria ar
+✓ journey.chip ar
+✓ concept.preparing ar
+✓ concept.lastInModule ar
+✓ hero.verifiedClauses ar
+✓ tutor.quickPrompts[0] ar
+✓ tutor.quickPrompts[1] ar
+✓ tutor.quickPrompts[2] ar
+✓ meta.title ar
+✓ auditProbe.user ar
+✓ auditProbe.assistant ar
+✓ proto.head ar
+✓ proto.protoA ar
+✓ proto.protoB ar
+✓ proto.narration ar
+✓ proto.needOmar ar
+✓ proto.specimenTitle ar
+✓ proto.foot ar
+✓ tutor.tone ar
+✓ py-functions-loop.tsx ar-literal moved verbatim
+✓ rb-laws-loop.tsx ar-literal moved verbatim
+✗ rb-scaling-loop.tsx ar-literal moved verbatim — HEAD: "الشبكة الكاملة تختنق" vs catalog: "MISSING"
+✓ rb-transparency-loop.tsx ar-literal moved verbatim
+
+26/28 byte-identical

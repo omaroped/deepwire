@@ -10,7 +10,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, sanitizeKeyTimes, ambText } from "../shared";
+import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import { useMeasuredWidths } from "../../scene-text";
 import type { AmbientSceneProps } from "../../registry";
 
@@ -40,7 +40,23 @@ const DW = 130;
 /* the hash gate */
 const GATE = { x: 150, y: 148 };
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  theCabinet: string;
+};
+
+export const PY_DICTS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    theCabinet: "الخزانة",
+  },
+  en: {
+    theCabinet: "the cabinet",
+  },
+};
+
 export function PyDictsLoop({ lang }: AmbientSceneProps) {
+  const L = PY_DICTS_LOOP_TEXTS[lang ?? "ar"];
   /* round 1: key 2 (المدينة) [0.04–0.44]; round 2: key 3 (العمر) [0.54–0.94] */
   const rounds = [
     { t0: 0.04, t1: 0.44, di: 1 },
@@ -71,7 +87,7 @@ export function PyDictsLoop({ lang }: AmbientSceneProps) {
         </g>
       ))}
       <ALbl x={DX + DW / 2} y={252} size={12} fill="var(--ink-2)">
-        {ambText(lang, "الخزانة", "the cabinet")}
+        {L.theCabinet}
       </ALbl>
 
       {/* the hash gate */}

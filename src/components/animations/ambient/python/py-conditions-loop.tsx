@@ -11,7 +11,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, pulseAnim, sanitizeKeyTimes, ambText } from "../shared";
+import { Amb, ALbl, pulseAnim, sanitizeKeyTimes } from "../shared";
 import { Code } from "../../scene-text";
 /** discrete hold: fully visible exactly inside [at, until] */
 function holdAnim(at: number, until: number): { values: string; keyTimes: string } {
@@ -38,7 +38,29 @@ const TRUE_LANE = `M ${CX} ${CY} C ${CX - 10} ${CY + 30} 150 190 110 220`;
 const FALSE_LANE = `M ${CX} ${CY} C ${CX + 10} ${CY + 30} 330 190 370 220`;
 const IN_LANE = `M 60 ${CY} L ${CX - 34} ${CY}`;
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  token: string;
+  trueBlock: string;
+  falseBlock: string;
+};
+
+export const PY_CONDITIONS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    token: "رمز",
+    trueBlock: "كتلة True",
+    falseBlock: "كتلة False",
+  },
+  en: {
+    token: "token",
+    trueBlock: "True block",
+    falseBlock: "False block",
+  },
+};
+
 export function PyConditionsLoop({ lang }: AmbientSceneProps) {
+  const L = PY_CONDITIONS_LOOP_TEXTS[lang ?? "ar"];
   const lampTrue = pulseAnim(0.05, 0.02, 0.2, 1);
   const lampFalse = pulseAnim(0.55, 0.02, 0.2, 1);
   return (
@@ -46,7 +68,7 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
       {/* incoming lane */}
       <line x1={60} y1={CY} x2={CX - 34} y2={CY} stroke="var(--ink-3)" strokeWidth={1.4} opacity={0.5} />
       <ALbl x={62} y={CY - 14} size={12} fill="var(--ink-2)">
-        {ambText(lang, "رمز", "token")}
+        {L.token}
       </ALbl>
 
       {/* the diamond */}
@@ -98,10 +120,10 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
 
       {/* outcome chips */}
       <ALbl x={110} y={244} size={12} fill={GREEN}>
-        {ambText(lang, "كتلة True", "True block")}
+        {L.trueBlock}
       </ALbl>
       <ALbl x={370} y={244} size={12} fill={DANGER}>
-        {ambText(lang, "كتلة False", "False block")}
+        {L.falseBlock}
       </ALbl>
 
       {/* score readout alternates — discrete holds, no fading overlap */}

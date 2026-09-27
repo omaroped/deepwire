@@ -25,6 +25,7 @@ import { AnalyticsTracker } from "@/components/platform/analytics-tracker";
 import { useLangStore, useProgressStore, useSettingsStore, type ModuleId } from "@/stores/platform";
 import { moduleOfConcept, MODULE_IDS } from "@/content/modules";
 import { isLabId, type LabId } from "@/lib/playground/types";
+import { getCatalog } from "@/lib/i18n/catalog";
 import { labMeta } from "@/lib/playground/meta";
 
 /* ============================================================
@@ -221,11 +222,10 @@ function PageInner() {
     if (route.concept) markSeen(route.concept);
   }, [route.concept, markSeen]);
 
-  /* language-aware document metadata (M18.3) */
+  /* language-aware document metadata (M18.3) — title from the catalog (ADR-0015) */
   const lang = useLangStore((s) => s.lang);
   useEffect(() => {
-    document.title =
-      lang === "ar" ? "ديب وير — تعلَّم التقنية بالعربية" : "DeepWire — Learn tech in Arabic";
+    document.title = getCatalog(lang).ui.meta.title;
   }, [lang]);
 
   /* M85 — idle warm-up for the dialog surfaces (⌘K stays instant) */

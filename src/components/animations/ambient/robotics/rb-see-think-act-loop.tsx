@@ -10,7 +10,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, pulseAnim, ambText } from "../shared";
+import { Amb, ALbl, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 9;
@@ -36,7 +36,32 @@ const PERIM = d1 + d2 + d3;
 const F_CHIP = d1 / PERIM;
 const F_MOTOR = (d1 + d2) / PERIM;
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  see: string;
+  think: string;
+  act: string;
+  theLoopNever: string;
+};
+
+export const RB_SEE_THINK_ACT_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    see: "ارَ",
+    think: "فكّر",
+    act: "تحرّك",
+    theLoopNever: "الحلقة لا تنام أبدًا",
+  },
+  en: {
+    see: "see",
+    think: "think",
+    act: "act",
+    theLoopNever: "the loop never sleeps",
+  },
+};
+
 export function RbSeeThinkActLoop({ lang }: AmbientSceneProps) {
+  const L = RB_SEE_THINK_ACT_LOOP_TEXTS[lang ?? "ar"];
   /* node glow windows: arrival ± small dwell, computed exactly */
   const eyeGlow = pulseAnim(0, 0.01, 0.1, 1);
   const chipGlow = pulseAnim(F_CHIP - 0.03, 0.01, 0.1, 1);
@@ -57,7 +82,7 @@ export function RbSeeThinkActLoop({ lang }: AmbientSceneProps) {
           <animate attributeName="r" values="17;17;24;17;17" keyTimes={eyeGlow.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         </circle>
         <ALbl x={EYE.x} y={EYE.y - 28} size={12} fill={CYAN}>
-          {ambText(lang, "ارَ", "see")}
+          {L.see}
         </ALbl>
       </g>
 
@@ -73,7 +98,7 @@ export function RbSeeThinkActLoop({ lang }: AmbientSceneProps) {
           <animate attributeName="opacity" values={chipGlow.values} keyTimes={chipGlow.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         </rect>
         <ALbl x={CHIP.x} y={CHIP.y + 32} size={12} fill={VIOLET}>
-          {ambText(lang, "فكّر", "think")}
+          {L.think}
         </ALbl>
       </g>
 
@@ -101,7 +126,7 @@ export function RbSeeThinkActLoop({ lang }: AmbientSceneProps) {
           <animate attributeName="opacity" values={motorGlow.values} keyTimes={motorGlow.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         </circle>
         <ALbl x={MOTOR.x} y={MOTOR.y + 32} size={12} fill={ACC}>
-          {ambText(lang, "تحرّك", "act")}
+          {L.act}
         </ALbl>
       </g>
 
@@ -111,7 +136,7 @@ export function RbSeeThinkActLoop({ lang }: AmbientSceneProps) {
       </circle>
 
       <ALbl x={240} y={252} size={12} fill="var(--ink-2)">
-        {ambText(lang, "الحلقة لا تنام أبدًا", "the loop never sleeps")}
+        {L.theLoopNever}
       </ALbl>
     </Amb>
   );

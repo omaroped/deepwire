@@ -39,6 +39,15 @@ export const ar = {
       of: "من",
       completed: "مكتمل",
       live: "مباشر",
+      termsNoticeAria: "إشعار الشروط",
+    },
+    header: {
+      brand: "ديب وير",
+      modulesTitle: "الوحدات",
+      /* the toggle aria names the ACTION — switching to the other language */
+      langToggleAria: "Switch to English",
+      langBadge: "EN",
+      themeToggleAria: "تبديل السمة",
     },
     nav: {
       home: "الرئيسية",
@@ -58,6 +67,7 @@ export const ar = {
       cta: "ابدأ التعلُّم",
       ctaSecondary: "استكشف الوحدات",
       time: "دقائق لكل مفهوم",
+      verifiedClauses: "{count} قانونًا آليًا تتحقق مما تشرحه كل حركة — ما تراه مُقاسٌ لا مُدَّعى",
     },
     journey: {
       title: "رحلة التعلُّم",
@@ -70,6 +80,7 @@ export const ar = {
       youAreHere: "أنت هنا",
       startLearning: "ابدأ المفهوم",
       reviewConcept: "راجع المفهوم",
+      interactiveChip: "تفاعلي",
     },
     card: {
       guided: "جولة مُوجَّهة",
@@ -96,6 +107,8 @@ export const ar = {
       meaning: "المعنى",
       deepwireUrl: "الرابط العميق",
       notFound: "لم يُعثر على المفهوم",
+      preparing: "جارٍ تجهيز الدرس…",
+      lastInModule: "المفهوم الأخير في الوحدة",
     },
     player: {
       playStep: "تشغيل الخطوة",
@@ -227,6 +240,8 @@ export const ar = {
       clear: "مسح المحادثة",
       offline: "تعذّر الاتصال بالمساعد — هذا شرح الخطوة الحالية من محتوى الدرس:",
       contextStep: "الخطوة الحالية",
+      quickPrompts: ["اشرحوا لي هذه الخطوة ببساطة", "لماذا يحدث هذا هنا؟", "أعطوني مثالًا من حياتي اليومية"],
+      tone: "بالعربية الفصحى المبسّطة، بأسلوب دافئ بصيغة الجمع (جرّبوا، لاحظوا)",
     },
     analytics: {
       open: "لوحة التقدّم",
@@ -286,6 +301,23 @@ export const ar = {
       contextMode: (m: "guided" | "loop"): string => (m === "guided" ? "إرشادي" : "تكرار"),
       charLimit: "2000 حرفًا كحد أقصى",
       betaBadge: "بيتا",
+    },
+    /* Q4.1 phone-strategy prototype page (NEEDS-OMAR) — Q5.3 catalog move */
+    proto: {
+      head: "Q4.1 — نموذجا استراتيجية الهاتف (390px)",
+      protoA: "النموذج أ — تركيب عمودي (540→390 وحدة 1:1)",
+      protoB: "النموذج ب — كاميرا تُؤطّر المنطقة النشطة (المشهد الأفقي الأصلي)",
+      narration: "السرد أسفل المسرح (HTML)",
+      needOmar: "بحاجة لقرار عمر — NEEDS-OMAR",
+      specimenTitle: "عينة عائلة التخطيط (Q4.2)",
+      foot: "النموذجان يعلّمان القوائم (py-lists) بخمس خطوات. القرار المطلوب: أي استراتيجية تعتمد لتطبيقها على المسرح المشترك في Q4.6؟",
+    },
+    /* deterministic audit probe (/audit) — canned tutor fixtures */
+    auditProbe: {
+      cannedUser: "لماذا تنقص قيمة TTL واحدة عند عبور كل موجّه؟",
+      cannedAssistant: "ما ترونه في هذه الخطوة هو عمر الحزمة (TTL) وهو يبدأ من 64. كل موجّه يعبرته الحزمة ينقص العمر واحدًا قبل أن يمرّرها، والسبب منع الحزم من الدوران إلى الأبد لو وجود جدول توجيه به حلقة. لاحظوا الرقم الصغير فوق الحزمة أثناء حركتها: 64 عند المضيف A، ثم 63 بعد الموجّه R1، ثم 62 بعد الموجّه R2 — وعندما يصل العمر إلى صفر يسقط الموجّه الحزمة ويرسل رسالة ICMP من النوع Time Exceeded. هذه الآلية هي نفسها التي يستخدمها أمر traceroute لرسم مسار الرحلة.",
+      conceptTitle: "الحزم (Packets)",
+      stepTitle: "العمر والفقدان",
     },
   },
   course: {},

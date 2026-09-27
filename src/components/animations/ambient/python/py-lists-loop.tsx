@@ -9,7 +9,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, sanitizeKeyTimes, ambText } from "../shared";
+import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 10;
@@ -31,7 +31,26 @@ function holdAnim(at: number, until: number): { values: string; keyTimes: string
   return { values: vals.join(";"), keyTimes: kts.join(";") };
 }
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  state: string;
+  growsAndShrinks: string;
+};
+
+export const PY_LISTS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    state: "الحالة:",
+    growsAndShrinks: "تنمو وتنكمش في مكانها",
+  },
+  en: {
+    state: "state:",
+    growsAndShrinks: "grows and shrinks in place",
+  },
+};
+
 export function PyListsLoop({ lang }: AmbientSceneProps) {
+  const L = PY_LISTS_LOOP_TEXTS[lang ?? "ar"];
   /* phases: rest(3) [0–0.22] · append [0.26–0.5] · rest(4) [0.5–0.68] · pop [0.72–0.94] */
   const len3a = holdAnim(0.0, 0.24);
   const len4 = holdAnim(0.5, 0.7);
@@ -104,10 +123,10 @@ export function PyListsLoop({ lang }: AmbientSceneProps) {
       ))}
 
       <ALbl x={90} y={230} size={12} fill="var(--ink-2)">
-        {ambText(lang, "الحالة:", "state:")}
+        {L.state}
       </ALbl>
       <ALbl x={240} y={258} size={12} fill={ACC}>
-        {ambText(lang, "تنمو وتنكمش في مكانها", "grows and shrinks in place")}
+        {L.growsAndShrinks}
       </ALbl>
     </Amb>
   );

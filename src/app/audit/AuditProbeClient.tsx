@@ -29,6 +29,7 @@ import { LabComponent } from "@/components/playground/registry";
 import { TutorPanel } from "@/components/concept/tutor-panel";
 import { isLabId } from "@/lib/playground/types";
 import { useLangStore, useThemeStore } from "@/stores/platform";
+import { getCatalog } from "@/lib/i18n/catalog";
 
 /* S163 triage (CI run-3) — capture-only determinism:
    framer-motion drives delayed entrance tweens on its rAF clock —
@@ -132,23 +133,19 @@ function AuditProbe() {
   /* ---------- tutor panel mode (M76): state 0 = quick prompts,
      state 1 = full exchange with a long grounded answer ---------- */
   if (labId === "tutor") {
+    /* Q5.3 (ADR-0015): canned tutor fixtures from the catalog — ui.auditProbe */
+    const probe = getCatalog(lang).ui.auditProbe;
     const canned =
       labState === 0
         ? []
         : [
             {
               role: "user" as const,
-              content:
-                lang === "ar"
-                  ? "لماذا تنقص قيمة TTL واحدة عند عبور كل موجّه؟"
-                  : "Why does TTL drop by one at every router?",
+              content: probe.cannedUser,
             },
             {
               role: "assistant" as const,
-              content:
-                lang === "ar"
-                  ? "ما ترونه في هذه الخطوة هو عمر الحزمة (TTL) وهو يبدأ من 64. كل موجّه يعبرته الحزمة ينقص العمر واحدًا قبل أن يمرّرها، والسبب منع الحزم من الدوران إلى الأبد لو وجود جدول توجيه به حلقة. لاحظوا الرقم الصغير فوق الحزمة أثناء حركتها: 64 عند المضيف A، ثم 63 بعد الموجّه R1، ثم 62 بعد الموجّه R2 — وعندما يصل العمر إلى صفر يسقط الموجّه الحزمة ويرسل رسالة ICMP من النوع Time Exceeded. هذه الآلية هي نفسها التي يستخدمها أمر traceroute لرسم مسار الرحلة."
-                  : "What you see in this step is the packet's TTL starting at 64. Every router that forwards the packet decrements it by one first — this stops packets from circling forever if routing tables ever form a loop. Watch the small number riding above the packet as it moves: 64 at Host A, 63 after Router R1, then 62 after Router R2 — and when TTL reaches zero the router drops the packet and sends an ICMP Time Exceeded message. traceroute uses exactly this mechanism to draw the journey's path.",
+              content: probe.cannedAssistant,
             },
           ];
     return (
@@ -161,11 +158,11 @@ function AuditProbe() {
           onOpenChange={() => undefined}
           lang={lang as "ar" | "en"}
           conceptId="packets"
-          conceptTitle={lang === "ar" ? "الحزم (Packets)" : "Packets"}
+          conceptTitle={probe.conceptTitle}
           stepIndex={2}
           totalSteps={5}
           mode="guided"
-          stepTitle={lang === "ar" ? "العمر والفقدان" : "TTL and loss"}
+          stepTitle={probe.stepTitle}
           initialMessages={canned}
         />
       </main>

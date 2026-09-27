@@ -12,7 +12,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, pulseAnim, ambText } from "../shared";
+import { Amb, ALbl, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 10;
@@ -30,7 +30,32 @@ const VALUES = [
 
 const BELT_Y = 150;
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  values: string;
+  onward: string;
+  theNameOwns: string;
+  theBadgeRides: string;
+};
+
+export const PY_TYPES_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    values: "قيم",
+    onward: "نمضي",
+    theNameOwns: "الاسم لا يحمل شارة",
+    theBadgeRides: "الشارة ترافق القيمة",
+  },
+  en: {
+    values: "values",
+    onward: "onward",
+    theNameOwns: "the name owns no badge",
+    theBadgeRides: "the badge rides the value",
+  },
+};
+
 export function PyTypesLoop({ lang }: AmbientSceneProps) {
+  const L = PY_TYPES_LOOP_TEXTS[lang ?? "ar"];
   /* each value rides the belt during its own third of the cycle */
   return (
     <Amb title="Values riding the belt, each wearing its own type badge — the badge never transfers">
@@ -49,10 +74,10 @@ export function PyTypesLoop({ lang }: AmbientSceneProps) {
         );
       })}
       <ALbl x={90} y={BELT_Y + 62} size={12} fill="var(--ink-2)">
-        {ambText(lang, "قيم", "values")}
+        {L.values}
       </ALbl>
       <ALbl x={390} y={BELT_Y + 62} size={12} fill="var(--ink-2)">
-        {ambText(lang, "نمضي", "onward")}
+        {L.onward}
       </ALbl>
 
       {/* the name tag — fixed above the station, badge-less */}
@@ -66,7 +91,7 @@ export function PyTypesLoop({ lang }: AmbientSceneProps) {
         * on x=310 (left edge ≈ 239 vs glyph right edge ≈ 243). x=395 keeps
         * ≥50 units clearance at both viewports. */}
       <ALbl x={395} y={58} size={12} fill="var(--ink-2)">
-        {ambText(lang, "الاسم لا يحمل شارة", "the name owns no badge")}
+        {L.theNameOwns}
       </ALbl>
 
       {VALUES.map((val, i) => {
@@ -122,7 +147,7 @@ export function PyTypesLoop({ lang }: AmbientSceneProps) {
       })}
 
       <ALbl x={240} y={236} size={12} fill="var(--ink-2)">
-        {ambText(lang, "الشارة ترافق القيمة", "the badge rides the value")}
+        {L.theBadgeRides}
       </ALbl>
     </Amb>
   );

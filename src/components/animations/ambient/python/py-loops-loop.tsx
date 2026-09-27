@@ -11,7 +11,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, sanitizeKeyTimes, ambText } from "../shared";
+import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 12;
@@ -34,7 +34,32 @@ function holdAnim(at: number, until: number): { values: string; keyTimes: string
   return { values: vals.join(";"), keyTimes: kts.join(";") };
 }
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  item: string;
+  item2: string;
+  output: string;
+  oneBeadAt: string;
+};
+
+export const PY_LOOPS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    item: "العنصر",
+    item2: "العنصر:",
+    output: "الخرج:",
+    oneBeadAt: "حبة واحدة في كل مرة",
+  },
+  en: {
+    item: "item",
+    item2: "item:",
+    output: "output:",
+    oneBeadAt: "one bead at a time",
+  },
+};
+
 export function PyLoopsLoop({ lang }: AmbientSceneProps) {
+  const L = PY_LOOPS_LOOP_TEXTS[lang ?? "ar"];
   /* each bead i is active during its fifth of the cycle */
   const seg = (i: number) => ({ start: 0.04 + i * 0.185, end: 0.04 + (i + 1) * 0.185 });
   /* the pointer rides the chain with station holds */
@@ -74,7 +99,7 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
         <line x1={0} y1={-22} x2={0} y2={-12} stroke={VIOLET} strokeWidth={1.8} />
         <rect x={-24} y={-52} width={48} height={20} rx={6} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.2} />
         <ALbl x={0} y={-41} size={12} fill={VIOLET}>
-          {ambText(lang, "العنصر", "item")}
+          {L.item}
         </ALbl>
         <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={`M ${X0} ${CHAIN_Y} L ${X0 + (BEADS.length - 1) * STEP} ${CHAIN_Y}`} calcMode="linear" keyPoints={KP.map((v) => v.toFixed(4)).join(";")} keyTimes={KT.map((v) => v.toFixed(4)).join(";")} />
       </g>
@@ -107,14 +132,14 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
 
       {/* console frame label */}
       <ALbl x={70} y={186} size={12} fill="var(--ink-2)">
-        {ambText(lang, "العنصر:", "item:")}
+        {L.item2}
       </ALbl>
       <ALbl x={70} y={226} size={12} fill="var(--ink-2)">
-        {ambText(lang, "الخرج:", "output:")}
+        {L.output}
       </ALbl>
       <rect x={58} y={172} width={384} height={66} rx={10} fill="none" stroke="var(--hairline)" strokeWidth={1.2} opacity={0.7} />
       <ALbl x={240} y={258} size={12} fill={AMBER}>
-        {ambText(lang, "حبة واحدة في كل مرة", "one bead at a time")}
+        {L.oneBeadAt}
       </ALbl>
     </Amb>
   );

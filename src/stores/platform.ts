@@ -10,6 +10,7 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type { Lang } from "@/lib/i18n/dictionaries";
+import { getCatalog } from "@/lib/i18n/catalog";
 
 /* ---------- safe storage wrapper (M13.2) ---------- */
 function safeStorage() {
@@ -97,10 +98,7 @@ export const useLangStore = create<LangState>()(
         if (typeof document !== "undefined") {
           document.documentElement.lang = lang;
           document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-          document.title =
-            lang === "ar"
-              ? "ديب وير — تعلَّم التقنية بالعربية"
-              : "DeepWire — Learn tech in Arabic";
+          document.title = getCatalog(lang).ui.meta.title;
         }
         set({ lang });
       },

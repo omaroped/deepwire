@@ -190,7 +190,7 @@ export function Header({
             <span className="font-mono text-sm font-bold">DW</span>
           </span>
           <span className="hidden font-serif text-lg font-bold text-[var(--ink)] sm:block">
-            {lang === "ar" ? "ديب وير" : "DeepWire"}
+            {d.header.brand}
           </span>
         </button>
 
@@ -269,14 +269,14 @@ export function Header({
           </button>
           <button
             onClick={() => setLang(lang === "ar" ? "en" : "ar")}
-            aria-label={lang === "ar" ? "Switch to English" : "التبديل إلى العربية"}
+            aria-label={d.header.langToggleAria}
             className="grid h-10 w-10 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-sm font-bold text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
           >
-            {lang === "ar" ? "EN" : "ع"}
+            {d.header.langBadge}
           </button>
           <button
             onClick={toggleTheme}
-            aria-label={lang === "ar" ? "تبديل السمة" : "Toggle theme"}
+            aria-label={d.header.themeToggleAria}
             aria-pressed={theme === "terminal"}
             className="grid h-10 w-10 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
           >
@@ -312,7 +312,7 @@ export function Header({
             >
               <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-[var(--hairline)]" />
               <div className="flex items-center justify-between">
-                <h2 className="font-serif text-lg font-bold">{lang === "ar" ? "الوحدات" : "Modules"}</h2>
+                <h2 className="font-serif text-lg font-bold">{d.header.modulesTitle}</h2>
                 <button onClick={() => setDrawer(false)} aria-label={d.common.close} className="grid h-9 w-9 place-items-center rounded-full border border-[var(--hairline)]">
                   <X className="h-4 w-4" />
                 </button>

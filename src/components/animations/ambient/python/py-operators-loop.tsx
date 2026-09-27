@@ -10,7 +10,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, sanitizeKeyTimes, ambText } from "../shared";
+import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 /** discrete hold: fully visible exactly inside [at, until] */
 function holdAnim(at: number, until: number): { values: string; keyTimes: string } {
   const a = Math.max(0, at);
@@ -36,7 +36,29 @@ const ROUNDS = [
 
 const GATE = { x: 240, y: 140 };
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  theMachine: string;
+  operands: string;
+  results: string;
+};
+
+export const PY_OPERATORS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    theMachine: "الآلة",
+    operands: "المعاملات",
+    results: "النتائج",
+  },
+  en: {
+    theMachine: "the machine",
+    operands: "operands",
+    results: "results",
+  },
+};
+
 export function PyOperatorsLoop({ lang }: AmbientSceneProps) {
+  const L = PY_OPERATORS_LOOP_TEXTS[lang ?? "ar"];
   return (
     <Amb title="The operator machine: operands roll in, the gear turns, results pop out">
       {/* the machine body */}
@@ -64,7 +86,7 @@ export function PyOperatorsLoop({ lang }: AmbientSceneProps) {
         <animateTransform attributeName="transform" type="rotate" from={`0 ${GATE.x - 26} ${GATE.y}`} to={`360 ${GATE.x - 26} ${GATE.y}`} dur="2.4s" repeatCount="indefinite" />
       </g>
       <ALbl x={GATE.x + 12} y={GATE.y + 60} size={12} fill="var(--ink-2)">
-        {ambText(lang, "الآلة", "the machine")}
+        {L.theMachine}
       </ALbl>
 
       {ROUNDS.map((r, i) => {
@@ -137,10 +159,10 @@ export function PyOperatorsLoop({ lang }: AmbientSceneProps) {
       })}
 
       <ALbl x={90} y={70} size={12} fill="var(--ink-2)">
-        {ambText(lang, "المعاملات", "operands")}
+        {L.operands}
       </ALbl>
       <ALbl x={410} y={100} size={12} fill="var(--ink-2)">
-        {ambText(lang, "النتائج", "results")}
+        {L.results}
       </ALbl>
       <ALbl x={240} y={244} size={12} fill="var(--ink-2)">
         7 + 2 = 9 · 7 * 2 = 14 · 7 // 2 = 3

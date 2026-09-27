@@ -10,7 +10,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, sanitizeKeyTimes, ambText } from "../shared";
+import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 10;
@@ -30,7 +30,26 @@ function holdAnim(at: number, until: number): { values: string; keyTimes: string
 const BAR = { x: 150, y: 56 };
 const NET = { x: 190, y: 210 };
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  exceptCaught: string;
+  theAcrobatNever: string;
+};
+
+export const PY_EXCEPTIONS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    exceptCaught: "except: أُلتقط",
+    theAcrobatNever: "البهلوان لا يلامس الأرض أبدًا",
+  },
+  en: {
+    exceptCaught: "except: caught",
+    theAcrobatNever: "the acrobat never hits the floor",
+  },
+};
+
 export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
+  const L = PY_EXCEPTIONS_LOOP_TEXTS[lang ?? "ar"];
   const fall = holdAnim(0.08, 0.4);
   const caught = holdAnim(0.4, 0.62);
   const roll = holdAnim(0.62, 0.86);
@@ -78,7 +97,7 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
           keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"
         />
         <ALbl x={NET.x} y={NET.y + 26} size={12} fill={GREEN}>
-          {ambText(lang, "except: أُلتقط", "except: caught")}
+          {L.exceptCaught}
         </ALbl>
       </g>
 
@@ -115,7 +134,7 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
       </g>
 
       <ALbl x={120} y={258} size={12} fill="var(--ink-2)">
-        {ambText(lang, "البهلوان لا يلامس الأرض أبدًا", "the acrobat never hits the floor")}
+        {L.theAcrobatNever}
       </ALbl>
     </Amb>
   );

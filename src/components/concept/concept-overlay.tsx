@@ -192,7 +192,7 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
             <h1 className="font-serif text-lg font-bold text-[var(--ink)] sm:text-xl">{lang === "ar" ? seed.title : seed.titleEn}</h1>
           </div>
           <div className="h-10 w-10 animate-spin rounded-full border-2 border-[var(--hairline)] border-t-[var(--accent)]" aria-hidden="true" />
-          <p className="text-sm text-[var(--ink-3)]">{lang === "ar" ? "جارٍ تجهيز الدرس…" : "Preparing the lesson…"}</p>
+          <p className="text-sm text-[var(--ink-3)]">{d.concept.preparing}</p>
         </div>
       </motion.div>
     );
@@ -429,7 +429,7 @@ function ConceptNav({
       ) : (
         <span className="flex items-center justify-end">
           <span className="rounded-2xl border border-dashed border-[var(--hairline)] px-4 py-3 text-xs text-[var(--ink-3)]">
-            {lang === "ar" ? "المفهوم الأخير في الوحدة" : "Last concept in this module"}
+            {dict.concept.lastInModule}
           </span>
         </span>
       )}

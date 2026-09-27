@@ -70,7 +70,7 @@ export function TermsBanner() {
   return (
     <div
       role="region"
-      aria-label={lang === "ar" ? "إشعار الشروط" : "terms notice"}
+      aria-label={d.common.termsNoticeAria}
       dir={lang === "ar" ? "rtl" : "ltr"}
       style={{
         position: "fixed",

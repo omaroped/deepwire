@@ -1,5 +1,6 @@
 import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 import nextTypescript from "eslint-config-next/typescript";
+import noInlineBilingual from "./eslint-rules/no-inline-bilingual.mjs";
 import { dirname } from "path";
 import { fileURLToPath } from "url";
 
@@ -43,6 +44,17 @@ const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
     "no-undef": "off",
     "no-unreachable": "off",
     "no-useless-escape": "off",
+  },
+}, {
+  // ADR-0015 D4 / Q5.3 — the literals law, first rule: no bilingual
+  // string picks inline; strings live in the catalog (ui.*) or typed
+  // labels trees. ambText is sealed (helper deleted with its last site).
+  files: ["src/**/*.ts", "src/**/*.tsx"],
+  plugins: {
+    dw: { rules: { "no-inline-bilingual": noInlineBilingual } },
+  },
+  rules: {
+    "dw/no-inline-bilingual": "error",
   },
 }, {
   // S054 — resurrection tripwire: the S051–S056 diet removed these packages

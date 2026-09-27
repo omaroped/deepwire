@@ -10,17 +10,18 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, pulseAnim, cl01, sanitizeKeyTimes, ambText } from "../shared";
+import { Amb, ALbl, pulseAnim, cl01, sanitizeKeyTimes } from "../shared";
+import type { AmbientSceneProps } from "../../registry";
+import { t } from "@/lib/i18n/catalog";
 
 /** discrete hold: fully visible exactly inside [at, until], fast fades at both edges */
 function holdAnim(at: number, until: number): { values: string; keyTimes: string } {
   const a = cl01(at);
   const u = Math.max(a + 0.04, cl01(until));
   const kts = sanitizeKeyTimes([0, a, Math.min(a + 0.02, u), Math.max(u - 0.02, a + 0.02), u, 1]);
-  const vals = kts.map((t) => (t <= a || t >= u ? 0 : 1));
+  const vals = kts.map((kt) => (kt <= a || kt >= u ? 0 : 1));
   return { values: vals.join(";"), keyTimes: kts.join(";") };
 }
-import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 12;
 const CYAN = "var(--net-cyan)";
@@ -45,7 +46,32 @@ const HUB = { x: 240, y: 138 };
 /* the hub lands at 0.72 */
 const HUB_AT = 0.72;
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror; nodeStats/hubLinks
+   carry {placeholder} interpolation via the catalog t() (D2). */
+type LoopTexts = {
+  nodeStats: string;
+  hubLinks: string;
+  meshChokes: string;
+  starBreathes: string;
+};
+
+export const RB_SCALING_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    nodeStats: "عقد: {n} · وصلات: {links}",
+    hubLinks: "المركز: {n} وصلات",
+    meshChokes: "الشبكة الكاملة تختنق",
+    starBreathes: "النجمة تتنفس",
+  },
+  en: {
+    nodeStats: "{n} nodes · {links} links",
+    hubLinks: "hub: {n} links",
+    meshChokes: "full mesh chokes",
+    starBreathes: "the star breathes",
+  },
+};
+
 export function RbScalingLoop({ lang }: AmbientSceneProps) {
+  const L = RB_SCALING_LOOP_TEXTS[lang ?? "ar"];
   const links: Array<[number, number]> = [];
   for (let a = 0; a < DOTS.length; a++) for (let b = a + 1; b < DOTS.length; b++) links.push([a, b]);
   const linkCount = (i: number) => (i * (i - 1)) / 2; /* exact N(N−1)/2 */
@@ -87,7 +113,7 @@ export function RbScalingLoop({ lang }: AmbientSceneProps) {
           <g key={`c${n}`} opacity={0}>
             <animate attributeName="opacity" values={p.values} keyTimes={p.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
             <ALbl x={58} y={252} size={12} fill={n >= 5 ? DANGER : "var(--ink-2)"}>
-              {ambText(lang, `عقد: ${n} · وصلات: ${linkCount(n)}`, `${n} nodes · ${linkCount(n)} links`)}
+              {t(L.nodeStats, { n, links: linkCount(n) })}
             </ALbl>
           </g>
         );
@@ -109,7 +135,7 @@ export function RbScalingLoop({ lang }: AmbientSceneProps) {
         <g opacity={0}>
           <animate attributeName="opacity" values={`0;0;1;1;0`} keyTimes={`0;${HUB_AT};${(HUB_AT + 0.04).toFixed(4)};0.96;1`} dur={`${DUR}s`} repeatCount="indefinite" />
           <ALbl x={410} y={252} size={12} fill={GREEN}>
-            {ambText(lang, "المركز: 6 وصلات", "hub: 6 links")}
+            {t(L.hubLinks, { n: 6 })}
           </ALbl>
         </g>
       </g>
@@ -118,13 +144,13 @@ export function RbScalingLoop({ lang }: AmbientSceneProps) {
       <g opacity={0}>
         <animate attributeName="opacity" values={pulseAnim(0.3, 0.02, 0.2, 1).values} keyTimes={pulseAnim(0.3, 0.02, 0.2, 1).keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <ALbl x={240} y={30} size={12} fill={DANGER}>
-          {ambText(lang, "الشبكة الكاملة تختنق", "full mesh chokes")}
+          {L.meshChokes}
         </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={pulseAnim(0.86, 0.02, 0.1, 1).values} keyTimes={pulseAnim(0.86, 0.02, 0.1, 1).keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <ALbl x={240} y={30} size={12} fill={GREEN}>
-          {ambText(lang, "النجمة تتنفس", "the star breathes")}
+          {L.starBreathes}
         </ALbl>
       </g>
     </Amb>

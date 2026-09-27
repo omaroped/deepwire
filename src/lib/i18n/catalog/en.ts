@@ -35,6 +35,15 @@ export const en: Catalog = {
       of: "of",
       completed: "completed",
       live: "live",
+      termsNoticeAria: "terms notice",
+    },
+    header: {
+      brand: "DeepWire",
+      modulesTitle: "Modules",
+      /* the toggle aria names the ACTION — switching to the other language */
+      langToggleAria: "التبديل إلى العربية",
+      langBadge: "ع",
+      themeToggleAria: "Toggle theme",
     },
     nav: {
       home: "Home",
@@ -54,6 +63,7 @@ export const en: Catalog = {
       cta: "Start learning",
       ctaSecondary: "Explore modules",
       time: "minutes per concept",
+      verifiedClauses: "{count} machine clauses verify what every animation teaches — measured, not asserted",
     },
     journey: {
       title: "The learning journey",
@@ -66,6 +76,7 @@ export const en: Catalog = {
       youAreHere: "You are here",
       startLearning: "Start concept",
       reviewConcept: "Review concept",
+      interactiveChip: "interactive",
     },
     card: {
       guided: "Guided tour",
@@ -92,6 +103,8 @@ export const en: Catalog = {
       meaning: "Meaning",
       deepwireUrl: "Deep link",
       notFound: "Concept not found",
+      preparing: "Preparing the lesson…",
+      lastInModule: "Last concept in this module",
     },
     player: {
       playStep: "Play step",
@@ -214,6 +227,8 @@ export const en: Catalog = {
       clear: "Clear conversation",
       offline: "The tutor backend is unreachable — here is the current step's lesson content:",
       contextStep: "Current step",
+      quickPrompts: ["Explain this step simply", "Why does this happen here?", "Give me an everyday example"],
+      tone: "in English, warm and clear",
     },
     analytics: {
       open: "Progress dashboard",
@@ -273,6 +288,23 @@ export const en: Catalog = {
       contextMode: (m: "guided" | "loop"): string => (m === "guided" ? "Guided" : "Loop"),
       charLimit: "2000 characters max",
       betaBadge: "Beta",
+    },
+    /* Q4.1 phone-strategy prototype page (NEEDS-OMAR) — Q5.3 catalog move */
+    proto: {
+      head: "Q4.1 — phone strategy prototypes (390px)",
+      protoA: "Prototype A — portrait composition (stage units 1:1 with CSS px)",
+      protoB: "Prototype B — active camera framing (real landscape scene)",
+      narration: "narration below the stage (HTML)",
+      needOmar: "needs Omar's pick — NEEDS-OMAR",
+      specimenTitle: "Layout primitives specimen (Q4.2)",
+      foot: "Both prototypes teach py-lists across 5 steps. The decision: which strategy ships in the shared stage (Q4.6)?",
+    },
+    /* deterministic audit probe (/audit) — canned tutor fixtures */
+    auditProbe: {
+      cannedUser: "Why does TTL drop by one at every router?",
+      cannedAssistant: "What you see in this step is the packet's TTL starting at 64. Every router that forwards the packet decrements it by one first — this stops packets from circling forever if routing tables ever form a loop. Watch the small number riding above the packet as it moves: 64 at Host A, 63 after Router R1, then 62 after Router R2 — and when TTL reaches zero the router drops the packet and sends an ICMP Time Exceeded message. traceroute uses exactly this mechanism to draw the journey's path.",
+      conceptTitle: "Packets",
+      stepTitle: "TTL and loss",
     },
   },
   course: {},

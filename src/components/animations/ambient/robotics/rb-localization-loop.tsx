@@ -10,7 +10,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, pulseAnim, ambText } from "../shared";
+import { Amb, ALbl, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 12;
@@ -28,7 +28,29 @@ const RING = Array.from({ length: 12 }).map((_, i) => {
   return { a, r: q(52 + ((i * 37) % 23)), big: i % 4 === 0 };
 });
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  truePose: string;
+  motionScatters: string;
+  sensingConverges: string;
+};
+
+export const RB_LOCALIZATION_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    truePose: "الموقع الحقيقي",
+    motionScatters: "الحركة تبعثر",
+    sensingConverges: "الاستشعار يقرّب",
+  },
+  en: {
+    truePose: "true pose",
+    motionScatters: "motion scatters",
+    sensingConverges: "sensing converges",
+  },
+};
+
 export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
+  const L = RB_LOCALIZATION_LOOP_TEXTS[lang ?? "ar"];
   /* scatter window: scale up over [0.05, 0.4]; converge: back down [0.5, 0.85] */
   const scatterPulse = pulseAnim(0.05, 0.3, 0.06, 0.95);
   const convergePulse = pulseAnim(0.5, 0.3, 0.06, 0.95);
@@ -46,7 +68,7 @@ export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
         <circle cx={TX + 4} cy={TY} r={1.8} fill={CYAN} />
       </g>
       <ALbl x={TX} y={TY + 40} size={12} fill="var(--ink-2)">
-        {ambText(lang, "الموقع الحقيقي", "true pose")}
+        {L.truePose}
       </ALbl>
 
       {/* the breathing cloud — scaled around the robot pivot
@@ -78,13 +100,13 @@ export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
       <g opacity={0}>
         <animate attributeName="opacity" values={scatterPulse.values} keyTimes={scatterPulse.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <ALbl x={120} y={252} size={12} fill={GREEN}>
-          {ambText(lang, "الحركة تبعثر", "motion scatters")}
+          {L.motionScatters}
         </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={convergePulse.values} keyTimes={convergePulse.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <ALbl x={360} y={252} size={12} fill={VIOLET}>
-          {ambText(lang, "الاستشعار يقرّب", "sensing converges")}
+          {L.sensingConverges}
         </ALbl>
       </g>
 

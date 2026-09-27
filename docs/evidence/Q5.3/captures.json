@@ -1,0 +1,53 @@
+{
+  "base": "http://localhost:3000",
+  "shots": [
+    {
+      "name": "chrome-home-1440-ar",
+      "file": "chrome-home-1440-ar.png"
+    },
+    {
+      "name": "chrome-home-1440-ar-footer",
+      "file": "chrome-home-1440-ar-footer.png"
+    },
+    {
+      "name": "chrome-home-1440-en",
+      "file": "chrome-home-1440-en.png"
+    },
+    {
+      "name": "chrome-home-1440-en-footer",
+      "file": "chrome-home-1440-en-footer.png"
+    },
+    {
+      "name": "chrome-home-390-ar",
+      "file": "chrome-home-390-ar.png"
+    },
+    {
+      "name": "chrome-home-390-ar-footer",
+      "file": "chrome-home-390-ar-footer.png"
+    },
+    {
+      "name": "chrome-home-390-en",
+      "file": "chrome-home-390-en.png"
+    },
+    {
+      "name": "chrome-home-390-en-footer",
+      "file": "chrome-home-390-en-footer.png"
+    },
+    {
+      "name": "proto-430-ar",
+      "file": "proto-430-ar.png"
+    },
+    {
+      "name": "proto-430-en",
+      "file": "proto-430-en.png"
+    },
+    {
+      "name": "audit-tutor-1280-ar",
+      "file": "audit-tutor-1280-ar.png"
+    },
+    {
+      "name": "audit-tutor-1280-en",
+      "file": "audit-tutor-1280-en.png"
+    }
+  ]
+}

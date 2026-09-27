@@ -11,7 +11,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, pulseAnim, ambText } from "../shared";
+import { Amb, ALbl, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 10;
@@ -23,7 +23,32 @@ const DANGER = "var(--danger)";
 
 const VEIL_Y = 140;
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  theSameShape: string;
+  theChannel: string;
+  fast: string;
+  stalling: string;
+};
+
+export const RB_TRANSPARENCY_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    theSameShape: "الشكل نفسه",
+    theChannel: "القناة",
+    fast: "سريع",
+    stalling: "يتعثر",
+  },
+  en: {
+    theSameShape: "the same shape",
+    theChannel: "the channel",
+    fast: "fast",
+    stalling: "stalling",
+  },
+};
+
 export function RbTransparencyLoop({ lang }: AmbientSceneProps) {
+  const L = RB_TRANSPARENCY_LOOP_TEXTS[lang ?? "ar"];
   /* healthy window [0.05, 0.45]; stutter window [0.5, 0.85] */
   const okPulse = pulseAnim(0.05, 0.03, 0.37, 1);
   const warnPulse = pulseAnim(0.5, 0.03, 0.33, 1);
@@ -42,7 +67,7 @@ export function RbTransparencyLoop({ lang }: AmbientSceneProps) {
         </g>
       ))}
       <ALbl x={240} y={116} size={12} fill="var(--ink-2)">
-        {ambText(lang, "الشكل نفسه", "the same shape")}
+        {L.theSameShape}
       </ALbl>
 
       {/* the veil */}
@@ -52,7 +77,7 @@ export function RbTransparencyLoop({ lang }: AmbientSceneProps) {
       <line x1={270} y1={VEIL_Y} x2={270} y2={180} stroke={VIOLET} strokeWidth={1.4} strokeDasharray="3 4" opacity={0.6} />
       <rect x={110} y={180} width={260} height={40} rx={10} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.2} />
       <ALbl x={240} y={200} size={12} fill="var(--ink-2)">
-        {ambText(lang, "القناة", "the channel")}
+        {L.theChannel}
       </ALbl>
 
       {/* healthy byte dots — cross briskly in the OK window */}
@@ -97,13 +122,13 @@ export function RbTransparencyLoop({ lang }: AmbientSceneProps) {
       <g opacity={0}>
         <animate attributeName="opacity" values={okPulse.values} keyTimes={okPulse.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <ALbl x={150} y={252} size={12} fill={GREEN}>
-          {ambText(lang, "سريع", "fast")}
+          {L.fast}
         </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={warnPulse.values} keyTimes={warnPulse.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <ALbl x={330} y={252} size={12} fill={DANGER}>
-          {ambText(lang, "يتعثر", "stalling")}
+          {L.stalling}
         </ALbl>
       </g>
     </Amb>

@@ -10,7 +10,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, pulseAnim, cl01, ambText } from "../shared";
+import { Amb, ALbl, pulseAnim, cl01 } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 14;
@@ -74,7 +74,23 @@ const AS = miniAStar();
 const px = (c: number) => GX + c * CELL + CELL / 2;
 const py = (r: number) => GY + r * CELL + CELL / 2;
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  thePathLights: string;
+};
+
+export const RB_COGNITION_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    thePathLights: "يضيء المسار",
+  },
+  en: {
+    thePathLights: "the path lights up",
+  },
+};
+
 export function RbCognitionLoop({ lang }: AmbientSceneProps) {
+  const L = RB_COGNITION_LOOP_TEXTS[lang ?? "ar"];
   /* expansion window: cells light at [0.06, 0.62] spread by index;
      path dots light at [0.66, 0.9] spread by path index */
   const expFrac = (i: number) => cl01(0.06 + (i / Math.max(1, AS.order.length - 1)) * 0.56);
@@ -145,7 +161,7 @@ export function RbCognitionLoop({ lang }: AmbientSceneProps) {
       })}
 
       <ALbl x={300} y={244} size={12} fill={VIOLET}>
-        {ambText(lang, "يضيء المسار", "the path lights up")}
+        {L.thePathLights}
       </ALbl>
     </Amb>
   );

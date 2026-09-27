@@ -18,7 +18,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, pulseAnim as loopPulse, sanitizeKeyTimes, ambText } from "../shared";
+import { Amb, ALbl, pulseAnim as loopPulse, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 11;
@@ -69,7 +69,23 @@ const PRESS = pressKeyTimes();
 
 const NAMES = ["r1", "r2", "r3"];
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  oneBlueprintMany: string;
+};
+
+export const PY_OOP_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    oneBlueprintMany: "مخطط واحد وكائنات كثيرة",
+  },
+  en: {
+    oneBlueprintMany: "one blueprint, many instances",
+  },
+};
+
 export function PyOopLoop({ lang }: AmbientSceneProps) {
+  const L = PY_OOP_LOOP_TEXTS[lang ?? "ar"];
   return (
     <Amb title="The blueprint stamps: each card stops under the press, is stamped, and rolls out a labeled object">
       {/* the stamping axis — a faint guide rail anchoring press to belt.
@@ -191,7 +207,7 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
       </g>
 
       <ALbl x={240} y={258} size={12} fill="var(--ink-2)">
-        {ambText(lang, "مخطط واحد وكائنات كثيرة", "one blueprint, many instances")}
+        {L.oneBlueprintMany}
       </ALbl>
     </Amb>
   );

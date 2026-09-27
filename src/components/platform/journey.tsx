@@ -97,7 +97,7 @@ function ConceptCard({
             {bespoke ? (
               <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--accent-tint)] px-2 py-0.5 text-[10px] font-bold text-[var(--accent-deep)]">
                 <MousePointerClick className="h-3 w-3" />
-                {lang === "ar" ? "تفاعلي" : "interactive"}
+                {d.journey.interactiveChip}
               </span>
             ) : null}
           </div>

@@ -10,7 +10,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, pulseAnim, cl01, sanitizeKeyTimes, ambText } from "../shared";
+import { Amb, ALbl, pulseAnim, cl01, sanitizeKeyTimes } from "../shared";
 
 /** once a robot knows the news, it keeps glowing (discrete hold) */
 function holdAnim(at: number): { values: string; keyTimes: string } {
@@ -67,7 +67,26 @@ const maxRing = Math.max(...RINGS);
 const lightPhase = (i: number) => cl01(0.08 + (RINGS[i] / (maxRing + 1)) * 0.5);
 
 /* hop edges: a message dot travels each edge when its far end lights */
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  news: string;
+  gossipEveryoneEventually: string;
+};
+
+export const RB_DISTRIBUTED_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    news: "خبر",
+    gossipEveryoneEventually: "الهمس: الجميع يعرف في النهاية",
+  },
+  en: {
+    news: "news",
+    gossipEveryoneEventually: "gossip: everyone eventually knows",
+  },
+};
+
 export function RbDistributedLoop({ lang }: AmbientSceneProps) {
+  const L = RB_DISTRIBUTED_LOOP_TEXTS[lang ?? "ar"];
   /* full-consensus flash near the end */
   const allFlash = pulseAnim(0.86, 0.02, 0.08, 1);
   return (
@@ -114,7 +133,7 @@ export function RbDistributedLoop({ lang }: AmbientSceneProps) {
               <animate attributeName="opacity" values={p.values} keyTimes={p.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
             </circle>
             {/* the source badge */}
-            {isSrc ? <ALbl x={n.x} y={n.y - 22} size={12} fill={VIOLET}>{ambText(lang, "خبر", "news")}</ALbl> : null}
+            {isSrc ? <ALbl x={n.x} y={n.y - 22} size={12} fill={VIOLET}>{L.news}</ALbl> : null}
           </g>
         );
       })}
@@ -135,7 +154,7 @@ export function RbDistributedLoop({ lang }: AmbientSceneProps) {
       </circle>
 
       <ALbl x={220} y={256} size={12} fill="var(--ink-2)">
-        {ambText(lang, "الهمس: الجميع يعرف في النهاية", "gossip: everyone eventually knows")}
+        {L.gossipEveryoneEventually}
       </ALbl>
     </Amb>
   );

@@ -10,7 +10,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, pulseAnim, cl01, ambText } from "../shared";
+import { Amb, ALbl, pulseAnim, cl01 } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 14;
@@ -48,7 +48,23 @@ KT_LIST.push(1);
 const CART_KP = KP_LIST.map((v) => v.toFixed(4)).join(";");
 const CART_KT = KT_LIST.map((v) => v.toFixed(4)).join(";");
 
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  theServiceRound: string;
+};
+
+export const RB_SERVICE_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    theServiceRound: "جولة الخدمة",
+  },
+  en: {
+    theServiceRound: "the service round",
+  },
+};
+
 export function RbServiceLoop({ lang }: AmbientSceneProps) {
+  const L = RB_SERVICE_LOOP_TEXTS[lang ?? "ar"];
   return (
     <Amb title="A service cart making its rounds: home, hospital, hotel, farm — pausing at each">
       {/* the route */}
@@ -90,7 +106,7 @@ export function RbServiceLoop({ lang }: AmbientSceneProps) {
       </g>
 
       <ALbl x={240} y={112} size={12} fill="var(--ink-2)">
-        {ambText(lang, "جولة الخدمة", "the service round")}
+        {L.theServiceRound}
       </ALbl>
     </Amb>
   );

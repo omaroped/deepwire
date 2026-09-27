@@ -10,7 +10,7 @@
    ============================================================ */
 
 import React from "react";
-import { Amb, ALbl, pulseAnim, ambText } from "../shared";
+import { Amb, ALbl, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 
 const DUR = 11;
@@ -25,7 +25,26 @@ const BASE = 208;
 /* beam sweep: the eye pivots at (240, 60), beam length 150,
    sweeping angle from -52° to +52° (from vertical) */
 const EYE = { x: 240, y: 56 };
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  fusedWorld: string;
+  scan: string;
+};
+
+export const RB_PERCEPTION_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    fusedWorld: "العالم المدمج",
+    scan: "مسح",
+  },
+  en: {
+    fusedWorld: "fused world",
+    scan: "scan",
+  },
+};
+
 export function RbPerceptionLoop({ lang }: AmbientSceneProps) {
+  const L = RB_PERCEPTION_LOOP_TEXTS[lang ?? "ar"];
   return (
     <Amb title="A sensor beam sweeping the scene: points light where it lands, and the fused world holds steady">
       {/* baseline + scene furniture */}
@@ -99,12 +118,12 @@ export function RbPerceptionLoop({ lang }: AmbientSceneProps) {
           <animate attributeName="opacity" values="0.55;1;0.55" dur="5.5s" repeatCount="indefinite" />
         </line>
         <ALbl x={240} y={262} size={12} fill={GREEN}>
-          {ambText(lang, "العالم المدمج", "fused world")}
+          {L.fusedWorld}
         </ALbl>
       </g>
 
       <ALbl x={60} y={70} size={12} fill="var(--ink-2)">
-        {ambText(lang, "مسح", "scan")}
+        {L.scan}
       </ALbl>
     </Amb>
   );

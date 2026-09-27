@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import ZAI from "z-ai-web-dev-sdk";
 import { getContentRecord } from "@/content";
+import { getCatalog } from "@/lib/i18n/catalog";
 import { moduleOfConcept } from "@/content/modules";
 import type { ExplainRequestBody, ExplainResponseBody, TutorTurn } from "@/lib/tutor/types";
 import { hit, overBudget, recordSpend } from "@/lib/api-guard";
@@ -119,7 +120,7 @@ ${vocab}
 ${stepsOutline}
 
 ## قوانين الإجابة (صارمة)
-1. أجب بلغة المتعلّم نفسها: ${ctx.lang === "ar" ? "بالعربية الفصحى المبسّطة، بأسلوب دافئ بصيغة الجمع (جرّبوا، لاحظوا)" : "in English, warm and clear"}.
+1. أجب بلغة المتعلّم نفسها: ${getCatalog(ctx.lang).ui.tutor.tone}.
 2. لا تذكر شيئًا خارج ما تتيحه الخريطة أعلاه: لا مراحل ولا مقاييس ولا أسماء واجهات غير موجودة في المحتوى. إن سُئلت عن شيء خارج المفهوم فاعتذر بلطف واعرض شرح الخطوة الحالية.
 3. المصطلحات التقنية اللاتينية (IP، TTL، θ2، def، ARP…) تبقى لاتينية كما هي، ولا تُترجم.
 4. اجعل الإجابة موجزة: ٣ إلى ٦ جمل. اشرح «لماذا» قبل «كيف» عند الإمكان.

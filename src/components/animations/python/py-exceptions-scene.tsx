@@ -26,8 +26,8 @@ const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 
-export function PyExceptionsScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as PyExceptionsLabels;
+export function PyExceptionsScene({ step, labels }: GuidedSceneProps<PyExceptionsLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-14 · EXCEPTIONS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

@@ -41,8 +41,8 @@ function floorY(i: number) {
   return TOWER_TOP + i * (FLOOR_H + FLOOR_GAP);
 }
 
-export function OsiScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as OsiLabels;
+export function OsiScene({ step, labels }: GuidedSceneProps<OsiLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG NET-08 · OSI" accentVar="var(--mod-networking)">
       <Lbl x={480} y={54} size={20} weight={700}>

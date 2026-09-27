@@ -37,8 +37,8 @@ const BYTES: Array<[number, number, number]> = [
   [0, 42, 19], [21, 42, 12], [35, 42, 24], [61, 42, 14],
 ];
 
-export function HttpHttpsScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as HttpHttpsLabels;
+export function HttpHttpsScene({ step, labels }: GuidedSceneProps<HttpHttpsLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG NET-12 · HTTP/HTTPS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

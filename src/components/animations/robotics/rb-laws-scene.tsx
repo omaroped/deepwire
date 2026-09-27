@@ -31,8 +31,8 @@ const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
 const DANGER = "var(--danger)";
 
-export function RbLawsScene({ step, stepT = 0, labels }: GuidedSceneProps) {
-  const L = labels as unknown as RbLawsLabels;
+export function RbLawsScene({ step, stepT = 0, labels }: GuidedSceneProps<RbLawsLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG RBT-02 · THREE LAWS 1942" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

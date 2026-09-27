@@ -24,7 +24,7 @@ const R_ROOT = { x: 790, y: 140 };
 const R_TLD = { x: 790, y: 300 };
 const R_AUTH = { x: 790, y: 460 };
 
-export function DnsScene({ step, labels }: GuidedSceneProps) {
+export function DnsScene({ step, labels }: GuidedSceneProps<DNSLabels>) {
   return (
     <Scene title={labels.title} dwg="DWG NET-02 · DNS RESOLUTION" accentVar="var(--mod-networking)">
       <Lbl x={480} y={54} size={20} weight={700}>
@@ -41,7 +41,7 @@ export function DnsScene({ step, labels }: GuidedSceneProps) {
 
 /* ---------- Step 1: name → address ---------- */
 
-function StepName({ labels }: { labels: Record<string, string> }) {
+function StepName({ labels }: { labels: DNSLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Device x={300} y={330} kind="laptop" label={labels.browser} color="var(--mod-networking)" scale={1.6} keyGlyph />
@@ -67,7 +67,7 @@ function StepName({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 2: the query chain ---------- */
 
-function StepChain({ labels }: { labels: Record<string, string> }) {
+function StepChain({ labels }: { labels: DNSLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       {/* Step 8 — active hub aura behind the resolver */}
@@ -94,7 +94,7 @@ function StepChain({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 3: root & TLD ---------- */
 
-function StepRoot({ labels }: { labels: Record<string, string> }) {
+function StepRoot({ labels }: { labels: DNSLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Device x={R_RESOLVER.x - 100} y={300} kind="server" label={labels.resolver} color="var(--net-cyan)" />
@@ -132,7 +132,7 @@ function StepRoot({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 4: authoritative answer ---------- */
 
-function StepAuth({ labels }: { labels: Record<string, string> }) {
+function StepAuth({ labels }: { labels: DNSLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Device x={200} y={300} kind="server" label={labels.resolver} color="var(--net-cyan)" />
@@ -167,7 +167,7 @@ function StepAuth({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 5: cache ---------- */
 
-function StepCache({ labels }: { labels: Record<string, string> }) {
+function StepCache({ labels }: { labels: DNSLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Device x={220} y={300} kind="laptop" label={labels.browser} color="var(--mod-networking)" scale={1.4} />

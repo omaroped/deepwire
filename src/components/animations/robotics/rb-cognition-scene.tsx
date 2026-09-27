@@ -200,8 +200,8 @@ function GridWorld({
 
 /* ============================================================ */
 
-export function RbCognitionScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as RbCognitionLabels;
+export function RbCognitionScene({ step, labels }: GuidedSceneProps<RbCognitionLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG RBT-10 · COGNITION & PLANNING" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

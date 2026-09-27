@@ -15,7 +15,7 @@ const INTRO = { opacity: 0, y: 14 };
 const VISIBLE = { opacity: 1, y: 0 };
 const EASE = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const };
 
-export function PyVariablesScene({ step, labels }: GuidedSceneProps) {
+export function PyVariablesScene({ step, labels }: GuidedSceneProps<PyVariablesLabels>) {
   return (
     <Scene title={labels.title} dwg="DWG PY-01 · VARIABLES" accentVar="var(--mod-python)">
       <Lbl x={480} y={54} size={20} weight={700}>
@@ -70,7 +70,7 @@ function NamedBox({
 
 /* ---------- Step 1: a box with a name ---------- */
 
-function StepBox({ labels }: { labels: Record<string, string> }) {
+function StepBox({ labels }: { labels: PyVariablesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.25, ...EASE }} style={{ transformOrigin: "480px 250px" }}>
@@ -88,7 +88,7 @@ function StepBox({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 2: assignment ---------- */
 
-function StepAssign({ labels }: { labels: Record<string, string> }) {
+function StepAssign({ labels }: { labels: PyVariablesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       {/* code line */}
@@ -120,7 +120,7 @@ function StepAssign({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 3: reassignment ---------- */
 
-function StepReassign({ labels }: { labels: Record<string, string> }) {
+function StepReassign({ labels }: { labels: PyVariablesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <rect x={280} y={120} width={400} height={48} rx={10} fill="var(--panel)" />
@@ -164,7 +164,7 @@ function StepReassign({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 4: names bind to objects ---------- */
 
-function StepBind({ labels }: { labels: Record<string, string> }) {
+function StepBind({ labels }: { labels: PyVariablesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <rect x={280} y={120} width={400} height={48} rx={10} fill="var(--panel)" />
@@ -213,7 +213,7 @@ function StepBind({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 5: interactive sandbox ---------- */
 
-function StepTry({ labels }: { labels: Record<string, string> }) {
+function StepTry({ labels }: { labels: PyVariablesLabels }) {
   const [val, setVal] = useState(3);
   const [other, setOther] = useState(100);
   return (

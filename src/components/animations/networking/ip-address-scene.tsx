@@ -45,7 +45,7 @@ function bitsToOctets(bits: boolean[]): number[] {
 
 const octetStr = (o: number[]) => o.join(".");
 
-export function IpAddressScene({ step, labels }: GuidedSceneProps) {
+export function IpAddressScene({ step, labels }: GuidedSceneProps<SceneLabels>) {
   const [bits, setBits] = useState<boolean[]>(() => toBits(OCTETS));
   const octets = useMemo(() => bitsToOctets(bits), [bits]);
   const networkOctets = useMemo(
@@ -81,7 +81,7 @@ export function IpAddressScene({ step, labels }: GuidedSceneProps) {
 
 /* ---------- Step 1: what is an IP address ---------- */
 
-function StepWhat({ labels }: { labels: Record<string, string> }) {
+function StepWhat({ labels }: { labels: SceneLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Wire d="M 330 400 C 420 400 540 400 620 400" color="var(--ink-3)" width={2} flow flowSpeed={5} glowClass="dw-glow-net" />
@@ -106,7 +106,7 @@ function StepWhat({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 2: four octets ---------- */
 
-function StepOctets({ labels }: { labels: Record<string, string> }) {
+function StepOctets({ labels }: { labels: SceneLabels }) {
   const cards = [192, 168, 1, 10];
   const cardW = 168;
   const gap = 34;
@@ -172,7 +172,7 @@ function StepOctets({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 3: binary ---------- */
 
-function StepBinary({ labels }: { labels: Record<string, string> }) {
+function StepBinary({ labels }: { labels: SceneLabels }) {
   const bits = [0, 0, 0, 0, 1, 0, 1, 0]; // 00001010
   const size = 46;
   const gap = 10;
@@ -240,7 +240,7 @@ function StepBinary({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 4: network/host split ---------- */
 
-function StepSplit({ labels }: { labels: Record<string, string> }) {
+function StepSplit({ labels }: { labels: SceneLabels }) {
   const bits = toBits(OCTETS);
   const size = 17;
   const gap = 4;
@@ -323,7 +323,7 @@ function StepTry({
   networkOctets,
   onToggle,
 }: {
-  labels: Record<string, string>;
+  labels: SceneLabels;
   bits: boolean[];
   octets: number[];
   networkOctets: number[];

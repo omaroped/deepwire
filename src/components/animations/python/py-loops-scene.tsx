@@ -28,8 +28,8 @@ const DANGER = "var(--danger)";
 
 const WORDS = ["تمر", "قهوة", "هيل"];
 
-export function PyLoopsScene({ step, stepT = 0, labels }: GuidedSceneProps) {
-  const L = labels as unknown as PyLoopsLabels;
+export function PyLoopsScene({ step, stepT = 0, labels }: GuidedSceneProps<PyLoopsLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-05 · LOOPS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

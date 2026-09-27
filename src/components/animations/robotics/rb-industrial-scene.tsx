@@ -123,7 +123,7 @@ function Arm({ pose, showTags }: { pose: Pose; showTags: boolean }) {
 
 /* ---------- the scene ---------- */
 
-export function RbIndustrialScene({ step, stepT = 0, labels }: GuidedSceneProps) {
+export function RbIndustrialScene({ step, stepT = 0, labels }: GuidedSceneProps<RbIndustrialLabels>) {
   const t = step === 2 ? stepT : 0.14; // step 3 follows the player clock
   const pose = poseAt(t);
   return (
@@ -187,7 +187,7 @@ function BeltBlock({ x, y, label }: { x: number; y: number; label: string }) {
 
 /* ---------- step 1: context ---------- */
 
-function StepContext({ labels }: { labels: Record<string, string> }) {
+function StepContext({ labels }: { labels: RbIndustrialLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Chip x={810} y={140} label="1961" color="var(--mod-robotics)" fontSize={16} h={34} />
@@ -201,7 +201,7 @@ function StepContext({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- step 2: anatomy ---------- */
 
-function StepAnatomy({ labels }: { labels: Record<string, string> }) {
+function StepAnatomy({ labels }: { labels: RbIndustrialLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Note x={92} y={120} w={240} title={labels.chainTitle} lines={[labels.chain1, labels.chain2, labels.chain3]} color="var(--mod-robotics)" />
@@ -224,7 +224,7 @@ function StepAnatomy({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- step 3: the cycle (player-clock driven) ---------- */
 
-function StepCycle({ labels, pose }: { labels: Record<string, string>; pose: Pose }) {
+function StepCycle({ labels, pose }: { labels: RbIndustrialLabels; pose: Pose }) {
   /* state-sync rulebook: phase badge follows the pose */
   const t = pose.t;
   let phase = labels.phaseHome;
@@ -251,7 +251,7 @@ function StepCycle({ labels, pose }: { labels: Record<string, string>; pose: Pos
 
 /* ---------- step 4: why it worked ---------- */
 
-function StepWhy({ labels }: { labels: Record<string, string> }) {
+function StepWhy({ labels }: { labels: RbIndustrialLabels }) {
   const stats = [
     { y: 120, v: "±0.05", unit: "inch", label: labels.statRepeatability },
     { y: 196, v: "24/7", unit: "hours", label: labels.statUptime },
@@ -286,7 +286,7 @@ function StepWhy({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- step 5: economic impact ---------- */
 
-function StepImpact({ labels }: { labels: Record<string, string> }) {
+function StepImpact({ labels }: { labels: RbIndustrialLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       {/* M15: sized so the longest locale (EN) wraps to ≤5 rows of 20px —

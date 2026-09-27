@@ -50,8 +50,8 @@ function ExprTile({ x, y, lhs, op, rhs, result, color, resultColor }: { x: numbe
   );
 }
 
-export function PyOperatorsScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as PyOperatorsLabels;
+export function PyOperatorsScene({ step, labels }: GuidedSceneProps<PyOperatorsLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-03 · OPERATORS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

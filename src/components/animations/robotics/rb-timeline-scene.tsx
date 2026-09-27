@@ -25,8 +25,8 @@ const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
 const DANGER = "var(--danger)";
 
-export function RbTimelineScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as RbTimelineLabels;
+export function RbTimelineScene({ step, labels }: GuidedSceneProps<RbTimelineLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG RBT-04 · SIX DECADES" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

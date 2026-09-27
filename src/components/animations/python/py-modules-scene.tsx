@@ -25,8 +25,8 @@ const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 
-export function PyModulesScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as PyModulesLabels;
+export function PyModulesScene({ step, labels }: GuidedSceneProps<PyModulesLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-12 · MODULES" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

@@ -27,8 +27,8 @@ const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 const ACC = "var(--mod-networking)";
 
-export function SubnettingScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as SubnettingLabels;
+export function SubnettingScene({ step, labels }: GuidedSceneProps<SubnettingLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG NET-09 · SUBNETTING" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

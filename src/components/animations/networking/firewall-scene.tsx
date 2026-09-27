@@ -53,8 +53,8 @@ function Wall({ x, y, w = 84, h = 170 }: { x: number; y: number; w?: number; h?:
   );
 }
 
-export function FirewallScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as FirewallLabels;
+export function FirewallScene({ step, labels }: GuidedSceneProps<FirewallLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG NET-14 · FIREWALL" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

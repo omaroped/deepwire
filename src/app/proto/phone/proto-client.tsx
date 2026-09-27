@@ -160,7 +160,7 @@ export default function ProtoPhoneClient() {
             <h2 className="mb-2 text-sm font-bold text-[var(--ink)]">{copy.protoB}</h2>
             <div className="overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--panel)] p-2">
               <FocusCamera focus={focusRect}>
-                <PyListsScene step={step} labels={labels as unknown as Record<string, string>} />
+                <PyListsScene step={step} labels={labels} />
               </FocusCamera>
             </div>
             <Narration title={stepTitle} body={stepBody} label={copy.narration} step={step} total={5} />

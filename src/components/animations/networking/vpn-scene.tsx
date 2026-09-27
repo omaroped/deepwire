@@ -58,8 +58,8 @@ function WrappedPacket({ x, y, color = VIOLET }: { x: number; y: number; color?:
   );
 }
 
-export function VpnScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as VpnLabels;
+export function VpnScene({ step, labels }: GuidedSceneProps<VpnLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG NET-15 · VPN" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

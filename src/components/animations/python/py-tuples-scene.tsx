@@ -50,8 +50,8 @@ function FrozenTuple({ x, y, items, w = 90 }: { x: number; y: number; items: str
   );
 }
 
-export function PyTuplesScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as PyTuplesLabels;
+export function PyTuplesScene({ step, labels }: GuidedSceneProps<PyTuplesLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-10 · TUPLES" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

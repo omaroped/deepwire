@@ -190,7 +190,7 @@ function MemoryFlow({ steps, k, lang }: { steps: TraceStep[]; k: number; lang: L
           title: f.depth === 1 ? L.frameModule : f.func,
           names: f.names,
           current: f.current,
-        } as unknown as Record<string, unknown>,
+        },
         draggable: false,
         selectable: false,
       });
@@ -202,7 +202,7 @@ function MemoryFlow({ steps, k, lang }: { steps: TraceStep[]; k: number; lang: L
         id: `val-${hv.value}`,
         type: "value",
         position: { x: 330, y: vy },
-        data: { value: hv.value, refs: hv.refs.length } as unknown as Record<string, unknown>,
+        data: { value: hv.value, refs: hv.refs.length },
         draggable: false,
         selectable: false,
       });
@@ -325,7 +325,7 @@ function StructureFlow({ structure, activeLine, lang }: { structure: StructureNo
           line: n.line,
           active,
           color: KIND_COLOR[n.kind] ?? "var(--ink-3)",
-        } as unknown as Record<string, unknown>,
+        },
         draggable: false,
         selectable: false,
       });

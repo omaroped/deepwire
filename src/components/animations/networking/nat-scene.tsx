@@ -44,8 +44,8 @@ const HOUSE_D = "M 70 435 L 70 205 L 230 148 L 390 205 L 390 435 Z";
 const GATE = { x: 560, y: 300 };
 const CLOUD = { x: 820, y: 300 };
 
-export function NatScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as NatLabels;
+export function NatScene({ step, labels }: GuidedSceneProps<NatLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG NET-06 · NAT" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>
@@ -80,7 +80,9 @@ function TvGlyph({ x, y, label, color }: { x: number; y: number; label?: string;
   );
 }
 
-function HomeDevice({ d, label, showIp }: { d: (typeof DEVICES)[number]; label: string; showIp?: boolean }) {
+type HomeDeviceData = { key: "pc" | "phone" | "tv" | "laptop"; x: number; y: number; ip: string; color: string };
+
+function HomeDevice({ d, label, showIp }: { d: HomeDeviceData; label: string; showIp?: boolean }) {
   if (d.key === "tv") {
     return (
       <g>
@@ -292,7 +294,7 @@ function StepReturn({ labels }: { labels: NatLabels }) {
       <path d={HOUSE_D} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
 
       {LANES.map((d) => (
-        <HomeDevice key={d.key} d={d as unknown as (typeof DEVICES)[number]} label={labels[d.key]} />
+        <HomeDevice key={d.key} d={d} label={labels[d.key]} />
       ))}
 
       {/* replies: cloud → router, router → wall, wall → device per lane */}

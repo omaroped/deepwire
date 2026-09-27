@@ -16,7 +16,7 @@ const INTRO = { opacity: 0, y: 14 };
 const VISIBLE = { opacity: 1, y: 0 };
 const EASE = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const };
 
-export function TcpUdpScene({ step, labels }: GuidedSceneProps) {
+export function TcpUdpScene({ step, labels }: GuidedSceneProps<TcpUdpLabels>) {
   return (
     <Scene title={labels.title} dwg="DWG NET-11 · TCP/UDP" accentVar="var(--mod-networking)">
       <Lbl x={480} y={54} size={20} weight={700}>
@@ -33,7 +33,7 @@ export function TcpUdpScene({ step, labels }: GuidedSceneProps) {
 
 /* ---------- Step 1: two transport protocols ---------- */
 
-function StepTwoProtocols({ labels }: { labels: Record<string, string> }) {
+function StepTwoProtocols({ labels }: { labels: TcpUdpLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       {/* TCP lane */}
@@ -88,7 +88,7 @@ function StepTwoProtocols({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 2: three-way handshake ---------- */
 
-function StepHandshake({ labels }: { labels: Record<string, string> }) {
+function StepHandshake({ labels }: { labels: TcpUdpLabels }) {
   /* client left, server right, timeline vertical */
   const cx = 240;
   const sx = 720;
@@ -137,7 +137,7 @@ function StepHandshake({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 3: TCP reliability (loss → silence → retransmit) ---------- */
 
-function StepReliability({ labels }: { labels: Record<string, string> }) {
+function StepReliability({ labels }: { labels: TcpUdpLabels }) {
   const cx = 200;
   const sx = 740;
   return (
@@ -184,7 +184,7 @@ function StepReliability({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 4: UDP speed ---------- */
 
-function StepSpeed({ labels }: { labels: Record<string, string> }) {
+function StepSpeed({ labels }: { labels: TcpUdpLabels }) {
   const cx = 200;
   const sx = 740;
   const rows = [190, 230, 270, 310, 350, 390, 430];
@@ -234,7 +234,7 @@ function StepSpeed({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 5: when to use which ---------- */
 
-function StepUseCases({ labels }: { labels: Record<string, string> }) {
+function StepUseCases({ labels }: { labels: TcpUdpLabels }) {
   const cases = [
     { x: 250, label: "HTTP/HTTPS", use: "TCP", color: "var(--net-green)" },
     { x: 250, label: "SSH", use: "TCP", color: "var(--net-green)" },

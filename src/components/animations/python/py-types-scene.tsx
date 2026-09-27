@@ -45,8 +45,8 @@ function TypedValue({ x, y, value, badge, color, w = 120 }: { x: number; y: numb
   );
 }
 
-export function PyTypesScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as PyTypesLabels;
+export function PyTypesScene({ step, labels }: GuidedSceneProps<PyTypesLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-02 · TYPES" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

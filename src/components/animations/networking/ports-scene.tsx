@@ -36,8 +36,8 @@ const PROGRAMS = [
 
 type ProgKey = (typeof PROGRAMS)[number]["key"];
 
-export function PortsScene({ step, stepT = 0, labels }: GuidedSceneProps) {
-  const L = labels as unknown as PortsLabels;
+export function PortsScene({ step, stepT = 0, labels }: GuidedSceneProps<PortsLabels>) {
+  const L = labels;
   const [sel, setSel] = useState(0);
   return (
     <Scene title={L.title} dwg="DWG NET-03 · PORTS" accentVar="var(--mod-networking)">

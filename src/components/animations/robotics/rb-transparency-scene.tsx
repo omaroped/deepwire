@@ -26,8 +26,8 @@ const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 
-export function RbTransparencyScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as RbTransparencyLabels;
+export function RbTransparencyScene({ step, labels }: GuidedSceneProps<RbTransparencyLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG RBT-13 · TRANSPARENCY" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

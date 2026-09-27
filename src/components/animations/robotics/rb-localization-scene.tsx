@@ -37,8 +37,8 @@ function qj(i: number, seed: number, spread: number): [number, number] {
   return [q(a), q(b)];
 }
 
-export function RbLocalizationScene({ step, stepT = 0, labels }: GuidedSceneProps) {
-  const L = labels as unknown as RbLocalizationLabels;
+export function RbLocalizationScene({ step, stepT = 0, labels }: GuidedSceneProps<RbLocalizationLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG RBT-09 · LOCALIZATION" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

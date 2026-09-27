@@ -34,8 +34,8 @@ function gridDots(cols: number, rows: number, x0: number, y0: number, step: numb
   return out;
 }
 
-export function RbScalingScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as RbScalingLabels;
+export function RbScalingScene({ step, labels }: GuidedSceneProps<RbScalingLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG RBT-14 · SCALING" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

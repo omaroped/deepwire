@@ -29,8 +29,8 @@ const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 
-export function RbServiceScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as RbServiceLabels;
+export function RbServiceScene({ step, labels }: GuidedSceneProps<RbServiceLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG RBT-05 · SERVICE ROBOTS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

@@ -42,8 +42,8 @@ function jitter(i: number, seed: number): [number, number] {
   return [q(a), q(b)];
 }
 
-export function RbPerceptionScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as RbPerceptionLabels;
+export function RbPerceptionScene({ step, labels }: GuidedSceneProps<RbPerceptionLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG RBT-08 · PERCEPTION" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

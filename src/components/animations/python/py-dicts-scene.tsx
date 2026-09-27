@@ -53,8 +53,8 @@ function Drawer({ x, y, k, v, hot, w = 250 }: { x: number; y: number; k: string;
   );
 }
 
-export function PyDictsScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as PyDictsLabels;
+export function PyDictsScene({ step, labels }: GuidedSceneProps<PyDictsLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-08 · DICTS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

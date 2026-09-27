@@ -17,11 +17,11 @@ import { moduleOfConcept } from "@/content/modules";
 
 /* ---------- guided scene contract ---------- */
 
-export interface GuidedSceneProps {
+export interface GuidedSceneProps<L = Record<string, string>> {
   step: number;
   /** 0–1 progress within the current step (continuous motion) */
   stepT?: number;
-  labels: Record<string, string>;
+  labels: L;
   /** current step title + narration (storyboard scenes render them) */
   stepTitle?: string;
   narration?: string;
@@ -34,8 +34,12 @@ export interface AmbientSceneProps {
 }
 
 export interface GuidedSceneEntry {
-  Scene: React.ComponentType<GuidedSceneProps>;
-  labels: Record<Lang, Record<string, string>>;
+  /** scene erased to the any-props runtime contract (single `as` at the
+      guided() boundary — the typed constructor is what proves the match) */
+  Scene: React.ComponentType<GuidedSceneProps<any>>;
+  /** bilingual labels tree, stored honest: the narrowing happens ONLY
+      inside guided(), where L is checked against the scene's own props */
+  labels: Record<Lang, unknown>;
   /** bespoke animated scene (vs storyboard fallback) */
   bespoke: boolean;
 }
@@ -309,70 +313,83 @@ import { RoboticsAmbient, ROBOTICS_AMBIENT_LABELS } from "./ambient/module-ambie
 import { PythonAmbient, PYTHON_AMBIENT_LABELS } from "./ambient/module-ambient";
 import { DronesAmbient, DRONES_AMBIENT_LABELS } from "./ambient/module-ambient";
 
-type AnyScene = React.ComponentType<GuidedSceneProps>;
+/**
+ * Q5.2 (ADR-0015) — the typed constructor for guided entries.
+ * L is inferred from BOTH the scene's props and its labels tree, so a
+ * key missing or mismatched on either side fails HERE at compile time.
+ * Scene erases contravariantly (single `as`); labels upcast to unknown
+ * with no assertion at all.
+ */
+function guided<L>(
+  Scene: React.ComponentType<GuidedSceneProps<L>>,
+  labels: Record<Lang, L>,
+  bespoke = true,
+): GuidedSceneEntry {
+  return { Scene: Scene as React.ComponentType<GuidedSceneProps<any>>, labels, bespoke };
+}
 
 const GUIDED: Record<string, GuidedSceneEntry> = {
-  "ip-address": { Scene: IpAddressScene as AnyScene, labels: IP_ADDRESS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  dns: { Scene: DnsScene as AnyScene, labels: DNS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "tcp-udp": { Scene: TcpUdpScene as AnyScene, labels: TCP_UDP_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "rb-origins": { Scene: RbOriginsScene as AnyScene, labels: RB_ORIGINS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "rb-industrial": { Scene: RbIndustrialScene as AnyScene, labels: RB_INDUSTRIAL_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "py-variables": { Scene: PyVariablesScene as AnyScene, labels: PY_VARIABLES_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "py-types": { Scene: PyTypesScene as AnyScene, labels: PY_TYPES_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "py-operators": { Scene: PyOperatorsScene as AnyScene, labels: PY_OPERATORS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "py-conditions": { Scene: PyConditionsScene as AnyScene, labels: PY_CONDITIONS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "py-loops": { Scene: PyLoopsScene as AnyScene, labels: PY_LOOPS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "py-functions": { Scene: PyFunctionsScene as AnyScene, labels: PY_FUNCTIONS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "py-lists": { Scene: PyListsScene as AnyScene, labels: PY_LISTS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "py-dicts": { Scene: PyDictsScene as AnyScene, labels: PY_DICTS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "py-sets": { Scene: PySetsScene as AnyScene, labels: PY_SETS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "py-tuples": { Scene: PyTuplesScene as AnyScene, labels: PY_TUPLES_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "py-oop": { Scene: PyOopScene as AnyScene, labels: PY_OOP_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "py-modules": { Scene: PyModulesScene as AnyScene, labels: PY_MODULES_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "py-files": { Scene: PyFilesScene as AnyScene, labels: PY_FILES_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "py-exceptions": { Scene: PyExceptionsScene as AnyScene, labels: PY_EXCEPTIONS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "rb-laws": { Scene: RbLawsScene as AnyScene, labels: RB_LAWS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "rb-timeline": { Scene: RbTimelineScene as AnyScene, labels: RB_TIMELINE_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "rb-service": { Scene: RbServiceScene as AnyScene, labels: RB_SERVICE_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "rb-questions": { Scene: RbQuestionsScene as AnyScene, labels: RB_QUESTIONS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "rb-see-think-act": { Scene: RbSeeThinkActScene as AnyScene, labels: RB_SEE_THINK_ACT_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "rb-perception": { Scene: RbPerceptionScene as AnyScene, labels: RB_PERCEPTION_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "rb-localization": { Scene: RbLocalizationScene as AnyScene, labels: RB_LOCALIZATION_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "rb-cognition": { Scene: RbCognitionScene as AnyScene, labels: RB_COGNITION_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "rb-middleware": { Scene: RbMiddlewareScene as AnyScene, labels: RB_MIDDLEWARE_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "rb-distributed": { Scene: RbDistributedScene as AnyScene, labels: RB_DISTRIBUTED_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "rb-transparency": { Scene: RbTransparencyScene as AnyScene, labels: RB_TRANSPARENCY_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "rb-scaling": { Scene: RbScalingScene as AnyScene, labels: RB_SCALING_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "rb-architectures": { Scene: RbArchitecturesScene as AnyScene, labels: RB_ARCHITECTURES_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  ports: { Scene: PortsScene as AnyScene, labels: PORTS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "mac-address": { Scene: MacAddressScene as AnyScene, labels: MAC_ADDRESS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  packets: { Scene: PacketsScene as AnyScene, labels: PACKETS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  nat: { Scene: NatScene as AnyScene, labels: NAT_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  dhcp: { Scene: DhcpScene as AnyScene, labels: DHCP_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  osi: { Scene: OsiScene as AnyScene, labels: OSI_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  subnetting: { Scene: SubnettingScene as AnyScene, labels: SUBNETTING_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "router-switch": { Scene: RouterSwitchScene as AnyScene, labels: ROUTER_SWITCH_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "http-https": { Scene: HttpHttpsScene as AnyScene, labels: HTTP_HTTPS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  tls: { Scene: TlsScene as AnyScene, labels: TLS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  firewall: { Scene: FirewallScene as AnyScene, labels: FIREWALL_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  vpn: { Scene: VpnScene as AnyScene, labels: VPN_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "dr-anatomy": { Scene: DrAnatomyScene as AnyScene, labels: DR_ANATOMY_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "dr-types": { Scene: DrTypesScene as AnyScene, labels: DR_TYPES_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "dr-quad-dynamics": { Scene: DrQuadDynamicsScene as AnyScene, labels: DR_QUAD_DYNAMICS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "dr-four-forces": { Scene: DrFourForcesScene as AnyScene, labels: DR_FOUR_FORCES_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "dr-sky-conditions": { Scene: DrSkyConditionsScene as AnyScene, labels: DR_SKY_CONDITIONS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "dr-brushless": { Scene: DrBrushlessScene as AnyScene, labels: DR_BRUSHLESS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "dr-esc-pwm": { Scene: DrEscPwmScene as AnyScene, labels: DR_ESC_PWM_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "dr-propulsion-choice": { Scene: DrPropulsionChoiceScene as AnyScene, labels: DR_PROPULSION_CHOICE_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "dr-battery": { Scene: DrBatteryScene as AnyScene, labels: DR_BATTERY_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "dr-flight-time": { Scene: DrFlightTimeScene as AnyScene, labels: DR_FLIGHT_TIME_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "dr-power-grid": { Scene: DrPowerGridScene as AnyScene, labels: DR_POWER_GRID_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "dr-flight-controller": { Scene: DrFlightControllerScene as AnyScene, labels: DR_FLIGHT_CONTROLLER_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "dr-rc-chain": { Scene: DrRcChainScene as AnyScene, labels: DR_RC_CHAIN_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "dr-control-modes": { Scene: DrControlModesScene as AnyScene, labels: DR_CONTROL_MODES_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "dr-radio-link": { Scene: DrRadioLinkScene as AnyScene, labels: DR_RADIO_LINK_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "dr-gcs": { Scene: DrGcsScene as AnyScene, labels: DR_GCS_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
-  "dr-build-to-fly": { Scene: DrBuildToFlyScene as AnyScene, labels: DR_BUILD_TO_FLY_SCENE_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: true },
+  "ip-address": guided(IpAddressScene, IP_ADDRESS_SCENE_LABELS),
+  dns: guided(DnsScene, DNS_SCENE_LABELS),
+  "tcp-udp": guided(TcpUdpScene, TCP_UDP_SCENE_LABELS),
+  "rb-origins": guided(RbOriginsScene, RB_ORIGINS_SCENE_LABELS),
+  "rb-industrial": guided(RbIndustrialScene, RB_INDUSTRIAL_SCENE_LABELS),
+  "py-variables": guided(PyVariablesScene, PY_VARIABLES_SCENE_LABELS),
+  "py-types": guided(PyTypesScene, PY_TYPES_SCENE_LABELS),
+  "py-operators": guided(PyOperatorsScene, PY_OPERATORS_SCENE_LABELS),
+  "py-conditions": guided(PyConditionsScene, PY_CONDITIONS_SCENE_LABELS),
+  "py-loops": guided(PyLoopsScene, PY_LOOPS_SCENE_LABELS),
+  "py-functions": guided(PyFunctionsScene, PY_FUNCTIONS_SCENE_LABELS),
+  "py-lists": guided(PyListsScene, PY_LISTS_SCENE_LABELS),
+  "py-dicts": guided(PyDictsScene, PY_DICTS_SCENE_LABELS),
+  "py-sets": guided(PySetsScene, PY_SETS_SCENE_LABELS),
+  "py-tuples": guided(PyTuplesScene, PY_TUPLES_SCENE_LABELS),
+  "py-oop": guided(PyOopScene, PY_OOP_SCENE_LABELS),
+  "py-modules": guided(PyModulesScene, PY_MODULES_SCENE_LABELS),
+  "py-files": guided(PyFilesScene, PY_FILES_SCENE_LABELS),
+  "py-exceptions": guided(PyExceptionsScene, PY_EXCEPTIONS_SCENE_LABELS),
+  "rb-laws": guided(RbLawsScene, RB_LAWS_SCENE_LABELS),
+  "rb-timeline": guided(RbTimelineScene, RB_TIMELINE_SCENE_LABELS),
+  "rb-service": guided(RbServiceScene, RB_SERVICE_SCENE_LABELS),
+  "rb-questions": guided(RbQuestionsScene, RB_QUESTIONS_SCENE_LABELS),
+  "rb-see-think-act": guided(RbSeeThinkActScene, RB_SEE_THINK_ACT_SCENE_LABELS),
+  "rb-perception": guided(RbPerceptionScene, RB_PERCEPTION_SCENE_LABELS),
+  "rb-localization": guided(RbLocalizationScene, RB_LOCALIZATION_SCENE_LABELS),
+  "rb-cognition": guided(RbCognitionScene, RB_COGNITION_SCENE_LABELS),
+  "rb-middleware": guided(RbMiddlewareScene, RB_MIDDLEWARE_SCENE_LABELS),
+  "rb-distributed": guided(RbDistributedScene, RB_DISTRIBUTED_SCENE_LABELS),
+  "rb-transparency": guided(RbTransparencyScene, RB_TRANSPARENCY_SCENE_LABELS),
+  "rb-scaling": guided(RbScalingScene, RB_SCALING_SCENE_LABELS),
+  "rb-architectures": guided(RbArchitecturesScene, RB_ARCHITECTURES_SCENE_LABELS),
+  ports: guided(PortsScene, PORTS_SCENE_LABELS),
+  "mac-address": guided(MacAddressScene, MAC_ADDRESS_SCENE_LABELS),
+  packets: guided(PacketsScene, PACKETS_SCENE_LABELS),
+  nat: guided(NatScene, NAT_SCENE_LABELS),
+  dhcp: guided(DhcpScene, DHCP_SCENE_LABELS),
+  osi: guided(OsiScene, OSI_SCENE_LABELS),
+  subnetting: guided(SubnettingScene, SUBNETTING_SCENE_LABELS),
+  "router-switch": guided(RouterSwitchScene, ROUTER_SWITCH_SCENE_LABELS),
+  "http-https": guided(HttpHttpsScene, HTTP_HTTPS_SCENE_LABELS),
+  tls: guided(TlsScene, TLS_SCENE_LABELS),
+  firewall: guided(FirewallScene, FIREWALL_SCENE_LABELS),
+  vpn: guided(VpnScene, VPN_SCENE_LABELS),
+  "dr-anatomy": guided(DrAnatomyScene, DR_ANATOMY_SCENE_LABELS),
+  "dr-types": guided(DrTypesScene, DR_TYPES_SCENE_LABELS),
+  "dr-quad-dynamics": guided(DrQuadDynamicsScene, DR_QUAD_DYNAMICS_SCENE_LABELS),
+  "dr-four-forces": guided(DrFourForcesScene, DR_FOUR_FORCES_SCENE_LABELS),
+  "dr-sky-conditions": guided(DrSkyConditionsScene, DR_SKY_CONDITIONS_SCENE_LABELS),
+  "dr-brushless": guided(DrBrushlessScene, DR_BRUSHLESS_SCENE_LABELS),
+  "dr-esc-pwm": guided(DrEscPwmScene, DR_ESC_PWM_SCENE_LABELS),
+  "dr-propulsion-choice": guided(DrPropulsionChoiceScene, DR_PROPULSION_CHOICE_SCENE_LABELS),
+  "dr-battery": guided(DrBatteryScene, DR_BATTERY_SCENE_LABELS),
+  "dr-flight-time": guided(DrFlightTimeScene, DR_FLIGHT_TIME_SCENE_LABELS),
+  "dr-power-grid": guided(DrPowerGridScene, DR_POWER_GRID_SCENE_LABELS),
+  "dr-flight-controller": guided(DrFlightControllerScene, DR_FLIGHT_CONTROLLER_SCENE_LABELS),
+  "dr-rc-chain": guided(DrRcChainScene, DR_RC_CHAIN_SCENE_LABELS),
+  "dr-control-modes": guided(DrControlModesScene, DR_CONTROL_MODES_SCENE_LABELS),
+  "dr-radio-link": guided(DrRadioLinkScene, DR_RADIO_LINK_SCENE_LABELS),
+  "dr-gcs": guided(DrGcsScene, DR_GCS_SCENE_LABELS),
+  "dr-build-to-fly": guided(DrBuildToFlyScene, DR_BUILD_TO_FLY_SCENE_LABELS),
 };
 
 const AMBIENT: Record<string, AmbientSceneEntry> = {
@@ -688,10 +705,10 @@ const AMBIENT: Record<string, AmbientSceneEntry> = {
 function guidedEntryFor(conceptId: string): GuidedSceneEntry {
   if (GUIDED[conceptId]) return GUIDED[conceptId];
   const mod = moduleOfConcept(conceptId);
-  if (mod?.id === "robotics") return { Scene: RoboticsStory as AnyScene, labels: ROBOTICS_STORY_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: false };
-  if (mod?.id === "python") return { Scene: PythonStory as AnyScene, labels: PYTHON_STORY_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: false };
-  if (mod?.id === "drones") return { Scene: DronesStory as AnyScene, labels: DRONES_STORY_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: false };
-  return { Scene: NetworkingStory as AnyScene, labels: NETWORKING_STORY_LABELS as unknown as Record<Lang, Record<string, string>>, bespoke: false };
+  if (mod?.id === "robotics") return guided(RoboticsStory, ROBOTICS_STORY_LABELS, false);
+  if (mod?.id === "python") return guided(PythonStory, PYTHON_STORY_LABELS, false);
+  if (mod?.id === "drones") return guided(DronesStory, DRONES_STORY_LABELS, false);
+  return guided(NetworkingStory, NETWORKING_STORY_LABELS, false);
 }
 
 function ambientEntryFor(conceptId: string): AmbientSceneEntry {

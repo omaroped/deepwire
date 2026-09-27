@@ -59,8 +59,8 @@ function Shelf({ x, y, items, cellW = 96, cellH = 64, showIndexes = true, highli
   );
 }
 
-export function PyListsScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as PyListsLabels;
+export function PyListsScene({ step, labels }: GuidedSceneProps<PyListsLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-07 · LISTS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

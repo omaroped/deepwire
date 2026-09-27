@@ -1265,3 +1265,18 @@ Work Log:
 
 Stage Summary:
 - Catalog skeleton live; EN mirror compile-checked; t() shipped; next Q5.2b (networking labels → concept.<courseId> namespace, then delete first as-unknown-as casts)
+---
+Task ID: 5.2
+Agent: Coder (main agent)
+Task: Q5.2 — type labels end-to-end, delete as-unknown-as casts (done-when ≤ 10)
+
+Work Log:
+- GuidedSceneProps<L> generic + guided<L>() constructor (65 eager entries rewritten by codemod); labels stored honest (Record<Lang, unknown>), narrowing only inside guided() where L checks against the scene's own props
+- lazy-registry: guidedEntry<L> + GL<S, L> dual-param loader (single-infer form produced never-unions against "use client" module wrapping); storyboard fallbacks now through GL
+- Codemod: all 62 guided scenes → GuidedSceneProps<XxxLabels>, children typed, `const L = labels` plain bindings; drones were already flat Record trees
+- Extra cast kills: nat HomeDeviceData structural type, 3 python-lab redundant construction casts, proto-client, ip-address StepTry
+- Verified: tsc exit 0, casts 118 → 10 (all justified non-labels boundaries, listed), gates exit 0 (244 assertions), sheet-dns.png 20 cells zero visual drift (docs/evidence/Q5.2/)
+
+Stage Summary:
+- Q5.2 DONE — labels path is now compile-checked end to end (scene props ↔ labels tree ↔ registry)
+- Next: Q5.3 (no-inline-bilingual: 37 ternaries + ambText → catalog)

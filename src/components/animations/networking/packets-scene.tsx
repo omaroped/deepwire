@@ -75,8 +75,8 @@ const SCATTER: Array<[number, number, number]> = [
   [140, 390, -3], [310, 404, 4], [480, 386, -5], [650, 402, 3], [818, 388, -4],
 ];
 
-export function PacketsScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as PacketsLabels;
+export function PacketsScene({ step, labels }: GuidedSceneProps<PacketsLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG NET-05 · PACKETS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

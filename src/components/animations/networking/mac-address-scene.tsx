@@ -42,8 +42,8 @@ const NET_STOPS = [
   { ip: "172.16.8.14", opacity: [0, 0, 0, 1, 1], times: [0, 0.6, 0.64, 0.7, 1] },
 ] as const;
 
-export function MacAddressScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as MacLabels;
+export function MacAddressScene({ step, labels }: GuidedSceneProps<MacLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG NET-04 · MAC ADDRESS" accentVar="var(--mod-networking)">
       <Lbl x={480} y={54} size={20} weight={700}>

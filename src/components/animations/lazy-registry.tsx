@@ -52,27 +52,34 @@ export function isBespoke(conceptId: string): boolean {
   return BESPOKE_GUIDED_IDS.has(conceptId);
 }
 
-/* ---------- cast helpers (labels files carry richer shapes) ---------- */
+/* ---------- typed entry helpers (Q5.2, ADR-0015) ----------
+   The lazy loaders hand the REAL scene + labels types to guidedEntry,
+   so L is inferred against both sides exactly like the eager guided()
+   constructor — a labels key missing on either side is a compile error,
+   not a runtime `undefined` in a tspan. Scene erases contravariantly
+   (single `as`); labels upcast to unknown with no assertion. */
 
-type AnyGuidedScene = React.ComponentType<GuidedSceneProps>;
 type AnyAmbientLoop = React.ComponentType<AmbientSceneProps>;
-type LabelMap = Record<Lang, Record<string, string>>;
 
-function guidedEntry(Scene: unknown, labels: unknown): GuidedSceneEntry {
-  return { Scene: Scene as AnyGuidedScene, labels: labels as LabelMap, bespoke: true };
+function guidedEntry<L>(
+  Scene: React.ComponentType<GuidedSceneProps<NoInfer<L>>>,
+  labels: Record<Lang, L>,
+  bespoke = true,
+): GuidedSceneEntry {
+  return { Scene: Scene as React.ComponentType<GuidedSceneProps<any>>, labels, bespoke };
 }
 function ambientEntry(Loop: unknown, desc: unknown): AmbientSceneEntry {
   return { Loop: Loop as AnyAmbientLoop, desc: desc as Record<Lang, string>, bespoke: true };
 }
-const L = (labels: unknown): LabelMap => labels as LabelMap;
 
 /* ---------- guided scene loaders (static import paths) ---------- */
 
 type GuidedLoader = () => Promise<GuidedSceneEntry>;
 
-const GL = (
-  load: () => Promise<{ Scene: unknown; labels: unknown }>
-): GuidedLoader => () => load().then((m) => guidedEntry(m.Scene, m.labels));
+const GL = <S extends React.ComponentType<GuidedSceneProps<any>>, L>(
+  load: () => Promise<{ Scene: S; labels: Record<Lang, L> }>,
+  bespoke = true,
+): GuidedLoader => () => load().then((m) => guidedEntry(m.Scene, m.labels, bespoke));
 
 const GUIDED_LOADERS: Record<string, GuidedLoader> = {
   "ip-address": GL(() => import("./networking/ip-address-scene").then((m) => ({ Scene: m.IpAddressScene, labels: m.IP_ADDRESS_SCENE_LABELS }))),
@@ -141,10 +148,10 @@ const GUIDED_LOADERS: Record<string, GuidedLoader> = {
 /* storyboard fallback (only py-libraries in the current catalog) */
 
 const STORYBOARD_LOADERS: Record<string, GuidedLoader> = {
-  robotics: () => import("./storyboards").then((m) => ({ Scene: m.RoboticsStory as AnyGuidedScene, labels: L(m.ROBOTICS_STORY_LABELS), bespoke: false })),
-  python: () => import("./storyboards").then((m) => ({ Scene: m.PythonStory as AnyGuidedScene, labels: L(m.PYTHON_STORY_LABELS), bespoke: false })),
-  networking: () => import("./storyboards").then((m) => ({ Scene: m.NetworkingStory as AnyGuidedScene, labels: L(m.NETWORKING_STORY_LABELS), bespoke: false })),
-  drones: () => import("./storyboards").then((m) => ({ Scene: m.DronesStory as AnyGuidedScene, labels: L(m.DRONES_STORY_LABELS), bespoke: false })),
+  robotics: GL(() => import("./storyboards").then((m) => ({ Scene: m.RoboticsStory, labels: m.ROBOTICS_STORY_LABELS })), false),
+  python: GL(() => import("./storyboards").then((m) => ({ Scene: m.PythonStory, labels: m.PYTHON_STORY_LABELS })), false),
+  networking: GL(() => import("./storyboards").then((m) => ({ Scene: m.NetworkingStory, labels: m.NETWORKING_STORY_LABELS })), false),
+  drones: GL(() => import("./storyboards").then((m) => ({ Scene: m.DronesStory, labels: m.DRONES_STORY_LABELS })), false),
 };
 
 export function loadGuidedScene(conceptId: string): Promise<GuidedSceneEntry | undefined> {

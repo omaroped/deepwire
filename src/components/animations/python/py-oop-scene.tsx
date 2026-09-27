@@ -48,8 +48,8 @@ function BlueprintFrame({ x, y, w, h, title }: { x: number; y: number; w: number
   );
 }
 
-export function PyOopScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as PyOopLabels;
+export function PyOopScene({ step, labels }: GuidedSceneProps<PyOopLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-11 · OOP" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

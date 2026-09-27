@@ -28,8 +28,8 @@ const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 
-export function RbSeeThinkActScene({ step, stepT = 0, labels }: GuidedSceneProps) {
-  const L = labels as unknown as RbSeeThinkActLabels;
+export function RbSeeThinkActScene({ step, stepT = 0, labels }: GuidedSceneProps<RbSeeThinkActLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG RBT-07 · SEE THINK ACT" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

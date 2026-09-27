@@ -26,8 +26,8 @@ const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 
-export function PySetsScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as PySetsLabels;
+export function PySetsScene({ step, labels }: GuidedSceneProps<PySetsLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-09 · SETS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

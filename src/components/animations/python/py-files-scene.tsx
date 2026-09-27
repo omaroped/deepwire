@@ -40,8 +40,8 @@ function FileGlyph({ x, y, hot }: { x: number; y: number; hot?: boolean }) {
   );
 }
 
-export function PyFilesScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as PyFilesLabels;
+export function PyFilesScene({ step, labels }: GuidedSceneProps<PyFilesLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-13 · FILES" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

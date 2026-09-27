@@ -28,8 +28,8 @@ const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const ACC = "var(--mod-networking)";
 
-export function DhcpScene({ step, stepT = 0, labels }: GuidedSceneProps) {
-  const L = labels as unknown as DhcpLabels;
+export function DhcpScene({ step, stepT = 0, labels }: GuidedSceneProps<DhcpLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG NET-07 · DHCP" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

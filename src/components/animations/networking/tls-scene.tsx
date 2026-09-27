@@ -38,8 +38,8 @@ const BYTES: Array<[number, number, number]> = [
   [0, 26, 12], [14, 26, 21], [37, 26, 14],
 ];
 
-export function TlsScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as TlsLabels;
+export function TlsScene({ step, labels }: GuidedSceneProps<TlsLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG NET-13 · TLS 1.3" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

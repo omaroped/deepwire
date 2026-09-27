@@ -33,8 +33,8 @@ const PLACES = [
   { x: 770, y: 320, w: 200, label: "", c: GREEN },
 ];
 
-export function RbArchitecturesScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as RbArchitecturesLabels;
+export function RbArchitecturesScene({ step, labels }: GuidedSceneProps<RbArchitecturesLabels>) {
+  const L = labels;
   const placeLabels = [L.robotBody, L.labComputer, L.controlRoom];
   return (
     <Scene title={L.title} dwg="DWG RBT-15 · ARCHITECTURES" accentVar={ACC}>

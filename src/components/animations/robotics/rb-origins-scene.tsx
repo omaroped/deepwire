@@ -18,7 +18,7 @@ const INTRO = { opacity: 0, y: 14 };
 const VISIBLE = { opacity: 1, y: 0 };
 const EASE = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const };
 
-export function RbOriginsScene({ step, labels }: GuidedSceneProps) {
+export function RbOriginsScene({ step, labels }: GuidedSceneProps<RbOriginsLabels>) {
   return (
     <Scene title={labels.title} dwg="DWG RBT-01 · ROBOT ORIGINS" accentVar="var(--mod-robotics)">
       <Lbl x={480} y={54} size={20} weight={700}>
@@ -35,7 +35,7 @@ export function RbOriginsScene({ step, labels }: GuidedSceneProps) {
 
 /* ---------- Step 1: the word ---------- */
 
-function StepWord({ labels }: { labels: Record<string, string> }) {
+function StepWord({ labels }: { labels: RbOriginsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2, ...EASE }} style={{ transformOrigin: "480px 200px" }}>
@@ -56,7 +56,7 @@ function StepWord({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 2: the fiction timeline ---------- */
 
-function StepFiction({ labels }: { labels: Record<string, string> }) {
+function StepFiction({ labels }: { labels: RbOriginsLabels }) {
   const events = [
     { x: 160, y: 300, year: "1920", label: labels.ev1920 },
     { x: 360, y: 300, year: "1942", label: labels.ev1942 },
@@ -97,7 +97,7 @@ const PILLAR_CARD_DEFAULT_H = 134;
 /** visual gap between the pillar band and the definition note */
 const PILLAR_NOTE_GAP = 38;
 
-function StepDefinition({ labels }: { labels: Record<string, string> }) {
+function StepDefinition({ labels }: { labels: RbOriginsLabels }) {
   const pillars = [
     { x: 190, title: labels.pillarSense, text: labels.pillarSenseText, color: "var(--net-cyan)" },
     { x: 480, title: labels.pillarThink, text: labels.pillarThinkText, color: "var(--net-violet)" },
@@ -143,7 +143,7 @@ function StepDefinition({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 4: who counts? ---------- */
 
-function StepWhoCounts({ labels }: { labels: Record<string, string> }) {
+function StepWhoCounts({ labels }: { labels: RbOriginsLabels }) {
   const items = [
     { x: 240, y: 170, name: labels.itemWasher, robot: false, why: labels.itemWasherWhy },
     { x: 240, y: 330, name: labels.itemElevator, robot: false, why: labels.itemElevatorWhy },
@@ -176,7 +176,7 @@ function StepWhoCounts({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 5: fiction → reality ---------- */
 
-function StepReality({ labels }: { labels: Record<string, string> }) {
+function StepReality({ labels }: { labels: RbOriginsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       {/* left: fiction (book) */}

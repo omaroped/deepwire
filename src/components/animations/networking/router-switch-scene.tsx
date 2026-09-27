@@ -29,8 +29,8 @@ const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 const ACC = "var(--mod-networking)";
 
-export function RouterSwitchScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as RouterSwitchLabels;
+export function RouterSwitchScene({ step, labels }: GuidedSceneProps<RouterSwitchLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG NET-10 · ROUTER/SWITCH" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

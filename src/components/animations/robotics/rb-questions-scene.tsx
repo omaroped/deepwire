@@ -32,8 +32,8 @@ const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 
-export function RbQuestionsScene({ step, stepT = 0, labels }: GuidedSceneProps) {
-  const L = labels as unknown as RbQuestionsLabels;
+export function RbQuestionsScene({ step, stepT = 0, labels }: GuidedSceneProps<RbQuestionsLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG RBT-06 · THREE QUESTIONS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

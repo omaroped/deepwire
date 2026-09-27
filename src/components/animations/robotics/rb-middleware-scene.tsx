@@ -48,8 +48,8 @@ function NodeBox({ x, y, t, c, label }: { x: number; y: number; t: string; c: st
   );
 }
 
-export function RbMiddlewareScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as RbMiddlewareLabels;
+export function RbMiddlewareScene({ step, labels }: GuidedSceneProps<RbMiddlewareLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG RBT-11 · ROS MIDDLEWARE" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

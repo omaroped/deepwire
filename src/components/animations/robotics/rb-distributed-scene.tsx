@@ -40,8 +40,8 @@ function MiniRobot({ x, y, dead }: { x: number; y: number; dead?: boolean }) {
   );
 }
 
-export function RbDistributedScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as RbDistributedLabels;
+export function RbDistributedScene({ step, labels }: GuidedSceneProps<RbDistributedLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG RBT-12 · DISTRIBUTED" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

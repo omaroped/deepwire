@@ -45,8 +45,8 @@ function CodeLine({ x, y, w, parts, active }: { x: number; y: number; w: number;
   );
 }
 
-export function PyConditionsScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as PyConditionsLabels;
+export function PyConditionsScene({ step, labels }: GuidedSceneProps<PyConditionsLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-04 · CONDITIONS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

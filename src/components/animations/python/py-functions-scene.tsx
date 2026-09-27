@@ -56,8 +56,8 @@ function Machine({ x, y, w = 340, h = 200, label }: { x: number; y: number; w?: 
   );
 }
 
-export function PyFunctionsScene({ step, labels }: GuidedSceneProps) {
-  const L = labels as unknown as PyFunctionsLabels;
+export function PyFunctionsScene({ step, labels }: GuidedSceneProps<PyFunctionsLabels>) {
+  const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-06 · FUNCTIONS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

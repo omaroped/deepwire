@@ -1252,3 +1252,16 @@ Work Log:
 Stage Summary:
 - ADR-0015 PROPOSED / NEEDS-OMAR — approval is the Q5.1 done-when; Q5.2 advances under the proposal per loop constitution (rollback = git revert)
 - Next: Q5.2 (type labels end-to-end, delete the 118 casts, per-course commits)
+---
+Task ID: 5.2a
+Agent: Coder (main agent)
+Task: Q5.2a — catalog skeleton per ADR-0015 (ui namespace migration)
+
+Work Log:
+- Playwright chromium cache was missing (sandbox reset) → npx playwright install chromium; gates green again
+- scripts/q52a-catalog.mjs: mechanical migration — dictionaries.ts ar/en literals → catalog/ar.ts (ui slice, byte-identical) + catalog/en.ts (const en: Catalog mirror); explicit string return types on 7 catalog functions (AR literal-union returns blocked the EN mirror under typeof-derivation); dictionaries.ts → deprecated shim (DICTS/dict() compat)
+- tests/ci/i18n-catalog.test.mjs: 18 assertions (deep AR↔EN parity walk, namespaces, dir law, t() interpolation, shim compat) wired into test:ci
+- Verified: tsc clean, gates:commit exit 0, served HTML renders hero/meta/CTA strings unchanged
+
+Stage Summary:
+- Catalog skeleton live; EN mirror compile-checked; t() shipped; next Q5.2b (networking labels → concept.<courseId> namespace, then delete first as-unknown-as casts)

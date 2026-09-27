@@ -15,6 +15,7 @@
 import React from "react";
 import { Amb, ALbl, AChip, FlowDot, Wire2, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { DR_RC_CHAIN_LOOP_LABELS } from "./dr-rc-chain-loop-texts";
 
 const DUR = 12;
 
@@ -93,15 +94,6 @@ function DrRcChainLoopBase({ labels }: { labels: Record<string, string> }) {
     </Amb>
   );
 }
-
-interface LoopLabels {
-  title: string;
-}
-
-export const DR_RC_CHAIN_LOOP_LABELS: Record<"ar" | "en", LoopLabels> = {
-  ar: { title: "نبضة الأمر تصعد السلسلة من المرسال إلى المحرك وبيانات GPS تعود في المسار المقابل" },
-  en: { title: "A command pulse climbs the chain from transmitter to motor as GPS data returns on the lane below" },
-};
 
 export function DrRcChainLoop({ labels, lang }: AmbientSceneProps) {
   const base = lang === "en" ? DR_RC_CHAIN_LOOP_LABELS.en : DR_RC_CHAIN_LOOP_LABELS.ar;

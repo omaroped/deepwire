@@ -12,6 +12,7 @@
 import React from "react";
 import { Amb, ALbl, AChip, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { DR_QUAD_DYNAMICS_LOOP_LABELS } from "./dr-quad-dynamics-loop-texts";
 
 const DUR = 12;
 
@@ -89,15 +90,6 @@ function DrQuadDynamicsLoopBase({ labels }: { labels: Record<string, string> }) 
     </Amb>
   );
 }
-
-interface LoopLabels {
-  title: string;
-}
-
-export const DR_QUAD_DYNAMICS_LOOP_LABELS: Record<"ar" | "en", LoopLabels> = {
-  ar: { title: "كوادكوبتر يحوم والمراوح تتعاكس" },
-  en: { title: "A hovering quad with counter-rotating rotors" },
-};
 
 export function DrQuadDynamicsLoop({ labels, lang }: AmbientSceneProps) {
   const base = lang === "en" ? DR_QUAD_DYNAMICS_LOOP_LABELS.en : DR_QUAD_DYNAMICS_LOOP_LABELS.ar;

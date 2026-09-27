@@ -10,8 +10,10 @@
    ============================================================ */
 
 import React from "react";
+export { RB_TIMELINE_LOOP_LABELS } from "./rb-timeline-loop-texts";
 import { Amb, ALbl, pulseAnim, cl01 } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { RB_TIMELINE_LOOP_TEXTS, RB_TIMELINE_LOOP_LABELS } from "./rb-timeline-loop-texts";
 
 const DUR = 12;
 const X1 = 60;
@@ -29,27 +31,6 @@ const MILESTONES = [
   { x: 306, year: "2002" },
   { x: 406, year: "now" },
 ];
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  now: string;
-  now2: string;
-  sixDecadesOne: string;
-};
-
-export const RB_TIMELINE_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    now: "اليوم",
-    now2: "اليوم",
-    sixDecadesOne: "ستة عقود في خط واحد",
-  },
-  en: {
-    now: "now",
-    now2: "now",
-    sixDecadesOne: "six decades, one line",
-  },
-};
 
 export function RbTimelineLoop({ lang }: AmbientSceneProps) {
   const L = RB_TIMELINE_LOOP_TEXTS[lang ?? "ar"];
@@ -172,8 +153,3 @@ export function RbTimelineLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const RB_TIMELINE_LOOP_LABELS = {
-  ar: "مؤشر يجتاح خط ستة عقود فيضيء كل محطة في موعدها: 1961 ثم 1978 ثم 1999 ثم 2002 ثم اليوم",
-  en: "A cursor sweeps the six-decade line, lighting each milestone exactly on arrival: 1961, 1978, 1999, 2002, today",
-};

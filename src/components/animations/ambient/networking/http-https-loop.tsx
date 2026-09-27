@@ -12,8 +12,10 @@
    ============================================================ */
 
 import React from "react";
+export { HTTP_HTTPS_LOOP_LABELS } from "./http-https-loop-texts";
 import { Amb, ALbl, AChip, PhaseDot, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { HTTP_HTTPS_LOOP_LABELS, HTTP_HTTPS_LOOP_T1 } from "./http-https-loop-texts";
 
 const DUR = 12;
 
@@ -28,7 +30,7 @@ const VIOLET = "var(--net-violet)";
 export function HttpHttpsLoop(_: AmbientSceneProps) {
   const lockPulse = pulseAnim(0.16, 0.02, 0.3, 0.9);
   return (
-    <Amb title="الطلب يسافر مبهمًا داخل نفق TLS والقفل يضيء في شريط المتصفح">
+    <Amb title={HTTP_HTTPS_LOOP_T1}>
       <AChip x={BR.x} y={44} label="https://" color={GREEN} fontSize={12} />
       <AChip x={SRV.x} y={44} label=":443" color={GREEN} fontSize={12} />
 
@@ -92,8 +94,3 @@ export function HttpHttpsLoop(_: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const HTTP_HTTPS_LOOP_LABELS = {
-  ar: "طلب HTTPS يسافر بايتات مبهمة داخل نفق TLS ذهابًا وإيابًا والقفل يضيء",
-  en: "An HTTPS request travels as scrambled bytes through the TLS tunnel both ways while the padlock glows",
-};

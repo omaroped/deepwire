@@ -15,6 +15,7 @@ import { Scene, Lbl, Chip, Note, Cross, Check } from "../shared";
 import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyListsLabels } from "./py-lists-labels";
+import { FRUITS, PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3, PY_LISTS_SCENE_T4, PY_LISTS_SCENE_T5, PY_LISTS_SCENE_T6, PY_LISTS_SCENE_X7, PY_LISTS_SCENE_X8, PY_LISTS_SCENE_T9, PY_LISTS_SCENE_T10, PY_LISTS_SCENE_T11, PY_LISTS_SCENE_T12, PY_LISTS_SCENE_T13 } from "./py-lists-scene-texts";
 
 const INTRO = { opacity: 0, y: 14 };
 const VISIBLE = { opacity: 1, y: 0 };
@@ -26,8 +27,6 @@ const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
-
-const FRUITS = ["تمر", "قهوة", "هيل"];
 
 /* the shelf: cells with a numbering rail */
 function Shelf({ x, y, items, cellW = 96, cellH = 64, showIndexes = true, highlight = -1 }: { x: number; y: number; items: string[]; cellW?: number; cellH?: number; showIndexes?: boolean; highlight?: number }) {
@@ -95,7 +94,7 @@ function StepShelf({ labels: L }: { labels: PyListsLabels }) {
           <tspan fill={VIOLET}>fruits</tspan>
           <tspan fill="var(--ink-2)"> = [</tspan>
           <tspan fill={GREEN}>
-            <CodeTspan text={'"تمر"'} />, <CodeTspan text={'"قهوة"'} />, <CodeTspan text={'"هيل"'} />
+            <CodeTspan text={PY_LISTS_SCENE_T1} />, <CodeTspan text={PY_LISTS_SCENE_T2} />, <CodeTspan text={PY_LISTS_SCENE_T3} />
           </tspan>
           <tspan fill="var(--ink-2)">]</tspan>
         </text>
@@ -169,7 +168,7 @@ function StepAddressing({ labels: L }: { labels: PyListsLabels }) {
         {/* code result: Arabic string literals isolated as LTR islands
             (CodeTspan, Q3.5) — the " · " separator stays LTR-ordered */}
         <text x={480} y={454} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN} data-dw-code="true">
-          <CodeTspan text={'"تمر"'} /> · <CodeTspan text={'"هيل"'} />
+          <CodeTspan text={PY_LISTS_SCENE_T4} /> · <CodeTspan text={PY_LISTS_SCENE_T5} />
         </text>
       </motion.g>
     </motion.g>
@@ -198,10 +197,10 @@ function StepGrowShrink({ labels: L }: { labels: PyListsLabels }) {
           with the hint in AR; now the chip owns the right margin at the
           row's height and the arrow points into the highlighted cell) */}
       <motion.g initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, ...EASE }}>
-        <Chip x={810} y={200} label={`${L.appendChip}("سكر")`} color={GREEN} fontSize={12} h={26} w={180} />
+        <Chip x={810} y={200} label={`${L.appendChip}${PY_LISTS_SCENE_T11}`} color={GREEN} fontSize={12} h={26} w={180} />
         <path d="M 782 216 L 700 244" fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="5 4" />
         <path d="M 700 238 L 689 247 L 703 251 Z" fill={GREEN} />
-        <Shelf x={310} y={270} items={[...FRUITS, "سكر"]} showIndexes={false} highlight={3} />
+        <Shelf x={310} y={270} items={[...FRUITS, PY_LISTS_SCENE_T12]} showIndexes={false} highlight={3} />
         <Lbl x={290} y={270} size={12} fill={GREEN} anchor="end">
           len 4
         </Lbl>
@@ -213,7 +212,7 @@ function StepGrowShrink({ labels: L }: { labels: PyListsLabels }) {
         <Lbl x={290} y={375} size={12} fill={AMBER} anchor="end">
           len 3
         </Lbl>
-        <Chip x={670} y={375} label={`${L.popChip}() → "سكر"`} color={AMBER} fontSize={12} h={28} w={180} />
+        <Chip x={670} y={375} label={`${L.popChip}${PY_LISTS_SCENE_T13}`} color={AMBER} fontSize={12} h={28} w={180} />
         <path d="M 605 375 L 660 375" fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray="5 4" />
         <path d="M 660 370 L 670 375 L 660 380 Z" fill={AMBER} />
       </motion.g>
@@ -224,7 +223,7 @@ function StepGrowShrink({ labels: L }: { labels: PyListsLabels }) {
 /* ---------- Step 4: a slice with an excluded bound ---------- */
 
 function StepSlice({ labels: L }: { labels: PyListsLabels }) {
-  const items = ["تمر", "قهوة", "هيل", "سكر"];
+  const items = PY_LISTS_SCENE_T6;
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
@@ -255,11 +254,9 @@ function StepSlice({ labels: L }: { labels: PyListsLabels }) {
         </motion.g>
         {/* start/end labels */}
         <Lbl x={366} y={172} size={12} fill={GREEN}>
-          1 · ضمن
-        </Lbl>
+          {PY_LISTS_SCENE_X7}</Lbl>
         <Lbl x={548} y={172} size={12} fill={DANGER}>
-          3 · خارج
-        </Lbl>
+          {PY_LISTS_SCENE_X8}</Lbl>
       </motion.g>
 
       {/* code + result */}
@@ -270,7 +267,7 @@ function StepSlice({ labels: L }: { labels: PyListsLabels }) {
           <tspan fill={CYAN}>[1:3]</tspan>
           <tspan fill="var(--ink-2)"> = [</tspan>
           <tspan fill={GREEN}>
-            <CodeTspan text={'"قهوة"'} />, <CodeTspan text={'"هيل"'} />
+            <CodeTspan text={PY_LISTS_SCENE_T9} />, <CodeTspan text={PY_LISTS_SCENE_T10} />
           </tspan>
           <tspan fill="var(--ink-2)">]</tspan>
         </text>

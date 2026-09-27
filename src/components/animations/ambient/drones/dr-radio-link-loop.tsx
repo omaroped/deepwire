@@ -14,6 +14,7 @@
 import React from "react";
 import { Amb, ALbl, AChip, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { DR_RADIO_LINK_LOOP_LABELS } from "./dr-radio-link-loop-texts";
 
 const DUR = 12;
 
@@ -106,19 +107,6 @@ function DrRadioLinkLoopBase({ labels }: { labels: Record<string, string> }) {
     </Amb>
   );
 }
-
-interface LoopLabels {
-  title: string;
-  air: string;
-  ground: string;
-  cmd: string;
-  data: string;
-}
-
-export const DR_RADIO_LINK_LOOP_LABELS: Record<"ar" | "en", LoopLabels> = {
-  ar: { title: "موجات الراديو تتبادل بين الأرض والطائرة: أوامر تصعد وبيانات تهبط", air: "الطائرة", ground: "محطة الأرض", cmd: "أوامر", data: "بيانات" },
-  en: { title: "Radio waves trade between ground and aircraft: commands climb, data descends", air: "aircraft", ground: "ground", cmd: "commands", data: "data" },
-};
 
 export function DrRadioLinkLoop({ labels, lang }: AmbientSceneProps) {
   const base = lang === "en" ? DR_RADIO_LINK_LOOP_LABELS.en : DR_RADIO_LINK_LOOP_LABELS.ar;

@@ -8,10 +8,15 @@
    ============================================================ */
 
 import React from "react";
+export { DRONES_STORY_LABELS } from "./storyboards-texts";
+export { NETWORKING_STORY_LABELS } from "./storyboards-texts";
+export { PYTHON_STORY_LABELS } from "./storyboards-texts";
+export { ROBOTICS_STORY_LABELS } from "./storyboards-texts";
 import { motion } from "framer-motion";
 import { Scene, Lbl } from "./shared";
 import { FlowDot, GlowNode } from "./ambient/shared";
 import type { GuidedSceneProps } from "./registry";
+import { NETWORKING_STORY_LABELS, ROBOTICS_STORY_LABELS, PYTHON_STORY_LABELS, DRONES_STORY_LABELS } from "./storyboards-texts";
 
 const INTRO = { opacity: 0, y: 12 };
 const VISIBLE = { opacity: 1, y: 0 };
@@ -305,22 +310,3 @@ export function PythonStory({ step, stepTitle, labels }: GuidedSceneProps) {
     />
   );
 }
-
-/* storyboard labels are dynamic per concept (title/tagline) — these
-   defaults carry the UI strings; the overlay injects the concept strings */
-export const NETWORKING_STORY_LABELS = {
-  ar: { conceptTitle: "مفهوم الشبكات", tagline: "", note: "مشهد هذا المفهوم في طور الإعداد — المحتوى والجولة المُوجَّهة يعملان الآن" },
-  en: { conceptTitle: "Networking concept", tagline: "", note: "Bespoke scene ships later — this chapter works now" },
-};
-export const ROBOTICS_STORY_LABELS = {
-  ar: { conceptTitle: "مفهوم الروبوتات", tagline: "", note: "مشهد هذا المفهوم في طور الإعداد — المحتوى والجولة المُوجَّهة يعملان الآن" },
-  en: { conceptTitle: "Robotics concept", tagline: "", note: "Bespoke scene ships later — this chapter works now" },
-};
-export const PYTHON_STORY_LABELS = {
-  ar: { conceptTitle: "مفهوم بايثون", tagline: "", note: "مشهد هذا المفهوم في طور الإعداد — المحتوى والجولة المُوجَّهة يعملان الآن" },
-  en: { conceptTitle: "Python concept", tagline: "", note: "Bespoke scene ships later — this chapter works now" },
-};
-export const DRONES_STORY_LABELS = {
-  ar: { conceptTitle: "مفهوم الطائرات المسيرة", tagline: "", note: "مشهد هذا المفهوم في طور الإعداد — المحتوى والجولة المُوجَّهة يعملان الآن" },
-  en: { conceptTitle: "Drones concept", tagline: "", note: "Bespoke scene ships later — this chapter works now" },
-};

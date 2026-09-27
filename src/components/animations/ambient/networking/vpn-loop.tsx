@@ -13,8 +13,10 @@
    ============================================================ */
 
 import React from "react";
+export { VPN_LOOP_LABELS } from "./vpn-loop-texts";
 import { Amb, ALbl, AChip, PhaseDot, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { VPN_LOOP_LABELS, VPN_LOOP_T1 } from "./vpn-loop-texts";
 
 const DUR = 12;
 
@@ -31,7 +33,7 @@ export function VpnLoop(_: AmbientSceneProps) {
   /* the snoop pulses while the wrapped glyph is inside the tunnel (0.12–0.34) */
   const snoop = pulseAnim(0.12, 0.02, 0.2, 0.8);
   return (
-    <Amb title="حزمة تُغلَّف عند مدخل النفق وتعبر مبهمة ثم تُفتح عند بوابة الشركة">
+    <Amb title={VPN_LOOP_T1}>
       <AChip x={LT.x} y={44} label="café" color={CYAN} fontSize={12} />
       <AChip x={GW.x} y={44} label="company" color={GREEN} fontSize={12} />
 
@@ -86,8 +88,3 @@ export function VpnLoop(_: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const VPN_LOOP_LABELS = {
-  ar: "الحزمة تُغلَّف عند مدخل نفق VPN وتعبر مبهمة ثم تُفتح عند البوابة، والرد يعود بالطريقة نفسها",
-  en: "The packet wraps at the tunnel entrance, crosses scrambled, unwraps at the gateway — and the reply mirrors it",
-};

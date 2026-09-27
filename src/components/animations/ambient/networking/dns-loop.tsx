@@ -9,6 +9,7 @@
 import React from "react";
 import { Amb, ALbl, Wire2, PhaseDot, Timed, AChip } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { DNS_LOOP_LABELS, DNS_LOOP_T1, DNS_LOOP_T2, DNS_LOOP_T3 } from "./dns-loop-texts";
 
 const DUR = 12;
 
@@ -69,10 +70,5 @@ function DnsLoopBase({ title, root, tld, auth }: { title: string; root: string; 
 }
 
 export function DnsLoop(_: AmbientSceneProps) {
-  return <DnsLoopBase title="سلسلة استعلام DNS تصعد إلى الخادم المرجعي وتعود بالإجابة" root="الجذر" tld=".com" auth="المرجعي" />;
+  return <DnsLoopBase title={DNS_LOOP_T1} root={DNS_LOOP_T2} tld=".com" auth={DNS_LOOP_T3} />;
 }
-
-export const DNS_LOOP_LABELS = {
-  ar: "حزمة الاستعلام تصعد الخادم الجذري فخادم .com فالخادم المرجعي، ثم تعود الإجابة خضراء",
-  en: "The query packet climbs root, TLD and authoritative servers; the green answer returns",
-};

@@ -1,16 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-
-/* ============================================================
-   M83 — offline fallback page (served by the service worker
-   when a navigation misses both network and cache). Fully
-   static, zero client JS, honest Arabic-first copy.
-   ============================================================ */
-
-export const metadata: Metadata = {
-  title: "غير متصل — ديب وير",
-  robots: { index: false },
-};
+import { metadata, PAGE_X1, PAGE_X2, PAGE_X3, PAGE_X4 } from "./page-texts";
 
 export default function OfflinePage() {
   return (
@@ -47,14 +37,11 @@ export default function OfflinePage() {
         >
           DW
         </div>
-        <h1 style={{ fontSize: 30, margin: "0 0 14px", lineHeight: 1.4 }}>أنت غير متصل بالإنترنت</h1>
+        <h1 style={{ fontSize: 30, margin: "0 0 14px", lineHeight: 1.4 }}>{PAGE_X1}</h1>
         <p style={{ fontSize: 17, lineHeight: 1.9, color: "#5A5347", margin: "0 0 10px" }}>
-          لا بأس — الدروس التي فتحتها سابقًا محفوظة على جهازك وتعمل دون اتصال.
-        </p>
+          {PAGE_X2}</p>
         <p style={{ fontSize: 14, lineHeight: 1.9, color: "#5A5347", margin: "0 0 28px" }}>
-          المختبرات التي استخدمتها مرة (بايثون، الشبكات، الروبوتات) تعمل كذلك دون اتصال — لأن
-          منصة ديب وير تحتفظ بنسخة كاملة من محرّكها داخل متصفحك.
-        </p>
+          {PAGE_X3}</p>
         <Link
           href="/"
           style={{
@@ -68,8 +55,7 @@ export default function OfflinePage() {
             fontSize: 16,
           }}
         >
-          أعد المحاولة
-        </Link>
+          {PAGE_X4}</Link>
       </div>
     </main>
   );

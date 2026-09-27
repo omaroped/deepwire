@@ -11,6 +11,7 @@
 import React from "react";
 import { Amb, ALbl, AChip, Timed, PhaseDot, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { TCP_UDP_LOOP_LABELS, TCP_UDP_LOOP_T1 } from "./tcp-udp-loop-texts";
 
 const DUR = 12;
 const CX = 130;
@@ -22,7 +23,7 @@ const ACK_PATH = `M ${CX} 120 L ${SX} 90`;
 
 export function TcpUdpLoop(_: AmbientSceneProps) {
   return (
-    <Amb title="مصافحة TCP تتناوب مع تدفق UDP">
+    <Amb title={TCP_UDP_LOOP_T1}>
       {/* lifelines */}
       <line x1={CX} y1={60} x2={CX} y2={240} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="3 5" />
       <line x1={SX} y1={60} x2={SX} y2={240} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="3 5" />
@@ -78,8 +79,3 @@ export function TcpUdpLoop(_: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const TCP_UDP_LOOP_LABELS = {
-  ar: "المصافحة الثلاثية SYN و SYN-ACK و ACK ثم تيار حزم UDP السريع",
-  en: "The SYN, SYN-ACK, ACK handshake alternating with a fast UDP stream",
-};

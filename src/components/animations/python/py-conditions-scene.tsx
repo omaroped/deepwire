@@ -14,6 +14,7 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Note, Check, Cross } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { PyConditionsLabels } from "./py-conditions-labels";
+import { PY_CONDITIONS_SCENE_X1, PY_CONDITIONS_SCENE_X2, PY_CONDITIONS_SCENE_X3, PY_CONDITIONS_SCENE_X4, PY_CONDITIONS_SCENE_X5, PY_CONDITIONS_SCENE_T6, PY_CONDITIONS_SCENE_T7, PY_CONDITIONS_SCENE_T8, PY_CONDITIONS_SCENE_T9 } from "./py-conditions-scene-texts";
 
 const INTRO = { opacity: 0, y: 14 };
 const VISIBLE = { opacity: 1, y: 0 };
@@ -129,9 +130,9 @@ function StepTwo({ labels: L }: { labels: PyConditionsLabels }) {
       {/* the code */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.4 }}>
         <CodeLine x={250} y={190} w={300} parts={[["if ", AMBER], ["score >= 90", CYAN], [":", "var(--ink-2)"]]} active />
-        <CodeLine x={290} y={236} w={260} parts={[["grade = ", VIOLET], ['"ممتاز"', GREEN]]} active />
+        <CodeLine x={290} y={236} w={260} parts={PY_CONDITIONS_SCENE_T6} active />
         <CodeLine x={250} y={290} w={300} parts={[["else", AMBER], [":", "var(--ink-2)"]]} />
-        <CodeLine x={290} y={336} w={260} parts={[["grade = ", VIOLET], ['"جيد"', GREEN]]} />
+        <CodeLine x={290} y={336} w={260} parts={PY_CONDITIONS_SCENE_T7} />
       </motion.g>
 
       {/* the execution flow arrows */}
@@ -164,8 +165,7 @@ function StepTwo({ labels: L }: { labels: PyConditionsLabels }) {
         </Lbl>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6, duration: 0.4 }}>
           <Lbl x={790} y={200} size={18} weight={800} anchor="middle" fill={GREEN}>
-            "ممتاز"
-          </Lbl>
+            {PY_CONDITIONS_SCENE_X1}</Lbl>
         </motion.g>
       </motion.g>
     </motion.g>
@@ -262,9 +262,9 @@ function StepNested({ labels: L }: { labels: PyConditionsLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.5 }}>
         <CodeLine x={300} y={190} w={330} parts={[["if ", AMBER], ["logged_in", CYAN], [":", "var(--ink-2)"]]} active />
         <CodeLine x={360} y={240} w={290} parts={[["if ", AMBER], ["score >= 90", CYAN], [":", "var(--ink-2)"]]} active />
-        <CodeLine x={420} y={290} w={230} parts={[["badge = ", VIOLET], ['"نجم"', GREEN]]} active />
+        <CodeLine x={420} y={290} w={230} parts={PY_CONDITIONS_SCENE_T8} active />
         <CodeLine x={360} y={350} w={290} parts={[["else", AMBER], [":", "var(--ink-2)"]]} />
-        <CodeLine x={420} y={400} w={230} parts={[["badge = ", VIOLET], ['"لا شيء"', GREEN]]} />
+        <CodeLine x={420} y={400} w={230} parts={PY_CONDITIONS_SCENE_T9} />
       </motion.g>
 
       {/* depth bracket */}
@@ -283,8 +283,7 @@ function StepNested({ labels: L }: { labels: PyConditionsLabels }) {
         </Lbl>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.7, duration: 0.4 }}>
           <Lbl x={775} y={264} size={19} weight={800} anchor="middle" fill={GREEN}>
-            "نجم"
-          </Lbl>
+            {PY_CONDITIONS_SCENE_X2}</Lbl>
         </motion.g>
       </motion.g>
     </motion.g>
@@ -307,11 +306,11 @@ function StepTernary({ labels: L }: { labels: PyConditionsLabels }) {
         <Lbl x={480} y={199} size={15.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>label</tspan>
           <tspan fill="var(--ink-2)"> = </tspan>
-          <tspan fill={GREEN}>&quot;ناجح&quot;</tspan>
+          <tspan fill={GREEN}>{PY_CONDITIONS_SCENE_X3}</tspan>
           <tspan fill={AMBER}> if </tspan>
           <tspan fill={CYAN}>score {">="} 60</tspan>
           <tspan fill={AMBER}> else </tspan>
-          <tspan fill={DANGER}>&quot;راسب&quot;</tspan>
+          <tspan fill={DANGER}>{PY_CONDITIONS_SCENE_X4}</tspan>
         
             </Lbl>
         </g>
@@ -358,8 +357,7 @@ function StepTernary({ labels: L }: { labels: PyConditionsLabels }) {
         </Lbl>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.5, duration: 0.4 }}>
           <Lbl x={805} y={410} size={18} weight={800} anchor="middle" fill={GREEN}>
-            "ناجح"
-          </Lbl>
+            {PY_CONDITIONS_SCENE_X5}</Lbl>
         </motion.g>
       </motion.g>
     </motion.g>

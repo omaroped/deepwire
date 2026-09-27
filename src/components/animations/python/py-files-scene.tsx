@@ -14,6 +14,7 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Note, Check, Cross } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { PyFilesLabels } from "./py-files-labels";
+import { PY_FILES_SCENE_X1, PY_FILES_SCENE_T2, PY_FILES_SCENE_T3, PY_FILES_SCENE_X4, PY_FILES_SCENE_T5, PY_FILES_SCENE_T6, PY_FILES_SCENE_T7 } from "./py-files-scene-texts";
 
 const INTRO = { opacity: 0, y: 14 };
 const VISIBLE = { opacity: 1, y: 0 };
@@ -113,7 +114,7 @@ function StepWrite({ labels: L }: { labels: PyFilesLabels }) {
         <Lbl x={296} y={174} size={13.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>f</tspan>
           <tspan fill="var(--ink-2)">.write(</tspan>
-          <tspan fill={GREEN}>&quot;سجل اليوم&quot;</tspan>
+          <tspan fill={GREEN}>{PY_FILES_SCENE_X1}</tspan>
           <tspan fill="var(--ink-2)">)</tspan>
         
             </Lbl>
@@ -124,7 +125,7 @@ function StepWrite({ labels: L }: { labels: PyFilesLabels }) {
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, ...EASE }}>
         {/* the text chip */}
         <motion.g initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.9, ...EASE }}>
-          <Chip x={200} y={310} label={'"سجل اليوم"'} color={GREEN} fontSize={11} h={28} w={150} />
+          <Chip x={200} y={310} label={PY_FILES_SCENE_T2} color={GREEN} fontSize={11} h={28} w={150} />
         </motion.g>
         {/* arrow 1 */}
         <path d="M 284 310 L 330 310" stroke={ACC} strokeWidth={2.2} />
@@ -162,7 +163,7 @@ function StepWrite({ labels: L }: { labels: PyFilesLabels }) {
 
 function StepRead({ labels: L }: { labels: PyFilesLabels }) {
   /* the file holds three lines */
-  const lines = ["السطر الأول", "السطر الثاني", "السطر الثالث"];
+  const lines = PY_FILES_SCENE_T3;
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
@@ -182,9 +183,9 @@ function StepRead({ labels: L }: { labels: PyFilesLabels }) {
 
       {/* the three readers (right) */}
       {[
-        { y: 190, fn: L.readAll, res: `"السطر الأول\nالسطر الثاني\nالسطر الثالث"`, c: CYAN, desc: "one big string" },
-        { y: 300, fn: L.readLine, res: `"السطر الأول"`, c: GREEN, desc: "one line per call" },
-        { y: 410, fn: L.readLines, res: `["السطر الأول", …]`, c: AMBER, desc: "a list of lines" },
+        { y: 190, fn: L.readAll, res: PY_FILES_SCENE_T5, c: CYAN, desc: "one big string" },
+        { y: 300, fn: L.readLine, res: PY_FILES_SCENE_T6, c: GREEN, desc: "one line per call" },
+        { y: 410, fn: L.readLines, res: PY_FILES_SCENE_T7, c: AMBER, desc: "a list of lines" },
       ].map((r, i) => (
         <motion.g key={r.fn} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6 + i * 0.25, ...EASE }}>
           <rect x={400} y={r.y - 34} width={460} height={72} rx={12} fill="var(--card)" stroke={r.c} strokeWidth={2} />
@@ -341,9 +342,7 @@ function StepEncoding({ labels: L }: { labels: PyFilesLabels }) {
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.5 }}>
           <rect x={540} y={240} width={280} height={54} rx={9} fill="var(--panel)" />
           <Lbl x={680} y={268} size={17} anchor="middle" fill={GREEN}>
-            مرحبا
-          
-            </Lbl>
+            {PY_FILES_SCENE_X4}</Lbl>
           <Lbl x={680} y={322} size={12} fill={GREEN}>
             {L.safeArabic}
           </Lbl>

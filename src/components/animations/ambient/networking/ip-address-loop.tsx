@@ -12,6 +12,7 @@
 import React from "react";
 import { Amb, ALbl, AChip, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { IP_ADDRESS_LOOP_LABELS } from "./ip-address-loop-texts";
 
 const BITS = "11000000101010000000000100001010"; // 192.168.1.10
 const DUR = 12;
@@ -119,17 +120,6 @@ function IpAddressLoopBase({ labels }: { labels: Record<string, string> }) {
     </Amb>
   );
 }
-
-interface LoopLabels {
-  title: string;
-  network: string;
-  host: string;
-}
-
-export const IP_ADDRESS_LOOP_LABELS: Record<"ar" | "en", LoopLabels> = {
-  ar: { title: "مسح بتات عنوان 192.168.1.10", network: "جزء الشبكة", host: "جزء المضيف" },
-  en: { title: "Sweeping the bits of 192.168.1.10", network: "Network", host: "Host" },
-};
 
 export function IpAddressLoop({ labels }: AmbientSceneProps) {
   const l = (labels ?? IP_ADDRESS_LOOP_LABELS.ar) as Record<string, string>;

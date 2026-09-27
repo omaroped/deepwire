@@ -15,6 +15,12 @@ export const ar = {
     meta: {
       title: "ديب وير — تعلَّم التقنية بالعربية",
       description: "مفاهيم تقنية تُشرح بالرسوم المتحركة الدقيقة، بالعربية أولًا.",
+      metaDescription: "منصة تعليمية تفاعلية عربية تشرح مفاهيم الشبكات والروبوتات وبايثون عبر رسوم متحركة دقيقة وموثوقة — DeepWire Arabic Edition.",
+      keywords: ["تعليم", "شبكات", "روبوتات", "بايثون", "تقنية", "عربي", "DeepWire"],
+      applicationName: "ديب وير",
+      siteName: "DeepWire عربي",
+      ogAlt: "ديب وير — تقنية تُرى، لا تُقرأ فحسب",
+      titleSuffix: " | ديب وير",
     },
     common: {
       start: "ابدأ",
@@ -159,6 +165,13 @@ export const ar = {
         theme: "تبديل السمة (ورق / طرفية)",
         lang: "التبديل إلى English",
       },
+      search: {
+        glossary: "glossary مصطلحات",
+        dashboard: "progress dashboard تقدم لوحة",
+        theme: "theme سمة",
+        language: "language لغة",
+      },
+
       termIn: "في",
       searchPlaceholder: "ابحثوا…",
     },

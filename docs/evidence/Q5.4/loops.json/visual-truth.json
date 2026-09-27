@@ -1,0 +1,191 @@
+{
+  "checked": 8,
+  "vps": [
+    390,
+    1440
+  ],
+  "langs": [
+    "ar",
+    "en"
+  ],
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "mode": "loop",
+  "checks": [
+    "clip",
+    "overlap",
+    "occlusion",
+    "chrome",
+    "textsize",
+    "bidi"
+  ],
+  "totals": {
+    "clip": 0,
+    "overlap": 0,
+    "occlusion": 0,
+    "chrome": 0,
+    "textsize": 52,
+    "bidi": 0
+  },
+  "findings": [
+    {
+      "tag": "rb-service/ar/390/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-service/en/390/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-architectures/ar/390/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-architectures/en/390/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-questions/ar/390/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 1,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-questions/en/390/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 1,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-functions/ar/390/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 2,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-functions/en/390/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 2,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-conditions/ar/390/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "py-conditions/en/390/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-power-grid/ar/390/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dr-power-grid/en/390/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dns/ar/390/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "dns/en/390/loop",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 0
+      }
+    }
+  ]
+}

@@ -9,8 +9,10 @@
    ============================================================ */
 
 import React from "react";
+export { PY_SETS_LOOP_LABELS } from "./py-sets-loop-texts";
 import { Amb, ALbl, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { PY_SETS_LOOP_LABELS } from "./py-sets-loop-texts";
 
 const DUR = 10;
 const CYAN = "var(--net-cyan)";
@@ -87,8 +89,3 @@ export function PySetsLoop(_: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const PY_SETS_LOOP_LABELS = {
-  ar: "دائرتان تتنفسان: حين تتقاطعان يتوهج العدسة المشتركة (&)، وحين تندمجان يتوهج الاتحاد كله (|)",
-  en: "Two circles breathing: when they overlap the shared lens glows (&), when they merge the whole union glows (|)",
-};

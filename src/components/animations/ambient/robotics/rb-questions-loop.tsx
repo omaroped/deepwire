@@ -11,8 +11,10 @@
    ============================================================ */
 
 import React from "react";
+export { RB_QUESTIONS_LOOP_LABELS } from "./rb-questions-loop-texts";
 import { Amb, ALbl, pulseAnim, cl01 } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { RB_QUESTIONS_LOOP_TEXTS, RB_QUESTIONS_LOOP_LABELS, RB_QUESTIONS_STATIONS } from "./rb-questions-loop-texts";
 
 const DUR = 12;
 const CX = 240;
@@ -29,11 +31,7 @@ const D2R = Math.PI / 180;
 
 /* stations: angle from top (clockwise), ring fraction = ang/360.
    Labels localize at render time (scene vocabulary: q1/q2/q3). */
-const STATIONS = [
-  { ang: 0, ar: "أين أنا؟", en: "where?", color: CYAN, kind: "pin" },
-  { ang: 120, ar: "ماذا أفعل؟", en: "what next?", color: VIOLET, kind: "path" },
-  { ang: 240, ar: "ماذا حولي؟", en: "around?", color: GREEN, kind: "radar" },
-];
+
 
 const posFromTop = (ang: number) => {
   const a = (ang - 90) * D2R;
@@ -44,7 +42,7 @@ const posFromTop = (ang: number) => {
 const RING = `M ${CX} ${CY - R} A ${R} ${R} 0 1 1 ${CX - 0.01} ${CY - R}`;
 
 /* windowed motion: hold at fraction f means [f−HOLD, f] shares kp=f */
-const fracs = STATIONS.map((s) => cl01(s.ang / 360));
+const fracs = RB_QUESTIONS_STATIONS.map((s) => cl01(s.ang / 360));
 const KT = [0, 0 + HOLD];
 const KP = [0, 0];
 for (const f of [fracs[1], fracs[2]]) {
@@ -53,21 +51,6 @@ for (const f of [fracs[1], fracs[2]]) {
 }
 KT.push(1);
 KP.push(1);
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  oneCycleThree: string;
-};
-
-export const RB_QUESTIONS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    oneCycleThree: "دورة واحدة وثلاثة أسئلة",
-  },
-  en: {
-    oneCycleThree: "one cycle, three questions",
-  },
-};
 
 export function RbQuestionsLoop({ lang }: AmbientSceneProps) {
   const L = RB_QUESTIONS_LOOP_TEXTS[lang ?? "ar"];
@@ -82,7 +65,7 @@ export function RbQuestionsLoop({ lang }: AmbientSceneProps) {
       {/* the ring */}
       <circle cx={CX} cy={CY} r={R} fill="none" stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="4 7" opacity={0.55} />
 
-      {STATIONS.map((s, i) => {
+      {RB_QUESTIONS_STATIONS.map((s, i) => {
         const p = posFromTop(s.ang);
         /* the dot is parked at [f−HOLD, f] (station 0: also the wrap at cycle start) */
         const f = cl01(s.ang / 360);
@@ -132,8 +115,3 @@ export function RbQuestionsLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const RB_QUESTIONS_LOOP_LABELS = {
-  ar: "روبوت يدور على حلقة الأسئلة الثلاثة: أين أنا؟ ثم ماذا حولي؟ ثم ماذا أفعل؟ — ثم تعيد الدورة نفسها",
-  en: "A robot rides the ring of three questions — where am I? what is around me? what next? — then the cycle begins again",
-};

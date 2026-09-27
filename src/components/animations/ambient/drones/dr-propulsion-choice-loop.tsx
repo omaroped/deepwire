@@ -13,6 +13,7 @@
 import React from "react";
 import { Amb, ALbl, AChip } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { DR_PROPULSION_CHOICE_LOOP_LABELS } from "./dr-propulsion-choice-loop-texts";
 
 const DUR = 12;
 
@@ -65,17 +66,6 @@ function DrPropulsionChoiceLoopBase({ labels }: { labels: Record<string, string>
     </Amb>
   );
 }
-
-interface LoopLabels {
-  title: string;
-  weight: string;
-  thrust: string;
-}
-
-export const DR_PROPULSION_CHOICE_LOOP_LABELS: Record<"ar" | "en", LoopLabels> = {
-  ar: { title: "الميزان يستقر على قاعدة الضعف: رفع يوازي ضعف الوزن", weight: "الوزن ≈ 2 كغ", thrust: "الرفع ≈ 4 كغ" },
-  en: { title: "The balance settles on the doubling rule: thrust at twice the weight", weight: "weight ≈ 2 kg", thrust: "thrust ≈ 4 kg" },
-};
 
 export function DrPropulsionChoiceLoop({ labels, lang }: AmbientSceneProps) {
   const base = lang === "en" ? DR_PROPULSION_CHOICE_LOOP_LABELS.en : DR_PROPULSION_CHOICE_LOOP_LABELS.ar;

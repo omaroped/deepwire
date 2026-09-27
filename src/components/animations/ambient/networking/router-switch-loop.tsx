@@ -12,9 +12,11 @@
    ============================================================ */
 
 import React from "react";
+export { ROUTER_SWITCH_LOOP_LABELS } from "./router-switch-loop-texts";
 import { Amb, ALbl, AChip, PhaseDot, pulseAnim, Timed } from "../shared";
 import { Device } from "../../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { ROUTER_SWITCH_LOOP_LABELS, ROUTER_SWITCH_LOOP_T1 } from "./router-switch-loop-texts";
 
 const DUR = 12;
 
@@ -38,7 +40,7 @@ export function RouterSwitchLoop(_: AmbientSceneProps) {
   const bcGlow = pulseAnim(0.76, 0.02, 0.1, 0.8);
   const fencePulse = pulseAnim(0.7, 0.02, 0.08, 0.9);
   return (
-    <Amb title="إطار موجَّه يضيء جهازًا واحدًا، ثم بثّ يغرق الجميع ويتوقف عند سياج الموجِّه">
+    <Amb title={ROUTER_SWITCH_LOOP_T1}>
       {/* wires: devices ↔ switch */}
       {DEVS.map((d, i) => (
         <line key={i} x1={d.x + 16} y1={d.y} x2={SW.x - 26} y2={SW.y - 14 + i * 14} stroke="var(--ink-3)" strokeWidth={1.1} opacity={0.45} />
@@ -109,8 +111,3 @@ export function RouterSwitchLoop(_: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const ROUTER_SWITCH_LOOP_LABELS = {
-  ar: "إطار موجَّه يضيء منفذًا واحدًا، ثم رسالة بث تغرق كل المنافذ وترتد عند سياج الموجِّه",
-  en: "A unicast frame lights one port; then a broadcast floods every port and dies at the router's fence",
-};

@@ -10,8 +10,10 @@
    ============================================================ */
 
 import React from "react";
+export { RB_ARCHITECTURES_LOOP_LABELS } from "./rb-architectures-loop-texts";
 import { Amb, ALbl, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { RB_ARCHITECTURES_LOOP_TEXTS, RB_ARCHITECTURES_LOOP_LABELS, RB_ARCHITECTURES_STACKS } from "./rb-architectures-loop-texts";
 
 const DUR = 11;
 const CYAN = "var(--net-cyan)";
@@ -19,30 +21,6 @@ const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  client: string;
-  server: string;
-  clientServer: string;
-  subsumption: string;
-};
-
-export const RB_ARCHITECTURES_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    client: "عميل",
-    server: "خادم",
-    clientServer: "عميل وخادم",
-    subsumption: "طبقات الإخضع",
-  },
-  en: {
-    client: "client",
-    server: "server",
-    clientServer: "client & server",
-    subsumption: "subsumption",
-  },
-};
 
 export function RbArchitecturesLoop({ lang }: AmbientSceneProps) {
   const L = RB_ARCHITECTURES_LOOP_TEXTS[lang ?? "ar"];
@@ -99,11 +77,7 @@ export function RbArchitecturesLoop({ lang }: AmbientSceneProps) {
       </circle>
 
       {/* ---------- era 2: subsumption stack (right) ---------- */}
-      {[
-        { y: 216, c: DANGER, ar: "تجنّب", en: "avoid" },
-        { y: 168, c: AMBER, ar: "تجوال", en: "wander" },
-        { y: 120, c: GREEN, ar: "استكشاف", en: "explore" },
-      ].map((ly, i) => {
+      {RB_ARCHITECTURES_STACKS.map((ly, i) => {
         const p = [l1, l2, l3][i];
         return (
           <g key={ly.en}>
@@ -146,8 +120,3 @@ export function RbArchitecturesLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const RB_ARCHITECTURES_LOOP_LABELS = {
-  ar: "نمطان يتناوبان: عميل يتصافح مع خادم الروبوت وخدماته، ثم طبقات الإخضع تنبض من القاع إلى الأعلى",
-  en: "Two patterns alternate: a client shaking hands with the robot's service board, then the subsumption layers pulsing bottom-up",
-};

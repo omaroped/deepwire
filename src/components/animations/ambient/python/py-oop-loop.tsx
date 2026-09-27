@@ -18,8 +18,10 @@
    ============================================================ */
 
 import React from "react";
+export { PY_OOP_LOOP_LABELS } from "./py-oop-loop-texts";
 import { Amb, ALbl, pulseAnim as loopPulse, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { PY_OOP_LOOP_TEXTS, PY_OOP_LOOP_LABELS } from "./py-oop-loop-texts";
 
 const DUR = 11;
 const GREEN = "var(--net-green)";
@@ -68,21 +70,6 @@ function pressKeyTimes(): { keyTimes: string; frameValues: string; ramValues: st
 const PRESS = pressKeyTimes();
 
 const NAMES = ["r1", "r2", "r3"];
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  oneBlueprintMany: string;
-};
-
-export const PY_OOP_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    oneBlueprintMany: "مخطط واحد وكائنات كثيرة",
-  },
-  en: {
-    oneBlueprintMany: "one blueprint, many instances",
-  },
-};
 
 export function PyOopLoop({ lang }: AmbientSceneProps) {
   const L = PY_OOP_LOOP_TEXTS[lang ?? "ar"];
@@ -212,8 +199,3 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const PY_OOP_LOOP_LABELS = {
-  ar: "المخطط يختم: بطاقة تقف تحت المكبس فتُختم ثم تخرج كائنًا يحمل الاسم والبطارية — واحدة بعد أخرى",
-  en: "The blueprint stamps: a card stops under the press, is stamped, and rolls out an object carrying its name and battery — one after another",
-};

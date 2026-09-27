@@ -10,9 +10,11 @@
    ============================================================ */
 
 import React from "react";
+export { PY_DICTS_LOOP_LABELS } from "./py-dicts-loop-texts";
 import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import { useMeasuredWidths } from "../../scene-text";
 import type { AmbientSceneProps } from "../../registry";
+import { DRAWERS, PY_DICTS_LOOP_TEXTS, PY_DICTS_LOOP_LABELS } from "./py-dicts-loop-texts";
 
 const DUR = 11;
 const CYAN = "var(--net-cyan)";
@@ -27,33 +29,11 @@ function holdAnim(at: number, until: number): { values: string; keyTimes: string
   const vals = kts.map((t) => (t <= a || t >= u ? 0 : 1));
   return { values: vals.join(";"), keyTimes: kts.join(";") };
 }
-
-/* the cabinet: three drawers on the right */
-const DRAWERS = [
-  { y: 90, k: "الاسم", v: '"سارة"' },
-  { y: 148, k: "المدينة", v: '"الرياض"' },
-  { y: 206, k: "العمر", v: "27" },
-];
 const DX = 330;
 const DW = 130;
 
 /* the hash gate */
 const GATE = { x: 150, y: 148 };
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  theCabinet: string;
-};
-
-export const PY_DICTS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    theCabinet: "الخزانة",
-  },
-  en: {
-    theCabinet: "the cabinet",
-  },
-};
 
 export function PyDictsLoop({ lang }: AmbientSceneProps) {
   const L = PY_DICTS_LOOP_TEXTS[lang ?? "ar"];
@@ -142,8 +122,3 @@ export function PyDictsLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const PY_DICTS_LOOP_LABELS = {
-  ar: "المفتاح يعبر بوابة التجزئة فيقفز فوق الخزانة كاملة إلى درجه مباشرة — بلا مسح ولا بحث",
-  en: "The key crosses the hash gate and leaps over the whole cabinet straight to its drawer — no scanning, no searching",
-};

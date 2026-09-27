@@ -13,6 +13,7 @@
 import React from "react";
 import { Amb, ALbl, AChip, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { DR_TYPES_LOOP_LABELS } from "./dr-types-loop-texts";
 
 const DUR = 12;
 
@@ -103,18 +104,6 @@ function DrTypesLoopBase({ labels }: { labels: Record<string, string> }) {
     </Amb>
   );
 }
-
-interface LoopLabels {
-  title: string;
-  multi: string;
-  fixed: string;
-  vtol: string;
-}
-
-export const DR_TYPES_LOOP_LABELS: Record<"ar" | "en", LoopLabels> = {
-  ar: { title: "عائلات الدرون تتبادل: متعدد المراوح يحوّم، الجناح الثابت ينساب، والعمودي يتحوّل", multi: "متعدد المراوح", fixed: "جناح ثابت", vtol: "VTOL — يتحوّل" },
-  en: { title: "Drone families alternate: multirotor hovers, fixed-wing glides, VTOL transforms", multi: "multirotor", fixed: "fixed-wing", vtol: "VTOL — shifts" },
-};
 
 export function DrTypesLoop({ labels, lang }: AmbientSceneProps) {
   const base = lang === "en" ? DR_TYPES_LOOP_LABELS.en : DR_TYPES_LOOP_LABELS.ar;

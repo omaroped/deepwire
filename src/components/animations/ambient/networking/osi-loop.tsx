@@ -13,8 +13,10 @@
    ============================================================ */
 
 import React from "react";
+export { OSI_LOOP_LABELS } from "./osi-loop-texts";
 import { Amb, ALbl, PhaseDot, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { OSI_LOOP_LABELS, OSI_LOOP_T1 } from "./osi-loop-texts";
 
 const DUR = 12;
 
@@ -53,7 +55,7 @@ export function OsiLoop(_: AmbientSceneProps) {
   const floorCY = (i: number) => T_TOP + i * (FH + FG) + FH / 2;
   const descentFrac = (i: number) => (floorCY(i) - (T_TOP + 10)) / (T_H - 20);
   return (
-    <Amb title="حزمة تنزل برج المرسل طابقًا طابقًا، تعبر السلك، وتصعد برج المستقبل">
+    <Amb title={OSI_LOOP_T1}>
       {/* the two towers */}
       {Array.from({ length: FLOORS }).map((_, i) => (
         <g key={i}>
@@ -123,8 +125,3 @@ export function OsiLoop(_: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const OSI_LOOP_LABELS = {
-  ar: "حزمة البيانات تنزل أبراج OSI سبع طبقات وتصعدها، وكل طابق يضيء لحظة مرورها به",
-  en: "A data block descends and climbs the seven OSI floors, each floor flashing as it passes",
-};

@@ -5,6 +5,7 @@ import { SwRegister } from "@/components/platform/sw-register";
 import { DiagnosticsCapture } from "@/components/platform/diagnostics-capture";
 import { TermsBanner } from "@/components/platform/terms-banner";
 import { PauseProvider } from "@/components/platform/pause-control";
+import { ar } from "@/lib/i18n/catalog";
 
 /* ============================================================
    M03 — Arabic Typography System (open-license stack)
@@ -57,17 +58,19 @@ function getMetadataBase(): URL {
   }
 }
 
+/* AR-first static metadata from the catalog (ADR-0015 D4/Q5.4) */
+const M = ar.ui.meta;
+
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
-  title: "ديب وير — تعلَّم التقنية بالعربية",
-  description:
-    "منصة تعليمية تفاعلية عربية تشرح مفاهيم الشبكات والروبوتات وبايثون عبر رسوم متحركة دقيقة وموثوقة — DeepWire Arabic Edition.",
-  keywords: ["تعليم", "شبكات", "روبوتات", "بايثون", "تقنية", "عربي", "DeepWire"],
+  title: M.title,
+  description: M.metaDescription,
+  keywords: [...M.keywords],
   manifest: "/manifest.webmanifest",
-  applicationName: "ديب وير",
+  applicationName: M.applicationName,
   appleWebApp: {
     capable: true,
-    title: "ديب وير",
+    title: M.applicationName,
     statusBarStyle: "default",
   },
   icons: {
@@ -78,9 +81,9 @@ export const metadata: Metadata = {
     apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "ديب وير — تعلَّم التقنية بالعربية",
-    description: "مفاهيم تقنية تُشرح بالرسوم المتحركة الدقيقة، بالعربية أولًا.",
-    siteName: "DeepWire عربي",
+    title: M.title,
+    description: M.description,
+    siteName: M.siteName,
     locale: "ar_SA",
     type: "website",
     images: [
@@ -88,14 +91,14 @@ export const metadata: Metadata = {
         url: "/brand/og-image.png",
         width: 1200,
         height: 630,
-        alt: "ديب وير — تقنية تُرى، لا تُقرأ فحسب",
+        alt: M.ogAlt,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ديب وير — تعلَّم التقنية بالعربية",
-    description: "مفاهيم تقنية تُشرح بالرسوم المتحركة الدقيقة، بالعربية أولًا.",
+    title: M.title,
+    description: M.description,
     images: ["/brand/og-image.png"],
   },
 };

@@ -10,8 +10,10 @@
    ============================================================ */
 
 import React from "react";
+export { RB_SERVICE_LOOP_LABELS } from "./rb-service-loop-texts";
 import { Amb, ALbl, pulseAnim, cl01 } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { RB_SERVICE_LOOP_TEXTS, RB_SERVICE_LOOP_LABELS, STATIONS } from "./rb-service-loop-texts";
 
 const DUR = 14;
 const CYAN = "var(--net-cyan)";
@@ -26,12 +28,7 @@ const ACC = "var(--mod-robotics)";
      hotel    (240, 210)  → 510/720
      farm     (90, 180)   → 660/720  */
 const ROUTE = "M 90 150 L 390 150 L 390 210 L 90 210 Z";
-const STATIONS = [
-  { x: 165, y: 150, ar: "المنزل", en: "home", frac: 75 / 720 },
-  { x: 390, y: 180, ar: "المستشفى", en: "hospital", frac: 330 / 720 },
-  { x: 240, y: 210, ar: "الفندق", en: "hotel", frac: 510 / 720 },
-  { x: 90, y: 180, ar: "المزرعة", en: "farm", frac: 660 / 720 },
-];
+
 const DWELL = 0.03; /* park duration as cycle fraction */
 
 /* piecewise keyPoints/keyTimes: travel → hold at station → travel */
@@ -47,21 +44,6 @@ KP_LIST.push(1);
 KT_LIST.push(1);
 const CART_KP = KP_LIST.map((v) => v.toFixed(4)).join(";");
 const CART_KT = KT_LIST.map((v) => v.toFixed(4)).join(";");
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  theServiceRound: string;
-};
-
-export const RB_SERVICE_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    theServiceRound: "جولة الخدمة",
-  },
-  en: {
-    theServiceRound: "the service round",
-  },
-};
 
 export function RbServiceLoop({ lang }: AmbientSceneProps) {
   const L = RB_SERVICE_LOOP_TEXTS[lang ?? "ar"];
@@ -111,8 +93,3 @@ export function RbServiceLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const RB_SERVICE_LOOP_LABELS = {
-  ar: "عربة خدمة تجوب محطاتها: البيت فالمستشفى فالفندق فالمزرعة، تتوقف عند كل محطة ثم تواصل دورتها",
-  en: "A service cart on its rounds — home, hospital, hotel, farm — pausing at every station before rolling on",
-};

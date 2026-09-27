@@ -13,6 +13,7 @@
 import React from "react";
 import { Amb, ALbl, FlowDot, PhaseDot, Wire2, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { DR_POWER_GRID_LOOP_LABELS } from "./dr-power-grid-loop-texts";
 
 const DUR = 12;
 
@@ -66,15 +67,6 @@ function DrPowerGridLoopBase({ labels }: { labels: Record<string, string> }) {
     </Amb>
   );
 }
-
-interface LoopLabels {
-  title: string;
-}
-
-export const DR_POWER_GRID_LOOP_LABELS: Record<"ar" | "en", LoopLabels> = {
-  ar: { title: "خط الطاقة ينبض من البطارية عبر PDB إلى فروع ESC الأربعة تباعًا" },
-  en: { title: "The power line pulses from battery through PDB to the four ESC branches in turn" },
-};
 
 export function DrPowerGridLoop({ labels, lang }: AmbientSceneProps) {
   const base = lang === "en" ? DR_POWER_GRID_LOOP_LABELS.en : DR_POWER_GRID_LOOP_LABELS.ar;

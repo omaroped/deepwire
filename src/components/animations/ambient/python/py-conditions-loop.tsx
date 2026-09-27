@@ -11,6 +11,7 @@
    ============================================================ */
 
 import React from "react";
+export { PY_CONDITIONS_LOOP_LABELS } from "./py-conditions-loop-texts";
 import { Amb, ALbl, pulseAnim, sanitizeKeyTimes } from "../shared";
 import { Code } from "../../scene-text";
 /** discrete hold: fully visible exactly inside [at, until] */
@@ -23,6 +24,7 @@ function holdAnim(at: number, until: number): { values: string; keyTimes: string
 }
 
 import type { AmbientSceneProps } from "../../registry";
+import { PY_CONDITIONS_LOOP_TEXTS, PY_CONDITIONS_LOOP_LABELS } from "./py-conditions-loop-texts";
 
 const DUR = 10;
 const CYAN = "var(--net-cyan)";
@@ -37,27 +39,6 @@ const CY = 132;
 const TRUE_LANE = `M ${CX} ${CY} C ${CX - 10} ${CY + 30} 150 190 110 220`;
 const FALSE_LANE = `M ${CX} ${CY} C ${CX + 10} ${CY + 30} 330 190 370 220`;
 const IN_LANE = `M 60 ${CY} L ${CX - 34} ${CY}`;
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  token: string;
-  trueBlock: string;
-  falseBlock: string;
-};
-
-export const PY_CONDITIONS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    token: "رمز",
-    trueBlock: "كتلة True",
-    falseBlock: "كتلة False",
-  },
-  en: {
-    token: "token",
-    trueBlock: "True block",
-    falseBlock: "False block",
-  },
-};
 
 export function PyConditionsLoop({ lang }: AmbientSceneProps) {
   const L = PY_CONDITIONS_LOOP_TEXTS[lang ?? "ar"];
@@ -142,8 +123,3 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const PY_CONDITIONS_LOOP_LABELS = {
-  ar: "رمز يصل إلى المفترق: المصباح يُقيَّم فيضيء أخضر أو أحمر — والرمز يسلك الطريق الذي حكم به",
-  en: "A token reaches the fork: the lamp evaluates — green or red — and the token takes the lane the verdict chose",
-};

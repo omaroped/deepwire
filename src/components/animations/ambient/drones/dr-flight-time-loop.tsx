@@ -11,6 +11,7 @@
 import React from "react";
 import { Amb, ALbl, AChip, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { DR_FLIGHT_TIME_LOOP_LABELS } from "./dr-flight-time-loop-texts";
 
 const DUR = 12;
 
@@ -51,18 +52,6 @@ function DrFlightTimeLoopBase({ labels }: { labels: Record<string, string> }) {
     </Amb>
   );
 }
-
-interface LoopLabels {
-  title: string;
-  clock: string;
-  safe: string;
-  margin: string;
-}
-
-export const DR_FLIGHT_TIME_LOOP_LABELS: Record<"ar" | "en", LoopLabels> = {
-  ar: { title: "بطارية تفرغ وعقرب دقائق يدور", clock: "دقائق", safe: "النصف المضمون", margin: "هامش" },
-  en: { title: "A battery draining under a turning minute hand", clock: "minutes", safe: "guaranteed half", margin: "margin" },
-};
 
 export function DrFlightTimeLoop({ labels, lang }: AmbientSceneProps) {
   const base = lang === "en" ? DR_FLIGHT_TIME_LOOP_LABELS.en : DR_FLIGHT_TIME_LOOP_LABELS.ar;

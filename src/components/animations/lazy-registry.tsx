@@ -31,6 +31,7 @@ import type { QuizQuestion } from "@/lib/quiz/types";
 import type { GuidedSceneProps, AmbientSceneProps, GuidedSceneEntry, AmbientSceneEntry } from "./registry";
 import { moduleOfConcept } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
+import { DESC_IP_ADDRESS, DESC_DNS, DESC_TCP_UDP, DESC_RB_ORIGINS, DESC_RB_INDUSTRIAL, DESC_PY_VARIABLES, DESC_DR_ANATOMY, DESC_DR_TYPES, DESC_DR_QUAD_DYNAMICS, DESC_DR_FOUR_FORCES, DESC_DR_SKY_CONDITIONS, DESC_DR_BRUSHLESS, DESC_DR_ESC_PWM, DESC_DR_PROPULSION_CHOICE, DESC_DR_BATTERY, DESC_DR_FLIGHT_TIME, DESC_DR_POWER_GRID, DESC_DR_FLIGHT_CONTROLLER, DESC_DR_RC_CHAIN, DESC_DR_CONTROL_MODES, DESC_DR_RADIO_LINK, DESC_DR_GCS, DESC_DR_BUILD_TO_FLY } from "./loop-descriptions";
 
 /* ---------- eager meta (bytes, not kilobytes) ---------- */
 
@@ -170,9 +171,9 @@ const AL = (load: () => Promise<{ Loop: unknown; desc: unknown }>): AmbientLoade
   () => load().then((m) => ambientEntry(m.Loop, m.desc));
 
 const AMBIENT_LOADERS: Record<string, AmbientLoader> = {
-  "ip-address": AL(() => import("./ambient/networking/ip-address-loop").then((m) => ({ Loop: m.IpAddressLoop, desc: { ar: "مسح بتات العنوان مع تناوب جزء الشبكة وجزء المضيف", en: "Address bit sweep alternating network/host halves" } }))),
-  dns: AL(() => import("./ambient/networking/dns-loop").then((m) => ({ Loop: m.DnsLoop, desc: { ar: "سلسلة استعلام DNS تتسلق من الجذر إلى الخادم المرجعي", en: "A DNS query chain climbing root to authoritative" } }))),
-  "tcp-udp": AL(() => import("./ambient/networking/tcp-udp-loop").then((m) => ({ Loop: m.TcpUdpLoop, desc: { ar: "مصافحة TCP ثلاثية تتناوب مع تدفق حزم UDP السريع", en: "The TCP three-way handshake alternating with fast UDP flow" } }))),
+  "ip-address": AL(() => import("./ambient/networking/ip-address-loop").then((m) => ({ Loop: m.IpAddressLoop, desc: DESC_IP_ADDRESS }))),
+  dns: AL(() => import("./ambient/networking/dns-loop").then((m) => ({ Loop: m.DnsLoop, desc: DESC_DNS }))),
+  "tcp-udp": AL(() => import("./ambient/networking/tcp-udp-loop").then((m) => ({ Loop: m.TcpUdpLoop, desc: DESC_TCP_UDP }))),
   ports: AL(() => import("./ambient/networking/ports-loop").then((m) => ({ Loop: m.PortsLoop, desc: m.PORTS_LOOP_LABELS }))),
   "mac-address": AL(() => import("./ambient/networking/mac-address-loop").then((m) => ({ Loop: m.MacAddressLoop, desc: m.MAC_ADDRESS_LOOP_LABELS }))),
   packets: AL(() => import("./ambient/networking/packets-loop").then((m) => ({ Loop: m.PacketsLoop, desc: m.PACKETS_LOOP_LABELS }))),
@@ -185,8 +186,8 @@ const AMBIENT_LOADERS: Record<string, AmbientLoader> = {
   tls: AL(() => import("./ambient/networking/tls-loop").then((m) => ({ Loop: m.TlsLoop, desc: m.TLS_LOOP_LABELS }))),
   firewall: AL(() => import("./ambient/networking/firewall-loop").then((m) => ({ Loop: m.FirewallLoop, desc: m.FIREWALL_LOOP_LABELS }))),
   vpn: AL(() => import("./ambient/networking/vpn-loop").then((m) => ({ Loop: m.VpnLoop, desc: m.VPN_LOOP_LABELS }))),
-  "rb-origins": AL(() => import("./ambient/robotics/rb-origins-loop").then((m) => ({ Loop: m.RbOriginsLoop, desc: { ar: "خط زمني يضيء محطات تاريخ الروبوتات من 1921 إلى اليوم", en: "A timeline lighting robot history milestones from 1921 to today" } }))),
-  "rb-industrial": AL(() => import("./ambient/robotics/rb-industrial-loop").then((m) => ({ Loop: m.RbIndustrialLoop, desc: { ar: "ذراع Unimate ثلاثية المفاصل تنفذ دورة التقاط ووضع كاملة", en: "The 3-joint Unimate arm running a full pick-and-place cycle" } }))),
+  "rb-origins": AL(() => import("./ambient/robotics/rb-origins-loop").then((m) => ({ Loop: m.RbOriginsLoop, desc: DESC_RB_ORIGINS }))),
+  "rb-industrial": AL(() => import("./ambient/robotics/rb-industrial-loop").then((m) => ({ Loop: m.RbIndustrialLoop, desc: DESC_RB_INDUSTRIAL }))),
   "rb-laws": AL(() => import("./ambient/robotics/rb-laws-loop").then((m) => ({ Loop: m.RbLawsLoop, desc: m.RB_LAWS_LOOP_LABELS }))),
   "rb-timeline": AL(() => import("./ambient/robotics/rb-timeline-loop").then((m) => ({ Loop: m.RbTimelineLoop, desc: m.RB_TIMELINE_LOOP_LABELS }))),
   "rb-service": AL(() => import("./ambient/robotics/rb-service-loop").then((m) => ({ Loop: m.RbServiceLoop, desc: m.RB_SERVICE_LOOP_LABELS }))),
@@ -200,7 +201,7 @@ const AMBIENT_LOADERS: Record<string, AmbientLoader> = {
   "rb-transparency": AL(() => import("./ambient/robotics/rb-transparency-loop").then((m) => ({ Loop: m.RbTransparencyLoop, desc: m.RB_TRANSPARENCY_LOOP_LABELS }))),
   "rb-scaling": AL(() => import("./ambient/robotics/rb-scaling-loop").then((m) => ({ Loop: m.RbScalingLoop, desc: m.RB_SCALING_LOOP_LABELS }))),
   "rb-architectures": AL(() => import("./ambient/robotics/rb-architectures-loop").then((m) => ({ Loop: m.RbArchitecturesLoop, desc: m.RB_ARCHITECTURES_LOOP_LABELS }))),
-  "py-variables": AL(() => import("./ambient/python/py-variables-loop").then((m) => ({ Loop: m.PyVariablesLoop, desc: { ar: "قيم تُنشأ وتُستبدل داخل صناديق متغيرات مسماة", en: "Values created and swapped inside named variable boxes" } }))),
+  "py-variables": AL(() => import("./ambient/python/py-variables-loop").then((m) => ({ Loop: m.PyVariablesLoop, desc: DESC_PY_VARIABLES }))),
   "py-types": AL(() => import("./ambient/python/py-types-loop").then((m) => ({ Loop: m.PyTypesLoop, desc: m.PY_TYPES_LOOP_LABELS }))),
   "py-operators": AL(() => import("./ambient/python/py-operators-loop").then((m) => ({ Loop: m.PyOperatorsLoop, desc: m.PY_OPERATORS_LOOP_LABELS }))),
   "py-conditions": AL(() => import("./ambient/python/py-conditions-loop").then((m) => ({ Loop: m.PyConditionsLoop, desc: m.PY_CONDITIONS_LOOP_LABELS }))),
@@ -214,23 +215,23 @@ const AMBIENT_LOADERS: Record<string, AmbientLoader> = {
   "py-modules": AL(() => import("./ambient/python/py-modules-loop").then((m) => ({ Loop: m.PyModulesLoop, desc: m.PY_MODULES_LOOP_LABELS }))),
   "py-files": AL(() => import("./ambient/python/py-files-loop").then((m) => ({ Loop: m.PyFilesLoop, desc: m.PY_FILES_LOOP_LABELS }))),
   "py-exceptions": AL(() => import("./ambient/python/py-exceptions-loop").then((m) => ({ Loop: m.PyExceptionsLoop, desc: m.PY_EXCEPTIONS_LOOP_LABELS }))),
-  "dr-anatomy": AL(() => import("./ambient/drones/dr-anatomy-loop").then((m) => ({ Loop: m.DrAnatomyLoop, desc: { ar: "أنظمة الطائرة الخمسة تضيء حول هيكلها واحدًا واحدًا", en: "The five aircraft systems lighting around the airframe, one by one" } }))),
-  "dr-types": AL(() => import("./ambient/drones/dr-types-loop").then((m) => ({ Loop: m.DrTypesLoop, desc: { ar: "عائلات الدرون تتبادل: متعدد المراوح يحوّم والجناح الثابت ينساب والعمودي يتحوّل", en: "Drone families alternate: multirotor hovers, fixed-wing glides, VTOL transforms" } }))),
-  "dr-quad-dynamics": AL(() => import("./ambient/drones/dr-quad-dynamics-loop").then((m) => ({ Loop: m.DrQuadDynamicsLoop, desc: { ar: "مراوح الكواد تدور بمحاور متعاكسة مع نبض قياس الدفع", en: "Quad rotors counter-rotating with breathing throttle rings" } }))),
-  "dr-four-forces": AL(() => import("./ambient/drones/dr-four-forces-loop").then((m) => ({ Loop: m.DrFourForcesLoop, desc: { ar: "قوى الرفع والدفع والوزن والسحب تتنفس حول مقطع جناح", en: "Lift, thrust, weight and drag breathing around a wing section" } }))),
-  "dr-sky-conditions": AL(() => import("./ambient/drones/dr-sky-conditions-loop").then((m) => ({ Loop: m.DrSkyConditionsLoop, desc: { ar: "الشمس تسخّن فتتنفّس كثافة الهواء ويتبعها رفع الجناح", en: "The sun heats, the air's density breathes, and the wing's lift follows" } }))),
-  "dr-brushless": AL(() => import("./ambient/drones/dr-brushless-loop").then((m) => ({ Loop: m.DrBrushlessLoop, desc: { ar: "ملفات الستاتور تشتعل A ثم B ثم C والمغناطيسات تدور بلا تلامس", en: "Stator coils fire A then B then C as the magnets spin without contact" } }))),
-  "dr-esc-pwm": AL(() => import("./ambient/drones/dr-esc-pwm-loop").then((m) => ({ Loop: m.DrEscPwmLoop, desc: { ar: "نبضة PWM يتمدد عرضها فيتغير دوران المحرك", en: "A PWM pulse widening as the motor's spin follows" } }))),
-  "dr-propulsion-choice": AL(() => import("./ambient/drones/dr-propulsion-choice-loop").then((m) => ({ Loop: m.DrPropulsionChoiceLoop, desc: { ar: "الميزان يستقر على قاعدة الضعف: رفع يوازي ضعف الوزن", en: "The balance settles on the doubling rule: thrust at twice the weight" } }))),
-  "dr-battery": AL(() => import("./ambient/drones/dr-battery-loop").then((m) => ({ Loop: m.DrBatteryLoop, desc: { ar: "خلايا البطارية تمتلئ وتتنفس بطاقاتها والسعة تجاذب الوزن", en: "Battery cells fill in sequence as capacity and weight pull against each other" } }))),
-  "dr-flight-time": AL(() => import("./ambient/drones/dr-flight-time-loop").then((m) => ({ Loop: m.DrFlightTimeLoop, desc: { ar: "بطارية تفرغ تحت عقرب دقائق والنصف المضمون مضاء", en: "A battery draining under a minute hand, the safe half lit" } }))),
-  "dr-power-grid": AL(() => import("./ambient/drones/dr-power-grid-loop").then((m) => ({ Loop: m.DrPowerGridLoop, desc: { ar: "خط الطاقة ينبض من البطارية عبر PDB إلى فروع ESC الأربعة تباعًا", en: "The power line pulses from battery through PDB to the four ESC branches in turn" } }))),
-  "dr-flight-controller": AL(() => import("./ambient/drones/dr-flight-controller-loop").then((m) => ({ Loop: m.DrFlightControllerLoop, desc: { ar: "حساسات تدور في مدارها حول عقل الطائرة وتنبض بقراءاتها نحوه", en: "Sensors ride their orbit around the flight controller, pulsing readings inward" } }))),
-  "dr-rc-chain": AL(() => import("./ambient/drones/dr-rc-chain-loop").then((m) => ({ Loop: m.DrRcChainLoop, desc: { ar: "نبضة الأمر تصعد السلسلة من المرسال إلى المحرك وبيانات GPS تعود في المسار المقابل", en: "A command pulse climbs the chain from transmitter to motor as GPS data returns on the lane below" } }))),
-  "dr-control-modes": AL(() => import("./ambient/drones/dr-control-modes-loop").then((m) => ({ Loop: m.DrControlModesLoop, desc: { ar: "ثلاثة مصادر أوامر تتعاقب على الطائرة نفسها: الريموت والمحطة وكرت الأكواد", en: "Three command sources take turns over one aircraft: remote, station, and code board" } }))),
-  "dr-radio-link": AL(() => import("./ambient/drones/dr-radio-link-loop").then((m) => ({ Loop: m.DrRadioLinkLoop, desc: { ar: "موجات الراديو تتبادل بين الأرض والطائرة: أوامر تصعد وبيانات تهبط", en: "Radio waves trade between ground and aircraft: commands climb, data descends" } }))),
-  "dr-gcs": AL(() => import("./ambient/drones/dr-gcs-loop").then((m) => ({ Loop: m.DrGcsLoop, desc: { ar: "الطائرة تجري مسارها المخطط حول المنطقة الممنوعة ثم يعيدها RTL إلى الإقلاع", en: "The drone rides its planned route around the no-fly zone, then RTL draws it home" } }))),
-  "dr-build-to-fly": AL(() => import("./ambient/drones/dr-build-to-fly-loop").then((m) => ({ Loop: m.DrBuildToFlyLoop, desc: { ar: "أنظمة الطائرة تُبنى واحدًا تلو الآخر ثم تدور المراوح", en: "Aircraft systems lighting in build order, then the rotors spin" } }))),
+  "dr-anatomy": AL(() => import("./ambient/drones/dr-anatomy-loop").then((m) => ({ Loop: m.DrAnatomyLoop, desc: DESC_DR_ANATOMY }))),
+  "dr-types": AL(() => import("./ambient/drones/dr-types-loop").then((m) => ({ Loop: m.DrTypesLoop, desc: DESC_DR_TYPES }))),
+  "dr-quad-dynamics": AL(() => import("./ambient/drones/dr-quad-dynamics-loop").then((m) => ({ Loop: m.DrQuadDynamicsLoop, desc: DESC_DR_QUAD_DYNAMICS }))),
+  "dr-four-forces": AL(() => import("./ambient/drones/dr-four-forces-loop").then((m) => ({ Loop: m.DrFourForcesLoop, desc: DESC_DR_FOUR_FORCES }))),
+  "dr-sky-conditions": AL(() => import("./ambient/drones/dr-sky-conditions-loop").then((m) => ({ Loop: m.DrSkyConditionsLoop, desc: DESC_DR_SKY_CONDITIONS }))),
+  "dr-brushless": AL(() => import("./ambient/drones/dr-brushless-loop").then((m) => ({ Loop: m.DrBrushlessLoop, desc: DESC_DR_BRUSHLESS }))),
+  "dr-esc-pwm": AL(() => import("./ambient/drones/dr-esc-pwm-loop").then((m) => ({ Loop: m.DrEscPwmLoop, desc: DESC_DR_ESC_PWM }))),
+  "dr-propulsion-choice": AL(() => import("./ambient/drones/dr-propulsion-choice-loop").then((m) => ({ Loop: m.DrPropulsionChoiceLoop, desc: DESC_DR_PROPULSION_CHOICE }))),
+  "dr-battery": AL(() => import("./ambient/drones/dr-battery-loop").then((m) => ({ Loop: m.DrBatteryLoop, desc: DESC_DR_BATTERY }))),
+  "dr-flight-time": AL(() => import("./ambient/drones/dr-flight-time-loop").then((m) => ({ Loop: m.DrFlightTimeLoop, desc: DESC_DR_FLIGHT_TIME }))),
+  "dr-power-grid": AL(() => import("./ambient/drones/dr-power-grid-loop").then((m) => ({ Loop: m.DrPowerGridLoop, desc: DESC_DR_POWER_GRID }))),
+  "dr-flight-controller": AL(() => import("./ambient/drones/dr-flight-controller-loop").then((m) => ({ Loop: m.DrFlightControllerLoop, desc: DESC_DR_FLIGHT_CONTROLLER }))),
+  "dr-rc-chain": AL(() => import("./ambient/drones/dr-rc-chain-loop").then((m) => ({ Loop: m.DrRcChainLoop, desc: DESC_DR_RC_CHAIN }))),
+  "dr-control-modes": AL(() => import("./ambient/drones/dr-control-modes-loop").then((m) => ({ Loop: m.DrControlModesLoop, desc: DESC_DR_CONTROL_MODES }))),
+  "dr-radio-link": AL(() => import("./ambient/drones/dr-radio-link-loop").then((m) => ({ Loop: m.DrRadioLinkLoop, desc: DESC_DR_RADIO_LINK }))),
+  "dr-gcs": AL(() => import("./ambient/drones/dr-gcs-loop").then((m) => ({ Loop: m.DrGcsLoop, desc: DESC_DR_GCS }))),
+  "dr-build-to-fly": AL(() => import("./ambient/drones/dr-build-to-fly-loop").then((m) => ({ Loop: m.DrBuildToFlyLoop, desc: DESC_DR_BUILD_TO_FLY }))),
 };
 
 const AMBIENT_FALLBACK: Record<string, AmbientLoader> = {

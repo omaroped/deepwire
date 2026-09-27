@@ -10,9 +10,11 @@
    ============================================================ */
 
 import React from "react";
+export { RB_SCALING_LOOP_LABELS } from "./rb-scaling-loop-texts";
 import { Amb, ALbl, pulseAnim, cl01, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { t } from "@/lib/i18n/catalog";
+import { RB_SCALING_LOOP_TEXTS, RB_SCALING_LOOP_LABELS } from "./rb-scaling-loop-texts";
 
 /** discrete hold: fully visible exactly inside [at, until], fast fades at both edges */
 function holdAnim(at: number, until: number): { values: string; keyTimes: string } {
@@ -45,30 +47,6 @@ const appear = (i: number) => cl01(0.04 + i * 0.04);
 const HUB = { x: 240, y: 138 };
 /* the hub lands at 0.72 */
 const HUB_AT = 0.72;
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror; nodeStats/hubLinks
-   carry {placeholder} interpolation via the catalog t() (D2). */
-type LoopTexts = {
-  nodeStats: string;
-  hubLinks: string;
-  meshChokes: string;
-  starBreathes: string;
-};
-
-export const RB_SCALING_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    nodeStats: "عقد: {n} · وصلات: {links}",
-    hubLinks: "المركز: {n} وصلات",
-    meshChokes: "الشبكة الكاملة تختنق",
-    starBreathes: "النجمة تتنفس",
-  },
-  en: {
-    nodeStats: "{n} nodes · {links} links",
-    hubLinks: "hub: {n} links",
-    meshChokes: "full mesh chokes",
-    starBreathes: "the star breathes",
-  },
-};
 
 export function RbScalingLoop({ lang }: AmbientSceneProps) {
   const L = RB_SCALING_LOOP_TEXTS[lang ?? "ar"];
@@ -156,8 +134,3 @@ export function RbScalingLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const RB_SCALING_LOOP_LABELS = {
-  ar: "شبكة متشابكة تمتلئ روابطَ حتى تختنق — ثم تهبط عقدة محور فتعيد الجميع نجمةً هادئة",
-  en: "A mesh fills with links until it chokes — then a hub lands and turns everyone into a calm star",
-};

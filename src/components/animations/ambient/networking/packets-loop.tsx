@@ -13,8 +13,10 @@
    ============================================================ */
 
 import React from "react";
+export { PACKETS_LOOP_LABELS } from "./packets-loop-texts";
 import { Amb, ALbl, AChip, Timed, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { PACKETS_LOOP_LABELS, PACKETS_LOOP_T1 } from "./packets-loop-texts";
 
 const DUR = 12;
 const COUNT = 5;
@@ -40,7 +42,7 @@ function crossingPhase(i: number): number {
 
 export function PacketsLoop(_: AmbientSceneProps) {
   return (
-    <Amb title="قافلة حزم تعبر موجِّهًا يضيء عند كل عبور">
+    <Amb title={PACKETS_LOOP_T1}>
       <AChip x={72} y={40} label="MTU 1500" color="var(--net-cyan)" fontSize={11.5} />
       <AChip x={392} y={40} label="SEQ" color="var(--net-violet)" fontSize={11.5} />
 
@@ -89,8 +91,3 @@ export function PacketsLoop(_: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const PACKETS_LOOP_LABELS = {
-  ar: "قافلة حزم بعناوين ورؤوس ملونة تعبر موجِّهًا يضيء عند كل عبور، وأرقام الترتيب تكتمل واحدًا بعد الآخر",
-  en: "A convoy of headered packets crossing a router that flashes on each pass, while sequence numbers fill in one by one",
-};

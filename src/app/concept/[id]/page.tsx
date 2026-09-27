@@ -4,6 +4,8 @@ import { moduleOfConcept, MODULES } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import Page from "../../page";
 import { ConceptBoot } from "./concept-boot";
+import { PAGE_T1, PAGE_X2, PAGE_X3, PAGE_X4, PAGE_X5, PAGE_X6 } from "./page-texts";
+import { ar as CATALOG } from "@/lib/i18n/catalog";
 
 /* ============================================================
    M84 — Concept landing routes (SEO + share cards)
@@ -28,11 +30,11 @@ export async function generateMetadata({ params }: ConceptPageProps): Promise<Me
   const record = getContentRecord(id);
   const seed = CONCEPT_SEEDS[id];
   if (!record || !seed) {
-    return { title: "مفهوم غير موجود — ديب وير" };
+    return PAGE_T1;
   }
   const mod = moduleOfConcept(id);
   const moduleTitle = mod ? mod.title : "";
-  const title = `${record.ar.title} — ${moduleTitle} | ديب وير`;
+  const title = `${record.ar.title} — ${moduleTitle}${CATALOG.ui.meta.titleSuffix}`;
   const description = `${record.ar.tagline} ${record.ar.overview[0].slice(0, 120)}`;
   const url = `/concept/${id}`;
   return {
@@ -43,7 +45,7 @@ export async function generateMetadata({ params }: ConceptPageProps): Promise<Me
       title,
       description: record.ar.tagline,
       url,
-      siteName: "DeepWire عربي",
+      siteName: CATALOG.ui.meta.siteName,
       locale: "ar_SA",
       type: "article",
       images: [
@@ -73,7 +75,7 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
   if (!record || !seed || !mod) {
     return (
       <main dir="rtl" className="grid min-h-screen place-items-center bg-[var(--bg)] p-6">
-        <p className="text-lg text-[var(--ink-2)]">هذا المفهوم غير موجود.</p>
+        <p className="text-lg text-[var(--ink-2)]">{PAGE_X2}</p>
       </main>
     );
   }
@@ -89,8 +91,7 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
         aria-label={ar.title}
       >
         <p className="text-sm font-bold" style={{ color: `var(--mod-${mod.id}, var(--accent))` }}>
-          {MODULES[mod.id].title} · {seed.minutes} دقائق
-        </p>
+          {MODULES[mod.id].title} · {seed.minutes} {PAGE_X3}</p>
         <h1 className="mt-2 font-serif text-3xl font-bold leading-snug text-[var(--ink)]">
           {ar.title}
         </h1>
@@ -105,7 +106,7 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
         </section>
 
         <section className="mt-8">
-          <h2 className="font-serif text-xl font-bold text-[var(--ink)]">المصطلحات الأساسية</h2>
+          <h2 className="font-serif text-xl font-bold text-[var(--ink)]">{PAGE_X4}</h2>
           <ul className="mt-3 space-y-2.5">
             {ar.keyTerms.map((t) => (
               <li key={t.term} className="leading-8 text-[var(--ink-2)]">
@@ -120,7 +121,7 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
         </section>
 
         <section className="mt-8">
-          <h2 className="font-serif text-xl font-bold text-[var(--ink)]">خطة الدرس</h2>
+          <h2 className="font-serif text-xl font-bold text-[var(--ink)]">{PAGE_X5}</h2>
           <ol className="mt-3 list-inside list-decimal space-y-1.5">
             {steps.map((s) => (
               <li key={s.id} className="text-[var(--ink-2)]">
@@ -131,8 +132,7 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
         </section>
 
         <p className="mt-8 text-sm text-[var(--ink-3)]">
-          افتح الدرس التفاعلي المُتحرّك على منصة ديب وير — تقنية تُرى، لا تُقرأ فحسب.
-        </p>
+          {PAGE_X6}</p>
       </article>
 
       {/* ---- the interactive platform (client) ---- */}

@@ -52,13 +52,13 @@ export interface AmbientSceneEntry {
 }
 
 /* ---------- flagship guided scene: ip-address ---------- */
-import { IpAddressScene, IP_ADDRESS_SCENE_LABELS } from "./networking/ip-address-scene";
+import { IpAddressScene } from "./networking/ip-address-scene";
 
 /* ---------- flagship guided scene: dns ---------- */
-import { DnsScene, DNS_SCENE_LABELS } from "./networking/dns-scene";
+import { DnsScene } from "./networking/dns-scene";
 
 /* ---------- flagship guided scene: tcp-udp ---------- */
-import { TcpUdpScene, TCP_UDP_SCENE_LABELS } from "./networking/tcp-udp-scene";
+import { TcpUdpScene } from "./networking/tcp-udp-scene";
 
 /* ---------- bespoke guided scene: ports ---------- */
 import { PortsScene } from "./networking/ports-scene";
@@ -161,10 +161,10 @@ import { RbArchitecturesScene } from "./robotics/rb-architectures-scene";
 import { RB_ARCHITECTURES_SCENE_LABELS } from "./robotics/rb-architectures-labels";
 
 /* ---------- flagship guided scene: rb-origins ---------- */
-import { RbOriginsScene, RB_ORIGINS_SCENE_LABELS } from "./robotics/rb-origins-scene";
+import { RbOriginsScene } from "./robotics/rb-origins-scene";
 
 /* ---------- flagship guided scene: rb-industrial ---------- */
-import { RbIndustrialScene, RB_INDUSTRIAL_SCENE_LABELS } from "./robotics/rb-industrial-scene";
+import { RbIndustrialScene } from "./robotics/rb-industrial-scene";
 
 /* ---------- bespoke guided scene: py-types ---------- */
 import { PyTypesScene } from "./python/py-types-scene";
@@ -219,7 +219,7 @@ import { PyExceptionsScene } from "./python/py-exceptions-scene";
 import { PY_EXCEPTIONS_SCENE_LABELS } from "./python/py-exceptions-labels";
 
 /* ---------- flagship guided scene: py-variables ---------- */
-import { PyVariablesScene, PY_VARIABLES_SCENE_LABELS } from "./python/py-variables-scene";
+import { PyVariablesScene } from "./python/py-variables-scene";
 
 /* ---------- flagship guided scenes: drones ---------- */
 import { DrQuadDynamicsScene, DR_QUAD_DYNAMICS_SCENE_LABELS } from "./drones/dr-quad-dynamics-scene";
@@ -247,71 +247,71 @@ import { PythonStory, PYTHON_STORY_LABELS } from "./storyboards";
 import { DronesStory, DRONES_STORY_LABELS } from "./storyboards";
 
 /* ---------- ambient loops ---------- */
-import { IpAddressLoop, IP_ADDRESS_LOOP_LABELS } from "./ambient/networking/ip-address-loop";
-import { DnsLoop, DNS_LOOP_LABELS } from "./ambient/networking/dns-loop";
-import { TcpUdpLoop, TCP_UDP_LOOP_LABELS } from "./ambient/networking/tcp-udp-loop";
-import { PortsLoop, PORTS_LOOP_LABELS } from "./ambient/networking/ports-loop";
-import { MacAddressLoop, MAC_ADDRESS_LOOP_LABELS } from "./ambient/networking/mac-address-loop";
-import { PacketsLoop, PACKETS_LOOP_LABELS } from "./ambient/networking/packets-loop";
-import { NatLoop, NAT_LOOP_LABELS } from "./ambient/networking/nat-loop";
-import { DhcpLoop, DHCP_LOOP_LABELS } from "./ambient/networking/dhcp-loop";
-import { OsiLoop, OSI_LOOP_LABELS } from "./ambient/networking/osi-loop";
-import { SubnettingLoop, SUBNETTING_LOOP_LABELS } from "./ambient/networking/subnetting-loop";
-import { RouterSwitchLoop, ROUTER_SWITCH_LOOP_LABELS } from "./ambient/networking/router-switch-loop";
-import { HttpHttpsLoop, HTTP_HTTPS_LOOP_LABELS } from "./ambient/networking/http-https-loop";
-import { TlsLoop, TLS_LOOP_LABELS } from "./ambient/networking/tls-loop";
-import { FirewallLoop, FIREWALL_LOOP_LABELS } from "./ambient/networking/firewall-loop";
-import { VpnLoop, VPN_LOOP_LABELS } from "./ambient/networking/vpn-loop";
-import { RbOriginsLoop, RB_ORIGINS_LOOP_LABELS } from "./ambient/robotics/rb-origins-loop";
-import { RbLawsLoop, RB_LAWS_LOOP_LABELS } from "./ambient/robotics/rb-laws-loop";
-import { RbTimelineLoop, RB_TIMELINE_LOOP_LABELS } from "./ambient/robotics/rb-timeline-loop";
-import { RbServiceLoop, RB_SERVICE_LOOP_LABELS } from "./ambient/robotics/rb-service-loop";
-import { RbQuestionsLoop, RB_QUESTIONS_LOOP_LABELS } from "./ambient/robotics/rb-questions-loop";
-import { RbSeeThinkActLoop, RB_SEE_THINK_ACT_LOOP_LABELS } from "./ambient/robotics/rb-see-think-act-loop";
-import { RbPerceptionLoop, RB_PERCEPTION_LOOP_LABELS } from "./ambient/robotics/rb-perception-loop";
-import { RbLocalizationLoop, RB_LOCALIZATION_LOOP_LABELS } from "./ambient/robotics/rb-localization-loop";
-import { RbCognitionLoop, RB_COGNITION_LOOP_LABELS } from "./ambient/robotics/rb-cognition-loop";
-import { RbMiddlewareLoop, RB_MIDDLEWARE_LOOP_LABELS } from "./ambient/robotics/rb-middleware-loop";
-import { RbDistributedLoop, RB_DISTRIBUTED_LOOP_LABELS } from "./ambient/robotics/rb-distributed-loop";
-import { RbTransparencyLoop, RB_TRANSPARENCY_LOOP_LABELS } from "./ambient/robotics/rb-transparency-loop";
-import { RbScalingLoop, RB_SCALING_LOOP_LABELS } from "./ambient/robotics/rb-scaling-loop";
-import { RbArchitecturesLoop, RB_ARCHITECTURES_LOOP_LABELS } from "./ambient/robotics/rb-architectures-loop";
-import { RbIndustrialLoop, RB_INDUSTRIAL_LOOP_LABELS } from "./ambient/robotics/rb-industrial-loop";
-import { PyVariablesLoop, PY_VARIABLES_LOOP_LABELS } from "./ambient/python/py-variables-loop";
-import { PyTypesLoop, PY_TYPES_LOOP_LABELS } from "./ambient/python/py-types-loop";
-import { PyOperatorsLoop, PY_OPERATORS_LOOP_LABELS } from "./ambient/python/py-operators-loop";
-import { PyConditionsLoop, PY_CONDITIONS_LOOP_LABELS } from "./ambient/python/py-conditions-loop";
-import { PyLoopsLoop, PY_LOOPS_LOOP_LABELS } from "./ambient/python/py-loops-loop";
-import { PyFunctionsLoop, PY_FUNCTIONS_LOOP_LABELS } from "./ambient/python/py-functions-loop";
-import { PyListsLoop, PY_LISTS_LOOP_LABELS } from "./ambient/python/py-lists-loop";
-import { PyDictsLoop, PY_DICTS_LOOP_LABELS } from "./ambient/python/py-dicts-loop";
-import { PySetsLoop, PY_SETS_LOOP_LABELS } from "./ambient/python/py-sets-loop";
-import { PyTuplesLoop, PY_TUPLES_LOOP_LABELS } from "./ambient/python/py-tuples-loop";
-import { PyOopLoop, PY_OOP_LOOP_LABELS } from "./ambient/python/py-oop-loop";
-import { PyModulesLoop, PY_MODULES_LOOP_LABELS } from "./ambient/python/py-modules-loop";
-import { PyFilesLoop, PY_FILES_LOOP_LABELS } from "./ambient/python/py-files-loop";
-import { PyExceptionsLoop, PY_EXCEPTIONS_LOOP_LABELS } from "./ambient/python/py-exceptions-loop";
-import { DrQuadDynamicsLoop, DR_QUAD_DYNAMICS_LOOP_LABELS } from "./ambient/drones/dr-quad-dynamics-loop";
-import { DrFourForcesLoop, DR_FOUR_FORCES_LOOP_LABELS } from "./ambient/drones/dr-four-forces-loop";
-import { DrSkyConditionsLoop, DR_SKY_CONDITIONS_LOOP_LABELS } from "./ambient/drones/dr-sky-conditions-loop";
-import { DrBrushlessLoop, DR_BRUSHLESS_LOOP_LABELS } from "./ambient/drones/dr-brushless-loop";
-import { DrEscPwmLoop, DR_ESC_PWM_LOOP_LABELS } from "./ambient/drones/dr-esc-pwm-loop";
-import { DrPropulsionChoiceLoop, DR_PROPULSION_CHOICE_LOOP_LABELS } from "./ambient/drones/dr-propulsion-choice-loop";
-import { DrBatteryLoop, DR_BATTERY_LOOP_LABELS } from "./ambient/drones/dr-battery-loop";
-import { DrFlightTimeLoop, DR_FLIGHT_TIME_LOOP_LABELS } from "./ambient/drones/dr-flight-time-loop";
-import { DrPowerGridLoop, DR_POWER_GRID_LOOP_LABELS } from "./ambient/drones/dr-power-grid-loop";
-import { DrFlightControllerLoop, DR_FLIGHT_CONTROLLER_LOOP_LABELS } from "./ambient/drones/dr-flight-controller-loop";
-import { DrRcChainLoop, DR_RC_CHAIN_LOOP_LABELS } from "./ambient/drones/dr-rc-chain-loop";
-import { DrControlModesLoop, DR_CONTROL_MODES_LOOP_LABELS } from "./ambient/drones/dr-control-modes-loop";
-import { DrRadioLinkLoop, DR_RADIO_LINK_LOOP_LABELS } from "./ambient/drones/dr-radio-link-loop";
-import { DrGcsLoop, DR_GCS_LOOP_LABELS } from "./ambient/drones/dr-gcs-loop";
-import { DrAnatomyLoop, DR_ANATOMY_LOOP_LABELS } from "./ambient/drones/dr-anatomy-loop";
-import { DrTypesLoop, DR_TYPES_LOOP_LABELS } from "./ambient/drones/dr-types-loop";
-import { DrBuildToFlyLoop, DR_BUILD_TO_FLY_LOOP_LABELS } from "./ambient/drones/dr-build-to-fly-loop";
-import { NetworkingAmbient, NETWORKING_AMBIENT_LABELS } from "./ambient/module-ambient";
-import { RoboticsAmbient, ROBOTICS_AMBIENT_LABELS } from "./ambient/module-ambient";
-import { PythonAmbient, PYTHON_AMBIENT_LABELS } from "./ambient/module-ambient";
-import { DronesAmbient, DRONES_AMBIENT_LABELS } from "./ambient/module-ambient";
+import { IpAddressLoop } from "./ambient/networking/ip-address-loop";
+import { DnsLoop } from "./ambient/networking/dns-loop";
+import { TcpUdpLoop } from "./ambient/networking/tcp-udp-loop";
+import { PortsLoop } from "./ambient/networking/ports-loop";
+import { MacAddressLoop } from "./ambient/networking/mac-address-loop";
+import { PacketsLoop } from "./ambient/networking/packets-loop";
+import { NatLoop } from "./ambient/networking/nat-loop";
+import { DhcpLoop } from "./ambient/networking/dhcp-loop";
+import { OsiLoop } from "./ambient/networking/osi-loop";
+import { SubnettingLoop } from "./ambient/networking/subnetting-loop";
+import { RouterSwitchLoop } from "./ambient/networking/router-switch-loop";
+import { HttpHttpsLoop } from "./ambient/networking/http-https-loop";
+import { TlsLoop } from "./ambient/networking/tls-loop";
+import { FirewallLoop } from "./ambient/networking/firewall-loop";
+import { VpnLoop } from "./ambient/networking/vpn-loop";
+import { RbOriginsLoop } from "./ambient/robotics/rb-origins-loop";
+import { RbLawsLoop } from "./ambient/robotics/rb-laws-loop";
+import { RbTimelineLoop } from "./ambient/robotics/rb-timeline-loop";
+import { RbServiceLoop } from "./ambient/robotics/rb-service-loop";
+import { RbQuestionsLoop } from "./ambient/robotics/rb-questions-loop";
+import { RbSeeThinkActLoop } from "./ambient/robotics/rb-see-think-act-loop";
+import { RbPerceptionLoop } from "./ambient/robotics/rb-perception-loop";
+import { RbLocalizationLoop } from "./ambient/robotics/rb-localization-loop";
+import { RbCognitionLoop } from "./ambient/robotics/rb-cognition-loop";
+import { RbMiddlewareLoop } from "./ambient/robotics/rb-middleware-loop";
+import { RbDistributedLoop } from "./ambient/robotics/rb-distributed-loop";
+import { RbTransparencyLoop } from "./ambient/robotics/rb-transparency-loop";
+import { RbScalingLoop } from "./ambient/robotics/rb-scaling-loop";
+import { RbArchitecturesLoop } from "./ambient/robotics/rb-architectures-loop";
+import { RbIndustrialLoop } from "./ambient/robotics/rb-industrial-loop";
+import { PyVariablesLoop } from "./ambient/python/py-variables-loop";
+import { PyTypesLoop } from "./ambient/python/py-types-loop";
+import { PyOperatorsLoop } from "./ambient/python/py-operators-loop";
+import { PyConditionsLoop } from "./ambient/python/py-conditions-loop";
+import { PyLoopsLoop } from "./ambient/python/py-loops-loop";
+import { PyFunctionsLoop } from "./ambient/python/py-functions-loop";
+import { PyListsLoop } from "./ambient/python/py-lists-loop";
+import { PyDictsLoop } from "./ambient/python/py-dicts-loop";
+import { PySetsLoop } from "./ambient/python/py-sets-loop";
+import { PyTuplesLoop } from "./ambient/python/py-tuples-loop";
+import { PyOopLoop } from "./ambient/python/py-oop-loop";
+import { PyModulesLoop } from "./ambient/python/py-modules-loop";
+import { PyFilesLoop } from "./ambient/python/py-files-loop";
+import { PyExceptionsLoop } from "./ambient/python/py-exceptions-loop";
+import { DrQuadDynamicsLoop } from "./ambient/drones/dr-quad-dynamics-loop";
+import { DrFourForcesLoop } from "./ambient/drones/dr-four-forces-loop";
+import { DrSkyConditionsLoop } from "./ambient/drones/dr-sky-conditions-loop";
+import { DrBrushlessLoop } from "./ambient/drones/dr-brushless-loop";
+import { DrEscPwmLoop } from "./ambient/drones/dr-esc-pwm-loop";
+import { DrPropulsionChoiceLoop } from "./ambient/drones/dr-propulsion-choice-loop";
+import { DrBatteryLoop } from "./ambient/drones/dr-battery-loop";
+import { DrFlightTimeLoop } from "./ambient/drones/dr-flight-time-loop";
+import { DrPowerGridLoop } from "./ambient/drones/dr-power-grid-loop";
+import { DrFlightControllerLoop } from "./ambient/drones/dr-flight-controller-loop";
+import { DrRcChainLoop } from "./ambient/drones/dr-rc-chain-loop";
+import { DrControlModesLoop } from "./ambient/drones/dr-control-modes-loop";
+import { DrRadioLinkLoop } from "./ambient/drones/dr-radio-link-loop";
+import { DrGcsLoop } from "./ambient/drones/dr-gcs-loop";
+import { DrAnatomyLoop } from "./ambient/drones/dr-anatomy-loop";
+import { DrTypesLoop } from "./ambient/drones/dr-types-loop";
+import { DrBuildToFlyLoop } from "./ambient/drones/dr-build-to-fly-loop";
+import { NetworkingAmbient } from "./ambient/module-ambient";
+import { RoboticsAmbient } from "./ambient/module-ambient";
+import { PythonAmbient } from "./ambient/module-ambient";
+import { DronesAmbient } from "./ambient/module-ambient";
 
 /**
  * Q5.2 (ADR-0015) — the typed constructor for guided entries.
@@ -395,32 +395,32 @@ const GUIDED: Record<string, GuidedSceneEntry> = {
 const AMBIENT: Record<string, AmbientSceneEntry> = {
   "ip-address": {
     Loop: IpAddressLoop,
-    desc: { ar: "مسح بتات العنوان مع تناوب جزء الشبكة وجزء المضيف", en: "Address bit sweep alternating network/host halves" },
+    desc: DESC_IP_ADDRESS,
     bespoke: true,
   },
   dns: {
     Loop: DnsLoop,
-    desc: { ar: "سلسلة استعلام DNS تتسلق من الجذر إلى الخادم المرجعي", en: "A DNS query chain climbing root to authoritative" },
+    desc: DESC_DNS,
     bespoke: true,
   },
   "tcp-udp": {
     Loop: TcpUdpLoop,
-    desc: { ar: "مصافحة TCP ثلاثية تتناوب مع تدفق حزم UDP السريع", en: "The TCP three-way handshake alternating with fast UDP flow" },
+    desc: DESC_TCP_UDP,
     bespoke: true,
   },
   "rb-origins": {
     Loop: RbOriginsLoop,
-    desc: { ar: "خط زمني يضيء محطات تاريخ الروبوتات من 1921 إلى اليوم", en: "A timeline lighting robot history milestones from 1921 to today" },
+    desc: DESC_RB_ORIGINS,
     bespoke: true,
   },
   "rb-industrial": {
     Loop: RbIndustrialLoop,
-    desc: { ar: "ذراع Unimate ثلاثية المفاصل تنفذ دورة التقاط ووضع كاملة", en: "The 3-joint Unimate arm running a full pick-and-place cycle" },
+    desc: DESC_RB_INDUSTRIAL,
     bespoke: true,
   },
   "py-variables": {
     Loop: PyVariablesLoop,
-    desc: { ar: "قيم تُنشأ وتُستبدل داخل صناديق متغيرات مسماة", en: "Values created and swapped inside named variable boxes" },
+    desc: DESC_PY_VARIABLES,
     bespoke: true,
   },
   "py-types": {
@@ -490,87 +490,87 @@ const AMBIENT: Record<string, AmbientSceneEntry> = {
   },
   "dr-anatomy": {
     Loop: DrAnatomyLoop,
-    desc: { ar: "أنظمة الطائرة الخمسة تضيء حول هيكلها واحدًا واحدًا", en: "The five aircraft systems lighting around the airframe, one by one" },
+    desc: DESC_DR_ANATOMY,
     bespoke: true,
   },
   "dr-types": {
     Loop: DrTypesLoop,
-    desc: { ar: "عائلات الدرون تتبادل: متعدد المراوح يحوّم والجناح الثابت ينساب والعمودي يتحوّل", en: "Drone families alternate: multirotor hovers, fixed-wing glides, VTOL transforms" },
+    desc: DESC_DR_TYPES,
     bespoke: true,
   },
   "dr-quad-dynamics": {
     Loop: DrQuadDynamicsLoop,
-    desc: { ar: "مراوح الكواد تدور بمحاور متعاكسة مع نبض قياس الدفع", en: "Quad rotors counter-rotating with breathing throttle rings" },
+    desc: DESC_DR_QUAD_DYNAMICS,
     bespoke: true,
   },
   "dr-four-forces": {
     Loop: DrFourForcesLoop,
-    desc: { ar: "قوى الرفع والدفع والوزن والسحب تتنفس حول مقطع جناح", en: "Lift, thrust, weight and drag breathing around a wing section" },
+    desc: DESC_DR_FOUR_FORCES,
     bespoke: true,
   },
   "dr-sky-conditions": {
     Loop: DrSkyConditionsLoop,
-    desc: { ar: "الشمس تسخّن فتتنفّس كثافة الهواء ويتبعها رفع الجناح", en: "The sun heats, the air's density breathes, and the wing's lift follows" },
+    desc: DESC_DR_SKY_CONDITIONS,
     bespoke: true,
   },
   "dr-brushless": {
     Loop: DrBrushlessLoop,
-    desc: { ar: "ملفات الستاتور تشتعل A ثم B ثم C والمغناطيسات تدور بلا تلامس", en: "Stator coils fire A then B then C as the magnets spin without contact" },
+    desc: DESC_DR_BRUSHLESS,
     bespoke: true,
   },
   "dr-esc-pwm": {
     Loop: DrEscPwmLoop,
-    desc: { ar: "نبضة PWM يتمدد عرضها فيتغير دوران المحرك", en: "A PWM pulse widening as the motor's spin follows" },
+    desc: DESC_DR_ESC_PWM,
     bespoke: true,
   },
   "dr-propulsion-choice": {
     Loop: DrPropulsionChoiceLoop,
-    desc: { ar: "الميزان يستقر على قاعدة الضعف: رفع يوازي ضعف الوزن", en: "The balance settles on the doubling rule: thrust at twice the weight" },
+    desc: DESC_DR_PROPULSION_CHOICE,
     bespoke: true,
   },
   "dr-battery": {
     Loop: DrBatteryLoop,
-    desc: { ar: "خلايا البطارية تمتلئ وتتنفس بطاقاتها والسعة تجاذب الوزن", en: "Battery cells fill in sequence as capacity and weight pull against each other" },
+    desc: DESC_DR_BATTERY,
     bespoke: true,
   },
   "dr-flight-time": {
     Loop: DrFlightTimeLoop,
-    desc: { ar: "بطارية تفرغ تحت عقرب دقائق والنصف المضمون مضاء", en: "A battery draining under a minute hand, the safe half lit" },
+    desc: DESC_DR_FLIGHT_TIME,
     bespoke: true,
   },
   "dr-power-grid": {
     Loop: DrPowerGridLoop,
-    desc: { ar: "خط الطاقة ينبض من البطارية عبر PDB إلى فروع ESC الأربعة تباعًا", en: "The power line pulses from battery through PDB to the four ESC branches in turn" },
+    desc: DESC_DR_POWER_GRID,
     bespoke: true,
   },
   "dr-flight-controller": {
     Loop: DrFlightControllerLoop,
-    desc: { ar: "حساسات تدور في مدارها حول عقل الطائرة وتنبض بقراءاتها نحوه", en: "Sensors ride their orbit around the flight controller, pulsing readings inward" },
+    desc: DESC_DR_FLIGHT_CONTROLLER,
     bespoke: true,
   },
   "dr-rc-chain": {
     Loop: DrRcChainLoop,
-    desc: { ar: "نبضة الأمر تصعد السلسلة من المرسال إلى المحرك وبيانات GPS تعود في المسار المقابل", en: "A command pulse climbs the chain from transmitter to motor as GPS data returns on the lane below" },
+    desc: DESC_DR_RC_CHAIN,
     bespoke: true,
   },
   "dr-control-modes": {
     Loop: DrControlModesLoop,
-    desc: { ar: "ثلاثة مصادر أوامر تتعاقب على الطائرة نفسها: الريموت والمحطة وكرت الأكواد", en: "Three command sources take turns over one aircraft: remote, station, and code board" },
+    desc: DESC_DR_CONTROL_MODES,
     bespoke: true,
   },
   "dr-radio-link": {
     Loop: DrRadioLinkLoop,
-    desc: { ar: "موجات الراديو تتبادل بين الأرض والطائرة: أوامر تصعد وبيانات تهبط", en: "Radio waves trade between ground and aircraft: commands climb, data descends" },
+    desc: DESC_DR_RADIO_LINK,
     bespoke: true,
   },
   "dr-gcs": {
     Loop: DrGcsLoop,
-    desc: { ar: "الطائرة تجري مسارها المخطط حول المنطقة الممنوعة ثم يعيدها RTL إلى الإقلاع", en: "The drone rides its planned route around the no-fly zone, then RTL draws it home" },
+    desc: DESC_DR_GCS,
     bespoke: true,
   },
   "dr-build-to-fly": {
     Loop: DrBuildToFlyLoop,
-    desc: { ar: "أنظمة الطائرة تُبنى واحدًا تلو الآخر ثم تدور المراوح", en: "Aircraft systems lighting in build order, then the rotors spin" },
+    desc: DESC_DR_BUILD_TO_FLY,
     bespoke: true,
   },
   "rb-laws": {
@@ -804,6 +804,78 @@ import { drRadioLink } from "@/content/drones/dr-radio-link";
 import { drGcs } from "@/content/drones/dr-gcs";
 import { drBuildToFly } from "@/content/drones/dr-build-to-fly";
 import { storyContent } from "./story-content";
+import { DESC_IP_ADDRESS, DESC_DNS, DESC_TCP_UDP, DESC_RB_ORIGINS, DESC_RB_INDUSTRIAL, DESC_PY_VARIABLES, DESC_DR_ANATOMY, DESC_DR_TYPES, DESC_DR_QUAD_DYNAMICS, DESC_DR_FOUR_FORCES, DESC_DR_SKY_CONDITIONS, DESC_DR_BRUSHLESS, DESC_DR_ESC_PWM, DESC_DR_PROPULSION_CHOICE, DESC_DR_BATTERY, DESC_DR_FLIGHT_TIME, DESC_DR_POWER_GRID, DESC_DR_FLIGHT_CONTROLLER, DESC_DR_RC_CHAIN, DESC_DR_CONTROL_MODES, DESC_DR_RADIO_LINK, DESC_DR_GCS, DESC_DR_BUILD_TO_FLY } from "./loop-descriptions";
+import { IP_ADDRESS_LOOP_LABELS } from "./ambient/networking/ip-address-loop-texts";
+import { DNS_LOOP_LABELS } from "./ambient/networking/dns-loop-texts";
+import { TCP_UDP_LOOP_LABELS } from "./ambient/networking/tcp-udp-loop-texts";
+import { PORTS_LOOP_LABELS } from "./ambient/networking/ports-loop-texts";
+import { MAC_ADDRESS_LOOP_LABELS } from "./ambient/networking/mac-address-loop-texts";
+import { PACKETS_LOOP_LABELS } from "./ambient/networking/packets-loop-texts";
+import { NAT_LOOP_LABELS } from "./ambient/networking/nat-loop-texts";
+import { DHCP_LOOP_LABELS } from "./ambient/networking/dhcp-loop-texts";
+import { OSI_LOOP_LABELS } from "./ambient/networking/osi-loop-texts";
+import { SUBNETTING_LOOP_LABELS } from "./ambient/networking/subnetting-loop-texts";
+import { ROUTER_SWITCH_LOOP_LABELS } from "./ambient/networking/router-switch-loop-texts";
+import { HTTP_HTTPS_LOOP_LABELS } from "./ambient/networking/http-https-loop-texts";
+import { TLS_LOOP_LABELS } from "./ambient/networking/tls-loop-texts";
+import { FIREWALL_LOOP_LABELS } from "./ambient/networking/firewall-loop-texts";
+import { VPN_LOOP_LABELS } from "./ambient/networking/vpn-loop-texts";
+import { RB_ORIGINS_LOOP_LABELS } from "./ambient/robotics/rb-origins-loop-texts";
+import { RB_LAWS_LOOP_LABELS } from "./ambient/robotics/rb-laws-loop-texts";
+import { RB_TIMELINE_LOOP_LABELS } from "./ambient/robotics/rb-timeline-loop-texts";
+import { RB_SERVICE_LOOP_LABELS } from "./ambient/robotics/rb-service-loop-texts";
+import { RB_QUESTIONS_LOOP_LABELS } from "./ambient/robotics/rb-questions-loop-texts";
+import { RB_SEE_THINK_ACT_LOOP_LABELS } from "./ambient/robotics/rb-see-think-act-loop-texts";
+import { RB_PERCEPTION_LOOP_LABELS } from "./ambient/robotics/rb-perception-loop-texts";
+import { RB_LOCALIZATION_LOOP_LABELS } from "./ambient/robotics/rb-localization-loop-texts";
+import { RB_COGNITION_LOOP_LABELS } from "./ambient/robotics/rb-cognition-loop-texts";
+import { RB_MIDDLEWARE_LOOP_LABELS } from "./ambient/robotics/rb-middleware-loop-texts";
+import { RB_DISTRIBUTED_LOOP_LABELS } from "./ambient/robotics/rb-distributed-loop-texts";
+import { RB_TRANSPARENCY_LOOP_LABELS } from "./ambient/robotics/rb-transparency-loop-texts";
+import { RB_SCALING_LOOP_LABELS } from "./ambient/robotics/rb-scaling-loop-texts";
+import { RB_ARCHITECTURES_LOOP_LABELS } from "./ambient/robotics/rb-architectures-loop-texts";
+import { RB_INDUSTRIAL_LOOP_LABELS } from "./ambient/robotics/rb-industrial-loop-texts";
+import { PY_VARIABLES_LOOP_LABELS } from "./ambient/python/py-variables-loop-texts";
+import { PY_TYPES_LOOP_LABELS } from "./ambient/python/py-types-loop-texts";
+import { PY_OPERATORS_LOOP_LABELS } from "./ambient/python/py-operators-loop-texts";
+import { PY_CONDITIONS_LOOP_LABELS } from "./ambient/python/py-conditions-loop-texts";
+import { PY_LOOPS_LOOP_LABELS } from "./ambient/python/py-loops-loop-texts";
+import { PY_FUNCTIONS_LOOP_LABELS } from "./ambient/python/py-functions-loop-texts";
+import { PY_LISTS_LOOP_LABELS } from "./ambient/python/py-lists-loop-texts";
+import { PY_DICTS_LOOP_LABELS } from "./ambient/python/py-dicts-loop-texts";
+import { PY_SETS_LOOP_LABELS } from "./ambient/python/py-sets-loop-texts";
+import { PY_TUPLES_LOOP_LABELS } from "./ambient/python/py-tuples-loop-texts";
+import { PY_OOP_LOOP_LABELS } from "./ambient/python/py-oop-loop-texts";
+import { PY_MODULES_LOOP_LABELS } from "./ambient/python/py-modules-loop-texts";
+import { PY_FILES_LOOP_LABELS } from "./ambient/python/py-files-loop-texts";
+import { PY_EXCEPTIONS_LOOP_LABELS } from "./ambient/python/py-exceptions-loop-texts";
+import { DR_QUAD_DYNAMICS_LOOP_LABELS } from "./ambient/drones/dr-quad-dynamics-loop-texts";
+import { DR_FOUR_FORCES_LOOP_LABELS } from "./ambient/drones/dr-four-forces-loop-texts";
+import { DR_SKY_CONDITIONS_LOOP_LABELS } from "./ambient/drones/dr-sky-conditions-loop-texts";
+import { DR_BRUSHLESS_LOOP_LABELS } from "./ambient/drones/dr-brushless-loop-texts";
+import { DR_ESC_PWM_LOOP_LABELS } from "./ambient/drones/dr-esc-pwm-loop-texts";
+import { DR_PROPULSION_CHOICE_LOOP_LABELS } from "./ambient/drones/dr-propulsion-choice-loop-texts";
+import { DR_BATTERY_LOOP_LABELS } from "./ambient/drones/dr-battery-loop-texts";
+import { DR_FLIGHT_TIME_LOOP_LABELS } from "./ambient/drones/dr-flight-time-loop-texts";
+import { DR_POWER_GRID_LOOP_LABELS } from "./ambient/drones/dr-power-grid-loop-texts";
+import { DR_FLIGHT_CONTROLLER_LOOP_LABELS } from "./ambient/drones/dr-flight-controller-loop-texts";
+import { DR_RC_CHAIN_LOOP_LABELS } from "./ambient/drones/dr-rc-chain-loop-texts";
+import { DR_CONTROL_MODES_LOOP_LABELS } from "./ambient/drones/dr-control-modes-loop-texts";
+import { DR_RADIO_LINK_LOOP_LABELS } from "./ambient/drones/dr-radio-link-loop-texts";
+import { DR_GCS_LOOP_LABELS } from "./ambient/drones/dr-gcs-loop-texts";
+import { DR_ANATOMY_LOOP_LABELS } from "./ambient/drones/dr-anatomy-loop-texts";
+import { DR_TYPES_LOOP_LABELS } from "./ambient/drones/dr-types-loop-texts";
+import { DR_BUILD_TO_FLY_LOOP_LABELS } from "./ambient/drones/dr-build-to-fly-loop-texts";
+import { NETWORKING_AMBIENT_LABELS } from "./ambient/module-ambient-texts";
+import { ROBOTICS_AMBIENT_LABELS } from "./ambient/module-ambient-texts";
+import { PYTHON_AMBIENT_LABELS } from "./ambient/module-ambient-texts";
+import { DRONES_AMBIENT_LABELS } from "./ambient/module-ambient-texts";
+import { PY_VARIABLES_SCENE_LABELS } from "./python/py-variables-scene-texts";
+import { RB_INDUSTRIAL_SCENE_LABELS } from "./robotics/rb-industrial-labels";
+import { RB_ORIGINS_SCENE_LABELS } from "./robotics/rb-origins-labels";
+import { TCP_UDP_SCENE_LABELS } from "./networking/tcp-udp-labels";
+import { DNS_SCENE_LABELS } from "./networking/dns-labels";
+import { IP_ADDRESS_SCENE_LABELS } from "./networking/ip-address-labels";
 
 export const STORYBOARD_LABELS = {
   networking: NETWORKING_STORY_LABELS,

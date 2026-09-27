@@ -34,6 +34,7 @@ import { useLangStore, useThemeStore, type ModuleId } from "@/stores/platform";
 import { MODULES } from "@/content/modules";
 import { PALETTE_MODULES, PALETTE_CONCEPTS, PALETTE_TERMS } from "@/lib/search-index";
 import { cn } from "@/lib/utils";
+import { COMMAND_PALETTE_T1, COMMAND_PALETTE_T2 } from "./command-palette-texts";
 
 const MODULE_ICONS = { network: Network, bot: Bot, code: Code2, plane: Plane } as const;
 
@@ -49,8 +50,8 @@ function norm(s: string): string {
   return s
     .toLowerCase()
     .replace(/[\u064B-\u0652\u0640]/g, "")
-    .replace(/[\u0623\u0625\u0622]/g, "\u0627")
-    .replace(/\u0649/g, "\u064A")
+    .replace(/[\u0623\u0625\u0622]/g, COMMAND_PALETTE_T1)
+    .replace(/\u0649/g, COMMAND_PALETTE_T2)
     .trim();
 }
 
@@ -220,28 +221,28 @@ export function CommandPalette({
             <Group heading={d.palette.groups.actions}>
               <Row
                 className={rowBase}
-                value={`${d.palette.actions.glossary} glossary مصطلحات`}
+                value={`${d.palette.actions.glossary} ${d.palette.search.glossary}`}
                 icon={<BookOpenText className="h-4 w-4" />}
                 title={d.palette.actions.glossary}
                 onSelect={() => run(onOpenGlossary)}
               />
               <Row
                 className={rowBase}
-                value={`${d.analytics.open} progress dashboard تقدم لوحة`}
+                value={`${d.analytics.open} ${d.palette.search.dashboard}`}
                 icon={<BarChart3 className="h-4 w-4" />}
                 title={d.analytics.open}
                 onSelect={() => run(onOpenAnalytics)}
               />
               <Row
                 className={rowBase}
-                value={`${d.palette.actions.theme} theme سمة`}
+                value={`${d.palette.actions.theme} ${d.palette.search.theme}`}
                 icon={<SunMoon className="h-4 w-4" />}
                 title={d.palette.actions.theme}
                 onSelect={() => run(toggleTheme)}
               />
               <Row
                 className={rowBase}
-                value={`${d.palette.actions.lang} language لغة`}
+                value={`${d.palette.actions.lang} ${d.palette.search.language}`}
                 icon={<Languages className="h-4 w-4" />}
                 title={d.palette.actions.lang}
                 onSelect={() => run(() => setLang(lang === "ar" ? "en" : "ar"))}

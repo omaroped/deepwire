@@ -11,6 +11,12 @@ export const en: Catalog = {
     meta: {
       title: "DeepWire — Learn tech in Arabic",
       description: "Technical concepts explained through precise animation, Arabic-first.",
+      metaDescription: "An interactive Arabic-first learning platform explaining networking, robotics and Python through precise, reliable animation — DeepWire Arabic Edition.",
+      keywords: ["education", "networking", "robotics", "python", "tech", "arabic", "DeepWire"],
+      applicationName: "DeepWire",
+      siteName: "DeepWire Arabic",
+      ogAlt: "DeepWire — technology seen, not just read",
+      titleSuffix: " | DeepWire",
     },
     common: {
       start: "Start",
@@ -154,6 +160,12 @@ export const en: Catalog = {
         glossary: "Open the glossary",
         theme: "Toggle theme (paper / terminal)",
         lang: "التبديل إلى العربية",
+      },
+      search: {
+        glossary: "glossary مصطلحات",
+        dashboard: "progress dashboard تقدم لوحة",
+        theme: "theme سمة",
+        language: "language لغة",
       },
       termIn: "in",
       searchPlaceholder: "Search…",

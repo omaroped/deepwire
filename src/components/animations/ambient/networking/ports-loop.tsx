@@ -11,9 +11,11 @@
    ============================================================ */
 
 import React from "react";
+export { PORTS_LOOP_LABELS } from "./ports-loop-texts";
 import { Amb, ALbl, AChip, PhaseDot, pulseAnim } from "../shared";
 import { Lbl } from "../../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { PORTS_LOOP_LABELS, PORTS_LOOP_T1 } from "./ports-loop-texts";
 
 const DUR = 12;
 
@@ -29,7 +31,7 @@ const TRAVEL = 0.09;
 
 export function PortsLoop(_: AmbientSceneProps) {
   return (
-    <Amb title="حزم تصل إلى أبواب المنافذ فيضيء الباب المطابق">
+    <Amb title={PORTS_LOOP_T1}>
       {/* the 16-bit range */}
       <AChip x={88} y={40} label="0–65535" color="var(--ink-3)" fontSize={11.5} />
 
@@ -80,8 +82,3 @@ export function PortsLoop(_: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const PORTS_LOOP_LABELS = {
-  ar: "حزم تخرج من الشبكة وتصل إلى باب المنفذ المطابق فيضيء لحظة وصولها",
-  en: "Packets leave the network and reach their matching port door, which flashes on arrival",
-};

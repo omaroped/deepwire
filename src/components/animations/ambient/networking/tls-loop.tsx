@@ -12,8 +12,10 @@
    ============================================================ */
 
 import React from "react";
+export { TLS_LOOP_LABELS } from "./tls-loop-texts";
 import { Amb, ALbl, AChip, PhaseDot, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { TLS_LOOP_LABELS, TLS_LOOP_T1 } from "./tls-loop-texts";
 
 const DUR = 12;
 
@@ -27,7 +29,7 @@ const VIOLET = "var(--net-violet)";
 export function TlsLoop(_: AmbientSceneProps) {
   const lock = pulseAnim(0.36, 0.02, 0.12, 0.95);
   return (
-    <Amb title="مصافحة TLS 1.3 بجولة واحدة ثم بيانات مشفرة تعبر الطريق">
+    <Amb title={TLS_LOOP_T1}>
       <AChip x={CL} y={44} label="client" color={CYAN} fontSize={12} />
       <AChip x={SV} y={44} label="server" color={GREEN} fontSize={12} />
 
@@ -86,8 +88,3 @@ export function TlsLoop(_: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const TLS_LOOP_LABELS = {
-  ar: "مصافحة TLS 1.3: ClientHello ثم ServerHello والشهادة ثم Finished — وبعدها البيانات المشفرة تعبر في الاتجاهين",
-  en: "The TLS 1.3 handshake: ClientHello, ServerHello with certificate, Finished — then encrypted data crosses both ways",
-};

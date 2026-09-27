@@ -1302,3 +1302,22 @@ Work Log:
 Stage Summary:
 - Q5.3 DONE — the literals law first rule is enforced inside gates:commit; components no longer branch on lang for literals
 - Next: Q5.4 (no-arabic-literals: 115 measured .tsx files with Arabic literals → 0 outside allowlist {catalog, content}; will fold the loops' pair-array picks into the labels trees)
+
+---
+Task ID: 5.4
+Agent: Coder (main agent)
+Task: Q5.4 — no-arabic-literals rule; Arabic-script text in .tsx outside catalogs → 0 files
+
+Work Log:
+- Rule `eslint-rules/no-arabic-literals.mjs` (ADR-0015 D4): flags Arabic-script text in Literals, template quasis, JSXText in .tsx; allowlist {catalog, content} traversal-normalized; RuleTester 22 assertions wired into test:ci (second link)
+- Inventory: 98 .tsx files / 614 literals (AST-measured; ADR's 115 predates Q5.3 cleanup)
+- Codemod scripts/q54-extract.mjs (TS-AST, byte-verbatim slices): 96 companions created; top-level trees moved + in-body data extracted as FILE_Tn consts; 5 NO_LABELS scenes follow *-labels.ts convention; JSXText entity-decoded; foreign type imports copied
+- Registries: 65 _LOOP/_AMBIENT_LABELS imports re-pointed to companions; inline desc pairs → shared loop-descriptions.ts (23 consts deduped); lazy m.X re-exports added; 6 static _SCENE_LABELS re-pointed
+- Hand pass scripts/q54-hand-migrate.mjs: catalog ui.meta.{metaDescription,keywords,applicationName,siteName,ogAlt,titleSuffix} + ui.palette.search.*; layout.tsx metadata, command-palette, concept page, error/not-found/global-error/offline, sw toasts, robotics/python lab specs, rb-service/rb-architectures/rb-questions stations, py-conditions/files/lists CodeLine parts + sugar fragments
+- Fixups: "use client" directive order (error.tsx, global-error.tsx — codemod import insertion), companion dedupe after double-append, en.ts palette.search mirror
+- Evidence: byte-parity 614/614 (scripts/q54-byte-parity.mjs); render delta HEAD vs Q5.4 = 0 differences / 114 states × 6 detectors @390 (identical prod pipeline; first HEAD sweep invalid — standalone server EADDRINUSE hybrid, redone with pkill standalone/server.js); guided 1440 all six 0; loops hard 0, 1440 all 0; sheets rb-origins/py-dicts/py-lists/rb-questions + 80 raw cells
+- Verified: rule 0 violations on src/**/*.tsx, must-fail probe fires, tsc 0, gates:commit exit 0 (bun tests incl. new RuleTester 22/22)
+
+Stage Summary:
+- Q5.4 DONE — the literals law fully enforced: components render by reference; Arabic prose lives only in catalog/labels/trees/content
+- Next: Q5.5 (locale in URL /ar, /en; server-rendered lang/dir; hreflang; redirects)

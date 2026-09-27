@@ -10,8 +10,10 @@
    ============================================================ */
 
 import React from "react";
+export { PY_MODULES_LOOP_LABELS } from "./py-modules-loop-texts";
 import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { PY_MODULES_LOOP_TEXTS, PY_MODULES_LOOP_LABELS } from "./py-modules-loop-texts";
 
 const DUR = 10;
 const CYAN = "var(--net-cyan)";
@@ -35,24 +37,6 @@ const GATE = { x: 250, y: 128 };
 const SHELF = { x: 380, y: 70 };
 
 const SYMBOLS = ["pi", "sqrt()", "floor()"];
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  program: string;
-  importMathSymbols: string;
-};
-
-export const PY_MODULES_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    program: "البرنامج",
-    importMathSymbols: "import math — الأسماء تعبر تحت سقف الوحدة",
-  },
-  en: {
-    program: "program",
-    importMathSymbols: "import math — symbols cross namespaced",
-  },
-};
 
 export function PyModulesLoop({ lang }: AmbientSceneProps) {
   const L = PY_MODULES_LOOP_TEXTS[lang ?? "ar"];
@@ -147,8 +131,3 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const PY_MODULES_LOOP_LABELS = {
-  ar: "رموز تُسحب من صندوق الوحدة عبر بوابة import فتستقر في رف البرنامج بأسمائها المميزة الكاملة",
-  en: "Symbols pulled from the module crate cross the import gate and settle on the program's shelf under their full namespaced names",
-};

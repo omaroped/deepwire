@@ -12,8 +12,10 @@
    ============================================================ */
 
 import React from "react";
+export { FIREWALL_LOOP_LABELS } from "./firewall-loop-texts";
 import { Amb, ALbl, AChip, PhaseDot, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { FIREWALL_LOOP_LABELS, FIREWALL_LOOP_T1 } from "./firewall-loop-texts";
 
 const DUR = 12;
 
@@ -35,7 +37,7 @@ const PKTS = [
 
 export function FirewallLoop(_: AmbientSceneProps) {
   return (
-    <Amb title="حزم تصل جدار الحماية: المطابق للقائمة البيضاء يعبر والباقي يسقط في سلّة المنع">
+    <Amb title={FIREWALL_LOOP_T1}>
       <AChip x={90} y={44} label="ALLOW :443" color={GREEN} fontSize={12} />
       <AChip x={392} y={44} label="deny default" color={DANGER} fontSize={12} />
 
@@ -105,8 +107,3 @@ export function FirewallLoop(_: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const FIREWALL_LOOP_LABELS = {
-  ar: "حزم تصل الجدار: مطابق القائمة البيضاء يعبر بشرطة خضراء، والباقي يسقط في سلّة المنع بعلامة حمراء",
-  en: "Packets hit the wall: whitelist matches pass with a green ring, the rest fall into the deny bin with a red cross",
-};

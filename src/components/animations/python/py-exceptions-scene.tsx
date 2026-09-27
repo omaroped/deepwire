@@ -14,6 +14,7 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Note, Check, Cross } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { PyExceptionsLabels } from "./py-exceptions-labels";
+import { PY_EXCEPTIONS_SCENE_X1, PY_EXCEPTIONS_SCENE_X2, PY_EXCEPTIONS_SCENE_X3 } from "./py-exceptions-scene-texts";
 
 const INTRO = { opacity: 0, y: 14 };
 const VISIBLE = { opacity: 1, y: 0 };
@@ -338,7 +339,7 @@ function StepRaise({ labels: L }: { labels: PyExceptionsLabels }) {
         <Lbl x={324} y={243} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={DANGER}>raise</tspan>
           <tspan fill={VIOLET}> ValueError(</tspan>
-          <tspan fill={GREEN}>&quot;عمر مستحيل&quot;</tspan>
+          <tspan fill={GREEN}>{PY_EXCEPTIONS_SCENE_X1}</tspan>
           <tspan fill={VIOLET}>)</tspan>
         
             </Lbl>
@@ -390,13 +391,10 @@ function StepRaise({ labels: L }: { labels: PyExceptionsLabels }) {
           
             </Lbl>
           <Lbl x={700} y={374} size={12} anchor="middle" fill="var(--ink-2)">
-            &quot;عمر مستحيل&quot;
-          
-            </Lbl>
+            {PY_EXCEPTIONS_SCENE_X2}</Lbl>
         </motion.g>
         <Lbl x={480} y={452} size={11.5} fill="var(--ink-2)">
-          {L.yourError} — بثٌّ عمدًا لمن يعلو في سلسلة النداء
-        </Lbl>
+          {L.yourError} {PY_EXCEPTIONS_SCENE_X3}</Lbl>
       </motion.g>
     </motion.g>
   );

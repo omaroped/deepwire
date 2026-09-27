@@ -10,8 +10,10 @@
    ============================================================ */
 
 import React from "react";
+export { RB_LOCALIZATION_LOOP_LABELS } from "./rb-localization-loop-texts";
 import { Amb, ALbl, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { RB_LOCALIZATION_LOOP_TEXTS, RB_LOCALIZATION_LOOP_LABELS } from "./rb-localization-loop-texts";
 
 const DUR = 12;
 const TX = 240;
@@ -27,27 +29,6 @@ const RING = Array.from({ length: 12 }).map((_, i) => {
   const q = (v: number) => Math.round(v * 100) / 100;
   return { a, r: q(52 + ((i * 37) % 23)), big: i % 4 === 0 };
 });
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  truePose: string;
-  motionScatters: string;
-  sensingConverges: string;
-};
-
-export const RB_LOCALIZATION_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    truePose: "الموقع الحقيقي",
-    motionScatters: "الحركة تبعثر",
-    sensingConverges: "الاستشعار يقرّب",
-  },
-  en: {
-    truePose: "true pose",
-    motionScatters: "motion scatters",
-    sensingConverges: "sensing converges",
-  },
-};
 
 export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
   const L = RB_LOCALIZATION_LOOP_TEXTS[lang ?? "ar"];
@@ -117,8 +98,3 @@ export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const RB_LOCALIZATION_LOOP_LABELS = {
-  ar: "سحابة الجسيمات تتنفس: الحركة تبعثرها ثم المسح يزنها فتتقارب — والروبوت ثابت لا يتحرك",
-  en: "The particle cloud breathes: motion scatters it, sensing weighs it back — while the robot itself never moves",
-};

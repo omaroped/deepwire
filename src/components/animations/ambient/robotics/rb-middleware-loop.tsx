@@ -11,8 +11,10 @@
    ============================================================ */
 
 import React from "react";
+export { RB_MIDDLEWARE_LOOP_LABELS } from "./rb-middleware-loop-texts";
 import { Amb, ALbl, AChip, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { RB_MIDDLEWARE_LOOP_TEXTS, RB_MIDDLEWARE_LOOP_LABELS } from "./rb-middleware-loop-texts";
 
 const DUR = 12;
 const CYAN = "var(--net-cyan)";
@@ -23,30 +25,6 @@ const ACC = "var(--mod-robotics)";
 const BUS_Y = 140;
 const BUS_X1 = 120;
 const BUS_X2 = 400;
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  publisher: string;
-  subA: string;
-  subB: string;
-  oneTopicEvery: string;
-};
-
-export const RB_MIDDLEWARE_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    publisher: "ناشر",
-    subA: "مشترك أ",
-    subB: "مشترك ب",
-    oneTopicEvery: "موضوع واحد يصل كل المشتركين",
-  },
-  en: {
-    publisher: "publisher",
-    subA: "sub A",
-    subB: "sub B",
-    oneTopicEvery: "one topic, every subscriber",
-  },
-};
 
 export function RbMiddlewareLoop({ lang }: AmbientSceneProps) {
   const L = RB_MIDDLEWARE_LOOP_TEXTS[lang ?? "ar"];
@@ -147,8 +125,3 @@ export function RbMiddlewareLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const RB_MIDDLEWARE_LOOP_LABELS = {
-  ar: "رسائل الناشر تركب ناقل الموضوع وتمسّ كل مشترك لحظة مرورها به — دون أن يعرف الناشر من هناك",
-  en: "The publisher's messages ride the topic bus, tapping every subscriber as they pass — the publisher never knows who is there",
-};

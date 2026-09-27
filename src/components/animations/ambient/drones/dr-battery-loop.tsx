@@ -14,6 +14,7 @@
 import React from "react";
 import { Amb, ALbl, AChip } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { DR_BATTERY_LOOP_LABELS } from "./dr-battery-loop-texts";
 
 const DUR = 12;
 
@@ -87,21 +88,6 @@ function DrBatteryLoopBase({ labels }: { labels: Record<string, string> }) {
     </Amb>
   );
 }
-
-interface LoopLabels {
-  title: string;
-  series: string;
-  mah: string;
-  c: string;
-  s: string;
-  capacity: string;
-  weight: string;
-}
-
-export const DR_BATTERY_LOOP_LABELS: Record<"ar" | "en", LoopLabels> = {
-  ar: { title: "خلايا البطارية تمتلئ وتتنفس بطاقاتها والسعة تجاذب الوزن", series: "توالي · كل خلية 3.7 فولت", mah: "السعة mAh", c: "التفريغ C", s: "الخلايا S", capacity: "سعة أعلى", weight: "وزن أعلى" },
-  en: { title: "Battery cells fill in sequence as capacity and weight pull against each other", series: "series · 3.7 V each", mah: "capacity mAh", c: "discharge C", s: "cells S", capacity: "more capacity", weight: "more weight" },
-};
 
 export function DrBatteryLoop({ labels, lang }: AmbientSceneProps) {
   const base = lang === "en" ? DR_BATTERY_LOOP_LABELS.en : DR_BATTERY_LOOP_LABELS.ar;

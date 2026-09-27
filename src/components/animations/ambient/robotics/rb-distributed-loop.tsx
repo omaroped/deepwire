@@ -10,6 +10,7 @@
    ============================================================ */
 
 import React from "react";
+export { RB_DISTRIBUTED_LOOP_LABELS } from "./rb-distributed-loop-texts";
 import { Amb, ALbl, pulseAnim, cl01, sanitizeKeyTimes } from "../shared";
 
 /** once a robot knows the news, it keeps glowing (discrete hold) */
@@ -20,6 +21,7 @@ function holdAnim(at: number): { values: string; keyTimes: string } {
   return { values: vals.join(";"), keyTimes: kts.join(";") };
 }
 import type { AmbientSceneProps } from "../../registry";
+import { RB_DISTRIBUTED_LOOP_TEXTS, RB_DISTRIBUTED_LOOP_LABELS } from "./rb-distributed-loop-texts";
 
 const DUR = 12;
 const CYAN = "var(--net-cyan)";
@@ -65,25 +67,6 @@ const maxRing = Math.max(...RINGS);
 
 /* each robot lights at a phase based on its ring depth */
 const lightPhase = (i: number) => cl01(0.08 + (RINGS[i] / (maxRing + 1)) * 0.5);
-
-/* hop edges: a message dot travels each edge when its far end lights */
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  news: string;
-  gossipEveryoneEventually: string;
-};
-
-export const RB_DISTRIBUTED_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    news: "خبر",
-    gossipEveryoneEventually: "الهمس: الجميع يعرف في النهاية",
-  },
-  en: {
-    news: "news",
-    gossipEveryoneEventually: "gossip: everyone eventually knows",
-  },
-};
 
 export function RbDistributedLoop({ lang }: AmbientSceneProps) {
   const L = RB_DISTRIBUTED_LOOP_TEXTS[lang ?? "ar"];
@@ -159,8 +142,3 @@ export function RbDistributedLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const RB_DISTRIBUTED_LOOP_LABELS = {
-  ar: "خبر ينتقل قفزة جارٍ بعد جار حتى تعرفه المجموعة كلها — ثم ومضة إجماع وتبدأ الدورة من جديد",
-  en: "News hops neighbor to neighbor until the whole team knows it — a consensus flash, and the cycle begins anew",
-};

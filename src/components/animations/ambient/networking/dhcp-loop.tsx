@@ -13,8 +13,10 @@
    ============================================================ */
 
 import React from "react";
+export { DHCP_LOOP_LABELS } from "./dhcp-loop-texts";
 import { Amb, ALbl, AChip, PhaseDot, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { DHCP_LOOP_LABELS, DHCP_LOOP_T1 } from "./dhcp-loop-texts";
 
 const DUR = 12;
 
@@ -31,7 +33,7 @@ const MSGS = [
 export function DhcpLoop(_: AmbientSceneProps) {
   const stamp = pulseAnim(0.5, 0.03, 0.1, 0.9);
   return (
-    <Amb title="دورة DORA: اكتشاف فعرض فطلب فإقرار، ثم يمتلئ شريط الإيجار">
+    <Amb title={DHCP_LOOP_T1}>
       <AChip x={CLIENT} y={44} label="CLIENT" color="var(--net-violet)" fontSize={12} />
       <AChip x={SERVER} y={44} label="DHCP" color="var(--net-green)" fontSize={12} />
 
@@ -73,8 +75,3 @@ export function DhcpLoop(_: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const DHCP_LOOP_LABELS = {
-  ar: "دورة DORA كاملة: رسائل D و O و R و A تتسلسل سببيًا بين العميل والخادم ثم يمتلئ شريط الإيجار",
-  en: "A full DORA cycle: D, O, R and A chain causally between client and server, then the lease bar fills",
-};

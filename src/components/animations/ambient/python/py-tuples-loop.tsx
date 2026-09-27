@@ -10,8 +10,10 @@
    ============================================================ */
 
 import React from "react";
+export { PY_TUPLES_LOOP_LABELS } from "./py-tuples-loop-texts";
 import { Amb, ALbl, pulseAnim, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { PY_TUPLES_LOOP_TEXTS, PY_TUPLES_LOOP_LABELS } from "./py-tuples-loop-texts";
 
 const DUR = 9;
 const CYAN = "var(--net-cyan)";
@@ -31,30 +33,6 @@ function holdAnim(at: number, until: number): { values: string; keyTimes: string
   const vals = kts.map((t) => (t <= a || t >= u ? 0 : 1));
   return { values: vals.join(";"), keyTimes: kts.join(";") };
 }
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  pack: string;
-  frozen: string;
-  unpack: string;
-  packFreezeUnpack: string;
-};
-
-export const PY_TUPLES_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    pack: "تعبئة",
-    frozen: "مجمّد",
-    unpack: "تفريغ",
-    packFreezeUnpack: "تعبئة · تجميد · تفريغ",
-  },
-  en: {
-    pack: "pack",
-    frozen: "frozen",
-    unpack: "unpack",
-    packFreezeUnpack: "pack → freeze → unpack",
-  },
-};
 
 export function PyTuplesLoop({ lang }: AmbientSceneProps) {
   const L = PY_TUPLES_LOOP_TEXTS[lang ?? "ar"];
@@ -165,8 +143,3 @@ export function PyTuplesLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const PY_TUPLES_LOOP_LABELS = {
-  ar: "القيم تُعبَّأ في الصف فيتجمّد بقوسيه وقفلته الجليدية ثم تُفرَّغ على الأسماء — وتدور الدورة",
-  en: "Values pack into the tuple, it freezes behind its parentheses and ice lock, then unpacks onto names — round and round",
-};

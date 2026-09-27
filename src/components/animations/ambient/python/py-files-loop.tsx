@@ -10,16 +10,16 @@
    ============================================================ */
 
 import React from "react";
+export { PY_FILES_LOOP_LABELS } from "./py-files-loop-texts";
 import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { LINES, PY_FILES_LOOP_TEXTS, PY_FILES_LOOP_LABELS } from "./py-files-loop-texts";
 
 const DUR = 10;
 const CYAN = "var(--net-cyan)";
 const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
 const ACC = "var(--mod-python)";
-
-const LINES = ["السطر الأول", "السطر الثاني", "السطر الثالث"];
 const TY = 120;
 const LH = 30;
 
@@ -30,21 +30,6 @@ function holdAnim(at: number, until: number): { values: string; keyTimes: string
   const vals = kts.map((t) => (t <= a || t >= u ? 0 : 1));
   return { values: vals.join(";"), keyTimes: kts.join(";") };
 }
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  out: string;
-};
-
-export const PY_FILES_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    out: "الخرج:",
-  },
-  en: {
-    out: "out:",
-  },
-};
 
 export function PyFilesLoop({ lang }: AmbientSceneProps) {
   const L = PY_FILES_LOOP_TEXTS[lang ?? "ar"];
@@ -116,8 +101,3 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const PY_FILES_LOOP_LABELS = {
-  ar: "رأس القراءة ينزلق سطرًا سطرًا والنص المستهلك يظهر في الأسفل — وفي نهاية الشريط يرجع إلى البداية",
-  en: "The read head slides line by line, consumed text appearing below — and at the tape's end it rewinds to the start",
-};

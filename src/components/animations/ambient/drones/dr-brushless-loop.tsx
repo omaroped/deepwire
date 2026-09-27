@@ -13,6 +13,7 @@
 import React from "react";
 import { Amb, ALbl, AChip } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { DR_BRUSHLESS_LOOP_LABELS } from "./dr-brushless-loop-texts";
 
 const DUR = 12;
 
@@ -74,16 +75,6 @@ function DrBrushlessLoopBase({ labels }: { labels: Record<string, string> }) {
     </Amb>
   );
 }
-
-interface LoopLabels {
-  title: string;
-  noContact: string;
-}
-
-export const DR_BRUSHLESS_LOOP_LABELS: Record<"ar" | "en", LoopLabels> = {
-  ar: { title: "ملفات الستاتور تشتعل A ثم B ثم C والمغناطيسات تدور بلا تلامس", noContact: "بلا تلامس" },
-  en: { title: "Stator coils fire A then B then C as the magnets spin without contact", noContact: "no contact" },
-};
 
 export function DrBrushlessLoop({ labels, lang }: AmbientSceneProps) {
   const base = lang === "en" ? DR_BRUSHLESS_LOOP_LABELS.en : DR_BRUSHLESS_LOOP_LABELS.ar;

@@ -14,6 +14,7 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Note, Check } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { PyFunctionsLabels } from "./py-functions-labels";
+import { PY_FUNCTIONS_SCENE_X1, PY_FUNCTIONS_SCENE_T2, PY_FUNCTIONS_SCENE_X3, PY_FUNCTIONS_SCENE_X4, PY_FUNCTIONS_SCENE_X5, PY_FUNCTIONS_SCENE_X6, PY_FUNCTIONS_SCENE_X7, PY_FUNCTIONS_SCENE_X8 } from "./py-functions-scene-texts";
 
 const INTRO = { opacity: 0, y: 14 };
 const VISIBLE = { opacity: 1, y: 0 };
@@ -125,7 +126,7 @@ function StepCall({ labels: L }: { labels: PyFunctionsLabels }) {
         <Lbl x={296} y={176} size={14} anchor="start" fill="var(--stage-ink)">
           <tspan fill={CYAN}>greet</tspan>
           <tspan fill="var(--ink-2)">(</tspan>
-          <tspan fill={GREEN}>&quot;سارة&quot;</tspan>
+          <tspan fill={GREEN}>{PY_FUNCTIONS_SCENE_X1}</tspan>
           <tspan fill="var(--ink-2)">)</tspan>
         
             </Lbl>
@@ -137,7 +138,7 @@ function StepCall({ labels: L }: { labels: PyFunctionsLabels }) {
         <Machine x={480} y={330} label={L.machineName} />
         {/* the argument chip traveling into the funnel */}
         <motion.g initial={{ opacity: 0, x: -110 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.9, duration: 1.0, ease: "easeIn" }}>
-          <Chip x={290} y={324} label={'"سارة"'} color={GREEN} fontSize={11.5} h={27} w={110} />
+          <Chip x={290} y={324} label={PY_FUNCTIONS_SCENE_T2} color={GREEN} fontSize={11.5} h={27} w={110} />
         </motion.g>
         {/* the fresh stack frame inside */}
         <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.7, ...EASE }} style={{ transformOrigin: "520px 330px" }}>
@@ -148,9 +149,7 @@ function StepCall({ labels: L }: { labels: PyFunctionsLabels }) {
           {/* stack-frame variable — code row (Q3.5 exemption) */}
           <g data-dw-code="true">
           <Lbl x={535} y={342} size={12.5} weight={700} anchor="middle" fill={VIOLET}>
-            name = &quot;سارة&quot;
-          
-            </Lbl>
+            {PY_FUNCTIONS_SCENE_X3}</Lbl>
           </g>
         </motion.g>
       </motion.g>
@@ -185,9 +184,7 @@ function StepReturn({ labels: L }: { labels: PyFunctionsLabels }) {
           {/* dead code line — code row (Q3.5 exemption) */}
           <g data-dw-code="true">
           <Lbl x={282} y={219} size={12.5} anchor="start" fill="var(--ink-2)">
-            print(&quot;لن يعمل&quot;)
-          
-            </Lbl>
+            {PY_FUNCTIONS_SCENE_X4}</Lbl>
           </g>
           <line x1={268} y1={188} x2={556} y2={250} stroke={DANGER} strokeWidth={1.6} opacity={0.6} />
         </motion.g>
@@ -200,9 +197,7 @@ function StepReturn({ labels: L }: { labels: PyFunctionsLabels }) {
         <motion.g initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.5, duration: 0.7, ease: "easeOut" }}>
           <rect x={586} y={346} width={200} height={48} rx={10} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
           <Lbl x={686} y={372} size={12.5} weight={700} anchor="middle" fill={GREEN}>
-            &quot;أهلًا سارة&quot;
-          
-            </Lbl>
+            {PY_FUNCTIONS_SCENE_X5}</Lbl>
           <Lbl x={686} y={414} size={12} fill={GREEN}>
             {L.result}
           </Lbl>
@@ -313,9 +308,7 @@ function StepDoc({ labels: L }: { labels: PyFunctionsLabels }) {
         <motion.rect x={244} y={214} width={440} height={58} rx={10} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.14, 0.14] }} transition={{ delay: 0.8, duration: 1.4, times: [0, 0.4, 1] }} />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.5 }}>
           <Lbl x={258} y={234} size={12.5} anchor="start" fill={GREEN}>
-            &quot;&quot;&quot;تحيّة قصيرة للضيف&quot;&quot;&quot;
-          
-            </Lbl>
+            {PY_FUNCTIONS_SCENE_X6}</Lbl>
           <Lbl x={258} y={256} size={12} anchor="start" fill="var(--ink-2)">
             one purpose, one line, human words
           
@@ -326,7 +319,7 @@ function StepDoc({ labels: L }: { labels: PyFunctionsLabels }) {
         <Lbl x={258} y={296} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>msg</tspan>
           <tspan fill="var(--ink-2)"> = </tspan>
-          <tspan fill={GREEN}>&quot;أهلًا&quot;</tspan>
+          <tspan fill={GREEN}>{PY_FUNCTIONS_SCENE_X7}</tspan>
           <tspan fill="var(--ink-2)"> + </tspan>
           <tspan fill={VIOLET}>name</tspan>
         
@@ -346,9 +339,7 @@ function StepDoc({ labels: L }: { labels: PyFunctionsLabels }) {
           help(greet)
         </Lbl>
         <Lbl x={790} y={258} size={12} anchor="middle" fill="var(--ink-2)">
-          &quot;تحيّة قصيرة للضيف&quot;
-        
-            </Lbl>
+          {PY_FUNCTIONS_SCENE_X8}</Lbl>
         <Check x={790} y={292} size={16} color={GREEN} />
       </motion.g>
 

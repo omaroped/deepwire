@@ -1,0 +1,32 @@
+/* Q5.4 (ADR-0015 D4): extracted from py-tuples-loop.tsx —
+   Arabic truth + EN mirror live here; the component renders by reference.
+   Strings byte-identical to their pre-Q5.4 source (verbatim slices). */
+/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
+   Replaces the deleted ambText() helper; literals law enforced by eslint. */
+type LoopTexts = {
+  pack: string;
+  frozen: string;
+  unpack: string;
+  packFreezeUnpack: string;
+};
+
+export const PY_TUPLES_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
+  ar: {
+    pack: "تعبئة",
+    frozen: "مجمّد",
+    unpack: "تفريغ",
+    packFreezeUnpack: "تعبئة · تجميد · تفريغ",
+  },
+  en: {
+    pack: "pack",
+    frozen: "frozen",
+    unpack: "unpack",
+    packFreezeUnpack: "pack → freeze → unpack",
+  },
+};
+
+export const PY_TUPLES_LOOP_LABELS = {
+  ar: "القيم تُعبَّأ في الصف فيتجمّد بقوسيه وقفلته الجليدية ثم تُفرَّغ على الأسماء — وتدور الدورة",
+  en: "Values pack into the tuple, it freezes behind its parentheses and ice lock, then unpacks onto names — round and round",
+};
+

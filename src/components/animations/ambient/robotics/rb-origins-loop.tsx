@@ -9,6 +9,7 @@
 import React from "react";
 import { Amb, ALbl, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { RB_ORIGINS_LOOP_TEXTS, RB_ORIGINS_LOOP_LABELS, RB_ORIGINS_LOOP_T1 } from "./rb-origins-loop-texts";
 
 const DUR = 12;
 
@@ -19,25 +20,10 @@ const MILESTONES = [
   { x: 420, year: "1961" },
 ];
 
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  today: string;
-};
-
-export const RB_ORIGINS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    today: "اليوم",
-  },
-  en: {
-    today: "today",
-  },
-};
-
 export function RbOriginsLoop({ lang }: AmbientSceneProps) {
   const L = RB_ORIGINS_LOOP_TEXTS[lang ?? "ar"];
   return (
-    <Amb title="خط زمني يضيء محطات تاريخ الروبوتات">
+    <Amb title={RB_ORIGINS_LOOP_T1}>
       {/* the ribbon */}
       <line x1={60} y1={170} x2={450} y2={170} stroke="var(--ink-3)" strokeWidth={1.8} />
       {/* milestones light up in sequence */}
@@ -88,8 +74,3 @@ export function RbOriginsLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const RB_ORIGINS_LOOP_LABELS = {
-  ar: "شريط زمني يضيء محطات 1920 و 1942 و 1956 و 1961 تباعًا حتى اليوم",
-  en: "A timeline lighting the 1920, 1942, 1956 and 1961 milestones in sequence",
-};

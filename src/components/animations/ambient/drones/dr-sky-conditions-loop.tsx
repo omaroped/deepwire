@@ -13,6 +13,7 @@
 import React from "react";
 import { Amb, ALbl, AChip, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { DR_SKY_CONDITIONS_LOOP_LABELS } from "./dr-sky-conditions-loop-texts";
 
 const DUR = 12;
 
@@ -89,19 +90,6 @@ function DrSkyConditionsLoopBase({ labels }: { labels: Record<string, string> })
     </Amb>
   );
 }
-
-interface LoopLabels {
-  title: string;
-  heat: string;
-  density: string;
-  thin: string;
-  dense: string;
-}
-
-export const DR_SKY_CONDITIONS_LOOP_LABELS: Record<"ar" | "en", LoopLabels> = {
-  ar: { title: "الشمس تسخّن فتتنفّس كثافة الهواء ويتبعها رفع الجناح", heat: "حرارة", density: "الكثافة", thin: "هواء خفيف — رفع أضعف", dense: "هواء كثيف — رفع أقوى" },
-  en: { title: "The sun heats, the air's density breathes, and the wing's lift follows", heat: "heat", density: "density", thin: "thin air — weaker lift", dense: "dense air — stronger lift" },
-};
 
 export function DrSkyConditionsLoop({ labels, lang }: AmbientSceneProps) {
   const base = lang === "en" ? DR_SKY_CONDITIONS_LOOP_LABELS.en : DR_SKY_CONDITIONS_LOOP_LABELS.ar;

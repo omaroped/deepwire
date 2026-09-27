@@ -1,6 +1,11 @@
 import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 import nextTypescript from "eslint-config-next/typescript";
 import noInlineBilingual from "./eslint-rules/no-inline-bilingual.mjs";
+import noArabicLiterals from "./eslint-rules/no-arabic-literals.mjs";
+
+// ADR-0015 D4 — the literals-law plugin, defined once (flat config
+// forbids redefining a plugin key across config objects).
+const dw = { rules: { "no-inline-bilingual": noInlineBilingual, "no-arabic-literals": noArabicLiterals } };
 import { dirname } from "path";
 import { fileURLToPath } from "url";
 
@@ -50,11 +55,18 @@ const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
   // string picks inline; strings live in the catalog (ui.*) or typed
   // labels trees. ambText is sealed (helper deleted with its last site).
   files: ["src/**/*.ts", "src/**/*.tsx"],
-  plugins: {
-    dw: { rules: { "no-inline-bilingual": noInlineBilingual } },
-  },
+  plugins: { dw },
   rules: {
     "dw/no-inline-bilingual": "error",
+  },
+}, {
+  // ADR-0015 D4 / Q5.4 — the literals law, second rule: no Arabic-script
+  // string text in .tsx at all. Prose lives in the catalog, typed labels/
+  // texts .ts trees, or content schema; components render by reference.
+  files: ["src/**/*.tsx"],
+  plugins: { dw },
+  rules: {
+    "dw/no-arabic-literals": "error",
   },
 }, {
   // S054 — resurrection tripwire: the S051–S056 diet removed these packages

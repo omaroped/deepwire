@@ -15,6 +15,7 @@ import { Scene, Lbl, Chip, Note, Check, Cross } from "../shared";
 import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyTuplesLabels } from "./py-tuples-labels";
+import { PY_TUPLES_SCENE_T1, PY_TUPLES_SCENE_T2, PY_TUPLES_SCENE_T3, PY_TUPLES_SCENE_T4, PY_TUPLES_SCENE_T5, PY_TUPLES_SCENE_T6, PY_TUPLES_SCENE_T7 } from "./py-tuples-scene-texts";
 
 const INTRO = { opacity: 0, y: 14 };
 const VISIBLE = { opacity: 1, y: 0 };
@@ -342,7 +343,7 @@ function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
           <tspan fill={VIOLET}>distances</tspan>
           <tspan fill="var(--ink-2)">{`{`}</tspan>
           <tspan fill={CYAN}>(</tspan>
-          <CodeTspan text={'"جدة"'} fill={GREEN} />, <CodeTspan text={'"مكة"'} fill={GREEN} />
+          <CodeTspan text={PY_TUPLES_SCENE_T1} fill={GREEN} />, <CodeTspan text={PY_TUPLES_SCENE_T2} fill={GREEN} />
           <tspan fill={CYAN}>)</tspan>
           <tspan fill="var(--ink-2)">: </tspan>
           <tspan fill={CYAN}>79</tspan>
@@ -354,7 +355,7 @@ function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
 
       {/* the frozen key entering the hash gate */}
       <motion.g initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6, ...EASE }}>
-        <FrozenTuple x={200} y={300} items={['"جدة"', '"مكة"']} w={110} />
+        <FrozenTuple x={200} y={300} items={PY_TUPLES_SCENE_T3} w={110} />
         <Lbl x={255} y={356} size={12} fill="var(--ink-2)">
           {L.frozen} ✓
         </Lbl>
@@ -382,7 +383,7 @@ function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
             جدة before مكة under the LTR code contract (Q3.5) */}
         <g data-dw-code="true">
         <Lbl x={769} y={263} size={12} weight={700} anchor="middle" fill="var(--card)">
-          (<CodeTspan text={'"جدة"'} />, <CodeTspan text={'"مكة"'} />)
+          (<CodeTspan text={PY_TUPLES_SCENE_T4} />, <CodeTspan text={PY_TUPLES_SCENE_T5} />)
         
             </Lbl>
         </g>
@@ -401,7 +402,7 @@ function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
           <tspan fill={VIOLET}>distances</tspan>
           <tspan fill="var(--ink-2)">{`{`}</tspan>
           <tspan fill={CYAN}>[</tspan>
-          <CodeTspan text={'"جدة"'} fill={GREEN} />, <CodeTspan text={'"مكة"'} fill={GREEN} />
+          <CodeTspan text={PY_TUPLES_SCENE_T6} fill={GREEN} />, <CodeTspan text={PY_TUPLES_SCENE_T7} fill={GREEN} />
           <tspan fill={CYAN}>]</tspan>
           <tspan fill="var(--ink-2)">: …{`}`}</tspan>
         

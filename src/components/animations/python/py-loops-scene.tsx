@@ -14,6 +14,7 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Note, Check } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { PyLoopsLabels } from "./py-loops-labels";
+import { WORDS, PY_LOOPS_SCENE_T1, PY_LOOPS_SCENE_X2 } from "./py-loops-scene-texts";
 
 const INTRO = { opacity: 0, y: 14 };
 const VISIBLE = { opacity: 1, y: 0 };
@@ -25,8 +26,6 @@ const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
-
-const WORDS = ["تمر", "قهوة", "هيل"];
 
 export function PyLoopsScene({ step, stepT = 0, labels }: GuidedSceneProps<PyLoopsLabels>) {
   const L = labels;
@@ -308,7 +307,7 @@ function StepLevers({ labels: L }: { labels: PyLoopsLabels }) {
 
 function StepElse({ labels: L }: { labels: PyLoopsLabels }) {
   /* hunting for "key" among items — never found, no break, else runs */
-  const items = ["تمر", "قهوة", "هيل", "سكر"];
+  const items = PY_LOOPS_SCENE_T1;
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
@@ -335,7 +334,7 @@ function StepElse({ labels: L }: { labels: PyLoopsLabels }) {
           <tspan fill="var(--ink-2)">:</tspan>
           <tspan fill={VIOLET}> </tspan>
           <tspan fill={CYAN}>print(</tspan>
-          <tspan fill={GREEN}>&quot;لا مفتاح&quot;</tspan>
+          <tspan fill={GREEN}>{PY_LOOPS_SCENE_X2}</tspan>
           <tspan fill={CYAN}>)</tspan>
         
             </Lbl>

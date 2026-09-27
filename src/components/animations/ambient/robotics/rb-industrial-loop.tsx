@@ -12,12 +12,13 @@
 import React from "react";
 import { Amb, ALbl } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { RB_INDUSTRIAL_LOOP_LABELS, RB_INDUSTRIAL_LOOP_T1 } from "./rb-industrial-loop-texts";
 
 const DUR = 11;
 
 export function RbIndustrialLoop(_: AmbientSceneProps) {
   return (
-    <Amb title="ذراع Unimate تنفذ دورة التقاط ووضع كاملة">
+    <Amb title={RB_INDUSTRIAL_LOOP_T1}>
       {/* base + column */}
       <rect x={204} y={196} width={72} height={11} rx={4} fill="var(--card)" stroke="var(--mod-robotics)" strokeWidth={1.6} />
       <rect x={230} y={120} width={20} height={78} rx={7} fill="var(--card)" stroke="var(--mod-robotics)" strokeWidth={1.6} />
@@ -124,8 +125,3 @@ export function RbIndustrialLoop(_: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const RB_INDUSTRIAL_LOOP_LABELS = {
-  ar: "ذراع Unimate ثلاثية المفاصل تنفذ دورة التقاط والنقل والإفلات بسلام",
-  en: "The three-joint Unimate arm cycling pick, swing and release seamlessly",
-};

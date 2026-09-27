@@ -10,8 +10,10 @@
    ============================================================ */
 
 import React from "react";
+export { PY_EXCEPTIONS_LOOP_LABELS } from "./py-exceptions-loop-texts";
 import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { PY_EXCEPTIONS_LOOP_TEXTS, PY_EXCEPTIONS_LOOP_LABELS } from "./py-exceptions-loop-texts";
 
 const DUR = 10;
 const CYAN = "var(--net-cyan)";
@@ -29,24 +31,6 @@ function holdAnim(at: number, until: number): { values: string; keyTimes: string
 
 const BAR = { x: 150, y: 56 };
 const NET = { x: 190, y: 210 };
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  exceptCaught: string;
-  theAcrobatNever: string;
-};
-
-export const PY_EXCEPTIONS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    exceptCaught: "except: أُلتقط",
-    theAcrobatNever: "البهلوان لا يلامس الأرض أبدًا",
-  },
-  en: {
-    exceptCaught: "except: caught",
-    theAcrobatNever: "the acrobat never hits the floor",
-  },
-};
 
 export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
   const L = PY_EXCEPTIONS_LOOP_TEXTS[lang ?? "ar"];
@@ -139,8 +123,3 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const PY_EXCEPTIONS_LOOP_LABELS = {
-  ar: "كرة الخطأ تسقط من عارضة try فتتمدد شبكة except لالتقاطها ثم تتدحرج النتيجة الآمنة — و finally يغلق دائمًا",
-  en: "The error ball drops from the try bar, the except net flexes to catch it, the safe result rolls on — and finally always closes",
-};

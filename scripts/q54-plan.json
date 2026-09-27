@@ -1,0 +1,386 @@
+[
+  {
+    "file": "src/components/animations/robotics/rb-industrial-scene.tsx",
+    "companionFor": "rb-industrial-labels.ts"
+  },
+  {
+    "file": "src/components/animations/robotics/rb-origins-scene.tsx",
+    "companionFor": "rb-origins-labels.ts"
+  },
+  {
+    "file": "src/components/animations/networking/dns-scene.tsx",
+    "companionFor": "dns-labels.ts"
+  },
+  {
+    "file": "src/components/animations/python/py-dicts-scene.tsx",
+    "companionFor": "py-dicts-scene-texts.ts"
+  },
+  {
+    "file": "src/components/animations/layout/layout-specimen.tsx",
+    "companionFor": "layout-specimen-texts.ts"
+  },
+  {
+    "file": "src/components/animations/python/py-lists-scene.tsx",
+    "companionFor": "py-lists-scene-texts.ts"
+  },
+  {
+    "file": "src/app/layout.tsx",
+    "companionFor": "layout-texts.ts"
+  },
+  {
+    "file": "src/components/animations/networking/ip-address-scene.tsx",
+    "companionFor": "ip-address-labels.ts"
+  },
+  {
+    "file": "src/components/animations/networking/tcp-udp-scene.tsx",
+    "companionFor": "tcp-udp-labels.ts"
+  },
+  {
+    "file": "src/components/animations/python/py-variables-scene.tsx",
+    "companionFor": "py-variables-scene-texts.ts"
+  },
+  {
+    "file": "src/app/proto/phone/portrait-lists.tsx",
+    "companionFor": "portrait-lists-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/module-ambient.tsx",
+    "companionFor": "module-ambient-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/python/py-loops-loop.tsx",
+    "companionFor": "py-loops-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/python/py-functions-loop.tsx",
+    "companionFor": "py-functions-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/python/py-conditions-scene.tsx",
+    "companionFor": "py-conditions-scene-texts.ts"
+  },
+  {
+    "file": "src/components/animations/python/py-files-scene.tsx",
+    "companionFor": "py-files-scene-texts.ts"
+  },
+  {
+    "file": "src/components/animations/python/py-types-scene.tsx",
+    "companionFor": "py-types-scene-texts.ts"
+  },
+  {
+    "file": "src/app/concept/[id]/page.tsx",
+    "companionFor": "page-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/robotics/rb-architectures-loop.tsx",
+    "companionFor": "rb-architectures-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/python/py-functions-scene.tsx",
+    "companionFor": "py-functions-scene-texts.ts"
+  },
+  {
+    "file": "src/components/animations/python/py-loops-scene.tsx",
+    "companionFor": "py-loops-scene-texts.ts"
+  },
+  {
+    "file": "src/components/animations/python/py-tuples-scene.tsx",
+    "companionFor": "py-tuples-scene-texts.ts"
+  },
+  {
+    "file": "src/components/animations/storyboards.tsx",
+    "companionFor": "storyboards-texts.ts"
+  },
+  {
+    "file": "src/components/playground/network-lab.tsx",
+    "companionFor": "network-lab-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/drones/dr-anatomy-loop.tsx",
+    "companionFor": "dr-anatomy-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/drones/dr-battery-loop.tsx",
+    "companionFor": "dr-battery-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/python/py-dicts-loop.tsx",
+    "companionFor": "py-dicts-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/python/py-lists-loop.tsx",
+    "companionFor": "py-lists-loop-texts.ts"
+  },
+  {
+    "file": "src/components/playground/robotics-lab.tsx",
+    "companionFor": "robotics-lab-texts.ts"
+  },
+  {
+    "file": "src/app/glyph-ruler/glyph-ruler-client.tsx",
+    "companionFor": "glyph-ruler-client-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/drones/dr-build-to-fly-loop.tsx",
+    "companionFor": "dr-build-to-fly-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/robotics/rb-service-loop.tsx",
+    "companionFor": "rb-service-loop-texts.ts"
+  },
+  {
+    "file": "src/components/platform/command-palette.tsx",
+    "companionFor": "command-palette-texts.ts"
+  },
+  {
+    "file": "src/app/offline/page.tsx",
+    "companionFor": "page-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/drones/dr-four-forces-loop.tsx",
+    "companionFor": "dr-four-forces-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/drones/dr-radio-link-loop.tsx",
+    "companionFor": "dr-radio-link-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/drones/dr-sky-conditions-loop.tsx",
+    "companionFor": "dr-sky-conditions-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/python/py-files-loop.tsx",
+    "companionFor": "py-files-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/python/py-tuples-loop.tsx",
+    "companionFor": "py-tuples-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/python/py-types-loop.tsx",
+    "companionFor": "py-types-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/robotics/rb-laws-loop.tsx",
+    "companionFor": "rb-laws-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/robotics/rb-middleware-loop.tsx",
+    "companionFor": "rb-middleware-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/robotics/rb-questions-loop.tsx",
+    "companionFor": "rb-questions-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/robotics/rb-scaling-loop.tsx",
+    "companionFor": "rb-scaling-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/robotics/rb-see-think-act-loop.tsx",
+    "companionFor": "rb-see-think-act-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/robotics/rb-transparency-loop.tsx",
+    "companionFor": "rb-transparency-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/drones/dr-flight-time-loop.tsx",
+    "companionFor": "dr-flight-time-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/drones/dr-gcs-loop.tsx",
+    "companionFor": "dr-gcs-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/drones/dr-types-loop.tsx",
+    "companionFor": "dr-types-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/networking/dns-loop.tsx",
+    "companionFor": "dns-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/networking/mac-address-loop.tsx",
+    "companionFor": "mac-address-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/python/py-conditions-loop.tsx",
+    "companionFor": "py-conditions-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/python/py-operators-loop.tsx",
+    "companionFor": "py-operators-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/robotics/rb-localization-loop.tsx",
+    "companionFor": "rb-localization-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/robotics/rb-timeline-loop.tsx",
+    "companionFor": "rb-timeline-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/python/py-modules-scene.tsx",
+    "companionFor": "py-modules-scene-texts.ts"
+  },
+  {
+    "file": "src/components/animations/python/py-oop-scene.tsx",
+    "companionFor": "py-oop-scene-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/drones/dr-propulsion-choice-loop.tsx",
+    "companionFor": "dr-propulsion-choice-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/networking/ip-address-loop.tsx",
+    "companionFor": "ip-address-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/python/py-exceptions-loop.tsx",
+    "companionFor": "py-exceptions-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/python/py-modules-loop.tsx",
+    "companionFor": "py-modules-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/robotics/rb-distributed-loop.tsx",
+    "companionFor": "rb-distributed-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/robotics/rb-origins-loop.tsx",
+    "companionFor": "rb-origins-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/robotics/rb-perception-loop.tsx",
+    "companionFor": "rb-perception-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/python/py-exceptions-scene.tsx",
+    "companionFor": "py-exceptions-scene-texts.ts"
+  },
+  {
+    "file": "src/app/error.tsx",
+    "companionFor": "error-texts.ts"
+  },
+  {
+    "file": "src/app/global-error.tsx",
+    "companionFor": "global-error-texts.ts"
+  },
+  {
+    "file": "src/app/not-found.tsx",
+    "companionFor": "not-found-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/drones/dr-brushless-loop.tsx",
+    "companionFor": "dr-brushless-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/networking/dhcp-loop.tsx",
+    "companionFor": "dhcp-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/networking/firewall-loop.tsx",
+    "companionFor": "firewall-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/networking/http-https-loop.tsx",
+    "companionFor": "http-https-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/networking/nat-loop.tsx",
+    "companionFor": "nat-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/networking/osi-loop.tsx",
+    "companionFor": "osi-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/networking/packets-loop.tsx",
+    "companionFor": "packets-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/networking/ports-loop.tsx",
+    "companionFor": "ports-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/networking/router-switch-loop.tsx",
+    "companionFor": "router-switch-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/networking/subnetting-loop.tsx",
+    "companionFor": "subnetting-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/networking/tcp-udp-loop.tsx",
+    "companionFor": "tcp-udp-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/networking/tls-loop.tsx",
+    "companionFor": "tls-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/networking/vpn-loop.tsx",
+    "companionFor": "vpn-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/python/py-oop-loop.tsx",
+    "companionFor": "py-oop-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/python/py-variables-loop.tsx",
+    "companionFor": "py-variables-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/robotics/rb-cognition-loop.tsx",
+    "companionFor": "rb-cognition-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/robotics/rb-industrial-loop.tsx",
+    "companionFor": "rb-industrial-loop-texts.ts"
+  },
+  {
+    "file": "src/components/platform/sw-register.tsx",
+    "companionFor": "sw-register-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/drones/dr-control-modes-loop.tsx",
+    "companionFor": "dr-control-modes-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/drones/dr-esc-pwm-loop.tsx",
+    "companionFor": "dr-esc-pwm-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/drones/dr-flight-controller-loop.tsx",
+    "companionFor": "dr-flight-controller-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/drones/dr-power-grid-loop.tsx",
+    "companionFor": "dr-power-grid-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/drones/dr-quad-dynamics-loop.tsx",
+    "companionFor": "dr-quad-dynamics-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/drones/dr-rc-chain-loop.tsx",
+    "companionFor": "dr-rc-chain-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/ambient/python/py-sets-loop.tsx",
+    "companionFor": "py-sets-loop-texts.ts"
+  },
+  {
+    "file": "src/components/animations/python/py-sets-scene.tsx",
+    "companionFor": "py-sets-scene-texts.ts"
+  },
+  {
+    "file": "src/components/animations/robotics/rb-perception-scene.tsx",
+    "companionFor": "rb-perception-scene-texts.ts"
+  },
+  {
+    "file": "src/components/playground/python-lab.tsx",
+    "companionFor": "python-lab-texts.ts"
+  }
+]

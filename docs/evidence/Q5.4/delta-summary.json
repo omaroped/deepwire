@@ -1,0 +1,39 @@
+{
+  "law": "Q5.4 render delta — pre-Q5.4 (HEAD 77f00cc) vs Q5.4 worktree, identical prod pipeline",
+  "viewport": 390,
+  "langs": [
+    "ar",
+    "en"
+  ],
+  "steps": [
+    1,
+    3,
+    5
+  ],
+  "states": 114,
+  "detectors": [
+    "clip",
+    "overlap",
+    "occlusion",
+    "chrome",
+    "textsize",
+    "bidi"
+  ],
+  "differences": 0,
+  "headTotals": {
+    "clip": 0,
+    "overlap": 0,
+    "occlusion": 0,
+    "chrome": 0,
+    "textsize": 1286,
+    "bidi": 0
+  },
+  "q54Totals": {
+    "clip": 0,
+    "overlap": 0,
+    "occlusion": 0,
+    "chrome": 0,
+    "textsize": 1286,
+    "bidi": 0
+  }
+}

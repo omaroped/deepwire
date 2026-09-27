@@ -10,8 +10,10 @@
    ============================================================ */
 
 import React from "react";
+export { RB_COGNITION_LOOP_LABELS } from "./rb-cognition-loop-texts";
 import { Amb, ALbl, pulseAnim, cl01 } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { RB_COGNITION_LOOP_TEXTS, RB_COGNITION_LOOP_LABELS } from "./rb-cognition-loop-texts";
 
 const DUR = 14;
 const CYAN = "var(--net-cyan)";
@@ -73,21 +75,6 @@ function miniAStar(): { order: string[]; path: string[] } {
 const AS = miniAStar();
 const px = (c: number) => GX + c * CELL + CELL / 2;
 const py = (r: number) => GY + r * CELL + CELL / 2;
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  thePathLights: string;
-};
-
-export const RB_COGNITION_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    thePathLights: "يضيء المسار",
-  },
-  en: {
-    thePathLights: "the path lights up",
-  },
-};
 
 export function RbCognitionLoop({ lang }: AmbientSceneProps) {
   const L = RB_COGNITION_LOOP_TEXTS[lang ?? "ar"];
@@ -166,8 +153,3 @@ export function RbCognitionLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const RB_COGNITION_LOOP_LABELS = {
-  ar: "جبهة A* تتوسع خلية خلية بتوجيه دالة التقدير، وحين تبلغ الهدف يضيء المسار النهائي قطعة قطعة",
-  en: "The A* wavefront expands cell by cell, guided by the heuristic; when it reaches the goal the final path lights up in sequence",
-};

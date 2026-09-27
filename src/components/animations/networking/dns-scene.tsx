@@ -9,9 +9,11 @@
    ============================================================ */
 
 import React from "react";
+export { DNS_SCENE_LABELS } from "./dns-labels";
 import { motion } from "framer-motion";
 import { Scene, Device, Wire, Lbl, Chip, Note, Check, Aura, MixedLbl } from "../shared";
 import type { GuidedSceneProps } from "../registry";
+import { DNS_SCENE_LABELS, type DNSLabels } from "./dns-labels";
 
 const INTRO = { opacity: 0, y: 14 };
 const VISIBLE = { opacity: 1, y: 0 };
@@ -195,87 +197,3 @@ function StepCache({ labels }: { labels: DNSLabels }) {
     </motion.g>
   );
 }
-
-/* ---------- labels ---------- */
-
-export interface DNSLabels {
-  title: string;
-  browser: string;
-  host: string;
-  nameHint: string;
-  why: string;
-  whyText: string;
-  resolver: string;
-  questions: string;
-  q1: string;
-  q2: string;
-  q3: string;
-  chainHint: string;
-  recursion: string;
-  root: string;
-  tld: string;
-  referral: string;
-  rootNote: string;
-  rootNoteText: string;
-  rootHint: string;
-  auth: string;
-  recordType: string;
-  authHint: string;
-  cache: string;
-  cacheHint: string;
-}
-
-export const DNS_SCENE_LABELS: Record<"ar" | "en", DNSLabels> = {
-  ar: {
-    title: "نظام أسماء النطاقات DNS",
-    browser: "المتصفح",
-    host: "الخادم",
-    nameHint: "نتصفح بالأسماء، لكن الشبكة تعمل بالعناوين",
-    why: "لماذا؟",
-    whyText: "البشر يحفظون الأسماء، والموجِّهات تفهم الأرقام فقط — DNS هو المترجم بينهما.",
-    resolver: "المحلِّل (Resolver)",
-    questions: "ثلاثة أسئلة متتالية",
-    q1: "من يعرف نطاق .com ؟",
-    q2: "من يعرف example.com ؟",
-    q3: "ما عنوانه؟",
-    chainHint: "سلسلة كاملة من الاستعلامات تجري خلف زيارةٍ واحدة لموقع",
-    recursion: "استعلام تِكراري",
-    root: "الخادم الجذري",
-    tld: "خادم .com",
-    referral: "إحالة إلى خادم .com",
-    rootNote: "الخادم الجذري",
-    rootNoteText: "لا يعرف العنوان النهائي — لكنه يعرف من يسأل عنه دائمًا.",
-    rootHint: "الجذر يُحيل، والخادم المرجعي هو من يجيب",
-    auth: "الخادم المرجعي",
-    recordType: "سجل نوع A",
-    authHint: "الخادم المرجعي هو المالك الرسمي للسجل — إجابته نهائية",
-    cache: "الذاكرة المؤقتة (Cache)",
-    cacheHint: "الاستعلام الثاني عن الاسم نفسه يُجاب فورًا من الذاكرة قبل انتهاء مدة TTL",
-  },
-  en: {
-    title: "The Domain Name System (DNS)",
-    browser: "Browser",
-    host: "Server",
-    nameHint: "We browse by names, but the network speaks addresses",
-    why: "Why?",
-    whyText: "Humans remember names while routers understand numbers — DNS translates between them.",
-    resolver: "Resolver",
-    questions: "Three questions in sequence",
-    q1: "Who knows the .com domain?",
-    q2: "Who knows example.com?",
-    q3: "What is its address?",
-    chainHint: "A whole chain of queries runs behind a single site visit",
-    recursion: "Recursive query",
-    root: "Root server",
-    tld: ".com server",
-    referral: "Referral to the .com server",
-    rootNote: "The root server",
-    rootNoteText: "It never knows the final address — but it always knows who to ask.",
-    rootHint: "The root refers; the authoritative server answers",
-    auth: "Authoritative server",
-    recordType: "A-type record",
-    authHint: "The authoritative server owns the record — its answer is final",
-    cache: "Cache",
-    cacheHint: "A second lookup for the same name is answered instantly from cache until TTL expires",
-  },
-};

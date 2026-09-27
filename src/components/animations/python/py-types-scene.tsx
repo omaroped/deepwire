@@ -14,6 +14,7 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Note, Cross } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { PyTypesLabels } from "./py-types-labels";
+import { PY_TYPES_SCENE_T1, PY_TYPES_SCENE_T2, PY_TYPES_SCENE_X3, PY_TYPES_SCENE_X4, PY_TYPES_SCENE_T5 } from "./py-types-scene-texts";
 
 const INTRO = { opacity: 0, y: 14 };
 const VISIBLE = { opacity: 1, y: 0 };
@@ -77,7 +78,7 @@ function StepBadge({ labels: L }: { labels: PyTypesLabels }) {
         </Lbl>
       </motion.g>
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, ...EASE }}>
-        <TypedValue x={630} y={280} value={'"مرحبا"'} badge="str" color={GREEN} w={150} />
+        <TypedValue x={630} y={280} value={PY_TYPES_SCENE_T1} badge="str" color={GREEN} w={150} />
         <Lbl x={630} y={336} size={11} fill="var(--ink-2)">
           {L.strValue}
         </Lbl>
@@ -198,7 +199,7 @@ function StepFloat({ labels: L }: { labels: PyTypesLabels }) {
 
 function StepStr({ labels: L }: { labels: PyTypesLabels }) {
   /* the text rendered char by char in sealed cells */
-  const chars = ["م", "ر", "ح", "ب", "ا"];
+  const chars = PY_TYPES_SCENE_T2;
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
@@ -216,8 +217,7 @@ function StepStr({ labels: L }: { labels: PyTypesLabels }) {
             Lbl keeps one text node: unicode-bidi isolate never breaks shaping. */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.6 }}>
           <Lbl x={480} y={244} size={30} weight={700} anchor="middle" fill="var(--stage-ink)">
-            مرحبا
-          </Lbl>
+            {PY_TYPES_SCENE_X3}</Lbl>
         </motion.g>
         {/* the codepoint ruler — each tick = one Unicode code point */}
         {chars.map((c, i) => (
@@ -277,7 +277,7 @@ function StepDynamic({ labels: L }: { labels: PyTypesLabels }) {
           <tspan fill="var(--ink-2)"> … </tspan>
           <tspan fill={VIOLET}>x</tspan>
           <tspan fill="var(--ink-2)"> = </tspan>
-          <tspan fill={GREEN}>"خمسة"</tspan>
+          <tspan fill={GREEN}>{PY_TYPES_SCENE_X4}</tspan>
         
             </Lbl>
         </g>
@@ -307,7 +307,7 @@ function StepDynamic({ labels: L }: { labels: PyTypesLabels }) {
 
       {/* the new str value arrives */}
       <motion.g initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 2.0, ...EASE }}>
-        <TypedValue x={700} y={330} value={'"خمسة"'} badge="str" color={GREEN} w={150} />
+        <TypedValue x={700} y={330} value={PY_TYPES_SCENE_T5} badge="str" color={GREEN} w={150} />
       </motion.g>
       <motion.path d="M 530 316 C 570 322 620 326 646 330" fill="none" stroke={VIOLET} strokeWidth={1.6} strokeDasharray="4 5" initial={{ opacity: 0 }} animate={{ opacity: 0.85 }} transition={{ delay: 2.3, duration: 0.5 }} />
 

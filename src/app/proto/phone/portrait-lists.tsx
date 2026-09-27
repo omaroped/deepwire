@@ -32,14 +32,13 @@ import {
   type Rect,
 } from "@/components/animations/layout";
 import { PY_LISTS_SCENE_LABELS, type PyListsLabels } from "@/components/animations/python/py-lists-labels";
+import { FRUITS, PORTRAIT_LISTS_X1, PORTRAIT_LISTS_T2, PORTRAIT_LISTS_T3, PORTRAIT_LISTS_T4, PORTRAIT_LISTS_X5, PORTRAIT_LISTS_T6 } from "./portrait-lists-texts";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";
 const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
 const DANGER = "var(--danger)";
-
-const FRUITS = ["تمر", "قهوة", "هيل"];
 
 /* portrait stage = 390×844 stage units → 1:1 effective px on the phone */
 export const PORTRAIT_W = 390;
@@ -183,8 +182,7 @@ function PShelf({ z, L }: { z: Rect; L: PyListsLabels }) {
       </Box>
       <PCodePanel x={z.x + 8} y={z.y + 320} w={z.w - 16}>
         <text x={z.x + 20} y={z.y + 343} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
-          fruits = ["تمر", "قهوة", "هيل"]
-        </text>
+          {PORTRAIT_LISTS_X1}</text>
       </PCodePanel>
       <Anchor
         shape={{ x: z.x + 8, y: z.y + 130, w: 246, h: 52 }}
@@ -250,10 +248,10 @@ function PAddressing({ z, L }: { z: Rect; L: PyListsLabels }) {
       />
       {/* the two results as labeled pills */}
       <Box x={z.x + 8} y={z.y + 310} w={180} h={40} frame={{ fill: "var(--card)", stroke: CYAN, radius: 999 }}>
-        {() => <BoxText text='fruits[0] → "تمر"' role="code" align="center" vAlign="center" fill={CYAN} />}
+        {() => <BoxText text={PORTRAIT_LISTS_T2} role="code" align="center" vAlign="center" fill={CYAN} />}
       </Box>
       <Box x={z.x + 8} y={z.y + 362} w={180} h={40} frame={{ fill: "var(--card)", stroke: AMBER, radius: 999 }}>
-        {() => <BoxText text='fruits[-1] → "هيل"' role="code" align="center" vAlign="center" fill={AMBER} />}
+        {() => <BoxText text={PORTRAIT_LISTS_T3} role="code" align="center" vAlign="center" fill={AMBER} />}
       </Box>
       <Anchor shape={{ x: z.x + 8, y: z.y + 362, w: 180, h: 40 }} label={L.reverseJump} dir="rtl" role="caption" prefer={["end"]} avoid={[{ x: z.x + 8, y: z.y + 310, w: 180, h: 40 }]} bounds={{ x: z.x, y: z.y, w: z.w, h: z.h }} gap={10} fill={AMBER} />
     </g>
@@ -274,10 +272,10 @@ function PGrowShrink({ z, L }: { z: Rect; L: PyListsLabels }) {
         {() => <BoxText text={L.s3Hint} role="body" align="start" fill="var(--ink-2)" />}
       </Box>
       <ShelfRow x={z.x + 8} y={y1} items={FRUITS} showIndexes={false} />
-      <ShelfRow x={z.x + 8} y={y2} items={[...FRUITS, "سكر"]} showIndexes={false} highlight={3} />
+      <ShelfRow x={z.x + 8} y={y2} items={[...FRUITS, PORTRAIT_LISTS_T6]} showIndexes={false} highlight={3} />
       <ShelfRow x={z.x + 8} y={y3} items={FRUITS} showIndexes={false} />
       <Box x={z.x + 8} y={z.y + 420} w={150} h={38} frame={{ fill: "var(--card)", stroke: GREEN, radius: 999 }}>
-        {() => <BoxText text='append("سكر")' role="code" align="center" vAlign="center" fill={GREEN} />}
+        {() => <BoxText text={PORTRAIT_LISTS_T4} role="code" align="center" vAlign="center" fill={GREEN} />}
       </Box>
       <Box x={z.x + 170} y={z.y + 420} w={100} h={38} frame={{ fill: "var(--card)", stroke: AMBER, radius: 999 }}>
         {() => <BoxText text="pop()" role="code" align="center" vAlign="center" fill={AMBER} />}
@@ -291,7 +289,7 @@ function PGrowShrink({ z, L }: { z: Rect; L: PyListsLabels }) {
 /* ---------- step 4: a slice with an excluded bound ---------- */
 
 function PSlice({ z, L }: { z: Rect; L: PyListsLabels }) {
-  const items = [...FRUITS, "سكر"];
+  const items = [...FRUITS, PORTRAIT_LISTS_T6];
   /* rtl row from z.x+8: cell i occupies x = z.x+8 + (3-i)*(72+10);
      window over indexes 1..2 → cells 2,1 */
   const winX = z.x + 8 + (72 + 10) * 2 - 0;
@@ -325,8 +323,7 @@ function PSlice({ z, L }: { z: Rect; L: PyListsLabels }) {
       />
       <PCodePanel x={z.x + 8} y={z.y + 290} w={z.w - 16}>
         <text x={z.x + 20} y={z.y + 313} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
-          fruits[1:3] → ["قهوة", "هيل"]
-        </text>
+          {PORTRAIT_LISTS_X5}</text>
       </PCodePanel>
       {/* excluded gate label rides the boundary */}
       <Anchor

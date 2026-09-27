@@ -14,6 +14,7 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Note, Check } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { PyModulesLabels } from "./py-modules-labels";
+import { PY_MODULES_SCENE_X1, PY_MODULES_SCENE_X2, PY_MODULES_SCENE_X3, PY_MODULES_SCENE_X4 } from "./py-modules-scene-texts";
 
 const INTRO = { opacity: 0, y: 14 };
 const VISIBLE = { opacity: 1, y: 0 };
@@ -182,7 +183,7 @@ function StepFromImport({ labels: L }: { labels: PyModulesLabels }) {
           <tspan fill={AMBER}> import</tspan>
           <tspan fill={GREEN}> sqrt</tspan>
           <tspan fill={AMBER}> as</tspan>
-          <tspan fill={GREEN}> جذر</tspan>
+          <tspan fill={GREEN}> {PY_MODULES_SCENE_X1}</tspan>
         
             </Lbl>
         </g>
@@ -232,13 +233,9 @@ function StepFromImport({ labels: L }: { labels: PyModulesLabels }) {
         </Lbl>
         <rect x={748} y={322} width={80} height={38} rx={9} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.8} />
         <Lbl x={788} y={342} size={12.5} weight={700} anchor="middle" fill={VIOLET}>
-          جذر
-        
-            </Lbl>
+          {PY_MODULES_SCENE_X2}</Lbl>
         <Lbl x={700} y={386} size={11} anchor="middle" fill="var(--ink-2)">
-          جذر(9) → 3.0
-        
-            </Lbl>
+          {PY_MODULES_SCENE_X3}</Lbl>
       </motion.g>
     </motion.g>
   );
@@ -269,7 +266,7 @@ function StepMainGuard({ labels: L }: { labels: PyModulesLabels }) {
         <g data-dw-code="true">
         <Lbl x={296} y={228} size={12} anchor="start" fill="var(--stage-ink)">
           <tspan fill={CYAN}>run_tests()</tspan>
-          <tspan fill="var(--ink-2)">   # مباشرة فقط</tspan>
+          <tspan fill="var(--ink-2)">   {PY_MODULES_SCENE_X4}</tspan>
         
             </Lbl>
         </g>

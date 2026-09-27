@@ -10,6 +10,7 @@
    ============================================================ */
 
 import React from "react";
+export { PY_OPERATORS_LOOP_LABELS } from "./py-operators-loop-texts";
 import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 /** discrete hold: fully visible exactly inside [at, until] */
 function holdAnim(at: number, until: number): { values: string; keyTimes: string } {
@@ -21,6 +22,7 @@ function holdAnim(at: number, until: number): { values: string; keyTimes: string
 }
 
 import type { AmbientSceneProps } from "../../registry";
+import { PY_OPERATORS_LOOP_TEXTS, PY_OPERATORS_LOOP_LABELS } from "./py-operators-loop-texts";
 
 const DUR = 12;
 const CYAN = "var(--net-cyan)";
@@ -35,27 +37,6 @@ const ROUNDS = [
 ];
 
 const GATE = { x: 240, y: 140 };
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  theMachine: string;
-  operands: string;
-  results: string;
-};
-
-export const PY_OPERATORS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    theMachine: "الآلة",
-    operands: "المعاملات",
-    results: "النتائج",
-  },
-  en: {
-    theMachine: "the machine",
-    operands: "operands",
-    results: "results",
-  },
-};
 
 export function PyOperatorsLoop({ lang }: AmbientSceneProps) {
   const L = PY_OPERATORS_LOOP_TEXTS[lang ?? "ar"];
@@ -170,8 +151,3 @@ export function PyOperatorsLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const PY_OPERATORS_LOOP_LABELS = {
-  ar: "آلة العمليات: معاملان يتدحرجان إليها والتروس تدور فتُقذف النتيجة — جمع فضرب فضلقة صحيحة",
-  en: "The operator machine: two operands roll in, the gear turns, the result pops out — plus, times, floor-divide",
-};

@@ -10,8 +10,10 @@
    ============================================================ */
 
 import React from "react";
+export { RB_PERCEPTION_LOOP_LABELS } from "./rb-perception-loop-texts";
 import { Amb, ALbl, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { RB_PERCEPTION_LOOP_TEXTS, RB_PERCEPTION_LOOP_LABELS } from "./rb-perception-loop-texts";
 
 const DUR = 11;
 const CYAN = "var(--net-cyan)";
@@ -25,23 +27,6 @@ const BASE = 208;
 /* beam sweep: the eye pivots at (240, 60), beam length 150,
    sweeping angle from -52° to +52° (from vertical) */
 const EYE = { x: 240, y: 56 };
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  fusedWorld: string;
-  scan: string;
-};
-
-export const RB_PERCEPTION_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    fusedWorld: "العالم المدمج",
-    scan: "مسح",
-  },
-  en: {
-    fusedWorld: "fused world",
-    scan: "scan",
-  },
-};
 
 export function RbPerceptionLoop({ lang }: AmbientSceneProps) {
   const L = RB_PERCEPTION_LOOP_TEXTS[lang ?? "ar"];
@@ -128,8 +113,3 @@ export function RbPerceptionLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const RB_PERCEPTION_LOOP_LABELS = {
-  ar: "شعاع استشعار يكنس المشهد يمينًا ويسارًا، فتضيء النقاط حيث يمر، بينما يبقى العالم المدمج ثابتًا يتنفس بهدوء",
-  en: "A sensing beam sweeps the scene back and forth, lighting points where it lands, while the fused world holds steady below",
-};

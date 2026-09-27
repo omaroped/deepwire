@@ -12,8 +12,10 @@
    ============================================================ */
 
 import React from "react";
+export { NAT_LOOP_LABELS } from "./nat-loop-texts";
 import { Amb, ALbl, AChip, PhaseDot, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { NAT_LOOP_LABELS, NAT_LOOP_T1 } from "./nat-loop-texts";
 
 const DUR = 12;
 
@@ -36,7 +38,7 @@ export function NatLoop(_: AmbientSceneProps) {
   const tablePulse1 = pulseAnim(OUT_PUB.start, 0.02, 0.1, 0.85);
   const tablePulse2 = pulseAnim(IN_PRIV.start, 0.02, 0.1, 0.85);
   return (
-    <Amb title="حزمة خاصة تصل البوابة فتنطلق عامة، والرد يعود بالعملية المعكوسة">
+    <Amb title={NAT_LOOP_T1}>
       {/* endpoints */}
       <AChip x={70} y={44} label="192.168.1.10" color={CYAN} fontSize={12} />
       <AChip x={410} y={44} label="203.0.113.7" color={AMBER} fontSize={12} />
@@ -87,8 +89,3 @@ export function NatLoop(_: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const NAT_LOOP_LABELS = {
-  ar: "حزمة خاصة زرقاء تصل بوابة NAT فتنطلق برياقة عامة، والرد يعود بالعملية المعكوسة وينبض جدول الترجمة",
-  en: "A blue private packet reaches the NAT gate and departs public; the reply reverses it while the translation table pulses",
-};

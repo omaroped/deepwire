@@ -13,6 +13,7 @@
 import React from "react";
 import { Amb, ALbl, AChip, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { DR_ANATOMY_LOOP_LABELS } from "./dr-anatomy-loop-texts";
 
 const DUR = 12;
 
@@ -78,21 +79,6 @@ function DrAnatomyLoopBase({ labels }: { labels: Record<string, string> }) {
     </Amb>
   );
 }
-
-interface LoopLabels {
-  title: string;
-  frame: string;
-  prop: string;
-  power: string;
-  control: string;
-  comms: string;
-  whole: string;
-}
-
-export const DR_ANATOMY_LOOP_LABELS: Record<"ar" | "en", LoopLabels> = {
-  ar: { title: "أنظمة الطائرة الخمسة تضيء حول هيكلها واحدًا واحدًا", frame: "الهيكل", prop: "الدفع", power: "الطاقة", control: "التحكم", comms: "الاتصال", whole: "الطائرة كاملة" },
-  en: { title: "The five aircraft systems lighting around the airframe, one by one", frame: "Frame", prop: "Propulsion", power: "Power", control: "Control", comms: "Comms", whole: "The whole aircraft" },
-};
 
 export function DrAnatomyLoop({ labels, lang }: AmbientSceneProps) {
   const base = lang === "en" ? DR_ANATOMY_LOOP_LABELS.en : DR_ANATOMY_LOOP_LABELS.ar;

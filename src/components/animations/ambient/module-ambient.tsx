@@ -11,8 +11,13 @@
    ============================================================ */
 
 import React from "react";
+export { DRONES_AMBIENT_LABELS } from "./module-ambient-texts";
+export { PYTHON_AMBIENT_LABELS } from "./module-ambient-texts";
+export { ROBOTICS_AMBIENT_LABELS } from "./module-ambient-texts";
+export { NETWORKING_AMBIENT_LABELS } from "./module-ambient-texts";
 import { Amb, ALbl, Wire2, FlowDot, GlowNode, Timed } from "./shared";
 import type { AmbientSceneProps } from "../registry";
+import { NETWORKING_AMBIENT_LABELS, ROBOTICS_AMBIENT_LABELS, PYTHON_AMBIENT_LABELS, DRONES_AMBIENT_LABELS, MODULE_AMBIENT_T1, MODULE_AMBIENT_T2, MODULE_AMBIENT_T3, MODULE_AMBIENT_T4, MODULE_AMBIENT_T5, MODULE_AMBIENT_T6 } from "./module-ambient-texts";
 
 /* ---------- networking ---------- */
 
@@ -44,13 +49,8 @@ function NetworkingAmbientBase({ title, host1, host2 }: { title: string; host1: 
 }
 
 export function NetworkingAmbient(_: AmbientSceneProps) {
-  return <NetworkingAmbientBase title="حزم تعبر الشبكة بين جهازين عبر موجِّه" host1="جهاز" host2="خادم" />;
+  return <NetworkingAmbientBase title={MODULE_AMBIENT_T1} host1={MODULE_AMBIENT_T2} host2={MODULE_AMBIENT_T3} />;
 }
-
-export const NETWORKING_AMBIENT_LABELS = {
-  ar: "حزم البيانات تعبر الشبكة من الجهاز إلى الخادم عبر الموجِّه",
-  en: "Data packets crossing the network from device to server via the router",
-};
 
 /* ---------- robotics: FK chain ---------- */
 
@@ -143,13 +143,8 @@ function DimMarks() {
 }
 
 export function RoboticsAmbient(_: AmbientSceneProps) {
-  return <RoboticsAmbientBase title="ذراع مفصلية تنفذ دورة التقاط ووضع" />;
+  return <RoboticsAmbientBase title={MODULE_AMBIENT_T4} />;
 }
-
-export const ROBOTICS_AMBIENT_LABELS = {
-  ar: "ذراع مفصلية ثلاثية المفاصل تنفذ دورة التقاط والوضع بسلام",
-  en: "A three-joint arm running a smooth pick-and-place cycle",
-};
 
 /* ---------- python: evaluating lines ---------- */
 
@@ -205,13 +200,8 @@ function PythonAmbientBase({ title }: { title: string }) {
 }
 
 export function PythonAmbient(_: AmbientSceneProps) {
-  return <PythonAmbientBase title="أسطر برمجية تُنفَّذ سطرًا سطرًا" />;
+  return <PythonAmbientBase title={MODULE_AMBIENT_T5} />;
 }
-
-export const PYTHON_AMBIENT_LABELS = {
-  ar: "أسطر بايثون تُنفَّذ سطرًا سطرًا مع مؤشر تقييم متحرك",
-  en: "Python lines executing one by one under a moving evaluation caret",
-};
 
 /* ---------- drones: quad drifting with counter-rotating rotors ---------- */
 
@@ -275,10 +265,5 @@ function DronesAmbientBase({ title }: { title: string }) {
 }
 
 export function DronesAmbient(_: AmbientSceneProps) {
-  return <DronesAmbientBase title="كوادكوبتر يتحرك والمراوح تدور بمحاور متعاكسة" />;
+  return <DronesAmbientBase title={MODULE_AMBIENT_T6} />;
 }
-
-export const DRONES_AMBIENT_LABELS = {
-  ar: "كوادكوبتر يحوم والمراوح الأربع تدور — المتجاورتان متعاكستان قطريًّا",
-  en: "A hovering quadcopter — four rotors spinning, adjacent ones counter, diagonals matched",
-};

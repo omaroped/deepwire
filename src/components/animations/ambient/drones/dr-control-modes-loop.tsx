@@ -16,6 +16,7 @@
 import React from "react";
 import { Amb, ALbl, Timed, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { DR_CONTROL_MODES_LOOP_LABELS } from "./dr-control-modes-loop-texts";
 
 const DUR = 12;
 
@@ -89,15 +90,6 @@ function DrControlModesLoopBase({ labels }: { labels: Record<string, string> }) 
     </Amb>
   );
 }
-
-interface LoopLabels {
-  title: string;
-}
-
-export const DR_CONTROL_MODES_LOOP_LABELS: Record<"ar" | "en", LoopLabels> = {
-  ar: { title: "ثلاثة مصادر أوامر تتعاقب على الطائرة نفسها: الريموت والمحطة وكرت الأكواد" },
-  en: { title: "Three command sources take turns over one aircraft: remote, station, and code board" },
-};
 
 export function DrControlModesLoop({ labels, lang }: AmbientSceneProps) {
   const base = lang === "en" ? DR_CONTROL_MODES_LOOP_LABELS.en : DR_CONTROL_MODES_LOOP_LABELS.ar;

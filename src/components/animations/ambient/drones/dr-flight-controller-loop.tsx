@@ -15,6 +15,7 @@
 import React from "react";
 import { Amb, ALbl, GlowNode, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { DR_FLIGHT_CONTROLLER_LOOP_LABELS } from "./dr-flight-controller-loop-texts";
 
 const DUR = 12;
 
@@ -69,15 +70,6 @@ function DrFlightControllerLoopBase({ labels }: { labels: Record<string, string>
     </Amb>
   );
 }
-
-interface LoopLabels {
-  title: string;
-}
-
-export const DR_FLIGHT_CONTROLLER_LOOP_LABELS: Record<"ar" | "en", LoopLabels> = {
-  ar: { title: "حساسات تدور في مدارها حول عقل الطائرة وتنبض بقراءاتها نحوه" },
-  en: { title: "Sensors ride their orbit around the flight controller, pulsing readings inward" },
-};
 
 export function DrFlightControllerLoop({ labels, lang }: AmbientSceneProps) {
   const base = lang === "en" ? DR_FLIGHT_CONTROLLER_LOOP_LABELS.en : DR_FLIGHT_CONTROLLER_LOOP_LABELS.ar;

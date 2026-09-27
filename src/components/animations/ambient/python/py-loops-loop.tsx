@@ -11,16 +11,16 @@
    ============================================================ */
 
 import React from "react";
+export { PY_LOOPS_LOOP_LABELS } from "./py-loops-loop-texts";
 import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { BEADS, PY_LOOPS_LOOP_TEXTS, PY_LOOPS_LOOP_LABELS } from "./py-loops-loop-texts";
 
 const DUR = 12;
 const CYAN = "var(--net-cyan)";
 const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
-
-const BEADS = ["تمر", "قهوة", "هيل", "سكر", "زنجبيل"];
 const CHAIN_Y = 110;
 const X0 = 70;
 const STEP = 84;
@@ -33,30 +33,6 @@ function holdAnim(at: number, until: number): { values: string; keyTimes: string
   const vals = kts.map((t) => (t <= a || t >= u ? 0 : 1));
   return { values: vals.join(";"), keyTimes: kts.join(";") };
 }
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  item: string;
-  item2: string;
-  output: string;
-  oneBeadAt: string;
-};
-
-export const PY_LOOPS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    item: "العنصر",
-    item2: "العنصر:",
-    output: "الخرج:",
-    oneBeadAt: "حبة واحدة في كل مرة",
-  },
-  en: {
-    item: "item",
-    item2: "item:",
-    output: "output:",
-    oneBeadAt: "one bead at a time",
-  },
-};
 
 export function PyLoopsLoop({ lang }: AmbientSceneProps) {
   const L = PY_LOOPS_LOOP_TEXTS[lang ?? "ar"];
@@ -144,8 +120,3 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const PY_LOOPS_LOOP_LABELS = {
-  ar: "نافذة الحلقة تمشي على عقد المسبحة حبةً حبة — ولوحة العنصر والمخرجات تتبعانها خطوة بخطوة",
-  en: "The loop window walks the bead chain one bead at a time — the item panel and the output console follow it step for step",
-};

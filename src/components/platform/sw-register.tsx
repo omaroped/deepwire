@@ -19,6 +19,7 @@
    ============================================================ */
 
 import { useEffect } from "react";
+import { SW_REGISTER_T1, SW_REGISTER_T2 } from "./sw-register-texts";
 
 let sessionToastShown = false;
 
@@ -62,7 +63,7 @@ export function SwRegister() {
           next.addEventListener("statechange", () => {
             if (next.state === "installed" && navigator.serviceWorker.controller) {
               const controller = navigator.serviceWorker.controller;
-              showUpdateToast("تحديث جديد متاح — إعادة التحميل؟", () => {
+              showUpdateToast(SW_REGISTER_T1, () => {
                 controller?.postMessage({ type: "SKIP_WAITING" });
               });
             }
@@ -84,7 +85,7 @@ export function SwRegister() {
     if (process.env.NODE_ENV !== "production") return;
     /* S218 — chunk-load recovery: one reload offer per session */
     const offerReload = (what: string) => {
-      showUpdateToast("حدث خطأ في التحميل — إعادة المحاولة؟");
+      showUpdateToast(SW_REGISTER_T2);
     };
     const onError = (e: ErrorEvent) => {
       if (/ChunkLoadError|Loading chunk/i.test(e.message)) offerReload(e.message);

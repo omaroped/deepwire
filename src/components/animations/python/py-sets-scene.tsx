@@ -14,6 +14,7 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Note, Check } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { PySetsLabels } from "./py-sets-labels";
+import { PY_SETS_SCENE_X1 } from "./py-sets-scene-texts";
 
 const INTRO = { opacity: 0, y: 14 };
 const VISIBLE = { opacity: 1, y: 0 };
@@ -336,8 +337,7 @@ function StepRace({ labels: L }: { labels: PySetsLabels }) {
         {/* the scanner dot */}
         <motion.circle r={7} fill={DANGER} className="dw-glow-accent" initial={{ x: 0, opacity: 0 }} animate={{ x: [0, 484], opacity: [0, 1, 1, 0] }} transition={{ delay: 0.7, duration: 2.6, times: [0, 0.1, 0.9, 1], ease: "linear" }} cx={268} cy={220} />
         <Lbl x={580} y={258} size={12} fill={DANGER}>
-          O(n) — يفحص كل عنصر
-        </Lbl>
+          {PY_SETS_SCENE_X1}</Lbl>
       </motion.g>
 
       {/* the set lane (bottom) — one jump */}

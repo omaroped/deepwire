@@ -10,8 +10,10 @@
    ============================================================ */
 
 import React from "react";
+export { PY_FUNCTIONS_LOOP_LABELS } from "./py-functions-loop-texts";
 import { Amb, ALbl, pulseAnim, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { PY_FUNCTIONS_LOOP_TEXTS, PY_FUNCTIONS_LOOP_LABELS, PY_FUNCTIONS_LOOP_X1, PY_FUNCTIONS_LOOP_X2, PY_FUNCTIONS_LOOP_X3 } from "./py-functions-loop-texts";
 
 const DUR = 9;
 const CYAN = "var(--net-cyan)";
@@ -31,33 +33,6 @@ function holdAnim(at: number, until: number): { values: string; keyTimes: string
   const vals = kts.map((t) => (t <= a || t >= u ? 0 : 1));
   return { values: vals.join(";"), keyTimes: kts.join(";") };
 }
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  working: string;
-  frame: string;
-  call: string;
-  execute: string;
-  return: string;
-};
-
-export const PY_FUNCTIONS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    working: "يعمل",
-    frame: "الإطار",
-    call: "نداء",
-    execute: "تنفيذ",
-    return: "إرجاع",
-  },
-  en: {
-    working: "working",
-    frame: "frame",
-    call: "call",
-    execute: "execute",
-    return: "return",
-  },
-};
 
 export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
   const L = PY_FUNCTIONS_LOOP_TEXTS[lang ?? "ar"];
@@ -116,8 +91,7 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
           {L.frame}
         </ALbl>
         <ALbl x={M.x + 44} y={M.y + 10} size={12} fill={VIOLET}>
-          name = "سارة"
-        </ALbl>
+          {PY_FUNCTIONS_LOOP_X1}</ALbl>
       </g>
 
       {/* the argument dives in during the call phase */}
@@ -127,16 +101,14 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
           <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={`M 60 ${M.y} L ${M.x - W / 2 - 20} ${M.y}`} calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.04;0.3;1" />
         </circle>
         <ALbl x={60} y={M.y - 16} size={12} fill={GREEN}>
-          "سارة"
-        </ALbl>
+          {PY_FUNCTIONS_LOOP_X2}</ALbl>
       </g>
 
       {/* the result ribbon pops out during the return phase */}
       <g>
         <rect x={-40} y={-13} width={80} height={26} rx={8} fill="var(--card)" stroke={GREEN} strokeWidth={1.8} />
         <ALbl x={0} y={1} size={12} fill={GREEN}>
-          "أهلًا سارة"
-        </ALbl>
+          {PY_FUNCTIONS_LOOP_X3}</ALbl>
         <animate attributeName="opacity" values={`0;0;1;1;0;0`} keyTimes="0;0.62;0.68;0.88;0.92;1" dur={`${DUR}s`} repeatCount="indefinite" />
         <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={`M ${M.x + W / 2 + 8} ${M.y} L ${M.x + W / 2 + 82} ${M.y}`} calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.62;0.9;1" />
       </g>
@@ -163,8 +135,3 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const PY_FUNCTIONS_LOOP_LABELS = {
-  ar: "دورة النداء الكاملة: الوسيطة تدخل والإطار المحلي يتوهج والتروس تعمل ثم تخرج النتيجة — وتخمد الآلة",
-  en: "The full call cycle: the argument enters, the local frame glows, the gears turn, the result exits — and the machine idles",
-};

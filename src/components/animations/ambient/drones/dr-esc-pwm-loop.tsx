@@ -11,6 +11,7 @@
 import React from "react";
 import { Amb, ALbl, AChip, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { DR_ESC_PWM_LOOP_LABELS } from "./dr-esc-pwm-loop-texts";
 
 const DUR = 12;
 
@@ -66,15 +67,6 @@ function DrEscPwmLoopBase({ labels }: { labels: Record<string, string> }) {
     </Amb>
   );
 }
-
-interface LoopLabels {
-  title: string;
-}
-
-export const DR_ESC_PWM_LOOP_LABELS: Record<"ar" | "en", LoopLabels> = {
-  ar: { title: "نبضة PWM يتمدد عرضها فيدور المحرك أسرع" },
-  en: { title: "A PWM pulse widening as the motor spins faster" },
-};
 
 export function DrEscPwmLoop({ labels, lang }: AmbientSceneProps) {
   const base = lang === "en" ? DR_ESC_PWM_LOOP_LABELS.en : DR_ESC_PWM_LOOP_LABELS.ar;

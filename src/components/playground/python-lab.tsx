@@ -38,6 +38,7 @@ import { dict } from "@/lib/i18n/dictionaries";
 import type { Lang } from "@/lib/i18n/dictionaries";
 import type { LabComponentProps } from "@/lib/playground/types";
 import type { SandboxSpec } from "@/lib/sandbox/types";
+import { PYTHON_LAB_PROGRAM_LABEL } from "./python-lab-texts";
 import { useSandboxStore } from "@/stores/sandbox";
 import { getPythonRuntime, traceProgram, type TraceResult, type TraceStep, type StructureNode } from "@/lib/playground/python/runtime";
 import { PROGRAMS } from "@/lib/playground/python/programs";
@@ -61,7 +62,7 @@ const PYTHON_SPEC: SandboxSpec = {
     {
       id: "program",
       kind: "select",
-      label: { ar: "البرنامج", en: "Program" },
+      label: PYTHON_LAB_PROGRAM_LABEL,
       default: "vars",
       options: PROGRAMS.map((p) => ({ value: p.id, label: p.title })),
     },

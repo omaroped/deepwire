@@ -15,6 +15,7 @@ import { Scene, Lbl, Chip, Note, Check, Cross, useMeasuredTextWidth } from "../s
 import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyDictsLabels } from "./py-dicts-labels";
+import { PY_DICTS_SCENE_T1, PY_DICTS_SCENE_T2, PY_DICTS_SCENE_T3, PY_DICTS_SCENE_X4, PY_DICTS_SCENE_T5, PY_DICTS_SCENE_X6, PY_DICTS_SCENE_T7, PY_DICTS_SCENE_T8, PY_DICTS_SCENE_T9, PY_DICTS_SCENE_T10, PY_DICTS_SCENE_T11 } from "./py-dicts-scene-texts";
 
 const INTRO = { opacity: 0, y: 14 };
 const VISIBLE = { opacity: 1, y: 0 };
@@ -87,9 +88,9 @@ function StepCabinet({ labels: L }: { labels: PyDictsLabels }) {
         <Lbl x={276} y={170} size={13} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>user</tspan>
           <tspan fill="var(--ink-2)"> = {`{`}</tspan>
-          <CodeTspan text={'"الاسم"'} fill={GREEN} />
+          <CodeTspan text={PY_DICTS_SCENE_T1} fill={GREEN} />
           <tspan fill="var(--ink-2)">: </tspan>
-          <CodeTspan text={'"سارة"'} fill={CYAN} />
+          <CodeTspan text={PY_DICTS_SCENE_T2} fill={CYAN} />
           <tspan fill="var(--ink-2)">, …{`}`}</tspan>
         
             </Lbl>
@@ -97,11 +98,7 @@ function StepCabinet({ labels: L }: { labels: PyDictsLabels }) {
       </motion.g>
 
       {/* the cabinet */}
-      {[
-        { y: 250, k: "الاسم", v: '"سارة"' },
-        { y: 330, k: "المدينة", v: '"الرياض"' },
-        { y: 410, k: "العمر", v: "27" },
-      ].map((d, i) => (
+      {PY_DICTS_SCENE_T3.map((d, i) => (
         <motion.g key={d.k} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 + i * 0.25, ...EASE }}>
           <Drawer x={330} y={d.y} k={d.k} v={d.v} hot={i === 0} />
         </motion.g>
@@ -130,18 +127,14 @@ function StepJump({ labels: L }: { labels: PyDictsLabels }) {
         <g data-dw-code="true">
         <Lbl x={326} y={174} size={13.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>user</tspan>
-          <tspan fill={CYAN}>[&quot;المدينة&quot;]</tspan>
+          <tspan fill={CYAN}>{PY_DICTS_SCENE_X4}</tspan>
         
             </Lbl>
         </g>
       </motion.g>
 
       {/* the cabinet — only "المدينة" highlighted */}
-      {[
-        { y: 250, k: "الاسم", v: '"سارة"', hot: false },
-        { y: 330, k: "المدينة", v: '"الرياض"', hot: true },
-        { y: 410, k: "العمر", v: "27", hot: false },
-      ].map((d, i) => (
+      {PY_DICTS_SCENE_T5.map((d, i) => (
         <motion.g key={d.k} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 + i * 0.2, ...EASE }}>
           <Drawer x={420} y={d.y} k={d.k} v={d.v} hot={d.hot} w={240} />
         </motion.g>
@@ -182,7 +175,7 @@ function StepGet({ labels: L }: { labels: PyDictsLabels }) {
         <g data-dw-code="true">
         <Lbl x={290} y={233} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>user</tspan>
-          <tspan fill={CYAN}>[&quot;الهاتف&quot;]</tspan>
+          <tspan fill={CYAN}>{PY_DICTS_SCENE_X6}</tspan>
         
             </Lbl>
         </g>
@@ -206,7 +199,7 @@ function StepGet({ labels: L }: { labels: PyDictsLabels }) {
         <Lbl x={730} y={233} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>user</tspan>
           <tspan fill={CYAN}>.get(</tspan>
-          <CodeTspan text={'"الهاتف"'} fill={GREEN} />
+          <CodeTspan text={PY_DICTS_SCENE_T7} fill={GREEN} />
           <tspan fill={CYAN}>, </tspan>
           <CodeTspan text={'"—"'} fill={GREEN} />
           <tspan fill={CYAN}>)</tspan>
@@ -232,11 +225,7 @@ function StepGet({ labels: L }: { labels: PyDictsLabels }) {
 
 function StepOrder({ labels: L }: { labels: PyDictsLabels }) {
   /* three pairs, each stamped with its arrival number */
-  const pairs = [
-    { k: "الاسم", v: '"سارة"', n: 1 },
-    { k: "المدينة", v: '"الرياض"', n: 2 },
-    { k: "العمر", v: "27", n: 3 },
-  ];
+  const pairs = PY_DICTS_SCENE_T8;
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
@@ -251,11 +240,11 @@ function StepOrder({ labels: L }: { labels: PyDictsLabels }) {
         <Lbl x={246} y={170} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>user</tspan>
           <tspan fill="var(--ink-2)"> = {`{`} </tspan>
-          <CodeTspan text={'"الاسم"'} fill={GREEN} />
+          <CodeTspan text={PY_DICTS_SCENE_T9} fill={GREEN} />
           <tspan fill="var(--ink-2)">: …, </tspan>
-          <CodeTspan text={'"المدينة"'} fill={GREEN} />
+          <CodeTspan text={PY_DICTS_SCENE_T10} fill={GREEN} />
           <tspan fill="var(--ink-2)">: …, </tspan>
-          <CodeTspan text={'"العمر"'} fill={GREEN} />
+          <CodeTspan text={PY_DICTS_SCENE_T11} fill={GREEN} />
           <tspan fill="var(--ink-2)">: … {`}`}</tspan>
         
             </Lbl>

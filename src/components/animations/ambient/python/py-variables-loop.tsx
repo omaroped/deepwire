@@ -15,12 +15,13 @@
 import React from "react";
 import { Amb, ALbl, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { PY_VARIABLES_LOOP_LABELS, PY_VARIABLES_LOOP_T1 } from "./py-variables-loop-texts";
 
 const DUR = 10;
 
 export function PyVariablesLoop(_: AmbientSceneProps) {
   return (
-    <Amb title="قيم تُنشأ وتُستبدل داخل صناديق متغيرات مسماة">
+    <Amb title={PY_VARIABLES_LOOP_T1}>
       {/* box x */}
       <g>
         <rect x={90} y={92} width={110} height={64} rx={12} fill="var(--card)" stroke="var(--mod-python)" strokeWidth={1.8} />
@@ -96,8 +97,3 @@ export function PyVariablesLoop(_: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const PY_VARIABLES_LOOP_LABELS = {
-  ar: "قيمة تُسند إلى الصندوق x ثم تُستبدل، ثم يرتبط الاسم y بالقيمة نفسها",
-  en: "A value assigned to box x, replaced, then the name y bound to the same value",
-};

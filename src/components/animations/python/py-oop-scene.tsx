@@ -14,6 +14,7 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Note, Check } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { PyOopLabels } from "./py-oop-labels";
+import { PY_OOP_SCENE_X1, PY_OOP_SCENE_X2, PY_OOP_SCENE_X3, PY_OOP_SCENE_X4 } from "./py-oop-scene-texts";
 
 const INTRO = { opacity: 0, y: 14 };
 const VISIBLE = { opacity: 1, y: 0 };
@@ -143,7 +144,7 @@ function StepBirth({ labels: L }: { labels: PyOopLabels }) {
         <Lbl x={326} y={174} size={14} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>r1</tspan>
           <tspan fill="var(--ink-2)"> = Robot(</tspan>
-          <tspan fill={GREEN}>&quot;رفيق&quot;</tspan>
+          <tspan fill={GREEN}>{PY_OOP_SCENE_X1}</tspan>
           <tspan fill="var(--ink-2)">)</tspan>
         
             </Lbl>
@@ -185,9 +186,7 @@ function StepBirth({ labels: L }: { labels: PyOopLabels }) {
         {/* the filled card */}
         <rect x={600} y={314} width={200} height={34} rx={8} fill="var(--panel)" />
         <Lbl x={700} y={332} size={11.5} anchor="middle" fill={VIOLET}>
-          name = &quot;رفيق&quot;
-        
-            </Lbl>
+          {PY_OOP_SCENE_X2}</Lbl>
         <rect x={600} y={356} width={200} height={34} rx={8} fill="var(--panel)" />
         <Lbl x={700} y={374} size={11.5} anchor="middle" fill={VIOLET}>
           battery = 100
@@ -229,9 +228,7 @@ function StepCard({ labels: L }: { labels: PyOopLabels }) {
             {L.attributes}
           </Lbl>
           <Lbl x={205} y={244} size={11.5} anchor="middle" fill="var(--ink-2)">
-            name = &quot;رفيق&quot;
-          
-            </Lbl>
+            {PY_OOP_SCENE_X3}</Lbl>
           <Lbl x={205} y={270} size={11.5} anchor="middle" fill="var(--ink-2)">
             battery = 100
           
@@ -265,7 +262,7 @@ function StepCard({ labels: L }: { labels: PyOopLabels }) {
           <tspan fill={VIOLET}>r1</tspan>
           <tspan fill={CYAN}>.speak()</tspan>
           <tspan fill="var(--ink-2)"> → </tspan>
-          <tspan fill={GREEN}>&quot;أنا رفيق&quot;</tspan>
+          <tspan fill={GREEN}>{PY_OOP_SCENE_X4}</tspan>
         
             </Lbl>
         </g>

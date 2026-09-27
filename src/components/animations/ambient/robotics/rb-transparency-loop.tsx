@@ -11,8 +11,10 @@
    ============================================================ */
 
 import React from "react";
+export { RB_TRANSPARENCY_LOOP_LABELS } from "./rb-transparency-loop-texts";
 import { Amb, ALbl, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { RB_TRANSPARENCY_LOOP_TEXTS, RB_TRANSPARENCY_LOOP_LABELS } from "./rb-transparency-loop-texts";
 
 const DUR = 10;
 const CYAN = "var(--net-cyan)";
@@ -22,30 +24,6 @@ const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 
 const VEIL_Y = 140;
-
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror, picked once per mount.
-   Replaces the deleted ambText() helper; literals law enforced by eslint. */
-type LoopTexts = {
-  theSameShape: string;
-  theChannel: string;
-  fast: string;
-  stalling: string;
-};
-
-export const RB_TRANSPARENCY_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
-  ar: {
-    theSameShape: "الشكل نفسه",
-    theChannel: "القناة",
-    fast: "سريع",
-    stalling: "يتعثر",
-  },
-  en: {
-    theSameShape: "the same shape",
-    theChannel: "the channel",
-    fast: "fast",
-    stalling: "stalling",
-  },
-};
 
 export function RbTransparencyLoop({ lang }: AmbientSceneProps) {
   const L = RB_TRANSPARENCY_LOOP_TEXTS[lang ?? "ar"];
@@ -134,8 +112,3 @@ export function RbTransparencyLoop({ lang }: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const RB_TRANSPARENCY_LOOP_LABELS = {
-  ar: "استدعاءان متطابقان فوق الحجاب؛ تحته تعبر بايتاتُ البعيد قناةً تعمل ثم تتعثر — وهنا ينكشف الوعد",
-  en: "Two identical calls above the veil; beneath it the remote one's bytes cross a channel that works, then stutters — and the promise shows its limits",
-};

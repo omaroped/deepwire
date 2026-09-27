@@ -11,8 +11,10 @@
    ============================================================ */
 
 import React from "react";
+export { MAC_ADDRESS_LOOP_LABELS } from "./mac-address-loop-texts";
 import { Amb, ALbl, AChip, Timed, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { MAC_ADDRESS_LOOP_LABELS, MAC_ADDRESS_LOOP_T1, MAC_ADDRESS_LOOP_X2, MAC_ADDRESS_LOOP_X3 } from "./mac-address-loop-texts";
 
 const DUR = 12;
 
@@ -30,7 +32,7 @@ const DIV_X = START_X + 3 * BOX_W + 2 * GAP + GAP / 2; // 240
 
 export function MacAddressLoop(_: AmbientSceneProps) {
   return (
-    <Amb title="عنوان MAC يُختَم زوجًا زوجًا ثم ينقسم إلى نصف المصنِّع ونصف البطاقة">
+    <Amb title={MAC_ADDRESS_LOOP_T1}>
       <AChip x={120} y={44} label="48 bits" color="var(--net-amber)" fontSize={11.5} />
       <AChip x={356} y={44} label="IEEE OUI" color="var(--net-green)" fontSize={11.5} />
 
@@ -60,13 +62,11 @@ export function MacAddressLoop(_: AmbientSceneProps) {
         {/* maker bracket */}
         <path d={`M ${START_X} 166 L ${START_X} 158 L ${DIV_X - 14} 158 L ${DIV_X - 14} 166`} fill="none" stroke="var(--net-green)" strokeWidth={1.8} />
         <ALbl x={(START_X + DIV_X - 14) / 2} y={184} size={11.5} fill="var(--net-green)">
-          OUI · المصنِّع
-        </ALbl>
+          {MAC_ADDRESS_LOOP_X2}</ALbl>
         {/* card bracket */}
         <path d={`M ${DIV_X + 14} 166 L ${DIV_X + 14} 158 L ${START_X + TOTAL_W} 158 L ${START_X + TOTAL_W} 166`} fill="none" stroke="var(--net-violet)" strokeWidth={1.8} />
         <ALbl x={(DIV_X + 14 + START_X + TOTAL_W) / 2} y={184} size={11.5} fill="var(--net-violet)">
-          رقم البطاقة
-        </ALbl>
+          {MAC_ADDRESS_LOOP_X3}</ALbl>
       </Timed>
 
       {/* subtle full-address pulse right after the last stamp */}
@@ -95,8 +95,3 @@ export function MacAddressLoop(_: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const MAC_ADDRESS_LOOP_LABELS = {
-  ar: "أزواج العنوان الستة تُختَم واحدًا بعد الآخر ثم ينقسم إلى نصف المصنِّع ونصف البطاقة",
-  en: "The six pairs stamp in one after another, then the address splits into maker half and card half",
-};

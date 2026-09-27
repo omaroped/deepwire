@@ -9,8 +9,10 @@
    ============================================================ */
 
 import React from "react";
+export { SUBNETTING_LOOP_LABELS } from "./subnetting-loop-texts";
 import { Amb, ALbl, AChip, Timed, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { SUBNETTING_LOOP_LABELS, SUBNETTING_LOOP_T1 } from "./subnetting-loop-texts";
 
 const DUR = 12;
 
@@ -32,7 +34,7 @@ export function SubnettingLoop(_: AmbientSceneProps) {
   const tick = pulseAnim(0.32, 0.02, 0.08, 0.9);
   const tick2 = pulseAnim(0.62, 0.02, 0.08, 0.9);
   return (
-    <Amb title="قناع الشبكة ينزلق من /24 إلى /26 فتنقسم مساحة العناوين إلى أربعة أحياء">
+    <Amb title={SUBNETTING_LOOP_T1}>
       <AChip x={90} y={40} label="/24 · 256" color="var(--ink-3)" fontSize={12} />
       <AChip x={392} y={40} label="/26" color="var(--net-green)" fontSize={12} />
 
@@ -123,8 +125,3 @@ export function SubnettingLoop(_: AmbientSceneProps) {
     </Amb>
   );
 }
-
-export const SUBNETTING_LOOP_LABELS = {
-  ar: "قناع /24 ينزلق إلى /26: تنقسم مساحة العناوين إلى شبكتين ثم أربع، وكل قسم 64 عنوانًا",
-  en: "A /24 mask slides to /26: the address space splits into two then four subnets of 64",
-};

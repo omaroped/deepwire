@@ -13,6 +13,7 @@
 import React from "react";
 import { Amb, ALbl, AChip, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { DR_BUILD_TO_FLY_LOOP_LABELS } from "./dr-build-to-fly-loop-texts";
 
 const DUR = 12;
 
@@ -91,20 +92,6 @@ function DrBuildToFlyLoopBase({ labels }: { labels: Record<string, string> }) {
     </Amb>
   );
 }
-
-interface LoopLabels {
-  title: string;
-  power: string;
-  prop: string;
-  control: string;
-  comms: string;
-  ready: string;
-}
-
-export const DR_BUILD_TO_FLY_LOOP_LABELS: Record<"ar" | "en", LoopLabels> = {
-  ar: { title: "الأنظمة تُبنى واحدًا واحدًا ثم تدور المراوح", power: "الطاقة", prop: "الدفع", control: "التحكم", comms: "الاتصال", ready: "جاهزة للإقلاع" },
-  en: { title: "Systems light up one by one, then the rotors spin", power: "Power", prop: "Prop", control: "Control", comms: "Comms", ready: "Ready for takeoff" },
-};
 
 export function DrBuildToFlyLoop({ labels, lang }: AmbientSceneProps) {
   const base = lang === "en" ? DR_BUILD_TO_FLY_LOOP_LABELS.en : DR_BUILD_TO_FLY_LOOP_LABELS.ar;

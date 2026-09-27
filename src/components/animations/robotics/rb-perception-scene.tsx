@@ -18,6 +18,7 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Note } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RbPerceptionLabels } from "./rb-perception-labels";
+import { RB_PERCEPTION_SCENE_T1 } from "./rb-perception-scene-texts";
 
 const INTRO = { opacity: 0, y: 14 };
 const VISIBLE = { opacity: 1, y: 0 };
@@ -176,7 +177,7 @@ function StepBlindness({ labels: L }: { labels: RbPerceptionLabels }) {
 
       {/* column headers */}
       <Lbl x={220} y={142} size={12} weight={700} fill="var(--ink-2)">
-        {L.camera === "camera" ? "eye" : "العين"}
+        {L.camera === "camera" ? "eye" : RB_PERCEPTION_SCENE_T1}
       </Lbl>
       <Lbl x={480} y={142} size={12} weight={700} fill={GREEN}>
         {L.power}

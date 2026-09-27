@@ -12,6 +12,7 @@
 import React from "react";
 import { Amb, ALbl, FlowDot, Timed, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { DR_FOUR_FORCES_LOOP_LABELS } from "./dr-four-forces-loop-texts";
 
 const DUR = 12;
 
@@ -87,19 +88,6 @@ function DrFourForcesLoopBase({ labels }: { labels: Record<string, string> }) {
     </Amb>
   );
 }
-
-interface LoopLabels {
-  title: string;
-  lift: string;
-  thrust: string;
-  weight: string;
-  drag: string;
-}
-
-export const DR_FOUR_FORCES_LOOP_LABELS: Record<"ar" | "en", LoopLabels> = {
-  ar: { title: "رفع يتنفس فوق جناح في مجرى هواء", lift: "الرفع", thrust: "الدفع", weight: "الوزن", drag: "السحب" },
-  en: { title: "A breathing lift over a wing in the airstream", lift: "Lift", thrust: "Thrust", weight: "Weight", drag: "Drag" },
-};
 
 export function DrFourForcesLoop({ labels, lang }: AmbientSceneProps) {
   const base = lang === "en" ? DR_FOUR_FORCES_LOOP_LABELS.en : DR_FOUR_FORCES_LOOP_LABELS.ar;

@@ -1,0 +1,1363 @@
+[
+  {
+    "rel": "src/components/animations/robotics/rb-industrial-scene.tsx",
+    "changed": true,
+    "companion": "rb-industrial-labels.ts",
+    "movedConsts": [
+      "RB_INDUSTRIAL_SCENE_LABELS"
+    ],
+    "movedTypes": [
+      "RbIndustrialLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/robotics/rb-origins-scene.tsx",
+    "changed": true,
+    "companion": "rb-origins-labels.ts",
+    "movedConsts": [
+      "RB_ORIGINS_SCENE_LABELS"
+    ],
+    "movedTypes": [
+      "RbOriginsLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/networking/dns-scene.tsx",
+    "changed": true,
+    "companion": "dns-labels.ts",
+    "movedConsts": [
+      "DNS_SCENE_LABELS"
+    ],
+    "movedTypes": [
+      "DNSLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/python/py-dicts-scene.tsx",
+    "changed": true,
+    "companion": "py-dicts-scene-texts.ts",
+    "movedConsts": [],
+    "movedTypes": [],
+    "extracts": 11,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/layout/layout-specimen.tsx",
+    "changed": true,
+    "companion": "layout-specimen-texts.ts",
+    "movedConsts": [
+      "L"
+    ],
+    "movedTypes": [],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/python/py-lists-scene.tsx",
+    "changed": true,
+    "companion": "py-lists-scene-texts.ts",
+    "movedConsts": [
+      "FRUITS"
+    ],
+    "movedTypes": [],
+    "extracts": 10,
+    "leftovers": [
+      {
+        "line": 201,
+        "why": "template with non-data holes"
+      },
+      {
+        "line": 204,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 216,
+        "why": "template with non-data holes"
+      }
+    ]
+  },
+  {
+    "rel": "src/app/layout.tsx",
+    "changed": false,
+    "leftovers": [
+      {
+        "line": 60,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 60,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 60,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 60,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 60,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 60,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 60,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 60,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 60,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 60,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 60,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 60,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 60,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 60,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 60,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 60,
+        "why": "impure maximal ancestor"
+      }
+    ]
+  },
+  {
+    "rel": "src/components/animations/networking/ip-address-scene.tsx",
+    "changed": true,
+    "companion": "ip-address-labels.ts",
+    "movedConsts": [
+      "IP_ADDRESS_SCENE_LABELS"
+    ],
+    "movedTypes": [
+      "SceneLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/networking/tcp-udp-scene.tsx",
+    "changed": true,
+    "companion": "tcp-udp-labels.ts",
+    "movedConsts": [
+      "TCP_UDP_SCENE_LABELS"
+    ],
+    "movedTypes": [
+      "TcpUdpLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/python/py-variables-scene.tsx",
+    "changed": true,
+    "companion": "py-variables-scene-texts.ts",
+    "movedConsts": [
+      "PY_VARIABLES_SCENE_LABELS"
+    ],
+    "movedTypes": [
+      "PyVariablesLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/app/proto/phone/portrait-lists.tsx",
+    "changed": true,
+    "companion": "portrait-lists-texts.ts",
+    "movedConsts": [
+      "FRUITS"
+    ],
+    "movedTypes": [],
+    "extracts": 5,
+    "leftovers": [
+      {
+        "line": 277,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 294,
+        "why": "impure maximal ancestor"
+      }
+    ]
+  },
+  {
+    "rel": "src/components/animations/ambient/module-ambient.tsx",
+    "changed": true,
+    "companion": "module-ambient-texts.ts",
+    "movedConsts": [
+      "NETWORKING_AMBIENT_LABELS",
+      "ROBOTICS_AMBIENT_LABELS",
+      "PYTHON_AMBIENT_LABELS",
+      "DRONES_AMBIENT_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 6,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/python/py-loops-loop.tsx",
+    "changed": true,
+    "companion": "py-loops-loop-texts.ts",
+    "movedConsts": [
+      "BEADS",
+      "PY_LOOPS_LOOP_TEXTS",
+      "PY_LOOPS_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/python/py-functions-loop.tsx",
+    "changed": true,
+    "companion": "py-functions-loop-texts.ts",
+    "movedConsts": [
+      "PY_FUNCTIONS_LOOP_TEXTS",
+      "PY_FUNCTIONS_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 3,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/python/py-conditions-scene.tsx",
+    "changed": true,
+    "companion": "py-conditions-scene-texts.ts",
+    "movedConsts": [],
+    "movedTypes": [],
+    "extracts": 5,
+    "leftovers": [
+      {
+        "line": 132,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 134,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 265,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 267,
+        "why": "impure maximal ancestor"
+      }
+    ]
+  },
+  {
+    "rel": "src/components/animations/python/py-files-scene.tsx",
+    "changed": true,
+    "companion": "py-files-scene-texts.ts",
+    "movedConsts": [],
+    "movedTypes": [],
+    "extracts": 4,
+    "leftovers": [
+      {
+        "line": 184,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 184,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 184,
+        "why": "impure maximal ancestor"
+      }
+    ]
+  },
+  {
+    "rel": "src/components/animations/python/py-types-scene.tsx",
+    "changed": true,
+    "companion": "py-types-scene-texts.ts",
+    "movedConsts": [],
+    "movedTypes": [],
+    "extracts": 5,
+    "leftovers": []
+  },
+  {
+    "rel": "src/app/concept/[id]/page.tsx",
+    "changed": true,
+    "companion": "page-texts.ts",
+    "movedConsts": [],
+    "movedTypes": [],
+    "extracts": 6,
+    "leftovers": [
+      {
+        "line": 35,
+        "why": "template with non-data holes"
+      },
+      {
+        "line": 38,
+        "why": "impure maximal ancestor"
+      }
+    ]
+  },
+  {
+    "rel": "src/components/animations/ambient/robotics/rb-architectures-loop.tsx",
+    "changed": true,
+    "companion": "rb-architectures-loop-texts.ts",
+    "movedConsts": [
+      "RB_ARCHITECTURES_LOOP_TEXTS",
+      "RB_ARCHITECTURES_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": [
+      {
+        "line": 102,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 102,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 102,
+        "why": "impure maximal ancestor"
+      }
+    ]
+  },
+  {
+    "rel": "src/components/animations/python/py-functions-scene.tsx",
+    "changed": true,
+    "companion": "py-functions-scene-texts.ts",
+    "movedConsts": [],
+    "movedTypes": [],
+    "extracts": 8,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/python/py-loops-scene.tsx",
+    "changed": true,
+    "companion": "py-loops-scene-texts.ts",
+    "movedConsts": [
+      "WORDS"
+    ],
+    "movedTypes": [],
+    "extracts": 2,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/python/py-tuples-scene.tsx",
+    "changed": true,
+    "companion": "py-tuples-scene-texts.ts",
+    "movedConsts": [],
+    "movedTypes": [],
+    "extracts": 7,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/storyboards.tsx",
+    "changed": true,
+    "companion": "storyboards-texts.ts",
+    "movedConsts": [
+      "NETWORKING_STORY_LABELS",
+      "ROBOTICS_STORY_LABELS",
+      "PYTHON_STORY_LABELS",
+      "DRONES_STORY_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/playground/network-lab.tsx",
+    "changed": true,
+    "companion": "network-lab-texts.ts",
+    "movedConsts": [
+      "NETWORK_SPEC"
+    ],
+    "movedTypes": [],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/drones/dr-anatomy-loop.tsx",
+    "changed": true,
+    "companion": "dr-anatomy-loop-texts.ts",
+    "movedConsts": [
+      "DR_ANATOMY_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/drones/dr-battery-loop.tsx",
+    "changed": true,
+    "companion": "dr-battery-loop-texts.ts",
+    "movedConsts": [
+      "DR_BATTERY_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/python/py-dicts-loop.tsx",
+    "changed": true,
+    "companion": "py-dicts-loop-texts.ts",
+    "movedConsts": [
+      "DRAWERS",
+      "PY_DICTS_LOOP_TEXTS",
+      "PY_DICTS_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/python/py-lists-loop.tsx",
+    "changed": true,
+    "companion": "py-lists-loop-texts.ts",
+    "movedConsts": [
+      "BASE",
+      "NEW",
+      "PY_LISTS_LOOP_TEXTS",
+      "PY_LISTS_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/playground/robotics-lab.tsx",
+    "changed": false,
+    "leftovers": [
+      {
+        "line": 41,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 41,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 41,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 41,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 41,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 41,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 41,
+        "why": "impure maximal ancestor"
+      }
+    ]
+  },
+  {
+    "rel": "src/app/glyph-ruler/glyph-ruler-client.tsx",
+    "changed": true,
+    "companion": "glyph-ruler-client-texts.ts",
+    "movedConsts": [
+      "BLOCKS"
+    ],
+    "movedTypes": [],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/drones/dr-build-to-fly-loop.tsx",
+    "changed": true,
+    "companion": "dr-build-to-fly-loop-texts.ts",
+    "movedConsts": [
+      "DR_BUILD_TO_FLY_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/robotics/rb-service-loop.tsx",
+    "changed": true,
+    "companion": "rb-service-loop-texts.ts",
+    "movedConsts": [
+      "RB_SERVICE_LOOP_TEXTS",
+      "RB_SERVICE_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": [
+      {
+        "line": 29,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 29,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 29,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 29,
+        "why": "impure maximal ancestor"
+      }
+    ]
+  },
+  {
+    "rel": "src/components/platform/command-palette.tsx",
+    "changed": true,
+    "companion": "command-palette-texts.ts",
+    "movedConsts": [],
+    "movedTypes": [],
+    "extracts": 2,
+    "leftovers": [
+      {
+        "line": 223,
+        "why": "template with non-data holes"
+      },
+      {
+        "line": 230,
+        "why": "template with non-data holes"
+      },
+      {
+        "line": 237,
+        "why": "template with non-data holes"
+      },
+      {
+        "line": 244,
+        "why": "template with non-data holes"
+      }
+    ]
+  },
+  {
+    "rel": "src/app/offline/page.tsx",
+    "changed": true,
+    "companion": "page-texts.ts",
+    "movedConsts": [
+      "metadata"
+    ],
+    "movedTypes": [],
+    "extracts": 4,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/drones/dr-four-forces-loop.tsx",
+    "changed": true,
+    "companion": "dr-four-forces-loop-texts.ts",
+    "movedConsts": [
+      "DR_FOUR_FORCES_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/drones/dr-radio-link-loop.tsx",
+    "changed": true,
+    "companion": "dr-radio-link-loop-texts.ts",
+    "movedConsts": [
+      "DR_RADIO_LINK_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/drones/dr-sky-conditions-loop.tsx",
+    "changed": true,
+    "companion": "dr-sky-conditions-loop-texts.ts",
+    "movedConsts": [
+      "DR_SKY_CONDITIONS_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/python/py-files-loop.tsx",
+    "changed": true,
+    "companion": "py-files-loop-texts.ts",
+    "movedConsts": [
+      "LINES",
+      "PY_FILES_LOOP_TEXTS",
+      "PY_FILES_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/python/py-tuples-loop.tsx",
+    "changed": true,
+    "companion": "py-tuples-loop-texts.ts",
+    "movedConsts": [
+      "PY_TUPLES_LOOP_TEXTS",
+      "PY_TUPLES_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/python/py-types-loop.tsx",
+    "changed": true,
+    "companion": "py-types-loop-texts.ts",
+    "movedConsts": [
+      "PY_TYPES_LOOP_TEXTS",
+      "PY_TYPES_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/robotics/rb-laws-loop.tsx",
+    "changed": true,
+    "companion": "rb-laws-loop-texts.ts",
+    "movedConsts": [
+      "RB_LAWS_LOOP_TEXTS",
+      "RB_LAWS_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/robotics/rb-middleware-loop.tsx",
+    "changed": true,
+    "companion": "rb-middleware-loop-texts.ts",
+    "movedConsts": [
+      "RB_MIDDLEWARE_LOOP_TEXTS",
+      "RB_MIDDLEWARE_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/robotics/rb-questions-loop.tsx",
+    "changed": true,
+    "companion": "rb-questions-loop-texts.ts",
+    "movedConsts": [
+      "RB_QUESTIONS_LOOP_TEXTS",
+      "RB_QUESTIONS_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": [
+      {
+        "line": 32,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 32,
+        "why": "impure maximal ancestor"
+      },
+      {
+        "line": 32,
+        "why": "impure maximal ancestor"
+      }
+    ]
+  },
+  {
+    "rel": "src/components/animations/ambient/robotics/rb-scaling-loop.tsx",
+    "changed": true,
+    "companion": "rb-scaling-loop-texts.ts",
+    "movedConsts": [
+      "RB_SCALING_LOOP_TEXTS",
+      "RB_SCALING_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/robotics/rb-see-think-act-loop.tsx",
+    "changed": true,
+    "companion": "rb-see-think-act-loop-texts.ts",
+    "movedConsts": [
+      "RB_SEE_THINK_ACT_LOOP_TEXTS",
+      "RB_SEE_THINK_ACT_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/robotics/rb-transparency-loop.tsx",
+    "changed": true,
+    "companion": "rb-transparency-loop-texts.ts",
+    "movedConsts": [
+      "RB_TRANSPARENCY_LOOP_TEXTS",
+      "RB_TRANSPARENCY_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/drones/dr-flight-time-loop.tsx",
+    "changed": true,
+    "companion": "dr-flight-time-loop-texts.ts",
+    "movedConsts": [
+      "DR_FLIGHT_TIME_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/drones/dr-gcs-loop.tsx",
+    "changed": true,
+    "companion": "dr-gcs-loop-texts.ts",
+    "movedConsts": [
+      "DR_GCS_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/drones/dr-types-loop.tsx",
+    "changed": true,
+    "companion": "dr-types-loop-texts.ts",
+    "movedConsts": [
+      "DR_TYPES_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/networking/dns-loop.tsx",
+    "changed": true,
+    "companion": "dns-loop-texts.ts",
+    "movedConsts": [
+      "DNS_LOOP_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 3,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/networking/mac-address-loop.tsx",
+    "changed": true,
+    "companion": "mac-address-loop-texts.ts",
+    "movedConsts": [
+      "MAC_ADDRESS_LOOP_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 3,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/python/py-conditions-loop.tsx",
+    "changed": true,
+    "companion": "py-conditions-loop-texts.ts",
+    "movedConsts": [
+      "PY_CONDITIONS_LOOP_TEXTS",
+      "PY_CONDITIONS_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/python/py-operators-loop.tsx",
+    "changed": true,
+    "companion": "py-operators-loop-texts.ts",
+    "movedConsts": [
+      "PY_OPERATORS_LOOP_TEXTS",
+      "PY_OPERATORS_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/robotics/rb-localization-loop.tsx",
+    "changed": true,
+    "companion": "rb-localization-loop-texts.ts",
+    "movedConsts": [
+      "RB_LOCALIZATION_LOOP_TEXTS",
+      "RB_LOCALIZATION_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/robotics/rb-timeline-loop.tsx",
+    "changed": true,
+    "companion": "rb-timeline-loop-texts.ts",
+    "movedConsts": [
+      "RB_TIMELINE_LOOP_TEXTS",
+      "RB_TIMELINE_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/python/py-modules-scene.tsx",
+    "changed": true,
+    "companion": "py-modules-scene-texts.ts",
+    "movedConsts": [],
+    "movedTypes": [],
+    "extracts": 4,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/python/py-oop-scene.tsx",
+    "changed": true,
+    "companion": "py-oop-scene-texts.ts",
+    "movedConsts": [],
+    "movedTypes": [],
+    "extracts": 4,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/drones/dr-propulsion-choice-loop.tsx",
+    "changed": true,
+    "companion": "dr-propulsion-choice-loop-texts.ts",
+    "movedConsts": [
+      "DR_PROPULSION_CHOICE_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/networking/ip-address-loop.tsx",
+    "changed": true,
+    "companion": "ip-address-loop-texts.ts",
+    "movedConsts": [
+      "IP_ADDRESS_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/python/py-exceptions-loop.tsx",
+    "changed": true,
+    "companion": "py-exceptions-loop-texts.ts",
+    "movedConsts": [
+      "PY_EXCEPTIONS_LOOP_TEXTS",
+      "PY_EXCEPTIONS_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/python/py-modules-loop.tsx",
+    "changed": true,
+    "companion": "py-modules-loop-texts.ts",
+    "movedConsts": [
+      "PY_MODULES_LOOP_TEXTS",
+      "PY_MODULES_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/robotics/rb-distributed-loop.tsx",
+    "changed": true,
+    "companion": "rb-distributed-loop-texts.ts",
+    "movedConsts": [
+      "RB_DISTRIBUTED_LOOP_TEXTS",
+      "RB_DISTRIBUTED_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/robotics/rb-origins-loop.tsx",
+    "changed": true,
+    "companion": "rb-origins-loop-texts.ts",
+    "movedConsts": [
+      "RB_ORIGINS_LOOP_TEXTS",
+      "RB_ORIGINS_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 1,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/robotics/rb-perception-loop.tsx",
+    "changed": true,
+    "companion": "rb-perception-loop-texts.ts",
+    "movedConsts": [
+      "RB_PERCEPTION_LOOP_TEXTS",
+      "RB_PERCEPTION_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/python/py-exceptions-scene.tsx",
+    "changed": true,
+    "companion": "py-exceptions-scene-texts.ts",
+    "movedConsts": [],
+    "movedTypes": [],
+    "extracts": 3,
+    "leftovers": []
+  },
+  {
+    "rel": "src/app/error.tsx",
+    "changed": true,
+    "companion": "error-texts.ts",
+    "movedConsts": [],
+    "movedTypes": [],
+    "extracts": 2,
+    "leftovers": []
+  },
+  {
+    "rel": "src/app/global-error.tsx",
+    "changed": true,
+    "companion": "global-error-texts.ts",
+    "movedConsts": [],
+    "movedTypes": [],
+    "extracts": 2,
+    "leftovers": []
+  },
+  {
+    "rel": "src/app/not-found.tsx",
+    "changed": true,
+    "companion": "not-found-texts.ts",
+    "movedConsts": [],
+    "movedTypes": [],
+    "extracts": 2,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/drones/dr-brushless-loop.tsx",
+    "changed": true,
+    "companion": "dr-brushless-loop-texts.ts",
+    "movedConsts": [
+      "DR_BRUSHLESS_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/networking/dhcp-loop.tsx",
+    "changed": true,
+    "companion": "dhcp-loop-texts.ts",
+    "movedConsts": [
+      "DHCP_LOOP_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 1,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/networking/firewall-loop.tsx",
+    "changed": true,
+    "companion": "firewall-loop-texts.ts",
+    "movedConsts": [
+      "FIREWALL_LOOP_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 1,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/networking/http-https-loop.tsx",
+    "changed": true,
+    "companion": "http-https-loop-texts.ts",
+    "movedConsts": [
+      "HTTP_HTTPS_LOOP_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 1,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/networking/nat-loop.tsx",
+    "changed": true,
+    "companion": "nat-loop-texts.ts",
+    "movedConsts": [
+      "NAT_LOOP_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 1,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/networking/osi-loop.tsx",
+    "changed": true,
+    "companion": "osi-loop-texts.ts",
+    "movedConsts": [
+      "OSI_LOOP_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 1,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/networking/packets-loop.tsx",
+    "changed": true,
+    "companion": "packets-loop-texts.ts",
+    "movedConsts": [
+      "PACKETS_LOOP_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 1,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/networking/ports-loop.tsx",
+    "changed": true,
+    "companion": "ports-loop-texts.ts",
+    "movedConsts": [
+      "PORTS_LOOP_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 1,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/networking/router-switch-loop.tsx",
+    "changed": true,
+    "companion": "router-switch-loop-texts.ts",
+    "movedConsts": [
+      "ROUTER_SWITCH_LOOP_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 1,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/networking/subnetting-loop.tsx",
+    "changed": true,
+    "companion": "subnetting-loop-texts.ts",
+    "movedConsts": [
+      "SUBNETTING_LOOP_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 1,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/networking/tcp-udp-loop.tsx",
+    "changed": true,
+    "companion": "tcp-udp-loop-texts.ts",
+    "movedConsts": [
+      "TCP_UDP_LOOP_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 1,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/networking/tls-loop.tsx",
+    "changed": true,
+    "companion": "tls-loop-texts.ts",
+    "movedConsts": [
+      "TLS_LOOP_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 1,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/networking/vpn-loop.tsx",
+    "changed": true,
+    "companion": "vpn-loop-texts.ts",
+    "movedConsts": [
+      "VPN_LOOP_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 1,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/python/py-oop-loop.tsx",
+    "changed": true,
+    "companion": "py-oop-loop-texts.ts",
+    "movedConsts": [
+      "PY_OOP_LOOP_TEXTS",
+      "PY_OOP_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/python/py-variables-loop.tsx",
+    "changed": true,
+    "companion": "py-variables-loop-texts.ts",
+    "movedConsts": [
+      "PY_VARIABLES_LOOP_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 1,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/robotics/rb-cognition-loop.tsx",
+    "changed": true,
+    "companion": "rb-cognition-loop-texts.ts",
+    "movedConsts": [
+      "RB_COGNITION_LOOP_TEXTS",
+      "RB_COGNITION_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopTexts"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/robotics/rb-industrial-loop.tsx",
+    "changed": true,
+    "companion": "rb-industrial-loop-texts.ts",
+    "movedConsts": [
+      "RB_INDUSTRIAL_LOOP_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 1,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/platform/sw-register.tsx",
+    "changed": true,
+    "companion": "sw-register-texts.ts",
+    "movedConsts": [],
+    "movedTypes": [],
+    "extracts": 2,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/drones/dr-control-modes-loop.tsx",
+    "changed": true,
+    "companion": "dr-control-modes-loop-texts.ts",
+    "movedConsts": [
+      "DR_CONTROL_MODES_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/drones/dr-esc-pwm-loop.tsx",
+    "changed": true,
+    "companion": "dr-esc-pwm-loop-texts.ts",
+    "movedConsts": [
+      "DR_ESC_PWM_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/drones/dr-flight-controller-loop.tsx",
+    "changed": true,
+    "companion": "dr-flight-controller-loop-texts.ts",
+    "movedConsts": [
+      "DR_FLIGHT_CONTROLLER_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/drones/dr-power-grid-loop.tsx",
+    "changed": true,
+    "companion": "dr-power-grid-loop-texts.ts",
+    "movedConsts": [
+      "DR_POWER_GRID_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/drones/dr-quad-dynamics-loop.tsx",
+    "changed": true,
+    "companion": "dr-quad-dynamics-loop-texts.ts",
+    "movedConsts": [
+      "DR_QUAD_DYNAMICS_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/drones/dr-rc-chain-loop.tsx",
+    "changed": true,
+    "companion": "dr-rc-chain-loop-texts.ts",
+    "movedConsts": [
+      "DR_RC_CHAIN_LOOP_LABELS"
+    ],
+    "movedTypes": [
+      "LoopLabels"
+    ],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/ambient/python/py-sets-loop.tsx",
+    "changed": true,
+    "companion": "py-sets-loop-texts.ts",
+    "movedConsts": [
+      "PY_SETS_LOOP_LABELS"
+    ],
+    "movedTypes": [],
+    "extracts": 0,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/python/py-sets-scene.tsx",
+    "changed": true,
+    "companion": "py-sets-scene-texts.ts",
+    "movedConsts": [],
+    "movedTypes": [],
+    "extracts": 1,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/animations/robotics/rb-perception-scene.tsx",
+    "changed": true,
+    "companion": "rb-perception-scene-texts.ts",
+    "movedConsts": [],
+    "movedTypes": [],
+    "extracts": 1,
+    "leftovers": []
+  },
+  {
+    "rel": "src/components/playground/python-lab.tsx",
+    "changed": false,
+    "leftovers": [
+      {
+        "line": 58,
+        "why": "impure maximal ancestor"
+      }
+    ]
+  }
+]

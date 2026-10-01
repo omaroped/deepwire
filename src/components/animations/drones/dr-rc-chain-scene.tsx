@@ -62,22 +62,27 @@ export function DrRcChainScene({ step, labels }: GuidedSceneProps) {
 /* ---------- Step 1: the full chain, hand to motor ---------- */
 
 function StepChain({ labels }: { labels: Record<string, string> }) {
-  const escY = [185, 235, 285, 335];
+  /* P03-B1 — the whole diagram drops 56px and the callout note rises
+     to the top band: the note card (~136px tall when its two lines
+     wrap) used to be cut by the Tx glyph body and the first antenna
+     mast (VLM: callout clips the Tx · 6CH outline). New clearance:
+     note bottom ≈244 vs antenna tip 256 / body top 280. */
+  const escY = [241, 291, 341, 391];
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       {/* station 1 — the pilot's transmitter */}
-      <RcGlyph x={130} y={260} scale={1.5} stickL={{ x: 0.4, y: -0.3 }} stickR={{ x: -0.3, y: 0.4 }} />
-      <Lbl x={130} y={322} size={13.5} weight={700} fill="var(--ink-2)">
+      <RcGlyph x={130} y={316} scale={1.5} stickL={{ x: 0.4, y: -0.3 }} stickR={{ x: -0.3, y: 0.4 }} />
+      <Lbl x={130} y={378} size={13.5} weight={700} fill="var(--ink-2)">
         Tx · 6CH
       </Lbl>
 
       {/* station 2 — the air waves */}
-      <AntennaGlyph x={250} y={250} radiating={false} />
-      <AntennaGlyph x={368} y={250} radiating={false} flip />
+      <AntennaGlyph x={250} y={302} radiating={false} />
+      <AntennaGlyph x={368} y={302} radiating={false} flip />
       {[0, 1, 2].map((i) => (
         <path
           key={i}
-          d={`M 278 242 a 12 12 0 0 1 0 16 M 292 236 a 20 20 0 0 1 0 28 M 306 228 a 30 30 0 0 1 0 44`}
+          d={`M 278 298 a 12 12 0 0 1 0 16 M 292 292 a 20 20 0 0 1 0 28 M 306 284 a 30 30 0 0 1 0 44`}
           fill="none"
           stroke="var(--net-violet)"
           strokeWidth={1.8}
@@ -88,16 +93,16 @@ function StepChain({ labels }: { labels: Record<string, string> }) {
       ))}
 
       {/* stations 3 & 4 — receiver then flight controller */}
-      <Chip x={420} y={250} label="RC Rx" color={DR_ACCENT} fontSize={13.5} h={28} />
-      <rect x={500} y={226} width={80} height={48} rx={10} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={2} className="dw-elev" />
-      <Lbl x={540} y={251} size={15} weight={700} fill="var(--mod-drones-text)">
+      <Chip x={420} y={306} label="RC Rx" color={DR_ACCENT} fontSize={13.5} h={28} />
+      <rect x={500} y={282} width={80} height={48} rx={10} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={2} className="dw-elev" />
+      <Lbl x={540} y={307} size={15} weight={700} fill="var(--mod-drones-text)">
         FC
       </Lbl>
 
       {/* station 5 — the ESC column and its motors */}
       {escY.map((y, i) => (
         <g key={y}>
-          <Wire d={`M 580 250 C 600 250 612 ${y} 630 ${y}`} color="var(--net-violet)" width={1.6} />
+          <Wire d={`M 580 306 C 600 306 612 ${y} 630 ${y}`} color="var(--net-violet)" width={1.6} />
           <Chip x={655} y={y} label={`ESC${i + 1}`} color="var(--net-amber)" fontSize={13.5} h={24} w={58} />
           <Wire d={`M 678 ${y} L 744 ${y}`} color="var(--net-amber)" width={1.8} flow flowSpeed={2.2} />
           <Rotor x={765} y={y} r={13} dir={i % 2 === 0 ? 1 : -1} dur={1.5 + i * 0.2} color="var(--net-amber)" />
@@ -105,34 +110,34 @@ function StepChain({ labels }: { labels: Record<string, string> }) {
       ))}
 
       {/* the command dots ride the whole chain */}
-      <FlowDot path="M 178 255 C 230 252 320 250 388 250" dur={2.6} index={0} count={3} color="var(--net-violet)" r={3.4} trail />
-      <FlowDot path="M 178 255 C 230 252 320 250 388 250" dur={2.6} index={1} count={3} color="var(--net-violet)" r={3.4} trail />
-      <FlowDot path="M 178 255 C 230 252 320 250 388 250" dur={2.6} index={2} count={3} color="var(--net-violet)" r={3.4} trail />
-      <FlowDot path="M 455 250 L 498 250" dur={1.2} index={0} count={1} color="var(--net-violet)" r={3} />
+      <FlowDot path="M 178 311 C 230 308 320 306 388 306" dur={2.6} index={0} count={3} color="var(--net-violet)" r={3.4} trail />
+      <FlowDot path="M 178 311 C 230 308 320 306 388 306" dur={2.6} index={1} count={3} color="var(--net-violet)" r={3.4} trail />
+      <FlowDot path="M 178 311 C 230 308 320 306 388 306" dur={2.6} index={2} count={3} color="var(--net-violet)" r={3.4} trail />
+      <FlowDot path="M 455 306 L 498 306" dur={1.2} index={0} count={1} color="var(--net-violet)" r={3} />
 
       {/* the five numbered stations */}
       {[
-        [130, 380],
-        [309, 380],
-        [420, 380],
-        [540, 380],
-        [655, 380],
+        [130, 436],
+        [309, 436],
+        [420, 436],
+        [540, 436],
+        [655, 436],
       ].map(([x], i) => (
         <g key={x}>
-          <circle cx={x} cy={380} r={11} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.4} />
-          <Lbl x={x} y={380} size={13.5} weight={700} fill="var(--ink-3)">
+          <circle cx={x} cy={436} r={11} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.4} />
+          <Lbl x={x} y={436} size={13.5} weight={700} fill="var(--ink-3)">
             {`${i + 1}`}
           </Lbl>
         </g>
       ))}
-      <Lbl x={795} y={380} size={13.5} fill="var(--ink-3)">
+      <Lbl x={795} y={436} size={13.5} fill="var(--ink-3)">
         1→5
       </Lbl>
 
-      <Lbl x={430} y={430} size={13.5} fill="var(--ink-2)">
+      <Lbl x={430} y={486} size={13.5} fill="var(--ink-2)">
         {labels.chainHint}
       </Lbl>
-      <Note x={62} y={128} w={250} title={labels.chainTitle} lines={[labels.chainLine1, labels.chainLine2]} color={DR_ACCENT} size={13.5} />
+      <Note x={62} y={108} w={250} title={labels.chainTitle} lines={[labels.chainLine1, labels.chainLine2]} color={DR_ACCENT} size={13.5} />
     </motion.g>
   );
 }

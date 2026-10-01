@@ -109,8 +109,10 @@ export const FOCUS_RECTS: Record<string, Rect[]> = {
      pills widened, station medallions r11; rects frame the chain
      cores (k 2.55–2.60). */
   "dr-rc-chain": [
-    /* s1 chain: RC Rx + FC + the ESC/motor column */
-    { x: 380, y: 165, w: 360, h: 200 },
+    /* s1 chain: RC Rx + FC + the ESC/motor column
+       (P03-B1: the step-1 diagram dropped 56px to clear the callout
+       note — the rect tracks it; same w/h, k stays 2.56) */
+    { x: 380, y: 221, w: 360, h: 200 },
     /* s2 pairing: the dashed pair box + lock + link */
     { x: 140, y: 150, w: 360, h: 200 },
     /* s3 signals: encoder → FC + serial tag + PPM train */

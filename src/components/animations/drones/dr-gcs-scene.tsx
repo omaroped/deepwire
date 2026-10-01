@@ -91,8 +91,17 @@ function StepComponents({ labels }: { labels: Record<string, string> }) {
       {/* the aircraft, airborne, top left (rides the narration
          panel on phone — the desk pair owns the framed core) */}
       <QuadTop x={280} y={196} arm={42} motorSpeeds={[0.75, 0.75, 0.75, 0.75]} spin={false} />
-      {/* air telemetry unit, riding on the aircraft */}
-      <AntennaGlyph x={384} y={196} flip label={labels.tmAir} color="var(--net-violet)" />
+      {/* air telemetry unit, riding on the aircraft. P03-B1: the label
+          moved out of the glyph — AntennaGlyph paints a flip label at
+          (0,16), ON the downward mast, and the old spot also met the
+          dashed link's approach (VLM en-1440). The new anchor sits
+          below-right of the mast tip (384,224): the link curve stays
+          ≥11px above the text box, the quad rotors end at x=348, and
+          the s1 camera rect (top 254) clears the text bottom by 5px. */}
+      <AntennaGlyph x={384} y={196} flip color="var(--net-violet)" />
+      <Lbl x={442} y={242} size={13.5} weight={700} fill="var(--net-violet)">
+        {labels.tmAir}
+      </Lbl>
       {/* the laptop on the desk */}
       <g>
         <rect x={420} y={384} width={190} height={16} rx={4} fill="var(--ink-3)" opacity={0.7} />

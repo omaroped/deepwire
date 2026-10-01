@@ -17,14 +17,17 @@
       readouts (RPM · ALT · BAT …) whose values update with the
       current step: the course's soul is measurable numbers
       (KV, mAh, C, S, A, minutes).
-   4. ROTORS THAT TRULY SPIN — SMIL animateTransform with an
-      explicit CW/CCW direction, the module's signature motion.
+   4. ROTORS THAT TRULY SPIN — framer-motion rotation with an
+      explicit CW/CCW direction, the module's signature motion
+      (P03-B1: the kit is SMIL-free; guided motion is framer
+      everywhere, ambient loops keep the SMIL engine).
 
    Laws inherited from the platform:
    - colors via CSS variables through style/className only
    - labels horizontal, ≥12px, .svg-lbl per-glyph chain
    - one beat's DOM at a time (exclusive steps)
-   - SMIL inside loops; framer-motion for guided transitions
+   - framer-motion for ALL guided motion (kit included);
+     SMIL stays inside the ambient loops only
    ============================================================ */
 
 import React from "react";
@@ -194,7 +197,7 @@ export function GroundHatch({ y = 452, x1 = 60, x2 = SCENE_W - 60 }: { y?: numbe
 }
 
 /* ------------------------------------------------------------
-   Rotor — SMIL spin with an explicit direction (CW / CCW)
+   Rotor — continuous spin with an explicit direction (CW / CCW)
    The module's signature primitive: `dir` is the course law —
    adjacent motors counter-rotate, diagonals match.
    ------------------------------------------------------------ */
@@ -209,6 +212,7 @@ export function Rotor({
   color = DR_ACCENT,
   label,
   glow = false,
+  "data-motion-map": motionMap,
 }: {
   x: number;
   y: number;
@@ -222,26 +226,26 @@ export function Rotor({
   /** motor number, drawn as the course's numbered motors */
   label?: number;
   glow?: boolean;
+  /** P03-B1: the motion-map claim now reaches the DOM — it used to
+      be accepted by JSX data-* typing and silently dropped */
+  "data-motion-map"?: string;
 }) {
   const blades = r * 0.82;
   return (
-    <g transform={`translate(${x} ${y})`}>
+    <g transform={`translate(${x} ${y})`} data-motion-map={motionMap}>
       {glow ? <circle r={r * 1.25} fill="none" stroke={color} strokeWidth={1} opacity={0.35} /> : null}
       <circle r={r} fill="var(--card)" stroke={color} strokeWidth={1.6} className={glow ? "dw-glow-drones" : undefined} />
-      <g>
-        {spin ? (
-          <animateTransform
-            attributeName="transform"
-            type="rotate"
-            values={`0;${dir * 360}`}
-            keyTimes="0;1"
-            dur={`${dur}s`}
-            repeatCount="indefinite"
-          />
-        ) : null}
+      {/* was the SMIL spin element (values `0;${dir * 360}` dur={dur}s
+          indefinite) — same period and CW/CCW law, linear easing, and
+          the 0≡360 wrap makes the repeat seamless */}
+      <motion.g
+        animate={spin ? { rotate: dir * 360 } : undefined}
+        transition={spin ? { repeat: Infinity, duration: dur, ease: "linear" } : undefined}
+        style={{ transformOrigin: "0px 0px" }}
+      >
         <line x1={-blades} y1={0} x2={blades} y2={0} stroke={color} strokeWidth={2.6} strokeLinecap="round" opacity={0.85} />
         <line x1={0} y1={-blades} x2={0} y2={blades} stroke={color} strokeWidth={2.6} strokeLinecap="round" opacity={0.55} />
-      </g>
+      </motion.g>
       <circle r={r * 0.18} fill={color} opacity={0.9} />
       {/* direction glyph: arc arrow hinting CW or CCW */}
       <path
@@ -391,13 +395,13 @@ export function PlaneSide({
       <motion.g animate={{ rotate: elevon * 22 }} transition={DR_EASE} style={{ transformOrigin: "30px 1px" }}>
         <path d="M 30 -3 L 48 -3 L 52 4 L 32 4 Z" fill="var(--net-amber)" opacity={0.85} stroke="var(--net-amber)" strokeWidth={1.2} />
       </motion.g>
-      {/* propeller nose (electric tractor) */}
+      {/* propeller nose (electric tractor) — was SMIL rotate 0;360
+          dur=0.5s indefinite; framer loop, same period */}
       <g transform="translate(104 0)">
         <line x1={-4} y1={0} x2={4} y2={0} stroke={color} strokeWidth={2} />
-        <g>
-          <animateTransform attributeName="transform" type="rotate" values="0;360" keyTimes="0;1" dur="0.5s" repeatCount="indefinite" />
+        <motion.g animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.5, ease: "linear" }} style={{ transformOrigin: "0px 0px" }}>
           <line x1={0} y1={-14} x2={0} y2={14} stroke={color} strokeWidth={2.4} strokeLinecap="round" opacity={0.75} />
-        </g>
+        </motion.g>
       </g>
       {label ? (
         <Lbl x={0} y={44} size={13.5} fill="var(--ink-2)">
@@ -624,11 +628,14 @@ export function MotorGlyph({
 }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
-      {/* rotor bell (outer) — spins with its magnets */}
-      <g>
-        {spinning ? (
-          <animateTransform attributeName="transform" type="rotate" values="0;360" keyTimes="0;1" dur="1.1s" repeatCount="indefinite" />
-        ) : null}
+      {/* rotor bell (outer) — spins with its magnets; was SMIL rotate
+          0;360 dur=1.1s indefinite, gated on `spinning` — same gating
+          and period on the framer loop */}
+      <motion.g
+        animate={spinning ? { rotate: 360 } : undefined}
+        transition={spinning ? { repeat: Infinity, duration: 1.1, ease: "linear" } : undefined}
+        style={{ transformOrigin: "0px 0px" }}
+      >
         <circle r={34} fill="var(--card)" stroke={color} strokeWidth={2.2} className="dw-elev" />
         {/* magnets: 4 arcs on the bell */}
         {[0, 90, 180, 270].map((a) => (
@@ -642,7 +649,7 @@ export function MotorGlyph({
             transform={`rotate(${a})`}
           />
         ))}
-      </g>
+      </motion.g>
       {/* stator — windings in the core */}
       <circle r={20} fill="var(--panel)" stroke="var(--ink-2)" strokeWidth={1.4} />
       {[0, 60, 120, 180, 240, 300].map((a) => (
@@ -671,7 +678,7 @@ export function MotorGlyph({
 }
 
 /* ------------------------------------------------------------
-   AntennaGlyph — radiating antenna with SMIL ripples
+   AntennaGlyph — radiating antenna with breathing ripples
    ------------------------------------------------------------ */
 
 export function AntennaGlyph({
@@ -698,17 +705,18 @@ export function AntennaGlyph({
       {radiating ? (
         <g>
           {[0, 1, 2].map((i) => (
-            <path
+            <motion.path
               key={i}
               d={`M -10 ${-26 * dir} a 14 14 0 0 1 20 0`}
               fill="none"
               stroke={color}
               strokeWidth={1.6}
               transform={`translate(0 ${-i * 12 * dir - 6 * dir}) scale(1 ${1 + i * 0.35})`}
-              opacity={0.8}
-            >
-              <animate attributeName="opacity" values="0.8;0.2;0.8" dur={`${2.4 + i * 0.6}s`} repeatCount="indefinite" />
-            </path>
+              /* was the SMIL opacity pulse 0.8→0.2→0.8 dur={(2.4+i*0.6)s}
+                 indefinite — same keyframes/period, linear, seamless */
+              animate={{ opacity: [0.8, 0.2, 0.8] }}
+              transition={{ duration: 2.4 + i * 0.6, repeat: Infinity, ease: "linear" }}
+            />
           ))}
         </g>
       ) : null}

@@ -55,10 +55,17 @@ export function DrFlightTimeScene({ step, labels }: GuidedSceneProps) {
 /* ---------- Step 1: the law ---------- */
 
 function StepLaw({ labels }: { labels: Record<string, string> }) {
+  /* P03-B1 — the three cards sit on a non-overlapping symmetric grid
+     (was: notes at x=62/x=646 w=250 under a 480-wide card — both
+     notes cut ~73px into the law card, the VLM-flagged collision).
+     Columns: 32..272 · 296..664 · 688..928 — 24px gutters, the group
+     centered on 480, all inside 960×540; note bodies bumped to the
+     14px label floor. Heights grow downward and can never re-reach
+     the card (horizontal separation is total). */
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
-      <rect x={240} y={150} width={480} height={120} rx={16} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={2} className="dw-elev" />
-      <rect x={240} y={150} width={5} height={120} rx={2.5} fill={DR_ACCENT} />
+      <rect x={296} y={150} width={368} height={120} rx={16} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={2} className="dw-elev" />
+      <rect x={296} y={150} width={5} height={120} rx={2.5} fill={DR_ACCENT} />
       <Lbl x={480} y={190} size={17} weight={700} fill="var(--mod-drones-text)">
         {labels.lawName}
       </Lbl>
@@ -66,8 +73,8 @@ function StepLaw({ labels }: { labels: Record<string, string> }) {
         {"min = 60 × Ah ÷ A"}
       </Lbl>
       <Chip x={480} y={320} label="60 × (mAh ÷ 1000) ÷ A" color="var(--net-amber)" fontSize={14} h={32} />
-      <Note x={62} y={150} w={250} title={labels.lawTitle} lines={[labels.lawLine1, labels.lawLine2]} color={DR_ACCENT} />
-      <Note x={646} y={150} w={250} title={labels.lawVarsTitle} lines={[labels.lawVarsLine1, labels.lawVarsLine2]} color="var(--net-amber)" />
+      <Note x={32} y={150} w={240} title={labels.lawTitle} lines={[labels.lawLine1, labels.lawLine2]} color={DR_ACCENT} size={14} />
+      <Note x={688} y={150} w={240} title={labels.lawVarsTitle} lines={[labels.lawVarsLine1, labels.lawVarsLine2]} color="var(--net-amber)" size={14} />
     </motion.g>
   );
 }

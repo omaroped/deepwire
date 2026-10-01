@@ -43,9 +43,7 @@ function DrGcsLoopBase({ labels }: { labels: Record<string, string> }) {
         { x: 400, y: 130, t: 0.58 },
       ].map((wp, i) => (
         <g key={i}>
-          <circle cx={wp.x} cy={wp.y} r={7} fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={1.8}>
-            <animate attributeName="fill" values="var(--card);var(--card)" keyTimes="0;1" dur={`${DUR}s`} repeatCount="indefinite" />
-          </circle>
+          <circle cx={wp.x} cy={wp.y} r={7} fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={1.8} />
           <circle cx={wp.x} cy={wp.y} r={2.6} fill="var(--mod-drones)">
             {/* D-010: dots fade out with the route erase — born and buried inside the cycle */}
             <animate attributeName="opacity" values={`0;0;1;1;0`} keyTimes={`0;${Math.max(0.01, wp.t - 0.03)};${wp.t + 0.04};0.9;1`} dur={`${DUR}s`} repeatCount="indefinite" />

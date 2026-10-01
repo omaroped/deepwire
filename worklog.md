@@ -1494,3 +1494,25 @@ Work Log:
 
 Stage Summary:
 - P03 DISCOVER complete pending 2 VLM retries; BUILD enters with kit-conversion-first strategy
+---
+Task ID: P03-B1
+Agent: Protocol v4 worker (Drones build 1)
+Task: kit.tsx SMIL→framer conversion (4 glyphs, kit now SMIL-free) + 3 VLM desktop overlap fixes (flight-time ar+en, rc-chain ar, gcs en) + gcs-loop dead animate removal + Rotor data-motion-map consumption
+
+Work Log:
+- A. kit.tsx (1008L) — all 4 SMIL components converted to framer-motion, identical visual semantics, props unchanged:
+  · Rotor :233 `animateTransform values 0;dir*360 dur={dur}s indefinite` → motion.g `animate={spin?{rotate:dir*360}}` `transition={repeat:Infinity,duration:dur,ease:"linear"}` transformOrigin 0 0 (same CW/CCW law, same period, 0≡360 seamless wrap); NEW optional `"data-motion-map"` prop forwarded to the root `<g data-motion-map>` — the battery-scene:339 claim `brand-rotor:chemistry-choice` used to be accepted by JSX data-* typing and silently dropped, now it reaches the DOM (call site unchanged, motion-map gate claim intact)
+  · PlaneSide propeller :398 `0;360 dur=0.5s` → motion.g rotate 360, repeat Infinity, duration 0.5, linear
+  · MotorGlyph bell :630 `0;360 dur=1.1s` gated on `spinning` → motion.g same gating, duration 1.1, linear
+  · AntennaGlyph ripples :710 ×3 `animate opacity 0.8;0.2;0.8 dur=2.4+i*0.6s indefinite` → motion.path `animate={{opacity:[0.8,0.2,0.8]}}` duration 2.4+i*0.6, repeat Infinity, linear (first==last keyframe, seamless)
+  · Header law comment updated: "framer-motion for ALL guided motion (kit included); SMIL stays inside the ambient loops only" (was the self-contradicting "SMIL inside loops; framer-motion for guided"); registry self-check still truthful (all 4 segments match motion.* — Rotor stays prop:spin@true)
+- B1. dr-flight-time-scene.tsx StepLaw three-card grid: law card 240..720 + notes 62..312/646..896 (both notes cut ~73px into the card — the VLM ar+en overlap) → non-overlapping symmetric grid 32..272 · 296..664 · 688..928 (24px gutters, group centered on 480, in 960×540); note bodies bumped 13→14px (label floor); formula chip stays centered under the card
+- B2. dr-rc-chain-scene.tsx StepChain: whole diagram dropped +56px (escY 185/235/285/335→241/291/341/391, Tx glyph 260→316, antennas 250→302, waves/Rx/FC/FlowDots/medallions 380→436/hint 430→486) and callout note 128→108: note bottom ≈244 now clears the Tx antenna tip (256) and body (280) — was cutting the violet Tx·6CH outline + first antenna mast (VLM ar); RTL note anchoring untouched (Note's internal rtl textX/barX law handles it). focus-rects.ts s1 rect tracks: y 165→221 (same w/h, k stays 2.56 ≥ 2.55)
+- B3. dr-gcs-scene.tsx StepComponents: `tmAir` label moved out of AntennaGlyph (flip label paints at local (0,16) = ON the downward mast AND on the dashed link's approach — VLM en) → separate Lbl at (442,242) below-right of the mast tip (384,224): link curve ≥11px above the box, quad rotors end x=348, s1 camera rect top 254 clears by 5px; same text (labels.tmAir), violet 700 like its ground twin
+- C. dr-gcs-loop.tsx:47 dead no-op `<animate fill var(--card);var(--card)>` removed (circle keeps its static base fill; ambient SMIL engine untouched otherwise)
+- Not done here (by design): scene-local SMIL tail (46 elements in 12 scenes — B2 scope per §2), radio-link's unflagged `flip label="AIR"` also sits on its mast (same AntennaGlyph geometry, pre-existing, not VLM-flagged — left for B2/SME to avoid changing kit visual semantics mid-conversion), SME-gated numbers untouched, no commits
+Stage Summary:
+- Gates: typecheck 0; lint 0 (0 errors, 29 warnings all tests/phase-h-smoke.mjs); test:lazy PASS; test:ci exit 0 (14/14 suites); scan-smil "0 FINDINGS"; `rg "animateMotion|animateTransform|<animate " kit.tsx` empty
+- gate-motion-map: 30 NEW findings byte-identical to clean HEAD (rb-origins/rb-perception, pre-existing drift) — zero drones findings added; motion-map ratchet strictly safer (kit SMIL removals)
+- Remaining SMIL in drones guided: 46 scene-local elements in 12 scenes (flight-controller 9, gcs 8, radio-link 8, brushless 4, control-modes 4, build-to-fly 3, esc-pwm/types/power-grid/rc-chain 2, anatomy/battery 1) — kit 0; B2 consumes the §2 list
+- Files: 6 (kit.tsx, flight-time/rc-chain/gcs scenes, gcs-loop, focus-rects.ts); recapture of the 3 overlap concepts recommended before the BUILD gate

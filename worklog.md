@@ -1321,3 +1321,19 @@ Work Log:
 Stage Summary:
 - Q5.4 DONE — the literals law fully enforced: components render by reference; Arabic prose lives only in catalog/labels/trees/content
 - Next: Q5.5 (locale in URL /ar, /en; server-rendered lang/dir; hreflang; redirects)
+
+---
+Task ID: MAINT-1 (relogged)
+Agent: Super Z (main)
+Task: VM cleanup + Phase-1 parallel fleet infrastructure (session restart rolled back the original entries; relogged)
+
+Work Log:
+- VM cleaned (~8.3G: browser binaries, pkg caches, /tmp dupes, venv dead weight); core python toolchain kept & verified
+- Session restart rolled workspace to HEAD 79a9830 — uncommitted tooling lost; sweep-capture.mjs rebuilt (commit it this time)
+- NEW EXECUTION MODEL (user directive): 20-phase master plan, each phase = waves of parallel subagents; start 5/wave, ramp +1-2 while stable, keep safety margin (20-at-once crashed the platform)
+- Phase P01 = Robotics sweep: 15 guided scenes (AG01-15) + 15 ambient loops in 5 triplets (AG16-20); capture+VLM+fix+rewrite workflow
+- Tooling: scripts/sweep-capture.mjs (6 shots/concept), scripts/vlm-review.mjs (existing brutal-critic VLM)
+
+Stage Summary:
+- P01 Wave 1 launching: AG01-AG05 (origins, laws, architectures, perception, localization guided scenes)
+- Laws all agents must hold: no prose literals in .tsx (Q5.4), CSS-var colors, 960x540/480x270 stages, no SMIL, no commits by agents

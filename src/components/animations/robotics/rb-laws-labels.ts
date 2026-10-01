@@ -7,6 +7,7 @@ export interface RbLawsLabels {
   /* step 1 — the story before the machine */
   storyHint: string;
   magazine: string;
+  magazineTitle: string;
   coverDate: string;
   openPage: string;
   storyTitle: string;
@@ -44,7 +45,7 @@ export interface RbLawsLabels {
   cobot: string;
   forceGauge: string;
   limit: string;
-  measured: string;
+  measuredN: string;
   isoTs: string;
   engineered: string;
 }
@@ -54,6 +55,7 @@ export const RB_LAWS_SCENE_LABELS: Record<"ar" | "en", RbLawsLabels> = {
     title: "القوانين الثلاثة للروبوتات",
     storyHint: "قبل أي روبوت حقيقي بعشرين عامًا — وُلدت القوانين على ورق مجلة",
     magazine: "غلاف المجلة",
+    magazineTitle: "Astounding",
     coverDate: "مارس 1942",
     openPage: "الصفحة المفتوحة",
     storyTitle: "Runaround",
@@ -87,7 +89,7 @@ export const RB_LAWS_SCENE_LABELS: Record<"ar" | "en", RbLawsLabels> = {
     cobot: "ذراع تعاونية",
     forceGauge: "مقياس القوة",
     limit: "الحد الأقصى",
-    measured: "المقاسة الآن",
+    measuredN: "المقاسة الآن · 42 N",
     isoTs: "ISO/TS 15066",
     engineered: "السلامة هندسة تُبنى داخل الآلة، لا قانون يُتلى عليها",
   },
@@ -95,6 +97,7 @@ export const RB_LAWS_SCENE_LABELS: Record<"ar" | "en", RbLawsLabels> = {
     title: "The Three Laws of Robotics",
     storyHint: "Twenty years before any real robot — the laws were born on pulp paper",
     magazine: "the magazine cover",
+    magazineTitle: "Astounding",
     coverDate: "MARCH 1942",
     openPage: "the open page",
     storyTitle: "Runaround",
@@ -128,7 +131,7 @@ export const RB_LAWS_SCENE_LABELS: Record<"ar" | "en", RbLawsLabels> = {
     cobot: "collaborative arm",
     forceGauge: "force gauge",
     limit: "the limit",
-    measured: "measured now",
+    measuredN: "measured now · 42 N",
     isoTs: "ISO/TS 15066",
     engineered: "Safety is engineering built into the machine — not a law recited to it",
   },

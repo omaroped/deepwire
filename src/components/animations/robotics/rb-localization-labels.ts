@@ -1,5 +1,8 @@
 /* ============================================================
    M54 — rb-localization scene labels (bilingual contract)
+   P01-AG05: every visible string lives here — including the
+   numeric readouts (encoder spec, GPS accuracy, pose triple) —
+   so the .tsx carries geometry only, zero text literals.
    ============================================================ */
 
 export interface RbLocalizationLabels {
@@ -9,6 +12,9 @@ export interface RbLocalizationLabels {
   unknownCorridor: string;
   s2Hint: string;
   encoders: string;
+  encoderTick: string;
+  encoderAcc: string;
+  gate: string;
   odometryTrail: string;
   drift: string;
   s3Hint: string;
@@ -16,6 +22,7 @@ export interface RbLocalizationLabels {
   indoors: string;
   roofBlocks: string;
   errorExplodes: string;
+  gpsAccuracy: string;
   s4Hint: string;
   motionScatters: string;
   sensingWeighs: string;
@@ -26,6 +33,8 @@ export interface RbLocalizationLabels {
   scanIn: string;
   poseOut: string;
   liveEstimate: string;
+  poseReadout: string;
+  truthPath: string;
 }
 
 export const RB_LOCALIZATION_SCENE_LABELS: Record<"ar" | "en", RbLocalizationLabels> = {
@@ -36,6 +45,9 @@ export const RB_LOCALIZATION_SCENE_LABELS: Record<"ar" | "en", RbLocalizationLab
     unknownCorridor: "الممر المجهول",
     s2Hint: "العدّ يبدأ من البوابة: مقاييس الدوران تحصي كل دورة — والانحراف يتراكم",
     encoders: "مقاييس الدوران",
+    encoderTick: "360° لكل نبضة",
+    encoderAcc: "±0.1% / م",
+    gate: "البوابة",
     odometryTrail: "مسار العدّ",
     drift: "الانحراف يتراكم",
     s3Hint: "في الهواء الطلق تحدد الأقمار الموضع — والسقف يحجبها داخل المبنى",
@@ -43,6 +55,7 @@ export const RB_LOCALIZATION_SCENE_LABELS: Record<"ar" | "en", RbLocalizationLab
     indoors: "داخل المبنى",
     roofBlocks: "السقف يحجب الأقمار",
     errorExplodes: "الخطأ ينفجر",
+    gpsAccuracy: "±3 م",
     s4Hint: "سحابة الجسيمات: الحركة تبعثرها، والمسح يزنها — فتتقارب نحو الحقيقة",
     motionScatters: "الحركة تبعثر",
     sensingWeighs: "المسح يزن ويقرب",
@@ -53,6 +66,8 @@ export const RB_LOCALIZATION_SCENE_LABELS: Record<"ar" | "en", RbLocalizationLab
     scanIn: "مسح الليزر",
     poseOut: "تقدير الموضع",
     liveEstimate: "التقدير الحي",
+    poseReadout: "x 4.2 · y 7.8 · θ 12°",
+    truthPath: "المسار الحقيقي",
   },
   en: {
     title: "Localization",
@@ -61,6 +76,9 @@ export const RB_LOCALIZATION_SCENE_LABELS: Record<"ar" | "en", RbLocalizationLab
     unknownCorridor: "the unknown corridor",
     s2Hint: "counting starts at the gate: encoders tally every rotation — and drift accumulates",
     encoders: "the encoders",
+    encoderTick: "360° · tick",
+    encoderAcc: "±0.1% / m",
+    gate: "the gate",
     odometryTrail: "the odometry trail",
     drift: "drift accumulates",
     s3Hint: "outdoors the satellites fix the pose — indoors the roof swallows their signal",
@@ -68,6 +86,7 @@ export const RB_LOCALIZATION_SCENE_LABELS: Record<"ar" | "en", RbLocalizationLab
     indoors: "indoors",
     roofBlocks: "the roof blocks the satellites",
     errorExplodes: "the error explodes",
+    gpsAccuracy: "±3 m",
     s4Hint: "the particle cloud: motion scatters it, sensing weighs it — it converges on the truth",
     motionScatters: "motion scatters",
     sensingWeighs: "sensing weighs and pulls",
@@ -78,5 +97,7 @@ export const RB_LOCALIZATION_SCENE_LABELS: Record<"ar" | "en", RbLocalizationLab
     scanIn: "the laser scan",
     poseOut: "the pose estimate",
     liveEstimate: "the live estimate",
+    poseReadout: "x 4.2 · y 7.8 · θ 12°",
+    truthPath: "the true path",
   },
 };

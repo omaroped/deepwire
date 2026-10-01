@@ -1337,3 +1337,53 @@ Work Log:
 Stage Summary:
 - P01 Wave 1 launching: AG01-AG05 (origins, laws, architectures, perception, localization guided scenes)
 - Laws all agents must hold: no prose literals in .tsx (Q5.4), CSS-var colors, 960x540/480x270 stages, no SMIL, no commits by agents
+---
+Task ID: P01-W1
+Agent: Protocol v4 worker (DISCOVER)
+Task: Element inventory for UI/UX — enumerate routes + every element with code-verified states; produce docs/plan/element-inventory.md (DOCS task, no component code touched)
+
+Work Log:
+- Read worklog tail + docs/plan/ULTIMATE-VERSION.md; route census from src/app/** (7 routes + 4 boundaries + layout)
+- Per-page element inventory built by reading the actual component code: page.tsx, layout.tsx, concept/[id], audit, proto/phone, glyph-ruler, offline, loading/error/global-error/not-found, header, hero, journey, footer, concept-overlay, terminal-frame, camera-stage, focus-camera, sandbox-panel, deep-dive, quiz-panel, tutor-panel, lab-shell/surface, command-palette, glossary-dialog, analytics-dashboard, feedback-widget, terms-banner, pause-control, sw-register, ui/switch
+- Deliverable: docs/plan/element-inventory.md — 153 numbered element rows (≈80 interactive / 73 static+group), per-page tables with file:line citations, states marked "missing" where absent in code (never assumed)
+
+Element count: 153 rows; 11 overlay surfaces; worst-10 ranked upgrade list included
+
+Top findings:
+- Theme-law violations: ui/switch.tsx (bg-primary + dark: variants, banned), offline/page.tsx (fully hard-coded paper hexes + system-ui), feedback-widget #B3452F literal
+- Accessibility gaps: concept overlay/lab/analytics claim focus-trap in comments but none exists (only Radix dialogs trap); quiz ordering aria-labels "up"/"down" are EN literals; SW toast ↻ button has no aria-label
+- Motion gap: hero LiveTerminal JS typing loop ignores data-paused and prefers-reduced-motion (SMIL/CSS are covered)
+- Duplication: 5 hand-rolled progress/ring primitives; 4 near-identical nav callbacks in page.tsx; MODULE_ICONS ×3; 3 modal idioms (Radix / framer overlay / hand-rolled); two FocusCamera copies
+- Release blockers spotted: TERMS_HASH placeholder "p1aceh0lder-d0tn0t-5h1p-bef0re-c0unse1" (terms-banner.tsx:28); /concept/[id] hard-codes dir=rtl + AR metadata (Q5.5 scope)
+- 7 files break the 400-line law (header 407, analytics-dashboard 457, quiz-panel 464, robotics-lab 489, camera-stage 563, python-lab 679, network-lab 770)
+
+Stage Summary:
+- P01-W1 DONE — element inventory live at docs/plan/element-inventory.md; DEFINE stage can now write per-element acceptance criteria against rows #1-153
+- No git commit, no gates run (per task law); next: P01-W2 lab workbench element detail (network/python/robotics), then animation inventory specs
+
+---
+Task ID: P01-W2
+Agent: Protocol v4 worker (animation specs, DISCOVER)
+Task: ANIMATION SPEC skeletons for the 15 Robotics guided scenes (docs task — no component code touched)
+
+Work Log:
+- Read worklog tail + docs/plan/ULTIMATE-VERSION.md; read guided/controls infrastructure (registry.tsx GuidedSceneProps, concept-overlay.tsx player, terminal-frame.tsx PlayerBar, usePlayer.ts) so every spec's "viewer controls" field is evidence-based, not assumed
+- For each of the 15 concepts read the trio scene+labels+content (rb-<id>-scene.tsx / rb-<id>-labels.ts / src/content/robotics/rb-<id>.ts; rb-perception also -scene-texts.ts) plus CONCEPT_SEEDS (seeds.ts:98-172) and quiz files for receipts
+- Wrote docs/plan/anim-specs/rb-<concept>.md ×15 (origins, laws, architectures, perception, localization, cognition, middleware, industrial, distributed, questions, scaling, see-think-act, service, timeline, transparency) with Protocol v4 C-ANIM fields: Concept · Learning goal · Misconception prevented · States & causal sequence (per-step tables with timing/causality from the step arrays and scene code) · Facts & numbers shown (every staged number with file:line + receipt cross-check) · Viewer controls · Quality gaps for the sweep phases
+- No repo facts/ dir exists: receipts = content records + quizzes; every number without one is marked UNVERIFIED. NO component code touched, no commits, no gates run
+
+Counts:
+- 15/15 specs written; 14/15 carry an explicit "GAP: needs SME" on the misconception field (perception's is asserted from its own verdict labels)
+- ~37 UNVERIFIED fact items across 15/15 specs; 2 concepts have NO quiz receipt at all (rb-origins, rb-industrial — robotics-a.ts starts at rb-laws, robotics-b.ts at rb-localization)
+- Invented/suspect numbers flagged for SME: 42 N + implicit 80 N limit (rb-laws), "360°·tick" wording (rb-localization), ±0.1%/m, ±3 m, 1.2–2.0 MB vs 28–44 KB, 3.2 s/9.8 s, msgs/sec 12, 5/50 Hz + 8 kHz, Unimate repeatability AR/EN divergence (±0.05 vs "tenth of an inch"), Mars-latency label/recipient conflict (round-trip ~20 min vs each-way ~20 min)
+
+Top 5 quality gaps (fed forward to sweep phases):
+1. SMIL LAW VIOLATION: 14 `animateMotion repeatCount="indefinite"` movers in guided scenes (rb-distributed ×10, rb-transparency ×2, rb-scaling ×2) — geometry via SMIL (laws B.2), never settles (D-022), invisible to the stepT-freeze audit; all three scenes predate the P01 rebuild (AG01–05 only)
+2. Narration overclaims vs staged motion (~14 instances, 9 concepts): "robots stream in / field divides" (distributed), "discovery server fix stands before you" + "local brokers layer" (scaling), "panels alternate" + "sources dance" (perception), "counter climbs" (service, timeline), "tick flows left-to-right" (cognition), "rate slows → collision" (see-think-act), "changing particle count" (localization) — SME protocol Q4 false-claims class
+3. Latin-script prose/data literals in .tsx that the Arabic-only AST rules (Q5.4) cannot see: "msgs/sec: 12", "node A/B" (scaling), "VS", "teleop" (service), "timer", "00:00" (distributed), "returns 42", "link", "read(\"/lidar\")", "TimeoutError" (transparency), "1961", "1999", "2002", "PCB", "1M+" (timeline), ["360°","±2 cm"] (questions), LaserScan/OccupancyGrid/Twist (middleware) — enforcement gap: extend no-inline-bilingual to a zero-prose-literals rule
+4. Dead weight from the Q5.4/codemod era: dead labels typedMessage (middleware), delivery (service), unimate (timeline), brokenPromise (transparency), tasksFlow (distributed); dead scene re-exports (origins:24, industrial:14); unused MiniRobot `dead` prop (distributed — meant for the "everyone frozen" beat); zero-radius circle (see-think-act:282); s5Hint rendered twice on stage (scaling, transparency)
+5. Structural/robustness: rb-timeline-scene.tsx 511 L (>400-line law); scene-local blank-stage clamp exists only in rb-laws (platform usePlayer −1 bug reported, shared fix pending); duplicate motion-token consts per file (INTRO/VISIBLE/EASE ×15) await Q6.1; systemic reduced-motion gap — stepT-driven teaching geometry is NOT gated by prefers-reduced-motion (MotionConfig gates framer entrances only), vs ULTIMATE-VERSION "reduced-motion static frames for everything"
+
+Stage Summary:
+- DISCOVER deliverable complete: 15/15 robotics guided scenes now have C-ANIM specs with line-level evidence; the specs double as the acceptance checklist for the Wave-3 scene elevations (AG06–AG15 rebuilds) and for the SME review pass
+- Next: VLM sweep + rebuild workers consume the Quality-gaps sections per concept; SME must adjudicate the flagged numbers (42 N, ±3 m, 360°/tick, Hz ladder) before they are staged again

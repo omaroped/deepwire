@@ -74,8 +74,13 @@ export function usePlayer(
 
   // keep index in range if steps array shrinks — render-time
   // adjustment (the sanctioned derived-state reset pattern)
-  const safeIndex = Math.min(stepIndex, memoSteps.length - 1);
-  if (safeIndex !== stepIndex) {
+  // P01 fix: with an EMPTY steps array (concept chunk still loading),
+  // `Math.min(stepIndex, -1)` persisted −1 into state and every
+  // `step === n` branch in the scene went false — blank stage. Never
+  // adjust while empty; hold the current index until steps arrive.
+  const safeIndex =
+    memoSteps.length > 0 ? Math.min(stepIndex, memoSteps.length - 1) : stepIndex;
+  if (safeIndex !== stepIndex && memoSteps.length > 0) {
     setStepIndex(safeIndex);
   }
 

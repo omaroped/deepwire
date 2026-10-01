@@ -14,6 +14,13 @@
       safety fence + separation distance + e-stop (ISO 10218)
    5. safety by engineering — cobot beside a worker, force
       gauge under the ISO/TS 15066 limit
+
+   P01-AG02 quality sweep: blank-stage guard (out-of-range
+   stepIndex renders the nearest step, never an empty canvas),
+   Law-3 arrow re-aimed OUTWARD (it duplicated Law 2's inward
+   direction), orbit/chip and note/e-stop collisions resolved,
+   arm seated on its pedestal, sensing halo moved onto the
+   wrist, prose literals moved to the labels contract.
    ============================================================ */
 
 import React from "react";
@@ -33,16 +40,26 @@ const DANGER = "var(--danger)";
 
 export function RbLawsScene({ step, stepT = 0, labels }: GuidedSceneProps<RbLawsLabels>) {
   const L = labels;
+  /* P01-AG02 blank-stage guard: the shared player can transiently
+     report stepIndex −1 (usePlayer clamps against an EMPTY steps
+     array while the concept chunk loads, then persists −1 into
+     state), which left every `step === n` branch false — a canvas
+     with nothing but the title. A guided scene must render the
+     NEAREST valid state, never a blank stage: clamp into the
+     authored 0..4 range. Scene-local defense; the platform-level
+     fix is reported to the wave coordinator (shared hook, not
+     owned by this agent). */
+  const s = Math.max(0, Math.min(step, 4));
   return (
     <Scene title={L.title} dwg="DWG RBT-02 · THREE LAWS 1942" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>
         {L.title}
       </Lbl>
-      {step === 0 ? <StepStory labels={L} /> : null}
-      {step === 1 ? <StepLadder labels={L} /> : null}
-      {step === 2 ? <StepLoophole labels={L} stepT={stepT} /> : null}
-      {step === 3 ? <StepReality labels={L} /> : null}
-      {step === 4 ? <StepCobot labels={L} /> : null}
+      {s === 0 ? <StepStory labels={L} /> : null}
+      {s === 1 ? <StepLadder labels={L} /> : null}
+      {s === 2 ? <StepLoophole labels={L} stepT={stepT} /> : null}
+      {s === 3 ? <StepReality labels={L} /> : null}
+      {s === 4 ? <StepCobot labels={L} /> : null}
     </Scene>
   );
 }
@@ -60,7 +77,7 @@ function StepStory({ labels: L }: { labels: RbLawsLabels }) {
       <motion.g initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={170} y={150} width={250} height={330} rx={10} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={2.2} />
         <Lbl x={295} y={188} size={19} weight={800} anchor="middle" fill="var(--stage-ink)">
-          Astounding
+          {L.magazineTitle}
         
             </Lbl>
         <line x1={196} y1={204} x2={394} y2={204} stroke="var(--ink-3)" strokeWidth={1.2} />
@@ -101,10 +118,12 @@ function StepStory({ labels: L }: { labels: RbLawsLabels }) {
         </Lbl>
       </motion.g>
 
-      {/* light beam from cover to page */}
+      {/* light beam from cover to page — label parked in the gutter
+          BELOW the whole curve (the beam passes through y≈306 at the
+          old x=480 position and clipped the text) */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.5 }}>
         <path d="M 420 330 C 470 300 490 260 528 234" fill="none" stroke={ACC} strokeWidth={1.6} strokeDasharray="5 6" />
-        <Lbl x={480} y={310} size={12} fill="var(--ink-2)">
+        <Lbl x={475} y={352} size={12} fill="var(--ink-2)">
           {L.dateGlow}
         </Lbl>
       </motion.g>
@@ -160,10 +179,11 @@ function StepLadder({ labels: L }: { labels: RbLawsLabels }) {
 
 function StepLoophole({ labels: L, stepT }: { labels: RbLawsLabels; stepT: number }) {
   const cx = 480;
-  const cy = 350;
+  const cy = 344; /* orbit bottom (484) must clear the balance chip (top 489) */
   const orbitR = 140;
   const dangerR = 58;
-  const angle = stepT * 720; // two full revolutions across the step
+  const t = Math.max(0, Math.min(1, stepT));
+  const angle = t * 720; // two full revolutions across the step
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
@@ -181,8 +201,9 @@ function StepLoophole({ labels: L, stepT }: { labels: RbLawsLabels; stepT: numbe
           {L.law2Pull}
         
             </Lbl>
-        <path d="M 376 196 C 430 240 480 270 540 288" fill="none" stroke={GREEN} strokeWidth={2} />
-        <path d="M 552 292 L 536 282 L 544 296 Z" fill={GREEN} />
+        {/* pull INWARD: card → circle edge (tip stops just outside r=58) */}
+        <path d="M 376 200 C 404 234 424 262 440 289" fill="none" stroke={GREEN} strokeWidth={2} />
+        <path d="M 444 294 L 432 286 L 440 281 Z" fill={GREEN} />
       </motion.g>
       <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, ...EASE }}>
         <rect x={584} y={148} width={280} height={64} rx={10} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} />
@@ -194,15 +215,19 @@ function StepLoophole({ labels: L, stepT }: { labels: RbLawsLabels; stepT: numbe
           {L.law3Push}
         
             </Lbl>
-        <path d="M 584 196 C 530 240 480 270 420 288" fill="none" stroke={DANGER} strokeWidth={2} />
-        <path d="M 408 292 L 424 282 L 416 296 Z" fill={DANGER} />
+        {/* push OUTWARD: circle edge → card (was a mirrored copy of the
+            pull arrow — both tips pointed INTO the zone) */}
+        <path d="M 539 309 C 556 278 574 246 592 218" fill="none" stroke={DANGER} strokeWidth={2} />
+        <path d="M 596 210 L 585 218 L 594 224 Z" fill={DANGER} />
       </motion.g>
 
       {/* the danger zone */}
       <circle cx={cx} cy={cy} r={dangerR} fill={DANGER} opacity={0.08} />
       <circle cx={cx} cy={cy} r={dangerR} fill="none" stroke={DANGER} strokeWidth={1.8} strokeDasharray="7 6" />
-      {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => {
-        const a = (k * Math.PI) / 4;
+      {/* 4 cardinal ticks — the 45° diagonals used to graze the labels
+          parked inside the zone (bottom-left tick × selenium caption) */}
+      {[0, 1, 2, 3].map((k) => {
+        const a = (k * Math.PI) / 2;
         return <line key={k} x1={cx + Math.cos(a) * (dangerR - 8)} y1={cy + Math.sin(a) * (dangerR - 8)} x2={cx + Math.cos(a) * dangerR} y2={cy + Math.sin(a) * dangerR} stroke={DANGER} strokeWidth={1.6} opacity={0.6} />;
       })}
       <Lbl x={cx} y={cy - 34} size={12} fill={DANGER}>
@@ -227,7 +252,9 @@ function StepLoophole({ labels: L, stepT }: { labels: RbLawsLabels; stepT: numbe
       <Lbl x={330} y={222} size={11} fill="var(--ink-2)">
         {L.speedy}
       </Lbl>
-      <Chip x={480} y={498} label={L.balance} color={ACC} fontSize={11.5} h={26} w={250} />
+      {/* below the orbit bottom (484) — the old y=498 pill top (485)
+          was bisected by the dashed orbit */}
+      <Chip x={480} y={502} label={L.balance} color={ACC} fontSize={11.5} h={26} w={250} />
     </motion.g>
   );
 }
@@ -299,11 +326,12 @@ function StepReality({ labels: L }: { labels: RbLawsLabels }) {
         </Lbl>
       </motion.g>
 
-      {/* the machine + arm inside */}
+      {/* the machine + arm inside — pedestal centered UNDER the arm
+          base (S.x=330); the old x=392 slab floated beside the mount */}
       <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, ...EASE }}>
-        <rect x={392} y={404} width={96} height={26} rx={5} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.8} />
-        <line x1={404} y1={410} x2={404} y2={424} stroke="var(--ink-3)" strokeWidth={1.2} />
-        <line x1={476} y1={410} x2={476} y2={424} stroke="var(--ink-3)" strokeWidth={1.2} />
+        <rect x={282} y={404} width={96} height={26} rx={5} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.8} />
+        <line x1={294} y1={410} x2={294} y2={424} stroke="var(--ink-3)" strokeWidth={1.2} />
+        <line x1={366} y1={410} x2={366} y2={424} stroke="var(--ink-3)" strokeWidth={1.2} />
         <SteelArm />
         <Lbl x={330} y={496} size={12} fill="var(--ink-2)">
           {L.isoChip}
@@ -322,12 +350,15 @@ function StepReality({ labels: L }: { labels: RbLawsLabels }) {
       </motion.g>
       <Chip x={700} y={178} label={L.isoChip} color={ACC} fontSize={12} h={27} w={140} />
 
-      {/* separation distance */}
+      {/* separation distance — under the note block, clear of it */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1, duration: 0.5 }}>
-        <DimLine x1={512} y1={440} x2={688} y2={440} label={L.separation} color="var(--ink-3)" />
+        <DimLine x1={512} y1={456} x2={688} y2={456} label={L.separation} color="var(--ink-3)" />
       </motion.g>
 
-      <Note x={600} y={200} w={280} title={L.isoChip} lines={[L.noConscience]} color={DANGER} />
+      {/* note moved BELOW the e-stop cluster: at y=200 its wrapped
+          body (~94px tall) ran straight through the e-stop circle
+          (top edge 224) */}
+      <Note x={600} y={340} w={280} title={L.isoChip} lines={[L.noConscience]} color={DANGER} />
     </motion.g>
   );
 }
@@ -406,7 +437,7 @@ function StepCobot({ labels: L }: { labels: RbLawsLabels }) {
           {L.limit}
         </Lbl>
         <Lbl x={382} y={214} size={12} fill={GREEN}>
-          {L.measured} · 42 N
+          {L.measuredN}
         </Lbl>
         <Chip x={790} y={176} label={L.isoTs} color={ACC} fontSize={11} h={25} w={130} />
       </motion.g>
@@ -424,10 +455,11 @@ function StepCobot({ labels: L }: { labels: RbLawsLabels }) {
         </Lbl>
       </motion.g>
 
-      {/* the sensing halo around the wrist — pulses once, settles */}
+      {/* the sensing halo ON the wrist (679,273 = FK of th1=−100°,
+          th2=−40°); the old (700,318) floated in empty air */}
       <motion.circle
-        cx={700}
-        cy={318}
+        cx={679}
+        cy={273}
         r={26}
         fill="none"
         stroke={GREEN}
@@ -435,7 +467,7 @@ function StepCobot({ labels: L }: { labels: RbLawsLabels }) {
         initial={{ opacity: 0, scale: 0.6 }}
         animate={{ opacity: [0, 0.7, 0.25], scale: 1 }}
         transition={{ delay: 1.0, duration: 1.2, ease: "easeOut" }}
-        style={{ transformOrigin: "700px 318px" }}
+        style={{ transformOrigin: "679px 273px" }}
       />
 
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.5 }}>

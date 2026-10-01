@@ -22,6 +22,7 @@ export interface RbOriginsLabels {
   definitionHint: string;
   definitionTitle: string;
   definitionText: string;
+  countsHint: string;
   notRobots: string;
   robots: string;
   itemWasher: string;
@@ -33,6 +34,8 @@ export interface RbOriginsLabels {
   itemVacuum: string;
   itemVacuumWhy: string;
   span41: string;
+  fictionCaption: string;
+  unimateCaption: string;
   realityHint: string;
 }
 
@@ -56,6 +59,7 @@ export const RB_ORIGINS_SCENE_LABELS: Record<"ar" | "en", RbOriginsLabels> = {
     definitionHint: "الروبوت = آلة تُحِسّ وتُفكِّر وتتحرَّك — الثلاثة معًا",
     definitionTitle: "التعريف العملي",
     definitionText: "معالج متعدد الأغراض قابل لإعادة البرمجة، يتحرك ويؤثر في محيطه.",
+    countsHint: "حركة بلا إحساس، وإحساس بلا قرار — تبقى آلة أداة فقط",
     notRobots: "ليست روبوتات",
     robots: "روبوتات",
     itemWasher: "الغسالة",
@@ -67,6 +71,8 @@ export const RB_ORIGINS_SCENE_LABELS: Record<"ar" | "en", RbOriginsLabels> = {
     itemVacuum: "مكنسة الروبوت",
     itemVacuumWhy: "خرائط الغرفة، تقرر المسار، وتتفادى العوائق",
     span41: "41 عامًا",
+    fictionCaption: "براغ · 1920",
+    unimateCaption: "يونيميت · 1961",
     realityHint: "من مسرحية براغ إلى خط إنتاج في نيوجيرسي — الفكرة انتظرت التقنية",
   },
   en: {
@@ -88,6 +94,7 @@ export const RB_ORIGINS_SCENE_LABELS: Record<"ar" | "en", RbOriginsLabels> = {
     definitionHint: "A robot = a machine that senses, thinks and acts — all three",
     definitionTitle: "The working definition",
     definitionText: "A reprogrammable, multifunctional manipulator that moves and affects its environment.",
+    countsHint: "Motion without sensing, sensing without deciding — still just a tool",
     notRobots: "Not robots",
     robots: "Robots",
     itemWasher: "Washing machine",
@@ -99,6 +106,8 @@ export const RB_ORIGINS_SCENE_LABELS: Record<"ar" | "en", RbOriginsLabels> = {
     itemVacuum: "Robot vacuum",
     itemVacuumWhy: "Maps the room, plans a route, avoids obstacles",
     span41: "41 years",
+    fictionCaption: "Prague · 1920",
+    unimateCaption: "Unimate · 1961",
     realityHint: "From a Prague stage to a New Jersey production line — the idea waited for the technology",
   },
 };

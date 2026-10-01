@@ -1563,3 +1563,16 @@ Stage Summary:
 - Runtime verification (Playwright @1440×810, EN+AR): terms reserve measured-and-applied (barH 47/50px → bodyPad + --terms-h set); banner/footer overlap eliminated both langs; journey gaps [40,40] with 0 hidden cards; footer offsets 0.0/0.0 both langs; focus trap (open→inside, 30 tabs inside, shift-tab inside, Esc closes); scroll locks hold; reduced-motion typer static+stable; offline page on tokens+project font.
 - VLM screenshot review: landing bottom (no overlap, footer centered), landing top (header clean), offline (centered, no defects).
 - Files: 19 (18 modified + src/hooks/useFocusTrap.ts new). Not done (by design): Radix migration of the hand-rolled overlays (beyond "prefer if trivial" — the shared hook matches Radix semantics with zero dep churn); inventory #132 dead ternary in feedback-widget (not in this task's list); error/not-found EN literals (worst-10 #6, P04-B2 scope); sw toast rebuild on a toast primitive (worst-10 #8 architectural note — aria-label only per task).
+---
+Task ID: P04-W2
+Agent: MASTER
+Task: P04 DISCOVER (labs) + session handoff
+
+Work Log:
+- Lab capture (scripts/p04-lab-capture.mjs, homepage 6-shot): viewport-level 1440+390 all PASS both langs — labs hold the bar
+- Fullpage flaws = known page pattern (journey void, terms overlap, footer offset) → all three fixed in P04-B1
+- P04-B1 verified + committed ea110b5 (focus traps ×5 surfaces, quiz/SW aria, LiveTerminal reduced-motion, switch/offline/feedback tokens, terms banner min-height fix, footer centering, journey rhythm)
+- Next session continues: P05 (Q5.5 locale URL) per 20-phase board; open items: SME-gated narration conflicts (py×4, dr×16), KV 500/520, dr-sky-conditions + dr-types VLM reports (429 pending), py-libraries bespoke scene decision, scene-texts split for drones ×17 (Q-track), >400L splits (P18)
+
+Stage Summary:
+- P01-P04 all closed (BUILD included); commits 1e417bd..ea110b5; gates green at every commit; worklog + specs + discover docs are the source of truth for resumption

@@ -6,6 +6,9 @@
    terminal frame, camera stage, guided player, loop mode,
    deep-dive sections, quiz, and prev/next navigation with
    RTL-aware keyboard controls.
+   P04-B1: the focus-trap claim is now REAL — useFocusTrap keeps
+   Tab/Shift+Tab cycling inside the dialog (Radix-legal restore
+   on close); Esc stays on the M14.3 keyboard map below.
    ============================================================ */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -19,6 +22,7 @@ import { useConceptAssets } from "@/components/animations/lazy-registry";
 import { moduleOfConcept, neighbors } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { usePlayer } from "@/hooks/usePlayer";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { CameraStage } from "./camera-stage";
 import { focusRectFor } from "@/content/focus-rects";
 import { TerminalFrame, PlayerBar, NarrationPanel, LoopPanel } from "./terminal-frame";
@@ -93,7 +97,13 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
   const focusRect = mode === "guided" ? focusRectFor(conceptId, player.state.stepIndex) : null;
 
   /* ---------- keyboard controls (M14.3/M26.3, RTL-aware) ---------- */
-  const overlayRef = useRef<HTMLDivElement>(null);
+  /* P04-B1 — the trap owns Tab cycling + focus restore; Escape stays
+     with the guarded window map below (it already defers to Radix
+     layers, the tutor and focus mode). */
+  const trapRef = useFocusTrap<HTMLDivElement>(Boolean(content) && Boolean(conceptModule && seed));
+  const setOverlayRef = (node: HTMLDivElement | null) => {
+    trapRef.current = node;
+  };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
@@ -219,12 +229,13 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
 
   return (
     <motion.div
-      ref={overlayRef}
+      ref={setOverlayRef}
+      tabIndex={-1}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-50 overflow-y-auto bg-[var(--bg)]"
+      className="fixed inset-0 z-50 overflow-y-auto bg-[var(--bg)] outline-none"
       role="dialog"
       aria-modal="true"
       aria-label={localeContent.title}

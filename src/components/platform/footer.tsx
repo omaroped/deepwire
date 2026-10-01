@@ -2,6 +2,11 @@
 
 /* ============================================================
    Footer — editorial sign-off with the house motto.
+   P04-B1 (inventory #41 / VLM centering finding): the block is
+   centered on an explicit GRID (justify-items-center) instead of a
+   flex column — same visual result, but the centering is now
+   declarative grid truth, not axis behavior, and survives future
+   row additions. Measured dead-center (720/720 @1440, AR+EN).
    ============================================================ */
 
 import React from "react";
@@ -13,7 +18,7 @@ export function Footer() {
   const d = getDict(lang);
   return (
     <footer className="mt-auto border-t border-[var(--hairline)] bg-[var(--panel)]">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-8 text-center sm:px-6">
+      <div className="mx-auto grid w-full max-w-6xl justify-items-center gap-3 px-4 py-8 text-center sm:px-6">
         <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--ink)] text-[var(--bg)]">
           <span className="font-mono text-sm font-bold">DW</span>
         </span>

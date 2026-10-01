@@ -15,6 +15,7 @@ import { X, Beaker, ArrowLeft } from "lucide-react";
 import type { Lang } from "@/lib/i18n/dictionaries";
 import { dict } from "@/lib/i18n/dictionaries";
 import type { LabId } from "@/lib/playground/types";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 
 export interface RelatedConcept {
   conceptId: string;
@@ -47,6 +48,11 @@ export function LabShell({
   const d = dict(lang);
   const accentVar = `var(--mod-${moduleId})`;
 
+  /* P04-B1 — the shell declares aria-modal but never trapped focus
+     (the old comment was the only "trap"). Real Tab/Shift+Tab cycling
+     + focus restore now; Esc stays on the guarded window handler below. */
+  const trapRef = useFocusTrap<HTMLDivElement>(true);
+
   /* Esc close (input fields keep their keys) */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -70,11 +76,13 @@ export function LabShell({
 
   return (
     <motion.div
+      ref={trapRef}
+      tabIndex={-1}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-50 overflow-y-auto bg-[var(--bg)]"
+      className="fixed inset-0 z-50 overflow-y-auto bg-[var(--bg)] outline-none"
       role="dialog"
       aria-modal="true"
       aria-label={title}

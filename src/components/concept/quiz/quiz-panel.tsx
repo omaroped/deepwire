@@ -227,7 +227,7 @@ function QuestionCard({
         />
       ) : null}
       {q.type === "ordering" ? (
-        <OrderingBody q={q} lang={lang} answer={answer && answer.type === "ordering" ? answer : undefined} onAnswer={onAnswer} />
+        <OrderingBody q={q} lang={lang} dict={dict} answer={answer && answer.type === "ordering" ? answer : undefined} onAnswer={onAnswer} />
       ) : null}
       {q.type === "matching" ? (
         <MatchingBody q={q} lang={lang} answer={answer && answer.type === "matching" ? answer : undefined} onAnswer={onAnswer} />
@@ -334,11 +334,13 @@ function McqBody({
 function OrderingBody({
   q,
   lang,
+  dict,
   answer,
   onAnswer,
 }: {
   q: Extract<QuizQuestion, { type: "ordering" }>;
   lang: Lang;
+  dict: Dictionary;
   answer?: { order: number[] };
   onAnswer: (a: QuizAnswer) => void;
 }) {
@@ -362,7 +364,7 @@ function OrderingBody({
           <span className="flex gap-1">
             <button
               onClick={() => move(pos, -1)}
-              aria-label="up"
+              aria-label={dict.quiz.moveUp}
               disabled={pos === 0}
               className="grid h-8 w-8 place-items-center rounded-lg border border-[var(--hairline)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)] disabled:opacity-30"
             >
@@ -370,7 +372,7 @@ function OrderingBody({
             </button>
             <button
               onClick={() => move(pos, 1)}
-              aria-label="down"
+              aria-label={dict.quiz.moveDown}
               disabled={pos === order.length - 1}
               className="grid h-8 w-8 place-items-center rounded-lg border border-[var(--hairline)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)] disabled:opacity-30"
             >

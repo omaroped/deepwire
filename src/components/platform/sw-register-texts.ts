@@ -5,3 +5,7 @@ export const SW_REGISTER_T1 = "تحديث جديد متاح — إعادة ال�
 
 export const SW_REGISTER_T2 = "حدث خطأ في التحميل — إعادة المحاولة؟";
 
+/* P04-B1 — the ↻ action button had no accessible name (inventory #135);
+   the toast is AR-first like T1/T2, so the label lives with them here. */
+export const SW_REGISTER_RELOAD = "إعادة تحميل الصفحة";
+

@@ -188,9 +188,19 @@
   --glow-violet: rgba(167, 139, 250, 0.4);
 }
 
-html,
-body {
+html {
   height: 100%;
+}
+
+/* P04-B1 (inventory #133): body must GROW with its content, not cap at the
+   viewport. With `height: 100%` the route root (min-h-screen) overflowed
+   body, so the terms bar's measured reserve (`padding-bottom: var(--terms-h)`,
+   published by terms-banner.tsx) was a no-op — the fixed bar still painted
+   over the footer's last rows at full scroll. min-height keeps the identical
+   initial fill (html stays height:100%; nothing resolves a % height against
+   body) while the scroll extent — and the reserve — belong to body again. */
+body {
+  min-height: 100%;
 }
 
 body {
@@ -351,6 +361,41 @@ html[data-paused="true"] *::after {
 html[data-terms="1"] [data-feedback-fab],
 html[data-terms="1"] [data-tutor-fab] {
   display: none;
+}
+
+/* P04-B1 (inventory #133, VLM labs-en-full overlap): reserve the measured
+   bar height while the consent bar is up — the fixed bar can never paint
+   over content again (it used to cover the first content card / footer).
+   --terms-h is published by terms-banner.tsx (ResizeObserver; the bar wraps
+   on phones); 64px is the safe static fallback. */
+html[data-terms="1"] body {
+  padding-bottom: var(--terms-h, 64px);
+}
+
+/* P04-B1 (inventory #133): the accept action gets its hover/focus
+   affordance — inline styles cannot express pseudo-classes, so the
+   button's styles live here instead, on the same platform tokens
+   (accent + accent-on, matching every other CTA on the platform). */
+.terms-accept {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  background: var(--accent, #3e7cb1);
+  color: var(--accent-on, #ffffff);
+  border-radius: 8px;
+  padding: 5px 12px;
+  transition:
+    background-color var(--dur-micro) var(--ease-standard),
+    filter var(--dur-micro) var(--ease-standard);
+}
+.terms-accept:hover {
+  background: var(--accent-deep, #c2543a);
+}
+.terms-accept:focus-visible {
+  outline: 2px solid var(--ink, #1f1d1a);
+  outline-offset: 2px;
 }
 
 /* Fullscreen focus mode (Omar P0): floating FABs hide while the stage

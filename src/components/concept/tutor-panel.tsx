@@ -18,6 +18,7 @@ import { dict } from "@/lib/i18n/dictionaries";
 import type { Lang } from "@/lib/i18n/dictionaries";
 import type { ExplainRequestBody, ExplainResponseBody, TutorTurn } from "@/lib/tutor/types";
 import { useAnalyticsStore } from "@/stores/analytics";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 
 export interface TutorPanelProps {
   open: boolean;
@@ -79,6 +80,11 @@ export function TutorPanel(props: TutorPanelProps) {
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
   }, [open, onOpenChange]);
+
+  /* P04-B1 — the side sheet declared role=dialog with no trap
+     (inventory #87): Tab/Shift+Tab now cycle inside the sheet and
+     focus restores to the FAB/trigger on close. Esc stays above. */
+  const trapRef = useFocusTrap<HTMLElement>(open);
 
   const ask = async (question: string) => {
     const q = question.trim();
@@ -149,6 +155,8 @@ export function TutorPanel(props: TutorPanelProps) {
         {open ? (
           <motion.aside
             key="tutor-panel"
+            ref={trapRef}
+            tabIndex={-1}
             initial={{ x: "110%" }}
             animate={{ x: 0 }}
             exit={{ x: "110%" }}
@@ -156,7 +164,7 @@ export function TutorPanel(props: TutorPanelProps) {
             data-tutor-open="true"
             role="dialog"
             aria-label={t.title}
-            className="fixed inset-y-0 end-0 z-40 flex w-[min(94vw,400px)] flex-col border-s border-[var(--hairline)] bg-[var(--bg)] shadow-2xl"
+            className="fixed inset-y-0 end-0 z-40 flex w-[min(94vw,400px)] flex-col border-s border-[var(--hairline)] bg-[var(--bg)] shadow-2xl outline-none"
           >
             {/* header */}
             <header className="flex items-start justify-between gap-3 border-b border-[var(--hairline)] px-4 py-3">

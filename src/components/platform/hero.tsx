@@ -12,19 +12,46 @@ import { dict as getDict } from "@/lib/i18n/dictionaries";
 import { t } from "@/lib/i18n/catalog";
 import { MODULES, moduleSequence } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
-import { useLangStore, type ModuleId } from "@/stores/platform";
+import { useLangStore, useSettingsStore, type ModuleId } from "@/stores/platform";
 import counts from "../../../docs/counts.json";
 import { NetworkingAmbient, RoboticsAmbient, PythonAmbient, DronesAmbient } from "@/components/animations/ambient/module-ambient";
 
-/* ---------- live-typing terminal (M16.3) ---------- */
+/* ---------- live-typing terminal (M16.3) ----------
+   P04-B1 — the JS setTimeout loop now honors BOTH platform motion
+   gates it used to ignore (inventory #30, worst-10 #5):
+   - global pause: settings.paused is the store that drives
+     <html data-paused> (pause-control) — while set, the timer is
+     simply not scheduled, so the typer freezes mid-state and
+     resumes where it stopped;
+   - prefers-reduced-motion: no loop at all — the terminal renders
+     its final static state (the full concept title), matching the
+     ambient loops' "composed static frame" law. */
 
 function LiveTerminal({ titles, label }: { titles: string[]; label: string }) {
   const [text, setText] = useState("");
   const [idx, setIdx] = useState(0);
   const [phase, setPhase] = useState<"typing" | "holding" | "deleting">("typing");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const paused = useSettingsStore((s) => s.paused);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  /* reduced motion: final static state — full current title, no loop */
+  useEffect(() => {
+    if (!reducedMotion) return;
+    setText(titles[idx % titles.length] ?? "");
+  }, [reducedMotion, idx, titles]);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    if (paused) return; /* freeze: no timer scheduled while data-paused */
     const full = titles[idx % titles.length] ?? "";
     let delay = 55;
     if (phase === "typing" && text === full) delay = 1400;
@@ -48,7 +75,7 @@ function LiveTerminal({ titles, label }: { titles: string[]; label: string }) {
       }
     }, delay);
     return () => clearTimeout(t);
-  }, [text, phase, idx, titles]);
+  }, [text, phase, idx, titles, paused, reducedMotion]);
 
   return (
     <div className="overflow-hidden rounded-xl border border-[var(--hairline)] bg-[var(--card)] shadow-sm" dir="ltr">

@@ -138,6 +138,9 @@ export const ar = {
       failMessage: "اقتربت! راجع التوضيحات ثم أعد المحاولة — النجاح من 70%.",
       bestScore: "أفضل نتيجة",
       checkAnswer: "اختر إجابة للمتابعة",
+      /* P04-B1 — ordering-question move buttons (were EN literals "up"/"down") */
+      moveUp: "انقل للأعلى",
+      moveDown: "انقل للأسفل",
     },
     footer: {
       madeWith: "مبنيّة بحبٍّ ودقة",

@@ -2,58 +2,38 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { metadata, PAGE_X1, PAGE_X2, PAGE_X3, PAGE_X4 } from "./page-texts";
 
+/* ============================================================
+   P04-B1 — theme-token fix (inventory #149, worst-10 #2): this page
+   was the one fully hard-coded surface (`#F7F3EC`/`#17140F`/`#5A5347`
+   + system-ui). It now renders the platform tokens (--bg/--ink/--ink-2)
+   and the shared font stack (body font-sans = --font-arabic + --font-latin
+   from layout; the DW tile keeps its mono slot). The bootstrap script in
+   layout.tsx sets data-theme pre-paint, so both themes hold here too.
+   The retry link gains the hover/focus affordance the inventory flags.
+   Copy stays in page-texts.ts (no-prose-literal law).
+   ============================================================ */
+
 export default function OfflinePage() {
   return (
     <main
-      style={{
-        margin: 0,
-        minHeight: "100vh",
-        display: "grid",
-        placeItems: "center",
-        background: "#F7F3EC",
-        color: "#17140F",
-        fontFamily: "system-ui, -apple-system, 'Segoe UI', sans-serif",
-        textAlign: "center",
-        padding: "48px 24px",
-      }}
+      className="grid min-h-screen place-items-center bg-[var(--bg)] px-6 py-12 text-center font-sans text-[var(--ink)]"
       dir="rtl"
     >
-      <div style={{ maxWidth: 560 }}>
+      <div className="w-full max-w-[560px]">
         <div
           aria-hidden="true"
-          style={{
-            width: 88,
-            height: 88,
-            margin: "0 auto 28px",
-            borderRadius: 24,
-            background: "#17140F",
-            display: "grid",
-            placeItems: "center",
-            color: "#F7F3EC",
-            fontFamily: "ui-monospace, monospace",
-            fontWeight: 700,
-            fontSize: 32,
-          }}
+          className="mx-auto mb-7 grid h-[88px] w-[88px] place-items-center rounded-3xl bg-[var(--ink)] font-mono text-[32px] font-bold text-[var(--bg)]"
         >
           DW
         </div>
-        <h1 style={{ fontSize: 30, margin: "0 0 14px", lineHeight: 1.4 }}>{PAGE_X1}</h1>
-        <p style={{ fontSize: 17, lineHeight: 1.9, color: "#5A5347", margin: "0 0 10px" }}>
+        <h1 className="mb-3.5 text-[30px] font-bold leading-[1.4]">{PAGE_X1}</h1>
+        <p className="mb-2.5 text-[17px] leading-[1.9] text-[var(--ink-2)]">
           {PAGE_X2}</p>
-        <p style={{ fontSize: 14, lineHeight: 1.9, color: "#5A5347", margin: "0 0 28px" }}>
+        <p className="mb-7 text-[14px] leading-[1.9] text-[var(--ink-2)]">
           {PAGE_X3}</p>
         <Link
           href="/"
-          style={{
-            display: "inline-block",
-            background: "#17140F",
-            color: "#F7F3EC",
-            padding: "14px 34px",
-            borderRadius: 999,
-            textDecoration: "none",
-            fontWeight: 700,
-            fontSize: 16,
-          }}
+          className="inline-block rounded-full bg-[var(--ink)] px-[34px] py-3.5 text-[16px] font-bold text-[var(--bg)] no-underline transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-on)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
         >
           {PAGE_X4}</Link>
       </div>

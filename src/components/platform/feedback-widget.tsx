@@ -193,7 +193,7 @@ export function FeedbackWidget({ context, hidden }: { context: FeedbackContext; 
               </div>
 
               {state === "error" ? (
-                <p className="mt-2.5 flex items-center gap-1.5 text-[11px] font-semibold text-[#B3452F]">
+                <p className="mt-2.5 flex items-center gap-1.5 text-[11px] font-semibold text-[var(--danger)]">
                   <CloudOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   {f.error}
                 </p>

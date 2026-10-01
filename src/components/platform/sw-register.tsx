@@ -19,7 +19,7 @@
    ============================================================ */
 
 import { useEffect } from "react";
-import { SW_REGISTER_T1, SW_REGISTER_T2 } from "./sw-register-texts";
+import { SW_REGISTER_T1, SW_REGISTER_T2, SW_REGISTER_RELOAD } from "./sw-register-texts";
 
 let sessionToastShown = false;
 
@@ -40,6 +40,9 @@ function showUpdateToast(acceptLabel: string, onAccept?: () => void): void {
   msg.textContent = acceptLabel;
   const btn = document.createElement("button");
   btn.textContent = "↻";
+  /* P04-B1 — accessible name for the ↻ glyph (inventory #135, via the
+     sw-register texts file like T1/T2) */
+  btn.setAttribute("aria-label", SW_REGISTER_RELOAD);
   btn.style.cssText = "cursor:pointer;font:inherit;border:none;background:var(--accent, #3E7CB1);color:#fff;border-radius:8px;padding:6px 10px;";
   btn.addEventListener("click", () => {
     onAccept?.();

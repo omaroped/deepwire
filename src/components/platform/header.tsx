@@ -7,7 +7,7 @@
    mobile drawer below lg.
    ============================================================ */
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Menu, Sun, Moon, Languages, Lock, Cpu, Bot, Network, Code2, Plane, X, Search, BookOpenText, FlaskConical, ChevronDown, BarChart3 } from "lucide-react";
 import { dict as getDict } from "@/lib/i18n/dictionaries";
@@ -16,6 +16,7 @@ import { MODULES, MODULE_IDS, moduleSequence } from "@/content/modules";
 import { useLangStore, useThemeStore, useProgressStore, type ModuleId } from "@/stores/platform";
 import { LAB_METAS } from "@/lib/playground/meta";
 import type { LabId } from "@/lib/playground/types";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 
 const MODULE_ICONS = { network: Network, bot: Bot, code: Code2, plane: Plane } as const;
 const LAB_ICONS = { network: Network, bot: Bot, code: Code2 } as const;
@@ -134,6 +135,11 @@ export function Header({
   const seen = useProgressStore((s) => s.seen);
   const d = getDict(lang);
   const [drawer, setDrawer] = useState(false);
+  const closeDrawer = useCallback(() => setDrawer(false), []);
+  /* P04-B1 — the drawer declared aria-modal with no trap and no Esc
+     (inventory #21): Tab/Shift+Tab now cycle in the sheet, Escape
+     closes it, focus returns to the menu button on close. */
+  const drawerTrapRef = useFocusTrap<HTMLDivElement>(drawer, closeDrawer);
 
   const Ring = (m: ModuleId) => {
     const ids = moduleSequence(m);
@@ -306,7 +312,9 @@ export function Header({
               onClick={() => setDrawer(false)}
             />
             <div
-              className="dw-sheet-up fixed inset-x-0 bottom-0 z-50 max-h-[calc(100dvh_-_2.5rem)] overflow-y-auto rounded-t-3xl border-t border-[var(--hairline)] bg-[var(--card)] p-5 pb-8 lg:hidden"
+              ref={drawerTrapRef}
+              tabIndex={-1}
+              className="dw-sheet-up fixed inset-x-0 bottom-0 z-50 max-h-[calc(100dvh_-_2.5rem)] overflow-y-auto rounded-t-3xl border-t border-[var(--hairline)] bg-[var(--card)] p-5 pb-8 outline-none lg:hidden"
               role="dialog"
               aria-modal="true"
             >

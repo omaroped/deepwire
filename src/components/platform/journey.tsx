@@ -58,7 +58,6 @@ function ConceptCard({
   const d = getDict(lang);
   const seen = useProgressStore((s) => s.seen[conceptId]);
   const seed = CONCEPT_SEEDS[conceptId];
-  const [revealRef, revealed] = useReveal<HTMLElement>("-40px");
   const conceptModule = MODULES[seed.module];
   const bespoke = isBespoke(conceptId);
   if (!seed) return null;
@@ -68,10 +67,15 @@ function ConceptCard({
 
   return (
     <article
-      ref={revealRef}
-      className="dw-reveal"
-      style={revealed ? { animationDelay: `${(index % 4) * 0.06}s` } : undefined}
-      data-revealed={revealed ? "true" : undefined}
+      /* P04-B1 (inventory #36-40, VLM "journey voids"): the cards used
+         dw-reveal + IntersectionObserver(-40px) — below-fold cards sat
+         at opacity:0 until scrolled into view, so full-page captures
+         and fast scrolls painted ~700px EMPTY voids per phase (the
+         recurring VLM finding). Cards now play a one-shot mount rise
+         (staggered by grid column); visibility never depends on scroll.
+         Reduced-motion (globals.css) collapses it to instant. */
+      className="dw-rise"
+      style={{ animationDelay: `${(index % 4) * 0.06}s` }}
     >
       <button
         onClick={() => onOpen(conceptId)}
@@ -172,7 +176,11 @@ export function Journey({ moduleId, onOpen }: { moduleId: ModuleId; onOpen: (id:
       </div>
 
       {/* phases */}
-      <div className="mt-10 space-y-14">
+      {/* P04-B1 — uniform block rhythm: phase separation now matches the
+          recap→phases gap (40px); the old space-y-14 (56px) vs 16px card
+          gap was a 3.5× jump the VLM read as broken rhythm. Scale is now
+          16 (cards) / 24 (header→cards) / 40 (blocks) — no 3× jumps. */}
+      <div className="mt-10 space-y-10">
         {mod.phases.map((phase, pi) => {
           const phaseSeen = phase.conceptIds.filter((id) => seen[id]).length;
           const complete = phaseSeen === phase.conceptIds.length;

@@ -24,6 +24,7 @@ import {
   minutesForDays,
 } from "@/stores/analytics";
 import { MODULES, MODULE_IDS, moduleSequence } from "@/content/modules";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 
 /* ---------- primitives ---------- */
 
@@ -267,11 +268,18 @@ export function AnalyticsDashboard({ open, onClose }: { open: boolean; onClose: 
 
   const quizRows = moduleRows.map((r, i) => ({ ...r, quiz: moduleQuiz[i] }));
 
+  /* P04-B1 — aria-modal dialog without a trap (inventory #115):
+     real Tab/Shift+Tab cycling + focus restore; Esc stays on the
+     guarded window handler below. Hooks stay above the early return. */
+  const trapRef = useFocusTrap<HTMLDivElement>(open);
+
   if (!open) return null;
 
   return (
     <div
-      className="dw-fade fixed inset-0 z-50 overflow-y-auto bg-[var(--bg)]"
+      ref={trapRef}
+      tabIndex={-1}
+      className="dw-fade fixed inset-0 z-50 overflow-y-auto bg-[var(--bg)] outline-none"
       role="dialog"
       aria-modal="true"
       aria-label={a.title}

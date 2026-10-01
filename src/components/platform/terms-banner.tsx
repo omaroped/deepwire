@@ -15,7 +15,7 @@
    controls (Q1.3 — audit 4.8: the banner used to block controls).
    ============================================================ */
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLangStore } from "@/stores/platform";
 import { dict } from "@/lib/i18n/dictionaries";
 
@@ -33,6 +33,14 @@ export function TermsBanner() {
   const [visible, setVisible] = useState(false);
   const lang = useLangStore((s) => s.lang);
   const d = dict(lang);
+  /* P04-B1 — measured reserve (inventory #133): the fixed bar used to
+     paint OVER whatever sat at the viewport bottom (VLM labs-en-full:
+     it covered the first content card; on the landing it covers the
+     footer). The bar's height is measured (it wraps on phones) and
+     published as --terms-h; globals.css turns that into body
+     padding-bottom while data-terms="1", so content can never slide
+     under it. */
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let show = true;
@@ -46,11 +54,23 @@ export function TermsBanner() {
     setVisible(show);
   }, []);
 
-  /* signal for CSS: hide floating FABs while the notice is up */
+  /* signal for CSS: hide floating FABs while the notice is up + reserve
+     the bar's measured height so it never overlaps content */
   useEffect(() => {
     document.documentElement.dataset.terms = visible ? "1" : "0";
+    const root = document.documentElement;
+    const bar = barRef.current;
+    if (!visible || !bar) {
+      root.style.removeProperty("--terms-h");
+      return;
+    }
+    const publish = () => root.style.setProperty("--terms-h", `${bar.offsetHeight}px`);
+    publish();
+    const ro = new ResizeObserver(publish);
+    ro.observe(bar);
     return () => {
-      delete document.documentElement.dataset.terms;
+      ro.disconnect();
+      root.style.removeProperty("--terms-h");
     };
   }, [visible]);
 
@@ -69,6 +89,7 @@ export function TermsBanner() {
 
   return (
     <div
+      ref={barRef}
       role="region"
       aria-label={d.common.termsNoticeAria}
       dir={lang === "ar" ? "rtl" : "ltr"}
@@ -88,21 +109,10 @@ export function TermsBanner() {
       }}
     >
       <span style={{ color: "var(--ink, #222)", fontSize: 12, lineHeight: 1.6 }}>{d.common.termsNotice}</span>
-      <button
-        onClick={accept}
-        style={{
-          font: "inherit",
-          fontSize: 12,
-          fontWeight: 700,
-          cursor: "pointer",
-          border: "none",
-          background: "var(--accent, #3E7CB1)",
-          color: "#fff",
-          borderRadius: 8,
-          padding: "5px 12px",
-          flexShrink: 0,
-        }}
-      >
+      {/* P04-B1 — the accept action gets the hover/focus affordance the
+          inventory flags (row #133); styles live in globals.css (.terms-accept)
+          so :hover/:focus-visible work — inline styles can't express them. */}
+      <button onClick={accept} className="terms-accept" style={{ flexShrink: 0 }}>
         {d.common.termsAccept}
       </button>
     </div>

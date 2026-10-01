@@ -134,6 +134,9 @@ export const en: Catalog = {
       failMessage: "Close! Review the explanations and retry — passing is 70%.",
       bestScore: "Best score",
       checkAnswer: "Pick an answer to continue",
+      /* P04-B1 — ordering-question move buttons (were EN literals "up"/"down") */
+      moveUp: "Move up",
+      moveDown: "Move down",
     },
     footer: {
       madeWith: "Built with care and precision",

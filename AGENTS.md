@@ -39,3 +39,17 @@
 3. NO MEANINGLESS MOTION — every moving element maps to a named concept.
 
 - **Read first (animation work):** docs/animation-playbook.md — the motion constitution (S287). A new scene starts there, not at the keyboard.
+
+## Universal Multi-Agent Protocol v4 (owner-mandated 2026-10-01)
+
+Owner adopted Protocol v4. In force: checked areas **1 CODE QUALITY, 2 UI,
+3 UX, 4 FRONT END, 5 BACK END, 6 FUNCTIONALITY, 7 ANIMATION, 16 TESTING** —
+work ONLY there; findings in unchecked areas go to `OPEN_QUESTIONS.md` as
+suggestions. Capacity ramp (B2): measure first, start MASTER +
+VIEWER-ANALYZER + 3 workers, grow +3 only while every margin holds (≥15%
+CPU/RAM free, 5GB disk, zero rate-limit errors); never destroy work when
+scaling. Phase budget: 400 agent-phases ÷ team size; stages 1–10 keep their
+shares. Every animation change ships an ANIMATION SPEC; every UI element
+lives in the element inventory and needs VIEWER-ANALYZER ACCEPT before merge.
+Read: `docs/plan/ULTIMATE-VERSION.md` (ambition, metrics, 80-phase plan) ·
+`OPEN_QUESTIONS.md` (cross-area suggestions) · capacity line reported every phase.

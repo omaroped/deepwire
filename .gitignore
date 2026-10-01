@@ -85,3 +85,5 @@ tests/motion/reports/*
 tests/contracts/reports/*
 !tests/contracts/reports/canonical/
 .tools/
+# protocol v4 working files (evidence ships via docs/evidence, not here)
+upload/peers/

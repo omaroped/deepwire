@@ -56,9 +56,17 @@ function StepRf({ labels }: { labels: Record<string, string> }) {
   const down = "M 645 262 C 540 292 420 322 348 332";
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
-      {/* the aircraft, top right */}
+      {/* the aircraft, top right. P03-B2 (B1 handoff): the flip label
+          painted at local (0,16) sat ON the downward mast and on the
+          dashed link's approach — same geometry bug B1 fixed on the gcs
+          twin. Re-anchored as a separate Lbl below-right of the mast tip
+          (660,268): link ends (645,252/262) stay ≥11px clear of the text
+          box, and the quad's lowest rotor edge (y=236) clears it by ~40px. */}
       <QuadTop x={740} y={170} arm={44} motorSpeeds={[0.6, 0.6, 0.6, 0.6]} />
-      <AntennaGlyph x={660} y={240} flip label="AIR" />
+      <AntennaGlyph x={660} y={240} flip />
+      <Lbl x={714} y={290} size={13.5} fill="var(--ink-2)">
+        AIR
+      </Lbl>
 
       {/* the ground station, bottom left */}
       <Device x={220} y={420} kind="laptop" scale={1.5} color="var(--net-cyan)" />
@@ -99,10 +107,19 @@ function StepFreq({ labels }: { labels: Record<string, string> }) {
       <Chip x={330} y={180} label="2.4GHz" color={DR_ACCENT} fontSize={14} h={30} />
       <Chip x={610} y={180} label="5.8GHz" color="var(--net-amber)" fontSize={14} h={30} />
 
-      {/* the wave completing its cycles, travelling */}
-      <path d={wave} fill="none" stroke={DR_ACCENT} strokeWidth={2.2} strokeDasharray="9 7" strokeLinecap="round">
-        <animate attributeName="stroke-dashoffset" values="0;-32" dur="1.2s" repeatCount="indefinite" />
-      </path>
+      {/* the wave completing its cycles, travelling — P03-B2: was SMIL
+          stroke-dashoffset 0;-32 dur=1.2s; the dash period (9+7=16) makes
+          -32 two full periods, so the framer loop wraps seamlessly */}
+      <motion.path
+        d={wave}
+        fill="none"
+        stroke={DR_ACCENT}
+        strokeWidth={2.2}
+        strokeDasharray="9 7"
+        strokeLinecap="round"
+        animate={{ strokeDashoffset: [0, -32] }}
+        transition={{ repeat: Infinity, duration: 1.2, ease: "linear" }}
+      />
       <line x1={392} y1={180} x2={568} y2={180} stroke="var(--ink-3)" strokeWidth={1} opacity={0.5} strokeDasharray="3 5" />
       <Lbl x={480} y={132} size={13} fill="var(--ink-2)">
         {labels.cyclesTag}
@@ -114,10 +131,11 @@ function StepFreq({ labels }: { labels: Record<string, string> }) {
         {[0, 90, 180, 270].map((a) => (
           <line key={a} x1={0} y1={-28} x2={0} y2={-24} stroke="var(--ink-3)" strokeWidth={1.6} transform={`rotate(${a})`} />
         ))}
-        <g>
-          <animateTransform attributeName="transform" type="rotate" values="0;360" keyTimes="0;1" dur="1s" repeatCount="indefinite" />
+        {/* P03-B2: was SMIL rotate 0;360 dur=1s — the "one rev per second"
+            teaching claim keeps its exact period on a framer loop */}
+        <motion.g animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1, ease: "linear" }} style={{ transformOrigin: "0px 0px" }}>
           <line x1={0} y1={0} x2={0} y2={-24} stroke="var(--net-amber)" strokeWidth={2.4} strokeLinecap="round" />
-        </g>
+        </motion.g>
         <circle r={3.4} fill="var(--net-amber)" />
       </g>
       <Lbl x={480} y={318} size={12.5} weight={700} fill="var(--ink-2)">
@@ -153,10 +171,20 @@ function StepAntenna({ labels, stepT }: { labels: Record<string, string>; stepT?
       <rect x={308} y={238} width={4} height={26} rx={2} fill={DR_ACCENT} />
       <Chip x={475} y={270} label={labels.dirTag} color={DR_ACCENT} fontSize={12} h={24} />
 
-      {/* versus the spreading circle */}
-      <circle cx={310} cy={270} r={54} fill="none" stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="4 6" opacity={0.6}>
-        <animate attributeName="r" values="40;62;40" dur="4s" repeatCount="indefinite" />
-      </circle>
+      {/* versus the spreading circle — P03-B2: was SMIL r 40;62;40 dur=4s,
+          same breathing period on a framer keyframe loop */}
+      <motion.circle
+        cx={310}
+        cy={270}
+        r={54}
+        fill="none"
+        stroke="var(--ink-3)"
+        strokeWidth={1.4}
+        strokeDasharray="4 6"
+        opacity={0.6}
+        animate={{ r: [40, 62, 40] }}
+        transition={{ repeat: Infinity, duration: 4, ease: "linear" }}
+      />
       <Lbl x={310} y={348} size={12} fill="var(--ink-3)">
         {labels.omniTag}
       </Lbl>
@@ -175,9 +203,11 @@ function StepAntenna({ labels, stepT }: { labels: Record<string, string>; stepT?
         {labels.gaugeAnt}
       </Lbl>
       <rect x={560} y={432} width={300} height={16} rx={8} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1} />
-      <rect x={560} y={432} width={220} height={16} rx={8} fill={DR_ACCENT}>
-        <animate attributeName="width" values="200;280;200" dur="5.5s" repeatCount="indefinite" />
-      </rect>
+      {/* P03-B2: the antenna-quality gauge now reads the SAME stepT beat as
+          the signal bar above (was a free-running SMIL width 200;280;200
+          loop) — the narration's joint range law, both bars fall as the
+          aircraft recedes; at t=0 it holds the old 220 base width */}
+      <rect x={560} y={432} width={220 - 120 * t} height={16} rx={8} fill={DR_ACCENT} />
       <Chip x={710} y={487} label={labels.rangeTag} color={DR_ACCENT} fontSize={12.5} h={26} />
 
       <Note x={62} y={120} w={250} title={labels.antTitle} lines={[labels.antLine1, labels.antLine2]} color={DR_ACCENT} />
@@ -217,11 +247,17 @@ function StepInterference({ labels }: { labels: Record<string, string> }) {
         {labels.staticTag}
       </Lbl>
 
-      {/* the readings behind static lines */}
+      {/* the readings behind static lines — P03-B2: was SMIL opacity
+          0.75;0.25;0.75 dur=0.9s, same flicker on a framer loop */}
       <rect x={660} y={160} width={210} height={56} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.2} className="dw-elev" />
-      <path d={staticPath} fill="none" stroke="var(--danger)" strokeWidth={1.6} opacity={0.75}>
-        <animate attributeName="opacity" values="0.75;0.25;0.75" dur="0.9s" repeatCount="indefinite" />
-      </path>
+      <motion.path
+        d={staticPath}
+        fill="none"
+        stroke="var(--danger)"
+        strokeWidth={1.6}
+        animate={{ opacity: [0.75, 0.25, 0.75] }}
+        transition={{ repeat: Infinity, duration: 0.9, ease: "linear" }}
+      />
       <Lbl x={765} y={202} size={12} fill="var(--ink-3)">
         RSSI · -92dB
       </Lbl>
@@ -232,12 +268,24 @@ function StepInterference({ labels }: { labels: Record<string, string> }) {
 }
 
 function staticRays() {
+  /* P03-B2: was SMIL opacity 0.85;0.3;0.85 dur=1.4s per ray (all in
+     phase) — identical framer loop */
   return (
     <g>
       {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
-        <line key={`r-${a}`} x1={0} y1={-14} x2={0} y2={-30} stroke="var(--danger)" strokeWidth={2.2} strokeLinecap="round" transform={`rotate(${a})`} opacity={0.85}>
-          <animate attributeName="opacity" values="0.85;0.3;0.85" dur="1.4s" repeatCount="indefinite" />
-        </line>
+        <motion.line
+          key={`r-${a}`}
+          x1={0}
+          y1={-14}
+          x2={0}
+          y2={-30}
+          stroke="var(--danger)"
+          strokeWidth={2.2}
+          strokeLinecap="round"
+          transform={`rotate(${a})`}
+          animate={{ opacity: [0.85, 0.3, 0.85] }}
+          transition={{ repeat: Infinity, duration: 1.4, ease: "linear" }}
+        />
       ))}
     </g>
   );
@@ -265,9 +313,21 @@ function StepTwoWay({ labels }: { labels: Record<string, string> }) {
       <FlowDot path={down} dur={2.8} index={1} count={2} color="var(--net-cyan)" r={3.2} trail />
       {dataChips.map((tag, i) => (
         <g key={tag}>
-          <rect x={310} y={222 + i * 36} width={60} height={22} rx={11} fill="var(--net-cyan)">
-            <animate attributeName="opacity" values="0.12;0.5;0.12" begin={`${i * 0.55}s`} dur="2.8s" repeatCount="indefinite" />
-          </rect>
+          {/* P03-B2: the telemetry cascade was SMIL opacity 0.12;0.5;0.12
+              dur=2.8s begin=i·0.55s — the framer loop keeps the same
+              period and the same 0.55s cascade offset (delay applies once,
+              like the SMIL begin; before it the fill rect shows its base
+              opacity, exactly as the SMIL did) */}
+          <motion.rect
+            x={310}
+            y={222 + i * 36}
+            width={60}
+            height={22}
+            rx={11}
+            fill="var(--net-cyan)"
+            animate={{ opacity: [0.12, 0.5, 0.12] }}
+            transition={{ repeat: Infinity, duration: 2.8, delay: i * 0.55, ease: "linear" }}
+          />
           <rect x={310} y={222 + i * 36} width={60} height={22} rx={11} fill="var(--card)" stroke="var(--net-cyan)" strokeWidth={1.2} />
           <Lbl x={340} y={233 + i * 36} size={11.5} fill="var(--net-cyan)">
             {tag}
@@ -295,9 +355,14 @@ function StepTwoWay({ labels }: { labels: Record<string, string> }) {
       </g>
       <Wire d={fpv} color="var(--net-amber)" width={2} dash="8 6" />
       <rect x={640} y={390} width={190} height={60} rx={10} fill="var(--card)" stroke="var(--net-amber)" strokeWidth={1.8} className="dw-elev" />
-      <path d="M 728 412 l 22 13 l -22 13 Z" fill="var(--net-amber)" opacity={0.85}>
-        <animate attributeName="opacity" values="0.85;0.4;0.85" dur="2s" repeatCount="indefinite" />
-      </path>
+      {/* P03-B2: was SMIL opacity 0.85;0.4;0.85 dur=2s — same blink on a
+          framer loop */}
+      <motion.path
+        d="M 728 412 l 22 13 l -22 13 Z"
+        fill="var(--net-amber)"
+        animate={{ opacity: [0.85, 0.4, 0.85] }}
+        transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
+      />
       <Chip x={735} y={470} label={labels.fpvTag} color="var(--net-amber)" fontSize={12} h={24} />
 
       <Note x={62} y={128} w={250} title={labels.twoTitle} lines={[labels.twoLine1, labels.twoLine2]} color={DR_ACCENT} />

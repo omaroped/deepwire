@@ -40,6 +40,12 @@ import {
   type GuidedSceneProps,
 } from "./kit";
 
+/** smooth 0..1 ramp — the stepT beat for the vanishing outside link */
+function sm(t: number, a: number, b: number): number {
+  const x = Math.max(0, Math.min(1, (t - a) / (b - a)));
+  return x * x * (3 - 2 * x);
+}
+
 export function DrControlModesScene({ step, stepT, labels }: GuidedSceneProps) {
   const modeValue = step === 0 ? labels.modeAll : step === 1 ? labels.modeManual : step === 2 ? labels.modeAuto : step === 3 ? labels.modeProg : labels.modeCompare;
   return (
@@ -56,7 +62,7 @@ export function DrControlModesScene({ step, stepT, labels }: GuidedSceneProps) {
       {step === 0 ? <StepSources labels={labels} /> : null}
       {step === 1 ? <StepManual labels={labels} stepT={stepT} /> : null}
       {step === 2 ? <StepAuto labels={labels} /> : null}
-      {step === 3 ? <StepProgrammed labels={labels} /> : null}
+      {step === 3 ? <StepProgrammed labels={labels} stepT={stepT} /> : null}
       {step === 4 ? <StepCompare labels={labels} /> : null}
     </Sheet>
   );
@@ -149,9 +155,19 @@ function StepAuto({ labels }: { labels: Record<string, string> }) {
 
       {/* the aircraft rides its waypoint route */}
       <QuadTop x={540} y={290} arm={44} motorSpeeds={[0.62, 0.62, 0.62, 0.62]} />
-      <path d="M 575 255 L 610 220 L 650 265 L 620 315" fill="none" stroke="var(--net-violet)" strokeWidth={1.8} strokeDasharray="7 6" opacity={0.75}>
-        <animate attributeName="stroke-dashoffset" values="0;-52" dur="3s" repeatCount="indefinite" />
-      </path>
+      {/* P03-B2: marching ants were SMIL dashoffset 0;-52 dur=3s; the dash
+          period (7+6=13) makes -52 four full periods, so the framer loop
+          wraps seamlessly */}
+      <motion.path
+        d="M 575 255 L 610 220 L 650 265 L 620 315"
+        fill="none"
+        stroke="var(--net-violet)"
+        strokeWidth={1.8}
+        strokeDasharray="7 6"
+        opacity={0.75}
+        animate={{ strokeDashoffset: [0, -52] }}
+        transition={{ repeat: Infinity, duration: 3, ease: "linear" }}
+      />
       {[
         [610, 220],
         [650, 265],
@@ -172,8 +188,14 @@ function StepAuto({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 4: programmed — code on a companion board ---------- */
 
-function StepProgrammed({ labels }: { labels: Record<string, string> }) {
+function StepProgrammed({ labels, stepT }: { labels: Record<string, string>; stepT?: number }) {
   const codeLines = ["MISSION v2", "wp = [1, 2, 3]", "for w in wp:", "  goto(w)", "return HOME"];
+  /* P03-B2: the outside link now answers the step beat — it fades out
+     across a mid-step ramp and STAYS gone (the narration's "watch the
+     link vanish"), instead of the old 5s SMIL oscillation 0.45→0.08→0.45
+     that never vanished. Frozen stepT (t=1) shows the vanished state. */
+  const t = stepT ?? 1;
+  const linkOp = 0.45 - 0.37 * sm(t, 0.35, 0.6);
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       {/* the code card (left of the core — its prose rides the
@@ -185,9 +207,19 @@ function StepProgrammed({ labels }: { labels: Record<string, string> }) {
           <Lbl x={156} y={230 + i * 24} size={13.5} fill="var(--ink-2)" anchor="start" opacity={0.9}>
             {line}
           </Lbl>
-          <rect x={146} y={222 + i * 24} width={4} height={14} rx={2} fill="var(--net-violet)">
-            <animate attributeName="opacity" values="0;1;0" begin={`${i * 0.7}s`} dur="3.5s" repeatCount="indefinite" />
-          </rect>
+          {/* P03-B2: the "step by step" cursors were SMIL opacity 0;1;0
+              dur=3.5s begin=i·0.7s — same cascade on a framer loop (delay
+              applies once, like the SMIL begin) */}
+          <motion.rect
+            x={146}
+            y={222 + i * 24}
+            width={4}
+            height={14}
+            rx={2}
+            fill="var(--net-violet)"
+            animate={{ opacity: [0, 1, 0] }}
+            transition={{ repeat: Infinity, duration: 3.5, delay: i * 0.7, ease: "linear" }}
+          />
         </g>
       ))}
 
@@ -200,13 +232,24 @@ function StepProgrammed({ labels }: { labels: Record<string, string> }) {
       {/* the aircraft flies its scripted loop with no outside link */}
       <Wire d="M 484 262 C 495 252 500 245 506 238" color={DR_ACCENT} width={2} />
       <QuadTop x={570} y={200} arm={40} motorSpeeds={[0.7, 0.7, 0.7, 0.7]} />
-      <circle cx={570} cy={200} r={66} fill="none" stroke={DR_ACCENT} strokeWidth={1.4} strokeDasharray="10 8" opacity={0.5}>
-        <animate attributeName="stroke-dashoffset" values="0;-72" dur="5s" repeatCount="indefinite" />
-      </circle>
+      {/* P03-B2: the scripted loop's ants were SMIL dashoffset 0;-72
+          dur=5s; dash period (10+8=18) makes -72 four full periods —
+          seamless framer loop */}
+      <motion.circle
+        cx={570}
+        cy={200}
+        r={66}
+        fill="none"
+        stroke={DR_ACCENT}
+        strokeWidth={1.4}
+        strokeDasharray="10 8"
+        opacity={0.5}
+        animate={{ strokeDashoffset: [0, -72] }}
+        transition={{ repeat: Infinity, duration: 5, ease: "linear" }}
+      />
 
       {/* the outside link fades away to nothing */}
-      <g>
-        <animate attributeName="opacity" values="0.45;0.08;0.45" dur="5s" repeatCount="indefinite" />
+      <g opacity={linkOp}>
         <Wire d="M 570 266 L 570 280" color="var(--ink-3)" width={1.6} dash="3 5" />
         <Chip x={570} y={302} label={labels.noLinkTag} color="var(--ink-3)" fontSize={13.5} h={26} />
       </g>

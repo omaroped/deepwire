@@ -175,9 +175,22 @@ function StepCharger({ labels }: { labels: Record<string, string> }) {
       <rect x={220} y={230} width={180} height={110} rx={12} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={2} className="dw-elev" />
       <rect x={240} y={250} width={140} height={44} rx={6} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1} />
       {[0, 1].map((i) => (
-        <rect key={i} x={248} y={258 + i * 20} width={124} height={9} rx={4} fill="var(--net-amber)" opacity={0.85}>
-          <animate attributeName="width" values="124;44;124" dur={`${4 + i}s`} repeatCount="indefinite" />
-        </rect>
+        /* P03-B2: the iMax channel bars were SMIL width 124;44;124
+           dur=(4+i)s — same charge/drain sweep on framer loops (width
+           animates from the fixed left edge x=248, exactly like the
+           SMIL attribute animation) */
+        <motion.rect
+          key={i}
+          x={248}
+          y={258 + i * 20}
+          width={124}
+          height={9}
+          rx={4}
+          fill="var(--net-amber)"
+          opacity={0.85}
+          animate={{ width: [124, 44, 124] }}
+          transition={{ repeat: Infinity, duration: 4 + i, ease: "linear" }}
+        />
       ))}
       <Lbl x={310} y={322} size={15} weight={700} fill="var(--ink-2)">
         iMax B6
@@ -311,9 +324,18 @@ function StepCompat({ labels }: { labels: Record<string, string> }) {
             <Lbl x={c.x + 60} y={178} size={13.5} weight={700} fill="var(--mod-drones-text)">
               6S
             </Lbl>
-            <circle cx={dot} cy={200} r={7} fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={2.6}>
-              <animate attributeName="r" values="7;9;7" dur="2.8s" repeatCount="indefinite" />
-            </circle>
+            {/* shared-S payoff dot — P03-B2: was SMIL r 7;9;7 dur=2.8s,
+                same breathing period on a framer loop */}
+            <motion.circle
+              cx={dot}
+              cy={200}
+              r={7}
+              fill="var(--card)"
+              stroke="var(--mod-drones)"
+              strokeWidth={2.6}
+              animate={{ r: [7, 9, 7] }}
+              transition={{ repeat: Infinity, duration: 2.8, ease: "linear" }}
+            />
             {/* shared-S connector joins the three dots below the cards */}
             {i < 2 ? <Wire d={`M ${dot} 210 C ${dot} 252 ${cards[i + 1].x + 65} 252 ${cards[i + 1].x + 65} 210`} color="var(--net-violet)" width={1.6} dash="5 5" /> : null}
           </motion.g>

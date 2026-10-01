@@ -200,14 +200,21 @@ function StepCRate({ labels }: { labels: Record<string, string> }) {
       <Lbl x={265} y={397} size={12.5} weight={700} fill="var(--stage-ink)">
         {labels.timeLong}
       </Lbl>
-      {/* high C: the speed wheel spins fast */}
+      {/* high C: the speed wheel spins fast — P03-B2: was SMIL rotate
+          0;1080 dur=1.6s (675°/s, 3 full turns per loop = seamless); the
+          framer loop keeps the exact period, and the data-motion-map
+          claim stays on the mover it describes */}
       <g transform="translate(712 397)">
         <circle r={26} fill="var(--card)" stroke="var(--net-amber)" strokeWidth={2} className="dw-elev" />
-        <g data-motion-map="speed-wheel:c-rate-tradeoff">
-          <animateTransform attributeName="transform" type="rotate" values="0;1080" keyTimes="0;1" dur="1.6s" repeatCount="indefinite" />
+        <motion.g
+          data-motion-map="speed-wheel:c-rate-tradeoff"
+          animate={{ rotate: 1080 }}
+          transition={{ repeat: Infinity, duration: 1.6, ease: "linear" }}
+          style={{ transformOrigin: "0px 0px" }}
+        >
           <line x1={-18} y1={0} x2={18} y2={0} stroke="var(--net-amber)" strokeWidth={2.6} strokeLinecap="round" />
           <line x1={0} y1={-18} x2={0} y2={18} stroke="var(--net-amber)" strokeWidth={2.6} strokeLinecap="round" opacity={0.6} />
-        </g>
+        </motion.g>
         <circle r={4} fill="var(--net-amber)" />
       </g>
       <Lbl x={712} y={446} size={12.5} weight={700} fill="var(--net-amber)">

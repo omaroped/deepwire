@@ -47,7 +47,7 @@ export function DrBuildToFlyScene({ step, stepT, labels }: GuidedSceneProps) {
             ]
       }
     >
-      {step === 0 ? <StepPrinting labels={labels} /> : null}
+      {step === 0 ? <StepPrinting labels={labels} stepT={stepT} /> : null}
       {step === 1 ? <StepFoamWood labels={labels} /> : null}
       {step === 2 ? <StepLibrary labels={labels} /> : null}
       {step === 3 ? <StepArchitecture labels={labels} /> : null}
@@ -58,7 +58,18 @@ export function DrBuildToFlyScene({ step, stepT, labels }: GuidedSceneProps) {
 
 /* ---------- Step 1: 3D printing ---------- */
 
-function StepPrinting({ labels }: { labels: Record<string, string> }) {
+/** smooth 0..1 ramp — the stepT beat for the layer reveal */
+function sm(t: number, a: number, b: number): number {
+  const x = Math.max(0, Math.min(1, (t - a) / (b - a)));
+  return x * x * (3 - 2 * x);
+}
+
+function StepPrinting({ labels, stepT }: { labels: Record<string, string>; stepT?: number }) {
+  /* P03-B2: the printed stack now ACCUMULATES with the step beat —
+     layer i fades in at t≈0.14+i·0.18 and stays (narration: "layer
+     upon layer"); was a fixed-position SMIL opacity shimmer. Frozen
+     stepT (t=1) shows the full stack at the same base opacities. */
+  const t = stepT ?? 1;
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       {/* printer: frame + nozzle + growing layers */}
@@ -66,18 +77,18 @@ function StepPrinting({ labels }: { labels: Record<string, string> }) {
         <rect x={-110} y={-70} width={220} height={150} rx={10} fill="none" stroke="var(--ink-2)" strokeWidth={2.4} />
         {/* gantry */}
         <line x1={-110} y1={-70} x2={110} y2={-70} stroke="var(--ink-2)" strokeWidth={3} />
-        {/* nozzle rides the gantry */}
-        <g>
-          <animateTransform attributeName="transform" type="translate" values="-60 -70; 60 -70; -60 -70" keyTimes="0;0.5;1" dur="4s" repeatCount="indefinite" />
+        {/* nozzle rides the gantry — P03-B2: was SMIL translate
+            -60 -70 → 60 -70 → -60 -70 dur=4s; the framer loop keeps the
+            same shuttle period and the same -70 y rail */}
+        <motion.g animate={{ x: [-60, 60, -60], y: -70 }} transition={{ repeat: Infinity, duration: 4, ease: "linear" }}>
           <path d="M -9 0 L 9 0 L 5 16 L -5 16 Z" fill="var(--ink-2)" />
           <line x1={0} y1={-14} x2={0} y2={0} stroke="var(--danger)" strokeWidth={3} />
-        </g>
+        </motion.g>
         {/* printed layers stack */}
-        {[0, 1, 2, 3].map((i) => (
-          <rect key={i} x={-70} y={58 - i * 12} width={140} height={9} rx={2} fill={DR_ACCENT} opacity={0.28 + i * 0.14}>
-            <animate attributeName="opacity" values={`${0.28 + i * 0.14};${0.5 + i * 0.1};${0.28 + i * 0.14}`} dur={`${3 + i * 0.4}s`} repeatCount="indefinite" />
-          </rect>
-        ))}
+        {[0, 1, 2, 3].map((i) => {
+          const base = 0.28 + i * 0.14;
+          return <rect key={i} x={-70} y={58 - i * 12} width={140} height={9} rx={2} fill={DR_ACCENT} opacity={base * sm(t, 0.14 + i * 0.18, 0.3 + i * 0.18)} />;
+        })}
       </g>
       {/* material chips */}
       <Chip x={740} y={150} label="ABS" color={DR_ACCENT} fontSize={13} h={28} />
@@ -99,9 +110,18 @@ function StepFoamWood({ labels }: { labels: Record<string, string> }) {
       {/* foam block with laser cut path */}
       <g transform="translate(270 230)">
         <rect x={-90} y={-55} width={180} height={110} rx={8} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={2} className="dw-elev" />
-        <path d="M -70 0 C -30 -34 30 -34 70 0 C 30 34 -30 34 -70 0 Z" fill="none" stroke="var(--net-amber)" strokeWidth={2} strokeDasharray="6 5">
-          <animate attributeName="stroke-dashoffset" values="0;-44" dur="3s" repeatCount="indefinite" />
-        </path>
+        {/* P03-B2: the laser cut path was SMIL dashoffset 0;-44 dur=3s;
+            dash period (6+5=11) makes -44 four full periods — seamless
+            framer loop */}
+        <motion.path
+          d="M -70 0 C -30 -34 30 -34 70 0 C 30 34 -30 34 -70 0 Z"
+          fill="none"
+          stroke="var(--net-amber)"
+          strokeWidth={2}
+          strokeDasharray="6 5"
+          animate={{ strokeDashoffset: [0, -44] }}
+          transition={{ repeat: Infinity, duration: 3, ease: "linear" }}
+        />
         <Lbl x={0} y={82} size={13} weight={700} fill="var(--mod-drones-text)">
           {labels.foamName}
         </Lbl>

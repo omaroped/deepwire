@@ -104,12 +104,21 @@ function StepWires({ labels }: { labels: Record<string, string> }) {
 function StepRole({ labels }: { labels: Record<string, string> }) {
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
-      {/* big ESC body with pulsing energy core */}
+      {/* big ESC body */}
       <rect x={330} y={200} width={300} height={100} rx={16} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={2.4} className="dw-elev" />
-      <circle cx={480} cy={250} r={26} fill="none" stroke="var(--net-amber)" strokeWidth={2}>
-        <animate attributeName="r" values="20;30;20" dur="2.6s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.9;0.4;0.9" dur="2.6s" repeatCount="indefinite" />
-      </circle>
+      {/* pulsing energy core — P03-B2: was SMIL r 20;30;20 + opacity
+          0.9;0.4;0.9 dur=2.6s; both keyframe tracks ride one framer loop
+          at the same period (base r kept for SSR) */}
+      <motion.circle
+        cx={480}
+        cy={250}
+        r={26}
+        fill="none"
+        stroke="var(--net-amber)"
+        strokeWidth={2}
+        animate={{ r: [20, 30, 20], opacity: [0.9, 0.4, 0.9] }}
+        transition={{ repeat: Infinity, duration: 2.6, ease: "linear" }}
+      />
       <Lbl x={480} y={222} size={17} weight={700} fill="var(--mod-drones-text)">
         ESC
       </Lbl>

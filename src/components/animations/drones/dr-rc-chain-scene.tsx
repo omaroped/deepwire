@@ -79,17 +79,19 @@ function StepChain({ labels }: { labels: Record<string, string> }) {
       {/* station 2 — the air waves */}
       <AntennaGlyph x={250} y={302} radiating={false} />
       <AntennaGlyph x={368} y={302} radiating={false} flip />
+      {/* P03-B2: the radio waves were SMIL opacity 0.75;0.25;0.75
+          dur=(2.2+i·0.5)s — same stagger of periods on framer loops */}
       {[0, 1, 2].map((i) => (
-        <path
+        <motion.path
           key={i}
           d={`M 278 298 a 12 12 0 0 1 0 16 M 292 292 a 20 20 0 0 1 0 28 M 306 284 a 30 30 0 0 1 0 44`}
           fill="none"
           stroke="var(--net-violet)"
           strokeWidth={1.8}
           opacity={0.75}
-        >
-          <animate attributeName="opacity" values="0.75;0.25;0.75" dur={`${2.2 + i * 0.5}s`} repeatCount="indefinite" />
-        </path>
+          animate={{ opacity: [0.75, 0.25, 0.75] }}
+          transition={{ repeat: Infinity, duration: 2.2 + i * 0.5, ease: "linear" }}
+        />
       ))}
 
       {/* stations 3 & 4 — receiver then flight controller */}
@@ -146,7 +148,17 @@ function StepChain({ labels }: { labels: Record<string, string> }) {
 
 function StepPairing({ labels }: { labels: Record<string, string> }) {
   const chans = [0, 1, 2, 3, 4, 5];
-  const fills = ["240;150;240", "180;260;180", "210;210;210", "150;250;150", "230;170;230", "190;220;190"];
+  /* P03-B2: the six channel bars were SMIL width loops over the fills
+     strings — now plain numeric keyframes, same per-channel periods
+     dur=(3+c·0.4)s (channels 1-6 each march 240→lo→240) */
+  const fills: Array<[number, number, number]> = [
+    [240, 150, 240],
+    [180, 260, 180],
+    [210, 210, 210],
+    [150, 250, 150],
+    [230, 170, 230],
+    [190, 220, 190],
+  ];
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       {/* one box around transmitter and receiver = pairing */}
@@ -172,9 +184,16 @@ function StepPairing({ labels }: { labels: Record<string, string> }) {
             {`CH${c + 1}`}
           </Lbl>
           <rect x={620} y={210 + c * 22} width={240} height={10} rx={5} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1} />
-          <rect x={620} y={210 + c * 22} width={200} height={10} rx={5} fill="var(--net-violet)">
-            <animate attributeName="width" values={`${fills[c]}`} dur={`${3 + c * 0.4}s`} repeatCount="indefinite" />
-          </rect>
+          <motion.rect
+            x={620}
+            y={210 + c * 22}
+            width={200}
+            height={10}
+            rx={5}
+            fill="var(--net-violet)"
+            animate={{ width: fills[c] }}
+            transition={{ repeat: Infinity, duration: 3 + c * 0.4, ease: "linear" }}
+          />
         </g>
       ))}
       <Lbl x={715} y={375} size={13.5} fill="var(--ink-3)">

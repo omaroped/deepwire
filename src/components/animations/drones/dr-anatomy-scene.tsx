@@ -27,7 +27,6 @@ export { DR_ANATOMY_SCENE_LABELS } from "./dr-anatomy-labels";
 import React from "react";
 import { motion } from "framer-motion";
 import { Lbl, Note, Chip, Wire } from "../shared";
-import { pulseAnim } from "../ambient/shared";
 import {
   Sheet,
   QuadTop,
@@ -249,17 +248,27 @@ function StepMap({ labels }: { labels: Record<string, string> }) {
       <Lbl x={480} y={343} size={13.5} fill="var(--ink-3)">
         {labels.mapHint}
       </Lbl>
-      {/* the five chips light in course-phase sequence */}
+      {/* the five chips light in course-phase sequence — P03-B2: was a
+          12s SMIL opacity cycle (pulseAnim start i·0.2, rest 0.42 → peak
+          1 → rest). The SAME phase sequence rides framer keyframes on one
+          12s clock: times reproduce the pulseAnim ramp (start, +0.05 rise,
+          +0.07 fall) and first==last makes the compass loop seamless;
+          reduced-motion now gates it too. */}
       {MAP_POS.map(([x, y], i) => {
-        const pa = pulseAnim(i * 0.2, 0.05, 0.07, 1, 0.42);
+        const s = Math.max(0.01, i * 0.2);
+        const p = s + 0.05;
+        const e = p + 0.07;
         return (
-          <g key={ZONE_KEYS[i]}>
-            <animate attributeName="opacity" values={pa.values} keyTimes={pa.keyTimes} dur="12s" repeatCount="indefinite" />
+          <motion.g
+            key={ZONE_KEYS[i]}
+            animate={{ opacity: [0.42, 0.42, 1, 0.42, 0.42] }}
+            transition={{ duration: 12, times: [0, s, p, e, 1], repeat: Infinity, ease: "linear" }}
+          >
             <Chip x={x} y={y} label={labels[ZONE_KEYS[i]]} color={ZONE_COLORS[i]} fontSize={13.5} h={30} />
             <Lbl x={x} y={y + 29} size={13.5} fill="var(--ink-3)">
               {labels[PHASE_KEYS[i]]}
             </Lbl>
-          </g>
+          </motion.g>
         );
       })}
       <Note x={62} y={138} w={250} title={labels.mapTitle} lines={[labels.mapLine1, labels.mapLine2]} color={DR_ACCENT} size={13.5} />

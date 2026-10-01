@@ -80,12 +80,16 @@ function StepBrushes({ labels }: { labels: Record<string, string> }) {
         {/* rotating commutator drum with contact segments */}
         <g>
           <circle cx={480} cy={290} r={42} fill="var(--panel)" stroke="var(--ink-2)" strokeWidth={1.6} />
-          <g>
-            <animateTransform attributeName="transform" type="rotate" values="0;360" keyTimes="0;1" dur="3.2s" repeatCount="indefinite" />
+          {/* P03-B2: was SMIL rotate 0;360 dur=3.2s. The SMIL rotate had
+              no center — it spun the segments around the USER-SPACE origin
+              (0,0), sweeping them off the drum; the framer loop rotates
+              around the drum center (480,290), the intent the segments'
+              own rotate(a 480 290) transforms already encode. */}
+          <motion.g animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 3.2, ease: "linear" }} style={{ transformOrigin: "480px 290px" }}>
             {[0, 60, 120, 180, 240, 300].map((a) => (
               <line key={a} x1={498} y1={290} x2={520} y2={290} stroke="var(--ink-3)" strokeWidth={2} transform={`rotate(${a} 480 290)`} />
             ))}
-          </g>
+          </motion.g>
           <circle cx={480} cy={290} r={5} fill={DR_ACCENT} />
         </g>
         {/* the two carbon brushes pressing inward from outside */}
@@ -96,14 +100,17 @@ function StepBrushes({ labels }: { labels: Record<string, string> }) {
             <line x1={522} y1={b.y + b.s * 43} x2={522} y2={b.y + b.s * 26} stroke="var(--ink-3)" strokeWidth={2} />
           </g>
         ))}
-        {/* sparks scattering at both contacts */}
+        {/* sparks scattering at both contacts — P03-B2: was SMIL opacity
+            1;0.15;1 dur=(0.5+i·0.17)s per spark; same per-spark periods on
+            framer loops (no begin offsets — all sparks start together,
+            exactly like the SMIL) */}
         {[
           { x: 446, y: 188, d: "M 0 0 L -9 -12" },
           { x: 514, y: 188, d: "M 0 0 L 10 -10" },
           { x: 446, y: 392, d: "M 0 0 L -9 12" },
           { x: 514, y: 392, d: "M 0 0 L 10 10" },
         ].map((s, i) => (
-          <path
+          <motion.path
             key={i}
             d={s.d}
             transform={`translate(${s.x} ${s.y})`}
@@ -111,9 +118,9 @@ function StepBrushes({ labels }: { labels: Record<string, string> }) {
             strokeWidth={2}
             strokeLinecap="round"
             fill="none"
-          >
-            <animate attributeName="opacity" values="1;0.15;1" dur={`${0.5 + i * 0.17}s`} repeatCount="indefinite" />
-          </path>
+            animate={{ opacity: [1, 0.15, 1] }}
+            transition={{ repeat: Infinity, duration: 0.5 + i * 0.17, ease: "linear" }}
+          />
         ))}
       </g>
       {/* the wear gauge — brushes consumed over time */}
@@ -181,15 +188,31 @@ function StepPhases({ labels }: { labels: Record<string, string> }) {
       <Lbl x={806} y={306} size={11} fill="var(--ink-3)">
         3-phase
       </Lbl>
-      {/* the three phase wires, pulsing in sequence */}
+      {/* the three phase wires, pulsing in sequence — P03-B2: the A→B→C
+          commutation was SMIL (opacity 0.25;1;0.25 / r 4;8;4) dur=3.6s
+          begin=i·1.2s; the framer loops keep the same period and the same
+          1.2s phase offsets (delay applies once, like the SMIL begin;
+          before it the elements show their base 0.85 / r=5 state, exactly
+          as the SMIL did) */}
       {phases.map((p, i) => (
         <g key={p.name}>
-          <path d={`M ${240 + i * 16} ${268 + i * 22} C 420 ${240 + i * 40} 600 ${230 + i * 30} 736 ${276 + i * 18}`} fill="none" stroke={p.color} strokeWidth={2.6} opacity={0.85}>
-            <animate attributeName="opacity" values="0.25;1;0.25" keyTimes="0;0.5;1" dur="3.6s" begin={`${i * 1.2}s`} repeatCount="indefinite" />
-          </path>
-          <circle cx={240 + i * 16} cy={268 + i * 22} r={5} fill={p.color}>
-            <animate attributeName="r" values="4;8;4" keyTimes="0;0.5;1" dur="3.6s" begin={`${i * 1.2}s`} repeatCount="indefinite" />
-          </circle>
+          <motion.path
+            d={`M ${240 + i * 16} ${268 + i * 22} C 420 ${240 + i * 40} 600 ${230 + i * 30} 736 ${276 + i * 18}`}
+            fill="none"
+            stroke={p.color}
+            strokeWidth={2.6}
+            opacity={0.85}
+            animate={{ opacity: [0.25, 1, 0.25] }}
+            transition={{ repeat: Infinity, duration: 3.6, delay: i * 1.2, ease: "linear" }}
+          />
+          <motion.circle
+            cx={240 + i * 16}
+            cy={268 + i * 22}
+            r={5}
+            fill={p.color}
+            animate={{ r: [4, 8, 4] }}
+            transition={{ repeat: Infinity, duration: 3.6, delay: i * 1.2, ease: "linear" }}
+          />
           <Lbl x={700} y={330 + i * 26} size={13} weight={700} fill={p.color}>
             {p.name}
           </Lbl>

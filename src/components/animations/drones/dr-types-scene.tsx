@@ -200,10 +200,12 @@ function StepVtol({ labels, stepT }: { labels: Record<string, string>; stepT?: n
         <path d="M 420 303 L 402 272 L 414 270 L 434 303 Z" fill="var(--card)" stroke={DR_ACCENT} strokeWidth={1.6} strokeLinejoin="round" />
         <g transform="translate(576 309)">
           <circle r={13} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={1.6} />
-          <g>
-            <animateTransform attributeName="transform" type="rotate" values="0;360" keyTimes="0;1" dur="0.5s" repeatCount="indefinite" />
+          {/* P03-B2: was SMIL rotate 0;360 dur=0.5s indefinite — same
+              framer loop the kit PlaneSide prop uses (period + linear
+              easing preserved, 0≡360 seamless) */}
+          <motion.g animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.5, ease: "linear" }} style={{ transformOrigin: "0px 0px" }}>
             <line x1={0} y1={-12} x2={0} y2={12} stroke={DR_ACCENT} strokeWidth={2.2} strokeLinecap="round" opacity={0.75} />
-          </g>
+          </motion.g>
         </g>
         <ForceArrow x={600} y={309} dx={96} dy={0} label={labels.fwdLabel} color="var(--net-amber)" width={3.5} />
       </g>
@@ -267,10 +269,11 @@ function StepUses({ labels }: { labels: Record<string, string> }) {
               <rect x={716} y={246} width={48} height={32} rx={5} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={1.8} className="dw-elev uses-station-scan" />
               <line x1={740} y1={278} x2={740} y2={288} stroke={DR_ACCENT} strokeWidth={2} />
               <line x1={724} y1={290} x2={756} y2={290} stroke={DR_ACCENT} strokeWidth={2.4} strokeLinecap="round" />
-              <g>
-                <animateTransform attributeName="transform" type="rotate" values="0 740 262;360 740 262" dur="3s" repeatCount="indefinite" />
+              {/* P03-B2: was SMIL rotate around (740,262) dur=3s —
+                  same sweep, framer loop, linear */}
+              <motion.g animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 3, ease: "linear" }} style={{ transformOrigin: "740px 262px" }}>
                 <line x1={740} y1={262} x2={758} y2={254} stroke="var(--net-cyan)" strokeWidth={1.6} strokeLinecap="round" opacity={0.8} />
-              </g>
+              </motion.g>
             </g>
           )}
           <Chip x={s.x} y={322} label={s.chip} color={DR_ACCENT} fontSize={13} h={30} />

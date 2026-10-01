@@ -37,7 +37,13 @@ import {
   type GuidedSceneProps,
 } from "./kit";
 
-export function DrFlightControllerScene({ step, labels }: GuidedSceneProps) {
+/** smooth 0..1 ramp — the stepT beat for the four-duties sequence */
+function sm(t: number, a: number, b: number): number {
+  const x = Math.max(0, Math.min(1, (t - a) / (b - a)));
+  return x * x * (3 - 2 * x);
+}
+
+export function DrFlightControllerScene({ step, stepT, labels }: GuidedSceneProps) {
   return (
     <Sheet
       title={labels.title}
@@ -50,7 +56,7 @@ export function DrFlightControllerScene({ step, labels }: GuidedSceneProps) {
       ]}
     >
       {step === 0 ? <StepBrain labels={labels} /> : null}
-      {step === 1 ? <StepFunctions labels={labels} /> : null}
+      {step === 1 ? <StepFunctions labels={labels} stepT={stepT} /> : null}
       {step === 2 ? <StepMotion labels={labels} /> : null}
       {step === 3 ? <StepPosition labels={labels} /> : null}
       {step === 4 ? <StepModels labels={labels} /> : null}
@@ -76,13 +82,34 @@ function StepBrain({ labels }: { labels: Record<string, string> }) {
           <rect x={352 + i * 33} y={374} width={8} height={12} rx={2} fill="var(--net-amber)" opacity={0.85} />
         </g>
       ))}
-      {/* sensor rings around the MCU */}
-      <circle cx={480} cy={290} r={84} fill="none" stroke={DR_ACCENT} strokeWidth={1.2} strokeDasharray="4 6" opacity={0.55}>
-        <animate attributeName="stroke-dashoffset" values="0;-40" dur="6s" repeatCount="indefinite" />
-      </circle>
-      <circle cx={480} cy={290} r={62} fill="none" stroke={DR_ACCENT} strokeWidth={1.2} strokeDasharray="4 6" opacity={0.4}>
-        <animate attributeName="stroke-dashoffset" values="0;40" dur="5s" repeatCount="indefinite" />
-      </circle>
+      {/* sensor rings around the MCU — P03-B2: the marching dash rings
+          were SMIL dashoffset 0;-40 dur=6s / 0;40 dur=5s and the halo was
+          SMIL opacity 0.35;0;0.35 dur=3.6s; dash period (4+6=10) makes
+          ±40 four full periods, so all three framer loops wrap seamlessly */}
+      <motion.circle
+        cx={480}
+        cy={290}
+        r={84}
+        fill="none"
+        stroke={DR_ACCENT}
+        strokeWidth={1.2}
+        strokeDasharray="4 6"
+        opacity={0.55}
+        animate={{ strokeDashoffset: [0, -40] }}
+        transition={{ repeat: Infinity, duration: 6, ease: "linear" }}
+      />
+      <motion.circle
+        cx={480}
+        cy={290}
+        r={62}
+        fill="none"
+        stroke={DR_ACCENT}
+        strokeWidth={1.2}
+        strokeDasharray="4 6"
+        opacity={0.4}
+        animate={{ strokeDashoffset: [0, 40] }}
+        transition={{ repeat: Infinity, duration: 5, ease: "linear" }}
+      />
       {/* the MCU heart with a breathing core */}
       <rect x={430} y={260} width={100} height={60} rx={8} fill="var(--panel)" stroke="var(--ink-2)" strokeWidth={2} />
       <Lbl x={480} y={282} size={16} weight={700} fill="var(--stage-ink)">
@@ -91,9 +118,18 @@ function StepBrain({ labels }: { labels: Record<string, string> }) {
       <Lbl x={480} y={304} size={13.5} fill="var(--ink-3)">
         ≈ Arduino
       </Lbl>
-      <circle cx={480} cy={290} r={96} fill="none" stroke={DR_ACCENT} strokeWidth={1}>
-        <animate attributeName="opacity" values="0.35;0;0.35" dur="3.6s" repeatCount="indefinite" />
-      </circle>
+      {/* the MCU heart's breathing halo — P03-B2: was SMIL opacity
+          0.35;0;0.35 dur=3.6s, same period on a framer loop */}
+      <motion.circle
+        cx={480}
+        cy={290}
+        r={96}
+        fill="none"
+        stroke={DR_ACCENT}
+        strokeWidth={1}
+        animate={{ opacity: [0.35, 0, 0.35] }}
+        transition={{ repeat: Infinity, duration: 3.6, ease: "linear" }}
+      />
 
       {/* the three layers stacked to the side (desktop; the
          narration panel carries them on phone) */}
@@ -115,7 +151,13 @@ function StepBrain({ labels }: { labels: Record<string, string> }) {
 
 /* ---------- Step 2: the four functions around the FC ---------- */
 
-function StepFunctions({ labels }: { labels: Record<string, string> }) {
+function StepFunctions({ labels, stepT }: { labels: Record<string, string>; stepT?: number }) {
+  /* P03-B2: the four duties light IN TURN on the step beat and stay lit
+     (was a free-running SMIL highlight loop 0;0.42;0 dur=4.4s begin=i·1.1s
+     that restarted mid-step, so a learner entering at t=3s saw duty 3
+     first). Ramp windows: duty i lights at t=0.16+i·0.2 → 0.3+i·0.2.
+     Frozen stepT (t=1) shows all four lit at the old 0.42 peak. */
+  const t = stepT ?? 1;
   const fns = [
     { x: 370, y: 175, name: labels.fnCmd },
     { x: 590, y: 175, name: labels.fnPos },
@@ -139,19 +181,20 @@ function StepFunctions({ labels }: { labels: Record<string, string> }) {
         {labels.functionsHint}
       </Lbl>
 
-      {fns.map((f, i) => (
-        <g key={f.name}>
-          <Wire d={wires[i]} color={DR_ACCENT} width={1.8} />
-          {/* the duty lights up in turn, one second apart */}
-          <rect x={f.x - 52} y={f.y - 14} width={104} height={28} rx={14} fill={DR_ACCENT}>
-            <animate attributeName="opacity" values="0;0.42;0" begin={`${i * 1.1}s`} dur="4.4s" repeatCount="indefinite" />
-          </rect>
-          <Chip x={f.x} y={f.y} label={f.name} color={DR_ACCENT} fontSize={13.5} h={28} w={104} />
-          <Lbl x={f.x + 64} y={f.y - 8} size={13.5} fill="var(--ink-3)">
-            {`${i + 1}`}
-          </Lbl>
-        </g>
-      ))}
+      {fns.map((f, i) => {
+        const lit = 0.42 * sm(t, 0.16 + i * 0.2, 0.3 + i * 0.2);
+        return (
+          <g key={f.name}>
+            <Wire d={wires[i]} color={DR_ACCENT} width={1.8} />
+            {/* the duty lights up in turn, one beat apart (stepT-anchored) */}
+            <rect x={f.x - 52} y={f.y - 14} width={104} height={28} rx={14} fill={DR_ACCENT} opacity={lit} />
+            <Chip x={f.x} y={f.y} label={f.name} color={DR_ACCENT} fontSize={13.5} h={28} w={104} />
+            <Lbl x={f.x + 64} y={f.y - 8} size={13.5} fill="var(--ink-3)">
+              {`${i + 1}`}
+            </Lbl>
+          </g>
+        );
+      })}
 
       <Note x={62} y={340} w={250} title={labels.fnTitle} lines={[labels.fnLine1, labels.fnLine2]} color={DR_ACCENT} size={13.5} />
     </motion.g>
@@ -166,16 +209,23 @@ function StepMotion({ labels }: { labels: Record<string, string> }) {
       {/* the gyroscope — three rotating axis rings (left of the
          core; its stream enters the frame) */}
       <g>
+        {/* P03-B2: the gyro rings were SMIL rotate 0→dir·360 around
+            (300,300) dur=7/5/3.4s — same CW/CCW law and periods on framer
+            loops (0≡360 seamless) */}
         {[
           { r: 66, dur: 7, dir: 1 },
           { r: 48, dur: 5, dir: -1 },
           { r: 30, dur: 3.4, dir: 1 },
         ].map((ring, i) => (
-          <g key={i}>
-            <animateTransform attributeName="transform" type="rotate" from={`0 300 300`} to={`${ring.dir * 360} 300 300`} dur={`${ring.dur}s`} repeatCount="indefinite" />
+          <motion.g
+            key={i}
+            animate={{ rotate: ring.dir * 360 }}
+            transition={{ repeat: Infinity, duration: ring.dur, ease: "linear" }}
+            style={{ transformOrigin: "300px 300px" }}
+          >
             <circle cx={300} cy={300} r={ring.r} fill="none" stroke={DR_ACCENT} strokeWidth={1.8} opacity={0.75} strokeDasharray={i === 0 ? "60 22" : undefined} />
             <line x1={300} y1={300 - ring.r} x2={300} y2={300 - ring.r + 12} stroke="var(--net-amber)" strokeWidth={2.4} strokeLinecap="round" />
-          </g>
+          </motion.g>
         ))}
         <circle cx={300} cy={300} r={7} fill={DR_ACCENT} />
       </g>
@@ -238,10 +288,19 @@ function StepPosition({ labels }: { labels: Record<string, string> }) {
       {/* barometer — a living pressure column */}
       <Wire d="M 440 207 C 390 235 330 260 306 288" color="var(--net-cyan)" width={1.8} />
       <rect x={299} y={290} width={22} height={80} rx={5} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.8} />
-      <rect x={302} y={330} width={16} height={37} rx={3} fill="var(--net-cyan)">
-        <animate attributeName="y" values="330;318;330;338;330" dur="5s" repeatCount="indefinite" />
-        <animate attributeName="height" values="37;49;37;29;37" dur="5s" repeatCount="indefinite" />
-      </rect>
+      {/* a living pressure column — P03-B2: was SMIL y 330;318;330;338;330
+          + height 37;49;37;29;37 dur=5s (bottom edge fixed at 367); both
+          tracks ride one framer loop, first==last = seamless */}
+      <motion.rect
+        x={302}
+        y={330}
+        width={16}
+        height={37}
+        rx={3}
+        fill="var(--net-cyan)"
+        animate={{ y: [330, 318, 330, 338, 330], height: [37, 49, 37, 29, 37] }}
+        transition={{ repeat: Infinity, duration: 5, ease: "linear" }}
+      />
       <line x1={292} y1={290} x2={328} y2={290} stroke="var(--ink-3)" strokeWidth={1.6} />
       <Lbl x={310} y={392} size={13.5} weight={700} fill="var(--mod-drones-text)">
         BARO
@@ -256,11 +315,12 @@ function StepPosition({ labels }: { labels: Record<string, string> }) {
       <Lbl x={415} y={306} size={13.5} fill="var(--ink-3)">
         N
       </Lbl>
-      <g>
-        <animateTransform attributeName="transform" type="rotate" values="-18 395 330; 14 395 330; -18 395 330" dur="6s" repeatCount="indefinite" />
+      {/* P03-B2: the seeking needle was SMIL rotate -18;14;-18 around
+          (395,330) dur=6s — same swing on a framer loop */}
+      <motion.g animate={{ rotate: [-18, 14, -18] }} transition={{ repeat: Infinity, duration: 6, ease: "linear" }} style={{ transformOrigin: "395px 330px" }}>
         <path d="M 395 300 L 403 330 L 395 360 L 387 330 Z" fill="var(--net-violet)" opacity={0.8} />
         <circle cx={395} cy={330} r={4} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.4} />
-      </g>
+      </motion.g>
       <Lbl x={395} y={392} size={13.5} weight={700} fill="var(--mod-drones-text)">
         MAG
       </Lbl>
@@ -277,9 +337,9 @@ function StepPosition({ labels }: { labels: Record<string, string> }) {
       </g>
       <line x1={485} y1={268} x2={486} y2={352} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="3 5" />
       <circle cx={486} cy={362} r={11} fill="none" stroke={DR_ACCENT} strokeWidth={1.4} opacity={0.6} />
-      <circle cx={486} cy={362} r={5} fill={DR_ACCENT}>
-        <animate attributeName="r" values="5;7;5" dur="2.6s" repeatCount="indefinite" />
-      </circle>
+      {/* P03-B2: the pinned position dot was SMIL r 5;7;5 dur=2.6s — same
+          pulse on a framer loop */}
+      <motion.circle cx={486} cy={362} r={5} fill={DR_ACCENT} animate={{ r: [5, 7, 5] }} transition={{ repeat: Infinity, duration: 2.6, ease: "linear" }} />
       <Lbl x={486} y={392} size={13.5} weight={700} fill="var(--mod-drones-text)">
         GPS
       </Lbl>

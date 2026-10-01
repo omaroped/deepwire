@@ -32,3 +32,9 @@ export const PY_LOOPS_LOOP_LABELS = {
   en: "The loop window walks the bead chain one bead at a time — the item panel and the output console follow it step for step",
 };
 
+/* the Amb aria-label — AR truth + EN mirror, picked by lang */
+export const PY_LOOPS_LOOP_TITLES: Record<"ar" | "en", string> = {
+  ar: "نافذة الحلقة تمشي حبةً حبة، ولوحة العنصر والخرج تتبعانها بدقة",
+  en: "The loop window walking bead by bead; the item panel and output console follow it exactly",
+};
+

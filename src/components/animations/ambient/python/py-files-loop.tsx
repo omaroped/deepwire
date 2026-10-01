@@ -13,7 +13,7 @@ import React from "react";
 export { PY_FILES_LOOP_LABELS } from "./py-files-loop-texts";
 import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { LINES, PY_FILES_LOOP_TEXTS, PY_FILES_LOOP_LABELS } from "./py-files-loop-texts";
+import { LINES, PY_FILES_LOOP_TEXTS, PY_FILES_LOOP_LABELS, PY_FILES_LOOP_TITLES } from "./py-files-loop-texts";
 
 const DUR = 10;
 const CYAN = "var(--net-cyan)";
@@ -35,7 +35,7 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
   const L = PY_FILES_LOOP_TEXTS[lang ?? "ar"];
   /* each line i is read during its third: [0.08+i*0.28, 0.34+i*0.28] */
   return (
-    <Amb title="The read head sliding line by line, the consumed text appearing below, then the tape rewinds">
+    <Amb title={PY_FILES_LOOP_TITLES[lang ?? "ar"]}>
       {/* the file tape */}
       <rect x={70} y={TY - 26} width={340} height={LINES.length * LH + 20} rx={12} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.8} />
       <ALbl x={100} y={TY - 12} size={12} fill="var(--ink-2)">

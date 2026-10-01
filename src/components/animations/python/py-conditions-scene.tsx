@@ -183,10 +183,10 @@ function StepChain({ labels: L }: { labels: PyConditionsLabels }) {
       </Lbl>
 
       {[
-        { y: 180, kw: "if", cond: "score >= 90", res: "A", state: "fail", c: DANGER },
-        { y: 268, kw: "elif", cond: "score >= 80", res: "B", state: "pass", c: GREEN },
-        { y: 356, kw: "elif", cond: "score >= 70", res: "C", state: "skip", c: "var(--ink-3)" },
-        { y: 444, kw: "else", cond: "", res: "F", state: "skip", c: "var(--ink-3)" },
+        { y: 180, kw: "if", cond: "score >= 90", state: "fail", c: DANGER },
+        { y: 268, kw: "elif", cond: "score >= 80", state: "pass", c: GREEN },
+        { y: 356, kw: "elif", cond: "score >= 70", state: "skip", c: "var(--ink-3)" },
+        { y: 444, kw: "else", cond: "", state: "skip", c: "var(--ink-3)" },
       ].map((row, i) => (
         <motion.g key={row.kw + i} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25 + i * 0.2, ...EASE }}>
           <CodeLine

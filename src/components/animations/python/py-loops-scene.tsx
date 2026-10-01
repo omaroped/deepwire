@@ -85,7 +85,7 @@ function StepFor({ labels: L, stepT }: { labels: PyLoopsLabels; stepT: number })
           );
         })}
         {/* the item hand — grips the current bead */}
-        <motion.g animate={{ x: 0 }} transition={{ duration: 0.4 }}>
+        <g>
           <g transform={`translate(${320 + idx * 160} 244)`}>
             <path d="M -16 0 C -10 14 10 14 16 0" fill="none" stroke={VIOLET} strokeWidth={2.4} strokeLinecap="round" />
             <line x1={0} y1={12} x2={0} y2={26} stroke={VIOLET} strokeWidth={2} />
@@ -95,7 +95,7 @@ function StepFor({ labels: L, stepT }: { labels: PyLoopsLabels; stepT: number })
             
             </Lbl>
           </g>
-        </motion.g>
+        </g>
       </motion.g>
 
       {/* the output console — one line per visited item */}

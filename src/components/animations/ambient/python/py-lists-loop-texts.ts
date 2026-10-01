@@ -28,3 +28,9 @@ export const PY_LISTS_LOOP_LABELS = {
   en: "The shelf breathes: append plants a new cell at the end, pop lifts it off — the length follows exactly",
 };
 
+/* the Amb aria-label — AR truth + EN mirror, picked by lang */
+export const PY_LISTS_LOOP_TITLES: Record<"ar" | "en", string> = {
+  ar: "الرف يتنفس: خلية تُزرع في النهاية ثم تُرفع — والطول يتبع بدقة",
+  en: "The shelf breathing: a cell appends on, then pops off — the length follows exactly",
+};
+

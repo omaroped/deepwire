@@ -21,7 +21,7 @@ import React from "react";
 export { PY_OOP_LOOP_LABELS } from "./py-oop-loop-texts";
 import { Amb, ALbl, pulseAnim as loopPulse, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { PY_OOP_LOOP_TEXTS, PY_OOP_LOOP_LABELS } from "./py-oop-loop-texts";
+import { PY_OOP_LOOP_TEXTS, PY_OOP_LOOP_LABELS, PY_OOP_LOOP_TITLES } from "./py-oop-loop-texts";
 
 const DUR = 11;
 const GREEN = "var(--net-green)";
@@ -74,7 +74,7 @@ const NAMES = ["r1", "r2", "r3"];
 export function PyOopLoop({ lang }: AmbientSceneProps) {
   const L = PY_OOP_LOOP_TEXTS[lang ?? "ar"];
   return (
-    <Amb title="The blueprint stamps: each card stops under the press, is stamped, and rolls out a labeled object">
+    <Amb title={PY_OOP_LOOP_TITLES[lang ?? "ar"]}>
       {/* the stamping axis — a faint guide rail anchoring press to belt.
           Ends at y=144: fully covered by the dipped frame (bottom 148)
           during impact, so it never merges with the spark glyph. */}

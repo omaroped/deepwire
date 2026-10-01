@@ -23,3 +23,9 @@ export const PY_FILES_LOOP_LABELS = {
   en: "The read head slides line by line, consumed text appearing below — and at the tape's end it rewinds to the start",
 };
 
+/* the Amb aria-label — AR truth + EN mirror, picked by lang */
+export const PY_FILES_LOOP_TITLES: Record<"ar" | "en", string> = {
+  ar: "رأس القراءة ينزلق سطرًا سطرًا والنص المستهلك يظهر في الأسفل ثم يعود الشريط إلى البداية",
+  en: "The read head sliding line by line, the consumed text appearing below, then the tape rewinds",
+};
+

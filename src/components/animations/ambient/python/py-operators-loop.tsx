@@ -22,7 +22,7 @@ function holdAnim(at: number, until: number): { values: string; keyTimes: string
 }
 
 import type { AmbientSceneProps } from "../../registry";
-import { PY_OPERATORS_LOOP_TEXTS, PY_OPERATORS_LOOP_LABELS } from "./py-operators-loop-texts";
+import { PY_OPERATORS_LOOP_TEXTS, PY_OPERATORS_LOOP_LABELS, PY_OPERATORS_LOOP_TITLES } from "./py-operators-loop-texts";
 
 const DUR = 12;
 const CYAN = "var(--net-cyan)";
@@ -41,7 +41,7 @@ const GATE = { x: 240, y: 140 };
 export function PyOperatorsLoop({ lang }: AmbientSceneProps) {
   const L = PY_OPERATORS_LOOP_TEXTS[lang ?? "ar"];
   return (
-    <Amb title="The operator machine: operands roll in, the gear turns, results pop out">
+    <Amb title={PY_OPERATORS_LOOP_TITLES[lang ?? "ar"]}>
       {/* the machine body */}
       <path
         d={`M ${GATE.x - 96} ${GATE.y - 40} L ${GATE.x - 46} ${GATE.y - 40} Q ${GATE.x + 38} ${GATE.y - 40} ${GATE.x + 38} ${GATE.y} Q ${GATE.x + 38} ${GATE.y + 40} ${GATE.x - 46} ${GATE.y + 40} L ${GATE.x - 96} ${GATE.y + 40} Z`}

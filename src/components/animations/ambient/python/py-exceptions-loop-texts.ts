@@ -24,3 +24,9 @@ export const PY_EXCEPTIONS_LOOP_LABELS = {
   en: "The error ball drops from the try bar, the except net flexes to catch it, the safe result rolls on — and finally always closes",
 };
 
+/* the Amb aria-label — AR truth + EN mirror, picked by lang */
+export const PY_EXCEPTIONS_LOOP_TITLES: Record<"ar" | "en", string> = {
+  ar: "كرة الخطأ تسقط من عارضة try فتتمدد شبكة except لالتقاطها ثم تتدحرج النتيجة",
+  en: "The error ball drops from the try bar, the except net flexes to catch it, the recovered dot rolls on",
+};
+

@@ -15,7 +15,7 @@ import React from "react";
 export { PY_TYPES_LOOP_LABELS } from "./py-types-loop-texts";
 import { Amb, ALbl, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { PY_TYPES_LOOP_TEXTS, PY_TYPES_LOOP_LABELS } from "./py-types-loop-texts";
+import { PY_TYPES_LOOP_TEXTS, PY_TYPES_LOOP_LABELS, PY_TYPES_LOOP_TITLES } from "./py-types-loop-texts";
 
 const DUR = 10;
 const CYAN = "var(--net-cyan)";
@@ -36,7 +36,7 @@ export function PyTypesLoop({ lang }: AmbientSceneProps) {
   const L = PY_TYPES_LOOP_TEXTS[lang ?? "ar"];
   /* each value rides the belt during its own third of the cycle */
   return (
-    <Amb title="Values riding the belt, each wearing its own type badge — the badge never transfers">
+    <Amb title={PY_TYPES_LOOP_TITLES[lang ?? "ar"]}>
       {/* the conveyor belt */}
       <rect x={40} y={BELT_Y + 26} width={400} height={14} rx={7} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.4} />
       {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => {

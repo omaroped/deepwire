@@ -14,7 +14,7 @@ import React from "react";
 export { PY_LOOPS_LOOP_LABELS } from "./py-loops-loop-texts";
 import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { BEADS, PY_LOOPS_LOOP_TEXTS, PY_LOOPS_LOOP_LABELS } from "./py-loops-loop-texts";
+import { BEADS, PY_LOOPS_LOOP_TEXTS, PY_LOOPS_LOOP_LABELS, PY_LOOPS_LOOP_TITLES } from "./py-loops-loop-texts";
 
 const DUR = 12;
 const CYAN = "var(--net-cyan)";
@@ -49,7 +49,7 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
   KP.push(1);
   KT.push(1);
   return (
-    <Amb title="The loop window walking bead by bead; the item panel and output console follow it exactly">
+    <Amb title={PY_LOOPS_LOOP_TITLES[lang ?? "ar"]}>
       {/* the chain */}
       <line x1={X0 - 30} y1={CHAIN_Y} x2={X0 + (BEADS.length - 1) * STEP + 30} y2={CHAIN_Y} stroke="var(--ink-3)" strokeWidth={1.6} opacity={0.5} />
       {BEADS.map((b, i) => {

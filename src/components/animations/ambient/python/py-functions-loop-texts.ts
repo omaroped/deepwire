@@ -33,6 +33,12 @@ export const PY_FUNCTIONS_LOOP_LABELS = {
   en: "The full call cycle: the argument enters, the local frame glows, the gears turn, the result exits — and the machine idles",
 };
 
+/* the Amb aria-label — AR truth + EN mirror, picked by lang */
+export const PY_FUNCTIONS_LOOP_TITLES: Record<"ar" | "en", string> = {
+  ar: "دورة النداء: الوسيطة تدخل والإطار يتوهج والنتيجة تخرج",
+  en: "The call cycle: argument in, frame glows, result out",
+};
+
 export const PY_FUNCTIONS_LOOP_X1 = "name = \"سارة\"\n        ";
 
 export const PY_FUNCTIONS_LOOP_X2 = "\"سارة\"\n        ";

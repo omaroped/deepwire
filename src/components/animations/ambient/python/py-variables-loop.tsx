@@ -15,13 +15,13 @@
 import React from "react";
 import { Amb, ALbl, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { PY_VARIABLES_LOOP_LABELS, PY_VARIABLES_LOOP_T1 } from "./py-variables-loop-texts";
+import { PY_VARIABLES_LOOP_LABELS, PY_VARIABLES_LOOP_TITLES } from "./py-variables-loop-texts";
 
 const DUR = 10;
 
-export function PyVariablesLoop(_: AmbientSceneProps) {
+export function PyVariablesLoop({ lang }: AmbientSceneProps) {
   return (
-    <Amb title={PY_VARIABLES_LOOP_T1}>
+    <Amb title={PY_VARIABLES_LOOP_TITLES[lang ?? "ar"]}>
       {/* box x */}
       <g>
         <rect x={90} y={92} width={110} height={64} rx={12} fill="var(--card)" stroke="var(--mod-python)" strokeWidth={1.8} />

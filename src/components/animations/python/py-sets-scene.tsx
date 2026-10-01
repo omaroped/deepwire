@@ -167,9 +167,11 @@ function StepAddDiscard({ labels: L }: { labels: PySetsLabels }) {
 /* ---------- Step 3: union with | ---------- */
 
 function StepUnion({ labels: L }: { labels: PySetsLabels }) {
-  /* two venn circles merging */
-  const A = { x: 360, y: 330 };
-  const B = { x: 600, y: 330 };
+  /* two venn circles merging — centers 136 apart so the pair genuinely
+     overlaps (each circle crosses the other's rim by ~38% of r=110);
+     a disjoint pair would draw a union of two islands, not a venn merge */
+  const A = { x: 412, y: 330 };
+  const B = { x: 548, y: 330 };
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
@@ -245,8 +247,16 @@ function StepUnion({ labels: L }: { labels: PySetsLabels }) {
 /* ---------- Step 4: intersection with & ---------- */
 
 function StepIntersection({ labels: L }: { labels: PySetsLabels }) {
-  const A = { x: 360, y: 330 };
-  const B = { x: 600, y: 330 };
+  /* same truthful pair as StepUnion: r=110, centers 136 apart (< 2r) —
+     the circles DO intersect. The lens is the real intersection region:
+     its cusps sit at x=(A.x+B.x)/2, y=A.y ± √(r² − (d/2)²), and each
+     lens edge is an arc OF one of the two circles (right edge = circle
+     A's rim, left edge = circle B's rim) — no decorative fake lens. */
+  const A = { x: 412, y: 330 };
+  const B = { x: 548, y: 330 };
+  const R = 110;
+  const LENS_X = (A.x + B.x) / 2;
+  const LENS_H = Math.sqrt(R * R - ((B.x - A.x) / 2) ** 2);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
@@ -255,19 +265,20 @@ function StepIntersection({ labels: L }: { labels: PySetsLabels }) {
 
       {/* the two circles overlapping */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.5 }}>
-        <circle cx={A.x} cy={A.y} r={110} fill="none" stroke={CYAN} strokeWidth={2.2} />
-        <circle cx={B.x} cy={B.y} r={110} fill="none" stroke={VIOLET} strokeWidth={2.2} />
+        <circle cx={A.x} cy={A.y} r={R} fill="none" stroke={CYAN} strokeWidth={2.2} />
+        <circle cx={B.x} cy={B.y} r={R} fill="none" stroke={VIOLET} strokeWidth={2.2} />
       </motion.g>
-      {/* the lens — the shared region glowing */}
+      {/* the lens — the shared region glowing (true intersection of A and B) */}
       <motion.path
-        d={`M ${480} ${A.y - 97} A 110 110 0 0 1 ${480} ${A.y + 97} A 110 110 0 0 1 ${480} ${A.y - 97} Z`}
+        d={`M ${LENS_X} ${A.y - LENS_H} A ${R} ${R} 0 0 1 ${LENS_X} ${A.y + LENS_H} A ${R} ${R} 0 0 1 ${LENS_X} ${A.y - LENS_H} Z`}
         fill={GREEN}
         initial={{ opacity: 0 }}
         animate={{ opacity: 0.28 }}
         transition={{ delay: 0.9, duration: 0.7 }}
       />
-      <motion.path d={`M ${480} ${A.y - 97} A 110 110 0 0 1 ${480} ${A.y + 97}`} fill="none" stroke={GREEN} strokeWidth={2.4} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.5 }} />
-      <motion.path d={`M ${480} ${A.y - 97} A 110 110 0 0 0 ${480} ${A.y + 97}`} fill="none" stroke={GREEN} strokeWidth={2.4} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.5 }} />
+      {/* lens edges = the rims themselves: right edge is circle A's arc, left edge circle B's */}
+      <motion.path d={`M ${LENS_X} ${A.y - LENS_H} A ${R} ${R} 0 0 1 ${LENS_X} ${A.y + LENS_H}`} fill="none" stroke={GREEN} strokeWidth={2.4} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.5 }} />
+      <motion.path d={`M ${LENS_X} ${A.y - LENS_H} A ${R} ${R} 0 0 0 ${LENS_X} ${A.y + LENS_H}`} fill="none" stroke={GREEN} strokeWidth={2.4} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.5 }} />
 
       {/* the shared element 3 in the lens */}
       <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.3, ...EASE }} style={{ transformOrigin: "480px 330px" }}>

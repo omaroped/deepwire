@@ -24,7 +24,7 @@ function holdAnim(at: number, until: number): { values: string; keyTimes: string
 }
 
 import type { AmbientSceneProps } from "../../registry";
-import { PY_CONDITIONS_LOOP_TEXTS, PY_CONDITIONS_LOOP_LABELS } from "./py-conditions-loop-texts";
+import { PY_CONDITIONS_LOOP_TEXTS, PY_CONDITIONS_LOOP_LABELS, PY_CONDITIONS_LOOP_TITLES } from "./py-conditions-loop-texts";
 
 const DUR = 10;
 const CYAN = "var(--net-cyan)";
@@ -45,7 +45,7 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
   const lampTrue = pulseAnim(0.05, 0.02, 0.2, 1);
   const lampFalse = pulseAnim(0.55, 0.02, 0.2, 1);
   return (
-    <Amb title="A token meets the fork: the lamp's verdict decides which lane it takes">
+    <Amb title={PY_CONDITIONS_LOOP_TITLES[lang ?? "ar"]}>
       {/* incoming lane */}
       <line x1={60} y1={CY} x2={CX - 34} y2={CY} stroke="var(--ink-3)" strokeWidth={1.4} opacity={0.5} />
       <ALbl x={62} y={CY - 14} size={12} fill="var(--ink-2)">

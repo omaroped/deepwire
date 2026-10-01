@@ -30,3 +30,9 @@ export const PY_TYPES_LOOP_LABELS = {
   en: "Values ride the belt each wearing its own badge — type belongs to the value; the name never wears one",
 };
 
+/* the Amb aria-label — AR truth + EN mirror, picked by lang */
+export const PY_TYPES_LOOP_TITLES: Record<"ar" | "en", string> = {
+  ar: "قيم تركب الحزام وكل منها تحمل شارة نوعها — والشارة لا تنتقل أبدًا",
+  en: "Values riding the belt, each wearing its own type badge — the badge never transfers",
+};
+

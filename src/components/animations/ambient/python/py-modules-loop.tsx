@@ -13,7 +13,7 @@ import React from "react";
 export { PY_MODULES_LOOP_LABELS } from "./py-modules-loop-texts";
 import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { PY_MODULES_LOOP_TEXTS, PY_MODULES_LOOP_LABELS } from "./py-modules-loop-texts";
+import { PY_MODULES_LOOP_TEXTS, PY_MODULES_LOOP_LABELS, PY_MODULES_LOOP_TITLES } from "./py-modules-loop-texts";
 
 const DUR = 10;
 const CYAN = "var(--net-cyan)";
@@ -41,7 +41,7 @@ const SYMBOLS = ["pi", "sqrt()", "floor()"];
 export function PyModulesLoop({ lang }: AmbientSceneProps) {
   const L = PY_MODULES_LOOP_TEXTS[lang ?? "ar"];
   return (
-    <Amb title="Symbols flowing from the module crate through the import gate into the program's shelf">
+    <Amb title={PY_MODULES_LOOP_TITLES[lang ?? "ar"]}>
       {/* the crate */}
       <g>
         <rect x={CRATE.x - 62} y={CRATE.y - 44} width={124} height={88} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />

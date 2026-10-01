@@ -11,8 +11,6 @@ export interface PyOperatorsLabels {
   s4Hint: string;
   s5Hint: string;
   resultSlot: string;
-  trueChip: string;
-  falseChip: string;
   groupsOf: string;
   remainderLeft: string;
   precedence: string;
@@ -29,8 +27,6 @@ export const PY_OPERATORS_SCENE_LABELS: Record<"ar" | "en", PyOperatorsLabels> =
     s4Hint: "المنطق والصدقية: and و or و not تعالج البوابات",
     s5Hint: "الأقواس تحسم: 2 + 3 * 4 تعطي 14 — و (2 + 3) * 4 تعطي 20",
     resultSlot: "خانة النتيجة",
-    trueChip: "True",
-    falseChip: "False",
     groupsOf: "أطباق",
     remainderLeft: "الباقي",
     precedence: "الأسبقية",
@@ -45,8 +41,6 @@ export const PY_OPERATORS_SCENE_LABELS: Record<"ar" | "en", PyOperatorsLabels> =
     s4Hint: "logic and truthiness: and, or, not work the gates",
     s5Hint: "parentheses settle it: 2 + 3 * 4 gives 14 — and (2 + 3) * 4 gives 20",
     resultSlot: "the result slot",
-    trueChip: "True",
-    falseChip: "False",
     groupsOf: "plates",
     remainderLeft: "left over",
     precedence: "precedence",

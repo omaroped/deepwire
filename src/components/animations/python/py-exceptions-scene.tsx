@@ -55,8 +55,10 @@ function StepHalt({ labels: L }: { labels: PyExceptionsLabels }) {
       {/* the program timeline — alive then dead */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
         <rect x={150} y={170} width={660} height={120} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        {/* the running line */}
-        <motion.line x1={180} y1={216} x2={790} y2={216} stroke={GREEN} strokeWidth={3} strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 0.42 }} transition={{ delay: 0.6, duration: 1.2, ease: "linear" }} />
+        {/* the running line — draws exactly to the boom marker at x=480:
+            (480−180)/(790−180) of the span, so the drawn stop and the
+            marker sit on the same point (geometric consistency) */}
+        <motion.line x1={180} y1={216} x2={790} y2={216} stroke={GREEN} strokeWidth={3} strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: (480 - 180) / (790 - 180) }} transition={{ delay: 0.6, duration: 1.2, ease: "linear" }} />
         {/* the boom marker */}
         <motion.g initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.8, duration: 0.25 }} style={{ transformOrigin: "480px 216px" }}>
           <circle cx={480} cy={216} r={17} fill={DANGER} opacity={0.18} />
@@ -214,9 +216,10 @@ function StepTypes({ labels: L }: { labels: PyExceptionsLabels }) {
             {t.when}
           
             </Lbl>
-          {/* the except clause */}
-          <Lbl x={660} y={t.y + 2} size={12} anchor="start" fill={t.c}>
-            except {t.name.split("Error")[0]}…
+          {/* the except clause — the FULL valid class name, no split,
+              no ellipsis: exactly what a learner may copy into Python */}
+          <Lbl x={724} y={t.y + 2} size={14} anchor="end" fill={t.c}>
+            except {t.name}:
           
             </Lbl>
         </motion.g>
@@ -296,9 +299,8 @@ function StepElseFinally({ labels: L }: { labels: PyExceptionsLabels }) {
           always runs — close(), cleanup
         
             </Lbl>
-        {/* the always-arrows from all three blocks down into finally */}
+        {/* the always-arrows into finally: from try and from except */}
         <path d="M 270 304 L 270 466" stroke={ACC} strokeWidth={1.4} strokeDasharray="3 5" opacity={0.6} />
-        <path d="M 580 306 L 580 340" stroke={ACC} strokeWidth={1.4} strokeDasharray="3 5" opacity={0} />
         <path d="M 580 456 L 580 466 L 670 466 L 670 492" stroke={ACC} strokeWidth={1.4} strokeDasharray="3 5" opacity={0.6} fill="none" />
       </motion.g>
 

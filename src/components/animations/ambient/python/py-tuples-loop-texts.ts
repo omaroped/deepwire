@@ -30,3 +30,9 @@ export const PY_TUPLES_LOOP_LABELS = {
   en: "Values pack into the tuple, it freezes behind its parentheses and ice lock, then unpacks onto names — round and round",
 };
 
+/* the Amb aria-label — AR truth + EN mirror, picked by lang */
+export const PY_TUPLES_LOOP_TITLES: Record<"ar" | "en", string> = {
+  ar: "القيم تُعبَّأ في الصف فيتجمّد ثم تُفرَّغ على الأسماء — بلا توقف",
+  en: "Values pack into the tuple, the tuple freezes, then unpacks onto names — forever",
+};
+

@@ -12,7 +12,7 @@ import React from "react";
 export { PY_LISTS_LOOP_LABELS } from "./py-lists-loop-texts";
 import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { BASE, NEW, PY_LISTS_LOOP_TEXTS, PY_LISTS_LOOP_LABELS } from "./py-lists-loop-texts";
+import { BASE, NEW, PY_LISTS_LOOP_TEXTS, PY_LISTS_LOOP_LABELS, PY_LISTS_LOOP_TITLES } from "./py-lists-loop-texts";
 
 const DUR = 10;
 const CYAN = "var(--net-cyan)";
@@ -38,7 +38,7 @@ export function PyListsLoop({ lang }: AmbientSceneProps) {
   const len3b = holdAnim(0.94, 1.0);
   const newX = 70 + 3 * CELL;
   return (
-    <Amb title="The shelf breathing: a cell appends on, then pops off — the length follows exactly">
+    <Amb title={PY_LISTS_LOOP_TITLES[lang ?? "ar"]}>
       {/* the three permanent cells */}
       {BASE.map((b, i) => (
         <g key={b}>

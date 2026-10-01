@@ -21,3 +21,9 @@ export const PY_OOP_LOOP_LABELS = {
   en: "The blueprint stamps: a card stops under the press, is stamped, and rolls out an object carrying its name and battery — one after another",
 };
 
+/* the Amb aria-label — AR truth + EN mirror, picked by lang */
+export const PY_OOP_LOOP_TITLES: Record<"ar" | "en", string> = {
+  ar: "المخطط يختم: كل بطاقة تقف تحت المكبس فتُختم ثم تخرج كائنًا يحمل اسمه",
+  en: "The blueprint stamps: each card stops under the press, is stamped, and rolls out a labeled object",
+};
+

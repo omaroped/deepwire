@@ -6,3 +6,9 @@ export const PY_SETS_LOOP_LABELS = {
   en: "Two circles breathing: when they overlap the shared lens glows (&), when they merge the whole union glows (|)",
 };
 
+/* the Amb aria-label — AR truth + EN mirror, picked by lang */
+export const PY_SETS_LOOP_TITLES: Record<"ar" | "en", string> = {
+  ar: "مجموعتان تتنفسان: العدسة المشتركة تتوهج للـ & ثم يتوهج الاتحاد كله للـ |",
+  en: "Two sets breathing: their shared lens glows for &, then the whole union glows for |",
+};
+

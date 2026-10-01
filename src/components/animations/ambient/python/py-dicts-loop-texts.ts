@@ -28,3 +28,9 @@ export const PY_DICTS_LOOP_LABELS = {
   en: "The key crosses the hash gate and leaps over the whole cabinet straight to its drawer — no scanning, no searching",
 };
 
+/* the Amb aria-label — AR truth + EN mirror, picked by lang */
+export const PY_DICTS_LOOP_TITLES: Record<"ar" | "en", string> = {
+  ar: "المفتاح يقفز عبر بوابة التجزئة إلى درجه مباشرة — بلا مسح",
+  en: "The key leaps through the hash gate straight to its drawer — no scanning",
+};
+

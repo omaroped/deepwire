@@ -12,7 +12,7 @@ import React from "react";
 export { PY_SETS_LOOP_LABELS } from "./py-sets-loop-texts";
 import { Amb, ALbl, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { PY_SETS_LOOP_LABELS } from "./py-sets-loop-texts";
+import { PY_SETS_LOOP_LABELS, PY_SETS_LOOP_TITLES } from "./py-sets-loop-texts";
 
 const DUR = 10;
 const CYAN = "var(--net-cyan)";
@@ -23,7 +23,7 @@ const VIOLET = "var(--net-violet)";
 const Y = 140;
 const R = 62;
 
-export function PySetsLoop(_: AmbientSceneProps) {
+export function PySetsLoop({ lang }: AmbientSceneProps) {
   /* intersection pulse [0.1–0.4], union pulse [0.6–0.9] */
   const lensPulse = pulseAnim(0.1, 0.03, 0.28, 1);
   const unionPulse = pulseAnim(0.6, 0.03, 0.28, 1);
@@ -34,7 +34,7 @@ export function PySetsLoop(_: AmbientSceneProps) {
     return base + side * (t < 0.35 ? 34 * (t / 0.35) : t < 0.55 ? 34 - 70 * ((t - 0.35) / 0.2) : t < 0.85 ? -36 : -36 + 102 * ((t - 0.85) / 0.15));
   };
   return (
-    <Amb title="Two sets breathing: their shared lens glows for &, then the whole union glows for |">
+    <Amb title={PY_SETS_LOOP_TITLES[lang ?? "ar"]}>
       {/* the shared lens (intersection) — visible while overlapping */}
       <g opacity={0}>
         <animate attributeName="opacity" values={lensPulse.values} keyTimes={lensPulse.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />

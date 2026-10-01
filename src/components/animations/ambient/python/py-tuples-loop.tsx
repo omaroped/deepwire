@@ -13,7 +13,7 @@ import React from "react";
 export { PY_TUPLES_LOOP_LABELS } from "./py-tuples-loop-texts";
 import { Amb, ALbl, pulseAnim, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { PY_TUPLES_LOOP_TEXTS, PY_TUPLES_LOOP_LABELS } from "./py-tuples-loop-texts";
+import { PY_TUPLES_LOOP_TEXTS, PY_TUPLES_LOOP_LABELS, PY_TUPLES_LOOP_TITLES } from "./py-tuples-loop-texts";
 
 const DUR = 9;
 const CYAN = "var(--net-cyan)";
@@ -41,7 +41,7 @@ export function PyTuplesLoop({ lang }: AmbientSceneProps) {
   const frozenP = holdAnim(0.3, 0.62);
   const unpackP = holdAnim(0.62, 0.92);
   return (
-    <Amb title="Values pack into the tuple, the tuple freezes, then unpacks onto names — forever">
+    <Amb title={PY_TUPLES_LOOP_TITLES[lang ?? "ar"]}>
       {/* the tuple cells (always outlined) */}
       {["10", "20", "30"].map((v, i) => (
         <g key={v}>

@@ -27,3 +27,9 @@ export const PY_CONDITIONS_LOOP_LABELS = {
   en: "A token reaches the fork: the lamp evaluates — green or red — and the token takes the lane the verdict chose",
 };
 
+/* the Amb aria-label — AR truth + EN mirror, picked by lang */
+export const PY_CONDITIONS_LOOP_TITLES: Record<"ar" | "en", string> = {
+  ar: "رمز يصل إلى المفترق: حكم المصباح يقرر المسلك الذي يسلكه",
+  en: "A token meets the fork: the lamp's verdict decides which lane it takes",
+};
+

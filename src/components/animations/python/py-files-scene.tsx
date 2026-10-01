@@ -27,6 +27,11 @@ const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 
+/* the REAL UTF-8 bytes of مرحبا (م ر ح ب ا → 2 bytes/letter),
+   in order — the staged bytes are exactly what the mojibake above
+   them shows mangled, not a decorative salad */
+const MARHABA_UTF8 = ["D9", "85", "D8", "B1", "D8", "AD", "D8", "A8", "D8", "A7"];
+
 /* the file glyph */
 function FileGlyph({ x, y, hot }: { x: number; y: number; hot?: boolean }) {
   return (
@@ -313,14 +318,14 @@ function StepEncoding({ labels: L }: { labels: PyFilesLabels }) {
         <Lbl x={300} y={348} size={12} fill={DANGER}>
           UTF-8 → cp1252
         </Lbl>
-        <line x1={300} y1={356} x2={300} y2={356} stroke={DANGER} strokeWidth={1} />
         {/* byte salad glyph */}
         <line x1={300} y1={332} x2={300} y2={354} stroke={DANGER} strokeWidth={1.2} strokeDasharray="3 3" opacity={0.6} />
-        {["D9", "85", "D8", "B1", "CD", "88"].map((b, i) => (
-          <motion.rect key={b} x={170 + i * 44} y={360} width={36} height={30} rx={5} fill={DANGER} initial={{ opacity: 0 }} animate={{ opacity: 0.22 }} transition={{ delay: 1.2 + i * 0.08, duration: 0.3 }} />
+        {/* all ten bytes of مرحبا, in order — ten cells across the card */}
+        {MARHABA_UTF8.map((b, i) => (
+          <motion.rect key={i} x={150 + i * 30} y={360} width={26} height={30} rx={5} fill={DANGER} initial={{ opacity: 0 }} animate={{ opacity: 0.22 }} transition={{ delay: 1.2 + i * 0.08, duration: 0.3 }} />
         ))}
-        {["D9", "85", "D8", "B1", "CD", "88"].map((b, i) => (
-          <text key={`t${b}`} x={188 + i * 44} y={376} className="svg-lbl" fontSize={12} textAnchor="middle" dominantBaseline="middle" fill={DANGER}>
+        {MARHABA_UTF8.map((b, i) => (
+          <text key={`t${i}`} x={163 + i * 30} y={376} className="svg-lbl" fontSize={14} textAnchor="middle" dominantBaseline="middle" fill={DANGER}>
             {b}
           </text>
         ))}

@@ -13,7 +13,7 @@ import React from "react";
 export { PY_FUNCTIONS_LOOP_LABELS } from "./py-functions-loop-texts";
 import { Amb, ALbl, pulseAnim, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { PY_FUNCTIONS_LOOP_TEXTS, PY_FUNCTIONS_LOOP_LABELS, PY_FUNCTIONS_LOOP_X1, PY_FUNCTIONS_LOOP_X2, PY_FUNCTIONS_LOOP_X3 } from "./py-functions-loop-texts";
+import { PY_FUNCTIONS_LOOP_TEXTS, PY_FUNCTIONS_LOOP_LABELS, PY_FUNCTIONS_LOOP_TITLES, PY_FUNCTIONS_LOOP_X1, PY_FUNCTIONS_LOOP_X2, PY_FUNCTIONS_LOOP_X3 } from "./py-functions-loop-texts";
 
 const DUR = 9;
 const CYAN = "var(--net-cyan)";
@@ -39,7 +39,7 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
   const frameGlow = holdAnim(0.3, 0.64);
   const gearSpin = pulseAnim(0.3, 0.02, 0.3, 1);
   return (
-    <Amb title="The call cycle: argument in, frame glows, result out">
+    <Amb title={PY_FUNCTIONS_LOOP_TITLES[lang ?? "ar"]}>
       {/* the machine */}
       <rect x={M.x - W / 2} y={M.y - H / 2} width={W} height={H} rx={16} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />
       <rect x={M.x - 58} y={M.y - H / 2 - 12} width={116} height={24} rx={8} fill={ACC} />

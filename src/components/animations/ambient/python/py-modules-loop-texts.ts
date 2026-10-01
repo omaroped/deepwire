@@ -24,3 +24,9 @@ export const PY_MODULES_LOOP_LABELS = {
   en: "Symbols pulled from the module crate cross the import gate and settle on the program's shelf under their full namespaced names",
 };
 
+/* the Amb aria-label — AR truth + EN mirror, picked by lang */
+export const PY_MODULES_LOOP_TITLES: Record<"ar" | "en", string> = {
+  ar: "رموز تتدفق من صندوق الوحدة عبر بوابة import إلى رف البرنامج",
+  en: "Symbols flowing from the module crate through the import gate into the program's shelf",
+};
+

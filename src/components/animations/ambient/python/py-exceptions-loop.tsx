@@ -13,7 +13,7 @@ import React from "react";
 export { PY_EXCEPTIONS_LOOP_LABELS } from "./py-exceptions-loop-texts";
 import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { PY_EXCEPTIONS_LOOP_TEXTS, PY_EXCEPTIONS_LOOP_LABELS } from "./py-exceptions-loop-texts";
+import { PY_EXCEPTIONS_LOOP_TEXTS, PY_EXCEPTIONS_LOOP_LABELS, PY_EXCEPTIONS_LOOP_TITLES } from "./py-exceptions-loop-texts";
 
 const DUR = 10;
 const CYAN = "var(--net-cyan)";
@@ -39,7 +39,7 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
   const roll = holdAnim(0.62, 0.86);
   const finallyP = holdAnim(0.9, 1);
   return (
-    <Amb title="The error ball drops from the try bar, the except net flexes to catch it, the recovered dot rolls on">
+    <Amb title={PY_EXCEPTIONS_LOOP_TITLES[lang ?? "ar"]}>
       {/* the try trapeze bar */}
       <line x1={BAR.x - 60} y1={BAR.y} x2={BAR.x + 60} y2={BAR.y} stroke="var(--ink-3)" strokeWidth={3} strokeLinecap="round" />
       <ALbl x={BAR.x} y={BAR.y - 16} size={12} fill={AMBER}>

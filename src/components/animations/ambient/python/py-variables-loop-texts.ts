@@ -6,5 +6,10 @@ export const PY_VARIABLES_LOOP_LABELS = {
   en: "A value assigned to box x, replaced, then the name y bound to the same value",
 };
 
-export const PY_VARIABLES_LOOP_T1 = "قيم تُنشأ وتُستبدل داخل صناديق متغيرات مسماة";
+/* the Amb aria-label — AR truth + EN mirror, picked by lang
+   (AR byte-identical to the former PY_VARIABLES_LOOP_T1) */
+export const PY_VARIABLES_LOOP_TITLES: Record<"ar" | "en", string> = {
+  ar: "قيم تُنشأ وتُستبدل داخل صناديق متغيرات مسماة",
+  en: "values created and replaced inside named variable boxes",
+};
 

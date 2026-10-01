@@ -27,3 +27,9 @@ export const PY_OPERATORS_LOOP_LABELS = {
   en: "The operator machine: two operands roll in, the gear turns, the result pops out — plus, times, floor-divide",
 };
 
+/* the Amb aria-label — AR truth + EN mirror, picked by lang */
+export const PY_OPERATORS_LOOP_TITLES: Record<"ar" | "en", string> = {
+  ar: "آلة العمليات: معاملات تتدحرج إليها والترس يدور فتخرج النتائج",
+  en: "The operator machine: operands roll in, the gear turns, results pop out",
+};
+

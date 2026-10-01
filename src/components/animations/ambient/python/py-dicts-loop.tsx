@@ -14,7 +14,7 @@ export { PY_DICTS_LOOP_LABELS } from "./py-dicts-loop-texts";
 import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import { useMeasuredWidths } from "../../scene-text";
 import type { AmbientSceneProps } from "../../registry";
-import { DRAWERS, PY_DICTS_LOOP_TEXTS, PY_DICTS_LOOP_LABELS } from "./py-dicts-loop-texts";
+import { DRAWERS, PY_DICTS_LOOP_TEXTS, PY_DICTS_LOOP_LABELS, PY_DICTS_LOOP_TITLES } from "./py-dicts-loop-texts";
 
 const DUR = 11;
 const CYAN = "var(--net-cyan)";
@@ -51,7 +51,7 @@ export function PyDictsLoop({ lang }: AmbientSceneProps) {
   );
   const pillW = keyWidths.map((kw) => Math.max(46, kw + 16));
   return (
-    <Amb title="The key leaps through the hash gate straight to its drawer — no scanning">
+    <Amb title={PY_DICTS_LOOP_TITLES[lang ?? "ar"]}>
       {keyMeasure}
       {/* the cabinet — Q3.6: pill widths MEASURED (no char-count guess) */}
       {DRAWERS.map((d, i) => (

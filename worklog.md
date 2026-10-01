@@ -1457,3 +1457,40 @@ Stage Summary:
 - 33 files changed: 6 guided scenes/labels (py-sets, py-exceptions, py-files, py-conditions, py-loops, py-operators-labels) + 14 loop .tsx + 14 loop-texts.ts (one shared const each in sets/variables).
 - Verification: `bun run typecheck` exit 0; `bun run lint` exit 0 (0 errors, 29 warnings all pre-existing in tests/phase-h-smoke.mjs); `bun run test:lazy` LAZY REGISTRY SYNC: PASS; `bun run test:ci` exit 0 full chain (no-inline-bilingual, no-arabic-literals, concept-of-path, audit-outputs, pr-audit-strategy, nightly-issue, pr-impact, runbook-template, motion-map-fixture, visual-truth-fixture, scene-text, layout, focus-rects, i18n-catalog all green).
 - Remaining (not this task's scope): 4 narration-vs-scene number conflicts (SME-gated), pre-existing ratchet drift in scan-typography/gate-motion-map (robotics + layout-specimen, predates this task), py-exceptions-scene still 403 lines (400-line law, P18 scope — net −0 lines here since removals offset added clause/byte lines).
+---
+Task ID: P03-W1
+Agent: Protocol v4 worker (Drone specs, DISCOVER)
+Task: ANIMATION SPECs for the 17 Drone guided scenes + ambient loops census (docs task — no component/content code touched, no commits, no gates)
+
+Work Log:
+- Read worklog tail + ULTIMATE-VERSION.md + py-sets.md (spec format); infra once: registry.tsx (GuidedSceneProps :20-28, guided() dr entries :376-392), shared.tsx (Scene/Lbl/Chip/Note/Wire — Wire flow = SMIL dashoffset at shared.tsx:558), motion-vocabulary.ts, kit.tsx (1008 L — the drones drawing system: Sheet/Rotor/QuadTop/PlaneSide/PwmTrace/ModeButton/SliderRail…), usePlayer.ts (213 L), concept-overlay.tsx keys (:119-135), terminal-frame.tsx PlayerBar
+- Read all 17 trios scene+labels+content record (dr-anatomy…dr-build-to-fly) + receipts in course-constants/index.ts (S076: 3.7 V, 11.1/14.8/22.2, endurance/2, 2:1, ESC 70→80-100, KV 520, 2.4/5.8, worked 25C/10Ah) and quizzes drones-a/b (5 q each, all 17 covered)
+- SMIL sweep: found SMIL in 14 of 17 guided scenes (not just the 3 known) — enumerated element-by-element per scene with stepT-driven/framer replacement plans; kit.tsx itself carries SMIL (Rotor :233, PlaneSide prop :398, MotorGlyph :630, AntennaGlyph :710) AND self-contradicts its header law "SMIL inside loops; framer-motion for guided" (kit.tsx:27)
+- Narration-vs-scene cross-check on all 85 steps: found hard LIES (battery slider ranges 4000-22000/10-40 vs staged 2500-20000/6-40; esc-pwm servo absent; types motor-count morph + endurance counter absent; four-forces red-color + weight-arrow-length + MQ-9 photo claims; sky-conditions rain/vis/dial claims; control-modes AI branch; gcs waypoint-drag + ticking speeds; brushless RPM counter; quad-dynamics speed numbers + yaw rotation; build-to-fly FPV camera + layer build; power-grid lifespan counter; battery C-pointer/wheel; flight-time 28.5-vs-28.6 rounding) — all filed per spec with file:line both values
+- scene-texts check: ALL 17 drone trios lack -scene-texts.ts (py had exactly one missing: py-operators) — drone staged strings live inline in scenes (telemetry tokens, code lines, brand chips) + labels files
+- Ambient census: 17/17 loops on the sanctioned engine (Amb/Timed/pulseAnim, DUR=12, W3-B/S294/S295/D-010 seam fixes in-source), all bilingual via dr-*-loop-texts.ts; Amb-title EN prose literals = 0/17; but 13/17 loops carry Latin identifier/data literals in .tsx (ALT 120 m, DUTY 25%, Tx/Rx/FC/ESC, GYRO…ASPD, 2.4/5.8 GHz…)
+- Wrote docs/plan/anim-specs/dr-{17 ids}.md + dr-ambient-census.md; appended no code changes; `bun run typecheck` exit 0 confirmed (baseline; also proves kit Rotor silently drops the inert data-motion-map prop at dr-battery-scene:339)
+
+Counts:
+- 18/18 files written (17 specs + 1 census); all 17 concepts have 5 steps × positive durations 10-14 s (56-64 s totals); 17/17 have quiz receipts (drones-a 8, drones-b 9)
+- SMIL: 14/17 guided scenes carry scene-level or kit-sourced SMIL (flight-time, propulsion-choice, quad-dynamics scene-clean; kit rotor/motor spins still ride those); dr-flight-controller densest (9 elements), dr-gcs 8, dr-radio-link 8, dr-brushless 4+5 kit, dr-esc-pwm 2+12 FlowDot/Wire/kit
+- UNVERIFIED facts: ~19 items (45m+ endurance, 12/16 m/s + 0/0.6/2.0 kg lift, 1.20/1.10 density + 38°C + 0.3km + 9/14 m/s, 520KV·14" prop, RSSI -92dB/-60dB, CH 2, 50Hz PWM, GPS 24.7·46.7, ALT 120 m, iMax B6, 12.6V telemetry, ≈0 latency, 3400 mAh/cell heuristic, telemetry 14/18/12 m/s + 64/41/28%, quad-dyn "kRPM", battery C-range 25-200, KV 500-vs-520 cross-concept conflict)
+- Top gaps: (1) SMIL law violation in 14/17 guided scenes incl. the teaching payloads (A→B→C commutation, four-duties sequence, attitude indicator, route draw, unit-map pulses) + kit.tsx 1008 L (>400 law) whose SMIL primitives poison every scene; (2) 13 hard narration-vs-scene lies + 2 numeric range conflicts (flight-time sliders, battery pointer); (3) power-grid visual-internal contradiction (22.2 V PM readout vs drawn 4S pack vs 12.6 V telemetry); (4) zero-prose-literals law blind to drone identifier chips (13/17 loops + all 17 scenes); (5) reduced-motion: all SMIL teaching motion ungated; scene-texts layer missing module-wide
+
+Stage Summary:
+- DISCOVER deliverable complete: 17/17 drone guided scenes + 17/17 ambient loops now have line-cited C-ANIM docs; specs double as the P03 BUILD acceptance checklist (SMIL replacement plans per element) and the SME pass list
+- Next: P03 BUILD consumes the SMIL inventories (start with kit.tsx framer-driven Rotor/MotorGlyph — one fix clears 14 scenes), fixes the 13 narration lies in content or scene, resolves KV 500-vs-520 and the power-grid 4S/6S contradiction, and decides the Wire-flow/FlowDot platform-primitive SMIL question
+
+---
+Task ID: P03-W2
+Agent: MASTER (capture+VLM sweep, DISCOVER)
+Task: P03 Drones DISCOVER — capture 17 concepts (102 shots) + VLM review; compile findings
+
+Work Log:
+- dev server OOM'd twice during captures; built scripts/dev-recycle.sh (preemptive recycle between batches) — captures now stable
+- VLM 15/17 done (dr-sky-conditions, dr-types 429×2 — pending); desktop 27/34 PASS; scene defects: flight-time symbol-box overlap (ar+en), rc-chain ar callout overlap, gcs en label collision
+- P03-W1 specs landed: SMIL in 14/17 guided scenes, epicenter kit.tsx (1008L); ~16 narration-vs-scene conflicts (SME-gated); KV 500 vs 520 cross-concept contradiction; dr-flight-time = module benchmark
+- docs/plan/p03-discover.md compiled; BUILD plan: B1 kit+overlaps, B2 scene-local SMIL tail
+
+Stage Summary:
+- P03 DISCOVER complete pending 2 VLM retries; BUILD enters with kit-conversion-first strategy

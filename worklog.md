@@ -1387,3 +1387,44 @@ Top 5 quality gaps (fed forward to sweep phases):
 Stage Summary:
 - DISCOVER deliverable complete: 15/15 robotics guided scenes now have C-ANIM specs with line-level evidence; the specs double as the acceptance checklist for the Wave-3 scene elevations (AG06–AG15 rebuilds) and for the SME review pass
 - Next: VLM sweep + rebuild workers consume the Quality-gaps sections per concept; SME must adjudicate the flagged numbers (42 N, ±3 m, 360°/tick, Hz ladder) before they are staged again
+
+---
+Task ID: P02-W1
+Agent: Protocol v4 worker (Python specs, DISCOVER)
+Task: ANIMATION SPECs for the 14 Python guided scenes + ambient loops census (docs task — no component/content code touched, no commits, no gates)
+
+Work Log:
+- Read worklog tail + docs/plan/ULTIMATE-VERSION.md; read infrastructure once for evidence-based specs: registry.tsx (GuidedSceneProps :20-28, guided() entries :330-366), shared.tsx primitives, motion-vocabulary.ts, usePlayer.ts (full 213 L — actions/speed clamps/replay), concept-overlay.tsx keyboard/pause (:73-139), terminal-frame.tsx PlayerBar (:177-266), ambient/shared.tsx (480×270, pure-SMIL engine)
+- Matched the rb-*.md spec format (read rb-laws.md); for each of the 14 concepts read the full trio scene+labels(+scene-texts)+content record; receipts pulled from src/content/quizzes/python-a.ts / python-b.ts (ids grepped per concept)
+- Verified task-known context: no SMIL in any python guided scene (grep clean); file-size law breakers confirmed py-tuples 420 L / py-oop 411 L / py-exceptions 401 L; py-libraries has content record + quiz (python-b) but NO scene/loop/labels — it renders the PythonStory storyboard fallback (lazy-registry.tsx:149-154, storyboards.tsx:299-309) + PythonAmbient module fallback (lazy-registry.tsx:241-247)
+- INVESTIGATED py-operators scene-texts absence: it is the only scene of 14 with no -scene-texts.ts; all its staged strings are pure-ASCII code literals inline in the .tsx (scene:73-76,179-183,238…), so the Arabic-only Q5.4 rules never flagged it and the labels/data split was never applied; dead labels trueChip/falseChip (py-operators-labels.ts:32-33,48-49) unused
+- Wrote docs/plan/anim-specs/py-{variables,types,operators,conditions,loops,functions,lists,dicts,sets,tuples,oop,modules,files,exceptions}.md ×14 with C-ANIM fields (Concept / Learning goal / Misconception / States & causal sequence per-step tables with durations from content records / Facts & numbers with file:line receipts / Viewer controls derived from usePlayer+overlay+frame / Quality gaps)
+- Wrote docs/plan/anim-specs/py-ambient-census.md covering all 14 ambient loops (purpose, elements, cycle timing 9-12 s, texts sources, per-loop + systemic quality flags: EN Amb-title literals ×14, AR-only title in py-variables, holdAnim copy-paste ×9, engine-level reduced-motion gap)
+- No git commit, no gates run (per task law); no component or content file modified
+
+Counts:
+- 15/15 files written (14 specs + 1 census); all 5 steps × 14 concepts have positive durations 10-13 s (content records) — ZERO zero/negative/missing durations found; usePlayer clamps min 0.1 s (usePlayer.ts:49)
+- UNVERIFIED facts: "79 km" Jeddah–Makkah (py-tuples), 0.30000000000000004 (py-types), byte-salad "CD 88" partly-wrong bytes of مرحبا (py-files), persona 27/100/3 (py-dicts/py-oop/py-variables), Unicode-identifier legality for alias جذر (py-modules); py-variables has NO quiz receipt at all
+
+Stage Summary:
+- DISCOVER deliverable complete: 14/14 python guided scenes + 14/14 ambient loops now have line-cited C-ANIM docs; specs double as acceptance checklist for the Python sweep waves and SME pass
+- Top gaps fed forward: narration/scene number conflicts (sets discard 7-vs-9, tuples swap 1/2-vs-5/9, tuples key coordinates-vs-cities, loops counter direction), py-sets non-intersecting venn circles with a fake lens, py-exceptions "except Value…" pseudo-syntax render, 3 files over the 400-line law, systemic EN-literal Amb titles + reduced-motion gaps
+- Next: Python sweep waves consume the Quality-gaps sections; SME adjudicates the flagged numbers before restaging; facts-ledger needs the py-variables quiz
+
+---
+Task ID: P02-W2
+Agent: MASTER (capture+VLM sweep, DISCOVER)
+Task: P02 Python DISCOVER cont. — capture all 15 py concepts (6 shots each) + VLM brutal-critic review; compile findings
+
+Work Log:
+- Census: 15 py concepts = 14 guided trios (operators lacks -scene-texts.ts; all pure-ASCII so Q5.4 never fired) + 14 ambient loops + py-libraries content-only (storyboard/ambient fallbacks via lazy-registry)
+- No SMIL in python animated assets; 3 scenes breach 400L law (tuples 420, oop 411, exceptions 401)
+- Captured 90 shots via sweep-capture.mjs (15×6); dev server OOM-died mid-batch (4GB RAM + chromium), restarted via setsid nohup npx next dev, then batches of 3 with health checks
+- VLM brutal-critic ×14 dirs (py-libraries hit 429 twice — pending retry); pattern: 1440 desktop 28/28 PASS, 390 mobile 24/28 FLAWED (clipped bottom text, tiny stage labels), fullpage 26/28 FLAWED (journey-section void, floating terms button) — page-level, matches element-inventory worst-10
+- Scene-specific: py-sets Venn circles never intersect yet lens drawn; py-exceptions renders invalid Python ("except Value…"); 4 narration-vs-scene number conflicts (SME-gated); EN-page Arabic data flagged as leak (NEEDS-OMAR); py-files byte salad is factually wrong bytes for مرحبا
+- Wrote docs/plan/p02-discover.md (findings), 4 new OPEN_QUESTIONS entries; summarizer at scripts/p02-summarize-reports.mjs
+
+Stage Summary:
+- P02 DISCOVER complete: 15 specs (P02-W1) + 90-shot VLM sweep + compiled findings in docs/plan/p02-discover.md
+- P02 BUILD defect budget: 2 geometry/syntax lies, 4 narration conflicts (SME), 5 dead-code sites, byte-salad fix, py-libraries bespoke scene (pending owner)
+- py-libraries VLM report still pending (429 rate-limit); retry before BUILD gate

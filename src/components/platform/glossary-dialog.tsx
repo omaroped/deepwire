@@ -164,7 +164,8 @@ export function GlossaryDialog({ open, onOpenChange, onOpenConcept }: GlossaryDi
             ) : (
               groups.map((g) => {
                 const Icon = MODULE_ICONS[MODULES[g.moduleId].icon];
-                const accent = `var(${MODULES[g.moduleId].accentVar})`;
+                /* P10-B1: heading is TEXT — use the AA -text accent variant */
+                const accent = `var(${MODULES[g.moduleId].accentVar}-text)`;
                 return (
                   <section key={g.moduleId} className="mb-6 last:mb-0">
                     <h3

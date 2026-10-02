@@ -141,18 +141,25 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
          belongs to the frame (exits focus) — the overlay stays open */
       if (document.documentElement.dataset.focus === "1") return;
       const rtl = document.documentElement.dir === "rtl";
+      /* Q6.4 (P10-B1): character/space keys honor the keyboardShortcuts
+         setting (palette → quick actions, WCAG 2.1.4). Escape, arrows and
+         Home/End stay live — non-character navigation keys, required for
+         keyboard reachability of the overlay. */
+      const shortcuts = useSettingsStore.getState().keyboardShortcuts;
       switch (e.key) {
         case "Escape":
           onClose();
           break;
         case "t":
         case "T":
+          if (!shortcuts) return;
           e.preventDefault();
           setTutorOpen((v) => !v);
           break;
         case " ":
         case "k":
         case "K":
+          if (!shortcuts) return;
           e.preventDefault();
           player.actions.toggle();
           break;
@@ -172,6 +179,7 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
           break;
         case "r":
         case "R":
+          if (!shortcuts) return;
           player.actions.restart();
           break;
       }
@@ -344,7 +352,6 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
               steps={steps}
               stepIndex={player.state.stepIndex}
               stepT={player.state.stepT}
-              progress={player.state.progress}
               playing={player.state.playing}
               speed={player.actions.speed}
               dict={d}

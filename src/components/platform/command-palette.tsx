@@ -26,11 +26,12 @@ import {
   BarChart3,
   SunMoon,
   Languages,
+  Keyboard,
   ArrowDownUp,
   CornerDownLeft,
 } from "lucide-react";
 import { dict as getDict } from "@/lib/i18n/dictionaries";
-import { useLangStore, useThemeStore, type ModuleId } from "@/stores/platform";
+import { useLangStore, useThemeStore, useSettingsStore, type ModuleId } from "@/stores/platform";
 import { MODULES } from "@/content/modules";
 import { PALETTE_MODULES, PALETTE_CONCEPTS, PALETTE_TERMS } from "@/lib/search-index";
 import { cn } from "@/lib/utils";
@@ -94,6 +95,11 @@ export function CommandPalette({
   const lang = useLangStore((s) => s.lang);
   const setLang = useLangStore((s) => s.setLang);
   const toggleTheme = useThemeStore((s) => s.toggle);
+  /* Q6.4 (P10-B1): the WCAG 2.1.4 off-switch for single-key shortcuts lives
+     here, in the palette's quick actions (the surface the product already
+     brands as "search & shortcuts"). */
+  const keyboardShortcuts = useSettingsStore((s) => s.keyboardShortcuts);
+  const setKeyboardShortcuts = useSettingsStore((s) => s.setKeyboardShortcuts);
   const d = getDict(lang);
   const [search, setSearch] = useState("");
 
@@ -246,6 +252,13 @@ export function CommandPalette({
                 icon={<Languages className="h-4 w-4" />}
                 title={d.palette.actions.lang}
                 onSelect={() => run(() => setLang(lang === "ar" ? "en" : "ar"))}
+              />
+              <Row
+                className={rowBase}
+                value={`${keyboardShortcuts ? d.palette.actions.shortcutsOff : d.palette.actions.shortcutsOn} ${d.palette.search.shortcuts}`}
+                icon={<Keyboard className="h-4 w-4" />}
+                title={keyboardShortcuts ? d.palette.actions.shortcutsOff : d.palette.actions.shortcutsOn}
+                onSelect={() => run(() => setKeyboardShortcuts(!keyboardShortcuts))}
               />
             </Group>
           </CommandPrimitive.List>

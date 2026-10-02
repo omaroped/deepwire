@@ -86,11 +86,14 @@ export function PauseProvider({ children }: { children?: React.ReactNode }) {
     return () => observer.disconnect();
   }, [paused, smilHold]);
 
-  /* `p` shortcut — inert inside any text entry surface */
+  /* `p` shortcut — inert inside any text entry surface.
+     Q6.4 (P10-B1): gated behind the keyboardShortcuts setting
+     (command palette → quick actions) per WCAG 2.1.4. */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "p" && e.key !== "P") return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!useSettingsStore.getState().keyboardShortcuts) return;
       const active = document.activeElement;
       if (active && active.closest(PAUSE_SELECTOR)) return;
       const setPaused = useSettingsStore.getState().setPaused;

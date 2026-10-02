@@ -116,7 +116,10 @@ function ConceptCard({
               <BarChart3 className="h-3 w-3" />
               {d.card.difficulty[seed.difficulty]}
             </span>
-            <span className="ms-auto inline-flex items-center gap-1 font-bold" style={{ color: `var(${conceptModule.accentVar})` }}>
+            {/* P10-B1 (Q6.5): text uses the -text accent variant — the base
+                accent is a stroke/fill token (networking #3e7cb1 was 4.45:1
+                as 11px text on the white card; axe color-contrast ×15). */}
+            <span className="ms-auto inline-flex items-center gap-1 font-bold" style={{ color: `var(${conceptModule.accentVar}-text)` }}>
               <Play className="h-3 w-3 rtl:-scale-x-100" />
               {d.card.guided}
             </span>

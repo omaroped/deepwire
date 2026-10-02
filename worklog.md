@@ -1650,3 +1650,34 @@ Work Log:
 
 Stage Summary:
 - Q6.3 DONE; next P10 (Q6.4 keyboard/focus RTL)
+---
+Task ID: P10-B1
+Agent: Protocol v4 BUILD worker (Q6.4 keyboard/focus done-when + Q6.5 contrast core)
+Task: axe-core loop to 0 serious/critical on home/overlay/lab × ar/en (scripts/q64-axe.mjs)
+
+Work Log:
+- Baseline 8 s/c: color-contrast on all 6 surfaces (ink-3 #a8a29e ×20–74/surface at 2.28–2.52:1; accent-deep #c2543a on accent-tint ×15–17 at 3.66:1; white #d97757 CTA pair 3.12:1 ×2) + nested-interactive ×1 + heading-order ×1 (overlay). Pair inventory aggregated via throwaway Playwright diag (fg/bg/size per node) before touching anything
+- Tokens (globals.css): paper --ink-3 #a8a29e→#6b6560 (≥4.63:1 on ALL paper surfaces incl. panel/tint; still lighter than ink-2 — hierarchy kept), terminal --ink-3 #6b6560→#918b84 (dark counterpart was 2.75:1 on card; now 4.68, dimmer than ink-2), paper --accent-deep #c2543a→#a8452e (4.76 on tint, 5.9 w/ white), paper --mod-networking-text #3e7cb1→#35699b (was 4.445 on white — axe ×15 journey chips), NEW --cta-bg/--cta-bg-hover pair (paper #a8452e/#8f3a26 for AA text CTAs; terminal #e08a6d/#f6b9a3 = pixel-identical to old accent/accent-deep so terminal chrome does not drift). Fixed at token/utility level, never per-node
+- Components: hero CTA + .terms-accept → --cta-bg pair (the two flagged white-on-accent text nodes); journey chip / glossary h3 / concept-brief p switched from base mod-accent to the -text TEXT tokens (base stays for strokes/fills/icons, non-text 3:1)
+- nested-interactive: PlayerBar segmented progress container role="progressbar"→role="group" (progressbar must not hold focusable descendants; the segment buttons ARE the seek controls — aria-label kept, aria-value* dropped as invalid on group, position still conveyed by per-step labels + visible n/total); scripts/q63-record.mjs step-count selector synced
+- heading-order: NarrationPanel step title h3→h2 (overlay visible run is h1 title → this panel; h3 skipped a level)
+- Q6.4 shortcut audit (rg keydown/addEventListener): single-key globals = `p` (pause-control) + overlay `t`/`space`/`k`/`r` (concept-overlay) + deck Space (terminal-frame focus mode); NO disable setting existed → useSettingsStore.keyboardShortcuts (default ON, persisted v1 merge) + palette quick-action toggle (new AR/EN catalog keys shortcutsOff/On + search.shortcuts); gates p/t/k/space/r/deck-Space; Escape/arrows/Home/End stay live (non-character navigation keys, required for reachability). ⌘K is a modifier combo — out of scope
+- docs/qa/q64-notes.md: full pair→token table + dark-verify method + 3 documented follow-ups outside audited states (glossary FilterPill active fill, overlay module chips white-on-mod-accent networking 4.45, hidden-state white-on-accent controls: quiz submit/tutor FAB/feedback send/sandbox tab/overlay close — one-line --cta-bg migrations for next chrome wave, VLM check advised)
+- Helpers kept: scripts/q64-contrast-check.mjs (WCAG calc for token picks), scripts/q64-dark-verify.mjs (terminal-theme axe one-off)
+
+Stage Summary:
+- Q6.4 axe done-when MET: `node scripts/q64-axe.mjs` → AXE_DONE serious/critical total = 0 (0 violations of any impact ×6 surfaces); terminal verify 0 s/c; heading-order (moderate) gone
+- Gates: typecheck 0 · lint 0 errors/29 known warnings · test:lazy PASS · test:ci PASS · scan-smil 0 findings
+- Leftovers (documented, not in audited states): the 3 follow-ups above; no git commits
+---
+Task ID: P10-B1
+Agent: Protocol v4 worker (Q6.4/Q6.5 axe) + MASTER recovery
+Task: axe-core 0 serious/critical on home+overlay+lab × ar/en
+
+Work Log:
+- Harness scripts/q64-axe.mjs (axe-core 4.13); baseline 8 serious/critical in 3 classes
+- ink-3 + danger-tint token pairs darkened to ≥4.5:1 at token level; nested-interactive unwrapped on overlay; heading-order fixed
+- Final axe: total = 0 across 6 surfaces; typecheck/CI/scan-smil green
+
+Stage Summary:
+- Q6.4 DONE + Q6.5 core contrast DONE (remaining Q6.5: both-theme verification pass); next P11+ per board

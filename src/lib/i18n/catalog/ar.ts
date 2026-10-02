@@ -167,12 +167,15 @@ export const ar = {
         glossary: "فتح قائمة المصطلحات",
         theme: "تبديل السمة (ورق / طرفية)",
         lang: "التبديل إلى English",
+        shortcutsOff: "إيقاف اختصارات لوحة المفاتيح",
+        shortcutsOn: "تشغيل اختصارات لوحة المفاتيح",
       },
       search: {
         glossary: "glossary مصطلحات",
         dashboard: "progress dashboard تقدم لوحة",
         theme: "theme سمة",
         language: "language لغة",
+        shortcuts: "shortcuts اختصارات لوحة المفاتيح",
       },
 
       termIn: "في",

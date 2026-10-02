@@ -75,9 +75,11 @@ for (const F of FLAGSHIPS) {
     await page.waitForSelector("svg.dw-stage-svg:not(.amb-anim)", { timeout: 90000 });
     await page.waitForTimeout(1200); /* entrance fades settle */
 
-    /* 2 — step count from the segmented progress bar (one button per step) */
+    /* 2 — step count from the segmented progress bar (one button per step).
+       P10-B1: the container is role="group" now (was role="progressbar" —
+       axe nested-interactive: a progressbar may not hold focusable buttons). */
     const steps = await page.evaluate(
-      () => document.querySelectorAll('[role="progressbar"] > button').length || 5
+      () => document.querySelectorAll('[role="group"] > button').length || 5
     );
 
     /* 3 — dwell on each step, then click Next (player is paused) */

@@ -174,7 +174,7 @@ export function Hero({ moduleId, onStart }: { moduleId: ModuleId; onStart: () =>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <button
               onClick={onStart}
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-7 py-3.5 font-bold text-[var(--accent-on)] shadow-sm transition-all hover:scale-[1.03] hover:bg-[var(--accent-deep)] active:scale-95"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--cta-bg)] px-7 py-3.5 font-bold text-[var(--accent-on)] shadow-sm transition-all hover:scale-[1.03] hover:bg-[var(--cta-bg-hover)] active:scale-95"
             >
               {d.hero.cta}
               <ArrowDown className="h-4 w-4" />

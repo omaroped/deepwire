@@ -122,7 +122,8 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
         className="concept-seo mx-auto max-w-3xl px-4 pb-10 pt-8 sm:px-6"
         aria-label={content.title}
       >
-        <p className="text-sm font-bold" style={{ color: `var(--mod-${mod.id}, var(--accent))` }}>
+        {/* P10-B1: -text variant — this renders as small text on --bg */}
+        <p className="text-sm font-bold" style={{ color: `var(--mod-${mod.id}-text, var(--accent))` }}>
           {MODULES[mod.id][locale === "ar" ? "title" : "titleEn"]} · {seed.minutes} {T.minutes}</p>
         <h1 className="mt-2 font-serif text-3xl font-bold leading-snug text-[var(--ink)]">
           {content.title}

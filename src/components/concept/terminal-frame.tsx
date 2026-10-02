@@ -20,6 +20,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Play, Pause, SkipBack, SkipForward, RotateCcw, Gauge, Maximize2, Minimize2, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { GuidedStep } from "@/content/types";
+import { useSettingsStore } from "@/stores/platform";
 
 export interface TerminalFrameProps {
   lang: "ar" | "en";
@@ -51,7 +52,14 @@ export function TerminalFrame({ dict, url, mode, onModeChange, children, deck }:
       if (!deck) return;
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
-      if (e.key === " " || e.key === "Spacebar" || e.key === "ArrowRight") {
+      /* Q6.4 (P10-B1): the Space advance honors the keyboardShortcuts
+         setting (WCAG 2.1.4); arrow keys are non-character navigation
+         and stay live. */
+      if (e.key === " " || e.key === "Spacebar") {
+        if (!useSettingsStore.getState().keyboardShortcuts) return;
+        e.preventDefault();
+        if (deck.canNext) deck.onNext();
+      } else if (e.key === "ArrowRight") {
         e.preventDefault();
         if (deck.canNext) deck.onNext();
       } else if (e.key === "ArrowLeft") {
@@ -178,7 +186,6 @@ export function PlayerBar({
   steps,
   stepIndex,
   stepT,
-  progress,
   playing,
   speed,
   dict,
@@ -192,7 +199,6 @@ export function PlayerBar({
   steps: GuidedStep[];
   stepIndex: number;
   stepT: number;
-  progress: number;
   playing: boolean;
   speed: number;
   dict: Dictionary;
@@ -206,8 +212,14 @@ export function PlayerBar({
   const total = steps.length;
   return (
     <div className="rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-3">
-      {/* segmented progress — one segment per step, click to seek */}
-      <div className="flex gap-1" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} aria-label={dict.player.progress}>
+      {/* segmented progress — one segment per step, click to seek.
+          P10-B1 (Q6.4, axe nested-interactive): this used to be
+          role="progressbar", but a progressbar must not contain focusable
+          descendants — and the segments ARE the seek controls (each announces
+          "step x of y"). role="group" keeps the accessible name while letting
+          the buttons own interactivity; position stays readable via the
+          step labels and the visible n/total counter. */}
+      <div className="flex gap-1" role="group" aria-label={dict.player.progress}>
         {steps.map((s, i) => {
           const fill = i < stepIndex ? 1 : i === stepIndex ? stepT : 0;
           return (
@@ -309,8 +321,11 @@ export function NarrationPanel({
 }) {
   return (
     <div className="rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-4">
+      {/* P10-B1 (Q6.4, axe heading-order): h2, not h3 — the overlay's visible
+          heading run starts at h1 (concept title in the header) and this panel
+          is its first child section; h3 skipped a level. */}
       <div className="flex items-baseline justify-between gap-3">
-        <h3 className="font-serif text-lg font-bold text-[var(--ink)]">{step ? step.title : ""}</h3>
+        <h2 className="font-serif text-lg font-bold text-[var(--ink)]">{step ? step.title : ""}</h2>
         <span className="shrink-0 font-mono text-xs text-[var(--ink-3)]" aria-hidden="true">
           {stepIndex + 1}/{total}
         </span>

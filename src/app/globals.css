@@ -79,11 +79,24 @@
      on warm black — below the 4.5:1 text floor; VLM caught mod-brown
      labels reading as mud on dark). Non-text strokes keep the base
      accents (3:1 non-text rule passes). */
-  --mod-networking-text: #3e7cb1;
+  /* P10-B1 (Q6.5): networking was #3e7cb1 — 4.45:1 on card white, a hair
+     under the 4.5 text floor (axe color-contrast ×15 on the journey chips).
+     #35699b keeps the steel-blue identity and clears 4.5:1 on EVERY paper
+     surface (white 5.8 · bg 5.2 · panel 4.7 · stage 5.5). Base accents stay
+     for strokes/fills/icons (non-text 3:1 rule). */
+  --mod-networking-text: #35699b;
   --mod-robotics-text: #8c6d46;
   --mod-python-text: #4f7a52;
   /* 6.4–7.0:1 on paper surfaces — AA with margin */
   --mod-drones-text: #6d34c9;
+
+  /* P10-B1 (Q6.4/Q6.5): primary-CTA fill pair. Paper's coral --accent with
+     white text is 3.12:1 — fine for large bold labels only, so text-bearing
+     CTAs (hero start, terms OK) fill with the deep accent instead: white on
+     #a8452e = 5.9:1, hover #8f3a26 = 7.5:1. Terminal keeps its exact previous
+     look (mid coral / light coral) as explicit values. */
+  --cta-bg: #a8452e;
+  --cta-bg-hover: #8f3a26;
 
   /* Motion tokens (M07) */
   --dur-micro: 150ms;
@@ -104,10 +117,18 @@
 
   --ink: #1f1d1a;
   --ink-2: #57534e;
-  --ink-3: #a8a29e;
+  /* P10-B1 (Q6.5): was #a8a29e (2.3–2.5:1 — axe color-contrast ×20–74 per
+     surface on data-bearing text). #6b6560 still reads as muted stone but
+     clears 4.5:1 on EVERY paper surface (white 5.7 · bg 5.2 · panel 4.7 ·
+     stage 5.5 · tint 4.6) and stays clearly lighter than ink-2 (6.9 vs 5.2
+     on bg — hierarchy preserved). */
+  --ink-3: #6b6560;
 
   --accent: #d97757;
-  --accent-deep: #c2543a;
+  /* P10-B1 (Q6.5): was #c2543a — 3.66:1 as text on the accent-tint chips
+     (ModeTab, course badges; axe ×15–17). #a8452e = 4.76:1 on tint, 5.9:1
+     with white on top, 5.9:1 as text on white — same terracotta family. */
+  --accent-deep: #a8452e;
   --accent-tint: #f6e3db;
   --accent-on: #ffffff;
   --danger: #b3261e;
@@ -154,13 +175,22 @@
 
   --ink: #ede7dc;
   --ink-2: #a8a29e;
-  --ink-3: #6b6560;
+  /* P10-B1 (Q6.5, dark counterpart check): was #6b6560 — only 2.75:1 on the
+     card #26221e. #918b84 clears 4.5:1 on every terminal surface (card 4.7 ·
+     panel 5.1 · bg 5.5 · stage 5.8) and stays dimmer than ink-2 (4.7 vs 6.3
+     on card — the muted rung survives). */
+  --ink-3: #918b84;
 
   --accent: #e08a6d;
   --accent-deep: #f6b9a3;
   --accent-tint: #3a2721;
   --accent-on: #1f120c;
   --danger: #f87171;
+  /* CTA fills mirror the old accent/accent-deep pair exactly (dark text on
+     coral passes AA in this theme), so --cta-bg components are pixel-equal
+     to their pre-P10-B1 look here. */
+  --cta-bg: #e08a6d;
+  --cta-bg-hover: #f6b9a3;
 
   --net-green: #7ec699;
   --net-cyan: #67c3dc;
@@ -374,15 +404,16 @@ html[data-terms="1"] body {
 
 /* P04-B1 (inventory #133): the accept action gets its hover/focus
    affordance — inline styles cannot express pseudo-classes, so the
-   button's styles live here instead, on the same platform tokens
-   (accent + accent-on, matching every other CTA on the platform). */
+   button's styles live here instead. P10-B1: fills moved to the AA
+   CTA pair (--cta-bg) — white on paper's #d97757 was 3.12:1 (axe
+   color-contrast, 12px bold); white on #a8452e is 5.9:1. */
 .terms-accept {
   font: inherit;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   border: none;
-  background: var(--accent, #3e7cb1);
+  background: var(--cta-bg, #a8452e);
   color: var(--accent-on, #ffffff);
   border-radius: 8px;
   padding: 5px 12px;
@@ -391,7 +422,7 @@ html[data-terms="1"] body {
     filter var(--dur-micro) var(--ease-standard);
 }
 .terms-accept:hover {
-  background: var(--accent-deep, #c2543a);
+  background: var(--cta-bg-hover, #8f3a26);
 }
 .terms-accept:focus-visible {
   outline: 2px solid var(--ink, #1f1d1a);

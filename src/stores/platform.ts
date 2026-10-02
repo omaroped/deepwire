@@ -171,11 +171,17 @@ interface SettingsState {
   defaultSpeed: number; // 0.5–2
   defaultMode: PlaybackMode;
   paused: boolean;
+  /* Q6.4 (P10-B1): single-key global shortcuts (p / t / k / space / r) can
+     be disabled — WCAG 2.1.4 character-key shortcuts need an off switch.
+     Escape and arrow/Home/End navigation stay live (non-character keys,
+     required for keyboard reachability). Toggled from the command palette. */
+  keyboardShortcuts: boolean;
   dismissCameraHint: () => void;
   dismissTiltHint: () => void;
   setDefaultSpeed: (s: number) => void;
   setDefaultMode: (m: PlaybackMode) => void;
   setPaused: (paused: boolean) => void;
+  setKeyboardShortcuts: (on: boolean) => void;
 }
 
 function validSpeed(s: unknown): number {
@@ -193,11 +199,13 @@ export const useSettingsStore = create<SettingsState>()(
       defaultSpeed: 1,
       defaultMode: "guided" as PlaybackMode,
       paused: false,
+      keyboardShortcuts: true,
       dismissCameraHint: () => set({ cameraHintDismissed: true }),
       dismissTiltHint: () => set({ tiltHintDismissed: true }),
       setDefaultSpeed: (defaultSpeed) => set({ defaultSpeed: validSpeed(defaultSpeed) }),
       setDefaultMode: (defaultMode) => set({ defaultMode: validMode(defaultMode) }),
       setPaused: (paused) => set({ paused }),
+      setKeyboardShortcuts: (keyboardShortcuts) => set({ keyboardShortcuts }),
     }),
     {
       name: "deepwire-settings-v1",
@@ -210,6 +218,7 @@ export const useSettingsStore = create<SettingsState>()(
           ...p,
           defaultSpeed: validSpeed(p.defaultSpeed),
           defaultMode: validMode(p.defaultMode),
+          keyboardShortcuts: p.keyboardShortcuts !== false,
         };
       },
     }

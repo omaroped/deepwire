@@ -1576,3 +1576,19 @@ Work Log:
 
 Stage Summary:
 - P01-P04 all closed (BUILD included); commits 1e417bd..ea110b5; gates green at every commit; worklog + specs + discover docs are the source of truth for resumption
+---
+Task ID: P05-B1
+Agent: Protocol v4 worker (Q5.5 locale URL) + MASTER recovery
+Task: Locale in URL — /ar, /en routes, server-rendered lang/dir, hreflang, legacy redirects
+
+Work Log:
+- Dispatch timed out mid-run (platform issue) but left the change set ~95% complete; MASTER took over verification + finish
+- Routes moved: src/app/{page,concept/[id],audit,offline,glyph-ruler,proto,loading,error,not-found,global-error} → src/app/[locale]/... (+ locale-sync.tsx); locales typed "ar"|"en"
+- src/middleware.ts: root + /concept/* + legacy ?m=&c= links → locale-resolved redirects (explicit URL > lang cookie > default ar); note: Next 16 warns "middleware deprecated, use proxy" — functional, rename tracked for Q-track
+- src/lib/i18n/locale-path.ts helper; zero raw /concept|/offline|/audit literals left; lang store sets lang= cookie on switch (stores/platform.ts:106)
+- sitemap.ts emits both locales + hreflang alternates; localized metadata/OG per locale
+- Done-when verified live: /ar → lang="ar" dir="rtl"; /en/concept/py-sets → lang="en" dir="ltr" + <title>Sets — Python | DeepWire</title>; /concept/py-sets → 307 /ar/concept/py-sets; /?m=python&c=py-sets → 307 /ar/concept/py-sets; / → 307
+- Gates: typecheck/lint/test:lazy/test:ci/scan-smil all green; dev-recycle.sh updated to accept 307 (root now redirects by design)
+
+Stage Summary:
+- Q5.5 DONE — locale URLs live; P06 (Q5.6 true routes) is next per board

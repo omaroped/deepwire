@@ -1,11 +1,27 @@
 import type { Metadata, Viewport } from "next";
+import { notFound } from "next/navigation";
 import { Tajawal, IBM_Plex_Sans_Arabic, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import { SwRegister } from "@/components/platform/sw-register";
 import { DiagnosticsCapture } from "@/components/platform/diagnostics-capture";
 import { TermsBanner } from "@/components/platform/terms-banner";
 import { PauseProvider } from "@/components/platform/pause-control";
-import { ar } from "@/lib/i18n/catalog";
+import { getCatalog } from "@/lib/i18n/catalog";
+import { DEFAULT_LOCALE, dirOf, isLocale, localePath, OG_LOCALE, LOCALES, type Locale } from "@/lib/i18n/locale-path";
+import { LocaleSync } from "./locale-sync";
+
+/* ============================================================
+   Q5.5 — the [locale] root layout (R8.4, ADR-0015 D5).
+   The URL is the source of truth for language: this layout
+   server-renders <html lang dir> per [locale] and derives the
+   localized metadata/OG from the i18n catalog. The lang store
+   (client) becomes a mirror of the URL via <LocaleSync>.
+   Exactly "ar" | "en" — anything else 404s.
+   ============================================================ */
+
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
+}
 
 /* ============================================================
    M03 — Arabic Typography System (open-license stack)
@@ -58,50 +74,69 @@ function getMetadataBase(): URL {
   }
 }
 
-/* AR-first static metadata from the catalog (ADR-0015 D4/Q5.4) */
-const M = ar.ui.meta;
+function resolveLocale(raw: string): Locale {
+  return isLocale(raw) ? raw : DEFAULT_LOCALE;
+}
 
-export const metadata: Metadata = {
-  metadataBase: getMetadataBase(),
-  title: M.title,
-  description: M.metaDescription,
-  keywords: [...M.keywords],
-  manifest: "/manifest.webmanifest",
-  applicationName: M.applicationName,
-  appleWebApp: {
-    capable: true,
-    title: M.applicationName,
-    statusBarStyle: "default",
-  },
-  icons: {
-    icon: [
-      { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
-    ],
-    apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180" }],
-  },
-  openGraph: {
+/* Localized static metadata from the catalog (ADR-0015 D1/D4),
+   with hreflang alternates across the two locale homes. */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: raw } = await params;
+  const locale = resolveLocale(raw);
+  const M = getCatalog(locale).ui.meta;
+  return {
+    metadataBase: getMetadataBase(),
     title: M.title,
-    description: M.description,
-    siteName: M.siteName,
-    locale: "ar_SA",
-    type: "website",
-    images: [
-      {
-        url: "/brand/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: M.ogAlt,
+    description: M.metaDescription,
+    keywords: [...M.keywords],
+    manifest: "/manifest.webmanifest",
+    applicationName: M.applicationName,
+    appleWebApp: {
+      capable: true,
+      title: M.applicationName,
+      statusBarStyle: "default",
+    },
+    icons: {
+      icon: [
+        { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
+        { url: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
+      ],
+      apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180" }],
+    },
+    alternates: {
+      canonical: localePath(locale, "/"),
+      languages: {
+        ar: localePath("ar", "/"),
+        en: localePath("en", "/"),
       },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: M.title,
-    description: M.description,
-    images: ["/brand/og-image.png"],
-  },
-};
+    },
+    openGraph: {
+      title: M.title,
+      description: M.description,
+      siteName: M.siteName,
+      locale: OG_LOCALE[locale],
+      type: "website",
+      images: [
+        {
+          url: "/brand/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: M.ogAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: M.title,
+      description: M.description,
+      images: ["/brand/og-image.png"],
+    },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -113,10 +148,11 @@ export const viewport: Viewport = {
 };
 
 /**
- * FOUC-free bootstrap (M02.5 + M18.2): a blocking inline script reads the
- * persisted theme + language keys from localStorage and sets the
- * `data-theme` / `lang` / `dir` attributes before first paint.
- * First-visit defaults: Paper theme, Arabic, RTL.
+ * FOUC-free bootstrap (M02.5): a blocking inline script reads the
+ * persisted theme key from localStorage and sets `data-theme` before
+ * first paint. Q5.5: language is NOT resolved here anymore — the URL
+ * is the source of truth (ADR-0015 D5) and the server has already
+ * rendered the correct lang/dir attributes for this [locale] segment.
  */
 const bootstrapScript = `
 (function () {
@@ -124,29 +160,28 @@ const bootstrapScript = `
      /concept pages hide for real visitors (overlay opens instead) */
   document.documentElement.setAttribute("data-js", "1");
   try {
-    var theme = null, lang = null;
+    var theme = null;
     try { theme = JSON.parse(localStorage.getItem("deepwire-theme-v1") || "null"); } catch (e) {}
-    try {
-      var raw = JSON.parse(localStorage.getItem("deepwire-lang-v1") || "null");
-      if (raw && raw.state && raw.state.lang) lang = raw.state.lang;
-    } catch (e) {}
     var t = (theme && theme.state && theme.state.theme) || "paper";
     if (t !== "paper" && t !== "terminal") t = "paper";
     document.documentElement.dataset.theme = t;
-    var l = lang === "en" ? "en" : "ar";
-    document.documentElement.lang = l;
-    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
   } catch (e) {}
 })();
 `;
 
-export default function RootLayout({
+export default async function LocaleLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }>) {
+  const { locale: raw } = await params;
+  if (!isLocale(raw)) notFound();
+  const locale: Locale = raw;
+
   return (
-    <html lang="ar" dir="rtl" data-theme="paper" suppressHydrationWarning>
+    <html lang={locale} dir={dirOf(locale)} data-theme="paper" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootstrapScript }} />
       </head>
@@ -155,6 +190,7 @@ export default function RootLayout({
       >
         <PauseProvider>
           {children}
+          <LocaleSync locale={locale} />
           <SwRegister />
           <DiagnosticsCapture />
           <TermsBanner />

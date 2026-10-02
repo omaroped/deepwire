@@ -11,6 +11,7 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type { Lang } from "@/lib/i18n/dictionaries";
 import { getCatalog } from "@/lib/i18n/catalog";
+import { replaceLocaleSegment } from "@/lib/i18n/locale-path";
 
 /* ---------- safe storage wrapper (M13.2) ---------- */
 function safeStorage() {
@@ -99,6 +100,11 @@ export const useLangStore = create<LangState>()(
           document.documentElement.lang = lang;
           document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
           document.title = getCatalog(lang).ui.meta.title;
+          /* Q5.5 — persist the choice for the server: middleware reads
+             this cookie when the URL carries no explicit locale, and
+             the URL's [locale] segment stays in sync (R8.4). */
+          document.cookie = `lang=${lang}; path=/; max-age=31536000; samesite=lax`;
+          replaceLocaleSegment(lang);
         }
         set({ lang });
       },

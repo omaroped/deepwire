@@ -1,66 +1,76 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { getContentRecord, CONTENT_CONCEPT_IDS } from "@/content";
-import { moduleOfConcept, MODULES } from "@/content/modules";
+import { courseOfConcept, MODULES } from "@/content/modules";
+import type { ModuleId } from "@/content/types";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import Page from "../../page";
-import { ConceptBoot } from "./concept-boot";
+import { ConceptPlayer } from "./concept-player";
 import { PAGE_TEXTS } from "./page-texts";
 import { getCatalog } from "@/lib/i18n/catalog";
 import {
   DEFAULT_LOCALE,
   dirOf,
   isLocale,
-  localePath,
+  localeConceptPath,
   OG_LOCALE,
+  LOCALES,
   type Locale,
 } from "@/lib/i18n/locale-path";
 
 /* ============================================================
-   M84 — Concept landing routes (SEO + share cards)
-   Every concept gets a statically-generated, indexable page at
-   /{locale}/concept/{id} with localized OpenGraph + Twitter
-   metadata (Q5.5: the URL locale drives the brief's language).
-   The server HTML carries a full concept brief (title, tagline,
-   overview, key terms, step titles) so crawlers index real
-   content; JS visitors are bootstrapped straight into the
-   interactive overlay (the brief hides once JS is active).
+   Q5.6 — real concept routes: /{locale}/{course}/{concept}
+   (moved from the Q5.5 /{locale}/concept/{id} shape; the query-
+   string SPA router no longer hosts concepts). Every concept is
+   statically generated in both locales (62 × 2 = 124 pages);
+   the server HTML carries a full crawler brief (title, tagline,
+   overview, key terms, step titles) while JS visitors are
+   bootstrapped straight into the interactive overlay player
+   (ConceptPlayer — ?step=n deep links, replaceState sync).
+   The [course] segment must match the catalog's module for the
+   concept — anything else is a 404 (dynamicParams=false).
    ============================================================ */
 
 interface ConceptPageProps {
-  params: Promise<{ locale: string; id: string }>;
+  params: Promise<{ locale: string; course: string; concept: string }>;
 }
 
 export function generateStaticParams() {
-  return CONTENT_CONCEPT_IDS.map((id) => ({ id }));
+  return LOCALES.flatMap((locale) =>
+    CONTENT_CONCEPT_IDS.map((id) => {
+      const course = courseOfConcept(id);
+      /* courseOfConcept is total over CONTENT_CONCEPT_IDS (every
+         content record belongs to a module phase) — the guard
+         keeps the param set honest if the catalog ever drifts. */
+      return course ? { locale, course, concept: id } : null;
+    })
+  ).filter((p): p is { locale: Locale; course: ModuleId; concept: string } => p !== null);
 }
 
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: ConceptPageProps): Promise<Metadata> {
-  const { locale: raw, id } = await params;
+  const { locale: raw, course, concept: id } = await params;
   const locale: Locale = isLocale(raw) ? raw : DEFAULT_LOCALE;
   const record = getContentRecord(id);
   const seed = CONCEPT_SEEDS[id];
-  if (!record || !seed) {
+  if (!record || !seed || courseOfConcept(id) !== course) {
     return { title: PAGE_TEXTS[locale].missingTitle };
   }
-  const mod = moduleOfConcept(id);
-  const moduleTitle = mod
-    ? locale === "ar"
-      ? MODULES[mod.id].title
-      : MODULES[mod.id].titleEn
-    : "";
+  const moduleTitle = locale === "ar" ? MODULES[course].title : MODULES[course].titleEn;
   const META = getCatalog(locale).ui.meta;
   const content = record[locale];
   const title = `${content.title} — ${moduleTitle}${META.titleSuffix}`;
   const description = `${content.tagline} ${content.overview[0].slice(0, 120)}`;
-  const url = localePath(locale, `/concept/${id}`);
+  const url = localeConceptPath(locale, id);
   return {
     title,
     description,
     alternates: {
       canonical: url,
       languages: {
-        ar: localePath("ar", `/concept/${id}`),
-        en: localePath("en", `/concept/${id}`),
+        ar: localeConceptPath("ar", id),
+        en: localeConceptPath("en", id),
       },
     },
     openGraph: {
@@ -89,20 +99,18 @@ export async function generateMetadata({ params }: ConceptPageProps): Promise<Me
 }
 
 export default async function ConceptPage({ params }: ConceptPageProps) {
-  const { locale: raw, id } = await params;
+  const { locale: raw, course, concept: id } = await params;
   const locale: Locale = isLocale(raw) ? raw : DEFAULT_LOCALE;
   const record = getContentRecord(id);
   const seed = CONCEPT_SEEDS[id];
-  const mod = moduleOfConcept(id);
+  const courseId = courseOfConcept(id);
 
-  if (!record || !seed || !mod) {
-    return (
-      <main dir={dirOf(locale)} className="grid min-h-screen place-items-center bg-[var(--bg)] p-6">
-        <p className="text-lg text-[var(--ink-2)]">{PAGE_TEXTS[locale].missing}</p>
-      </main>
-    );
-  }
+  /* wrong course segment (or unknown concept) → 404. With
+     dynamicParams=false Next already rejects unlisted combos;
+     this guard covers the listed-params sanity invariant. */
+  if (!record || !seed || courseId !== course) notFound();
 
+  const mod = MODULES[courseId];
   const content = record[locale];
   const steps = record.steps[locale];
   const T = PAGE_TEXTS[locale];
@@ -159,9 +167,12 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
           {T.openNote}</p>
       </article>
 
-      {/* ---- the interactive platform (client) ---- */}
-      <ConceptBoot conceptId={id} moduleId={mod.id} locale={locale} />
-      <Page />
+      {/* ---- the interactive platform shell (client) + player island ----
+          The shell keeps the exact pre-Q5.6 surface (module landing behind
+          the full-screen overlay); the island opens the overlay player and
+          owns ?step= / ?mode= deep links. */}
+      <ConceptPlayer conceptId={id} courseId={mod.id} locale={locale} />
+      <Page initialModule={mod.id} conceptContext={id} />
     </div>
   );
 }

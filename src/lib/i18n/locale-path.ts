@@ -6,6 +6,7 @@
    ============================================================ */
 
 import type { Lang } from "@/lib/i18n/catalog";
+import { courseOfConcept } from "@/content/modules";
 
 export const LOCALES = ["ar", "en"] as const;
 export type Locale = Lang;
@@ -35,6 +36,16 @@ export const OG_LOCALE: Record<Locale, "ar_SA" | "en_US"> = {
 export function localePath(locale: Locale, path: string): string {
   const clean = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
   return `/${locale}${clean}`;
+}
+
+/** Q5.6 — canonical concept URL: /<locale>/<course>/<concept>.
+ *  The [course] segment is resolved from the catalog (modules.ts,
+ *  a client-safe data module — no React, no server-only APIs).
+ *  Unknown ids fall back to the pre-Q5.6 /concept/<id> shape,
+ *  which the middleware leaves to the 404 page. */
+export function localeConceptPath(locale: Locale, conceptId: string): string {
+  const course = courseOfConcept(conceptId);
+  return course ? `/${locale}/${course}/${conceptId}` : `/${locale}/concept/${conceptId}`;
 }
 
 /** Q5.5 — keep the URL honest when the language changes client-side:

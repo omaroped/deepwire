@@ -1,12 +1,13 @@
 "use client";
 
 /* ============================================================
-   DeepWire عربي — the platform page (M16–M30 composition)
-   Single-route architecture: module + concept overlay state
-   lives in the URL query (?m= & c= & mode= & step=) so every
-   learning position is shareable and refresh-safe. URL state
-   is read via useSyncExternalStore — SSR-safe, no hydration
-   mismatch, back/forward aware.
+   DeepWire عربي — the module landing page (M16–M30 composition)
+   Q5.6 — concepts moved to real routes /{locale}/{course}/{concept}:
+   the landing keeps only ?m= (module selection) and ?lab=
+   (playground deep links) in the URL; concept cards, palette and
+   glossary entries navigate to the canonical concept route via
+   the App Router. URL state is read via useSyncExternalStore —
+   SSR-safe, no hydration mismatch, back/forward aware.
    ============================================================ */
 
 import React, {
@@ -17,29 +18,18 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 import { Header } from "@/components/platform/header";
 import { Hero } from "@/components/platform/hero";
 import { Journey } from "@/components/platform/journey";
 import { Footer } from "@/components/platform/footer";
 import { AnalyticsTracker } from "@/components/platform/analytics-tracker";
-import { useLangStore, useProgressStore, useSettingsStore, type ModuleId } from "@/stores/platform";
-import { moduleOfConcept, MODULE_IDS } from "@/content/modules";
+import { useLangStore, useSettingsStore, type ModuleId } from "@/stores/platform";
+import { courseOfConcept, MODULE_IDS } from "@/content/modules";
 import { isLabId, type LabId } from "@/lib/playground/types";
 import { getCatalog } from "@/lib/i18n/catalog";
 import { labMeta } from "@/lib/playground/meta";
-
-/* ============================================================
-   M85 — route diet: every heavy surface is code-split.
-   The concept overlay (all 45 scenes + content models + quizzes)
-   and the palette/glossary dialogs (cmdk + radix + 266-term
-   catalog) load on demand and are warmed on idle, so ⌘K and
-   the first card click still feel instant.
-   ============================================================ */
-
-const ConceptOverlay = dynamic(
-  () => import("@/components/concept/concept-overlay").then((m) => m.ConceptOverlay),
-  { ssr: false }
-);
+import { localeConceptPath } from "@/lib/i18n/locale-path";
 const CommandPalette = dynamic(
   () => import("@/components/platform/command-palette").then((m) => m.CommandPalette),
   { ssr: false }
@@ -63,40 +53,33 @@ const FeedbackWidget = dynamic(
 
 interface RouteState {
   module: ModuleId;
-  concept?: string;
-  mode?: "guided" | "loop";
-  step?: number;
-  /** M77+: playground lab deep-link (?lab=network|python|robotics) */
+  /** M77+: playground lab deep-link (?lab=network|python|robotics).
+   *  Q5.6: concepts no longer live in the query — they are real
+   *  routes (/{locale}/{course}/{concept}); the landing only hosts
+   *  module selection (?m=) and labs (?lab=). */
   lab?: LabId;
 }
 
-function parseParams(search: string): RouteState {
+function parseParams(search: string, fallbackModule: ModuleId): RouteState {
   const p = new URLSearchParams(search);
   const m = p.get("m");
-  const c = p.get("c") ?? undefined;
-  const mode = p.get("mode") === "loop" ? ("loop" as const) : undefined;
-  const stepRaw = p.get("step");
-  const step = stepRaw ? Math.max(1, parseInt(stepRaw, 10) || 1) : undefined;
   const labRaw = p.get("lab");
   const activeModule: ModuleId = (MODULE_IDS as string[]).includes(m ?? "")
     ? (m as ModuleId)
-    : "networking";
-  return { module: activeModule, concept: c, mode, step, lab: isLabId(labRaw) ? labRaw : undefined };
+    : fallbackModule;
+  return { module: activeModule, lab: isLabId(labRaw) ? labRaw : undefined };
 }
 
 function stateToQuery(s: RouteState): string {
   const p = new URLSearchParams();
   p.set("m", s.module);
-  if (s.concept) p.set("c", s.concept);
-  if (s.mode) p.set("mode", s.mode);
-  if (s.step) p.set("step", String(s.step));
   if (s.lab) p.set("lab", s.lab);
   return p.toString();
 }
 
 /* ---------- URL as external store (SSR-safe) ---------- */
 
-function useUrlRoute(): [RouteState, (next: RouteState, replace?: boolean) => void] {
+function useUrlRoute(fallbackModule: ModuleId): [RouteState, (next: RouteState, replace?: boolean) => void] {
   const subscribe = useCallback((cb: () => void) => {
     window.addEventListener("popstate", cb);
     return () => window.removeEventListener("popstate", cb);
@@ -105,7 +88,7 @@ function useUrlRoute(): [RouteState, (next: RouteState, replace?: boolean) => vo
   const getServerSnapshot = useCallback(() => "", []);
 
   const search = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  const route = useMemo(() => parseParams(search), [search]);
+  const route = useMemo(() => parseParams(search, fallbackModule), [search, fallbackModule]);
 
   const push = useCallback((next: RouteState, replace = false) => {
     const q = stateToQuery(next);
@@ -119,8 +102,20 @@ function useUrlRoute(): [RouteState, (next: RouteState, replace?: boolean) => vo
   return [route, push];
 }
 
-function PageInner() {
-  const [route, push] = useUrlRoute();
+/* Q5.6 — props only arrive when the landing is embedded behind the
+   canonical concept route's overlay (/{locale}/{course}/{concept});
+   as the App Router's own page component it renders with none. */
+interface PageProps {
+  /** open the landing on the embedded concept's course */
+  initialModule?: ModuleId;
+  /** feedback/tracker context for the embedded concept */
+  conceptContext?: string;
+}
+
+function PageInner({ initialModule = "networking", conceptContext }: PageProps) {
+  const [route, push] = useUrlRoute(initialModule);
+  const router = useRouter();
+  const lang = useLangStore((s) => s.lang);
 
   /* M28/M29 — palette & glossary surface state */
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -143,26 +138,29 @@ function PageInner() {
 
   const setModule = useCallback(
     (m: ModuleId) => {
-      if (route.concept) push({ module: m });
-      else push({ module: m }, true);
+      push({ module: m }, true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     },
-    [push, route.concept]
+    [push]
   );
 
+  /* Q5.6 — concept cards / palette / glossary navigate to the
+     canonical real route; the overlay lives there now. */
   const openConcept = useCallback(
     (conceptId: string) => {
-      const mod = moduleOfConcept(conceptId);
-      if (!mod) return;
-      push({ module: mod.id, concept: conceptId, mode: route.mode ?? "guided" });
-      window.scrollTo({ top: 0 });
+      if (!courseOfConcept(conceptId)) return;
+      router.push(localeConceptPath(lang, conceptId));
     },
-    [push, route.mode]
+    [router, lang]
   );
 
-  const closeOverlay = useCallback(() => {
-    push({ module: route.module });
+  const closeLab = useCallback(() => {
+    push({ module: route.module }, true);
   }, [push, route.module]);
+
+  const labNavigateConcept = openConcept;
+
+  const navigateConcept = openConcept;
 
   /* ---------- M77+: playground labs ---------- */
   const openLab = useCallback(
@@ -172,30 +170,6 @@ function PageInner() {
       window.scrollTo({ top: 0 });
     },
     [push]
-  );
-
-  const closeLab = useCallback(() => {
-    push({ module: route.module }, true);
-  }, [push, route.module]);
-
-  const labNavigateConcept = useCallback(
-    (conceptId: string) => {
-      const mod = moduleOfConcept(conceptId);
-      if (!mod) return;
-      push({ module: mod.id, concept: conceptId, mode: "guided" });
-      window.scrollTo({ top: 0 });
-    },
-    [push]
-  );
-
-  const navigateConcept = useCallback(
-    (conceptId: string) => {
-      const mod = moduleOfConcept(conceptId);
-      if (!mod) return;
-      push({ module: mod.id, concept: conceptId, mode: route.mode ?? "guided" });
-      window.scrollTo({ top: 0 });
-    },
-    [push, route.mode]
   );
 
   const scrollToJourney = useCallback(() => {
@@ -216,14 +190,10 @@ function PageInner() {
     [setModule]
   );
 
-  /* ---------- progress wiring: opening a concept marks it seen ---------- */
-  const markSeen = useProgressStore((s) => s.markSeen);
-  useEffect(() => {
-    if (route.concept) markSeen(route.concept);
-  }, [route.concept, markSeen]);
+  /* ---------- progress: the overlay marks concepts seen (M27);
+     the landing has no concept state since Q5.6 ---------- */
 
   /* language-aware document metadata (M18.3) — title from the catalog (ADR-0015) */
-  const lang = useLangStore((s) => s.lang);
   useEffect(() => {
     document.title = getCatalog(lang).ui.meta.title;
   }, [lang]);
@@ -247,17 +217,16 @@ function PageInner() {
   }, []);
 
   /* M95 — feedback context mirrors the learner's current surface.
-     Mode resolution mirrors the overlay's own: explicit URL mode,
-     else the learner's default playback mode. */
+     On the embedded concept route the concept is a prop (Q5.6);
+     on the landing only labs live in the URL. */
   const defaultMode = useSettingsStore((s) => s.defaultMode);
   const feedbackContext = useMemo(
     () => ({
-      conceptId: route.concept ?? route.lab,
-      step: route.step,
-      mode: route.mode ?? defaultMode,
-      surface: route.concept ? ("concept" as const) : route.lab ? ("lab" as const) : ("landing" as const),
+      conceptId: conceptContext ?? route.lab,
+      mode: defaultMode,
+      surface: conceptContext ? ("concept" as const) : route.lab ? ("lab" as const) : ("landing" as const),
     }),
-    [route.concept, route.lab, route.step, route.mode, defaultMode]
+    [conceptContext, route.lab, defaultMode]
   );
 
   return (
@@ -287,20 +256,8 @@ function PageInner() {
 
       <Footer />
 
-      {/* concept overlay — the deep-linkable learning surface */}
-      {route.concept && !route.lab ? (
-        <ConceptOverlay
-          key={route.concept}
-          conceptId={route.concept}
-          initialMode={route.mode}
-          initialStep={route.step}
-          onClose={closeOverlay}
-          onNavigate={navigateConcept}
-        />
-      ) : null}
-
       {/* M77+ — interactive playground labs (deep-linkable ?lab=) */}
-      {route.lab && !route.concept ? (
+      {route.lab ? (
         <LabSurface key={route.lab} labId={route.lab} lang={lang} onClose={closeLab} onOpenConcept={labNavigateConcept} />
       ) : null}
 
@@ -340,19 +297,19 @@ function PageInner() {
       {/* M82 — visibility-aware time attribution (concept > lab > tab) */}
       <AnalyticsTracker
         activeModule={route.module}
-        conceptId={route.concept}
+        conceptId={conceptContext}
         labModule={route.lab ? labMeta(route.lab).moduleId : undefined}
       />
     </div>
   );
 }
 
-export default function Page() {
+export default function Page(props: PageProps) {
   return (
     <React.Suspense
       fallback={<div className="grid min-h-screen place-items-center bg-[var(--bg)]" />}
     >
-      <PageInner />
+      <PageInner {...props} />
     </React.Suspense>
   );
 }

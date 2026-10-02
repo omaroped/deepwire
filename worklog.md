@@ -1592,3 +1592,17 @@ Work Log:
 
 Stage Summary:
 - Q5.5 DONE — locale URLs live; P06 (Q5.6 true routes) is next per board
+---
+Task ID: P06-B1
+Agent: Protocol v4 worker (Q5.6 real routes) + MASTER recovery
+Task: Real routes /[locale]/[course]/[concept]?step=n — remove query-string SPA router, SSG params, course-resolved redirects
+
+Work Log:
+- Dispatch timed out but change set ~95% complete; MASTER took over verification
+- New route: src/app/[locale]/[course]/[concept]/page.tsx (course=module validation, wrong-course → 404); concept/[id] removed; concept-player holds ?step=n deep link + replaceState sync (back/forward); home page query-SPA remnants removed; concept-boot deleted
+- middleware: /concept/<id> + ?m=&c=<id> + /<locale>/concept/<id> → course-resolved canonical URLs (catalog lookup); locale-path.ts resolves course automatically; sitemap emits /ar/<course>/<id> + /en/<course>/<id> with hreflang
+- Done-when live-verified: ar/en lang+dir SSR; /ar/concept/py-sets→308 /ar/python/py-sets; /concept/dr-gcs→307 /ar/drones/dr-gcs; /?m=robotics&c=rb-laws→307 /ar/robotics/rb-laws; EN title "The Ground Control Station — Drones | DeepWire"; /en/python/dr-gcs → 404
+- Gates: typecheck/lazy/CI/scan-smil green; zero raw /concept literals
+
+Stage Summary:
+- Q5.6 DONE — canonical course routes live; next: P07 (Q5.7 bilingual QA contact sheets)

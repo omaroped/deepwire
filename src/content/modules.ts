@@ -204,6 +204,12 @@ export function conceptSeed(conceptId: string): ConceptSeed | undefined {
   return CONCEPT_SEEDS[conceptId];
 }
 
+/** Q5.6 — concept id → owning course id (the URL [course] segment).
+ *  Pure data lookup, safe in middleware/server/client alike. */
+export function courseOfConcept(conceptId: string): ModuleId | undefined {
+  return moduleOfConcept(conceptId)?.id;
+}
+
 /** canonical per-module concept sequence (phases in order, by registry order) */
 export function moduleSequence(moduleId: ModuleId): string[] {
   return MODULES[moduleId].phases.flatMap((p) => p.conceptIds);

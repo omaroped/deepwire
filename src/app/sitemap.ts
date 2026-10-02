@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
 import { CONTENT_CONCEPT_IDS } from "@/content";
-import { LOCALES, localePath } from "@/lib/i18n/locale-path";
+import { courseOfConcept } from "@/content/modules";
+import { LOCALES, localeConceptPath, localePath } from "@/lib/i18n/locale-path";
 
 /* ============================================================
    M84 — sitemap: home + all statically-generated concept pages
    (manifest-driven; count lives in docs/STATUS.generated.md).
-   Q5.5 — both locales are emitted with hreflang alternates so
+   Q5.6 — concepts are emitted at their canonical real-route
+   URLs /<locale>/<course>/<concept> with hreflang alternates
+   (localeConceptPath resolves the course from the catalog), so
    every concept carries its /ar/… and /en/… mirror.
    ============================================================ */
 
@@ -24,14 +27,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       alternates: alternates("/"),
     })),
-    ...CONTENT_CONCEPT_IDS.flatMap((id) =>
-      LOCALES.map((locale) => ({
-        url: base + localePath(locale, `/concept/${id}`),
+    ...CONTENT_CONCEPT_IDS.flatMap((id) => {
+      const course = courseOfConcept(id);
+      if (!course) return [];
+      return LOCALES.map((locale) => ({
+        url: base + localeConceptPath(locale, id),
         lastModified: now,
         changeFrequency: "monthly" as const,
         priority: 0.8,
-        alternates: alternates(`/concept/${id}`),
-      }))
-    ),
+        alternates: alternates(`/${course}/${id}`),
+      }));
+    }),
   ];
 }

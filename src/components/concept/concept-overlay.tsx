@@ -36,9 +36,13 @@ export interface ConceptOverlayProps {
   initialStep?: number;
   onClose: () => void;
   onNavigate: (conceptId: string) => void;
+  /** Q5.6 — 1-based step reports for the host route's ?step= sync
+   *  (the /{locale}/{course}/{concept} island mirrors them into the
+   *  URL via replaceState; optional — the SPA host ignores steps). */
+  onStepChange?: (step: number) => void;
 }
 
-export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, onNavigate }: ConceptOverlayProps) {
+export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, onNavigate, onStepChange }: ConceptOverlayProps) {
   const lang = useLangStore((s) => s.lang);
   const d = useMemo(() => getDict(lang), [lang]);
   const markSeen = useProgressStore((s) => s.markSeen);
@@ -73,6 +77,23 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
   useEffect(() => {
     if (initialStep && initialStep > 0 && steps.length > 0) player.actions.seekStep(initialStep - 1);
   }, [conceptId, initialStep, steps.length, player.actions]);
+
+  /* Q5.6 — mirror the player position to the host route's ?step=.
+     The first report after the steps arrive only records the baseline
+     (the host already knows the deep-linked initial step); every later
+     change propagates as a 1-based step number. */
+  const reportedStep = useRef<number | null>(null);
+  useEffect(() => {
+    if (steps.length === 0) return;
+    const step1Based = player.state.stepIndex + 1;
+    if (reportedStep.current === null) {
+      reportedStep.current = step1Based;
+      return;
+    }
+    if (reportedStep.current === step1Based || !onStepChange) return;
+    reportedStep.current = step1Based;
+    onStepChange(step1Based);
+  }, [onStepChange, steps.length, player.state.stepIndex]);
 
   /* Q1.1: when the global pause is on, a lesson must not keep auto-advancing
      steps — the player stops while the pause setting is active */

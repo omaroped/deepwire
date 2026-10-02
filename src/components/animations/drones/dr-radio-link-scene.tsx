@@ -62,7 +62,11 @@ function StepRf({ labels }: { labels: Record<string, string> }) {
           twin. Re-anchored as a separate Lbl below-right of the mast tip
           (660,268): link ends (645,252/262) stay ≥11px clear of the text
           box, and the quad's lowest rotor edge (y=236) clears it by ~40px. */}
-      <QuadTop x={740} y={170} arm={44} motorSpeeds={[0.6, 0.6, 0.6, 0.6]} />
+      {/* Q6.3 motion review: rotors quieted (spin={false}) — the parked
+          aircraft's 4 rotor loops competed with the step's single focal
+          claim, the two-directional signal flow (same opt-out dr-gcs s1
+          uses for its parked quad). */}
+      <QuadTop x={740} y={170} arm={44} motorSpeeds={[0.6, 0.6, 0.6, 0.6]} spin={false} />
       <AntennaGlyph x={660} y={240} flip />
       <Lbl x={714} y={290} size={13.5} fill="var(--ink-2)">
         AIR
@@ -227,7 +231,9 @@ function StepInterference({ labels }: { labels: Record<string, string> }) {
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       {/* the aircraft above, the station below — the link broken mid-air */}
-      <QuadTop x={480} y={160} arm={40} motorSpeeds={[0.45, 0.45, 0.45, 0.45]} />
+      {/* Q6.3 motion review: rotors quieted — the shatter/static flicker
+          is the step's focal story; the hovering quad is set dressing. */}
+      <QuadTop x={480} y={160} arm={40} motorSpeeds={[0.45, 0.45, 0.45, 0.45]} spin={false} />
       <Chip x={480} y={430} label="GCS" color="var(--net-cyan)" fontSize={13} h={28} />
       <Wire d="M 480 228 L 480 340" color="var(--net-cyan)" width={1.8} dash="4 6" opacity={0.55} />
 
@@ -301,7 +307,9 @@ function StepTwoWay({ labels }: { labels: Record<string, string> }) {
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
       {/* the aircraft and the station */}
-      <QuadTop x={480} y={170} arm={44} motorSpeeds={[0.6, 0.6, 0.6, 0.6]} />
+      {/* Q6.3 motion review: rotors quieted — the two-way cascade + FPV
+          blink already fill the step; a fifth loop family pulled focus. */}
+      <QuadTop x={480} y={170} arm={44} motorSpeeds={[0.6, 0.6, 0.6, 0.6]} spin={false} />
       <rect x={390} y={400} width={180} height={50} rx={10} fill="var(--card)" stroke="var(--net-cyan)" strokeWidth={1.8} className="dw-elev" />
       <Lbl x={480} y={426} size={15} weight={700} fill="var(--net-cyan)">
         GCS

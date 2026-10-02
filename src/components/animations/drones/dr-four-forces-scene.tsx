@@ -163,7 +163,7 @@ function StepWeight({ labels }: { labels: Record<string, string> }) {
   }));
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
-      <PlaneSide x={470} y={228} scale={1.15} elevon={0} />
+      <PlaneSide x={470} y={228} scale={1.15} elevon={0} spinning={false} />
       {/* weight vector */}
       <ForceArrow x={470} y={264} dx={0} dy={72} label={labels.weight} color="var(--danger)" width={4} shaftClass="weight-vector" />
       {/* lift balancing */}
@@ -193,7 +193,7 @@ function StepVTail({ labels }: { labels: Record<string, string> }) {
   }));
   return (
     <motion.g initial={DR_INTRO} animate={DR_VISIBLE} transition={DR_EASE}>
-      <PlaneSide x={430} y={235} scale={1.3} elevon={-0.8} />
+      <PlaneSide x={430} y={235} scale={1.3} elevon={-0.8} spinning={false} />
       {/* airflow hitting the deflected elevon */}
       <path d="M 660 235 C 600 235 560 235 520 235" fill="none" stroke="var(--net-cyan)" strokeWidth={1.4} opacity={0.6} strokeDasharray="3 6" />
       <FlowDot path="M 660 235 C 600 235 560 235 520 235" dur={2.4} index={0} count={3} color="var(--net-cyan)" r={3} trail />

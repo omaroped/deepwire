@@ -55,11 +55,15 @@ function StepPure({ labels: L }: { labels: RbSeeThinkActLabels }) {
         {L.s1Hint}
       </Lbl>
 
-      {/* Step 8 — the three pipeline nodes breathe light: the sensor
-          eye (cyan), the planner (violet), the motor (accent) */}
-      <Aura x={eye.x} y={eye.y} r={64} color={CYAN} dur={4.2} />
-      <Aura x={think.x} y={think.y} r={60} color={VIOLET} dur={4.2} />
-      <Aura x={act.x} y={act.y} r={62} color={ACC} dur={4.2} />
+      {/* Step 8 — the three pipeline nodes glow: the sensor
+          eye (cyan), the planner (violet), the motor (accent).
+          Q6.3 motion review: the three SMIL breathers ran IN PHASE,
+          flattening the narrated eye→think→act sequence into one
+          uniform pulse — quieted to static glow (D-022 quiescence);
+          the pop-in choreography is the step's single focal story. */}
+      <Aura x={eye.x} y={eye.y} r={64} color={CYAN} dur={4.2} pulse={false} />
+      <Aura x={think.x} y={think.y} r={60} color={VIOLET} dur={4.2} pulse={false} />
+      <Aura x={act.x} y={act.y} r={62} color={ACC} dur={4.2} pulse={false} />
 
       {/* the cycle arrows */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.7 }}>

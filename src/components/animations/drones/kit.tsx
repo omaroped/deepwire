@@ -369,6 +369,7 @@ export function PlaneSide({
   elevon = 0,
   color = DR_ACCENT,
   label,
+  spinning = true,
 }: {
   x: number;
   y: number;
@@ -377,6 +378,11 @@ export function PlaneSide({
   elevon?: number;
   color?: string;
   label?: string;
+  /** Q6.3 motion review opt-out: quiet the propeller loop when the
+      step's focal movement is elsewhere (parked/loading aircraft) —
+      same pattern as Rotor/QuadTop's `spin` and the rotor bell's
+      `spinning` gate below. Default true preserves every call site. */
+  spinning?: boolean;
 }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
@@ -402,7 +408,7 @@ export function PlaneSide({
           dur=0.5s indefinite; framer loop, same period */}
       <g transform="translate(104 0)">
         <line x1={-4} y1={0} x2={4} y2={0} stroke={color} strokeWidth={2} />
-        <motion.g animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.5, ease: "linear" }} style={{ transformOrigin: "0px 0px" }}>
+        <motion.g animate={spinning ? { rotate: 360 } : undefined} transition={spinning ? { repeat: Infinity, duration: 0.5, ease: "linear" } : undefined} style={{ transformOrigin: "0px 0px" }}>
           <line x1={0} y1={-14} x2={0} y2={14} stroke={color} strokeWidth={2.4} strokeLinecap="round" opacity={0.75} />
         </motion.g>
       </g>

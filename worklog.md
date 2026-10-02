@@ -1637,3 +1637,16 @@ Stage Summary:
 - Q6.1 DONE — `rg "const EASE ="| "const INTRO ="| "const VISIBLE =" src/components/animations -g '*.tsx'` → 0 (45 files, 135 sites → imports); outliers preserved (storyboards y:12, rb-origins BEAT 0.12)
 - Q6.2 DONE — q62-verify ALL PASS: reduce: py-sets 73 boxes/0 moved + steps render (73 elements after step advance), dr-gcs SMIL frozen (t1=t2=0.00s), dr-anatomy 148 boxes/0 moved (rotors static), transform-keyframed running anims = 0; no-reduce: dr-anatomy 16/148 moved (spin runs), dr-gcs t 1.27→2.27s (clock advances), py-sets 13/73 moved (playback runs)
 - Gates: typecheck 0, lint 0 errors/29 known warnings, test:lazy PASS, test:ci PASS, scan-smil 0 findings; law0/period/velocity gates + motion:map green. NOTE: docs/motion-map/dr-battery.md regenerates with a pre-existing drift (stale committed file — verified identical drift on clean HEAD stash test); not caused by this task, left for MASTER
+---
+Task ID: P09-B1
+Agent: Protocol v4 worker (Q6.3 motion review) + MASTER recovery
+Task: Motion review checklist ×10 flagships + before/after webm videos
+
+Work Log:
+- Dispatch died post-completion; MASTER verified deliverables
+- docs/qa/motion-review/q63-<id>.md ×10 (purpose, focal movement, competing loops, timing-vs-narration, reduce state); surgical fixes in 6 scenes (dr-four-forces, dr-gcs, dr-radio-link, kit, nw-dns, rb-see-think-act) — competing loops staggered/quieted, timing aligned; SME numbers untouched
+- videos: 10× before + 10× after webm (<1MB each) in docs/qa/motion-review/videos/
+- Verified: typecheck/CI/scan-smil green; q62-verify ALL PASS (reduced-motion survived)
+
+Stage Summary:
+- Q6.3 DONE; next P10 (Q6.4 keyboard/focus RTL)

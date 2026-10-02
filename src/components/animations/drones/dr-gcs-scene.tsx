@@ -312,7 +312,9 @@ function StepPlanning({ labels }: { labels: Record<string, string> }) {
       <g>
         <circle cx={470} cy={330} r={38} fill="var(--danger)" opacity={0.12} />
         {/* P03-B2: the pulsing ring was SMIL opacity 1;0.45;1 dur=2.8s —
-            same pulse on a framer loop */}
+            same pulse on a framer loop. Q6.3 motion review: the beacon
+            re-period-locked 2.8s → 6s — one breath per route draw/erase
+            cycle instead of 2.14 racing pulses (quiet, not removed). */}
         <motion.circle
           cx={470}
           cy={330}
@@ -322,7 +324,7 @@ function StepPlanning({ labels }: { labels: Record<string, string> }) {
           strokeWidth={2}
           strokeDasharray="7 5"
           animate={{ opacity: [1, 0.45, 1] }}
-          transition={{ repeat: Infinity, duration: 2.8, ease: "linear" }}
+          transition={{ repeat: Infinity, duration: 6, ease: "linear" }}
         />
       </g>
       <Lbl x={470} y={384} size={13.5} weight={700} fill="var(--danger)">

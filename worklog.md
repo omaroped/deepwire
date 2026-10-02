@@ -1606,3 +1606,16 @@ Work Log:
 
 Stage Summary:
 - Q5.6 DONE — canonical course routes live; next: P07 (Q5.7 bilingual QA contact sheets)
+---
+Task ID: P07-W1
+Agent: MASTER (Q5.7 bilingual QA)
+Task: Contact sheets per course + locale race diagnosis
+
+Work Log:
+- Captured rb(15)+nw(15) — first pass produced AR-only EN shots: diagnosed as capture-tool cookie race (addInitScript runs after first request; middleware defaulted legacy hops to /ar/). NOT an app bug
+- Fixed sweep-capture with ctx.addCookies (first-request cookie); recaptured 30 concepts
+- locale-sync hardened: hasHydrated gate on lang store (persist onRehydrateStorage), cookie planted on first matching render; store-wins redirect branch explored then withdrawn (complexity vs AR-first acceptance) — edge documented in q57-findings.md
+- 4 contact sheets generated (scripts/p07-contact-sheets.mjs) + VLM-reviewed; findings compiled in docs/qa/q57-findings.md (13 confirmed 1440 polish candidates across rb/nw; py/dr clean at desktop)
+
+Stage Summary:
+- Q5.7 DONE — sheets attached per course; polish candidates queued for BUILD/POLISH waves; next P08 (Q6.1 motion tokens + Q6.2 reduced-motion)

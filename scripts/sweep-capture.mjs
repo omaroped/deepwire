@@ -15,8 +15,9 @@ const BASE = "http://localhost:3000";
 const browser = await chromium.launch();
 async function shot(lang, w, h, file) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+  await ctx.addCookies([{ name: "lang", value: lang, url: "http://localhost:3000/" }]);
   await ctx.addInitScript(([l]) => {
-    localStorage.setItem("deepwire-lang-v1", JSON.stringify({ state: { lang: l }, version: 1 }));
+    localStorage.setItem("deepwire-lang-v1", JSON.stringify({ state: { lang: l }, version: 1 })); document.cookie = `lang=${l}; path=/; max-age=31536000; samesite=lax`;
   }, [lang]);
   const page = await ctx.newPage();
   try {
@@ -31,8 +32,9 @@ async function shot(lang, w, h, file) {
 }
 async function shotFull(lang, file) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 810 } });
+  await ctx.addCookies([{ name: "lang", value: lang, url: "http://localhost:3000/" }]);
   await ctx.addInitScript(([l]) => {
-    localStorage.setItem("deepwire-lang-v1", JSON.stringify({ state: { lang: l }, version: 1 }));
+    localStorage.setItem("deepwire-lang-v1", JSON.stringify({ state: { lang: l }, version: 1 })); document.cookie = `lang=${l}; path=/; max-age=31536000; samesite=lax`;
   }, [lang]);
   const page = await ctx.newPage();
   try {

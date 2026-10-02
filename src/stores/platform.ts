@@ -88,6 +88,9 @@ export function useTheme(): ThemeName {
 
 interface LangState {
   lang: Lang;
+  /** Q5.7 — true once the persisted choice has been read (prevents
+      URL-wins syncs from overwriting an un-read stored preference). */
+  hasHydrated: boolean;
   setLang: (l: Lang) => void;
 }
 
@@ -95,6 +98,7 @@ export const useLangStore = create<LangState>()(
   persist(
     (set) => ({
       lang: "ar",
+      hasHydrated: false,
       setLang: (lang) => {
         if (typeof document !== "undefined") {
           document.documentElement.lang = lang;
@@ -113,6 +117,8 @@ export const useLangStore = create<LangState>()(
       name: "deepwire-lang-v1",
       version: 1,
       storage: createJSONStorage(safeStorage),
+      onRehydrateStorage:
+        () => () => useLangStore.setState({ hasHydrated: true }),
     }
   )
 );

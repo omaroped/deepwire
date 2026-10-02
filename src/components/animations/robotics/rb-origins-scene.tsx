@@ -30,9 +30,7 @@ import { RB_ORIGINS_SCENE_LABELS, type RbOriginsLabels } from "./rb-origins-labe
 
 /* ---------- shared motion tokens ---------- */
 
-const INTRO = { opacity: 0, y: 14 };
-const VISIBLE = { opacity: 1, y: 0 };
-const EASE = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const };
+import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 /** stagger rhythm base — one beat = 0.12 s */
 const BEAT = 0.12;
 

@@ -34,10 +34,13 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, SCENE_W, modTextSafe } from "../shared";
 import type { GuidedSceneProps } from "../registry";
+import { SCENE_EASE } from "../motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
-export const DR_EASE = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const };
-export const DR_INTRO = { opacity: 0, y: 14 };
-export const DR_VISIBLE = { opacity: 1, y: 0 };
+/* Q6.1 — the drone-scene tokens ARE the house tokens: kit re-exports
+   motion.ts under the historical DR_* names so dr- scenes keep their
+   imports untouched (P08 law: scene files swap const defs only). */
+export { INTRO as DR_INTRO, VISIBLE as DR_VISIBLE, SCENE_EASE as DR_EASE } from "../motion";
 
 /** Violet module accent as a var() string */
 export const DR_ACCENT = "var(--mod-drones)";
@@ -307,7 +310,7 @@ export function QuadTop({
   ];
   const body = arm * 0.3;
   return (
-    <motion.g animate={tilt ? { x: tilt.x ?? 0, y: tilt.y ?? 0 } : undefined} transition={DR_EASE}>
+    <motion.g animate={tilt ? { x: tilt.x ?? 0, y: tilt.y ?? 0 } : undefined} transition={SCENE_EASE}>
       {/* arms */}
       {motors.map(([mx, my], i) => (
         <line key={`a${i}`} x1={x} y1={y} x2={mx} y2={my} stroke={color} strokeWidth={6} strokeLinecap="round" opacity={0.5} />
@@ -392,7 +395,7 @@ export function PlaneSide({
       <path d="M -78 -10 L -96 -34 L -84 -36 L -62 -12 Z" fill="var(--card)" stroke={color} strokeWidth={1.8} strokeLinejoin="round" />
       <path d="M -78 10 L -96 34 L -84 36 L -62 12 Z" fill="var(--card)" stroke={color} strokeWidth={1.8} strokeLinejoin="round" />
       {/* elevon — the moving control surface on the wing trailing edge */}
-      <motion.g animate={{ rotate: elevon * 22 }} transition={DR_EASE} style={{ transformOrigin: "30px 1px" }}>
+      <motion.g animate={{ rotate: elevon * 22 }} transition={SCENE_EASE} style={{ transformOrigin: "30px 1px" }}>
         <path d="M 30 -3 L 48 -3 L 52 4 L 32 4 Z" fill="var(--net-amber)" opacity={0.85} stroke="var(--net-amber)" strokeWidth={1.2} />
       </motion.g>
       {/* propeller nose (electric tractor) — was SMIL rotate 0;360
@@ -698,6 +701,12 @@ export function AntennaGlyph({
   label?: string;
 }) {
   const dir = flip ? -1 : 1;
+  /* Q6.2 — the ripple is an OPACITY loop, which MotionConfig's reduced
+     motion deliberately keeps animating (only transforms are skipped).
+     An antenna ripple must be fully static under reduce: gate it on the
+     live media query and freeze at the mid composed frame (0.5 ≈ mid of
+     the 0.8→0.2 pulse). */
+  const reduced = usePrefersReducedMotion();
   return (
     <g transform={`translate(${x} ${y})`}>
       <line x1={0} y1={0} x2={0} y2={-26 * dir} stroke={color} strokeWidth={2.6} strokeLinecap="round" />
@@ -712,10 +721,12 @@ export function AntennaGlyph({
               stroke={color}
               strokeWidth={1.6}
               transform={`translate(0 ${-i * 12 * dir - 6 * dir}) scale(1 ${1 + i * 0.35})`}
+              opacity={reduced ? 0.5 : undefined}
               /* was the SMIL opacity pulse 0.8→0.2→0.8 dur={(2.4+i*0.6)s}
-                 indefinite — same keyframes/period, linear, seamless */
-              animate={{ opacity: [0.8, 0.2, 0.8] }}
-              transition={{ duration: 2.4 + i * 0.6, repeat: Infinity, ease: "linear" }}
+                 indefinite — same keyframes/period, linear, seamless;
+                 Q6.2: gated off entirely under prefers-reduced-motion */
+              animate={reduced ? undefined : { opacity: [0.8, 0.2, 0.8] }}
+              transition={reduced ? undefined : { duration: 2.4 + i * 0.6, repeat: Infinity, ease: "linear" }}
             />
           ))}
         </g>
@@ -991,7 +1002,7 @@ export function ServoGlyph({
     <g transform={`translate(${x} ${y})`}>
       <rect x={-18} y={-14} width={36} height={28} rx={4} fill="var(--card)" stroke={color} strokeWidth={1.8} className="dw-elev" />
       <circle cx={0} cy={0} r={5} fill="var(--panel)" stroke={color} strokeWidth={1.4} />
-      <motion.g animate={{ rotate: angle * 60 }} transition={DR_EASE} style={{ transformOrigin: "0px 0px" }}>
+      <motion.g animate={{ rotate: angle * 60 }} transition={SCENE_EASE} style={{ transformOrigin: "0px 0px" }}>
         <rect x={0} y={-2.5} width={26} height={5} rx={2.5} fill="var(--net-amber)" />
       </motion.g>
       {label ? (

@@ -17,9 +17,7 @@ import type { GuidedSceneProps } from "../registry";
 import type { PyTuplesLabels } from "./py-tuples-labels";
 import { PY_TUPLES_SCENE_T1, PY_TUPLES_SCENE_T2, PY_TUPLES_SCENE_T3, PY_TUPLES_SCENE_T4, PY_TUPLES_SCENE_T5, PY_TUPLES_SCENE_T6, PY_TUPLES_SCENE_T7 } from "./py-tuples-scene-texts";
 
-const INTRO = { opacity: 0, y: 14 };
-const VISIBLE = { opacity: 1, y: 0 };
-const EASE = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const };
+import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";

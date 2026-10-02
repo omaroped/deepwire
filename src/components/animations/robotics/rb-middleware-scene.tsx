@@ -18,9 +18,7 @@ import { Scene, Lbl, Chip, Note, Check } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RbMiddlewareLabels } from "./rb-middleware-labels";
 
-const INTRO = { opacity: 0, y: 14 };
-const VISIBLE = { opacity: 1, y: 0 };
-const EASE = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const };
+import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 const ACC = "var(--mod-robotics)";
 const CYAN = "var(--net-cyan)";

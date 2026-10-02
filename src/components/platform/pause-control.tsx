@@ -7,11 +7,19 @@
    - owns the SMIL clock: pause/unpause every SVG present, and via a
      MutationObserver every SVG mounted LATER (a concept opened after
      the toggle animates no more).
+   - Q6.2: the SMIL hold is `paused || prefers-reduced-motion` — the
+     OS reduce preference freezes every SMIL loop exactly like the
+     manual pause does (pauseAnimations on every rendered loop SVG,
+     live unpause + resume when the preference turns off — the media
+     query is listened to), making the globals.css reduce block's
+     "SMIL ambient loops pause" comment TRUE.
    - sets <html data-paused> which globals.css reads to freeze CSS
-     animations and transitions.
+     animations and transitions (user pause only — reduce has its own
+     CSS block there).
    - wraps the tree in framer-motion's MotionConfig so reduced motion
-     ("always" while paused, "user" otherwise) applies to every motion
-     element without touching scene code.
+     ("always" while paused, "user" otherwise — framer reads the OS
+     media query per mounted element) applies to every motion element
+     without touching scene code.
    - the `p` shortcut is ignored while focus sits in any text entry
      surface (input, textarea, select, contenteditable, .monaco-editor).
 
@@ -26,6 +34,7 @@ import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import { useSettingsStore, useLangStore } from "@/stores/platform";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { dict } from "@/lib/i18n/dictionaries";
 
 const PAUSE_SELECTOR = "input, textarea, select, [contenteditable], .monaco-editor";
@@ -44,13 +53,17 @@ function applySmilPause(on: boolean, root: ParentNode = document) {
 
 export function PauseProvider({ children }: { children?: React.ReactNode }) {
   const paused = useSettingsStore((s) => s.paused);
+  /* Q6.2 — the OS reduce preference joins the manual pause as a SMIL
+     hold; both release through the same unpause path. */
+  const reduced = usePrefersReducedMotion();
+  const smilHold = paused || reduced;
 
   /* <html data-paused> + SMIL clocks + future SVGs */
   useEffect(() => {
     document.documentElement.dataset.paused = String(paused);
-    applySmilPause(paused);
+    applySmilPause(smilHold);
 
-    if (!paused) return;
+    if (!smilHold) return;
 
     const observer = new MutationObserver((records) => {
       for (const record of records) {
@@ -71,7 +84,7 @@ export function PauseProvider({ children }: { children?: React.ReactNode }) {
     });
     observer.observe(document.body, { childList: true, subtree: true });
     return () => observer.disconnect();
-  }, [paused]);
+  }, [paused, smilHold]);
 
   /* `p` shortcut — inert inside any text entry surface */
   useEffect(() => {

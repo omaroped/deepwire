@@ -16,9 +16,7 @@ import type { GuidedSceneProps } from "../registry";
 import type { PyOopLabels } from "./py-oop-labels";
 import { PY_OOP_SCENE_X1, PY_OOP_SCENE_X2, PY_OOP_SCENE_X3, PY_OOP_SCENE_X4 } from "./py-oop-scene-texts";
 
-const INTRO = { opacity: 0, y: 14 };
-const VISIBLE = { opacity: 1, y: 0 };
-const EASE = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const };
+import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";

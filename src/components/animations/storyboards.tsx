@@ -18,9 +18,7 @@ import { FlowDot, GlowNode } from "./ambient/shared";
 import type { GuidedSceneProps } from "./registry";
 import { NETWORKING_STORY_LABELS, ROBOTICS_STORY_LABELS, PYTHON_STORY_LABELS, DRONES_STORY_LABELS } from "./storyboards-texts";
 
-const INTRO = { opacity: 0, y: 12 };
-const VISIBLE = { opacity: 1, y: 0 };
-const EASE = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const };
+import { INTRO_SUBTLE as INTRO, VISIBLE, SCENE_EASE as EASE } from "./motion";
 
 function StoryboardFrame({
   step,

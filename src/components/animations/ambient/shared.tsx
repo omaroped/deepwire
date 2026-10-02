@@ -12,9 +12,11 @@
    Zero JS per frame — 15 loops run simultaneously on cards.
    ============================================================ */
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { useMeasuredTextWidth, MixedLbl } from "../scene-text";
 import { modTextSafe, Lbl } from "../shared";
+import { useSettingsStore } from "@/stores/platform";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 export const AMB_W = 480;
 export const AMB_H = 270;
@@ -108,8 +110,35 @@ export function Amb({
   title?: string;
   className?: string;
 }) {
+  /* Q6.2 — engine-level motion gates on the loop's own SVG clock.
+     Both holds freeze the SMIL timeline via pauseAnimations() (the
+     static composed frame wherever the clock sits is the reduce
+     state); releasing either hold unpauses live:
+     - prefers-reduced-motion: the OS preference (media query,
+       live-listened — flipping it off re-renders/resumes);
+     - the global user pause (the same store that drives
+       <html data-paused>). PauseProvider pauses document-wide on
+       mount AND for late-mounted SVGs; this per-engine effect keeps
+       each loop lawful even if it renders outside that tree.
+     Where SVG pause is unavailable (non-SMIL svg), the try/catch
+     makes this a no-op — there is no clock to stop. */
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const reduced = usePrefersReducedMotion();
+  const paused = useSettingsStore((s) => s.paused);
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    try {
+      if (reduced || paused) svg.pauseAnimations();
+      else svg.unpauseAnimations();
+    } catch {
+      /* no SMIL clock on this svg — nothing to freeze */
+    }
+  }, [reduced, paused]);
+
   return (
     <svg
+      ref={svgRef}
       viewBox={`0 0 ${AMB_W} ${AMB_H}`}
             className={`amb-anim dw-stage-svg ${className ?? ""}`}
       role="img"

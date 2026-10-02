@@ -12,7 +12,7 @@
    ============================================================ */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { ChevronLeft, ChevronRight, X, Clock, BarChart3, Sparkles } from "lucide-react";
 import { dict as getDict } from "@/lib/i18n/dictionaries";
 import { PauseButton } from "@/components/platform/pause-control";
@@ -248,8 +248,17 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
       ? { ...(guided.labels[lang] as Record<string, string>), conceptTitle: localeContent.title, tagline: localeContent.tagline }
       : {};
 
+  /* Q6.2 — the guided player root carries its own MotionConfig so every
+     scene entrance, kit loop and step transition inherits reduced motion
+     even if the overlay is ever mounted outside the app shell. The value
+     MIRRORS PauseProvider (nested MotionConfig overrides the parent, not
+     merges): "always" while the user pause is on keeps WCAG 2.2.2's
+     freeze intact; "user" defers to the OS prefers-reduced-motion query
+     (framer captures it per mounted element). Loop mode's ambient SMIL
+     engine is frozen by PauseProvider + Amb (svg.pauseAnimations). */
   return (
-    <motion.div
+    <MotionConfig reducedMotion={paused ? "always" : "user"}>
+      <motion.div
       ref={setOverlayRef}
       tabIndex={-1}
       initial={{ opacity: 0 }}
@@ -410,7 +419,8 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
           onNavigate={onNavigate}
         />
       </div>
-    </motion.div>
+      </motion.div>
+    </MotionConfig>
   );
 }
 

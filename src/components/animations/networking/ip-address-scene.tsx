@@ -23,9 +23,7 @@ import type { GuidedSceneProps } from "../registry";
 import { IP_ADDRESS_SCENE_LABELS, type SceneLabels } from "./ip-address-labels";
 
 const OCTETS = [192, 168, 1, 10];
-const INTRO = { opacity: 0, y: 14 };
-const VISIBLE = { opacity: 1, y: 0 };
-const EASE = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const };
+import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 function toBits(octets: number[]): boolean[] {
   const bits: boolean[] = [];

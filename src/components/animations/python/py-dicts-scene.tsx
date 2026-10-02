@@ -17,9 +17,7 @@ import type { GuidedSceneProps } from "../registry";
 import type { PyDictsLabels } from "./py-dicts-labels";
 import { PY_DICTS_SCENE_T1, PY_DICTS_SCENE_T2, PY_DICTS_SCENE_T3, PY_DICTS_SCENE_X4, PY_DICTS_SCENE_T5, PY_DICTS_SCENE_X6, PY_DICTS_SCENE_T7, PY_DICTS_SCENE_T8, PY_DICTS_SCENE_T9, PY_DICTS_SCENE_T10, PY_DICTS_SCENE_T11 } from "./py-dicts-scene-texts";
 
-const INTRO = { opacity: 0, y: 14 };
-const VISIBLE = { opacity: 1, y: 0 };
-const EASE = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const };
+import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";

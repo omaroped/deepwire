@@ -15,9 +15,7 @@ import { Scene, Device, Wire, Lbl, Chip, Note, Check, Aura, MixedLbl } from "../
 import type { GuidedSceneProps } from "../registry";
 import { DNS_SCENE_LABELS, type DNSLabels } from "./dns-labels";
 
-const INTRO = { opacity: 0, y: 14 };
-const VISIBLE = { opacity: 1, y: 0 };
-const EASE = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const };
+import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 /* shared layout: resolver center-left, chain on right */
 const R_BROWSER = { x: 150, y: 420 };

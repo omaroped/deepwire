@@ -14,9 +14,7 @@ import { Scene, Device, Lbl, Chip, Note, Check, Cross } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import { TCP_UDP_SCENE_LABELS, type TcpUdpLabels } from "./tcp-udp-labels";
 
-const INTRO = { opacity: 0, y: 14 };
-const VISIBLE = { opacity: 1, y: 0 };
-const EASE = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const };
+import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 export function TcpUdpScene({ step, labels }: GuidedSceneProps<TcpUdpLabels>) {
   return (

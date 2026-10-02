@@ -17,9 +17,7 @@ import { Check, Chip, Lbl, Note, Scene, glowClassOf } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { OsiLabels } from "./osi-labels";
 
-const INTRO = { opacity: 0, y: 14 };
-const VISIBLE = { opacity: 1, y: 0 };
-const EASE = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const };
+import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 /* floor colors L7 → L1 */
 const FLOOR_COLORS = [

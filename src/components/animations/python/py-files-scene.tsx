@@ -16,9 +16,7 @@ import type { GuidedSceneProps } from "../registry";
 import type { PyFilesLabels } from "./py-files-labels";
 import { PY_FILES_SCENE_X1, PY_FILES_SCENE_T2, PY_FILES_SCENE_T3, PY_FILES_SCENE_X4, PY_FILES_SCENE_T5, PY_FILES_SCENE_T6, PY_FILES_SCENE_T7 } from "./py-files-scene-texts";
 
-const INTRO = { opacity: 0, y: 14 };
-const VISIBLE = { opacity: 1, y: 0 };
-const EASE = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const };
+import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";

@@ -1,0 +1,11 @@
+Initial-route JS (modern browser): 207.8 KB gz across 15 chunks
+Polyfill chunks excluded (noModule): 1
+     70.2 KB  _next/static/chunks/c31c988287f34597.js
+     33.0 KB  _next/static/chunks/330c3b111e5a2017.js
+     26.5 KB  _next/static/chunks/b47063b0ac5708cf.js
+     11.7 KB  _next/static/chunks/ddbee56bdea66d88.js
+     10.5 KB  _next/static/chunks/f3268cc9eef0c823.js
+      9.5 KB  _next/static/chunks/8a60c0da14fd2772.js
+      8.7 KB  _next/static/chunks/16c34d2808aa09d0.js
+      8.0 KB  _next/static/chunks/4a88748c0cec37d4.js
+FAIL — over budget by 7.8 KB

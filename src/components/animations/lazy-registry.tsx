@@ -195,3 +195,38 @@ for (const moduleId of Object.keys(AMBIENT_FALLBACK)) {
 export function getLazyAmbientLoop(conceptId: string): React.LazyExoticComponent<React.ComponentType<AmbientSceneProps>> {
   return LAZY_LOOPS[conceptId] ?? React.lazy(() => Promise.resolve({ default: EmptyLoop }));
 }
+
+/* ---------- per-course ambient fallbacks as stable lazy components ----------
+   W1-P1.1 — the landing hero used to pick its per-course ambient loop from
+   the EAGER registry (`COURSE_FALLBACKS[moduleId] ?? DEFAULT_COURSE_FALLBACK`
+   in hero.tsx). Hero is statically imported on the home route, so that one
+   line dragged the whole eager scene graph (62 guided scenes + content
+   records) into the initial JS. The generated LAZY side resolves the EXACT
+   same module-ambient components from the same generated course.yaml
+   pointers, keyed by the same course ids (GENERATED_AMBIENT_FALLBACK ≈
+   COURSE_FALLBACKS), via static import() chunks — identical pick, deferred. */
+
+const COURSE_LAZY_AMBIENT: Record<string, React.LazyExoticComponent<React.ComponentType<AmbientSceneProps>>> = {};
+for (const courseId of Object.keys(AMBIENT_FALLBACK)) {
+  const load = AMBIENT_FALLBACK[courseId];
+  if (!load) continue;
+  COURSE_LAZY_AMBIENT[courseId] = React.lazy(() =>
+    load().then((entry) => ({
+      default: (entry.Loop ?? EmptyLoop) as React.ComponentType<AmbientSceneProps>,
+    }))
+  );
+}
+/* eager mirror: DEFAULT_COURSE_FALLBACK = COURSE_FALLBACKS["networking"] —
+   the generator always emits it; the ?? EmptyLoop lazy keeps it fail-soft */
+const DEFAULT_COURSE_LAZY_AMBIENT =
+  COURSE_LAZY_AMBIENT["networking"] ?? React.lazy(() => Promise.resolve({ default: EmptyLoop }));
+
+/** Stable per-course lookup for the landing hero — the lazy twin of the
+ *  eager pick `(COURSE_FALLBACKS[moduleId] ?? DEFAULT_COURSE_FALLBACK)
+ *  .ambient.Loop`. moduleId === course id (MODULE_IDS derives from
+ *  GENERATED_COURSES). Every wrapper is created exactly once at module
+ *  scope, so loop identity (and SMIL clock) survives Hero re-renders;
+ *  the hero's key={`amb-${moduleId}`} still remounts on course switch. */
+export function getCourseAmbientLoop(courseId: string): React.LazyExoticComponent<React.ComponentType<AmbientSceneProps>> {
+  return COURSE_LAZY_AMBIENT[courseId] ?? DEFAULT_COURSE_LAZY_AMBIENT;
+}

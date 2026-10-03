@@ -10,7 +10,15 @@ import {
 import { courseOfConcept } from "@/content/modules";
 
 /* ============================================================
-   Q5.5 + Q5.6 — locale routing middleware (R8.4, ADR-0015 D5).
+   Q5.5 + Q5.6 — locale routing proxy (R8.4, ADR-0015 D5).
+
+   W1-P1.1-C: migrated from the deprecated "middleware" file
+   convention to the Next 16 "proxy" convention (src/middleware.ts
+   + `export function middleware` → src/proxy.ts + `export
+   function proxy`). Same named-export form the file already used
+   (Next 16.1 accepts a named `proxy` export or a default export);
+   the `config`/matcher export below is unchanged. Behavior is
+   byte-identical — this is a rename, not a rewrite.
 
    Resolution order (explicit URL > lang cookie > default "ar"):
    1. Paths that already start with /ar or /en pass through
@@ -48,7 +56,7 @@ function pickLocale(req: NextRequest): Locale {
 /** /concept/<id> and /<locale>/concept/<id> (pre-Q5.6 shapes) */
 const LEGACY_CONCEPT_PATH = /^\/(?:ar|en)?\/?concept\/([^/]+)$/;
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname, searchParams } = req.nextUrl;
 
   /* resolution order: explicit URL locale > lang cookie > default "ar".

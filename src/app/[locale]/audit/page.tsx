@@ -1,6 +1,14 @@
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import AuditProbeClient from "./AuditProbeClient";
+
+/* OPT-W1 — belt-and-braces noindex: vercel.json's X-Robots-Tag targets the
+ * legacy /audit path only; the canonical audit URLs are /ar/audit + /en/audit
+ * since locale routes (Q5.5). Metadata makes the noindex route-independent. */
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 /* ============================================================
    M15 / Phase F — Deterministic audit probe (TEST-ONLY ROUTE)

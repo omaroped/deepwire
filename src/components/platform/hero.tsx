@@ -6,7 +6,7 @@
    zero JS/frame) · live-typing terminal cycling concept names.
    ============================================================ */
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { Suspense, useEffect, useRef, useState } from "react";
 import { ArrowDown, Compass } from "lucide-react";
 import { dict as getDict } from "@/lib/i18n/dictionaries";
 import { t } from "@/lib/i18n/catalog";
@@ -14,7 +14,7 @@ import { MODULES, moduleSequence } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { useLangStore, useSettingsStore, type ModuleId } from "@/stores/platform";
 import counts from "../../../docs/counts.json";
-import { COURSE_FALLBACKS, DEFAULT_COURSE_FALLBACK } from "@/generated/eager-registry";
+import { getCourseAmbientLoop } from "@/components/animations/lazy-registry";
 
 /* ---------- live-typing terminal (M16.3) ----------
    P04-B1 — the JS setTimeout loop now honors BOTH platform motion
@@ -111,8 +111,17 @@ export function Hero({ moduleId, onStart }: { moduleId: ModuleId; onStart: () =>
   );
 
   /* Q7.3 — the hero's ambient loop pick is generated data (course.yaml
-     storyboard pointers), not a course-id ternary chain. */
-  const Ambient = (COURSE_FALLBACKS[moduleId] ?? DEFAULT_COURSE_FALLBACK).ambient.Loop;
+     pointers), not a course-id ternary chain.
+     W1-P1.1 — the pick moved from the EAGER registry
+     (`(COURSE_FALLBACKS[moduleId] ?? DEFAULT_COURSE_FALLBACK).ambient.Loop`,
+     which statically dragged the whole 62-scene graph into the home route's
+     initial JS) to its generated LAZY twin: same course keys, same
+     networking default, same module-ambient components — resolved via
+     React.lazy + import() so the scene library ships as its own chunk.
+     Loop identity stays stable across re-renders (module-scope lazy
+     wrappers in lazy-registry.tsx); the key={`amb-${moduleId}`} remount
+     on course switch is unchanged. */
+  const Ambient = getCourseAmbientLoop(moduleId);
 
   return (
     <section className="relative overflow-hidden border-b border-[var(--hairline)]">
@@ -185,12 +194,21 @@ export function Hero({ moduleId, onStart }: { moduleId: ModuleId; onStart: () =>
           </div>
         </div>
 
-        {/* module ambient canvas */}
+        {/* module ambient canvas — W1-P1.1: the loop resolves lazily now;
+            the 16:9 stage placeholder matches the Amb svg (480×270) so the
+            card holds its height while the chunk streams in */}
         <div
           key={`amb-${moduleId}`}
           className="dw-scale-in relative overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--card)] shadow-sm"
         >
-          <Ambient />
+          <Suspense fallback={<div className="aspect-[16/9] w-full bg-[var(--stage-bg)]" aria-hidden="true" />}>
+            {/* registry-selected lazy loop: identity is stable — every wrapper
+                is created once at module scope in lazy-registry
+                (COURSE_LAZY_AMBIENT), so the rule's remount concern cannot
+                occur here */}
+            {/* eslint-disable-next-line react-hooks/static-components */}
+            <Ambient />
+          </Suspense>
           <div className="absolute bottom-0 inset-x-0 flex items-center justify-between bg-[var(--card)]/85 px-4 py-2.5 backdrop-blur">
             <span className="font-mono text-[11px] text-[var(--ink-3)]" dir="ltr">
               {`deepwire://${moduleId}/ambient`}

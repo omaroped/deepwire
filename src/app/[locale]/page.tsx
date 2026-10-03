@@ -23,7 +23,6 @@ import { Header } from "@/components/platform/header";
 import { Hero } from "@/components/platform/hero";
 import { Journey } from "@/components/platform/journey";
 import { Footer } from "@/components/platform/footer";
-import { AnalyticsTracker } from "@/components/platform/analytics-tracker";
 import { useLangStore, useSettingsStore, type ModuleId } from "@/stores/platform";
 import { courseOfConcept, MODULE_IDS } from "@/content/modules";
 import { isLabId, type LabId } from "@/lib/playground/types";
@@ -49,6 +48,17 @@ const AnalyticsDashboard = dynamic(
 );
 const FeedbackWidget = dynamic(
   () => import("@/components/platform/feedback-widget").then((m) => m.FeedbackWidget),
+  { ssr: false }
+);
+/* W1-P1.1-B — the tracker is passive (renders null; ticks the analytics
+   store every 10s). It leaves the eager graph: the chunk loads only when
+   the idle gate below flips trackerMounted, using the same
+   requestIdleCallback/setTimeout idiom as the M85 warm-up. Behavior is
+   unchanged once loaded — same useAnalyticsStore singleton the dynamic
+   AnalyticsDashboard reads; the first 10s tick merely starts at first
+   idle (≤1.2s) instead of at hydration. */
+const AnalyticsTracker = dynamic(
+  () => import("@/components/platform/analytics-tracker").then((m) => m.AnalyticsTracker),
   { ssr: false }
 );
 
@@ -199,6 +209,23 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
     document.title = getCatalog(lang).ui.meta.title;
   }, [lang]);
 
+  /* W1-P1.1-B — mount the (render-null) analytics tracker after first
+     idle so its chunk is off the critical path. 1.2s deadline keeps the
+     first attribution tick within one tick of the old hydration-time
+     start. */
+  const [trackerMounted, setTrackerMounted] = useState(false);
+  useEffect(() => {
+    const mount = () => setTrackerMounted(true);
+    const idle: number =
+      typeof window.requestIdleCallback === "function"
+        ? window.requestIdleCallback(mount, { timeout: 1200 })
+        : window.setTimeout(mount, 1200);
+    return () => {
+      if (typeof window.cancelIdleCallback === "function" && typeof idle === "number") window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
+    };
+  }, []);
+
   /* M85 — idle warm-up for the dialog surfaces (⌘K stays instant) */
   useEffect(() => {
     const warm = () => {
@@ -295,12 +322,15 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
         hidden={paletteOpen || glossaryOpen || analyticsOpen}
       />
 
-      {/* M82 — visibility-aware time attribution (concept > lab > tab) */}
-      <AnalyticsTracker
-        activeModule={route.module}
-        conceptId={conceptContext}
-        labModule={route.lab ? labMeta(route.lab).moduleId : undefined}
-      />
+      {/* M82 — visibility-aware time attribution (concept > lab > tab);
+          W1-P1.1-B — chunk deferred, mounted after first idle */}
+      {trackerMounted ? (
+        <AnalyticsTracker
+          activeModule={route.module}
+          conceptId={conceptContext}
+          labModule={route.lab ? labMeta(route.lab).moduleId : undefined}
+        />
+      ) : null}
     </div>
   );
 }

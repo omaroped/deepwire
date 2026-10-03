@@ -62,7 +62,7 @@
 | Q6.3 | Motion review checklist on 10 flagship scenes (before/after webm) | DONE | docs/qa/motion-review/ — 10 flagship checklists + before/after webm. Commit 8722e2f | a5ad9ba |
 | Q6.4 | Keyboard & focus: reachable controls, visible focus in RTL, no forced single-key shortcuts | DONE | docs/qa/q64-notes.md (axe 0 serious: tokens, nesting, headings; keyboard/focus RTL). Commit 4fc1b05 | a5ad9ba |
 | Q6.5 | Contrast: finish ink-3 replacement; verify both themes | DONE | Contrast pass in 4fc1b05 (axe 0 serious; ink-3 replacement; both themes). Carried-debt gate fixes on top: a5ad9ba (motion ratchet 1687, docs-lint ledgers, workflow-lint offline contract) | a5ad9ba |
-| Q7.1 | ADR: course package layout `courses/<id>/` (course.yaml, MDX/YAML concepts, zod) | TODO | — | — |
+| Q7.1 | ADR: course package layout `courses/<id>/` (course.yaml, MDX/YAML concepts, zod) | DONE | ADR-0017 (NEEDS-OMAR; plan's zod mention superseded by the S051-S056 diet law → dependency-free validators) + `src/lib/course-package/validators.ts` (bilingual AR-first, strict keys, kebab ids, phases, quiz/scene cross-refs) + `validate.ts` CLI (`courses:validate`, fail-closed; YAML parse lands with Q7.2) + `tests/ci/course-package-schema.test.mjs` 13 assertions wired first in test:ci — all green | this commit |
 | Q7.2 | Generated registry from `courses/**`; delete registry duplication; zero src edits per course | TODO | — | — |
 | Q7.3 | Remove hard-coded module ids (ModuleId → validated string; accents from course.yaml) | TODO | — | — |
 | Q7.4 | Migrate 4 existing courses to packages (parity test, byte-for-byte content) | TODO | — | — |

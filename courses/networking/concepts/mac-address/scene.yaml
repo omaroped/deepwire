@@ -1,0 +1,12 @@
+concept: mac-address
+bespoke: networking/mac-address-scene
+guidedExport: MacAddressScene
+labels:
+  module: networking/mac-address-labels
+  export: MAC_ADDRESS_SCENE_LABELS
+loop:
+  module: ambient/networking/mac-address-loop
+  export: MacAddressLoop
+  desc:
+    module: ambient/networking/mac-address-loop-texts
+    export: MAC_ADDRESS_LOOP_LABELS

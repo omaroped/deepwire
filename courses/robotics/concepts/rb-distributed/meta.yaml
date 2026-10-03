@@ -1,0 +1,12 @@
+id: rb-distributed
+course: robotics
+minutes: 8
+difficulty: 3
+phase: distributed
+order: 2
+title:
+  ar: الأنظمة الموزعة
+  en: Distributed Systems
+tagline:
+  ar: روبوتات متعددة، هدف واحد
+  en: Many robots, one goal

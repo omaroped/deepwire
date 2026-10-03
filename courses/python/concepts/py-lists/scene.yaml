@@ -1,0 +1,12 @@
+concept: py-lists
+bespoke: python/py-lists-scene
+guidedExport: PyListsScene
+labels:
+  module: python/py-lists-labels
+  export: PY_LISTS_SCENE_LABELS
+loop:
+  module: ambient/python/py-lists-loop
+  export: PyListsLoop
+  desc:
+    module: ambient/python/py-lists-loop-texts
+    export: PY_LISTS_LOOP_LABELS

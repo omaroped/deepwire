@@ -1,0 +1,12 @@
+concept: ip-address
+bespoke: networking/ip-address-scene
+guidedExport: IpAddressScene
+labels:
+  module: networking/ip-address-labels
+  export: IP_ADDRESS_SCENE_LABELS
+loop:
+  module: ambient/networking/ip-address-loop
+  export: IpAddressLoop
+  desc:
+    module: loop-descriptions
+    export: DESC_IP_ADDRESS

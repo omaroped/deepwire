@@ -1,0 +1,47 @@
+id: robotics
+title:
+  ar: الروبوتات
+  en: Robotics
+tagline:
+  ar: كيف يرى الروبوت ويقرر ويتحرك
+  en: How a robot senses, decides, and moves
+accent:
+  light: "#8c6d46"
+  dark: "#8c6d46"
+icon: bot
+order: 2
+status: live
+phases:
+  - id: roots
+    title:
+      ar: الجذور
+      en: Roots
+    order: 1
+    conceptIds:
+      - rb-origins
+      - rb-laws
+      - rb-industrial
+      - rb-timeline
+      - rb-service
+  - id: loop
+    title:
+      ar: الحلقة
+      en: The Loop
+    order: 2
+    conceptIds:
+      - rb-questions
+      - rb-see-think-act
+      - rb-perception
+      - rb-localization
+      - rb-cognition
+  - id: distributed
+    title:
+      ar: الأنظمة الموزعة
+      en: Distributed Systems
+    order: 3
+    conceptIds:
+      - rb-middleware
+      - rb-distributed
+      - rb-transparency
+      - rb-scaling
+      - rb-architectures

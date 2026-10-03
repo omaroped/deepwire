@@ -1,0 +1,12 @@
+id: py-types
+course: python
+minutes: 6
+difficulty: 1
+phase: basics
+order: 2
+title:
+  ar: الأنواع
+  en: Types
+tagline:
+  ar: int و str و bool — لكل شيء نوع
+  en: int, str, bool — everything has a type

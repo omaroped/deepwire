@@ -1,0 +1,12 @@
+concept: dr-brushless
+bespoke: drones/dr-brushless-scene
+guidedExport: DrBrushlessScene
+labels:
+  module: drones/dr-brushless-scene
+  export: DR_BRUSHLESS_SCENE_LABELS
+loop:
+  module: ambient/drones/dr-brushless-loop
+  export: DrBrushlessLoop
+  desc:
+    module: loop-descriptions
+    export: DESC_DR_BRUSHLESS

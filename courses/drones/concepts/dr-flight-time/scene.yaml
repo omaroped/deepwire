@@ -1,0 +1,12 @@
+concept: dr-flight-time
+bespoke: drones/dr-flight-time-scene
+guidedExport: DrFlightTimeScene
+labels:
+  module: drones/dr-flight-time-scene
+  export: DR_FLIGHT_TIME_SCENE_LABELS
+loop:
+  module: ambient/drones/dr-flight-time-loop
+  export: DrFlightTimeLoop
+  desc:
+    module: loop-descriptions
+    export: DESC_DR_FLIGHT_TIME

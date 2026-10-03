@@ -1,0 +1,12 @@
+concept: py-functions
+bespoke: python/py-functions-scene
+guidedExport: PyFunctionsScene
+labels:
+  module: python/py-functions-labels
+  export: PY_FUNCTIONS_SCENE_LABELS
+loop:
+  module: ambient/python/py-functions-loop
+  export: PyFunctionsLoop
+  desc:
+    module: ambient/python/py-functions-loop-texts
+    export: PY_FUNCTIONS_LOOP_LABELS

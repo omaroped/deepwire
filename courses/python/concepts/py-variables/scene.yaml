@@ -1,0 +1,11 @@
+concept: py-variables
+bespoke: python/py-variables-scene
+guidedExport: PyVariablesScene
+labels:
+  export: PY_VARIABLES_SCENE_LABELS
+loop:
+  module: ambient/python/py-variables-loop
+  export: PyVariablesLoop
+  desc:
+    module: loop-descriptions
+    export: DESC_PY_VARIABLES

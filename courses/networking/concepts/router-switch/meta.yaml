@@ -1,0 +1,12 @@
+id: router-switch
+course: networking
+minutes: 7
+difficulty: 2
+phase: addressing
+order: 5
+title:
+  ar: الموجِّه مقابل المبدِّل
+  en: Router vs Switch
+tagline:
+  ar: مَن يوجَّه ومَن يُبلِّغ؟
+  en: Who routes and who forwards?

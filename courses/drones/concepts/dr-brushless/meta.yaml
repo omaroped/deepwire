@@ -1,0 +1,12 @@
+id: dr-brushless
+course: drones
+minutes: 7
+difficulty: 2
+phase: propulsion
+order: 1
+title:
+  ar: المحرك عديم الفرش
+  en: The Brushless Motor
+tagline:
+  ar: ثلاثة أطوار تدور بلا تلامس
+  en: Three phases spinning without contact

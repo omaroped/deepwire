@@ -1,0 +1,12 @@
+concept: rb-transparency
+bespoke: robotics/rb-transparency-scene
+guidedExport: RbTransparencyScene
+labels:
+  module: robotics/rb-transparency-labels
+  export: RB_TRANSPARENCY_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-transparency-loop
+  export: RbTransparencyLoop
+  desc:
+    module: ambient/robotics/rb-transparency-loop-texts
+    export: RB_TRANSPARENCY_LOOP_LABELS

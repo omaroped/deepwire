@@ -1,0 +1,12 @@
+concept: packets
+bespoke: networking/packets-scene
+guidedExport: PacketsScene
+labels:
+  module: networking/packets-labels
+  export: PACKETS_SCENE_LABELS
+loop:
+  module: ambient/networking/packets-loop
+  export: PacketsLoop
+  desc:
+    module: ambient/networking/packets-loop-texts
+    export: PACKETS_LOOP_LABELS

@@ -1,0 +1,12 @@
+id: nat
+course: networking
+minutes: 8
+difficulty: 2
+phase: addressing
+order: 1
+title:
+  ar: ترجمة عناوين الشبكة NAT
+  en: Network Address Translation
+tagline:
+  ar: عنوان واحد لآلاف الأجهزة
+  en: One address for thousands of devices

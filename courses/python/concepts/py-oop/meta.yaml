@@ -1,0 +1,12 @@
+id: py-oop
+course: python
+minutes: 10
+difficulty: 3
+phase: advanced
+order: 1
+title:
+  ar: الكائنات OOP
+  en: Objects & Classes
+tagline:
+  ar: الأصناف والكائنات والوراثة
+  en: Classes, objects and inheritance

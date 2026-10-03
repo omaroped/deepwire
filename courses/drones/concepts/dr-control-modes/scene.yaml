@@ -1,0 +1,12 @@
+concept: dr-control-modes
+bespoke: drones/dr-control-modes-scene
+guidedExport: DrControlModesScene
+labels:
+  module: drones/dr-control-modes-scene
+  export: DR_CONTROL_MODES_SCENE_LABELS
+loop:
+  module: ambient/drones/dr-control-modes-loop
+  export: DrControlModesLoop
+  desc:
+    module: loop-descriptions
+    export: DESC_DR_CONTROL_MODES

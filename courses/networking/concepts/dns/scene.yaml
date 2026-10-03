@@ -1,0 +1,12 @@
+concept: dns
+bespoke: networking/dns-scene
+guidedExport: DnsScene
+labels:
+  module: networking/dns-labels
+  export: DNS_SCENE_LABELS
+loop:
+  module: ambient/networking/dns-loop
+  export: DnsLoop
+  desc:
+    module: loop-descriptions
+    export: DESC_DNS

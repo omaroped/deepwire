@@ -1,0 +1,12 @@
+concept: py-tuples
+bespoke: python/py-tuples-scene
+guidedExport: PyTuplesScene
+labels:
+  module: python/py-tuples-labels
+  export: PY_TUPLES_SCENE_LABELS
+loop:
+  module: ambient/python/py-tuples-loop
+  export: PyTuplesLoop
+  desc:
+    module: ambient/python/py-tuples-loop-texts
+    export: PY_TUPLES_LOOP_LABELS

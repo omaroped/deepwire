@@ -1,0 +1,12 @@
+concept: subnetting
+bespoke: networking/subnetting-scene
+guidedExport: SubnettingScene
+labels:
+  module: networking/subnetting-labels
+  export: SUBNETTING_SCENE_LABELS
+loop:
+  module: ambient/networking/subnetting-loop
+  export: SubnettingLoop
+  desc:
+    module: ambient/networking/subnetting-loop-texts
+    export: SUBNETTING_LOOP_LABELS

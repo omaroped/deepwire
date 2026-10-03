@@ -1,0 +1,12 @@
+concept: py-files
+bespoke: python/py-files-scene
+guidedExport: PyFilesScene
+labels:
+  module: python/py-files-labels
+  export: PY_FILES_SCENE_LABELS
+loop:
+  module: ambient/python/py-files-loop
+  export: PyFilesLoop
+  desc:
+    module: ambient/python/py-files-loop-texts
+    export: PY_FILES_LOOP_LABELS

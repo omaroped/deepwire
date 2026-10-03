@@ -1,0 +1,12 @@
+concept: tls
+bespoke: networking/tls-scene
+guidedExport: TlsScene
+labels:
+  module: networking/tls-labels
+  export: TLS_SCENE_LABELS
+loop:
+  module: ambient/networking/tls-loop
+  export: TlsLoop
+  desc:
+    module: ambient/networking/tls-loop-texts
+    export: TLS_LOOP_LABELS

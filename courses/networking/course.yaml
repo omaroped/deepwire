@@ -1,0 +1,47 @@
+id: networking
+title:
+  ar: الشبكات
+  en: Networking
+tagline:
+  ar: كيف يتحدث كل جهاز إلى كل جهاز
+  en: How every device talks to every other device
+accent:
+  light: "#3e7cb1"
+  dark: "#3e7cb1"
+icon: network
+order: 1
+status: live
+phases:
+  - id: basics
+    title:
+      ar: الأساسيات
+      en: The Basics
+    order: 1
+    conceptIds:
+      - ip-address
+      - dns
+      - ports
+      - mac-address
+      - packets
+  - id: addressing
+    title:
+      ar: العناوين والبنية
+      en: Addressing & Structure
+    order: 2
+    conceptIds:
+      - nat
+      - dhcp
+      - osi
+      - subnetting
+      - router-switch
+  - id: transport
+    title:
+      ar: النقل والويب
+      en: Transport & The Web
+    order: 3
+    conceptIds:
+      - tcp-udp
+      - http-https
+      - tls
+      - firewall
+      - vpn

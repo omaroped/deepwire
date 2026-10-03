@@ -1,0 +1,12 @@
+concept: rb-laws
+bespoke: robotics/rb-laws-scene
+guidedExport: RbLawsScene
+labels:
+  module: robotics/rb-laws-labels
+  export: RB_LAWS_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-laws-loop
+  export: RbLawsLoop
+  desc:
+    module: ambient/robotics/rb-laws-loop-texts
+    export: RB_LAWS_LOOP_LABELS

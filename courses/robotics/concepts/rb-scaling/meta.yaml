@@ -1,0 +1,12 @@
+id: rb-scaling
+course: robotics
+minutes: 7
+difficulty: 3
+phase: distributed
+order: 4
+title:
+  ar: قابلية التوسع
+  en: Scaling
+tagline:
+  ar: من روبوت واحد إلى أسراب
+  en: From one robot to swarms

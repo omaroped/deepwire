@@ -1,0 +1,12 @@
+concept: py-operators
+bespoke: python/py-operators-scene
+guidedExport: PyOperatorsScene
+labels:
+  module: python/py-operators-labels
+  export: PY_OPERATORS_SCENE_LABELS
+loop:
+  module: ambient/python/py-operators-loop
+  export: PyOperatorsLoop
+  desc:
+    module: ambient/python/py-operators-loop-texts
+    export: PY_OPERATORS_LOOP_LABELS

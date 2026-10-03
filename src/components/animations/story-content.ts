@@ -1,3 +1,4 @@
+import type { ModuleId } from "@/content/types";
 import type { BilingualConcept } from "@/content/types";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { moduleOfConcept } from "@/content/modules";
@@ -32,7 +33,7 @@ export function storyContent(conceptId: string): BilingualConcept | undefined {
   return {
     meta: {
       id: seed.id,
-      module: seed.module,
+      module: seed.module as ModuleId,
       phase: 1,
       order: 0,
       minutes: seed.minutes,

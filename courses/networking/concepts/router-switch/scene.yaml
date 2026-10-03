@@ -1,0 +1,12 @@
+concept: router-switch
+bespoke: networking/router-switch-scene
+guidedExport: RouterSwitchScene
+labels:
+  module: networking/router-switch-labels
+  export: ROUTER_SWITCH_SCENE_LABELS
+loop:
+  module: ambient/networking/router-switch-loop
+  export: RouterSwitchLoop
+  desc:
+    module: ambient/networking/router-switch-loop-texts
+    export: ROUTER_SWITCH_LOOP_LABELS

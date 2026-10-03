@@ -1,0 +1,12 @@
+id: tcp-udp
+course: networking
+minutes: 9
+difficulty: 2
+phase: transport
+order: 1
+title:
+  ar: TCP مقابل UDP
+  en: TCP vs UDP
+tagline:
+  ar: موثوقية مقابل سرعة
+  en: Reliability versus speed

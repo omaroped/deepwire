@@ -1,0 +1,12 @@
+id: dr-flight-time
+course: drones
+minutes: 7
+difficulty: 2
+phase: power
+order: 2
+title:
+  ar: حساب زمن الطيران
+  en: Computing Flight Time
+tagline:
+  ar: قانون واحد يكشف دقائقك في الجو
+  en: One law reveals your minutes aloft

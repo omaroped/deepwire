@@ -1,0 +1,12 @@
+concept: nat
+bespoke: networking/nat-scene
+guidedExport: NatScene
+labels:
+  module: networking/nat-labels
+  export: NAT_SCENE_LABELS
+loop:
+  module: ambient/networking/nat-loop
+  export: NatLoop
+  desc:
+    module: ambient/networking/nat-loop-texts
+    export: NAT_LOOP_LABELS

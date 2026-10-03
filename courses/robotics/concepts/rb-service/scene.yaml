@@ -1,0 +1,12 @@
+concept: rb-service
+bespoke: robotics/rb-service-scene
+guidedExport: RbServiceScene
+labels:
+  module: robotics/rb-service-labels
+  export: RB_SERVICE_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-service-loop
+  export: RbServiceLoop
+  desc:
+    module: ambient/robotics/rb-service-loop-texts
+    export: RB_SERVICE_LOOP_LABELS

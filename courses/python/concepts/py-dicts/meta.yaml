@@ -1,0 +1,12 @@
+id: py-dicts
+course: python
+minutes: 8
+difficulty: 2
+phase: data
+order: 2
+title:
+  ar: القواميس
+  en: Dictionaries
+tagline:
+  ar: مفتاح يقود إلى قيمة
+  en: A key that leads to a value

@@ -1,0 +1,12 @@
+id: py-conditions
+course: python
+minutes: 7
+difficulty: 1
+phase: control
+order: 1
+title:
+  ar: الشروط
+  en: Conditions
+tagline:
+  ar: if و elif و else — مفترق الطرق
+  en: if, elif, else — the crossroads

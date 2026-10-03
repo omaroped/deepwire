@@ -1,0 +1,12 @@
+concept: osi
+bespoke: networking/osi-scene
+guidedExport: OsiScene
+labels:
+  module: networking/osi-labels
+  export: OSI_SCENE_LABELS
+loop:
+  module: ambient/networking/osi-loop
+  export: OsiLoop
+  desc:
+    module: ambient/networking/osi-loop-texts
+    export: OSI_LOOP_LABELS

@@ -1,0 +1,12 @@
+concept: py-sets
+bespoke: python/py-sets-scene
+guidedExport: PySetsScene
+labels:
+  module: python/py-sets-labels
+  export: PY_SETS_SCENE_LABELS
+loop:
+  module: ambient/python/py-sets-loop
+  export: PySetsLoop
+  desc:
+    module: ambient/python/py-sets-loop-texts
+    export: PY_SETS_LOOP_LABELS

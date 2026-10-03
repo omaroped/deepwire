@@ -1,15 +1,17 @@
 import type { MetadataRoute } from "next";
-import { CONTENT_CONCEPT_IDS } from "@/content";
+import { GENERATED_CONCEPT_IDS } from "@/generated/manifest";
 import { courseOfConcept } from "@/content/modules";
 import { LOCALES, localeConceptPath, localePath } from "@/lib/i18n/locale-path";
 
 /* ============================================================
-   M84 — sitemap: home + all statically-generated concept pages
-   (manifest-driven; count lives in docs/STATUS.generated.md).
+   M84 — sitemap: home + all statically-generated concept pages.
    Q5.6 — concepts are emitted at their canonical real-route
    URLs /<locale>/<course>/<concept> with hreflang alternates
    (localeConceptPath resolves the course from the catalog), so
    every concept carries its /ar/… and /en/… mirror.
+   Q7.2 — concept ids come from the GENERATED manifest
+   (courses/**, ADR-0017 D4); parity with the content index is
+   pinned by tests/ci/generated-registry.test.mjs until Q7.4.
    ============================================================ */
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -27,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       alternates: alternates("/"),
     })),
-    ...CONTENT_CONCEPT_IDS.flatMap((id) => {
+    ...GENERATED_CONCEPT_IDS.flatMap((id) => {
       const course = courseOfConcept(id);
       if (!course) return [];
       return LOCALES.map((locale) => ({

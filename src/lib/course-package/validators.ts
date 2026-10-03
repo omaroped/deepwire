@@ -156,15 +156,50 @@ export function checkQuiz(q: unknown, conceptId: string, errs: string[]): void {
 }
 
 export function checkScene(s: unknown, conceptId: string, errs: string[]): void {
-  shape("scene", s, ["concept"], errs, ["bespoke", "steps", "loop"]);
+  /* Q7.2 — the scene entry grew generator-facing pointer forms (all
+   * additive; the Q7.1 inline-storyboard fixture shape stays valid):
+   *   bespoke: "<module-path>"           → bespoke scene module pointer
+   *   guidedExport: <ExportName>         → required with bespoke
+   *   labels: { module?, export }        → labels tree module (omitted
+   *                                        module = same module as bespoke)
+   *   storyboard: <moduleId>             → shared storyboard component
+   *                                        pointer (exclusive with bespoke
+   *                                        and with inline steps)
+   *   loop: bilingual | { module, export, desc? }  → object form carries
+   *                                        the loop module pointer; desc
+   *                                        is bilingual or { module, export }
+   */
+  shape(
+    "scene",
+    s,
+    ["concept"],
+    errs,
+    ["bespoke", "steps", "loop", "guidedExport", "labels", "storyboard"]
+  );
   if (!isObj(s)) return;
   if (s.concept !== conceptId) errs.push(`scene.concept ≠ ${conceptId}`);
-  if (s.bespoke !== undefined && s.steps !== undefined)
-    errs.push("scene: bespoke scene must not inline storyboard steps");
-  if (s.bespoke === undefined && s.steps === undefined)
-    errs.push("scene: storyboard scene needs steps");
-  if (s.bespoke !== undefined) str("scene.bespoke", s.bespoke, errs);
-  if (s.steps !== undefined) {
+  const hasBespoke = s.bespoke !== undefined;
+  const hasStory = s.storyboard !== undefined;
+  const hasSteps = s.steps !== undefined;
+  if (hasBespoke && hasStory) errs.push("scene: bespoke and storyboard pointers are mutually exclusive");
+  if (hasStory && hasSteps) errs.push("scene: storyboard pointer must not inline storyboard steps");
+  if (hasBespoke && hasSteps) errs.push("scene: bespoke scene must not inline storyboard steps");
+  if (!hasBespoke && !hasStory && !hasSteps) errs.push("scene: scene needs a bespoke or storyboard pointer, or inline steps");
+  if (hasBespoke) {
+    str("scene.bespoke", s.bespoke, errs);
+    if (s.guidedExport === undefined) errs.push("scene: bespoke scene needs guidedExport");
+  }
+  if (s.guidedExport !== undefined) str("scene.guidedExport", s.guidedExport, errs);
+  if (s.labels !== undefined) {
+    if (!hasBespoke) errs.push("scene: labels pointer requires a bespoke scene");
+    shape("scene.labels", s.labels, ["export"], errs, ["module"]);
+    if (isObj(s.labels)) {
+      str("scene.labels.export", s.labels.export, errs);
+      if (s.labels.module !== undefined) str("scene.labels.module", s.labels.module, errs);
+    }
+  }
+  if (hasStory) str("scene.storyboard", s.storyboard, errs);
+  if (hasSteps) {
     array_("scene.steps", s.steps, 5, 5, errs);
     if (Array.isArray(s.steps))
       (s.steps as unknown[]).forEach((st, i) => {
@@ -177,7 +212,26 @@ export function checkScene(s: unknown, conceptId: string, errs: string[]): void 
         }
       });
   }
-  if (s.loop !== undefined) bilingual("scene.loop", s.loop, errs);
+  if (s.loop !== undefined) {
+    if (isObj(s.loop) && (s.loop.module !== undefined || s.loop.export !== undefined)) {
+      shape("scene.loop", s.loop, ["module", "export"], errs, ["desc"]);
+      str("scene.loop.module", s.loop.module, errs);
+      str("scene.loop.export", s.loop.export, errs);
+      if (s.loop.desc !== undefined) checkLoopDesc("scene.loop.desc", s.loop.desc, errs);
+    } else {
+      bilingual("scene.loop", s.loop, errs); /* legacy inline desc */
+    }
+  }
+}
+
+function checkLoopDesc(where: string, d: unknown, errs: string[]): void {
+  if (isObj(d) && (d.module !== undefined || d.export !== undefined)) {
+    shape(where, d, ["module", "export"], errs);
+    str(`${where}.module`, d.module, errs);
+    str(`${where}.export`, d.export, errs);
+  } else {
+    bilingual(where, d, errs);
+  }
 }
 
 /* ---------- whole package + cross-file laws (D3) ---------- */
@@ -203,12 +257,30 @@ export function validatePackage(pkg: unknown): string[] {
     const meta = isObj(raw.meta) ? raw.meta : {};
     const cid = typeof meta.id === "string" ? meta.id : "?";
     ids.push(cid);
-    shape(`concept ${cid}`, raw, ["meta", "content", "scene"], errs, ["quiz"]);
+    shape(`concept ${cid}`, raw, ["meta", "scene"], errs, ["quiz", "content"]);
     checkConceptMeta(meta, errs);
-    shape(`concept ${cid}.content`, raw.content, ["ar", "en"], errs);
-    if (isObj(raw.content)) {
-      checkContent("ar", raw.content.ar, errs);
-      checkContent("en", raw.content.en, errs);
+    if (raw.content !== undefined) {
+      /* Q7.2 — transitional pointer forms until Q7.4 migrates the TS
+       * records: { record, export } (existing content module) or
+       * { story: conceptId } (derived storyboard record). Inline
+       * { ar, en } stays the migrated target shape. */
+      const content = raw.content;
+      if (isObj(content) && content.record !== undefined) {
+        shape(`concept ${cid}.content`, content, ["record", "export"], errs);
+        str(`concept ${cid}.content.record`, content.record, errs);
+        str(`concept ${cid}.content.export`, content.export, errs);
+      } else if (isObj(content) && content.story !== undefined) {
+        shape(`concept ${cid}.content`, content, ["story"], errs);
+        str(`concept ${cid}.content.story`, content.story, errs);
+      } else {
+        shape(`concept ${cid}.content`, content, ["ar", "en"], errs);
+        if (isObj(content)) {
+          checkContent("ar", content.ar, errs);
+          checkContent("en", content.en, errs);
+        }
+      }
+    } else {
+      errs.push(`concept ${cid}: missing key "content"`);
     }
     if (raw.quiz !== undefined) checkQuiz(raw.quiz, cid, errs);
     checkScene(raw.scene, cid, errs);

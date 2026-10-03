@@ -1,0 +1,12 @@
+concept: py-conditions
+bespoke: python/py-conditions-scene
+guidedExport: PyConditionsScene
+labels:
+  module: python/py-conditions-labels
+  export: PY_CONDITIONS_SCENE_LABELS
+loop:
+  module: ambient/python/py-conditions-loop
+  export: PyConditionsLoop
+  desc:
+    module: ambient/python/py-conditions-loop-texts
+    export: PY_CONDITIONS_LOOP_LABELS

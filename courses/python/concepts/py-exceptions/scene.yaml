@@ -1,0 +1,12 @@
+concept: py-exceptions
+bespoke: python/py-exceptions-scene
+guidedExport: PyExceptionsScene
+labels:
+  module: python/py-exceptions-labels
+  export: PY_EXCEPTIONS_SCENE_LABELS
+loop:
+  module: ambient/python/py-exceptions-loop
+  export: PyExceptionsLoop
+  desc:
+    module: ambient/python/py-exceptions-loop-texts
+    export: PY_EXCEPTIONS_LOOP_LABELS

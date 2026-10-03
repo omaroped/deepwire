@@ -1,0 +1,12 @@
+id: py-files
+course: python
+minutes: 8
+difficulty: 2
+phase: advanced
+order: 3
+title:
+  ar: الملفات
+  en: Files
+tagline:
+  ar: قراءة البيانات وكتابتها
+  en: Reading and writing data

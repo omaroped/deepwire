@@ -1,0 +1,12 @@
+id: vpn
+course: networking
+minutes: 8
+difficulty: 2
+phase: transport
+order: 5
+title:
+  ar: الشبكة الافتراضية الخاصة VPN
+  en: Virtual Private Network
+tagline:
+  ar: نفق خاص عبر شبكة عامة
+  en: A private tunnel over a public network

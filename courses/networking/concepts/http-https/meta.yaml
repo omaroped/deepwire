@@ -1,0 +1,12 @@
+id: http-https
+course: networking
+minutes: 8
+difficulty: 2
+phase: transport
+order: 2
+title:
+  ar: HTTP/HTTPS
+  en: HTTP/HTTPS
+tagline:
+  ar: لغة الويب بين المتصفح والخادم
+  en: The web's browser–server language

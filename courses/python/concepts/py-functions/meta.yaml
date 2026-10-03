@@ -1,0 +1,12 @@
+id: py-functions
+course: python
+minutes: 8
+difficulty: 2
+phase: control
+order: 3
+title:
+  ar: الدوال
+  en: Functions
+tagline:
+  ar: def — صناديق الأكواد القابلة لإعادة الاستخدام
+  en: def — reusable code blocks

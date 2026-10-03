@@ -1,10 +1,13 @@
 /* ============================================================
-   M12.4 — Module registry & phase structure
-   The 45 canonical concept IDs + Arabic titles (Appendix A).
-   IDs are declared ONCE here; everything else derives from them.
+   M12.4 — Module registry & phase structure (Q7.2 revision)
+   The DATA is generated from courses/** (src/generated/manifest.ts,
+   ADR-0017 D4) — this module keeps the TYPES and the derived
+   helpers the app already imports. Adding a course is adding a
+   folder + `bun run gen:registry`, never an edit here.
    ============================================================ */
 
 import type { ModuleId, Difficulty } from "./types";
+import { GENERATED_COURSES, GENERATED_CONCEPTS } from "../generated/manifest.ts";
 
 export interface PhaseDef {
   id: string;
@@ -23,163 +26,37 @@ export interface ModuleDef {
   phases: PhaseDef[];
 }
 
-export const MODULES: Record<ModuleId, ModuleDef> = {
-  networking: {
-    id: "networking",
-    title: "الشبكات",
-    titleEn: "Networking",
-    accentVar: "--mod-networking",
-    icon: "network",
-    phases: [
-      {
-        id: "basics",
-        title: "الأساسيات",
-        titleEn: "The Basics",
-        conceptIds: ["ip-address", "dns", "ports", "mac-address", "packets"],
-      },
-      {
-        id: "addressing",
-        title: "العناوين والبنية",
-        titleEn: "Addressing & Structure",
-        conceptIds: ["nat", "dhcp", "osi", "subnetting", "router-switch"],
-      },
-      {
-        id: "transport",
-        title: "النقل والويب",
-        titleEn: "Transport & The Web",
-        conceptIds: ["tcp-udp", "http-https", "tls", "firewall", "vpn"],
-      },
-    ],
-  },
-  robotics: {
-    id: "robotics",
-    title: "الروبوتات",
-    titleEn: "Robotics",
-    accentVar: "--mod-robotics",
-    icon: "bot",
-    phases: [
-      {
-        id: "roots",
-        title: "الجذور",
-        titleEn: "Roots",
-        conceptIds: ["rb-origins", "rb-laws", "rb-industrial", "rb-timeline", "rb-service"],
-      },
-      {
-        id: "loop",
-        title: "الحلقة",
-        titleEn: "The Loop",
-        conceptIds: [
-          "rb-questions",
-          "rb-see-think-act",
-          "rb-perception",
-          "rb-localization",
-          "rb-cognition",
-        ],
-      },
-      {
-        id: "distributed",
-        title: "الأنظمة الموزعة",
-        titleEn: "Distributed Systems",
-        conceptIds: [
-          "rb-middleware",
-          "rb-distributed",
-          "rb-transparency",
-          "rb-scaling",
-          "rb-architectures",
-        ],
-      },
-    ],
-  },
-  python: {
-    id: "python",
-    title: "بايثون",
-    titleEn: "Python",
-    accentVar: "--mod-python",
-    icon: "code",
-    phases: [
-      {
-        id: "basics",
-        title: "الأساسيات",
-        titleEn: "Basics",
-        conceptIds: ["py-variables", "py-types", "py-operators"],
-      },
-      {
-        id: "control",
-        title: "التحكم",
-        titleEn: "Control Flow",
-        conceptIds: ["py-conditions", "py-loops", "py-functions"],
-      },
-      {
-        id: "data",
-        title: "هياكل البيانات",
-        titleEn: "Data Structures",
-        conceptIds: ["py-lists", "py-dicts", "py-sets", "py-tuples"],
-      },
-      {
-        id: "advanced",
-        title: "المتقدم",
-        titleEn: "Advanced",
-        conceptIds: ["py-oop", "py-modules", "py-files", "py-exceptions", "py-libraries"],
-      },
-    ],
-  },
-/* ============================================================
-   DRONES (كورس الطائرات المسيرة) — the course is an assembly
-   manual: six phases follow the source course's own
-   system-by-system build order, ending in a single capstone
-   where the complete aircraft comes alive. NOT a flat 5×3
-   grid: 2 + 3 + 3 + 3 + 3 + 3 = 17 concepts in this module.
-   ============================================================ */
-  drones: {
-    id: "drones",
-    title: "الطائرات المسيرة",
-    titleEn: "Drones",
-    accentVar: "--mod-drones",
-    icon: "plane",
-    phases: [
-      {
-        id: "families",
-        title: "الطائرة وعائلاتها",
-        titleEn: "The Aircraft & Its Families",
-        conceptIds: ["dr-anatomy", "dr-types"],
-      },
-      {
-        id: "aero",
-        title: "ديناميكا الهواء",
-        titleEn: "Air Dynamics",
-        conceptIds: ["dr-quad-dynamics", "dr-four-forces", "dr-sky-conditions"],
-      },
-      {
-        id: "propulsion",
-        title: "نظام الدفع",
-        titleEn: "The Propulsion System",
-        conceptIds: ["dr-brushless", "dr-esc-pwm", "dr-propulsion-choice"],
-      },
-      {
-        id: "power",
-        title: "نظام الطاقة",
-        titleEn: "The Power System",
-        conceptIds: ["dr-battery", "dr-flight-time", "dr-power-grid"],
-      },
-      {
-        id: "control",
-        title: "نظام التحكم",
-        titleEn: "The Control System",
-        conceptIds: ["dr-flight-controller", "dr-rc-chain", "dr-control-modes"],
-      },
-      {
-        id: "comms",
-        title: "الاتصال والإقلاع",
-        titleEn: "Comms & Takeoff",
-        conceptIds: ["dr-radio-link", "dr-gcs", "dr-build-to-fly"],
-      },
-    ],
-  },
-};
+export const MODULES: Record<ModuleId, ModuleDef> = Object.fromEntries(
+  GENERATED_COURSES.map((c) => [
+    c.id,
+    {
+      id: c.id,
+      title: c.title,
+      titleEn: c.titleEn,
+      accentVar: `--mod-${c.id}`,
+      icon: c.icon,
+      phases: c.phases.map((p) => ({
+        id: p.id,
+        title: p.title,
+        titleEn: p.titleEn,
+        conceptIds: [...p.conceptIds],
+      })),
+    },
+  ])
+) as Record<ModuleId, ModuleDef>;
 
-export const MODULE_IDS: ModuleId[] = ["networking", "robotics", "python", "drones"];
+export const MODULE_IDS: ModuleId[] = GENERATED_COURSES.map((c) => c.id) as ModuleId[];
 
-/** Lightweight concept metadata (authored per concept in content files) */
+import { CONCEPT_SEEDS } from "./seeds";
+
+export function moduleOfConcept(conceptId: string): ModuleDef | undefined {
+  for (const m of MODULE_IDS) {
+    if (MODULES[m].phases.some((p) => p.conceptIds.includes(conceptId))) return MODULES[m];
+  }
+  return undefined;
+}
+
+/** Lightweight concept metadata (authored per concept in the packages) */
 export interface ConceptSeed {
   id: string;
   module: ModuleId;
@@ -191,17 +68,9 @@ export interface ConceptSeed {
   difficulty: Difficulty;
 }
 
-import { CONCEPT_SEEDS } from "./seeds";
-
-export function moduleOfConcept(conceptId: string): ModuleDef | undefined {
-  for (const m of MODULE_IDS) {
-    if (MODULES[m].phases.some((p) => p.conceptIds.includes(conceptId))) return MODULES[m];
-  }
-  return undefined;
-}
-
 export function conceptSeed(conceptId: string): ConceptSeed | undefined {
-  return CONCEPT_SEEDS[conceptId];
+  const s = CONCEPT_SEEDS[conceptId];
+  return s ? { ...s, module: s.module as ModuleId, difficulty: s.difficulty as Difficulty } : undefined;
 }
 
 /** Q5.6 — concept id → owning course id (the URL [course] segment).
@@ -221,3 +90,6 @@ export function neighbors(moduleId: ModuleId, conceptId: string): { prev?: strin
   if (i === -1) return {};
   return { prev: i > 0 ? seq[i - 1] : undefined, next: i < seq.length - 1 ? seq[i + 1] : undefined };
 }
+
+/* generated manifest re-exposed for typed consumers (Q7.3 evolves this) */
+export { GENERATED_COURSES, GENERATED_CONCEPTS };

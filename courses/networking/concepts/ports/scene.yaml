@@ -1,0 +1,12 @@
+concept: ports
+bespoke: networking/ports-scene
+guidedExport: PortsScene
+labels:
+  module: networking/ports-labels
+  export: PORTS_SCENE_LABELS
+loop:
+  module: ambient/networking/ports-loop
+  export: PortsLoop
+  desc:
+    module: ambient/networking/ports-loop-texts
+    export: PORTS_LOOP_LABELS

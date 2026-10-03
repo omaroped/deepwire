@@ -1,0 +1,12 @@
+concept: dr-rc-chain
+bespoke: drones/dr-rc-chain-scene
+guidedExport: DrRcChainScene
+labels:
+  module: drones/dr-rc-chain-scene
+  export: DR_RC_CHAIN_SCENE_LABELS
+loop:
+  module: ambient/drones/dr-rc-chain-loop
+  export: DrRcChainLoop
+  desc:
+    module: loop-descriptions
+    export: DESC_DR_RC_CHAIN

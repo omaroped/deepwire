@@ -1,0 +1,12 @@
+id: py-exceptions
+course: python
+minutes: 8
+difficulty: 3
+phase: advanced
+order: 4
+title:
+  ar: الاستثناءات
+  en: Exceptions
+tagline:
+  ar: try و except — التعامل مع الأخطاء
+  en: try and except — handling errors

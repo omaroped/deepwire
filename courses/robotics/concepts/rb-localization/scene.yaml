@@ -1,0 +1,12 @@
+concept: rb-localization
+bespoke: robotics/rb-localization-scene
+guidedExport: RbLocalizationScene
+labels:
+  module: robotics/rb-localization-labels
+  export: RB_LOCALIZATION_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-localization-loop
+  export: RbLocalizationLoop
+  desc:
+    module: ambient/robotics/rb-localization-loop-texts
+    export: RB_LOCALIZATION_LOOP_LABELS

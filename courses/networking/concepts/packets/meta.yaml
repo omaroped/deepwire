@@ -1,0 +1,12 @@
+id: packets
+course: networking
+minutes: 7
+difficulty: 1
+phase: basics
+order: 5
+title:
+  ar: الحزم
+  en: Packets
+tagline:
+  ar: كيف تسافر البيانات فعليًا
+  en: How data actually travels

@@ -1,0 +1,12 @@
+id: dr-battery
+course: drones
+minutes: 8
+difficulty: 2
+phase: power
+order: 1
+title:
+  ar: اختيار البطارية
+  en: Choosing the Battery
+tagline:
+  ar: السعة ومعدل التفريغ وعدد الخلايا
+  en: Capacity, C-rate and cell count

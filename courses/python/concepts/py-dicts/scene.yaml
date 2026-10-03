@@ -1,0 +1,12 @@
+concept: py-dicts
+bespoke: python/py-dicts-scene
+guidedExport: PyDictsScene
+labels:
+  module: python/py-dicts-labels
+  export: PY_DICTS_SCENE_LABELS
+loop:
+  module: ambient/python/py-dicts-loop
+  export: PyDictsLoop
+  desc:
+    module: ambient/python/py-dicts-loop-texts
+    export: PY_DICTS_LOOP_LABELS

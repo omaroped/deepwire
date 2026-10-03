@@ -1,0 +1,12 @@
+concept: vpn
+bespoke: networking/vpn-scene
+guidedExport: VpnScene
+labels:
+  module: networking/vpn-labels
+  export: VPN_SCENE_LABELS
+loop:
+  module: ambient/networking/vpn-loop
+  export: VpnLoop
+  desc:
+    module: ambient/networking/vpn-loop-texts
+    export: VPN_LOOP_LABELS

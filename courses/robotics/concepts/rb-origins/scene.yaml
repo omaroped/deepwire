@@ -1,0 +1,12 @@
+concept: rb-origins
+bespoke: robotics/rb-origins-scene
+guidedExport: RbOriginsScene
+labels:
+  module: robotics/rb-origins-labels
+  export: RB_ORIGINS_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-origins-loop
+  export: RbOriginsLoop
+  desc:
+    module: loop-descriptions
+    export: DESC_RB_ORIGINS

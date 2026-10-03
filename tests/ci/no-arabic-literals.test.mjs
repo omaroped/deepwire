@@ -2,7 +2,7 @@
  * Q5.4 — ADR-0015 D4: the no-arabic-literals eslint rule.
  * Unit-tested with ESLint's RuleTester; runs inside gates:commit via test:ci.
  * The rule bans Arabic-script string text (literals, template quasis,
- * JSXText) in .tsx outside the allowlist {catalog, content}.
+ * JSXText) in .tsx outside the allowlist {catalog, content, generated}.
  * Run: bun tests/ci/no-arabic-literals.test.mjs
  */
 import { RuleTester } from "eslint";
@@ -88,6 +88,7 @@ const allowlistCases = [
   ["src/lib/i18n/catalog/ar.ts", true],
   ["src/lib/i18n/catalog/nested/x.ts", true],
   ["src/content/networking/dns.ts", true],
+  ["src/generated/manifest.ts", true], // Q7.2 — machine-owned registry data
   ["src/components/platform/header.tsx", false],
   ["src/components/animations/ambient/python/x-loop.tsx", false],
   ["src/lib/i18n/dictionaries.ts", false], // retired path — NOT exempt

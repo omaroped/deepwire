@@ -1,0 +1,12 @@
+id: tls
+course: networking
+minutes: 9
+difficulty: 3
+phase: transport
+order: 3
+title:
+  ar: أمان طبقة النقل TLS
+  en: Transport Layer Security
+tagline:
+  ar: القفل الأخضر في متصفحك
+  en: The padlock in your browser

@@ -1,0 +1,12 @@
+id: dhcp
+course: networking
+minutes: 8
+difficulty: 2
+phase: addressing
+order: 2
+title:
+  ar: التهيئة الآلية للعناوين DHCP
+  en: Dynamic Host Configuration Protocol
+tagline:
+  ar: من يمنح جهازك عنوانه عند الاتصال؟
+  en: Who hands your device its address?

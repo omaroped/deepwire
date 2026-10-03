@@ -1,0 +1,12 @@
+id: subnetting
+course: networking
+minutes: 10
+difficulty: 3
+phase: addressing
+order: 4
+title:
+  ar: تقسيم الشبكات
+  en: Subnetting
+tagline:
+  ar: فن تجزئة الفضاء العنواني
+  en: The art of splitting address space

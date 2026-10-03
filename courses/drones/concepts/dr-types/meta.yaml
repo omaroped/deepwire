@@ -1,0 +1,12 @@
+id: dr-types
+course: drones
+minutes: 6
+difficulty: 1
+phase: families
+order: 2
+title:
+  ar: عائلات الطائرات المسيرة
+  en: Drone Families
+tagline:
+  ar: متعددة المراوح، جناح ثابت، وإقلاع عمودي
+  en: Multirotor, fixed-wing, and VTOL

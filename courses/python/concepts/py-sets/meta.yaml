@@ -1,0 +1,12 @@
+id: py-sets
+course: python
+minutes: 6
+difficulty: 2
+phase: data
+order: 3
+title:
+  ar: المجموعات
+  en: Sets
+tagline:
+  ar: عناصر فريدة بلا ترتيب
+  en: Unique items without order

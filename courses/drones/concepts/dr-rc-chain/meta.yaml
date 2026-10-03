@@ -1,0 +1,12 @@
+id: dr-rc-chain
+course: drones
+minutes: 8
+difficulty: 2
+phase: control
+order: 2
+title:
+  ar: سلسلة الأوامر
+  en: The Command Chain
+tagline:
+  ar: من قبضة الطيّار إلى دوران المحرك
+  en: From the pilot's sticks to motor spin

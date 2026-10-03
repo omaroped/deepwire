@@ -1,0 +1,12 @@
+concept: dr-anatomy
+bespoke: drones/dr-anatomy-scene
+guidedExport: DrAnatomyScene
+labels:
+  module: drones/dr-anatomy-scene
+  export: DR_ANATOMY_SCENE_LABELS
+loop:
+  module: ambient/drones/dr-anatomy-loop
+  export: DrAnatomyLoop
+  desc:
+    module: loop-descriptions
+    export: DESC_DR_ANATOMY

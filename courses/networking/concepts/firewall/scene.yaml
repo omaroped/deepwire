@@ -1,0 +1,12 @@
+concept: firewall
+bespoke: networking/firewall-scene
+guidedExport: FirewallScene
+labels:
+  module: networking/firewall-labels
+  export: FIREWALL_SCENE_LABELS
+loop:
+  module: ambient/networking/firewall-loop
+  export: FirewallLoop
+  desc:
+    module: ambient/networking/firewall-loop-texts
+    export: FIREWALL_LOOP_LABELS

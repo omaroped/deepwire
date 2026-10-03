@@ -1,0 +1,12 @@
+concept: rb-scaling
+bespoke: robotics/rb-scaling-scene
+guidedExport: RbScalingScene
+labels:
+  module: robotics/rb-scaling-labels
+  export: RB_SCALING_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-scaling-loop
+  export: RbScalingLoop
+  desc:
+    module: ambient/robotics/rb-scaling-loop-texts
+    export: RB_SCALING_LOOP_LABELS

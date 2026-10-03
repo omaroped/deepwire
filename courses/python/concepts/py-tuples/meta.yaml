@@ -1,0 +1,12 @@
+id: py-tuples
+course: python
+minutes: 6
+difficulty: 2
+phase: data
+order: 4
+title:
+  ar: الصفوف
+  en: Tuples
+tagline:
+  ar: تسلسل ثابت لا يتغير
+  en: A sequence that never changes

@@ -1,0 +1,12 @@
+concept: py-loops
+bespoke: python/py-loops-scene
+guidedExport: PyLoopsScene
+labels:
+  module: python/py-loops-labels
+  export: PY_LOOPS_SCENE_LABELS
+loop:
+  module: ambient/python/py-loops-loop
+  export: PyLoopsLoop
+  desc:
+    module: ambient/python/py-loops-loop-texts
+    export: PY_LOOPS_LOOP_LABELS

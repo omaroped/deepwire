@@ -1,0 +1,12 @@
+concept: rb-architectures
+bespoke: robotics/rb-architectures-scene
+guidedExport: RbArchitecturesScene
+labels:
+  module: robotics/rb-architectures-labels
+  export: RB_ARCHITECTURES_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-architectures-loop
+  export: RbArchitecturesLoop
+  desc:
+    module: ambient/robotics/rb-architectures-loop-texts
+    export: RB_ARCHITECTURES_LOOP_LABELS

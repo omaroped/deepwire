@@ -1,0 +1,12 @@
+concept: http-https
+bespoke: networking/http-https-scene
+guidedExport: HttpHttpsScene
+labels:
+  module: networking/http-https-labels
+  export: HTTP_HTTPS_SCENE_LABELS
+loop:
+  module: ambient/networking/http-https-loop
+  export: HttpHttpsLoop
+  desc:
+    module: ambient/networking/http-https-loop-texts
+    export: HTTP_HTTPS_LOOP_LABELS

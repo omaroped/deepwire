@@ -1,0 +1,12 @@
+id: rb-see-think-act
+course: robotics
+minutes: 7
+difficulty: 2
+phase: loop
+order: 2
+title:
+  ar: ارَ–فكّر–تحرَّك
+  en: See–Think–Act
+tagline:
+  ar: الحلقة الأساسية لكل روبوت
+  en: The fundamental loop of every robot

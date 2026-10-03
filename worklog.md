@@ -1699,3 +1699,21 @@ Stage Summary:
 - LESSON (process): gates:ci is not wired into ANY local hook (pre-commit runs gates:commit only, pre-push runs gates:commit per Q0.4) — every session that only runs gates:commit ships silent gate debt. Proposal for the board: wire gates:ci into pre-push (budget ~4-5 min) or a weekly CI step; filed as process note, NEEDS-OMAR
 - LESSON (multi-agent): before starting a phase, `git fetch` + check origin/main — parallel sessions on the same repo must reconcile BEFORE building (the whole Q5.5 build is now duplicated effort; the verification evidence docs/evidence/Q5.5/ on the backup branch remains valid independent QA of the same done-when)
 - Origin/main head: 4fc1b05 (q6.4+q6.5) + a5ad9ba (this reconcile). Next per Q-PROGRESS: check remaining Q6/Q7 rows
+
+---
+Task ID: 7.2
+Agent: Coder (main agent)
+Task: Q7.2 — generated registry from courses/**; zero src edits per course (ADR-0017 D4)
+
+Work Log:
+- Q7.1 foundations consumed: validators.ts extended ADDITIVELY (scene pointers: bespoke+guidedExport+labels{module?,export} / storyboard / object-form loop{module,export,desc{module,export}}; transitional content {record,export}|{story} until Q7.4) — Q7.1 fixtures untouched
+- Extraction (scripts/q72-extract.ts, provenance): courses/** seeded from the hand trio — 4 course.yaml (authored bilingual taglines = the ONLY new strings, NEEDS-OMAR review) + 62 concepts × {meta,scene,content}.yaml (scene pointers parsed from registry.tsx conventions: 61 bespoke guided + py-libraries storyboard + 61 ambient loops with desc sources) — all packages validatePackage clean; yaml dep added (ADR D3)
+- Generator scripts/generate-registry.mjs (--check mode): courses/** → src/generated/{manifest,eager-registry,lazy-registry}.ts — fail-closed validation, explicit import maps (no globs), GL/AL typed call sites preserved (Q5.2 law holds in generated code)
+- entry-helpers.ts leaf split (types + guided/guidedEntry/ambientEntry + GL/AL) so generated files import without cycles; registry.tsx 956→~120L (runtime fallbacks + accessors only); lazy-registry.tsx 432→~200L (hooks + engine fallbacks only); modules.ts/seeds.ts now derive from the generated manifest (relative .ts imports for plain-node gates; allowImportingTsExtensions enabled)
+- Consumers rewired: AuditProbeClient via unchanged accessors; sitemap → GENERATED_CONCEPT_IDS; quiz path untouched (shared chunk); no-arabic-literals allowlist += src/generated (machine-owned) + rule-test pin
+- Wired: gen:registry + courses:validate (file-layout assembler) into gates:ci; generated-registry.test.mjs into test:ci (9 assertions incl. the done-when proof: fixture course folder → regenerated manifest, git status unchanged in src/)
+- Verified: courses:validate 4/4 OK; lazy/eager sync test PASS (62 concepts, content parity); tsc 0; lint 0 errors; gates:commit 0; prod build OK; smoke /ar /en /ar/networking/dns 200 + dns s3 + dr-anatomy s2 scenes render pixel-faithful (docs/evidence/Q7.2/)
+
+Stage Summary:
+- Q7.2 DONE — the registry duplication (registry.tsx/lazy-registry.tsx hand maps) is deleted; data source of truth = courses/**
+- Next: Q7.3 (ModuleId → validated string; accents from course.yaml)

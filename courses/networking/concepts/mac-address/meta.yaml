@@ -1,0 +1,12 @@
+id: mac-address
+course: networking
+minutes: 5
+difficulty: 1
+phase: basics
+order: 4
+title:
+  ar: عنوان MAC
+  en: MAC Address
+tagline:
+  ar: البصمة الفيزيائية لبطاقة الشبكة
+  en: The physical fingerprint of your NIC

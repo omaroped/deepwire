@@ -1,0 +1,12 @@
+id: py-modules
+course: python
+minutes: 7
+difficulty: 2
+phase: advanced
+order: 2
+title:
+  ar: الوحدات
+  en: Modules
+tagline:
+  ar: import — تقسيم البرنامج إلى ملفات
+  en: import — splitting programs into files

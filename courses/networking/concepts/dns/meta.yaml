@@ -1,0 +1,12 @@
+id: dns
+course: networking
+minutes: 7
+difficulty: 1
+phase: basics
+order: 2
+title:
+  ar: نظام أسماء النطاقات DNS
+  en: Domain Name System
+tagline:
+  ar: دفتر عناوين الإنترنت
+  en: The internet's address book

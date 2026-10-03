@@ -1,0 +1,12 @@
+id: ip-address
+course: networking
+minutes: 6
+difficulty: 1
+phase: basics
+order: 1
+title:
+  ar: عنوان IP
+  en: IP Address
+tagline:
+  ar: هوية جهازك على الشبكة
+  en: Your device's identity on the network

@@ -1,0 +1,12 @@
+concept: dr-radio-link
+bespoke: drones/dr-radio-link-scene
+guidedExport: DrRadioLinkScene
+labels:
+  module: drones/dr-radio-link-scene
+  export: DR_RADIO_LINK_SCENE_LABELS
+loop:
+  module: ambient/drones/dr-radio-link-loop
+  export: DrRadioLinkLoop
+  desc:
+    module: loop-descriptions
+    export: DESC_DR_RADIO_LINK

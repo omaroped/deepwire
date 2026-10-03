@@ -1,0 +1,12 @@
+concept: py-types
+bespoke: python/py-types-scene
+guidedExport: PyTypesScene
+labels:
+  module: python/py-types-labels
+  export: PY_TYPES_SCENE_LABELS
+loop:
+  module: ambient/python/py-types-loop
+  export: PyTypesLoop
+  desc:
+    module: ambient/python/py-types-loop-texts
+    export: PY_TYPES_LOOP_LABELS

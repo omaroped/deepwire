@@ -1,0 +1,12 @@
+concept: rb-industrial
+bespoke: robotics/rb-industrial-scene
+guidedExport: RbIndustrialScene
+labels:
+  module: robotics/rb-industrial-labels
+  export: RB_INDUSTRIAL_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-industrial-loop
+  export: RbIndustrialLoop
+  desc:
+    module: loop-descriptions
+    export: DESC_RB_INDUSTRIAL

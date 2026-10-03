@@ -1,0 +1,12 @@
+id: ports
+course: networking
+minutes: 6
+difficulty: 1
+phase: basics
+order: 3
+title:
+  ar: المنافذ
+  en: Ports
+tagline:
+  ar: أبواب الخدمات في جهازك
+  en: The doors to your device's services

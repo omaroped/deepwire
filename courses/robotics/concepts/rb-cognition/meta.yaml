@@ -1,0 +1,12 @@
+id: rb-cognition
+course: robotics
+minutes: 9
+difficulty: 3
+phase: loop
+order: 5
+title:
+  ar: الإدراك العالي والتخطيط
+  en: Cognition & Planning
+tagline:
+  ar: من الإحساس إلى القرار
+  en: From sensing to deciding

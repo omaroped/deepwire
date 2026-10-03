@@ -1,0 +1,12 @@
+id: py-lists
+course: python
+minutes: 7
+difficulty: 2
+phase: data
+order: 1
+title:
+  ar: القوائم
+  en: Lists
+tagline:
+  ar: تسلسل مرتب قابل للتغيير
+  en: An ordered, mutable sequence

@@ -1,0 +1,12 @@
+concept: dhcp
+bespoke: networking/dhcp-scene
+guidedExport: DhcpScene
+labels:
+  module: networking/dhcp-labels
+  export: DHCP_SCENE_LABELS
+loop:
+  module: ambient/networking/dhcp-loop
+  export: DhcpLoop
+  desc:
+    module: ambient/networking/dhcp-loop-texts
+    export: DHCP_LOOP_LABELS

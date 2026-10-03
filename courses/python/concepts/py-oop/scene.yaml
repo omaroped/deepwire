@@ -1,0 +1,12 @@
+concept: py-oop
+bespoke: python/py-oop-scene
+guidedExport: PyOopScene
+labels:
+  module: python/py-oop-labels
+  export: PY_OOP_SCENE_LABELS
+loop:
+  module: ambient/python/py-oop-loop
+  export: PyOopLoop
+  desc:
+    module: ambient/python/py-oop-loop-texts
+    export: PY_OOP_LOOP_LABELS

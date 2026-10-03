@@ -1,0 +1,12 @@
+id: firewall
+course: networking
+minutes: 7
+difficulty: 2
+phase: transport
+order: 4
+title:
+  ar: جدار الحماية
+  en: Firewall
+tagline:
+  ar: حارس نقاط العبور
+  en: Guardian of the crossing points

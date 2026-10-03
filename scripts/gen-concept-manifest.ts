@@ -38,13 +38,14 @@ interface ConceptEntry {
 }
 
 /* ---------- ambient loop period extraction ----------
-   Parses registry.tsx source (concept → ambient component → file)
-   and reads `const DUR = N` from each ambient file — the SMIL
-   period every gate must cover in full. */
+   Parses the GENERATED eager registry (Q7.2: the concept → ambient
+   component → file mapping lives in src/generated/eager-registry.ts,
+   emitted from courses/** per ADR-0017 D4) and reads `const DUR = N`
+   from each ambient file — the SMIL period every gate must cover. */
 function extractLoopPeriods(): Record<string, number> {
-  const regPath = path.resolve(import.meta.dir, "../src/components/animations/registry.tsx");
+  const regPath = path.resolve(import.meta.dir, "../src/generated/eager-registry.ts");
   const reg = fs.readFileSync(regPath, "utf8");
-  const imports = [...reg.matchAll(/import \{ (\w+)(?:, \w+)? \} from "\.\/ambient\/([\w\/-]+)";/g)].map((m) => [m[1], m[2]] as const);
+  const imports = [...reg.matchAll(/import \{ (\w+) \} from "@\/components\/animations\/ambient\/([\w/-]+)";/g)].map((m) => [m[1], m[2]] as const);
   const fileByComp = Object.fromEntries(imports);
   const entries = [...reg.matchAll(/"?([\w-]+)"?:\s*\{\s*Loop:\s*(\w+)/g)].map((m) => [m[1], m[2]] as const);
   const periods: Record<string, number> = {};

@@ -1,0 +1,12 @@
+concept: dr-sky-conditions
+bespoke: drones/dr-sky-conditions-scene
+guidedExport: DrSkyConditionsScene
+labels:
+  module: drones/dr-sky-conditions-scene
+  export: DR_SKY_CONDITIONS_SCENE_LABELS
+loop:
+  module: ambient/drones/dr-sky-conditions-loop
+  export: DrSkyConditionsLoop
+  desc:
+    module: loop-descriptions
+    export: DESC_DR_SKY_CONDITIONS

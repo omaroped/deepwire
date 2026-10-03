@@ -1,0 +1,12 @@
+concept: tcp-udp
+bespoke: networking/tcp-udp-scene
+guidedExport: TcpUdpScene
+labels:
+  module: networking/tcp-udp-labels
+  export: TCP_UDP_SCENE_LABELS
+loop:
+  module: ambient/networking/tcp-udp-loop
+  export: TcpUdpLoop
+  desc:
+    module: loop-descriptions
+    export: DESC_TCP_UDP

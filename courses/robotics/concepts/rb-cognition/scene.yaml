@@ -1,0 +1,12 @@
+concept: rb-cognition
+bespoke: robotics/rb-cognition-scene
+guidedExport: RbCognitionScene
+labels:
+  module: robotics/rb-cognition-labels
+  export: RB_COGNITION_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-cognition-loop
+  export: RbCognitionLoop
+  desc:
+    module: ambient/robotics/rb-cognition-loop-texts
+    export: RB_COGNITION_LOOP_LABELS

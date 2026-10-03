@@ -1,0 +1,12 @@
+id: dr-quad-dynamics
+course: drones
+minutes: 8
+difficulty: 2
+phase: aero
+order: 1
+title:
+  ar: ديناميكا الكوادكوبتر
+  en: Quadcopter Dynamics
+tagline:
+  ar: أربع مراوح وحركة واحدة دقيقة
+  en: Four rotors, one precise motion

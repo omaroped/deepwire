@@ -1,0 +1,12 @@
+concept: rb-see-think-act
+bespoke: robotics/rb-see-think-act-scene
+guidedExport: RbSeeThinkActScene
+labels:
+  module: robotics/rb-see-think-act-labels
+  export: RB_SEE_THINK_ACT_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-see-think-act-loop
+  export: RbSeeThinkActLoop
+  desc:
+    module: ambient/robotics/rb-see-think-act-loop-texts
+    export: RB_SEE_THINK_ACT_LOOP_LABELS

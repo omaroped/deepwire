@@ -1,0 +1,12 @@
+id: dr-esc-pwm
+course: drones
+minutes: 8
+difficulty: 2
+phase: propulsion
+order: 2
+title:
+  ar: متحكم السرعة ونبضة PWM
+  en: The ESC and the PWM Pulse
+tagline:
+  ar: كيف تتحول النبضة إلى دوران
+  en: How a pulse becomes rotation

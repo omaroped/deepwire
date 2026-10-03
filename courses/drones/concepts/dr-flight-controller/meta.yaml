@@ -1,0 +1,12 @@
+id: dr-flight-controller
+course: drones
+minutes: 8
+difficulty: 2
+phase: control
+order: 1
+title:
+  ar: عقل الطائرة
+  en: The Drone's Brain
+tagline:
+  ar: حساسات وبرمجيات تحفظ التوازن
+  en: Sensors and firmware that keep the balance

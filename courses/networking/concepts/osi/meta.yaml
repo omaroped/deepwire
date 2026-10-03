@@ -1,0 +1,12 @@
+id: osi
+course: networking
+minutes: 9
+difficulty: 2
+phase: addressing
+order: 3
+title:
+  ar: نموذج OSI
+  en: The OSI Model
+tagline:
+  ar: طبقات الشبكة السبع
+  en: The seven layers of networking

@@ -1,0 +1,12 @@
+id: rb-architectures
+course: robotics
+minutes: 8
+difficulty: 3
+phase: distributed
+order: 5
+title:
+  ar: DOS/NOS والعميل–الخادم
+  en: DOS/NOS & Client–Server
+tagline:
+  ar: معماريات برمجيات الروبوتات
+  en: Robot software architectures

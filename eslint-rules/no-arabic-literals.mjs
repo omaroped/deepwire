@@ -43,7 +43,12 @@ export function isAllowlisted(filename) {
   }
   p = out.join("/");
   return (
-    p.startsWith("src/lib/i18n/catalog/") || p.startsWith("src/content/")
+    p.startsWith("src/lib/i18n/catalog/") ||
+    p.startsWith("src/content/") ||
+    /* Q7.2 — machine-owned generated registry data (manifest carries the
+     * bilingual titles/taglines emitted verbatim from courses/**; the
+     * source of truth lives in the packages, never edited by hand) */
+    p.startsWith("src/generated/")
   );
 }
 

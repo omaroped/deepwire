@@ -1,0 +1,12 @@
+id: dr-control-modes
+course: drones
+minutes: 7
+difficulty: 2
+phase: control
+order: 3
+title:
+  ar: يدوي، ذاتي، مبرمج
+  en: Manual, Autonomous, Programmed
+tagline:
+  ar: ثلاث طرق لقيادة الطائرة نفسها
+  en: Three ways to fly the same aircraft

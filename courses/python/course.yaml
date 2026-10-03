@@ -1,0 +1,53 @@
+id: python
+title:
+  ar: بايثون
+  en: Python
+tagline:
+  ar: لغة برمجة تُقرأ كالجُمل
+  en: A programming language that reads like sentences
+accent:
+  light: "#4f7a52"
+  dark: "#4f7a52"
+icon: code
+order: 3
+status: live
+phases:
+  - id: basics
+    title:
+      ar: الأساسيات
+      en: Basics
+    order: 1
+    conceptIds:
+      - py-variables
+      - py-types
+      - py-operators
+  - id: control
+    title:
+      ar: التحكم
+      en: Control Flow
+    order: 2
+    conceptIds:
+      - py-conditions
+      - py-loops
+      - py-functions
+  - id: data
+    title:
+      ar: هياكل البيانات
+      en: Data Structures
+    order: 3
+    conceptIds:
+      - py-lists
+      - py-dicts
+      - py-sets
+      - py-tuples
+  - id: advanced
+    title:
+      ar: المتقدم
+      en: Advanced
+    order: 4
+    conceptIds:
+      - py-oop
+      - py-modules
+      - py-files
+      - py-exceptions
+      - py-libraries

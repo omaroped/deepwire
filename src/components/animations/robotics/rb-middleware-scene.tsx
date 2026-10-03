@@ -228,7 +228,7 @@ function StepService({ labels: L }: { labels: RbMiddlewareLabels }) {
         <path d="M 565 300 L 610 300" stroke={CYAN} strokeWidth={2.4} />
         <path d="M 622 300 L 608 293 L 608 307 Z" fill={CYAN} />
         <motion.g initial={{ x: -60, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.8, duration: 1.0, ease: "linear" }}>
-          <rect x={410} y={278} width={150} height={44} rx={10} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} className="dw-glow-net" />
+          <rect x={410} y={278} width={150} height={44} rx={10} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} className="dw-glow-networking" />
           <Lbl x={485} y={300} size={11} weight={700} anchor="middle" fill={CYAN}>
             {L.request}
           

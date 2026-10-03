@@ -104,7 +104,7 @@ function StepWall({ labels }: { labels: FirewallLabels }) {
       </motion.g>
 
       {/* to the internet */}
-      <Wire d="M 526 300 L 762 300" color="var(--ink-3)" width={2} flow flowSpeed={3} glowClass="dw-glow-net" />
+      <Wire d="M 526 300 L 762 300" color="var(--ink-3)" width={2} flow flowSpeed={3} glowClass="dw-glow-networking" />
       <Device x={824} y={300} kind="cloud" label={labels.internet} color="var(--ink-2)" scale={1.3} />
     </motion.g>
   );

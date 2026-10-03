@@ -6,9 +6,11 @@
 /* Lazy loaders — one static import() path per concept so Turbopack
  * splits one chunk per concept (M85 diet). Desc data rides statically
  * (bilingual one-liners, a few KB). Consumed by animations/lazy-registry.tsx. */
+import type React from "react";
 import { GL, AL } from "@/components/animations/entry-helpers";
-import type { GuidedLoader, AmbientLoader } from "@/components/animations/entry-helpers";
+import type { GuidedLoader, AmbientLoader, GuidedSceneProps, AmbientSceneEntry } from "@/components/animations/entry-helpers";
 import type { BilingualConcept } from "@/content/types";
+import type { Lang } from "@/lib/i18n/dictionaries";
 
 import { DESC_DNS } from "@/components/animations/loop-descriptions";
 import { DESC_DR_ANATOMY } from "@/components/animations/loop-descriptions";
@@ -327,4 +329,19 @@ export const GENERATED_CONTENT_LOADERS: Record<string, ContentLoader> = {
   "dr-radio-link": () => import("@/content/drones/dr-radio-link").then((m) => m.drRadioLink),
   "dr-gcs": () => import("@/content/drones/dr-gcs").then((m) => m.drGcs),
   "dr-build-to-fly": () => import("@/content/drones/dr-build-to-fly").then((m) => m.drBuildToFly),
+};
+
+/* ---------- per-course fallback loaders (Q7.3; from course.yaml storyboard pointers) ---------- */
+export const GENERATED_STORYBOARD_LOADERS: Record<string, () => Promise<{ Scene: React.ComponentType<GuidedSceneProps<any>>; labels: Record<Lang, unknown> }>> = {
+  "networking": () => import("@/components/animations/storyboards").then((m) => ({ Scene: m.NetworkingStory, labels: m.NETWORKING_STORY_LABELS })),
+  "robotics": () => import("@/components/animations/storyboards").then((m) => ({ Scene: m.RoboticsStory, labels: m.ROBOTICS_STORY_LABELS })),
+  "python": () => import("@/components/animations/storyboards").then((m) => ({ Scene: m.PythonStory, labels: m.PYTHON_STORY_LABELS })),
+  "drones": () => import("@/components/animations/storyboards").then((m) => ({ Scene: m.DronesStory, labels: m.DRONES_STORY_LABELS })),
+};
+
+export const GENERATED_AMBIENT_FALLBACK: Record<string, () => Promise<AmbientSceneEntry>> = {
+  "networking": () => import("@/components/animations/ambient/module-ambient").then((m) => ({ Loop: m.NetworkingAmbient, desc: m.NETWORKING_AMBIENT_LABELS, bespoke: false })),
+  "robotics": () => import("@/components/animations/ambient/module-ambient").then((m) => ({ Loop: m.RoboticsAmbient, desc: m.ROBOTICS_AMBIENT_LABELS, bespoke: false })),
+  "python": () => import("@/components/animations/ambient/module-ambient").then((m) => ({ Loop: m.PythonAmbient, desc: m.PYTHON_AMBIENT_LABELS, bespoke: false })),
+  "drones": () => import("@/components/animations/ambient/module-ambient").then((m) => ({ Loop: m.DronesAmbient, desc: m.DRONES_AMBIENT_LABELS, bespoke: false })),
 };

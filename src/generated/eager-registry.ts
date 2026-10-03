@@ -8,6 +8,12 @@
 import { guided } from "@/components/animations/entry-helpers";
 import type { GuidedSceneEntry, AmbientSceneEntry } from "@/components/animations/entry-helpers";
 import type { BilingualConcept } from "@/content/types";
+import type { Lang } from "@/lib/i18n/dictionaries";
+
+interface CourseFallback {
+  story: GuidedSceneEntry;
+  ambient: AmbientSceneEntry;
+}
 
 import { DESC_DNS } from "@/components/animations/loop-descriptions";
 import { DESC_DR_ANATOMY } from "@/components/animations/loop-descriptions";
@@ -733,4 +739,42 @@ export const EAGER_CONTENT: Record<string, BilingualConcept> = {
   "dr-radio-link": drRadioLink,
   "dr-gcs": drGcs,
   "dr-build-to-fly": drBuildToFly,
+};
+
+/* ---------- per-course engine fallbacks (Q7.3; from course.yaml storyboard pointers) ---------- */
+import { NetworkingStory, NETWORKING_STORY_LABELS } from "@/components/animations/storyboards";
+import { NetworkingAmbient, NETWORKING_AMBIENT_LABELS } from "@/components/animations/ambient/module-ambient";
+import { RoboticsStory, ROBOTICS_STORY_LABELS } from "@/components/animations/storyboards";
+import { RoboticsAmbient, ROBOTICS_AMBIENT_LABELS } from "@/components/animations/ambient/module-ambient";
+import { PythonStory, PYTHON_STORY_LABELS } from "@/components/animations/storyboards";
+import { PythonAmbient, PYTHON_AMBIENT_LABELS } from "@/components/animations/ambient/module-ambient";
+import { DronesStory, DRONES_STORY_LABELS } from "@/components/animations/storyboards";
+import { DronesAmbient, DRONES_AMBIENT_LABELS } from "@/components/animations/ambient/module-ambient";
+
+export const COURSE_FALLBACKS: Record<string, CourseFallback> = {
+  "networking": {
+    story: guided(NetworkingStory, NETWORKING_STORY_LABELS, false),
+    ambient: { Loop: NetworkingAmbient, desc: NETWORKING_AMBIENT_LABELS, bespoke: false },
+  },
+  "robotics": {
+    story: guided(RoboticsStory, ROBOTICS_STORY_LABELS, false),
+    ambient: { Loop: RoboticsAmbient, desc: ROBOTICS_AMBIENT_LABELS, bespoke: false },
+  },
+  "python": {
+    story: guided(PythonStory, PYTHON_STORY_LABELS, false),
+    ambient: { Loop: PythonAmbient, desc: PYTHON_AMBIENT_LABELS, bespoke: false },
+  },
+  "drones": {
+    story: guided(DronesStory, DRONES_STORY_LABELS, false),
+    ambient: { Loop: DronesAmbient, desc: DRONES_AMBIENT_LABELS, bespoke: false },
+  },
+};
+
+export const DEFAULT_COURSE_FALLBACK: CourseFallback = COURSE_FALLBACKS["networking"];
+
+export const GENERATED_STORYBOARD_LABELS: Record<string, Record<Lang, unknown>> = {
+  "networking": NETWORKING_STORY_LABELS,
+  "robotics": ROBOTICS_STORY_LABELS,
+  "python": PYTHON_STORY_LABELS,
+  "drones": DRONES_STORY_LABELS,
 };

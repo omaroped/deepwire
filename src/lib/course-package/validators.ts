@@ -65,7 +65,7 @@ function array_(where: string, v: unknown, min: number, max: number | null, errs
 /* ---------- course.yaml ---------- */
 
 export function checkCourse(c: unknown, errs: string[]): void {
-  shape("course", c, ["id", "title", "tagline", "accent", "icon", "order", "status", "phases"], errs);
+  shape("course", c, ["id", "title", "tagline", "accent", "icon", "order", "status", "phases"], errs, ["storyboard"]);
   if (!isObj(c)) return;
   kebab("course.id", c.id, errs);
   bilingual("course.title", c.title, errs);
@@ -78,6 +78,7 @@ export function checkCourse(c: unknown, errs: string[]): void {
   str("course.icon", c.icon, errs);
   int("course.order", c.order, 1, null, errs);
   if (c.status !== "live" && c.status !== "coming-soon") errs.push("course.status: expected live|coming-soon");
+  if (c.storyboard !== undefined) str("course.storyboard", c.storyboard, errs); /* Q7.3: shared storyboard/ambient fallback pointer */
   array_("course.phases", c.phases, 1, null, errs);
   if (Array.isArray(c.phases))
     (c.phases as unknown[]).forEach((p, i) => {

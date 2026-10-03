@@ -77,7 +77,7 @@ function StepPure({ labels: L }: { labels: RbSeeThinkActLabels }) {
 
       {/* the eye */}
       <motion.g initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.25, ...EASE }} style={{ transformOrigin: `${eye.x}px ${eye.y}px` }}>
-        <circle cx={eye.x} cy={eye.y} r={52} fill="var(--card)" stroke={CYAN} strokeWidth={2.4} className="dw-glow-net" />
+        <circle cx={eye.x} cy={eye.y} r={52} fill="var(--card)" stroke={CYAN} strokeWidth={2.4} className="dw-glow-networking" />
         <path d={`M ${eye.x - 30} ${eye.y} a 30 19 0 1 0 60 0 a 30 19 0 1 0 -60 0`} fill="none" stroke={CYAN} strokeWidth={2} />
         <circle cx={eye.x} cy={eye.y} r={10} fill="var(--panel)" stroke={CYAN} strokeWidth={1.6} />
         <circle cx={eye.x} cy={eye.y} r={4} fill={CYAN} />

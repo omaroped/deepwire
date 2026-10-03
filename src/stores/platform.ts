@@ -128,7 +128,9 @@ export function useLang(): Lang {
 }
 
 /* ---------- M13.3 — progress store ---------- */
-export type ModuleId = "networking" | "robotics" | "python" | "drones";
+/* Q7.3 — derived union re-exported from the content model (single definition) */
+export type { ModuleId } from "@/content/types";
+import type { ModuleId } from "@/content/types";
 
 interface ProgressState {
   seen: Record<string, true>; // conceptId -> seen

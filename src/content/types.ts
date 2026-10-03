@@ -5,7 +5,12 @@
    Arabic-first: AR is the source of truth; EN mirrors index-aligned.
    ============================================================ */
 
-export type ModuleId = "networking" | "robotics" | "python" | "drones";
+import { GENERATED_COURSES } from "../generated/manifest.ts";
+
+/* Q7.3 — the course-id union is DERIVED from the generated manifest
+   (courses/**): a new course folder extends the type automatically.
+   Relative .ts import so plain-node gates resolve it too. */
+export type ModuleId = (typeof GENERATED_COURSES)[number]["id"];
 export type Difficulty = 1 | 2 | 3;
 
 export interface KeyTerm {

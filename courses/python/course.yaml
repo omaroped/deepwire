@@ -51,3 +51,4 @@ phases:
       - py-files
       - py-exceptions
       - py-libraries
+storyboard: python

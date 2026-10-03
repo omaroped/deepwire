@@ -1,0 +1,14 @@
+/* ============================================================
+ * GENERATED FILE — DO NOT EDIT BY HAND.
+ * Accent CSS variables emitted from courses/<id>/course.yaml
+ * (accent.light = the theme-independent base token; the
+ * contrast-tuned -text variants stay owned by globals.css).
+ * Regenerate: bun run gen:registry
+ * ============================================================ */
+
+:root {
+  --mod-networking: #3e7cb1;
+  --mod-robotics: #8c6d46;
+  --mod-python: #4f7a52;
+  --mod-drones: #6d34c9;
+}

@@ -77,7 +77,7 @@ function StepChain({ labels }: { labels: DNSLabels }) {
       <Aura x={R_RESOLVER.x} y={R_RESOLVER.y} r={56} color="var(--net-cyan)" pulse={false} />
       <Device x={R_BROWSER.x} y={R_BROWSER.y} kind="laptop" label={labels.browser} color="var(--mod-networking)" />
       <Device x={R_RESOLVER.x} y={R_RESOLVER.y} kind="server" label={labels.resolver} color="var(--net-cyan)" />
-      <Wire d={`M ${R_BROWSER.x + 40} ${R_BROWSER.y} L ${R_RESOLVER.x - 46} ${R_RESOLVER.y}`} color="var(--ink-3)" flow flowSpeed={4} glowClass="dw-glow-net" />
+      <Wire d={`M ${R_BROWSER.x + 40} ${R_BROWSER.y} L ${R_RESOLVER.x - 46} ${R_RESOLVER.y}`} color="var(--ink-3)" flow flowSpeed={4} glowClass="dw-glow-networking" />
       {/* three-question card */}
       <Note x={190} y={230} w={260} title={labels.questions} lines={[labels.q1, labels.q2, labels.q3]} color="var(--net-cyan)" />
       {/* chain arrow */}

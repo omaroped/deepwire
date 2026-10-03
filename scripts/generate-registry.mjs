@@ -56,9 +56,17 @@ for (const [id, pkg] of packages) {
   }
 }
 
+/* ---------- course fallbacks (shared storyboard + module ambient) ----------
+   A course declares `storyboard: <courseId>` in course.yaml to opt into the
+   engine-level fallback scene/ambient pair; export names derive mechanically
+   (networking -> NetworkingStory / NETWORKING_STORY_LABELS / ...). Courses
+   without one inherit the DEFAULT (first storyboard course) until Q7.5. */
+const cap = (id) => id.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join("");
+
 /* ---------- flatten concepts in canonical phase order ---------- */
 const courses = [...packages.entries()].map(([dirId, pkg]) => ({ dirId, ...pkg }));
 courses.sort((a, b) => a.course.order - b.course.order);
+const storyboardCourses = courses.filter((c) => c.course.storyboard);
 const concepts = courses.flatMap((c) =>
   c.concepts.map((raw) => ({
     course: c.course.id,
@@ -161,45 +169,28 @@ for (const c of concepts) {
   });
 }
 
+const storyboardEagerImports = [];
+const storyboardEagerEntries = [];
+const storyboardLabelEntries = [];
+for (const c of storyboardCourses) {
+  const sb = c.course.storyboard;
+  const C = cap(sb);
+  const U = sb.toUpperCase().replace(/-/g, "_");
+  storyboardEagerImports.push(`import { ${C}Story, ${U}_STORY_LABELS } from "${ANIM}/storyboards";`);
+  storyboardEagerImports.push(`import { ${C}Ambient, ${U}_AMBIENT_LABELS } from "${ANIM}/ambient/module-ambient";`);
+  storyboardEagerEntries.push(
+    `  ${JSON.stringify(c.course.id)}: {\n    story: guided(${C}Story, ${U}_STORY_LABELS, false),\n    ambient: { Loop: ${C}Ambient, desc: ${U}_AMBIENT_LABELS, bespoke: false },\n  },`
+  );
+  storyboardLabelEntries.push(`  ${JSON.stringify(c.course.id)}: ${U}_STORY_LABELS,`);
+}
+const defaultStoryboardId = storyboardCourses[0]?.course.id ?? "networking";
+
 /* ---------- manifest.ts ---------- */
-const manifestTs = `${BANNER}/* Course list + concept manifest, generated from courses/** (phase order). */
+const manifestTs = `${BANNER}/* Course list + concept manifest, generated from courses/** (phase order).
+ * Types are DERIVED from the literal data (as const) so a new course
+ * folder extends the ModuleId union automatically (Q7.3). */
 
-export interface GeneratedPhase {
-  id: string;
-  title: string;
-  titleEn: string;
-  order: number;
-  conceptIds: string[];
-}
-
-export interface GeneratedCourse {
-  id: string;
-  title: string;
-  titleEn: string;
-  tagline: string;
-  taglineEn: string;
-  accentLight: string;
-  accentDark: string;
-  icon: string;
-  order: number;
-  status: "live" | "coming-soon";
-  phases: GeneratedPhase[];
-}
-
-export interface GeneratedConcept {
-  id: string;
-  course: string;
-  phase: string;
-  order: number;
-  minutes: number;
-  difficulty: number;
-  title: string;
-  titleEn: string;
-  tagline: string;
-  taglineEn: string;
-}
-
-export const GENERATED_COURSES: readonly GeneratedCourse[] = ${JSON.stringify(
+export const GENERATED_COURSES = ${JSON.stringify(
   courses.map((c) => ({
     id: c.course.id,
     title: c.course.title.ar,
@@ -211,6 +202,7 @@ export const GENERATED_COURSES: readonly GeneratedCourse[] = ${JSON.stringify(
     icon: c.course.icon,
     order: c.course.order,
     status: c.course.status,
+    storyboard: c.course.storyboard ?? null,
     phases: c.course.phases.map((p) => ({
       id: p.id,
       title: p.title.ar,
@@ -221,9 +213,13 @@ export const GENERATED_COURSES: readonly GeneratedCourse[] = ${JSON.stringify(
   })),
   null,
   2
-)};
+)} as const;
 
-export const GENERATED_CONCEPTS: readonly GeneratedConcept[] = ${JSON.stringify(manifestConcepts, null, 2)};
+export type GeneratedCourse = (typeof GENERATED_COURSES)[number];
+
+export const GENERATED_CONCEPTS = ${JSON.stringify(manifestConcepts, null, 2)} as const;
+
+export type GeneratedConcept = (typeof GENERATED_CONCEPTS)[number];
 
 export const GENERATED_CONCEPT_IDS: readonly string[] = GENERATED_CONCEPTS.map((c) => c.id);
 
@@ -241,6 +237,12 @@ const eagerTs = `${BANNER}/* Eager scene/loop/content maps — consumed by anima
 import { guided } from "@/components/animations/entry-helpers";
 import type { GuidedSceneEntry, AmbientSceneEntry } from "@/components/animations/entry-helpers";
 import type { BilingualConcept } from "@/content/types";
+import type { Lang } from "@/lib/i18n/dictionaries";
+
+interface CourseFallback {
+  story: GuidedSceneEntry;
+  ambient: AmbientSceneEntry;
+}
 
 ${[...eagerImports].sort().join("\n")}
 
@@ -255,14 +257,30 @@ ${eagerAmbientEntries.join("\n")}
 export const EAGER_CONTENT: Record<string, BilingualConcept> = {
 ${eagerContentEntries.join("\n")}
 };
+
+/* ---------- per-course engine fallbacks (Q7.3; from course.yaml storyboard pointers) ---------- */
+${storyboardEagerImports.join("\n")}
+
+export const COURSE_FALLBACKS: Record<string, CourseFallback> = {
+${storyboardEagerEntries.join("\n")}
+};
+
+export const DEFAULT_COURSE_FALLBACK: CourseFallback = COURSE_FALLBACKS[${JSON.stringify(defaultStoryboardId)}];
+
+export const GENERATED_STORYBOARD_LABELS: Record<string, Record<Lang, unknown>> = {
+${storyboardLabelEntries.join("\n")}
+};
 `;
 
 /* ---------- lazy-registry.ts ---------- */
 const lazyTs = `${BANNER}/* Lazy loaders — one static import() path per concept so Turbopack
  * splits one chunk per concept (M85 diet). Desc data rides statically
  * (bilingual one-liners, a few KB). Consumed by animations/lazy-registry.tsx. */
+import type React from "react";
 import { GL, AL } from "@/components/animations/entry-helpers";
-import type { GuidedLoader, AmbientLoader } from "@/components/animations/entry-helpers";
+import type { GuidedLoader, AmbientLoader, GuidedSceneProps, AmbientSceneEntry } from "@/components/animations/entry-helpers";
+import type { BilingualConcept } from "@/content/types";
+import type { Lang } from "@/lib/i18n/dictionaries";
 
 ${[...lazyImports].sort().join("\n")}
 
@@ -274,30 +292,49 @@ export const GENERATED_AMBIENT_LOADERS: Record<string, AmbientLoader> = {
 ${lazyAmbientEntries.join("\n")}
 };
 
-export type ContentLoader = () => Promise<BilingualConceptPlaceholder>;
+export type ContentLoader = () => Promise<BilingualConcept>;
 
-export const GENERATED_CONTENT_LOADERS: Record<string, () => Promise<unknown>> = {
+export const GENERATED_CONTENT_LOADERS: Record<string, ContentLoader> = {
 ${lazyContentEntries.join("\n")}
+};
+
+/* ---------- per-course fallback loaders (Q7.3; from course.yaml storyboard pointers) ---------- */
+export const GENERATED_STORYBOARD_LOADERS: Record<string, () => Promise<{ Scene: React.ComponentType<GuidedSceneProps<any>>; labels: Record<Lang, unknown> }>> = {
+${storyboardCourses.map((c) => {
+  const C = cap(c.course.storyboard);
+  const U = c.course.storyboard.toUpperCase().replace(/-/g, "_");
+  return `  ${JSON.stringify(c.course.id)}: () => import("${ANIM}/storyboards").then((m) => ({ Scene: m.${C}Story, labels: m.${U}_STORY_LABELS })),`;
+}).join("\n")}
+};
+
+export const GENERATED_AMBIENT_FALLBACK: Record<string, () => Promise<AmbientSceneEntry>> = {
+${storyboardCourses.map((c) => {
+  const C = cap(c.course.storyboard);
+  const U = c.course.storyboard.toUpperCase().replace(/-/g, "_");
+  return `  ${JSON.stringify(c.course.id)}: () => import("${ANIM}/ambient/module-ambient").then((m) => ({ Loop: m.${C}Ambient, desc: m.${U}_AMBIENT_LABELS, bespoke: false })),`;
+}).join("\n")}
 };
 `;
 
-/* the lazy content type: import BilingualConcept properly */
-const lazyTsFixed = lazyTs.replace(
-  "import type { GuidedLoader, AmbientLoader } from \"@/components/animations/entry-helpers\";",
-  "import type { GuidedLoader, AmbientLoader } from \"@/components/animations/entry-helpers\";\nimport type { BilingualConcept } from \"@/content/types\";"
-).replace(
-  "export type ContentLoader = () => Promise<BilingualConceptPlaceholder>;",
-  "export type ContentLoader = () => Promise<BilingualConcept>;"
-).replace(
-  "Record<string, () => Promise<unknown>>",
-  "Record<string, ContentLoader>"
-);
-
 /* ---------- emit or check ---------- */
+const accentsCss = `/* ============================================================
+ * GENERATED FILE — DO NOT EDIT BY HAND.
+ * Accent CSS variables emitted from courses/<id>/course.yaml
+ * (accent.light = the theme-independent base token; the
+ * contrast-tuned -text variants stay owned by globals.css).
+ * Regenerate: bun run gen:registry
+ * ============================================================ */
+
+:root {
+${courses.map((c) => `  --mod-${c.course.id}: ${c.course.accent.light};`).join("\n")}
+}
+`;
+
 const files = [
   ["manifest.ts", manifestTs],
   ["eager-registry.ts", eagerTs],
-  ["lazy-registry.ts", lazyTsFixed],
+  ["lazy-registry.ts", lazyTs],
+  ["course-accents.css", accentsCss],
 ];
 
 if (CHECK) {

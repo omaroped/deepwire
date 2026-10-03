@@ -3,44 +3,11 @@
  * Source of truth: courses/**  (ADR-0017 D4)
  * Regenerate: bun run gen:registry    Drift check: gen:registry --check
  * ============================================================ */
-/* Course list + concept manifest, generated from courses/** (phase order). */
+/* Course list + concept manifest, generated from courses/** (phase order).
+ * Types are DERIVED from the literal data (as const) so a new course
+ * folder extends the ModuleId union automatically (Q7.3). */
 
-export interface GeneratedPhase {
-  id: string;
-  title: string;
-  titleEn: string;
-  order: number;
-  conceptIds: string[];
-}
-
-export interface GeneratedCourse {
-  id: string;
-  title: string;
-  titleEn: string;
-  tagline: string;
-  taglineEn: string;
-  accentLight: string;
-  accentDark: string;
-  icon: string;
-  order: number;
-  status: "live" | "coming-soon";
-  phases: GeneratedPhase[];
-}
-
-export interface GeneratedConcept {
-  id: string;
-  course: string;
-  phase: string;
-  order: number;
-  minutes: number;
-  difficulty: number;
-  title: string;
-  titleEn: string;
-  tagline: string;
-  taglineEn: string;
-}
-
-export const GENERATED_COURSES: readonly GeneratedCourse[] = [
+export const GENERATED_COURSES = [
   {
     "id": "networking",
     "title": "الشبكات",
@@ -52,6 +19,7 @@ export const GENERATED_COURSES: readonly GeneratedCourse[] = [
     "icon": "network",
     "order": 1,
     "status": "live",
+    "storyboard": "networking",
     "phases": [
       {
         "id": "basics",
@@ -105,6 +73,7 @@ export const GENERATED_COURSES: readonly GeneratedCourse[] = [
     "icon": "bot",
     "order": 2,
     "status": "live",
+    "storyboard": "robotics",
     "phases": [
       {
         "id": "roots",
@@ -158,6 +127,7 @@ export const GENERATED_COURSES: readonly GeneratedCourse[] = [
     "icon": "code",
     "order": 3,
     "status": "live",
+    "storyboard": "python",
     "phases": [
       {
         "id": "basics",
@@ -219,6 +189,7 @@ export const GENERATED_COURSES: readonly GeneratedCourse[] = [
     "icon": "plane",
     "order": 4,
     "status": "live",
+    "storyboard": "drones",
     "phases": [
       {
         "id": "families",
@@ -287,9 +258,11 @@ export const GENERATED_COURSES: readonly GeneratedCourse[] = [
       }
     ]
   }
-];
+] as const;
 
-export const GENERATED_CONCEPTS: readonly GeneratedConcept[] = [
+export type GeneratedCourse = (typeof GENERATED_COURSES)[number];
+
+export const GENERATED_CONCEPTS = [
   {
     "id": "ip-address",
     "course": "networking",
@@ -1034,7 +1007,9 @@ export const GENERATED_CONCEPTS: readonly GeneratedConcept[] = [
     "tagline": "طرق التصنيع والمعمارية الكاملة",
     "taglineEn": "Build methods and the full architecture"
   }
-];
+] as const;
+
+export type GeneratedConcept = (typeof GENERATED_CONCEPTS)[number];
 
 export const GENERATED_CONCEPT_IDS: readonly string[] = GENERATED_CONCEPTS.map((c) => c.id);
 

@@ -15,6 +15,7 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { textDir, SCENE_TYPOGRAPHY } from "./typography";
 import { MixedLbl, SceneParagraph, codeAwareChildren, useMeasuredTextWidth, useSvgWrap } from "./scene-text";
+import { GENERATED_COURSES } from "@/generated/manifest";
 import { useDeclareSize } from "./layout/Box";
 import { useFontsTick } from "./layout/measure";
 import { cardHeight, noteHeight, type LayerName } from "./layout/geometry";
@@ -71,11 +72,12 @@ export function glowClassOf(color: string): string {
   if (color.includes("green")) return "dw-glow-green";
   if (color.includes("amber")) return "dw-glow-amber";
   if (color.includes("violet")) return "dw-glow-violet";
-  if (color.includes("robotics")) return "dw-glow-rb";
-  if (color.includes("python")) return "dw-glow-py";
-  if (color.includes("drones")) return "dw-glow-drones";
   if (color.includes("accent") || color.includes("danger")) return "dw-glow-accent";
-  return "dw-glow-net";
+  /* Q7.3 — course glow classes derive from the GENERATED course ids
+     (accent var names embed the course id: --mod-<id>); no course-id
+     literals here. Classes live in globals.css as dw-glow-<courseId>. */
+  for (const c of GENERATED_COURSES) if (color.includes(c.id)) return `dw-glow-${c.id}`;
+  return `dw-glow-${GENERATED_COURSES[0].id}`;
 }
 
 /* ---------- Scene root ---------- */
@@ -532,7 +534,7 @@ export function Wire({
   flowSpeed?: number; // seconds per dash cycle
   dash?: string;
   opacity?: number;
-  /** Step 8 — CSS class (e.g. "dw-glow-net") applied to the
+  /** Step 8 — CSS class (e.g. "dw-glow-networking") applied to the
       flowing dash layer: CSS filters are audit-blind (bounds and
       settle probes read layout geometry, not filter output). */
   glowClass?: string;

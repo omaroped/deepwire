@@ -28,6 +28,7 @@ import { useLangStore, useSettingsStore, type ModuleId } from "@/stores/platform
 import { courseOfConcept, MODULE_IDS } from "@/content/modules";
 import { isLabId, type LabId } from "@/lib/playground/types";
 import { getCatalog } from "@/lib/i18n/catalog";
+import { GENERATED_COURSES } from "@/generated/manifest";
 import { labMeta } from "@/lib/playground/meta";
 import { localeConceptPath } from "@/lib/i18n/locale-path";
 const CommandPalette = dynamic(
@@ -112,7 +113,7 @@ interface PageProps {
   conceptContext?: string;
 }
 
-function PageInner({ initialModule = "networking", conceptContext }: PageProps) {
+function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, conceptContext }: PageProps) {
   const [route, push] = useUrlRoute(initialModule);
   const router = useRouter();
   const lang = useLangStore((s) => s.lang);

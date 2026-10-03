@@ -31,6 +31,8 @@ import {
   GENERATED_GUIDED_LOADERS,
   GENERATED_AMBIENT_LOADERS,
   GENERATED_CONTENT_LOADERS,
+  GENERATED_STORYBOARD_LOADERS,
+  GENERATED_AMBIENT_FALLBACK,
 } from "@/generated/lazy-registry";
 import { GENERATED_BESPOKE_GUIDED_IDS } from "@/generated/manifest";
 import { moduleOfConcept } from "@/content/modules";
@@ -58,31 +60,24 @@ const GUIDED_LOADERS = GENERATED_GUIDED_LOADERS;
 const AMBIENT_LOADERS = GENERATED_AMBIENT_LOADERS;
 const CONTENT_LOADERS = GENERATED_CONTENT_LOADERS;
 
-/* storyboard fallback (engine-level, per module) — only py-libraries
-   in the current catalog renders one */
+/* storyboard fallback (engine-level, per course — generated from
+   course.yaml storyboard pointers; Q7.3). Only py-libraries in the
+   current catalog renders one. */
 
-const STORYBOARD_LOADERS: Record<string, () => Promise<{ Scene: React.ComponentType<GuidedSceneProps<any>>; labels: Record<Lang, unknown> }>> = {
-  robotics: () => import("./storyboards").then((m) => ({ Scene: m.RoboticsStory, labels: m.ROBOTICS_STORY_LABELS })),
-  python: () => import("./storyboards").then((m) => ({ Scene: m.PythonStory, labels: m.PYTHON_STORY_LABELS })),
-  networking: () => import("./storyboards").then((m) => ({ Scene: m.NetworkingStory, labels: m.NETWORKING_STORY_LABELS })),
-  drones: () => import("./storyboards").then((m) => ({ Scene: m.DronesStory, labels: m.DRONES_STORY_LABELS })),
-};
+const STORYBOARD_LOADERS = GENERATED_STORYBOARD_LOADERS;
 
 export function loadGuidedScene(conceptId: string): Promise<GuidedSceneEntry | undefined> {
   const bespoke = GUIDED_LOADERS[conceptId];
   if (bespoke) return bespoke();
   const mod = moduleOfConcept(conceptId);
   const story = mod ? STORYBOARD_LOADERS[mod.id] : undefined;
-  return story ? story().then((e) => ({ ...e, bespoke: false })) : Promise.resolve(undefined);
+  return story
+    ? story().then((e) => ({ ...e, bespoke: false }))
+    : Promise.resolve(undefined);
 }
 
-/* module-ambient fallback for concepts without a bespoke loop */
-const AMBIENT_FALLBACK: Record<string, () => Promise<AmbientSceneEntry>> = {
-  networking: () => import("./ambient/module-ambient").then((m) => ({ Loop: m.NetworkingAmbient, desc: m.NETWORKING_AMBIENT_LABELS, bespoke: false })),
-  robotics: () => import("./ambient/module-ambient").then((m) => ({ Loop: m.RoboticsAmbient, desc: m.ROBOTICS_AMBIENT_LABELS, bespoke: false })),
-  python: () => import("./ambient/module-ambient").then((m) => ({ Loop: m.PythonAmbient, desc: m.PYTHON_AMBIENT_LABELS, bespoke: false })),
-  drones: () => import("./ambient/module-ambient").then((m) => ({ Loop: m.DronesAmbient, desc: m.DRONES_AMBIENT_LABELS, bespoke: false })),
-};
+/* module-ambient fallback for concepts without a bespoke loop (generated) */
+const AMBIENT_FALLBACK = GENERATED_AMBIENT_FALLBACK;
 
 export function loadAmbientScene(conceptId: string): Promise<AmbientSceneEntry | undefined> {
   const bespoke = AMBIENT_LOADERS[conceptId];

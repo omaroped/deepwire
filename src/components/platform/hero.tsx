@@ -14,7 +14,7 @@ import { MODULES, moduleSequence } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { useLangStore, useSettingsStore, type ModuleId } from "@/stores/platform";
 import counts from "../../../docs/counts.json";
-import { NetworkingAmbient, RoboticsAmbient, PythonAmbient, DronesAmbient } from "@/components/animations/ambient/module-ambient";
+import { COURSE_FALLBACKS, DEFAULT_COURSE_FALLBACK } from "@/generated/eager-registry";
 
 /* ---------- live-typing terminal (M16.3) ----------
    P04-B1 — the JS setTimeout loop now honors BOTH platform motion
@@ -110,14 +110,9 @@ export function Hero({ moduleId, onStart }: { moduleId: ModuleId; onStart: () =>
     lang === "ar" ? CONCEPT_SEEDS[id]?.title : CONCEPT_SEEDS[id]?.titleEn
   );
 
-  const Ambient =
-    moduleId === "networking"
-    ? NetworkingAmbient
-    : moduleId === "robotics"
-      ? RoboticsAmbient
-      : moduleId === "drones"
-        ? DronesAmbient
-        : PythonAmbient;
+  /* Q7.3 — the hero's ambient loop pick is generated data (course.yaml
+     storyboard pointers), not a course-id ternary chain. */
+  const Ambient = (COURSE_FALLBACKS[moduleId] ?? DEFAULT_COURSE_FALLBACK).ambient.Loop;
 
   return (
     <section className="relative overflow-hidden border-b border-[var(--hairline)]">

@@ -124,7 +124,7 @@ function StepOne({ labels }: { labels: NatLabels }) {
 
       <Device x={GATE.x} y={GATE.y} kind="router" color={ACC} scale={1.3} />
       <Device x={CLOUD.x} y={CLOUD.y} kind="cloud" label={labels.isp} color="var(--ink-2)" scale={1.2} />
-      <Wire d={`M 600 ${GATE.y} L 760 ${CLOUD.y}`} color="var(--ink-3)" width={2} flow flowSpeed={4} glowClass="dw-glow-net" />
+      <Wire d={`M 600 ${GATE.y} L 760 ${CLOUD.y}`} color="var(--ink-3)" width={2} flow flowSpeed={4} glowClass="dw-glow-networking" />
 
       {/* the single public address card */}
       <motion.g initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, ...EASE }}>
@@ -165,7 +165,7 @@ function StepInside({ labels }: { labels: NatLabels }) {
 
       <Device x={GATE.x} y={GATE.y} kind="router" color={ACC} scale={1.3} />
       <Device x={CLOUD.x} y={CLOUD.y} kind="cloud" color="var(--ink-2)" scale={1.2} />
-      <Wire d={`M 600 ${GATE.y} L 760 ${CLOUD.y}`} color="var(--ink-3)" width={2} flow flowSpeed={4} glowClass="dw-glow-net" />
+      <Wire d={`M 600 ${GATE.y} L 760 ${CLOUD.y}`} color="var(--ink-3)" width={2} flow flowSpeed={4} glowClass="dw-glow-networking" />
 
       {/* private chips struck through at the gateway */}
       {DEVICES.map((d, i) => (

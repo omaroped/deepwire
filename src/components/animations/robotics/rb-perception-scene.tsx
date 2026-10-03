@@ -146,7 +146,7 @@ function StepFiveEyes({ labels: L }: { labels: RbPerceptionLabels }) {
             <path d={`M ${px2 + 44} ${PANEL_Y + 96} A 26 26 0 0 1 ${px2 + 44} ${PANEL_Y + 44}`} opacity={0.6} />
             <path d={`M ${px2 + 44} ${PANEL_Y + 96} A 38 38 0 0 1 ${px2 + 44} ${PANEL_Y + 20}`} />
           </g>
-          <circle cx={px2 + 44} cy={PANEL_Y + 96} r={4} fill={CYAN} className="dw-glow-net" />
+          <circle cx={px2 + 44} cy={PANEL_Y + 96} r={4} fill={CYAN} className="dw-glow-networking" />
           {/* the echo the middle arc came back from */}
           <circle cx={px2 + 70} cy={PANEL_Y + 70} r={2.6} fill={CYAN} opacity={0.8} />
         </SensorPanel>

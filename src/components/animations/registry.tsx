@@ -16,16 +16,8 @@ import React from "react";
 import type { BilingualConcept } from "@/content/types";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { moduleOfConcept } from "@/content/modules";
-import { SCENE_REGISTRY, AMBIENT_REGISTRY, EAGER_CONTENT } from "@/generated/eager-registry";
+import { SCENE_REGISTRY, AMBIENT_REGISTRY, EAGER_CONTENT, COURSE_FALLBACKS, DEFAULT_COURSE_FALLBACK, GENERATED_STORYBOARD_LABELS } from "@/generated/eager-registry";
 import { storyContent } from "./story-content";
-import { NetworkingStory, NETWORKING_STORY_LABELS } from "./storyboards";
-import { RoboticsStory, ROBOTICS_STORY_LABELS } from "./storyboards";
-import { PythonStory, PYTHON_STORY_LABELS } from "./storyboards";
-import { DronesStory, DRONES_STORY_LABELS } from "./storyboards";
-import { NetworkingAmbient, NETWORKING_AMBIENT_LABELS } from "./ambient/module-ambient";
-import { RoboticsAmbient, ROBOTICS_AMBIENT_LABELS } from "./ambient/module-ambient";
-import { PythonAmbient, PYTHON_AMBIENT_LABELS } from "./ambient/module-ambient";
-import { DronesAmbient, DRONES_AMBIENT_LABELS } from "./ambient/module-ambient";
 
 import type {
   GuidedSceneEntry,
@@ -42,29 +34,23 @@ export type {
 } from "./entry-helpers";
 export { guided } from "./entry-helpers";
 
-/* ---------- fallback storyboard + ambient per module ---------- */
+/* ---------- fallback storyboard + ambient per course (Q7.3: generated
+   from course.yaml storyboard pointers — no course ids here) ---------- */
 
 function guidedEntryFor(conceptId: string): GuidedSceneEntry {
   const bespoke = SCENE_REGISTRY[conceptId];
   if (bespoke) return bespoke;
   const mod = moduleOfConcept(conceptId);
-  if (mod?.id === "robotics") return guided(RoboticsStory, ROBOTICS_STORY_LABELS, false);
-  if (mod?.id === "python") return guided(PythonStory, PYTHON_STORY_LABELS, false);
-  if (mod?.id === "drones") return guided(DronesStory, DRONES_STORY_LABELS, false);
-  return guided(NetworkingStory, NETWORKING_STORY_LABELS, false);
+  const fb = (mod && COURSE_FALLBACKS[mod.id]) || DEFAULT_COURSE_FALLBACK;
+  return fb.story;
 }
 
 function ambientEntryFor(conceptId: string): AmbientSceneEntry {
   const bespoke = AMBIENT_REGISTRY[conceptId];
   if (bespoke) return bespoke;
   const mod = moduleOfConcept(conceptId);
-  if (mod?.id === "robotics")
-    return { Loop: RoboticsAmbient, desc: ROBOTICS_AMBIENT_LABELS, bespoke: false };
-  if (mod?.id === "python")
-    return { Loop: PythonAmbient, desc: PYTHON_AMBIENT_LABELS, bespoke: false };
-  if (mod?.id === "drones")
-    return { Loop: DronesAmbient, desc: DRONES_AMBIENT_LABELS, bespoke: false };
-  return { Loop: NetworkingAmbient, desc: NETWORKING_AMBIENT_LABELS, bespoke: false };
+  const fb = (mod && COURSE_FALLBACKS[mod.id]) || DEFAULT_COURSE_FALLBACK;
+  return fb.ambient;
 }
 
 /* ---------- public registries (complete over all concepts) ---------- */
@@ -83,14 +69,9 @@ export function isBespoke(conceptId: string): boolean {
   return Boolean(SCENE_REGISTRY[conceptId]?.bespoke);
 }
 
-/* ---------- storyboard labels (module-level fallback prose) ---------- */
+/* ---------- storyboard labels (module-level fallback prose, generated map) ---------- */
 
-export const STORYBOARD_LABELS = {
-  networking: NETWORKING_STORY_LABELS,
-  robotics: ROBOTICS_STORY_LABELS,
-  python: PYTHON_STORY_LABELS,
-  drones: DRONES_STORY_LABELS,
-} as const;
+export const STORYBOARD_LABELS = GENERATED_STORYBOARD_LABELS;
 
 /** content record if authored, else a well-formed auto record from the seed */
 export function getContent(conceptId: string): BilingualConcept | undefined {

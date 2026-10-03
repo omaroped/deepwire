@@ -70,7 +70,7 @@ function StepLan({ labels }: { labels: RouterSwitchLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.35 }}>
         <Chip x={300} y={148} label={labels.frameTo} color={CYAN} fontSize={11.5} h={26} />
       </motion.g>
-      <Wire d="M 210 212 C 300 250 380 270 452 292" color={CYAN} width={2.4} flow flowSpeed={2.6} glowClass="dw-glow-net" />
+      <Wire d="M 210 212 C 300 250 380 270 452 292" color={CYAN} width={2.4} flow flowSpeed={2.6} glowClass="dw-glow-networking" />
       <Wire d="M 508 292 C 580 270 660 250 750 212" color={GREEN} width={2.4} flow flowSpeed={2.6} glowClass="dw-glow-green" />
 
       {/* the correct port lights at delivery */}
@@ -236,7 +236,7 @@ function StepGateway({ labels }: { labels: RouterSwitchLabels }) {
       </motion.g>
 
       {/* the actual path: device → gateway → server */}
-      <Wire d="M 182 296 C 280 300 360 300 440 300" color={CYAN} width={2.4} flow flowSpeed={2.6} glowClass="dw-glow-net" />
+      <Wire d="M 182 296 C 280 300 360 300 440 300" color={CYAN} width={2.4} flow flowSpeed={2.6} glowClass="dw-glow-networking" />
       <Wire d="M 522 300 C 620 300 720 300 796 296" color={GREEN} width={2.4} flow flowSpeed={2.6} glowClass="dw-glow-green" />
 
       {/* the routing table */}

@@ -65,3 +65,4 @@ phases:
       - dr-radio-link
       - dr-gcs
       - dr-build-to-fly
+storyboard: drones

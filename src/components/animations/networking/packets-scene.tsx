@@ -126,7 +126,7 @@ function PacketGlyph({
     ? "dw-glow-green"
     : color.includes("violet")
       ? "dw-glow-violet"
-      : "dw-glow-net";
+      : "dw-glow-networking";
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} rx={4} fill="var(--card)" stroke={color} strokeWidth={1.4} className={packetClass} />

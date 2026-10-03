@@ -86,7 +86,7 @@ function StepWhy({ labels }: { labels: PortsLabels }) {
             color={w.color}
             width={2}
             flow
-            flowSpeed={3.2} glowClass="dw-glow-net" />
+            flowSpeed={3.2} glowClass="dw-glow-networking" />
         </motion.g>
       ))}
 
@@ -300,7 +300,7 @@ function StepSocket({ labels }: { labels: PortsLabels }) {
       <SocketGroup x={760} top={252} title={labels.socket} ip="192.168.1.10" port="51234" portColor={AMBER} portTag={labels.ephemeral} tagX={630} />
 
       {/* the message wire + full tuple */}
-      <Wire d="M 300 330 C 400 330 560 330 660 330" color="var(--ink-3)" width={2} flow flowSpeed={4} glowClass="dw-glow-net" />
+      <Wire d="M 300 330 C 400 330 560 330 660 330" color="var(--ink-3)" width={2} flow flowSpeed={4} glowClass="dw-glow-networking" />
       <Chip x={480} y={230} label="93.184.216.34:443 · 192.168.1.10:51234" color="var(--mod-networking)" fontSize={14} h={32} w={430} />
 
       <Note x={330} y={430} w={300} title={labels.socketFormula} lines={[labels.sourceDest]} color="var(--mod-networking)" />

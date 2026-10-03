@@ -96,7 +96,7 @@ function StepRequest({ labels }: { labels: HttpHttpsLabels }) {
 
       <BrowserGlyph x={60} y={210} label={labels.browser} />
       <Device x={830} y={270} kind="server" label={labels.server} color={GREEN} scale={1.4} />
-      <Wire d="M 262 275 L 762 275" color="var(--ink-3)" width={2} flow flowSpeed={3.4} glowClass="dw-glow-net" />
+      <Wire d="M 262 275 L 762 275" color="var(--ink-3)" width={2} flow flowSpeed={3.4} glowClass="dw-glow-networking" />
 
       {/* the request message */}
       <motion.g initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.35, ...EASE }}>

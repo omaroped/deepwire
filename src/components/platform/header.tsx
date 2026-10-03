@@ -13,6 +13,7 @@ import { Menu, Sun, Moon, Languages, Lock, Cpu, Bot, Network, Code2, Plane, X, S
 import { dict as getDict } from "@/lib/i18n/dictionaries";
 import { PauseButton } from "@/components/platform/pause-control";
 import { MODULES, MODULE_IDS, moduleSequence } from "@/content/modules";
+import { GENERATED_COURSES } from "@/generated/manifest";
 import { useLangStore, useThemeStore, useProgressStore, type ModuleId } from "@/stores/platform";
 import { LAB_METAS } from "@/lib/playground/meta";
 import type { LabId } from "@/lib/playground/types";
@@ -188,7 +189,7 @@ export function Header({
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
         {/* logo */}
         <button
-          onClick={() => onModule("networking")}
+          onClick={() => onModule(GENERATED_COURSES[0].id)}
           className="flex shrink-0 items-center gap-2.5"
           aria-label={d.nav.home}
         >

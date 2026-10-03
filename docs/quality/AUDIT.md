@@ -125,7 +125,7 @@ Severity scale: **P0** = learners see it now / blocks scale · **P1** = serious 
 - `Note` measures and wraps correctly, **but grows downward with no knowledge of neighbours** — the source of the recurring "definition card collision" class.
 - No z-order/occlusion model: the robot glyph is drawn *before* the THINK card, so the card covers it.
 - In Arabic mode the camera toolbar mirrors to the bottom-left and **sits on the DWG title block**. The scene itself does not mirror, so the two collide. Both positions are fixed, so this happens on any scene with a title block.
-- Independent catalog result (desktop, 620 states): text-on-text overlaps in **4 states / 3 concepts** (`ports` step 5 AR+EN: port numbers on arrows; `dr-sky-conditions` step 5 EN; `py-lists` step 3 AR). One state with `foreignObject` overflow (`rb-origins` step 3 EN). Text-on-text is mostly under control. **Clipping, occlusion and chrome-over-scene are not measured at all.**
+- Independent catalog result (desktop, 620 states): text-on-text overlaps in **4 states across three concepts** (`ports` step 5 AR+EN: port numbers on arrows; `dr-sky-conditions` step 5 EN; `py-lists` step 3 AR). One state with `foreignObject` overflow (`rb-origins` step 3 EN). Text-on-text is mostly under control. **Clipping, occlusion and chrome-over-scene are not measured at all.**
 
 **Root cause.** There is no layout layer, so every scene is a hand-positioned drawing. Each fix is a numeric nudge that holds for one language at one width.
 
@@ -238,7 +238,7 @@ Environment: production build, Chromium, 1440×900, guided mode, state captured 
 | Metric | Result |
 |---|---|
 | States audited | 620 (62 concepts × 5 steps × AR/EN) — 0 page errors |
-| Text-on-text overlaps | 4 states / 3 concepts: `ports` s5 AR+EN, `dr-sky-conditions` s5 EN, `py-lists` s3 AR |
+| Text-on-text overlaps | 4 states across three concepts: `ports` s5 AR+EN, `dr-sky-conditions` s5 EN, `py-lists` s3 AR |
 | `foreignObject` overflow | 1 state: `rb-origins` s3 EN (all three pillar cards) |
 | Out-of-bounds text | 0 |
 | States with text < 12 px (desktop) | **540 / 620** (<9 px: 12 · 9–10: 74 · 10–11: 386 · 11–12: 68) · min **8.4 px** |

@@ -23,5 +23,13 @@ if ! bash scripts/install-actionlint.sh $([ "$MODE" = "--ci" ] && echo "" || ech
     exit 1
 fi
 
+if [ "$MODE" != "--ci" ] && [ ! -x .tools/bin/actionlint ]; then
+    # lazy local mode: the documented contract is that a flaky network
+    # must not break an offline gates run — the two node lints above run
+    # fatal-on-findings; actionlint syntax runs in CI with --ci.
+    echo "[workflow-lint] SKIP: actionlint binary unavailable offline (CI runs it via --ci)"
+    exit 0
+fi
+
 .tools/bin/actionlint .github/workflows/*.yml
 echo "[workflow-lint] actionlint: clean"

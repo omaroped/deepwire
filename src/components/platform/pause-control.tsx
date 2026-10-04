@@ -33,9 +33,9 @@
 import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import { Pause, Play } from "lucide-react";
-import { useSettingsStore, useLangStore } from "@/stores/platform";
+import { useSettingsStore } from "@/stores/platform";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { dict } from "@/lib/i18n/dictionaries";
+import { useCatalog } from "@/components/platform/catalog-provider";
 
 const PAUSE_SELECTOR = "input, textarea, select, [contenteditable], .monaco-editor";
 
@@ -109,8 +109,11 @@ export function PauseProvider({ children }: { children?: React.ReactNode }) {
 export function PauseButton({ className }: { className?: string }) {
   const paused = useSettingsStore((s) => s.paused);
   const setPaused = useSettingsStore((s) => s.setPaused);
-  const lang = useLangStore((s) => s.lang);
-  const d = dict(lang);
+  /* W3-P3.1-A — UI strings from the provider context instead of the
+     eager dict(lang) shim (keeps en.ts off the layout's initial graph);
+     the old useLangStore subscription here fed ONLY dict() — the
+     context swap re-renders the labels now. */
+  const d = useCatalog().ui;
 
   return (
     <button

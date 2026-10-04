@@ -10,8 +10,13 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type { Lang } from "@/lib/i18n/dictionaries";
-import { getCatalog } from "@/lib/i18n/catalog";
+import { getCatalog, loadEn } from "@/lib/i18n/catalog";
 import { replaceLocaleSegment } from "@/lib/i18n/locale-path";
+
+/* W3-P3.1-A — stale-response guard for the async EN title write: a
+   fast ar→en→ar toggle must not let an in-flight loadEn() overwrite
+   the AR title set synchronously by the newer setLang call. */
+let langTitleSeq = 0;
 
 /* ---------- safe storage wrapper (M13.2) ---------- */
 function safeStorage() {
@@ -103,7 +108,17 @@ export const useLangStore = create<LangState>()(
         if (typeof document !== "undefined") {
           document.documentElement.lang = lang;
           document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-          document.title = getCatalog(lang).ui.meta.title;
+          /* W3-P3.1-A — AR is static (sync write); EN resolves from the
+             lazy catalog chunk. Post-hydration store action — no
+             hydration risk; render-path strings swap via the provider. */
+          const seq = ++langTitleSeq;
+          if (lang === "ar") {
+            document.title = getCatalog("ar").ui.meta.title;
+          } else {
+            void loadEn().then((c) => {
+              if (seq === langTitleSeq) document.title = c.ui.meta.title;
+            });
+          }
           /* Q5.5 — persist the choice for the server: middleware reads
              this cookie when the URL carries no explicit locale, and
              the URL's [locale] segment stays in sync (R8.4). */

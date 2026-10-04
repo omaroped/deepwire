@@ -182,7 +182,19 @@ export function AnalyticsDashboard({ open, onClose }: { open: boolean; onClose: 
   const a = d.analytics;
   const seen = useProgressStore((s) => s.seen);
   const best = useQuizStore((s) => s.best);
-  const analytics = useAnalyticsStore();
+  /* W3-P3.3-C — narrow analytics selectors: the whole-store subscription
+     re-rendered this tree on EVERY analytics write (conceptOpens bumps,
+     tutor counters, the 10s module-seconds tick) even while the dialog
+     rendered null. Only the rendered slices subscribe now; the reset
+     action arrives as a stable reference. No useShallow needed — every
+     selector returns a store field directly (primitive / stable object). */
+  const moduleSeconds = useAnalyticsStore((s) => s.moduleSeconds);
+  const quizAttempts = useAnalyticsStore((s) => s.quizAttempts);
+  const quizPasses = useAnalyticsStore((s) => s.quizPasses);
+  const daily = useAnalyticsStore((s) => s.daily);
+  const tutorAsks = useAnalyticsStore((s) => s.tutorAsks);
+  const tutorSessions = useAnalyticsStore((s) => s.tutorSessions);
+  const resetAnalytics = useAnalyticsStore((s) => s.reset);
   const [resetDone, setResetDone] = useState(false);
 
   /* Esc closes (palette/glossary-safe: those layers are not open together) */
@@ -209,17 +221,17 @@ export function AnalyticsDashboard({ open, onClose }: { open: boolean; onClose: 
 
   /* ---------- all derived values computed BEFORE JSX (SWC law) ---------- */
   const totals = useMemo(() => {
-    const mins = totalMinutes(analytics.moduleSeconds);
-    const { attempts, passes } = quizTotals(analytics.quizAttempts, analytics.quizPasses);
+    const mins = totalMinutes(moduleSeconds);
+    const { attempts, passes } = quizTotals(quizAttempts, quizPasses);
     return { mins, attempts, passes };
-  }, [analytics.moduleSeconds, analytics.quizAttempts, analytics.quizPasses]);
+  }, [moduleSeconds, quizAttempts, quizPasses]);
 
   const moduleRows = useMemo(() => {
     return MODULE_IDS.map((m: ModuleId) => {
       const ids = moduleSequence(m);
       let n = 0;
       for (const id of ids) if (seen[id]) n++;
-      const seconds = analytics.moduleSeconds[m] ?? 0;
+      const seconds = moduleSeconds[m] ?? 0;
       return {
         id: m,
         title: MODULES[m][lang === "ar" ? "title" : "titleEn"],
@@ -229,7 +241,7 @@ export function AnalyticsDashboard({ open, onClose }: { open: boolean; onClose: 
         minutes: Math.round(seconds / 60),
       };
     });
-  }, [lang, seen, analytics.moduleSeconds]);
+  }, [lang, seen, moduleSeconds]);
 
   const maxMinutes = useMemo(() => Math.max(...moduleRows.map((r) => r.minutes)), [moduleRows]);
 
@@ -240,22 +252,22 @@ export function AnalyticsDashboard({ open, onClose }: { open: boolean; onClose: 
       let attempts = 0;
       let passes = 0;
       for (const id of ids) {
-        attempts += analytics.quizAttempts[id] ?? 0;
-        passes += analytics.quizPasses[id] ?? 0;
+        attempts += quizAttempts[id] ?? 0;
+        passes += quizPasses[id] ?? 0;
       }
       return { id: m, attempts, passes };
     });
-  }, [analytics.quizAttempts, analytics.quizPasses]);
+  }, [quizAttempts, quizPasses]);
 
   const days = useMemo(() => lastNDays(14), []);
-  const activity = useMemo(() => minutesForDays(analytics.daily, days), [analytics.daily, days]);
+  const activity = useMemo(() => minutesForDays(daily, days), [daily, days]);
   const todayMinutes = activity[activity.length - 1] ?? 0;
 
   const conceptsSeen = moduleRows.reduce((acc, r) => acc + r.seen, 0);
   const conceptsTotal = moduleRows.reduce((acc, r) => acc + r.total, 0);
   const passRate = totals.attempts > 0 ? Math.round((totals.passes / totals.attempts) * 100) : null;
   const hasAnyData =
-    conceptsSeen > 0 || totals.attempts > 0 || totals.mins > 0 || analytics.tutorAsks > 0;
+    conceptsSeen > 0 || totals.attempts > 0 || totals.mins > 0 || tutorAsks > 0;
   const passRateText = passRate === null ? "—" : `${passRate}%`;
   /* single token — never wraps (M95 VLM fix: "4min 0min" stacked badly) */
   const timeText = `${totals.mins} ${a.minutesShort}`;
@@ -327,8 +339,8 @@ export function AnalyticsDashboard({ open, onClose }: { open: boolean; onClose: 
               <StatCard
                 icon={<GraduationCap className="h-4.5 w-4.5" aria-hidden="true" />}
                 label={a.statTutor}
-                value={String(analytics.tutorAsks)}
-                hint={`${analytics.tutorSessions} ${a.tutorSessions}`}
+                value={String(tutorAsks)}
+                hint={`${tutorSessions} ${a.tutorSessions}`}
                 accent="var(--accent)"
               />
             </div>
@@ -402,12 +414,12 @@ export function AnalyticsDashboard({ open, onClose }: { open: boolean; onClose: 
               <SectionCard title={a.tutorTitle} hint={a.tutorHint}>
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="rounded-xl bg-[var(--panel)] px-4 py-2.5 text-sm text-[var(--ink-2)]">
-                    <span dir="ltr" className="font-serif text-xl font-bold text-[var(--ink)]">{analytics.tutorAsks}</span>
+                    <span dir="ltr" className="font-serif text-xl font-bold text-[var(--ink)]">{tutorAsks}</span>
                     <span className="mx-1.5">·</span>
                     {a.statTutor}
                   </span>
                   <span className="rounded-xl bg-[var(--panel)] px-4 py-2.5 text-sm text-[var(--ink-2)]">
-                    <span dir="ltr" className="font-serif text-xl font-bold text-[var(--ink)]">{analytics.tutorSessions}</span>
+                    <span dir="ltr" className="font-serif text-xl font-bold text-[var(--ink)]">{tutorSessions}</span>
                     <span className="mx-1.5">·</span>
                     {a.tutorSessions}
                   </span>
@@ -447,7 +459,7 @@ export function AnalyticsDashboard({ open, onClose }: { open: boolean; onClose: 
           </p>
           <button
             onClick={() => {
-              analytics.reset();
+              resetAnalytics();
               useProgressStore.getState().reset();
               setResetDone(true);
               window.setTimeout(() => setResetDone(false), 1600);

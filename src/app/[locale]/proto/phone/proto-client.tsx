@@ -17,7 +17,7 @@ import { PyListsScene } from "@/components/animations/python/py-lists-scene";
 import { PY_LISTS_SCENE_LABELS } from "@/components/animations/python/py-lists-labels";
 import { pyLists } from "@/content/python/py-lists";
 import { LayoutSpecimenScene } from "@/components/animations/layout/layout-specimen";
-import { getCatalog } from "@/lib/i18n/catalog";
+import { ar, loadEn, type Catalog } from "@/lib/i18n/catalog";
 import type { Rect } from "@/components/animations/layout";
 
 /* authored per-step active regions for py-lists (stage units) —
@@ -58,8 +58,24 @@ export default function ProtoPhoneClient() {
   const focusRect = FOCUS[step] ? FOCUS[step] : FOCUS[0];
   const dir = lang === "ar" ? "rtl" : "ltr";
 
-  /* Q5.3 (ADR-0015): prototype copy from the catalog — ui.proto */
-  const copy = getCatalog(lang).ui.proto;
+  /* Q5.3 (ADR-0015): prototype copy from the catalog — ui.proto.
+     W3-P3.1-A: this review shell's lang is a LOCAL ?lang toggle,
+     independent of the URL [locale] and the lang store — the provider
+     context does not apply. AR serves statically; EN resolves from the
+     lazy catalog chunk (one transient AR first frame on ?lang=en deep
+     links, same mount order as the pre-split query-param sync). */
+  const [enCatalog, setEnCatalog] = useState<Catalog | null>(null);
+  useEffect(() => {
+    if (lang !== "en" || enCatalog) return;
+    let live = true;
+    void loadEn().then((c) => {
+      if (live) setEnCatalog(c);
+    });
+    return () => {
+      live = false;
+    };
+  }, [lang, enCatalog]);
+  const copy = (lang === "ar" || !enCatalog ? ar : enCatalog).ui.proto;
 
   return (
     <main className="mx-auto max-w-[430px] px-3 pb-16 pt-6" dir={dir} lang={lang}>

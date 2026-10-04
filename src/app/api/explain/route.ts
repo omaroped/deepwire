@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import ZAI from "z-ai-web-dev-sdk";
 import { getContentRecord } from "@/content";
-import { getCatalog } from "@/lib/i18n/catalog";
+import { getCatalog } from "@/lib/i18n/catalog/server";
 import { moduleOfConcept } from "@/content/modules";
 import type { ExplainRequestBody, ExplainResponseBody, TutorTurn } from "@/lib/tutor/types";
 import { hit, overBudget, recordSpend } from "@/lib/api-guard";

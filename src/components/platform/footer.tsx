@@ -10,12 +10,15 @@
    ============================================================ */
 
 import React from "react";
-import { dict as getDict } from "@/lib/i18n/dictionaries";
+import { useCatalog } from "@/components/platform/catalog-provider";
 import { useLangStore } from "@/stores/platform";
 
 export function Footer() {
+  /* W3-P3.1-A — UI strings from the provider context instead of the
+     eager dict(lang) shim (keeps en.ts off the /ar initial graph).
+     lang stays subscribed only for parity with the pre-split chrome. */
   const lang = useLangStore((s) => s.lang);
-  const d = getDict(lang);
+  const d = useCatalog().ui;
   return (
     <footer className="mt-auto border-t border-[var(--hairline)] bg-[var(--panel)]">
       <div className="mx-auto grid w-full max-w-6xl justify-items-center gap-3 px-4 py-8 text-center sm:px-6">

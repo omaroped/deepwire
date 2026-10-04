@@ -6,7 +6,8 @@ import { SwRegister } from "@/components/platform/sw-register";
 import { DiagnosticsCapture } from "@/components/platform/diagnostics-capture";
 import { TermsBanner } from "@/components/platform/terms-banner";
 import { PauseProvider } from "@/components/platform/pause-control";
-import { getCatalog } from "@/lib/i18n/catalog";
+import { getCatalog } from "@/lib/i18n/catalog/server";
+import { CatalogProvider } from "@/components/platform/catalog-provider";
 import { DEFAULT_LOCALE, dirOf, isLocale, localePath, OG_LOCALE, LOCALES, type Locale } from "@/lib/i18n/locale-path";
 import { LocaleSync } from "./locale-sync";
 
@@ -17,6 +18,13 @@ import { LocaleSync } from "./locale-sync";
    localized metadata/OG from the i18n catalog. The lang store
    (client) becomes a mirror of the URL via <LocaleSync>.
    Exactly "ar" | "en" — anything else 404s.
+   -----------------------------------------------------------
+   W3-P3.1-A — the catalog comes from the SERVER entry (sync-
+   correct for both locales) and the whole locale subtree is
+   wrapped in <CatalogProvider locale>: render-path client
+   components read strings via useCatalog() instead of the
+   eager dict(lang)/getCatalog(lang) modules, so the /ar
+   initial JS no longer ships the EN mirror (S129 budget).
    ============================================================ */
 
 export function generateStaticParams() {
@@ -213,11 +221,13 @@ export default async function LocaleLayout({
         className={`${tajawal.variable} ${plexArabic.variable} ${plexSans.variable} ${jetbrainsMono.variable} antialiased bg-bg text-ink font-sans`}
       >
         <PauseProvider>
-          {children}
-          <LocaleSync locale={locale} />
-          <SwRegister />
-          <DiagnosticsCapture />
-          <TermsBanner />
+          <CatalogProvider locale={locale}>
+            {children}
+            <LocaleSync locale={locale} />
+            <SwRegister />
+            <DiagnosticsCapture />
+            <TermsBanner />
+          </CatalogProvider>
         </PauseProvider>
       </body>
     </html>

@@ -10,7 +10,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Menu, Sun, Moon, Languages, Lock, Cpu, Bot, Network, Code2, Plane, X, Search, BookOpenText, FlaskConical, ChevronDown, BarChart3 } from "lucide-react";
-import { dict as getDict } from "@/lib/i18n/dictionaries";
+import { useCatalog } from "@/components/platform/catalog-provider";
 import { PauseButton } from "@/components/platform/pause-control";
 import { MODULES, MODULE_IDS, moduleSequence } from "@/content/modules";
 import { GENERATED_COURSES } from "@/generated/manifest";
@@ -134,7 +134,10 @@ export function Header({
   const theme = useThemeStore((s) => s.theme);
   const toggleTheme = useThemeStore((s) => s.toggle);
   const seen = useProgressStore((s) => s.seen);
-  const d = getDict(lang);
+  /* W3-P3.1-A — UI strings from the provider context instead of the
+     eager dict(lang) shim (keeps en.ts off the /ar initial graph);
+     `lang` remains the bilingual content-pick source (ADR-0015 D3). */
+  const d = useCatalog().ui;
   const [drawer, setDrawer] = useState(false);
   const closeDrawer = useCallback(() => setDrawer(false), []);
   /* P04-B1 — the drawer declared aria-modal with no trap and no Esc

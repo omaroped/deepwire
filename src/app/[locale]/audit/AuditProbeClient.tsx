@@ -21,7 +21,7 @@
      via popstate let the runner audit many states per page).
    ============================================================ */
 
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { MotionGlobalConfig } from "framer-motion";
 import { getGuidedScene, getAmbientScene, getContent } from "@/components/animations/registry";
@@ -29,7 +29,7 @@ import { LabComponent } from "@/components/playground/registry";
 import { TutorPanel } from "@/components/concept/tutor-panel";
 import { isLabId } from "@/lib/playground/types";
 import { useLangStore, useThemeStore } from "@/stores/platform";
-import { getCatalog } from "@/lib/i18n/catalog";
+import { ar, loadEn, type Catalog } from "@/lib/i18n/catalog";
 
 /* S163 triage (CI run-3) — capture-only determinism:
    framer-motion drives delayed entrance tweens on its rAF clock —
@@ -90,6 +90,26 @@ function AuditProbe() {
   const setLang = useLangStore((s) => s.setLang);
   const setTheme = useThemeStore((s) => s.setTheme);
 
+  /* W3-P3.1-A — the probe's lang is a QUERY param (runner-driven), not
+     the URL [locale] nor the lang store, so the provider context does
+     not apply. AR serves statically; EN resolves from the lazy catalog
+     chunk (loadEn), and the __AUDIT_MOUNTED announce below is held
+     until the fixture catalog matches ?lang (capture determinism, S163
+     law) — the runner therefore never screenshots a half-swapped lang. */
+  const [enCatalog, setEnCatalog] = useState<Catalog | null>(null);
+  const catalog = lang === "ar" || !enCatalog ? ar : enCatalog;
+  const catalogReady = lang === "ar" || enCatalog !== null;
+  useEffect(() => {
+    if (lang !== "en" || enCatalog) return;
+    let live = true;
+    void loadEn().then((c) => {
+      if (live) setEnCatalog(c);
+    });
+    return () => {
+      live = false;
+    };
+  }, [lang, enCatalog]);
+
   /* mirror the app shell's lang/theme onto <html> (font + dir parity) */
   useEffect(() => {
     setLang(lang as "ar" | "en");
@@ -100,6 +120,7 @@ function AuditProbe() {
      re-arms on every state change (popstate navigation) */
   const armKey = `${labId ?? "scene"}:${conceptId}:${mode}:${step}:${stepT}:${labState}:${labPhase}:${lang}`;
   useEffect(() => {
+    if (!catalogReady) return; /* EN fixtures still loading — hold the announce */
     const w = window as unknown as Record<string, unknown>;
     w.__AUDIT_MOUNTED = false;
     const raf = requestAnimationFrame(() => {
@@ -109,7 +130,7 @@ function AuditProbe() {
         : { conceptId, lang, mode, step, stepT, steps: stepCount };
     });
     return () => cancelAnimationFrame(raf);
-  }, [armKey, conceptId, lang, mode, step, stepT, stepCount, labId, labState, labPhase]);
+  }, [armKey, conceptId, lang, mode, step, stepT, stepCount, labId, labState, labPhase, catalogReady]);
 
   const sceneLabels = useMemo(
     () => (guided ? (guided.labels[lang as "ar" | "en"] as Record<string, string>) : {}),
@@ -134,7 +155,7 @@ function AuditProbe() {
      state 1 = full exchange with a long grounded answer ---------- */
   if (labId === "tutor") {
     /* Q5.3 (ADR-0015): canned tutor fixtures from the catalog — ui.auditProbe */
-    const probe = getCatalog(lang).ui.auditProbe;
+    const probe = catalog.ui.auditProbe;
     const canned =
       labState === 0
         ? []

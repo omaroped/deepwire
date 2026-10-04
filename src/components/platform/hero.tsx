@@ -8,8 +8,8 @@
 
 import React, { Suspense, useEffect, useRef, useState } from "react";
 import { ArrowDown, Compass } from "lucide-react";
-import { dict as getDict } from "@/lib/i18n/dictionaries";
 import { t } from "@/lib/i18n/catalog";
+import { useCatalog } from "@/components/platform/catalog-provider";
 import { MODULES, moduleSequence } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { useLangStore, useSettingsStore, type ModuleId } from "@/stores/platform";
@@ -100,7 +100,12 @@ function LiveTerminal({ titles, label }: { titles: string[]; label: string }) {
 
 export function Hero({ moduleId, onStart }: { moduleId: ModuleId; onStart: () => void }) {
   const lang = useLangStore((s) => s.lang);
-  const d = getDict(lang);
+  /* W3-P3.1-A — UI strings from the provider context (URL-locale catalog,
+     store-aware on post-hydration toggles) instead of the eager
+     dict(lang) shim — this is what empties the dictionaries shim (and
+     en.ts with it) out of the /ar initial graph. `lang` stays the
+     content-pick source for bilingual ternaries (ADR-0015 D3). */
+  const d = useCatalog().ui;
   const mod = MODULES[moduleId];
 
   /* Q5.3: plain compute — the react-compiler could not preserve this memo

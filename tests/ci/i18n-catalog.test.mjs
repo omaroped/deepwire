@@ -10,9 +10,16 @@
  *     placeholders preserved, no vars → template as-is.
  *  5. Legacy shim compat: dict()/DICTS return the ui slice and
  *     common chrome keys are non-empty in both languages.
+ * W3-P3.1-A — client/server split: the client-safe index ships AR
+ * eagerly and serves EN lazily (loadEn), so its sync getCatalog('en')
+ * legitimately returns AR pre-load. Tests import BOTH entries — the
+ * always-correct sync getCatalog('en') lives on catalog/server (this
+ * file is a plain node process; importing both is free). All 18
+ * assertions keep their names and count.
  * Run: bun tests/ci/i18n-catalog.test.mjs
  */
-import { ar, en, getCatalog, t } from "../../src/lib/i18n/catalog";
+import { ar, getCatalog, t } from "../../src/lib/i18n/catalog";
+import { en, getCatalog as getServerCatalog } from "../../src/lib/i18n/catalog/server";
 import { dict, DICTS } from "../../src/lib/i18n/dictionaries";
 
 let failures = 0;
@@ -49,7 +56,7 @@ expect("catalog has ui namespace with chrome keys", typeof ar.ui.common.start ==
 expect("catalog has course namespace (filled by Q5.2b-e)", typeof ar.course === "object");
 expect("catalog has concept namespace (filled by Q5.2b-e)", typeof ar.concept === "object");
 expect("getCatalog('ar') returns the AR source", getCatalog("ar") === ar);
-expect("getCatalog('en') returns the EN mirror", getCatalog("en") === en);
+expect("getCatalog('en') returns the EN mirror", getServerCatalog("en") === en);
 
 // 3 — dir law
 expect("ar dir is rtl", ar.ui.dir === "rtl");

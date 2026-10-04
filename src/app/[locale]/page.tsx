@@ -26,7 +26,7 @@ import { Footer } from "@/components/platform/footer";
 import { useLangStore, useSettingsStore, type ModuleId } from "@/stores/platform";
 import { courseOfConcept, MODULE_IDS } from "@/content/modules";
 import { isLabId, type LabId } from "@/lib/playground/types";
-import { getCatalog } from "@/lib/i18n/catalog";
+import { useCatalog } from "@/components/platform/catalog-provider";
 import { GENERATED_COURSES } from "@/generated/manifest";
 import { labMeta } from "@/lib/playground/meta";
 import { localeConceptPath } from "@/lib/i18n/locale-path";
@@ -127,6 +127,10 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
   const [route, push] = useUrlRoute(initialModule);
   const router = useRouter();
   const lang = useLangStore((s) => s.lang);
+  /* W3-P3.1-A — strings come from the provider context (URL-locale
+     catalog, store-aware on post-hydration toggles), never from the
+     eager getCatalog module — that is what keeps en.ts off /ar. */
+  const catalog = useCatalog();
 
   /* M28/M29 — palette & glossary surface state */
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -204,10 +208,13 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
   /* ---------- progress: the overlay marks concepts seen (M27);
      the landing has no concept state since Q5.6 ---------- */
 
-  /* language-aware document metadata (M18.3) — title from the catalog (ADR-0015) */
+  /* language-aware document metadata (M18.3) — title from the catalog (ADR-0015).
+     W3-P3.1-A: keyed on the context catalog — it follows the URL locale
+     and swaps when the provider resolves a post-hydration lang flip
+     (setLang also writes the title; both paths converge). */
   useEffect(() => {
-    document.title = getCatalog(lang).ui.meta.title;
-  }, [lang]);
+    document.title = catalog.ui.meta.title;
+  }, [catalog]);
 
   /* W1-P1.1-B — mount the (render-null) analytics tracker after first
      idle so its chunk is off the critical path. 1.2s deadline keeps the

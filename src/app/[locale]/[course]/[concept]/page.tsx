@@ -7,7 +7,7 @@ import { CONCEPT_SEEDS } from "@/content/seeds";
 import Page from "../../page";
 import { ConceptPlayer } from "./concept-player";
 import { PAGE_TEXTS } from "./page-texts";
-import { getCatalog } from "@/lib/i18n/catalog";
+import { getCatalog } from "@/lib/i18n/catalog/server";
 import {
   DEFAULT_LOCALE,
   dirOf,
@@ -29,6 +29,8 @@ import {
    (ConceptPlayer — ?step=n deep links, replaceState sync).
    The [course] segment must match the catalog's module for the
    concept — anything else is a 404 (dynamicParams=false).
+   W3-P3.1-A: server component → the catalog comes from the
+   always-correct catalog/server entry, never the client index.
    ============================================================ */
 
 interface ConceptPageProps {

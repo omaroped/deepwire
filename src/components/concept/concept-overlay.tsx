@@ -47,7 +47,17 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
   const d = useMemo(() => getDict(lang), [lang]);
   const markSeen = useProgressStore((s) => s.markSeen);
   const seen = useProgressStore((s) => s.seen);
-  const settings = useSettingsStore();
+  /* W3-P3.3-C — narrow settings selectors: the whole-store subscription
+     re-rendered the overlay on EVERY settings write (palette
+     keyboardShortcuts toggles, camera-hint dismissals, default-mode/speed
+     changes). Each field subscribes alone; `paused` keeps its own line —
+     it drives MotionConfig and must re-render. */
+  const defaultMode = useSettingsStore((s) => s.defaultMode);
+  const defaultSpeed = useSettingsStore((s) => s.defaultSpeed);
+  const cameraHintDismissed = useSettingsStore((s) => s.cameraHintDismissed);
+  const tiltHintDismissed = useSettingsStore((s) => s.tiltHintDismissed);
+  const dismissCameraHint = useSettingsStore((s) => s.dismissCameraHint);
+  const dismissTiltHint = useSettingsStore((s) => s.dismissTiltHint);
   const paused = useSettingsStore((s) => s.paused);
   const recordBest = useQuizStore((s) => s.recordBest);
   const best = useQuizStore((s) => s.best[conceptId]);
@@ -64,14 +74,14 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
   const conceptModule = moduleOfConcept(conceptId);
   const seed = CONCEPT_SEEDS[conceptId];
 
-  const [mode, setMode] = useState<"guided" | "loop">(initialMode ?? settings.defaultMode);
+  const [mode, setMode] = useState<"guided" | "loop">(initialMode ?? defaultMode);
   const [tutorOpen, setTutorOpen] = useState(false);
   const steps = useMemo(
     () => (content ? content.steps[lang] : []),
     [content, lang]
   );
 
-  const player = usePlayer(steps, { autoAdvance: true, defaultSpeed: settings.defaultSpeed });
+  const player = usePlayer(steps, { autoAdvance: true, defaultSpeed });
 
   /* deep-link initial step — only once the lazy steps exist */
   useEffect(() => {
@@ -326,10 +336,10 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
             hintPanTouch={d.concept.hintPanTouch}
             hintTilt={d.concept.hintTilt}
             a11y={{ zoomIn: d.common.zoomIn, zoomOut: d.common.zoomOut, reset: d.common.reset, tilt: d.common.tilt }}
-            hintDismissed={settings.cameraHintDismissed}
-            tiltHintDismissed={settings.tiltHintDismissed}
-            onHintDismiss={settings.dismissCameraHint}
-            onTiltHintDismiss={settings.dismissTiltHint}
+            hintDismissed={cameraHintDismissed}
+            tiltHintDismissed={tiltHintDismissed}
+            onHintDismiss={dismissCameraHint}
+            onTiltHintDismiss={dismissTiltHint}
             focus={focusRect}
           >
             {mode === "guided" && guided ? (

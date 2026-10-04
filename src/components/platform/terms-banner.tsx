@@ -17,7 +17,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLangStore } from "@/stores/platform";
-import { dict } from "@/lib/i18n/dictionaries";
+import { useCatalog } from "@/components/platform/catalog-provider";
 
 const TERMS_KEY = "deepwire-terms-v1";
 
@@ -32,7 +32,10 @@ type TermsStore = { version: string; hash: string; acceptedAt: string };
 export function TermsBanner() {
   const [visible, setVisible] = useState(false);
   const lang = useLangStore((s) => s.lang);
-  const d = dict(lang);
+  /* W3-P3.1-A — UI strings from the provider context instead of the
+     eager dict(lang) shim (keeps en.ts off the layout's initial graph);
+     `lang` still drives the banner's dir (kept for SSR parity). */
+  const d = useCatalog().ui;
   /* P04-B1 — measured reserve (inventory #133): the fixed bar used to
      paint OVER whatever sat at the viewport bottom (VLM labs-en-full:
      it covered the first content card; on the landing it covers the

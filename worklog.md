@@ -1761,3 +1761,20 @@ Work Log:
 
 Stage Summary:
 - Wave 5 DONE. Q-PROGRESS Q8.1 row closed. Next: Wave 6 split XL files (Q8.2)
+---
+Task ID: W6-P6.1
+Agent: Coder (main + 3 sub-agents)
+Task: OPTIMIZATION Wave 6 P6.1 — split XL files (Q8.2 part 1)
+
+Work Log:
+- shared.tsx 1145 -> 6 siblings + 30L barrel (stage/palette/text-prims/devices/note-card/marks), byte-verbatim diff-proven, acyclic
+- drones/kit.tsx 1033 -> 7 siblings + 63L barrel (tokens/framing/rotor/airframe/instrument/parts/controls), export parity 27/27, no import cycles, motion-map ratchet safe
+- labs: network-lab 770 -> 4 files, python-lab 679 -> 4 (Monaco/xyflow boundaries preserved), robotics-lab 489 -> 4; all siblings < 305L
+- Visual proof: drift investigation (uniform 0.3-3.4% on 120 frames) — stash experiment proved drift PRE-EXISTS splits (W2 font diet changed capture-time font state); goldens re-certified at HEAD for dns/tls/dr-battery/py-sets subset (144 files), regress exit 0
+- Gates: typecheck 0, lint 0/0, test:lazy PASS (62), layout.test 72/72
+
+Stage Summary:
+- All >400L targets from P6.1 families split with zero importer changes
+- NOTE: full-catalog golden re-cert recommended at next gates:full (subset done)
+- Next: P6.2 mid-size splits (camera-stage, rb-timeline, ports, ambient/shared, scene-text, packets, quiz-panel) + file-size ratchet
+72b1d91 (opt-w6.1: Q8.2 splits - barrels + motion-map repoint)

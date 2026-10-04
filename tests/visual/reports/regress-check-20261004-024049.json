@@ -1,0 +1,1260 @@
+{
+  "generatedAt": "2026-10-04T02:40:49.519Z",
+  "mode": "regress",
+  "baseUrl": "http://localhost:3100",
+  "pinned": true,
+  "selection": {
+    "module": null,
+    "only": [
+      "dns",
+      "tls",
+      "dr-battery",
+      "py-sets"
+    ],
+    "concepts": 4
+  },
+  "frames": 144,
+  "pass": 24,
+  "drift": 120,
+  "promoted": 0,
+  "triptych": {
+    "emitted": true,
+    "dir": "tests/visual/diffs/triptychs",
+    "frames": [
+      "dns/ar/paper/guided-0",
+      "dns/ar/paper/guided-1",
+      "dns/ar/paper/guided-2",
+      "dns/ar/paper/guided-3",
+      "dns/ar/paper/guided-4",
+      "dns/ar/paper/loop-2",
+      "dns/ar/paper/loop-3",
+      "dns/ar/terminal/guided-0",
+      "dns/ar/terminal/guided-1",
+      "dns/ar/terminal/guided-2",
+      "dns/ar/terminal/guided-3",
+      "dns/ar/terminal/guided-4",
+      "dns/ar/terminal/loop-2",
+      "dns/ar/terminal/loop-3",
+      "dns/en/paper/guided-0",
+      "dns/en/paper/guided-1",
+      "dns/en/paper/guided-2",
+      "dns/en/paper/guided-3",
+      "dns/en/paper/guided-4",
+      "dns/en/paper/loop-2",
+      "dns/en/paper/loop-3",
+      "dns/en/terminal/guided-0",
+      "dns/en/terminal/guided-1",
+      "dns/en/terminal/guided-2",
+      "dns/en/terminal/guided-3",
+      "dns/en/terminal/guided-4",
+      "dns/en/terminal/loop-2",
+      "dns/en/terminal/loop-3",
+      "tls/ar/paper/guided-0",
+      "tls/ar/paper/guided-1",
+      "tls/ar/paper/guided-2",
+      "tls/ar/paper/guided-3",
+      "tls/ar/paper/guided-4",
+      "tls/ar/paper/loop-0",
+      "tls/ar/paper/loop-1",
+      "tls/ar/paper/loop-2",
+      "tls/ar/paper/loop-3",
+      "tls/ar/terminal/guided-0",
+      "tls/ar/terminal/guided-1",
+      "tls/ar/terminal/guided-2",
+      "tls/ar/terminal/guided-3",
+      "tls/ar/terminal/guided-4",
+      "tls/ar/terminal/loop-0",
+      "tls/ar/terminal/loop-1",
+      "tls/ar/terminal/loop-2",
+      "tls/ar/terminal/loop-3",
+      "tls/en/paper/guided-0",
+      "tls/en/paper/guided-1",
+      "tls/en/paper/guided-2",
+      "tls/en/paper/guided-3",
+      "tls/en/paper/guided-4",
+      "tls/en/paper/loop-0",
+      "tls/en/paper/loop-1",
+      "tls/en/paper/loop-2",
+      "tls/en/paper/loop-3",
+      "tls/en/terminal/guided-0",
+      "tls/en/terminal/guided-1",
+      "tls/en/terminal/guided-2",
+      "tls/en/terminal/guided-3",
+      "tls/en/terminal/guided-4",
+      "tls/en/terminal/loop-0",
+      "tls/en/terminal/loop-1",
+      "tls/en/terminal/loop-2",
+      "tls/en/terminal/loop-3",
+      "dr-battery/ar/paper/guided-0",
+      "dr-battery/ar/paper/guided-1",
+      "dr-battery/ar/paper/guided-2",
+      "dr-battery/ar/paper/guided-3",
+      "dr-battery/ar/paper/guided-4",
+      "dr-battery/ar/paper/loop-0",
+      "dr-battery/ar/paper/loop-1",
+      "dr-battery/ar/paper/loop-2",
+      "dr-battery/ar/paper/loop-3",
+      "dr-battery/ar/terminal/guided-0",
+      "dr-battery/ar/terminal/guided-1",
+      "dr-battery/ar/terminal/guided-2",
+      "dr-battery/ar/terminal/guided-3",
+      "dr-battery/ar/terminal/guided-4",
+      "dr-battery/ar/terminal/loop-0",
+      "dr-battery/ar/terminal/loop-1",
+      "dr-battery/ar/terminal/loop-2",
+      "dr-battery/ar/terminal/loop-3",
+      "dr-battery/en/paper/guided-0",
+      "dr-battery/en/paper/guided-1",
+      "dr-battery/en/paper/guided-2",
+      "dr-battery/en/paper/guided-3",
+      "dr-battery/en/paper/guided-4",
+      "dr-battery/en/paper/loop-0",
+      "dr-battery/en/paper/loop-1",
+      "dr-battery/en/paper/loop-2",
+      "dr-battery/en/paper/loop-3",
+      "dr-battery/en/terminal/guided-0",
+      "dr-battery/en/terminal/guided-1",
+      "dr-battery/en/terminal/guided-2",
+      "dr-battery/en/terminal/guided-3",
+      "dr-battery/en/terminal/guided-4",
+      "dr-battery/en/terminal/loop-0",
+      "dr-battery/en/terminal/loop-1",
+      "dr-battery/en/terminal/loop-2",
+      "dr-battery/en/terminal/loop-3",
+      "py-sets/ar/paper/guided-0",
+      "py-sets/ar/paper/guided-1",
+      "py-sets/ar/paper/guided-2",
+      "py-sets/ar/paper/guided-3",
+      "py-sets/ar/paper/guided-4",
+      "py-sets/ar/terminal/guided-0",
+      "py-sets/ar/terminal/guided-1",
+      "py-sets/ar/terminal/guided-2",
+      "py-sets/ar/terminal/guided-3",
+      "py-sets/ar/terminal/guided-4",
+      "py-sets/en/paper/guided-0",
+      "py-sets/en/paper/guided-1",
+      "py-sets/en/paper/guided-2",
+      "py-sets/en/paper/guided-3",
+      "py-sets/en/paper/guided-4",
+      "py-sets/en/terminal/guided-0",
+      "py-sets/en/terminal/guided-1",
+      "py-sets/en/terminal/guided-2",
+      "py-sets/en/terminal/guided-3",
+      "py-sets/en/terminal/guided-4"
+    ]
+  },
+  "missingGolden": 0,
+  "missingCurrent": 0,
+  "sizeDrift": 0,
+  "pixelThreshold": 0.1,
+  "noiseFloor": 0.0015,
+  "maxPassRatio": 0.0013348765432098766,
+  "ratios": {
+    "dns/ar/paper/guided-0": 0.012405,
+    "dns/ar/paper/guided-1": 0.01234,
+    "dns/ar/paper/guided-2": 0.013113,
+    "dns/ar/paper/guided-3": 0.01282,
+    "dns/ar/paper/guided-4": 0.011736,
+    "dns/ar/paper/loop-0": 0.001296,
+    "dns/ar/paper/loop-1": 0.001296,
+    "dns/ar/paper/loop-2": 0.003256,
+    "dns/ar/paper/loop-3": 0.003603,
+    "dns/ar/terminal/guided-0": 0.011053,
+    "dns/ar/terminal/guided-1": 0.011273,
+    "dns/ar/terminal/guided-2": 0.011981,
+    "dns/ar/terminal/guided-3": 0.011404,
+    "dns/ar/terminal/guided-4": 0.010206,
+    "dns/ar/terminal/loop-0": 0.001335,
+    "dns/ar/terminal/loop-1": 0.001335,
+    "dns/ar/terminal/loop-2": 0.003395,
+    "dns/ar/terminal/loop-3": 0.003634,
+    "dns/en/paper/guided-0": 0.016184,
+    "dns/en/paper/guided-1": 0.01543,
+    "dns/en/paper/guided-2": 0.017498,
+    "dns/en/paper/guided-3": 0.015802,
+    "dns/en/paper/guided-4": 0.014253,
+    "dns/en/paper/loop-0": 0.001296,
+    "dns/en/paper/loop-1": 0.001296,
+    "dns/en/paper/loop-2": 0.003256,
+    "dns/en/paper/loop-3": 0.003603,
+    "dns/en/terminal/guided-0": 0.014313,
+    "dns/en/terminal/guided-1": 0.013708,
+    "dns/en/terminal/guided-2": 0.017135,
+    "dns/en/terminal/guided-3": 0.014248,
+    "dns/en/terminal/guided-4": 0.012639,
+    "dns/en/terminal/loop-0": 0.001335,
+    "dns/en/terminal/loop-1": 0.001335,
+    "dns/en/terminal/loop-2": 0.003395,
+    "dns/en/terminal/loop-3": 0.003634,
+    "tls/ar/paper/guided-0": 0.007452,
+    "tls/ar/paper/guided-1": 0.010999,
+    "tls/ar/paper/guided-2": 0.012141,
+    "tls/ar/paper/guided-3": 0.012014,
+    "tls/ar/paper/guided-4": 0.008019,
+    "tls/ar/paper/loop-0": 0.009352,
+    "tls/ar/paper/loop-1": 0.009352,
+    "tls/ar/paper/loop-2": 0.009352,
+    "tls/ar/paper/loop-3": 0.009352,
+    "tls/ar/terminal/guided-0": 0.006115,
+    "tls/ar/terminal/guided-1": 0.009668,
+    "tls/ar/terminal/guided-2": 0.010077,
+    "tls/ar/terminal/guided-3": 0.008997,
+    "tls/ar/terminal/guided-4": 0.006686,
+    "tls/ar/terminal/loop-0": 0.009606,
+    "tls/ar/terminal/loop-1": 0.009606,
+    "tls/ar/terminal/loop-2": 0.009606,
+    "tls/ar/terminal/loop-3": 0.009606,
+    "tls/en/paper/guided-0": 0.011169,
+    "tls/en/paper/guided-1": 0.015903,
+    "tls/en/paper/guided-2": 0.015635,
+    "tls/en/paper/guided-3": 0.016462,
+    "tls/en/paper/guided-4": 0.011725,
+    "tls/en/paper/loop-0": 0.009352,
+    "tls/en/paper/loop-1": 0.009352,
+    "tls/en/paper/loop-2": 0.009352,
+    "tls/en/paper/loop-3": 0.009352,
+    "tls/en/terminal/guided-0": 0.009581,
+    "tls/en/terminal/guided-1": 0.014307,
+    "tls/en/terminal/guided-2": 0.013002,
+    "tls/en/terminal/guided-3": 0.013302,
+    "tls/en/terminal/guided-4": 0.010177,
+    "tls/en/terminal/loop-0": 0.009606,
+    "tls/en/terminal/loop-1": 0.009606,
+    "tls/en/terminal/loop-2": 0.009606,
+    "tls/en/terminal/loop-3": 0.009606,
+    "dr-battery/ar/paper/guided-0": 0.018343,
+    "dr-battery/ar/paper/guided-1": 0.017946,
+    "dr-battery/ar/paper/guided-2": 0.021051,
+    "dr-battery/ar/paper/guided-3": 0.022323,
+    "dr-battery/ar/paper/guided-4": 0.027606,
+    "dr-battery/ar/paper/loop-0": 0.012076,
+    "dr-battery/ar/paper/loop-1": 0.012338,
+    "dr-battery/ar/paper/loop-2": 0.012816,
+    "dr-battery/ar/paper/loop-3": 0.012731,
+    "dr-battery/ar/terminal/guided-0": 0.020046,
+    "dr-battery/ar/terminal/guided-1": 0.017793,
+    "dr-battery/ar/terminal/guided-2": 0.02169,
+    "dr-battery/ar/terminal/guided-3": 0.024817,
+    "dr-battery/ar/terminal/guided-4": 0.029819,
+    "dr-battery/ar/terminal/loop-0": 0.008526,
+    "dr-battery/ar/terminal/loop-1": 0.008542,
+    "dr-battery/ar/terminal/loop-2": 0.008596,
+    "dr-battery/ar/terminal/loop-3": 0.008573,
+    "dr-battery/en/paper/guided-0": 0.020459,
+    "dr-battery/en/paper/guided-1": 0.02413,
+    "dr-battery/en/paper/guided-2": 0.024765,
+    "dr-battery/en/paper/guided-3": 0.022926,
+    "dr-battery/en/paper/guided-4": 0.032936,
+    "dr-battery/en/paper/loop-0": 0.014853,
+    "dr-battery/en/paper/loop-1": 0.015116,
+    "dr-battery/en/paper/loop-2": 0.015571,
+    "dr-battery/en/paper/loop-3": 0.015556,
+    "dr-battery/en/terminal/guided-0": 0.020442,
+    "dr-battery/en/terminal/guided-1": 0.025,
+    "dr-battery/en/terminal/guided-2": 0.024516,
+    "dr-battery/en/terminal/guided-3": 0.023366,
+    "dr-battery/en/terminal/guided-4": 0.03375,
+    "dr-battery/en/terminal/loop-0": 0.011165,
+    "dr-battery/en/terminal/loop-1": 0.011196,
+    "dr-battery/en/terminal/loop-2": 0.011242,
+    "dr-battery/en/terminal/loop-3": 0.011242,
+    "py-sets/ar/paper/guided-0": 0.006458,
+    "py-sets/ar/paper/guided-1": 0.007377,
+    "py-sets/ar/paper/guided-2": 0.022573,
+    "py-sets/ar/paper/guided-3": 0.022375,
+    "py-sets/ar/paper/guided-4": 0.007438,
+    "py-sets/ar/paper/loop-0": 0.000116,
+    "py-sets/ar/paper/loop-1": 0.000594,
+    "py-sets/ar/paper/loop-2": 0.000139,
+    "py-sets/ar/paper/loop-3": 0.000579,
+    "py-sets/ar/terminal/guided-0": 0.005185,
+    "py-sets/ar/terminal/guided-1": 0.006684,
+    "py-sets/ar/terminal/guided-2": 0.021331,
+    "py-sets/ar/terminal/guided-3": 0.021034,
+    "py-sets/ar/terminal/guided-4": 0.005978,
+    "py-sets/ar/terminal/loop-0": 0.000116,
+    "py-sets/ar/terminal/loop-1": 0.000625,
+    "py-sets/ar/terminal/loop-2": 0.000139,
+    "py-sets/ar/terminal/loop-3": 0.000826,
+    "py-sets/en/paper/guided-0": 0.008731,
+    "py-sets/en/paper/guided-1": 0.007392,
+    "py-sets/en/paper/guided-2": 0.022614,
+    "py-sets/en/paper/guided-3": 0.022741,
+    "py-sets/en/paper/guided-4": 0.010012,
+    "py-sets/en/paper/loop-0": 0.000116,
+    "py-sets/en/paper/loop-1": 0.000594,
+    "py-sets/en/paper/loop-2": 0.000139,
+    "py-sets/en/paper/loop-3": 0.000579,
+    "py-sets/en/terminal/guided-0": 0.007367,
+    "py-sets/en/terminal/guided-1": 0.006626,
+    "py-sets/en/terminal/guided-2": 0.021373,
+    "py-sets/en/terminal/guided-3": 0.0214,
+    "py-sets/en/terminal/guided-4": 0.008407,
+    "py-sets/en/terminal/loop-0": 0.000116,
+    "py-sets/en/terminal/loop-1": 0.000625,
+    "py-sets/en/terminal/loop-2": 0.000139,
+    "py-sets/en/terminal/loop-3": 0.000826
+  },
+  "results": [
+    {
+      "frame": "dns/ar/paper/guided-0",
+      "status": "drift",
+      "ratio": 0.01240547839506173,
+      "diffPixels": 6431,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/ar/paper/guided-1",
+      "status": "drift",
+      "ratio": 0.012339891975308642,
+      "diffPixels": 6397,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/ar/paper/guided-2",
+      "status": "drift",
+      "ratio": 0.013113425925925926,
+      "diffPixels": 6798,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/ar/paper/guided-3",
+      "status": "drift",
+      "ratio": 0.012820216049382716,
+      "diffPixels": 6646,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/ar/paper/guided-4",
+      "status": "drift",
+      "ratio": 0.01173611111111111,
+      "diffPixels": 6084,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/ar/paper/loop-2",
+      "status": "drift",
+      "ratio": 0.003256172839506173,
+      "diffPixels": 422,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dns/ar/paper/loop-3",
+      "status": "drift",
+      "ratio": 0.003603395061728395,
+      "diffPixels": 467,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dns/ar/terminal/guided-0",
+      "status": "drift",
+      "ratio": 0.01105324074074074,
+      "diffPixels": 5730,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/ar/terminal/guided-1",
+      "status": "drift",
+      "ratio": 0.011273148148148148,
+      "diffPixels": 5844,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/ar/terminal/guided-2",
+      "status": "drift",
+      "ratio": 0.011981095679012345,
+      "diffPixels": 6211,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/ar/terminal/guided-3",
+      "status": "drift",
+      "ratio": 0.01140432098765432,
+      "diffPixels": 5912,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/ar/terminal/guided-4",
+      "status": "drift",
+      "ratio": 0.010206404320987654,
+      "diffPixels": 5291,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/ar/terminal/loop-2",
+      "status": "drift",
+      "ratio": 0.0033950617283950617,
+      "diffPixels": 440,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dns/ar/terminal/loop-3",
+      "status": "drift",
+      "ratio": 0.0036342592592592594,
+      "diffPixels": 471,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dns/en/paper/guided-0",
+      "status": "drift",
+      "ratio": 0.016184413580246915,
+      "diffPixels": 8390,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/en/paper/guided-1",
+      "status": "drift",
+      "ratio": 0.01543016975308642,
+      "diffPixels": 7999,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/en/paper/guided-2",
+      "status": "drift",
+      "ratio": 0.01749807098765432,
+      "diffPixels": 9071,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/en/paper/guided-3",
+      "status": "drift",
+      "ratio": 0.01580246913580247,
+      "diffPixels": 8192,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/en/paper/guided-4",
+      "status": "drift",
+      "ratio": 0.014253472222222223,
+      "diffPixels": 7389,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/en/paper/loop-2",
+      "status": "drift",
+      "ratio": 0.003256172839506173,
+      "diffPixels": 422,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dns/en/paper/loop-3",
+      "status": "drift",
+      "ratio": 0.003603395061728395,
+      "diffPixels": 467,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dns/en/terminal/guided-0",
+      "status": "drift",
+      "ratio": 0.014313271604938272,
+      "diffPixels": 7420,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/en/terminal/guided-1",
+      "status": "drift",
+      "ratio": 0.013707561728395061,
+      "diffPixels": 7106,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/en/terminal/guided-2",
+      "status": "drift",
+      "ratio": 0.017135416666666667,
+      "diffPixels": 8883,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/en/terminal/guided-3",
+      "status": "drift",
+      "ratio": 0.014247685185185184,
+      "diffPixels": 7386,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/en/terminal/guided-4",
+      "status": "drift",
+      "ratio": 0.012638888888888889,
+      "diffPixels": 6552,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dns/en/terminal/loop-2",
+      "status": "drift",
+      "ratio": 0.0033950617283950617,
+      "diffPixels": 440,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dns/en/terminal/loop-3",
+      "status": "drift",
+      "ratio": 0.0036342592592592594,
+      "diffPixels": 471,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "tls/ar/paper/guided-0",
+      "status": "drift",
+      "ratio": 0.007451774691358025,
+      "diffPixels": 3863,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/ar/paper/guided-1",
+      "status": "drift",
+      "ratio": 0.010999228395061728,
+      "diffPixels": 5702,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/ar/paper/guided-2",
+      "status": "drift",
+      "ratio": 0.012141203703703704,
+      "diffPixels": 6294,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/ar/paper/guided-3",
+      "status": "drift",
+      "ratio": 0.012013888888888888,
+      "diffPixels": 6228,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/ar/paper/guided-4",
+      "status": "drift",
+      "ratio": 0.008018904320987655,
+      "diffPixels": 4157,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/ar/paper/loop-0",
+      "status": "drift",
+      "ratio": 0.009351851851851853,
+      "diffPixels": 1212,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "tls/ar/paper/loop-1",
+      "status": "drift",
+      "ratio": 0.009351851851851853,
+      "diffPixels": 1212,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "tls/ar/paper/loop-2",
+      "status": "drift",
+      "ratio": 0.009351851851851853,
+      "diffPixels": 1212,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "tls/ar/paper/loop-3",
+      "status": "drift",
+      "ratio": 0.009351851851851853,
+      "diffPixels": 1212,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "tls/ar/terminal/guided-0",
+      "status": "drift",
+      "ratio": 0.006114969135802469,
+      "diffPixels": 3170,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/ar/terminal/guided-1",
+      "status": "drift",
+      "ratio": 0.00966820987654321,
+      "diffPixels": 5012,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/ar/terminal/guided-2",
+      "status": "drift",
+      "ratio": 0.01007716049382716,
+      "diffPixels": 5224,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/ar/terminal/guided-3",
+      "status": "drift",
+      "ratio": 0.008996913580246913,
+      "diffPixels": 4664,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/ar/terminal/guided-4",
+      "status": "drift",
+      "ratio": 0.006685956790123457,
+      "diffPixels": 3466,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/ar/terminal/loop-0",
+      "status": "drift",
+      "ratio": 0.009606481481481481,
+      "diffPixels": 1245,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "tls/ar/terminal/loop-1",
+      "status": "drift",
+      "ratio": 0.009606481481481481,
+      "diffPixels": 1245,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "tls/ar/terminal/loop-2",
+      "status": "drift",
+      "ratio": 0.009606481481481481,
+      "diffPixels": 1245,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "tls/ar/terminal/loop-3",
+      "status": "drift",
+      "ratio": 0.009606481481481481,
+      "diffPixels": 1245,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "tls/en/paper/guided-0",
+      "status": "drift",
+      "ratio": 0.011168981481481481,
+      "diffPixels": 5790,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/en/paper/guided-1",
+      "status": "drift",
+      "ratio": 0.015902777777777776,
+      "diffPixels": 8244,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/en/paper/guided-2",
+      "status": "drift",
+      "ratio": 0.015634645061728396,
+      "diffPixels": 8105,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/en/paper/guided-3",
+      "status": "drift",
+      "ratio": 0.01646219135802469,
+      "diffPixels": 8534,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/en/paper/guided-4",
+      "status": "drift",
+      "ratio": 0.011724537037037037,
+      "diffPixels": 6078,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/en/paper/loop-0",
+      "status": "drift",
+      "ratio": 0.009351851851851853,
+      "diffPixels": 1212,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "tls/en/paper/loop-1",
+      "status": "drift",
+      "ratio": 0.009351851851851853,
+      "diffPixels": 1212,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "tls/en/paper/loop-2",
+      "status": "drift",
+      "ratio": 0.009351851851851853,
+      "diffPixels": 1212,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "tls/en/paper/loop-3",
+      "status": "drift",
+      "ratio": 0.009351851851851853,
+      "diffPixels": 1212,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "tls/en/terminal/guided-0",
+      "status": "drift",
+      "ratio": 0.009581404320987655,
+      "diffPixels": 4967,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/en/terminal/guided-1",
+      "status": "drift",
+      "ratio": 0.014307484567901235,
+      "diffPixels": 7417,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/en/terminal/guided-2",
+      "status": "drift",
+      "ratio": 0.013001543209876544,
+      "diffPixels": 6740,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/en/terminal/guided-3",
+      "status": "drift",
+      "ratio": 0.013302469135802469,
+      "diffPixels": 6896,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/en/terminal/guided-4",
+      "status": "drift",
+      "ratio": 0.01017746913580247,
+      "diffPixels": 5276,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "tls/en/terminal/loop-0",
+      "status": "drift",
+      "ratio": 0.009606481481481481,
+      "diffPixels": 1245,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "tls/en/terminal/loop-1",
+      "status": "drift",
+      "ratio": 0.009606481481481481,
+      "diffPixels": 1245,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "tls/en/terminal/loop-2",
+      "status": "drift",
+      "ratio": 0.009606481481481481,
+      "diffPixels": 1245,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "tls/en/terminal/loop-3",
+      "status": "drift",
+      "ratio": 0.009606481481481481,
+      "diffPixels": 1245,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dr-battery/ar/paper/guided-0",
+      "status": "drift",
+      "ratio": 0.01834297839506173,
+      "diffPixels": 9509,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/ar/paper/guided-1",
+      "status": "drift",
+      "ratio": 0.01794560185185185,
+      "diffPixels": 9303,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/ar/paper/guided-2",
+      "status": "drift",
+      "ratio": 0.021051311728395063,
+      "diffPixels": 10913,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/ar/paper/guided-3",
+      "status": "drift",
+      "ratio": 0.02232253086419753,
+      "diffPixels": 11572,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/ar/paper/guided-4",
+      "status": "drift",
+      "ratio": 0.027606095679012347,
+      "diffPixels": 14311,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/ar/paper/loop-0",
+      "status": "drift",
+      "ratio": 0.012075617283950617,
+      "diffPixels": 1565,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dr-battery/ar/paper/loop-1",
+      "status": "drift",
+      "ratio": 0.012337962962962964,
+      "diffPixels": 1599,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dr-battery/ar/paper/loop-2",
+      "status": "drift",
+      "ratio": 0.012816358024691358,
+      "diffPixels": 1661,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dr-battery/ar/paper/loop-3",
+      "status": "drift",
+      "ratio": 0.01273148148148148,
+      "diffPixels": 1650,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dr-battery/ar/terminal/guided-0",
+      "status": "drift",
+      "ratio": 0.020046296296296295,
+      "diffPixels": 10392,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/ar/terminal/guided-1",
+      "status": "drift",
+      "ratio": 0.01779320987654321,
+      "diffPixels": 9224,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/ar/terminal/guided-2",
+      "status": "drift",
+      "ratio": 0.021689814814814815,
+      "diffPixels": 11244,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/ar/terminal/guided-3",
+      "status": "drift",
+      "ratio": 0.024816743827160495,
+      "diffPixels": 12865,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/ar/terminal/guided-4",
+      "status": "drift",
+      "ratio": 0.029818672839506174,
+      "diffPixels": 15458,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/ar/terminal/loop-0",
+      "status": "drift",
+      "ratio": 0.008526234567901235,
+      "diffPixels": 1105,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dr-battery/ar/terminal/loop-1",
+      "status": "drift",
+      "ratio": 0.008541666666666666,
+      "diffPixels": 1107,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dr-battery/ar/terminal/loop-2",
+      "status": "drift",
+      "ratio": 0.008595679012345678,
+      "diffPixels": 1114,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dr-battery/ar/terminal/loop-3",
+      "status": "drift",
+      "ratio": 0.008572530864197531,
+      "diffPixels": 1111,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dr-battery/en/paper/guided-0",
+      "status": "drift",
+      "ratio": 0.020459104938271605,
+      "diffPixels": 10606,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/en/paper/guided-1",
+      "status": "drift",
+      "ratio": 0.024130015432098764,
+      "diffPixels": 12509,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/en/paper/guided-2",
+      "status": "drift",
+      "ratio": 0.02476466049382716,
+      "diffPixels": 12838,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/en/paper/guided-3",
+      "status": "drift",
+      "ratio": 0.02292631172839506,
+      "diffPixels": 11885,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/en/paper/guided-4",
+      "status": "drift",
+      "ratio": 0.032935956790123455,
+      "diffPixels": 17074,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/en/paper/loop-0",
+      "status": "drift",
+      "ratio": 0.014853395061728395,
+      "diffPixels": 1925,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dr-battery/en/paper/loop-1",
+      "status": "drift",
+      "ratio": 0.01511574074074074,
+      "diffPixels": 1959,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dr-battery/en/paper/loop-2",
+      "status": "drift",
+      "ratio": 0.015570987654320988,
+      "diffPixels": 2018,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dr-battery/en/paper/loop-3",
+      "status": "drift",
+      "ratio": 0.015555555555555555,
+      "diffPixels": 2016,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dr-battery/en/terminal/guided-0",
+      "status": "drift",
+      "ratio": 0.020441743827160495,
+      "diffPixels": 10597,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/en/terminal/guided-1",
+      "status": "drift",
+      "ratio": 0.025,
+      "diffPixels": 12960,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/en/terminal/guided-2",
+      "status": "drift",
+      "ratio": 0.02451581790123457,
+      "diffPixels": 12709,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/en/terminal/guided-3",
+      "status": "drift",
+      "ratio": 0.023366126543209877,
+      "diffPixels": 12113,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/en/terminal/guided-4",
+      "status": "drift",
+      "ratio": 0.03375,
+      "diffPixels": 17496,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "dr-battery/en/terminal/loop-0",
+      "status": "drift",
+      "ratio": 0.011165123456790124,
+      "diffPixels": 1447,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dr-battery/en/terminal/loop-1",
+      "status": "drift",
+      "ratio": 0.011195987654320987,
+      "diffPixels": 1451,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dr-battery/en/terminal/loop-2",
+      "status": "drift",
+      "ratio": 0.011242283950617283,
+      "diffPixels": 1457,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "dr-battery/en/terminal/loop-3",
+      "status": "drift",
+      "ratio": 0.011242283950617283,
+      "diffPixels": 1457,
+      "w": 480,
+      "h": 270
+    },
+    {
+      "frame": "py-sets/ar/paper/guided-0",
+      "status": "drift",
+      "ratio": 0.006458333333333333,
+      "diffPixels": 3348,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/ar/paper/guided-1",
+      "status": "drift",
+      "ratio": 0.007376543209876543,
+      "diffPixels": 3824,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/ar/paper/guided-2",
+      "status": "drift",
+      "ratio": 0.022573302469135803,
+      "diffPixels": 11702,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/ar/paper/guided-3",
+      "status": "drift",
+      "ratio": 0.022374614197530864,
+      "diffPixels": 11599,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/ar/paper/guided-4",
+      "status": "drift",
+      "ratio": 0.007438271604938272,
+      "diffPixels": 3856,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/ar/terminal/guided-0",
+      "status": "drift",
+      "ratio": 0.005185185185185185,
+      "diffPixels": 2688,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/ar/terminal/guided-1",
+      "status": "drift",
+      "ratio": 0.0066840277777777775,
+      "diffPixels": 3465,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/ar/terminal/guided-2",
+      "status": "drift",
+      "ratio": 0.02133101851851852,
+      "diffPixels": 11058,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/ar/terminal/guided-3",
+      "status": "drift",
+      "ratio": 0.021033950617283952,
+      "diffPixels": 10904,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/ar/terminal/guided-4",
+      "status": "drift",
+      "ratio": 0.005978009259259259,
+      "diffPixels": 3099,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/en/paper/guided-0",
+      "status": "drift",
+      "ratio": 0.00873070987654321,
+      "diffPixels": 4526,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/en/paper/guided-1",
+      "status": "drift",
+      "ratio": 0.007391975308641975,
+      "diffPixels": 3832,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/en/paper/guided-2",
+      "status": "drift",
+      "ratio": 0.02261381172839506,
+      "diffPixels": 11723,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/en/paper/guided-3",
+      "status": "drift",
+      "ratio": 0.022741126543209877,
+      "diffPixels": 11789,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/en/paper/guided-4",
+      "status": "drift",
+      "ratio": 0.010011574074074074,
+      "diffPixels": 5190,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/en/terminal/guided-0",
+      "status": "drift",
+      "ratio": 0.0073668981481481485,
+      "diffPixels": 3819,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/en/terminal/guided-1",
+      "status": "drift",
+      "ratio": 0.006626157407407407,
+      "diffPixels": 3435,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/en/terminal/guided-2",
+      "status": "drift",
+      "ratio": 0.021373456790123455,
+      "diffPixels": 11080,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/en/terminal/guided-3",
+      "status": "drift",
+      "ratio": 0.02140046296296296,
+      "diffPixels": 11094,
+      "w": 960,
+      "h": 540
+    },
+    {
+      "frame": "py-sets/en/terminal/guided-4",
+      "status": "drift",
+      "ratio": 0.008406635802469135,
+      "diffPixels": 4358,
+      "w": 960,
+      "h": 540
+    }
+  ]
+}

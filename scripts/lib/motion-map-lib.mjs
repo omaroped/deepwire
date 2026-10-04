@@ -14,8 +14,13 @@ const REPO = REGISTRY_ROOT;
 
 export const REGISTRY_FILES = {
   "animations/ambient/shared": "src/components/animations/ambient/shared.tsx",
-  "animations/shared": "src/components/animations/shared.tsx",
-  "animations/drones/kit": "src/components/animations/drones/kit.tsx",
+  /* W6-P6.1 — shared.tsx and kit.tsx are now pure barrels; the gate reads
+     the sibling modules that hold the real bodies (Q8.2 split). */
+  "animations/shared/devices": "src/components/animations/devices.tsx",
+  "animations/shared/marks": "src/components/animations/marks.tsx",
+  "animations/drones/kit-rotor": "src/components/animations/drones/kit-rotor.tsx",
+  "animations/drones/kit-airframe": "src/components/animations/drones/kit-airframe.tsx",
+  "animations/drones/kit-parts": "src/components/animations/drones/kit-parts.tsx",
 };
 
 /* key = resolved file path; mode = "always" | "prop:NAME@DEFAULT" */
@@ -28,15 +33,21 @@ export const REGISTRY = {
     Timed: "always",
     Ripple: "always",
   },
-  "animations/shared": {
+  "animations/shared/devices": {
     Wire: "prop:flow@false",
+  },
+  "animations/shared/marks": {
     Aura: "prop:pulse@true",
     Bearing: "prop:active@false",
   },
-  "animations/drones/kit": {
+  "animations/drones/kit-rotor": {
     Rotor: "prop:spin@true",
     QuadTop: "always",
+  },
+  "animations/drones/kit-airframe": {
     PlaneSide: "always",
+  },
+  "animations/drones/kit-parts": {
     MotorGlyph: "always",
     AntennaGlyph: "always",
     ServoGlyph: "always",

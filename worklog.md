@@ -1748,3 +1748,16 @@ Work Log:
 Stage Summary:
 - Waves 3-4 DONE. gates exit 0. PROD SMOKE ALL PASS. Commits: 1c4f4f2 (W3) + this (W4)
 - Next: Wave 5 strict lint (Q8.1) per OPTIMIZATION-10-WAVES.md
+---
+Task ID: W5
+Agent: Coder (main)
+Task: OPTIMIZATION Wave 5 — strict types (Q8.1)
+
+Work Log:
+- Enabled noImplicitAny:true (tsconfig.json, repo-wide incl. scripts) + @typescript-eslint/no-explicit-any:error
+- Census: 13 live findings (111 figure predated Q5.2-Q8.4 cleanups); fixed: seeds.ts Seed.module -> ModuleId (kills journey implicit-any index), gen-drones-doc.ts ManifestConcept shape, scan-course-numbers.ts FactEntry shape, q72-extract.ts parseRegistry typings
+- Documented exceptions (eslint overrides): entry-helpers.ts + src/generated/** (Q5.2 erasure boundary, machine-owned)
+- All green: tsc strict 0, typecheck 0, lint 0/0
+
+Stage Summary:
+- Wave 5 DONE. Q-PROGRESS Q8.1 row closed. Next: Wave 6 split XL files (Q8.2)

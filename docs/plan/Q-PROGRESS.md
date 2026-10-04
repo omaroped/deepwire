@@ -71,7 +71,7 @@
 | Q7.7 | Ingestion pipeline `bun run ingest <source>` with structured citations | TODO | — | — |
 | Q7.8 | Numeric plausibility checker (flags impossible values; blocks publish) | TODO | — | — |
 | Q7.9 | Update `docs/adding-a-course.md` (one page; dry-run < 30 min) | TODO | — | — |
-| Q8.1 | Re-enable strict lint rules + noImplicitAny; fix 111 findings | TODO | — | — |
+| Q8.1 | Re-enable strict lint rules + noImplicitAny; fix 111 findings | DONE | noImplicitAny:true repo-wide (incl. scripts) + no-explicit-any:error with 2 documented exceptions (Q5.2 guided()/GL() erasure boundary + src/generated machine-owned); census found 13 live findings (earlier waves pre-cleaned the rest): journey MODULES index fixed via Seed.module:ModuleId typing, 2 gate scripts re-typed for real, seed module index-safe — tsc(strict) 0, typecheck(ci) 0, lint 0/0 | opt-w5 |
 | Q8.2 | Split large files (> 400 lines: drones/kit.tsx, shared.tsx, labs) | TODO | — | — |
 | Q8.3 | page.tsx: collapse 4 nav callbacks into one; single markSeen; zustand selectors | TODO | — | — |
 | Q8.4 | Strip milestone tags from code comments (M85, S359, Step 8) | TODO | — | — |

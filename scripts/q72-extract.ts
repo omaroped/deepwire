@@ -41,12 +41,12 @@ const ACCENTS = {
 };
 
 /* ---------- parse registry.tsx conventions ---------- */
-function parseRegistry(src) {
+function parseRegistry(src: string) {
   const scenes = new Map(); // sceneExport -> { module, export }
   const sameLabels = new Map(); // labelsExport -> { module, export } (labels exported FROM the scene module)
   for (const m of src.matchAll(/^import \{ ([\w, ]+) \} from "\.\/([a-z0-9-]+)\/([a-z0-9-]+)-scene";/gm)) {
     const mod = `${m[2]}/${m[3]}-scene`;
-    for (const name of m[1].split(",").map((s) => s.trim()).filter(Boolean)) {
+    for (const name of m[1].split(",").map((s: string) => s.trim()).filter(Boolean)) {
       if (name.endsWith("_SCENE_LABELS")) sameLabels.set(name, { module: mod, export: name });
       else scenes.set(name, { module: mod, export: name });
     }
@@ -69,7 +69,7 @@ function parseRegistry(src) {
   }
   const sharedDescs = new Set<string>();
   for (const m of src.matchAll(/^import \{ ([A-Z_, ]+) \} from "\.\/loop-descriptions";/gm)) {
-    for (const name of m[1].split(",").map((s) => s.trim()).filter(Boolean)) sharedDescs.add(name);
+    for (const name of m[1].split(",").map((s: string) => s.trim()).filter(Boolean)) sharedDescs.add(name);
   }
   const ambient = new Map(); // cid -> { loopExport, descExport }
   for (const m of src.matchAll(/"?([a-z0-9-]+)"?: \{\s*Loop: (\w+),\s*desc: (\w+),\s*bespoke: true,/g)) {

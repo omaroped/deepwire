@@ -158,8 +158,11 @@ const governedNumbers = new Set<number>([
 ]);
 
 const registry = JSON.parse(fs.readFileSync(path.resolve(import.meta.dir, "../facts/facts.json"), "utf8"));
-for (const [id, fact] of Object.entries<any>(registry.facts ?? {})) {
-  for (const n of flatten((fact as any).value)) {
+/* Q8.1 — pin the fact shape this gate reads (value may be scalar or nested). */
+interface FactEntry { value: unknown; [k: string]: unknown }
+const factEntries = Object.entries<FactEntry>((registry.facts ?? {}) as Record<string, FactEntry>);
+for (const [id, fact] of factEntries) {
+  for (const n of flatten(fact.value)) {
     if (governedNumbers.has(n)) continue;
     if (FACTS_WHITELIST[String(n)]) continue;
     fail("R4", `facts.json [${id}]: mystery number ${n} — derives from no course constant and carries no whitelist reason (every number traces to the source)`);
@@ -168,7 +171,7 @@ for (const [id, fact] of Object.entries<any>(registry.facts ?? {})) {
 /* Direction 2: every governed constant must HAVE a receipt in the registry —
    the module may not govern numbers the facts registry doesn't vouch for. */
 const registryNumbers = new Set<number>();
-for (const fact of Object.values<any>(registry.facts ?? {})) for (const n of flatten((fact as any).value)) registryNumbers.add(n);
+for (const fact of factEntries) for (const n of flatten(fact[1].value)) registryNumbers.add(n);
 for (const g of [CELL_VOLTAGE_V, ...Object.values(SERIES_VOLTAGES), 2.4, 5.8, 25, 2]) {
   if (!registryNumbers.has(g)) fail("R4", `course constant ${g} has no fact receipt in facts.json — the module governs an unvouched number`);
 }

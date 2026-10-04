@@ -3,12 +3,14 @@
    (revision: data generated from courses/** per ADR-0017 D4; this module keeps the Seed shape the app already imports).
    ============================================================ */
 
-import type { Difficulty } from "./types";
+import type { Difficulty, ModuleId } from "./types";
 import { GENERATED_CONCEPTS, GENERATED_CONCEPT_IDS } from "../generated/manifest.ts";
 
 type Seed = {
   id: string;
-  module: string;
+  /* Q8.1 — the generated manifest's `course` IS the ModuleId literal union
+     (as-const derived); typing it keeps MODULES[seed.module] index-safe. */
+  module: ModuleId;
   title: string;
   titleEn: string;
   tagline: string;

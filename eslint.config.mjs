@@ -15,7 +15,7 @@ const __dirname = dirname(__filename);
 const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
   rules: {
     // TypeScript rules
-    "@typescript-eslint/no-explicit-any": "off",
+    "@typescript-eslint/no-explicit-any": "error",
     "@typescript-eslint/no-unused-vars": "off",
     "@typescript-eslint/no-non-null-assertion": "off",
     "@typescript-eslint/ban-ts-comment": "off",
@@ -97,6 +97,19 @@ const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
       }]
     }]
   }
+}, {
+  /* Q8.1 — the guided()/GL() scene erasure boundary is the ONE documented
+   * `any` in the type system (Q5.2 cast ledger): labels are stored honest
+   * (Record<Lang, unknown>) and narrowed inside guided(); the runtime
+   * contract erases to GuidedSceneProps<any> by design. src/generated/** is
+   * machine-owned (gen:registry). Everything else stays no-explicit-any:error. */
+  files: [
+    "src/components/animations/entry-helpers.ts",
+    "src/generated/**",
+  ],
+  rules: {
+    "@typescript-eslint/no-explicit-any": "off",
+  },
 }, {
   // CommonJS scripts may use require() — that is what .cjs means
   files: ["**/*.cjs"],

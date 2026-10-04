@@ -8,9 +8,17 @@ import path from "node:path";
 const manifestRaw = JSON.parse(
   fs.readFileSync(path.resolve(import.meta.dir, "../tests/audit/concept-manifest.json"), "utf8"),
 );
-const manifest = manifestRaw.concepts as any[];
+/* Q8.1 — the manifest is a JSON artifact; pin the shape this script reads. */
+interface ManifestConcept {
+  id: string;
+  module: string;
+  phase: number;
+  title?: string;
+  [k: string]: unknown;
+}
+const manifest = manifestRaw.concepts as ManifestConcept[];
 
-const drones = manifest.filter((c: any) => c.module === "drones");
+const drones = manifest.filter((c) => c.module === "drones");
 if (drones.length !== 17) throw new Error(`expected 17 drones concepts, got ${drones.length}`);
 
 // Interactive elements extracted from the guided scenes (S071 + S109 interaction-state policy source).
@@ -33,9 +41,9 @@ for (const c of drones) {
   TITLES[c.id] = { ar: arTitle, en: enTitle };
 }
 
-const byPhase = new Map<number, any[]>();
+const byPhase = new Map<number, ManifestConcept[]>();
 for (const c of drones) {
-  const p = c.phase as number;
+  const p = c.phase;
   if (!byPhase.has(p)) byPhase.set(p, []);
   byPhase.get(p)!.push(c);
 }

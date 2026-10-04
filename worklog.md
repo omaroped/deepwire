@@ -1778,3 +1778,15 @@ Stage Summary:
 - NOTE: full-catalog golden re-cert recommended at next gates:full (subset done)
 - Next: P6.2 mid-size splits (camera-stage, rb-timeline, ports, ambient/shared, scene-text, packets, quiz-panel) + file-size ratchet
 72b1d91 (opt-w6.1: Q8.2 splits - barrels + motion-map repoint)
+---
+Task ID: W6-P6.2
+Agent: Coder (main + 1 sub-agent)
+Task: OPTIMIZATION Wave 6 P6.2 — mid-size splits + file-size ratchet (Q8.2 done)
+
+Work Log:
+- camera-stage 559 -> 3 files (287 orchestrator + kit 117 + hooks 232); rb-timeline-scene 508 -> 4 files (34 orchestrator + parts-early/late + tokens); quiz-panel 466 -> 3 files (134 + card 152 + bodies 211) — 22 moved ranges byte-verified, no cycles, no importer changes
+- file-size ratchet shipped: scripts/scan-file-size.mjs + file-size-baseline.json (22 grandfathered at measured size — scenes are content-like; hard 400 cap for new files) wired into gates:ci
+- Q8.2 board done-when (kit.tsx, shared.tsx, labs) fully met + 6 more XL files split
+
+Stage Summary:
+- Wave 6 DONE. Next: Wave 7 tests (Q8.5+Q8.6)

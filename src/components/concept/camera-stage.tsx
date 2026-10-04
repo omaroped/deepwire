@@ -8,109 +8,14 @@
    on concept/mode change via render-time adjustment.
    ============================================================ */
 
-import React, {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
 import { ZoomIn, ZoomOut, RotateCcw, Box } from "lucide-react";
 import { FocusCamera } from "./focus-camera";
-import type { Rect } from "@/components/animations/layout";
+import { type CamState, type CameraStageProps, IDENTITY, HintChip, MAX_ZOOM, MIN_ZOOM, ZOOM_STEP, clampPan } from "./camera-stage-kit";
+import { useCoarsePointer, usePhoneStage, usePointerPanOrbit, useTouchPinchPan, useWheelZoom } from "./camera-stage-hooks";
 
-const MIN_ZOOM = 1;
-const MAX_ZOOM = 4.5;
-const ZOOM_STEP = 1.25;
-const PAN_SLACK = 80;
-
-/* The phone composition engages below the sm breakpoint
-   (Omar's P0 mandate: viewports < 640 px). */
-const PHONE_MQ = "(max-width: 639.98px)";
-
-export interface CameraStageProps {
-  children: React.ReactNode;
-  /** changing this value resets the camera (concept or mode switch) */
-  resetKey: string;
-  hintPan: string;
-  hintPanTouch: string;
-  hintTilt: string;
-  a11y: {
-    zoomIn: string;
-    zoomOut: string;
-    reset: string;
-    tilt: string;
-  };
-  hintDismissed: boolean;
-  tiltHintDismissed: boolean;
-  onHintDismiss: () => void;
-  onTiltHintDismiss: () => void;
-  className?: string;
-  /** Overlay layer rendered ABOVE the camera transform (sandbox panels, HUD chips). Wrapper is pointer-transparent; children opt
-      in with pointer-events-auto. Never panned/zoomed/orbited. */
-  overlays?: React.ReactNode;
-  /** Authored active region for the current guided step
-      (stage units). When set on a phone viewport, the spring
-      camera frames it (ADR-0013 Option B). Null → no camera. */
-  focus?: Rect | null;
-}
-
-interface CamState {
-  x: number;
-  y: number;
-  zoom: number;
-}
-
-const IDENTITY: CamState = { x: 0, y: 0, zoom: 1 };
-
-/* ---------- hint chip ---------- */
-function HintChip({
-  text,
-  dismissed,
-  onDismiss,
-  delay,
-  docked = false,
-}: {
-  text: string;
-  dismissed: boolean;
-  onDismiss: () => void;
-  delay: number;
-  /** Phone composition: render as a static chip in the dock row
-   * below the stage instead of floating over it (floating chrome over camera-magnified scene text is a chrome violation class). */
-  docked?: boolean;
-}) {
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    const t = setTimeout(() => setShown(true), delay);
-    return () => clearTimeout(t);
-  }, [delay]);
-  if (dismissed || !shown) return null;
-  return (
-    <motion.button
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      className={
-        docked
-          ? "rounded-full bg-[var(--card)] border border-[var(--hairline)] px-3 py-1 text-xs text-[var(--ink-2)] shadow-sm"
-          : "absolute top-2 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-10 rounded-full bg-[var(--card)] border border-[var(--hairline)] px-3 py-1 text-xs text-[var(--ink-2)] shadow-sm"
-      }
-      onClick={onDismiss}
-    >
-      {text}
-    </motion.button>
-  );
-}
-
-function clampPan(x: number, y: number, zoom: number, w: number, h: number): CamState {
-  const maxX = (w * zoom - w) / 2 + PAN_SLACK;
-  const maxY = (h * zoom - h) / 2 + PAN_SLACK;
-  return {
-    zoom,
-    x: Math.max(-maxX, Math.min(maxX, x)),
-    y: Math.max(-maxY, Math.min(maxY, y)),
-  };
-}
+export type { CameraStageProps };
 
 export function CameraStage({
   children,
@@ -171,166 +76,11 @@ export function CameraStage({
     setDockOpen(false);
   }, [hintDismissed, onHintDismiss, tiltHintDismissed, onTiltHintDismiss, tiltMode]);
 
-  /* ---------- wheel zoom (native, non-passive) ---------- */
-  useEffect(() => {
-    const el = stageRef.current;
-    if (!el) return;
-    const onWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      dismissHints();
-      const rect = el.getBoundingClientRect();
-      const p = { x: e.clientX - rect.left, y: e.clientY - rect.top };
-      const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
-      setCam((cur) => {
-        const z2 = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, cur.zoom * factor));
-        if (z2 === cur.zoom) return cur;
-        // anchored zoom: t' = p − (p − t)·z2/z  (transform-origin: 0 0)
-        const x2 = p.x - (p.x - cur.x) * (z2 / cur.zoom);
-        const y2 = p.y - (p.y - cur.y) * (z2 / cur.zoom);
-        return clampPan(x2, y2, z2, rect.width, rect.height);
-      });
-    };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, [dismissHints]);
-
-  /* ---------- pointer drag: pan (or orbit w/ tilt) ---------- */
-  useEffect(() => {
-    const el = stageRef.current;
-    if (!el) return;
-    let active = false;
-    let button = 0;
-    let lastX = 0;
-    let lastY = 0;
-    let moved = false;
-
-    const isPanGesture = (b: number) =>
-      b === 0 || (b === 2 && !tiltRef.current && !lastShift);
-
-    let lastShift = false;
-
-    const onPointerDown = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return; // touch handled separately
-      if (e.button !== 0 && e.button !== 2) return;
-      active = true;
-      moved = false;
-      button = e.button;
-      lastShift = e.shiftKey;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      el.setPointerCapture(e.pointerId);
-      el.style.cursor = "grabbing";
-    };
-
-    const onPointerMove = (e: PointerEvent) => {
-      if (!active) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      lastShift = e.shiftKey;
-
-      const orbiting = button === 2 && (tiltRef.current || e.shiftKey);
-      if (orbiting) {
-        // orbit: yaw follows x, pitch follows y (inverted)
-        yaw.set(Math.max(-35, Math.min(35, yaw.get() - dx * 0.22)));
-        pitch.set(Math.max(-25, Math.min(25, pitch.get() + dy * 0.22)));
-        return;
-      }
-      const rect = el.getBoundingClientRect();
-      setCam((cur) => clampPan(cur.x + dx, cur.y + dy, cur.zoom, rect.width, rect.height));
-    };
-
-    const onPointerUp = (e: PointerEvent) => {
-      if (!active) return;
-      active = false;
-      el.style.cursor = "";
-      try {
-        el.releasePointerCapture(e.pointerId);
-      } catch {
-        /* ignore */
-      }
-      if (moved) dismissHints();
-    };
-
-    const onContext = (e: MouseEvent) => e.preventDefault();
-
-    el.addEventListener("pointerdown", onPointerDown);
-    el.addEventListener("pointermove", onPointerMove);
-    el.addEventListener("pointerup", onPointerUp);
-    el.addEventListener("pointercancel", onPointerUp);
-    el.addEventListener("contextmenu", onContext);
-    return () => {
-      el.removeEventListener("pointerdown", onPointerDown);
-      el.removeEventListener("pointermove", onPointerMove);
-      el.removeEventListener("pointerup", onPointerUp);
-      el.removeEventListener("pointercancel", onPointerUp);
-      el.removeEventListener("contextmenu", onContext);
-    };
-  }, [dismissHints, yaw, pitch]);
-
-  /* ---------- touch: two-finger pinch zoom + two-finger pan ----------
-     the pinch zooms anchored at the fingers' midpoint and pans with it, so
-     the touch hint "drag with two fingers · pinch to zoom" is literally
-     true on a phone — not a mouse instruction read on a touch device. */
-  useEffect(() => {
-    const el = stageRef.current;
-    if (!el) return;
-    let gesture: { dist: number; zoom: number; midX: number; midY: number } | null = null;
-
-    const mid = (t: TouchList) => ({
-      midX: (t[0].clientX + t[1].clientX) / 2,
-      midY: (t[0].clientY + t[1].clientY) / 2,
-    });
-
-    const onStart = (e: TouchEvent) => {
-      if (e.touches.length === 2) {
-        const { midX, midY } = mid(e.touches);
-        gesture = { dist: Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY), zoom: camRef.current.zoom, midX, midY };
-      }
-    };
-    const onMove = (e: TouchEvent) => {
-      if (e.touches.length === 2 && gesture) {
-        e.preventDefault();
-        const rect = el.getBoundingClientRect();
-        const d2 = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-        const { midX, midY } = mid(e.touches);
-        const startDist = gesture.dist;
-        const startZoom = gesture.zoom;
-        const panDx = midX - gesture.midX;
-        const panDy = midY - gesture.midY;
-        gesture = { dist: d2, zoom: startZoom, midX, midY };
-        setCam((cur) => {
-          const z2 = Math.max(
-            MIN_ZOOM,
-            Math.min(MAX_ZOOM, (startZoom * d2) / startDist)
-          );
-          const rectZoomed = { w: rect.width, h: rect.height };
-          return clampPan(
-            cur.x + panDx,
-            cur.y + panDy,
-            z2,
-            rectZoomed.w,
-            rectZoomed.h
-          );
-        });
-        dismissHints();
-      }
-    };
-    const onEnd = () => {
-      gesture = null;
-    };
-    el.addEventListener("touchstart", onStart, { passive: true });
-    el.addEventListener("touchmove", onMove, { passive: false });
-    el.addEventListener("touchend", onEnd, { passive: true });
-    return () => {
-      el.removeEventListener("touchstart", onStart);
-      el.removeEventListener("touchmove", onMove);
-      el.removeEventListener("touchend", onEnd);
-    };
-  }, [dismissHints]);
-
+  /* interaction hooks — camera-stage-hooks.ts (verbatim effect moves;
+     declaration order preserved) */
+  useWheelZoom(stageRef, setCam, dismissHints);
+  usePointerPanOrbit(stageRef, tiltRef, yaw, pitch, setCam, dismissHints);
+  useTouchPinchPan(stageRef, camRef, setCam, dismissHints);
   /* ---------- button zoom steps (stage-center anchored) ---------- */
   const zoomBy = (factor: number) => {
     const el = stageRef.current;
@@ -441,32 +191,11 @@ export function CameraStage({
   /* Q1.4: pointer-aware hints — coarse pointers get the touch instruction
      (two-finger drag + pinch, implemented above); the tilt hint is
      mouse-only (right-drag orbit), so it never shows on touch. */
-  const [coarsePointer, setCoarsePointer] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(pointer: coarse)");
-    const update = () => setCoarsePointer(mq.matches);
-    update();
-    mq.addEventListener?.("change", update);
-    return () => mq.removeEventListener?.("change", update);
-  }, []);
+  const coarsePointer = useCoarsePointer();
 
   const panHint = coarsePointer ? hintPanTouch : hintPan;
 
-  /* ---------- Q4.6 — phone composition (ADR-0013 Option B) ----------
-     Below 640 px the stage card is width-bound (~352 px of stage for
-     a 960-unit scene → 13 px tokens paint at ~4.9 px). When the step
-     has an authored focus rect, the spring camera frames the active
-     region at effective scale k (honest badge in the dock row); the
-     camera dock moves BELOW the stage (outside the svg) so chrome
-     never covers framed content. Desktop: unchanged. */
-  const [phone, setPhone] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia(PHONE_MQ);
-    const update = () => setPhone(mq.matches);
-    update();
-    mq.addEventListener?.("change", update);
-    return () => mq.removeEventListener?.("change", update);
-  }, []);
+  const phone = usePhoneStage();
 
   const cameraOn = phone && focus != null;
   const [camK, setCamK] = useState(1);
@@ -481,7 +210,6 @@ export function CameraStage({
   ) : (
     children
   );
-
   return (
     <div ref={wrapRef} className={`relative w-full select-none ${className ?? ""}`}>
       <div

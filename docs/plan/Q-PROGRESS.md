@@ -72,7 +72,7 @@
 | Q7.8 | Numeric plausibility checker (flags impossible values; blocks publish) | TODO | — | — |
 | Q7.9 | Update `docs/adding-a-course.md` (one page; dry-run < 30 min) | TODO | — | — |
 | Q8.1 | Re-enable strict lint rules + noImplicitAny; fix 111 findings | DONE | noImplicitAny:true repo-wide (incl. scripts) + no-explicit-any:error with 2 documented exceptions (Q5.2 guided()/GL() erasure boundary + src/generated machine-owned); census found 13 live findings (earlier waves pre-cleaned the rest): journey MODULES index fixed via Seed.module:ModuleId typing, 2 gate scripts re-typed for real, seed module index-safe — tsc(strict) 0, typecheck(ci) 0, lint 0/0 | opt-w5 |
-| Q8.2 | Split large files (> 400 lines: drones/kit.tsx, shared.tsx, labs) | TODO | — | — |
+| Q8.2 | Split large files (> 400 lines: drones/kit.tsx, shared.tsx, labs) | DONE | shared.tsx 1145->30L barrel + 6 siblings; kit.tsx 1033->63L barrel + 7 siblings; network-lab 770/python-lab 679/robotics-lab 489 -> 4 files each; camera-stage 559/rb-timeline 508/quiz-panel 466 -> 3-4 files each — all byte-verbatim diff-proven, zero importer changes, no cycles; goldens re-cert subset + regress 0; file-size ratchet (22 grandfathered, 400 cap new) in gates:ci | opt-w6 |
 | Q8.3 | page.tsx: collapse 4 nav callbacks into one; single markSeen; zustand selectors | TODO | — | — |
 | Q8.4 | Strip milestone tags from code comments (M85, S359, Step 8) | TODO | — | — |
 | Q8.5 | Unit tests for pure logic (routing, stores, textDir, layout, reading-time, quiz) | TODO | — | — |

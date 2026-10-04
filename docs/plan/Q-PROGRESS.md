@@ -75,8 +75,8 @@
 | Q8.2 | Split large files (> 400 lines: drones/kit.tsx, shared.tsx, labs) | DONE | shared.tsx 1145->30L barrel + 6 siblings; kit.tsx 1033->63L barrel + 7 siblings; network-lab 770/python-lab 679/robotics-lab 489 -> 4 files each; camera-stage 559/rb-timeline 508/quiz-panel 466 -> 3-4 files each — all byte-verbatim diff-proven, zero importer changes, no cycles; goldens re-cert subset + regress 0; file-size ratchet (22 grandfathered, 400 cap new) in gates:ci | opt-w6 |
 | Q8.3 | page.tsx: collapse 4 nav callbacks into one; single markSeen; zustand selectors | TODO | — | — |
 | Q8.4 | Strip milestone tags from code comments (M85, S359, Step 8) | TODO | — | — |
-| Q8.5 | Unit tests for pure logic (routing, stores, textDir, layout, reading-time, quiz) | TODO | — | — |
-| Q8.6 | Component tests for primitives with RTL/LTR snapshots (DOM) | TODO | — | — |
+| Q8.5 | Unit tests for pure logic (routing, stores, textDir, layout, reading-time, quiz) | DONE | 7 new files: stores-platform 59 (markSeen Object.is idempotency + persist v1->v2 migrate headless), text-dir 35, quiz-engine 50 (real flagship fixtures), reading-time 31, locale-path 29 (full proxy redirect grammar via NextRequest), catalog-t 20 (single-pass law + plural deferral), course-validators-edge 38 (new cases only) — test:ci 25 files ~3s | opt-w7 |
+| Q8.6 | Component tests for primitives with RTL/LTR snapshots (DOM) | DONE | prims-snapshot 102 (SSR renderToStaticMarkup, RTL/LTR direction+isolate, grow-aware height laws, bidi islands, no physical left/right leaks, render-twice purity) + chrome-locale 37 (Header/Footer AR/EN via CatalogProvider, zustand server-snapshot law) — no new deps | opt-w7 |
 | Q9.1 | Move visual goldens to Git LFS; fresh clone < 60 MB | TODO | — | — |
 | Q9.2 | Move upload/ raw sources out; keep manifests only | TODO | — | — |
 | Q9.3 | Lockfile registry host fix; frozen-lockfile install behind strict proxy | TODO | — | — |

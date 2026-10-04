@@ -1790,3 +1790,15 @@ Work Log:
 
 Stage Summary:
 - Wave 6 DONE. Next: Wave 7 tests (Q8.5+Q8.6)
+---
+Task ID: W7
+Agent: Coder (main + 3 sub-agents)
+Task: OPTIMIZATION Wave 7 — tests (Q8.5 + Q8.6)
+
+Work Log:
+- Q8.5: 7 unit-test files, 262 assertions (stores idempotency+persist migrate headless, textDir laws, quiz engine on real fixtures, reading-time pins, proxy redirect grammar, t() single-pass, validator edges)
+- Q8.6: 2 component-test files, 139 assertions (primitives SSR RTL/LTR contracts, grow-aware heights, bidi islands, chrome AR/EN via provider; zero new deps)
+- test:ci now 25 files ~3s; typecheck 0; lint 0/0
+
+Stage Summary:
+- Wave 7 DONE. Q-PROGRESS Q8.5/Q8.6 closed. Next: Wave 8 course packages completion (Q7.4+Q7.5+Q7.6)

@@ -1,10 +1,9 @@
 /* ============================================================
-   Q4.2 — Layout kernel: pure geometry for the SVG scene
+   Layout kernel: pure geometry for the SVG scene
    primitives (Box / Row / Column / Grid / Slot / Anchor).
 
-   Laws this module enforces (pure, unit-tested — no React, no
-   DOM, deterministic for SSR paint and the audit runner):
-   - Logical over physical (R7.3): "start" is the READING start
+   Laws this module enforces (pure, unit-tested — no React, no DOM, deterministic for SSR paint and the audit runner):
+   - Logical over physical: "start" is the READING start
      of the composition direction; rtl mirrors the main axis and
      the cross axis, never the coordinates themselves.
    - Scene root stays direction:ltr — geometry never mirrors;
@@ -327,10 +326,9 @@ export function pickAnchorSide(
 }
 
 /* ============================================================
-   Q4.3 — Grow-aware card height laws (pure, DOM-free).
+   Grow-aware card height laws (pure, DOM-free).
 
-   Note and Card measure their TEXT in the DOM (hidden layer,
-   fonts-ready re-tick) but their HEIGHT is composed here so
+   Note and Card measure their TEXT in the DOM (hidden layer, fonts-ready re-tick) but their HEIGHT is composed here so
    the shipped law and the unit-tested law are one and the
    same. Siblings position from these heights — never from a
    fixed y guess.
@@ -374,7 +372,7 @@ export function afterHeight(measuredH: number, gap = 8): number {
 }
 
 /* ============================================================
-   Q4.5 — Layout debug overlay laws (pure; debug.tsx consumes).
+   Layout debug overlay laws (pure; debug.tsx consumes).
 
    Activation law: `?debug=layout` turns the overlay on ONLY in
    non-production builds. Production / audit-mode bundles are
@@ -411,7 +409,7 @@ export function stackBounds(rects: Rect[]): Rect {
 }
 
 /* ============================================================
-   Q4.4 — Layer taxonomy (pure law; ADR-0014).
+   Layer taxonomy (pure law; ADR-0014).
 
    Four paint strata, bg first. SVG paint order is DOM order,
    so a node whose layer ranks HIGHER legitimately paints over

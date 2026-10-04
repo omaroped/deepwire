@@ -1,20 +1,17 @@
 "use client";
 
 /* ============================================================
-   M83 — service worker registration
-   Registers /sw.js in production builds only (dev caching
-   would fight Turbopack HMR). Fires after first paint so it
+   Service worker registration
+   Registers /sw.js in production builds only (dev caching would fight Turbopack HMR). Fires after first paint so it
    never competes with the LCP path.
 
-   S217 — the update strategy: a WAITING worker (new sw.js
-   installed but not activated) surfaces ONE small "update
+   The update strategy: a WAITING worker (new sw.js installed but not activated) surfaces ONE small "update
    available" toast with a reload action; the learner is never
    force-refreshed mid-lesson. Skip-waiting happens on the
    toast's accept (postMessage to the worker), or naturally on
    the next full reload — both paths end on the new version.
 
-   S218 — chunk-load recovery: a failed dynamic import (user on
-   an old tab after a deploy, flaky network) offers ONE reload,
+   Chunk-load recovery: a failed dynamic import (user on an old tab after a deploy, flaky network) offers ONE reload,
    once per session. Silent retry loops are how SPAs eat batteries.
    ============================================================ */
 
@@ -40,8 +37,7 @@ function showUpdateToast(acceptLabel: string, onAccept?: () => void): void {
   msg.textContent = acceptLabel;
   const btn = document.createElement("button");
   btn.textContent = "↻";
-  /* P04-B1 — accessible name for the ↻ glyph (inventory #135, via the
-     sw-register texts file like T1/T2) */
+  /* Accessible name for the ↻ glyph (inventory #135, via the sw-register texts file like T1/T2) */
   btn.setAttribute("aria-label", SW_REGISTER_RELOAD);
   btn.style.cssText = "cursor:pointer;font:inherit;border:none;background:var(--accent, #3E7CB1);color:#fff;border-radius:8px;padding:6px 10px;";
   btn.addEventListener("click", () => {
@@ -59,7 +55,7 @@ export function SwRegister() {
     if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
     const register = () => {
       navigator.serviceWorker.register("/sw.js").then((reg) => {
-        /* S217 — waiting worker = an update exists but the old one still owns the tabs */
+        /* Waiting worker = an update exists but the old one still owns the tabs */
         reg.addEventListener("updatefound", () => {
           const next = reg.installing;
           if (!next) return;
@@ -86,7 +82,7 @@ export function SwRegister() {
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "production") return;
-    /* S218 — chunk-load recovery: one reload offer per session */
+    /* Chunk-load recovery: one reload offer per session */
     const offerReload = (what: string) => {
       showUpdateToast(SW_REGISTER_T2);
     };

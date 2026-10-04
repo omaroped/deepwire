@@ -2,11 +2,10 @@ import { NextResponse } from "next/server";
 import fs from "node:fs";
 import path from "node:path";
 
-/* S245 — /api/health: the liveness + version probe.
- * External monitors (S247) poll it; the response carries the build SHA,
+/* /api/health: the liveness + version probe.
+ * External monitors poll it; the response carries the build SHA,
  * the SW version string, and provider reachability CACHED from the last
- * real tutor call (the health probe itself NEVER wakes the paid provider —
- * a monitor you can be billed by is a monitor you learn to disable). */
+ * real tutor call (the health probe itself NEVER wakes the paid provider — a monitor you can be billed by is a monitor you learn to disable). */
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

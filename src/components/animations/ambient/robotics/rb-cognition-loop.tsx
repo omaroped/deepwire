@@ -1,10 +1,9 @@
 "use client";
 
 /* ============================================================
-   M55 — rb-cognition ambient loop (480×270, pure SMIL, 14s)
+   Rb-cognition ambient loop (480×270, pure SMIL, 14s)
    The A* wavefront: cells of a mini grid light one after another
-   in the true expansion order (computed by the same integer A*
-   as the guided scene — phases from exact expansion indices),
+   in the true expansion order (computed by the same integer A* as the guided scene — phases from exact expansion indices),
    a heuristic beacon glows throughout, and when the wavefront
    reaches the goal the final path dots light in sequence.
    ============================================================ */

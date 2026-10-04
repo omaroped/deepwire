@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M41 — tcp-udp ambient loop (480×270, pure SMIL, 12s)
+   Tcp-udp ambient loop (480×270, pure SMIL, 12s)
    Phase A (0–0.5): the TCP three-way handshake with causal
    truth — SYN departs, SYN-ACK departs exactly on arrival,
    ACK completes, then data flows.

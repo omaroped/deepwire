@@ -1,5 +1,5 @@
 /* ============================================================
-   M39 — Subnetting scene labels (bilingual contract)
+   Subnetting scene labels (bilingual contract)
    ============================================================ */
 
 export interface SubnettingLabels {

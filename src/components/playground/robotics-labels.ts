@@ -1,5 +1,5 @@
 /* ============================================================
-   M80 — Robotics playground labels (bilingual; AR source of truth)
+   Robotics playground labels (bilingual; AR source of truth)
    Math tokens (θ1, L1, c2, FK, IK, mm, °) stay LTR Latin by
    convention — the same law as the rb-industrial scene.
    ============================================================ */

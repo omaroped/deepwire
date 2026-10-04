@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M53 — rb-perception guided scene (960×540) · P01-AG04 rewrite
+   Rb-perception guided scene (960×540) · P01-AG04 rewrite
    1. five eyes on one world — camera / lidar / sonar / encoders
       / IMU panels, each rendering the same scene its own way,
       sight lines dropping to the one world beneath
@@ -13,11 +13,9 @@
    4. fusion — Kalman blend: three testimonies → filter → one
       estimate; the uncertainty halo NOW actually shrinks
       (motion-tweened with the gauge bar, same clock), and the
-      fused wall moved out of the funnel's corridor (was: the
-      point line pierced the Kalman box label)
+      fused wall moved out of the funnel's corridor (was: the point line pierced the Kalman box label)
    5. from points to landmarks — golden features extracted from
-      the cloud: wall line, room corner, door edge (the door gap
-      is authored, not painted over)
+      the cloud: wall line, room corner, door edge (the door gap is authored, not painted over)
 
    Layout laws: all text ≥14px from the label tree only; colors
    via CSS variables; geometry LTR; framer one-shot tweens that

@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M72 — py-modules guided scene (960×540)
+   Py-modules guided scene (960×540)
    1. the file becomes a module — mytools.py → mytools
    2. import math — the whole module box, namespaced access
    3. from … import … as — one name pulled, aliased
@@ -173,7 +173,7 @@ function StepFromImport({ labels: L }: { labels: PyModulesLabels }) {
       {/* the line */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={260} y={150} width={440} height={46} rx={10} fill="var(--panel)" />
-        {/* code row (Q3.5 data-dw-code exemption) */}
+        {/* code row (data-dw-code exemption) */}
         <g data-dw-code="true">
         <Lbl x={286} y={174} size={13.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={AMBER}>from</tspan>
@@ -260,7 +260,7 @@ function StepMainGuard({ labels: L }: { labels: PyModulesLabels }) {
         
             </Lbl>
         <motion.rect x={248} y={210} width={340} height={34} rx={8} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: 0.12 }} transition={{ delay: 0.9, duration: 0.5 }} />
-        {/* code row (Q3.5 data-dw-code exemption) */}
+        {/* code row (data-dw-code exemption) */}
         <g data-dw-code="true">
         <Lbl x={296} y={228} size={12} anchor="start" fill="var(--stage-ink)">
           <tspan fill={CYAN}>run_tests()</tspan>

@@ -1,9 +1,8 @@
 "use client";
 
 /* ============================================================
-   M77 — Lab Shell: the full-screen playground surface.
-   Chrome only (sticky header, window frame, related-concept
-   bridge, Esc-close, scroll lock). The workbench itself is the
+   Lab Shell: the full-screen playground surface.
+   Chrome only (sticky header, window frame, related-concept bridge, Esc-close, scroll lock). The workbench itself is the
    lab component mounted as children — the audit probe mounts
    workbenches WITHOUT this shell so audits measure the lab
    geometry, not the chrome.

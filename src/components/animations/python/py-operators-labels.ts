@@ -1,5 +1,5 @@
 /* ============================================================
-   M63 — py-operators scene labels (bilingual contract)
+   Py-operators scene labels (bilingual contract)
    ============================================================ */
 
 export interface PyOperatorsLabels {

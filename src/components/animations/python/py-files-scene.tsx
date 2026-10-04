@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M73 — py-files guided scene (960×540)
+   Py-files guided scene (960×540)
    1. three doors to a file — r / w / a keys
    2. writing with write() — buffer then disk
    3. three grades of reading — read/readline/readlines

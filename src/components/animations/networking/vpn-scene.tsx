@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M75 — VPN guided scene (960×540)
+   VPN guided scene (960×540)
    1. the exposed road — café laptop, snoop eye on the Wi-Fi,
       plain packet crossing the public wire
    2. sealing — nested packets: the inner asleep inside the

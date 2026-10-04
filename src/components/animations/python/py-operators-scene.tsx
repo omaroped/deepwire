@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M63 — py-operators guided scene (960×540)
+   Py-operators guided scene (960×540)
    1. the arithmetic family — four expression tiles
    2. floor & remainder — 7 apples on pair-plates (exact 3+1)
    3. power & comparison — 2**10 ladder + comparison gates

@@ -1,14 +1,12 @@
 "use client";
 
 /* ============================================================
-   M35 — Packets guided scene (960×540)
+   Packets guided scene (960×540)
    The through-line: a picture is not one thing on the network.
-   1. the image dissolves into packets (per-tile diagonal
-      fragments via exact Liang–Barsky clipping — no guessing)
+   1. the image dissolves into packets (per-tile diagonal fragments via exact Liang–Barsky clipping — no guessing)
    2. anatomy under the magnifier — header fields + payload
    3. every packet picks its own path through the router cloud
-      (routers at path waypoints; each packet travels its
-      polyline with linear keyframes and parks by the server)
+      (routers at path waypoints; each packet travels its polyline with linear keyframes and parks by the server)
    4. arrival is scattered (queue = arrival order #4,#1,#3,#5,#2);
       sequence numbers shelve packets into slots in order
    5. loss → visible timeout silence → retransmit request →

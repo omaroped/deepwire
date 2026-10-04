@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M36 — NAT guided scene (960×540)
+   NAT guided scene (960×540)
    Five EXCLUSIVE step blocks:
    1. the home — many devices, ONE public address card at the
       gateway (203.0.113.7 = RFC 5737 documentation range)

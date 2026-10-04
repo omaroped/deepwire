@@ -1,14 +1,13 @@
 "use client";
 
 /* ============================================================
-   M21 — Concept overlay: the full-screen learning surface
+   Concept overlay: the full-screen learning surface
    Esc-closable, focus-trapped, deep-linkable. Integrates the
    terminal frame, camera stage, guided player, loop mode,
    deep-dive sections, quiz, and prev/next navigation with
    RTL-aware keyboard controls.
-   P04-B1: the focus-trap claim is now REAL — useFocusTrap keeps
-   Tab/Shift+Tab cycling inside the dialog (Radix-legal restore
-   on close); Esc stays on the M14.3 keyboard map below.
+   The focus-trap claim is now REAL — useFocusTrap keeps
+   Tab/Shift+Tab cycling inside the dialog (Radix-legal restore on close); Esc stays on the keyboard map below.
    ============================================================ */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -36,9 +35,8 @@ export interface ConceptOverlayProps {
   initialStep?: number;
   onClose: () => void;
   onNavigate: (conceptId: string) => void;
-  /** Q5.6 — 1-based step reports for the host route's ?step= sync
-   *  (the /{locale}/{course}/{concept} island mirrors them into the
-   *  URL via replaceState; optional — the SPA host ignores steps). */
+  /** 1-based step reports for the host route's ?step= sync
+   *  (the /{locale}/{course}/{concept} island mirrors them into the URL via replaceState; optional — the SPA host ignores steps). */
   onStepChange?: (step: number) => void;
 }
 
@@ -47,10 +45,8 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
   const d = useMemo(() => getDict(lang), [lang]);
   const markSeen = useProgressStore((s) => s.markSeen);
   const seen = useProgressStore((s) => s.seen);
-  /* W3-P3.3-C — narrow settings selectors: the whole-store subscription
-     re-rendered the overlay on EVERY settings write (palette
-     keyboardShortcuts toggles, camera-hint dismissals, default-mode/speed
-     changes). Each field subscribes alone; `paused` keeps its own line —
+  /* Narrow settings selectors: the whole-store subscription
+     re-rendered the overlay on EVERY settings write (palette keyboardShortcuts toggles, camera-hint dismissals, default-mode/speed changes). Each field subscribes alone; `paused` keeps its own line —
      it drives MotionConfig and must re-render. */
   const defaultMode = useSettingsStore((s) => s.defaultMode);
   const defaultSpeed = useSettingsStore((s) => s.defaultSpeed);
@@ -64,7 +60,7 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
   const recordConceptOpen = useAnalyticsStore((s) => s.recordConceptOpen);
   const recordQuizAttempt = useAnalyticsStore((s) => s.recordQuizAttempt);
 
-  /* M85 — concept bundle (content + scenes + quiz) loads in one
+  /* Concept bundle (content + scenes + quiz) loads in one
      per-concept chunk; the overlay shows an honest loading shell. */
   const assets = useConceptAssets(conceptId);
   const content = assets?.content;
@@ -88,7 +84,7 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
     if (initialStep && initialStep > 0 && steps.length > 0) player.actions.seekStep(initialStep - 1);
   }, [conceptId, initialStep, steps.length, player.actions]);
 
-  /* Q5.6 — mirror the player position to the host route's ?step=.
+  /* Mirror the player position to the host route's ?step=.
      The first report after the steps arrive only records the baseline
      (the host already knows the deep-linked initial step); every later
      change propagates as a 1-based step number. */
@@ -105,13 +101,13 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
     onStepChange(step1Based);
   }, [onStepChange, steps.length, player.state.stepIndex]);
 
-  /* Q1.1: when the global pause is on, a lesson must not keep auto-advancing
+  /* When the global pause is on, a lesson must not keep auto-advancing
      steps — the player stops while the pause setting is active */
   useEffect(() => {
     if (paused) player.actions.pause();
   }, [paused, player.actions]);
 
-  /* mark seen on open (M27 concept-open semantics) + M82 open count */
+  /* mark seen on open (concept-open semantics) + open count */
   useEffect(() => {
     if (content) {
       markSeen(conceptId);
@@ -252,7 +248,7 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
   const url = `deepwire://${conceptModule.id}/${conceptId}/${mode === "guided" ? "visualizer" : "loop"}`;
 
   /* prev/next titles computed before JSX — avoids the SWC optional-chain
-     temp bug that crashed the overlay in production (M85 hotfix) */
+     temp bug that crashed the overlay in production (hotfix) */
   const seedTitle = (id: string): string => {
     const s = CONCEPT_SEEDS[id];
     if (!s) return "";
@@ -266,11 +262,10 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
       ? { ...(guided.labels[lang] as Record<string, string>), conceptTitle: localeContent.title, tagline: localeContent.tagline }
       : {};
 
-  /* Q6.2 — the guided player root carries its own MotionConfig so every
+  /* The guided player root carries its own MotionConfig so every
      scene entrance, kit loop and step transition inherits reduced motion
      even if the overlay is ever mounted outside the app shell. The value
-     MIRRORS PauseProvider (nested MotionConfig overrides the parent, not
-     merges): "always" while the user pause is on keeps WCAG 2.2.2's
+     MIRRORS PauseProvider (nested MotionConfig overrides the parent, not merges): "always" while the user pause is on keeps WCAG 2.2.2's
      freeze intact; "user" defers to the OS prefers-reduced-motion query
      (framer captures it per mounted element). Loop mode's ambient SMIL
      engine is frozen by PauseProvider + Amb (svg.pauseAnimations). */
@@ -288,7 +283,7 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
       aria-modal="true"
       aria-label={localeContent.title}
     >
-      {/* Q4.8 — desktop floor: max-w-6xl lifts the stage to ~1078 CSS px
+      {/* Desktop floor: max-w-6xl lifts the stage to ~1078 CSS px
           (scale 1.12 over the 960 viewBox) so every nominal ≥ 11 px scene
           text renders ≥ 12 px effective at 1440. The stage column shares the
           width with narration below (unchanged grid). */}

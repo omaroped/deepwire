@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M48 — rb-industrial ambient loop (480×270, pure SMIL, 11s)
+   Rb-industrial ambient loop (480×270, pure SMIL, 11s)
    The canonical FK chain pattern (Appendix C.4): nested
    animateTransform rotates share one dur and begin at document
    time 0, composing as a true forward-kinematics chain.

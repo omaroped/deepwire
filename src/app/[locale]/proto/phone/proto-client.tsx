@@ -1,9 +1,7 @@
 "use client";
 
 /* ============================================================
-   Q4.1 — phone strategy review shell: Prototype A (portrait
-   composition, Q4.2 primitives) beside Prototype B (active
-   camera framing over the REAL py-lists scene), each with the
+   Phone strategy review shell: Prototype A (portrait composition, primitives) beside Prototype B (active camera framing over the REAL py-lists scene), each with the
    step narration moved to HTML below the stage.
 
    Query params: ?proto=a|b|both&step=1..5&lang=ar|en
@@ -58,12 +56,11 @@ export default function ProtoPhoneClient() {
   const focusRect = FOCUS[step] ? FOCUS[step] : FOCUS[0];
   const dir = lang === "ar" ? "rtl" : "ltr";
 
-  /* Q5.3 (ADR-0015): prototype copy from the catalog — ui.proto.
-     W3-P3.1-A: this review shell's lang is a LOCAL ?lang toggle,
+  /* (ADR-0015): prototype copy from the catalog — ui.proto.
+     This review shell's lang is a LOCAL ?lang toggle,
      independent of the URL [locale] and the lang store — the provider
      context does not apply. AR serves statically; EN resolves from the
-     lazy catalog chunk (one transient AR first frame on ?lang=en deep
-     links, same mount order as the pre-split query-param sync). */
+     lazy catalog chunk (one transient AR first frame on ?lang=en deep links, same mount order as the pre-split query-param sync). */
   const [enCatalog, setEnCatalog] = useState<Catalog | null>(null);
   useEffect(() => {
     if (lang !== "en" || enCatalog) return;

@@ -80,7 +80,7 @@ function StepBrushes({ labels }: { labels: Record<string, string> }) {
         {/* rotating commutator drum with contact segments */}
         <g>
           <circle cx={480} cy={290} r={42} fill="var(--panel)" stroke="var(--ink-2)" strokeWidth={1.6} />
-          {/* P03-B2: was SMIL rotate 0;360 dur=3.2s. The SMIL rotate had
+          {/* Was SMIL rotate 0;360 dur=3.2s. The SMIL rotate had
               no center — it spun the segments around the USER-SPACE origin
               (0,0), sweeping them off the drum; the framer loop rotates
               around the drum center (480,290), the intent the segments'

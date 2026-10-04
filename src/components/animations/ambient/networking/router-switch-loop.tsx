@@ -1,14 +1,13 @@
 "use client";
 
 /* ============================================================
-   M40 — Router vs Switch ambient loop (480×270, pure SMIL, 12s)
+   Router vs Switch ambient loop (480×270, pure SMIL, 12s)
    Two phases, causally timed:
    Phase A (0–0.5): UNICAST — a frame dot rides device2 →
    switch → device3; only device3's ring pulses at arrival.
    Phase B (0.5–1): BROADCAST — a dot reaches the switch, then
    THREE dots fan out to every device in the SAME window while
-   a fourth dot toward the router DIES at the fence (a cross
-   pulse — broadcast never crosses).
+   a fourth dot toward the router DIES at the fence (a cross pulse — broadcast never crosses).
    ============================================================ */
 
 import React from "react";

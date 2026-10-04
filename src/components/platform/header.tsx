@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M17 — App shell header
+   App shell header
    Logo · module tabs with live progress rings · coming-soon
    tabs (honestly locked) · ع/EN + Paper/Terminal toggles ·
    mobile drawer below lg.
@@ -22,7 +22,7 @@ import { useFocusTrap } from "@/hooks/useFocusTrap";
 const MODULE_ICONS = { network: Network, bot: Bot, code: Code2, plane: Plane } as const;
 const LAB_ICONS = { network: Network, bot: Bot, code: Code2 } as const;
 
-/* ---------- M85: hand-rolled labs menu (radix stays lazy) ---------- */
+/* ---------- Hand-rolled labs menu (radix stays lazy) ---------- */
 
 function LabsMenu({
   lang,

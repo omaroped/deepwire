@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M44 — TLS ambient loop (480×270, pure SMIL, 12s)
+   TLS ambient loop (480×270, pure SMIL, 12s)
    The 1-RTT handshake cycle with strict causality:
      ClientHello    0.02–0.12  client → server (cyan)
      ServerHello+   0.12–0.24  server → client (green)  [on CH arrival]

@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M67 — py-lists guided scene (960×540)
+   Py-lists guided scene (960×540)
    1. a shelf numbered from zero — order preserved, indexes 0..2
    2. direct & negative addressing — [0] jumps front, [-1] back
    3. growing & shrinking in place — append lands, pop lifts

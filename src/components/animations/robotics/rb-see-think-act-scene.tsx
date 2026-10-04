@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M52 — rb-see-think-act guided scene (960×540)
+   Rb-see-think-act guided scene (960×540)
    1. the pure cycle — eye → computation → motor → world → eye
    2. the confident blind — open loop: programmed path repeated,
       box struck, feedback arrow severed
@@ -57,9 +57,9 @@ function StepPure({ labels: L }: { labels: RbSeeThinkActLabels }) {
 
       {/* Step 8 — the three pipeline nodes glow: the sensor
           eye (cyan), the planner (violet), the motor (accent).
-          Q6.3 motion review: the three SMIL breathers ran IN PHASE,
+          Motion review: the three SMIL breathers ran IN PHASE,
           flattening the narrated eye→think→act sequence into one
-          uniform pulse — quieted to static glow (D-022 quiescence);
+          uniform pulse — quieted to static glow (quiescence);
           the pop-in choreography is the step's single focal story. */}
       <Aura x={eye.x} y={eye.y} r={64} color={CYAN} dur={4.2} pulse={false} />
       <Aura x={think.x} y={think.y} r={60} color={VIOLET} dur={4.2} pulse={false} />

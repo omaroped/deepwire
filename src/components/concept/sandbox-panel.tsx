@@ -1,9 +1,8 @@
 "use client";
 
 /* ============================================================
-   M77 — Sandbox Panel: the live "what-if" control surface.
-   Rendered as an overlay INSIDE the camera stage (above the
-   pan/zoom/orbit transform layer, never transformed itself) so
+   Sandbox Panel: the live "what-if" control surface.
+   Rendered as an overlay INSIDE the camera stage (above the pan/zoom/orbit transform layer, never transformed itself) so
    learners can experiment while the camera stays fully usable.
    Reads its SandboxSpec and writes values/triggers into the
    sandbox store. Collapsible, RTL-logical, house-token styled.

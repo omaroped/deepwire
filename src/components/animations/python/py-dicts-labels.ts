@@ -1,5 +1,5 @@
 /* ============================================================
-   M68 — py-dicts scene labels (bilingual contract)
+   Py-dicts scene labels (bilingual contract)
    ============================================================ */
 
 export interface PyDictsLabels {

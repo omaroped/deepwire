@@ -1,7 +1,6 @@
 /* ============================================================
-   M12.4 — Module registry & phase structure (Q7.2 revision)
-   The DATA is generated from courses/** (src/generated/manifest.ts,
-   ADR-0017 D4) — this module keeps the TYPES and the derived
+   Module registry & phase structure (revision)
+   The DATA is generated from courses/** (src/generated/manifest.ts, ADR-0017 D4) — this module keeps the TYPES and the derived
    helpers the app already imports. Adding a course is adding a
    folder + `bun run gen:registry`, never an edit here.
    ============================================================ */

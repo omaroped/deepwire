@@ -1,5 +1,5 @@
 /* ============================================================
-   M37 — DHCP scene labels (bilingual contract)
+   DHCP scene labels (bilingual contract)
    ============================================================ */
 
 export interface DhcpLabels {

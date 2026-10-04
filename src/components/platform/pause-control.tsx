@@ -5,27 +5,20 @@
 
    PauseProvider (mount once, wraps the app):
    - owns the SMIL clock: pause/unpause every SVG present, and via a
-     MutationObserver every SVG mounted LATER (a concept opened after
-     the toggle animates no more).
-   - Q6.2: the SMIL hold is `paused || prefers-reduced-motion` — the
+     MutationObserver every SVG mounted LATER (a concept opened after the toggle animates no more).
+   -: the SMIL hold is `paused || prefers-reduced-motion` — the
      OS reduce preference freezes every SMIL loop exactly like the
-     manual pause does (pauseAnimations on every rendered loop SVG,
-     live unpause + resume when the preference turns off — the media
-     query is listened to), making the globals.css reduce block's
+     manual pause does (pauseAnimations on every rendered loop SVG, live unpause + resume when the preference turns off — the media query is listened to), making the globals.css reduce block's
      "SMIL ambient loops pause" comment TRUE.
    - sets <html data-paused> which globals.css reads to freeze CSS
-     animations and transitions (user pause only — reduce has its own
-     CSS block there).
+     animations and transitions (user pause only — reduce has its own CSS block there).
    - wraps the tree in framer-motion's MotionConfig so reduced motion
-     ("always" while paused, "user" otherwise — framer reads the OS
-     media query per mounted element) applies to every motion element
+     ("always" while paused, "user" otherwise — framer reads the OS media query per mounted element) applies to every motion element
      without touching scene code.
    - the `p` shortcut is ignored while focus sits in any text entry
      surface (input, textarea, select, contenteditable, .monaco-editor).
 
-   PauseButton (rendered inside the home header toggles row and the
-   concept overlay header row — never position:fixed, so it can never
-   cover the overlay close button): lucide Pause/Play glyphs,
+   PauseButton (rendered inside the home header toggles row and the concept overlay header row — never position:fixed, so it can never cover the overlay close button): lucide Pause/Play glyphs,
    single-language aria-label, state from the settings store
    (deepwire-settings-v1 — no direct localStorage writes).
    ============================================================ */
@@ -53,7 +46,7 @@ function applySmilPause(on: boolean, root: ParentNode = document) {
 
 export function PauseProvider({ children }: { children?: React.ReactNode }) {
   const paused = useSettingsStore((s) => s.paused);
-  /* Q6.2 — the OS reduce preference joins the manual pause as a SMIL
+  /* The OS reduce preference joins the manual pause as a SMIL
      hold; both release through the same unpause path. */
   const reduced = usePrefersReducedMotion();
   const smilHold = paused || reduced;
@@ -87,7 +80,7 @@ export function PauseProvider({ children }: { children?: React.ReactNode }) {
   }, [paused, smilHold]);
 
   /* `p` shortcut — inert inside any text entry surface.
-     Q6.4 (P10-B1): gated behind the keyboardShortcuts setting
+     Gated behind the keyboardShortcuts setting
      (command palette → quick actions) per WCAG 2.1.4. */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -109,7 +102,7 @@ export function PauseProvider({ children }: { children?: React.ReactNode }) {
 export function PauseButton({ className }: { className?: string }) {
   const paused = useSettingsStore((s) => s.paused);
   const setPaused = useSettingsStore((s) => s.setPaused);
-  /* W3-P3.1-A — UI strings from the provider context instead of the
+  /* UI strings from the provider context instead of the
      eager dict(lang) shim (keeps en.ts off the layout's initial graph);
      the old useLangStore subscription here fed ONLY dict() — the
      context swap re-renders the labels now. */

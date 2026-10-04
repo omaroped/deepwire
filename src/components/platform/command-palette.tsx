@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M28 — Search & Command Palette (cmdk + Radix Dialog)
+   Search & Command Palette (cmdk + Radix Dialog)
    - Searches modules, every catalog concept (AR/EN + taglines),
      and every key term (Latin term + bilingual glosses).
    - RTL discipline: panel anchors to the inline-START edge —
@@ -39,7 +39,7 @@ import { COMMAND_PALETTE_T1, COMMAND_PALETTE_T2 } from "./command-palette-texts"
 
 const MODULE_ICONS = { network: Network, bot: Bot, code: Code2, plane: Plane } as const;
 
-/* ---------- M28 search filter (Arabic-aware, precise ranking) ----------
+/* ---------- Search filter (Arabic-aware, precise ranking) ----------
    cmdk contract (verified in node_modules/cmdk/dist): the filter
    returns a score; items scoring > 0 render, sorted descending.
    We deliberately replace the default fuzzy matcher — it ranked
@@ -95,9 +95,8 @@ export function CommandPalette({
   const lang = useLangStore((s) => s.lang);
   const setLang = useLangStore((s) => s.setLang);
   const toggleTheme = useThemeStore((s) => s.toggle);
-  /* Q6.4 (P10-B1): the WCAG 2.1.4 off-switch for single-key shortcuts lives
-     here, in the palette's quick actions (the surface the product already
-     brands as "search & shortcuts"). */
+  /* The WCAG 2.1.4 off-switch for single-key shortcuts lives
+     here, in the palette's quick actions (the surface the product already brands as "search & shortcuts"). */
   const keyboardShortcuts = useSettingsStore((s) => s.keyboardShortcuts);
   const setKeyboardShortcuts = useSettingsStore((s) => s.setKeyboardShortcuts);
   const d = getDict(lang);

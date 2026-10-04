@@ -1,11 +1,10 @@
 "use client";
 
 /* ============================================================
-   M50 — rb-service ambient loop (480×270, pure SMIL, 14s)
+   Rb-service ambient loop (480×270, pure SMIL, 14s)
    The service round: a delivery cart rides a rectangular route
    passing four stations (home, hospital, hotel, farm). The cart
-   HOLDS at each station (windowed keyPoints on animateMotion —
-   holds built from exact perimeter fractions), and each station
+   HOLDS at each station (windowed keyPoints on animateMotion — holds built from exact perimeter fractions), and each station
    pulses exactly while the cart is parked there (causal).
    ============================================================ */
 

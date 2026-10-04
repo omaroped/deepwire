@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M34 — mac-address ambient loop (480×270, pure SMIL, 12s)
+   Mac-address ambient loop (480×270, pure SMIL, 12s)
    The factory stamp: the six hex pairs of 3C:5A:B4:9F:1E:02
    stamp in one by one (staggered Timed windows), then the
    OUI / serial split reveals: divider + maker half / card half

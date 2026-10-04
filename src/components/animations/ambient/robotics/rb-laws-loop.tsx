@@ -1,12 +1,10 @@
 "use client";
 
 /* ============================================================
-   M47 — rb-laws ambient loop (480×270, pure SMIL, 10s)
+   Rb-laws ambient loop (480×270, pure SMIL, 10s)
    Speedy's eternal orbit: the robot glyph rides a dashed orbit
    around the hatched selenium danger zone. Two opposing force
-   arrows pulse in causal alternation — Law 2 (green, pulling
-   inward) during the first half of the cycle, Law 3 (red,
-   pushing outward) during the second half — while the radius
+   arrows pulse in causal alternation — Law 2 (green, pulling inward) during the first half of the cycle, Law 3 (red, pushing outward) during the second half — while the radius
    never changes. That is the loophole, forever.
    ============================================================ */
 

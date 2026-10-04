@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M79 — Python Playground (ملعب بايثون)
+   Python Playground (ملعب بايثون)
    REAL CPython execution via Pyodide/WASM (lazy singleton), a
    sys.settrace line tracer producing per-step memory snapshots,
    and Python's own ast module for the code-structure graph.
@@ -12,8 +12,7 @@
    Panels:
    - Monaco editor (self-hosted /monaco/vs, LTR by convention)
    - Live memory: xyflow — stack frames (left) → names → heap
-     values (right); shared values converge (aliasing made
-     visible). Deterministic manual layout, no auto-zoom.
+     values (right); shared values converge (aliasing made visible). Deterministic manual layout, no auto-zoom.
    - Code structure: xyflow — AST statement tree, active node
      highlighted by the current execution step.
    Audit mode: same panels frozen at (program, step) — no

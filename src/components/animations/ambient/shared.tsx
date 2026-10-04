@@ -1,14 +1,13 @@
 "use client";
 
 /* ============================================================
-   M09 — Ambient loop engine (480×270, pure SMIL)
+   Ambient loop engine (480×270, pure SMIL)
    All five SMIL critical rules enforced by construction:
    1. keyTimes span [0,1], strictly monotonic, clamped
    2. per-property transitions each carry their own repeat
    3. end-of-phase fades occupy ~3% of the cycle
    4. position by explicit index — never charCodeAt math
-   5. nested rotate composes as a true FK chain (shared dur,
-      begin at document time 0)
+   5. nested rotate composes as a true FK chain (shared dur, begin at document time 0)
    Zero JS per frame — 15 loops run simultaneously on cards.
    ============================================================ */
 
@@ -21,15 +20,15 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 export const AMB_W = 480;
 export const AMB_H = 270;
 
-/* ---------- bilingual caption picker (M71.1 law: loops localize prose) ----------
-   DELETED in Q5.3 (ADR-0015 D4): the ambText(lang, ar, en) helper carried
+/* ---------- bilingual caption picker (law: loops localize prose) ----------
+   DELETED in (ADR-0015 D4): the ambText(lang, ar, en) helper carried
    bilingual literals at every call site. Loops now carry typed labels trees
    (X_LOOP_LABELS, AR truth + EN mirror) picked once per mount —
    `const L = X_LOOP_LABELS[lang ?? "ar"]` — and eslint's no-inline-bilingual
    keeps the grave sealed. Code tokens stay Latin by convention and never
    enter labels. */
 
-/* ---------- keyframe sanitizer (M08.2/M09.3) ---------- */
+/* ---------- keyframe sanitizer ---------- */
 
 /** Clamp a value into [0,1] */
 export const cl01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -65,7 +64,7 @@ export function windowKeyTimes(start: number, travel: number): { keyTimes: strin
 }
 
 /**
- * M15 — Lawful opacity pulse inside a time window (rules 1–3).
+ * Lawful opacity pulse inside a time window (rules 1–3).
  * Hand-rolled `keyTimes` lists like "0.52;0.58;0.72" are ILLEGAL:
  * linear calcMode requires the first keyTime to be 0 and the last
  * to be 1. This helper returns a full [0,1]-spanning, strictly
@@ -73,8 +72,7 @@ export function windowKeyTimes(start: number, travel: number): { keyTimes: strin
  * `start`, rises linearly to `peak` over `rise`, falls back over
  * `fall`, then rests until the cycle ends.
  *
- * M71.2 fix: the value at keyTime `e` is REST (the fall COMPLETES
- * at e). The previous mapping held `peak` through `e` and faded
+ * Fix: the value at keyTime `e` is REST (the fall COMPLETES at e). The previous mapping held `peak` through `e` and faded
  * across [e, 1] — every pulse left a half-cycle afterglow tail
  * (stray parked dots / lingering captions at wrong phases). The
  * values list [rest, rest, peak, rest, rest] over keyTimes
@@ -110,14 +108,10 @@ export function Amb({
   title?: string;
   className?: string;
 }) {
-  /* Q6.2 — engine-level motion gates on the loop's own SVG clock.
-     Both holds freeze the SMIL timeline via pauseAnimations() (the
-     static composed frame wherever the clock sits is the reduce
-     state); releasing either hold unpauses live:
-     - prefers-reduced-motion: the OS preference (media query,
-       live-listened — flipping it off re-renders/resumes);
-     - the global user pause (the same store that drives
-       <html data-paused>). PauseProvider pauses document-wide on
+  /* Engine-level motion gates on the loop's own SVG clock.
+     Both holds freeze the SMIL timeline via pauseAnimations() (the static composed frame wherever the clock sits is the reduce state); releasing either hold unpauses live:
+     - prefers-reduced-motion: the OS preference (media query, live-listened — flipping it off re-renders/resumes);
+     - the global user pause (the same store that drives <html data-paused>). PauseProvider pauses document-wide on
        mount AND for late-mounted SVGs; this per-engine effect keeps
        each loop lawful even if it renders outside that tree.
      Where SVG pause is unavailable (non-SMIL svg), the try/catch

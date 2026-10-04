@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M61 — py-variables guided scene (960×540)
+   Py-variables guided scene (960×540)
    Variables as named boxes; Python nuance: names BIND to
    objects. Step 5 is an interactive sandbox.
    ============================================================ */
@@ -136,7 +136,7 @@ function StepReassign({ labels }: { labels: PyVariablesLabels }) {
             </Lbl>
       <NamedBox x={430} y={280} name="x" value="7" />
       {/* the old value appears beside the box, then sinks away and fades
-          (M15: never at rest over the name tag or the new value) */}
+          (never at rest over the name tag or the new value) */}
       <motion.text
         initial={{ opacity: 0, x: 0, y: 0 }}
         animate={{ opacity: [0, 0.85, 0.85, 0], x: [0, 0, -26, -58], y: [0, 0, 26, 62] }}

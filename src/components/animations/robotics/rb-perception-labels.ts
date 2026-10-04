@@ -1,8 +1,7 @@
 /* ============================================================
-   M53 — rb-perception scene labels (bilingual contract)
+   Rb-perception scene labels (bilingual contract)
    P01-AG04: extended for the sweep rewrite —
-   · eyeCol replaces the lang-ternary column header (byte-verbatim
-     via the Q5.4 companion RB_PERCEPTION_SCENE_T1);
+   · eyeCol replaces the lang-ternary column header (byte-verbatim via the companion RB_PERCEPTION_SCENE_T1);
    · encPower/encBlind/imuPower/imuBlind complete the five-eye
      comparison table (was 3 of 5 eyes);
    · noiseNote / s2Verdict / tighter give steps 2–4 their own

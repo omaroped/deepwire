@@ -1,5 +1,5 @@
 /* ============================================================
-   M43 — HTTP/HTTPS scene labels (bilingual contract)
+   HTTP/HTTPS scene labels (bilingual contract)
    ============================================================ */
 
 export interface HttpHttpsLabels {

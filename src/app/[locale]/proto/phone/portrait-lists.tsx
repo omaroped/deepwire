@@ -1,18 +1,17 @@
 "use client";
 
 /* ============================================================
-   Q4.1 PROTOTYPE A — Portrait phone composition (390×844).
+   PROTOTYPE A — Portrait phone composition (390×844).
 
    The phone-first composition strategy: on narrow screens the
    scene is RE-COMPOSED as a portrait stage whose stage units are
    1:1 with CSS pixels at 390×844 — role tokens therefore render
-   at their nominal effective size (body 13 px ≥ 12 px law, R7.5)
+   at their nominal effective size (body 13 px ≥ 12 px law)
    with NO camera zoom. The step narration moves to HTML below
-   the stage (per the Q4.1 plan); the in-scene caption strip
+   the stage (per the plan); the in-scene caption strip
    carries only a status line.
 
-   Built entirely from the Q4.2 layout primitives (Slot zones,
-   Box/BoxText, Row/Column/Grid, Anchor) over the py-lists
+   Built entirely from the layout primitives (Slot zones, Box/BoxText, Row/Column/Grid, Anchor) over the py-lists
    teaching content, so Omar reviews strategy AND primitives at
    once. A composition prototype — deliberately leaner visuals
    than the flagship 960×540 scene.

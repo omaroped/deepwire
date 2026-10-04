@@ -1,5 +1,5 @@
 /* ============================================================
-   M79 — Canonical playground programs (deterministic audit grid)
+   Canonical playground programs (deterministic audit grid)
    Each program: small, pure (no input/randomness/time), and
    mapped to the curriculum concepts it exercises. Same source →
    same trace, byte-for-byte (CPython under WASM).

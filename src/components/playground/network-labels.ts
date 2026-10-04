@@ -1,5 +1,5 @@
 /* ============================================================
-   M78 — Network playground labels (bilingual; AR source of truth)
+   Network playground labels (bilingual; AR source of truth)
    Event templates use {param} interpolation — resolved by the
    log renderer. Latin technical tokens (IP, TTL, R1) stay LTR.
    ============================================================ */

@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M37 — DHCP ambient loop (480×270, pure SMIL, 12s)
+   DHCP ambient loop (480×270, pure SMIL, 12s)
    The DORA cycle with strict causal chaining: each message
    departs exactly when the previous arrives.
      D 0.02–0.14  client → server (broadcast, violet)

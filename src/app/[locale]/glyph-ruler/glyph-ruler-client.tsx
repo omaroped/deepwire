@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   S102 — The glyph-ruler client (TEST-ONLY ROUTE; gated by page.tsx per Q1.8)
+   The glyph-ruler client (TEST-ONLY ROUTE; gated by page.tsx)
 
    A tiny fixed page that renders fixed strings at fixed sizes in
    every font the app ships, so the glyph-ruler harness

@@ -1,5 +1,5 @@
 /* ============================================================
-   M50 — rb-service scene labels (bilingual contract)
+   Rb-service scene labels (bilingual contract)
    ============================================================ */
 
 export interface RbServiceLabels {

@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M45 — Firewall ambient loop (480×270, pure SMIL, 12s)
+   Firewall ambient loop (480×270, pure SMIL, 12s)
    The gate verdicts: four packets stream in from the internet;
    the wall judges each at arrival (causal verdicts):
      :443 → passes (dot continues to the LAN, check pulse)

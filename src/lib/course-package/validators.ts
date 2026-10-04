@@ -1,14 +1,12 @@
 /* ============================================================
-   Q7.1 / ADR-0017 D2 — the course-package validator of record.
-   Hand-rolled, dependency-free (the S051–S056 dependency diet
-   removed zod; a build-only schema does not justify resurrecting
-   it — same validation style as src/content/types.ts). Encodes
+   ADR-0017 D2 — the course-package validator of record.
+   Hand-rolled, dependency-free (the dependency diet removed zod; a build-only schema does not justify resurrecting it — same validation style as src/content/types.ts). Encodes
    the content LAWS: bilingual AR-first keys, kebab ids, phase/
    quiz/scene cross-references, difficulty 1–3, minutes 1–30,
    exactly 3 overview paragraphs, strict unknown-key rejection.
-   The Q7.2 generator consumes THIS file — the law and its
+   The generator consumes THIS file — the law and its
    enforcement cannot drift apart.
-   NOTE: YAML parsing lands with Q7.2; validators take PARSED
+   NOTE: YAML parsing lands with; validators take PARSED
    objects, so fixtures in tests are plain JSON.
    Every check returns a named error string (empty = valid).
    ============================================================ */

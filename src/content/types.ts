@@ -1,5 +1,5 @@
 /* ============================================================
-   M12.1 — The canonical content model (typed, validated)
+   The canonical content model (typed, validated)
    overview: exactly 3 paragraphs, 3–5 sentences each.
    realWorld: exactly 3 facts. steps: exactly 5.
    Arabic-first: AR is the source of truth; EN mirrors index-aligned.
@@ -7,7 +7,7 @@
 
 import { GENERATED_COURSES } from "../generated/manifest.ts";
 
-/* Q7.3 — the course-id union is DERIVED from the generated manifest
+/* The course-id union is DERIVED from the generated manifest
    (courses/**): a new course folder extends the type automatically.
    Relative .ts import so plain-node gates resolve it too. */
 export type ModuleId = (typeof GENERATED_COURSES)[number]["id"];
@@ -56,11 +56,11 @@ export interface GuidedStep {
   duration: number;
 }
 
-/* ---------- S303 — motion ideas (Law #3 becomes data) ---------- */
+/* ---------- Motion ideas (Law #3 becomes data) ---------- */
 
 export interface MotionIdea {
   /** canonical kebab id, e.g. "packet-travel"; cross-concept ideas reuse
-      the same id (the S304 registry builds on this) */
+      the same id (the registry builds on this) */
   id: string;
   /** Arabic label — what the motion TEACHES, not what it looks like */
   ar: string;
@@ -76,13 +76,13 @@ export interface BilingualConcept {
   steps: { ar: GuidedStep[]; en: GuidedStep[] };
   /** names every element of the ambient loop (semantic-motion law) */
   loop: { ar: string; en: string };
-  /** S303 — the pedagogical vocabulary scenes claim via
+  /** The pedagogical vocabulary scenes claim via
       data-motion-map="{elementId}:{ideaId}"; gate-motion-map fails
       unmapped movers, dead ideas and tombstone claims (Law #3). */
   motionIdeas?: MotionIdea[];
 }
 
-/* ---------- validators (M12.1) ---------- */
+/* ---------- validators ---------- */
 
 export function validateContent(c: ConceptContent, where: string): string[] {
   const errs: string[] = [];

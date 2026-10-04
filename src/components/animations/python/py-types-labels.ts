@@ -1,5 +1,5 @@
 /* ============================================================
-   M62 — py-types scene labels (bilingual contract)
+   Py-types scene labels (bilingual contract)
    ============================================================ */
 
 export interface PyTypesLabels {

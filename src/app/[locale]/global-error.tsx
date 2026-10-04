@@ -3,7 +3,7 @@
 import { GLOBAL_ERROR_X1, GLOBAL_ERROR_X2 } from "./global-error-texts";
 
 
-/* S268 — the LAST boundary: the whole app shell failed. Minimal HTML so it
+/* The LAST boundary: the whole app shell failed. Minimal HTML so it
  * renders even when the framework stylesheet is gone. */
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (

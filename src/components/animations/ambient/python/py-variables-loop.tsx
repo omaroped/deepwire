@@ -1,13 +1,12 @@
 "use client";
 
 /* ============================================================
-   M61 — py-variables ambient loop (480×270, pure SMIL, 10s)
+   Py-variables ambient loop (480×270, pure SMIL, 10s)
    Named boxes whose values are created, swapped and replaced:
    x=5 → x=7 (old value drifts away) → a=b binding arrows.
 
-   M15 audit law: no two visible texts may ever share space —
-   the value swap is DISCRETE (5 fully gone before 7 appears;
-   7 fully gone before 5 returns at cycle restart) and the old
+   Audit law: no two visible texts may ever share space —
+   the value swap is DISCRETE (5 fully gone before 7 appears; 7 fully gone before 5 returns at cycle restart) and the old
    value drifts diagonally up-right, clearing the "x" name tag
    column before it crosses the label band.
    ============================================================ */

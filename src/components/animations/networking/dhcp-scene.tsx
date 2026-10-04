@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M37 — DHCP guided scene (960×540)
+   DHCP guided scene (960×540)
    The DORA story with protocol causality:
    1. a guest with nothing — empty identity card
    2. DISCOVER — broadcast to 255.255.255.255, source 0.0.0.0
@@ -72,7 +72,7 @@ function StepGuest({ labels }: { labels: DhcpLabels }) {
           strokeWidth={2.2}
           strokeLinecap="round"
           initial={{ opacity: 0 }}
-          /* one-shot entrance pulse → hold (motion law: guided quiescence, D-022) */
+          /* one-shot entrance pulse → hold (motion law: guided quiescence) */
           animate={{ opacity: [0, 0.75, 0.35] }}
           transition={{ duration: 1.8, times: [0, 0.5, 1], delay: i * 0.25 }}
         />

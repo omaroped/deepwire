@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M74 — py-exceptions guided scene (960×540)
+   Py-exceptions guided scene (960×540)
    1. the error halts everything — uncaught ValueError, traceback
    2. the try / except net — the acrobat falls and is caught
    3. catch the specific type — the four common exceptions

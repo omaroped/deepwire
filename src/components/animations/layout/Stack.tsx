@@ -1,15 +1,11 @@
 "use client";
 
 /* ============================================================
-   Q4.2 — Row / Column / Grid: gap + logical alignment stacks.
+   Row / Column / Grid: gap + logical alignment stacks.
 
-   Items carry their OWN size (fixed geometry, or measured at the
-   call site with useMeasuredTextWidth / useMeasuredWidths —
-   hooks cannot run per-item inside a map, so measurement stays
-   at the scene level and the stack stays pure positioning).
+   Items carry their OWN size (fixed geometry, or measured at the call site with useMeasuredTextWidth / useMeasuredWidths — hooks cannot run per-item inside a map, so measurement stays at the scene level and the stack stays pure positioning).
    Placement is done by the pure kernel (geometry.ts):
-   - Row: main axis along the READING direction (rtl flows
-     right→left — array order IS reading order).
+   - Row: main axis along the READING direction (rtl flows right→left — array order IS reading order).
    - Column: stacked downward; cross "start" = reading start.
    - Grid: row-major cells in READING order.
    ============================================================ */
@@ -35,7 +31,7 @@ export interface StackItem {
   node: (r: Rect) => ReactNode;
 }
 
-/** Q4.5 — the container outline a Stack registers with the dev
+/** The container outline a Stack registers with the dev
  * overlay (union of the translated child rects). */
 function useStackDebug(kind: string, rects: Rect[], x: number, y: number): void {
   const abs = rects.map((r) => translate(r, x, y));

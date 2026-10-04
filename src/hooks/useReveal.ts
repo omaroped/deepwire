@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M85 — useReveal: IntersectionObserver scroll reveal
+   UseReveal: IntersectionObserver scroll reveal
    Replaces framer-motion's useInView on the landing shell so
    the initial route ships without the motion library.
    Fires once (matching the old `once: true` semantics).

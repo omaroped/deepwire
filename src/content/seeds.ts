@@ -1,7 +1,6 @@
 /* ============================================================
    Concept seeds — all concept IDs with Arabic titles & taglines
-   (Q7.2 revision: data generated from courses/** per ADR-0017 D4;
-   this module keeps the Seed shape the app already imports).
+   (revision: data generated from courses/** per ADR-0017 D4; this module keeps the Seed shape the app already imports).
    ============================================================ */
 
 import type { Difficulty } from "./types";

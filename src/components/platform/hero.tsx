@@ -1,9 +1,8 @@
 "use client";
 
 /* ============================================================
-   M16 — Landing hero
-   Arsenica-role serif headline · module ambient canvas (SMIL,
-   zero JS/frame) · live-typing terminal cycling concept names.
+   Landing hero
+   Arsenica-role serif headline · module ambient canvas (SMIL, zero JS/frame) · live-typing terminal cycling concept names.
    ============================================================ */
 
 import React, { Suspense, useEffect, useRef, useState } from "react";
@@ -16,8 +15,8 @@ import { useLangStore, useSettingsStore, type ModuleId } from "@/stores/platform
 import counts from "../../../docs/counts.json";
 import { getCourseAmbientLoop } from "@/components/animations/lazy-registry";
 
-/* ---------- live-typing terminal (M16.3) ----------
-   P04-B1 — the JS setTimeout loop now honors BOTH platform motion
+/* ---------- live-typing terminal ----------
+   The JS setTimeout loop now honors BOTH platform motion
    gates it used to ignore (inventory #30, worst-10 #5):
    - global pause: settings.paused is the store that drives
      <html data-paused> (pause-control) — while set, the timer is
@@ -100,31 +99,24 @@ function LiveTerminal({ titles, label }: { titles: string[]; label: string }) {
 
 export function Hero({ moduleId, onStart }: { moduleId: ModuleId; onStart: () => void }) {
   const lang = useLangStore((s) => s.lang);
-  /* W3-P3.1-A — UI strings from the provider context (URL-locale catalog,
-     store-aware on post-hydration toggles) instead of the eager
-     dict(lang) shim — this is what empties the dictionaries shim (and
-     en.ts with it) out of the /ar initial graph. `lang` stays the
+  /* UI strings from the provider context (URL-locale catalog, store-aware on post-hydration toggles) instead of the eager
+     dict(lang) shim — this is what empties the dictionaries shim (and en.ts with it) out of the /ar initial graph. `lang` stays the
      content-pick source for bilingual ternaries (ADR-0015 D3). */
   const d = useCatalog().ui;
   const mod = MODULES[moduleId];
 
-  /* Q5.3: plain compute — the react-compiler could not preserve this memo
-     once the component compiled cleanly (bilingual ternary is a content
-     property pick, ADR-0015 D3); mapping the module sequence is cheap. */
+  /* Plain compute — the react-compiler could not preserve this memo
+     once the component compiled cleanly (bilingual ternary is a content property pick, ADR-0015 D3); mapping the module sequence is cheap. */
   const titles = moduleSequence(moduleId).map((id) =>
     lang === "ar" ? CONCEPT_SEEDS[id]?.title : CONCEPT_SEEDS[id]?.titleEn
   );
 
-  /* Q7.3 — the hero's ambient loop pick is generated data (course.yaml
-     pointers), not a course-id ternary chain.
+  /* The hero's ambient loop pick is generated data (course.yaml pointers), not a course-id ternary chain.
      W1-P1.1 — the pick moved from the EAGER registry
-     (`(COURSE_FALLBACKS[moduleId] ?? DEFAULT_COURSE_FALLBACK).ambient.Loop`,
-     which statically dragged the whole 62-scene graph into the home route's
-     initial JS) to its generated LAZY twin: same course keys, same
+     (`(COURSE_FALLBACKS[moduleId] ?? DEFAULT_COURSE_FALLBACK).ambient.Loop`, which statically dragged the whole 62-scene graph into the home route's initial JS) to its generated LAZY twin: same course keys, same
      networking default, same module-ambient components — resolved via
      React.lazy + import() so the scene library ships as its own chunk.
-     Loop identity stays stable across re-renders (module-scope lazy
-     wrappers in lazy-registry.tsx); the key={`amb-${moduleId}`} remount
+     Loop identity stays stable across re-renders (module-scope lazy wrappers in lazy-registry.tsx); the key={`amb-${moduleId}`} remount
      on course switch is unchanged. */
   const Ambient = getCourseAmbientLoop(moduleId);
 

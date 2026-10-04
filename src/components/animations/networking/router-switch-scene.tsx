@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M40 — Router vs Switch guided scene (960×540)
+   Router vs Switch guided scene (960×540)
    1. the LAN star — frame to a destination MAC, correct port
       lights at delivery
    2. learning — the MAC table fills entry by entry

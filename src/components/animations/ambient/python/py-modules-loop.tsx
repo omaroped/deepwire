@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M72 — py-modules ambient loop (480×270, pure SMIL, 10s)
+   Py-modules ambient loop (480×270, pure SMIL, 10s)
    The symbol flow: the module crate sits left; three symbol
    chips fly out through the import gate and land in the
    program's namespace shelf on the right — math.pi, math.sqrt,

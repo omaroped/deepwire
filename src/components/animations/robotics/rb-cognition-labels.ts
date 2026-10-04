@@ -1,5 +1,5 @@
 /* ============================================================
-   M55 — rb-cognition scene labels (bilingual contract)
+   Rb-cognition scene labels (bilingual contract)
    ============================================================ */
 
 export interface RbCognitionLabels {

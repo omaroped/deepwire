@@ -1,8 +1,7 @@
 /* ============================================================
-   M05 — i18n Architecture, Arabic-first
+   I18n Architecture, Arabic-first
    DEPRECATED SHIM (Q5.2a, ADR-0015): the catalog now lives in
-   ./catalog/ (ar.ts = source of truth, en.ts = compile-checked
-   mirror). This file keeps the legacy DICTS / dict() surface for
+   ./catalog/ (ar.ts = source of truth, en.ts = compile-checked mirror). This file keeps the legacy DICTS / dict() surface for
    existing imports; new code imports from "@/lib/i18n/catalog".
    The hand-written Dictionary interface is retired — the type is
    derived from the AR source (missing keys = compile errors).

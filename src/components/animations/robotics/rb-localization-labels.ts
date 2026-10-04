@@ -1,5 +1,5 @@
 /* ============================================================
-   M54 — rb-localization scene labels (bilingual contract)
+   Rb-localization scene labels (bilingual contract)
    P01-AG05: every visible string lives here — including the
    numeric readouts (encoder spec, GPS accuracy, pose triple) —
    so the .tsx carries geometry only, zero text literals.

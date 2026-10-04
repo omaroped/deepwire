@@ -1,14 +1,11 @@
 "use client"
 
 /* ============================================================
-   P04-B1 — token-law fix (inventory #71, worst-10 #1): this was the
-   only shadcn-token file in the tree (`bg-primary`/`bg-input` + banned
-   `dark:` variants). It now uses the platform's CSS-var tokens
-   directly (globals.css law: "All colors are CSS variables; dark:
-   variants are banned") — the tokens themselves are theme-aware, so
+   Token-law fix (inventory #71, worst-10 #1): this was the
+   only shadcn-token file in the tree (`bg-primary`/`bg-input` + banned `dark:` variants). It now uses the platform's CSS-var tokens
+   directly (globals.css law: "All colors are CSS variables; dark: variants are banned") — the tokens themselves are theme-aware, so
    paper and terminal both render on-palette with zero dark: rules.
-   RTL: the thumb slide mirrors via the rtl: variant (the Radix root
-   is direction-neutral; translate-x is physical).
+   RTL: the thumb slide mirrors via the rtl: variant (the Radix root is direction-neutral; translate-x is physical).
    ============================================================ */
 
 import * as React from "react"

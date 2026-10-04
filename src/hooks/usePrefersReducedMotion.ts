@@ -1,11 +1,9 @@
 "use client";
 
 /* ============================================================
-   Q6.2 — live-updating prefers-reduced-motion hook.
+   Live-updating prefers-reduced-motion hook.
 
-   Unlike framer-motion's useReducedMotion (which captures the media
-   query ONCE per mounted element — VisualElement.shouldReduceMotion
-   is read at mount), this hook re-renders on change so IMPERATIVE
+   Unlike framer-motion's useReducedMotion (which captures the media query ONCE per mounted element — VisualElement.shouldReduceMotion is read at mount), this hook re-renders on change so IMPERATIVE
    engines can freeze and resume the moment the OS preference flips:
    - the SMIL clock (svg.pauseAnimations()/unpauseAnimations()),
    - setTimeout loops (hero terminal),

@@ -1,10 +1,9 @@
 "use client";
 
 /* ============================================================
-   M49 — rb-timeline ambient loop (480×270, pure SMIL, 12s)
+   Rb-timeline ambient loop (480×270, pure SMIL, 12s)
    The timeline sweep: a cursor dot travels the 1961→now axis
-   at constant speed; each milestone dot (1961 Unimate, 1978
-   SCARA, 1999 AIBO, 2002 Roomba, now humanoids) pulses exactly
+   at constant speed; each milestone dot (1961 Unimate, 1978 SCARA, 1999 AIBO, 2002 Roomba, now humanoids) pulses exactly
    when the cursor reaches it — pulse phases computed from the
    exact x-fraction of each milestone, not eyeballed.
    ============================================================ */

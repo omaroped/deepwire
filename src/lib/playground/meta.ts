@@ -1,5 +1,5 @@
 /* ============================================================
-   M77 — Playground lab metadata (lightweight)
+   Playground lab metadata (lightweight)
    Safe to import from the header/shell WITHOUT pulling any lab
    component code (Monaco/Pyodide stay out of the header bundle).
    The component registry lives separately in registry.tsx.

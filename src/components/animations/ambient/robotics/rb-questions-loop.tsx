@@ -1,12 +1,11 @@
 "use client";
 
 /* ============================================================
-   M51 — rb-questions ambient loop (480×270, pure SMIL, 12s)
+   Rb-questions ambient loop (480×270, pure SMIL, 12s)
    The question ring: three stations around a mini map — the
    pin (where am I?), the radar (what is around me?), the path
    (what should I do?). A robot dot travels the ring clockwise
-   from the top, HOLDing at each station (windowed keyPoints
-   built from exact ring fractions); each station's question
+   from the top, HOLDing at each station (windowed keyPoints built from exact ring fractions); each station's question
    badge fades in exactly while the dot is parked there.
    ============================================================ */
 

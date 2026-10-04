@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M63 — py-operators ambient loop (480×270, pure SMIL, 12s)
+   Py-operators ambient loop (480×270, pure SMIL, 12s)
    The operator machine: two operand discs roll in from the
    left, the gate's gear turns, and the result chip pops out
    right. Three rounds cycle: +, *, and // — each with its

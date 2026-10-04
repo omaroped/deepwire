@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M47 — rb-laws guided scene (960×540)
+   Rb-laws guided scene (960×540)
    1. the story before the machine — Astounding, March 1942,
       one page open under the light: "Runaround"
    2. the ladder of priorities — three stacked law bars, the
@@ -15,10 +15,8 @@
    5. safety by engineering — cobot beside a worker, force
       gauge under the ISO/TS 15066 limit
 
-   P01-AG02 quality sweep: blank-stage guard (out-of-range
-   stepIndex renders the nearest step, never an empty canvas),
-   Law-3 arrow re-aimed OUTWARD (it duplicated Law 2's inward
-   direction), orbit/chip and note/e-stop collisions resolved,
+   P01-AG02 quality sweep: blank-stage guard (out-of-range stepIndex renders the nearest step, never an empty canvas),
+   Law-3 arrow re-aimed OUTWARD (it duplicated Law 2's inward direction), orbit/chip and note/e-stop collisions resolved,
    arm seated on its pedestal, sensing halo moved onto the
    wrist, prose literals moved to the labels contract.
    ============================================================ */
@@ -85,7 +83,7 @@ function StepStory({ labels: L }: { labels: RbLawsLabels }) {
         <circle cx={278} cy={288} r={9} fill="none" stroke={ACC} strokeWidth={1.2} opacity={0.5} />
         <circle cx={312} cy={312} r={6} fill="none" stroke={ACC} strokeWidth={1.2} opacity={0.5} />
         {/* the date that glows */}
-        <motion.g initial={{ opacity: 0.4 }} animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 2.4, ease: "easeInOut" }}> {/* one-shot glow → hold (motion law: guided quiescence, D-022) */}
+        <motion.g initial={{ opacity: 0.4 }} animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 2.4, ease: "easeInOut" }}> {/* one-shot glow → hold (motion law: guided quiescence) */}
           <rect x={212} y={396} width={166} height={38} rx={8} fill={ACC} opacity={0.16} />
           <Lbl x={295} y={416} size={15} weight={800} anchor="middle" fill={ACC}>
             {L.coverDate}

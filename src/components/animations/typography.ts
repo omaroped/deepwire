@@ -1,18 +1,13 @@
 /* ============================================================
-   Q3.1 — Scene type roles & scale tokens.
+   Scene type roles & scale tokens.
 
-   The single source for scene text sizing (R7.5: no new magic
-   numbers in scenes; sizes are picked so text renders ≥ 12 px
-   effective at the phone composition that Q4 establishes, and
-   titles ≥ 16 px). Scene code references these tokens instead of
-   raw font-size literals; the Q2.5 textsize ratchet tracks the
-   catalog while Q3.6/Q3.7 migrate scenes onto the tokens.
+   The single source for scene text sizing (no new magic numbers in scenes; sizes are picked so text renders ≥ 12 px effective at the phone composition that Q4 establishes, and titles ≥ 16 px). Scene code references these tokens instead of
+   raw font-size literals; the textsize ratchet tracks the
+   catalog while migrate scenes onto the tokens.
 
    Families are ROLE hints resolved by the SceneText/Code
-   primitives (Q3.4/Q3.5): "arabic" → --font-arabic (Arabic prose
-   and headings), "latin" → --font-latin (English prose), "mono" →
-   --font-mono-latin (code, protocol tokens, hex, IPs, paths,
-   numeric readouts ONLY — R7.1). Geometry/ambience never picks a
+   primitives: "arabic" → --font-arabic (Arabic prose and headings), "latin" → --font-latin (English prose), "mono" →
+   --font-mono-latin (code, protocol tokens, hex, IPs, paths, numeric readouts ONLY —). Geometry/ambience never picks a
    family directly.
    ============================================================ */
 
@@ -35,17 +30,16 @@ export const SCENE_TYPOGRAPHY = {
 
 export type SceneTextRole = keyof typeof SCENE_TYPOGRAPHY;
 
-/** the effective-size floor every scene text must meet (R7.5, Q2.5) */
+/** the effective-size floor every scene text must meet */
 export const MIN_EFFECTIVE_TEXT_PX = 12;
 
 /**
- * Per-string direction (Q3.2/Q3.3): ANY strong Arabic character makes the
+ * Per-string direction: ANY strong Arabic character makes the
  * string rtl — the platform is Arabic-first (Omar directive #2), and a
  * sentence containing Arabic letters reads RTL even when it embeds Latin
  * acronyms (DNS, IP…), which the Unicode bidi algorithm renders correctly
- * as LTR runs inside the RTL base. Strings with no Arabic (Latin prose,
- * protocol tokens, numerics) stay ltr. Geometry may stay LTR; TEXT never
- * inherits a forced direction (R7.2).
+ * as LTR runs inside the RTL base. Strings with no Arabic (Latin prose, protocol tokens, numerics) stay ltr. Geometry may stay LTR; TEXT never
+ * inherits a forced direction.
  */
 export function textDir(s: string): "rtl" | "ltr" {
   const strongArabic = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
@@ -53,16 +47,13 @@ export function textDir(s: string): "rtl" | "ltr" {
 }
 
 /**
- * Logical → physical text-anchor (R7.3).
+ * Logical → physical text-anchor.
  *
- * SVG text-anchor is DIRECTION-AWARE by spec (Chromium probe, Q3.6):
+ * SVG text-anchor is DIRECTION-AWARE by spec (Chromium probe):
  * with direction:rtl, text-anchor:"start" puts the reading start — the
  * RIGHT edge — at x (glyphs grow leftward), exactly like ltr "start"
  * puts the left edge at x. The logical mapping is therefore the
- * IDENTITY; the direction property does the work. (Q3.1 originally
- * swapped start/end for rtl — the probe disproved that: rtl+end puts
- * the LEFT edge at x. The legacy physical flip in Lbl remains: it
- * preserves the forced-LTR era geometry and is sheet-verified.)
+ * IDENTITY; the direction property does the work. (originally swapped start/end for rtl — the probe disproved that: rtl+end puts the LEFT edge at x. The legacy physical flip in Lbl remains: it preserves the forced-LTR era geometry and is sheet-verified.)
  */
 export function anchorFor(
   align: "start" | "center" | "end",
@@ -71,7 +62,7 @@ export function anchorFor(
   return align === "center" ? "middle" : align;
 }
 
-/** Q3.4: composite used by the SceneText primitive — the STRING decides
+/** Composite used by the SceneText primitive — the STRING decides
  * its own direction, then the logical align resolves to the physical
  * SVG text-anchor. Pure so the anchor law is unit-testable. */
 export function resolveAnchor(
@@ -82,9 +73,9 @@ export function resolveAnchor(
 }
 
 /**
- * Q3.4 fit="shrink" math: scale the base size proportionally so the
+ * Fit="shrink" math: scale the base size proportionally so the
  * measured width fits maxWidth, but never below the 12 px effective
- * floor (R7.5). Pure so the floor law is unit-testable without a DOM.
+ * floor. Pure so the floor law is unit-testable without a DOM.
  * Returns the size to render; at the floor the text may still overflow
  * (the caller keeps the floor — legibility beats fit).
  */
@@ -99,11 +90,9 @@ export function shrinkSize(
 }
 
 /**
- * Q3.5 — protocol-token splitter. Isolates DOMAIN-LIKE and IPv4 tokens
- * only: dotted-Latin names (every dotted segment ≥ 2 chars, so the play
- * title "R.U.R." stays prose) and IPv4 addresses. Latin words (TTL, DNS,
- * Cache) and prose numbers (41, 3.5) stay prose — font is by ROLE
- * (R7.1), and a bare word is not a code token. Pure so the token law is
+ * Protocol-token splitter. Isolates DOMAIN-LIKE and IPv4 tokens
+ * only: dotted-Latin names (every dotted segment ≥ 2 chars, so the play title "R.U.R." stays prose) and IPv4 addresses. Latin words (TTL, DNS, Cache) and prose numbers (41, 3.5) stay prose — font is by ROLE
+ * And a bare word is not a code token. Pure so the token law is
  * unit-testable.
  */
 const CODE_TOKEN_RE =

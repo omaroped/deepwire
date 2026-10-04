@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M34 — MAC address guided scene (960×540)
+   MAC address guided scene (960×540)
    Five EXCLUSIVE step blocks:
    1. two cards — the blue IP flips per network, the gold MAC
       holds since the factory (3 network stops)

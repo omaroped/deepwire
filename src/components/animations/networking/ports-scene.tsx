@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M33 — Ports guided scene (960×540)
+   Ports guided scene (960×540)
    Five EXCLUSIVE step blocks:
    1. one device, three programs, three packets
    2. the 16-bit scale — counter climbs with the player clock
@@ -9,7 +9,7 @@
    4. the full socket — client (right) ↔ server (left)
    5. INTERACTIVE dispatch sandbox: switch the incoming port,
       the OS registry highlights and delivery retargets.
-   Scene geometry is direction:ltr (M08 law); labels localize.
+   Scene geometry is direction:ltr (law); labels localize.
    ============================================================ */
 
 import React, { useMemo, useState } from "react";

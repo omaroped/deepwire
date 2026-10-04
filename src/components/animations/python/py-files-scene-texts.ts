@@ -1,6 +1,6 @@
-/* Q5.4 (ADR-0015 D4): extracted from py-files-scene.tsx —
+/* (ADR-0015 D4): extracted from py-files-scene.tsx —
    Arabic truth + EN mirror live here; the component renders by reference.
-   Strings byte-identical to their pre-Q5.4 source (verbatim slices). */
+   Strings byte-identical to their source (verbatim slices). */
 export const PY_FILES_SCENE_X1 = "\"سجل اليوم\"";
 
 export const PY_FILES_SCENE_T2 = '"سجل اليوم"';

@@ -1,10 +1,9 @@
 "use client";
 
 /* ============================================================
-   M74 — py-exceptions ambient loop (480×270, pure SMIL, 10s)
+   Py-exceptions ambient loop (480×270, pure SMIL, 10s)
    The acrobat and the net: an error ball drops from the try
-   trapeze, bounces once on the except net (the net flexes —
-   a scale dip on the net group), the recovered green dot
+   trapeze, bounces once on the except net (the net flexes — a scale dip on the net group), the recovered green dot
    rolls out right, and the cycle repeats. On the final fifth
    of the cycle the finally gate swings shut — always.
    ============================================================ */

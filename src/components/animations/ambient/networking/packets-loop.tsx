@@ -1,12 +1,10 @@
 "use client";
 
 /* ============================================================
-   M35 — packets ambient loop (480×270, pure SMIL, 12s)
-   The packet convoy: five packets (header cap + payload body,
-   one amber payload among cyan) ride a wire through a router
+   Packets ambient loop (480×270, pure SMIL, 12s)
+   The packet convoy: five packets (header cap + payload body, one amber payload among cyan) ride a wire through a router
    node. The router sits EXACTLY on the path — placed at the
-   cubic Bézier midpoint (0.125·(P0+3P1+3P2+P3), computed, not
-   eyeballed) — and pulses once per packet crossing: packet i
+   cubic Bézier midpoint (0.125·(P0+3P1+3P2+P3), computed, not eyeballed) — and pulses once per packet crossing: packet i
    crosses the midpoint at global phase (0.5 + i/5) mod 1, so
    each glow pulse start equals its crossing phase (causal).
    The SEQ strip at the bottom numbers itself in, one by one.

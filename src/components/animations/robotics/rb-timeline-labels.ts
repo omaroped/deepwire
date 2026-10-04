@@ -1,5 +1,5 @@
 /* ============================================================
-   M49 — rb-timeline scene labels (bilingual contract)
+   Rb-timeline scene labels (bilingual contract)
    ============================================================ */
 
 export interface RbTimelineLabels {

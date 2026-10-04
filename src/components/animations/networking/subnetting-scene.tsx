@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M39 — Subnetting guided scene (960×540)
+   Subnetting guided scene (960×540)
    1. one huge /24 — a broadcast lights every card at once
    2. borrowing bits — the divider slides 24 → 25 → 26, two
       host cells flip to network color (exact cell geometry)

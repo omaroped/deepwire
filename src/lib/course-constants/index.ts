@@ -1,5 +1,5 @@
 /* ============================================================
-   S076 — Single source of truth for course numbers (drones).
+   Single source of truth for course numbers (drones).
    Scenes, content, quizzes and contracts take every governed
    number from here; scripts/scan-course-numbers.ts mechanically
    enforces the law (retyped literals and near-miss values fail).

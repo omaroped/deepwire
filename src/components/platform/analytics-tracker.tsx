@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M82 — Analytics tracker (client, mounted once on the page)
+   Analytics tracker (client, mounted once on the page)
    Ticks active time every 10s while the tab is VISIBLE and
    attributes it to the learner's current module: the module of
    an open concept > open lab > the active module tab. Honest by

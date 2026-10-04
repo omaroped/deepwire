@@ -1,11 +1,10 @@
 "use client";
 
 /* ============================================================
-   M70 — py-tuples ambient loop (480×270, pure SMIL, 9s)
+   Py-tuples ambient loop (480×270, pure SMIL, 9s)
    The pack-freeze-unpack cycle: three loose values tumble in
    from the left (packing), the parentheses close around them
-   and an ice glaze sweeps across (freezing — the lock icon
-   pulses), then the values hop out onto three name plates
+   and an ice glaze sweeps across (freezing — the lock icon pulses), then the values hop out onto three name plates
    (unpacking). Repeat forever.
    ============================================================ */
 

@@ -1,18 +1,16 @@
 import { NextResponse } from "next/server";
 
-/* S211 — the disciplined CSP report sink.
+/* The disciplined CSP report sink.
  *
- * Browsers POST violation reports here when the policy (Report-Only now,
- * enforced later) fires. The sink is deliberately BORING:
- *   · same basic shape-validation as /api/feedback (a public endpoint is
- *     an attack surface even when it only "logs")
+ * Browsers POST violation reports here when the policy (Report-Only now, enforced later) fires. The sink is deliberately BORING:
+ *   · same basic shape-validation as /api/feedback (a public endpoint is an attack surface even when it only "logs")
  *   · size caps BEFORE parsing (body ≤ 8 KB — a report is small)
  *   · bounded fields only: the 8 fields that matter, everything else dropped
  *   · no PII: the report contains the blocked URI and the policy — never
  *     cookies, never user data
  *   · respond 204 with NO body (report-uri semantics; browsers retry on 500)
  *
- * When enforcement flips (S212), this sink is how the week of Report-Only
+ * When enforcement flips, this sink is how the week of Report-Only
  * becomes a triage table instead of a chat screenshot.
  */
 

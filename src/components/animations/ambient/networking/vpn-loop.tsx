@@ -1,15 +1,13 @@
 "use client";
 
 /* ============================================================
-   M75 — VPN ambient loop (480×270, pure SMIL, 12s)
+   VPN ambient loop (480×270, pure SMIL, 12s)
    The wrapping conveyor: a plain dot leaves the laptop, gets
-   WRAPPED at the tunnel entrance (the wrapped glyph — outer
-   header + inner packet — rides the tunnel), is unwrapped at
+   WRAPPED at the tunnel entrance (the wrapped glyph — outer header + inner packet — rides the tunnel), is unwrapped at
    the company gateway, and the inner dot continues to the
    server. The reply mirrors the whole journey. The snoop eye
    below the tunnel pulses at every crossing — and sees only
-   the wrapped glyph (causal: eye pulse starts when the wrapped
-   glyph enters its line of sight).
+   the wrapped glyph (causal: eye pulse starts when the wrapped glyph enters its line of sight).
    ============================================================ */
 
 import React from "react";

@@ -11,16 +11,14 @@
       (TOP / SIDE / FRONT) like a real aircraft drawing set:
       quad dynamics are drawn from above, forces from the side.
    2. THE SHEET LIVES IN THE AIR — a horizon line with an
-      altitude ruler (SIDE views get ground hatching instead
-      of a schematic floor).
+      altitude ruler (SIDE views get ground hatching instead of a schematic floor).
    3. A LIVE TELEMETRY STRIP — every sheet carries flight
       readouts (RPM · ALT · BAT …) whose values update with the
       current step: the course's soul is measurable numbers
       (KV, mAh, C, S, A, minutes).
    4. ROTORS THAT TRULY SPIN — framer-motion rotation with an
       explicit CW/CCW direction, the module's signature motion
-      (P03-B1: the kit is SMIL-free; guided motion is framer
-      everywhere, ambient loops keep the SMIL engine).
+      (the kit is SMIL-free; guided motion is framer everywhere, ambient loops keep the SMIL engine).
 
    Laws inherited from the platform:
    - colors via CSS variables through style/className only
@@ -37,7 +35,7 @@ import type { GuidedSceneProps } from "../registry";
 import { SCENE_EASE } from "../motion";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
-/* Q6.1 — the drone-scene tokens ARE the house tokens: kit re-exports
+/* The drone-scene tokens ARE the house tokens: kit re-exports
    motion.ts under the historical DR_* names so dr- scenes keep their
    imports untouched (P08 law: scene files swap const defs only). */
 export { INTRO as DR_INTRO, VISIBLE as DR_VISIBLE, SCENE_EASE as DR_EASE } from "../motion";

@@ -1,10 +1,7 @@
 /* ============================================================
-   Q7.2 / ADR-0017 D3+D4 — course-package assembler.
-   Reads the FILE LAYOUT (courses/<id>/course.yaml +
-   concepts/<cid>/{meta,scene,content}.yaml — the author-facing
-   package format) and assembles the combined package object the
-   validator consumes. The Q7.1 fixture form (one package.json per
-   course) stays supported for tests.
+   ADR-0017 D3+D4 — course-package assembler.
+   Reads the FILE LAYOUT (courses/<id>/course.yaml + concepts/<cid>/{meta,scene,content}.yaml — the author-facing package format) and assembles the combined package object the
+   validator consumes. The fixture form (one package.json per course) stays supported for tests.
 
    Consumers: courses:validate CLI, the registry generator
    (scripts/generate-registry.mjs), and CI tests.

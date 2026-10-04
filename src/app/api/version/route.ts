@@ -3,8 +3,8 @@ import { resolveFlags } from "@/lib/flags";
 import fs from "node:fs";
 import path from "node:path";
 
-/* S267 — /api/version: the build identity, one JSON.
- * Shown in About (S258 wiring) and attached to every feedback record
+/* /api/version: the build identity, one JSON.
+ * Shown in About (wiring) and attached to every feedback record
  * (the widget fetches it once per session). A learner report that says
  * "the tutor was broken" with a SHA is a report; without one it is a mood. */
 

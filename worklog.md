@@ -1734,3 +1734,17 @@ Work Log:
 Stage Summary:
 - Wave 1 DONE. gates:commit exit 0. Commit 022f403 (P1.1) + this commit (P1.2)
 - Next: Wave 2 asset diet (fonts 18 preloads/337 KB, monaco 24 MB) per OPTIMIZATION-10-WAVES.md
+---
+Task ID: W3-W4
+Agent: Coder (main + 6 sub-agents)
+Task: OPTIMIZATION Waves 3-4 — runtime perf + state hygiene (Q8.3/Q8.4)
+
+Work Log:
+- W3: /ar HTML 97.4->69.5 KB (journey icon sprite -18.4 KB, frozen card classes); catalog ar/en split (server.ts + lazy loadEn + store-aware CatalogProvider; 6 eager dict() consumers -> useCatalog; function-valued catalog forced locale+Suspense design); selector fixes (analytics-dashboard 7, concept-overlay 6); vercel.json /ar /en revalidate; rAF audit clean
+- W4: Q8.3 done — 6 nav callbacks -> ONE navigate(NavigateTarget), markSeen verified single-path, page.tsx selectors verified; Q8.4 done — milestone tags stripped from comments via AST codemod (359 files, -1400 lines, load-bearing exclusions honored); dead-code sweep: 1 file + 10 symbols deleted (~120 lines), scripts/dead-exports.mjs committed
+- MEASURED: initialJs 199.3 KB (S129 fail line green; warn 190 owed), html 69.5, fonts 12/229.6; budgets ratcheted (html 75/90, fonts 10/14 + 240/280)
+- Flags: reading-time.ts keep/retire decision (PROGRESS claims phantom S381 validator) -> OPEN_QUESTIONS; 11 lazy dict() consumers = retirement path for dictionaries.ts shim; hero ambient SVG 9.4 KB streamed (defer opportunity)
+
+Stage Summary:
+- Waves 3-4 DONE. gates exit 0. PROD SMOKE ALL PASS. Commits: 1c4f4f2 (W3) + this (W4)
+- Next: Wave 5 strict lint (Q8.1) per OPTIMIZATION-10-WAVES.md

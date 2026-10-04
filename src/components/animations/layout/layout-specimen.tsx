@@ -1,9 +1,9 @@
 "use client";
 
 /* ============================================================
-   Q4.2 — Layout primitives SPECIMEN scene.
+   Layout primitives SPECIMEN scene.
 
-   Acceptance scene for the Q4.2 deliverable: renders every
+   Acceptance scene for the deliverable: renders every
    primitive — SlotHost/Slot (named safe zones), Box + BoxText
    (measured content + logical padding), Row / Column / Grid
    (gap + logical alignment, rtl = reading order), Anchor
@@ -15,8 +15,7 @@
    2. Grid of cards (2×2, reading-order cells)
    3. Anchor side choice: obstacles flip the label, bounds clamp
 
-   Rendered by the gated /proto/phone route (NOT part of the
-   content catalog — no registry entry, no sync-law surface).
+   Rendered by the gated /proto/phone route (NOT part of the content catalog — no registry entry, no sync-law surface).
    ============================================================ */
 
 import React from "react";
@@ -94,7 +93,7 @@ function StepSlots({ t, z }: { t: SpecLabels; z: Rect }) {
       <Box x={z.x + 580} y={z.y + 8} pad={{ inline: 14, block: 10 }} frame={{ fill: "var(--panel)", stroke: CYAN, radius: 999 }}>
         {() => <BoxText text={t.s0Pill} role="chip" align="center" fill={CYAN} />}
       </Box>
-      {/* the zone rects themselves, drawn faint (the Q4.5 overlay will formalize this) */}
+      {/* the zone rects themselves, drawn faint (the overlay will formalize this) */}
       <rect x={z.x + 580} y={z.y + 90} width={340} height={200} fill="none" stroke={CYAN} strokeWidth={1} strokeDasharray="4 5" opacity={0.5} />
       <Box x={z.x + 592} y={z.y + 100} w={316} h={44}>
         {() => <BoxText text="Slot · stage — named safe zone" role="caption" align="start" vAlign="center" fill={CYAN} />}

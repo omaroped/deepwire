@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M32 — dns guided scene (960×540)
+   Dns guided scene (960×540)
    The recursive resolution chain with causal truth:
    a response departs exactly when its request arrives.
    Named elements: Browser, Resolver, RootServer, TldServer,
@@ -71,7 +71,7 @@ function StepChain({ labels }: { labels: DNSLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       {/* Step 8 — active hub aura behind the resolver.
-          Q6.3 motion review: the pulse competed with the query flow
+          Motion review: the pulse competed with the query flow
           (the step's one focal movement) — static glow, same
           treatment as the s4/s5 payoff auras below. */}
       <Aura x={R_RESOLVER.x} y={R_RESOLVER.y} r={56} color="var(--net-cyan)" pulse={false} />

@@ -1,5 +1,5 @@
 /* ============================================================
-   M74 — py-exceptions scene labels (bilingual contract)
+   Py-exceptions scene labels (bilingual contract)
    ============================================================ */
 
 export interface PyExceptionsLabels {

@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M38 — OSI guided scene (960×540)
+   OSI guided scene (960×540)
    1. the seven-floor tower, L7 at the summit → L1 at the base
    2. the upper floors (software world) + callouts
    3. the lower floors (wires world) + callouts

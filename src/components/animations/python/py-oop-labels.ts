@@ -1,5 +1,5 @@
 /* ============================================================
-   M71 — py-oop scene labels (bilingual contract)
+   Py-oop scene labels (bilingual contract)
    ============================================================ */
 
 export interface PyOopLabels {

@@ -1,12 +1,11 @@
 "use client";
 
 /* ============================================================
-   P04-B1 — shared focus trap for the hand-rolled dialog surfaces.
+   Shared focus trap for the hand-rolled dialog surfaces.
 
    Radix Dialog traps focus for the command palette and glossary
    (palette:12); every other role=dialog overlay on the platform
-   is hand-rolled (concept overlay, lab shell, analytics
-   dashboard, tutor side sheet, mobile drawer) and previously
+   is hand-rolled (concept overlay, lab shell, analytics dashboard, tutor side sheet, mobile drawer) and previously
    only CLAIMED to be focus-trapped — keyboard users could Tab
    into the dead page beneath. This hook gives those surfaces the
    same behavior Radix provides:
@@ -14,9 +13,7 @@
    - on activation: focus moves to the first focusable element
      inside the container (the close affordance in practice),
      and the previously focused element is remembered;
-   - Tab / Shift+Tab cycle within the container (focusables are
-     re-queried on every keystroke, so lazily mounted content is
-     included; display:none elements are skipped);
+   - Tab / Shift+Tab cycle within the container (focusables are re-queried on every keystroke, so lazily mounted content is included; display:none elements are skipped);
    - Escape (optional onEscape) hands the key to the owner;
    - on deactivation / unmount: focus returns to the element
      that was focused before activation (Radix restore law).

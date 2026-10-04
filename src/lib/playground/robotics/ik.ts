@@ -1,5 +1,5 @@
 /* ============================================================
-   M80 — 3R planar IK solver (TypeScript, real-time for dragging)
+   3R planar IK solver (TypeScript, real-time for dragging)
    Same analytic solution as scripts/ik-oracle.py (numpy):
      W  = target − L3·(cos φ, sin φ)              (wrist point)
      c2 = (|W|² − L1² − L2²) / (2·L1·L2)          (law of cosines)
@@ -20,7 +20,6 @@ export const ARM = {
 } as const;
 
 export const WRIST_MIN = Math.abs(ARM.l1 - ARM.l2);
-export const WRIST_MAX = ARM.l1 + ARM.l2;
 export const REACH_MAX = ARM.l1 + ARM.l2 + ARM.l3;
 
 export interface IkSolution {

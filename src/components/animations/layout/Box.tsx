@@ -1,22 +1,19 @@
 "use client";
 
 /* ============================================================
-   Q4.2 — Box: measured content + padding.
+   Box: measured content + padding.
 
    A blueprint card that SIZES ITSELF from its content:
-   - `pad` is LOGICAL (start = reading start; geometry never
-     mirrors — the Insets law in geometry.ts).
+   - `pad` is LOGICAL (start = reading start; geometry never mirrors — the Insets law in geometry.ts).
    - Width: explicit `w`, or hugged to the declared content width
      (a BoxText child reports its measured single-line width).
    - Height: explicit `h`, or grown to the declared content
-     height (the Note grow law, generalized — the Q4.3
-     grow-aware-cards foundation).
+     height (the Note grow law, generalized — the grow-aware-cards foundation).
    - Children receive the CONTENT rect through the render prop
      and place themselves inside it; a child component reports
      its measured size with useDeclareSize().
 
-   Contract: ONE declarer per Box (the largest declaration wins
-   when several children declare). Stacking is Row/Column's job.
+   Contract: ONE declarer per Box (the largest declaration wins when several children declare). Stacking is Row/Column's job.
 
    Frame (optional): blueprint card — fill + stroke + accent bar
    riding the reading-start edge (Note's visual DNA).

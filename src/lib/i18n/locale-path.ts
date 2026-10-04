@@ -1,5 +1,5 @@
 /* ============================================================
-   Q5.5 (ADR-0015 D5, R8.4) — locale routing primitives.
+   (ADR-0015 D5) — locale routing primitives.
    Exactly two locales: "ar" (source of truth, default) and "en".
    One home for the [locale] segment grammar so no route ever
    concatenates "/concept/" or "/ar/" by hand.

@@ -2,10 +2,8 @@ import { NextResponse } from "next/server";
 import { hit } from "@/lib/api-guard";
 
 /* ============================================================
-   M95 — /api/feedback : beta feedback sink.
-   Validates + console.logs a structured record (the beta ships
-   with server logs as the sink — swap in a database/table by
-   replacing ONLY the persist() function below).
+   /api/feedback: beta feedback sink.
+   Validates + console.logs a structured record (the beta ships with server logs as the sink — swap in a database/table by replacing ONLY the persist() function below).
    ============================================================ */
 
 export const runtime = "nodejs";
@@ -34,7 +32,7 @@ function cleanStr(v: unknown, max: number): string {
 }
 
 export async function POST(req: Request) {
-  /* S230 — hardening: rate limit, size cap BEFORE parse, honeypot, dedupe,
+  /* Hardening: rate limit, size cap BEFORE parse, honeypot, dedupe,
      no full IP in the record (the IP exists only in the platform logs). */
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   const rl = hit(`feedback:${ip}`, 10 * 60 * 1000, 8); // 8 / 10 min / instance

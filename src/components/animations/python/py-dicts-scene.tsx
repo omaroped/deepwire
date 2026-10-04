@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M68 — py-dicts guided scene (960×540)
+   Py-dicts guided scene (960×540)
    1. a label on every drawer — the labeled cabinet
    2. the direct jump — user["city"] leaps to its drawer (vs list scan)
    3. fetching without crashing — .get() with a fallback
@@ -28,7 +28,7 @@ const DANGER = "var(--danger)";
 
 /* a labeled drawer */
 function Drawer({ x, y, k, v, hot, w = 250 }: { x: number; y: number; k: string; v: string; hot?: boolean; w?: number }) {
-  /* Q3.6 — key plate MEASURED (no char-count guess) */
+  /* Key plate MEASURED (no char-count guess) */
   const [measured, measureEl] = useMeasuredTextWidth(k, 11.5, 700, true);
   const plateW = measured != null ? Math.max(60, measured + 22) : 60;
   return (
@@ -77,7 +77,7 @@ function StepCabinet({ labels: L }: { labels: PyDictsLabels }) {
         {L.s1Hint}
       </Lbl>
 
-      {/* the code — data-dw-code: Python source is LTR (Q3.5 contract);
+      {/* the code — data-dw-code: Python source is LTR (contract);
           each Arabic literal is a CodeTspan island so the ": " separator
           between two RTL runs cannot flip key/value order (UAX#9 N1) */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
@@ -119,7 +119,7 @@ function StepJump({ labels: L }: { labels: PyDictsLabels }) {
         {L.s2Hint}
       </Lbl>
 
-      {/* the request — code row (Q3.5 data-dw-code exemption) */}
+      {/* the request — code row (data-dw-code exemption) */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={300} y={150} width={360} height={46} rx={10} fill="var(--panel)" />
         <g data-dw-code="true">
@@ -231,7 +231,7 @@ function StepOrder({ labels: L }: { labels: PyDictsLabels }) {
       </Lbl>
 
       {/* the code: insertion order visible in the literal —
-          code row (Q3.5 exemption) + CodeTspan islands (UAX#9 N1) */}
+          code row (exemption) + CodeTspan islands (UAX#9 N1) */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={220} y={146} width={520} height={46} rx={10} fill="var(--panel)" />
         <g data-dw-code="true">

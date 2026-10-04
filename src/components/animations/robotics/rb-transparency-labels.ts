@@ -1,5 +1,5 @@
 /* ============================================================
-   M58 — rb-transparency scene labels (bilingual contract)
+   Rb-transparency scene labels (bilingual contract)
    ============================================================ */
 
 export interface RbTransparencyLabels {

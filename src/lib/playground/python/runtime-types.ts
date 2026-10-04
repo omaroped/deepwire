@@ -1,5 +1,5 @@
 /* ============================================================
-   M79 — Python runtime result contracts (shared, pure types)
+   Python runtime result contracts (shared, pure types)
    Crossing the WASM boundary: __dw_trace returns one JSON string
    that deserializes into a TraceResult.
    ============================================================ */

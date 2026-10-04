@@ -29,7 +29,7 @@ import {
 export function DrFlightTimeScene({ step, labels }: GuidedSceneProps) {
   const [mah, setMah] = useState(10000);
   const [amps, setAmps] = useState(21);
-  /* S092: the numbers come from the course-constants law — one source of truth */
+  /* The numbers come from the course-constants law — one source of truth */
   const raw = enduranceMinutes(mah / 1000, amps);
   const safe = raw / ENDURANCE_SAFETY_FACTOR;
 

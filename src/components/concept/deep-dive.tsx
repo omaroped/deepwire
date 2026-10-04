@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M25 — Deep-dive content sections
+   Deep-dive content sections
    نظرة عامة / تشبيه / المصطلحات / في الواقع — rendered from
    the concept record in one start-aligned reading column.
    Latin tokens stay Latin (per-glyph chain); Arabic typography

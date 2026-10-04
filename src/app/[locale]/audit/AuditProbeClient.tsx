@@ -1,9 +1,9 @@
 "use client";
 
 /* ============================================================
-   M15 / Phase F — Deterministic audit probe (TEST-ONLY ROUTE)
+   Phase F — Deterministic audit probe (TEST-ONLY ROUTE)
 
-   Scene mode (M15):
+   Scene mode:
      ?scene=<conceptId> &lang= &mode=guided|loop &step= &stepT=
 
    Lab mode (Phase F — playground workbenches):
@@ -11,14 +11,12 @@
      &lang= &theme=
      Mounts the FULL lab workbench frozen at the declared state
      inside [data-audit-html-root]. The python lab signals
-     readiness via data-lab-ready (Pyodide must REALLY boot —
-     honest trace or no audit).
+     readiness via data-lab-ready (Pyodide must REALLY boot — honest trace or no audit).
 
    Exposed:
      window.__AUDIT_MOUNTED = true   after the state is rendered
      window.__AUDIT_META = { lab?, state, phase, lang }
-     State changes re-arm __AUDIT_MOUNTED (client-side URL updates
-     via popstate let the runner audit many states per page).
+     State changes re-arm __AUDIT_MOUNTED (client-side URL updates via popstate let the runner audit many states per page).
    ============================================================ */
 
 import React, { useEffect, useMemo, useState } from "react";
@@ -31,25 +29,21 @@ import { isLabId } from "@/lib/playground/types";
 import { useLangStore, useThemeStore } from "@/stores/platform";
 import { ar, loadEn, type Catalog } from "@/lib/i18n/catalog";
 
-/* S163 triage (CI run-3) — capture-only determinism:
+/* Triage (CI run-3) — capture-only determinism:
    framer-motion drives delayed entrance tweens on its rAF clock —
-   invisible to document.getAnimations() (verified: zero animations on a
-   drifting frame) and to the settle poll, which exits after 3 stable
-   snapshots DURING the delay window (a not-yet-started element is stable
-   at its initial pose). The screenshot then catches the transition
+   invisible to document.getAnimations() (verified: zero animations on a drifting frame) and to the settle poll, which exits after 3 stable
+   snapshots DURING the delay window (a not-yet-started element is stable at its initial pose). The screenshot then catches the transition
    mid-flight at machine-timing-dependent poses: 17 frames drifted on the
    runner with identical pixel counts across runs, and 3 sandbox captures
    of dhcp guided-4 produced 3 distinct hashes. The audit route is
    capture-only, so framer animations SKIP to their end state here —
-   every guided frame shows the scene's true rest pose (the one-shot
-   pulse → hold law's end state), deterministically on any machine. No
+   every guided frame shows the scene's true rest pose (the one-shot pulse → hold law's end state), deterministically on any machine. No
    scene uses onAnimationComplete/onComplete (audited), so skipping
    cannot orphan state-gated reveals. */
 
-/* S302 (Gate E) — the LIVE escape hatch: the motion-quality sampler
+/* (Gate E) — the LIVE escape hatch: the motion-quality sampler
    measures the transition itself, so it loads this route with &live=1
-   and framer animations RUN. Module-scope read of the URL (client-only
-   module, evaluated before any animation is created) keeps the capture
+   and framer animations RUN. Module-scope read of the URL (client-only module, evaluated before any animation is created) keeps the capture
    legs byte-identical in behavior: they never pass live=1, so goldens
    and audit states stay frozen at the true rest pose. */
 MotionGlobalConfig.skipAnimations = !/\blive=1\b/.test(
@@ -90,12 +84,11 @@ function AuditProbe() {
   const setLang = useLangStore((s) => s.setLang);
   const setTheme = useThemeStore((s) => s.setTheme);
 
-  /* W3-P3.1-A — the probe's lang is a QUERY param (runner-driven), not
+  /* The probe's lang is a QUERY param (runner-driven), not
      the URL [locale] nor the lang store, so the provider context does
      not apply. AR serves statically; EN resolves from the lazy catalog
      chunk (loadEn), and the __AUDIT_MOUNTED announce below is held
-     until the fixture catalog matches ?lang (capture determinism, S163
-     law) — the runner therefore never screenshots a half-swapped lang. */
+     until the fixture catalog matches ?lang (capture determinism, law) — the runner therefore never screenshots a half-swapped lang. */
   const [enCatalog, setEnCatalog] = useState<Catalog | null>(null);
   const catalog = lang === "ar" || !enCatalog ? ar : enCatalog;
   const catalogReady = lang === "ar" || enCatalog !== null;

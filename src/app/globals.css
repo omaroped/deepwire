@@ -1,10 +1,10 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-/* Q7.3 — course accent variables are GENERATED from courses/<id>/course.yaml */
+/* Course accent variables are GENERATED from courses/<id>/course.yaml */
 @import "../generated/course-accents.css";
 
 /* ============================================================
-   DEEPWIRE عربي — Design Token System (M02)
+   DEEPWIRE عربي — Design Token System
    Paper (default) + Terminal themes. All colors are CSS variables.
    NEVER hardcode hex inside SVG — scenes reference these tokens.
    Theming flips data-theme on <html>; dark: variants are banned.
@@ -54,7 +54,7 @@
   --color-mod-python: var(--mod-python);
   --color-mod-drones: var(--mod-drones);
 
-  /* Font slots (M03) */
+  /* Font slots */
   --font-sans: var(--font-arabic), var(--font-latin), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-arabic-serif), var(--font-latin), serif;
   --font-mono: var(--font-mono-latin), var(--font-arabic), ui-monospace, monospace;
@@ -68,7 +68,7 @@
 :root {
   --radius: 0.625rem;
 
-  /* Theme-independent module accents (M02.1)
+  /* Theme-independent module accents
      drones: flight-ops violet — maximum hue separation from net
      blue / robotics brown / python green and the coral --accent */
 
@@ -77,7 +77,7 @@
      on warm black — below the 4.5:1 text floor; VLM caught mod-brown
      labels reading as mud on dark). Non-text strokes keep the base
      accents (3:1 non-text rule passes). */
-  /* P10-B1 (Q6.5): networking was #3e7cb1 — 4.45:1 on card white, a hair
+  /* Networking was #3e7cb1 — 4.45:1 on card white, a hair
      under the 4.5 text floor (axe color-contrast ×15 on the journey chips).
      #35699b keeps the steel-blue identity and clears 4.5:1 on EVERY paper
      surface (white 5.8 · bg 5.2 · panel 4.7 · stage 5.5). Base accents stay
@@ -88,7 +88,7 @@
   /* 6.4–7.0:1 on paper surfaces — AA with margin */
   --mod-drones-text: #6d34c9;
 
-  /* P10-B1 (Q6.4/Q6.5): primary-CTA fill pair. Paper's coral --accent with
+  /* Primary-CTA fill pair. Paper's coral --accent with
      white text is 3.12:1 — fine for large bold labels only, so text-bearing
      CTAs (hero start, terms OK) fill with the deep accent instead: white on
      #a8452e = 5.9:1, hover #8f3a26 = 7.5:1. Terminal keeps its exact previous
@@ -96,7 +96,7 @@
   --cta-bg: #a8452e;
   --cta-bg-hover: #8f3a26;
 
-  /* Motion tokens (M07) */
+  /* Motion tokens */
   --dur-micro: 150ms;
   --dur-standard: 250ms;
   --dur-scene: 400ms;
@@ -115,15 +115,12 @@
 
   --ink: #1f1d1a;
   --ink-2: #57534e;
-  /* P10-B1 (Q6.5): was #a8a29e (2.3–2.5:1 — axe color-contrast ×20–74 per
-     surface on data-bearing text). #6b6560 still reads as muted stone but
-     clears 4.5:1 on EVERY paper surface (white 5.7 · bg 5.2 · panel 4.7 ·
-     stage 5.5 · tint 4.6) and stays clearly lighter than ink-2 (6.9 vs 5.2
-     on bg — hierarchy preserved). */
+  /* Was #a8a29e (2.3–2.5:1 — axe color-contrast ×20–74 per surface on data-bearing text). #6b6560 still reads as muted stone but
+     clears 4.5:1 on EVERY paper surface (white 5.7 · bg 5.2 · panel 4.7 · stage 5.5 · tint 4.6) and stays clearly lighter than ink-2 (6.9 vs 5.2 on bg — hierarchy preserved). */
   --ink-3: #6b6560;
 
   --accent: #d97757;
-  /* P10-B1 (Q6.5): was #c2543a — 3.66:1 as text on the accent-tint chips
+  /* Was #c2543a — 3.66:1 as text on the accent-tint chips
      (ModeTab, course badges; axe ×15–17). #a8452e = 4.76:1 on tint, 5.9:1
      with white on top, 5.9:1 as text on white — same terracotta family. */
   --accent-deep: #a8452e;
@@ -173,10 +170,8 @@
 
   --ink: #ede7dc;
   --ink-2: #a8a29e;
-  /* P10-B1 (Q6.5, dark counterpart check): was #6b6560 — only 2.75:1 on the
-     card #26221e. #918b84 clears 4.5:1 on every terminal surface (card 4.7 ·
-     panel 5.1 · bg 5.5 · stage 5.8) and stays dimmer than ink-2 (4.7 vs 6.3
-     on card — the muted rung survives). */
+  /* (dark counterpart check): was #6b6560 — only 2.75:1 on the
+     card #26221e. #918b84 clears 4.5:1 on every terminal surface (card 4.7 · panel 5.1 · bg 5.5 · stage 5.8) and stays dimmer than ink-2 (4.7 vs 6.3 on card — the muted rung survives). */
   --ink-3: #918b84;
 
   --accent: #e08a6d;
@@ -184,9 +179,8 @@
   --accent-tint: #3a2721;
   --accent-on: #1f120c;
   --danger: #f87171;
-  /* CTA fills mirror the old accent/accent-deep pair exactly (dark text on
-     coral passes AA in this theme), so --cta-bg components are pixel-equal
-     to their pre-P10-B1 look here. */
+  /* CTA fills mirror the old accent/accent-deep pair exactly (dark text on coral passes AA in this theme), so --cta-bg components are pixel-equal
+     to their look here. */
   --cta-bg: #e08a6d;
   --cta-bg-hover: #f6b9a3;
 
@@ -220,13 +214,11 @@ html {
   height: 100%;
 }
 
-/* P04-B1 (inventory #133): body must GROW with its content, not cap at the
+/* (inventory #133): body must GROW with its content, not cap at the
    viewport. With `height: 100%` the route root (min-h-screen) overflowed
-   body, so the terms bar's measured reserve (`padding-bottom: var(--terms-h)`,
-   published by terms-banner.tsx) was a no-op — the fixed bar still painted
+   body, so the terms bar's measured reserve (`padding-bottom: var(--terms-h)`, published by terms-banner.tsx) was a no-op — the fixed bar still painted
    over the footer's last rows at full scroll. min-height keeps the identical
-   initial fill (html stays height:100%; nothing resolves a % height against
-   body) while the scroll extent — and the reserve — belong to body again. */
+   initial fill (html stays height:100%; nothing resolves a % height against body) while the scroll extent — and the reserve — belong to body again. */
 body {
   min-height: 100%;
 }
@@ -235,14 +227,14 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-arabic), var(--font-latin), ui-sans-serif, system-ui, sans-serif;
-  /* Arabic type law: body line-height 1.75–1.95 (M03.4) */
+  /* Arabic type law: body line-height 1.75–1.95 */
   line-height: 1.85;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 /* ============================================================
-   Arabic typography laws (M03.4)
+   Arabic typography laws
    ============================================================ */
 html[lang="ar"] body {
   line-height: 1.9;
@@ -268,19 +260,17 @@ html[lang="en"] body {
 }
 
 /* ============================================================
-   SVG scene label system (M03.3, revised Q3.2 — font by role)
-   Prose renders in the text families (Latin first, Arabic glyphs
-   fall through). Direction is PER-STRING: the Lbl primitive sets
+   SVG scene label system (revised — font by role)
+   Prose renders in the text families (Latin first, Arabic glyphs fall through). Direction is PER-STRING: the Lbl primitive sets
    direction + isolate inline from textDir(); the ltr below is
    only the fallback for raw <text class="svg-lbl"> usages that
-   Q3.7's scene migration will absorb.
+   Scene migration will absorb.
    ============================================================ */
 .svg-lbl {
-  /* Q3.2 — font by role (R7.1): scene prose renders in the Latin/Arabic
+  /* Font by role: scene prose renders in the Latin/Arabic
      text families, never the code font. Latin glyphs come from Plex Sans,
-     Arabic glyphs fall through to Plex Sans Arabic (proper Arabic spaces —
-     the old mono-first stack gave Arabic wide monospace gaps). Protocol
-     tokens keep mono via .lat-token / the Code primitive (Q3.5), and
+     Arabic glyphs fall through to Plex Sans Arabic (proper Arabic spaces — the old mono-first stack gave Arabic wide monospace gaps). Protocol
+     tokens keep mono via.lat-token / the Code primitive, and
      .dwg-title keeps its own mono stack. */
   font-family: var(--font-latin), var(--font-arabic), sans-serif;
   direction: ltr;
@@ -294,7 +284,7 @@ html[lang="en"] body {
   background-size: 24px 24px;
 }
 
-/* Blueprint house style (M02/4.4) */
+/* Blueprint house style */
 .dwg-title {
   font-family: var(--font-mono-latin), var(--font-arabic), monospace;
   direction: ltr;
@@ -348,7 +338,7 @@ html[lang="en"] body {
 }
 
 /* ============================================================
-   Accessibility (M14): visible RTL focus, reduced motion
+   Accessibility: visible RTL focus, reduced motion
    ============================================================ */
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -372,7 +362,7 @@ html[lang="en"] body {
   }
 }
 
-/* Global pause (Q1.1): <html data-paused="true"> set by PauseProvider.
+/* Global pause: <html data-paused="true"> set by PauseProvider.
    CSS animations freeze on their current frame (play-state, not removal);
    transitions stop entirely. SMIL clocks and framer-motion are paused by
    PauseProvider itself (svg.pauseAnimations + MotionConfig reducedMotion). */
@@ -384,27 +374,25 @@ html[data-paused="true"] *::after {
   scroll-behavior: auto !important;
 }
 
-/* Terms notice is up (Q1.3): floating FABs hide while the consent bar
+/* Terms notice is up: floating FABs hide while the consent bar
    shows, so nothing floats over the notice or the player controls. */
 html[data-terms="1"] [data-feedback-fab],
 html[data-terms="1"] [data-tutor-fab] {
   display: none;
 }
 
-/* P04-B1 (inventory #133, VLM labs-en-full overlap): reserve the measured
+/* (inventory #133, VLM labs-en-full overlap): reserve the measured
    bar height while the consent bar is up — the fixed bar can never paint
    over content again (it used to cover the first content card / footer).
-   --terms-h is published by terms-banner.tsx (ResizeObserver; the bar wraps
-   on phones); 64px is the safe static fallback. */
+   --terms-h is published by terms-banner.tsx (ResizeObserver; the bar wraps on phones); 64px is the safe static fallback. */
 html[data-terms="1"] body {
   padding-bottom: var(--terms-h, 64px);
 }
 
-/* P04-B1 (inventory #133): the accept action gets its hover/focus
+/* (inventory #133): the accept action gets its hover/focus
    affordance — inline styles cannot express pseudo-classes, so the
-   button's styles live here instead. P10-B1: fills moved to the AA
-   CTA pair (--cta-bg) — white on paper's #d97757 was 3.12:1 (axe
-   color-contrast, 12px bold); white on #a8452e is 5.9:1. */
+   button's styles live here instead.: fills moved to the AA
+   CTA pair (--cta-bg) — white on paper's #d97757 was 3.12:1 (axe color-contrast, 12px bold); white on #a8452e is 5.9:1. */
 .terms-accept {
   font: inherit;
   font-size: 12px;
@@ -462,9 +450,8 @@ html[data-focus="1"] [aria-label="terms notice"] {
 }
 
 /* ============================================================
-   M28 — Command palette panel slide (logical, RTL-true)
-   The panel anchors to the inline-START edge (physically the
-   RIGHT side in RTL per the platform's RTL discipline) and
+   Command palette panel slide (logical, RTL-true)
+   The panel anchors to the inline-START edge (physically the RIGHT side in RTL per the platform's RTL discipline) and
    slides in from that edge. Direction handled by one CSS var,
    never by physical left/right utilities.
    ============================================================ */
@@ -524,7 +511,7 @@ html[data-focus="1"] [aria-label="terms notice"] {
 }
 
 /* ============================================================
-   Phase F — playground surfaces (M77–M80)
+   Phase F — playground surfaces
    ============================================================ */
 
 /* Monaco current-line marker (python playground stepper) */
@@ -564,7 +551,7 @@ html[data-focus="1"] [aria-label="terms notice"] {
 }
 
 /* ============================================================
-   M85 — CSS motion system for the landing shell
+   CSS motion system for the landing shell
    The initial route is framer-free: entrances, reveals, and
    presence transitions run on compositor-only keyframes so the
    motion library stays inside the lazy concept/lab chunks.
@@ -593,7 +580,7 @@ html[data-focus="1"] [aria-label="terms notice"] {
 .dw-scale-in  { animation: dw-scale-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .dw-pop-in    { animation: dw-pop-in 0.18s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
-/* scroll reveal (M85 useReveal hook sets data-revealed) */
+/* scroll reveal (useReveal hook sets data-revealed) */
 .dw-reveal    { opacity: 0; }
 .dw-reveal[data-revealed="true"] {
   animation: dw-rise-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -615,7 +602,7 @@ html[data-focus="1"] [aria-label="terms notice"] {
 .dw-sheet-up { animation: dw-sheet-up 0.32s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 /* ============================================================
-   M84 — crawler brief visibility
+   Crawler brief visibility
    /concept/{id} pages server-render a full concept brief for
    search engines; the pre-paint bootstrap marks data-js="1" so
    human visitors (overlay experience) never see the duplicate.
@@ -623,9 +610,8 @@ html[data-focus="1"] [aria-label="terms notice"] {
 [data-js="1"] .concept-seo { display: none; }
 
 /* ============================================================
-   R22.1 — Focus / Presentation Deck mode: perfect viewport
-   containment. The scene svg is sized in VIEWPORT units (definite
-   regardless of the flex/transform ancestor chain) and letterboxes
+   Focus / Presentation Deck mode: perfect viewport
+   containment. The scene svg is sized in VIEWPORT units (definite regardless of the flex/transform ancestor chain) and letterboxes
    inside 100vw x 100vh via its viewBox aspect — zero overflow,
    zero clipping. 96px = title bar + paddings chrome allowance.
    ============================================================ */
@@ -641,7 +627,7 @@ html[data-focus] svg.dw-stage-svg {
 }
 
 /* ============================================================
-   W3-P3.2-A — concept-card component classes (journey.tsx)
+   Concept-card component classes (journey.tsx)
    The landing SSRs 15 concept cards; repeating each card's full
    Tailwind utility chain in the HTML cost ~8 KB of document
    weight (measured /ar anatomy). These frozen classes carry the

@@ -1,5 +1,5 @@
 /* ============================================================
-   M40 — Router vs Switch scene labels (bilingual contract)
+   Router vs Switch scene labels (bilingual contract)
    ============================================================ */
 
 export interface RouterSwitchLabels {

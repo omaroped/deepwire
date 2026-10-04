@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M32 — dns ambient loop (480×270, pure SMIL, 12s)
+   Dns ambient loop (480×270, pure SMIL, 12s)
    Named elements: the resolver walking up root → TLD →
    authoritative, the query packet, and the answer returning.
    ============================================================ */

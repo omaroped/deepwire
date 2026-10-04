@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M78 — Network Playground (مختبر الشبكات)
+   Network Playground (مختبر الشبكات)
    The stage is a pure RENDERING of planJourney(): topology,
    wires, packet position, router lookup bubbles, and outcome
    stamps are all derived from (scenario, phase). The logic

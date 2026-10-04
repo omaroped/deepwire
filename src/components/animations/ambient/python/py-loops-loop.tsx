@@ -1,10 +1,9 @@
 "use client";
 
 /* ============================================================
-   M65 — py-loops ambient loop (480×270, pure SMIL, 12s)
+   Py-loops ambient loop (480×270, pure SMIL, 12s)
    The bead chain: a highlight window travels along a chain of
-   five beads, one bead at a time (windowed animateMotion with
-   discrete station holds). The item readout panel below shows
+   five beads, one bead at a time (windowed animateMotion with discrete station holds). The item readout panel below shows
    the CURRENT bead's value — discrete holds swapping in sync
    (state-sync rulebook), and the output console gains one line
    per completed bead.

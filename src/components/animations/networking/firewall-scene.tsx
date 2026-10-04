@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M45 — Firewall guided scene (960×540)
+   Firewall guided scene (960×540)
    1. the single gate — all paths funnel through the wall
    2. the rules list — top-down matching, first match decides
       (packet :443 skips DENY :23, matches ALLOW :443)

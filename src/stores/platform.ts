@@ -86,11 +86,6 @@ export const useThemeStore = create<ThemeState>()(
   )
 );
 
-/* Stable hook so only localized/theme trees re-render (M05.3 law) */
-export function useTheme(): ThemeName {
-  return useThemeStore((s) => s.theme);
-}
-
 interface LangState {
   lang: Lang;
   /** Q5.7 — true once the persisted choice has been read (prevents
@@ -138,10 +133,6 @@ export const useLangStore = create<LangState>()(
   )
 );
 
-export function useLang(): Lang {
-  return useLangStore((s) => s.lang);
-}
-
 /* ---------- M13.3 — progress store ---------- */
 /* Q7.3 — derived union re-exported from the content model (single definition) */
 export type { ModuleId } from "@/content/types";
@@ -149,6 +140,11 @@ import type { ModuleId } from "@/content/types";
 
 interface ProgressState {
   seen: Record<string, true>; // conceptId -> seen
+  /* Q8.3 — the single write path for "seen". Idempotent: an
+     already-seen id returns the same state reference, so neither a
+     subscriber re-render nor a persist localStorage write can occur.
+     Sole invoker: the concept overlay (open effect + quiz pass);
+     the landing, journey, header and analytics only read. */
   markSeen: (conceptId: string) => void;
   reset: () => void;
 }

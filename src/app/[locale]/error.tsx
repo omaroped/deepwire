@@ -3,7 +3,7 @@
 import { ERROR_X1, ERROR_X2 } from "./error-texts";
 
 
-/* S268 — the branded route-level error boundary: it offers recovery
+/* The branded route-level error boundary: it offers recovery
  * (retry), not blame. The error MESSAGE is never shown to the learner
  * (it may contain server internals); the report goes to the local
  * ring buffer via the platform's own console. */

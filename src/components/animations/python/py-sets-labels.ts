@@ -1,5 +1,5 @@
 /* ============================================================
-   M69 — py-sets scene labels (bilingual contract)
+   Py-sets scene labels (bilingual contract)
    ============================================================ */
 
 export interface PySetsLabels {

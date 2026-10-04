@@ -1,7 +1,7 @@
 import type { Lang } from "@/lib/i18n/dictionaries";
 
 /* ============================================================
-   M30.1 — Quiz question schema (discriminated union)
+   Quiz question schema (discriminated union)
    Three types: mcq · ordering · matching
    ============================================================ */
 
@@ -39,7 +39,7 @@ export type QuizAnswer =
   | { type: "ordering"; order: number[] }
   | { type: "matching"; termToDef: Record<string, string> };
 
-/* ---------- the grader (M30.4) ---------- */
+/* ---------- the grader ---------- */
 
 export function gradeQuestion(q: QuizQuestion, a: QuizAnswer | undefined): boolean {
   if (!a) return false;

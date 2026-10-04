@@ -1,10 +1,8 @@
 "use client";
 
 /* ============================================================
-   M54 — rb-localization ambient loop (480×270, pure SMIL, 12s)
-   The particle breath: the cloud EXPLODES outward (motion model
-   scattering), hovers, then CONVERGES onto the true pose (the
-   sensing update) — an endless inhale/exhale. The robot sits
+   Rb-localization ambient loop (480×270, pure SMIL, 12s)
+   The particle breath: the cloud EXPLODES outward (motion model scattering), hovers, then CONVERGES onto the true pose (the sensing update) — an endless inhale/exhale. The robot sits
    still; only its belief moves. Radii are windowed on exact
    phase quarters via animateTransform scale + opacity.
    ============================================================ */

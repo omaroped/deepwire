@@ -1,5 +1,5 @@
 /* ============================================================
-   M57 — rb-distributed scene labels (bilingual contract)
+   Rb-distributed scene labels (bilingual contract)
    ============================================================ */
 
 export interface RbDistributedLabels {

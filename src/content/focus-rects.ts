@@ -1,33 +1,28 @@
 import type { Rect } from "@/components/animations/layout";
 
 /* ============================================================
-   Q4.6 — authored per-step focus rects (ADR-0013, Option B).
+   Authored per-step focus rects (ADR-0013, Option B).
 
    The spring camera in the shared stage (concept/CameraStage)
    engages on PHONE viewports (< 640 px) in guided mode and
    frames the ACTIVE REGION of the authored step at an effective
    scale k ≥ 1 (capped 2.6), so scene text that paints at ~4.9 px
    on a 390 px card gets magnified. `focusRectFor` returns null
-   for unauthored concepts/steps → no camera that state (the
-   stage falls back to today's full view — never a guess).
+   for unauthored concepts/steps → no camera that state (the stage falls back to today's full view — never a guess).
 
    THE 12 px MATH (why rects must be tight): at a 390 px card the
    stage renders at s ≈ 352/960 = 0.367 px per unit; a 13 px token
    needs k ≥ 12/(13·s) ≈ 2.52, which fits a region of only
-   ≈ 366 × 207 stage units. The ADR sanctions cropping (the HTML
-   NarrationPanel below carries the verbal content; the side
-   Notes' prose is duplicated there).
+   ≈ 366 × 207 stage units. The ADR sanctions cropping (the HTML NarrationPanel below carries the verbal content; the side Notes' prose is duplicated there).
 
    Provenance per concept:
-   - py-lists        — the Q4.1 Prototype B rects (Omar-reviewed).
+   - py-lists — the Prototype B rects (Omar-reviewed).
    - dr-battery      — authored from rendered steps 1–5 (screens).
-   - dr-sky-conditions — authored from scene geometry (center
-     diagram column; side Notes left to the narration panel).
-   - The remaining Q2.5 worst-first concepts (dr-anatomy,
-     dr-brushless, dr-flight-controller) have NO compact active
+   - dr-sky-conditions — authored from scene geometry (center diagram column; side Notes left to the narration panel).
+   - The remaining worst-first concepts (dr-anatomy, dr-brushless, dr-flight-controller) have NO compact active
      region — their text-union spans the whole content zone
      (scripts/derived-focus.json, k ≈ 1.03, no gain) — they stay
-     camera-free until their Q4.7 primitive re-composition
+     camera-free until their primitive re-composition
      (ADR-0013 upgrade path). dr-four-forces left the list in
      Q4.7a, dr-power-grid in Q4.7b, dr-rc-chain in Q4.7c, and
      dr-propulsion-choice in Q4.7d, dr-gcs in Q4.7e, and
@@ -37,7 +32,7 @@ import type { Rect } from "@/components/animations/layout";
    ============================================================ */
 
 export const FOCUS_RECTS: Record<string, Rect[]> = {
-  /* Prototype B — Q4.1, Omar-reviewed (960×540 stage units) */
+  /* Prototype B  — Omar-reviewed (960×540 stage units) */
   "py-lists": [
     { x: 270, y: 130, w: 470, h: 320 },
     { x: 150, y: 180, w: 660, h: 320 },
@@ -45,7 +40,7 @@ export const FOCUS_RECTS: Record<string, Rect[]> = {
     { x: 240, y: 140, w: 520, h: 320 },
     { x: 210, y: 120, w: 660, h: 340 },
   ],
-  /* dr-battery — worst-first #1 (Q2.5: 308 textsize findings @390) */
+  /* dr-battery — worst-first #1 (308 textsize findings @390) */
   "dr-battery": [
     /* s1 factors: battery glyph + LiPo 6S label */
     { x: 370, y: 100, w: 190, h: 175 },
@@ -110,8 +105,7 @@ export const FOCUS_RECTS: Record<string, Rect[]> = {
      cores (k 2.55–2.60). */
   "dr-rc-chain": [
     /* s1 chain: RC Rx + FC + the ESC/motor column
-       (P03-B1: the step-1 diagram dropped 56px to clear the callout
-       note — the rect tracks it; same w/h, k stays 2.56) */
+       (the step-1 diagram dropped 56px to clear the callout note — the rect tracks it; same w/h, k stays 2.56) */
     { x: 380, y: 221, w: 360, h: 200 },
     /* s2 pairing: the dashed pair box + lock + link */
     { x: 140, y: 150, w: 360, h: 200 },

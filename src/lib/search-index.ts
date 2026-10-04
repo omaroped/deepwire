@@ -1,8 +1,8 @@
 "use client";
 
 /* ============================================================
-   M28/M29 — Search catalog & glossary index
-   M85: the 266-term catalog is PRECOMPUTED at build time
+   Search catalog & glossary index
+   The 266-term catalog is PRECOMPUTED at build time
    (scripts/gen-search-data.ts → src/lib/search-data.ts) so the
    palette/glossary chunks no longer drag all 45 content models
    into the bundle. Modules + concepts still derive at runtime
@@ -13,7 +13,6 @@ import { MODULES, MODULE_IDS, moduleSequence } from "@/content/modules";
 import type { ModuleId } from "@/content/types";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { GENERATED_TERMS } from "@/lib/search-data";
-import type { Lang } from "@/lib/i18n/dictionaries";
 
 /* ---------- helpers ---------- */
 
@@ -106,16 +105,3 @@ export interface TermEntry {
 /* M85 — the precomputed catalog is already sorted deterministically
    (module rank → Latin term → concept id) by the generator. */
 export const PALETTE_TERMS: TermEntry[] = GENERATED_TERMS as TermEntry[];
-
-/** M29 — the glossary mirrors the term catalog (same order, grouped by module) */
-export function glossaryGroupedByModule(lang: Lang): Array<{
-  moduleId: ModuleId;
-  title: string;
-  items: TermEntry[];
-}> {
-  return MODULE_IDS.map((m) => ({
-    moduleId: m,
-    title: MODULES[m][lang === "ar" ? "title" : "titleEn"],
-    items: PALETTE_TERMS.filter((t) => t.moduleId === m),
-  })).filter((g) => g.items.length > 0);
-}

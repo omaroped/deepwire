@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M66 — py-functions guided scene (960×540)
+   Py-functions guided scene (960×540)
    1. a machine with a name — def builds, nothing runs yet
    2. the call & the argument — a fresh stack frame opens
    3. return ends execution — result ribbon out, later lines dim

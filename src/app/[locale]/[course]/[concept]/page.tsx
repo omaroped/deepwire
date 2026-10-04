@@ -19,17 +19,15 @@ import {
 } from "@/lib/i18n/locale-path";
 
 /* ============================================================
-   Q5.6 — real concept routes: /{locale}/{course}/{concept}
-   (moved from the Q5.5 /{locale}/concept/{id} shape; the query-
-   string SPA router no longer hosts concepts). Every concept is
+   Real concept routes: /{locale}/{course}/{concept}
+   (moved from the /{locale}/concept/{id} shape; the query- string SPA router no longer hosts concepts). Every concept is
    statically generated in both locales (62 × 2 = 124 pages);
-   the server HTML carries a full crawler brief (title, tagline,
-   overview, key terms, step titles) while JS visitors are
+   the server HTML carries a full crawler brief (title, tagline, overview, key terms, step titles) while JS visitors are
    bootstrapped straight into the interactive overlay player
    (ConceptPlayer — ?step=n deep links, replaceState sync).
    The [course] segment must match the catalog's module for the
    concept — anything else is a 404 (dynamicParams=false).
-   W3-P3.1-A: server component → the catalog comes from the
+   Server component → the catalog comes from the
    always-correct catalog/server entry, never the client index.
    ============================================================ */
 

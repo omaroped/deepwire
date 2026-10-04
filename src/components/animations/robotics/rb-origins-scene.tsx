@@ -166,8 +166,8 @@ function StepFiction({ labels, stepT }: { labels: RbOriginsLabels; stepT: number
 }
 
 /* ---------- Step 3: the definition ----------
-   Layout contract (Q1.6/R6.9 heritage): the robot glyph owns the
-   top band and draws LAST (a key glyph is never covered, R6.10);
+   Layout contract (heritage): the robot glyph owns the
+   top band and draws LAST (a key glyph is never covered);
    three pillar cards hang from a fan of connectors that start at
    the robot base — no text between them; card heights are
    MEASURED and equalized (uniform minH = max reported) so the
@@ -190,7 +190,7 @@ function StepDefinition({ labels }: { labels: RbOriginsLabels }) {
     { x: 480, title: labels.pillarThink, text: labels.pillarThinkText, color: VIOLET },
     { x: 770, title: labels.pillarAct, text: labels.pillarActText, color: AMBER },
   ];
-  /* Q4.3 grow-aware + uniform: each Card reports its measured
+  /* Grow-aware + uniform: each Card reports its measured
      height; the row height is the max of the REPORTED values,
      fed back as minH so all three cards share one block height */
   const [measured, setMeasured] = React.useState<Record<string, number>>({});

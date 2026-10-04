@@ -33,7 +33,7 @@ import {
 
 export function DrEscPwmScene({ step, labels }: GuidedSceneProps) {
   const [duty, setDuty] = useState(0.5);
-  /* D-013 fixed: the RPM ceiling is the course law — no-load KV × V on the
+  /* Fixed: the RPM ceiling is the course law — no-load KV × V on the
      3S reference battery (520 × 11.1 = 5772), never an invented number */
   const rpmNoLoadMax = rpmNoLoad(MOTOR_KV, SERIES_VOLTAGES[3]);
   const rpm = Math.round(duty * rpmNoLoadMax);

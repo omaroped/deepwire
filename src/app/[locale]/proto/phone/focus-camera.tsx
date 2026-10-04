@@ -1,17 +1,16 @@
 "use client";
 
 /* ============================================================
-   Q4.1 PROTOTYPE B — Active camera framing.
+   PROTOTYPE B — Active camera framing.
 
    The landscape 960×540 stage is KEPT; a camera window pans and
    zooms to the step's active region so its text renders at an
-   effective scale ≥ 1.0 (the Q4.1 law) — the fit is capped by
+   effective scale ≥ 1.0 (the law) — the fit is capped by
    BOTH axes (k = min(kW, kH)) and clamped so the window never
    leaves the stage. The camera glides between steps on a spring.
 
-   The per-step focus rect is AUTHORED here (a prototype of the
-   authoring cost the ADR discloses); production would derive it
-   from scene-registered regions (Q4.5's debug overlay work).
+   The per-step focus rect is AUTHORED here (a prototype of the authoring cost the ADR discloses); production would derive it
+   from scene-registered regions (debug overlay work).
    ============================================================ */
 
 import { useEffect, useRef, useState, type ReactNode } from "react";

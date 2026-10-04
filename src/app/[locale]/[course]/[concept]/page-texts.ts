@@ -1,7 +1,7 @@
-/* Q5.4 (ADR-0015 D4): extracted from page.tsx —
+/* (ADR-0015 D4): extracted from page.tsx —
    Arabic truth + EN mirror live here; the component renders by reference.
-   Strings byte-identical to their pre-Q5.4 source (verbatim slices).
-   Q5.5: restructured into per-locale trees — the [locale] concept page
+   Strings byte-identical to their source (verbatim slices).
+   Restructured into per-locale trees — the [locale] concept page
    renders the crawler brief in the URL's language. */
 import type { Locale } from "@/lib/i18n/locale-path";
 

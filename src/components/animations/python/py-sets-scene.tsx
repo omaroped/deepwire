@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M69 — py-sets guided scene (960×540)
+   Py-sets guided scene (960×540)
    1. duplicates dissolve — {3, 7, 3, 9} → {3, 7, 9}
    2. add() & discard() — slots glow on insert, dim on remove
    3. union with | — venn merge

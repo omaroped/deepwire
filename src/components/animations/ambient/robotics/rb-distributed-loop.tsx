@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M57 — rb-distributed ambient loop (480×270, pure SMIL, 12s)
+   Rb-distributed ambient loop (480×270, pure SMIL, 12s)
    The gossip spread: five robots on a graph; one lights up with
    news, then message dots hop along edges lighting each robot
    in BFS-ring order (phases computed from exact hop counts).

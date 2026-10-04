@@ -1,5 +1,5 @@
 /* ============================================================
-   M72 — py-modules scene labels (bilingual contract)
+   Py-modules scene labels (bilingual contract)
    ============================================================ */
 
 export interface PyModulesLabels {

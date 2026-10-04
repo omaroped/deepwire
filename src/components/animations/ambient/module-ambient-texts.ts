@@ -1,6 +1,6 @@
-/* Q5.4 (ADR-0015 D4): extracted from module-ambient.tsx —
+/* (ADR-0015 D4): extracted from module-ambient.tsx —
    Arabic truth + EN mirror live here; the component renders by reference.
-   Strings byte-identical to their pre-Q5.4 source (verbatim slices). */
+   Strings byte-identical to their source (verbatim slices). */
 export const NETWORKING_AMBIENT_LABELS = {
   ar: "حزم البيانات تعبر الشبكة من الجهاز إلى الخادم عبر الموجِّه",
   en: "Data packets crossing the network from device to server via the router",

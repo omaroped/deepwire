@@ -1,10 +1,9 @@
 "use client";
 
 /* ============================================================
-   M29 — Glossary & Terminology System
+   Glossary & Terminology System
    Every key term from every catalog concept, grouped by module,
-   filterable by module + free-text search (AR + EN + Latin
-   term). Arabic-first presentation:
+   filterable by module + free-text search (AR + EN + Latin term). Arabic-first presentation:
    - AR mode: the Arabic definition leads; the Latin original
      sits in parentheses as an LTR island (.lat-token) so IP /
      TCP / MAC NEVER mirror inside RTL text (per-glyph chain).

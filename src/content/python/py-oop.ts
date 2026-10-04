@@ -138,7 +138,7 @@ export const pyOop: BilingualConcept = {
     ar: "قالب صنف ينبض، كائن يُصبّ منه بضوء، وسهم وراثة يمدّ من الأب إلى ابنٍ يضيف أسلوبًا جديدًا",
     en: "A class template pulses, an object is cast from it in light, and an inheritance arrow reaches from parent to a child adding a new method",
   },
-  /* S303 — Law #3 as data: every mover in py-oop-loop claims one of
+  /* Law #3 as data: every mover in py-oop-loop claims one of
      these ideas via data-motion-map; gate-motion-map fails unmapped
      movers, dead ideas and tombstone claims. */
   motionIdeas: [

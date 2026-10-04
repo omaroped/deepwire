@@ -12,19 +12,18 @@ import { DEFAULT_LOCALE, dirOf, isLocale, localePath, OG_LOCALE, LOCALES, type L
 import { LocaleSync } from "./locale-sync";
 
 /* ============================================================
-   Q5.5 — the [locale] root layout (R8.4, ADR-0015 D5).
+   The [locale] root layout (ADR-0015 D5).
    The URL is the source of truth for language: this layout
    server-renders <html lang dir> per [locale] and derives the
    localized metadata/OG from the i18n catalog. The lang store
    (client) becomes a mirror of the URL via <LocaleSync>.
    Exactly "ar" | "en" — anything else 404s.
    -----------------------------------------------------------
-   W3-P3.1-A — the catalog comes from the SERVER entry (sync-
-   correct for both locales) and the whole locale subtree is
+   The catalog comes from the SERVER entry (sync- correct for both locales) and the whole locale subtree is
    wrapped in <CatalogProvider locale>: render-path client
    components read strings via useCatalog() instead of the
    eager dict(lang)/getCatalog(lang) modules, so the /ar
-   initial JS no longer ships the EN mirror (S129 budget).
+   initial JS no longer ships the EN mirror (budget).
    ============================================================ */
 
 export function generateStaticParams() {
@@ -32,34 +31,27 @@ export function generateStaticParams() {
 }
 
 /* ============================================================
-   M03 — Arabic Typography System (open-license stack)
+   Arabic Typography System (open-license stack)
    Decision of record: Mayson Arabic + Arsenica Arabic Antiqua are
-   trial-licensed; per plan M03.2 the proven open stack ships:
+   trial-licensed; per plan the proven open stack ships:
    Tajawal (headings) · IBM Plex Sans Arabic (body) · JetBrains Mono
    (Latin protocol tokens) · IBM Plex Sans (EN-mode Latin prose).
-   M85 weight diet: only weights the UI actually renders stay
-   declared (weight census: bold×112, semibold×38, medium×28,
-   SVG fontWeight 800×54). Plex Sans drops 500 (EN-only prose),
+   Weight diet: only weights the UI actually renders stay
+   declared (weight census: bold×112, semibold×38, medium×28, SVG fontWeight 800×54). Plex Sans drops 500 (EN-only prose),
    JetBrains Mono drops 500 (unused).
    ------------------------------------------------------------
-   W2-P2.1-A — PRELOAD DIET (evidence: scripts/font-weight-census.mjs)
+   PRELOAD DIET (evidence: scripts/font-weight-census.mjs)
    next/font preloads every declared weight×subset of every preloaded
    font. Baseline (previous prod build): 18 preloaded woff2 / 337.2 KB.
-   Census verdicts (conservative — a weight is dropped only with ZERO
-   render sites attributed to its family):
-     · Tajawal 500, 800 → DROPPED (zero serif-stack sites; the 55 SVG
-       fontWeight-800 sites are .svg-lbl → Plex Sans/Plex Arabic stacks,
-       never Tajawal). Tajawal keeps 400 (glyph-ruler .gr-arh implicit
-       400 ×4) + 700 (font-serif headings ×31).
-     · IBM Plex Sans Arabic 400/500/600/700 → ALL KEPT (body 400,
-       font-medium/Chip 500, semibold 600, bold 700 all render).
+   Census verdicts (conservative — a weight is dropped only with ZERO render sites attributed to its family):
+     · Tajawal 500, 800 → DROPPED (zero serif-stack sites; the 55 SVG fontWeight-800 sites are .svg-lbl → Plex Sans/Plex Arabic stacks, never Tajawal). Tajawal keeps 400 (glyph-ruler .gr-arh implicit 400 ×4) + 700 (font-serif headings ×31).
+     · IBM Plex Sans Arabic 400/500/600/700 → ALL KEPT (body 400, font-medium/Chip 500, semibold 600, bold 700 all render).
      · IBM Plex Sans + JetBrains Mono → preload:false. EN prose and
        code islands never paint in AR first paint; files lazy-load on
        EN pages / .lat-token match. Declared weights unchanged.
    Families are NOT split into two next/font calls — a split would
    fork the @font-face family name and break the weight cascade.
-   Result: 18 → 12 preloaded files (Tajawal 2w×2subsets=4, Plex
-   Arabic 4w×2subsets=8), ≈337 KB → ≈230 KB (-32%).
+   Result: 18 → 12 preloaded files (Tajawal 2w×2subsets=4, Plex Arabic 4w×2subsets=8), ≈337 KB → ≈230 KB (-32%).
    adjustFontFallback: default (auto) left in effect — the "* Fallback"
    metric-override @font-faces are generated regardless of preload.
    Census: node scripts/font-weight-census.mjs
@@ -83,7 +75,7 @@ const plexSans = IBM_Plex_Sans({
   weight: ["400", "600", "700"],
   subsets: ["latin"],
   display: "swap",
-  preload: false, /* EN-mode prose only — never AR first paint (W2-P2.1-A) */
+  preload: false, /* EN-mode prose only — never AR first paint */
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -91,7 +83,7 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "700"],
   subsets: ["latin"],
   display: "swap",
-  preload: false, /* code islands only — never first paint (W2-P2.1-A) */
+  preload: false, /* code islands only — never first paint */
 });
 
 function getMetadataBase(): URL {
@@ -180,9 +172,9 @@ export const viewport: Viewport = {
 };
 
 /**
- * FOUC-free bootstrap (M02.5): a blocking inline script reads the
+ * FOUC-free bootstrap: a blocking inline script reads the
  * persisted theme key from localStorage and sets `data-theme` before
- * first paint. Q5.5: language is NOT resolved here anymore — the URL
+ * first paint.: language is NOT resolved here anymore — the URL
  * is the source of truth (ADR-0015 D5) and the server has already
  * rendered the correct lang/dir attributes for this [locale] segment.
  */

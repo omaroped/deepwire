@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M71 — py-oop ambient loop (480×270, pure SMIL, 11s)
+   Py-oop ambient loop (480×270, pure SMIL, 11s)
    The blueprint stamping press — all phases derived from ONE
    set of segment constants (Part 6.1 law: no drifting cycles):
    for card i, seg0 = 0.02 + i·0.326:

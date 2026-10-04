@@ -1,14 +1,10 @@
 "use client";
 
 /* ============================================================
-   Q7.2 — entry helpers leaf module (split out of registry.tsx /
-   lazy-registry.tsx so the GENERATED registries can import them
-   without a cycle: generated files live in src/generated/ and
-   must never be imported by the hand modules they feed).
+   Entry helpers leaf module (split out of registry.tsx / lazy-registry.tsx so the GENERATED registries can import them without a cycle: generated files live in src/generated/ and must never be imported by the hand modules they feed).
 
    Contents: the scene contracts (types), the typed guided()
-   constructor (Q5.2 — L is checked against the scene's own props,
-   a missing labels key is a compile error), the lazy entry
+   constructor (— L is checked against the scene's own props, a missing labels key is a compile error), the lazy entry
    helpers (guidedEntry/ambientEntry + GL/AL loader wrappers),
    and the loader types. ZERO data lives here — data is generated.
    ============================================================ */

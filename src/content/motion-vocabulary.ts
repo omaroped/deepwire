@@ -1,14 +1,11 @@
 /* ============================================================
-   S304 — the cross-concept motion-idea vocabulary (the registry's
-   data side). These ids are CANONICAL: any concept whose motion
+   The cross-concept motion-idea vocabulary (the registry's data side). These ids are CANONICAL: any concept whose motion
    visualizes one of these ideas declares an idea with the SAME id
    in its own motionIdeas — that is what makes "show every concept
-   visualizing a handshake" a query instead of a hunt (W7 consumes
-   this file: the contract assistant drafts clauses from maps).
+   visualizing a handshake" a query instead of a hunt (W7 consumes this file: the contract assistant drafts clauses from maps).
 
    The four seeds are the course's recurring physical metaphors.
-   Concept-local ideas (py-oop's class-stamp, dr-battery's
-   c-rate-tradeoff…) stay in the concept's content file — only
+   Concept-local ideas (py-oop's class-stamp, dr-battery's c-rate-tradeoff…) stay in the concept's content file — only
    genuinely cross-concept ideas belong here.
    ============================================================ */
 

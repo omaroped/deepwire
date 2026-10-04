@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M38 — OSI ambient loop (480×270, pure SMIL, 12s)
+   OSI ambient loop (480×270, pure SMIL, 12s)
    The elevator: a data block descends the sender tower floor
    by floor, crosses the wire as a fully wrapped frame, then
    climbs the receiver tower. Each floor pulses EXACTLY when

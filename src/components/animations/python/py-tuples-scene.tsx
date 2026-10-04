@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M70 — py-tuples guided scene (960×540)
+   Py-tuples guided scene (960×540)
    1. the tuple freezes — (10, 20, 30) sealed; mutation rejected
    2. read by index — t[0] works, t[0]=99 does not
    3. packing & unpacking — values line up onto names

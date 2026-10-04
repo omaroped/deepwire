@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M57 — rb-distributed guided scene (960×540)
+   Rb-distributed guided scene (960×540)
    1. a task bigger than one robot — wide field, one robot, timer
    2. the fragile channel — links + message dots; a link breaks
    3. when one server leads — centralized star; server dies → all
@@ -75,7 +75,7 @@ function StepTooBig({ labels: L }: { labels: RbDistributedLabels }) {
         <Lbl x={480} y={186} size={11} fill="var(--ink-2)">
           {L.searchField}
         </Lbl>
-        {/* the glittering targets — one-shot → hold (motion law: guided quiescence, D-022) */}
+        {/* the glittering targets — one-shot → hold (motion law: guided quiescence) */}
         {targets.map((t, i) => (
           <motion.circle key={i} cx={t.x} cy={t.y} r={4.6} fill={AMBER} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.9, 0.35] }} transition={{ duration: 1.8, delay: i * 0.12, ease: "easeInOut" }} />
         ))}
@@ -125,7 +125,7 @@ function StepChannel({ labels: L }: { labels: RbDistributedLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.5 }}>
         <line x1={R1.x} y1={R1.y} x2={R2.x} y2={R2.y} stroke={CYAN} strokeWidth={2} />
         <line x1={R1.x} y1={R1.y} x2={R3.x} y2={R3.y} stroke={CYAN} strokeWidth={2} />
-        {/* the doomed link — fades once and STAYS dead (motion law: guided quiescence, D-022) */}
+        {/* the doomed link — fades once and STAYS dead (motion law: guided quiescence) */}
         <motion.line x1={R2.x} y1={R2.y} x2={R3.x} y2={R3.y} stroke={DANGER} strokeWidth={2} initial={{ opacity: 1 }} animate={{ opacity: [1, 0.25] }} transition={{ duration: 1.4, ease: "easeInOut" }} />
       </motion.g>
 

@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M59 — rb-scaling guided scene (960×540)
+   Rb-scaling guided scene (960×540)
    1. one robot: everything works — 1 robot, 2 nodes, few msgs
    2. then came the thousand — robot count climbs; message count
       grows QUADRATICALLY (exact N(N−1) numbers on the meter)

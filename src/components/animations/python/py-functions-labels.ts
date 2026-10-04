@@ -1,5 +1,5 @@
 /* ============================================================
-   M66 — py-functions scene labels (bilingual contract)
+   Py-functions scene labels (bilingual contract)
    ============================================================ */
 
 export interface PyFunctionsLabels {

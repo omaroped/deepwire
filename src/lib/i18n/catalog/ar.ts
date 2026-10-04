@@ -1,12 +1,11 @@
 /* ============================================================
    ADR-0015 — i18n catalog: AR SOURCE OF TRUTH
    The catalog is the single home for UI strings. `ar` is
-   the source of truth; `en` mirrors it (compile-checked via
-   `const en: Catalog` — a missing key fails HERE, in EN).
+   the source of truth; `en` mirrors it (compile-checked via `const en: Catalog` — a missing key fails HERE, in EN).
    Namespaces: `ui` (platform chrome), `course.<id>`,
    `concept.<courseId>.<conceptId>` (filled by Q5.2b–e).
    Latin technical tokens NEVER translate. Strings moved verbatim
-   from the M05 dictionaries (Q5.2a) — byte-identical.
+   from the dictionaries (Q5.2a) — byte-identical.
    ============================================================ */
 
 export const ar = {

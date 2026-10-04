@@ -32,7 +32,7 @@ function DrGcsLoopBase({ labels }: { labels: Record<string, string> }) {
 
       {/* MissionPath — the route drawing itself over the first 60% */}
       <path d={ROUTE} fill="none" stroke="var(--mod-drones)" strokeWidth={2.4}>
-        {/* D-010: draw → hold → erase — the mission resets itself instead of snapping empty at restart */}
+        {/* Draw → hold → erase — the mission resets itself instead of snapping empty at restart */}
         <animate attributeName="stroke-dasharray" values="0 520;520 0;520 0;0 520" keyTimes="0;0.6;0.9;1" dur={`${DUR}s`} repeatCount="indefinite" />
       </path>
       {/* the waypoints, lighting as the line reaches them */}

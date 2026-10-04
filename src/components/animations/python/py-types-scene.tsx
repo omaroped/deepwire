@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M62 — py-types guided scene (960×540)
+   Py-types guided scene (960×540)
    1. the type badge — int and str values wearing their badges
    2. an integer with no ceiling — doubling cascade, no overflow
    3. a 64-bit decimal — 0.1 + 0.2 machine with the long tail

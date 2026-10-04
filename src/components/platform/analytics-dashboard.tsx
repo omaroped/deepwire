@@ -1,12 +1,9 @@
 "use client";
 
 /* ============================================================
-   M82 — Learning Analytics Dashboard (لوحة تقدّمي)
+   Learning Analytics Dashboard (لوحة تقدّمي)
    Full-screen overlay surface like the concept overlay. Custom
-   lightweight SVG charts — no charting library (the <200KB
-   initial-JS law forbids recharts on the eager graph, and this
-   surface is lazy anyway; bespoke SVG keeps the whole platform
-   chart-idiom consistent: module accent vars, hairline grid).
+   lightweight SVG charts — no charting library (the <200KB initial-JS law forbids recharts on the eager graph, and this surface is lazy anyway; bespoke SVG keeps the whole platform chart-idiom consistent: module accent vars, hairline grid).
 
    SWC law: no `?.` + `??` inside JSX props/ternaries — every
    derived value is computed before the return statement.

@@ -1,12 +1,11 @@
 "use client";
 
 /* ============================================================
-   M58 — rb-transparency ambient loop (480×270, pure SMIL, 10s)
+   Rb-transparency ambient loop (480×270, pure SMIL, 10s)
    The veil: two identical call boxes above, one local one
    remote — identical to the eye. Beneath the veil line, the
    remote call's bytes cross a channel: dots hop left→right
-   smoothly for the first half of the cycle (the promise
-   working), then the channel stutters — dots slow, one drops
+   smoothly for the first half of the cycle (the promise working), then the channel stutters — dots slow, one drops
    (opacity dies mid-crossing), and a warning light pulses.
    ============================================================ */
 

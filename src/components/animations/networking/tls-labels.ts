@@ -1,5 +1,5 @@
 /* ============================================================
-   M44 — TLS scene labels (bilingual contract)
+   TLS scene labels (bilingual contract)
    ============================================================ */
 
 export interface TlsLabels {

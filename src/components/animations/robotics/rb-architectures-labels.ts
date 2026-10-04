@@ -1,7 +1,7 @@
 /* ============================================================
-   M60 / P01-AG03 — rb-architectures scene labels (bilingual contract)
+   P01-AG03 — rb-architectures scene labels (bilingual contract)
    Every string the guided scene renders lives here; the .tsx
-   carries geometry and motion only (Q5.4 literals law).
+   carries geometry and motion only (literals law).
    ============================================================ */
 
 export interface RbArchitecturesLabels {

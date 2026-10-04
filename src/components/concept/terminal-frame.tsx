@@ -1,11 +1,10 @@
 "use client";
 
 /* ============================================================
-   M08.5 / M22 — Terminal window frame + guided player UX
+   Terminal window frame + guided player UX
    The chrome learners always see: traffic dots, the LTR
    deepwire:// URL bar, Guided/Loop toggle, player bar
-   (play/pause, prev/next, restart, speed, segmented clickable
-   progress) and the sticky narration panel with aria-live.
+   (play/pause, prev/next, restart, speed, segmented clickable progress) and the sticky narration panel with aria-live.
 
    Omar's P0 mobile mandate (INSPECTIONS.md): a fullscreen focus
    mode — on phones the 960×540 stage scaled into a small card is
@@ -30,7 +29,7 @@ export interface TerminalFrameProps {
   mode: "guided" | "loop";
   onModeChange: (m: "guided" | "loop") => void;
   children: React.ReactNode;
-  /** R22.1 — presentation deck controls (guided only): the focused stage
+  /** Presentation deck controls (guided only): the focused stage
    * becomes a slide deck — Space/ArrowRight advance, ArrowLeft returns,
    * Esc exits, and floating arrows mirror the same actions. */
   deck?: { onPrev: () => void; onNext: () => void; canPrev: boolean; canNext: boolean };
@@ -52,7 +51,7 @@ export function TerminalFrame({ dict, url, mode, onModeChange, children, deck }:
       if (!deck) return;
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
-      /* Q6.4 (P10-B1): the Space advance honors the keyboardShortcuts
+      /* The Space advance honors the keyboardShortcuts
          setting (WCAG 2.1.4); arrow keys are non-character navigation
          and stay live. */
       if (e.key === " " || e.key === "Spacebar") {
@@ -114,7 +113,7 @@ export function TerminalFrame({ dict, url, mode, onModeChange, children, deck }:
           {focused ? <Minimize2 className="h-4.5 w-4.5" aria-hidden="true" /> : <Maximize2 className="h-4.5 w-4.5" aria-hidden="true" />}
         </button>
       </div>
-      {/* stage — focus mode: letterboxed presentation deck (R22.1):
+      {/* stage — focus mode: letterboxed presentation deck:
           100% containment, zero clipping, floating nav arrows */}
       <div
         className={`bg-[var(--panel)] p-2 sm:p-3 ${

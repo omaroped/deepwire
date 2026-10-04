@@ -1,6 +1,6 @@
-/* Q5.4 (ADR-0015 D4): loop descriptions — single home for the
+/* (ADR-0015 D4): loop descriptions — single home for the
    registry/lazy-registry ambient-loop desc pairs (AR truth + EN mirror).
-   Strings byte-identical to their pre-Q5.4 source (verbatim slices). */
+   Strings byte-identical to their source (verbatim slices). */
 
 export const DESC_IP_ADDRESS = { ar: "مسح بتات العنوان مع تناوب جزء الشبكة وجزء المضيف", en: "Address bit sweep alternating network/host halves" };
 

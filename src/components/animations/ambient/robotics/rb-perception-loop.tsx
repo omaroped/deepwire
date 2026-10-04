@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M53 — rb-perception ambient loop (480×270, pure SMIL, 11s)
+   Rb-perception ambient loop (480×270, pure SMIL, 11s)
    The scanning eye: a sensor arc sweeps left-right over a
    scene (a wall, a pillar, a door gap). Wherever the beam
    falls, points light up (phase-locked pulse groups); the

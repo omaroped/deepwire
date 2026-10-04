@@ -1,5 +1,5 @@
 /* ============================================================
-   M34 — MAC address scene labels (bilingual contract)
+   MAC address scene labels (bilingual contract)
    ============================================================ */
 
 export interface MacLabels {

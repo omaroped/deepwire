@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M50 — rb-service guided scene (960×540)
+   Rb-service guided scene (960×540)
    1. from factory to street — two zones: fenced/controlled vs
       open/surprising (the defining split of service robotics)
    2. the home — Roomba zigzag with bumper-turn + 40M counter

@@ -1,14 +1,12 @@
 "use client";
 
 /* ============================================================
-   Q4.6 — the shared-stage spring camera (ADR-0013, Option B).
+   The shared-stage spring camera (ADR-0013, Option B).
 
-   Promoted from the Q4.1 Prototype B (proto/phone/focus-camera)
+   Promoted from the Prototype B (proto/phone/focus-camera)
    with two changes the shared stage requires:
    - NO built-in badge: the honest ×k telemetry renders in the
-     camera dock row BELOW the stage (outside the svg — the Q4.6
-     "toolbar outside the SVG" law; inside, it covered the DWG
-     title block). The live k is reported through onScale.
+     camera dock row BELOW the stage (outside the svg — the "toolbar outside the SVG" law; inside, it covered the DWG title block). The live k is reported through onScale.
    - The fit math is identical: frame the focus rect on BOTH
      axes with a 4% breathing margin, k = min(kW, kH) clamped to
      [1, maxK] — the camera never shrinks below the plain fit

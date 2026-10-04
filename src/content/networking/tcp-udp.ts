@@ -1,5 +1,5 @@
 /* ============================================================
-   M41.1 — TCP مقابل UDP — content record
+   TCP مقابل UDP — content record
    ============================================================ */
 
 import type { BilingualConcept } from "../types";

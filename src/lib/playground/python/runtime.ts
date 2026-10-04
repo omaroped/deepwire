@@ -1,5 +1,5 @@
 /* ============================================================
-   M79 — Python playground runtime (Pyodide/WASM, lazy singleton)
+   Python playground runtime (Pyodide/WASM, lazy singleton)
    REAL execution, never faked: the learner's code runs under
    CPython (compiled to WASM) inside the browser. A line tracer
    (sys.settrace) records a deterministic snapshot per executed
@@ -11,8 +11,7 @@
 
    Loading law: the pyodide npm module cannot be webpack-bundled
    (its internal requires are too dynamic) — the runtime loads
-   from the self-hosted /pyodide/ script assets (staged from the
-   package into public/, fully offline). Loads once per session.
+   from the self-hosted /pyodide/ script assets (staged from the package into public/, fully offline). Loads once per session.
    ============================================================ */
 
 import type { TraceResult } from "./runtime-types";
@@ -236,11 +235,6 @@ export function getPythonRuntime(): Promise<PyodideInterface> {
     })();
   }
   return runtimePromise;
-}
-
-/** Is the WASM runtime booting/booted (for status chips)? */
-export function runtimeStarted(): boolean {
-  return runtimePromise !== null;
 }
 
 /* ---------- typed wrapper: run source → TraceResult ---------- */

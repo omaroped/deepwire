@@ -1,11 +1,10 @@
 "use client";
 
 /* ============================================================
-   M33 — ports ambient loop (480×270, pure SMIL, 12s)
+   Ports ambient loop (480×270, pure SMIL, 12s)
    The port wall: four well-known doors (443/53/80/22) on a
    device wall. Packets depart the network node one at a time;
-   each door flashes EXACTLY when its packet arrives (causal
-   timing: glow pulse start = dot arrival phase).
+   each door flashes EXACTLY when its packet arrives (causal timing: glow pulse start = dot arrival phase).
    SMIL laws: windowed keyTimes span [0,1]; every transition
    carries its own repeat; fades ≈ 3% of cycle; explicit index.
    ============================================================ */

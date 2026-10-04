@@ -7,23 +7,19 @@ import type { ExplainRequestBody, ExplainResponseBody, TutorTurn } from "@/lib/t
 import { hit, overBudget, recordSpend } from "@/lib/api-guard";
 import type { BilingualConcept, GuidedStep } from "@/content/types";
 
-/* S203 — the tutor function runs long (streamed multi-turn explanations);
+/* The tutor function runs long (streamed multi-turn explanations);
  * the platform default (10 s on Vercel hobby) kills it mid-thought.
- * maxDuration 60 s covers the S187 plan check ("tutor needs > 45 s");
- * runtime = nodejs (kept at the existing export below — the SDK needs
- * node APIs that edge cannot provide). */
+ * maxDuration 60 s covers the plan check ("tutor needs > 45 s");
+ * runtime = nodejs (kept at the existing export below — the SDK needs node APIs that edge cannot provide). */
 export const maxDuration = 60;
 
 /* ============================================================
-   M76 — /api/explain : the Arabic-first AI tutor adapter.
+   /api/explain: the Arabic-first AI tutor adapter.
 
    Provider-agnostic by construction: a ExplainProvider interface
-   with swappable implementations (TUTOR_PROVIDER env, default
-   "zai"). Every request carries the FULL lesson context: concept
+   with swappable implementations (TUTOR_PROVIDER env, default "zai"). Every request carries the FULL lesson context: concept
    content model, current step + mode, module vocabulary — plus a
-   compact pedagogy/voice block (Q1.9: the 41 KB AGENTS.md ledger
-   no longer goes to the model — it cost ~10k tokens per question,
-   was irrelevant to learners, and slowed every answer). On any
+   compact pedagogy/voice block (the 41 KB AGENTS.md ledger no longer goes to the model — it cost ~10k tokens per question, was irrelevant to learners, and slowed every answer). On any
    provider failure the route degrades to a deterministic
    lesson-content fallback (offline: true) — the learner always
    gets a real answer.
@@ -69,7 +65,7 @@ const zaiProvider: ExplainProvider = {
       })),
       { role: "user", content: userPrompt(ctx, question) },
     ];
-    /* Q1.9 — payload observability: the tutor prompt must stay small
+    /* Payload observability: the tutor prompt must stay small
        (system + user + history ≤ 12 KB). Log once per request. */
     const payloadChars = messages.reduce((n, m) => n + m.content.length, 0);
     console.info(`[api/explain] prompt payload: ${payloadChars} chars (~${Math.ceil(payloadChars / 4)} tokens)`);

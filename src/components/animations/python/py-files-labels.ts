@@ -1,5 +1,5 @@
 /* ============================================================
-   M73 — py-files scene labels (bilingual contract)
+   Py-files scene labels (bilingual contract)
    ============================================================ */
 
 export interface PyFilesLabels {

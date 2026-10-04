@@ -1,12 +1,11 @@
 "use client";
 
 /* ============================================================
-   M44 — TLS 1.3 guided scene (960×540)
+   TLS 1.3 guided scene (960×540)
    Protocol truth per RFC 8446:
    1. ClientHello — real TLS 1.3 suite names + ECDHE key_share
    2. ServerHello + chosen suite, then Certificate; the browser
-      traces the chain of trust (site ← intermediate ← root in
-      the trust store)
+      traces the chain of trust (site ← intermediate ← root in the trust store)
    3. ECDHE panel: A = g^a and B = g^b cross the wire; the
       shared key g^ab forms at both ends; the tap sees nothing
    4. the encrypted session — AES-GCM symmetric, scrambled in

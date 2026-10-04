@@ -1,19 +1,17 @@
 "use client";
 
 /* ============================================================
-   Q4.4 — Layers: render order derived from layer, not JSX order.
+   Layers: render order derived from layer, not JSX order.
 
    SVG paint order is DOM order. Scenes that compose content as
    an ARRAY (steps, maps, generators) hand it to <Layers items…>
    and the buckets paint bg → mid → fg → chrome regardless of
    the array order — so a late-listed backdrop shape can never
-   accidentally cover an early-listed key glyph (R6.10).
+   accidentally cover an early-listed key glyph.
 
-   Per-instance `layer` props on the primitives (Lbl, Note,
-   Card, Device, Chip) carry the same taxonomy onto self-
-   rendering components; the Q2.3 occlusion detector reads
-   data-dw-layer to tell intentional cover (strictly higher
-   layer) from defects. Taxonomy law: ADR-0014; pure math:
+   Per-instance `layer` props on the primitives (Lbl, Note, Card, Device, Chip) carry the same taxonomy onto self-
+   rendering components; the occlusion detector reads
+   data-dw-layer to tell intentional cover (strictly higher layer) from defects. Taxonomy law: ADR-0014; pure math:
    geometry.ts (LAYER_ORDER / layerRank / occlusionIntentional).
    ============================================================ */
 

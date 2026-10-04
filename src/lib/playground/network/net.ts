@@ -1,9 +1,8 @@
 /* ============================================================
-   M78 — Network playground: REAL logic core (pure TS, no React)
+   Network playground: REAL logic core (pure TS, no React)
    IPv4 validation and routing use exact 32-bit integer math —
    no floats, no regex-only hand-waving, no canned outcomes.
-   planJourney() is a pure function of (src device, dst string,
-   protocol): same input → same hop plan, same events, same TTL.
+   planJourney() is a pure function of (src device, dst string, protocol): same input → same hop plan, same events, same TTL.
    The stage is a RENDERING of this plan, nothing more.
    ============================================================ */
 
@@ -33,10 +32,6 @@ export function parseIPv4(s: string): IpParseResult {
   return { ok: true, value };
 }
 
-export function ipv4ToString(v: number): string {
-  return [v >>> 24, (v >>> 16) & 255, (v >>> 8) & 255, v & 255].join(".");
-}
-
 export function prefixMask(prefix: number): number {
   /* prefix 0 → 0x00000000; 32 → 0xFFFFFFFF (shift-safe) */
   if (prefix <= 0) return 0;
@@ -45,10 +40,6 @@ export function prefixMask(prefix: number): number {
 
 export function networkOf(ip: number, prefix: number): number {
   return (ip & prefixMask(prefix)) >>> 0;
-}
-
-export function ipToStringLiteral(ip: string): string {
-  return ip; /* already a literal — kept for call-site clarity */
 }
 
 /* ---------- topology model ---------- */

@@ -2,10 +2,9 @@
    ADR-0015 — i18n catalog entry point (CLIENT-SAFE)
    One catalog tree, AR source of truth, EN compile-checked.
    `t()` is the zero-dependency ICU-style interpolator
-   (placeholders `{name}`; plural machinery deliberately deferred
-   — see ADR-0015 D2).
+   (placeholders `{name}`; plural machinery deliberately deferred — see ADR-0015 D2).
    ------------------------------------------------------------
-   W3-P3.1-A — AR/EN split (S129 initial-route budget):
+   AR/EN split (initial-route budget):
    the eager client graph ships AR ONLY. en.ts is a lazy dynamic
    import (loadEn) — Arabic-first users never download the EN
    mirror, and the deprecated dictionaries shim aside, no eager
@@ -17,8 +16,7 @@
      (components/platform/catalog-provider.tsx), so /en routes
      render exact EN strings (no hydration mismatch) while /ar
      never fetches this chunk.
-   · Post-hydration effects (document.title in the lang store,
-     query-param-driven review/audit routes) call loadEn()
+   · Post-hydration effects (document.title in the lang store, query-param-driven review/audit routes) call loadEn()
      explicitly and consume the resolved catalog.
    · Server code (layouts, generateMetadata, route handlers)
      imports the always-correct sync twin: catalog/server.

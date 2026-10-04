@@ -1,10 +1,9 @@
 "use client";
 
 /* ============================================================
-   Q4.2 — Layout measurement layer: the Note approach, shared.
+   Layout measurement layer: the Note approach, shared.
 
-   Law (M15): geometry is measured in a layout effect (after DOM
-   commit, before paint) and RE-measured once webfonts finish, so
+   Law: geometry is measured in a layout effect (after DOM commit, before paint) and RE-measured once webfonts finish, so
    wrapped/wrapped-derived geometry is deterministic for SSR
    paint and the audit runner. Every layout primitive measures
    through this module — never through its own font timing.
@@ -20,7 +19,7 @@ import { useEffect, useState } from "react";
  * real fonts (Plex Sans / Plex Sans Arabic / mono) swap in.
  *
  * Single implementation for the whole text/layout system:
- * scene-text.tsx and the Q4.2 primitives all consume this tick —
+ * scene-text.tsx and the primitives all consume this tick —
  * no primitive may keep a private font timer. */
 export function useFontsTick(): number {
   const [fontsTick, setFontsTick] = useState(0);

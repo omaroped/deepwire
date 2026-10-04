@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M77 — Sandbox store (Zustand, versioned localStorage)
+   Sandbox store (Zustand, versioned localStorage)
    params:  owner id → paramId → live value
    actions: owner id → actionId → monotonically increasing
             counter. Labs subscribe to the counter to run the
@@ -91,8 +91,3 @@ export const useSandboxStore = create<SandboxState>()(
     }
   )
 );
-
-/** One-shot subscription helper: returns the current trigger count. */
-export function sandboxTriggerCount(s: SandboxState, owner: string, actionId: string): number {
-  return s.triggers[owner]?.[actionId] ?? 0;
-}

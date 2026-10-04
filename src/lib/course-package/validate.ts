@@ -1,8 +1,7 @@
 /* ============================================================
-   Q7.1/Q7.2 / ADR-0017 D3 — validation CLI, fail-closed.
+   ADR-0017 D3 — validation CLI, fail-closed.
    bun run courses:validate [root]
-   Walks courses/** course packages (file layout: course.yaml +
-   concepts/<cid>/{meta,scene,content}.yaml via the assembler),
+   Walks courses/** course packages (file layout: course.yaml + concepts/<cid>/{meta,scene,content}.yaml via the assembler),
    applies the validator of record plus the cross-file laws,
    prints file-named errors, exits 1 on any failure.
    Fixtures: tests/ci/course-package-schema.test.mjs

@@ -1,10 +1,9 @@
 "use client";
 
 /* ============================================================
-   M69 — py-sets ambient loop (480×270, pure SMIL, 10s)
+   Py-sets ambient loop (480×270, pure SMIL, 10s)
    The venn breath: two circles orbit slightly closer and apart;
-   when they overlap the shared lens pulses green (intersection
-   &) during the first half; when they merge fully the whole
+   when they overlap the shared lens pulses green (intersection &) during the first half; when they merge fully the whole
    union area pulses amber (union |) during the second half.
    ============================================================ */
 

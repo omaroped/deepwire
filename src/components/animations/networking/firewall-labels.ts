@@ -1,5 +1,5 @@
 /* ============================================================
-   M45 — Firewall scene labels (bilingual contract)
+   Firewall scene labels (bilingual contract)
    ============================================================ */
 
 export interface FirewallLabels {

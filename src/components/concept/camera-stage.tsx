@@ -1,11 +1,10 @@
 "use client";
 
 /* ============================================================
-   M10 — Camera & Orbit Stage
+   Camera & Orbit Stage
    Right-drag pan (left-drag too) · cursor-anchored wheel zoom
    (native non-passive listener, clamp 1–4.5×) · pinch zoom ·
-   −/%/+/reset buttons · spring-smoothed orbit tilt (yaw ±35°,
-   pitch ±25°) via CSS perspective · hint chip · camera resets
+   −/%/+/reset buttons · spring-smoothed orbit tilt (yaw ±35°, pitch ±25°) via CSS perspective · hint chip · camera resets
    on concept/mode change via render-time adjustment.
    ============================================================ */
 
@@ -26,7 +25,7 @@ const MAX_ZOOM = 4.5;
 const ZOOM_STEP = 1.25;
 const PAN_SLACK = 80;
 
-/* Q4.6 — the phone composition engages below the sm breakpoint
+/* The phone composition engages below the sm breakpoint
    (Omar's P0 mandate: viewports < 640 px). */
 const PHONE_MQ = "(max-width: 639.98px)";
 
@@ -48,11 +47,10 @@ export interface CameraStageProps {
   onHintDismiss: () => void;
   onTiltHintDismiss: () => void;
   className?: string;
-  /** M77: overlay layer rendered ABOVE the camera transform (sandbox
-      panels, HUD chips). Wrapper is pointer-transparent; children opt
+  /** Overlay layer rendered ABOVE the camera transform (sandbox panels, HUD chips). Wrapper is pointer-transparent; children opt
       in with pointer-events-auto. Never panned/zoomed/orbited. */
   overlays?: React.ReactNode;
-  /** Q4.6 — authored active region for the current guided step
+  /** Authored active region for the current guided step
       (stage units). When set on a phone viewport, the spring
       camera frames it (ADR-0013 Option B). Null → no camera. */
   focus?: Rect | null;
@@ -66,7 +64,7 @@ interface CamState {
 
 const IDENTITY: CamState = { x: 0, y: 0, zoom: 1 };
 
-/* ---------- hint chip (M10.2) ---------- */
+/* ---------- hint chip ---------- */
 function HintChip({
   text,
   dismissed,
@@ -78,9 +76,8 @@ function HintChip({
   dismissed: boolean;
   onDismiss: () => void;
   delay: number;
-  /** Q4.6 — phone composition: render as a static chip in the dock row
-   * below the stage instead of floating over it (floating chrome over
-   * camera-magnified scene text is a Q2.4 chrome violation class). */
+  /** Phone composition: render as a static chip in the dock row
+   * below the stage instead of floating over it (floating chrome over camera-magnified scene text is a chrome violation class). */
   docked?: boolean;
 }) {
   const [shown, setShown] = useState(false);
@@ -273,7 +270,7 @@ export function CameraStage({
     };
   }, [dismissHints, yaw, pitch]);
 
-  /* ---------- touch: two-finger pinch zoom + two-finger pan (Q1.4) ----------
+  /* ---------- touch: two-finger pinch zoom + two-finger pan ----------
      the pinch zooms anchored at the fingers' midpoint and pans with it, so
      the touch hint "drag with two fingers · pinch to zoom" is literally
      true on a phone — not a mouse instruction read on a touch device. */
@@ -374,9 +371,8 @@ export function CameraStage({
   const zoomPct = Math.round(cam.zoom * 100);
 
   /* the foldable dock pill, placement-parameterized: desktop = absolute
-     overlay inside the stage wrapper (Q1.5 safe zone); phone = a static
-     pill in the dock row BELOW the stage (Q4.6 — toolbar outside the
-     svg so chrome never covers the framed region). */
+     overlay inside the stage wrapper (safe zone); phone = a static
+     pill in the dock row BELOW the stage (— toolbar outside the svg so chrome never covers the framed region). */
   const dockPill = (className: string) => (
     <motion.div
       initial={false}

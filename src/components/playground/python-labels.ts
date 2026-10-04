@@ -1,5 +1,5 @@
 /* ============================================================
-   M79 — Python playground labels (bilingual; AR source of truth)
+   Python playground labels (bilingual; AR source of truth)
    Code tokens (print, def, return, Module) stay LTR Latin.
    ============================================================ */
 

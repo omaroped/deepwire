@@ -1,14 +1,13 @@
 /* ============================================================
-   S265 — typed environment: ONE place reads process.env.
+   Typed environment: ONE place reads process.env.
  *
  * zod validates the shape; the module fails FAST in production
  * (VERCEL=1) and warns in dev. Consumers import `env` — never
- * process.env directly — so the S191 catalog gains a compiler
+ * process.env directly — so the catalog gains a compiler
  * level: an env var that does not exist here does not exist.
  *
  * Server-only by design: /api routes, next.config, tooling.
- * Client bundles must NOT import this (NEXT_PUBLIC_* are inlined
- * at build time; they are typed here for the S192 guard only).
+ * Client bundles must NOT import this (NEXT_PUBLIC_* are inlined at build time; they are typed here for the guard only).
  * ============================================================ */
 
 import { z } from "zod";
@@ -17,11 +16,11 @@ const serverSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   VERCEL: z.string().optional(),
 
-  /* the tutor: provider choice + the spend guard ceiling (S227) */
+  /* the tutor: provider choice + the spend guard ceiling */
   TUTOR_PROVIDER: z.enum(["zai", "stub"]).default("zai"),
   TUTOR_DAILY_TOKEN_CAP: z.coerce.number().int().positive().default(400_000),
 
-  /* the audit gate (S231): unset outside production = route open */
+  /* the audit gate: unset outside production = route open */
   AUDIT_TOKEN: z.string().min(8).optional(),
 
   /* tooling (never read by the app; typed for scripts' sake) */
@@ -30,7 +29,7 @@ const serverSchema = z.object({
 });
 
 const publicSchema = z.object({
-  /* S192 — inlined at build time; the next.config guard hard-fails a
+  /* Inlined at build time; the next.config guard hard-fails a
      Vercel build missing it. Here it is optional so LOCAL builds warn. */
   NEXT_PUBLIC_SITE_URL: z.string().url().optional(),
 });

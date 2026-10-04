@@ -1,5 +1,5 @@
 /* ============================================================
-   M76 — Server-safe content index (data-only, no React).
+   Server-safe content index (data-only, no React).
    The /api/explain tutor route imports concept content from
    here — never from the client-scene registry — so the API
    route stays a pure server module.

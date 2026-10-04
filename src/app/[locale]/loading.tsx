@@ -1,4 +1,4 @@
-/* S268 — route-level loading skeleton: the platform's calm pulse, not a
+/* Route-level loading skeleton: the platform's calm pulse, not a
  * spinner storm. Pure CSS animation (the .dw-* motion system's restraint). */
 export default function Loading() {
   return (

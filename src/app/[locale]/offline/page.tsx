@@ -3,15 +3,13 @@ import { PAGE_X1, PAGE_X2, PAGE_X3, PAGE_X4 } from "./page-texts";
 import { DEFAULT_LOCALE, isLocale, localePath } from "@/lib/i18n/locale-path";
 
 /* ============================================================
-   P04-B1 — theme-token fix (inventory #149, worst-10 #2): this page
-   was the one fully hard-coded surface (`#F7F3EC`/`#17140F`/`#5A5347`
-   + system-ui). It now renders the platform tokens (--bg/--ink/--ink-2)
-   and the shared font stack (body font-sans = --font-arabic + --font-latin
-   from layout; the DW tile keeps its mono slot). The bootstrap script in
+   Theme-token fix (inventory #149, worst-10 #2): this page
+   was the one fully hard-coded surface (`#F7F3EC`/`#17140F`/`#5A5347` + system-ui). It now renders the platform tokens (--bg/--ink/--ink-2)
+   and the shared font stack (body font-sans = --font-arabic + --font-latin from layout; the DW tile keeps its mono slot). The bootstrap script in
    layout.tsx sets data-theme pre-paint, so both themes hold here too.
    The retry link gains the hover/focus affordance the inventory flags.
    Copy stays in page-texts.ts (no-prose-literal law).
-   Q5.5: the page lives under [locale]; the retry link is prefixed
+   The page lives under [locale]; the retry link is prefixed
    with the URL's locale so the learner never leaves their language.
    ============================================================ */
 

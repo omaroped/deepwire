@@ -1,13 +1,12 @@
 "use client";
 
 /* ============================================================
-   M54 — rb-localization guided scene (960×540)
+   Rb-localization guided scene (960×540)
    1. where am I? — known map above, unknown corridor below,
       joined by the missing-link medallion
    2. counting from the gate — the robot glides (smoothstep)
       while drift accumulates quadratically; the trail label
-      and the note leader TRACK the robot (label-yield law:
-      nothing fixed ever enters the mover's corridor)
+      and the note leader TRACK the robot (label-yield law: nothing fixed ever enters the mover's corridor)
    3. why GPS fails indoors — satellites fix outdoors; the roof
       blocks them and the error radius grows with the clock
    4. the particle cloud — a two-phase player-clock timeline:
@@ -47,7 +46,7 @@ const easeInOutCubic = (u: number) =>
 /** fract with negative-safe wrap (flow dots ride stepT around the clock) */
 const frac = (x: number) => x - Math.floor(x);
 
-/* quantized deterministic scatter (hydration-safe, M53 lesson) */
+/* quantized deterministic scatter (hydration-safe, lesson) */
 function qj(i: number, seed: number): [number, number] {
   const a = Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453;
   const b = Math.sin(i * 39.3468 + seed * 12.759) * 24634.6345;

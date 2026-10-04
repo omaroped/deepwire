@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M55 — rb-cognition guided scene (960×540)
+   Rb-cognition guided scene (960×540)
    Cognition & planning:
    1. what do I do now? — known pose, three candidate goals
    2. the deliberative mind — exhaustive BFS wavefront search

@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M08.4 / M12.3 — Scene registries (Q7.2 revision)
+   Scene registries (revision)
    The concept→scene/ambient/content DATA is GENERATED from
    courses/** (src/generated/eager-registry.ts, ADR-0017 D4) —
    adding a course is adding a folder + `bun run gen:registry`,
@@ -34,8 +34,7 @@ export type {
 } from "./entry-helpers";
 export { guided } from "./entry-helpers";
 
-/* ---------- fallback storyboard + ambient per course (Q7.3: generated
-   from course.yaml storyboard pointers — no course ids here) ---------- */
+/* ---------- fallback storyboard + ambient per course (generated from course.yaml storyboard pointers — no course ids here) ---------- */
 
 function guidedEntryFor(conceptId: string): GuidedSceneEntry {
   const bespoke = SCENE_REGISTRY[conceptId];

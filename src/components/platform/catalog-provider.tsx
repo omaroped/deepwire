@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   W3-P3.1-A — CatalogProvider (ADR-0015 render-path law)
+   CatalogProvider (ADR-0015 render-path law)
    Render-path client components read strings from this context
    (useCatalog), never from getCatalog(): the [locale] layout
    server-selects the catalog for the URL segment, so /en HTML
@@ -9,30 +9,20 @@
    downloads en.ts.
 
    WHY A `locale` PROP AND NOT A `catalog` PROP: the catalog
-   carries function-valued entries (ui.player.stepOf,
-   ui.journey.conceptsOf, … — plural/step interpolators, ADR-0015
-   D2). Functions cannot cross the RSC server→client prop
-   boundary ("Functions cannot be passed directly to Client
-   Components"), so the catalog object itself is NOT
+   carries function-valued entries (ui.player.stepOf, ui.journey.conceptsOf, … — plural/step interpolators, ADR-0015 D2). Functions cannot cross the RSC server→client prop
+   boundary ("Functions cannot be passed directly to Client Components"), so the catalog object itself is NOT
    serializable into the flight payload. Instead the provider
    takes the URL locale and serves:
      · "ar" → the static AR source (zero EN bytes, zero fetch);
      · "en" → use(loadEn()) inside a Suspense boundary — SSR
-       resolves the import server-side instantly (exact EN
-       HTML), and client hydration of the subtree waits for the
-       small async chunk (React retains the server HTML, the
-       fallback never paints) — correct hydration, no mismatch.
+       resolves the import server-side instantly (exact EN HTML), and client hydration of the subtree waits for the
+       small async chunk (React retains the server HTML, the fallback never paints) — correct hydration, no mismatch.
 
    STORE-AWARENESS (behavior parity with the old dict(lang)):
    the lang store is a client MIRROR of the URL (locale-sync)
-   but can also flip client-side (header/palette toggle: setLang
-   + replaceState — no navigation). The provider therefore
-   follows POST-HYDRATION store transitions only (the first
-   observed value is LocaleSync's business, Q5.7 law: never
-   override an un-read preference) and swaps the context value:
-     · store "en" while serving AR → loadEn() then swap (the
-       first EN toggle pays one small async chunk; strings settle
-       a beat later than the pre-split synchronous swap);
+   but can also flip client-side (header/palette toggle: setLang + replaceState — no navigation). The provider therefore
+   follows POST-HYDRATION store transitions only (the first observed value is LocaleSync's business, law: never override an un-read preference) and swaps the context value:
+     · store "en" while serving AR → loadEn() then swap (the first EN toggle pays one small async chunk; strings settle a beat later than the pre-split synchronous swap);
      · store "ar" → back to the static AR source, no fetch.
    A transition whose target already equals the served locale
    (LocaleSync mirroring the URL on /en) is a no-op — the

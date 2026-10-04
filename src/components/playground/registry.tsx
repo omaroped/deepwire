@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M77 — Lab component registry (lazy, code-split)
+   Lab component registry (lazy, code-split)
    Monaco + Pyodide + xyflow stay OUT of the header/journey
    bundle: each lab loads on first open via next/dynamic.
    ============================================================ */

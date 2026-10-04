@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M51 — rb-questions guided scene (960×540)
+   Rb-questions guided scene (960×540)
    The three questions of autonomy:
    1. Where am I? — robot at a junction under the building map,
       pose estimate swinging inside an uncertainty halo

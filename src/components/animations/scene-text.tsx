@@ -1,18 +1,18 @@
 "use client";
 
 /* ============================================================
-   Q3.4 — SceneText: the scene text primitive that replaces Lbl
-   (gradually — Q3.7 migrates scenes module by module).
+   SceneText: the scene text primitive that replaces Lbl
+   (gradually — migrates scenes module by module).
 
    Laws enforced here:
-   - Per-string direction (R7.2): textDir() decides, never the
+   - Per-string direction: textDir decides, never the
      page or scene root; unicode-bidi: isolate per node.
-   - Logical align (R7.3): "start" is the reading start of the
+   - Logical align: "start" is the reading start of the
      STRING; resolveAnchor() maps it to the physical text-anchor
      (Arabic start = right edge, Latin start = left edge).
-   - Font by role (R7.1): size/weight/family come from
+   - Font by role: size/weight/family come from
      SCENE_TYPOGRAPHY roles — scenes never pick raw sizes.
-   - fit="shrink" never crosses MIN_EFFECTIVE_TEXT_PX (R7.5):
+   - fit="shrink" never crosses MIN_EFFECTIVE_TEXT_PX:
      legibility beats fit; at the floor overflow is honest.
 
    Geometry note: SceneText does NOT mirror geometry. x/y are
@@ -36,10 +36,9 @@ const MONO_STACK =
   "var(--font-mono-latin), var(--font-arabic), ui-monospace, monospace";
 
 /* ------------------------------------------------------------
-   Q3.6 — shared measurement machinery (one implementation, every
-   text primitive): hidden offscreen <text> measured after DOM
+   Shared measurement machinery (one implementation, every text primitive): hidden offscreen <text> measured after DOM
    commit and re-measured once webfonts finish, so geometry is
-   deterministic for SSR paint and the audit runner (M15 law).
+   deterministic for SSR paint and the audit runner (law).
    ------------------------------------------------------------ */
 
 /** single-line width of `text` rendered at fontSize/weight (null until measured) */
@@ -80,7 +79,7 @@ export function useMeasuredTextWidth(
 }
 
 /** greedy word-wrap (+ optional floored shrink) against a hidden layer.
- * Q4.2: exported for the layout primitives (BoxText) — one wrap
+ * Exported for the layout primitives (BoxText) — one wrap
  * implementation for the whole text system. */
 export function useSvgWrap(
   text: string,

@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M46 — rb-origins ambient loop (480×270, pure SMIL, 12s)
+   Rb-origins ambient loop (480×270, pure SMIL, 12s)
    A timeline ribbon where the milestone dots light in sequence:
    1920 (the word) → 1942 (the laws) → 1956 (AI) → 1961 (Unimate).
    ============================================================ */

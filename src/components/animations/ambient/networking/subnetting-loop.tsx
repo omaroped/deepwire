@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M39 — Subnetting ambient loop (480×270, pure SMIL, 12s)
+   Subnetting ambient loop (480×270, pure SMIL, 12s)
    The mask sweep: a 32-bit bar whose divider jumps /24 → /25
    → /26 (animateTransform with discrete plateaus). Below it,
    the address space re-blocks: 1 × 256 → 2 × 128 → 4 × 64,

@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M71 — py-oop guided scene (960×540)
+   Py-oop guided scene (960×540)
    1. the class is a blueprint — drawn on drafting paper
    2. birth through __init__ — the call stamps an instance
    3. attributes & methods — the object's card
@@ -137,7 +137,7 @@ function StepBirth({ labels: L }: { labels: PyOopLabels }) {
       {/* the call line */}
       <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={300} y={150} width={360} height={46} rx={10} fill="var(--panel)" />
-        {/* code row (Q3.5 data-dw-code exemption) */}
+        {/* code row (data-dw-code exemption) */}
         <g data-dw-code="true">
         <Lbl x={326} y={174} size={14} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>r1</tspan>
@@ -254,7 +254,7 @@ function StepCard({ labels: L }: { labels: PyOopLabels }) {
       {/* the method call demo */}
       <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.7, ...EASE }}>
         <rect x={330} y={430} width={300} height={46} rx={10} fill="var(--panel)" />
-        {/* code row (Q3.5 data-dw-code exemption) */}
+        {/* code row (data-dw-code exemption) */}
         <g data-dw-code="true">
         <Lbl x={480} y={454} size={12.5} anchor="start" fill="var(--stage-ink)">
           <tspan fill={VIOLET}>r1</tspan>

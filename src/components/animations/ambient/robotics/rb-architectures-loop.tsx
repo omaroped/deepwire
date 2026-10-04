@@ -1,12 +1,10 @@
 "use client";
 
 /* ============================================================
-   M60 — rb-architectures ambient loop (480×270, pure SMIL, 11s)
+   Rb-architectures ambient loop (480×270, pure SMIL, 11s)
    The alternating architecture: first the client-server
-   handshake (a request dot crosses to the server, the service
-   board pulses, the reply returns), then the subsumption stack
-   (three layers pulse bottom-up, the suppression arrows flash
-   as the higher layer overrides). Two eras, one cycle.
+   handshake (a request dot crosses to the server, the service board pulses, the reply returns), then the subsumption stack
+   (three layers pulse bottom-up, the suppression arrows flash as the higher layer overrides). Two eras, one cycle.
    ============================================================ */
 
 import React from "react";

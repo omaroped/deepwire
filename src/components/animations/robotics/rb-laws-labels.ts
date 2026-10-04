@@ -1,5 +1,5 @@
 /* ============================================================
-   M47 — rb-laws scene labels (bilingual contract)
+   Rb-laws scene labels (bilingual contract)
    ============================================================ */
 
 export interface RbLawsLabels {

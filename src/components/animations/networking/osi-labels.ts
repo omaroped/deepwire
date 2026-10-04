@@ -1,5 +1,5 @@
 /* ============================================================
-   M38 — OSI model scene labels (bilingual contract)
+   OSI model scene labels (bilingual contract)
    ============================================================ */
 
 export interface OsiLabels {

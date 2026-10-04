@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M31.2 — ip-address guided scene (960×540)
+   Ip-address guided scene (960×540)
    Five EXCLUSIVE step blocks — one beat's DOM at a time.
    Step 5 is a live what-if sandbox: clickable bit cells.
    Readouts render from the same React state as the SVG.

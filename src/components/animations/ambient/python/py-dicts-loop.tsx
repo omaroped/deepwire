@@ -1,11 +1,10 @@
 "use client";
 
 /* ============================================================
-   M68 — py-dicts ambient loop (480×270, pure SMIL, 11s)
+   Py-dicts ambient loop (480×270, pure SMIL, 11s)
    The hash jump: a key token arrives at the hash gate, the
    gate's dial spins briefly, then the token LEAPS over the
-   cabinet straight to its matching drawer (no scanning past
-   the others) — the drawer flashes as the value is read out.
+   cabinet straight to its matching drawer (no scanning past the others) — the drawer flashes as the value is read out.
    Two rounds: "المدينة" → "الرياض", then "العمر" → 27.
    ============================================================ */
 
@@ -42,7 +41,7 @@ export function PyDictsLoop({ lang }: AmbientSceneProps) {
     { t0: 0.04, t1: 0.44, di: 1 },
     { t0: 0.54, t1: 0.94, di: 2 },
   ];
-  /* Q3.6 — measured key-pill widths (one hidden layer for all keys) */
+  /* Measured key-pill widths (one hidden layer for all keys) */
   const [keyWidths, keyMeasure] = useMeasuredWidths(
     DRAWERS.map((d) => d.k),
     9,
@@ -53,7 +52,7 @@ export function PyDictsLoop({ lang }: AmbientSceneProps) {
   return (
     <Amb title={PY_DICTS_LOOP_TITLES[lang ?? "ar"]}>
       {keyMeasure}
-      {/* the cabinet — Q3.6: pill widths MEASURED (no char-count guess) */}
+      {/* the cabinet  — pill widths MEASURED (no char-count guess) */}
       {DRAWERS.map((d, i) => (
         <g key={d.k}>
           <rect x={DX} y={d.y - 20} width={DW} height={40} rx={8} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.6} />

@@ -1,5 +1,5 @@
 /* ============================================================
-   M51 — rb-questions scene labels (bilingual contract)
+   Rb-questions scene labels (bilingual contract)
    ============================================================ */
 
 export interface RbQuestionsLabels {

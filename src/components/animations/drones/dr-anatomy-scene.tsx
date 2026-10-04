@@ -248,11 +248,9 @@ function StepMap({ labels }: { labels: Record<string, string> }) {
       <Lbl x={480} y={343} size={13.5} fill="var(--ink-3)">
         {labels.mapHint}
       </Lbl>
-      {/* the five chips light in course-phase sequence — P03-B2: was a
-          12s SMIL opacity cycle (pulseAnim start i·0.2, rest 0.42 → peak
-          1 → rest). The SAME phase sequence rides framer keyframes on one
-          12s clock: times reproduce the pulseAnim ramp (start, +0.05 rise,
-          +0.07 fall) and first==last makes the compass loop seamless;
+      {/* the five chips light in course-phase sequence  — was a
+          12s SMIL opacity cycle (pulseAnim start i·0.2, rest 0.42 → peak 1 → rest). The SAME phase sequence rides framer keyframes on one
+          12s clock: times reproduce the pulseAnim ramp (start, +0.05 rise, +0.07 fall) and first==last makes the compass loop seamless;
           reduced-motion now gates it too. */}
       {MAP_POS.map(([x, y], i) => {
         const s = Math.max(0.01, i * 0.2);

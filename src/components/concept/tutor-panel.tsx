@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M76 — AI Tutor panel (المساعد الذكي)
+   AI Tutor panel (المساعد الذكي)
    Arabic-first side sheet inside the concept overlay. It KNOWS
    what the learner is watching: conceptId, current step index,
    and mode are passed live from the player state — the context
@@ -53,7 +53,7 @@ export function TutorPanel(props: TutorPanelProps) {
   const recordTutorSession = useAnalyticsStore((s) => s.recordTutorSession);
   const recordTutorAsk = useAnalyticsStore((s) => s.recordTutorAsk);
 
-  /* M82 analytics: a session opens once per panel open */
+  /* Analytics: a session opens once per panel open */
   useEffect(() => {
     if (open) recordTutorSession();
   }, [open, recordTutorSession]);

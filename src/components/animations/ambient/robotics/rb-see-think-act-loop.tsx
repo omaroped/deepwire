@@ -1,11 +1,10 @@
 "use client";
 
 /* ============================================================
-   M52 — rb-see-think-act ambient loop (480×270, pure SMIL, 9s)
+   Rb-see-think-act ambient loop (480×270, pure SMIL, 9s)
    The perpetual cycle: a signal dot circulates the
    eye → chip → motor triangle forever. Each node glows exactly
-   when the dot arrives (pulse phases = exact ring fractions of
-   the triangle), the motor's rotor spins while its node is lit,
+   when the dot arrives (pulse phases = exact ring fractions of the triangle), the motor's rotor spins while its node is lit,
    and the feedback edge returns the dot to the eye.
    ============================================================ */
 

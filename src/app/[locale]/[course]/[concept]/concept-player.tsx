@@ -1,20 +1,17 @@
 "use client";
 
 /* ============================================================
-   Q5.6 — concept route player island.
+   Concept route player island.
    The canonical /{locale}/{course}/{concept} page statically
    carries the crawler brief; this island bootstraps JS visitors
    straight into the interactive overlay player, replacing the
-   pre-Q5.6 ConceptBoot URL-rewrite (the SPA query router no
-   longer hosts concepts, so there is nothing to normalize into).
+   ConceptBoot URL-rewrite (the SPA query router no longer hosts concepts, so there is nothing to normalize into).
 
    Deep links (?step=n, ?mode=loop) are read ONCE on mount and
    handed to the overlay as initial state. As the learner steps,
    the overlay reports back via onStepChange and the island
    mirrors ?step= with history.replaceState — back/forward and
-   copy-the-URL deep links work with zero history spam (a write
-   happens only when the value actually changes, and step 1 is
-   never written when the URL carries no step yet).
+   copy-the-URL deep links work with zero history spam (a write happens only when the value actually changes, and step 1 is never written when the URL carries no step yet).
    ============================================================ */
 
 import { useCallback, useRef, useState } from "react";

@@ -1,5 +1,5 @@
 /* ============================================================
-   M67 — py-lists scene labels (bilingual contract)
+   Py-lists scene labels (bilingual contract)
    ============================================================ */
 
 export interface PyListsLabels {

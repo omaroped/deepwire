@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M65 — py-loops guided scene (960×540)
+   Py-loops guided scene (960×540)
    1. walking bead by bead — for over a list; item advances
    2. the number factory — range(5) faucet: 0..4, bound excluded
    3. as long as the condition holds — while: lamp checked first

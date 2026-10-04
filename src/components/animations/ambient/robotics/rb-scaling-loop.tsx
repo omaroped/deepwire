@@ -1,9 +1,8 @@
 "use client";
 
 /* ============================================================
-   M59 — rb-scaling ambient loop (480×270, pure SMIL, 12s)
-   The mesh tangle: dots appear one by one (windowed opacity,
-   exact index phases), each new dot linking to all previous —
+   Rb-scaling ambient loop (480×270, pure SMIL, 12s)
+   The mesh tangle: dots appear one by one (windowed opacity, exact index phases), each new dot linking to all previous —
    the link count chip climbs 0, 1, 3, 6, 10, 15 (exact N(N−1)/2)
    until the mesh chokes (densifies red). Then a hub node lands
    in the middle: all links re-route through it — the calm star.

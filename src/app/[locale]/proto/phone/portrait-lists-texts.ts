@@ -1,6 +1,6 @@
-/* Q5.4 (ADR-0015 D4): extracted from portrait-lists.tsx —
+/* (ADR-0015 D4): extracted from portrait-lists.tsx —
    Arabic truth + EN mirror live here; the component renders by reference.
-   Strings byte-identical to their pre-Q5.4 source (verbatim slices). */
+   Strings byte-identical to their source (verbatim slices). */
 export const FRUITS = ["تمر", "قهوة", "هيل"];
 
 export const PORTRAIT_LISTS_X1 = "fruits = [\"تمر\", \"قهوة\", \"هيل\"]\n        ";

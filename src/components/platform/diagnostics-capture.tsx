@@ -1,20 +1,17 @@
 "use client";
 
 /* ============================================================
-   S242 — local web-vitals attribution + S243 — error capture.
+   Local web-vitals attribution + — error capture.
 
    One client module, mounted next to SwRegister:
 
-   S242  collects LCP/INP/CLS/TTFB/FCP (web-vitals if present at
-         build, otherwise the minimal native PerformanceObserver
-         paths) and ATTRIBUTES them (route, mode, theme, lang,
-         effective connection type), then stores them in the
+   Collects LCP/INP/CLS/TTFB/FCP (web-vitals if present at build, otherwise the minimal native PerformanceObserver paths) and ATTRIBUTES them (route, mode, theme, lang, effective connection type), then stores them in the
          LOCAL analytics store (deepwire-analytics-v1) — zero
-         network. S241's Option-3 beacon reuses this buffer when
+         network. Option-3 beacon reuses this buffer when
          the learner opts in; without opt-in the numbers stay on
          the device (they still power the Settings diagnostics row).
 
-   S243  error capture: window.onerror + unhandledrejection +
+   Error capture: window.onerror + unhandledrejection +
          React boundary events funnel into a 50-entry LOCAL ring
          buffer (same store). No stack traces ever leave the
          device; the Settings diagnostics row shows counts only.
@@ -62,7 +59,7 @@ export function DiagnosticsCapture() {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    /* ---------- S242: vitals via PerformanceObserver ---------- */
+    /* ---------- Vitals via PerformanceObserver ---------- */
     const push = (metric: string, value: number) =>
       safePush(VITALS_KEY, { metric, value: Math.round(value * 100) / 100, t: Date.now(), route: route(), conn: conn() } satisfies VitalRow);
 
@@ -104,7 +101,7 @@ export function DiagnosticsCapture() {
       observers.push(inp);
     } catch { /* ignore */ }
 
-    /* ---------- S243: error ring buffer ---------- */
+    /* ---------- Error ring buffer ---------- */
     const onError = (e: ErrorEvent) =>
       safePush(ERRORS_KEY, { msg: String(e.message).slice(0, 120), t: Date.now(), route: route(), count: 1 } satisfies ErrorRow);
     const onRejection = (e: PromiseRejectionEvent) =>

@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M41 — TCP vs UDP guided scene (960×540)
+   TCP vs UDP guided scene (960×540)
    Shared-clock causal truth: a response departs exactly when
    its request arrives; a timeout is a visible silence gap
    before any retransmission.

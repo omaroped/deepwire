@@ -23,7 +23,12 @@ import { Header } from "@/components/platform/header";
 import { Hero } from "@/components/platform/hero";
 import { Journey } from "@/components/platform/journey";
 import { Footer } from "@/components/platform/footer";
-import { useLangStore, useSettingsStore, type ModuleId } from "@/stores/platform";
+import {
+  useLangStore,
+  useSettingsStore,
+  type ModuleId,
+  type PlaybackMode,
+} from "@/stores/platform";
 import { courseOfConcept, MODULE_IDS } from "@/content/modules";
 import { isLabId, type LabId } from "@/lib/playground/types";
 import { useCatalog } from "@/components/platform/catalog-provider";
@@ -113,6 +118,21 @@ function useUrlRoute(fallbackModule: ModuleId): [RouteState, (next: RouteState, 
   return [route, push];
 }
 
+/* Q8.3 — the ONE navigation entry point for every nav surface on the
+   landing (journey cards, header module tabs, palette, glossary, lab
+   open/close). Router side effects live here and only here:
+   - concept → the canonical real route via localeConceptPath; the
+     ?step=/?mode= deep-link grammar is carried only when the target
+     provides them (no current call site does — behavior identical to
+     the pre-Q8.3 callback family);
+   - lab/module → the URL-as-state pusher with their original scroll
+     semantics; labClose returns to the module view (replace, no scroll). */
+type NavigateTarget =
+  | { kind: "concept"; id: string; mode?: PlaybackMode; step?: number }
+  | { kind: "lab"; id: LabId }
+  | { kind: "module"; id: ModuleId }
+  | { kind: "labClose" };
+
 /* Q5.6 — props only arrive when the landing is embedded behind the
    canonical concept route's overlay (/{locale}/{course}/{concept});
    as the App Router's own page component it renders with none. */
@@ -151,62 +171,53 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const setModule = useCallback(
-    (m: ModuleId) => {
-      push({ module: m }, true);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+  /* Q8.3 — the single navigate() every handler calls (see NavigateTarget).
+     Each kind keeps its pre-Q8.3 side effects exactly: concept = guarded
+     App-Router push (unknown ids never navigate), lab = push + instant
+     scroll-to-top, module = replace + smooth scroll-to-top, labClose =
+     replace only. */
+  const navigate = useCallback(
+    (target: NavigateTarget) => {
+      switch (target.kind) {
+        case "concept": {
+          if (!courseOfConcept(target.id)) return;
+          const path = localeConceptPath(lang, target.id);
+          const deepLink = new URLSearchParams();
+          if (target.mode) deepLink.set("mode", target.mode);
+          if (target.step !== undefined) deepLink.set("step", String(target.step));
+          const q = deepLink.toString();
+          router.push(q ? `${path}?${q}` : path);
+          return;
+        }
+        case "lab": {
+          push({ module: labMeta(target.id).moduleId, lab: target.id });
+          window.scrollTo({ top: 0 });
+          return;
+        }
+        case "module": {
+          push({ module: target.id }, true);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        case "labClose": {
+          push({ module: route.module }, true);
+        }
+      }
     },
-    [push]
-  );
-
-  /* Q5.6 — concept cards / palette / glossary navigate to the
-     canonical real route; the overlay lives there now. */
-  const openConcept = useCallback(
-    (conceptId: string) => {
-      if (!courseOfConcept(conceptId)) return;
-      router.push(localeConceptPath(lang, conceptId));
-    },
-    [router, lang]
-  );
-
-  const closeLab = useCallback(() => {
-    push({ module: route.module }, true);
-  }, [push, route.module]);
-
-  const labNavigateConcept = openConcept;
-
-  const navigateConcept = openConcept;
-
-  /* ---------- M77+: playground labs ---------- */
-  const openLab = useCallback(
-    (labId: LabId) => {
-      const meta = labMeta(labId);
-      push({ module: meta.moduleId, lab: labId });
-      window.scrollTo({ top: 0 });
-    },
-    [push]
+    [router, lang, push, route.module]
   );
 
   const scrollToJourney = useCallback(() => {
     document.getElementById("journey")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
 
-  /* palette navigation: open a concept / switch module, then close */
-  const paletteOpenConcept = useCallback(
-    (conceptId: string) => {
-      openConcept(conceptId);
-    },
-    [openConcept]
-  );
-  const paletteSelectModule = useCallback(
-    (m: ModuleId) => {
-      setModule(m);
-    },
-    [setModule]
-  );
-
   /* ---------- progress: the overlay marks concepts seen (M27);
-     the landing has no concept state since Q5.6 ---------- */
+     the landing has no concept state since Q5.6. Q8.3 verified:
+     useProgressStore.markSeen is the single write path (idempotent —
+     an already-seen id returns the same state reference, so persist
+     never rewrites localStorage) and the concept overlay is its only
+     invoker (open effect + quiz pass); journey/header/analytics only
+     read. No landing-level duplicate writes exist to consolidate. ---------- */
 
   /* language-aware document metadata (M18.3) — title from the catalog (ADR-0015).
      W3-P3.1-A: keyed on the context catalog — it follows the URL locale
@@ -268,7 +279,7 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
     <div className="flex min-h-screen flex-col bg-[var(--bg)]">
       <Header
         active={route.module}
-        onModule={setModule}
+        onModule={(m) => navigate({ kind: "module", id: m })}
         onOpenPalette={() => {
           setGlossaryOpen(false);
           setPaletteOpen(true);
@@ -277,7 +288,7 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
           setPaletteOpen(false);
           setGlossaryOpen(true);
         }}
-        onOpenLab={openLab}
+        onOpenLab={(labId) => navigate({ kind: "lab", id: labId })}
         onOpenAnalytics={() => setAnalyticsOpen(true)}
       />
 
@@ -285,7 +296,10 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
         {/* M85: CSS module transition (framer stays in the lazy chunks) */}
         <div key={route.module} className="dw-fade">
           <Hero moduleId={route.module} onStart={scrollToJourney} />
-          <Journey moduleId={route.module} onOpen={openConcept} />
+          <Journey
+            moduleId={route.module}
+            onOpen={(conceptId) => navigate({ kind: "concept", id: conceptId })}
+          />
         </div>
       </main>
 
@@ -293,15 +307,21 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
 
       {/* M77+ — interactive playground labs (deep-linkable ?lab=) */}
       {route.lab ? (
-        <LabSurface key={route.lab} labId={route.lab} lang={lang} onClose={closeLab} onOpenConcept={labNavigateConcept} />
+        <LabSurface
+          key={route.lab}
+          labId={route.lab}
+          lang={lang}
+          onClose={() => navigate({ kind: "labClose" })}
+          onOpenConcept={(conceptId) => navigate({ kind: "concept", id: conceptId })}
+        />
       ) : null}
 
       {/* M28 — search & command palette (⌘K) */}
       <CommandPalette
         open={paletteOpen}
         onOpenChange={setPaletteOpen}
-        onOpenConcept={paletteOpenConcept}
-        onSelectModule={paletteSelectModule}
+        onOpenConcept={(conceptId) => navigate({ kind: "concept", id: conceptId })}
+        onSelectModule={(m) => navigate({ kind: "module", id: m })}
         onOpenGlossary={() => {
           setPaletteOpen(false);
           setGlossaryOpen(true);
@@ -316,7 +336,7 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
       <GlossaryDialog
         open={glossaryOpen}
         onOpenChange={setGlossaryOpen}
-        onOpenConcept={paletteOpenConcept}
+        onOpenConcept={(conceptId) => navigate({ kind: "concept", id: conceptId })}
       />
 
       {/* M82 — learning analytics dashboard */}

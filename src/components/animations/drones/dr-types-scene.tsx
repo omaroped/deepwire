@@ -200,9 +200,8 @@ function StepVtol({ labels, stepT }: { labels: Record<string, string>; stepT?: n
         <path d="M 420 303 L 402 272 L 414 270 L 434 303 Z" fill="var(--card)" stroke={DR_ACCENT} strokeWidth={1.6} strokeLinejoin="round" />
         <g transform="translate(576 309)">
           <circle r={13} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={1.6} />
-          {/* P03-B2: was SMIL rotate 0;360 dur=0.5s indefinite — same
-              framer loop the kit PlaneSide prop uses (period + linear
-              easing preserved, 0≡360 seamless) */}
+          {/* Was SMIL rotate 0;360 dur=0.5s indefinite — same
+              framer loop the kit PlaneSide prop uses (period + linear easing preserved, 0≡360 seamless) */}
           <motion.g animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.5, ease: "linear" }} style={{ transformOrigin: "0px 0px" }}>
             <line x1={0} y1={-12} x2={0} y2={12} stroke={DR_ACCENT} strokeWidth={2.2} strokeLinecap="round" opacity={0.75} />
           </motion.g>
@@ -239,7 +238,7 @@ function StepUses({ labels }: { labels: Record<string, string> }) {
           {i === 0 ? (
             /* camera */
             <g>
-              {/* S084: stable class for the contract's no-overlap + order clauses */}
+              {/* Stable class for the contract's no-overlap + order clauses */}
               <rect x={146} y={246} width={44} height={30} rx={5} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={1.8} className="dw-elev uses-station-photo" />
               <circle cx={196} cy={261} r={7} fill="var(--panel)" stroke={DR_ACCENT} strokeWidth={1.6} />
               <circle cx={196} cy={261} r={2.6} fill={DR_ACCENT} />
@@ -247,7 +246,7 @@ function StepUses({ labels }: { labels: Record<string, string> }) {
           ) : i === 1 ? (
             /* sprayer */
             <g>
-              {/* S084: stable class for the contract's no-overlap + order clauses */}
+              {/* Stable class for the contract's no-overlap + order clauses */}
               <path d="M 346 246 L 374 246 L 360 262 Z" fill="var(--card)" stroke={DR_ACCENT} strokeWidth={1.8} strokeLinejoin="round" className="uses-station-spray" />
               <line x1={360} y1={246} x2={360} y2={236} stroke={DR_ACCENT} strokeWidth={2} strokeLinecap="round" />
               <circle cx={350} cy={276} r={2.6} fill="var(--net-cyan)" />
@@ -257,7 +256,7 @@ function StepUses({ labels }: { labels: Record<string, string> }) {
           ) : i === 2 ? (
             /* parcel */
             <g>
-              {/* S084: stable class for the contract's no-overlap + order clauses */}
+              {/* Stable class for the contract's no-overlap + order clauses */}
               <rect x={528} y={244} width={44} height={34} rx={4} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={1.8} className="dw-elev uses-station-deliver" />
               <line x1={550} y1={244} x2={550} y2={278} stroke={DR_ACCENT} strokeWidth={1.4} opacity={0.6} />
               <line x1={528} y1={261} x2={572} y2={261} stroke={DR_ACCENT} strokeWidth={1.4} opacity={0.6} />
@@ -265,11 +264,11 @@ function StepUses({ labels }: { labels: Record<string, string> }) {
           ) : (
             /* monitor with radar sweep */
             <g>
-              {/* S084: stable class for the contract's no-overlap + order clauses */}
+              {/* Stable class for the contract's no-overlap + order clauses */}
               <rect x={716} y={246} width={48} height={32} rx={5} fill="var(--card)" stroke={DR_ACCENT} strokeWidth={1.8} className="dw-elev uses-station-scan" />
               <line x1={740} y1={278} x2={740} y2={288} stroke={DR_ACCENT} strokeWidth={2} />
               <line x1={724} y1={290} x2={756} y2={290} stroke={DR_ACCENT} strokeWidth={2.4} strokeLinecap="round" />
-              {/* P03-B2: was SMIL rotate around (740,262) dur=3s —
+              {/* Was SMIL rotate around (740,262) dur=3s —
                   same sweep, framer loop, linear */}
               <motion.g animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 3, ease: "linear" }} style={{ transformOrigin: "740px 262px" }}>
                 <line x1={740} y1={262} x2={758} y2={254} stroke="var(--net-cyan)" strokeWidth={1.6} strokeLinecap="round" opacity={0.8} />

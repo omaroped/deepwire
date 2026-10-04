@@ -1,5 +1,5 @@
 /* ============================================================
-   M77 — Sandbox Framework: parameter contracts
+   Sandbox Framework: parameter contracts
    A SandboxSpec declares live "what-if" controls for a guided
    scene or a playground lab. Values live in the versioned
    sandbox store (deepwire-sandbox-v1) so experiments survive

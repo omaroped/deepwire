@@ -1,6 +1,6 @@
-/* Q5.4 (ADR-0015 D4): extracted from glyph-ruler-client.tsx —
+/* (ADR-0015 D4): extracted from glyph-ruler-client.tsx —
    Arabic truth + EN mirror live here; the component renders by reference.
-   Strings byte-identical to their pre-Q5.4 source (verbatim slices). */
+   Strings byte-identical to their source (verbatim slices). */
 export const BLOCKS: Array<{ id: string; label: string; rows: Array<{ cls: string; dir: string; size: number; text: string }> }> = [
   {
     id: "gr-body-arabic",

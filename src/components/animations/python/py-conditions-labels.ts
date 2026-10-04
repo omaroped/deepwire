@@ -1,5 +1,5 @@
 /* ============================================================
-   M64 — py-conditions scene labels (bilingual contract)
+   Py-conditions scene labels (bilingual contract)
    ============================================================ */
 
 export interface PyConditionsLabels {

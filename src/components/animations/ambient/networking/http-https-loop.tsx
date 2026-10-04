@@ -1,10 +1,9 @@
 "use client";
 
 /* ============================================================
-   M43 — HTTP/HTTPS ambient loop (480×270, pure SMIL, 12s)
+   HTTP/HTTPS ambient loop (480×270, pure SMIL, 12s)
    The sealed envelope: a plain request dot leaves the browser,
-   becomes scrambled INSIDE the TLS tunnel (a three-block byte
-   glyph rides the middle segment), and lands plain at the
+   becomes scrambled INSIDE the TLS tunnel (a three-block byte glyph rides the middle segment), and lands plain at the
    server. The response returns the same way. Padlock pulses
    at the browser whenever traffic is on the wire.
    Causal windows: in 0.04–0.16 / scrambled 0.16–0.34 / arrive

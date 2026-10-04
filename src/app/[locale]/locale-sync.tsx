@@ -5,13 +5,12 @@ import { useLangStore } from "@/stores/platform";
 import { isLocale } from "@/lib/i18n/locale-path";
 
 /* ============================================================
-   Q5.5 (ADR-0015 D5) — URL wins: the lang store is a client
-   MIRROR of the [locale] segment. When the two disagree (first
-   visit to the other locale, old localStorage state), the URL
+   (ADR-0015 D5) — URL wins: the lang store is a client
+   MIRROR of the [locale] segment. When the two disagree (first visit to the other locale, old localStorage state), the URL
    locale is pushed into the store, which syncs <html lang/dir>,
    the catalog-driven chrome, the lang cookie and localStorage.
 
-   One-time legacy migration (Q5.7 finding): a pre-Q5.5 user has
+   One-time legacy migration (finding): a user has
    a stored lang but no cookie yet, so the middleware served the
    AR-first default and URL-wins would silently rewrite their
    preference. If no cookie exists AND the store holds an explicit

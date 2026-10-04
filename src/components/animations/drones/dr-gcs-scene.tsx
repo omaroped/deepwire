@@ -82,13 +82,13 @@ export function DrGcsScene({ step, labels }: GuidedSceneProps) {
 
 /* ---------- Step 1: the station's components ---------- */
 
-/** cubic-bezier sample — the LinkDot's position law (P03-B2) */
+/** cubic-bezier sample — the LinkDot's position law */
 function cubicAt(t: number, a: number, b: number, c: number, d: number): number {
   const s = 1 - t;
   return s * s * s * a + 3 * s * s * t * b + 3 * s * t * t * c + t * t * t * d;
 }
 
-/** P03-B2 — a data dot riding a cubic link. Replaces the scene's SMIL
+/** A data dot riding a cubic link. Replaces the scene's SMIL
     animate-motion rider: a framer motion value drives the curve parameter
     0→1 (linear, seamless restart, same 3.2s period) and cx/cy sample the
     exact geometry the dashed link draws. Pure framer — no offset-path
@@ -129,7 +129,7 @@ function StepComponents({ labels }: { labels: Record<string, string> }) {
       {/* the aircraft, airborne, top left (rides the narration
          panel on phone — the desk pair owns the framed core) */}
       <QuadTop x={280} y={196} arm={42} motorSpeeds={[0.75, 0.75, 0.75, 0.75]} spin={false} />
-      {/* air telemetry unit, riding on the aircraft. P03-B1: the label
+      {/* air telemetry unit, riding on the aircraft.: the label
           moved out of the glyph — AntennaGlyph paints a flip label at
           (0,16), ON the downward mast, and the old spot also met the
           dashed link's approach (VLM en-1440). The new anchor sits
@@ -160,9 +160,8 @@ function StepComponents({ labels }: { labels: Record<string, string> }) {
       <Lbl x={668} y={430} size={13.5} weight={700} fill="var(--net-violet)">
         {labels.tmGround}
       </Lbl>
-      {/* the radio link between the two telemetry twins — P03-B2: the
-          marching dashes were SMIL dashoffset 24;0 dur=1.6s (24 = two
-          12-unit dash periods, seamless framer loop) */}
+      {/* the radio link between the two telemetry twins  — the
+          marching dashes were SMIL dashoffset 24;0 dur=1.6s (24 = two 12-unit dash periods, seamless framer loop) */}
       <motion.path
         d="M 648 296 C 595 258 515 226 420 208"
         fill="none"
@@ -172,7 +171,7 @@ function StepComponents({ labels }: { labels: Record<string, string> }) {
         animate={{ strokeDashoffset: [24, 0] }}
         transition={{ repeat: Infinity, duration: 1.6, ease: "linear" }}
       />
-      {/* waypoints of data rising down the link — P03-B2: was a SMIL
+      {/* waypoints of data rising down the link  — was a SMIL
           motion-path circle riding the same curve (3.2s); now a framer
           LinkDot sampling the identical cubic */}
       <LinkDot p0={[420, 208]} p1={[515, 226]} p2={[595, 258]} p3={[648, 296]} dur={3.2} color="var(--net-violet)" r={3.4} />
@@ -204,9 +203,8 @@ function StepReadings({ labels }: { labels: Record<string, string> }) {
           <circle cx={370} cy={252} r={34} />
         </clipPath>
         <g clipPath="url(#gcs-att-clip)">
-          {/* P03-B2: the tilting horizon was SMIL rotate -10;12;-10 around
-              (370,252) dur=6s — same bank swing on a framer loop (the
-              ancestor's clip keeps the horizon inside the dial) */}
+          {/* The tilting horizon was SMIL rotate -10;12;-10 around
+              (370,252) dur=6s — same bank swing on a framer loop (the ancestor's clip keeps the horizon inside the dial) */}
           <motion.g
             animate={{ rotate: [-10, 12, -10] }}
             transition={{ repeat: Infinity, duration: 6, ease: "linear" }}
@@ -243,7 +241,7 @@ function StepReadings({ labels }: { labels: Record<string, string> }) {
         {labels.batTag}
       </Lbl>
       <rect x={525} y={344} width={100} height={12} rx={6} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1} />
-      {/* S098: battery is non-increasing in flight — the old breathing animation taught a recharge that never happens */}
+      {/* Battery is non-increasing in flight — the old breathing animation taught a recharge that never happens */}
       <rect x={525} y={344} width={64} height={12} rx={6} fill="var(--net-green)" opacity={0.75} className="gcs-battery-bar" />
       {/* the map strip scrolling beneath the drone icon */}
       <g>
@@ -252,7 +250,7 @@ function StepReadings({ labels }: { labels: Record<string, string> }) {
         </clipPath>
         <rect x={316} y={366} width={330} height={42} rx={8} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1} />
         <g clipPath="url(#gcs-map-clip)">
-          {/* P03-B2: the scrolling map strip was SMIL translate
+          {/* The scrolling map strip was SMIL translate
               0 0 → -80 0 → 0 0 dur=7s — same pan on a framer loop */}
           <motion.g animate={{ x: [0, -80, 0] }} transition={{ repeat: Infinity, duration: 7, ease: "linear" }}>
             <path d="M 340 390 L 400 378 L 460 398 L 520 384 L 580 396" fill="none" stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="2 6" />
@@ -291,8 +289,7 @@ function StepPlanning({ labels }: { labels: Record<string, string> }) {
       <path d="M 220 400 C 270 380 320 405 380 388" fill="none" stroke="var(--ink-3)" strokeWidth={1.2} opacity={0.5} />
       <path d="M 420 240 C 470 225 520 250 570 235" fill="none" stroke="var(--ink-3)" strokeWidth={1.2} opacity={0.5} />
       {/* the route: waypoints + connecting line, drawn one by one.
-          P03-B2: the D-010 draw → hold → erase cycle (no empty-route snap
-          at restart) was SMIL stroke-dasharray keyTimes 0/0.4/0.8/1 — the
+          The draw → hold → erase cycle (no empty-route snap at restart) was SMIL stroke-dasharray keyTimes 0/0.4/0.8/1 — the
           framer keyframes keep the exact same times */}
       <motion.path
         d={`M ${wps.map((p) => p.join(" ")).join(" L ")}`}

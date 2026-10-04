@@ -1,11 +1,11 @@
 "use client";
 
 /* ============================================================
-   M19/M20 — Journey & phases UI with concept cards
+   Journey & phases UI with concept cards
    Phases unfold in registry order; each card lazy-mounts its
    live ambient preview on scroll (useInView once) and carries
    the concept identity, difficulty and completed state.
-   W3-P3.2-A — landing HTML diet: the landing SSRs 15 cards and
+   Landing HTML diet: the landing SSRs 15 cards and
    every card repeated its full Tailwind chain + 4 inline lucide
    SVGs in the HTML (measured: 22.6 KB of icon markup alone).
    Icons now come from a <symbol> sprite (W3 icon system below)
@@ -23,9 +23,8 @@ import { CONCEPT_SEEDS } from "@/content/seeds";
 import { useLangStore, useProgressStore, type ModuleId } from "@/stores/platform";
 import { isBespoke, getLazyAmbientLoop, prefetchConceptAssets } from "@/components/animations/lazy-registry";
 
-/* ---------- W3-P3.2-A card icon sprite ----------
-   The 5 per-card lucide icons (lucide-react v0.525.0, ISC —
-   path data copied verbatim from dist/esm/icons) collapse into
+/* ---------- Card icon sprite ----------
+   The 5 per-card lucide icons (lucide-react v0.525.0, ISC — path data copied verbatim from dist/esm/icons) collapse into
    one <symbol> sprite rendered once per Journey section; each
    use-site becomes <svg><use href="#jwi-*"/></svg> (~62 B) so
    SSR no longer emits ~310 B of inline icon markup × 60.

@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M85 — Lazy content architecture (Q7.2 revision)
+   Lazy content architecture (revision)
    The concept→loader DATA is GENERATED from courses/**
    (src/generated/lazy-registry.ts, ADR-0017 D4) — every loader
    uses a static import() path so Turbopack splits one chunk per
@@ -60,8 +60,7 @@ const GUIDED_LOADERS = GENERATED_GUIDED_LOADERS;
 const AMBIENT_LOADERS = GENERATED_AMBIENT_LOADERS;
 const CONTENT_LOADERS = GENERATED_CONTENT_LOADERS;
 
-/* storyboard fallback (engine-level, per course — generated from
-   course.yaml storyboard pointers; Q7.3). Only py-libraries in the
+/* storyboard fallback (engine-level, per course — generated from course.yaml storyboard pointers;). Only py-libraries in the
    current catalog renders one. */
 
 const STORYBOARD_LOADERS = GENERATED_STORYBOARD_LOADERS;

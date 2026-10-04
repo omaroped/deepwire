@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M64 — py-conditions guided scene (960×540)
+   Py-conditions guided scene (960×540)
    1. the question fork — the condition lamp evaluated
    2. two branches, no third — if block runs, else is leapt over
    3. the chain of checks — if / elif / else waterfall
@@ -29,7 +29,7 @@ const DANGER = "var(--danger)";
 function CodeLine({ x, y, w, parts, active }: { x: number; y: number; w: number; parts: Array<[string, string]>; active?: boolean }) {
   return (
     /* data-dw-code: Python source reads LTR even with Arabic string
-       literals — the Q2.6 exemption; the Q3.5 Code contract owns this */
+       literals — the exemption; the Code contract owns this */
     <g data-dw-code="true">
       <rect x={x} y={y - 17} width={w} height={34} rx={8} fill={active ? "var(--panel)" : "transparent"} stroke={active ? ACC : "transparent"} strokeWidth={1.2} />
       <Lbl x={x + 14} y={y + 1} size={13.5} anchor="start" fill="var(--stage-ink)">

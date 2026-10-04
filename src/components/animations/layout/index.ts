@@ -1,11 +1,8 @@
 /* ============================================================
-   Q4.2 — Layout primitives barrel.
+   Layout primitives barrel.
 
    The scene layout system: Box (measured content + padding),
-   Row/Column/Grid (gap + logical alignment), Slot (named safe
-   zones), Anchor (shape-edge labels with automatic side
-   choice). Pure math lives in geometry.ts (unit-tested, no
-   DOM); measurement rides the shared fonts-ready layer
+   Row/Column/Grid (gap + logical alignment), Slot (named safe zones), Anchor (shape-edge labels with automatic side choice). Pure math lives in geometry.ts (unit-tested, no DOM); measurement rides the shared fonts-ready layer
    (measure.tsx — the Note approach, one implementation).
    ============================================================ */
 

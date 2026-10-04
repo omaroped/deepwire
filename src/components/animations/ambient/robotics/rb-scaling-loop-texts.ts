@@ -1,11 +1,11 @@
-/* Q5.4 (ADR-0015 D4): extracted from rb-scaling-loop.tsx —
+/* (ADR-0015 D4): extracted from rb-scaling-loop.tsx —
    Arabic truth + EN mirror live here; the component renders by reference.
-   Strings byte-identical to their pre-Q5.4 source (verbatim slices).
-   W3-P3.1-A: self-contained labels tree (Q5.3/Q5.4 law) — the stale
+   Strings byte-identical to their source (verbatim slices).
+   Self-contained labels tree (law) — the stale
    `import type { t }` from the catalog is gone; interpolation happens
    in the component via the catalog's t() on these templates. */
 
-/* Q5.3 (ADR-0015): loop labels — AR truth, EN mirror; nodeStats/hubLinks
+/* (ADR-0015): loop labels — AR truth, EN mirror; nodeStats/hubLinks
    carry {placeholder} interpolation via the catalog t() (D2). */
 type LoopTexts = {
   nodeStats: string;

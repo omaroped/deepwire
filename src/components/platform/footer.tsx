@@ -2,7 +2,7 @@
 
 /* ============================================================
    Footer — editorial sign-off with the house motto.
-   P04-B1 (inventory #41 / VLM centering finding): the block is
+   (inventory #41 / VLM centering finding): the block is
    centered on an explicit GRID (justify-items-center) instead of a
    flex column — same visual result, but the centering is now
    declarative grid truth, not axis behavior, and survives future
@@ -14,7 +14,7 @@ import { useCatalog } from "@/components/platform/catalog-provider";
 import { useLangStore } from "@/stores/platform";
 
 export function Footer() {
-  /* W3-P3.1-A — UI strings from the provider context instead of the
+  /* UI strings from the provider context instead of the
      eager dict(lang) shim (keeps en.ts off the /ar initial graph).
      lang stays subscribed only for parity with the pre-split chrome. */
   const lang = useLangStore((s) => s.lang);

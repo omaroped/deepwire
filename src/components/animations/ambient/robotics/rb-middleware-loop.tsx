@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M56 — rb-middleware ambient loop (480×270, pure SMIL, 12s)
+   Rb-middleware ambient loop (480×270, pure SMIL, 12s)
    The topic bus: a named channel runs across the middle; a
    publisher node above emits message dots that ride the bus
    (windowed animateMotion), and two subscribers below receive

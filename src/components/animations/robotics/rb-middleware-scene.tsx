@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M56 — rb-middleware guided scene (960×540)
+   Rb-middleware guided scene (960×540)
    1. an orchestra without a conductor — 4 nodes, direct wires
       crossed out (the chaos before ROS)
    2. one unified fabric — the ROS bus between all nodes

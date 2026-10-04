@@ -23,7 +23,7 @@ function DrPropulsionChoiceLoopBase({ labels }: { labels: Record<string, string>
       {/* BalanceBeam — tips then settles level */}
       <g transform="translate(240 108)">
         <g>
-          {/* D-010: after the settled hold, the beam rebounds to its rest tip (0.7→1) — the next weighing begins; no restart snap */}
+          {/* After the settled hold, the beam rebounds to its rest tip (0.7→1) — the next weighing begins; no restart snap */}
           <animateTransform attributeName="transform" type="rotate" values="7 0 0;-6 0 0;0 0 0;0 0 0;7 0 0" keyTimes="0;0.2;0.4;0.7;1" dur={`${DUR}s`} repeatCount="indefinite" />
           <line x1={-180} y1={0} x2={180} y2={0} stroke="var(--ink-2)" strokeWidth={4} strokeLinecap="round" />
           {/* hanger lines + pans */}

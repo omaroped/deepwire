@@ -1,11 +1,10 @@
-/* Q5.4 (ADR-0015 D4): extracted from page.tsx —
+/* (ADR-0015 D4): extracted from page.tsx —
    Arabic truth + EN mirror live here; the component renders by reference.
-   Strings byte-identical to their pre-Q5.4 source (verbatim slices). */
+   Strings byte-identical to their source (verbatim slices). */
 import type { Metadata } from "next";
 
 /* ============================================================
-   M83 — offline fallback page (served by the service worker
-   when a navigation misses both network and cache). Fully
+   Offline fallback page (served by the service worker when a navigation misses both network and cache). Fully
    static, zero client JS, honest Arabic-first copy.
    ============================================================ */
 

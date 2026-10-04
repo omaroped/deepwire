@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M49 — rb-timeline guided scene (960×540)
+   Rb-timeline guided scene (960×540)
    Six decades in five scenes:
    1. 1961 — the hydraulic Unimate lifting a glowing casting
    2. 1970s — Stanford Arm (1969) + SCARA (1978): electric finesse
@@ -110,7 +110,7 @@ function Step1961({ labels: L }: { labels: RbTimelineLabels }) {
           strokeWidth={4}
           initial={{ opacity: 0.35 }}
           animate={{ opacity: [0.35, 0.85, 0.35] }}
-          transition={{ duration: 1.6, ease: "easeInOut" }} /* one-shot glow → hold (motion law: guided quiescence, D-022) */
+          transition={{ duration: 1.6, ease: "easeInOut" }} /* one-shot glow → hold (motion law: guided quiescence) */
         />
         <Lbl x={446} y={400} size={12} fill={DANGER}>
           {L.hydraulic}

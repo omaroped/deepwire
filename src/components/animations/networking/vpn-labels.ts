@@ -1,5 +1,5 @@
 /* ============================================================
-   M75 — VPN scene labels (bilingual contract)
+   VPN scene labels (bilingual contract)
    ============================================================ */
 
 export interface VpnLabels {

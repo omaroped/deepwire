@@ -1,5 +1,5 @@
 /* ============================================================
-   M52 — rb-see-think-act scene labels (bilingual contract)
+   Rb-see-think-act scene labels (bilingual contract)
    ============================================================ */
 
 export interface RbSeeThinkActLabels {

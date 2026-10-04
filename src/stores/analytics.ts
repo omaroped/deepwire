@@ -1,11 +1,11 @@
 "use client";
 
 /* ============================================================
-   M82 — Learning analytics store (Zustand, versioned localStorage)
+   Learning analytics store (Zustand, versioned localStorage)
    Local-first: everything a learner (and later a teacher) needs
    to see progress lives on-device. No telemetry leaves the
    browser — the only network call in this surface is the
-   opt-in beta feedback widget (M95), which is a different store.
+   opt-in beta feedback widget, which is a different store.
 
    Tracked facts:
    · conceptOpens   : per-concept open counts
@@ -20,7 +20,7 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type { ModuleId } from "@/stores/platform";
 
-/* ---------- safe storage (M13.2 law) ---------- */
+/* ---------- safe storage (law) ---------- */
 function safeStorage() {
   const mem = new Map<string, string>();
   return {

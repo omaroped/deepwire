@@ -1,14 +1,13 @@
 "use client";
 
 /* ============================================================
-   M80 — Robotics Playground (ملعب الروبوتات)
+   Robotics Playground (ملعب الروبوتات)
    A draggable-target IK sandbox on the exact analytic solver
    (ik.ts) — proven bit-identical to the numpy oracle on 94
    fixtures (tests/ik-oracle.test.mjs). The stage renders the
    3R chain from the SOLVED angles, never from eyeballed
    geometry; the FK row re-derives the end-effector from the
-   angles and shows the round-trip error live (NO FALSE
-   GEOMETRY, verifiable by the learner at any instant).
+   angles and shows the round-trip error live (NO FALSE GEOMETRY, verifiable by the learner at any instant).
 
    Drag: pointer events on the SVG converted to viewBox units;
    the target is stored arm-relative (base at BASE). Reach

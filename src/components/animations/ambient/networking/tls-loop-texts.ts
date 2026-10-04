@@ -1,6 +1,6 @@
-/* Q5.4 (ADR-0015 D4): extracted from tls-loop.tsx —
+/* (ADR-0015 D4): extracted from tls-loop.tsx —
    Arabic truth + EN mirror live here; the component renders by reference.
-   Strings byte-identical to their pre-Q5.4 source (verbatim slices). */
+   Strings byte-identical to their source (verbatim slices). */
 export const TLS_LOOP_LABELS = {
   ar: "مصافحة TLS 1.3: ClientHello ثم ServerHello والشهادة ثم Finished — وبعدها البيانات المشفرة تعبر في الاتجاهين",
   en: "The TLS 1.3 handshake: ClientHello, ServerHello with certificate, Finished — then encrypted data crosses both ways",

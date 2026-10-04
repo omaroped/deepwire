@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M73 — py-files ambient loop (480×270, pure SMIL, 10s)
+   Py-files ambient loop (480×270, pure SMIL, 10s)
    The cursor reader: a file's three lines sit on a tape; a
    read head slides across them top-to-bottom, the current
    line highlighted, and what it has consumed so far appears

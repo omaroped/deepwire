@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M48 — rb-industrial guided scene (960×540)
+   Rb-industrial guided scene (960×540)
    The Unimate FK arm. Poses are IK-verified 2-link math:
    S=(480,210) · L1=120 · L2=95
    Pickup P=(330,300): θ1=180°, θ2=−71.6°  (law of cosines)

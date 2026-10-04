@@ -1,5 +1,5 @@
 /* ============================================================
-   M35 — Packets scene labels (bilingual contract)
+   Packets scene labels (bilingual contract)
    ============================================================ */
 
 export interface PacketsLabels {

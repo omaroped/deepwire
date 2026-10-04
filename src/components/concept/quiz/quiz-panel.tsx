@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M30.2–M30.4 — Quiz UI: three question components + host
+   Quiz UI: three question components + host
    panel with instant honest feedback, scoring, retry with
    reshuffle, and pass-to-progress wiring (≥70% → markSeen).
    ============================================================ */
@@ -32,7 +32,7 @@ export function QuizPanel({
   dict: Dictionary;
   accentVar: string;
   onPass: () => void;
-  /** M82 analytics: fired once per completed attempt (submit) */
+  /** Analytics: fired once per completed attempt (submit) */
   onAttempt?: (passed: boolean) => void;
   bestScore?: number;
 }) {

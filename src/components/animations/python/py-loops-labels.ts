@@ -1,5 +1,5 @@
 /* ============================================================
-   M65 — py-loops scene labels (bilingual contract)
+   Py-loops scene labels (bilingual contract)
    ============================================================ */
 
 export interface PyLoopsLabels {

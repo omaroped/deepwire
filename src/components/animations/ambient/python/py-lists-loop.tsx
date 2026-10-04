@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M67 — py-lists ambient loop (480×270, pure SMIL, 10s)
+   Py-lists ambient loop (480×270, pure SMIL, 10s)
    The living shelf: a new cell grows at the end (append), the
    shelf breathes wider, then the last cell lifts off (pop) and
    the shelf shrinks back — in-place mutation, endlessly. The

@@ -1,6 +1,6 @@
-/* Q5.4 (ADR-0015 D4): extracted from ip-address-scene.tsx —
+/* (ADR-0015 D4): extracted from ip-address-scene.tsx —
    Arabic truth + EN mirror live here; the component renders by reference.
-   Strings byte-identical to their pre-Q5.4 source (verbatim slices). */
+   Strings byte-identical to their source (verbatim slices). */
 import type { Device } from "../shared";
 
 /* ---------- scene labels (bilingual) ---------- */

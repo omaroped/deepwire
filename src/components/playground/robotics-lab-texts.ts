@@ -1,6 +1,6 @@
-/* Q5.4 (ADR-0015 D4): extracted from robotics-lab.tsx —
+/* (ADR-0015 D4): extracted from robotics-lab.tsx —
    the sandbox spec's bilingual labels live here; the lab renders by reference.
-   Strings byte-identical to their pre-Q5.4 source (verbatim slices). */
+   Strings byte-identical to their source (verbatim slices). */
 
 import type { SandboxSpec } from "@/lib/sandbox/types";
 

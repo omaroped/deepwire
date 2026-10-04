@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M64 — py-conditions ambient loop (480×270, pure SMIL, 10s)
+   Py-conditions ambient loop (480×270, pure SMIL, 10s)
    The fork dispatcher: a token arrives at the diamond; the
    lamp above it alternates True (even cycles' first half) and
    False (second half) — actually one cycle = one evaluation:

@@ -1,20 +1,18 @@
 "use client";
 
 /* ============================================================
-   Q4.2 — Slot: named safe zones for a composition.
+   Slot: named safe zones for a composition.
 
    A SlotHost declares the zones a scene may occupy — title
-   block, caption strip, toolbar zone (the camera dock's Q1.5
-   physical-right home), and the free stage between them — for
+   block, caption strip, toolbar zone (the camera dock's physical-right home), and the free stage between them — for
    the landscape (960×540) or portrait (540×960) composition.
    Slots place content INTO a zone by name, so scenes never hard
-   -code chrome-adjacent coordinates again (Q4.6 builds the phone
-   composition on these names; Q4.5's debug overlay draws them).
+   -code chrome-adjacent coordinates again (builds the phone composition on these names; debug overlay draws them).
 
    Zones are PHYSICAL rects (geometry never mirrors) but the
    presets keep them clear of the blueprint chrome: corner
    brackets, crosshair ticks, DWG title block (bottom-left),
-   camera dock zone (bottom-right, physical — Q1.5).
+   camera dock zone (bottom-right, physical —).
    ============================================================ */
 
 import { createContext, useContext, type ReactNode } from "react";
@@ -48,7 +46,7 @@ export function SlotHost({
   const zones: Record<string, Rect> =
     layout === "portrait"
       ? {
-          // portrait 540×960: taller title block (2-line titles, Q4.6),
+          // portrait 540×960: taller title block (2-line titles),
           // caption strip near the foot, dock clear of it
           title: { x: 48, y: 20, w: w - 96, h: 84 },
           stage: { x: 24, y: 112, w: w - 48, h: h - 112 - 120 },
@@ -64,9 +62,7 @@ export function SlotHost({
           toolbar: { x: w - 224, y: h - 56, w: 204, h: 44 },
         };
   const merged = { ...zones, ...(overrides ?? {}) };
-  /* Q4.5 — dev overlay (?debug=layout): every named zone (amber
-   * dashed = the safe zone) + the host frame (grey dotted = the
-   * composition margin). Registered through null-rendering
+  /* Dev overlay (?debug=layout): every named zone (amber dashed = the safe zone) + the host frame (grey dotted = the composition margin). Registered through null-rendering
    * children so each zone gets its own hook site. */
   const dbgHost = useDebugId("host");
   return (

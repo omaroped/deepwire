@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { NOT_FOUND_X1, NOT_FOUND_X2 } from "./not-found-texts";
 
-/* S268 — the branded 404: Arabic-first, RTL, in the platform's voice —
+/* The branded 404: Arabic-first, RTL, in the platform's voice —
  * a wrong URL must still feel like DeepWire, not like a server default. */
 
 export default function NotFound() {

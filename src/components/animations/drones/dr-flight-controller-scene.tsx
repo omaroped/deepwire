@@ -82,7 +82,7 @@ function StepBrain({ labels }: { labels: Record<string, string> }) {
           <rect x={352 + i * 33} y={374} width={8} height={12} rx={2} fill="var(--net-amber)" opacity={0.85} />
         </g>
       ))}
-      {/* sensor rings around the MCU — P03-B2: the marching dash rings
+      {/* sensor rings around the MCU  — the marching dash rings
           were SMIL dashoffset 0;-40 dur=6s / 0;40 dur=5s and the halo was
           SMIL opacity 0.35;0;0.35 dur=3.6s; dash period (4+6=10) makes
           ±40 four full periods, so all three framer loops wrap seamlessly */}
@@ -118,7 +118,7 @@ function StepBrain({ labels }: { labels: Record<string, string> }) {
       <Lbl x={480} y={304} size={13.5} fill="var(--ink-3)">
         ≈ Arduino
       </Lbl>
-      {/* the MCU heart's breathing halo — P03-B2: was SMIL opacity
+      {/* the MCU heart's breathing halo  — was SMIL opacity
           0.35;0;0.35 dur=3.6s, same period on a framer loop */}
       <motion.circle
         cx={480}
@@ -152,10 +152,8 @@ function StepBrain({ labels }: { labels: Record<string, string> }) {
 /* ---------- Step 2: the four functions around the FC ---------- */
 
 function StepFunctions({ labels, stepT }: { labels: Record<string, string>; stepT?: number }) {
-  /* P03-B2: the four duties light IN TURN on the step beat and stay lit
-     (was a free-running SMIL highlight loop 0;0.42;0 dur=4.4s begin=i·1.1s
-     that restarted mid-step, so a learner entering at t=3s saw duty 3
-     first). Ramp windows: duty i lights at t=0.16+i·0.2 → 0.3+i·0.2.
+  /* The four duties light IN TURN on the step beat and stay lit
+     (was a free-running SMIL highlight loop 0;0.42;0 dur=4.4s begin=i·1.1s that restarted mid-step, so a learner entering at t=3s saw duty 3 first). Ramp windows: duty i lights at t=0.16+i·0.2 → 0.3+i·0.2.
      Frozen stepT (t=1) shows all four lit at the old 0.42 peak. */
   const t = stepT ?? 1;
   const fns = [

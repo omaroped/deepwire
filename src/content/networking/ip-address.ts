@@ -1,5 +1,5 @@
 /* ============================================================
-   M31.1 — عنوان IP (IP Address) — gold-standard content record
+   عنوان IP (IP Address) — gold-standard content record
    Arabic-first, MSA, warm second-person-plural teaching voice.
    Latin tokens NEVER translate; parenthesized on first use.
    ============================================================ */

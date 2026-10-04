@@ -1,5 +1,5 @@
 /* ============================================================
-   M70 — py-tuples scene labels (bilingual contract)
+   Py-tuples scene labels (bilingual contract)
    ============================================================ */
 
 export interface PyTuplesLabels {

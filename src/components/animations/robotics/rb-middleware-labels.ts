@@ -1,5 +1,5 @@
 /* ============================================================
-   M56 — rb-middleware scene labels (bilingual contract)
+   Rb-middleware scene labels (bilingual contract)
    ============================================================ */
 
 export interface RbMiddlewareLabels {

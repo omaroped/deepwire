@@ -20,8 +20,7 @@ function DrFourForcesLoopBase({ labels }: { labels: Record<string, string> }) {
   const upper = "M 40 96 C 140 84 240 80 300 84 C 260 74 180 74 110 86";
   const lower = "M 40 176 C 150 180 260 180 300 176";
   /* LiftVector breathes ONCE per loop, inside the LIFT half of the
-   * ForceQuarter cycle (S294/S295 reference pattern, as landed in
-   * py-types-loop): a full-loop windowed pulse — dur={`${DUR}s`} resolves
+   * ForceQuarter cycle (reference pattern, as landed in py-types-loop): a full-loop windowed pulse — dur={`${DUR}s`} resolves
    * statically and tiles by construction; y2 and the arrowhead morph share
    * keyTimes so the tip tracks the line; values start and end at each
    * element's base (y2=70, d drawn at 70) — seam-safe. */
@@ -40,8 +39,7 @@ function DrFourForcesLoopBase({ labels }: { labels: Record<string, string> }) {
       </g>
 
       {/* StreamField — fast lane above, slow lane below.
-          S294 period truth (FlowDot durs are JSX props, invisible to the
-          static gate): 3s tiles the 12s loop (4 laps), 6s tiles it (2 laps);
+          Period truth (FlowDot durs are JSX props, invisible to the static gate): 3s tiles the 12s loop (4 laps), 6s tiles it (2 laps);
           the head's opacity window 0;1;1;0 starts and ends at 0, so tiling
           durs make every dot seam-continuous. */}
       <FlowDot path={upper} dur={3} index={0} count={4} color="var(--net-cyan)" r={2.8} trail />

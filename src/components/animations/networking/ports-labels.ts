@@ -1,5 +1,5 @@
 /* ============================================================
-   M33 — Ports scene labels (bilingual contract)
+   Ports scene labels (bilingual contract)
    AR is the source of truth; EN mirrors 1:1.
    ============================================================ */
 

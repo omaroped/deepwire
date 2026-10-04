@@ -1,13 +1,11 @@
 "use client";
 
 /* ============================================================
-   M95 — Beta feedback instrumentation (ملاحظات البيتا)
-   Floating launcher at the START corner (the AI tutor owns the
-   END corner inside the concept overlay). Slide-out panel with
+   Beta feedback instrumentation (ملاحظات البيتا)
+   Floating launcher at the START corner (the AI tutor owns the END corner inside the concept overlay). Slide-out panel with
    category chips, optional note, and AUTO-ATTACHED context:
    concept id, step, mode, theme, language, module, viewport.
-   POSTs to /api/feedback (console-logged server-side for the
-   beta; swap in a real sink later without touching this UI).
+   POSTs to /api/feedback (console-logged server-side for the beta; swap in a real sink later without touching this UI).
 
    SWC law: no `?.` + `??` inside JSX props/ternaries.
    ============================================================ */
@@ -41,7 +39,7 @@ export function FeedbackWidget({ context, hidden }: { context: FeedbackContext; 
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const panelRef = useRef<HTMLDivElement>(null);
 
-  /* M95: when a modal surface owns the screen (palette/glossary/dashboard),
+  /* When a modal surface owns the screen (palette/glossary/dashboard),
      the launcher steps aside instead of occluding its content */
   useEffect(() => {
     if (hidden) setOpen(false);

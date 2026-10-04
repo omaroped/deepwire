@@ -2,8 +2,7 @@
    GENERATED FILE — DO NOT EDIT BY HAND
    Source of truth: the 45 content models under src/content/.
    Regenerate with: bun run search:gen
-   (M85 law: editing keyTerms in any content model requires
-   regenerating this catalog or the palette/glossary go stale.)
+   (law: editing keyTerms in any content model requires regenerating this catalog or the palette/glossary go stale.)
    ============================================================ */
 
 import type { ModuleId } from "@/content/types";

@@ -1,14 +1,13 @@
 "use client";
 
 /* ============================================================
-   Q4.5 — Dev layout overlay (?debug=layout).
+   Dev layout overlay (?debug=layout).
 
    A DEV-ONLY blueprint x-ray over the layout primitives:
    - semi-transparent bounding boxes for every Box frame and
      its content rect (the band between = the padding margin),
    - container outlines for every Row / Column / Grid,
-   - amber dashed rects for every SlotHost zone (the named
-     safe zones) plus the host frame (the composition margin),
+   - amber dashed rects for every SlotHost zone (the named safe zones) plus the host frame (the composition margin),
    - RED warning outlines where Anchor's bestAnchorSide had to
      flip off the preferred side or could not fully clear its
      obstacles.
@@ -17,15 +16,13 @@
    the URL must carry ?debug=layout AND the build must not be
    production — audit runs against NODE_ENV=production bundles,
    so the overlay can never leak into audit evidence or prod.
-   SSR paints without it (state flips after mount, no
-   hydration mismatch); when off, the provider is absent and
+   SSR paints without it (state flips after mount, no hydration mismatch); when off, the provider is absent and
    every registration hook is a null-context no-op — zero
    render delta on the shipped stage.
 
    Registry: primitives register rects through context; the
-   overlay <g> paints LAST inside the Scene svg (on top of all
-   scene content), carries pointerEvents="none" + aria-hidden
-   + data-dw-debug-overlay so hit-testing and the Q2.3
+   overlay <g> paints LAST inside the Scene svg (on top of all scene content), carries pointerEvents="none" + aria-hidden
+   + data-dw-debug-overlay so hit-testing and the 
    occlusion detector are untouched.
    ============================================================ */
 

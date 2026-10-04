@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M66 — py-functions ambient loop (480×270, pure SMIL, 9s)
+   Py-functions ambient loop (480×270, pure SMIL, 9s)
    The call-return cycle: an argument dot dives into the
    machine's funnel, the gear spins while a stack frame glows
    inside, then the result ribbon pops out of the slot — and

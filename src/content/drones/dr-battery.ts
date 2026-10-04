@@ -139,7 +139,7 @@ export const drBattery: BilingualConcept = {
     ar: "بطارية مركزية تنبض ثم تتفرع أربعة خطوط طاقة إلى المحركات مع قيمتي السعة والجهد تتحدثان فوقها",
     en: "A central battery pulses as four power lines branch to the motors, with live capacity and voltage values updating overhead",
   },
-  /* S303 — Law #3 as data: every mover in dr-battery-scene claims one
+  /* Law #3 as data: every mover in dr-battery-scene claims one
      of these ideas; gate-motion-map enforces the mapping both ways. */
   motionIdeas: [
     {

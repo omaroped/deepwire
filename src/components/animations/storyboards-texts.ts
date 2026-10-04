@@ -1,6 +1,6 @@
-/* Q5.4 (ADR-0015 D4): extracted from storyboards.tsx —
+/* (ADR-0015 D4): extracted from storyboards.tsx —
    Arabic truth + EN mirror live here; the component renders by reference.
-   Strings byte-identical to their pre-Q5.4 source (verbatim slices). */
+   Strings byte-identical to their source (verbatim slices). */
 /* storyboard labels are dynamic per concept (title/tagline) — these
    defaults carry the UI strings; the overlay injects the concept strings */
 export const NETWORKING_STORY_LABELS = {

@@ -1,9 +1,8 @@
 "use client";
 
 /* ============================================================
-   M77+/M85 — Lab surface (shell + lazy workbench)
-   Extracted from page.tsx so the WHOLE lab surface (LabShell +
-   framer + lab registry) lives behind one dynamic import — the
+   / — Lab surface (shell + lazy workbench)
+   Extracted from page.tsx so the WHOLE lab surface (LabShell + framer + lab registry) lives behind one dynamic import — the
    initial route never touches the lab stack.
    ============================================================ */
 

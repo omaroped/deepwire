@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M31.3 — ip-address ambient loop (480×270, pure SMIL, 12s)
+   Ip-address ambient loop (480×270, pure SMIL, 12s)
    Named elements (semantic-motion law):
    - BitRegister: the 32 bits of 192.168.1.10 (four octets)
    - SweepCursor: the read cursor walking the address bits

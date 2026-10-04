@@ -1,5 +1,5 @@
 /* ============================================================
-   M36 — NAT scene labels (bilingual contract)
+   NAT scene labels (bilingual contract)
    ============================================================ */
 
 export interface NatLabels {

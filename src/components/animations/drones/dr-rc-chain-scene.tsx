@@ -62,9 +62,8 @@ export function DrRcChainScene({ step, labels }: GuidedSceneProps) {
 /* ---------- Step 1: the full chain, hand to motor ---------- */
 
 function StepChain({ labels }: { labels: Record<string, string> }) {
-  /* P03-B1 — the whole diagram drops 56px and the callout note rises
-     to the top band: the note card (~136px tall when its two lines
-     wrap) used to be cut by the Tx glyph body and the first antenna
+  /* The whole diagram drops 56px and the callout note rises
+     to the top band: the note card (~136px tall when its two lines wrap) used to be cut by the Tx glyph body and the first antenna
      mast (VLM: callout clips the Tx · 6CH outline). New clearance:
      note bottom ≈244 vs antenna tip 256 / body top 280. */
   const escY = [241, 291, 341, 391];
@@ -79,7 +78,7 @@ function StepChain({ labels }: { labels: Record<string, string> }) {
       {/* station 2 — the air waves */}
       <AntennaGlyph x={250} y={302} radiating={false} />
       <AntennaGlyph x={368} y={302} radiating={false} flip />
-      {/* P03-B2: the radio waves were SMIL opacity 0.75;0.25;0.75
+      {/* The radio waves were SMIL opacity 0.75;0.25;0.75
           dur=(2.2+i·0.5)s — same stagger of periods on framer loops */}
       {[0, 1, 2].map((i) => (
         <motion.path

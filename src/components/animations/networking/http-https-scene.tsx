@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M43 — HTTP/HTTPS guided scene (960×540)
+   HTTP/HTTPS guided scene (960×540)
    1. the request — GET /weather + headers, browser LEFT,
       server right (per narration)
    2. the response — 200 OK, content-type, body streams

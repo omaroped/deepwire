@@ -1,9 +1,8 @@
 "use client";
 
 /* ============================================================
-   M36 — NAT ambient loop (480×270, pure SMIL, 12s)
-   The translation handoff: outbound, a private packet (cyan,
-   192.168.1.10) rides to the gate; EXACTLY on its arrival a
+   NAT ambient loop (480×270, pure SMIL, 12s)
+   The translation handoff: outbound, a private packet (cyan, 192.168.1.10) rides to the gate; EXACTLY on its arrival a
    public packet (amber, 203.0.113.7) departs toward the
    internet — the color swap at the gate IS the translation.
    Then the reply returns: public packet to the gate, private

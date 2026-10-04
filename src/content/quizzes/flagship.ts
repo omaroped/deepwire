@@ -1,6 +1,5 @@
 /* ============================================================
-   Quiz banks — flagship concepts (M31.5, M32.5, M41.5, M46.5,
-   M48.5, M61.5). 5 questions each, bilingual, teaching
+   Quiz banks — flagship concepts. 5 questions each, bilingual, teaching
    explanations.
    ============================================================ */
 

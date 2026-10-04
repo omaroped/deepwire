@@ -1,11 +1,10 @@
 "use client";
 
 /* ============================================================
-   M08.3 — rAF-driven player hook
+   RAF-driven player hook
    One requestAnimationFrame loop owns play/pause/seek/speed.
    Laws:
-   - Render-time adjustment for resets & step changes (never
-     setState-in-effect for derived state)
+   - Render-time adjustment for resets & step changes (never setState-in-effect for derived state)
    - Steps memoized internally so an unstable caller array can
      never crash the hook (C.5 infinite-loop lesson)
    ============================================================ */

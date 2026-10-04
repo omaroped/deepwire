@@ -1,13 +1,13 @@
 "use client";
 
 /* ============================================================
-   Q4.2 — Anchor: attach a label to a shape edge with
+   Anchor: attach a label to a shape edge with
    AUTOMATIC side choice.
 
    The label measures through the shared measurement layer
-   (fonts-ready re-run, M15); the side is picked by the pure
+   (fonts-ready re-run); the side is picked by the pure
    `pickAnchorSide` kernel: preferred order first, obstacles
-   disqualify, bounds clamp. Bidi law (R7.2) rides on MixedLbl,
+   disqualify, bounds clamp. Bidi law rides on MixedLbl,
    so the label may be Arabic prose with code-token islands.
 
    Physical anchoring per side:
@@ -40,8 +40,7 @@ export function Anchor({
   /** the shape to label (stage coordinates) */
   shape: Rect;
   label: string;
-  /** reading direction of the LABEL (R7.2 — the string decides in MixedLbl;
-   * this dir only biases the SIDE candidates) */
+  /** reading direction of the LABEL (— the string decides in MixedLbl; this dir only biases the SIDE candidates) */
   dir?: Dir;
   role?: SceneTextRole;
   gap?: number;
@@ -66,7 +65,7 @@ export function Anchor({
   const pick = pickAnchorSide(shape, labelSize, { gap, prefer, avoid: obstacles, bounds, dir });
   const r = pick.rect;
 
-  /* Q4.5 — dev overlay (?debug=layout): RED warning when the side
+  /* Dev overlay (?debug=layout): RED warning when the side
    * choice is suboptimal — the preferred side was not usable
    * (flipped) or every candidate collides (clearance < 0). */
   const firstPrefer = prefer && prefer.length > 0 ? prefer[0] : "bottom";

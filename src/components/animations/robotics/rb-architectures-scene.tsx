@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M60 / P01-AG03 — rb-architectures guided scene (960×540)
+   P01-AG03 — rb-architectures guided scene (960×540)
    1. where does the mind live? — the system across three places
    2. NOS — network style: three OSes, clear boundaries
    3. DOS — decentralized style: one logical OS, migrating process
@@ -10,7 +10,7 @@
 
    Motion laws (P01 sweep): NO SMIL in this file — every mover is
    a one-shot framer-motion tween that travels once and HOLDS at
-   its causal end state (D-022 guided quiescence); the audit probe
+   its causal end state (guided quiescence); the audit probe
    freezes each step at that rest pose deterministically.
    ============================================================ */
 

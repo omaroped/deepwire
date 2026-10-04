@@ -1,5 +1,5 @@
 /* ============================================================
-   M76 — AI tutor contracts (shared client/server)
+   AI tutor contracts (shared client/server)
    ============================================================ */
 
 export type TutorMode = "guided" | "loop";

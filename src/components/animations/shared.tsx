@@ -1,10 +1,10 @@
 "use client";
 
 /* ============================================================
-   M08.1 — Scene primitives toolkit (guided scenes, 960×540)
+   Scene primitives toolkit (guided scenes, 960×540)
    Laws enforced here:
    - Colors via CSS variables through style/className ONLY
-     (presentation-attribute var() silently fails — M02.1 pitfall)
+     (presentation-attribute var() silently fails — pitfall)
    - Labels horizontal, ≥14px, .svg-lbl per-glyph chain
    - Scene root is direction:ltr — geometry never mirrors,
      only label strings localize
@@ -20,9 +20,9 @@ import { useDeclareSize } from "./layout/Box";
 import { useFontsTick } from "./layout/measure";
 import { cardHeight, noteHeight, type LayerName } from "./layout/geometry";
 import { LayoutDebugOverlay } from "./layout/debug";
-/* Q3.4/Q3.5: SceneText + the Code family are the successor primitives —
+/* SceneText + the Code family are the successor primitives —
    re-exported so scenes keep a single import surface (../shared) while
-   the module stays under the Q8.2 size budget. */
+   the module stays under the size budget. */
 export { SceneText, Code, CodeTspan, MixedLbl, SceneParagraph } from "./scene-text";
 export { useMeasuredTextWidth } from "./scene-text";
 
@@ -73,7 +73,7 @@ export function glowClassOf(color: string): string {
   if (color.includes("amber")) return "dw-glow-amber";
   if (color.includes("violet")) return "dw-glow-violet";
   if (color.includes("accent") || color.includes("danger")) return "dw-glow-accent";
-  /* Q7.3 — course glow classes derive from the GENERATED course ids
+  /* Course glow classes derive from the GENERATED course ids
      (accent var names embed the course id: --mod-<id>); no course-id
      literals here. Classes live in globals.css as dw-glow-<courseId>. */
   for (const c of GENERATED_COURSES) if (color.includes(c.id)) return `dw-glow-${c.id}`;

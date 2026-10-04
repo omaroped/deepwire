@@ -1,5 +1,5 @@
 /* ============================================================
-   M59 — rb-scaling scene labels (bilingual contract)
+   Rb-scaling scene labels (bilingual contract)
    ============================================================ */
 
 export interface RbScalingLabels {

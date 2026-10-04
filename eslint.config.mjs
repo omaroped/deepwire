@@ -2,10 +2,11 @@ import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 import nextTypescript from "eslint-config-next/typescript";
 import noInlineBilingual from "./eslint-rules/no-inline-bilingual.mjs";
 import noArabicLiterals from "./eslint-rules/no-arabic-literals.mjs";
+import noZaiOutsideApi from "./eslint-rules/no-zai-outside-api.mjs";
 
 // ADR-0015 D4 — the literals-law plugin, defined once (flat config
 // forbids redefining a plugin key across config objects).
-const dw = { rules: { "no-inline-bilingual": noInlineBilingual, "no-arabic-literals": noArabicLiterals } };
+const dw = { rules: { "no-inline-bilingual": noInlineBilingual, "no-arabic-literals": noArabicLiterals, "no-zai-outside-api": noZaiOutsideApi } };
 import { dirname } from "path";
 import { fileURLToPath } from "url";
 
@@ -67,6 +68,17 @@ const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
   plugins: { dw },
   rules: {
     "dw/no-arabic-literals": "error",
+  },
+}, {
+  // Q9.4 — client-graph isolation: z-ai-web-dev-sdk is node-only and
+  // credentialed; it may be imported ONLY inside src/app/api/** (today
+  // the single tutor seam /api/explain). Two node-side tooling scripts
+  // are allowlisted inside the rule itself (they require() the SDK
+  // defensively and are never bundled by Next). The build-time proof of
+  // the invariant lives in docs/plan/tutor-provider.md.
+  plugins: { dw },
+  rules: {
+    "dw/no-zai-outside-api": "error",
   },
 }, {
   // S054 — resurrection tripwire: the S051–S056 diet removed these packages

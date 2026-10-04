@@ -1,5 +1,13 @@
 # DeepWire عربي — The 1,000-Step Master Program
 
+> ## 📍 ACTIVE-EXECUTION NOTE (OPT/Q board) — 2026-10-04 (Q10.2)
+> **ACTIVE EXECUTION NOW LIVES IN `docs/plan/OPTIMIZATION-10-WAVES.md` (10 waves) + `docs/plan/Q-PROGRESS.md` (Q-board); steps below are the historical plan — superseded where covered by Q/OPT rows.**
+> Supersession is declared at file level, deliberately NOT row-by-row across the 1,000 steps (invasive,
+> no information gain). Executor rule: before acting on any step below, check the Q-board and the
+> 10-waves plan; if a Q/OPT row covers the step's intent, that row WINS and the step reads as
+> **SUPERSEDED BY** it. The frozen ranges below stay frozen (R2.2) until the Q10.1 re-sequence
+> (`docs/plan/RESEQUENCE-PROPOSAL.md`) is approved by Omar.
+
 > ## ⚠️ FROZEN (Q-track) — 2026-09-23
 > **This plan is paused.** The binding plan is now `docs/quality/EXECUTION-PLAN.md` (Q-track);
 > binding rules are `docs/AGENT-RULES.md`; progress lives in `docs/plan/Q-PROGRESS.md`.

@@ -1,0 +1,2 @@
+tests/visual/.det-w1
+tests/visual/.det-w4

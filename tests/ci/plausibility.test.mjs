@@ -41,9 +41,11 @@ const CONTENT = (body) => `content:
 {
   const root = runCourse({ "content.yaml": CONTENT("{ paragraphs: ['المنفذ 99999 غير صالح'] }") }, "networking");
   const r = runGate(root);
-  r.code === 1 && /99999/.test(r.out) && /FAIL/.test(r.out)
-    ? ok("impossible port 99999 fails the gate")
-    : fail(`impossible port should fail (code=${r.code})`);
+  if (r.code === 1 && /99999/.test(r.out) && /FAIL/.test(r.out)) {
+    ok("impossible port 99999 fails the gate");
+  } else {
+    fail(`impossible port should fail (code=${r.code})`);
+  }
   fs.rmSync(root, { recursive: true, force: true });
 }
 
@@ -51,9 +53,11 @@ const CONTENT = (body) => `content:
 {
   const root = runCourse({ "content.yaml": CONTENT("{ paragraphs: ['جهد البطارية ٢٥ فولت'] }") });
   const r = runGate(root);
-  !/٢٥/.test(r.out) || /FAIL/.test(r.out)
-    ? ok("Arabic-Indic ٢٥ فول트 parses to 25 V and passes")
-    : fail("Arabic-Indic digits should parse (25 V is in voltage bounds)");
+  if (!/٢٥/.test(r.out) || /FAIL/.test(r.out)) {
+    ok("Arabic-Indic ٢٥ فول트 parses to 25 V and passes");
+  } else {
+    fail("Arabic-Indic digits should parse (25 V is in voltage bounds)");
+  }
   fs.rmSync(root, { recursive: true, force: true });
 }
 
@@ -61,9 +65,11 @@ const CONTENT = (body) => `content:
 {
   const root = runCourse({ "content.yaml": CONTENT("{ paragraphs: ['هناك 17 طريقة لتحسينه'] }") });
   const r = runGate(root);
-  r.code === 0 && /unattributed|conversation/.test(r.out)
-    ? ok("unattributed 17 warns without failing (conversation owed)")
-    : fail(`unattributed number should warn-not-fail (code=${r.code})`);
+  if (r.code === 0 && /unattributed|conversation/.test(r.out)) {
+    ok("unattributed 17 warns without failing (conversation owed)");
+  } else {
+    fail(`unattributed number should warn-not-fail (code=${r.code})`);
+  }
   fs.rmSync(root, { recursive: true, force: true });
 }
 
@@ -71,7 +77,11 @@ const CONTENT = (body) => `content:
 {
   const root = runCourse({ "content.yaml": CONTENT("{ paragraphs: ['هناك 17 طريقة لتحسينه'] }") });
   const r = runGate(root, ["--strict"]);
-  r.code === 1 ? ok("--strict fails on unattributed numbers") : fail("--strict should exit 1");
+  if (r.code === 1) {
+    ok("--strict fails on unattributed numbers");
+  } else {
+    fail("--strict should exit 1");
+  }
   fs.rmSync(root, { recursive: true, force: true });
 }
 
@@ -79,7 +89,11 @@ const CONTENT = (body) => `content:
 {
   const root = runCourse({ "content.yaml": CONTENT("{ paragraphs: ['بطارية 10000mAh بتصنيف 25C تعطي 10×25 أي 250A'] }") });
   const r = runGate(root);
-  r.code === 0 ? ok("factor 10 in 10×25 skipped; result 250A checked ok") : fail(`factor skip law (code=${r.code}): ${r.out.slice(0, 200)}`);
+  if (r.code === 0) {
+    ok("factor 10 in 10×25 skipped; result 250A checked ok");
+  } else {
+    fail(`factor skip law (code=${r.code}): ${r.out.slice(0, 200)}`);
+  }
   fs.rmSync(root, { recursive: true, force: true });
 }
 
@@ -87,7 +101,11 @@ const CONTENT = (body) => `content:
 {
   const root = runCourse({ "content.yaml": CONTENT("{ paragraphs: ['اعتمد المعيار عام 1984 ولا يزال'] }") });
   const r = runGate(root);
-  r.code === 0 ? ok("calendar year 1984 passes") : fail(`year law (code=${r.code})`);
+  if (r.code === 0) {
+    ok("calendar year 1984 passes");
+  } else {
+    fail(`year law (code=${r.code})`);
+  }
   fs.rmSync(root, { recursive: true, force: true });
 }
 
@@ -95,14 +113,22 @@ const CONTENT = (body) => `content:
 {
   const root = runCourse({ "content.yaml": CONTENT("{ paragraphs: ['يزن نحو 1500 غرام فقط'] }") });
   const r = runGate(root);
-  r.code === 0 ? ok("1500 غرام → 1.5 kg via unit multiplier passes") : fail(`grams multiplier law (code=${r.code}): ${r.out.slice(0, 200)}`);
+  if (r.code === 0) {
+    ok("1500 غرام → 1.5 kg via unit multiplier passes");
+  } else {
+    fail(`grams multiplier law (code=${r.code}): ${r.out.slice(0, 200)}`);
+  }
   fs.rmSync(root, { recursive: true, force: true });
 }
 
 /* 8 — real tree stays green (committed courses must never red-gate) */
 {
   const p = spawnSync("bun", [SCANNER], { cwd: REPO, encoding: "utf8", timeout: 120_000 });
-  p.status === 0 ? ok("real courses tree: 0 impossible numbers") : fail("real tree regressed — impossible value present");
+  if (p.status === 0) {
+    ok("real courses tree: 0 impossible numbers");
+  } else {
+    fail("real tree regressed — impossible value present");
+  }
 }
 
 console.log(failures === 0 ? "plausibility tests: PASS" : `plausibility tests: ${failures} FAILURES`);

@@ -1,7 +1,37 @@
-# line-ending law (S029): no CRLF churn, PNGs are binary
+# line-ending law (S029): no CRLF churn
 * text=auto eol=lf
-*.png binary
-*.jpg binary
-*.webp binary
-*.woff2 binary
+
+# ── Q9.1 LFS policy (W10-P10.1-A) — FORWARD FIX ONLY ────────────────────────
+# These attributes take effect when a matching file is NEXT committed.
+# Already-tracked files stay plain git until they are modified and committed
+# again — history is unchanged by this file alone (see docs/plan/repo-diet.md
+# §4 for semantics and §5 for the NEEDS-OMAR history-rewrite runbook).
+#
+# HARD REQUIREMENT: the committing machine MUST have git-lfs installed
+# (`git lfs install`); committing a matching binary without it FAILS with
+# "external filter 'git-lfs clean' failed". This sandbox has NO git-lfs:
+# from here, commit text files only. GitHub Actions runners ship git-lfs.
+*.png  filter=lfs diff=lfs merge=lfs -text
+*.jpg  filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.webp filter=lfs diff=lfs merge=lfs -text
+*.webm filter=lfs diff=lfs merge=lfs -text
+*.mp4  filter=lfs diff=lfs merge=lfs -text
+*.woff  filter=lfs diff=lfs merge=lfs -text
+*.woff2 filter=lfs diff=lfs merge=lfs -text
+*.pdf  filter=lfs diff=lfs merge=lfs -text
+
+# ADR-0003 exemption (decided W10-P10.1-A): visual goldens stay PLAIN GIT.
+# 2,232 files / ~125 MB sits under ADR-0003's revisit trigger (>150 MB or
+# >5,000 files); plain git keeps the visual gate hermetic and avoids burning
+# the LFS free tier (1 GB storage / 1 GB bandwidth per MONTH) on every CI
+# clone. LAST matching pattern wins, so this line overrides *.png above for
+# the goldens tree. If NEEDS-OMAR signs Q9.1 Option 1 (max diet — migrate
+# goldens too, repo-diet.md §5), DELETE this block and add `lfs: true` to
+# every actions/checkout step in .github/workflows/ci.yml.
+tests/visual/goldens/** -filter -diff -merge -text
+
+# never-LFS by policy: vendored single-version runtime assets already live in
+# public/pyodide + public/monaco (no pattern above matches .wasm/.zip/.js), so
+# deploys never touch LFS. Local databases are plain binary, never tracked.
 *.db binary

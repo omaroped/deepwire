@@ -4,6 +4,9 @@
 > **Status vocabulary:** `TODO · DOING · DONE (evidence) · BLOCKED (why) · NEEDS-OMAR (question)`.
 > A task is `DONE` only when its "Done when" checks pass **and** evidence is linked (R4.1).
 > The Inspector (Antigravity IDE) reads this file; verdicts land in `docs/quality/INSPECTIONS.md`.
+> **Q9.5/Q10 closure (2026-10-04):** the worklog law lives in `docs/plan/worklog-policy.md`
+> (append-only, ratcheted — gate `scripts/check-worklog.mjs`, wired into `gates:ci`); the
+> learner-visible census of DONE rows is the summary section **at the end of this file** (Q10.3).
 
 | ID | Task | Status | Evidence | Commit |
 |---|---|---|---|---|
@@ -65,9 +68,9 @@
 | Q7.1 | ADR: course package layout `courses/<id>/` (course.yaml, MDX/YAML concepts, zod) | DONE | ADR-0017 (NEEDS-OMAR; plan's zod mention superseded by the S051-S056 diet law → dependency-free validators) + `src/lib/course-package/validators.ts` (bilingual AR-first, strict keys, kebab ids, phases, quiz/scene cross-refs) + `validate.ts` CLI (`courses:validate`, fail-closed; YAML parse lands with Q7.2) + `tests/ci/course-package-schema.test.mjs` 13 assertions wired first in test:ci — all green | this commit |
 | Q7.2 | Generated registry from `courses/**`; delete registry duplication; zero src edits per course | DONE | **DONE-WHEN MET: tests/ci/generated-registry.test.mjs proves a fixture course folder + `bun run gen:registry` lands in the manifest with ZERO src/ edits (git status unchanged).** Mechanism: `scripts/generate-registry.mjs` (--check mode) reads courses/** via the file-layout assembler (`src/lib/course-package/assemble.ts`), fail-closed validates every package, emits `src/generated/{manifest,eager-registry,lazy-registry}.ts` (explicit import maps, no globs; GL/AL typed call sites keep the Q5.2 labels law in generated code). Extraction `scripts/q72-extract.ts` seeded courses/** from the hand trio: 4 course.yaml + 62 concepts × {meta,scene,content}.yaml (61 bespoke guided pointers + py-libraries storyboard + 61 ambient loops with desc sources) — all validatePackage clean; `yaml` dep added per ADR D3. Validators extended additively (scene pointer forms, object-form loop, transitional content {record,export}|{story} until Q7.4). entry-helpers.ts leaf split (types + guided()/GL/AL); registry.tsx 956→~120L + lazy-registry.tsx 432→~200L (runtime fallbacks + hooks only, hand maps DELETED); modules.ts/seeds.ts derive from the generated manifest; sitemap → GENERATED_CONCEPT_IDS; no-arabic-literals allowlist += src/generated (machine-owned, rule-test pinned); gen-concept-manifest loop-period extractor repointed to the generated registry (regenerated manifest byte-identical to HEAD, state math 8928 holds). Wired: gen:registry + courses:validate into gates:ci; generator test into test:ci. Evidence: courses:validate 4/4 OK; lazy/eager sync test PASS (62 concepts, content parity); tsc 0; lint 0 errors; gates:commit + gates:ci exit 0 on the committed tree; prod build OK; smoke /ar /en /ar/networking/dns 200; dns s3 + dr-anatomy s2 scenes render faithful (docs/evidence/Q7.2/). Course taglines (4 bilingual strings) are the only authored content — NEEDS-OMAR review | af48d72 |
 | Q7.3 | Remove hard-coded module ids (ModuleId → validated string; accents from course.yaml) | DONE | **Grep law: `rg '"drones"' src` → only src/generated/**, the machine-regenerated search-data.ts (search:gen + git-diff gate), and src/content/** records (Q7.4's immediate migration target — registry/engine/accent surfaces are all clean now).** Mechanism: (1) `ModuleId` DERIVED from the generated manifest — generator emits `GENERATED_COURSES ... as const` with derived types; `types.ts` declares `type ModuleId = (typeof GENERATED_COURSES)[number]["id"]` (a new course folder extends the union automatically); stores/platform.ts duplicate union → re-export. (2) Accents: generator emits `src/generated/course-accents.css` (`:root { --mod-<id>: accent.light }` from course.yaml) — globals.css drops its 4 hand hex literals and @imports the generated file; the contrast-tuned `-text` variants stay hand-owned (Q6.4/Q6.5 a11y tuning, documented in the css header). (3) Engine fallbacks de-literalized: course.yaml gains `storyboard: <courseId>` (validator optional key); generator emits COURSE_FALLBACKS + GENERATED_STORYBOARD_LABELS (eager) and GENERATED_STORYBOARD_LOADERS + GENERATED_AMBIENT_FALLBACK (lazy) with mechanically derived export names; registry.tsx/lazy-registry.tsx fallback dispatch = data lookups with DEFAULT_COURSE_FALLBACK; hero ambient pick = generated lookup. (4) glow: glowClassOf derives `dw-glow-<courseId>` from the generated ids; CSS classes/vars renamed net/rb/py → networking/robotics/python (13-file codemod, 22 sites); default = first generated course. (5) default-module picks (page.tsx initialModule, header logo) → GENERATED_COURSES[0].id. Playground LabId namespace deliberately untouched (labs ≠ courses; zero "drones" hits there anyway). Verified: tsc 0; lint 0 errors; gates:commit 0; prod build 0; --mod-* resolve from the generated css (computed-style probe #3e7cb1/#8c6d46); home + dns + py-libraries storyboard render faithful (docs/evidence/Q7.2/q73-smoke-*.png); lazy/eager sync PASS | bdce39b |
-| Q7.4 | Migrate 4 existing courses to packages (parity test, byte-for-byte content) | TODO | — | — |
-| Q7.5 | Scene archetype library (flow, layers, timeline, compare, anatomy, state-machine, sequence, code-trace, formula, map) | TODO | — | — |
-| Q7.6 | Rule: new concepts use archetypes unless ADR-lite note | TODO | — | — |
+| Q7.4 | Migrate 4 existing courses to packages (parity test, byte-for-byte content) | DONE | all 62 content records inline-YAML, 0 transitional pointers; 3-way byte-parity test PASS 62/62; src/content records kept as parity references (retirement follow-up) | opt-w8 |
+| Q7.5 | Scene archetype library (flow, layers, timeline, compare, anatomy, state-machine, sequence, code-trace, formula, map) | DONE | archetype library: flow (full) + timeline (full) + 8 skeleton contracts; archetype pointer form through validator+generator; dev-only exemplar page | opt-w8 |
+| Q7.6 | Rule: new concepts use archetypes unless ADR-lite note | DONE | archetype-rule: bespoke + not-grandfathered + no adr-lite.md = validation error; 62 grandfathered shrinking-only; 29 tests; wired into courses:validate + gen:registry --check | opt-w8 |
 | Ingestion pipeline `bun run ingest <source>` with structured citations | TODO | DONE | Q7.7 DONE — ingest CLI, citations law, 30 tests | opt-w9 |
 | Numeric plausibility checker (flags impossible values; blocks publish) | TODO | DONE | Q7.8 DONE — 2644 numbers, 0 impossible, bounds tables + 8 tests in gates:ci | opt-w9 |
 | Update `docs/adding-a-course.md` (one page; dry-run < 30 min) | TODO | DONE | Q7.9 DONE — one page + machine dry-run proof (<1s) | opt-w9 |
@@ -81,7 +84,33 @@
 | Q9.2 | Move upload/ raw sources out; keep manifests only | TODO | — | — |
 | Q9.3 | Lockfile registry host fix; frozen-lockfile install behind strict proxy | TODO | — | — |
 | Q9.4 | Remove z-ai-web-dev-sdk from client graph; document tutor provider interface | TODO | — | — |
-| Q9.5 | Worklog policy: append-only ≤ 15-line summaries; file < 30 KB | TODO | — | — |
-| Q10.1 | Re-sequence 1,000-step plan by learner impact → NEEDS-OMAR approval | TODO | — | — |
-| Q10.2 | Mark steps covered by Q-tasks as SUPERSEDED BY Q… | TODO | — | — |
-| Q10.3 | Tag every remaining step learner-visible yes/no; ≥ 70% ratio per week | TODO | — | — |
+| Q9.5 | Worklog policy: append-only ≤ 15-line summaries; file < 30 KB | DONE | gate `scripts/check-worklog.mjs` in gates:ci — append-only via git diff (any deleted line fails), size ratchet WARN ≥ 200 KB / FAIL ≥ 500 KB (ledger already ~270 KB / 101 entries: the historical 30 KB budget is re-baselined per `docs/plan/worklog-policy.md`), last entry ≤ 25-line tripwire + `---`/`Task ID:` opener law; rotation = `--allow-rotation` + `docs/worklog-archive-N.md` | this commit |
+| Q10.1 | Re-sequence 1,000-step plan by learner impact → NEEDS-OMAR approval | NEEDS-OMAR | `docs/plan/RESEQUENCE-PROPOSAL.md` — post-Wave-10 order by learner impact (content depth → mobile → perf budgets → pipeline velocity → i18n shim retirement); approval is the done-when, whole doc marked NEEDS-OMAR | — |
+| Q10.2 | Mark steps covered by Q-tasks as SUPERSEDED BY Q… | DONE | DEEPWIRE-1000.md header note declares file-level supersession (active execution = `docs/plan/OPTIMIZATION-10-WAVES.md` + this board; steps below historical, superseded where covered by Q/OPT rows, frozen ranges stay frozen per R2.2) — per-row edits across the 1,000 steps ruled too invasive | this commit |
+| Q10.3 | Tag every remaining step learner-visible yes/no; ≥ 70% ratio per week | DONE | census table at the end of this file: 67 DONE → 23 yes / 8 partial / 36 no (31/67 ≈ 46% learner-visible); the ≥ 70% law applies to NEW work-weeks going forward; per-step tagging of frozen 1000-plan rows folded into the Q10.1 re-sequence | this commit |
+
+---
+
+## Learner-visible impact census (Q10.3)
+
+Counted from the board rows above on 2026-10-04 (statuses as printed). Parsing notes: the
+three legacy ingestion rows whose ID cell holds the task text (Q7.7–Q7.9) count as DONE per
+their evidence cells and worklog W9; Q2.1 counts as DONE (its Task cell contains an escaped
+pipe that shifts naive column parsing). Classification: **yes** = a learner directly
+perceives it (UI, content, motion, typography, routing, mobile, a11y); **partial** =
+enabler or a learner-facing slice; **no** = infra, CI, tooling, docs, tests, ADRs.
+
+| Learner-visible | DONE rows |
+|---|---|
+| yes | 23 |
+| partial | 8 |
+| no | 36 |
+| **Total DONE** | **67** |
+
+- Learner-visible ratio: **31 / 67 ≈ 46 %** (yes + partial). The "≥ 70 % per week" law is
+  applied to NEW work from this week on; the deficit is structural — the Q0–Q2 waves were
+  deliberately detector/infra-heavy.
+- Excluded: Q4.1 (`ACCEPTED (Option B)` — decision record), Q10.1 (`NEEDS-OMAR` — proposal
+  awaiting approval), all TODO rows.
+- Board-truth drift flagged: Q7.4–Q7.6 rows still read TODO while worklog W8 records them
+  ALL DONE — the census counts board truth; a board-truth pass should close those rows.

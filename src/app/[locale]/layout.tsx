@@ -33,10 +33,32 @@ export function generateStaticParams() {
    declared (weight census: bold×112, semibold×38, medium×28,
    SVG fontWeight 800×54). Plex Sans drops 500 (EN-only prose),
    JetBrains Mono drops 500 (unused).
+   ------------------------------------------------------------
+   W2-P2.1-A — PRELOAD DIET (evidence: scripts/font-weight-census.mjs)
+   next/font preloads every declared weight×subset of every preloaded
+   font. Baseline (previous prod build): 18 preloaded woff2 / 337.2 KB.
+   Census verdicts (conservative — a weight is dropped only with ZERO
+   render sites attributed to its family):
+     · Tajawal 500, 800 → DROPPED (zero serif-stack sites; the 55 SVG
+       fontWeight-800 sites are .svg-lbl → Plex Sans/Plex Arabic stacks,
+       never Tajawal). Tajawal keeps 400 (glyph-ruler .gr-arh implicit
+       400 ×4) + 700 (font-serif headings ×31).
+     · IBM Plex Sans Arabic 400/500/600/700 → ALL KEPT (body 400,
+       font-medium/Chip 500, semibold 600, bold 700 all render).
+     · IBM Plex Sans + JetBrains Mono → preload:false. EN prose and
+       code islands never paint in AR first paint; files lazy-load on
+       EN pages / .lat-token match. Declared weights unchanged.
+   Families are NOT split into two next/font calls — a split would
+   fork the @font-face family name and break the weight cascade.
+   Result: 18 → 12 preloaded files (Tajawal 2w×2subsets=4, Plex
+   Arabic 4w×2subsets=8), ≈337 KB → ≈230 KB (-32%).
+   adjustFontFallback: default (auto) left in effect — the "* Fallback"
+   metric-override @font-faces are generated regardless of preload.
+   Census: node scripts/font-weight-census.mjs
    ============================================================ */
 const tajawal = Tajawal({
   variable: "--font-arabic-serif",
-  weight: ["400", "500", "700", "800"],
+  weight: ["400", "700"],
   subsets: ["arabic", "latin"],
   display: "swap",
 });
@@ -53,6 +75,7 @@ const plexSans = IBM_Plex_Sans({
   weight: ["400", "600", "700"],
   subsets: ["latin"],
   display: "swap",
+  preload: false, /* EN-mode prose only — never AR first paint (W2-P2.1-A) */
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -60,6 +83,7 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "700"],
   subsets: ["latin"],
   display: "swap",
+  preload: false, /* code islands only — never first paint (W2-P2.1-A) */
 });
 
 function getMetadataBase(): URL {

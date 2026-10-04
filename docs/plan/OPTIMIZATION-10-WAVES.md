@@ -209,5 +209,13 @@
 | wave | phase | status | commit |
 |---|---|---|---|
 | 1 | P1.1 | DONE — initial JS 789.6→202.9 KB gz (hero lazy ambient, tracker idle-defer, proxy migration, noindex hygiene) | 022f403 |
-| 1 | P1.2 | DONE — lint 0/0 (29→0), budgets ratchet `bun run budgets` wired into gates:full | this commit |
-| 2–10 | — | IN PROGRESS | — |
+| 1 | P1.2 | DONE | 8fcb5d7 |
+| 2 | P2.1+P2.2 | DONE — fonts 18→12 preloads / 337→230 KB; monaco 24→14 MB; og-image −29 % | fda3716 |
+| 3 | P3.1+P3.2 | DONE — S129 green (202.9 KB); HTML 97→69.5 KB; catalog ar/en split; selector fixes | 1c4f4f2 |
+| 4 | P4.1+P4.2 | DONE — Q8.3+Q8.4; dead-code sweep; budgets ratchet | c8cc5b7 |
+| 5 | P5.1+P5.2 | DONE — Q8.1 noImplicitAny + no-explicit-any; 13 findings → 0 | 4f7cb75 |
+| 6 | P6.1+P6.2 | DONE — Q8.2: shared/kit/labs/camera/timeline/quiz splits; file-size ratchet | ffa3447 |
+| 7 | P7.1+P7.2 | DONE — Q8.5+Q8.6: 9 test files, 401 assertions | 5eb2413 |
+| 8 | P8.1+P8.2 | DONE — Q7.4+Q7.5+Q7.6: 62/62 content YAML, archetypes, rule | 7d4abbc |
+| 9 | P9.1+P9.2 | DONE — Q7.7+Q7.8+Q7.9: ingest CLI, plausibility gate, authoring docs | 9948d8c |
+| 10 | P10.1+P10.2 | DONE — Q9.1–9.5+Q10.1–10.3: repo diet prep, host gate, SDK isolation, worklog gate, resequence proposal | 8534414 |

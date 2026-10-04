@@ -20,13 +20,18 @@ import {
   BatteryGlyph,
   ModeButton,
   Readout,
-  Rotor,
   DR_ACCENT,
   DR_EASE,
   DR_INTRO,
   DR_VISIBLE,
   type GuidedSceneProps,
 } from "./kit";
+/* W8-P8.1 reconcile — the Rotor import rides the SIBLING module, not the
+   kit barrel: the motion-map gate resolves capability through REGISTRY_FILES
+   (kit-rotor.tsx holds the body), and this scene's `brand-rotor:chemistry-choice`
+   claim was tombstoning purely because the barrel import was unresolvable.
+   Runtime behavior is identical (the barrel re-exports the same symbol). */
+import { Rotor } from "./kit-rotor";
 
 const VOLT: Record<CellCount, string> = { 3: seriesVoltageLabel(3), 4: seriesVoltageLabel(4), 6: seriesVoltageLabel(6) };
 

@@ -203,14 +203,17 @@ expect(
     return has(both, "mutually exclusive") && has(storyInline, "must not inline");
   })(),
 );
-expect("empty scene (pointer-less) rejected with the named guidance", has(validCourse({ scene: { concept: "test-concept" } }), "needs a bespoke or storyboard pointer"));
+expect("empty scene (pointer-less) rejected with the named guidance", has(validCourse({ scene: { concept: "test-concept" } }), "needs a bespoke, archetype or storyboard pointer"));
 expect("bespoke scene without guidedExport rejected", has(validCourse({ scene: { concept: "test-concept", bespoke: "s#X" } }), "needs guidedExport"));
 expect(
   "labels tree laws: labels without a bespoke scene rejected AND labels missing export rejected",
   (() => {
     const orphan = validCourse({ scene: { concept: "test-concept", steps: steps(), labels: { export: "L" } } });
     const noExport = validCourse({ scene: { concept: "test-concept", bespoke: "s#X", guidedExport: "X", labels: {} } });
-    return has(orphan, "labels pointer requires a bespoke scene") && has(noExport, 'scene.labels: missing key "export"');
+    /* Q7.5 reconcile — the labels law now accepts archetype scenes too
+       ("bespoke or archetype"); the orphan case (neither pointer) still
+       must be rejected, which is what this pin asserts. */
+    return has(orphan, "labels pointer requires a bespoke or archetype scene") && has(noExport, 'scene.labels: missing key "export"');
   })(),
 );
 expect("loop object form missing export rejected at its own path", has(validCourse({ scene: { concept: "test-concept", storyboard: "py-core", loop: { module: "loop-mod" } } }), 'scene.loop: missing key "export"'));

@@ -11,54 +11,45 @@
    Every check returns a named error string (empty = valid).
    ============================================================ */
 
-export const KEBAB = /^[a-z][a-z0-9-]*$/;
+/* ---------- shared primitives + Q7.4 runtime-half laws ----------
+ * Split out by the file-size ratchet (Q8.2) WITHOUT duplicating a law:
+ * the shape/grammar helpers live in validators-primitives.ts (leaf),
+ * the inline-content runtime-half laws (steps/loop/motionIdeas) in
+ * validators-runtime.ts — this file remains the ONLY public validator
+ * surface (the generator + tests import from here). */
+import {
+  KEBAB,
+  array_,
+  bilingual,
+  int,
+  isObj,
+  kebab,
+  shape,
+  str,
+  type Obj,
+} from "./validators-primitives";
+import { checkMotionIdeas, checkRecordSteps } from "./validators-runtime";
 
-type Obj = Record<string, unknown>;
+export { KEBAB };
 
-function isObj(x: unknown): x is Obj {
-  return typeof x === "object" && x !== null && !Array.isArray(x);
-}
-
-/** keys exactly = expected (strict objects, the unknown-key law).
- *  required keys must be present; optional keys must not be foreign. */
-function shape(where: string, o: unknown, keys: string[], errs: string[], optionalKeys: string[] = []): void {
-  if (!isObj(o)) {
-    errs.push(`${where}: expected object`);
-    return;
-  }
-  const known = [...keys, ...optionalKeys];
-  for (const k of Object.keys(o))
-    if (!known.includes(k)) errs.push(`${where}: unknown key "${k}"`);
-  for (const k of keys)
-    if (!(k in o)) errs.push(`${where}: missing key "${k}"`);
-}
-
-function str(where: string, v: unknown, errs: string[]): void {
-  if (typeof v !== "string" || v.length === 0) errs.push(`${where}: expected non-empty string`);
-}
-
-/** the AR-first bilingual law: both languages, always */
-function bilingual(where: string, v: unknown, errs: string[]): void {
-  shape(where, v, ["ar", "en"], errs);
-  if (isObj(v)) {
-    str(`${where}.ar`, v.ar, errs);
-    str(`${where}.en`, v.en, errs);
-  }
-}
-
-function kebab(where: string, v: unknown, errs: string[]): void {
-  if (typeof v !== "string" || !KEBAB.test(v)) errs.push(`${where}: expected kebab id (${KEBAB.source})`);
-}
-
-function int(where: string, v: unknown, min: number, max: number | null, errs: string[]): void {
-  if (typeof v !== "number" || !Number.isInteger(v) || v < min || (max !== null && v > max))
-    errs.push(`${where}: expected integer in [${min}, ${max ?? "∞"}]`);
-}
-
-function array_(where: string, v: unknown, min: number, max: number | null, errs: string[]): void {
-  if (!Array.isArray(v) || v.length < min || (max !== null && v.length > max))
-    errs.push(`${where}: expected array of length [${min}, ${max ?? "∞"}]`);
-}
+/** Q7.5 — the known scene-archetype vocabulary. Mirrors
+ * ARCHETYPE_IDS in src/components/animations/archetypes/common.tsx
+ * (kept as a literal here because the validator is dependency-free
+ * plain-node and must not import a client module). The registry
+ * generator derives the factory from the id and fails closed on
+ * anything not in its own copy — three short lists, one contract. */
+const ARCHETYPE_IDS = [
+  "flow",
+  "layers",
+  "timeline",
+  "compare",
+  "anatomy",
+  "state-machine",
+  "sequence",
+  "code-trace",
+  "formula",
+  "map",
+];
 
 /* ---------- course.yaml ---------- */
 
@@ -130,6 +121,13 @@ export function checkContent(lang: "ar" | "en", c: unknown, errs: string[]): voi
   }
 }
 
+/* ---------- Q7.4 — inline-content runtime halves ----------
+ * The laws live in validators-runtime.ts (imported above); the
+ * migrated content.yaml carries steps/loop/motionIdeas beside the
+ * { ar, en } body halves — optional at the schema level (future
+ * packages may still derive them), required by the registry
+ * generator when it assembles a runtime record. */
+
 export function checkQuiz(q: unknown, conceptId: string, errs: string[]): void {
   shape("quiz", q, ["concept", "questions"], errs);
   if (!isObj(q)) return;
@@ -167,35 +165,71 @@ export function checkScene(s: unknown, conceptId: string, errs: string[]): void 
    *   loop: bilingual | { module, export, desc? }  → object form carries
    *                                        the loop module pointer; desc
    *                                        is bilingual or { module, export }
+   *   archetype: <kebab-id>              → Q7.5 scene-archetype pointer
+   *                                        (the preferred form per the Q7.6
+   *                                        scene-choice rule; exclusive with
+   *                                        bespoke and storyboard; narration
+   *                                        steps/loop may ride along — Q7.5
+   *                                        finalizes the archetype contract)
    */
   shape(
     "scene",
     s,
     ["concept"],
     errs,
-    ["bespoke", "steps", "loop", "guidedExport", "labels", "storyboard"]
+    ["bespoke", "steps", "loop", "guidedExport", "labels", "storyboard", "archetype", "data"]
   );
   if (!isObj(s)) return;
   if (s.concept !== conceptId) errs.push(`scene.concept ≠ ${conceptId}`);
   const hasBespoke = s.bespoke !== undefined;
   const hasStory = s.storyboard !== undefined;
   const hasSteps = s.steps !== undefined;
+  const hasArchetype = s.archetype !== undefined;
   if (hasBespoke && hasStory) errs.push("scene: bespoke and storyboard pointers are mutually exclusive");
+  if (hasArchetype && hasBespoke) errs.push("scene: archetype and bespoke pointers are mutually exclusive");
+  if (hasArchetype && hasStory) errs.push("scene: archetype and storyboard pointers are mutually exclusive");
   if (hasStory && hasSteps) errs.push("scene: storyboard pointer must not inline storyboard steps");
   if (hasBespoke && hasSteps) errs.push("scene: bespoke scene must not inline storyboard steps");
-  if (!hasBespoke && !hasStory && !hasSteps) errs.push("scene: scene needs a bespoke or storyboard pointer, or inline steps");
+  if (!hasBespoke && !hasStory && !hasSteps && !hasArchetype)
+    errs.push("scene: scene needs a bespoke, archetype or storyboard pointer, or inline steps");
+  if (hasArchetype) {
+    kebab("scene.archetype", s.archetype, errs);
+    /* Q7.5 finalizes the archetype contract: the id must be a known
+     * archetype, the graph data pointer is required, labels (module +
+     * export) are required — there is no bespoke module to default
+     * to — and guidedExport must stay absent (the factory name is
+     * derived mechanically from the archetype id). Inline narration
+     * steps and the ambient loop MAY ride along (unchanged). */
+    if (typeof s.archetype === "string" && !ARCHETYPE_IDS.includes(s.archetype))
+      errs.push(`scene.archetype: unknown archetype "${s.archetype}" (known: ${ARCHETYPE_IDS.join(", ")})`);
+    if (s.data === undefined) errs.push("scene: archetype scene needs a data pointer (module + export)");
+    if (s.guidedExport !== undefined)
+      errs.push("scene: archetype scenes must not set guidedExport (the factory name derives from the archetype id)");
+  }
+  if (s.data !== undefined) {
+    if (!hasArchetype) errs.push("scene: data pointer requires an archetype scene");
+    shape("scene.data", s.data, ["module", "export"], errs);
+    if (isObj(s.data)) {
+      str("scene.data.module", s.data.module, errs);
+      str("scene.data.export", s.data.export, errs);
+    }
+  }
   if (hasBespoke) {
     str("scene.bespoke", s.bespoke, errs);
     if (s.guidedExport === undefined) errs.push("scene: bespoke scene needs guidedExport");
   }
   if (s.guidedExport !== undefined) str("scene.guidedExport", s.guidedExport, errs);
   if (s.labels !== undefined) {
-    if (!hasBespoke) errs.push("scene: labels pointer requires a bespoke scene");
+    if (!hasBespoke && !hasArchetype) errs.push("scene: labels pointer requires a bespoke or archetype scene");
     shape("scene.labels", s.labels, ["export"], errs, ["module"]);
     if (isObj(s.labels)) {
       str("scene.labels.export", s.labels.export, errs);
       if (s.labels.module !== undefined) str("scene.labels.module", s.labels.module, errs);
+      if (hasArchetype && s.labels.module === undefined)
+        errs.push("scene: archetype labels need module (no bespoke module to default to)");
     }
+  } else if (hasArchetype) {
+    errs.push("scene: archetype scene needs a labels pointer (module + export)");
   }
   if (hasStory) str("scene.storyboard", s.storyboard, errs);
   if (hasSteps) {
@@ -272,10 +306,17 @@ export function validatePackage(pkg: unknown): string[] {
         shape(`concept ${cid}.content`, content, ["story"], errs);
         str(`concept ${cid}.content.story`, content.story, errs);
       } else {
-        shape(`concept ${cid}.content`, content, ["ar", "en"], errs);
+        /* Q7.4 — inline target shape: { ar, en } body halves + the
+         * optional runtime halves (steps/loop/motionIdeas) added
+         * additively for the record migration. */
+        shape(`concept ${cid}.content`, content, ["ar", "en"], errs, ["steps", "loop", "motionIdeas"]);
         if (isObj(content)) {
           checkContent("ar", content.ar, errs);
           checkContent("en", content.en, errs);
+          if (content.steps !== undefined) checkRecordSteps(`concept ${cid}.content.steps`, content.steps, errs);
+          if (content.loop !== undefined) bilingual(`concept ${cid}.content.loop`, content.loop, errs);
+          if (content.motionIdeas !== undefined)
+            checkMotionIdeas(`concept ${cid}.content.motionIdeas`, content.motionIdeas, errs);
         }
       }
     } else {

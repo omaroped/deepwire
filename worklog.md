@@ -1802,3 +1802,16 @@ Work Log:
 
 Stage Summary:
 - Wave 7 DONE. Q-PROGRESS Q8.5/Q8.6 closed. Next: Wave 8 course packages completion (Q7.4+Q7.5+Q7.6)
+---
+Task ID: W8-P8.1
+Agent: Coder (main + 3 sub-agents)
+Task: OPTIMIZATION Wave 8 P8.1 — course packages completion (Q7.4+Q7.5+Q7.6)
+
+Work Log:
+- Q7.4: all 62 content records migrated to inline courses/** YAML (0 transitional pointers); 3-way byte-parity test (package == src/content record == YAML round-trip == generated registry) PASS 62/62; legacy meta.order drift pinned+documented; src/content records kept as parity references (retirement = follow-up, importers verified)
+- Q7.5: archetype library — flow (254L, full beat law) + timeline (164L, dual clock) implemented; 8 more skeleton contracts (layers/compare/anatomy/state-machine/sequence/code-trace/formula/map); archetype scene pointer form (archetype+data+labels) through validator+generator; dev-only proto exemplar page (noindex, AR+EN screenshot-able)
+- Q7.6: archetype-rule.ts — bespoke pointer + id not in scripts/archetype-grandfather.json (62, shrinking-only) + no adr-lite.md = validation error, wired into courses:validate + gen:registry --check (gates:ci critical path); 29 rule tests; docs/adding-a-concept.md
+- Parallel-agent convergence: Q7.5 finalized validators in place preserving Q7.6 wiring; Q7.4 content migration landed mid-flight of both
+
+Stage Summary:
+- Q7.4/Q7.5/Q7.6 ALL DONE. Next: P8.2 closure + Wave 9 ingestion pipeline (Q7.7-7.9)

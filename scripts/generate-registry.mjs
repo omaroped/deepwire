@@ -15,14 +15,20 @@
    with a DO-NOT-EDIT banner; --check fails CI when they drift).
 
    Scene/loop/desc pointers come from courses/<id>/concepts/<cid>/scene.yaml
-   (module paths relative to src/components/animations/). Content
-   records ride the transitional content.yaml record pointer until
-   Q7.4 migrates the bilingual records into the packages.
+   (module paths relative to src/components/animations/). Content comes
+   from content.yaml: since Q7.4 the inline bilingual form is the real
+   data source — the generator assembles the runtime record via
+   content-record.ts and emits ONE generated module per concept under
+   src/generated/content/<cid>.ts (same per-concept chunk shape the
+   transitional @/content imports had). The { record, export } pointer
+   stays supported for packages that have not migrated yet.
    ============================================================ */
 import fs from "node:fs";
 import path from "node:path";
 import { assembleAll } from "../src/lib/course-package/assemble";
 import { validatePackage } from "../src/lib/course-package/validators";
+import { recordFromPackage } from "../src/lib/course-package/content-record";
+import { GRANDFATHER_REL, collectArchetypeRuleErrors, loadGrandfatherSet } from "../src/lib/course-package/archetype-rule";
 
 const args = process.argv.slice(2);
 const flag = (name) => {
@@ -56,6 +62,31 @@ for (const [id, pkg] of packages) {
   }
 }
 
+/* ---------- Q7.6 scene-choice rule (archetypes first) ----------
+   Same ingestion, fail-closed: a NEW concept (id not in the
+   shrinking grandfather list) may only carry a bespoke scene
+   pointer with an ADR-lite escape hatch. Missing allowlist file
+   = stop. See src/lib/course-package/archetype-rule.ts and
+   docs/adding-a-concept.md. */
+const grandfather = loadGrandfatherSet();
+if (!grandfather.ok) {
+  console.error(`gen:registry — archetype rule: ${GRANDFATHER_REL} missing at ${grandfather.missingPath} — restore it (see docs/adding-a-concept.md); failing closed.`);
+  process.exit(1);
+}
+for (const [id, pkg] of packages) {
+  const ruleErrs = collectArchetypeRuleErrors({
+    courseDir: path.join(ROOT, id),
+    courseId: id,
+    concepts: pkg.concepts,
+    grandfathered: grandfather.set,
+  });
+  if (ruleErrs.length) {
+    console.error(`gen:registry — package ${id} fails the Q7.6 scene-choice rule:`);
+    for (const e of ruleErrs.slice(0, 10)) console.error(`  ✗ ${e}`);
+    process.exit(1);
+  }
+}
+
 /* ---------- course fallbacks (shared storyboard + module ambient) ----------
    A course declares `storyboard: <courseId>` in course.yaml to opt into the
    engine-level fallback scene/ambient pair; export names derive mechanically
@@ -63,13 +94,39 @@ for (const [id, pkg] of packages) {
    without one inherit the DEFAULT (first storyboard course) until Q7.5. */
 const cap = (id) => id.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join("");
 
+/* ---------- Q7.5 — scene archetypes ----------
+   A scene.yaml may point at a reusable archetype instead of a bespoke
+   module:
+     archetype: flow          (one of these ids — fail-closed here AND in
+                               src/lib/course-package/validators.ts, which
+                               mirrors this list; keep the two in sync)
+     data:    { module, export }   graph module (locale-neutral geometry)
+     labels:  { module, export }   bilingual labels tree
+   The factory name derives MECHANICALLY from the id:
+     flow -> makeFlowScene, state-machine -> makeStateMachineScene
+   (module archetypes/<id>, export make<Cap>Scene), and the course accent
+   + DWG code ride an ArchetypeTheme literal. */
+const ARCHETYPE_IDS = new Set([
+  "flow",
+  "layers",
+  "timeline",
+  "compare",
+  "anatomy",
+  "state-machine",
+  "sequence",
+  "code-trace",
+  "formula",
+  "map",
+]);
+
 /* ---------- flatten concepts in canonical phase order ---------- */
-const courses = [...packages.entries()].map(([dirId, pkg]) => ({ dirId, ...pkg }));
+const courses = [...packages.entries()].map(([dirId, pkg]) => ({ dirId, ...pkg, courseMeta: pkg.course }));
 courses.sort((a, b) => a.course.order - b.course.order);
 const storyboardCourses = courses.filter((c) => c.course.storyboard);
 const concepts = courses.flatMap((c) =>
   c.concepts.map((raw) => ({
     course: c.course.id,
+    courseMeta: c.courseMeta,
     meta: raw.meta,
     scene: raw.scene,
     content: raw.content,
@@ -80,9 +137,27 @@ const concepts = courses.flatMap((c) =>
 function animPath(rel) {
   return `${ANIM}/${rel}`;
 }
-function sceneImports(cid, scene) {
+const camelIdent = (id) => id.split("-").map((w, i) => (i === 0 ? w : w[0].toUpperCase() + w.slice(1))).join("");
+function sceneImports(cid, scene, course) {
   /* returns { eagerImports[], eagerBody[], lazyImports[], lazyBody[] } */
   const out = { eagerImports: [], eagerBody: [], lazyImports: [], lazyBody: [] };
+  if (scene.archetype) {
+    if (!ARCHETYPE_IDS.has(scene.archetype)) {
+      console.error(`gen:registry — concept ${cid}: unknown archetype "${scene.archetype}"`);
+      process.exit(1);
+    }
+    const factory = `make${cap(scene.archetype)}Scene`;
+    const archMod = animPath(`archetypes/${scene.archetype}`);
+    const dataMod = animPath(scene.data.module);
+    const labelsMod = animPath(scene.labels.module);
+    const theme = `{ accentVar: "var(--mod-${course})", dwg: "DWG ${course.toUpperCase()} · ${scene.archetype.toUpperCase()}" }`;
+    out.eagerImports.push(`import { ${factory} } from "${archMod}";`);
+    out.eagerImports.push(`import { ${scene.data.export} } from "${dataMod}";`);
+    out.eagerImports.push(`import { ${scene.labels.export} } from "${labelsMod}";`);
+    out.lazyBody.push(
+      `${JSON.stringify(cid)}: GL(() => Promise.all([import("${archMod}"), import("${dataMod}"), import("${labelsMod}")]).then(([a, d, l]) => ({ Scene: a.${factory}(d.${scene.data.export}, ${theme}), labels: l.${scene.labels.export} }))),`
+    );
+  }
   if (scene.bespoke) {
     const sceneMod = animPath(scene.bespoke);
     const labels = scene.labels ?? {};
@@ -115,6 +190,7 @@ function sceneImports(cid, scene) {
 
 /* ---------- build the three files ---------- */
 const bespokeIds = [];
+const contentModules = [];
 const manifestConcepts = [];
 const eagerSceneEntries = [];
 const eagerAmbientEntries = [];
@@ -127,9 +203,19 @@ const lazyImports = new Set();
 
 for (const c of concepts) {
   const cid = c.meta.id;
-  const { eagerImports: ei, eagerBody: eb, lazyImports: li, lazyBody: lb } = sceneImports(cid, c.scene);
+  const { eagerImports: ei, eagerBody: eb, lazyImports: li, lazyBody: lb } = sceneImports(cid, c.scene, c.course.id);
   for (const l of ei) eagerImports.add(l);
   for (const l of li) lazyImports.add(l);
+  if (c.scene.archetype) {
+    /* Q7.5 — archetype scenes are guided scenes (bespoke = true): the
+       factory binds the graph + course theme, guided() checks the labels. */
+    bespokeIds.push(cid);
+    const factory = `make${cap(c.scene.archetype)}Scene`;
+    const theme = `{ accentVar: "var(--mod-${c.course.id})", dwg: "DWG ${c.course.id.toUpperCase()} · ${c.scene.archetype.toUpperCase()}" }`;
+    eagerSceneEntries.push(
+      `  ${JSON.stringify(cid)}: guided(${factory}(${c.scene.data.export}, ${theme}), ${(c.scene.labels ?? {}).export ?? ""}),`
+    );
+  }
   if (c.scene.bespoke) {
     bespokeIds.push(cid);
     eagerSceneEntries.push(
@@ -146,14 +232,32 @@ for (const c of concepts) {
   lazyGuidedEntries.push(...lb.filter((l) => l.includes(": GL(")));
   lazyAmbientEntries.push(...lb.filter((l) => l.includes(": AL(")));
 
-  /* content record (transitional pointer until Q7.4) */
-  const recIdent = c.content.export;
-  eagerImports.add(`import { ${recIdent} } from "@/content/${c.content.record.replace(/^content\//, "")}";`);
-  eagerContentEntries.push(`  ${JSON.stringify(cid)}: ${recIdent},`);
-  lazyImports.add(`import { ${recIdent} } from "@/content/${c.content.record.replace(/^content\//, "")}";`);
-  lazyContentEntries.push(
-    `  ${JSON.stringify(cid)}: () => import("@/content/${c.content.record.replace(/^content\//, "")}").then((m) => m.${recIdent}),`
-  );
+  /* content: Q7.4 inline form → assemble + emit a per-concept generated
+     module; the transitional { record, export } pointer stays supported. */
+  if (c.content.ar !== undefined || c.content.en !== undefined) {
+    let record;
+    try {
+      record = recordFromPackage(c.courseMeta, { meta: c.meta, content: c.content });
+    } catch (e) {
+      console.error(`gen:registry — concept ${cid}: inline content cannot assemble a runtime record:\n  ✗ ${e.message}`);
+      process.exit(1);
+    }
+    const ident = camelIdent(cid);
+    contentModules.push({ cid, ident, record });
+    eagerImports.add(`import { ${ident} } from "./content/${cid}";`);
+    eagerContentEntries.push(`  ${JSON.stringify(cid)}: ${ident},`);
+    lazyContentEntries.push(
+      `  ${JSON.stringify(cid)}: () => import("./content/${cid}").then((m) => m.${ident}),`
+    );
+  } else {
+    const recIdent = c.content.export;
+    eagerImports.add(`import { ${recIdent} } from "@/content/${c.content.record.replace(/^content\//, "")}";`);
+    eagerContentEntries.push(`  ${JSON.stringify(cid)}: ${recIdent},`);
+    lazyImports.add(`import { ${recIdent} } from "@/content/${c.content.record.replace(/^content\//, "")}";`);
+    lazyContentEntries.push(
+      `  ${JSON.stringify(cid)}: () => import("@/content/${c.content.record.replace(/^content\//, "")}").then((m) => m.${recIdent}),`
+    );
+  }
 
   manifestConcepts.push({
     id: cid,
@@ -337,6 +441,22 @@ const files = [
   ["course-accents.css", accentsCss],
 ];
 
+/* ---------- Q7.4 per-concept content modules (src/generated/content/) ----------
+   One generated file per concept carrying inline content: the assembled
+   runtime record as JSON (valid TS), typed against BilingualConcept. The
+   eager registry imports them statically (audit probe), the lazy registry
+   through import() — preserving the one-chunk-per-concept shape the
+   transitional @/content record imports had. */
+const contentModuleTs = (m) =>
+  `${BANNER}/* Assembled runtime record for concept ${m.cid} — emitted verbatim from
+ * courses/** content.yaml via content-record.ts (ADR-0017 D5). DO NOT EDIT. */
+import type { BilingualConcept } from "@/content/types";
+
+export const ${m.ident}: BilingualConcept = ${JSON.stringify(m.record, null, 2)};
+`;
+const CONTENT_DIR = path.join(OUT, "content");
+const contentFiles = contentModules.map((m) => [`${m.cid}.ts`, contentModuleTs(m)]);
+
 if (CHECK) {
   let stale = false;
   for (const [name, content] of files) {
@@ -347,11 +467,34 @@ if (CHECK) {
       console.error(`gen:registry --check — STALE: src/generated/${name} (regenerate with: bun run gen:registry)`);
     }
   }
+  for (const [name, content] of contentFiles) {
+    const p = path.join(CONTENT_DIR, name);
+    const current = fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "";
+    if (current !== content) {
+      stale = true;
+      console.error(`gen:registry --check — STALE: src/generated/content/${name} (regenerate with: bun run gen:registry)`);
+    }
+  }
+  /* orphan detection: everything in src/generated/content must be an
+     expected emission — a concept removed from the packages must not
+     leave its content module behind */
+  if (fs.existsSync(CONTENT_DIR)) {
+    const expected = new Set(contentFiles.map(([n]) => n));
+    for (const f of fs.readdirSync(CONTENT_DIR)) {
+      if (!expected.has(f)) {
+        stale = true;
+        console.error(`gen:registry --check — ORPHAN: src/generated/content/${f} (not an expected emission — regenerate)`);
+      }
+    }
+  }
   if (stale) process.exit(1);
-  console.log(`gen:registry --check — fresh (${packages.size} courses, ${concepts.length} concepts, ${bespokeIds.length} bespoke)`);
+  console.log(`gen:registry --check — fresh (${packages.size} courses, ${concepts.length} concepts, ${bespokeIds.length} bespoke, ${contentModules.length} generated content modules, archetype rule OK: ${grandfather.set.size} grandfathered)`);
   process.exit(0);
 }
 
 fs.mkdirSync(OUT, { recursive: true });
 for (const [name, content] of files) fs.writeFileSync(path.join(OUT, name), content);
-console.log(`gen:registry — emitted ${files.length} files (${packages.size} courses, ${concepts.length} concepts, ${bespokeIds.length} bespoke scenes)`);
+fs.rmSync(CONTENT_DIR, { recursive: true, force: true });
+fs.mkdirSync(CONTENT_DIR, { recursive: true });
+for (const [name, content] of contentFiles) fs.writeFileSync(path.join(CONTENT_DIR, name), content);
+console.log(`gen:registry — emitted ${files.length + contentFiles.length} files (${packages.size} courses, ${concepts.length} concepts, ${bespokeIds.length} bespoke scenes, ${contentModules.length} content modules, archetype rule OK: ${grandfather.set.size} grandfathered)`);

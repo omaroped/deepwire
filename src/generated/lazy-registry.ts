@@ -73,68 +73,6 @@ import { ROUTER_SWITCH_LOOP_LABELS } from "@/components/animations/ambient/netwo
 import { SUBNETTING_LOOP_LABELS } from "@/components/animations/ambient/networking/subnetting-loop-texts";
 import { TLS_LOOP_LABELS } from "@/components/animations/ambient/networking/tls-loop-texts";
 import { VPN_LOOP_LABELS } from "@/components/animations/ambient/networking/vpn-loop-texts";
-import { dhcp } from "@/content/networking/dhcp";
-import { dns } from "@/content/networking/dns";
-import { drAnatomy } from "@/content/drones/dr-anatomy";
-import { drBattery } from "@/content/drones/dr-battery";
-import { drBrushless } from "@/content/drones/dr-brushless";
-import { drBuildToFly } from "@/content/drones/dr-build-to-fly";
-import { drControlModes } from "@/content/drones/dr-control-modes";
-import { drEscPwm } from "@/content/drones/dr-esc-pwm";
-import { drFlightController } from "@/content/drones/dr-flight-controller";
-import { drFlightTime } from "@/content/drones/dr-flight-time";
-import { drFourForces } from "@/content/drones/dr-four-forces";
-import { drGcs } from "@/content/drones/dr-gcs";
-import { drPowerGrid } from "@/content/drones/dr-power-grid";
-import { drPropulsionChoice } from "@/content/drones/dr-propulsion-choice";
-import { drQuadDynamics } from "@/content/drones/dr-quad-dynamics";
-import { drRadioLink } from "@/content/drones/dr-radio-link";
-import { drRcChain } from "@/content/drones/dr-rc-chain";
-import { drSkyConditions } from "@/content/drones/dr-sky-conditions";
-import { drTypes } from "@/content/drones/dr-types";
-import { firewall } from "@/content/networking/firewall";
-import { httpHttps } from "@/content/networking/http-https";
-import { ipAddress } from "@/content/networking/ip-address";
-import { macAddress } from "@/content/networking/mac-address";
-import { nat } from "@/content/networking/nat";
-import { osi } from "@/content/networking/osi";
-import { packets } from "@/content/networking/packets";
-import { ports } from "@/content/networking/ports";
-import { pyConditions } from "@/content/python/py-conditions";
-import { pyDicts } from "@/content/python/py-dicts";
-import { pyExceptions } from "@/content/python/py-exceptions";
-import { pyFiles } from "@/content/python/py-files";
-import { pyFunctions } from "@/content/python/py-functions";
-import { pyLibraries } from "@/content/python/py-libraries";
-import { pyLists } from "@/content/python/py-lists";
-import { pyLoops } from "@/content/python/py-loops";
-import { pyModules } from "@/content/python/py-modules";
-import { pyOop } from "@/content/python/py-oop";
-import { pyOperators } from "@/content/python/py-operators";
-import { pySets } from "@/content/python/py-sets";
-import { pyTuples } from "@/content/python/py-tuples";
-import { pyTypes } from "@/content/python/py-types";
-import { pyVariables } from "@/content/python/py-variables";
-import { rbArchitectures } from "@/content/robotics/rb-architectures";
-import { rbCognition } from "@/content/robotics/rb-cognition";
-import { rbDistributed } from "@/content/robotics/rb-distributed";
-import { rbIndustrial } from "@/content/robotics/rb-industrial";
-import { rbLaws } from "@/content/robotics/rb-laws";
-import { rbLocalization } from "@/content/robotics/rb-localization";
-import { rbMiddleware } from "@/content/robotics/rb-middleware";
-import { rbOrigins } from "@/content/robotics/rb-origins";
-import { rbPerception } from "@/content/robotics/rb-perception";
-import { rbQuestions } from "@/content/robotics/rb-questions";
-import { rbScaling } from "@/content/robotics/rb-scaling";
-import { rbSeeThinkAct } from "@/content/robotics/rb-see-think-act";
-import { rbService } from "@/content/robotics/rb-service";
-import { rbTimeline } from "@/content/robotics/rb-timeline";
-import { rbTransparency } from "@/content/robotics/rb-transparency";
-import { routerSwitch } from "@/content/networking/router-switch";
-import { subnetting } from "@/content/networking/subnetting";
-import { tcpUdp } from "@/content/networking/tcp-udp";
-import { tls } from "@/content/networking/tls";
-import { vpn } from "@/content/networking/vpn";
 
 export const GENERATED_GUIDED_LOADERS: Record<string, GuidedLoader> = {
 "ip-address": GL(() => Promise.all([import("@/components/animations/networking/ip-address-scene"), import("@/components/animations/networking/ip-address-labels")]).then(([s, l]) => ({ Scene: s.IpAddressScene, labels: l.IP_ADDRESS_SCENE_LABELS }))),
@@ -267,68 +205,68 @@ export const GENERATED_AMBIENT_LOADERS: Record<string, AmbientLoader> = {
 export type ContentLoader = () => Promise<BilingualConcept>;
 
 export const GENERATED_CONTENT_LOADERS: Record<string, ContentLoader> = {
-  "ip-address": () => import("@/content/networking/ip-address").then((m) => m.ipAddress),
-  "dns": () => import("@/content/networking/dns").then((m) => m.dns),
-  "ports": () => import("@/content/networking/ports").then((m) => m.ports),
-  "mac-address": () => import("@/content/networking/mac-address").then((m) => m.macAddress),
-  "packets": () => import("@/content/networking/packets").then((m) => m.packets),
-  "nat": () => import("@/content/networking/nat").then((m) => m.nat),
-  "dhcp": () => import("@/content/networking/dhcp").then((m) => m.dhcp),
-  "osi": () => import("@/content/networking/osi").then((m) => m.osi),
-  "subnetting": () => import("@/content/networking/subnetting").then((m) => m.subnetting),
-  "router-switch": () => import("@/content/networking/router-switch").then((m) => m.routerSwitch),
-  "tcp-udp": () => import("@/content/networking/tcp-udp").then((m) => m.tcpUdp),
-  "http-https": () => import("@/content/networking/http-https").then((m) => m.httpHttps),
-  "tls": () => import("@/content/networking/tls").then((m) => m.tls),
-  "firewall": () => import("@/content/networking/firewall").then((m) => m.firewall),
-  "vpn": () => import("@/content/networking/vpn").then((m) => m.vpn),
-  "rb-origins": () => import("@/content/robotics/rb-origins").then((m) => m.rbOrigins),
-  "rb-laws": () => import("@/content/robotics/rb-laws").then((m) => m.rbLaws),
-  "rb-industrial": () => import("@/content/robotics/rb-industrial").then((m) => m.rbIndustrial),
-  "rb-timeline": () => import("@/content/robotics/rb-timeline").then((m) => m.rbTimeline),
-  "rb-service": () => import("@/content/robotics/rb-service").then((m) => m.rbService),
-  "rb-questions": () => import("@/content/robotics/rb-questions").then((m) => m.rbQuestions),
-  "rb-see-think-act": () => import("@/content/robotics/rb-see-think-act").then((m) => m.rbSeeThinkAct),
-  "rb-perception": () => import("@/content/robotics/rb-perception").then((m) => m.rbPerception),
-  "rb-localization": () => import("@/content/robotics/rb-localization").then((m) => m.rbLocalization),
-  "rb-cognition": () => import("@/content/robotics/rb-cognition").then((m) => m.rbCognition),
-  "rb-middleware": () => import("@/content/robotics/rb-middleware").then((m) => m.rbMiddleware),
-  "rb-distributed": () => import("@/content/robotics/rb-distributed").then((m) => m.rbDistributed),
-  "rb-transparency": () => import("@/content/robotics/rb-transparency").then((m) => m.rbTransparency),
-  "rb-scaling": () => import("@/content/robotics/rb-scaling").then((m) => m.rbScaling),
-  "rb-architectures": () => import("@/content/robotics/rb-architectures").then((m) => m.rbArchitectures),
-  "py-variables": () => import("@/content/python/py-variables").then((m) => m.pyVariables),
-  "py-types": () => import("@/content/python/py-types").then((m) => m.pyTypes),
-  "py-operators": () => import("@/content/python/py-operators").then((m) => m.pyOperators),
-  "py-conditions": () => import("@/content/python/py-conditions").then((m) => m.pyConditions),
-  "py-loops": () => import("@/content/python/py-loops").then((m) => m.pyLoops),
-  "py-functions": () => import("@/content/python/py-functions").then((m) => m.pyFunctions),
-  "py-lists": () => import("@/content/python/py-lists").then((m) => m.pyLists),
-  "py-dicts": () => import("@/content/python/py-dicts").then((m) => m.pyDicts),
-  "py-sets": () => import("@/content/python/py-sets").then((m) => m.pySets),
-  "py-tuples": () => import("@/content/python/py-tuples").then((m) => m.pyTuples),
-  "py-oop": () => import("@/content/python/py-oop").then((m) => m.pyOop),
-  "py-modules": () => import("@/content/python/py-modules").then((m) => m.pyModules),
-  "py-files": () => import("@/content/python/py-files").then((m) => m.pyFiles),
-  "py-exceptions": () => import("@/content/python/py-exceptions").then((m) => m.pyExceptions),
-  "py-libraries": () => import("@/content/python/py-libraries").then((m) => m.pyLibraries),
-  "dr-anatomy": () => import("@/content/drones/dr-anatomy").then((m) => m.drAnatomy),
-  "dr-types": () => import("@/content/drones/dr-types").then((m) => m.drTypes),
-  "dr-quad-dynamics": () => import("@/content/drones/dr-quad-dynamics").then((m) => m.drQuadDynamics),
-  "dr-four-forces": () => import("@/content/drones/dr-four-forces").then((m) => m.drFourForces),
-  "dr-sky-conditions": () => import("@/content/drones/dr-sky-conditions").then((m) => m.drSkyConditions),
-  "dr-brushless": () => import("@/content/drones/dr-brushless").then((m) => m.drBrushless),
-  "dr-esc-pwm": () => import("@/content/drones/dr-esc-pwm").then((m) => m.drEscPwm),
-  "dr-propulsion-choice": () => import("@/content/drones/dr-propulsion-choice").then((m) => m.drPropulsionChoice),
-  "dr-battery": () => import("@/content/drones/dr-battery").then((m) => m.drBattery),
-  "dr-flight-time": () => import("@/content/drones/dr-flight-time").then((m) => m.drFlightTime),
-  "dr-power-grid": () => import("@/content/drones/dr-power-grid").then((m) => m.drPowerGrid),
-  "dr-flight-controller": () => import("@/content/drones/dr-flight-controller").then((m) => m.drFlightController),
-  "dr-rc-chain": () => import("@/content/drones/dr-rc-chain").then((m) => m.drRcChain),
-  "dr-control-modes": () => import("@/content/drones/dr-control-modes").then((m) => m.drControlModes),
-  "dr-radio-link": () => import("@/content/drones/dr-radio-link").then((m) => m.drRadioLink),
-  "dr-gcs": () => import("@/content/drones/dr-gcs").then((m) => m.drGcs),
-  "dr-build-to-fly": () => import("@/content/drones/dr-build-to-fly").then((m) => m.drBuildToFly),
+  "ip-address": () => import("./content/ip-address").then((m) => m.ipAddress),
+  "dns": () => import("./content/dns").then((m) => m.dns),
+  "ports": () => import("./content/ports").then((m) => m.ports),
+  "mac-address": () => import("./content/mac-address").then((m) => m.macAddress),
+  "packets": () => import("./content/packets").then((m) => m.packets),
+  "nat": () => import("./content/nat").then((m) => m.nat),
+  "dhcp": () => import("./content/dhcp").then((m) => m.dhcp),
+  "osi": () => import("./content/osi").then((m) => m.osi),
+  "subnetting": () => import("./content/subnetting").then((m) => m.subnetting),
+  "router-switch": () => import("./content/router-switch").then((m) => m.routerSwitch),
+  "tcp-udp": () => import("./content/tcp-udp").then((m) => m.tcpUdp),
+  "http-https": () => import("./content/http-https").then((m) => m.httpHttps),
+  "tls": () => import("./content/tls").then((m) => m.tls),
+  "firewall": () => import("./content/firewall").then((m) => m.firewall),
+  "vpn": () => import("./content/vpn").then((m) => m.vpn),
+  "rb-origins": () => import("./content/rb-origins").then((m) => m.rbOrigins),
+  "rb-laws": () => import("./content/rb-laws").then((m) => m.rbLaws),
+  "rb-industrial": () => import("./content/rb-industrial").then((m) => m.rbIndustrial),
+  "rb-timeline": () => import("./content/rb-timeline").then((m) => m.rbTimeline),
+  "rb-service": () => import("./content/rb-service").then((m) => m.rbService),
+  "rb-questions": () => import("./content/rb-questions").then((m) => m.rbQuestions),
+  "rb-see-think-act": () => import("./content/rb-see-think-act").then((m) => m.rbSeeThinkAct),
+  "rb-perception": () => import("./content/rb-perception").then((m) => m.rbPerception),
+  "rb-localization": () => import("./content/rb-localization").then((m) => m.rbLocalization),
+  "rb-cognition": () => import("./content/rb-cognition").then((m) => m.rbCognition),
+  "rb-middleware": () => import("./content/rb-middleware").then((m) => m.rbMiddleware),
+  "rb-distributed": () => import("./content/rb-distributed").then((m) => m.rbDistributed),
+  "rb-transparency": () => import("./content/rb-transparency").then((m) => m.rbTransparency),
+  "rb-scaling": () => import("./content/rb-scaling").then((m) => m.rbScaling),
+  "rb-architectures": () => import("./content/rb-architectures").then((m) => m.rbArchitectures),
+  "py-variables": () => import("./content/py-variables").then((m) => m.pyVariables),
+  "py-types": () => import("./content/py-types").then((m) => m.pyTypes),
+  "py-operators": () => import("./content/py-operators").then((m) => m.pyOperators),
+  "py-conditions": () => import("./content/py-conditions").then((m) => m.pyConditions),
+  "py-loops": () => import("./content/py-loops").then((m) => m.pyLoops),
+  "py-functions": () => import("./content/py-functions").then((m) => m.pyFunctions),
+  "py-lists": () => import("./content/py-lists").then((m) => m.pyLists),
+  "py-dicts": () => import("./content/py-dicts").then((m) => m.pyDicts),
+  "py-sets": () => import("./content/py-sets").then((m) => m.pySets),
+  "py-tuples": () => import("./content/py-tuples").then((m) => m.pyTuples),
+  "py-oop": () => import("./content/py-oop").then((m) => m.pyOop),
+  "py-modules": () => import("./content/py-modules").then((m) => m.pyModules),
+  "py-files": () => import("./content/py-files").then((m) => m.pyFiles),
+  "py-exceptions": () => import("./content/py-exceptions").then((m) => m.pyExceptions),
+  "py-libraries": () => import("./content/py-libraries").then((m) => m.pyLibraries),
+  "dr-anatomy": () => import("./content/dr-anatomy").then((m) => m.drAnatomy),
+  "dr-types": () => import("./content/dr-types").then((m) => m.drTypes),
+  "dr-quad-dynamics": () => import("./content/dr-quad-dynamics").then((m) => m.drQuadDynamics),
+  "dr-four-forces": () => import("./content/dr-four-forces").then((m) => m.drFourForces),
+  "dr-sky-conditions": () => import("./content/dr-sky-conditions").then((m) => m.drSkyConditions),
+  "dr-brushless": () => import("./content/dr-brushless").then((m) => m.drBrushless),
+  "dr-esc-pwm": () => import("./content/dr-esc-pwm").then((m) => m.drEscPwm),
+  "dr-propulsion-choice": () => import("./content/dr-propulsion-choice").then((m) => m.drPropulsionChoice),
+  "dr-battery": () => import("./content/dr-battery").then((m) => m.drBattery),
+  "dr-flight-time": () => import("./content/dr-flight-time").then((m) => m.drFlightTime),
+  "dr-power-grid": () => import("./content/dr-power-grid").then((m) => m.drPowerGrid),
+  "dr-flight-controller": () => import("./content/dr-flight-controller").then((m) => m.drFlightController),
+  "dr-rc-chain": () => import("./content/dr-rc-chain").then((m) => m.drRcChain),
+  "dr-control-modes": () => import("./content/dr-control-modes").then((m) => m.drControlModes),
+  "dr-radio-link": () => import("./content/dr-radio-link").then((m) => m.drRadioLink),
+  "dr-gcs": () => import("./content/dr-gcs").then((m) => m.drGcs),
+  "dr-build-to-fly": () => import("./content/dr-build-to-fly").then((m) => m.drBuildToFly),
 };
 
 /* ---------- per-course fallback loaders (Q7.3; from course.yaml storyboard pointers) ---------- */

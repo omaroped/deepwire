@@ -1815,3 +1815,16 @@ Work Log:
 
 Stage Summary:
 - Q7.4/Q7.5/Q7.6 ALL DONE. Next: P8.2 closure + Wave 9 ingestion pipeline (Q7.7-7.9)
+---
+Task ID: W9
+Agent: Coder (main + 3 sub-agents)
+Task: OPTIMIZATION Wave 9 — ingestion & authoring pipeline (Q7.7+Q7.8+Q7.9)
+
+Work Log:
+- Q7.7: bun run ingest CLI (dependency-free) — AR-first MD -> course-package skeletons, citations.yaml with UNVERIFIED-claims law, dry-run default + --write, overwrite refusal; 30 assertions
+- Q7.8: scripts/scan-content-plausibility.ts + content-bounds.json (bound tables, Omar-auditable) — 2644 numbers scanned, 0 impossible; attribution laws: domain scoping, 4-digit year guard, version cap, gram/Ah multipliers, arithmetic-factor skip, Arabic short-token embedded-word check (U+060C punctuation fix), Arabic-Indic digits; 8 tests, wired into gates:ci + test:ci
+- Q7.9: docs/adding-a-course.md (one page, real shapes, NEEDS-OMAR section) + adding-course-dryrun.test.mjs (machine proof, <1s vs 30-min claim); forced fix: archetype emission branch had a latent first-run crash (course.id undefined) — fixed + byte-stable verified
+- Q7.7/Q7.9 landed by agents; Q7.8 engine built+calibrated by main after agent deadline (4 attribution bugs found & fixed via content forensics)
+
+Stage Summary:
+- Wave 9 DONE — Q7.7/Q7.8/Q7.9 closed. Next: Wave 10 deploy hardening (Q9.1-9.5 + Q10.1-10.3)

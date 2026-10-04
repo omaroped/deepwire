@@ -1,0 +1,984 @@
+{
+  "$law": "Q7.8 numeric plausibility bound tables — the ONE place where physical/technical ranges for course numbers live (Omar audits and edits HERE, not in the scanner). A number is FAIL (impossible) only when it is attributable to a metric of its domain and fits NONE of the metrics it was attributed to; a number attributable to no metric is WARN (conversation owed) — only --strict turns warns into failures. Bounds are INCLUSIVE [min, max]. The drones table replicates the governed-numbers law of scripts/scan-course-numbers.ts + src/lib/course-constants (CELL_VOLTAGE 3.7/3.8, KV 10-5000, thrust-to-weight 1-10, mAh 20-20000, flight minutes 1-120); that module is TS and not importable from a node .mjs gate, so the two are kept in sync by review — BOTH run in gates:ci, so drift on the governed values is caught by the other gate.",
+  "$attribution": "How a number finds its metric: (1) YAML numeric scalars are attributed by leaf key via metric.keys (steps duration -> duration_step_s, course order -> order, facts mah/s/kg/cells/volts). (2) Numbers inside bilingual strings are attributed by UNIT TOKENS found in a left window (20 chars) or right window (12 chars) around the number — Latin tokens match on word boundaries case-insensitively, Arabic tokens by substring (affix-friendly); {attach:right} tokens must start right at the number (25C, 6S, 40A). (3) {m: multiplier} converts the value into the metric unit (kHz -> Hz, Ah -> mAh, GB -> MB...). A number attributed to SEVERAL metrics passes if it fits AT LEAST ONE (so 22.2 V passes pack_voltage while failing cell_voltage) and fails only when it fits none. (4) Range statements (X إلى Y / between X and Y / X–Y) are checked as an INTERVAL overlapping a metric range, not as two standalone values — 'well-known ports 0-1023' teaches the range and is not a port-0 claim. (5) Growth percentages (ارتفاع/زيادة/jumped/... within 60 chars) check percent_change, everything else with % checks percent_share. (6) Special forms: dotted IPv4 quads check per-octet, hex colors / MAC addresses / page refs (p4) are ignored, python n^k / n² checks complexity_exponent, a number whose left window ends in '/' checks cidr_prefix. Unknown numbers (no metric) are NEVER fails unless --strict.",
+  "$engine": {
+    "windows": {
+      "left": 20,
+      "right": 12,
+      "growthLeft": 60
+    },
+    "rangeConnectors": [
+      "-",
+      "–",
+      "—",
+      "ـ",
+      "to",
+      "and",
+      "و",
+      "إلى",
+      "الى"
+    ],
+    "growthVerbs": [
+      "ارتفاع",
+      "ارتفع",
+      "نمو",
+      "نما",
+      "زيادة",
+      "زاد",
+      "ازداد",
+      "قفز",
+      "قفزة",
+      "growth",
+      "increase",
+      "increased",
+      "rose",
+      "surge",
+      "surged",
+      "jumped",
+      "climbed",
+      "spiked"
+    ]
+  },
+  "shared": {
+    "percent_share": {
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "tokens": [
+        {
+          "t": "%",
+          "side": "right"
+        },
+        {
+          "t": "٪",
+          "side": "right"
+        },
+        {
+          "t": "بالمئة",
+          "side": "right"
+        },
+        {
+          "t": "بالمائة",
+          "side": "right"
+        },
+        {
+          "t": "في المئة",
+          "side": "right"
+        },
+        {
+          "t": "percent",
+          "side": "right"
+        }
+      ]
+    },
+    "percent_change": {
+      "min": 0,
+      "max": 1000,
+      "unit": "%",
+      "note": "growth-verb context only (engine rule 5)",
+      "tokens": [
+        {
+          "t": "%",
+          "side": "right"
+        },
+        {
+          "t": "٪",
+          "side": "right"
+        },
+        {
+          "t": "بالمئة",
+          "side": "right"
+        },
+        {
+          "t": "بالمائة",
+          "side": "right"
+        }
+      ]
+    },
+    "year": {
+      "min": 1800,
+      "max": 2035,
+      "unit": "year",
+      "tokens": [
+        "عام",
+        "العام",
+        "سنة",
+        "شهر",
+        "يناير",
+        "فبراير",
+        "مارس",
+        "أبريل",
+        "ابريل",
+        "مايو",
+        "يونيو",
+        "يوليو",
+        "أغسطس",
+        "اغسطس",
+        "سبتمبر",
+        "أكتوبر",
+        "اكتوبر",
+        "نوفمبر",
+        "ديسمبر",
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+        "year"
+      ],
+      "requireFourDigit": true
+    },
+    "version": {
+      "min": 0,
+      "max": 999,
+      "unit": "ver",
+      "tokens": [
+        "TLS",
+        "HTTP",
+        "HTTPS",
+        "IPv",
+        "UTF",
+        "Python",
+        "بايثون",
+        "ROS",
+        "Layer",
+        "الطبقة",
+        "version",
+        "إصدار",
+        "اصدار",
+        "نسخة",
+        "Windows",
+        "ويندوز",
+        "Wi-Fi",
+        "واي فاي",
+        "USB",
+        "Bluetooth",
+        "بلوتوث",
+        "Android",
+        "أندرويد",
+        "اندرويد",
+        "SP",
+        "iOS",
+        "IEEE",
+        "XML",
+        "JSON",
+        "HTML"
+      ],
+      "maxAttributable": 999
+    },
+    "rfc_number": {
+      "min": 1,
+      "max": 9999,
+      "unit": "rfc",
+      "tokens": [
+        "RFC"
+      ]
+    },
+    "iso_std": {
+      "min": 1,
+      "max": 99999,
+      "unit": "std",
+      "tokens": [
+        "ISO",
+        "TS",
+        "معيارها",
+        "معيار",
+        "standard"
+      ]
+    },
+    "pep_number": {
+      "min": 1,
+      "max": 9999,
+      "unit": "pep",
+      "tokens": [
+        "PEP"
+      ]
+    },
+    "ipv4_octet": {
+      "min": 0,
+      "max": 255,
+      "unit": "octet",
+      "note": "dotted-quad engine rule 6 — each octet of an IPv4 literal"
+    },
+    "angle_deg": {
+      "min": -360,
+      "max": 360,
+      "unit": "deg",
+      "note": "0-360 with wrap — negatives wrap to positive; beyond ±360 a single angle claim is impossible",
+      "tokens": [
+        "درجة",
+        "درجات",
+        "°",
+        "deg",
+        "degree",
+        "degrees"
+      ]
+    },
+    "temperature_c": {
+      "min": -60,
+      "max": 150,
+      "unit": "°C",
+      "tokens": [
+        "°C",
+        "C°",
+        "درجة مئوية",
+        "مئوية",
+        "celsius"
+      ]
+    },
+    "money": {
+      "min": 0.01,
+      "max": 1000000,
+      "unit": "cur",
+      "tokens": [
+        "دولار",
+        "دولارا",
+        "دولارات",
+        "dollar",
+        "dollars",
+        "USD",
+        "$",
+        "ريال",
+        "درهم",
+        "سعر",
+        "price"
+      ]
+    },
+    "channel_count": {
+      "min": 1,
+      "max": 32,
+      "unit": "ch",
+      "tokens": [
+        "قناة",
+        "قنوات",
+        "channel",
+        "channels"
+      ]
+    },
+    "phase_count": {
+      "min": 1,
+      "max": 12,
+      "unit": "phase",
+      "tokens": [
+        "فاز",
+        "phase",
+        "phases"
+      ]
+    },
+    "mac_octet": {
+      "min": 0,
+      "max": 255,
+      "unit": "octet",
+      "note": "MAC literals are masked by the engine (any hex pair is ≤ 255); table row kept for auditability"
+    },
+    "order": {
+      "min": 1,
+      "max": 100,
+      "unit": "idx",
+      "keys": [
+        "order"
+      ],
+      "note": "course.yaml / phase ordering integers"
+    },
+    "duration_step_s": {
+      "min": 1,
+      "max": 600,
+      "unit": "s",
+      "keys": [
+        "duration"
+      ],
+      "note": "content.yaml step durations (scene seconds)"
+    }
+  },
+  "drones": {
+    "cell_voltage": {
+      "min": 3.7,
+      "max": 3.8,
+      "unit": "V",
+      "note": "LiPo 3.7 / LiHV 3.8 nominal — governed law (course-constants CELL_VOLTAGE_V)",
+      "keys": [],
+      "tokens": [
+        "فولت",
+        "volt",
+        "volts",
+        "voltage",
+        {
+          "t": "V",
+          "attach": "right"
+        }
+      ]
+    },
+    "pack_voltage": {
+      "min": 7,
+      "max": 51.8,
+      "unit": "V",
+      "note": "2S..14S pack at 3.7 V/cell — covers governed SERIES_VOLTAGES 11.1/14.8/22.2",
+      "keys": [
+        "volts"
+      ],
+      "tokens": [
+        "فولت",
+        "volt",
+        "volts",
+        "voltage",
+        {
+          "t": "V",
+          "attach": "right"
+        }
+      ]
+    },
+    "cell_count": {
+      "min": 1,
+      "max": 14,
+      "unit": "S",
+      "note": "hobby LiPo series count (governed keys 3/4/6)",
+      "keys": [
+        "s",
+        "cells"
+      ],
+      "tokens": [
+        {
+          "t": "S",
+          "attach": "right"
+        },
+        {
+          "t": " اس ",
+          "side": "right"
+        }
+      ]
+    },
+    "capacity_mah": {
+      "min": 20,
+      "max": 22000,
+      "unit": "mAh",
+      "note": "governed law mAh 20-20000 (Tattu 22000 receipt sits AT the max)",
+      "keys": [
+        "mah"
+      ],
+      "tokens": [
+        "mAh",
+        "ماه",
+        "ملي امبير",
+        "مللي امبير",
+        "ملي أمبير",
+        "مللي أمبير",
+        "امبير ساعة",
+        "أمبير ساعة",
+        "امبير-ساعة",
+        "أمبير-ساعة",
+        "milliamp",
+        {
+          "t": "Ah",
+          "m": 1000,
+          "attach": "right"
+        },
+        {
+          "t": "أمبيرات في الساعة",
+          "m": 1000
+        },
+        {
+          "t": "أمبير في الساعة",
+          "m": 1000
+        },
+        {
+          "t": "أمبيرًا في الساعة",
+          "m": 1000
+        },
+        {
+          "t": "امبير/ساعة",
+          "m": 1000
+        }
+      ]
+    },
+    "c_rating": {
+      "min": 1,
+      "max": 300,
+      "unit": "C",
+      "note": "market C-rate range quoted 25-200 (receipt c-rating-range)",
+      "tokens": [
+        {
+          "t": "C",
+          "attach": "right"
+        },
+        "سي",
+        "C-rate",
+        "c-rating",
+        "تفريغ",
+        "discharge"
+      ]
+    },
+    "amps": {
+      "min": 1,
+      "max": 500,
+      "unit": "A",
+      "note": "draw currents (worked examples 21/40/70 A, ESC band 80-100 A)",
+      "keys": [],
+      "tokens": [
+        "أمبير",
+        "امبير",
+        "أمبيرات",
+        "تيار",
+        "current",
+        "amp",
+        {
+          "t": "A",
+          "attach": "right"
+        }
+      ]
+    },
+    "motor_kv": {
+      "min": 10,
+      "max": 5000,
+      "unit": "KV",
+      "note": "governed law KV 10-5000 (MOTOR_KV 520)",
+      "tokens": [
+        "KV",
+        "kv",
+        "كي في"
+      ]
+    },
+    "thrust_to_weight": {
+      "min": 1,
+      "max": 10,
+      "unit": "ratio",
+      "note": "governed law 1-10 (THRUST_WEIGHT_MIN 2)",
+      "tokens": [
+        "دفع إلى الوزن",
+        "الدفع إلى الوزن",
+        "thrust",
+        "T/W"
+      ]
+    },
+    "flight_minutes": {
+      "min": 1,
+      "max": 120,
+      "unit": "min",
+      "note": "governed law 1-120 (enduranceMinutes worked example 28.5/14)",
+      "tokens": [
+        "دقيقة",
+        "دقائق",
+        "minute",
+        "minutes",
+        "endurance"
+      ]
+    },
+    "freq_ghz": {
+      "min": 0.5,
+      "max": 10,
+      "unit": "GHz",
+      "note": "RC/video links (governed 2.4/5.8 GHz)",
+      "tokens": [
+        "GHz",
+        "غيغاهرتز",
+        "جيجاهرتز",
+        "frequency",
+        "frequencies",
+        "تردد"
+      ]
+    },
+    "pwm_hz": {
+      "min": 50,
+      "max": 10000,
+      "unit": "Hz",
+      "note": "servo 50 Hz .. ESC 8 kHz; FAIL above 10 kHz per Q7.8 spec",
+      "tokens": [
+        "هرتز",
+        "Hz",
+        {
+          "t": "kHz",
+          "m": 1000
+        },
+        "كيلوهرتز",
+        {
+          "t": "MHz",
+          "m": 1000000
+        },
+        "ميجاهرتز",
+        "PWM"
+      ]
+    },
+    "prop_inch": {
+      "min": 1,
+      "max": 40,
+      "unit": "in",
+      "note": "propeller sizes (14/15/16 بوصة)",
+      "tokens": [
+        "بوصة",
+        "انش",
+        "inch",
+        "inches",
+        "-inch"
+      ]
+    },
+    "rpm": {
+      "min": 100,
+      "max": 60000,
+      "unit": "rpm",
+      "note": "no-load rpm law KV×V (7696 governed)",
+      "tokens": [
+        "RPM",
+        "rpm",
+        "دورة في الدقيقة"
+      ]
+    },
+    "latency_ms": {
+      "min": 0.001,
+      "max": 1000,
+      "unit": "ms",
+      "note": "link/loop reaction times quoted in ms",
+      "tokens": [
+        "ms",
+        "مللي ثانية",
+        "ميلي ثانية",
+        "millisecond"
+      ]
+    },
+    "distance_m": {
+      "min": 0.01,
+      "max": 100000,
+      "unit": "m",
+      "note": "altitude/range claims",
+      "tokens": [
+        "متر",
+        "أمتار",
+        "امتار",
+        "مترا",
+        {
+          "t": "كم",
+          "m": 1000
+        },
+        "كيلومتر",
+        {
+          "t": "km",
+          "m": 1000
+        }
+      ]
+    },
+    "mass_kg": {
+      "min": 0.001,
+      "max": 1000,
+      "unit": "kg",
+      "keys": [
+        "kg"
+      ],
+      "tokens": [
+        "كغ",
+        "كجم",
+        "كيلوغرام",
+        "كيلوجرام",
+        "كيلو غرام",
+        "kg",
+        {
+          "t": "غرام",
+          "m": 0.001
+        },
+        {
+          "t": "غرامات",
+          "m": 0.001
+        },
+        {
+          "t": "grams",
+          "m": 0.001
+        },
+        {
+          "t": "g",
+          "m": 0.001,
+          "attach": "right"
+        }
+      ]
+    }
+  },
+  "networking": {
+    "latency_ms": {
+      "min": 0.001,
+      "max": 1000,
+      "unit": "ms",
+      "note": "WAN-hop latency 0 < x < 1000 ms per Q7.8 spec — ms-only tokens so lease/timeout seconds are NOT latency",
+      "tokens": [
+        "ms",
+        "مللي ثانية",
+        "ميلي ثانية",
+        "millisecond"
+      ]
+    },
+    "port": {
+      "min": 1,
+      "max": 65535,
+      "unit": "port",
+      "note": "TCP/UDP port numbers",
+      "tokens": [
+        "port",
+        "ports",
+        "منفذ",
+        "بورت"
+      ]
+    },
+    "mtu_bytes": {
+      "min": 68,
+      "max": 9216,
+      "unit": "B",
+      "note": "MTU 68 (IPv4 min) .. 9216 (jumbo)",
+      "tokens": [
+        "MTU",
+        "وحدة النقل العظمى"
+      ]
+    },
+    "packet_bytes": {
+      "min": 1,
+      "max": 65535,
+      "unit": "B",
+      "note": "packet/payload/segment sizes in bytes (1500-byte Ethernet payload, 20-byte headers)",
+      "tokens": [
+        "بايت",
+        "بايتات",
+        "byte",
+        "bytes"
+      ]
+    },
+    "ttl": {
+      "min": 1,
+      "max": 255,
+      "unit": "hops",
+      "note": "IP TTL / hop counts",
+      "tokens": [
+        "TTL",
+        "قفزة",
+        "قفزات",
+        "hop",
+        "hops"
+      ]
+    },
+    "throughput_mbps": {
+      "min": 0.001,
+      "max": 10000000,
+      "unit": "Mbps",
+      "note": ">0 and < 10 Tbps per Q7.8 spec",
+      "tokens": [
+        "Mbps",
+        "ميغابت",
+        "ميجابت",
+        {
+          "t": "Gbps",
+          "m": 1000
+        },
+        "جيجابت",
+        {
+          "t": "Kbps",
+          "m": 0.001
+        },
+        "كيلوبت",
+        {
+          "t": "Tbps",
+          "m": 1000000
+        },
+        "تيرابت"
+      ]
+    },
+    "cidr_prefix": {
+      "min": 0,
+      "max": 32,
+      "unit": "bits",
+      "note": "subnet mask prefix — engine rule 6 (left window ends with '/')",
+      "tokens": []
+    },
+    "route_count": {
+      "min": 0,
+      "max": 2000000,
+      "unit": "routes",
+      "note": "global IPv4 routing table ~900k routes",
+      "tokens": [
+        "مسار",
+        "مسارات",
+        "route",
+        "routes"
+      ]
+    }
+  },
+  "robotics": {
+    "voltage": {
+      "min": 1.2,
+      "max": 48,
+      "unit": "V",
+      "note": "hobby robotics supply 1.2-48 V per Q7.8 spec",
+      "tokens": [
+        "فولت",
+        "volt",
+        "volts",
+        "voltage",
+        {
+          "t": "V",
+          "attach": "right"
+        }
+      ]
+    },
+    "pwm_hz": {
+      "min": 50,
+      "max": 10000,
+      "unit": "Hz",
+      "note": "servo 50-500 Hz typical; FAIL above 10 kHz per Q7.8 spec",
+      "tokens": [
+        "هرتز",
+        "Hz",
+        {
+          "t": "kHz",
+          "m": 1000
+        },
+        "كيلوهرتز",
+        {
+          "t": "MHz",
+          "m": 1000000
+        },
+        "ميجاهرتز",
+        "PWM"
+      ]
+    },
+    "gear_ratio": {
+      "min": 0.01,
+      "max": 9999,
+      "unit": ":1",
+      "note": ">0 and <10000 per Q7.8 spec",
+      "tokens": [
+        "نسبة التروس",
+        "التروس",
+        "تروس",
+        "gear",
+        "ratio",
+        "نسبة"
+      ]
+    },
+    "distance_m": {
+      "min": 0.01,
+      "max": 100000,
+      "unit": "m",
+      "note": "sensor ranges / workspace",
+      "tokens": [
+        "متر",
+        "أمتار",
+        "امتار",
+        "مترا",
+        "كيلومتر",
+        {
+          "t": "km",
+          "m": 1000
+        },
+        {
+          "t": "سم",
+          "m": 0.01
+        },
+        {
+          "t": "cm",
+          "m": 0.01
+        },
+        {
+          "t": "ملم",
+          "m": 0.001
+        },
+        {
+          "t": "mm",
+          "m": 0.001
+        }
+      ]
+    },
+    "speed_kmh": {
+      "min": 0,
+      "max": 1200,
+      "unit": "km/h",
+      "tokens": [
+        "كم/س",
+        "كم في الساعة",
+        "كم/ساعة",
+        "كيلومتر في الساعة",
+        "km/h"
+      ]
+    },
+    "amps": {
+      "min": 1,
+      "max": 500,
+      "unit": "A",
+      "tokens": [
+        "أمبير",
+        "امبير",
+        "أمبيرات",
+        "تيار",
+        "current",
+        "amp",
+        {
+          "t": "A",
+          "attach": "right"
+        }
+      ]
+    },
+    "capacity_mah": {
+      "min": 20,
+      "max": 20000,
+      "unit": "mAh",
+      "keys": [
+        "mah"
+      ],
+      "tokens": [
+        "mAh",
+        "ماه",
+        "ملي امبير",
+        "مللي امبير",
+        "ملي أمبير",
+        "مللي أمبير",
+        {
+          "t": "Ah",
+          "m": 1000,
+          "attach": "right"
+        }
+      ]
+    },
+    "prop_inch": {
+      "min": 1,
+      "max": 40,
+      "unit": "in",
+      "note": "wheel/track sizes quoted in inches",
+      "tokens": [
+        "بوصة",
+        "انش",
+        "inch",
+        "inches",
+        "-inch"
+      ]
+    },
+    "mass_kg": {
+      "min": 0.001,
+      "max": 1000,
+      "unit": "kg",
+      "keys": [
+        "kg"
+      ],
+      "tokens": [
+        "كغ",
+        "كجم",
+        "كيلوغرام",
+        "كيلوجرام",
+        "كيلو غرام",
+        "غرام",
+        "kg",
+        "gram"
+      ]
+    }
+  },
+  "python": {
+    "complexity_exponent": {
+      "min": 1,
+      "max": 10,
+      "unit": "exp",
+      "note": "n^k complexity claims — engine rule 6 (n^2, n², n^15)",
+      "tokens": []
+    },
+    "memory_mb": {
+      "min": 1e-06,
+      "max": 1048576,
+      "unit": "MB",
+      "note": "0 < x < 1 TB per Q7.8 spec (2^20 MB cap)",
+      "tokens": [
+        {
+          "t": "بايت",
+          "m": 1e-06
+        },
+        {
+          "t": "bytes",
+          "m": 1e-06
+        },
+        {
+          "t": "byte",
+          "m": 1e-06
+        },
+        {
+          "t": "KB",
+          "m": 0.001
+        },
+        {
+          "t": "كيلوبايت",
+          "m": 0.001
+        },
+        {
+          "t": "MB",
+          "m": 1
+        },
+        {
+          "t": "ميجابايت",
+          "m": 1
+        },
+        {
+          "t": "ميغابايت",
+          "m": 1
+        },
+        {
+          "t": "GB",
+          "m": 1000
+        },
+        {
+          "t": "جيجابايت",
+          "m": 1000
+        },
+        {
+          "t": "TB",
+          "m": 1000000
+        },
+        {
+          "t": "تيرابايت",
+          "m": 1000000
+        }
+      ]
+    },
+    "duration_ms": {
+      "min": 0.0001,
+      "max": 3600000,
+      "unit": "ms",
+      "note": "0 < x < 1 hour per Q7.8 spec (sub-ms allowed — python ops run in microseconds)",
+      "tokens": [
+        {
+          "t": "ms",
+          "m": 1
+        },
+        {
+          "t": "مللي ثانية",
+          "m": 1
+        },
+        {
+          "t": "ميلي ثانية",
+          "m": 1
+        },
+        {
+          "t": "ثانية",
+          "m": 1000
+        },
+        {
+          "t": "ثوان",
+          "m": 1000
+        },
+        {
+          "t": "second",
+          "m": 1000
+        },
+        {
+          "t": "seconds",
+          "m": 1000
+        },
+        {
+          "t": "دقيقة",
+          "m": 60000
+        },
+        {
+          "t": "minute",
+          "m": 60000
+        },
+        {
+          "t": "minutes",
+          "m": 60000
+        }
+      ]
+    }
+  }
+}

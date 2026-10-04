@@ -203,7 +203,12 @@ const lazyImports = new Set();
 
 for (const c of concepts) {
   const cid = c.meta.id;
-  const { eagerImports: ei, eagerBody: eb, lazyImports: li, lazyBody: lb } = sceneImports(cid, c.scene, c.course.id);
+  /* Q7.9 dry-run discovery: the flattened `course` field IS the course id
+   * string (line above: `course: c.course.id`) — passing `.id` of it handed
+   * sceneImports undefined and crashed the archetype theme (first exercised
+   * by tests/ci/adding-course-dryrun.test.mjs; the shipped tree had zero
+   * archetype concepts, so --check never hit this branch). */
+  const { eagerImports: ei, eagerBody: eb, lazyImports: li, lazyBody: lb } = sceneImports(cid, c.scene, c.course);
   for (const l of ei) eagerImports.add(l);
   for (const l of li) lazyImports.add(l);
   if (c.scene.archetype) {
@@ -211,7 +216,7 @@ for (const c of concepts) {
        factory binds the graph + course theme, guided() checks the labels. */
     bespokeIds.push(cid);
     const factory = `make${cap(c.scene.archetype)}Scene`;
-    const theme = `{ accentVar: "var(--mod-${c.course.id})", dwg: "DWG ${c.course.id.toUpperCase()} · ${c.scene.archetype.toUpperCase()}" }`;
+    const theme = `{ accentVar: "var(--mod-${c.course})", dwg: "DWG ${c.course.toUpperCase()} · ${c.scene.archetype.toUpperCase()}" }`; /* c.course = the id string (Q7.9 fix, see above) */
     eagerSceneEntries.push(
       `  ${JSON.stringify(cid)}: guided(${factory}(${c.scene.data.export}, ${theme}), ${(c.scene.labels ?? {}).export ?? ""}),`
     );

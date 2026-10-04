@@ -68,9 +68,9 @@
 | Q7.4 | Migrate 4 existing courses to packages (parity test, byte-for-byte content) | TODO | — | — |
 | Q7.5 | Scene archetype library (flow, layers, timeline, compare, anatomy, state-machine, sequence, code-trace, formula, map) | TODO | — | — |
 | Q7.6 | Rule: new concepts use archetypes unless ADR-lite note | TODO | — | — |
-| Q7.7 | Ingestion pipeline `bun run ingest <source>` with structured citations | TODO | — | — |
-| Q7.8 | Numeric plausibility checker (flags impossible values; blocks publish) | TODO | — | — |
-| Q7.9 | Update `docs/adding-a-course.md` (one page; dry-run < 30 min) | TODO | — | — |
+| Ingestion pipeline `bun run ingest <source>` with structured citations | TODO | DONE | Q7.7 DONE — ingest CLI, citations law, 30 tests | opt-w9 |
+| Numeric plausibility checker (flags impossible values; blocks publish) | TODO | DONE | Q7.8 DONE — 2644 numbers, 0 impossible, bounds tables + 8 tests in gates:ci | opt-w9 |
+| Update `docs/adding-a-course.md` (one page; dry-run < 30 min) | TODO | DONE | Q7.9 DONE — one page + machine dry-run proof (<1s) | opt-w9 |
 | Q8.1 | Re-enable strict lint rules + noImplicitAny; fix 111 findings | DONE | noImplicitAny:true repo-wide (incl. scripts) + no-explicit-any:error with 2 documented exceptions (Q5.2 guided()/GL() erasure boundary + src/generated machine-owned); census found 13 live findings (earlier waves pre-cleaned the rest): journey MODULES index fixed via Seed.module:ModuleId typing, 2 gate scripts re-typed for real, seed module index-safe — tsc(strict) 0, typecheck(ci) 0, lint 0/0 | opt-w5 |
 | Q8.2 | Split large files (> 400 lines: drones/kit.tsx, shared.tsx, labs) | DONE | shared.tsx 1145->30L barrel + 6 siblings; kit.tsx 1033->63L barrel + 7 siblings; network-lab 770/python-lab 679/robotics-lab 489 -> 4 files each; camera-stage 559/rb-timeline 508/quiz-panel 466 -> 3-4 files each — all byte-verbatim diff-proven, zero importer changes, no cycles; goldens re-cert subset + regress 0; file-size ratchet (22 grandfathered, 400 cap new) in gates:ci | opt-w6 |
 | Q8.3 | page.tsx: collapse 4 nav callbacks into one; single markSeen; zustand selectors | TODO | — | — |

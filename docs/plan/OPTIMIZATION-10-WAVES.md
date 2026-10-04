@@ -208,6 +208,6 @@
 
 | wave | phase | status | commit |
 |---|---|---|---|
-| 1 | P1.1 | IN PROGRESS | — |
-| 1 | P1.2 | PENDING | — |
-| 2–10 | — | PENDING | — |
+| 1 | P1.1 | DONE — initial JS 789.6→202.9 KB gz (hero lazy ambient, tracker idle-defer, proxy migration, noindex hygiene) | 022f403 |
+| 1 | P1.2 | DONE — lint 0/0 (29→0), budgets ratchet `bun run budgets` wired into gates:full | this commit |
+| 2–10 | — | IN PROGRESS | — |

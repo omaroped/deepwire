@@ -1,0 +1,6 @@
+{
+  "initialJsKb": { "warn": 190, "fail": 200 },
+  "htmlKb": { "warn": 110, "fail": 130 },
+  "fontPreloadFiles": { "warn": 18, "fail": 20 },
+  "fontPreloadKb": { "warn": 380, "fail": 420 }
+}

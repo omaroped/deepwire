@@ -38,23 +38,43 @@ async function newPage(errors) {
   await page.waitForTimeout(2500); /* idle warm-up of lazy surfaces */
 
   const fabCount = await page.locator("[data-feedback-fab]").count();
-  fabCount === 1 ? ok("feedback FAB mounted (lazy chunk warmed)") : fail("feedback FAB mounted", `count=${fabCount}`);
+  if (fabCount === 1) {
+    ok("feedback FAB mounted (lazy chunk warmed)");
+  } else {
+    fail("feedback FAB mounted", `count=${fabCount}`);
+  }
 
   /* open the dashboard from the header */
   const dashBtn = page.locator('header button[title="لوحة التقدّم"]');
   await dashBtn.click();
   await page.waitForTimeout(700);
   const title = await page.locator('[role="dialog"] h2').first().textContent();
-  (title || "").includes("لوحة تقدّمي") ? ok("dashboard opens from header (AR title)") : fail("dashboard opens", `title=${title}`);
+  if ((title || "").includes("لوحة تقدّمي")) {
+    ok("dashboard opens from header (AR title)");
+  } else {
+    fail("dashboard opens", `title=${title}`);
+  }
 
   const empty = await page.locator("text=رحلتكم تبدأ الآن").count();
-  empty > 0 ? ok("empty state renders honestly (no fake data)") : fail("empty state");
+  if (empty > 0) {
+    ok("empty state renders honestly (no fake data)");
+  } else {
+    fail("empty state");
+  }
 
   await page.keyboard.press("Escape");
   await page.waitForTimeout(400);
   const stillOpen = await page.locator("text=رحلتكم تبدأ الآن").count();
-  stillOpen === 0 ? ok("Esc closes the dashboard") : fail("Esc close");
-  errors.length === 0 ? ok("zero console/page errors (empty-state pass)") : fail("errors", errors.join(" | "));
+  if (stillOpen === 0) {
+    ok("Esc closes the dashboard");
+  } else {
+    fail("Esc close");
+  }
+  if (errors.length === 0) {
+    ok("zero console/page errors (empty-state pass)");
+  } else {
+    fail("errors", errors.join(" | "));
+  }
   await ctx.close();
 }
 
@@ -69,7 +89,11 @@ async function newPage(errors) {
   await page.locator("article button").first().click();
   await page.waitForTimeout(2500);
   const overlayTitle = await page.locator("h1, h2").first().textContent();
-  overlayTitle ? ok(`concept overlay opened (${overlayTitle.slice(0, 24)}…)`) : fail("concept overlay");
+  if (overlayTitle) {
+    ok(`concept overlay opened (${overlayTitle.slice(0, 24)}…)`);
+  } else {
+    fail("concept overlay");
+  }
 
   /* wait > 10s so the tracker ticks at least once */
   await page.waitForTimeout(11500);
@@ -98,14 +122,32 @@ async function newPage(errors) {
   });
   if (store) {
     const seconds = store.moduleSeconds.networking || 0;
-    seconds >= 10 ? ok(`time tracker accrued ${seconds}s to networking`) : fail("time tracker", `networking=${seconds}s`);
-    (store.conceptOpens && Object.keys(store.conceptOpens).length > 0)
-      ? ok(`concept open recorded (${Object.keys(store.conceptOpens)[0]})`)
-      : fail("concept open recorded");
-    (store.tutorSessions || 0) >= 1 ? ok("tutor session recorded") : fail("tutor session");
-    (store.tutorAsks || 0) >= 1 ? ok("tutor ask recorded") : fail("tutor ask");
+    if (seconds >= 10) {
+      ok(`time tracker accrued ${seconds}s to networking`);
+    } else {
+      fail("time tracker", `networking=${seconds}s`);
+    }
+    if (store.conceptOpens && Object.keys(store.conceptOpens).length > 0) {
+      ok(`concept open recorded (${Object.keys(store.conceptOpens)[0]})`);
+    } else {
+      fail("concept open recorded");
+    }
+    if ((store.tutorSessions || 0) >= 1) {
+      ok("tutor session recorded");
+    } else {
+      fail("tutor session");
+    }
+    if ((store.tutorAsks || 0) >= 1) {
+      ok("tutor ask recorded");
+    } else {
+      fail("tutor ask");
+    }
     const today = Object.keys(store.daily || {});
-    today.length > 0 ? ok("daily activity recorded") : fail("daily activity");
+    if (today.length > 0) {
+      ok("daily activity recorded");
+    } else {
+      fail("daily activity");
+    }
   } else fail("analytics store persisted");
 
   /* close tutor + concept overlay, then reopen the dashboard with data */
@@ -114,22 +156,46 @@ async function newPage(errors) {
   await page.keyboard.press("Escape"); /* close concept overlay (z-50 covers the header) */
   await page.waitForTimeout(600);
   const overlayGone = await page.locator('[role="dialog"][aria-label="عنوان IP"]').count();
-  overlayGone === 0 ? ok("concept overlay closed") : fail("overlay close");
+  if (overlayGone === 0) {
+    ok("concept overlay closed");
+  } else {
+    fail("overlay close");
+  }
   await page.locator('header button[title="لوحة التقدّم"]').click();
   await page.waitForTimeout(800);
   const hasProgress = await page.locator("text=التقدّم في الوحدات").count();
-  hasProgress > 0 ? ok("dashboard renders module progress section (seeded)") : fail("module progress section");
+  if (hasProgress > 0) {
+    ok("dashboard renders module progress section (seeded)");
+  } else {
+    fail("module progress section");
+  }
   const hasTime = await page.locator("text=الوقت النشط لكل وحدة").count();
-  hasTime > 0 ? ok("dashboard renders time section") : fail("time section");
+  if (hasTime > 0) {
+    ok("dashboard renders time section");
+  } else {
+    fail("time section");
+  }
   const hasActivity = await page.locator("text=نشاط آخر 14 يومًا").count();
-  hasActivity > 0 ? ok("dashboard renders 14-day activity chart") : fail("activity chart");
+  if (hasActivity > 0) {
+    ok("dashboard renders 14-day activity chart");
+  } else {
+    fail("activity chart");
+  }
   const barCount = await page.locator('[role="progressbar"]').count();
-  barCount >= 3 ? ok(`module progress bars rendered (${barCount})`) : fail("progress bars", `count=${barCount}`);
+  if (barCount >= 3) {
+    ok(`module progress bars rendered (${barCount})`);
+  } else {
+    fail("progress bars", `count=${barCount}`);
+  }
 
   /* feedback FAB should show concept context while overlay is open */
   await page.keyboard.press("Escape");
   await page.waitForTimeout(500);
-  errors.length === 0 ? ok("zero console/page errors (activity pass)") : fail("errors", errors.join(" | "));
+  if (errors.length === 0) {
+    ok("zero console/page errors (activity pass)");
+  } else {
+    fail("errors", errors.join(" | "));
+  }
   await ctx.close();
 }
 
@@ -143,14 +209,30 @@ async function newPage(errors) {
   await page.locator("[data-feedback-fab]").click();
   await page.waitForTimeout(600);
   const panelTitle = await page.locator("text=ملاحظاتكم تصنع المنصة").count();
-  panelTitle > 0 ? ok("feedback panel opens (AR)") : fail("feedback panel open");
+  if (panelTitle > 0) {
+    ok("feedback panel opens (AR)");
+  } else {
+    fail("feedback panel open");
+  }
 
   /* context chip should carry tls + step */
   const ctxChips = await page.locator('[role="dialog"] .rounded-full').allTextContents();
   const chipsText = ctxChips.join(" ");
-  chipsText.includes("tls") ? ok("feedback auto-attaches conceptId (tls)") : fail("context conceptId", chipsText);
-  chipsText.includes("2") ? ok("feedback auto-attaches step (2)") : fail("context step", chipsText);
-  chipsText.includes("إرشادي") ? ok("feedback auto-attaches mode (guided)") : fail("context mode", chipsText);
+  if (chipsText.includes("tls")) {
+    ok("feedback auto-attaches conceptId (tls)");
+  } else {
+    fail("context conceptId", chipsText);
+  }
+  if (chipsText.includes("2")) {
+    ok("feedback auto-attaches step (2)");
+  } else {
+    fail("context step", chipsText);
+  }
+  if (chipsText.includes("إرشادي")) {
+    ok("feedback auto-attaches mode (guided)");
+  } else {
+    fail("context mode", chipsText);
+  }
 
   /* pick a category + submit */
   await page.locator('button:has-text("نصوص متداخلة")').click();
@@ -158,8 +240,16 @@ async function newPage(errors) {
   await page.locator('button:has-text("إرسال الملاحظة")').click();
   await page.waitForTimeout(1500);
   const sent = await page.locator("text=وصلت الملاحظة").count();
-  sent > 0 ? ok("feedback submit succeeds (honest success state)") : fail("feedback submit");
-  errors.length === 0 ? ok("zero console/page errors (feedback pass)") : fail("errors", errors.join(" | "));
+  if (sent > 0) {
+    ok("feedback submit succeeds (honest success state)");
+  } else {
+    fail("feedback submit");
+  }
+  if (errors.length === 0) {
+    ok("zero console/page errors (feedback pass)");
+  } else {
+    fail("errors", errors.join(" | "));
+  }
   await ctx.close();
 }
 
@@ -170,14 +260,22 @@ async function newPage(errors) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ category: "hax" }),
   });
-  bad.status === 400 ? ok("API rejects invalid category (400)") : fail("API validation", `status=${bad.status}`);
+  if (bad.status === 400) {
+    ok("API rejects invalid category (400)");
+  } else {
+    fail("API validation", `status=${bad.status}`);
+  }
 
   const badJson = await fetch(`${BASE}/api/feedback`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: "not json",
   });
-  badJson.status === 400 ? ok("API rejects invalid JSON (400)") : fail("API json validation", `status=${badJson.status}`);
+  if (badJson.status === 400) {
+    ok("API rejects invalid JSON (400)");
+  } else {
+    fail("API json validation", `status=${badJson.status}`);
+  }
 
   const good = await fetch(`${BASE}/api/feedback`, {
     method: "POST",
@@ -191,9 +289,11 @@ async function newPage(errors) {
     }),
   });
   const goodBody = await good.json();
-  good.status === 200 && goodBody.ok === true
-    ? ok(`API accepts valid feedback (id=${goodBody.id})`)
-    : fail("API accept", `status=${good.status}`);
+  if (good.status === 200 && goodBody.ok === true) {
+    ok(`API accepts valid feedback (id=${goodBody.id})`);
+  } else {
+    fail("API accept", `status=${good.status}`);
+  }
 }
 
 /* ---------- 5 — EN dashboard + EN feedback ---------- */
@@ -208,14 +308,26 @@ async function newPage(errors) {
   await page.locator('header button[title="Progress dashboard"]').click();
   await page.waitForTimeout(700);
   const enTitle = await page.locator('[role="dialog"] h2').first().textContent();
-  (enTitle || "").includes("My progress") ? ok("EN dashboard title") : fail("EN dashboard", enTitle || "");
+  if ((enTitle || "").includes("My progress")) {
+    ok("EN dashboard title");
+  } else {
+    fail("EN dashboard", enTitle || "");
+  }
   await page.keyboard.press("Escape");
   await page.waitForTimeout(300);
   await page.locator("[data-feedback-fab]").click();
   await page.waitForTimeout(500);
   const enFb = await page.locator("text=Your notes build the platform").count();
-  enFb > 0 ? ok("EN feedback panel") : fail("EN feedback");
-  errors.length === 0 ? ok("zero console/page errors (EN pass)") : fail("errors", errors.join(" | "));
+  if (enFb > 0) {
+    ok("EN feedback panel");
+  } else {
+    fail("EN feedback");
+  }
+  if (errors.length === 0) {
+    ok("zero console/page errors (EN pass)");
+  } else {
+    fail("errors", errors.join(" | "));
+  }
   await ctx.close();
 }
 

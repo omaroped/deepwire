@@ -1717,3 +1717,20 @@ Work Log:
 Stage Summary:
 - Q7.2 DONE — the registry duplication (registry.tsx/lazy-registry.tsx hand maps) is deleted; data source of truth = courses/**
 - Next: Q7.3 (ModuleId → validated string; accents from course.yaml)
+---
+Task ID: W1
+Agent: Coder (main + 4 sub-agents)
+Task: OPTIMIZATION Wave 1 — budget reset & critical gates (P1.1 + P1.2)
+
+Work Log:
+- Plan: docs/plan/OPTIMIZATION-10-WAVES.md committed (feb96d3); baseline evidence docs/evidence/OPT-BASELINE/
+- Rebased onto parallel session work (05b63f0): Q5.5-Q7.3 closed remotely; waves re-scoped
+- REGRESSION found+fixed: hero.tsx imported generated/eager-registry (all 62 scenes) -> initial JS 789.6 KB gz; now lazy per-course ambient via lazy-registry (agent W1-P1.1-A)
+- AnalyticsTracker idle-deferred on /[locale] page; terms-banner audited (no SSR content, left eager); search-data NOT eagerly reachable (agent W1-P1.1-B)
+- middleware.ts -> proxy.ts (Next 16 convention, warning killed); proto/glyph-ruler noindex; dead vercel.json _next/data rule removed; robots.txt + audit page cover /ar/audit /en/audit (agent W1-P1.1-C)
+- MEASURED: initial JS 202.9 KB gz (was 789.6; baseline pre-Q7.3 207.8); home HTML 101 KB; build warning-free
+- lint 29 warnings -> 0/0 (phase-h-smoke ternaries -> if/else); budgets ratchet gate shipped (scripts/budgets.mjs + budgets.json, wired into gates:full)
+
+Stage Summary:
+- Wave 1 DONE. gates:commit exit 0. Commit 022f403 (P1.1) + this commit (P1.2)
+- Next: Wave 2 asset diet (fonts 18 preloads/337 KB, monaco 24 MB) per OPTIMIZATION-10-WAVES.md

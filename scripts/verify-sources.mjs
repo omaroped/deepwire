@@ -35,7 +35,14 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const REGISTRY = path.join(ROOT, "facts/facts.json");
-const CORPUS_DIR = path.join(ROOT, "upload/drone-course-extracted");
+/* receipt corpus: tracked copy first (fresh clones — W3-b vendored the
+   upload/ transcripts byte-identical into sources/receipts/), then the
+   legacy on-disk upload/ dir as fallback (pre-W3-b local checkouts) */
+const CORPUS_DIRS = [
+  path.join(ROOT, "sources/receipts"),
+  path.join(ROOT, "upload/drone-course-extracted"),
+];
+const CORPUS_DIR = CORPUS_DIRS.find((dir) => fs.existsSync(dir)) ?? CORPUS_DIRS[0];
 const ONLINE = process.argv.includes("--online");
 
 /* the corpus file a locator refers to: "transcript p4 · …" → p4 */
@@ -83,7 +90,7 @@ for (const id of ids) {
   /* anti-fabrication: the quote must resolve in the named corpus file */
   if (s.quote) {
     const file = corpusFileFor(String(s.locator));
-    if (!file) problems.push(`quote present but locator names no corpus file (need "transcript pN · …" matching upload/drone-course-extracted)`);
+    if (!file) problems.push(`quote present but locator names no corpus file (need "transcript pN · …" matching sources/receipts)`);
     else {
       const corpus = norm(fs.readFileSync(file, "utf8"));
       if (!corpus.includes(norm(s.quote))) problems.push(`quote not found in ${path.basename(file)} — fabricated receipt: ${JSON.stringify(s.quote.slice(0, 40))}…`);

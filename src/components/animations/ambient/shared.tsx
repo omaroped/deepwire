@@ -16,6 +16,8 @@ import { useMeasuredTextWidth, MixedLbl } from "../scene-text";
 import { modTextSafe, Lbl } from "../shared";
 import { useSettingsStore } from "@/stores/platform";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useAmbientSuspension } from "@/hooks/useAmbientSuspension";
+import { SUSPENDED_ATTR } from "@/lib/ambient-visibility";
 
 export const AMB_W = 480;
 export const AMB_H = 270;
@@ -114,6 +116,10 @@ export function Amb({
      - the global user pause (the same store that drives <html data-paused>). PauseProvider pauses document-wide on
        mount AND for late-mounted SVGs; this per-engine effect keeps
        each loop lawful even if it renders outside that tree.
+     The unpause branch skips a loop whose clock the visibility
+     engine has suspended offscreen (SUSPENDED_ATTR latch) — an
+     offscreen loop stays stopped across hold releases and its
+     owner resumes it when it re-enters the viewport.
      Where SVG pause is unavailable (non-SMIL svg), the try/catch
      makes this a no-op — there is no clock to stop. */
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -124,11 +130,15 @@ export function Amb({
     if (!svg) return;
     try {
       if (reduced || paused) svg.pauseAnimations();
-      else svg.unpauseAnimations();
+      else if (!svg.hasAttribute(SUSPENDED_ATTR)) svg.unpauseAnimations();
     } catch {
       /* no SMIL clock on this svg — nothing to freeze */
     }
   }, [reduced, paused]);
+  /* Offscreen suspension: declared AFTER the hold effect so its
+     registration effect runs second — engine holds first, then
+     the visibility engine subscribes this loop's clock. */
+  useAmbientSuspension(svgRef);
 
   return (
     <svg

@@ -54,6 +54,7 @@ const ALLOWLIST = [
   { file: /^docs\/adr\//, reason: "ADRs are immutable records of context at decision time" },
   { file: /^docs\/animation-playbook\.md$/, reason: "S287 working copy of the plan's Appendix A — statuses and historical counts are the point; the plan file remains the source" },
   { file: /^(worklog\.md|download\/|upload\/|tests\/|contracts\/)/, reason: "ledger/data/transfer artifacts" },
+  { file: /^docs\/evidence\/worklog-archive-/, reason: "rotated worklog archive — byte-preserved per Q9.5; historical counts are the point (live numbers live in the fresh worklog + STATUS.generated.md)" },
   { file: /^\.github\/workflows\/ci\.yml$/, line: null, reason: "(unused — ci.yml fixed in S025)" },
 ];
 

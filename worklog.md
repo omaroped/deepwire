@@ -106,3 +106,46 @@ Work Log:
 Stage Summary:
 - Worklog ~9 KB (< 30 KB), rotation gate green via --allow-rotation; every OPEN_QUESTIONS row terminal (5 RESOLVED / 3 NEEDS-OMAR)
 - Mine: worklog.md, docs/evidence/worklog-archive-2026-10.md, OPEN_QUESTIONS.md, docs/plan/OPTIMIZATION-10-WAVES.md; .env/.gitignore/docs-README/DEPLOY/sources + upload/ untracks belong to W2-b/W2-c
+---
+Task ID: W3-b
+Agent: sub-agent W3-b
+Task: verify-sources re-anchor — receipt corpus vendored to tracked sources/receipts/
+
+Work Log:
+- Copied the 7 Arabic transcripts upload/drone-course-extracted/ → sources/receipts/ (cp -p, exact Arabic filenames+spaces kept); cmp + SHA-256: byte-identical, 178,753 B total
+- verify-sources.mjs: CORPUS_DIR → CORPUS_DIRS chain [sources/receipts, upload/drone-course-extracted], first existing wins; locator-error path echo updated; no env override added (none existed); facts.json untouched — locators carry no upload/ paths, quotes verbatim
+- RAW-SOURCES.md: 7 transcript rows now point at the tracked copy; "Known follow-up" → "Fresh-clone integrity (resolved W3-b)"; upload/ no-re-add policy unchanged
+- Byte-proof: verify-sources output byte-identical pre/post change (cmp OK, exit 0, 14 facts · 0 failed); fresh-clone sim (upload corpus moved away) also exit 0 byte-identical — gate resolves purely from tracked corpus
+- git ls-files sources/receipts/ | wc -l == 7 · upload/ tracked == 0 · .gitignore has no sources/ rule
+- gates:commit exit 0. Pre-existing (out of scope): docs-lint exit 1 on HEAD too — all 41 hits in byte-preserved worklog-archive-2026-10.md (needs ALLOWLIST row, master's call)
+Stage Summary:
+- Anti-fabrication gate now fresh-clone-safe; staged (corpus + script + manifest + this log), commit left to orchestrator
+---
+Task ID: W3-c
+Agent: sub-agent W3-c
+Task: memory sweep + lazy verify — listeners/timers/observers/zustand/monaco/pyodide
+Work Log:
+- Census: addEventListener 38 (16 files) / remove 31 (15); timers 14 (10 files); observers RO×3 MO×1 IO×1 PerfObs×3 all disconnect on cleanup; zustand .subscribe() 0; every effect timer/idle paired with clear/cancel
+- Fixed (only): runtime.ts loadScriptTag — the 4 once-listeners on the session-persistent script tag now share one AbortController signal; settling aborts and detaches the counterpart listener (census 4-add/0-remove closed; behavior identical)
+- sw-register 6/3 delta = not leaks: btn click dies with the 15s-removed toast element; updatefound/statechange are app-lifetime SW-object subscriptions on a root-layout mount-once component
+- Handler-scoped timeouts (quiz-card 400ms, dashboard 1.6s, feedback 2.2s) left as-is: post-unmount they only setState (React 18 no-op), zero DOM/listener retention
+- Monaco PASS: loader.config vs /monaco/vs matches public assets; sole import site is dynamic ssr:false (python-lab.tsx:43); v4.7.0 unmount disposes model+editor (dist unmount fn); python = Monarch main thread, no per-mount worker growth
+- Report-only: python-lab-hooks.ts:77-91 adds a decorations collection per step without clearing the prior (bounded ≤400, dies with the model; fixing would alter audit-capture visuals)
+- Pyodide lazy proof: page.tsx:46 → registry.tsx:25 both dynamic ssr:false; runtime.ts:243 loadScriptTag("/pyodide/pyodide.js") fires only from the lab mount effect (python-lab-hooks.ts:57); runtime-types refs are import type only; idle warm-up excludes labs
+- Gates on merged tree (parallel ambient-suspension edits present): typecheck 0, lint 0/0, gates:commit ALL PASS
+Stage Summary:
+- 1 file changed (runtime.ts); no other leaks found — cleanup discipline already uniform; monaco + pyodide lazy boundaries verified with file:line citations
+---
+Task ID: W3-a
+Agent: sub-agent W3-a
+Task: offscreen suspension for ambient SMIL loops (no clock cost while out of viewport)
+
+Work Log:
+- Census: all 61 bespoke loops + 4 module-ambients funnel through the single Amb mount (ambient/shared.tsx); per page-state = home hero ×1, journey cards ≤15 (reveal latches, loops stay mounted after scroll-past), overlay loop-mode ×1
+- New src/lib/ambient-visibility.ts: ONE module-level IntersectionObserver, loops subscribe by element; ratio 0 / tab hidden → pauseAnimations + data-ambient-suspended latch; resume only when visible AND settings-store unpaused AND reduce off AND document visible; no-IO env defaults VISIBLE (gate law); no timers, no scroll listeners; visibilitychange + store subscribe + reduce media query re-assert all subscribed clocks
+- src/hooks/useAmbientSuspension.ts (register/release, io.unobserve cleanup) called from Amb; Amb's unpause branch + PauseProvider.applySmilPause both skip latched svgs — releasing the global pause can never resurrect an offscreen clock
+- Test: tests/ci/ambient-visibility.test.mjs — 30 DOM-free asserts (mocked IO, fake svg clocks, store-driven re-assert, resurrection guard), ~0.1s, wired into test:ci (32 files)
+- Verification on merged tree: typecheck 0, lint 0/0, gates:commit ALL PASS; gate-seam path safe by construction (probe svg on-screen → never latched; pause+setCurrentTime reads unaffected; no-IO default visible covers harnesses)
+
+Stage Summary:
+- Offscreen ambient loops now freeze invisibly; visible rendering byte-identical (no layout/label/RTL changes, no new deps); 2 src edits + 1 module + 1 hook + 1 test

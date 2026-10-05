@@ -199,12 +199,23 @@ __dw_trace
 
 function loadScriptTag(src: string): Promise<void> {
   return new Promise((resolve, reject) => {
+    /* the script element stays in <head> as the session's load-once
+       marker, so both listeners share one AbortController signal:
+       whichever event settles the promise aborts the controller and
+       detaches the counterpart listener from the element */
+    const ac = new AbortController();
     const existing = document.querySelector<HTMLScriptElement>(`script[src="${src}"]`);
     if (existing) {
       if (existing.dataset.loaded === "true") resolve();
       else {
-        existing.addEventListener("load", () => resolve(), { once: true });
-        existing.addEventListener("error", () => reject(new Error(`failed to load ${src}`)), { once: true });
+        existing.addEventListener("load", () => {
+          ac.abort();
+          resolve();
+        }, { once: true, signal: ac.signal });
+        existing.addEventListener("error", () => {
+          ac.abort();
+          reject(new Error(`failed to load ${src}`));
+        }, { once: true, signal: ac.signal });
       }
       return;
     }
@@ -213,9 +224,13 @@ function loadScriptTag(src: string): Promise<void> {
     s.async = true;
     s.addEventListener("load", () => {
       s.dataset.loaded = "true";
+      ac.abort();
       resolve();
-    }, { once: true });
-    s.addEventListener("error", () => reject(new Error(`failed to load ${src}`)), { once: true });
+    }, { once: true, signal: ac.signal });
+    s.addEventListener("error", () => {
+      ac.abort();
+      reject(new Error(`failed to load ${src}`));
+    }, { once: true, signal: ac.signal });
     document.head.appendChild(s);
   });
 }

@@ -6,6 +6,11 @@
    PauseProvider (mount once, wraps the app):
    - owns the SMIL clock: pause/unpause every SVG present, and via a
      MutationObserver every SVG mounted LATER (a concept opened after the toggle animates no more).
+     Shared ownership: loops suspended offscreen by the visibility
+     engine carry data-ambient-suspended and are skipped on the
+     unpause path — releasing the global hold never resurrects a
+     clock the visibility module owns (it resumes it when the loop
+     re-enters the viewport, holds permitting).
    -: the SMIL hold is `paused || prefers-reduced-motion` — the
      OS reduce preference freezes every SMIL loop exactly like the
      manual pause does (pauseAnimations on every rendered loop SVG, live unpause + resume when the preference turns off — the media query is listened to), making the globals.css reduce block's
@@ -29,6 +34,7 @@ import { Pause, Play } from "lucide-react";
 import { useSettingsStore } from "@/stores/platform";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useCatalog } from "@/components/platform/catalog-provider";
+import { SUSPENDED_ATTR } from "@/lib/ambient-visibility";
 
 const PAUSE_SELECTOR = "input, textarea, select, [contenteditable], .monaco-editor";
 
@@ -37,7 +43,7 @@ function applySmilPause(on: boolean, root: ParentNode = document) {
   for (const svg of svgs) {
     try {
       if (on) (svg as SVGSVGElement).pauseAnimations();
-      else (svg as SVGSVGElement).unpauseAnimations();
+      else if (!(svg as SVGSVGElement).hasAttribute(SUSPENDED_ATTR)) (svg as SVGSVGElement).unpauseAnimations();
     } catch {
       /* SVG without SMIL clock — nothing to pause */
     }

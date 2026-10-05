@@ -13,7 +13,7 @@ import { MODULES, moduleSequence } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { useLangStore, useSettingsStore, type ModuleId } from "@/stores/platform";
 import counts from "../../../docs/counts.json";
-import { getCourseAmbientLoop } from "@/components/animations/lazy-registry";
+import { getCourseAmbientLoop } from "@/components/animations/home-registry";
 
 /* ---------- live-typing terminal ----------
    The JS setTimeout loop now honors BOTH platform motion

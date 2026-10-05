@@ -21,7 +21,7 @@ import { useCatalog } from "@/components/platform/catalog-provider";
 import { MODULES, moduleSequence } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { useLangStore, useProgressStore, type ModuleId } from "@/stores/platform";
-import { isBespoke, getLazyAmbientLoop, prefetchConceptAssets } from "@/components/animations/lazy-registry";
+import { isBespoke, getLazyAmbientLoop, prefetchConceptAssets } from "@/components/animations/home-registry";
 
 /* ---------- Card icon sprite ----------
    The 5 per-card lucide icons (lucide-react v0.525.0, ISC — path data copied verbatim from dist/esm/icons) collapse into

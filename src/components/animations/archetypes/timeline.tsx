@@ -91,6 +91,10 @@ export function makeTimelineScene(
     const s = Math.max(0, step);
     const markerX = x0 + spanW * t;
     const fullStory = s >= graph.eras.length - 1;
+    const summaryNote = labels.summary;
+    /* M85.1 mitigation: no ?. / ?? inside JSX props — extract first */
+    const summaryTitle = summaryNote?.title;
+    const summaryText = summaryNote?.text ?? "";
     const hasSummary = Boolean(labels.summary) && s >= graph.eras.length;
 
     return (
@@ -154,7 +158,7 @@ export function makeTimelineScene(
         </g>
         {hasSummary ? (
           <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
-            <Note x={SUMMARY.x} y={SUMMARY.y} w={SUMMARY.w} title={labels.summary?.title} lines={[labels.summary?.text ?? ""]} color={accent} />
+            <Note x={SUMMARY.x} y={SUMMARY.y} w={SUMMARY.w} title={summaryTitle} lines={[summaryText]} color={accent} />
           </motion.g>
         ) : null}
       </Scene>

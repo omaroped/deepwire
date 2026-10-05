@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-05T01:31:54.551Z",
+  "packBytes": 353946829,
+  "packHuman": "337.55 MiB",
+  "tracked": 6209,
+  "biggest": [
+    "8645967\tpublic/pyodide/pyodide.asm.wasm",
+    "7031833\tpublic/monaco/vs/assets/ts.worker-BWKtMYOk.js",
+    "4152421\tdocs/qa/sheets/q57-drones.png",
+    "3230300\tdocs/qa/sheets/q57-networking.png",
+    "3018570\tdocs/qa/sheets/q57-robotics.png"
+  ]
+}

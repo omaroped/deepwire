@@ -60,5 +60,18 @@ const pyLib = await loadGuidedScene("py-libraries");
 if (pyLib && pyLib.bespoke === true) fail("py-libraries should be the storyboard fallback, not bespoke");
 else ok("py-libraries resolves to the storyboard fallback");
 
+/* 5 — home-registry drift law: the slim course-ambient map must track the
+   generated per-course fallback map exactly (courses/** storyboard set).
+   Guards the label-free home route graph against course additions. */
+import { COURSE_AMBIENT_IDS } from "../src/components/animations/home-registry.tsx";
+import { GENERATED_AMBIENT_FALLBACK } from "../src/generated/lazy-registry.ts";
+const genCourseKeys = Object.keys(GENERATED_AMBIENT_FALLBACK).sort();
+const homeKeys = [...COURSE_AMBIENT_IDS].sort();
+if (genCourseKeys.join(",") !== homeKeys.join(",")) {
+  fail(`home-registry course ambient drift: generated=[${genCourseKeys}] home=[${homeKeys}] — extend home-registry.tsx in the same commit as the new course`);
+} else {
+  ok(`home-registry course ambient keys track the generated fallback map (${homeKeys.length} courses)`);
+}
+
 console.log(failures === 0 ? "\nLAZY REGISTRY SYNC: PASS" : `\nLAZY REGISTRY SYNC: ${failures} FAILURES`);
 process.exit(failures === 0 ? 0 : 1);

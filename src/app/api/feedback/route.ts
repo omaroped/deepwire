@@ -3,7 +3,7 @@ import { hit } from "@/lib/api-guard";
 
 /* ============================================================
    /api/feedback: beta feedback sink.
-   Validates + console.logs a structured record (the beta ships with server logs as the sink — swap in a database/table by replacing ONLY the persist() function below).
+   Validates + logs a structured record (the beta ships with server logs as the sink — swap in a database/table by replacing ONLY the console.info call below).
    ============================================================ */
 
 export const runtime = "nodejs";
@@ -102,8 +102,8 @@ export async function POST(req: Request) {
     serverTs: new Date().toISOString(),
   };
 
-  /* ---- beta sink: structured console log (swap for a DB here) ---- */
-  console.log(`[feedback] ${JSON.stringify(record)}`);
+  /* ---- beta sink: structured JSON with the [api/*] prefix convention (swap for a DB by replacing ONLY this call) ---- */
+  console.info(`[api/feedback] ${JSON.stringify(record)}`);
 
   return NextResponse.json({ ok: true, id: record.id });
 }

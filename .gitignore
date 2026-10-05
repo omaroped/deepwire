@@ -106,3 +106,4 @@ upload/*.tar
 upload/*.tar.gz
 # future raw-dump directory — never track
 upload/raw/
+.eslintcache

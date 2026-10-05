@@ -71,6 +71,6 @@ export async function POST(req: Request): Promise<Response> {
     statusCode: typeof report["status-code"] === "number" ? report["status-code"] : null,
     policy: clip(report["original-policy"], 512),
   };
-  console.log(JSON.stringify({ kind: "csp-report", ...record }));
+  console.info(JSON.stringify({ kind: "csp-report", route: "/api/csp-report", ...record }));
   return new Response(null, { status: 204 });
 }

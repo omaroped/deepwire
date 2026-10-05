@@ -48,7 +48,7 @@ function DrPropulsionChoiceLoopBase({ labels }: { labels: Record<string, string>
         <line x1={-14} y1={0} x2={14} y2={0} stroke="var(--ink-3)" strokeWidth={1.4} />
         <line x1={0} y1={0} x2={0} y2={-26} stroke="var(--ink-3)" strokeWidth={1.4} />
         <g>
-          {/* D-010: needle rewinds with the beam (0.7→1), seamless at restart */}
+          {/* needle rewinds with the beam (0.7→1), seamless at restart */}
           <animateTransform attributeName="transform" type="rotate" values="-42 0 0;36 0 0;0 0 0;0 0 0;-42 0 0" keyTimes="0;0.2;0.4;0.7;1" dur={`${DUR}s`} repeatCount="indefinite" />
           <line x1={0} y1={0} x2={0} y2={-24} stroke="var(--net-green)" strokeWidth={2.6} strokeLinecap="round" />
         </g>

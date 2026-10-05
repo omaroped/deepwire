@@ -114,7 +114,7 @@ function ModuleBar({
 }
 
 /** time bars — SVG free, plain divs; RTL grows from the start edge.
- *  M95 fix: number + unit live INSIDE the bar together (no detached unit column). */
+ *  number + unit live INSIDE the bar together (no detached unit column). */
 function TimeBar({ title, minutes, max, unit, accent }: { title: string; minutes: number; max: number; unit: string; accent: string }) {
   const pct = max > 0 ? minutes / max : 0;
   const label = `${minutes} ${unit}`;
@@ -266,7 +266,7 @@ export function AnalyticsDashboard({ open, onClose }: { open: boolean; onClose: 
   const hasAnyData =
     conceptsSeen > 0 || totals.attempts > 0 || totals.mins > 0 || tutorAsks > 0;
   const passRateText = passRate === null ? "—" : `${passRate}%`;
-  /* single token — never wraps (M95 VLM fix: "4min 0min" stacked badly) */
+  /* single token — never wraps (VLM fix: "4min 0min" stacked badly) */
   const timeText = `${totals.mins} ${a.minutesShort}`;
   const overallAvgBest = useMemo(() => {
     const vals = Object.values(best);

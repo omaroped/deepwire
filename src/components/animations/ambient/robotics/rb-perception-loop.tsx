@@ -99,7 +99,7 @@ export function RbPerceptionLoop({ lang }: AmbientSceneProps) {
       <g>
         <rect x={130} y={236} width={220} height={20} rx={10} fill="var(--card)" stroke={GREEN} strokeWidth={1.4} />
         <line x1={146} y1={246} x2={334} y2={246} stroke={GREEN} strokeWidth={2.4}>
-          {/* 5.5s tiles DUR=11 exactly (S294) — was 4s (44s LCM); 2.2s neighbour is legal, left alone */}
+          {/* 5.5s tiles DUR=11 exactly — was 4s (44s LCM); 2.2s neighbour is legal, left alone */}
           <animate attributeName="opacity" values="0.55;1;0.55" dur="5.5s" repeatCount="indefinite" />
         </line>
         <ALbl x={240} y={262} size={12} fill={GREEN}>

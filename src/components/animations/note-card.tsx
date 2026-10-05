@@ -81,7 +81,7 @@ export function Note({
    * k=2.6 phone cap. Wrapping and the height law re-measure. */
   size?: number;
 }) {
-  /* M15: sentence lines wrap to the note width with exact SVG
+  /* sentence lines wrap to the note width with exact SVG
      metrics; the note grows downward. Measured in a layout
      effect (after DOM commit, before paint) and re-measured
      once webfonts finish loading — so wrapped geometry is

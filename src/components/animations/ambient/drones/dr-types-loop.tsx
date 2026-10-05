@@ -56,7 +56,7 @@ function DrTypesLoopBase({ labels }: { labels: Record<string, string> }) {
       {/* FixedWing — middle third: the gliding wing */}
       <Timed start={0.36} end={0.66} dur={DUR}>
         <g>
-          {/* D-010: glide fills the visible window; the return to start interpolates while the Timed gate holds opacity 0 */}
+          {/* glide fills the visible window; the return to start interpolates while the Timed gate holds opacity 0 */}
           <animateTransform attributeName="transform" type="translate" values="0 0;0 0;90 -10;180 0;0 0" keyTimes="0;0.36;0.51;0.66;1" dur={`${DUR}s`} repeatCount="indefinite" />
           <g transform="translate(150 120)">
             <path d="M -44 0 C -38 -6 -20 -8 6 -8 L 34 -6 C 40 -5 44 -3 46 0 C 40 3 34 5 6 6 L -20 7 C -34 6 -40 4 -44 0 Z" fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={1.8} />
@@ -64,7 +64,7 @@ function DrTypesLoopBase({ labels }: { labels: Record<string, string> }) {
             <path d="M -34 2 L -46 20 L -38 21 L -26 4 Z" fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={1.4} />
           </g>
         </g>
-        {/* the wing's lift arrow, riding along (same windowed glide — D-010) */}
+        {/* the wing's lift arrow, riding along (same windowed glide) */}
         <g>
           <animateTransform attributeName="transform" type="translate" values="0 0;0 0;90 -10;180 0;0 0" keyTimes="0;0.36;0.51;0.66;1" dur={`${DUR}s`} repeatCount="indefinite" />
           <line x1={150} y1={98} x2={150} y2={78} stroke="var(--net-green)" strokeWidth={2.4} strokeLinecap="round" />
@@ -78,7 +78,7 @@ function DrTypesLoopBase({ labels }: { labels: Record<string, string> }) {
         <g transform="translate(240 120)">
           {/* the wing emerges */}
           <path d="M -60 6 C -50 -2 -18 -6 18 -6 L 46 -4 C 54 -3 58 -1 60 4 C 52 7 44 9 18 10 L -18 11 C -40 10 -52 9 -60 6 Z" fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={1.8}>
-            {/* D-010: emergence windowed to the full 12s cycle (was a 3.72s one-shot that wrapped mid-window) */}
+            {/* emergence windowed to the full 12s cycle (was a 3.72s one-shot that wrapped mid-window) */}
             <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.687;0.75;0.97;1" dur={`${DUR}s`} repeatCount="indefinite" />
           </path>
           {/* the rotor pair slows and fades out */}
@@ -90,7 +90,7 @@ function DrTypesLoopBase({ labels }: { labels: Record<string, string> }) {
                 <line x1={-10} y1={0} x2={10} y2={0} stroke="var(--mod-drones)" strokeWidth={1.8} strokeLinecap="round" />
               </g>
               <circle r={12} fill="none" stroke="var(--mod-drones)" strokeWidth={1.2}>
-                {/* D-010: disc born at window open, fades as the rotor slows — full-cycle, seamless */}
+                {/* disc born at window open, fades as the rotor slows — full-cycle, seamless */}
                 <animate attributeName="opacity" values="0;0;1;0.25;0" keyTimes="0;0.69;0.725;0.85;1" dur={`${DUR}s`} repeatCount="indefinite" />
               </circle>
             </g>

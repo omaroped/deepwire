@@ -178,7 +178,7 @@ function ModeTab({
 }
 
 /* ============================================================
-   Player bar + narration (M22)
+   Player bar + narration
    ============================================================ */
 
 export function PlayerBar({

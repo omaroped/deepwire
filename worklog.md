@@ -1842,3 +1842,47 @@ Work Log:
   +401 test assertions (test:ci 31 files ~3s) · 4 new CI gates (budgets, file-size, lockfile hosts, worklog, plausibility)
   Q-board: Q7.4-7.6, Q8.1-8.6, Q9.1-9.5, Q10.1-10.3 all DONE/NEEDS-OMAR; Q5.5-7.3 were closed by the parallel session pre-campaign
 - NEEDS-OMAR ledger: BFG history rewrite (294MB pack), resequence proposal, tutor provider swap, accent text variants, INP budget conversation
+---
+Task ID: W1-b3
+Agent: sub-agent W1-b3
+Task: milestone tags stripped — lane platform+concept+prims
+
+Work Log:
+- 11 lane files, 24 comment lines scrubbed (S089/S099/M02/M14.3/M15/M20/M22/M26.2/M26.3/M28/M29/M76/M77/M82/M85/M95/R7.1/R7.2/R7.3/R9.5) — tags dropped, facts kept verbatim (RTL notes, layer order, drawer portal rationale, count-token law)
+- Guard names became words: "additive" (was S089), "M95 fix" → plain fact, "(M02/4.4)" section crumb removed with banner kept
+- 4 remaining rg hits = SVG path data in journey.tsx (`d="M12 6v6l4 2"` etc.) — string literals, left as data per rules
+- Q-series refs (Q1.1/Q1.7/Q3.x/Q4.x) and ADR/Omar-P0 markers out of pattern scope — untouched
+- typecheck exit 0; diffs verified comments-only; non-lane working-tree changes (page.tsx, explain/route.ts) belong to parallel lanes
+Stage Summary:
+- W1-b3 lane clean: 0 tag comments left in platform+concept+animations lane; 4 path-data hits reported as data
+---
+Task ID: W1-b4
+Agent: sub-agent W1-b4
+Task: milestone tags stripped — lane animation scenes+loops
+
+Work Log:
+- 31 lane files, 50 comment lines scrubbed (S085-S098/S111/S294/S295/S303/S349/D-010/D-013/D-017/D-022/M15/R7.1-R7.3) — tags dropped, facts kept word-for-word (period/seam truth, tile counts, guided-quiescence, bidi laws, C-rate & ESC sizing laws)
+- Bare tag crumbs deleted with dead parens ("(S294)", "(D-022)", "(S097 law)"); live facts inside parens kept ("(4 laps/loop)", "(11s tiles)")
+- No code, strings, JSX, or data-motion-map/label trees touched — diff verified line-per-line comment-only; scene gates untouched
+- Q-series refs (Q3.5/Q3.8) out of pattern scope — left in place
+- 0 remaining rg hits across drones/ ambient/ robotics/ networking/ archetypes/ layout/ + content/types.ts
+- typecheck exit 0; non-lane working-tree changes (platform/concept/prims, page.tsx, worklog W1-b3) belong to parallel lanes — untouched
+Stage Summary:
+- W1-b4 lane clean: 0 milestone-tag comments left in animation scenes+loops lane (50 removed, 31 files); no left-as-data hits in lane.
+---
+Task ID: W1-b2
+Agent: sub-agent W1-b2
+Task: milestone tags stripped — lane app+lib+stores
+
+Work Log:
+- 38/38 tag hits stripped across the 10 lane files (page.tsx 16, platform.ts 7, api/explain 5, env 3, AuditProbeClient 2, 1 each in layout/exemplar-graphs/search-index/validators/course-constants)
+- Comments only, minimal per-line edits: tag+dash forms -> bare fact ("/* M82 — learning analytics dashboard */" -> "/* learning analytics dashboard */"); guard-name tags -> words ("the M85 warm-up" -> "the idle warm-up", "(S274) swaps hit()" -> "swaps hit()")
+- env.ts used the sanctioned exception: "S265" code dropped from throw/console.warn MESSAGE strings, facts kept ("env validation FAILED (prod deploy must fail fast)" / "env warnings (dev continues)")
+- Rule-3 due diligence: tests/ci/course-package-schema.test.mjs asserts on "paragraphs", not "M12"; no test asserts on env messages, bootstrap script, or course-constants text
+- layout.tsx hit is a JS comment inside the bootstrapScript template literal — inert script comment, not rendered data; stripped per lane assignment
+- Verified: bun run typecheck exit 0, lint 0/0, test:ci ALL PASS, rg re-scan of lane = 0 remaining
+- Left as data: 0 (no exemptions touched: search-data.ts, generated/**, ledger-snapshot.ts untouched)
+- Note: shared-tree git diff also shows components/** + worklog.md edits from parallel agents (file-disjoint lanes) — untouched by this agent
+
+Stage Summary:
+- 10 lane files, 38 tags removed, 0 left-as-data; diff is comment-only (+2 sanctioned env.ts diagnostic messages), typecheck/lint/test:ci green

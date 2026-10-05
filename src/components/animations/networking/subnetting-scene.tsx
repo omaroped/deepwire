@@ -96,7 +96,7 @@ function StepOne({ labels }: { labels: SubnettingLabels }) {
             strokeWidth={2}
             initial={{ opacity: 0 }}
             /* one-shot entrance pulse → hold at the active opacity (motion law:
-               guided scenes must reach quiescence — S111/D-022) */
+               guided scenes must reach quiescence) */
             animate={{ opacity: [0, 0.8, 0.3] }}
             transition={{ duration: 1.6, times: [0, 0.5, 1] }}
           />
@@ -374,7 +374,7 @@ function StepMap({ labels }: { labels: SubnettingLabels }) {
           stroke={CYAN}
           strokeWidth={2}
           initial={{ opacity: 0 }}
-          /* one-shot entrance pulse → hold (motion law: guided quiescence, D-022) */
+          /* one-shot entrance pulse → hold (motion law: guided quiescence) */
           animate={{ opacity: [0, 0.8, 0.3] }}
           transition={{ duration: 1.6, times: [0, 0.5, 1] }}
         />

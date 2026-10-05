@@ -55,7 +55,7 @@ export function TcpUdpLoop(_: AmbientSceneProps) {
           { y: 150, c: "var(--net-amber)" },
           { y: 130, c: "var(--net-amber)" },
         ].map((row, i) => {
-          /* M15: lawful windowed pulse — keyTimes span [0,1], first 0, last 1 */
+          /* lawful windowed pulse — keyTimes span [0,1], first 0, last 1 */
           const pulse = pulseAnim(0.52 + i * 0.06, 0.06, 0.14, 0.85);
           return (
             <g key={i}>

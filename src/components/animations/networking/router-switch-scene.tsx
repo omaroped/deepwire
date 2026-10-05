@@ -191,7 +191,7 @@ function StepFlood({ labels }: { labels: RouterSwitchLabels }) {
             stroke={DANGER}
             strokeWidth={2}
             initial={{ opacity: 0 }}
-            /* one-shot entrance pulse → hold (motion law: guided quiescence, D-022) */
+            /* one-shot entrance pulse → hold (motion law: guided quiescence) */
             animate={{ opacity: [0, 0.8, 0.3] }}
             transition={{ duration: 1.4, times: [0, 0.5, 1] }}
           />

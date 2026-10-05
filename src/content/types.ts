@@ -124,7 +124,7 @@ export function validateSteps(steps: GuidedStep[], where: string): string[] {
   return errs;
 }
 
-/** S303 — motion-idea vocabulary: unique kebab ids, steps within 1–5. */
+/** motion-idea vocabulary: unique kebab ids, steps within 1–5. */
 export function validateMotionIdeas(ideas: MotionIdea[] | undefined, where: string): string[] {
   if (!ideas?.length) return [];
   const errs: string[] = [];

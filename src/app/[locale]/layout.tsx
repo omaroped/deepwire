@@ -180,7 +180,7 @@ export const viewport: Viewport = {
  */
 const bootstrapScript = `
 (function () {
-  /* M84: mark JS as active before first paint — crawler briefs on
+  /* mark JS as active before first paint — crawler briefs on
      /concept pages hide for real visitors (overlay opens instead) */
   document.documentElement.setAttribute("data-js", "1");
   try {

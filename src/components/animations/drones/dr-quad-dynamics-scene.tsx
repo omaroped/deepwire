@@ -119,7 +119,7 @@ function StepBalance({ labels, stepT }: { labels: Record<string, string>; stepT?
 function StepRoll({ labels, stepT }: { labels: Record<string, string>; stepT?: number }) {
   const t = stepT ?? 1;
   const slide = 26 + t * 90;
-  /* S085: the response follows the command — speeds interpolate from the
+  /* the response follows the command — speeds interpolate from the
      hover baseline toward the roll law as the command ramps (cause grows
      before effect), so the arrow/tilt stay monotonic with the difference */
   const k = Math.max(0, Math.min(1, t));
@@ -148,7 +148,7 @@ function StepRoll({ labels, stepT }: { labels: Record<string, string>; stepT?: n
 function StepPitch({ labels, stepT }: { labels: Record<string, string>; stepT?: number }) {
   const t = stepT ?? 1;
   const slide = 26 + t * 90;
-  /* S085: same command→response ramp as the roll step, pitch law */
+  /* same command→response ramp as the roll step, pitch law */
   const k = Math.max(0, Math.min(1, t));
   const speeds: Speeds = [0.55 - k * 0.2, 0.55 - k * 0.2, 0.55 + k * 0.3, 0.55 + k * 0.3];
   return (

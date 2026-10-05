@@ -123,7 +123,7 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
      the camera stays off, never guesses. */
   const focusRect = mode === "guided" ? focusRectFor(conceptId, player.state.stepIndex) : null;
 
-  /* ---------- keyboard controls (M14.3/M26.3, RTL-aware) ---------- */
+  /* ---------- keyboard controls (RTL-aware) ---------- */
   /* P04-B1 — the trap owns Tab cycling + focus restore; Escape stays
      with the guarded window map below (it already defers to Radix
      layers, the tutor and focus mode). */
@@ -135,13 +135,13 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
-      /* M28: never hijack modifier combos (⌘K/Ctrl+K opens the palette) */
+      /* never hijack modifier combos (⌘K/Ctrl+K opens the palette) */
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      /* M28/M29: a Radix dialog layer above (palette / glossary) owns the
+      /* a Radix dialog layer above (palette / glossary) owns the
          keyboard while it is open — overlay shortcuts must stay silent,
          including Escape, so the top layer closes alone. */
       if (document.querySelector('[data-state="open"][role="dialog"]')) return;
-      /* M76: while the tutor panel owns focus/Escape, stay silent */
+      /* while the tutor panel owns focus/Escape, stay silent */
       if (document.querySelector('[data-tutor-open="true"]')) return;
       /* Omar P0: while the stage is in fullscreen focus mode, Escape
          belongs to the frame (exits focus) — the overlay stays open */
@@ -216,7 +216,7 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
     );
   }
 
-  /* M85 — per-concept chunk still loading: honest loading shell */
+  /* per-concept chunk still loading: honest loading shell */
   if (!content) {
     return (
       <motion.div
@@ -409,7 +409,7 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
           ) : null}
         </div>
 
-        {/* M76 — AI tutor: knows the concept, the step, and the mode */}
+        {/* AI tutor: knows the concept, the step, and the mode */}
         <TutorPanel
           open={tutorOpen}
           onOpenChange={setTutorOpen}
@@ -436,7 +436,7 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
   );
 }
 
-/* ---------- prev/next bar (M26.2) ---------- */
+/* ---------- prev/next bar ---------- */
 
 function ConceptNav({
   lang,

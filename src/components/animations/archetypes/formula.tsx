@@ -14,7 +14,7 @@
    Labels: per-token name/body, optional takeaway.
 
    Render plan (full beat): centered formula band (MonoLbl-size
-   tokens, operators proper × ÷ − per S349), token callouts as
+   tokens, operators proper × ÷ −), token callouts as
    grow-aware Cards below/above, active token lifts (step-driven
    fill), takeaway Note after the measured callout band.
    ============================================================ */

@@ -188,7 +188,7 @@ import { useFontsTick } from "./measure";
  * - inside an auto-width Box it stays single-line and declares
  *   BOTH width and height (shrink-to-fit pill/card).
  * Rows flow downward from the content top; per-row direction and
- * logical alignment follow the R7.2/R7.3 laws. */
+ * logical alignment follow the laws. */
 export function BoxText({
   text,
   role = "body",

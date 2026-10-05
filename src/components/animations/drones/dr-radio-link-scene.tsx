@@ -159,7 +159,7 @@ function StepFreq({ labels }: { labels: Record<string, string> }) {
 /* ---------- Step 3: antennas and range ---------- */
 
 function StepAntenna({ labels, stepT }: { labels: Record<string, string>; stepT?: number }) {
-  /* S097: the aircraft recedes with the beat and the signal bar follows —
+  /* the aircraft recedes with the beat and the signal bar follows —
      strength ↓ as distance ↑, the range law rendered as geometry */
   const t = stepT ?? 1;
   return (
@@ -200,7 +200,7 @@ function StepAntenna({ labels, stepT }: { labels: Record<string, string>; stepT?
         {labels.gaugeSignal}
       </Lbl>
       <rect x={560} y={392} width={300} height={16} rx={8} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1} />
-      {/* the signal bar falls as the aircraft recedes (S097 law) */}
+      {/* the signal bar falls as the aircraft recedes */}
       <rect x={560} y={392} width={240 - 160 * t} height={16} rx={8} fill="var(--net-green)" className="signal-bar" />
       <Lbl x={545} y={440} size={12} fill="var(--ink-2)" anchor="end">
         {labels.gaugeAnt}

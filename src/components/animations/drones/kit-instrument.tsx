@@ -30,7 +30,7 @@ export function ForceArrow({
   color?: string;
   dashed?: boolean;
   width?: number;
-  /** S086: stable class on the shaft line — lets teaching contracts measure vector length */
+  /** stable class on the shaft line — lets teaching contracts measure vector length */
   shaftClass?: string;
 }) {
   const len = Math.hypot(dx, dy);
@@ -103,7 +103,7 @@ export function PwmTrace({
   color?: string;
   /** when set, draws a second ghost trace at the previous duty */
   activeDuty?: number;
-  /** additive (S089): stable class on the active trace path for the contracts */
+  /** additive: stable class on the active trace path for the contracts */
   traceClass?: string;
 }) {
   return (

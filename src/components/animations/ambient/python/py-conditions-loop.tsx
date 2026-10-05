@@ -55,7 +55,7 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
       {/* the diamond */}
       <path d={`M ${CX} ${CY - 30} L ${CX + 40} ${CY} L ${CX} ${CY + 30} L ${CX - 40} ${CY} Z`} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
       {/* Q3.8 — raw <text> → Code primitive: a standalone code keyword
-          is ALWAYS ltr + isolated + mono (Q3.5/R7.1 law) */}
+          is ALWAYS ltr + isolated + mono (Q3.5 law) */}
       <Code x={CX} y={CY + 1} text="if" align="center" fill={AMBER} />
 
       {/* the lamp — green then red */}

@@ -34,7 +34,7 @@ export function Lbl({
   weight?: number;
   anchor?: "start" | "middle" | "end";
   opacity?: number;
-  /** additive (S089): merge a stable contract class into the svg-lbl class */
+  /** additive: merge a stable contract class into the svg-lbl class */
   className?: string;
   /** Q3.2: Note keeps its alphabetic baseline (wrap math depends on it);
    * everything else centers on y as before. */
@@ -43,7 +43,7 @@ export function Lbl({
    * must never be covered; the occlusion detector reads this. */
   layer?: LayerName;
 }) {
-  /* Q3.2 — font & direction by role (R7.1/R7.2): any strong Arabic
+  /* Q3.2 — font & direction by role: any strong Arabic
      character makes the string rtl (Arabic-first law); Latin/neutral
      strings stay ltr. The .svg-lbl class keeps its latin-first family
      stack; Arabic glyphs fall through to the Arabic family per-glyph. */
@@ -60,7 +60,7 @@ export function Lbl({
   /* Preserve pre-Q3.2 physical geometry: SVG resolves text-anchor against
      the element direction, so an rtl string anchored "start" would grow
      leftward from x. Flipping start/end for rtl keeps the box exactly
-     where the forced-LTR era put it. Logical anchors per R7.3 arrive with
+     where the forced-LTR era put it. Logical anchors arrive with
      the SceneText primitive (Q3.4), reviewed scene by scene. */
   const phys: "start" | "middle" | "end" =
     dir === "rtl" ? (anchor === "start" ? "end" : anchor === "end" ? "start" : "middle") : anchor;

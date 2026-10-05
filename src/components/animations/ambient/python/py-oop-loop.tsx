@@ -113,9 +113,9 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
 
       {/* the conveyor belt */}
       <rect x={40} y={BELT_Y + 26} width={400} height={12} rx={6} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.2} />
-      {/* S294/S295: the 1.5s staggered-begin self-pulse never closed at the 11s wrap
+      {/* the 1.5s staggered-begin self-pulse never closed at the 11s wrap
           (seam gate: circle:19 Δ0.2208) — each roller now dips once inside its own
-          window of the full loop, resting at its base opacity 0.35 (S294: 11s tiles). */}
+          window of the full loop, resting at its base opacity 0.35 (11s tiles). */}
       {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => {
         const dip = loopPulse(0.04 + i * 0.1, 0.05, 0.07, 0.12, 0.35);
         return (

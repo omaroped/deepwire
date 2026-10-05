@@ -356,7 +356,7 @@ function StepPrivacy({ labels }: { labels: MacLabels }) {
           strokeWidth={1.4}
           strokeDasharray="5 7"
           initial={{ opacity: 0 }}
-          /* one-shot radar sweep → hold (motion law: guided quiescence, D-022) */
+          /* one-shot radar sweep → hold (motion law: guided quiescence) */
           animate={{ opacity: [0, 0.7, 0.35] }}
           transition={{ duration: 2, times: [0, 0.5, 1], delay: i * 0.3 }}
         />

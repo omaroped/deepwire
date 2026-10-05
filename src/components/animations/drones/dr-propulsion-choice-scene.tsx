@@ -161,7 +161,7 @@ function StepRule({ labels }: { labels: Record<string, string> }) {
         <Lbl x={605} y={232} size={13.5} fill="var(--ink-3)">
           kg
         </Lbl>
-        {/* the needle resting at 4 — double (S090: classed for the contract) */}
+        {/* the needle resting at 4 — double (classed for the contract) */}
         <line x1={566} y1={250} x2={646} y2={250} stroke="var(--net-green)" strokeWidth={3.4} strokeLinecap="round" className="thrust-needle" />
         <circle cx={646} cy={250} r={5} fill="var(--net-green)" />
         <Lbl x={605} y={364} size={13.5} weight={700} fill="var(--net-green)">
@@ -170,7 +170,7 @@ function StepRule({ labels }: { labels: Record<string, string> }) {
       </g>
       {/* the hovering quad — motors at half power */}
       <QuadTop x={480} y={232} arm={30} motorSpeeds={[0.5, 0.5, 0.5, 0.5]} />
-      {/* S090: the per-motor share of the 2:1 law — 4 kg total across 4 rotors */}
+      {/* the per-motor share of the 2:1 law — 4 kg total across 4 rotors */}
       <Lbl x={480} y={314} size={13.5} weight={700} fill="var(--net-green)" className="per-motor-law">
         {"4 × 1 kg"}
       </Lbl>

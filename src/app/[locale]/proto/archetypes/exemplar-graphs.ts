@@ -32,7 +32,7 @@ export const FLOW_GRAPH: FlowGraph = {
 
 /* ---------- timeline: "milestones of flight" (4 eras) ----------
    x = the era point (the archetype clamps the axis ends); year = numeric
-   token, Western digits (S348 law). */
+   token, Western digits. */
 export const TIMELINE_GRAPH: TimelineGraph = {
   eras: [
     { id: "wright", x: 170, year: "1903" },

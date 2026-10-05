@@ -122,7 +122,7 @@ function StepRoot({ labels }: { labels: DNSLabels }) {
       />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.3 }}>
         {/* Q3.5: MixedLbl isolates ".com" as an LTR mono island — the
-            dot can no longer glue to the Arabic word (R7.1/R7.2) */}
+            dot can no longer glue to the Arabic word */}
         <MixedLbl x={700} y={218} size={14} fill="var(--net-violet)" text={labels.referral} />
       </motion.g>
       <Note x={140} y={140} w={280} title={labels.rootNote} lines={[labels.rootNoteText]} color="var(--net-amber)" />

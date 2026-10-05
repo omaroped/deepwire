@@ -87,7 +87,7 @@ function StepExample({ labels }: { labels: Record<string, string> }) {
       <BatteryGlyph x={170} y={250} cells={6} level={1} label="10000 mAh · 6S" />
       <Readout x={62} y={150} label={labels.stepCapacity} value="10 Ah" color={DR_ACCENT} w={150} />
       <Readout x={62} y={330} label={labels.stepCurrent} value="21 A" color="var(--danger)" w={150} />
-      {/* the division chain — formula → substitution → result, top to bottom (S092 order law) */}
+      {/* the division chain — formula → substitution → result, top to bottom (order law) */}
       <Lbl x={400} y={200} size={20} weight={700} fill="var(--mod-drones-text)">
         {"60 × 10 = 600"}
       </Lbl>

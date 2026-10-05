@@ -102,6 +102,6 @@ export interface TermEntry {
   conceptTitle: { ar: string; en: string };
 }
 
-/* M85 — the precomputed catalog is already sorted deterministically
+/* The precomputed catalog is already sorted deterministically
    (module rank → Latin term → concept id) by the generator. */
 export const PALETTE_TERMS: TermEntry[] = GENERATED_TERMS as TermEntry[];

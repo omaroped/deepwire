@@ -97,7 +97,7 @@ function CardIcon({ name, className }: { name: CardIconName; className: string }
   );
 }
 
-/* ---------- lazy ambient card preview (M85) ---------- */
+/* ---------- lazy ambient card preview ---------- */
 
 function AmbientPreview({ conceptId }: { conceptId: string }) {
   const [ref, inView] = useReveal<HTMLDivElement>("120px");
@@ -124,7 +124,7 @@ function AmbientPreview({ conceptId }: { conceptId: string }) {
   );
 }
 
-/* ---------- concept card (M20) ---------- */
+/* ---------- concept card ---------- */
 
 function ConceptCard({
   conceptId,

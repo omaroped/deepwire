@@ -219,7 +219,7 @@ export function SceneText({
    Q3.5 — Code primitive family.
 
    Code tokens (append("سكر"), 192.168.1.10, SYN, .com) are
-   ALWAYS ltr + isolated + mono (R7.1) — even when the token
+   ALWAYS ltr + isolated + mono — even when the token
    contains Arabic string literals. That is the difference from
    SceneText: prose lets the string pick its direction; code is
    ltr by contract.
@@ -303,7 +303,7 @@ export function codeAwareChildren(text: string): ReactNode[] {
 
 /** Lbl that isolates protocol tokens (.com, example.com, IPv4) inside
  * the sentence as LTR mono islands. Identical geometry to Lbl when the
- * string carries no token. `anchor` is LOGICAL (R7.3) — "start" is the
+ * string carries no token. `anchor` is LOGICAL — "start" is the
  * reading start of the string; pass `phys` to pin the physical anchor
  * explicitly (block-coherent note rows). */
 export function MixedLbl({
@@ -357,8 +357,8 @@ export function MixedLbl({
 }
 
 /** Q3.6 — SceneParagraph: top-flowing prose block that replaces
- * foreignObject divs. Role font (R7.1), per-string direction (R7.2),
- * logical anchoring (R7.3): "start" rows anchor at the reading start —
+ * foreignObject divs. Role font, per-string direction,
+ * logical anchoring: "start" rows anchor at the reading start —
  * for rtl text the block right-aligns inside the budget. Rows wrap
  * within `w` and flow downward from `y` (row i centers at
  * y + (i + 0.5) * lineHeight). */

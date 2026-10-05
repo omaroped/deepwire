@@ -133,7 +133,7 @@ function StepRole({ labels }: { labels: Record<string, string> }) {
       <FlowDot path="M 330 250 C 260 250 190 250 150 250" dur={1.8} index={3} count={4} color="var(--net-amber)" r={3} trail />
       <BatteryGlyph x={852} y={250} cells={3} level={0.7} />
       <MotorGlyph x={110} y={250} spinning />
-      {/* S089/D-013: the ESC sizing law, computed from course-constants (70 A motor → 80–100 A band) */}
+      {/* the ESC sizing law, computed from course-constants (70 A motor → 80–100 A band) */}
       <Lbl x={480} y={326} size={13} weight={700} fill="var(--net-amber)" className="esc-band-readout">
         {`${escBandA(ESC_MOTOR_REF_A)[0]}–${escBandA(ESC_MOTOR_REF_A)[1]} A`}
       </Lbl>

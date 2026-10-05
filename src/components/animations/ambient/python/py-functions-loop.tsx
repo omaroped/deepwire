@@ -72,7 +72,7 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
             );
           })}
           <circle r={7} fill="var(--panel)" stroke={AMBER} strokeWidth={1.4} />
-          {/* 1.8s tiles DUR=9 exactly (S294) — was 1.6s; one full revolution inside the execute window */}
+          {/* 1.8s tiles DUR=9 exactly — was 1.6s; one full revolution inside the execute window */}
           <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.8s" begin={`${0.3 * DUR}s`} end={`${0.64 * DUR}s`} repeatCount="none" />
         </g>
       </g>

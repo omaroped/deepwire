@@ -205,7 +205,7 @@ function StepWeather({ labels }: { labels: Record<string, string> }) {
 /* ---------- Step 4: crosswind bends the track, thrust corrects ---------- */
 
 function StepWind({ labels, stepT }: { labels: Record<string, string>; stepT?: number }) {
-  /* S087: the wind strengthens with the beat and the compensating push
+  /* the wind strengthens with the beat and the compensating push
      grows WITH it — wind ↑ ⇒ correction ↑, the scene's monotonic law */
   const t = stepT ?? 1;
   const gust = 55 + t * 55;

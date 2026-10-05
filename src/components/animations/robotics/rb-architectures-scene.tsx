@@ -124,7 +124,7 @@ function StepWhere({ labels: L, placeLabels }: { labels: RbArchitecturesLabels; 
               <circle cx={p.x + 12} cy={p.y - 32} r={2.4} fill={GREEN} />
             </g>
           ) : null}
-          {/* the floating question above each — one-shot pulse → hold (D-022) */}
+          {/* the floating question above each — one-shot pulse → hold */}
           <motion.text
             x={p.x}
             y={p.y + 44}
@@ -190,7 +190,7 @@ function StepNOS({ labels: L, placeLabels }: { labels: RbArchitecturesLabels; pl
           </g>
         ))}
         {/* one-shot couriers: each departs once and HOLDS at the far
-            border — messages arrive, boundaries hold (D-022) */}
+            border — messages arrive, boundaries hold */}
         {[0, 1].map((i) => (
           <motion.g key={`dot-${i}`} initial={{ x: 0 }} animate={{ x: 74 }} transition={{ delay: 1.15 + i * 0.3, duration: 0.7, ease: "easeInOut" }}>
             <circle cx={302 + i * 290} cy={320} r={4.5} fill={AMBER} className={glowClassOf(AMBER)} />
@@ -347,7 +347,7 @@ function StepSubsumption({ labels: L }: { labels: RbArchitecturesLabels }) {
             {ly.note}
           </Lbl>
           {/* the suppression arrow from the layer above — box edge to
-              box edge, drawn once, holding (D-022) */}
+              box edge, drawn once, holding */}
           {i > 0 ? (
             <motion.path
               d={`M 642 ${layers[i - 1].y} L 694 ${layers[i - 1].y} L 694 ${ly.y} L 658 ${ly.y}`}

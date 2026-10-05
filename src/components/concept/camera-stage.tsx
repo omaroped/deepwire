@@ -242,7 +242,7 @@ export function CameraStage({
           </motion.div>
         </div>
 
-        {/* M77 — sandbox/HUD overlay layer: above every transform, never moved by the camera */}
+        {/* sandbox/HUD overlay layer: above every transform, never moved by the camera */}
         {overlays ? (
           <div className="pointer-events-none absolute inset-0 z-10">{overlays}</div>
         ) : null}

@@ -150,7 +150,7 @@ function StepPm({ labels }: { labels: Record<string, string> }) {
         <Lbl x={784} y={205} size={13.5} fill="var(--ink-3)" anchor="start">
           PM · V
         </Lbl>
-        {/* D-017 fixed: the PM reads the 6S pack — nominal from course-constants, no invented sag number */}
+        {/* the PM reads the 6S pack — nominal from course-constants, no invented sag number */}
         <Lbl x={784} y={223} size={15} weight={700} fill="var(--net-amber)" anchor="start" className="pm-voltage-readout">
           {`${seriesVoltageLabel(6)}V`}
         </Lbl>

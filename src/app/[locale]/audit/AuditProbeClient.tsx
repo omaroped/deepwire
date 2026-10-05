@@ -144,7 +144,7 @@ function AuditProbe() {
     );
   }
 
-  /* ---------- tutor panel mode (M76): state 0 = quick prompts,
+  /* ---------- tutor panel mode: state 0 = quick prompts,
      state 1 = full exchange with a long grounded answer ---------- */
   if (labId === "tutor") {
     /* Q5.3 (ADR-0015): canned tutor fixtures from the catalog — ui.auditProbe */
@@ -183,7 +183,7 @@ function AuditProbe() {
     );
   }
 
-  /* ---------- scene mode (M15, unchanged) ---------- */
+  /* ---------- scene mode (unchanged) ---------- */
   return (
     <main
       data-audit-root

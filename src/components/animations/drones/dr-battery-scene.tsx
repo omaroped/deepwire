@@ -192,7 +192,7 @@ function StepCRate({ labels }: { labels: Record<string, string> }) {
       <Lbl x={480} y={274} size={12} fill="var(--ink-3)">
         C
       </Lbl>
-      {/* S091: the C-rate discharge law, computed from course-constants */}
+      {/* the C-rate discharge law, computed from course-constants */}
       <Lbl x={480} y={348} size={13} weight={700} fill="var(--mod-drones-text)" className="crate-law">
         {`${WORKED_C_RATING}C \u00d7 10Ah = ${maxDischargeA(WORKED_C_RATING, 10)} A`}
       </Lbl>
@@ -264,7 +264,7 @@ function StepVoltage({
       <Lbl x={480} y={166} size={12} fill="var(--ink-3)">
         {`${labels.cellCount} · ${cells}`}
       </Lbl>
-      {/* S091: the full S→V ladder — more cells ⇒ higher voltage, all three states visible and classed */}
+      {/* the full S→V ladder — more cells ⇒ higher voltage, all three states visible and classed */}
       <g>
         <Lbl x={330} y={258} size={12} fill="var(--ink-2)" className="volt-3s">
           {`3S = ${seriesVoltageLabel(3)} V`}

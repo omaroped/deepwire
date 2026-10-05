@@ -44,16 +44,16 @@ if (!parsedPublic.success) errors.push(`public env: ${parsedPublic.error.issues.
 const isProdDeploy = process.env.VERCEL === "1";
 
 if (errors.length && isProdDeploy) {
-  throw new Error(`S265 env validation FAILED (prod deploy must fail fast):\n  ${errors.join("\n  ")}`);
+  throw new Error(`env validation FAILED (prod deploy must fail fast):\n  ${errors.join("\n  ")}`);
 }
 if (errors.length && process.env.NODE_ENV !== "test") {
-  console.warn(`S265 env warnings (dev continues):\n  ${errors.join("\n  ")}`);
+  console.warn(`env warnings (dev continues):\n  ${errors.join("\n  ")}`);
 }
 
 export const env = {
   ...(parsedPublic.data ?? {}),
   ...(parsed.data ?? {}),
-  /** S192/S265 — the resolved site URL with the dev fallback applied */
+  /** The resolved site URL with the dev fallback applied */
   resolvedSiteUrl: parsedPublic.data?.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 } as z.infer<typeof serverSchema> & z.infer<typeof publicSchema> & { resolvedSiteUrl: string };
 

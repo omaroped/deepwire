@@ -66,5 +66,5 @@ export const WORKED_C_RATING = 25;
 export const WORKED_PACK_AH = 10;
 
 function round1(n: number): number {
-  return Math.round(n * 10) / 10; /* round-half-up at 1 decimal (S077 governs prose) */
+  return Math.round(n * 10) / 10; /* round-half-up at 1 decimal */
 }

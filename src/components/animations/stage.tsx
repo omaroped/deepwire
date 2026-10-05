@@ -70,7 +70,7 @@ export function Scene({
   );
 }
 
-/* ---------- Blueprint house style (M02/4.4) ---------- */
+/* ---------- Blueprint house style ---------- */
 
 export function BlueprintFrame({
   dwg,

@@ -172,7 +172,7 @@ export function ALbl({
 }) {
   /* Q3.8 — same migration the guided scenes took in Q3.7: pure-string
      children route through MixedLbl, which enforces the three text
-     laws on ambient captions — per-string direction (R7.2: any strong
+     laws on ambient captions — per-string direction (any strong
      Arabic character → rtl, matching the Q2.6 bidi detector),
      unicode-bidi: isolate per node, and Q3.5 code-token islands
      (dotted/protocol Latin stays a mono LTR tspan inside Arabic

@@ -204,7 +204,7 @@ export function Header({
           </span>
         </button>
 
-        {/* desktop tabs — Q1.7: labels never wrap (R9.5); the nav scrolls
+        {/* desktop tabs — Q1.7: labels never wrap; the nav scrolls
             horizontally instead of wrapping when many courses are loaded */}
         <nav className="no-scrollbar hidden flex-1 items-center gap-1 overflow-x-auto lg:flex" aria-label={d.nav.home}>
           {MODULE_IDS.map((m) => {
@@ -236,16 +236,16 @@ export function Header({
           ))}
         </nav>
 
-        {/* toggles — M95 note: the four surface triggers (labs/search/glossary/
+        {/* toggles — the four surface triggers (labs/search/glossary/
             analytics) collapse below sm because the mobile drawer carries
             them all; the row stays 18px inside the 390px frame */}
         <div className="ms-auto flex items-center gap-1 sm:gap-1.5 lg:ms-0 lg:gap-1">
           {/* Q1.1: pause control lives in the header toggles row — never
               position:fixed, so it cannot cover the overlay close */}
           <PauseButton />
-          {/* M77/M85: playgrounds trigger (hand-rolled menu) */}
+          {/* playgrounds trigger (hand-rolled menu) */}
           <LabsMenu lang={lang} menuTitle={d.labs.menuTitle} menuDesc={d.labs.menuDesc} onOpenLab={onOpenLab} />
-          {/* M28: search & command palette trigger (drawer carries it < sm).
+          {/* search & command palette trigger (drawer carries it < sm).
               Q1.7: the placeholder text shows only at ≥lg — below that the
               icon-only pill keeps the row single-line even with 6 courses. */}
           <button
@@ -260,7 +260,7 @@ export function Header({
               ⌘K
             </span>
           </button>
-          {/* M29: glossary trigger (drawer carries it < sm) */}
+          {/* glossary trigger (drawer carries it < sm) */}
           <button
             onClick={onOpenGlossary}
             aria-label={d.glossary.open}
@@ -268,7 +268,7 @@ export function Header({
           >
             <BookOpenText className="h-[18px] w-[18px]" aria-hidden="true" />
           </button>
-          {/* M82: analytics dashboard trigger (drawer carries it < sm) */}
+          {/* analytics dashboard trigger (drawer carries it < sm) */}
           <button
             onClick={onOpenAnalytics}
             aria-label={d.analytics.open}
@@ -304,7 +304,7 @@ export function Header({
         </div>
       </div>
 
-      {/* mobile drawer (M85: CSS enter transition; M95: portaled to body —
+      {/* mobile drawer (CSS enter transition; portaled to body —
           the header's backdrop-blur is a containing block for fixed children,
           which anchored bottom-0 to the HEADER box and pushed the sheet
           off-screen on phones) */}

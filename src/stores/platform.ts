@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   M13 — State & Persistence (Zustand, versioned localStorage)
+   State & Persistence (Zustand, versioned localStorage)
    SSR-safe: initial state never touches localStorage; the persist
    middleware rehydrates after mount. Hostile-storage environments
    degrade to in-memory state, never a crash.
@@ -18,7 +18,7 @@ import { replaceLocaleSegment } from "@/lib/i18n/locale-path";
    the AR title set synchronously by the newer setLang call. */
 let langTitleSeq = 0;
 
-/* ---------- safe storage wrapper (M13.2) ---------- */
+/* ---------- safe storage wrapper ---------- */
 function safeStorage() {
   const mem = new Map<string, string>();
   return {
@@ -67,7 +67,7 @@ export const useThemeStore = create<ThemeState>()(
       toggle: () => get().setTheme(get().theme === "paper" ? "terminal" : "paper"),
     }),
     {
-      /* S125 — the first REAL version bump (migration rehearsal):
+      /* The first REAL version bump (migration rehearsal):
          v2 adds `migratedFrom` so "migrated" is forever distinguishable
          from "empty" (the ceremony: docs/testing/store-versioning.md). */
       name: "deepwire-theme-v1",
@@ -116,7 +116,7 @@ export const useLangStore = create<LangState>()(
           }
           /* Q5.5 — persist the choice for the server: middleware reads
              this cookie when the URL carries no explicit locale, and
-             the URL's [locale] segment stays in sync (R8.4). */
+             the URL's [locale] segment stays in sync. */
           document.cookie = `lang=${lang}; path=/; max-age=31536000; samesite=lax`;
           replaceLocaleSegment(lang);
         }
@@ -133,7 +133,7 @@ export const useLangStore = create<LangState>()(
   )
 );
 
-/* ---------- M13.3 — progress store ---------- */
+/* ---------- progress store ---------- */
 /* Q7.3 — derived union re-exported from the content model (single definition) */
 export type { ModuleId } from "@/content/types";
 import type { ModuleId } from "@/content/types";
@@ -175,7 +175,7 @@ export function moduleProgress(
   return { seen: n, total: ids.length };
 }
 
-/* ---------- M13.4 — settings store ---------- */
+/* ---------- settings store ---------- */
 export type PlaybackMode = "guided" | "loop";
 
 interface SettingsState {
@@ -238,7 +238,7 @@ export const useSettingsStore = create<SettingsState>()(
   )
 );
 
-/* ---------- quiz best scores (M30.4) ---------- */
+/* ---------- quiz best scores ---------- */
 interface QuizState {
   best: Record<string, number>; // conceptId -> best score (0–1)
   recordBest: (conceptId: string, score: number) => void;

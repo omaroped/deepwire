@@ -96,7 +96,7 @@ export function RbSeeThinkActLoop({ lang }: AmbientSceneProps) {
               transform={`rotate(${a} ${MOTOR.x} ${MOTOR.y})`}
             />
           ))}
-          {/* 2.25s tiles DUR=9 exactly (S294: 4 laps/loop) — was 2.4s; 360°/rev closes at the wrap */}
+          {/* 2.25s tiles DUR=9 exactly (4 laps/loop) — was 2.4s; 360°/rev closes at the wrap */}
           <animateTransform attributeName="transform" type="rotate" from={`0 ${MOTOR.x} ${MOTOR.y}`} to={`360 ${MOTOR.x} ${MOTOR.y}`} dur="2.25s" repeatCount="indefinite" />
         </g>
         <circle cx={MOTOR.x} cy={MOTOR.y} r={16} fill="none" stroke={ACC} strokeWidth={1.4} opacity={0}>

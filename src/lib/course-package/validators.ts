@@ -103,7 +103,7 @@ export function checkBody(lang: "ar" | "en", body: unknown, errs: string[]): voi
   const w = `content.${lang}.body`;
   shape(w, body, ["paragraphs", "analogy", "keyTerms", "realWorld"], errs);
   if (!isObj(body)) return;
-  array_(`${w}.paragraphs`, body.paragraphs, 3, 3, errs); /* the M12 law: exactly 3 */
+  array_(`${w}.paragraphs`, body.paragraphs, 3, 3, errs); /* law: exactly 3 */
   shape(`${w}.analogy`, body.analogy, ["title", "text"], errs);
   array_(`${w}.keyTerms`, body.keyTerms, 4, 6, errs);
   if (Array.isArray(body.keyTerms))

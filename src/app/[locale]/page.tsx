@@ -1,7 +1,7 @@
 "use client";
 
 /* ============================================================
-   DeepWire عربي — the module landing page (M16–M30 composition)
+   DeepWire عربي — the module landing page
    Q5.6 — concepts moved to real routes /{locale}/{course}/{concept}:
    the landing keeps only ?m= (module selection) and ?lab=
    (playground deep links) in the URL; concept cards, palette and
@@ -58,7 +58,7 @@ const FeedbackWidget = dynamic(
 /* W1-P1.1-B — the tracker is passive (renders null; ticks the analytics
    store every 10s). It leaves the eager graph: the chunk loads only when
    the idle gate below flips trackerMounted, using the same
-   requestIdleCallback/setTimeout idiom as the M85 warm-up. Behavior is
+   requestIdleCallback/setTimeout idiom as the idle warm-up. Behavior is
    unchanged once loaded — same useAnalyticsStore singleton the dynamic
    AnalyticsDashboard reads; the first 10s tick merely starts at first
    idle (≤1.2s) instead of at hydration. */
@@ -69,7 +69,7 @@ const AnalyticsTracker = dynamic(
 
 interface RouteState {
   module: ModuleId;
-  /** M77+: playground lab deep-link (?lab=network|python|robotics).
+  /** Playground lab deep-link (?lab=network|python|robotics).
    *  Q5.6: concepts no longer live in the query — they are real
    *  routes (/{locale}/{course}/{concept}); the landing only hosts
    *  module selection (?m=) and labs (?lab=). */
@@ -152,10 +152,10 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
      eager getCatalog module — that is what keeps en.ts off /ar. */
   const catalog = useCatalog();
 
-  /* M28/M29 — palette & glossary surface state */
+  /* palette & glossary surface state */
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
-  /* M82 — analytics dashboard surface state */
+  /* analytics dashboard surface state */
   const [analyticsOpen, setAnalyticsOpen] = useState(false);
 
   /* global ⌘K / Ctrl+K toggles the palette */
@@ -211,7 +211,7 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
     document.getElementById("journey")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
 
-  /* ---------- progress: the overlay marks concepts seen (M27);
+  /* ---------- progress: the overlay marks concepts seen;
      the landing has no concept state since Q5.6. Q8.3 verified:
      useProgressStore.markSeen is the single write path (idempotent —
      an already-seen id returns the same state reference, so persist
@@ -219,7 +219,7 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
      invoker (open effect + quiz pass); journey/header/analytics only
      read. No landing-level duplicate writes exist to consolidate. ---------- */
 
-  /* language-aware document metadata (M18.3) — title from the catalog (ADR-0015).
+  /* language-aware document metadata — title from the catalog (ADR-0015).
      W3-P3.1-A: keyed on the context catalog — it follows the URL locale
      and swaps when the provider resolves a post-hydration lang flip
      (setLang also writes the title; both paths converge). */
@@ -244,7 +244,7 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
     };
   }, []);
 
-  /* M85 — idle warm-up for the dialog surfaces (⌘K stays instant) */
+  /* idle warm-up for the dialog surfaces (⌘K stays instant) */
   useEffect(() => {
     const warm = () => {
       void import("@/components/platform/command-palette");
@@ -262,7 +262,7 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
     };
   }, []);
 
-  /* M95 — feedback context mirrors the learner's current surface.
+  /* feedback context mirrors the learner's current surface.
      On the embedded concept route the concept is a prop (Q5.6);
      on the landing only labs live in the URL. */
   const defaultMode = useSettingsStore((s) => s.defaultMode);
@@ -293,7 +293,7 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
       />
 
       <main className="flex-1">
-        {/* M85: CSS module transition (framer stays in the lazy chunks) */}
+        {/* CSS module transition (framer stays in the lazy chunks) */}
         <div key={route.module} className="dw-fade">
           <Hero moduleId={route.module} onStart={scrollToJourney} />
           <Journey
@@ -305,7 +305,7 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
 
       <Footer />
 
-      {/* M77+ — interactive playground labs (deep-linkable ?lab=) */}
+      {/* interactive playground labs (deep-linkable ?lab=) */}
       {route.lab ? (
         <LabSurface
           key={route.lab}
@@ -316,7 +316,7 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
         />
       ) : null}
 
-      {/* M28 — search & command palette (⌘K) */}
+      {/* search & command palette (⌘K) */}
       <CommandPalette
         open={paletteOpen}
         onOpenChange={setPaletteOpen}
@@ -332,24 +332,24 @@ function PageInner({ initialModule = GENERATED_COURSES[0].id as ModuleId, concep
         }}
       />
 
-      {/* M29 — glossary & terminology system */}
+      {/* glossary & terminology system */}
       <GlossaryDialog
         open={glossaryOpen}
         onOpenChange={setGlossaryOpen}
         onOpenConcept={(conceptId) => navigate({ kind: "concept", id: conceptId })}
       />
 
-      {/* M82 — learning analytics dashboard */}
+      {/* learning analytics dashboard */}
       <AnalyticsDashboard open={analyticsOpen} onClose={() => setAnalyticsOpen(false)} />
 
-      {/* M95 — beta feedback widget (auto-attaches the current surface).
+      {/* beta feedback widget (auto-attaches the current surface).
           Steps aside while a modal surface owns the screen. */}
       <FeedbackWidget
         context={feedbackContext}
         hidden={paletteOpen || glossaryOpen || analyticsOpen}
       />
 
-      {/* M82 — visibility-aware time attribution (concept > lab > tab);
+      {/* visibility-aware time attribution (concept > lab > tab);
           W1-P1.1-B — chunk deferred, mounted after first idle */}
       {trackerMounted ? (
         <AnalyticsTracker

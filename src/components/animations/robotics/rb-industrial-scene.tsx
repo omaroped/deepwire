@@ -262,7 +262,7 @@ function StepWhy({ labels }: { labels: RbIndustrialLabels }) {
       {stats.map((s, i) => (
         <motion.g key={i} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + i * 0.15, ...EASE }}>
           <rect x={700} y={s.y} width={230} height={64} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} />
-          {/* value top-left, unit top-right (M15: value and label never share a band) */}
+          {/* value top-left, unit top-right (value and label never share a band) */}
           <Lbl x={716} y={s.y + 30} size={26} weight={700} anchor="start" baseline="alphabetic" fill="var(--mod-robotics-text)">
             {s.v}
           
@@ -289,7 +289,7 @@ function StepWhy({ labels }: { labels: RbIndustrialLabels }) {
 function StepImpact({ labels }: { labels: RbIndustrialLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      {/* M15: sized so the longest locale (EN) wraps to ≤5 rows of 20px —
+      {/* sized so the longest locale (EN) wraps to ≤5 rows of 20px —
           bottom edge clears the persistent "hazardous job" stage label band */}
       <Note x={92} y={112} w={340} lineH={20} title={labels.impactTitle} lines={[labels.impact1, labels.impact2, labels.impact3]} color="var(--mod-robotics)" />
       {/* rising adoption ticks */}

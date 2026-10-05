@@ -1,5 +1,7 @@
 # OPTIMIZATION-10-WAVES — DeepWire deploy-readiness campaign
 
+> **STATUS 2026-10-05: waves W2/W5/W6/W10A executed by the opt-w1..opt-final campaign (commits 1c4f4f2..ba7c2ac). This file is now the AUDIT MAP — remaining delta waves tracked as W1-B/W2-delta/W3-delta in worklog.**
+
 > Directive (Omar): 10 waves of optimization. Each wave = 2 phases; each phase = 5 tasks.
 > Max 3 parallel sub-agents per phase, disjoint file ownership, serial commit by main agent.
 > Goal: deploy on an online service with **minimum resource consumption and highest quality**.

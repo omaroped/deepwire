@@ -85,25 +85,11 @@ tests/motion/reports/*
 tests/contracts/reports/*
 !tests/contracts/reports/canonical/
 .tools/
-# protocol v4 working files (evidence ships via docs/evidence, not here)
-upload/peers/
-
-# ── Q9.2 repo diet (W10-P10.1-A): upload/ raw sources are untracked ──────
-# Working-tree files STAY ON DISK; they only leave the index. Policy and
-# exact list: docs/plan/repo-diet.md §2. Manifests stay tracked:
-# upload/DEEPWIRE-*.md, upload/Pasted Content_*.txt and the ingestion
-# corpus upload/drone-course-extracted/*.md (scripts/verify-sources.mjs
-# reads it from the tracked tree — CI depends on it, do not ignore).
-upload/*.png
-upload/*.jpg
-upload/*.jpeg
-upload/*.webm
-upload/*.mp4
-upload/*.pdf
-upload/*.zip
-upload/*.7z
-upload/*.tar
-upload/*.tar.gz
-# future raw-dump directory — never track
-upload/raw/
+# ── Q9.2 repo diet (W2-b): ALL of upload/ is untracked ────────────────────
+# Raw sources, prompt/plan manifests and the drone-course transcript corpus
+# live on disk only — their content is ingested into tracked artifacts
+# (courses/drones/ yaml, facts/facts.json, docs/plan/*); per-file mapping:
+# docs/sources/RAW-SOURCES.md. upload/peers/ (capture scratch) and upload/raw/
+# stay ignored via this same broader rule.
+upload/
 .eslintcache

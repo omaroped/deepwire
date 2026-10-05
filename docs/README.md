@@ -31,6 +31,7 @@
 | `testing.md` + `testing/` | Test strategy, store-versioning ceremony |
 | `adding-a-module.md` | Scaffolder guide for a new module |
 | `contracts-guide.md` | Semantic content contracts (run via `bun run contracts`) |
+| `DEPLOY.md` | One-page deploy runbook: preflight → env → local verify → Vercel → live smoke → rollback |
 | `checklists/` | Generated per-concept checklists (`checklists:gen`) |
 
 ## Generated — never hand-edit (R0 protocol §8)

@@ -48,9 +48,17 @@ else ok("shell cache present (" + cacheInfo.total + " cached entries)");
 
 /* warm the app a bit: open a concept (its chunks get runtime-cached),
    then reopen home so the shell is warm */
-await page.goto(BASE + "/?c=tls&mode=guided", { waitUntil: "load" });
-await page.waitForTimeout(3000);
-await page.goto(BASE + "/", { waitUntil: "load" });
+/* warm the app the way a learner does — IN-APP navigation. A card click is a
+   client-side router transition: its RSC payload + lazy chunks are fetched
+   through the SW and cached. (A URL goto is a full document load and warms
+   nothing beyond that document — the offline replay below depends on the
+   in-app visit.) */
+await page.goto(BASE + "/ar", { waitUntil: "load" });
+await page.waitForTimeout(1500);
+await page.locator("article button").first().click();
+await page.waitForSelector('[role="dialog"]', { timeout: 15000 });
+await page.waitForTimeout(2500);
+await page.goto(BASE + "/ar", { waitUntil: "load" });
 await page.waitForTimeout(1500);
 
 /* 3 — go offline */

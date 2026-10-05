@@ -67,17 +67,26 @@ export function getCourseAmbientLoop(courseId: string): LazyLoop {
 
 /* ---------- journey card previews (per-concept, deferred) ---------- */
 
-/* Outer wrappers resolve the fat registry chunk the first time a card
-   scrolls into view; the inner lazy (created by lazy-registry at module
-   scope) resolves the per-concept loop chunk. Both suspend under the
-   card's existing Suspense boundary. */
+/* The thunk resolves the REAL loop component in one hop: import the fat
+   registry chunk, then await its ambient loader. Never nest a lazy inside
+   a lazy thunk — React 19 reuses the suspended fiber and the inner lazy's
+   fresh mount trips a hooks-count crash (error #306, seen in prod). */
 const JOURNEY_LOOPS: Record<string, LazyLoop> = {};
 
 export function getLazyAmbientLoop(conceptId: string): LazyLoop {
   return (JOURNEY_LOOPS[conceptId] ??= React.lazy(async () => {
     const registry = await import("./lazy-registry");
-    return { default: registry.getLazyAmbientLoop(conceptId) };
+    const entry = await registry.loadAmbientScene(conceptId);
+    const Loop = entry?.Loop;
+    return {
+      default: (Loop ?? EmptyCardLoop) as React.ComponentType<AmbientSceneProps>,
+    };
   }));
+}
+
+/* fail-soft placeholder mirroring lazy-registry's EmptyLoop */
+function EmptyCardLoop(): null {
+  return null;
 }
 
 export function isBespoke(conceptId: string): boolean {

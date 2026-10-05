@@ -135,9 +135,8 @@ export function Amb({
       /* no SMIL clock on this svg — nothing to freeze */
     }
   }, [reduced, paused]);
-  /* Offscreen suspension: declared AFTER the hold effect so its
-     registration effect runs second — engine holds first, then
-     the visibility engine subscribes this loop's clock. */
+  /* Offscreen suspension — runs second (engine holds first, then the
+     visibility engine subscribes this loop's clock). */
   useAmbientSuspension(svgRef);
 
   return (

@@ -1,5 +1,5 @@
 {
-  "src/components/animations/ambient/shared.tsx": 531,
+  "src/components/animations/ambient/shared.tsx": 539,
   "src/components/animations/drones/dr-flight-controller-scene.tsx": 412,
   "src/components/animations/drones/dr-gcs-scene.tsx": 441,
   "src/components/animations/layout/geometry.ts": 434,

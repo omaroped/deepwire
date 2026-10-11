@@ -37,6 +37,21 @@ const nextConfig: NextConfig = {
    * clicks in dev mode land on the badge instead of the UI. Dev-only;
    * production builds are unaffected. */
   devIndicators: false,
+  /* Wave R-A — resource-minimization deploy directive:
+   * never ship browser source maps in production — they double the
+   * served JS surface and expose source to anyone with devtools. */
+  productionBrowserSourceMaps: false,
+  /* Strip console.* from the production client bundle (log/info/debug
+   * vanish; error/warn kept — diagnostics worth their bytes). */
+  compiler: {
+    removeConsole: { exclude: ["error", "warn"] },
+  },
+  experimental: {
+    /* Barrel-file tree shaking: lucide-react + framer-motion re-exports
+     * get compiled down to only the imported symbols (Next 16 location:
+     * verified in node_modules/next/dist/server/config-schema.js). */
+    optimizePackageImports: ["lucide-react", "framer-motion"],
+  },
 };
 
 export default nextConfig;

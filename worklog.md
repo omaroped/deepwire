@@ -182,3 +182,48 @@ Stage Summary:
 - Waves: 1 measure/config, 2 initial-JS, 3 static/server, 4 lint/hygiene, 5 >400L split, 6 runtime perf, 7 memory/assets, 8 test/gates, 9 deploy readiness, 10 freeze+tag
 - Targets: initial JS <=170KB gz, lint 0, zero >400L files, gates:full green, standalone boot + RSS recorded, deploy runbook + tag v0.9.2-opt
 - Next: Wave 1 Phase 1A — 3 parallel agents (build+bundle truth, next.config flags, dep census)
+---
+Task ID: R-A
+Agent: subagent R-A
+Task: next.config optimizer flags + post-flag bundle truth + LazyMotion verdict
+Work Log:
+- R1 next.config.ts: added productionBrowserSourceMaps:false, compiler.removeConsole{exclude:[error,warn]}, experimental.optimizePackageImports[lucide-react,framer-motion] — Next-16 location verified against node_modules/next/dist/server/config-schema.js:318 (inside experimental); all prior comments/keys preserved; build accepted all three (no drops)
+- Fresh prod build (SW_KILL=1, Turbopack 23.4s, 139/139 pages, zero warnings): /ar /en + 124 concepts + offline SSG, audit/glyph-ruler/proto dynamic, 5 API routes
+- Measured via standalone server :3100 (same-session law: background server is reaped between tool calls — first 2 attempts failed on that): bundle-delta = 180.5 KB gz (−20.6 vs 201.1 baseline, PASS; identical to pre-flag W4 number → flags are guardrails, net-zero on initial JS)
+- removeConsole verified in prod chunks: console.log/info/debug = 0 in app chunks (1 survivor = React Flow vendor debug-guarded line); console.error present in ≥5 chunks → exclude list respected; single stray .map = a6dad97d polyfill chunk only
+- Top lazy chunks: fddfbcea 512.2 KB gz (networking scenes), aef1ad1 96.8, 7a79b478 70.6 (xyflow), e2e48bb 69.3 (react-dom, initial); none of the 3 biggest are in /ar graph
+- R2 verdict NO-GO: framer-motion NOT in /ar initial graph — 15 initial chunks, 0 matches for AnimatePresence|motionComponentSymbol|framerAppearId|LayoutGroup; motion runtime only in 2 lazy course chunks (638cf8e1/8d81740b, 42.1 KB gz each, byte-different ≈ 42 KB duplicated) → LazyMotion wins 0 KB initial; noted chunk-dedup as post-deploy candidate
+- Report: docs/perf/wave-r-bundle.md (before/after table, flags, chunk table, verdict, warnings: none)
+Stage Summary:
+- Initial JS 180.5 KB gz PASS (−20.6 vs baseline), unchanged by flags (expected — they are regression guardrails); LazyMotion NO-GO (motion already absent from initial route graph).
+- 2 files touched (next.config.ts, docs/perf/wave-r-bundle.md); no commit/push per protocol.
+---
+Task ID: R-B2
+Agent: subagent R-B2
+Task: SW cache eviction-policy audit
+Work Log:
+- Read public/sw.js fully (actual 220 lines / 7,971 B, not 191 — v3 with RSC lane + S221 Range passthrough); no Workbox in repo, so zero ExpirationPlugin/maxEntries logic anywhere
+- Precache inventory: SHELL_ASSETS = 12 entries (4 prerendered pages + manifest + 5 brand images + logo + ledger) totaling ~307 KB raw — install is cheap
+- Lanes measured: shell (precache + navigations + RSC SWR + brand), static (/_next/* 320 files / 8.4 MB), wasm (pyodide 6 files 11.7 MB + monaco 42 files 13.7 MB = 25.4 MB fixed), runtime (catch-all SWR, open-ended URL space)
+- Eviction verdict: NO cap / NO per-entry eviction on shell, static, runtime lanes — all 4 cache.put sites (L90/L103/L139/L160) insert unbounded; only eviction is the version purge on activate (sw.js:63-73) gated by a MANUAL VERSION bump comment (L21-22) → skipped-bump deploys grow the static lane forever
+- Worst-case client footprint ~55 MB+ (20 MB shell HTML/RSC at 124 concepts × 2 locales + 8.4 MB chunks + 25.4 MB wasm + unbounded runtime catch-all); browser quota eviction is whole-origin & non-deterministic → could silently break the offline promise
+- tests/pwa-offline.mjs asserts functional offline only (SW active, shell cache exists, landing/overlay/fallback offline); zero assertions on cache size or eviction; pyodide-offline.mjs likewise count-presence (≥5) only
+- Wrote docs/perf/wave-r-sw.md with lane verdict table + minimal ~20-line FIFO trimCache patch proposal (caps: shell 80 / static 400 / runtime 60, precache-protected, wasm deliberately uncapped); sw.js itself NOT touched (out of scope)
+Stage Summary:
+- Cap per lane: shell NO, static NO, runtime NO, wasm de-facto YES (fixed vendored set); unbounded-growth risk YES on 3 of 4 lanes.
+- Top risk: uncapped shell+runtime lanes (~55 MB worst case, no test guard); fix = trimCache patch proposal in docs/perf/wave-r-sw.md §6, ship with VERSION bump v3→v4 + a cache-cap assertion in pwa-offline.mjs.
+---
+Task ID: R-B1
+Agent: subagent R-B1
+Task: server boot/RSS + client heap-growth proof (Wave R units R3+R4, gap table R3/R4)
+Work Log:
+- R3 boot: standalone `bun .next/standalone/server.js` on :3100 — two cold boots measured, wall-clock spawn→first 200 on /ar = 601 ms / 565 ms (Next "Ready in 75-81 ms"); ~0.6 s boot is the deploy-doc number.
+- R3 RSS: idle after 30 s = 139,260 / 138,772 KB (~136 MB, stable across boots); loaded after /ar + /en + /ar/python/py-variables ×2 = 141,588 KB (~138 MB) → delta +2.8 MB for 6 renders; worst observed after 20-nav browser crawl = 152,252 KB (~149 MB). Fits a 512 MB container with ≥65% headroom (256 MB tight, not recommended).
+- R4 harness: scripts/wave-r-heap.mjs — Playwright chromium headless, CDP Performance.getMetrics JSHeapUsedSize, 20 navigations sampled every 5, 3 s settle + forced GC (window.gc absent → CDP HeapProfiler.collectGarbage), verdict final < 2 × sample-3.
+- R4 spec-path finding: homepage ships ZERO <a> elements (label-free journey graph, programmatic nav; 0 anchors at t=2/4/6/8 s and in SSR HTML) → harness falls back to 20 distinct real routes derived from prerendered .next/server/app/**/*.html across all tracks + both locales. SEO observation flagged report-only.
+- R4 Run A (official, 20 navs, no GC between): heap 5.7 → 30.3 (n5) → 46.4 (n10) → 69.6 (n15) → 82.9 MB (n20), nodes 1.6k→48k, listeners 381→11.5k; after settle + forced GC: 7.1 MB, nodes 1,996, listeners 430. VERDICT PASS (0.15× baseline, 1.25× initial) — the climb is live content + garbage, nothing retained across navigations.
+- R4 Run B (supplementary, 10 navs, forced GC before every sample): retained heap flat 4.7→6.9 MB across all navs (1.00× baseline) — zero cross-nav retention, w3-delta leak fix holds; FAIL branch (>2×) never triggered so no allocation-sampling retainer pass needed.
+- Report: docs/perf/wave-r-resources.md (boot/RSS tables, both heap tables, 512 MB container math, method notes incl. same-session server-reap law). No commit/push per protocol.
+Stage Summary:
+- Boot ~0.6 s; server RSS idle ~136 MB, worst-observed ~149 MB → 512 MB container comfortable.
+- Client heap verdict PASS: 20 navs end at 7.1 MB after GC (1.25× initial); GC-per-nav run flat at ~6.8 MB — no leak, no runaway growth.

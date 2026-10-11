@@ -22,7 +22,7 @@
    caches so learners never see stale shells.
    ============================================================ */
 
-const VERSION = "deepwire-v3";
+const VERSION = "deepwire-v4";
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
@@ -79,6 +79,27 @@ const isFont = (url) => url.pathname.startsWith("/_next/static/media/") && url.p
 const isWasmRuntime = (url) => url.pathname.startsWith("/pyodide/") || url.pathname.startsWith("/monaco/");
 const isApi = (url) => url.pathname.startsWith("/api/");
 
+/* R5: per-cache entry cap — Cache Storage keys() is insertion-ordered, so this
+   evicts oldest-inserted first (FIFO). Precache entries are protected: they back
+   the cold-navigation offline fallback. Wasm is uncapped (fixed vendored set). */
+const CACHE_CAPS = { [SHELL_CACHE]: 80, [STATIC_CACHE]: 400, [RUNTIME_CACHE]: 60 };
+async function trimCache(cacheName) {
+  const cap = CACHE_CAPS[cacheName];
+  if (!cap) return;
+  const cache = await caches.open(cacheName);
+  const keys = await cache.keys();
+  const excess = keys.length - cap;
+  if (excess <= 0) return;
+  const fixed = new Set(SHELL_ASSETS.map((a) => new URL(a, self.location.origin).href));
+  let removed = 0;
+  for (const k of keys) {
+    if (removed >= excess) break;
+    if (fixed.has(k.url)) continue;
+    await cache.delete(k);
+    removed++;
+  }
+}
+
 async function cacheFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
   const hit = await cache.match(request);
@@ -88,6 +109,7 @@ async function cacheFirst(request, cacheName) {
     /* opaque responses (cross-origin, no-cors) can't be validated — store anyway */
     try {
       await cache.put(request, response.clone());
+      trimCache(cacheName);
     } catch {
       /* status 206 / non-cacheable — skip */
     }
@@ -100,7 +122,10 @@ async function staleWhileRevalidate(request, cacheName) {
   const hit = await cache.match(request);
   const network = fetch(request)
     .then((response) => {
-      if (response.ok) cache.put(request, response.clone());
+      if (response.ok) {
+        cache.put(request, response.clone());
+        trimCache(cacheName);
+      }
       return response;
     })
     .catch(() => undefined);
@@ -136,7 +161,10 @@ self.addEventListener("fetch", (event) => {
         const hit = await cache.match(norm);
         const network = fetch(request)
           .then((r) => {
-            if (r.ok) cache.put(norm, r.clone());
+            if (r.ok) {
+              cache.put(norm, r.clone());
+              trimCache(SHELL_CACHE);
+            }
             return r;
           })
           .catch(() => undefined);
@@ -157,7 +185,7 @@ self.addEventListener("fetch", (event) => {
           const isShell = url.pathname === "/" || url.pathname === "/ar" || url.pathname === "/en"
             || /^\/(ar|en)\/(concept|offline)\//.test(url.pathname) || /^\/(ar|en)$/.test(url.pathname);
           if (response.ok && isShell) {
-            cache.put(request, response.clone());
+            cache.put(request, response.clone()).then(() => trimCache(SHELL_CACHE));
           }
           return response;
         } catch {

@@ -6,6 +6,7 @@
  * fallback for an uncached route.
  */
 import { chromium } from "playwright";
+import { readFileSync } from "node:fs";
 
 const BASE = "http://localhost:3100";
 let failures = 0;
@@ -60,6 +61,32 @@ await page.waitForSelector('[role="dialog"]', { timeout: 15000 });
 await page.waitForTimeout(2500);
 await page.goto(BASE + "/ar", { waitUntil: "load" });
 await page.waitForTimeout(1500);
+
+/* 2b — R5 cache caps: the SW trims lanes FIFO after every put; assert no
+   capped lane exceeds its cap once warm traffic has flowed through it */
+const swSrc = readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
+const caps = Object.fromEntries(
+  [...swSrc.matchAll(/\[([A-Z_]+)_CACHE\]: (\d+)/g)].map(([, k, v]) => [k.toLowerCase(), Number(v)])
+);
+const swVersion = swSrc.match(/const VERSION = "([^"]+)"/)?.[1] ?? "";
+const capsNow = await page.evaluate(async (ver) => {
+  const out = {};
+  for (const n of await caches.keys()) {
+    if (!n.startsWith(ver)) continue;
+    const c = await caches.open(n);
+    out[n] = (await c.keys()).length;
+  }
+  return out;
+}, swVersion);
+let capFails = 0;
+for (const [n, count] of Object.entries(capsNow)) {
+  const lane = Object.keys(caps).find((k) => n.endsWith("-" + k));
+  if (lane && count > caps[lane]) {
+    fail(`cache cap exceeded: ${n} = ${count} > cap ${caps[lane]}`);
+    capFails++;
+  }
+}
+if (!capFails) ok("cache caps respected " + JSON.stringify(capsNow));
 
 /* 3 — go offline */
 await ctx.setOffline(true);

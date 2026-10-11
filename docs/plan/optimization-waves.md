@@ -3,7 +3,39 @@
 > Directive: Omar's 10-wave optimization phase — deep analysis first, then a huge plan,
 > then wave-by-wave execution with 3 parallel sub-agents, no stopping between waves.
 > End state: deployable to production with **minimum resource consumption + highest quality**.
-> Author: Coder (autonomous loop) · Date: 2026-10-11 · Status: EXECUTING
+> Author: Coder (autonomous loop) · Date: 2026-10-11 · Status: SUPERSEDED-BY-RECONCILIATION
+
+## ⚡ RECONCILIATION (2026-10-11, post-rebase onto ba70b83)
+
+A **parallel session executed the full campaign on origin/main** before this plan's dispatch:
+`docs/plan/OPTIMIZATION-10-WAVES.md` (opt-w1..opt-final, commits 1c4f4f2..ba7c2ac) + the
+delta series w1-restore..w4-offline (e774bd3..ba70b83), ending in a "deploy-ready certified"
+worklog entry. This document's §0/§wave tables were drafted against the pre-merge tree — the
+campaign's canonical audit map is `docs/plan/OPTIMIZATION-10-WAVES.md`; both plans are kept
+as history.
+
+**Verified campaign results (origin/main):** initial JS 789.6 → **180.5 KB gz** (budgets ratchet
+`budgets.json` wired into gates), home HTML 97 → 69.5 KB, lint 0/0, strict types 0 findings,
+XL files split with a file-size ratchet, fonts 18 → 12 preloads / 230 KB, monaco 24 → 14 MB,
+401 test assertions added, course YAML 62/62, ingest CLI + plausibility gate, SW restored v3
+(locale + RSC lanes), PWA offline all pass, locale routing `/ar` `/en` live, vercel.json
+(headers, fra1), docs/DEPLOY.md runbook + env catalog + doctor.sh.
+
+**Residual gaps found by this session's re-measurement (executed as Wave R):**
+
+| # | Gap | Evidence | Action |
+|---|-----|----------|--------|
+| R1 | next.config optimizer flags never landed | next.config.ts unchanged: no `optimizePackageImports`, no `compiler.removeConsole`, no explicit `productionBrowserSourceMaps:false` | Wave R-A |
+| R2 | LazyMotion rollout never decided/rolled | 86 `framer-motion` importers, 0 LazyMotion; measure whether `motion` is even in the initial chunk post-campaign before deciding | Wave R-A |
+| R3 | Server boot + idle/loaded RSS never recorded | no resource-consumption artifact despite the "minimum resources" directive | Wave R-B |
+| R4 | Client heap-growth verification post-leak-fix | w3-delta fixed a leak; no growth-over-navigations proof exists | Wave R-B |
+| R5 | SW cache eviction policy unverified | sw.js v3 restored; check precache/runtime caps | Wave R-B |
+| R6 | Freeze: no post-campaign `gates:full` on merged HEAD, no tag | tags end at v0.9.1 | Wave R-C |
+
+**Wave R protocol:** same dispatch law (≤3 parallel agents, disjoint files, orchestrator runs
+gates), small-step commits as Omar, push after each phase.
+
+
 
 ---
 

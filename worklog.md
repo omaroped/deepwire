@@ -227,3 +227,20 @@ Work Log:
 Stage Summary:
 - Boot ~0.6 s; server RSS idle ~136 MB, worst-observed ~149 MB → 512 MB container comfortable.
 - Client heap verdict PASS: 20 navs end at 7.1 MB after GC (1.25× initial); GC-per-nav run flat at ~6.8 MB — no leak, no runaway growth.
+
+---
+Task ID: R-C
+Agent: Coder (main agent)
+Task: Wave R freeze — reconcile, residual optimization, tag
+
+Work Log:
+- Rebased onto parallel session's 50-commit campaign (opt-w1..final + w1..w4 delta, deploy-ready certified); dropped duplicate hygiene commit; plan doc reconciled (docs/plan/optimization-waves.md RECONCILIATION section)
+- R-A: next.config flags (sourceMaps off, removeConsole prod, optimizePackageImports) — build clean 139/139, 180.5 KB gz initial (−20.6 vs baseline); LazyMotion verdict NO-GO (motion absent from /ar initial graph, 42 KB x2 lazy-chunk dedup = post-deploy candidate)
+- R-B1: standalone boot 0.6s, idle RSS 136 MB, loaded 138–149 MB (fits 512 MB container); heap over 20 navs PASS — leak fix holds (scripts/wave-r-heap.mjs)
+- R-B2: SW audit — 3/4 lanes uncapped → applied FIFO caps (shell 80/static 400/runtime 60, precache-protected, wasm uncapped), VERSION v4, cap assertion added to pwa-offline.mjs
+- Verified: PWA OFFLINE ALL PASS (caps respected), PROD SMOKE ALL PASS, gates:commit green, pushed ea64fd9
+
+Stage Summary:
+- Optimized & deploy-ready: initial JS 180.5 KB, HTML 69.5 KB, lint 0, boot 0.6s, RSS ~136 MB, client memory flat, SW caches self-bounding
+- Flag for Omar: homepage has zero <a> elements (programmatic nav) — SEO crawlability review post-deploy; motion lazy-chunk dedup as follow-up
+- Tagged v0.9.2-opt

@@ -35,6 +35,20 @@ XL files split with a file-size ratchet, fonts 18 → 12 preloads / 230 KB, mona
 **Wave R protocol:** same dispatch law (≤3 parallel agents, disjoint files, orchestrator runs
 gates), small-step commits as Omar, push after each phase.
 
+### Wave R — EXECUTED (2026-10-11, commit ea64fd9)
+
+| # | Result | Evidence |
+|---|--------|----------|
+| R1 | next.config flags landed: `productionBrowserSourceMaps:false`, `compiler.removeConsole(exclude error/warn)`, `experimental.optimizePackageImports [lucide-react, framer-motion]` — build clean 139/139 pages, 0 warnings | docs/perf/wave-r-bundle.md |
+| R2 | LazyMotion verdict **NO-GO**: 0 framer-motion matches in the `/ar` initial graph (15 chunks); motion lives only in 2 lazy course chunks (42.1 KB gz each, byte-duplicated — post-deploy dedup candidate) | docs/perf/wave-r-bundle.md |
+| R3 | Standalone: boot **0.6 s**, idle RSS **136 MB**, loaded **138–149 MB** → fits a 512 MB container with ≥65 % headroom | docs/perf/wave-r-resources.md |
+| R4 | Heap-growth over 20 navigations **PASS** (5.7 → 7.1 MB after GC; retained heap flat 4.7→6.9 MB over 10 GC'd navs) — the w3-delta leak fix holds | scripts/wave-r-heap.mjs |
+| R5 | SW cache caps applied: FIFO trim shell 80 / static 400 / runtime 60, precache-protected, wasm deliberately uncapped; VERSION v3→v4; `pwa-offline.mjs` gained a cap assertion (PASS: shell 13, static 57) | public/sw.js, tests/pwa-offline.mjs, docs/perf/wave-r-sw.md |
+| R6 | Freeze: `gates:fast` on final HEAD + tag `v0.9.2-opt` | this commit + tag |
+
+SEO observation (report-only): the homepage ships zero `<a>` elements — programmatic journey-graph
+navigation only. Crawlability impact should be reviewed post-deploy (flagged in wave-r-resources.md).
+
 
 
 ---

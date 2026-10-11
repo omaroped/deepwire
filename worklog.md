@@ -168,3 +168,17 @@ Work Log:
 Stage Summary:
 - Deploy-ready certified: minimal bundle (180.5 KB gz, 19.5 under budget), offline capability fully restored (was silently dead since q4.7a), zero prod crashes, all gates green.
 - Commits: e774bd3 → 2f20f73 → bd589bc → 078e42e → (w4-bundle) → (w4-fix ×2) → 4759c82, all pushed with hooks green.
+---
+Task ID: OPT-0
+Agent: Coder (main agent)
+Task: Phase 0 — deep code analysis + 10-wave master plan
+
+Work Log:
+- Measured: bundle 201.1KB gz (at fail line 200), lint 29 warnings/0 errors, tsc 0, 21 files >400L, monaco 24M + pyodide 12M in public/, LazyMotion unused (75 direct motion imports), 3 force-dynamic dev routes, 5 API routes, 16 deps, TODO/FIXME 0
+- Wrote docs/plan/optimization-waves.md — 10 waves x 2 phases x 5 units (100 units), each with method + acceptance; merged P17 (lint) into W4, P18 (big files) into W5, P19 (tests) into W8, P20 (hygiene) into W4; Q5.5 locale-in-URL parked (Appendix A, NEEDS-OMAR)
+- Execution protocol: 3 parallel agents per phase, disjoint file ownership, orchestrator runs gates once per batch (4GB memory law), commit+push per wave
+
+Stage Summary:
+- Waves: 1 measure/config, 2 initial-JS, 3 static/server, 4 lint/hygiene, 5 >400L split, 6 runtime perf, 7 memory/assets, 8 test/gates, 9 deploy readiness, 10 freeze+tag
+- Targets: initial JS <=170KB gz, lint 0, zero >400L files, gates:full green, standalone boot + RSS recorded, deploy runbook + tag v0.9.2-opt
+- Next: Wave 1 Phase 1A — 3 parallel agents (build+bundle truth, next.config flags, dep census)

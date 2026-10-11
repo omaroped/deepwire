@@ -47,7 +47,7 @@
 | Catch-all `/audit` probes & misc (sw.js:199) | `-runtime` | SWR on **any** same-origin GET incl. query-string variants | **NO** | **NO** | **med** | FIFO cap ~60 entries (P1) |
 | `/api/*` (L196), cross-origin (L117), Range requests (L122) | — | passthrough / network-only | n/a | n/a | none | none |
 
-Growth math (steady state, one version, all 124 concepts × 2 locales visited):
+Growth math (steady state, one version, the full 62-concept catalog × 2 locales visited — 248 pages worst case):
 shell ≈ 4 precache pages + ~250 concept navigations (~70 KB HTML each ≈ 17 MB) + one RSC
 payload per visited route (~10-30 KB each) → **~20 MB shell lane**; static ≈ 320 files /
 8.4 MB (`du -sh .next/static`); wasm = 11.7 MB pyodide (6 files) + 13.7 MB monaco (42 files)

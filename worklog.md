@@ -303,3 +303,20 @@ Stage Summary:
 - All 13 new robotics concepts now carry a full bilingual quiz bank: package side (quiz.yaml, validated green by courses:validate) + runtime side (robotics-new.ts registered in the quizzes index), each 5 questions = 3 mcq + 1 ordering + 1 matching, census shape-law clean
 - FINDING for Omar: the census [B] "orphan bank" notices for the 13 new ids (and the 11 stale [A] notices for the deleted batch) both trace to tests/audit/concept-manifest.json being one catalog generation behind the courses/robotics folder. It regenerates from the shipped catalog (gen-concept-manifest.ts / src/content/modules.ts) — wiring the new robotics batch into the shipped catalog + regenerating the manifest is the step that turns these 24 stale violations off; it was deliberately out of my scope (mission: banks only, stale errors expected)
 - Next actions for the integrator: (1) wire the 13 concepts into the shipped catalog + regenerate the manifest, (2) re-run quiz-census expecting GREEN (shape law already proven clean for all 65 new questions), (3) robotics-a.ts / robotics-b.ts still carry stale header comments listing concepts whose banks were trimmed — cosmetic, one-line fixes when convenient
+
+---
+Task ID: RB-MAIN
+Agent: Coder (main agent)
+Task: drones removal + robotics course rebuild (Omar directive)
+
+Work Log:
+- Drones course removed entirely (17 concepts, 42 scene files, quizzes, gates, goldens, checklists); catalog 62→45; initial JS 180.5→178.1 KB; commit 8868246 pushed
+- Web research (2 agents, 35 searches): docs/plan/robotics-research.md + robotics-visual-research.md — modern curriculum + proven visual metaphors
+- Robotics rebuilt: 3 phases (machine/space/modern) × 15 concepts; rb-see-think-act + rb-localization keep bespoke scenes with rewritten content; 13 new concepts authored via archetypes (flow/compare/anatomy/state-machine/map/sequence/timeline) by 3 parallel agents + quiz banks by a 4th
+- Emitter scripts/emit-robotics-records.ts derives content records from packages (parity law); scene.yaml archetype pointers + data/labels modules per concept; storyboard fixed to robotics module-ambient
+- Fixed cascade: path-map fixtures, PR goldens, census 45-law, state anchor 6332, archetype ids split in manifest, home-registry drift, module-ambient drones section
+- test:ci 0 failures, typecheck 0, courses:validate green (32 grandfathered), committed 8523dc6 pushed
+
+Stage Summary:
+- Robotics = modern student course: loop→actuators→sensors→PID→FSM | frames→kinematics→IK→localization→SLAM→planning | vision→ROS2→AI→safety
+- NEXT: goldens capture for 13 new concepts (goldens gate), motion gates, visual QA sweep, contracts, then gates:ci/gates:full + final push

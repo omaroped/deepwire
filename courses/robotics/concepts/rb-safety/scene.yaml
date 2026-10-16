@@ -1,0 +1,8 @@
+concept: rb-safety
+archetype: compare
+data:
+  module: robotics/rb-safety-graph
+  export: RB_SAFETY_GRAPH
+labels:
+  module: robotics/rb-safety-labels
+  export: RB_SAFETY_LABELS

@@ -1,12 +1,12 @@
 id: rb-localization
 course: robotics
-minutes: 9
+minutes: 7
 difficulty: 3
-phase: loop
+phase: space
 order: 4
 title:
   ar: تحديد الموقع
   en: Localization
 tagline:
-  ar: أين أنا على الخريطة؟
-  en: Where am I on the map?
+  ar: أين أنا على الخريطة؟ الاحتمال يجيب
+  en: Where am I on the map? Probability answers

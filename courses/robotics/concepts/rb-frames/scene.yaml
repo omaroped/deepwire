@@ -1,0 +1,8 @@
+concept: rb-frames
+archetype: map
+data:
+  module: robotics/rb-frames-graph
+  export: RB_FRAMES_GRAPH
+labels:
+  module: robotics/rb-frames-labels
+  export: RB_FRAMES_LABELS

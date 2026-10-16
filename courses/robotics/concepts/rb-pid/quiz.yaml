@@ -1,0 +1,56 @@
+concept: rb-pid
+questions:
+  - id: rb-pid-q1
+    kind: mcq
+    prompt: { ar: "في حلقة التحكم المغلقة، ما «الخطأ» الذي يعيش عليه المتحكم؟", en: "In a closed control loop, what is the «error» the controller lives on?" }
+    options:
+      - { ar: "الفريق اللحظي بين القيمة المطلوبة والقيمة المقيسة", en: "The instantaneous gap between the setpoint and the measured value" }
+      - { ar: "سرعة دوران المحرك في تلك اللحظة", en: "The motor's spin speed at that instant" }
+      - { ar: "عدد الحساسات المتصلة بالمتحكم", en: "The number of sensors wired to the controller" }
+      - { ar: "الزمن الذي يأخذه النظام للاستقرار", en: "The time the system takes to settle" }
+    correctIndex: 0
+    explanation: { ar: "المتحكم لا يرى العالم؛ يرى رقمًا واحدًا: الفرق بين ما أريد وما أقيسه. كل قراره مشتق من هذا الرقم وحده.", en: "The controller cannot see the world; it sees one number: the gap between what is wanted and what is measured. Every decision derives from that number alone." }
+  - id: rb-pid-q2
+    kind: mcq
+    prompt: { ar: "أي مصحّح في PID يراكم خطأ الماضي الصغير الذي لا ينتهي ويمحو الانحراف الدائم؟", en: "Which PID term accumulates the small past error that never dies and wipes out permanent drift?" }
+    options:
+      - { ar: "التناسب P", en: "The proportional term P" }
+      - { ar: "التكامل I", en: "The integral term I" }
+      - { ar: "الاشتقاق D", en: "The derivative term D" }
+      - { ar: "لا يفعل ذلك أي منها؛ الحساس هو الذي يمحو الانحراف", en: "None of them; the sensor wipes the drift" }
+    correctIndex: 1
+    explanation: { ar: "التكامل I يراكم ذكرى الأخطاء الصغيرة حتى يمحو خطأ الحالة المستقرة — ثمنه أنه يبطئ الاستقرار. أما P فيعاقب الخطأ الحالي، وD يستشعر سرعة تغيره.", en: "The integral I accumulates the memory of small errors until steady-state error is gone — priced in slower settling. P punishes the current error; D senses how fast it changes." }
+  - id: rb-pid-q3
+    kind: mcq
+    prompt: { ar: "زاد أحد المعاملات فصار الروبوت يتجاوز الهدف ويرتد حوله كسيارة على جليد — أي مصحّح يخمد هذا التذبذب؟", en: "One gain was raised and now the robot overshoots and rings around the target like a car on ice — which term damps this oscillation?" }
+    options:
+      - { ar: "زيادة P أكثر — قوة أكبر تعني ثباتًا أكبر", en: "More P — more force means more stability" }
+      - { ar: "زيادة I ليمحو الانحراف", en: "More I, so the drift is wiped out" }
+      - { ar: "زيادة D — الاشتقاق يستشعر سرعة تغير الخطأ ويكبح قبل التجاوز", en: "More D — the derivative senses how fast the error changes and brakes before overshoot" }
+      - { ar: "لا مصحّح يفعل؛ الحل حساس أسرع فقط", en: "No term does; only a faster sensor helps" }
+    correctIndex: 2
+    explanation: { ar: "P القوي يمنح سرعة واهتزازًا معًا، وD هو المكبح الذي يهدّئ الرنين — وإن ضُخّم فسيضخّم الضجيج بدل أن يخمده. الضبط فن لا ورقة.", en: "Strong P buys speed and shaking together; D is the brake that calms the ringing — pushed too far, it amplifies noise instead. Tuning is craft, not paper." }
+  - id: rb-pid-q4
+    kind: ordering
+    prompt: { ar: "رتّبوا دورة الحلقة المغلقة كما تجري في كل لحظة:", en: "Order the closed loop's cycle as it runs every instant:" }
+    items:
+      - { ar: "الحساس يقيس القيمة الحالية ويعيدها إلى المتحكم", en: "The sensor measures the current value and feeds it back to the controller" }
+      - { ar: "المتحكم يقارن المقيس بالمطلوب فيحسب الخطأ", en: "The controller compares measurement to setpoint and computes the error" }
+      - { ar: "المتحكم يحسب أمر التصحيح ويأمر المشغّل", en: "The controller computes the correction and commands the actuator" }
+      - { ar: "المشغّل ينفّذ الحركة فيتغير النظام", en: "The actuator executes the motion and the system changes" }
+    explanation: { ar: "قِس، قارن بالمطلوب، صحّح، حرّك — ثم كرّر عشرات المرات في الثانية لكل مفصل وعجلة، كما تفعل ثلاجة بيتك بمنظمها المتواضع.", en: "Measure, compare with the target, correct, move — then repeat dozens of times per second for every joint and wheel, just as your fridge does with its humble regulator." }
+  - id: rb-pid-q5
+    kind: matching
+    prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
+    pairs:
+      - left: { ar: "Setpoint", en: "Setpoint" }
+        right: { ar: "الهدف الذي يريد النظام الوصول إليه والبقاء عنده", en: "The target value the system should reach and hold" }
+      - left: { ar: "Error", en: "Error" }
+        right: { ar: "الفريق اللحظي بين القيمة المطلوبة والقيمة المقيسة", en: "The instantaneous gap between setpoint and measurement" }
+      - left: { ar: "Overshoot", en: "Overshoot" }
+        right: { ar: "أن يعتدي النظام الهدف ثم يعود إليه — بصمة P قوي أو D ضعيف", en: "Passing the target then swinging back — a strong-P or weak-D signature" }
+      - left: { ar: "Steady-state error", en: "Steady-state error" }
+        right: { ar: "فرق صغير يبقى للأبد ما لم يمحوه حد التكامل I", en: "A small residual gap that lasts forever unless the I term wipes it" }
+      - left: { ar: "Tuning", en: "Tuning" }
+        right: { ar: "اختيار معاملات P وI وD لكل روبوت حسب كتلته ومحركاته", en: "Choosing P, I and D gains for each robot's mass and motors" }
+    explanation: { ar: "ثلاثة مصححات في وقت واحد: P يدفع بقوة الخطأ الحالي، وI يراكم ماضي الأخطاء الصغيرة، وD يتوقع مصير الخطأ ويكبح مبكرًا.", en: "Three correctors at once: P pushes by the current error, I accumulates the past of small errors, D predicts where the error is heading and brakes early." }

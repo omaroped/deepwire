@@ -1,0 +1,56 @@
+concept: rb-ros
+questions:
+  - id: rb-ros-q1
+    kind: mcq
+    prompt: { ar: "ما «الموضوع» (Topic) في ROS 2؟", en: "What is a «topic» in ROS 2?" }
+    options:
+      - { ar: "برنامج صغير مستقل يفعل شيئًا واحدًا", en: "A small independent program doing one thing" }
+      - { ar: "سلك مسمّى تنشر عليه عقدة الرسائل وتستمع إليه العقد المهتمة", en: "A named wire on which a node publishes messages and interested nodes listen" }
+      - { ar: "شجرة الإحداثيات التي تجيب أين كل شيء", en: "The coordinate tree answering where everything is" }
+      - { ar: "حزمة البيانات التي تجري في الأسلاك", en: "The data packet racing through the wires" }
+    correctIndex: 1
+    explanation: { ar: "عقدة الكاميرا تنشر صورها على موضوع، وأي عقدة مهتمة تسمع من دون أن تعلّم الأولى بوجودها — الرفّ المشترك في مطبخ المطعم هو الفكرة نفسها.", en: "The camera node publishes its images on a topic, and any interested node listens without the first ever knowing it exists — the restaurant kitchen's shared rail is the very idea." }
+  - id: rb-ros-q2
+    kind: mcq
+    prompt: { ar: "ما ROS 2 بإيجاز الدرس؟", en: "What is ROS 2, in the lesson's words?" }
+    options:
+      - { ar: "نظام تشغيل يقود المحركات مباشرة", en: "An operating system driving the motors directly" }
+      - { ar: "لغة برمجة خاصة بالروبوتات", en: "A programming language made for robots" }
+      - { ar: "طبقة وسيطة فوق لينكس تنظّم الكلام بين البرامج: عقد ومواضيع وخدمات وإجراءات وشجرة TF", en: "A middleware layer over Linux organizing the talk between programs: nodes, topics, services, actions and the TF tree" }
+      - { ar: "محاكي ثلاثي الأبعاد بديل عن الحديد", en: "A 3D simulator replacing metal" }
+    correctIndex: 2
+    explanation: { ar: "وانتبهوا إلى ما ليس ROS: ليس نظام تشغيل يقود المحركات مباشرة، بل منسّق كلام بين البرامج فوق لينكس — والمحاكي شيء آخر منفصل عنه.", en: "Mind what ROS is not: not an operating system driving motors directly, but a conversation coordinator over Linux — and the simulator is a separate thing beside it." }
+  - id: rb-ros-q3
+    kind: mcq
+    prompt: { ar: "لماذا يتدرب الطلاب والمهندسون في المحاكاة أولًا ثم يزرعون الكود نفسه في الحديد؟", en: "Why do students and engineers train in simulation first, then plant the same code into metal?" }
+    options:
+      - { ar: "لأن لغة الكود في المحاكي مختلفة", en: "Because the simulator uses a different code language" }
+      - { ar: "لأن العقد نفسها تعمل على الروبوت الحقيقي وعلى المحاكي؛ المحاكي يزيّف الحساسات والمحركات والعالم والعقد لا تشعر بالفرق", en: "Because the exact same nodes run on the real robot and the simulator; it fakes sensors, motors and the world, and the nodes never feel the difference" }
+      - { ar: "لأن الروبوت الحقيقي لا يقبل عقد ROS", en: "Because real robots refuse ROS nodes" }
+      - { ar: "لأن المحاكاة أبطأ فأكثر أمانًا", en: "Because simulation is slower and therefore safer" }
+    correctIndex: 1
+    explanation: { ar: "سر الجودة العظيم: المحاكي (Gazebo أو Isaac أو Webots) عالم مزيف كامل والعقد لا تشعر بالفرق — يتدربون في المزيف ثم يزرعون الكود في الحديد.", en: "The great trick: the simulator (Gazebo, Isaac or Webots) is a complete fake world and the nodes never feel the difference — train in the fake, then plant the code into metal." }
+  - id: rb-ros-q4
+    kind: ordering
+    prompt: { ar: "رتّبوا خيط الرسالة الأول من الكاميرا إلى العجلات:", en: "Order the first message thread from the camera to the wheels:" }
+    items:
+      - { ar: "عقدة الكاميرا تنشر صورتها على موضوع", en: "The camera node publishes its image on a topic" }
+      - { ar: "عقدة المخطِّط تسمع الصورة فيحسب المسار", en: "The planner node hears the image and computes the route" }
+      - { ar: "المخطِّط يرسل أوامر السرعة على سلك آخر إلى عقدة المشغّل", en: "The planner sends speed commands along another wire to the driver node" }
+      - { ar: "المشغّل يدير العجلات فتدور — عشرات المرات في الثانية", en: "The driver turns them into spinning wheels — dozens of times per second" }
+    explanation: { ar: "برنامج الروبوت ليس عملاقًا واحدًا بل عشرات البرامج الصغيرة تتكلم بلا توقف: عقدة تقرأ الكاميرا، وعقدة تخطط، وعقدة تقود المحركات، وعقدة تراقب البطارية.", en: "A robot's software is not one giant but dozens of small programs talking nonstop: a node reading the camera, a node planning, a node driving the motors, a node watching the battery." }
+  - id: rb-ros-q5
+    kind: matching
+    prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
+    pairs:
+      - left: { ar: "Node", en: "Node" }
+        right: { ar: "برنامج صغير مستقل يفعل شيئًا واحدًا جيدًا: يقرأ حساسًا، يخطط، يقود", en: "A small independent program doing one thing well: reading a sensor, planning, driving" }
+      - left: { ar: "Topic", en: "Topic" }
+        right: { ar: "سلك مسمّى تنشر عليه عقدة الرسائل وتستمع إليه العقد المهتمة", en: "A named wire on which a node publishes messages and interested nodes listen" }
+      - left: { ar: "Message", en: "Message" }
+        right: { ar: "حزمة البيانات التي تجري في الأسلاك: صورة، أمر سرعة، موقع", en: "The packet of data racing through the wires: an image, a speed command, a pose" }
+      - left: { ar: "Middleware", en: "Middleware" }
+        right: { ar: "ليس نظام تشغيل للمحركات، بل منسّق كلام بين البرامج فوق لينكس", en: "Not an operating system for motors — a conversation coordinator over Linux" }
+      - left: { ar: "Simulator", en: "Simulator" }
+        right: { ar: "روبوت مزيف كامل يجري الكود نفسه بلا حديد", en: "A complete fake robot running the same code without hardware" }
+    explanation: { ar: "ROS 2 المعيار الفعلي في الصناعة، وأشهر عقبة أمام المبتدئين ليست الفكرة بل التثبيت: يفترض أوبونتو وإعدادًا تقنيًا قبل أول سطر.", en: "ROS 2 is the industry's de-facto standard, and the loudest beginner obstacle is not the idea but the install: it assumes Ubuntu and technical setup before the first line." }

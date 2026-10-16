@@ -1,0 +1,12 @@
+id: rb-kinematics
+course: robotics
+minutes: 8
+difficulty: 3
+phase: space
+order: 2
+title:
+  ar: درجات الحرية والحركة الأمامية
+  en: DOF & Forward Kinematics
+tagline:
+  ar: من زوايا المفاصل إلى موضع اليد
+  en: From joint angles to hand position

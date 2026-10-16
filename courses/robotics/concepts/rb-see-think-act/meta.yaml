@@ -1,12 +1,12 @@
 id: rb-see-think-act
 course: robotics
-minutes: 7
-difficulty: 2
-phase: loop
-order: 2
+minutes: 6
+difficulty: 1
+phase: machine
+order: 1
 title:
-  ar: ارَ–فكّر–تحرَّك
-  en: See–Think–Act
+  ar: حلقة الإحساس والتفكير والعمل
+  en: The Sense–Think–Act Loop
 tagline:
-  ar: الحلقة الأساسية لكل روبوت
-  en: The fundamental loop of every robot
+  ar: 'نبض كل روبوت: حلقة واحدة تتكرر بلا توقف'
+  en: 'The pulse of every robot: one loop, forever'

@@ -1,0 +1,1895 @@
+/* ============================================================
+   CONTENT-RBT-NEW — Quiz banks for the 13 new robotics concepts
+   (rb-actuators, rb-sensors, rb-pid, rb-fsm, rb-frames,
+   rb-kinematics, rb-ik, rb-slam, rb-planning, rb-vision,
+   rb-ros, rb-ai, rb-safety).
+   5 questions each: 3 mcq + 1 ordering + 1 matching, bilingual,
+   teaching explanations. Every question tests what the concept's
+   courses/robotics/concepts/<id>/content.yaml teaches.
+   ============================================================ */
+
+import type { QuizQuestion } from "@/lib/quiz/types";
+
+export const ROBOTICS_NEW_QUIZZES: Record<string, QuizQuestion[]> = {
+  /* ---------------- rb-actuators ---------------- */
+  "rb-actuators": [
+    {
+      id: "rb-actuators-q1",
+      conceptId: "rb-actuators",
+      type: "mcq",
+      prompt: {
+        ar: "ما عمل المضبوط الإلكتروني (ESC) في المحرك بلا فرش؟",
+        en: "What does the electronic speed controller (ESC) do for a brushless motor?",
+      },
+      options: {
+        ar: [
+          "يقيس زاوية عمود المحرك لحظة بلحظة",
+          "يبدّل التيار بين ملفات المحرك نيابة عن الفرش الغائبة",
+          "يبرّد الملفات النحاسية أثناء الدوران",
+          "يخزّن الطاقة الكهربائية للانطلاقة الأولى",
+        ],
+        en: [
+          "It measures the motor shaft's angle moment by moment",
+          "It switches current between the motor's coils in place of the missing brushes",
+          "It cools the copper coils while spinning",
+          "It stores electric energy for the first push",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "المحرك بلا فرش أعمى عن نفسه ولا فرش فيه؛ المضبوط الإلكتروني يتولى التبديل بدلها ويضبط سرعة الدوران.",
+        en: "The brushless motor is blind to itself and has no brushes; the ESC takes over the switching and controls the spin speed.",
+      },
+    },
+    {
+      id: "rb-actuators-q2",
+      conceptId: "rb-actuators",
+      type: "mcq",
+      prompt: {
+        ar: "المحرك وحده لا يعرف مكانه أبدًا — أي عائلة تغلق حلقة الموضع داخل العلبة نفسها؟",
+        en: "A motor by itself never knows where it is — which family closes the position loop inside its own box?",
+      },
+      options: {
+        ar: [
+          "محرك التيار المستمر بالفرش",
+          "المحرك بلا فرش مع مضبوطه الإلكتروني",
+          "السيرفو: علبة مغلقة فيها محرك وتروس وتغذية راجعة داخلية",
+          "كل العائلات الثلاث بلا استثناء",
+        ],
+        en: [
+          "The brushed DC motor",
+          "The brushless motor with its ESC",
+          "The servo: a sealed box of motor, gearbox and internal feedback",
+          "All three families, no exception",
+        ],
+      },
+      correctIndex: 2,
+      explanation: {
+        ar: "السيرفو تُؤمَر بالزاوية لا بالدوران فيقف عندها: محرك صغير وعلبة تروس وحساس داخلي يغلق الحلقة بلا قياس خارجي. ومحركا التيار المستمر يحتاجان حساسًا خارجيًا لذلك.",
+        en: "Command a servo by angle and it holds it: a small motor, a gearbox and an internal sensor close the loop with no external measuring. Both DC motors need an external sensor for that.",
+      },
+    },
+    {
+      id: "rb-actuators-q3",
+      conceptId: "rb-actuators",
+      type: "mcq",
+      prompt: {
+        ar: "أي محرك يتهالك مع الاستخدام ولماذا؟",
+        en: "Which motor wears out with use — and why?",
+      },
+      options: {
+        ar: [
+          "السيرفو، لأن علبة تروسها تفكّ مع الزمن",
+          "المحرك بلا فرش، لأن ملفاته تسخن",
+          "محرك التيار بالفرش، لأن فرشه الفحمية تبدّل التيار بلمسٍ مادي وتنجرح مع كل دورة",
+          "لا يتهالك أي محرك؛ التآكل حكر على التروس",
+        ],
+        en: [
+          "The servo, because its gearbox loosens over time",
+          "The brushless motor, because its coils overheat",
+          "The brushed DC motor, because its carbon brushes switch the current by physical contact and get wounded with every turn",
+          "No motor wears out; abrasion belongs to gears alone",
+        ],
+      },
+      correctIndex: 2,
+      explanation: {
+        ar: "الفرش هي وصفة التآكل: تبدّل التيار باللمس فتُجرح مع كل دورة. وبلا فرش أطول عمرًا لأن التآكل مرفوع من معادلته، والسيرفو ليس محركًا فحسب بل علبة مغلقة.",
+        en: "The brushes are the abrasion recipe: switching by touch wounds them with every turn. Brushless lives longest because abrasion is out of its equation, and a servo is a sealed box, not just a motor.",
+      },
+    },
+    {
+      id: "rb-actuators-q4",
+      conceptId: "rb-actuators",
+      type: "ordering",
+      prompt: {
+        ar: "رتّبوا رحلة أمر السرعة في محرك درون بلا فرش:",
+        en: "Order the journey of a speed command to a drone's brushless motor:",
+      },
+      items: {
+        ar: [
+          "أمر السرعة يصل إلى المضبوط الإلكتروني (ESC)",
+          "المضبوط يبدّل التيار بين ملفات المحرك",
+          "المحرك يدور بالسرعة المطلوبة",
+          "العملية تتكرر آلاف المرات في الثانية",
+        ],
+        en: [
+          "The speed command reaches the electronic speed controller (ESC)",
+          "The ESC switches current between the motor's coils",
+          "The motor spins at the commanded speed",
+          "The cycle repeats thousands of times per second",
+        ],
+      },
+      explanation: {
+        ar: "أوامر السرعة تصل المضبوط الإلكتروني فيبدّل التيار آلاف المرات في الثانية، فيدور المحرك بلا فرش على الإيقاع المطلوب — لهذا تحلّق المسيّرات بأربعة منها.",
+        en: "Speed commands reach the ESC, which switches the current thousands of times per second, so the brushless motor spins at the wanted rhythm — that is how drones fly on four of them.",
+      },
+    },
+    {
+      id: "rb-actuators-q5",
+      conceptId: "rb-actuators",
+      type: "matching",
+      prompt: {
+        ar: "طابقوا كل مصطلح بتعريفه:",
+        en: "Match each term to its definition:",
+      },
+      pairs: {
+        ar: [
+          { term: "Actuator", def: "الجسر الوحيد بين قرار الحاسوب والحركة في العالم الفيزيائي" },
+          { term: "Brushed DC motor", def: "رخيص بسيط يقوده سلكان؛ فرشه الفحمية تبدّل التيار وتتهالك" },
+          { term: "Brushless motor", def: "الأقوى والأكفأ وأطولها عمرًا؛ يحتاج مضبوطًا إلكترونيًا يبدّل التيار" },
+          { term: "ESC", def: "دائرة تُبدّل التيار بين الملفات وتضبط سرعة الدوران" },
+          { term: "Servo", def: "علبة مغلقة فيها محرك وتروس وتغذية راجعة داخلية: تُؤمَر بالزاوية فتقف عندها" },
+        ],
+        en: [
+          { term: "Actuator", def: "The only bridge between the computer's decision and motion in the physical world" },
+          { term: "Brushed DC motor", def: "Cheap and simple, driven by two wires; its carbon brushes switch the current and wear out" },
+          { term: "Brushless motor", def: "The strongest, most efficient and longest-lived; it needs an ESC to switch the current" },
+          { term: "ESC", def: "A circuit that switches current between the coils and controls the spin speed" },
+          { term: "Servo", def: "A sealed box of motor, gearbox and internal feedback: command it by angle and it holds it" },
+        ],
+      },
+      explanation: {
+        ar: "المشغّل نصف أي روبوت: عائلة الفرش الرخيصة، وعائلة بلا فرش بمضبوطها، والسيرفو الذي يغلق حلقة الموضع داخل العلبة.",
+        en: "The actuator is half of any robot: the cheap brushed family, the brushless one with its ESC, and the servo that closes the position loop inside its box.",
+      },
+    },
+  ],
+
+  /* ---------------- rb-sensors ---------------- */
+  "rb-sensors": [
+    {
+      id: "rb-sensors-q1",
+      conceptId: "rb-sensors",
+      type: "mcq",
+      prompt: {
+        ar: "المُشفِّر الذي يعدّ نقرات المفصل والعجلة — إلى أي عائلة حساسات ينتمي؟",
+        en: "The encoder counting ticks at the joint and wheel — which sensor family does it belong to?",
+      },
+      options: {
+        ar: [
+          "الإحساس الخارجي: حواس تقيس العالم من حول الروبوت",
+          "الإحساس الذاتي: حواس تقيس الروبوت نفسه",
+          "ليس حساسًا؛ إنه مشغّل صغير",
+          "ينتمي إلى العائلتين معًا في كل لحظة",
+        ],
+        en: [
+          "Exteroception: senses that measure the world around the robot",
+          "Proprioception: senses that measure the robot itself",
+          "It is not a sensor; it is a small actuator",
+          "It belongs to both families at once",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "المُشفِّر يجيب عن سؤال «كم دار المفصل؟» — سؤال عن الجسد بذاته، وهو إحساس ذاتي بامتياز مثل شعورك بموضع ذراعك وأنت مغمض العينين.",
+        en: "The encoder answers «how far did the joint turn?» — a question about the body itself, pure proprioception like feeling your arm's position with eyes closed.",
+      },
+    },
+    {
+      id: "rb-sensors-q2",
+      conceptId: "rb-sensors",
+      type: "mcq",
+      prompt: {
+        ar: "أين يَعمى الليدار — أين يخفق رغم دقته؟",
+        en: "Where is LiDAR blind — where does it fail despite its precision?",
+      },
+      options: {
+        ar: [
+          "في الظلام الدامس تمامًا",
+          "على الأسطح العاكسة كالزجاج",
+          "عند قياس المسافات القصيرة فقط",
+          "حين يدور الروبوت بسرعة",
+        ],
+        en: [
+          "In complete pitch darkness",
+          "On reflective surfaces like glass",
+          "Only when measuring short distances",
+          "Whenever the robot turns fast",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "الليدار ينزعج من الأسطح العاكسة كالزجاج. أما الظلام الدامس فهو عمى الكاميرا، وخطأ يراكمه الزمن هو علة المُشفِّر والـIMU.",
+        en: "LiDAR struggles with reflective surfaces like glass. Pitch darkness is the camera's blindness, while error piling up over time is the encoder's and IMU's ailment.",
+      },
+    },
+    {
+      id: "rb-sensors-q3",
+      conceptId: "rb-sensors",
+      type: "mcq",
+      prompt: {
+        ar: "لماذا تمزج كل الروبوتات الحقيقية حزمة حساسات كاملة بدل الاعتماد على حساس أفضل؟",
+        en: "Why do all real robots fuse a whole sensor suite instead of relying on one better sensor?",
+      },
+      options: {
+        ar: [
+          "لأن الحساسات المتعددة أرخص من حساس واحد جيد",
+          "لأن لكل حساس عمًى في مكان يغطيه الآخر — لا يوجد حساس كامل",
+          "لأن البرمجية لا تستطيع قراءة أكثر من حساس واحد",
+          "لأن الروبوت يحتاج حساسًا لكل مفصل على حدة",
+        ],
+        en: [
+          "Because many cheap sensors cost less than one good one",
+          "Because each sensor is blind somewhere the others cover — no sensor is complete",
+          "Because software cannot read more than one sensor",
+          "Because a robot needs one sensor per joint",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "الوهم الأخطر هو الحساس الكامل: الليدار والزجاج، والمُشفِّر والانحراف التراكمي، والـIMU وخطأ يراكمه الزمن. الحل ليست حساسًا أفضل بل دمج الحساسات.",
+        en: "The most dangerous illusion is the complete sensor: LiDAR versus glass, the encoder's cumulative drift, the IMU's error piling up with time. The answer is not a better sensor but sensor fusion.",
+      },
+    },
+    {
+      id: "rb-sensors-q4",
+      conceptId: "rb-sensors",
+      type: "ordering",
+      prompt: {
+        ar: "رتّبوا حزمة الحساسات من الأعمق (إحساس الجسد بذاته) إلى الأبعد (إحساس العالم):",
+        en: "Order the sensor suite from the innermost (the body's own sense) to the outermost (the world's sense):",
+      },
+      items: {
+        ar: [
+          "المُشفِّر: عدّاد نقرات على المفصل والعجلة",
+          "الـIMU: يقيس الميل والدوران والتسارع",
+          "الكاميرا: تلتقط الصورة الأغنى في الحزمة",
+          "الليدار: يقيس المسافة ويرسم المحيط",
+        ],
+        en: [
+          "The encoder: a tick counter on the joint and wheel",
+          "The IMU: measuring tilt, spin and acceleration",
+          "The camera: capturing the richest image in the suite",
+          "LiDAR: measuring distance and mapping surroundings",
+        ],
+      },
+      explanation: {
+        ar: "الدرس يسير من الداخل إلى الخارج: حواس الجسد أولًا (المُشفِّر والـIMU) ثم حواس العالم (الكاميرا والليدار) — لا تُستبدل حاسة بأخرى، لكل منها سؤالها.",
+        en: "The lesson runs from the inside out: the body's senses first (encoder, IMU), then the world's senses (camera, LiDAR) — no sense replaces another; each owns its question.",
+      },
+    },
+    {
+      id: "rb-sensors-q5",
+      conceptId: "rb-sensors",
+      type: "matching",
+      prompt: {
+        ar: "طابقوا كل مصطلح بتعريفه:",
+        en: "Match each term to its definition:",
+      },
+      pairs: {
+        ar: [
+          { term: "Encoder", def: "عدّاد نقرات على المفصل أو العجلة يترجم الدوران إلى زاوية ومسافة" },
+          { term: "IMU", def: "يقيس الاتجاه والتسارع فيعرف الروبوت ميله ودورانه" },
+          { term: "Camera", def: "عين تلتقط أغنى صورة — أرقام صمّاء بلا برمجية تفسر بكسلاتها" },
+          { term: "LiDAR", def: "حساس مسافة يرسل نبضات ضوئية — دقيق لكنه ينزعج من الأسطح العاكسة" },
+          { term: "Sensor fusion", def: "مزج الحزمة كاملة لأن لكل حساس عمًى يغطيه الآخر" },
+        ],
+        en: [
+          { term: "Encoder", def: "A tick counter on the joint or wheel turning rotation into angle and distance" },
+          { term: "IMU", def: "Measures orientation and acceleration so the robot knows its tilt and spin" },
+          { term: "Camera", def: "The eye capturing the richest image — mute numbers without software to interpret its pixels" },
+          { term: "LiDAR", def: "A distance sensor sending light pulses — precise, but it struggles with reflective surfaces" },
+          { term: "Sensor fusion", def: "Blending a whole suite because each sensor is blind where the others cover" },
+        ],
+      },
+      explanation: {
+        ar: "كل حساس يجيب عن سؤال مختلف: كم دار المفصل؟ بأي اتجاه أميل؟ ما الذي أمامي؟ كم تبعد العقبة؟ — ولهذا لا يعوّض أحدها الآخر بل يكمله.",
+        en: "Each sensor answers a different question: how far did the joint turn? which way am I tilted? what is in front? how far is the obstacle? — so none replaces another; each completes the rest.",
+      },
+    },
+  ],
+
+  /* ---------------- rb-pid ---------------- */
+  "rb-pid": [
+    {
+      id: "rb-pid-q1",
+      conceptId: "rb-pid",
+      type: "mcq",
+      prompt: {
+        ar: "في حلقة التحكم المغلقة، ما «الخطأ» الذي يعيش عليه المتحكم؟",
+        en: "In a closed control loop, what is the «error» the controller lives on?",
+      },
+      options: {
+        ar: [
+          "الفريق اللحظي بين القيمة المطلوبة والقيمة المقيسة",
+          "سرعة دوران المحرك في تلك اللحظة",
+          "عدد الحساسات المتصلة بالمتحكم",
+          "الزمن الذي يأخذه النظام للاستقرار",
+        ],
+        en: [
+          "The instantaneous gap between the setpoint and the measured value",
+          "The motor's spin speed at that instant",
+          "The number of sensors wired to the controller",
+          "The time the system takes to settle",
+        ],
+      },
+      correctIndex: 0,
+      explanation: {
+        ar: "المتحكم لا يرى العالم؛ يرى رقمًا واحدًا: الفرق بين ما أريد وما أقيسه. كل قراره مشتق من هذا الرقم وحده.",
+        en: "The controller cannot see the world; it sees one number: the gap between what is wanted and what is measured. Every decision derives from that number alone.",
+      },
+    },
+    {
+      id: "rb-pid-q2",
+      conceptId: "rb-pid",
+      type: "mcq",
+      prompt: {
+        ar: "أي مصحّح في PID يراكم خطأ الماضي الصغير الذي لا ينتهي ويمحو الانحراف الدائم؟",
+        en: "Which PID term accumulates the small past error that never dies and wipes out permanent drift?",
+      },
+      options: {
+        ar: [
+          "التناسب P",
+          "التكامل I",
+          "الاشتقاق D",
+          "لا يفعل ذلك أي منها؛ الحساس هو الذي يمحو الانحراف",
+        ],
+        en: [
+          "The proportional term P",
+          "The integral term I",
+          "The derivative term D",
+          "None of them; the sensor wipes the drift",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "التكامل I يراكم ذكرى الأخطاء الصغيرة حتى يمحو خطأ الحالة المستقرة — ثمنه أنه يبطئ الاستقرار. أما P فيعاقب الخطأ الحالي، وD يستشعر سرعة تغيره.",
+        en: "The integral I accumulates the memory of small errors until steady-state error is gone — priced in slower settling. P punishes the current error; D senses how fast it changes.",
+      },
+    },
+    {
+      id: "rb-pid-q3",
+      conceptId: "rb-pid",
+      type: "mcq",
+      prompt: {
+        ar: "زاد أحد المعاملات فصار الروبوت يتجاوز الهدف ويرتد حوله كسيارة على جليد — أي مصحّح يخمد هذا التذبذب؟",
+        en: "One gain was raised and now the robot overshoots and rings around the target like a car on ice — which term damps this oscillation?",
+      },
+      options: {
+        ar: [
+          "زيادة P أكثر — قوة أكبر تعني ثباتًا أكبر",
+          "زيادة I ليمحو الانحراف",
+          "زيادة D — الاشتقاق يستشعر سرعة تغير الخطأ ويكبح قبل التجاوز",
+          "لا مصحّح يفعل؛ الحل حساس أسرع فقط",
+        ],
+        en: [
+          "More P — more force means more stability",
+          "More I, so the drift is wiped out",
+          "More D — the derivative senses how fast the error changes and brakes before overshoot",
+          "No term does; only a faster sensor helps",
+        ],
+      },
+      correctIndex: 2,
+      explanation: {
+        ar: "P القوي يمنح سرعة واهتزازًا معًا، وD هو المكبح الذي يهدّئ الرنين — وإن ضُخّم فسيضخّم الضجيج بدل أن يخمده. الضبط فن لا ورقة.",
+        en: "Strong P buys speed and shaking together; D is the brake that calms the ringing — pushed too far, it amplifies noise instead. Tuning is craft, not paper.",
+      },
+    },
+    {
+      id: "rb-pid-q4",
+      conceptId: "rb-pid",
+      type: "ordering",
+      prompt: {
+        ar: "رتّبوا دورة الحلقة المغلقة كما تجري في كل لحظة:",
+        en: "Order the closed loop's cycle as it runs every instant:",
+      },
+      items: {
+        ar: [
+          "الحساس يقيس القيمة الحالية ويعيدها إلى المتحكم",
+          "المتحكم يقارن المقيس بالمطلوب فيحسب الخطأ",
+          "المتحكم يحسب أمر التصحيح ويأمر المشغّل",
+          "المشغّل ينفّذ الحركة فيتغير النظام",
+        ],
+        en: [
+          "The sensor measures the current value and feeds it back to the controller",
+          "The controller compares measurement to setpoint and computes the error",
+          "The controller computes the correction and commands the actuator",
+          "The actuator executes the motion and the system changes",
+        ],
+      },
+      explanation: {
+        ar: "قِس، قارن بالمطلوب، صحّح، حرّك — ثم كرّر عشرات المرات في الثانية لكل مفصل وعجلة، كما تفعل ثلاجة بيتك بمنظمها المتواضع.",
+        en: "Measure, compare with the target, correct, move — then repeat dozens of times per second for every joint and wheel, just as your fridge does with its humble regulator.",
+      },
+    },
+    {
+      id: "rb-pid-q5",
+      conceptId: "rb-pid",
+      type: "matching",
+      prompt: {
+        ar: "طابقوا كل مصطلح بتعريفه:",
+        en: "Match each term to its definition:",
+      },
+      pairs: {
+        ar: [
+          { term: "Setpoint", def: "الهدف الذي يريد النظام الوصول إليه والبقاء عنده" },
+          { term: "Error", def: "الفريق اللحظي بين القيمة المطلوبة والقيمة المقيسة" },
+          { term: "Overshoot", def: "أن يعتدي النظام الهدف ثم يعود إليه — بصمة P قوي أو D ضعيف" },
+          { term: "Steady-state error", def: "فرق صغير يبقى للأبد ما لم يمحوه حد التكامل I" },
+          { term: "Tuning", def: "اختيار معاملات P وI وD لكل روبوت حسب كتلته ومحركاته" },
+        ],
+        en: [
+          { term: "Setpoint", def: "The target value the system should reach and hold" },
+          { term: "Error", def: "The instantaneous gap between setpoint and measurement" },
+          { term: "Overshoot", def: "Passing the target then swinging back — a strong-P or weak-D signature" },
+          { term: "Steady-state error", def: "A small residual gap that lasts forever unless the I term wipes it" },
+          { term: "Tuning", def: "Choosing P, I and D gains for each robot's mass and motors" },
+        ],
+      },
+      explanation: {
+        ar: "ثلاثة مصححات في وقت واحد: P يدفع بقوة الخطأ الحالي، وI يراكم ماضي الأخطاء الصغيرة، وD يتوقع مصير الخطأ ويكبح مبكرًا.",
+        en: "Three correctors at once: P pushes by the current error, I accumulates the past of small errors, D predicts where the error is heading and brakes early.",
+      },
+    },
+  ],
+
+  /* ---------------- rb-fsm ---------------- */
+  "rb-fsm": [
+    {
+      id: "rb-fsm-q1",
+      conceptId: "rb-fsm",
+      type: "mcq",
+      prompt: {
+        ar: "كم حالة يعيشها الروبوت في آلة الحالات في أي لحظة واحدة؟",
+        en: "How many states does the robot occupy in a state machine at any single instant?",
+      },
+      options: {
+        ar: [
+          "كل الحالات دفعة واحدة بأدوار صغيرة",
+          "حالة واحدة فقط — والبقية تنتظر أحداثها في صمت",
+          "حالتان عند وقوع كل حدث",
+          "بقدر عدد حساساته",
+        ],
+        en: [
+          "All of them at once, each with a small role",
+          "Exactly one — the rest wait silently for their events",
+          "Two whenever an event fires",
+          "As many as its sensors",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "قائمة أوضاع مسمّاة يعيش الروبوت واحدة منها فقط في كل لحظة، والانتقالات هي الأسهم المسموح بينها — خريطة يقفز فيها من جزيرة إلى جزيرة.",
+        en: "A list of named modes of which the robot occupies exactly one at any instant, with transitions as the permitted arrows — a map it leaps across from island to island.",
+      },
+    },
+    {
+      id: "rb-fsm-q2",
+      conceptId: "rb-fsm",
+      type: "mcq",
+      prompt: {
+        ar: "ما «الحدث» الذي يقلب حالة الروبوت؟",
+        en: "What is the «event» that flips a robot's state?",
+      },
+      options: {
+        ar: [
+          "اسم الحالة التي يعيشها الروبوت",
+          "السهم المسموح من حالة إلى أخرى",
+          "قراءة حساس، أو مؤقّت انتهى، أو أمر خارجي يصله",
+          "سلوك الروبوت داخل الحالة الواحدة",
+        ],
+        en: [
+          "The name of the state the robot lives in",
+          "The permitted arrow from one state to another",
+          "A sensor reading, an expired timer, or an external command reaching it",
+          "The robot's behavior inside one state",
+        ],
+      },
+      correctIndex: 2,
+      explanation: {
+        ar: "الحدث ما يقلب الحالة: حساس رصد حاجزًا، أو مؤقّت نفد، أو أمر بدء مهمة. أما الانتقال فهي القفزة نفسها، والحالة هي الموضع المسمّى.",
+        en: "An event is what flips the state: a sensor spotting an obstacle, a timer expiring, a mission-start command. The transition is the jump itself; the state is the named place.",
+      },
+    },
+    {
+      id: "rb-fsm-q3",
+      conceptId: "rb-fsm",
+      type: "mcq",
+      prompt: {
+        ar: "لماذا نفضّل خريطة الحالات على شرطية عملاقة متشعبة؟",
+        en: "Why do we prefer the state-machine map over a giant nested conditional?",
+      },
+      options: {
+        ar: [
+          "لأنها تعمل بسرعة أكبر على المعالج",
+          "لأنها حتمية: من الحالة نفسها والحدث نفسه ينتج الانتقال نفسه دائمًا — فتسهل القراءة والتصحيح",
+          "لأنها تلغي الحاجة إلى الحساسات",
+          "لأنها تجعل الروبوت يتنبأ بالمستقبل",
+        ],
+        en: [
+          "Because it runs faster on the processor",
+          "Because it is deterministic: the same state plus the same event always yields the same transition — easy to read and debug",
+          "Because it removes the need for sensors",
+          "Because it lets the robot predict the future",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "كل حالة تعرف خروجها المسموح والسلوك حتمي قابل للتصحيح — بعكس الشرطية العملاقة التي تختنق في أعشاشها. والروبوت لا يندم على الماضي ولا يتوقع المستقبل.",
+        en: "Every state knows its permitted exit and behavior stays predictable and debuggable — unlike a giant if/else nest that chokes on itself. The robot neither mourns the past nor predicts the future.",
+      },
+    },
+    {
+      id: "rb-fsm-q4",
+      conceptId: "rb-fsm",
+      type: "ordering",
+      prompt: {
+        ar: "رتّبوا خريطة روبوت الدورية كما يعيشها في لقاء عائق واحد:",
+        en: "Order the patrol robot's map as it lives it through one obstacle encounter:",
+      },
+      items: {
+        ar: [
+          "خامل: ينتظر أمرًا حتى يصل حدث بدء المهمة",
+          "دورية: يمضي في مساره ويفحص حساساته",
+          "حاجز مرصود: حساس المسافة رأى عقبة",
+          "تفادي: ينحرف حتى يصفو الطريق",
+          "استئناف: يلتقط مساره من جديد",
+        ],
+        en: [
+          "Idle: waiting for a command until the mission-start event lands",
+          "Patrol: advancing along its route while checking its sensors",
+          "Obstacle-detected: the distance sensor has seen an obstacle",
+          "Avoid: swerving until the path clears",
+          "Resume: picking its route back up",
+        ],
+      },
+      explanation: {
+        ar: "من «استئناف» يعود إلى «دورية»، وحين تكتمل المهمة يحمله حدث انتهاء المهمة إلى «خامل» — دورة مغلقة بلا سطر واحد يدير كل شيء.",
+        en: "From «resume» it returns to «patrol», and when the mission completes the mission-complete event carries it back to «idle» — a closed cycle with no single line running everything.",
+      },
+    },
+    {
+      id: "rb-fsm-q5",
+      conceptId: "rb-fsm",
+      type: "matching",
+      prompt: {
+        ar: "طابقوا كل مصطلح بتعريفه:",
+        en: "Match each term to its definition:",
+      },
+      pairs: {
+        ar: [
+          { term: "State", def: "وضع واحد مسمّى يعيشه الروبوت الآن، له سلوكه وخروجه المسموح" },
+          { term: "Event", def: "ما يقلب الحالة: قراءة حساس، أو مؤقّت انتهى، أو أمر خارجي" },
+          { term: "Transition", def: "القفزة من حالة إلى أخرى عند وقوع حدث — السهم المسموح" },
+          { term: "FSM", def: "الخريطة الكاملة: حالات محدودة وانتقالات معروفة، وواحدة نشطة في كل لحظة" },
+          { term: "Determinism", def: "من الحالة نفسها والحدث نفسه ينتج الانتقال نفسه دائمًا" },
+        ],
+        en: [
+          { term: "State", def: "One named mode the robot occupies now, with its own behavior and permitted exits" },
+          { term: "Event", def: "What flips the state: a sensor reading, an expired timer, or an external command" },
+          { term: "Transition", def: "The jump from one state to another when an event fires — the permitted arrow" },
+          { term: "FSM", def: "The complete map: finitely many states with known transitions, exactly one active at any moment" },
+          { term: "Determinism", def: "The same state plus the same event always yields the same transition" },
+        ],
+      },
+      explanation: {
+        ar: "أول معمارية سلوك حقيقية — بروكس المتطفلة — بُنيت من شبكات آلات حالة صغيرة، والصناعة اليوم تتجه إلى أشجار السلوك الأكثر تفاعلية ونمطية.",
+        en: "The first real behavior architecture — Brooks' subsumption — was built from networks of small state machines, and today's industry leans toward more reactive, modular behavior trees.",
+      },
+    },
+  ],
+
+  /* ---------------- rb-frames ---------------- */
+  "rb-frames": [
+    {
+      id: "rb-frames-q1",
+      conceptId: "rb-frames",
+      type: "mcq",
+      prompt: {
+        ar: "أدرنا الكاميرا في مكانها والكرة لم تتحرك سنتيمترًا في الغرفة — ماذا تغيّر؟",
+        en: "We rotated the camera in place while the ball did not move a centimeter in the room — what changed?",
+      },
+      options: {
+        ar: [
+          "مكان الكرة الحقيقي في العالم",
+          "أرقام الكرة في إطار الكاميرا فقط — الأرقام تعيش في الإطار والحقيقة في العالم",
+          "الإطار العالمي كله",
+          "لا شيء على الإطلاق",
+        ],
+        en: [
+          "The ball's real place in the world",
+          "Only the ball's numbers in the camera frame — the numbers live in the frame, the truth in the world",
+          "The whole world frame",
+          "Nothing at all",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "كل قياس جواب عن سؤال «بِنسبة إلى مَن؟»؛ حين تدور الكاميرا تدور منظومة محاورها فتقفز أرقام الكرة في إطارها بينما مكانها في الغرفة ثابت.",
+        en: "Every measurement answers «relative to whom?»; when the camera turns, its axis rig turns with it, so the ball's numbers in its frame leap while its spot in the room stays put.",
+      },
+    },
+    {
+      id: "rb-frames-q2",
+      conceptId: "rb-frames",
+      type: "mcq",
+      prompt: {
+        ar: "ما سرّ التحويل بين إطارين — ممّ يتكوّن؟",
+        en: "What is the secret of a transform between two frames — what is it made of?",
+      },
+      options: {
+        ar: [
+          "مسافة تُترجم وزاوية تُدير — لا أكثر",
+          "سرعة وتسارع",
+          "صورة من الكاميرا وخريطة من الليدار",
+          "قوة وعزم دوران",
+        ],
+        en: [
+          "A distance that translates plus an angle that rotates — nothing more",
+          "Speed and acceleration",
+          "A camera image and a lidar map",
+          "Force and torque",
+        ],
+      },
+      correctIndex: 0,
+      explanation: {
+        ar: "التحويل علاقة واحدة بين إطارين: إزاحة تقرّب الأطر وزاوية توازح الميل — احفظها وصار بإمكانك ترجمة أي نقطة بين الإطارين.",
+        en: "A transform is one relationship between two frames: a translation closing the gap and a rotation squaring the tilt — memorize it and you can convert any point between them.",
+      },
+    },
+    {
+      id: "rb-frames-q3",
+      conceptId: "rb-frames",
+      type: "mcq",
+      prompt: {
+        ar: "كيف يجيب الروبوت عن «أين الكرة بالنسبة للعالم؟» من دون حساب جديد؟",
+        en: "How does the robot answer «where is the ball relative to the world?» with no new calculation?",
+      },
+      options: {
+        ar: [
+          "يقيس الكرة بحساس جديد في كل مرة",
+          "يحفظ تحويلًا لكل زوج إطارين ممكن",
+          "يمشي على شجرة التحويلات: من العالم إلى القاعدة إلى الكاميرا إلى الكرة، جامعًا التحويلات على الطريق",
+          "يسأل الكاميرا عن رقم عالمي واحد صحيح",
+        ],
+        en: [
+          "It re-measures the ball with a fresh sensor each time",
+          "It memorizes a transform for every possible pair of frames",
+          "It walks the transform tree: world to base to camera to ball, collecting transforms along the way",
+          "It asks the camera for one global correct number",
+        ],
+      },
+      correctIndex: 2,
+      explanation: {
+        ar: "لا نحفظ تحويلًا لكل زوج؛ تكفي الشجرة: كل عقدة إطار وكل فرع تحويل، وسؤال «أين؟» يُجاب بالمشي على الفروع وجمع التحويلات.",
+        en: "No transform is memorized per pair; the tree suffices: every node a frame, every branch a transform — any «where?» is answered by walking the branches and collecting transforms.",
+      },
+    },
+    {
+      id: "rb-frames-q4",
+      conceptId: "rb-frames",
+      type: "ordering",
+      prompt: {
+        ar: "رتّبوا مشية شجرة التحويلات للإجابة عن سؤال: أين الكرة بالنسبة للعالم؟",
+        en: "Order the transform-tree walk answering: where is the ball relative to the world?",
+      },
+      items: {
+        ar: [
+          "الإطار العالمي: الأرضية الثابتة التي اتفق عليها الجميع",
+          "إطار القاعدة: يركب جسم الروبوت ويتحرك معه",
+          "إطار الكاميرا: سهامه تسافر معها وتدور معها",
+          "الكرة: تُجمع التحويلات على طول الفروع حتى نصل إليها",
+        ],
+        en: [
+          "The world frame: the fixed floor everyone agrees on",
+          "The base frame: mounted on the robot's body, moving with it",
+          "The camera frame: its arrows travel and turn with the camera",
+          "The ball: transforms are collected along the branches until it is reached",
+        ],
+      },
+      explanation: {
+        ar: "من العالم إلى القاعدة إلى الكاميرا إلى الكرة — مشيئة على الشجرة تجيب عن كل «أين؟» من دون حساب جديد.",
+        en: "World to base to camera to ball — a walk on the tree answers every «where?» with no fresh calculation.",
+      },
+    },
+    {
+      id: "rb-frames-q5",
+      conceptId: "rb-frames",
+      type: "matching",
+      prompt: {
+        ar: "طابقوا كل مصطلح بتعريفه:",
+        en: "Match each term to its definition:",
+      },
+      pairs: {
+        ar: [
+          { term: "Frame", def: "منظومة محاور تُقاس بها المواضع؛ كل قياس لا معنى له خارج إطار" },
+          { term: "Transform", def: "العلاقة بين إطارين: إزاحة تُترجم ودوران يُدير" },
+          { term: "World frame", def: "الإطار الثابت الذي اتفق عليه الجميع — مثله أرض الغرفة" },
+          { term: "Base frame", def: "الإطار المركّب على جسم الروبوت يتحرك معه أينما ذهب" },
+          { term: "TF tree", def: "الشجرة التي تحفظ كل الأطر والتحويلات، ويُجاب عن «أين X بالنسبة إلى Y؟» بالمشي عليها" },
+        ],
+        en: [
+          { term: "Frame", def: "An axis system positions are measured in; every measurement is meaningless outside a frame" },
+          { term: "Transform", def: "The relationship between two frames: a translation plus a rotation" },
+          { term: "World frame", def: "The fixed frame everyone agrees on — like the floor of the room" },
+          { term: "Base frame", def: "The frame mounted on the robot's body, moving with it wherever it goes" },
+          { term: "TF tree", def: "The tree storing all frames and transforms; where is X relative to Y? is answered by walking it" },
+        ],
+      },
+      explanation: {
+        ar: "النقطة واحدة أما أرقامها فتتبدل مع كل إطار — ومن يفهم شجرة التحويلات يفهم كيف يرى الروبوت.",
+        en: "The point is single while its numbers change with every frame — and whoever understands the transform tree understands how a robot sees.",
+      },
+    },
+  ],
+
+  /* ---------------- rb-kinematics ---------------- */
+  "rb-kinematics": [
+    {
+      id: "rb-kinematics-q1",
+      conceptId: "rb-kinematics",
+      type: "mcq",
+      prompt: {
+        ar: "ما التي تُعدّ درجة حرية واحدة في الذراع الروبوتية؟",
+        en: "What counts as one degree of freedom in a robot arm?",
+      },
+      options: {
+        ar: [
+          "كل وصلة صلبة تضيف طولًا",
+          "حركة مستقلة واحدة يستطيع الذراع أداءها — بعدد المفاصل المستقلة",
+          "عرض نطاق الوصول بالمتر",
+          "عدد المحركات مهما كانت متزامنة",
+        ],
+        en: [
+          "Every stiff link that adds length",
+          "One independent motion the arm can perform — counted by the independent joints",
+          "The workspace width in meters",
+          "The number of motors however synchronized",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "عدد الحركات المستقلة هو درجات الحرية: جمّدوا كل شيء وحرّكوا مفصلًا واحدًا فقوس واحد — والوصلات الصلبة تطيل النطاق ولا تضيف حركة.",
+        en: "Degrees of freedom are the count of independent motions: freeze everything and move one joint — one arc. Stiff links widen the workspace but add no motion.",
+      },
+    },
+    {
+      id: "rb-kinematics-q2",
+      conceptId: "rb-kinematics",
+      type: "mcq",
+      prompt: {
+        ar: "في الحركة الأمامية، ماذا يدخل وماذا يخرج؟",
+        en: "In forward kinematics, what goes in and what comes out?",
+      },
+      options: {
+        ar: [
+          "موضع الهدف يدخل والزوايا تخرج",
+          "زوايا المفاصل تدخل وموضع الطرف يخرج — بجواب وحيد حتمي",
+          "صورة الكاميرا تدخل والزوايا تخرج",
+          "لا شيء يدخل؛ إنها حساس يقيس الموضع مباشرة",
+        ],
+        en: [
+          "The target's position goes in and the angles come out",
+          "Joint angles go in and the tip position comes out — one certain answer",
+          "The camera image goes in and the angles come out",
+          "Nothing goes in; it is a sensor measuring position directly",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "لا هدفًا تطلبونه ولا قرارًا تتخذه الحاسبة: ضربٌ وتجميعٌ لعلاقات مثلثية، وجواب وحيد لكل مجموعة زوايا لا يختلف مهما أعدتم السؤال — لهذا هي السهلة.",
+        en: "No target you request, no decision the calculator makes: a chain of trigonometric relations with one certain answer per set of angles, never varying — that is why it is the easy one.",
+      },
+    },
+    {
+      id: "rb-kinematics-q3",
+      conceptId: "rb-kinematics",
+      type: "mcq",
+      prompt: {
+        ar: "لماذا تكتفي الأذرع الصناعية عادة بستة مفاصل؟",
+        en: "Why do industrial arms usually settle at six joints?",
+      },
+      options: {
+        ar: [
+          "لأن ستة محركات أرخص من سبعة",
+          "لأن اليد تحتاج ثلاثة أرقام لموضعها وثلاثة لاتجاهها — ست درجات تكفي تمامًا",
+          "لأن أكثر من ستة يجعل الذراع أبطأ فقط",
+          "لأن الإنسان ستة مفاصل لا سبعة",
+        ],
+        en: [
+          "Because six motors are cheaper than seven",
+          "Because a hand needs three numbers for its position and three for its orientation — six degrees suffice, precisely",
+          "Because beyond six the arm only gets slower",
+          "Because humans have six joints, not seven",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "كل مفصل درجة حرية جديدة بثمن حساب أثقل: مفصلان مكان بلا ميّل، وثلاثة تضيف الميّل، وستة تمنح موضع اليد في الفضاء واتجاهها كاملَين.",
+        en: "Every joint is a new degree priced in heavier math: two joints give place with no tilt, three add the tilt, and six grant a hand in space its full position and orientation.",
+      },
+    },
+    {
+      id: "rb-kinematics-q4",
+      conceptId: "rb-kinematics",
+      type: "ordering",
+      prompt: {
+        ar: "رتّبوا ذراع الدرس من الكتف إلى الطرف كما تُبنى سلسلتها:",
+        en: "Order the lesson's arm from shoulder to tip as its chain is built:",
+      },
+      items: {
+        ar: [
+          "وصلة صلبة تبدأ من الكتف",
+          "مفصل الكتف — حيث تولد الحركة",
+          "وصلة ثم مفصل المرفق",
+          "وصلة ثم مفصل الرسغ",
+          "وصلة أخيرة تنتهي عند اليد — الطرف",
+        ],
+        en: [
+          "A stiff link starting at the shoulder",
+          "The shoulder joint — where motion is born",
+          "A link, then the elbow joint",
+          "A link, then the wrist joint",
+          "A final link ending at the hand — the tip",
+        ],
+      },
+      explanation: {
+        ar: "وصلات صلبة لا تنثني تتناوب مع ثلاثة مفاصل مستوية: كتف ومرفق ورسغ — ثلاث حركات مستقلة، إذن ثلاث درجات حرية لا أكثر ولا أقل.",
+        en: "Stiff rods that never bend alternate with three planar joints — shoulder, elbow, wrist: three independent motions, so three degrees of freedom, no more and no less.",
+      },
+    },
+    {
+      id: "rb-kinematics-q5",
+      conceptId: "rb-kinematics",
+      type: "matching",
+      prompt: {
+        ar: "طابقوا كل مصطلح بتعريفه:",
+        en: "Match each term to its definition:",
+      },
+      pairs: {
+        ar: [
+          { term: "Degree of freedom", def: "حركة مستقلة واحدة؛ عدد المفاصل المستقلة = عدد الدرجات" },
+          { term: "Joint", def: "نقطة الدوران بين وصلتين — هنا تولد الحركة" },
+          { term: "Link", def: "العمود الصلب بين مفصلين؛ يطول فاتسع النطاق ولا يضيف حركة" },
+          { term: "Forward kinematics", def: "من زوايا المفاصل إلى موضع الطرف: إدخال مضمون وجواب وحيد" },
+          { term: "Workspace", def: "كل النقاط التي يبلغها الطرف بكل تركيبات الزوايا — وما وراءها مستحيل" },
+        ],
+        en: [
+          { term: "Degree of freedom", def: "One independent motion; the count of independent joints equals the count of degrees" },
+          { term: "Joint", def: "The pivot between two links — where motion is born" },
+          { term: "Link", def: "The stiff rod between two joints; longer means a wider workspace, never more motion" },
+          { term: "Forward kinematics", def: "From joint angles to tip position: a guaranteed input, a single answer" },
+          { term: "Workspace", def: "Every point the tip can reach across all angle combinations — beyond it, impossible" },
+        ],
+      },
+      explanation: {
+        ar: "أغمضوا أعينكم وحرّكوا ذراعكم: أعصابكم ترسل الزوايا ودماغكم يحسب الموضع — الحركة الأمامية تعمل داخل كل واحد منكم بلا ورقة وقلم.",
+        en: "Close your eyes and move your arm: nerves send the angles and the brain computes the position — forward kinematics runs inside you with no pen and paper.",
+      },
+    },
+  ],
+
+  /* ---------------- rb-ik ---------------- */
+  "rb-ik": [
+    {
+      id: "rb-ik-q1",
+      conceptId: "rb-ik",
+      type: "mcq",
+      prompt: {
+        ar: "ما السؤال الذي تجيب عنه الحركة العكسية (IK)؟",
+        en: "What question does inverse kinematics (IK) answer?",
+      },
+      options: {
+        ar: [
+          "الزوايا معلومة — فأين موضع الطرف؟",
+          "الهدف معلوم على الطاولة — فما الزوايا التي توصل اليد إليه؟",
+          "السرعة معلومة — فما العزم اللازم؟",
+          "الصورة معلومة — فما اسم الشيء فيها؟",
+        ],
+        en: [
+          "The angles are known — where is the tip?",
+          "The target is known on the table — which angles bring the hand there?",
+          "The speed is known — what torque is needed?",
+          "The image is known — what is the object's name?",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "قلبوا السؤال رأسًا على عقب: في الأمامية تعرفون الزوايا وتبحثون عن الموضع؛ في العكسية الهدف أمامكم والزوايا هي المجهول — كل التقاط صندوق يبدأ بهذا السؤال.",
+        en: "Flip the question upside down: forward takes angles to position; inverse takes the target in front of you and makes the angles the unknown — every box pick starts with it.",
+      },
+    },
+    {
+      id: "rb-ik-q2",
+      conceptId: "rb-ik",
+      type: "mcq",
+      prompt: {
+        ar: "ابتعد الهدف إلى ما وراء أقصى امتداد الذراع — ماذا يحدث؟",
+        en: "The target moved beyond the arm's maximum reach — what happens?",
+      },
+      options: {
+        ar: [
+          "يمنحك الحلّال مرفقًا للأعلى",
+          "يمنحك الحلّال مرفقًا للأسفل",
+          "يختفي الحل: لا زوايا في الوجود توصل اليد إلى هناك",
+          "يمنحك الحلّال الحلّين معًا",
+        ],
+        en: [
+          "The solver grants an elbow-up solution",
+          "The solver grants an elbow-down solution",
+          "The solution vanishes: no angles in existence bring the hand there",
+          "The solver grants both solutions together",
+        ],
+      },
+      correctIndex: 2,
+      explanation: {
+        ar: "تبسط الذراع مستقيمة وتتوقف — الهدف خارج نطاق الوصول ببساطة. لهذا يفحص الحلّال النطاق أولًا قبل أي حساب.",
+        en: "The arm straightens and stops — the target is simply out of the workspace. That is why the solver checks the workspace before any math.",
+      },
+    },
+    {
+      id: "rb-ik-q3",
+      conceptId: "rb-ik",
+      type: "mcq",
+      prompt: {
+        ar: "ما «نقطة التفرد» التي تنصبّ فيها فخّ الحلّالين؟",
+        en: "What is the «singularity» that sets the solver's snare?",
+      },
+      options: {
+        ar: [
+          "وضع تبسط فيه الذراع كامل الامتداد فتفقد المفاصل استقلالها ويصبح التحكم هشًا",
+          "هدف خلف ظهر الروبوت لا يُرى",
+          "محرك يدور بلا توقف",
+          "خطأ في الشبكة يوقف الحلّال",
+        ],
+        en: [
+          "A pose where the arm straightens to full extension, the joints lose their independence, and control turns fragile",
+          "A target behind the robot's back, invisible",
+          "A motor spinning without end",
+          "A network error stopping the solver",
+        ],
+      },
+      correctIndex: 0,
+      explanation: {
+        ar: "عند الامتداد الكامل تنكمش حركتان في واحدة، وحركة صغيرة في الهدف تطلب تأرجحًا هائلًا في الزوايا — لهذا يختار الحلّال الأبعد عن التفرد والعوائق.",
+        en: "At full extension two motions collapse into one, and a tiny move of the target demands a wild swing of the angles — so the solver picks the solution farthest from singularities and obstacles.",
+      },
+    },
+    {
+      id: "rb-ik-q4",
+      conceptId: "rb-ik",
+      type: "ordering",
+      prompt: {
+        ar: "رتّبوا انضباط عمل الحلّال كما ينظمه الدرس:",
+        en: "Order the solver's working discipline as the lesson lays it out:",
+      },
+      items: {
+        ar: [
+          "يفحص النطاق: هل الهدف داخل أقصى امتداد الذراع؟",
+          "يجمع الحلول المتاحة للهدف الواحد — مرفق لأعلى ومرفق لأسفل",
+          "يختار الحل الأبعد عن نقاط التفرد والعوائق",
+          "تُنفَّذ الزوايا المختارة في الحركة",
+        ],
+        en: [
+          "It checks the workspace: is the target within the arm's maximum reach?",
+          "It gathers the available solutions to the one target — elbow-up and elbow-down",
+          "It picks the solution farthest from singularities and obstacles",
+          "The chosen angles are executed as motion",
+        ],
+      },
+      explanation: {
+        ar: "الأمامية تضرب فتصيب دائمًا؛ العكسية تحلّ لغزًا قد يكون لغزين أو بلا مفتاح — والانضباط الثلاثي هو ما يجعل الحلّال يحكم اللغز.",
+        en: "The forward problem multiplies and always hits; the inverse solves a riddle that may hold two keys or none — the three-step discipline is how the solver tames the riddle.",
+      },
+    },
+    {
+      id: "rb-ik-q5",
+      conceptId: "rb-ik",
+      type: "matching",
+      prompt: {
+        ar: "طابقوا كل مصطلح بتعريفه:",
+        en: "Match each term to its definition:",
+      },
+      pairs: {
+        ar: [
+          { term: "Inverse kinematics", def: "من موضع الهدف إلى زوايا المفاصل — عكس الحركة الأمامية تمامًا" },
+          { term: "Elbow-up / elbow-down", def: "الحلّان المتكافئان لهدف واحد في ذراع بمفصلين: انحناء وأمراه" },
+          { term: "Singularity", def: "وضع تبسط فيه الذراع حتى تفقد المفاصل استقلالها ويصبح التحكم هشًا" },
+          { term: "Unreachable target", def: "نقطة أبعد من أقصى امتداد الذراع؛ لا يوجد لها أي تركيب زوايا" },
+          { term: "Solver", def: "الخوارزمية التي تفحص النطاق وتجمع الحلول وتختار الأنسب" },
+        ],
+        en: [
+          { term: "Inverse kinematics", def: "From the target's position to the joint angles — the exact reverse of forward kinematics" },
+          { term: "Elbow-up / elbow-down", def: "The two equal answers to one target on a two-joint arm: a bend and its mirror" },
+          { term: "Singularity", def: "A pose where the arm straightens until the joints lose independence and control turns fragile" },
+          { term: "Unreachable target", def: "A point beyond the arm's maximum reach; no combination of angles exists for it" },
+          { term: "Solver", def: "The algorithm that checks the workspace, gathers solutions and picks the fittest" },
+        ],
+      },
+      explanation: {
+        ar: "في الألعاب الرقمية تمشي الشخصيات بحلّالَي حركة عكسية يعملان خلف الكواليس — وذراع بمفصلين هي أداة العمل القياسية هناك.",
+        en: "In video games characters walk on IK solvers working backstage — and the two-bone arm is the standard workhorse there.",
+      },
+    },
+  ],
+
+  /* ---------------- rb-slam ---------------- */
+  "rb-slam": [
+    {
+      id: "rb-slam-q1",
+      conceptId: "rb-slam",
+      type: "mcq",
+      prompt: {
+        ar: "ما العقدة التي يفكّها الرسم مع التحديد (SLAM)؟",
+        en: "What knot does SLAM untie?",
+      },
+      options: {
+        ar: [
+          "يريد خريطة كي يحدد مكانه، ويريد موقعه كي يرسم الخريطة — فيفعل الاثنين في آنٍ واحد",
+          "بطارية تنفد وحساس يتعطل في الوقت نفسه",
+          "خريطة قديمة وحساس جديد لا يتوافقان",
+          "عجلات تنزلق والحساس لا يرصدها",
+        ],
+        en: [
+          "It wants a map to locate itself, and its location to draw the map — so it does both at once",
+          "A battery dying and a sensor failing at the same time",
+          "An old map and a new sensor that disagree",
+          "Wheels slipping with no sensor to catch it",
+        ],
+      },
+      correctIndex: 0,
+      explanation: {
+        ar: "كل مهمة تحتاج الأخرى: بلا خريطة لا موقع، وبلا موقع لا خريطة — SLAM يفعل الاثنين خطوة بخطوة ومن دون خريطة مسلّمة إليه سلفًا.",
+        en: "Each task needs the other: no map without a pose, no pose without a map — SLAM does both step by step, with no map handed to it in advance.",
+      },
+    },
+    {
+      id: "rb-slam-q2",
+      conceptId: "rb-slam",
+      type: "mcq",
+      prompt: {
+        ar: "ماذا يحدث عند «إغلاق الحلقة»؟",
+        en: "What happens at «loop closure»?",
+      },
+      options: {
+        ar: [
+          "يحذف الروبوت الخريطة القديمة ويبدأ من جديد",
+          "يتعرف على مكان سبق زيارته فيضاف قيد يشدّ الخريطة كلها فتستقيم",
+          "يتوقف عن الرسم ويعتمد على تحديد المواقع الخارجي",
+          "يزيد سرعة المروحة الليزرية ليضعف الانحراف",
+        ],
+        en: [
+          "The robot deletes the old map and starts over",
+          "It recognizes a previously visited place, a constraint joins, and the whole map is pulled tight and straightens",
+          "It stops mapping and switches to external positioning",
+          "It spins the laser fan faster so drift weakens",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "حين يتعرف على معالم ممرٍّ مرّ منه قبل ساعتين، تُشدّ الخريطة كقطعة قماش تُمسك من طرفيها — الانحراف المتراكم يتوزع ويصغر بدلًا من أن يكبر.",
+        en: "Recognizing the landmarks of a corridor crossed two hours earlier pulls the map tight like fabric grabbed at both ends — the accumulated stretch redistributes and shrinks instead of growing.",
+      },
+    },
+    {
+      id: "rb-slam-q3",
+      conceptId: "rb-slam",
+      type: "mcq",
+      prompt: {
+        ar: "ما «الانحراف» الذي يتسلل إلى خريطة SLAM؟",
+        en: "What is the «drift» that creeps into a SLAM map?",
+      },
+      options: {
+        ar: [
+          "خطأ صغير يتزايد مع كل خطوة حتى تنحرف الذاكرة عن الواقع",
+          "انزلاق عجلة واحد عند أول منعطف",
+          "تشويش في الشبكة اللاسلكية",
+          "كسر في شعاع الليدار فقط",
+        ],
+        en: [
+          "A tiny error that compounds with every step until memory leans away from reality",
+          "A single wheel slip at the first turn",
+          "Interference on the wireless network",
+          "A broken laser beam only",
+        ],
+      },
+      correctIndex: 0,
+      explanation: {
+        ar: "كل مسحة صغيرة تضيف خطأها؛ الوضعية المعتقدة تبتعد عن الخريطة التي رسمها الروبوت بيده كلما طال الطريق — حتى يُغلق الحلقة فتستقيم.",
+        en: "Every small sweep adds its small error; the believed pose leans away from the very map the robot drew with its own hand — until a loop closure straightens it out.",
+      },
+    },
+    {
+      id: "rb-slam-q4",
+      conceptId: "rb-slam",
+      type: "ordering",
+      prompt: {
+        ar: "رتّبوا دورة الرسم مع التحديد كما تجري على الطريق:",
+        en: "Order the SLAM cycle as it unfolds on the road:",
+      },
+      items: {
+        ar: [
+          "المروحة الليزرية تدور وترسم كل جدار تلمسه أشعتها",
+          "سؤال «ماذا أرى من جديد؟» — خطوط تُضاف إلى الخريطة",
+          "سؤال «أين أنا الآن؟» — تقدير الوضعية يُحدَّث على الخريطة نفسها",
+          "الأخطاء الصغيرة تتكدس فتنحرف الوضعية المعتقدة",
+          "العودة إلى مكان قديم تُغلق الحلقة فتُشدّ الخريطة كلها",
+        ],
+        en: [
+          "The laser fan sweeps, painting every wall its beams touch",
+          "«What do I see that is new?» — lines are added to the map",
+          "«Where am I now?» — the believed pose updates on that same map",
+          "Tiny errors stack up and the believed pose leans away",
+          "Returning to an old place closes the loop and pulls the whole map tight",
+        ],
+      },
+      explanation: {
+        ar: "مسح، فسؤالان معًا، فراكم صغير، فتعرف يعيد الشبكة إلى استقامتها — هكذا تكتشف مكنسة بيتكم بيتكم من جديد في كل مرة.",
+        en: "A sweep, then two questions at once, then a little accumulation, then recognition pulls the map straight again — that is why your vacuum re-discovers your home on every run.",
+      },
+    },
+    {
+      id: "rb-slam-q5",
+      conceptId: "rb-slam",
+      type: "matching",
+      prompt: {
+        ar: "طابقوا كل مصطلح بتعريفه:",
+        en: "Match each term to its definition:",
+      },
+      pairs: {
+        ar: [
+          { term: "SLAM", def: "بناء الخريطة وتحديد الموقع فيها في آنٍ واحد، دون خريطة سابقة" },
+          { term: "Laser fan", def: "مسح دوراني يرسل أشعة في كل الاتجاهات ويرسم ما تلمسه من جدران" },
+          { term: "Pose", def: "موقع الروبوت واتجاهه في لحظة معينة — المجهول الثاني في لغز SLAM" },
+          { term: "Drift", def: "خطأ صغير يتزايد مع كل خطوة حتى تنحرف الذاكرة عن الواقع" },
+          { term: "Loop closure", def: "التعرف على مكان سبق زيارته فيضاف قيد يشدّ الخريطة كلها فتستقيم" },
+        ],
+        en: [
+          { term: "SLAM", def: "Building the map and locating yourself in it simultaneously, with no prior map" },
+          { term: "Laser fan", def: "A rotating sweep firing beams in all directions and painting what they touch" },
+          { term: "Pose", def: "The robot's position and heading at one instant — SLAM's second unknown" },
+          { term: "Drift", def: "A tiny error that compounds with every step until memory leans away from reality" },
+          { term: "Loop closure", def: "Recognizing a previously visited place adds a constraint that pulls the whole map straight" },
+        ],
+      },
+      explanation: {
+        ar: "داخل المباني تُفقد إشارة تحديد المواقع، فيدمج الروبوت عدّادات العجلات والمقياس الدوّار والليدار كي تبقى خريطته وموضعه متوافقين.",
+        en: "Indoors the positioning signal is lost, so the robot fuses wheel encoders, the IMU and LiDAR to keep its map and its pose in agreement.",
+      },
+    },
+  ],
+
+  /* ---------------- rb-planning ---------------- */
+  "rb-planning": [
+    {
+      id: "rb-planning-q1",
+      conceptId: "rb-planning",
+      type: "mcq",
+      prompt: {
+        ar: "ما العدّاد الذي تحمله موجة التكلفة وهي تغمر الشبكة؟",
+        en: "What counter does the cost wavefront carry while flooding the grid?",
+      },
+      options: {
+        ar: [
+          "لون كل خلية",
+          "كم خطوة تحتاج كي تصل إلى هذه الخلية",
+          "عدد المعوّقات المحيطة",
+          "سرعة الروبوت الممكنة",
+        ],
+        en: [
+          "Each cell's color",
+          "How many steps it takes to reach this cell",
+          "The number of surrounding obstacles",
+          "The robot's achievable speed",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "الموجة تقفز من كل خلية إلى جيرانها حاملة عدّادًا: كم خطوة إلى هنا؟ — والجدران تحرفها ولا توقفها إلى الأبد.",
+        en: "The wave hops from each cell to its neighbors carrying a counter: how many steps to here? — walls bend it around; they never stop it for good.",
+      },
+    },
+    {
+      id: "rb-planning-q2",
+      conceptId: "rb-planning",
+      type: "mcq",
+      prompt: {
+        ar: "لماذا «أقصر طريق ليس دائمًا أفضل طريق»؟",
+        en: "Why is «the shortest path not always the best path»?",
+      },
+      options: {
+        ar: [
+          "لأن الشبكة تكذب أحيانًا",
+          "لأننا قد نريد الأقل دورانًا، أو الأبعد عن المعوّقات، أو الأسلم للأشخاص القريبين",
+          "لأن أقصر طريق أبطأ دائمًا",
+          "لأن الهدف قد يتحرك أثناء السير",
+        ],
+        en: [
+          "Because the grid sometimes lies",
+          "Because we may want the fewest turns, the most clearance from obstacles, or the safest for people nearby",
+          "Because the shortest path is always slower",
+          "Because the goal may move while driving",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "لكل مهمة معيارها: الموجة تجيب مؤكدًا عن «أيّها أقصر؟» لكن قواعد الاختيار الذهبية تتجاوز الطول إلى الأمان والسلاسة.",
+        en: "Each task carries its own rule: the wave answers «which is shortest?» with certainty, but the golden rules reach beyond length to safety and smoothness.",
+      },
+    },
+    {
+      id: "rb-planning-q3",
+      conceptId: "rb-planning",
+      type: "mcq",
+      prompt: {
+        ar: "متى تختار شجرة البحث العشوائية (RRT) بدل غمر الشبكة بالموجة؟",
+        en: "When do you pick the randomly-exploring tree (RRT) instead of flooding the grid with the wave?",
+      },
+      options: {
+        ar: [
+          "في المساحات الفسيحة حيث تنبت فروعها أسرع من غمر الشبكة كلها",
+          "حين تكون الشبكة صغيرة جدًا",
+          "حين تريد المسار الأكثر تعرجًا",
+          "حين يكون الهدف داخل خلية معوّق",
+        ],
+        en: [
+          "In wide-open spaces, where its branches sprout faster than flooding the whole grid",
+          "When the grid is very small",
+          "When you want the most zigzag path",
+          "When the goal sits inside an obstacle cell",
+        ],
+      },
+      correctIndex: 0,
+      explanation: {
+        ar: "لكل فلسفة ذوقها: الموجة مؤكدة لكنها تغمر كل شيء، والشجرة أسرع في الفضاء الواسع لكن طريقها متعرج يحتاج صقلًا كذلك.",
+        en: "Each philosophy has its taste: the wave is certain but floods everything; the tree is fast in large spaces but its path is crooked and needs smoothing too.",
+      },
+    },
+    {
+      id: "rb-planning-q4",
+      conceptId: "rb-planning",
+      type: "ordering",
+      prompt: {
+        ar: "رتّبوا خط تخطيط المسار بالموجة من الأرضية إلى المنحنى:",
+        en: "Order the wave-based path-planning pipeline from floor to curve:",
+      },
+      items: {
+        ar: [
+          "نحوّل الأرضية إلى شبكة خلايا ونعلّم خلايا المعوّقات",
+          "موجة التكلفة تنطلق من خلية البداية وتغمر الشبكة خلية خلية",
+          "لما تبلغ الموجة الهدف نقرأ المسار عكس التيار",
+          "نصقل الخربشة المتعرجة فيصير منحنى انسيابيًا يليق بعجلات",
+        ],
+        en: [
+          "Turn the floor into a grid of cells and mark the obstacle cells",
+          "The cost wave bursts from the start cell and floods the grid cell by cell",
+          "When the wave reaches the goal, read the path against the current",
+          "Smooth the jagged scribble into a flowing curve worthy of wheels",
+        ],
+      },
+      explanation: {
+        ar: "شبكة، فموجة تحمل عدّادها حول المعوّقات، فقراءة عكس التيار، فصقل — وهكذا تصير الخريطة طريقًا يُمشى عليه.",
+        en: "A grid, then a wave carrying its counter around the obstacles, then a read against the current, then smoothing — that is how a map becomes a walkable path.",
+      },
+    },
+    {
+      id: "rb-planning-q5",
+      conceptId: "rb-planning",
+      type: "matching",
+      prompt: {
+        ar: "طابقوا كل مصطلح بتعريفه:",
+        en: "Match each term to its definition:",
+      },
+      pairs: {
+        ar: [
+          { term: "Grid", def: "تقسيم الفضاء إلى خلايا صغيرة نعرف فيها السالك من المحجور" },
+          { term: "Wavefront", def: "انتشار تكلفة الوصول من خلية إلى جيرانها حتى يُغمر كل الطريق" },
+          { term: "Obstacle", def: "خلية محرّمة توقف الموجة وتجبرها على الالتفاف حولها" },
+          { term: "Smoothing", def: "تحويل المسار المتعرج بين الخلايا إلى منحنى انسيابي قابل للسير" },
+          { term: "RRT", def: "فروع تنبت نحو نقاط عشوائية كاللبلاب في الفضاء الواسع حتى تلمس الهدف" },
+        ],
+        en: [
+          { term: "Grid", def: "Splitting space into small cells so we know walkable from forbidden" },
+          { term: "Wavefront", def: "Reach-cost spreading from cell to neighbors until the whole route is covered" },
+          { term: "Obstacle", def: "A forbidden cell that stops the wave and forces it to bend around" },
+          { term: "Smoothing", def: "Turning the zigzag between cells into a flowing, drivable curve" },
+          { term: "RRT", def: "Branches sprouting toward random samples like ivy in wide space until one touches the goal" },
+        ],
+      },
+      explanation: {
+        ar: "تخيلوا متاهة تُملأ بالماء من فتحة البداية: أول قطرة تصل الهدف ترسم بأثرها أقصر سلك ممكن — يبقى صقلها فقط.",
+        en: "Picture a maze filled with water from the start opening: the first drop to reach the goal traces the shortest wire possible — only the smoothing remains.",
+      },
+    },
+  ],
+
+  /* ---------------- rb-vision ---------------- */
+  "rb-vision": [
+    {
+      id: "rb-vision-q1",
+      conceptId: "rb-vision",
+      type: "mcq",
+      prompt: {
+        ar: "ما الذي تراه الكاميرا فعلًا حين «تنظر» إلى كوب على الطاولة؟",
+        en: "What does a camera actually «see» when it looks at a cup on the table?",
+      },
+      options: {
+        ar: [
+          "كوبًا باسمه ولونه",
+          "شبكة ضخمة من الأرقام، كل رقم هو سطوع نقطة صغيرة",
+          "رسومًا متجهة جاهزة للأشياء",
+          "المسافة إلى كل جسم مباشرة",
+        ],
+        en: [
+          "A cup with its name and color",
+          "A huge grid of numbers, each the brightness of a tiny point",
+          "Ready-made vector drawings of objects",
+          "The distance to every object directly",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "الكاميرا لا ترى كوبًا؛ ترى ملايين البكسلات الصامتة. الرؤية الحاسوبية هي رحلة تحويل هذه الأرقام إلى معنى، وإلا بقيت عينًا بلا عقل.",
+        en: "The camera sees no cup; it sees millions of silent pixels. Computer vision is the journey of turning those numbers into meaning — otherwise it stays an eye without a mind.",
+      },
+    },
+    {
+      id: "rb-vision-q2",
+      conceptId: "rb-vision",
+      type: "mcq",
+      prompt: {
+        ar: "أين تختبئ حدود الأشياء في الصورة؟",
+        en: "Where do the borders of things hide in an image?",
+      },
+      options: {
+        ar: [
+          "في أفتح بكسل",
+          "عند الحواف — حيث يتغير السطوع بحدة",
+          "في أركان الصورة الأربعة",
+          "في أدكن منطقة",
+        ],
+        en: [
+          "In the brightest pixel",
+          "At the edges — where brightness changes sharply",
+          "In the image's four corners",
+          "In the darkest region",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "الحافة خط تغيّر حاد في السطوع — غالبًا حدود شيء ما. وبعدها تضيء الملامح: زوايا ونقاط مميزة تُتعرف عليها من زوايا رؤية مختلفة.",
+        en: "An edge is a sharp change in brightness — usually the border of something. After it, features light up: corners and distinctive points recognizable from other viewing angles.",
+      },
+    },
+    {
+      id: "rb-vision-q3",
+      conceptId: "rb-vision",
+      type: "mcq",
+      prompt: {
+        ar: "طلع صندوق التعرف بدرجة ثقة منخفضة — ماذا يفعل الروبوت؟",
+        en: "The detection box arrived with a low confidence score — what does the robot do?",
+      },
+      options: {
+        ar: [
+          "يمسك الشيء فورًا احتياطًا",
+          "يتابع البحث — القرار يمرّ أو يُرفض بدرجة الثقة",
+          "يغلق الكاميرا",
+          "يضاعف حجم الصندوق",
+        ],
+        en: [
+          "Grabs the object right away, just in case",
+          "Keeps searching — the decision passes or rejects by the confidence score",
+          "Shuts the camera off",
+          "Doubles the box's size",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "فوق درجة الثقة: أمسك؛ تحتها: تابع البحث. ورؤية بلا قرار مجرد صورة جميلة — والقاعدة الذهبية: لا تثق بعينيك بلا تحقق فتُدمج الرؤية مع الليدار.",
+        en: "Above the confidence score: grab; below it: keep searching. Vision without decision is a pretty picture — and the golden rule is never trusting the eyes without verification, fusing vision with LiDAR.",
+      },
+    },
+    {
+      id: "rb-vision-q4",
+      conceptId: "rb-vision",
+      type: "ordering",
+      prompt: {
+        ar: "رتّبوا رحلة الرؤية من الأرقام إلى القرار:",
+        en: "Order the vision journey from numbers to decision:",
+      },
+      items: {
+        ar: [
+          "بكسلات: شبكة أرقام السطوع الصامتة",
+          "حواف: خطوط تغيّر السطوع الحاد — حدود الأشياء",
+          "ملامح: زوايا ونقاط مميزة تُطابق مع ما تعلمه النموذج",
+          "تعرف: صندوق يحتضن الكوب باسمه ودرجة ثقته",
+          "قرار: أمسك؟ تجنّب؟ تابع البحث؟",
+        ],
+        en: [
+          "Pixels: the silent grid of brightness numbers",
+          "Edges: sharp brightness changes — the borders of things",
+          "Features: corners and distinctive points matched against what the model learned",
+          "Detection: a box embracing the cup with its name and confidence",
+          "Decision: grab? avoid? keep searching?",
+        ],
+      },
+      explanation: {
+        ar: "من حروف إلى معنى: عيونكم تلتقط الرموز وعقولكم تركبها كلمات ثم أفكارًا — والرؤية تبدأ من أرقام السطوع وتنتهي بجملة قرار.",
+        en: "From letters to meaning: your eyes catch symbols and your mind composes words, then ideas — vision starts from brightness numbers and ends with a sentence of decision.",
+      },
+    },
+    {
+      id: "rb-vision-q5",
+      conceptId: "rb-vision",
+      type: "matching",
+      prompt: {
+        ar: "طابقوا كل مصطلح بتعريفه:",
+        en: "Match each term to its definition:",
+      },
+      pairs: {
+        ar: [
+          { term: "Pixel", def: "نقطة الصورة الواحدة؛ رقم سطوع في شبكة ضخمة" },
+          { term: "Edge", def: "خط تغيّر حاد في السطوع — غالبًا حدود شيء ما" },
+          { term: "Feature", def: "نقطة مميزة كالزوايا تُتعرف عليها من زوايا رؤية مختلفة" },
+          { term: "Detection", def: "صندوق يحيط بالشيء في الصورة مع اسمه ودرجة ثقته" },
+          { term: "Confidence", def: "رقم يقيس احتمال صحة التعرف، وعليه يمرّ القرار أو يُرفض" },
+        ],
+        en: [
+          { term: "Pixel", def: "One image point; a brightness number inside a huge grid" },
+          { term: "Edge", def: "A sharp change in brightness — usually the border of something" },
+          { term: "Feature", def: "A distinctive point such as a corner, recognizable from other viewpoints" },
+          { term: "Detection", def: "A box around the object in the image, with its name and confidence score" },
+          { term: "Confidence", def: "A number measuring how likely the detection is right; the decision passes or rejects by it" },
+        ],
+      },
+      explanation: {
+        ar: "في المستودعات تحدد الكاميرات المنصات والصناديق بينما يقيس الليدار الهندسة — حساسان يتكاملان ولا يتنافسان.",
+        en: "In warehouses cameras pick out pallets and boxes while LiDAR measures the geometry — two sensors completing, not competing.",
+      },
+    },
+  ],
+
+  /* ---------------- rb-ros ---------------- */
+  "rb-ros": [
+    {
+      id: "rb-ros-q1",
+      conceptId: "rb-ros",
+      type: "mcq",
+      prompt: {
+        ar: "ما «الموضوع» (Topic) في ROS 2؟",
+        en: "What is a «topic» in ROS 2?",
+      },
+      options: {
+        ar: [
+          "برنامج صغير مستقل يفعل شيئًا واحدًا",
+          "سلك مسمّى تنشر عليه عقدة الرسائل وتستمع إليه العقد المهتمة",
+          "شجرة الإحداثيات التي تجيب أين كل شيء",
+          "حزمة البيانات التي تجري في الأسلاك",
+        ],
+        en: [
+          "A small independent program doing one thing",
+          "A named wire on which a node publishes messages and interested nodes listen",
+          "The coordinate tree answering where everything is",
+          "The data packet racing through the wires",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "عقدة الكاميرا تنشر صورها على موضوع، وأي عقدة مهتمة تسمع من دون أن تعلّم الأولى بوجودها — الرفّ المشترك في مطبخ المطعم هو الفكرة نفسها.",
+        en: "The camera node publishes its images on a topic, and any interested node listens without the first ever knowing it exists — the restaurant kitchen's shared rail is the very idea.",
+      },
+    },
+    {
+      id: "rb-ros-q2",
+      conceptId: "rb-ros",
+      type: "mcq",
+      prompt: {
+        ar: "ما ROS 2 بإيجاز الدرس؟",
+        en: "What is ROS 2, in the lesson's words?",
+      },
+      options: {
+        ar: [
+          "نظام تشغيل يقود المحركات مباشرة",
+          "لغة برمجة خاصة بالروبوتات",
+          "طبقة وسيطة فوق لينكس تنظّم الكلام بين البرامج: عقد ومواضيع وخدمات وإجراءات وشجرة TF",
+          "محاكي ثلاثي الأبعاد بديل عن الحديد",
+        ],
+        en: [
+          "An operating system driving the motors directly",
+          "A programming language made for robots",
+          "A middleware layer over Linux organizing the talk between programs: nodes, topics, services, actions and the TF tree",
+          "A 3D simulator replacing metal",
+        ],
+      },
+      correctIndex: 2,
+      explanation: {
+        ar: "وانتبهوا إلى ما ليس ROS: ليس نظام تشغيل يقود المحركات مباشرة، بل منسّق كلام بين البرامج فوق لينكس — والمحاكي شيء آخر منفصل عنه.",
+        en: "Mind what ROS is not: not an operating system driving motors directly, but a conversation coordinator over Linux — and the simulator is a separate thing beside it.",
+      },
+    },
+    {
+      id: "rb-ros-q3",
+      conceptId: "rb-ros",
+      type: "mcq",
+      prompt: {
+        ar: "لماذا يتدرب الطلاب والمهندسون في المحاكاة أولًا ثم يزرعون الكود نفسه في الحديد؟",
+        en: "Why do students and engineers train in simulation first, then plant the same code into metal?",
+      },
+      options: {
+        ar: [
+          "لأن لغة الكود في المحاكي مختلفة",
+          "لأن العقد نفسها تعمل على الروبوت الحقيقي وعلى المحاكي؛ المحاكي يزيّف الحساسات والمحركات والعالم والعقد لا تشعر بالفرق",
+          "لأن الروبوت الحقيقي لا يقبل عقد ROS",
+          "لأن المحاكاة أبطأ فأكثر أمانًا",
+        ],
+        en: [
+          "Because the simulator uses a different code language",
+          "Because the exact same nodes run on the real robot and the simulator; it fakes sensors, motors and the world, and the nodes never feel the difference",
+          "Because real robots refuse ROS nodes",
+          "Because simulation is slower and therefore safer",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "سر الجودة العظيم: المحاكي (Gazebo أو Isaac أو Webots) عالم مزيف كامل والعقد لا تشعر بالفرق — يتدربون في المزيف ثم يزرعون الكود في الحديد.",
+        en: "The great trick: the simulator (Gazebo, Isaac or Webots) is a complete fake world and the nodes never feel the difference — train in the fake, then plant the code into metal.",
+      },
+    },
+    {
+      id: "rb-ros-q4",
+      conceptId: "rb-ros",
+      type: "ordering",
+      prompt: {
+        ar: "رتّبوا خيط الرسالة الأول من الكاميرا إلى العجلات:",
+        en: "Order the first message thread from the camera to the wheels:",
+      },
+      items: {
+        ar: [
+          "عقدة الكاميرا تنشر صورتها على موضوع",
+          "عقدة المخطِّط تسمع الصورة فيحسب المسار",
+          "المخطِّط يرسل أوامر السرعة على سلك آخر إلى عقدة المشغّل",
+          "المشغّل يدير العجلات فتدور — عشرات المرات في الثانية",
+        ],
+        en: [
+          "The camera node publishes its image on a topic",
+          "The planner node hears the image and computes the route",
+          "The planner sends speed commands along another wire to the driver node",
+          "The driver turns them into spinning wheels — dozens of times per second",
+        ],
+      },
+      explanation: {
+        ar: "برنامج الروبوت ليس عملاقًا واحدًا بل عشرات البرامج الصغيرة تتكلم بلا توقف: عقدة تقرأ الكاميرا، وعقدة تخطط، وعقدة تقود المحركات، وعقدة تراقب البطارية.",
+        en: "A robot's software is not one giant but dozens of small programs talking nonstop: a node reading the camera, a node planning, a node driving the motors, a node watching the battery.",
+      },
+    },
+    {
+      id: "rb-ros-q5",
+      conceptId: "rb-ros",
+      type: "matching",
+      prompt: {
+        ar: "طابقوا كل مصطلح بتعريفه:",
+        en: "Match each term to its definition:",
+      },
+      pairs: {
+        ar: [
+          { term: "Node", def: "برنامج صغير مستقل يفعل شيئًا واحدًا جيدًا: يقرأ حساسًا، يخطط، يقود" },
+          { term: "Topic", def: "سلك مسمّى تنشر عليه عقدة الرسائل وتستمع إليه العقد المهتمة" },
+          { term: "Message", def: "حزمة البيانات التي تجري في الأسلاك: صورة، أمر سرعة، موقع" },
+          { term: "Middleware", def: "ليس نظام تشغيل للمحركات، بل منسّق كلام بين البرامج فوق لينكس" },
+          { term: "Simulator", def: "روبوت مزيف كامل يجري الكود نفسه بلا حديد" },
+        ],
+        en: [
+          { term: "Node", def: "A small independent program doing one thing well: reading a sensor, planning, driving" },
+          { term: "Topic", def: "A named wire on which a node publishes messages and interested nodes listen" },
+          { term: "Message", def: "The packet of data racing through the wires: an image, a speed command, a pose" },
+          { term: "Middleware", def: "Not an operating system for motors — a conversation coordinator over Linux" },
+          { term: "Simulator", def: "A complete fake robot running the same code without hardware" },
+        ],
+      },
+      explanation: {
+        ar: "ROS 2 المعيار الفعلي في الصناعة، وأشهر عقبة أمام المبتدئين ليست الفكرة بل التثبيت: يفترض أوبونتو وإعدادًا تقنيًا قبل أول سطر.",
+        en: "ROS 2 is the industry's de-facto standard, and the loudest beginner obstacle is not the idea but the install: it assumes Ubuntu and technical setup before the first line.",
+      },
+    },
+  ],
+
+  /* ---------------- rb-ai ---------------- */
+  "rb-ai": [
+    {
+      id: "rb-ai-q1",
+      conceptId: "rb-ai",
+      type: "mcq",
+      prompt: {
+        ar: "لماذا كانت فلسفة «السيناريو الثابت» — حركات أونيميت المكتوبة سلفًا — هشّة؟",
+        en: "Why was the fixed-script philosophy — Unimate's pre-written motions — brittle?",
+      },
+      options: {
+        ar: [
+          "لأنها بطيئة في التنفيذ",
+          "لأن أي عالم يخرج عن السيناريو يوقف الروبوت تمامًا، وأي تغيير في المهمة يعني إعادة برمجة يدوية كاملة",
+          "لأنها تحتاج إنترنت دائمًا",
+          "لأن الذراع كانت صغيرة جدًا على المهام",
+        ],
+        en: [
+          "Because it executed too slowly",
+          "Because any world that leaves the script stops the robot cold, and any task change meant a full manual reprogramming",
+          "Because it needed a permanent internet connection",
+          "Because the arm was too small for the tasks",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "أونيميت عام 1961 عملت على خط جنرال موتورز بحركات مكتوبة سلفًا بلا أي تعلم — واضحة كالنظر لكنها هشّة أمام أي تغيّر.",
+        en: "Unimate in 1961 worked a General Motors line with pre-written motions and zero learning — crystal clear but utterly brittle against any change.",
+      },
+    },
+    {
+      id: "rb-ai-q2",
+      conceptId: "rb-ai",
+      type: "mcq",
+      prompt: {
+        ar: "في التعلم المعزز، كيف تتشكل «سياسة الحركة»؟",
+        en: "In reinforcement learning, how does the motion «policy» take shape?",
+      },
+      options: {
+        ar: [
+          "يكتبها مهندس سطرًا سطرًا لكل حالة",
+          "تتشكل ببطء من التجربة: الشبكة تُكافأ حين تقترب من الهدف وتُعاقب حين تفشل عبر آلاف المحاولات في المحاكاة",
+          "تنسخ حركات إنسان بالتقاط الحركة",
+          "تُقرأ من دليل تشغيل المصنع",
+        ],
+        en: [
+          "An engineer writes it line by line for every case",
+          "It slowly forms from experience: the network is rewarded as it nears the goal and punished when it fails, across thousands of simulated attempts",
+          "It copies a human's moves by motion capture",
+          "It is read from the factory's operating manual",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "السؤال انتقل من «كيف نبرمج كل حالة؟» إلى «كيف نعلّم الروبوت أن يتدرب؟» — سياسة حركة لم يكتبها أحد بيدِه، شكّلتها المكافأة والعقاب.",
+        en: "The question moved from «how do we program every case?» to «how do we let the robot train?» — a motion policy no one wrote by hand, shaped by reward and punishment.",
+      },
+    },
+    {
+      id: "rb-ai-q3",
+      conceptId: "rb-ai",
+      type: "mcq",
+      prompt: {
+        ar: "ماذا تستقبل نماذج الرؤية-اللغة-العمل (VLA) وماذا تُخرج؟",
+        en: "What do Vision-Language-Action (VLA) models take in and emit?",
+      },
+      options: {
+        ar: [
+          "زوايا مفاصل تدخل وموضع يد يخرج",
+          "صورة الكاميرا وأمرًا بلغة بشرية تدخل، وحركة مباشرة تخرج — روبوت واحد يفهم «أحضر الكوب الأزرق»",
+          "مكافأة تدخل وسياسة تخرج",
+          "صورة تدخل ووصفًا نصيًا يخرج فقط",
+        ],
+        en: [
+          "Joint angles in, hand position out",
+          "A camera image and a human-language command in, motion directly out — one robot understanding «bring the blue cup»",
+          "Reward in, policy out",
+          "An image in and a text description out only",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "الرؤية واللغة والحركة تجتمع في نموذج واحد بدل برنامج لكل مهمة — لكن النموذج اللغوي الضخم بلا جسد لا يقود روبوتًا، والقفزة الكبرى ما تزال في المختبرات.",
+        en: "Vision, language and motion meet in one model instead of a program per task — but a huge language model with no body does not drive a robot, and the great leap is still in the labs.",
+      },
+    },
+    {
+      id: "rb-ai-q4",
+      conceptId: "rb-ai",
+      type: "ordering",
+      prompt: {
+        ar: "رتّبوا رحلة الذكاء في الروبوتات من 1961 إلى اليوم:",
+        en: "Order the journey of intelligence in robots from 1961 to today:",
+      },
+      items: {
+        ar: [
+          "أونيميت 1961: حركات مكتوبة سلفًا على خط الإنتاج بلا أي تعلم",
+          "الشبكة العصبية تجرب آلاف المحاولات في المحاكاة: مكافأة عند التقرب وعقاب عند الفشل",
+          "سياسة حركة تتشكل لم يكتبها أحد بيدِه",
+          "المهارة تنتقل من المحاكاة إلى الروبوت الحقيقي — من المحاكاة إلى الواقع",
+          "نموذج VLA يستقبل صورة وأمرًا لغويًا فيتحرك الروبوت مباشرة",
+        ],
+        en: [
+          "Unimate 1961: pre-written motions on the production line, zero learning",
+          "A neural network tries thousands of attempts in simulation: rewarded near the goal, punished on failure",
+          "A motion policy forms that no one wrote by hand",
+          "The skill transfers from simulation to the real robot — sim-to-real",
+          "A VLA model takes an image and a language command and the robot moves directly",
+        ],
+      },
+      explanation: {
+        ar: "المحاكاة أرخص وأسرع وأكثر أمانًا من الحديد، فصار التدريب في العوالم المزيفة ثم نقل المهارة خط الإنتاج المعتمد للجيل الجديد.",
+        en: "Simulation is cheaper, faster and safer than metal, so training in fake worlds then transferring the skill became the accepted production line of the new generation.",
+      },
+    },
+    {
+      id: "rb-ai-q5",
+      conceptId: "rb-ai",
+      type: "matching",
+      prompt: {
+        ar: "طابقوا كل مصطلح بتعريفه:",
+        en: "Match each term to its definition:",
+      },
+      pairs: {
+        ar: [
+          { term: "Policy", def: "قاعدة الحركة التي تشكلها الشبكة بنفسها من التجربة والمكافأة" },
+          { term: "Reward", def: "إشارة النجاح التي توجّه التعلم: تقربت؟ نقطة. اصطدمت؟ خسارة" },
+          { term: "Sim-to-real", def: "بناء المهارة في عالم مزيف ثم نقلها إلى الروبوت الحقيقي" },
+          { term: "VLA", def: "نموذج واحد يحوّل الصورة والأمر اللغوي إلى حركة مباشرة" },
+          { term: "Foundation model", def: "نموذج ضخم دُرّب على بيانات هائلة ثم يُكيَّف لمهام كثيرة" },
+        ],
+        en: [
+          { term: "Policy", def: "The motion rule the network shapes itself from experience and reward" },
+          { term: "Reward", def: "The success signal steering learning: closer? a point. crashed? a loss" },
+          { term: "Sim-to-real", def: "Building the skill in a fake world, then moving it onto the real robot" },
+          { term: "VLA", def: "One model mapping an image and a language command straight to motion" },
+          { term: "Foundation model", def: "A huge model trained on vast data, then adapted to many tasks" },
+        ],
+      },
+      explanation: {
+        ar: "تحديات الذكاء المجسّد في المؤتمرات الكبرى تدور اليوم حول النماذج الأساسية بدل خوارزمية مخصصة لكل مهمة — والروبوت الذي يفعل كل شيء ما يزال قادمًا.",
+        en: "Embodied-AI challenges at the major conferences now center on foundation models instead of a bespoke algorithm per task — and the robot that does everything is still on its way.",
+      },
+    },
+  ],
+
+  /* ---------------- rb-safety ---------------- */
+  "rb-safety": [
+    {
+      id: "rb-safety-q1",
+      conceptId: "rb-safety",
+      type: "mcq",
+      prompt: {
+        ar: "ما الروبوت التعاوني (Cobot)؟",
+        en: "What is a collaborative robot (cobot)?",
+      },
+      options: {
+        ar: [
+          "ذراع أسرع وأقوى من الإنسان تعمل خلف سياج زجاجي",
+          "ذراع بحدود قوة مقننة في مفاصلها تتوقف لحظة لمسها أي شيء غير متوقع، تعمل بلا سياج إلى جانب العامل",
+          "روبوت يُدار عن بُعد من غرفة تحكم",
+          "ذراع صناعية بسياج أرقى فحسب",
+        ],
+        en: [
+          "An arm faster and stronger than any human, working behind a glass fence",
+          "An arm with force limits rated into its joints that stops the instant it touches anything unexpected, working fenceless beside the operator",
+          "A robot driven remotely from a control room",
+          "An industrial arm with a fancier fence",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "المهام التي تحتاج إنسانًا وروبوتًا في المكان نفسه — التجميع الدقيق والتغذية اليدوية والمستشفيات — هي التي ولّدت الروبوت التعاوني بحدود قوته.",
+        en: "Tasks needing a human and a robot in the same place — fine assembly, hand-feeding parts, hospitals — are what gave birth to the force-limited fenceless cobot.",
+      },
+    },
+    {
+      id: "rb-safety-q2",
+      conceptId: "rb-safety",
+      type: "mcq",
+      prompt: {
+        ar: "بقول المعيارين ISO 10218 وTS 15066: سلامةُ ماذا تُشهد؟",
+        en: "Per ISO 10218 and TS 15066: safety is certified as a property of what?",
+      },
+      options: {
+        ar: [
+          "الآلة وحدها في الكتالوج",
+          "التطبيق كله في مكان عمله — لا يوجد «روبوت آمن» بمعزل عن استعماله",
+          "السياج لا الروبوت",
+          "قفازات المشغّل",
+        ],
+        en: [
+          "The machine alone, in the catalog",
+          "The whole application in its workplace — there is no «safe robot» apart from its use",
+          "The fence, not the robot",
+          "The operator's gloves",
+        ],
+      },
+      correctIndex: 1,
+      explanation: {
+        ar: "السلامة صفة للتطبيق كله في مكان عمله لا للآلة وحدها — ونسخة 2025 من المعيار تؤكد ذلك: صمّموا التطبيق كله بسلامة وقيسوا المخاطر في المكان لا على الورق.",
+        en: "Safety is a property of the whole application in its workplace, not of the machine alone — and the 2025 edition confirms it: design the application safe and measure the risk in the place, not on paper.",
+      },
+    },
+    {
+      id: "rb-safety-q3",
+      conceptId: "rb-safety",
+      type: "mcq",
+      prompt: {
+        ar: "كيف يتصرف الروبوت في «مراقبة السرعة والمسافة»؟",
+        en: "How does the robot behave under «speed-and-separation monitoring»?",
+      },
+      options: {
+        ar: [
+          "يبقى سريعًا في فراغه ثم يبطئ ويقف كلما اقتربتم — كزميل متأني لا كآلة عمياء",
+          "يبقى سريعًا دائمًا مهما اقتربتم",
+          "يظل بطيئًا في كل مكان وزمان",
+          "ينطفئ تمامًا لحظة رؤيته إنسانًا",
+        ],
+        en: [
+          "It stays fast in its empty space, then slows and stops as you approach — like a considerate colleague, not a blind machine",
+          "It stays fast no matter how close you come",
+          "It stays slow everywhere and always",
+          "It switches off the moment it sees a human",
+        ],
+      },
+      correctIndex: 0,
+      explanation: {
+        ar: "قواعد التعايش نوعان: حدود القوة والضغط في التصميم نفسه، ومراقبة السرعة والمسافة — سريع في الفراغ، يبطئ عند الاقتراب، ويقف عند الاقتراب الكامل.",
+        en: "Coexistence's rules are two: force and pressure limits designed into the machine itself, and speed-and-separation monitoring — fast in open space, slowing as you approach, stopping at full closeness.",
+      },
+    },
+    {
+      id: "rb-safety-q4",
+      conceptId: "rb-safety",
+      type: "ordering",
+      prompt: {
+        ar: "رتّبوا خط تعايش الإنسان والروبوت كما يرويه الدرس:",
+        en: "Order the human-robot coexistence line as the lesson tells it:",
+      },
+      items: {
+        ar: [
+          "أونيميت 1961: أخطر وظائف الخط صارت أول وظيفة روبوتية — خلف السياج",
+          "مهام تحتاج إنسانًا وروبوتًا في المكان نفسه، فوُلدت فكرة الروبوت التعاوني",
+          "باكستر 2012: عُلّم بإمساك العامل بذراعيه وتحريكه على المسار المطلوب",
+          "المعيار ISO 10218 (ونسخة 2025): السلامة صفة للتطبيق كله في مكان عمله",
+        ],
+        en: [
+          "Unimate 1961: the line's most dangerous job became the first robotic one — behind a fence",
+          "Tasks needed a human and a robot in the same place, so the collaborative robot idea was born",
+          "Baxter 2012: taught by the operator holding its arms and guiding them along the wanted path",
+          "ISO 10218 (2025 edition): safety is a property of the whole application in its workplace",
+        ],
+      },
+      explanation: {
+        ar: "من العملاق المسوّر إلى الزميل بلا سياج ثم إلى المعيار الذي يشهد للتطبيق — والهندسة معايير وأرقام واختبارات لا قوانين أسيموف الجميلة.",
+        en: "From the fenced giant to the fenceless colleague to the standard certifying the application — engineering is standards, numbers and tests, not Asimov's beautiful laws.",
+      },
+    },
+    {
+      id: "rb-safety-q5",
+      conceptId: "rb-safety",
+      type: "matching",
+      prompt: {
+        ar: "طابقوا كل مصطلح بتعريفه:",
+        en: "Match each term to its definition:",
+      },
+      pairs: {
+        ar: [
+          { term: "Cobot", def: "ذراع محدودة القوة تعمل بلا سياج في مساحة العمل نفسها مع البشر" },
+          { term: "Force limiting", def: "أقصى قوة وضغط مسموح بهما عند التلامس، مقننة بالمعايير" },
+          { term: "Fencing", def: "حاجز مادي وأقفال تُبقي البشر خارج منطقة الذراع الصناعية" },
+          { term: "Speed-and-separation monitoring", def: "الروبوت يبطئ أو يقف كلما اقترب الإنسان من نطاقه" },
+          { term: "Application safety", def: "السلامة تُشهد للمهمة الكاملة في مكانها، لا للروبوت في الكتالوج" },
+        ],
+        en: [
+          { term: "Cobot", def: "A force-limited arm working fenceless in the same workspace as humans" },
+          { term: "Force limiting", def: "The maximum force and pressure allowed on contact, rated by the standards" },
+          { term: "Fencing", def: "A physical barrier and locks keeping humans out of the industrial arm's zone" },
+          { term: "Speed-and-separation monitoring", def: "The robot slows or stops whenever a human nears its range" },
+          { term: "Application safety", def: "Safety is certified for the whole task in its place, not for the robot in a catalog" },
+        ],
+      },
+      explanation: {
+        ar: "قوانين أسيموف الثلاثة أدب جميل لا هندسة — والأخلاق سؤال مستمر: من المسؤول حين تخطئ الآلة؟",
+        en: "Asimov's Three Laws are beautiful literature, not engineering — and ethics keeps its standing question: who is responsible when the machine errs?",
+      },
+    },
+  ],
+};

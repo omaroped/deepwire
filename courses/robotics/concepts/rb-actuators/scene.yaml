@@ -1,0 +1,8 @@
+concept: rb-actuators
+archetype: compare
+data:
+  module: robotics/rb-actuators-graph
+  export: RB_ACTUATORS_GRAPH
+labels:
+  module: robotics/rb-actuators-labels
+  export: RB_ACTUATORS_LABELS

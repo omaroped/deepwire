@@ -1,0 +1,57 @@
+concept: rb-kinematics
+questions:
+  - id: rb-kinematics-q1
+    kind: mcq
+    prompt: { ar: "ما التي تُعدّ درجة حرية واحدة في الذراع الروبوتية؟", en: "What counts as one degree of freedom in a robot arm?" }
+    options:
+      - { ar: "كل وصلة صلبة تضيف طولًا", en: "Every stiff link that adds length" }
+      - { ar: "حركة مستقلة واحدة يستطيع الذراع أداءها — بعدد المفاصل المستقلة", en: "One independent motion the arm can perform — counted by the independent joints" }
+      - { ar: "عرض نطاق الوصول بالمتر", en: "The workspace width in meters" }
+      - { ar: "عدد المحركات مهما كانت متزامنة", en: "The number of motors however synchronized" }
+    correctIndex: 1
+    explanation: { ar: "عدد الحركات المستقلة هو درجات الحرية: جمّدوا كل شيء وحرّكوا مفصلًا واحدًا فقوس واحد — والوصلات الصلبة تطيل النطاق ولا تضيف حركة.", en: "Degrees of freedom are the count of independent motions: freeze everything and move one joint — one arc. Stiff links widen the workspace but add no motion." }
+  - id: rb-kinematics-q2
+    kind: mcq
+    prompt: { ar: "في الحركة الأمامية، ماذا يدخل وماذا يخرج؟", en: "In forward kinematics, what goes in and what comes out?" }
+    options:
+      - { ar: "موضع الهدف يدخل والزوايا تخرج", en: "The target's position goes in and the angles come out" }
+      - { ar: "زوايا المفاصل تدخل وموضع الطرف يخرج — بجواب وحيد حتمي", en: "Joint angles go in and the tip position comes out — one certain answer" }
+      - { ar: "صورة الكاميرا تدخل والزوايا تخرج", en: "The camera image goes in and the angles come out" }
+      - { ar: "لا شيء يدخل؛ إنها حساس يقيس الموضع مباشرة", en: "Nothing goes in; it is a sensor measuring position directly" }
+    correctIndex: 1
+    explanation: { ar: "لا هدفًا تطلبونه ولا قرارًا تتخذه الحاسبة: ضربٌ وتجميعٌ لعلاقات مثلثية، وجواب وحيد لكل مجموعة زوايا لا يختلف مهما أعدتم السؤال — لهذا هي السهلة.", en: "No target you request, no decision the calculator makes: a chain of trigonometric relations with one certain answer per set of angles, never varying — that is why it is the easy one." }
+  - id: rb-kinematics-q3
+    kind: mcq
+    prompt: { ar: "لماذا تكتفي الأذرع الصناعية عادة بستة مفاصل؟", en: "Why do industrial arms usually settle at six joints?" }
+    options:
+      - { ar: "لأن ستة محركات أرخص من سبعة", en: "Because six motors are cheaper than seven" }
+      - { ar: "لأن اليد تحتاج ثلاثة أرقام لموضعها وثلاثة لاتجاهها — ست درجات تكفي تمامًا", en: "Because a hand needs three numbers for its position and three for its orientation — six degrees suffice, precisely" }
+      - { ar: "لأن أكثر من ستة يجعل الذراع أبطأ فقط", en: "Because beyond six the arm only gets slower" }
+      - { ar: "لأن الإنسان ستة مفاصل لا سبعة", en: "Because humans have six joints, not seven" }
+    correctIndex: 1
+    explanation: { ar: "كل مفصل درجة حرية جديدة بثمن حساب أثقل: مفصلان مكان بلا ميّل، وثلاثة تضيف الميّل، وستة تمنح موضع اليد في الفضاء واتجاهها كاملَين.", en: "Every joint is a new degree priced in heavier math: two joints give place with no tilt, three add the tilt, and six grant a hand in space its full position and orientation." }
+  - id: rb-kinematics-q4
+    kind: ordering
+    prompt: { ar: "رتّبوا ذراع الدرس من الكتف إلى الطرف كما تُبنى سلسلتها:", en: "Order the lesson's arm from shoulder to tip as its chain is built:" }
+    items:
+      - { ar: "وصلة صلبة تبدأ من الكتف", en: "A stiff link starting at the shoulder" }
+      - { ar: "مفصل الكتف — حيث تولد الحركة", en: "The shoulder joint — where motion is born" }
+      - { ar: "وصلة ثم مفصل المرفق", en: "A link, then the elbow joint" }
+      - { ar: "وصلة ثم مفصل الرسغ", en: "A link, then the wrist joint" }
+      - { ar: "وصلة أخيرة تنتهي عند اليد — الطرف", en: "A final link ending at the hand — the tip" }
+    explanation: { ar: "وصلات صلبة لا تنثني تتناوب مع ثلاثة مفاصل مستوية: كتف ومرفق ورسغ — ثلاث حركات مستقلة، إذن ثلاث درجات حرية لا أكثر ولا أقل.", en: "Stiff rods that never bend alternate with three planar joints — shoulder, elbow, wrist: three independent motions, so three degrees of freedom, no more and no less." }
+  - id: rb-kinematics-q5
+    kind: matching
+    prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
+    pairs:
+      - left: { ar: "Degree of freedom", en: "Degree of freedom" }
+        right: { ar: "حركة مستقلة واحدة؛ عدد المفاصل المستقلة = عدد الدرجات", en: "One independent motion; the count of independent joints equals the count of degrees" }
+      - left: { ar: "Joint", en: "Joint" }
+        right: { ar: "نقطة الدوران بين وصلتين — هنا تولد الحركة", en: "The pivot between two links — where motion is born" }
+      - left: { ar: "Link", en: "Link" }
+        right: { ar: "العمود الصلب بين مفصلين؛ يطول فاتسع النطاق ولا يضيف حركة", en: "The stiff rod between two joints; longer means a wider workspace, never more motion" }
+      - left: { ar: "Forward kinematics", en: "Forward kinematics" }
+        right: { ar: "من زوايا المفاصل إلى موضع الطرف: إدخال مضمون وجواب وحيد", en: "From joint angles to tip position: a guaranteed input, a single answer" }
+      - left: { ar: "Workspace", en: "Workspace" }
+        right: { ar: "كل النقاط التي يبلغها الطرف بكل تركيبات الزوايا — وما وراءها مستحيل", en: "Every point the tip can reach across all angle combinations — beyond it, impossible" }
+    explanation: { ar: "أغمضوا أعينكم وحرّكوا ذراعكم: أعصابكم ترسل الزوايا ودماغكم يحسب الموضع — الحركة الأمامية تعمل داخل كل واحد منكم بلا ورقة وقلم.", en: "Close your eyes and move your arm: nerves send the angles and the brain computes the position — forward kinematics runs inside you with no pen and paper." }

@@ -1,0 +1,8 @@
+concept: rb-ros
+archetype: flow
+data:
+  module: robotics/rb-ros-graph
+  export: RB_ROS_GRAPH
+labels:
+  module: robotics/rb-ros-labels
+  export: RB_ROS_LABELS

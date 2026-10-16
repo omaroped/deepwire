@@ -66,8 +66,8 @@ export const GENERATED_COURSES = [
     "id": "robotics",
     "title": "الروبوتات",
     "titleEn": "Robotics",
-    "tagline": "كيف يرى الروبوت ويقرر ويتحرك",
-    "taglineEn": "How a robot senses, decides, and moves",
+    "tagline": "كيف يرى الروبوت ويقرر ويتحرك — من الحلقة إلى الذكاء التجسّدي",
+    "taglineEn": "How a robot senses, decides, and moves — from the loop to embodied AI",
     "accentLight": "#8c6d46",
     "accentDark": "#8c6d46",
     "icon": "bot",
@@ -76,42 +76,42 @@ export const GENERATED_COURSES = [
     "storyboard": "robotics",
     "phases": [
       {
-        "id": "roots",
-        "title": "الجذور",
-        "titleEn": "Roots",
+        "id": "machine",
+        "title": "الآلة المتحركة",
+        "titleEn": "The Moving Machine",
         "order": 1,
         "conceptIds": [
-          "rb-origins",
-          "rb-laws",
-          "rb-industrial",
-          "rb-timeline",
-          "rb-service"
+          "rb-see-think-act",
+          "rb-actuators",
+          "rb-sensors",
+          "rb-pid",
+          "rb-fsm"
         ]
       },
       {
-        "id": "loop",
-        "title": "الحلقة",
-        "titleEn": "The Loop",
+        "id": "space",
+        "title": "المكان والحركة",
+        "titleEn": "Space & Motion",
         "order": 2,
         "conceptIds": [
-          "rb-questions",
-          "rb-see-think-act",
-          "rb-perception",
+          "rb-frames",
+          "rb-kinematics",
+          "rb-ik",
           "rb-localization",
-          "rb-cognition"
+          "rb-slam",
+          "rb-planning"
         ]
       },
       {
-        "id": "distributed",
-        "title": "الأنظمة الموزعة",
-        "titleEn": "Distributed Systems",
+        "id": "modern",
+        "title": "الروبوت الحديث",
+        "titleEn": "The Modern Robot",
         "order": 3,
         "conceptIds": [
-          "rb-middleware",
-          "rb-distributed",
-          "rb-transparency",
-          "rb-scaling",
-          "rb-architectures"
+          "rb-vision",
+          "rb-ros",
+          "rb-ai",
+          "rb-safety"
         ]
       }
     ]
@@ -364,184 +364,184 @@ export const GENERATED_CONCEPTS = [
     "taglineEn": "A private tunnel over a public network"
   },
   {
-    "id": "rb-origins",
-    "course": "robotics",
-    "phase": "roots",
-    "order": 1,
-    "minutes": 6,
-    "difficulty": 1,
-    "title": "ما هو الروبوت؟",
-    "titleEn": "What is a Robot?",
-    "tagline": "من الخيال إلى المصنع",
-    "taglineEn": "From imagination to the factory floor"
-  },
-  {
-    "id": "rb-laws",
-    "course": "robotics",
-    "phase": "roots",
-    "order": 2,
-    "minutes": 6,
-    "difficulty": 1,
-    "title": "القوانين الثلاثة",
-    "titleEn": "The Three Laws",
-    "tagline": "أخلاقيات الآلات عند أسيموف",
-    "taglineEn": "Asimov's machine ethics"
-  },
-  {
-    "id": "rb-industrial",
-    "course": "robotics",
-    "phase": "roots",
-    "order": 3,
-    "minutes": 8,
-    "difficulty": 2,
-    "title": "الروبوت الصناعي (Unimate)",
-    "titleEn": "The Industrial Robot",
-    "tagline": "ذراع غيّرت خطوط الإنتاج عام 1961",
-    "taglineEn": "The arm that changed production lines in 1961"
-  },
-  {
-    "id": "rb-timeline",
-    "course": "robotics",
-    "phase": "roots",
-    "order": 4,
-    "minutes": 7,
-    "difficulty": 1,
-    "title": "ستة عقود",
-    "titleEn": "Six Decades",
-    "tagline": "خط زمني من المصنع إلى البيت",
-    "taglineEn": "A timeline from factory to home"
-  },
-  {
-    "id": "rb-service",
-    "course": "robotics",
-    "phase": "roots",
-    "order": 5,
-    "minutes": 7,
-    "difficulty": 1,
-    "title": "روبوتات الخدمة",
-    "titleEn": "Service Robots",
-    "tagline": "روبوتات تعيش بيننا",
-    "taglineEn": "Robots that live among us"
-  },
-  {
-    "id": "rb-questions",
-    "course": "robotics",
-    "phase": "loop",
-    "order": 1,
-    "minutes": 6,
-    "difficulty": 2,
-    "title": "الأسئلة الثلاثة",
-    "titleEn": "The Three Questions",
-    "tagline": "أين أنا؟ ماذا حولي؟ ماذا أفعل؟",
-    "taglineEn": "Where am I? What surrounds me? What should I do?"
-  },
-  {
     "id": "rb-see-think-act",
     "course": "robotics",
-    "phase": "loop",
+    "phase": "machine",
+    "order": 1,
+    "minutes": 6,
+    "difficulty": 1,
+    "title": "حلقة الإحساس والتفكير والعمل",
+    "titleEn": "The Sense–Think–Act Loop",
+    "tagline": "نبض كل روبوت: حلقة واحدة تتكرر بلا توقف",
+    "taglineEn": "The pulse of every robot: one loop, forever"
+  },
+  {
+    "id": "rb-actuators",
+    "course": "robotics",
+    "phase": "machine",
     "order": 2,
     "minutes": 7,
     "difficulty": 2,
-    "title": "ارَ–فكّر–تحرَّك",
-    "titleEn": "See–Think–Act",
-    "tagline": "الحلقة الأساسية لكل روبوت",
-    "taglineEn": "The fundamental loop of every robot"
+    "title": "المشغّلات والمحركات",
+    "titleEn": "Actuators & Motors",
+    "tagline": "كيف يحوّل الروبوت الأمر إلى حركة",
+    "taglineEn": "How a robot turns a command into motion"
   },
   {
-    "id": "rb-perception",
+    "id": "rb-sensors",
     "course": "robotics",
-    "phase": "loop",
+    "phase": "machine",
+    "order": 3,
+    "minutes": 7,
+    "difficulty": 2,
+    "title": "حزمة الحساسات",
+    "titleEn": "The Sensor Suite",
+    "tagline": "عين الربوت ولمسه واتزانه",
+    "taglineEn": "The robot's eyes, touch, and balance"
+  },
+  {
+    "id": "rb-pid",
+    "course": "robotics",
+    "phase": "machine",
+    "order": 4,
+    "minutes": 8,
+    "difficulty": 3,
+    "title": "التحكم المغلق و PID",
+    "titleEn": "Closed-Loop Control & PID",
+    "tagline": "المصحّح الذي يبقي الروبوت على المسار",
+    "taglineEn": "The corrector that keeps a robot on track"
+  },
+  {
+    "id": "rb-fsm",
+    "course": "robotics",
+    "phase": "machine",
+    "order": 5,
+    "minutes": 6,
+    "difficulty": 2,
+    "title": "آلات الحالة والسلوك",
+    "titleEn": "State Machines & Behavior",
+    "tagline": "عقل بسيط يقرر ماذا يفعل الآن",
+    "taglineEn": "A simple mind deciding what to do now"
+  },
+  {
+    "id": "rb-frames",
+    "course": "robotics",
+    "phase": "space",
+    "order": 1,
+    "minutes": 7,
+    "difficulty": 2,
+    "title": "الإطارات المرجعية",
+    "titleEn": "Coordinate Frames",
+    "tagline": "أين أنا؟ يعتمد على من تسأل",
+    "taglineEn": "Where am I? It depends who you ask"
+  },
+  {
+    "id": "rb-kinematics",
+    "course": "robotics",
+    "phase": "space",
+    "order": 2,
+    "minutes": 8,
+    "difficulty": 3,
+    "title": "درجات الحرية والحركة الأمامية",
+    "titleEn": "DOF & Forward Kinematics",
+    "tagline": "من زوايا المفاصل إلى موضع اليد",
+    "taglineEn": "From joint angles to hand position"
+  },
+  {
+    "id": "rb-ik",
+    "course": "robotics",
+    "phase": "space",
     "order": 3,
     "minutes": 8,
-    "difficulty": 2,
-    "title": "الإدراك",
-    "titleEn": "Perception",
-    "tagline": "كيف يرى الروبوت عالمه",
-    "taglineEn": "How a robot sees its world"
+    "difficulty": 3,
+    "title": "الحركة العكسية",
+    "titleEn": "Inverse Kinematics",
+    "tagline": "أعطني الهدف — أحسب المفاصل",
+    "taglineEn": "Give me the target — I compute the joints"
   },
   {
     "id": "rb-localization",
     "course": "robotics",
-    "phase": "loop",
+    "phase": "space",
     "order": 4,
-    "minutes": 9,
+    "minutes": 7,
     "difficulty": 3,
     "title": "تحديد الموقع",
     "titleEn": "Localization",
-    "tagline": "أين أنا على الخريطة؟",
-    "taglineEn": "Where am I on the map?"
+    "tagline": "أين أنا على الخريطة؟ الاحتمال يجيب",
+    "taglineEn": "Where am I on the map? Probability answers"
   },
   {
-    "id": "rb-cognition",
+    "id": "rb-slam",
     "course": "robotics",
-    "phase": "loop",
+    "phase": "space",
     "order": 5,
-    "minutes": 9,
-    "difficulty": 3,
-    "title": "الإدراك العالي والتخطيط",
-    "titleEn": "Cognition & Planning",
-    "tagline": "من الإحساس إلى القرار",
-    "taglineEn": "From sensing to deciding"
-  },
-  {
-    "id": "rb-middleware",
-    "course": "robotics",
-    "phase": "distributed",
-    "order": 1,
     "minutes": 8,
     "difficulty": 3,
-    "title": "الوسيط ROS",
-    "titleEn": "Middleware",
-    "tagline": "الغراء الذي يوصل البرمجيات",
-    "taglineEn": "The glue connecting software modules"
+    "title": "الرسم مع التحديد SLAM",
+    "titleEn": "Mapping & SLAM",
+    "tagline": "يبنى الخريطة ويعرّف مكانه فيها معًا",
+    "taglineEn": "Building the map while finding itself in it"
   },
   {
-    "id": "rb-distributed",
+    "id": "rb-planning",
     "course": "robotics",
-    "phase": "distributed",
+    "phase": "space",
+    "order": 6,
+    "minutes": 7,
+    "difficulty": 3,
+    "title": "تخطيط المسار",
+    "titleEn": "Path Planning",
+    "tagline": "من هنا إلى هناك دون اصطدام",
+    "taglineEn": "From here to there without hitting anything"
+  },
+  {
+    "id": "rb-vision",
+    "course": "robotics",
+    "phase": "modern",
+    "order": 1,
+    "minutes": 7,
+    "difficulty": 2,
+    "title": "الرؤية الحاسوبية",
+    "titleEn": "Computer Vision",
+    "tagline": "من البكسلات إلى «أرى الكوب»",
+    "taglineEn": "From pixels to \"I see the cup\""
+  },
+  {
+    "id": "rb-ros",
+    "course": "robotics",
+    "phase": "modern",
     "order": 2,
     "minutes": 8,
-    "difficulty": 3,
-    "title": "الأنظمة الموزعة",
-    "titleEn": "Distributed Systems",
-    "tagline": "روبوتات متعددة، هدف واحد",
-    "taglineEn": "Many robots, one goal"
+    "difficulty": 2,
+    "title": "نظام ROS 2 والمحاكاة",
+    "titleEn": "ROS 2 & Simulation",
+    "tagline": "نظام التشغيل الذي يجمع الروبوت",
+    "taglineEn": "The operating system that unites a robot"
   },
   {
-    "id": "rb-transparency",
+    "id": "rb-ai",
     "course": "robotics",
-    "phase": "distributed",
+    "phase": "modern",
     "order": 3,
-    "minutes": 7,
-    "difficulty": 3,
-    "title": "الشفافية",
-    "titleEn": "Transparency",
-    "tagline": "إخفاء التعقيد عن المطور",
-    "taglineEn": "Hiding complexity from the developer"
-  },
-  {
-    "id": "rb-scaling",
-    "course": "robotics",
-    "phase": "distributed",
-    "order": 4,
-    "minutes": 7,
-    "difficulty": 3,
-    "title": "قابلية التوسع",
-    "titleEn": "Scaling",
-    "tagline": "من روبوت واحد إلى أسراب",
-    "taglineEn": "From one robot to swarms"
-  },
-  {
-    "id": "rb-architectures",
-    "course": "robotics",
-    "phase": "distributed",
-    "order": 5,
     "minutes": 8,
     "difficulty": 3,
-    "title": "DOS/NOS والعميل–الخادم",
-    "titleEn": "DOS/NOS & Client–Server",
-    "tagline": "معماريات برمجيات الروبوتات",
-    "taglineEn": "Robot software architectures"
+    "title": "الذكاء الاصطناعي في الروبوتات",
+    "titleEn": "AI in Robotics",
+    "tagline": "من التعلم المعزز إلى نماذج الرؤية-اللغة-العمل",
+    "taglineEn": "From reinforcement learning to VLA models"
+  },
+  {
+    "id": "rb-safety",
+    "course": "robotics",
+    "phase": "modern",
+    "order": 4,
+    "minutes": 6,
+    "difficulty": 1,
+    "title": "السلامة والتطبيقات والأخلاق",
+    "titleEn": "Safety, Applications & Ethics",
+    "tagline": "الروبوتات في المصنع والمستشفى والبيت",
+    "taglineEn": "Robots in the factory, hospital, and home"
   },
   {
     "id": "py-variables",
@@ -729,7 +729,8 @@ export type GeneratedConcept = (typeof GENERATED_CONCEPTS)[number];
 
 export const GENERATED_CONCEPT_IDS: readonly string[] = GENERATED_CONCEPTS.map((c) => c.id);
 
-export const GENERATED_BESPOKE_GUIDED_IDS: readonly string[] = ["ip-address","dns","ports","mac-address","packets","nat","dhcp","osi","subnetting","router-switch","tcp-udp","http-https","tls","firewall","vpn","rb-origins","rb-laws","rb-industrial","rb-timeline","rb-service","rb-questions","rb-see-think-act","rb-perception","rb-localization","rb-cognition","rb-middleware","rb-distributed","rb-transparency","rb-scaling","rb-architectures","py-variables","py-types","py-operators","py-conditions","py-loops","py-functions","py-lists","py-dicts","py-sets","py-tuples","py-oop","py-modules","py-files","py-exceptions"];
+export const GENERATED_BESPOKE_GUIDED_IDS: readonly string[] = ["ip-address","dns","ports","mac-address","packets","nat","dhcp","osi","subnetting","router-switch","tcp-udp","http-https","tls","firewall","vpn","rb-see-think-act","rb-actuators","rb-sensors","rb-pid","rb-fsm","rb-frames","rb-kinematics","rb-ik","rb-localization","rb-slam","rb-planning","rb-vision","rb-ros","rb-ai","rb-safety","py-variables","py-types","py-operators","py-conditions","py-loops","py-functions","py-lists","py-dicts","py-sets","py-tuples","py-oop","py-modules","py-files","py-exceptions"];
+export const GENERATED_ARCHETYPE_IDS: readonly string[] = ["rb-actuators","rb-sensors","rb-pid","rb-fsm","rb-frames","rb-kinematics","rb-ik","rb-slam","rb-planning","rb-vision","rb-ros","rb-ai","rb-safety"];
 
 /** concept id → owning course id (pure data lookup). */
 export function generatedCourseOfConcept(id: string): string | undefined {

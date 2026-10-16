@@ -1,0 +1,8 @@
+concept: rb-pid
+archetype: flow
+data:
+  module: robotics/rb-pid-graph
+  export: RB_PID_GRAPH
+labels:
+  module: robotics/rb-pid-labels
+  export: RB_PID_LABELS

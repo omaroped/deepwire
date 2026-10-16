@@ -1,0 +1,8 @@
+concept: rb-ik
+archetype: sequence
+data:
+  module: robotics/rb-ik-graph
+  export: RB_IK_GRAPH
+labels:
+  module: robotics/rb-ik-labels
+  export: RB_IK_LABELS

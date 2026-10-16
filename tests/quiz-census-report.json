@@ -2,10 +2,10 @@
   "manifestConcepts": 45,
   "banksFound": 45,
   "orphanBanks": 0,
-  "totalQuestions": 216,
+  "totalQuestions": 218,
   "byModule": {
     "networking": 73,
     "python": 70,
-    "robotics": 73
+    "robotics": 75
   }
 }

@@ -1,0 +1,56 @@
+concept: rb-safety
+questions:
+  - id: rb-safety-q1
+    kind: mcq
+    prompt: { ar: "ما الروبوت التعاوني (Cobot)؟", en: "What is a collaborative robot (cobot)?" }
+    options:
+      - { ar: "ذراع أسرع وأقوى من الإنسان تعمل خلف سياج زجاجي", en: "An arm faster and stronger than any human, working behind a glass fence" }
+      - { ar: "ذراع بحدود قوة مقننة في مفاصلها تتوقف لحظة لمسها أي شيء غير متوقع، تعمل بلا سياج إلى جانب العامل", en: "An arm with force limits rated into its joints that stops the instant it touches anything unexpected, working fenceless beside the operator" }
+      - { ar: "روبوت يُدار عن بُعد من غرفة تحكم", en: "A robot driven remotely from a control room" }
+      - { ar: "ذراع صناعية بسياج أرقى فحسب", en: "An industrial arm with a fancier fence" }
+    correctIndex: 1
+    explanation: { ar: "المهام التي تحتاج إنسانًا وروبوتًا في المكان نفسه — التجميع الدقيق والتغذية اليدوية والمستشفيات — هي التي ولّدت الروبوت التعاوني بحدود قوته.", en: "Tasks needing a human and a robot in the same place — fine assembly, hand-feeding parts, hospitals — are what gave birth to the force-limited fenceless cobot." }
+  - id: rb-safety-q2
+    kind: mcq
+    prompt: { ar: "بقول المعيارين ISO 10218 وTS 15066: سلامةُ ماذا تُشهد؟", en: "Per ISO 10218 and TS 15066: safety is certified as a property of what?" }
+    options:
+      - { ar: "الآلة وحدها في الكتالوج", en: "The machine alone, in the catalog" }
+      - { ar: "التطبيق كله في مكان عمله — لا يوجد «روبوت آمن» بمعزل عن استعماله", en: "The whole application in its workplace — there is no «safe robot» apart from its use" }
+      - { ar: "السياج لا الروبوت", en: "The fence, not the robot" }
+      - { ar: "قفازات المشغّل", en: "The operator's gloves" }
+    correctIndex: 1
+    explanation: { ar: "السلامة صفة للتطبيق كله في مكان عمله لا للآلة وحدها — ونسخة 2025 من المعيار تؤكد ذلك: صمّموا التطبيق كله بسلامة وقيسوا المخاطر في المكان لا على الورق.", en: "Safety is a property of the whole application in its workplace, not of the machine alone — and the 2025 edition confirms it: design the application safe and measure the risk in the place, not on paper." }
+  - id: rb-safety-q3
+    kind: mcq
+    prompt: { ar: "كيف يتصرف الروبوت في «مراقبة السرعة والمسافة»؟", en: "How does the robot behave under «speed-and-separation monitoring»?" }
+    options:
+      - { ar: "يبقى سريعًا في فراغه ثم يبطئ ويقف كلما اقتربتم — كزميل متأني لا كآلة عمياء", en: "It stays fast in its empty space, then slows and stops as you approach — like a considerate colleague, not a blind machine" }
+      - { ar: "يبقى سريعًا دائمًا مهما اقتربتم", en: "It stays fast no matter how close you come" }
+      - { ar: "يظل بطيئًا في كل مكان وزمان", en: "It stays slow everywhere and always" }
+      - { ar: "ينطفئ تمامًا لحظة رؤيته إنسانًا", en: "It switches off the moment it sees a human" }
+    correctIndex: 0
+    explanation: { ar: "قواعد التعايش نوعان: حدود القوة والضغط في التصميم نفسه، ومراقبة السرعة والمسافة — سريع في الفراغ، يبطئ عند الاقتراب، ويقف عند الاقتراب الكامل.", en: "Coexistence's rules are two: force and pressure limits designed into the machine itself, and speed-and-separation monitoring — fast in open space, slowing as you approach, stopping at full closeness." }
+  - id: rb-safety-q4
+    kind: ordering
+    prompt: { ar: "رتّبوا خط تعايش الإنسان والروبوت كما يرويه الدرس:", en: "Order the human-robot coexistence line as the lesson tells it:" }
+    items:
+      - { ar: "أونيميت 1961: أخطر وظائف الخط صارت أول وظيفة روبوتية — خلف السياج", en: "Unimate 1961: the line's most dangerous job became the first robotic one — behind a fence" }
+      - { ar: "مهام تحتاج إنسانًا وروبوتًا في المكان نفسه، فوُلدت فكرة الروبوت التعاوني", en: "Tasks needed a human and a robot in the same place, so the collaborative robot idea was born" }
+      - { ar: "باكستر 2012: عُلّم بإمساك العامل بذراعيه وتحريكه على المسار المطلوب", en: "Baxter 2012: taught by the operator holding its arms and guiding them along the wanted path" }
+      - { ar: "المعيار ISO 10218 (ونسخة 2025): السلامة صفة للتطبيق كله في مكان عمله", en: "ISO 10218 (2025 edition): safety is a property of the whole application in its workplace" }
+    explanation: { ar: "من العملاق المسوّر إلى الزميل بلا سياج ثم إلى المعيار الذي يشهد للتطبيق — والهندسة معايير وأرقام واختبارات لا قوانين أسيموف الجميلة.", en: "From the fenced giant to the fenceless colleague to the standard certifying the application — engineering is standards, numbers and tests, not Asimov's beautiful laws." }
+  - id: rb-safety-q5
+    kind: matching
+    prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
+    pairs:
+      - left: { ar: "Cobot", en: "Cobot" }
+        right: { ar: "ذراع محدودة القوة تعمل بلا سياج في مساحة العمل نفسها مع البشر", en: "A force-limited arm working fenceless in the same workspace as humans" }
+      - left: { ar: "Force limiting", en: "Force limiting" }
+        right: { ar: "أقصى قوة وضغط مسموح بهما عند التلامس، مقننة بالمعايير", en: "The maximum force and pressure allowed on contact, rated by the standards" }
+      - left: { ar: "Fencing", en: "Fencing" }
+        right: { ar: "حاجز مادي وأقفال تُبقي البشر خارج منطقة الذراع الصناعية", en: "A physical barrier and locks keeping humans out of the industrial arm's zone" }
+      - left: { ar: "Speed-and-separation monitoring", en: "Speed-and-separation monitoring" }
+        right: { ar: "الروبوت يبطئ أو يقف كلما اقترب الإنسان من نطاقه", en: "The robot slows or stops whenever a human nears its range" }
+      - left: { ar: "Application safety", en: "Application safety" }
+        right: { ar: "السلامة تُشهد للمهمة الكاملة في مكانها، لا للروبوت في الكتالوج", en: "Safety is certified for the whole task in its place, not for the robot in a catalog" }
+    explanation: { ar: "قوانين أسيموف الثلاثة أدب جميل لا هندسة — والأخلاق سؤال مستمر: من المسؤول حين تخطئ الآلة؟", en: "Asimov's Three Laws are beautiful literature, not engineering — and ethics keeps its standing question: who is responsible when the machine errs?" }

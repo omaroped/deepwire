@@ -1,0 +1,12 @@
+id: rb-planning
+course: robotics
+minutes: 7
+difficulty: 3
+phase: space
+order: 6
+title:
+  ar: تخطيط المسار
+  en: Path Planning
+tagline:
+  ar: من هنا إلى هناك دون اصطدام
+  en: From here to there without hitting anything

@@ -118,7 +118,7 @@ ok("GOLDEN PR#7: dns changed → pinned slice of exactly 7 concepts", () => {
   assert.deepEqual(sampled, [
     "mac-address", "osi",             // networking remainder sample
     "py-files", "py-functions",       // python remainder sample
-    "rb-distributed", "rb-middleware" // robotics remainder sample
+    "rb-fsm", "rb-slam"               // robotics remainder sample
   ]);
 });
 ok("GOLDEN PR#8: a different PR number reshuffles the sample", () => {
@@ -126,7 +126,7 @@ ok("GOLDEN PR#8: a different PR number reshuffles the sample", () => {
   assert.equal(s.concepts.length, 7);
   assert.notDeepEqual(
     s.concepts.filter((i) => i !== "dns"),
-    ["mac-address", "osi", "py-files", "py-functions", "rb-distributed", "rb-middleware"],
+    ["mac-address", "osi", "py-files", "py-functions", "rb-fsm", "rb-slam"],
     "PR#8 must not reuse PR#7's sample (the seed must matter)"
   );
   for (const id of s.concepts) assert.ok(ids.includes(id), `unknown concept in slice: ${id}`);

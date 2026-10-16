@@ -21,21 +21,21 @@ import { httpHttps } from "@/content/networking/http-https";
 import { tls } from "@/content/networking/tls";
 import { firewall } from "@/content/networking/firewall";
 import { vpn } from "@/content/networking/vpn";
-import { rbOrigins } from "@/content/robotics/rb-origins";
-import { rbIndustrial } from "@/content/robotics/rb-industrial";
-import { rbLaws } from "@/content/robotics/rb-laws";
-import { rbTimeline } from "@/content/robotics/rb-timeline";
-import { rbService } from "@/content/robotics/rb-service";
-import { rbQuestions } from "@/content/robotics/rb-questions";
 import { rbSeeThinkAct } from "@/content/robotics/rb-see-think-act";
-import { rbPerception } from "@/content/robotics/rb-perception";
 import { rbLocalization } from "@/content/robotics/rb-localization";
-import { rbCognition } from "@/content/robotics/rb-cognition";
-import { rbMiddleware } from "@/content/robotics/rb-middleware";
-import { rbDistributed } from "@/content/robotics/rb-distributed";
-import { rbTransparency } from "@/content/robotics/rb-transparency";
-import { rbScaling } from "@/content/robotics/rb-scaling";
-import { rbArchitectures } from "@/content/robotics/rb-architectures";
+import { rbActuators } from "@/content/robotics/rb-actuators";
+import { rbAi } from "@/content/robotics/rb-ai";
+import { rbFrames } from "@/content/robotics/rb-frames";
+import { rbFsm } from "@/content/robotics/rb-fsm";
+import { rbIk } from "@/content/robotics/rb-ik";
+import { rbKinematics } from "@/content/robotics/rb-kinematics";
+import { rbPid } from "@/content/robotics/rb-pid";
+import { rbPlanning } from "@/content/robotics/rb-planning";
+import { rbRos } from "@/content/robotics/rb-ros";
+import { rbSafety } from "@/content/robotics/rb-safety";
+import { rbSensors } from "@/content/robotics/rb-sensors";
+import { rbSlam } from "@/content/robotics/rb-slam";
+import { rbVision } from "@/content/robotics/rb-vision";
 import { pyVariables } from "@/content/python/py-variables";
 import { pyTypes } from "@/content/python/py-types";
 import { pyOperators } from "@/content/python/py-operators";
@@ -68,21 +68,21 @@ const CONTENT: Record<string, BilingualConcept> = {
   tls,
   firewall,
   vpn,
-  "rb-origins": rbOrigins,
-  "rb-laws": rbLaws,
-  "rb-industrial": rbIndustrial,
-  "rb-timeline": rbTimeline,
-  "rb-service": rbService,
-  "rb-questions": rbQuestions,
   "rb-see-think-act": rbSeeThinkAct,
-  "rb-perception": rbPerception,
   "rb-localization": rbLocalization,
-  "rb-cognition": rbCognition,
-  "rb-middleware": rbMiddleware,
-  "rb-distributed": rbDistributed,
-  "rb-transparency": rbTransparency,
-  "rb-scaling": rbScaling,
-  "rb-architectures": rbArchitectures,
+  "rb-actuators": rbActuators,
+  "rb-ai": rbAi,
+  "rb-frames": rbFrames,
+  "rb-fsm": rbFsm,
+  "rb-ik": rbIk,
+  "rb-kinematics": rbKinematics,
+  "rb-pid": rbPid,
+  "rb-planning": rbPlanning,
+  "rb-ros": rbRos,
+  "rb-safety": rbSafety,
+  "rb-sensors": rbSensors,
+  "rb-slam": rbSlam,
+  "rb-vision": rbVision,
   "py-variables": pyVariables,
   "py-types": pyTypes,
   "py-operators": pyOperators,

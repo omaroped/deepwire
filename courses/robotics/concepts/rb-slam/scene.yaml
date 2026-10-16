@@ -1,0 +1,8 @@
+concept: rb-slam
+archetype: map
+data:
+  module: robotics/rb-slam-graph
+  export: RB_SLAM_GRAPH
+labels:
+  module: robotics/rb-slam-labels
+  export: RB_SLAM_LABELS

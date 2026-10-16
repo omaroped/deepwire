@@ -1,0 +1,12 @@
+id: rb-sensors
+course: robotics
+minutes: 7
+difficulty: 2
+phase: machine
+order: 3
+title:
+  ar: حزمة الحساسات
+  en: The Sensor Suite
+tagline:
+  ar: عين الربوت ولمسه واتزانه
+  en: The robot's eyes, touch, and balance

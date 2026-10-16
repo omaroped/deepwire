@@ -11,173 +11,173 @@ export const rbSeeThinkAct: BilingualConcept = {
   "meta": {
     "id": "rb-see-think-act",
     "module": "robotics",
-    "phase": 2,
-    "order": 2,
-    "minutes": 7,
-    "difficulty": 2
+    "phase": 1,
+    "order": 1,
+    "minutes": 6,
+    "difficulty": 1
   },
   "ar": {
-    "title": "ارَ–فكّر–تحرَّك",
-    "tagline": "الحلقة الأساسية لكل روبوت",
+    "title": "حلقة الإحساس والتفكير والعمل",
+    "tagline": "نبض كل روبوت: حلقة واحدة تتكرر بلا توقف",
     "overview": [
-      "كل روبوت في العالم — من مكنسة صغيرة إلى إنسان آلي يرقص — يعمل بدورة واحدة لا تتغير: يرى بعينٍ مستشعرة، ويفكّر بحاسوب، ويتحرّك بمشغّلات، ثم يرى ما فعلته حركته فيبدأ من جديد. المستشعرات (Sensors) تلتقط العالم الخام: صورًا ونبضات ليدار ودورات عجلات. ثم يفسّرها الحساب ويُصدر قرار الحركة، فتنفّذه المشغّلات (Actuators) — المحركات والمحرّكات والذراع. دورة «ارَ ← فكّر ← تحرّك» هي خلية الاستقلالية الأساسية: ملايين التكرارات الصغيرة تصنع ما نراه سلوكًا ذكيًا.",
-      "الفرق المصيري داخل هذه الدورة هو التغذية الراجعة (Feedback): هل تراقب عينا الروبوت نتيجة حركته فتصحّحها، أم ينفّذ أعمى ما بُرمج عليه؟ الحلقة المفتوحة (Open-Loop) تنفّذ بلا عودة: المؤقّت يدور والذراع تضغط — أي خطأ يتضخم ولا أحد يصحّحه. أما الحلقة المغلقة (Closed-Loop) فتغلق الدائرة: المستشعر يقيس النتيجة، والحاسوب يقارنها بالمطلوب، والفرق يحرّك المشغّل من جديد. ميزان أي روبوت الحقيقي ليس ذكاءه المجرد بل سرعة إغلاق حلقته ودقة قياسها.",
-      "وللدورة إيقاع اسمه تردد التحكم (Control Frequency): كم مرة في الثانية تكتمل دورة الرؤية والتفكير والحركة؟ مكنسة منزلية تكفيها دورات قليلة في الثانية، وسيارة ذاتية القيادة تعمل بعشرات الدورات، ومسيّرة سباق تحفظ توازنها بآلاف الدورات في الثانية. كل تأخير — تأخير المستشعر أو الحساب أو المشغّل — يعني أن الروبوت يقرر عن عالم قديم تغيّر منذ لحظة. لهذا كان جهاز (Segway) عام 2001 يفحص جيروسكوباته نحو مئة مرة في الثانية ليبقى واقفًا، ولهذا تحرص كل منظومة على تقصير زمن الحلقة قدر المستطاع."
+      "كل روبوت ستقابلونه في هذا المقرر — ومنه تبدأ رحلتنا — هو حلقة واحدة لا سكربتًا: يحسّ بعينٍ مستشعرة، ويفكّر بحاسوب يقرر، ويتحرّك بمشغّلات تنفّذ، ثم يحسّ من جديد بما صنعته حركته. أشهر خطأ يبدأ به المبتدئون أنهم يتخيلون الروبوت يقرر مرة واحدة كخريطة انسيابية ثم ينفّذ؛ والحقيقة أن الروبوت يقرر ويصحّح باستمرار — حلقة الإحساس والتفكير والعمل هي العمود الفقري لهذا المقرر كله: درس المشغّلات فتح صندوق العمل، ودرس الحساسات فتح صندوق الإحساس، ودرسا التحكم والسلوك سيدخلان صندوق التفكير.",
+      "ولنمشي بالحلقة على روبوت ملموس واحد: مكنستكم المنزلية. تقف قدم كرسي في طريقها فتقرأ حساساتها العائق (إحساس)، فتقارن موضعها بالمسار المخطط وتقرر الانحراف (تفكير)، فتنفّذ عجلاتها الانعطافة (عمل) — ثم تحسّ مرة أخرى: هل صار الطريق صافيًا؟ كل نبضة من نبضات الحلقة سؤال ثلاثي متكرر، والدقة لا تأتي من قرار واحد عبقري بل من آلاف التصحيحات الصغيرة المتلاحقة.",
+      "وللحلقة إيقاع يحكم مصير الروبوت كله: تردد التحكم — كم دورة مكتملة في الثانية؟ بضع دورات تكفي المكنسة، وعشرات تكفي السيارة الذاتية، وآلاف تحفظ توازن المسيّرة. والقاعدة الصادمة للمبتدئين: الحلقة السريعة الرخيصة تهزم الحلقة البطيئة العبقرية، لأن من يفكر ببطء يقرر عن عالم قديم تغيّر منذ لحظة — وكل تأخير في الإحساس أو التفكير أو العمل يتحول في النهاية اصطدامًا. لهذا يهندس الروبوتيون زمن الحلقة قبل أن يهندسوا ذكاءها."
     ],
     "analogy": {
-      "title": "قائد السيارة في زحام المدينة",
-      "text": "تخيّلوا أنفسكم تقودون السيارة في زحام مسائي: عينٌ تلامس المرآة ثم الإشارة ثم المارّ الذي بدأ يعبر (المستشعرات)، ودماغٌ يقرر أي فجوة تعبرونها قبل الثانية القادمة (الحساب)، ثم يدٌ على المقود وقدمان على الفرامل والمحرك (المشغّلات) — وتبدأ الدورة من جديد عشرات المرات في الدقيقة. أما القيادة على طريق سريع فارغ وأنت تغمض عينيك واثقًا من حفظ الطريق، فتلك حلقة مفتوحة تنتظر أول حفر لتكشف حقيقتها. الروبوت الذي يعمل بالحلقة المفتوحة كذلك بالضبط: واثق أعمى حتى أول مفاجأة."
+      "title": "أنتم في مباراة تنس",
+      "text": "في المباراة لا تحسبون مسار الكرة بعشر معادلات ثم تضربون؛ تقرأون إشارة صغيرة، تتحركون، فتصححون قبل أن تلمس الكرة الأرض — دورة قصيرة سريعة تتكرر مئات المرات. من يفكر طويلًا يضرب هواءً: الكرة تجاوزته. هكذا الروبوت: الحلقة القصيرة السريعة تهزم العبقرية البطيئة"
     },
     "keyTerms": [
       {
         "term": "Sense–Think–Act",
-        "ar": "ارَ فكّر تحرّك",
-        "definition": "الدورة الجوهرية لكل روبوت: مستشعرات تقرأ، وحاسوب يقرر، ومشغّلات تنفّذ، ثم تعود الدورة."
-      },
-      {
-        "term": "Sensor",
-        "ar": "المستشعر",
-        "definition": "عضو الإحساس: كاميرا أو ليدار أو مقاييس دوران تحوّل العالم إلى أرقام."
-      },
-      {
-        "term": "Actuator",
-        "ar": "المشغِّل",
-        "definition": "عضو الحركة: محرك كهربائي أو هيدروليكي ينفّذ قرار الحاسوب في العالم الفيزيائي."
+        "ar": "الإحساس والتفكير والعمل",
+        "definition": "الدورة الجوهرية لكل روبوت: حساسات تقرأ، وحاسوب يقرر، ومشغّلات تنفّذ، ثم تعود الدورة"
       },
       {
         "term": "Feedback",
         "ar": "التغذية الراجعة",
-        "definition": "إعادة قياس نتيجة الفعل وتغذية الحاسوب بها لتصحيح الخطوة التالية."
+        "definition": "إعادة قياس نتيجة الفعل وتغذية الحاسوب بها لتصحيح الخطوة التالية"
       },
       {
-        "term": "Closed-Loop",
+        "term": "Open loop",
+        "ar": "الحلقة المفتوحة",
+        "definition": "تنفيذ بلا عودة: يتحرك الروبوت ولا يسأل عن النتيجة — أي خطأ يتضخم بلا تصحيح"
+      },
+      {
+        "term": "Closed loop",
         "ar": "الحلقة المغلقة",
-        "definition": "منظومة تعتمد التغذية الراجعة فتصحّح نفسها لحظيًا — أساس كل تحكم روبوتي."
+        "definition": "الحساس يقيس النتيجة والمقارنة بالمطلوب تصحّح كل دورة — أساس كل تحكم روبوتي"
       },
       {
-        "term": "Control Frequency",
+        "term": "Control frequency",
         "ar": "تردد التحكم",
-        "definition": "عدد دورات الحلقة المكتملة في الثانية، ويُقاس بالهرتز."
+        "definition": "عدد دورات الحلقة المكتملة في الثانية؛ إيقاع القرار الروبوتي"
+      },
+      {
+        "term": "Latency",
+        "ar": "التأخير",
+        "definition": "الزمن بين قراءة العالم وتنفيذ القرار عنه؛ كل تأخير يعني قرارًا عن عالم قديم"
       }
     ],
     "realWorld": [
-      "جهاز (Segway) الذي أطلقه دين كامن عام 2001 كان يقرأ جيروسكوباته نحو مئة مرة في الثانية — حلقة مغلقة صغيرة أبقته واقفًا بلا أي حركات توازن بشرية.",
-      "مسيّرات السباق التي يشغّلها الهواة تدير حلقات تثبيت التوازن آلاف المرات في الثانية عبر برمجيات مفتوحة مثل (Betaflight) — أسرع من ردّ فعل أي طيار بشري.",
-      "الذراع الصناعية التقليدية داخل القفص تكرر مسارها بلا أي رؤية — حلقة مفتوحة دفع ثمنها السلامة — أما الذراع التعاونية الحديثة فتغلق حلقتها بمستشعرات قوة تخضع لحدود الملحق التقني (ISO/TS 15066)."
+      "المنظّف الروبوتي الذي يمشي في بيتكم يعيش هذه الحلقة باستمرار: يرسم خريطة الأوضة ويحدّثها ويتفادى الأثاث المنقول — بمزيج مسحٍ وعدّ عجلات لا يتوقف",
+      "روبوتات المستودعات ذاتية التنقل تمزج قراءات الكاميرا والليدار ووحدة القياس بالقصور في كل دورة من دورات الحلقة، فتنقل الأصناف دون سائق",
+      "على الحدود البحثية تتعلم نماذج الرؤية واللغة والعمل الحلقة كلها من طرف إلى طرف — الإحساس والتفكير والعمل تذوب في نموذج واحد يترجم الصورة والأمر اللغوي إلى حركة"
     ]
   },
   "en": {
-    "title": "See–Think–Act",
-    "tagline": "The fundamental loop of every robot",
+    "title": "The Sense–Think–Act Loop",
+    "tagline": "The pulse of every robot: one loop, forever",
     "overview": [
-      "Every robot on Earth — from a tiny vacuum to a dancing humanoid — runs one unchanging cycle: it sees with sensors, thinks with a computer, and moves with actuators, then sees what its motion did and starts again. Sensors capture the raw world: images, lidar pulses, wheel rotations. Computation interprets them and issues a motion decision, which the actuators — motors, drives and arms — execute. The Sense–Think–Act cycle is the fundamental cell of autonomy: millions of tiny repetitions produce what we recognize as intelligent behavior.",
-      "The decisive difference inside this cycle is feedback: does the robot watch the result of its motion and correct it, or does it blindly execute what it was programmed with? An open loop executes without return: the timer turns, the arm presses — any error grows and nothing corrects it. A closed loop completes the circle: the sensor measures the outcome, the computer compares it with the target, and the difference drives the actuator again. The true measure of any robot is not its abstract intelligence but the speed at which it closes its loop and the accuracy of what it measures.",
-      "The cycle has a rhythm called control frequency: how many times per second does one full see–think–act round complete? A home vacuum manages with a few cycles per second, a self-driving car works in tens, and a racing drone holds its balance through thousands of cycles every second. Every delay — in sensing, computing or actuating — means the robot is deciding about an old world that changed moments ago. That is why the 2001 Segway read its gyroscopes about a hundred times per second to stay upright, and why every system fights to shorten its loop time as much as it can."
+      "Every robot you will meet in this course — and where our journey begins — is one loop, not a script: it senses with a sensing eye, thinks with a deciding computer, acts with executing actuators, then senses again what its motion did. The most common beginner mistake is imagining a robot that decides once, like a flowchart, and then executes; the truth is a robot that decides and corrects continuously. The Sense–Think–Act loop is the spine of this whole course: the actuators lesson opens the Act box, the sensors lesson opens the Sense box, and the control and behavior lessons will enter the Think box.",
+      "Let us walk the loop through one concrete robot: your home vacuum. A chair leg stands in its way, its sensors read the obstacle (sense), it compares its position with the planned path and decides to swerve (think), its wheels execute the turn (act) — then it senses again: is the path clear now? Every pulse of the loop is a repeated three-part question, and precision comes not from one brilliant decision but from thousands of small consecutive corrections.",
+      "The loop has a rhythm that decides the robot's fate: control frequency — how many complete cycles per second? A few cycles suffice for the vacuum, tens for the self-driving car, thousands keep the racing drone balanced. And the rule that startles beginners: a fast cheap loop beats a slow brilliant one, because whoever thinks slowly decides about an old world that changed moments ago — and every delay in sensing, thinking or acting ends up as a collision. This is why robot engineers optimize loop time before they optimize its intelligence."
     ],
     "analogy": {
-      "title": "Driving through evening traffic",
-      "text": "Imagine yourselves driving through evening congestion: an eye touching the mirror, then the signal, then the pedestrian stepping off the curb (sensors); a brain deciding which gap you will cross before the next second (computation); then a hand on the wheel and feet on brake and throttle (actuators) — and the cycle restarts dozens of times a minute. Driving an empty highway with your eyes shut, trusting memory of the road, is an open loop waiting for the first pothole to reveal its truth. A robot running open-loop is exactly that: blindly confident until the first surprise."
+      "title": "You, in a tennis match",
+      "text": "In a rally you do not compute the ball's path with ten equations before hitting; you read a small cue, you move, you correct before the ball touches the ground — a short fast cycle repeated hundreds of times. Whoever thinks too long hits air: the ball has passed. That is the robot: the short fast loop beats the slow genius"
     },
     "keyTerms": [
       {
         "term": "Sense–Think–Act",
-        "ar": "Sense–Think–Act",
-        "definition": "Every robot's essential cycle: sensors read, computer decides, actuators execute — then the cycle repeats."
-      },
-      {
-        "term": "Sensor",
-        "ar": "Sensor",
-        "definition": "The organ of sensing: a camera, lidar or encoder turning the world into numbers."
-      },
-      {
-        "term": "Actuator",
-        "ar": "Actuator",
-        "definition": "The organ of motion: an electric or hydraulic motor executing the computer's decision in the physical world."
+        "ar": "الإحساس والتفكير والعمل",
+        "definition": "Every robot's essential cycle: sensors read, a computer decides, actuators execute — then the cycle repeats"
       },
       {
         "term": "Feedback",
-        "ar": "Feedback",
-        "definition": "Re-measuring the outcome of an action and feeding it back to the computer to correct the next step."
+        "ar": "التغذية الراجعة",
+        "definition": "Re-measuring the outcome of an action and feeding it back to the computer to correct the next step"
       },
       {
-        "term": "Closed-Loop",
-        "ar": "Closed-loop",
-        "definition": "A system that relies on feedback and corrects itself moment by moment — the basis of robotic control."
+        "term": "Open loop",
+        "ar": "الحلقة المفتوحة",
+        "definition": "Execution with no return: the robot moves and never asks about the result — any error grows uncorrected"
       },
       {
-        "term": "Control Frequency",
-        "ar": "Control frequency",
-        "definition": "The number of complete loop cycles per second, measured in hertz."
+        "term": "Closed loop",
+        "ar": "الحلقة المغلقة",
+        "definition": "The sensor measures the outcome and the comparison with the target corrects every cycle — the basis of robotic control"
+      },
+      {
+        "term": "Control frequency",
+        "ar": "تردد التحكم",
+        "definition": "The number of complete loop cycles per second; the rhythm of robotic decision-making"
+      },
+      {
+        "term": "Latency",
+        "ar": "التأخير",
+        "definition": "The time between reading the world and acting on the reading; every delay is a decision about an old world"
       }
     ],
     "realWorld": [
-      "The Segway, launched by Dean Kamen in 2001, polled its gyroscopes about a hundred times per second — a small closed loop that kept it upright with no human balancing at all.",
-      "Hobby racing drones run their stabilization loops thousands of times per second through open-source software like Betaflight — faster than any human pilot's reflexes.",
-      "The traditional caged industrial arm repeats its path with no vision at all — an open loop paid for in safety — while the modern collaborative arm closes its loop with force sensors governed by the limits of ISO/TS 15066."
+      "The robot vacuum wandering your home lives this loop continuously: it maps the room, keeps the map updated and dodges moved furniture — with a never-resting mix of scanning and wheel counting",
+      "Autonomous warehouse robots fuse camera, LiDAR and IMU readings in every single loop cycle, moving goods with no driver",
+      "On the research frontier, vision-language-action models learn the entire loop end to end — sensing, thinking and acting dissolving into one model that turns an image and a spoken command into motion"
     ]
   },
   "steps": {
     "ar": [
       {
-        "id": "cycle",
-        "title": "الدورة في أنقى صورة",
-        "narration": "أمامكم الدورة في أنقى صورة: عين مستشعرة تتوهج، فسهم يدخل صندوق حساب يفكّر، فسهم يخرج إلى محرك يدور، فسهم يعود من العالم إلى العين. لاحظوا أن السهم الأخير هو السر كله — بلا عودة لا توجد دورة أصلًا، بل مجرد أوامر تتطاير في الفراغ.",
+        "id": "spine",
+        "title": "الحلقة التي يُبنى عليها كل شيء",
+        "narration": "أمامكم الدورة في أنقى صورة: عين تتوهج، فسهم يدخل صندوق التفكير، فسهم يخرج إلى محرك يتحرك، فسهم يعود من العالم إلى العين. هذه الحلقة هي عمود المقرر كله: كل درس قادم سيتوسع في صندوق واحد منها — والعودة هي السر: بلا سهم العودة لا توجد دورة أصلًا.",
         "duration": 11
       },
       {
-        "id": "open",
-        "title": "الأعمى الواثق",
-        "narration": "هذا الروبوت يعمل بالحلقة المفتوحة: بُرمج على مسار فيكرره بلا تحقق. انظروا: صندوق اقتُرح في طريقه، فيصدمه ويمضي كأن شيئًا لم يكن — لا عين تتحقق ولا قرار يصحّح. الأمان الوحيد هنا قفص من فولاذ يحيط بالجميع.",
+        "id": "blind",
+        "title": "المكنسة العمياء",
+        "narration": "خذوا مكنستكم المنزلية مثالًا واتخيلوها بلا عودة: مسار مبرمج تكرره بلا تحقق. تحركت قدم الكرسي بعد تشغيلها فتصطدم بها وتواصل كأن شيئًا لم يكن — الحلقة المفتوحة تنفّذ ولا تسأل عن النتيجة، وثقتها العمياء تنتظر أول مفاجأة.",
         "duration": 12
       },
       {
         "id": "closed",
         "title": "الحلقة تُغلق",
-        "narration": "الروبوت نفسه الآن بحلقة مغلقة: نبضة استشعار، فمقارنة بالمسار المطلوب، ففرق خطأ صغير، فتصحيح لطيف. راقبوا شريط الخطأ الأحمر يتقلص مع كل دورة حتى يلتصق المسار الفعلي بالمطلوب — هذه هي التغذية الراجعة تصنع الدقة لحظة بلحظة.",
+        "narration": "المكنسة الحقيقية تغلق الحلقة: نبضة استشعار، فمقارنة بالمسار المطلوب، فخطأ صغير، فتصحيح لطيف. راقبوا شريط الخطأ يتقلص مع كل دورة حتى يلتصق المسار الفعلي بالمطلوب — التغذية الراجعة تصنع الدقة لحظة بلحظة.",
         "duration": 12
       },
       {
-        "id": "frequency",
-        "title": "ساعة الدورة",
-        "narration": "الشاشة تعرض ساعة الدورة: الروبوت المنزلي يكفيه بضع دورات في الثانية، والسيارة الذاتية تطلب عشرات، ومسيّرة السباق تدور حلقتها آلاف المرات في الثانية. لاحظوا ما يحدث حين يتباطأ التردد أمام عقبة سريعة: الحلقة تتأخر والعالم يتغير قبل وصول القرار — التأخير يتحول اصطدامًا.",
+        "id": "clock",
+        "title": "ساعة الحلقة",
+        "narration": "الشاشة تعرض ساعة الحلقة: بضع دورات في الثانية تكفي المكنسة، وعشرات تكفي السيارة الذاتية، وآلاف تحفظ توازن المسيّرة. والقاعدة الحاكمة: حلقة سريعة بسيطة الذكاء تتفوق على حلقة بطيئة عبقرية — لأن القرار المتأخر قرارٌ عن عالم قديم، والتأخير يتحول اصطدامًا.",
         "duration": 12
       },
       {
-        "id": "everywhere",
-        "title": "كل الروبوتات حلقة واحدة",
-        "narration": "المشهد الأخير يعرض ثلاثة أجساد متجاورة: مكنسة تتفادى قدم السرير، وطائرة تحفظ توازنها في الهواء، وذراع تعاونية تعتدل عند كل لمسة بشرية. تحت الجلود المختلفة تعمل الدورة ذاتها — ارَ، فكّر، تحرّك — وكل الفرق في السرعة والدقة.",
+        "id": "bodies",
+        "title": "أجساد مختلفة، دورة واحدة",
+        "narration": "ثلاثة أجساد متجاورة: مكنسة تتفادى قدم الأريكة، ومسيّرة توازن نفسها في الهواء، وذراع تعاونية تتراجع عند كل لمسة بشرية. تحت الجلود الثلاثة تعمل الدورة ذاتها — وفي الدروس القادمة ندخل إلى الصناديق واحدة واحدة: المشغّلات، فالحساسات، فالتصحيح، فالسلوك.",
         "duration": 12
       }
     ],
     "en": [
       {
-        "id": "cycle",
-        "title": "The cycle in its purest form",
-        "narration": "Before you is the cycle in its purest form: a sensing eye glows, an arrow enters a thinking computation box, an arrow leaves toward a spinning motor, and an arrow returns from the world to the eye. Notice that the last arrow is the whole secret — without the return there is no cycle at all, just commands scattering into the void.",
+        "id": "spine",
+        "title": "The loop everything is built on",
+        "narration": "Before you is the cycle in its purest form: a sensing eye glows, an arrow enters the thinking box, an arrow leaves toward a moving motor, and an arrow returns from the world to the eye. This loop is the spine of the whole course: every coming lesson expands one of its boxes — and the return arrow is the secret: without it there is no cycle at all.",
         "duration": 11
       },
       {
-        "id": "open",
-        "title": "The confident blind",
-        "narration": "This robot runs open-loop: it was programmed with a path and repeats it without checking. Look: a box was placed in its way, and it strikes it and moves on as if nothing happened — no eye verifies, no decision corrects. The only safety here is a steel cage surrounding everyone.",
+        "id": "blind",
+        "title": "The blind vacuum",
+        "narration": "Take your home vacuum and imagine it with no return: a programmed path repeated without checking. The chair leg moved after it started, so it strikes it and continues as if nothing happened — the open loop executes and never asks about the result, its blind confidence waiting for the first surprise.",
         "duration": 12
       },
       {
         "id": "closed",
         "title": "Closing the loop",
-        "narration": "The same robot now runs closed-loop: a sensing pulse, a comparison with the desired path, a small error term, a gentle correction. Watch the red error bar shrink with every cycle until the actual path hugs the target — this is feedback manufacturing accuracy moment by moment.",
+        "narration": "The real vacuum closes the loop: a sensing pulse, a comparison with the desired path, a small error, a gentle correction. Watch the error bar shrink with every cycle until the actual path hugs the target — feedback manufactures precision moment by moment.",
         "duration": 12
       },
       {
-        "id": "frequency",
-        "title": "The cycle's clock",
-        "narration": "The screen shows the loop's clock: a home robot is content with a few cycles per second, a self-driving car demands tens, and a racing drone spins its loop thousands of times each second. Watch what happens when the rate slows before a fast obstacle: the loop lags and the world changes before the decision arrives — delay becomes collision.",
+        "id": "clock",
+        "title": "The loop's clock",
+        "narration": "The screen shows the loop's clock: a few cycles per second suffice for the vacuum, tens for the self-driving car, thousands keep the drone balanced. And the governing rule: a fast loop with simple brains beats a slow brilliant one — because a late decision is a decision about an old world, and delay becomes collision.",
         "duration": 12
       },
       {
-        "id": "everywhere",
-        "title": "Every robot, one loop",
-        "narration": "The final scene shows three bodies side by side: a vacuum dodging a sofa leg, a drone holding its balance in the air, a collaborative arm easing away from every human touch. Under the different skins runs the same cycle — see, think, act — and all the difference lies in speed and precision.",
+        "id": "bodies",
+        "title": "Different bodies, one loop",
+        "narration": "Three bodies side by side: a vacuum dodging a sofa leg, a drone holding its balance in the air, a collaborative arm easing away at every human touch. Under all three skins runs the same cycle — and in the coming lessons we enter the boxes one by one: actuators, then sensors, then control, then behavior.",
         "duration": 12
       }
     ]

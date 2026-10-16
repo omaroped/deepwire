@@ -1,0 +1,56 @@
+concept: rb-actuators
+questions:
+  - id: rb-actuators-q1
+    kind: mcq
+    prompt: { ar: "ما عمل المضبوط الإلكتروني (ESC) في المحرك بلا فرش؟", en: "What does the electronic speed controller (ESC) do for a brushless motor?" }
+    options:
+      - { ar: "يقيس زاوية عمود المحرك لحظة بلحظة", en: "It measures the motor shaft's angle moment by moment" }
+      - { ar: "يبدّل التيار بين ملفات المحرك نيابة عن الفرش الغائبة", en: "It switches current between the motor's coils in place of the missing brushes" }
+      - { ar: "يبرّد الملفات النحاسية أثناء الدوران", en: "It cools the copper coils while spinning" }
+      - { ar: "يخزّن الطاقة الكهربائية للانطلاقة الأولى", en: "It stores electric energy for the first push" }
+    correctIndex: 1
+    explanation: { ar: "المحرك بلا فرش أعمى عن نفسه ولا فرش فيه؛ المضبوط الإلكتروني يتولى التبديل بدلها ويضبط سرعة الدوران.", en: "The brushless motor is blind to itself and has no brushes; the ESC takes over the switching and controls the spin speed." }
+  - id: rb-actuators-q2
+    kind: mcq
+    prompt: { ar: "المحرك وحده لا يعرف مكانه أبدًا — أي عائلة تغلق حلقة الموضع داخل العلبة نفسها؟", en: "A motor by itself never knows where it is — which family closes the position loop inside its own box?" }
+    options:
+      - { ar: "محرك التيار المستمر بالفرش", en: "The brushed DC motor" }
+      - { ar: "المحرك بلا فرش مع مضبوطه الإلكتروني", en: "The brushless motor with its ESC" }
+      - { ar: "السيرفو: علبة مغلقة فيها محرك وتروس وتغذية راجعة داخلية", en: "The servo: a sealed box of motor, gearbox and internal feedback" }
+      - { ar: "كل العائلات الثلاث بلا استثناء", en: "All three families, no exception" }
+    correctIndex: 2
+    explanation: { ar: "السيرفو تُؤمَر بالزاوية لا بالدوران فيقف عندها: محرك صغير وعلبة تروس وحساس داخلي يغلق الحلقة بلا قياس خارجي. ومحركا التيار المستمر يحتاجان حساسًا خارجيًا لذلك.", en: "Command a servo by angle and it holds it: a small motor, a gearbox and an internal sensor close the loop with no external measuring. Both DC motors need an external sensor for that." }
+  - id: rb-actuators-q3
+    kind: mcq
+    prompt: { ar: "أي محرك يتهالك مع الاستخدام ولماذا؟", en: "Which motor wears out with use — and why?" }
+    options:
+      - { ar: "السيرفو، لأن علبة تروسها تفكّ مع الزمن", en: "The servo, because its gearbox loosens over time" }
+      - { ar: "المحرك بلا فرش، لأن ملفاته تسخن", en: "The brushless motor, because its coils overheat" }
+      - { ar: "محرك التيار بالفرش، لأن فرشه الفحمية تبدّل التيار بلمسٍ مادي وتنجرح مع كل دورة", en: "The brushed DC motor, because its carbon brushes switch the current by physical contact and get wounded with every turn" }
+      - { ar: "لا يتهالك أي محرك؛ التآكل حكر على التروس", en: "No motor wears out; abrasion belongs to gears alone" }
+    correctIndex: 2
+    explanation: { ar: "الفرش هي وصفة التآكل: تبدّل التيار باللمس فتُجرح مع كل دورة. وبلا فرش أطول عمرًا لأن التآكل مرفوع من معادلته، والسيرفو ليس محركًا فحسب بل علبة مغلقة.", en: "The brushes are the abrasion recipe: switching by touch wounds them with every turn. Brushless lives longest because abrasion is out of its equation, and a servo is a sealed box, not just a motor." }
+  - id: rb-actuators-q4
+    kind: ordering
+    prompt: { ar: "رتّبوا رحلة أمر السرعة في محرك درون بلا فرش:", en: "Order the journey of a speed command to a drone's brushless motor:" }
+    items:
+      - { ar: "أمر السرعة يصل إلى المضبوط الإلكتروني (ESC)", en: "The speed command reaches the electronic speed controller (ESC)" }
+      - { ar: "المضبوط يبدّل التيار بين ملفات المحرك", en: "The ESC switches current between the motor's coils" }
+      - { ar: "المحرك يدور بالسرعة المطلوبة", en: "The motor spins at the commanded speed" }
+      - { ar: "العملية تتكرر آلاف المرات في الثانية", en: "The cycle repeats thousands of times per second" }
+    explanation: { ar: "أوامر السرعة تصل المضبوط الإلكتروني فيبدّل التيار آلاف المرات في الثانية، فيدور المحرك بلا فرش على الإيقاع المطلوب — لهذا تحلّق المسيّرات بأربعة منها.", en: "Speed commands reach the ESC, which switches the current thousands of times per second, so the brushless motor spins at the wanted rhythm — that is how drones fly on four of them." }
+  - id: rb-actuators-q5
+    kind: matching
+    prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
+    pairs:
+      - left: { ar: "Actuator", en: "Actuator" }
+        right: { ar: "الجسر الوحيد بين قرار الحاسوب والحركة في العالم الفيزيائي", en: "The only bridge between the computer's decision and motion in the physical world" }
+      - left: { ar: "Brushed DC motor", en: "Brushed DC motor" }
+        right: { ar: "رخيص بسيط يقوده سلكان؛ فرشه الفحمية تبدّل التيار وتتهالك", en: "Cheap and simple, driven by two wires; its carbon brushes switch the current and wear out" }
+      - left: { ar: "Brushless motor", en: "Brushless motor" }
+        right: { ar: "الأقوى والأكفأ وأطولها عمرًا؛ يحتاج مضبوطًا إلكترونيًا يبدّل التيار", en: "The strongest, most efficient and longest-lived; it needs an ESC to switch the current" }
+      - left: { ar: "ESC", en: "ESC" }
+        right: { ar: "دائرة تُبدّل التيار بين الملفات وتضبط سرعة الدوران", en: "A circuit that switches current between the coils and controls the spin speed" }
+      - left: { ar: "Servo", en: "Servo" }
+        right: { ar: "علبة مغلقة فيها محرك وتروس وتغذية راجعة داخلية: تُؤمَر بالزاوية فتقف عندها", en: "A sealed box of motor, gearbox and internal feedback: command it by angle and it holds it" }
+    explanation: { ar: "المشغّل نصف أي روبوت: عائلة الفرش الرخيصة، وعائلة بلا فرش بمضبوطها، والسيرفو الذي يغلق حلقة الموضع داخل العلبة.", en: "The actuator is half of any robot: the cheap brushed family, the brushless one with its ESC, and the servo that closes the position loop inside its box." }

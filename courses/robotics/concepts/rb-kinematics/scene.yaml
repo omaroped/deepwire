@@ -1,0 +1,8 @@
+concept: rb-kinematics
+archetype: anatomy
+data:
+  module: robotics/rb-kinematics-graph
+  export: RB_KINEMATICS_GRAPH
+labels:
+  module: robotics/rb-kinematics-labels
+  export: RB_KINEMATICS_LABELS

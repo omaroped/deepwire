@@ -1,0 +1,12 @@
+id: rb-ik
+course: robotics
+minutes: 8
+difficulty: 3
+phase: space
+order: 3
+title:
+  ar: الحركة العكسية
+  en: Inverse Kinematics
+tagline:
+  ar: أعطني الهدف — أحسب المفاصل
+  en: Give me the target — I compute the joints

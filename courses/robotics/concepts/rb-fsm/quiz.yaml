@@ -1,0 +1,57 @@
+concept: rb-fsm
+questions:
+  - id: rb-fsm-q1
+    kind: mcq
+    prompt: { ar: "كم حالة يعيشها الروبوت في آلة الحالات في أي لحظة واحدة؟", en: "How many states does the robot occupy in a state machine at any single instant?" }
+    options:
+      - { ar: "كل الحالات دفعة واحدة بأدوار صغيرة", en: "All of them at once, each with a small role" }
+      - { ar: "حالة واحدة فقط — والبقية تنتظر أحداثها في صمت", en: "Exactly one — the rest wait silently for their events" }
+      - { ar: "حالتان عند وقوع كل حدث", en: "Two whenever an event fires" }
+      - { ar: "بقدر عدد حساساته", en: "As many as its sensors" }
+    correctIndex: 1
+    explanation: { ar: "قائمة أوضاع مسمّاة يعيش الروبوت واحدة منها فقط في كل لحظة، والانتقالات هي الأسهم المسموح بينها — خريطة يقفز فيها من جزيرة إلى جزيرة.", en: "A list of named modes of which the robot occupies exactly one at any instant, with transitions as the permitted arrows — a map it leaps across from island to island." }
+  - id: rb-fsm-q2
+    kind: mcq
+    prompt: { ar: "ما «الحدث» الذي يقلب حالة الروبوت؟", en: "What is the «event» that flips a robot's state?" }
+    options:
+      - { ar: "اسم الحالة التي يعيشها الروبوت", en: "The name of the state the robot lives in" }
+      - { ar: "السهم المسموح من حالة إلى أخرى", en: "The permitted arrow from one state to another" }
+      - { ar: "قراءة حساس، أو مؤقّت انتهى، أو أمر خارجي يصله", en: "A sensor reading, an expired timer, or an external command reaching it" }
+      - { ar: "سلوك الروبوت داخل الحالة الواحدة", en: "The robot's behavior inside one state" }
+    correctIndex: 2
+    explanation: { ar: "الحدث ما يقلب الحالة: حساس رصد حاجزًا، أو مؤقّت نفد، أو أمر بدء مهمة. أما الانتقال فهي القفزة نفسها، والحالة هي الموضع المسمّى.", en: "An event is what flips the state: a sensor spotting an obstacle, a timer expiring, a mission-start command. The transition is the jump itself; the state is the named place." }
+  - id: rb-fsm-q3
+    kind: mcq
+    prompt: { ar: "لماذا نفضّل خريطة الحالات على شرطية عملاقة متشعبة؟", en: "Why do we prefer the state-machine map over a giant nested conditional?" }
+    options:
+      - { ar: "لأنها تعمل بسرعة أكبر على المعالج", en: "Because it runs faster on the processor" }
+      - { ar: "لأنها حتمية: من الحالة نفسها والحدث نفسه ينتج الانتقال نفسه دائمًا — فتسهل القراءة والتصحيح", en: "Because it is deterministic: the same state plus the same event always yields the same transition — easy to read and debug" }
+      - { ar: "لأنها تلغي الحاجة إلى الحساسات", en: "Because it removes the need for sensors" }
+      - { ar: "لأنها تجعل الروبوت يتنبأ بالمستقبل", en: "Because it lets the robot predict the future" }
+    correctIndex: 1
+    explanation: { ar: "كل حالة تعرف خروجها المسموح والسلوك حتمي قابل للتصحيح — بعكس الشرطية العملاقة التي تختنق في أعشاشها. والروبوت لا يندم على الماضي ولا يتوقع المستقبل.", en: "Every state knows its permitted exit and behavior stays predictable and debuggable — unlike a giant if/else nest that chokes on itself. The robot neither mourns the past nor predicts the future." }
+  - id: rb-fsm-q4
+    kind: ordering
+    prompt: { ar: "رتّبوا خريطة روبوت الدورية كما يعيشها في لقاء عائق واحد:", en: "Order the patrol robot's map as it lives it through one obstacle encounter:" }
+    items:
+      - { ar: "خامل: ينتظر أمرًا حتى يصل حدث بدء المهمة", en: "Idle: waiting for a command until the mission-start event lands" }
+      - { ar: "دورية: يمضي في مساره ويفحص حساساته", en: "Patrol: advancing along its route while checking its sensors" }
+      - { ar: "حاجز مرصود: حساس المسافة رأى عقبة", en: "Obstacle-detected: the distance sensor has seen an obstacle" }
+      - { ar: "تفادي: ينحرف حتى يصفو الطريق", en: "Avoid: swerving until the path clears" }
+      - { ar: "استئناف: يلتقط مساره من جديد", en: "Resume: picking its route back up" }
+    explanation: { ar: "من «استئناف» يعود إلى «دورية»، وحين تكتمل المهمة يحمله حدث انتهاء المهمة إلى «خامل» — دورة مغلقة بلا سطر واحد يدير كل شيء.", en: "From «resume» it returns to «patrol», and when the mission completes the mission-complete event carries it back to «idle» — a closed cycle with no single line running everything." }
+  - id: rb-fsm-q5
+    kind: matching
+    prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
+    pairs:
+      - left: { ar: "State", en: "State" }
+        right: { ar: "وضع واحد مسمّى يعيشه الروبوت الآن، له سلوكه وخروجه المسموح", en: "One named mode the robot occupies now, with its own behavior and permitted exits" }
+      - left: { ar: "Event", en: "Event" }
+        right: { ar: "ما يقلب الحالة: قراءة حساس، أو مؤقّت انتهى، أو أمر خارجي", en: "What flips the state: a sensor reading, an expired timer, or an external command" }
+      - left: { ar: "Transition", en: "Transition" }
+        right: { ar: "القفزة من حالة إلى أخرى عند وقوع حدث — السهم المسموح", en: "The jump from one state to another when an event fires — the permitted arrow" }
+      - left: { ar: "FSM", en: "FSM" }
+        right: { ar: "الخريطة الكاملة: حالات محدودة وانتقالات معروفة، وواحدة نشطة في كل لحظة", en: "The complete map: finitely many states with known transitions, exactly one active at any moment" }
+      - left: { ar: "Determinism", en: "Determinism" }
+        right: { ar: "من الحالة نفسها والحدث نفسه ينتج الانتقال نفسه دائمًا", en: "The same state plus the same event always yields the same transition" }
+    explanation: { ar: "أول معمارية سلوك حقيقية — بروكس المتطفلة — بُنيت من شبكات آلات حالة صغيرة، والصناعة اليوم تتجه إلى أشجار السلوك الأكثر تفاعلية ونمطية.", en: "The first real behavior architecture — Brooks' subsumption — was built from networks of small state machines, and today's industry leans toward more reactive, modular behavior trees." }

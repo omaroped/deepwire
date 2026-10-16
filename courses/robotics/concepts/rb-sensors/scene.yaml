@@ -1,0 +1,8 @@
+concept: rb-sensors
+archetype: anatomy
+data:
+  module: robotics/rb-sensors-graph
+  export: RB_SENSORS_GRAPH
+labels:
+  module: robotics/rb-sensors-labels
+  export: RB_SENSORS_LABELS

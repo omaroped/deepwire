@@ -1,0 +1,56 @@
+concept: rb-sensors
+questions:
+  - id: rb-sensors-q1
+    kind: mcq
+    prompt: { ar: "المُشفِّر الذي يعدّ نقرات المفصل والعجلة — إلى أي عائلة حساسات ينتمي؟", en: "The encoder counting ticks at the joint and wheel — which sensor family does it belong to?" }
+    options:
+      - { ar: "الإحساس الخارجي: حواس تقيس العالم من حول الروبوت", en: "Exteroception: senses that measure the world around the robot" }
+      - { ar: "الإحساس الذاتي: حواس تقيس الروبوت نفسه", en: "Proprioception: senses that measure the robot itself" }
+      - { ar: "ليس حساسًا؛ إنه مشغّل صغير", en: "It is not a sensor; it is a small actuator" }
+      - { ar: "ينتمي إلى العائلتين معًا في كل لحظة", en: "It belongs to both families at once" }
+    correctIndex: 1
+    explanation: { ar: "المُشفِّر يجيب عن سؤال «كم دار المفصل؟» — سؤال عن الجسد بذاته، وهو إحساس ذاتي بامتياز مثل شعورك بموضع ذراعك وأنت مغمض العينين.", en: "The encoder answers «how far did the joint turn?» — a question about the body itself, pure proprioception like feeling your arm's position with eyes closed." }
+  - id: rb-sensors-q2
+    kind: mcq
+    prompt: { ar: "أين يَعمى الليدار — أين يخفق رغم دقته؟", en: "Where is LiDAR blind — where does it fail despite its precision?" }
+    options:
+      - { ar: "في الظلام الدامس تمامًا", en: "In complete pitch darkness" }
+      - { ar: "على الأسطح العاكسة كالزجاج", en: "On reflective surfaces like glass" }
+      - { ar: "عند قياس المسافات القصيرة فقط", en: "Only when measuring short distances" }
+      - { ar: "حين يدور الروبوت بسرعة", en: "Whenever the robot turns fast" }
+    correctIndex: 1
+    explanation: { ar: "الليدار ينزعج من الأسطح العاكسة كالزجاج. أما الظلام الدامس فهو عمى الكاميرا، وخطأ يراكمه الزمن هو علة المُشفِّر والـIMU.", en: "LiDAR struggles with reflective surfaces like glass. Pitch darkness is the camera's blindness, while error piling up over time is the encoder's and IMU's ailment." }
+  - id: rb-sensors-q3
+    kind: mcq
+    prompt: { ar: "لماذا تمزج كل الروبوتات الحقيقية حزمة حساسات كاملة بدل الاعتماد على حساس أفضل؟", en: "Why do all real robots fuse a whole sensor suite instead of relying on one better sensor?" }
+    options:
+      - { ar: "لأن الحساسات المتعددة أرخص من حساس واحد جيد", en: "Because many cheap sensors cost less than one good one" }
+      - { ar: "لأن لكل حساس عمًى في مكان يغطيه الآخر — لا يوجد حساس كامل", en: "Because each sensor is blind somewhere the others cover — no sensor is complete" }
+      - { ar: "لأن البرمجية لا تستطيع قراءة أكثر من حساس واحد", en: "Because software cannot read more than one sensor" }
+      - { ar: "لأن الروبوت يحتاج حساسًا لكل مفصل على حدة", en: "Because a robot needs one sensor per joint" }
+    correctIndex: 1
+    explanation: { ar: "الوهم الأخطر هو الحساس الكامل: الليدار والزجاج، والمُشفِّر والانحراف التراكمي، والـIMU وخطأ يراكمه الزمن. الحل ليست حساسًا أفضل بل دمج الحساسات.", en: "The most dangerous illusion is the complete sensor: LiDAR versus glass, the encoder's cumulative drift, the IMU's error piling up with time. The answer is not a better sensor but sensor fusion." }
+  - id: rb-sensors-q4
+    kind: ordering
+    prompt: { ar: "رتّبوا حزمة الحساسات من الأعمق (إحساس الجسد بذاته) إلى الأبعد (إحساس العالم):", en: "Order the sensor suite from the innermost (the body's own sense) to the outermost (the world's sense):" }
+    items:
+      - { ar: "المُشفِّر: عدّاد نقرات على المفصل والعجلة", en: "The encoder: a tick counter on the joint and wheel" }
+      - { ar: "الـIMU: يقيس الميل والدوران والتسارع", en: "The IMU: measuring tilt, spin and acceleration" }
+      - { ar: "الكاميرا: تلتقط الصورة الأغنى في الحزمة", en: "The camera: capturing the richest image in the suite" }
+      - { ar: "الليدار: يقيس المسافة ويرسم المحيط", en: "LiDAR: measuring distance and mapping surroundings" }
+    explanation: { ar: "الدرس يسير من الداخل إلى الخارج: حواس الجسد أولًا (المُشفِّر والـIMU) ثم حواس العالم (الكاميرا والليدار) — لا تُستبدل حاسة بأخرى، لكل منها سؤالها.", en: "The lesson runs from the inside out: the body's senses first (encoder, IMU), then the world's senses (camera, LiDAR) — no sense replaces another; each owns its question." }
+  - id: rb-sensors-q5
+    kind: matching
+    prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
+    pairs:
+      - left: { ar: "Encoder", en: "Encoder" }
+        right: { ar: "عدّاد نقرات على المفصل أو العجلة يترجم الدوران إلى زاوية ومسافة", en: "A tick counter on the joint or wheel turning rotation into angle and distance" }
+      - left: { ar: "IMU", en: "IMU" }
+        right: { ar: "يقيس الاتجاه والتسارع فيعرف الروبوت ميله ودورانه", en: "Measures orientation and acceleration so the robot knows its tilt and spin" }
+      - left: { ar: "Camera", en: "Camera" }
+        right: { ar: "عين تلتقط أغنى صورة — أرقام صمّاء بلا برمجية تفسر بكسلاتها", en: "The eye capturing the richest image — mute numbers without software to interpret its pixels" }
+      - left: { ar: "LiDAR", en: "LiDAR" }
+        right: { ar: "حساس مسافة يرسل نبضات ضوئية — دقيق لكنه ينزعج من الأسطح العاكسة", en: "A distance sensor sending light pulses — precise, but it struggles with reflective surfaces" }
+      - left: { ar: "Sensor fusion", en: "Sensor fusion" }
+        right: { ar: "مزج الحزمة كاملة لأن لكل حساس عمًى يغطيه الآخر", en: "Blending a whole suite because each sensor is blind where the others cover" }
+    explanation: { ar: "كل حساس يجيب عن سؤال مختلف: كم دار المفصل؟ بأي اتجاه أميل؟ ما الذي أمامي؟ كم تبعد العقبة؟ — ولهذا لا يعوّض أحدها الآخر بل يكمله.", en: "Each sensor answers a different question: how far did the joint turn? which way am I tilted? what is in front? how far is the obstacle? — so none replaces another; each completes the rest." }

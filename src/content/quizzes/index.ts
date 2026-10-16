@@ -9,6 +9,7 @@ import { NETWORKING_A_QUIZZES } from "./networking-a";
 import { NETWORKING_B_QUIZZES } from "./networking-b";
 import { ROBOTICS_A_QUIZZES } from "./robotics-a";
 import { ROBOTICS_B_QUIZZES } from "./robotics-b";
+import { ROBOTICS_NEW_QUIZZES } from "./robotics-new";
 import { PYTHON_A_QUIZZES } from "./python-a";
 import { PYTHON_B_QUIZZES } from "./python-b";
 
@@ -18,6 +19,7 @@ export const ALL_QUIZ_BANKS: Record<string, QuizQuestion[]> = {
   ...NETWORKING_B_QUIZZES,
   ...ROBOTICS_A_QUIZZES,
   ...ROBOTICS_B_QUIZZES,
+  ...ROBOTICS_NEW_QUIZZES,
   ...PYTHON_A_QUIZZES,
   ...PYTHON_B_QUIZZES,
 };

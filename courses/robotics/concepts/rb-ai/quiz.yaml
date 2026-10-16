@@ -1,0 +1,57 @@
+concept: rb-ai
+questions:
+  - id: rb-ai-q1
+    kind: mcq
+    prompt: { ar: "لماذا كانت فلسفة «السيناريو الثابت» — حركات أونيميت المكتوبة سلفًا — هشّة؟", en: "Why was the fixed-script philosophy — Unimate's pre-written motions — brittle?" }
+    options:
+      - { ar: "لأنها بطيئة في التنفيذ", en: "Because it executed too slowly" }
+      - { ar: "لأن أي عالم يخرج عن السيناريو يوقف الروبوت تمامًا، وأي تغيير في المهمة يعني إعادة برمجة يدوية كاملة", en: "Because any world that leaves the script stops the robot cold, and any task change meant a full manual reprogramming" }
+      - { ar: "لأنها تحتاج إنترنت دائمًا", en: "Because it needed a permanent internet connection" }
+      - { ar: "لأن الذراع كانت صغيرة جدًا على المهام", en: "Because the arm was too small for the tasks" }
+    correctIndex: 1
+    explanation: { ar: "أونيميت عام 1961 عملت على خط جنرال موتورز بحركات مكتوبة سلفًا بلا أي تعلم — واضحة كالنظر لكنها هشّة أمام أي تغيّر.", en: "Unimate in 1961 worked a General Motors line with pre-written motions and zero learning — crystal clear but utterly brittle against any change." }
+  - id: rb-ai-q2
+    kind: mcq
+    prompt: { ar: "في التعلم المعزز، كيف تتشكل «سياسة الحركة»؟", en: "In reinforcement learning, how does the motion «policy» take shape?" }
+    options:
+      - { ar: "يكتبها مهندس سطرًا سطرًا لكل حالة", en: "An engineer writes it line by line for every case" }
+      - { ar: "تتشكل ببطء من التجربة: الشبكة تُكافأ حين تقترب من الهدف وتُعاقب حين تفشل عبر آلاف المحاولات في المحاكاة", en: "It slowly forms from experience: the network is rewarded as it nears the goal and punished when it fails, across thousands of simulated attempts" }
+      - { ar: "تنسخ حركات إنسان بالتقاط الحركة", en: "It copies a human's moves by motion capture" }
+      - { ar: "تُقرأ من دليل تشغيل المصنع", en: "It is read from the factory's operating manual" }
+    correctIndex: 1
+    explanation: { ar: "السؤال انتقل من «كيف نبرمج كل حالة؟» إلى «كيف نعلّم الروبوت أن يتدرب؟» — سياسة حركة لم يكتبها أحد بيدِه، شكّلتها المكافأة والعقاب.", en: "The question moved from «how do we program every case?» to «how do we let the robot train?» — a motion policy no one wrote by hand, shaped by reward and punishment." }
+  - id: rb-ai-q3
+    kind: mcq
+    prompt: { ar: "ماذا تستقبل نماذج الرؤية-اللغة-العمل (VLA) وماذا تُخرج؟", en: "What do Vision-Language-Action (VLA) models take in and emit?" }
+    options:
+      - { ar: "زوايا مفاصل تدخل وموضع يد يخرج", en: "Joint angles in, hand position out" }
+      - { ar: "صورة الكاميرا وأمرًا بلغة بشرية تدخل، وحركة مباشرة تخرج — روبوت واحد يفهم «أحضر الكوب الأزرق»", en: "A camera image and a human-language command in, motion directly out — one robot understanding «bring the blue cup»" }
+      - { ar: "مكافأة تدخل وسياسة تخرج", en: "Reward in, policy out" }
+      - { ar: "صورة تدخل ووصفًا نصيًا يخرج فقط", en: "An image in and a text description out only" }
+    correctIndex: 1
+    explanation: { ar: "الرؤية واللغة والحركة تجتمع في نموذج واحد بدل برنامج لكل مهمة — لكن النموذج اللغوي الضخم بلا جسد لا يقود روبوتًا، والقفزة الكبرى ما تزال في المختبرات.", en: "Vision, language and motion meet in one model instead of a program per task — but a huge language model with no body does not drive a robot, and the great leap is still in the labs." }
+  - id: rb-ai-q4
+    kind: ordering
+    prompt: { ar: "رتّبوا رحلة الذكاء في الروبوتات من 1961 إلى اليوم:", en: "Order the journey of intelligence in robots from 1961 to today:" }
+    items:
+      - { ar: "أونيميت 1961: حركات مكتوبة سلفًا على خط الإنتاج بلا أي تعلم", en: "Unimate 1961: pre-written motions on the production line, zero learning" }
+      - { ar: "الشبكة العصبية تجرب آلاف المحاولات في المحاكاة: مكافأة عند التقرب وعقاب عند الفشل", en: "A neural network tries thousands of attempts in simulation: rewarded near the goal, punished on failure" }
+      - { ar: "سياسة حركة تتشكل لم يكتبها أحد بيدِه", en: "A motion policy forms that no one wrote by hand" }
+      - { ar: "المهارة تنتقل من المحاكاة إلى الروبوت الحقيقي — من المحاكاة إلى الواقع", en: "The skill transfers from simulation to the real robot — sim-to-real" }
+      - { ar: "نموذج VLA يستقبل صورة وأمرًا لغويًا فيتحرك الروبوت مباشرة", en: "A VLA model takes an image and a language command and the robot moves directly" }
+    explanation: { ar: "المحاكاة أرخص وأسرع وأكثر أمانًا من الحديد، فصار التدريب في العوالم المزيفة ثم نقل المهارة خط الإنتاج المعتمد للجيل الجديد.", en: "Simulation is cheaper, faster and safer than metal, so training in fake worlds then transferring the skill became the accepted production line of the new generation." }
+  - id: rb-ai-q5
+    kind: matching
+    prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
+    pairs:
+      - left: { ar: "Policy", en: "Policy" }
+        right: { ar: "قاعدة الحركة التي تشكلها الشبكة بنفسها من التجربة والمكافأة", en: "The motion rule the network shapes itself from experience and reward" }
+      - left: { ar: "Reward", en: "Reward" }
+        right: { ar: "إشارة النجاح التي توجّه التعلم: تقربت؟ نقطة. اصطدمت؟ خسارة", en: "The success signal steering learning: closer? a point. crashed? a loss" }
+      - left: { ar: "Sim-to-real", en: "Sim-to-real" }
+        right: { ar: "بناء المهارة في عالم مزيف ثم نقلها إلى الروبوت الحقيقي", en: "Building the skill in a fake world, then moving it onto the real robot" }
+      - left: { ar: "VLA", en: "VLA" }
+        right: { ar: "نموذج واحد يحوّل الصورة والأمر اللغوي إلى حركة مباشرة", en: "One model mapping an image and a language command straight to motion" }
+      - left: { ar: "Foundation model", en: "Foundation model" }
+        right: { ar: "نموذج ضخم دُرّب على بيانات هائلة ثم يُكيَّف لمهام كثيرة", en: "A huge model trained on vast data, then adapted to many tasks" }
+    explanation: { ar: "تحديات الذكاء المجسّد في المؤتمرات الكبرى تدور اليوم حول النماذج الأساسية بدل خوارزمية مخصصة لكل مهمة — والروبوت الذي يفعل كل شيء ما يزال قادمًا.", en: "Embodied-AI challenges at the major conferences now center on foundation models instead of a bespoke algorithm per task — and the robot that does everything is still on its way." }

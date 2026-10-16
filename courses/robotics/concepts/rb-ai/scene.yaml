@@ -1,0 +1,8 @@
+concept: rb-ai
+archetype: timeline
+data:
+  module: robotics/rb-ai-graph
+  export: RB_AI_GRAPH
+labels:
+  module: robotics/rb-ai-labels
+  export: RB_AI_LABELS

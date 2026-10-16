@@ -1,0 +1,8 @@
+concept: rb-vision
+archetype: flow
+data:
+  module: robotics/rb-vision-graph
+  export: RB_VISION_GRAPH
+labels:
+  module: robotics/rb-vision-labels
+  export: RB_VISION_LABELS

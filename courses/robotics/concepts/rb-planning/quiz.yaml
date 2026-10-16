@@ -1,0 +1,56 @@
+concept: rb-planning
+questions:
+  - id: rb-planning-q1
+    kind: mcq
+    prompt: { ar: "ما العدّاد الذي تحمله موجة التكلفة وهي تغمر الشبكة؟", en: "What counter does the cost wavefront carry while flooding the grid?" }
+    options:
+      - { ar: "لون كل خلية", en: "Each cell's color" }
+      - { ar: "كم خطوة تحتاج كي تصل إلى هذه الخلية", en: "How many steps it takes to reach this cell" }
+      - { ar: "عدد المعوّقات المحيطة", en: "The number of surrounding obstacles" }
+      - { ar: "سرعة الروبوت الممكنة", en: "The robot's achievable speed" }
+    correctIndex: 1
+    explanation: { ar: "الموجة تقفز من كل خلية إلى جيرانها حاملة عدّادًا: كم خطوة إلى هنا؟ — والجدران تحرفها ولا توقفها إلى الأبد.", en: "The wave hops from each cell to its neighbors carrying a counter: how many steps to here? — walls bend it around; they never stop it for good." }
+  - id: rb-planning-q2
+    kind: mcq
+    prompt: { ar: "لماذا «أقصر طريق ليس دائمًا أفضل طريق»؟", en: "Why is «the shortest path not always the best path»?" }
+    options:
+      - { ar: "لأن الشبكة تكذب أحيانًا", en: "Because the grid sometimes lies" }
+      - { ar: "لأننا قد نريد الأقل دورانًا، أو الأبعد عن المعوّقات، أو الأسلم للأشخاص القريبين", en: "Because we may want the fewest turns, the most clearance from obstacles, or the safest for people nearby" }
+      - { ar: "لأن أقصر طريق أبطأ دائمًا", en: "Because the shortest path is always slower" }
+      - { ar: "لأن الهدف قد يتحرك أثناء السير", en: "Because the goal may move while driving" }
+    correctIndex: 1
+    explanation: { ar: "لكل مهمة معيارها: الموجة تجيب مؤكدًا عن «أيّها أقصر؟» لكن قواعد الاختيار الذهبية تتجاوز الطول إلى الأمان والسلاسة.", en: "Each task carries its own rule: the wave answers «which is shortest?» with certainty, but the golden rules reach beyond length to safety and smoothness." }
+  - id: rb-planning-q3
+    kind: mcq
+    prompt: { ar: "متى تختار شجرة البحث العشوائية (RRT) بدل غمر الشبكة بالموجة؟", en: "When do you pick the randomly-exploring tree (RRT) instead of flooding the grid with the wave?" }
+    options:
+      - { ar: "في المساحات الفسيحة حيث تنبت فروعها أسرع من غمر الشبكة كلها", en: "In wide-open spaces, where its branches sprout faster than flooding the whole grid" }
+      - { ar: "حين تكون الشبكة صغيرة جدًا", en: "When the grid is very small" }
+      - { ar: "حين تريد المسار الأكثر تعرجًا", en: "When you want the most zigzag path" }
+      - { ar: "حين يكون الهدف داخل خلية معوّق", en: "When the goal sits inside an obstacle cell" }
+    correctIndex: 0
+    explanation: { ar: "لكل فلسفة ذوقها: الموجة مؤكدة لكنها تغمر كل شيء، والشجرة أسرع في الفضاء الواسع لكن طريقها متعرج يحتاج صقلًا كذلك.", en: "Each philosophy has its taste: the wave is certain but floods everything; the tree is fast in large spaces but its path is crooked and needs smoothing too." }
+  - id: rb-planning-q4
+    kind: ordering
+    prompt: { ar: "رتّبوا خط تخطيط المسار بالموجة من الأرضية إلى المنحنى:", en: "Order the wave-based path-planning pipeline from floor to curve:" }
+    items:
+      - { ar: "نحوّل الأرضية إلى شبكة خلايا ونعلّم خلايا المعوّقات", en: "Turn the floor into a grid of cells and mark the obstacle cells" }
+      - { ar: "موجة التكلفة تنطلق من خلية البداية وتغمر الشبكة خلية خلية", en: "The cost wave bursts from the start cell and floods the grid cell by cell" }
+      - { ar: "لما تبلغ الموجة الهدف نقرأ المسار عكس التيار", en: "When the wave reaches the goal, read the path against the current" }
+      - { ar: "نصقل الخربشة المتعرجة فيصير منحنى انسيابيًا يليق بعجلات", en: "Smooth the jagged scribble into a flowing curve worthy of wheels" }
+    explanation: { ar: "شبكة، فموجة تحمل عدّادها حول المعوّقات، فقراءة عكس التيار، فصقل — وهكذا تصير الخريطة طريقًا يُمشى عليه.", en: "A grid, then a wave carrying its counter around the obstacles, then a read against the current, then smoothing — that is how a map becomes a walkable path." }
+  - id: rb-planning-q5
+    kind: matching
+    prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
+    pairs:
+      - left: { ar: "Grid", en: "Grid" }
+        right: { ar: "تقسيم الفضاء إلى خلايا صغيرة نعرف فيها السالك من المحجور", en: "Splitting space into small cells so we know walkable from forbidden" }
+      - left: { ar: "Wavefront", en: "Wavefront" }
+        right: { ar: "انتشار تكلفة الوصول من خلية إلى جيرانها حتى يُغمر كل الطريق", en: "Reach-cost spreading from cell to neighbors until the whole route is covered" }
+      - left: { ar: "Obstacle", en: "Obstacle" }
+        right: { ar: "خلية محرّمة توقف الموجة وتجبرها على الالتفاف حولها", en: "A forbidden cell that stops the wave and forces it to bend around" }
+      - left: { ar: "Smoothing", en: "Smoothing" }
+        right: { ar: "تحويل المسار المتعرج بين الخلايا إلى منحنى انسيابي قابل للسير", en: "Turning the zigzag between cells into a flowing, drivable curve" }
+      - left: { ar: "RRT", en: "RRT" }
+        right: { ar: "فروع تنبت نحو نقاط عشوائية كاللبلاب في الفضاء الواسع حتى تلمس الهدف", en: "Branches sprouting toward random samples like ivy in wide space until one touches the goal" }
+    explanation: { ar: "تخيلوا متاهة تُملأ بالماء من فتحة البداية: أول قطرة تصل الهدف ترسم بأثرها أقصر سلك ممكن — يبقى صقلها فقط.", en: "Picture a maze filled with water from the start opening: the first drop to reach the goal traces the shortest wire possible — only the smoothing remains." }

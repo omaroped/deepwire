@@ -1,0 +1,12 @@
+id: rb-vision
+course: robotics
+minutes: 7
+difficulty: 2
+phase: modern
+order: 1
+title:
+  ar: الرؤية الحاسوبية
+  en: Computer Vision
+tagline:
+  ar: من البكسلات إلى «أرى الكوب»
+  en: From pixels to "I see the cup"

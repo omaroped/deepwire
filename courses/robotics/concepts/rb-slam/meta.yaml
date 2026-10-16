@@ -1,0 +1,12 @@
+id: rb-slam
+course: robotics
+minutes: 8
+difficulty: 3
+phase: space
+order: 5
+title:
+  ar: الرسم مع التحديد SLAM
+  en: Mapping & SLAM
+tagline:
+  ar: يبنى الخريطة ويعرّف مكانه فيها معًا
+  en: Building the map while finding itself in it

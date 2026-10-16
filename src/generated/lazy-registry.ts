@@ -15,8 +15,6 @@ import type { Lang } from "@/lib/i18n/dictionaries";
 import { DESC_DNS } from "@/components/animations/loop-descriptions";
 import { DESC_IP_ADDRESS } from "@/components/animations/loop-descriptions";
 import { DESC_PY_VARIABLES } from "@/components/animations/loop-descriptions";
-import { DESC_RB_INDUSTRIAL } from "@/components/animations/loop-descriptions";
-import { DESC_RB_ORIGINS } from "@/components/animations/loop-descriptions";
 import { DESC_TCP_UDP } from "@/components/animations/loop-descriptions";
 import { DHCP_LOOP_LABELS } from "@/components/animations/ambient/networking/dhcp-loop-texts";
 import { FIREWALL_LOOP_LABELS } from "@/components/animations/ambient/networking/firewall-loop-texts";
@@ -39,19 +37,8 @@ import { PY_OPERATORS_LOOP_LABELS } from "@/components/animations/ambient/python
 import { PY_SETS_LOOP_LABELS } from "@/components/animations/ambient/python/py-sets-loop-texts";
 import { PY_TUPLES_LOOP_LABELS } from "@/components/animations/ambient/python/py-tuples-loop-texts";
 import { PY_TYPES_LOOP_LABELS } from "@/components/animations/ambient/python/py-types-loop-texts";
-import { RB_ARCHITECTURES_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-architectures-loop-texts";
-import { RB_COGNITION_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-cognition-loop-texts";
-import { RB_DISTRIBUTED_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-distributed-loop-texts";
-import { RB_LAWS_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-laws-loop-texts";
 import { RB_LOCALIZATION_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-localization-loop-texts";
-import { RB_MIDDLEWARE_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-middleware-loop-texts";
-import { RB_PERCEPTION_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-perception-loop-texts";
-import { RB_QUESTIONS_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-questions-loop-texts";
-import { RB_SCALING_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-scaling-loop-texts";
 import { RB_SEE_THINK_ACT_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-see-think-act-loop-texts";
-import { RB_SERVICE_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-service-loop-texts";
-import { RB_TIMELINE_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-timeline-loop-texts";
-import { RB_TRANSPARENCY_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-transparency-loop-texts";
 import { ROUTER_SWITCH_LOOP_LABELS } from "@/components/animations/ambient/networking/router-switch-loop-texts";
 import { SUBNETTING_LOOP_LABELS } from "@/components/animations/ambient/networking/subnetting-loop-texts";
 import { TLS_LOOP_LABELS } from "@/components/animations/ambient/networking/tls-loop-texts";
@@ -73,21 +60,21 @@ export const GENERATED_GUIDED_LOADERS: Record<string, GuidedLoader> = {
 "tls": GL(() => Promise.all([import("@/components/animations/networking/tls-scene"), import("@/components/animations/networking/tls-labels")]).then(([s, l]) => ({ Scene: s.TlsScene, labels: l.TLS_SCENE_LABELS }))),
 "firewall": GL(() => Promise.all([import("@/components/animations/networking/firewall-scene"), import("@/components/animations/networking/firewall-labels")]).then(([s, l]) => ({ Scene: s.FirewallScene, labels: l.FIREWALL_SCENE_LABELS }))),
 "vpn": GL(() => Promise.all([import("@/components/animations/networking/vpn-scene"), import("@/components/animations/networking/vpn-labels")]).then(([s, l]) => ({ Scene: s.VpnScene, labels: l.VPN_SCENE_LABELS }))),
-"rb-origins": GL(() => Promise.all([import("@/components/animations/robotics/rb-origins-scene"), import("@/components/animations/robotics/rb-origins-labels")]).then(([s, l]) => ({ Scene: s.RbOriginsScene, labels: l.RB_ORIGINS_SCENE_LABELS }))),
-"rb-laws": GL(() => Promise.all([import("@/components/animations/robotics/rb-laws-scene"), import("@/components/animations/robotics/rb-laws-labels")]).then(([s, l]) => ({ Scene: s.RbLawsScene, labels: l.RB_LAWS_SCENE_LABELS }))),
-"rb-industrial": GL(() => Promise.all([import("@/components/animations/robotics/rb-industrial-scene"), import("@/components/animations/robotics/rb-industrial-labels")]).then(([s, l]) => ({ Scene: s.RbIndustrialScene, labels: l.RB_INDUSTRIAL_SCENE_LABELS }))),
-"rb-timeline": GL(() => Promise.all([import("@/components/animations/robotics/rb-timeline-scene"), import("@/components/animations/robotics/rb-timeline-labels")]).then(([s, l]) => ({ Scene: s.RbTimelineScene, labels: l.RB_TIMELINE_SCENE_LABELS }))),
-"rb-service": GL(() => Promise.all([import("@/components/animations/robotics/rb-service-scene"), import("@/components/animations/robotics/rb-service-labels")]).then(([s, l]) => ({ Scene: s.RbServiceScene, labels: l.RB_SERVICE_SCENE_LABELS }))),
-"rb-questions": GL(() => Promise.all([import("@/components/animations/robotics/rb-questions-scene"), import("@/components/animations/robotics/rb-questions-labels")]).then(([s, l]) => ({ Scene: s.RbQuestionsScene, labels: l.RB_QUESTIONS_SCENE_LABELS }))),
 "rb-see-think-act": GL(() => Promise.all([import("@/components/animations/robotics/rb-see-think-act-scene"), import("@/components/animations/robotics/rb-see-think-act-labels")]).then(([s, l]) => ({ Scene: s.RbSeeThinkActScene, labels: l.RB_SEE_THINK_ACT_SCENE_LABELS }))),
-"rb-perception": GL(() => Promise.all([import("@/components/animations/robotics/rb-perception-scene"), import("@/components/animations/robotics/rb-perception-labels")]).then(([s, l]) => ({ Scene: s.RbPerceptionScene, labels: l.RB_PERCEPTION_SCENE_LABELS }))),
+"rb-actuators": GL(() => Promise.all([import("@/components/animations/archetypes/compare"), import("@/components/animations/robotics/rb-actuators-graph"), import("@/components/animations/robotics/rb-actuators-labels")]).then(([a, d, l]) => ({ Scene: a.makeCompareScene(d.RB_ACTUATORS_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · COMPARE" }), labels: l.RB_ACTUATORS_LABELS }))),
+"rb-sensors": GL(() => Promise.all([import("@/components/animations/archetypes/anatomy"), import("@/components/animations/robotics/rb-sensors-graph"), import("@/components/animations/robotics/rb-sensors-labels")]).then(([a, d, l]) => ({ Scene: a.makeAnatomyScene(d.RB_SENSORS_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · ANATOMY" }), labels: l.RB_SENSORS_LABELS }))),
+"rb-pid": GL(() => Promise.all([import("@/components/animations/archetypes/flow"), import("@/components/animations/robotics/rb-pid-graph"), import("@/components/animations/robotics/rb-pid-labels")]).then(([a, d, l]) => ({ Scene: a.makeFlowScene(d.RB_PID_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · FLOW" }), labels: l.RB_PID_LABELS }))),
+"rb-fsm": GL(() => Promise.all([import("@/components/animations/archetypes/state-machine"), import("@/components/animations/robotics/rb-fsm-graph"), import("@/components/animations/robotics/rb-fsm-labels")]).then(([a, d, l]) => ({ Scene: a.makeStateMachineScene(d.RB_FSM_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · STATE-MACHINE" }), labels: l.RB_FSM_LABELS }))),
+"rb-frames": GL(() => Promise.all([import("@/components/animations/archetypes/map"), import("@/components/animations/robotics/rb-frames-graph"), import("@/components/animations/robotics/rb-frames-labels")]).then(([a, d, l]) => ({ Scene: a.makeMapScene(d.RB_FRAMES_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · MAP" }), labels: l.RB_FRAMES_LABELS }))),
+"rb-kinematics": GL(() => Promise.all([import("@/components/animations/archetypes/anatomy"), import("@/components/animations/robotics/rb-kinematics-graph"), import("@/components/animations/robotics/rb-kinematics-labels")]).then(([a, d, l]) => ({ Scene: a.makeAnatomyScene(d.RB_KINEMATICS_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · ANATOMY" }), labels: l.RB_KINEMATICS_LABELS }))),
+"rb-ik": GL(() => Promise.all([import("@/components/animations/archetypes/sequence"), import("@/components/animations/robotics/rb-ik-graph"), import("@/components/animations/robotics/rb-ik-labels")]).then(([a, d, l]) => ({ Scene: a.makeSequenceScene(d.RB_IK_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · SEQUENCE" }), labels: l.RB_IK_LABELS }))),
 "rb-localization": GL(() => Promise.all([import("@/components/animations/robotics/rb-localization-scene"), import("@/components/animations/robotics/rb-localization-labels")]).then(([s, l]) => ({ Scene: s.RbLocalizationScene, labels: l.RB_LOCALIZATION_SCENE_LABELS }))),
-"rb-cognition": GL(() => Promise.all([import("@/components/animations/robotics/rb-cognition-scene"), import("@/components/animations/robotics/rb-cognition-labels")]).then(([s, l]) => ({ Scene: s.RbCognitionScene, labels: l.RB_COGNITION_SCENE_LABELS }))),
-"rb-middleware": GL(() => Promise.all([import("@/components/animations/robotics/rb-middleware-scene"), import("@/components/animations/robotics/rb-middleware-labels")]).then(([s, l]) => ({ Scene: s.RbMiddlewareScene, labels: l.RB_MIDDLEWARE_SCENE_LABELS }))),
-"rb-distributed": GL(() => Promise.all([import("@/components/animations/robotics/rb-distributed-scene"), import("@/components/animations/robotics/rb-distributed-labels")]).then(([s, l]) => ({ Scene: s.RbDistributedScene, labels: l.RB_DISTRIBUTED_SCENE_LABELS }))),
-"rb-transparency": GL(() => Promise.all([import("@/components/animations/robotics/rb-transparency-scene"), import("@/components/animations/robotics/rb-transparency-labels")]).then(([s, l]) => ({ Scene: s.RbTransparencyScene, labels: l.RB_TRANSPARENCY_SCENE_LABELS }))),
-"rb-scaling": GL(() => Promise.all([import("@/components/animations/robotics/rb-scaling-scene"), import("@/components/animations/robotics/rb-scaling-labels")]).then(([s, l]) => ({ Scene: s.RbScalingScene, labels: l.RB_SCALING_SCENE_LABELS }))),
-"rb-architectures": GL(() => Promise.all([import("@/components/animations/robotics/rb-architectures-scene"), import("@/components/animations/robotics/rb-architectures-labels")]).then(([s, l]) => ({ Scene: s.RbArchitecturesScene, labels: l.RB_ARCHITECTURES_SCENE_LABELS }))),
+"rb-slam": GL(() => Promise.all([import("@/components/animations/archetypes/map"), import("@/components/animations/robotics/rb-slam-graph"), import("@/components/animations/robotics/rb-slam-labels")]).then(([a, d, l]) => ({ Scene: a.makeMapScene(d.RB_SLAM_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · MAP" }), labels: l.RB_SLAM_LABELS }))),
+"rb-planning": GL(() => Promise.all([import("@/components/animations/archetypes/map"), import("@/components/animations/robotics/rb-planning-graph"), import("@/components/animations/robotics/rb-planning-labels")]).then(([a, d, l]) => ({ Scene: a.makeMapScene(d.RB_PLANNING_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · MAP" }), labels: l.RB_PLANNING_LABELS }))),
+"rb-vision": GL(() => Promise.all([import("@/components/animations/archetypes/flow"), import("@/components/animations/robotics/rb-vision-graph"), import("@/components/animations/robotics/rb-vision-labels")]).then(([a, d, l]) => ({ Scene: a.makeFlowScene(d.RB_VISION_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · FLOW" }), labels: l.RB_VISION_LABELS }))),
+"rb-ros": GL(() => Promise.all([import("@/components/animations/archetypes/flow"), import("@/components/animations/robotics/rb-ros-graph"), import("@/components/animations/robotics/rb-ros-labels")]).then(([a, d, l]) => ({ Scene: a.makeFlowScene(d.RB_ROS_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · FLOW" }), labels: l.RB_ROS_LABELS }))),
+"rb-ai": GL(() => Promise.all([import("@/components/animations/archetypes/timeline"), import("@/components/animations/robotics/rb-ai-graph"), import("@/components/animations/robotics/rb-ai-labels")]).then(([a, d, l]) => ({ Scene: a.makeTimelineScene(d.RB_AI_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · TIMELINE" }), labels: l.RB_AI_LABELS }))),
+"rb-safety": GL(() => Promise.all([import("@/components/animations/archetypes/compare"), import("@/components/animations/robotics/rb-safety-graph"), import("@/components/animations/robotics/rb-safety-labels")]).then(([a, d, l]) => ({ Scene: a.makeCompareScene(d.RB_SAFETY_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · COMPARE" }), labels: l.RB_SAFETY_LABELS }))),
 "py-variables": GL(() => import("@/components/animations/python/py-variables-scene").then((m) => ({ Scene: m.PyVariablesScene, labels: m.PY_VARIABLES_SCENE_LABELS }))),
 "py-types": GL(() => Promise.all([import("@/components/animations/python/py-types-scene"), import("@/components/animations/python/py-types-labels")]).then(([s, l]) => ({ Scene: s.PyTypesScene, labels: l.PY_TYPES_SCENE_LABELS }))),
 "py-operators": GL(() => Promise.all([import("@/components/animations/python/py-operators-scene"), import("@/components/animations/python/py-operators-labels")]).then(([s, l]) => ({ Scene: s.PyOperatorsScene, labels: l.PY_OPERATORS_SCENE_LABELS }))),
@@ -120,21 +107,8 @@ export const GENERATED_AMBIENT_LOADERS: Record<string, AmbientLoader> = {
 "tls": AL(() => import("@/components/animations/ambient/networking/tls-loop").then((m) => ({ Loop: m.TlsLoop, desc: TLS_LOOP_LABELS }))),
 "firewall": AL(() => import("@/components/animations/ambient/networking/firewall-loop").then((m) => ({ Loop: m.FirewallLoop, desc: FIREWALL_LOOP_LABELS }))),
 "vpn": AL(() => import("@/components/animations/ambient/networking/vpn-loop").then((m) => ({ Loop: m.VpnLoop, desc: VPN_LOOP_LABELS }))),
-"rb-origins": AL(() => import("@/components/animations/ambient/robotics/rb-origins-loop").then((m) => ({ Loop: m.RbOriginsLoop, desc: DESC_RB_ORIGINS }))),
-"rb-laws": AL(() => import("@/components/animations/ambient/robotics/rb-laws-loop").then((m) => ({ Loop: m.RbLawsLoop, desc: RB_LAWS_LOOP_LABELS }))),
-"rb-industrial": AL(() => import("@/components/animations/ambient/robotics/rb-industrial-loop").then((m) => ({ Loop: m.RbIndustrialLoop, desc: DESC_RB_INDUSTRIAL }))),
-"rb-timeline": AL(() => import("@/components/animations/ambient/robotics/rb-timeline-loop").then((m) => ({ Loop: m.RbTimelineLoop, desc: RB_TIMELINE_LOOP_LABELS }))),
-"rb-service": AL(() => import("@/components/animations/ambient/robotics/rb-service-loop").then((m) => ({ Loop: m.RbServiceLoop, desc: RB_SERVICE_LOOP_LABELS }))),
-"rb-questions": AL(() => import("@/components/animations/ambient/robotics/rb-questions-loop").then((m) => ({ Loop: m.RbQuestionsLoop, desc: RB_QUESTIONS_LOOP_LABELS }))),
 "rb-see-think-act": AL(() => import("@/components/animations/ambient/robotics/rb-see-think-act-loop").then((m) => ({ Loop: m.RbSeeThinkActLoop, desc: RB_SEE_THINK_ACT_LOOP_LABELS }))),
-"rb-perception": AL(() => import("@/components/animations/ambient/robotics/rb-perception-loop").then((m) => ({ Loop: m.RbPerceptionLoop, desc: RB_PERCEPTION_LOOP_LABELS }))),
 "rb-localization": AL(() => import("@/components/animations/ambient/robotics/rb-localization-loop").then((m) => ({ Loop: m.RbLocalizationLoop, desc: RB_LOCALIZATION_LOOP_LABELS }))),
-"rb-cognition": AL(() => import("@/components/animations/ambient/robotics/rb-cognition-loop").then((m) => ({ Loop: m.RbCognitionLoop, desc: RB_COGNITION_LOOP_LABELS }))),
-"rb-middleware": AL(() => import("@/components/animations/ambient/robotics/rb-middleware-loop").then((m) => ({ Loop: m.RbMiddlewareLoop, desc: RB_MIDDLEWARE_LOOP_LABELS }))),
-"rb-distributed": AL(() => import("@/components/animations/ambient/robotics/rb-distributed-loop").then((m) => ({ Loop: m.RbDistributedLoop, desc: RB_DISTRIBUTED_LOOP_LABELS }))),
-"rb-transparency": AL(() => import("@/components/animations/ambient/robotics/rb-transparency-loop").then((m) => ({ Loop: m.RbTransparencyLoop, desc: RB_TRANSPARENCY_LOOP_LABELS }))),
-"rb-scaling": AL(() => import("@/components/animations/ambient/robotics/rb-scaling-loop").then((m) => ({ Loop: m.RbScalingLoop, desc: RB_SCALING_LOOP_LABELS }))),
-"rb-architectures": AL(() => import("@/components/animations/ambient/robotics/rb-architectures-loop").then((m) => ({ Loop: m.RbArchitecturesLoop, desc: RB_ARCHITECTURES_LOOP_LABELS }))),
 "py-variables": AL(() => import("@/components/animations/ambient/python/py-variables-loop").then((m) => ({ Loop: m.PyVariablesLoop, desc: DESC_PY_VARIABLES }))),
 "py-types": AL(() => import("@/components/animations/ambient/python/py-types-loop").then((m) => ({ Loop: m.PyTypesLoop, desc: PY_TYPES_LOOP_LABELS }))),
 "py-operators": AL(() => import("@/components/animations/ambient/python/py-operators-loop").then((m) => ({ Loop: m.PyOperatorsLoop, desc: PY_OPERATORS_LOOP_LABELS }))),
@@ -169,21 +143,21 @@ export const GENERATED_CONTENT_LOADERS: Record<string, ContentLoader> = {
   "tls": () => import("./content/tls").then((m) => m.tls),
   "firewall": () => import("./content/firewall").then((m) => m.firewall),
   "vpn": () => import("./content/vpn").then((m) => m.vpn),
-  "rb-origins": () => import("./content/rb-origins").then((m) => m.rbOrigins),
-  "rb-laws": () => import("./content/rb-laws").then((m) => m.rbLaws),
-  "rb-industrial": () => import("./content/rb-industrial").then((m) => m.rbIndustrial),
-  "rb-timeline": () => import("./content/rb-timeline").then((m) => m.rbTimeline),
-  "rb-service": () => import("./content/rb-service").then((m) => m.rbService),
-  "rb-questions": () => import("./content/rb-questions").then((m) => m.rbQuestions),
   "rb-see-think-act": () => import("./content/rb-see-think-act").then((m) => m.rbSeeThinkAct),
-  "rb-perception": () => import("./content/rb-perception").then((m) => m.rbPerception),
+  "rb-actuators": () => import("./content/rb-actuators").then((m) => m.rbActuators),
+  "rb-sensors": () => import("./content/rb-sensors").then((m) => m.rbSensors),
+  "rb-pid": () => import("./content/rb-pid").then((m) => m.rbPid),
+  "rb-fsm": () => import("./content/rb-fsm").then((m) => m.rbFsm),
+  "rb-frames": () => import("./content/rb-frames").then((m) => m.rbFrames),
+  "rb-kinematics": () => import("./content/rb-kinematics").then((m) => m.rbKinematics),
+  "rb-ik": () => import("./content/rb-ik").then((m) => m.rbIk),
   "rb-localization": () => import("./content/rb-localization").then((m) => m.rbLocalization),
-  "rb-cognition": () => import("./content/rb-cognition").then((m) => m.rbCognition),
-  "rb-middleware": () => import("./content/rb-middleware").then((m) => m.rbMiddleware),
-  "rb-distributed": () => import("./content/rb-distributed").then((m) => m.rbDistributed),
-  "rb-transparency": () => import("./content/rb-transparency").then((m) => m.rbTransparency),
-  "rb-scaling": () => import("./content/rb-scaling").then((m) => m.rbScaling),
-  "rb-architectures": () => import("./content/rb-architectures").then((m) => m.rbArchitectures),
+  "rb-slam": () => import("./content/rb-slam").then((m) => m.rbSlam),
+  "rb-planning": () => import("./content/rb-planning").then((m) => m.rbPlanning),
+  "rb-vision": () => import("./content/rb-vision").then((m) => m.rbVision),
+  "rb-ros": () => import("./content/rb-ros").then((m) => m.rbRos),
+  "rb-ai": () => import("./content/rb-ai").then((m) => m.rbAi),
+  "rb-safety": () => import("./content/rb-safety").then((m) => m.rbSafety),
   "py-variables": () => import("./content/py-variables").then((m) => m.pyVariables),
   "py-types": () => import("./content/py-types").then((m) => m.pyTypes),
   "py-operators": () => import("./content/py-operators").then((m) => m.pyOperators),

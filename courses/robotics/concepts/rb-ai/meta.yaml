@@ -1,0 +1,12 @@
+id: rb-ai
+course: robotics
+minutes: 8
+difficulty: 3
+phase: modern
+order: 3
+title:
+  ar: الذكاء الاصطناعي في الروبوتات
+  en: AI in Robotics
+tagline:
+  ar: من التعلم المعزز إلى نماذج الرؤية-اللغة-العمل
+  en: From reinforcement learning to VLA models

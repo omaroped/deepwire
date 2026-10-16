@@ -1,0 +1,12 @@
+id: rb-fsm
+course: robotics
+minutes: 6
+difficulty: 2
+phase: machine
+order: 5
+title:
+  ar: آلات الحالة والسلوك
+  en: State Machines & Behavior
+tagline:
+  ar: عقل بسيط يقرر ماذا يفعل الآن
+  en: A simple mind deciding what to do now

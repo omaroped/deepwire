@@ -18,8 +18,6 @@ interface CourseFallback {
 import { DESC_DNS } from "@/components/animations/loop-descriptions";
 import { DESC_IP_ADDRESS } from "@/components/animations/loop-descriptions";
 import { DESC_PY_VARIABLES } from "@/components/animations/loop-descriptions";
-import { DESC_RB_INDUSTRIAL } from "@/components/animations/loop-descriptions";
-import { DESC_RB_ORIGINS } from "@/components/animations/loop-descriptions";
 import { DESC_TCP_UDP } from "@/components/animations/loop-descriptions";
 import { DHCP_LOOP_LABELS } from "@/components/animations/ambient/networking/dhcp-loop-texts";
 import { DHCP_SCENE_LABELS } from "@/components/animations/networking/dhcp-labels";
@@ -113,66 +111,42 @@ import { PyTypesLoop } from "@/components/animations/ambient/python/py-types-loo
 import { PyTypesScene } from "@/components/animations/python/py-types-scene";
 import { PyVariablesLoop } from "@/components/animations/ambient/python/py-variables-loop";
 import { PyVariablesScene, PY_VARIABLES_SCENE_LABELS } from "@/components/animations/python/py-variables-scene";
-import { RB_ARCHITECTURES_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-architectures-loop-texts";
-import { RB_ARCHITECTURES_SCENE_LABELS } from "@/components/animations/robotics/rb-architectures-labels";
-import { RB_COGNITION_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-cognition-loop-texts";
-import { RB_COGNITION_SCENE_LABELS } from "@/components/animations/robotics/rb-cognition-labels";
-import { RB_DISTRIBUTED_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-distributed-loop-texts";
-import { RB_DISTRIBUTED_SCENE_LABELS } from "@/components/animations/robotics/rb-distributed-labels";
-import { RB_INDUSTRIAL_SCENE_LABELS } from "@/components/animations/robotics/rb-industrial-labels";
-import { RB_LAWS_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-laws-loop-texts";
-import { RB_LAWS_SCENE_LABELS } from "@/components/animations/robotics/rb-laws-labels";
+import { RB_ACTUATORS_GRAPH } from "@/components/animations/robotics/rb-actuators-graph";
+import { RB_ACTUATORS_LABELS } from "@/components/animations/robotics/rb-actuators-labels";
+import { RB_AI_GRAPH } from "@/components/animations/robotics/rb-ai-graph";
+import { RB_AI_LABELS } from "@/components/animations/robotics/rb-ai-labels";
+import { RB_FRAMES_GRAPH } from "@/components/animations/robotics/rb-frames-graph";
+import { RB_FRAMES_LABELS } from "@/components/animations/robotics/rb-frames-labels";
+import { RB_FSM_GRAPH } from "@/components/animations/robotics/rb-fsm-graph";
+import { RB_FSM_LABELS } from "@/components/animations/robotics/rb-fsm-labels";
+import { RB_IK_GRAPH } from "@/components/animations/robotics/rb-ik-graph";
+import { RB_IK_LABELS } from "@/components/animations/robotics/rb-ik-labels";
+import { RB_KINEMATICS_GRAPH } from "@/components/animations/robotics/rb-kinematics-graph";
+import { RB_KINEMATICS_LABELS } from "@/components/animations/robotics/rb-kinematics-labels";
 import { RB_LOCALIZATION_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-localization-loop-texts";
 import { RB_LOCALIZATION_SCENE_LABELS } from "@/components/animations/robotics/rb-localization-labels";
-import { RB_MIDDLEWARE_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-middleware-loop-texts";
-import { RB_MIDDLEWARE_SCENE_LABELS } from "@/components/animations/robotics/rb-middleware-labels";
-import { RB_ORIGINS_SCENE_LABELS } from "@/components/animations/robotics/rb-origins-labels";
-import { RB_PERCEPTION_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-perception-loop-texts";
-import { RB_PERCEPTION_SCENE_LABELS } from "@/components/animations/robotics/rb-perception-labels";
-import { RB_QUESTIONS_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-questions-loop-texts";
-import { RB_QUESTIONS_SCENE_LABELS } from "@/components/animations/robotics/rb-questions-labels";
-import { RB_SCALING_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-scaling-loop-texts";
-import { RB_SCALING_SCENE_LABELS } from "@/components/animations/robotics/rb-scaling-labels";
+import { RB_PID_GRAPH } from "@/components/animations/robotics/rb-pid-graph";
+import { RB_PID_LABELS } from "@/components/animations/robotics/rb-pid-labels";
+import { RB_PLANNING_GRAPH } from "@/components/animations/robotics/rb-planning-graph";
+import { RB_PLANNING_LABELS } from "@/components/animations/robotics/rb-planning-labels";
+import { RB_ROS_GRAPH } from "@/components/animations/robotics/rb-ros-graph";
+import { RB_ROS_LABELS } from "@/components/animations/robotics/rb-ros-labels";
+import { RB_SAFETY_GRAPH } from "@/components/animations/robotics/rb-safety-graph";
+import { RB_SAFETY_LABELS } from "@/components/animations/robotics/rb-safety-labels";
 import { RB_SEE_THINK_ACT_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-see-think-act-loop-texts";
 import { RB_SEE_THINK_ACT_SCENE_LABELS } from "@/components/animations/robotics/rb-see-think-act-labels";
-import { RB_SERVICE_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-service-loop-texts";
-import { RB_SERVICE_SCENE_LABELS } from "@/components/animations/robotics/rb-service-labels";
-import { RB_TIMELINE_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-timeline-loop-texts";
-import { RB_TIMELINE_SCENE_LABELS } from "@/components/animations/robotics/rb-timeline-labels";
-import { RB_TRANSPARENCY_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-transparency-loop-texts";
-import { RB_TRANSPARENCY_SCENE_LABELS } from "@/components/animations/robotics/rb-transparency-labels";
+import { RB_SENSORS_GRAPH } from "@/components/animations/robotics/rb-sensors-graph";
+import { RB_SENSORS_LABELS } from "@/components/animations/robotics/rb-sensors-labels";
+import { RB_SLAM_GRAPH } from "@/components/animations/robotics/rb-slam-graph";
+import { RB_SLAM_LABELS } from "@/components/animations/robotics/rb-slam-labels";
+import { RB_VISION_GRAPH } from "@/components/animations/robotics/rb-vision-graph";
+import { RB_VISION_LABELS } from "@/components/animations/robotics/rb-vision-labels";
 import { ROUTER_SWITCH_LOOP_LABELS } from "@/components/animations/ambient/networking/router-switch-loop-texts";
 import { ROUTER_SWITCH_SCENE_LABELS } from "@/components/animations/networking/router-switch-labels";
-import { RbArchitecturesLoop } from "@/components/animations/ambient/robotics/rb-architectures-loop";
-import { RbArchitecturesScene } from "@/components/animations/robotics/rb-architectures-scene";
-import { RbCognitionLoop } from "@/components/animations/ambient/robotics/rb-cognition-loop";
-import { RbCognitionScene } from "@/components/animations/robotics/rb-cognition-scene";
-import { RbDistributedLoop } from "@/components/animations/ambient/robotics/rb-distributed-loop";
-import { RbDistributedScene } from "@/components/animations/robotics/rb-distributed-scene";
-import { RbIndustrialLoop } from "@/components/animations/ambient/robotics/rb-industrial-loop";
-import { RbIndustrialScene } from "@/components/animations/robotics/rb-industrial-scene";
-import { RbLawsLoop } from "@/components/animations/ambient/robotics/rb-laws-loop";
-import { RbLawsScene } from "@/components/animations/robotics/rb-laws-scene";
 import { RbLocalizationLoop } from "@/components/animations/ambient/robotics/rb-localization-loop";
 import { RbLocalizationScene } from "@/components/animations/robotics/rb-localization-scene";
-import { RbMiddlewareLoop } from "@/components/animations/ambient/robotics/rb-middleware-loop";
-import { RbMiddlewareScene } from "@/components/animations/robotics/rb-middleware-scene";
-import { RbOriginsLoop } from "@/components/animations/ambient/robotics/rb-origins-loop";
-import { RbOriginsScene } from "@/components/animations/robotics/rb-origins-scene";
-import { RbPerceptionLoop } from "@/components/animations/ambient/robotics/rb-perception-loop";
-import { RbPerceptionScene } from "@/components/animations/robotics/rb-perception-scene";
-import { RbQuestionsLoop } from "@/components/animations/ambient/robotics/rb-questions-loop";
-import { RbQuestionsScene } from "@/components/animations/robotics/rb-questions-scene";
-import { RbScalingLoop } from "@/components/animations/ambient/robotics/rb-scaling-loop";
-import { RbScalingScene } from "@/components/animations/robotics/rb-scaling-scene";
 import { RbSeeThinkActLoop } from "@/components/animations/ambient/robotics/rb-see-think-act-loop";
 import { RbSeeThinkActScene } from "@/components/animations/robotics/rb-see-think-act-scene";
-import { RbServiceLoop } from "@/components/animations/ambient/robotics/rb-service-loop";
-import { RbServiceScene } from "@/components/animations/robotics/rb-service-scene";
-import { RbTimelineLoop } from "@/components/animations/ambient/robotics/rb-timeline-loop";
-import { RbTimelineScene } from "@/components/animations/robotics/rb-timeline-scene";
-import { RbTransparencyLoop } from "@/components/animations/ambient/robotics/rb-transparency-loop";
-import { RbTransparencyScene } from "@/components/animations/robotics/rb-transparency-scene";
 import { RouterSwitchLoop } from "@/components/animations/ambient/networking/router-switch-loop";
 import { RouterSwitchScene } from "@/components/animations/networking/router-switch-scene";
 import { SUBNETTING_LOOP_LABELS } from "@/components/animations/ambient/networking/subnetting-loop-texts";
@@ -196,6 +170,13 @@ import { firewall } from "./content/firewall";
 import { httpHttps } from "./content/http-https";
 import { ipAddress } from "./content/ip-address";
 import { macAddress } from "./content/mac-address";
+import { makeAnatomyScene } from "@/components/animations/archetypes/anatomy";
+import { makeCompareScene } from "@/components/animations/archetypes/compare";
+import { makeFlowScene } from "@/components/animations/archetypes/flow";
+import { makeMapScene } from "@/components/animations/archetypes/map";
+import { makeSequenceScene } from "@/components/animations/archetypes/sequence";
+import { makeStateMachineScene } from "@/components/animations/archetypes/state-machine";
+import { makeTimelineScene } from "@/components/animations/archetypes/timeline";
 import { nat } from "./content/nat";
 import { osi } from "./content/osi";
 import { packets } from "./content/packets";
@@ -215,21 +196,21 @@ import { pySets } from "./content/py-sets";
 import { pyTuples } from "./content/py-tuples";
 import { pyTypes } from "./content/py-types";
 import { pyVariables } from "./content/py-variables";
-import { rbArchitectures } from "./content/rb-architectures";
-import { rbCognition } from "./content/rb-cognition";
-import { rbDistributed } from "./content/rb-distributed";
-import { rbIndustrial } from "./content/rb-industrial";
-import { rbLaws } from "./content/rb-laws";
+import { rbActuators } from "./content/rb-actuators";
+import { rbAi } from "./content/rb-ai";
+import { rbFrames } from "./content/rb-frames";
+import { rbFsm } from "./content/rb-fsm";
+import { rbIk } from "./content/rb-ik";
+import { rbKinematics } from "./content/rb-kinematics";
 import { rbLocalization } from "./content/rb-localization";
-import { rbMiddleware } from "./content/rb-middleware";
-import { rbOrigins } from "./content/rb-origins";
-import { rbPerception } from "./content/rb-perception";
-import { rbQuestions } from "./content/rb-questions";
-import { rbScaling } from "./content/rb-scaling";
+import { rbPid } from "./content/rb-pid";
+import { rbPlanning } from "./content/rb-planning";
+import { rbRos } from "./content/rb-ros";
+import { rbSafety } from "./content/rb-safety";
 import { rbSeeThinkAct } from "./content/rb-see-think-act";
-import { rbService } from "./content/rb-service";
-import { rbTimeline } from "./content/rb-timeline";
-import { rbTransparency } from "./content/rb-transparency";
+import { rbSensors } from "./content/rb-sensors";
+import { rbSlam } from "./content/rb-slam";
+import { rbVision } from "./content/rb-vision";
 import { routerSwitch } from "./content/router-switch";
 import { subnetting } from "./content/subnetting";
 import { tcpUdp } from "./content/tcp-udp";
@@ -252,21 +233,21 @@ export const SCENE_REGISTRY: Record<string, GuidedSceneEntry> = {
   "tls": guided(TlsScene, TLS_SCENE_LABELS),
   "firewall": guided(FirewallScene, FIREWALL_SCENE_LABELS),
   "vpn": guided(VpnScene, VPN_SCENE_LABELS),
-  "rb-origins": guided(RbOriginsScene, RB_ORIGINS_SCENE_LABELS),
-  "rb-laws": guided(RbLawsScene, RB_LAWS_SCENE_LABELS),
-  "rb-industrial": guided(RbIndustrialScene, RB_INDUSTRIAL_SCENE_LABELS),
-  "rb-timeline": guided(RbTimelineScene, RB_TIMELINE_SCENE_LABELS),
-  "rb-service": guided(RbServiceScene, RB_SERVICE_SCENE_LABELS),
-  "rb-questions": guided(RbQuestionsScene, RB_QUESTIONS_SCENE_LABELS),
   "rb-see-think-act": guided(RbSeeThinkActScene, RB_SEE_THINK_ACT_SCENE_LABELS),
-  "rb-perception": guided(RbPerceptionScene, RB_PERCEPTION_SCENE_LABELS),
+  "rb-actuators": guided(makeCompareScene(RB_ACTUATORS_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · COMPARE" }), RB_ACTUATORS_LABELS),
+  "rb-sensors": guided(makeAnatomyScene(RB_SENSORS_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · ANATOMY" }), RB_SENSORS_LABELS),
+  "rb-pid": guided(makeFlowScene(RB_PID_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · FLOW" }), RB_PID_LABELS),
+  "rb-fsm": guided(makeStateMachineScene(RB_FSM_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · STATE-MACHINE" }), RB_FSM_LABELS),
+  "rb-frames": guided(makeMapScene(RB_FRAMES_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · MAP" }), RB_FRAMES_LABELS),
+  "rb-kinematics": guided(makeAnatomyScene(RB_KINEMATICS_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · ANATOMY" }), RB_KINEMATICS_LABELS),
+  "rb-ik": guided(makeSequenceScene(RB_IK_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · SEQUENCE" }), RB_IK_LABELS),
   "rb-localization": guided(RbLocalizationScene, RB_LOCALIZATION_SCENE_LABELS),
-  "rb-cognition": guided(RbCognitionScene, RB_COGNITION_SCENE_LABELS),
-  "rb-middleware": guided(RbMiddlewareScene, RB_MIDDLEWARE_SCENE_LABELS),
-  "rb-distributed": guided(RbDistributedScene, RB_DISTRIBUTED_SCENE_LABELS),
-  "rb-transparency": guided(RbTransparencyScene, RB_TRANSPARENCY_SCENE_LABELS),
-  "rb-scaling": guided(RbScalingScene, RB_SCALING_SCENE_LABELS),
-  "rb-architectures": guided(RbArchitecturesScene, RB_ARCHITECTURES_SCENE_LABELS),
+  "rb-slam": guided(makeMapScene(RB_SLAM_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · MAP" }), RB_SLAM_LABELS),
+  "rb-planning": guided(makeMapScene(RB_PLANNING_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · MAP" }), RB_PLANNING_LABELS),
+  "rb-vision": guided(makeFlowScene(RB_VISION_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · FLOW" }), RB_VISION_LABELS),
+  "rb-ros": guided(makeFlowScene(RB_ROS_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · FLOW" }), RB_ROS_LABELS),
+  "rb-ai": guided(makeTimelineScene(RB_AI_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · TIMELINE" }), RB_AI_LABELS),
+  "rb-safety": guided(makeCompareScene(RB_SAFETY_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · COMPARE" }), RB_SAFETY_LABELS),
   "py-variables": guided(PyVariablesScene, PY_VARIABLES_SCENE_LABELS),
   "py-types": guided(PyTypesScene, PY_TYPES_SCENE_LABELS),
   "py-operators": guided(PyOperatorsScene, PY_OPERATORS_SCENE_LABELS),
@@ -359,79 +340,14 @@ export const AMBIENT_REGISTRY: Record<string, AmbientSceneEntry> = {
     desc: VPN_LOOP_LABELS,
     bespoke: true,
   },
-  "rb-origins": {
-    Loop: RbOriginsLoop,
-    desc: DESC_RB_ORIGINS,
-    bespoke: true,
-  },
-  "rb-laws": {
-    Loop: RbLawsLoop,
-    desc: RB_LAWS_LOOP_LABELS,
-    bespoke: true,
-  },
-  "rb-industrial": {
-    Loop: RbIndustrialLoop,
-    desc: DESC_RB_INDUSTRIAL,
-    bespoke: true,
-  },
-  "rb-timeline": {
-    Loop: RbTimelineLoop,
-    desc: RB_TIMELINE_LOOP_LABELS,
-    bespoke: true,
-  },
-  "rb-service": {
-    Loop: RbServiceLoop,
-    desc: RB_SERVICE_LOOP_LABELS,
-    bespoke: true,
-  },
-  "rb-questions": {
-    Loop: RbQuestionsLoop,
-    desc: RB_QUESTIONS_LOOP_LABELS,
-    bespoke: true,
-  },
   "rb-see-think-act": {
     Loop: RbSeeThinkActLoop,
     desc: RB_SEE_THINK_ACT_LOOP_LABELS,
     bespoke: true,
   },
-  "rb-perception": {
-    Loop: RbPerceptionLoop,
-    desc: RB_PERCEPTION_LOOP_LABELS,
-    bespoke: true,
-  },
   "rb-localization": {
     Loop: RbLocalizationLoop,
     desc: RB_LOCALIZATION_LOOP_LABELS,
-    bespoke: true,
-  },
-  "rb-cognition": {
-    Loop: RbCognitionLoop,
-    desc: RB_COGNITION_LOOP_LABELS,
-    bespoke: true,
-  },
-  "rb-middleware": {
-    Loop: RbMiddlewareLoop,
-    desc: RB_MIDDLEWARE_LOOP_LABELS,
-    bespoke: true,
-  },
-  "rb-distributed": {
-    Loop: RbDistributedLoop,
-    desc: RB_DISTRIBUTED_LOOP_LABELS,
-    bespoke: true,
-  },
-  "rb-transparency": {
-    Loop: RbTransparencyLoop,
-    desc: RB_TRANSPARENCY_LOOP_LABELS,
-    bespoke: true,
-  },
-  "rb-scaling": {
-    Loop: RbScalingLoop,
-    desc: RB_SCALING_LOOP_LABELS,
-    bespoke: true,
-  },
-  "rb-architectures": {
-    Loop: RbArchitecturesLoop,
-    desc: RB_ARCHITECTURES_LOOP_LABELS,
     bespoke: true,
   },
   "py-variables": {
@@ -522,21 +438,21 @@ export const EAGER_CONTENT: Record<string, BilingualConcept> = {
   "tls": tls,
   "firewall": firewall,
   "vpn": vpn,
-  "rb-origins": rbOrigins,
-  "rb-laws": rbLaws,
-  "rb-industrial": rbIndustrial,
-  "rb-timeline": rbTimeline,
-  "rb-service": rbService,
-  "rb-questions": rbQuestions,
   "rb-see-think-act": rbSeeThinkAct,
-  "rb-perception": rbPerception,
+  "rb-actuators": rbActuators,
+  "rb-sensors": rbSensors,
+  "rb-pid": rbPid,
+  "rb-fsm": rbFsm,
+  "rb-frames": rbFrames,
+  "rb-kinematics": rbKinematics,
+  "rb-ik": rbIk,
   "rb-localization": rbLocalization,
-  "rb-cognition": rbCognition,
-  "rb-middleware": rbMiddleware,
-  "rb-distributed": rbDistributed,
-  "rb-transparency": rbTransparency,
-  "rb-scaling": rbScaling,
-  "rb-architectures": rbArchitectures,
+  "rb-slam": rbSlam,
+  "rb-planning": rbPlanning,
+  "rb-vision": rbVision,
+  "rb-ros": rbRos,
+  "rb-ai": rbAi,
+  "rb-safety": rbSafety,
   "py-variables": pyVariables,
   "py-types": pyTypes,
   "py-operators": pyOperators,

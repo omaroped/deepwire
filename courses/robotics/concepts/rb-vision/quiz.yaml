@@ -1,0 +1,57 @@
+concept: rb-vision
+questions:
+  - id: rb-vision-q1
+    kind: mcq
+    prompt: { ar: "ما الذي تراه الكاميرا فعلًا حين «تنظر» إلى كوب على الطاولة؟", en: "What does a camera actually «see» when it looks at a cup on the table?" }
+    options:
+      - { ar: "كوبًا باسمه ولونه", en: "A cup with its name and color" }
+      - { ar: "شبكة ضخمة من الأرقام، كل رقم هو سطوع نقطة صغيرة", en: "A huge grid of numbers, each the brightness of a tiny point" }
+      - { ar: "رسومًا متجهة جاهزة للأشياء", en: "Ready-made vector drawings of objects" }
+      - { ar: "المسافة إلى كل جسم مباشرة", en: "The distance to every object directly" }
+    correctIndex: 1
+    explanation: { ar: "الكاميرا لا ترى كوبًا؛ ترى ملايين البكسلات الصامتة. الرؤية الحاسوبية هي رحلة تحويل هذه الأرقام إلى معنى، وإلا بقيت عينًا بلا عقل.", en: "The camera sees no cup; it sees millions of silent pixels. Computer vision is the journey of turning those numbers into meaning — otherwise it stays an eye without a mind." }
+  - id: rb-vision-q2
+    kind: mcq
+    prompt: { ar: "أين تختبئ حدود الأشياء في الصورة؟", en: "Where do the borders of things hide in an image?" }
+    options:
+      - { ar: "في أفتح بكسل", en: "In the brightest pixel" }
+      - { ar: "عند الحواف — حيث يتغير السطوع بحدة", en: "At the edges — where brightness changes sharply" }
+      - { ar: "في أركان الصورة الأربعة", en: "In the image's four corners" }
+      - { ar: "في أدكن منطقة", en: "In the darkest region" }
+    correctIndex: 1
+    explanation: { ar: "الحافة خط تغيّر حاد في السطوع — غالبًا حدود شيء ما. وبعدها تضيء الملامح: زوايا ونقاط مميزة تُتعرف عليها من زوايا رؤية مختلفة.", en: "An edge is a sharp change in brightness — usually the border of something. After it, features light up: corners and distinctive points recognizable from other viewing angles." }
+  - id: rb-vision-q3
+    kind: mcq
+    prompt: { ar: "طلع صندوق التعرف بدرجة ثقة منخفضة — ماذا يفعل الروبوت؟", en: "The detection box arrived with a low confidence score — what does the robot do?" }
+    options:
+      - { ar: "يمسك الشيء فورًا احتياطًا", en: "Grabs the object right away, just in case" }
+      - { ar: "يتابع البحث — القرار يمرّ أو يُرفض بدرجة الثقة", en: "Keeps searching — the decision passes or rejects by the confidence score" }
+      - { ar: "يغلق الكاميرا", en: "Shuts the camera off" }
+      - { ar: "يضاعف حجم الصندوق", en: "Doubles the box's size" }
+    correctIndex: 1
+    explanation: { ar: "فوق درجة الثقة: أمسك؛ تحتها: تابع البحث. ورؤية بلا قرار مجرد صورة جميلة — والقاعدة الذهبية: لا تثق بعينيك بلا تحقق فتُدمج الرؤية مع الليدار.", en: "Above the confidence score: grab; below it: keep searching. Vision without decision is a pretty picture — and the golden rule is never trusting the eyes without verification, fusing vision with LiDAR." }
+  - id: rb-vision-q4
+    kind: ordering
+    prompt: { ar: "رتّبوا رحلة الرؤية من الأرقام إلى القرار:", en: "Order the vision journey from numbers to decision:" }
+    items:
+      - { ar: "بكسلات: شبكة أرقام السطوع الصامتة", en: "Pixels: the silent grid of brightness numbers" }
+      - { ar: "حواف: خطوط تغيّر السطوع الحاد — حدود الأشياء", en: "Edges: sharp brightness changes — the borders of things" }
+      - { ar: "ملامح: زوايا ونقاط مميزة تُطابق مع ما تعلمه النموذج", en: "Features: corners and distinctive points matched against what the model learned" }
+      - { ar: "تعرف: صندوق يحتضن الكوب باسمه ودرجة ثقته", en: "Detection: a box embracing the cup with its name and confidence" }
+      - { ar: "قرار: أمسك؟ تجنّب؟ تابع البحث؟", en: "Decision: grab? avoid? keep searching?" }
+    explanation: { ar: "من حروف إلى معنى: عيونكم تلتقط الرموز وعقولكم تركبها كلمات ثم أفكارًا — والرؤية تبدأ من أرقام السطوع وتنتهي بجملة قرار.", en: "From letters to meaning: your eyes catch symbols and your mind composes words, then ideas — vision starts from brightness numbers and ends with a sentence of decision." }
+  - id: rb-vision-q5
+    kind: matching
+    prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
+    pairs:
+      - left: { ar: "Pixel", en: "Pixel" }
+        right: { ar: "نقطة الصورة الواحدة؛ رقم سطوع في شبكة ضخمة", en: "One image point; a brightness number inside a huge grid" }
+      - left: { ar: "Edge", en: "Edge" }
+        right: { ar: "خط تغيّر حاد في السطوع — غالبًا حدود شيء ما", en: "A sharp change in brightness — usually the border of something" }
+      - left: { ar: "Feature", en: "Feature" }
+        right: { ar: "نقطة مميزة كالزوايا تُتعرف عليها من زوايا رؤية مختلفة", en: "A distinctive point such as a corner, recognizable from other viewpoints" }
+      - left: { ar: "Detection", en: "Detection" }
+        right: { ar: "صندوق يحيط بالشيء في الصورة مع اسمه ودرجة ثقته", en: "A box around the object in the image, with its name and confidence score" }
+      - left: { ar: "Confidence", en: "Confidence" }
+        right: { ar: "رقم يقيس احتمال صحة التعرف، وعليه يمرّ القرار أو يُرفض", en: "A number measuring how likely the detection is right; the decision passes or rejects by it" }
+    explanation: { ar: "في المستودعات تحدد الكاميرات المنصات والصناديق بينما يقيس الليدار الهندسة — حساسان يتكاملان ولا يتنافسان.", en: "In warehouses cameras pick out pallets and boxes while LiDAR measures the geometry — two sensors completing, not competing." }

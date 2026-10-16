@@ -1,0 +1,12 @@
+id: rb-pid
+course: robotics
+minutes: 8
+difficulty: 3
+phase: machine
+order: 4
+title:
+  ar: التحكم المغلق و PID
+  en: Closed-Loop Control & PID
+tagline:
+  ar: المصحّح الذي يبقي الروبوت على المسار
+  en: The corrector that keeps a robot on track

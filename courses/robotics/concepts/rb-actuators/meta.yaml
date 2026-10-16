@@ -1,0 +1,12 @@
+id: rb-actuators
+course: robotics
+minutes: 7
+difficulty: 2
+phase: machine
+order: 2
+title:
+  ar: المشغّلات والمحركات
+  en: Actuators & Motors
+tagline:
+  ar: كيف يحوّل الروبوت الأمر إلى حركة
+  en: How a robot turns a command into motion

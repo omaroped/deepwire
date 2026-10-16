@@ -1,0 +1,8 @@
+concept: rb-planning
+archetype: map
+data:
+  module: robotics/rb-planning-graph
+  export: RB_PLANNING_GRAPH
+labels:
+  module: robotics/rb-planning-labels
+  export: RB_PLANNING_LABELS

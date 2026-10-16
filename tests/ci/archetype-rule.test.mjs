@@ -19,7 +19,7 @@ import os from "node:os";
 import path from "node:path";
 import { archetypeRuleError, collectArchetypeRuleErrors, loadGrandfatherSet } from "../../src/lib/course-package/archetype-rule";
 import { checkScene } from "../../src/lib/course-package/validators";
-import { GENERATED_BESPOKE_GUIDED_IDS, GENERATED_CONCEPT_IDS, GENERATED_CONCEPTS } from "../../src/generated/manifest.ts";
+import { GENERATED_BESPOKE_GUIDED_IDS, GENERATED_ARCHETYPE_IDS, GENERATED_CONCEPT_IDS, GENERATED_CONCEPTS } from "../../src/generated/manifest.ts";
 
 let failures = 0;
 const expect = (name, ok) => {
@@ -121,8 +121,8 @@ expect("checkScene: pointerless scene still rejected (message mentions archetype
 
 /* ---------- 5 — the shipped tree satisfies its own rule ---------- */
 expect(
-  `every bespoke manifest id is grandfathered or ADR-lite-hatched (${GENERATED_BESPOKE_GUIDED_IDS.length} bespoke)`,
-  GENERATED_BESPOKE_GUIDED_IDS.every((id) => {
+  `every bespoke manifest id is grandfathered or ADR-lite-hatched (${GENERATED_BESPOKE_GUIDED_IDS.length} bespoke, ${GENERATED_ARCHETYPE_IDS.length} archetype)`,
+  GENERATED_BESPOKE_GUIDED_IDS.filter((id) => !GENERATED_ARCHETYPE_IDS.includes(id)).every((id) => {
     if (real.ok && real.set.has(id)) return true;
     const course = GENERATED_CONCEPTS.find((c) => c.id === id)?.course;
     const p = course ? path.join(REPO, "courses", course, "concepts", id, "adr-lite.md") : "";

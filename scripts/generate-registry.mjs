@@ -190,6 +190,7 @@ function sceneImports(cid, scene, course) {
 
 /* ---------- build the three files ---------- */
 const bespokeIds = [];
+const archetypeIds = [];
 const contentModules = [];
 const manifestConcepts = [];
 const eagerSceneEntries = [];
@@ -215,6 +216,7 @@ for (const c of concepts) {
     /* Q7.5 — archetype scenes are guided scenes (bespoke = true): the
        factory binds the graph + course theme, guided() checks the labels. */
     bespokeIds.push(cid);
+    archetypeIds.push(cid);
     const factory = `make${cap(c.scene.archetype)}Scene`;
     const theme = `{ accentVar: "var(--mod-${c.course})", dwg: "DWG ${c.course.toUpperCase()} · ${c.scene.archetype.toUpperCase()}" }`; /* c.course = the id string (Q7.9 fix, see above) */
     eagerSceneEntries.push(
@@ -333,6 +335,7 @@ export type GeneratedConcept = (typeof GENERATED_CONCEPTS)[number];
 export const GENERATED_CONCEPT_IDS: readonly string[] = GENERATED_CONCEPTS.map((c) => c.id);
 
 export const GENERATED_BESPOKE_GUIDED_IDS: readonly string[] = ${JSON.stringify(bespokeIds)};
+export const GENERATED_ARCHETYPE_IDS: readonly string[] = ${JSON.stringify(archetypeIds)};
 
 /** concept id → owning course id (pure data lookup). */
 export function generatedCourseOfConcept(id: string): string | undefined {

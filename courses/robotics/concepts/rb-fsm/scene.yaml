@@ -1,0 +1,8 @@
+concept: rb-fsm
+archetype: state-machine
+data:
+  module: robotics/rb-fsm-graph
+  export: RB_FSM_GRAPH
+labels:
+  module: robotics/rb-fsm-labels
+  export: RB_FSM_LABELS

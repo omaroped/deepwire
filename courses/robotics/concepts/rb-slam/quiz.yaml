@@ -1,0 +1,57 @@
+concept: rb-slam
+questions:
+  - id: rb-slam-q1
+    kind: mcq
+    prompt: { ar: "ما العقدة التي يفكّها الرسم مع التحديد (SLAM)؟", en: "What knot does SLAM untie?" }
+    options:
+      - { ar: "يريد خريطة كي يحدد مكانه، ويريد موقعه كي يرسم الخريطة — فيفعل الاثنين في آنٍ واحد", en: "It wants a map to locate itself, and its location to draw the map — so it does both at once" }
+      - { ar: "بطارية تنفد وحساس يتعطل في الوقت نفسه", en: "A battery dying and a sensor failing at the same time" }
+      - { ar: "خريطة قديمة وحساس جديد لا يتوافقان", en: "An old map and a new sensor that disagree" }
+      - { ar: "عجلات تنزلق والحساس لا يرصدها", en: "Wheels slipping with no sensor to catch it" }
+    correctIndex: 0
+    explanation: { ar: "كل مهمة تحتاج الأخرى: بلا خريطة لا موقع، وبلا موقع لا خريطة — SLAM يفعل الاثنين خطوة بخطوة ومن دون خريطة مسلّمة إليه سلفًا.", en: "Each task needs the other: no map without a pose, no pose without a map — SLAM does both step by step, with no map handed to it in advance." }
+  - id: rb-slam-q2
+    kind: mcq
+    prompt: { ar: "ماذا يحدث عند «إغلاق الحلقة»؟", en: "What happens at «loop closure»?" }
+    options:
+      - { ar: "يحذف الروبوت الخريطة القديمة ويبدأ من جديد", en: "The robot deletes the old map and starts over" }
+      - { ar: "يتعرف على مكان سبق زيارته فيضاف قيد يشدّ الخريطة كلها فتستقيم", en: "It recognizes a previously visited place, a constraint joins, and the whole map is pulled tight and straightens" }
+      - { ar: "يتوقف عن الرسم ويعتمد على تحديد المواقع الخارجي", en: "It stops mapping and switches to external positioning" }
+      - { ar: "يزيد سرعة المروحة الليزرية ليضعف الانحراف", en: "It spins the laser fan faster so drift weakens" }
+    correctIndex: 1
+    explanation: { ar: "حين يتعرف على معالم ممرٍّ مرّ منه قبل ساعتين، تُشدّ الخريطة كقطعة قماش تُمسك من طرفيها — الانحراف المتراكم يتوزع ويصغر بدلًا من أن يكبر.", en: "Recognizing the landmarks of a corridor crossed two hours earlier pulls the map tight like fabric grabbed at both ends — the accumulated stretch redistributes and shrinks instead of growing." }
+  - id: rb-slam-q3
+    kind: mcq
+    prompt: { ar: "ما «الانحراف» الذي يتسلل إلى خريطة SLAM؟", en: "What is the «drift» that creeps into a SLAM map?" }
+    options:
+      - { ar: "خطأ صغير يتزايد مع كل خطوة حتى تنحرف الذاكرة عن الواقع", en: "A tiny error that compounds with every step until memory leans away from reality" }
+      - { ar: "انزلاق عجلة واحد عند أول منعطف", en: "A single wheel slip at the first turn" }
+      - { ar: "تشويش في الشبكة اللاسلكية", en: "Interference on the wireless network" }
+      - { ar: "كسر في شعاع الليدار فقط", en: "A broken laser beam only" }
+    correctIndex: 0
+    explanation: { ar: "كل مسحة صغيرة تضيف خطأها؛ الوضعية المعتقدة تبتعد عن الخريطة التي رسمها الروبوت بيده كلما طال الطريق — حتى يُغلق الحلقة فتستقيم.", en: "Every small sweep adds its small error; the believed pose leans away from the very map the robot drew with its own hand — until a loop closure straightens it out." }
+  - id: rb-slam-q4
+    kind: ordering
+    prompt: { ar: "رتّبوا دورة الرسم مع التحديد كما تجري على الطريق:", en: "Order the SLAM cycle as it unfolds on the road:" }
+    items:
+      - { ar: "المروحة الليزرية تدور وترسم كل جدار تلمسه أشعتها", en: "The laser fan sweeps, painting every wall its beams touch" }
+      - { ar: "سؤال «ماذا أرى من جديد؟» — خطوط تُضاف إلى الخريطة", en: "«What do I see that is new?» — lines are added to the map" }
+      - { ar: "سؤال «أين أنا الآن؟» — تقدير الوضعية يُحدَّث على الخريطة نفسها", en: "«Where am I now?» — the believed pose updates on that same map" }
+      - { ar: "الأخطاء الصغيرة تتكدس فتنحرف الوضعية المعتقدة", en: "Tiny errors stack up and the believed pose leans away" }
+      - { ar: "العودة إلى مكان قديم تُغلق الحلقة فتُشدّ الخريطة كلها", en: "Returning to an old place closes the loop and pulls the whole map tight" }
+    explanation: { ar: "مسح، فسؤالان معًا، فراكم صغير، فتعرف يعيد الشبكة إلى استقامتها — هكذا تكتشف مكنسة بيتكم بيتكم من جديد في كل مرة.", en: "A sweep, then two questions at once, then a little accumulation, then recognition pulls the map straight again — that is why your vacuum re-discovers your home on every run." }
+  - id: rb-slam-q5
+    kind: matching
+    prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
+    pairs:
+      - left: { ar: "SLAM", en: "SLAM" }
+        right: { ar: "بناء الخريطة وتحديد الموقع فيها في آنٍ واحد، دون خريطة سابقة", en: "Building the map and locating yourself in it simultaneously, with no prior map" }
+      - left: { ar: "Laser fan", en: "Laser fan" }
+        right: { ar: "مسح دوراني يرسل أشعة في كل الاتجاهات ويرسم ما تلمسه من جدران", en: "A rotating sweep firing beams in all directions and painting what they touch" }
+      - left: { ar: "Pose", en: "Pose" }
+        right: { ar: "موقع الروبوت واتجاهه في لحظة معينة — المجهول الثاني في لغز SLAM", en: "The robot's position and heading at one instant — SLAM's second unknown" }
+      - left: { ar: "Drift", en: "Drift" }
+        right: { ar: "خطأ صغير يتزايد مع كل خطوة حتى تنحرف الذاكرة عن الواقع", en: "A tiny error that compounds with every step until memory leans away from reality" }
+      - left: { ar: "Loop closure", en: "Loop closure" }
+        right: { ar: "التعرف على مكان سبق زيارته فيضاف قيد يشدّ الخريطة كلها فتستقيم", en: "Recognizing a previously visited place adds a constraint that pulls the whole map straight" }
+    explanation: { ar: "داخل المباني تُفقد إشارة تحديد المواقع، فيدمج الروبوت عدّادات العجلات والمقياس الدوّار والليدار كي تبقى خريطته وموضعه متوافقين.", en: "Indoors the positioning signal is lost, so the robot fuses wheel encoders, the IMU and LiDAR to keep its map and its pose in agreement." }

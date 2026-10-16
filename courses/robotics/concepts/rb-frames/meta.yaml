@@ -1,0 +1,12 @@
+id: rb-frames
+course: robotics
+minutes: 7
+difficulty: 2
+phase: space
+order: 1
+title:
+  ar: الإطارات المرجعية
+  en: Coordinate Frames
+tagline:
+  ar: أين أنا؟ يعتمد على من تسأل
+  en: Where am I? It depends who you ask

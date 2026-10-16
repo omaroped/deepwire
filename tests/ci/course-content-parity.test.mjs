@@ -48,21 +48,8 @@ function canonical(v) {
  * runtime consumers (only concept-overlay reads content.meta.minutes
  * /difficulty) — stripped on BOTH sides before the deep-equal. */
 const DOCUMENTED_ORDER_DRIFT = new Set([
-  "dr-quad-dynamics",
-  "dr-four-forces",
-  "dr-sky-conditions",
-  "dr-brushless",
-  "dr-esc-pwm",
-  "dr-propulsion-choice",
-  "dr-battery",
-  "dr-flight-time",
-  "dr-power-grid",
-  "dr-flight-controller",
-  "dr-rc-chain",
-  "dr-control-modes",
-  "dr-radio-link",
-  "dr-gcs",
-  "dr-build-to-fly",
+  /* (empty) — the drones global-order drift left with the drones course;
+     the mechanism stays for any future documented, per-id drift */
 ]);
 const stripOrder = (r) => {
   const { order: _dead, ...meta } = r.meta;
@@ -78,7 +65,8 @@ for (const pkg of packages.values()) {
     else if (c.content && c.content.ar !== undefined) inline++;
   }
 }
-if (pointers === 0 && inline === 62) ok("62/62 concepts carry inline content — zero transitional pointers");
+const TOTAL = [...packages.values()].flatMap((p) => p.concepts).length;
+if (pointers === 0 && inline === TOTAL) ok(`${TOTAL}/${TOTAL} concepts carry inline content — zero transitional pointers`);
 else fail(`transitional forms remain: ${pointers} pointer concepts, ${inline} inline`);
 
 /* ---------- 2+3 — the parity sweep ---------- */
@@ -141,8 +129,8 @@ for (const [dirId, pkg] of packages) {
     compared++;
   }
 }
-if (compared === 62 && failures === 0) ok(`byte-parity proven for ${compared}/62 concepts (package ⇄ record ⇄ YAML ⇄ generated registry)`);
-else if (compared !== 62) fail(`parity sweep completed for only ${compared}/62 concepts`);
+if (compared === TOTAL && failures === 0) ok(`byte-parity proven for ${compared}/${TOTAL} concepts (package ⇄ record ⇄ YAML ⇄ generated registry)`);
+else if (compared !== TOTAL) fail(`parity sweep completed for only ${compared}/${TOTAL} concepts`);
 
 /* ---------- 5 — the drift pin ---------- */
 const driftOk =
@@ -151,9 +139,9 @@ if (driftOk) ok(`meta.order drift matches the documented set (${driftSeen.size} 
 else fail(`meta.order drift set mismatch: seen ${[...driftSeen].sort().join(",") || "∅"}`);
 
 /* ---------- 6 — content index parity (until the records retire) ---------- */
-const idxOk = CONTENT_CONCEPT_IDS.length === 62;
+const idxOk = CONTENT_CONCEPT_IDS.length === TOTAL;
 if (idxOk) ok(`src/content index still carries all ${CONTENT_CONCEPT_IDS.length} records (retirement is a separate follow-up)`);
-else fail(`content index holds ${CONTENT_CONCEPT_IDS.length} records, expected 62`);
+else fail(`content index holds ${CONTENT_CONCEPT_IDS.length} records, expected ${TOTAL}`);
 
 if (failures > 0) {
   console.error(`\ncourse-content-parity: ${failures} FAILURE(S)`);

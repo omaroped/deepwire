@@ -21,7 +21,6 @@ reuse a canonical id there when the concept visualizes a canonical idea.
 | concept | ideas declared | claims |
 |---|---|---|
 | `py-oop` | `class-stamp`, `card-birth`, `attribute-stamp`, `impact-flash`, `belt-flow` | 8 |
-| `dr-battery` | `factors-overview`, `capacity-weight-loop`, `c-rate-tradeoff`, `voltage-selector`, `chemistry-choice` | 7 |
 
 ## Cross-concept usage (id → concepts, ≥2 = cross-concept)
 

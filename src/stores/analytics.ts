@@ -74,7 +74,7 @@ const EMPTY: Omit<AnalyticsState, keyof AnalyticsActions> = {
   conceptOpens: {},
   quizAttempts: {},
   quizPasses: {},
-  moduleSeconds: { networking: 0, robotics: 0, python: 0, drones: 0 },
+  moduleSeconds: { networking: 0, robotics: 0, python: 0 },
   tutorSessions: 0,
   tutorAsks: 0,
   daily: {},

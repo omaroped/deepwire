@@ -126,7 +126,7 @@ try {
   expect("generated manifest contains the fixture concept", manifest.includes('"demo-concept"'));
   expect(
     "existing courses unaffected",
-    manifest.includes('"networking"') && manifest.includes('"drones"')
+    manifest.includes('"networking"') && manifest.includes('"python"')
   );
   /* zero src edits: the generator only wrote into the requested out dir */
   const statusAfter = execSync("git status --porcelain src/", { cwd: repo, encoding: "utf8" });

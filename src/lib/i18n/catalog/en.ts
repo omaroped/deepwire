@@ -179,7 +179,7 @@ export const en: Catalog = {
     glossary: {
       open: "Glossary",
       title: "Glossary",
-      subtitle: "Every key technical term on the platform — across 62 concepts in four modules",
+      subtitle: "Every key technical term on the platform — across 45 concepts in three modules",
       searchPlaceholder: "Search a term…",
       filterLabel: "Filter by module",
       filterAll: "All",

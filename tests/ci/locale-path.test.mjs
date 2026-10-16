@@ -69,8 +69,8 @@ expect(
   localeConceptPath("ar", "dns") === "/ar/networking/dns" &&
     localeConceptPath("ar", "ip-address") === "/ar/networking/ip-address" &&
     localeConceptPath("ar", "py-sets") === "/ar/python/py-sets" &&
-    localeConceptPath("ar", "dr-battery") === "/ar/drones/dr-battery" &&
-    localeConceptPath("ar", "rb-origins") === "/ar/robotics/rb-origins",
+    localeConceptPath("ar", "tls") === "/ar/networking/tls" &&
+    localeConceptPath("ar", "py-oop") === "/ar/python/py-oop",
 );
 expect("canonical concept URL honors the locale segment (EN mirror)", localeConceptPath("en", "dns") === "/en/networking/dns");
 expect(

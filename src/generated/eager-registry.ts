@@ -16,23 +16,6 @@ interface CourseFallback {
 }
 
 import { DESC_DNS } from "@/components/animations/loop-descriptions";
-import { DESC_DR_ANATOMY } from "@/components/animations/loop-descriptions";
-import { DESC_DR_BATTERY } from "@/components/animations/loop-descriptions";
-import { DESC_DR_BRUSHLESS } from "@/components/animations/loop-descriptions";
-import { DESC_DR_BUILD_TO_FLY } from "@/components/animations/loop-descriptions";
-import { DESC_DR_CONTROL_MODES } from "@/components/animations/loop-descriptions";
-import { DESC_DR_ESC_PWM } from "@/components/animations/loop-descriptions";
-import { DESC_DR_FLIGHT_CONTROLLER } from "@/components/animations/loop-descriptions";
-import { DESC_DR_FLIGHT_TIME } from "@/components/animations/loop-descriptions";
-import { DESC_DR_FOUR_FORCES } from "@/components/animations/loop-descriptions";
-import { DESC_DR_GCS } from "@/components/animations/loop-descriptions";
-import { DESC_DR_POWER_GRID } from "@/components/animations/loop-descriptions";
-import { DESC_DR_PROPULSION_CHOICE } from "@/components/animations/loop-descriptions";
-import { DESC_DR_QUAD_DYNAMICS } from "@/components/animations/loop-descriptions";
-import { DESC_DR_RADIO_LINK } from "@/components/animations/loop-descriptions";
-import { DESC_DR_RC_CHAIN } from "@/components/animations/loop-descriptions";
-import { DESC_DR_SKY_CONDITIONS } from "@/components/animations/loop-descriptions";
-import { DESC_DR_TYPES } from "@/components/animations/loop-descriptions";
 import { DESC_IP_ADDRESS } from "@/components/animations/loop-descriptions";
 import { DESC_PY_VARIABLES } from "@/components/animations/loop-descriptions";
 import { DESC_RB_INDUSTRIAL } from "@/components/animations/loop-descriptions";
@@ -45,40 +28,6 @@ import { DhcpLoop } from "@/components/animations/ambient/networking/dhcp-loop";
 import { DhcpScene } from "@/components/animations/networking/dhcp-scene";
 import { DnsLoop } from "@/components/animations/ambient/networking/dns-loop";
 import { DnsScene } from "@/components/animations/networking/dns-scene";
-import { DrAnatomyLoop } from "@/components/animations/ambient/drones/dr-anatomy-loop";
-import { DrAnatomyScene, DR_ANATOMY_SCENE_LABELS } from "@/components/animations/drones/dr-anatomy-scene";
-import { DrBatteryLoop } from "@/components/animations/ambient/drones/dr-battery-loop";
-import { DrBatteryScene, DR_BATTERY_SCENE_LABELS } from "@/components/animations/drones/dr-battery-scene";
-import { DrBrushlessLoop } from "@/components/animations/ambient/drones/dr-brushless-loop";
-import { DrBrushlessScene, DR_BRUSHLESS_SCENE_LABELS } from "@/components/animations/drones/dr-brushless-scene";
-import { DrBuildToFlyLoop } from "@/components/animations/ambient/drones/dr-build-to-fly-loop";
-import { DrBuildToFlyScene, DR_BUILD_TO_FLY_SCENE_LABELS } from "@/components/animations/drones/dr-build-to-fly-scene";
-import { DrControlModesLoop } from "@/components/animations/ambient/drones/dr-control-modes-loop";
-import { DrControlModesScene, DR_CONTROL_MODES_SCENE_LABELS } from "@/components/animations/drones/dr-control-modes-scene";
-import { DrEscPwmLoop } from "@/components/animations/ambient/drones/dr-esc-pwm-loop";
-import { DrEscPwmScene, DR_ESC_PWM_SCENE_LABELS } from "@/components/animations/drones/dr-esc-pwm-scene";
-import { DrFlightControllerLoop } from "@/components/animations/ambient/drones/dr-flight-controller-loop";
-import { DrFlightControllerScene, DR_FLIGHT_CONTROLLER_SCENE_LABELS } from "@/components/animations/drones/dr-flight-controller-scene";
-import { DrFlightTimeLoop } from "@/components/animations/ambient/drones/dr-flight-time-loop";
-import { DrFlightTimeScene, DR_FLIGHT_TIME_SCENE_LABELS } from "@/components/animations/drones/dr-flight-time-scene";
-import { DrFourForcesLoop } from "@/components/animations/ambient/drones/dr-four-forces-loop";
-import { DrFourForcesScene, DR_FOUR_FORCES_SCENE_LABELS } from "@/components/animations/drones/dr-four-forces-scene";
-import { DrGcsLoop } from "@/components/animations/ambient/drones/dr-gcs-loop";
-import { DrGcsScene, DR_GCS_SCENE_LABELS } from "@/components/animations/drones/dr-gcs-scene";
-import { DrPowerGridLoop } from "@/components/animations/ambient/drones/dr-power-grid-loop";
-import { DrPowerGridScene, DR_POWER_GRID_SCENE_LABELS } from "@/components/animations/drones/dr-power-grid-scene";
-import { DrPropulsionChoiceLoop } from "@/components/animations/ambient/drones/dr-propulsion-choice-loop";
-import { DrPropulsionChoiceScene, DR_PROPULSION_CHOICE_SCENE_LABELS } from "@/components/animations/drones/dr-propulsion-choice-scene";
-import { DrQuadDynamicsLoop } from "@/components/animations/ambient/drones/dr-quad-dynamics-loop";
-import { DrQuadDynamicsScene, DR_QUAD_DYNAMICS_SCENE_LABELS } from "@/components/animations/drones/dr-quad-dynamics-scene";
-import { DrRadioLinkLoop } from "@/components/animations/ambient/drones/dr-radio-link-loop";
-import { DrRadioLinkScene, DR_RADIO_LINK_SCENE_LABELS } from "@/components/animations/drones/dr-radio-link-scene";
-import { DrRcChainLoop } from "@/components/animations/ambient/drones/dr-rc-chain-loop";
-import { DrRcChainScene, DR_RC_CHAIN_SCENE_LABELS } from "@/components/animations/drones/dr-rc-chain-scene";
-import { DrSkyConditionsLoop } from "@/components/animations/ambient/drones/dr-sky-conditions-loop";
-import { DrSkyConditionsScene, DR_SKY_CONDITIONS_SCENE_LABELS } from "@/components/animations/drones/dr-sky-conditions-scene";
-import { DrTypesLoop } from "@/components/animations/ambient/drones/dr-types-loop";
-import { DrTypesScene, DR_TYPES_SCENE_LABELS } from "@/components/animations/drones/dr-types-scene";
 import { FIREWALL_LOOP_LABELS } from "@/components/animations/ambient/networking/firewall-loop-texts";
 import { FIREWALL_SCENE_LABELS } from "@/components/animations/networking/firewall-labels";
 import { FirewallLoop } from "@/components/animations/ambient/networking/firewall-loop";
@@ -243,23 +192,6 @@ import { VpnLoop } from "@/components/animations/ambient/networking/vpn-loop";
 import { VpnScene } from "@/components/animations/networking/vpn-scene";
 import { dhcp } from "./content/dhcp";
 import { dns } from "./content/dns";
-import { drAnatomy } from "./content/dr-anatomy";
-import { drBattery } from "./content/dr-battery";
-import { drBrushless } from "./content/dr-brushless";
-import { drBuildToFly } from "./content/dr-build-to-fly";
-import { drControlModes } from "./content/dr-control-modes";
-import { drEscPwm } from "./content/dr-esc-pwm";
-import { drFlightController } from "./content/dr-flight-controller";
-import { drFlightTime } from "./content/dr-flight-time";
-import { drFourForces } from "./content/dr-four-forces";
-import { drGcs } from "./content/dr-gcs";
-import { drPowerGrid } from "./content/dr-power-grid";
-import { drPropulsionChoice } from "./content/dr-propulsion-choice";
-import { drQuadDynamics } from "./content/dr-quad-dynamics";
-import { drRadioLink } from "./content/dr-radio-link";
-import { drRcChain } from "./content/dr-rc-chain";
-import { drSkyConditions } from "./content/dr-sky-conditions";
-import { drTypes } from "./content/dr-types";
 import { firewall } from "./content/firewall";
 import { httpHttps } from "./content/http-https";
 import { ipAddress } from "./content/ip-address";
@@ -349,23 +281,6 @@ export const SCENE_REGISTRY: Record<string, GuidedSceneEntry> = {
   "py-modules": guided(PyModulesScene, PY_MODULES_SCENE_LABELS),
   "py-files": guided(PyFilesScene, PY_FILES_SCENE_LABELS),
   "py-exceptions": guided(PyExceptionsScene, PY_EXCEPTIONS_SCENE_LABELS),
-  "dr-anatomy": guided(DrAnatomyScene, DR_ANATOMY_SCENE_LABELS),
-  "dr-types": guided(DrTypesScene, DR_TYPES_SCENE_LABELS),
-  "dr-quad-dynamics": guided(DrQuadDynamicsScene, DR_QUAD_DYNAMICS_SCENE_LABELS),
-  "dr-four-forces": guided(DrFourForcesScene, DR_FOUR_FORCES_SCENE_LABELS),
-  "dr-sky-conditions": guided(DrSkyConditionsScene, DR_SKY_CONDITIONS_SCENE_LABELS),
-  "dr-brushless": guided(DrBrushlessScene, DR_BRUSHLESS_SCENE_LABELS),
-  "dr-esc-pwm": guided(DrEscPwmScene, DR_ESC_PWM_SCENE_LABELS),
-  "dr-propulsion-choice": guided(DrPropulsionChoiceScene, DR_PROPULSION_CHOICE_SCENE_LABELS),
-  "dr-battery": guided(DrBatteryScene, DR_BATTERY_SCENE_LABELS),
-  "dr-flight-time": guided(DrFlightTimeScene, DR_FLIGHT_TIME_SCENE_LABELS),
-  "dr-power-grid": guided(DrPowerGridScene, DR_POWER_GRID_SCENE_LABELS),
-  "dr-flight-controller": guided(DrFlightControllerScene, DR_FLIGHT_CONTROLLER_SCENE_LABELS),
-  "dr-rc-chain": guided(DrRcChainScene, DR_RC_CHAIN_SCENE_LABELS),
-  "dr-control-modes": guided(DrControlModesScene, DR_CONTROL_MODES_SCENE_LABELS),
-  "dr-radio-link": guided(DrRadioLinkScene, DR_RADIO_LINK_SCENE_LABELS),
-  "dr-gcs": guided(DrGcsScene, DR_GCS_SCENE_LABELS),
-  "dr-build-to-fly": guided(DrBuildToFlyScene, DR_BUILD_TO_FLY_SCENE_LABELS),
 };
 
 export const AMBIENT_REGISTRY: Record<string, AmbientSceneEntry> = {
@@ -589,91 +504,6 @@ export const AMBIENT_REGISTRY: Record<string, AmbientSceneEntry> = {
     desc: PY_EXCEPTIONS_LOOP_LABELS,
     bespoke: true,
   },
-  "dr-anatomy": {
-    Loop: DrAnatomyLoop,
-    desc: DESC_DR_ANATOMY,
-    bespoke: true,
-  },
-  "dr-types": {
-    Loop: DrTypesLoop,
-    desc: DESC_DR_TYPES,
-    bespoke: true,
-  },
-  "dr-quad-dynamics": {
-    Loop: DrQuadDynamicsLoop,
-    desc: DESC_DR_QUAD_DYNAMICS,
-    bespoke: true,
-  },
-  "dr-four-forces": {
-    Loop: DrFourForcesLoop,
-    desc: DESC_DR_FOUR_FORCES,
-    bespoke: true,
-  },
-  "dr-sky-conditions": {
-    Loop: DrSkyConditionsLoop,
-    desc: DESC_DR_SKY_CONDITIONS,
-    bespoke: true,
-  },
-  "dr-brushless": {
-    Loop: DrBrushlessLoop,
-    desc: DESC_DR_BRUSHLESS,
-    bespoke: true,
-  },
-  "dr-esc-pwm": {
-    Loop: DrEscPwmLoop,
-    desc: DESC_DR_ESC_PWM,
-    bespoke: true,
-  },
-  "dr-propulsion-choice": {
-    Loop: DrPropulsionChoiceLoop,
-    desc: DESC_DR_PROPULSION_CHOICE,
-    bespoke: true,
-  },
-  "dr-battery": {
-    Loop: DrBatteryLoop,
-    desc: DESC_DR_BATTERY,
-    bespoke: true,
-  },
-  "dr-flight-time": {
-    Loop: DrFlightTimeLoop,
-    desc: DESC_DR_FLIGHT_TIME,
-    bespoke: true,
-  },
-  "dr-power-grid": {
-    Loop: DrPowerGridLoop,
-    desc: DESC_DR_POWER_GRID,
-    bespoke: true,
-  },
-  "dr-flight-controller": {
-    Loop: DrFlightControllerLoop,
-    desc: DESC_DR_FLIGHT_CONTROLLER,
-    bespoke: true,
-  },
-  "dr-rc-chain": {
-    Loop: DrRcChainLoop,
-    desc: DESC_DR_RC_CHAIN,
-    bespoke: true,
-  },
-  "dr-control-modes": {
-    Loop: DrControlModesLoop,
-    desc: DESC_DR_CONTROL_MODES,
-    bespoke: true,
-  },
-  "dr-radio-link": {
-    Loop: DrRadioLinkLoop,
-    desc: DESC_DR_RADIO_LINK,
-    bespoke: true,
-  },
-  "dr-gcs": {
-    Loop: DrGcsLoop,
-    desc: DESC_DR_GCS,
-    bespoke: true,
-  },
-  "dr-build-to-fly": {
-    Loop: DrBuildToFlyLoop,
-    desc: DESC_DR_BUILD_TO_FLY,
-    bespoke: true,
-  },
 };
 
 export const EAGER_CONTENT: Record<string, BilingualConcept> = {
@@ -722,23 +552,6 @@ export const EAGER_CONTENT: Record<string, BilingualConcept> = {
   "py-files": pyFiles,
   "py-exceptions": pyExceptions,
   "py-libraries": pyLibraries,
-  "dr-anatomy": drAnatomy,
-  "dr-types": drTypes,
-  "dr-quad-dynamics": drQuadDynamics,
-  "dr-four-forces": drFourForces,
-  "dr-sky-conditions": drSkyConditions,
-  "dr-brushless": drBrushless,
-  "dr-esc-pwm": drEscPwm,
-  "dr-propulsion-choice": drPropulsionChoice,
-  "dr-battery": drBattery,
-  "dr-flight-time": drFlightTime,
-  "dr-power-grid": drPowerGrid,
-  "dr-flight-controller": drFlightController,
-  "dr-rc-chain": drRcChain,
-  "dr-control-modes": drControlModes,
-  "dr-radio-link": drRadioLink,
-  "dr-gcs": drGcs,
-  "dr-build-to-fly": drBuildToFly,
 };
 
 /* ---------- per-course engine fallbacks (Q7.3; from course.yaml storyboard pointers) ---------- */
@@ -748,8 +561,6 @@ import { RoboticsStory, ROBOTICS_STORY_LABELS } from "@/components/animations/st
 import { RoboticsAmbient, ROBOTICS_AMBIENT_LABELS } from "@/components/animations/ambient/module-ambient";
 import { PythonStory, PYTHON_STORY_LABELS } from "@/components/animations/storyboards";
 import { PythonAmbient, PYTHON_AMBIENT_LABELS } from "@/components/animations/ambient/module-ambient";
-import { DronesStory, DRONES_STORY_LABELS } from "@/components/animations/storyboards";
-import { DronesAmbient, DRONES_AMBIENT_LABELS } from "@/components/animations/ambient/module-ambient";
 
 export const COURSE_FALLBACKS: Record<string, CourseFallback> = {
   "networking": {
@@ -764,10 +575,6 @@ export const COURSE_FALLBACKS: Record<string, CourseFallback> = {
     story: guided(PythonStory, PYTHON_STORY_LABELS, false),
     ambient: { Loop: PythonAmbient, desc: PYTHON_AMBIENT_LABELS, bespoke: false },
   },
-  "drones": {
-    story: guided(DronesStory, DRONES_STORY_LABELS, false),
-    ambient: { Loop: DronesAmbient, desc: DRONES_AMBIENT_LABELS, bespoke: false },
-  },
 };
 
 export const DEFAULT_COURSE_FALLBACK: CourseFallback = COURSE_FALLBACKS["networking"];
@@ -776,5 +583,4 @@ export const GENERATED_STORYBOARD_LABELS: Record<string, Record<Lang, unknown>> 
   "networking": NETWORKING_STORY_LABELS,
   "robotics": ROBOTICS_STORY_LABELS,
   "python": PYTHON_STORY_LABELS,
-  "drones": DRONES_STORY_LABELS,
 };

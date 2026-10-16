@@ -1,16 +1,10 @@
 {
-  "manifestConcepts": 62,
-  "banksFound": 62,
+  "manifestConcepts": 45,
+  "banksFound": 45,
   "orphanBanks": 0,
-  "totalQuestions": 301,
-  "drones": {
-    "banks": 17,
-    "questions": 85,
-    "expected": 85
-  },
+  "totalQuestions": 216,
   "byModule": {
     "networking": 73,
-    "drones": 85,
     "python": 70,
     "robotics": 73
   }

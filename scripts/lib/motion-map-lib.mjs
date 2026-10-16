@@ -18,9 +18,6 @@ export const REGISTRY_FILES = {
      the sibling modules that hold the real bodies (Q8.2 split). */
   "animations/shared/devices": "src/components/animations/devices.tsx",
   "animations/shared/marks": "src/components/animations/marks.tsx",
-  "animations/drones/kit-rotor": "src/components/animations/drones/kit-rotor.tsx",
-  "animations/drones/kit-airframe": "src/components/animations/drones/kit-airframe.tsx",
-  "animations/drones/kit-parts": "src/components/animations/drones/kit-parts.tsx",
 };
 
 /* key = resolved file path; mode = "always" | "prop:NAME@DEFAULT" */
@@ -39,18 +36,6 @@ export const REGISTRY = {
   "animations/shared/marks": {
     Aura: "prop:pulse@true",
     Bearing: "prop:active@false",
-  },
-  "animations/drones/kit-rotor": {
-    Rotor: "prop:spin@true",
-    QuadTop: "always",
-  },
-  "animations/drones/kit-airframe": {
-    PlaneSide: "always",
-  },
-  "animations/drones/kit-parts": {
-    MotorGlyph: "always",
-    AntennaGlyph: "always",
-    ServoGlyph: "always",
   },
 };
 /* registry keys → absolute paths of the shared files (no extension) */

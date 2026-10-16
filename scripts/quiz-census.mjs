@@ -113,12 +113,8 @@ for (const bid of bankIds) {
   });
 }
 
-/* ---------- D. the drones slice + the corpus total ---------- */
-const dronesBanks = bankIds.filter((b) => b.startsWith("dr-"));
-const dronesQuestions = dronesBanks.reduce((n, b) => n + ALL_QUIZ_BANKS[b].length, 0);
-if (dronesBanks.length !== 17) fail("D", `drones banks: ${dronesBanks.length} (expected 17)`);
-if (dronesQuestions !== 85) fail("D", `drones questions: ${dronesQuestions} (expected 85)`);
-if (ids.length !== 62) fail("D", `manifest concepts: ${ids.length} (expected 62)`);
+/* ---------- D. the corpus total (the drones slice left with the drones course) ---------- */
+if (ids.length !== 45) fail("D", `manifest concepts: ${ids.length} (expected 45)`);
 
 /* ---------- report + verdict ---------- */
 const report = {
@@ -128,7 +124,6 @@ const report = {
   banksFound,
   orphanBanks: bankIds.filter((b) => !ids.includes(b)).length,
   totalQuestions,
-  drones: { banks: dronesBanks.length, questions: dronesQuestions, expected: 85 },
   byModule,
 };
 fs.writeFileSync(path.join(ROOT, "tests/quiz-census-report.json"), JSON.stringify(report, null, 2) + "\n");
@@ -138,5 +133,5 @@ if (failures.length) {
   for (const f of failures.slice(0, 40)) console.error("  ✗ " + f);
   process.exit(1);
 }
-console.log(`quiz-census: GREEN — ${ids.length}/${ids.length} concepts carry banks · ${totalQuestions} questions total · drones ${dronesQuestions}/85 · no orphans · shape valid`);
+console.log(`quiz-census: GREEN — ${ids.length}/${ids.length} concepts carry banks · ${totalQuestions} questions total · no orphans · shape valid`);
 console.log(`  by module: ${JSON.stringify(report.byModule)}`);

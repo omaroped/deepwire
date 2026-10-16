@@ -47,6 +47,8 @@ const ALLOWLIST = [
   { file: /^docs\/(COVERAGE\.md|STATUS\.generated\.md|counts\.json|drills\.md)$/, reason: "generated or drill log" },
   { file: /^docs\/archive\//, reason: "archived drills/postmortems — same class as docs/baseline: the past is the point (drill numbers quote the catalog of their date)" },
   { file: /^docs\/quality\/INSPECTIONS\.md$/, reason: "append-only inspection verdict log — verdicts quote the catalog of their date" },
+  { file: /^docs\/quality\/AUDIT\.md$/, reason: "dated audit-run record — figures quote the 62-concept catalog of their run date (2026-09); live figures live in docs/counts.json" },
+  { file: /^docs\/ci\/nightly\//, reason: "dated nightly-run records — same class as docs/qa: each run quotes the catalog of its date" },
   { file: /^docs\/quality\/EXECUTION-PLAN\.md$/, reason: "done-when columns are historical milestone evidence; live figures live in Q-PROGRESS/STATUS.generated.md" },
   { file: /^docs\/qa\//, reason: "QA run records — slice sizes quote what THAT pass captured, not the catalog total" },
   { file: /^docs\/AGENT-RULES\.md$/, reason: "the matched line is a curriculum-design guideline range ('5-20 concepts per phase'), not a catalog count" },

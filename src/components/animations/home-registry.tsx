@@ -41,9 +41,6 @@ const COURSE_AMBIENT: Record<string, LazyLoop> = {
   python: React.lazy(() =>
     import("./ambient/module-ambient").then((m) => ({ default: m.PythonAmbient }))
   ),
-  drones: React.lazy(() =>
-    import("./ambient/module-ambient").then((m) => ({ default: m.DronesAmbient }))
-  ),
 };
 
 /* eager mirror of the generated default: the first storyboard course.

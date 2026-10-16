@@ -17,7 +17,7 @@ export { ROBOTICS_AMBIENT_LABELS } from "./module-ambient-texts";
 export { NETWORKING_AMBIENT_LABELS } from "./module-ambient-texts";
 import { Amb, ALbl, Wire2, FlowDot, GlowNode, Timed } from "./shared";
 import type { AmbientSceneProps } from "../registry";
-import { NETWORKING_AMBIENT_LABELS, ROBOTICS_AMBIENT_LABELS, PYTHON_AMBIENT_LABELS, DRONES_AMBIENT_LABELS, MODULE_AMBIENT_T1, MODULE_AMBIENT_T2, MODULE_AMBIENT_T3, MODULE_AMBIENT_T4, MODULE_AMBIENT_T5, MODULE_AMBIENT_T6 } from "./module-ambient-texts";
+import { NETWORKING_AMBIENT_LABELS, ROBOTICS_AMBIENT_LABELS, PYTHON_AMBIENT_LABELS, MODULE_AMBIENT_T1, MODULE_AMBIENT_T2, MODULE_AMBIENT_T3, MODULE_AMBIENT_T4, MODULE_AMBIENT_T5 } from "./module-ambient-texts";
 
 /* ---------- networking ---------- */
 
@@ -203,67 +203,3 @@ export function PythonAmbient(_: AmbientSceneProps) {
   return <PythonAmbientBase title={MODULE_AMBIENT_T5} />;
 }
 
-/* ---------- drones: quad drifting with counter-rotating rotors ---------- */
-
-function DronesAmbientBase({ title }: { title: string }) {
-  /* top-down quad at a gentle drift; four rotors spin — adjacent
-     opposite, diagonal same (the course's first law) */
-  const arm = 52;
-  const rotors: Array<[number, number, number]> = [
-    [-arm, -arm, 1],
-    [arm, -arm, -1],
-    [arm, arm, 1],
-    [-arm, arm, -1],
-  ];
-  return (
-    <Amb title={title}>
-      {/* horizon band — the sheet lives in the air */}
-      <line x1={40} y1={222} x2={440} y2={222} stroke="var(--ink-3)" strokeWidth={1} opacity={0.5} />
-      <ALbl x={46} y={234} size={13.5} fill="var(--ink-3)">
-        ALT 120 m
-      </ALbl>
-      {/* drifting airframe */}
-      <g>
-        <animateTransform
-          attributeName="transform"
-          type="translate"
-          values="0 0; 18 -10; 0 0; -14 -6; 0 0"
-          keyTimes="0;0.28;0.52;0.78;1"
-          calcMode="spline"
-          keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"
-          dur="13s"
-          repeatCount="indefinite"
-        />
-        <g transform="translate(240 118)">
-          {rotors.map(([x, y], i) => (
-            <line key={`arm-${i}`} x1={0} y1={0} x2={x} y2={y} stroke="var(--mod-drones)" strokeWidth={4} strokeLinecap="round" opacity={0.5} />
-          ))}
-          <rect x={-11} y={-11} width={22} height={22} rx={6} fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={1.6} />
-          {rotors.map(([x, y, dir], i) => (
-            <g key={`r-${i}`} transform={`translate(${x} ${y})`}>
-              <circle r={19} fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={1} opacity={0.85} />
-              <g>
-                <animateTransform
-                  attributeName="transform"
-                  type="rotate"
-                  values={`${dir * 360};${dir * 720}`}
-                  keyTimes="0;1"
-                  dur={`${3.8 + i * 0.5}s`}
-                  repeatCount="indefinite"
-                />
-                <line x1={-15} y1={0} x2={15} y2={0} stroke="var(--mod-drones)" strokeWidth={1.8} strokeLinecap="round" opacity={0.85} />
-                <line x1={0} y1={-15} x2={0} y2={15} stroke="var(--mod-drones)" strokeWidth={1.8} strokeLinecap="round" opacity={0.55} />
-              </g>
-            </g>
-          ))}
-          {/* nose marker */}
-          <path d="M 0 -24 l 5 7 h -10 Z" fill="var(--mod-drones)" opacity={0.8} />
-        </g>
-      </g>
-    </Amb>
-  );
-}
-
-export function DronesAmbient(_: AmbientSceneProps) {
-  return <DronesAmbientBase title={MODULE_AMBIENT_T6} />;
-}

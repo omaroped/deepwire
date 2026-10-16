@@ -51,23 +51,6 @@ import { pyModules } from "@/content/python/py-modules";
 import { pyFiles } from "@/content/python/py-files";
 import { pyExceptions } from "@/content/python/py-exceptions";
 import { pyLibraries } from "@/content/python/py-libraries";
-import { drAnatomy } from "@/content/drones/dr-anatomy";
-import { drTypes } from "@/content/drones/dr-types";
-import { drQuadDynamics } from "@/content/drones/dr-quad-dynamics";
-import { drFourForces } from "@/content/drones/dr-four-forces";
-import { drSkyConditions } from "@/content/drones/dr-sky-conditions";
-import { drBrushless } from "@/content/drones/dr-brushless";
-import { drEscPwm } from "@/content/drones/dr-esc-pwm";
-import { drPropulsionChoice } from "@/content/drones/dr-propulsion-choice";
-import { drBattery } from "@/content/drones/dr-battery";
-import { drFlightTime } from "@/content/drones/dr-flight-time";
-import { drPowerGrid } from "@/content/drones/dr-power-grid";
-import { drFlightController } from "@/content/drones/dr-flight-controller";
-import { drRcChain } from "@/content/drones/dr-rc-chain";
-import { drControlModes } from "@/content/drones/dr-control-modes";
-import { drRadioLink } from "@/content/drones/dr-radio-link";
-import { drGcs } from "@/content/drones/dr-gcs";
-import { drBuildToFly } from "@/content/drones/dr-build-to-fly";
 
 const CONTENT: Record<string, BilingualConcept> = {
   "ip-address": ipAddress,
@@ -115,23 +98,6 @@ const CONTENT: Record<string, BilingualConcept> = {
   "py-files": pyFiles,
   "py-exceptions": pyExceptions,
   "py-libraries": pyLibraries,
-  "dr-anatomy": drAnatomy,
-  "dr-types": drTypes,
-  "dr-quad-dynamics": drQuadDynamics,
-  "dr-four-forces": drFourForces,
-  "dr-sky-conditions": drSkyConditions,
-  "dr-brushless": drBrushless,
-  "dr-esc-pwm": drEscPwm,
-  "dr-propulsion-choice": drPropulsionChoice,
-  "dr-battery": drBattery,
-  "dr-flight-time": drFlightTime,
-  "dr-power-grid": drPowerGrid,
-  "dr-flight-controller": drFlightController,
-  "dr-rc-chain": drRcChain,
-  "dr-control-modes": drControlModes,
-  "dr-radio-link": drRadioLink,
-  "dr-gcs": drGcs,
-  "dr-build-to-fly": drBuildToFly,
 };
 
 export function getContentRecord(conceptId: string): BilingualConcept | undefined {

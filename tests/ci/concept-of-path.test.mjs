@@ -69,8 +69,8 @@ ok("THE MUTATION GUARD: path-map.json still carries an escalation rule for the s
 /* ---------- 2. concept-scoped mapping (manifest-validated) ---------- */
 
 ok("guided scene → exactly its concept", () => {
-  const r = mapPaths(["src/components/animations/drones/dr-battery-scene.tsx"]);
-  assert(r.mode === "slice" && r.concepts.length === 1 && r.concepts[0] === "dr-battery", JSON.stringify(r.concepts));
+  const r = mapPaths(["src/components/animations/networking/nat-scene.tsx"]);
+  assert(r.mode === "slice" && r.concepts.length === 1 && r.concepts[0] === "nat", JSON.stringify(r.concepts));
 });
 ok("ambient loop → exactly its concept", () => {
   const r = mapPaths(["src/components/animations/ambient/networking/dns-loop.tsx"]);
@@ -85,28 +85,28 @@ ok("content record → its concept, module capture cross-checked", () => {
   assert(r.concepts.join(",") === "nat", JSON.stringify(r.concepts));
 });
 ok("teaching contract → its concept", () => {
-  const r = mapPaths(["contracts/dr-gcs.json"]);
-  assert(r.concepts.join(",") === "dr-gcs", JSON.stringify(r.concepts));
+  const r = mapPaths(["contracts/tls.json"]);
+  assert(r.concepts.join(",") === "tls", JSON.stringify(r.concepts));
 });
 ok("scene file naming an unknown concept → falls through to the module sweep (over-approximation, safe direction)", () => {
-  const r = mapPaths(["src/components/animations/drones/no-such-concept-scene.tsx"]);
-  const drIds = manifest.concepts.filter((c) => c.module === "drones").map((c) => c.id).sort();
-  assert(r.mode === "slice" && r.concepts.join(",") === drIds.join(","), `mode=${r.mode} n=${r.concepts.length}`);
+  const r = mapPaths(["src/components/animations/networking/no-such-concept-scene.tsx"]);
+  const netIds = manifest.concepts.filter((c) => c.module === "networking").map((c) => c.id).sort();
+  assert(r.mode === "slice" && r.concepts.join(",") === netIds.join(","), `mode=${r.mode} n=${r.concepts.length}`);
   assert(r.matches[0].glob.endsWith(":module/**"), JSON.stringify(r.matches[0]));
 });
 ok("scene file with a LYING module directory (id exists elsewhere) → sweep catches it, safe direction", () => {
-  // dr-battery lives under drones/ — placing it under networking/ must not produce a false 1-concept slice
-  const r = mapPaths(["src/components/animations/networking/dr-battery-scene.tsx"]);
-  const netIds = manifest.concepts.filter((c) => c.module === "networking").map((c) => c.id).sort();
-  assert(r.mode === "slice" && r.concepts.join(",") === netIds.join(","), `mode=${r.mode} n=${r.concepts.length}`);
+  // py-lists lives under python/ — placing it under networking/ must not produce a false 1-concept slice
+  const r = mapPaths(["src/components/animations/networking/py-lists-scene.tsx"]);
+  const netIdsHere = manifest.concepts.filter((c) => c.module === "networking").map((c) => c.id).sort();
+  assert(r.mode === "slice" && r.concepts.join(",") === netIdsHere.join(","), `mode=${r.mode} n=${r.concepts.length}`);
 });
 
 /* ---------- 3. module-scope mapping ---------- */
 
 ok("quiz bank → whole module (documented over-approximation)", () => {
-  const r = mapPaths(["src/content/quizzes/drones-b.ts"]);
-  const droneIds = manifest.concepts.filter((c) => c.module === "drones").map((c) => c.id);
-  assert(r.mode === "slice" && r.concepts.join(",") === [...droneIds].sort().join(","), `got ${r.concepts.length}, want ${droneIds.length}`);
+  const r = mapPaths(["src/content/quizzes/python-b.ts"]);
+  const pyIds2 = manifest.concepts.filter((c) => c.module === "python").map((c) => c.id);
+  assert(r.mode === "slice" && r.concepts.join(",") === [...pyIds2].sort().join(","), `got ${r.concepts.length}, want ${pyIds2.length}`);
 });
 ok("module animation directory sweep → that module", () => {
   const r = mapPaths(["src/components/animations/robotics/README.md"]);
@@ -134,8 +134,8 @@ ok("mixed known+unknown → FULL (one unknown poisons the slice toward safety)",
 });
 ok("state estimate equals the canonical state math for the full catalog", () => {
   const r = mapPaths(["src/components/animations/shared.tsx"]);
-  // canonical proof anchor: the full-catalog run = 8,928 states
-  assert(r.estimatedStates === 8928, `estimatedStates=${r.estimatedStates}`);
+  // canonical proof anchor: the full-catalog run = 6,412 states (45 concepts)
+  assert(r.estimatedStates === 6412, `estimatedStates=${r.estimatedStates}`);
 });
 
 /* ---------- 5. first-match-wins determinism ---------- */
@@ -146,12 +146,12 @@ ok("specific rule beats the general src/** sweep (scene file does NOT escalate)"
   const iAll = map.rules.findIndex((r) => r.glob === "src/**");
   assert(iScene !== -1 && iAll !== -1 && iScene < iAll, "map order broken: :id-scene rule must precede src/**");
 });
-ok("multi-capture segment: `:id-loop.tsx` captures hyphenated ids correctly (dr-radio-link)", () => {
-  const r = mapPaths(["src/components/animations/ambient/drones/dr-radio-link-loop.tsx"]);
-  assert(r.concepts.join(",") === "dr-radio-link", JSON.stringify(r.concepts));
+ok("multi-capture segment: `:id-loop.tsx` captures hyphenated ids correctly (py-lists)", () => {
+  const r = mapPaths(["src/components/animations/ambient/python/py-lists-loop.tsx"]);
+  assert(r.concepts.join(",") === "py-lists", JSON.stringify(r.concepts));
 });
 ok("engine honors first-match-wins regardless of array order", () => {
-  const r = mapPaths(["src/components/animations/drones/dr-battery-scene.tsx"]);
+  const r = mapPaths(["src/components/animations/networking/nat-scene.tsx"]);
   assert(r.matches[0].glob.includes(":id-scene"), JSON.stringify(r.matches[0]));
 });
 

@@ -11,6 +11,7 @@ import { BESPOKE_GUIDED_IDS, loadGuidedScene, loadAmbientScene, loadConceptAsset
 import { getGuidedScene, getAmbientScene, getContent } from "../src/components/animations/registry.tsx";
 import { CONCEPT_SEEDS } from "../src/content/seeds.ts";
 import { MODULE_IDS, moduleSequence } from "../src/content/modules.ts";
+import { GENERATED_CONCEPTS } from "../src/generated/manifest.ts";
 
 let failures = 0;
 const fail = (msg) => { failures++; console.error("  ✗ " + msg); };
@@ -19,8 +20,10 @@ const ok = (msg) => console.log("  ✓ " + msg);
 const allIds = MODULE_IDS.flatMap((m) => moduleSequence(m));
 
 /* 1 — same concept universe (45 flagship + 17 drones) */
-if (allIds.length !== 62) fail(`expected 62 concepts, found ${allIds.length}`);
-else ok("62 concepts in module sequence");
+/* the catalog size is generated (courses/**); the test pins the LAW
+   (one sequence covering the whole manifest), not a hand-typed number */
+if (allIds.length !== GENERATED_CONCEPTS.length) fail(`expected ${GENERATED_CONCEPTS.length} concepts, found ${allIds.length}`);
+else ok(`${allIds.length} concepts in module sequence`);
 
 /* 2 — bespoke set parity */
 for (const id of allIds) {
@@ -53,7 +56,7 @@ for (const id of allIds) {
   );
 }
 await Promise.all(checks);
-if (failures === 0) ok(`all 62 concepts load via lazy loaders with content parity`);
+if (failures === 0) ok(`all ${GENERATED_CONCEPTS.length} concepts load via lazy loaders with content parity`);
 
 /* 4 — storyboard fallback for py-libraries */
 const pyLib = await loadGuidedScene("py-libraries");

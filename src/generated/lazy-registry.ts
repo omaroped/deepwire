@@ -13,23 +13,6 @@ import type { BilingualConcept } from "@/content/types";
 import type { Lang } from "@/lib/i18n/dictionaries";
 
 import { DESC_DNS } from "@/components/animations/loop-descriptions";
-import { DESC_DR_ANATOMY } from "@/components/animations/loop-descriptions";
-import { DESC_DR_BATTERY } from "@/components/animations/loop-descriptions";
-import { DESC_DR_BRUSHLESS } from "@/components/animations/loop-descriptions";
-import { DESC_DR_BUILD_TO_FLY } from "@/components/animations/loop-descriptions";
-import { DESC_DR_CONTROL_MODES } from "@/components/animations/loop-descriptions";
-import { DESC_DR_ESC_PWM } from "@/components/animations/loop-descriptions";
-import { DESC_DR_FLIGHT_CONTROLLER } from "@/components/animations/loop-descriptions";
-import { DESC_DR_FLIGHT_TIME } from "@/components/animations/loop-descriptions";
-import { DESC_DR_FOUR_FORCES } from "@/components/animations/loop-descriptions";
-import { DESC_DR_GCS } from "@/components/animations/loop-descriptions";
-import { DESC_DR_POWER_GRID } from "@/components/animations/loop-descriptions";
-import { DESC_DR_PROPULSION_CHOICE } from "@/components/animations/loop-descriptions";
-import { DESC_DR_QUAD_DYNAMICS } from "@/components/animations/loop-descriptions";
-import { DESC_DR_RADIO_LINK } from "@/components/animations/loop-descriptions";
-import { DESC_DR_RC_CHAIN } from "@/components/animations/loop-descriptions";
-import { DESC_DR_SKY_CONDITIONS } from "@/components/animations/loop-descriptions";
-import { DESC_DR_TYPES } from "@/components/animations/loop-descriptions";
 import { DESC_IP_ADDRESS } from "@/components/animations/loop-descriptions";
 import { DESC_PY_VARIABLES } from "@/components/animations/loop-descriptions";
 import { DESC_RB_INDUSTRIAL } from "@/components/animations/loop-descriptions";
@@ -119,23 +102,6 @@ export const GENERATED_GUIDED_LOADERS: Record<string, GuidedLoader> = {
 "py-modules": GL(() => Promise.all([import("@/components/animations/python/py-modules-scene"), import("@/components/animations/python/py-modules-labels")]).then(([s, l]) => ({ Scene: s.PyModulesScene, labels: l.PY_MODULES_SCENE_LABELS }))),
 "py-files": GL(() => Promise.all([import("@/components/animations/python/py-files-scene"), import("@/components/animations/python/py-files-labels")]).then(([s, l]) => ({ Scene: s.PyFilesScene, labels: l.PY_FILES_SCENE_LABELS }))),
 "py-exceptions": GL(() => Promise.all([import("@/components/animations/python/py-exceptions-scene"), import("@/components/animations/python/py-exceptions-labels")]).then(([s, l]) => ({ Scene: s.PyExceptionsScene, labels: l.PY_EXCEPTIONS_SCENE_LABELS }))),
-"dr-anatomy": GL(() => import("@/components/animations/drones/dr-anatomy-scene").then((m) => ({ Scene: m.DrAnatomyScene, labels: m.DR_ANATOMY_SCENE_LABELS }))),
-"dr-types": GL(() => import("@/components/animations/drones/dr-types-scene").then((m) => ({ Scene: m.DrTypesScene, labels: m.DR_TYPES_SCENE_LABELS }))),
-"dr-quad-dynamics": GL(() => import("@/components/animations/drones/dr-quad-dynamics-scene").then((m) => ({ Scene: m.DrQuadDynamicsScene, labels: m.DR_QUAD_DYNAMICS_SCENE_LABELS }))),
-"dr-four-forces": GL(() => import("@/components/animations/drones/dr-four-forces-scene").then((m) => ({ Scene: m.DrFourForcesScene, labels: m.DR_FOUR_FORCES_SCENE_LABELS }))),
-"dr-sky-conditions": GL(() => import("@/components/animations/drones/dr-sky-conditions-scene").then((m) => ({ Scene: m.DrSkyConditionsScene, labels: m.DR_SKY_CONDITIONS_SCENE_LABELS }))),
-"dr-brushless": GL(() => import("@/components/animations/drones/dr-brushless-scene").then((m) => ({ Scene: m.DrBrushlessScene, labels: m.DR_BRUSHLESS_SCENE_LABELS }))),
-"dr-esc-pwm": GL(() => import("@/components/animations/drones/dr-esc-pwm-scene").then((m) => ({ Scene: m.DrEscPwmScene, labels: m.DR_ESC_PWM_SCENE_LABELS }))),
-"dr-propulsion-choice": GL(() => import("@/components/animations/drones/dr-propulsion-choice-scene").then((m) => ({ Scene: m.DrPropulsionChoiceScene, labels: m.DR_PROPULSION_CHOICE_SCENE_LABELS }))),
-"dr-battery": GL(() => import("@/components/animations/drones/dr-battery-scene").then((m) => ({ Scene: m.DrBatteryScene, labels: m.DR_BATTERY_SCENE_LABELS }))),
-"dr-flight-time": GL(() => import("@/components/animations/drones/dr-flight-time-scene").then((m) => ({ Scene: m.DrFlightTimeScene, labels: m.DR_FLIGHT_TIME_SCENE_LABELS }))),
-"dr-power-grid": GL(() => import("@/components/animations/drones/dr-power-grid-scene").then((m) => ({ Scene: m.DrPowerGridScene, labels: m.DR_POWER_GRID_SCENE_LABELS }))),
-"dr-flight-controller": GL(() => import("@/components/animations/drones/dr-flight-controller-scene").then((m) => ({ Scene: m.DrFlightControllerScene, labels: m.DR_FLIGHT_CONTROLLER_SCENE_LABELS }))),
-"dr-rc-chain": GL(() => import("@/components/animations/drones/dr-rc-chain-scene").then((m) => ({ Scene: m.DrRcChainScene, labels: m.DR_RC_CHAIN_SCENE_LABELS }))),
-"dr-control-modes": GL(() => import("@/components/animations/drones/dr-control-modes-scene").then((m) => ({ Scene: m.DrControlModesScene, labels: m.DR_CONTROL_MODES_SCENE_LABELS }))),
-"dr-radio-link": GL(() => import("@/components/animations/drones/dr-radio-link-scene").then((m) => ({ Scene: m.DrRadioLinkScene, labels: m.DR_RADIO_LINK_SCENE_LABELS }))),
-"dr-gcs": GL(() => import("@/components/animations/drones/dr-gcs-scene").then((m) => ({ Scene: m.DrGcsScene, labels: m.DR_GCS_SCENE_LABELS }))),
-"dr-build-to-fly": GL(() => import("@/components/animations/drones/dr-build-to-fly-scene").then((m) => ({ Scene: m.DrBuildToFlyScene, labels: m.DR_BUILD_TO_FLY_SCENE_LABELS }))),
 };
 
 export const GENERATED_AMBIENT_LOADERS: Record<string, AmbientLoader> = {
@@ -183,23 +149,6 @@ export const GENERATED_AMBIENT_LOADERS: Record<string, AmbientLoader> = {
 "py-modules": AL(() => import("@/components/animations/ambient/python/py-modules-loop").then((m) => ({ Loop: m.PyModulesLoop, desc: PY_MODULES_LOOP_LABELS }))),
 "py-files": AL(() => import("@/components/animations/ambient/python/py-files-loop").then((m) => ({ Loop: m.PyFilesLoop, desc: PY_FILES_LOOP_LABELS }))),
 "py-exceptions": AL(() => import("@/components/animations/ambient/python/py-exceptions-loop").then((m) => ({ Loop: m.PyExceptionsLoop, desc: PY_EXCEPTIONS_LOOP_LABELS }))),
-"dr-anatomy": AL(() => import("@/components/animations/ambient/drones/dr-anatomy-loop").then((m) => ({ Loop: m.DrAnatomyLoop, desc: DESC_DR_ANATOMY }))),
-"dr-types": AL(() => import("@/components/animations/ambient/drones/dr-types-loop").then((m) => ({ Loop: m.DrTypesLoop, desc: DESC_DR_TYPES }))),
-"dr-quad-dynamics": AL(() => import("@/components/animations/ambient/drones/dr-quad-dynamics-loop").then((m) => ({ Loop: m.DrQuadDynamicsLoop, desc: DESC_DR_QUAD_DYNAMICS }))),
-"dr-four-forces": AL(() => import("@/components/animations/ambient/drones/dr-four-forces-loop").then((m) => ({ Loop: m.DrFourForcesLoop, desc: DESC_DR_FOUR_FORCES }))),
-"dr-sky-conditions": AL(() => import("@/components/animations/ambient/drones/dr-sky-conditions-loop").then((m) => ({ Loop: m.DrSkyConditionsLoop, desc: DESC_DR_SKY_CONDITIONS }))),
-"dr-brushless": AL(() => import("@/components/animations/ambient/drones/dr-brushless-loop").then((m) => ({ Loop: m.DrBrushlessLoop, desc: DESC_DR_BRUSHLESS }))),
-"dr-esc-pwm": AL(() => import("@/components/animations/ambient/drones/dr-esc-pwm-loop").then((m) => ({ Loop: m.DrEscPwmLoop, desc: DESC_DR_ESC_PWM }))),
-"dr-propulsion-choice": AL(() => import("@/components/animations/ambient/drones/dr-propulsion-choice-loop").then((m) => ({ Loop: m.DrPropulsionChoiceLoop, desc: DESC_DR_PROPULSION_CHOICE }))),
-"dr-battery": AL(() => import("@/components/animations/ambient/drones/dr-battery-loop").then((m) => ({ Loop: m.DrBatteryLoop, desc: DESC_DR_BATTERY }))),
-"dr-flight-time": AL(() => import("@/components/animations/ambient/drones/dr-flight-time-loop").then((m) => ({ Loop: m.DrFlightTimeLoop, desc: DESC_DR_FLIGHT_TIME }))),
-"dr-power-grid": AL(() => import("@/components/animations/ambient/drones/dr-power-grid-loop").then((m) => ({ Loop: m.DrPowerGridLoop, desc: DESC_DR_POWER_GRID }))),
-"dr-flight-controller": AL(() => import("@/components/animations/ambient/drones/dr-flight-controller-loop").then((m) => ({ Loop: m.DrFlightControllerLoop, desc: DESC_DR_FLIGHT_CONTROLLER }))),
-"dr-rc-chain": AL(() => import("@/components/animations/ambient/drones/dr-rc-chain-loop").then((m) => ({ Loop: m.DrRcChainLoop, desc: DESC_DR_RC_CHAIN }))),
-"dr-control-modes": AL(() => import("@/components/animations/ambient/drones/dr-control-modes-loop").then((m) => ({ Loop: m.DrControlModesLoop, desc: DESC_DR_CONTROL_MODES }))),
-"dr-radio-link": AL(() => import("@/components/animations/ambient/drones/dr-radio-link-loop").then((m) => ({ Loop: m.DrRadioLinkLoop, desc: DESC_DR_RADIO_LINK }))),
-"dr-gcs": AL(() => import("@/components/animations/ambient/drones/dr-gcs-loop").then((m) => ({ Loop: m.DrGcsLoop, desc: DESC_DR_GCS }))),
-"dr-build-to-fly": AL(() => import("@/components/animations/ambient/drones/dr-build-to-fly-loop").then((m) => ({ Loop: m.DrBuildToFlyLoop, desc: DESC_DR_BUILD_TO_FLY }))),
 };
 
 export type ContentLoader = () => Promise<BilingualConcept>;
@@ -250,23 +199,6 @@ export const GENERATED_CONTENT_LOADERS: Record<string, ContentLoader> = {
   "py-files": () => import("./content/py-files").then((m) => m.pyFiles),
   "py-exceptions": () => import("./content/py-exceptions").then((m) => m.pyExceptions),
   "py-libraries": () => import("./content/py-libraries").then((m) => m.pyLibraries),
-  "dr-anatomy": () => import("./content/dr-anatomy").then((m) => m.drAnatomy),
-  "dr-types": () => import("./content/dr-types").then((m) => m.drTypes),
-  "dr-quad-dynamics": () => import("./content/dr-quad-dynamics").then((m) => m.drQuadDynamics),
-  "dr-four-forces": () => import("./content/dr-four-forces").then((m) => m.drFourForces),
-  "dr-sky-conditions": () => import("./content/dr-sky-conditions").then((m) => m.drSkyConditions),
-  "dr-brushless": () => import("./content/dr-brushless").then((m) => m.drBrushless),
-  "dr-esc-pwm": () => import("./content/dr-esc-pwm").then((m) => m.drEscPwm),
-  "dr-propulsion-choice": () => import("./content/dr-propulsion-choice").then((m) => m.drPropulsionChoice),
-  "dr-battery": () => import("./content/dr-battery").then((m) => m.drBattery),
-  "dr-flight-time": () => import("./content/dr-flight-time").then((m) => m.drFlightTime),
-  "dr-power-grid": () => import("./content/dr-power-grid").then((m) => m.drPowerGrid),
-  "dr-flight-controller": () => import("./content/dr-flight-controller").then((m) => m.drFlightController),
-  "dr-rc-chain": () => import("./content/dr-rc-chain").then((m) => m.drRcChain),
-  "dr-control-modes": () => import("./content/dr-control-modes").then((m) => m.drControlModes),
-  "dr-radio-link": () => import("./content/dr-radio-link").then((m) => m.drRadioLink),
-  "dr-gcs": () => import("./content/dr-gcs").then((m) => m.drGcs),
-  "dr-build-to-fly": () => import("./content/dr-build-to-fly").then((m) => m.drBuildToFly),
 };
 
 /* ---------- per-course fallback loaders (Q7.3; from course.yaml storyboard pointers) ---------- */
@@ -274,12 +206,10 @@ export const GENERATED_STORYBOARD_LOADERS: Record<string, () => Promise<{ Scene:
   "networking": () => import("@/components/animations/storyboards").then((m) => ({ Scene: m.NetworkingStory, labels: m.NETWORKING_STORY_LABELS })),
   "robotics": () => import("@/components/animations/storyboards").then((m) => ({ Scene: m.RoboticsStory, labels: m.ROBOTICS_STORY_LABELS })),
   "python": () => import("@/components/animations/storyboards").then((m) => ({ Scene: m.PythonStory, labels: m.PYTHON_STORY_LABELS })),
-  "drones": () => import("@/components/animations/storyboards").then((m) => ({ Scene: m.DronesStory, labels: m.DRONES_STORY_LABELS })),
 };
 
 export const GENERATED_AMBIENT_FALLBACK: Record<string, () => Promise<AmbientSceneEntry>> = {
   "networking": () => import("@/components/animations/ambient/module-ambient").then((m) => ({ Loop: m.NetworkingAmbient, desc: m.NETWORKING_AMBIENT_LABELS, bespoke: false })),
   "robotics": () => import("@/components/animations/ambient/module-ambient").then((m) => ({ Loop: m.RoboticsAmbient, desc: m.ROBOTICS_AMBIENT_LABELS, bespoke: false })),
   "python": () => import("@/components/animations/ambient/module-ambient").then((m) => ({ Loop: m.PythonAmbient, desc: m.PYTHON_AMBIENT_LABELS, bespoke: false })),
-  "drones": () => import("@/components/animations/ambient/module-ambient").then((m) => ({ Loop: m.DronesAmbient, desc: m.DRONES_AMBIENT_LABELS, bespoke: false })),
 };

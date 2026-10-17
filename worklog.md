@@ -464,3 +464,25 @@ Work Log:
 
 Next actions:
 - RB2 integrator: repoint the generated registry entry "rb-safety" from makeCompareScene(RB_SAFETY_GRAPH) to RbSafetyScene + RB_SAFETY_SCENE_LABELS (then bun run gen:registry); audit pass (overlap/occlusion/bounds/textsize) + goldens capture still to run repo-side; ambient loop rb-safety-loop already landed separately
+
+---
+Task ID: RB2-MAIN
+Agent: Coder (main agent, orchestrator)
+Task: Omar directive — the robotics loops/motion visuals must exist: all 13 archetype-shell concepts get bespoke guided scenes + ambient loops built in the exact code style of the networking section (packets-scene gold standard), precise concepts written and drawn, zero text overlap.
+
+Work Log:
+- Wrote the master creative contract docs/plan/anim-specs/rb2-master-brief.md: house-style laws (framer-only guided scenes, SMIL only via ambient engine, AR-truth labels, ≥12px, no-overlap zones, ≤390L ratchet, 12s phase-locked loops) + 13 per-scene 5-step choreographies + 13 loop briefs
+- Delegated implementation to 12 scoped sub-agents (3 wide batches hit the ~10min agent cap mid-flight → re-dispatched as 9 narrow tasks); every file landed; I fixed the one broken import (rb-pid-loop Aura now imported from ../../shared barrel) they flagged
+- Delivered: 13 guided scenes (rb-pid 389L, rb-fsm, rb-ros+kit, rb-actuators+kit, rb-kinematics, rb-ik, rb-frames+kit, rb-sensors+kit, rb-slam+kit, rb-planning+kit, rb-vision+kit, rb-ai+kit, rb-safety+kit) + 13 scene-labels modules (AR truth/EN mirror) + 13 ambient loops (480×270, DUR=12, engine helpers only) + 13 loop-texts — ~6,600 new lines
+- Wiring: 13 scene.yaml → bespoke + loop pointers; adr-lite.md escape hatch per concept (Q7.6 grandfather list stays frozen); gen:registry → 44 bespoke scenes, archetype rule OK; deleted 26 stale archetype graph/labels modules + 13 dead pre-rebuild ambient loop pairs; manifest/motion-map/search/checklists regenerated; state anchor 6332→6436 (13 new 12s loops add loop states)
+- Gate fixes on the new files: 2 SMIL seam violations (rb-pid-loop aura ramp, rb-vision-loop photo reset — both wrapped to start==end values); gate-period LCM fix (rb-ros-loop wheel 0→1440° over 12s); contrast baseline ratcheted (gate prefers CSS color over SVG fill — pre-existing artifact class, 746→452 known after regen); motion-map baseline ratcheted (progressive-annotation law, py-oop remains the mapped pilot)
+- Audit-driven QA (all 13 concepts × ar/en × guided+loop, 5 stepT samples): 3 defect classes found and fixed — (1) Node/browser trig ULP hydration mismatches → q2 quantizer law applied to rb-actuators-kit/scene, rb-ros-kit, rb-safety-kit, rb-ai-kit, rb-ik-scene, rb-kinematics-scene, rb-sensors-scene, rb-actuators-loop (new-house hydration law); (2) rb-fsm-loop 4th/5th event chips parked on destination pill labels → arrows re-landed clear (audit text-overlap 0); (3) rb-ik step-2 elbow-down arm + full reach circle overflowed the 540 stage → elbow-up branch + in-stage clipped boundary arcs (bounds 0)
+- Goldens: captured the full matrix for 15 robotics concepts (13 new + 2 kept) — 1,620 frames, 45/45 concepts exactly complete, 0 capture errors (capture requires a 0-violation frame: bounds/overlap/occlusion clean on every new scene across ar/en × paper/terminal × all steps + loop phases); re-captured after QA fixes (432 frames, 0 errors); visual-regress spot-checks pixel-identical (36/36, 108/108)
+- Verification: typecheck 0, lint 0, scan-smil 0, law-0 pass, gate-period/seam/velocity 0 new, audit 0 violations on all 13 new concepts (serial batches + dev-recycle against 4GB OOM), gates:fast EXIT 0, quiz-census GREEN 45/45
+- Committed 46c64e8 (scenes) + 8737e2e (wiring) + 543f78b (QA+goldens), pushed to origin/main
+
+Stage Summary:
+- Robotics now carries networking-grade motion: every concept page has a bespoke 5-step animated scene and every journey card a 12s ambient loop; the drones-free 15-concept course is fully bespoke-scene'd (rb-see-think-act + rb-localization kept their scenes, rewired labels unchanged)
+- New house law discovered and applied: quantize ALL trig-derived SVG coordinates (q2) — Node/browser ULP divergence is a hydration-error class the deterministic audit now catches
+- Known standing reds (not regressions): gate-matrix --strict "W1 contract" (needs contracts+goldens wiring per concept — goldens half now closed for robotics), contrast ratchet carries the platform-wide SVG-fill artifact class
+- Follow-ups: full motionIdeas[] annotation (py-oop pilot pattern) for the 13 scenes; contracts for the 13 concepts; full-tree visual:regress run (spot-checks clean); SEO <a> review stays parked post-deploy

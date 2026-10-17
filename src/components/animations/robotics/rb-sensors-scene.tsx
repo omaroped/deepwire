@@ -36,7 +36,9 @@ function arrowHead(x: number, y: number, angleDeg: number, color: string, s = 9)
   const a = (angleDeg * Math.PI) / 180;
   const b1 = a - 2.65;
   const b2 = a + 2.65;
-  const p = `${x} ${y} ${x + s * Math.cos(b1)} ${y + s * Math.sin(b1)} ${x + s * Math.cos(b2)} ${y + s * Math.sin(b2)}`;
+  /* q2: Node/browser trig differ in the last ULP (hydration law) */
+  const q2 = (v: number) => Math.round(v * 100) / 100;
+  const p = `${x} ${y} ${q2(x + s * Math.cos(b1))} ${q2(y + s * Math.sin(b1))} ${q2(x + s * Math.cos(b2))} ${q2(y + s * Math.sin(b2))}`;
   return <polygon points={p} fill={color} />;
 }
 
@@ -135,10 +137,12 @@ function StepEncoder({ labels: L, stepT }: { labels: RbSensorsLabels; stepT: num
       <g transform={`rotate(${(stepT * 720).toFixed(2)} 250 300)`}>
         {Array.from({ length: 12 }).map((_, k) => {
           const a = (k * 30 * Math.PI) / 180;
+          /* q2: Node/browser trig differ in the last ULP (hydration law) */
+          const q2 = (v: number) => Math.round(v * 100) / 100;
           return (
             <line key={k}
-              x1={250 + 74 * Math.cos(a)} y1={300 + 74 * Math.sin(a)}
-              x2={250 + 88 * Math.cos(a)} y2={300 + 88 * Math.sin(a)}
+              x1={q2(250 + 74 * Math.cos(a))} y1={q2(300 + 74 * Math.sin(a))}
+              x2={q2(250 + 88 * Math.cos(a))} y2={q2(300 + 88 * Math.sin(a))}
               stroke={k === 0 ? AMBER : CYAN} strokeWidth={k === 0 ? 3.5 : 2} strokeLinecap="round" />
           );
         })}

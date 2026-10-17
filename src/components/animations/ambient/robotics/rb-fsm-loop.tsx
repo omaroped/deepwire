@@ -40,8 +40,11 @@ const ARROWS: Arrow[] = [
   { sx: 118, sy: 110, cx: 146, cy: 80, ex: 204, ey: 64 },
   { sx: 280, sy: 60, cx: 326, cy: 68, ex: 362, ey: 100 },
   { sx: 398, sy: 127, cx: 388, cy: 164, ex: 332, ey: 186 },
-  { sx: 282, sy: 202, cx: 232, cy: 202, ex: 182, ey: 202 },
-  { sx: 126, sy: 186, cx: 94, cy: 176, ex: 84, ey: 141 },
+  /* 4th/5th chips park clear of the destination pill labels (audit
+     text-overlap fix): they land short-and-above / below-right of
+     the pill instead of on its label bbox */
+  { sx: 282, sy: 202, cx: 240, cy: 178, ex: 214, ey: 182 },
+  { sx: 126, sy: 186, cx: 100, cy: 176, ex: 102, ey: 154 },
 ];
 
 const arrowD = (a: Arrow) => `M ${a.sx} ${a.sy} Q ${a.cx} ${a.cy} ${a.ex} ${a.ey}`;

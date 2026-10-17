@@ -79,10 +79,10 @@ export function RbActuatorsLoop({ lang }: AmbientSceneProps) {
           return (
             <line
               key={a}
-              x1={88 + 8 * Math.cos(r)}
-              y1={148 + 8 * Math.sin(r)}
-              x2={88 + 14 * Math.cos(r)}
-              y2={148 + 14 * Math.sin(r)}
+              x1={+(88 + 8 * Math.cos(r)).toFixed(2)}
+              y1={+(148 + 8 * Math.sin(r)).toFixed(2)}
+              x2={+(88 + 14 * Math.cos(r)).toFixed(2)}
+              y2={+(148 + 14 * Math.sin(r)).toFixed(2)}
               stroke={INK3}
               strokeWidth={2}
               opacity={0.7}
@@ -104,10 +104,10 @@ export function RbActuatorsLoop({ lang }: AmbientSceneProps) {
         return (
           <line
             key={a}
-            x1={240 + 15 * Math.cos(r)}
-            y1={148 + 15 * Math.sin(r)}
-            x2={240 + 21 * Math.cos(r)}
-            y2={148 + 21 * Math.sin(r)}
+            x1={+(240 + 15 * Math.cos(r)).toFixed(2)}
+            y1={+(148 + 15 * Math.sin(r)).toFixed(2)}
+            x2={+(240 + 21 * Math.cos(r)).toFixed(2)}
+            y2={+(148 + 21 * Math.sin(r)).toFixed(2)}
             stroke={INK3}
             strokeWidth={2.5}
             opacity={0.6}

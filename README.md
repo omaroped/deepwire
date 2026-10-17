@@ -4,7 +4,7 @@
 > الشبكات · الروبوتات · بايثون · الطائرات المسيّرة — كل مفهوم فيديو تفاعلي
 > متحرك بلغة بصرية واحدة، مع اختبار قصير وسجل تقدّم محلي.
 
-**<!--COUNT:concepts-->45<!--/COUNT--> مفهومًا · <!--COUNT:modules-->3<!--/COUNT--> وحدات · <!--COUNT:quizQuestions-->216<!--/COUNT--> سؤالًا · أربع بوابات تحقق آلية** — الأرقام تُولَّد من
+**<!--COUNT:concepts-->45<!--/COUNT--> مفهومًا · <!--COUNT:modules-->3<!--/COUNT--> وحدات · <!--COUNT:quizQuestions-->226<!--/COUNT--> سؤالًا · أربع بوابات تحقق آلية** — الأرقام تُولَّد من
 `docs/counts.json` (المنتج الوحيد للأرقام؛ docs-lint يمنع الأرقام المكتوبة يدويًا)
 والتعداد المجموعي `count-census` يضمن تساوي أطوار المفاهيم في المصادر الأربعة.
 
@@ -13,7 +13,7 @@
 | المفاهيم (manifest · content · registry · goldens) | <!--COUNT:concepts-->62<!--/COUNT--> |
 | العقود التعليمية (بند لكل قانون في كل مشهد) | <!--COUNT:contracts-->62<!--/COUNT--> مفهومًا · <!--COUNT:contractClauses-->517<!--/COUNT--> بندًا |
 | الأسئلة (اختبار قصير لكل مفهوم) | <!--COUNT:quizQuestions-->301<!--/COUNT--> |
-| الأطر المرجعية البصرية (goldens) | <!--COUNT:goldensFmt-->2,232<!--/COUNT--> |
+| الأطر المرجعية البصرية (goldens) | <!--COUNT:goldensFmt-->1,620<!--/COUNT--> |
 
 - **الوضع الحالي**: docs/STATUS.generated.md (توليد آلي)
 - **البنية**: docs/architecture.md — الفصل «Invariants» يوثّق إغلاق القرص↔DOM

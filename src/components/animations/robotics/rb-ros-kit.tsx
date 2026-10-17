@@ -18,12 +18,14 @@ const INK3 = "var(--ink-3)";
 
 export const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const rad = (a: number) => (a * Math.PI) / 180;
+/* quantize — Node/browser trig differ in the last ULP (hydration law) */
+const q2 = (v: number) => Math.round(v * 100) / 100;
 
 /* small filled triangle pointing along `angleDeg` (0 = +x, y down) */
 export function arrowHead(x: number, y: number, angleDeg: number, color: string, s = 9) {
   const b1 = rad(angleDeg - 152);
   const b2 = rad(angleDeg + 152);
-  const p = `${x} ${y} ${x + s * Math.cos(b1)} ${y + s * Math.sin(b1)} ${x + s * Math.cos(b2)} ${y + s * Math.sin(b2)}`;
+  const p = `${x} ${y} ${q2(x + s * Math.cos(b1))} ${q2(y + s * Math.sin(b1))} ${q2(x + s * Math.cos(b2))} ${q2(y + s * Math.sin(b2))}`;
   return <polygon points={p} fill={color} />;
 }
 
@@ -63,8 +65,8 @@ export function GearGlyph({ x, y, color = AMBER }: { x: number; y: number; color
         const a = rad(i * 45);
         return (
           <line key={i}
-            x1={11 * Math.cos(a)} y1={11 * Math.sin(a)}
-            x2={16 * Math.cos(a)} y2={16 * Math.sin(a)}
+            x1={q2(11 * Math.cos(a))} y1={q2(11 * Math.sin(a))}
+            x2={q2(16 * Math.cos(a))} y2={q2(16 * Math.sin(a))}
             stroke={color} strokeWidth={3.4} strokeLinecap="round"
           />
         );

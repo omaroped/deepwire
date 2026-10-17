@@ -37,14 +37,16 @@ const L3 = 52;
 const REST: [number, number, number] = [-78, 42, 36];
 const TARGET: [number, number, number] = [-72, 48, 28];
 const RAD = Math.PI / 180;
+/* quantize — Node/browser trig differ in the last ULP (hydration law) */
+const q2 = (v: number) => Math.round(v * 100) / 100;
 
 function fk(base: { x: number; y: number }, pose: [number, number, number]) {
   const a1 = pose[0] * RAD;
   const a2 = a1 + pose[1] * RAD;
   const a3 = a2 + pose[2] * RAD;
-  const j2 = { x: base.x + L1 * Math.cos(a1), y: base.y + L1 * Math.sin(a1) };
-  const j3 = { x: j2.x + L2 * Math.cos(a2), y: j2.y + L2 * Math.sin(a2) };
-  const tip = { x: j3.x + L3 * Math.cos(a3), y: j3.y + L3 * Math.sin(a3) };
+  const j2 = { x: q2(base.x + L1 * Math.cos(a1)), y: q2(base.y + L1 * Math.sin(a1)) };
+  const j3 = { x: q2(j2.x + L2 * Math.cos(a2)), y: q2(j2.y + L2 * Math.sin(a2)) };
+  const tip = { x: q2(j3.x + L3 * Math.cos(a3)), y: q2(j3.y + L3 * Math.sin(a3)) };
   return { j2, j3, tip, a3 };
 }
 
@@ -141,8 +143,8 @@ function StepDof({ labels: L, stepT }: { labels: RbKinematicsLabels; stepT: numb
       <ArmGlyph base={base} pose={REST} />
       {arcs.map((a, i) => {
         const on = stepT > i / 3;
-        const p0 = { x: a.cx + a.r * Math.cos(a.a0 * RAD), y: a.cy + a.r * Math.sin(a.a0 * RAD) };
-        const p1 = { x: a.cx + a.r * Math.cos(a.a1 * RAD), y: a.cy + a.r * Math.sin(a.a1 * RAD) };
+        const p0 = { x: q2(a.cx + a.r * Math.cos(a.a0 * RAD)), y: q2(a.cy + a.r * Math.sin(a.a0 * RAD)) };
+        const p1 = { x: q2(a.cx + a.r * Math.cos(a.a1 * RAD)), y: q2(a.cy + a.r * Math.sin(a.a1 * RAD)) };
         return (
           <g key={i} opacity={on ? 1 : 0.15}>
             <path d={`M ${p0.x} ${p0.y} A ${a.r} ${a.r} 0 0 1 ${p1.x} ${p1.y}`} fill="none" stroke={on ? AMBER : "var(--ink-3)"} strokeWidth={3} strokeLinecap="round" />

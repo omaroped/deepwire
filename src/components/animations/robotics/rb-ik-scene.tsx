@@ -36,10 +36,13 @@ const RAD = Math.PI / 180;
 type Pose2 = { a1: number; rel2: number };
 type P2 = { x: number; y: number };
 
+/* quantize — Node/browser trig differ in the last ULP (hydration law) */
+const q2 = (v: number) => Math.round(v * 100) / 100;
+
 function fk2(b: P2, p: Pose2, l1: number, l2: number) {
-  const e = { x: b.x + l1 * Math.cos(p.a1), y: b.y + l1 * Math.sin(p.a1) };
+  const e = { x: q2(b.x + l1 * Math.cos(p.a1)), y: q2(b.y + l1 * Math.sin(p.a1)) };
   const a2 = p.a1 + p.rel2;
-  const tip = { x: e.x + l2 * Math.cos(a2), y: e.y + l2 * Math.sin(a2) };
+  const tip = { x: q2(e.x + l2 * Math.cos(a2)), y: q2(e.y + l2 * Math.sin(a2)) };
   return { e, tip, a2 };
 }
 
@@ -68,12 +71,12 @@ function Arm2({ b, pose, l1, l2, color, opacity = 1, tag = true, n = 1 }: { b: P
 
 function Arrow({ x1, y1, x2, y2, color }: { x1: number; y1: number; x2: number; y2: number; color: string }) {
   const a = Math.atan2(y2 - y1, x2 - x1);
-  const hx = x2 - 11 * Math.cos(a);
-  const hy = y2 - 11 * Math.sin(a);
+  const hx = q2(x2 - 11 * Math.cos(a));
+  const hy = q2(y2 - 11 * Math.sin(a));
   return (
     <g stroke={color} fill={color}>
       <line x1={x1} y1={y1} x2={hx} y2={hy} strokeWidth={2} />
-      <path d={`M ${x2} ${y2} L ${x2 - 12 * Math.cos(a - 0.42)} ${y2 - 12 * Math.sin(a - 0.42)} L ${x2 - 12 * Math.cos(a + 0.42)} ${y2 - 12 * Math.sin(a + 0.42)} Z`} stroke="none" />
+      <path d={`M ${x2} ${y2} L ${q2(x2 - 12 * Math.cos(a - 0.42))} ${q2(y2 - 12 * Math.sin(a - 0.42))} L ${q2(x2 - 12 * Math.cos(a + 0.42))} ${q2(y2 - 12 * Math.sin(a + 0.42))} Z`} stroke="none" />
     </g>
   );
 }
@@ -101,7 +104,7 @@ function StepFlip({ labels: L }: { labels: RbIkLabels }) {
   const pose: Pose2 = { a1: -60 * RAD, rel2: 35 * RAD };
   const { e, tip, a2 } = fk2(mini, pose, 70, 58);
   const a3 = a2 + 25 * RAD;
-  const j3 = { x: tip.x + 40 * Math.cos(a3), y: tip.y + 40 * Math.sin(a3) };
+  const j3 = { x: q2(tip.x + 40 * Math.cos(a3)), y: q2(tip.y + 40 * Math.sin(a3)) };
   const cross = { x: 700, y: 262 };
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -187,20 +190,26 @@ function StepTwo({ labels: L, stepT }: { labels: RbIkLabels; stepT: number }) {
 function StepUnreachable({ labels: L, stepT }: { labels: RbIkLabels; stepT: number }) {
   const b = { x: 300, y: 415 };
   const R = 236;
-  const dirx = Math.cos(-35 * RAD);
-  const diry = Math.sin(-35 * RAD);
+  const dirx = q2(Math.cos(-35 * RAD));
+  const diry = q2(Math.sin(-35 * RAD));
   const slide = stepT < 0.45 ? stepT / 0.45 : stepT < 0.55 ? 1 : 1 - (stepT - 0.55) / 0.45;
   const dist = 150 + 140 * slide;
   const t = { x: b.x + dist * dirx, y: b.y + dist * diry };
   const out = dist > R;
-  const pose: Pose2 = out ? { a1: -35 * RAD, rel2: 0 } : ik2(b, t, 118, 118, false);
+  /* elbow-up (flip=true): the elbow-down branch dips past the stage
+     bottom edge at this base height (bounds audit) — and an upward
+     reach reads correctly for an up-right target */
+  const pose: Pose2 = out ? { a1: -35 * RAD, rel2: 0 } : ik2(b, t, 118, 118, true);
   const { tip } = fk2(b, pose, 118, 118);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
         {L.s3Hint}
       </Lbl>
-      <path d={`M ${b.x - R} ${b.y} A ${R} ${R} 0 0 1 ${b.x + R} ${b.y}`} fill="none" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="7 9" />
+      {/* reach boundary — the circle's in-stage arcs only (R dips to
+          y=651 at full circle; clipped where it leaves the 540 stage) */}
+      <path d="M 97.4 536 A 236 236 0 0 0 300 179" fill="none" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="7 9" />
+      <path d="M 300 179 A 236 236 0 0 1 502.6 536" fill="none" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="7 9" />
       <line x1={b.x - R} y1={b.y} x2={b.x + R} y2={b.y} stroke="var(--ink-3)" strokeWidth={1.6} />
       <Arm2 b={b} pose={pose} l1={118} l2={118} color={ACC} />
       <Aura x={t.x} y={t.y} r={26} color={AMBER} pulse={false} peak={out ? 0.5 : 0.75} />

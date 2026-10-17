@@ -24,7 +24,9 @@ const rad = (a: number) => (a * Math.PI) / 180;
 export function arrowHead(x: number, y: number, angleDeg: number, color: string, s = 9) {
   const b1 = rad(angleDeg - 152);
   const b2 = rad(angleDeg + 152);
-  const p = `${x} ${y} ${x + s * Math.cos(b1)} ${y + s * Math.sin(b1)} ${x + s * Math.cos(b2)} ${y + s * Math.sin(b2)}`;
+  /* q2: Node/browser trig differ in the last ULP (hydration law) */
+  const q2 = (v: number) => Math.round(v * 100) / 100;
+  const p = `${x} ${y} ${q2(x + s * Math.cos(b1))} ${q2(y + s * Math.sin(b1))} ${q2(x + s * Math.cos(b2))} ${q2(y + s * Math.sin(b2))}`;
   return <polygon points={p} fill={color} />;
 }
 

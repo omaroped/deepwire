@@ -13,9 +13,14 @@ import { motion } from "framer-motion";
 
 export const rad = (a: number) => (a * Math.PI) / 180;
 
+/* quantize to 2 decimals — Node and browser trig differ in the last
+ * ULP; unquantized coords made the server/client d= strings mismatch
+ * (hydration error, audit page-error class). Deterministic everywhere. */
+const q2 = (v: number) => Math.round(v * 100) / 100;
+
 export const pt = (cx: number, cy: number, r: number, a: number): [number, number] => [
-  cx + r * Math.cos(rad(a)),
-  cy + r * Math.sin(rad(a)),
+  q2(cx + r * Math.cos(rad(a))),
+  q2(cy + r * Math.sin(rad(a))),
 ];
 
 /* open arc a0→a1 (clockwise, SVG y-down) */

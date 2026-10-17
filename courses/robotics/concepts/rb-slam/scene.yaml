@@ -1,8 +1,12 @@
 concept: rb-slam
-archetype: map
-data:
-  module: robotics/rb-slam-graph
-  export: RB_SLAM_GRAPH
+bespoke: robotics/rb-slam-scene
+guidedExport: RbSlamScene
 labels:
-  module: robotics/rb-slam-labels
-  export: RB_SLAM_LABELS
+  module: robotics/rb-slam-scene-labels
+  export: RB_SLAM_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-slam-loop
+  export: RbSlamLoop
+  desc:
+    module: ambient/robotics/rb-slam-loop-texts
+    export: RB_SLAM_LOOP_LABELS

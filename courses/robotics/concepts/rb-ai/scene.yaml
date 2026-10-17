@@ -1,8 +1,12 @@
 concept: rb-ai
-archetype: timeline
-data:
-  module: robotics/rb-ai-graph
-  export: RB_AI_GRAPH
+bespoke: robotics/rb-ai-scene
+guidedExport: RbAiScene
 labels:
-  module: robotics/rb-ai-labels
-  export: RB_AI_LABELS
+  module: robotics/rb-ai-scene-labels
+  export: RB_AI_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-ai-loop
+  export: RbAiLoop
+  desc:
+    module: ambient/robotics/rb-ai-loop-texts
+    export: RB_AI_LOOP_LABELS

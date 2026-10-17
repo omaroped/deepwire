@@ -1,8 +1,12 @@
 concept: rb-frames
-archetype: map
-data:
-  module: robotics/rb-frames-graph
-  export: RB_FRAMES_GRAPH
+bespoke: robotics/rb-frames-scene
+guidedExport: RbFramesScene
 labels:
-  module: robotics/rb-frames-labels
-  export: RB_FRAMES_LABELS
+  module: robotics/rb-frames-scene-labels
+  export: RB_FRAMES_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-frames-loop
+  export: RbFramesLoop
+  desc:
+    module: ambient/robotics/rb-frames-loop-texts
+    export: RB_FRAMES_LOOP_LABELS

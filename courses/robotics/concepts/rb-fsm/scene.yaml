@@ -1,8 +1,12 @@
 concept: rb-fsm
-archetype: state-machine
-data:
-  module: robotics/rb-fsm-graph
-  export: RB_FSM_GRAPH
+bespoke: robotics/rb-fsm-scene
+guidedExport: RbFsmScene
 labels:
-  module: robotics/rb-fsm-labels
-  export: RB_FSM_LABELS
+  module: robotics/rb-fsm-scene-labels
+  export: RB_FSM_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-fsm-loop
+  export: RbFsmLoop
+  desc:
+    module: ambient/robotics/rb-fsm-loop-texts
+    export: RB_FSM_LOOP_LABELS

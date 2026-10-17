@@ -1,8 +1,12 @@
 concept: rb-planning
-archetype: map
-data:
-  module: robotics/rb-planning-graph
-  export: RB_PLANNING_GRAPH
+bespoke: robotics/rb-planning-scene
+guidedExport: RbPlanningScene
 labels:
-  module: robotics/rb-planning-labels
-  export: RB_PLANNING_LABELS
+  module: robotics/rb-planning-scene-labels
+  export: RB_PLANNING_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-planning-loop
+  export: RbPlanningLoop
+  desc:
+    module: ambient/robotics/rb-planning-loop-texts
+    export: RB_PLANNING_LOOP_LABELS

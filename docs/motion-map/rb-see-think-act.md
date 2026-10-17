@@ -1,6 +1,6 @@
 <!-- generated — edit scenes, not this file (regenerate: bun run motion:map) -->
 
-# robotics · rb-see-think-act — ارَ–فكّر–تحرَّك
+# robotics · rb-see-think-act — حلقة الإحساس والتفكير والعمل
 
 Every row: a moving element, the idea it teaches, and which guided steps the idea serves. The S305 SME review asks exactly one question per row: *does the motion match the idea?*
 

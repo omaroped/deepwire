@@ -1,8 +1,12 @@
 concept: rb-pid
-archetype: flow
-data:
-  module: robotics/rb-pid-graph
-  export: RB_PID_GRAPH
+bespoke: robotics/rb-pid-scene
+guidedExport: RbPidScene
 labels:
-  module: robotics/rb-pid-labels
-  export: RB_PID_LABELS
+  module: robotics/rb-pid-scene-labels
+  export: RB_PID_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-pid-loop
+  export: RbPidLoop
+  desc:
+    module: ambient/robotics/rb-pid-loop-texts
+    export: RB_PID_LOOP_LABELS

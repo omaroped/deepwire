@@ -730,7 +730,7 @@ export type GeneratedConcept = (typeof GENERATED_CONCEPTS)[number];
 export const GENERATED_CONCEPT_IDS: readonly string[] = GENERATED_CONCEPTS.map((c) => c.id);
 
 export const GENERATED_BESPOKE_GUIDED_IDS: readonly string[] = ["ip-address","dns","ports","mac-address","packets","nat","dhcp","osi","subnetting","router-switch","tcp-udp","http-https","tls","firewall","vpn","rb-see-think-act","rb-actuators","rb-sensors","rb-pid","rb-fsm","rb-frames","rb-kinematics","rb-ik","rb-localization","rb-slam","rb-planning","rb-vision","rb-ros","rb-ai","rb-safety","py-variables","py-types","py-operators","py-conditions","py-loops","py-functions","py-lists","py-dicts","py-sets","py-tuples","py-oop","py-modules","py-files","py-exceptions"];
-export const GENERATED_ARCHETYPE_IDS: readonly string[] = ["rb-actuators","rb-sensors","rb-pid","rb-fsm","rb-frames","rb-kinematics","rb-ik","rb-slam","rb-planning","rb-vision","rb-ros","rb-ai","rb-safety"];
+export const GENERATED_ARCHETYPE_IDS: readonly string[] = [];
 
 /** concept id → owning course id (pure data lookup). */
 export function generatedCourseOfConcept(id: string): string | undefined {

@@ -1,8 +1,12 @@
 concept: rb-ros
-archetype: flow
-data:
-  module: robotics/rb-ros-graph
-  export: RB_ROS_GRAPH
+bespoke: robotics/rb-ros-scene
+guidedExport: RbRosScene
 labels:
-  module: robotics/rb-ros-labels
-  export: RB_ROS_LABELS
+  module: robotics/rb-ros-scene-labels
+  export: RB_ROS_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-ros-loop
+  export: RbRosLoop
+  desc:
+    module: ambient/robotics/rb-ros-loop-texts
+    export: RB_ROS_LOOP_LABELS

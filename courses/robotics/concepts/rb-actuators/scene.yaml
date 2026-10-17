@@ -1,8 +1,12 @@
 concept: rb-actuators
-archetype: compare
-data:
-  module: robotics/rb-actuators-graph
-  export: RB_ACTUATORS_GRAPH
+bespoke: robotics/rb-actuators-scene
+guidedExport: RbActuatorsScene
 labels:
-  module: robotics/rb-actuators-labels
-  export: RB_ACTUATORS_LABELS
+  module: robotics/rb-actuators-scene-labels
+  export: RB_ACTUATORS_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-actuators-loop
+  export: RbActuatorsLoop
+  desc:
+    module: ambient/robotics/rb-actuators-loop-texts
+    export: RB_ACTUATORS_LOOP_LABELS

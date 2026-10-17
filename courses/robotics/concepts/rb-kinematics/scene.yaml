@@ -1,8 +1,12 @@
 concept: rb-kinematics
-archetype: anatomy
-data:
-  module: robotics/rb-kinematics-graph
-  export: RB_KINEMATICS_GRAPH
+bespoke: robotics/rb-kinematics-scene
+guidedExport: RbKinematicsScene
 labels:
-  module: robotics/rb-kinematics-labels
-  export: RB_KINEMATICS_LABELS
+  module: robotics/rb-kinematics-scene-labels
+  export: RB_KINEMATICS_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-kinematics-loop
+  export: RbKinematicsLoop
+  desc:
+    module: ambient/robotics/rb-kinematics-loop-texts
+    export: RB_KINEMATICS_LOOP_LABELS

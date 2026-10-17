@@ -1,8 +1,12 @@
 concept: rb-sensors
-archetype: anatomy
-data:
-  module: robotics/rb-sensors-graph
-  export: RB_SENSORS_GRAPH
+bespoke: robotics/rb-sensors-scene
+guidedExport: RbSensorsScene
 labels:
-  module: robotics/rb-sensors-labels
-  export: RB_SENSORS_LABELS
+  module: robotics/rb-sensors-scene-labels
+  export: RB_SENSORS_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-sensors-loop
+  export: RbSensorsLoop
+  desc:
+    module: ambient/robotics/rb-sensors-loop-texts
+    export: RB_SENSORS_LOOP_LABELS

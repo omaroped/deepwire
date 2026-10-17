@@ -1,8 +1,12 @@
 concept: rb-safety
-archetype: compare
-data:
-  module: robotics/rb-safety-graph
-  export: RB_SAFETY_GRAPH
+bespoke: robotics/rb-safety-scene
+guidedExport: RbSafetyScene
 labels:
-  module: robotics/rb-safety-labels
-  export: RB_SAFETY_LABELS
+  module: robotics/rb-safety-scene-labels
+  export: RB_SAFETY_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-safety-loop
+  export: RbSafetyLoop
+  desc:
+    module: ambient/robotics/rb-safety-loop-texts
+    export: RB_SAFETY_LOOP_LABELS

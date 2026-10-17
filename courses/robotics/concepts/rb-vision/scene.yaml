@@ -1,8 +1,12 @@
 concept: rb-vision
-archetype: flow
-data:
-  module: robotics/rb-vision-graph
-  export: RB_VISION_GRAPH
+bespoke: robotics/rb-vision-scene
+guidedExport: RbVisionScene
 labels:
-  module: robotics/rb-vision-labels
-  export: RB_VISION_LABELS
+  module: robotics/rb-vision-scene-labels
+  export: RB_VISION_SCENE_LABELS
+loop:
+  module: ambient/robotics/rb-vision-loop
+  export: RbVisionLoop
+  desc:
+    module: ambient/robotics/rb-vision-loop-texts
+    export: RB_VISION_LOOP_LABELS

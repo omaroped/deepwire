@@ -111,42 +111,68 @@ import { PyTypesLoop } from "@/components/animations/ambient/python/py-types-loo
 import { PyTypesScene } from "@/components/animations/python/py-types-scene";
 import { PyVariablesLoop } from "@/components/animations/ambient/python/py-variables-loop";
 import { PyVariablesScene, PY_VARIABLES_SCENE_LABELS } from "@/components/animations/python/py-variables-scene";
-import { RB_ACTUATORS_GRAPH } from "@/components/animations/robotics/rb-actuators-graph";
-import { RB_ACTUATORS_LABELS } from "@/components/animations/robotics/rb-actuators-labels";
-import { RB_AI_GRAPH } from "@/components/animations/robotics/rb-ai-graph";
-import { RB_AI_LABELS } from "@/components/animations/robotics/rb-ai-labels";
-import { RB_FRAMES_GRAPH } from "@/components/animations/robotics/rb-frames-graph";
-import { RB_FRAMES_LABELS } from "@/components/animations/robotics/rb-frames-labels";
-import { RB_FSM_GRAPH } from "@/components/animations/robotics/rb-fsm-graph";
-import { RB_FSM_LABELS } from "@/components/animations/robotics/rb-fsm-labels";
-import { RB_IK_GRAPH } from "@/components/animations/robotics/rb-ik-graph";
-import { RB_IK_LABELS } from "@/components/animations/robotics/rb-ik-labels";
-import { RB_KINEMATICS_GRAPH } from "@/components/animations/robotics/rb-kinematics-graph";
-import { RB_KINEMATICS_LABELS } from "@/components/animations/robotics/rb-kinematics-labels";
+import { RB_ACTUATORS_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-actuators-loop-texts";
+import { RB_ACTUATORS_SCENE_LABELS } from "@/components/animations/robotics/rb-actuators-scene-labels";
+import { RB_AI_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-ai-loop-texts";
+import { RB_AI_SCENE_LABELS } from "@/components/animations/robotics/rb-ai-scene-labels";
+import { RB_FRAMES_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-frames-loop-texts";
+import { RB_FRAMES_SCENE_LABELS } from "@/components/animations/robotics/rb-frames-scene-labels";
+import { RB_FSM_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-fsm-loop-texts";
+import { RB_FSM_SCENE_LABELS } from "@/components/animations/robotics/rb-fsm-scene-labels";
+import { RB_IK_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-ik-loop-texts";
+import { RB_IK_SCENE_LABELS } from "@/components/animations/robotics/rb-ik-scene-labels";
+import { RB_KINEMATICS_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-kinematics-loop-texts";
+import { RB_KINEMATICS_SCENE_LABELS } from "@/components/animations/robotics/rb-kinematics-scene-labels";
 import { RB_LOCALIZATION_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-localization-loop-texts";
 import { RB_LOCALIZATION_SCENE_LABELS } from "@/components/animations/robotics/rb-localization-labels";
-import { RB_PID_GRAPH } from "@/components/animations/robotics/rb-pid-graph";
-import { RB_PID_LABELS } from "@/components/animations/robotics/rb-pid-labels";
-import { RB_PLANNING_GRAPH } from "@/components/animations/robotics/rb-planning-graph";
-import { RB_PLANNING_LABELS } from "@/components/animations/robotics/rb-planning-labels";
-import { RB_ROS_GRAPH } from "@/components/animations/robotics/rb-ros-graph";
-import { RB_ROS_LABELS } from "@/components/animations/robotics/rb-ros-labels";
-import { RB_SAFETY_GRAPH } from "@/components/animations/robotics/rb-safety-graph";
-import { RB_SAFETY_LABELS } from "@/components/animations/robotics/rb-safety-labels";
+import { RB_PID_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-pid-loop-texts";
+import { RB_PID_SCENE_LABELS } from "@/components/animations/robotics/rb-pid-scene-labels";
+import { RB_PLANNING_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-planning-loop-texts";
+import { RB_PLANNING_SCENE_LABELS } from "@/components/animations/robotics/rb-planning-scene-labels";
+import { RB_ROS_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-ros-loop-texts";
+import { RB_ROS_SCENE_LABELS } from "@/components/animations/robotics/rb-ros-scene-labels";
+import { RB_SAFETY_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-safety-loop-texts";
+import { RB_SAFETY_SCENE_LABELS } from "@/components/animations/robotics/rb-safety-scene-labels";
 import { RB_SEE_THINK_ACT_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-see-think-act-loop-texts";
 import { RB_SEE_THINK_ACT_SCENE_LABELS } from "@/components/animations/robotics/rb-see-think-act-labels";
-import { RB_SENSORS_GRAPH } from "@/components/animations/robotics/rb-sensors-graph";
-import { RB_SENSORS_LABELS } from "@/components/animations/robotics/rb-sensors-labels";
-import { RB_SLAM_GRAPH } from "@/components/animations/robotics/rb-slam-graph";
-import { RB_SLAM_LABELS } from "@/components/animations/robotics/rb-slam-labels";
-import { RB_VISION_GRAPH } from "@/components/animations/robotics/rb-vision-graph";
-import { RB_VISION_LABELS } from "@/components/animations/robotics/rb-vision-labels";
+import { RB_SENSORS_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-sensors-loop-texts";
+import { RB_SENSORS_SCENE_LABELS } from "@/components/animations/robotics/rb-sensors-scene-labels";
+import { RB_SLAM_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-slam-loop-texts";
+import { RB_SLAM_SCENE_LABELS } from "@/components/animations/robotics/rb-slam-scene-labels";
+import { RB_VISION_LOOP_LABELS } from "@/components/animations/ambient/robotics/rb-vision-loop-texts";
+import { RB_VISION_SCENE_LABELS } from "@/components/animations/robotics/rb-vision-scene-labels";
 import { ROUTER_SWITCH_LOOP_LABELS } from "@/components/animations/ambient/networking/router-switch-loop-texts";
 import { ROUTER_SWITCH_SCENE_LABELS } from "@/components/animations/networking/router-switch-labels";
+import { RbActuatorsLoop } from "@/components/animations/ambient/robotics/rb-actuators-loop";
+import { RbActuatorsScene } from "@/components/animations/robotics/rb-actuators-scene";
+import { RbAiLoop } from "@/components/animations/ambient/robotics/rb-ai-loop";
+import { RbAiScene } from "@/components/animations/robotics/rb-ai-scene";
+import { RbFramesLoop } from "@/components/animations/ambient/robotics/rb-frames-loop";
+import { RbFramesScene } from "@/components/animations/robotics/rb-frames-scene";
+import { RbFsmLoop } from "@/components/animations/ambient/robotics/rb-fsm-loop";
+import { RbFsmScene } from "@/components/animations/robotics/rb-fsm-scene";
+import { RbIkLoop } from "@/components/animations/ambient/robotics/rb-ik-loop";
+import { RbIkScene } from "@/components/animations/robotics/rb-ik-scene";
+import { RbKinematicsLoop } from "@/components/animations/ambient/robotics/rb-kinematics-loop";
+import { RbKinematicsScene } from "@/components/animations/robotics/rb-kinematics-scene";
 import { RbLocalizationLoop } from "@/components/animations/ambient/robotics/rb-localization-loop";
 import { RbLocalizationScene } from "@/components/animations/robotics/rb-localization-scene";
+import { RbPidLoop } from "@/components/animations/ambient/robotics/rb-pid-loop";
+import { RbPidScene } from "@/components/animations/robotics/rb-pid-scene";
+import { RbPlanningLoop } from "@/components/animations/ambient/robotics/rb-planning-loop";
+import { RbPlanningScene } from "@/components/animations/robotics/rb-planning-scene";
+import { RbRosLoop } from "@/components/animations/ambient/robotics/rb-ros-loop";
+import { RbRosScene } from "@/components/animations/robotics/rb-ros-scene";
+import { RbSafetyLoop } from "@/components/animations/ambient/robotics/rb-safety-loop";
+import { RbSafetyScene } from "@/components/animations/robotics/rb-safety-scene";
 import { RbSeeThinkActLoop } from "@/components/animations/ambient/robotics/rb-see-think-act-loop";
 import { RbSeeThinkActScene } from "@/components/animations/robotics/rb-see-think-act-scene";
+import { RbSensorsLoop } from "@/components/animations/ambient/robotics/rb-sensors-loop";
+import { RbSensorsScene } from "@/components/animations/robotics/rb-sensors-scene";
+import { RbSlamLoop } from "@/components/animations/ambient/robotics/rb-slam-loop";
+import { RbSlamScene } from "@/components/animations/robotics/rb-slam-scene";
+import { RbVisionLoop } from "@/components/animations/ambient/robotics/rb-vision-loop";
+import { RbVisionScene } from "@/components/animations/robotics/rb-vision-scene";
 import { RouterSwitchLoop } from "@/components/animations/ambient/networking/router-switch-loop";
 import { RouterSwitchScene } from "@/components/animations/networking/router-switch-scene";
 import { SUBNETTING_LOOP_LABELS } from "@/components/animations/ambient/networking/subnetting-loop-texts";
@@ -170,13 +196,6 @@ import { firewall } from "./content/firewall";
 import { httpHttps } from "./content/http-https";
 import { ipAddress } from "./content/ip-address";
 import { macAddress } from "./content/mac-address";
-import { makeAnatomyScene } from "@/components/animations/archetypes/anatomy";
-import { makeCompareScene } from "@/components/animations/archetypes/compare";
-import { makeFlowScene } from "@/components/animations/archetypes/flow";
-import { makeMapScene } from "@/components/animations/archetypes/map";
-import { makeSequenceScene } from "@/components/animations/archetypes/sequence";
-import { makeStateMachineScene } from "@/components/animations/archetypes/state-machine";
-import { makeTimelineScene } from "@/components/animations/archetypes/timeline";
 import { nat } from "./content/nat";
 import { osi } from "./content/osi";
 import { packets } from "./content/packets";
@@ -234,20 +253,20 @@ export const SCENE_REGISTRY: Record<string, GuidedSceneEntry> = {
   "firewall": guided(FirewallScene, FIREWALL_SCENE_LABELS),
   "vpn": guided(VpnScene, VPN_SCENE_LABELS),
   "rb-see-think-act": guided(RbSeeThinkActScene, RB_SEE_THINK_ACT_SCENE_LABELS),
-  "rb-actuators": guided(makeCompareScene(RB_ACTUATORS_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · COMPARE" }), RB_ACTUATORS_LABELS),
-  "rb-sensors": guided(makeAnatomyScene(RB_SENSORS_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · ANATOMY" }), RB_SENSORS_LABELS),
-  "rb-pid": guided(makeFlowScene(RB_PID_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · FLOW" }), RB_PID_LABELS),
-  "rb-fsm": guided(makeStateMachineScene(RB_FSM_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · STATE-MACHINE" }), RB_FSM_LABELS),
-  "rb-frames": guided(makeMapScene(RB_FRAMES_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · MAP" }), RB_FRAMES_LABELS),
-  "rb-kinematics": guided(makeAnatomyScene(RB_KINEMATICS_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · ANATOMY" }), RB_KINEMATICS_LABELS),
-  "rb-ik": guided(makeSequenceScene(RB_IK_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · SEQUENCE" }), RB_IK_LABELS),
+  "rb-actuators": guided(RbActuatorsScene, RB_ACTUATORS_SCENE_LABELS),
+  "rb-sensors": guided(RbSensorsScene, RB_SENSORS_SCENE_LABELS),
+  "rb-pid": guided(RbPidScene, RB_PID_SCENE_LABELS),
+  "rb-fsm": guided(RbFsmScene, RB_FSM_SCENE_LABELS),
+  "rb-frames": guided(RbFramesScene, RB_FRAMES_SCENE_LABELS),
+  "rb-kinematics": guided(RbKinematicsScene, RB_KINEMATICS_SCENE_LABELS),
+  "rb-ik": guided(RbIkScene, RB_IK_SCENE_LABELS),
   "rb-localization": guided(RbLocalizationScene, RB_LOCALIZATION_SCENE_LABELS),
-  "rb-slam": guided(makeMapScene(RB_SLAM_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · MAP" }), RB_SLAM_LABELS),
-  "rb-planning": guided(makeMapScene(RB_PLANNING_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · MAP" }), RB_PLANNING_LABELS),
-  "rb-vision": guided(makeFlowScene(RB_VISION_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · FLOW" }), RB_VISION_LABELS),
-  "rb-ros": guided(makeFlowScene(RB_ROS_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · FLOW" }), RB_ROS_LABELS),
-  "rb-ai": guided(makeTimelineScene(RB_AI_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · TIMELINE" }), RB_AI_LABELS),
-  "rb-safety": guided(makeCompareScene(RB_SAFETY_GRAPH, { accentVar: "var(--mod-robotics)", dwg: "DWG ROBOTICS · COMPARE" }), RB_SAFETY_LABELS),
+  "rb-slam": guided(RbSlamScene, RB_SLAM_SCENE_LABELS),
+  "rb-planning": guided(RbPlanningScene, RB_PLANNING_SCENE_LABELS),
+  "rb-vision": guided(RbVisionScene, RB_VISION_SCENE_LABELS),
+  "rb-ros": guided(RbRosScene, RB_ROS_SCENE_LABELS),
+  "rb-ai": guided(RbAiScene, RB_AI_SCENE_LABELS),
+  "rb-safety": guided(RbSafetyScene, RB_SAFETY_SCENE_LABELS),
   "py-variables": guided(PyVariablesScene, PY_VARIABLES_SCENE_LABELS),
   "py-types": guided(PyTypesScene, PY_TYPES_SCENE_LABELS),
   "py-operators": guided(PyOperatorsScene, PY_OPERATORS_SCENE_LABELS),
@@ -345,9 +364,74 @@ export const AMBIENT_REGISTRY: Record<string, AmbientSceneEntry> = {
     desc: RB_SEE_THINK_ACT_LOOP_LABELS,
     bespoke: true,
   },
+  "rb-actuators": {
+    Loop: RbActuatorsLoop,
+    desc: RB_ACTUATORS_LOOP_LABELS,
+    bespoke: true,
+  },
+  "rb-sensors": {
+    Loop: RbSensorsLoop,
+    desc: RB_SENSORS_LOOP_LABELS,
+    bespoke: true,
+  },
+  "rb-pid": {
+    Loop: RbPidLoop,
+    desc: RB_PID_LOOP_LABELS,
+    bespoke: true,
+  },
+  "rb-fsm": {
+    Loop: RbFsmLoop,
+    desc: RB_FSM_LOOP_LABELS,
+    bespoke: true,
+  },
+  "rb-frames": {
+    Loop: RbFramesLoop,
+    desc: RB_FRAMES_LOOP_LABELS,
+    bespoke: true,
+  },
+  "rb-kinematics": {
+    Loop: RbKinematicsLoop,
+    desc: RB_KINEMATICS_LOOP_LABELS,
+    bespoke: true,
+  },
+  "rb-ik": {
+    Loop: RbIkLoop,
+    desc: RB_IK_LOOP_LABELS,
+    bespoke: true,
+  },
   "rb-localization": {
     Loop: RbLocalizationLoop,
     desc: RB_LOCALIZATION_LOOP_LABELS,
+    bespoke: true,
+  },
+  "rb-slam": {
+    Loop: RbSlamLoop,
+    desc: RB_SLAM_LOOP_LABELS,
+    bespoke: true,
+  },
+  "rb-planning": {
+    Loop: RbPlanningLoop,
+    desc: RB_PLANNING_LOOP_LABELS,
+    bespoke: true,
+  },
+  "rb-vision": {
+    Loop: RbVisionLoop,
+    desc: RB_VISION_LOOP_LABELS,
+    bespoke: true,
+  },
+  "rb-ros": {
+    Loop: RbRosLoop,
+    desc: RB_ROS_LOOP_LABELS,
+    bespoke: true,
+  },
+  "rb-ai": {
+    Loop: RbAiLoop,
+    desc: RB_AI_LOOP_LABELS,
+    bespoke: true,
+  },
+  "rb-safety": {
+    Loop: RbSafetyLoop,
+    desc: RB_SAFETY_LOOP_LABELS,
     bespoke: true,
   },
   "py-variables": {

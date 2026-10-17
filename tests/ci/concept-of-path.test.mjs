@@ -135,7 +135,7 @@ ok("mixed known+unknown → FULL (one unknown poisons the slice toward safety)",
 ok("state estimate equals the canonical state math for the full catalog", () => {
   const r = mapPaths(["src/components/animations/shared.tsx"]);
   // canonical proof anchor: the full-catalog run (45 concepts, current scene mix)
-  assert(r.estimatedStates === 6332, `estimatedStates=${r.estimatedStates}`);
+  assert(r.estimatedStates === 6436, `estimatedStates=${r.estimatedStates}`);
 });
 
 /* ---------- 5. first-match-wins determinism ---------- */

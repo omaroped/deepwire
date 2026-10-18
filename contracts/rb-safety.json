@@ -1,0 +1,56 @@
+{
+  "concept": "rb-safety",
+  "version": 1,
+  "teaches": "The industrial arm is faster and stronger than any human — its fence is non-negotiable; cobots trade the fence for force limits and stop-at-first-touch; ISO 10218 + TS 15066 certify the whole application, not the machine (2025: measured in the workplace); speed-and-separation monitoring: fast in the void, slows as you near (0.6 m stop band); Asimov is literature — engineering is standards and tests",
+  "clauses": [
+    {
+      "id": "fence-law",
+      "kind": "textPresent",
+      "match": "خطر — ممنوع الاقتراب",
+      "step": 0,
+      "stepT": 1,
+      "note": "the caged giant: any entry means an instant stop or an accident"
+    },
+    {
+      "id": "cobot-zone",
+      "kind": "textPresent",
+      "match": "منطقة تعاون",
+      "step": 1,
+      "stepT": 1,
+      "note": "the collaborative zone: force limits make fenceless work possible"
+    },
+    {
+      "id": "standards-cited",
+      "kind": "textPresent",
+      "match": "ISO 10218",
+      "step": 2,
+      "stepT": 1,
+      "note": "the certificate cites the standards — ISO 10218 with TS 15066"
+    },
+    {
+      "id": "certificate-application",
+      "kind": "textPresent",
+      "match": "لا يوجد «روبوت آمن» بمعزل عن استعماله",
+      "step": 2,
+      "stepT": 1,
+      "note": "there is no safe robot apart from its use — the 2025 lesson"
+    },
+    {
+      "id": "stop-band",
+      "kind": "textPresent",
+      "match": "0.6 m",
+      "step": 3,
+      "stepT": 1,
+      "note": "speed-and-separation monitoring has real numbers: the 0.6 m band"
+    },
+    {
+      "id": "speed-scale-order",
+      "kind": "textOrder",
+      "texts": ["يقف", "سرعة الروبوت"],
+      "axis": "y",
+      "step": 3,
+      "stepT": 1,
+      "note": "the stopped endpoint crowns the speed axis — full closeness stops the robot, open space frees it"
+    }
+  ]
+}

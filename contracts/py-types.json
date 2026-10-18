@@ -6,9 +6,10 @@
     {
       "id": "float-tail",
       "kind": "textPresent",
-      "match": "0.30000000000000004",
+      "match": "ذيل غير متوقع",
       "step": 2,
-      "note": "the famous float tail is shown in full"
+      "note": "0.1 + 0.2 shows its unexpected tail on the IEEE 754 · 64-bit machine (the digits tile out 0.30000000000000004)",
+      "stepT": 1
     },
     {
       "id": "ieee",

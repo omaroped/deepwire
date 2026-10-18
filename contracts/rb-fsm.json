@@ -1,0 +1,56 @@
+{
+  "concept": "rb-fsm",
+  "version": 1,
+  "teaches": "Five states on one map (idle, patrol, obstacle-detected, avoid, resume); a command fires the first transition, a sensor event flips the state instantly, the avoid state opens exactly one exit, and the map keeps turning state→event→state until the mission closes — exactly one state runs at any instant",
+  "clauses": [
+    {
+      "id": "five-states",
+      "kind": "textPresent",
+      "match": "خامل",
+      "step": 0,
+      "stepT": 1,
+      "note": "the map shows all five states from the start"
+    },
+    {
+      "id": "patrol-route-label",
+      "kind": "textPresent",
+      "match": "مسار الدورية",
+      "step": 1,
+      "stepT": 1,
+      "note": "the mission starts: idle → patrol, onto the patrol route"
+    },
+    {
+      "id": "event-freezes",
+      "kind": "textPresent",
+      "match": "يتجمّد: يستجيب لما الآن فقط",
+      "step": 2,
+      "stepT": 1,
+      "note": "the sensor event flips the state — the robot answers only now"
+    },
+    {
+      "id": "avoid-then-resume",
+      "kind": "textPresent",
+      "match": "ينحرف حتى يصفو الطريق ثم يلتقط مساره",
+      "step": 3,
+      "stepT": 1,
+      "note": "avoid opens one exit: swerve until clear, then rejoin"
+    },
+    {
+      "id": "one-state-law",
+      "kind": "textPresent",
+      "match": "حالة واحدة في كل لحظة",
+      "step": 4,
+      "stepT": 1,
+      "note": "the FSM law: exactly one state active at any instant"
+    },
+    {
+      "id": "state-map-order",
+      "kind": "textOrder",
+      "texts": ["دورية", "خامل"],
+      "axis": "y",
+      "step": 0,
+      "stepT": 1,
+      "note": "patrol sits above idle on the state map — the mission's first transition climbs from idle up to patrol"
+    }
+  ]
+}

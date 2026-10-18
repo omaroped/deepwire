@@ -1,0 +1,56 @@
+{
+  "concept": "rb-pid",
+  "version": 1,
+  "teaches": "The closed loop rings through four stations (target→controller→robot→sensor→back); the controller sees one number — the error (15% shown); P answers now, I accumulates the past, D brakes early into the future; P alone overshoots and rings, full PID settles",
+  "clauses": [
+    {
+      "id": "error-gap-number",
+      "kind": "textPresent",
+      "match": "15%",
+      "step": 1,
+      "stepT": 1,
+      "note": "the controller's whole world: one number, the error gap"
+    },
+    {
+      "id": "correctors-order",
+      "kind": "textOrder",
+      "texts": ["P", "I", "D"],
+      "axis": "y",
+      "step": 2,
+      "stepT": 1,
+      "note": "the three correctors stack P → I → D (present, past, future)"
+    },
+    {
+      "id": "merged-command",
+      "kind": "textPresent",
+      "match": "u(t)",
+      "step": 2,
+      "stepT": 1,
+      "note": "the three terms merge into one command signal u(t)"
+    },
+    {
+      "id": "p-only-vs-pid",
+      "kind": "textPresent",
+      "match": "تجاوزٌ ثم ارتداد حول الهدف",
+      "step": 3,
+      "stepT": 1,
+      "note": "P alone overshoots and rings around the target"
+    },
+    {
+      "id": "pid-settles",
+      "kind": "textPresent",
+      "match": "استقر على الهدف",
+      "step": 3,
+      "stepT": 1,
+      "note": "full PID settles on the target — D is the damper"
+    },
+    {
+      "id": "loop-rides-home",
+      "kind": "textPresent",
+      "match": "أمرٌ يخرج، قياسٌ يعود — والدورة تدور",
+      "step": 0,
+      "stepT": 1,
+      "note": "command out, measurement back — the loop repeats"
+    }
+  ]
+}

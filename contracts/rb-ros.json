@@ -1,0 +1,56 @@
+{
+  "concept": "rb-ros",
+  "version": 1,
+  "teaches": "One giant program splits into nodes (/camera, /planner, /driver) each selling one service; topics are named wires (/image, /cmd_vel) — the planner listens without the camera knowing it exists; dozens of messages per second; swap metal for a simulator and the nodes never feel it; the TF tree answers where-is",
+  "clauses": [
+    {
+      "id": "three-nodes",
+      "kind": "textPresent",
+      "match": "/camera",
+      "step": 0,
+      "stepT": 1,
+      "note": "the camera node reads the world — one service per node"
+    },
+    {
+      "id": "named-wires",
+      "kind": "textPresent",
+      "match": "/cmd_vel",
+      "step": 1,
+      "stepT": 1,
+      "note": "topics are named wires: /image flows in, /cmd_vel commands out"
+    },
+    {
+      "id": "decoupled-listeners",
+      "kind": "textPresent",
+      "match": "المخطِّط يسمع من دون أن تعلّم الكاميرا بوجوده",
+      "step": 1,
+      "stepT": 1,
+      "note": "publish/subscribe decoupling: listeners are anonymous"
+    },
+    {
+      "id": "message-rate",
+      "kind": "textPresent",
+      "match": "عشرات الرسائل في الثانية",
+      "step": 2,
+      "stepT": 1,
+      "note": "the wires carry dozens of messages per second"
+    },
+    {
+      "id": "sim-swap",
+      "kind": "textPresent",
+      "match": "Gazebo · Isaac · Webots",
+      "step": 3,
+      "stepT": 1,
+      "note": "same nodes, faked world — the nodes never feel the difference"
+    },
+    {
+      "id": "tf-tree-levels",
+      "kind": "textOrder",
+      "texts": ["world", "base", "camera"],
+      "axis": "y",
+      "step": 4,
+      "stepT": 1,
+      "note": "the TF tree stacks world → base → camera — walking levels answers where-is"
+    }
+  ]
+}

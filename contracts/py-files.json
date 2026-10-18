@@ -6,16 +6,18 @@
     {
       "id": "mode-read",
       "kind": "textPresent",
-      "match": "read only",
+      "match": "قراءة فقط",
       "step": 0,
-      "note": "the r mode's meaning"
+      "note": "the r mode's meaning",
+      "stepT": 1
     },
     {
       "id": "mode-append",
       "kind": "textPresent",
-      "match": "add at end",
+      "match": "إلحاق في النهاية",
       "step": 0,
-      "note": "the a mode's meaning"
+      "note": "the a mode's meaning",
+      "stepT": 1
     },
     {
       "id": "with-closes",

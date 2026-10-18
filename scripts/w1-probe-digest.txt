@@ -1,0 +1,245 @@
+
+##### rb-actuators
+  [ar:0:1] DWG RBT-05 · MOTORS | المشغّلات والمحركات | كل أمر ينهي رحلته كهرباءً في الملفات فيدور عمود — حصة «العمل» من الحلقة | PWM | 75% | ESC | أمر السرعة | المضبوط الإلكتروني | الملفات النحاسية | الدوران | العائلات الثلاث تتفق على هذه اللحظة الأخيرة وتختلف في كل ما بعدها
+  [ar:1:1] DWG RBT-05 · MOTORS | المشغّلات والمحركات | فرش فحمية تبدّل التيار باللمس وتنجرح مع كل دورة — العمر محسوم بالتآكل | WEAR | 24 / 130 | عمر الفرش محسوم بالتآكل | تيار مستمر بالفرش | فرشتان تضغطان على المبدّل | كل دورة تجرح الفرش — لهذا يعيش المحرك بالفرش أقصر من إخوته
+  [ar:2:1] DWG RBT-05 · MOTORS | المشغّلات والمحركات | بلا فرش لا تآكل: أقوى وأكفأ وأهدأ — لكنه يحتاج ESC يبدّل التيار بدلها | A | B | C | الفجوة الهوائية | ESC | المحرك بلا فرش | أقوى وأكفأ وأهدأ — لكنه أعمى عن نفسه: لا يعرف زاويته أبدًا
+  [ar:3:1] DWG RBT-05 · MOTORS | المشغّلات والمحركات | تأمرك بالزاوية لا بالدوران: حلقة الموضع مغلقة داخل العلبة نفسها | الزاوية المطلوبة | 45° | سيرفو | حلقة مغلقة داخل العلبة | حساس داخلي يقيس الزاوية فيقف عندها بدقة | بلا أي حساس خارجي — العلبة وحدها تكفي
+  [ar:4:1] DWG RBT-05 · MOTORS | المشغّلات والمحركات | لا عائلة تفوز دائمًا: اختر حسب المهمة — والروبوت الحقيقي يمزج الثلاثة | تيار مستمر بالفرش | الثمن | الأرخص | القوة والعمر | تتهالك مع الاستخدام | الدقة | لا يعرف زاويته | المحرك بلا فرش | أعلى ثمنًا | الأقوى وأطول عمرًا | أعمى عن نفسه | سيرفو | متوسط | تروس ترفع العزم | يغلق الحلقة داخله | لا عائلة تفوز دائمًا — والروبوت الحقيقي يمزج الثلاثة
+  [en:0:1] DWG RBT-05 · MOTORS | Actuators & Motors | every command ends as electricity in coils — and a shaft turns | PWM | 75% | ESC | speed command | electronic speed controller | copper coils | rotation | the three families share this final instant, and differ after it
+  [en:1:1] DWG RBT-05 · MOTORS | Actuators & Motors | the brushes switch the current by touch — and wear with every turn | WEAR | 24 / 130 | brush lifetime is decided by abrasion | Brushed DC | two carbon brushes press on the commutator | every turn wounds the brushes, so the brushed motor lives shortest
+  [en:2:1] DWG RBT-05 · MOTORS | Actuators & Motors | no brushes, no abrasion — but an ESC must switch the current instead | A | B | C | air gap | ESC | Brushless DC | stronger, more efficient, quieter — but blind to its own angle
+  [en:3:1] DWG RBT-05 · MOTORS | Actuators & Motors | command an angle, not a spin — the position loop closes inside | commanded angle | 45° | Servo | closed loop inside the box | an internal sensor measures the angle and holds it | no external sensor at all — the box is enough
+  [en:4:1] DWG RBT-05 · MOTORS | Actuators & Motors | no family always wins: choose by mission — real robots mix all three | Brushed DC | cost | cheapest | strength & life | wears with use | precision | knows no angle | Brushless DC | pricier | strongest, longest-lived | blind to itself | Servo | mid | gearbox raises torque | closes the loop inside | no family always wins — a real robot mixes all three
+  LOOP(ar): phase-window per text (first..last seen)
+    0.00..12.00  بالفرش
+    0.00..12.00  بلا فرش
+    0.00..12.00  سيرفو
+    0.00..12.00  يدور بلا توقف
+  LOOP(en): phase-window per text (first..last seen)
+    0.00..12.00  brushed
+    0.00..12.00  brushless
+    0.00..12.00  servo
+    0.00..12.00  spins without stopping
+
+##### rb-sensors
+  [ar:0:1] DWG RBT-06 · SENSOR SUITE | حزمة الحساسات | نبدأ من الداخل: أولًا حواس الجسد بذاته، ثم حواس العالم من حوله | الروبوت | المُشفِّر | كم دار المفصل؟ | الـIMU | بأي اتجاه أميل الآن؟ | الكاميرا | ما الذي أمامي؟ | الليدار | كم تبعد العقبة؟ | الإحساس الذاتي | الإحساس الخارجي | أربع حواس لا تُستبدل إحداها بأخرى — كل حساس يسأل سؤالًا مختلفًا
+  [ar:1:1] DWG RBT-06 · SENSOR SUITE | حزمة الحساسات | كل دورة تدفع نقرات في السلسلة — وكل نقرة زاوية ومسافة مشيّة | الإحساس الذاتي | المُشفِّر | سجل النقرات | 24 | نقرة | مئات النقرات تعني مسافة مشيّة — حاسة الجسد بلا عين ولا لمس
+  [ar:2:1] DWG RBT-06 · SENSOR SUITE | حزمة الحساسات | جيروسكوب ومقياس تسارع في لوح واحد: هو الذي يعلم الروبوت أنه يميل | الاتزان | g | الجذب ثابت لا يميل | IMU | زاوية الميل | 0° | -12° | +12°
+  [ar:3:1] DWG RBT-06 · SENSOR SUITE | حزمة الحساسات | ملايين البكسلات دفعة واحدة — لكنها أرقام صمّاء بلا برمجية تفهمها | 6 × 4 px | أرقام صمّاء بلا برمجية تفهمها | العين
+  [ar:4:1] DWG RBT-06 · SENSOR SUITE | حزمة الحساسات | يرسل ويستقبل ويحسب: كل مسحة تقيس بعد العقبة بدقة | 1.24 m | 2.10 m | 0.87 m | مقياس المسافة | لا حساس كامل — تمزج الروبوتات الحزمة كلها
+  [en:0:1] DWG RBT-06 · SENSOR SUITE | The Sensor Suite | from the inside out: first the body's senses, then the world's | Rover | Encoder | how far did it turn? | IMU | which way am I tilted? | Camera | what's in front of me? | LiDAR | obstacle distance? | proprioceptive | exteroceptive | four senses, never interchangeable — each sensor asks a different questi
+  [en:1:1] DWG RBT-06 · SENSOR SUITE | The Sensor Suite | every rotation pushes ticks down the chain — each tick is an angle | proprioceptive | Encoder | tick register | 24 | ticks | hundreds of ticks mean distance traveled — the body's sense, no eyes
+  [en:2:1] DWG RBT-06 · SENSOR SUITE | The Sensor Suite | a gyroscope and accelerometer on one board: it knows the tilt | balance | g | gravity stays world-fixed | IMU | tilt angle | 0° | -12° | +12°
+  [en:3:1] DWG RBT-06 · SENSOR SUITE | The Sensor Suite | millions of pixels at once — mute numbers without software | 6 × 4 px | mute pixels without software | the eye
+  [en:4:1] DWG RBT-06 · SENSOR SUITE | The Sensor Suite | send, receive, count: every sweep measures the obstacle's distance | 1.24 m | 2.10 m | 0.87 m | distance meter | no sensor is complete — fuse the whole suite
+  LOOP(ar): phase-window per text (first..last seen)
+    0.00..12.00  المُشفِّر
+    0.00..12.00  الـIMU
+    0.00..12.00  الكاميرا
+    0.00..12.00  الليدار
+    6.00..12.00  حواس الجسد تقرأ الروبوت نفسه
+  LOOP(en): phase-window per text (first..last seen)
+    0.00..12.00  encoder
+    0.00..12.00  IMU
+    0.00..12.00  camera
+    0.00..12.00  LiDAR
+    0.00..12.00  the body's senses read the robot itself
+
+##### rb-pid
+  [ar:0:1] DWG RBT-02 · PID LOOP | التحكم المغلق و PID | الحلقة المغلقة بأربع محطات: هدف، متحكم، روبوت، حساس — ثم يعود القياس | الهدف يتجه إلى المتحكم | أمر التصحيح إلى الروبوت | الحركة نفسها تصل إلى الحساس | القياس يعود إلى المتحكم | الهدف المطلوب | المتحكم | PID | الروبوت | الحساس | أمرٌ يخرج، قياسٌ يعود — والدورة تدور
+  [ar:1:1] DWG RBT-02 · PID LOOP | التحكم المغلق و PID | المتحكم لا يرى العالم؛ يرى رقمًا واحدًا: الفرق بين المطلوب والمقيس | القيمة المطلوبة | القيمة المقيسة | فجوة الخطأ | 15% | المتحكم يحسب أمر التصحيح | الخطأ هو الوقود الذي يحرّك كل قرار
+  [ar:2:1] DWG RBT-02 · PID LOOP | التحكم المغلق و PID | ثلاثة مصححات معًا: P للحاضر، I للماضي، D للمستقبل | P | يعاقب الخطأ الحالي بقوة | I | يراكم خطأ الماضي الصغير | D | يتوقع مصير الخطأ ويكبح مبكرًا | u(t) | الثلاثة تلتقي في أمر تصحيح واحد
+  [ar:3:1] DWG RBT-02 · PID LOOP | التحكم المغلق و PID | P وحده يتجاوز ويرتد كسيارة على جليد؛ PID يستقر بهدوء | P وحده | PID كامل | خط الهدف | تجاوزٌ ثم ارتداد حول الهدف | استقر على الهدف | D هو المكبح الذي يهدّئ الاهتزاز
+  [ar:4:1] DWG RBT-02 · PID LOOP | التحكم المغلق و PID | من ثلاجة بيتك إلى ذراع على المريخ — الحلقة المغلقة في كل مكان | الثلاجة | درون يضبط ارتفاعه | ذراع على المريخ | صمام صناعي | حلقة مغلقة واحدة تشغّلها جميعًا
+  [en:0:1] DWG RBT-02 · PID LOOP | Closed-Loop Control & PID | four stations, one ring: target, controller, robot, sensor — feedback | the setpoint heads to the controller | the command reaches the robot | the motion itself reaches the sensor | the measurement rides home | the target | the controller | PID | the robot | the sensor | command out, measurement back — repeat
+  [en:1:1] DWG RBT-02 · PID LOOP | Closed-Loop Control & PID | the controller sees one number: the gap between wanted and measured | the setpoint | the measured value | the error gap | 15% | the controller computes the command | error is the fuel driving every decision
+  [en:2:1] DWG RBT-02 · PID LOOP | Closed-Loop Control & PID | three correctors at once: P for now, I for the past, D ahead | P | punishes the current error | I | accumulates the small past errors | D | predicts the error and brakes early | u(t) | the three merge into one command
+  [en:3:1] DWG RBT-02 · PID LOOP | Closed-Loop Control & PID | P alone overshoots and rings like a car on ice; PID settles | P only | full PID | setpoint line | overshoot, then ringing | settles on the target | D is the damper that calms the ringing
+  [en:4:1] DWG RBT-02 · PID LOOP | Closed-Loop Control & PID | from your fridge to an arm on Mars — one loop everywhere | the fridge | a drone holds altitude | an arm on Mars | an industrial valve | one closed loop runs them all
+  LOOP(ar): phase-window per text (first..last seen)
+    0.00..12.00  الهدف
+    0.00..12.00  الحساس يقيس الفرق
+  LOOP(en): phase-window per text (first..last seen)
+    0.00..12.00  target
+    0.00..12.00  the sensor measures the gap
+
+##### rb-fsm
+  [ar:0:1] DWG RBT-03 · STATE MAP | آلات الحالة والسلوك | خمس حالات على الخريطة — والروبوت يشغل واحدة فقط في كل لحظة | خامل | دورية | حاجز مرصود | تفادي | استئناف
+  [ar:1:1] DWG RBT-03 · STATE MAP | آلات الحالة والسلوك | يصل الأمر فيحدث أول انتقال: من «خامل» إلى «دورية» على المسار | خامل | دورية | حاجز مرصود | تفادي | استئناف | مسار الدورية
+  [ar:2:1] DWG RBT-03 · STATE MAP | آلات الحالة والسلوك | الحساس يرى حاجزًا — الحالة تنقلب فورًا إلى «حاجز مرصود» | خامل | دورية | حاجز مرصود | تفادي | استئناف | يتجمّد: يستجيب لما الآن فقط
+  [ar:3:1] DWG RBT-03 · STATE MAP | آلات الحالة والسلوك | أمر التفادي ثم «الطريق صار حرًا» — فيلتقط مساره من جديد | خامل | دورية | حاجز مرصود | تفادي | استئناف | ينحرف حتى يصفو الطريق ثم يلتقط مساره
+  [ar:4:1] DWG RBT-03 · STATE MAP | آلات الحالة والسلوك | الخريطة تدور وحدها: حالة فحدث فحالة — حتى تُغلق المهمة | خامل | دورية | حاجز مرصود | تفادي | استئناف | حالة واحدة في كل لحظة
+  [en:0:1] DWG RBT-03 · STATE MAP | State Machines & Behavior | five states on the map — the robot runs exactly one at any instant | Idle | Patrol | Obstacle detected | Avoid | Resume
+  [en:1:1] DWG RBT-03 · STATE MAP | State Machines & Behavior | a command arrives and the first transition fires: idle to patrol, onto t | Idle | Patrol | Obstacle detected | Avoid | Resume | patrol route
+  [en:2:1] DWG RBT-03 · STATE MAP | State Machines & Behavior | the sensor sees an obstacle — the state flips instantly to obstacle-dete | Idle | Patrol | Obstacle detected | Avoid | Resume | frozen: it answers only now
+  [en:3:1] DWG RBT-03 · STATE MAP | State Machines & Behavior | the avoid command, then path-clear — it picks its route back up | Idle | Patrol | Obstacle detected | Avoid | Resume | it swerves until the path clears, then rejoins its route
+  [en:4:1] DWG RBT-03 · STATE MAP | State Machines & Behavior | the map turns by itself: state, event, state — until the mission closes | Idle | Patrol | Obstacle detected | Avoid | Resume | one state at any instant
+  LOOP(ar): phase-window per text (first..last seen)
+    0.00..12.00  خامل
+    0.00..12.00  دورية
+    0.00..12.00  حاجز مرصود
+    0.00..12.00  تفادي
+    0.00..12.00  استئناف
+  LOOP(en): phase-window per text (first..last seen)
+    0.00..12.00  idle
+    0.00..12.00  patrol
+    0.00..12.00  obstacle
+    0.00..12.00  avoid
+    0.00..12.00  resume
+
+##### rb-frames
+  [ar:0:1] DWG RBT-09 · FRAMES | الإطارات المرجعية | كرة واحدة لا تتحرك: إحداثياتها تختلف باختلاف الإطار الذي تسأل عنه | x | y | العالم | (3.2, 1.4) m | القاعدة | (0.8, 0.6) m | الكاميرا | (2.1, −0.9) m | نقطة واحدة وثلاثة أجوبة — أرقام توضيحية
+  [ar:1:1] DWG RBT-09 · FRAMES | الإطارات المرجعية | بين أي إطارين تحويل واحد: إزاحة تُقرّب الأطر ودوران يوازح الميل | x | y | القاعدة | (0.8, 0.6) m | الكاميرا | (2.1, −0.9) m | إزاحة | دوران | R · t | احفظ التحويل وترجم أي نقطة بين الإطارين
+  [ar:2:1] DWG RBT-09 · FRAMES | الإطارات المرجعية | سؤال «أين الكرة؟» يُجاب بالمشي على الشجرة وجمع التحويلات | العالم | القاعدة | الكاميرا | الكرة | R · t | أين الكرة بالنسبة للعالم؟ | الشجرة تجيب: امشِ الفرعَ وجمّع التحويلات
+  [ar:3:1] DWG RBT-09 · FRAMES | الإطارات المرجعية | أدرنا الكاميرا في مكانها: الكرة لم تتحرك، لكن أرقامها في إطارها قفزت | الكرة لم تتحرك سنتيمترًا | 40° | x | y | الكاميرا | (1.0, −2.0) m | العالم | (3.2, 1.4) m | بقيت كما هي | الأرقام تعيش في الإطار، والحقيقة تعيش في العالم
+  [ar:4:1] DWG RBT-09 · FRAMES | الإطارات المرجعية | ذراع تلتقط، مركبة تتفادى، كاميرا ترصد — كلها أسئلة بين أطر | العالم | القاعدة | الكاميرا | الكرة | tf2 | ذراع تلتقط قطعة | مركبة تتفادى حاجزًا | كاميرا ترصد وجهًا | كل الروبوتات تتحدث لغة التحويلات
+  [en:0:1] DWG RBT-09 · FRAMES | Coordinate Frames | one ball that never moves — its numbers differ in every frame | x | y | world | (3.2, 1.4) m | base | (0.8, 0.6) m | camera | (2.1, −0.9) m | one point, three answers (schematic)
+  [en:1:1] DWG RBT-09 · FRAMES | Coordinate Frames | between two frames lives one transform: a translation + a rotation | x | y | base | (0.8, 0.6) m | camera | (2.1, −0.9) m | translation | rotation | R · t | one transform translates any point
+  [en:2:1] DWG RBT-09 · FRAMES | Coordinate Frames | where is the ball? walk the tree, collecting transforms as you go | world | base | camera | ball | R · t | where is the ball in the world frame? | the tree answers: walk it and collect
+  [en:3:1] DWG RBT-09 · FRAMES | Coordinate Frames | rotate the camera in place: the ball never moves, its numbers leap | the ball never moved a centimeter | 40° | x | y | camera | (1.0, −2.0) m | world | (3.2, 1.4) m | stays | numbers live in the frame, truth lives in the world
+  [en:4:1] DWG RBT-09 · FRAMES | Coordinate Frames | an arm picks, a rover dodges, a camera spots — frames everywhere | world | base | camera | ball | tf2 | an arm picks a part | a rover dodges an obstacle | a camera spots a face | every robot speaks transforms
+  LOOP(ar): phase-window per text (first..last seen)
+    0.00..12.00  العالم · 212, 84
+    0.00..12.00  كرة واحدة، ثلاثة أجوبة
+  LOOP(en): phase-window per text (first..last seen)
+    0.00..12.00  world · 212, 84
+    0.00..12.00  one ball, three answers
+
+##### rb-kinematics
+  [ar:0:1] DWG RBT-07 · DOF FK | درجات الحرية والحركة الأمامية | من الكتف إلى اليد: وصلة صلبة، فمفصل، فوصلة، فمفصل — سلسلة واحدة | 1 | 2 | 3 | 96 mm | المفصل — هنا تولد الحركة | الوصلة — عمود صلب لا ينثني | المقبض — الطرف الذي نحسبه | القاعدة الثابتة
+  [ar:1:1] DWG RBT-07 · DOF FK | درجات الحرية والحركة الأمامية | جمّد الكل وحرّك مفصلًا واحدًا: قوس واحد — ثلاثة أقواس، إذن ثلاث درجات | 1 | 2 | 3 | DOF | ثلاث حركات مستقلة = ثلاث درجات حرية | قوس واحد لكل مفصل
+  [ar:2:1] DWG RBT-07 · DOF FK | درجات الحرية والحركة الأمامية | الحركة الأمامية: زوايا تدخل، فموضع حتمي يخرج | θ1 | -64° | θ2 | 84° | θ3 | 42° | 1 | 2 | 3 | الزوايا تدخل | x , y | (660, 404) | الموضع يخرج | زوايا واحدة، وجواب واحد لا يتغير
+  [ar:3:1] DWG RBT-07 · DOF FK | درجات الحرية والحركة الأمامية | الطرف يتأرجح فيرسم حلقة الوصول: داخلها ممكن، وخارجها مستحيل | 1 | 2 | 3 | R 226 | نطاق الوصول | داخلها: كل ما يمكن بلوغه | خارجها: مستحيل مهما جهدت
+  [ar:4:1] DWG RBT-07 · DOF FK | درجات الحرية والحركة الأمامية | الموضع يحتاج ثلاثة أرقام والاتجاه ثلاثة — ست درجات تكفي تمامًا | x | R | y | P | z | Y | DOF | 6 | 3 → 6 | ستة مفاصل تمنح موضعًا واتجاهًا معًا
+  [en:0:1] DWG RBT-07 · DOF FK | DOF & Forward Kinematics | from shoulder to hand: link, joint, link, joint — one stiff chain | 1 | 2 | 3 | 96 mm | joint — where motion is born | link — a stiff rod, it never bends | the gripper — the tip we compute | the fixed base
+  [en:1:1] DWG RBT-07 · DOF FK | DOF & Forward Kinematics | freeze all, move one joint: one arc — three arcs, so three DOF | 1 | 2 | 3 | DOF | three independent motions = three DOF | one arc per joint
+  [en:2:1] DWG RBT-07 · DOF FK | DOF & Forward Kinematics | forward kinematics: angles go in, one certain position comes out | θ1 | -64° | θ2 | 84° | θ3 | 42° | 1 | 2 | 3 | angles go in | x , y | (660, 404) | position comes out | one set of angles, one certain answer
+  [en:3:1] DWG RBT-07 · DOF FK | DOF & Forward Kinematics | the swaying tip paints the reach ring: reachable inside, never outside | 1 | 2 | 3 | R 226 | the workspace | inside: everything reachable | beyond: impossible however hard you try
+  [en:4:1] DWG RBT-07 · DOF FK | DOF & Forward Kinematics | position needs three numbers, orientation three more — six suffice | x | R | y | P | z | Y | DOF | 6 | 3 → 6 | six joints give position and orientation
+  LOOP(ar): phase-window per text (first..last seen)
+    0.00..12.00  DOF 3
+    0.00..12.00  نطاق الوصول
+    0.00..12.00  الزوايا تدخل، والموضع يخرج
+  LOOP(en): phase-window per text (first..last seen)
+    0.00..12.00  DOF 3
+    0.00..12.00  workspace
+    0.00..12.00  angles in, position out
+
+##### rb-ik
+  [ar:0:1] DWG RBT-08 · INVERSE KIN | الحركة العكسية | الأمامية: زوايا معلومة وموضع مجهول — هنا الهدف مثبّت والزوايا هي المجهول | θ1 | θ2 | θ3 | الهدف | العكسية: الهدف معلوم والزوايا مجهولة
+  [ar:1:1] DWG RBT-08 · INVERSE KIN | الحركة العكسية | هدف واحد وحلّان: مرفق لأعلى أو مرفق لأسفل — والوصول نفسه بالتمام | 1 | الهدف | مرفق لأعلى | مرفق لأسفل | الحلّان متكافئان والاختيار قرار الحلّال
+  [ar:2:1] DWG RBT-08 · INVERSE KIN | الحركة العكسية | ابتعد بالهدف عن أقصى امتداد: تبسط الذراع وتتوقف — لا حلّ خارج النطاق | 1 | حد النطاق | وُصل الهدف | d = 150
+  [ar:3:1] DWG RBT-08 · INVERSE KIN | الحركة العكسية | الأمامية ضربة واحدة؛ العكسية تخمين فتخمين حتى تستقر على الحل | الأمامية: حساب مباشر بجواب واحد | العكسية: معادلات تخمين فتخمين
+  [ar:4:1] DWG RBT-08 · INVERSE KIN | الحركة العكسية | قلم إلى خط، وقدم إلى موضع خطوة، وأداة إلى نقطة — كلها أسئلة عكسية | قلم يرسم خطًا | قدم إلى خطوة | أداة جراحة
+  [en:0:1] DWG RBT-08 · INVERSE KIN | Inverse Kinematics | forward: angles known — here the target is pinned, the angles unknown | θ1 | θ2 | θ3 | the target | inverse: target known, angles unknown
+  [en:1:1] DWG RBT-08 · INVERSE KIN | Inverse Kinematics | one target, two answers: elbow up or elbow down — the very same reach | 1 | the target | elbow up | elbow down | both answers equal — the solver picks
+  [en:2:1] DWG RBT-08 · INVERSE KIN | Inverse Kinematics | push the target past full reach: the arm straightens and stops — no solu | 1 | the reach boundary | target reached | d = 150
+  [en:3:1] DWG RBT-08 · INVERSE KIN | Inverse Kinematics | forward is one pass; inverse guesses again and again until it settles | forward: direct math, one answer | inverse: guess after guess
+  [en:4:1] DWG RBT-08 · INVERSE KIN | Inverse Kinematics | pen to line, foot to foothold, tool to point — all inverse questions | pen to a line | foot to a foothold | surgical tool
+  LOOP(ar): phase-window per text (first..last seen)
+    0.00..12.00  الحلّال يتعقّب الهدف المتنقّل
+  LOOP(en): phase-window per text (first..last seen)
+    0.00..12.00  the solver tracks the roaming target
+
+##### rb-slam
+  [ar:0:1] DWG RBT-10 · SLAM | الرسم مع التحديد SLAM | خريطة أم موقع؟ كل واحدة تحتاج الأخرى — واللغز يُحل بالاثنين معًا | خريطة؟ | موقع؟ | ? | الاثنان معًا، خطوة بخطوة
+  [ar:1:1] DWG RBT-10 · SLAM | الرسم مع التحديد SLAM | المروحة الليزرية تدور: كل مسحة ترسم جدارًا جديدًا على الورقة البيضاء | مروحة ليزرية | خطوط ترسمها الأشعة
+  [ar:2:1] DWG RBT-10 · SLAM | الرسم مع التحديد SLAM | كل خطوة تضيف خطأ صغيرًا: الانحراف يتراكم والوضعية المعتقدة تنحرف | الانحراف يتسلل | الوضعية المعتقدة | الحقيقة
+  [ar:3:1] DWG RBT-10 · SLAM | الرسم مع التحديد SLAM | العودة إلى مكان قديم: التعرف يضيف قيدًا يشدّ الخريطة كلها فتستقيم | نقطة البداية | الخريطة تستقيم | الحقيقة | إغلاق الحلقة
+  [ar:4:1] DWG RBT-10 · SLAM | الرسم مع التحديد SLAM | مكنسة البيت، روبوتات المستودعات، وكل روبوت داخلي — كلها SLAM | مكنسة المنزل | مستودع الممرات | قيادة داخل مبنى | لغز محلول تعيش عليه كل روبوت يعمل داخل مبنى
+  [en:0:1] DWG RBT-10 · SLAM | Mapping & SLAM | a map or a pose? each needs the other — the knot unties both at once | map? | pose? | ? | both at once, step by step
+  [en:1:1] DWG RBT-10 · SLAM | Mapping & SLAM | the laser fan turns: every sweep paints a new wall onto the blank sheet | laser fan | strokes painted by the beams
+  [en:2:1] DWG RBT-10 · SLAM | Mapping & SLAM | every step adds a small error: drift piles up and the believed pose lean | drift creeps in | believed pose | truth
+  [en:3:1] DWG RBT-10 · SLAM | Mapping & SLAM | returning to an old place: recognition adds a constraint that pulls it s | start node | the map snaps straight | truth | loop closure
+  [en:4:1] DWG RBT-10 · SLAM | Mapping & SLAM | home vacuums, warehouse robots, every indoor robot — all run SLAM | home vacuum | warehouse aisles | indoor driving | a solved puzzle every indoor robot lives on
+  LOOP(ar): phase-window per text (first..last seen)
+  LOOP(en): phase-window per text (first..last seen)
+
+##### rb-planning
+  [ar:0:1] DWG RBT-11 · PLANNING | تخطيط المسار | الأرضية صارت شبكة خلايا: بيضاء سالكة وكهرمانية معوّقة — والبداية والهدف  | البداية | الهدف
+  [ar:1:1] DWG RBT-11 · PLANNING | تخطيط المسار | موجة التكلفة تغمر الشبكة خلية خلية، تلتف حول المعوّقات ولا تتوقف | 1 | 3 | 5 | 7 | 9 | 11 | 13 | موجة التكلفة | الهدف
+  [ar:2:1] DWG RBT-11 · PLANNING | تخطيط المسار | القراءة عكس التيار: كل خلية تشير إلى جارٍ أقل تكلفة حتى الهدف | عكس التيار | الهدف
+  [ar:3:1] DWG RBT-11 · PLANNING | تخطيط المسار | الخربشة المتعرجة تصير منحنى انسيابيًا يليق بالعجلات | مسار الشبكة | المسار المصقول
+  [ar:4:1] DWG RBT-11 · PLANNING | تخطيط المسار | في الفضاء الواسع تنبت شجرة RRT أسرع من غمر الشبكة كلها | شجرة RRT | أقصر طريق ليس دائمًا أفضل طريق | غرف ضيقة: موجة الشبكة | قاعات واسعة: شجرة العينات
+  [en:0:1] DWG RBT-11 · PLANNING | Path Planning | the floor becomes a grid: white walkable, amber blocked — start and goal | start | goal
+  [en:1:1] DWG RBT-11 · PLANNING | Path Planning | the cost wave floods the grid cell by cell, bending around obstacles, ne | 1 | 3 | 5 | 7 | 9 | 11 | 13 | cost wave | goal
+  [en:2:1] DWG RBT-11 · PLANNING | Path Planning | read against the current: every cell points to a cheaper neighbor, on to | against the current | goal
+  [en:3:1] DWG RBT-11 · PLANNING | Path Planning | the jagged scribble becomes a flowing curve that suits wheels | grid path | smoothed path
+  [en:4:1] DWG RBT-11 · PLANNING | Path Planning | in wide spaces an RRT sprouts faster than flooding the whole grid | RRT tree | the shortest path is not always the best path | tight rooms: grid wave | open halls: sampled tree
+  LOOP(ar): phase-window per text (first..last seen)
+  LOOP(en): phase-window per text (first..last seen)
+
+##### rb-vision
+  [ar:0:1] DWG RBT-12 · VISION | الرؤية الحاسوبية | الكاميرا لا ترى كوبًا؛ ترى شبكة أرقام: سطوع كل نقطة صغيرة | 38 | 12 | 61 | أرقام خام | كل بكسل رقم سطوع واحد — عين بلا عقل بعد
+  [ar:1:1] DWG RBT-12 · VISION | الرؤية الحاسوبية | الحواف تلتقط التغير الحاد في السطوع — هناك تختبئ حدود الأشياء | كاشف الحواف | داكن | مضيء | الحافة خط يتغير عنده السطوع بحدة — هناك حدود الشيء
+  [ar:2:1] DWG RBT-12 · VISION | الرؤية الحاسوبية | الزوايا والنقاط المميزة تُضاء كنجوم ثم تُطابق مع ما تعلمه النموذج | من ذاكرة النموذج | الإطار الحالي | الملامح نفسها في إطارين = الشيء نفسه
+  [ar:3:1] DWG RBT-12 · VISION | الرؤية الحاسوبية | يرتفع صندوق حول الكوب باسمه ودرجة ثقته — الأرقام صارت معنى | ثقة منخفضة — تابع البحث | كوب · 0.94 | درجة الثقة | 0.94 | الصندوق باسمه ودرجته — الأرقام صارت معنى
+  [ar:4:1] DWG RBT-12 · VISION | الرؤية الحاسوبية | فوق درجة الثقة: أمسك. تحتها: تابع البحث | يرى | يقرر | يفعل | أمسك | فوق درجة الثقة: أمسك — رؤية بلا قرار مجرد صورة
+  [en:0:1] DWG RBT-12 · VISION | Computer Vision | the camera sees no cup — only a grid of numbers: each point's brightness | 38 | 12 | 61 | raw numbers | every pixel is one brightness number — an eye without a mind
+  [en:1:1] DWG RBT-12 · VISION | Computer Vision | edges catch the sharp change in brightness — the borders of things hide  | edge detector | dark | light | an edge is where brightness jumps — the border of something
+  [en:2:1] DWG RBT-12 · VISION | Computer Vision | corners light up like stars, then match against what the model learned | from model memory | live frame | same features in two frames = the same object
+  [en:3:1] DWG RBT-12 · VISION | Computer Vision | a box rises around the mug with its name and confidence score | low confidence — keep searching | mug · 0.94 | confidence | 0.94 | a box with a name and a score — the numbers became meaning
+  [en:4:1] DWG RBT-12 · VISION | Computer Vision | above the confidence score: grab; below it: keep searching | see | decide | act | grab | above the score: grab — vision without decision is just a picture
+  LOOP(ar): phase-window per text (first..last seen)
+  LOOP(en): phase-window per text (first..last seen)
+    7.00..12.00  a new frame enters
+
+##### rb-ros
+  [ar:0:1] DWG RBT-04 · ROS GRAPH | نظام ROS 2 والمحاكاة | برنامج عملاق واحد ينشطر إلى ثلاث عقد، كل عقدة تبيع خدمة واحدة | /camera | يقرأ العالم | /planner | يحسب المسار | /driver | يقود العجلات | برامج صغيرة مستقلة، كل واحدة تبيع خدمة واحدة
+  [ar:1:1] DWG RBT-04 · ROS GRAPH | نظام ROS 2 والمحاكاة | المواضيع أسلاك مسمّاة: الكاميرا تنشر الصور، والمخطِّط يسمع بصمت | /camera | يقرأ العالم | /planner | يحسب المسار | /driver | يقود العجلات | /image | الكاميرا تنشر | /cmd_vel | المخطِّط يأمر | المخطِّط يسمع من دون أن تعلّم الكاميرا بوجوده
+  [ar:2:1] DWG RBT-04 · ROS GRAPH | نظام ROS 2 والمحاكاة | الصورة تجري إلى المخطِّط، فأوامر السرعة إلى المشغّل، فتدور العجلات | /camera | يقرأ العالم | /planner | يحسب المسار | /driver | يقود العجلات | عشرات الرسائل في الثانية | العقد تتكلم، ولا أحد يدخل داخل جاره
+  [ar:3:1] DWG RBT-04 · ROS GRAPH | نظام ROS 2 والمحاكاة | نفس العقد على المحاكي ثم على الحديد — العقد لا تشعر بالفرق | المحاكي | Gazebo · Isaac · Webots | عالم مزيّف وحساسات مزيّفة | الحديد | الروبوت الحقيقي | /camera | /planner | /driver | نفس الكود | بادلوا الحديد بمحاكي: العقد لا تشعر بالفرق
+  [ar:4:1] DWG RBT-04 · ROS GRAPH | نظام ROS 2 والمحاكاة | شجرة الإحداثيات TF تجيب: أين الكاميرا نسبة إلى القاعدة؟ | tf2 | world | base | camera | ball | تحويل world → base | تحويل base → camera | تحويل camera → ball | سؤال واحد يتكرر في كل عقدة تتحرك
+  [en:0:1] DWG RBT-04 · ROS GRAPH | ROS 2 & Simulation | one giant program splits into three nodes, each selling exactly one serv | /camera | reads the world | /planner | plans the route | /driver | drives the wheels | small independent programs, each selling exactly one service
+  [en:1:1] DWG RBT-04 · ROS GRAPH | ROS 2 & Simulation | topics are named wires: the camera publishes images, the planner just li | /camera | reads the world | /planner | plans the route | /driver | drives the wheels | /image | camera publishes | /cmd_vel | planner commands | the planner listens without the camera ever knowing it exists
+  [en:2:1] DWG RBT-04 · ROS GRAPH | ROS 2 & Simulation | an image runs to the planner, speed commands to the driver, the wheels t | /camera | reads the world | /planner | plans the route | /driver | drives the wheels | dozens of messages per second | nodes talk, nobody reaches inside
+  [en:3:1] DWG RBT-04 · ROS GRAPH | ROS 2 & Simulation | the same nodes on the simulator, then on metal — the nodes never feel it | SIM | Gazebo · Isaac · Webots | a faked world, faked sensors | METAL | the real rover | /camera | /planner | /driver | same code | swap metal for a simulator: the nodes never feel the difference
+  [en:4:1] DWG RBT-04 · ROS GRAPH | ROS 2 & Simulation | the TF tree answers: where is the camera relative to the base? | tf2 | world | base | camera | ball | transform world → base | transform base → camera | transform camera → ball | one question, repeated in every moving node
+  LOOP(ar): phase-window per text (first..last seen)
+    0.00..12.00  /camera
+    0.00..12.00  /planner
+    0.00..12.00  /driver
+    0.00..12.00  /image
+    0.00..12.00  /cmd_vel
+    0.00..12.00  نقاط الرسائل لا تتوقف
+  LOOP(en): phase-window per text (first..last seen)
+    0.00..12.00  /camera
+    0.00..12.00  /planner
+    0.00..12.00  /driver
+    0.00..12.00  /image
+    0.00..12.00  /cmd_vel
+    0.00..12.00  the message dots never stop
+
+##### rb-ai
+  [ar:0:1] DWG RBT-13 · ROBOT AI | الذكاء الاصطناعي في الروبوتات | 1961: كل حركة مكتوبة سلفًا — أي تغيّر في العالم يوقف الذراع تمامًا | خط الإنتاج | نقطة الالتقاط المكتوبة | الصندوق | هشّة: أي تغيّر يوقفها | الصندوق الرابع جاء في غير مكانه، فأمسكت الذراع الهواء
+  [ar:1:1] DWG RBT-13 · ROBOT AI | الذكاء الاصطناعي في الروبوتات | آلاف المحاولات داخل المحاكاة: مكافأة عند التقرب، عقاب عند الفشل | داخل المحاكاة | مكافآت | الهدف | السياسة | 100 | سياسة حركة تشكّلها المكافأة، لا يد مبرمج
+  [ar:2:1] DWG RBT-13 · ROBOT AI | الذكاء الاصطناعي في الروبوتات | المهارة تُبنى في محاكاة آمنة وسريعة ثم تُنقل إلى الحديد | المحاكاة | إضاءة | ظلال | احتكاك | الحديد | المهارة | تشويش الإضاءة والظلال والاحتكاك في المحاكاة يجعل المهارة تصمد على الحديد
+  [ar:3:1] DWG RBT-13 · ROBOT AI | الذكاء الاصطناعي في الروبوتات | نموذج واحد يأخذ الصورة والأمر اللغوي فيتحرك — بلا برنامج لكل مهمة | نموذج واحد | VLA | صورة | أحضر الكوب الأزرق | أمر بلغة بشرية | حركة | صورة وأمر بلغة بشرية، فحركة مباشرة — روبوت واحد ومهام كثيرة
+  [ar:4:1] DWG RBT-13 · ROBOT AI | الذكاء الاصطناعي في الروبوتات | النماذج الأساسية تتصدّر التحديات، والروبوت الذي يفعل كل شيء قادم | 1961 | السيناريو الثابت | RL | التدريب بالمكافأة | sim2real | من المزيف إلى الحقيقي | VLA | عين ولسان ويد | اليوم | النماذج الأساسية تتصدّر التحديات الكبرى
+  [en:0:1] DWG RBT-13 · ROBOT AI | AI in Robotics | 1961: every motion pre-written — a changed world stops the arm cold | the line | the scripted pick point | the bin | brittle: any change stops it | the fourth box left the script, so the arm grabbed air
+  [en:1:1] DWG RBT-13 · ROBOT AI | AI in Robotics | thousands of simulated attempts: reward near the goal, loss on failure | inside simulation | rewards | the goal | policy | 100 | a motion policy shaped by reward, not written by hand
+  [en:2:1] DWG RBT-13 · ROBOT AI | AI in Robotics | the skill is built in a safe, fast simulation, then moved onto metal | SIM | light | shadow | friction | METAL | the skill | noise on light, shadow and friction in sim — the skill survives on metal
+  [en:3:1] DWG RBT-13 · ROBOT AI | AI in Robotics | one model takes the image and command and moves, no program per task | one model | VLA | image | bring the blue cup | a human-language command | motion | image and human command in, motion out — one robot, many tasks
+  [en:4:1] DWG RBT-13 · ROBOT AI | AI in Robotics | foundation models lead research; the do-everything robot is coming | 1961 | The fixed script | RL | Training by reward | sim2real | From fake to real | VLA | Eye, tongue, hand | today | foundation models lead the big challenges
+  LOOP(ar): phase-window per text (first..last seen)
+    0.00..12.00  ذراع مبرمجة: كل حركة مكتوبة سلفًا
+  LOOP(en): phase-window per text (first..last seen)
+    0.00..12.00  scripted arm: every motion pre-written
+
+##### rb-safety
+  [ar:0:1] DWG RBT-14 · SAFETY | السلامة والتطبيقات والأخلاق | أسرع وأقوى من أي إنسان — والسياج شرط تشغيل لا يقبل النقاش | خطر — ممنوع الاقتراب | الذراع الصناعية | العامل | أي دخول إلى منطقتها يعني توقفًا فوريًا أو حادثًا
+  [ar:1:1] DWG RBT-14 · SAFETY | السلامة والتطبيقات والأخلاق | حدود قوة في المفاصل وتوقف لحظة اللمس — هكذا صار التعاون ممكنًا | منطقة تعاون | تقترب يدك فيبطئ ثم يقف — زميل متأني لا آلة عمياء
+  [ar:2:1] DWG RBT-14 · SAFETY | السلامة والتطبيقات والأخلاق | ISO 10218 وTS 15066: قيسوا المهمة كاملة في مكانها لا على الورق | شهادة السلامة | ISO 10218 | TS 15066 | نسخة 2025: السلامة تُقاس في مكان العمل لا على الورق | معتمد | الشهادة تُمنح للتطبيق كله لا للآلة وحدها | لا يوجد «روبوت آمن» بمعزل عن استعماله
+  [ar:3:1] DWG RBT-14 · SAFETY | السلامة والتطبيقات والأخلاق | سريع في الفراغ، يبطئ عند اقترابكم، ويقف عند الاقتراب الكامل | سرعة الروبوت | يقف | المسافة عن الروبوت | 0.6 m | مراقبة السرعة والمسافة: التعايش بالأرقام
+  [ar:4:1] DWG RBT-14 · SAFETY | السلامة والتطبيقات والأخلاق | أسيموف أدب لا هندسة — والسؤال باقٍ: من المسؤول حين تخطئ الآلة؟ | الوظائف؟ | المسؤولية؟ | الخصوصية؟ | السلامة صفة للتطبيق كله لا للآلة
+  [en:0:1] DWG RBT-14 · SAFETY | Safety, Applications & Ethics | faster and stronger than any human — the fence is non-negotiable | danger — keep out | industrial arm | worker | any entry into its zone means an instant stop or an accident
+  [en:1:1] DWG RBT-14 · SAFETY | Safety, Applications & Ethics | force limits in the joints, a stop at first touch — collaboration made p | collaborative zone | your hand nears — it slows, then stops: a considerate colleague
+  [en:2:1] DWG RBT-14 · SAFETY | Safety, Applications & Ethics | ISO 10218 & TS 15066: measure the whole task in its place, not on paper | the safety certificate | ISO 10218 | TS 15066 | the 2025 edition: measured in the workplace | certified | the certificate goes to the whole application | there is no safe robot apart from its use
+  [en:3:1] DWG RBT-14 · SAFETY | Safety, Applications & Ethics | fast in open space, slowing as you approach, stopping at full closeness | robot speed | stopped | separation | 0.6 m | speed-and-separation monitoring: coexistence by numbers
+  [en:4:1] DWG RBT-14 · SAFETY | Safety, Applications & Ethics | Asimov is literature, not engineering — the ethics question stands | jobs? | accountability? | privacy? | safety is a property of the application
+  LOOP(ar): phase-window per text (first..last seen)
+    0.00..12.00  خلف السياج: سرعة كاملة دائمًا
+    0.00..12.00  بلا سياج: يبطئ ثم يستأنف
+  LOOP(en): phase-window per text (first..last seen)
+    0.00..12.00  fenced: full speed, always
+    0.00..12.00  fenceless: slows, then resumes

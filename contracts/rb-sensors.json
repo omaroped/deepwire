@@ -1,0 +1,56 @@
+{
+  "concept": "rb-sensors",
+  "version": 1,
+  "teaches": "Four never-interchangeable senses: encoder counts ticks into traveled angle/distance, the IMU's gyro+accelerometer know tilt, the camera floods millions of mute pixels, LiDAR times reflections into distances (1.24/2.10/0.87 m) — no sensor is complete, robots fuse the suite",
+  "clauses": [
+    {
+      "id": "encoder-question",
+      "kind": "textPresent",
+      "match": "كم دار المفصل؟",
+      "step": 0,
+      "stepT": 1,
+      "note": "each sensor asks a different question — the encoder counts joint turns"
+    },
+    {
+      "id": "tick-register",
+      "kind": "textPresent",
+      "match": "سجل النقرات",
+      "step": 1,
+      "stepT": 1,
+      "note": "the encoder's tick register fills as the joint turns"
+    },
+    {
+      "id": "imu-tilt-ends",
+      "kind": "textPresent",
+      "match": "+12°",
+      "step": 2,
+      "stepT": 1,
+      "note": "the IMU reports tilt at both ends of its range (+12° / -12°)"
+    },
+    {
+      "id": "camera-mute-pixels",
+      "kind": "textPresent",
+      "match": "6 × 4 px",
+      "step": 3,
+      "stepT": 1,
+      "note": "the camera's pixel grid — mute numbers without software"
+    },
+    {
+      "id": "lidar-distances",
+      "kind": "textPresent",
+      "match": "1.24 m",
+      "step": 4,
+      "stepT": 1,
+      "note": "LiDAR sweep distances appear as measured meters"
+    },
+    {
+      "id": "senses-verdict-order",
+      "kind": "textOrder",
+      "texts": ["حزمة الحساسات", "لا حساس كامل — تمزج الروبوتات الحزمة كلها"],
+      "axis": "y",
+      "step": 4,
+      "stepT": 1,
+      "note": "the title leads; the fuse-the-suite verdict closes the step at the bottom"
+    }
+  ]
+}

@@ -7,15 +7,17 @@
       "id": "batteries",
       "kind": "textPresent",
       "match": "البطاريات مرفقة",
-      "step": 0,
-      "note": "step title: batteries included"
+      "step": 1,
+      "note": "step title: batteries included",
+      "stepT": 1
     },
     {
       "id": "pypi",
       "kind": "textPresent",
       "match": "PyPI",
-      "step": 1,
-      "note": "step title: the warehouse"
+      "step": 2,
+      "note": "step title: the warehouse",
+      "stepT": 1
     },
     {
       "id": "pip",
@@ -25,11 +27,12 @@
       "note": "step title: the installer"
     },
     {
-      "id": "venv",
+      "id": "community-behind-you",
       "kind": "textPresent",
-      "match": "البيئة الافتراضية",
+      "match": "المجتمع يقف خلفك",
       "step": 4,
-      "note": "step title: isolation"
+      "note": "the community stands behind the program — hundreds of thousands of libraries wait on PyPI",
+      "stepT": 1
     }
   ]
 }

@@ -1,0 +1,56 @@
+{
+  "concept": "rb-vision",
+  "version": 1,
+  "teaches": "The camera sees only a grid of brightness numbers; edges catch where brightness jumps — the borders of things; corners light up like stars and match against model memory (same features in two frames = same object); a box rises with a name and confidence (mug · 0.94); above the score: grab, below: keep searching",
+  "clauses": [
+    {
+      "id": "raw-pixels",
+      "kind": "textPresent",
+      "match": "أرقام خام",
+      "step": 0,
+      "stepT": 1,
+      "note": "an eye without a mind: raw brightness numbers, no cup yet"
+    },
+    {
+      "id": "edge-detector",
+      "kind": "textPresent",
+      "match": "كاشف الحواف",
+      "step": 1,
+      "stepT": 1,
+      "note": "edges catch the sharp brightness change — where borders hide"
+    },
+    {
+      "id": "feature-match",
+      "kind": "textPresent",
+      "match": "الملامح نفسها في إطارين = الشيء نفسه",
+      "step": 2,
+      "stepT": 1,
+      "note": "matching features across frames is how the model recognizes"
+    },
+    {
+      "id": "detection-box",
+      "kind": "textPresent",
+      "match": "كوب · 0.94",
+      "step": 3,
+      "stepT": 1,
+      "note": "the box rises with name and confidence — numbers became meaning"
+    },
+    {
+      "id": "low-confidence-branch",
+      "kind": "textPresent",
+      "match": "ثقة منخفضة — تابع البحث",
+      "step": 3,
+      "stepT": 1,
+      "note": "below the threshold the search continues — decisions have two branches"
+    },
+    {
+      "id": "see-decide-act",
+      "kind": "textOrder",
+      "texts": ["يرى", "يقرر", "يفعل"],
+      "axis": "y",
+      "step": 4,
+      "stepT": 1,
+      "note": "vision without decision is just a picture: see → decide → act"
+    }
+  ]
+}

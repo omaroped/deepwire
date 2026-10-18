@@ -1,0 +1,82 @@
+{
+  "concept": "rb-frames",
+  "version": 1,
+  "teaches": "One unmoving ball has different numbers in every frame — world (3.2, 1.4), base (0.8, 0.6), camera (2.1, −0.9); between two frames lives one transform R·t (translation + rotation); the TF tree answers where-is questions by walking branches; rotating the camera moves the numbers, never the ball",
+  "clauses": [
+    {
+      "id": "three-frame-readouts",
+      "kind": "textPresent",
+      "match": "(3.2, 1.4) m",
+      "step": 0,
+      "stepT": 1,
+      "note": "the same ball carries a coordinate triple per frame — world shown here"
+    },
+    {
+      "id": "camera-readout",
+      "kind": "textPresent",
+      "match": "(2.1, −0.9) m",
+      "step": 0,
+      "stepT": 1,
+      "note": "the camera frame's answer for the same unmoving ball"
+    },
+    {
+      "id": "transform-parts",
+      "kind": "textPresent",
+      "match": "R · t",
+      "step": 1,
+      "stepT": 1,
+      "note": "one transform = translation t + rotation R between the two frames"
+    },
+    {
+      "id": "tree-walk-question",
+      "kind": "textPresent",
+      "match": "أين الكرة بالنسبة للعالم؟",
+      "step": 2,
+      "stepT": 1,
+      "note": "the tree answers where-is questions by walking and collecting"
+    },
+    {
+      "id": "rotate-numbers-leap",
+      "kind": "textPresent",
+      "match": "(1.0, −2.0) m",
+      "step": 3,
+      "stepT": 1,
+      "note": "after the 40° camera rotation the camera-frame numbers leap…"
+    },
+    {
+      "id": "world-truth-stays",
+      "kind": "textPresent",
+      "match": "(3.2, 1.4) m",
+      "step": 3,
+      "stepT": 1,
+      "note": "…while the world-frame numbers stay — truth lives in the world",
+      "minOpacity": 0.15
+    },
+    {
+      "id": "tf-tree-walk-order",
+      "kind": "textOrder",
+      "texts": [
+        {
+          "text": "العالم",
+          "exact": true
+        },
+        {
+          "text": "القاعدة",
+          "exact": true
+        },
+        {
+          "text": "الكاميرا",
+          "exact": true
+        },
+        {
+          "text": "الكرة",
+          "exact": true
+        }
+      ],
+      "axis": "y",
+      "step": 2,
+      "stepT": 1,
+      "note": "the TF tree stacks world → base → camera → ball: walking the branch top-down is how where-is gets answered"
+    }
+  ]
+}

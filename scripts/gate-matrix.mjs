@@ -2,16 +2,16 @@
 /**
  * gate-matrix.mjs — coverage matrix over the full catalog (master plan S020).
  *
- * rows    = every concept in tests/audit/concept-manifest.json (62)
+ * rows    = every concept in tests/audit/concept-manifest.json (45)
  * columns = content · quiz · guided · ambient · audit · contract · golden · lazy
  *
  * - writes docs/COVERAGE.md (generated file — never hand-edited)
- * - --strict exits 1 on ANY gap (the W1 contract is that strict goes green 62/62)
+ * - --strict exits 1 on ANY gap (the W1 contract is that strict goes green 45/45)
  *
  * Column sources of truth:
  *   content  src/content/{module}/{id}.ts exists
  *   quiz     a quiz bank key or per-question conceptId references the id
- *   guided   bespoke scene file OR the documented storyboard fallback (py-libraries)
+ *   guided   bespoke scene file OR the documented storyboard fallback (empty since py2)
  *   ambient  ambient loop file exists
  *   audit    id appears in the LATEST audit run's report.json (pointer: LATEST.json)
  *   contract contracts/{id}.json exists
@@ -26,9 +26,10 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const STRICT = process.argv.includes("--strict");
-/* documented fallbacks by design (lazy-registry.tsx): py-libraries uses the
- * storyboard guided scene and the module-level ambient fallback — not gaps */
-const STORYBOARD_FALLBACK = new Set(["py-libraries"]);
+/* documented storyboard fallbacks by design — EMPTY since py2: every
+ * guided/ambient concept in the 3 live courses is bespoke (45/45). If a
+ * future concept ships on the storyboard engine first, add its id here. */
+const STORYBOARD_FALLBACK = new Set([]);
 
 function readJson(p) { return JSON.parse(fs.readFileSync(p, "utf8")); }
 
@@ -47,7 +48,22 @@ let quizBlob = "";
 for (const f of fs.readdirSync(path.join(contentDir, "quizzes"))) {
   if (f.endsWith(".ts")) quizBlob += fs.readFileSync(path.join(contentDir, "quizzes", f), "utf8");
 }
-let lazyBlob = fs.readFileSync(path.join(ROOT, "src", "components", "animations", "lazy-registry.tsx"), "utf8");
+/* lazy coverage: ADR-0017 D4 — the concept→loader data is GENERATED
+ * (src/generated/manifest.ts, one-line GENERATED_BESPOKE_GUIDED_IDS export);
+ * the runtime lazy-registry.tsx no longer carries literal ids, so grepping it
+ * reported a false 0/45 (stale detector, first strict push caught it). */
+const generatedManifestPath = path.join(ROOT, "src", "generated", "manifest.ts");
+const generatedManifestSrc = fs.readFileSync(generatedManifestPath, "utf8");
+const bespokeIdsMatch = generatedManifestSrc.match(
+  /GENERATED_BESPOKE_GUIDED_IDS:\s*readonly string\[\]\s*=\s*\[([^\]]+)\]/,
+);
+if (!bespokeIdsMatch) {
+  console.error("✗ GENERATED_BESPOKE_GUIDED_IDS not found in src/generated/manifest.ts — run bun run gen:registry");
+  process.exit(2);
+}
+const bespokeGuidedIds = new Set(
+  bespokeIdsMatch[1].split(",").map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean),
+);
 
 /* audit coverage: read via the LATEST pointer — never glob (ADR-0001 §5) */
 let auditedIds = new Set();
@@ -102,7 +118,7 @@ const rows = concepts.map((c) => {
   const audit = auditedIds.has(id);
   const contract = fs.existsSync(path.join(contractsDir, `${id}.json`));
   const golden = goldenIds.has(id);
-  const lazy = new RegExp(`"${id}"`).test(lazyBlob);
+  const lazy = bespokeGuidedIds.has(id);
   return { id, module: c.module, content, quiz, guided, ambient, audit, contract, golden, lazy };
 });
 
@@ -124,7 +140,7 @@ lines.push(`- concepts: ${rows.length} · modules: ${Object.keys(byModule).join(
 lines.push(`- audit source: ${auditNote}`);
 lines.push(`- goldens source: ${goldenNote}`);
 lines.push("");
-lines.push(`Legend: ✅ yes · 🌐 documented storyboard fallback (py-libraries) · ❌ gap`);
+lines.push(`Legend: ✅ yes · 🌐 documented storyboard fallback · ❌ gap`);
 lines.push("");
 lines.push(`| concept | module | ${cols.join(" | ")} |`);
 lines.push(`|---|---|${cols.map(() => ":---:").join("|")}|`);

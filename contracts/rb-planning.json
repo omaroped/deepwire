@@ -1,0 +1,77 @@
+{
+  "concept": "rb-planning",
+  "version": 1,
+  "teaches": "The floor becomes a grid (white walkable, amber blocked); the cost wave floods cell by cell around obstacles; the path is read against the current back to the start; the jagged grid path is smoothed into a flowing curve for wheels; in wide open halls an RRT tree sprouts faster — shortest is not always best",
+  "clauses": [
+    {
+      "id": "grid-cells",
+      "kind": "textPresent",
+      "match": "البداية",
+      "step": 0,
+      "stepT": 1,
+      "note": "start and goal anchor the cell grid"
+    },
+    {
+      "id": "wave-floods",
+      "kind": "textPresent",
+      "match": "موجة التكلفة",
+      "step": 1,
+      "stepT": 1,
+      "note": "the cost wave floods the grid, bending around obstacles"
+    },
+    {
+      "id": "wave-costs-climb",
+      "kind": "textPresent",
+      "match": "13",
+      "step": 1,
+      "stepT": 1,
+      "note": "cell costs climb with distance from the start (…11, 13 at the far end)"
+    },
+    {
+      "id": "read-against-current",
+      "kind": "textPresent",
+      "match": "عكس التيار",
+      "step": 2,
+      "stepT": 1,
+      "note": "the path is read against the current: every cell points to a cheaper neighbor"
+    },
+    {
+      "id": "smoothed-path",
+      "kind": "textPresent",
+      "match": "المسار المصقول",
+      "step": 3,
+      "stepT": 1,
+      "note": "the jagged scribble becomes a curve that suits wheels"
+    },
+    {
+      "id": "rrt-alternative",
+      "kind": "textPresent",
+      "match": "شجرة RRT",
+      "step": 4,
+      "stepT": 1,
+      "note": "open halls: the sampled tree sprouts faster than flooding the grid"
+    },
+    {
+      "id": "wave-gradient-order",
+      "kind": "textOrder",
+      "texts": [
+        {
+          "text": "1",
+          "exact": true
+        },
+        {
+          "text": "11",
+          "exact": true
+        },
+        {
+          "text": "13",
+          "exact": true
+        }
+      ],
+      "axis": "y",
+      "step": 1,
+      "stepT": 1,
+      "note": "the wave's numbers climb away from the goal — 1 at the goal's door on top, 13 deep in the far corner below — the path reads downhill into الهدف"
+    }
+  ]
+}

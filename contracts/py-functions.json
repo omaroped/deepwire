@@ -6,9 +6,10 @@
     {
       "id": "def-not-run",
       "kind": "textPresent",
-      "match": "def ≠ run",
+      "match": "def يبنيها ولا ينفّذها بعد",
       "step": 0,
-      "note": "defining is not running"
+      "note": "defining is not running",
+      "stepT": 1
     },
     {
       "id": "call-frame",

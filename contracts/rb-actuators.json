@@ -1,0 +1,56 @@
+{
+  "concept": "rb-actuators",
+  "version": 1,
+  "teaches": "Every command ends as electricity in coils: PWM→ESC→coils→rotation; brushed motors wear by abrasion (24/130), brushless removes the brushes but needs an ESC and is angle-blind, servo closes the position loop inside its own box — no family always wins",
+  "clauses": [
+    {
+      "id": "pwm-chain",
+      "kind": "textPresent",
+      "match": "PWM",
+      "step": 0,
+      "stepT": 1,
+      "note": "the speed command enters as PWM duty (75% shown)"
+    },
+    {
+      "id": "brush-wear-counter",
+      "kind": "textPresent",
+      "match": "24 / 130",
+      "step": 1,
+      "stepT": 1,
+      "note": "the brush wear counter — lifetime decided by abrasion, not magic"
+    },
+    {
+      "id": "brushless-air-gap",
+      "kind": "textPresent",
+      "match": "الفجوة الهوائية",
+      "step": 2,
+      "stepT": 1,
+      "note": "brushless anatomy: stator/rotor separated by the air gap"
+    },
+    {
+      "id": "servo-closed-loop",
+      "kind": "textPresent",
+      "match": "حلقة مغلقة داخل العلبة",
+      "step": 3,
+      "stepT": 1,
+      "note": "the servo's feedback loop lives inside the box"
+    },
+    {
+      "id": "table-rows-order",
+      "kind": "textOrder",
+      "texts": ["الثمن", "القوة والعمر", "الدقة"],
+      "axis": "y",
+      "step": 4,
+      "stepT": 1,
+      "note": "the comparison table stacks cost → strength/life → precision top to bottom"
+    },
+    {
+      "id": "no-family-wins",
+      "kind": "textPresent",
+      "match": "لا عائلة تفوز دائمًا — والروبوت الحقيقي يمزج الثلاثة",
+      "step": 4,
+      "stepT": 1,
+      "note": "the verdict: choose by mission, real robots mix all three"
+    }
+  ]
+}

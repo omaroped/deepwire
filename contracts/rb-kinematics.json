@@ -1,0 +1,77 @@
+{
+  "concept": "rb-kinematics",
+  "version": 1,
+  "teaches": "A stiff chain link→joint→link→joint (96 mm links); freeze all and move one joint — one arc each, three arcs = three DOF; forward kinematics: angles in (θ1 −64°, θ2 84°, θ3 42°), one certain position out (660, 404); the swaying tip paints the R 226 workspace; six joints give position + orientation (3→6)",
+  "clauses": [
+    {
+      "id": "link-length",
+      "kind": "textPresent",
+      "match": "96 mm",
+      "step": 0,
+      "stepT": 1,
+      "note": "the chain's rigid links carry their length"
+    },
+    {
+      "id": "dof-verdict",
+      "kind": "textPresent",
+      "match": "ثلاث حركات مستقلة = ثلاث درجات حرية",
+      "step": 1,
+      "stepT": 1,
+      "note": "one arc per joint, three independent motions = three DOF"
+    },
+    {
+      "id": "angles-in",
+      "kind": "textPresent",
+      "match": "θ1",
+      "step": 2,
+      "stepT": 1,
+      "note": "the three joint angles enter the FK calculator"
+    },
+    {
+      "id": "position-out",
+      "kind": "textPresent",
+      "match": "(660, 404)",
+      "step": 2,
+      "stepT": 1,
+      "note": "one certain tip position comes out of the angle set"
+    },
+    {
+      "id": "workspace-radius",
+      "kind": "textPresent",
+      "match": "R 226",
+      "step": 3,
+      "stepT": 1,
+      "note": "the reach ring: inside reachable, beyond impossible"
+    },
+    {
+      "id": "dof-climb",
+      "kind": "textPresent",
+      "match": "3 → 6",
+      "step": 4,
+      "stepT": 1,
+      "note": "position needs three numbers, orientation three more — six joints suffice"
+    },
+    {
+      "id": "position-axes-order",
+      "kind": "textOrder",
+      "texts": [
+        {
+          "text": "x",
+          "exact": true
+        },
+        {
+          "text": "y",
+          "exact": true
+        },
+        {
+          "text": "z",
+          "exact": true
+        }
+      ],
+      "axis": "y",
+      "step": 4,
+      "stepT": 1,
+      "note": "position's three numbers stack x→y→z, mirrored by orientation's R→P→Y — six numbers, six DOF"
+    }
+  ]
+}

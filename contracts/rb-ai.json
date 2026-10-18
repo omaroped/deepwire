@@ -1,0 +1,56 @@
+{
+  "concept": "rb-ai",
+  "version": 1,
+  "teaches": "1961's scripted arm was brittle — one moved box stopped it; reinforcement learning shapes a policy from thousands of rewarded attempts in sim; sim2real noise (light, shadow, friction) makes the skill survive on metal; VLA models take image + human command straight to motion; foundation models lead today",
+  "clauses": [
+    {
+      "id": "scripted-brittle",
+      "kind": "textPresent",
+      "match": "هشّة: أي تغيّر يوقفها",
+      "step": 0,
+      "stepT": 1,
+      "note": "the scripted pick point fails the moment the world changes"
+    },
+    {
+      "id": "reward-counter",
+      "kind": "textPresent",
+      "match": "100",
+      "step": 1,
+      "stepT": 1,
+      "note": "thousands of simulated attempts count toward the policy"
+    },
+    {
+      "id": "policy-from-reward",
+      "kind": "textPresent",
+      "match": "سياسة حركة تشكّلها المكافأة، لا يد مبرمج",
+      "step": 1,
+      "stepT": 1,
+      "note": "the policy is shaped by reward, not written by hand"
+    },
+    {
+      "id": "sim2real-noise",
+      "kind": "textPresent",
+      "match": "احتكاك",
+      "step": 2,
+      "stepT": 1,
+      "note": "light/shadow/friction noise in sim is what survives on metal"
+    },
+    {
+      "id": "vla-command",
+      "kind": "textPresent",
+      "match": "أحضر الكوب الأزرق",
+      "step": 3,
+      "stepT": 1,
+      "note": "one VLA model: image + human-language command in, motion out"
+    },
+    {
+      "id": "era-timeline",
+      "kind": "textOrder",
+      "texts": ["1961", "RL", "VLA"],
+      "axis": "x",
+      "step": 4,
+      "stepT": 1,
+      "note": "the history shelf reads in era order (RTL: 1961 rightmost → VLA leftmost)"
+    }
+  ]
+}

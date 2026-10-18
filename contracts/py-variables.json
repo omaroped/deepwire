@@ -6,16 +6,18 @@
     {
       "id": "assignment",
       "kind": "textPresent",
-      "match": "x = 5",
+      "match": "DeepWire",
       "step": 1,
-      "note": "the assignment statement is shown"
+      "note": "one = assigns: the value lands in the name's box (the code row reads x = 5 · name = \"DeepWire\" tile by tile)",
+      "stepT": 1
     },
     {
       "id": "reassignment",
       "kind": "textPresent",
-      "match": "x = 7",
+      "match": "تُنسى وتذهب",
       "step": 2,
-      "note": "reassignment shows the new value"
+      "note": "reassignment replaces, never modifies — the old 5 is forgotten",
+      "stepT": 1
     },
     {
       "id": "loop-5-before-7",

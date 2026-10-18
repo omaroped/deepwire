@@ -1,0 +1,73 @@
+{
+  "concept": "rb-ik",
+  "version": 1,
+  "teaches": "Inverse kinematics flips the forward question: target known, angles unknown; one target has two equal answers (elbow up / elbow down) and the solver picks; push the target past full reach (d = 150) and the arm straightens — no solution; forward is one pass, inverse guesses until it settles",
+  "clauses": [
+    {
+      "id": "question-flip",
+      "kind": "textPresent",
+      "match": "العكسية: الهدف معلوم والزوايا مجهولة",
+      "step": 0,
+      "stepT": 1,
+      "note": "the flip: target pinned, angles unknown"
+    },
+    {
+      "id": "elbow-up",
+      "kind": "textPresent",
+      "match": "مرفق لأعلى",
+      "step": 1,
+      "stepT": 1,
+      "note": "solution one: elbow up"
+    },
+    {
+      "id": "elbow-down",
+      "kind": "textPresent",
+      "match": "مرفق لأسفل",
+      "step": 1,
+      "stepT": 1,
+      "note": "solution two: elbow down — same reach, equal answer"
+    },
+    {
+      "id": "reach-boundary",
+      "kind": "textPresent",
+      "match": "حد النطاق",
+      "step": 2,
+      "stepT": 1,
+      "note": "the target crosses the reach boundary — the arm straightens"
+    },
+    {
+      "id": "boundary-distance",
+      "kind": "textPresent",
+      "match": "d = 150",
+      "step": 2,
+      "stepT": 1,
+      "note": "the unreachable target's distance is shown honestly"
+    },
+    {
+      "id": "harder-than-forward",
+      "kind": "textPresent",
+      "match": "العكسية: معادلات تخمين فتخمين",
+      "step": 3,
+      "stepT": 1,
+      "note": "forward is direct math; inverse iterates guess after guess"
+    },
+    {
+      "id": "elbow-solutions-order",
+      "kind": "textOrder",
+      "texts": [
+        {
+          "text": "مرفق لأعلى",
+          "exact": true
+        },
+        {
+          "text": "مرفق لأسفل",
+          "exact": true
+        }
+      ],
+      "axis": "y",
+      "step": 1,
+      "stepT": 1,
+      "note": "the elbow-up solution sits above elbow-down — two equal answers to the same target, and the solver picks"
+    }
+  ]
+}

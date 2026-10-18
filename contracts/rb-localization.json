@@ -6,9 +6,10 @@
     {
       "id": "odom-drift",
       "kind": "textPresent",
-      "match": "±0.1% / m",
+      "match": "±0.1% / م",
       "step": 1,
-      "note": "the odometry drift spec"
+      "note": "the odometry drift spec",
+      "stepT": 1
     },
     {
       "id": "gps-indoors",

@@ -1,0 +1,70 @@
+{
+  "concept": "rb-slam",
+  "version": 1,
+  "teaches": "Map or pose — each needs the other, and SLAM unties both at once: the laser fan paints walls sweep by sweep, odometry drift creeps between believed pose and truth, returning to an old place adds a loop-closure constraint that snaps the whole map straight",
+  "clauses": [
+    {
+      "id": "chicken-egg",
+      "kind": "textPresent",
+      "match": "الاثنان معًا، خطوة بخطوة",
+      "step": 0,
+      "stepT": 1,
+      "note": "the knot unties only when map and pose are solved together"
+    },
+    {
+      "id": "laser-fan",
+      "kind": "textPresent",
+      "match": "مروحة ليزرية",
+      "step": 1,
+      "stepT": 1,
+      "note": "the spinning laser fan paints walls onto the blank sheet"
+    },
+    {
+      "id": "drift-creeps",
+      "kind": "textPresent",
+      "match": "الانحراف يتسلل",
+      "step": 2,
+      "stepT": 1,
+      "note": "small errors pile up step after step"
+    },
+    {
+      "id": "believed-vs-truth",
+      "kind": "textPresent",
+      "match": "الوضعية المعتقدة",
+      "step": 2,
+      "stepT": 1,
+      "note": "the believed pose leans away from the truth as drift grows"
+    },
+    {
+      "id": "loop-closure",
+      "kind": "textPresent",
+      "match": "إغلاق الحلقة",
+      "step": 3,
+      "stepT": 1,
+      "note": "recognizing an old place adds the constraint that snaps the map straight"
+    },
+    {
+      "id": "map-snaps-straight",
+      "kind": "textPresent",
+      "match": "الخريطة تستقيم",
+      "step": 3,
+      "stepT": 1,
+      "note": "the closure constraint pulls the whole map back into shape"
+    },
+    {
+      "id": "drift-pushes-belief",
+      "kind": "textOrder",
+      "texts": [
+        "الانحراف يتسلل",
+        {
+          "text": "الوضعية المعتقدة",
+          "exact": true
+        }
+      ],
+      "axis": "y",
+      "step": 2,
+      "stepT": 1,
+      "note": "the drift caption rides above the believed-pose label — drift is exactly what pushes belief off truth"
+    }
+  ]
+}

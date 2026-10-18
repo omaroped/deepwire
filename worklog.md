@@ -711,3 +711,23 @@ Stage Summary:
 - Self-checks green: 381 + 129 lines, rg [\u0600-\u06FF] = 0 both files, no Math.random/Date.now/<animate/plain-m, labels interface ↔ both records ↔ scene usage 1:1 (script-verified), no unused imports, q2 on every trig-derived coordinate (incl. the claw fix)
 - Risks flagged for QA gauntlet: (1) S1 Check (stepT>0.9), S2 card Check (stepT>0.985), S3 verdict (stepT>0.92), S5 verdict (stepT>0.88) are stepT-gated by design — at stepT=0 they are absent (same class as rb-fsm rover / py-dicts cabinet); (2) the S2 trajectory ghost draws on the wall clock (the plan) while the rider follows the player clock (the execution) — deliberate desync, rb-fsm StepMission pattern; (3) S2 out-card stamp transiently scales to x≈685..915 (inside 40..920, 5px margin) and briefly nears the trajectory stroke (mover-over-midground, sanctioned); (4) S5/S1 stepT window gates mean sparse stages at stepT=0 (dim ghosts retained for pairs/arcs to avoid empty frames); (5) TARGET retune changes the S3 out-card readout from (673,299)-class values to ~(660,404) — computed values, not a labels/text contract; (6) S2 motion.path draw of a 31-segment polyline is the longest draw (1.2s) — no golden-frame risk expected but flagging density
 - Next actions (orchestrator): audit gauntlet (overlap/occlusion/bounds/textsize) + goldens across ar/en × steps × stepT samples; gen:registry unaffected (labels module path + export name unchanged; kit is scene-private)
+
+---
+Task ID: PY2-MAIN
+Agent: Coder (main agent, orchestrator)
+Task: Omar directive — "update the Python one exactly as you done for the networking and the robotic — animation, visuals, SVG, everything, more precise. Work every small detail. No overlapping."
+
+Work Log:
+- Wrote docs/plan/anim-specs/py2-master-brief.md (house style §1, gate laws §2, the choreography bar §3, 15 per-concept briefs §5, 3 robotics polish briefs §6, QA bar §7)
+- Delegated 18 scoped agents in 4 waves (5+5+5+3); agent deadline kills left 4 scenes unwritten/1 partial — orchestrator personally finished py-lists and py-loops scenes + wrote py-exceptions scene from the dead agent's kit+labels
+- Delivered: 14 python guided scenes REBUILT to the packets/rb-fsm grade (keyframe times: choreography, traveling glyphs on waypoint routes, pathLength draw-ons, stepT-driven deterministic beats, verdict pops, kits for the ratchet) + py-libraries NEW bespoke scene + labels + kit + 12s ambient loop (python now 15/15 bespoke, 45/45 platform) + robotics trio polish (rb-kinematics stepT FK sweep, rb-localization hand-authored 26-row SCATTER converge + belief waypoint route + landmark pings, rb-see-think-act running sense→think→act loop with riding command chip)
+- Zero Arabic literals in all .tsx (labels modules AR-truth; CodeTspan LTR islands on Arabic string literals in code rows); data-dw-code on code rows; CSS-var colors; dw-glow-python on movers; ≤400L/file ratchet (py-lists 421→395 via QueryFlight/DrawPath kit extraction)
+- Wiring: py-libraries scene.yaml + gen:registry (45 bespoke) + manifest/search/checklists regen; state anchor 6436→6444; lazy-registry test updated (py-libraries bespoke is the new truth); motion-map baseline re-ratcheted 1352→1455
+- Audit QA (18 concepts × ar/en × guided 5 steps × stepT 0/.25/.5/.75/1 + loops): 6 defect classes found & fixed — py-lists len-3 duplicate + EN positive-index/direct-jump collision (re-timed to y=278), py-loops output-header/row collision (panel 384 + rows 420+), py-functions double total=5 merged + loop ribbon/X1 spacing, py-exceptions TypedDot parked ON the ValueError nameplate (re-parked above), py-files latin-1 byte-tile scatter (2-row table), py-libraries stars rendered at origin (missing translate) + pip-label route corridor + loop pip✕requests — final audit PASS 0 violations on all 18
+- Chromium re-installed for the fresh VM; yaml dep restored (bun add yaml) — pre-existing typecheck ENOENT
+- Goldens re-captured: 18 concepts × 36 frames = 648 frames, 45/45 complete, 0 capture errors; gates:commit + gates:ci EXIT 0 (incl. scan-swc-temps after prod build; secrets clean); pushed 7dd60ff, be0b0dd, 36a155a
+
+Stage Summary:
+- Python now carries networking-grade motion end to end: every concept page is a bespoke 5-step choreographed scene; the platform is 45/45 bespoke scenes with zero storyboard fallbacks for the 3 live courses
+- Known standing reds unchanged: gate-matrix --strict W1 contracts (goldens half closed for python too now), contrast ratchet artifact class
+- Follow-ups: motionIdeas[] progressive annotation (py-oop pilot pattern) now spans 90 scene files / 8 mapped; budgets measure needs the :3100 prod server (not run this pass — no new chunks added)

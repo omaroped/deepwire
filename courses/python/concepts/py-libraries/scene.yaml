@@ -1,2 +1,12 @@
 concept: py-libraries
-storyboard: python
+bespoke: python/py-libraries-scene
+guidedExport: PyLibrariesScene
+labels:
+  module: python/py-libraries-labels
+  export: PY_LIBRARIES_SCENE_LABELS
+loop:
+  module: ambient/python/py-libraries-loop
+  export: PyLibrariesLoop
+  desc:
+    module: ambient/python/py-libraries-loop-texts
+    export: PY_LIBRARIES_LOOP_LABELS

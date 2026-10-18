@@ -58,10 +58,10 @@ for (const id of allIds) {
 await Promise.all(checks);
 if (failures === 0) ok(`all ${GENERATED_CONCEPTS.length} concepts load via lazy loaders with content parity`);
 
-/* 4 — storyboard fallback for py-libraries */
+/* 4 — py-libraries is bespoke (PY2 campaign: python is 15/15 bespoke) */
 const pyLib = await loadGuidedScene("py-libraries");
-if (pyLib && pyLib.bespoke === true) fail("py-libraries should be the storyboard fallback, not bespoke");
-else ok("py-libraries resolves to the storyboard fallback");
+if (!pyLib || pyLib.bespoke !== true) fail("py-libraries should be a bespoke scene (python 15/15 bespoke)");
+else ok("py-libraries resolves to its bespoke scene");
 
 /* 5 — home-registry drift law: the slim course-ambient map must track the
    generated per-course fallback map exactly (courses/** storyboard set).

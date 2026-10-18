@@ -29,6 +29,7 @@ import { PY_DICTS_LOOP_LABELS } from "@/components/animations/ambient/python/py-
 import { PY_EXCEPTIONS_LOOP_LABELS } from "@/components/animations/ambient/python/py-exceptions-loop-texts";
 import { PY_FILES_LOOP_LABELS } from "@/components/animations/ambient/python/py-files-loop-texts";
 import { PY_FUNCTIONS_LOOP_LABELS } from "@/components/animations/ambient/python/py-functions-loop-texts";
+import { PY_LIBRARIES_LOOP_LABELS } from "@/components/animations/ambient/python/py-libraries-loop-texts";
 import { PY_LISTS_LOOP_LABELS } from "@/components/animations/ambient/python/py-lists-loop-texts";
 import { PY_LOOPS_LOOP_LABELS } from "@/components/animations/ambient/python/py-loops-loop-texts";
 import { PY_MODULES_LOOP_LABELS } from "@/components/animations/ambient/python/py-modules-loop-texts";
@@ -102,6 +103,7 @@ export const GENERATED_GUIDED_LOADERS: Record<string, GuidedLoader> = {
 "py-modules": GL(() => Promise.all([import("@/components/animations/python/py-modules-scene"), import("@/components/animations/python/py-modules-labels")]).then(([s, l]) => ({ Scene: s.PyModulesScene, labels: l.PY_MODULES_SCENE_LABELS }))),
 "py-files": GL(() => Promise.all([import("@/components/animations/python/py-files-scene"), import("@/components/animations/python/py-files-labels")]).then(([s, l]) => ({ Scene: s.PyFilesScene, labels: l.PY_FILES_SCENE_LABELS }))),
 "py-exceptions": GL(() => Promise.all([import("@/components/animations/python/py-exceptions-scene"), import("@/components/animations/python/py-exceptions-labels")]).then(([s, l]) => ({ Scene: s.PyExceptionsScene, labels: l.PY_EXCEPTIONS_SCENE_LABELS }))),
+"py-libraries": GL(() => Promise.all([import("@/components/animations/python/py-libraries-scene"), import("@/components/animations/python/py-libraries-labels")]).then(([s, l]) => ({ Scene: s.PyLibrariesScene, labels: l.PY_LIBRARIES_SCENE_LABELS }))),
 };
 
 export const GENERATED_AMBIENT_LOADERS: Record<string, AmbientLoader> = {
@@ -149,6 +151,7 @@ export const GENERATED_AMBIENT_LOADERS: Record<string, AmbientLoader> = {
 "py-modules": AL(() => import("@/components/animations/ambient/python/py-modules-loop").then((m) => ({ Loop: m.PyModulesLoop, desc: PY_MODULES_LOOP_LABELS }))),
 "py-files": AL(() => import("@/components/animations/ambient/python/py-files-loop").then((m) => ({ Loop: m.PyFilesLoop, desc: PY_FILES_LOOP_LABELS }))),
 "py-exceptions": AL(() => import("@/components/animations/ambient/python/py-exceptions-loop").then((m) => ({ Loop: m.PyExceptionsLoop, desc: PY_EXCEPTIONS_LOOP_LABELS }))),
+"py-libraries": AL(() => import("@/components/animations/ambient/python/py-libraries-loop").then((m) => ({ Loop: m.PyLibrariesLoop, desc: PY_LIBRARIES_LOOP_LABELS }))),
 };
 
 export type ContentLoader = () => Promise<BilingualConcept>;

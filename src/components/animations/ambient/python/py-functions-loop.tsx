@@ -90,7 +90,7 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
         <ALbl x={M.x + 44} y={M.y - 8} size={12} fill="var(--ink-2)">
           {L.frame}
         </ALbl>
-        <ALbl x={M.x + 44} y={M.y + 10} size={12} fill={VIOLET}>
+        <ALbl x={M.x + 36} y={M.y + 10} size={12} fill={VIOLET}>
           {PY_FUNCTIONS_LOOP_X1}</ALbl>
       </g>
 
@@ -110,7 +110,7 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
         <ALbl x={0} y={1} size={12} fill={GREEN}>
           {PY_FUNCTIONS_LOOP_X3}</ALbl>
         <animate attributeName="opacity" values={`0;0;1;1;0;0`} keyTimes="0;0.62;0.68;0.88;0.92;1" dur={`${DUR}s`} repeatCount="indefinite" />
-        <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={`M ${M.x + W / 2 + 8} ${M.y} L ${M.x + W / 2 + 82} ${M.y}`} calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.62;0.9;1" />
+        <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={`M ${M.x + W / 2 + 8} ${M.y} L ${M.x + W / 2 + 58} ${M.y}`} calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.62;0.9;1" />
       </g>
 
       {/* phase words */}

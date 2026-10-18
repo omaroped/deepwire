@@ -63,6 +63,8 @@ import { PY_FILES_LOOP_LABELS } from "@/components/animations/ambient/python/py-
 import { PY_FILES_SCENE_LABELS } from "@/components/animations/python/py-files-labels";
 import { PY_FUNCTIONS_LOOP_LABELS } from "@/components/animations/ambient/python/py-functions-loop-texts";
 import { PY_FUNCTIONS_SCENE_LABELS } from "@/components/animations/python/py-functions-labels";
+import { PY_LIBRARIES_LOOP_LABELS } from "@/components/animations/ambient/python/py-libraries-loop-texts";
+import { PY_LIBRARIES_SCENE_LABELS } from "@/components/animations/python/py-libraries-labels";
 import { PY_LISTS_LOOP_LABELS } from "@/components/animations/ambient/python/py-lists-loop-texts";
 import { PY_LISTS_SCENE_LABELS } from "@/components/animations/python/py-lists-labels";
 import { PY_LOOPS_LOOP_LABELS } from "@/components/animations/ambient/python/py-loops-loop-texts";
@@ -93,6 +95,8 @@ import { PyFilesLoop } from "@/components/animations/ambient/python/py-files-loo
 import { PyFilesScene } from "@/components/animations/python/py-files-scene";
 import { PyFunctionsLoop } from "@/components/animations/ambient/python/py-functions-loop";
 import { PyFunctionsScene } from "@/components/animations/python/py-functions-scene";
+import { PyLibrariesLoop } from "@/components/animations/ambient/python/py-libraries-loop";
+import { PyLibrariesScene } from "@/components/animations/python/py-libraries-scene";
 import { PyListsLoop } from "@/components/animations/ambient/python/py-lists-loop";
 import { PyListsScene } from "@/components/animations/python/py-lists-scene";
 import { PyLoopsLoop } from "@/components/animations/ambient/python/py-loops-loop";
@@ -281,6 +285,7 @@ export const SCENE_REGISTRY: Record<string, GuidedSceneEntry> = {
   "py-modules": guided(PyModulesScene, PY_MODULES_SCENE_LABELS),
   "py-files": guided(PyFilesScene, PY_FILES_SCENE_LABELS),
   "py-exceptions": guided(PyExceptionsScene, PY_EXCEPTIONS_SCENE_LABELS),
+  "py-libraries": guided(PyLibrariesScene, PY_LIBRARIES_SCENE_LABELS),
 };
 
 export const AMBIENT_REGISTRY: Record<string, AmbientSceneEntry> = {
@@ -502,6 +507,11 @@ export const AMBIENT_REGISTRY: Record<string, AmbientSceneEntry> = {
   "py-exceptions": {
     Loop: PyExceptionsLoop,
     desc: PY_EXCEPTIONS_LOOP_LABELS,
+    bespoke: true,
+  },
+  "py-libraries": {
+    Loop: PyLibrariesLoop,
+    desc: PY_LIBRARIES_LOOP_LABELS,
     bespoke: true,
   },
 };

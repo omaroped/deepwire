@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
-    "db:push": "echo '[db:push] DeepWire uses no server database (static content + localStorage) \u2014 nothing to push.'",
+    "db:push": "echo '[db:push] DeepWire uses no server database (static content + localStorage) — nothing to push.'",
     "build": "if [ \"$SW_KILL\" = \"1\" ]; then bun scripts/sw-kill.mjs; fi && mkdir -p public/ledger && cp AGENTS.md LAWS.md LEDGER.md public/ledger/ && next build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/",
     "start": "NODE_ENV=production bun .next/standalone/server.js 2>&1 | tee server.log",
     "lint": "eslint .",

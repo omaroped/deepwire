@@ -13,6 +13,8 @@ export interface PyOperatorsLabels {
   resultSlot: string;
   groupsOf: string;
   remainderLeft: string;
+  climbRest: string;
+  truthyNote: string;
   precedence: string;
   parenthesesWin: string;
 }
@@ -29,6 +31,8 @@ export const PY_OPERATORS_SCENE_LABELS: Record<"ar" | "en", PyOperatorsLabels> =
     resultSlot: "خانة النتيجة",
     groupsOf: "أطباق",
     remainderLeft: "الباقي",
+    climbRest: "المتسلق يستريح عند 16 — والسلم يواصل النمو حتى 1024",
+    truthyNote: "الصدقية: القيمة غير الصفرية وغير الفارغة تُعامَل كـ True",
     precedence: "الأسبقية",
     parenthesesWin: "الأقواس تغلب",
   },
@@ -43,6 +47,8 @@ export const PY_OPERATORS_SCENE_LABELS: Record<"ar" | "en", PyOperatorsLabels> =
     resultSlot: "the result slot",
     groupsOf: "plates",
     remainderLeft: "left over",
+    climbRest: "the climber rests at 16 — the ladder keeps growing to 1024",
+    truthyNote: "truthiness: a non-zero, non-empty value counts as True",
     precedence: "precedence",
     parenthesesWin: "parentheses win",
   },

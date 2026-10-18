@@ -1,12 +1,20 @@
 "use client";
 
 /* ============================================================
-   Py-lists guided scene (960×540)
-   1. a shelf numbered from zero — order preserved, indexes 0..2
-   2. direct & negative addressing — [0] jumps front, [-1] back
-   3. growing & shrinking in place — append lands, pop lifts
-   4. a slice with an excluded bound — [1:3] takes 1 and 2 only
-   5. a list born in one line — the comprehension conveyor
+   Py-lists guided scene (960×540) — DWG PY-07 · LISTS
+   The through-line: a list is a numbered shelf that lives in place.
+   1. the shelf assembles cell by cell; index tags stamp 0,1,2 and
+      the zero-origin bracket draws itself under them
+   2. addressing — a query dot flies dead-straight into [0]; the
+      [-1] dot hops backward cell by cell to the far end
+   3. in-place growth — an append cell slides in and docks (len 3→4),
+      a pop cell lifts out and fades (len 4→3); the shelf never moves
+   4. the slice window (stepT-driven): glides right over the cells,
+      settles on 1..2, the left gate draws in, the right gate stays
+      EXCLUDED (danger), ghost copies rise to a newborn shelf
+   5. the comprehension conveyor — each source dot rides into the
+      n**2 machine, the rotor spins, results pop onto the result
+      shelf while the code line sweeps its glow word by word
    ============================================================ */
 
 import React from "react";
@@ -16,47 +24,11 @@ import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyListsLabels } from "./py-lists-labels";
 import { FRUITS, PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3, PY_LISTS_SCENE_T4, PY_LISTS_SCENE_T5, PY_LISTS_SCENE_T6, PY_LISTS_SCENE_X7, PY_LISTS_SCENE_X8, PY_LISTS_SCENE_T9, PY_LISTS_SCENE_T10, PY_LISTS_SCENE_T11, PY_LISTS_SCENE_T12, PY_LISTS_SCENE_T13 } from "./py-lists-scene-texts";
+import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, Cell, GhostCell, Pop, Fade, StampRow, NumDot, Rotor, CodePanel, QueryFlight, DrawPath } from "./py-lists-kit";
 
-import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
-const ACC = "var(--mod-python)";
-const CYAN = "var(--net-cyan)";
-const GREEN = "var(--net-green)";
-const AMBER = "var(--net-amber)";
-const VIOLET = "var(--net-violet)";
-const DANGER = "var(--danger)";
-
-/* the shelf: cells with a numbering rail */
-function Shelf({ x, y, items, cellW = 96, cellH = 64, showIndexes = true, highlight = -1 }: { x: number; y: number; items: string[]; cellW?: number; cellH?: number; showIndexes?: boolean; highlight?: number }) {
-  return (
-    <g>
-      {items.map((it, i) => {
-        const cx = x + i * cellW;
-        const hot = i === highlight;
-        return (
-          <g key={`${it}-${i}`}>
-            <rect x={cx} y={y - cellH / 2} width={cellW - 10} height={cellH} rx={10} fill={hot ? ACC : "var(--card)"} opacity={hot ? 0.14 : 1} />
-            <rect x={cx} y={y - cellH / 2} width={cellW - 10} height={cellH} rx={10} fill="none" stroke={hot ? ACC : "var(--ink-3)"} strokeWidth={hot ? 2.4 : 1.8} />
-            {/* Q3.2: through Lbl → per-string direction (Arabic fruit names) */}
-            <Lbl x={cx + (cellW - 10) / 2} y={y + 1} size={14} weight={hot ? 800 : 600} fill={hot ? ACC : "var(--ink-2)"}>
-              {it}
-            </Lbl>
-            {showIndexes ? (
-              <Lbl x={cx + (cellW - 10) / 2} y={y + cellH / 2 + 16} size={11} anchor="middle" fill={hot ? ACC : "var(--ink-3)"}>
-                {i}
-              
-            </Lbl>
-            ) : null}
-          </g>
-        );
-      })}
-      {/* the shelf rail */}
-      <line x1={x - 8} y1={y + cellH / 2 + 5} x2={x + items.length * cellW - 2} y2={y + cellH / 2 + 5} stroke="var(--ink-3)" strokeWidth={3} strokeLinecap="round" />
-    </g>
-  );
-}
-
-export function PyListsScene({ step, labels }: GuidedSceneProps<PyListsLabels>) {
+export function PyListsScene({ step, stepT = 0, labels }: GuidedSceneProps<PyListsLabels>) {
   const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-07 · LISTS" accentVar={ACC}>
@@ -66,7 +38,7 @@ export function PyListsScene({ step, labels }: GuidedSceneProps<PyListsLabels>) 
       {step === 0 ? <StepShelf labels={L} /> : null}
       {step === 1 ? <StepAddressing labels={L} /> : null}
       {step === 2 ? <StepGrowShrink labels={L} /> : null}
-      {step === 3 ? <StepSlice labels={L} /> : null}
+      {step === 3 ? <StepSlice labels={L} stepT={stepT} /> : null}
       {step === 4 ? <StepComprehension labels={L} /> : null}
     </Scene>
   );
@@ -81,14 +53,31 @@ function StepShelf({ labels: L }: { labels: PyListsLabels }) {
         {L.s1Hint}
       </Lbl>
 
-      <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
-        <Shelf x={330} y={280} items={FRUITS} highlight={0} />
-        {/* the code — data-dw-code: Python source is intentionally LTR.
-            Each Arabic literal is a CodeTspan LTR island (Q3.5): without
-            isolation the ", " neutrals between two RTL runs resolve RTL
-            (UAX#9 N1) and the list displays in reversed order. */}
-        <rect x={300} y={380} width={360} height={46} rx={10} fill="var(--panel)" />
-        <text x={326} y={404} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+      <Fade delay={0.2} y={-8}>
+        <Chip x={480} y={166} label={L.indexFromZero} color={CYAN} fontSize={11.5} h={27} w={200} />
+      </Fade>
+
+      {/* the cells slide in left-to-right (stagger 0.25 law) */}
+      {FRUITS.map((it, i) => (
+        <motion.g key={it} initial={{ opacity: 0, x: 42 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.35 + i * 0.25, duration: 0.5, ease: CURVE.standard }}>
+          <Cell x={330 + i * 96} y={252} label={it} />
+        </motion.g>
+      ))}
+
+      {/* index tags stamp in */}
+      <StampRow xs={[373, 469, 565]} y={340} values={[0, 1, 2]} delay={1.15} color={CYAN} />
+
+      {/* the zero-origin bracket draws itself under the tags */}
+      <DrawPath d="M 336 358 H 602" color={CYAN} delay={1.75} dur={0.6} />
+      <Pop x={330} y={382} delay={2.3}><Lbl x={330} y={382} size={12} weight={700} fill={CYAN}>0</Lbl></Pop>
+
+      {/* the code — data-dw-code: Python source is intentionally LTR.
+          Each Arabic literal is a CodeTspan LTR island (Q3.5): without
+          isolation the ", " neutrals between two RTL runs resolve RTL
+          (UAX#9 N1) and the list displays in reversed order. */}
+      <Fade delay={0.9}>
+        <CodePanel x={300} y={404} w={360} h={46} />
+        <text x={326} y={428} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>fruits</tspan>
           <tspan fill="var(--ink-2)"> = [</tspan>
           <tspan fill={GREEN}>
@@ -96,10 +85,11 @@ function StepShelf({ labels: L }: { labels: PyListsLabels }) {
           </tspan>
           <tspan fill="var(--ink-2)">]</tspan>
         </text>
-      </motion.g>
+      </Fade>
 
-      <Chip x={480} y={170} label={L.indexFromZero} color={CYAN} fontSize={11.5} h={27} w={200} />
-      <Note x={660} y={160} w={210} title="len(fruits)" lines={["→ 3"]} color={CYAN} />
+      <Fade delay={1.4} y={10}>
+        <Note x={700} y={160} w={200} title="len(fruits)" lines={["→ 3"]} color={CYAN} />
+      </Fade>
     </motion.g>
   );
 }
@@ -114,61 +104,55 @@ function StepAddressing({ labels: L }: { labels: PyListsLabels }) {
       </Lbl>
 
       {/* the shelf with dual numbering: 0,1,2 above / -3,-2,-1 below */}
-      <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
-        <Shelf x={330} y={300} items={FRUITS} showIndexes={false} />
-        {/* positive rail above */}
-        {FRUITS.map((_, i) => (
-          <motion.g key={`p${i}`} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 + i * 0.15, ...EASE }}>
-            <Lbl x={378 + i * 96} y={252} size={12} weight={700} anchor="middle" fill={CYAN}>
-              {i}
-            
-            </Lbl>
-          </motion.g>
+      <Fade delay={0.25} y={14}>
+        {FRUITS.map((it, i) => (
+          <Cell key={it} x={330 + i * 96} y={272} label={it} />
         ))}
-        <Lbl x={276} y={228} size={12} fill={CYAN} anchor="end">
+        <Lbl x={276} y={244} size={12} fill={CYAN} anchor="end">
           {L.positiveIndex}
         </Lbl>
-        {/* negative rail below */}
-        {FRUITS.map((_, i) => (
-          <motion.g key={`n${i}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.0 + i * 0.15, ...EASE }}>
-            <Lbl x={378 + i * 96} y={366} size={12} weight={700} anchor="middle" fill={AMBER}>
-              {i - 3}
-            
-            </Lbl>
-          </motion.g>
-        ))}
-        <Lbl x={276} y={366} size={12} fill={AMBER} anchor="end">
+        <Lbl x={276} y={372} size={12} fill={AMBER} anchor="end">
           {L.negativeIndex}
         </Lbl>
-      </motion.g>
+      </Fade>
+      <StampRow xs={[373, 469, 565]} y={244} values={[0, 1, 2]} delay={0.6} color={CYAN} />
+      <StampRow xs={[373, 469, 565]} y={372} values={[-3, -2, -1]} delay={0.9} color={AMBER} />
 
-      {/* the two jumps */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5, duration: 0.5 }}>
-        <path d="M 200 210 C 240 210 330 232 368 254" fill="none" stroke={CYAN} strokeWidth={2.2} />
-        <path d="M 376 260 L 360 258 L 372 248 Z" fill={CYAN} />
+      {/* jump 1: the [0] query dot flies dead-straight into cell 0 */}
+      <Fade delay={0.2}>
         <Chip x={180} y={210} label="fruits[0]" color={CYAN} fontSize={11} h={26} w={120} />
-        <Lbl x={180} y={244} size={12} fill={CYAN}>
+        <Lbl x={180} y={278} size={12} fill={CYAN}>
           {L.directJump}
         </Lbl>
-      </motion.g>
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.9, duration: 0.5 }}>
-        <path d="M 760 420 C 700 420 620 396 576 372" fill="none" stroke={AMBER} strokeWidth={2.2} />
-        <path d="M 568 366 L 584 368 L 572 378 Z" fill={AMBER} />
+      </Fade>
+      <QueryFlight color={CYAN} xs={[232, 300, 373, 373]} ys={[218, 240, 262, 262]} times={[0, 0.15, 0.9, 1]} opKeys={[0, 1, 1, 0]} delay={1.2} dur={0.9} flashX={330} flashY={272} flashDelay={1.5} />
+      <Pop x={373} y={212} delay={2.05}>
+        <Lbl x={373} y={212} size={13} weight={800} fill={CYAN}>
+          {PY_LISTS_SCENE_T1}
+        </Lbl>
+      </Pop>
+
+      {/* jump 2: the [-1] dot hops backward cell by cell to the far end */}
+      <Fade delay={0.35}>
         <Chip x={762} y={420} label="fruits[-1]" color={AMBER} fontSize={11} h={26} w={124} />
-        <Lbl x={762} y={454} size={12} fill={AMBER}>
+        <Lbl x={762} y={458} size={12} fill={AMBER}>
           {L.reverseJump}
         </Lbl>
-      </motion.g>
+      </Fade>
+      <QueryFlight color={AMBER} xs={[748, 668, 596, 565, 565]} ys={[410, 372, 330, 300, 300]} times={[0, 0.3, 0.62, 0.88, 1]} opKeys={[0, 1, 1, 1, 0]} delay={1.9} dur={1.2} flashX={522} flashY={272} flashDelay={2.5} />
+      <Pop x={565} y={212} delay={3.0}>
+        <Lbl x={565} y={212} size={13} weight={800} fill={AMBER}>
+          {PY_LISTS_SCENE_T5}
+        </Lbl>
+      </Pop>
 
       {/* the two results */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.3, duration: 0.5 }}>
+      <Fade delay={3.2} y={12}>
         <rect x={380} y={430} width={200} height={46} rx={10} fill="var(--card)" stroke={GREEN} strokeWidth={1.8} />
-        {/* code result: Arabic string literals isolated as LTR islands
-            (CodeTspan, Q3.5) — the " · " separator stays LTR-ordered */}
         <text x={480} y={454} className="svg-lbl" fontSize={13} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN} data-dw-code="true">
           <CodeTspan text={PY_LISTS_SCENE_T4} /> · <CodeTspan text={PY_LISTS_SCENE_T5} />
         </text>
-      </motion.g>
+      </Fade>
     </motion.g>
   );
 }
@@ -182,45 +166,70 @@ function StepGrowShrink({ labels: L }: { labels: PyListsLabels }) {
         {L.s3Hint}
       </Lbl>
 
-      {/* before: 3 items */}
-      <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <Shelf x={310} y={170} items={FRUITS} showIndexes={false} />
+      {/* before: 3 cells, len 3 */}
+      <Fade delay={0.25} y={-10}>
+        {FRUITS.map((it, i) => (
+          <Cell key={it} x={310 + i * 96} y={142} label={it} />
+        ))}
         <Lbl x={290} y={170} size={12} fill="var(--ink-2)" anchor="end">
           len 3
         </Lbl>
-      </motion.g>
+      </Fade>
 
-      {/* append lands "سكر" at the end — the call chip sits beside its
-          result row (Q1.6: it used to share the caption band and collide
-          with the hint in AR; now the chip owns the right margin at the
-          row's height and the arrow points into the highlighted cell) */}
-      <motion.g initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, ...EASE }}>
+      {/* append: the new cell slides in and docks at the end */}
+      <Fade delay={0.85}>
         <Chip x={810} y={200} label={`${L.appendChip}${PY_LISTS_SCENE_T11}`} color={GREEN} fontSize={12} h={26} w={180} />
-        <path d="M 782 216 L 700 244" fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="5 4" />
-        <path d="M 700 238 L 689 247 L 703 251 Z" fill={GREEN} />
-        <Shelf x={310} y={270} items={[...FRUITS, PY_LISTS_SCENE_T12]} showIndexes={false} highlight={3} />
-        <Lbl x={290} y={270} size={12} fill={GREEN} anchor="end">
+      </Fade>
+      <motion.path d="M 782 216 L 700 244" fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="5 4"
+        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.0, duration: 0.5, ease: "linear" }} />
+      {FRUITS.map((it, i) => (
+        <Cell key={`r2-${it}`} x={310 + i * 96} y={242} label={it} />
+      ))}
+      <motion.g initial={{ opacity: 0, x: 64 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2, duration: 0.55, ease: CURVE.standard, opacity: { delay: 1.2, duration: 0.2 } }}>
+        <Cell x={598} y={242} label={PY_LISTS_SCENE_T12} hot />
+      </motion.g>
+      <Pop x={290} y={270} delay={1.7}>
+        <Lbl x={290} y={270} size={12} weight={800} fill={GREEN} anchor="end">
           len 4
         </Lbl>
-      </motion.g>
+      </Pop>
 
-      {/* pop lifts the last one */}
-      <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5, ...EASE }}>
-        <Shelf x={310} y={375} items={FRUITS} showIndexes={false} />
-        <Lbl x={290} y={375} size={12} fill={AMBER} anchor="end">
+      {/* pop: the last cell lifts out and fades — the shelf stays put */}
+      <Fade delay={1.6} y={12}>
+        {FRUITS.map((it, i) => (
+          <Cell key={`r3-${it}`} x={310 + i * 96} y={347} label={it} />
+        ))}
+        <Chip x={670} y={375} label={`${L.popChip}${PY_LISTS_SCENE_T13}`} color={AMBER} fontSize={12} h={28} w={180} />
+      </Fade>
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [0, 12, 24, 36], y: [0, -18, -34, -48] }} transition={{ delay: 2.2, duration: 1.3, times: [0, 0.2, 0.65, 1], ease: "linear", opacity: { delay: 2.2, duration: 0.3 } }}>
+        <Cell x={598} y={347} label={PY_LISTS_SCENE_T12} />
+      </motion.g>
+      <Pop x={290} y={375} delay={2.9}>
+        <Lbl x={290} y={375} size={12} weight={800} fill={AMBER} anchor="end">
           len 3
         </Lbl>
-        <Chip x={670} y={375} label={`${L.popChip}${PY_LISTS_SCENE_T13}`} color={AMBER} fontSize={12} h={28} w={180} />
-        <path d="M 605 375 L 660 375" fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray="5 4" />
-        <path d="M 660 370 L 670 375 L 660 380 Z" fill={AMBER} />
-      </motion.g>
+      </Pop>
+
+      <Fade delay={0.5} y={10}>
+        <Note x={600} y={128} w={300} title={L.inPlace} lines={[L.originalStays]} color={ACC} />
+      </Fade>
     </motion.g>
   );
 }
 
-/* ---------- Step 4: a slice with an excluded bound ---------- */
+/* ---------- Step 4: a slice with an excluded bound (stepT-driven) ---------- */
 
-function StepSlice({ labels: L }: { labels: PyListsLabels }) {
+/* pure functions of stepT — every frame a deterministic scrub */
+const sliceWindow = (u: number) => ({ x: 275 + clamp01(u / 0.45) * 96, w: 96 + clamp01((u - 0.45) / 0.25) * 96 });
+const cellSpan = (i: number) => ({ a: 280 + i * 96, b: 366 + i * 96 });
+
+function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: number }) {
+  const u = clamp01(stepT);
+  const win = sliceWindow(u);
+  const gateL = clamp01((u - 0.5) / 0.15);
+  const gateR = clamp01((u - 0.72) / 0.12);
+  const ghosts = clamp01((u - 0.58) / 0.16);
+  const connectors = clamp01((u - 0.62) / 0.2);
   const items = PY_LISTS_SCENE_T6;
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -228,39 +237,57 @@ function StepSlice({ labels: L }: { labels: PyListsLabels }) {
         {L.s4Hint}
       </Lbl>
 
-      {/* the shelf with the slice gates */}
-      <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
-        <Shelf x={280} y={240} items={items} showIndexes={false} />
-        {/* index rail */}
-        {items.map((_, i) => (
-          <text key={i} x={328 + i * 96} y={296} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={i === 1 || i === 2 ? GREEN : "var(--ink-3)"}>
+      {/* the shelf — cells flash hot as the window passes over them */}
+      {items.map((it, i) => {
+        const s = cellSpan(i);
+        const hot = win.x < s.b && win.x + win.w > s.a && u < 0.9;
+        return <Cell key={it} x={s.a} y={212} label={it} hot={hot} />;
+      })}
+      {items.map((_, i) => (
+        <Pop key={`tag-${i}`} x={323 + i * 96} y={296} delay={0.35 + i * 0.15}>
+          <Lbl x={323 + i * 96} y={296} size={12.5} weight={700} fill={i === 1 || i === 2 ? GREEN : "var(--ink-3)"}>
             {i}
-          </text>
-        ))}
-        {/* the included window over indexes 1..2 */}
-        <motion.rect x={366} y={196} width={182} height={76} rx={10} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: 0.15 }} transition={{ delay: 0.9, duration: 0.5 }} />
-        <motion.rect x={366} y={196} width={182} height={76} rx={10} fill="none" stroke={GREEN} strokeWidth={2.2} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.5 }} />
-        {/* the left gate (included) */}
-        <line x1={366} y1={184} x2={366} y2={286} stroke={GREEN} strokeWidth={2.4} />
-        {/* the right gate (EXCLUDED) */}
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.4 }}>
-          <line x1={548} y1={184} x2={548} y2={286} stroke={DANGER} strokeWidth={2.4} strokeDasharray="5 4" />
-          <Cross x={590} y={200} size={14} />
-          <Lbl x={590} y={228} size={12} fill={DANGER}>
-            {L.excluded}
           </Lbl>
-        </motion.g>
-        {/* start/end labels */}
-        <Lbl x={366} y={172} size={12} fill={GREEN}>
-          {PY_LISTS_SCENE_X7}</Lbl>
-        <Lbl x={548} y={172} size={12} fill={DANGER}>
-          {PY_LISTS_SCENE_X8}</Lbl>
-      </motion.g>
+        </Pop>
+      ))}
+
+      {/* the gliding selection window */}
+      <rect x={win.x} y={206} width={win.w} height={70} rx={10} fill={GREEN} opacity={0.12} />
+      <rect x={win.x} y={206} width={win.w} height={70} rx={10} fill="none" stroke={GREEN} strokeWidth={2.2} opacity={0.9} />
+
+      {/* the included left gate draws itself; the right gate stays excluded */}
+      <motion.path d="M 371 184 V 288" fill="none" stroke={GREEN} strokeWidth={2.4} strokeLinecap="round"
+        initial={{ pathLength: 0 }} animate={{ pathLength: gateL }} transition={{ duration: 0 }} />
+      <g opacity={gateR}>
+        <line x1={548} y1={184} x2={548} y2={288} stroke={DANGER} strokeWidth={2.4} strokeDasharray="5 4" />
+        <Cross x={590} y={200} size={14} />
+        <Lbl x={590} y={228} size={12} fill={DANGER}>
+          {L.excluded}
+        </Lbl>
+      </g>
+      <Lbl x={371} y={172} size={12} fill={GREEN} opacity={gateL}>
+        {PY_LISTS_SCENE_X7}
+      </Lbl>
+      <Lbl x={548} y={172} size={12} fill={DANGER} opacity={gateR}>
+        {PY_LISTS_SCENE_X8}
+      </Lbl>
+
+      {/* ghost copies rise to a newborn shelf on the right */}
+      <motion.path d="M 419 240 C 480 170 540 150 598 162" fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="5 4"
+        initial={{ pathLength: 0 }} animate={{ pathLength: connectors }} transition={{ duration: 0 }} />
+      <motion.path d="M 515 240 C 570 186 640 166 694 162" fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="5 4"
+        initial={{ pathLength: 0 }} animate={{ pathLength: connectors }} transition={{ duration: 0 }} />
+      <g opacity={ghosts}>
+        <GhostCell x={600} y={132} label={PY_LISTS_SCENE_T9} />
+        <GhostCell x={696} y={132} label={PY_LISTS_SCENE_T10} />
+      </g>
+      <Lbl x={643} y={210} size={12.5} weight={700} fill={GREEN} opacity={clamp01((u - 0.82) / 0.1)}>0</Lbl>
+      <Lbl x={739} y={210} size={12.5} weight={700} fill={GREEN} opacity={clamp01((u - 0.9) / 0.1)}>1</Lbl>
 
       {/* code + result */}
-      <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, ...EASE }}>
-        <rect x={280} y={380} width={400} height={46} rx={10} fill="var(--panel)" />
-        <text x={306} y={404} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+      <Fade delay={0.4} y={14}>
+        <CodePanel x={280} y={386} w={400} h={46} />
+        <text x={306} y={410} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>fruits</tspan>
           <tspan fill={CYAN}>[1:3]</tspan>
           <tspan fill="var(--ink-2)"> = [</tspan>
@@ -269,8 +296,8 @@ function StepSlice({ labels: L }: { labels: PyListsLabels }) {
           </tspan>
           <tspan fill="var(--ink-2)">]</tspan>
         </text>
-        <Check x={720} y={404} size={18} color={GREEN} />
-      </motion.g>
+        <Check x={720} y={410} size={18} color={GREEN} />
+      </Fade>
 
       <Chip x={480} y={470} label={L.sliceSyntax} color={GREEN} fontSize={11.5} h={26} w={140} />
     </motion.g>
@@ -280,17 +307,18 @@ function StepSlice({ labels: L }: { labels: PyListsLabels }) {
 /* ---------- Step 5: a list born in one line ---------- */
 
 function StepComprehension({ labels: L }: { labels: PyListsLabels }) {
-  /* the comprehension conveyor: 1,2,3 → squared → [1,4,9] */
+  /* the conveyor: 1,2,3 ride into the machine; 1,4,9 pop onto the shelf */
+  const SRC = [260, 330, 400];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
         {L.s5Hint}
       </Lbl>
 
-      {/* the code */}
-      <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={240} y={150} width={480} height={46} rx={10} fill="var(--panel)" />
-        <Lbl x={266} y={174} size={13.5} anchor="start" fill="var(--stage-ink)">
+      {/* the code + its sweeping glow */}
+      <Fade delay={0.2} y={-8}>
+        <CodePanel x={240} y={150} w={480} h={46} />
+        <text x={266} y={174} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>squares</tspan>
           <tspan fill="var(--ink-2)"> = [</tspan>
           <tspan fill={CYAN}>n**2</tspan>
@@ -299,42 +327,63 @@ function StepComprehension({ labels: L }: { labels: PyListsLabels }) {
           <tspan fill={AMBER}> in</tspan>
           <tspan fill={CYAN}> (1, 2, 3)</tspan>
           <tspan fill="var(--ink-2)">]</tspan>
-        
-            </Lbl>
-      </motion.g>
+        </text>
+        <motion.rect x={248} y={154} width={120} height={38} rx={8} fill={ACC}
+          initial={{ opacity: 0.1, x: 0 }} animate={{ opacity: [0.1, 0.14, 0.1], x: [0, 180, 340] }}
+          transition={{ delay: 0.5, duration: 2.2, times: [0, 0.5, 1], ease: "linear" }} />
+      </Fade>
 
-      {/* the transformation conveyor */}
-      <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, ...EASE }}>
-        {/* source beads */}
-        {[1, 2, 3].map((n, i) => (
-          <motion.g key={n} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.8 + i * 0.2, ...EASE }}>
-            <circle cx={260 + i * 70} cy={300} r={19} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
-            <Lbl x={260 + i * 70} y={301} size={13} weight={700} anchor="middle" fill={CYAN}>
-              {n}
-            
-            </Lbl>
-          </motion.g>
-        ))}
-        {/* the squaring machine */}
-        <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.2, ...EASE }} style={{ transformOrigin: "500px 300px" }}>
-          <rect x={440} y={262} width={120} height={76} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />
-          <Lbl x={500} y={290} size={13} weight={800} anchor="middle" fill={ACC}>
-            n**2
-          
-            </Lbl>
-          <Lbl x={500} y={314} size={12} anchor="middle" fill="var(--ink-2)">
-            for n in (1,2,3)
-          
-            </Lbl>
+      {/* source beads */}
+      {SRC.map((sx, i) => (
+        <Fade key={i} delay={0.5 + i * 0.2}>
+          <NumDot x={sx} y={300} n={i + 1} color={CYAN} />
+        </Fade>
+      ))}
+
+      {/* the machine + its spinning rotor */}
+      <Fade delay={0.9}>
+        <rect x={440} y={262} width={120} height={76} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />
+        <motion.g animate={{ rotate: [0, 360] }} transition={{ delay: 1.2, duration: 2, ease: "linear", repeat: Infinity }} style={{ transformOrigin: "500px 284px" }}>
+          <Rotor x={500} y={284} spin={0} r={8} />
         </motion.g>
-        {/* flowing arrows */}
-        <path d="M 344 300 L 432 300" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="5 5" />
-        <path d="M 566 300 L 640 300" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="5 5" />
-        {/* the result shelf */}
-        <Shelf x={646} y={300} items={["1", "4", "9"]} cellW={70} cellH={54} showIndexes={false} />
-      </motion.g>
+        <Lbl x={500} y={314} size={13} weight={800} fill={ACC}>
+          n**2
+        </Lbl>
+      </Fade>
 
-      <Chip x={480} y={430} label={L.comprehension} color={ACC} fontSize={11.5} h={27} w={170} />
+      {/* the ride-in: each dot travels into the machine mouth */}
+      {[0, 1, 2].map((i) => (
+        <motion.g key={`ride-${i}`} initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [SRC[i], SRC[i] + 60, 436, 470], y: [300, 300, 300, 300] }}
+          transition={{ delay: 1.15 + i * 0.5, duration: 0.85, times: [0, 0.15, 0.85, 1], ease: "linear", opacity: { delay: 1.15 + i * 0.5, duration: 0.15 } }}>
+          <circle cx={0} cy={0} r={13} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
+          <Lbl x={0} y={1} size={13} weight={700} anchor="middle" fill={CYAN}>
+            {i + 1}
+          </Lbl>
+        </motion.g>
+      ))}
+      {/* machine flash per arrival */}
+      {[0, 1, 2].map((i) => (
+        <motion.rect key={`flash-${i}`} x={440} y={262} width={120} height={76} rx={12} fill={ACC}
+          initial={{ opacity: 0 }} animate={{ opacity: [0, 0.18, 0] }} transition={{ delay: 1.9 + i * 0.5, duration: 0.5, times: [0, 0.35, 1] }} />
+      ))}
+
+      {/* flow arrows + the result shelf */}
+      <path d="M 344 300 L 432 300" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="5 5" opacity={0.6} />
+      <path d="M 566 300 L 640 300" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="5 5" opacity={0.6} />
+      {["1", "4", "9"].map((v, i) => (
+        <g key={v}>
+          <Cell x={646 + i * 70} y={273} w={60} h={54} />
+          <Pop x={676 + i * 70} y={300} delay={2.0 + i * 0.5}>
+            <Lbl x={676 + i * 70} y={301} size={14} weight={800} fill={GREEN}>
+              {v}
+            </Lbl>
+          </Pop>
+        </g>
+      ))}
+
+      <Fade delay={0.8}>
+        <Chip x={480} y={430} label={L.comprehension} color={ACC} fontSize={11.5} h={27} w={170} />
+      </Fade>
       <Lbl x={480} y={474} size={12} fill="var(--ink-2)">
         {L.bornInOneLine}
       </Lbl>

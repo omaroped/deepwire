@@ -18,6 +18,8 @@ export interface PyListsLabels {
   popChip: string;
   sliceSyntax: string;
   excluded: string;
+  inPlace: string;
+  originalStays: string;
   comprehension: string;
   bornInOneLine: string;
 }
@@ -39,6 +41,8 @@ export const PY_LISTS_SCENE_LABELS: Record<"ar" | "en", PyListsLabels> = {
     popChip: "pop",
     sliceSyntax: "[1:3]",
     excluded: "مستثنى",
+    inPlace: "تتغير في مكانها: لا نسخ ولا استبدال",
+    originalStays: "الأصل بقى كاملًا في مكانه",
     comprehension: "فهم بالقوائم",
     bornInOneLine: "تولد في سطر",
   },
@@ -58,6 +62,8 @@ export const PY_LISTS_SCENE_LABELS: Record<"ar" | "en", PyListsLabels> = {
     popChip: "pop",
     sliceSyntax: "[1:3]",
     excluded: "excluded",
+    inPlace: "changes in place: no copy, no replacement",
+    originalStays: "the original stays whole in place",
     comprehension: "comprehension",
     bornInOneLine: "born in one line",
   },

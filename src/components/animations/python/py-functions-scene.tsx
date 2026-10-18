@@ -1,61 +1,40 @@
 "use client";
 
 /* ============================================================
-   Py-functions guided scene (960×540)
-   1. a machine with a name — def builds, nothing runs yet
-   2. the call & the argument — a fresh stack frame opens
-   3. return ends execution — result ribbon out, later lines dim
-   4. a default & local scope — cups = 3 fills the gap
-   5. the docstring — the documenting line glows
+   Py-functions guided scene (960×540) — DWG PY-06 · FUNCTIONS
+   The through-line: def builds a named machine; a call runs it
+   inside a fresh frame; return throws the result out and stops.
+   1. def — the chassis draws itself, the name plate stamps,
+      and the machine sits IDLE (dust, not electricity)
+   2. the call — the argument chip flies into the input funnel,
+      the call arrow draws itself, the machine flashes, and a
+      fresh stack-frame card pops open behind the name
+   3. return — the result ribbon flies OUT of the slot along a
+      3-waypoint route to the call-site dock (stepT-driven);
+      the body line after return dims to 0.35, Check at the dock
+   4. default & scope — the missing-argument slot glows, the
+      cups = 3 chip slides in from the def line, a local total
+      lives inside the frame and ghosts away at frame close
+   5. docstring — the doc line glows, the help() lens slides in,
+      and the magnified text card pops with the docstring inside
    ============================================================ */
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, Note, Check } from "../shared";
+import { Scene, Lbl, Chip, Note, Check, Cross, Aura } from "../shared";
+import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyFunctionsLabels } from "./py-functions-labels";
-import { PY_FUNCTIONS_SCENE_X1, PY_FUNCTIONS_SCENE_T2, PY_FUNCTIONS_SCENE_X3, PY_FUNCTIONS_SCENE_X4, PY_FUNCTIONS_SCENE_X5, PY_FUNCTIONS_SCENE_X6, PY_FUNCTIONS_SCENE_X7, PY_FUNCTIONS_SCENE_X8 } from "./py-functions-scene-texts";
+import { PY_FUNCTIONS_SCENE_X1, PY_FUNCTIONS_SCENE_T2, PY_FUNCTIONS_SCENE_X4, PY_FUNCTIONS_SCENE_X5, PY_FUNCTIONS_SCENE_X6, PY_FUNCTIONS_SCENE_X7 } from "./py-functions-scene-texts";
+import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, Fade, Pop, Machine, CodePanel, CodeText, Gear, NamePlate, funnelD, routeAt, arrowHead, clamp01 } from "./py-functions-kit";
 
-import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
-const ACC = "var(--mod-python)";
-const CYAN = "var(--net-cyan)";
-const GREEN = "var(--net-green)";
-const AMBER = "var(--net-amber)";
-const VIOLET = "var(--net-violet)";
-const DANGER = "var(--danger)";
+/* trimmed views of the verbatim Arabic code constants (rendering hygiene) */
+const RESULT = PY_FUNCTIONS_SCENE_X5.trim();
+const DOC = PY_FUNCTIONS_SCENE_X6.trim();
 
-/* the machine glyph */
-function Machine({ x, y, w = 340, h = 200, label }: { x: number; y: number; w?: number; h?: number; label: string }) {
-  return (
-    <g>
-      <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={18} fill="var(--card)" stroke={ACC} strokeWidth={2.6} />
-      {/* the nameplate */}
-      <rect x={x - 70} y={y - h / 2 - 15} width={140} height={30} rx={9} fill={ACC} />
-      <Lbl x={x} y={y - h / 2 + 1} size={13.5} weight={800} anchor="middle" fill="var(--card)">
-        {label}
-      
-            </Lbl>
-      {/* input funnel (left) + output slot (right) */}
-      <path d={`M ${x - w / 2 - 34} ${y - 18} L ${x - w / 2} ${y - 30} L ${x - w / 2} ${y + 30} L ${x - w / 2 - 34} ${y + 18} Z`} fill="var(--panel)" stroke={ACC} strokeWidth={1.8} />
-      <rect x={x + w / 2 - 4} y={y - 14} width={12} height={28} rx={3} fill="var(--panel)" stroke={ACC} strokeWidth={1.6} />
-      {/* gear inside */}
-      <g transform={`translate(${x - 40} ${y})`}>
-        {[0, 60, 120, 180, 240, 300].map((a) => {
-          /* quantized to 2dp — trig differs in the final ULP between the
-             SSR engine and the browser; raw floats broke hydration once */
-          const q = (v: number) => Math.round(v * 100) / 100;
-          const ca = Math.cos((a * Math.PI) / 180);
-          const sa = Math.sin((a * Math.PI) / 180);
-          return <line key={a} x1={q(ca * 10)} y1={q(sa * 10)} x2={q(ca * 17)} y2={q(sa * 17)} stroke="var(--ink-3)" strokeWidth={2.6} strokeLinecap="round" />;
-        })}
-        <circle r={9} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1.6} />
-      </g>
-    </g>
-  );
-}
-
-export function PyFunctionsScene({ step, labels }: GuidedSceneProps<PyFunctionsLabels>) {
+export function PyFunctionsScene({ step, stepT = 0, labels }: GuidedSceneProps<PyFunctionsLabels>) {
   const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-06 · FUNCTIONS" accentVar={ACC}>
@@ -64,46 +43,60 @@ export function PyFunctionsScene({ step, labels }: GuidedSceneProps<PyFunctionsL
       </Lbl>
       {step === 0 ? <StepDef labels={L} /> : null}
       {step === 1 ? <StepCall labels={L} /> : null}
-      {step === 2 ? <StepReturn labels={L} /> : null}
+      {step === 2 ? <StepReturn labels={L} stepT={stepT} /> : null}
       {step === 3 ? <StepScope labels={L} /> : null}
       {step === 4 ? <StepDoc labels={L} /> : null}
     </Scene>
   );
 }
 
-/* ---------- Step 1: a machine with a name ---------- */
+/* ---------- Step 1: def builds the machine, nothing runs ---------- */
 
 function StepDef({ labels: L }: { labels: PyFunctionsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s1Hint}
-      </Lbl>
+      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s1Hint}</Lbl>
 
-      <motion.g initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3, ...EASE }} style={{ transformOrigin: "480px 310px" }}>
-        <Machine x={480} y={310} label={L.machineName} />
-        {/* the parameter slot on the funnel */}
-        <Chip x={388} y={310} label={L.param} color={VIOLET} fontSize={11.5} h={26} w={100} />
+      <Fade delay={0.2}>
+        <CodePanel x={270} y={142} w={420} h={50} />
+        <CodeText x={296} y={167}>
+          <tspan fill={AMBER}>def</tspan><tspan fill={CYAN}> greet</tspan><tspan fill="var(--ink-2)">(</tspan><tspan fill={VIOLET}>name</tspan><tspan fill="var(--ink-2)">):</tspan>
+        </CodeText>
+      </Fade>
+      <Pop x={770} y={167} delay={0.55}>
+        <Chip x={770} y={167} label={L.defBadge} color={AMBER} fontSize={12} h={26} />
+      </Pop>
+
+      {/* the chassis draws itself, piece by piece */}
+      <motion.rect x={310} y={230} width={340} height={200} rx={18} fill="var(--card)" stroke={ACC} strokeWidth={2.6}
+        initial={{ pathLength: 0, fillOpacity: 0 }} animate={{ pathLength: 1, fillOpacity: 1 }}
+        transition={{ pathLength: { delay: 0.85, duration: 0.7, ease: "linear" }, fillOpacity: { delay: 1.35, duration: 0.35 } }} />
+      <motion.path d={funnelD(480, 330, 340)} fill="var(--panel)" stroke={ACC} strokeWidth={1.8}
+        initial={{ pathLength: 0, fillOpacity: 0 }} animate={{ pathLength: 1, fillOpacity: 1 }}
+        transition={{ pathLength: { delay: 1.55, duration: 0.45, ease: "linear" }, fillOpacity: { delay: 1.8, duration: 0.3 } }} />
+      <motion.rect x={646} y={316} width={12} height={28} rx={3} fill="var(--panel)" stroke={ACC} strokeWidth={1.6}
+        initial={{ pathLength: 0, fillOpacity: 0 }} animate={{ pathLength: 1, fillOpacity: 1 }}
+        transition={{ pathLength: { delay: 1.8, duration: 0.35, ease: "linear" }, fillOpacity: { delay: 2.0, duration: 0.25 } }} />
+      <Fade delay={2.05}><Gear x={400} y={330} /></Fade>
+
+      {/* the name plate stamps */}
+      <motion.g initial={{ opacity: 0, scale: 1.6, rotate: -6 }} animate={{ opacity: 1, scale: 1, rotate: 0 }}
+        transition={{ delay: 2.3, ...EASE }} style={{ transformOrigin: "480px 230px" }}>
+        <NamePlate x={480} y={230} label={L.machineName} />
       </motion.g>
+      <Pop x={460} y={330} delay={2.6}>
+        <Chip x={460} y={330} label={L.param} color={VIOLET} fontSize={12} h={26} />
+      </Pop>
 
-      {/* the def code — defined, not executed */}
-      <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, ...EASE }}>
-        <rect x={270} y={150} width={420} height={50} rx={10} fill="var(--panel)" />
-        <Lbl x={296} y={176} size={14} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={AMBER}>def</tspan>
-          <tspan fill={CYAN}> greet</tspan>
-          <tspan fill="var(--ink-2)">(</tspan>
-          <tspan fill={VIOLET}>name</tspan>
-          <tspan fill="var(--ink-2)">):</tspan>
-        
-            </Lbl>
-        {/* the "defined, not executed" badge */}
-        <Chip x={760} y={175} label="def ≠ run" color={AMBER} fontSize={12} h={24} w={110} />
+      {/* IDLE — only a dust shimmer crosses the machine */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0.9, 0.9, 0], x: [416, 470, 524, 560], y: [346, 334, 350, 340] }}
+        transition={{ delay: 2.9, duration: 1.5, times: [0, 0.35, 0.7, 1], ease: "linear" }}>
+        <circle r={2.6} fill="var(--ink-3)" />
+        <circle cx={10} cy={-7} r={1.8} fill="var(--ink-3)" opacity={0.7} />
       </motion.g>
-
-      <Lbl x={480} y={452} size={12} fill="var(--ink-2)">
-        {L.s1Hint}
-      </Lbl>
+      <Fade delay={3.2} y={8}>
+        <Lbl x={480} y={466} size={12.5} fill="var(--ink-2)" opacity={0.85}>{L.idleCaption}</Lbl>
+      </Fade>
     </motion.g>
   );
 }
@@ -113,171 +106,183 @@ function StepDef({ labels: L }: { labels: PyFunctionsLabels }) {
 function StepCall({ labels: L }: { labels: PyFunctionsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s2Hint}
-      </Lbl>
+      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s2Hint}</Lbl>
 
-      {/* the call line */}
-      <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={270} y={150} width={420} height={50} rx={10} fill="var(--panel)" />
-        <g data-dw-code="true">
-        <Lbl x={296} y={176} size={14} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={CYAN}>greet</tspan>
-          <tspan fill="var(--ink-2)">(</tspan>
-          <tspan fill={GREEN}>{PY_FUNCTIONS_SCENE_X1}</tspan>
-          <tspan fill="var(--ink-2)">)</tspan>
-        
-            </Lbl>
-        </g>
+      <Fade delay={0.2}>
+        <CodePanel x={270} y={142} w={420} h={50} />
+        <CodeText x={296} y={167}>
+          <tspan fill={CYAN}>greet</tspan><tspan fill="var(--ink-2)">(</tspan><tspan fill={GREEN}><CodeTspan text={PY_FUNCTIONS_SCENE_X1} /></tspan><tspan fill="var(--ink-2)">)</tspan>
+        </CodeText>
+      </Fade>
+      <Pop x={770} y={167} delay={0.45}>
+        <Chip x={770} y={167} label={L.callNow} color={ACC} fontSize={12} h={26} />
+      </Pop>
+
+      <Fade delay={0.4} y={14}><Machine x={480} y={330} label={L.machineName} /></Fade>
+
+      {/* the argument chip rides into the funnel (linear + times) */}
+      <motion.g initial={{ opacity: 0, x: 365, y: 190 }}
+        animate={{ opacity: [0, 1, 1, 0], x: [365, 340, 306, 272], y: [190, 252, 300, 330] }}
+        transition={{ delay: 0.75, duration: 1.15, times: [0, 0.4, 0.75, 1], ease: "linear", opacity: { delay: 0.75, duration: 1.15, times: [0, 0.06, 0.9, 1] } }}>
+        <Chip x={0} y={0} label={PY_FUNCTIONS_SCENE_T2} color={GREEN} fontSize={12} h={26} lift />
       </motion.g>
 
-      {/* the machine with a fresh frame */}
-      <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, ...EASE }}>
-        <Machine x={480} y={330} label={L.machineName} />
-        {/* the argument chip traveling into the funnel */}
-        <motion.g initial={{ opacity: 0, x: -110 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.9, duration: 1.0, ease: "easeIn" }}>
-          <Chip x={290} y={324} label={PY_FUNCTIONS_SCENE_T2} color={GREEN} fontSize={11.5} h={27} w={110} />
-        </motion.g>
-        {/* the fresh stack frame inside */}
-        <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.7, ...EASE }} style={{ transformOrigin: "520px 330px" }}>
-          <rect x={460} y={296} width={150} height={68} rx={10} fill="var(--panel)" stroke={VIOLET} strokeWidth={2} />
-          <Lbl x={535} y={316} size={12} fill="var(--ink-2)">
-            {L.frame}
-          </Lbl>
-          {/* stack-frame variable — code row (Q3.5 exemption) */}
-          <g data-dw-code="true">
-          <Lbl x={535} y={342} size={12.5} weight={700} anchor="middle" fill={VIOLET}>
-            {PY_FUNCTIONS_SCENE_X3}</Lbl>
-          </g>
-        </motion.g>
+      {/* the call arrow draws itself into the funnel */}
+      <motion.path d="M 365 198 C 345 240 320 272 302 296" fill="none" stroke={GREEN} strokeWidth={2} strokeLinecap="round"
+        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.2, duration: 0.55, ease: "linear" }} />
+      <Pop x={300} y={300} delay={1.72}>{arrowHead(300, 300, 127, GREEN)}</Pop>
+
+      {/* the machine flashes as the call lands */}
+      <motion.rect x={310} y={230} width={340} height={200} rx={18} fill={ACC}
+        initial={{ opacity: 0 }} animate={{ opacity: [0, 0.15, 0] }} transition={{ delay: 1.5, duration: 0.55, times: [0, 0.4, 1] }} />
+
+      {/* a fresh stack frame pops open behind the name */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.0, duration: 0.4 }}>
+        <Aura x={535} y={330} r={60} color={VIOLET} pulse={false} />
+      </motion.g>
+      <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 2.1, ...EASE }} style={{ transformOrigin: "535px 330px" }}>
+        <rect x={455} y={296} width={160} height={68} rx={10} fill="var(--panel)" stroke={VIOLET} strokeWidth={2} />
+        <Lbl x={535} y={314} size={12} fill={VIOLET}>{L.frame}</Lbl>
+        <CodeText x={535} y={342} size={12.5} anchor="middle">
+          <tspan fill={VIOLET}>name</tspan><tspan fill="var(--ink-2)"> = </tspan><tspan fill={GREEN}><CodeTspan text={PY_FUNCTIONS_SCENE_X1} /></tspan>
+        </CodeText>
       </motion.g>
 
-      <Lbl x={480} y={470} size={12} fill="var(--ink-2)">
-        {L.argument} → {L.param}
-      </Lbl>
+      <Fade delay={2.5} y={10}><Note x={700} y={236} w={200} title={L.frame} lines={[L.frameOpens]} color={VIOLET} /></Fade>
+      <Pop x={770} y={204} delay={2.9}><Check x={770} y={204} size={16} color={GREEN} /></Pop>
+
+      <Lbl x={480} y={468} size={12} fill="var(--ink-2)">{L.argument} → {L.param}</Lbl>
     </motion.g>
   );
 }
 
-/* ---------- Step 3: return ends execution ---------- */
+/* ---------- Step 3: return ends execution (stepT drives the ribbon) ---------- */
 
-function StepReturn({ labels: L }: { labels: PyFunctionsLabels }) {
+const RIBBON_ROUTE: Array<[number, number]> = [[560, 350], [656, 318], [730, 258], [775, 204]];
+
+function StepReturn({ labels: L, stepT }: { labels: PyFunctionsLabels; stepT: number }) {
+  const s = clamp01(stepT);
+  const u = clamp01((s - 0.08) / 0.26);
+  const pos = routeAt(RIBBON_ROUTE, u);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s3Hint}
-      </Lbl>
+      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s3Hint}</Lbl>
 
-      {/* the code with the dead line after return */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.4 }}>
-        <rect x={260} y={150} width={300} height={40} rx={9} fill="var(--panel)" />
-        <Lbl x={282} y={171} size={12.5} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={AMBER}>return</tspan>
-          <tspan fill={CYAN}> greeting</tspan>
-        
-            </Lbl>
-        {/* the dead line — dimmed */}
-        <motion.g initial={{ opacity: 1 }} animate={{ opacity: 0.5 }} transition={{ delay: 1.3, duration: 0.6 }}>
-          <rect x={260} y={198} width={300} height={40} rx={9} fill="var(--panel)" opacity={0.5} />
-          {/* dead code line — code row (Q3.5 exemption) */}
-          <g data-dw-code="true">
-          <Lbl x={282} y={219} size={12.5} anchor="start" fill="var(--ink-2)">
-            {PY_FUNCTIONS_SCENE_X4}</Lbl>
-          </g>
-          <line x1={268} y1={188} x2={556} y2={250} stroke={DANGER} strokeWidth={1.6} opacity={0.6} />
-        </motion.g>
-      </motion.g>
+      {/* the body: return — then a line that is never reached */}
+      <Fade delay={0.2}>
+        <CodePanel x={180} y={142} w={330} h={100} />
+        <rect x={190} y={152} width={310} height={30} rx={8} fill={GREEN} opacity={clamp01((s - 0.04) / 0.05) * 0.13} />
+        <CodeText x={204} y={168}>
+          <tspan fill={AMBER}>return</tspan><tspan fill={CYAN}> greeting</tspan>
+        </CodeText>
+        <g opacity={1 - 0.65 * clamp01((s - 0.32) / 0.04)}>
+          <CodeText x={204} y={214} size={12.5} fill="var(--ink-2)"><CodeTspan text={PY_FUNCTIONS_SCENE_X4} /></CodeText>
+        </g>
+      </Fade>
 
-      {/* the machine + result ribbon */}
-      <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, ...EASE }}>
-        <Machine x={420} y={360} label={L.machineName} w={300} h={160} />
-        {/* the result ribbon exits the slot */}
-        <motion.g initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.5, duration: 0.7, ease: "easeOut" }}>
-          <rect x={586} y={346} width={200} height={48} rx={10} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
-          <Lbl x={686} y={372} size={12.5} weight={700} anchor="middle" fill={GREEN}>
-            {PY_FUNCTIONS_SCENE_X5}</Lbl>
-          <Lbl x={686} y={414} size={12} fill={GREEN}>
-            {L.result}
-          </Lbl>
-        </motion.g>
-      </motion.g>
+      {/* the call-site dock, waiting for the result */}
+      <Fade delay={0.35}>
+        <rect x={700} y={178} width={160} height={52} rx={10} fill="none" stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="4 4" opacity={0.7} />
+        <Lbl x={780} y={158} size={12} fill="var(--ink-2)">{L.callNow}</Lbl>
+      </Fade>
 
-      <Chip x={330} y={470} label={L.returnEnds} color={AMBER} fontSize={11} h={26} w={170} />
-      <Chip x={640} y={470} label={L.linesAfter} color={DANGER} fontSize={11} h={26} w={170} />
+      <Fade delay={0.5} y={14}><Machine x={420} y={350} w={300} h={160} label={L.machineName} /></Fade>
+      {/* return shuts the machine down on the spot */}
+      <motion.rect x={270} y={270} width={300} height={160} rx={18} fill={AMBER}
+        initial={{ opacity: 0 }} animate={{ opacity: [0, 0.14, 0] }} transition={{ delay: 0.9, duration: 0.5, times: [0, 0.4, 1] }} />
+
+      {/* the result ribbon flies OUT to the dock (pure function of stepT) */}
+      <g transform={`translate(${pos[0]} ${pos[1]})`} opacity={clamp01(u / 0.05)}>
+        <rect x={-75} y={-22} width={150} height={44} rx={10} fill="var(--card)" stroke={GREEN} strokeWidth={2} className="dw-glow-green" />
+        <text x={0} y={1} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN} data-dw-code="true"><CodeTspan text={RESULT} /></text>
+      </g>
+      <g opacity={clamp01((s - 0.36) / 0.06)}>
+        <Lbl x={780} y={252} size={12} fill={GREEN}>{L.result}</Lbl>
+        <Check x={874} y={204} size={16} color={GREEN} />
+      </g>
+
+      <g opacity={clamp01((s - 0.44) / 0.06)}><Chip x={300} y={472} label={L.returnEnds} color={AMBER} fontSize={12} h={26} /></g>
+      <g opacity={clamp01((s - 0.5) / 0.06)}><Chip x={620} y={472} label={L.linesAfter} color={DANGER} fontSize={12} h={26} /></g>
     </motion.g>
   );
 }
 
-/* ---------- Step 4: a default & local scope ---------- */
+/* ---------- Step 4: a default & the local scope ---------- */
 
 function StepScope({ labels: L }: { labels: PyFunctionsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s4Hint}
-      </Lbl>
+      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s4Hint}</Lbl>
 
-      {/* the def with default */}
-      <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={240} y={150} width={480} height={50} rx={10} fill="var(--panel)" />
-        <Lbl x={266} y={176} size={14} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={AMBER}>def</tspan>
-          <tspan fill={CYAN}> tea</tspan>
-          <tspan fill="var(--ink-2)">(</tspan>
-          <tspan fill={VIOLET}>count</tspan>
-          <tspan fill="var(--ink-2)">, </tspan>
-          <tspan fill={VIOLET}>cups</tspan>
-          <tspan fill="var(--ink-2)"> = </tspan>
-          <tspan fill={CYAN}>3</tspan>
-          <tspan fill="var(--ink-2)">):</tspan>
-        
-            </Lbl>
+      <Fade delay={0.2}>
+        <CodePanel x={240} y={142} w={480} h={50} />
+        <CodeText x={266} y={167}>
+          <tspan fill={AMBER}>def</tspan><tspan fill={CYAN}> tea</tspan><tspan fill="var(--ink-2)">(</tspan><tspan fill={VIOLET}>count</tspan><tspan fill="var(--ink-2)">, </tspan><tspan fill={VIOLET}>cups</tspan><tspan fill="var(--ink-2)"> = </tspan><tspan fill={CYAN}>3</tspan><tspan fill="var(--ink-2)">):</tspan>
+        </CodeText>
+      </Fade>
+      <Fade delay={0.45}>
+        <CodePanel x={240} y={206} w={480} h={46} />
+        <CodeText x={266} y={230}>
+          <tspan fill={CYAN}>tea</tspan><tspan fill="var(--ink-2)">(</tspan><tspan fill={CYAN}>2</tspan><tspan fill="var(--ink-2)">)</tspan><tspan fill={GREEN}>   # cups = 3</tspan>
+        </CodeText>
+      </Fade>
+      <Fade delay={0.65} y={-6}>
+        <Lbl x={480} y={270} size={12} fill={AMBER}>{L.gapEmpty}</Lbl>
+      </Fade>
+
+      <Fade delay={0.7} y={12}>
+        {/* global scope — no trace of the inner names */}
+        <rect x={140} y={286} width={280} height={170} rx={14} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.8} />
+        <Lbl x={280} y={312} size={12.5} fill="var(--ink-2)">{L.globalScope}</Lbl>
+        {/* local scope — the frame where the call lives */}
+        <rect x={560} y={286} width={280} height={170} rx={14} fill="var(--card)" stroke={VIOLET} strokeWidth={2.2} />
+        <Lbl x={700} y={312} size={12.5} fill={VIOLET}>{L.localScope}</Lbl>
+        <line x1={490} y1={286} x2={490} y2={456} stroke="var(--hairline)" strokeWidth={2} strokeDasharray="6 6" />
+      </Fade>
+
+      <Pop x={280} y={356} delay={0.95}>
+        <Chip x={280} y={356} label="tea" color={ACC} fontSize={12.5} h={28} />
+      </Pop>
+      <Fade delay={1.1}>
+        <rect x={160} y={384} width={240} height={34} rx={8} fill="none" stroke="var(--ink-3)" strokeWidth={1.3} strokeDasharray="4 4" opacity={0.7} />
+        <CodeText x={270} y={401} size={12.5} anchor="middle" fill="var(--ink-2)">count = 2</CodeText>
+        <Cross x={352} y={401} size={16} />
+      </Fade>
+
+      <Fade delay={0.85}>
+        <rect x={584} y={330} width={232} height={32} rx={8} fill="var(--panel)" />
+        <CodeText x={700} y={346} size={12.5} anchor="middle">
+          <tspan fill={VIOLET}>count</tspan><tspan fill="var(--ink-2)"> = </tspan><tspan fill={CYAN}>2</tspan>
+        </CodeText>
+      </Fade>
+
+      {/* the missing-argument gap glows */}
+      <motion.rect x={584} y={370} width={232} height={32} rx={8} fill="none" stroke={AMBER} strokeWidth={1.6} strokeDasharray="5 4"
+        initial={{ opacity: 0.25 }} animate={{ opacity: [0.25, 0.7, 0.25] }} transition={{ delay: 1.0, duration: 1.2, repeat: Infinity, ease: "linear" }} />
+      {/* the default cup slides in from the def line and fills the gap */}
+      <motion.g initial={{ opacity: 0, x: 745, y: 167 }} animate={{ opacity: [0, 1, 1, 1], x: [745, 730, 722, 700], y: [167, 290, 340, 386] }}
+        transition={{ delay: 1.7, duration: 0.9, times: [0, 0.45, 0.75, 1], ease: "linear", opacity: { delay: 1.7, duration: 0.2 } }}>
+        <Chip x={0} y={0} label="cups = 3" color={GREEN} fontSize={12} h={26} lift />
+      </motion.g>
+      <motion.rect x={584} y={370} width={232} height={32} rx={8} fill="none" stroke={GREEN} strokeWidth={2}
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.75, duration: 0.3 }} />
+      <Pop x={860} y={386} delay={2.85}><Check x={860} y={386} size={16} color={GREEN} /></Pop>
+
+      {/* a local total is born inside the frame… and ghosts away at close */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0.45] }} transition={{ delay: 2.9, duration: 1.0, times: [0, 0.3, 0.65, 1] }}>
+        <rect x={584} y={410} width={232} height={32} rx={8} fill="var(--panel)" />
+        <rect x={584} y={410} width={232} height={32} rx={8} fill="none" stroke="var(--ink-3)" strokeWidth={1.3} strokeDasharray="4 4" opacity={0.55} />
+        <CodeText x={700} y={426} size={12.5} anchor="middle">
+          <tspan fill={GREEN}>total</tspan><tspan fill="var(--ink-2)"> = </tspan><tspan fill={GREEN}>5</tspan>
+        </CodeText>
       </motion.g>
 
-      {/* the call with ONE argument */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.4 }}>
-        <rect x={240} y={214} width={480} height={46} rx={10} fill="var(--panel)" />
-        <Lbl x={266} y={238} size={14} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={CYAN}>tea</tspan>
-          <tspan fill="var(--ink-2)">(</tspan>
-          <tspan fill={CYAN}>2</tspan>
-          <tspan fill="var(--ink-2)">)  </tspan>
-          <tspan fill={GREEN}># cups = 3</tspan>
-        
-            </Lbl>
-      </motion.g>
-
-      {/* two scopes: global + local */}
-      <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, ...EASE }}>
-        {/* global */}
-        <rect x={150} y={300} width={280} height={150} rx={14} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.8} />
-        <Lbl x={290} y={326} size={11.5} fill="var(--ink-2)">
-          {L.globalScope}
-        </Lbl>
-        <rect x={190} y={346} width={200} height={40} rx={9} fill="var(--panel)" />
-        <Lbl x={290} y={367} size={12.5} anchor="middle" fill="var(--ink-2)">
-          tea ✓ · count ✗
-        
-            </Lbl>
-        <Lbl x={290} y={414} size={12} fill="var(--ink-2)">
-          count = 2
-        </Lbl>
-        {/* local */}
-        <rect x={530} y={300} width={280} height={150} rx={14} fill="var(--card)" stroke={VIOLET} strokeWidth={2.2} />
-        <Lbl x={670} y={326} size={11.5} fill={VIOLET}>
-          {L.localScope}
-        </Lbl>
-        <rect x={570} y={346} width={200} height={40} rx={9} fill="var(--panel)" />
-        <Lbl x={670} y={367} size={12.5} anchor="middle" fill={VIOLET}>
-          count = 2 · cups = 3
-        
-            </Lbl>
-        <Lbl x={670} y={414} size={12} fill={VIOLET}>
-          {L.defaultValue}
-        </Lbl>
-        {/* the wall between scopes */}
-        <line x1={480} y1={300} x2={480} y2={450} stroke="var(--hairline)" strokeWidth={2} strokeDasharray="6 6" />
-      </motion.g>
+      <Pop x={700} y={478} delay={3.0}>
+        <Chip x={700} y={478} label={L.defaultValue} color={GREEN} fontSize={12} h={26} />
+      </Pop>
+      <Pop x={240} y={478} delay={3.7}>
+        <Chip x={240} y={478} label={L.diesWithFrame} color={VIOLET} fontSize={12} h={26} />
+      </Pop>
     </motion.g>
   );
 }
@@ -287,61 +292,59 @@ function StepScope({ labels: L }: { labels: PyFunctionsLabels }) {
 function StepDoc({ labels: L }: { labels: PyFunctionsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s5Hint}
-      </Lbl>
+      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s5Hint}</Lbl>
 
-      {/* the code block with the glowing docstring */}
-      <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={230} y={160} width={500} height={240} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
-        <Lbl x={258} y={196} size={13} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={AMBER}>def</tspan>
-          <tspan fill={CYAN}> greet</tspan>
-          <tspan fill="var(--ink-2)">(</tspan>
-          <tspan fill={VIOLET}>name</tspan>
-          <tspan fill="var(--ink-2)">):</tspan>
-        
-            </Lbl>
-        {/* the docstring — glowing */}
-        <motion.rect x={244} y={214} width={440} height={58} rx={10} fill={GREEN} initial={{ opacity: 0 }} animate={{ opacity: [0, 0.14, 0.14] }} transition={{ delay: 0.8, duration: 1.4, times: [0, 0.4, 1] }} />
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.5 }}>
-          <Lbl x={258} y={234} size={12.5} anchor="start" fill={GREEN}>
-            {PY_FUNCTIONS_SCENE_X6}</Lbl>
-          <Lbl x={258} y={256} size={12} anchor="start" fill="var(--ink-2)">
-            one purpose, one line, human words
-          
-            </Lbl>
-        </motion.g>
-        {/* body lines — code row (Q3.5 exemption) */}
-        <g data-dw-code="true">
-        <Lbl x={258} y={296} size={12.5} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={VIOLET}>msg</tspan>
-          <tspan fill="var(--ink-2)"> = </tspan>
-          <tspan fill={GREEN}>{PY_FUNCTIONS_SCENE_X7}</tspan>
-          <tspan fill="var(--ink-2)"> + </tspan>
-          <tspan fill={VIOLET}>name</tspan>
-        
-            </Lbl>
-        </g>
-        <Lbl x={258} y={328} size={12.5} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={AMBER}>return</tspan>
-          <tspan fill={VIOLET}> msg</tspan>
-        
-            </Lbl>
+      <Fade delay={0.2}>
+        <rect x={210} y={150} width={420} height={190} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
+      </Fade>
+      <Fade delay={0.35}>
+        <CodeText x={238} y={188}>
+          <tspan fill={AMBER}>def</tspan><tspan fill={CYAN}> greet</tspan><tspan fill="var(--ink-2)">(</tspan><tspan fill={VIOLET}>name</tspan><tspan fill="var(--ink-2)">):</tspan>
+        </CodeText>
+      </Fade>
+
+      {/* the docstring line glows */}
+      <motion.rect x={224} y={212} width={392} height={32} rx={8} fill={GREEN}
+        initial={{ opacity: 0 }} animate={{ opacity: [0, 0.13, 0.13] }} transition={{ delay: 0.9, duration: 1.2, times: [0, 0.4, 1] }} />
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.4 }}>
+        <Aura x={320} y={228} r={38} color={GREEN} />
+      </motion.g>
+      <Fade delay={0.6}>
+        <CodeText x={238} y={228} size={12.5} fill={GREEN}><CodeTspan text={DOC} /></CodeText>
+      </Fade>
+      <Fade delay={0.85}>
+        <CodeText x={238} y={276}>
+          <tspan fill={VIOLET}>msg</tspan><tspan fill="var(--ink-2)"> = </tspan><tspan fill={GREEN}><CodeTspan text={PY_FUNCTIONS_SCENE_X7} /></tspan><tspan fill="var(--ink-2)"> + </tspan><tspan fill={VIOLET}>name</tspan>
+        </CodeText>
+      </Fade>
+      <Fade delay={1.1}>
+        <CodeText x={238} y={312}>
+          <tspan fill={AMBER}>return</tspan><tspan fill={VIOLET}> msg</tspan>
+        </CodeText>
+      </Fade>
+
+      {/* the help() lens slides in along the doc line */}
+      <motion.g initial={{ opacity: 0, x: 700, y: 160 }} animate={{ opacity: [0, 1, 1], x: [700, 560, 460], y: [160, 200, 228] }}
+        transition={{ delay: 1.4, duration: 0.9, times: [0, 0.55, 1], ease: "linear", opacity: { delay: 1.4, duration: 0.25 } }}>
+        <circle r={24} fill="none" stroke={GREEN} strokeWidth={2.5} />
+        <line x1={-17} y1={17} x2={-31} y2={31} stroke={GREEN} strokeWidth={3} strokeLinecap="round" />
       </motion.g>
 
-      {/* help() reads it */}
-      <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.5, ...EASE }}>
-        <rect x={700} y={200} width={180} height={120} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
-        <Lbl x={790} y={226} size={11} fill={GREEN}>
-          help(greet)
-        </Lbl>
-        <Lbl x={790} y={258} size={12} anchor="middle" fill="var(--ink-2)">
-          {PY_FUNCTIONS_SCENE_X8}</Lbl>
-        <Check x={790} y={292} size={16} color={GREEN} />
+      {/* the magnified text card pops */}
+      <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 2.5, duration: 0.5, ease: CURVE.standard }} style={{ transformOrigin: "760px 280px" }}>
+        <rect x={640} y={210} width={240} height={140} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2} className="dw-elev" />
+        <text x={760} y={240} className="svg-lbl" fontSize={12.5} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={GREEN} data-dw-code="true">help(greet)</text>
+        <Lbl x={760} y={266} size={12} fill="var(--ink-2)">{L.helpReads}</Lbl>
+        <text x={760} y={298} className="svg-lbl" fontSize={12.5} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)" data-dw-code="true"><CodeTspan text={DOC} /></text>
+        <Check x={760} y={330} size={16} color={GREEN} />
       </motion.g>
 
-      <Chip x={480} y={446} label={L.docstring} color={GREEN} fontSize={11.5} h={27} w={160} />
+      <Pop x={420} y={372} delay={0.5}>
+        <Chip x={420} y={372} label={L.docstring} color={GREEN} fontSize={12} h={26} />
+      </Pop>
+      <Fade delay={2.9} y={8}>
+        <Lbl x={760} y={372} size={12} fill="var(--ink-2)">{L.docFace}</Lbl>
+      </Fade>
     </motion.g>
   );
 }

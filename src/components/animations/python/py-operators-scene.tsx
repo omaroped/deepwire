@@ -1,19 +1,27 @@
 "use client";
 
 /* ============================================================
-   Py-operators guided scene (960×540)
-   1. the arithmetic family — four expression tiles
-   2. floor & remainder — 7 apples on pair-plates (exact 3+1)
-   3. power & comparison — 2**10 ladder + comparison gates
-   4. logic & truthiness — and/or/not gate board
-   5. parentheses settle it — two evaluation trees (14 vs 20)
+   Py-operators guided scene (960×540) — DWG PY-03 · OPERATORS
+   The through-line: operators are small machines with exact laws.
+   1. the arithmetic family — four tiles compute in sequence
+      (operands slide together, the operator pulses, result stamps)
+   2. floor & remainder — 7 dots drop onto 3 pair-plates two by
+      two; the 7th lands alone in a glowing remainder lane
+   3. power & comparison — the 2**10 ladder draws rung by rung
+      (stepT-driven) while a climber hops 3 rungs and rests;
+      comparison gates open/close beside it
+   4. logic — truth dots flow through and / or / not; each gate
+      lights green/red per its truth row (staggered)
+   5. parentheses settle it — two evaluation trees draw top-down,
+      leaves compute first, root results stamp 14 vs 20
    ============================================================ */
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, Note } from "../shared";
+import { Scene, Lbl, Chip, Check, Aura } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { PyOperatorsLabels } from "./py-operators-labels";
+import { ExprTile, Stamp, Dot, CmpRow, LogicRow, TreeEval, q2, clamp01, smooth } from "./py-operators-kit";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -24,31 +32,7 @@ const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 
-/* an expression tile: "7 + 2 → 9" with a machine slot */
-function ExprTile({ x, y, lhs, op, rhs, result, color, resultColor }: { x: number; y: number; lhs: string; op: string; rhs: string; result: string; color: string; resultColor?: string }) {
-  return (
-    <g>
-      <rect x={x - 150} y={y - 30} width={300} height={60} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-      <Lbl x={x - 40} y={y + 1} size={17} weight={700} anchor="middle" fill="var(--stage-ink)">
-        <tspan fill={CYAN}>{lhs}</tspan>
-        <tspan fill={color}> {op} </tspan>
-        <tspan fill={CYAN}>{rhs}</tspan>
-      
-            </Lbl>
-      <Lbl x={x + 52} y={y + 1} size={15} anchor="middle" fill="var(--ink-2)">
-        =
-      
-            </Lbl>
-      <rect x={x + 76} y={y - 17} width={64} height={34} rx={8} fill="var(--panel)" stroke={resultColor ?? color} strokeWidth={1.8} />
-      <Lbl x={x + 108} y={y + 1} size={15} weight={800} anchor="middle" fill={resultColor ?? color}>
-        {result}
-      
-            </Lbl>
-    </g>
-  );
-}
-
-export function PyOperatorsScene({ step, labels }: GuidedSceneProps<PyOperatorsLabels>) {
+export function PyOperatorsScene({ step, stepT = 0, labels }: GuidedSceneProps<PyOperatorsLabels>) {
   const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-03 · OPERATORS" accentVar={ACC}>
@@ -57,272 +41,268 @@ export function PyOperatorsScene({ step, labels }: GuidedSceneProps<PyOperatorsL
       </Lbl>
       {step === 0 ? <StepArith labels={L} /> : null}
       {step === 1 ? <StepFloor labels={L} /> : null}
-      {step === 2 ? <StepPower labels={L} /> : null}
+      {step === 2 ? <StepPower labels={L} stepT={stepT} /> : null}
       {step === 3 ? <StepLogic labels={L} /> : null}
       {step === 4 ? <StepParens labels={L} /> : null}
     </Scene>
   );
 }
 
-/* ---------- Step 1: the arithmetic family ---------- */
+/* ---------- Step 1: the arithmetic family computes in sequence ---------- */
 
 function StepArith({ labels: L }: { labels: PyOperatorsLabels }) {
   const tiles = [
-    { x: 310, y: 200, lhs: "7", op: "+", rhs: "2", result: "9", c: GREEN },
-    { x: 650, y: 200, lhs: "7", op: "-", rhs: "2", result: "5", c: AMBER },
-    { x: 310, y: 320, lhs: "7", op: "*", rhs: "2", result: "14", c: VIOLET },
-    { x: 650, y: 320, lhs: "7", op: "/", rhs: "2", result: "3.5", c: DANGER },
+    { i: 0, cx: 300, cy: 210, lhs: "7", op: "+", rhs: "2", res: "9", c: GREEN },
+    { i: 1, cx: 660, cy: 210, lhs: "7", op: "-", rhs: "2", res: "5", c: AMBER },
+    { i: 2, cx: 300, cy: 340, lhs: "7", op: "*", rhs: "2", res: "14", c: VIOLET },
+    { i: 3, cx: 660, cy: 340, lhs: "7", op: "/", rhs: "2", res: "3.5", c: DANGER },
   ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s1Hint}
-      </Lbl>
-      {tiles.map((t, i) => (
-        <motion.g key={t.op} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.18, ...EASE }}>
-          <ExprTile x={t.x} y={t.y} lhs={t.lhs} op={t.op} rhs={t.rhs} result={t.result} color={t.c} />
-        </motion.g>
+      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s1Hint}</Lbl>
+      {tiles.map((t) => (
+        <ExprTile key={t.op} cx={t.cx} cy={t.cy} lhs={t.lhs} op={t.op} rhs={t.rhs} res={t.res} color={t.c} at={0.3 + t.i * 0.25} />
       ))}
-      {/* the float badge on the division result */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1, duration: 0.4 }}>
-        <Chip x={650} y={380} label="float" color={DANGER} fontSize={12} h={22} w={90} />
-      </motion.g>
-      <Lbl x={480} y={440} size={12} fill="var(--ink-2)">
-        {L.resultSlot}
-      </Lbl>
+      {/* the float badge on the division tile (7 / 2 is always decimal) */}
+      <motion.line x1={744} y1={376} x2={744} y2={382} stroke={DANGER} strokeWidth={1.6}
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.9, duration: 0.2 }} />
+      <Stamp at={2.05} ox={744} oy={396} from={0.6}>
+        <Chip x={744} y={396} label="float" color={DANGER} fontSize={12} h={24} />
+      </Stamp>
+      <Lbl x={480} y={444} size={12.5} fill="var(--ink-2)">{L.resultSlot}</Lbl>
     </motion.g>
   );
 }
 
-/* ---------- Step 2: floor & remainder ---------- */
+/* ---------- Step 2: floor & remainder — 7 dots onto 3 pair-plates ---------- */
+
+const DROP_D = 3.6;
+const dropTimes = (s: number): number[] => {
+  const t0 = s / DROP_D;
+  const t1 = (s + 0.5) / DROP_D;
+  return [0, t0, t0 + (t1 - t0) * 0.6, t1, t1 + 0.1 / DROP_D, t1 + 0.18 / DROP_D, 1];
+};
 
 function StepFloor({ labels: L }: { labels: PyOperatorsLabels }) {
-  /* 7 apples → 3 pair-plates + 1 remainder (exact) */
+  const plates = [250, 420, 590];
+  const dots = [0, 1, 2, 3, 4, 5].map((i) => {
+    const p = Math.floor(i / 2);
+    const s2 = i % 2;
+    return { qx: 240 + i * 50, px: plates[p] + (s2 === 0 ? -20 : 20), py: 331, s: 0.55 + p * 0.55 + s2 * 0.14, c: GREEN, glow: false };
+  });
+  const last = { qx: 540, px: 740, py: 330, s: 2.45, c: AMBER };
+  const dropX = (d: { qx: number; px: number }) => [d.qx, d.qx, (d.qx + d.px) / 2, d.px, d.px, d.px, d.px];
+  const dropY = (py: number) => [180, 180, 258, py, py, py - 7, py];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s2Hint}
-      </Lbl>
+      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s2Hint}</Lbl>
 
-      {/* the expressions */}
-      <motion.g initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <ExprTile x={280} y={180} lhs="7" op="//" rhs="2" result="3" color={GREEN} />
-      </motion.g>
-      <motion.g initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.45, ...EASE }}>
-        <ExprTile x={680} y={180} lhs="7" op="%" rhs="2" result="1" color={AMBER} />
-      </motion.g>
+      {/* the tray holding the 7 dots */}
+      <rect x={214} y={160} width={352} height={38} rx={10} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.4} />
+      <Lbl x={590} y={181} size={13} anchor="start" fill="var(--ink-2)">7</Lbl>
 
-      {/* the apple plates (bottom) */}
-      <motion.g initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, ...EASE }}>
-        <rect x={150} y={270} width={480} height={200} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        {[0, 1, 2].map((p) => (
-          <motion.g key={p} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.0 + p * 0.2, ...EASE }}>
-            <ellipse cx={250 + p * 140} cy={380} rx={54} ry={20} fill="var(--panel)" stroke={GREEN} strokeWidth={1.8} />
-            {[0, 1].map((a) => (
-              <circle key={a} cx={250 + p * 140 - 22 + a * 44} cy={376} r={12} fill={GREEN} opacity={0.8} />
-            ))}
-          </motion.g>
-        ))}
-        {/* the remainder apple — alone */}
-        <motion.g initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.7, ...EASE }} style={{ transformOrigin: "560px 376px" }}>
-          <circle cx={560} cy={376} r={12} fill={AMBER} />
-          <circle cx={560} cy={376} r={20} fill="none" stroke={AMBER} strokeWidth={1.2} strokeDasharray="3 3" opacity={0.7} />
+      {/* three pair-plates + the fill flash on each landed pair */}
+      {plates.map((cx, p) => (
+        <g key={cx}>
+          <ellipse cx={cx} cy={336} rx={56} ry={17} fill="var(--panel)" stroke={GREEN} strokeWidth={1.8} />
+          <motion.ellipse cx={cx} cy={336} rx={56} ry={17} fill={GREEN} stroke={GREEN}
+            initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 0.22, 0.05] }}
+            transition={{ duration: 0.55, delay: 1.19 + p * 0.55, times: [0, 0.15, 0.5, 1] }} />
+        </g>
+      ))}
+
+      {/* the remainder lane */}
+      <rect x={708} y={306} width={64} height={46} rx={10} fill="var(--panel)" stroke={AMBER} strokeWidth={1.6} strokeDasharray="5 5" />
+
+      {/* the drops — two by two, then the lone 7th */}
+      {dots.map((d, i) => (
+        <motion.g key={i} initial={{ x: d.qx, y: 180 }}
+          animate={{ x: dropX(d), y: dropY(d.py) }}
+          transition={{ duration: DROP_D, times: dropTimes(d.s), ease: "linear" }}>
+          <Dot x={0} y={0} r={9} color={d.c} glow={d.glow} />
         </motion.g>
-        <Lbl x={250} y={428} size={11} fill={GREEN}>
-          {L.groupsOf} · 3
-        </Lbl>
-        <Lbl x={560} y={428} size={11} fill={AMBER}>
-          {L.remainderLeft} · 1
-        </Lbl>
+      ))}
+      <motion.g initial={{ x: last.qx, y: 180 }} animate={{ x: dropX(last), y: dropY(last.py) }}
+        transition={{ duration: DROP_D, times: dropTimes(last.s), ease: "linear" }}>
+        <Dot x={0} y={0} r={9} color={last.c} glow />
       </motion.g>
 
-      <Note x={680} y={290} w={210} title="7 // 2 = 3 · 7 % 2 = 1" lines={[L.floorHint]} color={GREEN} />
+      {/* the remainder glows amber, alone */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0.9, 0.35, 0.85] }}
+        transition={{ delay: 3.0, duration: 1.2, times: [0, 0.3, 0.7, 1] }}>
+        <circle cx={740} cy={330} r={16} fill="none" stroke={AMBER} strokeWidth={1.4} strokeDasharray="4 4" />
+        <circle cx={740} cy={330} r={24} fill="none" stroke={AMBER} strokeWidth={1.1} strokeDasharray="4 4" opacity={0.6} />
+      </motion.g>
+
+      {/* captions + the readout */}
+      <Lbl x={420} y={376} size={12.5} fill={GREEN}>{`${L.groupsOf} · 3`}</Lbl>
+      <Lbl x={740} y={376} size={12.5} fill={AMBER}>{`${L.remainderLeft} · 1`}</Lbl>
+      <Stamp at={3.2} ox={330} oy={436}>
+        <Chip x={330} y={436} label="7 // 2 = 3" color={GREEN} fontSize={13} h={28} />
+      </Stamp>
+      <Stamp at={3.35} ox={560} oy={436}>
+        <Chip x={560} y={436} label="7 % 2 = 1" color={AMBER} fontSize={13} h={28} />
+      </Stamp>
+      <Lbl x={480} y={470} size={12.5} fill="var(--ink-2)">{L.floorHint}</Lbl>
     </motion.g>
   );
 }
 
-/* ---------- Step 3: power & comparison ---------- */
+/* ---------- Step 3: power ladder (stepT-driven) + comparison gates ---------- */
 
-function StepPower({ labels: L }: { labels: PyOperatorsLabels }) {
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s3Hint}
-      </Lbl>
+const rungY = (i: number) => q2(430 - i * ((430 - 198) / 9));
+const HOP_W: Array<[number, number]> = [[0.3, 0.38], [0.42, 0.5], [0.54, 0.62]];
 
-      {/* the power ladder: 2**10 */}
-      <motion.g initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={130} y={180} width={360} height={280} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        <ExprTile x={310} y={240} lhs="2" op="**" rhs="10" result="1024" color={VIOLET} />
-        {/* doubling ladder steps */}
-        {["2", "4", "8", "16"].map((v, i) => (
-          <motion.g key={v} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6 + i * 0.2, ...EASE }}>
-            <rect x={172 + i * 78} y={330} width={62} height={34} rx={8} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.4} />
-            <Lbl x={203 + i * 78} y={347} size={13} weight={700} anchor="middle" fill={VIOLET}>
-              {v}
-            
-            </Lbl>
-            {i < 3 ? <Lbl x={236 + i * 78} y={347} size={12} fill="var(--ink-2)">{"·"}</Lbl> : null}
-          </motion.g>
-        ))}
-        <Lbl x={310} y={414} size={11} fill="var(--ink-2)">
-          ×2 ×2 ×2 … ×2
-        </Lbl>
-      </motion.g>
-
-      {/* comparison gates */}
-      <motion.g initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.55, ...EASE }}>
-        <rect x={520} y={180} width={330} height={280} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        {[
-          { y: 240, expr: "3 < 5", res: "True", ok: true },
-          { y: 300, expr: "3 > 5", res: "False", ok: false },
-          { y: 360, expr: "3 == 3", res: "True", ok: true },
-          { y: 420, expr: "3 != 3", res: "False", ok: false },
-        ].map((c, i) => (
-          <motion.g key={c.expr} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 + i * 0.18, ...EASE }}>
-            <rect x={548} y={c.y - 22} width={130} height={44} rx={9} fill="var(--panel)" />
-            <Lbl x={613} y={c.y + 1} size={15} weight={700} anchor="middle" fill="var(--stage-ink)">
-              {c.expr}
-            
-            </Lbl>
-            <Chip x={760} y={c.y} label={c.res} color={c.ok ? GREEN : DANGER} fontSize={11} h={26} w={80} />
-          </motion.g>
-        ))}
-      </motion.g>
-    </motion.g>
-  );
+/* the climber: rests on a rung, hops up 3 rungs, rests (deterministic) */
+function climberPose(t: number): [number, number] {
+  let lvl = 0;
+  let u = 0;
+  for (let k = 0; k < 3; k++) {
+    if (t >= HOP_W[k][1]) lvl = k + 1;
+    else if (t >= HOP_W[k][0]) {
+      lvl = k;
+      u = clamp01((t - HOP_W[k][0]) / (HOP_W[k][1] - HOP_W[k][0]));
+    }
+  }
+  const y = rungY(lvl) - 12 + (rungY(Math.min(lvl + 1, 9)) - rungY(lvl)) * smooth(u);
+  return [q2(270 - 14 * Math.sin(Math.PI * u)), q2(y)];
 }
 
-/* ---------- Step 4: logic & truthiness ---------- */
-
-function StepLogic({ labels: L }: { labels: PyOperatorsLabels }) {
-  /* gate board: and / or / not */
-  const gates = [
-    { x: 260, y: 230, op: "and", a: "True", b: "False", res: "False", c: CYAN },
-    { x: 620, y: 230, op: "or", a: "True", b: "False", res: "True", c: GREEN },
-    { x: 440, y: 390, op: "not", a: "True", b: "", res: "False", c: AMBER },
+function StepPower({ labels: L, stepT }: { labels: PyOperatorsLabels; stepT: number }) {
+  const t = clamp01(stepT);
+  const pose = climberPose(t);
+  const vals = ["2", "4", "8", "16", "32", "64", "128", "256", "512", "1024"];
+  const rows = [
+    { y: 236, expr: "7 == 7", op: "==", ok: true, res: "True", at: 1.7 },
+    { y: 306, expr: "7 < 3", op: "<", ok: false, res: "False", at: 2.25 },
+    { y: 376, expr: "7 >= 7", op: ">=", ok: true, res: "True", at: 2.8 },
   ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s4Hint}
-      </Lbl>
+      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s3Hint}</Lbl>
 
-      {gates.map((g, i) => (
-        <motion.g key={g.op} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.25, ...EASE }}>
-          {/* gate glyph */}
-          <path
-            d={`M ${g.x - 90} ${g.y - 34} L ${g.x - 40} ${g.y - 34} Q ${g.x + 34} ${g.y - 34} ${g.x + 34} ${g.y} Q ${g.x + 34} ${g.y + 34} ${g.x - 40} ${g.y + 34} L ${g.x - 90} ${g.y + 34} Z`}
-            fill="var(--card)"
-            stroke={g.c}
-            strokeWidth={2.2}
-          />
-          <Lbl x={g.x - 26} y={g.y + 1} size={15} weight={800} anchor="middle" fill={g.c}>
-            {g.op}
-          
-            </Lbl>
-          {/* inputs */}
-          <Chip x={g.x - 140} y={g.y - 20} label={g.a} color={g.a === "True" ? GREEN : DANGER} fontSize={12} h={24} w={76} />
-          {g.b ? <Chip x={g.x - 140} y={g.y + 20} label={g.b} color={g.b === "True" ? GREEN : DANGER} fontSize={12} h={24} w={76} /> : null}
-          <line x1={g.x - 102} y1={g.y - 20} x2={g.x - 90} y2={g.y - 10} stroke="var(--ink-3)" strokeWidth={1.4} />
-          {g.b ? <line x1={g.x - 102} y1={g.y + 20} x2={g.x - 90} y2={g.y + 10} stroke="var(--ink-3)" strokeWidth={1.4} /> : null}
-          {/* output */}
-          <line x1={g.x + 34} y1={g.y} x2={g.x + 66} y2={g.y} stroke={g.c} strokeWidth={2} />
-          <Chip x={g.x + 112} y={g.y} label={g.res} color={g.res === "True" ? GREEN : DANGER} fontSize={11} h={26} w={84} />
-        </motion.g>
+      {/* the doubling ladder — rails, then rungs, all stepT-driven */}
+      <motion.rect x={140} y={160} width={380} height={312} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6}
+        initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, ...EASE }} />
+      <Lbl x={162} y={182} size={13.5} weight={700} anchor="start" fill={VIOLET}>2 ** 10 = 1024</Lbl>
+      <g opacity={clamp01((t - 0.8) / 0.15)}>
+        <Aura x={363} y={199} r={26} color={VIOLET} pulse={false} />
+      </g>
+      <motion.path d="M 216 198 L 216 430" fill="none" stroke={VIOLET} strokeWidth={2} strokeLinecap="round"
+        initial={{ pathLength: 0 }} animate={{ pathLength: clamp01(t * 5) }} transition={{ duration: 0 }} />
+      <motion.path d="M 324 198 L 324 430" fill="none" stroke={VIOLET} strokeWidth={2} strokeLinecap="round"
+        initial={{ pathLength: 0 }} animate={{ pathLength: clamp01(t * 5) }} transition={{ duration: 0 }} />
+      {vals.map((v, i) => {
+        const y = rungY(i);
+        const s = 0.2 + i * 0.055;
+        return (
+          <g key={v}>
+            <motion.path d={`M 216 ${y} L 324 ${y}`} fill="none" stroke={i === 3 ? ACC : VIOLET} strokeWidth={i === 3 ? 3 : 2.4} strokeLinecap="round"
+              initial={{ pathLength: 0 }} animate={{ pathLength: clamp01((t - s) / 0.1) }} transition={{ duration: 0 }} />
+            <g opacity={clamp01((t - s) / 0.07)}>
+              <Lbl x={348} y={y + 1} size={12.5} anchor="start" fill="var(--ink-2)">{v}</Lbl>
+            </g>
+          </g>
+        );
+      })}
+
+      {/* the climber dot hops 3 rungs, then rests */}
+      <g transform={`translate(${pose[0]} ${pose[1]})`}>
+        <Aura x={0} y={0} r={20} color={ACC} pulse={false} />
+        <circle cx={0} cy={0} r={10} fill={ACC} className="dw-glow-python" />
+      </g>
+      <Lbl x={310} y={456} size={12} fill="var(--ink-2)" opacity={clamp01((t - 0.68) / 0.15)}>{L.climbRest}</Lbl>
+
+      {/* comparison gates open (True) / close (False) beside the ladder */}
+      <motion.rect x={560} y={160} width={340} height={312} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6}
+        initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }} />
+      {rows.map((r) => (
+        <CmpRow key={r.op} y={r.y} expr={r.expr} op={r.op} ok={r.ok} res={r.res} at={r.at} />
       ))}
-
-      {/* the truthiness note */}
-      <Note x={660} y={330} w={200} title="and · or · not" lines={["True · False", "0 · \"\" · [] → False"]} color={VIOLET} />
     </motion.g>
   );
 }
 
-/* ---------- Step 5: parentheses settle it ---------- */
+/* ---------- Step 4: logic — truth dots flow through the gates ---------- */
 
-function StepParens({ labels: L }: { labels: PyOperatorsLabels }) {
-  /* two evaluation trees side by side */
+function StepLogic({ labels: L }: { labels: PyOperatorsLabels }) {
+  const rows = [
+    { y: 210, op: "and", gateColor: CYAN, ins: [{ label: "True", ok: true }, { label: "False", ok: false }], res: "False", ok: false, at: 0.4 },
+    { y: 300, op: "or", gateColor: GREEN, ins: [{ label: "True", ok: true }, { label: "False", ok: false }], res: "True", ok: true, at: 1.25 },
+    { y: 390, op: "not", gateColor: AMBER, ins: [{ label: "True", ok: true }], res: "False", ok: false, at: 2.1 },
+  ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s5Hint}
-      </Lbl>
+      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s4Hint}</Lbl>
+      <motion.rect x={60} y={150} width={840} height={296} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6}
+        initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={EASE} />
+      {rows.map((r) => (
+        <LogicRow key={r.op} y={r.y} op={r.op} gateColor={r.gateColor} ins={r.ins} res={r.res} ok={r.ok} at={r.at} />
+      ))}
+      <Lbl x={480} y={468} size={12.5} fill="var(--ink-2)">{L.truthyNote}</Lbl>
+      <Lbl x={480} y={491} size={12} fill="var(--ink-3)">{'0 · "" · [] → False   ·   "hi" · 1 → True'}</Lbl>
+    </motion.g>
+  );
+}
 
-      {/* left tree: 2 + 3 * 4 → 14 (mult first) */}
-      <motion.g initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={130} y={170} width={330} height={300} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        <Lbl x={295} y={196} size={13} weight={700} fill="var(--stage-ink)">
-          2 + 3 * 4
-        </Lbl>
-        {/* tree: + root, 2 left, * right (3,4) */}
-        <g stroke="var(--ink-3)" strokeWidth={1.4}>
-          <line x1={295} y1={240} x2={220} y2={300} />
-          <line x1={295} y1={240} x2={360} y2={300} />
-          <line x1={360} y1={300} x2={322} y2={356} />
-          <line x1={360} y1={300} x2={398} y2={356} />
-        </g>
-        <Chip x={295} y={228} label="+" color={AMBER} fontSize={13} h={26} w={44} />
-        <Chip x={220} y={312} label="2" color={CYAN} fontSize={12} h={24} w={44} />
-        <Chip x={360} y={292} label="*" color={VIOLET} fontSize={12} h={24} w={44} />
-        <Chip x={322} y={368} label="3" color={CYAN} fontSize={12} h={24} w={44} />
-        <Chip x={398} y={368} label="4" color={CYAN} fontSize={12} h={24} w={44} />
-        {/* evaluation chips */}
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.5 }}>
-          <rect x={172} y={406} width={90} height={30} rx={8} fill="var(--panel)" />
-          <Lbl x={217} y={421} size={12} anchor="middle" fill={VIOLET}>
-            3*4=12
-          
-            </Lbl>
-          <rect x={272} y={406} width={100} height={30} rx={8} fill="var(--panel)" />
-          <Lbl x={322} y={421} size={12} anchor="middle" fill={AMBER}>
-            2+12=14
-          
-            </Lbl>
-        </motion.g>
-        <Chip x={295} y={456} label="14" color={AMBER} fontSize={15} h={32} w={70} />
-      </motion.g>
+/* ---------- Step 5: parentheses settle it — two evaluation trees ---------- */
 
-      {/* right tree: (2 + 3) * 4 → 20 */}
-      <motion.g initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.55, ...EASE }}>
-        <rect x={500} y={170} width={330} height={300} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
-        <Lbl x={665} y={196} size={13} weight={700} fill="var(--stage-ink)">
-          (2 + 3) * 4
-        </Lbl>
-        {/* tree: * root, + left (2,3), 4 right */}
-        <g stroke="var(--ink-3)" strokeWidth={1.4}>
-          <line x1={665} y1={240} x2={580} y2={300} />
-          <line x1={665} y1={240} x2={740} y2={312} />
-          <line x1={580} y1={300} x2={542} y2={356} />
-          <line x1={580} y1={300} x2={618} y2={356} />
-        </g>
-        <Chip x={665} y={228} label="*" color={VIOLET} fontSize={13} h={26} w={44} />
-        <Chip x={580} y={292} label="+" color={AMBER} fontSize={12} h={24} w={44} />
-        <Chip x={740} y={312} label="4" color={CYAN} fontSize={12} h={24} w={44} />
-        <Chip x={542} y={368} label="2" color={CYAN} fontSize={12} h={24} w={44} />
-        <Chip x={618} y={368} label="3" color={CYAN} fontSize={12} h={24} w={44} />
-        {/* the parentheses bubble */}
-        <motion.ellipse cx={580} cy={292} rx={56} ry={38} fill="none" stroke={GREEN} strokeWidth={1.6} strokeDasharray="4 4" initial={{ opacity: 0 }} animate={{ opacity: 0.9 }} transition={{ delay: 1.0, duration: 0.5 }} />
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.5 }}>
-          <rect x={542} y={406} width={100} height={30} rx={8} fill="var(--panel)" />
-          <Lbl x={592} y={421} size={12} anchor="middle" fill={AMBER}>
-            2+3=5
-          
-            </Lbl>
-          <rect x={652} y={406} width={100} height={30} rx={8} fill="var(--panel)" />
-          <Lbl x={702} y={421} size={12} anchor="middle" fill={VIOLET}>
-            5*4=20
-          
-            </Lbl>
-        </motion.g>
-        <Chip x={665} y={456} label="20" color={GREEN} fontSize={15} h={32} w={70} />
-      </motion.g>
-
-      <Lbl x={295} y={494} size={11} fill="var(--ink-2)">
-        {L.precedence}
-      </Lbl>
-      <Lbl x={665} y={494} size={11} fill={GREEN}>
-        {L.parenthesesWin}
-      </Lbl>
+function StepParens({ labels: L }: { labels: PyOperatorsLabels }) {
+  const left = {
+    x: 96, w: 376, stroke: "var(--hairline)", title: "2 + 3 * 4", cardAt: 0.05,
+    nodes: [
+      { x: 284, y: 236, label: "+", color: VIOLET, at: 0.3 },
+      { x: 184, y: 306, label: "2", color: CYAN, at: 0.65 },
+      { x: 384, y: 306, label: "*", color: AMBER, at: 0.85 },
+      { x: 334, y: 376, label: "3", color: CYAN, at: 1.2 },
+      { x: 434, y: 376, label: "4", color: CYAN, at: 1.35 },
+    ],
+    edges: [
+      { x1: 284, y1: 252, x2: 184, y2: 290, at: 0.45 },
+      { x1: 284, y1: 252, x2: 384, y2: 290, at: 0.65 },
+      { x1: 384, y1: 322, x2: 334, y2: 360, at: 1.0 },
+      { x1: 384, y1: 322, x2: 434, y2: 360, at: 1.15 },
+    ],
+    evals: [
+      { x: 180, label: "3*4=12", color: VIOLET, at: 1.6 },
+      { x: 300, label: "2+12=14", color: AMBER, at: 1.85 },
+    ],
+    result: { x: 415, label: "14", color: GREEN, at: 2.15 },
+  };
+  const right = {
+    x: 484, w: 376, stroke: GREEN, title: "(2 + 3) * 4", cardAt: 0.35,
+    nodes: [
+      { x: 672, y: 236, label: "*", color: VIOLET, at: 1.3 },
+      { x: 572, y: 306, label: "+", color: AMBER, at: 1.65 },
+      { x: 772, y: 306, label: "4", color: CYAN, at: 1.85 },
+      { x: 522, y: 376, label: "2", color: CYAN, at: 2.2 },
+      { x: 622, y: 376, label: "3", color: CYAN, at: 2.35 },
+    ],
+    edges: [
+      { x1: 672, y1: 252, x2: 572, y2: 290, at: 1.45 },
+      { x1: 672, y1: 252, x2: 772, y2: 290, at: 1.65 },
+      { x1: 572, y1: 322, x2: 522, y2: 360, at: 2.0 },
+      { x1: 572, y1: 322, x2: 622, y2: 360, at: 2.15 },
+    ],
+    evals: [
+      { x: 568, label: "2+3=5", color: AMBER, at: 2.7 },
+      { x: 688, label: "5*4=20", color: VIOLET, at: 2.95 },
+    ],
+    result: { x: 800, label: "20", color: GREEN, at: 3.25 },
+    bubble: { x: 572, y: 306, rx: 76, ry: 58, at: 2.45 },
+  };
+  return (
+    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s5Hint}</Lbl>
+      <TreeEval {...left} />
+      <TreeEval {...right} />
+      <Lbl x={284} y={486} size={12.5} fill="var(--ink-2)">{L.precedence}</Lbl>
+      <Stamp at={3.5} ox={390} oy={486} from={0.3}>
+        <Check x={390} y={486} size={17} color={GREEN} />
+      </Stamp>
+      <Stamp at={3.55} ox={480} oy={486}>
+        <Chip x={480} y={486} label={L.parenthesesWin} color={GREEN} fontSize={13} h={26} />
+      </Stamp>
     </motion.g>
   );
 }

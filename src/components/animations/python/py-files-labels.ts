@@ -12,15 +12,21 @@ export interface PyFilesLabels {
   readMode: string;
   writeMode: string;
   appendMode: string;
+  doorRead: string;
+  doorWrite: string;
+  doorAppend: string;
   bufferToDisk: string;
   readAll: string;
   readLine: string;
   readLines: string;
+  laneOk: string;
+  laneErr: string;
   withCloses: string;
   evenOnError: string;
   utf8Chip: string;
   safeArabic: string;
   brokenText: string;
+  agreeVsGuess: string;
 }
 
 export const PY_FILES_SCENE_LABELS: Record<"ar" | "en", PyFilesLabels> = {
@@ -34,15 +40,21 @@ export const PY_FILES_SCENE_LABELS: Record<"ar" | "en", PyFilesLabels> = {
     readMode: "r",
     writeMode: "w",
     appendMode: "a",
+    doorRead: "قراءة فقط",
+    doorWrite: "كتابة من الصفر",
+    doorAppend: "إلحاق في النهاية",
     bufferToDisk: "المخزن → القرص",
     readAll: "read()",
     readLine: "readline()",
     readLines: "readlines()",
+    laneOk: "مسار سليم",
+    laneErr: "مسار الخطأ",
     withCloses: "with يغلق عنكم",
     evenOnError: "حتى مع الخطأ",
     utf8Chip: "UTF-8",
     safeArabic: "العربية سليمة",
     brokenText: "نص مشوه",
+    agreeVsGuess: "اتفاق صريح لا تخمين",
   },
   en: {
     title: "Files in Python",
@@ -54,14 +66,20 @@ export const PY_FILES_SCENE_LABELS: Record<"ar" | "en", PyFilesLabels> = {
     readMode: "r",
     writeMode: "w",
     appendMode: "a",
+    doorRead: "read only",
+    doorWrite: "from scratch",
+    doorAppend: "append at end",
     bufferToDisk: "buffer → disk",
     readAll: "read()",
     readLine: "readline()",
     readLines: "readlines()",
+    laneOk: "smooth path",
+    laneErr: "error path",
     withCloses: "with closes for you",
     evenOnError: "even on error",
     utf8Chip: "UTF-8",
     safeArabic: "Arabic intact",
     brokenText: "mangled text",
+    agreeVsGuess: "an explicit agreement, not a guess",
   },
 };

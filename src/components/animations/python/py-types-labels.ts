@@ -12,6 +12,7 @@ export interface PyTypesLabels {
   doubling: string;
   noOverflow: string;
   noCeiling: string;
+  digitsCount: string;
   s3Hint: string;
   floatMachine: string;
   unexpectedTail: string;
@@ -37,6 +38,7 @@ export const PY_TYPES_SCENE_LABELS: Record<"ar" | "en", PyTypesLabels> = {
     doubling: "المضاعفة تتواصل",
     noOverflow: "لا تحذير فيض",
     noCeiling: "بلا سقف",
+    digitsCount: "عدد الأرقام",
     s3Hint: "العشري بدقة 64 بت: 0.1 + 0.2 يظهر بذيل غير متوقع",
     floatMachine: "آلة الجمع العشرية",
     unexpectedTail: "ذيل غير متوقع",
@@ -60,6 +62,7 @@ export const PY_TYPES_SCENE_LABELS: Record<"ar" | "en", PyTypesLabels> = {
     doubling: "doubling goes on",
     noOverflow: "no overflow warning",
     noCeiling: "no ceiling",
+    digitsCount: "digit count",
     s3Hint: "the 64-bit decimal: 0.1 + 0.2 shows an unexpected tail",
     floatMachine: "the decimal adding machine",
     unexpectedTail: "an unexpected tail",

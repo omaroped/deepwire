@@ -9,6 +9,7 @@ export interface RbSeeThinkActLabels {
   see: string;
   think: string;
   act: string;
+  motionCmd: string;
   world: string;
   feedback: string;
   /* step 2 — the confident blind */
@@ -45,6 +46,7 @@ export const RB_SEE_THINK_ACT_SCENE_LABELS: Record<"ar" | "en", RbSeeThinkActLab
     see: "ارَ",
     think: "فكّر",
     act: "تحرَّك",
+    motionCmd: "أمر الحركة",
     world: "العالم",
     feedback: "التغذية الراجعة — السر كله",
     s2Hint: "الحلقة المفتوحة: مسار مبرمَج يُكرَّر بلا تحقق — والصندوق يُصدم",
@@ -75,6 +77,7 @@ export const RB_SEE_THINK_ACT_SCENE_LABELS: Record<"ar" | "en", RbSeeThinkActLab
     see: "see",
     think: "think",
     act: "act",
+    motionCmd: "motion command",
     world: "the world",
     feedback: "feedback — the whole secret",
     s2Hint: "open loop: a programmed path repeated without checking — and the box gets struck",

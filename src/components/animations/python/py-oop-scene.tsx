@@ -1,53 +1,35 @@
 "use client";
 
 /* ============================================================
-   Py-oop guided scene (960×540)
-   1. the class is a blueprint — drawn on drafting paper
-   2. birth through __init__ — the call stamps an instance
-   3. attributes & methods — the object's card
-   4. inheritance bridges across — Drone(Robot)
-   5. super() calls the parent — parent init runs first
+   Py-oop guided scene (960×540) — DWG PY-11 · OOP
+   The through-line: the class is a blueprint; objects are cast
+   from it; inheritance copies the toolkit; super() dives home.
+   1. blueprint — the class frame + method boxes DRAW themselves
+      on drafting paper, the name stamps, nothing runs yet
+   2. birth — the constructor chip flies into __init__, the
+      instance card STAMPS out (1.4→1 + rotate), fields fill
+   3. attributes & methods — the object card and its two wings;
+      a call dot rides to move(), the button glows, the robot's
+      lamp blinks and the body shifts, the result chip pops
+   4. inheritance — the Robot→Drone bridge draws itself, three
+      toolkit chips COPY across it (staggered), fly() stamps in
+   5. super() (stepT-driven) — the call dot dives child→parent,
+      the parent init flashes and runs first, the dot returns,
+      order readout ① parent · ② child
    ============================================================ */
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, Note, Check } from "../shared";
+import { Scene, Lbl, Chip, Note, Check, Aura, MotionTrail } from "../shared";
+import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyOopLabels } from "./py-oop-labels";
-import { PY_OOP_SCENE_X1, PY_OOP_SCENE_X2, PY_OOP_SCENE_X3, PY_OOP_SCENE_X4 } from "./py-oop-scene-texts";
+import { PY_OOP_SCENE_X1 } from "./py-oop-scene-texts";
+import { ACC, CYAN, GREEN, AMBER, VIOLET, clamp01, win, routeAt, arrowHead, Pop, Fade, BlueprintFrame, RobotGlyph, FieldRow, MethodBox, MethodLbl, GhostSlot, ClassBox } from "./py-oop-kit";
 
-import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
-const ACC = "var(--mod-python)";
-const CYAN = "var(--net-cyan)";
-const GREEN = "var(--net-green)";
-const AMBER = "var(--net-amber)";
-const VIOLET = "var(--net-violet)";
-
-/* the blueprint frame — drafting-paper style */
-function BlueprintFrame({ x, y, w, h, title }: { x: number; y: number; w: number; h: number; title: string }) {
-  return (
-    <g>
-      <rect x={x} y={y} width={w} height={h} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.4} strokeDasharray="10 5" />
-      {/* corner rivets */}
-      {[
-        [x + 12, y + 12],
-        [x + w - 12, y + 12],
-        [x + 12, y + h - 12],
-        [x + w - 12, y + h - 12],
-      ].map(([cx, cy], i) => (
-        <circle key={i} cx={cx} cy={cy} r={3.4} fill="none" stroke={ACC} strokeWidth={1.4} />
-      ))}
-      <rect x={x + w / 2 - 92} y={y - 14} width={184} height={28} rx={9} fill={ACC} />
-      <Lbl x={x + w / 2} y={y + 0.5} size={13} weight={800} anchor="middle" fill="var(--card)">
-        {title}
-      
-            </Lbl>
-    </g>
-  );
-}
-
-export function PyOopScene({ step, labels }: GuidedSceneProps<PyOopLabels>) {
+export function PyOopScene({ step, stepT = 0, labels }: GuidedSceneProps<PyOopLabels>) {
   const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-11 · OOP" accentVar={ACC}>
@@ -58,7 +40,7 @@ export function PyOopScene({ step, labels }: GuidedSceneProps<PyOopLabels>) {
       {step === 1 ? <StepBirth labels={L} /> : null}
       {step === 2 ? <StepCard labels={L} /> : null}
       {step === 3 ? <StepInherit labels={L} /> : null}
-      {step === 4 ? <StepSuper labels={L} /> : null}
+      {step === 4 ? <StepSuper labels={L} stepT={stepT} /> : null}
     </Scene>
   );
 }
@@ -68,59 +50,35 @@ export function PyOopScene({ step, labels }: GuidedSceneProps<PyOopLabels>) {
 function StepBlueprint({ labels: L }: { labels: PyOopLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s1Hint}
-      </Lbl>
-
-      <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
-        <BlueprintFrame x={280} y={170} w={400} h={280} title={L.className} />
-        {/* the drawn attributes */}
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.5 }}>
-          <Lbl x={320} y={216} size={12.5} anchor="start" fill={VIOLET}>
-            name
-          
-            </Lbl>
-          <line x1={320} y1={228} x2={420} y2={228} stroke={VIOLET} strokeWidth={1.2} strokeDasharray="3 3" opacity={0.6} />
-          <Lbl x={320} y={256} size={12.5} anchor="start" fill={VIOLET}>
-            battery
-          
-            </Lbl>
-          <line x1={320} y1={268} x2={420} y2={268} stroke={VIOLET} strokeWidth={1.2} strokeDasharray="3 3" opacity={0.6} />
-        </motion.g>
-        {/* the drawn methods */}
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.5 }}>
-          <rect x={480} y={196} width={170} height={38} rx={9} fill="var(--panel)" stroke={GREEN} strokeWidth={1.6} />
-          <Lbl x={565} y={216} size={11.5} anchor="middle" fill={GREEN}>
-            charge()
-          
-            </Lbl>
-          <rect x={480} y={244} width={170} height={38} rx={9} fill="var(--panel)" stroke={GREEN} strokeWidth={1.6} />
-          <Lbl x={565} y={264} size={11.5} anchor="middle" fill={GREEN}>
-            speak()
-          
-            </Lbl>
-        </motion.g>
-        {/* labels */}
-        <Lbl x={370} y={310} size={12} fill={VIOLET}>
-          {L.attributes}
-        </Lbl>
-        <Lbl x={565} y={310} size={12} fill={GREEN}>
-          {L.methods}
-        </Lbl>
-        {/* the __init__ constructor slot */}
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6, duration: 0.5 }}>
-          <rect x={320} y={340} width={330} height={44} rx={9} fill={ACC} opacity={0.1} />
-          <rect x={320} y={340} width={330} height={44} rx={9} fill="none" stroke={ACC} strokeWidth={1.8} />
-          <Lbl x={485} y={363} size={12.5} weight={700} anchor="middle" fill={ACC}>
-            {L.initChip} — {L.birth}
-          
-            </Lbl>
-        </motion.g>
-      </motion.g>
-
-      <Lbl x={480} y={486} size={12} fill="var(--ink-2)">
-        {L.blueprint} · {L.s1Hint}
-      </Lbl>
+      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s1Hint}</Lbl>
+      <BlueprintFrame x={250} y={150} w={460} h={310} tab={L.className} tabW={170} delay={0.3} grid />
+      {/* attributes drawn on paper — names only, no values (no instances) */}
+      <Fade delay={1.15}><Lbl x={370} y={194} size={12.5} weight={700} fill={VIOLET}>{L.attributes}</Lbl></Fade>
+      <Fade delay={1.2}><MethodLbl x={310} y={230} label="name" color={VIOLET} anchor="start" /></Fade>
+      <motion.line x1={310} y1={244} x2={430} y2={244} stroke={VIOLET} strokeWidth={1.4} opacity={0.6}
+        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.3, duration: 0.35, ease: "linear" }} />
+      <Fade delay={1.45}><MethodLbl x={310} y={272} label="battery" color={VIOLET} anchor="start" /></Fade>
+      <motion.line x1={310} y1={286} x2={430} y2={286} stroke={VIOLET} strokeWidth={1.4} opacity={0.6}
+        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.55, duration: 0.35, ease: "linear" }} />
+      {/* methods drawn as boxes */}
+      <Fade delay={1.15}><Lbl x={600} y={194} size={12.5} weight={700} fill={GREEN}>{L.methods}</Lbl></Fade>
+      <MethodBox x={505} y={212} w={190} h={40} draw delay={1.5} />
+      <Fade delay={1.85}><MethodLbl x={600} y={232} label="move()" color={GREEN} /></Fade>
+      <MethodBox x={505} y={264} w={190} h={40} draw delay={1.75} />
+      <Fade delay={2.1}><MethodLbl x={600} y={284} label="charge()" color={GREEN} /></Fade>
+      {/* the constructor slot waits */}
+      <Fade delay={2.2}>
+        <rect x={300} y={330} width={360} height={44} rx={9} fill={ACC} opacity={0.1} />
+        <rect x={300} y={330} width={360} height={44} rx={9} fill="none" stroke={ACC} strokeWidth={1.6} />
+        <MethodLbl x={480} y={352} label="__init__(self)" color={ACC} weight={700} />
+      </Fade>
+      {/* a dust shimmer crossing the idle blueprint */}
+      <motion.rect x={0} y={160} width={90} height={280} fill={ACC}
+        initial={{ opacity: 0, x: 255 }} animate={{ opacity: [0, 0.07, 0.07, 0], x: [255, 615] }}
+        transition={{ delay: 2.4, duration: 1.2, ease: "linear", opacity: { delay: 2.4, duration: 1.2, times: [0, 0.12, 0.88, 1] } }} />
+      <Fade delay={2.7}>
+        <Lbl x={480} y={486} size={12.5} fill="var(--ink-3)">{L.blueprint} · {L.noInstances}</Lbl>
+      </Fade>
     </motion.g>
   );
 }
@@ -128,69 +86,68 @@ function StepBlueprint({ labels: L }: { labels: PyOopLabels }) {
 /* ---------- Step 2: birth through __init__ ---------- */
 
 function StepBirth({ labels: L }: { labels: PyOopLabels }) {
+  const ANG = (Math.atan2(-12, 84) * 180) / Math.PI;
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s2Hint}
-      </Lbl>
-
+      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s2Hint}</Lbl>
       {/* the call line */}
-      <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={300} y={150} width={360} height={46} rx={10} fill="var(--panel)" />
-        {/* code row (data-dw-code exemption) */}
-        <g data-dw-code="true">
-        <Lbl x={326} y={174} size={14} anchor="start" fill="var(--stage-ink)">
+      <Fade delay={0.25} y={-8}>
+        <rect x={280} y={136} width={360} height={46} rx={10} fill="var(--panel)" />
+        <text x={306} y={159} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>r1</tspan>
           <tspan fill="var(--ink-2)"> = Robot(</tspan>
-          <tspan fill={GREEN}>{PY_OOP_SCENE_X1}</tspan>
+          <CodeTspan text={PY_OOP_SCENE_X1} fill={GREEN} />
           <tspan fill="var(--ink-2)">)</tspan>
-        
-            </Lbl>
-        </g>
+        </text>
+      </Fade>
+      {/* the blueprint (left) + the ghost instance that will be born (right) */}
+      <BlueprintFrame x={120} y={240} w={280} h={200} tab={L.className} tabW={150} delay={0.45} />
+      <Fade delay={0.6}>
+        <rect x={580} y={240} width={280} height={170} rx={14} fill="none" stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="6 5" opacity={0.55} />
+        <rect x={660} y={226} width={120} height={28} rx={9} fill="none" stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="5 4" opacity={0.5} />
+        <GhostSlot x={604} y={326} w={232} h={28} />
+        <GhostSlot x={604} y={362} w={232} h={28} />
+      </Fade>
+      {/* the constructor call chip flies into __init__ */}
+      <motion.g initial={{ opacity: 0, x: 443, y: 178 }} animate={{ opacity: [0, 1, 1, 0], x: [443, 395, 370, 260], y: [178, 202, 262, 342] }}
+        transition={{ delay: 0.9, duration: 0.75, times: [0, 0.3, 0.55, 1], ease: "linear", opacity: { delay: 0.9, duration: 0.75, times: [0, 0.08, 0.88, 1] } }}>
+        <Chip x={0} y={0} label={L.initChip} color={ACC} fontSize={12} h={26} glow lift />
       </motion.g>
-
-      {/* the blueprint (small, left) */}
-      <motion.g initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, ...EASE }}>
-        <BlueprintFrame x={170} y={240} w={280} h={190} title={L.className} />
-        <rect x={210} y={310} width={200} height={40} rx={9} fill={ACC} opacity={0.12} />
-        <Lbl x={310} y={331} size={12} weight={700} anchor="middle" fill={ACC}>
-          {L.initChip}
-        
-            </Lbl>
+      <Fade delay={0.9}>
+        <rect x={150} y={320} width={220} height={44} rx={9} fill={ACC} opacity={0.1} />
+        <rect x={150} y={320} width={220} height={44} rx={9} fill="none" stroke={ACC} strokeWidth={1.6} />
+        <MethodLbl x={260} y={342} label="__init__(self)" color={ACC} weight={700} />
+      </Fade>
+      <motion.rect x={150} y={320} width={220} height={44} rx={9} fill={ACC}
+        initial={{ opacity: 0 }} animate={{ opacity: [0, 0.2, 0] }} transition={{ delay: 1.7, duration: 0.5, times: [0, 0.35, 1] }} />
+      {/* the stamping arrow blueprint → instance */}
+      <motion.path d="M 400 352 L 490 352 L 574 340" fill="none" stroke={ACC} strokeWidth={2.4}
+        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.9, duration: 0.45, ease: "linear" }} />
+      <Fade delay={2.3}><g>{arrowHead(574, 340, ANG, ACC)}</g></Fade>
+      {/* birth flash behind the card, then the card STAMPS out of the blueprint */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0.55] }} transition={{ delay: 2.35, duration: 0.8, times: [0, 0.35, 1] }}>
+        <Aura x={720} y={325} r={70} color={ACC} pulse={false} />
       </motion.g>
-
-      {/* the stamping arrow */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.5 }}>
-        <path d="M 458 330 L 560 330" stroke={ACC} strokeWidth={2.6} strokeDasharray="7 5" />
-        <path d="M 574 330 L 558 322 L 558 338 Z" fill={ACC} />
-        <Lbl x={516} y={308} size={12} fill={ACC}>
-          {L.birth}
-        </Lbl>
+      <motion.g initial={{ opacity: 0, scale: 1.4, rotate: -5 }} animate={{ opacity: 1, scale: 1, rotate: 0 }}
+        transition={{ delay: 2.3, duration: 0.45, ease: CURVE.standard }} style={{ transformOrigin: "720px 325px" }}>
+        <rect x={580} y={240} width={280} height={170} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.4} />
+        <rect x={660} y={226} width={120} height={28} rx={9} fill={GREEN} />
+        <Lbl x={720} y={240.5} size={12.5} weight={800} anchor="middle" fill="var(--card)">r1</Lbl>
+        <RobotGlyph x={720} y={295} />
       </motion.g>
-
-      {/* the born instance (right) — a robot card */}
-      <motion.g initial={{ opacity: 0, x: 20, scale: 0.9 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ delay: 1.3, ...EASE }} style={{ transformOrigin: "700px 330px" }}>
-        <rect x={580} y={236} width={240} height={196} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.4} />
-        {/* instance label */}
-        <rect x={640} y={222} width={120} height={28} rx={9} fill={GREEN} />
-        <Lbl x={700} y={237} size={12.5} weight={800} anchor="middle" fill="var(--card)">
-          r1
-        
-            </Lbl>
-        {/* the robot glyph */}
-        <rect x={676} y={266} width={48} height={34} rx={9} fill="var(--panel)" stroke={ACC} strokeWidth={1.8} />
-        <circle cx={690} cy={280} r={2.6} fill={CYAN} />
-        <circle cx={710} cy={280} r={2.6} fill={CYAN} />
-        {/* the filled card */}
-        <rect x={600} y={314} width={200} height={34} rx={8} fill="var(--panel)" />
-        <Lbl x={700} y={332} size={11.5} anchor="middle" fill={VIOLET}>
-          {PY_OOP_SCENE_X2}</Lbl>
-        <rect x={600} y={356} width={200} height={34} rx={8} fill="var(--panel)" />
-        <Lbl x={700} y={374} size={11.5} anchor="middle" fill={VIOLET}>
-          battery = 100
-        
-            </Lbl>
+      {/* attribute fields fill one-by-one */}
+      <motion.g initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 2.8, ...EASE }} style={{ transformOrigin: "720px 340px" }}>
+        <FieldRow x={604} y={340} w={232} code={`name = ${PY_OOP_SCENE_X1}`} />
       </motion.g>
+      <motion.rect x={604} y={326} width={232} height={28} rx={7} fill={GREEN}
+        initial={{ opacity: 0 }} animate={{ opacity: [0, 0.14, 0] }} transition={{ delay: 2.8, duration: 0.5, times: [0, 0.35, 1] }} />
+      <motion.g initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 3.05, ...EASE }} style={{ transformOrigin: "720px 376px" }}>
+        <FieldRow x={604} y={376} w={232} code="battery = 100" />
+      </motion.g>
+      <motion.rect x={604} y={362} width={232} height={28} rx={7} fill={GREEN}
+        initial={{ opacity: 0 }} animate={{ opacity: [0, 0.14, 0] }} transition={{ delay: 3.05, duration: 0.5, times: [0, 0.35, 1] }} />
+      <Pop x={876} y={238} delay={3.35}><Check x={876} y={238} size={15} color={GREEN} /></Pop>
+      <Fade delay={3.5} y={8}><Chip x={480} y={482} label={L.birth} color={GREEN} fontSize={12} h={26} /></Fade>
     </motion.g>
   );
 }
@@ -200,210 +157,202 @@ function StepBirth({ labels: L }: { labels: PyOopLabels }) {
 function StepCard({ labels: L }: { labels: PyOopLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s3Hint}
-      </Lbl>
-
-      {/* the object with its two wings */}
-      <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
-        {/* the object core */}
-        <rect x={400} y={260} width={160} height={120} rx={16} fill="var(--card)" stroke={ACC} strokeWidth={2.6} />
-        <rect x={436} y={246} width={88} height={28} rx={9} fill={ACC} />
-        <Lbl x={480} y={261} size={13} weight={800} anchor="middle" fill="var(--card)">
-          r1
-        
-            </Lbl>
-        {/* the robot glyph */}
-        <rect x={456} y={290} width={48} height={34} rx={9} fill="var(--panel)" stroke={ACC} strokeWidth={1.8} />
-        <circle cx={470} cy={304} r={2.6} fill={CYAN} />
-        <circle cx={490} cy={304} r={2.6} fill={CYAN} />
-
-        {/* attributes wing (data) */}
-        <motion.g initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.8, ...EASE }}>
-          <path d="M 400 300 C 340 300 320 250 280 240" fill="none" stroke={VIOLET} strokeWidth={1.8} strokeDasharray="4 4" />
-          <rect x={120} y={190} width={170} height={100} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={2} />
-          <Lbl x={205} y={214} size={11} fill={VIOLET}>
-            {L.attributes}
-          </Lbl>
-          <Lbl x={205} y={244} size={11.5} anchor="middle" fill="var(--ink-2)">
-            {PY_OOP_SCENE_X3}</Lbl>
-          <Lbl x={205} y={270} size={11.5} anchor="middle" fill="var(--ink-2)">
-            battery = 100
-          
-            </Lbl>
+      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s3Hint}</Lbl>
+      {/* the object core */}
+      <Fade delay={0.25}>
+        <rect x={390} y={200} width={180} height={180} rx={14} fill="var(--card)" stroke={ACC} strokeWidth={2.4} />
+        <rect x={444} y={186} width={92} height={28} rx={9} fill={ACC} />
+        <Lbl x={490} y={200.5} size={12.5} weight={800} anchor="middle" fill="var(--card)">r1</Lbl>
+      </Fade>
+      <Fade delay={0.4}>
+        <motion.g initial={{ x: 0 }} animate={{ x: [0, 14, 0, 14, 0] }}
+          transition={{ delay: 2.75, duration: 1.0, times: [0, 0.25, 0.5, 0.75, 1], ease: "linear" }}>
+          <RobotGlyph x={480} y={262} lamp={false} />
+          <motion.circle cx={480} cy={230} r={3.6} fill={AMBER} initial={{ opacity: 0.35 }}
+            animate={{ opacity: [0.35, 1, 0.2, 1, 0.35] }} transition={{ delay: 2.75, duration: 1.0, times: [0, 0.25, 0.5, 0.75, 1] }} />
         </motion.g>
-
-        {/* methods wing (actions) */}
-        <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2, ...EASE }}>
-          <path d="M 560 300 C 620 300 640 250 680 240" fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="4 4" />
-          <rect x={670} y={190} width={170} height={100} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
-          <Lbl x={755} y={214} size={11} fill={GREEN}>
-            {L.methods}
-          </Lbl>
-          <Lbl x={755} y={244} size={11.5} anchor="middle" fill="var(--ink-2)">
-            r1.charge()
-          
-            </Lbl>
-          <Lbl x={755} y={270} size={11.5} anchor="middle" fill="var(--ink-2)">
-            r1.speak()
-          
-            </Lbl>
-        </motion.g>
+      </Fade>
+      {/* attributes wing */}
+      <Fade delay={0.5} y={12}>
+        <rect x={110} y={200} width={190} height={150} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={2} />
+        <Lbl x={205} y={224} size={12.5} weight={700} fill={VIOLET}>{L.attributes}</Lbl>
+        <FieldRow x={124} y={254} w={162} code={`name = ${PY_OOP_SCENE_X1}`} />
+        <FieldRow x={124} y={290} w={162} code="battery = 100" />
+        <FieldRow x={124} y={326} w={162} code="_battery" dim lock />
+      </Fade>
+      <Fade delay={0.9}><line x1={300} y1={275} x2={390} y2={275} stroke={VIOLET} strokeWidth={1.6} strokeDasharray="4 4" opacity={0.6} /></Fade>
+      {/* methods wing */}
+      <Fade delay={0.75} y={12}>
+        <rect x={660} y={200} width={190} height={150} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
+        <Lbl x={755} y={224} size={12.5} weight={700} fill={GREEN}>{L.methods}</Lbl>
+        <MethodBox x={676} y={240} w={158} h={38} />
+        <MethodLbl x={755} y={259} label="charge()" color={GREEN} />
+        <MethodBox x={676} y={290} w={158} h={38} />
+        <MethodLbl x={755} y={309} label="move()" color={GREEN} />
+      </Fade>
+      <Fade delay={0.9}><line x1={570} y1={275} x2={660} y2={275} stroke={GREEN} strokeWidth={1.6} strokeDasharray="4 4" opacity={0.6} /></Fade>
+      {/* the call: route draws, the dot rides, the button glows */}
+      <motion.path d="M 630 453 L 720 420 L 755 338" fill="none" stroke={CYAN} strokeWidth={1.8} opacity={0.55}
+        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.8, duration: 0.4, ease: "linear" }} />
+      <motion.g initial={{ opacity: 0, x: 630, y: 453 }} animate={{ opacity: [0, 1, 1, 0], x: [630, 720, 755], y: [453, 420, 338] }}
+        transition={{ delay: 2.25, duration: 0.45, times: [0, 0.5, 1], ease: "linear", opacity: { delay: 2.25, duration: 0.45, times: [0, 0.1, 0.85, 1] } }}>
+        <circle r={6} fill={CYAN} className="dw-glow-python" />
       </motion.g>
-
-      {/* the method call demo */}
-      <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.7, ...EASE }}>
+      <motion.rect x={676} y={290} width={158} height={38} rx={9} fill={GREEN}
+        initial={{ opacity: 0 }} animate={{ opacity: [0, 0.16, 0.07, 0.16] }} transition={{ delay: 2.7, duration: 1.1, times: [0, 0.3, 0.6, 1] }} />
+      <motion.rect x={676} y={290} width={158} height={38} rx={9} fill="none" stroke={GREEN} strokeWidth={2.4} className="dw-glow-python"
+        initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0.75, 1] }} transition={{ delay: 2.7, duration: 1.1, times: [0, 0.3, 0.6, 1] }} />
+      {/* the call row */}
+      <Fade delay={1.4} y={10}>
         <rect x={330} y={430} width={300} height={46} rx={10} fill="var(--panel)" />
-        {/* code row (data-dw-code exemption) */}
-        <g data-dw-code="true">
-        <Lbl x={480} y={454} size={12.5} anchor="start" fill="var(--stage-ink)">
+        <text x={445} y={453} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>r1</tspan>
-          <tspan fill={CYAN}>.speak()</tspan>
-          <tspan fill="var(--ink-2)"> → </tspan>
-          <tspan fill={GREEN}>{PY_OOP_SCENE_X4}</tspan>
-        
-            </Lbl>
-        </g>
-        <Check x={670} y={453} size={17} color={GREEN} />
-      </motion.g>
+          <tspan fill={CYAN}>.move()</tspan>
+        </text>
+      </Fade>
+      <Pop x={480} y={403} delay={3.3}><Chip x={480} y={403} label={L.moveResult} color={GREEN} fontSize={12} h={26} /></Pop>
+      <Pop x={572} y={403} delay={3.5}><Check x={572} y={403} size={16} color={GREEN} /></Pop>
+      <Fade delay={3.2}><Chip x={195} y={470} label={L.privateNote} color={AMBER} fontSize={12} h={26} /></Fade>
     </motion.g>
   );
 }
 
 /* ---------- Step 4: inheritance bridges across ---------- */
 
+const KIT = [
+  { label: "name", px: 365, sx: 325, color: VIOLET },
+  { label: "battery", px: 455, sx: 415, color: VIOLET },
+  { label: "move()", px: 545, sx: 505, color: GREEN },
+];
+const FLY_D = [1.95, 2.2, 2.45];
+
 function StepInherit({ labels: L }: { labels: PyOopLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s4Hint}
-      </Lbl>
-
-      {/* the parent blueprint (top) */}
-      <motion.g initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
-        <BlueprintFrame x={330} y={160} w={300} h={130} title={L.className} />
-        <Lbl x={480} y={216} size={12} anchor="middle" fill="var(--ink-2)">
-          name · battery · charge() · speak()
-        
-            </Lbl>
+      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s4Hint}</Lbl>
+      <BlueprintFrame x={300} y={140} w={360} h={110} tab={L.className} tabW={170} delay={0.25} />
+      <Fade delay={0.9}>
+        <Note x={710} y={180} w={190} title={L.inheritance} lines={[L.droneInherits]} color={ACC} />
+      </Fade>
+      {/* the parent toolkit */}
+      {KIT.map((c, i) => (
+        <Fade key={`p-${c.label}`} delay={0.55 + i * 0.25} y={8}>
+          <motion.g initial={{ opacity: 1 }} animate={{ opacity: 0.35 }} transition={{ delay: FLY_D[i], duration: 0.25 }}>
+            <Chip x={c.px} y={195} label={c.label} color={c.color} fontSize={12} h={30} />
+          </motion.g>
+        </Fade>
+      ))}
+      {/* the child frame + landing docks */}
+      <BlueprintFrame x={280} y={330} w={400} h={132} tab={L.childClass} tabW={170} tabCX={370} tabColor={AMBER} delay={0.8} />
+      <Fade delay={1.0}>
+        <g>{KIT.map((c) => <GhostSlot key={`s-${c.label}`} x={c.sx - 40} y={380} w={80} h={32} />)}</g>
+      </Fade>
+      {/* the bridge draws itself */}
+      <motion.path d="M 480 254 L 480 302" fill="none" stroke={ACC} strokeWidth={2.6}
+        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.35, duration: 0.5, ease: "linear" }} />
+      <Fade delay={1.8}>{arrowHead(480, 312, 90, ACC)}</Fade>
+      <Fade delay={1.7}>
+        <g stroke="var(--ink-3)" strokeWidth={1.4} opacity={0.55}>
+          <line x1={440} y1={254} x2={440} y2={302} />
+          <line x1={520} y1={254} x2={520} y2={302} />
+          <line x1={440} y1={268} x2={520} y2={268} />
+          <line x1={440} y1={285} x2={520} y2={285} />
+        </g>
+      </Fade>
+      {/* toolkit chips COPY across the bridge, staggered */}
+      {KIT.map((c, i) => (
+        <g key={`f-${c.label}`}>
+          <motion.g initial={{ opacity: 0, x: c.px, y: 195 }} animate={{ opacity: [0, 1, 1, 0], x: [c.px, 480, 480, c.sx], y: [195, 268, 358, 396] }}
+            transition={{ delay: FLY_D[i], duration: 0.65, times: [0, 0.38, 0.6, 1], ease: "linear", opacity: { delay: FLY_D[i], duration: 0.65, times: [0, 0.08, 0.88, 1] } }}>
+            <Chip x={0} y={0} label={c.label} color={c.color} fontSize={12} h={30} lift />
+          </motion.g>
+          <motion.g initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: FLY_D[i] + 0.58, ...EASE }} style={{ transformOrigin: `${c.sx}px 396px` }}>
+            <Chip x={c.sx} y={396} label={c.label} color={c.color} fontSize={12} h={30} />
+          </motion.g>
+        </g>
+      ))}
+      {/* the child's own addition */}
+      <motion.g initial={{ opacity: 0, scale: 1.4, rotate: -6 }} animate={{ opacity: 1, scale: 1, rotate: 0 }}
+        transition={{ delay: 3.2, duration: 0.4, ease: CURVE.standard }} style={{ transformOrigin: "615px 396px" }}>
+        <Chip x={615} y={396} label="fly()" color={AMBER} fontSize={12} h={30} />
       </motion.g>
-
-      {/* the inheritance arrow */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.5 }}>
-        <path d="M 480 292 L 480 322" stroke={ACC} strokeWidth={2.6} />
-        <path d="M 480 336 L 472 320 L 488 320 Z" fill={ACC} />
-        <Lbl x={540} y={312} size={12} fill={ACC}>
-          {L.inheritance}
-        </Lbl>
-      </motion.g>
-
-      {/* the child blueprint (bottom) */}
-      <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, ...EASE }}>
-        <BlueprintFrame x={280} y={340} w={400} h={150} title={L.childClass} />
-        {/* inherited items — dimmed, marked */}
-        <Lbl x={320} y={396} size={12} anchor="start" fill="var(--ink-2)">
-          name · battery · charge() · speak()
-        
-            </Lbl>
-        {/* the child's own addition */}
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.7, duration: 0.5 }}>
-          <rect x={500} y={414} width={150} height={38} rx={9} fill="var(--panel)" stroke={AMBER} strokeWidth={1.8} />
-          <Lbl x={575} y={434} size={11.5} anchor="middle" fill={AMBER}>
-            fly()
-          
-            </Lbl>
-          <Lbl x={430} y={434} size={12} fill={AMBER}>
-            +
-          </Lbl>
-        </motion.g>
-      </motion.g>
-
-      <Note x={730} y={370} w={190} title={L.inheritance} lines={["Drone is-a Robot", "everything inherited"]} color={ACC} />
+      <Fade delay={3.45}><Chip x={585} y={440} label={L.ownAdd} color={AMBER} fontSize={12} h={26} /></Fade>
+      <Pop x={610} y={290} delay={3.55}><Check x={610} y={290} size={15} color={GREEN} /></Pop>
+      <Fade delay={3.65} y={8}><Chip x={440} y={484} label={L.inheritedKit} color={ACC} fontSize={12} h={24} /></Fade>
     </motion.g>
   );
 }
 
-/* ---------- Step 5: super() calls the parent ---------- */
+/* ---------- Step 5: super() — the stepT-driven dive ---------- */
 
-function StepSuper({ labels: L }: { labels: PyOopLabels }) {
+const DIVE: Array<[number, number]> = [[300, 214], [336, 250], [430, 286], [478, 306]];
+const BACK: Array<[number, number]> = [[480, 350], [480, 402], [480, 434]];
+
+function StepSuper({ labels: L, stepT }: { labels: PyOopLabels; stepT: number }) {
+  const u = clamp01(stepT);
+  const flash = win(u, 0.05, 0.06) * (1 - win(u, 0.14, 0.06));
+  const diveF = win(u, 0.06, 0.22);
+  const pFlash = win(u, 0.3, 0.08) * (1 - win(u, 0.44, 0.08));
+  const pRow = win(u, 0.34, 0.06);
+  const backF = win(u, 0.48, 0.2);
+  const cFlash = win(u, 0.68, 0.06) * (1 - win(u, 0.78, 0.06));
+  const aRow = win(u, 0.72, 0.06);
+  const dive = routeAt(DIVE, diveF);
+  const back = routeAt(BACK, backF);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s5Hint}
-      </Lbl>
-
+      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s5Hint}</Lbl>
       {/* the child's __init__ code */}
-      <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={240} y={150} width={480} height={80} rx={12} fill="var(--panel)" />
-        <Lbl x={268} y={178} size={12.5} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={AMBER}>def</tspan>
-          <tspan fill={CYAN}> __init__</tspan>
+      <Fade delay={0.25} y={-8}>
+        <rect x={240} y={130} width={480} height={92} rx={12} fill="var(--panel)" />
+        <rect x={258} y={182} width={212} height={28} rx={6} fill={GREEN} opacity={flash * 0.16} />
+        <text x={268} y={156} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
+          <tspan fill={AMBER}>def </tspan>
+          <tspan fill={CYAN}>__init__</tspan>
           <tspan fill="var(--ink-2)">(</tspan>
           <tspan fill={VIOLET}>self, name</tspan>
           <tspan fill="var(--ink-2)">):</tspan>
-        
-            </Lbl>
-        <Lbl x={296} y={208} size={12.5} anchor="start" fill="var(--stage-ink)">
+        </text>
+        <text x={268} y={196} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={GREEN}>super()</tspan>
           <tspan fill={CYAN}>.__init__</tspan>
           <tspan fill="var(--ink-2)">(</tspan>
           <tspan fill={VIOLET}>name</tspan>
           <tspan fill="var(--ink-2)">)</tspan>
-          <tspan fill={AMBER}>   # 1</tspan>
-        
-            </Lbl>
-      </motion.g>
-
-      {/* the execution ladder: super() up to parent, then back down */}
-      <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, ...EASE }}>
-        {/* parent box (top) */}
-        <rect x={330} y={280} width={300} height={76} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />
-        <Lbl x={480} y={308} size={12.5} weight={700} anchor="middle" fill={ACC}>
-          Robot.__init__
-        
-            </Lbl>
-        <Lbl x={480} y={332} size={11} anchor="middle" fill="var(--ink-2)">
-          name · battery = 100
-        
-            </Lbl>
-        {/* child box (bottom) */}
-        <rect x={330} y={410} width={300} height={76} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={2.2} />
-        <Lbl x={480} y={438} size={12.5} weight={700} anchor="middle" fill={AMBER}>
-          Drone.__init__
-        
-            </Lbl>
-        <Lbl x={480} y={462} size={11} anchor="middle" fill="var(--ink-2)">
-          altitude = 0
-        
-            </Lbl>
-      </motion.g>
-
-      {/* the super() call arrow (up) */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.4 }}>
-        <path d="M 420 406 L 420 366" stroke={GREEN} strokeWidth={2.6} />
-        <path d="M 420 354 L 412 370 L 428 370 Z" fill={GREEN} />
-        <Chip x={420} y={384} label={L.superChip} color={GREEN} fontSize={12} h={22} w={100} />
-        <Lbl x={348} y={384} size={12} fill={GREEN}>
-          ①
-        </Lbl>
-      </motion.g>
-
-      {/* the return arrow (down) */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8, duration: 0.4 }}>
-        <path d="M 540 366 L 540 406" stroke={AMBER} strokeWidth={2.6} strokeDasharray="6 5" />
-        <path d="M 540 418 L 532 402 L 548 402 Z" fill={AMBER} />
-        <Lbl x={600} y={384} size={12} fill={AMBER}>
-          ②
-        </Lbl>
-      </motion.g>
-
-      {/* phase captions */}
-      <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.4, ...EASE }}>
-        <Chip x={770} y={300} label={L.parentRuns} color={GREEN} fontSize={12} h={24} w={160} />
-      </motion.g>
-      <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 2.0, ...EASE }}>
-        <Chip x={770} y={340} label={L.thenChild} color={AMBER} fontSize={12} h={24} w={160} />
-      </motion.g>
+        </text>
+      </Fade>
+      <Fade delay={0.5} y={10}>
+        <ClassBox x={330} y={270} w={300} h={76} color={ACC} title="Robot.__init__" sub="name · battery = 100" tint={pFlash} rowGlow={pRow} />
+      </Fade>
+      <Fade delay={0.65} y={10}>
+        <ClassBox x={330} y={400} w={300} h={76} color={AMBER} title="Drone.__init__" sub="altitude = 0" tint={cFlash} rowGlow={aRow} />
+      </Fade>
+      <Fade delay={0.9}><Chip x={560} y={373} label={L.superChip} color={GREEN} fontSize={12} h={26} /></Fade>
+      {/* the call dot dives child → parent (every frame a pure fn of stepT) */}
+      {diveF > 0 && diveF < 1 ? (
+        <g transform={`translate(${dive[0]} ${dive[1]})`} opacity={Math.min(1, diveF / 0.1)}>
+          <MotionTrail x={0} y={0} dir="down" color={ACC} width={4} len={22} />
+          <circle r={8} fill={ACC} className="dw-glow-python" />
+        </g>
+      ) : null}
+      {/* the parent init runs first — then the dot returns and the child continues */}
+      {backF > 0 && backF < 1 ? (
+        <g transform={`translate(${back[0]} ${back[1]})`} opacity={Math.min(1, backF / 0.1)}>
+          <MotionTrail x={0} y={0} dir="down" color={AMBER} width={4} len={22} />
+          <circle r={8} fill={AMBER} className="dw-glow-python" />
+        </g>
+      ) : null}
+      {/* order readout: 1 parent · 2 child */}
+      <g opacity={win(u, 0.78, 0.06)}>
+        <Chip x={790} y={296} label={`① ${L.parentRuns}`} color={GREEN} fontSize={12} h={27} />
+      </g>
+      <g opacity={win(u, 0.86, 0.06)}>
+        <Chip x={790} y={340} label={`② ${L.thenChild}`} color={AMBER} fontSize={12} h={27} />
+      </g>
+      <g opacity={win(u, 0.92, 0.06)}>
+        <Check x={650} y={438} size={15} color={GREEN} />
+      </g>
     </motion.g>
   );
 }

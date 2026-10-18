@@ -21,6 +21,13 @@ export interface PyFunctionsLabels {
   localScope: string;
   globalScope: string;
   docstring: string;
+  idleCaption: string;
+  defBadge: string;
+  frameOpens: string;
+  gapEmpty: string;
+  diesWithFrame: string;
+  helpReads: string;
+  docFace: string;
 }
 
 export const PY_FUNCTIONS_SCENE_LABELS: Record<"ar" | "en", PyFunctionsLabels> = {
@@ -43,6 +50,13 @@ export const PY_FUNCTIONS_SCENE_LABELS: Record<"ar" | "en", PyFunctionsLabels> =
     localScope: "النطاق المحلي",
     globalScope: "النطاق العام",
     docstring: "docstring",
+    idleCaption: "الآلة جاهزة… لا تعمل بعد",
+    defBadge: "عُرِّفت ولم تُنفَّذ",
+    frameOpens: "إطار جديد يُفتح لكل نداء",
+    gapEmpty: "فراغ بلا وسيطة",
+    diesWithFrame: "ما يولد في الدالة يموت بانتهائها",
+    helpReads: "help() يقرأه",
+    docFace: "واجهة الدالة أمام العالم",
   },
   en: {
     title: "Functions in Python",
@@ -63,5 +77,12 @@ export const PY_FUNCTIONS_SCENE_LABELS: Record<"ar" | "en", PyFunctionsLabels> =
     localScope: "local scope",
     globalScope: "global scope",
     docstring: "docstring",
+    idleCaption: "the machine is ready — nothing runs yet",
+    defBadge: "defined, not executed",
+    frameOpens: "a fresh frame opens for every call",
+    gapEmpty: "a gap with no argument",
+    diesWithFrame: "what is born in the function dies with it",
+    helpReads: "help() reads it",
+    docFace: "the function's interface to the world",
   },
 };

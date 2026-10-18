@@ -20,6 +20,14 @@ export interface PyExceptionsLabels {
   raiseChip: string;
   yourError: string;
   valueError: string;
+  noNet: string;
+  riskyWork: string;
+  elseRuns: string;
+  exceptHandles: string;
+  successLane: string;
+  errorLane: string;
+  alwaysRuns: string;
+  handler: string;
 }
 
 export const PY_EXCEPTIONS_SCENE_LABELS: Record<"ar" | "en", PyExceptionsLabels> = {
@@ -41,6 +49,14 @@ export const PY_EXCEPTIONS_SCENE_LABELS: Record<"ar" | "en", PyExceptionsLabels>
     raiseChip: "raise",
     yourError: "خطأكم",
     valueError: "ValueError",
+    noNet: "لا شبكة",
+    riskyWork: "الشيفرة الخطرة",
+    elseRuns: "تُنفَّذ حين لا يقع خطأ",
+    exceptHandles: "يعالج الخطأ",
+    successLane: "مسار النجاح",
+    errorLane: "مسار الخطأ",
+    alwaysRuns: "تُنفَّذ دائمًا",
+    handler: "المعالج",
   },
   en: {
     title: "Exceptions in Python",
@@ -60,5 +76,13 @@ export const PY_EXCEPTIONS_SCENE_LABELS: Record<"ar" | "en", PyExceptionsLabels>
     raiseChip: "raise",
     yourError: "your error",
     valueError: "ValueError",
+    noNet: "no net",
+    riskyWork: "the risky code",
+    elseRuns: "runs when no error",
+    exceptHandles: "handles the error",
+    successLane: "success lane",
+    errorLane: "error lane",
+    alwaysRuns: "always runs",
+    handler: "the handler",
   },
 };

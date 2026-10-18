@@ -16,6 +16,7 @@ export interface PyDictsLabels {
   hashJump: string;
   getSafe: string;
   notFound: string;
+  noCrash: string;
   insertionOrder: string;
   comprehension: string;
 }
@@ -35,6 +36,7 @@ export const PY_DICTS_SCENE_LABELS: Record<"ar" | "en", PyDictsLabels> = {
     hashJump: "قفزة التجزئة",
     getSafe: "get الآمن",
     notFound: "غير موجود → بديل",
+    noCrash: "بلا انهيار",
     insertionOrder: "ترتيب الإدراج محفوظ",
     comprehension: "فهم بالقواميس",
   },
@@ -52,6 +54,7 @@ export const PY_DICTS_SCENE_LABELS: Record<"ar" | "en", PyDictsLabels> = {
     hashJump: "the hash jump",
     getSafe: "safe get",
     notFound: "missing → fallback",
+    noCrash: "no crash",
     insertionOrder: "insertion order preserved",
     comprehension: "dict comprehension",
   },

@@ -19,6 +19,17 @@ export interface PySetsLabels {
   hashTable: string;
   raceResult: string;
   inO1: string;
+  /* — added in the PY2 rebuild (S0 walk-in / S1 slots / S2 flood /
+     S3 dims / S4 race verdicts) — */
+  walkIn: string;
+  uniqueVerdict: string;
+  slotGlows: string;
+  emptiesQuiet: string;
+  safeDelete: string;
+  unionFlood: string;
+  dimsOut: string;
+  scanAll: string;
+  instantJump: string;
 }
 
 export const PY_SETS_SCENE_LABELS: Record<"ar" | "en", PySetsLabels> = {
@@ -39,6 +50,15 @@ export const PY_SETS_SCENE_LABELS: Record<"ar" | "en", PySetsLabels> = {
     hashTable: "جدول التجزئة",
     raceResult: "نتيجة السباق",
     inO1: "in → O(1)",
+    walkIn: "العناصر تتجه إلى بوابة المجموعة",
+    uniqueVerdict: "ثلاثة عناصر فريدة فقط",
+    slotGlows: "الخانة الفارغة تتوهج ثم تُملأ",
+    emptiesQuiet: "الخانة تفرغ بهدوء",
+    safeDelete: "الحذف الآمن لا يغضب",
+    unionFlood: "منطقة الاتحاد تغمر بالتلوين",
+    dimsOut: "غير المشترك يخفت",
+    scanAll: "O(n) — يفحص كل عنصر",
+    instantJump: "قفزة واحدة مباشرة",
   },
   en: {
     title: "Sets in Python",
@@ -57,5 +77,14 @@ export const PY_SETS_SCENE_LABELS: Record<"ar" | "en", PySetsLabels> = {
     hashTable: "the hash table",
     raceResult: "the race result",
     inO1: "in → O(1)",
+    walkIn: "the elements walk toward the set gate",
+    uniqueVerdict: "three unique elements only",
+    slotGlows: "the empty slot glows green, then fills",
+    emptiesQuiet: "the slot empties quietly",
+    safeDelete: "safe deletion gets angry at no one",
+    unionFlood: "the union floods with tint",
+    dimsOut: "everything else dims",
+    scanAll: "O(n) — scans every element",
+    instantJump: "one direct jump",
   },
 };

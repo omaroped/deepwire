@@ -1,23 +1,36 @@
 "use client";
 
 /* ============================================================
-   Py-tuples guided scene (960×540)
-   1. the tuple freezes — (10, 20, 30) sealed; mutation rejected
-   2. read by index — t[0] works, t[0]=99 does not
-   3. packing & unpacking — values line up onto names
-   4. swapping in one line — a, b = b, a
-   5. a tuple as dict key — hashable because immutable
+   Py-tuples guided scene (960×540) — DWG PY-10 · TUPLES
+   The through-line: a tuple is a frozen record — you can read
+   it, unpack it, swap through it, and hash it — never mutate it.
+   1. freeze — three value chips stand, the seal band wraps
+      around them (rect draws itself), a wax-seal Check stamps
+      the clasp, and a t[0] = 99 chip BOUNCES off the band
+   2. read / readonly — the t[0] query arrow draws, 10 pops, a
+      Check stamps; then t[0] = 99 fires: danger shock, the
+      tuple SHAKES (x ±3 keyframes) and stays unchanged
+   3. pack / unpack — values slide onto the tuple cells, then
+      the arrows REVERSE and names pull value copies off into
+      their slots; both directions labeled
+   4. swap — a, b = b, a: two value dots launch together and
+      CROSS mid-air on stepT, the swap arrows draw as they fly,
+      the boxes trade values, a Check stamps
+   5. dict key — the tuple chip flies through the hash() gate
+      (wax stamp) and docks into the dict drawer; a list chip
+      is REJECTED at the gate (Cross + bounce)
    ============================================================ */
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, Note, Check, Cross } from "../shared";
+import { Scene, Lbl, Chip, Check, Cross, Aura } from "../shared";
 import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyTuplesLabels } from "./py-tuples-labels";
 import { PY_TUPLES_SCENE_T1, PY_TUPLES_SCENE_T2, PY_TUPLES_SCENE_T3, PY_TUPLES_SCENE_T4, PY_TUPLES_SCENE_T5, PY_TUPLES_SCENE_T6, PY_TUPLES_SCENE_T7 } from "./py-tuples-scene-texts";
+import { ValueDot, TupleCell, TupleStrip, TupleColumn, NameSlot, WaxSeal, Flight, Stamp, Fade, CodeRow, CodeT, SwapValue, arrowHead } from "./py-tuples-kit";
 
-import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";
@@ -25,41 +38,20 @@ const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
+const INK2 = "var(--ink-2)";
 
-/* a frozen tuple strip with an ice coating */
-function FrozenTuple({ x, y, items, w = 90 }: { x: number; y: number; items: string[]; w?: number }) {
-  const total = items.length * w;
-  return (
-    <g>
-      {/* the parentheses walls */}
-      <path d={`M ${x - 14} ${y - 40} C ${x - 26} ${y - 18} ${x - 26} ${y + 18} ${x - 14} ${y + 40}`} fill="none" stroke={ACC} strokeWidth={3.4} strokeLinecap="round" />
-      <path d={`M ${x + total + 14} ${y - 40} C ${x + total + 26} ${y - 18} ${x + total + 26} ${y + 18} ${x + total + 14} ${y + 40}`} fill="none" stroke={ACC} strokeWidth={3.4} strokeLinecap="round" />
-      {items.map((it, i) => (
-        <g key={i}>
-          <rect x={x + i * w} y={y - 26} width={w - 8} height={52} rx={8} fill="var(--card)" stroke={ACC} strokeWidth={1.8} />
-          <Lbl x={x + i * w + (w - 8) / 2} y={y + 1} size={15} weight={700} anchor="middle" fill="var(--ink-2)">
-            {it}
-          
-            </Lbl>
-          {/* the ice glaze */}
-          <line x1={x + i * w + 4} y1={y - 20} x2={x + i * w + w - 16} y2={y - 20} stroke={CYAN} strokeWidth={1.6} opacity={0.6} />
-        </g>
-      ))}
-    </g>
-  );
-}
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+const q2 = (v: number) => Math.round(v * 100) / 100;
 
-export function PyTuplesScene({ step, labels }: GuidedSceneProps<PyTuplesLabels>) {
+export function PyTuplesScene({ step, stepT = 0, labels }: GuidedSceneProps<PyTuplesLabels>) {
   const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-10 · TUPLES" accentVar={ACC}>
-      <Lbl x={480} y={54} size={20} weight={700}>
-        {L.title}
-      </Lbl>
+      <Lbl x={480} y={54} size={20} weight={700}>{L.title}</Lbl>
       {step === 0 ? <StepFreeze labels={L} /> : null}
       {step === 1 ? <StepRead labels={L} /> : null}
       {step === 2 ? <StepPack labels={L} /> : null}
-      {step === 3 ? <StepSwap labels={L} /> : null}
+      {step === 3 ? <StepSwap labels={L} stepT={stepT} /> : null}
       {step === 4 ? <StepKey labels={L} /> : null}
     </Scene>
   );
@@ -70,254 +62,254 @@ export function PyTuplesScene({ step, labels }: GuidedSceneProps<PyTuplesLabels>
 function StepFreeze({ labels: L }: { labels: PyTuplesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s1Hint}
-      </Lbl>
+      <Lbl x={480} y={100} size={14} fill={INK2}>{L.s1Hint}</Lbl>
 
-      {/* the code */}
-      <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={310} y={150} width={340} height={46} rx={10} fill="var(--panel)" />
-        <Lbl x={336} y={174} size={14} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={VIOLET}>t</tspan>
-          <tspan fill="var(--ink-2)"> = (</tspan>
-          <tspan fill={CYAN}>10, 20, 30</tspan>
-          <tspan fill="var(--ink-2)">)</tspan>
-        
-            </Lbl>
-      </motion.g>
+      {/* the code line */}
+      <Fade delay={0.15}>
+        <CodeRow x={356} y={124} w={248} h={40} tx={384} ty={144}>
+          <tspan fill={VIOLET} fontWeight={700}>t</tspan><tspan fill={INK2}> = (</tspan><tspan fill={CYAN} fontWeight={600}>10, 20, 30</tspan><tspan fill={INK2}>)</tspan>
+        </CodeRow>
+      </Fade>
 
-      {/* the frozen tuple */}
-      <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, ...EASE }}>
-        <FrozenTuple x={355} y={300} items={["10", "20", "30"]} />
-        {/* snowflake ticks around it */}
-        {[
-          [330, 240],
-          [610, 240],
-          [330, 360],
-          [610, 360],
-        ].map(([sx, sy], i) => (
-          <motion.g key={i} initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 0.8, scale: 1 }} transition={{ delay: 1.0 + i * 0.12, ...EASE }} style={{ transformOrigin: `${sx}px ${sy}px` }}>
-            <g stroke={CYAN} strokeWidth={1.4} strokeLinecap="round">
-              <line x1={sx - 7} y1={sy} x2={sx + 7} y2={sy} />
-              <line x1={sx} y1={sy - 7} x2={sx} y2={sy + 7} />
-              <line x1={sx - 5} y1={sy - 5} x2={sx + 5} y2={sy + 5} />
-              <line x1={sx - 5} y1={sy + 5} x2={sx + 5} y2={sy - 5} />
-            </g>
-          </motion.g>
-        ))}
-        <Chip x={480} y={396} label={L.frozen} color={CYAN} fontSize={11.5} h={27} w={130} />
-      </motion.g>
+      {/* the seal band wraps around the row (draws itself) */}
+      <motion.rect x={318} y={176} width={328} height={68} rx={14} fill="var(--card)" stroke={CYAN} strokeWidth={2.6}
+        initial={{ pathLength: 0, fillOpacity: 0 }} animate={{ pathLength: 1, fillOpacity: 1 }}
+        transition={{ pathLength: { delay: 0.35, duration: 0.7, ease: "linear" }, fillOpacity: { delay: 0.6, duration: 0.4 } }} />
 
-      {/* the rejected mutation */}
-      <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4, ...EASE }}>
-        <rect x={280} y={440} width={400} height={44} rx={10} fill="var(--panel)" />
-        <Lbl x={350} y={463} size={13} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={VIOLET}>t</tspan>
-          <tspan fill={CYAN}>[0]</tspan>
-          <tspan fill="var(--ink-2)"> = </tspan>
-          <tspan fill={CYAN}>99</tspan>
-        
-            </Lbl>
-        <Cross x={620} y={462} size={19} />
-        <Lbl x={700} y={462} size={12} weight={700} fill={DANGER}>
-          {L.mutationRejected}
-        </Lbl>
-      </motion.g>
+      {/* three value chips stand in a row (stagger 0.25) */}
+      {["10", "20", "30"].map((v, i) => (
+        <Fade key={v} delay={0.25 + i * 0.25} dy={14}>
+          <TupleCell x={380 + i * 92} y={210} value={v} w={84} h={56} size={16} />
+        </Fade>
+      ))}
+
+      {/* clasp + wax-seal Check stamps the band shut */}
+      <Fade delay={1.2}>
+        <rect x={630} y={196} width={26} height={28} rx={6} fill="var(--panel)" stroke={CYAN} strokeWidth={1.6} />
+      </Fade>
+      <Stamp x={643} y={210} delay={1.35} from={1.6}><WaxSeal x={643} y={210} r={15} color={AMBER} /></Stamp>
+      <Stamp x={643} y={210} delay={1.55}><Check x={643} y={210} size={13} color={GREEN} /></Stamp>
+      <Fade delay={1.2}>
+        <Lbl x={480} y={278} size={12.5} weight={600} fill={CYAN}>{L.iceLock}</Lbl>
+      </Fade>
+
+      {/* the mutation attempt — the chip BOUNCES off the sealed band */}
+      <Flight xs={[850, 724, 800, 786]} ys={[210, 210, 210, 210]} times={[0, 0.42, 0.68, 1]} delay={1.9} dur={1.15} hold>
+        <Chip x={0} y={0} label="t[0] = 99" color={DANGER} fontSize={12} h={27} />
+      </Flight>
+      <Stamp x={700} y={172} delay={2.55}><Cross x={700} y={172} size={17} color={DANGER} /></Stamp>
+      <Fade delay={2.75}>
+        <Lbl x={788} y={172} size={12.5} weight={700} fill={DANGER}>{L.mutationRejected}</Lbl>
+      </Fade>
     </motion.g>
   );
 }
 
-/* ---------- Step 2: read by index ---------- */
+/* ---------- Step 2: read by index — writes are rejected ---------- */
 
 function StepRead({ labels: L }: { labels: PyTuplesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s2Hint}
-      </Lbl>
+      <Lbl x={480} y={100} size={14} fill={INK2}>{L.s2Hint}</Lbl>
 
-      <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
-        <FrozenTuple x={330} y={250} items={["10", "20", "30"]} />
-        {/* index rail */}
-        {["10", "20", "30"].map((_, i) => (
-          <text key={i} x={375 + i * 90} y={300} className="svg-lbl" fontSize={12} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
-            {i}
-          </text>
-        ))}
+      {/* the frozen strip + index rail — the group SHAKES on the write attempt */}
+      <Fade delay={0.3} dy={12}>
+        <motion.g animate={{ x: [0, -3, 3, -3, 3, 0] }}
+          transition={{ delay: 2.05, duration: 0.66, times: [0, 0.18, 0.36, 0.54, 0.72, 1], ease: "linear" }}>
+          <TupleStrip x={310} y={216} items={["10", "20", "30"]} w={76} h={58} size={16} glazed />
+          {["0", "1", "2"].map((n, i) => (
+            <Stamp key={n} x={310 + i * 84} y={268} delay={0.55 + i * 0.25}>
+              <Lbl x={310 + i * 84} y={268} size={12.5} weight={700} anchor="middle" fill={CYAN}>{n}</Lbl>
+            </Stamp>
+          ))}
+        </motion.g>
+      </Fade>
+
+      {/* the read: the t[0] query arrow draws, the value pops, a Check stamps */}
+      <Fade delay={0.6} dy={12}>
+        <CodeRow x={150} y={336} w={300} h={52} tx={176} ty={362}>
+          <tspan fill={VIOLET} fontWeight={700}>t</tspan><tspan fill={CYAN} fontWeight={600}>[0]</tspan><tspan fill="var(--ink-3)"> → </tspan>
+        </CodeRow>
+      </Fade>
+      <Stamp x={292} y={362} delay={1.35} from={1.4}>
+        <Lbl x={292} y={362} size={15} weight={800} anchor="middle" fill={GREEN}>10</Lbl>
+      </Stamp>
+      <motion.path d="M 300 332 C 302 302 305 276 308 251" fill="none" stroke={GREEN} strokeWidth={2}
+        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.75, duration: 0.5, ease: "linear" }} />
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.15 }}>
+        {arrowHead(308, 248, -87, GREEN)}
       </motion.g>
+      <motion.rect x={272} y={187} width={76} height={58} rx={8} fill="none" stroke={GREEN} strokeWidth={2.4}
+        initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1, 0] }} transition={{ delay: 1.3, duration: 0.9, times: [0, 0.25, 0.45, 0.75, 1] }} />
+      <Stamp x={472} y={362} delay={1.55}><Check x={472} y={362} size={17} color={GREEN} /></Stamp>
 
-      {/* the read: t[1] → 20 works */}
-      <motion.g initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.8, ...EASE }}>
-        <rect x={200} y={360} width={280} height={46} rx={10} fill="var(--panel)" />
-        <Lbl x={226} y={384} size={13} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={VIOLET}>t</tspan>
-          <tspan fill={CYAN}>[1]</tspan>
-          <tspan fill="var(--ink-2)"> → </tspan>
-          <tspan fill={GREEN}>20</tspan>
-        
-            </Lbl>
-        <Check x={520} y={383} size={18} color={GREEN} />
-        <path d="M 420 300 C 420 330 380 344 344 352" fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="4 4" />
-      </motion.g>
-
-      {/* the write: rejected */}
-      <motion.g initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2, ...EASE }}>
-        <rect x={560} y={360} width={280} height={46} rx={10} fill="var(--panel)" />
-        <Lbl x={586} y={384} size={13} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={VIOLET}>t</tspan>
-          <tspan fill={CYAN}>[1]</tspan>
-          <tspan fill="var(--ink-2)"> = </tspan>
-          <tspan fill={CYAN}>99</tspan>
-        
-            </Lbl>
-        <Cross x={824} y={383} size={18} />
-        <Lbl x={700} y={428} size={12} fill={DANGER}>
-          {L.mutationRejected}
-        </Lbl>
-      </motion.g>
-
-      <Chip x={480} y={470} label={L.readByIndex} color={GREEN} fontSize={11.5} h={27} w={180} />
+      {/* the write attempt: danger row, shock ring, shake, Cross, unchanged */}
+      <Fade delay={1.9} dy={12}>
+        <CodeRow x={560} y={336} w={300} h={52} tx={596} ty={362} stroke={DANGER}>
+          <tspan fill={VIOLET} fontWeight={700}>t</tspan><tspan fill={CYAN} fontWeight={600}>[0]</tspan><tspan fill={INK2}> = </tspan><tspan fill={CYAN} fontWeight={600}>99</tspan>
+        </CodeRow>
+      </Fade>
+      <motion.circle cx={310} cy={216} r={20} fill="none" stroke={DANGER} strokeWidth={2}
+        initial={{ opacity: 0.7, r: 20 }} animate={{ opacity: 0, r: 48 }} transition={{ delay: 2.15, duration: 0.6, ease: "linear" }} />
+      <Stamp x={310} y={162} delay={2.4}><Cross x={310} y={162} size={17} color={DANGER} /></Stamp>
+      <Fade delay={2.6}>
+        <Lbl x={710} y={316} size={12.5} weight={700} fill={DANGER}>{L.mutationRejected}</Lbl>
+      </Fade>
+      <Fade delay={2.9}>
+        <Lbl x={394} y={300} size={12.5} weight={700} fill={GREEN}>{L.staysUnchanged}</Lbl>
+      </Fade>
+      <Fade delay={1.7} dy={10}>
+        <Chip x={300} y={448} label={L.readByIndex} color={GREEN} fontSize={12} h={27} />
+      </Fade>
     </motion.g>
   );
 }
 
-/* ---------- Step 3: packing & unpacking ---------- */
+/* ---------- Step 3: packing and unpacking ---------- */
+
+const PACK_ROWS = [
+  { y: 186, val: "10", name: "x" },
+  { y: 252, val: "20", name: "y" },
+  { y: 318, val: "30", name: "z" },
+];
 
 function StepPack({ labels: L }: { labels: PyTuplesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s3Hint}
-      </Lbl>
+      <Lbl x={480} y={100} size={14} fill={INK2}>{L.s3Hint}</Lbl>
 
-      {/* packing: values fall into one box */}
-      <motion.g initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={140} y={170} width={330} height={280} rx={14} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <Chip x={305} y={200} label={L.packing} color={AMBER} fontSize={12} h={27} w={120} />
-        {[10, 20, 30].map((n, i) => (
-          <motion.g key={n} initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 + i * 0.25, ...EASE }}>
-            <circle cx={230 + i * 76} cy={270} r={20} fill="var(--panel)" stroke={CYAN} strokeWidth={1.8} />
-            <Lbl x={230 + i * 76} y={271} size={13} weight={700} anchor="middle" fill={CYAN}>
-              {n}
-            
-            </Lbl>
-          </motion.g>
+      {/* both directions labeled */}
+      <Fade delay={0.5} dy={-8}><Chip x={300} y={132} label={L.packing} color={AMBER} fontSize={12} h={27} /></Fade>
+      <Fade delay={2.25} dy={-8}><Chip x={660} y={132} label={L.unpacking} color={GREEN} fontSize={12} h={27} /></Fade>
+
+      {/* the packed tuple glows once all three values land */}
+      <Fade delay={2.15}><Aura x={480} y={252} r={104} color={ACC} pulse={false} /></Fade>
+
+      {/* the tuple column: parenthesis walls + empty cells */}
+      <Fade delay={0.35}><TupleColumn ys={PACK_ROWS.map((r) => r.y)} /></Fade>
+
+      {/* packing: arrows draw rightward, values slide onto the cells */}
+      <motion.g initial={{ opacity: 1 }} animate={{ opacity: [1, 1, 0.22] }} transition={{ delay: 2.35, duration: 0.4, times: [0, 0.5, 1] }}>
+        {PACK_ROWS.map((r, i) => (
+          <g key={r.y}>
+            <motion.path d={`M 200 ${r.y} L 362 ${r.y}`} fill="none" stroke={AMBER} strokeWidth={1.8}
+              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.7 + i * 0.15, duration: 0.35, ease: "linear" }} />
+            <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0 + i * 0.15, duration: 0.12 }}>
+              {arrowHead(366, r.y, 0, AMBER)}
+            </motion.g>
+          </g>
         ))}
-        {/* the packed tuple below */}
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.5 }}>
-          <FrozenTuple x={205} y={370} items={["10", "20", "30"]} w={80} />
-        </motion.g>
-        <Lbl x={305} y={436} size={11} anchor="middle" fill="var(--ink-2)">
-          point = 10, 20, 30
-        
-            </Lbl>
       </motion.g>
+      {PACK_ROWS.map((r, i) => (
+        <Flight key={`dot-${r.y}`} xs={[180, 330, 480]} ys={[r.y, r.y, r.y]} times={[0, 0.5, 1]} delay={1.1 + i * 0.25} dur={0.75}>
+          <ValueDot label={r.val} color={CYAN} />
+        </Flight>
+      ))}
+      {PACK_ROWS.map((r, i) => (
+        <Stamp key={`val-${r.y}`} x={480} y={r.y} delay={1.85 + i * 0.25} from={1.5}>
+          <Lbl x={480} y={r.y + 0.5} size={15} weight={700} anchor="middle" fill="var(--stage-ink)">{r.val}</Lbl>
+        </Stamp>
+      ))}
 
-      {/* the flow arrow */}
-      <motion.path d="M 470 310 L 490 310" stroke={ACC} strokeWidth={2.4} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.7, duration: 0.3 }} />
-
-      {/* unpacking: the tuple spreads onto names */}
-      <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.9, ...EASE }}>
-        <rect x={500} y={170} width={330} height={280} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
-        <Chip x={665} y={200} label={L.unpacking} color={GREEN} fontSize={12} h={27} w={120} />
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2, duration: 0.5 }}>
-          <FrozenTuple x={565} y={270} items={["10", "20", "30"]} w={80} />
-        </motion.g>
-        {["x", "y", "z"].map((nm, i) => (
-          <motion.g key={nm} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.6 + i * 0.2, ...EASE }}>
-            <rect x={545 + i * 90} y={330} width={70} height={40} rx={9} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.6} />
-            <Lbl x={580 + i * 90} y={351} size={12.5} weight={700} anchor="middle" fill={VIOLET}>
-              {nm}
-            
-            </Lbl>
-            <path d={`M ${581 + i * 90} ${300} L ${581 + i * 90} ${324}`} stroke={GREEN} strokeWidth={1.6} strokeDasharray="3 4" />
-          </motion.g>
+      {/* unpacking: the arrows REVERSE — names pull value copies off */}
+      <Fade delay={2.3}>
+        {PACK_ROWS.map((r, i) => (
+          <g key={r.y}>
+            <motion.path d={`M 594 ${r.y} L 722 ${r.y}`} fill="none" stroke={GREEN} strokeWidth={1.8}
+              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 2.4 + i * 0.15, duration: 0.3, ease: "linear" }} />
+            <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.66 + i * 0.15, duration: 0.12 }}>
+              {arrowHead(726, r.y, 0, GREEN)}
+            </motion.g>
+          </g>
         ))}
-        <Lbl x={665} y={414} size={11} anchor="middle" fill="var(--ink-2)">
-          x, y, z = point
-        
-            </Lbl>
-      </motion.g>
+      </Fade>
+      {PACK_ROWS.map((r, i) => (
+        <Fade key={`slot-${r.y}`} delay={2.3 + i * 0.12} dy={12}>
+          <NameSlot x={770} y={r.y} name={r.name} placeholder={false} />
+        </Fade>
+      ))}
+      {PACK_ROWS.map((r, i) => (
+        <Flight key={`pull-${r.y}`} xs={[480, 620, 770]} ys={[r.y, r.y, r.y]} times={[0, 0.5, 1]} delay={2.8 + i * 0.15} dur={0.6}>
+          <ValueDot label={r.val} color={GREEN} />
+        </Flight>
+      ))}
+      {PACK_ROWS.map((r, i) => (
+        <Stamp key={`sv-${r.y}`} x={770} y={r.y + 14} delay={3.4 + i * 0.15} from={1.5}>
+          <Lbl x={770} y={r.y + 14} size={14} weight={800} anchor="middle" fill="var(--stage-ink)">{r.val}</Lbl>
+        </Stamp>
+      ))}
+
+      {/* the two one-line truths + verdict */}
+      <Fade delay={2.05}>
+        <CodeT x={280} y={420}>
+          <tspan fill={VIOLET}>point</tspan><tspan fill={INK2}> = </tspan><tspan fill={CYAN}>10, 20, 30</tspan>
+        </CodeT>
+      </Fade>
+      <Fade delay={3.45}>
+        <CodeT x={680} y={420}>
+          <tspan fill={VIOLET}>x, y, z</tspan><tspan fill={INK2}> = </tspan><tspan fill={CYAN}>point</tspan>
+        </CodeT>
+      </Fade>
+      <Stamp x={480} y={420} delay={3.85}><Check x={480} y={420} size={17} color={GREEN} /></Stamp>
     </motion.g>
   );
 }
 
-/* ---------- Step 4: swapping in one line ---------- */
+/* ---------- Step 4: the one-line swap (stepT-driven crossing) ---------- */
 
-function StepSwap({ labels: L }: { labels: PyTuplesLabels }) {
+function StepSwap({ labels: L, stepT }: { labels: PyTuplesLabels; stepT: number }) {
+  const u = clamp01(stepT);
+  const draw = clamp01(u * 1.1);
+  const dotOp = Math.min(clamp01((u - 0.05) * 14), clamp01((0.96 - u) * 14));
+  /* the X-crossing: both dots airborne on one beat, paths mirrored */
+  const x5 = q2(390 + 180 * u);
+  const y5 = q2(292 - 34 * Math.sin(Math.PI * u));
+  const x9 = q2(570 - 180 * u);
+  const y9 = q2(292 + 34 * Math.sin(Math.PI * u));
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s4Hint}
-      </Lbl>
+      <Lbl x={480} y={100} size={14} fill={INK2}>{L.s4Hint}</Lbl>
 
       {/* the one line */}
-      <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={300} y={150} width={360} height={46} rx={10} fill="var(--panel)" />
-        <Lbl x={326} y={174} size={14} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={VIOLET}>a</tspan>
-          <tspan fill="var(--ink-2)">, </tspan>
-          <tspan fill={VIOLET}>b</tspan>
-          <tspan fill="var(--ink-2)"> = </tspan>
-          <tspan fill={VIOLET}>b</tspan>
-          <tspan fill="var(--ink-2)">, </tspan>
-          <tspan fill={VIOLET}>a</tspan>
-        
-            </Lbl>
-      </motion.g>
+      <Fade delay={0.15}>
+        <CodeRow x={370} y={124} w={220} h={40} tx={426} ty={144}>
+          <tspan fill={VIOLET} fontWeight={700}>a</tspan><tspan fill={INK2}>, </tspan><tspan fill={CYAN} fontWeight={700}>b</tspan><tspan fill={INK2}> = </tspan><tspan fill={CYAN} fontWeight={700}>b</tspan><tspan fill={INK2}>, </tspan><tspan fill={VIOLET} fontWeight={700}>a</tspan>
+        </CodeRow>
+      </Fade>
 
-      {/* before boxes */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.4 }}>
-        <rect x={330} y={240} width={130} height={54} rx={10} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
-        <Lbl x={395} y={262} size={12} fill="var(--ink-2)">
-          a
-        </Lbl>
-        <Lbl x={395} y={284} size={16} weight={800} anchor="middle" fill={CYAN}>
-          5
-        
-            </Lbl>
-        <rect x={500} y={240} width={130} height={54} rx={10} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <Lbl x={565} y={262} size={12} fill="var(--ink-2)">
-          b
-        </Lbl>
-        <Lbl x={565} y={284} size={16} weight={800} anchor="middle" fill={AMBER}>
-          9
-        
-            </Lbl>
-      </motion.g>
+      {/* the two slots (tags never move — only the values trade) */}
+      <Fade delay={0.35} dy={14}>
+        <rect x={325} y={258} width={130} height={64} rx={10} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
+        <rect x={355} y={226} width={70} height={26} rx={8} fill="var(--panel)" stroke={CYAN} strokeWidth={1.4} />
+        <Lbl x={390} y={239} size={13} weight={700} anchor="middle" fill={CYAN}>a</Lbl>
+      </Fade>
+      <Fade delay={0.6} dy={14}>
+        <rect x={505} y={258} width={130} height={64} rx={10} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
+        <rect x={535} y={226} width={70} height={26} rx={8} fill="var(--panel)" stroke={AMBER} strokeWidth={1.4} />
+        <Lbl x={570} y={239} size={13} weight={700} anchor="middle" fill={AMBER}>b</Lbl>
+      </Fade>
 
-      {/* the crossing arcs */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1, duration: 0.5 }}>
-        <path d="M 395 306 C 395 380 565 380 565 316" fill="none" stroke={CYAN} strokeWidth={2.4} strokeDasharray="6 5" />
-        <path d="M 565 306 C 565 380 395 380 395 316" fill="none" stroke={AMBER} strokeWidth={2.4} strokeDasharray="6 5" />
-        <path d="M 565 304 L 556 318 L 572 318 Z" fill={AMBER} />
-        <path d="M 395 304 L 386 318 L 402 318 Z" fill={CYAN} />
-      </motion.g>
+      {/* the swap arrows draw as the dots fly (pathLength on stepT) */}
+      <motion.path d="M 390 254 C 430 208 530 208 570 254" fill="none" stroke={VIOLET} strokeWidth={2.2} pathLength={draw} opacity={draw > 0 ? 1 : 0} />
+      <g opacity={clamp01((draw - 0.9) / 0.1)}>{arrowHead(570, 254, 49, VIOLET)}</g>
+      <motion.path d="M 570 326 C 530 372 430 372 390 326" fill="none" stroke={VIOLET} strokeWidth={2.2} pathLength={draw} opacity={draw > 0 ? 1 : 0} />
+      <g opacity={clamp01((draw - 0.9) / 0.1)}>{arrowHead(390, 326, 229, VIOLET)}</g>
 
-      {/* after boxes */}
-      <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6, ...EASE }}>
-        <rect x={330} y={400} width={130} height={54} rx={10} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <Lbl x={395} y={422} size={12} fill="var(--ink-2)">
-          a
-        </Lbl>
-        <Lbl x={395} y={444} size={16} weight={800} anchor="middle" fill={AMBER}>
-          9
-        
-            </Lbl>
-        <rect x={500} y={400} width={130} height={54} rx={10} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
-        <Lbl x={565} y={422} size={12} fill="var(--ink-2)">
-          b
-        </Lbl>
-        <Lbl x={565} y={444} size={16} weight={800} anchor="middle" fill={CYAN}>
-          5
-        
-            </Lbl>
-      </motion.g>
+      {/* two dots launch together and CROSS mid-air (X, one beat) */}
+      <g opacity={dotOp} transform={`translate(${x5} ${y5})`}><ValueDot label="5" color={CYAN} /></g>
+      <g opacity={dotOp} transform={`translate(${x9} ${y9})`}><ValueDot label="9" color={AMBER} /></g>
 
-      {/* the intermediate tuple note */}
-      <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2, ...EASE }}>
-        <Note x={700} y={340} w={190} title={L.swapChip} lines={["b, a → (9, 5)", "then unpack"]} color={VIOLET} />
-      </motion.g>
+      {/* the boxes trade values (deterministic stepT gate) */}
+      <SwapValue x={390} y={292} u={u} out="5" outColor={CYAN} inc="9" inColor={AMBER} />
+      <SwapValue x={570} y={292} u={u} out="9" outColor={AMBER} inc="5" inColor={CYAN} />
+      {u >= 0.97 ? (
+        <motion.g key="verdict" initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.25, ease: CURVE.standard }} style={{ transformOrigin: "480px 200px" }}>
+          <Check x={480} y={200} size={17} color={GREEN} />
+        </motion.g>
+      ) : null}
+      <Fade delay={0.4} dy={10}>
+        <Chip x={480} y={470} label={L.swapChip} color={ACC} fontSize={12} h={27} />
+      </Fade>
     </motion.g>
   );
 }
@@ -327,92 +319,76 @@ function StepSwap({ labels: L }: { labels: PyTuplesLabels }) {
 function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s5Hint}
-      </Lbl>
+      <Lbl x={480} y={100} size={14} fill={INK2}>{L.s5Hint}</Lbl>
 
-      {/* the code — data-dw-code (Q3.5 contract); each Arabic literal is a
-          CodeTspan island: the ", " between two RTL runs would otherwise
-          resolve RTL (UAX#9 N1) and display the tuple in reversed order */}
-      <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={240} y={150} width={480} height={46} rx={10} fill="var(--panel)" />
-        <g data-dw-code="true">
-        <Lbl x={266} y={174} size={13.5} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={VIOLET}>distances</tspan>
-          <tspan fill="var(--ink-2)">{`{`}</tspan>
-          <tspan fill={CYAN}>(</tspan>
+      {/* the dict literal — Q3.5 data-dw-code + CodeTspan LTR islands */}
+      <Fade delay={0.15}>
+        <CodeRow x={250} y={124} w={460} h={40} tx={270} ty={144} size={13.5}>
+          <tspan fill={VIOLET}>distances</tspan><tspan fill={INK2}>{" = {"}</tspan><tspan fill={CYAN}>(</tspan>
           <CodeTspan text={PY_TUPLES_SCENE_T1} fill={GREEN} />, <CodeTspan text={PY_TUPLES_SCENE_T2} fill={GREEN} />
-          <tspan fill={CYAN}>)</tspan>
-          <tspan fill="var(--ink-2)">: </tspan>
-          <tspan fill={CYAN}>79</tspan>
-          <tspan fill="var(--ink-2)">{`}`}</tspan>
-        
-            </Lbl>
+          <tspan fill={CYAN}>)</tspan><tspan fill={INK2}>: </tspan><tspan fill={CYAN}>79</tspan><tspan fill={INK2}>{"}"}</tspan>
+        </CodeRow>
+      </Fade>
+
+      {/* the hash gate + the wax stamp that fires as the tuple crosses */}
+      <Fade delay={0.5}>
+        <rect x={444} y={210} width={96} height={60} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
+        <Lbl x={492} y={244} size={12.5} weight={800} anchor="middle" fill={AMBER}>hash()</Lbl>
+      </Fade>
+      <motion.rect x={444} y={210} width={96} height={60} rx={12} fill="none" stroke={AMBER} strokeWidth={3}
+        initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1, 0] }} transition={{ delay: 1.5, duration: 0.55, times: [0, 0.2, 0.45, 0.75, 1] }} />
+      <Stamp x={492} y={210} delay={1.6} from={1.6}><WaxSeal x={492} y={210} r={14} color={AMBER} /></Stamp>
+
+      {/* the tuple chip flies through the gate and docks into the drawer */}
+      <Flight xs={[0, 150, 250, 308]} ys={[0, 0, 0, 0]} times={[0, 0.35, 0.62, 1]} delay={0.9} dur={1.5}>
+        <g transform="translate(0 240)">
+          <TupleStrip x={150} y={0} items={PY_TUPLES_SCENE_T3} w={108} gap={6} h={48} size={13.5} />
         </g>
-      </motion.g>
+      </Flight>
+      <Fade delay={0.4}>
+        <Lbl x={207} y={296} size={12.5} fill={INK2}>{L.frozen} ✓</Lbl>
+      </Fade>
 
-      {/* the frozen key entering the hash gate */}
-      <motion.g initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6, ...EASE }}>
-        <FrozenTuple x={200} y={300} items={PY_TUPLES_SCENE_T3} w={110} />
-        <Lbl x={255} y={356} size={12} fill="var(--ink-2)">
-          {L.frozen} ✓
-        </Lbl>
-      </motion.g>
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.5 }}>
-        <path d="M 430 300 L 500 300" stroke={ACC} strokeWidth={2.4} />
-        {/* the hash gate */}
-        <rect x={504} y={266} width={90} height={68} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <Lbl x={549} y={292} size={12} weight={800} anchor="middle" fill={AMBER}>
-          hash()
-        
-            </Lbl>
-        <Lbl x={549} y={314} size={12} anchor="middle" fill="var(--ink-2)">
-          {L.hashable}
-        
-            </Lbl>
-        <path d="M 598 300 L 660 300" stroke={GREEN} strokeWidth={2.4} />
-      </motion.g>
-
-      {/* the dictionary drawer keyed by the tuple */}
-      <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.4, ...EASE }}>
-        <rect x={664} y={264} width={210} height={72} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
-        <rect x={680} y={250} width={178} height={24} rx={7} fill={VIOLET} />
-        {/* tuple key — order is the concept: CodeTspan islands keep
-            جدة before مكة under the LTR code contract (Q3.5) */}
+      {/* the dict drawer receives the key */}
+      <Fade delay={0.6} dx={24}>
+        <rect x={640} y={212} width={224} height={76} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
+      </Fade>
+      <Stamp x={752} y={211} delay={2.5} from={1.4}>
+        <rect x={656} y={198} width={192} height={26} rx={8} fill={VIOLET} />
         <g data-dw-code="true">
-        <Lbl x={769} y={263} size={12} weight={700} anchor="middle" fill="var(--card)">
-          (<CodeTspan text={PY_TUPLES_SCENE_T4} />, <CodeTspan text={PY_TUPLES_SCENE_T5} />)
-        
-            </Lbl>
+          <Lbl x={752} y={211} size={12} weight={700} anchor="middle" fill="var(--card)">
+            (<CodeTspan text={PY_TUPLES_SCENE_T4} />, <CodeTspan text={PY_TUPLES_SCENE_T5} />)
+          </Lbl>
         </g>
-        <Lbl x={769} y={304} size={17} weight={800} anchor="middle" fill={GREEN}>
-          79 km
-        
-            </Lbl>
-      </motion.g>
+      </Stamp>
+      <Stamp x={752} y={262} delay={2.75} from={1.4}>
+        <Lbl x={752} y={262} size={17} weight={800} anchor="middle" fill={GREEN}>79 km</Lbl>
+      </Stamp>
+      <Stamp x={752} y={172} delay={2.95}><Check x={752} y={172} size={16} color={GREEN} /></Stamp>
 
-      {/* the contrast: a list key would fail */}
-      <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.9, ...EASE }}>
-        <rect x={240} y={400} width={480} height={44} rx={10} fill="var(--panel)" opacity={0.7} />
-        {/* code row + CodeTspan islands (UAX#9 N1, Q3.5 contract) */}
-        <g data-dw-code="true">
-        <Lbl x={310} y={423} size={12.5} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={VIOLET}>distances</tspan>
-          <tspan fill="var(--ink-2)">{`{`}</tspan>
-          <tspan fill={CYAN}>[</tspan>
+      {/* the list chip tries the gate — REJECTED (Cross + bounce) */}
+      <Flight xs={[330, 470, 490, 540, 590]} ys={[354, 300, 284, 320, 352]} times={[0, 0.3, 0.5, 0.72, 1]} delay={2.85} dur={1.15} hold>
+        <Chip x={0} y={0} label="list" color={DANGER} fontSize={12} h={27} />
+      </Flight>
+      <Stamp x={490} y={288} delay={3.6}><Cross x={490} y={288} size={17} color={DANGER} /></Stamp>
+      <Fade delay={3.8}>
+        <Lbl x={600} y={310} size={12.5} weight={700} fill={DANGER}>unhashable</Lbl>
+      </Fade>
+
+      {/* the list attempt row + footer verdicts */}
+      <Fade delay={2.2}>
+        <CodeRow x={250} y={372} w={460} h={44} tx={270} ty={394} size={12.5} stroke={DANGER}>
+          <tspan fill={VIOLET}>distances</tspan><tspan fill={INK2}>{" = {"}</tspan><tspan fill={CYAN}>[</tspan>
           <CodeTspan text={PY_TUPLES_SCENE_T6} fill={GREEN} />, <CodeTspan text={PY_TUPLES_SCENE_T7} fill={GREEN} />
-          <tspan fill={CYAN}>]</tspan>
-          <tspan fill="var(--ink-2)">: …{`}`}</tspan>
-        
-            </Lbl>
-        </g>
-        <Cross x={700} y={422} size={17} />
-        <Lbl x={770} y={422} size={12} fill={DANGER}>
-          list ✗ unhashable
-        </Lbl>
-      </motion.g>
-
-      <Chip x={330} y={478} label={L.dictKeyChip} color={GREEN} fontSize={11} h={26} w={150} />
+          <tspan fill={CYAN}>]</tspan><tspan fill={INK2}>: …{"}"}</tspan>
+        </CodeRow>
+      </Fade>
+      <Fade delay={2.35} dy={10}>
+        <Chip x={330} y={466} label={L.dictKeyChip} color={GREEN} fontSize={12} h={27} />
+      </Fade>
+      <Fade delay={3.95}>
+        <Lbl x={620} y={466} size={13} weight={700} fill={GREEN}>{L.hashable}</Lbl>
+      </Fade>
     </motion.g>
   );
 }

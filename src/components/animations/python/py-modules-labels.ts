@@ -13,13 +13,20 @@ export interface PyModulesLabels {
   moduleChip: string;
   wholeModule: string;
   namespaced: string;
+  namespaceShelf: string;
+  pullOut: string;
   directName: string;
   aliasChip: string;
+  othersStay: string;
   mainGuard: string;
   directRun: string;
+  runsMain: string;
   imported: string;
+  skipped: string;
+  staysShut: string;
   packageChip: string;
   initFile: string;
+  importPath: string;
 }
 
 export const PY_MODULES_SCENE_LABELS: Record<"ar" | "en", PyModulesLabels> = {
@@ -34,13 +41,20 @@ export const PY_MODULES_SCENE_LABELS: Record<"ar" | "en", PyModulesLabels> = {
     moduleChip: "mytools",
     wholeModule: "الوحدة كاملة",
     namespaced: "الأسماء تحت سقف الوحدة",
+    namespaceShelf: "رفّ مساحة الاسم",
+    pullOut: "تُسحَب أداة من الوحدة",
     directName: "الاسم مباشرة",
     aliasChip: "لقّب",
+    othersStay: "البقية تبقى داخل الوحدة",
     mainGuard: "حارس __main__",
     directRun: "تشغيل مباشر",
+    runsMain: "كتلة التشغيل تعمل",
     imported: "استيراد",
+    skipped: "مُتخطَّى",
+    staysShut: "الباب يبقى مغلقاً",
     packageChip: "shop/",
     initFile: "__init__.py",
+    importPath: "مسار الاستيراد",
   },
   en: {
     title: "Modules in Python",
@@ -53,12 +67,19 @@ export const PY_MODULES_SCENE_LABELS: Record<"ar" | "en", PyModulesLabels> = {
     moduleChip: "mytools",
     wholeModule: "the whole module",
     namespaced: "names under the module roof",
+    namespaceShelf: "the namespace shelf",
+    pullOut: "a tool pulled from the module",
     directName: "the name directly",
     aliasChip: "alias",
+    othersStay: "the rest stay inside the module",
     mainGuard: "the __main__ guard",
     directRun: "run directly",
+    runsMain: "the launch block runs",
     imported: "imported",
+    skipped: "skipped",
+    staysShut: "the door stays shut",
     packageChip: "shop/",
     initFile: "__init__.py",
+    importPath: "the import path",
   },
 };

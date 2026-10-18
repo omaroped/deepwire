@@ -1,12 +1,20 @@
 "use client";
 
 /* ============================================================
-   Py-exceptions guided scene (960×540)
-   1. the error halts everything — uncaught ValueError, traceback
-   2. the try / except net — the acrobat falls and is caught
-   3. catch the specific type — the four common exceptions
-   4. else and finally — success path + always-exit path
-   5. raise broadcasts your error — the deliberate throw
+   Py-exceptions guided scene (960×540) — DWG PY-14 · EXCEPTIONS
+   The through-line: an error is a ball you either catch or die by.
+   1. uncaught — the timeline runs to the boom, the error ball falls
+      with NO net, the stage dims, the traceback types itself out
+   2. the try/except net (stepT-driven) — the net draws itself first,
+      the ball falls into it, the weave stretches on the catch, the
+      except row flashes and the program continues
+   3. catch the specific type — the four common exceptions as rows;
+      a ValueError dot flies in, the other rows dim, the matching
+      row snaps + Check
+   4. else and finally — two lanes: success → else, error → except;
+      BOTH lanes converge into finally, which flashes on each pass
+   5. raise — the code hurls its own error along a high arc; it
+      lands, broadcasts rings, and the handler above receives it
    ============================================================ */
 
 import React from "react";
@@ -15,17 +23,11 @@ import { Scene, Lbl, Chip, Note, Check, Cross } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { PyExceptionsLabels } from "./py-exceptions-labels";
 import { PY_EXCEPTIONS_SCENE_X1, PY_EXCEPTIONS_SCENE_X2, PY_EXCEPTIONS_SCENE_X3 } from "./py-exceptions-scene-texts";
+import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, win, bez, Pop, Fade, ErrorDot, TypedDot, NetGlyph, LaneBlock, ArrowHead, FlashRect, Ripple, TypeLine } from "./py-exceptions-kit";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
-const ACC = "var(--mod-python)";
-const CYAN = "var(--net-cyan)";
-const GREEN = "var(--net-green)";
-const AMBER = "var(--net-amber)";
-const VIOLET = "var(--net-violet)";
-const DANGER = "var(--danger)";
-
-export function PyExceptionsScene({ step, labels }: GuidedSceneProps<PyExceptionsLabels>) {
+export function PyExceptionsScene({ step, stepT = 0, labels }: GuidedSceneProps<PyExceptionsLabels>) {
   const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-14 · EXCEPTIONS" accentVar={ACC}>
@@ -33,7 +35,7 @@ export function PyExceptionsScene({ step, labels }: GuidedSceneProps<PyException
         {L.title}
       </Lbl>
       {step === 0 ? <StepHalt labels={L} /> : null}
-      {step === 1 ? <StepNet labels={L} /> : null}
+      {step === 1 ? <StepNet labels={L} stepT={stepT} /> : null}
       {step === 2 ? <StepTypes labels={L} /> : null}
       {step === 3 ? <StepElseFinally labels={L} /> : null}
       {step === 4 ? <StepRaise labels={L} /> : null}
@@ -51,20 +53,10 @@ function StepHalt({ labels: L }: { labels: PyExceptionsLabels }) {
       </Lbl>
 
       {/* the program timeline — alive then dead */}
-      <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
+      <Fade delay={0.25} y={14}>
         <rect x={150} y={170} width={660} height={120} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        {/* the running line — draws exactly to the boom marker at x=480:
-            (480−180)/(790−180) of the span, so the drawn stop and the
-            marker sit on the same point (geometric consistency) */}
         <motion.line x1={180} y1={216} x2={790} y2={216} stroke={GREEN} strokeWidth={3} strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: (480 - 180) / (790 - 180) }} transition={{ delay: 0.6, duration: 1.2, ease: "linear" }} />
-        {/* the boom marker */}
-        <motion.g initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.8, duration: 0.25 }} style={{ transformOrigin: "480px 216px" }}>
-          <circle cx={480} cy={216} r={17} fill={DANGER} opacity={0.18} />
-          <Cross x={480} y={216} size={18} />
-        </motion.g>
-        {/* the dead remainder — dashed grey */}
         <line x1={480} y1={216} x2={790} y2={216} stroke="var(--ink-3)" strokeWidth={2} strokeDasharray="3 7" opacity={0.5} />
-        {/* steps */}
         {[
           { x: 240, t: "start", ok: true },
           { x: 360, t: "load", ok: true },
@@ -79,33 +71,59 @@ function StepHalt({ labels: L }: { labels: PyExceptionsLabels }) {
             </Lbl>
           </motion.g>
         ))}
+      </Fade>
+
+      {/* the boom marker */}
+      <Pop x={480} y={216} delay={1.8}>
+        <circle cx={480} cy={216} r={17} fill={DANGER} opacity={0.18} />
+        <Cross x={480} y={216} size={18} />
+      </Pop>
+
+      {/* the falling error ball — no net below */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 1, 0], x: [480, 470, 478, 470, 470], y: [232, 320, 400, 452, 452] }}
+        transition={{ delay: 1.9, duration: 0.9, times: [0, 0.3, 0.65, 0.95, 1], ease: "easeIn", opacity: { delay: 1.9, duration: 0.9, times: [0, 0.08, 0.9, 0.98, 1] } }}>
+        <ErrorDot />
       </motion.g>
 
-      {/* the traceback card */}
-      <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.2, ...EASE }}>
-        <rect x={250} y={330} width={460} height={150} rx={12} fill="var(--card)" stroke={DANGER} strokeWidth={2} />
-        <Lbl x={300} y={358} size={11.5} weight={700} fill={DANGER} anchor="start">
-          {L.traceback}
+      {/* the stage dims — everything halts */}
+      <motion.rect x={40} y={120} width={880} height={380} fill="var(--stage-bg)"
+        initial={{ opacity: 0 }} animate={{ opacity: 0.45 }} transition={{ delay: 2.75, duration: 0.4 }} />
+
+      {/* impact + the verdict */}
+      <Ripple x={470} y={452} delay={2.8} />
+      <Fade delay={2.95}>
+        <Lbl x={560} y={452} size={12} weight={700} fill={DANGER}>
+          {L.noNet}
         </Lbl>
-        <Lbl x={300} y={386} size={11.5} anchor="start" fill="var(--ink-2)">
-          ValueError: invalid literal for int()
-        
-            </Lbl>
-        <Lbl x={300} y={412} size={11} anchor="start" fill="var(--ink-2)">
-          Program stopped — no net to catch it
-        
-            </Lbl>
-        <Cross x={660} y={398} size={18} />
-      </motion.g>
+      </Fade>
 
-      <Chip x={480} y={506} label={L.haltEverything} color={DANGER} fontSize={11} h={26} w={200} />
+      {/* the traceback card types itself out (above the dim) */}
+      <Fade delay={2.9} y={16}>
+        <rect x={250} y={330} width={460} height={150} rx={12} fill="var(--card)" stroke={DANGER} strokeWidth={2} />
+        <TypeLine id="tb-1" x={300} y={362} text={L.traceback} w={190} delay={3.1} size={12.5} />
+        <TypeLine id="tb-2" x={300} y={392} text="ValueError: invalid literal for int()" w={310} delay={3.5} size={12.5} />
+        <TypeLine id="tb-3" x={300} y={422} text={L.noNet} w={300} delay={3.9} size={12} />
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 4.3, duration: 0.25 }}>
+          <Cross x={660} y={398} size={18} />
+        </motion.g>
+      </Fade>
+
+      <Fade delay={4.4}>
+        <Chip x={480} y={506} label={L.haltEverything} color={DANGER} fontSize={11.5} h={26} w={200} />
+      </Fade>
     </motion.g>
   );
 }
 
-/* ---------- Step 2: the try / except net ---------- */
+/* ---------- Step 2: the try / except net (stepT-driven) ---------- */
 
-function StepNet({ labels: L }: { labels: PyExceptionsLabels }) {
+function StepNet({ labels: L, stepT }: { labels: PyExceptionsLabels; stepT: number }) {
+  const u = clamp01(stepT);
+  const draw = win(u, 0.05, 0.25);
+  const stretch = 1 + 0.22 * Math.sin(Math.min(1, win(u, 0.55, 0.18)) * Math.PI);
+  const fall = win(u, 0.3, 0.25);
+  const [bx, by] = bez([340, 336], [340, 380], [340, 415], fall);
+  const ballOn = win(u, 0.28, 0.06);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
@@ -113,122 +131,113 @@ function StepNet({ labels: L }: { labels: PyExceptionsLabels }) {
       </Lbl>
 
       {/* the code */}
-      <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={270} y={150} width={420} height={100} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        <Lbl x={300} y={182} size={13} anchor="start" fill="var(--stage-ink)">
+      <Fade delay={0.2} y={-8}>
+        <rect x={270} y={136} width={420} height={84} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+        <Lbl x={300} y={162} size={13} anchor="start" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={AMBER}>try</tspan>
           <tspan fill="var(--ink-2)">:</tspan>
           <tspan fill={CYAN}>  n = int(</tspan>
           <tspan fill={GREEN}>&quot;&quot;</tspan>
           <tspan fill={CYAN}>)</tspan>
-        
-            </Lbl>
-        <Lbl x={300} y={218} size={13} anchor="start" fill="var(--stage-ink)">
+        </Lbl>
+        <Lbl x={300} y={196} size={13} anchor="start" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={AMBER}>except</tspan>
           <tspan fill={VIOLET}> ValueError</tspan>
           <tspan fill="var(--ink-2)">:</tspan>
           <tspan fill={CYAN}>  n = 0</tspan>
-        
-            </Lbl>
-      </motion.g>
+        </Lbl>
+        {/* the except row flashes green once the catch lands */}
+        <rect x={286} y={182} width={392} height={26} rx={6} fill={GREEN} opacity={0.16 * win(u, 0.62, 0.1)} />
+      </Fade>
 
-      {/* the acrobat scene: the error ball falls into the net */}
-      <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, ...EASE }}>
-        <rect x={150} y={280} width={660} height={200} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        {/* the trapeze (the try swing) */}
+      {/* the arena */}
+      <Fade delay={0.4} y={14}>
+        <rect x={150} y={250} width={660} height={230} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
         <line x1={300} y1={300} x2={380} y2={300} stroke="var(--ink-3)" strokeWidth={2.4} />
         <line x1={340} y1={300} x2={340} y2={330} stroke="var(--ink-3)" strokeWidth={1.6} />
-        {/* the falling error ball */}
-        <motion.g initial={{ y: 0, opacity: 0 }} animate={{ y: [0, 96], opacity: [0, 1, 1] }} transition={{ delay: 1.0, duration: 1.1, times: [0, 0.2, 1], ease: "easeIn" }}>
-          <circle cx={340} cy={336} r={15} fill={DANGER} />
-          <Lbl x={340} y={337} size={12} weight={800} anchor="middle" fill="var(--card)">
-            Err
-          
-            </Lbl>
-        </motion.g>
-        {/* the net — catches at the bottom of the fall */}
-        <motion.path
-          d="M 270 452 C 300 432 380 432 410 452"
-          fill="none"
-          stroke={GREEN}
-          strokeWidth={3}
-          strokeDasharray="7 5"
-          initial={{ opacity: 0.4 }}
-          animate={{ opacity: [0.4, 1, 0.4] }}
-          transition={{ delay: 1.9, duration: 0.8 }}
-        />
-        {[
-          [285, 442],
-          [315, 436],
-          [345, 435],
-          [375, 438],
-          [398, 445],
-        ].map(([nx, ny], i) => (
-          <line key={i} x1={270} y1={452} x2={nx} y2={ny} stroke={GREEN} strokeWidth={1} opacity={0.5} />
-        ))}
-        <Lbl x={340} y={478} size={12} fill={GREEN}>
-          {L.theNet} · except
+      </Fade>
+
+      {/* the net draws itself, then stretches on the catch (stepT) */}
+      <NetGlyph x={270} w={140} draw={draw} s={stretch} />
+      <Lbl x={340} y={478} size={12} fill={GREEN}>
+        {L.theNet} · except
+      </Lbl>
+      <Lbl x={262} y={420} size={12} weight={700} anchor="end" fill={GREEN} opacity={win(u, 0.58, 0.1)}>
+        {L.caught}
+      </Lbl>
+
+      {/* the falling error ball — pure function of stepT */}
+      <g opacity={ballOn}>
+        <g transform={`translate(${bx} ${by})`}>
+          <ErrorDot />
+        </g>
+      </g>
+
+      {/* the recovered program line */}
+      <g opacity={win(u, 0.75, 0.12)}>
+        <rect x={520} y={330} width={250} height={104} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
+        <Lbl x={645} y={358} size={12.5} fill={GREEN}>
+          n = 0
         </Lbl>
-        {/* the recovered program line on the right */}
-        <motion.g initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 2.4, ...EASE }}>
-          <rect x={520} y={330} width={250} height={104} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
-          <Lbl x={645} y={356} size={11} fill={GREEN}>
-            n = 0
-          </Lbl>
-          <Check x={645} y={384} size={18} color={GREEN} />
-          <Lbl x={645} y={410} size={12} fill={GREEN}>
-            {L.programContinues}
-          </Lbl>
-        </motion.g>
-      </motion.g>
+        <Check x={645} y={386} size={18} color={GREEN} />
+        <Lbl x={645} y={414} size={12} fill={GREEN}>
+          {L.programContinues}
+        </Lbl>
+      </g>
     </motion.g>
   );
 }
 
 /* ---------- Step 3: catch the specific type ---------- */
 
+const TYPES = [
+  { y: 190, name: "ValueError", when: 'int("")', c: DANGER },
+  { y: 270, name: "KeyError", when: 'user["x"]', c: AMBER },
+  { y: 350, name: "IndexError", when: "lst[99]", c: VIOLET },
+  { y: 430, name: "FileNotFoundError", when: 'open("x")', c: CYAN },
+];
+
 function StepTypes({ labels: L }: { labels: PyExceptionsLabels }) {
-  const types = [
-    { y: 190, name: "ValueError", when: 'int("")', c: DANGER },
-    { y: 270, name: "KeyError", when: 'user["x"]', c: AMBER },
-    { y: 350, name: "IndexError", when: "lst[99]", c: VIOLET },
-    { y: 430, name: "FileNotFoundError", when: 'open("x")', c: CYAN },
-  ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
         {L.s3Hint}
       </Lbl>
 
-      {types.map((t, i) => (
+      {TYPES.map((t, i) => (
         <motion.g key={t.name} initial={{ opacity: 0, x: i % 2 === 0 ? -18 : 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25 + i * 0.22, ...EASE }}>
-          <rect x={220} y={t.y - 28} width={520} height={60} rx={12} fill="var(--card)" stroke={t.c} strokeWidth={2} />
-          {/* the exception nameplate */}
-          <rect x={240} y={t.y - 16} width={190} height={34} rx={8} fill={t.c} opacity={0.12} />
-          <Lbl x={335} y={t.y + 2} size={12.5} weight={800} anchor="middle" fill={t.c}>
-            {t.name}
-          
+          <motion.g animate={{ opacity: i === 0 ? 1 : [1, 1, 0.45, 0.45] }} transition={{ delay: 1.6, duration: 0.5, times: [0, 0.3, 0.7, 1] }}>
+            <rect x={220} y={t.y - 28} width={520} height={60} rx={12} fill="var(--card)" stroke={t.c} strokeWidth={2} />
+            <rect x={240} y={t.y - 16} width={190} height={34} rx={8} fill={t.c} opacity={0.12} />
+            <Lbl x={335} y={t.y + 2} size={12.5} weight={800} fill={t.c}>
+              {t.name}
             </Lbl>
-          {/* the trigger */}
-          <Lbl x={470} y={t.y + 2} size={11.5} anchor="start" fill="var(--ink-2)">
-            {t.when}
-          
+            <Lbl x={470} y={t.y + 2} size={12} anchor="start" fill="var(--ink-2)">
+              {t.when}
             </Lbl>
-          {/* the except clause — the FULL valid class name, no split,
-              no ellipsis: exactly what a learner may copy into Python */}
-          <Lbl x={724} y={t.y + 2} size={14} anchor="end" fill={t.c}>
-            except {t.name}:
-          
+            <Lbl x={724} y={t.y + 2} size={14} anchor="end" fill={t.c}>
+              {`except ${t.name}:`}
             </Lbl>
+          </motion.g>
         </motion.g>
       ))}
+
+      {/* the ValueError dot flies to its matching row — parks just above it */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 1], x: [150, 250, 335, 335], y: [112, 126, 144, 144] }}
+        transition={{ delay: 1.7, duration: 0.9, times: [0, 0.35, 0.9, 1], ease: "linear", opacity: { delay: 1.7, duration: 0.2 } }}>
+        <TypedDot w={112} label="ValueError" />
+      </motion.g>
+      <FlashRect x={240} y={174} w={190} h={34} color={DANGER} delay={2.6} dur={0.7} hold />
+      <Pop x={452} y={190} delay={2.7}>
+        <Check x={452} y={190} size={16} color={GREEN} />
+      </Pop>
 
       <Chip x={790} y={150} label={L.specificType} color={ACC} fontSize={12} h={24} w={140} />
     </motion.g>
   );
 }
 
-/* ---------- Step 4: else and finally ---------- */
+/* ---------- Step 4: else and finally — two lanes, one rail ---------- */
 
 function StepElseFinally({ labels: L }: { labels: PyExceptionsLabels }) {
   return (
@@ -237,72 +246,62 @@ function StepElseFinally({ labels: L }: { labels: PyExceptionsLabels }) {
         {L.s4Hint}
       </Lbl>
 
-      {/* the structure diagram */}
-      <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
-        {/* try block */}
-        <rect x={170} y={170} width={200} height={130} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={2.2} />
-        <Chip x={270} y={198} label="try:" color={AMBER} fontSize={12} h={28} w={100} />
-        <Lbl x={270} y={240} size={11} anchor="middle" fill="var(--ink-2)">
-          n = int(input())
-        
-            </Lbl>
-        <Lbl x={270} y={266} size={12} anchor="middle" fill="var(--ink-2)">
-          risky work
-        
-            </Lbl>
+      {/* the try block */}
+      <Fade delay={0.25}>
+        <LaneBlock x={170} y={170} w={200} h={130} chip="try:" color={AMBER} row="n = int(input())" caption={L.riskyWork} />
+      </Fade>
 
-        {/* success arrow → else */}
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.5 }}>
-          <path d="M 376 210 C 420 210 430 210 470 210" fill="none" stroke={GREEN} strokeWidth={2.2} />
-          <path d="M 482 210 L 468 203 L 468 217 Z" fill={GREEN} />
-          <Lbl x={428} y={190} size={12} fill={GREEN}>
-            success ✓
-          </Lbl>
-        </motion.g>
-        {/* the else block */}
-        <motion.g initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2, ...EASE }}>
-          <rect x={490} y={170} width={180} height={130} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
-          <Chip x={580} y={198} label={`${L.elseChip}:`} color={GREEN} fontSize={12} h={28} w={90} />
-          <Lbl x={580} y={240} size={11} anchor="middle" fill="var(--ink-2)">
-            runs when no error
-          
-            </Lbl>
-        </motion.g>
-
-        {/* error arrow → except */}
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.5 }}>
-          <path d="M 376 290 C 420 310 440 330 480 346" fill="none" stroke={DANGER} strokeWidth={2.2} strokeDasharray="6 4" />
-          <path d="M 492 352 L 476 348 L 484 336 Z" fill={DANGER} />
-          <Lbl x={430} y={322} size={12} fill={DANGER}>
-            error ✗
-          </Lbl>
-        </motion.g>
-        {/* the except block */}
-        <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6, ...EASE }}>
-          <rect x={490} y={340} width={180} height={110} rx={12} fill="var(--card)" stroke={DANGER} strokeWidth={2.2} />
-          <Chip x={580} y={366} label="except:" color={DANGER} fontSize={12} h={28} w={100} />
-          <Lbl x={580} y={404} size={11} anchor="middle" fill="var(--ink-2)">
-            handles the error
-          
-            </Lbl>
-        </motion.g>
+      {/* the success lane → else */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.5 }}>
+        <path d="M 376 210 C 420 210 430 210 466 210" fill="none" stroke={GREEN} strokeWidth={2.2} />
+        <ArrowHead x={478} y={210} color={GREEN} />
+        <Lbl x={428} y={190} size={12} fill={GREEN}>
+          {L.successLane}
+        </Lbl>
+      </motion.g>
+      <motion.g initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2, ...EASE }}>
+        <LaneBlock x={490} y={170} w={180} h={130} chip={`${L.elseChip}:`} color={GREEN} caption={L.elseRuns} />
       </motion.g>
 
-      {/* the finally rail — under everything */}
-      <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.0, ...EASE }}>
-        <rect x={170} y={470} width={500} height={44} rx={10} fill={ACC} opacity={0.1} />
-        <rect x={170} y={470} width={500} height={44} rx={10} fill="none" stroke={ACC} strokeWidth={2.2} />
-        <Chip x={250} y={492} label={`${L.finallyChip}:`} color={ACC} fontSize={12} h={28} w={110} />
-        <Lbl x={470} y={493} size={11.5} anchor="middle" fill="var(--ink-2)">
-          always runs — close(), cleanup
-        
-            </Lbl>
-        {/* the always-arrows into finally: from try and from except */}
-        <path d="M 270 304 L 270 466" stroke={ACC} strokeWidth={1.4} strokeDasharray="3 5" opacity={0.6} />
-        <path d="M 580 456 L 580 466 L 670 466 L 670 492" stroke={ACC} strokeWidth={1.4} strokeDasharray="3 5" opacity={0.6} fill="none" />
+      {/* the error lane → except */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.5 }}>
+        <path d="M 376 290 C 420 310 440 330 476 348" fill="none" stroke={DANGER} strokeWidth={2.2} strokeDasharray="6 4" />
+        <ArrowHead x={486} y={352} rot={28} color={DANGER} />
+        <Lbl x={430} y={322} size={12} fill={DANGER}>
+          {L.errorLane}
+        </Lbl>
+      </motion.g>
+      <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6, ...EASE }}>
+        <LaneBlock x={490} y={340} w={180} h={110} chip="except:" color={DANGER} caption={L.exceptHandles} />
       </motion.g>
 
-      <Note x={710} y={420} w={190} title={L.finallyChip} lines={["success or error —", "always runs"]} color={ACC} />
+      {/* the finally rail — under everything, on both paths */}
+      <Fade delay={2.0} y={16}>
+        <rect x={170} y={458} width={500} height={40} rx={10} fill={ACC} opacity={0.1} />
+        <rect x={170} y={458} width={500} height={40} rx={10} fill="none" stroke={ACC} strokeWidth={2.2} />
+        <Chip x={250} y={478} label={`${L.finallyChip}:`} color={ACC} fontSize={12} h={28} w={110} />
+        <Lbl x={470} y={479} size={12} fill="var(--ink-2)">
+          {L.alwaysRuns}
+        </Lbl>
+        <path d="M 270 304 L 270 454" stroke={ACC} strokeWidth={1.4} strokeDasharray="3 5" opacity={0.6} fill="none" />
+      </Fade>
+
+      {/* the two convergence dots — both lanes end in finally */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [270, 520, 580, 580], y: [235, 235, 300, 452] }}
+        transition={{ delay: 2.4, duration: 1.2, times: [0, 0.35, 0.6, 1], ease: "linear", opacity: { delay: 2.4, duration: 1.2, times: [0, 0.08, 0.9, 1] } }}>
+        <circle r={6} fill={GREEN} className="dw-glow-python" />
+      </motion.g>
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [270, 480, 580, 580], y: [285, 350, 400, 452] }}
+        transition={{ delay: 2.7, duration: 1.2, times: [0, 0.35, 0.65, 1], ease: "linear", opacity: { delay: 2.7, duration: 1.2, times: [0, 0.08, 0.9, 1] } }}>
+        <circle r={6} fill={DANGER} className="dw-glow-python" />
+      </motion.g>
+      {/* finally flashes on each pass */}
+      <FlashRect x={176} y={462} w={488} h={32} color={ACC} delay={3.5} dur={0.4} peak={0.2} />
+      <FlashRect x={176} y={462} w={488} h={32} color={ACC} delay={3.85} dur={0.4} peak={0.2} />
+
+      <Fade delay={2.3}>
+        <Note x={710} y={420} w={190} title={L.finallyChip} lines={[L.alwaysRuns]} color={ACC} />
+      </Fade>
     </motion.g>
   );
 }
@@ -317,85 +316,70 @@ function StepRaise({ labels: L }: { labels: PyExceptionsLabels }) {
       </Lbl>
 
       {/* the function code */}
-      <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={230} y={150} width={500} height={120} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        <Lbl x={260} y={182} size={12.5} anchor="start" fill="var(--stage-ink)">
+      <Fade delay={0.2} y={-8}>
+        <rect x={230} y={136} width={500} height={120} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+        <Lbl x={260} y={168} size={12.5} anchor="start" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={AMBER}>def</tspan>
           <tspan fill={CYAN}> set_age</tspan>
           <tspan fill="var(--ink-2)">(</tspan>
           <tspan fill={VIOLET}>age</tspan>
           <tspan fill="var(--ink-2)">):</tspan>
-        
-            </Lbl>
-        <Lbl x={292} y={212} size={12.5} anchor="start" fill="var(--stage-ink)">
+        </Lbl>
+        <Lbl x={292} y={198} size={12.5} anchor="start" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={AMBER}>if</tspan>
           <tspan fill={VIOLET}> age</tspan>
           <tspan fill="var(--ink-2)"> &lt; 0:</tspan>
-        
-            </Lbl>
-        <motion.rect x={310} y={226} width={330} height={32} rx={8} fill={DANGER} initial={{ opacity: 0 }} animate={{ opacity: 0.14 }} transition={{ delay: 1.2, duration: 0.5 }} />
-        {/* code row (Q3.5 data-dw-code exemption) */}
+        </Lbl>
+        <motion.rect x={310} y={212} width={330} height={32} rx={8} fill={DANGER} initial={{ opacity: 0 }} animate={{ opacity: 0.14 }} transition={{ delay: 1.1, duration: 0.5 }} />
         <g data-dw-code="true">
-        <Lbl x={324} y={243} size={12.5} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={DANGER}>raise</tspan>
-          <tspan fill={VIOLET}> ValueError(</tspan>
-          <tspan fill={GREEN}>{PY_EXCEPTIONS_SCENE_X1}</tspan>
-          <tspan fill={VIOLET}>)</tspan>
-        
-            </Lbl>
+          <Lbl x={324} y={229} size={12.5} anchor="start" fill="var(--stage-ink)">
+            <tspan fill={DANGER}>raise</tspan>
+            <tspan fill={VIOLET}> ValueError(</tspan>
+            <tspan fill={GREEN}>{PY_EXCEPTIONS_SCENE_X1}</tspan>
+            <tspan fill={VIOLET}>)</tspan>
+          </Lbl>
         </g>
-      </motion.g>
+      </Fade>
 
-      {/* the broadcast tower scene */}
-      <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, ...EASE }}>
+      {/* the broadcast scene */}
+      <Fade delay={0.6} y={16}>
         <rect x={150} y={300} width={660} height={190} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        {/* the call site */}
         <rect x={190} y={330} width={190} height={60} rx={10} fill="var(--panel)" stroke={CYAN} strokeWidth={1.8} />
-        <Lbl x={285} y={364} size={12.5} weight={700} anchor="middle" fill={CYAN}>
+        <Lbl x={285} y={364} size={12.5} weight={700} fill={CYAN}>
           set_age(-5)
-        
-            </Lbl>
-        {/* the raise beam */}
-        <motion.path
-          d="M 390 360 L 520 360"
-          stroke={DANGER}
-          strokeWidth={2.6}
-          strokeDasharray="8 5"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ delay: 1.5, duration: 0.7 }}
-        />
-        <motion.path d="M 534 360 L 518 352 L 518 368 Z" fill={DANGER} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2, duration: 0.2 }} />
-        <Chip x={462} y={326} label={L.raiseChip} color={DANGER} fontSize={11.5} h={26} w={100} />
-        {/* the broadcast rings */}
-        {[0, 1, 2].map((i) => (
-          <motion.circle
-            key={i}
-            cx={560}
-            cy={360}
-            r={14 + i * 14}
-            fill="none"
-            stroke={DANGER}
-            strokeWidth={1.6}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: [0, 0.7, 0] }}
-            transition={{ delay: 2.3 + i * 0.18, duration: 0.9 }}
-          />
-        ))}
-        <circle cx={560} cy={360} r={9} fill={DANGER} />
-        {/* the received error above */}
-        <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.8, ...EASE }}>
-          <rect x={610} y={330} width={180} height={60} rx={10} fill="var(--card)" stroke={DANGER} strokeWidth={2} />
-          <Lbl x={700} y={352} size={12} weight={700} anchor="middle" fill={DANGER}>
-            {L.valueError}
-          
-            </Lbl>
-          <Lbl x={700} y={374} size={12} anchor="middle" fill="var(--ink-2)">
-            {PY_EXCEPTIONS_SCENE_X2}</Lbl>
-        </motion.g>
-        <Lbl x={480} y={452} size={11.5} fill="var(--ink-2)">
-          {L.yourError} {PY_EXCEPTIONS_SCENE_X3}</Lbl>
+        </Lbl>
+      </Fade>
+
+      {/* the deliberate throw — a high arc */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 1, 0], x: [390, 434, 478, 519, 560], y: [360, 318, 303, 314, 352] }}
+        transition={{ delay: 1.4, duration: 1.1, times: [0, 0.25, 0.5, 0.75, 1], ease: "linear", opacity: { delay: 1.4, duration: 1.1, times: [0, 0.06, 0.85, 0.97, 1] } }}>
+        <ErrorDot />
       </motion.g>
+      <Chip x={440} y={400} label={L.raiseChip} color={DANGER} fontSize={11.5} h={26} w={100} />
+
+      {/* the broadcast rings + the received error */}
+      {[0, 1, 2].map((i) => (
+        <motion.circle key={i} cx={560} cy={360} r={14 + i * 14} fill="none" stroke={DANGER} strokeWidth={1.6}
+          initial={{ opacity: 0 }} animate={{ opacity: [0, 0.7, 0] }} transition={{ delay: 2.55 + i * 0.18, duration: 0.9 }} />
+      ))}
+      <Ripple x={560} y={352} delay={2.5} />
+      <Fade delay={2.8} y={-10}>
+        <Lbl x={700} y={316} size={12} weight={700} fill={DANGER}>
+          {L.handler}
+        </Lbl>
+        <rect x={610} y={330} width={180} height={60} rx={10} fill="var(--card)" stroke={DANGER} strokeWidth={2} />
+        <Lbl x={700} y={352} size={12} weight={700} fill={DANGER}>
+          {L.valueError}
+        </Lbl>
+        <Lbl x={700} y={374} size={12} fill="var(--ink-2)">
+          {PY_EXCEPTIONS_SCENE_X2}
+        </Lbl>
+      </Fade>
+      <Fade delay={3.1}>
+        <Lbl x={480} y={452} size={12} fill="var(--ink-2)">
+          {L.yourError} {PY_EXCEPTIONS_SCENE_X3}
+        </Lbl>
+      </Fade>
     </motion.g>
   );
 }

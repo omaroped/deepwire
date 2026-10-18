@@ -12,6 +12,7 @@ export interface PyTuplesLabels {
   frozen: string;
   iceLock: string;
   mutationRejected: string;
+  staysUnchanged: string;
   readByIndex: string;
   packing: string;
   unpacking: string;
@@ -31,6 +32,7 @@ export const PY_TUPLES_SCENE_LABELS: Record<"ar" | "en", PyTuplesLabels> = {
     frozen: "مجمّد",
     iceLock: "قفل جليدي",
     mutationRejected: "TypeError!",
+    staysUnchanged: "بقي كما هو",
     readByIndex: "القراءة بالفهرس",
     packing: "تعبئة",
     unpacking: "تفريغ",
@@ -48,6 +50,7 @@ export const PY_TUPLES_SCENE_LABELS: Record<"ar" | "en", PyTuplesLabels> = {
     frozen: "frozen",
     iceLock: "the ice lock",
     mutationRejected: "TypeError!",
+    staysUnchanged: "stays unchanged",
     readByIndex: "read by index",
     packing: "packing",
     unpacking: "unpacking",

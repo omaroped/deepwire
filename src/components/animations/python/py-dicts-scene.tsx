@@ -1,58 +1,35 @@
 "use client";
 
 /* ============================================================
-   Py-dicts guided scene (960×540)
-   1. a label on every drawer — the labeled cabinet
-   2. the direct jump — user["city"] leaps to its drawer (vs list scan)
-   3. fetching without crashing — .get() with a fallback
-   4. pairs in insertion order — the queue stamp on each pair
-   5. a dict born in one line — the comprehension cabinet
+   Py-dicts guided scene (960×540) — DWG PY-08 · DICTS
+   The through-line: a dict is a cabinet of labeled drawers.
+   1. the cabinet assembles — the frame draws itself, labeled
+      drawers slide in, each key plate STAMPS onto its drawer
+   2. the split-stage race — left: a scanner sweeps a list
+      cell by cell to find "city"; right: the key chip flies
+      STRAIGHT to its drawer in one beat — the jump wins
+   3. .get() fallback — the key queries a MISSING drawer
+      (danger-dashed); the fallback value pops from the side
+      pocket and fills the answer slot — no crash
+   4. insertion order (stepT-driven): pairs insert one by one,
+      queue stamps 1,2,3 land per drawer, then print(user)
+      highlights its rows in the SAME order
+   5. a comprehension cabinet — the code line sweeps its glow,
+      drawers pop as it executes, final cabinet Aura
    ============================================================ */
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, Note, Check, Cross, useMeasuredTextWidth } from "../shared";
-import { CodeTspan } from "../scene-text";
+import { Scene, Lbl, Chip, Check, Cross, Aura, useMeasuredTextWidth } from "../shared";
+import { CodeTspan, useMeasuredWidths } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyDictsLabels } from "./py-dicts-labels";
 import { PY_DICTS_SCENE_T1, PY_DICTS_SCENE_T2, PY_DICTS_SCENE_T3, PY_DICTS_SCENE_X4, PY_DICTS_SCENE_T5, PY_DICTS_SCENE_X6, PY_DICTS_SCENE_T7, PY_DICTS_SCENE_T8, PY_DICTS_SCENE_T9, PY_DICTS_SCENE_T10, PY_DICTS_SCENE_T11 } from "./py-dicts-scene-texts";
+import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, lerp, win, flyerAt, Pop, Fade, CodePanel, ScanCell, Drawer, MissingSlot, SlotDashed, KeyChip, StampBadge } from "./py-dicts-kit";
 
-import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
-const ACC = "var(--mod-python)";
-const CYAN = "var(--net-cyan)";
-const GREEN = "var(--net-green)";
-const AMBER = "var(--net-amber)";
-const VIOLET = "var(--net-violet)";
-const DANGER = "var(--danger)";
-
-/* a labeled drawer */
-function Drawer({ x, y, k, v, hot, w = 250 }: { x: number; y: number; k: string; v: string; hot?: boolean; w?: number }) {
-  /* Key plate MEASURED (no char-count guess) */
-  const [measured, measureEl] = useMeasuredTextWidth(k, 11.5, 700, true);
-  const plateW = measured != null ? Math.max(60, measured + 22) : 60;
-  return (
-    <g>
-      <rect x={x} y={y} width={w} height={58} rx={10} fill={hot ? ACC : "var(--card)"} opacity={hot ? 0.14 : 1} />
-      <rect x={x} y={y} width={w} height={58} rx={10} fill="none" stroke={hot ? ACC : "var(--ink-3)"} strokeWidth={hot ? 2.4 : 1.8} />
-      {/* the key label plate above the value */}
-      <rect x={x + 14} y={y - 14} width={plateW} height={28} rx={8} fill={VIOLET} />
-      <Lbl x={x + 14 + plateW / 2} y={y + 0.5} size={11.5} weight={700} anchor="middle" fill="var(--card)">
-        {k}
-      
-            </Lbl>
-      {measureEl}
-      <Lbl x={x + w / 2 + 10} y={y + 34} size={14} weight={600} anchor="middle" fill={hot ? ACC : "var(--ink-2)"}>
-        {v}
-      
-            </Lbl>
-      {/* the drawer handle */}
-      <line x1={x + w - 26} y1={y + 29} x2={x + w - 10} y2={y + 29} stroke="var(--ink-3)" strokeWidth={2.6} strokeLinecap="round" />
-    </g>
-  );
-}
-
-export function PyDictsScene({ step, labels }: GuidedSceneProps<PyDictsLabels>) {
+export function PyDictsScene({ step, stepT = 0, labels }: GuidedSceneProps<PyDictsLabels>) {
   const L = labels;
   return (
     <Scene title={L.title} dwg="DWG PY-08 · DICTS" accentVar={ACC}>
@@ -62,13 +39,15 @@ export function PyDictsScene({ step, labels }: GuidedSceneProps<PyDictsLabels>) 
       {step === 0 ? <StepCabinet labels={L} /> : null}
       {step === 1 ? <StepJump labels={L} /> : null}
       {step === 2 ? <StepGet labels={L} /> : null}
-      {step === 3 ? <StepOrder labels={L} /> : null}
+      {step === 3 ? <StepOrder labels={L} stepT={stepT} /> : null}
       {step === 4 ? <StepComprehension labels={L} /> : null}
     </Scene>
   );
 }
 
-/* ---------- Step 1: a label on every drawer ---------- */
+/* ---------- Step 1: the labeled cabinet assembles ---------- */
+
+const CAB_Y = [222, 302, 382];
 
 function StepCabinet({ labels: L }: { labels: PyDictsLabels }) {
   return (
@@ -76,203 +55,287 @@ function StepCabinet({ labels: L }: { labels: PyDictsLabels }) {
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
         {L.s1Hint}
       </Lbl>
-
-      {/* the code — data-dw-code: Python source is LTR (contract);
-          each Arabic literal is a CodeTspan island so the ": " separator
-          between two RTL runs cannot flip key/value order (UAX#9 N1) */}
-      <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={250} y={146} width={460} height={46} rx={10} fill="var(--panel)" />
-        <g data-dw-code="true">
-        <Lbl x={276} y={170} size={13} anchor="start" fill="var(--stage-ink)">
+      <Fade delay={0.25} y={-8}>
+        <CodePanel x={300} y={146} w={420} h={44} />
+        <text x={326} y={168} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>user</tspan>
-          <tspan fill="var(--ink-2)"> = {`{`}</tspan>
+          <tspan fill="var(--ink-2)"> = {"{"}</tspan>
           <CodeTspan text={PY_DICTS_SCENE_T1} fill={GREEN} />
           <tspan fill="var(--ink-2)">: </tspan>
           <CodeTspan text={PY_DICTS_SCENE_T2} fill={CYAN} />
-          <tspan fill="var(--ink-2)">, …{`}`}</tspan>
-        
-            </Lbl>
-        </g>
-      </motion.g>
-
-      {/* the cabinet */}
+          <tspan fill="var(--ink-2)">, …{"}"}</tspan>
+        </text>
+      </Fade>
+      {/* the cabinet frame draws itself first */}
+      <motion.rect x={318} y={200} width={294} height={268} rx={14} fill="var(--panel)" stroke={ACC} strokeWidth={2}
+        initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }}
+        transition={{ delay: 0.35, duration: 0.8, ease: "linear", opacity: { delay: 0.35, duration: 0.3 } }} />
       {PY_DICTS_SCENE_T3.map((d, i) => (
-        <motion.g key={d.k} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 + i * 0.25, ...EASE }}>
-          <Drawer x={330} y={d.y} k={d.k} v={d.v} hot={i === 0} />
+        <motion.g key={d.k} initial={{ opacity: 0, x: -22 }} animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.9 + i * 0.25, duration: 0.5, ease: CURVE.standard }}>
+          <Drawer x={340} y={CAB_Y[i]} w={250} k={d.k} v={d.v} hot={i === 0} platePop={1.25 + i * 0.25} />
         </motion.g>
       ))}
-
-      <Chip x={790} y={280} label={L.pairs} color={VIOLET} fontSize={11} h={26} w={160} />
-      <Lbl x={790} y={316} size={12} fill="var(--ink-2)">
-        {L.key} → {L.value}
-      </Lbl>
+      <Pop x={612} y={200} delay={2.6}>
+        <Check x={612} y={200} size={16} color={GREEN} />
+      </Pop>
+      <Fade delay={1.0}>
+        <Chip x={790} y={250} label={L.pairs} color={VIOLET} fontSize={12} h={27} />
+      </Fade>
+      <Fade delay={1.25}>
+        <Lbl x={790} y={290} size={12.5} fill="var(--ink-2)">
+          {L.key} → {L.value}
+        </Lbl>
+      </Fade>
     </motion.g>
   );
 }
 
-/* ---------- Step 2: the direct jump ---------- */
+/* ---------- Step 2: the split-stage race — scan vs jump ---------- */
+
+const RACE_Y = [240, 318, 396];
+const SCAN_T = [1.0, 1.69, 2.43, 3.07]; /* scanner arrivals (linear) */
 
 function StepJump({ labels: L }: { labels: PyDictsLabels }) {
+  const [kw, kwEl] = useMeasuredTextWidth(PY_DICTS_SCENE_X4, 12, 700, true);
+  const chipW = (kw ?? 70) + 26;
+  const cells = [PY_DICTS_SCENE_T1, PY_DICTS_SCENE_T7, PY_DICTS_SCENE_T11, PY_DICTS_SCENE_T10];
+  const cx = [126, 212, 298, 384];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
         {L.s2Hint}
       </Lbl>
-
-      {/* the request — code row (data-dw-code exemption) */}
-      <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={300} y={150} width={360} height={46} rx={10} fill="var(--panel)" />
-        <g data-dw-code="true">
-        <Lbl x={326} y={174} size={13.5} anchor="start" fill="var(--stage-ink)">
+      <Fade delay={0.25} y={-8}>
+        <CodePanel x={360} y={146} w={240} h={44} />
+        <text x={386} y={168} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>user</tspan>
-          <tspan fill={CYAN}>{PY_DICTS_SCENE_X4}</tspan>
-        
-            </Lbl>
-        </g>
-      </motion.g>
+          <CodeTspan text={PY_DICTS_SCENE_X4} fill={CYAN} />
+        </text>
+      </Fade>
+      <Fade delay={0.9}>
+        <Lbl x={300} y={170} size={12} fill={GREEN}>{L.hashJump}</Lbl>
+      </Fade>
+      <Fade delay={0.3}>
+        <line x1={480} y1={214} x2={480} y2={452} stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="5 6" opacity={0.55} />
+        <Lbl x={200} y={216} size={13} weight={700} fill={CYAN}>list</Lbl>
+        <Lbl x={720} y={210} size={13} weight={700} fill={GREEN}>dict</Lbl>
+      </Fade>
 
-      {/* the cabinet — only "المدينة" highlighted */}
+      {/* LEFT — the list: a scanner sweeps cell by cell (4 sweeps, linear) */}
+      {cells.map((c, i) => (
+        <Fade key={c} delay={0.5 + i * 0.1} y={12}>
+          <ScanCell x={cx[i] - 38} y={250} label={c} />
+        </Fade>
+      ))}
+      <motion.rect x={82} y={242} width={88} height={72} rx={10} fill="none" stroke={AMBER} strokeWidth={2.4}
+        initial={{ opacity: 0 }} animate={{ opacity: 1, x: [0, 86, 172, 258] }}
+        transition={{ delay: 1.0, duration: 2.3, times: [0, 0.3, 0.62, 0.9], ease: "linear", opacity: { delay: 1.0, duration: 0.2 } }} />
+      {[0, 1, 2].map((i) => (
+        <motion.rect key={`miss-${i}`} x={cx[i] - 38} y={250} width={76} height={56} rx={10} fill={AMBER}
+          initial={{ opacity: 0 }} animate={{ opacity: [0, 0.16, 0] }} transition={{ delay: SCAN_T[i], duration: 0.5, times: [0, 0.35, 1] }} />
+      ))}
+      <motion.rect x={346} y={250} width={76} height={56} rx={10} fill={GREEN}
+        initial={{ opacity: 0 }} animate={{ opacity: [0, 0.16, 0.16] }} transition={{ delay: 3.07, duration: 0.5, times: [0, 0.35, 1] }} />
+      <Pop x={388} y={226} delay={3.35}>
+        <Check x={388} y={226} size={15} color={GREEN} />
+      </Pop>
+      <Fade delay={0.5}>
+        <Lbl x={257} y={336} size={12} fill="var(--ink-2)">4 scans</Lbl>
+      </Fade>
+
+      {/* RIGHT — the dict: the key chip flies STRAIGHT to its drawer */}
       {PY_DICTS_SCENE_T5.map((d, i) => (
-        <motion.g key={d.k} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 + i * 0.2, ...EASE }}>
-          <Drawer x={420} y={d.y} k={d.k} v={d.v} hot={d.hot} w={240} />
+        <motion.g key={d.k} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + i * 0.18, duration: 0.4 }}>
+          <Drawer x={580} y={RACE_Y[i]} w={260} k={d.k} v={d.v} hot={d.hot} />
         </motion.g>
       ))}
-
-      {/* the direct jump arc (green) vs the linear scan ghost (struck) */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.5 }}>
-        <path d="M 390 173 C 300 200 300 300 408 336" fill="none" stroke={GREEN} strokeWidth={2.6} />
-        <path d="M 420 340 L 402 336 L 412 322 Z" fill={GREEN} />
-        <Lbl x={296} y={256} size={12} fill={GREEN}>
-          {L.hashJump}
-        </Lbl>
+      <motion.path d="M 400 208 L 507 263 L 615 318" fill="none" stroke={GREEN} strokeWidth={2} opacity={0.7}
+        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.0, duration: 0.6, ease: "linear" }} />
+      <motion.g initial={{ opacity: 0, x: 400, y: 208 }} animate={{ opacity: [0, 1, 1, 0], x: [400, 507, 615], y: [208, 263, 318] }}
+        transition={{ delay: 1.0, duration: 0.85, times: [0, 0.5, 1], ease: "linear", opacity: { delay: 1.0, duration: 0.85, times: [0, 0.08, 0.9, 1] } }}>
+        <KeyChip w={chipW} label={PY_DICTS_SCENE_X4} color={GREEN} />
       </motion.g>
-
-      {/* the contrast: a linear scan that isn't needed */}
-      <motion.g initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.4, ...EASE }}>
-        <Note x={690} y={210} w={210} title={L.directJump} lines={["list: scan n items", "dict: 1 jump — O(1)"]} color={GREEN} />
-        <Check x={795} y={330} size={19} color={GREEN} />
-      </motion.g>
+      <motion.rect x={580} y={318} width={260} height={58} rx={10} fill={GREEN}
+        initial={{ opacity: 0 }} animate={{ opacity: [0, 0.15, 0] }} transition={{ delay: 1.78, duration: 0.6, times: [0, 0.3, 1] }} />
+      <Pop x={866} y={318} delay={1.95}>
+        <Check x={866} y={318} size={15} color={GREEN} />
+      </Pop>
+      <Fade delay={2.3} y={8}>
+        <Chip x={720} y={478} label={L.directJump} color={GREEN} fontSize={12} h={27} />
+      </Fade>
+      {kwEl}
     </motion.g>
   );
 }
 
-/* ---------- Step 3: fetching without crashing ---------- */
+/* ---------- Step 3: .get() — the fallback from the side pocket ---------- */
+
+const GET_Y = [212, 282, 352];
 
 function StepGet({ labels: L }: { labels: PyDictsLabels }) {
+  const [qw, qwEl] = useMeasuredTextWidth(PY_DICTS_SCENE_X6, 12, 700, true);
+  const chipW = (qw ?? 74) + 26;
+  const phone = PY_DICTS_SCENE_T7.slice(1, -1);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
         {L.s3Hint}
       </Lbl>
-
-      {/* two attempts side by side */}
-      {/* the risky [] access — KeyError */}
-      <motion.g initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={120} y={180} width={380} height={240} rx={14} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} />
-        <rect x={140} y={210} width={340} height={44} rx={9} fill="var(--panel)" />
-        <g data-dw-code="true">
-        <Lbl x={290} y={233} size={12.5} anchor="start" fill="var(--stage-ink)">
-          <tspan fill={VIOLET}>user</tspan>
-          <tspan fill={CYAN}>{PY_DICTS_SCENE_X6}</tspan>
-        
-            </Lbl>
-        </g>
-        <motion.g initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.9, duration: 0.25 }} style={{ transformOrigin: "290px 320px" }}>
-          <Cross x={290} y={320} size={24} />
-          <Lbl x={290} y={364} size={13} weight={800} anchor="middle" fill={DANGER}>
-            KeyError
-          
-            </Lbl>
-        </motion.g>
-        <Lbl x={290} y={400} size={12} fill={DANGER}>
-          ✗ crash
-        </Lbl>
-      </motion.g>
-
-      {/* the safe .get() — fallback */}
-      <motion.g initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.55, ...EASE }}>
-        <rect x={540} y={180} width={380} height={240} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
-        <rect x={560} y={210} width={340} height={44} rx={9} fill="var(--panel)" />
-        <g data-dw-code="true">
-        <Lbl x={730} y={233} size={12.5} anchor="start" fill="var(--stage-ink)">
+      <Fade delay={0.25} y={-8}>
+        <CodePanel x={280} y={146} w={400} h={44} />
+        <text x={306} y={168} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>user</tspan>
           <tspan fill={CYAN}>.get(</tspan>
           <CodeTspan text={PY_DICTS_SCENE_T7} fill={GREEN} />
           <tspan fill={CYAN}>, </tspan>
           <CodeTspan text={'"—"'} fill={GREEN} />
           <tspan fill={CYAN}>)</tspan>
-        
-            </Lbl>
-        </g>
-        <motion.g initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.2, duration: 0.3 }} style={{ transformOrigin: "730px 320px" }}>
-          <Check x={730} y={320} size={24} color={GREEN} />
-          <Lbl x={730} y={364} size={14} weight={800} anchor="middle" fill={GREEN}>
-            &quot;—&quot;
-          
-            </Lbl>
+        </text>
+      </Fade>
+      {PY_DICTS_SCENE_T3.map((d, i) => (
+        <motion.g key={d.k} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 + i * 0.25, duration: 0.4 }}>
+          <Drawer x={560} y={GET_Y[i]} w={280} h={52} k={d.k} v={d.v} />
         </motion.g>
-        <Lbl x={730} y={400} size={12} fill={GREEN}>
-          {L.getSafe} · {L.notFound}
-        </Lbl>
+      ))}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.4 }}>
+        <MissingSlot x={560} y={422} w={280} h={52} k={phone} />
       </motion.g>
+      {/* the side pocket (the safe-get fallback lives here) */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.4 }}>
+        <rect x={430} y={340} width={110} height={84} rx={10} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1.6} />
+        <line x1={540} y1={356} x2={540} y2={408} stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="4 4" />
+        <Lbl x={485} y={364} size={12} weight={700} fill="var(--ink-2)">{L.getSafe}</Lbl>
+      </motion.g>
+      {/* the query takes the long way round to the MISSING drawer */}
+      <motion.path d="M 300 208 L 400 240 L 400 448 L 700 448" fill="none" stroke={CYAN} strokeWidth={1.8} opacity={0.5}
+        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.3, duration: 1.2, ease: "linear" }} />
+      <motion.g initial={{ opacity: 0, x: 300, y: 208 }} animate={{ opacity: [0, 1, 1, 0], x: [300, 400, 400, 700], y: [208, 240, 448, 448] }}
+        transition={{ delay: 1.3, duration: 1.3, times: [0, 0.25, 0.6, 1], ease: "linear", opacity: { delay: 1.3, duration: 1.3, times: [0, 0.06, 0.93, 1] } }}>
+        <KeyChip w={chipW} label={PY_DICTS_SCENE_X6} color={CYAN} />
+      </motion.g>
+      {/* the miss: danger flash + Cross on the missing drawer */}
+      <motion.rect x={560} y={422} width={280} height={52} rx={10} fill={DANGER}
+        initial={{ opacity: 0 }} animate={{ opacity: [0, 0.14, 0] }} transition={{ delay: 2.55, duration: 0.5, times: [0, 0.35, 1] }} />
+      <Pop x={854} y={448} delay={2.65}>
+        <Cross x={854} y={448} size={14} />
+      </Pop>
+      {/* the fallback pops from the side pocket and fills the answer slot */}
+      <motion.g initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: [0, 1, 1, 0], scale: [0.5, 1, 1, 1] }}
+        transition={{ delay: 2.8, duration: 0.5, times: [0, 0.2, 0.7, 1] }} style={{ transformOrigin: "485px 396px" }}>
+        <g transform="translate(485 396)">
+          <KeyChip w={56} label={'"—"'} color={GREEN} />
+        </g>
+      </motion.g>
+      <motion.g initial={{ opacity: 0, x: 485, y: 396 }} animate={{ opacity: [0, 0, 1, 1], x: [485, 485, 620, 700], y: [396, 396, 448, 448] }}
+        transition={{ delay: 3.2, duration: 0.6, times: [0, 0.1, 0.55, 1], ease: "linear", opacity: { delay: 3.2, duration: 0.2 } }}>
+        <KeyChip w={56} label={'"—"'} color={GREEN} />
+      </motion.g>
+      <Pop x={790} y={448} delay={3.85}>
+        <Check x={790} y={448} size={15} color={GREEN} />
+      </Pop>
+      <Fade delay={2.8}>
+        <Chip x={240} y={472} label={L.notFound} color={DANGER} fontSize={12} h={27} />
+      </Fade>
+      <Fade delay={3.9}>
+        <Chip x={480} y={472} label={L.noCrash} color={GREEN} fontSize={12} h={27} />
+      </Fade>
+      {qwEl}
     </motion.g>
   );
 }
 
-/* ---------- Step 4: pairs in insertion order ---------- */
+/* ---------- Step 4: insertion order (stepT-driven) ---------- */
 
-function StepOrder({ labels: L }: { labels: PyDictsLabels }) {
-  /* three pairs, each stamped with its arrival number */
+const ORDER_Y = [210, 288, 366];
+const ORDER_ORIGIN: Array<[number, number]> = [[340, 208], [435, 208], [530, 208]];
+
+function StepOrder({ labels: L, stepT }: { labels: PyDictsLabels; stepT: number }) {
+  const u = clamp01(stepT);
   const pairs = PY_DICTS_SCENE_T8;
+  const keys = [PY_DICTS_SCENE_T9, PY_DICTS_SCENE_T10, PY_DICTS_SCENE_T11];
+  const [widths, wEl] = useMeasuredWidths(keys, 12, 700, true);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
         {L.s4Hint}
       </Lbl>
-
-      {/* the code: insertion order visible in the literal —
-          code row (exemption) + CodeTspan islands (UAX#9 N1) */}
-      <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={220} y={146} width={520} height={46} rx={10} fill="var(--panel)" />
-        <g data-dw-code="true">
-        <Lbl x={246} y={170} size={12.5} anchor="start" fill="var(--stage-ink)">
+      <Fade delay={0.25} y={-8}>
+        <CodePanel x={220} y={146} w={520} h={44} />
+        <text x={246} y={168} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>user</tspan>
-          <tspan fill="var(--ink-2)"> = {`{`} </tspan>
+          <tspan fill="var(--ink-2)"> = {"{"}</tspan>
           <CodeTspan text={PY_DICTS_SCENE_T9} fill={GREEN} />
           <tspan fill="var(--ink-2)">: …, </tspan>
           <CodeTspan text={PY_DICTS_SCENE_T10} fill={GREEN} />
           <tspan fill="var(--ink-2)">: …, </tspan>
           <CodeTspan text={PY_DICTS_SCENE_T11} fill={GREEN} />
-          <tspan fill="var(--ink-2)">: … {`}`}</tspan>
-        
-            </Lbl>
+          <tspan fill="var(--ink-2)">: … {"}"}</tspan>
+        </text>
+      </Fade>
+      <Fade delay={0.4}>
+        {ORDER_Y.map((y) => (
+          <SlotDashed key={y} x={110} y={y} />
+        ))}
+      </Fade>
+      {/* every frame a pure function of stepT: pair k flies, drawer k fills, stamp k lands */}
+      {pairs.map((p, i) => {
+        const y = ORDER_Y[i];
+        const op = win(u, i * 0.25 + 0.1, 0.08);
+        const st = win(u, i * 0.25 + 0.16, 0.08);
+        const fl = flyerAt(u, i);
+        const fx = lerp(ORDER_ORIGIN[i][0], 165, fl.f);
+        const fy = lerp(ORDER_ORIGIN[i][1], y, fl.f);
+        return (
+          <g key={p.k}>
+            <g opacity={op} transform={`translate(${-18 * (1 - op)} 0)`}>
+              <Drawer x={110} y={y} w={280} k={p.k} v={p.v} />
+            </g>
+            <g opacity={st} transform={`translate(415 ${y + 29}) scale(${0.5 + 0.5 * st})`}>
+              <StampBadge x={0} y={0} n={p.n} />
+            </g>
+            {fl.op > 0 ? (
+              <g opacity={fl.op} transform={`translate(${fx} ${fy})`}>
+                <KeyChip w={(widths[i] ?? 90) + 26} label={keys[i]} color={GREEN} />
+              </g>
+            ) : null}
+          </g>
+        );
+      })}
+      {/* print(user) — the rows highlight in the SAME order */}
+      <Fade delay={0.55} y={10}>
+        <rect x={520} y={196} width={360} height={162} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} />
+        <text x={546} y={222} className="svg-lbl" fontSize={13} fontWeight={700} dominantBaseline="middle" fill={AMBER} data-dw-code="true">
+          print(user)
+        </text>
+        {pairs.map((p, i) => {
+          const vis = win(u, 0.78 + i * 0.07, 0.05);
+          return (
+            <g key={`row-${i}`}>
+              <rect x={536} y={245 + i * 34} width={328} height={26} rx={6} fill={GREEN} opacity={0.14 * vis} />
+              <text x={550} y={258 + i * 34} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true" opacity={0.35 + 0.65 * vis}>
+                <CodeTspan text={keys[i]} fill={GREEN} />
+                <tspan fill="var(--ink-2)">: </tspan>
+                <CodeTspan text={p.v} fill={CYAN} />
+              </text>
+            </g>
+          );
+        })}
+        <g opacity={win(u, 0.86, 0.06)}>
+          <Check x={858} y={210} size={15} color={GREEN} />
         </g>
-      </motion.g>
-
-      {/* the ordered cabinet with arrival stamps */}
-      {pairs.map((p, i) => (
-        <motion.g key={p.k} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 + i * 0.28, ...EASE }}>
-          <Drawer x={350} y={230 + i * 84} k={p.k} v={p.v} w={260} />
-          {/* the arrival stamp */}
-          <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.85 + i * 0.28, duration: 0.3 }} style={{ transformOrigin: `${660}px ${259 + i * 84}px` }}>
-            <circle cx={660} cy={259 + i * 84} r={15} fill={AMBER} opacity={0.85} />
-            <Lbl x={660} y={260 + i * 84} size={13} weight={800} anchor="middle" fill="var(--card)">
-              {p.n}
-            
-            </Lbl>
-            <Lbl x={660} y={290 + i * 84} size={12} fill={AMBER}>
-              arrived
-            </Lbl>
-          </motion.g>
-        </motion.g>
-      ))}
-
-      <Chip x={480} y={496} label={L.insertionOrder} color={AMBER} fontSize={11.5} h={26} w={230} />
+      </Fade>
+      <g opacity={win(u, 0.9, 0.08)}>
+        <Chip x={480} y={470} label={L.insertionOrder} color={AMBER} fontSize={11.5} h={27} />
+      </g>
+      {wEl}
     </motion.g>
   );
 }
 
-/* ---------- Step 5: a dict born in one line ---------- */
+/* ---------- Step 5: a cabinet born in one line ---------- */
+
+const COMP_Y = [216, 294, 372];
 
 function StepComprehension({ labels: L }: { labels: PyDictsLabels }) {
   return (
@@ -280,64 +343,38 @@ function StepComprehension({ labels: L }: { labels: PyDictsLabels }) {
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
         {L.s5Hint}
       </Lbl>
-
-      {/* the code */}
-      <motion.g initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <rect x={230} y={150} width={500} height={46} rx={10} fill="var(--panel)" />
-        <Lbl x={256} y={174} size={13} anchor="start" fill="var(--stage-ink)">
+      <Fade delay={0.25} y={-8}>
+        <CodePanel x={250} y={146} w={460} h={44} />
+        <text x={276} y={168} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
           <tspan fill={VIOLET}>squares</tspan>
-          <tspan fill="var(--ink-2)"> = {`{`}</tspan>
+          <tspan fill="var(--ink-2)"> = {"{"}</tspan>
           <tspan fill={VIOLET}>n</tspan>
           <tspan fill="var(--ink-2)">: </tspan>
           <tspan fill={CYAN}>n**2</tspan>
-          <tspan fill={AMBER}> for</tspan>
-          <tspan fill={VIOLET}> n</tspan>
-          <tspan fill={AMBER}> in</tspan>
-          <tspan fill={CYAN}> (1, 2, 3)</tspan>
-          <tspan fill="var(--ink-2)">{`}`}</tspan>
-        
-            </Lbl>
+          <tspan fill={AMBER}> for </tspan>
+          <tspan fill={VIOLET}>n</tspan>
+          <tspan fill={AMBER}> in </tspan>
+          <tspan fill={CYAN}>(1, 2, 3)</tspan>
+          <tspan fill="var(--ink-2)">{"}"}</tspan>
+        </text>
+        {/* the code line sweeps its glow as it executes */}
+        <motion.rect x={258} y={150} width={110} height={36} rx={8} fill={ACC}
+          initial={{ opacity: 0.1, x: 0 }} animate={{ opacity: [0.1, 0.16, 0.1], x: [0, 170, 340] }}
+          transition={{ delay: 0.5, duration: 2.0, times: [0, 0.5, 1], ease: "linear" }} />
+      </Fade>
+      {/* final cabinet Aura (sanctioned pulse) */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.3, duration: 0.6 }}>
+        <Aura x={530} y={315} r={160} color={ACC} />
       </motion.g>
-
-      {/* source → machine → cabinet */}
-      <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, ...EASE }}>
-        {/* source beads */}
-        {[1, 2, 3].map((n, i) => (
-          <motion.g key={n} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.8 + i * 0.2, ...EASE }}>
-            <circle cx={210 + i * 56} cy={330} r={18} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
-            <Lbl x={210 + i * 56} y={331} size={13} weight={700} anchor="middle" fill={CYAN}>
-              {n}
-            
-            </Lbl>
-          </motion.g>
-        ))}
-        <path d="M 326 330 L 376 330" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="5 5" />
-        {/* the machine */}
-        <motion.g initial={{ opacity: 0, scale: 0.88 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.2, ...EASE }} style={{ transformOrigin: "430px 330px" }}>
-          <rect x={382} y={296} width={96} height={68} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />
-          <Lbl x={430} y={322} size={12.5} weight={800} anchor="middle" fill={ACC}>
-            n : n**2
-          
-            </Lbl>
-          <Lbl x={430} y={344} size={12} anchor="middle" fill="var(--ink-2)">
-            for n in (1,2,3)
-          
-            </Lbl>
+      {["1", "2", "3"].map((k, i) => (
+        <motion.g key={k} initial={{ opacity: 0, scale: 0.72 }} animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.95 + i * 0.25, ...EASE }} style={{ transformOrigin: `530px ${COMP_Y[i] + 29}px` }}>
+          <Drawer x={390} y={COMP_Y[i]} w={280} k={k} v={["1", "4", "9"][i]} platePop={1.2 + i * 0.25} />
         </motion.g>
-        <path d="M 486 330 L 536 330" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="5 5" />
-        {/* the born cabinet */}
-        {[
-          { y: 240, k: "1", v: "1" },
-          { y: 320, k: "2", v: "4" },
-          { y: 400, k: "3", v: "9" },
-        ].map((d, i) => (
-          <motion.g key={d.k} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.5 + i * 0.25, ...EASE }}>
-            <Drawer x={544} y={d.y} k={d.k} v={d.v} w={190} />
-          </motion.g>
-        ))}
-      </motion.g>
-
-      <Chip x={330} y={470} label={L.comprehension} color={ACC} fontSize={11} h={26} w={170} />
+      ))}
+      <Fade delay={2.55} y={8}>
+        <Chip x={480} y={470} label={L.comprehension} color={ACC} fontSize={12} h={27} />
+      </Fade>
     </motion.g>
   );
 }

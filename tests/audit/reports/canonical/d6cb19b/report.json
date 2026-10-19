@@ -1,0 +1,124 @@
+{
+  "generatedAt": "2026-10-19T00:33:28.745Z",
+  "commit": "d6cb19b",
+  "mergeEvidence": "merged-20261019003103-d6cb19b.json",
+  "conceptsTotal": 45,
+  "concepts": [
+    "dhcp",
+    "dns",
+    "firewall",
+    "http-https",
+    "ip-address",
+    "mac-address",
+    "nat",
+    "osi",
+    "packets",
+    "ports",
+    "py-conditions",
+    "py-dicts",
+    "py-exceptions",
+    "py-files",
+    "py-functions",
+    "py-libraries",
+    "py-lists",
+    "py-loops",
+    "py-modules",
+    "py-oop",
+    "py-operators",
+    "py-sets",
+    "py-tuples",
+    "py-types",
+    "py-variables",
+    "rb-actuators",
+    "rb-ai",
+    "rb-frames",
+    "rb-fsm",
+    "rb-ik",
+    "rb-kinematics",
+    "rb-localization",
+    "rb-pid",
+    "rb-planning",
+    "rb-ros",
+    "rb-safety",
+    "rb-see-think-act",
+    "rb-sensors",
+    "rb-slam",
+    "rb-vision",
+    "router-switch",
+    "subnetting",
+    "tcp-udp",
+    "tls",
+    "vpn"
+  ],
+  "langs": [
+    "ar",
+    "en"
+  ],
+  "stepT": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "loopPhases": "0.25s×full-period",
+  "shards": [
+    {
+      "shard": 1,
+      "dir": "audit-20261019-000132-s1of9-d6cb19b-pass",
+      "states": 724,
+      "violations": 0
+    },
+    {
+      "shard": 2,
+      "dir": "audit-20261019-000533-s2of9-d6cb19b-pass",
+      "states": 872,
+      "violations": 0
+    },
+    {
+      "shard": 3,
+      "dir": "audit-20261019-001157-s3of9-d6cb19b-pass",
+      "states": 840,
+      "violations": 0
+    },
+    {
+      "shard": 4,
+      "dir": "audit-20261019-001602-s4of9-d6cb19b-pass",
+      "states": 880,
+      "violations": 0
+    },
+    {
+      "shard": 5,
+      "dir": "audit-20261019-001808-s5of9-d6cb19b-pass",
+      "states": 444,
+      "violations": 0
+    },
+    {
+      "shard": 6,
+      "dir": "audit-20261019-002213-s6of9-d6cb19b-pass",
+      "states": 856,
+      "violations": 0
+    },
+    {
+      "shard": 7,
+      "dir": "audit-20261019-002420-s7of9-d6cb19b-pass",
+      "states": 428,
+      "violations": 0
+    },
+    {
+      "shard": 8,
+      "dir": "audit-20261019-002936-s8of9-d6cb19b-pass",
+      "states": 1128,
+      "violations": 0
+    },
+    {
+      "shard": 9,
+      "dir": "audit-20261019-003103-s9of9-d6cb19b-pass",
+      "states": 272,
+      "violations": 0
+    }
+  ],
+  "totalStates": 6444,
+  "violations": [],
+  "durationSec": 1797.4
+}

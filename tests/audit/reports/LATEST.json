@@ -1,15 +1,10 @@
 {
   "type": "audit",
-  "dir": "audit-20261018-235510-s9of9-aa26a8c-pass",
-  "commit": "aa26a8ccbd2ccc1bf45cd0b99c1cc24447dd6ac3",
-  "shard": {
-    "index": 9,
-    "total": 9,
-    "concepts": 2,
-    "of": 45
-  },
-  "states": 272,
+  "dir": "canonical/d6cb19b",
+  "commit": "d6cb19b",
+  "shard": null,
+  "states": 6444,
   "violations": 0,
-  "durationSec": 85.4,
-  "generatedAt": "2026-10-18T23:55:10.394Z"
+  "durationSec": 1797.4,
+  "generatedAt": "2026-10-19T00:33:28.745Z"
 }

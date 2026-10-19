@@ -1,0 +1,16 @@
+{
+  "gate": "audit",
+  "status": "VERIFIED",
+  "commit": "d6cb19b",
+  "date": "2026-10-19T00:33:28.745Z",
+  "states": 6444,
+  "violations": 0,
+  "durationSec": 1797.4,
+  "concepts": 45,
+  "langs": [
+    "ar",
+    "en"
+  ],
+  "evidence": "canonical/d6cb19b/report.json (+ report.md), merge verdict merged-20261019003103-d6cb19b.json",
+  "notes": "W1 refresh: sharded full-catalog audit at the 45-concept catalog; 0 violations across all 9 shards"
+}

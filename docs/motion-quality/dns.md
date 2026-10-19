@@ -7,9 +7,9 @@ velocity spikes · one-shot reversals · overshoot > 4% · declared-but-static (
 
 | lang | step | fps | tracked | findings |
 |---|---|---|---|---|
-| ar | 0 | 60 | 39 | — |
+| ar | 0 | 60 | 41 | — |
 | ar | 1 | 60 | 41 | — |
-| ar | 2 | 60 | 46 | — |
-| ar | 3 | 60 | 41 | — |
-| ar | 4 | 60 | 36 | — |
+| ar | 2 | 60 | 47 | — |
+| ar | 3 | 60 | 43 | — |
+| ar | 4 | 60 | 37 | — |
 

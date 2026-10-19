@@ -4,7 +4,10 @@
 
 Every row: a moving element, the idea it teaches, and which guided steps the idea serves. The S305 SME review asks exactly one question per row: *does the motion match the idea?*
 
-> No `motionIdeas[]` declared for this concept yet — annotation is
-> progressive; the unmapped movers are carried by the gate's ratchet
-> baseline (`tests/motion/motion-map-baseline.json`) until mapped.
+| scene | element | idea | teaches (steps) | carrier |
+|---|---|---|---|---|
+| ambient | `bead-glow` | `bead-window` + `pointer-holds` | the loop walks its items one at a time — a glowing window stops at each bead and lights it alone (ambient rhythm) + the pointer rides the chain with discrete station holds — iteration is stops, not jumps (ambient rhythm) | circle |
+| ambient | `item-pointer` | `pointer-holds` + `bead-window` | the pointer rides the chain with discrete station holds — iteration is stops, not jumps (ambient rhythm) + the loop walks its items one at a time — a glowing window stops at each bead and lights it alone (ambient rhythm) | g |
+| ambient | `item-readout` | `readout-sync` + `bead-window` | the item readout swaps the instant the pointer holds — the loop's state and its display stay in sync (ambient rhythm) + the loop walks its items one at a time — a glowing window stops at each bead and lights it alone (ambient rhythm) | g |
+| ambient | `console-line` | `output-accumulate` | output accumulates — one printed line per completed bead, earlier lines never touched (ambient rhythm) | g |
 

@@ -112,3 +112,20 @@ steps:
 loop:
   ar: العدّاد يمشي على أرقام range، يقفز فوق عنصر بـ continue ثم يكسر الحلقة بـ break فيتقدم فرز else
   en: A counter walks the range numbers, skips one item via continue, then breaks the loop and the else branch steps forward
+motionIdeas:
+  - id: bead-window
+    ar: "الحلقة تجول بنودها واحدًا واحدًا: نافذة مضيئة تقف عند كل حبة فتضيئها وحدها"
+    en: the loop walks its items one at a time — a glowing window stops at each bead and lights it alone
+    steps: []
+  - id: pointer-holds
+    ar: "المؤشر يمشي على السلسلة ويقف توقفًا محسومًا عند كل محطة — التكرار ليس قفزات بل محطات"
+    en: the pointer rides the chain with discrete station holds — iteration is stops, not jumps
+    steps: []
+  - id: readout-sync
+    ar: "قراءة البند تتبدل لحظة توقف المؤشر — حالة الحلقة والعرض المتناسبان متزامنان"
+    en: the item readout swaps the instant the pointer holds — the loop's state and its display stay in sync
+    steps: []
+  - id: output-accumulate
+    ar: "المخرجات تتراكم: سطر واحد يُطبع مع كل بند تكتمل دورته، ولا يُمسّ ما سبقه"
+    en: output accumulates — one printed line per completed bead, earlier lines never touched
+    steps: []

@@ -20,6 +20,7 @@ reuse a canonical id there when the concept visualizes a canonical idea.
 
 | concept | ideas declared | claims |
 |---|---|---|
+| `py-loops` | `bead-window`, `pointer-holds`, `readout-sync`, `output-accumulate` | 4 |
 | `py-oop` | `class-stamp`, `card-birth`, `attribute-stamp`, `impact-flash`, `belt-flow` | 8 |
 
 ## Cross-concept usage (id → concepts, ≥2 = cross-concept)

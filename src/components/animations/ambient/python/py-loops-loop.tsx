@@ -61,7 +61,7 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
               {b}
             </ALbl>
             {/* the active glow */}
-            <circle cx={cx} cy={CHAIN_Y} r={27} fill="none" stroke={VIOLET} strokeWidth={2} opacity={0}>
+            <circle cx={cx} cy={CHAIN_Y} r={27} fill="none" stroke={VIOLET} strokeWidth={2} opacity={0} data-motion-map="bead-glow:bead-window+pointer-holds">
               <animate attributeName="opacity" values={active.values} keyTimes={active.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
             </circle>
           </g>
@@ -69,7 +69,7 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
       })}
 
       {/* the item pointer riding the chain */}
-      <g>
+      <g data-motion-map="item-pointer:pointer-holds+bead-window">
         <path d="M -14 -34 C -9 -22 9 -22 14 -34" fill="none" stroke={VIOLET} strokeWidth={2} strokeLinecap="round" />
         <line x1={0} y1={-22} x2={0} y2={-12} stroke={VIOLET} strokeWidth={1.8} />
         <rect x={-24} y={-52} width={48} height={20} rx={6} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.2} />
@@ -83,7 +83,7 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
       {BEADS.map((b, i) => {
         const h = holdAnim(seg(i).start + 0.01, seg(i).end);
         return (
-          <g key={`r${b}`} opacity={0}>
+          <g key={`r${b}`} opacity={0} data-motion-map="item-readout:readout-sync+bead-window">
             <animate attributeName="opacity" values={h.values} keyTimes={h.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
             <ALbl x={240} y={186} size={12} fill={CYAN}>
               {`item = "${b}"`}
@@ -96,7 +96,7 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
       {BEADS.map((b, i) => {
         const h = holdAnim(seg(i).end, 1);
         return (
-          <g key={`o${b}`} opacity={0}>
+          <g key={`o${b}`} opacity={0} data-motion-map="console-line:output-accumulate">
             <animate attributeName="opacity" values={h.values} keyTimes={h.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
             <ALbl x={240 + (i % 3) * 90} y={226 + Math.floor(i / 3) * 20} size={12} fill={GREEN}>
               {`print(${i + 1})`}

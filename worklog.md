@@ -731,3 +731,25 @@ Stage Summary:
 - Python now carries networking-grade motion end to end: every concept page is a bespoke 5-step choreographed scene; the platform is 45/45 bespoke scenes with zero storyboard fallbacks for the 3 live courses
 - Known standing reds unchanged: gate-matrix --strict W1 contracts (goldens half closed for python too now), contrast ratchet artifact class
 - Follow-ups: motionIdeas[] progressive annotation (py-oop pilot pattern) now spans 90 scene files / 8 mapped; budgets measure needs the :3100 prod server (not run this pass — no new chunks added)
+
+---
+Task ID: W1-STRICT
+Agent: Coder (main agent)
+Task: continue after py2 — the standing reds were gate-matrix --strict (contract 32/45, audit 0/45, lazy false-0/45) plus 29 orphan contracts; Omar's directive remains "work every small detail, keep going".
+
+Work Log:
+- Synced to origin/main aa26a8c (parallel session had landed the full py2 campaign: 15 python scenes network-grade, 3 rb polish, goldens 648 frames, gates green)
+- Fixed gate-matrix stale detectors: lazy column now parses GENERATED_BESPOKE_GUIDED_IDS from src/generated/manifest.ts (the runtime lazy-registry.tsx no longer carries literal ids — false 0/45 since ADR-0017 D4); header 62/62→45/45; STORYBOARD_FALLBACK emptied (py-libraries is bespoke since py2)
+- Built a live-DOM probe (scripts/w1-contract-probe.mjs, same freeze discipline as the runner) and authored 13 rb W1 contracts from MEASURED per-step text surfaces (digest + coordinate pass for the 5 causal clauses): presence clauses at explicit stepT:1 + 1 causal each (textOrder y-chains: actuators table rows, sensors title→verdict, pid P→I→D, fsm patrol-above-idle, frames TF tree world→base→camera→ball, kinematics x→y→z, ik elbow-up/down, planning wave 1→11→13, slam drift→belief, vision see→decide→act, ros TF levels, ai era RTL shelf, safety stop→speed)
+- The full semantic-gate run exposed 10 stale clauses (scenes rebuilt after those contracts were written): py-variables tspan-tile code rows (x = 5 renders as tiles), py-types digit-tile float tail, py-functions def≠run hint text, py-files EN door labels under AR truth, py-libraries step moves + venv dropped in py2 (replaced with the community verdict), rb-localization AR meter ±0.1% / م — all repaired to the shipped scenes' real texts
+- Deleted 29 orphan contracts (17 drones-era + 13 pre-rebuild robotics) — run-contracts exits 1 on orphans
+- Shard-3 audit caught a REAL product bug: py-exceptions Ripple keyed r without initial + 2-vs-3 keyframe/times mismatch → framer skip pass wrote r="undefined" (9 page-error violations, en only); fixed r:[12,46,46] + initial r:12, rebuilt, verified clean
+- Re-ran all 9 deterministic shards at d6cb19b (6444 states = guided steps × stepT {0,.25,.5,.75,1} + loop phases × ar/en × 45 concepts) — 0 violations in every shard; audit-merge "all-shards-proven"; published canonical/d6cb19b (scripts/w1-publish-canonical.mjs rebuilds the canonical from the merge verdict since the runner rotates shard dirs) and repointed LATEST.json
+- gate-matrix --strict: PASS — all 8 columns 45/45, zero gaps; contracts:lint clean; contracts 229/229 clauses green; gates:commit exit 0 at both commits
+
+Stage Summary:
+- W1 contract complete: every concept now carries content+quiz+guided+ambient+audit+contract+golden+lazy (45/45 × 8) — the strict matrix is a usable release gate for the first time
+- Evidence: tests/contracts/reports/contracts-20261018-230307 (229/229), tests/audit/reports/canonical/d6cb19b (6444 states, 0 violations), docs/COVERAGE.md regenerated
+- Commits: d6cb19b (13 rb contracts + 10 clause repairs + 29 orphan deletions + py-exceptions Ripple fix + gate-matrix detectors), f56a2d3 (canonical audit + strict-green coverage)
+- Probe scripts kept under scripts/ (w1-contract-probe / w1-probe-digest / w1-repro-rcircle / w1-publish-canonical) for the next contract wave
+- Follow-ups untouched: motionIdeas progressive annotation (90 scene files / 8 mapped), EN contract clauses (L6 warnings, W5 editorial pass), 42KB motion chunk dedup, deploy per docs/DEPLOY.md

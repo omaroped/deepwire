@@ -753,3 +753,21 @@ Stage Summary:
 - Commits: d6cb19b (13 rb contracts + 10 clause repairs + 29 orphan deletions + py-exceptions Ripple fix + gate-matrix detectors), f56a2d3 (canonical audit + strict-green coverage)
 - Probe scripts kept under scripts/ (w1-contract-probe / w1-probe-digest / w1-repro-rcircle / w1-publish-canonical) for the next contract wave
 - Follow-ups untouched: motionIdeas progressive annotation (90 scene files / 8 mapped), EN contract clauses (L6 warnings, W5 editorial pass), 42KB motion chunk dedup, deploy per docs/DEPLOY.md
+
+---
+Task ID: W1-MOTIONMAP
+Agent: Coder (main agent)
+Task: after strict-matrix green — continue the ratchet: motionIdeas progressive annotation (the S303 "meaningful motion becomes data" law), second concept after the py-oop pilot.
+
+Work Log:
+- Cleared the two skipped follow-ups while the prod server was hot: budgets measured (PASS, 177.1 KB gz initial vs 190 warn; known fontPreloadFiles warn) + prod smoke ALL PASS (no hydration errors, zero console errors)
+- motion:quality (Gate E) — first run fatal on :3000 CONNECTION_REFUSED; re-run against :3100 → 50 states, 0 findings, 0 regressions
+- Eyeballed golden frames of the py2/rb2 scenes (py-loops S1/S3, py-modules S1, py-libraries S2, rb-kinematics S2, rb-localization S3): zero visual defects; "حزم بيئتك" false-typo at low res — correct in source
+- Annotated py-loops as the 2nd mapped concept: 4 motionIdeas declared (AR truth in content.yaml + record: bead-window, pointer-holds, readout-sync, output-accumulate — ambient-only steps []), 16 data-motion-map claims on every mover in py-loops-loop.tsx (bead glows, station-hold pointer, readout swaps, console lines)
+- Gate finds the claims' truth: first run flagged unknown-idea ×6 (record lacked motionIdeas — the gate reads src/content records, not the generated module; record + YAML + generated kept in byte-parity via gen:registry)
+- Final: 12 mapped (was 8), ratchet 1455→1445, 0 new/tombstone/dead-idea/unknown-idea; motion-map tables + REGISTRY.md + motion-quality docs regenerated; test:ci green
+
+Stage Summary:
+- py-loops is the second fully-annotated concept (pilot pattern proven repeatable); next waves: py-variables/py-dicts loops (same shape), then guided scenes
+- Budgets + prod smoke now measured receipts in the ledger, not skipped steps
+- Commit: 48240f3; push follows with the worklog

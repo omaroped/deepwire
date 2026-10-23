@@ -13,6 +13,24 @@
 
 ## Entries
 
+### D4f — loop correctness: one clock, true elbow pivot, the law as a test — (this commit)
+Changed: arm + target now run on ONE clock — rb-ik-loop-samples.ts (pure module) emits 63 keyTimes
+(61 uniform + the 2 EXACT reach-boundary crossings, true quadratic roots) and the SMIL strings;
+the target is an animateTransform translate on the SAME keyTimes — the old animateMotion keyPoints
+held the far vertex and snapped (your 00:04 #2). The elbow rotate lives on a CHILD g inside the
+translated one, so the translate survives and link 2 pivots at the elbow (00:04 #1). Kit gains
+solveIK2Exact (same law, no q2 rounding) so the drawn 0.01° strings meet your 1 mm law. «تفرد»
+flashes only on the boundary frames (target ON the ring, arm stretched), «خارج النطاق» owns the
+beyond beat (00:04 #5).
+Tests added: tests/ci/rb-ik-loop.test.mjs (wired into test:ci) — DRAWN truth: the parsed SMIL
+strings through an INDEPENDENT screen-space FK land within 1 mm at every keyed frame (measured
+worst 0.087 mm over 51); exact re-solve 1e-9; q2 parity 0.1 (measured worst 0.078); counts,
+monotonic keyTimes, L4 seam; boundary samples d = l1+l2 with rel2 = 0.
+Evidence: docs/evidence/D/D4/rb-ik-loop-strip.png — 10 tiles, per-frame tip↔target printed under
+each frame, incl. 2 «تفرد» close-ups at the exact crossings (Δ = 0.08 / 0.09 mm).
+Not done / doubts: captions still in the old slots (00:04 #4 next); scene items 4–7 open.
+Next: D4g — loop captions into the safe area (00:04 #4).
+
 ### D4 — rb-ik rebuild (§5) — a (solver) + b (scene) + c (fix-list) + d (loop) — (this commit)
 a. rb-kit/ik.ts: solveIK2 — the real law-of-cosines solver (metres, both branches, outer/inner
    reach, stretched fallback, q2) + fk2Points; the ROUND TRIP exposed the old scene's rel2 sign

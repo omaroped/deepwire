@@ -48,15 +48,20 @@ export interface IkStatus {
 
 const clamp1 = (v: number): number => Math.max(-1, Math.min(1, v));
 
-/** 2-link planar IK by the law of cosines. Never throws: an
- *  unreachable target reports why and hands back the stretched pose. */
-export function solveIK2(b: WorldPt, t: WorldPt, arm: IkArm): IkStatus {
+/* ONE law-of-cosines core, two roundings: solveIK2 keeps the q2
+   hydration law (2-decimal trig outputs — stable rendering/dedup);
+   solveIK2Exact skips the rounding for consumers that must draw
+   sub-millimetre truth (the rb-ik loop's SMIL strings — the Director's
+   tip==target-within-1 mm law, 00:04 #3). Decisions (reachable, reason,
+   branch signs) are identical — only float rounding differs. */
+function solve2(b: WorldPt, t: WorldPt, arm: IkArm, exact: boolean): IkStatus {
+  const r = exact ? (v: number): number => v : q2;
   const dx = t.x - b.x;
   const dy = t.y - b.y;
-  const d = q2(Math.hypot(dx, dy));
-  const outer = q2(arm.l1 + arm.l2);
-  const inner = q2(Math.abs(arm.l1 - arm.l2));
-  const base = q2(Math.atan2(dy, dx));
+  const d = r(Math.hypot(dx, dy));
+  const outer = r(arm.l1 + arm.l2);
+  const inner = r(Math.abs(arm.l1 - arm.l2));
+  const base = r(Math.atan2(dy, dx));
   const stretched: IkSolution = { branch: 1, a1: base, rel2: 0 };
 
   const EPS = 1e-9;
@@ -74,19 +79,31 @@ export function solveIK2(b: WorldPt, t: WorldPt, arm: IkArm): IkStatus {
   /* the target bearing, then the base interior angle φ (between
      base→elbow and base→target) and the elbow interior angle γ
      (opposite d) — both from the law of cosines */
-  const phi = q2(Math.acos(clamp1((d * d + arm.l1 * arm.l1 - arm.l2 * arm.l2) / (2 * d * arm.l1))));
-  const gam = q2(Math.acos(clamp1((arm.l1 * arm.l1 + arm.l2 * arm.l2 - d * d) / (2 * arm.l1 * arm.l2))));
+  const phi = r(Math.acos(clamp1((d * d + arm.l1 * arm.l1 - arm.l2 * arm.l2) / (2 * d * arm.l1))));
+  const gam = r(Math.acos(clamp1((arm.l1 * arm.l1 + arm.l2 * arm.l2 - d * d) / (2 * arm.l1 * arm.l2))));
 
   const solutions: IkSolution[] = ([-1, 1] as IkBranch[]).map((s) => ({
     branch: s,
-    a1: q2(base + s * phi),
+    a1: r(base + s * phi),
     /* elbow folds by the supplement of γ — on the OPPOSITE side of the
        branch sign (this sign is what puts the tip ON the target; the
        old scene's +s(π−γ) flung it away, the §5 "visibly broken") */
-    rel2: q2(-s * (Math.PI - gam)),
+    rel2: r(-s * (Math.PI - gam)),
   }));
 
   return { reachable: true, reason: "ok", d, solutions, stretched, outer, inner };
+}
+
+/** 2-link planar IK by the law of cosines. Never throws: an
+ *  unreachable target reports why and hands back the stretched pose. */
+export function solveIK2(b: WorldPt, t: WorldPt, arm: IkArm): IkStatus {
+  return solve2(b, t, arm, false);
+}
+
+/** The same law, FULL PRECISION (no q2 rounding on d/base/φ/γ and the
+ *  emitted angles) — the drawn truth the loop's 1 mm law needs. */
+export function solveIK2Exact(b: WorldPt, t: WorldPt, arm: IkArm): IkStatus {
+  return solve2(b, t, arm, true);
 }
 
 /** Direct pose → points for a 2R arm (the drawn truth the solver must

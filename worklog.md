@@ -975,3 +975,19 @@ Work Log:
 
 Stage Summary:
 - All 4 items closed with re-shot evidence (AR 1440 + hole, EN 1440 ×5, AR 390 ×5). The D4 evidence battery is complete: solver + scene + fix-list + loop + strip + before/after in docs/evidence/D/D4/.
+
+---
+Task ID: D4f
+Agent: Z.ai (Coder)
+Task: 00:04 loop items 1–3 + 5 — true elbow pivot, one clock, tip==target CI test, «تفرد» wording.
+
+Work Log:
+- NEW rb-ik-loop-samples.ts (pure, no React): the ONE clock — 63 keyTimes = 61 uniform + the 2 EXACT reach-boundary crossings (true quadratic roots |P0+kD|²=R²; a linear-in-k guess was wrong by 0.03 and the tests caught it); arm poses from solveIK2Exact; exports TH1/TH2/TPX/KT + BOUNDARY/BEYOND windows. Component, CI test and strip script all consume it.
+- Loop: elbow rotate moved to a CHILD g inside the translated g (animateTransform REPLACES its target's transform — the old inline rotate deleted the elbow translate, pivoting link 2 at the base); target = animateTransform translate on the SAME KT (old animateMotion keyPoints held FAR then snapped 0.72 s).
+- Kit: solve2 core with solveIK2 (q2 law kept) + solveIK2Exact (full precision) — q2's 0.01 rad rounds to ~4 mm at the tip; the 1 mm law needs the exact strings.
+- NEW tests/ci/rb-ik-loop.test.mjs (wired into test:ci): drawn truth = parsed SMIL strings through an INDEPENDENT screen-space FK ≤ 1 mm at every keyed frame (worst 0.087 mm / 51 samples); exact re-solve ≤ 1e-9; q2 parity 0.1 (measured 0.078 — rounded-d feedback into φ near the boundary); counts/monotonic/seam; crossings d=l1+l2, rel2=0; beyond beat honest (tip ON ring, real gap; FAR-hold gap 14.9 px).
+- Strip: 10 tiles (8 even + 2 «تفرد» close-ups at the crossings), per-frame tip↔target mm printed — every PNG eyeballed: 6 frames tip-on-target, beyond beat with «خارج النطاق», chip visible at both crossings only.
+- gates:commit green (typecheck, lint, scan-smil 0 findings, test:lazy, test:ci incl. the new law).
+
+Stage Summary:
+- 00:04 items 1, 2, 3, 5 done; item 4 (caption safe area) next, then scene items 4–7. No test weakened: rb-kit.test.mjs untouched and green; additions only.

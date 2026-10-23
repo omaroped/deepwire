@@ -13,6 +13,15 @@
 
 ## Entries
 
+### D4j — 00:24 #5: s5 plot row clear of the DWG title block — (this commit)
+Changed: the s5 plot strip lifted (y 448 → 436, h 62 → 56) — box 1's bottom (492) clears the
+«DWG RBT-08» block (top 502) by 10 px; S5 150 → 144 keeps the ring bottom ≈ 12 px above the
+lifted plot labels. No shared-stage change (the Director's "lift the plot row" option).
+Evidence: docs/evidence/D/D4/rb-ik-s5-ar-1440.png (eyeballed: row, titles, ring all clear).
+Gates: gates:commit green.
+Not done / doubts: AR 390 shrunk stage — item #7, next.
+Next: D4k — the folded pose for the inner hole (solver + assert + scene).
+
 ### D4i — 00:24 #4: s2 view fitted to the triangle — (this commit)
 Changed: s2 no longer borrows the reach view — triangleView() fits the base–elbow–target bbox
 (+ per-side label margins) into the area left of the law panel; the triangle now draws ≈ 216 px

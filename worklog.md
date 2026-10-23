@@ -1034,3 +1034,17 @@ Work Log:
 
 Stage Summary:
 - 00:24 #4 done. Next: #5 (s5 θ1 plot vs the DWG title block), then #6 folded, #7 390 (now incl. loop captions ≥12 px at 390).
+
+---
+Task ID: D4j
+Agent: Z.ai (Coder)
+Task: 00:24 scene #5 — s5 θ1 plot clear of the «DWG RBT-08» title block.
+
+Work Log:
+- Plot row lifted y 448 → 436, h 62 → 56: box 1's bottom edge (492) now clears the title block (top = 502) by 10 px — the Director's first option ("lift the plot row"), no shared-stage change.
+- S5 150 → 144 so the trimmed ring's bottom (≈ 417) keeps ~12 px off the lifted plot labels (429); header band still respected (ring top 158 ≥ 152).
+- Evidence re-shot (full battery); rb-ik-s5-ar-1440.png eyeballed: plot row + titles + ring all clear of the block.
+- gates:commit green.
+
+Stage Summary:
+- 00:24 #5 done. Remaining: #6 folded pose, #7 390 (incl. loop captions ≥12 px at 390).

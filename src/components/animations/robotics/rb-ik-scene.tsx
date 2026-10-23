@@ -257,9 +257,12 @@ function StepMotion({ labels: L, stepT }: { labels: RbIkLabels; stepT: number })
   const w = TRACK[idx];
   const t = w2s(w, BY5, S5);
   const boxes = [
-    { x: 70, y: 448, w: 240, h: 62 },
-    { x: 360, y: 448, w: 240, h: 62 },
-    { x: 650, y: 448, w: 240, h: 62 },
+    /* 00:24 #5: the row lifted (y 448 → 436, h 62 → 56) so box 1's bottom
+       (492) clears the DWG title block (top = 502); the ring above was
+       trimmed to match (S5 150 → 144) so the plot labels keep their gap */
+    { x: 70, y: 436, w: 240, h: 56 },
+    { x: 360, y: 436, w: 240, h: 56 },
+    { x: 650, y: 436, w: 240, h: 56 },
   ];
   const plots = [
     { vals: TRACKED.map((p) => p.th1), label: L.th1, unit: L.unitDeg, color: CYAN },

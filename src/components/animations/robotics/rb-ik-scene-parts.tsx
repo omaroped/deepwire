@@ -47,8 +47,9 @@ const AREA_H = H - AREA_Y - 12;
 const S = Math.min((W - 2 * PAD) / (wbx.maxX - wbx.minX), AREA_H / (wbx.maxY - wbx.minY));
 export const BX = W / 2 - ((wbx.minX + wbx.maxX) / 2) * S;
 export const BY = AREA_Y + AREA_H / 2 + ((wbx.minY + wbx.maxY) / 2) * S;
-/* s5: a touch smaller so ring + plot strip both clear the header */
-export const S5 = 150;
+/* s5: a touch smaller so ring + plot strip both clear the header — and
+   (00:24 #5) the lifted plot row's labels keep ~12 px off the ring bottom */
+export const S5 = 144;
 export const BY5 = AREA_Y + S5 * (ARM.l1 + ARM.l2) + 6;
 
 export const w2s = (w: WorldPt, oy = BY, sc = S, ox = BX) => ({ x: ox + w.x * sc, y: oy - w.y * sc });

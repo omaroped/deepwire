@@ -63,7 +63,7 @@
       "essence": "A bar/needle driven by one input (duty, current, wind, distance) with a numeric readout; the domain law ties them.",
       "templates": [
         { "kind": "textPresent", "match": "{inputLabel}", "step": "{stepN}", "note": "the input (duty/current/wind) is labelled" },
-        { "kind": "textPresent", "match": "{readoutValue}", "step": "{stepN}", "note": "the readout shows the domain-correct value (from course-constants, S076)" },
+        { "kind": "textPresent", "match": "{readoutValue}", "step": "{stepN}", "note": "the readout shows the domain-correct value (S076)" },
         { "kind": "textOrder", "texts": ["{formulaToken}", "{substitutionToken}", "{resultToken}"], "step": "{stepN}", "axis": "y", "note": "formula → substitution → result — the math is readable as an argument" },
         { "kind": "loopWindow", "match": "{warningStateLabel}", "from": "{t0}", "to": "{t1}", "note": "the warn/limit state appears only in its window" }
       ],
@@ -119,7 +119,7 @@
       "templates": [
         { "kind": "textPresent", "match": "{passBranchLabel}", "step": "{passStep}", "note": "the pass branch (≥ threshold) shows its verdict" },
         { "kind": "textPresent", "match": "{warnBranchLabel}", "step": "{warnStep}", "note": "the warn branch (< threshold) shows its verdict" },
-        { "kind": "textPresent", "match": "{thresholdToken}", "step": "{passStep}", "note": "the exact threshold value (2:1, 250 A) is visible — from course-constants, S076" },
+        { "kind": "textPresent", "match": "{thresholdToken}", "step": "{passStep}", "note": "the exact threshold value (2:1, 250 A) is visible (S076)" },
         { "kind": "textOrder", "texts": ["{gaugeLabel}", "{verdictLabel}"], "step": "{passStep}", "axis": "y", "note": "the gauge reads before the verdict — measurement then judgment" }
       ]
     }

@@ -20,7 +20,6 @@
 - [ ] RTL walk-through: open /?m=networking&c=ip-address&mode=guided — no BiDi tearing, Latin tokens isolated (.lat-token / .svg-lbl)
 - [ ] EN mirror complete: language toggle renders no Arabic in EN mode and vice versa
 - [ ] Glossary coverage: every key term resolvable in the command palette (search catalog regenerated)
-- [ ] Numbers from src/lib/course-constants only — scan-course-numbers green (R1/R2/R3)
 - [ ] Bundle untouched: lazy-registry sync test green (bun tests/lazy-registry.test.mjs)
 - [ ] docs-lint clean: no hand-typed counts in any doc you touched
 - [ ] Mobile overflow: scene fits 960×540 viewport letterboxed, no clipped labels at 390px width

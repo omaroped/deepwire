@@ -492,6 +492,7 @@ Run `bun scripts/quiz-census.mjs` and write the before/after counts in REPORTS.m
 | D1 | **Chrome fixes:** AR-only cookie banner text (no EN in AR page) · home cards show a skeleton (not blank white) until loaded · remove `drones` category strings from `ar.ts`/`en.ts` and any orphan references · deep-link ghosting fix (T6) | before/after PNGs of home 1440+390 and a deep link screenshot taken 300 ms after load | DONE |
 | D2 | **Robotics kit** §4.1–4.4 + specimen page §4.5 + unit tests (units, fk round-trip, ray–segment intersection) | specimen PNGs 1440+390; tests listed | DONE |
 | D3 | **Transition helper** §7 (T1–T5) in the shared stage, adopted first in `rb-kinematics` | a 6-frame strip of a step change (frames every 100 ms) | OPEN |
+| D1e | **Drones out of robotics** (Omar's decision): rb-see-think-act, rb-pid, rb-actuators, robotics quizzes + no-drones test law; see ORDERS.md | before/after PNGs + empty grep | OPEN |
 | D4 | **rb-ik** full rebuild per §5 (scene + loop + content + quiz) | all steps AR/EN 1440 + AR 390 + loop strip | OPEN |
 | D5 | **rb-kinematics** angle convention + metres + FK chain step + loop | same | OPEN |
 | D6 | **rb-localization** particle filter rebuild per §5 | same + convergence plot visible | OPEN |

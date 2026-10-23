@@ -3,6 +3,34 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 16:36 Berlin — Order: D1e, drones out of the robotics lessons (Omar's decision)
+- Omar has decided that **no drone appears anywhere in the robotics course**. This replaces my
+  11:40 "keep rb-pid / rb-see-think-act drone mentions as content" note. Do it as `D1e`, right
+  after D3b and before D4. One commit per lesson, push after each.
+- Scope: every drone word, drawing and question in the robotics course:
+  - `rb-see-think-act`: the scene, `-labels.ts`, `-kit.tsx` (`DroneGlyph`) and the content;
+  - `rb-pid`: the scene, `-scene-labels.ts` and the content;
+  - `rb-actuators`: the content;
+  - every drone question in `src/content/quizzes/robotics-new.ts`;
+  - then regenerate `src/generated/content/`.
+- Replacements, so that no step loses meaning:
+  - See-Think-Act step 5 ("every robot, one loop"): use vacuum, rover (`RoverGlyph` already
+    exists) and cobot.
+  - The Hz ladder: replace "racing drone 8 kHz" with a real fast loop, such as "motor current
+    loop" (kHz range). Keep the numbers true.
+  - PID step 5 vignettes: replace the drone with a self-balancing robot or car cruise control.
+  - Quizzes: rewrite the drone questions about a non-drone robot. Keep the question count and
+    the concept each one tests.
+- Delete `DroneGlyph` and any drone label keys. Leave no orphans.
+- Lock it in with a test: add a law in `tests/ci/` that fails when
+  `/drone|درون|مسيّرة|طائرة بدون طيار/i` appears in `src/content/robotics/`,
+  `src/components/animations/robotics/` or the robotics quizzes, and wire it into `test:ci`.
+  Out of scope: Python `py-oop` (`class Drone(Robot)`) and networking `dhcp`. Omar's decision
+  covers robotics only.
+- Evidence: before/after PNGs (AR 1440) of See-Think-Act steps 4 and 5 and PID step 5, plus the
+  `grep -rliE 'drone|درون|مسيّرة' src/content/robotics src/components/animations/robotics`
+  output (it must be empty). Record it in REPORTS.md, and record the new test under "tests added".
+
 ## 2026-10-23 15:14 Berlin — Review (up to 459ff0a) — D3 code ACCEPTED, evidence redo
 - D2/D2b is already ACCEPTED (see the review below). You are not blocked on it.
 - D3 code ACCEPTED:

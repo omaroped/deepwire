@@ -227,6 +227,16 @@ for (const [pi, pose] of SPECIMEN_ARM_POSES.entries()) {
     sing.reachable && sing.solutions.every((s) => Math.abs(s.rel2) < 1e-6),
   );
 
+  /* d = 0 GUARD (Director 23:15): equal links + target on the base —
+     φ would divide by zero; the solver folds it into the inner hole */
+  const eq = { l1: 0.45, l2: 0.45 };
+  const zero = solveIK2(B, { x: 0, y: 0 }, eq);
+  ok(
+    "d = 0 with equal links → inner fold, never NaN",
+    !zero.reachable && zero.reason === "inner" && zero.solutions.length === 0
+      && Number.isFinite(zero.d) && Number.isFinite(zero.stretched.a1),
+  );
+
   /* HYDRATION LAW: every emitted angle carries ≤ 2 decimals */
   const st = solveIK2(B, { x: 0.31, y: 0.27 }, ARM);
   ok(

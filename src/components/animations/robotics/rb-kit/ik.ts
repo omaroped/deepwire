@@ -60,7 +60,10 @@ export function solveIK2(b: WorldPt, t: WorldPt, arm: IkArm): IkStatus {
   const stretched: IkSolution = { branch: 1, a1: base, rel2: 0 };
 
   const EPS = 1e-9;
-  if (d > outer + EPS || d < inner - EPS) {
+  if (d > outer + EPS || d < inner - EPS || d < EPS) {
+    /* d < EPS covers the degenerate equal-link case (l1 === l2, target on
+       the base): φ would divide by zero — fold it into the inner hole
+       (both solutions collapse to a point anyway) */
     return {
       reachable: false,
       reason: d > outer ? "outer" : "inner",

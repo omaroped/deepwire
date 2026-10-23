@@ -102,8 +102,8 @@ export const ROBOTICS_NEW_QUIZZES: Record<string, QuizQuestion[]> = {
       conceptId: "rb-actuators",
       type: "ordering",
       prompt: {
-        ar: "رتّبوا رحلة أمر السرعة في محرك درون بلا فرش:",
-        en: "Order the journey of a speed command to a drone's brushless motor:",
+        ar: "رتّبوا رحلة أمر السرعة في محرك سيارة تحكّم عن بُعد بلا فرش:",
+        en: "Order the journey of a speed command to a remote-control car's brushless motor:",
       },
       items: {
         ar: [
@@ -121,7 +121,7 @@ export const ROBOTICS_NEW_QUIZZES: Record<string, QuizQuestion[]> = {
       },
       explanation: {
         ar: "أوامر السرعة تصل المضبوط الإلكتروني فيبدّل التيار آلاف المرات في الثانية، فيدور المحرك بلا فرش على الإيقاع المطلوب — لهذا تحلّق المسيّرات بأربعة منها.",
-        en: "Speed commands reach the ESC, which switches the current thousands of times per second, so the brushless motor spins at the wanted rhythm — that is how drones fly on four of them.",
+        en: "Speed commands reach the ESC, which switches the current thousands of times per second, so the brushless motor spins at the wanted rhythm — that is what launches a remote-control car.",
       },
     },
     {

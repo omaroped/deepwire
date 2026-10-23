@@ -111,7 +111,7 @@ export const rbActuators: BilingualConcept = {
       }
     ],
     "realWorld": [
-      "Drones fly on four brushless motors, each driven by an electronic speed controller receiving spin commands thousands of times per second",
+      "Remote-control cars and camera gimbals spin their brushless motors through an electronic speed controller that switches the current thousands of times per second",
       "Classroom robot platforms like LEGO and VEX move their joints and arms with small servos commanded directly by angle",
       "Famous university robotics courses like MIT 2.12 open with an Actuators and Drives lecture — because actuators are half of any robot"
     ]

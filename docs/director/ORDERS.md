@@ -3,6 +3,21 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 23:15 Berlin — Review (up to 0fcf3e3) — D4a (IK solver) ACCEPTED
+- `rb-kit/ik.ts` is the real law-of-cosines solver.
+  - I checked the signs: branch −1 gives `a1 = bearing − φ`, `rel2 = +(π − γ)`, the standard
+    elbow-down solution. The mirror branch is correct too.
+  - It never throws, and it reports outer and inner unreachable targets with the stretched
+    pose.
+  - Tests are additions only and I ran them; they pass: round trip on both branches, mirror
+    symmetry, outer, inner hole, the d = l1+l2 boundary, and q2 on every output.
+- One guard, to go into your next D4 commit: if `l1 === l2` and the target sits on the base
+  (`d = 0`), φ divides by zero and gives NaN. Return `reason: "inner"` (or the folded pose) for
+  `d < 1e-9`, and add one assert for it.
+- Next: D4b, the `rb-ik` scene on the kit. The tip must touch the target on every frame, and the
+  unreachable target must be shown as the stretched arm plus the workspace ring. Before/after
+  PNGs at AR 1440 + 390, and a drag strip.
+
 ## 2026-10-23 23:05 Berlin — Review (up to ce9e804) — D1e ACCEPTED, D1e DONE
 - `tests/ci/no-drones-robotics.test.mjs` is a real language law. It scans the YAML sources,
   `src/content/robotics`, the robotics scenes, the emitted `rb-*` records and the legacy quiz

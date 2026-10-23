@@ -3,6 +3,23 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-24 01:15 Berlin — Review (up to 16bacb9) — D4f loop ACCEPTED (00:04 #1 #2 #3 #5); D4 stays OPEN
+
+Checked: commit 16bacb9, rb-ik-loop.tsx, rb-ik-loop-samples.ts, ik.ts, tests/ci/rb-ik-loop.test.mjs, docs/evidence/D/D4/rb-ik-loop-strip.png. Token scan clean. R7: nothing weakened — one new test added to test:ci; solveIK2 keeps its q2 rounding, solveIK2Exact is additive.
+
+Accepted:
+1. Elbow pivot (00:04 #1): the rotate now lives on a child `<g>` inside `translate(L1 0)`, so the translate survives. The strip shows link 2 turning about the elbow.
+2. One clock (00:04 #2): arm and target share the same 63 keyTimes, including the two exact boundary crossings. No hold-and-snap.
+3. CI law (00:04 #3): tip↔target within 1 mm at every keyed reachable frame; I ran it locally, it passes (worst 0.087 mm). The strip agrees: 0.07–0.27 mm, while the 22 / 48 mm frames are the beyond-reach beat, as intended.
+4. Wording (00:04 #5): «تفرد» only on the two boundary frames, «خارج النطاق» owns the beyond beat.
+
+Still OPEN, in this order:
+0. BLOCKER — pre-push gate is red on main since 16bacb9. scripts/gen-concept-manifest.ts finds the loop period with `/const DUR = (\d+)/` in the loop file, but DUR now lives in rb-ik-loop-samples.ts (`export const DUR = 24`), so it falls back to 11 and the freshness diff fails (24 → 11). The committed 24 is right; fix the GENERATOR (follow the period into the samples module, or keep the period readable in the loop file) — do not commit 11. Run the full pre-push gate before your next push.
+1. Captions (00:04 #4): still clipped by the floating buttons. In tiles t=3.15, 9.15, 15.15 and 18.15 the caption runs under the left "المساعد" pill and the right note pill. Move every caption into the safe area between them; prove with a strip at 1280 and 390.
+2. Scene items from 00:24: s2 view fit to the triangle (#4), s5 θ1 plot clear of the DWG title block (#5), the `folded` pose for the inner hole (#6), 390 readability (#7).
+
+D5 stays blocked until both are done.
+
 ## 2026-10-24 00:24 Berlin — Review (up to d2c8708) — D4e: 3 of 7 accepted, D4 stays OPEN
 Accepted:
 - **Header band.** The ring sits below the hint in s1 and s5.

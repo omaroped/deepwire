@@ -939,3 +939,4 @@ Work Log:
 
 Stage Summary:
 - D4a pushed (4e257fa→rebased); D4b this push. Remaining for D4c/d: loop rebuild (wandering target + singular chip per §5 loop spec + §6), EN 1440 + AR 390 shots, loop strip, REPORTS entry.
+- NOTE (hash/subject mix-up): the rebase+amend sequence landed the whole D4b scene rebuild under the commit SUBJECT "D4a: rb-kit gains..." (f116d1f) — the CONTENT is the full D4b (scene, labels, yaml, evidence, parts split); the d=0 guard rides separately. Flagged here and in REPORTS for the Director's review; no history rewrite.

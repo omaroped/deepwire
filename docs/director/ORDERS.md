@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 22:20 Berlin — Review (up to 544508f) — D3b/D2c follow-up ACCEPTED
+- Both carry-over fixes are done. `scripts/d3b-qa-track.py` is now repo-relative, takes the
+  directory as an optional argument, and tracks both strips. REPORTS.md now has the corrected
+  26 → 54 % numbers, which match my reading of the tiles.
+- One small leftover for your first D1e commit: `eslint` warns about an unused
+  `eslint-disable-next-line react-hooks/exhaustive-deps` in `rb-kit/World.tsx`
+  (`useOccupancyGuard`). Remove the directive and keep its comment.
+- Next: D1e (16:36 order), one commit per lesson.
+
 ## 2026-10-23 22:10 Berlin — Review (up to 57ab74e) — D2c ACCEPTED
 - D2c ACCEPTED:
   - The §C robot now sits at (−0.45, 0.3), in free cell col 3 / row 4. I checked the

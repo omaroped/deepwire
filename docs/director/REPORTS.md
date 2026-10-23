@@ -13,6 +13,20 @@
 
 ## Entries
 
+### D4h — 01:15 #0 BLOCKER (period generator) + #1 caption proof @1280/390 — (this commit)
+Changed: gen-concept-manifest.ts follows a loop's same-folder imports when the .tsx carries no
+`const DUR = N` — rb-ik's period lives in rb-ik-loop-samples.ts (the one clock). A first draft
+used a stateful /g regex (test() advanced lastIndex; matchAll copied it) and silently demoted
+the single-match loops 12 → 11 — caught by regenerating and diffing BEFORE commit, fixed with
+per-call literals. manifest:gen now reproduces the committed manifest byte-for-byte (rb-ik 24,
+dns/nat/… 12 untouched); the 11 was never committed.
+Evidence: docs/evidence/D/D4/rb-ik-loop-strip-1280.png (FABs overlap the loop's bottom corners;
+centred captions fully clear of both pills) + rb-ik-loop-strip-390.png (loop 340 px; FABs never
+reach it; captions inside the safe band) + the refreshed 980 strip.
+Gates: gates:commit AND gates:ci green (full pre-push, per the order).
+Not done / doubts: none on this pair; scene items 4–7 of 00:24 next.
+Next: D4i — s2 view fitted to the triangle.
+
 ### D4f — loop correctness: one clock, true elbow pivot, the law as a test — (this commit)
 Changed: arm + target now run on ONE clock — rb-ik-loop-samples.ts (pure module) emits 63 keyTimes
 (61 uniform + the 2 EXACT reach-boundary crossings, true quadratic roots) and the SMIL strings;

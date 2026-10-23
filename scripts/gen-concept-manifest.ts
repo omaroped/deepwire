@@ -48,12 +48,31 @@ function extractLoopPeriods(): Record<string, number> {
   const imports = [...reg.matchAll(/import \{ (\w+) \} from "@\/components\/animations\/ambient\/([\w/-]+)";/g)].map((m) => [m[1], m[2]] as const);
   const fileByComp = Object.fromEntries(imports);
   const entries = [...reg.matchAll(/"?([\w-]+)"?:\s*\{\s*Loop:\s*(\w+)/g)].map((m) => [m[1], m[2]] as const);
+  /* D4f: a loop's period may live in a pure sibling module (rb-ik keeps
+     DUR in rb-ik-loop-samples.ts so the CI test and the strip script read
+     the SAME clock). Follow same-folder relative imports (one hop) when
+     the loop file itself carries no `const DUR = N`. */
+  const durMatches = (src: string): number[] =>
+    [...src.matchAll(/const DUR = (\d+)/g)].map((m) => Number(m[1]));
+  const readWithSiblings = (filePath: string): string => {
+    const src = fs.readFileSync(filePath, "utf8");
+    if (durMatches(src).length) return src;
+    let out = src;
+    for (const m of src.matchAll(/from "\.\/([\w/-]+)"/g)) {
+      const sib = path.resolve(path.dirname(filePath), m[1] + ".ts");
+      if (fs.existsSync(sib)) {
+        const sibSrc = fs.readFileSync(sib, "utf8");
+        if (durMatches(sibSrc).length) out += "\n" + sibSrc;
+      }
+    }
+    return out;
+  };
   const periods: Record<string, number> = {};
   for (const [concept, comp] of entries) {
     const file = fileByComp[comp];
     const p = file ? path.resolve(import.meta.dir, "../src/components/animations/ambient", file + ".tsx") : null;
-    const ambient = p && fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "";
-    const durs = [...ambient.matchAll(/const DUR = (\d+)/g)].map((m) => Number(m[1]));
+    const ambient = p && fs.existsSync(p) ? readWithSiblings(p) : "";
+    const durs = durMatches(ambient);
     periods[concept] = durs.length ? Math.max(...durs) : MODULE_FALLBACK_PERIOD;
   }
   return periods;

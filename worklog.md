@@ -1005,3 +1005,17 @@ Work Log:
 
 Stage Summary:
 - 00:04 loop list COMPLETE (items 1–5). Next: scene items — s2 triangle view (23:50 #4 / 00:24 #4), s5 plot vs DWG block (#5), folded pose (#6), 390 layout (#7).
+
+---
+Task ID: D4h
+Agent: Z.ai (Coder)
+Task: 01:15 #0 BLOCKER (manifest period generator) + #1 caption proof at 1280 + 390.
+
+Work Log:
+- gen-concept-manifest.ts: extractLoopPeriods now follows the loop file's same-folder relative imports (one hop) when the file itself carries no `const DUR = N` — rb-ik's period lives in rb-ik-loop-samples.ts (the shared clock). First attempt used a stateful /g regex: .test() advanced lastIndex and matchAll copied it, silently demoting single-match loops (dns, nat, … 12 → 11); caught by regenerating and DIFFING before commit, fixed with per-call literal regexes.
+- manifest:gen now reproduces the committed manifest EXACTLY (git diff empty) — rb-ik stays 24, every other loop untouched. Did NOT commit the 11.
+- d4-loop-strip.mjs: per-viewport shootStrip(); caption-proof strips shot at 1280×800 (FABs genuinely overlap the loop's bottom corners there — centred captions fully clear of both pills) and 390×844 (loop 340 px; FABs never reach it; captions inside the safe band). Every tile eyeballed.
+- gates:commit + gates:ci both green (the full pre-push gate, per the order).
+
+Stage Summary:
+- BLOCKER cleared at the generator (the committed 24 was always right). 00:04 #4 proven at both viewports. Next: scene items — s2 triangle view, s5 plot vs DWG block, folded pose, 390 layout.

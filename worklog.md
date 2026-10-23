@@ -771,3 +771,17 @@ Stage Summary:
 - py-loops is the second fully-annotated concept (pilot pattern proven repeatable); next waves: py-variables/py-dicts loops (same shape), then guided scenes
 - Budgets + prod smoke now measured receipts in the ledger, not skipped steps
 - Commit: 48240f3; push follows with the worklog
+
+---
+Task ID: D0
+Agent: main (build agent under DIRECTOR.md)
+Task: Read DIRECTOR.md / ORDERS.md / LAWS.md; write 10-line plan in REPORTS.md.
+
+Work Log:
+- git pull via renewed token: OK. WIP py-loops preserved on branch wip/py-loops-choreo (51cd788).
+- Rebase conflict resolved by design: main fast-forwarded to origin c042852 (Director state).
+- Read DIRECTOR.md (all sections), ORDERS.md (Order 1: D0->D20, review checkpoint after D2), LAWS.md (full).
+- Wrote D0 entry in docs/director/REPORTS.md: 10-line plan + R10 font question + R2 serial-screenshot note.
+
+Stage Summary:
+- D-queue engaged. Next: D1 chrome fixes (cookie banner AR, card skeletons, drones strings, deep-link ghosting).

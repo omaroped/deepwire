@@ -13,6 +13,19 @@
 
 ## Entries
 
+### D2c — robot out of the wall cell + Law-1 dev guard — (this commit)
+Changed: specimen §C robot pose `{ x: 0.3, y: -0.1 }` → `{ x: -0.45, y: 0.3 }` (the free cell
+(3, col 4)'s centre; the 0.40 m footprint clears the border and the wall column) · kit gains the
+rule you asked for: pure `footprintInOccupied(c, r, grid)` in geometry.ts (exact circle–rect per
+candidate cell, row-major, deterministic) + `useOccupancyGuard` in World.tsx — dev-only
+console.warn when a MobileRobotGlyph footprint overlaps an occupied cell, silent in production.
+D7 SLAM adopts the same predicate.
+Tests: rb-kit.test.mjs 42 → 48 asserts (old pose DETECTED at col 6/row 3, new pose clears,
+border graze caught, unknown ≠ wall, off-grid disc clamps into the border).
+Evidence: docs/evidence/D/D2c/rb-kit-specimen-C-after-1440.png (§C after — robot in free space)
+Not done / doubts: none
+Next: D1e (drones out of robotics), one commit per lesson per the 16:36 order.
+
 ### D3b — morph evidence redo (clock-driven strips) — (this commit)
 Changed: `scripts/d3b-morph-strip.mjs` only — no app code. The page clock
 (performance.now + the rAF timestamp) is mocked by the capture script and stepped in

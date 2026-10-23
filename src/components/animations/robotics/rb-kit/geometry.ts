@@ -59,3 +59,51 @@ export function covarianceToEllipse(c: WorldPt, sxx: number, syy: number, sxy: n
   const th = Math.abs(sxy) < 1e-12 ? (sxx >= syy ? 0 : Math.PI / 2) : q2(Math.atan2(l1 - sxx, sxy));
   return { cx: c.x, cy: c.y, a: q2(Math.sqrt(l1)), b: q2(Math.sqrt(l2)), th };
 }
+
+/* ============================================================
+   Occupancy-grid footprint guard (D2c). Law 1: a robot inside
+   an occupied cell is false geometry. The scenes compose
+   OccupancyGrid + MobileRobotGlyph as siblings, so the kit
+   ships the rule once as pure math + a dev-only hook — the
+   D7 SLAM scenes will reuse the same predicate.
+   ============================================================ */
+
+export interface OccupancyGridModel {
+  /** row-major cells: 0 = unknown, 1 = free, 2 = occupied */
+  cells: ReadonlyArray<0 | 1 | 2>;
+  cols: number;
+  rows: number;
+  /** metres per cell */
+  res: number;
+  /** world position of the grid's LOWER-LEFT corner */
+  origin: WorldPt;
+}
+
+/** The first occupied cell the footprint disc (centre c, radius r)
+ *  overlaps, or null. Exact circle–rect test per candidate cell in
+ *  the disc's bounding box; scan order is row-major so the result is
+ *  deterministic. Pure — safe for render-time and tests. */
+export function footprintInOccupied(
+  c: WorldPt,
+  r: number,
+  g: OccupancyGridModel
+): { col: number; row: number } | null {
+  const col0 = Math.max(0, Math.floor((c.x - r - g.origin.x) / g.res));
+  const col1 = Math.min(g.cols - 1, Math.floor((c.x + r - g.origin.x) / g.res));
+  const row0 = Math.max(0, Math.floor((c.y - r - g.origin.y) / g.res));
+  const row1 = Math.min(g.rows - 1, Math.floor((c.y + r - g.origin.y) / g.res));
+  for (let row = row0; row <= row1; row++) {
+    for (let col = col0; col <= col1; col++) {
+      if (g.cells[row * g.cols + col] !== 2) continue;
+      /* closest point of the cell rect to the disc centre */
+      const rx0 = g.origin.x + col * g.res;
+      const ry0 = g.origin.y + row * g.res;
+      const nx = Math.max(rx0, Math.min(c.x, rx0 + g.res));
+      const ny = Math.max(ry0, Math.min(c.y, ry0 + g.res));
+      const dx = c.x - nx;
+      const dy = c.y - ny;
+      if (dx * dx + dy * dy < r * r) return { col, row };
+    }
+  }
+  return null;
+}

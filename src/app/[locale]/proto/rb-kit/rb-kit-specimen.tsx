@@ -22,17 +22,24 @@ import {
   OccupancyGrid,
   Room,
   SPECIMEN_ARM_POSES,
+  fitView,
   fmtAngle,
   fmtLen,
-  fitView,
   makeView,
   q2,
   squareRoomWalls,
+  useOccupancyGuard,
   type View,
 } from "@/components/animations/robotics/rb-kit";
 import { SPECIMEN_TEXTS } from "./rb-kit-specimen-texts";
 
 const ARM_LINKS: [number, number, number] = [0.5, 0.4, 0.28];
+
+/* D2c: the §C robot pose — the free cell (col 3, row 4) centre.
+   The old { x: 0.3, y: -0.1 } sat inside the occupied wall column
+   (col 6, row ≥ 3) — false geometry (Law 1). useOccupancyGuard
+   polices this from now on. */
+const SPECIMEN_GRID_POSE = { x: -0.45, y: 0.3, th: 1.2 };
 
 /* D2b item 2: every cell is FITTED to its arm — scale and base derive
    from the cell size and the l1+l2+l3 reach, so the whole workspace
@@ -83,6 +90,9 @@ export function RbKitSpecimen({ locale }: { locale: "ar" | "en" }) {
     return border || wallCol ? 2 : row < 2 && col < 4 ? 0 : 1;
   });
   const gridView = fitView({ minX: -GRID_W / 2, minY: -GRID_H / 2, maxX: GRID_W / 2, maxY: GRID_H / 2 }, 560, 330, 28);
+  const gridModel = { cells: gridCells, cols, rows, res: 0.3, origin: { x: -GRID_W / 2, y: -GRID_H / 2 } } as const;
+  /* D2c: Law-1 dev guard — the specimen's robot must sit in a free cell */
+  useOccupancyGuard(SPECIMEN_GRID_POSE, 0.2, gridModel, "specimen §C robot");
 
   return (
     <div className="mx-auto max-w-5xl space-y-8 px-4 py-8" dir={locale === "ar" ? "rtl" : "ltr"}>
@@ -137,7 +147,9 @@ export function RbKitSpecimen({ locale }: { locale: "ar" | "en" }) {
           <Room walls={squareRoomWalls(0, 0, GRID_W, GRID_H)} view={gridView} />
           <Landmark id={1} pos={{ x: -1.2, y: 0.8 }} view={gridView} />
           <Landmark id={2} pos={{ x: 1.2, y: 0.8 }} view={gridView} />
-          <MobileRobotGlyph pose={{ x: 0.3, y: -0.1, th: 1.2 }} view={gridView} />
+          {/* D2c: was { x: 0.3, y: -0.1 } — inside the occupied wall column (col 6);
+              now the free cell (col 3, row 4) centre, footprint clears every wall */}
+          <MobileRobotGlyph pose={SPECIMEN_GRID_POSE} view={gridView} />
         </svg>
       </section>
 

@@ -16,7 +16,7 @@
  */
 import { strictEq, ok, failures } from "./assert.mjs";
 import { clampQ1, fk, Q1_LIMIT, reachAnnulus } from "../../src/components/animations/robotics/rb-kit/fk.ts";
-import { covarianceToEllipse, rayHits, raySegmentHit } from "../../src/components/animations/robotics/rb-kit/geometry.ts";
+import { covarianceToEllipse, footprintInOccupied, rayHits, raySegmentHit } from "../../src/components/animations/robotics/rb-kit/geometry.ts";
 import { fitView, fmtAngle, fmtLen, makeView, q2 } from "../../src/components/animations/robotics/rb-kit/units.ts";
 import { SPECIMEN_ARM_POSES } from "../../src/components/animations/robotics/rb-kit/ArmGlyph.tsx";
 
@@ -140,6 +140,35 @@ for (const [pi, pose] of SPECIMEN_ARM_POSES.entries()) {
   ok("axis-aligned covariance → θ=0, a=√sxx, b=√syy", near(e.th, 0) && near(e.a, 0.2) && near(e.b, 0.1) && e.cx === 1 && e.cy === 2);
   const d = covarianceToEllipse({ x: 0, y: 0 }, 0.05, 0.05, 0.02);
   ok("equal variances: 45° principal axis, a ≥ b", Math.abs(Math.abs(d.th) - Math.PI / 4) < 0.01 && d.a >= d.b);
+}
+
+/* ---------- footprintInOccupied: the D2c Law-1 occupancy guard ---------- */
+{
+  /* the specimen §C grid, rebuilt exactly: border + wall col 6 (rows ≥ 3) occupied,
+     row < 2 && col < 4 unknown, everything else free */
+  const cols = 10;
+  const rows = 7;
+  const cells = Array.from({ length: cols * rows }, (_, i) => {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const wallCol = col === 6 && row >= 3;
+    const border = col === 0 || row === 0 || col === cols - 1 || row === rows - 1;
+    return border || wallCol ? 2 : row < 2 && col < 4 ? 0 : 1;
+  });
+  const g = { cells, cols, rows, res: 0.3, origin: { x: -1.5, y: -1.05 } };
+  /* the D2c defect: pose (0.3, −0.1) sat INSIDE the wall column */
+  const defect = footprintInOccupied({ x: 0.3, y: -0.1 }, 0.2, g);
+  ok("old specimen pose (0.3, −0.1) is DETECTED in occupied col 6 row 3", defect !== null && defect.col === 6 && defect.row === 3);
+  /* the fix: free cell (3, 4) centre clears every occupied cell */
+  ok("new specimen pose (−0.45, 0.3) clears all occupied cells", footprintInOccupied({ x: -0.45, y: 0.3 }, 0.2, g) === null);
+  /* a disc grazing an occupied border cell is caught, not rounded away */
+  const graze = footprintInOccupied({ x: 1.15, y: 0 }, 0.2, g);
+  ok("disc grazing the occupied border col 9 is detected", graze !== null && graze.col === 9);
+  /* free and unknown cells never trigger */
+  ok("disc fully in a free cell → null", footprintInOccupied({ x: -0.45, y: -0.45 }, 0.05, g) === null);
+  ok("disc inside an UNKNOWN cell → null (unknown ≠ wall)", footprintInOccupied({ x: -1.05, y: -0.65 }, 0.05, g) === null);
+  /* a disc hanging OFF the grid's left edge still clamps into range and hits the border column */
+  ok("disc reaching past the grid edge hits the border wall", footprintInOccupied({ x: -1.45, y: 0 }, 0.2, g) !== null);
 }
 
 process.exit(failures() === 0 ? 0 : 1);

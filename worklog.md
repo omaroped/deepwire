@@ -886,3 +886,18 @@ Work Log:
 
 Stage Summary:
 - D3b evidence complete; no app code touched (clock mocking lives in the capture script only). Strips + stills in docs/evidence/D/D3b/. Next: D2c, then D1e.
+
+---
+Task ID: D2c
+Agent: Z.ai (Coder)
+Task: D2c — section-C robot out of the occupied wall cell (Law 1) + kit dev guard.
+
+Work Log:
+- geometry.ts: footprintInOccupied(c, r, grid) — exact circle–rect test per candidate cell, row-major deterministic, pure; OccupancyGridModel type. D7 SLAM reuses the same predicate.
+- World.tsx: useOccupancyGuard(pose, radius, grid, label) — dev-only console.warn (production silent); dep-stable via cells key string.
+- Specimen §C: pose moved (0.3, −0.1 → −0.45, 0.3 = free cell (3,4) centre; footprint r 0.2 clears border + wall col 6); guard wired; SPECIMEN_GRID_POSE const + comment.
+- Tests: rb-kit.test.mjs +6 asserts (48 total) — old pose DETECTED at col 6/row 3, new pose clears, graze on border col 9 caught, free/unknown cells null, off-edge disc clamps into the border wall.
+- Evidence: docs/evidence/D/D2c/rb-kit-specimen-C-after-1440.png (robot in free space, no wall overlap).
+
+Stage Summary:
+- D2c done: one-line pose fix + the kit-level guard the Director asked for (D7-ready). Next: D1e drones-out-of-robotics, one commit per lesson.

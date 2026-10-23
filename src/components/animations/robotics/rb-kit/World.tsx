@@ -10,8 +10,10 @@
    (in the y-up world) and the hatches land outside.
    ============================================================ */
 
-import React from "react";
+import React, { useEffect } from "react";
 import { q2, arDigits, type View, type WorldPt } from "./units";
+import { footprintInOccupied, type OccupancyGridModel } from "./geometry";
+import type { MobileRobotPose } from "./MobileRobotGlyph";
 
 export interface RoomProps {
   walls: ReadonlyArray<{ a: WorldPt; b: WorldPt }>;
@@ -118,4 +120,32 @@ export function squareRoomWalls(cx: number, cy: number, w: number, h: number): A
     { a: { x: x1, y: y1 }, b: { x: x0, y: y1 } },
     { a: { x: x0, y: y1 }, b: { x: x0, y: y0 } },
   ];
+}
+
+/* ---------- D2c: dev-only occupancy guard ---------- */
+
+/** Warn in dev when a MobileRobotGlyph footprint disc overlaps an
+ *  occupied OccupancyGrid cell (Law 1: no robot inside a wall).
+ *  Silent in production; the D7 SLAM scenes adopt the same rule. */
+export function useOccupancyGuard(
+  pose: MobileRobotPose,
+  radius: number,
+  grid: OccupancyGridModel,
+  label?: string
+): void {
+  const px = pose.x;
+  const py = pose.y;
+  const cellsKey = grid.cells.join("");
+  useEffect(() => {
+    if (process.env.NODE_ENV === "production") return;
+    const hit = footprintInOccupied({ x: px, y: py }, radius, { ...grid, cells: grid.cells });
+    if (hit) {
+      console.warn(
+        `[rb-kit] Law 1: ${label ?? "MobileRobotGlyph"} footprint overlaps OCCUPIED cell (col ${hit.col}, row ${hit.row}) — move the pose to a free cell`
+      );
+    }
+    /* cellsKey stands in for the cells array identity: the guard is a
+       dev diagnostic, and the scene grid is a stable constant. */
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [px, py, radius, cellsKey, grid.cols, grid.rows, grid.res, grid.origin.x, grid.origin.y, label]);
 }

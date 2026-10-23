@@ -2,6 +2,10 @@
 
 > Autonomous agent: read this file at the start of every cycle BEFORE touching any code.
 
+> **⚠️ DIRECTOR ORDERS IN FORCE (2026-10-23):** read [`DIRECTOR.md`](DIRECTOR.md) and
+> [`docs/director/ORDERS.md`](docs/director/ORDERS.md) FIRST. The D-queue in DIRECTOR.md §9
+> outranks every row below; report in [`docs/director/REPORTS.md`](docs/director/REPORTS.md).
+
 ---
 
 ## 🚨 Priority Injections (Active Tasks)

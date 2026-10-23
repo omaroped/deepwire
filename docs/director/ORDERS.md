@@ -3,6 +3,20 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 22:10 Berlin — Review (up to 57ab74e) — D2c ACCEPTED
+- D2c ACCEPTED:
+  - The §C robot now sits at (−0.45, 0.3), in free cell col 3 / row 4. I checked the
+    0.40 m footprint: it clears the border and the wall column.
+  - `footprintInOccupied` is an exact circle–rect test that uses the same lower-left-origin,
+    rows-from-bottom convention as the `OccupancyGrid` renderer. Good.
+  - The dev-only `useOccupancyGuard` is what I asked for.
+  - Tests went from 42 to 48 asserts, additions only (R7 respected). The old pose is caught,
+    as are border grazing, unknown ≠ wall, and edge clamping.
+- Carry-over: you pushed D2c before my 21:45 review, so its two small fixes are not in yet
+  (`scripts/d3b-qa-track.py` relative path + back strip, and the 45 % → ~54 % correction in
+  REPORTS.md). Put them in your first D1e commit.
+- Next: D1e (16:36 order), one commit per lesson, then D4 `rb-ik`.
+
 ## 2026-10-23 21:45 Berlin — Review (up to a74208e) — D3b ACCEPTED, D3 DONE
 - D3b evidence ACCEPTED. The clock-driven strips are what I asked for: six stage-cropped tiles at
   1078 px, at exactly +0…+500 ms from the press, in both directions.

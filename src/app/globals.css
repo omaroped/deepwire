@@ -610,6 +610,36 @@ html[data-focus="1"] [aria-label="terms notice"] {
 [data-js="1"] .concept-seo { display: none; }
 
 /* ============================================================
+   T6 — deep-link backdrop (Director D1 ghosting fix)
+   A direct /{locale}/{course}/{concept} load used to paint the
+   module landing underneath the lesson overlay while its chunk
+   loaded. JS visitors now get a fixed skeleton stage at z-0 —
+   the overlay (z-50, opaque) covers it from its first paint.
+   No-JS visitors (crawlers) never see it: display:none without
+   data-js, so the crawler brief stays the whole page.
+   ============================================================ */
+.concept-backdrop { display: none; }
+[data-js="1"] .concept-backdrop {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--bg);
+}
+[data-js="1"] .concept-backdrop::after {
+  content: "∞";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono-latin), var(--font-arabic), ui-monospace, monospace;
+  font-size: 42px;
+  color: var(--ink-3);
+  opacity: 0.25;
+  animation: dw-fade-in 0.6s ease-out both;
+}
+
+/* ============================================================
    Focus / Presentation Deck mode: perfect viewport
    containment. The scene svg is sized in VIEWPORT units (definite regardless of the flex/transform ancestor chain) and letterboxes
    inside 100vw x 100vh via its viewBox aspect — zero overflow,
@@ -700,6 +730,49 @@ html[data-focus] svg.dw-stage-svg {
   aspect-ratio: 16 / 9; /* aspect-[16/9] */
   width: 100%;
   background-color: var(--stage-bg); /* bg-[var(--stage-bg)] */
+}
+/* D1b (Director) — the loading slot is a SKELETON, not a blank slab:
+   a slow shimmer sweep plus a faint loop glyph hold the preview's
+   shape while the ambient chunk loads (the slot used to read as a
+   blank white box on the paper theme). Reduced-motion: the sweep
+   collapses to a static tint; the glyph stays. */
+.dw-card-slot {
+  position: relative;
+  overflow: hidden;
+}
+.dw-card-slot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    color-mix(in oklab, var(--card) 65%, transparent) 50%,
+    transparent 68%
+  );
+  transform: translateX(-100%);
+  animation: dw-skel-sweep 1.6s ease-in-out infinite;
+}
+.dw-card-slot::after {
+  content: "∞";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono-latin), var(--font-arabic), ui-monospace, monospace;
+  font-size: 26px;
+  color: var(--ink-3);
+  opacity: 0.3;
+}
+@keyframes dw-skel-sweep {
+  to { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dw-card-slot::before {
+    animation: none;
+    transform: none;
+    opacity: 0.5;
+  }
 }
 .dw-card-body {
   margin-top: 0.875rem; /* mt-3.5 */

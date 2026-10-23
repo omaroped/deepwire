@@ -1,0 +1,18 @@
+{
+  "base": "http://localhost:3000",
+  "tag": "before",
+  "shots": [
+    "home-s1-ar-1440-before.png",
+    "terms-s3-ar-1440-before.png",
+    "home-s1-ar-390-before.png",
+    "terms-s3-ar-390-before.png",
+    "home-s1-en-1440-before.png",
+    "home-s2-ar-1440-journey-before.png",
+    "rb-ik-s4-ar-1440-deeplink-300ms-before.png",
+    "rb-ik-s4-ar-1440-deeplink-settled-before.png"
+  ],
+  "probes": {
+    "banner-ar-1440": "بمتابعة استخدامك فأنت توافق على شروط الاستخدام وسياسة الخصوصية | موافق",
+    "banner-ar-390": "بمتابعة استخدامك فأنت توافق على شروط الاستخدام وسياسة الخصوصية | موافق"
+  }
+}

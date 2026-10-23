@@ -4,8 +4,8 @@ import { getContentRecord, CONTENT_CONCEPT_IDS } from "@/content";
 import { courseOfConcept, MODULES } from "@/content/modules";
 import type { ModuleId } from "@/content/types";
 import { CONCEPT_SEEDS } from "@/content/seeds";
-import Page from "../../page";
 import { ConceptPlayer } from "./concept-player";
+import { ConceptSurfaceChrome } from "./concept-surface-chrome";
 import { PAGE_TEXTS } from "./page-texts";
 import { getCatalog } from "@/lib/i18n/catalog/server";
 import {
@@ -168,12 +168,20 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
           {T.openNote}</p>
       </article>
 
-      {/* ---- the interactive platform shell (client) + player island ----
-          The shell keeps the exact pre-Q5.6 surface (module landing behind
-          the full-screen overlay); the island opens the overlay player and
-          owns ?step= / ?mode= deep links. */}
+      {/* ---- the player island + lesson surface chrome (client) ----
+          The island opens the overlay player and owns ?step= / ?mode=
+          deep links; the chrome island keeps the feedback FAB and the
+          analytics tracker without the landing underneath (T6). */}
       <ConceptPlayer conceptId={id} courseId={mod.id} locale={locale} />
-      <Page initialModule={mod.id} conceptContext={id} />
+      {/* ---- T6 (deep-link ghosting, Director D1): the lesson IS the
+          page now. The embedded landing used to render underneath the
+          overlay — a direct load painted home before the overlay
+          chunk arrived. JS visitors get a fixed skeleton backdrop at
+          z-0 (the overlay covers it from its first paint); no-JS
+          visitors (crawlers) never see it. Closing still routes to
+          the module landing (ConceptPlayer onClose). ---- */}
+      <div className="concept-backdrop" aria-hidden="true" />
+      <ConceptSurfaceChrome conceptId={id} courseId={mod.id} />
     </div>
   );
 }

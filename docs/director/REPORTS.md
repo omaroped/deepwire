@@ -32,10 +32,12 @@ Changed: `scripts/d3b-morph-strip.mjs` only — no app code. The page clock
 exact +100 ms increments from the press, so every tile renders the morph at exactly
 t = 0/100/200/300/400/500 ms (your option 2: "step a mocked performance.now"). Tiles are
 the stage element at native 1078 px (≥ 640 rule), cropped to the stage — no blank margins.
-Two strips: forward 2→3 and T5 back 3→2. Pixel-QA of the tiles: pedestal centroid glides
-monotonically 26.6 → 45.0 % (ease-in-out S: +0.4/+2.2/+6.3/+8.0/+1.5 % per 100 ms) and back
-46.0 → 27.0 % monotonic — back = reverse. Leave-fade visible at +100 ms, caption held
-during morph, entering step mounts after settle.
+Two strips: forward 2→3 and T5 back 3→2. Pixel-QA of the tiles (corrected in the D2c
+follow-up — the first tracker's dark-pixel centroid swept in the leg links and read low):
+the pedestal's ground-line run glides monotonically 26 → 27 → 30 → 40 → 50 → 54 % of stage
+width (ease-in-out S, landing on 520/960) and back 54 → 54 → 50 → 40 → 30 → 27 % — the same
+path reversed. Leave-fade visible at +100 ms, caption held during morph, entering step mounts
+after settle.
 Evidence: docs/evidence/D/D3b/ (2 strips + s2-before/s3-after + s3-before/s2-after-back)
 Not done / doubts: none — the frozen-clock window covers only the capture; after unfreeze
 the morph settles in the same real frame it would have.

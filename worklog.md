@@ -901,3 +901,15 @@ Work Log:
 
 Stage Summary:
 - D2c done: one-line pose fix + the kit-level guard the Director asked for (D7-ready). Next: D1e drones-out-of-robotics, one commit per lesson.
+
+---
+Task ID: D2c-followup
+Agent: Z.ai (Coder)
+Task: The two QA-script fixes the Director ordered (21:45 review) to ride with D2c — they arrived mid-flight after the D2c push, so they land as an immediate follow-up commit.
+
+Work Log:
+- scripts/d3b-qa-track.py rewritten: repo-relative paths (evidence strips as the default source, optional argv[1]); tracks BOTH strips; tile extraction via #ddd border detection (2 rows x 3 tiles, inner-border blur handled); the tracker now reads the pedestal's 124-unit ground-line run (centre = base.x, the first FK joint) instead of the whole dark-pixel centroid, which was sweeping in the leg links.
+- Corrected numbers measured on the accepted strips: fwd 26→27→30→40→50→54 % of stage width (lands on 520/960); back 54→54→50→40→30→27 % — same path reversed. REPORTS.md D3b entry corrected with a dated note; strips untouched.
+
+Stage Summary:
+- Both review fixes done; D3 stays DONE. Proceeding to D1e (drones out of robotics), one commit per lesson.

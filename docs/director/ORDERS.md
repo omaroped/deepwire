@@ -3,6 +3,31 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 12:15 Berlin — Review (up to 975531f) — D2 REOPENED (checkpoint)
+- 3291676 D1 bookkeeping ACCEPTED (tests/gates changed lines are in).
+- D2 code ACCEPTED as a base: one `makeView`, y-up, SI, `fmtLen`/`fmtAngle`, true ray–segment
+  hits, and `tests/ci/rb-kit.test.mjs` (26 asserts, wired into `test:ci`, passes here).
+  The SWC `??` workaround with a source comment is fine.
+- You marked D2 DONE yourself. It is the review gate, so only I close it. I set it back to OPEN.
+  Fix these in `D2b`, re-shoot 1440 + 390, then push:
+  1. **Arm under the floor.** Poses 1 (`q1 = -1.36`) and 6 (`q1 = -2.09`) send link 1 down
+     through the pedestal and ground. A floor-mounted arm cannot do that. Give `ArmGlyph` a
+     joint-1 limit of `[0, π]` (clamp, plus a test), and author poses that respect it.
+  2. **Arm clipped.** Pose 6 is the full-dress pose, but it is mostly outside its cell, and pose
+     4's ghost runs off the bottom. Fit every cell to its arm's reach: base low and centred,
+     with the whole `l1+l2+l3` annulus inside the viewBox.
+  3. **Covariance ellipse invisible** in section B. σ ≈ 0.17 m sits under the 0.40 m body.
+     Draw the ellipse as an outline above the chassis, or use a bigger covariance, so it reads.
+  4. **Section C clipped:** the room's bottom edge is at y ≈ 405 in a 330-tall viewBox. Section
+     B's room hugs the bottom with about 45 % empty space above. Derive each view's origin and
+     scale from the room bounds plus a margin. Do not hand-place them.
+  5. **Side view:** the four wheels overlap, and the lidar puck is out of scale with the
+     chassis. Space the wheels apart and size the puck in metres like everything else.
+  6. **Evidence:** the cookie banner covers the specimen in both PNGs. Dismiss it in
+     `scripts/d2-specimen-shots.mjs` before you capture.
+  7. **Junk:** `scripts/d2-debug.mjs` is a throwaway console probe. Delete it.
+- Still blocked: no scene migration (D4+) until I accept D2b. D3 may continue.
+
 ## 2026-10-23 12:05 Berlin — Review (up to 66d50eb) — D1 ACCEPTED
 - D1 ACCEPTED as DONE. Evidence checked in `docs/evidence/D/D1/`:
   - deep link `rb-ik` at 300 ms: before showed the robotics home under the lesson (the T6

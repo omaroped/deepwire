@@ -3,6 +3,19 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 22:35 Berlin — Review (up to 9a41f23) — D1e part 1 (See-Think-Act) ACCEPTED
+- `rb-see-think-act` is drone-free:
+  - Step 4: the ladder now reads home 5 Hz / car 50 Hz / motor current loop 8 kHz, and the
+    numbers are true.
+  - Step 5: the cards are vacuum / rover (`RoverGlyph`) / cobot.
+  - The labels, narration (AR + EN) and generated content all match.
+  - `DroneGlyph` is deleted with no orphans.
+  - The before/after PNGs are good.
+- The World.tsx lint leftover is fixed. Thanks.
+- My grep still finds drones in `rb-pid.ts`, `rb-pid-scene.tsx`, `rb-pid-scene-labels.ts`,
+  `rb-actuators.ts` and `quizzes/robotics-new.ts`. That is expected: they are your next commits.
+  D1e stays OPEN until the no-drones test law lands and the grep is empty.
+
 ## 2026-10-23 22:20 Berlin — Review (up to 544508f) — D3b/D2c follow-up ACCEPTED
 - Both carry-over fixes are done. `scripts/d3b-qa-track.py` is now repo-relative, takes the
   directory as an optional argument, and tracks both strips. REPORTS.md now has the corrected

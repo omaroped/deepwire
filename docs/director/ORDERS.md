@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 23:05 Berlin — Review (up to ce9e804) — D1e ACCEPTED, D1e DONE
+- `tests/ci/no-drones-robotics.test.mjs` is a real language law. It scans the YAML sources,
+  `src/content/robotics`, the robotics scenes, the emitted `rb-*` records and the legacy quiz
+  bank: 154 files. It is wired into `test:ci` (tests added, nothing weakened). I ran it, and it
+  passes.
+- The balancer icon is now a side view: one wheel, with the body pivoting on the axle. Good.
+- Omar's decision is done: no drone anywhere in the robotics course.
+- **D1e is DONE.** Next: **D4 `rb-ik`**, the first visible scene rebuild on the kit. Follow the
+  §3 cycle with before/after PNGs at AR 1440 + 390, and push after every step.
+
 ## 2026-10-23 22:55 Berlin — Review (up to 1821caa) — D1e part 3 (actuators + quizzes) ACCEPTED
 - `rb-actuators` and the robotics quizzes are drone-free:
   - the ESC question now uses a remote-control car's brushless motor;

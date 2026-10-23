@@ -28,12 +28,12 @@ problems below. Fix all of them in D4c, before the loop/EN/390 work.
 7. **s5 plots.** The θ1 plot box sits on the ring and the base. Each plot's title collides
    with its own curve. There are no axes or units. Give each plot a 0-line and a unit, and keep
    them clear of the arm's reach.
-8. **The d = 0 guard from my 23:15 order is missing.** Add the `d < 1e-9` branch and its assert.
+8. ~~d = 0 guard~~: DONE in 81c830f (landed while I wrote this). I checked it and the assert passes. Accepted.
 9. **Commit hygiene.** f116d1f is the scene rebuild but is titled "D4a: …solver". Title D4c
    honestly.
 10. **Before PNGs.** None exist. Capture the old scene from 0fcf3e3 (git worktree, AR 1440 + 390)
    into `docs/evidence/D/D4/before/`.
-Done means all 10 fixed, with after-PNGs re-shot at AR 1440 + 390 and EN 1440, plus the loop
+Done means items 1–7, 9 and 10 fixed, with after-PNGs re-shot at AR 1440 + 390 and EN 1440, plus the loop
 strip and a REPORTS entry. Then D4 can close.
 
 ## 2026-10-23 23:15 Berlin — Review (up to 0fcf3e3) — D4a (IK solver) ACCEPTED

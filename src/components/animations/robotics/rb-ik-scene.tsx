@@ -32,7 +32,7 @@ import type { RbIkLabels } from "./rb-ik-scene-labels";
 import { fk2Points, solveIK2, type IkBranch, type WorldPt } from "./rb-kit";
 import {
   ACC, AMBER, CYAN, DANGER, GREEN, INK3, VIOLET,
-  ARM, BASE, BY, BY5, GEO, GEO_TGT, N, P0, P1, P2, P3, P4, P5, P6, TRACK, TRACKED,
+  ARM, BASE, BY, BY5, GEO, GEO_TGT, N, P0, P1, P2, P3, P4, P5, P6, S5, TRACK, TRACKED,
   Annulus, Arm2, Ltr, Readout, TargetHandle, deg, fmtM, num, plotPath, w2s,
   type IkSolution,
 } from "./rb-ik-scene-parts";
@@ -115,9 +115,9 @@ function StepGeometry({ labels: L }: { labels: RbIkLabels }) {
         <DimLine x1={b.x} y1={b.y + 18} x2={t.x} y2={t.y + 18} color={AMBER} />
         <Lbl x={(b.x + t.x) / 2} y={b.y + 40} size={12.5} weight={700} fill={AMBER}><Ltr>{`d = ${fmtM(GEO.d, L.lang, L.unitM)}`}</Ltr></Lbl>
         <Lbl x={(b.x + e.x) / 2 - 26} y={(b.y + e.y) / 2} size={12.5} weight={700} fill={CYAN}><Ltr>{`l1 = ${fmtM(ARM.l1, L.lang, L.unitM)}`}</Ltr></Lbl>
-        <Lbl x={(e.x + t.x) / 2 + 14} y={(e.y + t.y) / 2 + 24} size={12.5} weight={700} fill={GREEN}><Ltr>{`l2 = ${fmtM(ARM.l2, L.lang, L.unitM)}`}</Ltr></Lbl>
+        <Lbl x={(e.x + t.x) / 2 - 10} y={(e.y + t.y) / 2 + 30} size={12.5} weight={700} fill={GREEN}><Ltr>{`l2 = ${fmtM(ARM.l2, L.lang, L.unitM)}`}</Ltr></Lbl>
         <path d={`M ${b.x + 46} ${b.y} A 46 46 0 0 0 ${b.x + 46 * Math.cos(up.a1)} ${b.y - 46 * Math.sin(up.a1)}`} fill="none" stroke={CYAN} strokeWidth={1.8} />
-        <Lbl x={b.x + 58} y={b.y - 12} size={11.5} fill={CYAN}><Ltr>{`θ1 = ${num(`${GEO.th1.toFixed(1)}°`, L.lang)}`}</Ltr></Lbl>
+        <Lbl x={b.x + 84 * Math.cos(up.a1 / 2)} y={b.y - 84 * Math.sin(up.a1 / 2) + 4} size={11.5} fill={CYAN}><Ltr>{`θ1 = ${num(`${GEO.th1.toFixed(1)}°`, L.lang)}`}</Ltr></Lbl>
         <Arm2 pose={up} color={ACC} />
         <circle cx={t.x} cy={t.y} r={6} fill={AMBER} className="dw-glow-robotics" />
       </motion.g>
@@ -134,7 +134,7 @@ function StepGeometry({ labels: L }: { labels: RbIkLabels }) {
         ))}
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.0, duration: 0.4 }}>
-        <Check x={t.x + 28} y={t.y - 18} size={15} color={GREEN} />
+        <Check x={t.x + 34} y={t.y - 6} size={15} color={GREEN} />
       </motion.g>
     </motion.g>
   );
@@ -220,7 +220,7 @@ function StepMotion({ labels: L, stepT }: { labels: RbIkLabels; stepT: number })
   const idx = Math.max(0, Math.min(N - 1, Math.floor(stepT * N)));
   const cur = TRACKED[idx];
   const w = TRACK[idx];
-  const t = w2s(w, BY5);
+  const t = w2s(w, BY5, S5);
   const boxes = [
     { x: 70, y: 448, w: 240, h: 62 },
     { x: 360, y: 448, w: 240, h: 62 },
@@ -234,11 +234,11 @@ function StepMotion({ labels: L, stepT }: { labels: RbIkLabels; stepT: number })
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s5Hint}</Lbl>
-      <Annulus breachOuter={false} breachInner={false} oy={BY5} />
+      <Annulus breachOuter={false} breachInner={false} oy={BY5} sc={S5} />
 
       {/* the ب stroke the target rides — world path through w2s(·, BY5) */}
       {(() => {
-        const wp = (w: WorldPt) => { const q = w2s(w, BY5); return `${q.x.toFixed(1)} ${q.y.toFixed(1)}`; };
+        const wp = (w: WorldPt) => { const q = w2s(w, BY5, S5); return `${q.x.toFixed(1)} ${q.y.toFixed(1)}`; };
         const dPath = `M ${wp(P0)} C ${wp(P1)} ${wp(P2)} ${wp(P3)} C ${wp(P4)} ${wp(P5)} ${wp(P6)}`;
         return (
           <g>
@@ -247,10 +247,10 @@ function StepMotion({ labels: L, stepT }: { labels: RbIkLabels; stepT: number })
           </g>
         );
       })()}
-      {(() => { const q = w2s(P0, BY5); return <Lbl x={q.x + 4} y={q.y + 34} size={12} fill={CYAN}>{L.pathLabel}</Lbl>; })()}
+      {(() => { const q = w2s(P0, BY5, S5); return <Lbl x={q.x + 4} y={q.y + 34} size={12} fill={CYAN}>{L.pathLabel}</Lbl>; })()}
 
       {/* the tracked arm — the REAL solver at every frame (origin shifted up) */}
-      <Arm2 pose={cur.pose} color={ACC} oy={BY5} />
+      <Arm2 pose={cur.pose} color={ACC} oy={BY5} sc={S5} />
       <circle cx={t.x} cy={t.y} r={6.5} fill={AMBER} className="dw-glow-robotics" />
       <Chip x={t.x} y={t.y - 40} label={L.target} color={AMBER} fontSize={11.5} h={24} />
 

@@ -10,14 +10,23 @@ mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
 
 async function shoot(locale, vp, tag, withHoleDrag) {
-  const page = await browser.newPage({ viewport: vp });
+  /* a FRESH context per locale: the lang cookie from one visit poisoned
+     the next (the EN shots were byte-identical to AR — Director 23:50 #2) */
+  const ctx = await browser.newContext({ viewport: vp });
+  const page = await ctx.newPage();
   for (const step of [1, 2, 3, 4, 5]) {
     await page.goto(`${BASE}/${locale}/robotics/rb-ik?step=${step}`, { waitUntil: "networkidle" });
     await page.waitForTimeout(700);
     const accept = page.locator(".terms-accept");
     if (await accept.isVisible().catch(() => false)) { await accept.click(); await page.waitForTimeout(250); }
     await page.waitForTimeout(step === 2 ? 3600 : 1800);
+    /* prove the locale honestly: the scene title must match it */
+    const title = await page.locator('svg[viewBox="0 0 960 540"] text').first().textContent();
+    console.log(`  ${tag} s${step} title: ${title?.trim()}`);
     if (withHoleDrag && step === 4) {
+      /* the OUTSIDE state first (the default) — then drag into the hole */
+      await page.locator('svg[viewBox="0 0 960 540"]').first().screenshot({ path: resolve(OUT, `rb-ik-s4-${tag}.png`) });
+      console.log(`  rb-ik-s4-${tag}.png (outside default)`);
       /* drag the handle from the outside default INTO the inner hole.
          The world→page map is CALIBRATED from the DOM: the outer ring's
          r = 0.9·S and cx/cy = the base — no magic constants. */
@@ -49,9 +58,9 @@ async function shoot(locale, vp, tag, withHoleDrag) {
     }
     const name = withHoleDrag && step === 4 ? `rb-ik-s4-${tag}-hole.png` : `rb-ik-s${step}-${tag}.png`;
     await page.locator('svg[viewBox="0 0 960 540"]').first().screenshot({ path: resolve(OUT, name) });
-    console.log(name);
+    console.log(`  ${name}`);
   }
-  await page.close();
+  await ctx.close();
 }
 
 await shoot("ar", { width: 1440, height: 900 }, "ar-1440", true);

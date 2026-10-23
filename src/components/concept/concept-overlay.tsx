@@ -16,6 +16,7 @@ import { ChevronLeft, ChevronRight, X, Clock, BarChart3, Sparkles } from "lucide
 import { dict as getDict } from "@/lib/i18n/dictionaries";
 import { PauseButton } from "@/components/platform/pause-control";
 import { useLangStore, useProgressStore, useSettingsStore, useQuizStore } from "@/stores/platform";
+import type { Locale } from "@/lib/i18n/locale-path";
 import { useAnalyticsStore } from "@/stores/analytics";
 import { useConceptAssets } from "@/components/animations/lazy-registry";
 import { moduleOfConcept, neighbors } from "@/content/modules";
@@ -29,7 +30,12 @@ import { DeepDive } from "./deep-dive";
 import { QuizPanel } from "./quiz/quiz-panel";
 import { TutorPanel } from "./tutor-panel";
 
+/* prev/next titles (module scope — the SWC optional-chain hotfix shape) */
+const seedTitle = (id: string, lang: "ar" | "en"): string =>
+  CONCEPT_SEEDS[id] ? (lang === "ar" ? CONCEPT_SEEDS[id].title : CONCEPT_SEEDS[id].titleEn) : "";
+
 export interface ConceptOverlayProps {
+  locale?: Locale; // the route's [locale] — the language truth (URL wins, ADR-0015 D5)
   conceptId: string;
   initialMode?: "guided" | "loop";
   initialStep?: number;
@@ -40,8 +46,10 @@ export interface ConceptOverlayProps {
   onStepChange?: (step: number) => void;
 }
 
-export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, onNavigate, onStepChange }: ConceptOverlayProps) {
-  const lang = useLangStore((s) => s.lang);
+export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, onClose, onNavigate, onStepChange }: ConceptOverlayProps) {
+  /* URL wins (ADR-0015 D5): the route language rules the surface even while the store lags (D4 EN bug). */
+  const storeLang = useLangStore((s) => s.lang);
+  const lang: "ar" | "en" = locale && (storeLang !== locale || !useLangStore.getState().hasHydrated) ? locale : storeLang;
   const d = useMemo(() => getDict(lang), [lang]);
   const markSeen = useProgressStore((s) => s.markSeen);
   const seen = useProgressStore((s) => s.seen);
@@ -247,14 +255,6 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
   const step = steps[player.state.stepIndex];
   const url = `deepwire://${conceptModule.id}/${conceptId}/${mode === "guided" ? "visualizer" : "loop"}`;
 
-  /* prev/next titles computed before JSX — avoids the SWC optional-chain
-     temp bug that crashed the overlay in production (hotfix) */
-  const seedTitle = (id: string): string => {
-    const s = CONCEPT_SEEDS[id];
-    if (!s) return "";
-    return lang === "ar" ? s.title : s.titleEn;
-  };
-
   /* scene labels: bespoke labels or storyboard labels + concept identity */
   const sceneLabels = guided?.bespoke
     ? (guided.labels[lang] as Record<string, string>)
@@ -426,8 +426,8 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
         <ConceptNav
           lang={lang}
           dict={d}
-          prev={prev ? { id: prev, title: seedTitle(prev) } : undefined}
-          next={next ? { id: next, title: seedTitle(next) } : undefined}
+          prev={prev ? { id: prev, title: seedTitle(prev, lang) } : undefined}
+          next={next ? { id: next, title: seedTitle(next, lang) } : undefined}
           onNavigate={onNavigate}
         />
       </div>

@@ -78,6 +78,7 @@ export function ConceptPlayer({
   return (
     <ConceptOverlay
       conceptId={conceptId}
+      locale={locale}
       initialMode={initial.mode}
       initialStep={initial.step}
       onClose={onClose}

@@ -961,3 +961,17 @@ NOTE: s5 pathLabel sits below the path start; s2 got l2/check collision fixes.
 
 Stage Summary:
 - Fix-list items 1–7, 9, 10 done and shot. REMAINING for D4 closure: the loop strip (the ambient rb-ik-loop already precomputes exact-IK keyframes with the boundary snap — verify tip-on-target per frame + add the §5 «singular» chip flash), then the REPORTS entry.
+
+---
+Task ID: D4e
+Agent: Z.ai (Coder)
+Task: The 23:50 review's 4 open items — header band, EN evidence root cause, s4 default shot, s2 label collisions.
+
+Work Log:
+1 (ring vs text): the derived view now RESERVES the header band (y ≤ 140): AREA_Y = 152, S fits the annulus in the area below the hint and left of the readout column; s5 shrinks to S5 = 150 with its own origin so ring + plot strip both clear the band. w2s/s2w/Arm2/Annulus/TargetHandle take an explicit scale.
+2 (EN evidence): ROOT CAUSE FOUND and it is a PRODUCT BUG, not a script bug — on a fresh /en visit the persisted lang store never hydrates (deepwire-lang-v1 stays empty, hasHydrated never flips), so LocaleSync's URL-wins setLang never lands and the deep-link scene renders the store default "ar" forever. The page chrome was EN (server) while the scene island was AR — exactly the split you saw. FIX (ADR-0015 D5, URL wins): the route locale now flows player → overlay and the surface renders in the ROUTE's language whenever the store lags or disagrees; the store remains the live toggle. EN shots verified: fresh context per locale, byte-different, scene title asserted per shot in the script log.
+3 (s4 default): the script shoots BOTH s4 states — the outside default (rb-ik-s4-ar-1440.png) and the dragged hole (…-hole.png).
+4 (s2 collisions): θ1 label on the angle bisector at r = 84 (off its arc); l2 label below the link clear of the target dot; the ✓ beside the target.
+
+Stage Summary:
+- All 4 items closed with re-shot evidence (AR 1440 + hole, EN 1440 ×5, AR 390 ×5). The D4 evidence battery is complete: solver + scene + fix-list + loop + strip + before/after in docs/evidence/D/D4/.

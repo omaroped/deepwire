@@ -37,6 +37,15 @@ Evidence: docs/evidence/D/D4/ — AR 1440 ×5 + hole-drag, EN 1440 ×5, AR 390 �
 loop strip. The f116d1f subject mix-up (D4b content under a D4a title) is flagged in worklog.
 Tests added: rb-kit.test.mjs IK block (round trips, mirror branches, outer/inner, singularity,
 q2, d=0) — 62 asserts total, additions only (R7).
+e. your 23:50 items: header band reserved (the reach view fits below the
+   hint, left of the card; s5 shrinks to S5 = 150 so ring + plots both fit) ·
+   EN evidence ROOT-CAUSED — a product bug, not the script: a fresh /en visit
+   never hydrates the lang store, so LocaleSync's URL-wins setLang never lands
+   and the deep-link scene stayed "ar" (chrome EN, scene AR — your exact
+   observation). Fixed per ADR-0015 D5: the route locale flows player →
+   overlay and URL wins whenever the store lags; fresh-context EN shots are
+   byte-different and English. s4 default re-shot; s2 labels offset (θ1 on the
+   bisector, l2 below the link, ✓ beside the target).
 Next: D5 rb-kinematics (angle convention + metres + FK-chain step + loop) per §5.
 
 ### D1e — drones out of robotics (Omar's decision) — 4 commits

@@ -39,14 +39,20 @@ export const wbx = {
 const W = 960;
 const H = 540;
 const PAD = 30;
-const S = Math.min((W - 2 * PAD) / (wbx.maxX - wbx.minX), (H - 2 * PAD) / (wbx.maxY - wbx.minY));
+/* FIX 1 (Law 2): reserve the header band (title + hint, y ≤ 140) — the
+   reach view fits in the area BELOW it and left of the readout column */
+const HEADER = 140;
+const AREA_Y = HEADER + 12;
+const AREA_H = H - AREA_Y - 12;
+const S = Math.min((W - 2 * PAD) / (wbx.maxX - wbx.minX), AREA_H / (wbx.maxY - wbx.minY));
 export const BX = W / 2 - ((wbx.minX + wbx.maxX) / 2) * S;
-export const BY = H / 2 + ((wbx.minY + wbx.maxY) / 2) * S;
-/* s5's shifted origin: ring up, plots own the bottom strip */
-export const BY5 = 216;
+export const BY = AREA_Y + AREA_H / 2 + ((wbx.minY + wbx.maxY) / 2) * S;
+/* s5: a touch smaller so ring + plot strip both clear the header */
+export const S5 = 150;
+export const BY5 = AREA_Y + S5 * (ARM.l1 + ARM.l2) + 6;
 
-export const w2s = (w: WorldPt, oy = BY) => ({ x: BX + w.x * S, y: oy - w.y * S });
-export const s2w = (x: number, y: number, oy = BY): WorldPt => ({ x: (x - BX) / S, y: (oy - y) / S });
+export const w2s = (w: WorldPt, oy = BY, sc = S) => ({ x: BX + w.x * sc, y: oy - w.y * sc });
+export const s2w = (x: number, y: number, oy = BY, sc = S): WorldPt => ({ x: (x - BX) / sc, y: (oy - y) / sc });
 
 /* FIX 4: an LTR isolate for every formula/number run inside RTL prose */
 export function Ltr({ children }: { children: React.ReactNode }) {
@@ -63,11 +69,11 @@ export const clampTgt = (w: WorldPt): WorldPt => ({
 type Pose = IkSolution;
 
 /* ---------- the drawn arm — one object, every step ---------- */
-export function Arm2({ pose, color, opacity = 1, ghost = false, oy }: { pose: Pose; color: string; opacity?: number; ghost?: boolean; oy?: number }) {
+export function Arm2({ pose, color, opacity = 1, ghost = false, oy, sc }: { pose: Pose; color: string; opacity?: number; ghost?: boolean; oy?: number; sc?: number }) {
   const { elbow, tip } = fk2Points(BASE, pose, ARM);
-  const e = w2s(elbow, oy);
-  const t = w2s(tip, oy);
-  const b = w2s(BASE, oy);
+  const e = w2s(elbow, oy, sc);
+  const t = w2s(tip, oy, sc);
+  const b = w2s(BASE, oy, sc);
   const w1 = ghost ? 8 : 11;
   const w2 = ghost ? 5 : 8;
   return (
@@ -86,15 +92,16 @@ export function Arm2({ pose, color, opacity = 1, ghost = false, oy }: { pose: Po
 
 /* the draggable target handle (world state lives in the step) */
 export function TargetHandle({
-  tgt, setTgt, color, labels,
+  tgt, setTgt, color, labels, sc,
 }: {
   tgt: WorldPt;
   setTgt: (w: WorldPt) => void;
   color: string;
   labels: RbIkLabels;
+  sc?: number;
 }) {
   const drag = useRef(false);
-  const p = w2s(tgt);
+  const p = w2s(tgt, undefined, sc);
   const move = (e: React.PointerEvent) => {
     if (!drag.current) return;
     const svg = (e.currentTarget as SVGGElement).ownerSVGElement;
@@ -102,7 +109,7 @@ export function TargetHandle({
     const r = svg.getBoundingClientRect();
     const sx = ((e.clientX - r.left) / r.width) * 960;
     const sy = ((e.clientY - r.top) / r.height) * 540;
-    setTgt(clampTgt(s2w(sx, sy)));
+    setTgt(clampTgt(s2w(sx, sy, undefined, sc)));
   };
   return (
     <g
@@ -125,14 +132,14 @@ export function TargetHandle({
 }
 
 /* the workspace annulus: outer l1+l2, inner |l1−l2| — red on breach */
-export function Annulus({ breachOuter, breachInner, oy }: { breachOuter: boolean; breachInner: boolean; oy?: number }) {
+export function Annulus({ breachOuter, breachInner, oy, sc }: { breachOuter: boolean; breachInner: boolean; oy?: number; sc?: number }) {
   const outer = ARM.l1 + ARM.l2;
   const inner = Math.abs(ARM.l1 - ARM.l2);
-  const c = w2s(BASE, oy);
+  const c = w2s(BASE, oy, sc);
   return (
     <g>
-      <circle cx={c.x} cy={c.y} r={outer * S} fill="none" stroke={breachOuter ? DANGER : INK3} strokeWidth={breachOuter ? 2.6 : 1.8} strokeDasharray="7 9" opacity={breachOuter ? 1 : 0.9} />
-      <circle cx={c.x} cy={c.y} r={inner * S} fill="none" stroke={breachInner ? DANGER : INK3} strokeWidth={breachInner ? 2.6 : 1.8} strokeDasharray="4 6" opacity={breachInner ? 1 : 0.8} />
+      <circle cx={c.x} cy={c.y} r={outer * (sc ?? S)} fill="none" stroke={breachOuter ? DANGER : INK3} strokeWidth={breachOuter ? 2.6 : 1.8} strokeDasharray="7 9" opacity={breachOuter ? 1 : 0.9} />
+      <circle cx={c.x} cy={c.y} r={inner * (sc ?? S)} fill="none" stroke={breachInner ? DANGER : INK3} strokeWidth={breachInner ? 2.6 : 1.8} strokeDasharray="4 6" opacity={breachInner ? 1 : 0.8} />
     </g>
   );
 }

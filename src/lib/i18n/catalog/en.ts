@@ -56,7 +56,6 @@ export const en: Catalog = {
       networking: "Networking",
       robotics: "Robotics",
       python: "Python",
-      drones: "Drones",
       security: "Security",
       linux: "Linux",
       cloud: "Cloud",

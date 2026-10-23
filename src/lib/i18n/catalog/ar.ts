@@ -59,7 +59,6 @@ export const ar = {
       networking: "الشبكات",
       robotics: "الروبوتات",
       python: "بايثون",
-      drones: "الطائرات المسيرة",
       security: "الأمن",
       linux: "لينكس",
       cloud: "السحابة",

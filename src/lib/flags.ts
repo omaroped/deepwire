@@ -19,8 +19,6 @@ export interface FeatureFlags {
   labs: boolean;
   /** the opt-in field-data beacon */
   rumOptIn: boolean;
-  /** the drones course visibility (rides rights until closed) */
-  dronesCourse: boolean;
 }
 
 const preview = process.env.VERCEL_ENV === "preview";
@@ -32,7 +30,6 @@ export function resolveFlags(): FeatureFlags {
     feedback: hasFlag("FEATURE_FEEDBACK_OFF") ? false : true,
     labs: hasFlag("FEATURE_LABS_OFF") ? false : true,
     rumOptIn: false, // ships with the beacon decision
-    dronesCourse: hasFlag("FEATURE_DRONES_OFF") ? false : true,
   };
 }
 

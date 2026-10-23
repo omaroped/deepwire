@@ -913,3 +913,17 @@ Work Log:
 
 Stage Summary:
 - Both review fixes done; D3 stays DONE. Proceeding to D1e (drones out of robotics), one commit per lesson.
+
+---
+Task ID: D1e
+Agent: Z.ai (Coder)
+Task: D1e — drones out of the robotics course (Omar's 16:36 decision), one commit per lesson + the no-drones law.
+
+Work Log:
+- Commit 1 (rb-see-think-act): DroneGlyph deleted from the kit; step 4 Hz ladder racing-drone → motor current loop (8 kHz kept — real FOC current-loop rate); step 5 bodies drone → RoverGlyph (translate+scale, origin-centred glyph); labels racingDrone/drone → motorCurrent/rover (ar+en); content.yaml 6 spots (ar+en body, ar+en narration) → emit-robotics-records → gen:registry. Evidence sta-step4/5 before/after (AR 1440).
+- Commit 2 (rb-pid): step-5 vignette drone → self-balancing robot (gyroscope, hundreds of Hz — true); labels vgDrone → vgBalancer; yaml ar+en realWorld → emit → gen. Evidence pid-step5 before/after. Director nit folded in: side view = ONE wheel, body pivoting on the axle, tilt arc around the axle; pid-step5-after re-shot.
+- Commit 3 (rb-actuators + quizzes): realWorld drones → RC cars + gimbals (brushless + ESC story unchanged, numbers true); q4 ordering prompt/explanation drone → remote-control car (concept and items kept); robotics-new.ts mirror fixed.
+- Commit 4 (this): tests/ci/no-drones-robotics.test.mjs — law on /drone|درون|مسيّرة|طائرة بدون طيار/i across courses/robotics (the yaml SOURCE), src/content/robotics, robotics scenes/kits/labels, src/generated/content/rb-*.ts, quizzes/robotics-new.ts = 154 files; wired into test:ci after rb-kit. Guarding the source AND the mirrors so an emit can never re-drone them. py-oop/dhcp out of scope per the order.
+
+Stage Summary:
+- Robotics is drone-free at every layer; the law enforces it from the yaml source to the emitted records. Evidence in docs/evidence/D/D1e/. Next: D4 rb-ik rebuild per §5.

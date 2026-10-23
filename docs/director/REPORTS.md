@@ -13,6 +13,30 @@
 
 ## Entries
 
+### D1e — drones out of robotics (Omar's decision) — 4 commits
+Changed, one commit per lesson:
+1. rb-see-think-act: DroneGlyph deleted; step-4 Hz ladder "racing drone 8 kHz" → "motor
+   current loop 8 kHz" (a real FOC current-loop rate — numbers stay true); step-5 bodies
+   drone → rover (RoverGlyph); labels racingDrone/drone → motorCurrent/rover (ar+en);
+   content.yaml body + narration (ar+en) rewritten, re-emitted.
+2. rb-pid: step-5 vignette drone → self-balancing robot reading its gyroscope at hundreds
+   of Hz (true); labels vgDrone → vgBalancer; narration ar+en; your side-view nit folded in:
+   ONE wheel, body pivoting on the axle, tilt arc around the axle; pid-step5-after re-shot.
+3. rb-actuators + quizzes: realWorld "Drones fly on four brushless motors" → RC cars +
+   camera gimbals (brushless + ESC story unchanged); q4 ordering drone → remote-control
+   car (items and the ESC concept kept, question count unchanged); robotics-new.ts mirror
+   fixed to match.
+4. tests/ci/no-drones-robotics.test.mjs — the law you ordered: fails on
+   /drone|درون|مسيّرة|طائرة بدون طيار/i; scans courses/robotics (the yaml SOURCE) AND every
+   emitted mirror (src/content/robotics, robotics scenes/kits/labels, src/generated/content/
+   rb-*.ts, quizzes/robotics-new.ts) = 154 files, so an emit can never re-drone them; wired
+   into test:ci. Out of scope per the order: py-oop, dhcp.
+Tests added: no-drones-robotics.test.mjs (test:ci), listed under "tests added" as required.
+Evidence: docs/evidence/D/D1e/ — sta-step4/5 + pid-step5 before/after (AR 1440).
+Grep proof (required): `grep -rliE 'drone|درون|مسيّرة' src/content/robotics
+src/components/animations/robotics` → EMPTY (exit 1, no output).
+Next: D4 rb-ik rebuild per §5.
+
 ### D2c — robot out of the wall cell + Law-1 dev guard — (this commit)
 Changed: specimen §C robot pose `{ x: 0.3, y: -0.1 }` → `{ x: -0.45, y: 0.3 }` (the free cell
 (3, col 4)'s centre; the 0.40 m footprint clears the border and the wall column) · kit gains the

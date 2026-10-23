@@ -356,14 +356,15 @@ function StepEverywhere({ labels: L }: { labels: RbPidLabels }) {
               </g>
             ) : null}
             {i === 1 ? (
-              /* self-balancing robot: two wheels, a leaning inverted pendulum,
-                 and the tilt arc it keeps fighting (D1e) */
+              /* self-balancing robot, SIDE view: ONE wheel, the body pivoting
+                 on the axle, and the tilt arc it keeps fighting (D1e) */
               <g stroke={c.color} strokeWidth={1.8} fill="none" strokeLinecap="round">
-                <circle cx={cx - 8} cy={230} r={4.5} />
-                <circle cx={cx + 8} cy={230} r={4.5} />
-                <line x1={cx - 8} y1={230} x2={cx + 2} y2={202} />
-                <circle cx={cx + 2} cy={199} r={2.4} fill={c.color} />
-                <path d={`M ${cx - 13} 224 A 14 14 0 0 1 ${cx - 4} 208`} strokeDasharray="2.5 3" />
+                <circle cx={cx} cy={230} r={6} />
+                <circle cx={cx} cy={230} r={1.6} fill={c.color} stroke="none" />
+                <line x1={cx} y1={212} x2={cx} y2={230} strokeDasharray="2 3" opacity={0.45} />
+                <line x1={cx} y1={230} x2={cx + 12} y2={202} />
+                <circle cx={cx + 12} cy={199} r={2.4} fill={c.color} stroke="none" />
+                <path d={`M ${cx} 214 A 16 16 0 0 1 ${cx + 6.3} 215.3`} strokeDasharray="2.5 3" />
               </g>
             ) : null}
             {i === 2 ? (

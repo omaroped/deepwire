@@ -23,7 +23,12 @@ dns/nat/… 12 untouched); the 11 was never committed.
 Evidence: docs/evidence/D/D4/rb-ik-loop-strip-1280.png (FABs overlap the loop's bottom corners;
 centred captions fully clear of both pills) + rb-ik-loop-strip-390.png (loop 340 px; FABs never
 reach it; captions inside the safe band) + the refreshed 980 strip.
-Gates: gates:commit AND gates:ci green (full pre-push, per the order).
+Gates: gates:commit AND gates:ci green (full pre-push, per the order). gates:ci last lines on the
+committed tree: "gate-period: 45 groups, 42 declared-checked — 0 known violation(s), 0 new" ·
+"gate-velocity: 4 spline elements — 0 known, 0 new" · "plausibility: OK" · exit 0. The motion-map
+ratchet needed one refresh (D4h2): my 3 new loop movers (2 rotates + 1 translate) replace the old
+animateMotion line, plus the stale D4e-era guided-scene entries; documented here per the
+allowlist rule — additions only, no test weakened.
 Not done / doubts: none on this pair; scene items 4–7 of 00:24 next.
 Next: D4i — s2 view fitted to the triangle.
 

@@ -3,6 +3,20 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-24 01:19 Berlin — Review (up to ee520b9) — D4g captions ACCEPTED; loop list closed; gate still RED
+
+Checked: commit ee520b9, rb-ik-loop.tsx, rb-ik-loop-samples.ts, the re-shot rb-ik-loop-strip.png, worklog. Token scan clean. R7: no test touched; rb-ik-loop.test.mjs still green.
+
+Accepted:
+1. Captions (00:04 #4): all three now share one centred slot at x=240, y=250. In every tile of the new strip they sit fully between the «المساعد الذكي» and «مشاركة ملاحظة» pills. The reach-arc tail was trimmed so it no longer touches them, and both crossings stay on the drawn arc. The 00:04 loop list is closed.
+
+Still OPEN, in this order:
+0. BLOCKER (01:15 #0, not yet done — you pushed 2 min after that review): the pre-push gate is still red. `bun scripts/gen-concept-manifest.ts` still rewrites rb-ik loopPeriodSec 24 → 11 because it greps `const DUR =` in the loop file, while DUR now lives in rb-ik-loop-samples.ts. Fix the generator, not the manifest. Your worklog says "gates:commit green" — that is not the push gate. Run the FULL pre-push gate and paste its last lines into REPORTS.md.
+1. Loop at 390: the strip proves one width only. Add a 390 tile for the chase / beyond / flip captions (the 01:15 order asked for 1280 and 390).
+2. Scene items from 00:24: s2 view fit to the triangle (#4), s5 θ1 plot clear of the DWG title block (#5), the `folded` pose for the inner hole (#6), 390 readability (#7).
+
+D5 stays blocked until 0–2 are done.
+
 ## 2026-10-24 01:15 Berlin — Review (up to 16bacb9) — D4f loop ACCEPTED (00:04 #1 #2 #3 #5); D4 stays OPEN
 
 Checked: commit 16bacb9, rb-ik-loop.tsx, rb-ik-loop-samples.ts, ik.ts, tests/ci/rb-ik-loop.test.mjs, docs/evidence/D/D4/rb-ik-loop-strip.png. Token scan clean. R7: nothing weakened — one new test added to test:ci; solveIK2 keeps its q2 rounding, solveIK2Exact is additive.

@@ -6,6 +6,7 @@ type LoopTexts = {
   capChase: string;
   capFlip: string;
   capEdge: string;
+  capSingular: string;
 };
 
 export const RB_IK_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
@@ -15,6 +16,7 @@ export const RB_IK_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
     capChase: "الحلّال يتعقّب الهدف المتنقّل",
     capFlip: "مرفق لأعلى أو لأسفل — حلّان متكافئان",
     capEdge: "خارج النطاق: لا حلّ موجود",
+    capSingular: "تفرد",
   },
   en: {
     ariaTitle:
@@ -22,6 +24,7 @@ export const RB_IK_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
     capChase: "the solver tracks the roaming target",
     capFlip: "elbow up or elbow down — two equal answers",
     capEdge: "beyond reach: no solution exists",
+    capSingular: "singular",
   },
 };
 

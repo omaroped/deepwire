@@ -13,6 +13,32 @@
 
 ## Entries
 
+### D4 — rb-ik rebuild (§5) — a (solver) + b (scene) + c (fix-list) + d (loop) — (this commit)
+a. rb-kit/ik.ts: solveIK2 — the real law-of-cosines solver (metres, both branches, outer/inner
+   reach, stretched fallback, q2) + fk2Points; the ROUND TRIP exposed the old scene's rel2 sign
+   bug (+s(π−γ) — the tip never landed); correct −s(π−γ); d=0 inner fold + assert (your 23:15).
+b. rb-ik-scene rebuilt on the kit: s1 draggable target in metres + live θ readouts (arm follows
+   the drag); s2 the base–elbow–target triangle (d/l1/l2 marked) + the law of cosines lighting
+   line by line with the real numbers; s3 elbow-up/down BOTH landing on the target + learner
+   toggle + the solver-pick rule; s4 outer bound AND the |l1−l2| inner hole; s5 the ب path in
+   WORLD metres, the real solver tracking, three live mini-plots (θ1, θ2, d) replacing the old
+   identical panels. Split into rb-ik-scene-parts.tsx for the file-size ratchet.
+c. your fix-list 1–7, 9, 10: the view DERIVED from the reach (whole annulus inside, s5 ring up
+   for the plot strip) · «قانون جيوب التمام» everywhere · s4 opens OUTSIDE (red, stretched) +
+   the hole state captured by a REAL drag (world→page map calibrated from the ring's DOM
+   r/cx/cy) · Ltr isolates on every formula run, one digit system, signed θ2 + branch name ·
+   s3 pill/check repositioned · plots: titles above, real 0-line, units · before PNGs from a
+   0fcf3e3 worktree (AR 1440 + 390) in docs/evidence/D/D4/before/.
+d. the loop (§5/§6): rebuilt on solveIK2 — 61 precomputed keyTimes around the circuit, so the
+   tip never leaves a reachable target (your loop law); DUR 12 → 24 s (L6); the «تفرد» singular
+   chip flashes while stretched; seamless wrap. Strip: docs/evidence/D/D4/rb-ik-loop-strip.png
+   (8 frames, SMIL clock seeked — pauseAnimations + setCurrentTime, no wall-clock capture).
+Evidence: docs/evidence/D/D4/ — AR 1440 ×5 + hole-drag, EN 1440 ×5, AR 390 ×5, before/ ×10,
+loop strip. The f116d1f subject mix-up (D4b content under a D4a title) is flagged in worklog.
+Tests added: rb-kit.test.mjs IK block (round trips, mirror branches, outer/inner, singularity,
+q2, d=0) — 62 asserts total, additions only (R7).
+Next: D5 rb-kinematics (angle convention + metres + FK-chain step + loop) per §5.
+
 ### D1e — drones out of robotics (Omar's decision) — 4 commits
 Changed, one commit per lesson:
 1. rb-see-think-act: DroneGlyph deleted; step-4 Hz ladder "racing drone 8 kHz" → "motor

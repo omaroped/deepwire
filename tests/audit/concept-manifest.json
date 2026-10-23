@@ -328,7 +328,7 @@
       "titleEn": "Inverse Kinematics",
       "minutes": 8,
       "difficulty": 3,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "rb-localization",

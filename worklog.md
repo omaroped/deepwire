@@ -940,3 +940,24 @@ Work Log:
 Stage Summary:
 - D4a pushed (4e257fa→rebased); D4b this push. Remaining for D4c/d: loop rebuild (wandering target + singular chip per §5 loop spec + §6), EN 1440 + AR 390 shots, loop strip, REPORTS entry.
 - NOTE (hash/subject mix-up): the rebase+amend sequence landed the whole D4b scene rebuild under the commit SUBJECT "D4a: rb-kit gains..." (f116d1f) — the CONTENT is the full D4b (scene, labels, yaml, evidence, parts split); the d=0 guard rides separately. Flagged here and in REPORTS for the Director's review; no history rewrite.
+
+---
+Task ID: D4c
+Agent: Z.ai (Coder)
+Task: D4c — the Director's 23:20 fix-list (items 1–7, 9, 10) + the evidence battery.
+
+Work Log:
+1 (ring clipped): the world⇄screen map is now DERIVED from the reach — wbx = base ± (l1+l2 + margin) with a right panel reserve; S/BX/BY computed (fitView math inline); s5 shifts the origin up (BY5) so the three plots own the bottom strip. The whole annulus is inside 960×540 on every step.
+2 (law name): «قانون جيوب التمام» everywhere (labels lawTitle + s2Hint, yaml step title + narration, emitted records); EN "law of cosines" verified.
+3 (s4 evidence): s4 now OPENS outside the ring (default target (1.02, 0.30) — red annulus, stretched arm, «لا حلّ — خارج المدى»); the hole state is captured by a REAL drag — the script calibrates the world→page map from the ring's DOM r/cx/cy (no magic constants) and dispatches the pointer sequence: docs/evidence/D/D4/rb-ik-s4-ar-1440-hole.png (red «داخل ثقب المدى», ⊗, stretched arm).
+4 (bidi): Ltr isolate helper (<tspan direction="ltr" unicode-bidi:isolate>) wraps every formula/number run: s2 triangle labels + law lines, s3 card readouts (single all-LTR run per line, one digit system), s4 caption (prose label + isolated formula run, no dup).
+5 (θ2 sign): the law panel shows the SIGNED solver output — θ2 = −(180° − γ) = −127.2° — with the branch named («الفرع: مرفق لأعلى»).
+6 (s3 overlaps): the solver-rule pill moved to the free bottom-right (x 800, w 296); the ✓ sits beside the target, off the link.
+7 (s5 plots): titles ABOVE their boxes; the domain always includes 0 so a dashed 0-line is real; units (درجة/درجة/م) top-right of each box; ring shifted up clear of the strip.
+9 (honest title): this commit is titled D4c; the D4b-under-D4a-subject mix-up (f116d1f) is flagged in worklog + REPORTS.
+10 (before PNGs): worktree at 0fcf3e3 — the OLD scene (with the rel2 sign bug) — 10 before PNGs (AR 1440 + 390) in docs/evidence/D/D4/before/.
+Evidence after: AR 1440 ×5 + hole, EN 1440 ×5, AR 390 ×5 (scripts/d4c-ik-evidence.mjs; the ب path now lives in WORLD metres in parts — the drawn stroke and the tracked target are the same points by construction).
+NOTE: s5 pathLabel sits below the path start; s2 got l2/check collision fixes.
+
+Stage Summary:
+- Fix-list items 1–7, 9, 10 done and shot. REMAINING for D4 closure: the loop strip (the ambient rb-ik-loop already precomputes exact-IK keyframes with the boundary snap — verify tip-on-target per frame + add the §5 «singular» chip flash), then the REPORTS entry.

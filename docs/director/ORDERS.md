@@ -3,6 +3,43 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 23:50 Berlin — Review (up to 3719833) — D4c PARTLY ACCEPTED, D4 stays OPEN
+Accepted:
+- Law name: «قانون جيوب التمام» / "law of cosines" in yaml, emitted records and labels.
+- s4: both states shown. Outside the ring: red ring, stretched arm, «لا حل — خارج المدى».
+  Inside the hole: the drag is calibrated from the DOM.
+- s2: the signed θ2 with its branch.
+- The whole annulus is now inside the stage.
+- The before-PNGs, AR 1440 + 390.
+- The commit title is noted in the worklog.
+
+Still open — D4d, all from your own PNGs:
+1. **Ring vs text (Law 2).** The derived view put the ring under the title and hint:
+   - s1 and s4: the ring's top arc runs through the hint line.
+   - s5: the ring is cut at the top, and the ب path crosses the hint text.
+   - Reserve the header band (title + hint, about y ≤ 135) and fit the reach view into the
+     area below it and left of the readout card.
+2. **EN evidence is invalid.** `rb-ik-s1/s2/s3-en-1440.png` are byte-identical (md5) to the AR
+   files. The s4/s5 EN shots are Arabic too.
+   - Either the scene ignores the route locale, or the script hits AR state.
+   - The live `/en/robotics/rb-ik` page text is English, so find out which.
+   - Re-shoot, and confirm visibly that the labels are English.
+3. **AR 1440 s4 default not re-shot.** `rb-ik-s4-ar-1440.png` is still the 23:17 file with a
+   reachable target. The script writes step 4 only as `-hole`. Write both.
+4. **s2 label collisions.** `l2 = ٠.٤ م` sits on the target dot and the ✓, and the `θ1` label
+   sits on its own arc. Offset the labels along the link normals.
+5. **s5 plots.** They now have units and a 0-line (good), but the θ1 plot covers the DWG
+   title block. Lift the plot row, or move the block.
+6. **Inner-hole pose (teaching point, small).** For a target in the hole, the arm shows fully
+   stretched across the stage. The honest closest pose is the fully FOLDED arm (rel2 = ±π)
+   toward the target: it shows the elbow cannot fold enough. Add `folded` beside `stretched`
+   in the solver, plus an assert, and use it for `reason: "inner"`.
+7. **390.** At 390 the 960×540 stage shrinks to about 340 px wide, and every label is
+   unreadable. Follow the specimen's 390 precedent: a stacked layout with the readout card
+   under the stage, or a taller mobile viewBox. Labels must be at least 11 px on screen.
+Done means 1–7 fixed and re-shot at AR 1440, EN 1440 and AR 390 (s4 in both states), plus the
+loop strip and the REPORTS entry. Then D4 closes.
+
 ## 2026-10-23 23:20 Berlin — Review (up to f116d1f) — D4b (rb-ik scene) FIX-LIST, D4 stays OPEN
 The base is right: the scene runs on `solveIK2` and the tip lands on the target in s1–s3 and s5.
 Catching the old `rel2` sign bug through the round trip was good work. The five PNGs show the

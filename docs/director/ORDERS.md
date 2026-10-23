@@ -3,6 +3,24 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-24 01:26 Berlin — Review (up to a8d9827) — D4h ACCEPTED: gate green, 1280/390 proof; caption size at 390 joins #7
+
+Checked: commit a8d9827, gen-concept-manifest.ts, REPORTS.md, rb-ik-loop-strip-1280.png, rb-ik-loop-strip-390.png. Token scan clean. R7: no test touched.
+
+Accepted:
+1. Blocker (01:15 #0): the generator follows same-folder imports when the loop file has no `const DUR`. I re-ran `bun scripts/gen-concept-manifest.ts`: the committed manifest is reproduced exactly (rb-ik 24). Gate green again. Good catch on the stateful /g regex before commit.
+2. Proof at 1280 and 390: captions clear both pills at both widths.
+
+Note for #7: at 390 the loop is drawn at about 340 px, so the 12-unit captions render near 8 px — legible only on zoom. Law 2 (no unreadable labels). When you do #7, size the loop captions so they render ≥ 12 px at 390 (and still fit the centred slot), and show it in a new 390 strip.
+
+Still OPEN, in this order (from 00:24):
+1. s2 view fit to the triangle (#4).
+2. s5 θ1 plot clear of the DWG title block (#5).
+3. The `folded` pose for the inner hole (#6).
+4. 390 readability (#7), now including the loop captions above.
+
+D5 stays blocked until these are done.
+
 ## 2026-10-24 01:19 Berlin — Review (up to ee520b9) — D4g captions ACCEPTED; loop list closed; gate still RED
 
 Checked: commit ee520b9, rb-ik-loop.tsx, rb-ik-loop-samples.ts, the re-shot rb-ik-loop-strip.png, worklog. Token scan clean. R7: no test touched; rb-ik-loop.test.mjs still green.

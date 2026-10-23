@@ -43,6 +43,21 @@ export function makeView(origin: ScreenPt, pxPerM: number): View {
   };
 }
 
+export interface Bounds { minX: number; minY: number; maxX: number; maxY: number }
+
+/** Derive a view from world bounds + an even margin (D2b: no
+ *  hand-placed origins). The bounds centre lands at the cell centre;
+ *  the scale is the largest px/m that fits the bounds with ≥ pad px
+ *  margin on every side (exactly pad on the binding axis). */
+export function fitView(b: Bounds, w: number, h: number, pad: number): View {
+  const bw = Math.max(1e-9, b.maxX - b.minX);
+  const bh = Math.max(1e-9, b.maxY - b.minY);
+  const pxPerM = q2(Math.min((w - 2 * pad) / bw, (h - 2 * pad) / bh));
+  const cx = (b.minX + b.maxX) / 2;
+  const cy = (b.minY + b.maxY) / 2;
+  return makeView({ x: q2(w / 2 - cx * pxPerM), y: q2(h / 2 + cy * pxPerM) }, pxPerM);
+}
+
 /** Rotate {x,y} by th (rad, CCW) — y-up convention. */
 export function rot(p: WorldPt, th: number): WorldPt {
   const c = Math.cos(th);

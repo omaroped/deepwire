@@ -8,14 +8,16 @@
  *     convention, and the °/cm formatting boundary;
  *   - fk: the drawn joint positions equal an INDEPENDENT naive
  *     FK recomputation for every authored specimen pose;
+ *   - D2b: the joint-1 mount limit [0, π] (clampQ1 + per-pose
+ *     limit) and fitView's derived (never hand-placed) origins;
  *   - geometry: TRUE ray–segment intersection (hit point,
  *     parallel miss, behind-origin miss, nearest-of-many);
  *   - covarianceToEllipse: eigen footprint of a 2×2 covariance.
  */
 import { strictEq, ok, failures } from "./assert.mjs";
-import { fk, reachAnnulus } from "../../src/components/animations/robotics/rb-kit/fk.ts";
+import { clampQ1, fk, Q1_LIMIT, reachAnnulus } from "../../src/components/animations/robotics/rb-kit/fk.ts";
 import { covarianceToEllipse, rayHits, raySegmentHit } from "../../src/components/animations/robotics/rb-kit/geometry.ts";
-import { fmtAngle, fmtLen, makeView, q2 } from "../../src/components/animations/robotics/rb-kit/units.ts";
+import { fitView, fmtAngle, fmtLen, makeView, q2 } from "../../src/components/animations/robotics/rb-kit/units.ts";
 import { SPECIMEN_ARM_POSES } from "../../src/components/animations/robotics/rb-kit/ArmGlyph.tsx";
 
 const near = (a, b, eps = 1e-9) => Math.abs(a - b) <= eps;
@@ -74,6 +76,35 @@ for (const [pi, pose] of SPECIMEN_ARM_POSES.entries()) {
 {
   const a = fk([0.3, Math.PI / 2], [1, 1]).abs;
   ok("angles are RELATIVE to the previous link", near(a[1] - a[0], Math.PI / 2, Q2_EPS));
+}
+
+/* ---------- D2b: the joint-1 mount limit [0, π] ---------- */
+{
+  ok("Q1_LIMIT = [0, π]", Q1_LIMIT.min === 0 && Q1_LIMIT.max === Math.PI);
+  strictEq("clampQ1 clamps a below-floor pose to 0", clampQ1([-1.36, 0.73, 0.63])[0], 0);
+  strictEq("clampQ1 clamps above π", clampQ1([4.2, 1])[0], Math.PI);
+  ok("clampQ1 leaves inner joints untouched", JSON.stringify(clampQ1([1.1, -2, 0.3])) === JSON.stringify([1.1, -2, 0.3]));
+  ok("clampQ1 identity inside the limit", clampQ1([0.7, 0.1])[0] === 0.7);
+  for (const [pi, pose] of SPECIMEN_ARM_POSES.entries()) {
+    ok(`specimen pose ${pi + 1}: q1 inside the mount limit [0, π]`, pose.q[0] >= Q1_LIMIT.min && pose.q[0] <= Q1_LIMIT.max);
+  }
+  /* the drawn pose IS the clamped pose: fk of clampQ1 == fk of the
+     hand-clamped equivalent (a floor arm never draws below ground) */
+  const c = clampQ1([-1.36, 0.73, 0.63]);
+  const want = naiveFk([0, 0.73, 0.63], [0.5, 0.4, 0.28]);
+  const got = fk(c, [0.5, 0.4, 0.28]).joints;
+  ok("clamped pose fk == fk with q1 = 0", got.every((p, i) => near(p.x, want[i].x, Q2_EPS) && near(p.y, want[i].y, Q2_EPS)));
+}
+
+/* ---------- D2b: fitView — derived views, no hand-placed origins ---------- */
+{
+  const v = fitView({ minX: -1.8, minY: -0.9, maxX: 1.8, maxY: 0.9 }, 710, 400, 28);
+  ok("fitView centres the bounds at the cell centre", v.toScreen({ x: 0, y: 0 }).x === 355 && v.toScreen({ x: 0, y: 0 }).y === 200);
+  const right = v.toScreen({ x: 1.8, y: 0 }).x;
+  const top = v.toScreen({ x: 0, y: 0.9 }).y;
+  ok("fitView: binding axis gets exactly the pad", near(710 - right, 28, 0.1));
+  ok("fitView: the other axis keeps ≥ pad", top >= 28 && 400 - v.toScreen({ x: 0, y: -0.9 }).y >= 28);
+  ok("fitView round trip through toWorld", near(v.toWorld(v.toScreen({ x: 1.1, y: 0.4 })).x, 1.1, 0.01) && near(v.toWorld(v.toScreen({ x: 1.1, y: 0.4 })).y, 0.4, 0.01));
 }
 
 /* ---------- reachAnnulus: the |l1−l2| .. l1+l2 annulus ---------- */

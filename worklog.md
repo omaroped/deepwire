@@ -836,3 +836,23 @@ Work Log:
 
 Stage Summary:
 - D2 DONE — specimen pushed for the Director's review gate (D4+ scene migration waits on it; D3 continues meanwhile per Order 1). Next: D3 transition helper (§7 T1–T5) adopted first in rb-kinematics.
+
+---
+Task ID: D2b
+Agent: Z.ai (Coder)
+Task: Director D2b (ORDERS 2026-10-23 12:15) — the 7 reopen fixes on the robotics kit + specimen; plus the session-start standing orders (fetch, survival markers).
+
+Work Log:
+- Session start: fetch OK after credentials auto-restore from /home/sync/.git-credentials-omaroped20-cell (bootstrap script at /home/sync/restore-git-credentials.sh — persistent, untracked, token never printed); pull --rebase fast-forwarded 79a9830 → ff24c7e (94 commits: D0/D1/D2 + reviews). The lost unpushed py-loops rebuild is MOOT per the 11:05 review; docs-lint allowlist + worklog reconcile had already landed (9fe21ec, 1d523c9).
+- Survival markers (Omar's step 3, today 2026-10-23): written in /home/z, /tmp, /mnt (unwritable — skipped), /home/sync, /home/user_skills, upload/, /tmp/my-project (/data, /workspace do not exist). EMPIRICAL RESULT across today's reset: SURVIVED — /home/sync (ossfs), /home/user_skills (PolarFS), /home/z/my-project/upload (ossfs), /tmp/my-project (PolarFS); GONE — /home/z and /tmp (container rootfs). Reported in REPORTS.md.
+- D2b 1 (arm under the floor): Q1_LIMIT [0, π] + clampQ1 in fk.ts (exact clamp, no q2 — the boundary IS π); ArmGlyph clamps and labels the clamped angles (readout matches drawing); the two below-floor poses (q1 = −1.36/−2.09) re-authored inside the limit.
+- D2b 2 (arm clipped): armCellView derives every cell's view from the cell size and the l1+l2+l3 reach — whole annulus inside the viewBox, base low and centred.
+- D2b 4 (sections B/C): new fitView(bounds, w, h, pad) in units.ts; both section views derive from the room bounds + 28 px margin — section C no longer clips at y ≈ 405, section B no longer hugs the bottom with dead space above; grid bounds derived from cols/rows × res.
+- D2b 3 (ellipse): MobileRobotGlyph draws the 1σ ellipse ABOVE the chassis (outline + light fill); specimen covariance 0.09/0.04/0.02 → σ ≈ 0.31 m so it reads beyond the 0.40 m body.
+- D2b 5 (side view): MobileRobotSide fully metre-sized — wheel r = 0.035 m on axles [0.05, 0.14, 0.26, 0.35] m (0.02 m clear gaps), lidar puck r = 0.03 m on a 0.14 m mast, metre-sized camera, metre ground overhang.
+- D2b 6/7 (evidence/junk): d2-specimen-shots.mjs dismisses the terms bar (.terms-accept) before capture and writes D2b after-PNGs; scripts/d2-debug.mjs deleted (git rm).
+- Tests: rb-kit.test.mjs 26 → 42 asserts — clampQ1 (below/above/identity/inner untouched), per-pose q1 within [0, π], clamped-fk equivalence, fitView centre + binding-axis pad + ≥ pad + round trip. bunx playwright install chromium (cache drift after the reset).
+- gates:commit green, gates:ci green on the committed tree, build green; re-shot 1440 + 390, before/after in docs/evidence/D/D2b/.
+
+Stage Summary:
+- D2b pushed; D2 stays OPEN (director-only review gate). Survival-marker conclusion: only network volumes (ossfs/PolarFS) survive resets — rootfs never does; credential restore now automated from /home/sync. Next: D3 transition helper (§7 T1–T5) adopted first in rb-kinematics.

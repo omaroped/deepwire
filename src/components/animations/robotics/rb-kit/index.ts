@@ -4,5 +4,17 @@ export { ArmGlyph, SPECIMEN_ARM_POSES, type ArmGlyphProps } from "./ArmGlyph";
 export { MobileRobotGlyph, MobileRobotSide, type MobileRobotGlyphProps, type MobileRobotPose } from "./MobileRobotGlyph";
 export { Landmark, OccupancyGrid, Room, squareRoomWalls, type OccupancyGridProps } from "./World";
 export { covarianceToEllipse, rayHits, raySegmentHit, type Segment } from "./geometry";
-export { fk, reachAnnulus, type FkSolution } from "./fk";
-export { arDigits, fmtAngle, fmtLen, makeView, q2, rot, type View, type WorldPt, type ScreenPt } from "./units";
+export { clampQ1, fk, Q1_LIMIT, reachAnnulus, type FkSolution } from "./fk";
+export {
+  arDigits,
+  fitView,
+  fmtAngle,
+  fmtLen,
+  makeView,
+  q2,
+  rot,
+  type Bounds,
+  type View,
+  type WorldPt,
+  type ScreenPt,
+} from "./units";

@@ -23,7 +23,7 @@
    ============================================================ */
 
 import React from "react";
-import { fk, reachAnnulus } from "./fk";
+import { clampQ1, fk, reachAnnulus } from "./fk";
 import { fmtAngle, makeView, q2, arDigits, type View } from "./units";
 
 export interface ArmGlyphProps {
@@ -65,7 +65,11 @@ export function ArmGlyph({
   view = makeView({ x: 70, y: 250 }, 150),
   lang = "ar",
 }: ArmGlyphProps) {
-  const { joints, abs, toolTh } = fk(q, links);
+  /* the joint-1 mount limit lives here (D2b): a floor-mounted arm
+     cannot send link 1 below the ground plane — clamp, then draw AND
+     label the clamped angles so the readout matches the drawing */
+  const qq = clampQ1(q);
+  const { joints, abs, toolTh } = fk(qq, links);
   const px = view.pxPerM;
   const base = view.toScreen(joints[0]);
   const tip = view.toScreen(joints[joints.length - 1]);
@@ -199,7 +203,7 @@ export function ArmGlyph({
                 fill={BODY_SOFT}
                 fontFamily="var(--font-mono-latin), var(--font-arabic), monospace"
               >
-                {fmtAngle(q[i], lang)}
+                {fmtAngle(qq[i], lang)}
               </text>
             </g>
           );
@@ -222,12 +226,14 @@ export function ArmGlyph({
 }
 
 /** The authored specimen poses (also the unit-test fixture: the test
- *  recomputes fk() for every pose independently and compares). */
+ *  recomputes fk() for every pose independently and compares, and
+ *  asserts every q1 sits inside the mount limit [0, π] — D2b: the two
+ *  below-floor poses (q1 = −1.36 / −2.09) are re-authored above ground. */
 export const SPECIMEN_ARM_POSES: ReadonlyArray<{ q: [number, number, number]; links: [number, number, number] }> = [
-  { q: [-1.36, 0.73, 0.63], links: [0.5, 0.4, 0.28] },
-  { q: [0, 0, 0], links: [0.5, 0.4, 0.28] },
-  { q: [1.05, -2.09, 0.52], links: [0.5, 0.4, 0.28] },
-  { q: [-0.52, 1.22, -0.79], links: [0.5, 0.4, 0.28] },
-  { q: [0.79, 0.79, 0.79], links: [0.5, 0.4, 0.28] },
-  { q: [-2.09, 1.75, 1.05], links: [0.5, 0.4, 0.28] },
+  { q: [1.15, 0.62, 0.55], links: [0.5, 0.4, 0.28] },
+  { q: [0.32, 0.88, -0.35], links: [0.5, 0.4, 0.28] },
+  { q: [1.85, -1.25, 0.95], links: [0.5, 0.4, 0.28] },
+  { q: [0.62, 1.35, -0.62], links: [0.5, 0.4, 0.28] },
+  { q: [0.95, 0.95, 0.95], links: [0.5, 0.4, 0.28] },
+  { q: [2.45, 1.1, -0.8], links: [0.5, 0.4, 0.28] },
 ];

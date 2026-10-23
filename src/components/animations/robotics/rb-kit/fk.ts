@@ -46,3 +46,18 @@ export function reachAnnulus(links: readonly number[]): { inner: number; outer: 
   const max = Math.max(...links);
   return { inner: Math.max(0, 2 * max - sum), outer: sum };
 }
+
+/** Joint-1 mount limit (D2b): the arm is floor-mounted on a pedestal,
+ *  so link 1 cannot rotate below the ground plane. The limit is the
+ *  upper half-plane [0, π] (CCW from +x, y-up). ArmGlyph clamps every
+ *  pose through clampQ1; authored poses must respect the limit anyway
+ *  (the rb-kit test enforces both). */
+export const Q1_LIMIT = { min: 0, max: Math.PI } as const;
+
+/** Clamp q[0] into the mount limit; q[1..] pass through untouched.
+ *  No q2 here: the clamp is exact min/max of the input, not a
+ *  trig-derived value — the limit boundary IS π, exactly. */
+export function clampQ1(q: readonly number[]): number[] {
+  if (q.length === 0) return [];
+  return [Math.min(Math.max(q[0], Q1_LIMIT.min), Q1_LIMIT.max), ...q.slice(1)];
+}

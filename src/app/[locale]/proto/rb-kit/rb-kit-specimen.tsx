@@ -24,14 +24,26 @@ import {
   SPECIMEN_ARM_POSES,
   fmtAngle,
   fmtLen,
+  fitView,
   makeView,
+  q2,
   squareRoomWalls,
   type View,
 } from "@/components/animations/robotics/rb-kit";
 import { SPECIMEN_TEXTS } from "./rb-kit-specimen-texts";
 
-const armView = (y: number): View => makeView({ x: 110, y }, 140);
 const ARM_LINKS: [number, number, number] = [0.5, 0.4, 0.28];
+
+/* D2b item 2: every cell is FITTED to its arm — scale and base derive
+   from the cell size and the l1+l2+l3 reach, so the whole workspace
+   annulus is inside the viewBox: base low and centred, never clipped. */
+function armCellView(links: readonly number[], w = 300, h = 250): View {
+  const R = links.reduce((s, l) => s + l, 0); /* outer reach, m */
+  const pad = 24; /* arc labels, joint badges, frame triads */
+  const bottom = 8; /* below the annulus */
+  const pxPerM = Math.min((w - 2 * pad) / (2 * R), (h - pad - bottom) / (2 * R));
+  return makeView({ x: q2(w / 2), y: q2(h - bottom - R * pxPerM) }, q2(pxPerM));
+}
 
 function ArmCell({ index, lang, show }: { index: number; lang: "ar" | "en"; show?: { arcs?: boolean; workspace?: boolean; frames?: boolean } }) {
   const pose = SPECIMEN_ARM_POSES[index];
@@ -43,7 +55,7 @@ function ArmCell({ index, lang, show }: { index: number; lang: "ar" | "en"; show
         links={pose.links ?? ARM_LINKS}
         gripper={index % 2 === 0 ? "open" : "closed"}
         show={show}
-        view={armView(205)}
+        view={armCellView(pose.links ?? ARM_LINKS)}
         lang={lang}
       />
     </svg>
@@ -52,12 +64,17 @@ function ArmCell({ index, lang, show }: { index: number; lang: "ar" | "en"; show
 
 export function RbKitSpecimen({ locale }: { locale: "ar" | "en" }) {
   const T = SPECIMEN_TEXTS[locale];
-  /* room 3.6 × 1.8 m; robot drives inside */
-  const walls = squareRoomWalls(0, 0, 3.6, 1.8);
-  const roomView = makeView({ x: 360, y: 290 }, 115);
+  /* D2b item 4: the view derives from the ROOM BOUNDS + a 28 px margin
+     via fitView — no hand-placed origins, nothing clips, no dead space. */
+  const ROOM_W = 3.6; /* room 3.6 × 1.8 m; robot drives inside */
+  const ROOM_H = 1.8;
+  const walls = squareRoomWalls(0, 0, ROOM_W, ROOM_H);
+  const roomView = fitView({ minX: -ROOM_W / 2, minY: -ROOM_H / 2, maxX: ROOM_W / 2, maxY: ROOM_H / 2 }, 710, 400, 28);
   /* a small apartment footprint: 10 × 7 cells at 0.3 m */
   const cols = 10;
   const rows = 7;
+  const GRID_W = cols * 0.3; /* 3.0 m — the grid and its room share bounds */
+  const GRID_H = rows * 0.3; /* 2.1 m */
   const gridCells: Array<0 | 1 | 2> = Array.from({ length: cols * rows }, (_, i) => {
     const col = i % cols;
     const row = Math.floor(i / cols);
@@ -65,7 +82,7 @@ export function RbKitSpecimen({ locale }: { locale: "ar" | "en" }) {
     const border = col === 0 || row === 0 || col === cols - 1 || row === rows - 1;
     return border || wallCol ? 2 : row < 2 && col < 4 ? 0 : 1;
   });
-  const gridView = makeView({ x: 205, y: 300 }, 100);
+  const gridView = fitView({ minX: -GRID_W / 2, minY: -GRID_H / 2, maxX: GRID_W / 2, maxY: GRID_H / 2 }, 560, 330, 28);
 
   return (
     <div className="mx-auto max-w-5xl space-y-8 px-4 py-8" dir={locale === "ar" ? "rtl" : "ltr"}>
@@ -106,7 +123,7 @@ export function RbKitSpecimen({ locale }: { locale: "ar" | "en" }) {
               { x: -1.2, y: -0.55 },
               { x: -0.9, y: -0.35 },
             ]}
-            covariance={{ sxx: 0.028, syy: 0.011, sxy: 0.009 }}
+            covariance={{ sxx: 0.09, syy: 0.04, sxy: 0.02 }} /* σ ≈ 0.31 m — reads beyond the 0.40 m chassis */
           />
         </svg>
       </section>
@@ -116,8 +133,8 @@ export function RbKitSpecimen({ locale }: { locale: "ar" | "en" }) {
         <h2 className="mb-2 text-sm font-bold text-[var(--ink-2)]">{T.c}</h2>
         <svg viewBox="0 0 560 330" className="w-full" role="img" aria-label="occupancy grid room">
           <rect x={0} y={0} width={560} height={330} fill="var(--stage-bg)" />
-          <OccupancyGrid cells={gridCells} cols={cols} rows={rows} res={0.3} origin={{ x: -1.5, y: -1.05 }} view={gridView} />
-          <Room walls={squareRoomWalls(0, 0, 3.0, 2.1)} view={gridView} />
+          <OccupancyGrid cells={gridCells} cols={cols} rows={rows} res={0.3} origin={{ x: -GRID_W / 2, y: -GRID_H / 2 }} view={gridView} />
+          <Room walls={squareRoomWalls(0, 0, GRID_W, GRID_H)} view={gridView} />
           <Landmark id={1} pos={{ x: -1.2, y: 0.8 }} view={gridView} />
           <Landmark id={2} pos={{ x: 1.2, y: 0.8 }} view={gridView} />
           <MobileRobotGlyph pose={{ x: 0.3, y: -0.1, th: 1.2 }} view={gridView} />

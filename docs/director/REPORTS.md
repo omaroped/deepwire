@@ -13,6 +13,19 @@
 
 ## Entries
 
+### D2b — robotics kit fixes (reopen) — (this commit)
+Changed: joint-1 mount limit [0, π] (clampQ1 + test; below-floor poses re-authored) · arm
+cells fitted to the l1+l2+l3 annulus (derived view, base low + centred) · sections B/C views
+from room bounds + 28 px margin via new fitView (C no longer clips) · 1σ ellipse above the
+chassis, covariance 0.09/0.04/0.02 (σ ≈ 0.31 m) · side view: wheels spaced 0.02 m clear,
+lidar puck r = 0.03 m, all metres · specimen shots dismiss the terms bar · d2-debug.mjs deleted.
+Evidence: docs/evidence/D/D2b/ (4 PNGs: 1440 + 390 before/after)
+Tests: rb-kit.test.mjs 26 → 42 asserts (clampQ1, per-pose limit, fitView)
+Markers (session start): SURVIVED /home/sync /home/user_skills upload/ /tmp/my-project ·
+GONE /home/z /tmp — credentials auto-restore from /home/sync (untracked, 0600).
+Not done / doubts: none
+Next: D3 (transition helper) while D2b awaits review
+
 ### D2 — robotics kit + specimen — (this commit)
 Changed: `src/components/animations/robotics/rb-kit/` — the shared kit: `units.ts`
 (the ONE world↔screen view, y-flip, SI, `fmtLen`/`fmtAngle` with the documented

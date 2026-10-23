@@ -70,26 +70,6 @@ export function MobileRobotGlyph({
         />
       )}
 
-      {/* 1σ uncertainty ellipse (world frame → screen flip) */}
-      {covariance &&
-        (() => {
-          const e = covarianceToEllipse({ x: pose.x, y: pose.y }, covariance.sxx, covariance.syy, covariance.sxy);
-          return (
-            <ellipse
-              cx={view.toScreen({ x: e.cx, y: e.cy }).x}
-              cy={view.toScreen({ x: e.cx, y: e.cy }).y}
-              rx={q2(e.a * px)}
-              ry={q2(e.b * px)}
-              transform={`rotate(${q2(-e.th * (180 / Math.PI))} ${view.toScreen({ x: e.cx, y: e.cy }).x} ${view.toScreen({ x: e.cx, y: e.cy }).y})`}
-              fill="var(--net-violet)"
-              opacity={0.14}
-              stroke="var(--net-violet)"
-              strokeWidth={1.4}
-              strokeDasharray="4 3"
-            />
-          );
-        })()}
-
       {/* lidar rays — stop at the first wall hit (real intersection) */}
       {rays &&
         (() => {
@@ -145,36 +125,73 @@ export function MobileRobotGlyph({
         <circle cx={2} cy={0} r={Math.max(4, L * 0.09)} fill={CARD} stroke={INK} strokeWidth={1.2} />
         <line x1={2} y1={0} x2={2 + Math.max(4, L * 0.09) + 3} y2={0} stroke={INK} strokeWidth={1.4} />
       </g>
+
+      {/* 1σ uncertainty ellipse (world frame → screen flip) — drawn ABOVE
+          the chassis (D2b item 3): under the 0.40 m body a σ ≈ 0.17 m
+          footprint could not read. Outline + light fill, on top. */}
+      {covariance &&
+        (() => {
+          const e = covarianceToEllipse({ x: pose.x, y: pose.y }, covariance.sxx, covariance.syy, covariance.sxy);
+          const c = view.toScreen({ x: e.cx, y: e.cy });
+          return (
+            <ellipse
+              cx={c.x}
+              cy={c.y}
+              rx={q2(e.a * px)}
+              ry={q2(e.b * px)}
+              transform={`rotate(${q2(-e.th * (180 / Math.PI))} ${c.x} ${c.y})`}
+              fill="var(--net-violet)"
+              fillOpacity={0.12}
+              stroke="var(--net-violet)"
+              strokeOpacity={0.9}
+              strokeWidth={1.8}
+              strokeDasharray="4 3"
+            />
+          );
+        })()}
     </g>
   );
 }
 
 /** Side view for rb-actuators / rb-sensors: 4 wheels, a low deck,
- *  a mast with the lidar puck and a camera. Same palette. */
+ *  a mast with the lidar puck and a camera. Same palette.
+ *  D2b item 5: every dimension below is sized in METRES through the
+ *  view — wheel radius 0.035 m on axles spaced 0.02 m clear of each
+ *  other, and a 0.03 m-radius lidar puck (a 6 cm puck) on a 0.14 m
+ *  mast, so nothing overlaps and nothing is out of scale. */
 export function MobileRobotSide({
   view = makeView({ x: 80, y: 240 }, 200),
 }: {
   view?: View;
 }) {
   const px = view.pxPerM;
-  const L = q2(0.4 * px);
+  const L = q2(0.4 * px); /* deck length */
   const H = q2(0.12 * px); /* deck height off the ground */
   const o = view.toScreen({ x: 0, y: 0 }); /* ground point under the deck centre */
+  const wheelR = q2(0.035 * px);
+  const axles = [0.05, 0.14, 0.26, 0.35]; /* metres along the deck */
+  const mastX = q2(o.x + L * 0.72);
+  const mastTop = q2(o.y - H - 0.14 * px);
+  const puckR = q2(0.03 * px);
+  const camH = q2(0.035 * px);
+  const camL = q2(0.05 * px);
+  const camX = q2(o.x + L * 0.3);
+  const over = q2(0.12 * px); /* ground line overhang, metres */
   return (
     <g>
       {/* ground line */}
-      <line x1={o.x - 40} y1={o.y} x2={o.x + L + 40} y2={o.y} stroke="var(--ink)" strokeWidth={2} />
+      <line x1={q2(o.x - over)} y1={o.y} x2={q2(o.x + L + over)} y2={o.y} stroke="var(--ink)" strokeWidth={2} />
       {/* deck */}
       <rect x={o.x} y={q2(o.y - H)} width={L} height={H} rx={4} fill="var(--mod-robotics)" stroke="var(--ink)" strokeWidth={1.5} opacity={0.95} />
-      {/* 4 wheels */}
-      {[0.12, 0.32, 0.62, 0.84].map((f, i) => (
-        <circle key={`wh${i}`} cx={q2(o.x + L * f)} cy={o.y} r={q2(0.045 * px)} fill="var(--ink)" opacity={0.88} />
+      {/* 4 wheels, spaced clear */}
+      {axles.map((m, i) => (
+        <circle key={`wh${i}`} cx={q2(o.x + m * px)} cy={o.y} r={wheelR} fill="var(--ink)" opacity={0.88} />
       ))}
-      {/* mast + lidar puck + camera */}
-      <line x1={q2(o.x + L * 0.72)} y1={q2(o.y - H)} x2={q2(o.x + L * 0.72)} y2={q2(o.y - H - 0.16 * px)} stroke="var(--ink)" strokeWidth={2.4} />
-      <circle cx={q2(o.x + L * 0.72)} cy={q2(o.y - H - 0.2 * px)} r={Math.max(4, 0.05 * px)} fill="var(--card)" stroke="var(--ink)" strokeWidth={1.3} />
+      {/* mast + lidar puck (r in metres) + metre-sized camera */}
+      <line x1={mastX} y1={q2(o.y - H)} x2={mastX} y2={mastTop} stroke="var(--ink)" strokeWidth={2.4} />
+      <circle cx={mastX} cy={q2(mastTop - puckR)} r={puckR} fill="var(--card)" stroke="var(--ink)" strokeWidth={1.3} />
       <polygon
-        points={`${q2(o.x + L * 0.3)},${q2(o.y - H)} ${q2(o.x + L * 0.3)},${q2(o.y - H - 9)} ${q2(o.x + L * 0.3 + 14)},${q2(o.y - H - 5)}`}
+        points={`${camX},${q2(o.y - H)} ${camX},${q2(o.y - H - camH)} ${q2(camX + camL)},${q2(o.y - H - camH / 2)}`}
         fill="var(--net-amber)"
         opacity={0.55}
       />

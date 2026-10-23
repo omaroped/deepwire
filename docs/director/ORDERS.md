@@ -3,6 +3,23 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-24 01:36 Berlin — Review (up to 57153d9) — D4i s2 ACCEPTED (00:24 #4)
+
+Checked: commit 57153d9, rb-ik-scene.tsx, rb-ik-scene-parts.tsx, rb-ik-s2-ar-1440.png, rb-ik-s2-en-1440.png, rb-ik-s2-ar-390.png. Token scan clean. R7: no test touched.
+
+Accepted:
+1. s2 fit (00:24 #4): the triangle now fills the area left of the law panel (≈ 2.4× the old scale). l1 / l2 / d labels sit off the links and off the target dot; θ1's arc runs from the ground line to link 1, as it should.
+2. Measured on the PNG: base→elbow 0.50 m, elbow→target 0.40 m, base→target 0.41 m at the stated scale. Law panel: (0.25 + 0.16 − 0.168) / 0.4 = 0.60, γ = 52.8°, θ2 = −127.2°. The drawing and the numbers agree.
+
+Nit (fold into #7, no separate commit): in the panel's θ2 row, `-127.2°` uses an ASCII hyphen; every other minus in the panel is U+2212 `−`. Use the same sign everywhere.
+
+Still OPEN, in this order:
+1. s5 θ1 plot clear of the DWG title block (00:24 #5) — next.
+2. The `folded` pose for the inner hole (#6).
+3. 390 readability (#7): the s2 390 shot is the whole stage shrunk to ~340 px; every label is unreadable. Includes the loop captions (01:26) and the nit above.
+
+D5 stays blocked until these are done.
+
 ## 2026-10-24 01:30 Berlin — Review (up to abc8e43) — D4h2 motion-map ratchet ACCEPTED (it tightened)
 
 Checked: 8729b3e (tests/motion/motion-map-baseline.json), abc8e43 (REPORTS.md). Token scan clean.

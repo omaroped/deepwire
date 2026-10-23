@@ -4,6 +4,7 @@ export { ArmGlyph, SPECIMEN_ARM_POSES, type ArmGlyphProps } from "./ArmGlyph";
 export { MobileRobotGlyph, MobileRobotSide, type MobileRobotGlyphProps, type MobileRobotPose } from "./MobileRobotGlyph";
 export { Landmark, OccupancyGrid, Room, squareRoomWalls, useOccupancyGuard, type OccupancyGridProps } from "./World";
 export { covarianceToEllipse, footprintInOccupied, rayHits, raySegmentHit, type OccupancyGridModel, type Segment } from "./geometry";
+export { fk2Points, solveIK2, type IkArm, type IkBranch, type IkReason, type IkSolution, type IkStatus } from "./ik";
 export { clampQ1, fk, Q1_LIMIT, reachAnnulus, type FkSolution } from "./fk";
 export {
   arDigits,

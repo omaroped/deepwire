@@ -17,6 +17,7 @@
 import { strictEq, ok, failures } from "./assert.mjs";
 import { clampQ1, fk, Q1_LIMIT, reachAnnulus } from "../../src/components/animations/robotics/rb-kit/fk.ts";
 import { covarianceToEllipse, footprintInOccupied, rayHits, raySegmentHit } from "../../src/components/animations/robotics/rb-kit/geometry.ts";
+import { fk2Points, solveIK2 } from "../../src/components/animations/robotics/rb-kit/ik.ts";
 import { fitView, fmtAngle, fmtLen, makeView, q2 } from "../../src/components/animations/robotics/rb-kit/units.ts";
 import { SPECIMEN_ARM_POSES } from "../../src/components/animations/robotics/rb-kit/ArmGlyph.tsx";
 
@@ -169,6 +170,70 @@ for (const [pi, pose] of SPECIMEN_ARM_POSES.entries()) {
   ok("disc inside an UNKNOWN cell → null (unknown ≠ wall)", footprintInOccupied({ x: -1.05, y: -0.65 }, 0.05, g) === null);
   /* a disc hanging OFF the grid's left edge still clamps into range and hits the border column */
   ok("disc reaching past the grid edge hits the border wall", footprintInOccupied({ x: -1.45, y: 0 }, 0.2, g) !== null);
+}
+
+/* ---------- solveIK2: the real 2-link IK (§5 rb-ik, D4a) ---------- */
+{
+  const ARM = { l1: 0.5, l2: 0.4 }; /* the rb-ik lesson arm, metres — unequal, so the |l1−l2| hole is 0.1 m */
+  const B = { x: 0, y: 0 };
+  const near2 = (a, b, eps = 0.02) => Math.abs(a - b) <= eps;
+
+  /* ROUND TRIP: both branches land the tip on the target (q2 tolerance) */
+  for (const t of [
+    { x: 0.3, y: 0.2 },
+    { x: -0.4, y: -0.1 },
+    { x: 0.0, y: 0.5 },
+    { x: 0.45, y: -0.35 },
+  ]) {
+    const st = solveIK2(B, t, ARM);
+    if (!(st.reachable && st.reason === "ok" && st.solutions.length === 2)) {
+      ok(`IK round trip finds 2 solutions at (${t.x}, ${t.y})`, false);
+      continue;
+    }
+    const both = st.solutions.every((s) => {
+      const { tip } = fk2Points(B, s, ARM);
+      return near2(tip.x, t.x) && near2(tip.y, t.y);
+    });
+    ok(`both branches land on (${t.x}, ${t.y})`, both);
+  }
+
+  /* MIRROR branches: ±φ around the bearing, ±(π−γ) at the elbow */
+  const t = { x: 0.3, y: 0.2 };
+  const [minus, plus] = solveIK2(B, t, ARM).solutions;
+  const base = Math.atan2(t.y, t.x);
+  ok(
+    "branches mirror the target bearing",
+    near2(plus.a1, base + Math.abs(plus.a1 - base), 0.01) && near2(plus.a1 + minus.a1, 2 * base, 0.02) && near2(plus.rel2 + minus.rel2, 0, 0.02),
+  );
+
+  /* OUTER unreachable: past l1+l2 = 0.9 — stretched pose points at the target */
+  const far = solveIK2(B, { x: 0.9, y: 0.2 }, ARM);
+  ok(
+    "outer target: reason outer, no solutions, stretched straight at the bearing",
+    !far.reachable && far.reason === "outer" && far.solutions.length === 0
+      && near2(far.stretched.a1, Math.atan2(0.2, 0.9), 0.01) && far.stretched.rel2 === 0,
+  );
+  const farTip = fk2Points(B, far.stretched, ARM).tip;
+  ok("stretched pose reaches exactly l1+l2 toward the bearing", near2(Math.hypot(farTip.x, farTip.y), 0.9, 0.01));
+
+  /* INNER hole: inside |l1−l2| = 0.1 */
+  const inHole = solveIK2(B, { x: 0.05, y: 0.03 }, ARM);
+  ok("inner hole: reason inner, unreachable", !inHole.reachable && inHole.reason === "inner" && inHole.solutions.length === 0);
+
+  /* SINGULARITY: d = l1+l2 exactly → the arm is straight, rel2 = 0 */
+  const sing = solveIK2(B, { x: 0.9, y: 0 }, ARM);
+  ok(
+    "boundary d = l1+l2 stays reachable with a straight elbow",
+    sing.reachable && sing.solutions.every((s) => Math.abs(s.rel2) < 1e-6),
+  );
+
+  /* HYDRATION LAW: every emitted angle carries ≤ 2 decimals */
+  const st = solveIK2(B, { x: 0.31, y: 0.27 }, ARM);
+  ok(
+    "all IK outputs pass q2 (2 decimals)",
+    [...st.solutions.map((s) => s.a1), ...st.solutions.map((s) => s.rel2), st.d, st.outer, st.inner]
+      .every((v) => Math.abs(Math.round(v * 100) - v * 100) < 1e-9),
+  );
 }
 
 process.exit(failures() === 0 ? 0 : 1);

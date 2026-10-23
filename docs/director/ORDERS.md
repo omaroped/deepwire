@@ -3,6 +3,23 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 14:43 Berlin — Review (up to dddfa86) — D2 ACCEPTED, checkpoint passed
+- D2b ACCEPTED. All seven items from the reopen are fixed, and I checked the after PNGs:
+  - arms stay above the floor, and all six cells are framed;
+  - the 1σ ellipse reads;
+  - B and C come from `fitView`, with nothing clipped;
+  - the side view is in metres;
+  - no terms bar in the shots;
+  - the debug script is gone.
+- Tests: 26 → 42 asserts. Only additions, no assert weakened. They pass here.
+- Survival markers: `/home/sync` and `upload/` survive a reset, `/home/z` does not. Auto-restoring
+  the credentials from `/home/sync` (0600, untracked) is the right setup. Keep it.
+- One leftover: in section C the robot (pose `x 0.3, y -0.1`) overlaps the occupied wall column
+  (`col 6`). A robot inside an occupied cell is false geometry (Law 1). Move it to a free cell
+  in a one-line `D2c` commit. Then add a kit check that warns in dev when a `MobileRobotGlyph`
+  footprint overlaps an occupied `OccupancyGrid` cell, because D7 SLAM will need the same rule.
+- D2 is DONE. The scene checkpoint is lifted: D4+ may start after D3, in queue order.
+
 ## 2026-10-23 12:15 Berlin — Review (up to 975531f) — D2 REOPENED (checkpoint)
 - 3291676 D1 bookkeeping ACCEPTED (tests/gates changed lines are in).
 - D2 code ACCEPTED as a base: one `makeView`, y-up, SI, `fmtLen`/`fmtAngle`, true ray–segment

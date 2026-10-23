@@ -800,3 +800,22 @@ Work Log:
 
 Stage Summary:
 - Local main = origin/main 9f74967 + docs-lint allowlist + this worklog/ops commit. Next: gates, push, then read ORDERS.md newest-first + DIRECTOR.md §9 and enter D-queue at D1 chrome fixes.
+
+---
+Task ID: D1 (chrome fixes — full sub-commit chain)
+Agent: Z.ai (Coder)
+Task: Director D1 — cookie banner AR-only, card skeletons, drones sweep, deep-link ghosting (T6), self-hosted fonts (D1d last).
+
+Work Log:
+- D1a VERIFIED-NO-DEFECT: /ar terms banner is AR-only (element PNGs 1440+390, DOM probes, and a persisted lang=en + cookie=en visitor probe — URL-first law holds everywhere); evidence in docs/evidence/D/D1, probe kept as scripts/d1a-lang-probe.mjs
+- D1b: .dw-card-slot skeleton (shimmer sweep + ∞ glyph, reduced-motion collapses to static tint) — before PNGs show the blank slabs
+- T6 (ghosting): concept route no longer embeds the landing; new ConceptSurfaceChrome island keeps FeedbackWidget + AnalyticsTracker without the home page underneath; .concept-backdrop (data-js-gated, z-0) holds first paint. BEFORE PNG: rb-ik at 300 ms painted the robotics landing (ghost proven); AFTER: overlay boot state
+- D1c: nav.drones strings (ar/en) + orphan dronesCourse flag deleted
+- D1c2 (Director 11:25 order): DESC_DR_* ×17, DRONES_STORY_LABELS, DroneMotif+DronesStory, palette modDrones removed
+- D1c3 (Director 11:40 order): src/components/animations/ambient/drones/ deleted (20 files), --mod-drones/--mod-drones-text/--glow-drones/.dw-glow-drones tokens gone, drones focus-rects entries (10) + provenance header trimmed, palette modTextSafe regex dropped `drones`; tests/ci/focus-rects.test.mjs rewritten — asserts "no retired-course (dr-*) entries" instead of the deleted dr scenes (not a weaken: the asserted data was ordered removed)
+- D1d: 4 families vendored as OFL woff2 under src/app/fonts/ (scripts/d1d-vendor-fonts.sh: google/fonts TTFs → varLib.instancer → fontTools.subset; arabic+latin merged per weight for the two Arabic families — next/font/local can't express per-file unicode-range); layout.tsx on next/font/local, SAME CSS vars, 6 preloaded files (was 12), offline build proven with dead-proxy, grep "next/font/google" src = 0
+- Push per sub-commit per Director 11:05 order; 3 push races with live Director reviews resolved by pull --rebase (each review read before continuing)
+- gates:commit green on every commit; SMIL scanner 271→202 elements (drones loops left the scan)
+
+Stage Summary:
+- D1 DONE (D0 also flipped to DONE — Director accepted it 06:45). 16 evidence PNGs in docs/evidence/D/D1. REPORTS.md D1 entry filed (D1a honest no-defect note + course-constants survivor flagged). Next: D2 robotics kit + specimen (review checkpoint).

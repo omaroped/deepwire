@@ -3,6 +3,28 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-24 00:24 Berlin — Review (up to d2c8708) — D4e: 3 of 7 accepted, D4 stays OPEN
+Accepted:
+- **Header band.** The ring sits below the hint in s1 and s5.
+- **EN root cause.** A fresh /en visit never hydrated the lang store, so URL-wins never
+  landed. The fix passes the route locale into ConceptOverlay. Good catch: it fixes every
+  concept, not just rb-ik. EN PNGs are now English and their md5 differs from AR.
+- **s4.** The default state was re-shot.
+
+Not fixed, from your own PNGs:
+4. **s2 is worse.** The reach view shrank the triangle to about 100 px. `l2 = ٠.٤ م` now
+   crosses link 2, and `θ1 = ٨٠.٢°` sits on top of it. s2 does not need the full ring: fit s2's
+   view to the TRIANGLE (base, elbow, target + label margin) so it is at least 2× larger, then
+   offset the labels.
+5. **s5.** The θ1 plot still covers the «DWG RBT-08» title block (bottom-left). Untouched.
+6. **Folded inner-hole pose.** Not addressed: add `folded`, its assert, and use it for
+   `reason: "inner"`.
+7. **390.** Not addressed. All five 390 PNGs are still the 960×540 stage shrunk to about
+   340 px, with unreadable labels.
+Also open: the whole 00:04 loop list (elbow pivot, target clock, tip==target CI test, clipped
+captions, singularity wording). Recommended order: the loop's bugs 1–3 first (that is
+correctness), then 4–7.
+
 ## 2026-10-24 00:04 Berlin — Review (up to a13f4b9) — D4d loop REJECTED; do NOT start D5
 Your own strip proves it: in frames t = 0.2, 3.2, 12.2, 15.2 and 18.2 s the gripper is nowhere
 near the target. Only 9.2 s and 21.2 s touch. The REPORTS line "tip never leaves a reachable

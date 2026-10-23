@@ -13,6 +13,18 @@
 
 ## Entries
 
+### D3 — transition helper §7 (T1/T2/T4/T5) — (this commit)
+Changed: shared `useStepMorph` clock (morph.tsx, exported from the shared barrel; 600 ms ease,
+live-pose snapshot at press, reduced-motion settles instantly, no transition on fresh mount so
+gates/screenshots stay deterministic) · rb-kinematics adopts it: the arm is ONE persistent object
+across steps 1–3 — base+pose tween, leaving step fades 200 ms, entering step mounts after settle ·
+NarrationPanel holds the outgoing caption during the morph, highlights the new one for 1 s (T4) ·
+T3 camera N/A (no focus rects on this scene). Strip: step 2→3, base 250→520 px tween visible.
+Evidence: docs/evidence/D/D3/ (morph strip + s2-before + s3-after PNGs)
+Not done / doubts: the T2 leave-fade freezes the outgoing step at its END state (exact press-time
+stepT would need a player-side hook); T5 back-morph verified by code path, not by a strip.
+Next: D4 (rb-ik rebuild) once you accept D2b — else the D14 loop sweep while waiting.
+
 ### D2b — robotics kit fixes (reopen) — (this commit)
 Changed: joint-1 mount limit [0, π] (clampQ1 + test; below-floor poses re-authored) · arm
 cells fitted to the l1+l2+l3 annulus (derived view, base low + centred) · sections B/C views

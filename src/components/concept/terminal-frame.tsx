@@ -312,25 +312,37 @@ export function NarrationPanel({
   dict,
   stepIndex,
   total,
+  morphing = false,
 }: {
   step: GuidedStep | undefined;
   dict: Dictionary;
   stepIndex: number;
   total: number;
+  /** §7 T4 (D3): while the stage morphs, the PREVIOUS caption stays;
+   *  the new one appears when the morph ends, highlighted for 1 s. */
+  morphing?: boolean;
 }) {
+  const [shown, setShown] = useState(step);
+  useEffect(() => {
+    if (!morphing) setShown(step); /* hold the outgoing caption during the morph (T4) */
+  }, [morphing, step]);
   return (
     <div className="rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-4">
       {/* P10-B1 (Q6.4, axe heading-order): h2, not h3 — the overlay's visible
           heading run starts at h1 (concept title in the header) and this panel
           is its first child section; h3 skipped a level. */}
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="font-serif text-lg font-bold text-[var(--ink)]">{step ? step.title : ""}</h2>
+        <h2 className="font-serif text-lg font-bold text-[var(--ink)]">{shown ? shown.title : ""}</h2>
         <span className="shrink-0 font-mono text-xs text-[var(--ink-3)]" aria-hidden="true">
           {stepIndex + 1}/{total}
         </span>
       </div>
-      <p aria-live="polite" className="mt-2 text-[15px] leading-[1.9] text-[var(--ink-2)]">
-        {step ? step.narration : ""}
+      <p
+        key={shown ? shown.id : "empty"}
+        aria-live="polite"
+        className={`mt-2 text-[15px] leading-[1.9] text-[var(--ink-2)]${morphing ? "" : " narration-fresh"}`}
+      >
+        {shown ? shown.narration : ""}
       </p>
       <p className="mt-2 text-xs text-[var(--ink-3)]">{dict.concept.narration}</p>
     </div>

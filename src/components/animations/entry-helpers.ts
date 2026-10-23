@@ -18,6 +18,8 @@ export interface GuidedSceneProps<L = Record<string, string>> {
   step: number;
   /** 0–1 progress within the current step (continuous motion) */
   stepT?: number;
+  /** the §7 step-morph clock (D3) — scenes morph persistent objects with it */
+  morph?: import("./morph").MorphState;
   labels: L;
   /** current step title + narration (storyboard scenes render them) */
   stepTitle?: string;

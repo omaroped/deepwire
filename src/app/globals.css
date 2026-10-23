@@ -821,3 +821,14 @@ html[data-focus] svg.dw-stage-svg {
   gap: 0.25rem;
   font-weight: 700;
 }
+
+/* §7 T4 (D3): the fresh step caption is highlighted for 1 s after the
+   morph ends — token-colored underline sweep, then it rests. */
+@keyframes narration-fresh {
+  0% { background: color-mix(in srgb, var(--mod-accent, var(--ink)) 14%, transparent); }
+  100% { background: transparent; }
+}
+.narration-fresh {
+  animation: narration-fresh 1s ease-out both;
+  border-radius: 6px;
+}

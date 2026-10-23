@@ -23,9 +23,9 @@
    rb-kinematics-kit.tsx (q2 hydration law on all trig coords).
    ============================================================ */
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, Check, DimLine, Aura } from "../shared";
+import { LEAVE_END, Scene, Lbl, Chip, Check, DimLine, Aura, clamp01m, lerp, useStepMorph } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RbKinematicsLabels } from "./rb-kinematics-scene-labels";
 
@@ -44,16 +44,99 @@ const FK_BASE = { x: 520, y: 418 };
 const TRAJ = trajPath(FK_BASE, 30);
 const DOME = domeDots(280, 418, 226, 25);
 
+/* ---------- §7 D3: the step-morph adoption ----------
+   T1: the arm is ONE persistent object across steps 1–3 — a single
+   ArmGlyph lives at the Scene level, tweened by the morph clock
+   (base + pose lerp from the live pose at press time to the next
+   step's anchor). T2: the leaving step subtree fades out across the
+   first 200 ms; the entering subtree mounts after the morph settles
+   and plays its own staggered intro. T5: back = the same tween
+   reversed (the interpolation runs between the anchors whatever the
+   direction). No focus rects on this scene → T3 camera is N/A;
+   T4 (caption after morph) lives in NarrationPanel. */
+
+type ArmAnchor = { base: { x: number; y: number }; pose: [number, number, number] };
+
+const STEP1_BASE = { x: 250, y: 418 };
+const STEP3_BASE = { x: 280, y: 418 };
+
+/* step 4's sway (was inline in StepWorkspace) — pure fn of stepT */
+function swayPose(stepT: number): [number, number, number] {
+  return [
+    -55 + 48 * Math.sin(2 * Math.PI * stepT),
+    26 + 14 * Math.sin(2 * Math.PI * stepT + 1.1),
+    22 + 10 * Math.sin(2 * Math.PI * stepT + 2.3),
+  ];
+}
+
+/* the arm's live state per step — the morph's anchors come from here */
+function liveArm(step: number, stepT: number): ArmAnchor {
+  if (step === 2) return { base: FK_BASE, pose: lerpPose(sweep(stepT)) };
+  if (step === 3) return { base: STEP3_BASE, pose: swayPose(stepT) };
+  return { base: STEP1_BASE, pose: REST }; /* steps 0 and 1 hold REST */
+}
+
+const hasArmStep = (s: number) => s >= 1 && s <= 3;
+
 export function RbKinematicsScene({ step, stepT = 0, labels }: GuidedSceneProps<RbKinematicsLabels>) {
   const L = labels;
+  /* the arm's live pose, stashed AFTER the morph hook's effect — so on
+     a step-change commit the hook still reads the pre-change pose */
+  const liveRef = useRef<ArmAnchor | null>(null);
+  const m = useStepMorph(step, () => liveRef.current);
+  useEffect(() => {
+    liveRef.current = liveArm(step, stepT);
+  });
+
+  /* the persistent arm: tweened during a morph, live otherwise (T1) */
+  let arm: ArmAnchor = liveArm(step, stepT);
+  let armOpacity = 1;
+  if (m.active) {
+    const fromA = (m.snap as ArmAnchor | null) ?? liveArm(m.from, 1);
+    if (hasArmStep(m.to) && hasArmStep(m.from)) {
+      const toA = liveArm(m.to, 0);
+      arm = {
+        base: { x: lerp(fromA.base.x, toA.base.x, m.t), y: lerp(fromA.base.y, toA.base.y, m.t) },
+        pose: [
+          lerp(fromA.pose[0], toA.pose[0], m.t),
+          lerp(fromA.pose[1], toA.pose[1], m.t),
+          lerp(fromA.pose[2], toA.pose[2], m.t),
+        ],
+      };
+    } else if (hasArmStep(m.from)) {
+      arm = fromA; /* the arm leaves where it stands, fading out (T2) */
+      armOpacity = 1 - clamp01m(m.u / LEAVE_END);
+    } else {
+      arm = liveArm(m.to, 0); /* the arm enters at the new anchor */
+      armOpacity = clamp01m(m.u / LEAVE_END);
+    }
+  }
+  const dof = stepT < 1 / 3 ? 1 : stepT < 2 / 3 ? 2 : 3;
+
+  const stepContent = (s: number, liveT = 1) => {
+    switch (s) {
+      case 0: return <StepMeet labels={L} />;
+      case 1: return <StepDof labels={L} stepT={liveT} />;
+      case 2: return <StepFk labels={L} stepT={liveT} />;
+      case 3: return <StepWorkspace labels={L} stepT={liveT} />;
+      case 4: return <StepWhy labels={L} stepT={liveT} />;
+      default: return null;
+    }
+  };
+
   return (
     <Scene title={L.title} dwg="DWG RBT-07 · DOF FK" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>{L.title}</Lbl>
-      {step === 0 ? <StepMeet labels={L} /> : null}
-      {step === 1 ? <StepDof labels={L} stepT={stepT} /> : null}
-      {step === 2 ? <StepFk labels={L} stepT={stepT} /> : null}
-      {step === 3 ? <StepWorkspace labels={L} stepT={stepT} /> : null}
-      {step === 4 ? <StepWhy labels={L} stepT={stepT} /> : null}
+      {/* T2 leave: the outgoing step fades across the first 200 ms */}
+      {m.active ? <g opacity={1 - clamp01m(m.u / LEAVE_END)}>{stepContent(m.from)}</g> : null}
+      {/* T1: the persistent arm — one glyph, tweened by the clock */}
+      {hasArmStep(step) || (m.active && hasArmStep(m.from)) ? (
+        <g opacity={armOpacity}>
+          <ArmGlyph base={arm.base} pose={arm.pose} glow={step === 2 || step === 3} activeJoint={step === 1 ? dof : 0} />
+        </g>
+      ) : null}
+      {/* T2 enter: the incoming step mounts after the morph settles */}
+      {!m.active ? (step === 0 ? <StepMeet labels={L} /> : stepContent(step, stepT)) : null}
     </Scene>
   );
 }
@@ -132,7 +215,6 @@ function StepDof({ labels: L, stepT }: { labels: RbKinematicsLabels; stepT: numb
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s2Hint}</Lbl>
       <line x1={120} y1={434} x2={470} y2={434} stroke="var(--ink-3)" strokeWidth={1.6} />
-      <ArmGlyph base={base} pose={REST} activeJoint={dof} />
       {/* each arc draws itself the moment its joint wakes */}
       {arcs.map((a, i) => {
         const on = stepT > i / 3;
@@ -217,7 +299,6 @@ function StepFk({ labels: L, stepT }: { labels: RbKinematicsLabels; stepT: numbe
         {trail.map((p, i) => (
           <circle key={i} cx={p.x} cy={p.y} r={2.6} fill={CYAN} opacity={0.32 * trailOp * (1 - i * 0.3)} />
         ))}
-        <ArmGlyph base={FK_BASE} pose={cur} glow />
         <circle cx={tip.x} cy={tip.y} r={7.5} fill="var(--card)" stroke={CYAN} strokeWidth={2.2} />
         <circle cx={tip.x} cy={tip.y} r={3} fill={CYAN} />
       </motion.g>
@@ -258,11 +339,6 @@ function StepFk({ labels: L, stepT }: { labels: RbKinematicsLabels; stepT: numbe
 function StepWorkspace({ labels: L, stepT }: { labels: RbKinematicsLabels; stepT: number }) {
   const base = { x: 280, y: 418 };
   const R = 226;
-  const pose: [number, number, number] = [
-    -55 + 48 * Math.sin(2 * Math.PI * stepT),
-    26 + 14 * Math.sin(2 * Math.PI * stepT + 1.1),
-    22 + 10 * Math.sin(2 * Math.PI * stepT + 2.3),
-  ];
   const fade = 0.15 + 0.65 * clamp01(stepT * 1.3);
   const paint = Math.floor(clamp01(stepT * 1.25) * (DOME.length - 1) + 0.0001);
   return (
@@ -284,7 +360,6 @@ function StepWorkspace({ labels: L, stepT }: { labels: RbKinematicsLabels; stepT
         <circle key={i} cx={p.x} cy={p.y} r={2.4} fill={ACC} opacity={i <= paint ? 0.6 : 0} />
       ))}
       <line x1={base.x - R} y1={base.y} x2={base.x + R} y2={base.y} stroke="var(--ink-3)" strokeWidth={1.6} />
-      <ArmGlyph base={base} pose={pose} glow />
       <DimLine x1={base.x} y1={452} x2={base.x + R} y2={452} label="R 226" color={GREEN} />
       <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, ...EASE }}>
         <Chip x={724} y={210} label={L.reachRing} color={GREEN} fontSize={12.5} h={28} />

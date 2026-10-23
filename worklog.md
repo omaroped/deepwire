@@ -856,3 +856,19 @@ Work Log:
 
 Stage Summary:
 - D2b pushed; D2 stays OPEN (director-only review gate). Survival-marker conclusion: only network volumes (ossfs/PolarFS) survive resets — rootfs never does; credential restore now automated from /home/sync. Next: D3 transition helper (§7 T1–T5) adopted first in rb-kinematics.
+
+---
+Task ID: D3
+Agent: Z.ai (Coder)
+Task: Director D3 — the §7 transition standard implemented once in the shared stage, adopted first in rb-kinematics.
+
+Work Log:
+- morph.tsx (new, exported from the shared barrel): useStepMorph(step, snapshot) — 600 ms ease-in-out clock; captures the caller's live pose at press time via a ref read ordered BEFORE the caller's stash effect; prefers-reduced-motion settles instantly; NO transition on fresh mount (deep links/screenshots/gates stay deterministic). LEAVE_END = 200/600.
+- GuidedSceneProps gains optional `morph`; the overlay runs one clock and also feeds NarrationPanel.
+- rb-kinematics adoption: ONE persistent ArmGlyph at Scene level across steps 1–3 (per-step glyphs removed); during a morph its base+pose lerp from the press-time snapshot to the next step's anchor (liveArm anchors: 1=REST@250, 2=lerpPose(sweep(t))@520, 3=sway(t)@280); the leaving step subtree fades across the first 200 ms; the entering step mounts only after settle and plays its own staggered intro. T5 = the same interpolation whatever the direction.
+- NarrationPanel (T4): shows the OUTGOING caption while morphing, swaps when the morph ends, 1 s token-colored highlight (narration-fresh keyframes in globals.css).
+- Evidence: scripts/d3-morph-strip.mjs — deep link ?step=2 (1-based), dispatch click on next, 6 element-shots (~85-140 ms spacing over the 600 ms morph) composed into one strip PNG with elapsed-ms captions; plus settled s2-before/s3-after stills. Verified visually: leaving overlays fade, the arm glides 250→520 as one object, the FK step enters after settle.
+- gate-motion-map: 0 new (ratchet untouched); gates:commit green; lint/tsc clean (react-hooks/refs rule forced the caption hold to state instead of a render-time ref read).
+
+Stage Summary:
+- D3 pushed. D2b already awaiting review (dddfa86). Standing-rule report: network volumes survive resets (ossfs/PolarFS), rootfs never does; credentials auto-restore from /home/sync. Next: D4 rb-ik after the D2b verdict — else D14 loop sweep while waiting.

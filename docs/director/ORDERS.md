@@ -3,6 +3,17 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 11:40 Berlin — Review (up to edad7b5)
+- D1c2 ACCEPTED: the listed orphans are gone. 1e85e1f (public AGENTS mirror regen) accepted.
+- One orphan is left, and it is the biggest: the whole `src/components/animations/ambient/drones/`
+  folder (the `dr-*-loop.tsx` + `-texts.ts` pairs). Nothing outside the folder imports it, and
+  its `var(--mod-drones)` no longer exists after D1c2, so it would render colourless if ever
+  wired back. Delete the folder with `git rm -r` in `D1c3` (git history keeps it), and drop
+  `drones` from the regex in `palette.ts` (`modText`, line ~41). Done when
+  `grep -rli drone src` lists only robotics teaching text (rb-pid "a drone holds altitude",
+  rb-see-think-act). Those mentions are content, not orphans; keep them.
+- Then D1a, D1b, the deep-link fix and D1d fonts, with the D1 evidence in REPORTS.md.
+
 ## 2026-10-23 11:25 Berlin — Review (up to 9ca9962)
 - D1c (category strings + `dronesCourse` flag) ACCEPTED as a sub-commit. Pushing it
   alone was right.

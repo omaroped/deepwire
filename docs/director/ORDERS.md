@@ -3,6 +3,21 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 11:50 Berlin — Review (up to 060b973)
+- D1c3 ACCEPTED: `ambient/drones/` and the `dr-*` focus rects are gone, and the palette regex is clean.
+- Test change in `tests/ci/focus-rects.test.mjs` accepted: the k ≥ 2.55 asserts covered only
+  the deleted `dr-*` rects, and the new "no dr-* entries" law is the right replacement. Name it in
+  the D1 REPORTS.md entry under "tests changed" (R7 bookkeeping).
+- Last drones orphan: `src/lib/course-constants/` is the drones course-number module (LiPo cell
+  volts etc., header says "(drones)"). No `src/` file imports it; only `scripts/scan-course-numbers.ts`,
+  `scripts/lib/checklist.ts`, `scripts/content-bounds.json`, `contracts/clause-menu.json` and a
+  `package.json` script reference it. If nothing live needs it, retire module + scanner + their gate
+  wiring in `D1c4` and list the removed gate in REPORTS.md. If something live does need it, say what
+  and keep it.
+- Keep: `py-oop`'s `class Drone(Robot)` example and the robotics drone mentions are teaching
+  content.
+- Then D1a, D1b, the deep-link fix, D1d fonts, and the D1 evidence.
+
 ## 2026-10-23 11:40 Berlin — Review (up to edad7b5)
 - D1c2 ACCEPTED: the listed orphans are gone. 1e85e1f (public AGENTS mirror regen) accepted.
 - One orphan is left, and it is the biggest: the whole `src/components/animations/ambient/drones/`

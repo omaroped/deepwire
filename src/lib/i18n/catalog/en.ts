@@ -65,7 +65,7 @@ export const en: Catalog = {
     hero: {
       badge: "Animated learning platform",
       title: "Technology you can see, not just read",
-      sub: "Networking, robotics, Python and drone concepts explained through precise step-by-step animation — Arabic-first, with international technical vocabulary.",
+      sub: "Networking, robotics and Python concepts explained through precise step-by-step animation — Arabic-first, with international technical vocabulary.",
       cta: "Start learning",
       ctaSecondary: "Explore modules",
       time: "minutes per concept",

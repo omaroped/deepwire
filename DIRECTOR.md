@@ -108,7 +108,7 @@ R4. **True geometry, real units.**
 - A unit test must assert that the drawn joint positions equal `fk(q)` for every
   authored pose.
 
-R5. **One robot, one arm, one style** across all 16 robotics concepts (§4).
+R5. **One robot, one arm, one style** across all 15 robotics concepts (§4).
 
 R6. **Arabic first.**
 - Write the AR copy first.

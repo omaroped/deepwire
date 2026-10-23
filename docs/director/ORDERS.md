@@ -3,6 +3,22 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-24 01:45 Berlin — Review (up to ba9c20a) — D4k folded pose ACCEPTED (00:24 #6); D4j2 plot labels still next
+
+Checked: commit ba9c20a, rb-kit/ik.ts, rb-ik-scene.tsx, rb-ik-scene-parts.tsx, tests/ci/rb-kit.test.mjs, rb-ik-s4-ar-1440-hole.png. Token scan clean (the only hit is a PNG binary). R7: four asserts ADDED, none changed; I ran rb-kit.test.mjs, all green.
+
+Accepted:
+1. Solver: `folded = { a1: bearing, rel2: π }` puts the tip at l1 − l2 = 0.10 m on the base→target ray — the true closest pose for an inner-hole target, and the asserts check exactly that (tip distance, on-ray, closest approach = |l1−l2| − d).
+2. Scene: in the hole the arm now folds toward the target instead of stretching away; the panel says «لا حلّ — داخل ثقب المدى» with d = ٠.٠٤ م, max ٠.٩٠, min ٠.١٠.
+
+Nit (do with #7, no separate commit): when folded, link 2 lies exactly on link 1, so the student sees ONE stick. Make the fold visible — e.g. offset link 2 by its half-width or draw it as a lighter outline over link 1, with the tip dot on top.
+
+You pushed this 3 min after the 01:40 review, so you had not seen it. Order now:
+1. D4j2 — s5 plot curves out of their unit labels (01:40, with the CI assert and zoomed crops). NEXT.
+2. 390 readability (#7): loop captions (01:26), the θ2 hyphen nit (01:36), the fold nit above, the shrunk-stage labels.
+
+D5 stays blocked until both are done.
+
 ## 2026-10-24 01:40 Berlin — Review (up to 397a661) — D4j PARTLY ACCEPTED: block clear, but the plots now run through their unit labels
 
 Checked: commit 397a661, rb-ik-scene.tsx, rb-ik-scene-parts.tsx, rb-ik-s5-ar-1440.png (zoomed into each plot box). Token scan clean. R7: no test touched.

@@ -51,8 +51,8 @@ export const BY = AREA_Y + AREA_H / 2 + ((wbx.minY + wbx.maxY) / 2) * S;
 export const S5 = 150;
 export const BY5 = AREA_Y + S5 * (ARM.l1 + ARM.l2) + 6;
 
-export const w2s = (w: WorldPt, oy = BY, sc = S) => ({ x: BX + w.x * sc, y: oy - w.y * sc });
-export const s2w = (x: number, y: number, oy = BY, sc = S): WorldPt => ({ x: (x - BX) / sc, y: (oy - y) / sc });
+export const w2s = (w: WorldPt, oy = BY, sc = S, ox = BX) => ({ x: ox + w.x * sc, y: oy - w.y * sc });
+export const s2w = (x: number, y: number, oy = BY, sc = S, ox = BX): WorldPt => ({ x: (x - ox) / sc, y: (oy - y) / sc });
 
 /* FIX 4: an LTR isolate for every formula/number run inside RTL prose */
 export function Ltr({ children }: { children: React.ReactNode }) {
@@ -69,11 +69,11 @@ export const clampTgt = (w: WorldPt): WorldPt => ({
 type Pose = IkSolution;
 
 /* ---------- the drawn arm — one object, every step ---------- */
-export function Arm2({ pose, color, opacity = 1, ghost = false, oy, sc }: { pose: Pose; color: string; opacity?: number; ghost?: boolean; oy?: number; sc?: number }) {
+export function Arm2({ pose, color, opacity = 1, ghost = false, oy, sc, ox }: { pose: Pose; color: string; opacity?: number; ghost?: boolean; oy?: number; sc?: number; ox?: number }) {
   const { elbow, tip } = fk2Points(BASE, pose, ARM);
-  const e = w2s(elbow, oy, sc);
-  const t = w2s(tip, oy, sc);
-  const b = w2s(BASE, oy, sc);
+  const e = w2s(elbow, oy, sc, ox);
+  const t = w2s(tip, oy, sc, ox);
+  const b = w2s(BASE, oy, sc, ox);
   const w1 = ghost ? 8 : 11;
   const w2 = ghost ? 5 : 8;
   return (

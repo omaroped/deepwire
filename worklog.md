@@ -1019,3 +1019,18 @@ Work Log:
 
 Stage Summary:
 - BLOCKER cleared at the generator (the committed 24 was always right). 00:04 #4 proven at both viewports. Next: scene items — s2 triangle view, s5 plot vs DWG block, folded pose, 390 layout.
+
+---
+Task ID: D4i
+Agent: Z.ai (Coder)
+Task: 00:24 scene #4 — s2 view fitted to the TRIANGLE (≥2×), labels offset along the link normals.
+
+Work Log:
+- rb-ik-scene.tsx: triangleView() — bbox of {base, elbow, target} + per-side label margins (l/r 0.10, top 0.12, bottom 0.18 m), fitted into the area below the hint and left of the law panel (x 30..604, y 152..500). S2 = 439 px/m vs the reach view's 181 → the triangle draws ~216 px tall vs ~89 px (≈2.4×).
+- outwardNormal(a,b,c) helper: l1/l2 labels ride the outward link normals (0.075 m off the link) — never on the link, never on the target dot; θ1 label on the bisector at rArc+30 (arc now 0.11·S2, proportional).
+- w2s/s2w/Arm2 gain an optional ox (x-origin) so the triangle view can centre in the left area; existing callers unchanged (default BX).
+- Evidence re-shot: rb-ik-s2-ar-1440 / en-1440 eyeballed — triangle ~3× the old size, labels clear, law panel with real numbers, DWG block clear; full battery (AR/EN 1440 + AR 390 + hole) refreshed.
+- gates:commit green.
+
+Stage Summary:
+- 00:24 #4 done. Next: #5 (s5 θ1 plot vs the DWG title block), then #6 folded, #7 390 (now incl. loop captions ≥12 px at 390).

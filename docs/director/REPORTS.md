@@ -13,6 +13,18 @@
 
 ## Entries
 
+### D4i — 00:24 #4: s2 view fitted to the triangle — (this commit)
+Changed: s2 no longer borrows the reach view — triangleView() fits the base–elbow–target bbox
+(+ per-side label margins) into the area left of the law panel; the triangle now draws ≈ 216 px
+tall (S2 = 439 px/m vs 181 — ≈ 2.4×, Director's ≥ 2×). l1/l2 labels ride the outward link normals
+(0.075 m off, never on the link or the target dot); θ1 on the bisector off its (now proportional)
+arc; d label under the dimline. w2s/s2w/Arm2 gain an optional ox; existing callers unchanged.
+Evidence: docs/evidence/D/D4/rb-ik-s2-ar-1440.png + rb-ik-s2-en-1440.png (eyeballed: labels clear,
+law panel real numbers, DWG block clear); full battery refreshed (AR/EN 1440, AR 390, s4 hole).
+Gates: gates:commit green.
+Not done / doubts: AR 390 still the shrunk stage — that is item #7, next after #5/#6.
+Next: D4j — s5 θ1 plot clear of the DWG title block.
+
 ### D4h — 01:15 #0 BLOCKER (period generator) + #1 caption proof @1280/390 — (this commit)
 Changed: gen-concept-manifest.ts follows a loop's same-folder imports when the .tsx carries no
 `const DUR = N` — rb-ik's period lives in rb-ik-loop-samples.ts (the one clock). A first draft

@@ -93,13 +93,48 @@ function StepProblem({ labels: L }: { labels: RbIkLabels }) {
 
 /* ---------- Step 2: the geometry — triangle + law of cosines ---------- */
 
+/* 00:24 #4: s2 does not need the full ring — its view is DERIVED from the
+   TRIANGLE (base, elbow, target + per-side label margins), fitted into the
+   area below the hint and left of the law panel. The old reach-fitted view
+   shrank the triangle to ~100 px; this fits it at S2 ≈ 2.4× that. */
+function triangleView(elbow: WorldPt, tgt: WorldPt) {
+  const M = { l: 0.1, r: 0.1, t: 0.12, b: 0.18 }; /* label margins, metres */
+  const xs = [BASE.x, elbow.x, tgt.x];
+  const ys = [BASE.y, elbow.y, tgt.y];
+  const minX = Math.min(...xs) - M.l;
+  const maxX = Math.max(...xs) + M.r;
+  const minY = Math.min(...ys) - M.b;
+  const maxY = Math.max(...ys) + M.t;
+  const AREA_X0 = 30, AREA_X1 = 604, AREA_Y0 = 152, AREA_Y1 = 500;
+  const sc = Math.min((AREA_X1 - AREA_X0) / (maxX - minX), (AREA_Y1 - AREA_Y0) / (maxY - minY));
+  const ox = (AREA_X0 + AREA_X1) / 2 - ((minX + maxX) / 2) * sc;
+  const oy = (AREA_Y0 + AREA_Y1) / 2 + ((minY + maxY) / 2) * sc;
+  return { sc, ox, oy };
+}
+/* the outward normal of link a→b (away from c), as a unit world vector */
+function outwardNormal(a: WorldPt, b: WorldPt, c: WorldPt): WorldPt {
+  const ux = b.x - a.x, uy = b.y - a.y;
+  const len = Math.hypot(ux, uy) || 1;
+  let nx = -uy / len, ny = ux / len;
+  /* point away from c: the midpoint→c direction against the normal */
+  const mx = (a.x + b.x) / 2 - c.x, my = (a.y + b.y) / 2 - c.y;
+  if (nx * mx + ny * my < 0) { nx = -nx; ny = -ny; }
+  return { x: nx, y: ny };
+}
+
 function StepGeometry({ labels: L }: { labels: RbIkLabels }) {
   const st = solveIK2(BASE, GEO_TGT, ARM);
   const up = st.solutions.find((s) => s.branch === 1)!;
   const { elbow } = fk2Points(BASE, up, ARM);
-  const b = w2s(BASE);
-  const e = w2s(elbow);
-  const t = w2s(GEO_TGT);
+  const view = triangleView(elbow, GEO_TGT);
+  const b = w2s(BASE, view.oy, view.sc, view.ox);
+  const t = w2s(GEO_TGT, view.oy, view.sc, view.ox);
+  /* the labels ride the outward link normals (23:50 #4: never on the link) */
+  const n1 = outwardNormal(BASE, elbow, GEO_TGT);
+  const n2 = outwardNormal(elbow, GEO_TGT, BASE);
+  const l1p = w2s({ x: (BASE.x + elbow.x) / 2 + n1.x * 0.075, y: (BASE.y + elbow.y) / 2 + n1.y * 0.075 }, view.oy, view.sc, view.ox);
+  const l2p = w2s({ x: (elbow.x + GEO_TGT.x) / 2 + n2.x * 0.075, y: (elbow.y + GEO_TGT.y) / 2 + n2.y * 0.075 }, view.oy, view.sc, view.ox);
+  const rArc = 0.11 * view.sc;
   const law = [
     `cos γ = (${ARM.l1}² + ${ARM.l2}² − ${GEO.d}²) / (2·${ARM.l1}·${ARM.l2}) = ${GEO.cosG.toFixed(2)}`,
     `γ = acos(${GEO.cosG.toFixed(2)}) = ${GEO.gam.toFixed(1)}°`,
@@ -114,11 +149,11 @@ function StepGeometry({ labels: L }: { labels: RbIkLabels }) {
         <line x1={b.x} y1={b.y} x2={t.x} y2={t.y} stroke={AMBER} strokeWidth={1.8} strokeDasharray="6 6" />
         <DimLine x1={b.x} y1={b.y + 18} x2={t.x} y2={t.y + 18} color={AMBER} />
         <Lbl x={(b.x + t.x) / 2} y={b.y + 40} size={12.5} weight={700} fill={AMBER}><Ltr>{`d = ${fmtM(GEO.d, L.lang, L.unitM)}`}</Ltr></Lbl>
-        <Lbl x={(b.x + e.x) / 2 - 26} y={(b.y + e.y) / 2} size={12.5} weight={700} fill={CYAN}><Ltr>{`l1 = ${fmtM(ARM.l1, L.lang, L.unitM)}`}</Ltr></Lbl>
-        <Lbl x={(e.x + t.x) / 2 - 10} y={(e.y + t.y) / 2 + 30} size={12.5} weight={700} fill={GREEN}><Ltr>{`l2 = ${fmtM(ARM.l2, L.lang, L.unitM)}`}</Ltr></Lbl>
-        <path d={`M ${b.x + 46} ${b.y} A 46 46 0 0 0 ${b.x + 46 * Math.cos(up.a1)} ${b.y - 46 * Math.sin(up.a1)}`} fill="none" stroke={CYAN} strokeWidth={1.8} />
-        <Lbl x={b.x + 84 * Math.cos(up.a1 / 2)} y={b.y - 84 * Math.sin(up.a1 / 2) + 4} size={11.5} fill={CYAN}><Ltr>{`θ1 = ${num(`${GEO.th1.toFixed(1)}°`, L.lang)}`}</Ltr></Lbl>
-        <Arm2 pose={up} color={ACC} />
+        <Lbl x={l1p.x} y={l1p.y} size={12.5} weight={700} fill={CYAN}><Ltr>{`l1 = ${fmtM(ARM.l1, L.lang, L.unitM)}`}</Ltr></Lbl>
+        <Lbl x={l2p.x} y={l2p.y} size={12.5} weight={700} fill={GREEN}><Ltr>{`l2 = ${fmtM(ARM.l2, L.lang, L.unitM)}`}</Ltr></Lbl>
+        <path d={`M ${b.x + rArc} ${b.y} A ${rArc} ${rArc} 0 0 0 ${b.x + rArc * Math.cos(up.a1)} ${b.y - rArc * Math.sin(up.a1)}`} fill="none" stroke={CYAN} strokeWidth={1.8} />
+        <Lbl x={b.x + (rArc + 30) * Math.cos(up.a1 / 2)} y={b.y - (rArc + 30) * Math.sin(up.a1 / 2)} size={11.5} fill={CYAN}><Ltr>{`θ1 = ${num(`${GEO.th1.toFixed(1)}°`, L.lang)}`}</Ltr></Lbl>
+        <Arm2 pose={up} color={ACC} oy={view.oy} sc={view.sc} ox={view.ox} />
         <circle cx={t.x} cy={t.y} r={6} fill={AMBER} className="dw-glow-robotics" />
       </motion.g>
 

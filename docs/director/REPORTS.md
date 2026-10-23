@@ -13,6 +13,32 @@
 
 ## Entries
 
+### D2 — robotics kit + specimen — (this commit)
+Changed: `src/components/animations/robotics/rb-kit/` — the shared kit: `units.ts`
+(the ONE world↔screen view, y-flip, SI, `fmtLen`/`fmtAngle` with the documented
+cm/m + Arabic-Indic rule), `fk.ts` (planar N-joint FK, relative angles, q2 hydration
+law, reach annulus), `geometry.ts` (true ray–segment intersection, nearest-wall
+`rayHits`, 2×2 covariance → 1σ ellipse), `ArmGlyph` (capsule links w=14 %, hub +
+rotation tick, number badge NEXT TO the joint, trapezoid pedestal on hatched ground,
+two-finger gripper with one open/close param, optional workspace/arcs/frames ghosts),
+`MobileRobotGlyph` (top-down 0.40×0.30 m chassis, wheel bars + caster + heading
+notch + lidar puck, real lidar rays, FOV wedge, trail, covariance ellipse) +
+`MobileRobotSide`, `World.tsx` (Room with hatched outside, numbered Landmark,
+OccupancyGrid), all palette tokens.
+Specimen: `/{locale}/proto/rb-kit` — arm at 6 authored poses (one full-dress),
+robot in a room with rays/FOV/trail/ellipse, Room + OccupancyGrid + Landmarks,
+side view + formatter readouts.
+Tests: `tests/ci/rb-kit.test.mjs` (26 asserts, wired into test:ci) — view round
+trip + y-up sign, °/cm formatting boundary, fk == INDEPENDENT naive recomputation
+for all 6 specimen poses (R4's drawn==fk law), relative-angle law, annulus, ray
+hit/parallel/behind/nearest, covariance eigen. NOTE: assertions use the q2
+resolution (0.02) as their floor — the q2 hydration law rounds to 2 decimals.
+Not done / doubts: none known — but one SWC minifier bug surfaced and was worked
+around (member `??` default inside an object-literal argument emits an UNDECLARED
+temp `_rays_count` in the prod chunk — the rays block now computes locals first;
+comment left in the source). The specimen renders at 1440 + 390 (evidence).
+Next: D3
+
 ### D1 — chrome fixes — 66d50eb (D1b+T6 · D1c · D1c2 · D1c3 · D1c4 · D1d)
 Changed: card previews hold a shimmer skeleton (∞) while the ambient chunk loads —
 no blank slots; deep-links paint the overlay boot state over a skeleton backdrop, the

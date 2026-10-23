@@ -1,0 +1,233 @@
+"use client";
+
+/* ============================================================
+   RB-KIT ArmGlyph — the ONE arm for FK, IK, frames, actuators,
+   safety and see-think-act (Director §4.2).
+   API is driven by JOINT ANGLES ONLY: <ArmGlyph q links ... />.
+   A scene picks the view (scale + origin) and nothing else —
+   no scene may hand-place joint coordinates again.
+
+   Visual law (§4.2): capsule links (width ≈ 14 % of the link,
+   darker outline + light inner highlight stripe), revolute
+   joints as circle + hub + rotation tick with the joint NUMBER
+   in a badge NEXT TO the joint, a trapezoid pedestal on a
+   hatched ground line, a two-finger parallel gripper with one
+   open/close param, and optional ghost layers: the dashed
+   reachable-workspace annulus, per-joint angle arcs labelled
+   in ° (drawn from the PREVIOUS link's direction), and x,y
+   triads at the base and at the tool.
+
+   Screen conversion: y flips at makeView (R4). A world angle θ
+   (CCW, y-up) is -θ° in SVG terms; every polar point goes
+   through pol() so the flip lives in ONE helper.
+   ============================================================ */
+
+import React from "react";
+import { fk, reachAnnulus } from "./fk";
+import { fmtAngle, makeView, q2, arDigits, type View } from "./units";
+
+export interface ArmGlyphProps {
+  /** relative joint angles, rad (R4) */
+  q: readonly number[];
+  /** link lengths, metres */
+  links: readonly number[];
+  gripper?: "open" | "closed";
+  show?: { arcs?: boolean; workspace?: boolean; frames?: boolean };
+  view?: View;
+  lang?: "ar" | "en";
+}
+
+const INK = "var(--ink)";
+const BODY = "var(--mod-robotics)";
+const BODY_SOFT = "var(--mod-robotics-text)";
+const CARD = "var(--card)";
+const HAIR = "var(--hairline)";
+const PANEL = "var(--panel)";
+
+/** polar point around (cx,cy) — the y-flip lives here only */
+function pol(cx: number, cy: number, r: number, aWorld: number) {
+  return { x: q2(cx + r * Math.cos(aWorld)), y: q2(cy - r * Math.sin(aWorld)) };
+}
+
+/** SVG arc path from world angle a0 to a1 (CCW positive) */
+function arcPath(cx: number, cy: number, r: number, a0: number, a1: number): string {
+  const p0 = pol(cx, cy, r, a0);
+  const p1 = pol(cx, cy, r, a1);
+  const sweep = a1 > a0 ? 0 : 1; /* screen sweep inverts with y */
+  return `M ${p0.x} ${p0.y} A ${r} ${r} 0 0 ${sweep} ${p1.x} ${p1.y}`;
+}
+
+export function ArmGlyph({
+  q,
+  links,
+  gripper = "open",
+  show = {},
+  view = makeView({ x: 70, y: 250 }, 150),
+  lang = "ar",
+}: ArmGlyphProps) {
+  const { joints, abs, toolTh } = fk(q, links);
+  const px = view.pxPerM;
+  const base = view.toScreen(joints[0]);
+  const tip = view.toScreen(joints[joints.length - 1]);
+  const widths = links.map((l) => Math.max(7, 0.14 * l * px));
+
+  return (
+    <g>
+      {/* ---- ghost: reachable workspace annulus (dashed) ---- */}
+      {show.workspace &&
+        (() => {
+          const { inner, outer } = reachAnnulus(links);
+          return (
+            <g fill="none" stroke={HAIR} strokeDasharray="5 5">
+              <circle cx={base.x} cy={base.y} r={q2(outer * px)} />
+              {inner > 0 && <circle cx={base.x} cy={base.y} r={q2(inner * px)} />}
+            </g>
+          );
+        })()}
+
+      {/* ---- pedestal + hatched ground ---- */}
+      <path
+        d={`M ${base.x - 30} ${base.y} L ${base.x + 30} ${base.y} L ${base.x + 20} ${base.y + 24} L ${base.x - 20} ${base.y + 24} Z`}
+        fill={PANEL}
+        stroke={INK}
+        strokeWidth={1.4}
+      />
+      <line x1={base.x - 62} y1={base.y + 24} x2={base.x + 62} y2={base.y + 24} stroke={INK} strokeWidth={2} />
+      {Array.from({ length: 9 }, (_, i) => {
+        const hx = base.x - 56 + i * 14;
+        return <line key={`h${i}`} x1={hx} y1={base.y + 24} x2={hx - 7} y2={base.y + 33} stroke={HAIR} strokeWidth={1.6} />;
+      })}
+
+      {/* ---- links: capsules (outline + body + highlight stripe) ---- */}
+      {links.map((_, i) => {
+        const a = view.toScreen(joints[i]);
+        const b = view.toScreen(joints[i + 1]);
+        const w = widths[i];
+        /* perpendicular unit (screen) for the highlight offset */
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len;
+        const ny = dx / len;
+        return (
+          <g key={`link${i}`}>
+            <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={INK} strokeWidth={w + 3.5} strokeLinecap="round" opacity={0.75} />
+            <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={BODY} strokeWidth={w} strokeLinecap="round" opacity={0.92} />
+            <line
+              x1={q2(a.x + nx * w * 0.2)}
+              y1={q2(a.y + ny * w * 0.2)}
+              x2={q2(b.x + nx * w * 0.2)}
+              y2={q2(b.y + ny * w * 0.2)}
+              stroke={CARD}
+              strokeWidth={Math.max(2, w * 0.3)}
+              strokeLinecap="round"
+              opacity={0.65}
+            />
+          </g>
+        );
+      })}
+
+      {/* ---- revolute joints: circle + hub + rotation tick + number badge ---- */}
+      {joints.slice(0, -1).map((_, i) => {
+        const j = view.toScreen(joints[i]);
+        const r = Math.max(6.5, widths[Math.min(i, widths.length - 1)] * 0.62);
+        const tickA0 = (i === 0 ? 0 : abs[i - 1]) + 0.5;
+        const badgeDir = i === 0 ? -Math.PI / 2 : abs[Math.max(0, i - 1)] + Math.PI / 2;
+        const badgeDist = r + 15;
+        const bp = pol(j.x, j.y, badgeDist, badgeDir);
+        return (
+          <g key={`j${i}`}>
+            <circle cx={j.x} cy={j.y} r={r} fill={CARD} stroke={INK} strokeWidth={1.6} />
+            <circle cx={j.x} cy={j.y} r={r * 0.42} fill={INK} opacity={0.82} />
+            <path d={arcPath(j.x, j.y, r + 4.5, tickA0, tickA0 + 1.1)} fill="none" stroke={BODY_SOFT} strokeWidth={2} />
+            {/* the number badge sits NEXT TO the joint, never on top */}
+            <circle cx={bp.x} cy={bp.y} r={9} fill={CARD} stroke={HAIR} strokeWidth={1.2} />
+            <text
+              x={bp.x}
+              y={bp.y}
+              textAnchor="middle"
+              dominantBaseline="central"
+              fontSize={10.5}
+              fontWeight={700}
+              fill={INK}
+              fontFamily="var(--font-mono-latin), monospace"
+            >
+              {arDigits(String(i + 1))}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* ---- two-finger parallel gripper at the tool ---- */}
+      <g transform={`translate(${tip.x} ${tip.y}) rotate(${q2(-toolTh * (180 / Math.PI))})`}>
+        <rect x={-3} y={-7} width={7} height={14} rx={2} fill={INK} opacity={0.85} />
+        {[-1, 1].map((s) => (
+          <g key={`f${s}`}>
+            <rect
+              x={3}
+              y={s * (gripper === "open" ? 11 : 4.5) - 2.4}
+              width={13}
+              height={4.8}
+              rx={2}
+              fill={BODY}
+              stroke={INK}
+              strokeWidth={1}
+              opacity={0.95}
+            />
+          </g>
+        ))}
+      </g>
+
+      {/* ---- ghost: per-joint angle arcs from the PREVIOUS link's direction ---- */}
+      {show.arcs &&
+        abs.map((a1, i) => {
+          const a0 = i === 0 ? 0 : abs[i - 1];
+          if (Math.abs(a1 - a0) < 0.04) return null;
+          const j = view.toScreen(joints[i]);
+          const r = Math.max(6.5, widths[Math.min(i, widths.length - 1)] * 0.62) + 8;
+          const label = pol(j.x, j.y, r + 13, (a0 + a1) / 2);
+          return (
+            <g key={`arc${i}`}>
+              <path d={arcPath(j.x, j.y, r, a0, a1)} fill="none" stroke={BODY_SOFT} strokeWidth={1.8} />
+              <text
+                x={label.x}
+                y={label.y}
+                textAnchor="middle"
+                dominantBaseline="central"
+                fontSize={11}
+                fontWeight={700}
+                fill={BODY_SOFT}
+                fontFamily="var(--font-mono-latin), var(--font-arabic), monospace"
+              >
+                {fmtAngle(q[i], lang)}
+              </text>
+            </g>
+          );
+        })}
+
+      {/* ---- ghost: x,y triads at the base and at the tool ---- */}
+      {show.frames &&
+        [base, tip].map((o, k) => (
+          <g key={`tri${k}`}>
+            <line x1={o.x} y1={o.y} x2={o.x + 22} y2={o.y} stroke="var(--danger)" strokeWidth={1.8} />
+            <polygon points={`${o.x + 26},${o.y} ${o.x + 20},${o.y - 3} ${o.x + 20},${o.y + 3}`} fill="var(--danger)" />
+            <line x1={o.x} y1={o.y} x2={o.x} y2={o.y - 22} stroke="var(--net-green)" strokeWidth={1.8} />
+            <polygon points={`${o.x},${o.y - 26} ${o.x - 3},${o.y - 20} ${o.x + 3},${o.y - 20}`} fill="var(--net-green)" />
+            <text x={o.x + 30} y={o.y} fontSize={9} fill={INK} fontFamily="var(--font-mono-latin), monospace">x</text>
+            <text x={o.x + 5} y={o.y - 28} fontSize={9} fill={INK} fontFamily="var(--font-mono-latin), monospace">y</text>
+          </g>
+        ))}
+    </g>
+  );
+}
+
+/** The authored specimen poses (also the unit-test fixture: the test
+ *  recomputes fk() for every pose independently and compares). */
+export const SPECIMEN_ARM_POSES: ReadonlyArray<{ q: [number, number, number]; links: [number, number, number] }> = [
+  { q: [-1.36, 0.73, 0.63], links: [0.5, 0.4, 0.28] },
+  { q: [0, 0, 0], links: [0.5, 0.4, 0.28] },
+  { q: [1.05, -2.09, 0.52], links: [0.5, 0.4, 0.28] },
+  { q: [-0.52, 1.22, -0.79], links: [0.5, 0.4, 0.28] },
+  { q: [0.79, 0.79, 0.79], links: [0.5, 0.4, 0.28] },
+  { q: [-2.09, 1.75, 1.05], links: [0.5, 0.4, 0.28] },
+];

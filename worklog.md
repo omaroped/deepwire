@@ -819,3 +819,20 @@ Work Log:
 
 Stage Summary:
 - D1 DONE (D0 also flipped to DONE — Director accepted it 06:45). 16 evidence PNGs in docs/evidence/D/D1. REPORTS.md D1 entry filed (D1a honest no-defect note + course-constants survivor flagged). Next: D2 robotics kit + specimen (review checkpoint).
+
+---
+Task ID: D2 (robotics kit + specimen + unit tests)
+Agent: Z.ai (Coder)
+Task: Director D2 — the shared robotics visual kit (§4.1–4.4), specimen page (§4.5), unit tests.
+
+Work Log:
+- rb-kit/ created: units.ts (makeView world↔screen with y-flip; fmtLen cm/m + Arabic-Indic rule documented; fmtAngle °; q2 hydration law), fk.ts (planar N-joint FK, RELATIVE angles per R4, reachAnnulus), geometry.ts (raySegmentHit true intersection + rayHits nearest-wall + covarianceToEllipse eigen), ArmGlyph (capsule links 14 % width + outline + highlight stripe, hub + rotation tick, number badge beside the joint, trapezoid pedestal + hatched ground, two-finger gripper open/close, workspace annulus + angle arcs + x/y triads ghosts, SPECIMEN_ARM_POSES fixture), MobileRobotGlyph (top-down 0.40×0.30 m to scale, wheel bars + caster + heading notch + lidar puck, REAL lidar rays via geometry, FOV wedge in metres, trail, 1σ ellipse) + MobileRobotSide, World.tsx (Room hatched outside CW convention, Landmark, OccupancyGrid 0/1/2), index.ts barrel
+- Specimen page /{locale}/proto/rb-kit: arm ×6 poses (full-dress on #6), robot in room + rays/FOV/trail/ellipse, Room+OccupancyGrid+Landmarks, side view + formatter readouts; texts in rb-kit-specimen-texts.ts (ADR-0015 D4 — no Arabic literals in .tsx; digits flow through arDigits)
+- Tests tests/ci/rb-kit.test.mjs wired into test:ci: view round trip, y-up sign, fmt boundary, fk == INDEPENDENT naive recomputation for all 6 poses, relative-angle law, annulus |l1−l2|..l1+l2, ray hit/parallel/behind/past-end/nearest, covariance eigen (axis-aligned + 45°)
+- BUG + workaround: SWC minifier emits an UNDECLARED temp (_rays_count) for a member ?? default inside an object-literal argument (Array.from({length: rays.count ?? 17})) — prod chunk crashed at runtime with ReferenceError while SSR/bun were clean; rays block now computes locals first, source comment documents the trap
+- Also fixed en route: FOV wedge radius was px-treated-as-metres (giant overflow); section C/B viewBox composition; side-view mast clip
+- ESLint q5.x laws honored: dw/no-arabic-literals + dw/no-inline-bilingual → kit texts module + specimen texts tree + arDigits()
+- gates:commit green; build green; specimen PNGs 1440+390 in docs/evidence/D/D2
+
+Stage Summary:
+- D2 DONE — specimen pushed for the Director's review gate (D4+ scene migration waits on it; D3 continues meanwhile per Order 1). Next: D3 transition helper (§7 T1–T5) adopted first in rb-kinematics.

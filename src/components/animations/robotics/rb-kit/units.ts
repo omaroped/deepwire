@@ -1,0 +1,82 @@
+/* ============================================================
+   RB-KIT units — the ONE world↔screen conversion (R4).
+   Math convention (Director R4): y up, angles CCW from +x,
+   SI units (m, rad). The stage is 960×540 SVG units, y down.
+   Conversion happens here and ONLY here.
+
+   Formatting rule (picked once, documented): sub-metre lengths
+   render in centimetres (integers when clean), metre-and-above
+   in metres with 2 decimals. AR uses Arabic-Indic digits with
+   the Arabic unit word (سم / م); EN uses Latin digits with the
+   SI symbol (cm / m). Angles render in degrees, 0 decimals,
+   with the ° sign — same digit rule. Technical Latin tokens
+   stay Latin inside Arabic sentences (R6).
+   Every trig-derived export passes through q2 — the
+   Node/browser last-ULP hydration law (see rb-kinematics-kit).
+   ============================================================ */
+
+export interface WorldPt { x: number; y: number } /* metres, y-up */
+export interface ScreenPt { x: number; y: number } /* stage px, y-down */
+
+import { RB_KIT_UNITS } from "./rb-kit-texts";
+
+/** quantize to 2 decimals — hydration law */
+export const q2 = (v: number): number => Math.round(v * 100) / 100;
+
+export interface View {
+  /** world (m, y-up) → screen (px, y-down) */
+  toScreen(p: WorldPt): ScreenPt;
+  /** screen (px, y-down) → world (m, y-up) */
+  toWorld(p: ScreenPt): WorldPt;
+  pxPerM: number;
+  origin: ScreenPt;
+}
+
+/** A view pins the metres→pixels scale and where the world origin
+ *  lands on the stage. Every glyph takes one via props. */
+export function makeView(origin: ScreenPt, pxPerM: number): View {
+  return {
+    pxPerM,
+    origin,
+    toScreen: (p) => ({ x: q2(origin.x + p.x * pxPerM), y: q2(origin.y - p.y * pxPerM) }),
+    toWorld: (p) => ({ x: (p.x - origin.x) / pxPerM, y: (origin.y - p.y) / pxPerM }),
+  };
+}
+
+/** Rotate {x,y} by th (rad, CCW) — y-up convention. */
+export function rot(p: WorldPt, th: number): WorldPt {
+  const c = Math.cos(th);
+  const s = Math.sin(th);
+  return { x: q2(p.x * c - p.y * s), y: q2(p.x * s + p.y * c) };
+}
+
+const AR_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+
+/** Latin digits → Arabic-Indic (R6: never mix digit systems in one label). */
+export function arDigits(s: string): string {
+  return s.replace(/[0-9]/g, (d) => AR_DIGITS[Number(d)]);
+}
+
+function fmtCm(cm: number, lang: "ar" | "en"): string {
+  const v = Math.abs(cm - Math.round(cm)) < 0.05 ? String(Math.round(cm)) : cm.toFixed(1);
+  return lang === "ar" ? `${arDigits(v)} ${RB_KIT_UNITS.cm.ar}` : `${v} ${RB_KIT_UNITS.cm.en}`;
+}
+
+function fmtM(m: number, lang: "ar" | "en"): string {
+  const v = m.toFixed(2);
+  return lang === "ar" ? `${arDigits(v)} ${RB_KIT_UNITS.m.ar}` : `${v} ${RB_KIT_UNITS.m.en}`;
+}
+
+/** Length: < 1 m → cm, ≥ 1 m → m with 2 decimals (the documented rule). */
+export function fmtLen(m: number, lang: "ar" | "en"): string {
+  if (!Number.isFinite(m)) return "—";
+  const abs = Math.abs(m);
+  return abs < 1 ? fmtCm(abs * 100, lang) : fmtM(m, lang);
+}
+
+/** Angle: degrees, 0 decimals, ° sign (rad → deg at this boundary only). */
+export function fmtAngle(rad: number, lang: "ar" | "en"): string {
+  const deg = Math.round((rad * 180) / Math.PI);
+  const s = `${deg}°`;
+  return lang === "ar" ? arDigits(s) : s;
+}

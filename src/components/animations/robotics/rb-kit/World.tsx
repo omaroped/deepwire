@@ -1,0 +1,121 @@
+"use client";
+
+/* ============================================================
+   RB-KIT World — the shared world primitives (§4.4):
+   Room (thick walls with a hatched outside), Landmark (a
+   numbered beacon), OccupancyGrid (unknown light grey, free
+   white, occupied dark). All three draw with the palette
+   tokens only. Wall convention: hatch ticks sit on the RIGHT
+   of the a→b direction — list a closed room's walls CLOCKWISE
+   (in the y-up world) and the hatches land outside.
+   ============================================================ */
+
+import React from "react";
+import { q2, arDigits, type View, type WorldPt } from "./units";
+
+export interface RoomProps {
+  walls: ReadonlyArray<{ a: WorldPt; b: WorldPt }>;
+  view: View;
+}
+
+export function Room({ walls, view }: RoomProps) {
+  return (
+    <g>
+      {walls.map((w, i) => {
+        const a = view.toScreen(w.a);
+        const b = view.toScreen(w.b);
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const len = Math.hypot(dx, dy) || 1;
+        /* right-side normal in SCREEN space (y already flipped) */
+        const nx = dy / len;
+        const ny = -dx / len;
+        const ticks = Array.from({ length: Math.max(2, Math.floor(len / 12)) }, (_, k) => {
+          const t = (k + 0.5) / Math.max(2, Math.floor(len / 12));
+          const px = q2(a.x + dx * t);
+          const py = q2(a.y + dy * t);
+          return <line key={k} x1={px} y1={py} x2={q2(px + nx * 7)} y2={q2(py + ny * 7)} stroke="var(--hairline)" strokeWidth={1.5} />;
+        });
+        return (
+          <g key={`wall${i}`}>
+            <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="var(--ink)" strokeWidth={5} strokeLinecap="square" />
+            {ticks}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+export interface LandmarkProps {
+  id: number;
+  pos: WorldPt;
+  view: View;
+}
+
+export function Landmark({ id, pos, view }: LandmarkProps) {
+  const s = view.toScreen(pos);
+  const label = arDigits(String(id));
+  return (
+    <g>
+      <circle cx={s.x} cy={s.y} r={12} fill="var(--net-amber)" opacity={0.2} />
+      <circle cx={s.x} cy={s.y} r={7.5} fill="var(--net-amber)" stroke="var(--ink)" strokeWidth={1.4} />
+      <text
+        x={s.x}
+        y={s.y}
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontSize={9.5}
+        fontWeight={700}
+        fill="var(--ink)"
+        fontFamily="var(--font-mono-latin), var(--font-arabic), monospace"
+      >
+        {label}
+      </text>
+    </g>
+  );
+}
+
+export interface OccupancyGridProps {
+  /** row-major cells: 0 = unknown, 1 = free, 2 = occupied */
+  cells: ReadonlyArray<0 | 1 | 2>;
+  cols: number;
+  rows: number;
+  /** metres per cell */
+  res: number;
+  /** world position of the grid's LOWER-LEFT corner */
+  origin: WorldPt;
+  view: View;
+}
+
+export function OccupancyGrid({ cells, cols, rows, res, origin, view }: OccupancyGridProps) {
+  const size = q2(res * view.pxPerM);
+  const o = view.toScreen(origin); /* lower-left corner in screen */
+  const fills = ["var(--panel)", "var(--card)", "var(--ink)"];
+  return (
+    <g>
+      {cells.map((c, i) => {
+        const col = i % cols;
+        const rowFromBottom = Math.floor(i / cols);
+        const x = q2(o.x + col * size);
+        const y = q2(o.y - (rowFromBottom + 1) * size);
+        return <rect key={i} x={x} y={y} width={size} height={size} fill={fills[c]} stroke="var(--hairline)" strokeWidth={0.5} opacity={c === 2 ? 0.82 : 1} />;
+      })}
+    </g>
+  );
+}
+
+/** A square room's four walls (helper — the common case). */
+export function squareRoomWalls(cx: number, cy: number, w: number, h: number): Array<{ a: WorldPt; b: WorldPt }> {
+  const x0 = cx - w / 2;
+  const x1 = cx + w / 2;
+  const y0 = cy - h / 2;
+  const y1 = cy + h / 2;
+  /* clockwise (y-up): bottom L→R, right B→T, top R→L, left T→B */
+  return [
+    { a: { x: x0, y: y0 }, b: { x: x1, y: y0 } },
+    { a: { x: x1, y: y0 }, b: { x: x1, y: y1 } },
+    { a: { x: x1, y: y1 }, b: { x: x0, y: y1 } },
+    { a: { x: x0, y: y1 }, b: { x: x0, y: y0 } },
+  ];
+}

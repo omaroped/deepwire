@@ -1,0 +1,8 @@
+/* RB-KIT barrel — the shared robotics visual kit (Director §4).
+   Scenes import from here; nothing reaches past this file. */
+export { ArmGlyph, SPECIMEN_ARM_POSES, type ArmGlyphProps } from "./ArmGlyph";
+export { MobileRobotGlyph, MobileRobotSide, type MobileRobotGlyphProps, type MobileRobotPose } from "./MobileRobotGlyph";
+export { Landmark, OccupancyGrid, Room, squareRoomWalls, type OccupancyGridProps } from "./World";
+export { covarianceToEllipse, rayHits, raySegmentHit, type Segment } from "./geometry";
+export { fk, reachAnnulus, type FkSolution } from "./fk";
+export { arDigits, fmtAngle, fmtLen, makeView, q2, rot, type View, type WorldPt, type ScreenPt } from "./units";

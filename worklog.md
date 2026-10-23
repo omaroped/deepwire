@@ -1064,3 +1064,18 @@ Work Log:
 
 Stage Summary:
 - 00:24 #6 done. Remaining: #7 — 390 readability (mobile composition for the guided scene) + loop captions ≥ 12 px rendered at 390 (01:26 note).
+
+---
+Task ID: D4l
+Agent: Z.ai (Coder)
+Task: 00:24 #7 — 390 readability: stacked mobile composition for the guided scene + loop captions ≥ 12 px rendered (01:26 note).
+
+Work Log:
+- NEW src/hooks/useNarrowViewport.ts (SSR-safe matchMedia flag; first client render matches the server tree, same trade as usePrefersReducedMotion).
+- NEW rb-ik-scene-mobile.tsx — the rb-ik scene authored AT the phone width: viewBox 390×680 (rendered ≈ 358 px → 0.918 scale), stage on top (ring fitted to y 100..428), the step panel stacked UNDER it as part of the same SVG (the specimen's 390 precedent). All five steps re-laid-out: s1 readouts, s2 triangle-fitted stage + law card, s3 toggle cards, s4 readouts + inner note, s5 three tall plots (460..630, clear of the DWG block at 642). Body 13 u (≈ 11.9–12.9 px), titles 18 u (≈ 16.5 px), hints split at «: »/« — » into two lines. Same kit/solver/drag; TargetHandle gains vw/vh/oy/ox; Annulus gains ox (the first shoot caught the ring centred at the DESKTOP BX — fixed and re-shot).
+- Loop (01:26 note): below 520 px viewport the caption/chip sizes scale ×1.42 (fs helper) so 12 u captions RENDER ≥ 12 px at 390; the «تفرد» pill widens to keep its padding. Centred slot still fits.
+- Evidence: scripts/d4l-390-evidence.mjs — AR 390 ×5 + s4 hole drag (DOM-calibrated against the mobile ring) + EN 390 ×5, every PNG eyeballed (ring centred, labels ≥ 12 px, cards clear of the DWG block); loop strips re-shot (980/1280/390).
+- gates:commit green; gates:ci green on the committed tree (plausibility OK, 0 findings).
+
+Stage Summary:
+- 00:24 scene items 4–7 ALL DONE; the two fix-lists (23:50 + 00:04) are complete. D4 awaits the Director's closure review; D5 stays untouched per orders.

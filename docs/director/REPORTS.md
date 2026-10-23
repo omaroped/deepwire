@@ -13,6 +13,20 @@
 
 ## Entries
 
+### D4l — 00:24 #7: 390 readability (mobile composition + loop caption size) — (this commit)
+Changed: the rb-ik scene now renders a phone-shaped composition below 640 px — viewBox 390×680,
+stage on top (ring fitted), the step panel stacked under it inside the same SVG (the specimen's
+390 precedent): five steps re-laid-out, body text 13 u (≈ 12.9 px rendered), titles 18 u
+(≈ 16.5 px), hints split to two lines; same kit solver and drag (TargetHandle/Annulus gained
+vw/vh/ox). The loop captions/chip scale ×1.42 below 520 px so they RENDER ≥ 12 px at 390
+(01:26 note), pill widened to fit. First shoot caught the mobile ring centred at the desktop BX —
+Annulus ox wired, re-shot.
+Evidence: docs/evidence/D/D4/ — rb-ik-s1..s5-ar-390m.png + s4 hole + en-390m ×5 (every PNG
+eyeballed) + re-shot loop strips at 980/1280/390.
+Gates: gates:commit green; gates:ci green on the committed tree.
+Not done / doubts: desktop compositions untouched (audit renders 1400 px → desktop path).
+Next: both fix-lists complete — D4 awaits your closure review; holding before D5 per orders.
+
 ### D4k — 00:24 #6: the folded pose for the inner hole — (this commit)
 Changed: the solver's IkStatus gains `folded` (bearing, rel2 = π) beside `stretched`; an inner
 target now draws the fully FOLDED arm — the honest closest pose: the tip parks at |l1−l2| ON the

@@ -38,7 +38,7 @@ export const C = css;
  *  strokes are fine (3:1 non-text rule). Text fills that receive a
  *  base --mod-* accent swap to its brightened -text twin. */
 export function modTextSafe(color: string): string {
-  return color.replace(/var\(--mod-(networking|robotics|python|drones)\)/, "var(--mod-$1-text)");
+  return color.replace(/var\(--mod-(networking|robotics|python)\)/, "var(--mod-$1-text)");
 }
 
 /* ---------- Step 8 — color-matched glow class picker ---------- */

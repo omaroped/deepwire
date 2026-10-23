@@ -68,8 +68,7 @@
   --radius: 0.625rem;
 
   /* Theme-independent module accents
-     drones: flight-ops violet — maximum hue separation from net
-     blue / robotics brown / python green and the coral --accent */
+     (net blue / robotics brown / python green and the coral --accent) */
 
   /* Step 8 — module accents FOR TEXT: identical on paper (all pass
      AA on light), brightened on terminal (base accents are 3.2–4.6:1
@@ -145,7 +144,6 @@
   --glow-networking: rgba(14, 116, 144, 0.32);
   --glow-robotics: rgba(140, 109, 70, 0.32);
   --glow-python: rgba(79, 122, 82, 0.32);
-  --glow-drones: rgba(109, 52, 201, 0.34);
   --glow-accent: rgba(217, 119, 87, 0.32);
   --glow-green: rgba(61, 122, 78, 0.34);
   --glow-amber: rgba(161, 98, 7, 0.34);
@@ -198,7 +196,6 @@
   --glow-networking: rgba(103, 195, 220, 0.4);
   --glow-robotics: rgba(228, 192, 146, 0.38);
   --glow-python: rgba(148, 196, 137, 0.4);
-  --glow-drones: rgba(185, 162, 251, 0.42);
   --glow-accent: rgba(224, 138, 109, 0.4);
   --glow-green: rgba(126, 198, 153, 0.42);
   --glow-amber: rgba(224, 164, 88, 0.42);
@@ -315,9 +312,6 @@ html[lang="en"] body {
 }
 .dw-glow-python {
   filter: drop-shadow(0 0 5px var(--glow-python)) drop-shadow(0 0 12px var(--glow-python));
-}
-.dw-glow-drones {
-  filter: drop-shadow(0 0 5px var(--glow-drones)) drop-shadow(0 0 12px var(--glow-drones));
 }
 .dw-glow-accent {
   filter: drop-shadow(0 0 5px var(--glow-accent)) drop-shadow(0 0 12px var(--glow-accent));

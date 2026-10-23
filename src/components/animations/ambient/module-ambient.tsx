@@ -11,7 +11,6 @@
    ============================================================ */
 
 import React from "react";
-export { DRONES_AMBIENT_LABELS } from "./module-ambient-texts";
 export { PYTHON_AMBIENT_LABELS } from "./module-ambient-texts";
 export { ROBOTICS_AMBIENT_LABELS } from "./module-ambient-texts";
 export { NETWORKING_AMBIENT_LABELS } from "./module-ambient-texts";

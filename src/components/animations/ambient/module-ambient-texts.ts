@@ -16,11 +16,6 @@ export const PYTHON_AMBIENT_LABELS = {
   en: "Python lines executing one by one under a moving evaluation caret",
 };
 
-export const DRONES_AMBIENT_LABELS = {
-  ar: "كوادكوبتر يحوم والمراوح الأربع تدور — المتجاورتان متعاكستان قطريًّا",
-  en: "A hovering quadcopter — four rotors spinning, adjacent ones counter, diagonals matched",
-};
-
 export const MODULE_AMBIENT_T1 = "حزم تعبر الشبكة بين جهازين عبر موجِّه";
 
 export const MODULE_AMBIENT_T2 = "جهاز";

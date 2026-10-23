@@ -19,6 +19,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Play, Pause, SkipBack, SkipForward, RotateCcw, Gauge, Maximize2, Minimize2, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { GuidedStep } from "@/content/types";
+import { useStepMorph } from "@/components/animations/morph";
 import { useSettingsStore } from "@/stores/platform";
 
 export interface TerminalFrameProps {
@@ -312,20 +313,20 @@ export function NarrationPanel({
   dict,
   stepIndex,
   total,
-  morphing = false,
 }: {
   step: GuidedStep | undefined;
   dict: Dictionary;
   stepIndex: number;
   total: number;
-  /** §7 T4 (D3): while the stage morphs, the PREVIOUS caption stays;
-   *  the new one appears when the morph ends, highlighted for 1 s. */
-  morphing?: boolean;
 }) {
+  /* §7 T4 (D3): the panel runs its own morph clock — while the stage
+     morphs, the PREVIOUS caption stays; the new one appears when the
+     morph ends, highlighted for 1 s. */
+  const m = useStepMorph(stepIndex);
   const [shown, setShown] = useState(step);
   useEffect(() => {
-    if (!morphing) setShown(step); /* hold the outgoing caption during the morph (T4) */
-  }, [morphing, step]);
+    if (!m.active) setShown(step);
+  }, [m.active, step]);
   return (
     <div className="rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-4">
       {/* P10-B1 (Q6.4, axe heading-order): h2, not h3 — the overlay's visible
@@ -340,7 +341,7 @@ export function NarrationPanel({
       <p
         key={shown ? shown.id : "empty"}
         aria-live="polite"
-        className={`mt-2 text-[15px] leading-[1.9] text-[var(--ink-2)]${morphing ? "" : " narration-fresh"}`}
+        className={`mt-2 text-[15px] leading-[1.9] text-[var(--ink-2)]${m.active ? "" : " narration-fresh"}`}
       >
         {shown ? shown.narration : ""}
       </p>

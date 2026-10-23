@@ -25,7 +25,6 @@ import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { CameraStage } from "./camera-stage";
 import { focusRectFor } from "@/content/focus-rects";
 import { TerminalFrame, PlayerBar, NarrationPanel, LoopPanel } from "./terminal-frame";
-import { useStepMorph } from "@/components/animations/morph";
 import { DeepDive } from "./deep-dive";
 import { QuizPanel } from "./quiz/quiz-panel";
 import { TutorPanel } from "./tutor-panel";
@@ -79,8 +78,6 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
   );
 
   const player = usePlayer(steps, { autoAdvance: true, defaultSpeed });
-  /* §7 step-morph clock (D3): one clock for the stage + the caption panel */
-  const morph = useStepMorph(player.state.stepIndex);
 
   /* deep-link initial step — only once the lazy steps exist */
   useEffect(() => {
@@ -344,7 +341,6 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
               <guided.Scene
                 step={player.state.stepIndex}
                 stepT={player.state.stepT}
-                morph={morph}
                 labels={sceneLabels}
                 stepTitle={step?.title}
                 narration={step?.narration}
@@ -371,7 +367,7 @@ export function ConceptOverlay({ conceptId, initialMode, initialStep, onClose, o
               onCycleSpeed={player.actions.cycleSpeed}
               onSeekFraction={player.actions.seekFraction}
             />
-            <NarrationPanel step={step} dict={d} stepIndex={player.state.stepIndex} total={steps.length} morphing={morph.active} />
+            <NarrationPanel step={step} dict={d} stepIndex={player.state.stepIndex} total={steps.length} />
           </div>
         ) : (
           <div className="mt-4">

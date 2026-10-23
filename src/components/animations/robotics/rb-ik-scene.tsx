@@ -33,7 +33,7 @@ import { fk2Points, solveIK2, type IkBranch, type WorldPt } from "./rb-kit";
 import {
   ACC, AMBER, CYAN, DANGER, GREEN, INK3, VIOLET,
   ARM, BASE, BY, BY5, GEO, GEO_TGT, N, P0, P1, P2, P3, P4, P5, P6, S5, TRACK, TRACKED,
-  Annulus, Arm2, Ltr, Readout, TargetHandle, deg, fmtM, num, plotPath, w2s,
+  Annulus, Arm2, Ltr, Readout, TargetHandle, deg, fallbackPose, fmtM, num, plotPath, w2s,
   type IkSolution,
 } from "./rb-ik-scene-parts";
 
@@ -63,7 +63,7 @@ function StepProblem({ labels: L }: { labels: RbIkLabels }) {
   const up = st.solutions.find((s) => s.branch === 1);
   /* the drawn arm IS the solved answer — at rest for the default target,
      and it follows the handle the moment the learner drags (readout = drawing) */
-  const pose: Pose = st.reachable ? (up ?? st.stretched) : st.stretched;
+  const pose: Pose = st.reachable ? (up ?? st.stretched) : fallbackPose(st);
   const t = w2s(tgt);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -224,13 +224,16 @@ function StepUnreachable({ labels: L }: { labels: RbIkLabels }) {
   const hole = st.reason === "inner";
   const bad = out || hole;
   const t = w2s(tgt);
-  const tip = fk2Points(BASE, st.stretched, ARM).tip;
+  /* 00:24 #6: the inner hole draws the FOLDED arm (closest honest pose),
+     the outer bound keeps the stretched one */
+  const fb = bad ? fallbackPose(st) : st.solutions[1];
+  const tip = fk2Points(BASE, fb, ARM).tip;
   const tp = w2s(tip);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s4Hint}</Lbl>
       <Annulus breachOuter={out} breachInner={hole} />
-      <Arm2 pose={bad ? st.stretched : st.solutions[1]} color={ACC} />
+      <Arm2 pose={fb} color={ACC} />
       {bad ? <DimLine x1={tp.x} y1={tp.y} x2={t.x} y2={t.y} color={DANGER} /> : null}
       <TargetHandle tgt={tgt} setTgt={setTgt} color={AMBER} labels={L} />
       {bad ? <Cross x={t.x} y={t.y - 26} size={17} color={DANGER} /> : <Check x={t.x} y={t.y - 26} size={15} color={GREEN} />}

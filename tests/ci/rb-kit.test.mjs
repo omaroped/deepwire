@@ -220,6 +220,30 @@ for (const [pi, pose] of SPECIMEN_ARM_POSES.entries()) {
   const inHole = solveIK2(B, { x: 0.05, y: 0.03 }, ARM);
   ok("inner hole: reason inner, unreachable", !inHole.reachable && inHole.reason === "inner" && inHole.solutions.length === 0);
 
+  /* FOLDED fallback (Director 00:24 #6): the honest closest pose for the
+     hole — rel2 = π reverses link 2 back along link 1, so the tip parks
+     at |l1−l2| ON the base→target ray: the minimum reach, aimed at the
+     target. Nothing the arm can do gets closer than |l1−l2| − d. */
+  ok(
+    "inner hole: folded = bearing with |rel2| = π",
+    near2(inHole.folded.a1, Math.atan2(0.03, 0.05), 0.01) && near2(Math.abs(inHole.folded.rel2), Math.PI, 0.011),
+  );
+  const foldTip = fk2Points(B, inHole.folded, ARM).tip;
+  ok(
+    "folded tip parks at |l1−l2| = 0.10, ON the base→target ray",
+    near2(Math.hypot(foldTip.x, foldTip.y), 0.1, 0.011)
+      && near2(foldTip.y * 0.05 - foldTip.x * 0.03, 0, 0.01),
+  );
+  ok(
+    "folded is the closest approach: |tip−target| = |l1−l2| − d",
+    near2(Math.hypot(foldTip.x - 0.05, foldTip.y - 0.03), 0.1 - inHole.d, 0.011),
+  );
+  ok(
+    "outer target also carries a valid folded fallback (tip at |l1−l2|)",
+    near2(Math.abs(far.folded.rel2), Math.PI, 0.011)
+      && near2(Math.hypot(fk2Points(B, far.folded, ARM).tip.x, fk2Points(B, far.folded, ARM).tip.y), 0.1, 0.011),
+  );
+
   /* SINGULARITY: d = l1+l2 exactly → the arm is straight, rel2 = 0 */
   const sing = solveIK2(B, { x: 0.9, y: 0 }, ARM);
   ok(

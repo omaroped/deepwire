@@ -1048,3 +1048,19 @@ Work Log:
 
 Stage Summary:
 - 00:24 #5 done. Remaining: #6 folded pose, #7 390 (incl. loop captions ≥12 px at 390).
+
+---
+Task ID: D4k
+Agent: Z.ai (Coder)
+Task: 00:24 scene #6 — the folded pose for the inner hole (solver + asserts + scene).
+
+Work Log:
+- ik.ts: IkStatus gains folded (a1 = bearing, rel2 = π, same rounding discipline as stretched) beside stretched — the folded mirror reverses link 2 back along link 1, parking the tip at |l1−l2| ON the base→target ray: the provable closest approach (|tip−target| = |l1−l2| − d, the annulus's minimum radius).
+- rb-ik-scene-parts.tsx: fallbackPose(st) = inner ? folded : stretched; TRACKED routed through it.
+- rb-ik-scene.tsx: s1 drag + s4 hole now DRAW the folded arm (the stretched one remains the outer-bound pose); the s4 DimLine shows the honest tip→target gap.
+- tests: rb-kit.test.mjs +4 asserts (folded = bearing/π; tip at |l1−l2| on the ray — cross-product check; closest-approach identity; outer target's folded fallback valid). 48 → 52 IK-block asserts, additions only (R7).
+- Evidence: rb-ik-s4-ar-1440-hole.png eyeballed — the arm FOLDS toward the dragged target, ⊗ + red hole + card «لا حلّ — داخل ثقب المدى», note |l2−l1| = ٠.١٠ م.
+- gates:commit green.
+
+Stage Summary:
+- 00:24 #6 done. Remaining: #7 — 390 readability (mobile composition for the guided scene) + loop captions ≥ 12 px rendered at 390 (01:26 note).

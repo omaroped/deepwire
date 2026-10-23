@@ -9,7 +9,7 @@
 
 import React, { useRef } from "react";
 import { Lbl, Chip, Aura, DimLine } from "../shared";
-import { fk2Points, solveIK2, arDigits, type IkBranch, type IkSolution, type WorldPt } from "./rb-kit";
+import { fk2Points, solveIK2, arDigits, type IkBranch, type IkSolution, type IkStatus, type WorldPt } from "./rb-kit";
 import type { RbIkLabels } from "./rb-ik-scene-labels";
 
 export const ACC = "var(--mod-robotics)";
@@ -68,6 +68,12 @@ export const clampTgt = (w: WorldPt): WorldPt => ({
 
 
 type Pose = IkSolution;
+
+/* 00:24 #6: the honest fallback — a stretched arm for an OUTER target,
+   a fully FOLDED arm for an INNER target (the closest the tip can get:
+   parked at |l1−l2| from the base, on the base→target ray) */
+export const fallbackPose = (st: IkStatus): IkSolution =>
+  st.reason === "inner" ? st.folded : st.stretched;
 
 /* ---------- the drawn arm — one object, every step ---------- */
 export function Arm2({ pose, color, opacity = 1, ghost = false, oy, sc, ox }: { pose: Pose; color: string; opacity?: number; ghost?: boolean; oy?: number; sc?: number; ox?: number }) {
@@ -222,7 +228,7 @@ export const TRACKED: {
   d: number;
 }[] = TRACK.map((w) => {
   const st = solveIK2(BASE, w, ARM);
-  const pose = st.reachable ? st.solutions[0] : st.stretched;
+  const pose = st.reachable ? st.solutions[0] : fallbackPose(st);
   return { pose, th1: pose.a1, th2: pose.rel2, d: st.d };
 });
 

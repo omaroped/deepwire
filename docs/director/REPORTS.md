@@ -13,6 +13,19 @@
 
 ## Entries
 
+### D4k — 00:24 #6: the folded pose for the inner hole — (this commit)
+Changed: the solver's IkStatus gains `folded` (bearing, rel2 = π) beside `stretched`; an inner
+target now draws the fully FOLDED arm — the honest closest pose: the tip parks at |l1−l2| ON the
+base→target ray, so |tip−target| = |l1−l2| − d, the provable minimum. s1 drag + s4 hole use it;
+the outer bound keeps the stretched arm. TRACKED routed through the same fallbackPose helper.
+Tests added: rb-kit.test.mjs +4 (folded bearing/π · tip at |l1−l2| on the ray via cross-product ·
+closest-approach identity · outer folded fallback) — additions only (R7).
+Evidence: docs/evidence/D/D4/rb-ik-s4-ar-1440-hole.png (folded arm toward the dragged target,
+⊗, red hole, card + |l2−l1| note).
+Gates: gates:commit green.
+Not done / doubts: AR 390 — item #7, the last one.
+Next: D4l — 390 readability: stacked mobile composition + loop captions ≥ 12 px at 390.
+
 ### D4j — 00:24 #5: s5 plot row clear of the DWG title block — (this commit)
 Changed: the s5 plot strip lifted (y 448 → 436, h 62 → 56) — box 1's bottom (492) clears the
 «DWG RBT-08» block (top 502) by 10 px; S5 150 → 144 keeps the ring bottom ≈ 12 px above the

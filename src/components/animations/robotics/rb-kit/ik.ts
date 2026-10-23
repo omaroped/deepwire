@@ -39,8 +39,13 @@ export interface IkStatus {
   /** both branches when reachable, else [] */
   solutions: IkSolution[];
   /** straightened fallback toward the target — what the scene draws
-     for an unreachable target (a1 = bearing, rel2 = 0) */
+     for an unreachable OUTER target (a1 = bearing, rel2 = 0) */
   stretched: IkSolution;
+  /** fully FOLDED fallback toward the target (a1 = bearing, rel2 = π) —
+     the honest closest pose for an unreachable INNER target: the tip
+     parks at |l1−l2| from the base ON the base→target ray, the minimum
+     reach, as close to the target as this arm can ever get (00:24 #6) */
+  folded: IkSolution;
   /** workspace radii: outer = l1+l2, inner = |l1−l2| (q2) */
   outer: number;
   inner: number;
@@ -63,6 +68,9 @@ function solve2(b: WorldPt, t: WorldPt, arm: IkArm, exact: boolean): IkStatus {
   const inner = r(Math.abs(arm.l1 - arm.l2));
   const base = r(Math.atan2(dy, dx));
   const stretched: IkSolution = { branch: 1, a1: base, rel2: 0 };
+  /* the folded mirror: rel2 = π reverses link 2 back along link 1, so the
+     tip lands at l1 − l2 along the bearing — the inner hole's closest pose */
+  const folded: IkSolution = { branch: 1, a1: base, rel2: r(Math.PI) };
 
   const EPS = 1e-9;
   if (d > outer + EPS || d < inner - EPS || d < EPS) {
@@ -72,7 +80,7 @@ function solve2(b: WorldPt, t: WorldPt, arm: IkArm, exact: boolean): IkStatus {
     return {
       reachable: false,
       reason: d > outer ? "outer" : "inner",
-      d, solutions: [], stretched, outer, inner,
+      d, solutions: [], stretched, folded, outer, inner,
     };
   }
 
@@ -91,7 +99,7 @@ function solve2(b: WorldPt, t: WorldPt, arm: IkArm, exact: boolean): IkStatus {
     rel2: r(-s * (Math.PI - gam)),
   }));
 
-  return { reachable: true, reason: "ok", d, solutions, stretched, outer, inner };
+  return { reachable: true, reason: "ok", d, solutions, stretched, folded, outer, inner };
 }
 
 /** 2-link planar IK by the law of cosines. Never throws: an

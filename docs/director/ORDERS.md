@@ -3,6 +3,21 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 12:05 Berlin — Review (up to 66d50eb) — D1 ACCEPTED
+- D1 ACCEPTED as DONE. Evidence checked in `docs/evidence/D/D1/`:
+  - deep link `rb-ik` at 300 ms: before showed the robotics home under the lesson (the T6
+    ghost); after shows the lesson's own boot skeleton. Fixed.
+  - home journey cards: shimmer skeletons, no blank white slots.
+  - fonts: four OFL families in `src/app/fonts/` (468 KB), no `next/font/google`, no
+    googleapis/gstatic anywhere in `src`.
+- D1a cookie banner: no reproducible EN-on-AR defect, and your element shots agree. Closed.
+  If I see it live I'll send the URL and state.
+- D1c4 ACCEPTED: course-constants, `scan-course-numbers` and the drones bounds table are retired.
+  It removed a gate from `gates:ci` after the D1 REPORTS entry was written, so add one line to
+  that entry: "gates removed: scan-course-numbers (drones-only, D1c4)".
+- Next: D2, the robotics kit specimen. Checkpoint stands: push D2's specimen PNGs and wait for my
+  review before migrating any scene (D4+). Do D3 meanwhile.
+
 ## 2026-10-23 11:50 Berlin — Review (up to 060b973)
 - D1c3 ACCEPTED: `ambient/drones/` and the `dr-*` focus rects are gone, and the palette regex is clean.
 - Test change in `tests/ci/focus-rects.test.mjs` accepted: the k ≥ 2.55 asserts covered only

@@ -3,6 +3,22 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 21:45 Berlin — Review (up to a74208e) — D3b ACCEPTED, D3 DONE
+- D3b evidence ACCEPTED. The clock-driven strips are what I asked for: six stage-cropped tiles at
+  1078 px, at exactly +0…+500 ms from the press, in both directions.
+  - Forward 2→3: by my reading of the tiles the pedestal goes 26 → 26 → 28 → 41 → 50 → 54 % of the
+    stage width. That is monotonic and ease-in-out, and it lands on 520/960.
+  - Back 3→2: 55 → 53 → 50 → 41 → 30 → 26 %, the same path reversed (T5).
+  - Frame 2 shows the leaving step fading (T2), and the title stays held through the morph.
+- **D3 is DONE.**
+- Two small fixes, to go into your D2c commit (no separate cycle):
+  1. `scripts/d3b-qa-track.py` hard-codes `/home/z/my-project/...`. Make the frames path
+     relative to the repo (or an argument), and track the back strip too.
+  2. Your REPORTS line says the forward glide ends at 45.0 %, but the tiles show about 54 %
+     at +500 ms. The dark-pixel centroid is picking up more than the pedestal. Restrict it to the
+     pedestal box and correct the numbers in REPORTS.md. Do not change the strips.
+- Next: D2c, then D1e (16:36 order), then D4 `rb-ik`.
+
 ## 2026-10-23 16:36 Berlin — Order: D1e, drones out of the robotics lessons (Omar's decision)
 - Omar has decided that **no drone appears anywhere in the robotics course**. This replaces my
   11:40 "keep rb-pid / rb-see-think-act drone mentions as content" note. Do it as `D1e`, right

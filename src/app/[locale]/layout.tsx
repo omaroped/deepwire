@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Tajawal, IBM_Plex_Sans_Arabic, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "../globals.css";
 import { SwRegister } from "@/components/platform/sw-register";
 import { DiagnosticsCapture } from "@/components/platform/diagnostics-capture";
@@ -31,57 +31,74 @@ export function generateStaticParams() {
 }
 
 /* ============================================================
-   Arabic Typography System (open-license stack)
+   Arabic Typography System (open-license stack, self-hosted)
    Decision of record: Mayson Arabic + Arsenica Arabic Antiqua are
    trial-licensed; per plan the proven open stack ships:
    Tajawal (headings) · IBM Plex Sans Arabic (body) · JetBrains Mono
    (Latin protocol tokens) · IBM Plex Sans (EN-mode Latin prose).
-   Weight diet: only weights the UI actually renders stay
-   declared (weight census: bold×112, semibold×38, medium×28, SVG fontWeight 800×54). Plex Sans drops 500 (EN-only prose),
-   JetBrains Mono drops 500 (unused).
-   ------------------------------------------------------------
-   PRELOAD DIET (evidence: scripts/font-weight-census.mjs)
-   next/font preloads every declared weight×subset of every preloaded
-   font. Baseline (previous prod build): 18 preloaded woff2 / 337.2 KB.
-   Census verdicts (conservative — a weight is dropped only with ZERO render sites attributed to its family):
-     · Tajawal 500, 800 → DROPPED (zero serif-stack sites; the 55 SVG fontWeight-800 sites are .svg-lbl → Plex Sans/Plex Arabic stacks, never Tajawal). Tajawal keeps 400 (glyph-ruler .gr-arh implicit 400 ×4) + 700 (font-serif headings ×31).
-     · IBM Plex Sans Arabic 400/500/600/700 → ALL KEPT (body 400, font-medium/Chip 500, semibold 600, bold 700 all render).
-     · IBM Plex Sans + JetBrains Mono → preload:false. EN prose and
-       code islands never paint in AR first paint; files lazy-load on
-       EN pages / .lat-token match. Declared weights unchanged.
+
+   D1d (Director order, ORDERS 2026-10-23): R10 — no Google products.
+   The four families are VENDORED as OFL .woff2 files under
+   src/app/fonts/<family>/ (regenerate with scripts/d1d-vendor-fonts.sh:
+   google/fonts TTFs → varLib.instancer for the two variable fonts →
+   fontTools.subset → woff2). Same CSS variable names as the previous
+   google-hosted setup, so nothing else changes. Subsets: the two
+   Arabic families keep the arabic+latin codepoints MERGED per weight
+   (next/font/local cannot express per-file unicode-range; the merge
+   serves exactly the codepoints the google arabic+latin subsets
+   served), the two Latin families keep the latin subset. OFL.txt per
+   family sits next to the files.
+   Weight diet unchanged (weight census: bold×112, semibold×38,
+   medium×28, SVG fontWeight 800×54): Tajawal 400/700, Plex Arabic
+   400/500/600/700, Plex Sans 400/600/700 (500 dropped — EN-only
+   prose), JetBrains Mono 400/700 (500 unused).
+   PRELOAD: preloaded families = Tajawal + Plex Arabic → 6 woff2 files
+   (one per weight; the google setup preloaded 12 subset files).
+   Plex Sans + JetBrains Mono stay preload:false — EN prose and code
+   islands never paint in AR first paint; files lazy-load on EN pages
+   / .lat-token match. display: swap everywhere (unchanged).
    Families are NOT split into two next/font calls — a split would
    fork the @font-face family name and break the weight cascade.
-   Result: 18 → 12 preloaded files (Tajawal 2w×2subsets=4, Plex Arabic 4w×2subsets=8), ≈337 KB → ≈230 KB (-32%).
-   adjustFontFallback: default (auto) left in effect — the "* Fallback"
-   metric-override @font-faces are generated regardless of preload.
+   Build is offline-safe: no font fetch happens at build time.
    Census: node scripts/font-weight-census.mjs
    ============================================================ */
-const tajawal = Tajawal({
+const tajawal = localFont({
   variable: "--font-arabic-serif",
-  weight: ["400", "700"],
-  subsets: ["arabic", "latin"],
+  src: [
+    { path: "../fonts/tajawal/Tajawal-ArabicLatin-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/tajawal/Tajawal-ArabicLatin-700.woff2", weight: "700", style: "normal" },
+  ],
   display: "swap",
 });
 
-const plexArabic = IBM_Plex_Sans_Arabic({
+const plexArabic = localFont({
   variable: "--font-arabic",
-  weight: ["400", "500", "600", "700"],
-  subsets: ["arabic", "latin"],
+  src: [
+    { path: "../fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-ArabicLatin-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-ArabicLatin-500.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-ArabicLatin-600.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-ArabicLatin-700.woff2", weight: "700", style: "normal" },
+  ],
   display: "swap",
 });
 
-const plexSans = IBM_Plex_Sans({
+const plexSans = localFont({
   variable: "--font-latin",
-  weight: ["400", "600", "700"],
-  subsets: ["latin"],
+  src: [
+    { path: "../fonts/ibm-plex-sans/IBMPlexSans-Latin-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/ibm-plex-sans/IBMPlexSans-Latin-600.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/ibm-plex-sans/IBMPlexSans-Latin-700.woff2", weight: "700", style: "normal" },
+  ],
   display: "swap",
   preload: false, /* EN-mode prose only — never AR first paint */
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const jetbrainsMono = localFont({
   variable: "--font-mono-latin",
-  weight: ["400", "700"],
-  subsets: ["latin"],
+  src: [
+    { path: "../fonts/jetbrains-mono/JetBrainsMono-Latin-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/jetbrains-mono/JetBrainsMono-Latin-700.woff2", weight: "700", style: "normal" },
+  ],
   display: "swap",
   preload: false, /* code islands only — never first paint */
 });

@@ -3,6 +3,23 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 11:05 Berlin — Review (up to 1d523c9)
+- Auth restored, rebase reconcile ACCEPTED. Dropping the stale py-loops wip in favour of
+  origin's py2 rebuild (7dd60ff) is right; the motion-map re-baseline went with it — good.
+  D15 py-loops item is closed as MOOT.
+- 9fe21ec docs-lint allowlist ACCEPTED, with a rule: these are dated records, so exempting
+  them is fair. From now on, every new ALLOWLIST entry or ratchet/baseline change goes in
+  REPORTS.md with its reason, in the same push (R7: never weaken a test to pass).
+- `scripts/survival-markers.sh` accepted. At the start of your next session run
+  `scripts/survival-markers.sh check` and put the output in REPORTS.md. `/home/sync` and
+  `upload/` are object-storage mounts and the likeliest survivors. If one survives, keep a
+  0600 copy of the token there (never inside a tracked path) and restore
+  `~/.git-credentials` from it at session start.
+- Lesson from today: this morning's D1 work died unpushed in a reset. Push after each
+  sub-commit (D1a, D1b, …), not only at the end of a task.
+- No token in any pushed file (checked).
+- Next: D1 from the start, ending with D1d fonts as ordered below.
+
 ## 2026-10-23 06:45 Berlin — Review (up to 6bfdd7e)
 - D0 ACCEPTED. Plan is right; keeping `wip/py-loops-choreo` for D15 is right.
 - Answer (R10 fonts): vendor all four families as `next/font/local` (OFL .woff2 files

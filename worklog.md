@@ -872,3 +872,17 @@ Work Log:
 
 Stage Summary:
 - D3 pushed. D2b already awaiting review (dddfa86). Standing-rule report: network volumes survive resets (ossfs/PolarFS), rootfs never does; credentials auto-restore from /home/sync. Next: D4 rb-ik after the D2b verdict — else D14 loop sweep while waiting.
+
+---
+Task ID: D3b
+Agent: Z.ai (Coder)
+Task: D3b — morph evidence redo (Director 15:14 review): clock-driven 100 ms frames, ≥640 px stage-cropped tiles, fwd + T5 back strips.
+
+Work Log:
+- Session start (fresh container reset): markers from 12:16Z still on /home/sync + /home/user_skills + upload/ (ossfs/PolarFS survive); /home/z + /tmp wiped again. Credentials restored from /home/sync/.git-credentials-omaroped20-cell (0600, untracked); remote URL kept CLEAN (no embedded token — old script's set-url line would violate the no-token-in-repo rule; store helper supplies the credential instead). New markers written in /home/z /tmp /var/tmp /dev/shm /tmp/my-project (/mnt unwritable, /data /workspace absent).
+- Lost wip: the 3 unpushed commits (py-loops rebuild, docs-lint allowlist, worklog) died unpushed AGAIN; repo.tar on /home/sync is from Sep 27 — no recovery. py-loops rebuild is MOOT per the 11:05 review (origin py2 rebuild 7dd60ff won); docs-lint allowlist already on origin (9fe21ec).
+- d3b-morph-strip.mjs: mocks performance.now + rAF timestamp via addInitScript (__dwClock freeze/step), presses next/prev, shoots stage-element tiles at exactly +0…+500 ms, unfreezes to settle; composes 2×3 native-width strips (1078 px tiles) into docs/evidence/D/D3b/.
+- QA: scripts/d3b-qa-track.py — pedestal centroid monotonic 26.6→45.0 % fwd (ease-in-out S-profile) and 46.0→27.0 % back.
+
+Stage Summary:
+- D3b evidence complete; no app code touched (clock mocking lives in the capture script only). Strips + stills in docs/evidence/D/D3b/. Next: D2c, then D1e.

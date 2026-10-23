@@ -13,6 +13,21 @@
 
 ## Entries
 
+### D3b — morph evidence redo (clock-driven strips) — (this commit)
+Changed: `scripts/d3b-morph-strip.mjs` only — no app code. The page clock
+(performance.now + the rAF timestamp) is mocked by the capture script and stepped in
+exact +100 ms increments from the press, so every tile renders the morph at exactly
+t = 0/100/200/300/400/500 ms (your option 2: "step a mocked performance.now"). Tiles are
+the stage element at native 1078 px (≥ 640 rule), cropped to the stage — no blank margins.
+Two strips: forward 2→3 and T5 back 3→2. Pixel-QA of the tiles: pedestal centroid glides
+monotonically 26.6 → 45.0 % (ease-in-out S: +0.4/+2.2/+6.3/+8.0/+1.5 % per 100 ms) and back
+46.0 → 27.0 % monotonic — back = reverse. Leave-fade visible at +100 ms, caption held
+during morph, entering step mounts after settle.
+Evidence: docs/evidence/D/D3b/ (2 strips + s2-before/s3-after + s3-before/s2-after-back)
+Not done / doubts: none — the frozen-clock window covers only the capture; after unfreeze
+the morph settles in the same real frame it would have.
+Next: D2c (section-C robot cell), then D1e per the 16:36 order.
+
 ### D3 — transition helper §7 (T1/T2/T4/T5) — (this commit)
 Changed: shared `useStepMorph` clock (morph.tsx, exported from the shared barrel; 600 ms ease,
 live-pose snapshot at press, reduced-motion settles instantly, no transition on fresh mount so

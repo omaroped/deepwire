@@ -18,8 +18,4 @@ export const PYTHON_STORY_LABELS = {
   en: { conceptTitle: "Python concept", tagline: "", note: "Bespoke scene ships later — this chapter works now" },
 };
 
-export const DRONES_STORY_LABELS = {
-  ar: { conceptTitle: "مفهوم الطائرات المسيرة", tagline: "", note: "مشهد هذا المفهوم في طور الإعداد — المحتوى والجولة المُوجَّهة يعملان الآن" },
-  en: { conceptTitle: "Drones concept", tagline: "", note: "Bespoke scene ships later — this chapter works now" },
-};
 

@@ -29,7 +29,6 @@ const css = {
   modNetworking: "var(--mod-networking)",
   modRobotics: "var(--mod-robotics)",
   modPython: "var(--mod-python)",
-  modDrones: "var(--mod-drones)",
 };
 export const C = css;
 

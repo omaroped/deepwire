@@ -8,7 +8,6 @@
    ============================================================ */
 
 import React from "react";
-export { DRONES_STORY_LABELS } from "./storyboards-texts";
 export { NETWORKING_STORY_LABELS } from "./storyboards-texts";
 export { PYTHON_STORY_LABELS } from "./storyboards-texts";
 export { ROBOTICS_STORY_LABELS } from "./storyboards-texts";
@@ -16,7 +15,7 @@ import { motion } from "framer-motion";
 import { Scene, Lbl } from "./shared";
 import { FlowDot, GlowNode } from "./ambient/shared";
 import type { GuidedSceneProps } from "./registry";
-import { NETWORKING_STORY_LABELS, ROBOTICS_STORY_LABELS, PYTHON_STORY_LABELS, DRONES_STORY_LABELS } from "./storyboards-texts";
+import { NETWORKING_STORY_LABELS, ROBOTICS_STORY_LABELS, PYTHON_STORY_LABELS } from "./storyboards-texts";
 
 import { INTRO_SUBTLE as INTRO, VISIBLE, SCENE_EASE as EASE } from "./motion";
 
@@ -204,65 +203,8 @@ function PyMotif() {
   );
 }
 
-/* ---------- Drones motif: top-down quad, 4 counter-rotating rotors ---------- */
-
-function DroneMotif() {
-  /* compact quad: arm 36 + rotor r24 keeps the motif inside the
-     y∈[202,322] band between tagline and step card */
-  const arm = 36;
-  const rotors: Array<[number, number, number]> = [
-    [-arm, -arm, 1],
-    [arm, -arm, -1],
-    [arm, arm, 1],
-    [-arm, arm, -1],
-  ];
-  return (
-    <g transform="translate(480 262)">
-      {/* X frame arms */}
-      {rotors.map(([x, y], i) => (
-        <line key={`arm-${i}`} x1={0} y1={0} x2={x} y2={y} stroke="var(--mod-drones)" strokeWidth={5} strokeLinecap="round" opacity={0.55} />
-      ))}
-      {/* body */}
-      <rect x={-13} y={-13} width={26} height={26} rx={7} fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={1.8} className="dw-elev" />
-      <circle cx={0} cy={0} r={4} fill="var(--mod-drones)" opacity={0.85} />
-      {/* rotors: adjacent spin opposite, diagonal same (course law) */}
-      {rotors.map(([x, y, dir], i) => (
-        <g key={`rotor-${i}`} transform={`translate(${x} ${y})`}>
-          <circle r={24} fill="var(--card)" stroke="var(--mod-drones)" strokeWidth={1.2} opacity={0.9} />
-          <g>
-            <animateTransform
-              attributeName="transform"
-              type="rotate"
-              values={`${dir * 360};${dir * 360 * 2}`}
-              keyTimes="0;1"
-              dur={`${5.2 + i * 0.4}s`}
-              repeatCount="indefinite"
-            />
-            <line x1={-20} y1={0} x2={20} y2={0} stroke="var(--mod-drones)" strokeWidth={2.2} strokeLinecap="round" opacity={0.8} />
-            <line x1={0} y1={-20} x2={0} y2={20} stroke="var(--mod-drones)" strokeWidth={2.2} strokeLinecap="round" opacity={0.5} />
-          </g>
-        </g>
-      ))}
-    </g>
-  );
-}
-
 /* ---------- the four storyboard scenes ---------- */
 
-export function DronesStory({ step, stepTitle, labels }: GuidedSceneProps) {
-  return (
-    <StoryboardFrame
-      step={step}
-      stepTitle={stepTitle}
-      conceptTitle={labels.conceptTitle}
-      tagline={labels.tagline}
-      moduleId="dr"
-      accent="var(--mod-drones)"
-      motif={<DroneMotif />}
-      storyboardNote={labels.note}
-    />
-  );
-}
 
 export function NetworkingStory({ step, stepTitle, labels }: GuidedSceneProps) {
   return (

@@ -52,7 +52,6 @@
   --color-mod-networking: var(--mod-networking);
   --color-mod-robotics: var(--mod-robotics);
   --color-mod-python: var(--mod-python);
-  --color-mod-drones: var(--mod-drones);
 
   /* Font slots */
   --font-sans: var(--font-arabic), var(--font-latin), ui-sans-serif, system-ui, sans-serif;
@@ -85,8 +84,6 @@
   --mod-networking-text: #35699b;
   --mod-robotics-text: #8c6d46;
   --mod-python-text: #4f7a52;
-  /* 6.4–7.0:1 on paper surfaces — AA with margin */
-  --mod-drones-text: #6d34c9;
 
   /* Primary-CTA fill pair. Paper's coral --accent with
      white text is 3.12:1 — fine for large bold labels only, so text-bearing
@@ -161,8 +158,6 @@
   --mod-networking-text: #8bbde0;
   --mod-robotics-text: #d9b98f;
   --mod-python-text: #9cc98f;
-  /* 7.4–8.9:1 on terminal surfaces — AA with margin */
-  --mod-drones-text: #b9a2fb;
   --bg: #141210;
   --panel: #1e1b18;
   --card: #26221e;

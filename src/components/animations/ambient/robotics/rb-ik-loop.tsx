@@ -92,21 +92,22 @@ export function RbIkLoop({ lang }: AmbientSceneProps) {
         </Timed>
       ))}
 
-      {/* one caption at a time, three fixed slots (L3: ≥ 2.5 s each).
-          «خارج النطاق» owns the beyond-reach beat: exit crossing →
-          return crossing (00:04 #5). */}
+      {/* one caption at a time, ONE centred slot (L3: ≥ 2.5 s each).
+          Safe area (00:04 #4): centred at x = 240, above y = 260 — clear
+          of the «المساعد الذكي» / «مشاركة ملاحظة» floating buttons that
+          cover the bottom corners of the stage. */}
       <Timed start={0.02} end={0.22} dur={DUR}>
-        <ALbl x={120} y={250} size={12} fill={AMBER}>
+        <ALbl x={240} y={250} size={12} fill={AMBER}>
           {L.capChase}
         </ALbl>
       </Timed>
       <Timed start={BEYOND[0]} end={BEYOND[1]} dur={DUR}>
-        <ALbl x={330} y={250} size={12} fill="var(--danger)">
+        <ALbl x={240} y={250} size={12} fill="var(--danger)">
           {L.capEdge}
         </ALbl>
       </Timed>
       <Timed start={0.6} end={0.86} dur={DUR}>
-        <ALbl x={330} y={250} size={12} fill={VIOLET}>
+        <ALbl x={240} y={250} size={12} fill={VIOLET}>
           {L.capFlip}
         </ALbl>
       </Timed>

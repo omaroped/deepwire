@@ -155,9 +155,11 @@ export const TH2 = fmt(SAMPLES.map((s) => s.th2s.toFixed(2)));
    the target and the arm cannot drift apart (Director 00:04 #2) */
 export const TPX = fmt(SAMPLES.map((s) => `${s.px.toFixed(2)} ${s.py.toFixed(2)}`));
 
-/* faint reach boundary arc: r = L1+L2 about the base, screen −60°..25°
-   (the target slips past its end between the two crossings) */
-export const REACH_D = "M 216 81.7 A 132 132 0 0 1 269.6 251.8";
+/* faint reach boundary arc: r = L1+L2 about the base, screen −60°..12° —
+   the tail stops at +12° (y ≈ 223) so it can never graze the centred
+   captions at y = 250 (Law 2; the Director's safe-area order, 00:04 #4).
+   Both crossings (−16°, −4°) stay on the drawn span. */
+export const REACH_D = "M 216 81.7 A 132 132 0 0 1 279.12 223.43";
 
 /* ---------- the §5 chip windows ---------- */
 

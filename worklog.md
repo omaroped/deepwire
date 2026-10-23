@@ -991,3 +991,17 @@ Work Log:
 
 Stage Summary:
 - 00:04 items 1, 2, 3, 5 done; item 4 (caption safe area) next, then scene items 4–7. No test weakened: rb-kit.test.mjs untouched and green; additions only.
+
+---
+Task ID: D4g
+Agent: Z.ai (Coder)
+Task: 00:04 loop item 4 — captions out of the floating buttons' way (safe area).
+
+Work Log:
+- All three loop captions moved into ONE centred slot (x=240, y=250 — centred, above y=260): the «المساعد الذكي»/«مشاركة ملاحظة» FABs own the bottom corners; the centre column is clear at every viewport.
+- REACH_D arc tail trimmed +25° → +12° (ends y≈223) so the dashed boundary can never graze the centred captions; both crossings (−16°, −4°) remain on the drawn span.
+- Strip re-shot and eyeballed: chase / beyond / flip captions all fully visible, no FAB overlap, no geometry collision.
+- gates:commit green.
+
+Stage Summary:
+- 00:04 loop list COMPLETE (items 1–5). Next: scene items — s2 triangle view (23:50 #4 / 00:24 #4), s5 plot vs DWG block (#5), folded pose (#6), 390 layout (#7).

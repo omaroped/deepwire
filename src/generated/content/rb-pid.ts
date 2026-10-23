@@ -57,7 +57,7 @@ export const rbPid: BilingualConcept = {
     ],
     "realWorld": [
       "مكيف بيتك منظم تشغيل/إيقاف بسيط بحلقة مغلقة؛ خوارزمية PID نفسها تشغّل 95% من حلقات التحكم الصناعية",
-      "طائرة درون تحافظ على ارتفاعها بحلقة PID تعمل مئات المرات في الثانية على قراءة البارومتر",
+      "روبوت ذاتي التوازن يظل منتصبًا بحلقة PID تعمل مئات المرات في الثانية على قراءة الجايروسكوب",
       "ذراع جراحي روبوتي يضبط قوة لمسته بحلقة مغلقة حتى لا يسحق النسيج"
     ]
   },
@@ -102,7 +102,7 @@ export const rbPid: BilingualConcept = {
     ],
     "realWorld": [
       "A home AC is an on/off closed loop; the PID algorithm itself runs about 95% of industrial control loops",
-      "A drone holds altitude with a PID loop reading the barometer hundreds of times per second",
+      "A self-balancing robot stays upright with a PID loop reading its gyroscope hundreds of times per second",
       "A surgical robot tunes its grip force through a closed loop so it never crushes tissue"
     ]
   },

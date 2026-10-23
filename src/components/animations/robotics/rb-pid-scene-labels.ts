@@ -2,7 +2,7 @@
    Rb-pid scene labels (bilingual contract)
    AR truth from courses/robotics/concepts/rb-pid/content.yaml
    (closed loop, error as fuel, P/I/D lanes, ringing vs settle,
-   fridge/drone/Mars/valve); EN mirrors it. One key per Lbl
+   fridge/balancer/Mars/valve); EN mirrors it. One key per Lbl
    usage — the .tsx carries geometry only, zero text literals.
    ============================================================ */
 
@@ -43,7 +43,7 @@ export interface RbPidLabels {
   /* step 5 — everywhere */
   s5Hint: string;
   vgFridge: string;
-  vgDrone: string;
+  vgBalancer: string;
   vgMars: string;
   vgValve: string;
   summaryChip: string;
@@ -82,7 +82,7 @@ export const RB_PID_SCENE_LABELS: Record<"ar" | "en", RbPidLabels> = {
     tuningNote: "D هو المكبح الذي يهدّئ الاهتزاز",
     s5Hint: "من ثلاجة بيتك إلى ذراع على المريخ — الحلقة المغلقة في كل مكان",
     vgFridge: "الثلاجة",
-    vgDrone: "درون يضبط ارتفاعه",
+    vgBalancer: "روبوت ذاتي التوازن",
     vgMars: "ذراع على المريخ",
     vgValve: "صمام صناعي",
     summaryChip: "حلقة مغلقة واحدة تشغّلها جميعًا",
@@ -119,7 +119,7 @@ export const RB_PID_SCENE_LABELS: Record<"ar" | "en", RbPidLabels> = {
     tuningNote: "D is the damper that calms the ringing",
     s5Hint: "from your fridge to an arm on Mars — one loop everywhere",
     vgFridge: "the fridge",
-    vgDrone: "a drone holds altitude",
+    vgBalancer: "a self-balancing robot",
     vgMars: "an arm on Mars",
     vgValve: "an industrial valve",
     summaryChip: "one closed loop runs them all",

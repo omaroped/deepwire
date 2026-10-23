@@ -14,7 +14,7 @@
    4. the strip-chart race — P-only overshoots and rings then
       fades; PID settles on the flag; the cart rides run B's tip
       (both runs gated deterministically by stepT)
-   5. everywhere — fridge, drone, Mars arm, valve: four vignettes
+   5. everywhere — fridge, balancer, Mars arm, valve: four vignettes
       pulsing in sequence under one summary chip
    ============================================================ */
 
@@ -334,7 +334,7 @@ function StepRace({ labels: L, stepT }: { labels: RbPidLabels; stepT: number }) 
 function StepEverywhere({ labels: L }: { labels: RbPidLabels }) {
   const cards = [
     { x: 80, name: L.vgFridge, color: CYAN },
-    { x: 290, name: L.vgDrone, color: VIOLET },
+    { x: 290, name: L.vgBalancer, color: VIOLET },
     { x: 500, name: L.vgMars, color: AMBER },
     { x: 710, name: L.vgValve, color: GREEN },
   ];
@@ -356,11 +356,14 @@ function StepEverywhere({ labels: L }: { labels: RbPidLabels }) {
               </g>
             ) : null}
             {i === 1 ? (
-              <g stroke={c.color} strokeWidth={1.8} strokeLinecap="round">
-                <line x1={cx - 9} y1={209} x2={cx + 9} y2={227} />
-                <line x1={cx - 9} y1={227} x2={cx + 9} y2={209} />
-                <circle cx={cx - 9} cy={209} r={2.4} fill={c.color} />
-                <circle cx={cx + 9} cy={227} r={2.4} fill={c.color} />
+              /* self-balancing robot: two wheels, a leaning inverted pendulum,
+                 and the tilt arc it keeps fighting (D1e) */
+              <g stroke={c.color} strokeWidth={1.8} fill="none" strokeLinecap="round">
+                <circle cx={cx - 8} cy={230} r={4.5} />
+                <circle cx={cx + 8} cy={230} r={4.5} />
+                <line x1={cx - 8} y1={230} x2={cx + 2} y2={202} />
+                <circle cx={cx + 2} cy={199} r={2.4} fill={c.color} />
+                <path d={`M ${cx - 13} 224 A 14 14 0 0 1 ${cx - 4} 208`} strokeDasharray="2.5 3" />
               </g>
             ) : null}
             {i === 2 ? (

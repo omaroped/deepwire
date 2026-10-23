@@ -34,7 +34,7 @@ ar:
       definition: اختيار معاملات P و I و D لكل روبوت حسب كتلته ومحركاته
     realWorld:
     - مكيف بيتك منظم تشغيل/إيقاف بسيط بحلقة مغلقة؛ خوارزمية PID نفسها تشغّل 95% من حلقات التحكم الصناعية
-    - طائرة درون تحافظ على ارتفاعها بحلقة PID تعمل مئات المرات في الثانية على قراءة البارومتر
+    - روبوت ذاتي التوازن يظل منتصبًا بحلقة PID تعمل مئات المرات في الثانية على قراءة الجايروسكوب
     - ذراع جراحي روبوتي يضبط قوة لمسته بحلقة مغلقة حتى لا يسحق النسيج
 en:
   title: Closed-Loop Control & PID
@@ -77,7 +77,7 @@ en:
     realWorld:
     - A home AC is an on/off closed loop; the PID algorithm itself runs about 95% of industrial control
       loops
-    - A drone holds altitude with a PID loop reading the barometer hundreds of times per second
+    - A self-balancing robot stays upright with a PID loop reading its gyroscope hundreds of times per second
     - A surgical robot tunes its grip force through a closed loop so it never crushes tissue
 steps:
   ar:

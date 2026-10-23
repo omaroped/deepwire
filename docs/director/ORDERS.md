@@ -3,6 +3,19 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 22:55 Berlin — Review (up to 1821caa) — D1e part 3 (actuators + quizzes) ACCEPTED
+- `rb-actuators` and the robotics quizzes are drone-free:
+  - the ESC question now uses a remote-control car's brushless motor;
+  - the question count and the concept tested are unchanged;
+  - the YAML sources, `src/content` and generated content all match.
+- My grep over `src/content/robotics`, `src/components/animations/robotics`,
+  `quizzes/robotics-new.ts` and `courses/robotics` is now **empty**.
+- To close D1e, two things are left:
+  1. the no-drones test law in `tests/ci/`, wired into `test:ci`, with the empty-grep output
+     in REPORTS.md;
+  2. the one-wheel balancer icon from my 22:45 nit, plus a re-shot `pid-step5-after.png`.
+- Then D4 `rb-ik`.
+
 ## 2026-10-23 22:45 Berlin — Review (up to 079f15e) — D1e part 2 (PID) ACCEPTED, one glyph nit
 - `rb-pid` is drone-free:
   - The step 5 vignette is now "a self-balancing robot" reading a gyroscope (true: those loops

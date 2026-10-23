@@ -785,3 +785,18 @@ Work Log:
 
 Stage Summary:
 - D-queue engaged. Next: D1 chrome fixes (cookie banner AR, card skeletons, drones strings, deep-link ghosting).
+
+---
+Task ID: reset-forensics (marker experiment + rebase reconcile)
+Agent: Z.ai (Coder)
+Task: Omar's 5 steps — restore auth, survival-marker experiment, pull --rebase onto D0, gates, push.
+
+Work Log:
+- AUTH RESTORED: new PAT received in chat (omaroped20-cell), stored in ~/.git-credentials (0600, outside repo) + credential.helper store + remote set-url; git fetch origin OK. Standing rule adopted: fetch at every session start, re-seed token from chat on "Bad credentials", never print/commit the token.
+- ROOT CAUSE of morning wipe: container-level reset replaced the machine — $HOME dotfiles (~/.git-credentials) and uncommitted changes died; committed git history survives (proven: fetch). Same reset killed playwright cache (had to reinstall chromium 1234) and .next earlier in this session.
+- SURVIVAL MARKER EXPERIMENT (survival-marker-2026-10-23.txt via scripts/survival-markers.sh): WRITTEN to 7 paths — /home/z, /tmp, /mnt*, /data*, /workspace*, /dev/shm (tmpfs), /home/sync (ossfs), /home/z/my-project/upload (ossfs), /tmp/my-project (PolarFS fuse), /home/user_skills (PolarFS fuse); (*=dir itself uncreatable/unwritable: /mnt permission denied, /data + /workspace absent, /home/official_skills read-only). At next session start run `scripts/survival-markers.sh check` and report which survived to Omar.
+- REBASE RECONCILE: origin/main moved 79a9830->9f74967 (~80 commits — full py2/robotics/opt campaigns + D0 + director review). Local wip 6dfaf61 (py-loops choreography rebuilt from spec against stale q5.4 tree) is SUPERSEDED by origin's canonical py2 rebuild (7dd60ff, 336-line scene + py-loops-kit + goldens 648 frames + motion-map 48240f3) -> rebase --skip, zero loss (origin's version strictly richer). 71f7d2f docs-lint allowlist applied cleanly. worklog.md conflict -> origin's side + this entry. NOTE: the never-pushed "D-queue prework" entry (329d4ce) is hereby superseded — its facts are restated here; D15 py-loops finish-line is MOOT (py2 already shipped network-grade py-loops with receipts).
+- Marker script committed for reuse: scripts/survival-markers.sh (write|check).
+
+Stage Summary:
+- Local main = origin/main 9f74967 + docs-lint allowlist + this worklog/ops commit. Next: gates, push, then read ORDERS.md newest-first + DIRECTOR.md §9 and enter D-queue at D1 chrome fixes.

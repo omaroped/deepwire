@@ -22,6 +22,7 @@ export { RB_IK_LOOP_LABELS } from "./rb-ik-loop-texts";
 import { Amb, ALbl, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { RB_IK_LOOP_TEXTS } from "./rb-ik-loop-texts";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import {
   DUR, BX, BY, L1, L2, KT, TH1, TH2, TPX,
   BOUNDARY, BEYOND, A, FAR, C, CIRCUIT_D, REACH_D,
@@ -40,6 +41,12 @@ const CHIP_SPOTS: Array<{ rx: number; ry: number; lx: number; ly: number }> = [
 
 export function RbIkLoop({ lang }: AmbientSceneProps) {
   const L = RB_IK_LOOP_TEXTS[lang ?? "ar"];
+  /* 01:26 note (D4l): at 390 the 480-wide stage renders ≈ 340 px, so 12 u
+     captions land near 8 px — under the law. Below 520 px viewport the
+     caption/chip sizes scale by 1.42 so they RENDER ≥ 12 px; the centred
+     slot still fits (the longest caption ≈ 240 u at the scaled size). */
+  const small = useNarrowViewport(520);
+  const fs = (u: number) => (small ? u * 1.42 : u);
   return (
     <Amb title={L.ariaTitle}>
       {/* the circuit guide + its three waypoints */}
@@ -84,8 +91,8 @@ export function RbIkLoop({ lang }: AmbientSceneProps) {
       {BOUNDARY.map(([a, b], i) => (
         <Timed key={i} start={a} end={b} dur={DUR}>
           <g>
-            <rect x={CHIP_SPOTS[i].rx} y={CHIP_SPOTS[i].ry} width={64} height={24} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={1.6} />
-            <ALbl x={CHIP_SPOTS[i].lx} y={CHIP_SPOTS[i].ly} size={11.5} anchor="middle" fill={VIOLET} weight={700}>
+            <rect x={CHIP_SPOTS[i].rx} y={CHIP_SPOTS[i].ry} width={small ? 76 : 64} height={small ? 27 : 24} rx={13.5} fill="var(--card)" stroke={VIOLET} strokeWidth={1.6} />
+            <ALbl x={CHIP_SPOTS[i].lx + (small ? 6 : 0)} y={CHIP_SPOTS[i].ly + (small ? 1.5 : 0)} size={fs(12)} anchor="middle" fill={VIOLET} weight={700}>
               {L.capSingular}
             </ALbl>
           </g>
@@ -97,17 +104,17 @@ export function RbIkLoop({ lang }: AmbientSceneProps) {
           of the «المساعد الذكي» / «مشاركة ملاحظة» floating buttons that
           cover the bottom corners of the stage. */}
       <Timed start={0.02} end={0.22} dur={DUR}>
-        <ALbl x={240} y={250} size={12} fill={AMBER}>
+        <ALbl x={240} y={250} size={fs(12)} fill={AMBER}>
           {L.capChase}
         </ALbl>
       </Timed>
       <Timed start={BEYOND[0]} end={BEYOND[1]} dur={DUR}>
-        <ALbl x={240} y={250} size={12} fill="var(--danger)">
+        <ALbl x={240} y={250} size={fs(12)} fill="var(--danger)">
           {L.capEdge}
         </ALbl>
       </Timed>
       <Timed start={0.6} end={0.86} dur={DUR}>
-        <ALbl x={240} y={250} size={12} fill={VIOLET}>
+        <ALbl x={240} y={250} size={fs(12)} fill={VIOLET}>
           {L.capFlip}
         </ALbl>
       </Timed>

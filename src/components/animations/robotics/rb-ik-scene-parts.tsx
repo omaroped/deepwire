@@ -75,6 +75,18 @@ type Pose = IkSolution;
 export const fallbackPose = (st: IkStatus): IkSolution =>
   st.reason === "inner" ? st.folded : st.stretched;
 
+/* the outward normal of link a→b (away from c), as a unit world vector —
+   the s2 label-offset law (desktop + mobile) */
+export function outwardNormal(a: WorldPt, b: WorldPt, c: WorldPt): WorldPt {
+  const ux = b.x - a.x, uy = b.y - a.y;
+  const len = Math.hypot(ux, uy) || 1;
+  let nx = -uy / len, ny = ux / len;
+  /* point away from c: the midpoint→c direction against the normal */
+  const mx = (a.x + b.x) / 2 - c.x, my = (a.y + b.y) / 2 - c.y;
+  if (nx * mx + ny * my < 0) { nx = -nx; ny = -ny; }
+  return { x: nx, y: ny };
+}
+
 /* ---------- the drawn arm — one object, every step ---------- */
 export function Arm2({ pose, color, opacity = 1, ghost = false, oy, sc, ox }: { pose: Pose; color: string; opacity?: number; ghost?: boolean; oy?: number; sc?: number; ox?: number }) {
   const { elbow, tip } = fk2Points(BASE, pose, ARM);
@@ -97,26 +109,31 @@ export function Arm2({ pose, color, opacity = 1, ghost = false, oy, sc, ox }: { 
   );
 }
 
-/* the draggable target handle (world state lives in the step) */
+/* the draggable target handle (world state lives in the step);
+   vw/vh/oy/ox parameterise the world↔page mapping for the mobile view */
 export function TargetHandle({
-  tgt, setTgt, color, labels, sc,
+  tgt, setTgt, color, labels, sc, oy, ox, vw = 960, vh = 540,
 }: {
   tgt: WorldPt;
   setTgt: (w: WorldPt) => void;
   color: string;
   labels: RbIkLabels;
   sc?: number;
+  oy?: number;
+  ox?: number;
+  vw?: number;
+  vh?: number;
 }) {
   const drag = useRef(false);
-  const p = w2s(tgt, undefined, sc);
+  const p = w2s(tgt, oy, sc, ox);
   const move = (e: React.PointerEvent) => {
     if (!drag.current) return;
     const svg = (e.currentTarget as SVGGElement).ownerSVGElement;
     if (!svg) return;
     const r = svg.getBoundingClientRect();
-    const sx = ((e.clientX - r.left) / r.width) * 960;
-    const sy = ((e.clientY - r.top) / r.height) * 540;
-    setTgt(clampTgt(s2w(sx, sy, undefined, sc)));
+    const sx = ((e.clientX - r.left) / r.width) * vw;
+    const sy = ((e.clientY - r.top) / r.height) * vh;
+    setTgt(clampTgt(s2w(sx, sy, oy, sc, ox)));
   };
   return (
     <g
@@ -139,10 +156,10 @@ export function TargetHandle({
 }
 
 /* the workspace annulus: outer l1+l2, inner |l1−l2| — red on breach */
-export function Annulus({ breachOuter, breachInner, oy, sc }: { breachOuter: boolean; breachInner: boolean; oy?: number; sc?: number }) {
+export function Annulus({ breachOuter, breachInner, oy, sc, ox }: { breachOuter: boolean; breachInner: boolean; oy?: number; sc?: number; ox?: number }) {
   const outer = ARM.l1 + ARM.l2;
   const inner = Math.abs(ARM.l1 - ARM.l2);
-  const c = w2s(BASE, oy, sc);
+  const c = w2s(BASE, oy, sc, ox);
   return (
     <g>
       <circle cx={c.x} cy={c.y} r={outer * (sc ?? S)} fill="none" stroke={breachOuter ? DANGER : INK3} strokeWidth={breachOuter ? 2.6 : 1.8} strokeDasharray="7 9" opacity={breachOuter ? 1 : 0.9} />

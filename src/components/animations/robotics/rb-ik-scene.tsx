@@ -33,9 +33,11 @@ import { fk2Points, solveIK2, type IkBranch, type WorldPt } from "./rb-kit";
 import {
   ACC, AMBER, CYAN, DANGER, GREEN, INK3, VIOLET,
   ARM, BASE, BY, BY5, GEO, GEO_TGT, N, P0, P1, P2, P3, P4, P5, P6, S5, TRACK, TRACKED,
-  Annulus, Arm2, Ltr, Readout, TargetHandle, deg, fallbackPose, fmtM, num, plotPath, w2s,
+  Annulus, Arm2, Ltr, Readout, TargetHandle, deg, fallbackPose, fmtM, num, outwardNormal, plotPath, w2s,
   type IkSolution,
 } from "./rb-ik-scene-parts";
+import { MStepProblem, MStepGeometry, MStepTwo, MStepUnreachable, MStepMotion } from "./rb-ik-scene-mobile";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -43,6 +45,23 @@ type Pose = IkSolution;
 
 export function RbIkScene({ step, stepT = 0, labels }: GuidedSceneProps<RbIkLabels>) {
   const L = labels;
+  /* D4l (00:24 #7): at phone widths the 960×540 stage shrank to ~340 px and
+     every label fell under the 12 px law. The mobile composition is authored
+     AT the phone width (390×680, stacked card under the stage). The hook is
+     SSR-safe: the first client render matches the server's desktop tree. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <Scene title={L.title} dwg="DWG RBT-08 · INVERSE KIN" accentVar={ACC} w={390} h={680}>
+        <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
+        {step === 0 ? <MStepProblem labels={L} /> : null}
+        {step === 1 ? <MStepGeometry labels={L} /> : null}
+        {step === 2 ? <MStepTwo labels={L} /> : null}
+        {step === 3 ? <MStepUnreachable labels={L} /> : null}
+        {step === 4 ? <MStepMotion labels={L} stepT={stepT} /> : null}
+      </Scene>
+    );
+  }
   return (
     <Scene title={L.title} dwg="DWG RBT-08 · INVERSE KIN" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>{L.title}</Lbl>
@@ -111,17 +130,6 @@ function triangleView(elbow: WorldPt, tgt: WorldPt) {
   const oy = (AREA_Y0 + AREA_Y1) / 2 + ((minY + maxY) / 2) * sc;
   return { sc, ox, oy };
 }
-/* the outward normal of link a→b (away from c), as a unit world vector */
-function outwardNormal(a: WorldPt, b: WorldPt, c: WorldPt): WorldPt {
-  const ux = b.x - a.x, uy = b.y - a.y;
-  const len = Math.hypot(ux, uy) || 1;
-  let nx = -uy / len, ny = ux / len;
-  /* point away from c: the midpoint→c direction against the normal */
-  const mx = (a.x + b.x) / 2 - c.x, my = (a.y + b.y) / 2 - c.y;
-  if (nx * mx + ny * my < 0) { nx = -nx; ny = -ny; }
-  return { x: nx, y: ny };
-}
-
 function StepGeometry({ labels: L }: { labels: RbIkLabels }) {
   const st = solveIK2(BASE, GEO_TGT, ARM);
   const up = st.solutions.find((s) => s.branch === 1)!;

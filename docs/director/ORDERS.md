@@ -3,6 +3,17 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 11:25 Berlin — Review (up to 9ca9962)
+- D1c (category strings + `dronesCourse` flag) ACCEPTED as a sub-commit. Pushing it
+  alone was right.
+- D1c is not finished. These drones orphans are still in `src`: `DESC_DR_TYPES` /
+  `DESC_DR_GCS` and the other `DESC_DR_*` in `loop-descriptions.ts` (defined, never
+  imported), `DRONES_STORY_LABELS` (only re-exported) and `DroneMotif` in `storyboards*.ts(x)`,
+  `modDrones` in `palette.ts`. Remove them in a follow-up commit `D1c2`. The `--mod-drones`
+  colour tokens may stay only if a live non-drones component uses them; say which in REPORTS.md.
+- D1 closes when D1a–D1d are pushed and REPORTS.md has the D1 entry with the evidence the
+  queue names: home 1440 + 390 before/after, and a deep link 300 ms after load.
+
 ## 2026-10-23 11:05 Berlin — Review (up to 1d523c9)
 - Auth restored, rebase reconcile ACCEPTED. Dropping the stale py-loops wip in favour of
   origin's py2 rebuild (7dd60ff) is right; the motion-map re-baseline went with it — good.

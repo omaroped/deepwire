@@ -107,66 +107,66 @@ export const rbIk: BilingualConcept = {
     "steps": {
       "ar": [
         {
-          "id": "flip",
-          "title": "قلب السؤال",
-          "narration": "في الأمامية: زوايا معلومة وموضع مجهول. هنا العكس تمامًا: الهدف مثبّت على الطاولة، والزوايا مجهولة. الحركة العكسية هي فن هذا القلب.",
-          "duration": 10
+          "id": "problem",
+          "title": "ما الزوايا التي تُوصل القابض إلى هنا؟",
+          "narration": "الأمامية تعطيك الزوايا فتطلب الموضع؛ هنا العكس: الهدف بين يديك — اسحبه إلى أي نقطة بالأمتار، والذراع تحسب فورًا الزاويتين اللتين تضعان القابض عليه. هذا هو سؤال الحركة العكسية كله.",
+          "duration": 12
+        },
+        {
+          "id": "geometry",
+          "title": "مثلث واحد وقانون الجيبيات",
+          "narration": "ارسموا المثلث: القاعدة إلى المرفق طول l1، والمرفق إلى الهدف طول l2، والضلع الثالث هو المسافة d إلى الهدف. قانون الجيبيات يحل المثلث سطرًا سطرًا: جيب التمام، فالزاوية γ، فزوايا المفصلات — بأرقام هدفكم الحقيقي.",
+          "duration": 14
         },
         {
           "id": "two",
           "title": "حلّان لهدف واحد",
-          "narration": "أرسلوا اليد إلى الهدف: مرفق لأعلى. أعدوا المحاولة: مرفق لأسفل — والوصول نفسه بالتمام. الحلّان متكافئان، والاختيار بينهما قرار الحلّال.",
+          "narration": "المثلث نفسه يُحل مرتين: مرفق لأعلى أو مرفق لأسفل — وطرف الأداة على الهدف في الحالتين بالتمام. انقروا لتقليب الحل النشط؛ الحلّال الحقيقي يختار بقاعدة: حدود المفاصل، أو تصادم، أو أقصر حركة.",
           "duration": 12
         },
         {
           "id": "unreachable",
           "title": "حين يختفي الحل",
-          "narration": "ابتعدوا بالهدف الآن إلى ما وراء أقصى امتداد الذراع: تبسط الذراع مستقيمة وتتوقف. لا يوجد أي تركيب زوايا يبلغ أبعد من ذلك — الهدف ببساطة خارج النطاق.",
-          "duration": 12
+          "narration": "اسحبوا الهدف إلى ما وراء دائرة l1+l2: تعتام الحدود وتتبسط الذراع نحوه وتتوقف — لا تركيب زوايا يبلغ. والصدمة الثانية: ثقب داخلي قطره |l1−l2|، أقرب مما يظن المبتدئون، لا يُبلغ هو الآخر.",
+          "duration": 13
         },
         {
-          "id": "hard",
-          "title": "لماذا هي أصعب من الأمامية؟",
-          "narration": "الأمامية حساب مباشر بجواب وحيد؛ العكسية معادلات غير خطية بجوابين أو صفر، وقرب الامتداد الكامل تنكمش الحركة وتصبح السيطرة هشّة — نقاط التفرد فخّ الحلّالين.",
-          "duration": 12
-        },
-        {
-          "id": "everywhere",
-          "title": "النصف الآخر من الروبوت",
-          "narration": "إلى جانب التحكم بـPID تكون الحركة العكسية المكونين الأعظمين في الروبوتات: من ذراع مستودع إلى ذراع على مسبار — كل لمسة هدف تبدأ بسؤال «ما الزوايا؟».",
-          "duration": 10
+          "id": "motion",
+          "title": "الحلّال الحقيقي أثناء العمل",
+          "narration": "الآن يركض الهدف على حرف الباء والذراع تلاحقه إطارًا بإطار: المحلّل الحقيقي نفسه الذي اختبرناه بوحداته. راقبوا المنحنيات الحية: زاوية الكتف، وزاوية المرفق، والمسافة d — هذه هي لغة الحلّال داخل الروبوت.",
+          "duration": 13
         }
       ],
       "en": [
         {
-          "id": "flip",
-          "title": "Flipping the question",
-          "narration": "In the forward problem: angles known, position unknown. Here it is exactly reversed: the target pinned on the table, and the angles unknown. Inverse kinematics is the craft of that flip.",
-          "duration": 10
+          "id": "problem",
+          "title": "Which angles put the gripper here?",
+          "narration": "The forward problem takes angles and gives you a position; here it is reversed: the target is in your hands — drag it anywhere in metres, and the arm re-solves the two angles that put the gripper on it. That is the whole inverse-kinematics question.",
+          "duration": 12
+        },
+        {
+          "id": "geometry",
+          "title": "One triangle, the law of cosines",
+          "narration": "Draw the triangle: base to elbow is l1, elbow to target is l2, and the third side is the distance d to the target. The law of cosines solves it line by line: the cosine, then the angle γ, then the joint angles — with your actual target's numbers.",
+          "duration": 14
         },
         {
           "id": "two",
           "title": "Two answers to one target",
-          "narration": "Send the hand to the target: elbow up. Try again: elbow down — and the reach is exactly the same. The two solutions are equals; choosing between them is the solver's decision.",
+          "narration": "The same triangle solves twice: elbow up or elbow down — the tool tip lands on the target in both. Click to toggle the active branch; a real solver picks by a rule: joint limits, a collision, or the shortest move.",
           "duration": 12
         },
         {
           "id": "unreachable",
           "title": "When the solution vanishes",
-          "narration": "Now push the target beyond the arm's maximum reach: the arm straightens and stops. No combination of angles reaches farther — the target is simply out of the workspace.",
-          "duration": 12
+          "narration": "Drag the target beyond the l1+l2 circle: the boundary goes red, the arm stretches straight toward it and stops — no combination of angles reaches. The second shock: an inner hole of diameter |l1−l2|, closer than beginners think, just as unreachable.",
+          "duration": 13
         },
         {
-          "id": "hard",
-          "title": "Why harder than forward?",
-          "narration": "The forward problem is direct math with one answer; the inverse poses non-linear equations with two answers or zero, and near full extension motion collapses and control turns fragile — singularities are the solver's snare.",
-          "duration": 12
-        },
-        {
-          "id": "everywhere",
-          "title": "The robot's other half",
-          "narration": "Alongside PID control, inverse kinematics is one of robotics' two great ingredients: from a warehouse arm to an arm on a rover — every touch of a target starts with: which angles?",
-          "duration": 10
+          "id": "motion",
+          "title": "The real solver at work",
+          "narration": "Now the target runs the ب stroke and the arm tracks it frame by frame: the same real solver we unit-tested with its units. Watch the three live plots — shoulder angle, elbow angle, and the distance d. That is the solver's language inside every robot.",
+          "duration": 13
         }
       ]
     },

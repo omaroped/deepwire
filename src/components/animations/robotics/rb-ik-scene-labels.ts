@@ -1,79 +1,105 @@
 /* ============================================================
-   Rb-ik scene labels (bilingual contract)
+   Rb-ik scene labels (bilingual contract) — D4b rebuild
    AR truth grounded in courses/robotics/concepts/rb-ik/content.yaml
    ============================================================ */
 
 export interface RbIkLabels {
   title: string;
-  /* step 1 — flip: the question reverses */
+  /* step 1 — the problem: a draggable target in metres */
   s1Hint: string;
-  fkRow: string;
-  ikRow: string;
+  theQuestion: string;
+  dragMe: string;
   target: string;
-  /* step 2 — two answers to one target */
+  tx: string;
+  ty: string;
+  dLabel: string;
+  th1: string;
+  th2: string;
+  solved: string;
+  outOfReach: string;
+  /* step 2 — the geometry: triangle + law of cosines */
   s2Hint: string;
+  lawTitle: string;
+  /* step 3 — two solutions, learner toggle */
+  s3Hint: string;
   elbowUp: string;
   elbowDown: string;
-  solverPicks: string;
-  /* step 3 — when the solution vanishes */
-  s3Hint: string;
-  boundary: string;
-  outOfReach: string;
-  solved: string;
-  /* step 4 — why harder than forward */
+  pickToggle: string;
+  solverRule: string;
+  /* step 4 — unreachable: outer bound AND the inner hole */
   s4Hint: string;
-  fkOnePass: string;
-  ikIterate: string;
-  /* step 5 — everywhere */
+  inHole: string;
+  maxReach: string;
+  minReach: string;
+  innerNote: string;
+  /* step 5 — IK in motion + three live plots */
   s5Hint: string;
-  pen: string;
-  foot: string;
-  scalpel: string;
+  pathLabel: string;
+  /* the labels tree knows its own language — the kit formatters need it */
+  lang: "ar" | "en";
+  /* the metre unit word — the readouts stay in metres (spec §5.1) */
+  unitM: string;
 }
 
 export const RB_IK_SCENE_LABELS: Record<"ar" | "en", RbIkLabels> = {
   ar: {
+    lang: "ar",
+    unitM: "م",
     title: "الحركة العكسية",
-    s1Hint: "الأمامية: زوايا معلومة وموضع مجهول — هنا الهدف مثبّت والزوايا هي المجهول",
-    fkRow: "الأمامية: الزوايا معلومة والموضع مجهول",
-    ikRow: "العكسية: الهدف معلوم والزوايا مجهولة",
+    s1Hint: "أسحب الهدف إلى أي نقطة — الذراع تحسب الزوايا التي تُوصل القابض إليه",
+    theQuestion: "ما الزوايا التي تُوصل القابض إلى هنا؟",
+    dragMe: "اسحبني",
     target: "الهدف",
-    s2Hint: "هدف واحد وحلّان: مرفق لأعلى أو مرفق لأسفل — والوصول نفسه بالتمام",
+    tx: "الهدف x (م)",
+    ty: "الهدف y (م)",
+    dLabel: "المسافة d",
+    th1: "الزاوية θ1",
+    th2: "الزاوية θ2",
+    solved: "لها حلّ — انظر الزاويتين",
+    outOfReach: "لا حلّ — خارج المدى",
+    s2Hint: "مثلث القاعدة والمرفق والهدف: قانون الجيبيات يعطي الزوايا واحدة واحدة",
+    lawTitle: "قانون الجيبيات — بالأرقام الحقيقية",
+    s3Hint: "هدف واحد وحلّان: مرفق لأعلى أو مرفق لأسفل — انقر لتختار الفرع النشط",
     elbowUp: "مرفق لأعلى",
     elbowDown: "مرفق لأسفل",
-    solverPicks: "الحلّان متكافئان والاختيار قرار الحلّال",
-    s3Hint: "ابتعد بالهدف عن أقصى امتداد: تبسط الذراع وتتوقف — لا حلّ خارج النطاق",
-    boundary: "حد النطاق",
-    outOfReach: "لا زوايا تبلغ هنا",
-    solved: "وُصل الهدف",
-    s4Hint: "الأمامية ضربة واحدة؛ العكسية تخمين فتخمين حتى تستقر على الحل",
-    fkOnePass: "الأمامية: حساب مباشر بجواب واحد",
-    ikIterate: "العكسية: معادلات تخمين فتخمين",
-    s5Hint: "قلم إلى خط، وقدم إلى موضع خطوة، وأداة إلى نقطة — كلها أسئلة عكسية",
-    pen: "قلم يرسم خطًا",
-    foot: "قدم إلى خطوة",
-    scalpel: "أداة جراحة",
+    pickToggle: "انقر على بطاقة لتقليب الحل النشط",
+    solverRule: "الحلّال يختار بقاعدة: حدود المفاصل، تصادم، أو أقصر حركة",
+    s4Hint: "اسحب الهدف خارج الدائرة الكبرى أو داخل الثقب الصغير — لا زوايا تصل",
+    inHole: "لا حلّ — داخل ثقب المدى",
+    maxReach: "أقصى مدى",
+    minReach: "أدنى مدى",
+    innerNote: "الثقب الداخلي: |l1 − l2| = 0.10 م — أقرب مما يظنه المبتدئون",
+    s5Hint: "الهدف يركض على حرف الباء والذراع تلاحقه: الحلّال الحقيقي في كل إطار",
+    pathLabel: "مسار حرف الباء",
   },
   en: {
+    lang: "en",
+    unitM: "m",
     title: "Inverse Kinematics",
-    s1Hint: "forward: angles known — here the target is pinned, the angles unknown",
-    fkRow: "forward: angles known, position unknown",
-    ikRow: "inverse: target known, angles unknown",
+    s1Hint: "drag the target anywhere — the arm re-solves the angles that put the gripper on it",
+    theQuestion: "which angles put the gripper here?",
+    dragMe: "drag me",
     target: "the target",
-    s2Hint: "one target, two answers: elbow up or elbow down — the very same reach",
+    tx: "target x (m)",
+    ty: "target y (m)",
+    dLabel: "distance d",
+    th1: "angle θ1",
+    th2: "angle θ2",
+    solved: "solvable — see the two angles",
+    outOfReach: "no solution — out of reach",
+    s2Hint: "the base–elbow–target triangle: the law of cosines yields the angles one by one",
+    lawTitle: "law of cosines — real numbers",
+    s3Hint: "one target, two answers: elbow up or elbow down — click to toggle the active one",
     elbowUp: "elbow up",
     elbowDown: "elbow down",
-    solverPicks: "both answers equal — the solver picks",
-    s3Hint: "push the target past full reach: the arm straightens and stops — no solution",
-    boundary: "the reach boundary",
-    outOfReach: "no angles reach here",
-    solved: "target reached",
-    s4Hint: "forward is one pass; inverse guesses again and again until it settles",
-    fkOnePass: "forward: direct math, one answer",
-    ikIterate: "inverse: guess after guess",
-    s5Hint: "pen to line, foot to foothold, tool to point — all inverse questions",
-    pen: "pen to a line",
-    foot: "foot to a foothold",
-    scalpel: "surgical tool",
+    pickToggle: "click a card to flip the active solution",
+    solverRule: "the solver picks by a rule: joint limits, a collision, or the shortest move",
+    s4Hint: "drag the target outside the big circle or into the small hole — no angles reach",
+    inHole: "no solution — inside the hole",
+    maxReach: "max reach",
+    minReach: "min reach",
+    innerNote: "the inner hole: |l1 − l2| = 0.10 m — closer than beginners think",
+    s5Hint: "the target runs the ب stroke and the arm tracks it: the real solver, every frame",
+    pathLabel: "the ب path",
   },
 };

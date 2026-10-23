@@ -927,3 +927,15 @@ Work Log:
 
 Stage Summary:
 - Robotics is drone-free at every layer; the law enforces it from the yaml source to the emitted records. Evidence in docs/evidence/D/D1e/. Next: D4 rb-ik rebuild per §5.
+
+---
+Task ID: D4a+D4b
+Agent: Z.ai (Coder)
+Task: D4 rb-ik rebuild (§5) — sub-commits a (solver) + b (scene).
+
+Work Log:
+- D4a: rb-kit/ik.ts — solveIK2 by the law of cosines (metres, both branches, outer/inner reach, stretched fallback, q2 discipline) + fk2Points; 14 test asserts (round trip 48 total). THE ROUND TRIP EXPOSED THE OLD SCENE'S BUG: its private ik2 had rel2 = +s(π−γ) — the tip NEVER landed on the target (the §5 "visibly broken"). Correct: rel2 = −s(π−γ); both branches now land exactly.
+- D4b: rb-ik-scene.tsx REBUILT on the kit solver (screen map S=300 px/m, base low-left, y-up world): s1 draggable target in metres + live θ readouts (arm follows the drag); s2 base–elbow–target triangle (d, l1, l2 marked) + law-of-cosines 3 lines lighting in sequence with the real numbers; s3 elbow-up/down both landing on the target + learner toggle cards + the solver-pick rule; s4 outer bound AND the |l1−l2| inner hole (annulus turns red, arm stretches, "no solution"); s5 the target rides the ب stroke, the real solver tracks it, three live mini-plots (θ1, θ2, d) replace the old three identical panels. File-size ratchet → split into rb-ik-scene-parts.tsx (267+213 lines). Labels rewritten (lang-aware, unitM); content.yaml steps rewritten to the spec order (problem/geometry/two/unreachable/motion) + emitted; evidence AR 1440 all 5 steps in docs/evidence/D/D4/.
+
+Stage Summary:
+- D4a pushed (4e257fa→rebased); D4b this push. Remaining for D4c/d: loop rebuild (wandering target + singular chip per §5 loop spec + §6), EN 1440 + AR 390 shots, loop strip, REPORTS entry.

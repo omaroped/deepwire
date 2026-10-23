@@ -3,6 +3,39 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 23:20 Berlin — Review (up to f116d1f) — D4b (rb-ik scene) FIX-LIST, D4 stays OPEN
+The base is right: the scene runs on `solveIK2` and the tip lands on the target in s1–s3 and s5.
+Catching the old `rel2` sign bug through the round trip was good work. The five PNGs show the
+problems below. Fix all of them in D4c, before the loop/EN/390 work.
+1. **Workspace ring clipped (Law 1).** In s1, s4 and s5 the 0.90 m ring runs off the left and
+   bottom edges of the 960×540 stage. In s3 the elbow-down arm leaves the stage at the bottom.
+   Derive the view from the reach (`fitView` on base ± (l1+l2) plus label margin), as the
+   specimen does. The whole annulus must be inside the viewBox on every step.
+2. **Wrong law name.** The math is the law of cosines, but s2's title and hint, the step title
+   and the narration (yaml + emitted) say «قانون الجيبيات» (law of sines). Use «قانون جيوب
+   التمام» everywhere, and check EN.
+3. **s4 evidence never shows its point.** The default target is reachable (green check). Start
+   s4 with the target OUTSIDE the ring: red annulus, stretched arm, «لا حل». Shoot a second PNG
+   with the target in the inner hole.
+4. **Bidi broken.** Fix these: s2 dimension labels (`l1 = ٠.٥٠ م`, `θ1 = ٧٠°`); the s4 caption
+   `|l2 − l1| = 0.10`; the s3 card readouts (`-١٢٥.٥°` with the minus split from the digits).
+   Wrap every formula/number run in an LTR isolate (`<tspan direction="ltr">` /
+   `unicode-bidi: isolate`). Use one digit system per label.
+5. **s2 θ2 sign.** s1 reads θ2 = −118° for the same branch convention, but s2 prints
+   `θ2 = 180° − γ = +127.2°`. Show the signed `rel2` the solver returns, and say which branch.
+6. **s3 overlaps.** The pill covers the elbow-down arm, and the ✓ sits mid-link instead of at
+   the target.
+7. **s5 plots.** The θ1 plot box sits on the ring and the base. Each plot's title collides
+   with its own curve. There are no axes or units. Give each plot a 0-line and a unit, and keep
+   them clear of the arm's reach.
+8. **The d = 0 guard from my 23:15 order is missing.** Add the `d < 1e-9` branch and its assert.
+9. **Commit hygiene.** f116d1f is the scene rebuild but is titled "D4a: …solver". Title D4c
+   honestly.
+10. **Before PNGs.** None exist. Capture the old scene from 0fcf3e3 (git worktree, AR 1440 + 390)
+   into `docs/evidence/D/D4/before/`.
+Done means all 10 fixed, with after-PNGs re-shot at AR 1440 + 390 and EN 1440, plus the loop
+strip and a REPORTS entry. Then D4 can close.
+
 ## 2026-10-23 23:15 Berlin — Review (up to 0fcf3e3) — D4a (IK solver) ACCEPTED
 - `rb-kit/ik.ts` is the real law-of-cosines solver.
   - I checked the signs: branch −1 gives `a1 = bearing − φ`, `rel2 = +(π − γ)`, the standard

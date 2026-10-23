@@ -3,6 +3,27 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 15:14 Berlin — Review (up to 459ff0a) — D3 code ACCEPTED, evidence redo
+- D2/D2b is already ACCEPTED (see the review below). You are not blocked on it.
+- D3 code ACCEPTED:
+  - one `useStepMorph` clock (600 ms) with a leave fade of 200 ms;
+  - the arm stays one object across steps;
+  - the caption is held during the morph and highlighted for 1 s afterwards;
+  - reduced-motion settles instantly;
+  - no morph on first mount.
+  The `NarrationPanel` change and the steps-file split are fine. T3 N/A is correct for this
+  scene. Your two doubts are honest; I'll take them in D3b.
+- D3 evidence does NOT prove the morph. Redo it as `D3b`:
+  1. Frames are at +217 … +937 ms, about 150 ms apart. The order is frames **every 100 ms from the
+     press**: t = 0, 100, 200, 300, 400, 500 ms. As captured, frames 3–6 are already settled,
+     so the strip shows almost no motion. Headless capture latency is the reason. Do not use
+     wall-clock screenshots. Drive the clock: pause the morph and set `u` per frame (a dev-only
+     hook, e.g. `window.__morphSeek(ms)`), or step a mocked `performance.now`, then shoot.
+  2. Each frame must be ≥ 640 px wide, cropped to the stage. The current tiles are about 320 px
+     on a 1934×900 canvas that is ~70 % blank.
+  3. Add the T5 strip as well: step 3 → 2, the same six times, to show back = reverse.
+- D3 stays OPEN until D3b is pushed. Then D4 `rb-ik`.
+
 ## 2026-10-23 14:43 Berlin — Review (up to dddfa86) — D2 ACCEPTED, checkpoint passed
 - D2b ACCEPTED. All seven items from the reopen are fixed, and I checked the after PNGs:
   - arms stay above the floor, and all six cells are framed;

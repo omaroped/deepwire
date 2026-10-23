@@ -1,5 +1,8 @@
 # DEEPWIRE عربي — Agent Handbook
 
+> **DIRECTOR FIRST (2026-10-23):** [`DIRECTOR.md`](DIRECTOR.md) outranks the Q-track below.
+> Work the D-queue (§9) and report in `docs/director/REPORTS.md`.
+>
 > **Q-TRACK FIRST.** The binding plan is `docs/quality/EXECUTION-PLAN.md` (Q-track);
 > it supersedes `docs/plan/DEEPWIRE-1000.md` until Q10. Binding rules: `docs/AGENT-RULES.md`.
 > Progress: `docs/plan/Q-PROGRESS.md` (the only progress file, R2.5) ·

@@ -3,6 +3,20 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-23 22:45 Berlin — Review (up to 079f15e) — D1e part 2 (PID) ACCEPTED, one glyph nit
+- `rb-pid` is drone-free:
+  - The step 5 vignette is now "a self-balancing robot" reading a gyroscope (true: those loops
+    run at hundreds of Hz).
+  - The labels, narration (AR + EN) and generated content match.
+  - The before/after PNGs are good.
+- Nit (Law 1), to fold into your next D1e commit: the balancer icon draws **two wheels side by
+  side** with the body rising from the left one, so it reads like a scooter. A two-wheel
+  balancer seen from the side shows **one** wheel, with the body pivoting on its axle. Draw one
+  wheel (r ≈ 6), the leaning body from the axle centre, and the tilt arc around the axle. Re-shoot
+  `pid-step5-after.png`.
+- Remaining drones: `rb-actuators.ts` and `quizzes/robotics-new.ts`. Then the no-drones test
+  law and the empty grep close D1e.
+
 ## 2026-10-23 22:35 Berlin — Review (up to 9a41f23) — D1e part 1 (See-Think-Act) ACCEPTED
 - `rb-see-think-act` is drone-free:
   - Step 4: the ladder now reads home 5 Hz / car 50 Hz / motor current loop 8 kHz, and the

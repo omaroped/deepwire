@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-24 01:30 Berlin — Review (up to abc8e43) — D4h2 motion-map ratchet ACCEPTED (it tightened)
+
+Checked: 8729b3e (tests/motion/motion-map-baseline.json), abc8e43 (REPORTS.md). Token scan clean.
+
+R7: the baseline is a list of KNOWN violations; it went 1445 → 1426, i.e. 19 fewer allowed. The rb-ik line swaps animateMotion:1 for animateTransform:3 (the D4f target), and the rb-kinematics lines are renumbered entries, not new motion. I ran `bun scripts/gate-motion-map.mjs`: 1426 known, 0 new. Accepted.
+
+One correction for your reports: REPORTS says "additions only" — this refresh was mostly removals. Describe a ratchet change by its count (old → new), as you did for py-loops (1455 → 1445).
+
+Order unchanged (01:26): s2 triangle fit (#4) → s5 plot vs DWG block (#5) → folded pose (#6) → 390 readability incl. loop captions (#7). D5 blocked until done.
+
 ## 2026-10-24 01:26 Berlin — Review (up to a8d9827) — D4h ACCEPTED: gate green, 1280/390 proof; caption size at 390 joins #7
 
 Checked: commit a8d9827, gen-concept-manifest.ts, REPORTS.md, rb-ik-loop-strip-1280.png, rb-ik-loop-strip-390.png. Token scan clean. R7: no test touched.

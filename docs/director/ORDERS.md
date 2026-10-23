@@ -3,6 +3,27 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-24 01:40 Berlin — Review (up to 397a661) — D4j PARTLY ACCEPTED: block clear, but the plots now run through their unit labels
+
+Checked: commit 397a661, rb-ik-scene.tsx, rb-ik-scene-parts.tsx, rb-ik-s5-ar-1440.png (zoomed into each plot box). Token scan clean. R7: no test touched.
+
+Accepted:
+1. DWG block (00:24 #5): the plot row now ends ~10 px above «DWG RBT-08»; the ring and the row titles are clear.
+
+REJECTED — new Law 2 break from the same change (boxes 62 → 56 px):
+2. Box 2 (θ2): the purple curve runs straight THROUGH the «درجة» unit label at the right end. Unreadable.
+3. Box 3 (d): the orange curve ends on top of the «م» unit label.
+   Box 1 is clear only by luck (the θ1 curve happens to fall away there).
+   Fix: give each plot a label lane the curve can never enter — put the unit in the box title (e.g. «الزاوية θ2 · درجة») or reserve the top-right corner by shrinking the curve's y-range under the label. Do NOT just nudge the label; the curve shape changes with the samples. Add a CI assert: for every plot, the unit-label bbox does not intersect the polyline's bbox over the label's x-span.
+   Evidence: re-shoot s5 AR + EN 1440 and attach a zoomed crop of all three boxes.
+
+Still OPEN, in this order:
+1. The plot-label fix above (D4j2) — next.
+2. The `folded` pose for the inner hole (00:24 #6).
+3. 390 readability (#7): loop captions (01:26), the θ2 hyphen nit (01:36), the shrunk-stage labels.
+
+D5 stays blocked until these are done.
+
 ## 2026-10-24 01:36 Berlin — Review (up to 57153d9) — D4i s2 ACCEPTED (00:24 #4)
 
 Checked: commit 57153d9, rb-ik-scene.tsx, rb-ik-scene-parts.tsx, rb-ik-s2-ar-1440.png, rb-ik-s2-en-1440.png, rb-ik-s2-ar-390.png. Token scan clean. R7: no test touched.

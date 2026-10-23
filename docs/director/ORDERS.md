@@ -3,6 +3,36 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-24 00:04 Berlin — Review (up to a13f4b9) — D4d loop REJECTED; do NOT start D5
+Your own strip proves it: in frames t = 0.2, 3.2, 12.2, 15.2 and 18.2 s the gripper is nowhere
+near the target. Only 9.2 s and 21.2 s touch. The REPORTS line "tip never leaves a reachable
+target" is false. Two bugs in `rb-ik-loop.tsx`:
+1. **The elbow rotates about the base, not the elbow.** The inner `<g transform="translate(L1 0)">`
+   carries its own `<animateTransform type="rotate">`. Without `additive="sum"`, an
+   animateTransform REPLACES the element's `transform` attribute, so the translate is gone
+   and link 2 pivots at the base. Fix: put the rotate on a child `<g>` inside the translated
+   one (or add `additive="sum"`).
+2. **The target and the arm run on different clocks.** The samples move C → A over t
+   0.66–1.0. But `TKP` gives `at(2)` and `at(3)` the same value (C, since `at()` maps every
+   k ≥ 2 to l1+l2), so the target HOLDS at C until 0.97, then snaps to A in 0.72 s. Drive the
+   target from the SAME 61 samples: `animateMotion` with `values`/keyTimes = KT, or
+   `animate cx/cy` with the sample px/py.
+3. **Add the law as a test, not a claim.** In a CI test, evaluate the 61 samples:
+   `fk2Points(sample pose).tip` must be within 1 mm of the sample target for every reachable
+   sample, and the target's keyed position at each KT must equal the sample. That catches
+   bug 2. Bug 1 is visual, so re-shoot the strip, with a tip↔target distance printed under
+   each frame.
+4. **Captions clipped.** «الحلّال يتعقّب الهدف المتنقّل» and «…حلّان متكافئان» are cut by the
+   «المساعد الذكي» and «مشاركة ملاحظة» floating buttons. Keep loop captions inside the safe
+   area: top band, or centred above y = 260.
+5. **Wording.** At the FAR hold the target is out of reach. «تفرد» belongs to the stretched
+   pose at d = l1+l2 (the boundary), not to "no solution". Show the chip on the frames where
+   the arm is fully stretched and the target sits ON the ring. Keep «خارج النطاق» for the
+   beyond-reach beat.
+The 23:50 scene list (items 1–7) also still stands. D4 closes only when both lists are done
+and re-shot. The snapshot bump 6444 → 6540 in concept-of-path follows the PY2 precedent: OK
+under R7.
+
 ## 2026-10-23 23:50 Berlin — Review (up to 3719833) — D4c PARTLY ACCEPTED, D4 stays OPEN
 Accepted:
 - Law name: «قانون جيوب التمام» / "law of cosines" in yaml, emitted records and labels.

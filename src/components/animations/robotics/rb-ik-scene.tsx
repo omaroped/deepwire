@@ -32,8 +32,8 @@ import type { RbIkLabels } from "./rb-ik-scene-labels";
 import { fk2Points, solveIK2, type IkBranch, type WorldPt } from "./rb-kit";
 import {
   ACC, AMBER, CYAN, DANGER, GREEN, INK3, VIOLET,
-  ARM, BASE, GEO, GEO_TGT, N, P0, P1, P2, P3, P4, P5, P6, TRACK, TRACKED,
-  Annulus, Arm2, Readout, TargetHandle, deg, fmtM, num, plotPath, w2s,
+  ARM, BASE, BY, BY5, GEO, GEO_TGT, N, P0, P1, P2, P3, P4, P5, P6, TRACK, TRACKED,
+  Annulus, Arm2, Ltr, Readout, TargetHandle, deg, fmtM, num, plotPath, w2s,
   type IkSolution,
 } from "./rb-ik-scene-parts";
 
@@ -103,7 +103,7 @@ function StepGeometry({ labels: L }: { labels: RbIkLabels }) {
   const law = [
     `cos γ = (${ARM.l1}² + ${ARM.l2}² − ${GEO.d}²) / (2·${ARM.l1}·${ARM.l2}) = ${GEO.cosG.toFixed(2)}`,
     `γ = acos(${GEO.cosG.toFixed(2)}) = ${GEO.gam.toFixed(1)}°`,
-    `θ2 = 180° − γ = ${GEO.th2.toFixed(1)}°`,
+    `θ2 = −(180° − γ) = ${(-GEO.th2).toFixed(1)}° (${L.branchNote})`,
   ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -113,11 +113,11 @@ function StepGeometry({ labels: L }: { labels: RbIkLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.5 }}>
         <line x1={b.x} y1={b.y} x2={t.x} y2={t.y} stroke={AMBER} strokeWidth={1.8} strokeDasharray="6 6" />
         <DimLine x1={b.x} y1={b.y + 18} x2={t.x} y2={t.y + 18} color={AMBER} />
-        <Lbl x={(b.x + t.x) / 2} y={b.y + 40} size={12.5} weight={700} fill={AMBER}>{`d = ${fmtM(GEO.d, L.lang, L.unitM)}`}</Lbl>
-        <Lbl x={(b.x + e.x) / 2 - 26} y={(b.y + e.y) / 2} size={12.5} weight={700} fill={CYAN}>{`l1 = ${fmtM(ARM.l1, L.lang, L.unitM)}`}</Lbl>
-        <Lbl x={(e.x + t.x) / 2 + 26} y={(e.y + t.y) / 2} size={12.5} weight={700} fill={GREEN}>{`l2 = ${fmtM(ARM.l2, L.lang, L.unitM)}`}</Lbl>
+        <Lbl x={(b.x + t.x) / 2} y={b.y + 40} size={12.5} weight={700} fill={AMBER}><Ltr>{`d = ${fmtM(GEO.d, L.lang, L.unitM)}`}</Ltr></Lbl>
+        <Lbl x={(b.x + e.x) / 2 - 26} y={(b.y + e.y) / 2} size={12.5} weight={700} fill={CYAN}><Ltr>{`l1 = ${fmtM(ARM.l1, L.lang, L.unitM)}`}</Ltr></Lbl>
+        <Lbl x={(e.x + t.x) / 2 + 14} y={(e.y + t.y) / 2 + 24} size={12.5} weight={700} fill={GREEN}><Ltr>{`l2 = ${fmtM(ARM.l2, L.lang, L.unitM)}`}</Ltr></Lbl>
         <path d={`M ${b.x + 46} ${b.y} A 46 46 0 0 0 ${b.x + 46 * Math.cos(up.a1)} ${b.y - 46 * Math.sin(up.a1)}`} fill="none" stroke={CYAN} strokeWidth={1.8} />
-        <Lbl x={b.x + 58} y={b.y - 12} size={11.5} fill={CYAN}>{`θ1 = ${num(`${GEO.th1.toFixed(1)}°`, L.lang)}`}</Lbl>
+        <Lbl x={b.x + 58} y={b.y - 12} size={11.5} fill={CYAN}><Ltr>{`θ1 = ${num(`${GEO.th1.toFixed(1)}°`, L.lang)}`}</Ltr></Lbl>
         <Arm2 pose={up} color={ACC} />
         <circle cx={t.x} cy={t.y} r={6} fill={AMBER} className="dw-glow-robotics" />
       </motion.g>
@@ -129,12 +129,12 @@ function StepGeometry({ labels: L }: { labels: RbIkLabels }) {
         {law.map((line, i) => (
           <motion.g key={i} initial={{ opacity: 0.14 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 + i * 0.8, duration: 0.35 }}>
             <rect x={632} y={200 + i * 50} width={292} height={40} rx={8} fill={i === 2 ? VIOLET : "var(--panel)"} opacity={i === 2 ? 0.14 : 0.6} />
-            <Lbl x={644} y={224 + i * 50} size={12.5} anchor="start" fill={i === 2 ? VIOLET : "var(--ink)"}>{line}</Lbl>
+            <Lbl x={644} y={224 + i * 50} size={12.5} anchor="start" fill={i === 2 ? VIOLET : "var(--ink)"}><Ltr>{line}</Ltr></Lbl>
           </motion.g>
         ))}
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.0, duration: 0.4 }}>
-        <Check x={t.x} y={t.y - 26} size={15} color={GREEN} />
+        <Check x={t.x + 28} y={t.y - 18} size={15} color={GREEN} />
       </motion.g>
     </motion.g>
   );
@@ -157,24 +157,24 @@ function StepTwo({ labels: L }: { labels: RbIkLabels }) {
       <Aura x={t.x} y={t.y} r={30} color={AMBER} pulse={false} peak={0.75} />
       <circle cx={t.x} cy={t.y} r={6.5} fill={AMBER} className="dw-glow-robotics" />
       <Chip x={t.x} y={t.y - 42} label={L.target} color={AMBER} fontSize={12} h={26} />
-      <Check x={t.x} y={t.y + 30} size={15} color={GREEN} />
+      <Check x={t.x + 34} y={t.y - 22} size={15} color={GREEN} />
 
       {/* the toggle: click a branch to make it the active solution */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
         <g role="button" aria-label={L.elbowUp} style={{ cursor: "pointer" }} onClick={() => setBranch(1)}>
           <rect x={686} y={188} width={250} height={64} rx={10} fill="var(--card)" stroke={branch === 1 ? VIOLET : "var(--hairline)"} strokeWidth={branch === 1 ? 2.2 : 1.4} />
           <Lbl x={706} y={215} size={12.5} weight={700} anchor="start" fill={VIOLET}>{L.elbowUp}</Lbl>
-          <Lbl x={706} y={238} size={11} anchor="start" fill="var(--ink-3)">{`${L.th1} = ${deg(up.a1, L.lang)} · ${L.th2} = ${deg(up.rel2, L.lang)}`}</Lbl>
+          <Lbl x={706} y={238} size={11} anchor="start" fill="var(--ink-3)"><Ltr>{`θ1 = ${num(deg(up.a1, L.lang), L.lang)} · θ2 = ${num(deg(up.rel2, L.lang), L.lang)}`}</Ltr></Lbl>
         </g>
         <g role="button" aria-label={L.elbowDown} style={{ cursor: "pointer" }} onClick={() => setBranch(-1)}>
           <rect x={686} y={266} width={250} height={64} rx={10} fill="var(--card)" stroke={branch === -1 ? CYAN : "var(--hairline)"} strokeWidth={branch === -1 ? 2.2 : 1.4} />
           <Lbl x={706} y={293} size={12.5} weight={700} anchor="start" fill={CYAN}>{L.elbowDown}</Lbl>
-          <Lbl x={706} y={316} size={11} anchor="start" fill="var(--ink-3)">{`${L.th1} = ${deg(dn.a1, L.lang)} · ${L.th2} = ${deg(dn.rel2, L.lang)}`}</Lbl>
+          <Lbl x={706} y={316} size={11} anchor="start" fill="var(--ink-3)"><Ltr>{`θ1 = ${num(deg(dn.a1, L.lang), L.lang)} · θ2 = ${num(deg(dn.rel2, L.lang), L.lang)}`}</Ltr></Lbl>
         </g>
         <Lbl x={686} y={356} size={11} anchor="start" fill="var(--ink-3)">{L.pickToggle}</Lbl>
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.4 }}>
-        <Chip x={480} y={478} label={L.solverRule} color={VIOLET} fontSize={12} h={28} />
+        <Chip x={800} y={502} label={L.solverRule} color={VIOLET} fontSize={11} h={30} w={296} />
       </motion.g>
     </motion.g>
   );
@@ -183,7 +183,7 @@ function StepTwo({ labels: L }: { labels: RbIkLabels }) {
 /* ---------- Step 4: unreachable — outer bound AND the inner hole ---------- */
 
 function StepUnreachable({ labels: L }: { labels: RbIkLabels }) {
-  const [tgt, setTgt] = useState<WorldPt>({ x: 0.55, y: 0.25 });
+  const [tgt, setTgt] = useState<WorldPt>({ x: 1.02, y: 0.3 });
   const st = solveIK2(BASE, tgt, ARM);
   const out = st.reason === "outer";
   const hole = st.reason === "inner";
@@ -210,7 +210,7 @@ function StepUnreachable({ labels: L }: { labels: RbIkLabels }) {
         <Readout x={686} y={292} label={L.minReach} value={fmtM(st.inner, L.lang, L.unitM)} />
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.4 }}>
-        <Lbl x={811} y={344} size={11.5} anchor="middle" fill="var(--ink-3)">{L.innerNote}</Lbl>
+        <Lbl x={811} y={344} size={11.5} anchor="middle" fill="var(--ink-3)">{L.innerNote} <Ltr>{`|l2 − l1| = ${num("0.10", L.lang)} ${L.unitM}`}</Ltr></Lbl>
       </motion.g>
     </motion.g>
   );
@@ -220,45 +220,59 @@ function StepMotion({ labels: L, stepT }: { labels: RbIkLabels; stepT: number })
   const idx = Math.max(0, Math.min(N - 1, Math.floor(stepT * N)));
   const cur = TRACKED[idx];
   const w = TRACK[idx];
-  const t = w2s(w);
+  const t = w2s(w, BY5);
   const boxes = [
-    { x: 70, y: 448, w: 240, h: 58 },
-    { x: 360, y: 448, w: 240, h: 58 },
-    { x: 650, y: 448, w: 240, h: 58 },
+    { x: 70, y: 448, w: 240, h: 62 },
+    { x: 360, y: 448, w: 240, h: 62 },
+    { x: 650, y: 448, w: 240, h: 62 },
   ];
   const plots = [
-    { vals: TRACKED.map((p) => p.th1), label: L.th1, color: CYAN },
-    { vals: TRACKED.map((p) => p.th2), label: L.th2, color: VIOLET },
-    { vals: TRACKED.map((p) => p.d), label: L.dLabel, color: AMBER },
+    { vals: TRACKED.map((p) => p.th1), label: L.th1, unit: L.unitDeg, color: CYAN },
+    { vals: TRACKED.map((p) => p.th2), label: L.th2, unit: L.unitDeg, color: VIOLET },
+    { vals: TRACKED.map((p) => p.d), label: L.dLabel, unit: L.unitM, color: AMBER },
   ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s5Hint}</Lbl>
-      <Annulus breachOuter={false} breachInner={false} />
+      <Annulus breachOuter={false} breachInner={false} oy={BY5} />
 
-      {/* the ب stroke the target rides */}
-      <path d={`M ${P0.x} ${P0.y} C ${P1.x} ${P1.y} ${P2.x} ${P2.y} ${P3.x} ${P3.y} C ${P4.x} ${P4.y} ${P5.x} ${P5.y} ${P6.x} ${P6.y}`} fill="none" stroke="var(--hairline)" strokeWidth={14} strokeLinecap="round" opacity={0.5} />
-      <path d={`M ${P0.x} ${P0.y} C ${P1.x} ${P1.y} ${P2.x} ${P2.y} ${P3.x} ${P3.y} C ${P4.x} ${P4.y} ${P5.x} ${P5.y} ${P6.x} ${P6.y}`} fill="none" stroke={CYAN} strokeWidth={2} strokeDasharray="5 6" opacity={0.8} />
-      <Lbl x={130} y={250} size={12} fill={CYAN}>{L.pathLabel}</Lbl>
+      {/* the ب stroke the target rides — world path through w2s(·, BY5) */}
+      {(() => {
+        const wp = (w: WorldPt) => { const q = w2s(w, BY5); return `${q.x.toFixed(1)} ${q.y.toFixed(1)}`; };
+        const dPath = `M ${wp(P0)} C ${wp(P1)} ${wp(P2)} ${wp(P3)} C ${wp(P4)} ${wp(P5)} ${wp(P6)}`;
+        return (
+          <g>
+            <path d={dPath} fill="none" stroke="var(--hairline)" strokeWidth={14} strokeLinecap="round" opacity={0.5} />
+            <path d={dPath} fill="none" stroke={CYAN} strokeWidth={2} strokeDasharray="5 6" opacity={0.8} />
+          </g>
+        );
+      })()}
+      {(() => { const q = w2s(P0, BY5); return <Lbl x={q.x + 4} y={q.y + 34} size={12} fill={CYAN}>{L.pathLabel}</Lbl>; })()}
 
-      {/* the tracked arm — the REAL solver at every frame */}
-      <Arm2 pose={cur.pose} color={ACC} />
+      {/* the tracked arm — the REAL solver at every frame (origin shifted up) */}
+      <Arm2 pose={cur.pose} color={ACC} oy={BY5} />
       <circle cx={t.x} cy={t.y} r={6.5} fill={AMBER} className="dw-glow-robotics" />
       <Chip x={t.x} y={t.y - 40} label={L.target} color={AMBER} fontSize={11.5} h={24} />
 
       {/* the three live mini-plots (replace the old identical panels) */}
       {plots.map((p, i) => {
         const b = boxes[i];
-        const dot = {
-          x: b.x + (idx / (N - 1)) * b.w,
-          y: b.y + b.h - ((p.vals[idx] - Math.min(...p.vals)) / (Math.max(...p.vals) - Math.min(...p.vals) || 1)) * b.h,
-        };
+        /* the domain always includes 0, so the 0-line is drawn for real */
+        const lo = Math.min(0, ...p.vals);
+        const hi = Math.max(0, ...p.vals);
+        const span = hi - lo || 1;
+        const yOf = (v: number) => b.y + 6 + b.h - 20 - ((v - lo) / span) * (b.h - 26);
+        const dot = { x: b.x + 12 + (idx / (N - 1)) * (b.w - 24), y: yOf(p.vals[idx]) };
+        const y0 = yOf(0);
         return (
           <g key={i}>
+            <Lbl x={b.x + 2} y={b.y - 7} size={11} anchor="start" fill={p.color}>{p.label}</Lbl>
             <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} />
-            <path d={plotPath(p.vals, { x: b.x + 12, y: b.y + 8, w: b.w - 24, h: b.h - 24 })} fill="none" stroke={p.color} strokeWidth={2} opacity={0.9} />
+            <path d={plotPath(p.vals, { x: b.x + 12, y: b.y + 6, w: b.w - 24, h: b.h - 26 })} fill="none" stroke={p.color} strokeWidth={2} opacity={0.9} />
+            {/* the 0-line + the unit */}
+            <line x1={b.x + 12} y1={y0} x2={b.x + b.w - 12} y2={y0} stroke={INK3} strokeWidth={1} strokeDasharray="3 4" opacity={0.7} />
+            <Lbl x={b.x + b.w - 10} y={b.y + 18} size={10} anchor="end" fill="var(--ink-3)">{p.unit}</Lbl>
             <circle cx={dot.x} cy={dot.y} r={3.6} fill={p.color} />
-            <Lbl x={b.x + 12} y={b.y + 20} size={11} anchor="start" fill={p.color}>{p.label}</Lbl>
           </g>
         );
       })}

@@ -1,0 +1,60 @@
+/* D4c evidence — rb-ik: AR 1440 (5 steps) + s4 hole-state (dragged) +
+   EN 1440 + AR 390. The s4 hole shot DRAGS the handle into the hole —
+   the interaction itself is part of the proof. */
+import { chromium } from "playwright";
+import { mkdirSync } from "node:fs";
+import { resolve } from "node:path";
+const BASE = process.env.DW_BASE ?? "http://localhost:3000";
+const OUT = resolve("docs/evidence/D/D4");
+mkdirSync(OUT, { recursive: true });
+const browser = await chromium.launch();
+
+async function shoot(locale, vp, tag, withHoleDrag) {
+  const page = await browser.newPage({ viewport: vp });
+  for (const step of [1, 2, 3, 4, 5]) {
+    await page.goto(`${BASE}/${locale}/robotics/rb-ik?step=${step}`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+    const accept = page.locator(".terms-accept");
+    if (await accept.isVisible().catch(() => false)) { await accept.click(); await page.waitForTimeout(250); }
+    await page.waitForTimeout(step === 2 ? 3600 : 1800);
+    if (withHoleDrag && step === 4) {
+      /* drag the handle from the outside default INTO the inner hole.
+         The world→page map is CALIBRATED from the DOM: the outer ring's
+         r = 0.9·S and cx/cy = the base — no magic constants. */
+      await page.evaluate(() => {
+        const svg = document.querySelector('svg[viewBox="0 0 960 540"]');
+        const ring = [...svg.querySelectorAll("circle")].find(
+          (c) => c.getAttribute("stroke-dasharray") && parseFloat(c.getAttribute("r") ?? "0") > 100
+        );
+        const S = parseFloat(ring.getAttribute("r")) / 0.9;
+        const BX = parseFloat(ring.getAttribute("cx"));
+        const BY = parseFloat(ring.getAttribute("cy"));
+        const r = svg.getBoundingClientRect();
+        const px = (w) => ({
+          x: r.left + ((BX + w.x * S) / 960) * r.width,
+          y: r.top + ((BY - w.y * S) / 540) * r.height,
+        });
+        const g = [...svg.querySelectorAll("g")].find((el) => (el.getAttribute("style") ?? "").includes("grab"));
+        const a = px({ x: 1.02, y: 0.3 });
+        const b = px({ x: 0.035, y: 0.02 });
+        const ev = (type, p) =>
+          new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 7, isPrimary: true, clientX: p.x, clientY: p.y, pointerType: "mouse" });
+        g.dispatchEvent(ev("pointerdown", a));
+        for (let k = 1; k <= 10; k++) {
+          g.dispatchEvent(ev("pointermove", { x: a.x + ((b.x - a.x) * k) / 10, y: a.y + ((b.y - a.y) * k) / 10 }));
+        }
+        g.dispatchEvent(ev("pointerup", b));
+      });
+      await page.waitForTimeout(500);
+    }
+    const name = withHoleDrag && step === 4 ? `rb-ik-s4-${tag}-hole.png` : `rb-ik-s${step}-${tag}.png`;
+    await page.locator('svg[viewBox="0 0 960 540"]').first().screenshot({ path: resolve(OUT, name) });
+    console.log(name);
+  }
+  await page.close();
+}
+
+await shoot("ar", { width: 1440, height: 900 }, "ar-1440", true);
+await shoot("en", { width: 1440, height: 900 }, "en-1440", false);
+await shoot("ar", { width: 390, height: 844 }, "ar-390", false);
+await browser.close();

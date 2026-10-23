@@ -39,12 +39,16 @@ export interface RbIkLabels {
   lang: "ar" | "en";
   /* the metre unit word — the readouts stay in metres (spec §5.1) */
   unitM: string;
+  unitDeg: string;
+  branchNote: string;
 }
 
 export const RB_IK_SCENE_LABELS: Record<"ar" | "en", RbIkLabels> = {
   ar: {
     lang: "ar",
     unitM: "م",
+    unitDeg: "درجة",
+    branchNote: "الفرع: مرفق لأعلى",
     title: "الحركة العكسية",
     s1Hint: "أسحب الهدف إلى أي نقطة — الذراع تحسب الزوايا التي تُوصل القابض إليه",
     theQuestion: "ما الزوايا التي تُوصل القابض إلى هنا؟",
@@ -57,8 +61,8 @@ export const RB_IK_SCENE_LABELS: Record<"ar" | "en", RbIkLabels> = {
     th2: "الزاوية θ2",
     solved: "لها حلّ — انظر الزاويتين",
     outOfReach: "لا حلّ — خارج المدى",
-    s2Hint: "مثلث القاعدة والمرفق والهدف: قانون الجيبيات يعطي الزوايا واحدة واحدة",
-    lawTitle: "قانون الجيبيات — بالأرقام الحقيقية",
+    s2Hint: "مثلث القاعدة والمرفق والهدف: قانون جيوب التمام يعطي الزوايا واحدة واحدة",
+    lawTitle: "قانون جيوب التمام — بالأرقام الحقيقية",
     s3Hint: "هدف واحد وحلّان: مرفق لأعلى أو مرفق لأسفل — انقر لتختار الفرع النشط",
     elbowUp: "مرفق لأعلى",
     elbowDown: "مرفق لأسفل",
@@ -68,13 +72,15 @@ export const RB_IK_SCENE_LABELS: Record<"ar" | "en", RbIkLabels> = {
     inHole: "لا حلّ — داخل ثقب المدى",
     maxReach: "أقصى مدى",
     minReach: "أدنى مدى",
-    innerNote: "الثقب الداخلي: |l1 − l2| = 0.10 م — أقرب مما يظنه المبتدئون",
+    innerNote: "الثقب الداخلي — أقرب مما يظنه المبتدئون:",
     s5Hint: "الهدف يركض على حرف الباء والذراع تلاحقه: الحلّال الحقيقي في كل إطار",
     pathLabel: "مسار حرف الباء",
   },
   en: {
     lang: "en",
     unitM: "m",
+    unitDeg: "deg",
+    branchNote: "branch: elbow up",
     title: "Inverse Kinematics",
     s1Hint: "drag the target anywhere — the arm re-solves the angles that put the gripper on it",
     theQuestion: "which angles put the gripper here?",
@@ -98,7 +104,7 @@ export const RB_IK_SCENE_LABELS: Record<"ar" | "en", RbIkLabels> = {
     inHole: "no solution — inside the hole",
     maxReach: "max reach",
     minReach: "min reach",
-    innerNote: "the inner hole: |l1 − l2| = 0.10 m — closer than beginners think",
+    innerNote: "the inner hole — closer than beginners think:",
     s5Hint: "the target runs the ب stroke and the arm tracks it: the real solver, every frame",
     pathLabel: "the ب path",
   },

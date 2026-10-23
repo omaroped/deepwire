@@ -20,33 +20,54 @@ export const VIOLET = "var(--net-violet)";
 export const DANGER = "var(--danger)";
 export const INK3 = "var(--ink-3)";
 
-/* ---------- world ⇄ screen: S px per metre, y-up world ---------- */
-const S = 300; /* px per metre */
-const BX = 270; /* base screen x */
-const BY = 440; /* base screen y */
-
-export const w2s = (w: WorldPt) => ({ x: BX + w.x * S, y: BY - w.y * S });
-export const s2w = (x: number, y: number): WorldPt => ({ x: (x - BX) / S, y: (BY - y) / S });
-
 /* the lesson arm — metres (unequal links so the |l1−l2| hole is real) */
 export const ARM = { l1: 0.5, l2: 0.4 };
 export const BASE: WorldPt = { x: 0, y: 0 };
 
+/* ---------- world ⇄ screen — DERIVED from the reach (fix 1) ----------
+   The whole annulus (base ± (l1+l2) + label margin) must sit inside
+   960×540 on every step, with the right column reserved for panels.
+   s5 shifts the ring up so the three live plots own the bottom strip. */
+const OUTER = ARM.l1 + ARM.l2;
+const MARGIN = 0.14;
+export const wbx = {
+  minX: -OUTER - MARGIN,
+  maxX: OUTER + MARGIN + 1.36, /* right panel reserve */
+  minY: -OUTER - MARGIN,
+  maxY: OUTER + MARGIN,
+};
+const W = 960;
+const H = 540;
+const PAD = 30;
+const S = Math.min((W - 2 * PAD) / (wbx.maxX - wbx.minX), (H - 2 * PAD) / (wbx.maxY - wbx.minY));
+export const BX = W / 2 - ((wbx.minX + wbx.maxX) / 2) * S;
+export const BY = H / 2 + ((wbx.minY + wbx.maxY) / 2) * S;
+/* s5's shifted origin: ring up, plots own the bottom strip */
+export const BY5 = 216;
+
+export const w2s = (w: WorldPt, oy = BY) => ({ x: BX + w.x * S, y: oy - w.y * S });
+export const s2w = (x: number, y: number, oy = BY): WorldPt => ({ x: (x - BX) / S, y: (oy - y) / S });
+
+/* FIX 4: an LTR isolate for every formula/number run inside RTL prose */
+export function Ltr({ children }: { children: React.ReactNode }) {
+  return <tspan direction="ltr" style={{ unicodeBidi: "isolate" }}>{children}</tspan>;
+}
+
 /* the drag clamp: keep the handle on the visible stage */
 export const clampTgt = (w: WorldPt): WorldPt => ({
-  x: Math.max(-0.75, Math.min(2.15, w.x)),
-  y: Math.max(-0.18, Math.min(1.32, w.y)),
+  x: Math.max(wbx.minX + 0.05, Math.min(wbx.maxX - 0.05, w.x)),
+  y: Math.max(wbx.minY + 0.05, Math.min(wbx.maxY - 0.05, w.y)),
 });
 
 
 type Pose = IkSolution;
 
 /* ---------- the drawn arm — one object, every step ---------- */
-export function Arm2({ pose, color, opacity = 1, ghost = false }: { pose: Pose; color: string; opacity?: number; ghost?: boolean }) {
+export function Arm2({ pose, color, opacity = 1, ghost = false, oy }: { pose: Pose; color: string; opacity?: number; ghost?: boolean; oy?: number }) {
   const { elbow, tip } = fk2Points(BASE, pose, ARM);
-  const e = w2s(elbow);
-  const t = w2s(tip);
-  const b = w2s(BASE);
+  const e = w2s(elbow, oy);
+  const t = w2s(tip, oy);
+  const b = w2s(BASE, oy);
   const w1 = ghost ? 8 : 11;
   const w2 = ghost ? 5 : 8;
   return (
@@ -104,10 +125,10 @@ export function TargetHandle({
 }
 
 /* the workspace annulus: outer l1+l2, inner |l1−l2| — red on breach */
-export function Annulus({ breachOuter, breachInner }: { breachOuter: boolean; breachInner: boolean }) {
+export function Annulus({ breachOuter, breachInner, oy }: { breachOuter: boolean; breachInner: boolean; oy?: number }) {
   const outer = ARM.l1 + ARM.l2;
   const inner = Math.abs(ARM.l1 - ARM.l2);
-  const c = w2s(BASE);
+  const c = w2s(BASE, oy);
   return (
     <g>
       <circle cx={c.x} cy={c.y} r={outer * S} fill="none" stroke={breachOuter ? DANGER : INK3} strokeWidth={breachOuter ? 2.6 : 1.8} strokeDasharray="7 9" opacity={breachOuter ? 1 : 0.9} />
@@ -166,13 +187,14 @@ export const GEO = (() => {
 /* ---------- Step 5: IK in motion — the ب stroke + three live plots ---------- */
 
 /* the ب stroke: one cubic chain, sampled deterministically (48 points) */
-export const P0 = { x: 90, y: 350 };
-export const P1 = { x: 160, y: 265 };
-export const P2 = { x: 270, y: 252 };
-export const P3 = { x: 350, y: 298 };
-export const P4 = { x: 430, y: 344 };
-export const P5 = { x: 465, y: 335 };
-export const P6 = { x: 480, y: 295 };
+/* the ب stroke in WORLD metres — inside the annulus, y-up */
+export const P0 = { x: -0.6, y: 0.28 };
+export const P1 = { x: -0.45, y: 0.62 };
+export const P2 = { x: -0.1, y: 0.66 };
+export const P3 = { x: 0.15, y: 0.42 };
+export const P4 = { x: 0.4, y: 0.3 };
+export const P5 = { x: 0.52, y: 0.22 };
+export const P6 = { x: 0.58, y: 0.02 };
 const bez = (a: number, b: number, c: number, d: number, t: number): number =>
   (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * d;
 
@@ -182,7 +204,7 @@ export const TRACK: WorldPt[] = Array.from({ length: N }, (_, i) => {
   /* two cubic segments sharing P3: ب's bowl, then its tail */
   const [q0, c1, c2, end, tt] =
     t < 0.5 ? [P0, P1, P2, P3, 2 * t] : [P3, P4, P5, P6, 2 * t - 1];
-  return s2w(bez(q0.x, c1.x, c2.x, end.x, tt), bez(q0.y, c1.y, c2.y, end.y, tt));
+  return { x: bez(q0.x, c1.x, c2.x, end.x, tt), y: bez(q0.y, c1.y, c2.y, end.y, tt) };
 });
 
 export const TRACKED: {

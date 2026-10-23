@@ -141,30 +141,6 @@ export function VacuumGlyph() {
   );
 }
 
-export function DroneGlyph() {
-  return (
-    <g>
-      <g stroke="var(--mod-robotics)" strokeWidth={2.2} strokeLinecap="round">
-        <line x1={448} y1={382} x2={532} y2={382} />
-        <line x1={448} y1={382} x2={448} y2={398} />
-        <line x1={532} y1={382} x2={532} y2={398} />
-      </g>
-      <rect x={478} y={392} width={24} height={16} rx={5} fill="var(--card)" stroke="var(--mod-robotics)" strokeWidth={1.8} />
-      {[448, 532].map((rx) => (
-        <g key={rx}>
-          <line x1={rx} y1={382} x2={rx - 16} y2={368} stroke="var(--mod-robotics)" strokeWidth={1.8} />
-          <line x1={rx} y1={382} x2={rx + 16} y2={368} stroke="var(--mod-robotics)" strokeWidth={1.8} />
-          <circle cx={rx - 16} cy={368} r={9} fill="var(--panel)" stroke="var(--mod-robotics)" strokeWidth={1.4} />
-          <circle cx={rx + 16} cy={368} r={9} fill="var(--panel)" stroke="var(--mod-robotics)" strokeWidth={1.4} />
-        </g>
-      ))}
-      {/* balance arrows */}
-      <path d="M 490 340 L 490 324 M 484 330 L 490 322 L 496 330" fill="none" stroke="var(--net-cyan)" strokeWidth={1.8} />
-      <path d="M 490 348 L 490 364 M 484 358 L 490 366 L 496 358" fill="none" stroke="var(--net-cyan)" strokeWidth={1.8} />
-    </g>
-  );
-}
-
 export function CobotGlyph() {
   return (
     <g>

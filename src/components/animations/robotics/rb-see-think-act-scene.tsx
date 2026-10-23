@@ -13,9 +13,9 @@
    3. closing the loop — the desired path draws itself; the rover
       advances along its own converging path (stepT-driven) while
       the error bar shrinks on the player clock; Check on landing
-   4. the loop's clock — Hz ladder: home / car / racing drone,
+   4. the loop's clock — Hz ladder: home / car / motor current loop,
       tick bands sweeping in at their densities
-   5. every robot, one loop — vacuum, drone, cobot; one pulse
+   5. every robot, one loop — vacuum, rover, cobot; one pulse
       sweeps all three bodies, one verdict badge
    ============================================================ */
 
@@ -24,7 +24,7 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Check, Cross, Aura } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RbSeeThinkActLabels } from "./rb-see-think-act-labels";
-import { A2E, ACT, EYE, S2T, T2A, THINK, ActMotorGlyph, CobotGlyph, DroneGlyph, EyeGlyph, RoverGlyph, ThinkGlyph, VacuumGlyph, bez, clamp01 } from "./rb-see-think-act-kit";
+import { A2E, ACT, EYE, S2T, T2A, THINK, ActMotorGlyph, CobotGlyph, EyeGlyph, RoverGlyph, ThinkGlyph, VacuumGlyph, bez, clamp01 } from "./rb-see-think-act-kit";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -301,7 +301,7 @@ function StepClock({ labels: L }: { labels: RbSeeThinkActLabels }) {
   const rows = [
     { y: 190, label: L.homeRobot, hz: "5 Hz", c: GREEN, ticks: 10 },
     { y: 288, label: L.selfDriving, hz: "50 Hz", c: CYAN, ticks: 26 },
-    { y: 386, label: L.racingDrone, hz: "8 kHz", c: VIOLET, ticks: 64 },
+    { y: 386, label: L.motorCurrent, hz: "8 kHz", c: VIOLET, ticks: 64 },
   ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -343,11 +343,13 @@ function StepBodies({ labels: L }: { labels: RbSeeThinkActLabels }) {
         <Lbl x={210} y={456} size={12} fill="var(--ink-2)">{L.vacuum}</Lbl>
       </motion.g>
 
-      {/* drone */}
+      {/* rover (D1e) */}
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, ...EASE }}>
         <rect x={370} y={190} width={240} height={270} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        <DroneGlyph />
-        <Lbl x={490} y={456} size={12} fill="var(--ink-2)">{L.drone}</Lbl>
+        <g transform="translate(490 384) scale(2.1)">
+          <RoverGlyph />
+        </g>
+        <Lbl x={490} y={456} size={12} fill="var(--ink-2)">{L.rover}</Lbl>
       </motion.g>
 
       {/* cobot */}

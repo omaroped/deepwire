@@ -20,7 +20,7 @@ export const rbSeeThinkAct: BilingualConcept = {
       "overview": [
         "كل روبوت ستقابلونه في هذا المقرر — ومنه تبدأ رحلتنا — هو حلقة واحدة لا سكربتًا: يحسّ بعينٍ مستشعرة، ويفكّر بحاسوب يقرر، ويتحرّك بمشغّلات تنفّذ، ثم يحسّ من جديد بما صنعته حركته. أشهر خطأ يبدأ به المبتدئون أنهم يتخيلون الروبوت يقرر مرة واحدة كخريطة انسيابية ثم ينفّذ؛ والحقيقة أن الروبوت يقرر ويصحّح باستمرار — حلقة الإحساس والتفكير والعمل هي العمود الفقري لهذا المقرر كله: درس المشغّلات فتح صندوق العمل، ودرس الحساسات فتح صندوق الإحساس، ودرسا التحكم والسلوك سيدخلان صندوق التفكير.",
         "ولنمشي بالحلقة على روبوت ملموس واحد: مكنستكم المنزلية. تقف قدم كرسي في طريقها فتقرأ حساساتها العائق (إحساس)، فتقارن موضعها بالمسار المخطط وتقرر الانحراف (تفكير)، فتنفّذ عجلاتها الانعطافة (عمل) — ثم تحسّ مرة أخرى: هل صار الطريق صافيًا؟ كل نبضة من نبضات الحلقة سؤال ثلاثي متكرر، والدقة لا تأتي من قرار واحد عبقري بل من آلاف التصحيحات الصغيرة المتلاحقة.",
-        "وللحلقة إيقاع يحكم مصير الروبوت كله: تردد التحكم — كم دورة مكتملة في الثانية؟ بضع دورات تكفي المكنسة، وعشرات تكفي السيارة الذاتية، وآلاف تحفظ توازن المسيّرة. والقاعدة الصادمة للمبتدئين: الحلقة السريعة الرخيصة تهزم الحلقة البطيئة العبقرية، لأن من يفكر ببطء يقرر عن عالم قديم تغيّر منذ لحظة — وكل تأخير في الإحساس أو التفكير أو العمل يتحول في النهاية اصطدامًا. لهذا يهندس الروبوتيون زمن الحلقة قبل أن يهندسوا ذكاءها."
+        "وللحلقة إيقاع يحكم مصير الروبوت كله: تردد التحكم — كم دورة مكتملة في الثانية؟ بضع دورات تكفي المكنسة، وعشرات تكفي السيارة الذاتية، وآلاف تُدير حلقة تيار المحرك. والقاعدة الصادمة للمبتدئين: الحلقة السريعة الرخيصة تهزم الحلقة البطيئة العبقرية، لأن من يفكر ببطء يقرر عن عالم قديم تغيّر منذ لحظة — وكل تأخير في الإحساس أو التفكير أو العمل يتحول في النهاية اصطدامًا. لهذا يهندس الروبوتيون زمن الحلقة قبل أن يهندسوا ذكاءها."
       ],
       "analogy": {
         "title": "أنتم في مباراة تنس",
@@ -70,7 +70,7 @@ export const rbSeeThinkAct: BilingualConcept = {
       "overview": [
         "Every robot you will meet in this course — and where our journey begins — is one loop, not a script: it senses with a sensing eye, thinks with a deciding computer, acts with executing actuators, then senses again what its motion did. The most common beginner mistake is imagining a robot that decides once, like a flowchart, and then executes; the truth is a robot that decides and corrects continuously. The Sense–Think–Act loop is the spine of this whole course: the actuators lesson opens the Act box, the sensors lesson opens the Sense box, and the control and behavior lessons will enter the Think box.",
         "Let us walk the loop through one concrete robot: your home vacuum. A chair leg stands in its way, its sensors read the obstacle (sense), it compares its position with the planned path and decides to swerve (think), its wheels execute the turn (act) — then it senses again: is the path clear now? Every pulse of the loop is a repeated three-part question, and precision comes not from one brilliant decision but from thousands of small consecutive corrections.",
-        "The loop has a rhythm that decides the robot's fate: control frequency — how many complete cycles per second? A few cycles suffice for the vacuum, tens for the self-driving car, thousands keep the racing drone balanced. And the rule that startles beginners: a fast cheap loop beats a slow brilliant one, because whoever thinks slowly decides about an old world that changed moments ago — and every delay in sensing, thinking or acting ends up as a collision. This is why robot engineers optimize loop time before they optimize its intelligence."
+        "The loop has a rhythm that decides the robot's fate: control frequency — how many complete cycles per second? A few cycles suffice for the vacuum, tens for the self-driving car, thousands drive a motor current loop. And the rule that startles beginners: a fast cheap loop beats a slow brilliant one, because whoever thinks slowly decides about an old world that changed moments ago — and every delay in sensing, thinking or acting ends up as a collision. This is why robot engineers optimize loop time before they optimize its intelligence."
       ],
       "analogy": {
         "title": "You, in a tennis match",
@@ -137,13 +137,13 @@ export const rbSeeThinkAct: BilingualConcept = {
         {
           "id": "clock",
           "title": "ساعة الحلقة",
-          "narration": "الشاشة تعرض ساعة الحلقة: بضع دورات في الثانية تكفي المكنسة، وعشرات تكفي السيارة الذاتية، وآلاف تحفظ توازن المسيّرة. والقاعدة الحاكمة: حلقة سريعة بسيطة الذكاء تتفوق على حلقة بطيئة عبقرية — لأن القرار المتأخر قرارٌ عن عالم قديم، والتأخير يتحول اصطدامًا.",
+          "narration": "الشاشة تعرض ساعة الحلقة: بضع دورات في الثانية تكفي المكنسة، وعشرات تكفي السيارة الذاتية، وآلاف تُدير حلقة تيار المحرك. والقاعدة الحاكمة: حلقة سريعة بسيطة الذكاء تتفوق على حلقة بطيئة عبقرية — لأن القرار المتأخر قرارٌ عن عالم قديم، والتأخير يتحول اصطدامًا.",
           "duration": 12
         },
         {
           "id": "bodies",
           "title": "أجساد مختلفة، دورة واحدة",
-          "narration": "ثلاثة أجساد متجاورة: مكنسة تتفادى قدم الأريكة، ومسيّرة توازن نفسها في الهواء، وذراع تعاونية تتراجع عند كل لمسة بشرية. تحت الجلود الثلاثة تعمل الدورة ذاتها — وفي الدروس القادمة ندخل إلى الصناديق واحدة واحدة: المشغّلات، فالحساسات، فالتصحيح، فالسلوك.",
+          "narration": "ثلاثة أجساد متجاورة: مكنسة تتفادى قدم الأريكة، وروبوت استكشاف يختار طريقه بين الحواجز، وذراع تعاونية تتراجع عند كل لمسة بشرية. تحت الجلود الثلاثة تعمل الدورة ذاتها — وفي الدروس القادمة ندخل إلى الصناديق واحدة واحدة: المشغّلات، فالحساسات، فالتصحيح، فالسلوك.",
           "duration": 12
         }
       ],
@@ -169,13 +169,13 @@ export const rbSeeThinkAct: BilingualConcept = {
         {
           "id": "clock",
           "title": "The loop's clock",
-          "narration": "The screen shows the loop's clock: a few cycles per second suffice for the vacuum, tens for the self-driving car, thousands keep the drone balanced. And the governing rule: a fast loop with simple brains beats a slow brilliant one — because a late decision is a decision about an old world, and delay becomes collision.",
+          "narration": "The screen shows the loop's clock: a few cycles per second suffice for the vacuum, tens for the self-driving car, thousands drive a motor current loop. And the governing rule: a fast loop with simple brains beats a slow brilliant one — because a late decision is a decision about an old world, and delay becomes collision.",
           "duration": 12
         },
         {
           "id": "bodies",
           "title": "Different bodies, one loop",
-          "narration": "Three bodies side by side: a vacuum dodging a sofa leg, a drone holding its balance in the air, a collaborative arm easing away at every human touch. Under all three skins runs the same cycle — and in the coming lessons we enter the boxes one by one: actuators, then sensors, then control, then behavior.",
+          "narration": "Three bodies side by side: a vacuum dodging a sofa leg, a rover picking its way between obstacles, a collaborative arm easing away at every human touch. Under all three skins runs the same cycle — and in the coming lessons we enter the boxes one by one: actuators, then sensors, then control, then behavior.",
           "duration": 12
         }
       ]

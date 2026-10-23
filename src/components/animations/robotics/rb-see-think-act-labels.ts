@@ -29,12 +29,12 @@ export interface RbSeeThinkActLabels {
   s4Hint: string;
   homeRobot: string;
   selfDriving: string;
-  racingDrone: string;
+  motorCurrent: string;
   latencyNote: string;
   /* step 5 — every robot, one loop */
   s5Hint: string;
   vacuum: string;
-  drone: string;
+  rover: string;
   cobot: string;
   oneLoop: string;
 }
@@ -60,14 +60,14 @@ export const RB_SEE_THINK_ACT_SCENE_LABELS: Record<"ar" | "en", RbSeeThinkActLab
     errorBar: "شريط الخطأ",
     correction: "تصحيح",
     closedLoop: "حلقة مغلقة",
-    s4Hint: "ساعة الدورة: بضع دورات للمنزل، عشرات للسيارة، وآلاف لمسيّرة السباق",
+    s4Hint: "ساعة الدورة: بضع دورات للمنزل، عشرات للسيارة، وآلاف لحلقة تيار المحرك",
     homeRobot: "روبوت منزلي",
     selfDriving: "سيارة ذاتية",
-    racingDrone: "مسيّرة سباق",
+    motorCurrent: "حلقة تيار المحرك",
     latencyNote: "التأخير = قرار عن عالم قديم",
     s5Hint: "ثلاثة أجساد مختلفة — والدورة ذاتها تعمل تحت الجلود",
     vacuum: "مكنسة",
-    drone: "طائرة",
+    rover: "روبوت استكشاف",
     cobot: "ذراع تعاونية",
     oneLoop: "الدورة ذاتها",
   },
@@ -91,14 +91,14 @@ export const RB_SEE_THINK_ACT_SCENE_LABELS: Record<"ar" | "en", RbSeeThinkActLab
     errorBar: "the error bar",
     correction: "correction",
     closedLoop: "closed loop",
-    s4Hint: "the loop's clock: a few cycles at home, tens for a car, thousands for a racing drone",
+    s4Hint: "the loop's clock: a few cycles at home, tens for a car, thousands for a motor current loop",
     homeRobot: "a home robot",
     selfDriving: "a self-driving car",
-    racingDrone: "a racing drone",
+    motorCurrent: "a motor current loop",
     latencyNote: "latency = deciding about an old world",
     s5Hint: "three different bodies — the same loop running under the skins",
     vacuum: "a vacuum",
-    drone: "a drone",
+    rover: "a rover",
     cobot: "a cobot arm",
     oneLoop: "the same loop",
   },

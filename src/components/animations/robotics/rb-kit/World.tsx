@@ -146,6 +146,5 @@ export function useOccupancyGuard(
     }
     /* cellsKey stands in for the cells array identity: the guard is a
        dev diagnostic, and the scene grid is a stable constant. */
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [px, py, radius, cellsKey, grid.cols, grid.rows, grid.res, grid.origin.x, grid.origin.y, label]);
 }

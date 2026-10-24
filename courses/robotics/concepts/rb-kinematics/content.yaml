@@ -72,7 +72,11 @@ steps:
       duration: 12
     - id: fk
       title: "الزوايا في، الموضع خارج"
-      narration: "الآن الحاسبة: أدخلنا الزوايا الثلاث فخرج موضع الطرف (س، ص). الحركة الأمامية مسألة محسومة دائمًا: زوايا واحدة، وموضع واحد حتمي لا يتغير."
+      narration: "كل زاوية تُقاس عن الوصلة السابقة عكس عقارب الساعة والص إلى الأعلى: q1 = +60° يعني أن الوصلة الأولى ترتفع 60° إلى اليمين كما يرسم القوس تمامًا. نُدخل الزوايا الثلاث فيخرج موضع الطرف بالأمتار من إطار القاعدة عند ثلاثي محاورها الصغير. مسألة محسومة دائمًا: زوايا واحدة، وموضع واحد حتمي لا يتغير."
+      duration: 12
+    - id: chain
+      title: "الحركة الأمامية سلسلة دوران"
+      narration: "الحركة الأمامية سلسلة دوران تُضرب تحويلًا بعد تحويل: R(q1)·l1 ثم R(q2)·l2 ثم R(q3)·l3، وكل وصلة تشتعل حين يُطبَّق دورانها عن سابقتها. ومع كل تحويل يقفز الطرف حدًّا جديدًا: x = l1·cos q1 + l2·cos(q1+q2) + l3·cos(q1+q2+q3)، وy بالمثل بجيب الزوايا. ثلاثة أطوال بالأمتار: 0.42 و0.34 و0.23."
       duration: 11
     - id: workspace
       title: "حلقة الوصول"
@@ -93,7 +97,11 @@ steps:
       duration: 12
     - id: fk
       title: "Angles in, position out"
-      narration: "Now the calculator: we entered the three angles and out came the tip position (x, y). Forward kinematics is always a settled question: one set of angles, one certain position, never varying."
+      narration: "Every angle is measured from the previous link, counter-clockwise with y up: q1 = +60° means the first link rises 60° to the right, exactly as the arc is drawn. The three angles go in and the tip position comes out in metres from the base frame, beside its little axis triad. One set of angles, one certain position, never varying."
+      duration: 12
+    - id: chain
+      title: "FK is a chain of rotations"
+      narration: "Forward kinematics is a chain of rotations multiplying transform after transform: R(q1)·l1, then R(q2)·l2, then R(q3)·l3 — each link lights up as its rotation about the previous link is applied. With every transform the tip jumps one more term: x = l1·cos q1 + l2·cos(q1+q2) + l3·cos(q1+q2+q3), and y likewise with the sines. Three lengths in metres: 0.42, 0.34 and 0.23."
       duration: 11
     - id: workspace
       title: "The ring of reach"
@@ -104,5 +112,14 @@ steps:
       narration: "Two joints give place with no orientation, three add the tilt, and six grant a hand in space its full position and orientation. Every joint is a new capability — priced in heavier math and harder tuning."
       duration: 11
 loop:
-  ar: "ذراع ثلاثية المفاصل تتموج ببطء بينما يرسم طرفها أثرًا مضيئًا على حلقة نطاق الوصول، وعدّاد الدرجات الحرية يثبت عند ثلاثة"
-  en: "A three-joint arm sways slowly while its tip traces a glowing arc on the workspace ring, and the degrees-of-freedom counter holds steady at three"
+  ar: "ذراع ثلاثية المفاصل تنساب والمفاصل تُمسح واحدًا تِلوَ واحد: يشتعل المفصل المتحرك ويكبر قوسه عن الوصلة السابقة ثم يثبت فيوقظ من بعده، بينما يرسم الطرف أثره المضيء بالأمتار على حلقة نطاق الوصول"
+  en: "A three-joint arm sways while the joints sweep one at a time: the moving joint lights up and its arc grows from the previous link, then settles and wakes the next — while the tip traces its glowing path in metres around the workspace ring"
+motionIdeas:
+  - id: chain-term
+    ar: "كل حدبًا من سلسلة الدوران تضيء عند تطبيق دورانها، ويقفز الطرف إلى مجموعها الجزئي"
+    en: "each chain term lights as its rotation applies, and the tip jumps to its partial sum"
+    steps: [3]
+  - id: sweep-arc
+    ar: "قوس المفصل المتحرك يكبر مع التفافه — مفصل واحد في كل نبضة"
+    en: "the moving joint's arc grows with its sweep — one joint per beat"
+    steps: []

@@ -55,3 +55,43 @@ questions:
       - left: { ar: "Workspace", en: "Workspace" }
         right: { ar: "كل النقاط التي يبلغها الطرف بكل تركيبات الزوايا — وما وراءها مستحيل", en: "Every point the tip can reach across all angle combinations — beyond it, impossible" }
     explanation: { ar: "أغمضوا أعينكم وحرّكوا ذراعكم: أعصابكم ترسل الزوايا ودماغكم يحسب الموضع — الحركة الأمامية تعمل داخل كل واحد منكم بلا ورقة وقلم.", en: "Close your eyes and move your arm: nerves send the angles and the brain computes the position — forward kinematics runs inside you with no pen and paper." }
+  - id: rb-kinematics-q6
+    kind: mcq
+    prompt: { ar: "في إطار مجمّد من المشهد: الوصلة الأولى ترتفع 60° إلى اليمين وقوس الزاوية مرسوم عند الكتف. ماذا يُظهر عدّاد q1؟", en: "A frozen frame from the scene: the first link rises 60° to the right, its angle arc drawn at the shoulder. What does the q1 readout show?" }
+    options:
+      - { ar: "−60° — لأن محور ص على الشاشة يشير إلى الأسفل", en: "−60° — because the screen's y axis points down" }
+      - { ar: "60 بكسل — الزوايا تُقاس على الشاشة لا بالدرجات", en: "60 pixels — angles are measured on the screen, not in degrees" }
+      - { ar: "+60° — قراءة الرسم نفسه: عن الوصلة السابقة، عكس عقارب الساعة، وص إلى الأعلى", en: "+60° — the drawing read back: from the previous link, counter-clockwise, y up" }
+      - { ar: "لا قراءة قبل اكتمال الحركة", en: "No reading until the motion completes" }
+    correctIndex: 2
+    explanation: { ar: "القراءة تطابق الرسم: q1 عن الوصلة السابقة عكس عقارب الساعة والص إلى الأعلى، فالارتفاع إلى اليمين موجب. الإشارة السالبة من عهد الص السفلي المقلوب، والبكسل صفة عرض زائلة، والعدّاد يلاحق الحركة لحظة بلحظة.", en: "The readout matches the drawing: q1 runs from the previous link, counter-clockwise with y up — rising to the right is positive. The minus is the old flipped-y habit, pixels are not a unit, and the readout tracks the motion live." }
+  - id: rb-kinematics-q7
+    kind: mcq
+    prompt: { ar: "في إطار من خطوة «سلسلة الدوران»: الوصلة الثانية تشتعل وقد طُبِّق دورانها عن الأولى، والطرف يقفز إلى موقعه الجديد. أي حدٍّ أضاف هذا القفزة إلى x؟", en: "A frame from the chain-of-rotations step: the second link lights up as its rotation about the first is applied, and the tip jumps to its new spot. Which term did this jump add to x?" }
+    options:
+      - { ar: "l1·cos q1 — حدّ الوصلة الأولى وقد أُضيف حين اشتعلت", en: "l1·cos q1 — the first link's term, added when it lit up" }
+      - { ar: "l2·cos(q1+q2) — دوران الوصلة الثانية عن الأولى مضروبًا بطولها", en: "l2·cos(q1+q2) — the second link's rotation about the first, times its length" }
+      - { ar: "l3·cos(q1+q2+q3) — حدّ الوصلة الثالثة قبل تطبيق دورانها", en: "l3·cos(q1+q2+q3) — the third link's term, before its rotation is applied" }
+      - { ar: "l2 بالبكسل — الأطوال تُقاس على الشاشة", en: "l2 in pixels — lengths are measured on the screen" }
+    correctIndex: 1
+    explanation: { ar: "كل وصلة تضيف حدَّها لحظة اشتعالها: الثانية تُدار عن الأولى فتضيف l2·cos(q1+q2) — حدّ الأولى محسوب قبلها، وحدّ الثالثة ينتظر دورانها، والأطوال كلها أمتار.", en: "Each link adds its term the moment it lights up: the second rotates about the first and adds l2·cos(q1+q2) — the first term is already in, the third waits for its own rotation, and every length is in metres." }
+  - id: rb-kinematics-q8
+    kind: mcq
+    prompt: { ar: "ما الذي يُضرب بماذا لتبني الحركة الأمامية موضع الطرف في خطوة السلسلة؟", en: "In the chain step, what multiplies with what as forward kinematics builds the tip position?" }
+    options:
+      - { ar: "دوران كل مفصل × طول وصلته: R(q1)·l1 ثم R(q2)·l2 ثم R(q3)·l3", en: "Each joint's rotation × its link's length: R(q1)·l1, then R(q2)·l2, then R(q3)·l3" }
+      - { ar: "الأطوال الثلاثة تُجمع كما هي بلا دورانات", en: "The three lengths sum as they are, no rotations involved" }
+      - { ar: "الزوايا تُجمع أولًا في دوران واحد كبير × الطول الكلي", en: "The angles sum first into one big rotation × the total length" }
+      - { ar: "التحويلات تُطرح: كل وصلة تنزع دوران سابقتها", en: "The transforms subtract: each link undoes its predecessor's rotation" }
+    correctIndex: 0
+    explanation: { ar: "السلسلة تُضرب بالترتيب من القاعدة إلى الطرف. جمع الأطوال ينسى الاتجاهات، وجمع الزوايا يخطئ لأن كل زاوية تُقاس عن سابقتها لا عن الأرض — ولهذا يدخل (q1+q2) في الحدّ الثاني، والطرح يفكك الذراع لا يبنيها.", en: "The chain multiplies in order from base to tip. Summing the lengths forgets the directions; summing the angles errs because each angle runs from its predecessor, not the ground — hence (q1+q2) in the second term." }
+  - id: rb-kinematics-q9
+    kind: mcq
+    prompt: { ar: "لماذا يُعرض موضع الطرف بالأمتار من إطار القاعدة لا بالبكسل؟", en: "Why is the tool position shown in metres from the base frame rather than in pixels?" }
+    options:
+      - { ar: "لأن البكسل أدقّ من الأمتار في الرسم", en: "Because pixels are more precise than metres for drawing" }
+      - { ar: "لأن الأمتار للعرض والبكسل للحساب — كلٌّ في مكانه", en: "Because metres are for display and pixels for the math — each in its place" }
+      - { ar: "لأن إطار القاعدة يفرض وحدته الخاصة على كل نقطة", en: "Because the base frame imposes its own unit on every point" }
+      - { ar: "لأن الأمتار تربط القراءة بالذراع الحقيقية: 0.42 و0.34 و0.23 m على أي شاشة وأي تقريب", en: "Because metres tie the readout to the real arm: 0.42, 0.34, 0.23 m on any screen and any zoom" }
+    correctIndex: 3
+    explanation: { ar: "الوحدات الدولية تجعل أرقام الحركة الأمامية أرقامَ الذراع الفعلية من داتاشيتها: تُقارن بالأبعاد الميكانيكية وتدخل في حسابات أُخرى بلا تحويل. والبكسل يتبدل بتغيّر النافذة والتقريب — صفة عرض زائلة لا وحدة قياس.", en: "SI units make the FK numbers the real arm's numbers from its datasheet: comparable to the mechanical dimensions, reusable with no conversion. Pixels change with the window and zoom — a display property, never a unit." }

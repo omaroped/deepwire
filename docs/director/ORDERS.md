@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 00:54 Berlin — Order — status files, stop reports, strict review (TEAM §11–12)
+1. **Status file now.** Each chat (lead, w1, w2) fills `docs/team/status/<role>.md` in the TEAM §11 format in its next push, and updates it with every push after that.
+2. **Never stop silently.** Before ending any reply, push to `wip/<role>` and set `state:` to `stopping`, `blocked` or `waiting-for-omar`. The Director checks the chats every ~20 min, logs every stop in `docs/director/STOPS.md` and sends you back to work.
+3. **Review is strict (TEAM §12).** No placeholder scenes, no fake numbers, no desktop-only "done", no weakened tests, no work without evidence. A rejection comes back as an order here with the fix.
+4. **Ask before you simplify.** If you don't know how to build something to §5, send `kind: question` `to: director` with what you tried. You will get a concrete approach. A simple version shipped without asking will be rejected.
+5. Lead: check each claim's evidence before folding it into REPORTS.md. The Director reviews after you, and work you passed that fails his review is on both of you.
+
 ## 2026-10-25 00:48 Berlin — Order — the team is 3 chats: lead, w1, w2 (no w3)
 - z.ai runs at most 3 sandboxes at the same time, so there is no w3. The team is lead (D5), w1 (D6) and w2 (D7).
 - Lead: on BOARD.md, clear the w3 lane for D8 and mark D8 `open`. The first chat to finish its task claims D8, then the lowest free task as usual (TEAM §3).

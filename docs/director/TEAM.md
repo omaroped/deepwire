@@ -293,3 +293,46 @@ a few hundred lines, not thousands. To look something up, `git grep` the archive
 
 **Read cursor.** Each role keeps the name of the last message it has read in its claim file
 (`read-up-to: 20261025T0912Z-w2-to-lead.md`). It only reads messages after that one.
+
+---
+
+## 11. Stop reports: never stop silently
+
+Every chat keeps one file, `docs/team/status/<role>.md` (`lead.md`, `w1.md`, `w2.md`). It is
+the last thing anyone needs to know if the chat dies. Update it **with every push** and
+**always before you stop, time out, or wait for Omar**:
+
+```
+role: w1   updated: 2026-10-25T01:10Z   state: working | stopping | blocked | waiting-for-omar
+task: D6   last commit: <sha>   wip branch: wip/w1 @ <sha>
+done since last update: <one line per finished piece>
+not pushed yet: <what is only in the sandbox, or "nothing">
+next step: <the exact next thing to do>
+blocked by: <what, or "nothing">
+```
+
+Rules:
+- Before you end a reply for any reason (finished, out of time, error, waiting), push your work
+  to `wip/<role>` and set `state:` to `stopping`, `blocked` or `waiting-for-omar`. A chat that
+  stops with unpushed work and no status update is breaking the rules.
+- When you wake up or are told "Continue", read your own status file first and carry on from
+  `next step:`.
+- The Director checks the chats every ~20 minutes. A chat found idle is logged in
+  `docs/director/STOPS.md` (time, role, what it was doing, why it stopped, what the Director
+  did), then told to continue. Repeated silent stops are taken into account when the Director
+  assigns work.
+
+## 12. How the Director reviews
+
+The Director reviews every push and is strict. Expect him to reject work that:
+- weakens or skips a test, or makes a gate pass by lowering it (R7);
+- is simpler than DIRECTOR.md §5 asks (a placeholder scene, a fake number, a label that only
+  looks right at 1440);
+- has no evidence PNGs, or PNGs that do not show what the report claims;
+- copies robot drawing code instead of using the rb-kit;
+- claims "done" for something that only works on desktop.
+
+A rejection is an order in ORDERS.md with what is wrong and how to fix it. It is not a
+punishment. **If you do not know how to do something well, ask** (`kind: question`, `to:
+director`) **before** you write the simple version. The Director answers with a concrete
+approach, often with the formula, the file to copy from or the test to write.

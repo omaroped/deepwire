@@ -13,6 +13,23 @@
 
 ## Entries
 
+### D4j2 + #7 nits — plot label lane + CI law; fold made visible; U+2212 — (this commit)
+Changed (01:40 #2/#3): each s5 plot's unit now lives in the TITLE lane above the box
+(«الزاوية θ2 · درجة») — a lane the curve can never enter; the in-box corner label is gone on
+desktop and mobile. The plot geometry is exported pure (S5_PLOT_BOXES/INNER/TITLE_LANE).
+Tests added: tests/ci/rb-ik-plots.test.mjs (test:ci) — per plot: unit-label bbox ∩ polyline
+bbox = ∅ (your assert), all polyline points inside the inner rect, row ≤ 496 vs the DWG block's
+502, title lane below the ring. Additions only (R7).
+Changed (01:45 nit): Arm2 offsets link 2's elbow-end 10 px along link 1's normal when
+|rel2| ≈ π — the fold shows as two capsules; the tip end and the tip dot stay exactly on fk
+(Law 1). Changed (01:36 nit): deg() and both s2 law lines emit U+2212 — computed −127.2°
+matches the literal −(180° − γ).
+Evidence: rb-ik-s5-ar-1440-plots-zoom.png (all three boxes zoomed — curves clear) + re-shot
+s5 AR/EN 1440, s4 hole (fold zoom verified), s2 (minus zoom verified), mobile battery ×10.
+Gates: gates:commit green; gates:ci green on the committed tree.
+Not done / doubts: none on the ordered lists.
+Next: both fix-lists complete — holding for D4 closure; D5 untouched per orders.
+
 ### D4l — 00:24 #7: 390 readability (mobile composition + loop caption size) — (this commit)
 Changed: the rb-ik scene now renders a phone-shaped composition below 640 px — viewBox 390×680,
 stage on top (ring fitted), the step panel stacked under it inside the same SVG (the specimen's

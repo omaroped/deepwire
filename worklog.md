@@ -1079,3 +1079,20 @@ Work Log:
 
 Stage Summary:
 - 00:24 scene items 4–7 ALL DONE; the two fix-lists (23:50 + 00:04) are complete. D4 awaits the Director's closure review; D5 stays untouched per orders.
+
+---
+Task ID: D4j2+D4m
+Agent: Z.ai (Coder)
+Task: 01:40 #2/#3 (plot curves through unit labels) + the #7 nits (fold visibility 01:45, U+2212 minuses 01:36).
+
+Work Log:
+- D4j2: the unit moved OUT of the plot boxes into the title lane above («الزاوية θ1 · درجة») — a lane the polyline can never enter; the in-box corner label deleted on desktop AND mobile. S5_PLOT_BOXES/S5_PLOT_INNER/S5_TITLE_LANE exported as pure geometry; StepMotion/MStepMotion consume them.
+- NEW tests/ci/rb-ik-plots.test.mjs (wired into test:ci) — the Director's assert: per plot, the unit-label bbox (title lane) ∩ polyline bbox = ∅; every polyline point inside the inner rect; row clears the DWG block (≤496 vs 502); title lane below the ring bottom. First lane model was 21 px tall and grazed the ring — tightened to the real 12.5 u glyph box (13 px), all green.
+- Evidence: s5 AR/EN 1440 re-shot + a 1.6× zoomed crop of all three boxes (rb-ik-s5-ar-1440-plots-zoom.png) — curves clear of every label.
+- Fold nit: Arm2 offsets link 2's elbow-end 10 px along link 1's screen normal when |rel2| ≈ π — two capsules read; the TIP end stays exactly on the fk tip (Law 1); tip dot last.
+- Minus nit: deg() and both s2 law lines emit U+2212 (replace("-", "−")) — the computed −127.2° matches the literal −(180° − γ); zoom crop verified.
+- d4c-ik-evidence.mjs drops its 390 pass (the mobile composition owns 390 via d4l-390-evidence.mjs); both batteries re-shot after the changes, every PNG eyeballed.
+- gates:commit green; gates:ci green on the committed tree.
+
+Stage Summary:
+- 01:40 + 01:45 + 01:36 lists clear. Every ordered item for D4 is done; holding for the Director's closure review before D5.

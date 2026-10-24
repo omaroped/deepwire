@@ -23,6 +23,14 @@
      sums in metres while each link flashes on its rotation.
    - All prose comes from rb-kinematics-scene-labels.ts; the
      .tsx carries geometry + Latin math tokens only.
+   - Below 640 px (D5 phone) the composition switches to the
+     authored-at-phone STACKED layout of
+     rb-kinematics-scene-mobile.tsx — stage band on top, the
+     step's card/ledger under it — same arm, same poses, same
+     morph clock. The hook is SSR-safe (the server and the first
+     client render stay desktop; matchMedia flips after mount),
+     the accepted rb-ik pattern — the deep-link first paint is
+     the desktop stage at full opacity (T6: no ghosting).
    ============================================================ */
 
 import React, { useEffect, useRef } from "react";
@@ -34,6 +42,11 @@ import type { RbKinematicsLabels } from "./rb-kinematics-scene-labels";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import { ArmGlyph } from "./rb-kit";
 import { StepMeet, StepWhy } from "./rb-kinematics-steps";
+import {
+  MVIEW,
+  MStepMeet, MStepDof, MStepFk, MStepChain, MStepWorkspace, MStepWhy,
+} from "./rb-kinematics-scene-mobile";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import {
   ACC, AMBER, CYAN, GREEN,
   STAMP, VIEW, arcPathW, arDigits, deg, fmtM, fmtPt, fk, poseArcs, Triad,
@@ -102,6 +115,44 @@ export function RbKinematicsScene({ step, stepT = 0, labels }: GuidedSceneProps<
       default: return null;
     }
   };
+
+  /* ---------- D5 phone (390): the stacked composition ----------
+     Below 640 px the 960×540 stage shrank under the 12 px law;
+     switch to the phone-shaped layout of rb-kinematics-scene-
+     mobile. SSR-safe like the accepted rb-ik pattern (D4l): the
+     server render and the first client render are desktop, then
+     matchMedia flips — the deep link paints the desktop stage at
+     full opacity first (T6: no ghosting), never the home page. */
+  const narrow = useNarrowViewport(640);
+  const mStepContent = (s: number, liveT = 1) => {
+    switch (s) {
+      case 0: return <MStepMeet labels={L} />;
+      case 1: return <MStepDof labels={L} stepT={liveT} />;
+      case 2: return <MStepFk labels={L} stepT={liveT} />;
+      case 3: return <MStepChain labels={L} stepT={liveT} />;
+      case 4: return <MStepWorkspace labels={L} stepT={liveT} />;
+      case 5: return <MStepWhy labels={L} stepT={liveT} />;
+      default: return null;
+    }
+  };
+  if (narrow) {
+    return (
+      <Scene title={L.title} dwg="DWG RBT-07 · DOF FK" accentVar={ACC} w={390} h={680}>
+        <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
+        {/* T2 leave: the outgoing step fades across the first 200 ms */}
+        {m.active ? <g opacity={1 - clamp01m(m.u / LEAVE_END)}>{mStepContent(m.from)}</g> : null}
+        {/* T1: the persistent arm — the kit glyph on the phone view.
+            The fk step gets the kit's base + tool axis triads. */}
+        {hasArm(step) || (m.active && hasArm(m.from)) ? (
+          <g opacity={armOpacity}>
+            <ArmGlyph q={pose} links={LINKS} view={MVIEW} lang={L.lang} show={{ frames: step === 2 }} />
+          </g>
+        ) : null}
+        {/* T2 enter: the incoming step mounts after the morph settles */}
+        {!m.active ? mStepContent(step, stepT) : null}
+      </Scene>
+    );
+  }
 
   return (
     <Scene title={L.title} dwg="DWG RBT-07 · DOF FK" accentVar={ACC}>

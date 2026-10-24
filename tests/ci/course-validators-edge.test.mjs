@@ -188,6 +188,11 @@ expect("ordering without items AND matching without pairs rejected (kind-specifi
   return has(noItems, "quiz.questions[1].items") && has(noPairs, "quiz.questions[2].pairs");
 })());
 expect("2-question quiz rejected (floor 3; max dropped with §8 'at least 5' — D5)", has(validCourse({ quiz: quiz(mcq(1), ordering(2)) }), "quiz.questions: expected array of length [3, ∞]"));
+expect("6-step / 6-question package accepted (D5 bounds both ways — ORDERS 01:08)", (() => {
+  const p = validCourse({ quiz: quiz(mcq(1), ordering(2), matching(3), mcq(4), mcq(5), mcq(6)) });
+  p.concepts[0].scene = { concept: "test-concept", steps: [1, 2, 3, 4, 5, 6].map(step), loop: bilingual("حلقة", "loop") };
+  return validatePackage(p).length === 0;
+})());
 
 /* ---------- 6. scene pointer violations ---------- */
 expect("scene.concept ≠ concept id caught (the scene twin of the quiz.concept law)", (() => {

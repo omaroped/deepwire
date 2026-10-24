@@ -233,7 +233,7 @@ export function checkScene(s: unknown, conceptId: string, errs: string[]): void 
   }
   if (hasStory) str("scene.storyboard", s.storyboard, errs);
   if (hasSteps) {
-    array_("scene.steps", s.steps, 5, 5, errs);
+    array_("scene.steps", s.steps, 5, null, errs); /* ≥ 5 guided steps (D5: §5 may add steps) */
     if (Array.isArray(s.steps))
       (s.steps as unknown[]).forEach((st, i) => {
         const w = `scene.steps[${i}]`;

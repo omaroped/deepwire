@@ -13,6 +13,36 @@
 
 ## Entries
 
+### D5 — rb-kinematics rebuild (scene + loop + content + quiz + phone + tests) — 513f523..<evidence commit>
+Changed: scene migrated to the rb-kit arm (capsule links, joint badges, per-joint arcs from
+the previous link, base+tool triads) — math convention: relative q, CCW, y-up, q1∈[0,π];
+tool readout in METRES from the base frame («(٠.٤٢، ٠.٨١) م» REST, CI-pinned), U+2212 at the
+deg() boundary; NEW step 4 «الحركة الأمامية سلسلة دوران» — three transforms multiply, each
+link lights as its rotation applies, tip jumps term-by-term, 3-row partial-sum ledger in
+metres; useStepMorph T1/T2/T5 kept across the 6 steps. Loop rebuilt: 24 s, ONE joint at a
+time (3 beats, 13 keyTimes, one clock), moving joint highlighted + its arc grows (dash =
+r·|q|), truthful fk(q, LINKS_M) geometry at 205 px/m, ring 84.6 % stage width. Content:
+chain step AR-first + quiz 5→9 (2 read-the-picture, chain, units). Phone: 390×680 stacked
+composition below 640 px (readout + ledger cards under the stage; body 12.9 px), desktop
+byte-identical. Tests: tests/ci/rb-kinematics.test.mjs — 196 laws (floor mount, fk
+recomputation 0.0000 px, one-joint law, seams, SMIL string laws, screen truth 0.89 px vs
+1.04 floor, U+2212, ar/en mirror) wired into test:ci; 6-step/6-question positive control
+(ORDERS 01:08). Infra: validator bounds ≥5 steps / ≥3 quiz (both-ways tested), motion-map
+parser reads quoted emitter keys, first motionIdeas vocabulary (chain-term, sweep-arc) —
+ratchet TIGHTER (1426→1422 known, 0 new), concept-of-path anchor 6540→6636→6646 (named
+movers; w2 fixed the +10 I missed after the Director's manifest regen).
+Evidence: docs/evidence/D/D5/ — before/ (11 PNGs, old scene AR 1440+390 + loop) + 18
+after PNGs (s1–s6 AR 1440 + AR 390 + EN 1440, md5-unique AR/EN) + 9 probe shots
+(stepT=1 completed states incl. chain mid-choreography t=0.5 — the guided player does not
+auto-advance stepT on load; probe route is the deterministic clock) + loop strips 1280+390
+(8 tiles, live-angle captions prove the one-joint law).
+Gates: test:ci exit 0 (923+196 asserts); gates:commit green per commit; tsc 0.
+Not done / doubts: the guided player's stepT=0 load state means the real-route PNGs show
+early-step states; the probe t1 shots carry the completed teaching states. The quiz census
+bank (src/content/quizzes/robotics-new.ts) still carries 5 questions for this concept — the
+census bounds it 4–5; widening it is a separate hotspot change if you want the yaml set mirrored.
+Next: D8 rb-frames (lead).
+
 ### D4j2 + #7 nits — plot label lane + CI law; fold made visible; U+2212 — (this commit)
 Changed (01:40 #2/#3): each s5 plot's unit now lives in the TITLE lane above the box
 («الزاوية θ2 · درجة») — a lane the curve can never enter; the in-box corner label is gone on

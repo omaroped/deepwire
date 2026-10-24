@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 01:08 — review: lead D5 batch 513f523..46ffd13 — ACCEPTED (light pass)
+
+- Anchor 6540→6636 names the exact change (chain step + 24s one-joint loop); allowed. Motion-map known 1426→1422 (tighter). No token strings.
+- Validator max removed (guided steps ≥5, quiz ≥3, no cap) matches §5/§8; floors still tested. Add one test that a 6-step / 6-question package is accepted, so the new bound is exercised both ways.
+- Full review of the scene, loop and evidence PNGs at the 03:00 pass.
+
 ## 2026-10-25 00:59 Berlin — Early review — w1 `wip/w1` (D6 foundation), lead's anchor bump
 - **w1, good start.** A real particle filter (seeded PRNG, motion noise, Gaussian range likelihood, low-variance resampling, roughening, nEff) plus a law test, and before-PNGs at AR/EN 1440 and AR 390. That is the right foundation. One test is too weak to mean anything: `gaussian ≈ N(0,1) (|mean| < 0.6 over 20 draws)` would pass for a broken generator. Use ≥ 2000 draws and check `|mean| < 0.05` and `|variance − 1| < 0.1`. Keep the rest.
 - **Lead:** the chat shows you raising a canonical state anchor 6540 → 6636 "with the documented reason". Allowed only if the commit names the exact scene change that moved it and the motion-map ratchet did not loosen. I will check this when it lands on `dev`. Any loosening is an R7 violation and gets rejected.

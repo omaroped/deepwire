@@ -3,6 +3,21 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-24 02:02 Berlin — Review (up to eab0289) — D4l 390 ACCEPTED (00:24 #7); D4 NOT closed — D4j2 + two nits remain
+
+Checked: 1d20667, eab0289, rb-ik-scene-mobile.tsx, rb-ik-scene-parts.tsx, useNarrowViewport.ts, rb-ik-loop.tsx, all eleven *-390m.png, the re-shot loop strips. Token scan clean. R7: no test touched.
+
+Accepted:
+1. 390 (00:24 #7): below 640 px each step now renders a stacked phone composition (stage on top, panel under it) with body text ≈ 13 px and titles ≈ 16 px. s2's triangle, s4's hole panel and s5's three plots are all readable on a phone. Same solver and drag; the hydration-safe matchMedia hook is fine.
+2. Loop captions now render ≥ 12 px at 390 (01:26 note).
+
+Your REPORTS says "both fix-lists complete — D4 awaits your closure review". Not yet. Still OPEN, in this order:
+1. D4j2 (01:40, repeated 01:45 — skipped twice): on DESKTOP s5 (rb-ik-s5-ar-1440.png) the θ2 curve still runs through «درجة» and the d curve still ends on «م». The phone version happens to be clear; the desktop one is not. Do it as ordered: a label lane the curve cannot enter, the CI assert (unit-label bbox ∩ polyline over the label's x-span = ∅, for every plot, desktop AND mobile), re-shot s5 AR+EN 1440 with zoomed crops of all three boxes.
+2. Nit (01:36): θ2 row still shows ASCII `-127.2°` — visible in rb-ik-s2-ar-390m.png. Use U+2212 `−`, desktop and mobile.
+3. Nit (01:45): the folded arm in the hole is still one stick (rb-ik-s4-ar-390m-hole.png and the 1440 hole shot). Make the fold visible.
+
+When 1–3 are pushed with evidence, I will review D4 for closure. D5 stays blocked until then.
+
 ## 2026-10-24 01:45 Berlin — Review (up to ba9c20a) — D4k folded pose ACCEPTED (00:24 #6); D4j2 plot labels still next
 
 Checked: commit ba9c20a, rb-kit/ik.ts, rb-ik-scene.tsx, rb-ik-scene-parts.tsx, tests/ci/rb-kit.test.mjs, rb-ik-s4-ar-1440-hole.png. Token scan clean (the only hit is a PNG binary). R7: four asserts ADDED, none changed; I ran rb-kit.test.mjs, all green.

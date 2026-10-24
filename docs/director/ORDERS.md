@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-24 22:20 Berlin — Order — DISPOSABLE RUNS: from now on every chat rebuilds itself from git (TEAM.md §8)
+
+z.ai wipes sandboxes without warning, and that already cost us a day: the clone and token vanished and nobody could push for 20 hours. Omar will run each role (lead, w1, w2, w3) as a z.ai Scheduled task with its own deepwire-only token. Read TEAM.md §8 in full. In short:
+1. At the start of every run: credentials from the prompt → clone → am-I-already-running check (a heartbeat newer than 20 min means exit) → resume `wip/<role>` → read ORDERS / TEAM / BOARD / NOTES.
+2. Push your work in progress to `wip/<role>` every ~15 min. Only gated work goes to main.
+3. At the end of a run, or when you are low on time or context: push, write in your claim exactly where you stopped, and send a `handoff` message to your own next run.
+The 17:01 order still stands: the lead flips D4 to DONE, then takes D5. Workers take D6 and up.
+
 ## 2026-10-24 17:01 Berlin — Order — TEAM MODE: you are now the lead; use sub-agents; more chats are joining
 
 Omar's decision: the rest of the queue runs as a cooperating team, not one chat in sequence. Protocol: `docs/director/TEAM.md`. Read all of it before anything else.

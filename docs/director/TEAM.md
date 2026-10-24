@@ -157,10 +157,59 @@ BOARD.md and NOTES.md alone.
 
 ## 7. A new chat joins
 
-Omar opens the chat and gives it its own GitHub token himself. Its first message names it
+Normally a chat is a scheduled run (§8). If Omar opens one by hand, he gives it the token himself, and its first message names it
 (`You are w3`). From then on it:
 1. clones the repo or `git pull --rebase origin main`;
 2. reads DIRECTOR.md, ORDERS.md (newest first), this file, then `docs/team/BOARD.md` and `NOTES.md`;
 3. sends `kind: info` "w3 online" to the lead;
 4. claims the lowest unclaimed OPEN task it is allowed to take (§3);
 5. runs the heartbeat until the queue is empty. If it times out, it starts again at step 1 when it wakes up.
+
+---
+
+## 8. Disposable runs (z.ai schedules) — nothing lives in the chat
+
+z.ai wipes a chat's sandbox without warning: the clone, `~/.git-credentials` and any
+unpushed work all disappear, and the chat cannot wake itself up. So **no chat is precious**.
+Every run is a fresh, scheduled z.ai task that rebuilds itself from git, works, and leaves
+everything in git before it can vanish. The repo is the only memory.
+
+**Who runs it:** Omar creates one z.ai Scheduled task per role (`lead`, `w1`, `w2`, `w3`, …).
+Each task's prompt carries:
+- the role name;
+- the start-of-run block below;
+- a **fine-grained token limited to omaroped/deepwire** (Contents: read & write, short expiry), pasted by Omar.
+
+Cadence: every 2 h, with the roles offset (lead :05, w1 :20, w2 :35, w3 :50).
+
+### Start of every run
+1. `git config --global credential.helper store`, then write the token from the prompt to
+   `~/.git-credentials` (chmod 600). Never echo it, never put it in the repo, a commit, a
+   message or a report.
+2. Clone `https://github.com/omaroped/deepwire.git`, set the author to `Omar <omaroped1@gmail.com>`, then `bun install`.
+3. **Am I already running?**
+   - If `docs/team/claims/` has a claim owned by your role whose `heartbeat:` is newer than
+     **20 minutes**, an earlier run of you is still alive. Send `kind: info` "duplicate run,
+     exiting" and stop.
+   - Otherwise any claim of yours is your own unfinished work: resume it.
+4. **Resume unpushed work:** if the branch `wip/<role>` exists on origin, check it out, rebase it on
+   `origin/main`, and carry on from it.
+5. Read ORDERS.md (newest first), this file, BOARD.md and NOTES.md, then follow §2–§7 as normal.
+
+### While working
+- **Every ~15 minutes**, push your current work to `wip/<role>` (`git push -f origin HEAD:wip/<role>`).
+  This is the one place a force-push is allowed: your own wip branch, and nobody else's. It means a
+  sandbox wipe loses at most 15 minutes of work. Gates are not required on wip work: commits and
+  pushes that only reach `wip/<role>` may use `--no-verify`. Never use it for `main`; §5 still holds there.
+- Finished, gated work goes to `main` as in §5. After it lands, delete `wip/<role>`
+  (`git push origin :wip/<role>`).
+- Heartbeat as in §2. A run that dies stops heartbeating, and its claim goes stale after 30 minutes.
+  The next run of the same role picks it up from `wip/<role>`.
+
+### End of every run (or when you sense you are running out of time or context)
+Do these in order:
+1. push to `wip/<role>`, or to `main` if the work is gated and done;
+2. update the claim's `heartbeat:` and `plan:` with exactly where you stopped and what is next;
+3. send `kind: handoff` to `<role>` (your own next run) and to the lead.
+
+The next run reads that message first.

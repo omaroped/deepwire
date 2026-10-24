@@ -28,7 +28,7 @@ import {
 } from "../../src/lib/localization/particle-filter.ts";
 import {
   buildGuidedRun, buildRepeatRun, buildLoopRun,
-  isFree, ROOM_BOUNDS, LANDMARKS, N_PARTICLES, SEED, NOISE, SIGMA_SENSE, MOVE_LEG, START,
+  isFree, ROOM_BOUNDS, LANDMARKS, N_PARTICLES, SEED, NOISE, SIGMA_SENSE, MOVE_LEG, START, loopStart,
   measureRanges, poseAfter,
 } from "../../src/lib/localization/scenario.ts";
 
@@ -146,8 +146,9 @@ const L = buildLoopRun();
 strictEq("loop has 4 cycles", L.cycles.length, 4);
 strictEq("exactly one kidnap (every 4th cycle)", L.cycles.filter((c) => c.kidnapped).length, 1);
 ok("the kidnap is the LAST cycle", L.cycles[3].kidnapped === true);
-ok("the kidnap teleports back to START (seamless wrap)",
-  near(L.cycles[3].truth.x, START.x, 1e-9) && near(L.cycles[3].truth.y, START.y, 1e-9));
+const LS = loopStart();
+ok("the kidnap teleports back to the loop's first pose (seamless wrap)",
+  near(L.cycles[3].truth.x, LS.x, 1e-9) && near(L.cycles[3].truth.y, LS.y, 1e-9));
 ok("the kidnap re-spreads the cloud uniformly",
   near(L.cycles[3].before.reduce((s, p) => s + p.w, 0), 1, 1e-9)
   && L.cycles[3].before.every((p) => p.w === 1 / N_PARTICLES));
@@ -155,8 +156,8 @@ for (const [i, c] of L.cycles.entries()) {
   const err = Math.hypot(weightedEstimate(c.after).x - c.truth.x, weightedEstimate(c.after).y - c.truth.y);
   ok(`loop cycle ${i + 1} converges (error ${err.toFixed(2)} ≤ 0.7)`, err <= 0.7);
 }
-ok("loop first frame == kidnap-cycle output pose (wrap)",
-  near(L.cycles[3].truth.x, START.x, 1e-9));
+ok("loop first frame pose == the kidnap's landing (L4 seam)",
+  near(L.cycles[3].truth.x, LS.x, 1e-9) && near(L.cycles[3].truth.y, LS.y, 1e-9));
 
 /* ---------- roughen: deterministic, keeps n and weights ---------- */
 {

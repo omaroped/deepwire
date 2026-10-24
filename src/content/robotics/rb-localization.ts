@@ -19,8 +19,8 @@ export const rbLocalization: BilingualConcept = {
       "tagline": "أين أنا على الخريطة؟ الاحتمال يجيب",
       "overview": [
         "ركّبوا على روبوت صغير عدّاد خطوات ثم أرسلوه في جولة: تحصي العجلات كل دورة وتجمع الإزاحات من نقطة البداية — هذا هو قياس المسافة (Odometry). المشكلة أن كل انزلاقة صغيرة على الأرض تسرق جزءًا من العدّ، والخطأ لا يُنسى بل يُراكم: بعد عدة منعطفات يعلن الروبوت موضعًا ابتعد عن الحقيقة — هذا هو الانجراف (Drift). وحيث يتعطل الحل السهل — إشارات الأقمار (GPS) — داخل المستودعات والمباني، يبقى السؤال معلقًا: فأين أنا حقًا؟",
-        "الجواب الذكي الذي غيّر الميدان: لا تحمل جوابًا واحدًا، بل احمل اعتقادًا (Belief) — سحابة من فرضيات، كل جسيم فيها روبوت شبحي بموضع واتجاه محتملين. مع كل حركة تتبعثر السحابة وتتسع، ومع كل رصد — مسح ليدار يرى جدارًا أو معلمًا (Landmark) مميزًا — تُوزَن الجسيمات: المتوافق مع ما يراه الروبوت يثقل ويضيء، والمخالف يخفت حتى يُحذف، ثم تُجرى إعادة الاشتقاق (Resampling) فتتقلص السحابة حول الموضع الأرجح. هذا هو ترشيح الجسيمات (Particle Filter) بجملة واحدة: تكهّن واسعًا، ثم دَع العالم يصوّت.",
-        "وهكذا يصبح التموضع إيقاعًا لا نتيجة نهائية: الحركة توسّع الاعتقاد، والقياس يضيّقه، فتنبض السحابة مع كل خطوة. حين يتوه الروبوت تتسع السحابة ويحتاج جسيمات أكثر، وحين يقينه يستقر تتقلص ويقلّص العدد معه. والروبوتات الحقيقية تعيش هذا الإيقاع كل يوم — إذ لا يُسأل «أين أنا؟» مرة واحدة في البداية، بل يُطارد الجواب لحظة بلحظة مع كل دورة عجلة وكل نبضة ليدار."
+        "الجواب الذكي الذي غيّر الميدان: لا تحمل جوابًا واحدًا، بل احمل اعتقادًا (Belief) — سحابة من فرضيات، كل جسيم فيها روبوت شبحي بموضع واتجاه محتملين. في غرفتنا المدرّبة، 8 أمتار في 6 أمتار بأربع معلّمات مرقّمة قرب الزوايا، تتبعثر السحابة مع كل حركة، وعند كل رصد تُوزَن الجسيمات: من توقّع مسافات المعلم (Landmark) نفسها التي قاسها الروبوت يثقل ويضيء، ومن خالفها يخفت، ثم تُجرى إعادة الاشتقاق (Resampling) فتتقلص السحابة حول الموضع الأرجح. هذا هو ترشيح الجسيمات (Particle Filter) بجملة واحدة: تكهّن واسعًا، ثم دَع العالم يصوّت.",
+        "وهكذا يصبح التموضع إيقاعًا لا نتيجة نهائية: الحركة توسّع الاعتقاد، والقياس يضيّقه، فتنبض السحابة مع كل خطوة. في جولتنا الموجهة يهبط الخطأ من 1.5 متر إلى 0.12 متر بعد أول تصحيح، وفي الحلقة المتواصلة يُخطف الروبوت كل دورة رابعة فتعيد السحابة الانتشار من الصفر ثم تتقارب من جديد. والروبوتات الحقيقية تعيش هذا الإيقاع كل يوم — إذ لا يُسأل «أين أنا؟» مرة واحدة في البداية، بل يُطارد الجواب لحظة بلحظة مع كل دورة عجلة وكل قياس جديد."
       ],
       "analogy": {
         "title": "مطبخ العتمة",
@@ -61,7 +61,7 @@ export const rbLocalization: BilingualConcept = {
       "realWorld": [
         "روبوتات المستودعات تقرأ رموزًا مرصوفة على الأرض كل بضعة أمتار — معالم هندسية تُدخل تصحيحًا شبه مستمر بدل تخمين يتراكم",
         "على سطح المريخ لا يصل (GPS)؛ يستخدم مسبار (Perseverance) قياس مسافة بصريًا يقارن صور الكاميرا إطارًا بإطار حتى لا تخدعه عجلاته المنزلقة في الرمال",
-        "حزمة (AMCL) — التموضع التكيفي بأسلوب مونتي كارلو — هي مكون التموضع القياسي في حزمة التنقل بنظام (ROS): تعدّل عدد جسيماتها تلقائيًا حسب يقين الروبوت"
+        "حزمة (AMCL) — التموضع التكيفي بأسلوب مونتي كارلو — هي مكوّن التموضع القياسي في حزمة التنقل (nav2) بنظام (ROS 2): تدير سحابة الجسيمات بنفس الدورة التي تعلمتوها وتعدّل عدد جسيماتها تلقائيًا حسب يقين الروبوت"
       ]
     },
     "en": {
@@ -69,8 +69,8 @@ export const rbLocalization: BilingualConcept = {
       "tagline": "Where am I on the map? Probability answers",
       "overview": [
         "Fit a small robot with a step counter and send it on a tour: the wheels count every rotation and accumulate displacement from the starting point — that is odometry. The trouble is that every tiny slip on the floor steals a piece of the count, and the error is not forgotten but compounded: after a few turns the robot announces a position that has wandered from the truth — that is drift. And where the easy fix fails — satellite GPS signals — inside warehouses and buildings, the question stays open: so where am I, really?",
-        "The clever answer that changed the field: do not carry one answer — carry a belief: a cloud of hypotheses, every particle a ghost robot with a possible position and heading. With every motion the cloud scatters and widens, and with every observation — a lidar sweep seeing a wall or a distinctive landmark — the particles are weighted: the one matching what the robot sees grows heavy and bright, the mismatched ones fade until they are dropped; then resampling runs and the cloud contracts around the likeliest pose. That is the particle filter in one sentence: guess broadly, then let the world vote.",
-        "Localization thus becomes a rhythm rather than a final result: motion widens the belief, measurement narrows it, and the cloud pulses with every step. When the robot is lost the cloud swells and needs more particles; once its certainty settles it shrinks, and the count shrinks with it. Real robots live this rhythm every day — where am I? is never asked once at the start; the answer is chased moment by moment with every wheel turn and every lidar pulse."
+        "The clever answer that changed the field: do not carry one answer — carry a belief: a cloud of hypotheses, every particle a ghost robot with a possible position and heading. In our training room, 8 by 6 metres with four numbered landmarks near the corners, the cloud scatters with every motion, and at every observation the particles are weighted: whoever predicts the same landmark ranges the robot just measured grows heavy and bright, whoever contradicts them fades; then resampling runs and the cloud contracts around the likeliest pose. That is the particle filter in one sentence: guess broadly, then let the world vote.",
+        "Localization thus becomes a rhythm rather than a final result: motion widens the belief, measurement narrows it, and the cloud pulses with every step. In our guided run the error falls from 1.5 metres to 0.12 metres after the first fix, and in the endless loop the robot is kidnapped every fourth cycle so the cloud re-spreads from scratch and converges again. Real robots live this rhythm every day — where am I? is never asked once at the start; the answer is chased moment by moment with every wheel turn and every new measurement."
       ],
       "analogy": {
         "title": "The dark kitchen",
@@ -111,7 +111,7 @@ export const rbLocalization: BilingualConcept = {
       "realWorld": [
         "Warehouse robots read fiducial codes laid on the floor every few meters — engineered landmarks that feed near-continuous correction instead of compounding guesswork",
         "On Mars no GPS signal arrives; the Perseverance rover uses visual odometry, comparing camera frames one against another so its slipping wheels cannot fool it in the sand",
-        "The AMCL package — Adaptive Monte Carlo Localization — is the standard localization component of the ROS navigation stack: it resizes its particle count automatically with the robot's certainty"
+        "The AMCL package — Adaptive Monte Carlo Localization — is the standard localization component of the nav2 navigation stack in ROS 2: it runs the very cycle you just learned and resizes its particle count automatically with the robot's certainty"
       ]
     },
     "steps": {
@@ -119,69 +119,69 @@ export const rbLocalization: BilingualConcept = {
         {
           "id": "start",
           "title": "أين أنا؟",
-          "narration": "الروبوت يقف عند نقطة البداية بعلم تام: نقطة واحدة على الخريطة. أول دورة عجلة قادمة ستغير ذلك — العدّ يبدأ الآن، ومعه قصة عدم اليقين.",
-          "duration": 9
+          "narration": "غرفة 8 أمتار في 6 أمتار، وعند زواياها معلّمات مرقّمة 1 إلى 4، والروبوت واقف في مكانه الحقيقي مخفيًا خلف علامة استفهام. فوق الخريطة 200 جسيم منتشرة بانتظام، كل جسيم سهم صغير بموضع واتجاه محتملين — الاعتقاد سحابة لا نقطة: «أنا في أيٍّ من هذه، على الأرجح».",
+          "duration": 11
         },
         {
-          "id": "drift",
-          "title": "العدّ ينجح ثم ينجرف",
-          "narration": "شاهدوا المسار المنقّط: العجلات تحصي الدورات وتحسب الموضع خطوة بخطوة، لكن كل انزلاقة تسرق شيئًا من العدّ. الفجوة بين المسار المحسوب والمسار الحقيقي تتسع مع كل منعطف — هذا هو الانجراف.",
+          "id": "move",
+          "title": "الحركة تبعثر السحابة",
+          "narration": "يتقدم الروبوت 1.8 متر في قوس واحد، وكل جسيم يطبّق الحركة نفسها مضافًا إليها ضجيج صغير: عجلات تنزلق، تروس تتشابك. فتتسع السحابة وتتبعثر أكثر. خطأ شائع: أن الحركة تصحّح التقدير — لا تفعل؛ الحركة تنشر الاعتقاد فقط، والتصحيح يأتي من الرصد لا من العجلات.",
           "duration": 12
         },
         {
-          "id": "cloud",
-          "title": "الاعتقاد سحابة",
-          "narration": "بدل نقطة واحدة تتوزع على الخريطة مئات النقاط: كل جسيم فرضية كاملة عن الموضع والاتجاه. الروبوت لم يعد يقول «أنا هنا» بل «أنا في أيٍّ من هذه — على الأرجح».",
-          "duration": 12
-        },
-        {
-          "id": "correct",
-          "title": "المعلم يصوّت",
-          "narration": "مسح الليدار يرصد الجدار والمعلم: كل جسيم يُقاس بما يراه مقابل ما تعرفه الخريطة — المتوافق يضيء ويثقل، والمخالف يخفت. عند إعادة الاشتقاق تتقلص السحابة وتتطبع حول الموضع الحقيقي.",
+          "id": "sense",
+          "title": "المعالم تصوّت بالمسافات",
+          "narration": "يقيس الروبوت الحقيقي بعده عن المعلمات الأربع: المعلم 1 على بعد 2.95 متر، والمعلم 3 على بعد 5.44 متر — أربع مسافات صادقة. كل جسيم يُسأل: لو كنتَ أنت المكان، ماذا كنتَ سترى؟ من توقع هذه المسافات يثقل ويضيء، ومن خالفها يخفت حتى يكاد يختفي.",
           "duration": 13
         },
         {
-          "id": "rhythm",
-          "title": "إيقاع لا يتوقف",
-          "narration": "ثم يتحرك الروبوت من جديد فتتبعثر السحابة قليلًا، ويأتي رصد آخر فيضيّقها. حركة توسّع وقياس يضيّق — هكذا يعيش الروبوت مع عدم اليقين: لا يقضي عليه، بل يديره.",
-          "duration": 11
+          "id": "resample",
+          "title": "الثقيل يُنسخ والخفيف يُحذف",
+          "narration": "إعادة الاشتقاق تنسخ الثقيل وتحذف الخفيف، فتنكمش السحابة حول الأرجح. الرقم الصادق: الخطأ كان 1.5 متر بعد الحركة، وصار 0.12 متر أي 12 سم، و60% من الجسيمات داخل دائرة نصف قطرها 28 سم. خطأ شائع: أن التقليص يصنع معلومة جديدة — لا يصنع؛ إنه ينسخ الأرجح ويكرره، والمعرفة كلها جاءت من الرصد.",
+          "duration": 14
+        },
+        {
+          "id": "repeat",
+          "title": "الإيقاع يتقارب دورة بعد دورة",
+          "narration": "وتُعاد الدورة دورةً بعد دورة: خطوة تمتد السحابة، رصد يضيّقها، تقليص يثبّتها — منحنى الخطأ يهبط من 1.38 متر إلى 0.12 ثم يرفرف بين 0.07 و0.25، والقطع الناقص يتقلص. وفي الحلقة المتواصلة يُخطف الروبوت كل دورة رابعة فتعيد السحابة الانتشار من الصفر. حزمة (AMCL) في (nav2) بنظام (ROS 2) تدير هذا الإيقاع حرفيًا.",
+          "duration": 14
         }
       ],
       "en": [
         {
           "id": "start",
           "title": "Where am I?",
-          "narration": "The robot stands at the start in full certainty: one point on the map. The very next wheel turn will change that — the counting begins now, and with it the story of uncertainty.",
-          "duration": 9
+          "narration": "An 8 by 6 metre room with landmarks numbered 1 to 4 near its corners, and the robot stands at its true pose hidden behind a question mark. Across the map 200 particles spread uniformly, each a small heading tick with a possible pose and direction — the belief is a cloud, not a point: I am one of these, most likely.",
+          "duration": 11
         },
         {
-          "id": "drift",
-          "title": "The count works, then wanders",
-          "narration": "Watch the dotted trail: the wheels count rotations and compute position step by step, but every slip steals a piece of the count. The gap between the computed path and the true path widens with every turn — that is drift.",
+          "id": "move",
+          "title": "Motion scatters the cloud",
+          "narration": "The robot drives a single 1.8 metre arc, and every particle applies the same motion plus a pinch of noise: wheels slip, gears mesh. The cloud spreads wider. Common mistake: motion corrects the estimate — it does not; motion only spreads the belief, and correction comes from sensing, not from the wheels.",
           "duration": 12
         },
         {
-          "id": "cloud",
-          "title": "Belief as a cloud",
-          "narration": "Instead of one point, hundreds of dots spread over the map: every particle a full hypothesis about position and heading. The robot no longer says: I am here — it says: I am one of these, most likely.",
-          "duration": 12
-        },
-        {
-          "id": "correct",
-          "title": "The landmark votes",
-          "narration": "The lidar sweep observes the wall and the landmark: every particle is scored by what it would see against what the map knows — matches glow and grow heavy, mismatches fade. At resampling the cloud contracts onto the true pose.",
+          "id": "sense",
+          "title": "Landmarks vote with ranges",
+          "narration": "The true robot measures its distance to the four landmarks: landmark 1 at 2.95 metres, landmark 3 at 5.44 metres — four honest ranges. Every particle is asked: if you were the place, what would you see? Whoever predicts these ranges grows heavy and bright; whoever contradicts them fades nearly away.",
           "duration": 13
         },
         {
-          "id": "rhythm",
-          "title": "A rhythm that never stops",
-          "narration": "Then the robot moves again and the cloud scatters a little, and the next observation narrows it once more. Motion widens, measurement narrows — the robot lives with uncertainty not by ending it, but by managing it.",
-          "duration": 11
+          "id": "resample",
+          "title": "Heavy copied, light dropped",
+          "narration": "Resampling copies the heavy and drops the light, contracting the cloud onto the likeliest. The honest count: the error was 1.5 metres after the move, now 0.12 metres — 12 centimetres — with 60% of the particles inside a 28 centimetre circle. Common mistake: resampling creates new information — it creates none; it copies and repeats the likeliest, and all the knowledge came from sensing.",
+          "duration": 14
+        },
+        {
+          "id": "repeat",
+          "title": "The rhythm converges, cycle by cycle",
+          "narration": "The cycle repeats over and over: a step spreads the cloud, a reading narrows it, a resample locks it — the error plot falls from 1.38 metres to 0.12, then flutters between 0.07 and 0.25 while the ellipse shrinks. And in the endless loop the robot is kidnapped every fourth cycle, so the cloud re-spreads from scratch. The AMCL package in nav2, ROS 2, runs this rhythm literally.",
+          "duration": 14
         }
       ]
     },
     "loop": {
-      "ar": "سحابة جسيمات تتنفس فوق الخريطة: تتبعثر مع كل حركة للروبوت ثم تنكمش حول الموضع الحقيقي مع كل مسح ليدار جديد",
-      "en": "A particle cloud breathes over the map: scattering with every motion of the robot, then contracting onto the true pose with every new lidar sweep"
+      "ar": "سحابة الجسيمات تعيش الدورة كاملة إلى الأبد: كل دورة تتحرك فتتبعثر، ومسافات المعلمات تزنها فتتقارب حول الروبوت، وكل دورة رابعة يُخطف الروبوت فتعيد السحابة الانتشار من الصفر",
+      "en": "The particle cloud lives the full cycle forever: each cycle motion scatters it, the landmark ranges weigh it until it converges on the robot, and every fourth cycle the robot is kidnapped and the cloud re-spreads from scratch"
     }
   };

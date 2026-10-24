@@ -271,9 +271,16 @@ export function buildRepeatRun(): RepeatRun {
 
 /* ---------- the loop run (4 cycles, kidnap on the 4th) ----------
    Cycle 4 opens with the KIDNAP: the true robot teleports back to
-   START and the cloud re-spreads uniformly — so the loop's last
-   frame (converged at START) equals its first frame (L4), and the
-   kidnap lands INSIDE the cycle (§5). */
+   LOOP_START (the loop's first-frame pose) and the cloud re-spreads
+   uniformly — so the loop's last frame (converged at LOOP_START)
+   equals its first frame (L4), and the kidnap lands INSIDE the
+   cycle (§5). The teleport is masked by a 400 ms crossfade (L4). */
+
+/** where the loop begins and where the kidnap lands (L4 seam):
+ *  the guided run's first fix — the loop's first frame pose. */
+export function loopStart() {
+  return buildGuidedRun().truth1;
+}
 
 export interface LoopCycle {
   before: Particle[];
@@ -320,9 +327,9 @@ export function buildLoopRun(): LoopRun {
     cloud = after;
   }
 
-  /* cycle 4 — KIDNAP: teleport back to START, cloud re-spreads */
+  /* cycle 4 — KIDNAP: teleport back to the loop's first pose, cloud re-spreads */
   const kidnapped = true;
-  truth = START;
+  truth = loopStart();
   const before = initParticles(N_PARTICLES, ROOM_BOUNDS, isFree, rng);
   const moved = motionUpdate(before, legs[0], NOISE, rng, g);
   const ranges = measureRanges(truth, (SEED ^ 0x5eed) + 200);

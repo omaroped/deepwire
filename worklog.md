@@ -1096,3 +1096,30 @@ Work Log:
 
 Stage Summary:
 - 01:40 + 01:45 + 01:36 lists clear. Every ordered item for D4 is done; holding for the Director's closure review before D5.
+---
+Task ID: 6-c
+Agent: text+quiz sub-agent
+Task: rewrite rb-localization teaching text (§8) + quiz bank
+
+Work Log:
+- content.yaml: steps rewritten AR-first (ids start/move/sense/resample/repeat, durations 11–14, narrations 44–53 AR words) with real scenario numbers (room 8×6 m, 200 particles, leg 1.8 m, ranges 2.95/5.26/5.44/3.55 m, error 1.5→0.12 m, 60% within 28 cm, series 1.38→0.12→0.07–0.25, kidnap every 4th cycle); 2 خطأ شائع (move, resample); AMCL/nav2/ROS 2 real-life in repeat; overview p2–3 + realWorld AMCL item lightly retold for the room-and-landmarks story (3 paragraphs kept); loop desc rewritten for the 32 s converge-every-cycle/kidnap-every-4th loop
+- robotics-b.ts: rb-localization bank rebuilt — q1–q2 picture MCQs on frozen steps 3/4, q3 odometry-vs-sensing, q4 4-item ordering, q5 matching (Odometry/Landmark/Resampling/AMCL); explanations teach why wrongs are wrong, ≤ 240 chars/side
+- Emitters: bun scripts/emit-robotics-records.ts + bun run gen:registry — src/content/robotics/rb-localization.ts and src/generated/content/rb-localization.ts regenerated (no hand edits)
+- Verified: courses:validate, course-package-schema, quiz-engine, reading-time, quiz-census (GREEN, 218 questions total), typecheck, course-content-parity, lint — all exit 0
+
+Stage Summary:
+- Numbers cited are the ones scenario.ts actually produces (verified by running it); the brief's range list [2.98, 5.34, 5.25, 3.51] is stale — code truth is [2.95, 5.26, 5.44, 3.55]; flag to parent before scene labels freeze
+- Digit convention matched to corpus: Latin digits + dot decimals inside AR text (no Arabic-Indic anywhere in content)
+---
+Task ID: 6-b
+Agent: loop sub-agent
+Task: rebuild rb-localization ambient loop per DIRECTOR §5 + §6
+
+Work Log:
+- Generated rb-localization-loop-samples.ts (92.9 KB, 65 keyTimes = 0.5 s steps) via new scripts/d6-loop-samples.mjs — the REAL buildLoopRun() (4 seeded cycles, kidnap opens cycle 4) mapped through the kit's fitView (36.76 px/m); 48-particle subset; byte-identical across runs (ran ×2, diff clean)
+- Rewrote rb-localization-loop.tsx: room + 4 numbered beacons, two 48-dot cloud groups + two robot groups (400 ms kidnap crossfade 0.75–0.7625, coincident 400 ms wrap handback 0.9875–1), ONE 32 s clock, 4 Timed captions (one per cycle, ≥ 5.4 s full contrast each); texts rewritten ar-first (ariaTitle + 4 captions)
+- L4 seam pinned: 98/98 emitted strings have values[0]==values[64]; the kidnap resample lands on the loop's `first` cloud (measured equivalence: est(after₄)−est(first)=0.264 m, rms hop 18.6 px) — asserted in the generated header
+
+Stage Summary:
+- Verify all green: generator determinism, typecheck, scan-smil 0 findings (+law0), no-arabic-literals 23/23, rb-localization-filter (untouched), lint 0/0, gate-period/file-size/rb-ik-loop tests
+- For the parent: gate-motion-map needs --update-baseline (ambient/rb-localization +8 unmapped movers: animateTransform:2-4, animate:4, Timed#1-4 — claims impossible until the content declares motionIdeas); scan-typography shows 6 pre-existing NEW findings from concurrent 6-a scene files, none from 6-b

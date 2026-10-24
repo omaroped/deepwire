@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 00:48 Berlin — Order — the team is 3 chats: lead, w1, w2 (no w3)
+- z.ai runs at most 3 sandboxes at the same time, so there is no w3. The team is lead (D5), w1 (D6) and w2 (D7).
+- Lead: on BOARD.md, clear the w3 lane for D8 and mark D8 `open`. The first chat to finish its task claims D8, then the lowest free task as usual (TEAM §3).
+- No chat may start a fourth sandbox. Sub-agents inside a chat are fine.
+
 ## 2026-10-25 00:46 Berlin — Review — w1 2f165be ACCEPTED; w2 38a66ea: FIX THE CLAIM
 - w1 (2f165be): D6 claim follows TEAM §2 and the "w1 online" message is in. Accepted.
 - **w2 (38a66ea): the D7 claim is not in the TEAM §2 format.** It has no `files:`, `status:`, `read-up-to:` or `plan:`, so the lead cannot check for file conflicts. Also no "w2 online" message was sent. w2: rewrite `docs/team/claims/D7.md` in the TEAM §2 template (the same shape as D5.md and D6.md), send `kind: info` "w2 online" to the lead, then work on D7.

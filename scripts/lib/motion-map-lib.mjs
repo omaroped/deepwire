@@ -333,7 +333,9 @@ export function scanScene(src, scenePath, fallbackBase) {
 export function parseMotionIdeas(contentPath) {
   if (!fs.existsSync(contentPath)) return { ideas: [], schemaErrors: [], exists: false };
   const src = fs.readFileSync(contentPath, "utf8");
-  const key = src.match(/motionIdeas\s*:\s*\[/);
+  /* keys arrive quoted ("motionIdeas": [) from the JSON-style emitters and
+     unquoted from hand-written yaml/ts — accept both (D5, lead). */
+  const key = src.match(/"?motionIdeas"?\s*:\s*\[/);
   if (!key) return { ideas: [], schemaErrors: [], exists: true };
   /* bracket-match the array, string-aware */
   let d = 1;
@@ -354,10 +356,10 @@ export function parseMotionIdeas(contentPath) {
   }
   const block = src.slice(key.index + key[0].length, k - 1);
   const schemaErrors = [];
-  const ids = [...block.matchAll(/\bid\s*:\s*"([a-z][a-z0-9-]*)"/g)].map((m) => m[1]);
-  const ars = [...block.matchAll(/\bar\s*:\s*"([^"]*)"/g)].map((m) => m[1]);
-  const ens = [...block.matchAll(/\ben\s*:\s*"([^"]*)"/g)].map((m) => m[1]);
-  const stepsLists = [...block.matchAll(/\bsteps\s*:\s*\[([^\]]*)\]/g)].map((m) =>
+  const ids = [...block.matchAll(/\b"?id"?\s*:\s*"([a-z][a-z0-9-]*)"/g)].map((m) => m[1]);
+  const ars = [...block.matchAll(/\b"?ar"?\s*:\s*"([^"]*)"/g)].map((m) => m[1]);
+  const ens = [...block.matchAll(/\b"?en"?\s*:\s*"([^"]*)"/g)].map((m) => m[1]);
+  const stepsLists = [...block.matchAll(/\b"?steps"?\s*:\s*\[([^\]]*)\]/g)].map((m) =>
     m[1].split(",").map((s) => s.trim()).filter(Boolean).map(Number)
   );
   if (!ids.length) schemaErrors.push(`motionIdeas declared but no parsable ids in ${path.relative(REPO, contentPath)}`);

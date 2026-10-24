@@ -17,7 +17,7 @@ export function checkRecordSteps(where: string, steps: unknown, errs: string[]):
   if (!isObj(steps)) return;
   for (const lang of ["ar", "en"] as const) {
     const arr = steps[lang];
-    array_(`${where}.${lang}`, arr, 5, 5, errs); /* exactly 5 guided steps */
+    array_(`${where}.${lang}`, arr, 5, null, errs); /* ≥ 5 guided steps (D5 adds one per §5) */
     if (!Array.isArray(arr)) continue;
     (arr as unknown[]).forEach((st, i) => {
       const w = `${where}.${lang}[${i}]`;

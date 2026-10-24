@@ -187,7 +187,7 @@ expect("ordering without items AND matching without pairs rejected (kind-specifi
   const noPairs = validCourse({ quiz: quiz(mcq(1), ordering(2), (({ pairs, ...rest }) => rest)(matching(3))) });
   return has(noItems, "quiz.questions[1].items") && has(noPairs, "quiz.questions[2].pairs");
 })());
-expect("2-question quiz rejected (floor 3; the base suite only exercises 3)", has(validCourse({ quiz: quiz(mcq(1), ordering(2)) }), "quiz.questions: expected array of length [3, 5]"));
+expect("2-question quiz rejected (floor 3; max dropped with §8 'at least 5' — D5)", has(validCourse({ quiz: quiz(mcq(1), ordering(2)) }), "quiz.questions: expected array of length [3, ∞]"));
 
 /* ---------- 6. scene pointer violations ---------- */
 expect("scene.concept ≠ concept id caught (the scene twin of the quiz.concept law)", (() => {

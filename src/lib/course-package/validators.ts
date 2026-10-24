@@ -132,7 +132,7 @@ export function checkQuiz(q: unknown, conceptId: string, errs: string[]): void {
   shape("quiz", q, ["concept", "questions"], errs);
   if (!isObj(q)) return;
   if (q.concept !== conceptId) errs.push(`quiz.concept ≠ ${conceptId}`);
-  array_("quiz.questions", q.questions, 3, 5, errs);
+  array_("quiz.questions", q.questions, 3, null, errs); /* no max — §8: "at least 5" (D5) */
   if (Array.isArray(q.questions))
     (q.questions as unknown[]).forEach((qq, i) => {
       const w = `quiz.questions[${i}]`;

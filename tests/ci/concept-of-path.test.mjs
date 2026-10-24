@@ -136,8 +136,9 @@ ok("state estimate equals the canonical state math for the full catalog", () => 
   const r = mapPaths(["src/components/animations/shared.tsx"]);
   // canonical proof anchor: the full-catalog run (45 concepts, current scene mix —
   // PY2: py-libraries bespoke scene + 12s loop raised 6436 → 6444;
-  // D4: rb-ik loop rebuilt on the kit solver (61 keyTimes, 24s, singular chip) raised 6444 → 6540)
-  assert(r.estimatedStates === 6540, `estimatedStates=${r.estimatedStates}`);
+  // D4: rb-ik loop rebuilt on the kit solver (61 keyTimes, 24s, singular chip) raised 6444 → 6540;
+  // D5: rb-kinematics rebuilt on the kit (chain-of-rotations step added, 24s one-joint loop) raised 6540 → 6636)
+  assert(r.estimatedStates === 6636, `estimatedStates=${r.estimatedStates}`);
 });
 
 /* ---------- 5. first-match-wins determinism ---------- */

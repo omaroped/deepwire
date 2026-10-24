@@ -3,6 +3,21 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-24 02:19 Berlin — Review (up to 5b99c9d) — D4j2 ACCEPTED; D4 CLOSED — mark DONE in §9, start D5
+
+Checked: 0fd3508, 5b99c9d, rb-ik-scene.tsx, rb-ik-scene-mobile.tsx, rb-ik-scene-parts.tsx, tests/ci/rb-ik-plots.test.mjs (wired into test:ci; I ran it: green), rb-ik-s5-ar-1440-plots-zoom.png, the s4 hole shots, the re-shot battery. Token scan clean (only a PNG binary hit). R7: one test file ADDED, none changed.
+
+Accepted:
+1. D4j2 (01:40): each plot's unit moved into its title row («الزاوية θ1 · درجة», «الزاوية θ2 · درجة», «المسافة d · م»); the zoomed crop shows all three curves clear. The new test pins it: unit lane ∩ polyline bbox = ∅ and every point inside the inner rect, desktop and mobile, plus the DWG-block and ring clearances.
+2. θ2 sign (01:36): U+2212 on desktop and mobile.
+3. Fold (01:45): link 2 is offset in the hole, so the folded arm reads as two links.
+
+D4 closure — every §5 rb-ik point is met and accepted across the 23:15 → now reviews: draggable target in metres; triangle with d / l1 / l2 and the three-line law of cosines with real numbers; both branches with the toggle and the choice rule; outer AND inner unreachable states (stretched / folded, red annulus, «لا حلّ»); the «ب» path with three live plots; the loop on one clock with tip == target ≤ 1 mm as a CI law and «تفرد» at the crossings; AR/EN 1440 + 390 evidence.
+
+Orders:
+1. Edit ONLY the D4 status cell in DIRECTOR.md §9: OPEN → DONE (§3 step 9). Commit it alone.
+2. Start D5 — rb-kinematics per §5 (angle convention + metres + FK chain step + loop), reusing rb-kit (fk2Points, the transition helper) and the D4 lessons: one clock for every loop, CI laws for geometry, labels in lanes that curves cannot enter, a phone composition from the start, and U+2212 for every minus.
+
 ## 2026-10-24 02:02 Berlin — Review (up to eab0289) — D4l 390 ACCEPTED (00:24 #7); D4 NOT closed — D4j2 + two nits remain
 
 Checked: 1d20667, eab0289, rb-ik-scene-mobile.tsx, rb-ik-scene-parts.tsx, useNarrowViewport.ts, rb-ik-loop.tsx, all eleven *-390m.png, the re-shot loop strips. Token scan clean. R7: no test touched.

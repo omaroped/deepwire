@@ -1,28 +1,45 @@
 /* ============================================================
-   Rb-kinematics scene labels (bilingual contract)
+   Rb-kinematics scene labels (bilingual contract) — D5 rebuild
    AR truth grounded in courses/robotics/concepts/rb-kinematics/
    content.yaml (joint chain, DOF = 3, angles in / position out,
-   workspace ring, why six joints); EN mirrors it. One key per
-   Lbl usage — the .tsx carries geometry only, zero text literals.
+   the FK chain of rotations, workspace ring, why six joints);
+   EN mirrors it. One key per Lbl usage — the .tsx carries
+   geometry and math tokens only, zero prose literals.
+
+   Step map (six steps): 0 meet · 1 dof · 2 fk · 3 chain (new) ·
+   4 workspace · 5 why. The s1..s5 Hint keys keep their historic
+   step names (s3 = fk); the inserted chain step owns chainHint.
+   Arabic keeps the technical tokens Latin (FK, x, y, sin — R6).
    ============================================================ */
 
 export interface RbKinematicsLabels {
   title: string;
-  /* step 1 — meet the chain: joints + stiff links */
+  /** the labels tree knows its own language — the formatters need it */
+  lang: "ar" | "en";
+  /** the metre unit word — coordinate readouts stay in metres */
+  unitM: string;
+  /* step 0 — meet the chain: joints + stiff links */
   s1Hint: string;
   joint: string;
   link: string;
   gripper: string;
   basePlate: string;
-  /* step 2 — count DOF: one arc per joint */
+  /* step 1 — count DOF: one arc per joint */
   s2Hint: string;
   dofCount: string;
   oneArc: string;
-  /* step 3 — angles in, position out */
+  /* step 2 — angles in, position out (the metre readout) */
   s3Hint: string;
   anglesIn: string;
   positionOut: string;
   oneAnswer: string;
+  toolXy: string;
+  toolPosM: string;
+  /* step 3 — FK is a chain of rotations (new) */
+  chainHint: string;
+  chainLedger: string;
+  chainYNote: string;
+  chainDone: string;
   /* step 4 — the workspace ring */
   s4Hint: string;
   reachRing: string;
@@ -35,6 +52,8 @@ export interface RbKinematicsLabels {
 
 export const RB_KINEMATICS_SCENE_LABELS: Record<"ar" | "en", RbKinematicsLabels> = {
   ar: {
+    lang: "ar",
+    unitM: "م",
     title: "درجات الحرية والحركة الأمامية",
     s1Hint: "من الكتف إلى اليد: وصلة صلبة، فمفصل، فوصلة، فمفصل — سلسلة واحدة",
     joint: "المفصل — هنا تولد الحركة",
@@ -48,6 +67,12 @@ export const RB_KINEMATICS_SCENE_LABELS: Record<"ar" | "en", RbKinematicsLabels>
     anglesIn: "الزوايا تدخل",
     positionOut: "الموضع يخرج",
     oneAnswer: "زوايا واحدة، وجواب واحد لا يتغير",
+    toolXy: "موضع الطرف x , y",
+    toolPosM: "من الإطار الأساسي، بالمتر",
+    chainHint: "الحركة الأمامية FK سلسلة دوران: كل مفصل يدير الوصلات التي بعده — نجمع الحدود واحدًا واحدًا حتى موضع الطرف",
+    chainLedger: "سجل الحدود — المجاميع الجارية (م)",
+    chainYNote: "y كذلك بـ sin",
+    chainDone: "ثلاثة حدود، وموضع واحد حتمي",
     s4Hint: "الطرف يتأرجح فيرسم حلقة الوصول: داخلها ممكن، وخارجها مستحيل",
     reachRing: "نطاق الوصول",
     insideReach: "داخلها: كل ما يمكن بلوغه",
@@ -56,6 +81,8 @@ export const RB_KINEMATICS_SCENE_LABELS: Record<"ar" | "en", RbKinematicsLabels>
     verdict: "ستة مفاصل تمنح موضعًا واتجاهًا معًا",
   },
   en: {
+    lang: "en",
+    unitM: "m",
     title: "DOF & Forward Kinematics",
     s1Hint: "from shoulder to hand: link, joint, link, joint — one stiff chain",
     joint: "joint — where motion is born",
@@ -69,6 +96,12 @@ export const RB_KINEMATICS_SCENE_LABELS: Record<"ar" | "en", RbKinematicsLabels>
     anglesIn: "angles go in",
     positionOut: "position comes out",
     oneAnswer: "one set of angles, one certain answer",
+    toolXy: "tool position x , y",
+    toolPosM: "from the base frame, in metres",
+    chainHint: "forward kinematics FK is a chain of rotations: each joint turns every link after it — we sum the terms one by one up to the tool position",
+    chainLedger: "the term ledger — running sums (m)",
+    chainYNote: "y likewise, with sin",
+    chainDone: "three terms, one certain position",
     s4Hint: "the swaying tip paints the reach ring: reachable inside, never outside",
     reachRing: "the workspace",
     insideReach: "inside: everything reachable",

@@ -7,6 +7,7 @@
 
 - Anchor 6540→6636 names the exact change (chain step + 24s one-joint loop); allowed. Motion-map known 1426→1422 (tighter). No token strings.
 - Validator max removed (guided steps ≥5, quiz ≥3, no cap) matches §5/§8; floors still tested. Add one test that a 6-step / 6-question package is accepted, so the new bound is exercised both ways.
+- DEFECT: the batch left tests/audit/concept-manifest.json stale (rb-kinematics steps 5→6), so pre-push failed for everyone. Director regenerated and committed it. Lead: run `bun scripts/gen-concept-manifest.ts` and commit its output whenever you change a step count.
 - Full review of the scene, loop and evidence PNGs at the 03:00 pass.
 
 ## 2026-10-25 00:59 Berlin — Early review — w1 `wip/w1` (D6 foundation), lead's anchor bump

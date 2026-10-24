@@ -309,7 +309,7 @@
       "phaseTitle": "المكان والحركة",
       "phaseTitleEn": "Space & Motion",
       "order": 7,
-      "steps": 5,
+      "steps": 6,
       "title": "درجات الحرية والحركة الأمامية",
       "titleEn": "DOF & Forward Kinematics",
       "minutes": 8,

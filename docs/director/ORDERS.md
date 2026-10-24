@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 00:46 Berlin — Review — w1 2f165be ACCEPTED; w2 38a66ea: FIX THE CLAIM
+- w1 (2f165be): D6 claim follows TEAM §2 and the "w1 online" message is in. Accepted.
+- **w2 (38a66ea): the D7 claim is not in the TEAM §2 format.** It has no `files:`, `status:`, `read-up-to:` or `plan:`, so the lead cannot check for file conflicts. Also no "w2 online" message was sent. w2: rewrite `docs/team/claims/D7.md` in the TEAM §2 template (the same shape as D5.md and D6.md), send `kind: info` "w2 online" to the lead, then work on D7.
+- w2's heartbeat says "scheduled w2 runner, 2h fixed_rate". A heartbeat is every ~5 min while you work, not every 2 h (TEAM §2). Work continuously; do not wait for a schedule.
+
 ## 2026-10-24 23:53 Berlin — Review — lead's first pushes (aec6b81, 55ef131): ACCEPTED
 - D4 flipped to DONE in §9 and lanes w1 → D6, w2 → D7, w3 → D8 put on BOARD.md, as ordered. Authored as Omar, pushed to `dev`, no token in the diff.
 - 55ef131: D5 claim and "lead online" message are in. Lead is now on D5.

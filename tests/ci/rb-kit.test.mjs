@@ -42,7 +42,7 @@ strictEq("fmtLen cm (ar, Arabic-Indic)", fmtLen(0.42, "ar"), "٤٢ سم");
 strictEq("fmtLen m (ar)", fmtLen(1.5, "ar"), "١٫٥٠ م".replace("٫", ".")); /* toFixed decimal point */
 strictEq("fmtAngle 90° (en)", fmtAngle(Math.PI / 2, "en"), "90°");
 strictEq("fmtAngle 90° (ar)", fmtAngle(Math.PI / 2, "ar"), "٩٠°");
-strictEq("fmtAngle negative (ar)", fmtAngle(-1.05, "ar"), "-٦٠°");
+strictEq("fmtAngle negative (ar)", fmtAngle(-1.05, "ar"), "−٦٠°"); /* U+2212 law (D5) */
 
 /* ---------- fk: 90° check + independent recomputation ---------- */
 {

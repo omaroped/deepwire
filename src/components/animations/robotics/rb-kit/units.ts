@@ -89,9 +89,10 @@ export function fmtLen(m: number, lang: "ar" | "en"): string {
   return abs < 1 ? fmtCm(abs * 100, lang) : fmtM(m, lang);
 }
 
-/** Angle: degrees, 0 decimals, ° sign (rad → deg at this boundary only). */
+/** Angle: degrees, 0 decimals, ° sign (rad → deg at this boundary only).
+ *  U+2212 for the minus sign (D4 law 01:36 — never an ASCII hyphen). */
 export function fmtAngle(rad: number, lang: "ar" | "en"): string {
   const deg = Math.round((rad * 180) / Math.PI);
-  const s = `${deg}°`;
+  const s = `${deg < 0 ? "−" : ""}${Math.abs(deg)}°`;
   return lang === "ar" ? arDigits(s) : s;
 }

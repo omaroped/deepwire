@@ -65,5 +65,6 @@ async function shoot(locale, vp, tag, withHoleDrag) {
 
 await shoot("ar", { width: 1440, height: 900 }, "ar-1440", true);
 await shoot("en", { width: 1440, height: 900 }, "en-1440", false);
-await shoot("ar", { width: 390, height: 844 }, "ar-390", false);
+/* the 390 pass lives in d4l-390-evidence.mjs — the D4l mobile composition
+   renders a 390×680 viewBox at phone widths, not this 960×540 stage */
 await browser.close();

@@ -95,12 +95,24 @@ export function Arm2({ pose, color, opacity = 1, ghost = false, oy, sc, ox }: { 
   const b = w2s(BASE, oy, sc, ox);
   const w1 = ghost ? 8 : 11;
   const w2 = ghost ? 5 : 8;
+  /* the fold nit (01:45, with #7): at |rel2| = π link 2 lies exactly on
+     link 1 and the student sees ONE stick. Offset link 2's elbow-end by
+     10 px along link 1's screen normal so both capsules read; the TIP end
+     stays exactly on the fk tip (Law 1 — the drawn tip never moves). */
+  const foldedNow = Math.abs(Math.abs(pose.rel2) - Math.PI) < 0.02;
+  let l2x1 = e.x, l2y1 = e.y;
+  if (foldedNow) {
+    const dx = e.x - b.x, dy = e.y - b.y;
+    const len = Math.hypot(dx, dy) || 1;
+    l2x1 = e.x + (-dy / len) * 10;
+    l2y1 = e.y + (dx / len) * 10;
+  }
   return (
     <g opacity={opacity}>
       <line x1={b.x} y1={b.y} x2={e.x} y2={e.y} stroke={color} strokeWidth={w1} strokeLinecap="round" />
       <line x1={b.x} y1={b.y} x2={e.x} y2={e.y} stroke="var(--card)" strokeWidth={w1 - 5} strokeLinecap="round" />
-      <line x1={e.x} y1={e.y} x2={t.x} y2={t.y} stroke={color} strokeWidth={w2} strokeLinecap="round" />
-      <line x1={e.x} y1={e.y} x2={t.x} y2={t.y} stroke="var(--card)" strokeWidth={w2 - 4} strokeLinecap="round" />
+      <line x1={l2x1} y1={l2y1} x2={t.x} y2={t.y} stroke={color} strokeWidth={w2} strokeLinecap="round" />
+      <line x1={l2x1} y1={l2y1} x2={t.x} y2={t.y} stroke="var(--card)" strokeWidth={w2 - 4} strokeLinecap="round" />
       <circle cx={b.x} cy={b.y} r={9} fill="var(--panel)" stroke={INK3} strokeWidth={1.8} />
       <circle cx={b.x} cy={b.y} r={3} fill={INK3} />
       <circle cx={e.x} cy={e.y} r={6} fill="var(--card)" stroke={color} strokeWidth={2.2} />
@@ -180,7 +192,9 @@ export function Readout({ x, y, label, value, color }: { x: number; y: number; l
 
 
 export const deg = (rad: number, lang: "ar" | "en"): string => {
-  const v = `${((rad * 180) / Math.PI).toFixed(1)}°`;
+  /* U+2212 everywhere (01:36 nit): the panels' literal minuses are −, the
+     computed ones must match — never mix ASCII hyphen and true minus */
+  const v = `${((rad * 180) / Math.PI).toFixed(1)}°`.replace("-", "−");
   return lang === "ar" ? arDigits(v) : v;
 };
 
@@ -261,6 +275,24 @@ export function plotPath(vals: number[], box: { x: number; y: number; w: number;
     })
     .join(" ");
 }
+
+/* ---------- the s5 plot strip — pure geometry for the CI law ----------
+   D4j2 (01:40 #2/#3): the curves ran THROUGH the in-box unit labels.
+   The unit now lives in the TITLE lane above the box («الزاوية θ1 · درجة»),
+   a lane the polyline can never enter: plotPath's points are clamped to
+   the inner rect below by construction. tests/ci/rb-ik-plots.test.mjs
+   pins the law: unit lane ∩ polyline bbox = ∅, points inside the box,
+   row clear of the DWG title block. */
+export const S5_PLOT_INNER = { padX: 12, padTop: 6, padBottom: 20 }; /* the curve's inner rect insets */
+export const S5_PLOT_BOXES = [
+  { x: 70, y: 436, w: 240, h: 56 },
+  { x: 360, y: 436, w: 240, h: 56 },
+  { x: 650, y: 436, w: 240, h: 56 },
+];
+/* the title lane: the 11–12.5 u title sits on the baseline b.y − 7, so its
+   glyph box spans roughly [b.y − 13, b.y] (ascent ≈ 0.75 em ≈ 9.5 px + 3 px
+   margin) — ABOVE the box, with the curve starting at b.y + 6 */
+export const S5_TITLE_LANE = (b: { x: number; y: number; w: number }) => ({ x: b.x, y: b.y - 13, w: b.w, h: 13 });
 
 
 export type { IkBranch, IkSolution, WorldPt };

@@ -34,6 +34,7 @@ import {
   ACC, AMBER, CYAN, DANGER, GREEN, INK3, VIOLET,
   ARM, BASE, BY, BY5, GEO, GEO_TGT, N, P0, P1, P2, P3, P4, P5, P6, S5, TRACK, TRACKED,
   Annulus, Arm2, Ltr, Readout, TargetHandle, deg, fallbackPose, fmtM, num, outwardNormal, plotPath, w2s,
+  S5_PLOT_BOXES, S5_PLOT_INNER,
   type IkSolution,
 } from "./rb-ik-scene-parts";
 import { MStepProblem, MStepGeometry, MStepTwo, MStepUnreachable, MStepMotion } from "./rb-ik-scene-mobile";
@@ -146,7 +147,7 @@ function StepGeometry({ labels: L }: { labels: RbIkLabels }) {
   const law = [
     `cos γ = (${ARM.l1}² + ${ARM.l2}² − ${GEO.d}²) / (2·${ARM.l1}·${ARM.l2}) = ${GEO.cosG.toFixed(2)}`,
     `γ = acos(${GEO.cosG.toFixed(2)}) = ${GEO.gam.toFixed(1)}°`,
-    `θ2 = −(180° − γ) = ${(-GEO.th2).toFixed(1)}° (${L.branchNote})`,
+    `θ2 = −(180° − γ) = ${(-GEO.th2).toFixed(1).replace("-", "−")}° (${L.branchNote})`,
   ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -267,14 +268,7 @@ function StepMotion({ labels: L, stepT }: { labels: RbIkLabels; stepT: number })
   const cur = TRACKED[idx];
   const w = TRACK[idx];
   const t = w2s(w, BY5, S5);
-  const boxes = [
-    /* 00:24 #5: the row lifted (y 448 → 436, h 62 → 56) so box 1's bottom
-       (492) clears the DWG title block (top = 502); the ring above was
-       trimmed to match (S5 150 → 144) so the plot labels keep their gap */
-    { x: 70, y: 436, w: 240, h: 56 },
-    { x: 360, y: 436, w: 240, h: 56 },
-    { x: 650, y: 436, w: 240, h: 56 },
-  ];
+  const boxes = S5_PLOT_BOXES; /* pure geometry shared with the CI law (D4j2) */
   const plots = [
     { vals: TRACKED.map((p) => p.th1), label: L.th1, unit: L.unitDeg, color: CYAN },
     { vals: TRACKED.map((p) => p.th2), label: L.th2, unit: L.unitDeg, color: VIOLET },
@@ -310,17 +304,18 @@ function StepMotion({ labels: L, stepT }: { labels: RbIkLabels; stepT: number })
         const lo = Math.min(0, ...p.vals);
         const hi = Math.max(0, ...p.vals);
         const span = hi - lo || 1;
-        const yOf = (v: number) => b.y + 6 + b.h - 20 - ((v - lo) / span) * (b.h - 26);
-        const dot = { x: b.x + 12 + (idx / (N - 1)) * (b.w - 24), y: yOf(p.vals[idx]) };
+        const yOf = (v: number) => b.y + S5_PLOT_INNER.padTop + b.h - S5_PLOT_INNER.padBottom - ((v - lo) / span) * (b.h - S5_PLOT_INNER.padTop - S5_PLOT_INNER.padBottom);
+        const dot = { x: b.x + S5_PLOT_INNER.padX + (idx / (N - 1)) * (b.w - 2 * S5_PLOT_INNER.padX), y: yOf(p.vals[idx]) };
         const y0 = yOf(0);
         return (
           <g key={i}>
-            <Lbl x={b.x + 2} y={b.y - 7} size={11} anchor="start" fill={p.color}>{p.label}</Lbl>
+            {/* D4j2: the unit lives in the title lane ABOVE the box — a lane
+                the curve can never enter (law pinned in rb-ik-plots.test.mjs) */}
+            <Lbl x={b.x + 2} y={b.y - 7} size={11} anchor="start" fill={p.color}>{p.label} · {p.unit}</Lbl>
             <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} />
-            <path d={plotPath(p.vals, { x: b.x + 12, y: b.y + 6, w: b.w - 24, h: b.h - 26 })} fill="none" stroke={p.color} strokeWidth={2} opacity={0.9} />
-            {/* the 0-line + the unit */}
-            <line x1={b.x + 12} y1={y0} x2={b.x + b.w - 12} y2={y0} stroke={INK3} strokeWidth={1} strokeDasharray="3 4" opacity={0.7} />
-            <Lbl x={b.x + b.w - 10} y={b.y + 18} size={10} anchor="end" fill="var(--ink-3)">{p.unit}</Lbl>
+            <path d={plotPath(p.vals, { x: b.x + S5_PLOT_INNER.padX, y: b.y + S5_PLOT_INNER.padTop, w: b.w - 2 * S5_PLOT_INNER.padX, h: b.h - S5_PLOT_INNER.padTop - S5_PLOT_INNER.padBottom })} fill="none" stroke={p.color} strokeWidth={2} opacity={0.9} />
+            {/* the 0-line */}
+            <line x1={b.x + S5_PLOT_INNER.padX} y1={y0} x2={b.x + b.w - S5_PLOT_INNER.padX} y2={y0} stroke={INK3} strokeWidth={1} strokeDasharray="3 4" opacity={0.7} />
             <circle cx={dot.x} cy={dot.y} r={3.6} fill={p.color} />
           </g>
         );

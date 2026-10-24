@@ -128,7 +128,7 @@ export function MStepGeometry({ labels: L }: { labels: RbIkLabels }) {
   const law = [
     `cos γ = (${ARM.l1}² + ${ARM.l2}² − ${GEO.d.toFixed(2)}²) / (2·${ARM.l1}·${ARM.l2}) = ${GEO.cosG.toFixed(2)}`,
     `γ = acos(${GEO.cosG.toFixed(2)}) = ${GEO.gam.toFixed(1)}°`,
-    `θ2 = −(180° − γ) = ${(-GEO.th2).toFixed(1)}° (${L.branchNote})`,
+    `θ2 = −(180° − γ) = ${(-GEO.th2).toFixed(1).replace("-", "−")}° (${L.branchNote})`,
   ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -271,11 +271,11 @@ export function MStepMotion({ labels: L, stepT }: { labels: RbIkLabels; stepT: n
         const y0 = yOf(0);
         return (
           <g key={i}>
-            <Lbl x={bx.x + 2} y={bx.y - 9} size={12.5} anchor="start" fill={p.color}>{p.label}</Lbl>
+            {/* D4j2: unit in the title lane, never inside the box */}
+            <Lbl x={bx.x + 2} y={bx.y - 9} size={12.5} anchor="start" fill={p.color}>{p.label} · {p.unit}</Lbl>
             <rect x={bx.x} y={bx.y} width={bx.w} height={bx.h} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} />
             <path d={plotPath(p.vals, { x: bx.x + 10, y: bx.y + 8, w: bx.w - 20, h: bx.h - 30 })} fill="none" stroke={p.color} strokeWidth={2} opacity={0.9} />
             <line x1={bx.x + 10} y1={y0} x2={bx.x + bx.w - 10} y2={y0} stroke={INK3} strokeWidth={1} strokeDasharray="3 4" opacity={0.7} />
-            <Lbl x={bx.x + bx.w - 8} y={bx.y + 16} size={11.5} anchor="end" fill="var(--ink-3)">{p.unit}</Lbl>
             <circle cx={dot.x} cy={dot.y} r={3.4} fill={p.color} />
           </g>
         );

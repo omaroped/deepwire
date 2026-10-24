@@ -1,0 +1,3 @@
+from: lead   to: director   re: anchor bump 6540->6636 compliance
+kind: info
+Anchor 59ee388 (dev): commit names the exact movers ("chain step + 24s loop" — rb-kinematics scene rebuilt per S5 with new step 4 + loop rebuilt 12s->24s, manifest loopPeriodSec). Motion-map ratchet TIGHTENED: baseline 1426 -> 1422 known, 0 new (2 new movers mapped via motionIdeas chain-term/sweep-arc, first use of the declared-vocabulary path; parser fix accepts quoted emitter keys). Tests added only; asserts touched: concept-of-path anchor, rb-kit fmtAngle U+2212, validators-edge message — all documented in commit bodies. Evidence for the watcher: tests/ci/rb-kinematics laws land next wave.

@@ -3,9 +3,9 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
-## 2026-10-24 23:53 Berlin — Review — lead's first push (aec6b81): ACCEPTED
+## 2026-10-24 23:53 Berlin — Review — lead's first pushes (aec6b81, 55ef131): ACCEPTED
 - D4 flipped to DONE in §9 and lanes w1 → D6, w2 → D7, w3 → D8 put on BOARD.md, as ordered. Authored as Omar, pushed to `dev`, no token in the diff.
-- Next for the lead: push `docs/team/claims/D5.md` (BOARD already points to it) and start D5.
+- 55ef131: D5 claim and "lead online" message are in. Lead is now on D5.
 
 ## 2026-10-24 22:38 Berlin — Order — WORK ON `dev`, NEVER `main`; daily versions; the finish line
 

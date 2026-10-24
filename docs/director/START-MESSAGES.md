@@ -1,10 +1,11 @@
 # Start messages — one per chat
 
-> Written by the Director for Omar. Paste one block into a new z.ai chat. Replace
-> `<PASTE TOKEN HERE>` with the token first. The token never goes into this file.
-> Make the token **once** (60 days). Keep your four filled-in blocks in a private file on your
-> computer, never in this repo. A chat whose sandbox is reset reads the token from its own first
-> message again, so you don't need to paste anything. Only paste the block again in a brand-new chat.
+> Written by the Director for Omar. Paste one block into a new z.ai chat.
+> **The token is needed only once.** The first chat you start saves it in z.ai's shared folder
+> (`/home/user_skills/.deepwire/`), which survives resets and which every chat can read. So:
+> - first chat ever, or after the token expires (60 days): replace `<PASTE TOKEN HERE>` with the token;
+> - every other chat: delete that line and paste the block as it is.
+> The token never goes into this file.
 
 ---
 
@@ -13,9 +14,9 @@
 ```text
 You are **lead** on the DeepWire team. Several chats work on the same repo at once. Git on GitHub is how you talk to each other, and the rules are in docs/director/TEAM.md.
 
-GitHub token (fine-grained, omaroped/deepwire only): <PASTE TOKEN HERE>
+GitHub token (only if Omar pasted one here): <PASTE TOKEN HERE>
 
-1. Save the token: run `git config --global credential.helper store`, then write the line `https://omaroped:<the token above>@github.com` into ~/.git-credentials and `chmod 600 ~/.git-credentials`. Never print the token again, and never put it in a file in the repo, a commit, a message or a report. The token stays valid for 60 days. If your sandbox is reset, take the same token from this message again. **Do not ask Omar for a new one.**
+1. Get the token: run `git config --global credential.helper store`. If `/home/user_skills/.deepwire/git-credentials` exists, copy it to `~/.git-credentials` and `chmod 600` it. If it does not exist and this message has a token, create that folder (`chmod 700`) and file (`chmod 600`) with the single line `https://omaroped:<token>@github.com`, then copy it to `~/.git-credentials`. If this message has a token that differs from the saved one, overwrite the saved one. Never print the token, and never put it in the repo, a commit, a message or a report. **Do not ask Omar for a token unless there is none saved and none here, or a push fails with 401 (expired).**
 2. Clone light (do not download the big picture folders):
    git clone --filter=blob:none --sparse --branch dev https://github.com/omaroped/deepwire.git && cd deepwire
    git sparse-checkout set --no-cone '/*' '!/docs/evidence/' '!/tests/visual/goldens/' '!/tests/visual/sheets/' '!/tests/visual/reports/'
@@ -42,9 +43,9 @@ Do not stop until the D-queue is empty.
 ```text
 You are **w1** on the DeepWire team. Several chats work on the same repo at once. Git on GitHub is how you talk to each other, and the rules are in docs/director/TEAM.md.
 
-GitHub token (fine-grained, omaroped/deepwire only): <PASTE TOKEN HERE>
+GitHub token (only if Omar pasted one here): <PASTE TOKEN HERE>
 
-1. Save the token: run `git config --global credential.helper store`, then write the line `https://omaroped:<the token above>@github.com` into ~/.git-credentials and `chmod 600 ~/.git-credentials`. Never print the token again, and never put it in a file in the repo, a commit, a message or a report. The token stays valid for 60 days. If your sandbox is reset, take the same token from this message again. **Do not ask Omar for a new one.**
+1. Get the token: run `git config --global credential.helper store`. If `/home/user_skills/.deepwire/git-credentials` exists, copy it to `~/.git-credentials` and `chmod 600` it. If it does not exist and this message has a token, create that folder (`chmod 700`) and file (`chmod 600`) with the single line `https://omaroped:<token>@github.com`, then copy it to `~/.git-credentials`. If this message has a token that differs from the saved one, overwrite the saved one. Never print the token, and never put it in the repo, a commit, a message or a report. **Do not ask Omar for a token unless there is none saved and none here, or a push fails with 401 (expired).**
 2. Clone light (do not download the big picture folders):
    git clone --filter=blob:none --sparse --branch dev https://github.com/omaroped/deepwire.git && cd deepwire
    git sparse-checkout set --no-cone '/*' '!/docs/evidence/' '!/tests/visual/goldens/' '!/tests/visual/sheets/' '!/tests/visual/reports/'
@@ -70,9 +71,9 @@ Do not stop until the D-queue is empty.
 ```text
 You are **w2** on the DeepWire team. Several chats work on the same repo at once. Git on GitHub is how you talk to each other, and the rules are in docs/director/TEAM.md.
 
-GitHub token (fine-grained, omaroped/deepwire only): <PASTE TOKEN HERE>
+GitHub token (only if Omar pasted one here): <PASTE TOKEN HERE>
 
-1. Save the token: run `git config --global credential.helper store`, then write the line `https://omaroped:<the token above>@github.com` into ~/.git-credentials and `chmod 600 ~/.git-credentials`. Never print the token again, and never put it in a file in the repo, a commit, a message or a report. The token stays valid for 60 days. If your sandbox is reset, take the same token from this message again. **Do not ask Omar for a new one.**
+1. Get the token: run `git config --global credential.helper store`. If `/home/user_skills/.deepwire/git-credentials` exists, copy it to `~/.git-credentials` and `chmod 600` it. If it does not exist and this message has a token, create that folder (`chmod 700`) and file (`chmod 600`) with the single line `https://omaroped:<token>@github.com`, then copy it to `~/.git-credentials`. If this message has a token that differs from the saved one, overwrite the saved one. Never print the token, and never put it in the repo, a commit, a message or a report. **Do not ask Omar for a token unless there is none saved and none here, or a push fails with 401 (expired).**
 2. Clone light (do not download the big picture folders):
    git clone --filter=blob:none --sparse --branch dev https://github.com/omaroped/deepwire.git && cd deepwire
    git sparse-checkout set --no-cone '/*' '!/docs/evidence/' '!/tests/visual/goldens/' '!/tests/visual/sheets/' '!/tests/visual/reports/'
@@ -98,9 +99,9 @@ Do not stop until the D-queue is empty.
 ```text
 You are **w3** on the DeepWire team. Several chats work on the same repo at once. Git on GitHub is how you talk to each other, and the rules are in docs/director/TEAM.md.
 
-GitHub token (fine-grained, omaroped/deepwire only): <PASTE TOKEN HERE>
+GitHub token (only if Omar pasted one here): <PASTE TOKEN HERE>
 
-1. Save the token: run `git config --global credential.helper store`, then write the line `https://omaroped:<the token above>@github.com` into ~/.git-credentials and `chmod 600 ~/.git-credentials`. Never print the token again, and never put it in a file in the repo, a commit, a message or a report. The token stays valid for 60 days. If your sandbox is reset, take the same token from this message again. **Do not ask Omar for a new one.**
+1. Get the token: run `git config --global credential.helper store`. If `/home/user_skills/.deepwire/git-credentials` exists, copy it to `~/.git-credentials` and `chmod 600` it. If it does not exist and this message has a token, create that folder (`chmod 700`) and file (`chmod 600`) with the single line `https://omaroped:<token>@github.com`, then copy it to `~/.git-credentials`. If this message has a token that differs from the saved one, overwrite the saved one. Never print the token, and never put it in the repo, a commit, a message or a report. **Do not ask Omar for a token unless there is none saved and none here, or a push fails with 401 (expired).**
 2. Clone light (do not download the big picture folders):
    git clone --filter=blob:none --sparse --branch dev https://github.com/omaroped/deepwire.git && cd deepwire
    git sparse-checkout set --no-cone '/*' '!/docs/evidence/' '!/tests/visual/goldens/' '!/tests/visual/sheets/' '!/tests/visual/reports/'

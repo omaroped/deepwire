@@ -185,14 +185,32 @@ everything in git before it can vanish. The repo is the only memory.
 Each task's prompt carries:
 - the role name;
 - the start-of-run block below;
-- a **fine-grained token limited to omaroped/deepwire** (Contents: read & write, short expiry), pasted by Omar.
+- a **fine-grained token limited to omaroped/deepwire** (Contents: read & write, 60 days). Omar pastes it only
+  the first time, or when it has expired. After that every chat finds it in the shared z.ai folder (step 1).
 
 Cadence: every 2 h, with the roles offset (lead :05, w1 :20, w2 :35, w3 :50).
 
 ### Start of every run
-1. `git config --global credential.helper store`, then write the token from the prompt to
-   `~/.git-credentials` (chmod 600). Never echo it, never put it in the repo, a commit, a
-   message or a report.
+1. **Token, from the shared z.ai folder.** z.ai wipes `~` and `/tmp` on a reset, but
+   `/home/user_skills/` survives and is shared by all of Omar's chats (checked 2026-10-24). The
+   token lives there once, in `/home/user_skills/.deepwire/git-credentials`:
+   ```
+   git config --global credential.helper store
+   F=/home/user_skills/.deepwire/git-credentials
+   if [ -s "$F" ]; then cp "$F" ~/.git-credentials; chmod 600 ~/.git-credentials
+   else echo "no saved token"; fi
+   ```
+   - If it says `no saved token` and your first message contains a token, save it to both places:
+     `mkdir -p /home/user_skills/.deepwire && chmod 700 /home/user_skills/.deepwire`, write the single
+     line `https://omaroped:<token>@github.com` to `$F`, `chmod 600 "$F"`, then copy `$F` to `~/.git-credentials`.
+   - If your first message contains a token **different** from the saved one (Omar made a new one),
+     overwrite `$F` with it.
+   - If there is no saved token and none in your message, or a push fails with `401` /
+     `Authentication failed` (the token expired), stop and tell Omar in one line: "DeepWire token
+     missing or expired, please paste a new one." Do not ask for anything else.
+
+   Never print the token. Never put it in the repo, a commit, a message or a report, and never
+   anywhere under `/home/user_skills/` except that one file.
 2. Clone **light**. Get the history without old file contents, and leave out the big picture folders:
    ```
    git clone --filter=blob:none --sparse --branch dev https://github.com/omaroped/deepwire.git

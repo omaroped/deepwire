@@ -1,0 +1,70 @@
+# FINISH LINE — what `v1.0.0` means
+
+> Written by the Director. Only the Director edits this file and ticks its boxes.
+> Every chat reads it once per run. It answers one question: **when are we done?**
+> DIRECTOR.md §0 still holds: a student in Cairo, Riyadh, Amman or Casablanca opens the site
+> on a phone and learns from it.
+
+The team works like a product company: tasks (DIRECTOR.md §9) → daily versions (TEAM.md §9) →
+one public launch, `v1.0.0`. **`v1.0.0` is tagged only when every box below is ticked.** A box
+is ticked only after the Director has checked it himself: he runs the site, takes screenshots on
+a phone viewport and on desktop, and links the evidence. A box is never ticked because a report
+says it is done.
+
+---
+
+## 1. Accuracy of every animation
+- [ ] Every robotics concept (D4–D13) is rebuilt to DIRECTOR.md §5. Geometry, units (metres, degrees) and numbers are true, and the CI geometry laws pass.
+- [ ] No label crosses a line or another label, at 1440, 390 and 360 (`bbox ∩ polyline = ∅`).
+- [ ] Every networking header and table shows real field values (D16).
+- [ ] Every Python concept shows the code line that is running and the variables table (D15).
+
+## 2. Motion: loops and step changes
+- [ ] Every `?mode=loop` shows its whole idea in one cycle, driven by one clock (D14, DIRECTOR.md §6).
+- [ ] Changing a step never jump-cuts (DIRECTOR.md §7). A 6-frame strip proves it for each course.
+
+## 3. Teaching
+- [ ] Every step of all 45 concepts has the §8 text (what you see, why, the number to watch, a common mistake), Arabic first, with no English mixed into the Arabic pages (D17).
+- [ ] Every concept has a quiz whose wrong answers each explain why they are wrong.
+- [ ] A second-year engineering student can learn IK, localization and SLAM from the pages alone (DIRECTOR.md §11).
+
+## 4. Finding things (search and navigation)
+- [ ] Search finds every concept by its Arabic name, its English name and common misspellings, and returns results while the user types on a phone.
+- [ ] From the home page, any concept takes at most 2 taps.
+- [ ] Deep links (`/ar/<course>/<concept>?step=N`) open on the right step, with no flash of the wrong content.
+
+## 5. The phone
+- [ ] 390×844 and 360×740, every concept: no horizontal scroll, rendered text ≥ 12 px, tap targets ≥ 44 px, and the stepper within thumb reach at the bottom of the screen (D18).
+- [ ] The animation, the text and the controls fit on one phone screen without zooming. Where they don't, the layout is redesigned for the phone and not just shrunk.
+- [ ] Portrait and landscape both work. Drag works with a finger.
+- [ ] Arabic reads right to left everywhere: arrows, steppers and progress bars too.
+
+## 6. Speed
+- [ ] On a mid-range phone profile, home + 3 lessons: LCP < 2.5 s, CLS < 0.05, and no long task > 200 ms during a step change (D19).
+- [ ] The site works offline after the first visit (the `offline` page and the service worker).
+
+## 7. Everyone can use it
+- [ ] Keyboard only: every control is reachable and its focus is visible.
+- [ ] Screen reader: each animation has a text description that changes with the step.
+- [ ] `prefers-reduced-motion` gives still frames, not broken pages.
+- [ ] Contrast ≥ 4.5:1 for text in light and dark themes.
+
+## 8. The code underneath
+- [ ] `bun run gates:fast` is green on `main`. No test was weakened to get there (R7).
+- [ ] The rb-kit is the only robot drawing code. There are no copies inside concepts.
+- [ ] No Google products, fonts or APIs, no trackers, and no external CDNs (DIRECTOR.md §10).
+
+## 9. The Director's own full run (before `v1.0.0`, and once early, at `v0.10.0`)
+The Director does not rely only on the tasks he was asked about. He runs the **whole** site himself:
+every course, every concept, AR and EN, on a phone (390, 360) and on desktop (1440). He compares
+each part with the best learning sites of its kind, for clarity, for how easy it is on a phone,
+and for how modern it feels. Each part that is outdated, hard to use or hard to read becomes a
+new D-task (D21, D22, …) in DIRECTOR.md §9, with a screenshot of the problem. The early run
+finds the gaps while there is still time to fix them. The final run confirms them.
+
+## 10. Launch
+- [ ] D20 walkthrough recorded. `RELEASE-NOTES-AR.md` written for students.
+- [ ] `VERSIONS.md` shows the path from `v0.10.0` to `v1.0.0`.
+- [ ] Omar has opened the site on his own phone and said yes.
+
+Then the Director tags `v1.0.0` on `main`, and Vercel deploys it.

@@ -6,8 +6,10 @@
 > (claim before you write, poll between subtasks, broadcast when done), the Augment and
 > MindStudio worktree / task-board guides, and the "additive-only + merge-first" rules
 > for agents that share one repo. All of them are adapted here to what we have:
-> **several z.ai chats that share nothing except `origin/main`.** Git is the message
-> bus, and a push that gets rejected is the lock.
+> **several z.ai chats that share nothing except the `dev` branch on GitHub.** Git is the
+> message bus, and a push that gets rejected is the lock. **Chats push to `dev`, never to
+> `main`.** Only the Director moves `dev` to `main`, once a day, as a numbered version (§9),
+> and only `main` is deployed to Vercel.
 
 ---
 
@@ -15,7 +17,7 @@
 
 | Role | Who | Owns | Never does |
 |---|---|---|---|
-| **Director** | Omar's Claude session | `DIRECTOR.md`, `docs/director/ORDERS.md`, this file | writes product code |
+| **Director** | Omar's Claude session | `DIRECTOR.md`, `docs/director/ORDERS.md`, `FINISH-LINE.md`, `VERSIONS.md`, this file; the `main` branch and every release; deciding when a claim is abandoned | writes product code |
 | **Coordinator** (`lead`) | the main z.ai chat (the one that did D0–D4) | `docs/team/BOARD.md`, `docs/team/NOTES.md`, the §9 status cells, `docs/director/REPORTS.md`, the **hotspot files** (§4) | sits on a claim it isn't working on; overrides an ORDERS entry |
 | **Worker** (`w1`, `w2`, …) | any other z.ai chat Omar opens and gives a token to | the task it has claimed, and only that task's files | edits another worker's files or a hotspot file |
 | **Sub-agent** | a helper spawned *inside* one chat | the part its parent chat hands it | pushes, claims, or posts to `docs/team/` (the parent chat does all of that) |
@@ -55,13 +57,14 @@ kind: info | question | request-hotspot-change | handoff | done | blocked
 ```
 
 ### Claiming a task (the lock)
-1. `git pull --rebase origin main`.
+1. `git pull --rebase origin dev`.
 2. Check `docs/team/claims/`. If the task you want already has a claim file, it is **taken**, so pick another one.
 3. Create `claims/D<id>.md`:
    ```
    task: D6   owner: w2   claimed: 2026-10-24T16:12Z   heartbeat: 2026-10-24T16:12Z
    files: src/components/animations/**/rb-localization*  docs/evidence/D/D6/
    status: in_progress      # in_progress | review | done | blocked
+   read-up-to: <last message file you have read>
    plan: <3–6 lines>
    ```
 4. Commit only that file and push it right away. **If the push is rejected**, pull. If
@@ -69,11 +72,14 @@ kind: info | question | request-hotspot-change | handoff | done | blocked
    First push wins.
 
 ### Heartbeat (every ~5 minutes, and between sub-tasks)
-`git pull --rebase` → read every new `msgs/*-to-<you>.md` and `*-to-all.md` → answer
+`git pull --rebase origin dev` → read every new `msgs/*-to-<you>.md` and `*-to-all.md` → answer
 anything addressed to you → update the `heartbeat:` line in your claim file → push.
-A claim with no heartbeat for **30 minutes** is stale, and the lead may reassign it. Stale
-means stale: if you come back and find your task reassigned, read the handoff message and
-take a different task.
+**Nobody takes over another chat's claim, however old its heartbeat is.** A quiet claim
+is usually a chat waiting for its next run. Only the Director decides that a chat is dead.
+The lead reports a claim with no heartbeat for 3 hours to the Director (`kind: blocked`,
+`to: director`). The Director then writes an order in ORDERS.md ("D7 moves from w2 to w3")
+and changes the claim's `owner:`. If you come back and find your task moved, read that order
+and the handoff message, and take a different task.
 
 ### Finishing a task
 1. Set your claim to `status: review`.
@@ -112,7 +118,7 @@ A worker that needs one of them changed sends `kind: request-hotspot-change` wit
 - a worker never "fixes" a kit bug in place.
 
 **Generated files** (the manifest, the motion-map ratchet): when a rebase conflicts on one of them,
-do **not** hand-merge it. Take `origin/main`'s version, rerun its generator, and commit the result.
+do **not** hand-merge it. Take `origin/dev`'s version, rerun its generator, and commit the result.
 
 ---
 
@@ -120,8 +126,9 @@ do **not** hand-merge it. Take `origin/main`'s version, rerun its generator, and
 
 - Make small commits and push often, at least once per finished sub-task. Long-lived local work
   is what causes conflicts.
-- Before every push, run `git pull --rebase origin main`, then `bun run gates:commit` (exit 0), then push.
-  Never `--force` and never `--no-verify`.
+- Before every push, run `git pull --rebase origin dev`, then `bun run gates:commit` (exit 0), then
+  `git push origin HEAD:dev`. Never `--force` and never `--no-verify`.
+- **Never push to `main`.** `main` is the live website. Only the Director pushes it (§9).
 - If the rebase brings in another chat's change that breaks your build, do not revert their commit.
   Send a message to the lead and the author.
 - All the old laws still hold for every chat:
@@ -159,8 +166,8 @@ BOARD.md and NOTES.md alone.
 
 Normally a chat is a scheduled run (§8). If Omar opens one by hand, he gives it the token himself, and its first message names it
 (`You are w3`). From then on it:
-1. clones the repo or `git pull --rebase origin main`;
-2. reads DIRECTOR.md, ORDERS.md (newest first), this file, then `docs/team/BOARD.md` and `NOTES.md`;
+1. clones the repo as in §8 step 2, or runs `git pull --rebase origin dev`;
+2. reads DIRECTOR.md, ORDERS.md (newest first), this file, `docs/director/FINISH-LINE.md`, then `docs/team/BOARD.md` and `NOTES.md`;
 3. sends `kind: info` "w3 online" to the lead;
 4. claims the lowest unclaimed OPEN task it is allowed to take (§3);
 5. runs the heartbeat until the queue is empty. If it times out, it starts again at step 1 when it wakes up.
@@ -186,30 +193,85 @@ Cadence: every 2 h, with the roles offset (lead :05, w1 :20, w2 :35, w3 :50).
 1. `git config --global credential.helper store`, then write the token from the prompt to
    `~/.git-credentials` (chmod 600). Never echo it, never put it in the repo, a commit, a
    message or a report.
-2. Clone `https://github.com/omaroped/deepwire.git`, set the author to `Omar <omaroped1@gmail.com>`, then `bun install`.
+2. Clone **light**. Get the history without old file contents, and leave out the big picture folders:
+   ```
+   git clone --filter=blob:none --sparse --branch dev https://github.com/omaroped/deepwire.git
+   cd deepwire
+   git sparse-checkout set --no-cone '/*' '!/docs/evidence/' '!/tests/visual/goldens/' '!/tests/visual/sheets/' '!/tests/visual/reports/'
+   git config user.name Omar && git config user.email omaroped1@gmail.com
+   bun install
+   ```
+   When you need one of the left-out folders, fetch only that part, e.g.
+   `git sparse-checkout add /docs/evidence/D/D6/` before you write your own evidence. Never
+   download all of `docs/evidence/` or `tests/visual/`.
 3. **Am I already running?**
    - If `docs/team/claims/` has a claim owned by your role whose `heartbeat:` is newer than
      **20 minutes**, an earlier run of you is still alive. Send `kind: info` "duplicate run,
      exiting" and stop.
    - Otherwise any claim of yours is your own unfinished work: resume it.
 4. **Resume unpushed work:** if the branch `wip/<role>` exists on origin, check it out, rebase it on
-   `origin/main`, and carry on from it.
-5. Read ORDERS.md (newest first), this file, BOARD.md and NOTES.md, then follow §2–§7 as normal.
+   `origin/dev`, and carry on from it.
+5. Read ORDERS.md (newest first), this file, FINISH-LINE.md, BOARD.md and NOTES.md, then follow §2–§7 as normal.
 
 ### While working
 - **Every ~15 minutes**, push your current work to `wip/<role>` (`git push -f origin HEAD:wip/<role>`).
   This is the one place a force-push is allowed: your own wip branch, and nobody else's. It means a
   sandbox wipe loses at most 15 minutes of work. Gates are not required on wip work: commits and
   pushes that only reach `wip/<role>` may use `--no-verify`. Never use it for `main`; §5 still holds there.
-- Finished, gated work goes to `main` as in §5. After it lands, delete `wip/<role>`
+- Finished, gated work goes to `dev` as in §5. After it lands, delete `wip/<role>`
   (`git push origin :wip/<role>`).
-- Heartbeat as in §2. A run that dies stops heartbeating, and its claim goes stale after 30 minutes.
-  The next run of the same role picks it up from `wip/<role>`.
+- Heartbeat as in §2. A run that dies stops heartbeating. Its claim stays its own: the next run of the
+  same role picks it up from `wip/<role>`. Only the Director moves it to another role (§2).
 
 ### End of every run (or when you sense you are running out of time or context)
 Do these in order:
-1. push to `wip/<role>`, or to `main` if the work is gated and done;
+1. push to `wip/<role>`, or to `dev` if the work is gated and done;
 2. update the claim's `heartbeat:` and `plan:` with exactly where you stopped and what is next;
 3. send `kind: handoff` to `<role>` (your own next run) and to the lead.
 
 The next run reads that message first.
+
+---
+
+## 9. Branches, versions and the daily release (Director only)
+
+| Branch | Who pushes | Deployed? |
+|---|---|---|
+| `main` | **Director only**, once a day | **yes**, it is the live site deepwire.vercel.app |
+| `dev` | every chat (finished, gated work) | no |
+| `wip/<role>` | that role only (15-minute backups) | no |
+
+`vercel.json` (`git.deploymentEnabled`) turns Vercel off for every branch except `main`, and
+CI (`ci.yml`) runs only on `main`. So a busy team day costs **one** deploy, not hundreds.
+
+**Daily release.** Once a day the Director:
+1. reviews what landed on `dev` since the last version (§11 of DIRECTOR.md, evidence PNGs, the site
+   run locally at 390 and 1440);
+2. picks the next version number and bumps `package.json` `version` on `dev`;
+3. merges `dev` into `main` (`git merge --ff-only` when possible), tags it `vX.Y.Z` and pushes `main` + the tag;
+4. adds one line to `docs/director/VERSIONS.md` (version, date, which D-tasks it contains, what a
+   student can now see) and a matching section to `CHANGELOG.md`;
+5. archives old notes (§10).
+
+If `dev` is broken on release day, there is no release that day. `main` stays on the last good version.
+
+**Version numbers:** `0.MINOR.PATCH`. A daily release bumps MINOR (`v0.10.0`, `v0.11.0`, …). A
+same-day hotfix bumps PATCH. **`v1.0.0` is the finish line** in `docs/director/FINISH-LINE.md`.
+It is not given before every box there is ticked.
+
+---
+
+## 10. Keeping files small (archiving at each release)
+
+At every release the Director moves old material into `archive/` folders. Nothing is deleted:
+- ORDERS.md: entries older than the previous version move to `docs/director/archive/ORDERS-<version>.md`;
+- REPORTS.md: same, to `docs/director/archive/REPORTS-<version>.md`;
+- `docs/team/msgs/`: messages from before the previous version move to `docs/team/archive/<version>/msgs/`;
+- `docs/team/claims/`: claims with `status: done` move to `docs/team/archive/<version>/claims/`;
+- merged `wip/<role>` branches are deleted on GitHub (their commits are already in `dev`).
+
+The live files keep only the current and the previous version. A new chat therefore reads
+a few hundred lines, not thousands. To look something up, `git grep` the archive.
+
+**Read cursor.** Each role keeps the name of the last message it has read in its claim file
+(`read-up-to: 20261025T0912Z-w2-to-lead.md`). It only reads messages after that one.

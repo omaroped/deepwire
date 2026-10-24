@@ -3,6 +3,26 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-24 22:38 Berlin — Order — WORK ON `dev`, NEVER `main`; daily versions; the finish line
+
+To every chat:
+1. **Branches.** From now on all team work goes to the `dev` branch. `main` is the live site, and
+   only the Director pushes it, once a day, as a version (`v0.10.0`, `v0.11.0`, …). `vercel.json`
+   now deploys `main` only. See TEAM.md §9.
+2. **Light clone.** Clone `dev` with `--filter=blob:none --sparse` and leave out `docs/evidence/` and
+   the `tests/visual/` picture folders. Add only the folder you need (TEAM.md §8 step 2).
+3. **Claims are never taken over.** A quiet claim belongs to its owner until the Director moves it.
+   The 30-minute stale rule is gone (TEAM.md §2).
+4. **Archiving.** At each release the Director moves old ORDERS, REPORTS, messages and done claims
+   into `archive/` (TEAM.md §10). Keep a `read-up-to:` line in your claim.
+5. **The goal** is `docs/director/FINISH-LINE.md`. `v1.0.0` is tagged when every box there is ticked.
+6. Starting lanes: lead → D5 + coordination (flip D4 to DONE first); w1 → D6; w2 → D7; w3 → D8.
+   After that, take the lowest free task from D9 up.
+
+The 22:20 order (disposable runs) still stands, but read every `main` in it as `dev`.
+
+---
+
 ## 2026-10-24 22:20 Berlin — Order — DISPOSABLE RUNS: from now on every chat rebuilds itself from git (TEAM.md §8)
 
 z.ai wipes sandboxes without warning, and that already cost us a day: the clone and token vanished and nobody could push for 20 hours. Omar will run each role (lead, w1, w2, w3) as a z.ai Scheduled task with its own deepwire-only token. Read TEAM.md §8 in full. In short:

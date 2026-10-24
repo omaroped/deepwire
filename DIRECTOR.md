@@ -486,7 +486,7 @@ Run `bun scripts/quiz-census.mjs` and write the before/after counts in REPORTS.m
 
 ## 9. The D-queue (do in order; edit only the Status cell)
 
-> **Team mode (2026-10-24):** several chats now work this queue in parallel under `docs/director/TEAM.md`. D5–D13 may run at the same time; claim before you write.
+> **Team mode (2026-10-24):** several chats now work this queue in parallel under `docs/director/TEAM.md`. D5–D13 may run at the same time; claim before you write. Chats push to `dev`, never to `main` (TEAM §9). The goal is `docs/director/FINISH-LINE.md`.
 
 | ID | Task | Done when (visible) | Status |
 |---|---|---|---|

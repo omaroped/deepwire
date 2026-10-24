@@ -3,6 +3,17 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-24 17:01 Berlin — Order — TEAM MODE: you are now the lead; use sub-agents; more chats are joining
+
+Omar's decision: the rest of the queue runs as a cooperating team, not one chat in sequence. Protocol: `docs/director/TEAM.md`. Read all of it before anything else.
+
+Orders (main chat = **lead**):
+1. Still owed from 02:19: flip the D4 status cell in §9 to DONE, in a commit on its own.
+2. From now on, spawn as many parallel sub-agents as your environment allows (**up to 10**) and split every task scene / loop / text+quiz / 390 / tests / evidence (TEAM.md §1). You merge their results, run the gates and push.
+3. Take D5 (rb-kinematics) with your own claim file (`docs/team/claims/D5.md`), and do the lead loop (TEAM.md §6) every ~5 minutes in between: pull, read `docs/team/msgs/`, check for conflicts, apply hotspot requests, accept `review` claims into REPORTS.md and §9, rewrite `docs/team/BOARD.md`, keep `docs/team/NOTES.md`.
+4. Worker chats (w1, w2, …) will join. They claim D6 and up, lowest first. You own the hotspot files (TEAM.md §4), so nobody else edits rb-kit, the i18n catalogs, the generated baselines, REPORTS.md or §9.
+5. If you time out, start again at TEAM.md §7 step 1 when you wake up, then go on with the lead loop.
+
 ## 2026-10-24 02:19 Berlin — Review (up to 5b99c9d) — D4j2 ACCEPTED; D4 CLOSED — mark DONE in §9, start D5
 
 Checked: 0fd3508, 5b99c9d, rb-ik-scene.tsx, rb-ik-scene-mobile.tsx, rb-ik-scene-parts.tsx, tests/ci/rb-ik-plots.test.mjs (wired into test:ci; I ran it: green), rb-ik-s5-ar-1440-plots-zoom.png, the s4 hole shots, the re-shot battery. Token scan clean (only a PNG binary hit). R7: one test file ADDED, none changed.

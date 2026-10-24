@@ -486,6 +486,8 @@ Run `bun scripts/quiz-census.mjs` and write the before/after counts in REPORTS.m
 
 ## 9. The D-queue (do in order; edit only the Status cell)
 
+> **Team mode (2026-10-24):** several chats now work this queue in parallel under `docs/director/TEAM.md`. D5–D13 may run at the same time; claim before you write.
+
 | ID | Task | Done when (visible) | Status |
 |---|---|---|---|
 | D0 | Read this file, `docs/director/ORDERS.md`, `LAWS.md`. Write a 10-line plan in REPORTS.md and list any rule here you cannot follow and why. | REPORTS.md entry exists | DONE |

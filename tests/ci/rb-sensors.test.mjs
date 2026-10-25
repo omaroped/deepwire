@@ -261,4 +261,54 @@ ok(`all ${floatCount} exported floats (constants, poses, corridor segments — $
   ok(`hygiene: /drone/i → 0 matches across sensors module + rb-sensors scene/loop files [${scanned.join(", ")}]`, droneHits === 0);
 }
 
+
+/* ---------- CAMERA-CARD BBOX CLEARANCE (Director 08:03 defect 1) ----------
+   The seen-Check once sat ON the ٦٠° FOV label (only a stray ° showed
+   beside it). Law: every <Lbl> in the MCamCard source clears the
+   <Check> by ≥ 60 u centre-to-centre, and the Check bbox stays inside
+   the card rect. The geometry is parsed from the component literals —
+   the same numbers the svg renders, so drawing and law cannot drift. */
+{
+  const cardsSrc = readFileSync(join(ROOT, "src/components/animations/robotics/rb-sensors-scene-mobile-cards.tsx"), "utf8");
+  const body = cardsSrc.slice(cardsSrc.indexOf("export function MCamCard"), cardsSrc.indexOf("export function MScatterCard"));
+  const cardConst = cardsSrc.match(/const CARD = \{ x: (\d+), y: (\d+), w: (\d+), h: (\d+) \}/);
+  ok("camera card: CARD rect constants found", !!cardConst);
+  if (cardConst) {
+    const CARD_CX = Number(cardConst[1]) + Number(cardConst[3]) / 2;
+    const resolve = (expr) => {
+      const v = String(expr).trim();
+      if (v === "CARD_CX") return CARD_CX;
+      const m = v.match(/^CARD_CX \+ (\d+)$/);
+      if (m) return CARD_CX + Number(m[1]);
+      const m2 = v.match(/^CARD_CX - (\d+)$/);
+      if (m2) return CARD_CX - Number(m2[1]);
+      return Number(v);
+    };
+    const lblRe = /<Lbl x=\{([^}]+)\} y=\{([^}]+)\} size=\{([\d.]+)\}/g;
+    const checkRe = /<Check x=\{([^}]+)\} y=\{([^}]+)\} size=\{([\d.]+)\}/;
+    const cm = body.match(checkRe);
+    ok("camera card: exactly one seen-Check with literal geometry", !!cm);
+    if (cm) {
+      const chk = { x: resolve(cm[1]), y: resolve(cm[2]), half: Number(cm[3]) / 2 };
+      const card = { x: Number(cardConst[1]), y: Number(cardConst[2]), w: Number(cardConst[3]), h: Number(cardConst[4]) };
+      ok(`camera card: the Check bbox stays inside the card (x ${chk.x - chk.half}..${chk.x + chk.half} in ${card.x}..${card.x + card.w}, y ${chk.y - chk.half}..${chk.y + chk.half} in ${card.y}..${card.y + card.h})`,
+        chk.x - chk.half >= card.x && chk.x + chk.half <= card.x + card.w &&
+        chk.y - chk.half >= card.y && chk.y + chk.half <= card.y + card.h);
+      let lbls = 0;
+      let worst = Infinity;
+      let m2;
+      while ((m2 = lblRe.exec(body)) !== null) {
+        lbls++;
+        const lx = resolve(m2[1]);
+        const ly = resolve(m2[2]);
+        const half = Number(m2[3]) / 2;
+        const dist = Math.hypot(lx - chk.x, ly - chk.y) - half - chk.half;
+        if (dist < worst) worst = dist;
+      }
+      ok(`camera card: all ${lbls} labels clear the Check (worst edge gap ${worst.toFixed(0)} u ≥ 20 u ≈ 8 rendered px)`,
+        lbls >= 3 && worst >= 20);
+    }
+  }
+}
+
 process.exit(failures() === 0 ? 0 : 1);

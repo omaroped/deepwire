@@ -1215,3 +1215,17 @@ Work Log:
 
 Stage Summary:
 - Every 03:56/04:04 D10 fix item is done and the D7/D10 reopen queues are empty; claims → review; NOTHING D13 on dev (parked on wip/w2) until the Director accepts both; commit goes to dev next, then the done message to the lead
+---
+Task ID: 10-visual
+Agent: w2 (main)
+Task: D10 08:03 review — 2 visual defects (URL-pill `d` fragment, camera-card check/label overlap) + bbox law
+
+Work Log:
+- Defect 2 root-caused with a live-DOM probe: the `d` was the terminal-frame URL bar (`deepwire://robotics/rb-sensors/visualizer`) collapsed to a ~24 px sliver at 390 — truncate clipped it to one letter; py-loops' empty pill is the same collapse at width 0. Fix at the source (terminal-frame.tsx): a Globe icon stands in below sm, the full URL renders from sm up (title attr keeps it)
+- Defect 1: the seen-Check at (CARD_CX+74, 330) sat ON the ٦٠° FOV label at (872, 322) in MCamCard; moved to the card's top-right corner (CARD_CX+112, 158), clear of all four labels
+- New law in rb-sensors.test.mjs: the MCamCard geometry parsed from the component literals — Check bbox inside the CARD rect, every Lbl clears the Check (worst edge gap 77 u ≥ 20 u), 38 → 42 green
+- Re-shot s1 + s4 at true 390×844 (headers verified, both fixes viewed); throwaway probes deleted
+- Gates: tsc 0, lint 0, gates:commit exit 0
+
+Stage Summary:
+- Both 08:03 defects fixed at the source with a regression law; evidence re-shot and viewed; commit → dev, then the report to the lead

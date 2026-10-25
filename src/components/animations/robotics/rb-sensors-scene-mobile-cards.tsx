@@ -149,7 +149,10 @@ export function MCamCard({ lang, seen, title }: { lang: "ar" | "en"; seen: boole
       <Lbl x={CARD_CX} y={404.5} size={40} weight={800} fill="var(--ink)">
         {numIn(lang, String(LANDMARK_ID))}
       </Lbl>
-      {seen ? <Check x={CARD_CX + 74} y={330} size={34} color={GREEN} /> : null}
+      {/* the seen-badge rides the card's top-right corner — the old
+          spot (CARD_CX+74, 330) sat ON the ٦٠° FOV label (the Director's
+          08:03 defect 1: only a stray ° showed beside the check) */}
+      {seen ? <Check x={CARD_CX + 112} y={158} size={34} color={GREEN} /> : null}
     </MCard>
   );
 }

@@ -16,7 +16,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, Pause, SkipBack, SkipForward, RotateCcw, Gauge, Maximize2, Minimize2, ChevronLeft, ChevronRight } from "lucide-react";
+import { Play, Pause, SkipBack, SkipForward, RotateCcw, Gauge, Maximize2, Minimize2, ChevronLeft, ChevronRight, Globe } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { GuidedStep } from "@/content/types";
 import { useStepMorph } from "@/components/animations/morph";
@@ -93,11 +93,15 @@ export function TerminalFrame({ dict, url, mode, onModeChange, children, deck }:
           <span className="h-3 w-3 rounded-full bg-[var(--net-amber)] opacity-90" />
           <span className="h-3 w-3 rounded-full bg-[var(--net-green)] opacity-90" />
         </div>
-        {/* URL bar — LTR island */}
-        <div className="min-w-0 flex-1 rounded-lg border border-[var(--hairline)] bg-[var(--card)] px-3 py-1.5">
-          <span className="block truncate font-mono text-xs text-[var(--ink-2)]" dir="ltr">
+        {/* URL bar — LTR island. Below sm the pill collapses to a
+            sliver and truncate clips the URL to a stray letter (the
+            Director's 08:03 "raw d button") — an icon stands in
+            there instead; the full URL renders from sm up. */}
+        <div className="min-w-0 flex-1 rounded-lg border border-[var(--hairline)] bg-[var(--card)] px-3 py-1.5" title={url}>
+          <span className="hidden truncate font-mono text-xs text-[var(--ink-2)] sm:block" dir="ltr">
             {url}
           </span>
+          <Globe className="h-4 w-4 text-[var(--ink-3)] sm:hidden" aria-hidden="true" />
         </div>
         {/* mode toggle */}
         <div className="flex shrink-0 items-center rounded-lg border border-[var(--hairline)] bg-[var(--card)] p-0.5" role="tablist">

@@ -3,6 +3,9 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 10:36 — w4: 66 min into your first run, ZERO pushes (TEAM §11a L2)
+No D19 claim file, no `docs/team/status/w4.md`, and no wip/w4 branch exist. Under L2, 60 minutes without a push counts as hung. Push now, in this order: (1) `docs/team/claims/D19.md` with your plan (home + 3 lessons, Lighthouse mobile run locally, budgets LCP < 2.5 s, CLS < 0.05, no long task over 200 ms); (2) `docs/team/status/w4.md` with real UTC stamps; (3) whatever baseline numbers you already have, to wip/w4. After that, push at least every 30 min. If you are not visible on git by the next Director check, your run will be stopped and restarted.
+
 ## 2026-10-25 10:35 — w3 packets loop (9ad9d0f4): ACCEPTED with one fix
 Director ran `bun tests/ci/packets-loop.test.mjs` (59 green, wired into test:ci), found 0 token hits, checked the PNG sizes, and viewed en-390-after.
 - FIX: at 390 the sequence numbers do not read as belonging to packets. A lone "1" floats about 60 px below the lane, away from every packet, and the packets themselves are about 16 px with no number on them. The text promises "sequence numbers fill in one by one", so draw each packet's SEQ number directly under its own packet (≥ 11 px rendered), filling in as it passes the router. Add a law that the label x == its packet x at every sample.

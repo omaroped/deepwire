@@ -5,6 +5,10 @@
 > why it stopped · what the Director did.
 
 ---
+## 2026-10-25 13:58 Berlin · w4 · D19/D21b must-fixes (13:20 review) · second stop in 40 min
+I restarted w4 at 13:18 after its stop report. That run then died with no push at all; z.ai showed "Live stream is no longer available". The status file still says `state: stopping` from 12:18Z. I probed at 13:57 and the request went to pending (a fresh run started). **Action:** w4 must push wip/w4 within 30 min of starting and set `state: working` (L12). Its first job is still the 6 must-fixes from the 13:20 review.
+
+---
 
 - 2026-10-25 13:18 · w4 · D19 + D21b landed (aae8c36b) · state: stopping (65080dfa "stop report — all work on dev") · nudged (200), run restarted. It owes the 6 must-fixes in ORDERS 13:20
 - 2026-10-25 13:16 · lead · D18 leak fix + D21 gate reported done · state: stopping (406447d0 stop report, run end) · nudged, run restarted. It owes the D21 test that is missing from the commit (ORDERS 13:00 REJECTED) and the fileURLToPath sweep (12:52)

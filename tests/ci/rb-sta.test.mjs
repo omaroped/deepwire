@@ -263,6 +263,16 @@ ok(`the tick density rises with the loop rate (${CLOCK_ROWS.map((r) => r.ticks).
 
 /* ---------- D. LOOP RING: the cycle the ambient loop draws (L4 seam) ---------- */
 {
+  /* P1 (16:16Z): the loop's labels rendered 8.5 px at 390 (12 u on the
+     measured 0.708 shell scale). Every label is now ≥ 18 u = 12.7 px
+     rendered — the law pins the SOURCE sizes so the px ratchet holds. */
+  const loopSrc = readFileSync(join(ROOT, "src/components/animations/ambient/robotics/rb-see-think-act-loop.tsx"), "utf8");
+  const loopSizes = [...loopSrc.matchAll(/<ALbl[^>]*size=\{\s*([\d.]+)\s*\}/g)].map((m) => Number(m[1]));
+  const worst = loopSizes.length ? Math.min(...loopSizes) : 0;
+  ok(`sta loop: every ALbl size ≥ 18 u (worst ${worst}; ${loopSizes.length} labels → ≥ ${(worst * 0.708).toFixed(1)} px rendered at 390 — PRODUCT §2)`,
+    loopSizes.length >= 4 && worst >= 18);
+  ok("sta loop: the see label rides clear of the glow ring's r-24 beat (label y ≤ EYE.y − 34, bbox bottom ≤ glow top)",
+    /ALbl x=\{EYE\.x\} y=\{EYE\.y - 34\} size=\{18\}/.test(loopSrc));
   const nodes = [LOOP_NODES.see, LOOP_NODES.think, LOOP_NODES.act];
   strictEq("ring nodes pinned (see 240,76 · think 372,196 · act 108,196)",
     JSON.stringify(LOOP_NODES), JSON.stringify({ see: { x: 240, y: 76 }, think: { x: 372, y: 196 }, act: { x: 108, y: 196 } }));

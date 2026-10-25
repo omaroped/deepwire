@@ -12,6 +12,13 @@
    the drawn cycle and the laws cannot disagree. DUR 9 is
    pre-D13 legacy and stays; the module's 2.25 s rotor lap tiles
    it in exactly 4 laps (360°/rev closes at the wrap).
+   P1 (16:16Z, ORDERS 15:55 "fixes after the table"): the loop's
+   labels rendered 8.5 px at 390 (12 u on the measured 0.708
+   shell scale — 480 u → 340 px). Every ALbl is now 18 u =
+   12.7 px rendered; the see label rides 6 u higher so its bbox
+   stays clear of the glow ring's r-24 beat, the think/act
+   labels clear their bodies by ≥ 5 u, and the caption row
+   (239..261) stays disjoint from the label row (bottom 237).
    ============================================================ */
 
 import React from "react";
@@ -55,7 +62,7 @@ export function RbSeeThinkActLoop({ lang }: AmbientSceneProps) {
           <animate attributeName="opacity" values={eyeGlow.values} keyTimes={eyeGlow.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
           <animate attributeName="r" values="17;17;24;17;17" keyTimes={eyeGlow.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         </circle>
-        <ALbl x={EYE.x} y={EYE.y - 28} size={12} fill={CYAN}>
+        <ALbl x={EYE.x} y={EYE.y - 34} size={18} fill={CYAN}>
           {L.see}
         </ALbl>
       </g>
@@ -71,7 +78,7 @@ export function RbSeeThinkActLoop({ lang }: AmbientSceneProps) {
         <rect x={CHIP.x - 17} y={CHIP.y - 14} width={34} height={28} rx={6} fill="none" stroke={VIOLET} strokeWidth={1.4} opacity={0}>
           <animate attributeName="opacity" values={chipGlow.values} keyTimes={chipGlow.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         </rect>
-        <ALbl x={CHIP.x} y={CHIP.y + 32} size={12} fill={VIOLET}>
+        <ALbl x={CHIP.x} y={CHIP.y + 32} size={18} fill={VIOLET}>
           {L.think}
         </ALbl>
       </g>
@@ -99,7 +106,7 @@ export function RbSeeThinkActLoop({ lang }: AmbientSceneProps) {
         <circle cx={MOTOR.x} cy={MOTOR.y} r={16} fill="none" stroke={ACC} strokeWidth={1.4} opacity={0}>
           <animate attributeName="opacity" values={motorGlow.values} keyTimes={motorGlow.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         </circle>
-        <ALbl x={MOTOR.x} y={MOTOR.y + 32} size={12} fill={ACC}>
+        <ALbl x={MOTOR.x} y={MOTOR.y + 32} size={18} fill={ACC}>
           {L.act}
         </ALbl>
       </g>
@@ -109,7 +116,7 @@ export function RbSeeThinkActLoop({ lang }: AmbientSceneProps) {
         <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={RING} calcMode="linear" />
       </circle>
 
-      <ALbl x={240} y={252} size={12} fill="var(--ink-2)">
+      <ALbl x={240} y={252} size={18} fill="var(--ink-2)">
         {L.theLoopNever}
       </ALbl>
     </Amb>

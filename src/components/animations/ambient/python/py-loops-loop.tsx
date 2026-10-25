@@ -1,12 +1,38 @@
 "use client";
 
 /* ============================================================
-   Py-loops ambient loop (480×270, pure SMIL, 12s)
-   The bead chain: a highlight window travels along a chain of
-   five beads, one bead at a time (windowed animateMotion with discrete station holds). The item readout panel below shows
-   the CURRENT bead's value — discrete holds swapping in sync
-   (state-sync rulebook), and the output console gains one line
-   per completed bead.
+   Py-loops ambient loop (480×270, pure SMIL) — REBUILT to the
+   §6 loop standard (D14-py, Director assignment cb78676).
+
+   L6 rhythm: DUR = 24 s (stated here, inside 20–40), ONE clock —
+   every SMIL element rides the same 24 s keyTimes.
+
+   L1 one idea per cycle: ONE full for..of pass. Beginning: the
+   pointer sits on element 0 through the intro (1.2 s). Middle:
+   five contiguous stations (3.72 s each, from the pure module) —
+   arrive → the item readout shows the value → the print line
+   lands. End: the pass is done, the pointer GLIDES HOME
+   (element 4 → element 0) — the for-loop starts over.
+
+   L5 truthful motion: the schedule is computed by
+   src/lib/python/iteration.ts — the same pure module the CI law
+   (tests/ci/py-loops-loop.test.mjs) asserts against. No ad-hoc
+   times in this file; the windows ARE the iteration.
+
+   L4 seamless restart by construction: at t = 24 the pointer is
+   back on element 0 and the console has faded empty — the last
+   frame EQUALS the first frame (no jump, no crossfade needed).
+
+   L3 captions: each readout window holds 2.72 s FULL contrast
+   after its 0.2 s edge fades (floor 2.5); the bottom caption is
+   static (always full contrast).
+
+   L2 fill: the 5-bead chain spans 396/480 = 82.5 % of the stage.
+
+   prefers-reduced-motion is the Amb engine's pauseAnimations()
+   hold (shared.tsx) — a static composed frame, never a broken
+   page. Motion ideas declared in content.yaml: bead-window,
+   pointer-holds, readout-sync, output-accumulate.
    ============================================================ */
 
 import React from "react";
@@ -14,8 +40,11 @@ export { PY_LOOPS_LOOP_LABELS } from "./py-loops-loop-texts";
 import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { BEADS, PY_LOOPS_LOOP_TEXTS, PY_LOOPS_LOOP_LABELS, PY_LOOPS_LOOP_TITLES } from "./py-loops-loop-texts";
+import {
+  PY_LOOP_DUR, GLIDE_S, OUTRO_GLIDE_S, iterationStations, outroStart,
+} from "@/lib/python/iteration";
 
-const DUR = 12;
+const DUR = PY_LOOP_DUR; /* L6: 24 s, stated — the ONE clock */
 const CYAN = "var(--net-cyan)";
 const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
@@ -24,43 +53,60 @@ const CHAIN_Y = 110;
 const X0 = 70;
 const STEP = 84;
 
-/** discrete hold: fully visible exactly inside [at, until] */
-function holdAnim(at: number, until: number): { values: string; keyTimes: string } {
-  const a = Math.max(0, at);
-  const u = Math.max(a + 0.04, until);
-  const kts = sanitizeKeyTimes([0, a, Math.min(a + 0.02, u), Math.max(u - 0.02, a + 0.02), u, 1]);
-  const vals = kts.map((t) => (t <= a || t >= u ? 0 : 1));
+/** discrete hold: fully visible exactly inside [at, until] (0..1 fractions) */
+function holdAnim(atS: number, untilS: number, fade = 0.2): { values: string; keyTimes: string } {
+  const f = (t: number) => Math.min(1, Math.max(0, t / DUR));
+  const a = Math.max(0, atS);
+  const u = Math.min(DUR, Math.max(a + 2 * fade + 0.04, untilS));
+  const kts = sanitizeKeyTimes([
+    0,
+    f(a),
+    f(Math.min(a + fade, u)),
+    f(Math.max(u - fade, a + fade)),
+    f(u),
+    1,
+  ]);
+  const vals = kts.map((t) => (t <= f(a) || t >= f(u) ? 0 : 1));
   return { values: vals.join(";"), keyTimes: kts.join(";") };
 }
 
 export function PyLoopsLoop({ lang }: AmbientSceneProps) {
   const L = PY_LOOPS_LOOP_TEXTS[lang ?? "ar"];
-  /* each bead i is active during its fifth of the cycle */
-  const seg = (i: number) => ({ start: 0.04 + i * 0.185, end: 0.04 + (i + 1) * 0.185 });
-  /* the pointer rides the chain with station holds */
-  const KP = [0];
-  const KT = [0];
-  for (let i = 0; i < BEADS.length; i++) {
-    const s = seg(i).start + 0.02;
-    KP.push(i / (BEADS.length - 1), i / (BEADS.length - 1));
-    KT.push(s, seg(i).end - 0.02);
+  /* the ONE pass, from the pure module — the same numbers the CI law checks */
+  const stations = iterationStations(BEADS.length);
+  const home = outroStart(BEADS.length); /* 19.8 s — the pass ends, glide home */
+
+  /* the pointer: station holds joined by GLIDE_S travels, then the
+     restart glide home. Element i sits at path fraction i/(n-1). */
+  const maxIdx = BEADS.length - 1;
+  const kt: number[] = [0];
+  const kp: number[] = [0];
+  kt.push(stations[1].at, stations[1].at + GLIDE_S); /* hold 0, glide to 1 */
+  kp.push(0, 1 / maxIdx);
+  for (let i = 2; i <= maxIdx; i++) {
+    kt.push(stations[i].at, stations[i].at + GLIDE_S);
+    kp.push((i - 1) / maxIdx, i / maxIdx);
   }
-  KP.push(1);
-  KT.push(1);
+  kt.push(home, home + OUTRO_GLIDE_S, DUR); /* hold the last, glide home, hold */
+  kp.push(1, 0, 0);
+  const KP = kt.map((t) => t.toFixed(4)).join(";");
+  const KTF = kp.map((v) => v.toFixed(4)).join(";");
+
   return (
     <Amb title={PY_LOOPS_LOOP_TITLES[lang ?? "ar"]}>
       {/* the chain */}
       <line x1={X0 - 30} y1={CHAIN_Y} x2={X0 + (BEADS.length - 1) * STEP + 30} y2={CHAIN_Y} stroke="var(--ink-3)" strokeWidth={1.6} opacity={0.5} />
       {BEADS.map((b, i) => {
         const cx = X0 + i * STEP;
-        const active = holdAnim(seg(i).start, seg(i).end);
+        const s = stations[i];
+        const active = holdAnim(s.at + 0.1, s.until - 0.1);
         return (
           <g key={b}>
             <circle cx={cx} cy={CHAIN_Y} r={22} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.5} />
             <ALbl x={cx} y={CHAIN_Y + 1} size={12} fill="var(--ink-2)">
               {b}
             </ALbl>
-            {/* the active glow */}
+            {/* the active glow — the loop's window on the CURRENT element */}
             <circle cx={cx} cy={CHAIN_Y} r={27} fill="none" stroke={VIOLET} strokeWidth={2} opacity={0} data-motion-map="bead-glow:bead-window+pointer-holds">
               <animate attributeName="opacity" values={active.values} keyTimes={active.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
             </circle>
@@ -68,7 +114,7 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
         );
       })}
 
-      {/* the item pointer riding the chain */}
+      {/* the item pointer riding the chain — station holds + the restart glide */}
       <g data-motion-map="item-pointer:pointer-holds+bead-window">
         <path d="M -14 -34 C -9 -22 9 -22 14 -34" fill="none" stroke={VIOLET} strokeWidth={2} strokeLinecap="round" />
         <line x1={0} y1={-22} x2={0} y2={-12} stroke={VIOLET} strokeWidth={1.8} />
@@ -76,12 +122,13 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
         <ALbl x={0} y={-41} size={12} fill={VIOLET}>
           {L.item}
         </ALbl>
-        <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={`M ${X0} ${CHAIN_Y} L ${X0 + (BEADS.length - 1) * STEP} ${CHAIN_Y}`} calcMode="linear" keyPoints={KP.map((v) => v.toFixed(4)).join(";")} keyTimes={KT.map((v) => v.toFixed(4)).join(";")} />
+        <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={`M ${X0} ${CHAIN_Y} L ${X0 + (BEADS.length - 1) * STEP} ${CHAIN_Y}`} calcMode="linear" keyPoints={KP} keyTimes={KTF} />
       </g>
 
-      {/* the item readout — value swaps in sync with the pointer */}
+      {/* the item readout — value swaps in sync with the pointer hold */}
       {BEADS.map((b, i) => {
-        const h = holdAnim(seg(i).start + 0.01, seg(i).end);
+        const s = stations[i];
+        const h = holdAnim(s.readAt, s.until);
         return (
           <g key={`r${b}`} opacity={0} data-motion-map="item-readout:readout-sync+bead-window">
             <animate attributeName="opacity" values={h.values} keyTimes={h.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
@@ -92,9 +139,11 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
         );
       })}
 
-      {/* the output console — lines accumulate */}
+      {/* the output console — lines accumulate, then fade for the restart */}
       {BEADS.map((b, i) => {
-        const h = holdAnim(seg(i).end, 1);
+        const s = stations[i];
+        const fadeAt = home + 0.5 + i * 0.15; /* the restart beat clears the console */
+        const h = holdAnim(s.printAt, fadeAt + 0.4, 0.25);
         return (
           <g key={`o${b}`} opacity={0} data-motion-map="console-line:output-accumulate">
             <animate attributeName="opacity" values={h.values} keyTimes={h.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />

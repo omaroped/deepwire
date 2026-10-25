@@ -13,6 +13,16 @@
 
 ## Entries
 
+### D14-py sweep order (w1) — Director assignment cb78676
+The §6 loop standard over the 15 `ambient/python/` loops, py-loops FIRST, then
+worst-first by period: 1. py-loops (12 s, assigned) → 2. py-functions (9) →
+3. py-tuples (9) → 4. py-dicts (11) → 5. py-oop (11) → 6. py-conditions (10) →
+7. py-exceptions (10) → 8. py-files (10) → 9. py-lists (10) → 10. py-modules (10) →
+11. py-sets (10) → 12. py-types (10) → 13. py-variables (10) → 14. py-libraries (12) →
+15. py-operators (12). One commit per loop; each carries its law test wired into
+test:ci + the strip + full 390×844 shots in `docs/evidence/D/D14/py/`. The shared
+iteration clock lives in `src/lib/python/iteration.ts` (L5/L3/L4 math, CI-pinned).
+
 ### D12 + D8 reopen fixes (lead) — <evidence commit>
 D8 first (ORDERS 04:45 #1, 05:35 #3): ONE P — the loop now imports the scene's P_WORLD
 (2.90, 1.35); takeover values recomputed; a ONE-PLANT law pins the identity (same object)

@@ -6,6 +6,7 @@
 
 ---
 
+- 2026-10-25 12:15 · w4 · D19 perf (terms banner pre-paint hide, bootstrap script, Plex Arabic preloads) · LIKELY HUNG RUN: one run open since 08:30Z, the chat tail unchanged since the 11:55 check ("Add pre-paint banner hide CSS rule"), no push since 09:10Z (125 min), no wip/w4 branch, so all of the work is unpushed · Stop needs Omar's go-ahead (as with w1 10:22); asked
 - 2026-10-25 11:46 · w5 · state: stopping (1f6aa8c1 "vision+ai to review, kind:done") · run ended after reporting done while fixes were owed (vision s3/s4, rb-ai s1–s4, rb-ai.test in test:ci) · nudge accepted (stream started), run restarted; orders a51d28fe/ff236fd8 stand
 - 2026-10-25 11:15 · lead · D18 mobile sweep (360×740 pass, desktop-only audit) after the 09:51Z status · run ended silently with status still `state: working` (§11 breach; last push 09:51Z, ~23 min idle) · the Director's nudge returned 200 and restarted it; ORDERS note
 - 2026-10-25 10:22 · w1 · D11 fixes / gate fix (last chat line: checking generator line lengths, ~06:35Z) · HUNG RUN: one run open since 05:35Z for about 3.75 h, the live stream gone, the nudge refused (409 busy), no push since 07:40Z · on Omar's go-ahead the Director pressed Stop and re-sent the nudge, and a new run started at 09:22Z. Order stands (1d06b8c2): push wip + status first, then push at least every 30 min.

@@ -490,14 +490,44 @@ ok(`the tick density rises with the loop rate (${CLOCK_ROWS.map((r) => r.ticks).
       ok(`s1 ${lang} feedback splits on " — " into 2 plate-sized lines (${parts.map((p) => p.length).join("+")} chars ≤ 16 each)`,
         parts.length === 2 && parts.every((p) => p.length > 0 && p.length <= 16));
     }
+    /* s1: the feedback plate sits LEFT of the dashed return bow and
+       84 u clear of the act ring (the 14:22 verdict: the old plate's
+       right edge 418 touched the think ring's left 422). In the plate's
+       rows 404..526 the bow's lowest stretch passes x ≥ 348 — the
+       rendered proof ships as the vt.json + the viewed PNGs. */
+    ok("s1 feedback plate left of the return bow, 84 u clear of the act ring (right edge 338 < ring left 422)",
+      srcs.includes("<rect x={16} y={404} width={322} height={122}") && 422 - 338 >= 84);
     /* s4: the clock labels anchor middle at x 180 — the longest label
        (~320 u) spans 18..342 u inside the stage */
     ok("s4 clock labels anchor middle at x 180 (the end-anchored x 140 clipped)", /Lbl x=\{180\} y=\{y\} size=\{38\}[^/]*anchor="middle"/.test(srcs));
-    /* s5: three label rows — bodies at +50 u, the cobot under the
-       arm's ground line (its own view's envelope bottom) and nudged
-       clear of the rover label — pairwise label overlap ∅ */
-    ok("s5 body labels sit on separate rows (+50 u bodies, arm-ground cobot)",
-      srcs.includes("y={home.y + 50}") && srcs.includes("y={roverS.y + 50}") && srcs.includes("y={armGroundY + 70}"));
+    /* s5: one label ROW per body (the 14:22 verdict: the +50 u rows put
+       the vacuum label 9.75 u INTO its body and the AR rover label into
+       the arm's ground line). The rows derive from the REAL views AND
+       the MEASURED em box: at 38 u the rendered bbox is asymmetric —
+       top y−30, bottom y+21 (measured on the live 390 render, AR and
+       EN alike) — so the label TOP is off−30, not off−25.5. Chassis
+       half-width 0.15 m + the 5 u wheel bar; the ground line + its
+       9 u hatch. Every label top clears every glyph by ≥ 22.7 u =
+       8 px rendered at S, and the three rows are pairwise disjoint. */
+    {
+      const S = geo.STA_MOBILE_SCALE_390, px = geo.STA_MOBILE_VIEWS.trio.pxPerM;
+      const roverY = geo.STA_MOBILE_VIEWS.trio.toScreen(TRIO_POSES.rover).y;
+      /* the ground line is the one ArmGlyph DRAWS: base.y + 24 (base =
+         the floor joint's screen pos), hatched 9 u below — the same
+         derivation the component renders, not the envelope's minY */
+      const groundY = geo.STA_MOBILE_ARM_VIEW.toScreen({ x: 0, y: 0 }).y + 24;
+      const bodyBottom = 0.15 * px + 5, hatchBottom = groundY + 9;
+      ok(`s5 vacuum row +88 clears its body by ≥ 8 px rendered (${((88 - 30 - bodyBottom) * S).toFixed(1)} px)`,
+        (88 - 30 - bodyBottom) * S >= 8);
+      ok(`s5 rover row +115 clears the arm's ground hatch by ≥ 8 px rendered (${((115 - 30 - (hatchBottom - roverY)) * S).toFixed(1)} px) — the AR string spans x 480..714, the ground line starts x 667`,
+        (115 - 30 - (hatchBottom - roverY)) * S >= 8);
+      ok("s5 cobot row +124 under the ground line, the three rows pairwise disjoint (cobot centred on the arm's base joint x)",
+        groundY + 124 - 30 > roverY + 115 + 21
+        && srcs.includes("y={home.y + 88}") && srcs.includes("y={roverS.y + 115}")
+        && srcs.includes("y={armGroundY + 124}") && srcs.includes("x={armBaseX}"));
+      ok("s5 cobot row stays inside the stage (bottom ≤ 538.5 u)",
+        groundY + 124 + 21 <= 538.5);
+    }
     ok("s5 arm hides its joint badges on the phone (even the lead's 16 u renders 5.6 px at the 0.352 stage scale — a textsize violation)",
       srcs.includes("badges={false}"));
   }

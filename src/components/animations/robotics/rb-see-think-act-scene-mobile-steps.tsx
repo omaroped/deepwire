@@ -25,8 +25,14 @@
    - s4: the clock rows' labels anchor middle at x 180 — the
      longest string spans 18..342 u, inside the stage (they were
      anchored end at x 140 and clipped to "ome robot"…).
-   - s5: the three body labels sit on separate rows (bodies at
-     +50 u, the cobot under its envelope) — pairwise ∅.
+   - s5: the three body labels sit on separate rows — one row per
+     body, every bbox ≥ 8 px clear of every glyph (the 14:22
+     verdict: +50 u rows sat on the bodies and the AR rover label
+     ran into the arm's ground line) — pairwise ∅.
+   - s1 (14:22 verdict): the feedback plate moved LEFT of the dashed
+     return bow (rows 404..526, right edge 338 — the bow's lowest
+     stretch passes x ≥ 348 there; the act ring's left 422 is 84 u
+     away), so it can no longer touch a node ring.
    Every number comes from src/lib/sta/sta.ts; the metre worlds
    stay metre through fitView derivations (the d13 law).
    ============================================================ */
@@ -89,6 +95,8 @@ const M_ARM_VIEW = (() => {
   const s = M_TRIO_VIEW.toScreen(ARM_SPOT);
   return makeView({ x: s.x - cx * px, y: s.y + cy * px }, px);
 })();
+/* law-facing: the arm's own view — the s5 label rows derive from it */
+export const STA_MOBILE_ARM_VIEW = M_ARM_VIEW;
 
 /* the vertical cycle: the desktop triangle laid onto one centreline —
    see (top) → think (middle) → act (bottom); the module's EYE/THINK/
@@ -150,12 +158,15 @@ export function MStepPure({ labels: L }: MStepProps<RbSeeThinkActLabels>) {
         <path d={`M ${NODE_X - 40} ${NODE_YS.act} C 150 ${NODE_YS.act - 40}, 150 ${NODE_YS.see + 40}, ${NODE_X - 40} ${NODE_YS.see + 10}`}
           fill="none" stroke={INK3} strokeWidth={3.5} strokeDasharray="10 9" strokeLinecap="round" />
         <polygon points={`${NODE_X - 44},${NODE_YS.see + 6} ${NODE_X - 62},${NODE_YS.see + 18} ${NODE_X - 56},${NODE_YS.see - 2}`} fill={INK3} />
-        {/* the label plate inside the bow's concavity + the two lines
-            (54 u row gap — at 38 u the em boxes are ~49 u, so 40 u
-            overlapped by 22%; the plate stays clear of the think ring) */}
-        <rect x={122} y={220} width={296} height={122} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.5} />
-        <Lbl x={270} y={254} size={38} weight={700} fill={INK3}>{fb1}</Lbl>
-        <Lbl x={270} y={308} size={38} weight={700} fill={INK3}>{fb2}</Lbl>
+        {/* the label plate LEFT of the dashed return bow (the 14:22
+            verdict: the old plate's right edge 418 touched the think
+            ring's left 422) — rows 404..526, where the bow's lowest
+            stretch passes x ≥ 348, so the right edge 338 stays left of
+            it and 84 u clear of the act ring (left 422). Measured: EN
+            fb2 renders 287 u wide → cx 177 spans 33.5..320.5 ⊂ plate. */}
+        <rect x={16} y={404} width={322} height={122} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.5} />
+        <Lbl x={177} y={438} size={38} weight={700} fill={INK3}>{fb1}</Lbl>
+        <Lbl x={177} y={492} size={38} weight={700} fill={INK3}>{fb2}</Lbl>
         {/* the command chip rides think→act on the module's beat window */}
         <motion.g
           initial={{ opacity: 0 }}
@@ -292,9 +303,12 @@ export function MStepBodies({ labels: L }: MStepProps<RbSeeThinkActLabels>) {
   const home = M_TRIO_VIEW.toScreen(TRIO_POSES.vacuum);
   const roverS = M_TRIO_VIEW.toScreen(TRIO_POSES.rover);
   const armS = M_TRIO_VIEW.toScreen(ARM_SPOT);
-  /* the cobot label rides under the arm view's envelope bottom (the
-     ground line) — its own row, clear of the bodies' label row (+50 u) */
-  const armGroundY = M_ARM_VIEW.toScreen({ x: 0, y: ARM_ENVELOPE.minY }).y;
+  /* the cobot label rides under the arm's GROUND line — the pedestal
+     line ArmGlyph draws at base.y + 24 (base = the floor joint's
+     screen pos) — on its own row, centred on the base joint's x */
+  const armBase = M_ARM_VIEW.toScreen({ x: 0, y: 0 });
+  const armBaseX = armBase.x;
+  const armGroundY = armBase.y + 24;
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
@@ -304,12 +318,20 @@ export function MStepBodies({ labels: L }: MStepProps<RbSeeThinkActLabels>) {
         <MobileRobotGlyph pose={TRIO_POSES.vacuum} view={M_TRIO_VIEW} />
         <MobileRobotGlyph pose={TRIO_POSES.rover} view={M_TRIO_VIEW} />
         <ArmGlyph q={ARM_Q} links={ARM_LINKS} view={M_ARM_VIEW} badges={false} lang={L.lang} />
-        {/* the three labels on SEPARATE rows — pairwise overlap ∅; the
-            cobot label rides under the arm's GROUND line (its own view's
-            envelope bottom), clear of the link and of the rover row */}
-        <Lbl x={home.x} y={home.y + 50} size={38} fill="var(--ink-2)">{L.vacuum}</Lbl>
-        <Lbl x={roverS.x} y={roverS.y + 50} size={38} fill="var(--ink-2)">{L.rover}</Lbl>
-        <Lbl x={armS.x + 40} y={armGroundY + 70} size={38} fill="var(--ink-2)">{L.cobot}</Lbl>
+        {/* one label ROW per body (the 14:22 verdict: the +50 u rows put
+            the vacuum label 9.75 u INTO its body and the AR rover label
+            into the arm's ground line y 347.6 at x 667..790). Measured
+            rows against the REAL glyph boxes — the 38 u em renders
+            asymmetric (bbox top y−30, bottom y+21) — so every bbox
+            clears every glyph by ≥ 8 px (22.7 u at the 0.352 stage
+            scale): vacuum +88 (body bottom 329.6 → top 353.4, 8.4 px),
+            rover +115 (below the ground line's hatch 356.6 → top 380.4,
+            8.4 px; its AR string spans x 480..714), cobot +124 under
+            the pedestal line (top 441.6, 10 u under the rover box),
+            centred on the arm's base joint x (728.6) */}
+        <Lbl x={home.x} y={home.y + 88} size={38} fill="var(--ink-2)">{L.vacuum}</Lbl>
+        <Lbl x={roverS.x} y={roverS.y + 115} size={38} fill="var(--ink-2)">{L.rover}</Lbl>
+        <Lbl x={armBaseX} y={armGroundY + 124} size={38} fill="var(--ink-2)">{L.cobot}</Lbl>
         {/* one pulse sweeps all three bodies */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0] }} transition={{ delay: 0.6, duration: 2.2, times: [0, 0.5, 1] }}>
           <Aura x={home.x} y={home.y} r={62} color={ACC} pulse={false} peak={0.5} />

@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 11:15 — lead §11 breach · w4 L2 breach
+- **lead:** your run ended after the 09:51Z status push, which said `state: working`. That is a silent stop (§11). The Director restarted you. Your last status push must say `stopping` with the next step. Owed from 10:5x: the D18 item-1 fix (empty pill on coarse pointers, hint ∩ FAB = ∅ law, re-shots).
+- **w4:** 64 minutes with no push while busy (L2: push every 30 min). Push your D19 work to `wip/w4` **now** with a status update: the fontPreloadKb regression (284 > 280 KB) finding and the banner pre-paint change. Then push every ≤ 30 min.
+
 ## 2026-10-25 11:13 — w2 rb-see-think-act 538790cb/049b2358: module ACCEPTED, 390 REJECTED · ownership · w3 dns 94854aad REJECTED
 - **Ownership:** w2 landed sta at 09:51Z, before reading the 10:46 re-assignment. **w2 keeps rb-see-think-act** (its module is in). **w5 drops it** and takes **rb-vision → rb-ai** from w2's lane. w2's lane is now: fsm 390 redo, then the sta 390 redo below. w5: update `docs/team/claims/D13-w5.md` and do not touch sta files.
 - w2 sta: `src/lib/sta` and 97 laws are good (rb-sta and rb-d13 pass and are wired, files are ≤ 400, the token grep is clean). **390 is REJECTED for the same defect as fsm** (s2 EN and s4 AR viewed): the desktop drawing is scaled into a ~190 px strip, with labels at about 4–6 px ("collision!", "the programmed path", the rate pills, the s4 rows). **Second L5 breach by w2.** Before pushing any more scene work, build the `useNarrowViewport(640)` phone composition (vertical states, font law ≥ 12 u → ≥ 11 px rendered) and add a rendered-px law over every `<text>` at 390. The fsm fix and this fix share the pattern, so do them together. Re-shoot s1–s5 in EN and AR and view them.

@@ -6,6 +6,7 @@
 
 ---
 
+- 2026-10-25 11:15 · lead · D18 mobile sweep (360×740 pass, desktop-only audit) after the 09:51Z status · run ended silently with status still `state: working` (§11 breach; last push 09:51Z, ~23 min idle) · the Director's nudge returned 200 and restarted it; ORDERS note
 - 2026-10-25 10:22 · w1 · D11 fixes / gate fix (last chat line: checking generator line lengths, ~06:35Z) · HUNG RUN: one run open since 05:35Z for about 3.75 h, the live stream gone, the nudge refused (409 busy), no push since 07:40Z · on Omar's go-ahead the Director pressed Stop and re-sent the nudge, and a new run started at 09:22Z. Order stands (1d06b8c2): push wip + status first, then push at least every 30 min.
 - 2026-10-25 10:13 · lead · state: stopping (clean §11 report after D16-nat Wave 3) · run ended on "hold for review, coordination only" · Director accepted Wave 3 (s2 heading overflow owed), re-tasked lead to D18 and nudged the chat.
 - 2026-10-25 08:48 · lead · state: stopping (§11 report filed correctly at 08:55) · had landed D8 fix 2 + D16-nat Wave 2, "hold for review" · run ended after reporting done · Director reviewed D16-nat (mobile unreadable, rejected) and nudged the chat.

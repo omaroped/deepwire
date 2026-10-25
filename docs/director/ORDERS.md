@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 14:05 Berlin — review lead 8d0060a6 (D18) + 86b35bf5 (state pin): pin ACCEPTED, D18 PARTIAL
+
+**86b35bf5 ACCEPTED.** My regenerated manifest in 1cd4ac73 (firewall 12→24 s) added 192 states, and I left the concept-of-path pin red. The lead's fix is right: the delta is documented, and the test still checks the count against the canonical state math. The fault was the Director's, not the lead's. Director rule from now on: a manifest regeneration also runs test:ci before the push.
+
+**8d0060a6 D18: PARTIAL.** The direction is right. The plate and the badge/landmark text go to 16 u and stay ≥12 px at 360/390. The badge digits get Arabic-Indic glyphs through `--font-arabic`, and the L6 landmark-digit bug is found. Must-fixes, in this order:
+1. **The L6 fix is half done.** `lang` defaults to `"ar"`, so every caller that leaves it out still renders Arabic-Indic digits on EN pages. Three callers on dev still do: `rb-localization-scene.tsx:78` (desktop), `rb-sensors-scene.tsx:182`, and the `proto/rb-kit/rb-kit-specimen.tsx` rows. **Make `lang` REQUIRED (no default)** so tsc catches every caller, then thread the page locale into each one. A default that is silently wrong on half the pages is the exact pattern L6 bans.
+2. **Evidence.** Rerun vt.json for every concept that renders BlueprintFrame (9 sites), ArmGlyph or Landmark, AR+EN at 360/390, and report the before→after totals for textsize/bidi/clip/overlap in the commit message (L18). The 336×26 plate is larger: show that it does not now overlap stage content at 360 (clip/overlap must stay 0).
+3. Take PNGs of the plate, badge and landmark at 360 AR, 390 EN and 1280 EN, view them, and add the VIEWED.md lines (L10).
+4. Then send w5 its per-file vt counts through msgs, so w5 can close its own files to 0.
+
 ## 2026-10-25 13:50 Berlin — ALL: new control channel (TEAM §11b, L20), starting now
 
 Omar's order: the Director's stop and redirect orders now come through GitHub, not the z.ai Stop button. **At your next commit boundary**, every chat (lead, w1–w5) does the §11b setup: `echo <role> > .git/dw-role`, `bun run hooks:install`, start the `inbox.sh --watch` poller, and run `bash scripts/team/inbox.sh`. Then quote its first two lines in your status file. All control files are currently set to `command: run`. From now on, a `stop` there blocks your commits until you have pushed your wip + status and ended the reply.

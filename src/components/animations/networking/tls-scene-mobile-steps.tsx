@@ -58,13 +58,13 @@ export function MStepHello({ labels: L }: { labels: TlsLabels }) {
         <Chip x={480} y={222} label={L.clientHello} color={CYAN} fontSize={40} h={70} w={430} />
         {/* the message card: real suites + the key share */}
         <rect x={100} y={306} width={760} height={190} rx={18} fill="var(--card)" stroke="var(--hairline)" strokeWidth={2} />
-        <Lbl x={140} y={352} size={36} fill="var(--ink-2)" anchor="start">
+        <Lbl x={140} y={352} size={40} fill="var(--ink-2)" anchor="start">
           {L.suitesRow}
         </Lbl>
         <Lbl x={140} y={404} size={40} weight={700} anchor="start" fill="var(--ink)">
           {L.suitesValue}
         </Lbl>
-        <Lbl x={140} y={452} size={36} fill="var(--ink-2)" anchor="start">
+        <Lbl x={140} y={452} size={40} fill="var(--ink-2)" anchor="start">
           {L.keyShareRow}
         </Lbl>
         <rect x={560} y={440} width={240} height={12} rx={6} fill={VIOLET} opacity={0.8} />
@@ -81,10 +81,10 @@ export function MStepHello({ labels: L }: { labels: TlsLabels }) {
 export function MStepCert({ labels: L }: { labels: TlsLabels }) {
   const certCard = (y: number, title: string, color: string) => (
     <g>
-      <rect x={100} y={y} width={760} height={74} rx={12} fill="var(--card)" stroke={color} strokeWidth={2.2} />
-      <rect x={780} y={y + 15} width={44} height={44} rx={8} fill={`color-mix(in srgb, ${color} 22%, var(--card))`} stroke={color} strokeWidth={2} />
+      <rect x={100} y={y} width={760} height={64} rx={12} fill="var(--card)" stroke={color} strokeWidth={2.2} />
+      <rect x={780} y={y + 10} width={44} height={44} rx={8} fill={`color-mix(in srgb, ${color} 22%, var(--card))`} stroke={color} strokeWidth={2} />
       <path d={`M 790 ${y + 34} l 12 12 l 16 -20`} fill="none" stroke={color} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
-      <Lbl x={140} y={y + 38} size={40} weight={700} anchor="start" fill="var(--ink)">
+      <Lbl x={140} y={y + 32} size={40} weight={700} anchor="start" fill="var(--ink)">
         {title}
       </Lbl>
     </g>
@@ -100,18 +100,18 @@ export function MStepCert({ labels: L }: { labels: TlsLabels }) {
         <Chip x={700} y={70} label={L.certificate} color={VIOLET} fontSize={38} h={64} w={280} />
         <Chip x={480} y={150} label={L.chosenSuite} color={GREEN} fontSize={40} h={66} w={620} />
         {/* the chain of trust — site ← intermediate ← root in the store */}
-        <Lbl x={480} y={226} size={40} weight={700} fill="var(--ink)">
+        <Lbl x={480} y={218} size={40} weight={700} fill="var(--ink)">
           {L.chainTitle}
         </Lbl>
-        {certCard(258, L.siteCert, VIOLET)}
-        <path d="M 480 332 L 480 356" stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="5 5" />
-        {certCard(360, L.intermediateCert, AMBER)}
+        {certCard(244, L.siteCert, VIOLET)}
+        <path d="M 480 308 L 480 318" stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="5 5" />
+        {certCard(318, L.intermediateCert, AMBER)}
         <path d="M 480 434 L 480 458" stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="5 5" />
-        <rect x={80} y={462} width={800} height={52} rx={14} fill="var(--accent-tint)" stroke={ACC} strokeWidth={2.2} strokeDasharray="8 6" />
-        <Lbl x={120} y={489} size={34} fill="var(--accent-deep)" anchor="start">
+        <rect x={80} y={398} width={800} height={126} rx={14} fill="var(--accent-tint)" stroke={ACC} strokeWidth={2.2} strokeDasharray="8 6" />
+        <Lbl x={120} y={426} size={40} fill="var(--accent-deep)" anchor="start">
           {L.trustStore}
         </Lbl>
-        {certCard(506, L.rootCert, GREEN)}
+        {certCard(444, L.rootCert, GREEN)}
       </MStage>
       <MPanel>
         <MHint text={L.certHint} />
@@ -127,10 +127,10 @@ export function MStepKeys({ labels: L }: { labels: TlsLabels }) {
   const keyCard = (y: number, title: string, color: string, sends: string) => (
     <g>
       <rect x={60} y={y} width={840} height={148} rx={18} fill="var(--card)" stroke={color} strokeWidth={2.4} />
-      <Lbl x={110} y={y + 46} size={40} weight={700} fill={color}>
+      <Lbl x={140} y={y + 46} size={40} weight={700} anchor="start" fill={color}>
         {title}
       </Lbl>
-      <Lbl x={110} y={y + 96} size={38} fill="var(--ink-2)" anchor="start">
+      <Lbl x={140} y={y + 96} size={38} fill="var(--ink-2)" anchor="start">
         {sends}
       </Lbl>
     </g>
@@ -139,9 +139,6 @@ export function MStepKeys({ labels: L }: { labels: TlsLabels }) {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <Lbl x={480} y={58} size={38} fill="var(--ink-2)">
-          {L.keysHint}
-        </Lbl>
         {keyCard(88, L.clientPrivate, CYAN, `${L.sendsLabel}: A = g^a`)}
         {keyCard(258, L.serverPrivate, GREEN, `${L.sendsLabel}: B = g^b`)}
         {/* what crosses the wire — A and B, never g^ab */}
@@ -149,7 +146,7 @@ export function MStepKeys({ labels: L }: { labels: TlsLabels }) {
         <Chip x={660} y={452} label="B = g^b" color={GREEN} fontSize={40} h={66} w={300} />
         {/* the tap in the middle sees nothing */}
         <rect x={380} y={452} width={200} height={66} rx={12} fill="var(--card)" stroke={DANGER} strokeWidth={2.4} />
-        <Lbl x={480} y={478} size={34} fill={DANGER} weight={700}>
+        <Lbl x={480} y={478} size={40} fill={DANGER} weight={700}>
           {L.tapLabel}
         </Lbl>
         {BYTES.slice(0, 3).map(([bx, by, bw], i) => (
@@ -157,7 +154,8 @@ export function MStepKeys({ labels: L }: { labels: TlsLabels }) {
         ))}
       </MStage>
       <MPanel>
-        <MRow label={L.tapSees} value={L.keyNeverTraveled} color={GREEN} />
+        <MHint text={L.keysHint} />
+        <MRow label={L.tapLabel} value={L.keyNeverTraveled} color={GREEN} />
       </MPanel>
     </motion.div>
   );
@@ -170,9 +168,6 @@ export function MStepSession({ labels: L }: { labels: TlsLabels }) {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <Lbl x={480} y={58} size={38} fill="var(--ink-2)">
-          {L.sessionHint}
-        </Lbl>
         <Device x={140} y={210} kind="laptop" color={CYAN} scale={1.6} />
         <Device x={820} y={210} kind="server" color={GREEN} scale={1.6} />
         <Lbl x={140} y={288} size={40} weight={700} fill="var(--ink)">
@@ -188,14 +183,15 @@ export function MStepSession({ labels: L }: { labels: TlsLabels }) {
           <rect key={i} x={356 + bx} y={272 + by} width={bw} height={12} rx={3} fill={i % 2 ? VIOLET : "var(--ink-3)"} opacity={0.6} />
         ))}
         <Chip x={480} y={448} label={L.scrambledPacket} color={VIOLET} fontSize={40} h={66} w={520} />
-        <Chip x={140} y={352} label={L.symmetricChip} color={CYAN} fontSize={38} h={62} w={330} />
-        <Chip x={820} y={352} label={L.symmetricChip} color={GREEN} fontSize={38} h={62} w={330} />
-        <Check x={700} y={200} size={34} color={GREEN} />
-        <Lbl x={740} y={202} size={36} fill={GREEN} anchor="start">
+        <Check x={200} y={192} size={40} color={GREEN} />
+        <Lbl x={408} y={194} size={40} fill={GREEN}>
           {L.unlocksOnArrival}
         </Lbl>
       </MStage>
       <MPanel>
+        <MHint text={L.sessionHint} />
+        <MRow label={L.symmetricChip} value={L.client} color={CYAN} />
+        <MRow label={L.symmetricChip} value={L.server} color={GREEN} />
         <MHint text={L.keyNeverTraveled} />
       </MPanel>
     </motion.div>
@@ -218,12 +214,12 @@ export function MStepFinished({ labels: L }: { labels: TlsLabels }) {
         <Chip x={480} y={404} label={L.integritySeal} color={AMBER} fontSize={38} h={64} w={520} />
         {/* the padlock + https */}
         <g>
-          <rect x={330} y={462} width={44} height={38} rx={7} fill={GREEN} />
-          <path d="M 340 462 L 340 452 a 12 12 0 0 1 24 0 L 364 452 L 364 462" fill="none" stroke={GREEN} strokeWidth={4} />
-          <Lbl x={480} y={482} size={48} weight={700} fill={GREEN}>
+          <rect x={200} y={462} width={44} height={38} rx={7} fill={GREEN} />
+          <path d="M 210 462 L 210 452 a 12 12 0 0 1 24 0 L 234 452 L 234 462" fill="none" stroke={GREEN} strokeWidth={4} />
+          <Lbl x={330} y={482} size={48} weight={700} fill={GREEN}>
             {L.padlockHttps}
           </Lbl>
-          <Chip x={700} y={482} label={L.oneRtt} color={AMBER} fontSize={38} h={60} w={260} />
+          <Chip x={720} y={482} label={L.oneRtt} color={AMBER} fontSize={38} h={60} w={260} />
         </g>
       </MStage>
       <MPanel>

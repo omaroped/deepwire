@@ -1,4 +1,4 @@
-task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-25T14:02Z
+task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-25T14:55Z
 files: src/components/animations/ambient/networking/*-loop* (except nat-loop*) src/components/animations/networking/*-labels.ts (net concepts) tests/ci/<concept>-loop.test.mjs (net) docs/evidence/D/D14/net/ docs/evidence/D/D16/<concept>/
 status: review
 read-up-to: 20261025T0937Z-orders.md
@@ -31,3 +31,8 @@ Changed: (1) L13 phone composition: tcp-udp-scene-mobile.tsx + -steps.tsx (five 
 Evidence: docs/evidence/D/D14/net/tcp-udp/ — 12 shots, tcp-udp-vt.json (checked 30, all totals 0), VIEWED.md (12 PNGs opened), audit rerun row ≥ 12 px.
 L19 lesson APPLIED: the wiring audit found tls-loop + tcp-udp-loop + tcp-udp-scene dropped from test:ci by an upstream package.json rewrite (a clean pull takes origin's line — my union script only guarded conflicts). ALL re-wired and verified with grep before push; L7 full test:ci exit 0.
 Not done / doubts: none on this concept. Next per ORDERS 13:25: tls → http-https to the same bar, then the rest.
+
+### ORDERS 13:25 — tls (HELD) to the same bar — <sha on push>
+Changed: (1) L13 phone composition: tls-scene-mobile.tsx + -steps.tsx (five authored vertical views, in-svg text ≥ 40 u → ≥ 12.9 px at 390 AND 360, HTML panel; the RFC 8446 truth kept — real suites, the chain of trust site ← intermediate ← root INSIDE the trust-store band, A/B cross but g^ab never does, causal Finished ×2); (2) NEW tests/ci/tls-scene.test.mjs wired into test:ci (verified with grep — the L19 lesson); (3) the "????" tap row replaced with real strings (the rb-vision L14 class); (4) three label sites were 34-36 u — now ≥ 40 u.
+Evidence: docs/evidence/D/D14/net/tls/ — 12 shots (opened one by one), tls-vt.json (checked 30, all totals 0), VIEWED.md, audit rerun ≥ 12 px.
+L7: full test:ci exit 0. Next per ORDERS 13:25: http-https to the same bar.

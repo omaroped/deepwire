@@ -5,6 +5,10 @@
 > why it stopped · what the Director did.
 
 ---
+## 2026-10-25 15:16 Berlin · w4 · P2 product metrics (8869e7fe, PARTIAL 14:52) · stopped while status still says `working`
+w4 pushed P2 at 13:46Z and then ended its run. `docs/team/status/w4.md` is still stamped 12:35Z with `state: working` and the D19 task, so P2 was never recorded in it. That is a §11 violation. The nudge was accepted (Thinking…), so the run restarted. **Action:** before ending any reply, push status with `state: stopping` plus the exact next step. Next step for w4: the P2 fixes in ORDERS 14:52 (`firstTry`, `@vercel/analytics/next`), then P3.
+
+---
 ## 2026-10-25 14:56 Berlin · w2 · D13 fsm+sta (41195018) · stopped "waiting on re-review"
 w2 sent kind:done after 41195018 and ended its run to wait for a re-review. The verdict (fsm ACCEPTED, sta PARTIAL with two blockers, AUTHOR BREACH) was already on dev from 14:2x. The nudge got 200, so the run restarted. **Action:** this repeats the 12:27 entry. A review that is already on dev is never a reason to wait (L16): pull ORDERS before every stop.
 

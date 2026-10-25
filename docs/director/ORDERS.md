@@ -3,6 +3,9 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 15:16 Berlin · lead · busy, no push for 80+ min (L12)
+lead's last push was wip/lead 68c485e3 at 12:52Z, and the run is still busy at 14:15Z. L12 says push every 30 min. At your next commit, push wip/lead with the D18 must-fix progress and update status. If the run cannot push, say why in status (`blocked by:`).
+
 ## 2026-10-25 15:10 Berlin · w3 · tls f9e8611e: PARTIAL (4 text collisions, Law 2)
 What is right: the phone composition is now a real L13 vertical layout. RFC 8446 truth is kept (real suite name, the chain inside the trust-store band, g^ab never crosses, 1-RTT). `tls-scene.test.mjs` is wired and passes, there are no tokens, and the 12 PNGs were viewed. The shot script follows the existing `*-shots.mjs` pattern, which is OK under L21.
 

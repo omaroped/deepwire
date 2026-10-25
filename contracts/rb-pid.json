@@ -1,20 +1,24 @@
 {
   "concept": "rb-pid",
   "version": 1,
-  "teaches": "The closed loop rings through four stations (target→controller→robot→sensor→back); the controller sees one number — the error (15% shown); P answers now, I accumulates the past, D brakes early into the future; P alone overshoots and rings, full PID settles",
+  "teaches": "The closed loop rings through four stations (target→controller→robot→sensor→back); the controller sees one number — the error; P answers now (33% stall alone on this plant), I accumulates the past (wipes the offset, overshoots 24%), D brakes early into the future (halves settling); full PID settles on the flag",
   "clauses": [
     {
       "id": "error-gap-number",
       "kind": "textPresent",
-      "match": "15%",
+      "match": "33%",
       "step": 1,
       "stepT": 1,
-      "note": "the controller's whole world: one number, the error gap"
+      "note": "the controller's whole world: one number, the error gap (the sim's P-only stall)"
     },
     {
       "id": "correctors-order",
       "kind": "textOrder",
-      "texts": ["P", "I", "D"],
+      "texts": [
+        "P",
+        "I",
+        "D"
+      ],
       "axis": "y",
       "step": 2,
       "stepT": 1,

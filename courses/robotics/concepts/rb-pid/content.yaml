@@ -83,24 +83,26 @@ steps:
   ar:
   - id: what
     title: ما الحلقة المغلقة؟
-    narration: الهدف يدخل إلى المتحكم، المتحكم يأمر الروبوت، الروبوت يتحرك، الحساس يقيس النتيجة ويعيدها
-      — أربع بطاقات في حلقة واحدة مغلقة.
+    narration: 'خط الهدف ثابت على المخطط، والعربة تنطلق نحوه: الحساس يقيس الموضع كل نبضة
+      زمن ثابتة dt ويرد الفرق إلى المتحكم، والمتحكم يأمر المحرك — حلقة مغلقة تدور
+      عشرات المرات في الثانية.'
     duration: 12
   - id: error
     title: الخطأ هو الوقود
-    narration: 'المتحكم لا يرى العالم؛ يرى رقما واحدًا: الفرق بين المطلوب والمقيس. كل قراره مشتق من هذا
-      الرقم.'
+    narration: 'المتحكم لا يرى العالم؛ يرى منحنى واحدًا: الفرق بين الخط والواقع. حين
+      يقفز الخطأ يشتعل أمر التصحيح، وحين يموت الخطأ يهدأ كل شيء — بلا خطأ لا وقود
+      ولا حركة.'
     duration: 10
   - id: pid
     title: ثلاثة مصححات في وقت واحد
-    narration: P يدفع بقوة الخطأ الحالي، I يراكم ذكرى الأخطاء الصغيرة، D يتوقع مصير الخطأ ويكبح مبكرًا
-      — الثلاثة تجتمع في أمر واحد.
+    narration: 'ثلاثة آثار متراكبة فوق المخطط تشرح الزمن: P قفزة تلاحق الخطأ الآن،
+      وI منحدر يراكم ماضي الخطأ ما دام حيًّا، وD ومضة تستشعر سرعة تغيّره فتتوقع مصيره
+      وتكبح قبل التجاوز — الثلاثة تجتمع في أمر واحد.'
     duration: 12
   - id: tuning
-    title: لماذا يهتز الروبوت؟
-    narration: إذا زاد P وحده تجاوز الروبوت الهدف وارتد حوله مثل سيارة على جليد؛ D هو المكبح الذي يهدّئ
-      الاهتزاز.
-    duration: 10
+    title: 'سباق الشريط: P وحده أم PID؟'
+    narration: 'سباق الشريط: بـ P وحده تقف العربة تحت الخط بخطأ باقٍ يقارب ~33% من الهدف — عطب Kp/(Kp+k) على نبتة الدرس. أضِف I فيمحوه لكنها تعتدي الهدف نحو ~24% ثم تستقر. أضِف D فينقص زمن الاستقرار إلى نحو النصف ويهدأ المنحنى — أرقام مقروءة من محاكاة الدرس، الشكل أولًا.'
+    duration: 12
   - id: everywhere
     title: أين تجدها؟
     narration: من ثلاجة بيتك إلى ذراع على المريخ — الحلقة المغلقة هي أكثر خوارزمية تحكم تشغيلًا في التاريخ،
@@ -109,30 +111,38 @@ steps:
   en:
   - id: what
     title: What is the closed loop?
-    narration: The target enters the controller, the controller commands the robot, the robot moves, the
-      sensor measures and feeds it back — four cards in one closed loop.
+    narration: 'The setpoint is a fixed line on the plot and the cart launches toward
+      it: the sensor measures position at every fixed dt tick and feeds the gap back,
+      and the controller commands the motor — a closed loop running dozens of times
+      per second.'
     duration: 12
   - id: error
     title: Error is the fuel
-    narration: 'The controller cannot see the world; it sees one number: the gap between wanted and measured.
-      Every decision derives from it.'
+    narration: 'The controller cannot see the world; it sees one curve: the gap between
+      the line and reality. When the error spikes the correction ignites, and when
+      the error dies everything calms — no error, no fuel, no motion.'
     duration: 10
   - id: pid
     title: Three correctors at once
-    narration: P pushes by the current error, I accumulates the memory of small errors, D predicts where
-      the error is heading and brakes early — the three merge into one command.
+    narration: 'Three stacked traces tell the time story: P a spike chasing the error
+      now, I a ramp accumulating the error''s past as long as it lives, D a blip sensing
+      how fast it changes — anticipating its fate and braking before overshoot — the
+      three merge into one command.'
     duration: 12
   - id: tuning
-    title: Why does the robot shake?
-    narration: Too much P alone and the robot overshoots and rings around the target like a car on ice;
-      D is the damper that calms the ringing.
-    duration: 10
+    title: 'The strip-chart race: P alone vs PID?'
+    narration: 'The strip-chart race: with P alone the cart stalls below the line with a leftover gap near ~33% of the target — the Kp/(Kp+k) stall of this plant. Add I and the gap dies, but the cart overshoots ~24% before it settles. Add D and the settling time halves and the curve lies calm — numbers read off this lesson''s sim, shape first.'
+    duration: 12
   - id: everywhere
     title: Where you meet it
     narration: From your fridge to an arm on Mars — the closed loop is history's most-run control algorithm,
       and PID is its beating heart.
     duration: 10
 loop:
-  ar: 'دورة كاملة تتكرر: قياس، خطأ، تصحيح، حركة — والروبوت يقرّب تدريجيًا من الهدف ويستقر عنده'
-  en: 'One full cycle repeating: measure, error, correct, move — the robot converges on the target and
-    settles there'
+  ar: 'العربة تُطلق مرة واحدة في الدورة نحو خط الهدف: قفزة P تقتصد المسافة، منحدر I
+    يمحو بقايا الخطأ، ومضة D تكبح التجاوز — المنحنى يلتقي الخط ويستقر مسطّحًا، ثم
+    تُمسح الشريحة ويعود الانطلاق'
+  en: 'One settle per cycle: the cart launches once toward the setpoint line — P''s
+    spike eats the distance, I''s ramp wipes the leftover error, D''s blip brakes
+    the overshoot — the curve meets the line and lies flat, then the strip clears
+    and the launch returns'

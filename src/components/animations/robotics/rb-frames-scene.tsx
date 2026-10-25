@@ -1,304 +1,398 @@
 "use client";
 
 /* ============================================================
-   Rb-frames guided scene (960×540) — DWG RBT-09 · FRAMES
-   The through-line: one point, many answers — the frame decides.
-   1. one ball that never moves; three axis rigs around it —
-      world (floor corner), base (rover), camera (eye) — and
-      three chips reading DIFFERENT numbers for the SAME ball
-   2. the transform base→camera — a measured translation run
-      (DimLine + arrowhead) plus a rotation arc; one "R · t"
-      chip; the ball's two number chips tie through the edge
-   3. the tree answers — world → base → camera → ball pills; a
-      query pulse walks ball→world, lighting every hop it crosses
-   4. turn the camera 40° (phase rides stepT): the ball is frozen,
-      the camera chip flickers to new numbers, the world chip
-      stays — numbers move, truth doesn't
-   5. everywhere — the tree again under the tf2 badge; an arm, a
-      rover and a camera all ask questions between frames
+   Rb-frames guided scene (960×540) — DWG RBT-09 · FRAMES,
+   REBUILT per Director §5 rb-frames + R4/R5 on the rb-kit law:
+   metres, y-up, ONE derived view (kit VIEW from the poses
+   module's WORLD_BOUNDS), and the frame story made TRUE:
+
+   - the FOUR frames carry the SHARED colour code (rb-kit
+     FRAME_COLORS via AxisTriad): world amber · base accent ·
+     tool the red/green pair · camera violet;
+   - the ball P never moves; the rover (the shared rb-kit
+     MobileRobotGlyph) drives A→B carrying the base frame, a
+     tool mount and a camera mast (T_base_tool, T_base_camera);
+   - TWO live readout chips for P — "P in world" (amber, never
+     moves) and "P in camera" (violet, updates every stepT tick)
+     — both computed by the INVERSE transform (expressIn) of the
+     composed chain, never literals;
+   - step 2 shows the chaining ON STAGE: the measured mast run
+     + the camera yaw arc (T_base_camera = t + R) and the
+     equation line T_world_tool = T_world_base · T_base_tool
+     with the tool's world readout updating as the rover drives;
+   - step 4 rotates the camera in place: the camera readout of P
+     swings while the world readout stays — numbers move, truth
+     doesn't.
+   FIVE steps: 0 frames · 1 transform · 2 tree · 3 rotate ·
+   4 everywhere. The persistent stage (room + rover + triads +
+   ball + chips) is ONE object morphed by useStepMorph (T1/T2/
+   T5, the accepted D5 pattern); the tree/everywhere steps swap
+   it for their diagrams. All prose lives in
+   rb-frames-scene-labels.ts; the .tsx carries geometry and the
+   labels' references — nothing else.
    ============================================================ */
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, Aura, DimLine } from "../shared";
+import { Scene, Lbl, Chip, Aura, DimLine, clamp01m, lerp, useStepMorph, LEAVE_END } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RbFramesLabels } from "./rb-frames-scene-labels";
-import {
-  arrowHead,
-  TriadGlyph,
-  EyeGlyph,
-  RoverGlyph,
-  FloorPatch,
-  BallGlyph,
-  FrameChip,
-  TreeChain,
-  MiniTaskGlyph,
-} from "./rb-frames-kit";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { MobileRobotGlyph, Room } from "./rb-kit";
+import {
+  ACC, AMBER, CYAN, TOOL_RED, VIOLET,
+  VIEW,
+  arcPathW, fmtAngle, fmtLen, fmtPt,
+  arrowHead, BallGlyph, CamGlyph, FrameChip, MiniTaskGlyph, MountDot, RotTriad, TreeChain,
+} from "./rb-frames-kit";
+import {
+  baseAt, chainFrom, expressIn, panAt,
+  DRIVE_PATH, MAST_LEN, P_WORLD, PAN_FROM, PAN_TO, ROOM_WALLS,
+} from "./rb-frames-poses";
 
-const ACC = "var(--mod-robotics)";
-const CYAN = "var(--net-cyan)";
-const GREEN = "var(--net-green)";
-const AMBER = "var(--net-amber)";
-const VIOLET = "var(--net-violet)";
+/* ---------- §7 D3: the step-morph adoption (T1/T2/T5) ----------
+   The stage is ONE persistent object across the geometry steps —
+   the rover's live pose is a [x, y, th, pan] 4-tuple, tweened by
+   the morph clock; the tool/camera frames RECOMPOSE from the
+   tweened base every frame (chainFrom), so a morph never bends a
+   transform, it only moves the base. The leaving step subtree
+   fades across the first 200 ms; the entering subtree mounts
+   after the morph settles. Back = the same tween reversed. */
 
-const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
-const rad = (a: number) => (a * Math.PI) / 180;
+type Base4 = [number, number, number, number];
 
-/* the same ball read by three frames — explicit schematic numbers */
-const NUM_WORLD = "(3.2, 1.4) m";
-const NUM_BASE = "(0.8, 0.6) m";
-const NUM_CAM = "(2.1, −0.9) m";
-const NUM_CAM_ROT = "(1.0, −2.0) m";
+/* the stage (room + rover + frames + ball + live chips) exists on
+   the geometry steps; the tree and everywhere steps are diagrams */
+const hasStage = (s: number) => s === 0 || s === 1 || s === 3;
+
+const liveBase4 = (step: number, stepT: number): Base4 => {
+  const b = baseAt(step, stepT);
+  return [b.x, b.y, b.th, panAt(step, stepT)];
+};
 
 export function RbFramesScene({ step, stepT = 0, labels }: GuidedSceneProps<RbFramesLabels>) {
   const L = labels;
+  /* the rover's live pose, stashed AFTER the morph hook's effect —
+     so on a step-change commit the hook still reads the pre-change pose */
+  const liveRef = useRef<Base4 | null>(null);
+  const m = useStepMorph(step, () => liveRef.current);
+  useEffect(() => {
+    liveRef.current = liveBase4(step, stepT);
+  });
+
+  /* the persistent rover: tweened during a morph, live otherwise (T1) */
+  let b4: Base4 = liveBase4(step, stepT);
+  let stageOpacity = 1;
+  if (m.active) {
+    const from4 = (m.snap as Base4 | null) ?? liveBase4(m.from, 1);
+    if (hasStage(m.to) && hasStage(m.from)) {
+      const to4 = liveBase4(m.to, 0);
+      b4 = [0, 1, 2, 3].map((i) => lerp(from4[i], to4[i], m.t)) as Base4;
+    } else if (hasStage(m.from)) {
+      b4 = from4; /* the stage freezes where it stands, fading out (T2) */
+      stageOpacity = 1 - clamp01m(m.u / LEAVE_END);
+    } else {
+      b4 = liveBase4(m.to, 0); /* the stage enters at the new anchor */
+      stageOpacity = clamp01m(m.u / LEAVE_END);
+    }
+  }
+
+  /* the ONE chain, recomposed from the (possibly morphing) base —
+     the tool/camera frames are never lerped, only re-composed */
+  const chain = chainFrom({ x: b4[0], y: b4[1], th: b4[2] }, b4[3]);
+  const base = chain.worldBase;
+  const cam = chain.worldCam;
+  const tool = chain.worldTool;
+  /* the live readout: the INVERSE transform of the composed chain */
+  const pCam = expressIn(cam, P_WORLD);
+  const pan = b4[3];
+
+  const baseS = VIEW.toScreen(base);
+  const camS = VIEW.toScreen(cam);
+  const toolS = VIEW.toScreen(tool);
+  const pS = VIEW.toScreen(P_WORLD);
+  const wS = VIEW.toScreen({ x: 0, y: 0 });
+
+  /* label lanes: small px offsets off DERIVED points — the frame-name
+     labels ride their frames; the offsets were chosen against the
+     swept sight lines at both drive ends so no label crosses a line */
+  const lanes = {
+    world: { x: wS.x, y: wS.y + 23 },
+    base: { x: baseS.x + 30, y: baseS.y + 34 },
+    cam: { x: camS.x - 48, y: camS.y - 4 },
+    tool: { x: toolS.x + 34, y: toolS.y },
+    p: { x: pS.x + 18, y: pS.y - 16 },
+  };
+
+  const stage = (
+    <g opacity={stageOpacity}>
+      {/* the room — rb-kit walls, hatches outside */}
+      <Room walls={ROOM_WALLS} view={VIEW} />
+
+      {/* the two live sight lines: base→P and camera→P — they move
+          WITH the rover and start under its body (the world frame
+          reads P by the ball's placement in the room itself) */}
+      <g strokeDasharray="3 6" strokeWidth={1.4} fill="none" opacity={0.55}>
+        <line x1={baseS.x} y1={baseS.y} x2={pS.x} y2={pS.y} stroke={ACC} />
+        <line x1={camS.x} y1={camS.y} x2={pS.x} y2={pS.y} stroke={VIOLET} />
+      </g>
+
+      {/* the rover: the shared rb-kit robot over its planned drive */}
+      <MobileRobotGlyph pose={base} view={VIEW} trail={DRIVE_PATH} />
+
+      {/* the rigid mounts: the mast run + the tool bracket */}
+      <line x1={baseS.x} y1={baseS.y} x2={camS.x} y2={camS.y} stroke={ACC} strokeWidth={1.6} opacity={0.8} />
+      <line x1={baseS.x} y1={baseS.y} x2={toolS.x} y2={toolS.y} stroke={TOOL_RED} strokeWidth={1.6} opacity={0.8} />
+      <MountDot p={toolS} color={TOOL_RED} />
+      <CamGlyph p={camS} th={cam.th} />
+
+      {/* the FOUR frames — the one shared colour code (R5):
+          world axis-aligned at the room corner with its axis letters,
+          base/tool/camera rotated to their TRUE headings */}
+      <RotTriad p={wS} th={0} identity="world" len={20} labels />
+      <RotTriad p={baseS} th={base.th} identity="base" len={22} />
+      <RotTriad p={toolS} th={tool.th} identity="tool" len={16} />
+      <RotTriad p={camS} th={cam.th} identity="camera" len={17} />
+
+      {/* the one point — it never moves */}
+      <motion.g
+        initial={{ opacity: 0, scale: 0.6 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.1, ...EASE }}
+        style={{ transformOrigin: `${pS.x}px ${pS.y}px` }}
+      >
+        <Aura x={pS.x} y={pS.y} r={30} color={CYAN} pulse={false} />
+        <BallGlyph x={pS.x} y={pS.y} />
+      </motion.g>
+
+      {/* the frame-name labels, one lane each */}
+      <Lbl x={lanes.world.x} y={lanes.world.y} size={11.5} weight={700} fill={AMBER}>{L.nWorld}</Lbl>
+      <Lbl x={lanes.base.x} y={lanes.base.y} size={11.5} weight={700} fill={ACC}>{L.nBase}</Lbl>
+      <Lbl x={lanes.tool.x} y={lanes.tool.y} size={11.5} weight={700} fill={TOOL_RED}>{L.nTool}</Lbl>
+      <Lbl x={lanes.cam.x} y={lanes.cam.y} size={11.5} weight={700} fill={VIOLET}>{L.nCamera}</Lbl>
+      <Lbl x={lanes.p.x} y={lanes.p.y} size={12.5} weight={800} fill={CYAN}>{L.pName}</Lbl>
+
+      {/* the TWO live readouts of the SAME point */}
+      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, ...EASE }}>
+        <FrameChip x={400} y={452} name={L.pInWorld} num={fmtPt(P_WORLD, L.lang, L.unitM)} color={AMBER} />
+      </motion.g>
+      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.55, ...EASE }}>
+        <FrameChip x={700} y={452} name={L.pInCam} num={fmtPt(pCam, L.lang, L.unitM)} color={VIOLET} />
+      </motion.g>
+    </g>
+  );
+
+  const stepContent = (s: number, liveT: number) => {
+    switch (s) {
+      case 0: return <StepFrames labels={L} />;
+      case 1: return <StepTransform labels={L} base={base} cam={cam} tool={tool} pan={pan} />;
+      case 2: return <StepTree labels={L} />;
+      case 3: return <StepRotate labels={L} base={base} cam={cam} pan={pan} />;
+      case 4: return <StepEverywhere labels={L} />;
+      default: return null;
+    }
+  };
+
   return (
     <Scene title={L.title} dwg="DWG RBT-09 · FRAMES" accentVar={ACC}>
-      <Lbl x={480} y={54} size={20} weight={700}>
-        {L.title}
-      </Lbl>
-      {step === 0 ? <StepFrames labels={L} /> : null}
-      {step === 1 ? <StepTransform labels={L} /> : null}
-      {step === 2 ? <StepTree labels={L} /> : null}
-      {step === 3 ? <StepRotate labels={L} stepT={stepT} /> : null}
-      {step === 4 ? <StepEverywhere labels={L} /> : null}
+      <Lbl x={480} y={54} size={20} weight={700}>{L.title}</Lbl>
+      {/* T2 leave: the outgoing step fades across the first 200 ms */}
+      {m.active ? <g opacity={1 - clamp01m(m.u / LEAVE_END)}>{stepContent(m.from, 1)}</g> : null}
+      {/* T1: the persistent stage — one object, the rover tweened by
+          the clock, the frames recomposed from it every frame */}
+      {hasStage(step) || (m.active && hasStage(m.from)) ? stage : null}
+      {/* T2 enter: the incoming step mounts after the morph settles */}
+      {!m.active ? stepContent(step, stepT) : null}
     </Scene>
   );
 }
 
-/* ---------- Step 1: one ball, three frames ---------- */
-
-type Frame = { x: number; y: number; chipY: number; color: string; name: string; num: string; patch?: boolean; rover?: boolean; hollow?: boolean };
+/* ---------- Step 1 (idx 0): one point, two live answers ----------
+   The ball never moves; the rover drives; the amber chip holds the
+   world truth while the violet chip recomputes every tick. */
 
 function StepFrames({ labels: L }: { labels: RbFramesLabels }) {
-  const ball = { x: 480, y: 292 };
-  const frames: Frame[] = [
-    { x: 180, y: 388, chipY: 444, color: GREEN, name: L.nWorld, num: NUM_WORLD, patch: true },
-    { x: 742, y: 356, chipY: 444, color: ACC, name: L.nBase, num: NUM_BASE, rover: true },
-    { x: 620, y: 176, chipY: 232, color: VIOLET, name: L.nCamera, num: NUM_CAM, hollow: true },
-  ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s1Hint}</Lbl>
-
-      {/* the one point — it never moves */}
-      <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1, ...EASE }} style={{ transformOrigin: `${ball.x}px ${ball.y}px` }}>
-        <Aura x={ball.x} y={ball.y} r={44} color={CYAN} pulse={false} />
-        <BallGlyph x={ball.x} y={ball.y} />
-      </motion.g>
-
-      {/* every frame sights the same point */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.15, duration: 0.6 }}>
-        {frames.map((f) => (
-          <line key={f.name} x1={f.x} y1={f.y} x2={ball.x} y2={ball.y} stroke={f.color} strokeWidth={1.4} strokeDasharray="3 6" opacity={0.5} />
-        ))}
-      </motion.g>
-
-      {/* three axis rigs: world (floor corner), base (rover), camera (eye) */}
-      {frames.map((f, i) => (
-        <motion.g key={f.name} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4 + i * 0.25, ...EASE }} style={{ transformOrigin: `${f.x}px ${f.y}px` }}>
-          {f.patch ? <FloorPatch x={f.x} y={f.y} color={f.color} /> : null}
-          {f.rover ? <RoverGlyph x={f.x} y={f.y + 38} /> : null}
-          {f.hollow ? <EyeGlyph x={f.x} y={f.y} color={f.color} /> : null}
-          <TriadGlyph x={f.x} y={f.y} color={f.color} hollow={f.hollow} />
-        </motion.g>
-      ))}
-
-      {/* three DIFFERENT answers for the same ball */}
-      {frames.map((f, i) => (
-        <motion.g key={f.name} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.35 + i * 0.25, ...EASE }}>
-          <FrameChip x={f.x === 620 ? 716 : f.x} y={f.chipY} name={f.name} num={f.num} color={f.color} />
-        </motion.g>
-      ))}
-
-      <Lbl x={480} y={480} size={12.5} fill="var(--ink-2)">{L.s0Footer}</Lbl>
+      <Lbl x={480} y={496} size={12.5} fill="var(--ink-2)">{L.s0Footer}</Lbl>
     </motion.g>
   );
 }
 
-/* ---------- Step 2: the transform base→camera ---------- */
+/* ---------- Step 2 (idx 1): the transform, and the chaining ----------
+   The mast run measured (DimLine, metres) + the camera yaw arc =
+   T_base_camera (a translation + a rotation); the equation line
+   composes the chain and the tool chip shows its translation
+   updating as the rover drives. */
 
-function StepTransform({ labels: L }: { labels: RbFramesLabels }) {
-  const B = { x: 260, y: 350 };
-  const C = { x: 700, y: 190 };
-  const dist = Math.hypot(C.x - B.x, C.y - B.y);
-  const ux = (C.x - B.x) / dist;
-  const uy = (C.y - B.y) / dist;
-  const ang = (Math.atan2(C.y - B.y, C.x - B.x) * 180) / Math.PI;
-  const ex = C.x - 54 * ux;
-  const ey = C.y - 54 * uy;
-  const arcR = 56;
-  const s = { x: B.x + arcR * Math.cos(rad(-64)), y: B.y + arcR * Math.sin(rad(-64)) };
-  const e = { x: B.x + arcR * Math.cos(rad(-24)), y: B.y + arcR * Math.sin(rad(-24)) };
-  const rp = { x: B.x + 80 * Math.cos(rad(-44)), y: B.y + 80 * Math.sin(rad(-44)) };
+function StepTransform({
+  labels: L,
+  base,
+  cam,
+  tool,
+  pan,
+}: {
+  labels: RbFramesLabels;
+  base: { x: number; y: number; th: number };
+  cam: { x: number; y: number; th: number };
+  tool: { x: number; y: number; th: number };
+  pan: number;
+}) {
+  const baseS = VIEW.toScreen(base);
+  const camS = VIEW.toScreen(cam);
+  const toolS = VIEW.toScreen(tool);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s2Hint}</Lbl>
 
-      {/* the two frames, each with the ball's numbers in it */}
-      <motion.g initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1, ...EASE }} style={{ transformOrigin: `${B.x}px ${B.y}px` }}>
-        <RoverGlyph x={B.x} y={B.y + 36} />
-        <TriadGlyph x={B.x} y={B.y} color={ACC} zDir="ul" />
-      </motion.g>
-      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
-        <FrameChip x={260} y={444} name={L.nBase} num={NUM_BASE} color={ACC} />
-      </motion.g>
-      <motion.g initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.55, ...EASE }} style={{ transformOrigin: `${C.x}px ${C.y}px` }}>
-        <EyeGlyph x={C.x} y={C.y} color={VIOLET} />
-        <TriadGlyph x={C.x} y={C.y} color={VIOLET} hollow mirrorX zDir="ul" />
-      </motion.g>
-      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, ...EASE }}>
-        <FrameChip x={830} y={190} name={L.nCamera} num={NUM_CAM} color={VIOLET} w={164} />
+      {/* the chaining equation — Latin math tokens, one label line */}
+      <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, ...EASE }}>
+        <Lbl x={480} y={150} size={13} weight={700} fill="var(--ink)">{L.chainEq}</Lbl>
+        <Lbl x={480} y={170} size={11.5} fill="var(--ink-2)">{L.chainNote}</Lbl>
       </motion.g>
 
-      {/* the transform: a measured translation run + a rotation arc */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.05, duration: 0.45 }}>
-        <DimLine x1={B.x} y1={B.y} x2={ex} y2={ey} color={ACC} />
-      </motion.g>
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.35, duration: 0.3 }}>
-        {arrowHead(ex, ey, ang, ACC, 9)}
-        <Lbl x={480} y={244} size={12.5} weight={600} fill={ACC}>{L.transLabel}</Lbl>
-      </motion.g>
-      <motion.path d={`M ${s.x} ${s.y} A ${arcR} ${arcR} 0 0 1 ${e.x} ${e.y}`} fill="none" stroke={VIOLET} strokeWidth={2}
-        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.45, duration: 0.6, ease: "linear" }} />
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.95, duration: 0.3 }}>
-        {arrowHead(e.x, e.y, -24 + 90, VIOLET)}
-        <Lbl x={rp.x} y={rp.y} size={12.5} weight={600} fill={VIOLET}>{L.rotLabel}</Lbl>
+      {/* the measured mast run: the translation part of T_base_camera */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.4 }}>
+        <DimLine x1={baseS.x} y1={baseS.y} x2={camS.x} y2={camS.y} color={ACC} />
       </motion.g>
 
-      {/* one chip converts the ball's numbers between the two frames */}
-      <motion.g initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 2.15, ...EASE }} style={{ transformOrigin: "480px 322px" }}>
-        <Chip x={480} y={322} label="R · t" color={ACC} fontSize={13.5} h={30} />
-      </motion.g>
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.4, duration: 0.5 }}>
-        <line x1={312} y1={425} x2={449} y2={331} stroke="var(--ink-3)" strokeWidth={1.3} strokeDasharray="3 6" opacity={0.7} />
-        <line x1={752} y1={214} x2={513} y2={312} stroke="var(--ink-3)" strokeWidth={1.3} strokeDasharray="3 6" opacity={0.7} />
+      {/* the yaw arc at the camera: base heading → camera heading */}
+      <motion.path
+        d={arcPathW(cam, 0.3, base.th, cam.th)}
+        fill="none" stroke={VIOLET} strokeWidth={2} strokeLinecap="round"
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.9 }}
+        transition={{ delay: 0.75, duration: 0.5, ease: "linear" }}
+      />
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.15, duration: 0.3 }}>
+        {arrowHead(...arcEnd(cam, 0.3, cam.th), VIOLET)}
       </motion.g>
 
-      <Lbl x={480} y={480} size={12.5} fill="var(--ink-2)">{L.s1Footer}</Lbl>
+      {/* the right lane: the transform's two parts, then the chain */}
+      <motion.g initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.9, ...EASE }}>
+        <Chip x={828} y={186} label={`${L.transLabel} ${fmtLen(MAST_LEN, L.lang)}`} color={ACC} w={150} h={30} fontSize={12} />
+        <Lbl x={828} y={220} size={12} weight={600} fill={VIOLET}>{`${L.rotLabel} ${fmtAngle(pan, L.lang)}`}</Lbl>
+      </motion.g>
+      <motion.g initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.25, ...EASE }}>
+        <FrameChip x={828} y={268} name={L.toolInWorld} num={fmtPt(tool, L.lang, L.unitM)} color={TOOL_RED} />
+        <line x1={733} y1={268} x2={toolS.x + 14} y2={toolS.y + 6} stroke="var(--ink-3)" strokeWidth={1.3} strokeDasharray="3 6" opacity={0.7} />
+      </motion.g>
+
+      <Lbl x={480} y={496} size={12.5} fill="var(--ink-2)">{L.s1Footer}</Lbl>
     </motion.g>
   );
 }
 
-/* ---------- Step 3: the tree answers ---------- */
+/* the screen point + tangent angle of an arc's end (for its arrowhead):
+   the arc travels CCW in math angles, which the y-flip turns into a
+   screen tangent of −(a1 + 90°) */
+function arcEnd(c: { x: number; y: number }, rM: number, a1: number): [number, number, number] {
+  const p = VIEW.toScreen({ x: c.x + rM * Math.cos(a1), y: c.y + rM * Math.sin(a1) });
+  return [p.x, p.y, -(a1 * 180) / Math.PI - 90];
+}
 
-const TREE_X = 430;
+/* ---------- Step 3 (idx 2): the tree answers ----------
+   world → base → camera → ball pills; one transform chip per branch;
+   a query pulse walks ball→world lighting every hop it crosses. */
+
+const TREE_X = 440;
+const TREE_YS = [156, 238, 320, 402];
 /* pulse arrival fractions per node (world, base, camera, ball) */
 const LITF = [0.91, 0.577, 0.244, 0.02];
 
 function StepTree({ labels: L }: { labels: RbFramesLabels }) {
   const names = [L.nWorld, L.nBase, L.nCamera, L.nBall];
-  const colors = [GREEN, ACC, VIOLET, CYAN];
-  const ys = [156, 238, 320, 402];
+  const colors = [AMBER, ACC, VIOLET, CYAN];
   const W = 210;
   const H = 44;
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s3Hint}</Lbl>
 
-      <TreeChain x={TREE_X} ys={ys} w={W} h={H} names={names} colors={colors} />
+      <TreeChain x={TREE_X} ys={TREE_YS} w={W} h={H} names={names} colors={colors} />
 
       {/* one transform chip rides each branch */}
-      {ys.slice(0, -1).map((y, i) => (
-        <motion.g key={names[i]} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.1 + i * 0.15, ...EASE }} style={{ transformOrigin: `620px ${(y + ys[i + 1]) / 2}px` }}>
-          <Chip x={620} y={(y + ys[i + 1]) / 2} label="R · t" color={colors[i + 1]} fontSize={12} h={26} />
+      {TREE_YS.slice(0, -1).map((y, i) => (
+        <motion.g key={names[i]} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.1 + i * 0.15, ...EASE }} style={{ transformOrigin: `640px ${(y + TREE_YS[i + 1]) / 2}px` }}>
+          <Chip x={640} y={(y + TREE_YS[i + 1]) / 2} label={L.rDotT} color={colors[i + 1]} fontSize={12} h={26} />
         </motion.g>
       ))}
 
       {/* a query pulse walks ball→world, lighting every hop */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.25, duration: 0.4 }}>
-        <Lbl x={430} y={444} size={12.5} fill={CYAN}>{L.query}</Lbl>
+        <Lbl x={TREE_X} y={444} size={12.5} fill={CYAN}>{L.query}</Lbl>
       </motion.g>
       <motion.g initial={{ y: 402 }} animate={{ y: [402, 361, 320, 279, 238, 197, 156] }} transition={{ duration: 2.3, delay: 1.5, times: [0, 0.167, 0.333, 0.5, 0.667, 0.833, 1], ease: "linear" }}>
         <motion.circle cx={TREE_X} r={5.5} fill={ACC} className="dw-glow-robotics" initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0, 1, 0, 1, 0] }} transition={{ duration: 2.3, delay: 1.5, times: [0, 0.08, 0.333, 0.383, 0.667, 0.717, 1] }} />
       </motion.g>
-      {ys.map((y, i) => (
+      {TREE_YS.map((y, i) => (
         <motion.rect key={names[i]} x={TREE_X - W / 2} y={y - H / 2} width={W} height={H} rx={H / 2} fill="none" stroke={colors[i]} strokeWidth={3.5}
           initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1] }} transition={{ duration: 2.3, delay: 1.5, times: [0, Math.max(0.001, LITF[i] - 0.015), LITF[i], 1] }} />
       ))}
 
-      <Lbl x={480} y={480} size={12.5} fill="var(--ink-2)">{L.s2Footer}</Lbl>
+      <Lbl x={480} y={496} size={12.5} fill="var(--ink-2)">{L.s2Footer}</Lbl>
     </motion.g>
   );
 }
 
-/* ---------- Step 4: turn the camera, the numbers jump ---------- */
+/* ---------- Step 4 (idx 3): turn the camera, the numbers move ----------
+   The mast pans 15°→55° (panAt rides stepT); the violet chip in the
+   persistent stage recomputes LIVE while the amber chip stays — no
+   staged flicker: the numbers really move. */
 
-function StepRotate({ labels: L, stepT }: { labels: RbFramesLabels; stepT: number }) {
-  const C = { x: 330, y: 280 };
-  /* deterministic beat: the sweep phase rides stepT — the first 0.62 of
-     the step turns the rig, the framer keyframes land the rest with EASE */
-  const phase = clamp01(stepT / 0.62);
-  const rotFrom = Math.round(phase * 400) / 10;
-  const arcR = 74;
-  const p0 = { x: C.x + arcR, y: C.y };
-  const p1 = { x: C.x + arcR * Math.cos(rad(40)), y: C.y + arcR * Math.sin(rad(40)) };
-  const dp = { x: C.x + 96 * Math.cos(rad(20)), y: C.y + 96 * Math.sin(rad(20)) };
+function StepRotate({
+  labels: L,
+  base,
+  cam,
+  pan,
+}: {
+  labels: RbFramesLabels;
+  base: { x: number; y: number; th: number };
+  cam: { x: number; y: number; th: number };
+  pan: number;
+}) {
+  const camS = VIEW.toScreen(cam);
+  const pS = VIEW.toScreen(P_WORLD);
+  const end = arcEnd(cam, 0.28, base.th + PAN_TO);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s4Hint}</Lbl>
 
-      {/* the frozen truth — the ball never moves */}
-      <motion.g initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2, ...EASE }} style={{ transformOrigin: "640px 280px" }}>
-        <Aura x={640} y={280} r={40} color={CYAN} pulse={false} />
-        <BallGlyph x={640} y={280} />
-      </motion.g>
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.5 }}>
-        <line x1={414} y1={280} x2={622} y2={280} stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="3 6" opacity={0.6} />
-        <Lbl x={640} y={332} size={12.5} fill="var(--ink-2)">{L.ballStatic}</Lbl>
-      </motion.g>
-
-      {/* the 40° sweep the rig is about to ride */}
-      <motion.path d={`M ${p0.x} ${p0.y} A ${arcR} ${arcR} 0 0 1 ${p1.x} ${p1.y}`} fill="none" stroke={VIOLET} strokeWidth={2}
-        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.4, duration: 0.7, ease: "linear" }} />
+      {/* the 40° rail the pan rides (PAN_FROM → PAN_TO around the camera) */}
+      <motion.path
+        d={arcPathW(cam, 0.28, base.th + PAN_FROM, base.th + PAN_TO)}
+        fill="none" stroke={VIOLET} strokeWidth={2} strokeLinecap="round"
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ delay: 0.4, duration: 0.7, ease: "linear" }}
+      />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.3 }}>
-        {arrowHead(p1.x, p1.y, 130, VIOLET)}
-        <Lbl x={dp.x} y={dp.y} size={12.5} weight={700} fill={VIOLET}>40°</Lbl>
+        {arrowHead(...end, VIOLET)}
+        <Lbl x={camS.x - 56} y={camS.y - 62} size={12.5} weight={700} fill={VIOLET}>{`${L.rotLabel} ${fmtAngle(pan, L.lang)}`}</Lbl>
       </motion.g>
 
-      {/* the camera rig turns in place — the phase rides stepT */}
-      <motion.g
-        initial={{ opacity: 0, rotate: rotFrom }}
-        animate={{ opacity: 1, rotate: [rotFrom, 40] }}
-        transition={{ opacity: { delay: 0.2, duration: 0.4 }, rotate: { delay: 0.55, duration: 1.35, ease: EASE.ease } }}
-        style={{ transformOrigin: `${C.x}px ${C.y}px` }}
-      >
-        <EyeGlyph x={C.x} y={C.y} color={VIOLET} />
-        <TriadGlyph x={C.x} y={C.y} color={VIOLET} hollow />
+      {/* the frozen truth + the still chip's note */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.5 }}>
+        <Lbl x={pS.x} y={pS.y - 34} size={12.5} fill="var(--ink-2)">{L.ballStatic}</Lbl>
+      </motion.g>
+      <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, ...EASE }}>
+        <Lbl x={400} y={484} size={12} weight={600} fill={AMBER}>{L.stays}</Lbl>
       </motion.g>
 
-      {/* the camera-frame chip: the readout flickers to new numbers */}
-      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
-        <rect x={230} y={402} width={200} height={48} rx={10} fill="var(--card)" stroke={VIOLET} strokeWidth={1.6} />
-        <Lbl x={330} y={419} size={12.5} weight={700} fill={VIOLET}>{L.nCamera}</Lbl>
-        <motion.g initial={{ opacity: 1 }} animate={{ opacity: [1, 1, 0, 0.85, 0, 0] }} transition={{ duration: 2.6, times: [0, 0.55, 0.62, 0.66, 0.7, 1] }}>
-          <Lbl x={330} y={438} size={14} weight={700} fill="var(--ink-2)">{NUM_CAM}</Lbl>
-        </motion.g>
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 0.15, 1, 1] }} transition={{ duration: 2.6, times: [0, 0.55, 0.62, 0.66, 0.7, 1] }}>
-          <Lbl x={330} y={438} size={14} weight={700} fill={VIOLET}>{NUM_CAM_ROT}</Lbl>
-        </motion.g>
-      </motion.g>
-
-      {/* the world chip does not move a digit */}
-      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, ...EASE }}>
-        <FrameChip x={790} y={420} name={L.nWorld} num={NUM_WORLD} color={GREEN} w={180} />
-        <Lbl x={790} y={462} size={12} weight={600} fill={GREEN}>{L.stays}</Lbl>
-      </motion.g>
-
-      <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.3, duration: 0.5 }}>
-        <Chip x={480} y={478} label={L.verdict} color={ACC} fontSize={13} h={28} />
+      <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.0, duration: 0.5 }}>
+        <Chip x={480} y={508} label={L.verdict} color={ACC} fontSize={13} h={28} />
       </motion.g>
     </motion.g>
   );
 }
 
-/* ---------- Step 5: everywhere — the shared language ---------- */
+/* ---------- Step 5 (idx 4): everywhere — the shared language ---------- */
 
 function StepEverywhere({ labels: L }: { labels: RbFramesLabels }) {
   const names = [L.nWorld, L.nBase, L.nCamera, L.nBall];
-  const colors = [GREEN, ACC, VIOLET, CYAN];
+  const colors = [AMBER, ACC, VIOLET, CYAN];
   const rows = [
     { y: 192, kind: "arm" as const, color: AMBER, name: L.usrArm },
     { y: 290, kind: "rover" as const, color: ACC, name: L.usrRover },
@@ -331,7 +425,7 @@ function StepEverywhere({ labels: L }: { labels: RbFramesLabels }) {
       ))}
 
       <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.7, duration: 0.5 }}>
-        <Chip x={480} y={478} label={L.summary} color={ACC} fontSize={13} h={28} />
+        <Chip x={480} y={508} label={L.summary} color={ACC} fontSize={13} h={28} />
       </motion.g>
     </motion.g>
   );

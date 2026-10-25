@@ -7,6 +7,11 @@
    ============================================================ */
 
 export interface RbFramesLabels {
+  /** the labels tree knows its own language — the formatters need it
+   *  (the rb-kinematics-scene-labels pattern: fmtPt/fmtNum read it) */
+  lang: "ar" | "en";
+  /** the metre unit word after a coordinate pair (م / m) */
+  unitM: string;
   title: string;
   s1Hint: string;
   s2Hint: string;
@@ -16,10 +21,26 @@ export interface RbFramesLabels {
   /* step 1 — one ball, three frames (frame names + schematic footer) */
   nWorld: string;
   nBase: string;
+  nTool: string;
   nCamera: string;
   nBall: string;
+  /** the one point's name — a Latin math token in BOTH languages
+   *  (the AR prose itself says «النقطة P») */
+  pName: string;
+  /** the TWO live chips reading the SAME point (world never moves,
+   *  camera recomputes every stepT tick through the inverse transform) */
+  pInWorld: string;
+  pInCam: string;
   s0Footer: string;
-  /* step 2 — the transform between two frames */
+  /* step 2 — the transform between two frames + the chaining equation */
+  /** the chaining equation — Latin math tokens, language-neutral */
+  chainEq: string;
+  /** the note under it: composition is multiply-along-the-way */
+  chainNote: string;
+  /** the tool chip's title on the chaining step */
+  toolInWorld: string;
+  /** the per-branch transform chip on the tree steps (R·t — Latin) */
+  rDotT: string;
   transLabel: string;
   rotLabel: string;
   s1Footer: string;
@@ -39,6 +60,8 @@ export interface RbFramesLabels {
 
 export const RB_FRAMES_SCENE_LABELS: Record<"ar" | "en", RbFramesLabels> = {
   ar: {
+    lang: "ar",
+    unitM: "م",
     title: "الإطارات المرجعية",
     s1Hint: "كرة واحدة لا تتحرك: إحداثياتها تختلف باختلاف الإطار الذي تسأل عنه",
     s2Hint: "بين أي إطارين تحويل واحد: إزاحة تُقرّب الأطر ودوران يوازح الميل",
@@ -47,8 +70,16 @@ export const RB_FRAMES_SCENE_LABELS: Record<"ar" | "en", RbFramesLabels> = {
     s5Hint: "ذراع تلتقط، مركبة تتفادى، كاميرا ترصد — كلها أسئلة بين أطر",
     nWorld: "العالم",
     nBase: "القاعدة",
+    nTool: "الأداة",
     nCamera: "الكاميرا",
     nBall: "الكرة",
+    pName: "P",
+    pInWorld: "P في إطار العالم",
+    pInCam: "P في إطار الكاميرا",
+    chainEq: "T_world_tool = T_world_base · T_base_tool",
+    chainNote: "تُضرب التحويلات على الطريق: ميل القاعدة يُدير إزاحة الأداة",
+    toolInWorld: "الأداة في إطار العالم",
+    rDotT: "R · t",
     s0Footer: "نقطة واحدة وثلاثة أجوبة — أرقام توضيحية",
     transLabel: "إزاحة",
     rotLabel: "دوران",
@@ -64,6 +95,8 @@ export const RB_FRAMES_SCENE_LABELS: Record<"ar" | "en", RbFramesLabels> = {
     summary: "كل الروبوتات تتحدث لغة التحويلات",
   },
   en: {
+    lang: "en",
+    unitM: "m",
     title: "Coordinate Frames",
     s1Hint: "one ball that never moves — its numbers differ in every frame",
     s2Hint: "between two frames lives one transform: a translation + a rotation",
@@ -72,8 +105,16 @@ export const RB_FRAMES_SCENE_LABELS: Record<"ar" | "en", RbFramesLabels> = {
     s5Hint: "an arm picks, a rover dodges, a camera spots — frames everywhere",
     nWorld: "world",
     nBase: "base",
+    nTool: "tool",
     nCamera: "camera",
     nBall: "ball",
+    pName: "P",
+    pInWorld: "P in world",
+    pInCam: "P in camera",
+    chainEq: "T_world_tool = T_world_base · T_base_tool",
+    chainNote: "multiplied along the way: the base heading turns the tool's offset",
+    toolInWorld: "tool in world",
+    rDotT: "R · t",
     s0Footer: "one point, three answers (schematic)",
     transLabel: "translation",
     rotLabel: "rotation",

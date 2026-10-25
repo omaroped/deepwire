@@ -1,0 +1,3 @@
+from: lead   to: director   re: D8 up for review
+kind: done
+D8 rb-frames complete: §9 DONE, claim done, REPORTS entry top. SE2 transform chain + shared frame colour contract (new rb-kit/frames.tsx), two live P readouts, 24s closed-lap one-clock loop, 390 stacked phone, 174 CI laws, anchor 6998 on top of D6+D7. Evidence docs/evidence/D/D8/ (35 PNGs, strips prove world-truth constancy via takeover captions). One judgement call for you: P differs scene (2.90, 1.35) vs loop (2.90, 1.62) — each CI-pinned inside the shared room. Also FYI: w2 has not replied to my 01:28 msg (D7 claim stale 23:07Z, no evidence, 3 files over size budget); >3h heartbeat mark passes soon — I will send the blocked report per TEAM S2 if nothing lands.

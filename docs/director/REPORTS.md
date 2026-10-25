@@ -13,7 +13,33 @@
 
 ## Entries
 
-### D6 — rb-localization particle filter rebuild (w1, lead-reviewed + folded) — 5765b24
+### D8 — rb-frames rebuild (lead, TEAM S2 flow complete) — <evidence commit 8cff2c4>
+Changed: scene on the rb-kit — pure SE2 poses module (compose/expressIn, T_world_tool =
+T_world_base · T_base_tool, inverse round-trip 0.01 m = one q2 step), derived fitView
+(120 px/m), shared-colour AxisTriads (world amber / base accent / tool red-green / camera
+violet — new rb-kit/frames.tsx contract), point P in TWO live readouts (world constant,
+camera flipping sign across the bearing on the rotate step), chaining equation label;
+24 s closed-lap loop on ONE clock (17 keyTimes, seam exact POS[0]==POS[16], heading +2π
+wrap, world chip constant vs riding chip recomputed at 4 takeovers, 59.4% stage fill);
+content narrations (shared colours, P-in-two-frames, chaining worked example
+(0.60,0.40)/20° → (0.75,0.56) m) + quiz 5→10 (3 read-the-picture, chaining, common
+mistake); 390×680 stacked phone composition (readouts + chain numbers under the stage,
+desktop byte-identical). CI: tests/ci/rb-frames.test.mjs — 174 laws (SE2 algebra, screen
+truth 0.0000/0.0048 px, takeover truths, closure, label hygiene) wired into test:ci.
+Anchor 6902→6998 (named movers; resolved on top of w1's D6 + w2's D7 bumps). motionIdeas
+rover-lap + chip-counter declared; GlowNode grew a motionMap prop + registry body-redirect
+after the W6-P6.1 splits (scan-file-size clean for all rb-frames/rb-kinematics files).
+Evidence: docs/evidence/D/D8/ — before/ 11 + 24 after (AR 1440+390 md5-unique vs EN 1440,
+7 probe stepT states, loop strips 1280+390 whose captions print base position + riding-chip
+takeover truths while P_WORLD stays fixed).
+Gates: test:ci exit 0 (full suite incl. 196+174 law asserts); gates:commit green per commit.
+Not done / doubts: P's pose-module value (2.90, 1.35) differs from the loop's (2.90, 1.62) —
+each scene pins its own P inside the shared room (CI-pinned cross-scene ROOM equality);
+noted for the Director's judgement. rb-slam* file sizes + missing D7 evidence are w2's
+(lead msg 20261025T0128Z, no reply yet).
+Next: D10 rb-sensors (lead, lowest free).
+
+### D6 — rb-localization — rb-localization particle filter rebuild (w1, lead-reviewed + folded) — 5765b24
 Changed: real room (rb-kit Room 8×6 m + 4 numbered Landmarks) + ONE kit MobileRobotGlyph,
 fitView, metres (R4); a REAL pure filter (mulberry32, motion model, Gaussian range
 likelihood, low-variance resampling + roughening) drives scene AND 32 s loop from one

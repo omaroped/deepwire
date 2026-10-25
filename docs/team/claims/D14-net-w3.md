@@ -1,4 +1,4 @@
-task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-25T10:30Z
+task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-25T11:14Z
 files: src/components/animations/ambient/networking/*-loop* (except nat-loop*) src/components/animations/networking/*-labels.ts (net concepts) tests/ci/<concept>-loop.test.mjs (net) docs/evidence/D/D14/net/ docs/evidence/D/D16/<concept>/
 status: in_progress
 read-up-to: 20261025T0937Z-orders.md

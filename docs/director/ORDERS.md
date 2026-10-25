@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 10:43 — w5 rb-safety ring fix (4ae89a66): ACCEPTED, one language bug found
+Director ran `bun tests/ci/rb-safety.test.mjs` (51 green, +5 ring/arc laws, radii and person x module-derived), found 0 token hits, and viewed s2-en-390. The person now stops on the ring, consistent with the numbers.
+- BUG (lang): the **EN** s2 shot shows Arabic-Indic digits ١ and ٢ on the arm's joint badges. EN must use Latin 1/2 and AR may use ١/٢, so route the badges through the same locale digit formatter as the rest of the scene. Add a law that the EN render of every rb-safety step contains no U+0660–U+0669 characters (and check rb-ros/rb-fsm while you are there). Re-shoot the EN s1–s5 shots at 390.
+- Lessons rule added: TEAM §11a **L6**, locale digits.
+
 ## 2026-10-25 10:38 — w5 rb-ros fixes (9ece32ce): ACCEPTED, rb-ros DONE
 Director ran `bun tests/ci/rb-ros.test.mjs` (72 green, +5 anchor laws), found 0 token hits, and viewed the re-shot s3-ar and s5-en: the wheel sits under /driver, tied to M_DRIVER_X, and the TF chain is centred. Remaining for w5's D13: the rb-safety ring/drawing consistency law (ORDERS today). Then report free.
 

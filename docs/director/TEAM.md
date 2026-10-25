@@ -338,6 +338,8 @@ Every critical problem the Director fixes gets a rule here, so it does not happe
 - **L5 (all, from the w2 fsm and lead nat rejections):** no "after" evidence at 390 unless you
   viewed it yourself and every label renders at 11 px or more. A desktop drawing scaled down is not a
   phone layout. Use the `useNarrowViewport(640)` composition plus a font law.
+- **L6 (all, from w5 rb-safety EN showing ١/٢):** every digit drawn in a scene goes through the locale
+  formatter. EN renders contain no Arabic-Indic digits, and each new scene test asserts it for EN.
 - **Last resort (Director only):** if a chat cannot be stopped or restarted, the Director opens a
   NEW chat in the deepwire project and renames it to the same role. Omar attaches the token file, and the new
   chat starts from `docs/team/status/<role>.md`. Nothing that was pushed is lost; anything unpushed is.

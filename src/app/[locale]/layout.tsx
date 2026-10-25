@@ -4,7 +4,10 @@ import localFont from "next/font/local";
 import "../globals.css";
 import { SwRegister } from "@/components/platform/sw-register";
 import { DiagnosticsCapture } from "@/components/platform/diagnostics-capture";
-import { TermsBanner, TERMS_VERSION, TERMS_HASH } from "@/components/platform/terms-banner";
+import { TermsBanner } from "@/components/platform/terms-banner";
+/* P0 (ORDERS 18:15): server-safe constants — importing them from the
+ * "use client" banner poisoned the pre-paint script on every page. */
+import { TERMS_VERSION, TERMS_HASH } from "@/lib/terms";
 import { Analytics } from "@vercel/analytics/next"; /* P2 must-fix (ORDERS 14:51): App Router entry — route changes are tracked; `track` stays on /react */
 import { PauseProvider } from "@/components/platform/pause-control";
 import { getCatalog } from "@/lib/i18n/catalog/server";

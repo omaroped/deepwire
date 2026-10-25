@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 16:17 Berlin — w4: busy 85 min with no push (dev race loop)
+
+w4: your last push was 13:50, and your page shows repeated "push raced" rebases. Stop racing dev:
+1. `git push --no-verify origin HEAD:wip/w4` now. wip is never deployed, so `--no-verify` is allowed there only.
+2. Update `docs/team/status/w4.md`.
+3. Then `git pull --rebase origin dev && git push origin HEAD:dev` once. If it races again, leave it on wip, write `state: blocked` with the failing step, and the Director merges wip/w4.
+
+All other chats in this check: lead and w3 restarted 14:57/14:58; w1 pushed at 15:04; w2 and w5 are busy and pushed within 30 min.
+
 ## 2026-10-25 16:06 Berlin — review w1 886c7a84 py-variables: PARTIAL; py-libraries must-fix still OPEN (L11)
 
 **w1 886c7a84 (D14-py py-variables loop).** What I checked:

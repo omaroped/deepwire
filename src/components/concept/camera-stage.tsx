@@ -252,8 +252,13 @@ export function CameraStage({
           on fresh opens; state changes only inside timeout callbacks.
           Q4.6: on phone the pan hint moves into the dock row below the
           stage (rendered there) — floating chrome over camera-magnified
-          text is exactly the Q2.4 violation class. */}
-      {!phone ? (
+          text is exactly the Q2.4 violation class.
+          D18 (ORDERS 10:13): the pan hint is DESKTOP prose — right-drag
+          + wheel mean nothing on touch, and at 390 the FABs cover it.
+          Coarse pointers get NO pan hint (the gestures are native);
+          the chip renders only behind a !coarsePointer guard (law:
+          tests/ci/camera-hints.test.mjs). */}
+      {!phone && !coarsePointer ? (
         <HintChip key={`pan-${resetKey}`} text={panHint} dismissed={hintDismissed} onDismiss={dismissHints} delay={700} />
       ) : null}
       {!coarsePointer && tiltMode ? (
@@ -277,7 +282,9 @@ export function CameraStage({
               camera ×{camK.toFixed(2)}
             </span>
           ) : null}
-          <HintChip key={`pan-${resetKey}`} text={panHint} dismissed={hintDismissed} onDismiss={dismissHints} delay={700} docked />
+          {!coarsePointer ? (
+            <HintChip key={`pan-${resetKey}`} text={panHint} dismissed={hintDismissed} onDismiss={dismissHints} delay={700} docked />
+          ) : null}
         </div>
       ) : (
         dockPill("absolute bottom-2 right-2 z-10 flex items-center gap-1 rounded-full border border-[var(--hairline)] bg-[var(--card)]/95 py-1 ps-1 pe-1 shadow-sm backdrop-blur")

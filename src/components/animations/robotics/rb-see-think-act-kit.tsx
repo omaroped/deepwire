@@ -5,12 +5,18 @@
    Node anchors + the three cycle bezier arrows, with mover ride
    routes sampled from the SAME curves (riders track their strokes),
    quantized node glyphs (sensor eye / think box / act motor with
-   its command spin) and the corridor rover.
+   its command spin) — plus the D13 derived metre views: every
+   robot in this concept is the rb-kit ONE robot (MobileRobotGlyph)
+   or the rb-kit arm (ArmGlyph) placed through a fitView-derived
+   view at metre poses, never hand-placed pixels. The retired box
+   figures (RoverGlyph / VacuumGlyph / CobotGlyph) are GONE — the
+   kit keeps only non-robot glyphs (D13 §5 kit rules).
    Imported by rb-see-think-act-scene.tsx exclusively.
    ============================================================ */
 
 import React from "react";
 import { motion } from "framer-motion";
+import { fitView, makeView, type Bounds, type View } from "./rb-kit";
 
 /* q2 quantizer law — every trig-derived coordinate passes through q2
    (Node/browser trig differ in the last ULP; unquantized coords made
@@ -61,7 +67,7 @@ export const A2E = {
   head: `M ${EYE.x - 66} ${EYE.y - 16} L ${EYE.x - 26} ${EYE.y - 30} L ${EYE.x - 44} ${EYE.y + 6} Z`,
 };
 
-/* ---------- node glyphs ---------- */
+/* ---------- node glyphs (the diagram's own icons — not robots) ---------- */
 
 export function EyeGlyph() {
   return (
@@ -115,57 +121,73 @@ export function ActMotorGlyph({ spinAt = -1 }: { spinAt?: number }) {
   );
 }
 
-/* the corridor rover (centered at 0,0 — the caller translates it) */
-export function RoverGlyph() {
-  return (
-    <g>
-      <rect x={-22} y={-11} width={44} height={22} rx={6} fill="var(--card)" stroke="var(--mod-robotics)" strokeWidth={1.8} />
-      <rect x={-14} y={-7} width={18} height={10} rx={3} fill="var(--mod-robotics)" opacity={0.25} />
-      <circle cx={-12} cy={13} r={6} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.4} />
-      <circle cx={12} cy={13} r={6} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.4} />
-      <circle cx={15} cy={-3} r={2.4} fill="var(--net-cyan)" />
-    </g>
-  );
+/* ---------- the derived metre views (D13: fitView, never hand-placed) ----------
+   Layout bands follow the accepted D7 pattern (rb-slam-scene-parts): each
+   world fits into the teaching area BELOW the header band (title + hint,
+   y ≤ 140) and ABOVE the bottom furniture lane (footer chips, 64 px). The
+   three worlds are the metre equivalents of this scene's retired
+   fixed-pixel floors, authored at 100 px/m so the old choreography ports
+   one-to-one; the scale itself always falls out of fitView. */
+
+const AREA_Y = 152;
+const AREA_H = 540 - AREA_Y - 64; /* 324 */
+
+function fitBand(bounds: Bounds, pad: number): View {
+  const f = fitView(bounds, 960, AREA_H, pad);
+  return makeView({ x: f.origin.x, y: f.origin.y + AREA_Y }, f.pxPerM);
 }
 
-/* ---------- step-5 body interiors (the scene owns cards + labels) ---------- */
+/* step 2 floor (the confident blind): a 6.6 × 2.7 m corridor — the
+   height-bound fit gives 102.22 px/m, floor ≈ 675 × 276 px centred
+   under the header band (the old card's exact spot). */
+export const CORRIDOR = { w: 6.6, h: 2.7 };
+export const CORRIDOR_VIEW: View = fitBand({ minX: 0, minY: 0, maxX: CORRIDOR.w, maxY: CORRIDOR.h }, 24);
 
-export function VacuumGlyph() {
-  return (
-    <g>
-      <rect x={270} y={350} width={18} height={80} rx={4} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1.6} />
-      <circle cx={190} cy={408} r={26} fill="var(--card)" stroke="var(--mod-robotics)" strokeWidth={2.2} />
-      <circle cx={190} cy={408} r={15} fill="var(--panel)" stroke="var(--mod-robotics)" strokeWidth={1.4} />
-      <path d="M 216 408 C 234 400 240 396 248 394" fill="none" stroke="var(--net-cyan)" strokeWidth={1.6} strokeDasharray="3 4" />
-    </g>
-  );
-}
+/* the blind drive, in metres: lane offset, chassis-centre x at drive
+   start / at impact, the recoil, the box on the lane, the pose the
+   glyph holds while the keyframed screen offset replays the drive */
+export const DRIVE_Y = 0.5;
+export const DRIVE = { from: 2.25, hit: 3.05, recoil: 0.07 };
+export const OBSTACLE = { x0: 3.7, x1: 4.2, y0: 0.4, y1: 0.75 };
+export const BLIND_POSE = { x: DRIVE.hit, y: DRIVE_Y, th: 0 };
 
-export function CobotGlyph() {
-  return (
-    <g>
-      <line x1={650} y1={430} x2={850} y2={430} stroke="var(--ink-3)" strokeWidth={2} />
-      {/* human hand reaching in */}
-      <g stroke="var(--ink-2)" strokeWidth={2} strokeLinecap="round">
-        <path d="M 850 396 L 806 396 L 794 386" fill="none" />
-        {[0, 1, 2].map((k) => (
-          <line key={k} x1={806} y1={396} x2={796} y2={402 + k * 7} />
-        ))}
-      </g>
-      {/* the arm easing away */}
-      <g transform="translate(700 430)">
-        <g transform="rotate(-70)">
-          <rect x={-6} y={-7} width={84} height={14} rx={7} fill="var(--card)" stroke="var(--mod-robotics)" strokeWidth={1.8} />
-          <g transform="translate(76 0)">
-            <g transform="rotate(46)">
-              <rect x={-5} y={-5} width={64} height={10} rx={5} fill="var(--card)" stroke="var(--mod-robotics)" strokeWidth={1.8} />
-              <circle cx={58} cy={0} r={8} fill="var(--card)" stroke="var(--net-green)" strokeWidth={1.8} />
-              <circle cx={58} cy={0} r={3} fill="var(--net-green)" />
-            </g>
-          </g>
-        </g>
-      </g>
-      <circle cx={700} cy={430} r={7} fill="var(--card)" stroke="var(--mod-robotics)" strokeWidth={1.8} />
-    </g>
-  );
-}
+/* step 3 floor (closing the loop): a 5.6 × 2.7 m floor + 0.2 m label
+   margin — height-bound fit gives 89.03 px/m and a floor right edge
+   ≈ x 729, clear of the error-bar card at x 740. */
+export const CONVERGE = { w: 5.6, h: 2.7 };
+const CONVERGE_MARGIN = 0.2;
+export const CONVERGE_VIEW: View = fitBand(
+  { minX: -CONVERGE_MARGIN, minY: -CONVERGE_MARGIN, maxX: CONVERGE.w + CONVERGE_MARGIN, maxY: CONVERGE.h + CONVERGE_MARGIN },
+  24,
+);
+
+/* the desired path in metres + the error sag (the old 26 px inset
+   reads as 0.29 m at this scale); the actual path's controls sag by
+   live error × sag along the same 1.4/2.6 · 0.8/1.8 shape as before */
+export const CONVERGE_PATH = {
+  from: [0.4, 0.5] as Pt,
+  c1: [1.6, 1.05] as Pt,
+  c2: [3.1, 1.5] as Pt,
+  to: [5.1, 1.9] as Pt,
+  sag: 0.29,
+};
+
+/* step 5 (every robot, one loop): ONE platform view for the two mobile
+   bodies — the declared 2.76 m height pins the height-bound fitView
+   scale at exactly 100 px/m (0.40 m chassis = 40 px), the corridor's
+   platform scale; the bodies sit 2.6 m apart under their cards. */
+export const TRIO_VIEW: View = fitBand({ minX: 0, minY: 0, maxX: 5.2, maxY: 2.76 }, 24);
+export const TRIO_POSES = {
+  vacuum: { x: 0.1, y: 0.92, th: 0 },
+  rover: { x: 2.7, y: 0.92, th: 0 },
+};
+
+/* the cobot is the rb-kit arm: its 0.95 m fit envelope (links
+   [0.5, 0.4] reach 0.9 m) fitted into the third card's 240 × 270 box
+   at stage (630, 190) so the pedestal lands mid-card */
+export const ARM_VIEW: View = (() => {
+  const f = fitView({ minX: -0.25, minY: -0.1, maxX: 0.7, maxY: 0.85 }, 240, 270, 24);
+  return makeView({ x: 630 + f.origin.x, y: 190 + f.origin.y }, f.pxPerM);
+})();
+export const ARM_Q = [0.9, 0.7];
+export const ARM_LINKS = [0.5, 0.4];

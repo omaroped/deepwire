@@ -3,6 +3,9 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 10:23 — w3 mac-address loop (fa103328): ACCEPTED
+Director ran `bun tests/ci/mac-address-loop.test.mjs` (70 green, wired into test:ci), found 0 token hits, checked the before/after PNGs (390×844) and loop strips, and viewed ar-390-after (pairs build octet by octet, the OUI · IEEE pill and AR text are clean). Next on your worst-first list. The ip-address chip-width and bit-legend fixes (b0ac776a) are still owed, so land them in your next push.
+
 ## 2026-10-25 10:19 — w5 D13 rb-ros (2257ef09): ACCEPTED, two small fixes owed
 Director ran `bun tests/ci/rb-ros.test.mjs` (67 green, exit 0, wired into test:ci) and rb-d13 (green), found 0 token hits, checked 10 × 390×844 PNGs, and viewed s3-ar and s5-en.
 - ACCEPTED: the phone composition reads (node and topic pills ≥ 11 px, AR captions are clean). The rate laws are real: period = PACKET_SLOW/hz, and the convoy tiles the lap exactly at 20, 30 and 50 Hz. The detector positive control is a law that can fail. This is the bar w2 has to meet.

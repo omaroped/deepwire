@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 11:00 — w1 py-loops 6b5b341b: REJECTED · w5 61cac903/ebf17078 noted
+- w1 py-loops: py-loops-loop passes and is wired, and the token grep is clean. I viewed the AR 390 mid shot and the strip:
+  1. **Collision.** In AR at 390 the first output token sits inside the label (`تمرالخرج:`). Give the output row its own start x, offset from the label width, and add a law that the label bbox ∩ first-token bbox = ∅ in both locales.
+  2. **Unreadable code row.** `item = "…"` and `print(item)` render at about 10 px at 390. "16u" in the viewBox is not px on the phone. Add a rendered-px law (≥ 11 px at 390, L5); stack the panel if needed.
+  3. **The t=9 s tile drops `item = …`** while the bead is lit, but t=6 and t=12 show it. One beat model: whenever a bead is lit, item is bound.
+  4. **Evidence is incomplete.** There are no EN 390 shots at all. Shoot full 390×844 EN and AR at begin, mid and end, and view each one.
+- w5: rb-see-think-act claim and heartbeat received. Next review is its first law and module push.
+
 ## 2026-10-25 10:57 — w3 subnetting 63aa842c: CORRECTION to point 1 (still REJECTED)
 I viewed the full 8-tile strip. The boxes do step 1×256 → 2×128 → 4×64, so the "box stuck at 1×256" point is withdrawn. The strip shows the real defects instead:
 1. **The divider never moves.** In every phase there is a single red divider at about host 192: at /24 there should be none, at /25 it belongs at 128, at /26 at 64, 128 and 192. "Static dividers" is false geometry (Law 1). Drive the divider positions from the current prefix, and add a law that the dividers sit at k·2^(32−p) for the current phase.

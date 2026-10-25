@@ -10,3 +10,5 @@ title:
 tagline:
   ar: تسلسل ثابت لا يتغير
   en: A sequence that never changes
+# P1 learner-path fail (docs/director/P1-learner-path.md) — unlisted until it passes
+hidden: true

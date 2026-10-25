@@ -10,3 +10,5 @@ title:
 tagline:
   ar: تسلسل مرتب قابل للتغيير
   en: An ordered, mutable sequence
+# P1 learner-path fail (docs/director/P1-learner-path.md) — unlisted until it passes
+hidden: true

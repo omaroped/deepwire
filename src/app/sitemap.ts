@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { GENERATED_CONCEPT_IDS } from "@/generated/manifest";
-import { courseOfConcept } from "@/content/modules";
+import { courseOfConcept, isHiddenConcept } from "@/content/modules";
 import { LOCALES, localeConceptPath, localePath } from "@/lib/i18n/locale-path";
 
 /* ============================================================
@@ -30,6 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: alternates("/"),
     })),
     ...GENERATED_CONCEPT_IDS.flatMap((id) => {
+      /* P1 — hidden concepts are unlisted until they pass the learner path */
+      if (isHiddenConcept(id)) return [];
       const course = courseOfConcept(id);
       if (!course) return [];
       return LOCALES.map((locale) => ({

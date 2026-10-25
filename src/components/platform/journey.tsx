@@ -17,7 +17,7 @@
 
 import React, { useMemo } from "react";
 import { useReveal } from "@/hooks/useReveal";
-import { MODULES, moduleSequence } from "@/content/modules";
+import { MODULES, moduleSequence, isHiddenConcept, visibleSequence } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { useCatalog, useCatalogLocale } from "@/components/platform/catalog-provider";
 import { useProgressStore, type ModuleId } from "@/stores/platform";
@@ -224,7 +224,9 @@ export function Journey({ moduleId, onOpen }: { moduleId: ModuleId; onOpen: (id:
   const seen = useProgressStore((s) => s.seen);
   const mod = MODULES[moduleId];
 
-  const ids = moduleSequence(moduleId);
+  const ids = visibleSequence(moduleId);
+  if (ids.length === 0) return null; /* P1 — a fully-hidden course is unlisted, never an empty grid */
+
   let seenCount = 0;
   for (const id of ids) if (seen[id]) seenCount++;
 
@@ -273,8 +275,11 @@ export function Journey({ moduleId, onOpen }: { moduleId: ModuleId; onOpen: (id:
           16 (cards) / 24 (header→cards) / 40 (blocks) — no 3× jumps. */}
       <div className="mt-10 space-y-10">
         {mod.phases.map((phase, pi) => {
-          const phaseSeen = phase.conceptIds.filter((id) => seen[id]).length;
-          const complete = phaseSeen === phase.conceptIds.length;
+          /* P1 — hidden concepts are unlisted from the home page (PRODUCT.md §2) */
+          const listed = phase.conceptIds.filter((id) => !isHiddenConcept(id));
+          if (listed.length === 0) return null;
+          const phaseSeen = listed.filter((id) => seen[id]).length;
+          const complete = phaseSeen === listed.length;
           const state = phaseSeen === 0 ? d.journey.notStarted : complete ? d.journey.complete : d.journey.inProgress;
           return (
             <div key={phase.id} className="relative">
@@ -304,14 +309,14 @@ export function Journey({ moduleId, onOpen }: { moduleId: ModuleId; onOpen: (id:
                     {state}
                   </span>
                   <span className="font-mono">
-                    {phaseSeen}/{phase.conceptIds.length}
+                    {phaseSeen}/{listed.length}
                   </span>
                 </div>
               </div>
 
               {/* concept cards */}
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {phase.conceptIds.map((id, i) => (
+                {listed.map((id, i) => (
                   <ConceptCard key={id} conceptId={id} index={i} onOpen={onOpen} />
                 ))}
               </div>

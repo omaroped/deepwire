@@ -87,8 +87,9 @@ export function checkCourse(c: unknown, errs: string[]): void {
 /* ---------- concepts/<id>/ ---------- */
 
 export function checkConceptMeta(m: unknown, errs: string[]): void {
-  shape("meta", m, ["id", "course", "minutes", "difficulty", "phase", "order", "title", "tagline"], errs);
+  shape("meta", m, ["id", "course", "minutes", "difficulty", "phase", "order", "title", "tagline"], errs, ["hidden"]);
   if (!isObj(m)) return;
+  if (m.hidden !== undefined && typeof m.hidden !== "boolean") errs.push("meta.hidden: expected boolean (P1 hide flag)");
   kebab("meta.id", m.id, errs);
   kebab("meta.course", m.course, errs);
   int("meta.minutes", m.minutes, 1, 30, errs);

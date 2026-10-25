@@ -277,6 +277,10 @@ for (const c of concepts) {
     titleEn: c.meta.title.en,
     tagline: c.meta.tagline.ar,
     taglineEn: c.meta.tagline.en,
+    /* P1 (PRODUCT.md §2): a concept that fails the learner path is hidden
+     * from the home page + course list until it passes. Authored as
+     * `hidden: true` in courses/<course>/concepts/<id>/meta.yaml; absent/false → visible. */
+    hidden: c.meta.hidden === true,
   });
 }
 

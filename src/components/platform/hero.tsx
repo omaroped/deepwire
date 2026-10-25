@@ -9,7 +9,7 @@ import React, { Suspense, useEffect, useRef, useState } from "react";
 import { ArrowDown, Compass } from "lucide-react";
 import { t } from "@/lib/i18n/catalog";
 import { useCatalog } from "@/components/platform/catalog-provider";
-import { MODULES, moduleSequence } from "@/content/modules";
+import { MODULES, moduleSequence, visibleSequence } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { useCatalogLocale } from "@/components/platform/catalog-provider";
 import { useSettingsStore, type ModuleId } from "@/stores/platform";
@@ -108,7 +108,7 @@ export function Hero({ moduleId, onStart }: { moduleId: ModuleId; onStart: () =>
 
   /* Plain compute — the react-compiler could not preserve this memo
      once the component compiled cleanly (bilingual ternary is a content property pick, ADR-0015 D3); mapping the module sequence is cheap. */
-  const titles = moduleSequence(moduleId).map((id) =>
+  const titles = visibleSequence(moduleId).map((id) =>
     lang === "ar" ? CONCEPT_SEEDS[id]?.title : CONCEPT_SEEDS[id]?.titleEn
   );
 

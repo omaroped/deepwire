@@ -20,7 +20,7 @@ import {
   lastNDays,
   minutesForDays,
 } from "@/stores/analytics";
-import { MODULES, MODULE_IDS, moduleSequence } from "@/content/modules";
+import { MODULES, MODULE_IDS, moduleSequence, visibleSequence } from "@/content/modules";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 
 /* ---------- primitives ---------- */
@@ -227,7 +227,7 @@ export function AnalyticsDashboard({ open, onClose }: { open: boolean; onClose: 
 
   const moduleRows = useMemo(() => {
     return MODULE_IDS.map((m: ModuleId) => {
-      const ids = moduleSequence(m);
+      const ids = visibleSequence(m); /* P1 — visible set */
       let n = 0;
       for (const id of ids) if (seen[id]) n++;
       const seconds = moduleSeconds[m] ?? 0;
@@ -247,7 +247,7 @@ export function AnalyticsDashboard({ open, onClose }: { open: boolean; onClose: 
   /* quiz attempts per module */
   const moduleQuiz = useMemo(() => {
     return MODULE_IDS.map((m: ModuleId) => {
-      const ids = moduleSequence(m);
+      const ids = visibleSequence(m); /* P1 — visible set */
       let attempts = 0;
       let passes = 0;
       for (const id of ids) {

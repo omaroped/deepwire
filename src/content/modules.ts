@@ -65,6 +65,9 @@ export interface ConceptSeed {
   taglineEn: string;
   minutes: number;
   difficulty: Difficulty;
+  /** P1 (PRODUCT.md §2): true → the concept is off the home page and the
+   *  course list until it passes the learner path again. */
+  hidden?: boolean;
 }
 
 export function conceptSeed(conceptId: string): ConceptSeed | undefined {
@@ -78,13 +81,26 @@ export function courseOfConcept(conceptId: string): ModuleId | undefined {
   return moduleOfConcept(conceptId)?.id;
 }
 
+/** P1 (PRODUCT.md §2): a failing concept leaves the home page and the
+ *  course list until it passes. Single lookup for every listing surface
+ *  (journey grid, hero ticker, neighbors, sitemap). */
+export function isHiddenConcept(conceptId: string): boolean {
+  return CONCEPT_SEEDS[conceptId]?.hidden === true;
+}
+
 /** canonical per-module concept sequence (phases in order, by registry order) */
 export function moduleSequence(moduleId: ModuleId): string[] {
   return MODULES[moduleId].phases.flatMap((p) => p.conceptIds);
 }
 
+/** learner-visible per-module sequence: hidden concepts are unlisted
+ *  (P1); direct deep links to a hidden concept still resolve. */
+export function visibleSequence(moduleId: ModuleId): string[] {
+  return moduleSequence(moduleId).filter((id) => !isHiddenConcept(id));
+}
+
 export function neighbors(moduleId: ModuleId, conceptId: string): { prev?: string; next?: string } {
-  const seq = moduleSequence(moduleId);
+  const seq = visibleSequence(moduleId);
   const i = seq.indexOf(conceptId);
   if (i === -1) return {};
   return { prev: i > 0 ? seq[i - 1] : undefined, next: i < seq.length - 1 ? seq[i + 1] : undefined };

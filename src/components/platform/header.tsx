@@ -12,7 +12,7 @@ import { createPortal } from "react-dom";
 import { Menu, Sun, Moon, Languages, Lock, Cpu, Bot, Network, Code2, Plane, X, Search, BookOpenText, FlaskConical, ChevronDown, BarChart3 } from "lucide-react";
 import { useCatalog } from "@/components/platform/catalog-provider";
 import { PauseButton } from "@/components/platform/pause-control";
-import { MODULES, MODULE_IDS, moduleSequence } from "@/content/modules";
+import { MODULES, MODULE_IDS, moduleSequence, visibleSequence } from "@/content/modules";
 import { GENERATED_COURSES } from "@/generated/manifest";
 import { useCatalogLocale } from "@/components/platform/catalog-provider";
 import { useLangStore, useThemeStore, useProgressStore, type ModuleId } from "@/stores/platform";
@@ -149,7 +149,8 @@ export function Header({
   const drawerTrapRef = useFocusTrap<HTMLDivElement>(drawer, closeDrawer);
 
   const Ring = (m: ModuleId) => {
-    const ids = moduleSequence(m);
+    /* P1 — ring reflects the learner-visible set (hidden concepts unlisted) */
+    const ids = visibleSequence(m);
     let n = 0;
     for (const id of ids) if (seen[id]) n++;
     const R = 9;
@@ -210,7 +211,7 @@ export function Header({
         {/* desktop tabs — Q1.7: labels never wrap; the nav scrolls
             horizontally instead of wrapping when many courses are loaded */}
         <nav className="no-scrollbar hidden flex-1 items-center gap-1 overflow-x-auto lg:flex" aria-label={d.nav.home}>
-          {MODULE_IDS.map((m) => {
+          {MODULE_IDS.filter((m) => visibleSequence(m).length > 0).map((m) => {
             const isActive = m === active;
             return (
               <button
@@ -333,7 +334,7 @@ export function Header({
                 </button>
               </div>
               <div className="mt-3 space-y-2">
-                {MODULE_IDS.map((m) => (
+                {MODULE_IDS.filter((m) => visibleSequence(m).length > 0).map((m) => (
                   <button
                     key={m}
                     onClick={() => {

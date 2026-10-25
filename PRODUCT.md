@@ -33,9 +33,9 @@ page** until they do, instead of holding back the whole release.
 
 | # | Number | Where it comes from | Target, first 4 weeks |
 |---|--------|---------------------|-----------------------|
-| N1 | Learners who finish ≥1 concept (steps + quiz) | Vercel Web Analytics custom event `concept_complete` | 50 real people |
-| N2 | Quiz pass rate on first try | the same event, with the score | ≥ 60 % (lower = the teaching failed, fix the scene) |
-| N3 | Feedback messages that are read | the beta feedback button, stored durably | every message read within 48 h, each one becomes a fix or a "no" |
+| N1 | Learners who finish ≥1 concept (steps + quiz) | `concept_complete` event stored in the project's Upstash Redis (Vercel Hobby analytics has no custom events) | 50 real people |
+| N2 | Quiz pass rate on first try | the same Upstash event, with `firstTry` and the score | ≥ 60 % (lower = the teaching failed, fix the scene) |
+| N3 | Feedback messages that are read | the beta feedback button, stored in the same Upstash Redis | every message read within 48 h, each one becomes a fix or a "no" |
 
 Today N1–N3 cannot be measured: analytics is only stored in the learner's own
 browser, and `/api/feedback` writes to server logs that Vercel drops within
@@ -75,9 +75,12 @@ them.
 
 ## 7. Decisions waiting for Omar
 
-- Turn on Vercel Web Analytics for the project (dashboard → Analytics →
-  Enable; free on Hobby, cookieless). The team wires the events after that.
-- Where feedback is stored durably: a GitHub issue per message (needs a
-  fine-grained token in Vercel env, set by Omar), or a free Upstash/Vercel KV
-  store. Default if Omar does not choose: GitHub issues in this repo.
+- ~~Turn on Vercel Web Analytics~~ — DONE 2026-10-25 by Omar, Hobby plan
+  (page views, visitors, countries; **no custom events** on Hobby, so N1/N2
+  go to Upstash, see §3). Counts start after the next deploy to main.
+- Durable storage: DECIDED 2026-10-25 — a free Upstash Redis created by Omar
+  in Vercel → Storage, connected to all environments (Vercel injects the
+  credentials; nobody types a token). Pending: Omar's "Upstash connected".
+- A Vercel Agent auto-install change may appear on GitHub; do not merge it
+  (the analytics code is already on dev).
 - The first 10 learners: who and by when.

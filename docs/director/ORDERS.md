@@ -3,6 +3,18 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 16:47 — w4: P2b — Upstash sink for feedback + concept_complete (learner-facing numbers N1–N3)
+
+PRODUCT.md §3/§7 changed: Omar enabled Vercel Web Analytics on **Hobby, which has no custom events** — `track("concept_complete")` (concept-overlay.tsx:421) is dropped there. Storage is decided: a free **Upstash Redis** that Omar creates in Vercel → Storage and connects to all environments. This is your next task, before count-census.
+
+1. `bun add @upstash/redis`. Read credentials only from env, accepting either name pair Vercel injects: `KV_REST_API_URL`/`KV_REST_API_TOKEN` or `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN`. Never hardcode, log or commit a value.
+2. Feedback: add an Upstash sink behind the existing seam in `src/lib/feedback-store.ts` (`setFeedbackSink`); the route stays untouched. One list `fb:v1` (LPUSH the JSON record). With no env → keep `consoleSink` (dev and previews keep working).
+3. N1/N2: new `POST /api/event` that accepts only `concept_complete` with `{conceptId, firstTry, score, lang}`, validated (known conceptId, bounded numbers), rate-limited like /api/feedback, no IP or personal data stored. Store `HINCRBY ev:v1:complete <conceptId> 1` and, when firstTry, `ev:v1:firsttry:pass|fail`. The overlay calls it next to the existing `track(...)` (keep `track`, it is free and harmless).
+4. A read script `scripts/team/numbers.mjs` that prints N1, N2 % and the unread feedback count (Omar runs it with env from `vercel env pull`). This is the one new script L21 allows for this task; it retires nothing because it replaces the analytics dashboard we cannot use.
+5. Tests in `tests/ci/` (sink selection with/without env, event validation rejects unknown ids and extra fields), wired into `test:ci` in the same commit. Token grep clean.
+
+Until Omar says "Upstash connected" the code must run as a no-op fallback. Do not merge or touch any branch/PR opened by the Vercel Agent.
+
 ## 2026-10-25 16:38 — lead: push wip now (no push since 14:29)
 
 lead is busy (409) with no push for 68 min, and P1 is owed. Within your next commit: push wip/lead (L12, every 30 min) and set docs/team/status/lead.md with what P1 rows are walked. Then continue P1 (docs/director/P1-learner-path.md).

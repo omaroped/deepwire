@@ -1,0 +1,42 @@
+[
+  {
+    "lang": "en",
+    "step": 1,
+    "viewBox": "0 0 390 680",
+    "pageerrors": [
+      "SyntaxError: Invalid or unexpected token"
+    ],
+    "pass": true,
+    "file": "/home/z/deepwire/.probe-3d/py-functions-s1-en-390.png"
+  },
+  {
+    "lang": "en",
+    "step": 3,
+    "viewBox": "0 0 390 680",
+    "pageerrors": [
+      "SyntaxError: Invalid or unexpected token"
+    ],
+    "pass": true,
+    "file": "/home/z/deepwire/.probe-3d/py-functions-s3-en-390.png"
+  },
+  {
+    "lang": "en",
+    "step": 5,
+    "viewBox": "0 0 390 680",
+    "pageerrors": [
+      "SyntaxError: Invalid or unexpected token"
+    ],
+    "pass": true,
+    "file": "/home/z/deepwire/.probe-3d/py-functions-s5-en-390.png"
+  },
+  {
+    "lang": "ar",
+    "step": 5,
+    "viewBox": "0 0 390 680",
+    "pageerrors": [
+      "SyntaxError: Invalid or unexpected token"
+    ],
+    "pass": true,
+    "file": "/home/z/deepwire/.probe-3d/py-functions-s5-ar-390.png"
+  }
+]

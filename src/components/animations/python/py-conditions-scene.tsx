@@ -16,6 +16,11 @@
       the badge stamps, then the dot climbs back up
    5. choosing in one line — the ternary relay flips, the true
       branch lights, the result stamps into the label cell
+
+   Phone (D14-py, ORDERS 17:11): below 640 px this scene renders the
+   authored-at-phone composition py-conditions-scene-mobile (390×680,
+   nothing under 16 u — the P1 reject «رمز@11.3» class) via the
+   SSR-safe useNarrowViewport(640) flip.
    ============================================================ */
 
 import React from "react";
@@ -32,6 +37,8 @@ import {
 } from "./py-conditions-scene-texts";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { PyConditionsMobileScene } from "./py-conditions-scene-mobile";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";
@@ -49,6 +56,17 @@ const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 
 export function PyConditionsScene({ step, stepT = 0, labels }: GuidedSceneProps<PyConditionsLabels>) {
   const L = labels;
+  /* ---------- D14-py phone (390): the stacked composition ----------
+     Below 640 px the 960×540 stage scaled the labels to ~4.6 px
+     (the P1 reject — this scene's worst node «رمز@11.3»); switch
+     to the authored-at-phone layout of py-conditions-scene-mobile
+     (390×680, nothing under 16 u). SSR-safe like the accepted
+     D4l pattern: the server render and the first client render
+     are desktop, then matchMedia flips — never the home page. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return <PyConditionsMobileScene step={step} stepT={stepT} labels={L} />;
+  }
   return (
     <Scene title={L.title} dwg="DWG PY-04 · CONDITIONS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

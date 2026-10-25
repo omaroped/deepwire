@@ -17,6 +17,9 @@
       lives inside the frame and ghosts away at frame close
    5. docstring — the doc line glows, the help() lens slides in,
       and the magnified text card pops with the docstring inside
+   Phone (D14-py): below 640 px this 960×540 stage is swapped for
+   py-functions-scene-mobile — the same 5 steps re-stacked at
+   390×680, every label ≥ 16 u (SSR-safe useNarrowViewport flip).
    ============================================================ */
 
 import React from "react";
@@ -29,6 +32,8 @@ import { PY_FUNCTIONS_SCENE_X1, PY_FUNCTIONS_SCENE_T2, PY_FUNCTIONS_SCENE_X4, PY
 import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, Fade, Pop, Machine, CodePanel, CodeText, Gear, NamePlate, funnelD, routeAt, arrowHead, clamp01 } from "./py-functions-kit";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { PyFunctionsMobileScene } from "./py-functions-scene-mobile";
 
 /* trimmed views of the verbatim Arabic code constants (rendering hygiene) */
 const RESULT = PY_FUNCTIONS_SCENE_X5.trim();
@@ -36,6 +41,16 @@ const DOC = PY_FUNCTIONS_SCENE_X6.trim();
 
 export function PyFunctionsScene({ step, stepT = 0, labels }: GuidedSceneProps<PyFunctionsLabels>) {
   const L = labels;
+  /* D14-py phone (390): below 640 px the 960×540 stage scaled the
+     labels to ~4.6 px (the P1 reject); switch to the authored-at-phone
+     layout of py-functions-scene-mobile (390×680, nothing under 16 u).
+     SSR-safe like the accepted py-variables pattern (D4l): the server
+     render and the first client render are desktop, then matchMedia
+     flips — never the home page. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return <PyFunctionsMobileScene step={step} stepT={stepT} labels={L} />;
+  }
   return (
     <Scene title={L.title} dwg="DWG PY-06 · FUNCTIONS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

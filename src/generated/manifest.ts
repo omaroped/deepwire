@@ -597,7 +597,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Types",
     "tagline": "int و str و bool — لكل شيء نوع",
     "taglineEn": "int, str, bool — everything has a type",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "py-operators",

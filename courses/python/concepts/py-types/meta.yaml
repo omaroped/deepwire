@@ -10,5 +10,4 @@ title:
 tagline:
   ar: int و str و bool — لكل شيء نوع
   en: int, str, bool — everything has a type
-# P1 learner-path fail (docs/director/P1-learner-path.md) — unlisted until it passes
-phoneHidden: true
+# P1 learner-path row PASSED AR+EN at 390 (D14-py phone scene, 2026-10-25) — phoneHidden removed per ORDERS 17:13

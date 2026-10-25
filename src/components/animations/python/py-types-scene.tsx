@@ -17,6 +17,9 @@
       re-glow washes green — the cells untouched
    5. dynamic typing: the name x never moves while the value card
       swaps — old exits left, new enters right, its badge stamps
+   PHONE (D14-py): below 640 px this scene renders the authored-
+   at-phone composition of py-types-scene-mobile (390×680, every
+   label ≥ 16 u) — the 960 stage would scale labels to ~4.6 px.
    ============================================================ */
 
 import React from "react";
@@ -28,6 +31,8 @@ import { PY_TYPES_SCENE_T1, PY_TYPES_SCENE_T2, PY_TYPES_SCENE_X4, PY_TYPES_SCENE
 import { TypedValue, BadgePill, GlowDot, CountBadge, DigitCell, SealMark } from "./py-types-kit";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, STAGGER } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { PyTypesMobileScene } from "./py-types-scene-mobile";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";
@@ -41,6 +46,16 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
 export function PyTypesScene({ step, stepT = 0, labels }: GuidedSceneProps<PyTypesLabels>) {
   const L = labels;
+  /* ---------- D14-py phone (390): the stacked composition ----------
+     Below 640 px the 960×540 stage scaled the labels to ~4.6 px
+     (the P1 reject); switch to the authored-at-phone layout of
+     py-types-scene-mobile (390×680, nothing under 16 u).
+     SSR-safe like the accepted D4l pattern: the server render and
+     the first client render are desktop, then matchMedia flips. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return <PyTypesMobileScene step={step} stepT={stepT} labels={L} />;
+  }
   return (
     <Scene title={L.title} dwg="DWG PY-02 · TYPES" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

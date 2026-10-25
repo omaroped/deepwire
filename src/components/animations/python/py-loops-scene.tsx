@@ -17,6 +17,9 @@
       stops — e is never reached
    5. the safe-failure branch: the magnifier hunts every item, Cross
       stamps land one by one, no break fires — so else runs
+   PHONE (D14-py): below 640 px PyLoopsMobileScene re-stacks this truth
+   at 390×680 — same five steps and stepT clocks, the code line stays a
+   data-dw-code LTR island, and the y 446 card carries the readout.
    ============================================================ */
 
 import React from "react";
@@ -29,6 +32,8 @@ import { WORDS, PY_LOOPS_SCENE_T1, PY_LOOPS_SCENE_X2 } from "./py-loops-scene-te
 import { win, CodeRow, Dot, GlowBox, DrawPath, Stamp, FooterChip, HandGlyph, BeadGlyph, PrintRow, StatusRow, Magnifier, Lamp, TrackStop, BreakWall, ItemCell, PanelCard, ReadoutCard, DropBall, GateBall, CounterCard } from "./py-loops-kit";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { PyLoopsMobileScene } from "./py-loops-scene-mobile";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";
@@ -40,6 +45,16 @@ const INK2 = "var(--ink-2)";
 
 export function PyLoopsScene({ step, stepT = 0, labels }: GuidedSceneProps<PyLoopsLabels>) {
   const L = labels;
+  /* ---------- D14-py phone (390): the stacked composition ----------
+     Below 640 px the 960×540 stage scaled the labels to ~4.6 px
+     (the P1 reject); switch to the authored-at-phone layout of
+     py-loops-scene-mobile (390×680, nothing under 16 u). SSR-safe
+     like the accepted py-variables pattern (D4l): the server render
+     and the first client render are desktop, then matchMedia flips. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return <PyLoopsMobileScene step={step} stepT={stepT} labels={L} />;
+  }
   return (
     <Scene title={L.title} dwg="DWG PY-05 · LOOPS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

@@ -25,6 +25,27 @@ authored-at-phone composition, captured at the FULL 390×844 viewport with
 guided, checked=30 (390/360/1440 × ar/en × steps 1–5):
 clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 · stageclip 0 · codeorder 0.
 
+## py-types (10/10 opened) — commit 2 of the phone lane
+
+| file | what I saw |
+|---|---|
+| py-types-s1-ar-390-after.png | «الأنواع في بايثون» + hint; cards n=5/int and s="مرحبا"/str with badges + «قيمة رقمية/قيمة نصية»; note readout `n = 5` / `s = "مرحبا"` — readable, no collisions |
+| py-types-s1-en-390-after.png | EN mirror: "the badge belongs to the value itself", both value cards + note correct |
+| py-types-s2-ar-390-after.png | doubling row ×2 with digit cells 1/1/1/1/2/… + «عدد الأرقام» + «لا تحذير فيض» note — clear |
+| py-types-s2-en-390-after.png | EN mirror: "no ceiling" chip + digit count + note correct |
+| py-types-s3-ar-390-after.png | float tail: 0.3 box + «دخل غير متوقع» + IEEE 754 · 64 بت note — readable |
+| py-types-s3-en-390-after.png | EN mirror: "an unexpected tail" + "the decimal adding machine" |
+| py-types-s4-ar-390-after.png | sealed str: «"مرحبا"» + codepoints U+0645… + «محكم» chip + `s[0] = "z" → رفض فوري` TypeError row + note — all readable |
+| py-types-s4-en-390-after.png | EN mirror: "sealed"/"immutable" chips + TypeError readout |
+| py-types-s5-ar-390-after.png | dynamic typing: `x = 5…x = "خمسة"` code row, name tag x fixed, box "خمسة"+str badge, «النوع يتبع القيمة» chip + note readout |
+| py-types-s5-en-390-after.png | EN mirror: "the name flips" + "type follows the value" + note |
+
+- vt FIRST RUN found bidi=1 on s1/s4/s5 (390+360 only): the note-card code
+  readouts (`s = "مرحبا"` etc.) were Arabic-bearing Lbl rows OUTSIDE any
+  data-dw-code group → wrapped in `<g data-dw-code="true">` (the Q3.5
+  contract), re-shot s1/s4/s5, re-viewed; vt RE-RUN: checked 30, ALL SIX 0
+  (py-types-vt.json).
+
 ## Notes
 
 - The first s2 shots exposed a real collision (the `=` at x=288 sat under the

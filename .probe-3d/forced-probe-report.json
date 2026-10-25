@@ -1,0 +1,56 @@
+[
+  {
+    "lang": "en",
+    "step": 1,
+    "viewBox": null,
+    "pageerrors": [
+      "SyntaxError: Invalid or unexpected token"
+    ],
+    "file": "/home/z/deepwire/.probe-3d/forced-py-functions-s1-en.png"
+  },
+  {
+    "lang": "en",
+    "step": 2,
+    "viewBox": null,
+    "pageerrors": [
+      "SyntaxError: Invalid or unexpected token"
+    ],
+    "file": "/home/z/deepwire/.probe-3d/forced-py-functions-s2-en.png"
+  },
+  {
+    "lang": "en",
+    "step": 3,
+    "viewBox": null,
+    "pageerrors": [
+      "SyntaxError: Invalid or unexpected token"
+    ],
+    "file": "/home/z/deepwire/.probe-3d/forced-py-functions-s3-en.png"
+  },
+  {
+    "lang": "en",
+    "step": 4,
+    "viewBox": null,
+    "pageerrors": [
+      "SyntaxError: Invalid or unexpected token"
+    ],
+    "file": "/home/z/deepwire/.probe-3d/forced-py-functions-s4-en.png"
+  },
+  {
+    "lang": "en",
+    "step": 5,
+    "viewBox": null,
+    "pageerrors": [
+      "SyntaxError: Invalid or unexpected token"
+    ],
+    "file": "/home/z/deepwire/.probe-3d/forced-py-functions-s5-en.png"
+  },
+  {
+    "lang": "ar",
+    "step": 1,
+    "viewBox": null,
+    "pageerrors": [
+      "SyntaxError: Invalid or unexpected token"
+    ],
+    "file": "/home/z/deepwire/.probe-3d/forced-py-functions-s1-ar.png"
+  }
+]

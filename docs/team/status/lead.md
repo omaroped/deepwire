@@ -1,6 +1,6 @@
-role: lead   updated: 2026-10-25T10:32Z   state: stopping
-task: D8 fix + D16-nat Wave 3 mobile — both LANDED and reported   last commit: 4d2818d (dev)   wip branch: wip/lead @ 4d2818d
-done since last update: read ORDERS newest-first (08:48 accepted D16-nat tests, rejected mobile scene) + claims D8/D16-nat/D5. Queue per 08:48: D8 first (smaller), then D16-nat mobile, then D14-net claim.
-not pushed yet: this status flip (working, per 07:50 rule).
-next step: hold for Wave 3 review. On acceptance: coordination only (w3 D14-net+D16-rest, w4 D19, w5 ros+ai; w1 py sweep, w2 fsm/sta/safety/vision). §11 report: run ends here unless the Director re-tasks.
-blocked by: nothing
+role: lead   updated: 2026-10-25T09:12Z   state: stopping
+task: D8 DONE (Director 09:42) + D16-nat Wave 3 mobile LANDED and reported   last commit: e362524 (dev)   wip branch: wip/lead @ 57ee2bb
+done since last update: D8 reopen fix 3 (true-math (0.42,0.21) via the raw-precision chain; 390 bbox law group E — 279 green; prose-number law; FRAME_COLORS tool pair purged) → evidence viewed → **D8 DONE**. D16-nat Wave 3 per 08.48: nat-scene-mobile + -steps (stacked LAN→router→ISP, the table its own full-width card), font floor 12 u (≥ 11 px rendered), rows-in-card law, M_PACKET_Y(0.5) == gateway centre; +8 laws → nat-table 97 green. FOUND + FIXED the desktop LaneBox rect bug (w=/h= invalid SVG — the S3/S4 cards never painted since the D16 rebuild; boxAttrs() across all 7 spreads) and re-shot the desktop 1440 set to match. Evidence: 10×390×844 + 10×1440 + strips, key shots viewed.
+not pushed yet: nothing — dev @ e362524 has everything.
+next step: hold for Wave 3 review (status: review in docs/team/claims/D16-nat.md). On acceptance: coordination only per 09:26 — w3 D14-net+D16-rest, w4 D19, w5 ros+safety, w2 keeps fsm/sta/safety/vision per the e1f8e2f+6d723db orders, w1 the py sweep. D18 (toolbar touch hint) noted for the mobile pass — no owner yet.
+blocked by: nothing — awaiting Director review

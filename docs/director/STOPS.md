@@ -5,6 +5,13 @@
 > why it stopped · what the Director did.
 
 ---
+## 2026-10-25 14:56 Berlin · w2 · D13 fsm+sta (41195018) · stopped "waiting on re-review"
+w2 sent kind:done after 41195018 and ended its run to wait for a re-review. The verdict (fsm ACCEPTED, sta PARTIAL with two blockers, AUTHOR BREACH) was already on dev from 14:2x. The nudge got 200, so the run restarted. **Action:** this repeats the 12:27 entry. A review that is already on dev is never a reason to wait (L16): pull ORDERS before every stop.
+
+## 2026-10-25 14:55 Berlin · w1 · D14-py (py-libraries REJECTED 14:36) · clean stop, run out of context
+w1 set `state: stopping` (2c4eeff2) with an exact plan: the three py-libraries fixes, then land the held py-variables from wip/w1. That is a correct §11 stop. The nudge restarted it. Note: w1 got out of its push loop by itself (9f9ecb73, a single test:ci line).
+
+---
 ## 2026-10-25 14:17 Berlin · lead · D18 must-fixes (14:05 PARTIAL) · stopped, status still `working`
 The lead's run ended right after its 12:52Z wip/kind:done push, while the D18 must-fixes (required `lang`, three callers, vt evidence) were still open. Its status file still said `state: working`, which is a §11 violation. The nudge at 14:17 got 200, so a fresh run started. **Action:** a run that ends must set `stopping` first (L2/§11). D18 must-fixes, then P1.
 

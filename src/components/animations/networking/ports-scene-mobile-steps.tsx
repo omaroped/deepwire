@@ -69,7 +69,9 @@ export function MStepWhy({ labels: L }: { labels: PortsLabels }) {
         ].map((a, i) => (
           <g key={i}>
             <path d={`M ${600} 400 C ${600} 450 ${a.x} 430 ${a.x} 462`} fill="none" stroke={a.c} strokeWidth={2.4} strokeDasharray="6 8" />
-            <circle cx={a.x} cy={486} r={14} fill={a.c} />
+            {/* ORDERS 13:00 fix 2: the packet dots ARE packets — >= 16 px
+                rendered at 390 (r = 23 u -> 46 u -> 16.3 px at scale 0.354) */}
+            <circle cx={a.x} cy={486} r={23} fill={a.c} />
           </g>
         ))}
       </MStage>
@@ -92,35 +94,44 @@ export function MStepScale({ labels: L, stepT = 0 }: { labels: PortsLabels; step
   const value = Math.min(65535, Math.round(65535 * t));
   const bits: boolean[] = [];
   for (let i = 15; i >= 0; i--) bits.push(((value >> i) & 1) === 1);
-  const cell = 44;
-  const gap = 8;
-  const totalW = 16 * cell + 15 * gap; /* 824 */
-  const startX = (960 - totalW) / 2; /* 68 */
+  /* ORDERS 13:00 fix 3: two rows of 8 — each cell 96 u with 72 u
+     digits (ink ~ 25 u -> 8.9 px... no: 72 u font renders 25.4 px,
+     digit ink ~ 18 px at 390) so every digit clears 12 px rendered */
+  const cell = 96;
+  const gap = 14;
+  const rowW = 8 * cell + 7 * gap; /* 886 */
+  const startX = (960 - rowW) / 2; /* 37 */
+  const rowY = [96, 208];
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <Lbl x={480} y={78} size={40} fill="var(--ink-2)">
+        <Lbl x={480} y={62} size={40} fill="var(--ink-2)">
           {L.bitsNote}
         </Lbl>
-        {bits.map((on, i) => (
+        {bits.map((on, i) => {
+          const row = i < 8 ? 0 : 1; /* MSB first: row 1 = bits 15..8 */
+          const k = i % 8;
+          const x = startX + k * (cell + gap);
+          const y = rowY[row];
+          return (
           <g key={i}>
             <rect
-              x={startX + i * (cell + gap)}
-              y={104}
+              x={x}
+              y={y}
               width={cell}
               height={cell}
-              rx={7}
+              rx={12}
               fill={on ? "var(--mod-networking)" : "var(--card)"}
               stroke="var(--mod-networking)"
-              strokeWidth={1.6}
+              strokeWidth={2}
               opacity={on ? 0.92 : 0.55}
             />
             <text
-              x={startX + i * (cell + gap) + cell / 2}
-              y={104 + cell / 2}
+              x={x + cell / 2}
+              y={y + cell / 2}
               className="svg-lbl"
-              fontSize={38}
+              fontSize={72}
               fontWeight={700}
               textAnchor="middle"
               dominantBaseline="middle"
@@ -129,11 +140,12 @@ export function MStepScale({ labels: L, stepT = 0 }: { labels: PortsLabels; step
               {on ? 1 : 0}
             </text>
           </g>
-        ))}
+          );
+        })}
         {/* the climbing counter — deterministic in stepT */}
         <text
           x={480}
-          y={266}
+          y={372}
           className="svg-lbl"
           fontSize={104}
           fontWeight={700}
@@ -145,19 +157,17 @@ export function MStepScale({ labels: L, stepT = 0 }: { labels: PortsLabels; step
           {value}
         </text>
         {/* the range rail */}
-        <line x1={140} y1={372} x2={820} y2={372} stroke="var(--hairline)" strokeWidth={5} strokeLinecap="round" />
-        <line x1={140} y1={372} x2={140 + 680 * t} y2={372} stroke="var(--mod-networking)" strokeWidth={5} strokeLinecap="round" />
-        <line x1={140} y1={356} x2={140} y2={388} stroke="var(--ink-3)" strokeWidth={3} />
-        <line x1={820} y1={356} x2={820} y2={388} stroke="var(--ink-3)" strokeWidth={3} />
-        <Lbl x={140} y={424} size={40} fill="var(--ink-2)" weight={600}>
+        <line x1={140} y1={452} x2={820} y2={452} stroke="var(--hairline)" strokeWidth={5} strokeLinecap="round" />
+        <line x1={140} y1={452} x2={140 + 680 * t} y2={452} stroke="var(--mod-networking)" strokeWidth={5} strokeLinecap="round" />
+        <line x1={140} y1={436} x2={140} y2={468} stroke="var(--ink-3)" strokeWidth={3} />
+        <line x1={820} y1={436} x2={820} y2={468} stroke="var(--ink-3)" strokeWidth={3} />
+        <Lbl x={140} y={504} size={40} fill="var(--ink-2)" weight={600}>
           0
         </Lbl>
-        <Lbl x={820} y={424} size={40} fill="var(--ink-2)" weight={600}>
+        <Lbl x={820} y={504} size={40} fill="var(--ink-2)" weight={600}>
           65535
         </Lbl>
-        <Lbl x={480} y={480} size={40} fill="var(--ink-2)">
-          {L.numberHint}
-        </Lbl>
+        
       </MStage>
       <MPanel>
         <MRow label="2^16" value="65,536" color="var(--mod-networking)" />

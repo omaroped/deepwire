@@ -356,7 +356,7 @@
       "titleEn": "Mapping & SLAM",
       "minutes": 8,
       "difficulty": 3,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "rb-planning",

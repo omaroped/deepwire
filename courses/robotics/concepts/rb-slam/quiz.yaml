@@ -2,56 +2,88 @@ concept: rb-slam
 questions:
   - id: rb-slam-q1
     kind: mcq
-    prompt: { ar: "ما العقدة التي يفكّها الرسم مع التحديد (SLAM)؟", en: "What knot does SLAM untie?" }
+    prompt: { ar: "ما العقدة التي يفكّها الرسم مع التحديد (SLAM) في هذا الدرس؟", en: "What knot does SLAM untie in this lesson?" }
     options:
-      - { ar: "يريد خريطة كي يحدد مكانه، ويريد موقعه كي يرسم الخريطة — فيفعل الاثنين في آنٍ واحد", en: "It wants a map to locate itself, and its location to draw the map — so it does both at once" }
+      - { ar: "شبكة إشغال مجهولة ووضعية مجهولة: كل واحدة تحتاج الأخرى — فيُحلّانهما معًا خطوة بخطوة", en: "An unknown occupancy grid and an unknown pose: each needs the other — so both are solved together, step by step" }
+      - { ar: "خريطة جاهزة قديمة ووضعيات جديدة لا تتطابق معها", en: "An old ready-made map and new poses that fail to match it" }
       - { ar: "بطارية تنفد وحساس يتعطل في الوقت نفسه", en: "A battery dying and a sensor failing at the same time" }
-      - { ar: "خريطة قديمة وحساس جديد لا يتوافقان", en: "An old map and a new sensor that disagree" }
-      - { ar: "عجلات تنزلق والحساس لا يرصدها", en: "Wheels slipping with no sensor to catch it" }
+      - { ar: "عجلات تنزلق فلا تتحرك الخريطة", en: "Wheels slipping so the map refuses to move" }
     correctIndex: 0
-    explanation: { ar: "كل مهمة تحتاج الأخرى: بلا خريطة لا موقع، وبلا موقع لا خريطة — SLAM يفعل الاثنين خطوة بخطوة ومن دون خريطة مسلّمة إليه سلفًا.", en: "Each task needs the other: no map without a pose, no pose without a map — SLAM does both step by step, with no map handed to it in advance." }
+    explanation: { ar: "اللغز دائري: بلا خريطة لا موقع، وبلا موقع لا خريطة — فيُحلّان معًا. الخريطة الجاهزة تناقض تعريف SLAM نفسه، والبطارية والانزلاق لا علاقة لهما بالعقدة المنطقية التي تفكّها الخوارزمية خطوة بخطوة.", en: "The knot is circular: no map without a pose, no pose without a map — both are solved together. A ready-made map contradicts SLAM's very definition, and battery or wheel slip have nothing to do with this logical knot." }
   - id: rb-slam-q2
     kind: mcq
-    prompt: { ar: "ماذا يحدث عند «إغلاق الحلقة»؟", en: "What happens at «loop closure»?" }
+    prompt: { ar: "كل خلية في شبكة الإشغال تأخذ إحدى ثلاث حالات — ما هي؟", en: "Every cell of the occupancy grid takes one of three states — which?" }
     options:
-      - { ar: "يحذف الروبوت الخريطة القديمة ويبدأ من جديد", en: "The robot deletes the old map and starts over" }
-      - { ar: "يتعرف على مكان سبق زيارته فيضاف قيد يشدّ الخريطة كلها فتستقيم", en: "It recognizes a previously visited place, a constraint joins, and the whole map is pulled tight and straightens" }
-      - { ar: "يتوقف عن الرسم ويعتمد على تحديد المواقع الخارجي", en: "It stops mapping and switches to external positioning" }
-      - { ar: "يزيد سرعة المروحة الليزرية ليضعف الانحراف", en: "It spins the laser fan faster so drift weakens" }
-    correctIndex: 1
-    explanation: { ar: "حين يتعرف على معالم ممرٍّ مرّ منه قبل ساعتين، تُشدّ الخريطة كقطعة قماش تُمسك من طرفيها — الانحراف المتراكم يتوزع ويصغر بدلًا من أن يكبر.", en: "Recognizing the landmarks of a corridor crossed two hours earlier pulls the map tight like fabric grabbed at both ends — the accumulated stretch redistributes and shrinks instead of growing." }
+      - { ar: "مجهولة (لم يمرّ بها شعاع)، وحرة (مرّ بها شعاع بلا اصطدام)، ومشغولة (اصطدم بها شعاع بجدار)", en: "Unknown (no beam crossed it), free (a beam crossed it without hitting), occupied (a beam hit a wall there)" }
+      - { ar: "حمراء وصفراء وخضراء — ألوان الليدار الثلاثة", en: "Red, yellow and green — the lidar's three colors" }
+      - { ar: "نظيفة ووسخة ومكسورة حسب حالة الحساس", en: "Clean, dirty and broken, according to the sensor's health" }
+      - { ar: "أرض وسقف وباب — الشبكة ترسم الأثاث", en: "Floor, ceiling and door — the grid draws the furniture" }
+    correctIndex: 0
+    explanation: { ar: "ثلاث حالات فقط: كل خلية من 1664 بمساحة 10 سم إما مجهولة وإما حرة وإما مشغولة — الشعاع يختم الحرية على طول طريقه والاحتلال عند الجدار. الألوان عرض لا حالات، والحساس لا يعرف الوسخ، والأثاث خارج مهمة الشبكة.", en: "Exactly three: each 10 cm cell of the 1664 is unknown, free, or occupied — a beam stamps freedom along its path, occupancy at the wall. Colors are display, not states; dirt is not a sensor category; furniture is beyond the grid's job." }
   - id: rb-slam-q3
     kind: mcq
-    prompt: { ar: "ما «الانحراف» الذي يتسلل إلى خريطة SLAM؟", en: "What is the «drift» that creeps into a SLAM map?" }
+    prompt: { ar: "من أين يأتي الانحراف الذي ينحني به الأثر المعتقد — حتى 0.34 م في جولة الدرس؟", en: "Where does the drift that bends the believed trail — up to 0.34 m in the lesson's ride — come from?" }
     options:
-      - { ar: "خطأ صغير يتزايد مع كل خطوة حتى تنحرف الذاكرة عن الواقع", en: "A tiny error that compounds with every step until memory leans away from reality" }
-      - { ar: "انزلاق عجلة واحد عند أول منعطف", en: "A single wheel slip at the first turn" }
-      - { ar: "تشويش في الشبكة اللاسلكية", en: "Interference on the wireless network" }
-      - { ar: "كسر في شعاع الليدار فقط", en: "A broken laser beam only" }
+      - { ar: "من عدّادات العجلات نفسها: كل خطوة تضيف خطأ صغيرًا يتراكم ولا يُنسى", en: "From the wheel counters themselves: every step adds a small error that compounds, never forgotten" }
+      - { ar: "من عطل مفاجئ في الليدار يُشوّه المسح كله", en: "From a sudden lidar fault that corrupts the whole scan" }
+      - { ar: "من انزلاقة واحدة عند أول منعطف فقط", en: "From a single slip at the first turn only" }
+      - { ar: "من الشبكة نفسها: الخلايا الكبيرة تحرّك الروبوت", en: "From the grid itself: the big cells push the robot around" }
     correctIndex: 0
-    explanation: { ar: "كل مسحة صغيرة تضيف خطأها؛ الوضعية المعتقدة تبتعد عن الخريطة التي رسمها الروبوت بيده كلما طال الطريق — حتى يُغلق الحلقة فتستقيم.", en: "Every small sweep adds its small error; the believed pose leans away from the very map the robot drew with its own hand — until a loop closure straightens it out." }
+    explanation: { ar: "الانحراف تراكمٌ لا حادثة: خطأ كل دورة عجلة يبقى ويُجمع حتى يبلغ 0.34 م نهاية الجولة. الليدار سليم وينجو بمطابقة المسح لاحقًا، والانزلاقة الواحدة لا تفسّر انحناءً متناميًا، والشبكة لوحة رسم لا قوة محركة.", en: "Drift is accumulation, not an event: each wheel turn's tiny error stays and adds up to 0.34 m by the ride's end. The lidar is healthy; one slip cannot explain a growing bend; the grid is canvas, never an engine." }
   - id: rb-slam-q4
-    kind: ordering
-    prompt: { ar: "رتّبوا دورة الرسم مع التحديد كما تجري على الطريق:", en: "Order the SLAM cycle as it unfolds on the road:" }
-    items:
-      - { ar: "المروحة الليزرية تدور وترسم كل جدار تلمسه أشعتها", en: "The laser fan sweeps, painting every wall its beams touch" }
-      - { ar: "سؤال «ماذا أرى من جديد؟» — خطوط تُضاف إلى الخريطة", en: "«What do I see that is new?» — lines are added to the map" }
-      - { ar: "سؤال «أين أنا الآن؟» — تقدير الوضعية يُحدَّث على الخريطة نفسها", en: "«Where am I now?» — the believed pose updates on that same map" }
-      - { ar: "الأخطاء الصغيرة تتكدس فتنحرف الوضعية المعتقدة", en: "Tiny errors stack up and the believed pose leans away" }
-      - { ar: "العودة إلى مكان قديم تُغلق الحلقة فتُشدّ الخريطة كلها", en: "Returning to an old place closes the loop and pulls the whole map tight" }
-    explanation: { ar: "مسح، فسؤالان معًا، فراكم صغير، فتعرف يعيد الشبكة إلى استقامتها — هكذا تكتشف مكنسة بيتكم بيتكم من جديد في كل مرة.", en: "A sweep, then two questions at once, then a little accumulation, then recognition pulls the map straight again — that is why your vacuum re-discovers your home on every run." }
+    kind: mcq
+    prompt: { ar: "ماذا يفعل إغلاق الحلقة بمخطط الوضعيات حين يعود الروبوت إلى نقطة البداية؟", en: "What does loop closure do to the pose graph when the robot returns to the start?" }
+    options:
+      - { ar: "يضيف قيدًا يحمل التناقض الحقيقي (0.32 م)، ثم يوزّع الاسترخاءُ الخطأ على العُقد كلها فتستقيم", en: "It adds a constraint carrying the true contradiction (0.32 m), then relaxation spreads the error over all the nodes and they straighten" }
+      - { ar: "يرقع الخريطة يدويًا: يمسح المنحنى ويرسم خطًا مستقيمًا فوقه", en: "It patches the map by hand: erases the curve and draws a straight line over it" }
+      - { ar: "يحذف آخر عُقد من الأثر حتى يعود المنحنى إلى البداية", en: "It deletes the last nodes from the trail until the curve is back at the start" }
+      - { ar: "يرفض القياس الجديد ويبقي الخريطة منحنية كما هي", en: "It rejects the new measurement and keeps the map bent as it was" }
+    correctIndex: 0
+    explanation: { ar: "القيد الجديد قياس حساس يثق به الاسترخاء أكثر من عدّادات العجلات، فيجذب العُقد كلها معًا — بقايا 7 سم فقط. لا رقعة يدوية ولا حذف عُقد ولا رفض للقياس: الخطأ يُوزَّع على الأثر كله بالعدل.", en: "The new constraint is a sensor measurement relaxation trusts above the wheel counters, so every node is tugged at once — 7 cm of residual left. No hand patching, no deleted nodes, no rejection: the error is shared across the trail." }
   - id: rb-slam-q5
+    kind: ordering
+    prompt: { ar: "رتّبوا دورة SLAM كما تجري في مشهد الشقة:", en: "Order the SLAM cycle as it unfolds in the apartment scene:" }
+    items:
+      - { ar: "الانطلاق: 1664 خلية كلها مجهولة والسؤالان معًا", en: "Departure: 1664 cells, all unknown, both questions asked together" }
+      - { ar: "كل مسحة تختم الخلايا حرةً على طول الشعاع ومشغولة عند الجدار", en: "Every scan stamps cells free along the beam and occupied at the wall" }
+      - { ar: "عدّادات العجلات تكذب قليلًا فينحني الأثر المعتقد 0.34 م", en: "The wheel counters lie a little and the believed trail bends 0.34 m" }
+      - { ar: "مطابقة المسح في ممر العودة تُثبّت العُقد المتقابلة", en: "Scan matching on the retrace pins the facing node pairs" }
+      - { ar: "قيد الحلقة يصل العقدة 9 بالعقدة 0 والاسترخاء يستقيم العُقد", en: "The loop edge joins node 9 to node 0 and relaxation straightens the nodes" }
+    explanation: { ar: "امتلاء ثم انحناء ثم قيود ثم جذب: هكذا تمر مكنسة بيتكم في كل جولة — والقيد الأخير بين العقدة 9 والعقدة 0 هو ما يعيد الخريطة كلها إلى استقامتها.", en: "Fill, then bend, then constraints, then the pull: this is your vacuum's every run — and the final edge between node 9 and node 0 is what returns the whole map to straight." }
+  - id: rb-slam-q6
     kind: matching
     prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
     pairs:
       - left: { ar: "SLAM", en: "SLAM" }
-        right: { ar: "بناء الخريطة وتحديد الموقع فيها في آنٍ واحد، دون خريطة سابقة", en: "Building the map and locating yourself in it simultaneously, with no prior map" }
-      - left: { ar: "Laser fan", en: "Laser fan" }
-        right: { ar: "مسح دوراني يرسل أشعة في كل الاتجاهات ويرسم ما تلمسه من جدران", en: "A rotating sweep firing beams in all directions and painting what they touch" }
-      - left: { ar: "Pose", en: "Pose" }
-        right: { ar: "موقع الروبوت واتجاهه في لحظة معينة — المجهول الثاني في لغز SLAM", en: "The robot's position and heading at one instant — SLAM's second unknown" }
+        right: { ar: "بناء الخريطة وتحديد الموقع فيها في آنٍ واحد، دون خريطة سابقة", en: "Building the map and locating the robot in it simultaneously, with no prior map" }
+      - left: { ar: "Occupancy grid", en: "Occupancy grid" }
+        right: { ar: "شبكة مربعات 10 سم: كل خلية مجهولة أو حرة أو مشغولة بجدار", en: "A grid of 10 cm squares: every cell unknown, free, or occupied by a wall" }
+      - left: { ar: "Pose graph", en: "Pose graph" }
+        right: { ar: "عُقد لمواقف الروبوت تتصل بأضلاع قياسات؛ الاسترخاء يوازنها كلها معًا", en: "Nodes for the robot's poses joined by measurement edges; relaxation balances them together" }
+      - left: { ar: "Scan matching", en: "Scan matching" }
+        right: { ar: "مقارنة مسحة جديدة بمسحات سابقة فيُضاف قيد قوي يثبّت العُقد", en: "Comparing a new scan with earlier scans, adding a strong constraint that pins the nodes" }
       - left: { ar: "Drift", en: "Drift" }
-        right: { ar: "خطأ صغير يتزايد مع كل خطوة حتى تنحرف الذاكرة عن الواقع", en: "A tiny error that compounds with every step until memory leans away from reality" }
+        right: { ar: "خطأ عدّادات العجلات يتراكم حتى ينحني الأثر المعتقد عن الحقيقة", en: "Wheel-counter error that compounds until the believed trail bends away from truth" }
       - left: { ar: "Loop closure", en: "Loop closure" }
-        right: { ar: "التعرف على مكان سبق زيارته فيضاف قيد يشدّ الخريطة كلها فتستقيم", en: "Recognizing a previously visited place adds a constraint that pulls the whole map straight" }
-    explanation: { ar: "داخل المباني تُفقد إشارة تحديد المواقع، فيدمج الروبوت عدّادات العجلات والمقياس الدوّار والليدار كي تبقى خريطته وموضعه متوافقين.", en: "Indoors the positioning signal is lost, so the robot fuses wheel encoders, the IMU and LiDAR to keep its map and its pose in agreement." }
+        right: { ar: "التعرف على مكان سبق زيارته عند العودة فيُشدّ المخطط كلّه", en: "Recognizing a previously visited place on the return, tightening the whole graph" }
+    explanation: { ar: "المصطلحات الستة قصة واحدة: شبكة تُملأ، عدّادات تنحرف، مسح يتعرّف، ومخطط يُشدّ — يوم كامل من عمل روبوت داخل مبنى.", en: "The six terms are one story: a grid that fills, counters that stray, a scan that recognizes, and a graph that snaps tight — a full working day for an indoor robot." }
+  - id: rb-slam-q7
+    kind: mcq
+    prompt: { ar: "«اقرأ الصورة»: لقطة مجمدة من خطوة المروحة — الروبوت في منتصف الممر والشبكة تحته: أغلب الخلايا رمادية مجهولة، وشريط من خلايا فاتحة يمتد على مسار مشيته، وخلايا داكنة تلصق الجدران حتى مدى معين. أي قراءة تصف اللقطة كما هي؟", en: "«Read the picture»: a frozen frame from the fan step — the rover mid-corridor with the grid beneath it: most cells grey and unknown, a band of light cells stretching along its walked path, dark cells hugging the walls up to a certain reach. Which reading describes the frame as it is?" }
+    options:
+      - { ar: "خلايا على مسارات الشعاع خُتمت حرة وخلايا الاصطدام مشغولة — والبقية مجهولة حتى تصل محطة جديدة", en: "Cells along the beam paths were stamped free and the hit cells occupied — the rest stays unknown until a new station arrives" }
+      - { ar: "الشبكة تُملأ دفعة واحدة في نهاية الجولة كلها", en: "The grid is filled in one drop at the very end of the run" }
+      - { ar: "الليدار يلتقط صورًا ويخزنها خلية خلية", en: "The lidar captures photos and stores them cell by cell" }
+      - { ar: "الخلايا الداكنة أخطاء قياس ستُحذف عند التنقيح", en: "The dark cells are measurement errors to be pruned at resampling" }
+    correctIndex: 0
+    explanation: { ar: "الختم لكل شعاع: حرية على طول الطريق واشغال عند الجدار — محطة بعد محطة لا دفعة واحدة. لا صور تُخزَّن بل مسافات، والخلايا الداكنة قياسات جدران حقيقية لا أخطاء تُحذف.", en: "Every beam stamps: free along its path, occupied at the wall — station by station, never in one drop. No photos are stored, only distances; the dark cells are real wall measurements, not errors to prune." }
+  - id: rb-slam-q8
+    kind: mcq
+    prompt: { ar: "«اقرأ الصورة»: لقطة مجمدة من خطوة الإغلاق — عُقد مرقّمة على أثر منحنٍ، أضلاع متصلة بين العُقد المتتالية، وضلع متقطع عنبري يصل العقدة 9 بالعقدة 0. ما الذي يحدث في هذه اللحظة؟", en: "«Read the picture»: a frozen frame from the closure step — numbered nodes on a curved trail, solid edges between consecutive nodes, and one dashed amber edge joining node 9 to node 0. What is happening in this instant?" }
+    options:
+      - { ar: "قيد إغلاق الحلقة: مطابقة المسح تعرّفت على البداية وقاست الفرق الحقيقي 0.32 م — والاسترخاء سيوزّعه على العُقد كلها", en: "The loop-closure constraint: scan matching recognized the start and measured the true 0.32 m gap — relaxation is about to spread it over all the nodes" }
+      - { ar: "الروبوت سيبدأ جولة جديدة يسير على الضلع العنبري نفسه", en: "The robot is about to start a new run, driving along that same amber edge" }
+      - { ar: "ضلع خاطئ يجب حذفه لأن العقدتين متباعدتان", en: "A wrong edge that must be deleted because the two nodes are far apart" }
+      - { ar: "جدار جديد اكتشفه الليدار بين العقدتين", en: "A brand-new wall the lidar discovered between the two nodes" }
+    correctIndex: 0
+    explanation: { ar: "الضلع المتقطع قيدُ إغلاق الحلقة: قياس حساس بين وضعيتين عرفهما الروبوت مكانًا واحدًا. الجولة انتهت لا بدأت، والضلع أدقّ ما في المخطط لا خطؤه، وهو علاقة وضعيتين لا جدار.", en: "The dashed edge is the loop-closure constraint: a sensor measurement between two poses the robot knows to be one place. The run has ended, not begun; the edge is the graph's best measurement, not its worst; it links poses, never walls." }

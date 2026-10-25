@@ -113,7 +113,11 @@ strictEq("5 plain <animate> elements", (loopSrc.match(/<animate\b/g) || []).leng
 strictEq("1 <animateMotion> element", (loopSrc.match(/<animateMotion\b/g) || []).length, 1);
 strictEq("2 <animateTransform> elements", (loopSrc.match(/<animateTransform\b/g) || []).length, 2);
 
-/* the motion ideas stay declared (content.yaml motionIdeas) */
+/* the motion ideas stay declared (content.yaml motionIdeas).
+   D14 gate fix: the claims ride the elements that OWN the SMIL child —
+   card-flash moved from the static border rect (a tombstone: the rect
+   itself never moves) onto the fire window group, and the call-line
+   window group gained its own claim (its animate was unmapped before). */
 const MAPS = [
   "press-frame:class-stamp",
   "press-ram:class-stamp",
@@ -122,9 +126,10 @@ const MAPS = [
   "card-body:card-birth",
   "card-attributes:attribute-stamp",
   "card-flash:impact-flash",
-  "impact-spark:impact-flash",
+  "call-line:impact-flash",
 ];
 for (const map of MAPS) ok(`motion idea claim intact: ${map}`, loopSrc.includes(`data-motion-map="${map}"`));
+ok("no tombstone claim: the flash border rect carries no claim itself", !loopSrc.includes("<rect data-motion-map=\"card-flash"));
 
 /* the literals law: all labels live in the texts file */
 ok("no Arabic literals in the component (labels come from the texts file)", !/[\u0600-\u06FF]/.test(loopSrc));

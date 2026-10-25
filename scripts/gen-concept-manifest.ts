@@ -50,30 +50,54 @@ function extractLoopPeriods(): Record<string, number> {
   const entries = [...reg.matchAll(/"?([\w-]+)"?:\s*\{\s*Loop:\s*(\w+)/g)].map((m) => [m[1], m[2]] as const);
   /* D4f: a loop's period may live in a pure sibling module (rb-ik keeps
      DUR in rb-ik-loop-samples.ts so the CI test and the strip script read
-     the SAME clock). Follow same-folder relative imports (one hop) when
-     the loop file itself carries no `const DUR = N`. */
-  const durMatches = (src: string): number[] =>
-    [...src.matchAll(/const DUR = (\d+)/g)].map((m) => Number(m[1]));
-  const readWithSiblings = (filePath: string): string => {
-    const src = fs.readFileSync(filePath, "utf8");
-    if (durMatches(src).length) return src;
-    let out = src;
-    for (const m of src.matchAll(/from "\.\/([\w/-]+)"/g)) {
-      const sib = path.resolve(path.dirname(filePath), m[1] + ".ts");
-      if (fs.existsSync(sib)) {
-        const sibSrc = fs.readFileSync(sib, "utf8");
-        if (durMatches(sibSrc).length) out += "\n" + sibSrc;
+     the SAME clock). D14-py: the period may ALSO be an imported constant
+     (const DUR = PY_LOOP_DUR, defined in @/lib/python/iteration.ts) —
+     chase the identifier through named imports (relative + @/ alias),
+     depth-bounded, and read its numeric definition from the defining
+     module. The OLD pattern (inline `const DUR = N`) still wins at hop 0. */
+  const OPT_T = "(?:\\s*:\\s*[\\w<>\\[\\]]+)?"; /* optional type annotation */
+  const numDurs = (src: string, idents: string[]): number[] =>
+    [...src.matchAll(new RegExp(`const (?:${idents.join("|")})${OPT_T} = ([\\d.]+)`, "g"))].map((m) => Number(m[1]));
+  const resolveSpec = (spec: string, fromDir: string): string | null => {
+    if (spec.startsWith("@/")) return path.resolve(import.meta.dir, "../src", spec.slice(2));
+    if (spec.startsWith("./") || spec.startsWith("../")) return path.resolve(fromDir, spec);
+    return null;
+  };
+  const periodFrom = (loopPath: string): number | null => {
+    const seen = new Set<string>();
+    let wanted = ["DUR"]; /* identifiers that may hold the period */
+    let stack = [loopPath];
+    for (let hop = 0; hop < 4 && stack.length; hop++) {
+      const next: string[] = [];
+      for (const f of stack) {
+        if (seen.has(f) || !fs.existsSync(f)) continue;
+        seen.add(f);
+        const src = fs.readFileSync(f, "utf8");
+        const nums = numDurs(src, wanted);
+        if (nums.length) return Math.max(...nums);
+        /* alias chains: const DUR = TUPLES_DUR / const TUPLES_DUR = PY_LOOP_DUR */
+        const aliasRe = new RegExp(`const (?:${wanted.join("|")})${OPT_T} = ([A-Za-z_]\\w*)`, "g");
+        for (const m of src.matchAll(aliasRe)) {
+          if (!wanted.includes(m[1])) wanted.push(m[1]);
+        }
+        for (const im of src.matchAll(/import\s*\{([^}]+)\}\s*from\s*"([^"]+)"/g)) {
+          const names = im[1].split(",").map((s) => s.trim().split(" as ")[0]).filter(Boolean);
+          if (!names.some((n) => wanted.includes(n))) continue;
+          const base = resolveSpec(im[2], path.dirname(f));
+          if (!base) continue;
+          for (const ext of [".ts", ".tsx"]) next.push(base + ext);
+        }
       }
+      stack = next;
     }
-    return out;
+    return null;
   };
   const periods: Record<string, number> = {};
   for (const [concept, comp] of entries) {
     const file = fileByComp[comp];
     const p = file ? path.resolve(import.meta.dir, "../src/components/animations/ambient", file + ".tsx") : null;
-    const ambient = p && fs.existsSync(p) ? readWithSiblings(p) : "";
-    const durs = durMatches(ambient);
-    periods[concept] = durs.length ? Math.max(...durs) : MODULE_FALLBACK_PERIOD;
+    const period = p && fs.existsSync(p) ? periodFrom(p) : null;
+    periods[concept] = period ?? MODULE_FALLBACK_PERIOD;
   }
   return periods;
 }

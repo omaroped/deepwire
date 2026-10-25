@@ -165,7 +165,12 @@ ok("state estimate equals the canonical state math for the full catalog", () => 
   // motion-map ratchet: the loop's caption Timeds baselined, movers claimed via signal-drive)
   // D16-nat: the translation-table scene (per-flow rows + inverse lookup) + the 24s
   // table loop raised 7414 → 7510 (+96))
-  assert(r.estimatedStates === 7510, `estimatedStates=${r.estimatedStates}`);
+  // D14-py: the py-loops/py-functions/py-tuples/py-dicts/py-oop loops rebuilt
+  // on the §6 24 s standard (one clock each, pure src/lib/python/*-clock
+  // modules; gen-concept-manifest now chases the period through the clock
+  // modules' import chain — the D14 extractor fix) raised 7510 → 8246
+  // (+736 = the five loops' full-cycle guided states at 24 s))
+  assert(r.estimatedStates === 8246, `estimatedStates=${r.estimatedStates}`);
 });
 
 /* ---------- 5. first-match-wins determinism ---------- */

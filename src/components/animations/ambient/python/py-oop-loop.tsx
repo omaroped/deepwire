@@ -176,11 +176,17 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
             </ALbl>
           </g>
           {/* the call fires: border flash + spark at the exact contact
-              moment, and the object speaks — the body using self */}
-          <g opacity={0}>
+              moment, and the object speaks — the body using self.
+              The claim rides the WINDOW group (the element that owns
+              the SMIL child — a claim on the static border rect is a
+              tombstone: the rect itself never moves) */}
+          <g data-motion-map="card-flash:impact-flash" opacity={0}>
             <animate attributeName="opacity" values={fireWin.values} keyTimes={fireWin.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-            <rect data-motion-map="card-flash:impact-flash" x={-50} y={-40} width={100} height={80} rx={12} fill="none" stroke={AMBER} strokeWidth={2.6} />
-            <g data-motion-map="impact-spark:impact-flash">
+            <rect x={-50} y={-40} width={100} height={80} rx={12} fill="none" stroke={AMBER} strokeWidth={2.6} />
+            {/* the spark is furniture INSIDE the claimed fire window —
+                a claim here would be a tombstone (this g never moves
+                on its own; the window group owns the SMIL child) */}
+            <g>
               <line x1={-5} y1={-46} x2={5} y2={-46} stroke={AMBER} strokeWidth={1.6} strokeLinecap="round" />
               <line x1={0} y1={-51} x2={0} y2={-41} stroke={AMBER} strokeWidth={1.6} strokeLinecap="round" />
               <line x1={-4} y1={-50} x2={-7} y2={-53} stroke={AMBER} strokeWidth={1.4} strokeLinecap="round" />
@@ -204,8 +210,9 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
             keyPoints={RIDE.keyPoints}
             keyTimes={RIDE.keyTimes}
           />
-          {/* the call line — placed left of the object during the call beat */}
-          <g opacity={0}>
+          {/* the call line — placed left of the object during the call
+              beat; the window group owns the claim (it owns the SMIL) */}
+          <g data-motion-map="call-line:impact-flash" opacity={0}>
             <animate attributeName="opacity" values={callWin.values} keyTimes={callWin.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
             <ALbl x={-125} y={-60} size={12} fill={CYAN}>
               {L.callLine}

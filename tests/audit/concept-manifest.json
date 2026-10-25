@@ -20,7 +20,7 @@
       "titleEn": "IP Address",
       "minutes": 6,
       "difficulty": 1,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "dns",
@@ -62,7 +62,7 @@
       "titleEn": "MAC Address",
       "minutes": 5,
       "difficulty": 1,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "packets",
@@ -496,7 +496,7 @@
       "titleEn": "Loops",
       "minutes": 7,
       "difficulty": 1,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "py-functions",
@@ -510,7 +510,7 @@
       "titleEn": "Functions",
       "minutes": 8,
       "difficulty": 2,
-      "loopPeriodSec": 9
+      "loopPeriodSec": 24
     },
     {
       "id": "py-lists",
@@ -538,7 +538,7 @@
       "titleEn": "Dictionaries",
       "minutes": 8,
       "difficulty": 2,
-      "loopPeriodSec": 11
+      "loopPeriodSec": 24
     },
     {
       "id": "py-sets",
@@ -566,7 +566,7 @@
       "titleEn": "Tuples",
       "minutes": 6,
       "difficulty": 2,
-      "loopPeriodSec": 9
+      "loopPeriodSec": 24
     },
     {
       "id": "py-oop",
@@ -580,7 +580,7 @@
       "titleEn": "Objects & Classes",
       "minutes": 10,
       "difficulty": 3,
-      "loopPeriodSec": 11
+      "loopPeriodSec": 24
     },
     {
       "id": "py-modules",

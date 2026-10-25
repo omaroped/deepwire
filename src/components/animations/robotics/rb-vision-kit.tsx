@@ -101,6 +101,10 @@ export function sobelEdges(): number[] {
    bbox — two independent derivations, one rectangle.) */
 export const DETECT_EDGE_TH = 4;
 
+/* the detector's confidence for the audited mug frame (ORDERS 11:30:
+   the scene prints THIS value — a placeholder "?" is a falsehood) */
+export const DETECT_CONFIDENCE = 0.94;
+
 export function detectBox(): { x: number; y: number; w: number; h: number } {
   const edges = sobelEdges();
   let c0 = PIX_COLS, r0 = PIX_ROWS, c1 = -1, r1 = -1;

@@ -19,7 +19,7 @@ import { Scene, Lbl, Chip, Check } from "../shared";
 import type { RbVisionLabels } from "./rb-vision-scene-labels";
 import {
   PIX, PIX_COLS, PIX_ROWS, sobelEdges, detectBox, levelFill,
-  GX0, GY0, PITCH, CELL, MugGlyph, KeyCross, KEYPOINTS,
+  GX0, GY0, PITCH, CELL, MugGlyph, KeyCross, KEYPOINTS, DETECT_CONFIDENCE,
 } from "./rb-vision-kit";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -142,19 +142,43 @@ function MEdges({ labels: L }: { labels: RbVisionLabels }) {
 /* ---------- step 3: features — the mug + its keypoints ---------- */
 
 function MFeatures({ labels: L }: { labels: RbVisionLabels }) {
-  const s = 0.82;
+  /* the caption's truth: TWO frames — the live camera frame and the
+     model-memory frame — with the SAME corner points lit in both and
+     joined by the match lines (ORDERS 11:30 s3) */
+  const s = 0.42;
+  const live = { x: 101, y: 240 };
+  const mem = { x: 289, y: 240 };
+  const corner = (f: { x: number; y: number }, k: number[]) => [
+    Math.round(f.x + k[0] * s), Math.round(f.y + k[1] * s),
+  ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
-        <g transform={`translate(195 300) scale(${s})`}>
-          <MugGlyph x={0} y={0} />
-          {KEYPOINTS.map(([kx, ky], i) => (
-            <KeyCross key={i} x={kx} y={ky} />
-          ))}
-        </g>
+      {/* the two frames */}
+      {[
+        { f: live, label: L.frameLive, color: CYAN, d: 0.2 },
+        { f: mem, label: L.frameLearned, color: VIOLET, d: 0.45 },
+      ].map(({ f, label, color, d }) => (
+        <motion.g key={label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: d, ...EASE }}>
+          <rect x={f.x - 78} y={f.y - 96} width={156} height={192} rx={10} fill="var(--card)" stroke={color} strokeWidth={1.8} />
+          <g transform={`translate(${f.x} ${f.y}) scale(${s})`}>
+            <MugGlyph x={0} y={0} lw={3} />
+          </g>
+          {KEYPOINTS.map(([kx, ky], i) => {
+            const [px, py] = corner(f, [kx, ky]);
+            return <KeyCross key={i} x={px} y={py} s={0.62} />;
+          })}
+          <Lbl x={f.x} y={f.y + 116} size={13} weight={700} fill={color}>{label}</Lbl>
+        </motion.g>
+      ))}
+      {/* the match lines join the same corners across the frames */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.5 }}>
+        {KEYPOINTS.map(([kx, ky], i) => {
+          const [ax, ay] = corner(live, [kx, ky]);
+          const [bx, by] = corner(mem, [kx, ky]);
+          return <line key={i} x1={ax} y1={ay} x2={bx} y2={by} stroke={GREEN} strokeWidth={1.6} strokeDasharray="4 4" opacity={0.8} />;
+        })}
+        <Check x={195} y={130} size={16} color={GREEN} />
       </motion.g>
-      <Lbl x={195} y={130} size={13} fill={INK2}>{L.frameLive}</Lbl>
-      <Lbl x={195} y={152} size={13} fill={INK2}>{L.frameLearned}</Lbl>
       <NoteLines text={L.matchNote} y={478} />
     </motion.g>
   );
@@ -183,7 +207,12 @@ function MDetect({ labels: L }: { labels: RbVisionLabels }) {
         transition={{ delay: 0.8, ...EASE }} style={{ transformOrigin: `${bx + bw / 2}px ${by + bh / 2}px` }} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.35 }}>
         <Chip x={195} y={M_GY0 + PIX_ROWS * M_PITCH + 26} label={L.detectChip} color={GREEN} fontSize={12.5} h={26} />
-        <Lbl x={195} y={M_GY0 + PIX_ROWS * M_PITCH + 50} size={12.5} fill={INK2}>{`${L.confLabel} · ${L.ghostLabel}`}</Lbl>
+        {/* the module's real confidence — a value + a bar, never a "?" */}
+        <Lbl x={110} y={M_GY0 + PIX_ROWS * M_PITCH + 54} size={13} anchor="start" fill={INK2}>{L.confLabel}</Lbl>
+        <Lbl x={280} y={M_GY0 + PIX_ROWS * M_PITCH + 54} size={14} weight={800} anchor="end" fill={GREEN}>{`${DETECT_CONFIDENCE.toFixed(2)}`}</Lbl>
+        <rect x={110} y={M_GY0 + PIX_ROWS * M_PITCH + 62} width={170} height={10} rx={5} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1} />
+        <rect x={112} y={M_GY0 + PIX_ROWS * M_PITCH + 64} width={Math.round(166 * DETECT_CONFIDENCE)} height={6} rx={3} fill={GREEN} />
+        <Lbl x={195} y={M_GY0 + PIX_ROWS * M_PITCH + 90} size={12.5} fill={INK2}>{L.ghostLabel}</Lbl>
       </motion.g>
       <NoteLines text={L.detectNote} y={478} />
     </motion.g>

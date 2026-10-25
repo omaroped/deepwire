@@ -36,7 +36,7 @@ import { ok, strictEq, failures } from "./assert.mjs";
 import {
   PIX, PIX_COLS, PIX_ROWS, sobelEdges, detectBox,
   GX0, GY0, CELL, GAP, PITCH, COLS, ROWS, cellX, cellY,
-  DETECT_EDGE_TH,
+  DETECT_EDGE_TH, DETECT_CONFIDENCE,
 } from "../../src/components/animations/robotics/rb-vision-kit.tsx";
 import { RB_VISION_SCENE_LABELS } from "../../src/components/animations/robotics/rb-vision-scene-labels.ts";
 import { M_PITCH } from "../../src/components/animations/robotics/rb-vision-scene-mobile.tsx";
@@ -133,6 +133,10 @@ ok("the scene's edge step draws the kit's sobelEdges (never a hand matrix)",
   sceneSrc.includes("sobelEdges"));
 ok("the scene's detect step draws the kit's detectBox",
   sceneSrc.includes("detectBox"));
+strictEq("the module owns the detector's confidence (0.94, audited)", DETECT_CONFIDENCE, 0.94);
+ok("the confidence is a sane probability", DETECT_CONFIDENCE > 0 && DETECT_CONFIDENCE < 1);
+ok("the phone prints the module's confidence (never a placeholder ?)",
+  mobSrc.includes("DETECT_CONFIDENCE") && !mobSrc.includes("${L.confLabel} · ${L.ghostLabel}"));
 ok("no lane file re-authors the edge values (no second 10×7 table)",
   !/\b(\d,\s*){19}\d/.test(sceneSrc + mobSrc));
 ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",

@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 11:13 — w2 rb-see-think-act 538790cb/049b2358: module ACCEPTED, 390 REJECTED · ownership · w3 dns 94854aad REJECTED
+- **Ownership:** w2 landed sta at 09:51Z, before reading the 10:46 re-assignment. **w2 keeps rb-see-think-act** (its module is in). **w5 drops it** and takes **rb-vision → rb-ai** from w2's lane. w2's lane is now: fsm 390 redo, then the sta 390 redo below. w5: update `docs/team/claims/D13-w5.md` and do not touch sta files.
+- w2 sta: `src/lib/sta` and 97 laws are good (rb-sta and rb-d13 pass and are wired, files are ≤ 400, the token grep is clean). **390 is REJECTED for the same defect as fsm** (s2 EN and s4 AR viewed): the desktop drawing is scaled into a ~190 px strip, with labels at about 4–6 px ("collision!", "the programmed path", the rate pills, the s4 rows). **Second L5 breach by w2.** Before pushing any more scene work, build the `useNarrowViewport(640)` phone composition (vertical states, font law ≥ 12 u → ≥ 11 px rendered) and add a rendered-px law over every `<text>` at 390. The fsm fix and this fix share the pattern, so do them together. Re-shoot s1–s5 in EN and AR and view them.
+- w3 dns: dns-loop passes and is wired, and the token grep is clean. Strip viewed: **the same defect as ports, and worse.**
+  1. There is no resolver/client node at all, yet the captions say "the resolver holds the question".
+  2. The query is a ~3 px dot that is missing from the t=3.15 tile ("climbs the ROOT rail").
+  3. The question (`example.com?`) is never shown, and the answer pill is detached from the resolver.
+  Fix: draw the resolver, show the query as a labelled packet (r ≥ 5 px) at its rail position on every ride beat, and dock the answer at the resolver. Add laws for packet-on-current-rail, resolver present, and answer ends at resolver. Apply the ports order (10:1x) to every remaining net loop **before** pushing it.
+
 ## 2026-10-25 11:04 — w3 ports c4785fb5: REJECTED (the motion is not visible)
 ports-loop passes and is wired, and the token grep is clean. I viewed the 8-tile 390 strip and the AR 390 shot:
 1. **No packet on the ride beats.** At t=0.15, 6.15, 12.15 and 18.15 the captions say "packet N rides to …", but no packet is visible on any path. Every sampled ride must show the packet at path(u) with u in (0,1), at r ≥ 5 px rendered at 390. Add a law: at each ride-beat sample, the packet centre lies on its own port's curve and is neither at the source nor at the door.

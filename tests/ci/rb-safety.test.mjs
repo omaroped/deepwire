@@ -47,6 +47,7 @@ import {
   walkX, separation, speedAt, speedAtT, stateIndexAtT,
   WARN_CROSS_T, STOP_CROSS_T, SLOW_MPS,
 } from "../../src/components/animations/robotics/rb-safety-zones.ts";
+import { M_COBOT_RING_PX, M_COBOT_STOP_X } from "../../src/components/animations/robotics/rb-safety-scene-mobile.tsx";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const near = (a, b, eps = 1e-9) => Math.abs(a - b) <= eps;
@@ -184,6 +185,25 @@ ok("the phone speed-bar tick sits at 146·SLOW_MPS (from the module)",
   mobSrc.includes("146 * SLOW_MPS") || sceneSrc.includes("146 * SLOW_MPS"));
 ok("the scene's yard arm rides ARM_AT (the desktop twin of the phone's M_ARM_AT)",
   sceneSrc.includes("view={ARM_AT}") && mobSrc.includes("M_ARM_AT"));
+
+/* ORDERS 10:32 check — the s2 picture maps from the module through the
+   same metre→px scale as every drawn ring: the green collaboration arc
+   IS the arm's warning ring at the cobot base, and the person stops
+   exactly ON it (never inside — the B2 walk law, drawn). */
+ok("the desktop s2 arc radius comes from the module (no hand-drawn 150 px)",
+  sceneSrc.includes("ARM_WARN_M * ARM_VIEW.pxPerM") && !/A 150 150/.test(sceneSrc));
+ok("the phone s2 arc radius comes from the module too",
+  mobSrc.includes("ARM_WARN_M * M_ARM_PX") && !/A 135 135/.test(mobSrc));
+ok("the s2 person's stop x is module-derived on both compositions (never a literal)",
+  sceneSrc.includes("COBOT_STOP_X") && !/x: \[800, 640, 540, 470, 450\]/.test(sceneSrc)
+  && mobSrc.includes("M_COBOT_STOP_X") && !/x: \[350, 300, 268, 262\]/.test(mobSrc));
+{
+  /* the phone stop x == the cobot base + the module ring through ONE scale */
+  strictEq("the phone person stops exactly ON the module warning ring",
+    M_COBOT_STOP_X, 178 + M_COBOT_RING_PX);
+  ok("the phone ring radius is a positive pixel radius derived from the 0.9 m law",
+    M_COBOT_RING_PX > 0 && M_COBOT_RING_PX < 390);
+}
 
 /* ============================================================
    E. PHONE 390 — the authored composition (the D8 pattern)

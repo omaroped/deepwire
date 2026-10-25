@@ -159,6 +159,12 @@ function StepCaged({ labels: L, stepT }: { labels: RbSafetyLabels; stepT?: numbe
 /* ---------- Step 2: cobot — the colleague without a fence ---------- */
 
 const COBOT_DUR = 3.4;
+/* the s2 collaboration arc IS the module's warning ring at the cobot
+   base (the same metre→px scale as every drawn ring — ORDERS 10:32
+   check: the picture cannot drift from the numbers), and the person
+   stops exactly ON it (never inside — the B2 walk law, drawn) */
+const COBOT_RING_PX = q2(ARM_WARN_M * ARM_VIEW.pxPerM);
+const COBOT_STOP_X = ARM_BASE_PX.x - 30 + COBOT_RING_PX;
 
 function StepCobot({ labels: L, stepT }: { labels: RbSafetyLabels; stepT?: number }) {
   return (
@@ -166,8 +172,10 @@ function StepCobot({ labels: L, stepT }: { labels: RbSafetyLabels; stepT?: numbe
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s2Hint}</Lbl>
       <line x1={100} y1={FLOOR_Y} x2={860} y2={FLOOR_Y} stroke="var(--ink-3)" strokeWidth={1.4} opacity={0.6} />
 
-      {/* the collaborative zone — one green arc, no fence */}
-      <path d="M 180 396 A 150 150 0 0 1 480 396" fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="7 6" opacity={0.75} />
+      {/* the collaborative zone — the cobot's TRUE warning ring from the
+          module, one green arc, no fence */}
+      <path d={`M ${q2(ARM_BASE_PX.x - 30 - COBOT_RING_PX)} ${FLOOR_Y} A ${COBOT_RING_PX} ${COBOT_RING_PX} 0 0 1 ${q2(ARM_BASE_PX.x - 30 + COBOT_RING_PX)} ${FLOOR_Y}`}
+        fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="7 6" opacity={0.75} />
       <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, ...EASE }}>
         <Chip x={330} y={214} label={L.cobotChip} color={GREEN} fontSize={12.5} h={27} />
       </motion.g>
@@ -193,10 +201,10 @@ function StepCobot({ labels: L, stepT }: { labels: RbSafetyLabels; stepT?: numbe
         />
       </g>
 
-      {/* the worker walks in and stops close to the stopped arm */}
+      {/* the worker walks in and stops exactly ON the warning ring */}
       <motion.g
         initial={{ opacity: 0, x: 800 }}
-        animate={{ opacity: [0, 1, 1, 1, 1], x: [800, 640, 540, 470, 450] }}
+        animate={{ opacity: [0, 1, 1, 1, 1], x: [800, 640, 560, COBOT_STOP_X + 40, COBOT_STOP_X] }}
         transition={{ duration: COBOT_DUR, times: [0, 0.3, 0.55, 0.78, 1], ease: "linear", opacity: { duration: 0.3 } }}
       >
         <WorkerGlyph x={0} y={FLOOR_Y} color={ACC} />

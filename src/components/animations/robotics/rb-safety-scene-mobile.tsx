@@ -152,12 +152,19 @@ function MCaged({ labels: L, stepT }: { labels: RbSafetyLabels; stepT: number })
 /* ---------- step 2: cobot — the colleague without a fence ---------- */
 
 const M_COBOT_DUR = 3.4;
+/* the s2 collaboration arc IS the module's warning ring at the cobot
+   base — the same metre→px scale as every drawn ring (ORDERS 10:32
+   check) — and the person stops exactly ON it, never inside */
+export const M_COBOT_RING_PX = q2(ARM_WARN_M * M_ARM_PX);
+export const M_COBOT_STOP_X = 178 + M_COBOT_RING_PX;
 
 function MCobot({ labels: L, stepT }: { labels: RbSafetyLabels; stepT: number }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      {/* the collaborative zone — one green arc, no fence */}
-      <path d="M 60 396 A 135 135 0 0 1 330 396" fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="7 6" opacity={0.75} />
+      {/* the collaborative zone — the cobot's TRUE warning ring from the
+          module (one scale with the arm), on the shared floor line */}
+      <path d={`M ${q2(178 - M_COBOT_RING_PX)} 396 A ${M_COBOT_RING_PX} ${M_COBOT_RING_PX} 0 0 1 ${q2(178 + M_COBOT_RING_PX)} 396`}
+        fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="7 6" opacity={0.75} />
       <Chip x={195} y={218} label={L.cobotChip} color={GREEN} fontSize={12.5} h={26} />
 
       {/* the speed arcs shrink as the hand nears (the kit arm decays) */}
@@ -168,8 +175,8 @@ function MCobot({ labels: L, stepT }: { labels: RbSafetyLabels; stepT: number })
       <ArmGlyph q={[interpKeys(DECEL_T, DECEL_Q1, stepT), interpKeys(DECEL_T, DECEL_Q2, stepT)]}
         links={ARM_LINKS as unknown as number[]} view={M_ARM_VIEW_COBOT} lang={L.lang} />
 
-      {/* the worker walks in and stops close to the stopped arm */}
-      <motion.g initial={{ opacity: 0, x: 350 }} animate={{ opacity: [0, 1, 1, 1], x: [350, 300, 268, 262] }}
+      {/* the worker walks in and stops exactly ON the warning ring */}
+      <motion.g initial={{ opacity: 0, x: 350 }} animate={{ opacity: [0, 1, 1, 1], x: [350, 330, M_COBOT_STOP_X + 24, M_COBOT_STOP_X] }}
         transition={{ duration: M_COBOT_DUR, times: [0, 0.35, 0.7, 1], ease: "linear", opacity: { duration: 0.3 } }}>
         <WorkerGlyph x={0} y={396} color={ACC} />
       </motion.g>

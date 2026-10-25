@@ -501,7 +501,7 @@ Run `bun scripts/quiz-census.mjs` and write the before/after counts in REPORTS.m
 | D7 | **rb-slam** occupancy-grid + drift + pose-graph loop closure per §5 | same | DONE (Director 07:3x: rayHits ray-stop law in test:ci + full 390×844 shots) |
 | D8 | **rb-frames** | same | REOPENED (Director 07:3x: mobile panel + lesson text still say T_world_tool; caption clipped) |
 | D9 | **rb-planning** (A\*) | same | DONE (Director 05:09: path-to-goal law) |
-| D10 | **rb-sensors** | same | OPEN |
+| D10 | **rb-sensors** | same | DONE (Director 33fa817) |
 | D11 | **rb-actuators** | same | DONE (Director 07:0x: fixes + full 390×844 shots) |
 | D12 | **rb-pid** (real plant sim + sliders) | same | DONE (Director 07:3x: every-step sum law + full 390×844 shots) |
 | D13 | rb-fsm, rb-ros, rb-see-think-act, rb-ai, rb-vision, rb-safety — robot/arm swap + §5 notes, one commit each | same, per concept | OPEN |

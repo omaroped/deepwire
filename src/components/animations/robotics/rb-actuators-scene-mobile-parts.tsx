@@ -25,10 +25,10 @@ export const MX = 195;
 /* ---------- the shared phone furniture ---------- */
 
 export function MHint({ text }: { text: string }) {
-  return <Lbl x={MX} y={54} size={12.5} fill="var(--ink-2)">{text}</Lbl>;
+  return <Lbl x={MX} y={54} size={14.5} fill="var(--ink-2)">{text}</Lbl>;
 }
 
-export function MLaneChip({ y, label, color, glow = false, fontSize = 13, h = 30, delay = 0.55 }: {
+export function MLaneChip({ y, label, color, glow = false, fontSize = 14.5, h = 30, delay = 0.55 }: {
   y: number; label: string; color: string; glow?: boolean; fontSize?: number; h?: number; delay?: number;
 }) {
   return (
@@ -48,7 +48,7 @@ export function MPanel({ name, nameColor, children }: { name: string; nameColor:
         x={16} y={410} width={358} height={88} rx={12}
         fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6}
       />
-      <Lbl x={36} y={438} size={13} weight={700} anchor="start" fill={nameColor}>{name}</Lbl>
+      <Lbl x={36} y={438} size={14.5} weight={700} anchor="start" fill={nameColor}>{name}</Lbl>
       {children}
     </motion.g>
   );
@@ -61,7 +61,7 @@ export function MSyncNote({ title, body, color, y = 512, delay = 0.7 }: {
 }) {
   return (
     <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, ...EASE }}>
-      <Note x={16} y={y} w={358} title={title} lines={Array.isArray(body) ? body : [body]} color={color} size={12.5} />
+      <Note x={16} y={y} w={358} title={title} lines={Array.isArray(body) ? body : [body]} color={color} size={14.5} />
     </motion.g>
   );
 }
@@ -82,7 +82,7 @@ export function MCutLabel({ y, color, label, tx, ty }: {
   return (
     <g>
       <Leader x1={184} y1={y} x2={tx} y2={ty} />
-      <Lbl x={188} y={y} size={12.5} weight={700} anchor="start" fill={color}>{label}</Lbl></g>
+      <Lbl x={188} y={y} size={14.5} weight={700} anchor="start" fill={color}>{label}</Lbl></g>
   );
 }
 
@@ -105,10 +105,10 @@ export function MCutDc({ deg, nMark, sMark }: { deg: number; nMark: string; sMar
           />
         );
       })}
-      <Lbl x={pol(cx, cy, rb, 180)[0]} y={pol(cx, cy, rb, 180)[1] + 0.5} size={12} weight={800} fill="var(--ink)">
+      <Lbl x={pol(cx, cy, rb, 180)[0]} y={pol(cx, cy, rb, 180)[1] + 0.5} size={14.5} weight={800} fill="var(--ink)">
         {nMark}
       </Lbl>
-      <Lbl x={pol(cx, cy, rb, 0)[0]} y={pol(cx, cy, rb, 0)[1] + 0.5} size={12} weight={800} fill="var(--ink)">
+      <Lbl x={pol(cx, cy, rb, 0)[0]} y={pol(cx, cy, rb, 0)[1] + 0.5} size={14.5} weight={800} fill="var(--ink)">
         {sMark}
       </Lbl>
       <circle cx={cx} cy={cy} r={35} fill="none" stroke={INK3} strokeWidth={1} strokeDasharray="4 6" opacity={0.5} />
@@ -185,10 +185,10 @@ export function MCutStepper({ deg, nMark, sMark }: { deg: number; nMark: string;
         <path d={`M ${cx} ${q2(cy - 26)} A 26 26 0 0 0 ${cx} ${q2(cy + 26)}`} fill={VIOLET} opacity={0.4} />
         <path d={`M ${cx} ${q2(cy + 26)} A 26 26 0 0 0 ${cx} ${q2(cy - 26)}`} fill={CYAN} opacity={0.4} />
         <circle cx={cx} cy={cy} r={26} fill="none" stroke="var(--ink-2)" strokeWidth={1.4} />
-        <Lbl x={pol(cx, cy, 15, 180)[0]} y={pol(cx, cy, 15, 180)[1] + 0.5} size={12} weight={800} fill="var(--ink)">
+        <Lbl x={pol(cx, cy, 15, 180)[0]} y={pol(cx, cy, 15, 180)[1] + 0.5} size={14.5} weight={800} fill="var(--ink)">
           {nMark}
         </Lbl>
-        <Lbl x={pol(cx, cy, 15, 0)[0]} y={pol(cx, cy, 15, 0)[1] + 0.5} size={12} weight={800} fill="var(--ink)">
+        <Lbl x={pol(cx, cy, 15, 0)[0]} y={pol(cx, cy, 15, 0)[1] + 0.5} size={14.5} weight={800} fill="var(--ink)">
           {sMark}
         </Lbl>
       </g>

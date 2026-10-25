@@ -72,7 +72,7 @@ Robotics rows are w2's, written into this same table (ORDERS 15:55) — pending 
 | robotics | concept | AR 390 | EN 390 | first blocking problem |
 |---|---|---|---|---|
 | robotics | `rb-see-think-act` | **pass** (was fail: loop) | **pass** (was fail: loop) | was: loop state pills 8.5 px (12 u in the 480×270 shell) — fixed 9e2d3636 (labels 18 u), re-walked pass |
-| robotics | `rb-actuators` | fail | fail | loop textsize now 0 (the shared 480×270 shell, w2); remaining: scene text <12px (guided textsize 94, worst 10.5–11.8: captions, battery/driver labels, N/S compass) |
+| robotics | `rb-actuators` | **pass** (was fail: guided) | **pass** (was fail: guided) | was: guided textsize 94 (worst 10.5–11.8) + loop 2 — loop 0 via the shell (7f96b8f), guided 0 via the 14.5 u mobile floor incl. the MLaneChip default (vt guided 390 AR+EN all 0, 10 shots viewed) |
 | robotics | `rb-sensors` | **pass** (was fail: s5) | **pass** (was fail: s5) | was: s5 legend rows pitched 35 u vs 51 u em (caption × «٤٠ سم» 22 % overlap) — fixed a3b6979e (+R7 law), re-walked pass |
 | robotics | `rb-pid` | **pass** (was fail: guided) | **pass** (was fail: guided) | was: guided textsize 120, worst of the course + loop 8 — loop 0 via the shell (7f96b8f), guided 0 via the 14.5 u mobile floor (vt guided 390 AR+EN all 0, 10 shots viewed); the React duplicate-key warning stays in the cosmetic batch |
 | robotics | `rb-fsm` | **pass** (was fail: loop) | **pass** (was fail: loop) | was: loop pills + event chips 8.5 px — fixed 79944702 (18 u + arrows off all text bboxes), re-walked pass |

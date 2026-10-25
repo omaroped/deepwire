@@ -50,3 +50,24 @@ Known dev-overlay noise, not this lane: the red "2 Issues" Next.js dev badge
 appears in two shots (s5 ar/en) — dev-mode only; the pageerror P0 is lead's
 lane (ORDERS 18:15). Site chrome (tutor FAB / beta pill over the overview) is
 the recorded cosmetic batch.
+
+## rb-actuators guided textsize lane (same session)
+
+Guided walk, full 390×844, five steps, AR + EN — all 10 PNGs opened and read
+before this line. Mobile files carried 12/12.5/13 u labels (the MLaneChip
+13 u default included) against the ~341 px stage render; everything is now
+≥ 14.5 u. vt guided 390 AR+EN: textsize/overlap ALL 0
+(`visual-truth-guided-rb-actuators-390.json`).
+
+| file | what I verified in the pixels |
+|---|---|
+| w2-guided-rb-actuators-ar-s1-390.png | the energy chain «الطاقة/الضبوط/المحرك/الحركة», the blue translate chip «الأمر كهرباء…», the cutaway labels — readable |
+| w2-guided-rb-actuators-ar-s2-390.png | «ملفُّ الثّ wired؟ التوار/العضو/الفرشيات», «مقص PWM — الوترية يبتعد مع الوتر», the duty chip «duty ٠.٢٥ — ω ٣ rad/s» readable |
+| w2-guided-rb-actuators-ar-s3-390.png | «المحرك الصغير/ناقلة الحركة/مضبط الزاوية/عمود الدخول», the purple one-pulse scope, the width chip readable |
+| w2-guided-rb-actuators-ar-s4-390.png | «أسنان الثابت/قطب الدوار/العمود», «خطوة: ١.٨° وأحد ٤٠», the pulse-tally scope + stepper chip readable |
+| w2-guided-rb-actuators-ar-s5-390.png | «المسافة: ٠ سم», the three family chips (DC/Servo/Stepper), the compare panel + closing chip readable |
+| w2-guided-rb-actuators-en-s1-390.png | "battery / driver / motor / wheel", "electric mechanical" divider, "commands are electric, motion is mechanical — the driver translates" readable |
+| w2-guided-rb-actuators-en-s2-390.png | "stator magnets / rotor coil / shaft / brushes", "PWM scope — duty opens with time", "Duty 25.0% — ω 3.0 rad/s" chip readable |
+| w2-guided-rb-actuators-en-s3-390.png | "motor / gear train / potentiometer / output shaft", "servo scope — one pulse per frame", "pulse 500 µs → 0.0°" readable |
+| w2-guided-rb-actuators-en-s4-390.png | "stator teeth / rotor poles / shaft", "one step: 1.8° ×40", "9 pulses — 0.0°", the counted panel readable |
+| w2-guided-rb-actuators-en-s5-390.png | "travelled: 0 cm", "drive wheels — DC (N20) / camera joint — servo (SG90) / mast axis — stepper (28BYJ-48)", the compared panel readable |

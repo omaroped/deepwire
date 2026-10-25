@@ -13,6 +13,16 @@
 
 ## Entries
 
+### D16-nat Wave 2 (lead, c6eb2f8 + 221f761) — ORDERS 06:27 items 1+2
+The nat-table law test is in test:ci: 89 assertions — every row's private->public
+mapping inverts through inverseFor (key/priv/pub bit-exact), public ports unique per
+public IP, priv inside RFC 1918 / pub exactly 203.0.113.7 (RFC 5737), the stray port
+behind no entry, and the scene + loop pinned to the SAME module (import-scan + value
+laws on the loop's published row, chips, flows and inverse map; clock + lane geometry
+laws). Evidence: 10 full 390x844 shots (s1-s5 en+ar) + loop strips 1280/390, IHDR and
+md5 verified. gates:commit green end-to-end. D16-nat is ready for your review; after
+acceptance the 15 networking loops (D14-net) are mine per the 07:37 order.
+
 ### D8 reopen fix 2 (lead, 9fe7950) — Director order 07:34
 The tool frame is GONE from every rb-frames source: the readout row is T_world_ball
 (live chain: base (2.45, 0.85) / camera (0.18, 0.10) / product (2.90, 1.35) = P —

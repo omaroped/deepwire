@@ -96,6 +96,11 @@ function NodeChip({ x, y, color, name, d = 0 }: {
 const M_BAND_IMG = { x0: 121, x1: 243, y: 170 } as const;
 const M_BAND_CMD = { x0: 121, x1: 243, y: 320 } as const;
 
+/* the /driver column: the node chip AND its wheel share ONE x — the
+   wheel turns BECAUSE the driver receives the commands (ORDERS 10:19
+   fix 1: the glyph is tied to the node that turns it, CI-pinned) */
+export const M_DRIVER_X = 298;
+
 /* the step-4 metre world, fitted per box (fitView — no hand placement) */
 const M_BOX = { w: 155, h: 128 } as const;
 const M_FIT = fitView({ minX: 0, minY: 0, maxX: 1.6, maxY: 0.6 }, M_BOX.w, M_BOX.h, 6);
@@ -187,7 +192,7 @@ function MPipes({ labels: L, stepT, flow }: {
 
       {/* lower band: /planner → /driver, the /cmd_vel pipe at 20 Hz */}
       <NodeChip x={66} y={320} color={VIOLET} name="/planner" d={0.3} />
-      <NodeChip x={298} y={320} color={AMBER} name="/driver" d={0.4} />
+      <NodeChip x={M_DRIVER_X} y={320} color={AMBER} name="/driver" d={0.4} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.75, duration: 0.5 }}>
         <TopicPipe x0={M_BAND_CMD.x0} x1={M_BAND_CMD.x1} y={M_BAND_CMD.y} color={VIOLET}
           hz={ROS_HZ.cmdVel} stepT={stepT} stepDur={flow ? FLOW_DUR : TOPICS_DUR}
@@ -218,11 +223,12 @@ function MFlow({ labels: L, stepT }: { labels: RbRosLabels; stepT: number }) {
   return (
     <>
       <MPipes labels={L} stepT={stepT} flow />
-      {/* the driver's wheel turns while commands land */}
+      {/* the driver's wheel turns while commands land — parked on the
+          /driver column (M_DRIVER_X), the node that turns it */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.4 }}>
         <motion.g animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 2.4, ease: "linear" }}
-          style={{ transformOrigin: "66px 374px" }}>
-          <WheelGlyph x={66} y={374} />
+          style={{ transformOrigin: `${M_DRIVER_X}px 374px` }}>
+          <WheelGlyph x={M_DRIVER_X} y={374} />
         </motion.g>
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5, duration: 0.4 }}>
@@ -272,8 +278,14 @@ function MSim({ labels: L }: { labels: RbRosLabels }) {
   );
 }
 
-/* ---------- step 5: the TF tree, vertical on the phone ---------- */
-
+/* ---------- step 5: the TF tree, vertical on the phone ----------
+   The chain is CENTRED (M_TF_X = the composition centre, ORDERS
+   10:19 fix 2) and the tf2 + rate pills head the tree INSIDE its
+   span — the /tf rate describes every edge of this tree. */
+export const M_TF_X = 195; /* the centred chain = the composition centre */
+export const M_TF_CHIP_X = 300; /* the transform chips' lane (right of the nodes) */
+export const M_TF2_X = 145; /* the tf2 header pill */
+export const M_TF_HZ_X = 245; /* the /tf rate header pill */
 const M_TF = [
   { y: 158, name: "world", color: GREEN },
   { y: 232, name: "base", color: "var(--mod-robotics)" },
@@ -286,17 +298,18 @@ function MTf({ labels: L, stepT }: { labels: RbRosLabels; stepT: number }) {
   const edgeColors = ["var(--mod-robotics)", CYAN, VIOLET];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      {/* the tree speaks tf2 — the /tf badge carries its real rate */}
+      {/* the tree speaks tf2 — the /tf badge rides the tree's header,
+          inside the chain's span (anchored, CI-pinned) */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1, duration: 0.4 }}>
-        <Chip x={120} y={118} label="tf2" color="var(--mod-robotics)" fontSize={12.5} h={24} />
-        <Chip x={250} y={118} label={L.hzTf} color={GREEN} fontSize={12.5} h={24} />
+        <Chip x={M_TF2_X} y={118} label="tf2" color="var(--mod-robotics)" fontSize={12.5} h={24} />
+        <Chip x={M_TF_HZ_X} y={118} label={L.hzTf} color={GREEN} fontSize={12.5} h={24} />
       </motion.g>
 
       {M_TF.map((n, i) => (
         <motion.g key={n.name} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.1 + i * 0.25, ...EASE }} style={{ transformOrigin: `120px ${n.y}px` }}>
-          <rect x={62} y={n.y - 16} width={116} height={32} rx={16} fill="var(--card)" stroke={n.color} strokeWidth={2} />
-          <Lbl x={120} y={n.y + 0.5} size={13.5} weight={600} fill={n.color}>{n.name}</Lbl>
+          transition={{ delay: 0.1 + i * 0.25, ...EASE }} style={{ transformOrigin: `${M_TF_X}px ${n.y}px` }}>
+          <rect x={M_TF_X - 58} y={n.y - 16} width={116} height={32} rx={16} fill="var(--card)" stroke={n.color} strokeWidth={2} />
+          <Lbl x={M_TF_X} y={n.y + 0.5} size={13.5} weight={600} fill={n.color}>{n.name}</Lbl>
         </motion.g>
       ))}
 
@@ -307,12 +320,12 @@ function MTf({ labels: L, stepT }: { labels: RbRosLabels; stepT: number }) {
         const mid = (y1 + y2) / 2;
         return (
           <g key={k}>
-            <line x1={120} y1={y1} x2={120} y2={y2} stroke={edgeColors[k]} strokeWidth={2} opacity={0.2} />
-            <motion.path d={`M 120 ${y1} L 120 ${y2}`} fill="none" stroke={edgeColors[k]} strokeWidth={2.6}
+            <line x1={M_TF_X} y1={y1} x2={M_TF_X} y2={y2} stroke={edgeColors[k]} strokeWidth={2} opacity={0.2} />
+            <motion.path d={`M ${M_TF_X} ${y1} L ${M_TF_X} ${y2}`} fill="none" stroke={edgeColors[k]} strokeWidth={2.6}
               strokeLinecap="round" pathLength={clamp01(stepT * 3 - k)} />
             <g opacity={clamp01(stepT * 3 - k - 0.7)}>
-              <line x1={126} y1={mid} x2={178} y2={mid} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="2 4" opacity={0.8} />
-              <Chip x={265} y={mid} label={tfChips[k]} color={edgeColors[k]} fontSize={12.5} h={26} />
+              <line x1={M_TF_X + 6} y1={mid} x2={M_TF_CHIP_X - 62} y2={mid} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="2 4" opacity={0.8} />
+              <Chip x={M_TF_CHIP_X} y={mid} label={tfChips[k]} color={edgeColors[k]} fontSize={12.5} h={26} />
             </g>
           </g>
         );

@@ -55,6 +55,9 @@ import {
   WORLD_W, WORLD_H, CELL_M, OBS_CELL, ROBOT_POSE,
   SIM_BOX, METAL_BOX, BOX_W, BOX_H, ROS_FIT, VIEW_SIM, VIEW_METAL,
 } from "../../src/components/animations/robotics/rb-ros-scene.tsx";
+import {
+  M_DRIVER_X, M_TF_X, M_TF_CHIP_X, M_TF2_X, M_TF_HZ_X,
+} from "../../src/components/animations/robotics/rb-ros-scene-mobile.tsx";
 import { footprintInOccupied } from "../../src/components/animations/robotics/rb-kit/geometry.ts";
 import { fitView } from "../../src/components/animations/robotics/rb-kit/units.ts";
 
@@ -244,6 +247,21 @@ ok("the phone robot is the rb-kit MobileRobotGlyph (one kit)",
     scene.includes("useNarrowViewport(640)"));
   ok("the branch hands the phone to the authored composition",
     scene.includes("RbRosMobileScene"));
+}
+
+/* ORDERS 10:19 fixes 1+2, CI-pinned: the wheel belongs to /driver, the
+   TF chain is centred, the tf2 + rate pills ride the tree's span */
+{
+  strictEq("the wheel column IS the /driver column (one M_DRIVER_X)", M_DRIVER_X, 298);
+  const wheelUses = (msrc.match(/M_DRIVER_X/g) ?? []).length;
+  ok(`M_DRIVER_X drives both the /driver chip and its wheel (${wheelUses} uses)`,
+    wheelUses >= 2 && /WheelGlyph x=\{M_DRIVER_X\}/.test(msrc));
+  strictEq("the TF chain is centred on the composition centre", M_TF_X, 195);
+  ok("the tf2 + rate pills ride INSIDE the tree's span (anchored, not floating)",
+    M_TF2_X >= M_TF_X - 58 && M_TF2_X <= M_TF_X + 58
+    && M_TF_HZ_X >= M_TF_X - 58 && M_TF_HZ_X <= M_TF_X + 58);
+  ok("the transform chips' lane clears the node column (no bbox overlap)",
+    M_TF_CHIP_X - M_TF_X >= 100);
 }
 
 /* ============================================================

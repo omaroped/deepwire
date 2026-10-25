@@ -71,3 +71,27 @@ before this line. Mobile files carried 12/12.5/13 u labels (the MLaneChip
 | w2-guided-rb-actuators-en-s3-390.png | "motor / gear train / potentiometer / output shaft", "servo scope — one pulse per frame", "pulse 500 µs → 0.0°" readable |
 | w2-guided-rb-actuators-en-s4-390.png | "stator teeth / rotor poles / shaft", "one step: 1.8° ×40", "9 pulses — 0.0°", the counted panel readable |
 | w2-guided-rb-actuators-en-s5-390.png | "travelled: 0 cm", "drive wheels — DC (N20) / camera joint — servo (SG90) / mast axis — stepper (28BYJ-48)", the compared panel readable |
+
+## rb-frames guided textsize lane (same session)
+
+Guided walk, full 390×844, five steps, AR + EN — all 10 PNGs opened and read.
+Mobile files (scene-mobile + mobile-panels) carried 12/13.5/14 u labels and
+the rb-kit AxisTriad wrote its x/y letters at 9 u (7.8 px rendered); every
+mobile literal is now ≥ 14.5 u and AxisTriad/RotTriad take a labelSize prop
+(kit default 9 u unchanged — desktop triads untouched; the mobile world triad
+passes 14.5). The s3 chain equation (431 u wide at 14.5 u) is split into two
+centred lines at the middle dot. vt guided 390 AR+EN: textsize/overlap/clip/
+bidi ALL 0 (`visual-truth-guided-rb-frames-390.json`).
+
+| file | what I verified in the pixels |
+|---|---|
+| w2-guided-rb-frames-ar-s1-390.png | «العالم/الكاميرا/القاعدة» frame labels on the stage, «P في إطار العالم/الكاميرا» rows with (٣.٩٠,١.٩٠)/(٢.٠٢,٠.١٤) values readable |
+| w2-guided-rb-frames-ar-s2-390.png | «إزاحة/اتجاه/T_world_ball» legend, the ٢١ سم / ١٢° rows, «لهذا المحرك يحوّل رقمية إلى إحداثيات» note readable |
+| w2-guided-rb-frames-ar-s3-390.png | the TF tree pills «العالم/القاعدة/الكاميرا/الكرة» + R·t chips, the split two-line chain equation (no edge crop), the three T rows with live values readable |
+| w2-guided-rb-frames-ar-s4-390.png | «الكرة لم تتحرك أبدًا!», «دورانها ١٥°», the P rows + «يبقى كما هي» chip + «الأرقام تعيش في الإطار…» note readable |
+| w2-guided-rb-frames-ar-s5-390.png | the tf2 tree, «ذراع تلتقط قطعة / روبوت يتجنب عقبة / كاميرا ترصد وجها», the closing chip readable |
+| w2-guided-rb-frames-en-s1-390.png | "world / base / camera" frame labels, "P in world (2.90, 1.35) m" / "P in camera (2.02, -0.14) m", "one point, three answers (schematic)" readable |
+| w2-guided-rb-frames-en-s2-390.png | "translation 21 cm / rotation 12° / T_world_ball (2.90, 1.35) m" rows readable |
+| w2-guided-rb-frames-en-s3-390.png | the TF tree + "T_world_base · / T_base_camera · T_camera_ball = T_world_ball" split equation complete, "T_world_base (2.45, 0.85) m …" rows readable |
+| w2-guided-rb-frames-en-s4-390.png | "the ball never moved", "rotation 15°", "(0.43, 0.19) m", "stays" chip readable |
+| w2-guided-rb-frames-en-s5-390.png | "world ··· tf2 / base / camera / ball" tree + "every robot speaks transforms" readable |

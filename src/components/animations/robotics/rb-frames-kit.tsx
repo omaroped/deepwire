@@ -98,16 +98,21 @@ export function RotTriad({
   identity,
   len = 20,
   labels = false,
+  /* pass-through to the rb-kit AxisTriad x/y letters: the 9 u kit
+     default is a desktop triad letter; the phone composition passes
+     14.5 u so the letters clear the 12 px vt bar at 390 */
+  labelSize = 9,
 }: {
   p: { x: number; y: number };
   th: number;
   identity: FrameId;
   len?: number;
   labels?: boolean;
+  labelSize?: number;
 }) {
   return (
     <g transform={`translate(${p.x} ${p.y}) rotate(${rotDeg(th)})`}>
-      <AxisTriad x={0} y={0} len={len} identity={identity} labels={labels} />
+      <AxisTriad x={0} y={0} len={len} identity={identity} labels={labels} labelSize={labelSize} />
     </g>
   );
 }

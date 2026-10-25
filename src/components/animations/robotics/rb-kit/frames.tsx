@@ -35,6 +35,10 @@ export function AxisTriad({
   gap = 4,
   identity,
   labels = false,
+  /* the x/y letters' authored size — the kit default 9 u is a desktop
+     triad letter; phone compositions (~341 px render) pass 14.5 u so
+     the letters clear the 12 px vt bar (the rb-frames 390 lane) */
+  labelSize = 9,
 }: {
   x: number;
   y: number;
@@ -42,6 +46,7 @@ export function AxisTriad({
   gap?: number;
   identity: FrameId;
   labels?: boolean;
+  labelSize?: number;
 }) {
   const c = FRAME_COLORS[identity];
   const ix = x + gap;
@@ -53,7 +58,7 @@ export function AxisTriad({
       <line x1={x} y1={iy} x2={x} y2={y - len} stroke={c} strokeWidth={1.6} />
       <polygon points={`${x},${y - len - 4} ${x - 2.6},${y - len + 2} ${x + 2.6},${y - len + 2}`} fill={c} />
       {labels ? (
-        <g className="svg-lbl" fontSize={9} fill="var(--ink-3)" textAnchor="middle">
+        <g className="svg-lbl" fontSize={labelSize} fill="var(--ink-3)" textAnchor="middle">
           <text x={x + len + 10} y={y} dominantBaseline="central">x</text>
           <text x={x} y={y - len - 9} dominantBaseline="central">y</text>
         </g>

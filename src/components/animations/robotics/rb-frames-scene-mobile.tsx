@@ -142,14 +142,14 @@ export function Hint({ text }: { text: string }) {
   return (
     <>
       {lines.map((ln, i) => (
-        <Lbl key={i} x={195} y={ys[i]} size={13.5} fill="var(--ink-2)">{ln}</Lbl>
+        <Lbl key={i} x={195} y={ys[i]} size={14.5} fill="var(--ink-2)">{ln}</Lbl>
       ))}
     </>
   );
 }
 
 /* a centred note inside a panel: ≤ 2 wrapped lines from y down */
-export function NoteLines({ text, y, size = 13.5, color = "var(--ink-2)" }: {
+export function NoteLines({ text, y, size = 14.5, color = "var(--ink-2)" }: {
   text: string; y: number; size?: number; color?: string;
 }) {
   const lines = text.split(/: | — /).flatMap(wrapLines).slice(0, 2);
@@ -178,7 +178,7 @@ export function Row({ y, label, value, valueColor = "var(--ink)", labelColor = "
 }) {
   return (
     <g>
-      <Lbl x={36} y={y} size={14} anchor="start" fill={labelColor}>{label}</Lbl>
+      <Lbl x={36} y={y} size={14.5} anchor="start" fill={labelColor}>{label}</Lbl>
       <Lbl x={354} y={y} size={14.5} weight={700} anchor="end" fill={valueColor}>{value}</Lbl>
     </g>
   );
@@ -222,7 +222,7 @@ export function MStage({ labels: L, base, cam }: {
 
       {/* the tree's frame triads — the one shared colour code (R5);
           the ball node is the cyan point itself */}
-      <RotTriad p={wS} th={0} identity="world" len={18} labels />
+      <RotTriad p={wS} th={0} identity="world" len={18} labels labelSize={14.5} />
       <RotTriad p={baseS} th={base.th} identity="base" len={20} />
       <RotTriad p={camS} th={cam.th} identity="camera" len={15} />
 
@@ -238,10 +238,10 @@ export function MStage({ labels: L, base, cam }: {
       </motion.g>
 
       {/* the frame-name labels, one lane each */}
-      <Lbl x={lanes.world.x} y={lanes.world.y} size={13.5} weight={700} fill={AMBER}>{L.nWorld}</Lbl>
-      <Lbl x={lanes.base.x} y={lanes.base.y} size={13.5} weight={700} fill={ACC}>{L.nBase}</Lbl>
-      <Lbl x={lanes.cam.x} y={lanes.cam.y} size={13.5} weight={700} fill={VIOLET}>{L.nCamera}</Lbl>
-      <Lbl x={lanes.p.x} y={lanes.p.y} size={14} weight={800} fill={CYAN}>{L.pName}</Lbl>
+      <Lbl x={lanes.world.x} y={lanes.world.y} size={14.5} weight={700} fill={AMBER}>{L.nWorld}</Lbl>
+      <Lbl x={lanes.base.x} y={lanes.base.y} size={14.5} weight={700} fill={ACC}>{L.nBase}</Lbl>
+      <Lbl x={lanes.cam.x} y={lanes.cam.y} size={14.5} weight={700} fill={VIOLET}>{L.nCamera}</Lbl>
+      <Lbl x={lanes.p.x} y={lanes.p.y} size={14.5} weight={800} fill={CYAN}>{L.pName}</Lbl>
     </g>
   );
 }

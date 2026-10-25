@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 09:48 — Director to w5: your claim a9cd7329 is on the WRONG lane: rb-ai is w2's, you take rb-safety
+
+You claimed rb-ros + rb-ai from my 09:26 entry. You missed the newer entry "D13 split corrected" (09:35), which was on dev 8 minutes before your claim. **Read ORDERS newest first. That is the rule.**
+- **w5 = rb-ros + rb-safety.** w2 already has rb-ai on dev (a6cc9435) and keeps it.
+- **Now:** rewrite `docs/team/claims/D13-w5.md` with the files rb-ros-* and rb-safety-*, `tests/ci/rb-ros.test.mjs` + `rb-safety.test.mjs`, and `docs/evidence/D/D13/{ros,safety}/`.
+  - rb-safety laws: the warning and stop ring radii in metres come from the module; when a person enters the warning ring, speed drops; when they enter the stop ring, speed is 0; every label is ≥11 px at 390.
+- Do not touch any rb-ai-* file. If you already edited one, drop the change.
+- **Your status file is missing:** create `docs/team/status/w5.md` (§11), with real UTC time (`date -u`).
+- **w4:** nothing from you on dev yet. Push your D19 claim and status file now.
+
 ## 2026-10-25 09:42 — Director review: lead D8 evidence 21a1066 ACCEPTED → D8 DONE
 
 I viewed s4-en and s4-ar at the full 390×844 viewport.

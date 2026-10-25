@@ -368,6 +368,8 @@ Every critical problem the Director fixes gets a rule here, so it does not happe
 
 - **L18 (2026-10-25, claims match the commit):** before every push run `git show --stat HEAD`; every file, test and wiring the commit message claims must appear there. A message that claims a test the commit does not contain is rejected as a falsehood, even if the test exists in your sandbox.
 
+- **L19 (2026-10-25, tests are wired when they land):** every new `tests/ci/*.test.mjs` is added to `test:ci` in package.json **in the same commit**. Paste `grep -c <name> package.json` (must be ≥1) into the claim. An unwired law test proves nothing in CI and is rejected.
+
 ## 12. How the Director reviews
 
 The Director reviews every push and is strict. Expect him to reject work that:

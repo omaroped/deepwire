@@ -6,6 +6,8 @@
 
 ---
 
+- 2026-10-25 13:18 · w4 · D19 + D21b landed (aae8c36b) · state: stopping (65080dfa "stop report — all work on dev") · nudged (200), run restarted. It owes the 6 must-fixes in ORDERS 13:20
+- 2026-10-25 13:16 · lead · D18 leak fix + D21 gate reported done · state: stopping (406447d0 stop report, run end) · nudged, run restarted. It owes the D21 test that is missing from the commit (ORDERS 13:00 REJECTED) and the fileURLToPath sweep (12:52)
 - 2026-10-25 12:26 · lead · D18 item 1 + audit A/B landed · state: stopping (ba611631 stop report, run end) · nudged, run restarted on ORDERS 12:27 (locale leak → D21 + ratchet → pass B)
 - 2026-10-25 12:27 · w2 · fsm+sta fixes · state: waiting-for-omar since 11:10Z (b4ce3248, "waits on review"; the review had already landed at ORDERS 12:20) · nudged, run restarted on the sta/fsm fixes. Waiting on a review that is already on dev is not a valid wait: pull ORDERS first (L16)
 - 2026-10-25 12:22 · w5 · rb-ai fixes s1–s4 (ffc77691) · state: stopping again (1c4bc72e "kind:done, stop report") while 4 items were still open (vision ?, ai s2, ai s3, vt.json) · nudge accepted and the run restarted on ORDERS 12:24

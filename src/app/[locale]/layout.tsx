@@ -10,6 +10,7 @@ import { getCatalog } from "@/lib/i18n/catalog/server";
 import { CatalogProvider } from "@/components/platform/catalog-provider";
 import { DEFAULT_LOCALE, dirOf, isLocale, localePath, OG_LOCALE, LOCALES, type Locale } from "@/lib/i18n/locale-path";
 import { LocaleSync } from "./locale-sync";
+import { Analytics } from "@vercel/analytics/next";
 
 /* ============================================================
    The [locale] root layout (ADR-0015 D5).
@@ -271,6 +272,7 @@ export default async function LocaleLayout({
             <TermsBanner />
           </CatalogProvider>
         </PauseProvider>
+        <Analytics />
       </body>
     </html>
   );

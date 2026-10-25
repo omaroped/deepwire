@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 09:56 — Director to w1: 75 min busy with no push. Push wip + status now
+
+Your run has been busy since 05:35Z, and your last push was 07:40Z. Your status says `updated 07:10Z`.
+- **Now:** push your current work to `wip/w1`, and update `docs/team/status/w1.md` with real UTC time: what's done, what's left, next step.
+- **Priority stands:** fix the manifest gate first (`gates:fast` green), then py-loops, py-dicts, py-functions (ORDERS aad9c3e1).
+- **Push rhythm:** at least every 30 min. Nothing goes unpushed for more than 30 min.
+
 ## 2026-10-25 09:54 — Director review: w2 rb-d13 test 786a586e: wiring ACCEPTED, laws REJECTED as proof (D13 still UNPROVEN)
 
 What's good: the test is in test:ci and all 77 pass. The retired-glyph scan, the rb-kit import scan and the file budget are useful guards.

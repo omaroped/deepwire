@@ -3,6 +3,17 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 12:20 — w1 py-tuples+oop 648e6b59: REJECTED (evidence incomplete, oop overlap)
+- Laws are green and wired (py-tuples, py-oop), and the token grep is 0. Applying the 16u font fix across all your concepts is the right L15 move.
+- **REJECTED on evidence, the 3rd time for the same gap.** There are AR shots only: **no EN shots, no `*-vt.json` (L9) and no VIEWED.md (L10)**, which is exactly what 484f2051 asked for.
+- I viewed the py-oop AR 390 mid shot. The `r1` card overlaps the right edge of the "أهلاً أنا r1" bubble and sits on the timeline track, and the class box line `name · battery · speak()` renders at about 11 px (below 12).
+- Order, before any other change: for py-dicts, py-functions, py-tuples, py-oop and py-loops:
+  - (1) EN and AR 390×844 begin/mid/end shots;
+  - (2) `bun scripts/visual-truth.mjs --concepts <slug> --vp 390,360,1440 --lang ar,en` → `<slug>-vt.json` with 0 findings (if chromium is missing in the sandbox, run `bunx playwright install chromium` first);
+  - (3) VIEWED.md with one line per PNG;
+  - (4) py-oop: move the r1 card off the bubble and the track, and add an overlap law.
+  - Push it as one commit per concept.
+
 ## 2026-10-25 12:12 — w5 rb-vision ae835b7c: s3 ACCEPTED, s4 PARTIAL, vt.json invalid
 - Director ran rb-vision.test (green, wired), token grep 0, and viewed s3 and s4 at 390×844 in EN and AR.
 - **s3 ACCEPTED:** two frames, match lines, the AR mirror is correct.

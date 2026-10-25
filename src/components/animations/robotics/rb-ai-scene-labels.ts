@@ -24,7 +24,7 @@ export interface RbAiLabels {
   simCard: string;
   rewardLabel: string;
   targetLabel: string;
-  policyLabel: string;
+  attemptsLabel: string;
   rlNote: string;
   /* step 3 — from fake to real */
   colSim: string;
@@ -67,7 +67,7 @@ export const RB_AI_SCENE_LABELS: Record<"ar" | "en", RbAiLabels> = {
     simCard: "داخل المحاكاة",
     rewardLabel: "مكافآت",
     targetLabel: "الهدف",
-    policyLabel: "السياسة",
+    attemptsLabel: "محاولات",
     rlNote: "سياسة حركة تشكّلها المكافأة، لا يد مبرمج",
     colSim: "المحاكاة",
     colReal: "الحديد",
@@ -105,7 +105,7 @@ export const RB_AI_SCENE_LABELS: Record<"ar" | "en", RbAiLabels> = {
     simCard: "inside simulation",
     rewardLabel: "rewards",
     targetLabel: "the goal",
-    policyLabel: "policy",
+    attemptsLabel: "attempts",
     rlNote: "a motion policy shaped by reward, not written by hand",
     colSim: "SIM",
     colReal: "METAL",

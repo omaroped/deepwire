@@ -7,8 +7,9 @@
       times on a deterministic clock; the fourth box arrives
       off-position, the arm grabs air (brittleness)
    2. rl — inside the sim card: three failed ghost trials crossed
-      at their ends, then one glowing policy path draws through
-      the reward cookies; the score ticks up on stepT
+      at their ends on the mount clock, then one glowing policy
+      path draws through the reward cookies; the attempts counter
+      renders the same drawn state as the trails (one clock)
    3. sim2real — sim grid world vs real floor; the skill spark
       flies the dashed arc while light/shadow/friction chips
       scatter over the sim card (domain randomization)
@@ -27,8 +28,9 @@ import type { RbAiLabels } from "./rb-ai-scene-labels";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import {
   arrowHead, clamp01, pathD, pointAt, ScriptArm, PickBox, Cookie,
-  FlagGlyph, SimGrid, SkillGlyph, EyeGlyph, FlowDot,
+  FlagGlyph, SimGrid, SkillGlyph, EyeGlyph, FlowDot, useDrawnAttempts,
 } from "./rb-ai-kit";
+import { ATTEMPT_DELAYS } from "./rb-ai-clock";
 import { ArmGlyph, fitView, makeView, q2 } from "./rb-kit";
 import { ARM_LINKS, METAL_Q, VLA_Q } from "./rb-ai-poses";
 import { StepVla, StepToday } from "./rb-ai-scene-timeline";
@@ -69,14 +71,16 @@ const VLA_VIEW = makeView(
 
 /* step 1 — four identical reps on one clock; the fourth is dimmed */
 const REP_T = [0.5, 2.0, 3.5, 5.0];
-/* step 2 — the winning route and where its reward cookies sit */
+/* step 2 — the winning route, its reward cookies, and the failed
+   attempts (the schedule is the module's ATTEMPT_DELAYS) */
 const RL_PATH: Array<[number, number]> = [[215, 330], [320, 272], [440, 232], [560, 214], [660, 196], [742, 186]];
 const COOKIE_U = [0.2, 0.4, 0.6, 0.78, 0.92];
-/* the failed trials (narration truth: punished for failing) */
-const GHOSTS = [
-  { pts: [[215, 330], [420, 375], [640, 368]] as Array<[number, number]>, end: [640, 368] as [number, number], d: 0.9 },
-  { pts: [[215, 330], [300, 220], [260, 160], [340, 140]] as Array<[number, number]>, end: [340, 140] as [number, number], d: 1.5 },
-  { pts: [[215, 330], [350, 410], [540, 400]] as Array<[number, number]>, end: [540, 400] as [number, number], d: 2.1 },
+/* the failed attempts' trails — drawn one by one on the mount clock
+   at ATTEMPT_DELAYS; the counter renders the same drawn state */
+const GHOST_PATHS: Array<Array<[number, number]>> = [
+  [[215, 330], [420, 375], [640, 368]],
+  [[215, 330], [300, 220], [260, 160], [340, 140]],
+  [[215, 330], [350, 410], [540, 400]],
 ];
 /* step 5 — the milestones (Latin identifiers are terminology) */
 const MILESTONES = [
@@ -177,8 +181,11 @@ function StepScripted({ labels: L }: { labels: RbAiLabels }) {
 /* ---------- Step 2: training by reward (stepT owns the clock) ---------- */
 
 function StepRl({ labels: L, stepT }: { labels: RbAiLabels; stepT: number }) {
+  /* ONE clock for the attempts (ORDERS 12:24): the trails and the
+     counter render the SAME `drawn` state — the counter equals the
+     count of attempts drawn at every instant, > 0 by the shot settle */
+  const drawn = useDrawnAttempts(ATTEMPT_DELAYS);
   const pathT = clamp01((stepT - 0.2) / 0.65);
-  const score = Math.floor(clamp01(stepT) * 100);
   const tip = pointAt(RL_PATH, pathT);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -190,17 +197,20 @@ function StepRl({ labels: L, stepT }: { labels: RbAiLabels; stepT: number }) {
         <Lbl x={480} y={158} size={13} weight={700} fill={CYAN}>{L.simCard}</Lbl>
       </motion.g>
 
-      {/* three failed trials, crossed at their ends */}
-      {GHOSTS.map((g) => (
-        <g key={g.d}>
-          <motion.path d={pathD(g.pts)} fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray="4 5"
-            initial={{ opacity: 0 }} animate={{ opacity: 0.38 }} transition={{ delay: g.d, duration: 0.4 }} />
-          <motion.g initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: g.d + 0.35, ...EASE }}
-            style={{ transformOrigin: `${g.end[0]}px ${g.end[1]}px` }}>
-            <Cross x={g.end[0]} y={g.end[1]} size={16} color={DANGER} />
-          </motion.g>
-        </g>
-      ))}
+      {/* three failed attempts, crossed at their ends — each appears
+          (with its cross) exactly when the drawn state increments */}
+      {GHOST_PATHS.map((pts, i) =>
+        i < drawn ? (
+          <g key={i}>
+            <motion.path d={pathD(pts)} fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray="4 5"
+              initial={{ opacity: 0 }} animate={{ opacity: 0.38 }} transition={{ duration: 0.25 }} />
+            <motion.g initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.25, ...EASE }}
+              style={{ transformOrigin: `${pts[pts.length - 1][0]}px ${pts[pts.length - 1][1]}px` }}>
+              <Cross x={pts[pts.length - 1][0]} y={pts[pts.length - 1][1]} size={16} color={DANGER} />
+            </motion.g>
+          </g>
+        ) : null,
+      )}
 
       {/* reward cookies along the winning route; each fades as it is collected */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.4 }}>
@@ -230,11 +240,12 @@ function StepRl({ labels: L, stepT }: { labels: RbAiLabels; stepT: number }) {
         <Check x={778} y={150} size={16} color={GREEN} />
       </g>
 
-      {/* the policy panel — the score ticks with stepT */}
+      {/* the attempts panel — the counter IS the drawn state
+          (ORDERS 12:24: counter == attempts drawn, > 0 by the shot) */}
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, ...EASE }}>
         <rect x={660} y={356} width={170} height={52} rx={10} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.4} />
-        <Lbl x={745} y={376} size={12} fill={INK2}>{L.policyLabel}</Lbl>
-        <Lbl x={745} y={400} size={17} weight={800} fill={GREEN}>{`${score}`}</Lbl>
+        <Lbl x={745} y={376} size={12} fill={INK2}>{L.attemptsLabel}</Lbl>
+        <Lbl x={745} y={400} size={17} weight={800} fill={GREEN}>{`${drawn}`}</Lbl>
       </motion.g>
 
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.6, duration: 0.4 }}>

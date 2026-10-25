@@ -16,7 +16,8 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Aura, Check, Cross } from "../shared";
 import type { RbAiLabels } from "./rb-ai-scene-labels";
-import { EyeGlyph, FlowDot, pathD, pointAt, ScriptArm, PickBox, Cookie, FlagGlyph, SimGrid, SkillGlyph, arrowHead } from "./rb-ai-kit";
+import { EyeGlyph, FlowDot, pathD, pointAt, ScriptArm, PickBox, Cookie, FlagGlyph, SimGrid, SkillGlyph, arrowHead, useDrawnAttempts } from "./rb-ai-kit";
+import { ATTEMPT_DELAYS } from "./rb-ai-clock";
 import { ARM_LINKS, METAL_Q, VLA_Q } from "./rb-ai-poses";
 import { ArmGlyph, fitView, makeView, fk, type View } from "./rb-kit";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
@@ -49,7 +50,10 @@ const wrapLines = (s: string): string[] => {
 
 function Hint({ text }: { text: string }) {
   const lines = text.split(/: | — /).flatMap(wrapLines).slice(0, 3);
-  const ys = lines.length >= 3 ? [48, 69, 90] : lines.length === 2 ? [54, 76] : [58];
+  /* the 3-line block starts at 53: the 18-u title's rendered bbox
+     grazed a short first line at 48 (the s1 overlap, ORDERS round
+     12:24's all-checks gate) — 5 u clear of it now */
+  const ys = lines.length >= 3 ? [53, 74, 95] : lines.length === 2 ? [54, 76] : [58];
   return (
     <>
       {lines.map((ln, i) => (
@@ -131,23 +135,39 @@ function MScripted({ labels: L }: { labels: RbAiLabels }) {
   );
 }
 
-/* ---------- step 2: training by reward (stepT owns the clock) ---------- */
+/* ---------- step 2: training by reward (ONE clock: drawn state) ---------- */
+
+/* the failed attempts' trails — drawn one by one on the mount clock
+   at ATTEMPT_DELAYS; the counter renders the same drawn state
+   (ORDERS 12:24: counter == attempts drawn, > 0 by the shot settle) */
+const M_GHOST_PATHS: Array<Array<[number, number]>> = [
+  [[70, 330], [150, 372], [230, 366]],
+  [[70, 330], [110, 240], [80, 190]],
+  [[70, 330], [190, 300], [250, 290]],
+];
 
 function MRl({ labels: L, stepT }: { labels: RbAiLabels; stepT: number }) {
+  const drawn = useDrawnAttempts(ATTEMPT_DELAYS);
   const pathT = Math.max(0, Math.min(1, (stepT - 0.2) / 0.65));
-  const score = Math.round(pathT * 100); /* counts up AS the policy improves */
   const path: Array<[number, number]> = [[70, 330], [140, 285], [230, 255], [300, 235], [350, 222]];
   const tip = pointAt(path, pathT);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Chip x={195} y={122} label={L.simCard} color={CYAN} fontSize={12.5} h={26} />
-      {/* failed attempts, crossed at their ends */}
-      {[[[70, 330], [150, 372], [230, 366]], [[70, 330], [110, 240], [80, 190]]].map((pts, k) => (
-        <g key={k} opacity={0.45}>
-          <path d={pathD(pts as Array<[number, number]>)} fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray="4 5" />
-          <Cross x={pts[pts.length - 1][0]} y={pts[pts.length - 1][1]} size={14} color={DANGER} />
-        </g>
-      ))}
+      {/* failed attempts, crossed at their ends — each appears with
+          its cross exactly when the drawn state increments */}
+      {M_GHOST_PATHS.map((pts, i) =>
+        i < drawn ? (
+          <g key={i}>
+            <motion.path d={pathD(pts)} fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray="4 5"
+              initial={{ opacity: 0 }} animate={{ opacity: 0.45 }} transition={{ duration: 0.25 }} />
+            <motion.g initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.25, ...EASE }}
+              style={{ transformOrigin: `${pts[pts.length - 1][0]}px ${pts[pts.length - 1][1]}px` }}>
+              <Cross x={pts[pts.length - 1][0]} y={pts[pts.length - 1][1]} size={14} color={DANGER} />
+            </motion.g>
+          </g>
+        ) : null,
+      )}
       {/* reward cookies along the winning route */}
       {[0.2, 0.4, 0.6, 0.8].map((u) => {
         const p = pointAt(path, u);
@@ -167,9 +187,11 @@ function MRl({ labels: L, stepT }: { labels: RbAiLabels; stepT: number }) {
       <circle cx={70} cy={330} r={7} fill={ACC} />
       <FlagGlyph x={350} y={218} />
 
-      {/* the policy panel — the score ticks with stepT */}
-      <Lbl x={36} y={396} size={13.5} anchor="start" fill={INK2}>{L.policyLabel}</Lbl>
-      <Lbl x={354} y={398} size={17} weight={800} anchor="end" fill={GREEN}>{`${score}`}</Lbl>
+      {/* the attempts panel — the counter IS the drawn state
+          (ORDERS 12:24: counter == attempts drawn, > 0 by the shot);
+          14.5 u keeps the rendered label ≥ 12 at the 390 scale */}
+      <Lbl x={36} y={396} size={14.5} anchor="start" fill={INK2}>{L.attemptsLabel}</Lbl>
+      <Lbl x={354} y={398} size={17} weight={800} anchor="end" fill={GREEN}>{`${drawn}`}</Lbl>
       <NoteLines text={L.rlNote} y={440} />
     </motion.g>
   );
@@ -192,7 +214,10 @@ function MSim2Real({ labels: L }: { labels: RbAiLabels }) {
         <rect x={16} y={126} width={170} height={220} rx={12} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
         <Lbl x={101} y={150} size={14} weight={700} fill={CYAN}>{L.colSim}</Lbl>
         <SimGrid x={56} y={162} cell={24} cols={3} rows={3} />
-        <Chip x={101} y={252} label={L.texLight} color={VIOLET} fontSize={12.5} h={24} />
+        {/* the legend names the three conditions the cells draw
+            (light/shadow/friction — the caption's truth, ORDERS 12:24);
+            14 u keeps the rendered size ≥ 12 at the 390 scale */}
+        <Lbl x={101} y={250} size={14} fill={VIOLET}>{`${L.texLight} · ${L.texShadow} · ${L.texFriction}`}</Lbl>
         <g opacity={0.85}>
           <ArmGlyph q={METAL_Q} links={ARM_LINKS} view={M_SIM_ARM_VIEW} lang={L.lang} />
         </g>

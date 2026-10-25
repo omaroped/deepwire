@@ -28,6 +28,12 @@
  *    translate·scale of the authored desktop base (no hand-placed
  *    phone joints).
  * E. FILE BUDGET: every rb-ai file ≤ 400 lines.
+ * F. THE S2 ONE-CLOCK LAW + THE S3 SIM FIELD (ORDERS 12:24):
+ *    the trails and the counter render ONE `drawn` state — the
+ *    counter equals the count of attempts drawn at every instant
+ *    and is > 0 by the evidence-shot settle; the sim grid draws
+ *    the module's light/shadow/friction field (never an empty
+ *    table); no label in the pack is a placeholder "?" (L14).
  */
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -39,6 +45,9 @@ import {
 } from "../../src/components/animations/robotics/rb-ai-poses.ts";
 import { fk, Q1_LIMIT } from "../../src/components/animations/robotics/rb-kit/fk.ts";
 import { RB_AI_SCENE_LABELS } from "../../src/components/animations/robotics/rb-ai-scene-labels.ts";
+import {
+  ATTEMPT_DELAYS, attemptsDrawn, simCondAt,
+} from "../../src/components/animations/robotics/rb-ai-clock.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const near = (a, b, eps = 1e-9) => Math.abs(a - b) <= eps;
@@ -158,11 +167,70 @@ ok("the phone scripted arm is ONE translate·scale of the authored base (no hand
 }
 
 /* ============================================================
+   F. THE S2 ONE-CLOCK LAW + THE S3 SIM FIELD (ORDERS 12:24)
+   ============================================================ */
+
+/* the schedule: every attempt lands inside the shot settle (≤ 2 s),
+   and attemptsDrawn(2.3) > 0 — the director's law at the shot time */
+ok("the attempt schedule is non-empty and lands inside the shot settle (≤ 2.0 s)",
+  ATTEMPT_DELAYS.length >= 1 && ATTEMPT_DELAYS.every((d) => d > 0 && d <= 2.0));
+ok("attemptsDrawn(0) == 0 (the honest paused/SSR state)", attemptsDrawn(0) === 0);
+ok(`attemptsDrawn(2.3) == ${ATTEMPT_DELAYS.length} > 0 (counter == attempts drawn at the shot)`,
+  attemptsDrawn(2.3) === ATTEMPT_DELAYS.length);
+{
+  let mono = true;
+  for (let t = 0; t <= 2.4; t += 0.1) {
+    if (!(attemptsDrawn(t) <= attemptsDrawn(t + 0.1))) mono = false;
+  }
+  ok("attemptsDrawn is monotone non-decreasing", mono);
+}
+
+/* ONE clock: both compositions feed the trails AND the counter from
+   the same drawn state (the retired design raced framer delays
+   against the paused stepT clock — the two-clock defect class) */
+ok("both compositions read the module's schedule through the kit's hook (one table, no second schedule)",
+  sceneSrc.includes("useDrawnAttempts(ATTEMPT_DELAYS)") && mobSrc.includes("useDrawnAttempts(ATTEMPT_DELAYS)"));
+ok("the trails render only when drawn (the drawn state gates them)",
+  /i < drawn \? \(/.test(sceneSrc) && /i < drawn \? \(/.test(mobSrc));
+ok("the counter renders the SAME drawn state (counter == attempts drawn, every instant)",
+  /\{`\$\{drawn\}`\}/.test(sceneSrc) && /\{`\$\{drawn\}`\}/.test(mobSrc));
+ok("the panel labels the attempts (the policy is the drawn PATH, not the counter)",
+  sceneSrc.includes("L.attemptsLabel") && mobSrc.includes("L.attemptsLabel"));
+strictEq("AR attemptsLabel mirrors the yaml's word (المحاولات)", RB_AI_SCENE_LABELS.ar.attemptsLabel, "محاولات");
+strictEq("EN attemptsLabel", RB_AI_SCENE_LABELS.en.attemptsLabel, "attempts");
+
+/* the s3 sim field: the grid draws the module's conditions — an empty
+   3×3 table would contradict the caption (ORDERS 12:24) */
+const kitSrc = strip(readFileSync(join(ROOT, "src/components/animations/robotics/rb-ai-kit.tsx"), "utf8"));
+ok("the kit's SimGrid draws the module's condition field (never an empty table)",
+  kitSrc.includes("simCondAt"));
+{
+  const conds = new Set(Array.from({ length: 20 }, (_, i) => simCondAt(i)));
+  ok("the field covers light, shadow AND friction over the desktop 5×4",
+    conds.has("light") && conds.has("shadow") && conds.has("friction"));
+  ok("the field keeps the spawn cell calm (the phone arm's centre)", conds.has("calm"));
+  ok("the field is deterministic (same cell, same condition)",
+    simCondAt(7) === simCondAt(7) && simCondAt(13) === simCondAt(13));
+}
+ok("the phone legend names all three conditions the cells draw",
+  mobSrc.includes("L.texLight") && mobSrc.includes("L.texShadow") && mobSrc.includes("L.texFriction"));
+
+/* L14 sweep: no placeholder "?" / "؟" label in the ai pack */
+{
+  const PLACEHOLDERS = new Set(["?", "؟"]);
+  for (const lang of ["ar", "en"]) {
+    for (const [name, v] of Object.entries(RB_AI_SCENE_LABELS[lang])) {
+      ok(`rb-ai ${lang} label ${name} is not a placeholder ?`, !PLACEHOLDERS.has(String(v)));
+    }
+  }
+}
+
+/* ============================================================
    E. FILE BUDGET
    ============================================================ */
 
 for (const f of [
-  "rb-ai-poses.ts", "rb-ai-kit.tsx", "rb-ai-scene.tsx", "rb-ai-scene-timeline.tsx",
+  "rb-ai-poses.ts", "rb-ai-clock.ts", "rb-ai-kit.tsx", "rb-ai-scene.tsx", "rb-ai-scene-timeline.tsx",
   "rb-ai-scene-mobile.tsx", "rb-ai-scene-labels.ts",
 ]) {
   const p = join(ROOT, "src/components/animations/robotics", f);

@@ -6,11 +6,12 @@
    skill spark and the flowing stream dot. Abstract scene props
    only: every ROBOT draws from ../rb-kit (D13 swap).
    Pure geometry + one deterministic keyframe rep; imported by
-   rb-ai-scene.tsx exclusively.
+   rb-ai-scene.tsx and rb-ai-scene-mobile.tsx.
    ============================================================ */
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { simCondAt } from "./rb-ai-clock";
 
 const ACC = "var(--mod-robotics)";
 const AMBER = "var(--net-amber)";
@@ -19,6 +20,25 @@ const INK2 = "var(--ink-2)";
 const INK3 = "var(--ink-3)";
 
 export const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+
+/* ---------- the s2 attempt clock (ONE state for trails + counter) ----------
+
+   ORDERS 12:24 law: at the s2 shot time the counter equals the count
+   of attempts drawn and is > 0. The trails and the counter render the
+   SAME `drawn` state — they can never disagree (the retired design
+   raced framer delays against the paused stepT clock — two clocks).
+   SSR/first paint: 0 attempts, counter 0 (an honest paused state).
+   The schedule lives in rb-ai-clock (ATTEMPT_DELAYS ≤ 1.7 s, so every
+   attempt is fully drawn before the evidence-shot settle). */
+export function useDrawnAttempts(delays: readonly number[]): number {
+  const [drawn, setDrawn] = useState(0);
+  useEffect(() => {
+    const timers = delays.map((d, i) =>
+      setTimeout(() => setDrawn(i + 1), Math.round(d * 1000)));
+    return () => timers.forEach((t) => clearTimeout(t));
+  }, [delays]);
+  return drawn;
+}
 const rad = (a: number) => (a * Math.PI) / 180;
 
 /* small filled triangle pointing along `angleDeg` (0 = +x, y down) */
@@ -130,11 +150,78 @@ export function FlagGlyph({ x, y }: { x: number; y: number }) {
 
 /* ---------- step 3: the sim grid world + the skill spark ---------- */
 
+/* the sim grid draws the module's domain-randomisation field
+   (simCondAt): light, shadow and friction vary across the cells —
+   an empty table would contradict the s3 caption (ORDERS 12:24) */
 export function SimGrid({ x = 122, y = 196, cell = 36, cols = 5, rows = 4 }: { x?: number; y?: number; cell?: number; cols?: number; rows?: number }) {
   let d = "";
   for (let i = 0; i <= cols; i++) d += `M ${x + i * cell} ${y} V ${y + rows * cell} `;
   for (let j = 0; j <= rows; j++) d += `M ${x} ${y + j * cell} H ${x + cols * cell} `;
-  return <path d={d} fill="none" stroke={INK3} strokeWidth={1.1} opacity={0.55} />;
+  /* q2: Node/browser trig differ in the last ULP (hydration law) */
+  const q2 = (v: number) => Math.round(v * 100) / 100;
+  const cells: React.ReactNode[] = [];
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < cols; i++) {
+      const k = j * cols + i;
+      const cond = simCondAt(k);
+      const cx = x + i * cell;
+      const cy = y + j * cell;
+      const bx = cx + 2, by = cy + 2, bw = cell - 4;
+      const mid = cell / 2;
+      if (cond === "light") {
+        /* brighter cell + a small sun (disc with four rays) */
+        const rays = [0, 90, 180, 270].map((a) => {
+          const r = (a * Math.PI) / 180;
+          return <line key={a}
+            x1={q2(cx + mid + Math.cos(r) * cell * 0.17)} y1={q2(cy + mid + Math.sin(r) * cell * 0.17)}
+            x2={q2(cx + mid + Math.cos(r) * cell * 0.32)} y2={q2(cy + mid + Math.sin(r) * cell * 0.32)}
+            stroke={AMBER} strokeWidth={1.3} strokeLinecap="round" />;
+        });
+        cells.push(
+          <g key={k}>
+            <rect x={bx} y={by} width={bw} height={bw} rx={3} fill={AMBER} opacity={0.14} />
+            <circle cx={cx + mid} cy={cy + mid} r={cell * 0.12} fill="none" stroke={AMBER} strokeWidth={1.3} />
+            {rays}
+          </g>,
+        );
+      } else if (cond === "shadow") {
+        /* darkened cell + two shadow blobs */
+        cells.push(
+          <g key={k}>
+            <rect x={bx} y={by} width={bw} height={bw} rx={3} fill={INK2} opacity={0.13} />
+            <circle cx={q2(cx + cell * 0.6)} cy={q2(cy + cell * 0.38)} r={q2(cell * 0.16)} fill={INK2} opacity={0.4} />
+            <circle cx={q2(cx + cell * 0.38)} cy={q2(cy + cell * 0.62)} r={q2(cell * 0.11)} fill={INK2} opacity={0.28} />
+          </g>,
+        );
+      } else if (cond === "friction") {
+        /* violet-tinted cell + a grip hatch */
+        const hatch = [-0.22, 0, 0.22].map((t) => (
+          <line key={t}
+            x1={q2(bx + bw * (0.12 + t))} y1={q2(by + bw * 0.88)}
+            x2={q2(bx + bw * (0.12 + t) + bw * 0.62)} y2={q2(by + bw * 0.26)}
+            stroke="var(--net-violet)" strokeWidth={1.3} strokeLinecap="round" opacity={0.6} />
+        ));
+        cells.push(
+          <g key={k}>
+            <rect x={bx} y={by} width={bw} height={bw} rx={3} fill="var(--net-violet)" opacity={0.08} />
+            {hatch}
+          </g>,
+        );
+      } else {
+        /* calm — the spawn cell stays plain */
+        cells.push(
+          <rect key={k} x={bx} y={by} width={bw} height={bw} rx={3}
+            fill="none" stroke={INK3} strokeWidth={0.6} opacity={0.35} />,
+        );
+      }
+    }
+  }
+  return (
+    <g>
+      {cells}
+      <path d={d} fill="none" stroke={INK3} strokeWidth={1.1} opacity={0.55} />
+    </g>
+  );
 }
 
 export function SkillGlyph() {

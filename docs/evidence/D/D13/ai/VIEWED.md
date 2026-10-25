@@ -12,3 +12,18 @@ rb-ai-s5-ar-390-full.png — the vertical timeline (1961 / RL / sim2real / VLA) 
 rb-ai-s5-en-390-full.png — the same timeline, "today" + the foundation-models verdict — matches caption: yes
 
 L9 gate: rb-ai-vt.json — totals clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 (exit 0).
+
+## Round 2 — ORDERS 12:24 (s2 one-clock counter, s3 filled sim grid) — re-shot 10+10, all 10 opened again
+
+rb-ai-s1-ar-390-full.png — hint block now sits 5 u clear of the title (the s1 title×"1961" graze the all-checks gate caught — fixed); the scripted arm mid-rep, box on the line — matches caption: yes
+rb-ai-s1-en-390-full.png — same: 1961 / every motion pre-written / a changed world… — no overlap — matches caption: yes
+rb-ai-s2-ar-390-full.png — THREE failed attempts crossed on their trails, the counter reads ٣ == the attempts drawn (> 0) — the counter and the trails render ONE drawn state (the two-clock defect is gone); محاولات label ≥ 12 rendered — matches caption: yes
+rb-ai-s2-en-390-full.png — three crossed attempts, counter reads 3 == attempts drawn, "attempts" label — matches caption: yes
+rb-ai-s3-ar-390-full.png — the SIM 3×3 cells DRAW the varied conditions (amber suns = light, dark blobs = shadow, violet hatches = friction, calm centre), the legend إضاءة · ظلال · احتكاك names them, the arm learning inside SIM, METAL arm + the skill on the arc — matches caption (noise on light, shadow and friction): yes
+rb-ai-s3-en-390-full.png — same filled grid + "light · shadow · friction" legend at 14 u (rendered ≥ 12), arm in SIM, nothing clipped — matches caption: yes
+rb-ai-s4-ar-390-full.png — the blue cup at the gripper tip, أحضر الكوب الأزرق pill unclipped — matches caption: yes
+rb-ai-s4-en-390-full.png — bring the blue cup + the cup at the fk tip — matches caption: yes
+rb-ai-s5-ar-390-full.png — the timeline unchanged — matches caption: yes
+rb-ai-s5-en-390-full.png — the timeline unchanged — matches caption: yes
+
+L9 gate: rb-ai-vt.json re-run with ALL checks (clip,overlap,occlusion,chrome,textsize,bidi) over --vp 390,360,1440 --lang ar,en --steps 1,2,3,4,5 → checked 30. clip 0 · overlap 0 · occlusion 0 · chrome 0; textsize 196 findings = the pre-existing sub-12 rendered class (hints/notes/chips at 390/360 + the shared DWG plate + the rb-kit joint badges) — the D18 pass-A debt class; bidi 16 = the rb-kit arm badges' Arabic-Indic digits (١/٢, jetbrainsMono, ltr) on the arm-bearing steps — rb-kit is shared, reported to the director.

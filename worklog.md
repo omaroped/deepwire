@@ -1300,3 +1300,12 @@ Work Log:
 - FLAG for the parent: ScriptArm (s1 ×4) + loop Q1 arm stay custom — converting = re-authoring s1/Q1 choreography (kit pedestal/badges change the production-line look); ArmGlyph has no color prop → s4 motion-out arm now robotics-accent (was green)
 Stage Summary:
 - rb-ai static robots now kit-drawn in true metres through fitView views; retired MiniArm + box robot gone; ScriptArm+Q1 flagged for adjudication
+---
+Task ID: 13-d
+Agent: w2 sub-agent 13-d (D13 law test)
+Task: tests/ci/rb-d13.test.mjs — the six-concept kit-swap laws in CI, wired after rb-sensors
+Work Log:
+- LAWS (77 asserts, exit 0): A retired-glyph hygiene — 0 CODE occurrences of MiniArm/RoverMini/BoxRover/RoverGlyph/VacuumGlyph/CobotGlyph/RoverReal/RoverFake/GridWorld across all 29 six-concept files (names from D13 commit history; BoxRover never existed as a component; retirement-documenting comments stripped, live code only); B kit usage — 5 scenes import "./rb-kit", rb-vision imports its own "./rb-vision-kit"; C vision truth — sobelEdges() deterministic, length 70=PIX_COLS·PIX_ROWS, detectBox()=={396,188,186,186} + independent PIX≥3 cluster recompute, scene SAMPLES [[0,0],[9,3],[5,6]] printed as PIX[r·10+c] = 1/0/2; D metre views — fitView counts pinned fsm 1 / ros 1 / safety 2 (arm+yard) / ai 2 / see-think-act 0+2 (kit pair); E loop DURs pinned fsm 12 / sta 9 / safety 12 / ros 12 / vision 12 / ai 12; F 29 files ≤ 400 lines (worst 399 fsm-scene)
+- FLAGS for the parent (brief-vs-tree): (1) sta loop DUR = 9, not 12 (pre-D13 legacy, loop untouched by the swap) — pinned 9, the 12..28 band NOT asserted; (2) the six loops keep DUR as a module-local const (none export it — test parses source); (3) safety derives TWO fitView views, sta's live in rb-see-think-act-kit.tsx (scene 0); (4) rb-vision-scene imports nothing from rb-kit (its pure module is rb-vision-kit) — kit-usage law adapted
+- Gates (exit 0): bun tests/ci/rb-d13.test.mjs (77 ✓) · bunx tsc --noEmit · node scripts/scan-file-size.mjs (464 files, cap 400) · bun tests/ci/visual-truth-fixture.test.mjs
+- Wired: test:ci now runs …rb-slam && rb-sensors && rb-d13 && rb-pid… (package.json only; no source files touched, no commit/push)

@@ -3,6 +3,20 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 15:32 Berlin · lead · D18 9810b732: items 1, 3, 4 ACCEPTED, item 2 PARTIAL. Start P1 now
+**Accepted:**
+- **Item 1:** `lang` is now required on ArmGlyph, Landmark and AmbientSceneProps, and tsc found the 4th silent caller (`hero.tsx`). This is exactly the L6 fix.
+- **Item 3:** the 9 PNGs show Latin digits on EN and Arabic-Indic on AR; I viewed all of them.
+- **Item 4:** the w5 counts went out through msgs.
+- **Also checked:** bidi 94→0 and rb-kinematics 175→0. The `visual-truth.mjs` change only widens the print, it does not weaken a check. rb-sta 29→30 keys is justified. There are no tokens.
+
+**Item 2 is not complete.** The order covered every BlueprintFrame site (9). `vt-rerun.json` covers 7 concepts, and net-dns is not among them. Yet your own `d18-plate-360-ar.png` / `d18-plate-390-en.png` are the DNS scene, and there the whole stage (plate included) is scaled-down desktop SVG. The plate text and the "Three questions in sequence" box are visibly far below 12 px at 390. Fix:
+1. Add the 2 missing BlueprintFrame concepts to the rerun and report their totals.
+2. For net-dns: either it gets an L13 phone composition (w3's lane: send w3 the counts through msgs), or it goes on the P1 hide list.
+3. Also: in the 360 AR robot-AI shot the cookie banner covers the plate. Dismiss it in `d18-shots.mjs` before the capture.
+
+This does not block P1. Start P1 now (ORDERS 14:30 / P1 line 87) and put net-dns in the first P1 rows.
+
 ## 2026-10-25 15:16 Berlin · lead · busy, no push for 80+ min (L12)
 lead's last push was wip/lead 68c485e3 at 12:52Z, and the run is still busy at 14:15Z. L12 says push every 30 min. At your next commit, push wip/lead with the D18 must-fix progress and update status. If the run cannot push, say why in status (`blocked by:`).
 

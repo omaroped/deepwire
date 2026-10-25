@@ -7,6 +7,7 @@ type LoopTexts = {
   theMachine: string;
   operands: string;
   results: string;
+  cycle: string;
 };
 
 export const PY_OPERATORS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
@@ -14,11 +15,13 @@ export const PY_OPERATORS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
     theMachine: "الآلة",
     operands: "المعاملات",
     results: "النتائج",
+    cycle: "معاملان يدخلان الآلة فتخرج النتيجة، ثم تبدأ من جديد",
   },
   en: {
     theMachine: "the machine",
     operands: "operands",
     results: "results",
+    cycle: "two operands enter the machine, the result comes out — then it starts over",
   },
 };
 

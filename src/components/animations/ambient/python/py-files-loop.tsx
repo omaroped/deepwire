@@ -1,103 +1,209 @@
 "use client";
 
 /* ============================================================
-   Py-files ambient loop (480×270, pure SMIL, 10s)
-   The cursor reader: a file's three lines sit on a tape; a
-   read head slides across them top-to-bottom, the current
-   line highlighted, and what it has consumed so far appears
-   in the output panel below (one line per line read). At the
-   end the tape scrolls (seek(0)) and the reading restarts.
+   Py-files ambient loop (480×270, pure SMIL) — REBUILT to the
+   §6 loop standard (D14-py, task D14-py-g).
+
+   L6 rhythm: DUR = 24 s (stated here, inside 20–40), ONE
+   clock — every SMIL element rides the same 24 s clock.
+
+   L1 one idea per cycle: ONE full file lifecycle in real
+   with-statement semantics. Beginning: the with-block is
+   entered and the handle chip lights up (0.8 s) — the file
+   is open. Middle: f.write streams the line into the file
+   (3 → 5.8 s — the line EXISTS), then f.read sweeps it back
+   (10 → 14.4 s) and the output returns it (11.2 s). End:
+   the with-block exits (16.6 s), the handle releases and
+   glides home — the green light on exit — and the cycle
+   starts over.
+
+   L5 truthful motion: the schedule is computed by
+   src/lib/python/files-clock.ts — the same pure module the
+   CI law (tests/ci/py-files-loop.test.mjs) asserts against.
+   No ad-hoc times in this file; the windows ARE the lifecycle.
+
+   L4 seamless restart by construction: at t = 24 the handle
+   is home at f.write, the file is empty again (the next
+   open in mode w truncates), every window is closed and the
+   cursor rests where it started — the last frame EQUALS the
+   first (no jump, no crossfade needed).
+
+   L3 captions: the handle chip holds 15.4 s, the written
+   line 14.0 s and the returned line 8.6 s of FULL contrast
+   after their 0.2 s edge fades (floor 2.5); the bottom
+   story caption is static (always full contrast).
+
+   L2 fill: the subject spans 16→464 px = 93.3 % of the stage.
+
+   prefers-reduced-motion is the Amb engine's pauseAnimations()
+   hold (shared.tsx) — a static composed frame, never a broken
+   page. content.yaml declares no motionIdeas for py-files,
+   so this loop invents none (no motion-map attributes).
    ============================================================ */
 
 import React from "react";
 export { PY_FILES_LOOP_LABELS } from "./py-files-loop-texts";
 import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { LINES, PY_FILES_LOOP_TEXTS, PY_FILES_LOOP_LABELS, PY_FILES_LOOP_TITLES } from "./py-files-loop-texts";
+import {
+  LINES,
+  PY_FILES_LOOP_TEXTS,
+  PY_FILES_LOOP_TITLES,
+  PY_FILES_LOOP_FILE,
+  PY_FILES_LOOP_WITH,
+  PY_FILES_LOOP_WRITE,
+  PY_FILES_LOOP_READ,
+  PY_FILES_LOOP_RETURN,
+} from "./py-files-loop-texts";
+import { PY_LOOP_DUR, FADE_S } from "@/lib/python/iteration";
+import {
+  OPEN_AT, CLOSE_AT, LAND_AT, RETURN_AT, OUTRO_AT,
+  CURSOR_BEATS, cursorKeyPoints,
+} from "@/lib/python/files-clock";
 
-const DUR = 10;
-const CYAN = "var(--net-cyan)";
+const DUR = PY_LOOP_DUR; /* L6: 24 s, stated — the ONE clock */
 const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
-const ACC = "var(--mod-python)";
-const TY = 120;
-const LH = 30;
+const VIOLET = "var(--net-violet)";
 
-function holdAnim(at: number, until: number): { values: string; keyTimes: string } {
-  const a = Math.max(0, at);
-  const u = Math.max(a + 0.04, until);
-  const kts = sanitizeKeyTimes([0, a, Math.min(a + 0.02, u), Math.max(u - 0.02, a + 0.02), u, 1]);
-  const vals = kts.map((t) => (t <= a || t >= u ? 0 : 1));
+/* static stage geometry — layout, never time */
+const PANEL = { x: 16, y: 48, w: 184, h: 116 }; /* the program panel */
+const CARD = { x: 212, y: 48, w: 252, h: 150 }; /* the file card */
+const SLOT = { x: 228, w: 220, h: 28, dy: 36 }; /* the file's line slots */
+const OUT = { x: 16, y: 210, w: 448, h: 42 }; /* the output panel */
+const PARK = { x: 30, y: 110 }; /* the cursor parks at the f.write call */
+const SLOT_L = { x: 232, y: 94 }; /* the first slot's left edge */
+const SLOT_R = { x: 444, y: 94 }; /* the first slot's right edge */
+
+/** seconds → the loop's keyTimes fraction */
+const ft = (t: number) => t / DUR;
+
+/** discrete hold: fully visible exactly inside [at, until] (seconds) */
+function holdAnim(atS: number, untilS: number, fade: number = FADE_S): { values: string; keyTimes: string } {
+  const a = Math.max(0, atS);
+  const u = Math.min(DUR, Math.max(a + 2 * fade + 0.04, untilS));
+  const kts = sanitizeKeyTimes([
+    0,
+    ft(a),
+    ft(Math.min(a + fade, u)),
+    ft(Math.max(u - fade, a + fade)),
+    ft(u),
+    1,
+  ]);
+  const vals = kts.map((t) => (t <= ft(a) || t >= ft(u) ? 0 : 1));
   return { values: vals.join(";"), keyTimes: kts.join(";") };
 }
 
 export function PyFilesLoop({ lang }: AmbientSceneProps) {
   const L = PY_FILES_LOOP_TEXTS[lang ?? "ar"];
-  /* each line i is read during its third: [0.08+i*0.28, 0.34+i*0.28] */
+  /* the ONE lifecycle, from the pure module — the same numbers the CI law checks */
+  const chipW = holdAnim(OPEN_AT, CLOSE_AT);
+  const lineW = holdAnim(LAND_AT, OUTRO_AT);
+  const outW = holdAnim(RETURN_AT, OUTRO_AT);
+
+  /* the handle cursor: parked at f.write → streams the line to the
+     file (the write) → sweeps back along it (the read) → releases
+     and glides home (the close). fb = the slot-left share of the
+     path length; the fraction list starts and ends at the park. */
+  const leg = Math.hypot(SLOT_L.x - PARK.x, SLOT_L.y - PARK.y);
+  const fb = leg / (leg + (SLOT_R.x - SLOT_L.x));
+  const cursorKts = sanitizeKeyTimes(CURSOR_BEATS.map(ft));
+  const cursorKps = cursorKeyPoints(fb).map((p) => p.toFixed(4)).join(";");
+
   return (
     <Amb title={PY_FILES_LOOP_TITLES[lang ?? "ar"]}>
-      {/* the file tape */}
-      <rect x={70} y={TY - 26} width={340} height={LINES.length * LH + 20} rx={12} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.8} />
-      <ALbl x={100} y={TY - 12} size={12} fill="var(--ink-2)">
-        data.txt
+      {/* the program panel — the with-block that owns the handle */}
+      <rect
+        x={PANEL.x} y={PANEL.y} width={PANEL.w} height={PANEL.h} rx={12}
+        fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.6}
+      />
+      <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 18} size={11} fill="var(--ink-2)">
+        {L.prog}
       </ALbl>
-      {LINES.map((ln, i) => {
-        const active = holdAnim(0.08 + i * 0.28, 0.34 + i * 0.28);
-        return (
-          <g key={ln}>
-            {/* the line slot */}
-            <rect x={86} y={TY + i * LH} width={308} height={LH - 6} rx={6} fill="var(--panel)" />
-            <ALbl x={240} y={TY + i * LH + 12} size={12} fill="var(--ink-2)">
-              {ln}
-            </ALbl>
-            {/* active highlight */}
-            <g opacity={0}>
-              <animate attributeName="opacity" values={active.values} keyTimes={active.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-              <rect x={86} y={TY + i * LH} width={308} height={LH - 6} rx={6} fill={AMBER} opacity={0.18} />
-            </g>
-          </g>
-        );
-      })}
+      <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 40} size={10.5} fill="var(--ink-2)">
+        {PY_FILES_LOOP_WITH}
+      </ALbl>
+      <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 62} size={10.5} fill="var(--ink-2)">
+        {PY_FILES_LOOP_WRITE}
+      </ALbl>
+      <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 84} size={10.5} fill="var(--ink-2)">
+        {PY_FILES_LOOP_READ}
+      </ALbl>
 
-      {/* the read head — slides down line by line */}
+      {/* the file card — three slots; mode w opens it empty */}
+      <rect
+        x={CARD.x} y={CARD.y} width={CARD.w} height={CARD.h} rx={12}
+        fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.8}
+      />
+      <ALbl x={CARD.x + CARD.w / 2} y={CARD.y + 18} size={11} fill="var(--ink-2)">
+        {PY_FILES_LOOP_FILE}
+      </ALbl>
+      {[0, 1, 2].map((i) => (
+        <rect key={i} x={SLOT.x} y={CARD.y + 32 + i * SLOT.dy}
+          width={SLOT.w} height={SLOT.h} rx={6} fill="var(--panel)"
+        />
+      ))}
+
+      {/* the open-handle chip — the file is open while the block runs */}
+      <g opacity={0}>
+        <animate attributeName="opacity"
+          values={chipW.values} keyTimes={chipW.keyTimes}
+          dur={`${DUR}s`} repeatCount="indefinite"
+        />
+        <rect x={282} y={20} width={112} height={20} rx={10}
+          fill="var(--panel)" stroke={VIOLET} strokeWidth={1.4}
+        />
+        <ALbl x={338} y={30} size={11} fill={VIOLET}>
+          {L.handle}
+        </ALbl>
+      </g>
+
+      {/* the handle cursor — writes, reads, then the green light goes home */}
       <g>
-        <rect x={-12} y={-13} width={24} height={26} rx={6} fill="var(--card)" stroke={ACC} strokeWidth={2} />
-        {/* the head's eye */}
-        <circle cx={0} cy={0} r={4} fill={ACC} />
+        <rect x={-11} y={-9} width={22} height={18} rx={5} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
+        <circle cx={0} cy={0} r={3.5} fill={GREEN} />
         <animateMotion
           dur={`${DUR}s`}
           repeatCount="indefinite"
-          path={`M 60 ${TY + 12} L 60 ${TY + LINES.length * LH - 8}`}
+          path={`M ${PARK.x} ${PARK.y} L ${SLOT_L.x} ${SLOT_L.y} L ${SLOT_R.x} ${SLOT_R.y}`}
           calcMode="linear"
-          keyPoints={`0;0;0.33;0.33;0.66;0.66;1`}
-          keyTimes={`0;0.08;0.34;0.42;0.68;0.9;1`}
+          keyPoints={cursorKps}
+          keyTimes={cursorKts.join(";")}
         />
       </g>
 
-      {/* the output console — lines accumulate as consumed */}
-      <rect x={70} y={228} width={340} height={34} rx={8} fill="none" stroke="var(--hairline)" strokeWidth={1.2} />
-      <ALbl x={90} y={246} size={12} fill="var(--ink-2)">
-        {L.out}
-      </ALbl>
-      {LINES.map((_, i) => {
-        const h = holdAnim(0.34 + i * 0.28, 1);
-        return (
-          <g key={`o${i}`} opacity={0}>
-            <animate attributeName="opacity" values={h.values} keyTimes={h.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-            <ALbl x={170 + i * 84} y={246} size={12} fill={GREEN}>
-              {`line ${i + 1} ✓`}
-            </ALbl>
-          </g>
-        );
-      })}
-
-      {/* the rewind flash at cycle end */}
+      {/* the written line — it EXISTS once the stream lands (write's effect) */}
       <g opacity={0}>
-        <animate attributeName="opacity" values={holdAnim(0.96, 1).values} keyTimes={holdAnim(0.96, 1).keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={240} y={216} size={12} fill={CYAN}>
-          f.seek(0) — rewind
+        <animate attributeName="opacity"
+          values={lineW.values} keyTimes={lineW.keyTimes}
+          dur={`${DUR}s`} repeatCount="indefinite"
+        />
+        <ALbl x={338} y={94} size={12} fill="var(--ink-2)">
+          {LINES[0]}
         </ALbl>
       </g>
+
+      {/* the output console — the read returns the line while it sweeps */}
+      <rect x={OUT.x} y={OUT.y} width={OUT.w} height={OUT.h} rx={10}
+        fill="none" stroke="var(--hairline)" strokeWidth={1.2}
+      />
+      <ALbl x={90} y={OUT.y + 21} size={12} fill="var(--ink-2)">
+        {L.out}
+      </ALbl>
+      <g opacity={0}>
+        <animate attributeName="opacity"
+          values={outW.values} keyTimes={outW.keyTimes}
+          dur={`${DUR}s`} repeatCount="indefinite"
+        />
+        <ALbl x={300} y={OUT.y + 21} size={12} fill={GREEN}>
+          {PY_FILES_LOOP_RETURN}
+        </ALbl>
+      </g>
+
+      {/* the story — one static caption, always full contrast (L3) */}
+      <ALbl x={240} y={264} size={12} fill={AMBER}>
+        {L.story}
+      </ALbl>
     </Amb>
   );
 }

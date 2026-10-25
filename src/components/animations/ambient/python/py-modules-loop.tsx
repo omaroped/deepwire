@@ -1,132 +1,289 @@
 "use client";
 
 /* ============================================================
-   Py-modules ambient loop (480×270, pure SMIL, 10s)
-   The symbol flow: the module crate sits left; three symbol
-   chips fly out through the import gate and land in the
-   program's namespace shelf on the right — math.pi, math.sqrt,
-   math.floor — each chip labeled with its full namespaced
-   path. The gate's stamp pulses on each crossing.
+   Py-modules ambient loop (480×270, pure SMIL) — REBUILT to the
+   §6 loop standard (D14-py-i, Director assignment).
+
+   L6 rhythm: DUR = 24 s (stated here, inside 20–40), ONE clock —
+   every SMIL element rides the same 24 s keyTimes.
+
+   L1 one idea per cycle: ONE real import→call→result.
+   Beginning: the statement import math stamps the program panel
+   and three named tools cross the gate into the namespace (the
+   import IS the cause). Middle: the program writes
+   math.sqrt(16), the lookup glow marks the name on the shelf,
+   and the returned 4.0 lands the instant the run closes.
+   End: the result rests, the outro fades every dynamic layer,
+   and the stage rests — the cycle starts over.
+
+   L5 truthful motion: the schedule is computed by
+   src/lib/python/modules-clock.ts — the same pure module the CI
+   law (tests/ci/py-modules-loop.test.mjs) asserts against. No
+   ad-hoc times in this file; the windows ARE the import.
+
+   L4 seamless restart by construction: every windowed layer is
+   opacity 0 at t = 0 and t = 24 (the flying chips included —
+   their in-flight pose at the seam is invisible), so the last
+   frame EQUALS the first (no jump, no crossfade needed).
+
+   L3 captions: every windowed layer holds ≥ 2.5 s FULL contrast
+   after its 0.2 s edge fades (floor 2.5); the bottom caption is
+   static (always full contrast).
+
+   L2 fill: the stage subject spans 48→448 px = 83.3 % of the
+   stage width.
+
+   prefers-reduced-motion is the Amb engine's pauseAnimations()
+   hold (shared.tsx) — a static composed frame, never a broken
+   page. content.yaml declares no motionIdeas for py-modules, so
+   this loop invents none (no motion-map attributes).
    ============================================================ */
 
 import React from "react";
 export { PY_MODULES_LOOP_LABELS } from "./py-modules-loop-texts";
 import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { PY_MODULES_LOOP_TEXTS, PY_MODULES_LOOP_LABELS, PY_MODULES_LOOP_TITLES } from "./py-modules-loop-texts";
+import {
+  PY_MODULES_LOOP_TEXTS,
+  PY_MODULES_LOOP_TITLES,
+  PY_MODULES_LOOP_MODULE,
+  PY_MODULES_LOOP_GATE,
+  PY_MODULES_LOOP_SYMBOLS,
+  PY_MODULES_LOOP_NAMES,
+  PY_MODULES_LOOP_STMT,
+  PY_MODULES_LOOP_CALL,
+  PY_MODULES_LOOP_RES,
+} from "./py-modules-loop-texts";
+import {
+  PY_LOOP_DUR, FADE_S,
+  flights, nameWindows, stageWindows,
+} from "@/lib/python/modules-clock";
+import type { StageWindow } from "@/lib/python/modules-clock";
 
-const DUR = 10;
+const DUR = PY_LOOP_DUR; /* L6: 24 s, stated — the ONE clock */
 const CYAN = "var(--net-cyan)";
 const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
+const VIOLET = "var(--net-violet)";
 const ACC = "var(--mod-python)";
 
-function holdAnim(at: number, until: number): { values: string; keyTimes: string } {
-  const a = Math.max(0, at);
-  const u = Math.max(a + 0.04, until);
-  const kts = sanitizeKeyTimes([0, a, Math.min(a + 0.02, u), Math.max(u - 0.02, a + 0.02), u, 1]);
-  const vals = kts.map((t) => (t <= a || t >= u ? 0 : 1));
+/* the module crate (left) — it KEEPS its tools: import moves names */
+const CRATE = { x: 110, y: 122 };
+/* the import gate (middle) — every name crosses it */
+const GATE = { x: 250, y: 122 };
+/* the program panel (right): the written lines + the namespace shelf */
+const PANEL_L = 336;
+const PANEL_CX = 392;
+const SLOT_X = 350;
+const SLOT_W = 84;
+const SLOT_H = 24;
+const slotY = (i: number) => 106 + i * 28;
+const slotCY = (i: number) => slotY(i) + SLOT_H / 2;
+/* the tool the written call runs — sqrt, the second shelf name */
+const RUN_SLOT = 1;
+
+/* the flight line: crate edge → gate → the landing shelf slot */
+const T0 = { x: CRATE.x + 68, y: CRATE.y };
+const GATE_IN = { x: GATE.x - 20, y: GATE.y };
+const GATE_OUT = { x: GATE.x + 20, y: GATE.y };
+const landPt = (i: number) => ({ x: PANEL_L + 12, y: slotCY(i) });
+
+/** seconds → the loop's keyTimes fraction */
+const ft = (t: number) => t / DUR;
+
+/** discrete hold: fully visible exactly inside [at, until] (seconds) */
+function holdAnim(atS: number, untilS: number, fade: number = FADE_S): { values: string; keyTimes: string } {
+  const a = Math.max(0, atS);
+  const u = Math.min(DUR, Math.max(a + 2 * fade + 0.04, untilS));
+  const kts = sanitizeKeyTimes([
+    0,
+    ft(a),
+    ft(Math.min(a + fade, u)),
+    ft(Math.max(u - fade, a + fade)),
+    ft(u),
+    1,
+  ]);
+  const vals = kts.map((t) => (t <= ft(a) || t >= ft(u) ? 0 : 1));
   return { values: vals.join(";"), keyTimes: kts.join(";") };
 }
 
-/* the module crate (left) */
-const CRATE = { x: 110, y: 128 };
-/* the import gate */
-const GATE = { x: 250, y: 128 };
-/* the shelf (right) */
-const SHELF = { x: 380, y: 70 };
-
-const SYMBOLS = ["pi", "sqrt()", "floor()"];
-
 export function PyModulesLoop({ lang }: AmbientSceneProps) {
   const L = PY_MODULES_LOOP_TEXTS[lang ?? "ar"];
+  /* the ONE import→call→result, from the pure module — the same
+     numbers the CI law checks */
+  const crossings = flights(PY_MODULES_LOOP_SYMBOLS.length);
+  const names = nameWindows(PY_MODULES_LOOP_SYMBOLS.length);
+  const stages = stageWindows();
+
+  /* the flight path fractions: crate → gate-in → gate-out → slot,
+     computed from the geometry (distance along the path) */
+  const pathOf = (i: number): string => {
+    const p = landPt(i);
+    return `M ${T0.x} ${T0.y} L ${GATE_IN.x} ${GATE_IN.y} L ${GATE_OUT.x} ${GATE_OUT.y} L ${p.x} ${p.y}`;
+  };
+  const fractionsOf = (i: number): { kp: string; kt: string } => {
+    const f = crossings[i];
+    const p = landPt(i);
+    const l1 = GATE_IN.x - T0.x;
+    const l2 = GATE_OUT.x - GATE_IN.x;
+    const l3 = Math.hypot(p.x - GATE_OUT.x, p.y - GATE_OUT.y);
+    const total = l1 + l2 + l3;
+    const kp1 = l1 / total;
+    const kp2 = (l1 + l2) / total;
+    const span = f.landAt - f.flyAt;
+    const kt = sanitizeKeyTimes([
+      0,
+      ft(f.flyAt),
+      ft(f.flyAt + span * kp1),
+      ft(f.flyAt + span * kp2),
+      ft(f.landAt),
+      1,
+    ]);
+    const kp = [0, 0, kp1, kp2, 1, 1].map((v) => v.toFixed(4)).join(";");
+    return { kp, kt: kt.join(";") };
+  };
+
+  /* the four windowed panel layers, keyed by the module's window ids */
+  const stageNodes: Record<StageWindow["id"], React.ReactNode> = {
+    "import-line": (
+      <ALbl x={PANEL_CX} y={96} size={11} fill={AMBER}>
+        {PY_MODULES_LOOP_STMT}
+      </ALbl>
+    ),
+    "call-line": (
+      <ALbl x={PANEL_CX} y={206} size={11} fill={CYAN}>
+        {PY_MODULES_LOOP_CALL}
+      </ALbl>
+    ),
+    "run-glow": (
+      <rect
+        x={SLOT_X - 2} y={slotY(RUN_SLOT) - 2} width={SLOT_W + 4} height={SLOT_H + 4} rx={8}
+        fill="none" stroke={VIOLET} strokeWidth={2}
+      />
+    ),
+    result: (
+      <g>
+        <rect
+          x={PANEL_CX - 26} y={216} width={52} height={22} rx={7}
+          fill="var(--card)" stroke={GREEN} strokeWidth={1.6}
+        />
+        <ALbl x={PANEL_CX} y={231} size={12} fill={GREEN}>
+          {PY_MODULES_LOOP_RES}
+        </ALbl>
+      </g>
+    ),
+  };
+
   return (
     <Amb title={PY_MODULES_LOOP_TITLES[lang ?? "ar"]}>
-      {/* the crate */}
+      {/* the crate — the module keeps its tools; only names cross */}
       <g>
-        <rect x={CRATE.x - 62} y={CRATE.y - 44} width={124} height={88} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />
+        <rect
+          x={CRATE.x - 62} y={CRATE.y - 44} width={124} height={96} rx={12}
+          fill="var(--card)" stroke={ACC} strokeWidth={2.2}
+        />
         <rect x={CRATE.x - 44} y={CRATE.y - 58} width={88} height={24} rx={8} fill={ACC} />
         <ALbl x={CRATE.x} y={CRATE.y - 45.5} size={11} fill="var(--card)">
-          math
+          {PY_MODULES_LOOP_MODULE}
         </ALbl>
-        {SYMBOLS.map((s, i) => (
-          <rect key={s} x={CRATE.x - 48} y={CRATE.y - 12 + i * 22} width={96} height={17} rx={5} fill="var(--panel)" stroke={GREEN} strokeWidth={1.1} />
-        ))}
-        {SYMBOLS.map((s, i) => (
-          <ALbl key={`t${s}`} x={CRATE.x} y={CRATE.y - 3.5 + i * 22} size={12} fill={GREEN}>
-            {s}
-          </ALbl>
+        {PY_MODULES_LOOP_SYMBOLS.map((s, i) => (
+          <g key={s}>
+            <rect
+              x={CRATE.x - 48} y={104 + i * 20} width={96} height={17} rx={5}
+              fill="var(--panel)" stroke={GREEN} strokeWidth={1.1}
+            />
+            <ALbl x={CRATE.x} y={116.5 + i * 20} size={12} fill={GREEN}>
+              {s}
+            </ALbl>
+          </g>
         ))}
       </g>
 
       {/* the import gate */}
       <g>
-        <rect x={GATE.x - 18} y={GATE.y - 34} width={36} height={68} rx={9} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <ALbl x={GATE.x} y={GATE.y - 48} size={12} fill={AMBER}>
-          import
+        <rect
+          x={GATE.x - 18} y={GATE.y - 34} width={36} height={68} rx={9}
+          fill="var(--card)" stroke={AMBER} strokeWidth={2}
+        />
+        <ALbl x={GATE.x} y={GATE.y - 46} size={12} fill={AMBER}>
+          {PY_MODULES_LOOP_GATE}
         </ALbl>
       </g>
 
-      {/* the program shelf */}
+      {/* the program panel: written lines + the namespace shelf */}
       <g>
-        <rect x={SHELF.x - 44} y={SHELF.y - 8} width={112} height={180} rx={12} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
-        <ALbl x={SHELF.x + 12} y={SHELF.y + 8} size={12} fill={CYAN}>
+        <rect x={PANEL_L} y={56} width={112} height={190} rx={12} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
+        <ALbl x={PANEL_CX} y={74} size={12} fill={CYAN}>
           {L.program}
         </ALbl>
-        {SYMBOLS.map((s, i) => (
-          <rect key={`sh${s}`} x={SHELF.x - 30} y={SHELF.y + 30 + i * 46} width={84} height={34} rx={7} fill="var(--panel)" stroke={GREEN} strokeWidth={1.4} />
+        {PY_MODULES_LOOP_SYMBOLS.map((s, i) => (
+          <rect
+            key={`slot${s}`} x={SLOT_X} y={slotY(i)} width={SLOT_W} height={SLOT_H} rx={7}
+            fill="var(--panel)" stroke={GREEN} strokeWidth={1.4}
+          />
         ))}
-        {/* the names on the shelf — appear as chips land */}
-        {SYMBOLS.map((s, i) => {
-          const land = 0.16 + i * 0.28;
-          const h = holdAnim(land, 1);
-          return (
-            <g key={`shl${s}`} opacity={0}>
-              <animate attributeName="opacity" values={h.values} keyTimes={h.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-              <ALbl x={SHELF.x + 12} y={SHELF.y + 47 + i * 46} size={12} fill={GREEN}>
-                math.{s.replace("()", "")}
-              </ALbl>
-            </g>
-          );
-        })}
       </g>
 
-      {/* the flying symbol chips */}
-      {SYMBOLS.map((s, i) => {
-        const t0 = 0.06 + i * 0.28;
-        const t1 = t0 + 0.1;
+      {/* the landed names — each appears when its chip lands and holds
+          on the shelf until the outro (the namespace keeps names) */}
+      {PY_MODULES_LOOP_NAMES.map((n, i) => {
+        const h = holdAnim(names[i].at, names[i].until);
         return (
-          <g key={`fly${s}`}>
+          <g key={n} opacity={0}>
+            <animate attributeName="opacity"
+              values={h.values} keyTimes={h.keyTimes}
+              dur={`${DUR}s`} repeatCount="indefinite"
+            />
+            <ALbl x={PANEL_CX} y={slotY(i) + 16} size={11} fill={GREEN}>
+              {n}
+            </ALbl>
+          </g>
+        );
+      })}
+
+      {/* the flying name chips — the crossing IS the import */}
+      {PY_MODULES_LOOP_SYMBOLS.map((s, i) => {
+        const f = crossings[i];
+        const h = holdAnim(f.flyAt, f.landAt);
+        const { kp, kt } = fractionsOf(i);
+        return (
+          <g key={`fly${s}`} opacity={0}>
+            <animate attributeName="opacity"
+              values={h.values} keyTimes={h.keyTimes}
+              dur={`${DUR}s`} repeatCount="indefinite"
+            />
             <rect x={-26} y={-10} width={52} height={20} rx={6} fill="var(--card)" stroke={GREEN} strokeWidth={1.6} />
             <ALbl x={0} y={0.5} size={12} fill={GREEN}>
               {s}
             </ALbl>
-            <animate attributeName="opacity" values={`0;0;1;1;0;0`} keyTimes={`0;${t0.toFixed(4)};${(t0 + 0.01).toFixed(4)};${(t1 - 0.01).toFixed(4)};${t1.toFixed(4)};1`} dur={`${DUR}s`} repeatCount="indefinite" />
             <animateMotion
               dur={`${DUR}s`}
               repeatCount="indefinite"
-              path={`M ${CRATE.x + 66} ${CRATE.y} L ${GATE.x - 20} ${GATE.y} L ${GATE.x + 20} ${GATE.y} L ${SHELF.x - 32} ${SHELF.y + 47 + i * 46}`}
+              path={pathOf(i)}
               calcMode="linear"
-              keyPoints={`0;0;0.42;1;1`}
-              keyTimes={`0;${t0.toFixed(4)};${(t0 + 0.05).toFixed(4)};${t1.toFixed(4)};1`}
+              keyPoints={kp}
+              keyTimes={kt}
             />
           </g>
         );
       })}
 
-      {/* the gate stamp pulses per crossing */}
-      {SYMBOLS.map((_, i) => {
-        const at = 0.06 + i * 0.28 + 0.05;
-        const p = holdAnim(at, at + 0.05);
+      {/* the panel layers: statement → call → lookup glow → result */}
+      {stages.map((w) => {
+        const h = holdAnim(w.at, w.until);
         return (
-          <circle key={`g${i}`} cx={GATE.x} cy={GATE.y} r={26} fill="none" stroke={AMBER} strokeWidth={1.6} opacity={0}>
-            <animate attributeName="opacity" values={p.values} keyTimes={p.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-          </circle>
+          <g key={w.id} opacity={0}>
+            <animate attributeName="opacity"
+              values={h.values} keyTimes={h.keyTimes}
+              dur={`${DUR}s`} repeatCount="indefinite"
+            />
+            {stageNodes[w.id]}
+          </g>
         );
       })}
 
-      <ALbl x={240} y={252} size={12} fill="var(--ink-2)">
-        {L.importMathSymbols}
+      <ALbl x={240} y={258} size={12} fill="var(--ink-2)">
+        {L.cycle}
       </ALbl>
     </Amb>
   );

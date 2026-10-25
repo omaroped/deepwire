@@ -2,13 +2,35 @@
    Arabic truth + EN mirror live here; the component renders by reference.
    Strings byte-identical to their source (verbatim slices). */
 export const PY_SETS_LOOP_LABELS = {
-  ar: "دائرتان تتنفسان: حين تتقاطعان يتوهج العدسة المشتركة (&)، وحين تندمجان يتوهج الاتحاد كله (|)",
-  en: "Two circles breathing: when they overlap the shared lens glows (&), when they merge the whole union glows (|)",
+  ar: "قائمة المصدر تُمرَّر على المجموعة قيمةً قيمة: النسخة الثانية تصطدم بالبوابة وتُرفض، والمجموعة تحفظ نسخةً واحدة من كل عنصر",
+  en: "The source list feeds the set value by value: the second copy hits the gate and is refused — a set keeps one copy of each element",
 };
 
 /* the Amb aria-label — AR truth + EN mirror, picked by lang */
 export const PY_SETS_LOOP_TITLES: Record<"ar" | "en", string> = {
-  ar: "مجموعتان تتنفسان: العدسة المشتركة تتوهج للـ & ثم يتوهج الاتحاد كله للـ |",
-  en: "Two sets breathing: their shared lens glows for &, then the whole union glows for |",
+  ar: "النسخة الثانية تُرفض عند بوابة المجموعة: العنصر الفريد واحدٌ لا يتكرر",
+  en: "The second copy is refused at the set's gate: a unique element never repeats",
 };
 
+/* the loop's frame labels — AR truth + EN mirror, picked once per mount */
+type PySetsLoopTexts = {
+  queue: string;
+  attempt: string;
+  rejected: string;
+  lesson: string;
+};
+
+export const PY_SETS_LOOP_TEXTS: Record<"ar" | "en", PySetsLoopTexts> = {
+  ar: {
+    queue: "قائمة المصدر: فيها نسخة مكررة",
+    attempt: "تحاول الدخول",
+    rejected: "رُفضت: موجود من قبل",
+    lesson: "المجموعة تحفظ نسخة واحدة من كل عنصر",
+  },
+  en: {
+    queue: "the source list — it carries a duplicate",
+    attempt: "tries to enter",
+    rejected: "refused — already in the set",
+    lesson: "a set keeps one copy of each element",
+  },
+};

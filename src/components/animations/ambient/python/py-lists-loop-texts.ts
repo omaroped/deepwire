@@ -34,3 +34,21 @@ export const PY_LISTS_LOOP_TITLES: Record<"ar" | "en", string> = {
   en: "The shelf breathing: a cell appends on, then pops off — the length follows exactly",
 };
 
+/* additive (D14-py-h): the mutation beats' captions for the loop
+   evidence strip (docs/evidence/D) — one per 3 s of the 24 s
+   cycle, AR truth + EN mirror. The loop itself tells the beats
+   with code tokens (append / pop / len readout), so these ride
+   the strip generator, not the component. Times mirror
+   src/lib/python/lists-clock.ts (restIntro 0, append cause 2.5,
+   land 4.5, grown rest, pop cause 11, lift 15, reset rest). */
+export const PY_LISTS_LOOP_BEATS: { at: number; ar: string; en: string }[] = [
+  { at: 0, ar: "الرف يبدأ بثلاث خلايا مفهرسة", en: "the shelf starts at three indexed cells" },
+  { at: 3, ar: "append يستعد لزرع خلية في النهاية", en: "append is about to plant a cell at the end" },
+  { at: 6, ar: "هبطت الخلية في الفهرس 3 والطول 4", en: "the cell landed at index 3, len is 4" },
+  { at: 9, ar: "القائمة كلها ترتاح وقد كبرت", en: "the grown list rests" },
+  { at: 12, ar: "pop يحضّر لرفع الخلية الأخيرة", en: "pop readies to lift the last cell" },
+  { at: 15, ar: "ارتفت الخلية وعاد الطول 3", en: "the cell lifted off, len is back to 3" },
+  { at: 18, ar: "الرف في حالته الأولى", en: "the shelf rests at its initial state" },
+  { at: 21, ar: "النهاية تطابق البداية", en: "the end matches the beginning" },
+];
+

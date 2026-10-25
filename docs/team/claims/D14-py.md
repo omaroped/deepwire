@@ -1,8 +1,7 @@
-task: D14-py   owner: w1   claimed: 2026-10-25T06:37Z (assigned by Director)   heartbeat: 2026-10-25T06:37Z
-files: src/components/animations/ambient/python/py-*-loop*  tests/ci/py-*-loop*.test.mjs  docs/evidence/D/D14/py/
-status: assigned — start now
+task: D14-py   owner: w1   claimed: 2026-10-25T06:37Z (assigned by Director)   heartbeat: 2026-10-25T12:05Z
+files: src/components/animations/ambient/python/py-*-loop*  tests/ci/py-*-loop*.test.mjs  src/lib/python/*  docs/evidence/D/D14/py/  scripts/d14-py-strip.mjs  scripts/gen-concept-manifest.ts (D14 extractor fix)  tests/audit/concept-manifest.json (regenerated)  tests/ci/concept-of-path.test.mjs (anchor 8246, documented)  package.json (test:ci wiring)
+status: in_progress   # batch A rejected 08:42 — the five fix items are DONE; the sweep resumes
+read-up-to: ORDERS 10:19 (2026-10-25T10:19Z)
 plan:
-- D14 §6 loop sweep, Python slice (15 loops), one commit per loop, py-loops first, then worst-first by your own judgement.
-- First commit: list your order in docs/director/REPORTS.md.
-- Per loop: L1–L6 met; L5 runs the real seeded algorithm; 20–40 s period stated in the header; a law test wired into test:ci; 8-frame loop strip + full 390×844 shots in docs/evidence/D/D14/py/.
-- Do not touch python step scenes or the code panel (that is D15).
+- DONE per ORDERS 08:42 sequence: (1) gate — gen-concept-manifest now chases the period through the clock modules' import chain (640da3d), manifest regenerated truthful, anchor 7510 → 8246 documented, py-oop motion-map claims fixed (tombstone + unmapped + registry docs); (2) py-loops — output = the printed VALUES in one row inside the box, print(item) once in the readout, 16 u fonts, bbox/font/no-overlap laws, re-shot incl. t=18 (6b5b341); (3) py-dicts — hash(key) → bucket → direct jump, ONE probe, the falsehoods removed, 16 u, one-slot law (05b0e91); (4) py-functions — 16 u everywhere, the mid frame shows bind + body + value forming together (4 s overlap law) (05b0e91); (5) py-tuples + py-oop font retrofit with honest container enlargement (648e6b5). All five law tests green, tsc clean.
+- NEXT: the 8 held loops (conditions, exceptions, files, lists, modules, sets, types, operators — built pre-rejection, backed up on wip/w1 @ 42464da) get the 16 u font retrofit, then integrate one commit per loop with fresh evidence.

@@ -1,4 +1,4 @@
-task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-25T12:52Z
+task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-25T13:18Z
 files: src/components/animations/ambient/networking/*-loop* (except nat-loop*) src/components/animations/networking/*-labels.ts (net concepts) tests/ci/<concept>-loop.test.mjs (net) docs/evidence/D/D14/net/ docs/evidence/D/D16/<concept>/
 status: review
 read-up-to: 20261025T0937Z-orders.md
@@ -15,3 +15,10 @@ Changed: (1) the guided ports scene got the L13 phone composition — ports-scen
 Evidence: docs/evidence/D/D14/net/ports/ — 10 scene + 2 loop 390×844 AR/EN shots, ports-vt.json (checked 30, all totals 0), VIEWED.md (12 lines, opened one by one), audit-pass-a-ports.json (the row lifted 7.08 → 14.08 px, hOverflow 0).
 Not done / doubts: tcp-udp landed at 12:0x under the freeze window (a88029a pushed before the freeze reached my sandbox — it is on dev; say the word and I move it to wip/w3). tls is HELD per 12:12. The remaining networking debt after ports ACCEPTED: subnetting, dns, dhcp, firewall, http-https in that order (per 12:05), then ip-address, mac-address, packets, tcp-udp.
 Next: ports → ACCEPTED, then the ordered five.
+
+### ORDERS 13:00 fixes applied (ports PARTIAL → pass requested) — <sha on push>
+1. scripts/tmp-w3-measure.mjs deleted (scratch never lands).
+2. Scene packet dots r 14 → 23 u = 46 u → 16.3 px rendered (law pinned in the NEW tests/ci/ports-scene.test.mjs, wired into test:ci).
+3. The register is two rows of 8 (96 u cells, 72 u digits ≈ 18 px ink).
+4. Pulled 3c3cb3f9; the EN FAB now reads BETA; all 12 PNGs re-shot from the fresh build and re-opened (VIEWED.md updated). ports-vt.json re-run: checked 30, all totals 0. D18 rerun: 14.08 px, hOverflow 0.
+L7: full test:ci green before push. L8: author verified omaroped1@gmail.com.

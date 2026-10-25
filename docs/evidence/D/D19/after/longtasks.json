@@ -1,0 +1,24 @@
+{
+  "throttle": 4,
+  "longtaskMs": 200,
+  "results": [
+    {
+      "route": "/ar/robotics/rb-ik",
+      "longTasksOverBudget": 0,
+      "maxLongTaskMs": 96,
+      "over": []
+    },
+    {
+      "route": "/ar/python/py-loops",
+      "longTasksOverBudget": 0,
+      "maxLongTaskMs": 111,
+      "over": []
+    },
+    {
+      "route": "/ar/networking/nat",
+      "longTasksOverBudget": 0,
+      "maxLongTaskMs": 110,
+      "over": []
+    }
+  ]
+}

@@ -14,5 +14,26 @@
   "fontPreloadKb": {
     "warn": 240,
     "fail": 280
+  },
+  "d19": {
+    "lcpMs": 2500,
+    "cls": 0.05,
+    "longtaskMs": 200,
+    "lcpRoutes": [
+      "/ar",
+      "/ar/robotics/rb-ik",
+      "/ar/python/py-loops",
+      "/ar/networking/nat"
+    ],
+    "stepRoutes": [
+      "/ar/robotics/rb-ik",
+      "/ar/python/py-loops",
+      "/ar/networking/nat"
+    ],
+    "nextStepLabels": [
+      "الخطوة التالية",
+      "Next step"
+    ],
+    "note": "D19 (ORDERS 09:26 w4 lane): Lighthouse mobile, local Chromium, no Google services; LCP < 2.5 s, CLS < 0.05, no long task > 200 ms on a step change. Harnesses: scripts/measure-step-longtasks.mjs + tests/perf/cwv.mjs. Numbers only move DOWN (ratchet policy, scripts/budgets.mjs)."
   }
 }

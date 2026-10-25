@@ -148,14 +148,14 @@ export function Hero({ moduleId, onStart }: { moduleId: ModuleId; onStart: () =>
 
           <h1
             key={`title-${moduleId}-${lang}`}
-            className="dw-rise mt-5 font-serif text-4xl font-bold leading-[1.35] text-[var(--ink)] sm:text-5xl sm:leading-[1.3]"
+            className="dw-rise-solid mt-5 font-serif text-4xl font-bold leading-[1.35] text-[var(--ink)] sm:text-5xl sm:leading-[1.3]"
           >
             {d.hero.title}
           </h1>
 
           <p
             key={`sub-${lang}`}
-            className="dw-rise-80 mt-5 max-w-xl text-[16.5px] leading-[1.9] text-[var(--ink-2)]"
+            className="dw-rise-solid mt-5 max-w-xl text-[16.5px] leading-[1.9] text-[var(--ink-2)]"
           >
             {d.hero.sub}
           </p>

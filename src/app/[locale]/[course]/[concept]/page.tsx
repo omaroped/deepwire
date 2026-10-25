@@ -5,6 +5,13 @@ import { courseOfConcept, MODULES } from "@/content/modules";
 import type { ModuleId } from "@/content/types";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { ConceptPlayer } from "./concept-player";
+/* D19: the two first-paint Plex Arabic weights embedded as data: URLs —
+ * the SEO brief below is the LCP/CLS element on every concept page at 390;
+ * with a file-based font it laid out in fallback metrics and re-wrapped on
+ * font arrival (CLS 0.056–0.090, budget 0.05). Embedded in this page's
+ * render-blocking CSS, the first layout already uses the real font.
+ * Regenerate: node scripts/gen-concept-font-css.mjs */
+import fontStyles from "./concept-fonts.module.css";
 import { ConceptSurfaceChrome } from "./concept-surface-chrome";
 import { PAGE_TEXTS } from "./page-texts";
 import { getCatalog } from "@/lib/i18n/catalog/server";
@@ -117,9 +124,14 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
 
   return (
     <div dir={dirOf(locale)}>
+      {/* D19: the brief's bold labels sit in the first viewport; their
+          weight-700 file (stable /fonts/ URL, referenced by
+          concept-fonts.module.css) preloads with the document. Weight 400
+          needs no fetch — it is embedded in the page CSS. */}
+      <link rel="preload" href="/fonts/IBMPlexSansArabic-ArabicLatin-700.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       {/* ---- server-rendered concept brief (crawler-visible, JS-hidden) ---- */}
       <article
-        className="concept-seo mx-auto max-w-3xl px-4 pb-10 pt-8 sm:px-6"
+        className={`concept-seo mx-auto max-w-3xl px-4 pb-10 pt-8 sm:px-6 ${fontStyles.articleFont}`}
         aria-label={content.title}
       >
         {/* P10-B1: -text variant — this renders as small text on --bg */}

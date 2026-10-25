@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 import "../globals.css";
 import { SwRegister } from "@/components/platform/sw-register";
 import { DiagnosticsCapture } from "@/components/platform/diagnostics-capture";
-import { TermsBanner } from "@/components/platform/terms-banner";
+import { TermsBanner, TERMS_VERSION, TERMS_HASH } from "@/components/platform/terms-banner";
 import { PauseProvider } from "@/components/platform/pause-control";
 import { getCatalog } from "@/lib/i18n/catalog/server";
 import { CatalogProvider } from "@/components/platform/catalog-provider";
@@ -68,18 +68,34 @@ const tajawal = localFont({
     { path: "../fonts/tajawal/Tajawal-ArabicLatin-400.woff2", weight: "400", style: "normal" },
     { path: "../fonts/tajawal/Tajawal-ArabicLatin-700.woff2", weight: "700", style: "normal" },
   ],
-  display: "swap",
+  /* D19: block, not swap — measured on the devtools-throttled mobile run,
+     swap painted AR text in a metric-different fallback and re-wrapped it
+     when the real font landed: CLS 0.06–0.09 on every lesson (budget 0.05)
+     and the lesson LCP pinned to the swap repaint. With the family
+     preloaded, the block period ends at first paint on cache; cold visits
+     hold text ≤ ~0.9 s and paint ONCE with the real font — no re-wrap. */
+  display: "block",
 });
 
 const plexArabic = localFont({
   variable: "--font-arabic",
+  /* D19: preload:false — the four ArabicLatin files were 253 KB of the 284 KB
+     critical-path preload set (over the fontPreloadKb FAIL line on the
+     served /ar HTML before any D19 code change). The body font now loads
+     via its @font-face when matched (display: swap, cached on repeat
+     visits); Tajawal — the serif headline family and the LCP text — stays
+     preloaded. Weights 500/600 keep their render sites; only their preload
+     priority is dropped. */
+  preload: false,
   src: [
     { path: "../fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-ArabicLatin-400.woff2", weight: "400", style: "normal" },
     { path: "../fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-ArabicLatin-500.woff2", weight: "500", style: "normal" },
     { path: "../fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-ArabicLatin-600.woff2", weight: "600", style: "normal" },
     { path: "../fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-ArabicLatin-700.woff2", weight: "700", style: "normal" },
   ],
-  display: "swap",
+  /* D19: block — same measured reason as Tajawal above (swap re-wrap =
+     CLS 0.06–0.09 on lessons). */
+  display: "block",
 });
 
 const plexSans = localFont({
@@ -207,6 +223,17 @@ const bootstrapScript = `
     if (t !== "paper" && t !== "terminal") t = "paper";
     document.documentElement.dataset.theme = t;
   } catch (e) {}
+  try {
+    /* D19 pre-paint terms check: the consent bar is SSR-visible now (its
+       text was the LCP element on every route when it was client-only);
+       users who already accepted get html[data-terms-accepted] BEFORE the
+       first frame so globals.css hides the bar with no flash. Same local-
+       first key the banner itself reads (deepwire-terms-v1). */
+    var terms = JSON.parse(localStorage.getItem("deepwire-terms-v1") || "null");
+    if (terms && terms.version === "${TERMS_VERSION}" && terms.hash === "${TERMS_HASH}") {
+      document.documentElement.setAttribute("data-terms-accepted", "1");
+    }
+  } catch (e) {}
 })();
 `;
 
@@ -225,6 +252,12 @@ export default async function LocaleLayout({
     <html lang={locale} dir={dirOf(locale)} data-theme="paper" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootstrapScript }} />
+        {/* D19: next/font preloads per-CALL — all 4 Plex Arabic weights
+            (253 KB, over the fontPreloadKb FAIL line) or none. The call is
+            preload:false; the page components preload exactly the weights
+            their first paint sets (home page: the hashed next/font files;
+            concept pages: the stable /fonts/ file that concept-fonts
+            references). 500/600 keep their render sites, load on use. */}
       </head>
       <body
         className={`${tajawal.variable} ${plexArabic.variable} ${plexSans.variable} ${jetbrainsMono.variable} antialiased bg-bg text-ink font-sans`}

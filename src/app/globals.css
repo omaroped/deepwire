@@ -365,6 +365,14 @@ html[data-paused="true"] *::after {
 
 /* Terms notice is up: floating FABs hide while the consent bar
    shows, so nothing floats over the notice or the player controls. */
+/* D19: the consent bar is SSR-visible now (its text was the LCP element on
+   every route while it was client-only). Users who already accepted get the
+   pre-paint html[data-terms-accepted] flag from the layout bootstrapScript,
+   so the bar is hidden before its first frame — no flash. */
+html[data-terms-accepted="1"] [data-terms-bar] {
+  display: none !important;
+}
+
 html[data-terms="1"] [data-feedback-fab],
 html[data-terms="1"] [data-tutor-fab] {
   display: none;
@@ -563,6 +571,16 @@ html[data-focus="1"] [aria-label="terms notice"] {
   to   { opacity: 1; transform: scale(1); }
 }
 
+/* D19: LCP-safe rise — identical motion to dw-rise minus the opacity gate.
+   The hero H1/subtitle use it: text painted at opacity 0 never becomes an
+   LCP candidate, which pinned the home LCP to the animation's first visible
+   frame (~3.9 s simulated on a mid phone). */
+@keyframes dw-rise-solid {
+  from { transform: translateY(14px); }
+  to   { transform: translateY(0); }
+}
+.dw-rise-solid { animation: dw-rise-solid 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
 .dw-rise      { animation: dw-rise-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .dw-rise-80   { animation: dw-rise-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
 .dw-fade      { animation: dw-fade-in 0.25s ease-out both; }
@@ -577,7 +595,7 @@ html[data-focus="1"] [aria-label="terms notice"] {
 
 /* reduced-motion: respect the user's preference across the shell */
 @media (prefers-reduced-motion: reduce) {
-  .dw-rise, .dw-rise-80, .dw-fade, .dw-scale-in, .dw-pop-in, .dw-sheet-up, .dw-reveal[data-revealed="true"] {
+  .dw-rise, .dw-rise-80, .dw-rise-solid, .dw-fade, .dw-scale-in, .dw-pop-in, .dw-sheet-up, .dw-reveal[data-revealed="true"] {
     animation-duration: 0.01s;
     animation-delay: 0s;
   }

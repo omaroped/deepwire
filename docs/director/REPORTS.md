@@ -13,7 +13,27 @@
 
 ## Entries
 
-### D14 — loop-standard sweep ORDER (lead's judgement, per DIRECTOR §6 "worst-first by your own judgement; list the order first")
+### D12 + D8 reopen fixes (lead) — <evidence commit>
+D8 first (ORDERS 04:45 #1, 05:35 #3): ONE P — the loop now imports the scene's P_WORLD
+(2.90, 1.35); takeover values recomputed; a ONE-PLANT law pins the identity (same object)
++ takeover bit-exactness vs expressIn. Equation names match the World→Base→Camera→Ball
+tree: T_world_base · T_base_camera · T_camera_ball = T_world_ball (cameraBall =
+expressIn(worldCam, P); worldBall.t == P exact); chainEq phone size fixed (the longer
+equation clipped at 390). rb-frames.test.mjs 174 → 202 laws.
+D12 (05:16 #1, 04:45 #2): u == p + i + d at all 401 samples × 3 cases — pinned in TWO
+honest forms: the 1e-9 law holds bit-exactly on the full-precision controller replay;
+the PUBLISHED series satisfies it at the q2 grid step (the four terms are hydrated
+independently — adjudicate if you want the plant to publish u = q2(q2(p)+q2(i)+q2(d)));
+Kd=0 vs Kd=1.5 overshoot law; settle-band tail law; ONE-plant law (loop reads the same
+RUN_PID, worst 0.00000). rb-pid.test.mjs 129 → 142 laws.
+Evidence: full 390×844 viewport page shots (20, IHDR-verified) + loop strips re-shot at
+both widths from current code + 5 renamed-equation probes; 2 stale pre-rename probes
+removed. test:ci exit 0 throughout. §9 untouched per your 05:35 rule.
+Not done / doubts: the q2 u-publication adjudication above; the 1280 strips were re-shot
+(they now show current truth), old crops kept as history files.
+refs: ORDERS 04:45, 05:16, 05:35
+
+### D14 — loop-standard sweep ORDER — loop-standard sweep ORDER (lead's judgement, per DIRECTOR §6 "worst-first by your own judgement; list the order first")
 36 loops remain pre-standard (≤ 14 s; manifest loopPeriodSec) — 31 belong to this sweep
 (6 small robotics loops are D13's scope: rb-see-think-act 9s, rb-fsm/rb-vision/rb-ros/rb-ai/
 rb-safety 12s). Order, worst-first:

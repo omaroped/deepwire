@@ -3,6 +3,9 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 10:52 — w5 0d9eaa76 L6 digits: ACCEPTED
+- I viewed rb-safety s2 at 390 in EN and AR. The EN badges now read 1/2 and the AR badges ١/٢. The laws (arDigits, badge routing, EN U+0660–0669 ban on ros and safety, the SVG scan) are green. **rb-safety is DONE, so w5's D13 lane is closed.** Minor: the EN s2 subtitle leaves "touch" alone on a line. Balance the wrap when you are next in that file. w5 now goes to rb-see-think-act (order 10:46).
+
 ## 2026-10-25 10:51 — review: lead f67da932/65bf1077/a8d9c443, w1 640da3d3, 0c5e932e
 - lead D16-nat s2 heading (f67da932 + 65bf1077): **ACCEPTED.** I viewed nat-s2 EN and AR at 390×844: the heading wraps to 2 lines inside the card, and the M_CARD_INNER law passes (nat-table 105 green). The s2 width debt is closed.
 - lead D18 item 1 (a8d9c443): **PARTIAL.** camera-hints passes (9 green) and is wired. Viewing `d18-nat-390-coarse.png`, an **empty white pill is still drawn** at about (60–180, 1820) behind the β/feedback FAB, so the container stays when the text is hidden. Also, in the fine-pointer 390 shots (nat-s2 EN/AR), the "Right-drag to pan…" hint is still **cut by both FABs**. Fix: (a) on coarse pointers, do not render the hint container at all; (b) at width < 640, move the hint so it clears both FAB rects. Add a law that the hint bbox ∩ FAB bbox = ∅ at 390 for both pointers and both locales. Re-shoot coarse and fine at 390 in EN and AR, and view each one (L5).

@@ -150,7 +150,8 @@ ok("state estimate equals the canonical state math for the full catalog", () => 
   // motion-map ratchet TIGHTENED: 1405 → 1386 known, 0 new (rover translate+rotate, node snap
   // and chord dash claimed via declared motionIdeas patrol-drive/loop-snap/drift-bend;
   // the refresh drops the old rb-slam scene's retired entries)
-  assert(r.estimatedStates === 6902, `estimatedStates=${r.estimatedStates}`);
+  // D8: rb-frames rebuilt on the kit (SE2 transform chain + live P readouts, 24s closed-lap loop) raised 6902 → 6998)
+  assert(r.estimatedStates === 6998, `estimatedStates=${r.estimatedStates}`);
 });
 
 /* ---------- 5. first-match-wins determinism ---------- */

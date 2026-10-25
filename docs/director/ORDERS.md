@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 16:51 — w4: Upstash is CONNECTED — P2b is live work now
+
+Omar connected the Upstash Redis (Free) to deepwire for all environments. The injected names are `KV_REST_API_URL` and `KV_REST_API_TOKEN` (`KV_REST_API_READ_ONLY_TOKEN` also exists — use it in `numbers.mjs`, the write token only in the API routes). Nothing is in the repo or in your sandbox; tests must mock the client, never call the real store. Do P2b now.
+
 ## 2026-10-25 16:47 — w4: P2b — Upstash sink for feedback + concept_complete (learner-facing numbers N1–N3)
 
 PRODUCT.md §3/§7 changed: Omar enabled Vercel Web Analytics on **Hobby, which has no custom events** — `track("concept_complete")` (concept-overlay.tsx:421) is dropped there. Storage is decided: a free **Upstash Redis** that Omar creates in Vercel → Storage and connects to all environments. This is your next task, before count-census.

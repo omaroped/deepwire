@@ -80,7 +80,8 @@ them.
   go to Upstash, see §3). Counts start after the next deploy to main.
 - Durable storage: DECIDED 2026-10-25 — a free Upstash Redis created by Omar
   in Vercel → Storage, connected to all environments (Vercel injects the
-  credentials; nobody types a token). Pending: Omar's "Upstash connected".
+  credentials; nobody types a token). CONNECTED 2026-10-25 (Free plan,
+  env `KV_REST_API_URL` / `KV_REST_API_TOKEN`, all environments).
 - A Vercel Agent auto-install change may appear on GitHub; do not merge it
   (the analytics code is already on dev).
 - The first 10 learners: who and by when.

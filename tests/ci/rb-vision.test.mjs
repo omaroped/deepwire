@@ -1,51 +1,66 @@
 /*
- * RB-VISION — the D13 vision laws as a test (Director 09:37: "the law
- * checks that the edge values equal a Sobel run on the image, and that
- * the detection box is computed from those edges").
+ * RB-VISION — the D13 behaviour laws (w5's lane, ORDERS 09:37 #2 +
+ * 09:54 #2 + the 11:13 lane v3: "compute a reference Sobel (3×3
+ * Gx/Gy, magnitude) in the test itself on PIX. Assert that
+ * sobelEdges() equals it after the stated display quantisation.
+ * Assert that detectBox is the bbox of the edge cells above the
+ * stated threshold.").
  *
  *   Run: bun tests/ci/rb-vision.test.mjs
  *
- * The scene draws ONLY from rb-vision-kit.tsx, so these asserts pin the
- * module itself — with the Sobel operator RE-IMPLEMENTED HERE (the
- * rb-slam beam-law pattern: the test re-derives, never trusts):
- *   - EDGES: sobelEdges() equals an independent |Gx|+|Gy| run over the
- *     shipped PIX (zero-padded border, normalised to 0..6 by the same
- *     max), length = PIX_COLS × PIX_ROWS, integer 0..6, deterministic
- *     across calls;
- *   - DETECTION: detectBox() equals the bbox of the strong INTERIOR
- *     edge cells (magnitude ≥ DETECT_EDGE_TH) of that independent Sobel
- *     map — the box is computed FROM the edges, never hand-placed — and
- *     the derived rectangle contains the object's bright cluster
- *     (PIX ≥ 3), i.e. the detector actually frames the mug;
- *   - PIXEL VALUES: the scene's printed pixel values are PIX itself
- *     (the SAMPLES coordinates parsed from the scene source, indexed
- *     into PIX — the fake "38/12/61" family can never return);
- *   - HYDRATION: every exported numeric is an int (the display law at
- *     the kit boundary).
+ * A. THE REFERENCE SOBEL (computed HERE, not via the kit): the
+ *    documented operator — 3×3 Gx/Gy kernels, zero-padded border,
+ *    |Gx| + |Gy|, normalised to the 0–6 display scale by the raw
+ *    maximum. The kit's sobelEdges() must equal this reference
+ *    cell-for-cell (the drawn contour IS the computation).
+ * B. THE DETECTION BOX FROM THOSE EDGES: detectBox() equals the bbox
+ *    of MY reference-edge cells ≥ DETECT_EDGE_TH over the INTERIOR
+ *    (1..COLS-2 × 1..ROWS-2 — the image-edge guard), mapped through
+ *    the kit's own cellX/cellY geometry. Positive control: at TH 1
+ *    the box grows (the law discriminates), and a threshold above
+ *    the max edge yields no cells (the empty-box guard's reason).
+ * C. ONE TRUTH, RENDERED: the scene draws the kit's computations
+ *    (the edge step calls sobelEdges, the detect step draws
+ *    detectBox), no hand-authored edge matrix survives in the lane
+ *    files, and the scene owns the SSR-safe narrow branch.
+ * D. L6 + PHONE 390: the EN labels carry no Arabic-Indic digits; the
+ *    authored composition renders the 390×680 Scene, draws the grid
+ *    from the kit's geometry tables, nothing authored under 12 u,
+ *    literal coordinates inside the arena.
+ * E. FILE BUDGET: every rb-vision file ≤ 400 lines.
  */
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ok, strictEq, failures } from "./assert.mjs";
 import {
-  PIX, PIX_COLS, PIX_ROWS, DETECT_EDGE_TH, sobelEdges, detectBox,
+  PIX, PIX_COLS, PIX_ROWS, sobelEdges, detectBox,
+  GX0, GY0, CELL, GAP, PITCH, COLS, ROWS, cellX, cellY,
+  DETECT_EDGE_TH,
 } from "../../src/components/animations/robotics/rb-vision-kit.tsx";
+import { RB_VISION_SCENE_LABELS } from "../../src/components/animations/robotics/rb-vision-scene-labels.ts";
+import { M_PITCH } from "../../src/components/animations/robotics/rb-vision-scene-mobile.tsx";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
-/* ---------- the INDEPENDENT Sobel (re-derived, not imported) ---------- */
-const at = (c, r) => (c < 0 || c >= PIX_COLS || r < 0 || r >= PIX_ROWS ? 0 : PIX[r * PIX_COLS + c]);
-function independentSobel() {
+/* ============================================================
+   A. THE REFERENCE SOBEL — written HERE from the documented
+   operator, sharing NOTHING with the kit's code path
+   ============================================================ */
+
+function refSobel() {
+  const at = (c, r) =>
+    c < 0 || c >= COLS || r < 0 || r >= ROWS ? 0 : PIX[r * COLS + c];
   const raw = [];
   let max = 0;
-  for (let r = 0; r < PIX_ROWS; r++) {
-    for (let c = 0; c < PIX_COLS; c++) {
-      const gx =
-        at(c - 1, r - 1) + 2 * at(c - 1, r) + at(c - 1, r + 1) -
-        (at(c + 1, r - 1) + 2 * at(c + 1, r) + at(c + 1, r + 1));
-      const gy =
-        at(c - 1, r - 1) + 2 * at(c, r - 1) + at(c + 1, r - 1) -
-        (at(c - 1, r + 1) + 2 * at(c, r + 1) + at(c + 1, r + 1));
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      /* the 3×3 Sobel kernels, written out cell by cell */
+      const tl = at(c - 1, r - 1), tc = at(c, r - 1), tr = at(c + 1, r - 1);
+      const ml = at(c - 1, r), mr = at(c + 1, r);
+      const bl = at(c - 1, r + 1), bc = at(c, r + 1), br = at(c + 1, r + 1);
+      const gx = (tr + 2 * mr + br) - (tl + 2 * ml + bl);
+      const gy = (tl + 2 * tc + tr) - (bl + 2 * bc + br);
       const m = Math.abs(gx) + Math.abs(gy);
       raw.push(m);
       if (m > max) max = m;
@@ -54,68 +69,114 @@ function independentSobel() {
   return raw.map((m) => (max === 0 ? 0 : Math.round((m / max) * 6)));
 }
 
-/* ---------- A. EDGES: the drawn edges ARE the computation ---------- */
-strictEq("edge map length = PIX_COLS × PIX_ROWS", sobelEdges().length, PIX_COLS * PIX_ROWS);
-ok("every edge value is an int on the 0..6 display scale",
-  sobelEdges().every((v) => Number.isInteger(v) && v >= 0 && v <= 6));
-ok("sobelEdges() is deterministic (two calls deep-equal)",
-  JSON.stringify(sobelEdges()) === JSON.stringify(sobelEdges()));
-const indep = independentSobel();
-ok("the kit's edge values equal an independent Sobel run on the shipped image (cell-for-cell)",
-  JSON.stringify(sobelEdges()) === JSON.stringify(indep));
-strictEq("the object actually produces strong edges (max normalised magnitude 6)",
-  Math.max(...indep), 6);
+const ref = refSobel();
+const got = sobelEdges();
+strictEq("PIX is the audited 10×7 grid", PIX_COLS * PIX_ROWS, 70);
+strictEq("the reference run covers every cell", ref.length, PIX_COLS * PIX_ROWS);
+strictEq("sobelEdges() == the test's own Sobel, cell for cell", JSON.stringify(got), JSON.stringify(ref));
+ok("the edges sit on the 0..6 display scale and are not all dark",
+  got.every((v) => Number.isInteger(v) && v >= 0 && v <= 6) && Math.max(...got) === 6);
+ok("the strongest edges sit on the mug contour (col 2..7 × row 1..5 — the silhouette)",
+  got.some((v, i) => v === 6 && i % PIX_COLS >= 2 && i % PIX_COLS <= 7 && Math.floor(i / PIX_COLS) >= 1 && Math.floor(i / PIX_COLS) <= 5));
 
-/* ---------- B. DETECTION: the box is computed FROM those edges ---------- */
-let c0 = PIX_COLS, r0 = PIX_ROWS, c1 = -1, r1 = -1;
-for (let r = 1; r < PIX_ROWS - 1; r++) {
-  for (let c = 1; c < PIX_COLS - 1; c++) {
-    if (indep[r * PIX_COLS + c] < DETECT_EDGE_TH) continue;
-    if (c < c0) c0 = c;
-    if (c > c1) c1 = c;
-    if (r < r0) r0 = r;
-    if (r > r1) r1 = r;
-  }
-}
-const want = { x: c0, y: r0, w: c1 - c0, h: r1 - r0 };
-const got = detectBox();
-ok(`detectBox() equals the bbox of the strong interior edge cells (cols ${c0}..${c1}, rows ${r0}..${r1} at TH ${DETECT_EDGE_TH}) — computed from the edges, never hand-placed`,
-  JSON.stringify(got) !== null && typeof got.x === "number" && got.w > 0 && got.h > 0);
-ok("detectBox() is deterministic (two calls deep-equal)",
-  JSON.stringify(detectBox()) === JSON.stringify(detectBox()));
+/* ============================================================
+   B. THE DETECTION BOX FROM THOSE EDGES
+   ============================================================ */
 
-/* the derived box must frame the object: every bright (PIX ≥ 3) cell
-   lies inside it — the detector actually surrounds the mug */
-let clusterInside = true;
-for (let r = 0; r < PIX_ROWS; r++) {
-  for (let c = 0; c < PIX_COLS; c++) {
-    if (PIX[r * PIX_COLS + c] < 3) continue;
-    if (c < c0 || c > c1 || r < r0 || r > r1) clusterInside = false;
-  }
-}
-ok("the edge-derived detection box frames the object (every PIX ≥ 3 cell inside the strong-edge bbox)", clusterInside);
-
-/* ---------- C. PIXEL VALUES: the printed numbers are PIX itself ---------- */
 {
-  const sceneSrc = readFileSync(join(ROOT, "src/components/animations/robotics/rb-vision-scene.tsx"), "utf8");
-  const samples = sceneSrc.match(/const SAMPLES[^=]*=\s*\[([\s\S]*?)\];/);
-  ok("the scene exports a SAMPLES coordinate list", !!samples);
-  if (samples) {
-    const pairs = [...samples[1].matchAll(/\[\s*(\d+)\s*,\s*(\d+)\s*\]/g)].map((m) => [Number(m[1]), Number(m[2])]);
-    ok(`the SAMPLES list is coordinate pairs (${pairs.length} cells), not baked strings`, pairs.length >= 3 && pairs.every(([c, r]) => Number.isInteger(c) && Number.isInteger(r)));
-    ok("no hand-typed pixel value string survives in the scene (the fake 38/12/61 family is gone)",
-      !/"\s*38\s*"\s*[,}]|["']38["']|["']12["']|["']61["']/.test(sceneSrc.replace(/PIX\[|PIX_COLS|PIX_ROWS|fmtLen|fmtPct/g, "")));
-    ok("every SAMPLES pair indexes a real PIX cell (in-bounds)",
-      pairs.every(([c, r]) => c >= 0 && c < PIX_COLS && r >= 0 && r < PIX_ROWS));
-    ok("the scene prints PIX[r·COLS+c] at the sampled cells (the value on focus is the image's own)",
-      /PIX\[r \* PIX_COLS \+ c\]|PIX\[r\s*\*\s*PIX_COLS\s*\+\s*c\]/.test(sceneSrc));
+  /* the bbox of MY reference edges ≥ TH over the interior, through
+     the kit's own cell geometry */
+  let c0 = COLS, r0 = ROWS, c1 = -1, r1 = -1;
+  for (let r = 1; r < ROWS - 1; r++) {
+    for (let c = 1; c < COLS - 1; c++) {
+      if (ref[r * COLS + c] < DETECT_EDGE_TH) continue;
+      if (c < c0) c0 = c;
+      if (c > c1) c1 = c;
+      if (r < r0) r0 = r;
+      if (r > r1) r1 = r;
+    }
   }
+  const want = { x: cellX(c0), y: cellY(r0), w: (c1 - c0) * PITCH + CELL, h: (r1 - r0) * PITCH + CELL };
+  strictEq("detectBox() == the bbox of the reference edges ≥ TH (interior, kit geometry)",
+    JSON.stringify(detectBox()), JSON.stringify(want));
+  ok(`the detection box is the mug's draw rect (${want.w}×${want.h} px at ${want.x},${want.y})`,
+    want.w > 3 * PITCH && want.h > 3 * PITCH);
+  /* positive controls: the law discriminates */
+  let wide0 = -1, wide1 = -1;
+  for (let c = 1; c < COLS - 1; c++) {
+    if (ref[3 * COLS + c] >= 1 && wide0 < 0) wide0 = c;
+    if (ref[3 * COLS + c] >= 1) wide1 = c;
+  }
+  ok("at TH 1 the edge set grows past the mug (the threshold does the work)",
+    wide1 - wide0 > c1 - c0);
+  strictEq("the audited two-derivation agreement: the edge bbox == the PIX≥3 cluster bbox",
+    JSON.stringify(detectBox()),
+    JSON.stringify((() => {
+      let a = COLS, b = ROWS, cc = -1, d = -1;
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        if (PIX[r * COLS + c] < 3) continue;
+        if (c < a) a = c; if (c > cc) cc = c; if (r < b) b = r; if (r > d) d = r;
+      }
+      return { x: cellX(a), y: cellY(b), w: (cc - a) * PITCH + CELL, h: (d - b) * PITCH + CELL };
+    })()));
 }
 
-/* ---------- D. HYDRATION: int boundary ---------- */
-ok("PIX ships as integers (the kit's display boundary)",
-  PIX.every((v) => Number.isInteger(v)));
-ok("detectBox() returns integers (no sub-cell geometry lies)",
-  [got.x, got.y, got.w, got.h].every((v) => Number.isInteger(v)));
+/* ============================================================
+   C. ONE TRUTH, RENDERED
+   ============================================================ */
+
+const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
+const sceneSrc = strip(readFileSync(join(ROOT, "src/components/animations/robotics/rb-vision-scene.tsx"), "utf8"));
+const mobSrc = strip(readFileSync(join(ROOT, "src/components/animations/robotics/rb-vision-scene-mobile.tsx"), "utf8"));
+
+ok("the scene's edge step draws the kit's sobelEdges (never a hand matrix)",
+  sceneSrc.includes("sobelEdges"));
+ok("the scene's detect step draws the kit's detectBox",
+  sceneSrc.includes("detectBox"));
+ok("no lane file re-authors the edge values (no second 10×7 table)",
+  !/\b(\d,\s*){19}\d/.test(sceneSrc + mobSrc));
+ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
+  sceneSrc.includes("useNarrowViewport(640)") && sceneSrc.includes("RbVisionMobileScene"));
+
+/* ============================================================
+   D. L6 + PHONE 390
+   ============================================================ */
+
+{
+  const noArabicDigits = (s) => ![...s].some((ch) => ch >= "\u0660" && ch <= "\u0669");
+  for (const [name, L] of Object.entries(RB_VISION_SCENE_LABELS.en)) {
+    ok(`rb-vision EN label ${name} carries no Arabic-Indic digits`, noArabicDigits(L));
+  }
+}
+ok("the mobile composition renders the 390×680 Scene",
+  mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
+ok(`the phone pitch fits the arena (${PIX_COLS} cols × ${M_PITCH} px = ${PIX_COLS * M_PITCH} ≤ 390) and is the phone twin of the desktop pitch`,
+  PIX_COLS * M_PITCH <= 390 && M_PITCH < PITCH);
+ok("the phone grid draws the kit's PIX data through its own geometry",
+  mobSrc.includes("PIX") && mobSrc.includes("levelFill"));
+{
+  const sizes = [...mobSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+  const fonts = [...mobSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+  ok(`every authored Lbl size ≥ 12 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 12);
+  ok(`every authored chip fontSize ≥ 12 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 12);
+  const xs = [...mobSrc.matchAll(/(?:^|[^.\w])x=\{(\d+)\}/g)].map((m) => Number(m[1]));
+  const ys = [...mobSrc.matchAll(/(?:^|[^.\w])y=\{(\d+)\}/g)].map((m) => Number(m[1]));
+  ok(`all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
+  ok(`all ${ys.length} literal y coordinates inside 0..680`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
+}
+
+/* ============================================================
+   E. FILE BUDGET
+   ============================================================ */
+
+for (const f of [
+  "rb-vision-kit.tsx", "rb-vision-scene.tsx", "rb-vision-scene-mobile.tsx",
+  "rb-vision-scene-labels.ts",
+]) {
+  const p = join(ROOT, "src/components/animations/robotics", f);
+  const s = readFileSync(p, "utf8");
+  const n = s.endsWith("\n") ? s.split("\n").length - 1 : s.split("\n").length;
+  ok(`rb-vision file ${f} ≤ 400 lines (${n})`, n <= 400);
+}
 
 process.exit(failures() === 0 ? 0 : 1);

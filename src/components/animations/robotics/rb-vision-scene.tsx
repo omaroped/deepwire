@@ -30,6 +30,9 @@ import { Scene, Lbl, Chip, Aura, Check, Bearing } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RbVisionLabels } from "./rb-vision-scene-labels";
 
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { RbVisionMobileScene } from "./rb-vision-scene-mobile";
+
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import {
   CELL, EDGE, GCX, GCY, KEYPOINTS, MUG_BODY, MUG_HANDLE_D, PIX, PIX_COLS, PIX_ROWS, sobelEdges,
@@ -60,6 +63,15 @@ function arrowHead(x: number, y: number, angleDeg: number, color: string, s = 9)
 
 export function RbVisionScene({ step, stepT = 0, labels }: GuidedSceneProps<RbVisionLabels>) {
   const L = labels;
+  /* ---------- D13 phone (390): the stacked composition ----------
+     Below 640 px the 960×540 stage fell under the 11-px law; the
+     authored 390 composition (the accepted D8 pattern) takes over.
+     SSR-safe: server and first client render stay desktop, then
+     matchMedia flips (useNarrowViewport). */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return <RbVisionMobileScene step={step} stepT={stepT} labels={L} />;
+  }
   return (
     <Scene title={L.title} dwg="DWG RBT-12 · VISION" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

@@ -170,7 +170,12 @@ ok("state estimate equals the canonical state math for the full catalog", () => 
   // modules; gen-concept-manifest now chases the period through the clock
   // modules' import chain — the D14 extractor fix) raised 7510 → 8246
   // (+736 = the five loops' full-cycle guided states at 24 s))
-  assert(r.estimatedStates === 8246, `estimatedStates=${r.estimatedStates}`);
+  // D14-py batch 2: the remaining eight python loops rebuilt on the same
+  // 24 s standard (conditions, exceptions, files, lists, modules, sets,
+  // types, operators — each with its pure clock module + law test wired
+  // into test:ci) raised 8246 → 9798 (+1552 = the eight full-cycle
+  // guided states at 24 s))
+  assert(r.estimatedStates === 9798, `estimatedStates=${r.estimatedStates}`);
 });
 
 /* ---------- 5. first-match-wins determinism ---------- */

@@ -34,7 +34,7 @@
       "titleEn": "Domain Name System",
       "minutes": 7,
       "difficulty": 1,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "ports",
@@ -48,7 +48,7 @@
       "titleEn": "Ports",
       "minutes": 6,
       "difficulty": 1,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "mac-address",
@@ -76,7 +76,7 @@
       "titleEn": "Packets",
       "minutes": 7,
       "difficulty": 1,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "nat",
@@ -104,7 +104,7 @@
       "titleEn": "Dynamic Host Configuration Protocol",
       "minutes": 8,
       "difficulty": 2,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "osi",
@@ -132,7 +132,7 @@
       "titleEn": "Subnetting",
       "minutes": 10,
       "difficulty": 3,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "router-switch",
@@ -174,7 +174,7 @@
       "titleEn": "HTTP/HTTPS",
       "minutes": 8,
       "difficulty": 2,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "tls",
@@ -202,7 +202,7 @@
       "titleEn": "Firewall",
       "minutes": 7,
       "difficulty": 2,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "vpn",
@@ -454,7 +454,7 @@
       "titleEn": "Types",
       "minutes": 6,
       "difficulty": 1,
-      "loopPeriodSec": 10
+      "loopPeriodSec": 24
     },
     {
       "id": "py-operators",
@@ -468,7 +468,7 @@
       "titleEn": "Operators",
       "minutes": 6,
       "difficulty": 1,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "py-conditions",
@@ -482,7 +482,7 @@
       "titleEn": "Conditions",
       "minutes": 7,
       "difficulty": 1,
-      "loopPeriodSec": 10
+      "loopPeriodSec": 24
     },
     {
       "id": "py-loops",
@@ -524,7 +524,7 @@
       "titleEn": "Lists",
       "minutes": 7,
       "difficulty": 2,
-      "loopPeriodSec": 10
+      "loopPeriodSec": 24
     },
     {
       "id": "py-dicts",
@@ -552,7 +552,7 @@
       "titleEn": "Sets",
       "minutes": 6,
       "difficulty": 2,
-      "loopPeriodSec": 10
+      "loopPeriodSec": 24
     },
     {
       "id": "py-tuples",
@@ -594,7 +594,7 @@
       "titleEn": "Modules",
       "minutes": 7,
       "difficulty": 2,
-      "loopPeriodSec": 10
+      "loopPeriodSec": 24
     },
     {
       "id": "py-files",
@@ -608,7 +608,7 @@
       "titleEn": "Files",
       "minutes": 8,
       "difficulty": 2,
-      "loopPeriodSec": 10
+      "loopPeriodSec": 24
     },
     {
       "id": "py-exceptions",
@@ -622,7 +622,7 @@
       "titleEn": "Exceptions",
       "minutes": 8,
       "difficulty": 3,
-      "loopPeriodSec": 10
+      "loopPeriodSec": 24
     },
     {
       "id": "py-libraries",

@@ -12,3 +12,18 @@ rb-vision-s5-ar-390-full.png — the see → يقرر → يفعل chain stacked
 rb-vision-s5-en-390-full.png — see / decide / act chain, "grab" verdict with a check — matches caption: yes
 
 L9 gate: rb-vision-vt.json — totals clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 (exit 0).
+
+## Round 2 — ORDERS 12:24 (s4 "?" removal) — re-shot 10+10, all 10 opened again
+
+rb-vision-s1-ar-390-full.png — unchanged step, same brightness grid + كائن واحد — matches caption: yes
+rb-vision-s1-en-390-full.png — same, one object / raw numbers — matches caption: yes
+rb-vision-s2-ar-390-full.png — same edge grid + كاشف الحواف — matches caption: yes
+rb-vision-s2-en-390-full.png — same edge grid + edge detector — matches caption: yes
+rb-vision-s3-ar-390-full.png — two frames + match lines (s3 design unchanged) — matches caption: yes
+rb-vision-s3-en-390-full.png — live frame / from model memory + dashed match lines — matches caption: yes
+rb-vision-s4-ar-390-full.png — the stray "؟" is GONE: the ghost box stays a bare dashed box, كوب · 0.94 + bar below — matches caption (a box with a name and a score), no placeholder: yes
+rb-vision-s4-en-390-full.png — the stray "?" is GONE: mug · 0.94 + confidence bar, keep-searching note only — matches caption, no placeholder: yes
+rb-vision-s5-ar-390-full.png — see/يقرر/يفعل chain unchanged — matches caption: yes
+rb-vision-s5-en-390-full.png — see/decide/act chain unchanged — matches caption: yes
+
+L9 gate: rb-vision-vt.json re-run with ALL checks (clip,overlap,occlusion,chrome,textsize,bidi) over --vp 390,360,1440 --lang ar,en --steps 1,2,3,4,5 → checked 30. clip 0 · overlap 0 · occlusion 0 · chrome 0 · bidi 0; textsize 382 findings = the pre-existing sub-12 rendered class at 390/360 (the grid's printed pixel/sobel numerals + caption lines — the D18 pass-A debt class; the shared DWG plate included). No placeholder "?" in any pack (L14 law added to rb-vision.test.mjs).

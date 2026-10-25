@@ -137,6 +137,17 @@ strictEq("the module owns the detector's confidence (0.94, audited)", DETECT_CON
 ok("the confidence is a sane probability", DETECT_CONFIDENCE > 0 && DETECT_CONFIDENCE < 1);
 ok("the phone prints the module's confidence (never a placeholder ?)",
   mobSrc.includes("DETECT_CONFIDENCE") && !mobSrc.includes("${L.confLabel} · ${L.ghostLabel}"));
+ok("the ghost label is gone from the lane files (ORDERS 12:24: no stray ?)",
+  !sceneSrc.includes("ghostLabel") && !mobSrc.includes("ghostLabel"));
+{
+  /* L14 sweep: no rendered label in the pack is a placeholder "?" / "؟" */
+  const PLACEHOLDERS = new Set(["?", "؟"]);
+  for (const lang of ["ar", "en"]) {
+    for (const [name, v] of Object.entries(RB_VISION_SCENE_LABELS[lang])) {
+      ok(`rb-vision ${lang} label ${name} is not a placeholder ?`, !PLACEHOLDERS.has(String(v)));
+    }
+  }
+}
 ok("no lane file re-authors the edge values (no second 10×7 table)",
   !/\b(\d,\s*){19}\d/.test(sceneSrc + mobSrc));
 ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",

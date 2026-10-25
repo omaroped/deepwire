@@ -1,5 +1,5 @@
 {
-  "checked": 1,
+  "checked": 30,
   "vps": [
     390,
     360,
@@ -19,15 +19,240 @@
   "mode": "guided",
   "checks": [
     "clip",
-    "overlap"
+    "overlap",
+    "occlusion",
+    "chrome",
+    "textsize",
+    "bidi"
   ],
   "totals": {
     "clip": 0,
     "overlap": 0,
     "occlusion": 0,
     "chrome": 0,
-    "textsize": 0,
+    "textsize": 382,
     "bidi": 0
   },
-  "findings": []
+  "findings": [
+    {
+      "tag": "rb-vision/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 26,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 27,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 26,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 27,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 27,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 26,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/360/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 26,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/360/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 27,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/360/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/360/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 27,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/360/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 11,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/360/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 27,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/360/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 27,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/360/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/360/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 27,
+        "bidi": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/360/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 11,
+        "bidi": 0
+      }
+    }
+  ]
 }

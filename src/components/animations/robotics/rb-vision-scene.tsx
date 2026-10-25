@@ -270,10 +270,10 @@ function StepDetect({ labels: L, stepT }: { labels: RbVisionLabels; stepT: numbe
         <line x1={300} y1={320} x2={372} y2={320} stroke="var(--ink-3)" strokeWidth={1.4} />
       </motion.g>
 
-      {/* the low-confidence ghost box — searched, then released */}
+      {/* the low-confidence ghost box — searched, then released
+          (no label: the keepSearching note carries the truth) */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0.85, 0.85, 0] }} transition={{ duration: 2.2, times: [0, 0.18, 0.55, 0.85] }}>
         <rect x={288} y={288} width={102} height={108} fill="none" stroke={AMBER} strokeWidth={1.8} strokeDasharray="6 5" />
-        <Lbl x={339} y={272} size={13} weight={700} fill={AMBER}>{L.ghostLabel}</Lbl>
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.3, duration: 0.4 }}>
         <Lbl x={339} y={418} size={12} fill={AMBER}>{L.keepSearching}</Lbl>

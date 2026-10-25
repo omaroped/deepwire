@@ -28,7 +28,6 @@ export interface RbVisionLabels {
   /* step 4 — detect: box, name, confidence */
   detectChip: string;
   confLabel: string;
-  ghostLabel: string;
   keepSearching: string;
   detectNote: string;
   /* step 5 — decide: see → decide → act */
@@ -59,7 +58,6 @@ export const RB_VISION_SCENE_LABELS: Record<"ar" | "en", RbVisionLabels> = {
     matchNote: "الملامح نفسها في إطارين = الشيء نفسه",
     detectChip: "كوب · 0.94",
     confLabel: "درجة الثقة",
-    ghostLabel: "؟",
     keepSearching: "ثقة منخفضة — تابع البحث",
     detectNote: "الصندوق باسمه ودرجته — الأرقام صارت معنى",
     chainSee: "يرى",
@@ -87,7 +85,6 @@ export const RB_VISION_SCENE_LABELS: Record<"ar" | "en", RbVisionLabels> = {
     matchNote: "same features in two frames = the same object",
     detectChip: "mug · 0.94",
     confLabel: "confidence",
-    ghostLabel: "?",
     keepSearching: "low confidence — keep searching",
     detectNote: "a box with a name and a score — the numbers became meaning",
     chainSee: "see",

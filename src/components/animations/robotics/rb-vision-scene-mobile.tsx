@@ -212,7 +212,6 @@ function MDetect({ labels: L }: { labels: RbVisionLabels }) {
         <Lbl x={280} y={M_GY0 + PIX_ROWS * M_PITCH + 54} size={14} weight={800} anchor="end" fill={GREEN}>{`${DETECT_CONFIDENCE.toFixed(2)}`}</Lbl>
         <rect x={110} y={M_GY0 + PIX_ROWS * M_PITCH + 62} width={170} height={10} rx={5} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1} />
         <rect x={112} y={M_GY0 + PIX_ROWS * M_PITCH + 64} width={Math.round(166 * DETECT_CONFIDENCE)} height={6} rx={3} fill={GREEN} />
-        <Lbl x={195} y={M_GY0 + PIX_ROWS * M_PITCH + 90} size={12.5} fill={INK2}>{L.ghostLabel}</Lbl>
       </motion.g>
       <NoteLines text={L.detectNote} y={478} />
     </motion.g>

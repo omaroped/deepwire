@@ -21,7 +21,7 @@
 import { chromium } from "playwright";
 import { mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { MODULES, moduleOfConcept } from "../src/content/modules.ts";
+import { MODULES, moduleOfConcept, courseOfConcept } from "../src/content/modules.ts";
 import { CONTENT_CONCEPT_IDS } from "../src/content/index.ts";
 
 /* ---------- args ---------- */
@@ -233,6 +233,10 @@ function pageChecks(rootSelector) {
   return { scope: rootSelector, clips, overlaps, occlusions, chrome, textsize, bidi };
 }
 
+/* ORDERS 12:12/12:24 — `checked` proves the full config coverage;
+   the URLs are the app's [locale] routes — the retired root-URL +
+   localStorage approach rendered AR on the EN visits (false
+   evidence; the EN runs now verify bidi 0). */
 const TOTALS = { clip: 0, overlap: 0, occlusion: 0, chrome: 0, textsize: 0, bidi: 0 };
 function tally(page) {
   if (CHECKS.includes("clip")) TOTALS.clip += page.clips.length;
@@ -278,16 +282,15 @@ for (const conceptId of CONCEPTS) {
         isMobile: vp <= 500,
       });
       const page = await ctx.newPage();
-      if (lang === "en") {
-        await page.addInitScript(() => {
-          localStorage.setItem("deepwire-lang-v1", JSON.stringify({ state: { lang: "en" }, version: 1 }));
-        });
-      }
       for (const step of MODE === "loop" ? [1] : STEPS) {
+        /* the URL is the source of truth for language (the app's
+           [locale] routes) — the retired root-URL + localStorage
+           approach rendered AR on the EN visits (false evidence) */
+        const COURSE = courseOfConcept(conceptId);
         const url =
           MODE === "loop"
-            ? `${BASE}/?m=${mod.id}&c=${conceptId}&mode=loop`
-            : `${BASE}/?m=${mod.id}&c=${conceptId}&mode=guided&step=${step}`;
+            ? `${BASE}/${lang}/${COURSE}/${conceptId}?mode=loop`
+            : `${BASE}/${lang}/${COURSE}/${conceptId}?step=${step}`;
         await page.goto(url, { waitUntil: "networkidle", timeout: 60_000 });
         await page.waitForTimeout(SLEEP);
         const result = await page.evaluate(pageChecks, '[role="dialog"]');
@@ -308,7 +311,8 @@ await browser.close();
 /* ---------- report + ratchet ---------- */
 /* ORDERS 12:20 (rb-vision): "checked must be 30" — the file must prove
    the FULL config coverage (concepts × vps × langs × steps), so
-   checked counts CONFIGS and the concept ids ride along. */
+   checked counts CONFIGS and the concept ids ride along (the lead's
+   landed convention; w5 keeps the [locale] URL fix — see below). */
 const summary = { checked: CONCEPTS.length * VPS.length * LANGS.length * STEPS.length, concepts: CONCEPTS, vps: VPS, langs: LANGS, steps: STEPS, mode: MODE, checks: CHECKS, totals: TOTALS, findings: findings.map((f) => ({ tag: f.tag, counts: { clip: f.result.clips.length, overlap: f.result.overlaps.length, occlusion: f.result.occlusions.length, chrome: f.result.chrome.length, textsize: f.result.textsize.length, bidi: f.result.bidi.length } })) };
 console.log(JSON.stringify(summary, null, 2));
 

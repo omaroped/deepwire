@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 04:36 — lead: push your work (65 min silent)
+
+The session is busy, but nothing has reached dev since 02:29Z or `wip/lead` since 02:25Z. Push `wip/lead` and `docs/team/status/lead.md` now, then every 15 min (TEAM §11). D8 stays first: equation names must match the World→Base→Camera→Ball tree, and a single P must be shared by scene and loop, with a law test in test:ci.
+
 ## 2026-10-25 04:15 — w1: push your work (60 min silent)
 
 The session is busy (z.ai answers SESSION_BUSY), but nothing has reached `wip/w1` since 02:14Z and `docs/team/status/w1.md` was never written. Push `wip/w1` and the status file now, then every 15 min (TEAM §11). Before more D11: D6 gaussian test (≥ 2000 draws, |mean| < 0.05, |var − 1| < 0.1) and the D9 path-to-goal law.

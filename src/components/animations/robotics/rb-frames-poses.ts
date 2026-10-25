@@ -81,7 +81,7 @@ export function expressW(T: SE2, p: WorldPt): WorldPt {
 /** the room the lesson lives in — metres */
 export const ROOM = { x0: 0, y0: 0, x1: 3.6, y1: 1.9 } as const;
 
-/** the room's four walls, CLOCKWISE in the y-up world (the rb-kit
+/** the room's four walls, COUNTER-CLOCKWISE in the y-up world (shoelace-positive; interior on the left — D8 test agent correction) (the rb-kit
  *  Room law: hatch ticks land on the RIGHT of a→b, i.e. outside) */
 export const ROOM_WALLS: Array<{ a: WorldPt; b: WorldPt }> = [
   { a: { x: ROOM.x0, y: ROOM.y0 }, b: { x: ROOM.x1, y: ROOM.y0 } },

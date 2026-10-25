@@ -1,0 +1,650 @@
+/*
+ * RB-FRAMES — the D8 rebuild laws as a test (Director §5 rb-frames
+ * rebuild + R4/R5, the accepted D5 pattern: one clock per loop,
+ * geometry laws pinned in CI, labels bilingual-hygienic).
+ *
+ *   Run: bun tests/ci/rb-frames.test.mjs   (bun imports TS natively)
+ *
+ * One rover — tool mount T_BASE_TOOL (0.10, −0.13, +38°) and camera
+ * mast T_BASE_CAMERA (0.18, +0.10, 0°) — two truth surfaces:
+ *
+ *   A. GUIDED SCENE (rb-frames-poses.ts): the SE2 algebra is pinned
+ *      against an INDEPENDENT hand recomputation (own naive
+ *      compose/inverse, no shared code, no rounding) — identity,
+ *      associativity, the expressIn ∘ compose round trip over the
+ *      room corners + P, the CHAIN law (worldTool/worldCam == hand
+ *      compose of the published base with the mounts; baseCam ==
+ *      bolt + live pan), pInWorld frozen exactly, pInCam/pInBase ==
+ *      hand inverses of the PUBLISHED frames; room/walls/paths/
+ *      bounds geometry; the shared rb-kit surface (makeView y-flip,
+ *      fitView derivation, fmtLen/fmtAngle U+2212 law, FRAME_COLORS
+ *      tokens).
+ *   B. AMBIENT LOOP (rb-frames-loop-samples.ts): the CLOSED lap —
+ *      position seam exact on the 2-dec px grid, heading exactly one
+ *      full +2π unwrapped turn; the SMIL strings ARE the screen
+ *      mapping f2(BX + x·95, BY − y·95) and the y-down sign law
+ *      (ROT == f2(−th), CROT == f2(+th)); ROVER_PX/CAM_PX re-derive
+ *      from the world compose inside 0.05 px; the four riding-chip
+ *      takeovers are honest keyed recomputations of expressIn(base
+ *      at the takeover keyTime, P) while the world chip's P never
+ *      moves (grepped in the loop tsx, the DUR-lockstep pattern);
+ *      the documented fill metric (285 px = 59.4 % ≥ 55 % of the
+ *      480 px stage).
+ *   C. LABELS: rb-frames-scene-labels.ts + rb-frames-loop-texts.ts —
+ *      no ASCII hyphen-minus before a digit in any string literal
+ *      (measured: zero hyphen glyphs of ANY kind); ar/en key trees
+ *      mirror; the Latin math tokens (chainEq, R · t) are
+ *      language-neutral; each tree knows its own language.
+ *
+ * Measured floors (worst deviations at writing time):
+ *   - chain recomposition vs the hand SE2: worst 0.0050 m/axis (the
+ *     q2 hydration floor itself; a wrong frame misses by O(0.1 m));
+ *   - expressIn → hand-inverse round trip worst 0.0066 m (floor
+ *     0.01 = one q2 rounding carried through the rotation);
+ *   - module expressW ∘ expressIn worst 0.0100 m (honest two-rounding
+ *     floor 0.0121; expressIn ∘ expressW measured 0);
+ *   - associativity of the FULL chain (base · tool · camera) worst
+ *     0.0100 m/axis = one q2 grid step: the two association paths q2
+ *     their INTERMEDIATES independently, so 1e-9 is unreachable once
+ *     compose quantizes (the mount-only triple is exact at 1e-9) —
+ *     the grid law is the meaningful truth, see the header note;
+ *   - pInCam/pInBase vs hand inverses of the PUBLISHED frames: worst
+ *     0.0049 m (one q2 rounding, floor 0.0051);
+ *   - screen truth: ROVER_PX worst 0.0000 px, CAM_PX worst 0.0048 px
+ *     (floor 0.05 px);
+ *   - riding-chip takeovers vs hand expressIn: worst 0.0000027 m;
+ *   - lap seam: one full +2π turn measured 6.283188 rad (the 6-dec
+ *     unwrap accumulation drifts 2.7e-6 from 2π; floor 1e-3).
+ */
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { ok, strictEq, failures } from "./assert.mjs";
+import {
+  fitView, makeView, q2, fmtLen, fmtAngle,
+} from "../../src/components/animations/robotics/rb-kit/units.ts";
+import { FRAME_COLORS } from "../../src/components/animations/robotics/rb-kit/frames.tsx";
+import {
+  DEG, rad, compose, expressIn, expressW, ROOM, ROOM_WALLS, P_WORLD,
+  PATH_A, PATH_B, HEADING, DRIVE_PATH, WORLD_BOUNDS, T_BASE_TOOL,
+  T_BASE_CAMERA, MAST_LEN, PAN_REST, PAN_FROM, PAN_TO, panAt, baseAt,
+  chainFrom, chainAt, pInWorld, pInCam, pInBase,
+} from "../../src/components/animations/robotics/rb-frames-poses.ts";
+import {
+  DUR, BX, BY, PX_PER_M, KT_LIST, N, KT, X_M, Y_M, TH_RAD, SEAM_TURN,
+  POS, ROT, CROT, ROVER_PX, CAM_LOCAL, CAM_PX, BASE_POSE, P_IN_BASE,
+  CHIP_TAKEOVER, CHIP_KEYS, P_IN_BASE_CHIP, CAPS, P_PX, START_PX,
+  LAP, LAP_RX, LAP_RY, LAP_D, ROOM_PX, STAGE_W, PATH_SPAN_PX,
+  P_WORLD as LOOP_P, CAM_MOUNT, ROOM as LOOP_ROOM,
+  expressIn as loopExpressIn,
+} from "../../src/components/animations/ambient/robotics/rb-frames-loop-samples.ts";
+import { RB_FRAMES_SCENE_LABELS } from "../../src/components/animations/robotics/rb-frames-scene-labels.ts";
+import {
+  RB_FRAMES_LOOP_TEXTS, RB_FRAMES_LOOP_LABELS,
+} from "../../src/components/animations/ambient/robotics/rb-frames-loop-texts.ts";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const near = (a, b, eps) => Math.abs(a - b) <= eps;
+const f2 = (n) => n.toFixed(2);
+/* assertion counter for the closing "N assertions green" line */
+let total = 0;
+const law = (name, cond) => { total++; return ok(name, cond); };
+const lawEq = (name, got, want) => { total++; return strictEq(name, got, want); };
+
+/* the INDEPENDENT degree boundary — the poses module's rad() is
+   deliberately NOT used for expected values */
+const RAD = (d) => (d * Math.PI) / 180;
+
+/* the q2 hydration floor: every trig-derived coordinate/angle carries
+   2 decimals, so an independent recomputation may differ by 0.005 per
+   component (a wrong frame or axis misses by O(0.1 m) — twentyfold
+   beyond this floor) */
+const Q2_M = 0.005;
+/* one q2 rounding carried through a rotation/inverse readout: the
+   published frame is used as-is, only the readout is quantized */
+const Q2_READ = 0.0051;
+/* two independent q2 roundings (a quantized intermediate feeds a
+   second trig product that is quantized again): 0.005·√2 + 0.005 */
+const Q2_TWO = 0.0121;
+
+/* naive exact-trig SE2 toolkit — no shared code, no rounding anywhere:
+   the rb-frames algebra rebuilt from scratch (the rb-kit D2 pattern).
+   compose: t = t_a + R(th_a)·t_b, th = th_a + th_b (y-up, CCW).
+   inverse read: p' = R(th)ᵀ·(p − t) — what a coordinate chip shows. */
+function handCompose(a, b) {
+  const c = Math.cos(a.th);
+  const s = Math.sin(a.th);
+  return {
+    x: a.x + b.x * c - b.y * s,
+    y: a.y + b.x * s + b.y * c,
+    th: a.th + b.th,
+  };
+}
+function handInv(T, p) {
+  const dx = p.x - T.x;
+  const dy = p.y - T.y;
+  const c = Math.cos(T.th);
+  const s = Math.sin(T.th);
+  return { x: dx * c + dy * s, y: -dx * s + dy * c };
+}
+
+/* the ~9 chain samples across the scene's step plan: drive start /
+   mid / end, the tree-diagram hold at B, and the rotate step's pan */
+const CHAIN_SAMPLES = [
+  [0, 0], [0, 0.35], [0, 1], [1, 0.5], [2, 0.4],
+  [3, 0], [3, 0.4], [3, 0.75], [3, 1],
+];
+
+/* ============================================================
+   A. POSES MODULE — the guided scene truth
+   ============================================================ */
+
+/* ---------- the shared rb-kit surface the scene renders with ---------- */
+lawEq("DEG is the single deg↔rad boundary: 180/π", DEG, 180 / Math.PI);
+for (const d of [12, 15, 38, 55, 90]) {
+  lawEq(`rad(${d}) == q2(d/DEG) — the hydration law starts at the authoring`, rad(d), q2(RAD(d)));
+}
+lawEq("FRAME_COLORS is the ONE frame code (R5): world amber · base robotics · tool red/green · camera violet",
+  JSON.stringify(FRAME_COLORS),
+  JSON.stringify({
+    world: "var(--net-amber)",
+    base: "var(--mod-robotics)",
+    tool: "var(--danger)",
+    toolY: "var(--net-green)",
+    camera: "var(--net-violet)",
+  }));
+const kitView = makeView({ x: BX, y: BY }, PX_PER_M);
+law("makeView's toScreen IS the documented y-flip affine (origin + x·s, origin − y·s) to the q2 px floor on 4 probes",
+  [{ x: 0, y: 0 }, LOOP_P, { x: LOOP_ROOM.x1, y: LOOP_ROOM.y1 }, { x: 1.8, y: 0.92 }].every((p) => {
+    const s = kitView.toScreen(p);
+    return Math.abs(s.x - (BX + p.x * PX_PER_M)) <= Q2_M + 1e-9
+      && Math.abs(s.y - (BY - p.y * PX_PER_M)) <= Q2_M + 1e-9;
+  }));
+law("makeView round-trips: toWorld(toScreen(p)) == p within 0.01 m on the same probes",
+  [{ x: 0, y: 0 }, LOOP_P, { x: LOOP_ROOM.x1, y: LOOP_ROOM.y1 }, { x: 1.8, y: 0.92 }].every((p) => {
+    const w = kitView.toWorld(kitView.toScreen(p));
+    return Math.abs(w.x - p.x) <= 0.01 && Math.abs(w.y - p.y) <= 0.01;
+  }));
+const rebuiltFit = fitView(WORLD_BOUNDS, 960, 356, 28);
+const fitScale = q2(Math.min(
+  (960 - 2 * 28) / (WORLD_BOUNDS.maxX - WORLD_BOUNDS.minX),
+  (356 - 2 * 28) / (WORLD_BOUNDS.maxY - WORLD_BOUNDS.minY),
+));
+lawEq("fitView scale is the largest px/m fitting the bounds with the pad (D2b: exact hand arithmetic)",
+  rebuiltFit.pxPerM, fitScale);
+lawEq("fitView origin lands the bounds centre at the cell centre (exact hand arithmetic)",
+  JSON.stringify(rebuiltFit.origin),
+  JSON.stringify({
+    x: q2(480 - ((WORLD_BOUNDS.minX + WORLD_BOUNDS.maxX) / 2) * fitScale),
+    y: q2(178 + ((WORLD_BOUNDS.minY + WORLD_BOUNDS.maxY) / 2) * fitScale),
+  }));
+lawEq("fmtLen renders sub-metre lengths in centimetres (en): the mast run reads 21 cm", fmtLen(MAST_LEN, "en"), "21 cm");
+lawEq("fmtLen in AR: Arabic-Indic digits + the Arabic unit word", fmtLen(MAST_LEN, "ar"), "\u0662\u0661 \u0633\u0645");
+const MINUS = String.fromCharCode(0x2212);
+lawEq("fmtAngle renders U+2212 for negatives, never an ASCII hyphen: fmtAngle(−0.5) == −29°", fmtAngle(-0.5, "en"), `${MINUS}29\u00B0`);
+lawEq("the negative readout in AR: U+2212 + Arabic-Indic digits", fmtAngle(-0.5, "ar"), `${MINUS}\u0662\u0669\u00B0`);
+
+/* ---------- the mounts: frame geometry bolted ON the rover ---------- */
+lawEq("T_BASE_TOOL translation == (0.10, −0.13) m exactly (the chassis front-right bracket)",
+  JSON.stringify({ x: T_BASE_TOOL.x, y: T_BASE_TOOL.y }), JSON.stringify({ x: 0.1, y: -0.13 }));
+law(`T_BASE_TOOL yaw == +38° within the q2 floor (measured ${T_BASE_TOOL.th})`,
+  near(T_BASE_TOOL.th, RAD(38), Q2_M));
+lawEq("T_BASE_CAMERA == (0.18, +0.10, 0) exactly (the front-left mast; mount yaw zero — the PAN is the live yaw)",
+  JSON.stringify(T_BASE_CAMERA), JSON.stringify({ x: 0.18, y: 0.1, th: 0 }));
+lawEq("MAST_LEN == 0.21 m (the q2'd |t| of the camera mount)", MAST_LEN, 0.21);
+law(`MAST_LEN == |t(T_BASE_CAMERA)| within the q2 floor (measured ${MAST_LEN})`,
+  near(MAST_LEN, Math.hypot(T_BASE_CAMERA.x, T_BASE_CAMERA.y), Q2_M));
+law(`PAN_REST == 12° within the q2 floor (measured ${PAN_REST})`, near(PAN_REST, RAD(12), Q2_M));
+law(`PAN_FROM == 15° within the q2 floor (measured ${PAN_FROM})`, near(PAN_FROM, RAD(15), Q2_M));
+law(`PAN_TO == 55° within the q2 floor (measured ${PAN_TO})`, near(PAN_TO, RAD(55), Q2_M));
+law("the pan story orders: REST (12°) < FROM (15°) < TO (55°) — the rotate step sweeps 40° across P's bearing",
+  PAN_REST < PAN_FROM && PAN_FROM < PAN_TO);
+law(`HEADING == the drive line's direction atan2(B−A) within the q2 floor (measured ${HEADING})`,
+  near(HEADING, Math.atan2(PATH_B.y - PATH_A.y, PATH_B.x - PATH_A.x), Q2_M));
+law("every authored metre is finite (mounts, P, path ends, drive, mast)",
+  [T_BASE_TOOL.x, T_BASE_TOOL.y, T_BASE_TOOL.th, T_BASE_CAMERA.x, T_BASE_CAMERA.y,
+    MAST_LEN, P_WORLD.x, P_WORLD.y, PATH_A.x, PATH_A.y, PATH_B.x, PATH_B.y,
+    ...DRIVE_PATH.map((p) => p.x), ...DRIVE_PATH.map((p) => p.y)].every(Number.isFinite));
+
+/* ---------- SE2 algebra (the chaining equation's rules) ---------- */
+const ID = { x: 0, y: 0, th: 0 };
+let worstIdL = 0;
+let worstIdR = 0;
+for (const T of [T_BASE_TOOL, T_BASE_CAMERA, baseAt(0, 0.3), baseAt(3, 0.9)]) {
+  const l = compose(T, ID);
+  const r = compose(ID, T);
+  worstIdL = Math.max(worstIdL, Math.abs(l.x - T.x), Math.abs(l.y - T.y), Math.abs(l.th - T.th));
+  worstIdR = Math.max(worstIdR, Math.abs(r.x - T.x), Math.abs(r.y - T.y), Math.abs(r.th - T.th));
+}
+law(`compose identity (right): compose(T, I) == T within 1e-9 on 4 authored frames (worst ${worstIdL.toExponential(1)})`,
+  worstIdL <= 1e-9);
+law(`compose identity (left): compose(I, T) == T within 1e-9 (worst ${worstIdR.toExponential(1)})`,
+  worstIdR <= 1e-9);
+const mountAssocL = compose(compose(T_BASE_TOOL, T_BASE_CAMERA), T_BASE_TOOL);
+const mountAssocR = compose(T_BASE_TOOL, compose(T_BASE_CAMERA, T_BASE_TOOL));
+law("associativity is EXACT on the mount triple (tool·camera·tool, both associations, ≤ 1e-9)",
+  Math.max(
+    Math.abs(mountAssocL.x - mountAssocR.x),
+    Math.abs(mountAssocL.y - mountAssocR.y),
+    Math.abs(mountAssocL.th - mountAssocR.th),
+  ) <= 1e-9);
+let worstAssoc = 0;
+for (const [s, t] of CHAIN_SAMPLES) {
+  const a = baseAt(s, t);
+  const l = compose(compose(a, T_BASE_TOOL), T_BASE_CAMERA);
+  const r = compose(a, compose(T_BASE_TOOL, T_BASE_CAMERA));
+  worstAssoc = Math.max(worstAssoc, Math.abs(l.x - r.x), Math.abs(l.y - r.y), Math.abs(l.th - r.th));
+}
+law(`associativity of the FULL chain (base·tool·camera) holds on the q2 grid: worst ${worstAssoc.toFixed(5)} ≤ 0.01 m/axis`
+  + " (each association path q2-rounds its intermediate once; 1e-9 is unreachable with the hydration law — header note)",
+  worstAssoc <= 0.01 + 1e-9);
+
+/* ---------- expressIn ∘ compose round trip ---------- */
+const TRIP_POINTS = [
+  P_WORLD, { x: ROOM.x0, y: ROOM.y0 }, { x: ROOM.x1, y: ROOM.y0 },
+  { x: ROOM.x1, y: ROOM.y1 }, { x: ROOM.x0, y: ROOM.y1 },
+  PATH_A, PATH_B, { x: 1.8, y: 0.95 }, { x: 1.8, y: 1.4 },
+];
+const TRIP_NAMES = ["P", "corner (0, 0)", "corner (3.6, 0)", "corner (3.6, 1.9)", "corner (0, 1.9)",
+  "PATH_A", "PATH_B", "room centre", "mid-room"];
+const tripFrame1 = compose(baseAt(1, 0.5), T_BASE_TOOL);
+let worstTrip1 = 0;
+TRIP_POINTS.forEach((p, i) => {
+  const back = handCompose({ x: tripFrame1.x, y: tripFrame1.y, th: tripFrame1.th }, expressIn(tripFrame1, p));
+  const d = Math.max(Math.abs(back.x - p.x), Math.abs(back.y - p.y));
+  worstTrip1 = Math.max(worstTrip1, d);
+  law(`round trip ${TRIP_NAMES[i]}: expressIn(compose(base, T_BASE_TOOL), p) → hand inverse → p within 0.01 m (worst ${d.toFixed(5)})`,
+    d <= 0.01);
+});
+const chainMid = chainAt(3, 0.6);
+const tripFrame2 = compose(chainMid.worldBase, chainMid.baseCam);
+let worstTrip2 = 0;
+for (const p of TRIP_POINTS) {
+  const back = handCompose({ x: tripFrame2.x, y: tripFrame2.y, th: tripFrame2.th }, expressIn(tripFrame2, p));
+  worstTrip2 = Math.max(worstTrip2, Math.abs(back.x - p.x), Math.abs(back.y - p.y));
+}
+law(`round trip through the PANNED camera (base ∘ baseCam, step 3 @ t=0.6): hand inverse worst ${worstTrip2.toFixed(5)} m over the 9 points (≤ 0.01)`,
+  worstTrip2 <= 0.01);
+let worstFw = 0;
+let worstBk = 0;
+for (const T of [tripFrame1, tripFrame2]) {
+  for (const p of TRIP_POINTS) {
+    const q = expressIn(T, p);
+    const fw = expressW(T, q);
+    worstFw = Math.max(worstFw, Math.abs(fw.x - p.x), Math.abs(fw.y - p.y));
+    const bk = expressIn(T, expressW(T, q));
+    worstBk = Math.max(worstBk, Math.abs(bk.x - q.x), Math.abs(bk.y - q.y));
+  }
+}
+law(`expressW ∘ expressIn == identity on both composed frames (worst ${worstFw.toFixed(5)} m ≤ ${Q2_TWO} = the two-q2-rounding floor)`,
+  worstFw <= Q2_TWO + 1e-9);
+law(`expressIn ∘ expressW == identity on both composed frames (worst ${worstBk.toFixed(5)} m ≤ ${Q2_TWO})`,
+  worstBk <= Q2_TWO + 1e-9);
+const mirrorProbes = [
+  [BASE_POSE[0], LOOP_P], [BASE_POSE[8], LOOP_P], [BASE_POSE[12], LOOP_P],
+  [{ x: 0.5, y: 0.5, th: 0.66 }, { x: 1, y: 1 }],
+  [chainMid.worldCam, P_WORLD],
+];
+law("the loop's expressIn is the poses expressIn verbatim (the mirrored inverse read) on 5 probes",
+  mirrorProbes.every(([T, p]) => {
+    const a = loopExpressIn(T, p);
+    const b = expressIn(T, p);
+    return a.x === b.x && a.y === b.y;
+  }));
+
+/* ---------- the world: room, walls, paths, bounds ---------- */
+lawEq("the room is 3.6 × 1.9 m at the origin (metres, y-up)",
+  JSON.stringify(ROOM), JSON.stringify({ x0: 0, y0: 0, x1: 3.6, y1: 1.9 }));
+law("ROOM_WALLS form a closed 4-wall chain: each wall ends where the next begins, back to the first corner",
+  ROOM_WALLS.length === 4
+  && ROOM_WALLS.every((w, i) => {
+    const nx = ROOM_WALLS[(i + 1) % 4];
+    return w.b.x === nx.a.x && w.b.y === nx.a.y;
+  }));
+law("the hatch law: the room centre is strictly on the LEFT of every wall a→b (hatch ticks land on the RIGHT = outside)",
+  ROOM_WALLS.every((w) => {
+    const cross = (w.b.x - w.a.x) * ((ROOM.y0 + ROOM.y1) / 2 - w.a.y)
+      - (w.b.y - w.a.y) * ((ROOM.x0 + ROOM.x1) / 2 - w.a.x);
+    return cross > 0;
+  }));
+law(`P_WORLD (${P_WORLD.x}, ${P_WORLD.y}) sits strictly inside the room (the ONE point never leaves)`,
+  P_WORLD.x > ROOM.x0 && P_WORLD.x < ROOM.x1 && P_WORLD.y > ROOM.y0 && P_WORLD.y < ROOM.y1);
+law("PATH_A and PATH_B sit strictly inside the room",
+  [PATH_A, PATH_B].every((p) => p.x > ROOM.x0 && p.x < ROOM.x1 && p.y > ROOM.y0 && p.y < ROOM.y1));
+lawEq("DRIVE_PATH samples the drive line at 25 world-metre points", DRIVE_PATH.length, 25);
+lawEq("DRIVE_PATH lands exactly on its anchors: [0] == PATH_A, [24] == PATH_B",
+  JSON.stringify([DRIVE_PATH[0], DRIVE_PATH[24]]), JSON.stringify([PATH_A, PATH_B]));
+let worstDrive = 0;
+for (let i = 0; i < DRIVE_PATH.length; i++) {
+  const t = i / 24;
+  worstDrive = Math.max(
+    worstDrive,
+    Math.abs(DRIVE_PATH[i].x - q2(PATH_A.x + (PATH_B.x - PATH_A.x) * t)),
+    Math.abs(DRIVE_PATH[i].y - q2(PATH_A.y + (PATH_B.y - PATH_A.y) * t)),
+  );
+}
+law(`every DRIVE_PATH waypoint == the A→B lerp within the q2 floor (worst ${worstDrive.toFixed(5)} m)`,
+  worstDrive <= Q2_M + 1e-9);
+law("every DRIVE_PATH waypoint sits strictly inside the room",
+  DRIVE_PATH.every((p) => p.x > ROOM.x0 && p.x < ROOM.x1 && p.y > ROOM.y0 && p.y < ROOM.y1));
+lawEq("WORLD_BOUNDS == the room + the documented label margins (0.25 m sides, 0.35 m above — the equation band)",
+  JSON.stringify(WORLD_BOUNDS),
+  JSON.stringify({ minX: ROOM.x0 - 0.25, minY: ROOM.y0 - 0.25, maxX: ROOM.x1 + 0.25, maxY: ROOM.y1 + 0.35 }));
+law("WORLD_BOUNDS contains the room, the whole drive and P (the ONE fit sees the whole lesson)",
+  WORLD_BOUNDS.minX <= ROOM.x0 && WORLD_BOUNDS.minY <= ROOM.y0
+  && WORLD_BOUNDS.maxX >= ROOM.x1 && WORLD_BOUNDS.maxY >= ROOM.y1
+  && DRIVE_PATH.every((p) => p.x >= WORLD_BOUNDS.minX && p.x <= WORLD_BOUNDS.maxX
+    && p.y >= WORLD_BOUNDS.minY && p.y <= WORLD_BOUNDS.maxY)
+  && P_WORLD.x >= WORLD_BOUNDS.minX && P_WORLD.x <= WORLD_BOUNDS.maxX
+  && P_WORLD.y >= WORLD_BOUNDS.minY && P_WORLD.y <= WORLD_BOUNDS.maxY);
+
+/* ---------- the CHAIN law: compose the mounts, invert for the readouts ---------- */
+let worstToolChain = 0;
+let worstCamChain = 0;
+let worstInvChain = 0;
+for (const [s, t] of CHAIN_SAMPLES) {
+  const ch = chainAt(s, t);
+  const pan = panAt(s, t);
+  const tool = handCompose(ch.worldBase, T_BASE_TOOL);
+  const dT = Math.max(
+    Math.abs(tool.x - ch.worldTool.x),
+    Math.abs(tool.y - ch.worldTool.y),
+    Math.abs(tool.th - ch.worldTool.th),
+  );
+  worstToolChain = Math.max(worstToolChain, dT);
+  law(`chain [step ${s} @ t=${t}]: worldTool == hand compose(worldBase, T_BASE_TOOL) within the q2 floor (worst ${dT.toFixed(5)})`,
+    dT <= Q2_M + 1e-9);
+  law(`chain [step ${s} @ t=${t}]: baseCam == the bolted mount + the live pan (t == (0.18, 0.10) exactly, th == q2(0 + pan))`,
+    ch.baseCam.x === T_BASE_CAMERA.x && ch.baseCam.y === T_BASE_CAMERA.y
+    && Math.abs(ch.baseCam.th - (T_BASE_CAMERA.th + pan)) <= 1e-9);
+  const cam = handCompose(ch.worldBase, { x: T_BASE_CAMERA.x, y: T_BASE_CAMERA.y, th: T_BASE_CAMERA.th + pan });
+  const dC = Math.max(
+    Math.abs(cam.x - ch.worldCam.x),
+    Math.abs(cam.y - ch.worldCam.y),
+    Math.abs(cam.th - ch.worldCam.th),
+  );
+  worstCamChain = Math.max(worstCamChain, dC);
+  law(`chain [step ${s} @ t=${t}]: worldCam == hand compose(worldBase, T_BASE_CAMERA + pan) within the q2 floor (worst ${dC.toFixed(5)})`,
+    dC <= Q2_M + 1e-9);
+  const mine = handInv(ch.worldCam, P_WORLD);
+  const pc = pInCam(s, t);
+  const dP = Math.max(Math.abs(mine.x - pc.x), Math.abs(mine.y - pc.y));
+  worstInvChain = Math.max(worstInvChain, dP);
+  law(`chain [step ${s} @ t=${t}]: pInCam == hand inverse of the PUBLISHED worldCam at P within one q2 rounding (worst ${dP.toFixed(5)})`,
+    dP <= Q2_READ);
+}
+law(`CHAIN recomposition worst axis over all 9 samples: tool ${worstToolChain.toFixed(5)}, cam ${worstCamChain.toFixed(5)}, `
+  + `pInCam ${worstInvChain.toFixed(5)} (≤ ${Q2_M} / ${Q2_READ} — the drawn chain IS the algebra)`,
+  worstToolChain <= Q2_M + 1e-9 && worstCamChain <= Q2_M + 1e-9 && worstInvChain <= Q2_READ);
+law("pInWorld(step, stepT) == P_WORLD EXACTLY at every sampled moment (the world readout never moves — that is the lesson)",
+  CHAIN_SAMPLES.every(([s, t]) => pInWorld(s, t).x === P_WORLD.x && pInWorld(s, t).y === P_WORLD.y));
+let worstPBase = 0;
+for (const [s, t] of CHAIN_SAMPLES) {
+  const mine = handInv(chainAt(s, t).worldBase, P_WORLD);
+  const pb = pInBase(s, t);
+  worstPBase = Math.max(worstPBase, Math.abs(mine.x - pb.x), Math.abs(mine.y - pb.y));
+}
+law(`pInBase == hand inverse of the PUBLISHED worldBase within one q2 rounding (worst ${worstPBase.toFixed(5)} ≤ ${Q2_READ})`,
+  worstPBase <= Q2_READ);
+const parked = chainFrom(baseAt(2, 0.5), 0);
+law("pan 0 ⇒ baseCam IS T_BASE_CAMERA exactly (at rest the mount yaw is the whole story)",
+  parked.baseCam.x === T_BASE_CAMERA.x && parked.baseCam.y === T_BASE_CAMERA.y
+  && parked.baseCam.th === T_BASE_CAMERA.th);
+const parkedCam = handCompose(parked.worldBase, T_BASE_CAMERA);
+law("pan 0 ⇒ worldCam == compose(worldBase, T_BASE_CAMERA) recomputed within the q2 floor",
+  Math.max(
+    Math.abs(parkedCam.x - parked.worldCam.x),
+    Math.abs(parkedCam.y - parked.worldCam.y),
+    Math.abs(parkedCam.th - parked.worldCam.th),
+  ) <= Q2_M + 1e-9);
+
+/* ---------- the heading/pan bounds ---------- */
+let headGrid = true;
+for (let s = 0; s <= 4; s++) {
+  for (let k = 0; k <= 10; k++) {
+    const b = baseAt(s, k / 10);
+    if (!Number.isFinite(b.th) || b.th !== HEADING) headGrid = false;
+  }
+}
+law("every baseAt heading over the full step×stepT grid is finite and == HEADING (the base TRANSLATES along the line; the rotation story belongs to the pan)",
+  headGrid);
+let panRange = true;
+for (let s = 0; s <= 3; s++) {
+  for (let k = 0; k <= 10; k++) {
+    const p = panAt(s, k / 10);
+    if (!Number.isFinite(p) || p < 0 || p > 2 * Math.PI) panRange = false;
+  }
+}
+law("every pan angle over the step×stepT grid is finite and inside [0, 2π]", panRange);
+let panPlan = true;
+for (let k = 0; k <= 10; k++) {
+  const p = panAt(3, k / 10);
+  if (p < PAN_FROM - 1e-12 || p > PAN_TO + 1e-12) panPlan = false;
+  if (k > 0 && p < panAt(3, (k - 1) / 10) - 1e-12) panPlan = false;
+}
+for (const s of [0, 1, 2, 4]) {
+  for (let k = 0; k <= 10; k++) if (panAt(s, k / 10) !== PAN_REST) panPlan = false;
+}
+law("the pan plan: steps ≠ 3 hold PAN_REST; the rotate step sweeps PAN_FROM → PAN_TO monotonically (the 40° beat)",
+  panPlan);
+
+/* ============================================================
+   B. LOOP SAMPLES — the ambient truth (the closed lap)
+   ============================================================ */
+
+/* ---------- the clock ---------- */
+lawEq("DUR = 24 s (three 8 s beats, inside the 20–40 s rhythm)", DUR, 24);
+const loopTsx = readFileSync(join(HERE, "../../src/components/animations/ambient/robotics/rb-frames-loop.tsx"), "utf8");
+const durInTsx = Number((loopTsx.match(/export const DUR = (\d+)/) || [])[1]);
+lawEq("the loop tsx declares the SAME DUR (the manifest greps it — lockstep law)", durInTsx, DUR);
+lawEq("17 keyTimes (uniform i/16 — the ≥ 9 stops law)", N, 17);
+law("KT_LIST spans [0,1]: starts at 0, ends at 1, strictly increasing",
+  KT_LIST[0] === 0 && KT_LIST[N - 1] === 1
+  && KT_LIST.every((t, i) => i === 0 || (t > KT_LIST[i - 1] && t >= 0 && t <= 1)));
+lawEq("KT string == KT_LIST at SMIL's 4-decimal keyTimes", KT, KT_LIST.map((t) => t.toFixed(4)).join(";"));
+law("one published sample per keyTime in EVERY pose array (X_M/Y_M/TH_RAD/ROVER_PX/CAM_PX/BASE_POSE/P_IN_BASE)",
+  [X_M, Y_M, TH_RAD, ROVER_PX, CAM_PX, BASE_POSE, P_IN_BASE].every((a) => a.length === N));
+law("POS/ROT/CROT carry exactly one field per keyTime",
+  [POS, ROT, CROT].every((str) => str.split(";").length === N));
+lawEq("CHIP_TAKEOVER is the four quarter-cycle windows", JSON.stringify(CHIP_TAKEOVER),
+  JSON.stringify([[0, 0.25], [0.25, 0.5], [0.5, 0.75], [0.75, 1]]));
+law("the takeover keyTimes land ON the clock: KT_LIST[CHIP_KEYS[k]] == CHIP_TAKEOVER[k][0]",
+  CHIP_KEYS.every((k, i) => KT_LIST[k] === CHIP_TAKEOVER[i][0]));
+const BEAT_THIRDS = [[0, 0.3333], [0.3333, 0.6667], [0.6667, 1]];
+law("each caption window sits inside its documented 8 s beat and holds ≥ 2.5 s at full contrast after the 3 % fades (L3)",
+  CAPS.length === 3 && CAPS.every(([s, e], i) => s >= BEAT_THIRDS[i][0] && e <= BEAT_THIRDS[i][1] && (e - s - 0.06) * DUR >= 2.5));
+
+/* ---------- the CLOSED-lap seam (L4) ---------- */
+law("the position seam is EXACT: X_M[0] == X_M[last] && Y_M[0] == Y_M[last] (q2-exact closure)",
+  X_M[0] === X_M[N - 1] && Y_M[0] === Y_M[N - 1]);
+const posFields = POS.split(";");
+law("the position seam is exact on the 2-dec px grid: POS first field == POS last field",
+  posFields[0] === posFields[N - 1]);
+law(`TH_RAD starts at the north tangent +π/2 (measured ${TH_RAD[0]}, floor 1e-3)`,
+  Math.abs(TH_RAD[0] - Math.PI / 2) <= 1e-3);
+law(`the seam is EXACTLY ONE FULL +2π turn, CCW (y-up): SEAM_TURN = ${SEAM_TURN}, `
+  + `|Δ − 2π| = ${Math.abs(SEAM_TURN - 2 * Math.PI).toExponential(1)} ≤ 1e-3 (the 6-dec unwrap drift)`,
+  Math.abs(SEAM_TURN - 2 * Math.PI) <= 1e-3);
+lawEq("SEAM_TURN == f6(TH_RAD[last] − TH_RAD[0]) (the published seam)", SEAM_TURN, +(TH_RAD[N - 1] - TH_RAD[0]).toFixed(6));
+law("TH_RAD is strictly increasing (one direction of turn all lap — the SMIL rotate never meets a ±180° wrap)",
+  TH_RAD.every((v, i) => i === 0 || v > TH_RAD[i - 1]));
+const rotFields = ROT.split(";");
+law("ROT is published UNWRAPPED −90.00° → −450.00° (the loop header's seam convention)",
+  rotFields[0] === "-90.00" && rotFields[N - 1] === "-450.00");
+law("the rotation seam at the strings' 0.01° precision: ROT[0] == ROT[last] + 360.00 (the scan-smil rotational-periodicity clause)",
+  parseFloat(rotFields[0]) === parseFloat(rotFields[N - 1]) + 360);
+
+/* ---------- the screen mapping law ---------- */
+lawEq("POS == the brief's mapping per keyTime: f2(BX + X_M·95) + \" \" + f2(BY − Y_M·95)",
+  POS, X_M.map((x, i) => `${f2(BX + x * PX_PER_M)} ${f2(BY - Y_M[i] * PX_PER_M)}`).join(";"));
+let worstRover = 0;
+for (let i = 0; i < N; i++) {
+  worstRover = Math.max(
+    worstRover,
+    Math.abs(ROVER_PX[i].x - (BX + X_M[i] * PX_PER_M)),
+    Math.abs(ROVER_PX[i].y - (BY - Y_M[i] * PX_PER_M)),
+  );
+}
+law(`ROVER_PX == the mapped pose within 0.05 px on all 17 samples (worst ${worstRover.toFixed(4)} px)`,
+  worstRover <= 0.05);
+let worstCamPx = 0;
+for (let i = 0; i < N; i++) {
+  const w = handCompose({ x: X_M[i], y: Y_M[i], th: TH_RAD[i] }, { x: CAM_MOUNT.x, y: CAM_MOUNT.y, th: 0 });
+  const d = Math.max(
+    Math.abs(CAM_PX[i].x - (BX + w.x * PX_PER_M)),
+    Math.abs(CAM_PX[i].y - (BY - w.y * PX_PER_M)),
+  );
+  worstCamPx = Math.max(worstCamPx, d);
+  law(`CAM_PX t=${KT_LIST[i].toFixed(4)}: the camera triad lands on compose(base_i, T_BASE_CAMERA) → screen within 0.05 px (worst ${d.toFixed(4)})`,
+    d <= 0.05);
+}
+law(`CAM_PX worst axis over all 17 samples: ${worstCamPx.toFixed(4)} px (the drawn camera is the world compose, nothing hand-placed)`,
+  worstCamPx <= 0.05);
+lawEq("ROT == f2(−th_deg) per keyTime (screen rotate = −th: the y-down sign law)",
+  ROT, TH_RAD.map((th) => f2(-th * (180 / Math.PI))).join(";"));
+lawEq("CROT == f2(+th_deg) per keyTime (the counter-rotation string)", CROT, TH_RAD.map((th) => f2(th * (180 / Math.PI))).join(";"));
+law("CROT[i] == −ROT[i] within 0.01 (R(−th)·R(+th) = I — the riding chip stays level while it rides)",
+  CROT.split(";").every((v, i) => Math.abs(parseFloat(v) + parseFloat(rotFields[i])) <= 0.01));
+lawEq("CAM_LOCAL == the mount in local px (17.1, −9.5)", JSON.stringify(CAM_LOCAL), JSON.stringify({ x: 17.1, y: -9.5 }));
+
+/* ---------- the chip truths: takeovers + the constant world chip ---------- */
+let worstPib = 0;
+for (let i = 0; i < N; i++) {
+  const mine = handInv(BASE_POSE[i], LOOP_P);
+  worstPib = Math.max(worstPib, Math.abs(P_IN_BASE[i].x - mine.x), Math.abs(P_IN_BASE[i].y - mine.y));
+}
+law(`P_IN_BASE == hand expressIn(base_i, P) within one q2 rounding on all 17 keyTimes (worst ${worstPib.toFixed(5)} ≤ ${Q2_READ})`,
+  worstPib <= Q2_READ);
+law("P_IN_BASE_CHIP == P_IN_BASE at the takeover indices (honest keyed truths, never decorations)",
+  P_IN_BASE_CHIP.every((v, k) => v === P_IN_BASE[CHIP_KEYS[k]]));
+P_IN_BASE_CHIP.forEach((chip, k) => {
+  const i = CHIP_KEYS[k];
+  const mine = handInv({ x: X_M[i], y: Y_M[i], th: TH_RAD[i] }, LOOP_P);
+  const d = Math.max(Math.abs(chip.x - mine.x), Math.abs(chip.y - mine.y));
+  law(`riding-chip takeover ${k} (t=${KT_LIST[i].toFixed(2)}): == hand expressIn(base at the takeover keyTime, P) within ${Q2_READ} m (worst ${d.toFixed(6)})`,
+    d <= Q2_READ);
+});
+const chipTravel = Math.hypot(P_IN_BASE_CHIP[3].x - P_IN_BASE_CHIP[0].x, P_IN_BASE_CHIP[3].y - P_IN_BASE_CHIP[0].y);
+law(`the contrast is REAL: the riding chip's reading moves ${chipTravel.toFixed(3)} m across the four takeovers (≥ 0.1 m reads at 95 px/m) while the world chip's never moves`,
+  chipTravel >= 0.1);
+lawEq("the loop tsx has exactly ONE constant chip and it reads P_WORLD (the world chip never takes over)",
+  (loopTsx.match(/numStr\(l, P_WORLD/g) || []).length, 1);
+lawEq("the riding chip's takeovers read the keyed P_IN_BASE_CHIP truth (never literals)",
+  (loopTsx.match(/numStr\(l, P_IN_BASE_CHIP\[k\]/g) || []).length, 1);
+law(`the loop's P (${LOOP_P.x}, ${LOOP_P.y}) sits strictly inside the room`,
+  LOOP_P.x > LOOP_ROOM.x0 && LOOP_P.x < LOOP_ROOM.x1 && LOOP_P.y > LOOP_ROOM.y0 && LOOP_P.y < LOOP_ROOM.y1);
+law(`P_PX == the loop's P mapped within 0.05 px (the star never moves because P never moves)`,
+  Math.abs(P_PX.x - (BX + LOOP_P.x * PX_PER_M)) <= 0.05
+  && Math.abs(P_PX.y - (BY - LOOP_P.y * PX_PER_M)) <= 0.05);
+
+/* ---------- the fill metric (documented in the module header) ---------- */
+lawEq("PATH_SPAN_PX == q2(2·LAP.a·PX_PER_M) == 285 px (the documented fill metric)", PATH_SPAN_PX, 285);
+law(`the fill law: the lap fills ${(100 * PATH_SPAN_PX / STAGE_W).toFixed(1)} % of the ${STAGE_W} px stage (≥ 55 %)`,
+  PATH_SPAN_PX / STAGE_W >= 0.55);
+const pubSpan = (Math.max(...X_M) - Math.min(...X_M)) * PX_PER_M;
+law(`the PUBLISHED lap vertices span the same metric: (max−min X_M)·PX_PER_M = ${pubSpan.toFixed(2)} px (≤ 0.05 px from 285)`,
+  Math.abs(pubSpan - 285) <= 0.05);
+
+/* ---------- static stage anchors (derived, never hand-placed) ---------- */
+lawEq("the loop teaches the SAME room as the guided scene (one world, two scenes)",
+  JSON.stringify(LOOP_ROOM), JSON.stringify(ROOM));
+law("CAM_MOUNT == T_BASE_CAMERA's translation exactly (one bolt across both scenes)",
+  CAM_MOUNT.x === T_BASE_CAMERA.x && CAM_MOUNT.y === T_BASE_CAMERA.y);
+law("every published lap vertex stays strictly inside the room (the rover never leaves)",
+  X_M.every((x, i) => x > LOOP_ROOM.x0 && x < LOOP_ROOM.x1 && Y_M[i] > LOOP_ROOM.y0 && Y_M[i] < LOOP_ROOM.y1));
+lawEq("ROOM_PX == the room mapped (342 × 180.5 px; the 27.5 px top band)",
+  JSON.stringify(ROOM_PX),
+  JSON.stringify({
+    x: q2(BX + LOOP_ROOM.x0 * PX_PER_M),
+    y: q2(BY - LOOP_ROOM.y1 * PX_PER_M),
+    w: q2((LOOP_ROOM.x1 - LOOP_ROOM.x0) * PX_PER_M),
+    h: q2((LOOP_ROOM.y1 - LOOP_ROOM.y0) * PX_PER_M),
+  }));
+lawEq("LAP_RX/LAP_RY == q2(a·95)/q2(b·95) (142.5 / 39.9)",
+  JSON.stringify([LAP_RX, LAP_RY]), JSON.stringify([q2(LAP.a * PX_PER_M), q2(LAP.b * PX_PER_M)]));
+lawEq("LAP_D == the exact screen ellipse through the published vertices (two half-arcs, sweep 1)",
+  LAP_D,
+  `M ${f2(ROVER_PX[0].x)} ${f2(ROVER_PX[0].y)}`
+  + ` A ${LAP_RX} ${LAP_RY} 0 0 1 ${f2(ROVER_PX[8].x)} ${f2(ROVER_PX[8].y)}`
+  + ` A ${LAP_RX} ${LAP_RY} 0 0 1 ${f2(ROVER_PX[0].x)} ${f2(ROVER_PX[0].y)}`);
+law("ROVER_PX[8] is the lap's left vertex (t = 0.5) mapped within 0.05 px",
+  Math.abs(ROVER_PX[8].x - (BX + (LAP.cx - LAP.a) * PX_PER_M)) <= 0.05
+  && Math.abs(ROVER_PX[8].y - (BY - LAP.cy * PX_PER_M)) <= 0.05);
+law("START_PX IS ROVER_PX[0] (the beat-3 closure ring reads the seam vertex)",
+  START_PX === ROVER_PX[0]);
+
+/* ============================================================
+   C. LABEL HYGIENE (bilingual)
+   ============================================================ */
+
+/* extract ONLY string literals (comments may legitimately contain
+   hyphen-digits, e.g. "(ADR-0015)"); template ${} nesting is not
+   needed for these two files */
+function stringLiterals(src) {
+  const out = [];
+  let i = 0;
+  while (i < src.length) {
+    const c = src[i];
+    if (c === "/" && src[i + 1] === "/") { while (i < src.length && src[i] !== "\n") i++; continue; }
+    if (c === "/" && src[i + 1] === "*") {
+      i += 2;
+      while (i < src.length && !(src[i] === "*" && src[i + 1] === "/")) i++;
+      i += 2;
+      continue;
+    }
+    if (c === '"' || c === "'" || c === "`") {
+      let body = "";
+      i++;
+      while (i < src.length && src[i] !== c) {
+        if (src[i] === "\\") { body += src[i + 1] ?? ""; i += 2; continue; }
+        body += src[i];
+        i++;
+      }
+      i++;
+      out.push(body);
+      continue;
+    }
+    i++;
+  }
+  return out;
+}
+const sceneLabelSrc = readFileSync(join(HERE, "../../src/components/animations/robotics/rb-frames-scene-labels.ts"), "utf8");
+const loopTextsSrc = readFileSync(join(HERE, "../../src/components/animations/ambient/robotics/rb-frames-loop-texts.ts"), "utf8");
+const hyphenDigit = (src) => stringLiterals(src).filter((s) => /-\d/.test(s));
+lawEq("scene labels: no ASCII hyphen-minus before a digit in ANY string literal (U+2212 law)",
+  hyphenDigit(sceneLabelSrc).length, 0);
+lawEq("loop texts: no ASCII hyphen-minus before a digit in ANY string literal",
+  hyphenDigit(loopTextsSrc).length, 0);
+/* measured truth: both label trees carry NO minus glyph at all — the
+   loop's negative angles live in the samples module's SMIL strings,
+   and every display negative renders at ONE boundary (the kit's
+   fmtAngle/fmtNum — asserted by behaviour in group A) */
+const minusGlyphs = (src) => stringLiterals(src).join("").split("").filter((ch) => ch === "-" || ch === "\u2212").length;
+lawEq("scene labels carry zero minus glyphs of any kind (negatives render via the formatters)", minusGlyphs(sceneLabelSrc), 0);
+lawEq("loop texts carry zero minus glyphs of any kind", minusGlyphs(loopTextsSrc), 0);
+/* the structural mirror: every key in both trees */
+const keyMirror = (a, b) => JSON.stringify(Object.keys(a).sort()) === JSON.stringify(Object.keys(b).sort());
+law("scene labels: ar and en trees mirror key-for-key",
+  keyMirror(RB_FRAMES_SCENE_LABELS.ar, RB_FRAMES_SCENE_LABELS.en));
+law("loop texts: ar and en trees mirror key-for-key",
+  keyMirror(RB_FRAMES_LOOP_TEXTS.ar, RB_FRAMES_LOOP_TEXTS.en));
+law("each label tree knows its own language (the formatters depend on it)",
+  RB_FRAMES_SCENE_LABELS.ar.lang === "ar" && RB_FRAMES_SCENE_LABELS.en.lang === "en");
+law("loop ARIA labels: non-empty ar and en strings present",
+  typeof RB_FRAMES_LOOP_LABELS.ar === "string" && typeof RB_FRAMES_LOOP_LABELS.en === "string"
+  && RB_FRAMES_LOOP_LABELS.ar.length > 0 && RB_FRAMES_LOOP_LABELS.en.length > 0);
+lawEq("the chaining equation is language-neutral Latin math (ar == en)",
+  RB_FRAMES_SCENE_LABELS.ar.chainEq, RB_FRAMES_SCENE_LABELS.en.chainEq);
+lawEq("R · t is language-neutral (ar == en)",
+  RB_FRAMES_SCENE_LABELS.ar.rDotT, RB_FRAMES_SCENE_LABELS.en.rDotT);
+lawEq("scene unit word: ar reads the Arabic meem (U+0645), en reads m (coordinates stay in metres, R4)",
+  JSON.stringify([RB_FRAMES_SCENE_LABELS.ar.unitM, RB_FRAMES_SCENE_LABELS.en.unitM]),
+  JSON.stringify(["\u0645", "m"]));
+lawEq("loop unit word: ar U+0645 / en m",
+  JSON.stringify([RB_FRAMES_LOOP_TEXTS.ar.unit, RB_FRAMES_LOOP_TEXTS.en.unit]),
+  JSON.stringify(["\u0645", "m"]));
+
+/* ---------- the verdict ---------- */
+const fails = failures();
+console.log(fails === 0 ? `${total} assertions green` : `${total} assertions, ${fails} FAILED`);
+process.exit(fails === 0 ? 0 : 1);

@@ -49,7 +49,7 @@ export const DUR = 24;
    95 px/m: the lap spans 2·1.5·95 = 285 px = 59.4 % of the 480 px
    stage (the fill law ≥ 55 %) while the room 3.6 × 1.9 m spans
    342 × 180.5 px, leaving the 27.5 px top band for the world chip
-   + star and the 42 px bottom band for the caption lane. */
+   + star and the 62 px bottom band (measured 270−208; D8 test agent correction) for the caption lane. */
 export const BX = 69;
 export const BY = 208;
 export const PX_PER_M = 95;

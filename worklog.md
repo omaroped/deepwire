@@ -1309,3 +1309,21 @@ Work Log:
 - FLAGS for the parent (brief-vs-tree): (1) sta loop DUR = 9, not 12 (pre-D13 legacy, loop untouched by the swap) — pinned 9, the 12..28 band NOT asserted; (2) the six loops keep DUR as a module-local const (none export it — test parses source); (3) safety derives TWO fitView views, sta's live in rb-see-think-act-kit.tsx (scene 0); (4) rb-vision-scene imports nothing from rb-kit (its pure module is rb-vision-kit) — kit-usage law adapted
 - Gates (exit 0): bun tests/ci/rb-d13.test.mjs (77 ✓) · bunx tsc --noEmit · node scripts/scan-file-size.mjs (464 files, cap 400) · bun tests/ci/visual-truth-fixture.test.mjs
 - Wired: test:ci now runs …rb-slam && rb-sensors && rb-d13 && rb-pid… (package.json only; no source files touched, no commit/push)
+
+---
+Task ID: 14 (lead)
+Agent: lead (DeepWire)
+Task: P1 learner-path walk (net+py rows + hidden flag) + D18 item-2 close-out, per ORDERS 15:32/15:55
+
+Work Log:
+- Pulled --rebase to origin/dev (ec00abcc → 36f52dfc); local sandbox main had an unrelated history (auto-checkpoints) — hard-reset onto origin/dev, no team work lost; stray nested deepwire/ copy removed
+- Read ORDERS newest-first + STOPS + PRODUCT.md + TEAM §2/§6/§11b; inbox `command: run`; hooks installed; BOARD.md refreshed to the 15:55 lanes
+- Built the P1 walk harness (scripts/p1-walk.sh, p1-audit.js, p1-report.mjs, p1-rows.mjs): per concept at 390×844 — open → 5 steps → loop tab → quiz select+submit → next control; audit = hscroll, error boundary, DOM text <12px, SVG text rendered px <12 (author px × rendered scale, DWG mark excluded), loop SMIL alive
+- Walked 60 learner paths: net AR 3/15, net EN 3/15, py AR 0/15, py EN 0/15 — 27 concepts fail both languages on scene text <12px (scaled 960×540 desktop SVG, worst 3.9px); ports/tcp-udp/tls pass (the phone-composition scenes); AR s1 PNGs spot-viewed (ports, tcp-udp, tls, osi)
+- Wrote docs/director/P1-learner-path.md (rows generated from TSVs, hide list 27)
+- hidden flag: meta.yaml `hidden` (27 concepts) → generate-registry emits it → seeds/modules (isHiddenConcept, visibleSequence) → journey grid+counts, hero ticker, header tabs+drawer+rings, analytics-dashboard, neighbors/prev-next, sitemap all filter; fully-hidden course leaves the module list (no empty grid); validators allow optional hidden
+- D18 item 2: vt rerun for the 2 missing BlueprintFrame concepts (dns, rb-fsm) — 40 configs, totals clip/overlap/occlusion/chrome/bidi/stageclip all 0, textsize dns 197 / rb-fsm 0 (evidence vt-rerun-missing2/); d18-shots.mjs now dismisses the cookie banner before capture (360 AR robot-AI re-shot, banner gone, all 9 PNGs re-shot)
+- Dev server died once during walks (OOM) — restarted, EN walks re-run with server-health guard; TSV eval quoting hardened (TSV instead of hand-built JSON)
+
+Stage Summary:
+- P1 rows + hide list landed (docs/director/P1-learner-path.md); 27 concepts hidden via the ordered flag; D18 item 2 closed pending Director review; w3 gets dns textsize counts via msgs; robotics rows still w2's into the same file

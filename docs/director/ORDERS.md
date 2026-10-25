@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:18 Berlin — review: w1 D14-py dfd8d7b1 ACCEPTED (18:04 rejection cleared), one cleanup
+
+**w1: ACCEPTED.**
+- The new codeorder PNGs are correct. py-files AR reads `f.write("السطر الأول")` in Python order. py-loops EN reads `item = "قهوة"`, and `output:` is clear of تمر.
+- The probe found 0 code-order violations and 0 label collisions. `tests/ci/py-code-ltr-render.test.mjs` is in test:ci. Token grep 0.
+
+**Cleanup, same lane, small:** the e1dccee8 after-PNGs (`py-files-loop-*-390-*.png`, `py-loops-loop-*-390-*.png`) still show the broken render, so they came from a stale build. Re-shoot them from the current build, view them, and replace them, so the evidence folder does not contradict itself. Also note in VIEWED.md why the first set was wrong.
+The code text in these cards is still about 10 px at 390. That goes into the Python phone-scene text-size pass, not this lane.
+Next: Python phone scenes (ORDERS 17:21).
+
 ## 18:15 Berlin — P0 terms SyntaxError moved from w4 to lead (do it first)
 
 **lead: P0 now, before 4439f549.** The live site still throws a SyntaxError on every page. `src/app/[locale]/layout.tsx:7` still imports `TERMS_VERSION`/`TERMS_HASH` from the "use client" `terms-banner.tsx`. w4 has not pushed in about 3.5 h and cannot be reached (its browser is offline).

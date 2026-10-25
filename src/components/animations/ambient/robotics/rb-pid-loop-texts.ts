@@ -1,31 +1,38 @@
 /* (ADR-0015 D4) loop texts — AR truth + EN mirror, picked once per mount.
-   Grounded in courses/robotics/concepts/rb-pid/content.yaml (loop + narration). */
+   Grounded in courses/robotics/concepts/rb-pid/content.yaml (loop + narration):
+   one full settle of the plant's cart — the step fires the error, P answers,
+   D's anticipation prevents the swing, I cancels the lasting error. */
 type LoopTexts = {
   ariaTitle: string;
   flagName: string;
-  capApproach: string;
-  capSettle: string;
-  capCalm: string;
+  errLane: string;
+  capBeat1: string;
+  capBeat2: string;
+  capBeat3: string;
 };
 
 export const RB_PID_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
   ar: {
-    ariaTitle: "حلقة مغلقة تتنفس: قياس فخطأ فتصحيح فحركة حتى يستقر الروبوت عند الهدف ويهدأ",
+    ariaTitle:
+      "استقرار كامل على مقبض واحد: خطوة تولّد الخطأ، فيستجيب التناسب ويكبح التفريق ويكمل التكامل، حتى تستقر العربة على الهدف",
     flagName: "الهدف",
-    capApproach: "الحساس يقيس الفرق",
-    capSettle: "التصحيح يقرّب الروبوت",
-    capCalm: "استقرار هادئ عند الهدف",
+    errLane: "الخطأ",
+    capBeat1: "الخطأ وقود المُصحِّح",
+    capBeat2: "الحدّس يمنع التذبذب",
+    capBeat3: "التكامل يلغي الخطأ الدائم",
   },
   en: {
-    ariaTitle: "A closed loop breathing: measure, error, correct, move — until the robot settles on the target and calms",
+    ariaTitle:
+      "one full settle on one clock: a step fires the error, P answers, D brakes the swing, I finishes the job — the cart settles on the target",
     flagName: "target",
-    capApproach: "the sensor measures the gap",
-    capSettle: "the correction closes it",
-    capCalm: "a calm settle on the target",
+    errLane: "error",
+    capBeat1: "error is the corrector's fuel",
+    capBeat2: "intuition forestalls the oscillation",
+    capBeat3: "the integral cancels the lasting error",
   },
 };
 
 export const RB_PID_LOOP_LABELS = {
-  ar: "دورة كاملة تتكرر: قياس، خطأ، تصحيح، حركة — والروبوت يقرّب تدريجيًا من الهدف ويستقر عنده",
-  en: "One full cycle repeating: measure, error, correct, move — the robot converges on the target and settles there",
+  ar: "دورة استقرار كاملة تتكرر: الخطوة تولّد الخطأ، التناسب يستجيب فورًا، الحدّس يمنع التذبذب، والتكامل يلغي الخطأ الدائم حتى تستقر العربة على الهدف",
+  en: "One full settle cycle repeating: the step fires the error, the proportional term answers at once, the derivative intuition prevents the swing, and the integral cancels the lasting error until the cart settles on the target",
 };

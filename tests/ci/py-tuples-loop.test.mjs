@@ -22,7 +22,13 @@
  *         (declared-vs-actual, gate A) with no ad-hoc times, keeps
  *         the SMIL inventory (6 <animate> + 2 <animateMotion>, in
  *         the baseline's order) and makes no undeclared motion-map
- *         claims (py-tuples declares no motionIdeas).
+ *         claims (py-tuples declares no motionIdeas);
+ *   - the font law (Director 08:42): every authored label ≥ 16 u
+ *         (the stage renders 340 px inside the 390 phone card →
+ *         ≥ 11 px rendered), the value circles chord-hold their
+ *         16 u labels, and the landed value never leaves its name
+ *         plate nor meets the name label (tag-on-box, bbox + the
+ *         0.55 u/char estimator).
  */
 import { ok, strictEq, failures } from "./assert.mjs";
 import { PY_LOOP_DUR } from "../../src/lib/python/iteration.ts";
@@ -164,6 +170,60 @@ ok("the texts file carries the tuple data (values + names)",
   textsSrc.includes("export const TUPLE_VALS") && textsSrc.includes("export const TUPLE_NAMES"));
 ok("the texts file keeps the caption keys the loop renders",
   ["pack:", "frozen:", "unpack:", "packFreezeUnpack:"].every((k) => textsSrc.includes(k)));
+
+/* ---------- the font law (Director 08:42) ----------
+   The ambient stage renders 340 px inside the 390 phone card
+   (measured), scale 340/480 = 0.7083 — an authored size u renders
+   0.7083·u px, so ≥ 11 px needs u ≥ 15.53 → 16. */
+const MIN_U = Math.ceil((11 * 480) / 340);
+strictEq("the font floor is 16 u at the measured 340 px render", MIN_U, 16);
+const sizes = [...loopSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+ok(`every authored label size ≥ ${MIN_U} u (${sizes.length} labels found)`, sizes.length >= 4 && sizes.every((s) => s >= MIN_U));
+
+/* the loop's data, parsed from the texts file (no drift) */
+const TUP_VALS = [...(textsSrc.match(/export const TUPLE_VALS = \[([^\]]*)\]/)?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+const TUP_NAMES = [...(textsSrc.match(/export const TUPLE_NAMES = \[([^\]]*)\]/)?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+strictEq("the tuple values parse from the texts file", TUP_VALS.length, N);
+strictEq("the binding names parse from the texts file", TUP_NAMES.length, N);
+
+/* the value circles hold their 16 u labels (the py-loops bead-chord
+   math at the SMALLER landed radius r 12, label offset dy 1 — the
+   pessimistic half-chord must still cover 0.55 u/char latin) */
+ok(`the value circles hold a 16 u label (chord ${(2 * Math.sqrt(12 * 12 - 1)).toFixed(1)} ≥ half-width of ${TUP_VALS.join(", ")})`,
+  TUP_VALS.every((v) => 2 * Math.sqrt(12 * 12 - 1 * 1) >= 0.55 * 16 * v.length));
+
+/* ---------- the tag-on-box law (Director 08:42) ----------
+   The most collision-prone pair: the unpacked value circle landing
+   ON its name plate, right beside the plate's name label. Authored
+   geometry (restated + pinned to the source): cells CW=104 wide,
+   GAP=20 apart, the row starting at ROW_X=64 → cellCx(i) =
+   116 + 124·i; the hop lands the r-12 circle at (cellCx + 26,
+   PLATE_Y + 15) with PLATE_Y = TY + 58 = 208; each plate spans
+   cellCx ± 55 × 208..238 and the name label centres
+   (cellCx − 26, 223) at 16 u. Widths: 0.55 u/char latin
+   (pessimistic, the py-loops precedent). */
+const num = (name) => {
+  const m = loopSrc.match(new RegExp("const " + name + " = (\\d+)"));
+  if (!m) throw new Error(`law cannot parse ${name} from the component`);
+  return Number(m[1]);
+};
+const TY_C = num("TY"), CW_C = num("CW"), GAP_C = num("GAP"), ROW_X_C = num("ROW_X");
+ok("the plate band is authored in the source (PLATE_Y = TY + 58, plates 110×30, hop → cellCx + 26, name at cellCx − 26, landed circle r 12)",
+  loopSrc.includes("const PLATE_Y = TY + 58") &&
+  loopSrc.includes("width={110} height={30}") &&
+  loopSrc.includes("cellCx(i) + 26") &&
+  loopSrc.includes("cellCx(i) - 26") &&
+  loopSrc.includes("r={12}"));
+const PLATE_Y_C = TY_C + 58, LAND_Y = PLATE_Y_C + 15, R_C = 12, U_C = 16;
+const nameHalf = (0.55 * U_C * Math.max(...TUP_NAMES.map((n) => n.length))) / 2;
+for (let i = 0; i < N; i++) {
+  const cx = ROW_X_C + i * (CW_C + GAP_C) + CW_C / 2;
+  const l = cx + 26 - R_C, r = cx + 26 + R_C;
+  ok(`landed value ${TUP_VALS[i]} sits inside plate ${i} (x ${l}..${r}, y ${LAND_Y - R_C}..${LAND_Y + R_C})`,
+    l >= cx - 55 + 2 && r <= cx + 55 - 2 && LAND_Y - R_C >= PLATE_Y_C + 2 && LAND_Y + R_C <= PLATE_Y_C + 30 - 2);
+  ok(`landed value ${TUP_VALS[i]} clears its name label by ≥ 8 u (gap ${(l - (cx - 26 + nameHalf)).toFixed(1)})`,
+    l - (cx - 26 + nameHalf) >= 8);
+}
 
 const f = failures();
 if (f) {

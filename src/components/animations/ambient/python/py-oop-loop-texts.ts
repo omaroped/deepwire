@@ -15,10 +15,19 @@ type LoopTexts = {
   attrName: string;
   attrBattery: string;
   attrBatteryNew: string;
+  attrBatteryCard: string;
+  attrBatteryNewCard: string;
   callLine: string;
   speech: string;
 };
 
+/* Font law (Director 08:42): the card labels render at 16 u inside a
+   120-wide card, and the card must stay ≤ 120 wide so the roll-out
+   (belt end 415 + half-card 60) never leaves the 480 viewBox. The
+   spaced truths "battery = 100" / "battery = 90" (13/12 chars) do
+   not fit that honest width at 0.55 u/char, so the card renders the
+   no-space code style below; the spaced originals stay as the
+   canonical state change the law test pins. */
 export const PY_OOP_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
   ar: {
     oneBlueprintMany: "الطريقة تشتغل ببيانات الكائن نفسها فتغيّر حالته",
@@ -28,6 +37,8 @@ export const PY_OOP_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
     attrName: 'name = "r1"',
     attrBattery: "battery = 100",
     attrBatteryNew: "battery = 90",
+    attrBatteryCard: "battery=100",
+    attrBatteryNewCard: "battery=90",
     callLine: "r1.speak()",
     speech: "أهلاً! أنا r1",
   },
@@ -39,6 +50,8 @@ export const PY_OOP_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
     attrName: 'name = "r1"',
     attrBattery: "battery = 100",
     attrBatteryNew: "battery = 90",
+    attrBatteryCard: "battery=100",
+    attrBatteryNewCard: "battery=90",
     callLine: "r1.speak()",
     speech: "Hi! I'm r1",
   },

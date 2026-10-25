@@ -34,6 +34,14 @@
    L2 fill: the row spans 352/480 = 73 %, and the tuple with its
    parentheses spans ≈ 408/480 = 85 % of the stage.
 
+   Font law (Director 08:42): the stage renders 340 px inside the
+   390 phone card (measured, scale 340/480 = 0.7083), so an
+   authored size u renders 0.7083·u px → every label is 16 u
+   (≥ 11 px rendered). All eight labels ride 16 u and every
+   container already holds its 16 u text: 104-wide cells, 110-wide
+   plates, r 12/13 value circles, captions clear of the furniture
+   they co-run with (checked by the law test's estimator).
+
    prefers-reduced-motion is the Amb engine's pauseAnimations()
    hold (shared.tsx) — a static composed frame, never a broken
    page.
@@ -120,7 +128,7 @@ export function PyTuplesLoop({ lang }: AmbientSceneProps) {
         <g key={v}>
           <rect x={cellX(i)} y={TY - CH / 2} width={CW} height={CH} rx={8}
             fill="var(--card)" stroke={ACC} strokeWidth={1.6} />
-          <ALbl x={cellCx(i)} y={TY + 1} size={14} fill="var(--ink-2)">
+          <ALbl x={cellCx(i)} y={TY + 1} size={16} fill="var(--ink-2)">
             {v}
           </ALbl>
         </g>
@@ -135,7 +143,7 @@ export function PyTuplesLoop({ lang }: AmbientSceneProps) {
         <g key={`p${nm}`}>
           <rect x={cellCx(i) - 55} y={PLATE_Y} width={110} height={30} rx={8}
             fill="var(--panel)" stroke={VIOLET} strokeWidth={1.4} />
-          <ALbl x={cellCx(i) - 26} y={PLATE_Y + 15} size={12} fill={VIOLET}>
+          <ALbl x={cellCx(i) - 26} y={PLATE_Y + 15} size={16} fill={VIOLET}>
             {nm}
           </ALbl>
         </g>
@@ -166,7 +174,7 @@ export function PyTuplesLoop({ lang }: AmbientSceneProps) {
             <animate attributeName="opacity" values={h.values} keyTimes={h.keyTimes}
               dur={`${DUR}s`} repeatCount="indefinite" />
             <circle cx={0} cy={0} r={13} fill="var(--card)" stroke={CYAN} strokeWidth={1.6} />
-            <ALbl x={0} y={1} size={12} fill={CYAN}>
+            <ALbl x={0} y={1} size={16} fill={CYAN}>
               {v}
             </ALbl>
             <animateMotion
@@ -191,7 +199,7 @@ export function PyTuplesLoop({ lang }: AmbientSceneProps) {
             <animate attributeName="opacity" values={h.values} keyTimes={h.keyTimes}
               dur={`${DUR}s`} repeatCount="indefinite" />
             <circle cx={0} cy={0} r={12} fill="var(--card)" stroke={GREEN} strokeWidth={1.6} />
-            <ALbl x={0} y={1} size={12} fill={GREEN}>
+            <ALbl x={0} y={1} size={16} fill={GREEN}>
               {TUPLE_VALS[i]}
             </ALbl>
             <animateMotion
@@ -210,26 +218,26 @@ export function PyTuplesLoop({ lang }: AmbientSceneProps) {
       <g opacity={0}>
         <animate attributeName="opacity" values={capH.pack.values} keyTimes={capH.pack.keyTimes}
           dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={80} y={70} size={12} fill={CYAN}>
+        <ALbl x={80} y={70} size={16} fill={CYAN}>
           {L.pack}
         </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={capH.frozen.values} keyTimes={capH.frozen.keyTimes}
           dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={240} y={62} size={12} fill={ACC}>
+        <ALbl x={240} y={62} size={16} fill={ACC}>
           {L.frozen}
         </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={capH.unpack.values} keyTimes={capH.unpack.keyTimes}
           dur={`${DUR}s`} repeatCount="indefinite" />
-        <ALbl x={400} y={70} size={12} fill={GREEN}>
+        <ALbl x={400} y={70} size={16} fill={GREEN}>
           {L.unpack}
         </ALbl>
       </g>
 
-      <ALbl x={240} y={258} size={12} fill={AMBER}>
+      <ALbl x={240} y={258} size={16} fill={AMBER}>
         {L.packFreezeUnpack}
       </ALbl>
     </Amb>

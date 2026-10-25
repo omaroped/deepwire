@@ -37,7 +37,19 @@
 
    L2 fill: the object's full journey spans 70→415 = 71.9 % of
    the stage width; at rest the class frame + parked card +
-   speech bubble span 4→347 ≥ 57 %.
+   speech bubble span 44→357 = 65 % (≥ 55 %).
+
+   Font law (Director 08:42): the stage renders 340 px inside the
+   390 phone card (scale 0.7083) → an authored u renders 0.7083·u
+   px, so every label is 16 u (≥ 11 px rendered). Containers grew
+   honestly to hold 16 u text: the class frame 180→232 (the
+   24-char attrs line needs 211 u at the pessimistic 0.55/char),
+   the card 100×80→120×86 with 18 u row pitch, and the call line
+   moved to card-local (180, −64) — at 16 u its 88 u width no
+   longer clears the dipped frame from the left. The battery rows
+   render the no-space card variants (attrBatteryCard/NewCard):
+   the card must stay ≤ 120 wide so the roll-out (belt end 415 +
+   60) never leaves the 480 viewBox.
 
    SMIL inventory preserved from the stamping-press build
    (source level): 5 animate + 1 animateMotion + 2
@@ -118,11 +130,11 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
           dur={`${DUR}s`}
           repeatCount="indefinite"
         />
-        <rect x={FRAME.x - 90} y={FRAME.y - 40} width={180} height={80} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.2} strokeDasharray="8 4" />
-        <ALbl x={FRAME.x} y={FRAME.y - 14} size={12} fill={ACC}>
+        <rect x={FRAME.x - 116} y={FRAME.y - 40} width={232} height={80} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.2} strokeDasharray="8 4" />
+        <ALbl x={FRAME.x} y={FRAME.y - 14} size={16} fill={ACC}>
           {L.klass}
         </ALbl>
-        <ALbl x={FRAME.x} y={FRAME.y + 10} size={12} fill="var(--ink-2)">
+        <ALbl x={FRAME.x} y={FRAME.y + 10} size={16} fill="var(--ink-2)">
           {L.attrsLine}
         </ALbl>
         {/* the press ram — rides the frame dip + 10px of its own stroke */}
@@ -155,24 +167,24 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
       <g data-motion-map="card-appear:card-birth" opacity={0}>
         <animate attributeName="opacity" values={cardWin.values} keyTimes={cardWin.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <g data-motion-map="card-body:card-birth">
-          <rect x={-50} y={-40} width={100} height={80} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
-          <ALbl x={0} y={-22} size={11} fill={GREEN}>
+          <rect x={-60} y={-42} width={120} height={86} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
+          <ALbl x={0} y={-26} size={16} fill={GREEN}>
             {L.objName}
           </ALbl>
           {/* the object's own data — readable from birth, before any call */}
-          <ALbl x={0} y={-2} size={12} fill={VIOLET}>
+          <ALbl x={0} y={-8} size={16} fill={VIOLET}>
             {L.attrName}
           </ALbl>
-          <ALbl x={0} y={18} size={12} fill={VIOLET}>
-            {L.attrBattery}
+          <ALbl x={0} y={10} size={16} fill={VIOLET}>
+            {L.attrBatteryCard}
           </ALbl>
           {/* the method's effect stamps in strictly AFTER the body ran (L5):
               battery = 100 struck out, battery = 90 stamped beneath it */}
           <g data-motion-map="card-attributes:attribute-stamp" opacity={0}>
             <animate attributeName="opacity" values={applyWin.values} keyTimes={applyWin.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-            <line x1={-46} y1={18} x2={46} y2={18} stroke={AMBER} strokeWidth={2} strokeLinecap="round" />
-            <ALbl x={0} y={32} size={12} fill={VIOLET}>
-              {L.attrBatteryNew}
+            <line x1={-52} y1={10} x2={52} y2={10} stroke={AMBER} strokeWidth={2} strokeLinecap="round" />
+            <ALbl x={0} y={28} size={16} fill={VIOLET}>
+              {L.attrBatteryNewCard}
             </ALbl>
           </g>
           {/* the call fires: border flash + spark at the exact contact
@@ -182,7 +194,7 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
               tombstone: the rect itself never moves) */}
           <g data-motion-map="card-flash:impact-flash" opacity={0}>
             <animate attributeName="opacity" values={fireWin.values} keyTimes={fireWin.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-            <rect x={-50} y={-40} width={100} height={80} rx={12} fill="none" stroke={AMBER} strokeWidth={2.6} />
+            <rect x={-60} y={-42} width={120} height={86} rx={12} fill="none" stroke={AMBER} strokeWidth={2.6} />
             {/* the spark is furniture INSIDE the claimed fire window —
                 a claim here would be a tombstone (this g never moves
                 on its own; the window group owns the SMIL child) */}
@@ -194,9 +206,9 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
               <line x1={-4} y1={-42} x2={-7} y2={-39} stroke={AMBER} strokeWidth={1.4} strokeLinecap="round" />
               <line x1={4} y1={-42} x2={7} y2={-39} stroke={AMBER} strokeWidth={1.4} strokeLinecap="round" />
             </g>
-            <polygon points="55,-22 50,-18 55,-14" fill="var(--panel)" stroke={GREEN} strokeWidth={1.2} />
-            <rect x={55} y={-36} width={132} height={28} rx={9} fill="var(--panel)" stroke={GREEN} strokeWidth={1.4} />
-            <ALbl x={121} y={-22} size={12} fill={GREEN}>
+            <polygon points="65,-22 60,-18 65,-14" fill="var(--panel)" stroke={GREEN} strokeWidth={1.2} />
+            <rect x={65} y={-36} width={132} height={28} rx={9} fill="var(--panel)" stroke={GREEN} strokeWidth={1.4} />
+            <ALbl x={131} y={-22} size={16} fill={GREEN}>
               {L.speech}
             </ALbl>
           </g>
@@ -210,18 +222,19 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
             keyPoints={RIDE.keyPoints}
             keyTimes={RIDE.keyTimes}
           />
-          {/* the call line — placed left of the object during the call
-              beat; the window group owns the claim (it owns the SMIL) */}
+          {/* the call line — placed above-right of the object (clear of
+              the dipped 232-wide frame at 16 u); the window group owns
+              the claim (it owns the SMIL) */}
           <g data-motion-map="call-line:impact-flash" opacity={0}>
             <animate attributeName="opacity" values={callWin.values} keyTimes={callWin.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-            <ALbl x={-125} y={-60} size={12} fill={CYAN}>
+            <ALbl x={180} y={-64} size={16} fill={CYAN}>
               {L.callLine}
             </ALbl>
           </g>
         </g>
       </g>
 
-      <ALbl x={240} y={258} size={12} fill="var(--ink-2)">
+      <ALbl x={240} y={258} size={16} fill="var(--ink-2)">
         {L.oneBlueprintMany}
       </ALbl>
     </Amb>

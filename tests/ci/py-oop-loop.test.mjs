@@ -21,12 +21,17 @@
  *   - the component file states the period, renders ONLY from the
  *         pure module, and keeps the source SMIL inventory (5
  *         animate + 1 animateMotion + 2 animateTransform, same
- *         relative order) with the declared motion ideas intact.
+ *         relative order) with the declared motion ideas intact;
+ *   - the font law (Director 08:42): every authored label ≥ 16 u
+ *         (the stage renders 340 px inside the 390 phone card →
+ *         ≥ 11 px rendered), the frame/card/bubble honestly sized
+ *         for 16 u text, and the call-line tag clear of the dipped
+ *         class frame (tag-on-box, 0.55 u/char estimator).
  */
 import { ok, strictEq, failures } from "./assert.mjs";
 import {
   OOP_DUR, oopBeats, oopReadWindows, oopPlateau, OOP_PLATEAU_FLOOR_S,
-  BIRTH_AT, RIDE_AT, RIDE_UNTIL, CALL_TEXT_AT, RAM_DOWN_AT, CONTACT,
+  BIRTH_AT, RIDE_AT, RIDE_UNTIL, CALL_TEXT_AT, CALL_TEXT_UNTIL, RAM_DOWN_AT, CONTACT,
   RAM_HOLD_UNTIL, RAM_UP_UNTIL, FIRE_AT, FIRE_UNTIL, APPLY_AT,
   ROLL_OUT_AT, CARD_UNTIL, GLIDE_HOME_UNTIL, pressTimeline, cardPath,
 } from "../../src/lib/python/oop-clock.ts";
@@ -134,11 +139,67 @@ ok("no tombstone claim: the flash border rect carries no claim itself", !loopSrc
 /* the literals law: all labels live in the texts file */
 ok("no Arabic literals in the component (labels come from the texts file)", !/[\u0600-\u06FF]/.test(loopSrc));
 const textsSrc = readFileSync(new URL("../../src/components/animations/ambient/python/py-oop-loop-texts.ts", import.meta.url), "utf8");
-for (const key of ["klass", "attrsLine", "objName", "attrName", "attrBattery", "attrBatteryNew", "callLine", "speech"]) {
+for (const key of ["klass", "attrsLine", "objName", "attrName", "attrBattery", "attrBatteryNew", "attrBatteryCard", "attrBatteryNewCard", "callLine", "speech"]) {
   ok(`texts key present (additive): ${key}`, new RegExp(`${key}:`).test(textsSrc));
 }
 ok("the call names the object's own method (r1.speak)", textsSrc.includes("r1.speak()"));
 ok("the attribute change is the real state change (battery = 100 → 90)", textsSrc.includes("battery = 100") && textsSrc.includes("battery = 90"));
+
+/* ---------- the font law (Director 08:42) ----------
+   The ambient stage renders 340 px inside the 390 phone card
+   (measured), scale 340/480 = 0.7083 — an authored size u renders
+   0.7083·u px, so ≥ 11 px needs u ≥ 15.53 → 16. */
+const MIN_U = Math.ceil((11 * 480) / 340);
+strictEq("the font floor is 16 u at the measured 340 px render", MIN_U, 16);
+const sizes = [...loopSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+ok(`every authored label size ≥ ${MIN_U} u (${sizes.length} labels found)`, sizes.length >= 4 && sizes.every((s) => s >= MIN_U));
+
+/* the containers grew honestly for their 16 u texts (0.55 u/char
+   latin, pessimistic): the 232-wide frame holds the 24-char attrs
+   line, and the 120-wide card holds its widest row battery=100 */
+const U_O = 16, LATIN_O = 0.55;
+const attrsLine = (textsSrc.match(/attrsLine: "([^"]+)"/) || [])[1] ?? "";
+const attrsHalf = (LATIN_O * U_O * [...attrsLine].length) / 2;
+ok(`the attrs line (${[...attrsLine].length} chars, w ${(attrsHalf * 2).toFixed(1)}) fits the widened 232 frame with ≥ 8 u margins`,
+  loopSrc.includes("FRAME.x - 116") && loopSrc.includes("width={232}") && 116 - attrsHalf >= 8);
+const battCard = (textsSrc.match(/attrBatteryCard: "([^"]+)"/) || [])[1] ?? "";
+const battHalf = (LATIN_O * U_O * [...battCard].length) / 2;
+ok("the card widens to 120×86 (roll-out right edge 415 + 60 = 475 ≤ 480)",
+  loopSrc.includes("width={120}") && loopSrc.includes("height={86}"));
+ok(`the widest card row "${battCard}" (w ${(battHalf * 2).toFixed(1)}) fits the 120 card with ≥ 8 u margins`, 60 - battHalf >= 8);
+
+/* ---------- the tag-on-box law (Director 08:42) ----------
+   The most collision-prone pair: the call-line tag vs the DIPPED
+   class frame box. Authored (restated + pinned): the frame rect
+   spans FRAME.x ± 116 (44..276 at rest) and dips 34 when the call
+   lands (pinned above: the landed frame value is "0 34"), so its
+   body reaches y = 148 — exactly the band where the call line
+   (r1.speak(), card-local (180, −64), 16 u, 10 latin chars) reads.
+   While the line is visible the card is parked at x = FRAME.x
+   (belt y 200), so the line centres (340, 136); the roll-out tail
+   only carries it RIGHT, away from the frame. */
+const fm = loopSrc.match(/const FRAME = \{ x: (\d+), y: (\d+) \}/);
+ok("the class frame anchor parses from the component", Array.isArray(fm) && fm !== null);
+const FX = Number(fm[1]), FY = Number(fm[2]);
+ok("the call line is authored at card-local (180, −64)", loopSrc.includes("x={180} y={-64}"));
+ok("the belt path ends are authored 70 → 415", loopSrc.includes("PATH_X0 = 70") && loopSrc.includes("PATH_X1 = 415"));
+const CALL_CX = FX + 180, CALL_CY = 200 - 64;
+const callHalf = (LATIN_O * U_O * 10) / 2; /* r1.speak() */
+const frameDipBottom = FY + 40 + 34; /* DIP_PX 34, pinned by the "0 34" law above */
+ok(`the premise holds: the call line's band (${CALL_CY - 8}..${CALL_CY + 8}) overlaps the dipped frame's body (top ${FY - 40}, bottom ${frameDipBottom}) vertically`,
+  CALL_CY + 8 > FY - 40 && CALL_CY - 8 < frameDipBottom);
+ok(`the call line (x ${(CALL_CX - callHalf).toFixed(0)}..${CALL_CX + callHalf}) clears the dipped frame's right edge ${FX + 116} by ≥ 8 u`,
+  CALL_CX - callHalf >= FX + 116 + 8);
+ok("the call line stays inside the 480×270 stage at park",
+  CALL_CX + callHalf <= 480 - 8 && CALL_CY - 8 >= 0 && CALL_CY + 8 <= 270);
+
+/* and at its LAST visible instant (the call text reads until
+   CALL_TEXT_UNTIL, a quarter second into the roll-out) the card has
+   carried the line 25 % of the way to the belt end — still inside */
+const reachO = (FX - 70) / (415 - 70);
+const tailF = reachO + (1 - reachO) * ((CALL_TEXT_UNTIL - ROLL_OUT_AT) / (CARD_UNTIL - ROLL_OUT_AT));
+const tailCx = 70 + (415 - 70) * tailF + 180;
+ok(`the call line's roll-out tail (right edge ${(tailCx + callHalf).toFixed(0)}) stays inside the 480 stage`, tailCx + callHalf <= 480 - 4);
 
 /* ---------- the intro/call math the header quotes ---------- */
 strictEq("intro is 6 s (born, rides, parks)", B.intro.until, 6);

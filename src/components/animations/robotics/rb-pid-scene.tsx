@@ -2,38 +2,52 @@
 
 /* ============================================================
    Rb-pid guided scene (960×540) — DWG RBT-02 · PID LOOP
-   The through-line: one closed loop, run twice, then mastered.
+   D12 rebuild: every number on stage is the REAL closed-loop
+   simulation of rb-pid-plant.ts (1 kg spring cart, m=1 c=0.8
+   k=1, fixed dt=0.05 s, 400 semi-implicit-Euler steps, parallel
+   PID with derivative on the error). Zero hand-drawn data.
    1. the ring — target → controller → rover → sensor → back;
       a command dot rides out, the rover nudges, a measurement
       dot rides home (two full cycles on the same path)
-   2. error is the fuel — a gauge strip under a focus bracket:
-      setpoint line vs measured bar, the gap bracketed in red,
-      the gap number flying into the controller (stepT shrinks it)
-   3. three correctors — P spring, I tank, D damper; each mini
-      graph draws (spike / ramp / dip) and all merge into u(t)
-   4. the strip-chart race — P-only overshoots and rings then
-      fades; PID settles on the flag; the cart rides run B's tip
-      (both runs gated deterministically by stepT)
-   5. everywhere — fridge, balancer, Mars arm, valve: four vignettes
-      pulsing in sequence under one summary chip
+   2. error is the fuel — the gauge reads the REAL e(t) of the
+      PID run at the live stepT tick (StepError, in the steps
+      split): setpoint line vs measured bar tracking y(t), the
+      gap bracketed in red, the percent flying to the controller
+   3. three correctors — each card's mini-graph draws the
+      corrector's REAL command part (P from the P-only run,
+      I from P+I, D from full PID) via the shared plotPath;
+      all merge into one u command
+   4. the strip-chart race — three REAL runs share one chart:
+      P-only rings and STALLS SHORT (the spring wins at 2/3 r),
+      P+I overshoots, full PID settles on the flag in half the
+      time; beside them the three stacked contribution lanes
+      draw the actual p/i/d traces (StepRace, in the steps
+      split); the learner sliders ride gainsAt's authored story
+   5. everywhere — fridge, balancer, Mars arm, valve: four
+      vignettes pulsing in sequence under one summary chip
+   File-size ratchet (W6-P6.1 barrel pattern): StepError +
+   StepRace (the two plot steps, with the D4 plot geometry and
+   the real-data helpers) live verbatim in
+   rb-pid-scene-steps.tsx — one importer: this scene.
+   StepRing/StepLanes/StepEverywhere stay here (no plot boxes).
+   All prose lives in rb-pid-scene-labels.ts; the .tsx carries
+   geometry and Latin math tokens only.
    ============================================================ */
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, Aura, MotionTrail, DimLine } from "../shared";
+import { Scene, Lbl, Chip, Aura, MotionTrail } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RbPidLabels } from "./rb-pid-scene-labels";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
-const ACC = "var(--mod-robotics)";
-const CYAN = "var(--net-cyan)";
-const GREEN = "var(--net-green)";
-const AMBER = "var(--net-amber)";
-const VIOLET = "var(--net-violet)";
-const DANGER = "var(--danger)";
+import { RUN_P, RUN_PI, RUN_PID } from "./rb-pid-plant";
+import {
+  ACC, AMBER, CYAN, GREEN, VIOLET,
+  StepError, StepRace, plotPath, seriesExtent,
+} from "./rb-pid-scene-steps";
 
-const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const rad = (a: number) => (a * Math.PI) / 180;
 
 /* small filled triangle pointing along `angleDeg` (0 = +x, y down) */
@@ -43,39 +57,6 @@ function arrowHead(x: number, y: number, angleDeg: number, color: string, s = 9)
   const b2 = rad(angleDeg + 152);
   const p = `${x} ${y} ${x + s * Math.cos(b1)} ${y + s * Math.sin(b1)} ${x + s * Math.cos(b2)} ${y + s * Math.sin(b2)}`;
   return <polygon points={p} fill={color} />;
-}
-
-/* blueprint focus corners around a rect */
-function FocusCorners({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
-  const L = 22;
-  return (
-    <g stroke={ACC} strokeWidth={2.4} fill="none" strokeLinecap="square" opacity={0.85}>
-      <path d={`M ${x + L} ${y} L ${x} ${y} L ${x} ${y + L}`} />
-      <path d={`M ${x + w - L} ${y} L ${x + w} ${y} L ${x + w} ${y + L}`} />
-      <path d={`M ${x + L} ${y + h} L ${x} ${y + h} L ${x} ${y + h - L}`} />
-      <path d={`M ${x + w - L} ${y + h} L ${x + w} ${y + h} L ${x + w} ${y + h - L}`} />
-    </g>
-  );
-}
-
-function pathD(pts: Array<[number, number]>): string {
-  return `M ${pts[0][0]} ${pts[0][1]}` + pts.slice(1).map((p) => ` L ${p[0]} ${p[1]}`).join("");
-}
-
-/* point at fraction u along a polyline (deterministic cart placement) */
-function pointAt(pts: Array<[number, number]>, u: number): [number, number] {
-  const t = clamp01(u);
-  const lens = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
-  const total = lens.reduce((a, b) => a + b, 0);
-  let d = t * total;
-  for (let i = 0; i < lens.length; i++) {
-    if (d <= lens[i]) {
-      const f = lens[i] === 0 ? 0 : d / lens[i];
-      return [pts[i][0] + f * (pts[i + 1][0] - pts[i][0]), pts[i][1] + f * (pts[i + 1][1] - pts[i][1])];
-    }
-    d -= lens[i];
-  }
-  return pts[pts.length - 1];
 }
 
 export function RbPidScene({ step, stepT = 0, labels }: GuidedSceneProps<RbPidLabels>) {
@@ -181,150 +162,57 @@ function StepRing({ labels: L }: { labels: RbPidLabels }) {
   );
 }
 
-/* ---------- Step 2: error is the fuel ---------- */
-
-function StepError({ labels: L, stepT }: { labels: RbPidLabels; stepT: number }) {
-  const err = Math.max(0, 1 - stepT * 0.85);
-  const barY = 272 + err * 70;
-  const midY = (250 + barY + 9) / 2;
-  const num = Math.round(err * 100);
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s2Hint}</Lbl>
-      <FocusCorners x={168} y={138} w={624} h={244} />
-      <rect x={180} y={150} width={600} height={220} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-
-      {/* legend: two-line field, swatch + label */}
-      <line x1={210} y1={182} x2={232} y2={182} stroke={GREEN} strokeWidth={3} strokeDasharray="7 5" />
-      <Lbl x={332} y={182} size={12.5} fill="var(--ink-2)">{L.setpointLabel}</Lbl>
-      <line x1={210} y1={208} x2={232} y2={208} stroke={CYAN} strokeWidth={4} />
-      <Lbl x={330} y={208} size={12.5} fill="var(--ink-2)">{L.measuredLabel}</Lbl>
-
-      {/* the gauge: setpoint line above, measured bar below (stepT closes the gap) */}
-      <line x1={220} y1={250} x2={640} y2={250} stroke={GREEN} strokeWidth={2.5} strokeDasharray="8 6" />
-      <rect x={220} y={barY} width={420} height={18} rx={9} fill={CYAN} opacity={0.85} />
-
-      {/* the bracketed gap */}
-      <DimLine x1={672} y1={250} x2={672} y2={barY + 9} label={L.gapLabel} color={DANGER} />
-
-      {/* the gap number: big, red→amber, flies into the controller chip */}
-      <motion.g
-        initial={{ opacity: 0 }}
-        animate={{ opacity: [0, 1, 1, 1], x: [0, 0, -35, -35], y: [0, 0, 392 - midY, 392 - midY] }}
-        transition={{ duration: 2.4, times: [0, 0.12, 0.58, 1], ease: "linear" }}
-      >
-        <Lbl x={735} y={midY} size={26} weight={800} anchor="middle" fill={err > 0.45 ? DANGER : AMBER}>
-          {`${num}%`}
-        </Lbl>
-      </motion.g>
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.9, duration: 0.4 }}>
-        <Chip x={700} y={428} label={L.controllerChip} color={ACC} fontSize={12.5} h={28} />
-      </motion.g>
-
-      <Lbl x={480} y={478} size={12.5} fill="var(--ink-2)">{L.gaugeNote}</Lbl>
-    </motion.g>
-  );
-}
-
-/* ---------- Step 3: three correctors at once ---------- */
+/* ---------- Step 3: three correctors at once — the REAL traces ----------
+   Each card's mini-graph draws that corrector's actual command part
+   from the classic run that features it (P from the P-only run,
+   I from P+I, D from full PID) — plotPath/seriesExtent from the
+   steps split, clamped, always spanning the honest zero. The unit
+   rides the title lane ABOVE each graph (the D4 law: a zone the
+   clamped curve cannot enter); the P curve IS Kp·e(t) — the error
+   the loop senses, in newtons. The three merge into one u command. */
 
 function StepLanes({ labels: L }: { labels: RbPidLabels }) {
   const lanes = [
-    { x: 240, letter: "P", color: AMBER, role: L.pRole },
-    { x: 480, letter: "I", color: CYAN, role: L.iRole },
-    { x: 720, letter: "D", color: VIOLET, role: L.dRole },
+    { x: 240, letter: "P", color: AMBER, role: L.pRole, vals: RUN_P.p },
+    { x: 480, letter: "I", color: CYAN, role: L.iRole, vals: RUN_PI.i },
+    { x: 720, letter: "D", color: GREEN, role: L.dRole, vals: RUN_PID.d },
   ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s3Hint}</Lbl>
-      {lanes.map((ln, i) => (
-        <motion.g key={ln.letter} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.25, ...EASE }}>
-          <rect x={ln.x - 100} y={150} width={200} height={200} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-          <Lbl x={ln.x} y={188} size={22} weight={800} fill={ln.color}>{ln.letter}</Lbl>
-          <Lbl x={ln.x} y={216} size={12} fill="var(--ink-2)">{ln.role}</Lbl>
-        </motion.g>
-      ))}
+      {lanes.map((ln, i) => {
+        const box = { x: ln.x - 86, y: 262, w: 172, h: 64 };
+        const inner = { x: box.x + 8, y: box.y + 6, w: box.w - 16, h: box.h - 12 };
+        const ext = seriesExtent(ln.vals);
+        const span = ext.hi - ext.lo || 1;
+        const y0 = inner.y + inner.h - ((0 - ext.lo) / span) * inner.h;
+        return (
+          <motion.g key={ln.letter} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.25, ...EASE }}>
+            <rect x={ln.x - 100} y={150} width={200} height={200} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+            <Lbl x={ln.x} y={186} size={22} weight={800} fill={ln.color}>{ln.letter}</Lbl>
+            <Lbl x={ln.x} y={212} size={12} fill="var(--ink-2)">{ln.role}</Lbl>
 
-      {/* P spring / I tank / D damper glyphs */}
-      <g stroke={AMBER} strokeWidth={2.5} fill="none" strokeLinecap="round">
-        <path d="M 210 252 L 218 238 L 226 266 L 234 238 L 242 266 L 250 238 L 258 266 L 266 252" />
-        <line x1={202} y1={252} x2={210} y2={252} />
-        <line x1={266} y1={252} x2={274} y2={252} />
-      </g>
-      <rect x={464} y={228} width={32} height={48} rx={4} fill="none" stroke={CYAN} strokeWidth={2} />
-      <motion.rect
-        x={467} y={231} width={26} height={42} fill={CYAN} opacity={0.7}
-        initial={{ scaleY: 0 }}
-        animate={{ scaleY: 1 }}
-        transition={{ delay: 0.9, duration: 1.6, ease: "linear" }}
-        style={{ transformBox: "fill-box", transformOrigin: "50% 100%" }}
-      />
-      <g stroke={VIOLET} strokeWidth={2.5} fill="none" strokeLinecap="round">
-        <rect x={694} y={240} width={40} height={24} rx={4} />
-        <line x1={726} y1={240} x2={726} y2={264} strokeWidth={4} />
-        <line x1={734} y1={252} x2={756} y2={252} />
-      </g>
-
-      {/* the three mini graphs: spike / ramp / dip */}
-      <motion.path d="M 170 330 L 205 292 L 222 316 L 244 306 L 274 310 L 300 308" fill="none" stroke={AMBER} strokeWidth={2.5}
-        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.5, duration: 1.1, ease: "linear" }} />
-      <motion.path d="M 410 334 C 450 330 490 314 540 292" fill="none" stroke={CYAN} strokeWidth={2.5}
-        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.75, duration: 1.1, ease: "linear" }} />
-      <motion.path d="M 650 298 L 676 324 L 706 296 L 800 302" fill="none" stroke={VIOLET} strokeWidth={2.5}
-        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.0, duration: 1.1, ease: "linear" }} />
+            {/* the real corrector trace: unit in the title lane, 0-line, clamped */}
+            <Lbl x={box.x + box.w - 2} y={box.y - 7} size={11.5} anchor="end" fill="var(--ink-3)">{L.unitN}</Lbl>
+            <rect {...box} rx={8} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.2} />
+            <line x1={inner.x} y1={y0} x2={inner.x + inner.w} y2={y0} stroke="var(--ink-3)" strokeWidth={1} strokeDasharray="3 4" opacity={0.7} />
+            <motion.path
+              d={plotPath(ln.vals, inner, ext)}
+              fill="none" stroke={ln.color} strokeWidth={2.2}
+              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+              transition={{ delay: 0.5 + i * 0.25, duration: 1.2, ease: "linear" }}
+            />
+          </motion.g>
+        );
+      })}
 
       {/* merge into one command */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5, duration: 0.5 }}>
         <path d="M 240 352 C 300 392 380 406 448 410 M 480 352 L 480 406 M 720 352 C 660 392 580 406 512 410" fill="none" stroke="var(--ink-3)" strokeWidth={1.8} />
         {arrowHead(480, 418, 90, ACC)}
-        <Chip x={480} y={444} label="u(t)" color={ACC} fontSize={13} h={28} />
+        <Chip x={480} y={444} label={L.uChip} color={ACC} fontSize={13} h={28} />
       </motion.g>
       <Lbl x={480} y={486} size={12.5} fill="var(--ink-2)">{L.mergeNote}</Lbl>
-    </motion.g>
-  );
-}
-
-/* ---------- Step 4: the strip-chart race ---------- */
-
-const PTS_A: Array<[number, number]> = [[130, 335], [250, 280], [350, 210], [430, 180], [520, 292], [600, 224], [670, 268], [730, 240], [790, 256]];
-const PTS_B: Array<[number, number]> = [[130, 335], [300, 290], [480, 258], [640, 240], [740, 246], [800, 250]];
-
-function StepRace({ labels: L, stepT }: { labels: RbPidLabels; stepT: number }) {
-  const tA = clamp01(stepT / 0.45);
-  const tB = clamp01((stepT - 0.5) / 0.45);
-  const tip = pointAt(PTS_B, tB);
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s4Hint}</Lbl>
-      <Chip x={320} y={134} label={L.legendA} color={AMBER} fontSize={12} h={26} />
-      <Chip x={470} y={134} label={L.legendB} color={GREEN} fontSize={12} h={26} />
-
-      <rect x={100} y={150} width={760} height={270} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-      <line x1={130} y1={250} x2={810} y2={250} stroke={GREEN} strokeWidth={2} strokeDasharray="8 6" />
-      <Lbl x={210} y={232} size={12} fill={GREEN}>{L.legendSP}</Lbl>
-      <line x1={820} y1={224} x2={820} y2={262} stroke={GREEN} strokeWidth={2.5} strokeLinecap="round" />
-      <path d="M 820 224 L 846 232 L 820 240 Z" fill={GREEN} />
-
-      {/* run A — P only: overshoot + 2.5 ringing oscillations, then fades */}
-      <motion.path d={pathD(PTS_A)} fill="none" stroke={AMBER} strokeWidth={2.5}
-        pathLength={tA} opacity={tB > 0.02 ? 0.25 : 0.95} />
-      <Lbl x={430} y={162} size={12} fill={AMBER} opacity={tA > 0.55 ? 1 : 0}>{L.overshootLabel}</Lbl>
-
-      {/* run B — PID: clean settle on the flag */}
-      <motion.path d={pathD(PTS_B)} fill="none" stroke={GREEN} strokeWidth={2.8} pathLength={tB} />
-      <Lbl x={690} y={286} size={12} fill={GREEN} opacity={tB > 0.7 ? 1 : 0}>{L.settledLabel}</Lbl>
-
-      {/* the cart rides run B's tip */}
-      {tB > 0 ? (
-        <g transform={`translate(${tip[0]} ${tip[1] - 14})`}>
-          <MotionTrail x={-20} y={0} dir="right" len={20} color={GREEN} width={4} />
-          <rect x={-17} y={-9} width={34} height={18} rx={5} fill="var(--card)" stroke={ACC} strokeWidth={2} />
-          <circle cx={-8} cy={11} r={4.5} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.4} />
-          <circle cx={8} cy={11} r={4.5} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.4} />
-        </g>
-      ) : null}
-
-      <Lbl x={480} y={478} size={12.5} fill="var(--ink-2)">{L.tuningNote}</Lbl>
     </motion.g>
   );
 }
@@ -390,4 +278,3 @@ function StepEverywhere({ labels: L }: { labels: RbPidLabels }) {
     </motion.g>
   );
 }
-

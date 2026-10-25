@@ -1,0 +1,254 @@
+/*
+ * NAT-TABLE — the D16 laws as a test (Director §8 networking truth,
+ * ORDERS 06:27 item 1: the nat-table rebuild is not accepted until a
+ * law test pins the table; the accepted rb-frames.test.mjs pattern).
+ *
+ *   Run: bun tests/ci/nat-table.test.mjs
+ *
+ *   A. TABLE TRUTH: three rows, each row's fields are the composed
+ *      strings (priv/pud/dst "ip:port"); the exported INVERSE map IS
+ *      the PAT inverse of the table; inverseFor round-trips EVERY row
+ *      (pub port → row → same pub port, key/priv/pub bit-exact); the
+ *      stray port is behind no entry (the wall — the step-5 point);
+ *      public ports are UNIQUE per public IP (one shared public
+ *      address, three distinct ports — the PAT disambiguator), and
+ *      the private endpoints are pairwise distinct too.
+ *   B. RANGE LAWS: every private address lies inside RFC 1918
+ *      (10/8, 172.16/12, 192.168/16); the ONE public address is
+ *      exactly 203.0.113.7 (RFC 5737 TEST-NET-3); every token is
+ *      IPv4-shaped with a numeric port; private ports sit in the
+ *      ephemeral band (≥ 49152) and public ports in the registered
+ *      band below it (1024..49151) — the two bands never mix, so a
+ *      reader can tell a private port from a public one by value.
+ *   C. ONE TABLE: the guided scene AND the ambient loop read the
+ *      same pure module — import-scan law (nat-scene.tsx,
+ *      nat-scene-steps.tsx, nat-loop-samples.ts all import
+ *      nat-table) plus VALUE laws (the loop's published row, header
+ *      chips, both flow objects and its inverse map are derived by
+ *      the table module's own functions, asserted bit-exact here;
+ *      the loop re-declares nothing).
+ *   D. CLOCK: one deterministic choreography — flowAt segments are
+ *      monotone with exact boundaries, flowPhase is the within-
+ *      segment phase clamped to [0, 1], clamp01 is the single
+ *      clamp; the loop's DUR (24 s) stays lockstepped by the
+ *      manifest generator (not re-asserted here).
+ *   E. LANE GEOMETRY (the S5 law, CI-pinnable): the step-3 header
+ *      cards and the packet lane never intersect each other; the
+ *      packet lane crosses ONLY the gateway box (the one intended
+ *      overlap) and its midpoint is EXACTLY the gateway centre (the
+ *      priv→pub flip happens on the machine); table rows sit inside
+ *      the table box, below the title lane, above the caption, and
+ *      the caption clears the DWG title block (top = 502); the
+ *      step-4 lookup card stays inside the frame's inner brackets
+ *      (520) with its three rows inside the card.
+ */
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { ok, strictEq, failures } from "./assert.mjs";
+import {
+  NAT_FLOWS, FLOW_KEYS, PUB_IP, DST_IP, DST_PORT, STRAY_PORT,
+  rowFor, INVERSE, inverseFor, headerLines,
+  FLOW_COUNT, clamp01, flowAt, flowPhase,
+  S3_BEFORE_BOX, S3_GATEWAY_BOX, S3_AFTER_BOX, S3_PACKET_LANE, packetX,
+  S3_TABLE_BOX, S3_TITLE_LANE, S3_ROW_H, S3_ROW_RECTS, S3_CAPTION_Y,
+  S4_LOOKUP_BOX, S4_LOOKUP_ROWS,
+} from "../../src/components/animations/networking/nat-table.ts";
+import {
+  ROW_INSIDE, ROW_OUTSIDE, NAT_ROW, HDR_BEFORE, HDR_AFTER,
+  OUT_FLOW, BACK_FLOW, INVERSE_MAP, TABLE_ROWS, DUR as LOOP_DUR,
+} from "../../src/components/animations/ambient/networking/nat-loop-samples.ts";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+let total = 0;
+const law = (name, cond) => { total++; return ok(name, cond); };
+const lawEq = (name, got, want) => { total++; return strictEq(name, got, want); };
+
+/* ---------- A. TABLE TRUTH ---------- */
+
+lawEq("the table has exactly three rows (laptop, phone, console)", FLOW_COUNT, 3);
+lawEq("FLOW_KEYS is the table's row order", JSON.stringify(FLOW_KEYS),
+  JSON.stringify(["laptop", "phone", "console"]));
+lawEq("NAT_FLOWS carries the three RFC 1918 hosts on 192.168.1.x",
+  JSON.stringify(NAT_FLOWS.map((f) => f.privIp)),
+  JSON.stringify(["192.168.1.10", "192.168.1.20", "192.168.1.30"]));
+
+const rows = FLOW_KEYS.map(rowFor);
+for (const r of rows) {
+  lawEq(`row ${r.key}: priv == "ip:port" composed from its parts`, r.priv, `${r.privIp}:${r.privPort}`);
+  lawEq(`row ${r.key}: pub == the ONE public address on its own port`, r.pub, `${r.pubIp}:${r.pubPort}`);
+  lawEq(`row ${r.key}: dst == the outside server, untouched by NAT`, r.dst, `${DST_IP}:${DST_PORT}`);
+  law(`row ${r.key}: pubIp IS the shared PUB_IP constant`, r.pubIp === PUB_IP);
+}
+
+/* the exported INVERSE map IS the PAT inverse of the table */
+lawEq("INVERSE has one entry per public port (3 entries)", Object.keys(INVERSE).length, 3);
+for (const r of rows) {
+  lawEq(`INVERSE[${r.pubPort}] == ${r.priv} (the PAT inverse, exact)`, INVERSE[r.pubPort], r.priv);
+}
+/* the Director's inversion law: inverseFor round-trips EVERY row */
+for (const r of rows) {
+  const back = inverseFor(r.pubPort);
+  law(`inverseFor(${r.pubPort}) round-trips row ${r.key}: defined, same key, same priv AND pub (bit-exact)`,
+    back !== undefined && back.key === r.key && back.priv === r.priv && back.pub === r.pub);
+}
+/* the wall: the unsolicited packet's port is behind NO entry */
+lawEq("inverseFor(STRAY_PORT) is undefined (no table entry — the step-5 wall)",
+  inverseFor(STRAY_PORT), undefined);
+law("STRAY_PORT is not any flow's private or public port (the wall is real)",
+  NAT_FLOWS.every((f) => f.pubPort !== STRAY_PORT && f.privPort !== STRAY_PORT));
+
+/* uniqueness: public ports unique per public IP (PAT disambiguator) */
+const pubPorts = rows.map((r) => r.pubPort);
+law("public ports are pairwise DISTINCT (three flows, three translations)",
+  new Set(pubPorts).size === pubPorts.length);
+law("every row shares the ONE public IP (the house's single address)",
+  rows.every((r) => r.pubIp === PUB_IP));
+const privIps = rows.map((r) => r.privIp);
+const privPorts = rows.map((r) => r.privPort);
+law("private IPs are pairwise distinct", new Set(privIps).size === privIps.length);
+law("private ports are pairwise distinct", new Set(privPorts).size === privPorts.length);
+
+/* headerLines: the ONE rewritten field per direction */
+for (const k of FLOW_KEYS) {
+  const out = headerLines(k, "out");
+  const r = rowFor(k);
+  law(`headerLines(${k}, out): src rewritten priv→pub, dst untouched, field == "src"`,
+    out.before.src === r.priv && out.after.src === r.pub
+    && out.before.dst === r.dst && out.after.dst === r.dst && out.field === "src");
+  const back = headerLines(k, "in");
+  law(`headerLines(${k}, in): dst rewritten pub→priv on the way back, src untouched, field == "dst"`,
+    back.before.dst === r.pub && back.after.dst === r.priv
+    && back.before.src === r.dst && back.after.src === r.dst && back.field === "dst");
+}
+
+/* ---------- B. RANGE LAWS ---------- */
+
+const IPV4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
+const octets = (ip) => {
+  const m = IPV4.exec(ip);
+  return m ? m.slice(1).map(Number) : null;
+};
+const inRfc1918 = (ip) => {
+  const o = octets(ip);
+  if (!o || o.some((n) => n > 255)) return false;
+  const [a, b] = o;
+  return a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168);
+};
+const inTestNet3 = (ip) => {
+  const o = octets(ip);
+  return !!o && o[0] === 203 && o[1] === 0 && o[2] === 113;
+};
+
+for (const r of rows) {
+  law(`row ${r.key}: privIp ${r.privIp} lies inside RFC 1918 (private)`, inRfc1918(r.privIp));
+  law(`row ${r.key}: pubIp ${r.pubIp} lies inside RFC 5737 TEST-NET-3 (documentation public)`,
+    inTestNet3(r.pubIp));
+  law(`row ${r.key}: both tokens are IPv4-shaped with numeric ports`,
+    octets(r.privIp) !== null && octets(r.pubIp) !== null
+    && /^\d{1,5}$/.test(r.privPort) && /^\d{1,5}$/.test(r.pubPort));
+  law(`row ${r.key}: private port ${r.privPort} sits in the ephemeral band (≥ 49152)`,
+    Number(r.privPort) >= 49152 && Number(r.privPort) <= 65535);
+  law(`row ${r.key}: public port ${r.pubPort} sits in the registered band (1024..49151) — the bands never mix`,
+    Number(r.pubPort) >= 1024 && Number(r.pubPort) < 49152);
+}
+lawEq("PUB_IP is exactly 203.0.113.7 (TEST-NET-3, the module header's claim)", PUB_IP, "203.0.113.7");
+lawEq("the one public address has three distinct translations (the PAT law in one line)",
+  JSON.stringify(pubPorts), JSON.stringify(["40001", "40002", "40003"]));
+
+/* ---------- C. ONE TABLE (scene + loop read the same module) ---------- */
+
+const readSrc = (rel) => readFileSync(join(HERE, "../../", rel), "utf8");
+const sceneSrc = readSrc("src/components/animations/networking/nat-scene.tsx");
+const stepsSrc = readSrc("src/components/animations/networking/nat-scene-steps.tsx");
+const loopSamplesSrc = readSrc("src/components/animations/ambient/networking/nat-loop-samples.ts");
+law("the guided scene imports the nat-table module (./nat-table)",
+  /from\s+"\.\//.test(sceneSrc) && /nat-table/.test(sceneSrc));
+law("the scene step components import the nat-table module too",
+  /nat-table/.test(stepsSrc));
+law("the ambient loop's samples import the nat-table module (../../networking/nat-table)",
+  /from\s+"\.\.\/\.\.\/networking\/nat-table"/.test(loopSamplesSrc));
+law("the loop samples re-declare NO local table (no literal NAT_FLOWS/rowFor definition of their own)",
+  !/const\s+NAT_FLOWS/.test(loopSamplesSrc) && !/function\s+rowFor/.test(loopSamplesSrc));
+
+/* the loop's published values ARE the table module's outputs */
+const r0 = rowFor("laptop");
+const hOut = headerLines("laptop", "out");
+const hBack = headerLines("laptop", "in");
+lawEq("the loop's ROW_INSIDE is the table's priv, bit-exact", ROW_INSIDE, r0.priv);
+lawEq("the loop's ROW_OUTSIDE is the table's pub, bit-exact", ROW_OUTSIDE, r0.pub);
+lawEq("the loop's NAT_ROW is the composed table row", JSON.stringify(NAT_ROW),
+  JSON.stringify({ inside: r0.priv, outside: r0.pub }));
+lawEq("the loop's HDR_BEFORE is the table's outbound before.src", HDR_BEFORE, `src ${hOut.before.src}`);
+lawEq("the loop's HDR_AFTER is the table's outbound after.src", HDR_AFTER, `src ${hOut.after.src}`);
+lawEq("the loop's OUT_FLOW is the table's outbound pair (src rewritten)",
+  JSON.stringify(OUT_FLOW),
+  JSON.stringify({ field: "src", from: r0.priv, to: r0.pub }));
+lawEq("the loop's BACK_FLOW is the table's inbound pair (dst rewritten)",
+  JSON.stringify(BACK_FLOW),
+  JSON.stringify({ field: "dst", from: r0.pub, to: r0.priv }));
+lawEq("the loop's INVERSE_MAP is derived from inverseFor (no second source of truth)",
+  JSON.stringify(INVERSE_MAP), JSON.stringify({ [r0.pub]: r0.priv }));
+lawEq("the loop renders exactly the table's rows (one row, the story's row)",
+  JSON.stringify(TABLE_ROWS), JSON.stringify([{ inside: r0.priv, outside: r0.pub }]));
+lawEq("the loop's DUR is the 24 s standard (20–40 s rhythm)", LOOP_DUR, 24);
+
+/* ---------- D. CLOCK (one deterministic choreography) ---------- */
+
+lawEq("clamp01 pins to [0, 1] on both sides", JSON.stringify([clamp01(-0.5), clamp01(0.5), clamp01(1.5)]),
+  JSON.stringify([0, 0.5, 1]));
+lawEq("flowAt(0) == 0 (the first flow owns the stage at stepT 0)", flowAt(0), 0);
+lawEq("flowAt(1) == the LAST flow (the clock ends on console)", flowAt(1), FLOW_COUNT - 1);
+lawEq("flowAt segment boundaries are exact: flowAt(i/3) == i for i = 0..2",
+  JSON.stringify([0, 1, 2].map((i) => flowAt(i / 3))), JSON.stringify([0, 1, 2]));
+law("flowAt is monotone non-decreasing over the clock grid",
+  Array.from({ length: 101 }, (_, i) => flowAt(i / 100))
+    .every((v, i, a) => i === 0 || v >= a[i - 1]));
+law("flowAt never leaves [0, FLOW_COUNT-1] even far outside [0,1]",
+  flowAt(-3) === 0 && flowAt(7) === FLOW_COUNT - 1);
+for (let i = 0; i < FLOW_COUNT; i++) {
+  const mid = (i + 0.5) / FLOW_COUNT;
+  lawEq(`flowPhase(${mid.toFixed(4)}, ${i}) == 0.5 (the segment's midpoint)`, flowPhase(mid, i), 0.5);
+  law(`flowPhase(t, ${i}) == 0 outside segment ${i} (clamped, no bleed)`,
+    flowPhase(i / FLOW_COUNT - 0.01, i) === 0 && flowPhase((i + 1) / FLOW_COUNT + 0.01, i) === 1);
+}
+law("flowPhase stays inside [0, 1] over the full grid for every segment",
+  Array.from({ length: 101 }, (_, i) => i / 100)
+    .every((t) => [0, 1, 2].every((i) => flowPhase(t, i) >= 0 && flowPhase(t, i) <= 1)));
+
+/* ---------- E. LANE GEOMETRY (the S5 law) ---------- */
+
+const intersect = (a, b) =>
+  a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+law("step 3: the BEFORE and AFTER header cards never intersect (the gateway box sits between them)",
+  !intersect(S3_BEFORE_BOX, S3_AFTER_BOX));
+law("step 3: the packet lane never intersects the BEFORE or AFTER card (only the gateway)",
+  !intersect(S3_PACKET_LANE, S3_BEFORE_BOX) && !intersect(S3_PACKET_LANE, S3_AFTER_BOX));
+law("step 3: the packet lane DOES cross the gateway box (the one intended overlap — the flip happens on the machine)",
+  intersect(S3_PACKET_LANE, S3_GATEWAY_BOX));
+lawEq("packetX(0) == 364 and packetX(1) == 596 (the swept body's edges)",
+  JSON.stringify([packetX(0), packetX(1)]), JSON.stringify([364, 596]));
+lawEq("packetX(0.5) == 480 == the gateway box centre (402 + 156/2) — the token flips exactly on the machine",
+  packetX(0.5), S3_GATEWAY_BOX.x + S3_GATEWAY_BOX.w / 2);
+law("step 3: the table rows sit inside the table box",
+  S3_ROW_RECTS.every((b) => b.x >= S3_TABLE_BOX.x && b.x + b.w <= S3_TABLE_BOX.x + S3_TABLE_BOX.w
+    && b.y >= S3_TABLE_BOX.y && b.y + b.h <= S3_TABLE_BOX.y + S3_TABLE_BOX.h));
+law("step 3: the rows never enter the title lane (title bottom 298 < row 0 top)",
+  S3_ROW_RECTS.every((b) => b.y >= S3_TITLE_LANE.y + S3_TITLE_LANE.h));
+law("step 3: three rows of the documented height, evenly stacked (44 px pitch)",
+  S3_ROW_RECTS.length === 3 && S3_ROW_H === 44
+  && S3_ROW_RECTS[1].y === S3_ROW_RECTS[0].y + S3_ROW_H
+  && S3_ROW_RECTS[2].y === S3_ROW_RECTS[1].y + S3_ROW_H);
+law("step 3: the caption baseline (494) clears the DWG title block (top = 502)",
+  S3_CAPTION_Y < 502);
+law("step 4: the lookup card stays inside the frame's inner brackets (bottom ≤ 520)",
+  S4_LOOKUP_BOX.y + S4_LOOKUP_BOX.h <= 520);
+law("step 4: the three lookup rows sit inside the card",
+  S4_LOOKUP_ROWS.every((b) => b.x >= S4_LOOKUP_BOX.x && b.x + b.w <= S4_LOOKUP_BOX.x + S4_LOOKUP_BOX.w
+    && b.y >= S4_LOOKUP_BOX.y && b.y + b.h <= S4_LOOKUP_BOX.y + S4_LOOKUP_BOX.h));
+
+/* ---------- the verdict ---------- */
+const fails = failures();
+console.log(fails === 0 ? `${total} assertions green` : `${total} assertions, ${fails} FAILED`);
+process.exit(fails === 0 ? 0 : 1);

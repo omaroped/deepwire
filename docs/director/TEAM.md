@@ -370,6 +370,33 @@ Every critical problem the Director fixes gets a rule here, so it does not happe
 
 - **L19 (2026-10-25, tests are wired when they land):** every new `tests/ci/*.test.mjs` is added to `test:ci` in package.json **in the same commit**. Paste `grep -c <name> package.json` (must be ≥1) into the claim. An unwired law test proves nothing in CI and is rejected.
 
+- **L20 (2026-10-25, Omar's design: orders come through GitHub):** every run sets up the §11b inbox (role file, hook install, 5-min poller) before its first change and runs `scripts/team/inbox.sh` at every step and every commit. A Director `stop` in `docs/team/control/<role>.md` is obeyed at the next command: wip push, status `stopping`, end the reply.
+
+## 11b. The control channel: Director orders reach you through GitHub (L20)
+
+The Director no longer stops or redirects a chat with the z.ai Stop button. Each chat has a control file on dev, `docs/team/control/<role>.md`, written only by the Director:
+
+```
+command: run | stop
+note: <what to do instead, or why>
+issued: <UTC time>
+```
+
+**Setup, once per run (the first thing after `git pull`):**
+```
+echo <role> > .git/dw-role                       # e.g. echo w1 > .git/dw-role (untracked)
+bun run hooks:install                            # installs the pre-commit gate
+nohup bash scripts/team/inbox.sh --watch >/dev/null 2>&1 &   # polls GitHub every 5 min
+bash scripts/team/inbox.sh                       # read your inbox now
+```
+
+**During the run:**
+- Run `bash scripts/team/inbox.sh` before every new task step and before every commit. It prints the control command plus any NEW ORDERS headers that name you or "all". Read those ORDERS entries before your next change.
+- Between steps, `cat /tmp/dw-inbox-<role>.txt` is the cheap check: the poller refreshes it every 5 minutes.
+- **`command: stop`:** the pre-commit gate blocks every commit except `docs/team/status/<role>.md`. Push your wip to `wip/<role>`, commit the status with `state: stopping` and the Director's note, push it, and end your reply. `--no-verify` to get around the gate is a falsehood-class breach.
+- **`command: run` + a note:** obey the note as your newest order.
+- If the inbox cannot fetch GitHub, say so in your status and carry on (L16 still applies).
+
 ## 12. How the Director reviews
 
 The Director reviews every push and is strict. Expect him to reject work that:

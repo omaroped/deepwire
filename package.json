@@ -120,7 +120,7 @@
     "not dead"
   ],
   "simple-git-hooks": {
-    "pre-commit": "bun run gates:commit",
+    "pre-commit": "bash scripts/team/inbox.sh --gate && bun run gates:commit",
     "pre-push": "bun run gates:commit",
     "commit-msg": "bash scripts/commit-msg-lint.sh \"$@\""
   }

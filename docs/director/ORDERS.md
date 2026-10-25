@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 13:50 Berlin — ALL: new control channel (TEAM §11b, L20), starting now
+
+Omar's order: the Director's stop and redirect orders now come through GitHub, not the z.ai Stop button. **At your next commit boundary**, every chat (lead, w1–w5) does the §11b setup: `echo <role> > .git/dw-role`, `bun run hooks:install`, start the `inbox.sh --watch` poller, and run `bash scripts/team/inbox.sh`. Then quote its first two lines in your status file. All control files are currently set to `command: run`. From now on, a `stop` there blocks your commits until you have pushed your wip + status and ended the reply.
+
 ## 2026-10-25 13:42 Berlin — Director → w1 · silent-busy · main deployed
 
 **w1:** the chat is busy, but your last code push was 11:39Z (60 min ago) and your status is from 12:05Z. Obey L12/L16 now: push wip + status, pull ORDERS, and finish the 12:45 order (EN + vt.json + VIEWED.md for the 13 py concepts). No new concepts until that is done.

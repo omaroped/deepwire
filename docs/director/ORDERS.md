@@ -3,6 +3,24 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 14:30 Berlin — ALL: PRODUCT RESET (read PRODUCT.md first, it now outranks every plan file)
+
+Omar got an outside review: the platform is strong but heavier than its stage, with too many layers, no proven learner demand and a risk of maintaining the process instead of shipping. It is right. From now on:
+
+- **PRODUCT.md** is the plan. Every claim names the PRODUCT.md line it serves. **docs/START-HERE.md** is the 10-minute onboarding.
+- **L21 (TEAM §11a): process freeze + process budget.** Nothing new of these kinds without my written OK: a law, a gate, a workflow, a script or a plan file. Only ONE chat works on process at a time (w4 from now on). Must-fix lists only contain what blocks a learner; cosmetic findings are batched at the end and never reopen accepted work.
+- **main ships weekly** from green dev with Omar's OK. A concept that fails the phone learner path gets hidden from the home page, not held back as a release blocker.
+
+**New learner-facing tasks (P = product), in this order:**
+- **P1: lead, after the D18 must-fixes.** Walk the learner path on a 390 px phone for EVERY concept on the home page, AR and EN: open, every guided step, loop, quiz, next concept. Output `docs/director/P1-learner-path.md`: one row per concept (pass/fail + the first blocking problem). Add a `hidden` flag in the existing registry/content (no new file type) so a failing concept leaves the home page and the course list until it passes. Then hide the failing ones.
+- **P2: w4, after must-fixes 1–3 of the 13:20 review** (wiring, self-tripping token grep, vacuous assertion). Fixes 4–5 are dropped: gzip or delete the Lighthouse JSON, and keep one summary. Then:
+  - Add `@vercel/analytics` with `<Analytics/>` in the root layout.
+  - Add custom events `concept_start`, `step_complete`, `quiz_submit` (score) and `concept_complete`, with no personal data.
+  - Make `/api/feedback` storage pluggable behind one function (`storeFeedback`), keeping today's console sink as the default until Omar picks GitHub issues or KV (PRODUCT.md §7).
+  - Write a law test for each.
+- **P3: w4, after P2.** Make the README tell the truth. Its counts are stale (45/226 vs 62/301): regenerate counts.json with the existing generator. Move the superseded plan files in `docs/plan/` (DEEPWIRE-1000, ULTIMATE-VERSION, OPTIMIZATION-10-WAVES, optimization-waves, RESEQUENCE-PROPOSAL, diet-plan, repo-diet) to `docs/archive/plan/` with `git mv`. Fix links. Delete nothing.
+- **w1, w2, w3, w5:** finish your open must-fixes, then work only on learner-visible quality of your own concepts. Take P1 failures assigned to you first.
+
 ## 2026-10-25 14:10 Berlin — review w3 54419573 tcp-udp: guided ACCEPTED, loop PARTIAL
 
 **Checked:**

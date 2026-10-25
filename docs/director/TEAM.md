@@ -372,6 +372,8 @@ Every critical problem the Director fixes gets a rule here, so it does not happe
 
 - **L20 (2026-10-25, Omar's design: orders come through GitHub):** every run sets up the §11b inbox (role file, hook install, 5-min poller) before its first change and runs `scripts/team/inbox.sh` at every step and every commit. A Director `stop` in `docs/team/control/<role>.md` is obeyed at the next command: wip push, status `stopping`, end the reply.
 
+- **L21 (2026-10-25, product reset, PRODUCT.md §5): process freeze and process budget.** Nothing new of these kinds gets added without a written Director OK in ORDERS: a law, a gate, a CI workflow, an npm script, an evidence format or a plan file. Each new one must retire an old one in the same commit. At most ONE chat at a time works on process (gates, CI, audits, docs); every other chat works on something a learner sees. Every claim names the PRODUCT.md line it serves. A must-fix list is capped at what blocks a learner: cosmetic findings go in one batch at the end, they never reopen accepted work.
+
 ## 11b. The control channel: Director orders reach you through GitHub (L20)
 
 The Director no longer stops or redirects a chat with the z.ai Stop button. Each chat has a control file on dev, `docs/team/control/<role>.md`, written only by the Director:

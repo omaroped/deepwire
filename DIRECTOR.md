@@ -15,6 +15,8 @@
 
 ---
 
+> **2026-10-25: PRODUCT.md outranks this file.** Read it first. The D-queue below continues only where it serves PRODUCT.md §2 (MVP done) or §3 (the three numbers).
+
 ## 0. The one sentence
 
 **Ship a finished Arabic-first learning product that a student in Cairo, Riyadh, Amman

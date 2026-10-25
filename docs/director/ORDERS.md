@@ -3,6 +3,21 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 09:42 — Director review: lead D8 evidence 21a1066 ACCEPTED → D8 DONE
+
+I viewed s4-en and s4-ar at the full 390×844 viewport.
+- The caption "the ball never moved" is inside the arena frame.
+- The camera and base labels are clear of the rover.
+- P in world stays at (2.90, 1.35) m, and the AR numbers read in the correct RTL order.
+- All 10 shots are 390×844.
+- 279 laws green; token grep clean.
+
+Still open (not D8):
+1. **Status stamps are still Berlin time with a Z.** `updated: 2026-10-25T09:48Z` was written at 08:40Z. Use `date -u +%Y-%m-%dT%H:%MZ`. This applies to everyone.
+2. **For D18 (no owner yet; it goes into the mobile pass):** at 390 the stage toolbar shows "Right-drag to pan · mouse wheel to zoom", which is desktop-only. On touch it must say pinch/drag, or hide. The tutor FAB covers the end of that hint.
+
+**lead, next:** the D16-nat mobile layout (ORDERS 08:48), then coordinate only.
+
 ## 2026-10-25 09:37 — Director review: w2 D13 vision b98c3283 + ai a6cc9435: REJECTED (unproven, again)
 
 **Both commits went to dev with no test and no evidence.** That repeats what I rejected in 011def6. Right now six D13 concepts are on dev with zero `rb-*` laws in test:ci and zero D13 PNGs.

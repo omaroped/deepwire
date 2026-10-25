@@ -499,7 +499,7 @@ Run `bun scripts/quiz-census.mjs` and write the before/after counts in REPORTS.m
 | D5 | **rb-kinematics** angle convention + metres + FK chain step + loop | same | DONE |
 | D6 | **rb-localization** particle filter rebuild per §5 | same + convergence plot visible | DONE (Director 07:0x: 2000-draw law + full 390×844 shots) |
 | D7 | **rb-slam** occupancy-grid + drift + pose-graph loop closure per §5 | same | DONE (Director 07:3x: rayHits ray-stop law in test:ci + full 390×844 shots) |
-| D8 | **rb-frames** | same | REOPENED (Director 07:3x: mobile panel + lesson text still say T_world_tool; caption clipped) |
+| D8 | **rb-frames** | same | DONE (Director 21a1066: 279 laws + 10 full 390×844 re-shots viewed) |
 | D9 | **rb-planning** (A\*) | same | DONE (Director 05:09: path-to-goal law) |
 | D10 | **rb-sensors** | same | DONE (Director 33fa817) |
 | D11 | **rb-actuators** | same | DONE (Director 07:0x: fixes + full 390×844 shots) |

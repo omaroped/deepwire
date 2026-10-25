@@ -16,7 +16,7 @@
      are re-exported verbatim for the measured mast run and the
      live pan), U+2212 for any minus, Arabic-Indic digits in AR.
    - RotTriad: the shared AxisTriad inside the frame's OWN
-     orientation — world axis-aligned, base/tool/camera rotated
+     orientation — world axis-aligned, base/camera rotated
      by their true heading (screen rotate = −th, one y-flip).
    - FrameChip (live readouts), CamGlyph + mount marks, the
      tree pills/chain, the mini task glyphs, arcPathW, STAMP.
@@ -39,7 +39,6 @@ export const ACC = "var(--mod-robotics)";
 export const AMBER = "var(--net-amber)";
 export const VIOLET = "var(--net-violet)";
 export const CYAN = "var(--net-cyan)";
-export const TOOL_RED = "var(--danger)";
 
 /* ---------- the derived view (D2b: no hand-placed origins) ---------- */
 
@@ -90,7 +89,7 @@ export function arcPathW(c: WorldPt, rM: number, a0: number, a1: number): string
 /* ---------- the shared triad in the frame's own orientation ---------- */
 
 /** the rb-kit AxisTriad wrapped in the frame's TRUE heading: the
- *  world frame draws axis-aligned; base/tool/camera rotate with
+ *  world frame draws axis-aligned; base/camera rotate with
  *  their real orientation (screen rotate = −th, the y-flip). The
  *  colours are FRAME_COLORS via AxisTriad — the one code (R5). */
 export function RotTriad({
@@ -127,7 +126,7 @@ export function CamGlyph({ p, th, color = VIOLET }: { p: { x: number; y: number 
   );
 }
 
-/** the mount bolt under a frame origin (the tool bracket's pivot) */
+/** the mount bolt under a frame origin (a bolted mount's pivot) */
 export function MountDot({ p, color }: { p: { x: number; y: number }; color: string }) {
   return <circle cx={p.x} cy={p.y} r={3.2} fill="var(--card)" stroke={color} strokeWidth={1.6} />;
 }

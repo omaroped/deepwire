@@ -17,11 +17,11 @@ import { motion } from "framer-motion";
 import { Lbl, Chip, DimLine } from "../shared";
 import type { RbFramesLabels } from "./rb-frames-scene-labels";
 import {
-  ACC, AMBER, CYAN, TOOL_RED, VIOLET,
+  ACC, AMBER, CYAN, VIOLET,
   MiniTaskGlyph, TreeChain, arrowHead, fmtAngle, fmtLen, fmtPt,
   type WorldPt,
 } from "./rb-frames-kit";
-import { MAST_LEN, PAN_FROM, PAN_TO, P_WORLD, T_BASE_TOOL, T_BASE_CAMERA, type SE2 } from "./rb-frames-poses";
+import { MAST_LEN, PAN_FROM, PAN_TO, P_WORLD, type SE2 } from "./rb-frames-poses";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import { MVIEW, NoteLines, Panel, Row, arcEndM, arcPathM, Hint } from "./rb-frames-scene-mobile";
 
@@ -62,10 +62,11 @@ export function MStepFrames({ labels: L, pCam }: { labels: RbFramesLabels; pCam:
 /* ---------- step 2 (idx 1) — the transform, and its two parts ----------
    The mast run measured (DimLine, metres) + the camera yaw arc on
    the phone band; the panel reads the transform's two parts and
-   the tool's world translation, updating as the rover drives. */
+   the product's world translation, updating as the rover drives:
+   the chain closes ON the ball. */
 
-export function MStepTransform({ labels: L, base, cam, tool, pan }: {
-  labels: RbFramesLabels; base: SE2; cam: SE2; tool: SE2; pan: number;
+export function MStepTransform({ labels: L, base, cam, ball, pan }: {
+  labels: RbFramesLabels; base: SE2; cam: SE2; ball: SE2; pan: number;
 }) {
   const baseS = MVIEW.toScreen(base);
   const camS = MVIEW.toScreen(cam);
@@ -94,7 +95,7 @@ export function MStepTransform({ labels: L, base, cam, tool, pan }: {
       <Panel>
         <PRow y={486} label={L.transLabel} value={fmtLen(MAST_LEN, L.lang)} color={ACC} />
         <PRow y={526} label={L.rotLabel} value={fmtAngle(pan, L.lang)} color={VIOLET} />
-        <PRow y={566} label={L.toolInWorld} value={fmtPt(tool, L.lang, L.unitM)} color={TOOL_RED} />
+        <PRow y={566} label="T_world_ball" value={fmtPt(ball, L.lang, L.unitM)} color={CYAN} />
         <NoteLines text={L.s1Footer} y={604} />
       </Panel>
     </motion.g>
@@ -105,8 +106,8 @@ export function MStepTransform({ labels: L, base, cam, tool, pan }: {
    The tree compacted onto the phone band (world→base→camera→ball
    pills, one R·t chip per branch, the query pulse walking ball→world);
    the panel carries the chaining equation and its worked numbers —
-   the two hop transforms and the composed tool translation, all live
-   from the SAME chain the lesson drives. */
+   the base pose, the live mount and the product, all live from the
+   SAME chain the lesson drives: the product IS the ball's place. */
 
 const MTREE_X = 140;
 const MTREE_YS = [152, 216, 280, 344];
@@ -114,7 +115,7 @@ const MTREE_YS = [152, 216, 280, 344];
    the desktop diagrams' LITF timing, re-based on the phone rows */
 const MLITF = [0.91, 0.577, 0.244, 0.02];
 
-export function MStepTree({ labels: L, base, tool }: { labels: RbFramesLabels; base: SE2; tool: SE2 }) {
+export function MStepTree({ labels: L, base, cam, ball }: { labels: RbFramesLabels; base: SE2; cam: SE2; ball: SE2 }) {
   const names = [L.nWorld, L.nBase, L.nCamera, L.nBall];
   const colors = [AMBER, ACC, VIOLET, CYAN];
   return (
@@ -142,12 +143,13 @@ export function MStepTree({ labels: L, base, tool }: { labels: RbFramesLabels; b
           initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1] }} transition={{ duration: 2.3, delay: 1.5, times: [0, Math.max(0.001, MLITF[i] - 0.015), MLITF[i], 1] }} />
       ))}
 
-      {/* the chaining equation + its worked numbers */}
+      {/* the chaining equation + its worked numbers — the SAME live
+          chain the stage draws: the product's translation IS P */}
       <Panel>
         <Lbl x={195} y={472} size={12} weight={700} fill={ACC}>{L.chainEq}</Lbl>
         <Row y={508} label="T_world_base" value={fmtPt(base, L.lang, L.unitM)} />
-        <Row y={540} label="T_base_camera" value={fmtPt(T_BASE_CAMERA, L.lang, L.unitM)} />
-        <Row y={572} label="T_world_tool" value={fmtPt(tool, L.lang, L.unitM)} valueColor={ACC} />
+        <Row y={540} label="T_base_camera" value={fmtPt(cam, L.lang, L.unitM)} />
+        <Row y={572} label="T_world_ball" value={fmtPt(ball, L.lang, L.unitM)} valueColor={CYAN} />
         <NoteLines text={L.chainNote} y={602} />
       </Panel>
     </motion.g>

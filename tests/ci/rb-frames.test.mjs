@@ -5,15 +5,15 @@
  *
  *   Run: bun tests/ci/rb-frames.test.mjs   (bun imports TS natively)
  *
- * One rover — tool mount T_BASE_TOOL (0.10, −0.13, +38°) and camera
- * mast T_BASE_CAMERA (0.18, +0.10, 0°) — two truth surfaces:
+ * One rover — camera mast T_BASE_CAMERA (0.18, +0.10, 0°) — two truth
+ * surfaces:
  *
  *   A. GUIDED SCENE (rb-frames-poses.ts): the SE2 algebra is pinned
  *      against an INDEPENDENT hand recomputation (own naive
  *      compose/inverse, no shared code, no rounding) — identity,
  *      associativity, the expressIn ∘ compose round trip over the
- *      room corners + P, the CHAIN law (worldTool/worldCam == hand
- *      compose of the published base with the mounts; baseCamera ==
+ *      room corners + P, the CHAIN law (worldCam == hand
+ *      compose of the published base with the mount; baseCamera ==
  *      bolt + live pan), the BALL chain (D8: worldBase · baseCamera ·
  *      cameraBall == worldBall, whose translation IS P — the chain
  *      closes on the ball), pInWorld frozen exactly, pInCam/pInBase ==
@@ -40,6 +40,17 @@
  *      (measured: zero hyphen glyphs of ANY kind); ar/en key trees
  *      mirror; the Latin math tokens (chainEq, R · t) are
  *      language-neutral; each tree knows its own language.
+ *   D. FRAME-NAMING LAW (D8 reopen, ORDERS 07:34): every rb-frames
+ *      source file — scene, kit, poses, panels, loop, labels, the
+ *      content record, the generated record and the courses YAML
+ *      sources — names ONLY frames that are nodes of the tree
+ *      world→base→camera→ball: every Latin T-token's components are
+ *      tree nodes, every AxisTriad identity is a tree node, and the
+ *      legacy tool frame appears NOWHERE (no T_*_tool token, no
+ *      T_BASE_TOOL/baseTool/worldTool/nTool/toolInWorld/TOOL_RED
+ *      identifier, no "tool" word and no «الأداة» in any source —
+ *      the equation, the readout row and the lesson text all speak
+ *      the ball chain).
  *
  * Measured floors (worst deviations at writing time):
  *   - chain recomposition vs the hand SE2: worst 0.0050 m/axis (the
@@ -48,11 +59,11 @@
  *     0.01 = one q2 rounding carried through the rotation);
  *   - module expressW ∘ expressIn worst 0.0100 m (honest two-rounding
  *     floor 0.0121; expressIn ∘ expressW measured 0);
- *   - associativity of the FULL chain (base · tool · camera) worst
+ *   - associativity of the composed chain (base · camera · ball) worst
  *     0.0100 m/axis = one q2 grid step: the two association paths q2
  *     their INTERMEDIATES independently, so 1e-9 is unreachable once
- *     compose quantizes (the mount-only triple is exact at 1e-9) —
- *     the grid law is the meaningful truth, see the header note;
+ *     compose quantizes — the grid law is the meaningful truth, see
+ *     the header note;
  *   - the BALL chain (D8): hand fold vs the published worldBall worst
  *     0.0074 m ≤ 0.0121 (two independent q2 roundings); worldBall's
  *     translation vs P and expressIn(worldBall, P) both measured 0 at
@@ -77,7 +88,7 @@ import {
 import { FRAME_COLORS } from "../../src/components/animations/robotics/rb-kit/frames.tsx";
 import {
   DEG, rad, compose, expressIn, expressW, ROOM, ROOM_WALLS, P_WORLD,
-  PATH_A, PATH_B, HEADING, DRIVE_PATH, WORLD_BOUNDS, T_BASE_TOOL,
+  PATH_A, PATH_B, HEADING, DRIVE_PATH, WORLD_BOUNDS,
   T_BASE_CAMERA, MAST_LEN, PAN_REST, PAN_FROM, PAN_TO, panAt, baseAt,
   chainFrom, chainAt, pInWorld, pInCam, pInBase,
 } from "../../src/components/animations/robotics/rb-frames-poses.ts";
@@ -196,10 +207,6 @@ lawEq("fmtAngle renders U+2212 for negatives, never an ASCII hyphen: fmtAngle(�
 lawEq("the negative readout in AR: U+2212 + Arabic-Indic digits", fmtAngle(-0.5, "ar"), `${MINUS}\u0662\u0669\u00B0`);
 
 /* ---------- the mounts: frame geometry bolted ON the rover ---------- */
-lawEq("T_BASE_TOOL translation == (0.10, −0.13) m exactly (the chassis front-right bracket)",
-  JSON.stringify({ x: T_BASE_TOOL.x, y: T_BASE_TOOL.y }), JSON.stringify({ x: 0.1, y: -0.13 }));
-law(`T_BASE_TOOL yaw == +38° within the q2 floor (measured ${T_BASE_TOOL.th})`,
-  near(T_BASE_TOOL.th, RAD(38), Q2_M));
 lawEq("T_BASE_CAMERA == (0.18, +0.10, 0) exactly (the front-left mast; mount yaw zero — the PAN is the live yaw)",
   JSON.stringify(T_BASE_CAMERA), JSON.stringify({ x: 0.18, y: 0.1, th: 0 }));
 lawEq("MAST_LEN == 0.21 m (the q2'd |t| of the camera mount)", MAST_LEN, 0.21);
@@ -212,8 +219,8 @@ law("the pan story orders: REST (12°) < FROM (15°) < TO (55°) — the rotate 
   PAN_REST < PAN_FROM && PAN_FROM < PAN_TO);
 law(`HEADING == the drive line's direction atan2(B−A) within the q2 floor (measured ${HEADING})`,
   near(HEADING, Math.atan2(PATH_B.y - PATH_A.y, PATH_B.x - PATH_A.x), Q2_M));
-law("every authored metre is finite (mounts, P, path ends, drive, mast)",
-  [T_BASE_TOOL.x, T_BASE_TOOL.y, T_BASE_TOOL.th, T_BASE_CAMERA.x, T_BASE_CAMERA.y,
+law("every authored metre is finite (mount, P, path ends, drive, mast)",
+  [T_BASE_CAMERA.x, T_BASE_CAMERA.y,
     MAST_LEN, P_WORLD.x, P_WORLD.y, PATH_A.x, PATH_A.y, PATH_B.x, PATH_B.y,
     ...DRIVE_PATH.map((p) => p.x), ...DRIVE_PATH.map((p) => p.y)].every(Number.isFinite));
 
@@ -221,32 +228,24 @@ law("every authored metre is finite (mounts, P, path ends, drive, mast)",
 const ID = { x: 0, y: 0, th: 0 };
 let worstIdL = 0;
 let worstIdR = 0;
-for (const T of [T_BASE_TOOL, T_BASE_CAMERA, baseAt(0, 0.3), baseAt(3, 0.9)]) {
+for (const T of [T_BASE_CAMERA, baseAt(0, 0.3), baseAt(3, 0.9)]) {
   const l = compose(T, ID);
   const r = compose(ID, T);
   worstIdL = Math.max(worstIdL, Math.abs(l.x - T.x), Math.abs(l.y - T.y), Math.abs(l.th - T.th));
   worstIdR = Math.max(worstIdR, Math.abs(r.x - T.x), Math.abs(r.y - T.y), Math.abs(r.th - T.th));
 }
-law(`compose identity (right): compose(T, I) == T within 1e-9 on 4 authored frames (worst ${worstIdL.toExponential(1)})`,
+law(`compose identity (right): compose(T, I) == T within 1e-9 on 3 authored frames (worst ${worstIdL.toExponential(1)})`,
   worstIdL <= 1e-9);
 law(`compose identity (left): compose(I, T) == T within 1e-9 (worst ${worstIdR.toExponential(1)})`,
   worstIdR <= 1e-9);
-const mountAssocL = compose(compose(T_BASE_TOOL, T_BASE_CAMERA), T_BASE_TOOL);
-const mountAssocR = compose(T_BASE_TOOL, compose(T_BASE_CAMERA, T_BASE_TOOL));
-law("associativity is EXACT on the mount triple (tool·camera·tool, both associations, ≤ 1e-9)",
-  Math.max(
-    Math.abs(mountAssocL.x - mountAssocR.x),
-    Math.abs(mountAssocL.y - mountAssocR.y),
-    Math.abs(mountAssocL.th - mountAssocR.th),
-  ) <= 1e-9);
 let worstAssoc = 0;
 for (const [s, t] of CHAIN_SAMPLES) {
-  const a = baseAt(s, t);
-  const l = compose(compose(a, T_BASE_TOOL), T_BASE_CAMERA);
-  const r = compose(a, compose(T_BASE_TOOL, T_BASE_CAMERA));
+  const ch = chainAt(s, t);
+  const l = compose(compose(ch.worldBase, ch.baseCamera), ch.cameraBall);
+  const r = compose(ch.worldBase, compose(ch.baseCamera, ch.cameraBall));
   worstAssoc = Math.max(worstAssoc, Math.abs(l.x - r.x), Math.abs(l.y - r.y), Math.abs(l.th - r.th));
 }
-law(`associativity of the FULL chain (base·tool·camera) holds on the q2 grid: worst ${worstAssoc.toFixed(5)} ≤ 0.01 m/axis`
+law(`associativity of the composed chain (base · camera · ball) holds on the q2 grid: worst ${worstAssoc.toFixed(5)} ≤ 0.01 m/axis`
   + " (each association path q2-rounds its intermediate once; 1e-9 is unreachable with the hydration law — header note)",
   worstAssoc <= 0.01 + 1e-9);
 
@@ -258,13 +257,13 @@ const TRIP_POINTS = [
 ];
 const TRIP_NAMES = ["P", "corner (0, 0)", "corner (3.6, 0)", "corner (3.6, 1.9)", "corner (0, 1.9)",
   "PATH_A", "PATH_B", "room centre", "mid-room"];
-const tripFrame1 = compose(baseAt(1, 0.5), T_BASE_TOOL);
+const tripFrame1 = compose(baseAt(1, 0.5), T_BASE_CAMERA);
 let worstTrip1 = 0;
 TRIP_POINTS.forEach((p, i) => {
   const back = handCompose({ x: tripFrame1.x, y: tripFrame1.y, th: tripFrame1.th }, expressIn(tripFrame1, p));
   const d = Math.max(Math.abs(back.x - p.x), Math.abs(back.y - p.y));
   worstTrip1 = Math.max(worstTrip1, d);
-  law(`round trip ${TRIP_NAMES[i]}: expressIn(compose(base, T_BASE_TOOL), p) → hand inverse → p within 0.01 m (worst ${d.toFixed(5)})`,
+  law(`round trip ${TRIP_NAMES[i]}: expressIn(compose(base, T_BASE_CAMERA), p) → hand inverse → p within 0.01 m (worst ${d.toFixed(5)})`,
     d <= 0.01);
 });
 const chainMid = chainAt(3, 0.6);
@@ -350,21 +349,11 @@ law("WORLD_BOUNDS contains the room, the whole drive and P (the ONE fit sees the
   && P_WORLD.y >= WORLD_BOUNDS.minY && P_WORLD.y <= WORLD_BOUNDS.maxY);
 
 /* ---------- the CHAIN law: compose the mounts, invert for the readouts ---------- */
-let worstToolChain = 0;
 let worstCamChain = 0;
 let worstInvChain = 0;
 for (const [s, t] of CHAIN_SAMPLES) {
   const ch = chainAt(s, t);
   const pan = panAt(s, t);
-  const tool = handCompose(ch.worldBase, T_BASE_TOOL);
-  const dT = Math.max(
-    Math.abs(tool.x - ch.worldTool.x),
-    Math.abs(tool.y - ch.worldTool.y),
-    Math.abs(tool.th - ch.worldTool.th),
-  );
-  worstToolChain = Math.max(worstToolChain, dT);
-  law(`chain [step ${s} @ t=${t}]: worldTool == hand compose(worldBase, T_BASE_TOOL) within the q2 floor (worst ${dT.toFixed(5)})`,
-    dT <= Q2_M + 1e-9);
   law(`chain [step ${s} @ t=${t}]: baseCamera == the bolted mount + the live pan (t == (0.18, 0.10) exactly, th == q2(0 + pan))`,
     ch.baseCamera.x === T_BASE_CAMERA.x && ch.baseCamera.y === T_BASE_CAMERA.y
     && Math.abs(ch.baseCamera.th - (T_BASE_CAMERA.th + pan)) <= 1e-9);
@@ -384,9 +373,9 @@ for (const [s, t] of CHAIN_SAMPLES) {
   law(`chain [step ${s} @ t=${t}]: pInCam == hand inverse of the PUBLISHED worldCam at P within one q2 rounding (worst ${dP.toFixed(5)})`,
     dP <= Q2_READ);
 }
-law(`CHAIN recomposition worst axis over all 9 samples: tool ${worstToolChain.toFixed(5)}, cam ${worstCamChain.toFixed(5)}, `
+law(`CHAIN recomposition worst axis over all 9 samples: cam ${worstCamChain.toFixed(5)}, `
   + `pInCam ${worstInvChain.toFixed(5)} (≤ ${Q2_M} / ${Q2_READ} — the drawn chain IS the algebra)`,
-  worstToolChain <= Q2_M + 1e-9 && worstCamChain <= Q2_M + 1e-9 && worstInvChain <= Q2_READ);
+  worstCamChain <= Q2_M + 1e-9 && worstInvChain <= Q2_READ);
 law("pInWorld(step, stepT) == P_WORLD EXACTLY at every sampled moment (the world readout never moves — that is the lesson)",
   CHAIN_SAMPLES.every(([s, t]) => pInWorld(s, t).x === P_WORLD.x && pInWorld(s, t).y === P_WORLD.y));
 let worstPBase = 0;
@@ -716,6 +705,72 @@ lawEq("scene unit word: ar reads the Arabic meem (U+0645), en reads m (coordinat
 lawEq("loop unit word: ar U+0645 / en m",
   JSON.stringify([RB_FRAMES_LOOP_TEXTS.ar.unit, RB_FRAMES_LOOP_TEXTS.en.unit]),
   JSON.stringify(["\u0645", "m"]));
+
+/* ============================================================
+   D. FRAME-NAMING LAW (D8 reopen, ORDERS 07:34) — the equation, the
+   readout rows and the lesson text all speak the BALL chain: every
+   frame a rb-frames source names must be a node of the tree
+   world→base→camera→ball. Scans the Latin T-tokens, the AxisTriad
+   identities and the forbidden tool-frame identifiers across the
+   whole rb-frames surface (src + content record + generated record
+   + the courses YAML sources).
+   ============================================================ */
+
+const TREE_FRAMES = new Set(["world", "base", "camera", "ball"]);
+const NAMING_FILES = [
+  "src/components/animations/robotics/rb-frames-kit.tsx",
+  "src/components/animations/robotics/rb-frames-poses.ts",
+  "src/components/animations/robotics/rb-frames-scene.tsx",
+  "src/components/animations/robotics/rb-frames-scene-labels.ts",
+  "src/components/animations/robotics/rb-frames-scene-diagrams.tsx",
+  "src/components/animations/robotics/rb-frames-scene-mobile.tsx",
+  "src/components/animations/robotics/rb-frames-mobile-panels.tsx",
+  "src/components/animations/ambient/robotics/rb-frames-loop.tsx",
+  "src/components/animations/ambient/robotics/rb-frames-loop-texts.ts",
+  "src/components/animations/ambient/robotics/rb-frames-loop-samples.ts",
+  "src/content/robotics/rb-frames.ts",
+  "src/generated/content/rb-frames.ts",
+  "courses/robotics/concepts/rb-frames/content.yaml",
+  "courses/robotics/concepts/rb-frames/quiz.yaml",
+  "courses/robotics/concepts/rb-frames/scene.yaml",
+  "courses/robotics/concepts/rb-frames/meta.yaml",
+].map((rel) => join(HERE, "../../", rel));
+
+const namingSrcs = NAMING_FILES.map((p) => [p, readFileSync(p, "utf8")]);
+
+/* every Latin T-token's components are tree nodes */
+const badTokens = [];
+for (const [p, src] of namingSrcs) {
+  for (const m of src.matchAll(/\bT_[a-z]+(?:_[a-z]+)*\b/g)) {
+    const frames = m[0].slice(2).split("_");
+    if (!frames.every((fr) => TREE_FRAMES.has(fr))) badTokens.push(`${p.split("/").pop()}:${m[0]}`);
+  }
+}
+law(`every Latin T-token in the rb-frames sources names ONLY tree frames (world→base→camera→ball): ${badTokens.length} offenders`,
+  badTokens.length === 0);
+
+/* every AxisTriad identity is a tree node */
+const badIds = [];
+for (const [p, src] of namingSrcs) {
+  for (const m of src.matchAll(/identity="([a-z]+)"/g)) {
+    if (!TREE_FRAMES.has(m[1])) badIds.push(`${p.split("/").pop()}:${m[1]}`);
+  }
+}
+law(`every AxisTriad identity in the rb-frames sources is a tree node: ${badIds.length} offenders`,
+  badIds.length === 0);
+
+/* the legacy tool frame appears NOWHERE: no identifier, no word,
+   no Arabic frame name (the shared rb-kit FRAME_COLORS keeps the
+   tool pair for the OTHER lessons — rb-frames names none of it) */
+const FORBIDDEN = /T_BASE_TOOL|baseTool|worldTool|nTool|toolInWorld|TOOL_RED|\btool\b|الأداة/i;
+const badFiles = namingSrcs.filter(([, src]) => FORBIDDEN.test(src)).map(([p]) => p.split("/").pop());
+law(`the legacy tool frame appears NOWHERE in the rb-frames sources (no token, no identifier, no word, no «الأداة»): ${badFiles.length} offenders`,
+  badFiles.length === 0);
+
+/* the lesson's equation IS the tree's chain (unchanged alignment law,
+   restated here so group D reads alone) */
+lawEq("the chaining equation IS the tree's chain: T_world_ball = T_world_base · T_base_camera · T_camera_ball",
+  RB_FRAMES_SCENE_LABELS.en.chainEq, "T_world_base · T_base_camera · T_camera_ball = T_world_ball");
 
 /* ---------- the verdict ---------- */
 const fails = failures();

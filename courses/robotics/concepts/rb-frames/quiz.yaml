@@ -22,23 +22,23 @@ questions:
     explanation: { ar: "التحويل علاقة واحدة بين إطارين: إزاحة تقرّب الأطر وزاوية توازح الميل — وبه تُترجم أي نقطة بينهما. السرعة والتسارع يصفان الحركة لا الوضع، والصورة والخريطة مخرجات حساسات، والقوة والعزم ديناميكا — لا شيء منها يترجم إحداثية.", en: "One relationship between two frames: a distance that translates and an angle that rotates. Speed and acceleration are motion; image and map are sensor output; force and torque are dynamics — none converts a coordinate." }
   - id: rb-frames-q3
     kind: mcq
-    prompt: { ar: "كيف يجيب الروبوت عن «أين الأداة بالنسبة للعالم؟» من دون حساب جديد؟", en: "How does the robot answer «where is the tool relative to the world?» with no new calculation?" }
+    prompt: { ar: "كيف يجيب الروبوت عن «أين الكرة بالنسبة للعالم؟» من دون حساب جديد؟", en: "How does the robot answer «where is the ball relative to the world?» with no new calculation?" }
     options:
-      - { ar: "يقيس الأداة بحساس جديد في كل مرة", en: "It re-measures the tool with a fresh sensor each time" }
+      - { ar: "يقيس الكرة بحساس جديد في كل مرة", en: "It re-measures the ball with a fresh sensor each time" }
       - { ar: "يحفظ تحويلًا لكل زوج إطارين ممكن", en: "It memorizes a transform for every possible pair of frames" }
-      - { ar: "يمشي على شجرة التحويلات: من العالم إلى القاعدة إلى الأداة، جامعًا التحويلات على الطريق", en: "It walks the transform tree: world to base to tool, collecting transforms along the way" }
+      - { ar: "يمشي على شجرة التحويلات: من العالم إلى القاعدة إلى الكاميرا إلى الكرة، جامعًا التحويلات على الطريق", en: "It walks the transform tree: world to base to camera to ball, collecting transforms along the way" }
       - { ar: "يسأل الكاميرا عن رقم عالمي واحد صحيح", en: "It asks the camera for one global correct number" }
     correctIndex: 2
     explanation: { ar: "لا نحفظ تحويلًا لكل زوج إطارين ولا نعيد القياس بحساس جديد: تكفي الشجرة — كل عقدة إطار وكل فرع تحويل، والسؤال يُجاب بالمشي على الفروع وضرب التحويلات على الطريق. ولا يوجد رقم عالمي «صحيح» واحد تُسأل عنه الكاميرا أصلاً.", en: "No fresh sensor and no transform memorized per pair: the tree suffices — every node a frame, every branch a transform; the question is answered by walking the branches and multiplying along the way. No camera holds a global correct number." }
   - id: rb-frames-q4
     kind: ordering
-    prompt: { ar: "رتّبوا مشية شجرة التحويلات للإجابة عن سؤال: أين الأداة بالنسبة للعالم؟", en: "Order the transform-tree walk answering: where is the tool relative to the world?" }
+    prompt: { ar: "رتّبوا مشية شجرة التحويلات للإجابة عن سؤال: أين الكرة بالنسبة للعالم؟", en: "Order the transform-tree walk answering: where is the ball relative to the world?" }
     items:
       - { ar: "الإطار العالمي: الثلاثي الكهرماني الثابت في زاوية الغرفة", en: "The world frame: the amber triad fixed at the room corner" }
       - { ar: "إطار القاعدة: يركب جسم الروفر ويسافر معه", en: "The base frame: mounted on the rover's body, travelling with it" }
-      - { ar: "إطار الأداة: الثلاثي الأحمر على ذراع الروفر", en: "The tool frame: the red triad on the rover's arm" }
-      - { ar: "الأداة نفسها: تُضرب التحويلات على طول الفروع حتى نبلغها", en: "The tool itself: transforms are multiplied along the branches until it is reached" }
-    explanation: { ar: "من العالم إلى القاعدة إلى الأداة: تحويلان يُضربان بالترتيب T_world_tool = T_world_base · T_base_tool — مشيئة على الشجرة تجيب عن كل «أين؟» بلا حساب جديد ولا قياس مكرر.", en: "World to base to tool: two transforms multiplied in order, T_world_tool = T_world_base · T_base_tool — a walk on the tree answers every «where?» with no fresh calculation and no repeated measurement." }
+      - { ar: "إطار الكاميرا: الثلاثي البنفسجي على سارية الروفر", en: "The camera frame: the violet triad on the rover's mast" }
+      - { ar: "الكرة نفسها: تُضرب التحويلات على طول الفروع حتى نبلغها", en: "The ball itself: transforms are multiplied along the branches until it is reached" }
+    explanation: { ar: "من العالم إلى القاعدة إلى الكاميرا إلى الكرة: ثلاثة تحويلات تُضرب بالترتيب T_world_ball = T_world_base · T_base_camera · T_camera_ball — مشيئة على الشجرة تجيب عن كل «أين؟» بلا حساب جديد ولا قياس مكرر.", en: "World to base to camera to ball: three transforms multiplied in order, T_world_ball = T_world_base · T_base_camera · T_camera_ball — a walk on the tree answers every «where?» with no fresh calculation and no repeated measurement." }
   - id: rb-frames-q5
     kind: matching
     prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
@@ -55,7 +55,7 @@ questions:
         right: { ar: "المنظومة البنفسجية على عين الكاميرا؛ تدور معها فتتبدل أرقام ما تراه", en: "The violet rig on the camera's eye; it turns with the camera, so its numbers change" }
       - left: { ar: "TF tree", en: "TF tree" }
         right: { ar: "الشجرة التي تحفظ كل الأطر والتحويلات، ويُجاب عن «أين X بالنسبة إلى Y؟» بالمشي عليها", en: "The tree storing all frames and transforms; where is X relative to Y? is answered by walking it" }
-    explanation: { ar: "النقطة واحدة أما أرقامها فتتبدل مع كل إطار لون: كهرماني واقف، ولون المادة مسافر، وأحمر على الذراع، وبنفسجي يدور مع العين — ومن يفهم شجرة التحويلات يفهم كيف يرى الروبوت.", en: "One point, while its numbers change with every coloured frame: amber standing, the accent travelling, red on the arm, violet turning with the eye — and whoever understands the transform tree understands how a robot sees." }
+    explanation: { ar: "النقطة واحدة أما أرقامها فتتبدل مع كل إطار لون: كهرماني واقف، ولون المادة مسافر، وبنفسجي يدور مع العين، وسماوي لا يتحرك — ومن يفهم شجرة التحويلات يفهم كيف يرى الروبوت.", en: "One point, while its numbers change with every coloured frame: amber standing, the accent travelling, violet turning with the eye, cyan never moving — and whoever understands the transform tree understands how a robot sees." }
   - id: rb-frames-q6
     kind: mcq
     prompt: { ar: "في إطار مجمّد من المشهد: ثلاثي محورَيه x وy مثبَّت في زاوية الغرفة، لا يتحرك مهما سار الروفر — أي إطار نراه؟", en: "A frozen frame from the scene: an x/y triad pinned to the room corner, unmoving however far the rover drives — which frame is it?" }
@@ -63,9 +63,9 @@ questions:
       - { ar: "إطار العالم — الكهرماني، الثابت الذي اتفق عليه الجميع", en: "The world frame — the amber one, the fixed frame everyone agrees on" }
       - { ar: "إطار القاعدة — لكنه يركب جسم الروفر ويسافر معه", en: "The base frame — but that one rides the rover's body and travels with it" }
       - { ar: "إطار الكاميرا — لكنه بنفسجي ويركب على عين الكاميرا ويدور معها", en: "The camera frame — but that one is violet, mounted on the camera's eye and turning with it" }
-      - { ar: "إطار الأداة — لكنه أحمر ويركب على ذراع الروفر", en: "The tool frame — but that one is red, mounted on the rover's arm" }
+      - { ar: "إطار الكرة — لكنه عقدة الشجرة الأخيرة، والكرة نفسها لا تتحرك", en: "The ball frame — but that one is the tree's last node, and the ball itself never moves" }
     correctIndex: 0
-    explanation: { ar: "اللون في هذا الدرس هوية: الكهرماني للعالم الواقف في زاوية الغرفة، ولون المادة للقاعدة المسافرة مع الروفر، والأحمر للأداة على ذراعه، والبنفسجي للكاميرا على ساريته — الثابت في الزاوية إذن هو العالم.", en: "Colour is identity here: amber for the world fixed at the room corner, the robotics accent for the base travelling with the rover, red for the tool on its arm, violet for the camera on its mast — the corner fixture is the world frame." }
+    explanation: { ar: "اللون في هذا الدرس هوية: الكهرماني للعالم الواقف في زاوية الغرفة، ولون المادة للقاعدة المسافرة مع الروفر، والبنفسجي للكاميرا على ساريته، والسماوي للكرة التي لا تتحرك — الثابت في الزاوية إذن هو العالم.", en: "Colour is identity here: amber for the world fixed at the room corner, the robotics accent for the base travelling with the rover, violet for the camera on its mast, cyan for the ball that never moves — the corner fixture is the world frame." }
   - id: rb-frames-q7
     kind: mcq
     prompt: { ar: "شريحتان جانب بعضهما بعد جولة قيادة: شريحة الروفر تقرأ P=(0.10, −0.05) m، وشريحة العالم تقرأ (0.60, 0.40) m كما هي منذ البداية — ماذا تغيّر؟", en: "Two chips side by side after a driving round: the rover's chip reads P=(0.10, −0.05) m, and the world chip still reads (0.60, 0.40) m as it has from the start — what changed?" }
@@ -78,14 +78,14 @@ questions:
     explanation: { ar: "P ثابتة وشريحة العالم تشهد بذلك. القاعدة تعيش على متن الروفر: كل خطوة تُزيح منظومة محاورها وتُديرها فتُعاد قراءة P فيها — الأرقام تعيش في الإطار، والحقيقة تعيش في العالم.", en: "P is fixed and the world chip testifies to it. The base lives aboard the rover: every step shifts and turns its axis rig, so P is re-read in it — the numbers live in the frame, the truth lives in the world." }
   - id: rb-frames-q8
     kind: mcq
-    prompt: { ar: "الروفر عند (0.60, 0.40) m في العالم وميله 20°، وأزاحة الأداة في إطار القاعدة (0.20, 0.10) m. أين تقبع الأداة في العالم؟", en: "The rover sits at (0.60, 0.40) m in the world with a heading of 20°, and the tool's offset in the base frame is (0.20, 0.10) m. Where does the tool sit in the world?" }
+    prompt: { ar: "الروفر متوقف عند (2.45, 0.85) m في العالم بميله 12.6°، وسارية الكاميرا عند (0.18, 0.10) m في إطار القاعدة مع دوران 12°، وتقرأ الكرة (0.42, 0.20) m في إطار الكاميرا. أين يستقر حاصل الضرب T_world_base · T_base_camera · T_camera_ball؟", en: "The rover is parked at (2.45, 0.85) m in the world with a heading of 12.6°, the camera mast's offset in the base frame is (0.18, 0.10) m with a 12° pan, and the ball reads (0.42, 0.20) m in the camera frame. Where does the chain T_world_base · T_base_camera · T_camera_ball land?" }
     options:
-      - { ar: "(0.75, 0.56) m — أُديرت الإزاحة بميل القاعدة ثم أُضيف موضعها", en: "(0.75, 0.56) m — the offset rotated by the base heading, then the base position added" }
-      - { ar: "(0.80, 0.50) m — مجموع مباشر نسي أن القاعدة مائلة 20°", en: "(0.80, 0.50) m — a direct sum that forgot the 20° heading" }
-      - { ar: "(0.15, 0.16) m — أُديرت الإزاحة ثم نُسي موضع القاعدة", en: "(0.15, 0.16) m — the offset rotated, then the base position forgotten" }
-      - { ar: "(0.60, 0.40) m — هذه قراءة القاعدة نفسها لا الأداة", en: "(0.60, 0.40) m — that is the base's own readout, not the tool's" }
+      - { ar: "(2.90, 1.35) m — التحويلات الثلاثة تُضرب على الطريق، والناتج يستقر على الكرة نفسها", en: "(2.90, 1.35) m — the three transforms multiplied along the way, and the product lands on the ball itself" }
+      - { ar: "(3.05, 1.15) m — مجموع مباشر للإزاحات الثلاث نسى كل دوران", en: "(3.05, 1.15) m — a direct sum of the three translations that ignored every rotation" }
+      - { ar: "(2.60, 0.99) m — هذا وضع الكاميرا نفسها T_world_camera، توقف قبل الفرع الأخير", en: "(2.60, 0.99) m — that is the camera's own pose T_world_camera, one hop short" }
+      - { ar: "(0.42, 0.20) m — هذه قراءة الكرة في إطار الكاميرا لا في العالم", en: "(0.42, 0.20) m — that is the ball's readout in the camera frame, not in the world" }
     correctIndex: 0
-    explanation: { ar: "T_world_tool = T_world_base · T_base_tool: نُدير (0.20, 0.10) بميل 20° فتصير (0.15, 0.16)، ثم نجمع (0.60, 0.40) فتقفز الأداة إلى (0.75, 0.56) m. الجمع المباشر ينسى الميل، والإزاحة المدوّرة تنسى القاعدة، و(0.60, 0.40) موضع القاعدة نفسه.", en: "Rotate (0.20, 0.10) by the 20° heading into (0.15, 0.16), then add the base (0.60, 0.40) — the tool lands at (0.75, 0.56) m. The direct sum (0.80, 0.50) forgot the heading; (0.15, 0.16) forgot the base; (0.60, 0.40) is the base itself." }
+    explanation: { ar: "نمشي الشجرة: من العالم إلى القاعدة إلى الكاميرا يُركّب فتقف الكاميرا عند (2.60, 0.99) m، ثم يحمل الفرع الأخير الكرة إلى (2.90, 1.35) m — السلسلة تُغلق على الكرة التي لم تتحرك. والمجموع المباشر (3.05, 1.15) نسى كل الدورانات، و(2.60, 0.99) يقف عند الكاميرا، و(0.42, 0.20) قراءة إطار الكاميرا.", en: "Walk the tree: world to base to camera composes to (2.60, 0.99) m, then the last hop carries the ball to (2.90, 1.35) m — the chain closes ON the ball, which never moved. The direct sum (3.05, 1.15) forgot every rotation; (2.60, 0.99) stops at the camera; (0.42, 0.20) is the camera-frame reading." }
   - id: rb-frames-q9
     kind: mcq
     prompt: { ar: "صح أم خطأ: إدارة الكاميرا في مكانها تغيّر إحداثيات P في إطار العالم؟", en: "True or false: rotating the camera in place changes P's coordinates in the world frame?" }
@@ -98,11 +98,11 @@ questions:
     explanation: { ar: "الكاميرا دارت في مكانها: محاورها هي وحدها لفت فقفزت أرقام شريحتها، والعالم الكهرماني ثابت فثبتت إحداثيات P فيه. والرؤية لا علاقة لها بالإحداثيات، و«لا شيء يتغير» خطأ لأن أرقام الكاميرا هي ذاتها تبدلت.", en: "Only the camera's axes turned, so its chip's numbers leapt while the amber world stayed put and P's world coordinates with it. Field of view has nothing to do with coordinates, and «nothing changes» is wrong — the camera's numbers changed." }
   - id: rb-frames-q10
     kind: mcq
-    prompt: { ar: "ثلاثي محوره x أحمر ومحوره y أخضر يركب على ذراع الروفر نفسه ويتحرك مع كل حركة لها — أي إطار نراه؟", en: "A triad with a red x and a green y mounted on the rover's arm itself, moving with its every motion — which frame is it?" }
+    prompt: { ar: "في المشهد يُركَّب T_world_base · T_base_camera · T_camera_ball لحظة بلحظة وأثناء القيادة والدوران — ماذا تكون ترجمة الناتج؟", en: "The scene composes T_world_base · T_base_camera · T_camera_ball moment by moment, through the drive and the pan — what is the product's translation?" }
     options:
-      - { ar: "إطار الأداة — الثنائي الأحمر/الأخضر يركب على الذراع", en: "The tool frame — the red/green pair rides on the arm" }
-      - { ar: "إطار العالم — لكن الكهرماني ثابت في زاوية الغرفة", en: "The world frame — but the amber one stands fixed at the room corner" }
-      - { ar: "إطار القاعدة — لكنه بلون المادة ويركب على جسم الروفر لا على الذراع", en: "The base frame — but that one wears the robotics accent and mounts on the rover's body, not the arm" }
-      - { ar: "إطار الكاميرا — لكنه بنفسجي ويركب على السارية", en: "The camera frame — but that one is violet and mounts on the mast" }
+      - { ar: "(2.90, 1.35) m — موضع الكرة نفسها: السلسلة تُغلق عليها مهما سار الروفر", en: "(2.90, 1.35) m — the ball's own place: the chain closes on it however the rover drives" }
+      - { ar: "(0.42, 0.20) m — إزاحة الفرع الأخير وحدها", en: "(0.42, 0.20) m — the last hop's translation alone" }
+      - { ar: "تتغير مع كل خطوة يسيرها الروفر", en: "It changes with every step the rover takes" }
+      - { ar: "موضع الكاميرا في العالم", en: "The camera's pose in the world" }
     correctIndex: 0
-    explanation: { ar: "الأداة تحمل ثنائي المحاور الأحمر/الأخضر نفسه من درس الحركة، ويركب على الذراع فيتحرك معها — بينما القاعدة على الجسم، والكاميرا على السارية، والعالم في الزاوية.", en: "The tool carries the very red/green axis pair from the kinematics lesson, mounted on the arm and moving with it — while the base sits on the body, the camera on the mast, and the world at the corner." }
+    explanation: { ar: "الناتج هو T_world_ball وترجمته هي P الثابتة عند (2.90, 1.35) m مهما سار الروفر وأدار الكاميرا — ولهذا سُمّي باسم الكرة. أما (0.42, 0.20) فهي T_camera_ball وحدها، والقراءات التي تتبدل هي شريحتا القاعدة والكاميرا، لا الناتج.", en: "The product is T_world_ball and its translation is the fixed P at (2.90, 1.35) m however the rover drives and the camera pans — that is why it is named after the ball. The (0.42, 0.20) offset is T_camera_ball alone, and the readings that change are the base and camera chips, never the product." }

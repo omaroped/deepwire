@@ -18,10 +18,9 @@ export interface RbFramesLabels {
   s3Hint: string;
   s4Hint: string;
   s5Hint: string;
-  /* step 1 — one ball, three frames (frame names + schematic footer) */
+  /* step 1 — one ball, the tree's frames (frame names + schematic footer) */
   nWorld: string;
   nBase: string;
-  nTool: string;
   nCamera: string;
   nBall: string;
   /** the one point's name — a Latin math token in BOTH languages
@@ -39,8 +38,9 @@ export interface RbFramesLabels {
   chainEq: string;
   /** the note under it: composition is multiply-along-the-way */
   chainNote: string;
-  /** the tool chip's title on the chaining step */
-  toolInWorld: string;
+  /** the product chip's title on the chaining step (the equation's
+   *  result, live at the ball: the chain closes ON it) */
+  ballInWorld: string;
   /** the per-branch transform chip on the tree steps (R·t — Latin) */
   rDotT: string;
   transLabel: string;
@@ -72,15 +72,14 @@ export const RB_FRAMES_SCENE_LABELS: Record<"ar" | "en", RbFramesLabels> = {
     s5Hint: "ذراع تلتقط، مركبة تتفادى، كاميرا ترصد — كلها أسئلة بين أطر",
     nWorld: "العالم",
     nBase: "القاعدة",
-    nTool: "الأداة",
     nCamera: "الكاميرا",
     nBall: "الكرة",
     pName: "P",
     pInWorld: "P في إطار العالم",
     pInCam: "P في إطار الكاميرا",
     chainEq: "T_world_base · T_base_camera · T_camera_ball = T_world_ball",
-    chainNote: "تُضرب التحويلات على الطريق: ميل القاعدة يُدير إزاحة الكاميرا، ودورانها يُدير إزاحة الكرة",
-    toolInWorld: "الأداة في إطار العالم",
+    chainNote: "تُضرب التحويلات على طول الشجرة: الناتج يستقر على الكرة نفسها",
+    ballInWorld: "T_world_ball",
     rDotT: "R · t",
     s0Footer: "نقطة واحدة وثلاثة أجوبة — أرقام توضيحية",
     transLabel: "إزاحة",
@@ -107,15 +106,14 @@ export const RB_FRAMES_SCENE_LABELS: Record<"ar" | "en", RbFramesLabels> = {
     s5Hint: "an arm picks, a rover dodges, a camera spots — frames everywhere",
     nWorld: "world",
     nBase: "base",
-    nTool: "tool",
     nCamera: "camera",
     nBall: "ball",
     pName: "P",
     pInWorld: "P in world",
     pInCam: "P in camera",
     chainEq: "T_world_base · T_base_camera · T_camera_ball = T_world_ball",
-    chainNote: "multiplied along the way: the base heading turns the camera's offset, and the camera's pan turns the ball's",
-    toolInWorld: "tool in world",
+    chainNote: "compose along the tree: the product lands on the ball itself",
+    ballInWorld: "T_world_ball",
     rDotT: "R · t",
     s0Footer: "one point, three answers (schematic)",
     transLabel: "translation",

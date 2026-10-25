@@ -11,9 +11,11 @@
    through q2 (hydration law).
 
    The ONE story the scene tells: a rover drives A→B inside a
-   room carrying the BASE frame; a TOOL mount and a CAMERA
-   mast ride bolted on it; a ball P never moves. The scene
-   renders ONLY what these transforms compute:
+   room carrying the BASE frame; a CAMERA mast rides bolted on
+   it; a ball P never moves. The scene renders ONLY what these
+   transforms compute — the tree's frames and nothing else
+   (the frame-naming law: every frame a rb-frames file names
+   must be a node of the tree world→base→camera→ball, D8):
 
      T_world_ball  = T_world_base · T_base_camera · T_camera_ball
                    (compose — the chaining equation shown on stage;
@@ -21,9 +23,6 @@
                    world→base→camera→ball, D8 — and the product's
                    translation is P itself: the chain closes ON the
                    ball)
-     T_world_tool  = T_world_base · T_base_tool   (the tool chain —
-                   the tool is still the arm's frame; drawn and read
-                   out exactly as before)
      P in camera   = R(th)ᵀ · (P − t)   (expressIn — the live
                    readout chip, updated per stepT tick; it IS the
                    T_camera_ball translation)
@@ -52,8 +51,8 @@ export interface SE2 {
   th: number;
 }
 
-/** T_a ∘ T_b — carry b (expressed in a's frame) into a's parent:
- *  t = t_a + R(th_a)·t_b and th = th_a + th_b. The 2×2 rotation +
+/** compose(a, b) — carry b (expressed in a's frame) into a's parent:
+ *  t = a.t + R(a.th)·b.t and th = a.th + b.th. The 2×2 rotation +
  *  translation product of the chaining equation, q2 on every
  *  component (hydration law). */
 export function compose(a: SE2, b: SE2): SE2 {
@@ -134,11 +133,6 @@ export const WORLD_BOUNDS = {
 
 /* ---------- the mounts: frame geometry bolted ON the rover ---------- */
 
-/** T_base_tool — a tool bracket on the chassis front-right, yawed
- *  38° off the rover's forward axis (a constant mount: the TOOL
- *  frame's orientation relative to the base never changes) */
-export const T_BASE_TOOL: SE2 = { x: 0.1, y: -0.13, th: rad(38) };
-
 /** T_base_camera — the camera mast bolted front-left; its mount
  *  yaw is zero and the live PAN adds to it (step 3 rotates exactly
  *  this yaw, in place) */
@@ -183,13 +177,8 @@ export function baseAt(step: number, stepT: number): SE2 {
 export interface FrameChain {
   /** T_world_base — the drive pose */
   worldBase: SE2;
-  /** T_base_tool — the tool mount (constant; the tool is still the
-   *  arm's frame — only the BALL chain naming aligns with the tree) */
-  baseTool: SE2;
   /** T_base_camera — the mount yaw + the live pan */
   baseCamera: SE2;
-  /** T_world_tool = T_world_base · T_base_tool (the tool chain, still drawn) */
-  worldTool: SE2;
   /** T_world_camera = T_world_base · T_base_camera (the composed camera
    *  the stage draws; the chain's middle product) */
   worldCam: SE2;
@@ -226,9 +215,7 @@ export function chainFrom(worldBase: SE2, pan: number): FrameChain {
   };
   return {
     worldBase,
-    baseTool: T_BASE_TOOL,
     baseCamera,
-    worldTool: compose(worldBase, T_BASE_TOOL),
     worldCam,
     cameraBall,
     worldBall: compose(worldCam, cameraBall),
@@ -236,10 +223,10 @@ export function chainFrom(worldBase: SE2, pan: number): FrameChain {
 }
 
 /** the chain at any step moment — the CI surface:
- *  chainAt(s, t).worldTool MUST equal
- *  compose(chainAt(s, t).worldBase, T_BASE_TOOL), and
  *  chainAt(s, t).worldBall's translation MUST be P (the ball chain
- *  closes on the ball — the D8 law). */
+ *  closes on the ball — the D8 law), and every frame the module
+ *  names must be a node of the tree world→base→camera→ball (the
+ *  frame-naming law, tested in rb-frames.test.mjs). */
 export const chainAt = (step: number, stepT: number): FrameChain =>
   chainFrom(baseAt(step, stepT), panAt(step, stepT));
 

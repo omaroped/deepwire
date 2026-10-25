@@ -19,8 +19,8 @@ export const rbFrames: BilingualConcept = {
       "tagline": "أين أنا؟ يعتمد على من تسأل",
       "overview": [
         "اسألوا صديقًا عن منزله فيجيبكم من زاوية المدينة، واسألوا سائحًا ضلّ طريقه فيجيبكم من الزاوية التي يقف عندها — العنوان نفسه بوصفين مختلفين. الروبوت يعيش هذا كله في لحظة واحدة: النقطة P ثابتة في الغرفة، لكن شريحة العالم تقرأها بأرقام، وشريحة القاعدة على متن الروفر تقرأها بأرقام أخرى تتبدل مع كل خطوة، وشريحة الكاميرا بأرقام ثالثة. لا يوجد رقم «صحيح» واحد — كل قياس هو جواب عن سؤال «بِنسبة إلى مَن؟»، والإطار المرجعي (Frame) هو منظومة المحاور التي يُقاس فيها الجواب.",
-        "وحتى لا يضيع الروبوت بين هذه الأطر لِكل إطار لون واحد ثابت في كل دروس الروبوتات: العالم كهرماني مثبَّت في زاوية الغرفة، والقاعدة بلون مادة الروبوتات تركب جسم الروفر وتسافر معه، والأداة حمراء على ذراعه، والكاميرا بنفسجية على ساريته. والجسر بين أي إطارين اسمه التحويل (Transform): مسافة تُترجم وزاوية تُدير — هذا كل سرّه. لذلك حين تدور الكاميرا في مكانها تتغير أرقام P في شريحتها بينما شريحة العالم واصلت قراءتها بلا ذرة تغيّر — الأرقام تعيش في الإطار، والحقيقة تعيش في العالم.",
-        "وكل العلاقات تُحفظ في شجرة واحدة اسمها شجرة التحويلات (TF): كل عقدة إطار، وكل فرع تحويل. وسؤال «أين الأداة بالنسبة للعالم؟» يُجاب بضرب التحويلات على الطريق: T_world_tool = T_world_base · T_base_tool — روفر واقف عند (0.60, 0.40) m بميل 20° وأزاحة أداة (0.20, 0.10) m في إطار القاعدة تضع الأداة في العالم عند (0.75, 0.56) m. لهذا يعدُّ المبتدئون شجرة التحويلات من أوائل ما يُتقَن: من يفهم الشجرة يفهم كيف يرى الروبوت."
+        "وحتى لا يضيع الروبوت بين هذه الأطر لِكل إطار لون واحد ثابت في كل دروس الروبوتات: العالم كهرماني مثبَّت في زاوية الغرفة، والقاعدة بلون مادة الروبوتات تركب جسم الروفر وتسافر معه، والكاميرا بنفسجية على ساريته، والكرة سماوية لا تغادر مكانها. والجسر بين أي إطارين اسمه التحويل (Transform): مسافة تُترجم وزاوية تُدير — هذا كل سرّه. لذلك حين تدور الكاميرا في مكانها تتغير أرقام P في شريحتها بينما شريحة العالم واصلت قراءتها بلا ذرة تغيّر — الأرقام تعيش في الإطار، والحقيقة تعيش في العالم.",
+        "وكل العلاقات تُحفظ في شجرة واحدة اسمها شجرة التحويلات (TF): كل عقدة إطار، وكل فرع تحويل. وسؤال «أين الكرة بالنسبة للعالم؟» يُجاب بضرب التحويلات على الطريق: T_world_ball = T_world_base · T_base_camera · T_camera_ball — روفر متوقف عند (2.45, 0.85) m بميل 12.6° وسارية كاميرته عند (0.18, 0.10) m في إطار القاعدة مع دوران 12°، فتقف الكاميرا في العالم عند (2.60, 0.99) m وتقرأ الكرة في محاورها (0.42, 0.20) m، ويستقر ناتج الضرب عند (2.90, 1.35) m: مكان الكرة نفسه الذي لم يتحرك. لهذا يعدُّ المبتدئون شجرة التحويلات من أوائل ما يُتقَن: من يفهم الشجرة يفهم كيف يرى الروبوت."
       ],
       "analogy": {
         "title": "الاتجاهات في المدينة",
@@ -69,8 +69,8 @@ export const rbFrames: BilingualConcept = {
       "tagline": "Where am I? It depends who you ask",
       "overview": [
         "Ask a friend for his home address and he answers from his side of the city; ask a lost tourist and she answers from the corner she is standing on — the same place, two different descriptions. A robot lives all of this in a single moment: the point P is fixed in the room, yet the world chip reads it in one set of numbers, the base chip aboard the rover in another set that changes with every step, and the camera chip in a third. There is no single correct number — every measurement answers the question: relative to whom? And a coordinate frame is the axis system the answer is measured in.",
-        "So the robot never tangles its frames, every frame wears one fixed colour in every robotics lesson: the world amber, pinned to the room corner; the base in the robotics accent, riding the rover's body and travelling with it; the tool red on its arm; the camera violet on its mast. The bridge between any two frames is called a transform: a distance that translates plus an angle that rotates — that is its whole secret. That is why, when the camera rotates in place, P's numbers in its chip change while the world chip keeps its reading without an atom of change — the numbers live in the frame, the truth lives in the world.",
-        "And every relationship is kept in one tree: the transform tree. Every node is a frame, every branch a transform. Where is the tool relative to the world? is answered by multiplying the transforms along the way: T_world_tool = T_world_base · T_base_tool — a rover standing at (0.60, 0.40) m with a heading of 20° and a tool offset of (0.20, 0.10) m in the base frame puts the tool at (0.75, 0.56) m in the world. That is why beginners in robot software rank the transform tree among the first things to master: whoever understands the tree understands how a robot sees."
+        "So the robot never tangles its frames, every frame wears one fixed colour in every robotics lesson: the world amber, pinned to the room corner; the base in the robotics accent, riding the rover's body and travelling with it; the camera violet on its mast; the ball cyan where it rests. The bridge between any two frames is called a transform: a distance that translates plus an angle that rotates — that is its whole secret. That is why, when the camera rotates in place, P's numbers in its chip change while the world chip keeps its reading without an atom of change — the numbers live in the frame, the truth lives in the world.",
+        "And every relationship is kept in one tree: the transform tree. Every node is a frame, every branch a transform. Where is the ball relative to the world? is answered by multiplying the transforms along the way: T_world_ball = T_world_base · T_base_camera · T_camera_ball — a rover parked at (2.45, 0.85) m with a heading of 12.6°, its camera mast offset (0.18, 0.10) m in the base frame with a 12° pan, stands the camera at (2.60, 0.99) m in the world; the ball reads (0.42, 0.20) m in the camera's own axes, and the product lands at (2.90, 1.35) m — the ball's own place, which never moved. That is why beginners in robot software rank the transform tree among the first things to master: whoever understands the tree understands how a robot sees."
       ],
       "analogy": {
         "title": "Directions in the city",
@@ -119,7 +119,7 @@ export const rbFrames: BilingualConcept = {
         {
           "id": "frames",
           "title": "نقطة واحدة، قراءتان حيّتان",
-          "narration": "لِكل إطار لون واحد في كل دروس الروبوتات: العالم كهرماني مثبَّت في زاوية الغرفة، والقاعدة بلون مادة الروبوتات تركب جسم الروفر، والأداة حمراء على ذراعه، والكاميرا بنفسجية على ساريته. النقطة P ثابتة في الغرفة، لكن شريحتين حيّتين تقرأانها معًا: كهرمانية من العالم، وقاعدية تتبدل أرقامها مع كل خطوة يسيرها الروفر.",
+          "narration": "لِكل إطار لون واحد في كل دروس الروبوتات: العالم كهرماني مثبَّت في زاوية الغرفة، والقاعدة بلون مادة الروبوتات تركب جسم الروفر، والكاميرا بنفسجية على ساريته. النقطة P ثابتة في الغرفة، لكن شريحتين حيّتين تقرأانها معًا: كهرمانية من العالم، وقاعدية تتبدل أرقامها مع كل خطوة يسيرها الروفر.",
           "duration": 11
         },
         {
@@ -131,7 +131,7 @@ export const rbFrames: BilingualConcept = {
         {
           "id": "tree",
           "title": "الشجرة تضرب التحويلات",
-          "narration": "الروفر واقف عند (0.60, 0.40) m في العالم وميله 20°، وأزاحة الأداة في إطار القاعدة (0.20, 0.10) m. القانون: T_world_tool = T_world_base · T_base_tool — نُدير الإزاحة بالميل أولًا فتصير (0.15, 0.16)، ثم نجمع موضع القاعدة فتقفز الأداة إلى (0.75, 0.56) m في العالم. الشجرة نفسها: من العالم إلى القاعدة إلى الأداة، والتحويلات تُضرب على الطريق.",
+          "narration": "الروفر متوقف عند (2.45, 0.85) m في العالم بميله 12.6°، وسارية الكاميرا عند (0.18, 0.10) m في إطار القاعدة مع دوران بانورامي 12°. القانون: T_world_ball = T_world_base · T_base_camera · T_camera_ball — نُركّب الوثبتين الأولين فتقف الكاميرا في العالم عند (2.60, 0.99) m، ثم يحمل الفرع الأخير الكرة فتقرأ في محاور الكاميرا (0.42, 0.20) m ويستقر الناتج عند (2.90, 1.35) m: مكان الكرة نفسه. الشجرة نفسها: من العالم إلى القاعدة إلى الكاميرا إلى الكرة، والتحويلات تُضرب على الطريق.",
           "duration": 12
         },
         {
@@ -143,7 +143,7 @@ export const rbFrames: BilingualConcept = {
         {
           "id": "everywhere",
           "title": "اللغة المشتركة للروبوتات",
-          "narration": "الرمز الملون نفسه في كل درس: كهرماني للعالم، ولون المادة للقاعدة، أحمر للأداة، بنفسجي للكاميرا — لغة واحدة يتكلمها الروبوت كله. ذراع يلتقط قطعة، ومركبة تتفادى حاجزًا، وكاميرا ترصد وجهًا: كلها أسئلة «أين؟» بين إطارين، وكلها تُحلّ بسلسلة التحويلات نفسها.",
+          "narration": "الرمز الملون نفسه في كل درس: كهرماني للعالم، ولون المادة للقاعدة، بنفسجي للكاميرا، سماوي للكرة — لغة واحدة يتكلمها الروبوت كله. ذراع يلتقط قطعة، ومركبة تتفادى حاجزًا، وكاميرا ترصد وجهًا: كلها أسئلة «أين؟» بين إطارين، وكلها تُحلّ بسلسلة التحويلات نفسها.",
           "duration": 10
         }
       ],
@@ -151,7 +151,7 @@ export const rbFrames: BilingualConcept = {
         {
           "id": "frames",
           "title": "One point, two live readouts",
-          "narration": "Every frame wears one colour in every robotics lesson: the world amber, pinned to the room corner; the base in the robotics accent, riding the rover's body; the tool red on its arm; the camera violet on its mast. The point P is fixed in the room, yet two live chips read it together: the amber one from the world, and the base one whose numbers change with every step the rover takes.",
+          "narration": "Every frame wears one colour in every robotics lesson: the world amber, pinned to the room corner; the base in the robotics accent, riding the rover's body; the camera violet on its mast. The point P is fixed in the room, yet two live chips read it together: the amber one from the world, and the base one whose numbers change with every step the rover takes.",
           "duration": 11
         },
         {
@@ -163,7 +163,7 @@ export const rbFrames: BilingualConcept = {
         {
           "id": "tree",
           "title": "The tree multiplies transforms",
-          "narration": "The rover stands at (0.60, 0.40) m in the world with a heading of 20°, and the tool's offset in the base frame is (0.20, 0.10) m. The law: T_world_tool = T_world_base · T_base_tool — rotate the offset by the heading first and it becomes (0.15, 0.16), then add the base position and the tool lands at (0.75, 0.56) m in the world. The same tree: world to base to tool, multiplying the transforms along the way.",
+          "narration": "The rover is parked at (2.45, 0.85) m in the world with a heading of 12.6°, and the camera mast's offset in the base frame is (0.18, 0.10) m with a 12° pan. The law: T_world_ball = T_world_base · T_base_camera · T_camera_ball — compose the first two hops and the camera stands at (2.60, 0.99) m in the world, then the last hop carries the ball: it reads (0.42, 0.20) m in the camera's axes and the product lands at (2.90, 1.35) m — the ball's own place. The same tree: world to base to camera to ball, multiplying the transforms along the way.",
           "duration": 12
         },
         {
@@ -175,14 +175,14 @@ export const rbFrames: BilingualConcept = {
         {
           "id": "everywhere",
           "title": "The robots' shared language",
-          "narration": "The same colour code in every lesson: amber for the world, the robotics accent for the base, red for the tool, violet for the camera — one language the whole robot speaks. An arm picking a part, a rover dodging an obstacle, a camera spotting a face: all are where? questions between two frames, and all are solved by the same chain of transforms.",
+          "narration": "The same colour code in every lesson: amber for the world, the robotics accent for the base, violet for the camera, cyan for the ball — one language the whole robot speaks. An arm picking a part, a rover dodging an obstacle, a camera spotting a face: all are where? questions between two frames, and all are solved by the same chain of transforms.",
           "duration": 10
         }
       ]
     },
     "loop": {
-      "ar": "الروفر يجول في الغرفة وثلاثياته تلحق به: القاعدة والأداة والكاميرا تنزلق وتلفّ معه بينما الكهرماني يثبت في زاوية الغرفة، وقراءة النقطة P تتبدل في شريحة القاعدة وتثبت في شريحة العالم — الأرقام تتحرك والحقيقة لا تتحرك",
-      "en": "The rover roams the room while its triads ride along: base, tool and camera slide and turn with it while the amber one stays fixed at the room corner — P's readout changes on the base chip and holds steady on the world chip; the numbers move, the truth does not"
+      "ar": "الروفر يجول في الغرفة وثلاثياته تلحق به: القاعدة والكاميرا تنزلقان وتلتفّان معه بينما الكهرماني يثبت في زاوية الغرفة، وقراءة النقطة P تتبدل في شريحة القاعدة وتثبت في شريحة العالم — الأرقام تتحرك والحقيقة لا تتحرك",
+      "en": "The rover roams the room while its triads ride along: base and camera slide and turn with it while the amber one stays fixed at the room corner — P's readout changes on the base chip and holds steady on the world chip; the numbers move, the truth does not"
     },
     "motionIdeas": [
       {

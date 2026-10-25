@@ -39,8 +39,8 @@ import { Aura, Lbl } from "../shared";
 import { SCENE_EASE as EASE } from "../motion";
 import { fitView, makeView, q2, Room, MobileRobotGlyph, type WorldPt } from "./rb-kit";
 import {
-  ACC, AMBER, CYAN, TOOL_RED, VIOLET,
-  BallGlyph, CamGlyph, MountDot, RotTriad,
+  ACC, AMBER, CYAN, VIOLET,
+  BallGlyph, CamGlyph, RotTriad,
 } from "./rb-frames-kit";
 import {
   DRIVE_PATH, P_WORLD, ROOM_WALLS, WORLD_BOUNDS,
@@ -148,27 +148,25 @@ export function Row({ y, label, value, valueColor = "var(--ink)", labelColor = "
 
 /* ---------- the persistent phone stage (steps: frames/transform/rotate) ----------
    The desktop stage's twin on MVIEW: room + sight lines + the rb-kit
-   rover over its planned drive, the mast + bracket mounts, the FOUR
+   rover over its planned drive, the mast mount, the tree's frame
    triads in the shared colour code, the ball that never moves and the
-   five frame-name labels. The two live P readout chips are NOT here —
+   frame-name labels. The two live P readout chips are NOT here —
    on the phone they are the panel under the stage (the teaching point
    reads at full size, never over the drawing). Lanes are small px
    offsets off DERIVED points, checked against the swept sight lines at
    both drive ends so no label crosses a line. */
 
-export function MStage({ labels: L, base, cam, tool }: {
-  labels: RbFramesLabels; base: SE2; cam: SE2; tool: SE2;
+export function MStage({ labels: L, base, cam }: {
+  labels: RbFramesLabels; base: SE2; cam: SE2;
 }) {
   const baseS = MVIEW.toScreen(base);
   const camS = MVIEW.toScreen(cam);
-  const toolS = MVIEW.toScreen(tool);
   const pS = MVIEW.toScreen(P_WORLD);
   const wS = MVIEW.toScreen({ x: 0, y: 0 });
   const lanes = {
     world: { x: wS.x, y: wS.y + 20 },
     base: { x: baseS.x + 24, y: baseS.y + 30 },
     cam: { x: camS.x - 46, y: camS.y - 2 },
-    tool: { x: toolS.x + 34, y: toolS.y },
     p: { x: pS.x + 16, y: pS.y - 15 },
   };
   return (
@@ -185,16 +183,14 @@ export function MStage({ labels: L, base, cam, tool }: {
       {/* the rover: the shared rb-kit robot over its planned drive */}
       <MobileRobotGlyph pose={base} view={MVIEW} trail={DRIVE_PATH} />
 
-      {/* the rigid mounts: the mast run + the tool bracket */}
+      {/* the rigid mount: the mast run, base → camera */}
       <line x1={baseS.x} y1={baseS.y} x2={camS.x} y2={camS.y} stroke={ACC} strokeWidth={1.5} opacity={0.8} />
-      <line x1={baseS.x} y1={baseS.y} x2={toolS.x} y2={toolS.y} stroke={TOOL_RED} strokeWidth={1.5} opacity={0.8} />
-      <MountDot p={toolS} color={TOOL_RED} />
       <CamGlyph p={camS} th={cam.th} />
 
-      {/* the FOUR frames — the one shared colour code (R5) */}
+      {/* the tree's frame triads — the one shared colour code (R5);
+          the ball node is the cyan point itself */}
       <RotTriad p={wS} th={0} identity="world" len={18} labels />
       <RotTriad p={baseS} th={base.th} identity="base" len={20} />
-      <RotTriad p={toolS} th={tool.th} identity="tool" len={14} />
       <RotTriad p={camS} th={cam.th} identity="camera" len={15} />
 
       {/* the one point — it never moves */}
@@ -211,7 +207,6 @@ export function MStage({ labels: L, base, cam, tool }: {
       {/* the frame-name labels, one lane each */}
       <Lbl x={lanes.world.x} y={lanes.world.y} size={13.5} weight={700} fill={AMBER}>{L.nWorld}</Lbl>
       <Lbl x={lanes.base.x} y={lanes.base.y} size={13.5} weight={700} fill={ACC}>{L.nBase}</Lbl>
-      <Lbl x={lanes.tool.x} y={lanes.tool.y} size={13.5} weight={700} fill={TOOL_RED}>{L.nTool}</Lbl>
       <Lbl x={lanes.cam.x} y={lanes.cam.y} size={13.5} weight={700} fill={VIOLET}>{L.nCamera}</Lbl>
       <Lbl x={lanes.p.x} y={lanes.p.y} size={14} weight={800} fill={CYAN}>{L.pName}</Lbl>
     </g>

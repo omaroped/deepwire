@@ -1,102 +1,251 @@
 "use client";
 
 /* ============================================================
-   Rb-frames ambient loop (480×270, pure SMIL, 12s)
-   "Where is it? Depends who you ask." One ball at dead center
-   that never moves; the transform tree world → base → camera →
-   ball stands around it as three frame chips, each reporting
-   DIFFERENT numbers for the same point. The frames speak in
-   turns (Timed thirds): each chip is visible in its own third
-   while its tree branch glows (pulseAnim staggered) and a
-   PhaseDot walks that branch. A ripple on the ball closes the
-   walk — the query arrived; the truth never moved.
+   Rb-frames ambient loop (480×270, pure SMIL, 24 s — §6 L6)
+   §5 rb-frames rebuild on the accepted D5 pattern (rb-kinematics
+   loop): ONE clock, poses + strings live in
+   rb-frames-loop-samples.ts, every pose is the module's real SE2
+   geometry mapped by screen = (BX + x·PX_PER_M, BY − y·PX_PER_M)
+   — truthful motion, L5. The lesson in one picture:
+
+     a rover laps a CLOSED path inside the room carrying the
+     BASE and CAMERA frames (rb-kit AxisTriads, FRAME_COLORS —
+     the one frame code, R5); the point P never moves. ONE
+     constant world-coords chip sits near P; ONE rover-coords
+     chip rides the rover (counter-rotated level, the badge
+     pattern). The world chip's numbers never change; the riding
+     chip's change at every takeover — the contrast IS the idea.
+
+   The 24 s cycle is three 8 s beats on the ONE clock:
+     beat 1  0.000–0.333  the world chip: P's numbers NEVER move
+     beat 2  0.333–0.667  the riding chip: rover-coords change
+     beat 3  0.667–1.000  the closure: same pose, same numbers
+   The lap closes seamlessly (L4): position returns exactly on the
+   2-dec px grid and the heading makes exactly one full +2π turn
+   (published unwrapped −90°→+450° on the counter-string; the
+   scan-smil rotational-periodicity clause). Captions: one per
+   beat in the single centred lane, ≥ 2.5 s full contrast (L3),
+   ≥ 12 px rendered at 390 (×1.42 small-mode, D4l). Nested-rotate
+   law: every animateTransform lives on a bare child <g> — it
+   REPLACES its target's transform attribute (the D4 bug), so
+   translate, body rotate and the chip's counter-rotate each keep
+   their own g on the SAME dur/keyTimes (one clock, 00:04 #2).
    ============================================================ */
 
 import React from "react";
 export { RB_FRAMES_LOOP_LABELS } from "./rb-frames-loop-texts";
-import { Amb, ALbl, AChip, Timed, pulseAnim, PhaseDot, Ripple, GlowNode } from "../shared";
+import { Amb, ALbl, AChip, Timed, GlowNode } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { RB_FRAMES_LOOP_TEXTS } from "./rb-frames-loop-texts";
+import {
+  AxisTriad,
+  FRAME_COLORS,
+  MobileRobotGlyph,
+  arDigits,
+  makeView,
+} from "../../robotics/rb-kit";
+import {
+  BX,
+  BY,
+  PX_PER_M,
+  KT,
+  POS,
+  ROT,
+  CROT,
+  CAPS,
+  CHIP_TAKEOVER,
+  P_IN_BASE_CHIP,
+  P_WORLD,
+  P_PX,
+  WORLD_CHIP_PX,
+  START_PX,
+  LAP_D,
+  ROOM_PX,
+  CAM_LOCAL,
+  CHIP_DROP_PX,
+} from "./rb-frames-loop-samples";
 
-const DUR = 12;
-const BALL_X = 240;
-const BALL_Y = 140;
-const GREEN = "var(--net-green)";
-const VIOLET = "var(--net-violet)";
-const CYAN = "var(--net-cyan)";
-const ACC = "var(--mod-robotics)";
+/* The manifest generator (scripts/gen-concept-manifest.ts) greps THIS
+   file for `const DUR = N` — keep the declaration here, in lockstep
+   with the samples module (whose DUR the CI test and strip script
+   read). 24 s: three 8 s beats, inside the §6 20–40 s rhythm. */
+export const DUR = 24;
 
-/* the tree: world → base → camera → ball */
-const E1 = "M 150 60 L 330 60";
-const E2 = "M 330 60 L 240 222";
-const E3 = "M 240 222 L 240 140";
+/* the rover is the shared rb-kit robot, planted at ITS OWN origin:
+   the view maps the glyph's local metres at the loop's stage scale,
+   the SMIL clock carries the whole group around the lap */
+const ROVER_VIEW = makeView({ x: 0, y: 0 }, PX_PER_M);
 
-/* branch glows — pulseAnim staggered, one per third */
-const GLOW1 = pulseAnim(0.05, 0.07, 0.16, 0.85);
-const GLOW2 = pulseAnim(0.38, 0.07, 0.16, 0.85);
-const GLOW3 = pulseAnim(0.71, 0.07, 0.16, 0.85);
+/* the display boundary of THIS loop (U+2212 + arDigits, one place —
+   the rb-frames-kit fmtNum law, mirrored locally so the loop stays
+   self-contained with the samples module) */
+const MINUS = String.fromCharCode(0x2212); /* U+2212 — never an ASCII hyphen before a digit */
+const AR_COMMA = String.fromCharCode(0x060c);
+const numStr = (lang: "ar" | "en", p: { x: number; y: number }, unit: string): string => {
+  const sep = lang === "ar" ? `${AR_COMMA} ` : ", ";
+  const s = `${p.x.toFixed(2)}${sep}${p.y.toFixed(2)} ${unit}`.replace(/-/g, MINUS);
+  return lang === "ar" ? arDigits(s) : s;
+};
+
+/* the fixed point's mark: a 5-point star at P (world amber — P
+   belongs to the world frame), computed once, deterministic */
+const STAR_PTS = (() => {
+  const pts: string[] = [];
+  for (let k = 0; k < 10; k++) {
+    const a = -Math.PI / 2 + (k * Math.PI) / 5;
+    const r = k % 2 === 0 ? 8 : 3.4;
+    pts.push(`${(P_PX.x + r * Math.cos(a)).toFixed(2)} ${(P_PX.y + r * Math.sin(a)).toFixed(2)}`);
+  }
+  return pts.join(" ");
+})();
+
+/* the room reads as a survey mark: 4 corner L-ticks + a dotted floor
+   (no long walls — a riding label must never cross a drawn curve) */
+const TICK = 14;
+const roomTicks = [
+  `M ${ROOM_PX.x} ${ROOM_PX.y + TICK} L ${ROOM_PX.x} ${ROOM_PX.y} L ${ROOM_PX.x + TICK} ${ROOM_PX.y}`,
+  `M ${ROOM_PX.x + ROOM_PX.w - TICK} ${ROOM_PX.y} L ${ROOM_PX.x + ROOM_PX.w} ${ROOM_PX.y} L ${ROOM_PX.x + ROOM_PX.w} ${ROOM_PX.y + TICK}`,
+  `M ${ROOM_PX.x} ${ROOM_PX.y + ROOM_PX.h - TICK} L ${ROOM_PX.x} ${ROOM_PX.y + ROOM_PX.h} L ${ROOM_PX.x + TICK} ${ROOM_PX.y + ROOM_PX.h}`,
+  `M ${ROOM_PX.x + ROOM_PX.w - TICK} ${ROOM_PX.y + ROOM_PX.h} L ${ROOM_PX.x + ROOM_PX.w} ${ROOM_PX.y + ROOM_PX.h} L ${ROOM_PX.x + ROOM_PX.w} ${ROOM_PX.y + ROOM_PX.h - TICK}`,
+];
+const FLOOR_D = `M ${ROOM_PX.x + TICK} ${ROOM_PX.y + ROOM_PX.h} L ${ROOM_PX.x + ROOM_PX.w - TICK} ${ROOM_PX.y + ROOM_PX.h}`;
 
 export function RbFramesLoop({ lang }: AmbientSceneProps) {
-  const L = RB_FRAMES_LOOP_TEXTS[lang ?? "ar"];
+  const l = lang ?? "ar";
+  const L = RB_FRAMES_LOOP_TEXTS[l];
+  /* D4l: below 520 px the 480-wide stage renders ≈ 340 px, so 12 u
+     text lands near 8 px — scale ×1.42 so it RENDERs ≥ 12 px (the
+     accepted rb-ik/rb-kinematics law). */
+  const small = useNarrowViewport(520);
+  const fs = (u: number) => (small ? u * 1.42 : u);
+  const caps = [L.capBeat1, L.capBeat2, L.capBeat3];
+
   return (
     <Amb title={L.ariaTitle}>
-      {/* the tree skeleton — faint, always there */}
-      <path d={E1} fill="none" stroke="var(--ink-3)" strokeWidth={1.3} opacity={0.35} />
-      <path d={E2} fill="none" stroke="var(--ink-3)" strokeWidth={1.3} opacity={0.35} />
-      <path d={E3} fill="none" stroke="var(--ink-3)" strokeWidth={1.3} opacity={0.35} />
+      {/* the room: corner ticks + dotted floor */}
+      {roomTicks.map((d, i) => (
+        <path key={i} d={d} fill="none" stroke="var(--ink-3)" strokeWidth={1.4} opacity={0.55} />
+      ))}
+      <path d={FLOOR_D} fill="none" stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="2 6" opacity={0.5} />
 
-      {/* branch glows — light one after another with the walk */}
-      <g opacity={0}>
-        <animate attributeName="opacity" values={GLOW1.values} keyTimes={GLOW1.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <path d={E1} fill="none" stroke={GREEN} strokeWidth={5.5} strokeLinecap="round" opacity={0.18} />
-        <path d={E1} fill="none" stroke={GREEN} strokeWidth={2.2} strokeLinecap="round" />
+      {/* the closed lap — the dotted path the rover's keyed chords ride */}
+      <path d={LAP_D} fill="none" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="0.1 6" strokeLinecap="round" opacity={0.65} />
+
+      {/* beat accents (Timed thirds — 3 % fades, L3) */}
+      <Timed start={CAPS[0][0]} end={CAPS[0][1]} dur={DUR}>
+        <circle cx={P_PX.x} cy={P_PX.y} r={13} fill="none" stroke={FRAME_COLORS.world} strokeWidth={1.6} strokeDasharray="3 4" opacity={0.9} />
+      </Timed>
+      <Timed start={CAPS[2][0]} end={CAPS[2][1]} dur={DUR}>
+        <circle cx={START_PX.x} cy={START_PX.y} r={16} fill="none" stroke={FRAME_COLORS.base} strokeWidth={1.6} strokeDasharray="3 4" opacity={0.9} />
+      </Timed>
+
+      {/* the fixed point P — a star that never moves (world amber) */}
+      <GlowNode x={P_PX.x} y={P_PX.y} r={4.5} color={FRAME_COLORS.world} dur={8} />
+      <polygon points={STAR_PTS} fill="var(--card)" stroke={FRAME_COLORS.world} strokeWidth={1.6} strokeLinejoin="round" />
+      <ALbl x={P_PX.x + 12} y={P_PX.y - 10} size={fs(11)} weight={700} fill={FRAME_COLORS.world} anchor="start">
+        P
+      </ALbl>
+      {/* the callout leader: the constant chip reads THIS star */}
+      <line
+        x1={WORLD_CHIP_PX.x + 26}
+        y1={WORLD_CHIP_PX.y + 8}
+        x2={P_PX.x - 5}
+        y2={P_PX.y - 5}
+        stroke={FRAME_COLORS.world}
+        strokeWidth={1}
+        strokeDasharray="2 3"
+        opacity={0.7}
+      />
+
+      {/* the ONE constant chip: P in WORLD coords, near P, never moves,
+          never changes — the fixed half of the contrast */}
+      <AChip
+        x={WORLD_CHIP_PX.x}
+        y={WORLD_CHIP_PX.y}
+        label={`${L.worldFrame} · ${numStr(l, P_WORLD, L.unit)}`}
+        color={FRAME_COLORS.world}
+        fontSize={fs(12)}
+      />
+
+      {/* the world frame's triad at the world origin (axis-aligned) */}
+      <AxisTriad x={BX} y={BY} len={12} identity="world" />
+
+      {/* the rover — the ONE clock: translate on a bare child g, the
+          body rotate on a bare child g inside it (the D4 lesson) */}
+      <g data-motion-map="rover-drive:rover-lap">
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          calcMode="linear"
+          values={POS}
+          keyTimes={KT}
+          dur={`${DUR}s`}
+          repeatCount="indefinite"
+        />
+        <g data-motion-map="rover-turn:rover-lap">
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            calcMode="linear"
+            values={ROT}
+            keyTimes={KT}
+            dur={`${DUR}s`}
+            repeatCount="indefinite"
+          />
+          <GlowNode x={0} y={0} r={4} color={FRAME_COLORS.base} dur={6} motionMap="base-pulse:rover-lap" />
+          <MobileRobotGlyph pose={{ x: 0, y: 0, th: 0 }} view={ROVER_VIEW} />
+          {/* the BASE frame rides at the rover's origin */}
+          <AxisTriad x={0} y={0} len={13} identity="base" />
+          {/* the CAMERA frame rides bolted on at the mount offset */}
+          <g transform={`translate(${CAM_LOCAL.x} ${CAM_LOCAL.y})`}>
+            <AxisTriad x={0} y={0} len={10} identity="camera" />
+          </g>
+          {/* beat 2: the riding frame is the one talking */}
+          <Timed start={CAPS[1][0]} end={CAPS[1][1]} dur={DUR}>
+            <circle cx={0} cy={0} r={26} fill="none" stroke={FRAME_COLORS.base} strokeWidth={1.6} opacity={0.9} />
+          </Timed>
+          {/* the riding chip: counter-rotate on a bare child g
+              (R(−th)·R(+th) = I — level while it rides), then a level
+              drop below the origin; its VALUE is the recomputed
+              rover-coords of P at each takeover keyTime */}
+          <g data-motion-map="chip-level:chip-counter">
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              calcMode="linear"
+              values={CROT}
+              keyTimes={KT}
+              dur={`${DUR}s`}
+              repeatCount="indefinite"
+            />
+            <g transform={`translate(0 ${CHIP_DROP_PX})`}>
+              {CHIP_TAKEOVER.map(([s, e], k) => (
+                <Timed key={k} start={s} end={e} dur={DUR}>
+                  <AChip
+                    x={0}
+                    y={0}
+                    label={`${L.roverFrame} · ${numStr(l, P_IN_BASE_CHIP[k], L.unit)}`}
+                    color={FRAME_COLORS.base}
+                    fontSize={fs(12)}
+                  />
+                </Timed>
+              ))}
+            </g>
+          </g>
+        </g>
       </g>
-      <g opacity={0}>
-        <animate attributeName="opacity" values={GLOW2.values} keyTimes={GLOW2.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <path d={E2} fill="none" stroke={ACC} strokeWidth={5.5} strokeLinecap="round" opacity={0.18} />
-        <path d={E2} fill="none" stroke={ACC} strokeWidth={2.2} strokeLinecap="round" />
-      </g>
-      <g opacity={0}>
-        <animate attributeName="opacity" values={GLOW3.values} keyTimes={GLOW3.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-        <path d={E3} fill="none" stroke={VIOLET} strokeWidth={5.5} strokeLinecap="round" opacity={0.18} />
-        <path d={E3} fill="none" stroke={VIOLET} strokeWidth={2.2} strokeLinecap="round" />
-      </g>
 
-      {/* the walk — one query dot per branch, in its third */}
-      <PhaseDot path={E1} start={0.06} travel={0.2} dur={DUR} color={GREEN} r={3.2} />
-      <PhaseDot path={E2} start={0.39} travel={0.2} dur={DUR} color={ACC} r={3.2} />
-      <PhaseDot path={E3} start={0.72} travel={0.16} dur={DUR} color={VIOLET} r={3.2} />
-
-      {/* the ball — dead center, never moves */}
-      <GlowNode x={BALL_X} y={BALL_Y} r={6.5} color={CYAN} dur={6} />
-      <circle cx={BALL_X} cy={BALL_Y} r={12.5} fill="none" stroke={CYAN} strokeWidth={1.2} opacity={0.45} />
-
-      {/* three frame chips — each visible/updated in its own third,
-          each reporting different numbers for the same point */}
-      <Timed start={0.02} end={0.31} dur={DUR}>
-        <AChip x={150} y={60} label={`${L.world} · 212, 84`} color={GREEN} />
-      </Timed>
-      <Timed start={0.35} end={0.64} dur={DUR}>
-        <AChip x={330} y={60} label={`${L.base} · 96, 40`} color={ACC} />
-      </Timed>
-      <Timed start={0.68} end={0.97} dur={DUR}>
-        <AChip x={240} y={222} label={`${L.camera} · -14, 23`} color={VIOLET} />
-      </Timed>
-
-      {/* the query arrives at the ball — truth unchanged */}
-      <Ripple x={BALL_X} y={BALL_Y} start={0.94} dur={DUR} color={CYAN} maxR={34} />
-
-      {/* two captions, one slot, causal with the walk */}
-      <Timed start={0.02} end={0.3} dur={DUR}>
-        <ALbl x={240} y={254} size={12} fill="var(--ink-2)">
-          {L.capFrames}
-        </ALbl>
-      </Timed>
-      <Timed start={0.68} end={0.97} dur={DUR}>
-        <ALbl x={240} y={254} size={12} fill="var(--ink-2)">
-          {L.capTree}
-        </ALbl>
-      </Timed>
+      {/* one caption per beat, ONE centred lane (L3: ≥ 2.5 s full
+          contrast after the 3 % fades; baseline 250 stays inside the
+          y = 258 safe area, clear of the room floor at 208) */}
+      {CAPS.map(([s, e], i) => (
+        <Timed key={i} start={s} end={e} dur={DUR}>
+          <ALbl x={240} y={250} size={fs(12)} fill="var(--ink-2)">
+            {caps[i]}
+          </ALbl>
+        </Timed>
+      ))}
     </Amb>
   );
 }

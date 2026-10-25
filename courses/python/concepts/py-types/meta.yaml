@@ -11,4 +11,4 @@ tagline:
   ar: int و str و bool — لكل شيء نوع
   en: int, str, bool — everything has a type
 # P1 learner-path fail (docs/director/P1-learner-path.md) — unlisted until it passes
-hidden: true
+phoneHidden: true

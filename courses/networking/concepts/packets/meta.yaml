@@ -11,4 +11,4 @@ tagline:
   ar: كيف تسافر البيانات فعليًا
   en: How data actually travels
 # P1 learner-path fail (docs/director/P1-learner-path.md) — unlisted until it passes
-hidden: true
+phoneHidden: true

@@ -11,4 +11,4 @@ tagline:
   ar: عناصر فريدة بلا ترتيب
   en: Unique items without order
 # P1 learner-path fail (docs/director/P1-learner-path.md) — unlisted until it passes
-hidden: true
+phoneHidden: true

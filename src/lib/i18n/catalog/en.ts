@@ -110,6 +110,9 @@ export const en: Catalog = {
       notFound: "Concept not found",
       preparing: "Preparing the lesson…",
       lastInModule: "Last concept in this module",
+      /* P1 phone-only (Omar 17:13) — AR twin in catalog/ar.ts; ≥ 14 px. */
+      phoneSceneNote: "This lesson's animation is not ready for phones yet — open it on a computer to see the full scene.",
+      phoneNextLabel: "Next available on phones",
     },
     player: {
       playStep: "Play step",

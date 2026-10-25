@@ -17,9 +17,10 @@ type Seed = {
   taglineEn: string;
   minutes: number;
   difficulty: Difficulty;
-  /* P1 (PRODUCT.md §2): failing concepts leave the home page + course list
-     until they pass — authored `hidden: true` in courses/<course>/concepts/<id>/meta.yaml. */
-  hidden: boolean;
+  /* P1 (PRODUCT.md §2), Omar 17:13 — a failing concept is hidden ONLY on
+     phones (< 768 px); desktop keeps all 45. Authored `phoneHidden: true`
+     in courses/<course>/concepts/<id>/meta.yaml. */
+  phoneHidden: boolean;
 };
 
 export const CONCEPT_SEEDS: Record<string, Seed> = Object.fromEntries(
@@ -34,7 +35,7 @@ export const CONCEPT_SEEDS: Record<string, Seed> = Object.fromEntries(
       taglineEn: c.taglineEn,
       minutes: c.minutes,
       difficulty: c.difficulty as Difficulty,
-      hidden: Boolean(c.hidden),
+      phoneHidden: Boolean(c.phoneHidden),
     },
   ])
 );

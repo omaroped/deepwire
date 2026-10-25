@@ -87,9 +87,13 @@ export function checkCourse(c: unknown, errs: string[]): void {
 /* ---------- concepts/<id>/ ---------- */
 
 export function checkConceptMeta(m: unknown, errs: string[]): void {
-  shape("meta", m, ["id", "course", "minutes", "difficulty", "phase", "order", "title", "tagline"], errs, ["hidden"]);
+  shape("meta", m, ["id", "course", "minutes", "difficulty", "phase", "order", "title", "tagline"], errs, ["phoneHidden"]);
   if (!isObj(m)) return;
-  if (m.hidden !== undefined && typeof m.hidden !== "boolean") errs.push("meta.hidden: expected boolean (P1 hide flag)");
+  /* P1, Omar 17:13 — the hide flag is PHONE-ONLY (< 768 px); the old
+     `hidden` key is retired so a half-migrated meta fails loudly here. */
+  if (m.hidden !== undefined) errs.push("meta.hidden: retired — rename to phoneHidden (phone-only hide flag)");
+  if (m.phoneHidden !== undefined && typeof m.phoneHidden !== "boolean")
+    errs.push("meta.phoneHidden: expected boolean (phone-only hide flag)");
   kebab("meta.id", m.id, errs);
   kebab("meta.course", m.course, errs);
   int("meta.minutes", m.minutes, 1, 30, errs);

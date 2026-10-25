@@ -113,6 +113,10 @@ export const ar = {
       notFound: "لم يُعثر على المفهوم",
       preparing: "جارٍ تجهيز الدرس…",
       lastInModule: "المفهوم الأخير في الوحدة",
+      /* P1 phone-only (Omar 17:13) — the note a phone shows instead of a
+         scene that is not ready for phones; rendered ≥ 14 px. */
+      phoneSceneNote: "الرسوم التعليمية لهذا الدرس لم تجهز للهواتف بعد — افتحه على الحاسوب لمشاهدة المشهد كاملة.",
+      phoneNextLabel: "التالي المتاح على الهاتف",
     },
     player: {
       playStep: "تشغيل الخطوة",

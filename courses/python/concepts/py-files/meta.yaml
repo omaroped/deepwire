@@ -11,4 +11,4 @@ tagline:
   ar: قراءة البيانات وكتابتها
   en: Reading and writing data
 # P1 learner-path fail (docs/director/P1-learner-path.md) — unlisted until it passes
-hidden: true
+phoneHidden: true

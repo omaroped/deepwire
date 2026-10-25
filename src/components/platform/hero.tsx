@@ -9,7 +9,7 @@ import React, { Suspense, useEffect, useRef, useState } from "react";
 import { ArrowDown, Compass } from "lucide-react";
 import { t } from "@/lib/i18n/catalog";
 import { useCatalog } from "@/components/platform/catalog-provider";
-import { MODULES, moduleSequence, visibleSequence } from "@/content/modules";
+import { MODULES, phoneVisibleSequence } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { useCatalogLocale } from "@/components/platform/catalog-provider";
 import { useSettingsStore, type ModuleId } from "@/stores/platform";
@@ -106,11 +106,16 @@ export function Hero({ moduleId, onStart }: { moduleId: ModuleId; onStart: () =>
   const d = useCatalog().ui;
   const mod = MODULES[moduleId];
 
-  /* Plain compute — the react-compiler could not preserve this memo
-     once the component compiled cleanly (bilingual ternary is a content property pick, ADR-0015 D3); mapping the module sequence is cheap. */
-  const titles = visibleSequence(moduleId).map((id) =>
+  /* P1 phone-only (Omar 17:13) — the ticker renders BOTH sequences with
+     a CSS breakpoint swap, never JS viewport sniffing: the phone terminal
+     (md:hidden) cycles the phone-visible titles, the desktop terminal
+     (max-md:hidden) cycles all of them. */
+  const phoneTitles = phoneVisibleSequence(moduleId).map((id) =>
     lang === "ar" ? CONCEPT_SEEDS[id]?.title : CONCEPT_SEEDS[id]?.titleEn
   );
+  const allTitles = MODULES[moduleId]
+    .phases.flatMap((p) => p.conceptIds)
+    .map((id) => (lang === "ar" ? CONCEPT_SEEDS[id]?.title : CONCEPT_SEEDS[id]?.titleEn));
 
   /* The hero's ambient loop pick is generated data (course.yaml pointers), not a course-id ternary chain.
      W1-P1.1 — the pick moved from the EAGER registry
@@ -188,7 +193,15 @@ export function Hero({ moduleId, onStart }: { moduleId: ModuleId; onStart: () =>
           </div>
 
           <div className="mt-8">
-            <LiveTerminal titles={titles as string[]} label={`deepwire://${moduleId}`} />
+            {/* a fully phone-hidden course has no phone titles — its terminal
+                leaves the phone view entirely (max-md:hidden), never an
+                empty typing loop */}
+            <div className={phoneTitles.length === 0 ? "max-md:hidden" : "md:hidden"}>
+              <LiveTerminal titles={phoneTitles as string[]} label={`deepwire://${moduleId}`} />
+            </div>
+            <div className="max-md:hidden">
+              <LiveTerminal titles={allTitles as string[]} label={`deepwire://${moduleId}`} />
+            </div>
           </div>
         </div>
 

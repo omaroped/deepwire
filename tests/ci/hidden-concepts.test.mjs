@@ -1,0 +1,249 @@
+/*
+ * P1 phone-only hidden flag (Omar 2026-10-25 17:13, the 4439f549 order)
+ * — the behaviour laws, wired into test:ci:
+ *   1. the meta flag is phoneHidden (the retired `hidden` key fails the
+ *      validator, the generated manifest carries phoneHidden, 27 concepts);
+ *   2. NO viewport sniffing in JS for the lists — every listing surface
+ *      server-renders all items and swaps with md-breakpoint CSS classes
+ *      (source laws on journey / hero / header / concept-overlay);
+ *   3. BOTH counts render (phone count below md, full count at md+);
+ *   4. BOTH neighbour sets are correct (full module sequence vs the
+ *      phone-visible sequence; a deep-linked phone-hidden concept gets a
+ *      re-entry next onto the phone path — never a dead end);
+ *   5. the phone note renders for a phone-hidden concept (catalog strings
+ *      in AR + EN, note ≥ 14 px, link to the next phone-visible concept);
+ *   6. the sitemap lists all 45 concepts again (deep links stay crawlable).
+ * Run: bun tests/ci/hidden-concepts.test.mjs
+ */
+import fs from "node:fs";
+import path from "node:path";
+
+const repo = path.resolve(import.meta.dir, "..", "..");
+const read = (p) => fs.readFileSync(path.join(repo, p), "utf8");
+
+let failures = 0;
+const expect = (name, ok) => {
+  console.log(`${ok ? "✓" : "✗"} ${name}`);
+  if (!ok) failures++;
+};
+
+/* ---------- 1 — the phoneHidden flag end-to-end ---------- */
+
+const { GENERATED_CONCEPTS } = await import("../../src/generated/manifest.ts");
+const phoneHiddenIds = GENERATED_CONCEPTS.filter((c) => c.phoneHidden === true).map((c) => c.id);
+expect(
+  `the generated manifest carries phoneHidden with 27 flagged concepts (got ${phoneHiddenIds.length})`,
+  phoneHiddenIds.length === 27
+);
+expect(
+  "the retired `hidden` key is gone from the generated manifest",
+  !GENERATED_CONCEPTS.some((c) => "hidden" in c)
+);
+const metaFiles = [];
+const walkMeta = (dir) => {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walkMeta(p);
+    else if (e.name === "meta.yaml") metaFiles.push(p);
+  }
+};
+walkMeta(path.join(repo, "courses"));
+const legacyMeta = metaFiles.filter((p) => /^hidden:\s*true$/m.test(fs.readFileSync(p, "utf8")));
+expect("no meta.yaml still authors `hidden: true`", legacyMeta.length === 0);
+
+const { validatePackage } = await import("../../src/lib/course-package/validators.ts");
+/* the validator retires the old key: a fixture with meta.hidden must fail */
+const retiredErrors = validatePackage({
+  course: {
+    id: "demo",
+    title: { ar: "د", en: "d" },
+    tagline: { ar: "د", en: "d" },
+    accent: { light: "#000000", dark: "#000000" },
+    icon: "network",
+    order: 9,
+    status: "coming-soon",
+    phases: [],
+  },
+  concepts: [
+    {
+      meta: {
+        id: "demo-concept",
+        course: "demo",
+        minutes: 6,
+        difficulty: 1,
+        phase: "basics",
+        order: 1,
+        title: { ar: "د", en: "d" },
+        tagline: { ar: "د", en: "d" },
+        hidden: true,
+      },
+      scene: { concept: "demo-concept", storyboard: "networking" },
+    },
+  ],
+});
+expect(
+  "the validator rejects the retired meta.hidden key (fails loudly, never silently drops)",
+  retiredErrors.some((e) => e.includes("meta.hidden") && e.includes("phoneHidden"))
+);
+
+/* ---------- 2 + 3 — server-render everything, CSS swaps, both counts ---------- */
+
+const journeySrc = read("src/components/platform/journey.tsx");
+expect(
+  "journey: every card is passed through the isPhoneHidden lookup (single source of truth)",
+  journeySrc.includes("phoneHidden={isPhoneHidden(id)}")
+);
+expect(
+  "journey: phone-hidden cards hide below the md breakpoint via max-md:hidden (no JS sniffing)",
+  journeySrc.includes('className={`dw-rise ${phoneHidden ? "max-md:hidden" : ""}`}')
+);
+expect(
+  "journey: a fully phone-hidden course leaves the PHONE view only (max-md:hidden section, never null)",
+  journeySrc.includes('fullyPhoneHidden ? "max-md:hidden" : ""') && !/ids\.length === 0\) return null/.test(journeySrc)
+);
+expect(
+  "journey: BOTH phase counts render — md:hidden phone count + max-md:hidden full count",
+  /md:hidden">\s*\{phaseSeenPhone\}\/\{phoneListed\.length\}/.test(journeySrc) &&
+    /max-md:hidden">\s*\{phaseSeenAll\}\/\{phase\.conceptIds\.length\}/.test(journeySrc)
+);
+expect(
+  "journey: BOTH recap counts render (phone set below md, full set at md+)",
+  (journeySrc.match(/RecapRing accent=\{mod\.accentVar\}/g) ?? []).length === 2 &&
+    journeySrc.includes('seenPhone} {d.journey.conceptsSeen') &&
+    journeySrc.includes('seenAll} {d.journey.conceptsSeen')
+);
+
+const heroSrc = read("src/components/platform/hero.tsx");
+expect(
+  "hero: the ticker renders BOTH title sequences with a CSS breakpoint swap",
+  heroSrc.includes('phoneTitles.length === 0 ? "max-md:hidden" : "md:hidden"') &&
+    heroSrc.includes('titles={phoneTitles as string[]}') &&
+    heroSrc.includes('titles={allTitles as string[]}')
+);
+
+const headerSrc = read("src/components/platform/header.tsx");
+expect(
+  "header: EVERY module tab server-renders; a fully phone-hidden course leaves the phone tab via max-md:hidden",
+  headerSrc.includes("MODULE_IDS.map((m) => {") && headerSrc.includes('phoneGone ? "max-md:hidden" : ""')
+);
+expect(
+  "header: BOTH ring sets render (phone ring md:hidden, full ring max-md:hidden) with both sr-only counts",
+  (headerSrc.match(/place-items-center (?:max-)?md:hidden/g) ?? []).length === 2 &&
+    headerSrc.includes("sr-only max-md:hidden") &&
+    headerSrc.includes("sr-only md:hidden")
+);
+
+const overlaySrc = read("src/components/concept/concept-overlay.tsx");
+expect(
+  "overlay: BOTH prev/next nav sets server-render with breakpoint classes",
+  overlaySrc.includes('<div className="max-md:hidden">') &&
+    overlaySrc.includes('<div className="md:hidden">') &&
+    (overlaySrc.match(/<ConceptNav/g) ?? []).length === 2
+);
+
+/* ---------- 4 + 5 — neighbour sets + the phone note (behavioral) ---------- */
+
+const modules = await import("../../src/content/modules.ts");
+const { neighbors, phoneNeighbors, phoneVisibleSequence, isPhoneHidden, nextPhoneVisibleFrom } = modules;
+
+const netSeq = modules.moduleSequence("networking");
+const pySeq = modules.moduleSequence("python");
+const rbSeq = modules.moduleSequence("robotics");
+expect(
+  "45 concepts across 3 modules (15/15/15)",
+  netSeq.length === 15 && pySeq.length === 15 && rbSeq.length === 15
+);
+
+/* full-sequence neighbours (≥ md): EVERY concept is listed */
+expect(
+  "desktop neighbours walk the FULL sequence (ip-address → dns → ports…)",
+  neighbors("networking", "ip-address").next === "dns" &&
+    neighbors("networking", "dns").prev === "ip-address" &&
+    neighbors("networking", "dns").next === "ports"
+);
+
+/* phone-visible sets: networking keeps its 3 phone compositions,
+   python is fully phone-hidden today, robotics keeps all 15 */
+const netPhone = phoneVisibleSequence("networking");
+const pyPhone = phoneVisibleSequence("python");
+const rbPhone = phoneVisibleSequence("robotics");
+expect(
+  "phone-visible sets: networking 3 (ports/tcp-udp/tls) · python 0 · robotics 15",
+  netPhone.length === 3 && pyPhone.length === 0 && rbPhone.length === 15 &&
+    netPhone.includes("ports") && netPhone.includes("tcp-udp") && netPhone.includes("tls")
+);
+expect(
+  "the flag lookup agrees with the manifest (27 phone-hidden)",
+  GENERATED_CONCEPTS.filter((c) => c.phoneHidden).every((c) => isPhoneHidden(c.id)) &&
+    GENERATED_CONCEPTS.filter((c) => !c.phoneHidden).every((c) => !isPhoneHidden(c.id))
+);
+
+/* phone neighbours: inside the phone-visible sequence */
+const pPorts = phoneNeighbors("networking", "ports");
+expect(
+  "phone neighbours inside the sequence: ports → tcp-udp, no prev before it",
+  pPorts.next === "tcp-udp" && pPorts.prev === undefined
+);
+/* a deep-linked phone-hidden concept re-enters the phone path (no dead end) */
+const pDns = phoneNeighbors("networking", "dns");
+expect(
+  "a deep-linked phone-hidden concept gets a re-entry next (dns → ports)",
+  pDns.prev === undefined && pDns.next === "ports"
+);
+/* a fully phone-hidden module hands over to the next module with phone-visible concepts */
+const pPy = phoneNeighbors("python", "py-variables");
+expect(
+  "python (fully phone-hidden) hands the phone to the first networking phone-visible concept",
+  pPy.next === "ports" && pPy.prev === undefined
+);
+expect(
+  "nextPhoneVisibleFrom matches phoneNeighbors' re-entry for every phone-hidden concept",
+  phoneHiddenIds.every((id) => {
+    const mod = modules.courseOfConcept(id);
+    return phoneNeighbors(mod, id).next === nextPhoneVisibleFrom(mod, id);
+  })
+);
+
+/* the phone note: catalog strings in BOTH languages, rendered ≥ 14 px */
+const { ar } = await import("../../src/lib/i18n/catalog/ar.ts");
+const { en } = await import("../../src/lib/i18n/catalog/en.ts");
+expect(
+  "phone note + next label exist in AR and EN catalogs, non-empty",
+  typeof ar.ui.concept.phoneSceneNote === "string" && ar.ui.concept.phoneSceneNote.length > 20 &&
+    typeof ar.ui.concept.phoneNextLabel === "string" && ar.ui.concept.phoneNextLabel.length > 3 &&
+    typeof en.ui.concept.phoneSceneNote === "string" && en.ui.concept.phoneSceneNote.length > 20 &&
+    typeof en.ui.concept.phoneNextLabel === "string" && en.ui.concept.phoneNextLabel.length > 3
+);
+expect(
+  "overlay: the note renders for phone-hidden concepts only (guided scene swap), at ≥ 14 px, linking the next phone-visible concept",
+  overlaySrc.includes("phoneHidden ? (") &&
+    overlaySrc.includes('{d.concept.phoneSceneNote}') &&
+    /text-\[1[4-9]px\]/.test(overlaySrc.split("phoneSceneNote")[1]?.split("phoneNextLabel")[0] ?? "") &&
+    overlaySrc.includes("localeConceptPath(locale ?? lang, pNext)")
+);
+
+/* ---------- 6 — the sitemap lists all 45 again ---------- */
+
+const sitemapMod = await import("../../src/app/sitemap.ts");
+const entries = sitemapMod.default();
+const urls = entries.map((e) => e.url);
+const allConceptPaths = GENERATED_CONCEPTS.every((c) =>
+  urls.includes(`https://deepwire.vercel.app/ar/${c.course}/${c.id}`) &&
+  urls.includes(`https://deepwire.vercel.app/en/${c.course}/${c.id}`)
+);
+expect(
+  `sitemap lists ALL concepts in both locales (${urls.length} entries = 2 home + 45×2 concept URLs)`,
+  urls.length === 2 + GENERATED_CONCEPTS.length * 2 && allConceptPaths
+);
+expect(
+  "every phone-hidden concept keeps its deep-linkable sitemap entry",
+  phoneHiddenIds.every((id) => urls.some((u) => u.endsWith(`/${id}`)))
+);
+
+/* ---------- done ---------- */
+
+if (failures > 0) {
+  console.error(`\n${failures} hidden-concepts assertion(s) failed`);
+  process.exit(1);
+}
+console.log("\nhidden-concepts: all assertions passed");

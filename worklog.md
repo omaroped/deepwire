@@ -1327,3 +1327,19 @@ Work Log:
 
 Stage Summary:
 - P1 rows + hide list landed (docs/director/P1-learner-path.md); 27 concepts hidden via the ordered flag; D18 item 2 closed pending Director review; w3 gets dns textsize counts via msgs; robotics rows still w2's into the same file
+---
+Task ID: 15 (lead)
+Agent: lead (DeepWire)
+Task: P1 hidden-flag phone-only rework (Omar 17:13 spec / 4439f549) — 8-step wake loop
+
+Work Log:
+- Pulled --rebase origin dev (0728571a→0e45cede, fast-forward); token in ~/.git-credentials valid again; ORDERS read newest-first (through 17:48); claims re-checked
+- Flag rename hidden→phoneHidden end-to-end: 27 courses/**/meta.yaml; validators.ts now rejects the retired key loudly; generate-registry emits phoneHidden; manifest regenerated (45 fields); seeds/modules helpers renamed (isPhoneHidden, phoneVisibleSequence)
+- Lists: journey cards + fully-hidden phases + fully-hidden module section, header tabs/drawer rows → max-md:hidden (CSS-only swap at 768, zero JS sniffing); dual counts + dual rings (journey recap/phases, header sr-only); hero = two LiveTerminals (phone set md:hidden / all titles max-md:hidden; empty-phone-set terminal hidden)
+- Overlay: both prev/next sets (neighbors full sequence + phoneNeighbors phone-visible; deep-linked hidden concept gets re-entry next — python→ports handover, nextPhoneVisibleFrom); phone note below md replaces guided scene (≥14px AR/EN catalog strings + localeConceptPath link; text/quiz/loop stay); sitemap lists all 45; analytics dashboard = full set
+- tests/ci/hidden-concepts.test.mjs: 25 assertions (flag e2e + retired-key rejection, CSS-swap laws, both counts, both neighbour sets behavioral, note + catalog parity, sitemap 45×2) wired into test:ci
+- Evidence docs/evidence/D/P1/ (6 PNGs, VIEWED.md): 390 AR home (3 cards only, 0/3 counts), drawer (python absent), /ar?m=python (journey leaves phone view), 1280 EN home (all tabs + 0/15) + python (15/15), 390 EN dns note shot; DOM probe scripts/p1-count-cards.mjs: 15/15 @1280, 3+12 @390
+- Gates: gates:commit exit 0 (tsc 0, eslint 0, test:ci green incl. new laws); status/claim stamps UTC per ORDERS 17:21
+
+Stage Summary:
+- Phone-only rework LANDED on dev for review: desktop keeps all 45, phones (<768) lose the 27 failing concepts from lists only (deep links resolve → note + next-phone-visible link); w1/w3 keep building phone scenes; next lead lane: nat text-size fix, then w3 networking scenes re-walk

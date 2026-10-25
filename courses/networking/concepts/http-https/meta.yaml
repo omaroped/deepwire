@@ -11,4 +11,4 @@ tagline:
   ar: لغة الويب بين المتصفح والخادم
   en: The web's browser–server language
 # P1 learner-path fail (docs/director/P1-learner-path.md) — unlisted until it passes
-hidden: true
+phoneHidden: true

@@ -277,10 +277,11 @@ for (const c of concepts) {
     titleEn: c.meta.title.en,
     tagline: c.meta.tagline.ar,
     taglineEn: c.meta.tagline.en,
-    /* P1 (PRODUCT.md §2): a concept that fails the learner path is hidden
-     * from the home page + course list until it passes. Authored as
-     * `hidden: true` in courses/<course>/concepts/<id>/meta.yaml; absent/false → visible. */
-    hidden: c.meta.hidden === true,
+    /* P1 (PRODUCT.md §2), Omar 17:13 — a concept that fails the learner
+     * path is hidden ONLY on phones (< 768 px); desktop keeps all 45.
+     * Authored as `phoneHidden: true` in
+     * courses/<course>/concepts/<id>/meta.yaml; absent/false → listed everywhere. */
+    phoneHidden: c.meta.phoneHidden === true,
   });
 }
 

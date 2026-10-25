@@ -12,7 +12,7 @@ import { createPortal } from "react-dom";
 import { Menu, Sun, Moon, Languages, Lock, Cpu, Bot, Network, Code2, Plane, X, Search, BookOpenText, FlaskConical, ChevronDown, BarChart3 } from "lucide-react";
 import { useCatalog } from "@/components/platform/catalog-provider";
 import { PauseButton } from "@/components/platform/pause-control";
-import { MODULES, MODULE_IDS, moduleSequence, visibleSequence } from "@/content/modules";
+import { MODULES, MODULE_IDS, phoneVisibleSequence } from "@/content/modules";
 import { GENERATED_COURSES } from "@/generated/manifest";
 import { useCatalogLocale } from "@/components/platform/catalog-provider";
 import { useLangStore, useThemeStore, useProgressStore, type ModuleId } from "@/stores/platform";
@@ -148,17 +148,22 @@ export function Header({
      closes it, focus returns to the menu button on close. */
   const drawerTrapRef = useFocusTrap<HTMLDivElement>(drawer, closeDrawer);
 
+  /* P1 phone-only (Omar 17:13) — the ring renders BOTH sets with a CSS
+     breakpoint swap: the phone-visible set below md, the full set at md+.
+     No JS viewport sniffing — both server-render. */
   const Ring = (m: ModuleId) => {
-    /* P1 — ring reflects the learner-visible set (hidden concepts unlisted) */
-    const ids = visibleSequence(m);
-    let n = 0;
-    for (const id of ids) if (seen[id]) n++;
-    const R = 9;
-    const C = 2 * Math.PI * R;
-    const pct = n / ids.length;
+    const phoneIds = phoneVisibleSequence(m);
+    const allIds = MODULES[m].phases.flatMap((p) => p.conceptIds);
+    let nPhone = 0;
+    for (const id of phoneIds) if (seen[id]) nPhone++;
+    let nAll = 0;
+    for (const id of allIds) if (seen[id]) nAll++;
     const Icon = MODULE_ICONS[MODULES[m].icon];
-    return (
-      <span className="relative grid h-6 w-6 shrink-0 place-items-center" aria-hidden="true">
+    const ringSvg = (n: number, total: number) => {
+      const R = 9;
+      const C = 2 * Math.PI * R;
+      const pct = total > 0 ? n / total : 0;
+      return (
         <svg width={24} height={24} viewBox="0 0 24 24" className="absolute inset-0">
           <circle cx={12} cy={12} r={R} fill="none" stroke="var(--hairline)" strokeWidth={2.5} />
           <circle
@@ -175,8 +180,16 @@ export function Header({
             transform="rotate(-90 12 12)"
           />
         </svg>
-        <Icon className="h-3 w-3" style={{ color: `var(${MODULES[m].accentVar})` }} />
-        <span className="sr-only">{`${n} ${d.journey.conceptsSeen}`}</span>
+      );
+    };
+    return (
+      <span className="relative grid h-6 w-6 shrink-0 place-items-center" aria-hidden="true">
+        <span className="absolute inset-0 grid place-items-center max-md:hidden">{ringSvg(nAll, allIds.length)}</span>
+        <span className="absolute inset-0 grid place-items-center md:hidden">{ringSvg(nPhone, phoneIds.length)}</span>
+        <Icon className="relative h-3 w-3" style={{ color: `var(${MODULES[m].accentVar})` }} />
+        {/* BOTH counts in the accessible name, breakpoint-swapped */}
+        <span className="sr-only max-md:hidden">{`${nAll} ${d.journey.conceptsSeen}`}</span>
+        <span className="sr-only md:hidden">{`${nPhone} ${d.journey.conceptsSeen}`}</span>
       </span>
     );
   };
@@ -209,10 +222,14 @@ export function Header({
         </button>
 
         {/* desktop tabs — Q1.7: labels never wrap; the nav scrolls
-            horizontally instead of wrapping when many courses are loaded */}
+            horizontally instead of wrapping when many courses are loaded.
+            P1 phone-only (Omar 17:13): EVERY module stays listed at md+;
+            a fully phone-hidden course (python) leaves the PHONE lists
+            only via max-md:hidden. */}
         <nav className="no-scrollbar hidden flex-1 items-center gap-1 overflow-x-auto lg:flex" aria-label={d.nav.home}>
-          {MODULE_IDS.filter((m) => visibleSequence(m).length > 0).map((m) => {
+          {MODULE_IDS.map((m) => {
             const isActive = m === active;
+            const phoneGone = phoneVisibleSequence(m).length === 0;
             return (
               <button
                 key={m}
@@ -220,7 +237,7 @@ export function Header({
                 aria-current={isActive ? "page" : undefined}
                 className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-bold transition-colors ${
                   isActive ? "bg-[var(--panel)] text-[var(--ink)]" : "text-[var(--ink-2)] hover:bg-[var(--panel)]/60 hover:text-[var(--ink)]"
-                }`}
+                } ${phoneGone ? "max-md:hidden" : ""}`}
               >
                 {Ring(m)}
                 {MODULES[m][lang === "ar" ? "title" : "titleEn"]}
@@ -334,21 +351,26 @@ export function Header({
                 </button>
               </div>
               <div className="mt-3 space-y-2">
-                {MODULE_IDS.filter((m) => visibleSequence(m).length > 0).map((m) => (
-                  <button
-                    key={m}
-                    onClick={() => {
-                      onModule(m);
-                      setDrawer(false);
-                    }}
-                    className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-[15px] font-bold transition-colors ${
-                      m === active ? "bg-[var(--panel)] text-[var(--ink)]" : "text-[var(--ink-2)]"
-                    }`}
-                  >
-                    {Ring(m)}
-                    {MODULES[m][lang === "ar" ? "title" : "titleEn"]}
-                  </button>
-                ))}
+                {/* P1 phone-only: every module server-renders; a fully
+                    phone-hidden course leaves the phone drawer only */}
+                {MODULE_IDS.map((m) => {
+                  const phoneGone = phoneVisibleSequence(m).length === 0;
+                  return (
+                    <button
+                      key={m}
+                      onClick={() => {
+                        onModule(m);
+                        setDrawer(false);
+                      }}
+                      className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-[15px] font-bold transition-colors ${
+                        m === active ? "bg-[var(--panel)] text-[var(--ink)]" : "text-[var(--ink-2)]"
+                      } ${phoneGone ? "max-md:hidden" : ""}`}
+                    >
+                      {Ring(m)}
+                      {MODULES[m][lang === "ar" ? "title" : "titleEn"]}
+                    </button>
+                  );
+                })}
               </div>
               <div className="mt-4 space-y-2">
                 <button

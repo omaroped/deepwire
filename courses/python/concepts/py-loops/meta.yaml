@@ -11,4 +11,4 @@ tagline:
   ar: for و while — التكرار بلا تعب
   en: for and while — repetition without fatigue
 # P1 learner-path fail (docs/director/P1-learner-path.md) — unlisted until it passes
-hidden: true
+phoneHidden: true

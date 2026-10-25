@@ -11,4 +11,4 @@ tagline:
   ar: الوقوف على أكتاف الآخرين
   en: Standing on the shoulders of others
 # P1 learner-path fail (docs/director/P1-learner-path.md) — unlisted until it passes
-hidden: true
+phoneHidden: true

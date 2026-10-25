@@ -194,7 +194,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "IP Address",
     "tagline": "هوية جهازك على الشبكة",
     "taglineEn": "Your device's identity on the network",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "dns",
@@ -207,7 +207,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Domain Name System",
     "tagline": "دفتر عناوين الإنترنت",
     "taglineEn": "The internet's address book",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "ports",
@@ -220,7 +220,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Ports",
     "tagline": "أبواب الخدمات في جهازك",
     "taglineEn": "The doors to your device's services",
-    "hidden": false
+    "phoneHidden": false
   },
   {
     "id": "mac-address",
@@ -233,7 +233,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "MAC Address",
     "tagline": "البصمة الفيزيائية لبطاقة الشبكة",
     "taglineEn": "The physical fingerprint of your NIC",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "packets",
@@ -246,7 +246,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Packets",
     "tagline": "كيف تسافر البيانات فعليًا",
     "taglineEn": "How data actually travels",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "nat",
@@ -259,7 +259,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Network Address Translation",
     "tagline": "عنوان واحد لآلاف الأجهزة",
     "taglineEn": "One address for thousands of devices",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "dhcp",
@@ -272,7 +272,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Dynamic Host Configuration Protocol",
     "tagline": "من يمنح جهازك عنوانه عند الاتصال؟",
     "taglineEn": "Who hands your device its address?",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "osi",
@@ -285,7 +285,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "The OSI Model",
     "tagline": "طبقات الشبكة السبع",
     "taglineEn": "The seven layers of networking",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "subnetting",
@@ -298,7 +298,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Subnetting",
     "tagline": "فن تجزئة الفضاء العنواني",
     "taglineEn": "The art of splitting address space",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "router-switch",
@@ -311,7 +311,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Router vs Switch",
     "tagline": "مَن يوجَّه ومَن يُبلِّغ؟",
     "taglineEn": "Who routes and who forwards?",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "tcp-udp",
@@ -324,7 +324,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "TCP vs UDP",
     "tagline": "موثوقية مقابل سرعة",
     "taglineEn": "Reliability versus speed",
-    "hidden": false
+    "phoneHidden": false
   },
   {
     "id": "http-https",
@@ -337,7 +337,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "HTTP/HTTPS",
     "tagline": "لغة الويب بين المتصفح والخادم",
     "taglineEn": "The web's browser–server language",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "tls",
@@ -350,7 +350,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Transport Layer Security",
     "tagline": "القفل الأخضر في متصفحك",
     "taglineEn": "The padlock in your browser",
-    "hidden": false
+    "phoneHidden": false
   },
   {
     "id": "firewall",
@@ -363,7 +363,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Firewall",
     "tagline": "حارس نقاط العبور",
     "taglineEn": "Guardian of the crossing points",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "vpn",
@@ -376,7 +376,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Virtual Private Network",
     "tagline": "نفق خاص عبر شبكة عامة",
     "taglineEn": "A private tunnel over a public network",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "rb-see-think-act",
@@ -389,7 +389,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "The Sense–Think–Act Loop",
     "tagline": "نبض كل روبوت: حلقة واحدة تتكرر بلا توقف",
     "taglineEn": "The pulse of every robot: one loop, forever",
-    "hidden": false
+    "phoneHidden": false
   },
   {
     "id": "rb-actuators",
@@ -402,7 +402,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Actuators & Motors",
     "tagline": "كيف يحوّل الروبوت الأمر إلى حركة",
     "taglineEn": "How a robot turns a command into motion",
-    "hidden": false
+    "phoneHidden": false
   },
   {
     "id": "rb-sensors",
@@ -415,7 +415,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "The Sensor Suite",
     "tagline": "عين الربوت ولمسه واتزانه",
     "taglineEn": "The robot's eyes, touch, and balance",
-    "hidden": false
+    "phoneHidden": false
   },
   {
     "id": "rb-pid",
@@ -428,7 +428,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Closed-Loop Control & PID",
     "tagline": "المصحّح الذي يبقي الروبوت على المسار",
     "taglineEn": "The corrector that keeps a robot on track",
-    "hidden": false
+    "phoneHidden": false
   },
   {
     "id": "rb-fsm",
@@ -441,7 +441,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "State Machines & Behavior",
     "tagline": "عقل بسيط يقرر ماذا يفعل الآن",
     "taglineEn": "A simple mind deciding what to do now",
-    "hidden": false
+    "phoneHidden": false
   },
   {
     "id": "rb-frames",
@@ -454,7 +454,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Coordinate Frames",
     "tagline": "أين أنا؟ يعتمد على من تسأل",
     "taglineEn": "Where am I? It depends who you ask",
-    "hidden": false
+    "phoneHidden": false
   },
   {
     "id": "rb-kinematics",
@@ -467,7 +467,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "DOF & Forward Kinematics",
     "tagline": "من زوايا المفاصل إلى موضع اليد",
     "taglineEn": "From joint angles to hand position",
-    "hidden": false
+    "phoneHidden": false
   },
   {
     "id": "rb-ik",
@@ -480,7 +480,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Inverse Kinematics",
     "tagline": "أعطني الهدف — أحسب المفاصل",
     "taglineEn": "Give me the target — I compute the joints",
-    "hidden": false
+    "phoneHidden": false
   },
   {
     "id": "rb-localization",
@@ -493,7 +493,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Localization",
     "tagline": "أين أنا على الخريطة؟ الاحتمال يجيب",
     "taglineEn": "Where am I on the map? Probability answers",
-    "hidden": false
+    "phoneHidden": false
   },
   {
     "id": "rb-slam",
@@ -506,7 +506,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Mapping & SLAM",
     "tagline": "يبنى الخريطة ويعرّف مكانه فيها معًا",
     "taglineEn": "Building the map while finding itself in it",
-    "hidden": false
+    "phoneHidden": false
   },
   {
     "id": "rb-planning",
@@ -519,7 +519,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Path Planning",
     "tagline": "من هنا إلى هناك دون اصطدام",
     "taglineEn": "From here to there without hitting anything",
-    "hidden": false
+    "phoneHidden": false
   },
   {
     "id": "rb-vision",
@@ -532,7 +532,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Computer Vision",
     "tagline": "من البكسلات إلى «أرى الكوب»",
     "taglineEn": "From pixels to \"I see the cup\"",
-    "hidden": false
+    "phoneHidden": false
   },
   {
     "id": "rb-ros",
@@ -545,7 +545,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "ROS 2 & Simulation",
     "tagline": "نظام التشغيل الذي يجمع الروبوت",
     "taglineEn": "The operating system that unites a robot",
-    "hidden": false
+    "phoneHidden": false
   },
   {
     "id": "rb-ai",
@@ -558,7 +558,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "AI in Robotics",
     "tagline": "من التعلم المعزز إلى نماذج الرؤية-اللغة-العمل",
     "taglineEn": "From reinforcement learning to VLA models",
-    "hidden": false
+    "phoneHidden": false
   },
   {
     "id": "rb-safety",
@@ -571,7 +571,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Safety, Applications & Ethics",
     "tagline": "الروبوتات في المصنع والمستشفى والبيت",
     "taglineEn": "Robots in the factory, hospital, and home",
-    "hidden": false
+    "phoneHidden": false
   },
   {
     "id": "py-variables",
@@ -584,7 +584,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Variables",
     "tagline": "صناديق تحمل أسماء",
     "taglineEn": "Boxes that carry names",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "py-types",
@@ -597,7 +597,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Types",
     "tagline": "int و str و bool — لكل شيء نوع",
     "taglineEn": "int, str, bool — everything has a type",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "py-operators",
@@ -610,7 +610,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Operators",
     "tagline": "الجمع والطرح... وما وراءهما",
     "taglineEn": "Plus, minus… and beyond",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "py-conditions",
@@ -623,7 +623,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Conditions",
     "tagline": "if و elif و else — مفترق الطرق",
     "taglineEn": "if, elif, else — the crossroads",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "py-loops",
@@ -636,7 +636,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Loops",
     "tagline": "for و while — التكرار بلا تعب",
     "taglineEn": "for and while — repetition without fatigue",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "py-functions",
@@ -649,7 +649,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Functions",
     "tagline": "def — صناديق الأكواد القابلة لإعادة الاستخدام",
     "taglineEn": "def — reusable code blocks",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "py-lists",
@@ -662,7 +662,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Lists",
     "tagline": "تسلسل مرتب قابل للتغيير",
     "taglineEn": "An ordered, mutable sequence",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "py-dicts",
@@ -675,7 +675,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Dictionaries",
     "tagline": "مفتاح يقود إلى قيمة",
     "taglineEn": "A key that leads to a value",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "py-sets",
@@ -688,7 +688,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Sets",
     "tagline": "عناصر فريدة بلا ترتيب",
     "taglineEn": "Unique items without order",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "py-tuples",
@@ -701,7 +701,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Tuples",
     "tagline": "تسلسل ثابت لا يتغير",
     "taglineEn": "A sequence that never changes",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "py-oop",
@@ -714,7 +714,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Objects & Classes",
     "tagline": "الأصناف والكائنات والوراثة",
     "taglineEn": "Classes, objects and inheritance",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "py-modules",
@@ -727,7 +727,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Modules",
     "tagline": "import — تقسيم البرنامج إلى ملفات",
     "taglineEn": "import — splitting programs into files",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "py-files",
@@ -740,7 +740,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Files",
     "tagline": "قراءة البيانات وكتابتها",
     "taglineEn": "Reading and writing data",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "py-exceptions",
@@ -753,7 +753,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Exceptions",
     "tagline": "try و except — التعامل مع الأخطاء",
     "taglineEn": "try and except — handling errors",
-    "hidden": true
+    "phoneHidden": true
   },
   {
     "id": "py-libraries",
@@ -766,7 +766,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Libraries",
     "tagline": "الوقوف على أكتاف الآخرين",
     "taglineEn": "Standing on the shoulders of others",
-    "hidden": true
+    "phoneHidden": true
   }
 ] as const;
 

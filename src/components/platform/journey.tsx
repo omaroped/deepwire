@@ -17,7 +17,7 @@
 
 import React, { useMemo } from "react";
 import { useReveal } from "@/hooks/useReveal";
-import { MODULES, moduleSequence, isHiddenConcept, visibleSequence } from "@/content/modules";
+import { MODULES, isPhoneHidden, phoneVisibleSequence } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { useCatalog, useCatalogLocale } from "@/components/platform/catalog-provider";
 import { useProgressStore, type ModuleId } from "@/stores/platform";
@@ -130,10 +130,14 @@ function ConceptCard({
   conceptId,
   index,
   onOpen,
+  phoneHidden,
 }: {
   conceptId: string;
   index: number;
   onOpen: (id: string) => void;
+  /* P1 phone-only (Omar 17:13): max-md:hidden hides the card below 768 px
+     while it stays listed (and clickable) at md and above. */
+  phoneHidden: boolean;
 }) {
   /* D18 LOCALE LEAK: picks + strings both follow the PAGE locale. */
   const lang = useCatalogLocale();
@@ -156,7 +160,7 @@ function ConceptCard({
          recurring VLM finding). Cards now play a one-shot mount rise
          (staggered by grid column); visibility never depends on scroll.
          Reduced-motion (globals.css) collapses it to instant. */
-      className="dw-rise"
+      className={`dw-rise ${phoneHidden ? "max-md:hidden" : ""}`}
       /* W3-P3.2-A: zero delay needs no style — skip the attribute */
       style={index % 4 === 0 ? undefined : { animationDelay: `${(index % 4) * 0.06}s` }}
     >
@@ -215,6 +219,37 @@ function ConceptCard({
   );
 }
 
+/* ---------- recap ring (dual-count, Omar 17:13) ---------- */
+
+function RecapRing({ accent, seen, total }: { accent: string; seen: number; total: number }) {
+  const R = 16;
+  const C = 2 * Math.PI * R;
+  const pct = total > 0 ? seen / total : 0;
+  return (
+    <>
+      <svg width={40} height={40} viewBox="0 0 40 40" className="absolute inset-0">
+        <circle cx={20} cy={20} r={R} fill="none" stroke="var(--hairline)" strokeWidth={4} />
+        <circle
+          cx={20}
+          cy={20}
+          r={R}
+          fill="none"
+          stroke={`var(${accent})`}
+          strokeWidth={4}
+          strokeLinecap="round"
+          strokeDasharray={C}
+          strokeDashoffset={C * (1 - pct)}
+          style={{ transition: "stroke-dashoffset 0.6s cubic-bezier(0.16, 1, 0.3, 1)" }}
+          transform="rotate(-90 20 20)"
+        />
+      </svg>
+      <span className="relative font-mono text-[11px] font-bold text-[var(--ink)]">
+        {seen}/{total}
+      </span>
+    </>
+  );
+}
+
 /* ---------- journey ---------- */
 
 export function Journey({ moduleId, onOpen }: { moduleId: ModuleId; onOpen: (id: string) => void }) {
@@ -224,14 +259,25 @@ export function Journey({ moduleId, onOpen }: { moduleId: ModuleId; onOpen: (id:
   const seen = useProgressStore((s) => s.seen);
   const mod = MODULES[moduleId];
 
-  const ids = visibleSequence(moduleId);
-  if (ids.length === 0) return null; /* P1 — a fully-hidden course is unlisted, never an empty grid */
+  /* P1 phone-only (Omar 17:13): the grid server-renders EVERY concept;
+     phone-hidden cards carry max-md:hidden below (768 px breakpoint).
+     Both counts render — the phone count below md, the full count at md+. */
+  const allIds = mod.phases.flatMap((p) => p.conceptIds);
+  const phoneIds = phoneVisibleSequence(moduleId);
+  const fullyPhoneHidden = phoneIds.length === 0;
 
-  let seenCount = 0;
-  for (const id of ids) if (seen[id]) seenCount++;
+  let seenAll = 0;
+  for (const id of allIds) if (seen[id]) seenAll++;
+  let seenPhone = 0;
+  for (const id of phoneIds) if (seen[id]) seenPhone++;
 
   return (
-    <section id="journey" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+    <section
+      id="journey"
+      /* a fully phone-hidden course (python today) leaves the phone view
+         only — at md+ all 45 concepts are listed again */
+      className={`mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 ${fullyPhoneHidden ? "max-md:hidden" : ""}`}
+    >
       {/* W3-P3.2-A — sprite defs once per section (0×0, out of layout) */}
       <CardIconSprite />
       {/* module recap strip */}
@@ -240,30 +286,24 @@ export function Journey({ moduleId, onOpen }: { moduleId: ModuleId; onOpen: (id:
           <h2 className="font-serif text-2xl font-bold text-[var(--ink)] sm:text-3xl">{d.journey.title}</h2>
           <p className="mt-2 max-w-xl text-[15px] leading-[1.85] text-[var(--ink-2)]">{d.journey.sub}</p>
         </div>
+        {/* recap ring — BOTH counts (Omar 17:13): phone set below md, full set at md+ */}
         <div className="flex items-center gap-3 rounded-2xl border border-[var(--hairline)] bg-[var(--card)] px-4 py-3">
           <span className="relative grid h-10 w-10 place-items-center">
-            <svg width={40} height={40} viewBox="0 0 40 40" className="absolute inset-0">
-              <circle cx={20} cy={20} r={16} fill="none" stroke="var(--hairline)" strokeWidth={4} />
-              <circle
-                cx={20}
-                cy={20}
-                r={16}
-                fill="none"
-                stroke={`var(${mod.accentVar})`}
-                strokeWidth={4}
-                strokeLinecap="round"
-                strokeDasharray={2 * Math.PI * 16}
-                strokeDashoffset={2 * Math.PI * 16 * (1 - seenCount / ids.length)}
-                style={{ transition: "stroke-dashoffset 0.6s cubic-bezier(0.16, 1, 0.3, 1)" }}
-                transform="rotate(-90 20 20)"
-              />
-            </svg>
-            <span className="font-mono text-[11px] font-bold text-[var(--ink)]">
-              {seenCount}/{ids.length}
+            {/* phone ring (md:hidden) + full ring (max-md:hidden) — same geometry */}
+            <span className="absolute inset-0 grid place-items-center max-md:hidden">
+              <RecapRing accent={mod.accentVar} seen={seenAll} total={allIds.length} />
+            </span>
+            <span className="absolute inset-0 grid place-items-center md:hidden">
+              <RecapRing accent={mod.accentVar} seen={seenPhone} total={phoneIds.length} />
             </span>
           </span>
           <span className="text-sm font-bold text-[var(--ink-2)]">
-            {seenCount} {d.journey.conceptsSeen}
+            <span className="md:hidden">
+              {seenPhone} {d.journey.conceptsSeen}
+            </span>
+            <span className="max-md:hidden">
+              {seenAll} {d.journey.conceptsSeen}
+            </span>
           </span>
         </div>
       </div>
@@ -275,14 +315,24 @@ export function Journey({ moduleId, onOpen }: { moduleId: ModuleId; onOpen: (id:
           16 (cards) / 24 (header→cards) / 40 (blocks) — no 3× jumps. */}
       <div className="mt-10 space-y-10">
         {mod.phases.map((phase, pi) => {
-          /* P1 — hidden concepts are unlisted from the home page (PRODUCT.md §2) */
-          const listed = phase.conceptIds.filter((id) => !isHiddenConcept(id));
-          if (listed.length === 0) return null;
-          const phaseSeen = listed.filter((id) => seen[id]).length;
-          const complete = phaseSeen === listed.length;
-          const state = phaseSeen === 0 ? d.journey.notStarted : complete ? d.journey.complete : d.journey.inProgress;
+          /* P1 phone-only — every concept stays server-rendered; phone-hidden
+             cards hide below md (max-md:hidden on the card). A phase whose
+             concepts are ALL phone-hidden leaves the phone view only. */
+          const phoneListed = phase.conceptIds.filter((id) => !isPhoneHidden(id));
+          const phaseHidden = phoneListed.length === 0;
+          let phaseSeenAll = 0;
+          for (const id of phase.conceptIds) if (seen[id]) phaseSeenAll++;
+          let phaseSeenPhone = 0;
+          for (const id of phoneListed) if (seen[id]) phaseSeenPhone++;
+          const complete = phaseSeenPhone === phoneListed.length && phoneListed.length > 0;
+          const state =
+            phaseSeenAll === 0
+              ? d.journey.notStarted
+              : complete && phoneListed.length === phase.conceptIds.length
+                ? d.journey.complete
+                : d.journey.inProgress;
           return (
-            <div key={phase.id} className="relative">
+            <div key={phase.id} className={`relative ${phaseHidden ? "max-md:hidden" : ""}`}>
               {/* phase header */}
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[var(--hairline)] pb-4">
                 <span
@@ -301,23 +351,30 @@ export function Journey({ moduleId, onOpen }: { moduleId: ModuleId; onOpen: (id:
                     className={`rounded-full px-2.5 py-1 font-bold ${
                       complete
                         ? "bg-[var(--net-green)]/12 text-[var(--net-green)]"
-                        : phaseSeen > 0
+                        : phaseSeenAll > 0
                           ? "bg-[var(--accent-tint)] text-[var(--accent-deep)]"
                           : "bg-[var(--panel)] text-[var(--ink-3)]"
                     }`}
                   >
                     {state}
                   </span>
+                  {/* BOTH counts (Omar 17:13): phone set below md, full set at md+ */}
                   <span className="font-mono">
-                    {phaseSeen}/{listed.length}
+                    <span className="md:hidden">
+                      {phaseSeenPhone}/{phoneListed.length}
+                    </span>
+                    <span className="max-md:hidden">
+                      {phaseSeenAll}/{phase.conceptIds.length}
+                    </span>
                   </span>
                 </div>
               </div>
 
-              {/* concept cards */}
+              {/* concept cards — ALL server-rendered (no viewport sniffing);
+                  phone-hidden cards hide below the md breakpoint via CSS */}
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {listed.map((id, i) => (
-                  <ConceptCard key={id} conceptId={id} index={i} onOpen={onOpen} />
+                {phase.conceptIds.map((id, i) => (
+                  <ConceptCard key={id} conceptId={id} index={i} onOpen={onOpen} phoneHidden={isPhoneHidden(id)} />
                 ))}
               </div>
             </div>

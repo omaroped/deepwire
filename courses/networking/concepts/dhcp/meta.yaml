@@ -11,4 +11,4 @@ tagline:
   ar: من يمنح جهازك عنوانه عند الاتصال؟
   en: Who hands your device its address?
 # P1 learner-path fail (docs/director/P1-learner-path.md) — unlisted until it passes
-hidden: true
+phoneHidden: true

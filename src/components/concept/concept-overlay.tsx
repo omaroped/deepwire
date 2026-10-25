@@ -16,10 +16,10 @@ import { ChevronLeft, ChevronRight, X, Clock, BarChart3, Sparkles } from "lucide
 import { PauseButton } from "@/components/platform/pause-control";
 import { useCatalog, useCatalogLocale } from "@/components/platform/catalog-provider";
 import { useProgressStore, useSettingsStore, useQuizStore } from "@/stores/platform";
-import type { Locale } from "@/lib/i18n/locale-path";
+import { type Locale, localeConceptPath } from "@/lib/i18n/locale-path";
 import { useAnalyticsStore } from "@/stores/analytics";
 import { useConceptAssets } from "@/components/animations/lazy-registry";
-import { moduleOfConcept, neighbors } from "@/content/modules";
+import { moduleOfConcept, neighbors, phoneNeighbors, isPhoneHidden } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { usePlayer } from "@/hooks/usePlayer";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
@@ -127,7 +127,12 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
     }
   }, [conceptId, content, markSeen, recordConceptOpen]);
 
+  /* P1 phone-only (Omar 17:13): BOTH neighbour sets — the full module
+     sequence lists at md+, the phone-visible set below md. A deep-linked
+     phone-hidden concept gets a re-entry `next` onto the phone path. */
   const { prev, next } = conceptModule ? neighbors(conceptModule.id, conceptId) : {};
+  const { prev: pPrev, next: pNext } = conceptModule ? phoneNeighbors(conceptModule.id, conceptId) : {};
+  const phoneHidden = isPhoneHidden(conceptId);
   const accentVar = conceptModule ? `var(${conceptModule.accentVar})` : "var(--accent)";
 
   /* Q4.6 — the authored active region for the current guided step
@@ -342,21 +347,59 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
             focus={focusRect}
           >
             {mode === "guided" && guided ? (
-              <guided.Scene
-                step={player.state.stepIndex}
-                stepT={player.state.stepT}
-                labels={sceneLabels}
-                stepTitle={step?.title}
-                narration={step?.narration}
-              />
+              phoneHidden ? (
+                /* P1 phone-only (Omar 17:13): below md the guided scene is
+                   replaced by the phone note (≥ 14 px) + a link to the next
+                   phone-visible concept; at md+ the scene renders as usual.
+                   Pure CSS swap — no JS viewport sniffing. Loop mode is
+                   untouched (the ambient loop stays usable on phones). */
+                <>
+                  <div className="max-md:hidden h-full w-full">
+                    <guided.Scene
+                      step={player.state.stepIndex}
+                      stepT={player.state.stepT}
+                      labels={sceneLabels}
+                      stepTitle={step?.title}
+                      narration={step?.narration}
+                    />
+                  </div>
+                  <div className="md:hidden flex min-h-[240px] w-full items-center justify-center p-6">
+                    <div className="max-w-sm rounded-2xl border border-[var(--hairline)] bg-[var(--card)] p-5 text-center">
+                      <p dir="auto" className="text-[15px] leading-[1.9] font-semibold text-[var(--ink)]">
+                        {d.concept.phoneSceneNote}
+                      </p>
+                      {pNext ? (
+                        <a
+                          href={localeConceptPath(locale ?? lang, pNext)}
+                          className="mt-4 inline-flex items-center gap-2 rounded-full bg-[var(--cta-bg)] px-5 py-2.5 text-[14px] font-bold text-[var(--accent-on)] transition-transform hover:scale-[1.03]"
+                        >
+                          {d.concept.phoneNextLabel}
+                          <ChevronLeft className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
+                        </a>
+                      ) : null}
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <guided.Scene
+                  step={player.state.stepIndex}
+                  stepT={player.state.stepT}
+                  labels={sceneLabels}
+                  stepTitle={step?.title}
+                  narration={step?.narration}
+                />
+              )
             ) : null}
             {mode === "loop" && ambient ? <ambient.Loop lang={lang} /> : null}
           </CameraStage>
         </TerminalFrame>
 
-        {/* player + narration (guided) / loop description (loop) */}
+        {/* player + narration (guided) / loop description (loop)
+            P1 phone-only: the guided player row is meaningless under the
+            phone note — it hides below md for phone-hidden concepts; text,
+            quiz and loop stay. */}
         {mode === "guided" ? (
-          <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_1fr]">
+          <div className={`mt-4 grid gap-4 lg:grid-cols-[1fr_1fr] ${phoneHidden ? "max-md:hidden" : ""}`}>
             <PlayerBar
               steps={steps}
               stepIndex={player.state.stepIndex}
@@ -437,14 +480,26 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
           stepTitle={step?.title}
         />
 
-        {/* prev / next navigation */}
-        <ConceptNav
-          lang={lang}
-          dict={d}
-          prev={prev ? { id: prev, title: seedTitle(prev, lang) } : undefined}
-          next={next ? { id: next, title: seedTitle(next, lang) } : undefined}
-          onNavigate={onNavigate}
-        />
+        {/* prev / next navigation — BOTH sets (Omar 17:13): the phone set
+            below md, the full module set at md+; both server-rendered. */}
+        <div className="max-md:hidden">
+          <ConceptNav
+            lang={lang}
+            dict={d}
+            prev={prev ? { id: prev, title: seedTitle(prev, lang) } : undefined}
+            next={next ? { id: next, title: seedTitle(next, lang) } : undefined}
+            onNavigate={onNavigate}
+          />
+        </div>
+        <div className="md:hidden">
+          <ConceptNav
+            lang={lang}
+            dict={d}
+            prev={pPrev ? { id: pPrev, title: seedTitle(pPrev, lang) } : undefined}
+            next={pNext ? { id: pNext, title: seedTitle(pNext, lang) } : undefined}
+            onNavigate={onNavigate}
+          />
+        </div>
       </div>
       </motion.div>
     </MotionConfig>

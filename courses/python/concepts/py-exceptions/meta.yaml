@@ -11,4 +11,4 @@ tagline:
   ar: try و except — التعامل مع الأخطاء
   en: try and except — handling errors
 # P1 learner-path fail (docs/director/P1-learner-path.md) — unlisted until it passes
-hidden: true
+phoneHidden: true

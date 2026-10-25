@@ -1,6 +1,11 @@
-role: lead   updated: 2026-10-25T11:35Z   state: working
+role: lead   updated: 2026-10-25T11:13Z   state: stopping
 task: D18 sweep — item #1 done (awaiting review); audit pass A published (20/45 below 8 px)   last commit: (this push, dev)   wip branch: wip/lead
 done since last update: root-caused the 10:51 PARTIAL verdict — the "empty white pill" behind the β/feedback FAB is the phone dock row (zoom dock) colliding with the fixed FAB band at first paint; the fine-pointer hint was cut by the same band. Fix: pure rule camera-fab-band.ts (FAB band = bottom-5 + h-13 → [772, 824] @ 844) + useDockFabClearance (measured, phone-only, idempotent, re-runs when the phone MQ engages) pushing the row 8 px below the band (nat: 832). camera-hints law 9 → 22 green: FAB constants pinned to the real FAB classes in tutor-panel/feedback-widget, 228-position sweep (390×844 + 360×740) asserts row ∩ band = ∅ always, nat case exact, hook wiring laws. Evidence re-shot 4× 390×844 (nat EN coarse+fine, rb-frames AR coarse+fine) with a live rendered bbox check in the script (row/hint ∩ tutor/feedback = ∅ on all four) and each shot viewed. gates:commit green (typecheck + lint + scan-smil + test:lazy + FULL test:ci 90 files).
 not pushed yet: nothing — this push carries code + laws + evidence + docs.
 next step: awaiting item #1 review; published list now 21 concepts (tcp-udp added from pass B) — all in w1/w2/w3 lanes.
 blocked by: nothing
+STOP REPORT (§11, 2026-10-25T11:13Z — run end, not a silent stop):
+- LANDED on dev @ 17fa407: D18 item #1 completed per ORDERS 10:51 (FAB-band clearance: camera-fab-band.ts + useDockFabClearance + camera-hints 22 laws + 4 viewed 390×844 shots, kind:done msg 1047Z) — awaiting your review; audit pass A (11:02Z, 20/45 below the 8 px floor at 390) + pass B (11:09Z, 360×740 clean, tcp-udp flagged → 21 total) — kind:info msg 1102Z, all flagged concepts are w1/w2/w3 lanes, untouched by lead.
+- STAMPS: two stamps in this run (claim 1122Z/1135Z) were written WITHOUT date -u and were wrong by ~20 min — caught at run end against the audit jsons' generatedAt and fixed in this push. That is the L4 class; no more hand-estimated stamps.
+- NEXT on wake: pull → ORDERS newest-first → claims; if item #1 accepted, D18 sweep continues (python rerun of the audit + any new Director orders); push ≤30 min.
+- Nothing unpushed; wip/lead @ 17fa407.

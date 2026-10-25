@@ -33,7 +33,15 @@
    after their 0.2 s edge fades (floor 2.5); the bottom
    story caption is static (always full contrast).
 
-   L2 fill: the subject spans 16→464 px = 93.3 % of the stage.
+   L2 fill: the subject spans 8→472 px = 96.7 % of the stage.
+
+   Font law (Director 08:42): the ambient stage renders 340 px wide
+   inside the 390 phone card (measured), scale 340/480 = 0.7083 — so
+   every authored size here is ≥ 16 u (renders ≥ 11.3 px; the floor
+   is ceil(11 × 480 / 340) = 16, pinned by the law test). The program
+   panel, the file card, the handle chip and the output row were
+   enlarged / re-laid so every 16 u label stays inside its container
+   — the text is never shrunk below the floor (D14-py-font-2).
 
    prefers-reduced-motion is the Amb engine's pauseAnimations()
    hold (shared.tsx) — a static composed frame, never a broken
@@ -66,14 +74,19 @@ const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 
-/* static stage geometry — layout, never time */
-const PANEL = { x: 16, y: 48, w: 184, h: 116 }; /* the program panel */
-const CARD = { x: 212, y: 48, w: 252, h: 150 }; /* the file card */
-const SLOT = { x: 228, w: 220, h: 28, dy: 36 }; /* the file's line slots */
-const OUT = { x: 16, y: 210, w: 448, h: 42 }; /* the output panel */
-const PARK = { x: 30, y: 110 }; /* the cursor parks at the f.write call */
-const SLOT_L = { x: 232, y: 94 }; /* the first slot's left edge */
-const SLOT_R = { x: 444, y: 94 }; /* the first slot's right edge */
+/* static stage geometry — layout, never time.
+   (D14-py-font-2) enlarged for the 16 u font floor: the program
+   panel widened to 252 u (the 27-char with-line needs ~238 u at the
+   law's 0.55 u/char estimator), the file card re-laid beside it,
+   the slots and the output row re-spaced. The cursor's path
+   geometry (park → slot-left → slot-right) tracks the new rows. */
+const PANEL = { x: 8, y: 48, w: 252, h: 114 }; /* the program panel */
+const CARD = { x: 268, y: 48, w: 204, h: 146 }; /* the file card */
+const SLOT = { x: 276, w: 188, h: 28, dy: 34 }; /* the file's line slots */
+const OUT = { x: 16, y: 202, w: 448, h: 42 }; /* the output panel */
+const PARK = { x: 24, y: 114 }; /* the cursor parks at the f.write call */
+const SLOT_L = { x: 280, y: 94 }; /* the first slot's left edge */
+const SLOT_R = { x: 460, y: 94 }; /* the first slot's right edge */
 
 /** seconds → the loop's keyTimes fraction */
 const ft = (t: number) => t / DUR;
@@ -117,16 +130,16 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
         x={PANEL.x} y={PANEL.y} width={PANEL.w} height={PANEL.h} rx={12}
         fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.6}
       />
-      <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 18} size={11} fill="var(--ink-2)">
+      <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 18} size={16} fill="var(--ink-2)">
         {L.prog}
       </ALbl>
-      <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 40} size={10.5} fill="var(--ink-2)">
+      <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 42} size={16} fill="var(--ink-2)">
         {PY_FILES_LOOP_WITH}
       </ALbl>
-      <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 62} size={10.5} fill="var(--ink-2)">
+      <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 66} size={16} fill="var(--ink-2)">
         {PY_FILES_LOOP_WRITE}
       </ALbl>
-      <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 84} size={10.5} fill="var(--ink-2)">
+      <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 90} size={16} fill="var(--ink-2)">
         {PY_FILES_LOOP_READ}
       </ALbl>
 
@@ -135,7 +148,7 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
         x={CARD.x} y={CARD.y} width={CARD.w} height={CARD.h} rx={12}
         fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.8}
       />
-      <ALbl x={CARD.x + CARD.w / 2} y={CARD.y + 18} size={11} fill="var(--ink-2)">
+      <ALbl x={CARD.x + CARD.w / 2} y={CARD.y + 18} size={16} fill="var(--ink-2)">
         {PY_FILES_LOOP_FILE}
       </ALbl>
       {[0, 1, 2].map((i) => (
@@ -150,10 +163,10 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
           values={chipW.values} keyTimes={chipW.keyTimes}
           dur={`${DUR}s`} repeatCount="indefinite"
         />
-        <rect x={282} y={20} width={112} height={20} rx={10}
+        <rect x={308} y={20} width={124} height={20} rx={10}
           fill="var(--panel)" stroke={VIOLET} strokeWidth={1.4}
         />
-        <ALbl x={338} y={30} size={11} fill={VIOLET}>
+        <ALbl x={370} y={30} size={16} fill={VIOLET}>
           {L.handle}
         </ALbl>
       </g>
@@ -178,7 +191,7 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
           values={lineW.values} keyTimes={lineW.keyTimes}
           dur={`${DUR}s`} repeatCount="indefinite"
         />
-        <ALbl x={338} y={94} size={12} fill="var(--ink-2)">
+        <ALbl x={370} y={94} size={16} fill="var(--ink-2)">
           {LINES[0]}
         </ALbl>
       </g>
@@ -187,7 +200,7 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
       <rect x={OUT.x} y={OUT.y} width={OUT.w} height={OUT.h} rx={10}
         fill="none" stroke="var(--hairline)" strokeWidth={1.2}
       />
-      <ALbl x={90} y={OUT.y + 21} size={12} fill="var(--ink-2)">
+      <ALbl x={90} y={OUT.y + 22} size={16} fill="var(--ink-2)">
         {L.out}
       </ALbl>
       <g opacity={0}>
@@ -195,13 +208,13 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
           values={outW.values} keyTimes={outW.keyTimes}
           dur={`${DUR}s`} repeatCount="indefinite"
         />
-        <ALbl x={300} y={OUT.y + 21} size={12} fill={GREEN}>
+        <ALbl x={300} y={OUT.y + 22} size={16} fill={GREEN}>
           {PY_FILES_LOOP_RETURN}
         </ALbl>
       </g>
 
       {/* the story — one static caption, always full contrast (L3) */}
-      <ALbl x={240} y={264} size={12} fill={AMBER}>
+      <ALbl x={240} y={258} size={16} fill={AMBER}>
         {L.story}
       </ALbl>
     </Amb>

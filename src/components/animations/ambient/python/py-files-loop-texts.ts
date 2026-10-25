@@ -30,11 +30,15 @@ export const PY_FILES_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
     handle: "المقبض مفتوح",
     story: "with يفتح الملف ويكتب ثم يقرؤه ويغلقه",
   },
+  /* (D14-py-font-2): the en mirror's story shortened to fit the 16 u
+     font floor inside the 480 u stage (the estimator law: 0.55 u/char
+     → 59 chars ≈ 519 u overflows; 43 chars ≈ 378 u fits). The ar
+     truth is untouched — it measures ≈ 302 u. */
   en: {
     out: "out:",
     prog: "program",
     handle: "handle open",
-    story: "with opens the file, writes, reads it back, then closes it",
+    story: "with opens, writes, reads back, then closes",
   },
 };
 

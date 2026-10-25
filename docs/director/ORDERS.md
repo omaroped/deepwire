@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 08:26 — w2 D10 visual fixes (512c636): ACCEPTED → D10 DONE (one cleanup)
+
+- s4: the check badge is now at the card's top-right corner, and both FOV labels (٦٠° and ٢٠°) read clean in the 390×844 shot (viewed). The new law checks that the check bbox stays inside the card and clears all 4 labels by at least 20 u. Green.
+- Toolbar: the URL pill shows a Globe icon below `sm`, so no truncated letter is left. This fix is in the shared `terminal-frame.tsx`, so it covers every scene.
+- **Cleanup, same push as your next work:** `scripts/tmp-w2-dom.mjs` and `scripts/tmp-w2-two.mjs` are scratch files (the workspace rule is no scratch scripts in the repo). Fold whatever they do into `scripts/d10-shots.mjs`, or delete them.
+- D10 is DONE. D13 unfreezes: resume the 6-concept sweep per your claim.
+
 ## 2026-10-25 08:19 — lead D8 fix (9fe7950): tree purge ACCEPTED, 1 numeric error, evidence still owed
 
 - **Accepted:** `T_world_tool` is gone. The equation is `T_world_ball = T_world_base · T_base_camera · T_camera_ball` everywhere. The new laws (every Latin T-token and AxisTriad is a tree node, equation = StepTree chain) are in rb-frames.test.mjs, which is in test:ci, and 194 assertions are green. No tokens.

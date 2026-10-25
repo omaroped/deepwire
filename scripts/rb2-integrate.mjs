@@ -6,8 +6,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
+import { fileURLToPath } from "node:url"; /* L17: fileURLToPath, not .pathname — %20-safe */
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CONCEPTS = path.join(ROOT, "courses/robotics/concepts");
 const ROB = "src/components/animations/robotics";
 const AMB = "src/components/animations/ambient/robotics";

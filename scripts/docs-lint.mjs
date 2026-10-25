@@ -10,8 +10,9 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url"; /* L17: fileURLToPath, not .pathname — %20-safe */
 
-const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 /* ---------- the producer ---------- */
 let counts = {};

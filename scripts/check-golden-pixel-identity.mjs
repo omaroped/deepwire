@@ -7,12 +7,13 @@ import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url"; /* L17: fileURLToPath, not .pathname — %20-safe */
 
 const require = createRequire(import.meta.url);
 const { PNG } = require("pngjs");
 const pixelmatch = require("pixelmatch").default ?? require("pixelmatch");
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SCRATCH = path.join(ROOT, ".scratch-check");
 fs.mkdirSync(SCRATCH, { recursive: true });
 

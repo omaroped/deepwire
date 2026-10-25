@@ -36,8 +36,9 @@
    ============================================================ */
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative, extname } from "node:path";
+import { fileURLToPath } from "node:url"; /* L17: fileURLToPath, not .pathname — %20-safe */
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
 /* ---------- family model ---------- */
 const FAMILIES = {

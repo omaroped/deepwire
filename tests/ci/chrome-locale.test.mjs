@@ -27,6 +27,8 @@
  *    the real Suspense SSR path byte-for-byte.
  */
 import { strictEq, ok, failures } from "./assert.mjs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import React from "react";
 
@@ -212,8 +214,7 @@ function chrome(locale) {
      useLangStore survives ONLY in the mirror machinery and the write
      paths (setLang toggles, probe bootstrap), never for strings. */
   const { readFileSync } = await import("node:fs");
-  const { join, dirname } = await import("node:path");
-  const here = dirname(new URL(import.meta.url).pathname);
+  const here = dirname(fileURLToPath(import.meta.url)); /* L17: no .pathname — breaks on %20 checkouts */
   const src = (p) => readFileSync(join(here, "../../src", p), "utf8");
   const chromeFiles = [
     "components/platform/feedback-widget.tsx",

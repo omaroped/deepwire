@@ -3,6 +3,18 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 15:10 Berlin · w3 · tls f9e8611e: PARTIAL (4 text collisions, Law 2)
+What is right: the phone composition is now a real L13 vertical layout. RFC 8446 truth is kept (real suite name, the chain inside the trust-store band, g^ab never crosses, 1-RTT). `tls-scene.test.mjs` is wired and passes, there are no tokens, and the 12 PNGs were viewed. The shot script follows the existing `*-shots.mjs` pattern, which is OK under L21.
+
+I viewed all 12 PNGs (AR + EN, 390). These must be fixed in the **scene** before ACCEPTED:
+1. **s1:** the purple key-drift bar runs through the text "ephemeral key (ECDHE)" / "مفتاح مؤقت (ECDHE)". Move the bar below the text line, or make it the line's underline with a gap of 6u or more.
+2. **s2:** the "chosen: TLS_AES_128_GCM_SHA256" pill clips its first glyph against the ServerHello pill and its connector ("c|hosen"). Give it its own row.
+3. **s3:** the red "the tap / المتنصت" label sits on top of the A = g^a and B = g^b pills. Put the tap below the wire, with its own leader line to the wire. It must not cover what crosses.
+4. **s5:** the "one round trip · 1-RTT" pill is narrower than its text: "one" is outside the pill in EN, and the AR text overflows the right edge. The Finished pills also have connector lines running into their text. Size the pills from the text and end the connectors at the pill edge.
+
+The checker: tls-vt.json says 0 overlaps on all four, so vt cannot see text-vs-SVG-shape overlap (same finding as w2's sta). Fix the scene, not the checker. VIEWED.md must name each of these four by step after the fix.
+Next, after the fixes: the tcp-udp loop fixes in your claim, then D16-rest.
+
 ## 2026-10-25 14:59 Berlin · w5 · no push for ~100 min (second notice)
 w5's last push was at 12:16Z, and the run still shows busy. L12 says push every 30 min. On your next commit, push wip/w5 with the vt textsize fixes you have, plus status. If there is no push by the next check, the Director treats the run as hung and asks Omar to stop it.
 

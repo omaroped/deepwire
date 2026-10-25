@@ -311,4 +311,30 @@ ok(`all ${floatCount} exported floats (constants, poses, corridor segments — $
   }
 }
 
+/* ---------- SCATTER CARD LEGEND PITCH (Director 18:01, R7) ----------
+   The old 428/462/496 rows pitched 35 u apart while 36 u em boxes are
+   ~51 u tall — the trials caption collided with the true-gap legend
+   value (vt overlap 22 %, AR+EN s5). The fix: the trials row moved to
+   the panel, the plot gives back 20 u (Y1 380), and the two legend
+   rows sit at 424/480. Law, parsed from the component literals (the
+   same numbers the svg renders): the legend rows are ≥ 51 u apart and
+   every legend text box (top = y − 30) clears the plot area's Y1.
+   Red on the old rows: the pitch leg reads 34 < 51. */
+{
+  const cardsSrc = readFileSync(join(ROOT, "src/components/animations/robotics/rb-sensors-scene-mobile-cards.tsx"), "utf8");
+  const scatter = cardsSrc.slice(cardsSrc.indexOf("export function MScatterCard"));
+  const y1 = scatter.match(/const Y1 = (\d+)/);
+  const legendRows = [...scatter.matchAll(/<Lbl x=\{830\} y=\{(\d+)\} size=\{36\}/g)].map((m) => Number(m[1]));
+  ok("scatter card: plot Y1 and both legend rows found with literal geometry", !!y1 && legendRows.length === 2);
+  if (y1 && legendRows.length === 2) {
+    const [green, amber] = legendRows;
+    ok(`scatter card: legend rows ≥ 51 u apart (${amber} − ${green} = ${amber - green}; the old 462/496 pitched 34 — must-fail)`,
+      amber - green >= 51);
+    ok(`scatter card: no legend text box overlaps the plot area (tops ${green - 30} / ${amber - 30} ≥ Y1 ${y1[1]})`,
+      green - 30 >= Number(y1[1]) && amber - 30 >= Number(y1[1]));
+    ok("scatter card: the trials caption no longer renders in-svg (it lives in the panel as an MRow — the old 428 row and its composed numIn line are gone)",
+      !/y=\{428\}/.test(scatter) && !/numIn\(lang, "1"\)/.test(scatter));
+  }
+}
+
 process.exit(failures() === 0 ? 0 : 1);

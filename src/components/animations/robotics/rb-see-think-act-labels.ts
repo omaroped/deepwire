@@ -47,7 +47,7 @@ export const RB_SEE_THINK_ACT_SCENE_LABELS: Record<"ar" | "en", RbSeeThinkActLab
     lang: "ar",
     title: "ارَ – فكّر – تحرَّك",
     s1Hint: "الدورة في أنقى صورة: عين، فحساب، فمحرك — ثم يعود السهم من العالم إلى العين",
-    see: "ارَ",
+    see: "انظر",
     think: "فكّر",
     act: "تحرَّك",
     motionCmd: "أمر الحركة",

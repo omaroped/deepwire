@@ -12,7 +12,7 @@ type LoopTexts = {
 
 export const RB_SEE_THINK_ACT_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
   ar: {
-    see: "ارَ",
+    see: "انظر",
     think: "فكّر",
     act: "تحرّك",
     theLoopNever: "الحلقة لا تنام أبدًا",

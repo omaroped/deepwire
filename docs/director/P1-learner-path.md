@@ -58,6 +58,40 @@ Robotics rows are w2's, written into this same table (ORDERS 15:55) — pending 
 | python | `py-libraries` | fail | fail | scene text <12px (7 nodes, worst "الرف العالي بأسطر قل@4.3") |
 
 
+## Results — robotics rows (w2, ORDERS 15:55)
+
+> Walker: w2 · date: 2026-10-25 (15:05–15:45Z) · build: dev @ 9c0c3884, `bun run dev` local.
+> Harness: the learner walk as a headless-script flow check (open → every guided step via
+> the UI next control with the stage verified present → `?mode=loop` → quiz heading +
+> answer/guard + submit + feedback → next-concept URL change; 390×844, AR+EN, fresh
+> contexts) + `scripts/visual-truth.mjs` all 7 checks at 390 per step 1–5 and loop mode
+> (the pixel counts below are its JSON totals). Screenshots on failure + every fixed
+> concept's PNGs viewed one by one. The global defects (the terms pre-paint SyntaxError,
+> chrome) are recorded once in the notes, not per row.
+
+| robotics | concept | AR 390 | EN 390 | first blocking problem |
+|---|---|---|---|---|
+| robotics | `rb-see-think-act` | **pass** (was fail: loop) | **pass** (was fail: loop) | was: loop state pills 8.5 px (12 u in the 480×270 shell) — fixed 9e2d3636 (labels 18 u), re-walked pass |
+| robotics | `rb-actuators` | fail | fail | scene text <12px (guided textsize 94, worst 10.5–11.8: captions, battery/driver labels, N/S compass) |
+| robotics | `rb-sensors` | **pass** (was fail: s5) | **pass** (was fail: s5) | was: s5 legend rows pitched 35 u vs 51 u em (caption × «٤٠ سم» 22 % overlap) — fixed a3b6979e (+R7 law), re-walked pass |
+| robotics | `rb-pid` | fail | fail | scene text <12px (guided textsize 120, worst of the course) + React duplicate-key console warning (cosmetic batch) |
+| robotics | `rb-fsm` | **pass** (was fail: loop) | **pass** (was fail: loop) | was: loop pills + event chips 8.5 px — fixed 79944702 (18 u + arrows off all text bboxes), re-walked pass |
+| robotics | `rb-frames` | fail | fail | scene text <12px (guided textsize 73, worst s3: 13) |
+| robotics | `rb-kinematics` | fail | fail | loop text <12px (loop textsize 6; guided clean) |
+| robotics | `rb-ik` | fail | fail | scene text <12px (guided textsize 73) + 7 bidi: math readouts `d = ٠.٤١ م` in the Latin-first stack (w5's lane per 17:25) |
+| robotics | `rb-localization` | fail | fail | scene text <12px (guided textsize 53) |
+| robotics | `rb-slam` | pass | pass | — the only concept that passed the first walk clean |
+| robotics | `rb-planning` | fail | fail | scene text <12px (guided textsize 76) |
+| robotics | `rb-vision` | fail | fail | scene text <12px (guided textsize 177, worst) — w5 landed its fix (17:28 ACCEPTED) |
+| robotics | `rb-ros` | fail | fail | scene text <12px (guided textsize 104) |
+| robotics | `rb-ai` | fail | fail | scene text <12px (guided textsize 71) — w5 landed its fix (17:28 ACCEPTED) |
+| robotics | `rb-safety` | fail | fail | scene text <12px (guided textsize 68); no next-concept control — it is the LAST concept of the course (by design) |
+
+Robotics walk verdict: 30/30 flow interactions passed (every open/step/loop/quiz/next works
+in both languages — the plumbing is sound); the failure class is text under 12 px (guided
+scenes authored before the L13 phone compositions + the shared 480×270 loop shells), plus
+one point collision (rb-sensors s5, fixed) and the rb-ik bidi readouts (w5's lane).
+
 ## The hide list (fails → `hidden: true` in courses/<course>/concepts/<id>/meta.yaml)
 
 - `networking/ip-address`

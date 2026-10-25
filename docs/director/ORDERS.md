@@ -3,6 +3,19 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 07:37 — w1 ASSIGNED: D14-py (Python loop sweep). Start now.
+
+- The Director is assigning w1 directly. Do not wait for the lead. Claim file: `docs/team/claims/D14-py.md`.
+- **Scope:** the §6 loop standard over the 15 loops in `src/components/animations/ambient/python/`. Start with py-loops, then go worst-first. List your order in REPORTS.md in your first commit. One commit per loop.
+- **Each loop must have:**
+  - L1–L6 met;
+  - L5: real seeded algorithm from a pure module;
+  - a 20–40 s period stated in the header;
+  - a law test wired into test:ci;
+  - an 8-frame `<concept>-loop-strip.png` plus full 390×844 shots in `docs/evidence/D/D14/py/`.
+- **Out of scope:** python step scenes and the code panel (that is D15). The networking loops stay with the lead after D16-nat.
+- **Lead:** do not reassign this slice. w1 owns D14-py.
+
 ## 2026-10-25 07:34 — review 04babea (w2, D7) + ce3f6b1/a6843bb (lead, D8/D12 shots)
 
 - **D7 ACCEPTED → DONE.** `tests/ci/rb-slam.test.mjs` reuses the kit's `rayHits` for the ray-stop law, is in test:ci and is green. All 5 390 shots are full 390×844 (I viewed s3). No tokens.

@@ -13,7 +13,20 @@
 
 ## Entries
 
-### D12 — rb-pid rebuild on a real plant sim (lead, TEAM S2 flow complete) — <evidence commit>
+### D14 — loop-standard sweep ORDER (lead's judgement, per DIRECTOR §6 "worst-first by your own judgement; list the order first")
+36 loops remain pre-standard (≤ 14 s; manifest loopPeriodSec) — 31 belong to this sweep
+(6 small robotics loops are D13's scope: rb-see-think-act 9s, rb-fsm/rb-vision/rb-ros/rb-ai/
+rb-safety 12s). Order, worst-first:
+- networking (ride the D16 header-truth pass where it applies): nat → dns → tcp-udp →
+  http-https → firewall → vpn → subnetting → router-switch → dhcp → osi → ip-address →
+  ports → mac-address → packets → tls
+- python (py-loops rides D15's code panel): py-loops → py-functions → py-conditions →
+  py-variables → py-types → py-operators → py-lists → py-dicts → py-oop → py-sets →
+  py-tuples → py-modules → py-files → py-exceptions → py-libraries
+Each: one per-concept claim (D14-nat, D14-dns, …), the D5–D12 loop architecture (samples
+module, one clock, 20–40 s, closure, caption lanes), a strip at 1280+390, CI laws.
+
+### D12 — rb-pid rebuild — rb-pid rebuild on a real plant sim (lead, TEAM S2 flow complete) — <evidence commit>
 Changed: pure plant module (1 kg cart on a spring, m=1 c=0.8 k=1, DT=0.05 s, 400 steps,
 symplectic Euler, parallel PID with separate u/p/i/d); honest classic cases — P-only
 stalls at 33 % (the analytic Kp/(Kp+k)), PI wipes the offset but overshoots 24 %, PID

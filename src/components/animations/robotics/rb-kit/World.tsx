@@ -67,7 +67,7 @@ export function Landmark({ id, pos, view }: LandmarkProps) {
         y={s.y}
         textAnchor="middle"
         dominantBaseline="central"
-        fontSize={9.5}
+        fontSize={12}
         fontWeight={700}
         fill="var(--ink)"
         fontFamily="var(--font-mono-latin), var(--font-arabic), monospace"

@@ -24,7 +24,7 @@ import {
   headerLines, rowFor, FLOW_KEYS, PUB_IP,
 } from "./nat-table";
 import { ACC, AMBER, CYAN, FLOW_COLORS, GREEN, VIOLET } from "./nat-scene-steps";
-import { MCard, MHint, MNoteLines } from "./nat-scene-mobile";
+import { MCard, MHint, MNoteLines, mWrapLines } from "./nat-scene-mobile";
 
 const tint = (c: string): string => `color-mix(in srgb, ${c} 12%, var(--card))`;
 
@@ -66,7 +66,9 @@ export function MStepInside({ labels: L }: { labels: NatLabels }) {
         <Chip x={M_PACKET_X} y={352} label={PUB_IP} color={ACC} fontSize={12.5} h={24} glow />
       </motion.g>
       <MCard>
-        <Lbl x={195} y={M_TABLE_TITLE_Y} size={12.5} weight={700} fill="var(--ink-2)">{L.gatewaySpeaks}</Lbl>
+        {mWrapLines(L.gatewaySpeaks).slice(0, 2).map((ln, i) => (
+          <Lbl key={i} x={195} y={459 + i * 19} size={12.5} weight={700} fill="var(--ink-2)">{ln}</Lbl>
+        ))}
         {M_ROW_RECTS.map((r, i) => {
           const row = rowFor(FLOW_KEYS[i]);
           return (

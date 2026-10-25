@@ -253,3 +253,8 @@ export const M_ROW_RECTS: readonly LaneBox[] = [0, 1, 2].map((i) => ({
   h: 28,
 }));
 export const M_CAPTION_Y = 608;
+/** the full-width card's inner width for text: 358 card − 2 × 24 px
+ *  side insets — every card heading/line must measure ≤ this (the
+ *  group-F heading law; the 10:13 review measured gatewaySpeaks at
+ *  x≈26..363 — PAST both edges — when rendered on one line) */
+export const M_CARD_INNER = 310;

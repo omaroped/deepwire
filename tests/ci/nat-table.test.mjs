@@ -55,12 +55,13 @@ import {
   S4_LOOKUP_BOX, S4_LOOKUP_ROWS,
   M_SCALE, M_FONT_FLOOR, M_GATE, M_GATE_BOX, M_ISP, M_PACKET_X, M_PACKET_Y,
   M_PACKET_Y0, M_PACKET_Y1, M_TABLE_BOX, M_TABLE_TITLE_Y, M_COLHEAD_Y,
-  M_ROW_RECTS, M_CAPTION_Y,
+  M_ROW_RECTS, M_CAPTION_Y, M_CARD_INNER,
 } from "../../src/components/animations/networking/nat-table.ts";
 import {
   ROW_INSIDE, ROW_OUTSIDE, NAT_ROW, HDR_BEFORE, HDR_AFTER,
   OUT_FLOW, BACK_FLOW, INVERSE_MAP, TABLE_ROWS, DUR as LOOP_DUR,
 } from "../../src/components/animations/ambient/networking/nat-loop-samples.ts";
+import { NAT_SCENE_LABELS } from "../../src/components/animations/networking/nat-labels.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 let total = 0;
@@ -307,6 +308,28 @@ const mW = (s, size, bold) => s.length * 0.58 * size * (bold ? 1.05 : 1);
   const pubStart = 352 - mW(row.pub, 12.5, true);
   law(`the s2 row tokens never collide: priv ends ${privEnd.toFixed(1)} ≤ 205, pub starts ${pubStart.toFixed(1)} ≥ 215`,
     privEnd <= 205 && pubStart >= 215);
+}
+
+/* --- F9. the card headings fit the card (the 10:13 review's s2 fix):
+   gatewaySpeaks measured x≈26..363 on ONE line — past both edges.
+   It now renders through the 46-char wrap; the other headings must
+   fit on one line. The measured width model: Arabic 0.52 u/char,
+   space 0.30, other 0.58, at 12.5 u. --- */
+const { mWrapLines } = await import("../../src/components/animations/networking/nat-scene-mobile.tsx");
+const mCharW = (ch) => {
+  const c = ch.codePointAt(0);
+  return c >= 0x0600 && c <= 0x06ff ? 0.52 : ch === " " ? 0.3 : 0.58;
+};
+const headW = (s) => [...s].reduce((a, ch) => a + mCharW(ch), 0) * 12.5;
+for (const lang of ["ar", "en"]) {
+  const L = NAT_SCENE_LABELS[lang];
+  for (const k of ["publicCard", "natTable", "tableRowsTitle"]) {
+    law(`${lang} card heading ${k} fits the card on ONE line (${headW(L[k]).toFixed(0)} ≤ ${M_CARD_INNER})`,
+      headW(L[k]) <= M_CARD_INNER);
+  }
+  const wrapped = mWrapLines(L.gatewaySpeaks).slice(0, 2);
+  law(`${lang} card heading gatewaySpeaks WRAPS to lines inside the card (${wrapped.map((w) => headW(w).toFixed(0)).join(" / ")} ≤ ${M_CARD_INNER})`,
+    wrapped.length === 2 && wrapped.every((w) => headW(w) <= M_CARD_INNER));
 }
 
 /* ---------- the verdict ---------- */

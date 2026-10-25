@@ -37,8 +37,10 @@ import { ACC, CYAN, FLOW_COLORS, GREEN, VIOLET } from "./nat-scene-steps";
 
 /* ---------- shared phone furniture ---------- */
 
-/* greedy wrap at 46 chars — every line stays ≥ 12 u at the phone */
-const wrapLines = (s: string): string[] => {
+/* greedy wrap at 46 chars after the authored separators — every line
+   stays ≥ 12 u and ≤ 46 × 0.52 × 12.5 ≈ 299 px ≤ the card's 310 px
+   inner width (the group-F heading law; M_CARD_INNER in nat-table) */
+export const mWrapLines = (s: string): string[] => {
   if (s.length <= 46) return [s];
   const out: string[] = [];
   let cur = "";
@@ -57,7 +59,7 @@ const wrapLines = (s: string): string[] => {
 
 /* the hint lane above the band (≤ 2 lines, y 54..78) */
 export function MHint({ text }: { text: string }) {
-  const lines = wrapLines(text).slice(0, 2);
+  const lines = mWrapLines(text).slice(0, 2);
   const ys = lines.length >= 2 ? [54, 76] : [62];
   return (
     <>
@@ -72,7 +74,7 @@ export function MHint({ text }: { text: string }) {
 export function MNoteLines({ text, y, size = 12.5, color = "var(--ink-2)" }: {
   text: string; y: number; size?: number; color?: string;
 }) {
-  const lines = wrapLines(text).slice(0, 2);
+  const lines = mWrapLines(text).slice(0, 2);
   return (
     <>
       {lines.map((ln, i) => (

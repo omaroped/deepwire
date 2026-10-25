@@ -66,35 +66,56 @@ for (const lang of ["ar", "en"]) {
 if (mode === "after") {
   const truth = samples.ADDR ? `bits of ${samples.ADDR}` : concept;
   const phaseOf = samples.phaseOf ?? (() => "");
-  async function shootStrip(vp, tag, outName) {
-    const page = await browser.newPage({ viewport: vp });
-    await page.goto(`${BASE}/ar/networking/${concept}?mode=loop`, { waitUntil: "networkidle" });
-    await page.waitForTimeout(1200);
-    await acceptCookies(page);
-    await page.evaluate(() => {
-      document.querySelector('svg[viewBox="0 0 480 270"]')?.scrollIntoView({ block: "center" });
-    });
+  /* seek + VERIFY: a paused-SMIL seek keeps a stale compositor
+     texture (captures race the raster — frames came back duplicated).
+     display:none + bounding-box flush forces a FULL layer rebuild of
+     the svg before the shot (verified against the /26 probe at 390). */
+  async function seek(page, svgEl, t) {
+    await page.evaluate((tt) => {
+      const el = document.querySelector('svg[viewBox="0 0 480 270"]');
+      el.pauseAnimations?.();
+      el.setCurrentTime?.(tt);
+      el.style.display = "none";
+      void el.getBoundingClientRect();
+      el.style.display = "";
+      void el.getBoundingClientRect();
+    }, t);
+    await page.waitForFunction(
+      (tt) => Math.abs(document.querySelector('svg[viewBox="0 0 480 270"]')?.getCurrentTime?.() - tt) < 0.01,
+      t,
+      { timeout: 2000 },
+    ).catch(() => failures.push(`seek to t=${t.toFixed(2)}s did not settle`));
     await page.waitForTimeout(300);
-    const svg = page.locator('svg[viewBox="0 0 480 270"]').first();
-    const box = await svg.boundingBox();
-    console.log(`[${tag}] loop svg ${box.width.toFixed(0)}×${box.height.toFixed(0)}`);
+  }
+  async function shootStrip(vp, tag, outName) {
+    /* one FRESH page per frame: sequential seeks + element screenshots
+       on one page leave a stale compositor texture (frames duplicated);
+       a fresh load + single seek + display-jiggle re-rasters cleanly */
     const frames = [];
+    let box = null;
     for (let i = 0; i < 8; i++) {
       const t = (i * DUR) / 8 + 0.15;
-      await page.evaluate((tt) => {
-        const el = document.querySelector('svg[viewBox="0 0 480 270"]');
-        el.pauseAnimations?.();
-        el.setCurrentTime?.(tt);
-      }, t);
-      await page.waitForTimeout(120);
+      const page = await browser.newPage({ viewport: vp });
+      await page.goto(`${BASE}/ar/networking/${concept}?mode=loop`, { waitUntil: "networkidle" });
+      await page.waitForTimeout(1100);
+      await acceptCookies(page);
+      await page.evaluate(() => {
+        document.querySelector('svg[viewBox="0 0 480 270"]')?.scrollIntoView({ block: "center" });
+      });
+      await page.waitForTimeout(250);
+      if (i === 0) {
+        box = await page.locator('svg[viewBox="0 0 480 270"]').first().boundingBox();
+        console.log(`[${tag}] loop svg ${box.width.toFixed(0)}×${box.height.toFixed(0)}`);
+      }
+      await seek(page, null, t);
       const f = resolve(`/tmp/d14net-${concept}-strip-${tag}-${i}.png`);
-      await svg.screenshot({ path: f });
+      await page.locator('svg[viewBox="0 0 480 270"]').first().screenshot({ path: f });
       const u = (t % DUR) / DUR;
       const cap = `t=${t.toFixed(2)}s · ${truth} · ${phaseOf(u)}`;
       frames.push({ f, cap });
       console.log(`  ${tag} frame ${i}: ${cap}`);
+      await page.close();
     }
-    await page.close();
     const b64 = (p) => "data:image/png;base64," + readFileSync(p).toString("base64");
     const w = Math.round(box.width);
     const html = `<!doctype html><html><body style="margin:0;background:#fff;font-family:monospace">

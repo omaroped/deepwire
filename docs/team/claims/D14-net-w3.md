@@ -1,8 +1,8 @@
-task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-25T09:28Z
+task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-25T09:50Z
 files: src/components/animations/ambient/networking/*-loop* (except nat-loop*) src/components/animations/networking/*-labels.ts (net concepts) tests/ci/<concept>-loop.test.mjs (net) docs/evidence/D/D14/net/ docs/evidence/D/D16/<concept>/
 status: in_progress
 read-up-to: 20261025T0937Z-orders.md
-progress: ip-address 69aaea4 + mac-address fa10332 PUSHED. packets DONE — committing (24s, pulse windows strictly inside (0,1) — the L4 seam fix, causal SEQ strip, lang fix, law test in CI, evidence). Next: subnetting.
+progress: ip-address 69aaea4, mac-address fa10332, packets 9ad9d0f PUSHED. subnetting DONE — committing (24s, animateTransform retired → 3 static dividers, per-window colour law, wrap-safe ticks, 80.4% fill, evidence scripts hardened: fresh-page-per-frame + display-raster flush). Next: ports.
 plan:
 - §6 loop standard (L1–L6) over the 14 networking loops except nat (lead owns nat per ORDERS 09:26).
 - Worst-first order (survey done 08:50Z): 1 ip-address (EN loop renders AR labels — AR/EN mix bug), 2 mac-address (real IEEE OUI 3C:5A:B4 taught as a device MAC), 3 packets (L4 seam broken: 5 phase-shifted animateMotion, wrap jumps), 4 subnetting (numeric claims inline + animateTransform divider), 5 ports, 6 dns, 7 dhcp, 8 firewall, 9 http-https, 10 tls, 11 tcp-udp, 12 vpn, 13 osi, 14 router-switch.

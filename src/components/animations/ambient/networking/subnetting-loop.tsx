@@ -1,126 +1,146 @@
 "use client";
 
 /* ============================================================
-   Subnetting ambient loop (480×270, pure SMIL, 12s)
-   The mask sweep: a 32-bit bar whose divider jumps /24 → /25
-   → /26 (animateTransform with discrete plateaus). Below it,
-   the address space re-blocks: 1 × 256 → 2 × 128 → 4 × 64,
-   each state in its own Timed window; mask chips swap in step.
+   Subnetting ambient loop (480×270, pure SMIL, 24 s — §6 rhythm)
+   ONE clock, ONE idea (§6 L1): the mask walk — a /24 block of 256
+   addresses whose prefix steps /24 → /25 → /26; at each step the
+   divider moves, the address space re-blocks (1 × 256 → 2 × 128 →
+   4 × 64) and the bar's network/host colouring follows the ACTIVE
+   prefix. Real IPv4 math throughout: sizes 2^(32−p), counts 2^(p−24),
+   62 usable at /26. Every SMIL string and every geometric constant
+   is computed in subnetting-loop-samples.ts (the accepted D12/D16-nat
+   pattern) — this file renders by reference.
+
+   SEAM (L4): every Timed window rests at opacity 0 on BOTH cycle
+   ends (the /26 register empties across the wrap); the transition
+   ticks are 0.10-span pulses strictly inside (0,1) — the old
+   1.0-unit falls crossed the wrap and jumped at the seam. The
+   divider MOVES by three static lines swapping per-window opacity —
+   the original animateTransform is retired (composition-safe: no
+   transform animation anywhere).
+
+   FILL (L2): the bar spans 385.7 px = 80.4 % of the stage.
+
+   LABELS (Law 2): below 520 px the 480-wide stage renders ≈ 340 px,
+   so text lands near 0.71 × its units — every label goes through
+   fs() = ×1.42 in the small mode, so the smallest 12 u label
+   RENDERs ≈ 12 px at 390 — ≥ 11 px (the nat/D4l law).
+
+   LANG (Law 1): the title routes through SUBNETTING_LOOP_TEXTS[lang].
+   The numeric tokens (1 × 256, 128, 64, ×2 ÷2, 62 usable / 64) are
+   language-neutral math tokens (R6).
    ============================================================ */
 
 import React from "react";
 export { SUBNETTING_LOOP_LABELS } from "./subnetting-loop-texts";
 import { Amb, ALbl, AChip, Timed, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { SUBNETTING_LOOP_LABELS, SUBNETTING_LOOP_T1 } from "./subnetting-loop-texts";
+import { SUBNETTING_LOOP_LABELS, SUBNETTING_LOOP_TEXTS } from "./subnetting-loop-texts";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import {
+  CELLS, CELL, PITCH, X0, BAR_Y,
+  PREFIX_WINDOWS, bitIsNetwork, DIVS,
+  BLOCKS, blockRects, blockLabelX,
+  PULSE_RISE, PULSE_HOLD, PULSE_FALL, TICKS,
+  RATIO_LABELS, USABLE_LABEL,
+} from "./subnetting-loop-samples";
 
-const DUR = 12;
+/* The manifest generator (scripts/gen-concept-manifest.ts) greps THIS
+   file for `const DUR = N` — keep the declaration here, in lockstep
+   with the samples module (whose DUR the CI test and strip script
+   read). 24 s: one full /24 → /26 walk with two jumps — inside the
+   §6 20–40 s rhythm. */
+export const DUR = 24;
 
-/* 32 tiny cells */
-const CELL = 10.5;
-const GAP = 1.5;
-const PITCH = CELL + GAP;
-const X0 = 62;
-const BAR_Y = 84;
+export function SubnettingLoop({ lang }: AmbientSceneProps) {
+  const L = SUBNETTING_LOOP_TEXTS[lang ?? "ar"];
+  /* D4l: below 520 px the 480-wide stage renders ≈ 340 px, so 12 u
+     text lands near 8.5 px — scale ×1.42 so it RENDERs ≥ 12 px at
+     390 (the accepted rb-ik/nat law). */
+  const small = useNarrowViewport(520);
+  const fs = (u: number): number => (small ? u * 1.42 : u);
 
-/* divider positions (between cells) */
-const DIV_24 = X0 + 24 * PITCH - GAP / 2;
-const DIV_25 = X0 + 25 * PITCH - GAP / 2;
-const DIV_26 = X0 + 26 * PITCH - GAP / 2;
-
-const BLOCKS = { x: 62, w: 331, y: 150, h: 34 };
-
-export function SubnettingLoop(_: AmbientSceneProps) {
-  const tick = pulseAnim(0.32, 0.02, 0.08, 0.9);
-  const tick2 = pulseAnim(0.62, 0.02, 0.08, 0.9);
   return (
-    <Amb title={SUBNETTING_LOOP_T1}>
-      <AChip x={90} y={40} label="/24 · 256" color="var(--ink-3)" fontSize={12} />
-      <AChip x={392} y={40} label="/26" color="var(--net-green)" fontSize={12} />
+    <Amb title={L.t1}>
+      <AChip x={90} y={40} label="/24 · 256" color="var(--ink-3)" fontSize={fs(12)} />
+      <AChip x={392} y={40} label="/26" color="var(--net-green)" fontSize={fs(12)} />
 
-      {/* the 32-bit bar */}
-      {Array.from({ length: 32 }).map((_, i) => (
-        <rect
-          key={i}
-          x={X0 + i * PITCH}
-          y={BAR_Y}
-          width={CELL}
-          height={CELL}
-          rx={2}
-          fill={i < 26 ? "color-mix(in srgb, var(--net-cyan) 25%, var(--card))" : "color-mix(in srgb, var(--net-amber) 18%, var(--card))"}
-          stroke={i < 26 ? "var(--net-cyan)" : "var(--net-amber)"}
-          strokeWidth={0.9}
-        />
+      {/* the 32-bit bar — one colour-correct group per prefix window:
+          the network/host split follows the ACTIVE prefix (Law 1) */}
+      {PREFIX_WINDOWS.map(({ p, start, end }) => (
+        <Timed key={p} start={start} end={end} dur={DUR}>
+          {Array.from({ length: CELLS }).map((_, i) => (
+            <rect
+              key={i}
+              x={X0 + i * PITCH}
+              y={BAR_Y}
+              width={CELL}
+              height={CELL}
+              rx={2}
+              fill={
+                bitIsNetwork(i, p)
+                  ? "color-mix(in srgb, var(--net-cyan) 25%, var(--card))"
+                  : "color-mix(in srgb, var(--net-amber) 18%, var(--card))"
+              }
+              stroke={bitIsNetwork(i, p) ? "var(--net-cyan)" : "var(--net-amber)"}
+              strokeWidth={0.9}
+            />
+          ))}
+        </Timed>
       ))}
 
-      {/* the divider jumps 24 → 25 → 26 */}
-      <g>
-        <line x1={DIV_24} y1={BAR_Y - 12} x2={DIV_24} y2={BAR_Y + CELL + 12} stroke="var(--danger)" strokeWidth={2.2}>
-          <animateTransform
-            attributeName="transform"
-            type="translate"
-            values={`0 0; 0 0; ${DIV_25 - DIV_24} 0; ${DIV_25 - DIV_24} 0; ${DIV_26 - DIV_24} 0; ${DIV_26 - DIV_24} 0`}
-            keyTimes="0;0.3;0.34;0.6;0.64;1"
-            dur={`${DUR}s`}
-            repeatCount="indefinite"
-          />
-        </line>
-      </g>
+      {/* the divider — three STATIC lines, one per prefix, swapping
+          per-window opacity (the animateTransform is retired) */}
+      {DIVS.map(({ p, x }) => {
+        const w = PREFIX_WINDOWS.find((w) => w.p === p)!;
+        return (
+          <Timed key={p} start={w.start} end={w.end} dur={DUR}>
+            <line x1={x} y1={BAR_Y - 12} x2={x} y2={BAR_Y + CELL + 12} stroke="var(--danger)" strokeWidth={2.2} />
+          </Timed>
+        );
+      })}
 
-      {/* re-blocking the address space */}
-      <Timed start={0} end={0.32} dur={DUR}>
-        <rect x={BLOCKS.x} y={BLOCKS.y} width={BLOCKS.w} height={BLOCKS.h} rx={6} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.4} />
-        <ALbl x={BLOCKS.x + BLOCKS.w / 2} y={BLOCKS.y + BLOCKS.h / 2} size={12} fill="var(--ink-2)">
-          1 × 256
-        </ALbl>
-      </Timed>
-      <Timed start={0.34} end={0.6} dur={DUR}>
-        <rect x={BLOCKS.x} y={BLOCKS.y} width={BLOCKS.w / 2 - 2} height={BLOCKS.h} rx={6} fill="var(--card)" stroke="var(--net-amber)" strokeWidth={1.4} />
-        <rect x={BLOCKS.x + BLOCKS.w / 2 + 2} y={BLOCKS.y} width={BLOCKS.w / 2 - 2} height={BLOCKS.h} rx={6} fill="var(--card)" stroke="var(--net-amber)" strokeWidth={1.4} />
-        <ALbl x={BLOCKS.x + BLOCKS.w / 4} y={BLOCKS.y + BLOCKS.h / 2} size={11} fill="var(--net-amber)">
-          128
-        </ALbl>
-        <ALbl x={BLOCKS.x + (3 * BLOCKS.w) / 4} y={BLOCKS.y + BLOCKS.h / 2} size={11} fill="var(--net-amber)">
-          128
-        </ALbl>
-      </Timed>
-      <Timed start={0.64} end={1} dur={DUR}>
-        {[0, 1, 2, 3].map((k) => (
-          <g key={k}>
-            <rect
-              x={BLOCKS.x + (k * BLOCKS.w) / 4 + (k === 0 ? 0 : 2)}
-              y={BLOCKS.y}
-              width={BLOCKS.w / 4 - 3}
-              height={BLOCKS.h}
-              rx={5}
-              fill="var(--card)"
-              stroke="var(--net-green)"
-              strokeWidth={1.3}
-            />
-            <ALbl x={BLOCKS.x + ((k + 0.5) * BLOCKS.w) / 4} y={BLOCKS.y + BLOCKS.h / 2} size={11} fill="var(--net-green)">
-              64
-            </ALbl>
-          </g>
-        ))}
-      </Timed>
+      {/* re-blocking the address space — per-prefix windows */}
+      {PREFIX_WINDOWS.map(({ p, start, end }) => (
+        <Timed key={`b${p}`} start={start} end={end} dur={DUR}>
+          {blockRects(p).map((r, k) => (
+            <g key={k}>
+              <rect
+                x={r.x}
+                y={BLOCKS.y}
+                width={r.w}
+                height={BLOCKS.h}
+                rx={p === 24 ? 6 : p === 25 ? 6 : 5}
+                fill="var(--card)"
+                stroke={p === 24 ? "var(--ink-3)" : p === 25 ? "var(--net-amber)" : "var(--net-green)"}
+                strokeWidth={p === 24 ? 1.4 : 1.3}
+              />
+              <ALbl x={blockLabelX(p, k)} y={BLOCKS.y + BLOCKS.h / 2} size={fs(p === 24 ? 13 : 12)} fill={p === 24 ? "var(--ink-2)" : p === 25 ? "var(--net-amber)" : "var(--net-green)"}>
+                {p === 24 ? "1 × 256" : `${r.size}`}
+              </ALbl>
+            </g>
+          ))}
+        </Timed>
+      ))}
 
-      {/* transition ticks */}
-      <rect x={DIV_25 - 30} y={BAR_Y + CELL + 16} width={60} height={0.01} fill="none" />
-      <circle cx={DIV_25} cy={BAR_Y + CELL + 22} r={3.4} fill="var(--net-amber)">
-        <animate attributeName="opacity" values={tick.values} keyTimes={tick.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-      </circle>
-      <circle cx={DIV_26} cy={BAR_Y + CELL + 22} r={3.4} fill="var(--net-green)">
-        <animate attributeName="opacity" values={tick2.values} keyTimes={tick2.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-      </circle>
+      {/* transition ticks — 0.10-span pulses strictly inside (0,1) */}
+      {TICKS.map((t, i) => {
+        const tick = pulseAnim(t.at, PULSE_RISE, PULSE_HOLD, PULSE_FALL);
+        return (
+          <circle key={i} cx={t.x} cy={BAR_Y + CELL + 22} r={3.4} fill={t.color === "amber" ? "var(--net-amber)" : "var(--net-green)"}>
+            <animate attributeName="opacity" values={tick.values} keyTimes={tick.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
+          </circle>
+        );
+      })}
 
-      <ALbl x={227} y={226} size={11} fill="var(--ink-2)">
-        ×2 ÷2
-      </ALbl>
-      <ALbl x={340} y={226} size={11} fill="var(--ink-2)">
-        ×4 ÷4
-      </ALbl>
-      <ALbl x={110} y={254} size={12} fill="var(--ink-2)">
-        62 usable / 64
+      {/* the ×2 / ×4 readout + the usable-hosts truth */}
+      {RATIO_LABELS.map((r, i) => (
+        <ALbl key={i} x={r.x} y={r.y} size={fs(12)} fill="var(--ink-2)">
+          {r.text}
+        </ALbl>
+      ))}
+      <ALbl x={USABLE_LABEL.x} y={USABLE_LABEL.y} size={fs(12)} fill="var(--ink-2)">
+        {USABLE_LABEL.text}
       </ALbl>
     </Amb>
   );

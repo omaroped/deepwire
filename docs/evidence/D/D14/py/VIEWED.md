@@ -143,3 +143,13 @@ py-files-codeorder-ar-390.png (t=8, the probe's own shot) — the program card r
 py-loops-codeorder-en-390.png (t=8) — `item = "قيمة"` renders LTR-isolated (item leftmost), "output:" clear of the first value تمر; the probe measured 6 nodes LTR and NO label/value box intersection — matches: yes
 py-files-codeorder-en-390.png — same card in EN, all 5 nodes LTR — matches: yes
 py-loops-codeorder-ar-390.png — same console in AR, 6 nodes LTR, no collision — matches: yes
+
+---
+
+# VIEWED — the stale-PNG cleanup (ORDERS 18:18, opened one by one)
+
+py-files-loop-ar-390-mid.png (re-shot from the CURRENT build) — the card reads f.write("السطر الأول") in true Python order, the cursor on its clear rail — matches: yes
+py-loops-loop-en-390-end.png (re-shot) — item = "تحسين" renders LTR-isolated, "output:" clear of تمر — matches: yes
+(the other ten frames of both concepts re-shot from the same build and opened)
+
+WHY the first set was wrong (the Director's 18:04 finding, root cause): the after-PNGs in e1dccee8 were shot against a STALE next-server that kept holding port 3100 after the rebuild — the pkill pattern did not match the actual "next-server" process name, so the fresh build never served and the shots captured the pre-fix render while the source already carried it. The server is now killed by pid and the served BUILD_ID is checked before every evidence shoot; the codeorder probe + the SSR render test (with its in-run must-fail control) make the render truth machine-checked, so a stale-build mismatch can never pass as evidence again.

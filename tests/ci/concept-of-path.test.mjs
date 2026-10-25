@@ -141,9 +141,16 @@ ok("state estimate equals the canonical state math for the full catalog", () => 
   // D5 correction: Director's manifest regen 509a959 counted the new rb-kinematics
   // chain-of-rotations step (steps 5 → 6), guided states 2 langs × 6 steps × 5 ts = 60 not 50,
   // so the true full-catalog value is 6636 → 6646; motion-map ratchet verified not loosened (1422 known, 0 new))
-  // D7: rb-slam loop rebuilt per §6 L6 at 24 s (was 12 s) — loop states 2 langs × 97 ticks
-  // vs 49, so the true full-catalog value is 6646 → 6742 (+96 = 2 langs × 48 ticks)
-  assert(r.estimatedStates === 6742, `estimatedStates=${r.estimatedStates}`);
+  // D6: rb-localization rebuilt on the pure filter (room + 200-tick cloud + 5 re-authored steps,
+  // loop rebuilt 12s → 32s with 65-keyTimes 4-cycle kidnap clock + 390 composition) raised 6646 → 6806;
+  // motion-map ratchet TIGHTENED: 1422 → 1405 known, 0 new (5 movers claimed via declared
+  // motionIdeas filter-cycle/cloud-morph; the rest of the old scene's fades retired with the rewrite))
+  // D7: rb-slam rebuilt per §5 (grid + drift + pose-graph closure; loop rebuilt 12s → 24s:
+  // loop states 2 langs × 97 ticks vs 49) raised 6806 → 6902 (+96 = 2 langs × 48 ticks);
+  // motion-map ratchet TIGHTENED: 1405 → 1386 known, 0 new (rover translate+rotate, node snap
+  // and chord dash claimed via declared motionIdeas patrol-drive/loop-snap/drift-bend;
+  // the refresh drops the old rb-slam scene's retired entries)
+  assert(r.estimatedStates === 6902, `estimatedStates=${r.estimatedStates}`);
 });
 
 /* ---------- 5. first-match-wins determinism ---------- */

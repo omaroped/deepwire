@@ -2,12 +2,14 @@
 
 /* ============================================================
    Rb-ros ambient loop (480×270, pure SMIL, 12s)
-   The graph that never sleeps: two named wires between three
-   node chips — image dots convoy /camera → /planner on the
-   cyan wire (6s laps, 1.2s spacing), command dots race
-   /planner → /driver on the violet wire (2.4s laps — commands
-   are far more frequent), and the driver's wheel spins with a
-   glowing hub. Every period tiles the 12s clock: endless.
+   The graph that never sleeps: two named pipes between three node
+   chips — image dots convoy /camera → /planner on the cyan pipe
+   and command dots race /planner → /driver on the violet pipe.
+   D13 (§5 real rates): both convoys run the SAME dot speed (6 s
+   laps) and the REAL rate ratio — an image dot passes every 1.0 s
+   (30 Hz, displayed 30× slower), a command dot every 1.5 s (20 Hz)
+   — with the pinned Hz riding each pipe's chip. Every period tiles
+   the 12s clock: endless.
    ============================================================ */
 
 import React from "react";
@@ -30,7 +32,7 @@ const NODES = [
 const NODE_W = 96;
 const NODE_H = 32;
 
-/* the two named wires — images flow high, commands flow low */
+/* the two named pipes — images flow high, commands flow low */
 const WIRE_IMG = "M 132 114 Q 162 98 192 114";
 const WIRE_CMD = "M 288 126 Q 318 142 348 126";
 const HUB = { x: 396, y: 196 };
@@ -39,9 +41,10 @@ export function RbRosLoop({ lang }: AmbientSceneProps) {
   const L = RB_ROS_LOOP_TEXTS[lang ?? "ar"];
   return (
     <Amb title={L.ariaTitle}>
-      {/* the named wires (topic dash-flow: slow images, fast commands) */}
+      {/* the named pipes (same dash speed on both — the convoys carry
+          the rate difference, the transport is one middleware) */}
       <Wire2 d={WIRE_IMG} color={CYAN} dur={6} opacity={0.85} />
-      <Wire2 d={WIRE_CMD} color={VIOLET} dur={2.4} opacity={0.85} />
+      <Wire2 d={WIRE_CMD} color={VIOLET} dur={6} opacity={0.85} />
 
       {/* the three node chips */}
       {NODES.map((n, i) => (
@@ -53,17 +56,17 @@ export function RbRosLoop({ lang }: AmbientSceneProps) {
         </g>
       ))}
 
-      {/* topic chips at the wire midpoints */}
-      <AChip x={162} y={82} label="/image" color={CYAN} fontSize={12} />
-      <AChip x={318} y={160} label="/cmd_vel" color={VIOLET} fontSize={12} />
+      {/* topic chips on the pipes, each wearing its pinned real rate */}
+      <AChip x={162} y={82} label={`/image · ${L.hzImage}`} color={CYAN} fontSize={12} />
+      <AChip x={318} y={160} label={`/cmd_vel · ${L.hzCmd}`} color={VIOLET} fontSize={12} />
 
-      {/* image convoy: 5 dots spaced 1.2s on a 6s lap */}
-      {[0, 1, 2, 3, 4].map((i) => (
-        <FlowDot key={i} path={WIRE_IMG} dur={6} index={i} count={5} color={CYAN} r={3.2} trail={false} />
+      {/* image convoy: 6 dots spaced 1.0s on a 6s lap (30 Hz, 30× slowed) */}
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <FlowDot key={i} path={WIRE_IMG} dur={6} index={i} count={6} color={CYAN} r={2.8} trail={false} />
       ))}
-      {/* command convoy: 4 dots spaced 0.6s on a 2.4s lap */}
+      {/* command convoy: 4 dots spaced 1.5s on the same 6s lap (20 Hz — 2:3 the image rate) */}
       {[0, 1, 2, 3].map((i) => (
-        <FlowDot key={i} path={WIRE_CMD} dur={2.4} index={i} count={4} color={VIOLET} r={2.6} trail={false} />
+        <FlowDot key={i} path={WIRE_CMD} dur={6} index={i} count={4} color={VIOLET} r={2.6} trail={false} />
       ))}
 
       {/* the driver's wheel — spinning shaft + glowing hub */}

@@ -25,7 +25,9 @@
  *    files, and the scene owns the SSR-safe narrow branch.
  * D. L6 + PHONE 390: the EN labels carry no Arabic-Indic digits; the
  *    authored composition renders the 390×680 Scene, draws the grid
- *    from the kit's geometry tables, nothing authored under 12 u,
+ *    from the kit's geometry tables, nothing authored under 16 u
+ *    (the vt stage scale lands 16 u at ≈12.7 px @360 / ≈13.9 px @390
+ *    — the lead's 14:25Z law: ≥12 px rendered at BOTH 360 AND 390),
  *    literal coordinates inside the arena.
  * E. FILE BUDGET: every rb-vision file ≤ 400 lines.
  */
@@ -172,8 +174,8 @@ ok("the phone grid draws the kit's PIX data through its own geometry",
 {
   const sizes = [...mobSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   const fonts = [...mobSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
-  ok(`every authored Lbl size ≥ 12 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 12);
-  ok(`every authored chip fontSize ≥ 12 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 12);
+  ok(`every authored Lbl size ≥ 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);
+  ok(`every authored chip fontSize ≥ 16 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 16);
   const xs = [...mobSrc.matchAll(/(?:^|[^.\w])x=\{(\d+)\}/g)].map((m) => Number(m[1]));
   const ys = [...mobSrc.matchAll(/(?:^|[^.\w])y=\{(\d+)\}/g)].map((m) => Number(m[1]));
   ok(`all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));

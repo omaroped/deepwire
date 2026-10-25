@@ -9,8 +9,10 @@
    detectBox() through THIS file's own cell geometry (the
    desktop pitch cannot fit 390 — M_PITCH derives the phone
    scale; the data and the operators are the kit's, one truth).
-   Nothing authored under 12.5 u. One importer:
-   rb-vision-scene.tsx (useNarrowViewport(640)).
+   Nothing authored under 16 u: the vt stage scale lands 16 u at
+   ≈12.7 px rendered @360 and ≈13.9 px @390 — the lead's 14:25Z
+   per-file law (≥12 px at BOTH 360 AND 390; 15 u misses 360 at
+   11.9). One importer: rb-vision-scene.tsx (useNarrowViewport(640)).
    ============================================================ */
 
 import React from "react";
@@ -40,14 +42,15 @@ const M_GY0 = 150;
 const mCellX = (c: number) => M_GX0 + c * M_PITCH;
 const mCellY = (r: number) => M_GY0 + r * M_PITCH;
 
-/* greedy wrap at 46 chars — the phone hint lane (y 48..90, ≤ 3 lines) */
+/* greedy wrap at 42 chars — at 16 u a 42-char line is ≈345 px,
+   inside the 390 lane with margins (the 16-u law) */
 const wrapLines = (s: string): string[] => {
-  if (s.length <= 46) return [s];
+  if (s.length <= 42) return [s];
   const out: string[] = [];
   let cur = "";
   for (const w of s.split(" ")) {
     const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 46 && cur) {
+    if (cand.length > 42 && cur) {
       out.push(cur);
       cur = w;
     } else {
@@ -60,11 +63,14 @@ const wrapLines = (s: string): string[] => {
 
 function Hint({ text }: { text: string }) {
   const lines = text.split(/: | — /).flatMap(wrapLines).slice(0, 3);
-  const ys = lines.length >= 3 ? [48, 69, 90] : lines.length === 2 ? [54, 76] : [58];
+  /* the 3-line block starts at 53: the 18-u title's bbox grazed the
+     48 start at 16 u (the ai s1 lesson); 21 u spacing carries the
+     16-u line boxes with 2.6 u of air */
+  const ys = lines.length >= 3 ? [53, 74, 95] : lines.length === 2 ? [59, 81] : [62];
   return (
     <>
       {lines.map((ln, i) => (
-        <Lbl key={i} x={195} y={ys[i]} size={13.5} fill={INK2}>{ln}</Lbl>
+        <Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>
       ))}
     </>
   );
@@ -83,8 +89,8 @@ function MGrid({ values }: { values: number[] }) {
             <rect x={mCellX(c)} y={mCellY(r)} width={M_CELL} height={M_CELL} rx={4}
               fill={f.fill} fillOpacity={f.op} stroke="var(--hairline)" strokeWidth={1} />
             {v >= 4 ? (
-              <text x={mCellX(c) + M_CELL / 2} y={mCellY(r) + M_CELL / 2 + 4} textAnchor="middle"
-                fontSize={12.5} fontWeight={700} fill="var(--card)" fontFamily="var(--font-mono-latin), monospace">{v}</text>
+              <text x={mCellX(c) + M_CELL / 2} y={mCellY(r) + M_CELL / 2 + 5.5} textAnchor="middle"
+                fontSize={16} fontWeight={700} fill="var(--card)" fontFamily="var(--font-mono-latin), monospace">{v}</text>
             ) : null}
           </g>
         );
@@ -117,9 +123,9 @@ export function RbVisionMobileScene({ step, stepT = 0, labels: L }: {
 function MPixels({ labels: L }: { labels: RbVisionLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Chip x={195} y={122} label={L.stateObject} color={CYAN} fontSize={12.5} h={26} />
+      <Chip x={195} y={122} label={L.stateObject} color={CYAN} fontSize={16} h={28} />
       <MGrid values={PIX} />
-      <Lbl x={195} y={M_GY0 + PIX_ROWS * M_PITCH + 22} size={13} fill={INK2}>{L.rawNumbers}</Lbl>
+      <Lbl x={195} y={M_GY0 + PIX_ROWS * M_PITCH + 22} size={16} fill={INK2}>{L.rawNumbers}</Lbl>
       <NoteLines text={L.pixelNote} y={478} />
     </motion.g>
   );
@@ -130,10 +136,10 @@ function MPixels({ labels: L }: { labels: RbVisionLabels }) {
 function MEdges({ labels: L }: { labels: RbVisionLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Chip x={195} y={122} label={L.edgeChip} color={VIOLET} fontSize={12.5} h={26} />
+      <Chip x={195} y={122} label={L.edgeChip} color={VIOLET} fontSize={16} h={28} />
       <MGrid values={sobelEdges()} />
-      <Lbl x={mCellX(0)} y={M_GY0 + PIX_ROWS * M_PITCH + 22} size={12.5} anchor="start" fill={INK2}>{L.gradDark}</Lbl>
-      <Lbl x={mCellX(PIX_COLS - 3)} y={M_GY0 + PIX_ROWS * M_PITCH + 22} size={12.5} anchor="end" fill={VIOLET}>{L.gradLight}</Lbl>
+      <Lbl x={mCellX(0)} y={M_GY0 + PIX_ROWS * M_PITCH + 22} size={16} anchor="start" fill={INK2}>{L.gradDark}</Lbl>
+      <Lbl x={mCellX(PIX_COLS - 3)} y={M_GY0 + PIX_ROWS * M_PITCH + 22} size={16} anchor="end" fill={VIOLET}>{L.gradLight}</Lbl>
       <NoteLines text={L.edgeNote} y={478} />
     </motion.g>
   );
@@ -167,7 +173,7 @@ function MFeatures({ labels: L }: { labels: RbVisionLabels }) {
             const [px, py] = corner(f, [kx, ky]);
             return <KeyCross key={i} x={px} y={py} s={0.62} />;
           })}
-          <Lbl x={f.x} y={f.y + 116} size={13} weight={700} fill={color}>{label}</Lbl>
+          <Lbl x={f.x} y={f.y + 116} size={16} weight={700} fill={color}>{label}</Lbl>
         </motion.g>
       ))}
       {/* the match lines join the same corners across the frames */}
@@ -206,12 +212,14 @@ function MDetect({ labels: L }: { labels: RbVisionLabels }) {
         initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.8, ...EASE }} style={{ transformOrigin: `${bx + bw / 2}px ${by + bh / 2}px` }} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.35 }}>
-        <Chip x={195} y={M_GY0 + PIX_ROWS * M_PITCH + 26} label={L.detectChip} color={GREEN} fontSize={12.5} h={26} />
+        <Chip x={195} y={M_GY0 + PIX_ROWS * M_PITCH + 26} label={L.detectChip} color={GREEN} fontSize={16} h={28} />
         {/* the module's real confidence — a value + a bar, never a "?" */}
-        <Lbl x={110} y={M_GY0 + PIX_ROWS * M_PITCH + 54} size={13} anchor="start" fill={INK2}>{L.confLabel}</Lbl>
-        <Lbl x={280} y={M_GY0 + PIX_ROWS * M_PITCH + 54} size={14} weight={800} anchor="end" fill={GREEN}>{`${DETECT_CONFIDENCE.toFixed(2)}`}</Lbl>
-        <rect x={110} y={M_GY0 + PIX_ROWS * M_PITCH + 62} width={170} height={10} rx={5} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1} />
-        <rect x={112} y={M_GY0 + PIX_ROWS * M_PITCH + 64} width={Math.round(166 * DETECT_CONFIDENCE)} height={6} rx={3} fill={GREEN} />
+        <Lbl x={110} y={M_GY0 + PIX_ROWS * M_PITCH + 54} size={16} anchor="start" fill={INK2}>{L.confLabel}</Lbl>
+        <Lbl x={280} y={M_GY0 + PIX_ROWS * M_PITCH + 54} size={16} weight={800} anchor="end" fill={GREEN}>{`${DETECT_CONFIDENCE.toFixed(2)}`}</Lbl>
+        {/* the bar sits 66 u below the grid row: the 16-u labels' descenders
+            end ≈ M_PITCH+58 — the old +62 bar grazed them */}
+        <rect x={110} y={M_GY0 + PIX_ROWS * M_PITCH + 66} width={170} height={10} rx={5} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1} />
+        <rect x={112} y={M_GY0 + PIX_ROWS * M_PITCH + 68} width={Math.round(166 * DETECT_CONFIDENCE)} height={6} rx={3} fill={GREEN} />
       </motion.g>
       <NoteLines text={L.detectNote} y={478} />
     </motion.g>
@@ -231,13 +239,13 @@ function MDecide({ labels: L }: { labels: RbVisionLabels }) {
       {chain.map((c, i) => (
         <motion.g key={c.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.3, ...EASE }}>
           <rect x={95} y={c.y - 24} width={200} height={48} rx={12} fill="var(--card)" stroke={c.color} strokeWidth={2} />
-          <Lbl x={195} y={c.y + 1} size={14} weight={700} fill={c.color}>{c.label}</Lbl>
+          <Lbl x={195} y={c.y + 1} size={16} weight={700} fill={c.color}>{c.label}</Lbl>
           {i < 2 ? <line x1={195} y1={c.y + 24} x2={195} y2={c.y + 66} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="3 5" /> : null}
         </motion.g>
       ))}
       <motion.g initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: [0.7, 1.1, 1] }}
         transition={{ delay: 1.3, duration: 0.45, times: [0, 0.6, 1] }} style={{ transformOrigin: "195px 440px" }}>
-        <Chip x={195} y={440} label={L.grabVerdict} color={GREEN} fontSize={12.5} h={28} w={220} />
+        <Chip x={195} y={440} label={L.grabVerdict} color={GREEN} fontSize={16} h={28} w={220} />
         <Check x={314} y={440} size={16} color={GREEN} />
       </motion.g>
       <NoteLines text={L.decideNote} y={496} />
@@ -251,7 +259,7 @@ function NoteLines({ text, y }: { text: string; y: number }) {
   return (
     <>
       {lines.map((ln, i) => (
-        <Lbl key={i} x={195} y={y + i * 19} size={13} fill={INK2}>{ln}</Lbl>
+        <Lbl key={i} x={195} y={y + i * 21} size={16} fill={INK2}>{ln}</Lbl>
       ))}
     </>
   );

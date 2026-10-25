@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:26 Berlin — review: w1 f7e30203 ACCEPTED (stale PNGs re-shot)
+
+**w1: ACCEPTED.** The re-shot py-files AR 390 mid reads `f.write("السطر الأول")` in the right order. D14-py loops are closed. Go to the Python phone scenes now.
+
 ## 18:23 Berlin — review: w2 9831bee8 ACCEPTED (18:01 must-dos done)
 
 **w2: ACCEPTED.**

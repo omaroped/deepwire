@@ -7,6 +7,7 @@
    ============================================================ */
 
 export interface RbAiLabels {
+  lang: "ar" | "en";
   title: string;
   s1Hint: string;
   s2Hint: string;
@@ -51,6 +52,7 @@ export interface RbAiLabels {
 
 export const RB_AI_SCENE_LABELS: Record<"ar" | "en", RbAiLabels> = {
   ar: {
+    lang: "ar",
     title: "الذكاء الاصطناعي في الروبوتات",
     s1Hint: "1961: كل حركة مكتوبة سلفًا — أي تغيّر في العالم يوقف الذراع تمامًا",
     s2Hint: "آلاف المحاولات داخل المحاكاة: مكافأة عند التقرب، عقاب عند الفشل",
@@ -88,6 +90,7 @@ export const RB_AI_SCENE_LABELS: Record<"ar" | "en", RbAiLabels> = {
     summaryChip: "النماذج الأساسية تتصدّر التحديات الكبرى",
   },
   en: {
+    lang: "en",
     title: "AI in Robotics",
     s1Hint: "1961: every motion pre-written — a changed world stops the arm cold",
     s2Hint: "thousands of simulated attempts: reward near the goal, loss on failure",

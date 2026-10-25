@@ -30,6 +30,10 @@ import {
   FlagGlyph, SimGrid, SkillGlyph, EyeGlyph, FlowDot,
 } from "./rb-ai-kit";
 import { ArmGlyph, fitView, makeView, q2 } from "./rb-kit";
+import { ARM_LINKS, METAL_Q, VLA_Q } from "./rb-ai-poses";
+import { StepVla, StepToday } from "./rb-ai-scene-timeline";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { RbAiMobileScene } from "./rb-ai-scene-mobile";
 
 const ACC = "var(--mod-robotics)";
 const CYAN = "var(--net-cyan)";
@@ -45,7 +49,7 @@ const INK2 = "var(--ink-2)";
    joints are gone. The kit draws its own pedestal + hatched ground, so
    each view pins the ground line (world y 0) where the composition's
    floor sits — scale and in-box origin come from fitView only. */
-const ARM_LINKS = [0.3, 0.26];
+
 /* step 3 METAL: the ground line lands exactly on the retired floor y 376 */
 const METAL_BOX = { x: 610, y: 216, w: 240, h: 160 };
 const METAL_FIT = fitView({ minX: -0.35, minY: 0, maxX: 0.35, maxY: 0.62 }, METAL_BOX.w, METAL_BOX.h, 24);
@@ -53,7 +57,7 @@ const METAL_VIEW = makeView(
   { x: METAL_BOX.x + METAL_FIT.origin.x, y: METAL_BOX.y + METAL_FIT.origin.y },
   METAL_FIT.pxPerM,
 );
-const METAL_Q = [q2((68 * Math.PI) / 180), q2((34 * Math.PI) / 180)]; /* the retired waiting pose, world angles */
+
 /* step 4 motion-out: ground clears the motionCap label below */
 const VLA_BOX = { x: 700, y: 186, w: 180, h: 150 };
 const VLA_FIT = fitView({ minX: -0.35, minY: 0, maxX: 0.35, maxY: 0.6 }, VLA_BOX.w, VLA_BOX.h, 12);
@@ -61,7 +65,7 @@ const VLA_VIEW = makeView(
   { x: VLA_BOX.x + VLA_FIT.origin.x, y: VLA_BOX.y + VLA_FIT.origin.y },
   VLA_FIT.pxPerM,
 );
-const VLA_Q = [q2((64 * Math.PI) / 180), q2((38 * Math.PI) / 180)]; /* the retired motion-out pose, world angles */
+
 
 /* step 1 — four identical reps on one clock; the fourth is dimmed */
 const REP_T = [0.5, 2.0, 3.5, 5.0];
@@ -84,6 +88,15 @@ const MILESTONES = [
 
 export function RbAiScene({ step, stepT = 0, labels }: GuidedSceneProps<RbAiLabels>) {
   const L = labels;
+  /* ---------- D13 phone (390): the stacked composition ----------
+     Below 640 px the 960×540 stage fell under the 11-px law; the
+     authored 390 composition (the accepted D8 pattern) takes over.
+     SSR-safe: server and first client render stay desktop, then
+     matchMedia flips (useNarrowViewport). */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return <RbAiMobileScene step={step} stepT={stepT} labels={L} />;
+  }
   return (
     <Scene title={L.title} dwg="DWG RBT-13 · ROBOT AI" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>
@@ -266,7 +279,7 @@ function StepSim2Real({ labels: L }: { labels: RbAiLabels }) {
         {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
           <line key={i} x1={614 + i * 28} y1={384} x2={624 + i * 28} y2={392} stroke="var(--ink-3)" strokeWidth={1.2} opacity={0.55} />
         ))}
-        <ArmGlyph q={METAL_Q} links={ARM_LINKS} view={METAL_VIEW} />
+        <ArmGlyph q={METAL_Q} links={ARM_LINKS} view={METAL_VIEW} lang={L.lang} />
       </motion.g>
 
       {/* the dashed transfer arc + the skill spark flying it */}
@@ -293,101 +306,6 @@ function StepSim2Real({ labels: L }: { labels: RbAiLabels }) {
 
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.1, duration: 0.4 }}>
         <Lbl x={480} y={478} size={12.5} fill={INK2}>{L.drNote}</Lbl>
-      </motion.g>
-    </motion.g>
-  );
-}
-
-/* ---------- Step 4: eye, tongue, hand — three streams, one model ---------- */
-
-function StepVla({ labels: L }: { labels: RbAiLabels }) {
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill={INK2}>{L.s4Hint}</Lbl>
-
-      {/* the three stream guides */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 0.7 }} transition={{ delay: 0.45, duration: 0.5 }}>
-        <line x1={208} y1={230} x2={384} y2={248} stroke="var(--ink-3)" strokeWidth={1.5} strokeDasharray="3 5" />
-        <line x1={266} y1={336} x2={384} y2={292} stroke="var(--ink-3)" strokeWidth={1.5} strokeDasharray="3 5" />
-        <line x1={576} y1={266} x2={720} y2={298} stroke="var(--ink-3)" strokeWidth={1.5} strokeDasharray="3 5" />
-      </motion.g>
-
-      {/* one model card, center */}
-      <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15, ...EASE }}
-        style={{ transformOrigin: "480px 266px" }}>
-        <rect x={390} y={208} width={180} height={116} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={2} />
-        <Lbl x={480} y={242} size={14} weight={700} fill={VIOLET}>{L.vlaModel}</Lbl>
-        <Chip x={480} y={284} label="VLA" color={VIOLET} fontSize={13} h={28} />
-      </motion.g>
-
-      {/* image stream (the eye) + language stream (the command chip) */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.45 }}>
-        <EyeGlyph x={185} y={226} />
-        <Lbl x={185} y={278} size={12} fill={INK2}>{L.imageCap}</Lbl>
-      </motion.g>
-      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, ...EASE }}>
-        <Chip x={185} y={340} label={L.command} color={AMBER} fontSize={12.5} h={30} />
-        <Lbl x={185} y={388} size={12} fill={INK2}>{L.langCap}</Lbl>
-      </motion.g>
-
-      {/* motion stream out (the arm) */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.45 }}>
-        <ArmGlyph q={VLA_Q} links={ARM_LINKS} view={VLA_VIEW} />
-        <Lbl x={788} y={374} size={12} fill={INK2}>{L.motionCap}</Lbl>
-      </motion.g>
-
-      {/* flowing dots: two streams in, motion out */}
-      {[0.7, 1.05, 1.4].map((d) => (
-        <FlowDot key={`i${d}`} delay={d} from={[212, 228]} to={[384, 248]} color={CYAN} />
-      ))}
-      {[0.85, 1.2, 1.55].map((d) => (
-        <FlowDot key={`l${d}`} delay={d} from={[266, 336]} to={[384, 292]} color={AMBER} />
-      ))}
-      {[1.7, 2.05, 2.4].map((d) => (
-        <FlowDot key={`o${d}`} delay={d} from={[576, 266]} to={[720, 298]} color={GREEN} />
-      ))}
-
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.7, duration: 0.4 }}>
-        <Lbl x={480} y={478} size={12.5} fill={INK2}>{L.vlaNote}</Lbl>
-      </motion.g>
-    </motion.g>
-  );
-}
-
-/* ---------- Step 5: where we are now ---------- */
-
-function StepToday({ labels: L }: { labels: RbAiLabels }) {
-  const caps = [L.nodeScripted, L.nodeRL, L.nodeSim, L.nodeVLA];
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill={INK2}>{L.s5Hint}</Lbl>
-
-      {/* the axis draws, then the milestones pop onto it */}
-      <motion.path d="M 130 290 L 870 290" fill="none" stroke="var(--ink-3)" strokeWidth={2}
-        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.15, duration: 0.7, ease: "linear" }} />
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85, duration: 0.3 }}>
-        {arrowHead(876, 290, 0, "var(--ink-3)")}
-      </motion.g>
-
-      {MILESTONES.map((m, i) => (
-        <motion.g key={m.tag} initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.55 + i * 0.3, ...EASE }} style={{ transformOrigin: `${m.x}px 290px` }}>
-          <circle cx={m.x} cy={290} r={13} fill="var(--card)" stroke={m.color} strokeWidth={2.2} />
-          <circle cx={m.x} cy={290} r={4.5} fill={m.color} />
-          <Lbl x={m.x} y={254} size={14.5} weight={700} fill={m.color}>{m.tag}</Lbl>
-          <Lbl x={m.x} y={328} size={12.5} fill={INK2}>{caps[i]}</Lbl>
-        </motion.g>
-      ))}
-
-      {/* today: the marker that glows */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.0, duration: 0.4 }}>
-        <Aura x={850} y={290} r={20} color={ACC} pulse={false} peak={0.7} />
-        <circle cx={850} cy={290} r={6} fill={ACC} className="dw-glow-robotics" />
-        <Chip x={850} y={250} label={L.todayLabel} color={ACC} fontSize={12} h={26} />
-      </motion.g>
-
-      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.4, ...EASE }}>
-        <Chip x={480} y={474} label={L.summaryChip} color={ACC} fontSize={13} />
       </motion.g>
     </motion.g>
   );

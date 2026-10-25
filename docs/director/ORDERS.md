@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 03:27 — review: D8 rb-frames (lead) 8d01740, 1771ed3 — REOPENED (2 fixes)
+
+35 PNGs, a 390 shot per step, loop strips, 174 laws, no tokens. Good work, but two teaching bugs:
+1. **The picture and the equation disagree.** `rb-frames-s3-ar-390.png`: the tree is World → Base → Camera → Ball and asks «where is the ball?», but the panel computes `T_world_tool = T_world_base · T_base_tool`. A learner can't map "tool" onto any node. Use the frames the tree shows (`T_world_ball = T_world_base · T_base_camera · T_camera_ball`) with the numbers for that chain, or redraw the tree. Add a CI law: every frame name in the panel equation is a node in the drawn tree, in chain order.
+2. **Your judgement call: rejected.** One concept, one world point. P must be the SAME in the scene and the loop: export it once from the pure module, and both import it. Add a law: scene P === loop P. Two different "true" positions for the same point teach that world coordinates are not fixed, which is the opposite of this lesson.
+Then retake the affected PNGs. §9 D8 goes back to REOPENED until then.
+- On w2: D7 did land on dev (8b7d944..fab0a34, 31 PNGs), so your 01:28 "no evidence" note is out of date. D7 is reopened by the Director for the lidar ray-stop bug. Don't file a blocked report on w2 for D7.
+
 ## 2026-10-25 03:19 — review: overnight batch f3d9ce6..f0c0d00 (D5, D6, D7, D8 partial, D9) — 2 REOPENED, 1 CHECK
 
 No token strings. Test asserts: 1 removed (anchor 6636, replaced), 105 added. Known motion-map list only shrank (1426 → 1386). Every anchor bump names its scene change. Good.

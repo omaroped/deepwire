@@ -499,7 +499,7 @@ Run `bun scripts/quiz-census.mjs` and write the before/after counts in REPORTS.m
 | D5 | **rb-kinematics** angle convention + metres + FK chain step + loop | same | DONE |
 | D6 | **rb-localization** particle filter rebuild per §5 | same + convergence plot visible | REOPENED (Director 03:2x: weak gaussian test) |
 | D7 | **rb-slam** occupancy-grid + drift + pose-graph loop closure per §5 | same | OPEN |
-| D8 | **rb-frames** | same | DONE |
+| D8 | **rb-frames** | same | REOPENED (Director: equation/tree mismatch, P differs) |
 | D9 | **rb-planning** (A\*) | same | OPEN |
 | D10 | **rb-sensors** | same | OPEN |
 | D11 | **rb-actuators** | same | OPEN |

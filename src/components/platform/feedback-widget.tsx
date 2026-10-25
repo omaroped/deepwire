@@ -12,8 +12,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { MessageSquareHeart, SendHorizonal, Loader2, X, CheckCircle2, CloudOff, MapPin } from "lucide-react";
-import { dict } from "@/lib/i18n/dictionaries";
-import { useLangStore, useThemeStore } from "@/stores/platform";
+import { useCatalog, useCatalogLocale } from "@/components/platform/catalog-provider";
+import { useThemeStore } from "@/stores/platform";
 
 export type FeedbackCategory = "animation" | "overlap" | "translation" | "content" | "praise" | "other";
 
@@ -28,9 +28,12 @@ const CATEGORY_ORDER: FeedbackCategory[] = ["animation", "overlap", "translation
 const MAX_CHARS = 2000;
 
 export function FeedbackWidget({ context, hidden }: { context: FeedbackContext; hidden?: boolean }) {
-  const lang = useLangStore((s) => s.lang);
+  /* D18 LOCALE LEAK (ORDERS 11:58): strings + lang come from the PAGE
+     locale (CatalogProvider, URL-exact, SSR-correct) — the lang store
+     mirror can desync pre-hydration and rendered بيتا on EN pages. */
+  const lang = useCatalogLocale();
   const theme = useThemeStore((s) => s.theme);
-  const d = dict(lang);
+  const d = useCatalog().ui;
   const f = d.feedback;
 
   const [open, setOpen] = useState(false);

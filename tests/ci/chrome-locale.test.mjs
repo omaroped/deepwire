@@ -35,6 +35,7 @@ import { Footer } from "../../src/components/platform/footer.tsx";
 import { CatalogProvider } from "../../src/components/platform/catalog-provider.tsx";
 import { useLangStore } from "../../src/stores/platform.ts";
 import { loadEn } from "../../src/lib/i18n/catalog/index.ts";
+import { ar } from "../../src/lib/i18n/catalog/ar.ts";
 
 const h = React.createElement;
 const noop = () => {};
@@ -159,9 +160,13 @@ function chrome(locale) {
     ok("chrome en: footer rights DeepWire Arabic Edition", html.includes("DeepWire Arabic Edition"));
     ok("chrome en: footer madeWith Built with care and precision", html.includes("Built with care and precision"));
 
-    /* SSR store-snapshot law (zustand getServerSnapshot = getInitialState): */
-    ok("chrome en: module tab titles render the AR store snapshot in server HTML…", html.includes("الشبكات"));
-    ok("chrome en: …and the EN title arrives only post-hydration (absent from server HTML)", !html.includes(">Networking<"));
+    /* D18 LOCALE LEAK law (ORDERS 11:58) — chrome reads the PAGE locale,
+       not the store mirror: server HTML on /en is URL-locale-exact for
+       the bilingual content picks too (module tab titles). The old
+       asymmetry law (AR store snapshot in /en server HTML) pinned the
+       leak this fix removes. */
+    ok("chrome en: module tab titles are URL-locale-exact in server HTML (D18 leak fix)", html.includes(">Networking<"));
+    ok("chrome en: …and the AR title is gone from /en server HTML", !html.includes("الشبكات"));
 
     /* RTL/LTR discipline unchanged under EN */
     ok("chrome en: logical ms-auto utility present", html.includes("ms-auto"));
@@ -169,6 +174,70 @@ function chrome(locale) {
     ok("chrome en: NO hardcoded left/right in class/style attributes", leaks.length === 0);
     if (leaks.length) console.log("   leaks:", JSON.stringify(leaks.slice(0, 4)));
   }
+}
+
+/* ============================================================
+   D18 LOCALE LEAK (ORDERS 11:58) — the feedback FAB renders the
+   PAGE locale. Under EN the badge equals en.ui.feedback.betaBadge
+   ("Beta") and the whole FAB carries no Arabic codepoints; the AR
+   render keeps بيتا. This is also the D21 LOCALE gate's must-fail
+   case: a chrome component reading the lang store instead of the
+   provider fails exactly here.
+   ============================================================ */
+{
+  const { FeedbackWidget } = await import("../../src/components/platform/feedback-widget.tsx");
+  const en = await loadEn();
+  const ARABIC = /[\u0600-\u06FF]/;
+
+  const fab = (locale) =>
+    renderToStaticMarkup(
+      h(CatalogProvider, { locale }, h(FeedbackWidget, { context: { surface: "landing" } }))
+    );
+
+  /* warm the EN mirror chunk exactly like the chrome block above */
+  renderToStaticMarkup(h(CatalogProvider, { locale: "en" }, h(FeedbackWidget, { context: { surface: "landing" } })));
+  await new Promise((r) => setTimeout(r, 0));
+
+  const enFab = fab("en");
+  ok("feedback FAB en: launcher renders EN strings", enFab.includes("Share feedback") || enFab.includes("feedback"));
+  ok(`feedback FAB en: badge equals en.ui.feedback.betaBadge ("${en.ui.feedback.betaBadge}")`,
+    enFab.includes(`>${en.ui.feedback.betaBadge}<`));
+  ok("feedback FAB en: NO Arabic codepoints anywhere in the FAB (U+0600–06FF)", !ARABIC.test(enFab));
+
+  const arFab = fab("ar");
+  ok("feedback FAB ar: badge equals ar.ui.feedback.betaBadge (بيتا)", arFab.includes(`>${ar.ui.feedback.betaBadge}<`));
+  ok("feedback FAB ar: launcher renders AR strings", ARABIC.test(arFab));
+
+  /* L14 sweep: every chrome render path reads the provider locale —
+     useLangStore survives ONLY in the mirror machinery and the write
+     paths (setLang toggles, probe bootstrap), never for strings. */
+  const { readFileSync } = await import("node:fs");
+  const { join, dirname } = await import("node:path");
+  const here = dirname(new URL(import.meta.url).pathname);
+  const src = (p) => readFileSync(join(here, "../../src", p), "utf8");
+  const chromeFiles = [
+    "components/platform/feedback-widget.tsx",
+    "components/platform/analytics-dashboard.tsx",
+    "components/platform/glossary-dialog.tsx",
+    "components/platform/command-palette.tsx",
+    "components/platform/header.tsx",
+    "components/platform/hero.tsx",
+    "components/platform/journey.tsx",
+    "components/platform/terms-banner.tsx",
+    "components/concept/concept-overlay.tsx",
+  ];
+  for (const f of chromeFiles) {
+    const text = src(f);
+    /* every surviving read must be the write-path selector only */
+    const storeLangReads = [...text.matchAll(/useLangStore\(\s*\(s\)\s*=>\s*s\.lang\s*\)/g)];
+    ok(`L14 ${f}: no store lang READ (provider locale only)`, storeLangReads.length === 0);
+    if (storeLangReads.length) console.log("   store reads at:", storeLangReads.map((m) => m.index));
+    /* strip comments first: the historical "eager dict(lang) shim" notes
+       document the migration and must not trip the call law */
+    const code = text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    ok(`L14 ${f}: no eager dict(lang) call remains`, !/dict\(lang\)|getDict\(lang\)/.test(code));
+  }
+  ok("L14 catalog-provider keeps the store follow (the mirror machinery)", src("components/platform/catalog-provider.tsx").includes("useLangStore"));
 }
 
 /* ---------- report ---------- */

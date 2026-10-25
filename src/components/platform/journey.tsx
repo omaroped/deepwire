@@ -17,10 +17,10 @@
 
 import React, { useMemo } from "react";
 import { useReveal } from "@/hooks/useReveal";
-import { useCatalog } from "@/components/platform/catalog-provider";
 import { MODULES, moduleSequence } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
-import { useLangStore, useProgressStore, type ModuleId } from "@/stores/platform";
+import { useCatalog, useCatalogLocale } from "@/components/platform/catalog-provider";
+import { useProgressStore, type ModuleId } from "@/stores/platform";
 import { isBespoke, getLazyAmbientLoop, prefetchConceptAssets } from "@/components/animations/home-registry";
 
 /* ---------- Card icon sprite ----------
@@ -101,7 +101,7 @@ function CardIcon({ name, className }: { name: CardIconName; className: string }
 
 function AmbientPreview({ conceptId }: { conceptId: string }) {
   const [ref, inView] = useReveal<HTMLDivElement>("120px");
-  const lang = useLangStore((s) => s.lang);
+  const lang = useCatalogLocale();
   /* module-level stable lazy wrapper; the placeholder grid holds the slot */
   const LazyLoop = useMemo(() => getLazyAmbientLoop(conceptId), [conceptId]);
   return (
@@ -135,10 +135,8 @@ function ConceptCard({
   index: number;
   onOpen: (id: string) => void;
 }) {
-  const lang = useLangStore((s) => s.lang);
-  /* W3-P3.1-A — UI strings from the provider context instead of the
-     eager dict(lang) shim (keeps en.ts off the /ar initial graph);
-     `lang` remains the bilingual content-pick source (ADR-0015 D3). */
+  /* D18 LOCALE LEAK: picks + strings both follow the PAGE locale. */
+  const lang = useCatalogLocale();
   const d = useCatalog().ui;
   const seen = useProgressStore((s) => s.seen[conceptId]);
   const seed = CONCEPT_SEEDS[conceptId];
@@ -220,7 +218,7 @@ function ConceptCard({
 /* ---------- journey ---------- */
 
 export function Journey({ moduleId, onOpen }: { moduleId: ModuleId; onOpen: (id: string) => void }) {
-  const lang = useLangStore((s) => s.lang);
+  const lang = useCatalogLocale();
   /* W3-P3.1-A — provider-context strings (see ConceptCard above) */
   const d = useCatalog().ui;
   const seen = useProgressStore((s) => s.seen);

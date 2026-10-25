@@ -43,9 +43,22 @@ import { useLangStore } from "@/stores/platform";
 
 const CatalogContext = createContext<Catalog>(ar);
 
+/* D18 LOCALE LEAK (ORDERS 11:58): chrome must read the PAGE locale —
+   the URL-locale the provider serves — never the lang store mirror
+   (the store can desync pre-hydration, which is exactly how the
+   feedback FAB rendered بيتا on EN pages). The locale rides the same
+   entry the catalog does, so toggles follow in lockstep. */
+const CatalogLocaleContext = createContext<Lang>("ar");
+
 /** Render-path string source. Identity is stable between swaps. */
 export function useCatalog(): Catalog {
   return useContext(CatalogContext);
+}
+
+/** The page locale the served catalog answers to (URL-first, follows
+ *  client toggles post-hydration). Chrome render-path reads use this. */
+export function useCatalogLocale(): Lang {
+  return useContext(CatalogLocaleContext);
 }
 
 /* one shared in-flight/resolved promise — loadEn() itself also
@@ -103,7 +116,9 @@ function CatalogInner({ locale, children }: { locale: Lang; children: React.Reac
     };
   }, [lang, hasHydrated, entry.locale]);
 
-  return <CatalogContext.Provider value={entry.catalog}>{children}</CatalogContext.Provider>;
+  return <CatalogContext.Provider value={entry.catalog}>
+    <CatalogLocaleContext.Provider value={entry.locale}>{children}</CatalogLocaleContext.Provider>
+  </CatalogContext.Provider>;
 }
 
 export function CatalogProvider({

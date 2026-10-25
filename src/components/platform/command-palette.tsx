@@ -30,7 +30,7 @@ import {
   ArrowDownUp,
   CornerDownLeft,
 } from "lucide-react";
-import { dict as getDict } from "@/lib/i18n/dictionaries";
+import { useCatalog, useCatalogLocale } from "@/components/platform/catalog-provider";
 import { useLangStore, useThemeStore, useSettingsStore, type ModuleId } from "@/stores/platform";
 import { MODULES } from "@/content/modules";
 import { PALETTE_MODULES, PALETTE_CONCEPTS, PALETTE_TERMS } from "@/lib/search-index";
@@ -92,14 +92,16 @@ export function CommandPalette({
   onOpenGlossary,
   onOpenAnalytics,
 }: CommandPaletteProps) {
-  const lang = useLangStore((s) => s.lang);
+  /* D18 LOCALE LEAK: the palette renders the PAGE locale (provider);
+     the store stays the WRITE path for the language toggle only. */
+  const lang = useCatalogLocale();
   const setLang = useLangStore((s) => s.setLang);
   const toggleTheme = useThemeStore((s) => s.toggle);
   /* The WCAG 2.1.4 off-switch for single-key shortcuts lives
      here, in the palette's quick actions (the surface the product already brands as "search & shortcuts"). */
   const keyboardShortcuts = useSettingsStore((s) => s.keyboardShortcuts);
   const setKeyboardShortcuts = useSettingsStore((s) => s.setKeyboardShortcuts);
-  const d = getDict(lang);
+  const d = useCatalog().ui;
   const [search, setSearch] = useState("");
 
   const isMac = useMemo(

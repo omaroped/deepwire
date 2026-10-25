@@ -15,8 +15,8 @@
    ============================================================ */
 
 import { useEffect, useRef, useState } from "react";
-import { useLangStore } from "@/stores/platform";
-import { useCatalog } from "@/components/platform/catalog-provider";
+
+import { useCatalog, useCatalogLocale } from "@/components/platform/catalog-provider";
 
 const TERMS_KEY = "deepwire-terms-v1";
 
@@ -29,7 +29,8 @@ type TermsStore = { version: string; hash: string; acceptedAt: string };
 
 export function TermsBanner() {
   const [visible, setVisible] = useState(false);
-  const lang = useLangStore((s) => s.lang);
+  /* D18 LOCALE LEAK: the banner dir follows the PAGE locale (provider). */
+  const lang = useCatalogLocale();
   /* UI strings from the provider context instead of the
      eager dict(lang) shim (keeps en.ts off the layout's initial graph);
      `lang` still drives the banner's dir (kept for SSR parity). */

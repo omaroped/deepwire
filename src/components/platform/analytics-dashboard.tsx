@@ -11,8 +11,8 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { X, BarChart3, Clock, Award, GraduationCap, Compass, ShieldCheck, RotateCcw, Check } from "lucide-react";
-import { dict } from "@/lib/i18n/dictionaries";
-import { useLangStore, useProgressStore, useQuizStore, type ModuleId } from "@/stores/platform";
+import { useCatalog, useCatalogLocale } from "@/components/platform/catalog-provider";
+import { useProgressStore, useQuizStore, type ModuleId } from "@/stores/platform";
 import {
   useAnalyticsStore,
   totalMinutes,
@@ -174,8 +174,10 @@ function ActivityChart({ days, values, accent, todayLabel }: { days: string[]; v
 /* ---------- main ---------- */
 
 export function AnalyticsDashboard({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const lang = useLangStore((s) => s.lang);
-  const d = dict(lang);
+  /* D18 LOCALE LEAK (ORDERS 11:58): page locale + strings from the
+     provider (URL-exact) — the lang store mirror can desync pre-hydration. */
+  const lang = useCatalogLocale();
+  const d = useCatalog().ui;
   const a = d.analytics;
   const seen = useProgressStore((s) => s.seen);
   const best = useQuizStore((s) => s.best);

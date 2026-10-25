@@ -14,8 +14,8 @@
 import React, { useMemo, useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Search, X, BookOpen, ChevronRight, Network, Bot, Code2, Plane } from "lucide-react";
-import { dict as getDict } from "@/lib/i18n/dictionaries";
-import { useLangStore, type ModuleId } from "@/stores/platform";
+import { useCatalog, useCatalogLocale } from "@/components/platform/catalog-provider";
+import { type ModuleId } from "@/stores/platform";
 import { MODULES, MODULE_IDS } from "@/content/modules";
 import { PALETTE_TERMS, type TermEntry } from "@/lib/search-index";
 import { cn } from "@/lib/utils";
@@ -29,8 +29,9 @@ export interface GlossaryDialogProps {
 }
 
 export function GlossaryDialog({ open, onOpenChange, onOpenConcept }: GlossaryDialogProps) {
-  const lang = useLangStore((s) => s.lang);
-  const d = getDict(lang);
+  /* D18 LOCALE LEAK: page locale + strings from the provider (URL-exact). */
+  const lang = useCatalogLocale();
+  const d = useCatalog().ui;
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<ModuleId | "all">("all");
 
@@ -205,7 +206,7 @@ function TermCard({
   entry: TermEntry;
   lang: "ar" | "en";
   accent: string;
-  dict: ReturnType<typeof getDict>;
+  dict: ReturnType<typeof useCatalog>["ui"];
   onOpen: (conceptId: string) => void;
 }) {
   return (

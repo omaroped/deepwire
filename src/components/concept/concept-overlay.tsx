@@ -13,9 +13,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { ChevronLeft, ChevronRight, X, Clock, BarChart3, Sparkles } from "lucide-react";
-import { dict as getDict } from "@/lib/i18n/dictionaries";
 import { PauseButton } from "@/components/platform/pause-control";
-import { useLangStore, useProgressStore, useSettingsStore, useQuizStore } from "@/stores/platform";
+import { useCatalog, useCatalogLocale } from "@/components/platform/catalog-provider";
+import { useProgressStore, useSettingsStore, useQuizStore } from "@/stores/platform";
 import type { Locale } from "@/lib/i18n/locale-path";
 import { useAnalyticsStore } from "@/stores/analytics";
 import { useConceptAssets } from "@/components/animations/lazy-registry";
@@ -47,10 +47,9 @@ export interface ConceptOverlayProps {
 }
 
 export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, onClose, onNavigate, onStepChange }: ConceptOverlayProps) {
-  /* URL wins (ADR-0015 D5): the route language rules the surface even while the store lags (D4 EN bug). */
-  const storeLang = useLangStore((s) => s.lang);
-  const lang: "ar" | "en" = locale && (storeLang !== locale || !useLangStore.getState().hasHydrated) ? locale : storeLang;
-  const d = useMemo(() => getDict(lang), [lang]);
+  /* URL wins (ADR-0015 D5): the route language rules the surface — now via the provider itself (D18 LOCALE LEAK, ORDERS 11:58); the store-mirror hybrid is retired. */
+  const lang = useCatalogLocale();
+  const d = useCatalog().ui;
   const markSeen = useProgressStore((s) => s.markSeen);
   const seen = useProgressStore((s) => s.seen);
   /* Narrow settings selectors: the whole-store subscription
@@ -446,7 +445,7 @@ function ConceptNav({
   onNavigate,
 }: {
   lang: "ar" | "en";
-  dict: ReturnType<typeof getDict>;
+  dict: ReturnType<typeof useCatalog>["ui"];
   prev?: { id: string; title: string };
   next?: { id: string; title: string };
   onNavigate: (id: string) => void;

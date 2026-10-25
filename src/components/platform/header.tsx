@@ -14,6 +14,7 @@ import { useCatalog } from "@/components/platform/catalog-provider";
 import { PauseButton } from "@/components/platform/pause-control";
 import { MODULES, MODULE_IDS, moduleSequence } from "@/content/modules";
 import { GENERATED_COURSES } from "@/generated/manifest";
+import { useCatalogLocale } from "@/components/platform/catalog-provider";
 import { useLangStore, useThemeStore, useProgressStore, type ModuleId } from "@/stores/platform";
 import { LAB_METAS } from "@/lib/playground/meta";
 import type { LabId } from "@/lib/playground/types";
@@ -129,7 +130,9 @@ export function Header({
   onOpenLab: (labId: LabId) => void;
   onOpenAnalytics: () => void;
 }) {
-  const lang = useLangStore((s) => s.lang);
+  /* D18 LOCALE LEAK: content picks follow the PAGE locale (provider);
+     the store stays the WRITE path for the language toggle only. */
+  const lang = useCatalogLocale();
   const setLang = useLangStore((s) => s.setLang);
   const theme = useThemeStore((s) => s.theme);
   const toggleTheme = useThemeStore((s) => s.toggle);

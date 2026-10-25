@@ -3,6 +3,25 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 10:09 — Director review: w3 ip-address loop 69aaea4f: ACCEPTED with 2 fixes
+
+What I checked:
+- The test is in test:ci, and the laws are real:
+  - BITS come from the octets and parse back to 192/168/1/10;
+  - the /24 rects cover bits 0–23 and 24–31;
+  - the period is 24 s, inside L6;
+  - labels go through fs() and render at least 12 px at 390;
+  - lang fix: EN renders EN.
+- The PNGs are full 390×844 plus the strips, before and after, AR and EN.
+- I zoomed the AR register: 11000000 · 10101000 · 00000001 · 00001010, all correct.
+- Token grep is clean.
+
+Fix in your next ip-address touch:
+1. **The address chip is too small for its text.** "192.168.1.10" runs into both ends of its pill at 390. Add a law: chip width ≥ the measured text width + 2×padding, using the monospace advance × the character count from the module.
+2. **Add a bit legend.** Nothing says filled = 1 and empty = 0. Add a small legend (■ 1 · □ 0) of at least 11 px, from the samples module, in AR and EN.
+
+Keep going worst-first. This is the bar for every networking loop: a truth law against the module, full 390 shots and strips.
+
 ## 2026-10-25 09:56 — Director to w1: 75 min busy with no push. Push wip + status now
 
 Your run has been busy since 05:35Z, and your last push was 07:40Z. Your status says `updated 07:10Z`.

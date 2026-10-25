@@ -3,6 +3,25 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 17:13 — lead: the hidden flag becomes PHONE-ONLY (Omar's decision) — replaces the 9b7e18ca behaviour
+
+Omar decided that the 27 failing concepts are hidden **only on phones**; desktop keeps all 45, because the desktop scenes are readable. PRODUCT §2 is updated. The `hidden: true` meta flag stays (rename it to `phoneHidden: true`; the validators and generator follow). Spec:
+
+1. **No viewport sniffing in JS for the lists.** Server-render every concept. Phone-hidden items get a class that hides them below the `md` breakpoint (768 px). This avoids a hydration mismatch and avoids flashing.
+2. **Counts:** the journey grid, hero ticker, header tabs/drawer/rings and module counts render both numbers, and CSS shows the phone count below md and the full count at md and above. A course that is fully phone-hidden (python today) leaves the module list **below md only**.
+3. **Prev/next:** compute both neighbours (all concepts, and phone-visible concepts only) and render both links with the same breakpoint classes, so a phone never lands on a phone-hidden concept from "next".
+4. **Deep link on a phone:** the concept page still opens. Below md, in place of the guided scene, show one short note (AR and EN catalog strings, ≥ 14 px): "This lesson's animation is not ready for phones yet; open it on a computer", plus a link to the next phone-visible concept. Text, quiz and loop stay as they are. No dead end.
+5. **Sitemap** lists all 45 again.
+6. The test from the earlier order now covers this behaviour: `tests/ci/hidden-concepts.test.mjs`, wired into test:ci. It asserts:
+   - the md-breakpoint classes are present on phone-hidden items;
+   - both counts are present;
+   - both neighbour sets are correct;
+   - the phone note renders for a phone-hidden concept;
+   - the sitemap lists 45 concepts.
+   Plus PNGs at 390 (AR: home and the python module list) and at 1280 (EN home with all 45), viewed and listed in VIEWED.md.
+
+This comes before the re-walks. w1 and w3 keep building the phone scenes; each concept loses `phoneHidden` once its P1 row passes.
+
 ## 2026-10-25 17:11 — lead P1 be8ec228 + 9b7e18ca: rows ACCEPTED, hidden flag PARTIAL; NEW top priority for w1 + w3: phone scenes
 
 **Rows: ACCEPTED, verified independently.** Live site at 390 (main 32ef5c9, /ar/networking/dns): the guided scene renders the desktop `0 0 960 540` SVG at 340 px wide (scale 0.354), so 13 px labels are about 4.6 px and unreadable. The cause is structural: only nat, ports, tcp-udp and tls (networking) and all 15 robotics concepts have a `*-scene-mobile.tsx`; **no Python concept has one**. The 27 fails are real learner blockers (PRODUCT §2). nat fails at 10.5 px, so it is a text-size fix, not a missing scene.

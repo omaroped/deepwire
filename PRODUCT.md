@@ -26,8 +26,11 @@ today's live site (https://deepwire.vercel.app):
 
 **Definition of "MVP done":** every concept that is listed on the home page
 passes the learner path on a 390 px phone with no broken step, no text under
-12 px, no dead end. Concepts that do not pass are **hidden from the home
-page** until they do, instead of holding back the whole release.
+12 px, no dead end. Concepts that do not pass are **hidden on phones**
+(below 768 px) until they get a phone scene that passes, instead of holding
+back the whole release. They stay listed on desktop, where their scenes are
+readable (Omar, 2026-10-25). A phone that opens one by direct link sees a
+short note to open it on a computer, never a broken scene.
 
 ## 3. The three numbers that decide what we build next
 

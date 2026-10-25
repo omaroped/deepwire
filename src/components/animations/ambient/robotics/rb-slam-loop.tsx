@@ -89,6 +89,10 @@ import {
   SNAP_KT,
   CAPS,
 } from "./rb-slam-loop-samples";
+import {
+  ACC, AMBER, GREEN, VIOLET, INK, INK3, CAPTION_COLORS,
+  Fade, SnapTween, Rover,
+} from "./rb-slam-loop-parts";
 
 /* The manifest generator (scripts/gen-concept-manifest.ts) greps
    THIS file for the duration declaration — keep it here, in
@@ -96,90 +100,6 @@ import {
    the strip script read). 24 s: four 6 s beats on ONE clock,
    inside the §6 20–40 s rhythm. */
 export const DUR = 24;
-
-const ACC = "var(--mod-robotics)";
-const AMBER = "var(--net-amber)";
-const GREEN = "var(--net-green)";
-const VIOLET = "var(--net-violet)";
-const INK = "var(--ink)";
-const INK3 = "var(--ink-3)";
-/* one caption colour per beat: mapping · drift · closure · reset */
-const CAPTION_COLORS = [ACC, AMBER, GREEN, "var(--ink-2)"];
-
-/* the ONE opacity gate: a windowed fade the samples module
-   precomputed (6 keys, rests at 0 on both wrap ends) */
-function Fade({ win }: { win: { values: string; keyTimes: string } }) {
-  return (
-    <animate
-      attributeName="opacity"
-      values={win.values}
-      keyTimes={win.keyTimes}
-      dur={`${DUR}s`}
-      repeatCount="indefinite"
-      calcMode="linear"
-    />
-  );
-}
-
-/* the ONE clock's snap tween: a precomputed 13-value string on
-   the 13 SNAP keyTimes (hold drifted · 11 eased keyframes ·
-   hold relaxed) — SMIL just plays the strings */
-function SnapTween({ attr, values }: { attr: string; values: string }) {
-  return (
-    <animate
-      attributeName={attr}
-      values={values}
-      keyTimes={SNAP_KT}
-      dur={`${DUR}s`}
-      repeatCount="indefinite"
-      calcMode="linear"
-    />
-  );
-}
-
-/* the rover — the SAME 0.40 × 0.30 m top-down chassis as the
-   kit's MobileRobotGlyph (construction mirrored through the
-   samples' ROVER dims: chassis, two drive-wheel bars, caster,
-   green heading notch, lidar puck with its 0° tick), drawn in
-   the local frame (+x forward) inside the rotating child <g> */
-function Rover() {
-  return (
-    <g>
-      <rect
-        x={-ROVER.L / 2}
-        y={-ROVER.W / 2}
-        width={ROVER.L}
-        height={ROVER.W}
-        rx={ROVER.rx}
-        fill={ACC}
-        stroke={INK}
-        strokeWidth={1.6}
-        opacity={0.95}
-      />
-      {[-1, 1].map((s) => (
-        <rect
-          key={`wheel${s}`}
-          x={ROVER.wheelX}
-          y={s > 0 ? ROVER.W / 2 : -ROVER.W / 2 - ROVER.wheelH}
-          width={ROVER.wheelW}
-          height={ROVER.wheelH}
-          rx={2}
-          fill={INK}
-          opacity={0.9}
-        />
-      ))}
-      <circle cx={ROVER.casterX} cy={0} r={ROVER.casterR} fill={INK} opacity={0.55} />
-      <polygon
-        points={`${ROVER.notchTip},0 ${ROVER.notchBase},${-ROVER.notchHalf} ${ROVER.notchBase},${ROVER.notchHalf}`}
-        fill={GREEN}
-        stroke={INK}
-        strokeWidth={0.8}
-      />
-      <circle cx={ROVER.puckX} cy={0} r={ROVER.puckR} fill="var(--card)" stroke={INK} strokeWidth={1.2} />
-      <line x1={ROVER.puckX} y1={0} x2={ROVER.puckTick} y2={0} stroke={INK} strokeWidth={1.4} />
-    </g>
-  );
-}
 
 export function RbSlamLoop({ lang }: AmbientSceneProps) {
   const L = RB_SLAM_LOOP_TEXTS[lang ?? "ar"];

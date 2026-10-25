@@ -1173,3 +1173,45 @@ Work Log:
 
 Stage Summary:
 - D7 reopen items 1–3 done: ray-stop law in the suite, suite in CI, full-viewport phone evidence; claim + status updated; commit goes to dev, then the D10 fixes (evidence + rb-sensors wiring + file splits + «IMUJI» label) — D13 stays frozen
+---
+Task ID: 10-a
+Agent: w2 sub-agent 10-a (slam splits)
+Task: D10 file splits — barrel-split the 3 slam files (473/509/569 L) under the 400-line ratchet, zero behavior change.
+Work Log:
+- rb-slam-scene.tsx 473→223: the five Step* components (+ TABLE_* consts) moved verbatim to NEW rb-slam-scene-steps.tsx (271); the barrel keeps RbSlamScene + the morph machinery (livePose/liveGrid/GridL) and imports the steps back (the rb-kinematics-scene-steps pattern).
+- rb-slam-scene-mobile.tsx 509→63: palette/VIEW/downsample + MStage/StageBg/MPanel/MHint/MRow/MSwatch/MPill/Outline/MStepProps moved to NEW deepest part rb-slam-scene-mobile-chrome.tsx (181); the five MStep* moved to NEW rb-slam-scene-mobile-steps.tsx (306); the barrel keeps MSlamStage + re-exports the MStep* — chrome-first layering so no barrel↔steps circular import.
+- rb-slam-loop-samples.ts 569→101: clock/view/rover/trail/snap strings → NEW rb-slam-loop-samples-clock.ts (321); map layers/ghost/walls/windows/CAPS/BEATS → NEW rb-slam-loop-samples-layers.ts (162, pulls arriveAt/CELL/ORIGIN/toScreen/BEAT*_END from clock); barrel = original header + `export *` from both — rb-slam-loop.tsx, tests/ci/rb-slam.test.mjs and scripts/d7-loop-strip.mjs keep their named imports unchanged.
+- Verbatim discipline: moved blocks byte-compared against the pre-split tree; the only edits are `export` on moved declarations, one-line split headers, and rewritten import blocks.
+- Gates green: tsc 0 · lint 0 · rb-slam.test.mjs 59/59 · no-drones 0/182 files · scene-text PASS · /drone/i grep 0 across all 8 touched files · scan-file-size lists none of my files (6 pre-existing other-team offenders remain: 5× rb-sensors-*, rb-slam-loop.tsx 415).
+Stage Summary:
+- All three slam files + 5 new part files ≤ 400 L; public surfaces unchanged (RbSlamScene; MSlamStage + 5 MStep*; full samples `export *`).
+- Still open for w2 (NOT this task): rb-sensors-scene* / rb-sensors-loop-samples / rb-slam-loop.tsx (415) splits.
+---
+Task ID: 10-b
+Agent: w2 sub-agent 10-b (sensors splits)
+Task: D10 file-size ratchet — split the five over-budget rb-sensors files into barrel modules (verbatim moves, zero behavior change).
+Work Log:
+- rb-sensors-scene-mobile 743→79 barrel (keeps MSensorsStage + header; re-exports the 5 M-steps) → NEW chrome 174 (palette/numIn/VIEW/module truth/M-chrome) · corridor 97 (head/pathPts/Triad/Cone/Beacon) · cards 201 (4 zoom cards) · steps 256 (5 M-steps).
+- rb-sensors-scene-parts 480→123 barrel (sensors/rb-kit re-exports + view/draw re-exports) → NEW parts-view 161 .ts (RobotPose/palette/VIEW/lanes/spec constants/derived/num) · parts-draw 265 (Triad/MiniTriad/UltrasoundCone/WheelGlyph/WheelRegister/NoiseChart/LandmarkPulse).
+- rb-sensors-scene 424→199 barrel (§7 comment + livePose/roomOpOf + RbSensorsScene) → NEW scene-steps 241 (WheelCard/FieldLbl/StepSuite..StepLidar).
+- rb-sensors-loop-samples 671→180 barrel (header + full re-export) → NEW samples-a 190 (clock/bisection/view/keys/rover strings) · samples-b 183 (fan/cone/wedge/det-box) · samples-c 185 (bracket/readout/scatter/trail/caps/beats/KEY_STATES).
+- rb-sensors-loop 512→151 barrel (header + `export const DUR = 28` for the manifest grep + composition) → NEW loop-rover 100 (palette/Rover/first/RoverRig) · loop-fields 273 (Vals/Fade/Bracket/Readout/LidarFan/UltraCone/CamWedge/CamLock) · loop-beats 69 (CAPTION_COLORS/NoiseTruth/Captions).
+- Shared constants live in the deepest part file (chrome/parts-view/samples-a/loop-rover); parts never import their barrel — no cycles; "use client" on every new .tsx (samples parts stay pure, directive-free like the original); `Readout`/`Captions` take fs/lang props (the narrow-viewport scaling), `fs` unchanged ×1.42.
+- PROOF: SSR probe old(HEAD) vs new — samples JSON-deep equal, loop HTML equal (ar/en), scene equal (5 steps × 4 stepT × ar/en = 40), mobile equal (10 cases) → byte-identical DOM/SMIL.
+Stage Summary:
+- Gates: tsc 0 · lint 0 · scan-file-size lists none of my files (only rb-slam-loop.tsx 415, agent 10-a's, untouched) · rb-sensors 38/38 · no-drones ✓ · scene-text ✓ · grep -i drone → 0 across all rb-sensors*.
+- All 18 files ≤ 273 L; every original import path/exports intact (registries, d10-loop-strip `import * as S`, DUR grep unchanged). No commits/pushes; rb-slam* never touched.
+---
+Task ID: 10-fix
+Agent: w2 (main) + sub-agents 10-a (slam splits) + 10-b (sensors splits)
+Task: D10 reopen — full 390×844 evidence, rb-sensors test:ci wiring, all file-size splits, «IMUJI» heading fix (ORDERS 03:56/04:04)
+
+Work Log:
+- «IMUJI» root-caused: the isolated svg <Lbl> heading rendered the mixed-direction "الـIMU" — bidi puts the Latin run first for LTR readers ("IMUالـ" ≈ "IMUJI"); fixed to the bare Latin token "IMU" in both locales (§8 Latin-token law); Arabic prose keeps الـIMU inline
+- d10-shots.mjs got the d7 fix: 390 = page.screenshot fullPage (title + stacked composition + caption), 1440 keeps the element shot, DW_ONLY filter; all 5 *-ar-390-after.png retaken at true 390×844 (headers verified) with the stacked mobile composition confirmed rendering
+- rb-sensors.test.mjs wired into test:ci (between rb-slam and rb-pid) — both hotspot requests now void, CI runs both suites
+- Splits (barrel pattern, verbatim moves): sub-agent 10-a split the slam trio (scene 473→222, scene-mobile 509→62, loop-samples 569→100 — 5 new part files); sub-agent 10-b split the sensors five (scene-mobile 743→79, scene-parts 480→123, scene 424→199, loop 512→151, loop-samples 671→180 — 13 new part files, SSR byte-equality probed); the parent split rb-slam-loop.tsx 415→340 (+ rb-slam-loop-parts.tsx 97: palette + Fade/SnapTween/Rover)
+- Gates: tsc 0, lint 0, scan-file-size OK (459 files, ZERO over), rb-slam 59 green, rb-sensors 38 green, no-drones 0
+
+Stage Summary:
+- Every 03:56/04:04 D10 fix item is done and the D7/D10 reopen queues are empty; claims → review; NOTHING D13 on dev (parked on wip/w2) until the Director accepts both; commit goes to dev next, then the done message to the lead

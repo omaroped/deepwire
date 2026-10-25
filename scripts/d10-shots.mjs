@@ -1,13 +1,18 @@
 /* D10 evidence — rb-sensors rebuilt per §5. One run shoots ONE side
    (DW_TAG=before|after, DW_BASE=server) so only one dev server lives
    at a time. AR 1440 + AR 390 + EN 1440, steps 1..5 (R2). Retries a
-   shot once after a 3 s pause; exits non-zero if any shot is missed. */
+   shot once after a 3 s pause; exits non-zero if any shot is missed.
+   390 capture law (Director 04:04): the FULL 390×844 viewport — title,
+   scene and caption — via page.screenshot fullPage, never the stage
+   element (the old element shots were 338×191 crops). 1440 keeps the
+   element shot. DW_ONLY=390 retakes just the phone set. */
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 
 const BASE = process.env.DW_BASE ?? "http://localhost:3100";
 const TAG = process.env.DW_TAG ?? "after";
+const ONLY = process.env.DW_ONLY ?? "";
 const OUT = resolve("docs/evidence/D/D10");
 mkdirSync(OUT, { recursive: true });
 
@@ -33,7 +38,12 @@ async function shoot(browser, { w, h, step, lang }, attempt = 1) {
     const svg = page.locator('svg[viewBox="0 0 960 540"]').first();
     await svg.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" })).catch(() => {});
     await page.waitForTimeout(400);
-    await svg.screenshot({ path: resolve(OUT, `rb-sensors-s${step}-${lang}-${w}-${TAG}.png`), timeout: 30000 });
+    if (w <= 420) {
+      /* the FULL 390×844 phone viewport: title + stacked scene + caption */
+      await page.screenshot({ path: resolve(OUT, `rb-sensors-s${step}-${lang}-${w}-${TAG}.png`), fullPage: true, timeout: 30000 });
+    } else {
+      await svg.screenshot({ path: resolve(OUT, `rb-sensors-s${step}-${lang}-${w}-${TAG}.png`), timeout: 30000 });
+    }
     console.log(`s${step} ${lang} ${w} ${TAG} ok`);
   } catch (e) {
     if (attempt === 1) {
@@ -57,6 +67,7 @@ for (const step of [1, 2, 3, 4, 5]) {
     { w: 390, h: 844, lang: "ar" },
     { w: 1440, h: 900, lang: "en" },
   ]) {
+    if (ONLY && String(cfg.w) !== ONLY) continue;
     try {
       await shoot(browser, { ...cfg, step });
     } catch {

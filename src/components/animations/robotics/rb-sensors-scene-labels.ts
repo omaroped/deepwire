@@ -125,7 +125,7 @@ export const RB_SENSORS_SCENE_LABELS: Record<"ar" | "en", RbSensorsLabels> = {
     chipAllFive: "الحزمة كلها على روبوت واحد",
     nameRover: "الروبوت",
     nameEnc: "المُشفِّر",
-    nameImu: "الـIMU",
+    nameImu: "IMU",
     nameLidar: "الليدار",
     nameUltra: "فوق الصوتي",
     nameCam: "الكاميرا",

@@ -168,7 +168,9 @@ ok("state estimate equals the canonical state math for the full catalog", () => 
   // D11: rb-actuators rebuilt on the pure signal mappings (cutaway scene with
   // synced scopes, generated 24s three-panel loop, 390 composition) raised 7318 → 7414 (+96);
   // motion-map ratchet: the loop's caption Timeds baselined, movers claimed via signal-drive)
-  assert(r.estimatedStates === 7414, `estimatedStates=${r.estimatedStates}`);
+  // D16-nat: the translation-table scene (per-flow rows + inverse lookup) + the 24s
+  // table loop raised 7414 → 7510 (+96))
+  assert(r.estimatedStates === 7510, `estimatedStates=${r.estimatedStates}`);
 });
 
 /* ---------- 5. first-match-wins determinism ---------- */

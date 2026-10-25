@@ -1,0 +1,121 @@
+# nat — quiz bank (authored shape, rb-pid D12 precedent)
+# q1–q5 ids kept stable from the src bank (networking-a), audited for the
+# D16 rebuild (three hosts, translation table row by row, PAT incompleteness).
+# q6+ new: read-the-picture mcq over frozen table frames, PAT-incompleteness,
+# inverse lookup. Real flows: 192.168.1.10:51034 laptop, 192.168.1.20:52880
+# phone, 192.168.1.30:49152 console — one public 203.0.113.7 on 40001/40002/40003.
+concept: nat
+questions:
+  - id: nat-q1
+    kind: mcq
+    prompt: { ar: "أي العناوين الآتية عنوان خاص (Private) لا يُوجَّه عبر الإنترنت؟", en: "Which of these is a Private address never routed across the internet?" }
+    options:
+      - { ar: "172.16.4.9", en: "172.16.4.9" }
+      - { ar: "8.8.8.8", en: "8.8.8.8" }
+      - { ar: "1.1.1.1", en: "1.1.1.1" }
+      - { ar: "93.184.216.34", en: "93.184.216.34" }
+    correctIndex: 0
+    explanation:
+      ar: "المدى 172.16.0.0/12 من العناوين الخاصة وفق RFC 1918 و172.16.4.9 داخله. أما 8.8.8.8 و1.1.1.1 فعنوانا خادمَي DNS عامين، و93.184.216.34 عنوان خادم ويب — الثلاثة كلها قابلة للتوجيه عبر الإنترنت."
+      en: "The 172.16.0.0/12 block is private per RFC 1918 and 172.16.4.9 falls inside it. 8.8.8.8 and 1.1.1.1 are public DNS resolvers and 93.184.216.34 a web server — all three are routable across the internet."
+  - id: nat-q2
+    kind: mcq
+    prompt: { ar: "ماذا يفعل الموجِّه حين تخرج حزمة من جهاز داخلي إلى الإنترنت؟", en: "What does the router do when a packet leaves an internal device for the internet?" }
+    options:
+      - { ar: "يستبدل المصدر الخاص بعنوانه العام ومنفذ جديد ويسجل المقابلة", en: "Swaps the private source for its public address plus a new port and records the pairing" }
+      - { ar: "يحذف الحزمة لأن عنوانها غير صالح", en: "Drops the packet because its address is invalid" }
+      - { ar: "ينسخ العنوان الخاص إلى حقل الوجهة", en: "Copies the private address into the destination field" }
+      - { ar: "يطلب من مزود الخدمة عنوانًا جديدًا لكل حزمة", en: "Asks the ISP for a new address per packet" }
+    correctIndex: 0
+    explanation:
+      ar: "هذه هي الترجمة: src يُكتب من جديد — 192.168.1.10:51034 تصبح 203.0.113.7:40001 — والمقابلة تُقيَّد في جدول الترجمة. الحذف خطأ لأن العنوان الخاص سليم داخل الشبكة، ونسخه إلى dst يفسد التوجيه نحو الخادم، وعنوان لكل حزمة يهدم فكرة المشاركة."
+      en: "The translation itself: src is rewritten — 192.168.1.10:51034 becomes 203.0.113.7:40001 — and the pairing lands in the table. Dropping is wrong: the private address is valid inside; dst-copying misroutes; a per-packet address kills sharing."
+  - id: nat-q3
+    kind: mcq
+    prompt: { ar: "لماذا لا يستطيع أصدقاؤكم الوصول إلى خادم ألعاب في منزلكم دون إعداد إضافي؟", en: "Why can't your friends reach a game server at your home without extra setup?" }
+    options:
+      - { ar: "لأن الاتصالات الواردة غير المسجلة في جدول الترجمة تُحجب، فيلزم تمرير ثابت", en: "Because unsolicited inbound traffic has no table entry and is blocked — port forwarding is required" }
+      - { ar: "لأن سرعة الرفع في المنازل صفر دائمًا", en: "Because home upload speed is always zero" }
+      - { ar: "لأن خوادم الألعاب تعمل بنظام التشغيل نفسه فقط", en: "Because game servers run on only one operating system" }
+      - { ar: "لأن عنوان المنزل يشفَّر بالكامل خارج البلد", en: "Because your home address is fully encrypted abroad" }
+    correctIndex: 0
+    explanation:
+      ar: "جدول NAT يعرف المحادثات التي بدأت من الداخل فقط؛ الوارد بلا سطر يرتد عند البوابة والحل قاعدة تمرير ثابت. الرفع ليس صفرًا فالمنزل يرفع باستمرار، ونظام تشغيل الخادم لا يدخل في التوجيه، ولا تشفير هنا — العلة غياب السطر."
+      en: "The NAT table knows only conversations begun inside; rowless inbound packets bounce, and a port-forwarding rule is the fix. Upload is not zero; the server's OS is irrelevant to routing; nothing is encrypted — the ailment is the missing row."
+  - id: nat-q4
+    kind: ordering
+    prompt: { ar: "رتِّبوا رحلة حزمة من الحاسوب المحمول إلى خادم في الإنترنت وردِّها:", en: "Order the round trip of a packet from the laptop to an internet server and back:" }
+    items:
+      - { ar: "يرسل الحاسوب المحمول حزمة من 192.168.1.10:51034 إلى الخادم", en: "The laptop sends a packet from 192.168.1.10:51034 to the server" }
+      - { ar: "تعيد البوابة كتابة src إلى 203.0.113.7:40001 وتقيّد السطر الأول في الجدول", en: "The gateway rewrites src to 203.0.113.7:40001 and records the first table row" }
+      - { ar: "يصل الطلب إلى الخادم وهو يرى العنوان العام وحده", en: "The request reaches the server, which sees the public address alone" }
+      - { ar: "يعود الرد إلى البوابة على dst = 203.0.113.7:40001", en: "The reply returns to the gateway at dst = 203.0.113.7:40001" }
+      - { ar: "تجري المقابلة العكسية فيعود الرد إلى 192.168.1.10:51034", en: "The inverse lookup runs and the reply returns to 192.168.1.10:51034" }
+    explanation:
+      ar: "رحلة مزدوجة الاتجاه: خروج يُكتب فيه src ويقيَّد سطر الجدول، ورجوع يقرأ السطر نفسه بالعكس — dst = 40001 يعني الحاسوب المحمول دون غيره. هذه البنية تتكرر مع كل نقرة تقومون بها."
+      en: "A two-way trip: outbound rewrites src and records the table row; inbound reads the same row in reverse — dst = 40001 means the laptop and nothing else. The structure repeats with every click you make."
+  - id: nat-q5
+    kind: matching
+    prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
+    pairs:
+      - left: { ar: "Private IP", en: "Private IP" }
+        right: { ar: "عنوان داخلي من مدى RFC 1918 لا يراه الإنترنت", en: "An internal RFC 1918 address the internet never sees" }
+      - left: { ar: "Public IP", en: "Public IP" }
+        right: { ar: "عنوان فريد عالميًا يراه العالم الخارجي", en: "A globally unique address the outside world sees" }
+      - left: { ar: "PAT", en: "PAT" }
+        right: { ar: "تمييز الأجهزة المتشاركة بالعنوان نفسه بأرقام منافذ مختلفة", en: "Telling devices sharing one address apart by different port numbers" }
+      - left: { ar: "Translation Table", en: "Translation Table" }
+        right: { ar: "سجل البوابة الذي يقابل كل منفذ خارجي بجهاز داخلي", en: "The gateway's ledger pairing every external port with an internal device" }
+      - left: { ar: "Port Forwarding", en: "Port Forwarding" }
+        right: { ar: "قاعدة استقبال توجِّه حزمًا واردة إلى جهاز محدد", en: "A reception rule steering inbound packets to a chosen device" }
+    explanation:
+      ar: "مصطلحات NAT تصف الأدوار: هويّتان للعنوان (خاص وعام)، وتقنية المشاركة PAT بمنفذ فريد لكل محادثة، وجدول الترجمة الذي يقودها، وباب استقبال اختياري (التمرير الثابت)."
+      en: "NAT's terms map the roles: two address identities (private and public), the sharing technique PAT giving each conversation a unique port, the translation table driving it, and an optional reception door (port forwarding)."
+  - id: nat-q6
+    kind: mcq
+    prompt: { ar: "إطار مجمّد من جدول الترجمة المكتمل بسطوره الثلاثة: رد يعود من الخادم إلى dst = 203.0.113.7:40002 — على أي جهاز داخلي يهبط بعد المقابلة العكسية؟", en: "A frozen frame of the translation table with its three rows complete: a reply returns from the server to dst = 203.0.113.7:40002 — which internal device does it land on after the inverse lookup?" }
+    options:
+      - { ar: "الحاسوب المحمول 192.168.1.10:51034", en: "The laptop 192.168.1.10:51034" }
+      - { ar: "الهاتف 192.168.1.20:52880", en: "The phone 192.168.1.20:52880" }
+      - { ar: "جهاز الألعاب 192.168.1.30:49152", en: "The game console 192.168.1.30:49152" }
+      - { ar: "لا أحد — يرتد الرد عند البوابة", en: "No one — the reply bounces off the gateway" }
+    correctIndex: 1
+    explanation:
+      ar: "السطر الثاني في الجدول يقول 40002 → 192.168.1.20:52880 فهذا صاحب الرد. المنفذ 40001 يعني محادثة الحاسوب المحمول و40003 محادثة جهاز الألعاب، والارتداء لا يحدث إلا لحزمة بلا سطر أصلًا — و40002 له سطر."
+      en: "Row two of the table reads 40002 → 192.168.1.20:52880 — that is the owner. Port 40001 means the laptop's conversation and 40003 the console's; bouncing only happens to a packet with no row at all — 40002 has one."
+  - id: nat-q7
+    kind: mcq
+    prompt: { ar: "إطار مجمّد لحزمة الحاسوب المحمول واقفة عند البوابة: في رأسها src = 192.168.1.10:51034 و dst = 93.184.216.34:443. أي حقول تعيد NAT كتابتها عند العبور؟", en: "A frozen frame of the laptop's packet standing at the gateway: its header reads src = 192.168.1.10:51034 and dst = 93.184.216.34:443. Which fields does NAT rewrite at the crossing?" }
+    options:
+      - { ar: "src وحده — يصبح 203.0.113.7:40001 ويبقى dst كما هو", en: "src alone — it becomes 203.0.113.7:40001 while dst stays as is" }
+      - { ar: "dst وحده — لأن العنوان الخاص يجب أن يبقى سرًا", en: "dst alone — the private address must stay secret" }
+      - { ar: "الحقلان معًا — الرأس كله يُعاد كتابته", en: "Both fields — the whole header is rewritten" }
+      - { ar: "لا حقول — يُضاف رأس جديد فوق الرأس القديم", en: "No fields — a new header is stacked over the old one" }
+    correctIndex: 0
+    explanation:
+      ar: "عند الخروج تعيد NAT كتابة src فقط: 192.168.1.10:51034 → 203.0.113.7:40001. dst عنوان الخادم لا يُمس وإلا ضاعت الحزمة عن طريقها، ولا يُضاف رأس جديد — الكتابة تجري في الرأس نفسه، والسرية ليست وظيفة NAT أصلًا."
+      en: "Outbound, NAT rewrites src alone: 192.168.1.10:51034 → 203.0.113.7:40001. The server's dst must not be touched or the packet loses its way; no new header is stacked — and secrecy was never NAT's job."
+  - id: nat-q8
+    kind: mcq
+    prompt: { ar: "لو كانت NAT ترجم العناوين دون المنافذ — بلا PAT — لماذا كان هذا غير مكتمل لثلاثة أجهزة تتشارك العنوان العام نفسه؟", en: "If NAT translated addresses without ports — no PAT — why would that be incomplete for three devices sharing one public address?" }
+    options:
+      - { ar: "لأن كل الردود تعود إلى 203.0.113.7 نفسها، وبلا منفذ يميّزها لا يعرف الموجِّه أي جهاز داخلي يملك كل رد", en: "Because every reply returns to the same 203.0.113.7, and with no distinguishing port the router cannot tell which internal device owns each reply" }
+      - { ar: "لأن العناوين الخاصة مشفّرة والموجِّه لا يفك التشفير", en: "Because private addresses are encrypted and the router cannot decrypt them" }
+      - { ar: "لأن الموجِّه يحتاج عنوانًا عامًا إضافيًا لكل جهاز", en: "Because the router needs an extra public address per device" }
+      - { ar: "لأن جدول الترجمة يمتلئ بسرعة ولا يقبل السطر الرابع", en: "Because the translation table fills quickly and refuses a fourth row" }
+    correctIndex: 0
+    explanation:
+      ar: "اتجاه العودة ينهار: ثلاث محادثات نشطة تظهر كلها على هيئة 203.0.113.7، والرد لا يحمل ما يميز صاحبه. لا تشفير هنا أصلًا، والمشاركة بعنوان واحد هي الغاية وتحققها المنافذ 40001 و40002 و40003، والجدول ليس هو العلة."
+      en: "The return path collapses: three live conversations all appear as 203.0.113.7, the reply carrying nothing that names its owner. No encryption is involved; one address is the goal, achieved by ports 40001/40002/40003."
+  - id: nat-q9
+    kind: mcq
+    prompt: { ar: "يرد على محادثة جهاز الألعاب ردٌ من الإنترنت — بأي آلية تعيّن البوابة وجهته الداخلية؟", en: "A reply to the game console's conversation arrives from the internet — by what mechanism does the gateway pick its internal destination?" }
+    options:
+      - { ar: "يقرأ منفذ dst في الرأس الوارد (40003) ويبحثه في جدول الترجمة: السطر المقابل يقول 40003 → 192.168.1.30:49152", en: "It reads the dst port of the incoming header (40003) and looks it up in the translation table: the matching row says 40003 → 192.168.1.30:49152" }
+      - { ar: "يوزع الرد على الأجهزة الثلاثة كلها فيستلمه أقربها", en: "It hands the reply to all three devices and the nearest one keeps it" }
+      - { ar: "يسأل الخادم الخارجي عن الجهاز الذي بدأ المحادثة", en: "It asks the outside server which device started the conversation" }
+      - { ar: "يطابق عنوان dst مع عناوين الأجهزة الداخلية الثلاثة", en: "It matches the dst address against the three internal addresses" }
+    correctIndex: 0
+    explanation:
+      ar: "المنفذ الخارجي في dst هو مفتاح المقابلة العكسية، وهي تجري داخل الموجِّه وحده. العنوان 203.0.113.7 مشترك فلا يفصل بين الأجهزة، وتوزيع الرد على الجميع خطر لا آلية، والخادم لا يعرف عن الداخل شيئًا لأنه لم ير قط سوى العنوان العام."
+      en: "The external port in dst is the inverse lookup's key, run inside the router alone. The shared 203.0.113.7 separates nothing; fanning the reply to everyone is a hazard; the server knows nothing of the inside."

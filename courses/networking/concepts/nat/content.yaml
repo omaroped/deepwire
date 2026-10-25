@@ -70,45 +70,62 @@ steps:
   ar:
     - id: one
       title: عنوان عام واحد فقط
-      narration: "المنزل أمامكم: أجهزة كثيرة تشتاق إلى الإنترنت — حاسوب وهاتف وتلفاز ذكي — لكن مزود الخدمة منح الموجِّه عنوانًا عامًا واحدًا فقط. لاحظوا بطاقة العنوان الوحيدة المعلقة عند البوابة."
+      narration: "ثلاثة أجهزة في البيت تطلب الإنترنت في اللحظة نفسها — الحاسوب المحمول والهاتف وجهاز الألعاب — لكن مزود الخدمة منح البوابة عنوانًا عامًا واحدًا فقط: 203.0.113.7. كل ما يعبر إلى العالم الخارجي سيحمل هذه الهوية وحدها، فيلزم حيلة ذكية تفرِّق بين الثلاثة."
       duration: 10
     - id: inside
       title: الداخل كله خاص
-      narration: خلف الجدران تأخذ الأجهزة عناوين خاصة تبدأ بـ 192.168 — انظروا كيف تختفي هذه العناوين تمامًا عند البوابة. العالم الخارجي لا يرى منها شيئًا؛ ما يعبر إلى الخارج هو هوية الموجِّه وحده.
+      narration: "خلف الجدران تأخذ الأجهزة عناوين خاصة من مدى 192.168.0.0/16 لا يُوجَّه عبر الإنترنت. وكل حزمة صادرة تحمل هوية كاملة: ip ومنفذ src — الحاسوب المحمول 192.168.1.10 بمنفذ 51034، والهاتف 192.168.1.20 بمنفذ 52880، وجهاز الألعاب 192.168.1.30 بمنفذ 49152. العالم الخارجي لن يرى شيئًا من هذا كله."
       duration: 11
     - id: translate
       title: لحظة الترجمة
-      narration: "حزمة من الحاسوب تبلغ البوابة الآن: يُحجب عنوان المصدر 192.168.1.10 وتُكتب فوقه هوية الموجِّه العامة مع منفذ جديد رقمه 40001. وفي اللحظة نفسها يقيد الجدول المقابلة: المنفذ 40001 يعني محادثة الحاسوب."
-      duration: 13
+      narration: "حزمة الحاسوب المحمول تبلغ البوابة فيُعاد كتابة الرأس حقلًا حقلًا: src يتغير من 192.168.1.10:51034 إلى 203.0.113.7:40001، وdst يبقى عنوان الخادم كما هو. وفي اللحظة نفسها يكتب جدول الترجمة سطره الأول: 40001 → 192.168.1.10:51034، ثم تضيف حزمة الهاتف السطر الثاني بمنفذ 40002، وحزمة جهاز الألعاب الثالث بمنفذ 40003 — ثلاثة أجهزة خلف عنوان واحد، والمنافذ هي التي تفرّق بينها: هذا هو PAT."
+      duration: 12
     - id: return
       title: الرد يجد صاحبه
-      narration: "الرد عاد من الإنترنت إلى المنفذ 40001. يفتح الموجِّه جدول الترجمة، يجد المقابلة، ويعكس العملية: تعبر الحزمة إلى الداخل وهي تحمل عنوان الحاسوب الأصلي من جديد. أربعة أجهزة طلبت في آنٍ واحد، وكل رد وصل إلى صاحبه دون خطأ."
+      narration: "الرد عاد من الخادم حاملًا dst = 203.0.113.7:40002 — فأي جهاز من الثلاثة يخص؟ العنوان وحده لا يجيب، فالثلاثة يتشاركونه. يفتح الموجِّه جدوله ويطبق المقابلة العكسية: السطر الثاني يقول 40002 → 192.168.1.20:52880، فيُعاد كتابة dst إلى هوية الهاتف الخاصة وتعبر الحزمة إلى الداخل صاحبةً مكانها. المنفذ هو الفيصل."
       duration: 12
     - id: walls
       title: بوابة لا تُفتح من الخارج
-      narration: "حزمة غريبة تصل من الإنترنت دون أن يطلبها أحد — لا وجود لها في الجدول، فترتد عند البوابة. هذه سمة NAT المزدوجة: حماية تلقائية من جهة، وحاجز يعني أن استضافة خدمة منزلية تحتاج قاعدة تمرير ثابت تكتبونها بأيديكم."
-      duration: 13
+      narration: "حزمة غريبة تصل من الإنترنت سائلةً عن منفذ 40007 — لا سطر لها في جدول الترجمة، فلا مقابلة عكسية تسمّي صاحبها، وترتد عند البوابة. هذه طبيعة NAT المزدوجة: ما لم تبدأ محادثته من الداخل لا يعبر — حماية تلقائية من جهة، وحاجز يعني أن استضافة خدمة في منزلكم تحتاج قاعدة تمرير ثابت Port Forwarding تكتبونها بأيديكم."
+      duration: 12
   en:
     - id: one
       title: Only one public address
-      narration: "Here is the home: many devices eager for the internet — a computer, a phone, a smart TV — yet the ISP granted the router a single public address. Note the lone address card hanging at the gateway."
+      narration: "Three devices at home ask for the internet at the same instant — the laptop, the phone, the game console — yet the ISP granted the gateway a single public address: 203.0.113.7. Everything crossing to the outside will carry that one identity, so a clever trick is needed to tell the three apart."
       duration: 10
     - id: inside
       title: Inside, everything is private
-      narration: Behind the walls the devices hold private addresses starting with 192.168 — watch how these addresses vanish entirely at the gateway. The outside world sees none of them; what crosses outward is the router's identity alone.
+      narration: "Behind the walls the devices take private addresses from the 192.168.0.0/16 block, never routed across the internet. Every outbound packet carries a full identity: an ip plus a src port — the laptop 192.168.1.10 on port 51034, the phone 192.168.1.20 on port 52880, the console 192.168.1.30 on port 49152. The outside world sees none of this."
       duration: 11
     - id: translate
       title: The moment of translation
-      narration: "A packet from the computer reaches the gateway now: the source address 192.168.1.10 is masked, and the router's public identity with fresh port 40001 is written over it. In the same instant the table records the pairing: port 40001 means the computer's conversation."
-      duration: 13
+      narration: "The laptop's packet reaches the gateway and the header is rewritten field by field: src changes from 192.168.1.10:51034 to 203.0.113.7:40001, while dst keeps the server's address untouched. In the same instant the translation table writes its first row: 40001 → 192.168.1.10:51034; the phone's packet adds row two on port 40002 and the console's row three on port 40003 — three devices behind one address, told apart by ports: that is PAT."
+      duration: 12
     - id: return
       title: The reply finds its owner
-      narration: "The reply has come back from the internet to port 40001. The router opens the translation table, finds the pairing, and reverses the operation: the packet crosses inside carrying the computer's original address again. Four devices requested at once, and every reply reached its owner without error."
+      narration: "The reply returns from the server carrying dst = 203.0.113.7:40002 — which of the three owns it? The address alone cannot say, for all three share it. The router opens its table and applies the inverse lookup: row two reads 40002 → 192.168.1.20:52880 — dst is rewritten to the phone's private identity and the packet crosses inside to its rightful owner. The port is the disambiguator."
       duration: 12
     - id: walls
       title: A gate that won't open from outside
-      narration: "A strange packet arrives from the internet that nobody requested — it has no entry in the table, so it bounces off the gateway. That is NAT's double nature: automatic protection on one hand, and a barrier meaning a home-hosted service needs a port forwarding rule you write by hand."
-      duration: 13
+      narration: "A strange packet arrives from the internet asking for port 40007 — it has no row in the translation table, no inverse lookup to name an owner, so it bounces off the gateway. That is NAT's double nature: nothing crosses unless its conversation began inside — automatic protection on one hand, and a barrier meaning a home-hosted service needs a Port Forwarding rule you write by hand."
+      duration: 12
 loop:
-  ar: حزم صادرة تتبدل هويتها عند بوابة NAT ويسجلها جدول الترجمة، وردود عائدة توزَّع على أجهزة المنزل وفق سطور الجدول، والحزم الغريبة ترتد عند البوابة.
-  en: Outbound packets change identity at the NAT gateway while the translation table records them; returning replies fan out to the home's devices by table rows, and stranger packets bounce off the gate.
+  ar: "ثلاث حزم صادرة — من الحاسوب المحمول والهاتف وجهاز الألعاب — تعيد البوابة كتابة src حقولها إلى 203.0.113.7 بمنافذ 40001 و40002 و40003، ويتكوّن جدول الترجمة سطرًا فوق سطر؛ وردود عائدة يوزعها البحث العكسي وفق سطور الجدول على أجهزتها الصحيحة، والحزم بلا سطر ترتد عند البوابة."
+  en: "Three outbound packets — from the laptop, the phone and the console — have their src rewritten at the gateway to 203.0.113.7 on ports 40001, 40002 and 40003 while the translation table forms row upon row; returning replies are handed out by the inverse lookup, row by row, to their rightful devices, and packets with no row bounce off the gate."
+motionIdeas:
+  - id: nat-translate
+    ar: "الحزمة تعبر البوابة فيُستبدل حقل المصدر ويُضاء سطرها في جدول الترجمة"
+    en: "the packet crosses the gateway, its src field rewrites, and its table row lights"
+    steps: [2]
+  - id: chip-swap
+    ar: "رقعتا الترويسة قبل الترجمة وبعدها — الحقل الذي يتغير هو المصدر وحده"
+    en: "the header chips before and after the rewrite — src is the field that changes"
+    steps: []
+  - id: gateway-pulse
+    ar: "نبض البوابة عند لحظة الترجمة والرد"
+    en: "the gateway's pulse at the rewrite and the reply"
+    steps: []
+  - id: caption-beats
+    ar: "شرائح الشرح الثلاث تتبع نبضات الدورة الواحدة"
+    en: "the three caption beats ride the one clock"
+    steps: []

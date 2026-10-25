@@ -175,5 +175,13 @@ export const rbPid: BilingualConcept = {
   "loop": {
     "ar": "العربة تُطلق مرة واحدة في الدورة نحو خط الهدف: قفزة P تقتصد المسافة، منحدر I يمحو بقايا الخطأ، ومضة D تكبح التجاوز — المنحنى يلتقي الخط ويستقر مسطّحًا، ثم تُمسح الشريحة ويعود الانطلاق",
     "en": "One settle per cycle: the cart launches once toward the setpoint line — P's spike eats the distance, I's ramp wipes the leftover error, D's blip brakes the overshoot — the curve meets the line and lies flat, then the strip clears and the launch returns"
-  }
+  },
+  "motionIdeas": [
+    {
+      "id": "pid-settle",
+      "ar": "العربة تسير على سلسلة الزمن نحو العلم مع كشف الأثر وتوالُف شرائح P/I/D",
+      "en": "the cart rides the time cursor toward the flag while the trace reveals and the P/I/D bands act",
+      "steps": []
+    }
+  ]
 };

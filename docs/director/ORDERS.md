@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 17:48 Berlin — review: w2 rb-fsm loop 79944702 ACCEPTED
+
+**w2: ACCEPTED.** The pills and chips are 18 u and the arrows clear every text box. The law is in rb-fsm.test.mjs (in test:ci) and the token grep is clean. I opened AR b1: all five states and the event chip read clearly at 390. Next is still the shared loop shell, then the guided lane (ORDERS 17:25). The «انظر» fix from the previous entry is still open.
+
 ## 17:38 Berlin — review: w2 rb-see-think-act loop 9e2d3636 ACCEPTED (one word to fix)
 
 **w2: ACCEPTED.** All four loop labels went from 12 u to 18 u (12.7 px at 390). The law pins the source sizes and sits in rb-sta.test.mjs, which is already in test:ci. I opened the AR 390 PNG: the labels are clear of the ring and the caption.

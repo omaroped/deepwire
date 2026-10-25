@@ -8,7 +8,9 @@
    math: the arms draw from the poses module's metre poses
    through THIS file's own fitView derivations (one per phone
    box), the RL path rides the kit's pointAt, the timeline keeps
-   the desktop's milestones. Nothing authored under 12.5 u.
+   the desktop's milestones. Nothing authored under 16 u: the vt
+   stage scale lands 16 u at ≈12.7 px @360 / ≈13.9 px @390 — the
+   lead's 14:25Z per-file law (≥12 px at BOTH 360 AND 390).
    One importer: rb-ai-scene.tsx (useNarrowViewport(640)).
    ============================================================ */
 
@@ -30,14 +32,15 @@ const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 const INK2 = "var(--ink-2)";
 
-/* greedy wrap at 46 chars — the phone hint lane (y 48..90, ≤ 3 lines) */
+/* greedy wrap at 42 chars — at 16 u a 42-char line is ≈345 px,
+   inside the 390 lane with margins (the 16-u law) */
 const wrapLines = (s: string): string[] => {
-  if (s.length <= 46) return [s];
+  if (s.length <= 42) return [s];
   const out: string[] = [];
   let cur = "";
   for (const w of s.split(" ")) {
     const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 46 && cur) {
+    if (cand.length > 42 && cur) {
       out.push(cur);
       cur = w;
     } else {
@@ -57,7 +60,7 @@ function Hint({ text }: { text: string }) {
   return (
     <>
       {lines.map((ln, i) => (
-        <Lbl key={i} x={195} y={ys[i]} size={13.5} fill={INK2}>{ln}</Lbl>
+        <Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>
       ))}
     </>
   );
@@ -68,7 +71,7 @@ function NoteLines({ text, y }: { text: string; y: number }) {
   return (
     <>
       {lines.map((ln, i) => (
-        <Lbl key={i} x={195} y={y + i * 19} size={13} fill={INK2}>{ln}</Lbl>
+        <Lbl key={i} x={195} y={y + i * 21} size={16} fill={INK2}>{ln}</Lbl>
       ))}
     </>
   );
@@ -110,8 +113,8 @@ function MScripted({ labels: L }: { labels: RbAiLabels }) {
       {[70, 130, 190, 250, 310].map((x) => (
         <circle key={x} cx={x} cy={377} r={4.5} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.2} />
       ))}
-      <Lbl x={40} y={396} size={12.5} anchor="start" fill={INK2}>{L.beltLabel}</Lbl>
-      <Lbl x={350} y={396} size={12.5} anchor="end" fill={INK2}>{L.binLabel}</Lbl>
+      <Lbl x={40} y={396} size={16} anchor="start" fill={INK2}>{L.beltLabel}</Lbl>
+      <Lbl x={350} y={396} size={16} anchor="end" fill={INK2}>{L.binLabel}</Lbl>
 
       {/* the scripted story: three clean reps, then the fourth grabs
           air — the arm is VISIBLE mid-story at any shot moment */}
@@ -128,7 +131,7 @@ function MScripted({ labels: L }: { labels: RbAiLabels }) {
         <Cross x={pickX} y={pickY} size={18} color={DANGER} />
       </motion.g>
       <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 5.2, ...EASE }}>
-        <Chip x={195} y={430} label={L.brittleness} color={DANGER} fontSize={12.5} h={27} />
+        <Chip x={195} y={430} label={L.brittleness} color={DANGER} fontSize={16} h={28} />
       </motion.g>
       <NoteLines text={L.scriptNote} y={496} />
     </motion.g>
@@ -153,7 +156,7 @@ function MRl({ labels: L, stepT }: { labels: RbAiLabels; stepT: number }) {
   const tip = pointAt(path, pathT);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Chip x={195} y={122} label={L.simCard} color={CYAN} fontSize={12.5} h={26} />
+      <Chip x={195} y={122} label={L.simCard} color={CYAN} fontSize={16} h={28} />
       {/* failed attempts, crossed at their ends — each appears with
           its cross exactly when the drawn state increments */}
       {M_GHOST_PATHS.map((pts, i) =>
@@ -163,7 +166,7 @@ function MRl({ labels: L, stepT }: { labels: RbAiLabels; stepT: number }) {
               initial={{ opacity: 0 }} animate={{ opacity: 0.45 }} transition={{ duration: 0.25 }} />
             <motion.g initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.25, ...EASE }}
               style={{ transformOrigin: `${pts[pts.length - 1][0]}px ${pts[pts.length - 1][1]}px` }}>
-              <Cross x={pts[pts.length - 1][0]} y={pts[pts.length - 1][1]} size={14} color={DANGER} />
+              <Cross x={pts[pts.length - 1][0]} y={pts[pts.length - 1][1]} size={16} color={DANGER} />
             </motion.g>
           </g>
         ) : null,
@@ -188,9 +191,8 @@ function MRl({ labels: L, stepT }: { labels: RbAiLabels; stepT: number }) {
       <FlagGlyph x={350} y={218} />
 
       {/* the attempts panel — the counter IS the drawn state
-          (ORDERS 12:24: counter == attempts drawn, > 0 by the shot);
-          14.5 u keeps the rendered label ≥ 12 at the 390 scale */}
-      <Lbl x={36} y={396} size={14.5} anchor="start" fill={INK2}>{L.attemptsLabel}</Lbl>
+          (ORDERS 12:24: counter == attempts drawn, > 0 by the shot) */}
+      <Lbl x={36} y={396} size={16} anchor="start" fill={INK2}>{L.attemptsLabel}</Lbl>
       <Lbl x={354} y={398} size={17} weight={800} anchor="end" fill={GREEN}>{`${drawn}`}</Lbl>
       <NoteLines text={L.rlNote} y={440} />
     </motion.g>
@@ -212,12 +214,12 @@ function MSim2Real({ labels: L }: { labels: RbAiLabels }) {
       {/* SIM: the grid world + THE SAME ARM learning inside it */}
       <motion.g initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1, ...EASE }}>
         <rect x={16} y={126} width={170} height={220} rx={12} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
-        <Lbl x={101} y={150} size={14} weight={700} fill={CYAN}>{L.colSim}</Lbl>
+        <Lbl x={101} y={150} size={16} weight={700} fill={CYAN}>{L.colSim}</Lbl>
         <SimGrid x={56} y={162} cell={24} cols={3} rows={3} />
-        {/* the legend names the three conditions the cells draw
-            (light/shadow/friction — the caption's truth, ORDERS 12:24);
-            14 u keeps the rendered size ≥ 12 at the 390 scale */}
-        <Lbl x={101} y={250} size={14} fill={VIOLET}>{`${L.texLight} · ${L.texShadow} · ${L.texFriction}`}</Lbl>
+        {/* the legend moves BELOW the transfer (y 458, full stage
+            width): at 16 u the three conditions line is ≈205 px —
+            wider than the 170-u card it used to sit in (the 16-u
+            law; it still names exactly what the cells draw) */}
         <g opacity={0.85}>
           <ArmGlyph q={METAL_Q} links={ARM_LINKS} view={M_SIM_ARM_VIEW} lang={L.lang} />
         </g>
@@ -225,7 +227,7 @@ function MSim2Real({ labels: L }: { labels: RbAiLabels }) {
       {/* METAL: the real floor + the real arm at the module's waiting pose */}
       <motion.g initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1, ...EASE }}>
         <rect x={204} y={126} width={170} height={220} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={1.8} />
-        <Lbl x={289} y={150} size={14} weight={700} fill={AMBER}>{L.colReal}</Lbl>
+        <Lbl x={289} y={150} size={16} weight={700} fill={AMBER}>{L.colReal}</Lbl>
         <line x1={222} y1={330} x2={356} y2={330} stroke="var(--ink-3)" strokeWidth={2} />
         <ArmGlyph q={METAL_Q} links={ARM_LINKS} view={M_METAL_VIEW} lang={L.lang} />
       </motion.g>
@@ -235,7 +237,7 @@ function MSim2Real({ labels: L }: { labels: RbAiLabels }) {
       <motion.path d="M 101 350 C 150 405 240 405 289 350" fill="none" stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="5 6"
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.2, duration: 0.6, ease: "linear" }} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5, duration: 0.3 }}>
-        <Chip x={195} y={412} label={L.skillChip} color={VIOLET} fontSize={12.5} h={26} />
+        <Chip x={195} y={412} label={L.skillChip} color={VIOLET} fontSize={16} h={28} />
       </motion.g>
       <motion.g initial={{ opacity: 0, x: 101, y: 350 }} animate={{ opacity: [0, 1, 1], x: [101, 195, 289], y: [350, 392, 350] }}
         transition={{ x: { delay: 1.7, duration: 1.2, times: [0, 0.5, 1], ease: "linear" }, y: { delay: 1.7, duration: 1.2, times: [0, 0.5, 1], ease: "linear" }, opacity: { delay: 1.6, duration: 0.3, times: [0, 0.5, 1] } }}>
@@ -243,7 +245,12 @@ function MSim2Real({ labels: L }: { labels: RbAiLabels }) {
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.95, duration: 0.35 }}>
         <Aura x={289} y={350} r={14} color={GREEN} pulse={false} />
-        <Check x={316} y={352} size={15} color={GREEN} />
+        <Check x={316} y={352} size={16} color={GREEN} />
+      </motion.g>
+      {/* the sim-grid legend: light · shadow · friction (see the card
+          comment — moved here for the 16-u width) */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2, duration: 0.35 }}>
+        <Lbl x={195} y={458} size={16} fill={VIOLET}>{`${L.texLight} · ${L.texShadow} · ${L.texFriction}`}</Lbl>
       </motion.g>
       <NoteLines text={L.drNote} y={486} />
     </motion.g>
@@ -263,21 +270,21 @@ function MVla({ labels: L }: { labels: RbAiLabels }) {
       <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15, ...EASE }}
         style={{ transformOrigin: "195px 230px" }}>
         <rect x={105} y={172} width={180} height={116} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={2} />
-        <Lbl x={195} y={206} size={14} weight={700} fill={VIOLET}>{L.vlaModel}</Lbl>
-        <Chip x={195} y={248} label="VLA" color={VIOLET} fontSize={13} h={28} />
+        <Lbl x={195} y={206} size={16} weight={700} fill={VIOLET}>{L.vlaModel}</Lbl>
+        <Chip x={195} y={248} label="VLA" color={VIOLET} fontSize={16} h={28} />
       </motion.g>
 
       {/* image + language in, motion out (the kit arm at the module's pose) */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.45 }}>
         <EyeGlyph x={60} y={210} />
-        <Lbl x={60} y={244} size={12.5} fill={INK2}>{L.imageCap}</Lbl>
+        <Lbl x={60} y={244} size={16} fill={INK2}>{L.imageCap}</Lbl>
       </motion.g>
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, ...EASE }}>
-        <Chip x={118} y={318} label={L.command} color={AMBER} fontSize={12.5} h={28} />
+        <Chip x={118} y={318} label={L.command} color={AMBER} fontSize={16} h={28} />
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.45 }}>
         <ArmGlyph q={VLA_Q} links={ARM_LINKS} view={M_VLA_VIEW} lang={L.lang} />
-        <Lbl x={328} y={396} size={12.5} fill={INK2}>{L.motionCap}</Lbl>
+        <Lbl x={328} y={396} size={16} fill={INK2}>{L.motionCap}</Lbl>
       </motion.g>
 
       {/* the cup — the motion's TARGET, at the arm's reaching tip
@@ -330,17 +337,17 @@ function MToday({ labels: L }: { labels: RbAiLabels }) {
           transition={{ delay: 0.55 + i * 0.3, ...EASE }} style={{ transformOrigin: `70px ${150 + i * 72}px` }}>
           <circle cx={70} cy={150 + i * 72} r={12} fill="var(--card)" stroke={colors[i]} strokeWidth={2.2} />
           <circle cx={70} cy={150 + i * 72} r={4} fill={colors[i]} />
-          <Lbl x={94} y={145 + i * 72} size={14} weight={700} anchor="start" fill={colors[i]}>{tag}</Lbl>
-          <Lbl x={94} y={165 + i * 72} size={12.5} anchor="start" fill={INK2}>{caps[i]}</Lbl>
+          <Lbl x={94} y={145 + i * 72} size={16} weight={700} anchor="start" fill={colors[i]}>{tag}</Lbl>
+          <Lbl x={94} y={165 + i * 72} size={16} anchor="start" fill={INK2}>{caps[i]}</Lbl>
         </motion.g>
       ))}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.0, duration: 0.4 }}>
         <Aura x={70} y={430} r={17} color={ACC} pulse={false} peak={0.7} />
         <circle cx={70} cy={430} r={5.5} fill={ACC} />
-        <Chip x={195} y={430} label={L.todayLabel} color={ACC} fontSize={12.5} h={26} />
+        <Chip x={195} y={430} label={L.todayLabel} color={ACC} fontSize={16} h={28} />
       </motion.g>
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.4, ...EASE }}>
-        <Chip x={195} y={496} label={L.summaryChip} color={ACC} fontSize={12.5} />
+        <Chip x={195} y={496} label={L.summaryChip} color={ACC} fontSize={16} />
       </motion.g>
     </motion.g>
   );

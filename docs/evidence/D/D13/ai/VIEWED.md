@@ -29,3 +29,20 @@ rb-ai-s5-en-390-full.png — the timeline unchanged — matches caption: yes
 L9 gate: rb-ai-vt.json re-run with ALL checks (clip,overlap,occlusion,chrome,textsize,bidi) over --vp 390,360,1440 --lang ar,en --steps 1,2,3,4,5 → checked 30. clip 0 · overlap 0 · occlusion 0 · chrome 0; textsize 196 findings = the pre-existing sub-12 rendered class (hints/notes/chips at 390/360 + the shared DWG plate + the rb-kit joint badges) — the D18 pass-A debt class; bidi 16 = the rb-kit arm badges' Arabic-Indic digits (١/٢, jetbrainsMono, ltr) on the arm-bearing steps — rb-kit is shared, reported to the director.
 
 Refresh on the rebased dev (077f4d1: the lead's FAB leak fix 3c3cb3f + w3 ports in frame) — all 10 re-shot and re-opened: s2 counter 3 == the three crossed attempts, s3 filled grid + legend, s4 cup at the tip; the EN FAB badge now reads "BETA" (no بيتا). rb-ai-vt.json regenerated: checked 30 + concepts field, totals unchanged (clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 196 + bidi 16 = the pre-existing shared-badge class).
+
+## Round 3 — the vt textsize → 0 round (STOPS 15:43 + lead msgs 14:25Z: ai 144 → 0) — 10 after PNGs re-shot and all 10 opened one by one
+
+Same capture-flow fix as vision (pinned ?step=N, no play click — L23): every file is the pinned step's settled composition, full 390×844 viewport.
+
+rb-ai-s1-ar-390-after.png — s1 pinned: title + 3-line hint (1961 line clear of the title), خط الإنتاج / الصندوق labels at 16 u, the story's completed state (the fourth box off-spot + the empty-grab cross + "هشّة: أي تغيّر يوقفها" chip at 16 u, delay 5.2 s now IN frame), note — matches caption: yes
+rb-ai-s1-en-390-after.png — "the line"/"the bin", "brittle: any change stops it" chip, "the fourth box left the script…" note — matches caption: yes
+rb-ai-s2-ar-390-after.png — "داخل المحاكاة" chip, THREE failed attempts crossed on their trails, the reward cookies along the route, the flag, "محاولات" at 16 u + the counter ٣ (the one-clock drawn state, > 0), note — matches caption; the policy path itself is at its honest paused stepT=0 state (the dash draws exactly pathT — nothing drawn is false) — matches caption: yes
+rb-ai-s2-en-390-after.png — "inside simulation", trails + crosses + cookies, "attempts" + counter 3, note — matches caption: yes
+rb-ai-s3-ar-390-after.png — SIM card: filled 3×3 field (suns/blobs/hatches) + the SAME arm inside; METAL card: the arm on the floor; the transfer arc below the cards with "المهارة" chip (16 u); the legend "إضاءة · ظلال · احتكاك" at 16 u on the full-width row under the transfer (its new home — at 16 u the line is ≈205 px, wider than the 170-u card it sat in; it still names exactly what the cells draw); note — matches caption: yes
+rb-ai-s3-en-390-after.png — SIM/METAL, "the skill" chip, "light · shadow · friction" legend, note — matches caption: yes
+rb-ai-s4-ar-390-after.png — "نموذج واحد" + VLA chip (16 u), the eye + "صورة", "أحضر الكوب الأزرق" command chip (16 u), the arm with the blue cup AT the fk tip, "حركة", note — matches caption: yes
+rb-ai-s4-en-390-after.png — "one model"/VLA, "image", "bring the blue cup", the cup at the tip, "motion", note — matches caption: yes
+rb-ai-s5-ar-390-after.png — the vertical timeline: 1961/RL/sim2real/VLA tags at 16 u with their captions at 16 u (السيناريو الثابت / التدريب بالمكافأة / من المزيف إلى الحقيقي / عين ولسان ويد), "اليوم" chip, the wide summary chip (16 u, fits the stage with margins) — matches caption: yes
+rb-ai-s5-en-390-after.png — "The fixed script / Training by reward / From fake to real / Eye, tongue, hand" at 16 u, "today", "foundation models lead the big challenges" chip — matches caption: yes
+
+L9 gate: rb-ai-vt.json REGENERATED after the size raise — ALL checks over --vp 390,360,1440 --lang ar,en --steps 1-5 → checked 30, totals ALL 0: clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 (was 144) · bidi 0 (the lead's kit fixes hold). rb-ai.test.mjs section D tightened 12 → 16 u and passes. Loop mode also verified clean (--mode loop, 360+390, ar+en: all six totals 0).

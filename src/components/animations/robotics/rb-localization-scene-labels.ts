@@ -38,6 +38,19 @@ export interface RbLocalizationLabels {
   /** the mini error plot's title — the unit lives in the title lane (D4 law) */
   plotTitle: string;
   amclCaption: string;
+  /* ---- mobile composition (6-d, D18) — the 390×680 stacked band ----
+     The phone canvas has no side column, so the steps gain a stacked
+     band under the map (chip lane + panel); these keys belong to it. */
+  /** step 1 — the paragraph card under the map, "{n}" = the particle count */
+  mWhereBody: string;
+  /** step 3 — the measured-ranges lane: grid title + the beacon-number note */
+  mRangesTitle: string;
+  mRangeNote: string;
+  /** step 4 — the honest rows, "{e}" filled from the run at render */
+  mErrBefore: string;
+  mErrAfter: string;
+  /** "{r}" = fmtLen(0.1) — the row's value column carries the count */
+  mWithin10: string;
 }
 
 export const RB_LOCALIZATION_SCENE_LABELS: Record<"ar" | "en", RbLocalizationLabels> = {
@@ -57,6 +70,12 @@ export const RB_LOCALIZATION_SCENE_LABELS: Record<"ar" | "en", RbLocalizationLab
     s5Hint: "الحركة تُوسّع، والرصد يُضيّق — أربع دورات",
     plotTitle: "خطأ التقدير (م)",
     amclCaption: "في الواقع: عقدة AMCL في حزمة nav2 بنظام ROS",
+    mWhereBody: "سحابة من {n} فرضية موزّعة بالتساوي في الغرفة — قبل أيّ قياس كل الاحتمالات متساوية",
+    mRangesTitle: "المسافات المقاسة",
+    mRangeNote: "رقم كل بطاقة يطابق رقم المعلم نفسه على المخطط",
+    mErrBefore: "الخطأ قبل إعادة العينات",
+    mErrAfter: "الخطأ بعد إعادة العينات",
+    mWithin10: "فرضية ضمن {r} من التقدير",
   },
   en: {
     lang: "en",
@@ -74,5 +93,11 @@ export const RB_LOCALIZATION_SCENE_LABELS: Record<"ar" | "en", RbLocalizationLab
     s5Hint: "motion widens, sensing narrows — four cycles",
     plotTitle: "estimate error (m)",
     amclCaption: "in real life: AMCL in ROS's nav2 stack",
+    mWhereBody: "a cloud of {n} hypotheses spread evenly through the room — before any measurement they are all equally likely",
+    mRangesTitle: "measured ranges",
+    mRangeNote: "each card is numbered like its beacon on the map",
+    mErrBefore: "error before resampling",
+    mErrAfter: "error after resampling",
+    mWithin10: "hypotheses within {r} of the estimate",
   },
 };

@@ -1123,3 +1123,37 @@ Work Log:
 Stage Summary:
 - Verify all green: generator determinism, typecheck, scan-smil 0 findings (+law0), no-arabic-literals 23/23, rb-localization-filter (untouched), lint 0/0, gate-period/file-size/rb-ik-loop tests
 - For the parent: gate-motion-map needs --update-baseline (ambient/rb-localization +8 unmapped movers: animateTransform:2-4, animate:4, Timed#1-4 — claims impossible until the content declares motionIdeas); scan-typography shows 6 pre-existing NEW findings from concurrent 6-a scene files, none from 6-b
+
+---
+Task ID: 6-e
+Agent: tests sub-agent
+Task: pin the D6 drawn-truth laws as CI tests
+
+Work Log:
+- NEW tests/ci/rb-localization-loop.test.mjs (63 asserts, the rb-ik-loop pattern): L6 clock (DUR=32, 65 uniform keyTimes); ONE CLOCK (all 98 strings × 65 well-formed frames, index-aligned); L4 seam (values[0]==values[64] on all 98, R_ROT mod-360, pixel-exact A[j][0]==B[j][64] wrap, robot A[0]==ROBOT_B, KID/WRAP 400 ms + complementary OP masks)
+- DRAWN TRUTH with NO kit-map import: inverts the EMITTED ORIGIN/PXM (cross-checked against WALLS_S extents); all 18 keyed move frames ride the run's legs, each beat midpoint == the scenario's half-leg pose (≤ 0.007 m), heading == mid-heading, robot + cloud REST through sense (sensing weighs, never moves), resample+hold ends land ON each cycle's truth (≤ 0.0002 m), KID end == loopStart
+- CLOUD LAW (12 sampled keyTimes): hold < move in every non-kidnap cycle (0.362/0.368/0.293 vs 1.051/0.475/0.454 m), every hold ≤ 0.6 (worst 0.368), last hold 0.353; CAPTION LAW: all 4 windows ≥ 2.5 s (7.36–8 s); ROOM TRUTH: 4 walls, every landmark + wall endpoint maps back ≤ 0.0001 m; GEN DETERMINISM: generator exits 0, samples byte-identical (92853 bytes; committed bytes restored if ever diverged)
+- Measured finding (documented in the test, NOT pinned as a failure): reading the brief's "poseAfter half-leg" as poseAfter(tb, fwd/2, dth/2) lands 0.047–0.078 m OFF the run's legs — the mid-heading scheme is not path-additive; pinned the true half-travel pose poseAfter(tb, fwd/2, dth) == segment midpoint (the drawn robot is faithful to the run)
+- Scratch measurement files deleted; rb-ik-loop green (untouched), rb-localization-filter green, typecheck green; no commits/pushes
+
+Stage Summary:
+- tests/ci/rb-localization-loop.test.mjs: 63/63 green, exit 0 — the D6 loop laws pinned end-to-end (samples ↔ scenario ↔ generator)
+- For the parent: (1) adjudicate the "poseAfter half-leg" wording (Work Log above; the repo's own model supports the pinned reading); (2) neither rb-localization-filter nor this test is wired into test:ci yet — wire both when D6 closes; (3) 6-a's scene edits are landing concurrently — untouched by 6-e
+
+---
+Task ID: 6-d
+Agent: phone 390 sub-agent
+Task: author the 390×680 mobile composition for rb-localization
+
+Work Log:
+- NEW rb-localization-scene-mobile.tsx (400 L, file-size cap): the §5 story authored AT phone width per DIRECTOR §9 D18 + NOTES seed (stacked < 640 px, text ≥ 12 rendered, lanes). One importer; the rb-ik D4l pattern — the tick builders mirror the desktop scene's beat-for-beat (same staggers/windows) over a fixed subset, every number from buildGuidedRun/buildRepeatRun
+- MVIEW = fitView(room bounds, 390, 400, 16) → 40.68 px/m, walls x 32..358 / y 78..322 (pinned by eval, comment states the true constants); layout bands: title y30 (18u) · hint y56 (13u, above the top-wall hatches at 71) · map · chip lane y372 · panel 446..636 · DWG 642; five steps MStepWhere/Move/Sense/Resample/Repeat exactly like D4's MStep*
+- TICK SUBSET (stated in code): every mobile cloud draws i % 5 < 3 — exactly 120 of 200, POSITION-based (no weight/region favoured), SAME particles every step so move→sense→resample continuity reads; chips still report the filter's true count from G.uniform.length
+- Step specifics: 0 = room + 4 beacons + ghosted glyph + "?" chip on the true pose + count chip + mWhereBody Note; 1 = glide truth0→truth1 + kit trail, the desktop Note collapsed to a compact motionNote chip under the map + motionNoteBody Note; 2 = rays WITHOUT in-map labels (the desktop ray-midpoint lane crosses ticks/walls at 41 px/m) — the four MEASURED ranges live in a 2×2 panel chip grid OUTSIDE the room (ids ride arDigits in AR to match the kit beacon glyph, one digit system per label, R6); 3 = morph + ellipse + fixChip glow chip computed from G.errors.resampled/G.r60 + honest rows (mErrBefore/After, mWithin10 with {r}=fmtLen(0.1)); 4 = MiniErrorPlot full-width 358×140 under the map + cycles on stepT + ellipse shrink law verbatim + amclCaption chip
+- Labels: 6 new keys in rb-localization-scene-labels.ts (mWhereBody, mRangesTitle, mRangeNote, mErrBefore, mErrAfter, mWithin10) — AR first + EN mirror, templates {n}/{e}/{r} filled at render; scene edit = ONE branch: useNarrowViewport(640) hook + narrow Scene 390×680 with the five MSteps (desktop tree untouched)
+- Verify (all exit 0): typecheck · no-arabic-literals 23/23 · layout · scene-text · concept-of-path 23 green · lint 0/0; plus SSR smoke (throwaway, deleted): 10 renders (5 steps × ar/en ×2) deterministic, no NaN, all authored font sizes ≥ 12
+- For the parent: scan-file-size FAILS on main without my changes too (rb-kinematics-scene.tsx 415 > 400 — pre-existing, not my file); scan-typography 8 NEW pre-exist as well (6-a's files + the labels header/fixChip ٦٠٪ lines — my edit only shifted one line number); kit Landmark numeral is 9.5u on BOTH canvases (rb-kit primitive, not mine to resize) — D18 "text ≥ 12" needs a kit-level decision; no commits/pushes
+
+Stage Summary:
+- rb-localization renders the D4l stacked composition at 390×680 (narrow) and the rebuilt 960×540 room (desktop) from one labels tree; phone discipline held: zero Arabic literals in .tsx, q2 everywhere, determinism smoke-proven, lanes clear (hint above hatches, ranges outside the room, plot title in its own lane)
+- Open for the parent: (1) the two pre-existing gate failures above belong to sibling scope; (2) beacon numeral size vs D18 — kit change or accept; (3) range chips are info-only (no interactive elements in the scene, per brief)

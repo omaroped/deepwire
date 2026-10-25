@@ -342,7 +342,7 @@
       "titleEn": "Localization",
       "minutes": 7,
       "difficulty": 3,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 32
     },
     {
       "id": "rb-slam",

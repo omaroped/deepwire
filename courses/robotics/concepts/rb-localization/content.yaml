@@ -112,3 +112,13 @@ steps:
 loop:
   ar: "سحابة الجسيمات تعيش الدورة كاملة إلى الأبد: كل دورة تتحرك فتتبعثر، ومسافات المعلمات تزنها فتتقارب حول الروبوت، وكل دورة رابعة يُخطف الروبوت فتعيد السحابة الانتشار من الصفر"
   en: "The particle cloud lives the full cycle forever: each cycle motion scatters it, the landmark ranges weigh it until it converges on the robot, and every fourth cycle the robot is kidnapped and the cloud re-spreads from scratch"
+
+motionIdeas:
+  - id: filter-cycle
+    ar: "السحابة تتبعثر بالحركة، يزنها الرصد فتتقارب عند إعادة الاشتقاق — دورة ترشيح كاملة كل ثماني ثوانٍ، ويُختطف الروبوت في الرابعة فتعيد السحابة الانتشار"
+    en: "the cloud scatters with motion, sensing weighs it, resampling converges it — one full filter cycle every eight seconds, and the robot is kidnapped on the fourth so the cloud re-spreads"
+    steps: []
+  - id: cloud-morph
+    ar: "كل جسيم يطبّق الحركة نفسها مع ضجيجها الخاص، فعلامات الاعتقاد تنتقل إطارًا بإطار من الانتشار إلى التقارب"
+    en: "every particle applies the same motion with its own noise; the belief ticks travel from spread to convergence frame by frame"
+    steps: [2, 3, 4]

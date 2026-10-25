@@ -1,0 +1,399 @@
+"use client";
+
+/* ============================================================
+   Rb-localization scene — MOBILE composition (6-d, D18).
+   At 390 the 960×540 room shrank to ~330 px and every label
+   fell under the 12 px law. Authored AT the phone width
+   (viewBox 390×680, rendered ≈ 1:1 — author sizes ARE rendered
+   sizes, everything ≥ 12): the room fitted to a 390×400 stage
+   band (kit fitView, 16 px pad), the step's readouts stacked
+   BELOW the map (chip lane y ≈ 372 + panel 446..636) — the
+   rb-ik D4l stacked-card architecture: same kit, same scenario,
+   same beat-for-beat story, phone-shaped. One importer:
+   rb-localization-scene.tsx (useNarrowViewport(640)). The tick
+   builders mirror the desktop scene's over a fixed phone
+   subset; every number is the SCENARIO's real run.
+   ============================================================ */
+
+import { motion } from "framer-motion";
+import type { ReactNode } from "react";
+import { Lbl, Chip, Note } from "../shared";
+import type { RbLocalizationLabels } from "./rb-localization-scene-labels";
+import { MobileRobotGlyph, Room, Landmark, arDigits, fitView, fmtLen, q2, type View } from "./rb-kit";
+import { weightedEstimate } from "@/lib/localization/particle-filter";
+import { buildGuidedRun, buildRepeatRun, WALLS, LANDMARKS } from "@/lib/localization/scenario";
+import {
+  ACC, AMBER, CYAN, GREEN, VIOLET,
+  TickCloud, LandmarkPulse, BeliefEllipse, MiniErrorPlot,
+  fillTpl, fmtCount, clamp01, lerp, smooth,
+  type Tick, type PlotBox,
+} from "./rb-localization-scene-parts";
+import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+
+/* ---------- the ONE mobile world→screen map (R4) ----------
+   Same bounds as the desktop VIEW, fitted to 390×400 with a
+   16 px pad: pxPerM = 40.68, origin (32.28, 322.04) — the walls
+   land at x 32..358, y 78..322 and the hatches stay inside. */
+const MVIEW: View = fitView({ minX: -0.4, minY: -0.4, maxX: 8.4, maxY: 6.4 }, 390, 400, 16);
+
+/* ---------- the shared run (memoized inside scenario — one build) ----------
+   Mirrors of the desktop scene's module constants: one story, two
+   canvases — the numbers MUST stay identical (determinism law). */
+const G = buildGuidedRun();
+const R = buildRepeatRun();
+const N = G.uniform.length; /* 200 hypotheses */
+const HALF_UNIFORM = 1 / (2 * N);
+const SENSED_MAXW = Math.max(...G.sensed.map((p) => p.w));
+const CYC_MAXW = R.cycles.map((c) => Math.max(...c.sensed.map((p) => p.w)));
+const CYC_EST = R.cycles.map((c) => ({
+  before: weightedEstimate(c.before),
+  moved: weightedEstimate(c.moved),
+  after: c.est,
+}));
+const SPREAD0 = q2(Math.sqrt(G.est.sxx + G.est.syy)); /* the first fix's 1σ */
+const CYC = 0.25; /* each repeat cycle owns a quarter of the player clock */
+
+/* ---------- the phone tick subset ----------
+   The desktop draws all 200 hypotheses; at ≈ 41 px/m the full cloud reads
+   as mush, so every mobile cloud shows the fixed stride subset i % 5 < 3 —
+   exactly 120 of 200, POSITION-based (no weight or region favoured) and
+   the SAME particles at every step (move→sense→resample continuity).
+   Chips still report the filter's true count from G.uniform.length. */
+const PHONE_KEEP = (i: number): boolean => i % 5 < 3;
+const subTicks = (build: (i: number) => Tick): Tick[] => {
+  const out: Tick[] = [];
+  for (let i = 0; i < N; i++) if (PHONE_KEEP(i)) out.push(build(i));
+  return out;
+};
+
+/* ---------- tick-spec builders (mirrors of the desktop scene) ---------- */
+
+const BASE_OP = 0.6;
+const BASE_W = 1.4;
+/* the sensed weight as opacity + width (heavy glows, mismatch fades) */
+const senseOp = (norm: number): number => 0.16 + 0.84 * Math.pow(norm, 0.8);
+const senseW = (norm: number): number => 1 + 2.6 * norm;
+
+/* step 2 — uniform→moved, staggered by i%5 for an organic glide */
+const mMoveTicks = (stepT: number): Tick[] =>
+  subTicks((i) => {
+    const p = G.uniform[i];
+    const m = G.moved[i];
+    const t = smooth(clamp01((stepT - (i % 5) * 0.03) / 0.82));
+    return { x: q2(lerp(p.x, m.x, t)), y: q2(lerp(p.y, m.y, t)), th: q2(lerp(p.th, m.th, t)), op: BASE_OP, w: BASE_W };
+  });
+
+/* step 3 — the held cloud gains its sensed weights with the clock */
+const mSenseTicks = (stepT: number): Tick[] => {
+  const k = smooth(stepT);
+  return subTicks((i) => {
+    const p = G.sensed[i];
+    const norm = Math.min(1, p.w / SENSED_MAXW);
+    return { x: p.x, y: p.y, th: p.th, op: lerp(BASE_OP, senseOp(norm), k), w: lerp(BASE_W, senseW(norm), k) };
+  });
+};
+
+/* step 4 — sensed→resampled: heavy brighten, faint drop to 0 */
+const mResampleTicks = (stepT: number): Tick[] =>
+  subTicks((i) => {
+    const p = G.sensed[i];
+    const to = G.resampled[i];
+    const t = smooth(clamp01((stepT - (i % 5) * 0.015) / 0.85));
+    const norm = Math.min(1, p.w / SENSED_MAXW);
+    const surv = p.w >= HALF_UNIFORM;
+    return {
+      x: q2(lerp(p.x, to.x, t)), y: q2(lerp(p.y, to.y, t)), th: q2(lerp(p.th, to.th, t)),
+      op: lerp(senseOp(norm), surv ? 0.95 : 0, t), w: lerp(senseW(norm), surv ? 3.4 : 1, t),
+    };
+  });
+
+/* step 5 — one cycle's three sub-beats (move 0.4 · sense 0.3 · resample 0.3);
+   the move beat fades each slot in FROM the previous phase's end state so
+   the cycle seam stays continuous (the desktop cycleTicks law, subset-drawn) */
+const mCycleTicks = (k: number, u: number): Tick[] => {
+  const c = R.cycles[k];
+  const mt = clamp01(u / 0.4);
+  const st = smooth(clamp01((u - 0.4) / 0.3));
+  const rt = smooth(clamp01((u - 0.7) / 0.3));
+  const maxW = CYC_MAXW[k];
+  const prevSurv = (i: number): boolean =>
+    k === 0 ? G.sensed[i].w >= HALF_UNIFORM : R.cycles[k - 1].sensed[i].w >= HALF_UNIFORM;
+  return subTicks((i) => {
+    const p = c.before[i];
+    const mid = c.moved[i];
+    const to = c.after[i];
+    const norm = Math.min(1, c.sensed[i].w / maxW);
+    const surv = c.sensed[i].w >= HALF_UNIFORM;
+    const mti = smooth(clamp01((mt - (i % 5) * 0.02) / 0.9));
+    const moveOp = lerp(prevSurv(i) ? 0.95 : 0, 0.7 * (0.4 + 0.6 * mti), mti);
+    const moveW = lerp(prevSurv(i) ? 3.4 : 1, BASE_W, mti);
+    return {
+      x: q2(lerp(lerp(p.x, mid.x, mti), to.x, rt)), y: q2(lerp(lerp(p.y, mid.y, mti), to.y, rt)),
+      th: q2(lerp(lerp(p.th, mid.th, mti), to.th, rt)),
+      op: rt > 0 ? lerp(senseOp(norm), surv ? 0.95 : 0, rt) : lerp(moveOp, senseOp(norm), st),
+      w: rt > 0 ? lerp(senseW(norm), surv ? 3.4 : 1, rt) : lerp(moveW, senseW(norm), st),
+    };
+  });
+};
+
+/* ---------- trails (the kit glyph draws them) ---------- */
+
+const LEG_PTS = 12;
+/* step 2 — start → current; step 5 — the whole wandered path */
+const legTrail = (from: { x: number; y: number }, cur: { x: number; y: number }) =>
+  Array.from({ length: LEG_PTS }, (_, i) => {
+    const u = i / (LEG_PTS - 1);
+    return { x: q2(lerp(from.x, cur.x, u)), y: q2(lerp(from.y, cur.y, u)) };
+  });
+
+const repeatTrail = (k: number, mt: number) => {
+  const pts: Array<{ x: number; y: number }> = [];
+  for (let j = 0; j <= k; j++) {
+    const a = j === 0 ? G.truth1 : R.cycles[j - 1].truth;
+    const b = R.cycles[j].truth;
+    const end = j < k ? 1 : mt;
+    for (let s = 0; s < LEG_PTS; s++) {
+      const u = (s / (LEG_PTS - 1)) * end;
+      pts.push({ x: q2(lerp(a.x, b.x, u)), y: q2(lerp(a.y, b.y, u)) });
+    }
+  }
+  return pts;
+};
+
+/* ---------- the persistent room + the shared phone furniture ---------- */
+
+function MStageRoom() {
+  return (
+    <g>
+      <Room walls={WALLS} view={MVIEW} />
+      {LANDMARKS.map((lm) => (
+        <Landmark key={lm.id} id={lm.id} pos={lm} view={MVIEW} />
+      ))}
+    </g>
+  );
+}
+
+/* the hint lane: one 13 u line at y 56 — the top wall sits at y ≈ 78 and
+   its hatches reach y ≈ 71, so the lane stays clear of the room */
+function MHint({ text }: { text: string }) {
+  return <Lbl x={195} y={56} size={13} fill="var(--ink-2)">{text}</Lbl>;
+}
+
+/* the chip lane under the map (y 372 — below the hatches, above the band) */
+function MLaneChip({ label, color, glow = false, fontSize = 13, delay = 0.6 }: {
+  label: string; color: string; glow?: boolean; fontSize?: number; delay?: number;
+}) {
+  return (
+    <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, ...EASE }}>
+      <Chip x={195} y={372} label={label} color={color} fontSize={fontSize} h={30} glow={glow} />
+    </motion.g>
+  );
+}
+
+/* the stacked panel card (y 446..636 — clear of the DWG block at 642) */
+function MPanel({ children }: { children: ReactNode }) {
+  return (
+    <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
+      <rect x={16} y={446} width={358} height={190} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+      {children}
+    </motion.g>
+  );
+}
+
+/* a readout row: the label's box pinned at the LEFT edge (x 36 — Lbl keeps
+   the forced-LTR-era box), the value's RIGHT edge pinned at 354 — two fixed
+   columns in both languages, overlap impossible */
+function MReadout({ y, label, value, color }: { y: number; label: string; value: string; color?: string }) {
+  return (
+    <g>
+      <Lbl x={36} y={y} size={12.5} anchor="start" fill="var(--ink-3)">{label}</Lbl>
+      <Lbl x={354} y={y} size={13} weight={700} anchor="end" fill={color ?? "var(--ink)"}>{value}</Lbl>
+    </g>
+  );
+}
+
+/* ---------- step 1 — where am I? the belief is a cloud ---------- */
+
+export function MStepWhere({ labels: L }: { labels: RbLocalizationLabels }) {
+  const r0 = MVIEW.toScreen({ x: G.truth0.x, y: G.truth0.y });
+  return (
+    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <MHint text={L.s1Hint} />
+      <MStageRoom />
+      <TickCloud
+        view={MVIEW}
+        ticks={subTicks((i) => {
+          const p = G.uniform[i];
+          return { x: p.x, y: p.y, th: p.th, op: BASE_OP, w: BASE_W };
+        })}
+        delay={0.25}
+      />
+      {/* the TRUE pose — present but hidden behind the question */}
+      <g opacity={0.35}>
+        <MobileRobotGlyph pose={G.truth0} view={MVIEW} />
+      </g>
+      <motion.g
+        initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.55, ...EASE }}
+        style={{ transformOrigin: `${r0.x}px ${r0.y - 30}px` }}
+      >
+        <Chip x={r0.x} y={r0.y - 30} label={L.qChip} color={ACC} fontSize={16} h={30} glow />
+      </motion.g>
+      {/* the honest count — the filter's real 200, not the drawn subset */}
+      <MLaneChip label={fillTpl(L.hypChip, { n: fmtCount(N, L.lang) })} color={VIOLET} delay={0.85} />
+      {/* the paragraph card under the map (grow-aware exact-metric wrap) */}
+      <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, ...EASE }}>
+        <Note x={16} y={452} w={358} lines={[fillTpl(L.mWhereBody, { n: fmtCount(N, L.lang) })]} color={VIOLET} size={13} />
+      </motion.g>
+    </motion.g>
+  );
+}
+
+/* ---------- step 2 — move: the same leg + noise ---------- */
+
+export function MStepMove({ labels: L, stepT }: { labels: RbLocalizationLabels; stepT: number }) {
+  const t = smooth(stepT);
+  const pose = {
+    x: q2(lerp(G.truth0.x, G.truth1.x, t)),
+    y: q2(lerp(G.truth0.y, G.truth1.y, t)),
+    th: q2(lerp(G.truth0.th, G.truth1.th, t)),
+  };
+  return (
+    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <MHint text={L.s2Hint} />
+      <MStageRoom />
+      <TickCloud view={MVIEW} ticks={mMoveTicks(stepT)} delay={0.2} />
+      {/* the true robot glides truth0→truth1; the kit draws its trail */}
+      <MobileRobotGlyph pose={pose} view={MVIEW} trail={legTrail(G.truth0, pose)} />
+      {/* the desktop note collapsed to a compact chip line under the map */}
+      <MLaneChip label={L.motionNote} color={AMBER} fontSize={12.5} delay={0.45} />
+      <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, ...EASE }}>
+        <Note x={16} y={452} w={358} lines={[L.motionNoteBody]} color={AMBER} size={13} />
+      </motion.g>
+    </motion.g>
+  );
+}
+
+/* ---------- step 3 — sense: the landmarks vote ---------- */
+
+/* the 2×2 range-chip grid inside the panel: landmark id + measured range.
+   The id rides arDigits in AR so the chip points at the kit beacon glyph
+   (which is always Arabic-Indic); each label stays ONE digit system (R6). */
+const CELL_X = [108, 282];
+const CELL_Y = [524, 570];
+
+export function MStepSense({ labels: L, stepT }: { labels: RbLocalizationLabels; stepT: number }) {
+  const o = MVIEW.toScreen({ x: G.truth1.x, y: G.truth1.y });
+  return (
+    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <MHint text={L.s3Hint} />
+      <MStageRoom />
+      <TickCloud view={MVIEW} ticks={mSenseTicks(stepT)} delay={0.2} />
+      {/* the dashed rays carry NO in-map labels: at ≈ 41 px/m the desktop's
+          ray-midpoint lane would cross ticks and walls, so the four MEASURED
+          ranges live in the panel's chip grid — OUTSIDE the room (lanes) */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45, duration: 0.5 }}>
+        {LANDMARKS.map((lm) => {
+          const s = MVIEW.toScreen(lm);
+          return <line key={lm.id} x1={o.x} y1={o.y} x2={s.x} y2={s.y} stroke={AMBER} strokeWidth={1.4} strokeDasharray="4 4" opacity={0.8} />;
+        })}
+      </motion.g>
+      {LANDMARKS.map((lm, i) => (
+        <LandmarkPulse key={lm.id} view={MVIEW} pos={lm} delay={0.7 + i * 0.4} />
+      ))}
+      <MobileRobotGlyph pose={G.truth1} view={MVIEW} />
+      <MLaneChip label={L.senseChip} color={GREEN} glow delay={0.9} />
+      <MPanel>
+        <Lbl x={36} y={478} size={13} weight={700} anchor="start" fill={GREEN}>{L.mRangesTitle}</Lbl>
+        {LANDMARKS.map((lm, i) => {
+          const id = L.lang === "ar" ? arDigits(String(lm.id)) : String(lm.id);
+          return (
+            <Chip key={lm.id} x={CELL_X[i % 2]} y={CELL_Y[Math.floor(i / 2)]}
+              label={`${id} · ${fmtLen(G.ranges[i], L.lang)}`} color={AMBER} fontSize={12.5} h={30}
+            />
+          );
+        })}
+        <Lbl x={195} y={614} size={12} fill="var(--ink-3)">{L.mRangeNote}</Lbl>
+      </MPanel>
+    </motion.g>
+  );
+}
+
+/* ---------- step 4 — resample: the cloud converges ---------- */
+
+export function MStepResample({ labels: L, stepT }: { labels: RbLocalizationLabels; stepT: number }) {
+  const est = G.est;
+  const estS = MVIEW.toScreen({ x: est.x, y: est.y });
+  /* the honest readout: computed from the run, never hardcoded */
+  const chip = fillTpl(L.fixChip, { e: fmtLen(G.errors.resampled, L.lang), r: fmtLen(G.r60, L.lang) });
+  return (
+    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <MHint text={L.s4Hint} />
+      <MStageRoom />
+      <TickCloud view={MVIEW} ticks={mResampleTicks(stepT)} delay={0.2} />
+      {/* the kit covariance ellipse + the estimate dot (the belief's landing) */}
+      <BeliefEllipse view={MVIEW} cx={est.x} cy={est.y} sxx={est.sxx} syy={est.syy} sxy={est.sxy} />
+      <circle cx={estS.x} cy={estS.y} r={4} fill={VIOLET} className="dw-glow-robotics" />
+      <MobileRobotGlyph pose={G.truth1} view={MVIEW} />
+      <MLaneChip label={chip} color={GREEN} glow fontSize={12.5} delay={0.6} />
+      <MPanel>
+        <MReadout y={492} label={L.mErrBefore} value={fmtLen(G.errors.sensed, L.lang)} />
+        <MReadout y={530} label={L.mErrAfter} value={fmtLen(G.errors.resampled, L.lang)} color={GREEN} />
+        <MReadout y={568} label={fillTpl(L.mWithin10, { r: fmtLen(0.1, L.lang) })} value={fmtCount(G.within10, L.lang)} color={VIOLET} />
+      </MPanel>
+    </motion.g>
+  );
+}
+
+/* ---------- step 5 — repeat: four cycles, the error glides down ---------- */
+
+/* the full-width error plot stacked under the map (title lane at y 444) */
+const PLOT_BOX_M: PlotBox = { x: 16, y: 452, w: 358, h: 140 };
+
+export function MStepRepeat({ labels: L, stepT }: { labels: RbLocalizationLabels; stepT: number }) {
+  const k = Math.min(R.cycles.length - 1, Math.max(0, Math.floor(stepT / CYC)));
+  const u = clamp01((stepT - k * CYC) / CYC);
+  const c = R.cycles[k];
+  const mt = clamp01(u / 0.4);
+  const rt = smooth(clamp01((u - 0.7) / 0.3));
+
+  /* the true robot rides the leg; the trail accumulates the wander */
+  const prevTruth = k === 0 ? G.truth1 : R.cycles[k - 1].truth;
+  const pose = {
+    x: q2(lerp(prevTruth.x, c.truth.x, smooth(mt))),
+    y: q2(lerp(prevTruth.y, c.truth.y, smooth(mt))),
+    th: q2(lerp(prevTruth.th, c.truth.th, smooth(mt))),
+  };
+
+  /* the belief: inflates with motion, deflates with the resample */
+  const prevSpread = k === 0 ? SPREAD0 : R.cycles[k - 1].spreadAfter;
+  const spread = rt > 0 ? lerp(c.spreadBefore, c.spreadAfter, rt) : lerp(prevSpread, c.spreadBefore, smooth(mt));
+  const eb = CYC_EST[k].before;
+  const em = CYC_EST[k].moved;
+  const ex = q2(lerp(lerp(eb.x, em.x, smooth(mt)), CYC_EST[k].after.x, rt));
+  const ey = q2(lerp(lerp(eb.y, em.y, smooth(mt)), CYC_EST[k].after.y, rt));
+  const kk = spread / SPREAD0; /* covariance × k² ⇔ radii × k */
+  const estS = MVIEW.toScreen({ x: ex, y: ey });
+
+  /* the plot's highlighted point: the fix lands at the resample beat */
+  const idx = u < 0.7 ? 2 + k : 3 + k;
+
+  return (
+    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <MHint text={L.s5Hint} />
+      <MStageRoom />
+      <TickCloud view={MVIEW} ticks={mCycleTicks(k, u)} delay={0.2} />
+      <BeliefEllipse
+        view={MVIEW} cx={ex} cy={ey}
+        sxx={q2(G.est.sxx * kk * kk)} syy={q2(G.est.syy * kk * kk)} sxy={q2(G.est.sxy * kk * kk)}
+      />
+      <circle cx={estS.x} cy={estS.y} r={4} fill={VIOLET} className="dw-glow-robotics" />
+      <MobileRobotGlyph pose={pose} view={MVIEW} trail={repeatTrail(k, smooth(mt))} />
+      {/* the mini error plot: uniform → moved → first fix → 4 cycles */}
+      <MiniErrorPlot box={PLOT_BOX_M} title={L.plotTitle} vals={R.fullErrSeries} idx={idx} color={CYAN} />
+      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, ...EASE }}>
+        <Chip x={195} y={618} label={L.amclCaption} color={CYAN} fontSize={12.5} h={26} />
+      </motion.g>
+    </motion.g>
+  );
+}

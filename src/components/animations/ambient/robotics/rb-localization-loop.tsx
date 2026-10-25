@@ -109,7 +109,7 @@ export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
       {/* the KIDNAP cloud (under): the kidnap cycle's uniform re-spread
           → move → sense → resample, landing on the loop's first cloud
           (the seam pin). Invisible until the kidnap, gone at the wrap. */}
-      <g>
+      <g data-motion-map="cloud-b:filter-cycle+cloud-morph">
         <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.75;0.7625;0.9875;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
         {P_VALUES_KID.map((vals, i) => (
           <g key={`kb${i}`}>
@@ -122,7 +122,7 @@ export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
       {/* the belief cloud (over): `first` → 3 move-sense-resample cycles
           → (after the kidnap steals the stage) an invisible return to
           `first` so the wrap lands on the frame it started from. */}
-      <g>
+      <g data-motion-map="cloud-a:filter-cycle+cloud-morph">
         <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.75;0.7625;0.9875;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
         {P_VALUES.map((vals, i) => (
           <g key={`ka${i}`}>
@@ -135,7 +135,7 @@ export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
       {/* the post-kidnap robot — parks at loopStart (kidnapped robots
           relocalize while stationary; its pose IS the L4 wrap pose).
           Crossfades in over 400 ms at the kidnap, hands back before it. */}
-      <g>
+      <g data-motion-map="robot-b:filter-cycle">
         <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.75;0.7625;0.9875;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
         <g transform={`translate(${ROBOT_B.x} ${ROBOT_B.y}) rotate(${ROBOT_B.rot})`}>
           <RobotGlyph />
@@ -148,9 +148,9 @@ export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
       <g>
         <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.75;0.7625;0.9875;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
         <g>
-          <animateTransform attributeName="transform" type="translate" values={R_T} keyTimes={KT} dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
+          <animateTransform attributeName="transform" type="translate" values={R_T} keyTimes={KT} dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" data-motion-map="robot-a:filter-cycle" />
           <g>
-            <animateTransform attributeName="transform" type="rotate" values={R_ROT} keyTimes={KT} dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
+            <animateTransform attributeName="transform" type="rotate" values={R_ROT} keyTimes={KT} dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" data-motion-map="robot-a-heading:filter-cycle" />
             <RobotGlyph />
           </g>
         </g>

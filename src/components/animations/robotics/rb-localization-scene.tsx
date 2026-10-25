@@ -48,6 +48,8 @@ import {
 } from "./rb-localization-scene-parts";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { MStepWhere, MStepMove, MStepSense, MStepResample, MStepRepeat } from "./rb-localization-scene-mobile";
 
 /* ---------- the ONE shared run (seeded, memoized inside scenario) ---------- */
 
@@ -197,6 +199,24 @@ function repeatTrail(k: number, mt: number) {
 
 export function RbLocalizationScene({ step, stepT = 0, labels }: GuidedSceneProps<RbLocalizationLabels>) {
   const L = labels;
+  /* 6-d (D18): at phone widths the 960×540 room shrank to ~330 px and every
+     label fell under the 12 px law. The mobile composition is authored AT
+     the phone width (390×680, stacked band under the map — the rb-ik-scene
+     D4l pattern). The hook is SSR-safe: the first client render matches
+     the server's desktop tree. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <Scene title={L.title} dwg="DWG RBT-09 · LOCALIZATION" accentVar={ACC} w={390} h={680}>
+        <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
+        {step === 0 ? <MStepWhere labels={L} /> : null}
+        {step === 1 ? <MStepMove labels={L} stepT={stepT} /> : null}
+        {step === 2 ? <MStepSense labels={L} stepT={stepT} /> : null}
+        {step === 3 ? <MStepResample labels={L} stepT={stepT} /> : null}
+        {step === 4 ? <MStepRepeat labels={L} stepT={stepT} /> : null}
+      </Scene>
+    );
+  }
   const hints = [L.s1Hint, L.s2Hint, L.s3Hint, L.s4Hint, L.s5Hint];
   return (
     <Scene title={L.title} dwg="DWG RBT-09 · LOCALIZATION" accentVar={ACC}>

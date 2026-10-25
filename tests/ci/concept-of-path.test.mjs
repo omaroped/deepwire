@@ -141,7 +141,11 @@ ok("state estimate equals the canonical state math for the full catalog", () => 
   // D5 correction: Director's manifest regen 509a959 counted the new rb-kinematics
   // chain-of-rotations step (steps 5 → 6), guided states 2 langs × 6 steps × 5 ts = 60 not 50,
   // so the true full-catalog value is 6636 → 6646; motion-map ratchet verified not loosened (1422 known, 0 new))
-  assert(r.estimatedStates === 6646, `estimatedStates=${r.estimatedStates}`);
+  // D6: rb-localization rebuilt on the pure filter (room + 200-tick cloud + 5 re-authored steps,
+  // loop rebuilt 12s → 32s with 65-keyTimes 4-cycle kidnap clock + 390 composition) raised 6646 → 6806;
+  // motion-map ratchet TIGHTENED: 1422 → 1405 known, 0 new (5 movers claimed via declared
+  // motionIdeas filter-cycle/cloud-morph; the rest of the old scene's fades retired with the rewrite))
+  assert(r.estimatedStates === 6806, `estimatedStates=${r.estimatedStates}`);
 });
 
 /* ---------- 5. first-match-wins determinism ---------- */

@@ -23,8 +23,12 @@
  *      settling and lands ON the flag); the metrics re-derived by
  *      hand from the published series; pidStep's units + the
  *      documented D = 0 first tick + purity + the symplectic
- *      plantStep order; gainsAt ends exactly on CASE_PID with
- *      monotone Ki/Kd ramps; revealAt/tickIndex clocks.
+ *      plantStep order; u == p+i+d at EVERY step (bit-exact pre-
+ *      hydration, ≤ one q2 grid step on the published series); the
+ *      Kd = 0 overshoot law with explicit runs at identical Kp/Ki;
+ *      the settle-band tail law over RUN_PID's whole tail; gainsAt
+ *      ends exactly on CASE_PID with monotone Ki/Kd ramps;
+ *      revealAt/tickIndex clocks.
  *   B. LOOP TRUTH (rb-pid-loop-samples.ts): the CLOSED 24 s cycle
  *      — 28 keyTimes strictly increasing in [0,1]; the cart's
  *      screen mapping IS f2(BX + y·340) on the q2 grid; the seam
@@ -33,7 +37,8 @@
  *      rolls EXACTLY 9 revolutions: 3240.00° ≡ 0 mod 360, no roll
  *      across the snap — a placement, not motion); the error trace
  *      and the P/I/D bands re-derived from the plant's own run and
- *      contained inside their lanes; caption windows hold ≥ 2.5 s
+ *      contained inside their lanes; the ONE-plant law (all 28 KT
+ *      stops read the SAME RUN_PID sample); caption windows hold ≥ 2.5 s
  *      after Timed's 3 % fades; the DUR lockstep with the loop tsx
  *      (the manifest greps it) + the SMIL consumption greps.
  *   C. LABEL HYGIENE (rb-pid-scene-labels.ts + rb-pid-loop-texts.ts):
@@ -51,6 +56,10 @@
  *   - hand integrator vs module, ALL 401 samples × 3 cases: worst
  *     0.0050 m = exactly one q2 grid step (a wrong plant/controller
  *     form misses by O(0.1 m) — the 0.02 m law is 4× the floor);
+ *   - u == p+i+d on the PUBLISHED series: worst 0.01 (PI, PID; P
+ *     exact) = one q2 hydration step — bit-exact pre-hydration;
+ *   - loop Y_M vs RUN_PID.y per KT stop: 0 (the SAME sample);
+ *   - RUN_PID settle-band tail: worst |y−r| 0.01 vs band 0.02;
  *   - P-only tail vs the analytic 2/3 m equilibrium: 0.0033 m
  *     (the q2'd 0.67 vs 0.6667 — the ring has decayed by t = 20 s);
  *   - PID settleT / PI settleT = 7.30 / 15.25 = 0.479 (the doc's
@@ -199,6 +208,28 @@ law(`D brakes the swing: PID overshoot ${METRICS.pid.overshootPct} < PI overshoo
   METRICS.pid.overshootPct < METRICS.pi.overshootPct);
 law(`PID parks on the flag with no overshoot (documented): overshoot ${METRICS.pid.overshootPct} ≤ 2`,
   METRICS.pid.overshootPct <= 2);
+
+/* ---------- the Kd = 0 law: damping, not the case label, decides
+   the overshoot (CASE_PI IS Kd = 0 at Kp 2 / Ki 0.8) ---------- */
+law(`Kd = 0 IS the PI case: METRICS.pi.overshootPct = ${METRICS.pi.overshootPct} > 0`
+  + ` AND > METRICS.pid.overshootPct = ${METRICS.pid.overshootPct}`,
+  METRICS.pi.overshootPct > 0 && METRICS.pi.overshootPct > METRICS.pid.overshootPct);
+{
+  const kd0 = runCase({ kp: 2, ki: 0.8, kd: 0 });
+  const kd15 = runCase({ kp: 2, ki: 0.8, kd: 1.5 });
+  const m0 = metricsOf(kd0);
+  const m15 = metricsOf(kd15);
+  law(`an explicit Kd = 0 run (Kp 2 · Ki 0.8) overshoots the flag: ${m0.overshootPct} % > 0 (peak ${m0.peak} m)`,
+    m0.overshootPct > 0);
+  law(`Kd = 0 vs Kd = 1.5 at IDENTICAL Kp/Ki: overshoot ${m0.overshootPct} % > ${m15.overshootPct} % (adding D brakes the swing)`,
+    m0.overshootPct > m15.overshootPct);
+  let worst = 0;
+  for (let i = 0; i <= NSTEPS; i++) {
+    worst = Math.max(worst, Math.abs(kd0.y[i] - RUN_PI.y[i]), Math.abs(kd15.y[i] - RUN_PID.y[i]));
+  }
+  law(`the explicit Kd runs ARE the published ones, all 401 samples × 2 (worst Δ ${worst.toExponential(1)} — runCase is deterministic)`,
+    worst === 0);
+}
 law(`D halves-ish the settling: PID ${METRICS.pid.settleT} s ≤ 0.6 × PI ${METRICS.pi.settleT} s`
   + ` (ratio ${(METRICS.pid.settleT / METRICS.pi.settleT).toFixed(3)})`,
   METRICS.pid.settleT <= 0.6 * METRICS.pi.settleT);
@@ -237,6 +268,33 @@ for (const [name, run, m] of [["P", RUN_P, METRICS.p], ["PI", RUN_PI, METRICS.pi
 lawEq("metricsOf is deterministic on a fresh run: runCase(CASE_PID) → the same metrics",
   JSON.stringify(metricsOf(runCase(CASE_PID))), JSON.stringify(METRICS.pid));
 
+/* ---------- the settle-band law: the error sits inside the stated
+   band from the shown settle time on (RUN_PID; yFinal == SETPOINT
+   there, so metricsOf's |y − yFinal| tail and |y − SETPOINT| agree).
+   settleT is re-derived by hand the way metricsOf does: the last
+   band violation, then the NEXT sample's time. ---------- */
+{
+  const n = RUN_PID.y.length;
+  const yFinal = RUN_PID.y[n - 1];
+  let lastBad = -1;
+  for (let k = 0; k < n; k++) if (Math.abs(RUN_PID.y[k] - yFinal) > SETTLE_BAND * SETPOINT) lastBad = k;
+  const settleT = lastBad < 0 ? 0 : RUN_PID.t[Math.min(n - 1, lastBad + 1)];
+  lawEq(`RUN_PID settleT re-derived by hand the way metricsOf does: ${settleT} s`, settleT, METRICS.pid.settleT);
+  let nTail = 0;
+  let worstTail = 0;
+  for (let i = 0; i < n; i++) {
+    if (RUN_PID.t[i] >= settleT) {
+      nTail++;
+      worstTail = Math.max(worstTail, Math.abs(RUN_PID.y[i] - SETPOINT));
+    }
+  }
+  law(`the error settles within the stated band by the shown time: all ${nTail} samples at t ≥ ${settleT} s keep`
+    + ` |y − SETPOINT| ≤ ${SETTLE_BAND * SETPOINT} (worst ${worstTail.toFixed(4)})`,
+    worstTail <= SETTLE_BAND * SETPOINT);
+  law(`the shown settle time is TIGHT: the band is still violated at t = ${RUN_PID.t[lastBad]} s (y = ${RUN_PID.y[lastBad]}) just before it`,
+    lastBad >= 0 && Math.abs(RUN_PID.y[lastBad] - SETPOINT) > SETTLE_BAND * SETPOINT);
+}
+
 /* ---------- pidStep's units: the controller contract ---------- */
 {
   const o = pidStep(0, SETPOINT, CASE_PID, PID_STATE0, DT);
@@ -266,6 +324,38 @@ law("the published d series starts at exactly 0 in ALL three runs (the no-kick l
   RUN_P.d[0] === 0 && RUN_PI.d[0] === 0 && RUN_PID.d[0] === 0);
 law("the published e series starts at the full error (e[0] == 1) and PID ends settled (|e[400]| ≤ 0.01)",
   RUN_P.e[0] === 1 && RUN_PI.e[0] === 1 && RUN_PID.e[0] === 1 && Math.abs(RUN_PID.e[NSTEPS]) <= 0.01);
+
+/* ---------- the merged-command law: u == p + i + d at EVERY step.
+   The published series are q2-hydrated (the four terms round
+   INDEPENDENTLY), so on the 0.01 grid the identity holds to one
+   hydration step (measured worst 0.01 — P is exact, i ≡ d ≡ 0
+   there); pre-hydration it is BIT-EXACT, pinned below by replaying
+   the module's own pidStep/plantStep over the same 401 steps × 3
+   gain sets (the 1e-9 law lives there). ---------- */
+for (const [nm, r] of [["P", RUN_P], ["PI", RUN_PI], ["PID", RUN_PID]]) {
+  let worst = 0;
+  for (let i = 0; i < r.u.length; i++) worst = Math.max(worst, Math.abs(r.u[i] - (r.p[i] + r.i[i] + r.d[i])));
+  law(`u == p + i + d at EVERY one of the ${r.u.length} published samples of RUN_${nm}`
+    + ` (worst ${worst.toFixed(4)} ≤ 0.01 + 1e-9 float slack = one q2 hydration step)`,
+    worst <= 0.01 + 1e-9);
+}
+{
+  let worst = 0;
+  for (const g of [CASE_P, CASE_PI, CASE_PID]) {
+    const plant = { y: PLANT.y0, v: 0 };
+    let st = PID_STATE0;
+    for (let n = 0; n <= NSTEPS; n++) {
+      const out = pidStep(plant.y, SETPOINT, g, st, DT);
+      worst = Math.max(worst, Math.abs(out.u - (out.p + out.i + out.d)));
+      const nxt = plantStep(plant, out.u, DT);
+      plant.y = nxt.y;
+      plant.v = nxt.v;
+      st = out.next;
+    }
+  }
+  law(`the controller contract at FULL precision, every step × 3 gain sets: |u − (p + i + d)| ≤ 1e-9 (measured ${worst} — bit-exact)`,
+    worst <= 1e-9);
+}
 
 /* ---------- the step-4 clocks: gainsAt / revealAt / tickIndex ---------- */
 lawEq("gainsAt(0) is CASE_P exactly (phase 1 shows P alone)",
@@ -380,6 +470,27 @@ law("the step's snap stop places the cart at y = 0 (Y_M[SNAP_INDEX] == 0 — the
   Y_M[SNAP_INDEX] === 0);
 law("every published Y_M is finite and inside |y| ≤ 2·SETPOINT (stability on the drawn samples)",
   Y_M.every((y) => Number.isFinite(y) && Math.abs(y) <= 2 * SETPOINT));
+
+/* ---------- the ONE-plant law: the loop's metres ARE the scene's
+   run — every KT_LIST stop reads the SAME RUN_PID sample. The
+   documented mapping: stop i sits at sim time (KT_LIST[i] − SNAP_AT)
+   ·DUR on the 0.05 s grid; before the snap the circular window
+   carries the PREVIOUS lap's settled tail, at the snap the cart is
+   PLACED at y[0], after T_END the tail holds. ---------- */
+{
+  let worst = 0;
+  let exact = true;
+  for (let i = 0; i < N; i++) {
+    const simT = (KT_LIST[i] - SNAP_AT) * DUR;
+    const j = simT < 0 ? NSTEPS : simT === 0 ? 0 : Math.min(NSTEPS, Math.round(simT / DT));
+    worst = Math.max(worst, Math.abs(Y_M[i] - RUN_PID.y[j]));
+    exact = exact && Y_M[i] === RUN_PID.y[j];
+  }
+  law(`ONE plant, not two: all ${N} KT_LIST stops read the SAME RUN_PID sample (exact on the q2 grid, worst Δ ${worst.toExponential(1)} m)`,
+    exact);
+  law(`the loop-vs-scene series deviation stays under the q2 floor: worst ${worst.toFixed(5)} m ≤ 0.005 m`,
+    worst <= 0.005);
+}
 
 /* ---------- the screen mapping law ---------- */
 /* the stage constants as HARD numbers first (the mapping laws below

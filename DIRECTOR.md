@@ -497,7 +497,7 @@ Run `bun scripts/quiz-census.mjs` and write the before/after counts in REPORTS.m
 | D1e | **Drones out of robotics** (Omar's decision): rb-see-think-act, rb-pid, rb-actuators, robotics quizzes + no-drones test law; see ORDERS.md | before/after PNGs + empty grep | DONE |
 | D4 | **rb-ik** full rebuild per §5 (scene + loop + content + quiz) | all steps AR/EN 1440 + AR 390 + loop strip | DONE |
 | D5 | **rb-kinematics** angle convention + metres + FK chain step + loop | same | DONE |
-| D6 | **rb-localization** particle filter rebuild per §5 | same + convergence plot visible | DONE |
+| D6 | **rb-localization** particle filter rebuild per §5 | same + convergence plot visible | REOPENED (Director 03:2x: weak gaussian test) |
 | D7 | **rb-slam** occupancy-grid + drift + pose-graph loop closure per §5 | same | OPEN |
 | D8 | **rb-frames** | same | OPEN |
 | D9 | **rb-planning** (A\*) | same | OPEN |

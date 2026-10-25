@@ -68,7 +68,7 @@ questions:
     explanation: { ar: "اللون في هذا الدرس هوية: الكهرماني للعالم الواقف في زاوية الغرفة، ولون المادة للقاعدة المسافرة مع الروفر، والبنفسجي للكاميرا على ساريته، والسماوي للكرة التي لا تتحرك — الثابت في الزاوية إذن هو العالم.", en: "Colour is identity here: amber for the world fixed at the room corner, the robotics accent for the base travelling with the rover, violet for the camera on its mast, cyan for the ball that never moves — the corner fixture is the world frame." }
   - id: rb-frames-q7
     kind: mcq
-    prompt: { ar: "شريحتان جانب بعضهما بعد جولة قيادة: شريحة الروفر تقرأ P=(0.10, −0.05) m، وشريحة العالم تقرأ (0.60, 0.40) m كما هي منذ البداية — ماذا تغيّر؟", en: "Two chips side by side after a driving round: the rover's chip reads P=(0.10, −0.05) m, and the world chip still reads (0.60, 0.40) m as it has from the start — what changed?" }
+    prompt: { ar: "شريحتان جانب بعضهما بعد جولة قيادة: شريحة الروفر تقرأ P=(1.37, 0.38) m، وشريحة العالم تقرأ (2.90, 1.35) m كما هي منذ البداية — ماذا تغيّر؟", en: "Two chips side by side after a driving round: the rover's chip reads P=(1.37, 0.38) m, and the world chip still reads (2.90, 1.35) m as it has from the start — what changed?" }
     options:
       - { ar: "تحرّكت النقطة P في الغرفة", en: "The point P moved in the room" }
       - { ar: "تحرّك الروفر حاملًا إطار قاعدته معه — فتتبدل أرقام شريحته هو", en: "The rover moved, carrying its base frame along — so that chip's numbers changed" }
@@ -78,14 +78,14 @@ questions:
     explanation: { ar: "P ثابتة وشريحة العالم تشهد بذلك. القاعدة تعيش على متن الروفر: كل خطوة تُزيح منظومة محاورها وتُديرها فتُعاد قراءة P فيها — الأرقام تعيش في الإطار، والحقيقة تعيش في العالم.", en: "P is fixed and the world chip testifies to it. The base lives aboard the rover: every step shifts and turns its axis rig, so P is re-read in it — the numbers live in the frame, the truth lives in the world." }
   - id: rb-frames-q8
     kind: mcq
-    prompt: { ar: "الروفر متوقف عند (2.45, 0.85) m في العالم بميله 12.6°، وسارية الكاميرا عند (0.18, 0.10) m في إطار القاعدة مع دوران 12°، وتقرأ الكرة (0.42, 0.20) m في إطار الكاميرا. أين يستقر حاصل الضرب T_world_base · T_base_camera · T_camera_ball؟", en: "The rover is parked at (2.45, 0.85) m in the world with a heading of 12.6°, the camera mast's offset in the base frame is (0.18, 0.10) m with a 12° pan, and the ball reads (0.42, 0.20) m in the camera frame. Where does the chain T_world_base · T_base_camera · T_camera_ball land?" }
+    prompt: { ar: "الروفر متوقف عند (2.45, 0.85) m في العالم بميله 12.6°، وسارية الكاميرا عند (0.18, 0.10) m في إطار القاعدة مع دوران 12°، وتقرأ الكرة (0.42, 0.21) m في إطار الكاميرا. أين يستقر حاصل الضرب T_world_base · T_base_camera · T_camera_ball؟", en: "The rover is parked at (2.45, 0.85) m in the world with a heading of 12.6°, the camera mast's offset in the base frame is (0.18, 0.10) m with a 12° pan, and the ball reads (0.42, 0.21) m in the camera frame. Where does the chain T_world_base · T_base_camera · T_camera_ball land?" }
     options:
       - { ar: "(2.90, 1.35) m — التحويلات الثلاثة تُضرب على الطريق، والناتج يستقر على الكرة نفسها", en: "(2.90, 1.35) m — the three transforms multiplied along the way, and the product lands on the ball itself" }
-      - { ar: "(3.05, 1.15) m — مجموع مباشر للإزاحات الثلاث نسى كل دوران", en: "(3.05, 1.15) m — a direct sum of the three translations that ignored every rotation" }
+      - { ar: "(3.05, 1.16) m — مجموع مباشر للإزاحات الثلاث نسى كل دوران", en: "(3.05, 1.16) m — a direct sum of the three translations that ignored every rotation" }
       - { ar: "(2.60, 0.99) m — هذا وضع الكاميرا نفسها T_world_camera، توقف قبل الفرع الأخير", en: "(2.60, 0.99) m — that is the camera's own pose T_world_camera, one hop short" }
-      - { ar: "(0.42, 0.20) m — هذه قراءة الكرة في إطار الكاميرا لا في العالم", en: "(0.42, 0.20) m — that is the ball's readout in the camera frame, not in the world" }
+      - { ar: "(0.42, 0.21) m — هذه قراءة الكرة في إطار الكاميرا لا في العالم", en: "(0.42, 0.21) m — that is the ball's readout in the camera frame, not in the world" }
     correctIndex: 0
-    explanation: { ar: "نمشي الشجرة: من العالم إلى القاعدة إلى الكاميرا يُركّب فتقف الكاميرا عند (2.60, 0.99) m، ثم يحمل الفرع الأخير الكرة إلى (2.90, 1.35) m — السلسلة تُغلق على الكرة التي لم تتحرك. والمجموع المباشر (3.05, 1.15) نسى كل الدورانات، و(2.60, 0.99) يقف عند الكاميرا، و(0.42, 0.20) قراءة إطار الكاميرا.", en: "Walk the tree: world to base to camera composes to (2.60, 0.99) m, then the last hop carries the ball to (2.90, 1.35) m — the chain closes ON the ball, which never moved. The direct sum (3.05, 1.15) forgot every rotation; (2.60, 0.99) stops at the camera; (0.42, 0.20) is the camera-frame reading." }
+    explanation: { ar: "نمشي الشجرة: من العالم إلى القاعدة إلى الكاميرا يُركّب فتقف الكاميرا عند (2.60, 0.99) m، ثم يحمل الفرع الأخير الكرة إلى (2.90, 1.35) m — السلسلة تُغلق على الكرة التي لم تتحرك. والمجموع المباشر (3.05, 1.16) نسى كل الدورانات، و(2.60, 0.99) يقف عند الكاميرا، و(0.42, 0.21) قراءة إطار الكاميرا.", en: "Walk the tree: world to base to camera composes to (2.60, 0.99) m, then the last hop carries the ball to (2.90, 1.35) m — the chain closes ON the ball, which never moved. The direct sum (3.05, 1.16) forgot every rotation; (2.60, 0.99) stops at the camera; (0.42, 0.21) is the camera-frame reading." }
   - id: rb-frames-q9
     kind: mcq
     prompt: { ar: "صح أم خطأ: إدارة الكاميرا في مكانها تغيّر إحداثيات P في إطار العالم؟", en: "True or false: rotating the camera in place changes P's coordinates in the world frame?" }
@@ -101,8 +101,8 @@ questions:
     prompt: { ar: "في المشهد يُركَّب T_world_base · T_base_camera · T_camera_ball لحظة بلحظة وأثناء القيادة والدوران — ماذا تكون ترجمة الناتج؟", en: "The scene composes T_world_base · T_base_camera · T_camera_ball moment by moment, through the drive and the pan — what is the product's translation?" }
     options:
       - { ar: "(2.90, 1.35) m — موضع الكرة نفسها: السلسلة تُغلق عليها مهما سار الروفر", en: "(2.90, 1.35) m — the ball's own place: the chain closes on it however the rover drives" }
-      - { ar: "(0.42, 0.20) m — إزاحة الفرع الأخير وحدها", en: "(0.42, 0.20) m — the last hop's translation alone" }
+      - { ar: "(0.42, 0.21) m — إزاحة الفرع الأخير وحدها", en: "(0.42, 0.21) m — the last hop's translation alone" }
       - { ar: "تتغير مع كل خطوة يسيرها الروفر", en: "It changes with every step the rover takes" }
       - { ar: "موضع الكاميرا في العالم", en: "The camera's pose in the world" }
     correctIndex: 0
-    explanation: { ar: "الناتج هو T_world_ball وترجمته هي P الثابتة عند (2.90, 1.35) m مهما سار الروفر وأدار الكاميرا — ولهذا سُمّي باسم الكرة. أما (0.42, 0.20) فهي T_camera_ball وحدها، والقراءات التي تتبدل هي شريحتا القاعدة والكاميرا، لا الناتج.", en: "The product is T_world_ball and its translation is the fixed P at (2.90, 1.35) m however the rover drives and the camera pans — that is why it is named after the ball. The (0.42, 0.20) offset is T_camera_ball alone, and the readings that change are the base and camera chips, never the product." }
+    explanation: { ar: "الناتج هو T_world_ball وترجمته هي P الثابتة عند (2.90, 1.35) m مهما سار الروفر وأدار الكاميرا — ولهذا سُمّي باسم الكرة. أما (0.42, 0.21) فهي T_camera_ball وحدها، والقراءات التي تتبدل هي شريحتا القاعدة والكاميرا، لا الناتج.", en: "The product is T_world_ball and its translation is the fixed P at (2.90, 1.35) m however the rover drives and the camera pans — that is why it is named after the ball. The (0.42, 0.21) offset is T_camera_ball alone, and the readings that change are the base and camera chips, never the product." }

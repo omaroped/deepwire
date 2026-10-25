@@ -68,8 +68,11 @@
  *     0.0074 m ≤ 0.0121 (two independent q2 roundings); worldBall's
  *     translation vs P and expressIn(worldBall, P) both measured 0 at
  *     every sample (the floor stays the honest two-q2 0.0121);
- *   - pInCam/pInBase vs hand inverses of the PUBLISHED frames: worst
- *     0.0049 m (one q2 rounding, floor 0.0051);
+ *   - pInCam vs the hand inverse of the RAW composed worldCam (the
+ *     chain carries the composition unrounded; only published fields
+ *     quantize — ORDERS 08:19): worst 0.0050 m (one q2 rounding, floor
+ *     0.0051); pInBase vs the hand inverse of the PUBLISHED worldBase
+ *     (baseAt quantizes its own output): same floor;
  *   - screen truth: ROVER_PX worst 0.0000 px, CAM_PX worst 0.0048 px
  *     (floor 0.05 px);
  *   - riding-chip takeovers vs hand expressIn: worst 0.0000027 m; and
@@ -166,13 +169,11 @@ lawEq("DEG is the single deg↔rad boundary: 180/π", DEG, 180 / Math.PI);
 for (const d of [12, 15, 38, 55, 90]) {
   lawEq(`rad(${d}) == q2(d/DEG) — the hydration law starts at the authoring`, rad(d), q2(RAD(d)));
 }
-lawEq("FRAME_COLORS is the ONE frame code (R5): world amber · base robotics · tool red/green · camera violet",
+lawEq("FRAME_COLORS is the ONE frame code (R5): world amber · base robotics · camera violet — the legacy tool pair is PURGED (D8: every frame is a tree node)",
   JSON.stringify(FRAME_COLORS),
   JSON.stringify({
     world: "var(--net-amber)",
     base: "var(--mod-robotics)",
-    tool: "var(--danger)",
-    toolY: "var(--net-green)",
     camera: "var(--net-violet)",
   }));
 const kitView = makeView({ x: BX, y: BY }, PX_PER_M);
@@ -366,11 +367,14 @@ for (const [s, t] of CHAIN_SAMPLES) {
   worstCamChain = Math.max(worstCamChain, dC);
   law(`chain [step ${s} @ t=${t}]: worldCam == hand compose(worldBase, T_BASE_CAMERA + pan) within the q2 floor (worst ${dC.toFixed(5)})`,
     dC <= Q2_M + 1e-9);
-  const mine = handInv(ch.worldCam, P_WORLD);
+  const mine = handInv(cam, P_WORLD); /* the RAW hand compose — the chain
+    carries the composition unrounded and q2's only published fields
+    (ORDERS 08:19: the rounded intermediate moved the rest reading a
+    full hundredth); the hand mirror uses the same precision policy */
   const pc = pInCam(s, t);
   const dP = Math.max(Math.abs(mine.x - pc.x), Math.abs(mine.y - pc.y));
   worstInvChain = Math.max(worstInvChain, dP);
-  law(`chain [step ${s} @ t=${t}]: pInCam == hand inverse of the PUBLISHED worldCam at P within one q2 rounding (worst ${dP.toFixed(5)})`,
+  law(`chain [step ${s} @ t=${t}]: pInCam == hand inverse of the RAW composed worldCam at P within one q2 rounding (worst ${dP.toFixed(5)})`,
     dP <= Q2_READ);
 }
 law(`CHAIN recomposition worst axis over all 9 samples: cam ${worstCamChain.toFixed(5)}, `
@@ -760,8 +764,9 @@ law(`every AxisTriad identity in the rb-frames sources is a tree node: ${badIds.
   badIds.length === 0);
 
 /* the legacy tool frame appears NOWHERE: no identifier, no word,
-   no Arabic frame name (the shared rb-kit FRAME_COLORS keeps the
-   tool pair for the OTHER lessons — rb-frames names none of it) */
+   no Arabic frame name — and the shared rb-kit FRAME_COLORS no
+   longer carries the pair either (purged, D8: every frame a
+   lesson names is a node of the tree) */
 const FORBIDDEN = /T_BASE_TOOL|baseTool|worldTool|nTool|toolInWorld|TOOL_RED|\btool\b|الأداة/i;
 const badFiles = namingSrcs.filter(([, src]) => FORBIDDEN.test(src)).map(([p]) => p.split("/").pop());
 law(`the legacy tool frame appears NOWHERE in the rb-frames sources (no token, no identifier, no word, no «الأداة»): ${badFiles.length} offenders`,
@@ -771,6 +776,208 @@ law(`the legacy tool frame appears NOWHERE in the rb-frames sources (no token, n
    restated here so group D reads alone) */
 lawEq("the chaining equation IS the tree's chain: T_world_ball = T_world_base · T_base_camera · T_camera_ball",
   RB_FRAMES_SCENE_LABELS.en.chainEq, "T_world_base · T_base_camera · T_camera_ball = T_world_ball");
+
+/* ============================================================
+   E. PHONE 390 GEOMETRY + PROSE-NUMBER LAWS (ORDERS 08:30 / 08:48)
+
+   The 390 mobile layout is authored geometry, not a scaled desktop:
+   the frame-name lanes and the s4 captions are pure lane helpers
+   (mStageLanes / mRotateNote / mRotLabel in rb-frames-scene-mobile)
+   off DERIVED screen points. This group recomputes their EXACT boxes
+   from the SAME modules and pins:
+     - every frame-label + s4 caption bbox INSIDE the room's inner
+       rect with ≥ 4 px clearance past the 5 px wall stroke;
+     - no bbox intersects the rover chassis bbox (0.40 × 0.30 m
+       through MVIEW, rotated by the heading) across the swept drive
+       A→B (the label-vs-rover offset is constant along the drive, so
+       the endpoints bound it);
+     - no bbox crosses either sight line (base→P, camera→P) at either
+       drive end (segment-vs-box clip).
+   Text boxes use the documented width model: Arabic 0.52 u/char,
+   space 0.30 u/char, other 0.58 u/char at the authored font size,
+   ×1.05 for weight ≥ 600 (conservative for the shipped families —
+   it measured the ORIGINAL defects: the s4 EN caption box reached
+   x 385 past the 355.7 wall, the old camera lane hit the chassis).
+   And the PROSE-NUMBER law: every (x, y) m pair in the rb-frames
+   prose/labels sources must be a 2-dp value the poses module
+   actually computes (ORDERS 08:19: a hand-typed number must never
+   drift from the math again).
+   ============================================================ */
+
+const {
+  MVIEW, mStageLanes, mRotateNote, mRotLabel,
+} = await import("../../src/components/animations/robotics/rb-frames-scene-mobile.tsx");
+
+/* --- E1. the MVIEW derivation (D2b: fitView arithmetic, no hand placement) --- */
+const M_AREA_Y = 100;
+const M_AREA_H = 328; /* the phone band: y 100..428 of the 390×680 composition */
+const mfitRe = fitView(WORLD_BOUNDS, 390, M_AREA_H, 12);
+law("MVIEW is fitView(WORLD_BOUNDS, 390, 328, 12) shifted into the band — the phone twin of the kit VIEW (D2b)",
+  MVIEW.pxPerM === mfitRe.pxPerM
+  && MVIEW.toScreen({ x: 0, y: 0 }).x === q2(mfitRe.origin.x + 0 * mfitRe.pxPerM)
+  && Math.abs(MVIEW.toScreen({ x: 0, y: 0 }).y - (mfitRe.origin.y + M_AREA_Y)) <= 0.01);
+
+/* --- E2. the arena's inner rect (the room through MVIEW, minus half
+   the 5 px wall stroke, minus the 4 px clearance) --- */
+const roomA = MVIEW.toScreen({ x: ROOM.x0, y: ROOM.y0 });
+const roomB = MVIEW.toScreen({ x: ROOM.x1, y: ROOM.y1 });
+const ARENA = {
+  x0: Math.min(roomA.x, roomB.x) + 6.5,
+  y0: Math.min(roomA.y, roomB.y) + 6.5,
+  x1: Math.max(roomA.x, roomB.x) - 6.5,
+  y1: Math.max(roomA.y, roomB.y) - 6.5,
+};
+lawEq("the 390 ARENA (room rect − 2.5 px wall half-stroke − 4 px clearance) is the derived rect (measured at writing time)",
+  JSON.stringify({
+    x0: f2(ARENA.x0), y0: f2(ARENA.y0), x1: f2(ARENA.x1), y1: f2(ARENA.y1),
+  }),
+  JSON.stringify({ x0: "40.81", y0: "190.16", x1: "349.18", y1: "346.77" }));
+
+/* --- E3. the rover chassis bbox model (0.40 × 0.30 m through MVIEW) --- */
+const roverBox = (base) => {
+  const c = MVIEW.toScreen(base);
+  const px = MVIEW.pxPerM;
+  const hl = (0.4 * px) / 2, hw = (0.3 * px) / 2;
+  const cos = Math.abs(Math.cos(base.th)), sin = Math.abs(Math.sin(base.th));
+  const hx = hl * cos + hw * sin, hy = hl * sin + hw * cos;
+  return { x0: c.x - hx, x1: c.x + hx, y0: c.y - hy, y1: c.y + hy };
+};
+const baseA = { x: PATH_A.x, y: PATH_A.y, th: HEADING };
+const baseB = { x: PATH_B.x, y: PATH_B.y, th: HEADING };
+const roverABox = roverBox(baseA);
+const roverBBox = roverBox(baseB);
+lawEq("the rover chassis bbox at the drive ends is the rotated 0.40×0.30 m rect (measured at writing time)",
+  JSON.stringify([roverABox, roverBBox].map((b) => ({ x0: f2(b.x0), x1: f2(b.x1), y0: f2(b.y0), y1: f2(b.y1) }))),
+  JSON.stringify([
+    { x0: "89.84", x1: "130.54", y0: "291.68", y1: "325.60" },
+    { x0: "232.67", x1: "273.37", y0: "260.43", y1: "294.35" },
+  ]));
+
+/* --- E4. the bbox model (the documented width estimate) --- */
+const lblW = (s, size, bold) => {
+  let w = 0;
+  for (const ch of s) {
+    const code = ch.codePointAt(0);
+    const ar = code >= 0x0600 && code <= 0x06ff;
+    w += (ar ? 0.52 : ch === " " ? 0.3 : 0.58) * size;
+  }
+  return bold ? w * 1.05 : w;
+};
+const textBox = (centre, s, size, bold, anchor) => {
+  const w = lblW(s, size, bold);
+  /* anchor is the LBL LOGICAL anchor: en "end" and ar "end" (Lbl flips
+     ar to physical start) BOTH put the box's reading-start (right)
+     edge at x — the box grows leftward; "middle" centres */
+  const x0 = anchor === "end" ? centre.x - w : anchor === "start" ? centre.x : centre.x - w / 2;
+  return { x0, x1: x0 + w, y0: centre.y - size / 2, y1: centre.y + size / 2 };
+};
+const insideRect = (b, r) => b.x0 >= r.x0 && b.x1 <= r.x1 && b.y0 >= r.y0 && b.y1 <= r.y1;
+const boxesHit = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+/** segment vs box (parametric clip; null = clear) */
+function segHitsBox(p, q, b) {
+  let t0 = 0, t1 = 1;
+  const dx = q.x - p.x, dy = q.y - p.y;
+  const clip = (pp, qq) => {
+    if (qq === 0) return pp >= 0;
+    const r = pp / qq;
+    if (qq < 0) { if (r > t1) return false; if (r > t0) t0 = r; }
+    else { if (r < t0) return false; if (r < t1) t1 = r; }
+    return true;
+  };
+  return [[-dx, p.x - b.x0], [dx, b.x1 - p.x], [-dy, p.y - b.y0], [dy, b.y1 - p.y]]
+    .every(([pp, qq]) => clip(pp, qq));
+}
+
+/* --- E5. the lane + caption law: both langs, both drive ends, s4 captions --- */
+const camWorldAt = (base, pan) => compose(base, { x: T_BASE_CAMERA.x, y: T_BASE_CAMERA.y, th: pan });
+let worstLaneClear = Infinity;
+for (const lang of ["ar", "en"]) {
+  const lab = RB_FRAMES_SCENE_LABELS[lang];
+  for (const [name, base] of [["A", baseA], ["B", baseB]]) {
+    const cam = camWorldAt(base, PAN_REST);
+    const baseS = MVIEW.toScreen(base);
+    const camS = MVIEW.toScreen(cam);
+    const pS = MVIEW.toScreen(P_WORLD);
+    const wS = MVIEW.toScreen({ x: 0, y: 0 });
+    const lanes = mStageLanes(baseS, camS, pS, wS);
+    const rb = name === "A" ? roverABox : roverBBox;
+    const items = [
+      ["world", lanes.world, lab.nWorld, 13.5, true, "middle"],
+      ["base", lanes.base, lab.nBase, 13.5, true, "middle"],
+      ["camera", lanes.cam, lab.nCamera, 13.5, true, "middle"],
+      ["P", lanes.p, lab.pName, 14, true, "middle"],
+    ];
+    for (const [k, c, s, sz, bd, an] of items) {
+      const b = textBox(c, s, sz, bd, an);
+      /* clearance margin into ARENA (how far inside, worst edge) */
+      const m = Math.min(b.x0 - ARENA.x0, ARENA.x1 - b.x1, b.y0 - ARENA.y0, ARENA.y1 - b.y1);
+      worstLaneClear = Math.min(worstLaneClear, m);
+      law(`${lang} ${k} @${name}: bbox inside the ARENA (clearance ${m.toFixed(1)} px)`, insideRect(b, ARENA));
+      law(`${lang} ${k} @${name}: bbox never intersects the rover chassis`, !boxesHit(b, rb));
+      for (const [ln, a, q] of [["base→P", baseS, pS], ["camera→P", camS, pS]]) {
+        law(`${lang} ${k} @${name}: bbox clear of the ${ln} sight line`, !segHitsBox(a, q, b));
+      }
+    }
+  }
+  /* the s4 captions (the stage parks at B on the rotate step) */
+  const cam = camWorldAt(baseB, PAN_REST);
+  const baseS = MVIEW.toScreen(baseB);
+  const camS = MVIEW.toScreen(cam);
+  const pS = MVIEW.toScreen(P_WORLD);
+  const rotS = `${lab.rotLabel} ${lang === "ar" ? "٥٥°" : "55°"}`;
+  const rotB = textBox(mRotLabel(camS), rotS, 13.5, true, "middle");
+  const noteB = textBox(mRotateNote(pS), lab.ballStatic, 13.5, false, "end");
+  for (const [k, b] of [["rotLabel", rotB], ["ballStatic", noteB]]) {
+    const m = Math.min(b.x0 - ARENA.x0, ARENA.x1 - b.x1, b.y0 - ARENA.y0, ARENA.y1 - b.y1);
+    worstLaneClear = Math.min(worstLaneClear, m);
+    law(`${lang} s4 ${k}: bbox inside the ARENA (clearance ${m.toFixed(1)} px)`, insideRect(b, ARENA));
+    law(`${lang} s4 ${k}: bbox never intersects the rover chassis`, !boxesHit(b, roverBBox));
+    for (const [ln, a, q] of [["base→P", baseS, pS], ["camera→P", camS, pS]]) {
+      law(`${lang} s4 ${k}: bbox clear of the ${ln} sight line`, !segHitsBox(a, q, b));
+    }
+  }
+}
+law(`worst lane clearance into the ARENA across both langs and all checked boxes: ${worstLaneClear.toFixed(1)} px (≥ 0 = inside)`,
+  worstLaneClear >= 0);
+
+/* --- E6. the PROSE-NUMBER law (ORDERS 08:19): every (x, y) m in the
+   rb-frames prose/labels is a value the poses module computes --- */
+const fmtPair = (p) => `${q2(p.x).toFixed(2)}, ${q2(p.y).toFixed(2)}`;
+const panRead = (pan) => expressIn(camWorldAt(baseB, pan), P_WORLD);
+const naiveSum = {
+  x: PATH_B.x + T_BASE_CAMERA.x + pInCam(0, 1).x,
+  y: PATH_B.y + T_BASE_CAMERA.y + pInCam(0, 1).y,
+};
+const VALID_PAIRS = new Set([
+  fmtPair(PATH_B), /* the parked rover (2.45, 0.85) */
+  fmtPair({ x: T_BASE_CAMERA.x, y: T_BASE_CAMERA.y }), /* the mast (0.18, 0.10) */
+  fmtPair(chainAt(0, 1).worldCam), /* the camera in the world (2.60, 0.99) */
+  fmtPair(pInCam(0, 1)), /* the rest reading (0.42, 0.21) — ORDERS 08:19 */
+  fmtPair(panRead(PAN_FROM)), /* the s4 pan-start reading */
+  fmtPair(panRead(PAN_TO)), /* the s4 pan-end reading */
+  fmtPair(P_WORLD), /* the ball (2.90, 1.35) */
+  fmtPair(pInBase(0, 0.5)), /* q7's mid-drive base reading */
+  fmtPair(naiveSum), /* the quiz's documented naive-sum distractor */
+]);
+const proseSrcs = [
+  "courses/robotics/concepts/rb-frames/content.yaml",
+  "courses/robotics/concepts/rb-frames/quiz.yaml",
+  "src/content/robotics/rb-frames.ts",
+  "src/generated/content/rb-frames.ts",
+  "src/components/animations/robotics/rb-frames-scene-labels.ts",
+  "src/components/animations/ambient/robotics/rb-frames-loop-texts.ts",
+];
+const pairRe = /\(([-−0-9][0-9]*[0-9.]*), ([-−0-9][0-9]*[0-9.]*)\) m/g;
+const drift = [];
+for (const rel of proseSrcs) {
+  const src = readFileSync(join(HERE, "../..", rel), "utf8").replace(/−/g, "-");
+  for (const m of src.matchAll(pairRe)) {
+    const key = `${m[1]}, ${m[2]}`;
+    if (!VALID_PAIRS.has(key)) drift.push(`${rel.split("/").pop()}: (${key}) m`);
+  }
+}
+law(`every (x, y) m pair in the rb-frames prose/labels is a module-computed value (${VALID_PAIRS.size} valid pairs): ${drift.length} drifters`,
+  drift.length === 0);
 
 /* ---------- the verdict ---------- */
 const fails = failures();

@@ -76,6 +76,44 @@ export function arcEndM(c: WorldPt, rM: number, a1: number): [number, number, nu
   return [p.x, p.y, -(a1 * 180) / Math.PI - 90];
 }
 
+/* ---------- the stage label lanes (pure — ONE source with the CI law) ----------
+   The frame-name lanes are small px offsets off DERIVED points (D2b,
+   never hand-placed absolute px). They are pinned by the CI 390 bbox
+   law (ORDERS 08:30, group E of rb-frames.test.mjs): at the 390 layout,
+   in ar and en, every frame-label and s4 caption bbox lies inside the
+   room's inner rect (≥ 4 px clearance past the 5 px wall stroke) and
+   never intersects the rover chassis bbox across the whole swept drive
+   A→B — nor either sight line. Lanes sit on the FREE side of each
+   glyph: world up-right of its corner triad, base below-right of the
+   rover centre, camera right of the rover's front edge (the old
+   left-side lane touched the chassis), P up-right of the ball. */
+
+export interface ScreenPt {
+  x: number;
+  y: number;
+}
+
+export function mStageLanes(baseS: ScreenPt, camS: ScreenPt, pS: ScreenPt, wS: ScreenPt) {
+  return {
+    world: { x: wS.x + 46, y: wS.y - 16 },
+    base: { x: baseS.x + 24, y: baseS.y + 28 },
+    cam: { x: camS.x + 40, y: camS.y + 24 },
+    p: { x: pS.x + 16, y: pS.y - 15 },
+  } as const;
+}
+
+/** the s4 frozen-truth note: its RIGHT (reading-start) edge hangs left
+ *  of the ball's aura, one 13.5 u line inside the room's upper band —
+ *  clear of both sight lines, the pan arc and the rover (CI law E). */
+export function mRotateNote(pS: ScreenPt) {
+  return { x: pS.x - 36, y: pS.y - 32 } as const;
+}
+
+/** the s4 pan readout, up-left of the camera, off the yaw arc */
+export function mRotLabel(camS: ScreenPt) {
+  return { x: camS.x - 60, y: camS.y - 36 } as const;
+}
+
 /* ---------- shared phone furniture ---------- */
 
 /* greedy wrap at 52 chars after the authored separators — every
@@ -163,12 +201,7 @@ export function MStage({ labels: L, base, cam }: {
   const camS = MVIEW.toScreen(cam);
   const pS = MVIEW.toScreen(P_WORLD);
   const wS = MVIEW.toScreen({ x: 0, y: 0 });
-  const lanes = {
-    world: { x: wS.x, y: wS.y + 20 },
-    base: { x: baseS.x + 24, y: baseS.y + 30 },
-    cam: { x: camS.x - 46, y: camS.y - 2 },
-    p: { x: pS.x + 16, y: pS.y - 15 },
-  };
+  const lanes = mStageLanes(baseS, camS, pS, wS);
   return (
     <g>
       {/* the room — rb-kit walls, hatches outside */}

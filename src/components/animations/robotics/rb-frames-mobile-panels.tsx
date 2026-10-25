@@ -23,7 +23,7 @@ import {
 } from "./rb-frames-kit";
 import { MAST_LEN, PAN_FROM, PAN_TO, P_WORLD, type SE2 } from "./rb-frames-poses";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
-import { MVIEW, NoteLines, Panel, Row, arcEndM, arcPathM, Hint } from "./rb-frames-scene-mobile";
+import { MVIEW, NoteLines, Panel, Row, arcEndM, arcPathM, Hint, mRotateNote, mRotLabel } from "./rb-frames-scene-mobile";
 
 /* a panel readout row with the frame's colour dot: label left,
    the frame's numbers right (the two live P rows are the
@@ -181,12 +181,15 @@ export function MStepRotate({ labels: L, base, cam, pan, pCam }: {
       />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.3 }}>
         {arrowHead(...end, VIOLET)}
-        <Lbl x={camS.x - 60} y={camS.y - 36} size={13.5} weight={700} fill={VIOLET}>{`${L.rotLabel} ${fmtAngle(pan, L.lang)}`}</Lbl>
+        <Lbl {...mRotLabel(camS)} size={13.5} weight={700} fill={VIOLET}>{`${L.rotLabel} ${fmtAngle(pan, L.lang)}`}</Lbl>
       </motion.g>
 
-      {/* the frozen truth, noted at the ball itself */}
+      {/* the frozen truth, noted at the ball itself — anchor "end" puts
+          the box's reading-start (right) edge at the lane in BOTH
+          languages (Lbl flips ar logically), so the note grows LEFT,
+          away from the arena's right wall */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.5 }}>
-        <Lbl x={pS.x - 28} y={pS.y - 34} size={13.5} fill="var(--ink-2)">{L.ballStatic}</Lbl>
+        <Lbl {...mRotateNote(pS)} size={13.5} anchor="end" fill="var(--ink-2)">{L.ballStatic}</Lbl>
       </motion.g>
 
       <Panel>

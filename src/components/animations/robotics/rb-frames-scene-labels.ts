@@ -121,7 +121,7 @@ export const RB_FRAMES_SCENE_LABELS: Record<"ar" | "en", RbFramesLabels> = {
     s1Footer: "one transform translates any point",
     query: "where is the ball in the world frame?",
     s2Footer: "the tree answers: walk it and collect",
-    ballStatic: "the ball never moved a centimeter",
+    ballStatic: "the ball never moved",
     stays: "stays",
     verdict: "numbers live in the frame, truth lives in the world",
     usrArm: "an arm picks a part",

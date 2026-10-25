@@ -51,29 +51,47 @@ export interface SE2 {
   th: number;
 }
 
+/* the RAW algebra — full precision, no quantization. The CHAIN carries
+ *   its composition unrounded internally and q2's ONLY the published
+ *   fields: rounding the mid-chain product (worldCam 0.9869 → 0.99)
+ *   shifted the rest reading a full hundredth — (0.42, 0.20) instead of
+ *   the true (0.4204, 0.2069) → (0.42, 0.21) (ORDERS 08:19). Published
+ *   rendered attributes stay q2'd (hydration law); intermediate math is
+ *   pure deterministic float, identical on server and client. */
+function composeRaw(a: SE2, b: SE2): SE2 {
+  const c = Math.cos(a.th);
+  const s = Math.sin(a.th);
+  return {
+    x: a.x + b.x * c - b.y * s,
+    y: a.y + b.x * s + b.y * c,
+    th: a.th + b.th,
+  };
+}
+
+function expressInRaw(T: SE2, p: WorldPt): WorldPt {
+  const dx = p.x - T.x;
+  const dy = p.y - T.y;
+  const c = Math.cos(T.th);
+  const s = Math.sin(T.th);
+  return { x: dx * c + dy * s, y: -dx * s + dy * c };
+}
+
+const q2SE2 = (T: SE2): SE2 => ({ x: q2(T.x), y: q2(T.y), th: q2(T.th) });
+
 /** compose(a, b) — carry b (expressed in a's frame) into a's parent:
  *  t = a.t + R(a.th)·b.t and th = a.th + b.th. The 2×2 rotation +
  *  translation product of the chaining equation, q2 on every
  *  component (hydration law). */
 export function compose(a: SE2, b: SE2): SE2 {
-  const c = Math.cos(a.th);
-  const s = Math.sin(a.th);
-  return {
-    x: q2(a.x + b.x * c - b.y * s),
-    y: q2(a.y + b.x * s + b.y * c),
-    th: q2(a.th + b.th),
-  };
+  return q2SE2(composeRaw(a, b));
 }
 
 /** the INVERSE read — a WORLD point expressed IN frame T:
  *  p' = R(th)ᵀ · (p − t). This is what a coordinate readout
  *  chip shows; it is the exact algebraic inverse of apply(T, ·). */
 export function expressIn(T: SE2, p: WorldPt): WorldPt {
-  const dx = p.x - T.x;
-  const dy = p.y - T.y;
-  const c = Math.cos(T.th);
-  const s = Math.sin(T.th);
-  return { x: q2(dx * c + dy * s), y: q2(-dx * s + dy * c) };
+  const r = expressInRaw(T, p);
+  return { x: q2(r.x), y: q2(r.y) };
 }
 
 /** the forward carry — a frame-LOCAL point expressed in the world:
@@ -197,7 +215,8 @@ export interface FrameChain {
  *  morph clock tweens exactly this pair, and the whole chain
  *  recomputes from it every frame (nothing is lerped but the base).
  *  The BALL chain folds left along the tree: (world·base)·camera, then
- *  ·ball — cameraBall is expressIn(worldCam, P) as a translation with
+ *  ·ball — cameraBall is expressIn of the RAW composed worldCam (full
+ *  precision, published q2) as a translation with
  *  the yaw −worldCam.th, so the product maps P to ITSELF (CI verifies
  *  the closure within the q2 floor). */
 export function chainFrom(worldBase: SE2, pan: number): FrameChain {
@@ -206,19 +225,21 @@ export function chainFrom(worldBase: SE2, pan: number): FrameChain {
     y: T_BASE_CAMERA.y,
     th: q2(T_BASE_CAMERA.th + pan),
   };
-  const worldCam: SE2 = compose(worldBase, baseCamera);
-  const pCam = expressIn(worldCam, P_WORLD);
+  /* the composition runs at FULL precision; only the published fields
+   *  quantize (the (0.42, 0.21) rest reading, ORDERS 08:19) */
+  const worldCamRaw = composeRaw(worldBase, baseCamera);
+  const pCam = expressInRaw(worldCamRaw, P_WORLD);
   const cameraBall: SE2 = {
-    x: pCam.x,
-    y: pCam.y,
-    th: q2(-worldCam.th),
+    x: q2(pCam.x),
+    y: q2(pCam.y),
+    th: q2(-worldCamRaw.th),
   };
   return {
     worldBase,
     baseCamera,
-    worldCam,
+    worldCam: q2SE2(worldCamRaw),
     cameraBall,
-    worldBall: compose(worldCam, cameraBall),
+    worldBall: q2SE2(composeRaw(worldCamRaw, cameraBall)),
   };
 }
 

@@ -362,6 +362,8 @@ Every critical problem the Director fixes gets a rule here, so it does not happe
 
 - **L15 (all, from w3 ports/dns/dhcp/firewall: same invisible-packet defect ×4):** a rejected defect CLASS freezes every concept you own that has it. Fix one, get it ACCEPTED, then roll the fix out. Never ship a new concept carrying a known-rejected pattern.
 
+- **L16 (all, from w3 12:19 and w4 12:18):** a z.ai run never sees orders pushed after it starts. At **every commit boundary**, run `git pull --rebase origin dev` and read the ORDERS entries newer than your claim's `read-up-to`. If one names you, obey it before your next change. If you have no commit for 30 min, push the wip and do this check anyway. The Director stops any run that keeps working against an order.
+
 ## 12. How the Director reviews
 
 The Director reviews every push and is strict. Expect him to reject work that:

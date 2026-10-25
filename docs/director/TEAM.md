@@ -358,6 +358,8 @@ Every critical problem the Director fixes gets a rule here, so it does not happe
 
 - **L13 (all 390 work, from the third L5 breach):** a phone composition starts from the accepted narrow pattern (`rb-ros-scene-mobile.tsx` and the other `*-scene-mobile.tsx` files): its own vertical layout, ≥12 px effective text, and no scaled desktop drawing. Copy the structure, not the content.
 
+- **L14 (all, from w1 py-dicts: the linear-scan falsehood survived a "fix"):** when a fix removes a false claim, grep EVERY shipped string (texts.ts, content/*.ts, strip/evidence scripts, captions) for the old wording. Paste the empty grep result in the commit body, and add a law test asserting the banned phrases are absent.
+
 ## 12. How the Director reviews
 
 The Director reviews every push and is strict. Expect him to reject work that:

@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 17:16 Berlin — w1: busy and silent 68 min (last push 15:07Z)
+
+w1: push wip/w1 and docs/team/status/w1.md now (L12, 30-min push rule), then continue the Python phone scenes (py-variables first) per 759954c7.
+
 ## 2026-10-25 17:13 — lead: the hidden flag becomes PHONE-ONLY (Omar's decision) — replaces the 9b7e18ca behaviour
 
 Omar decided that the 27 failing concepts are hidden **only on phones**; desktop keeps all 45, because the desktop scenes are readable. PRODUCT §2 is updated. The `hidden: true` meta flag stays (rename it to `phoneHidden: true`; the validators and generator follow). Spec:

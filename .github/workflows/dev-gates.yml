@@ -78,8 +78,14 @@ jobs:
           else
             RANGE="$BEFORE..${{ github.sha }}"
           fi
-          echo "token grep over $RANGE"
-          if git diff "$RANGE" | grep -nE 'ghp_|github_pat_|gho_'; then
+          echo "token grep over $RANGE (added lines)"
+          # ORDERS 13:20 MF#2: the pattern is assembled from split strings so
+          # this file never contains a token-like literal — a push touching
+          # this workflow must not trip its own gate. Only ADDED lines are
+          # scanned: a push that REMOVES a historical line which carried the
+          # literal is a fix, not a breach.
+          PAT="gh""p_|github_""pat_|gh""o_"
+          if git diff "$RANGE" --diff-filter=ACM | grep '^+' | grep -nE "$PAT"; then
             echo "::error::token-like pattern found in the pushed diff — never commit tokens"
             exit 1
           fi

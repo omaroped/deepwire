@@ -73,10 +73,18 @@ any D19 code change — fontPreloadKb 284 KB > 280 FAIL. After: ~161 KB ✓.
 - `budgets.json` — the `d19` block (lcpMs 2500, cls 0.05, longtaskMs 200, routes)
 - `tests/ci/perf-budget.test.mjs` — CI law guarding the budget (offline, must-fail)
 
-## Files (evidence)
+## Files (evidence) — housekeeping per ORDERS 13:20 MF#4/MF#5
 
-- `baseline/`: home/rb-ik/py-loops/nat `.report.json` (Lighthouse mobile, Lantern, before), `longtasks.json`, `home-ar-390-before-hydration.png` + `home-ar-390-before-1s.png` (probe shots of the before build)
-- `after/`: same four routes as `.devtools.report.json` (budget verdicts) + `.lantern.report.json` (reference), `rb-ik-en.devtools.report.json` (EN spot check), `longtasks.json`, `home-ar-390-after.png`, `rb-ik-ar-390-after.png`
+- `summary.json` — every Lighthouse run distilled to one line: group
+  (baseline/after), route, throttling method (`devtools` = budget verdicts,
+  `simulate` = Lantern reference), LCP ms, CLS, TBT ms; the long-task rows
+  carry `maxLongTaskMs` / `longTasksOverBudget` from the harness. The raw
+  reports were 102k lines / 6.5 MB of JSON — they are kept next to these
+  names as `*.report.json.gz` (6.5 MB → ~1.8 MB; `longtasks.json` stays raw).
+- `baseline/`: home/rb-ik/py-loops/nat `.report.json.gz` (Lighthouse mobile, Lantern, before), `longtasks.json`, `home-ar-390-before-hydration.png` + `home-ar-390-before-1s.png` (probe shots of the before build)
+- `after/`: same four routes as `.devtools.report.json.gz` (budget verdicts) + `.lantern.report.json.gz` (reference) + the earlier `.report.json.gz` runs, `rb-ik-en.devtools.report.json.gz` (EN spot check), `longtasks.json`, and the shot set — AR: `home-ar-390-after.png`, `rb-ik-ar-390-after.png`, `py-loops-ar-390-after.png`, `nat-ar-390-after.png`; EN: `home-en-390-after.png`, `rb-ik-en-390-after.png`, `py-loops-en-390-after.png`, `nat-en-390-after.png`
+- `VIEWED.md` — one line per PNG (L10); all 10 shots viewed at 2× zoom.
+- Re-inspect a raw report: `gunzip -kc after/home.devtools.report.json.gz | jq '.audits["largest-contentful-paint"].numericValue'`
 
 Reproduce: `bun run build && PORT=3100 NODE_ENV=production bun .next/standalone/server.js` then
 `bunx lighthouse http://localhost:3100/ar --throttling-method=devtools --throttling.rttMs=150 --throttling.throughputKbps=1638.4 --throttling.requestLatencyMs=562 --throttling.downloadThroughputKbps=1638.4 --throttling.uploadThroughputKbps=675 --throttling.cpuSlowdownMultiplier=4 --form-factor=mobile --screenEmulation.mobile --only-categories=performance`

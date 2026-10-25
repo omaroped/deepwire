@@ -8,7 +8,9 @@
  * Checks, over the push range (origin/dev..HEAD after the §5
  * pull --rebase; falls back to HEAD~1..HEAD):
  *   1. author — every commit is authored Omar <omaroped1@gmail.com> (L8);
- *   2. token grep — no ghp_ / github_pat_ / gho_ in the range diff.
+ *   2. token grep — no GitHub token prefix in the ADDED lines of the
+ *      range diff. The pattern is built from split strings (ORDERS
+ *      13:20 MF#2) so this file can never trip the gate it guards.
  * Fails closed: if the range cannot be resolved, it checks HEAD only.
  *
  * Usage: node scripts/gate-author-token.mjs   (exit 0 clean · 1 breach)
@@ -16,7 +18,8 @@
 import { execFileSync } from "node:child_process";
 
 const AUTHOR = "omaroped1@gmail.com";
-const TOKEN_RE = /ghp_|github_pat_|gho_/;
+/* split strings — ORDERS 13:20 MF#2: the source must not contain the literal */
+const TOKEN_RE = new RegExp(["gh" + "p_", "github_" + "pat_", "gh" + "o_"].join("|"));
 let failures = 0;
 const expect = (name, ok, detail = "") => {
   console.log(`${ok ? "✓" : "✗"} ${name}${detail ? ` — ${detail}` : ""}`);
@@ -55,10 +58,12 @@ for (const sha of shas) {
   expect(`author ${sha.slice(0, 8)} is ${AUTHOR}`, email === AUTHOR, `got ${email}`);
 }
 
-/* 2 — token grep over the range diff (worktree-safe: no secrets in diffs) */
+/* 2 — token grep over the range diff, ADDED lines only (a push that removes
+ * a historical line which carried the literal is a fix, not a breach) */
 const diff = git(`diff ${range === "HEAD" ? "HEAD" : range}`, { fatal: true });
-const tokenHits = diff.split("\n").filter((l) => TOKEN_RE.test(l));
-expect(`no token pattern in ${range} diff (${diff.split("\n").length} lines scanned)`, tokenHits.length === 0, tokenHits.slice(0, 2).join(" | ").slice(0, 120));
+const added = diff.split("\n").filter((l) => l.startsWith("+"));
+const tokenHits = added.filter((l) => TOKEN_RE.test(l));
+expect(`no token pattern in ${range} diff (${added.length} added lines scanned)`, tokenHits.length === 0, tokenHits.slice(0, 2).join(" | ").slice(0, 120));
 
 console.log(failures === 0 ? "author-token gate: PASS" : `author-token gate: ${failures} FAILURES`);
 process.exit(failures === 0 ? 0 : 1);

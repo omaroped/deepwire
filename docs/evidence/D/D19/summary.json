@@ -1,0 +1,236 @@
+{
+  "note": "LCP/CLS/TBT extracted per Lighthouse report (raw reports gzipped next to these names, add .report.json.gz); longtask rows from longtasks.json (kept raw). Budgets: LCP<2500ms, CLS<0.05, no long task >200ms on a step change (budgets.json d19 block).",
+  "entries": [
+    {
+      "group": "baseline",
+      "file": "home.report.json.gz",
+      "route": "home",
+      "method": "simulate",
+      "formFactor": "mobile",
+      "lcpMs": 5705,
+      "cls": 0,
+      "tbtMs": 351,
+      "url": "http://localhost:3100/ar"
+    },
+    {
+      "group": "baseline",
+      "file": "nat.report.json.gz",
+      "route": "nat",
+      "method": "simulate",
+      "formFactor": "mobile",
+      "lcpMs": 4322,
+      "cls": 0,
+      "tbtMs": 1039,
+      "url": "http://localhost:3100/ar/networking/nat"
+    },
+    {
+      "group": "baseline",
+      "file": "py-loops.report.json.gz",
+      "route": "py-loops",
+      "method": "simulate",
+      "formFactor": "mobile",
+      "lcpMs": 4480,
+      "cls": 0,
+      "tbtMs": 788,
+      "url": "http://localhost:3100/ar/python/py-loops"
+    },
+    {
+      "group": "baseline",
+      "file": "rb-ik.report.json.gz",
+      "route": "rb-ik",
+      "method": "simulate",
+      "formFactor": "mobile",
+      "lcpMs": 4607,
+      "cls": 0,
+      "tbtMs": 655,
+      "url": "http://localhost:3100/ar/robotics/rb-ik"
+    },
+    {
+      "group": "after",
+      "file": "home.devtools.report.json.gz",
+      "route": "home",
+      "method": "devtools",
+      "formFactor": "mobile",
+      "lcpMs": 2200,
+      "cls": 0.0049,
+      "tbtMs": 197,
+      "url": "http://localhost:3100/ar"
+    },
+    {
+      "group": "after",
+      "file": "home.lantern.report.json.gz",
+      "route": "home",
+      "method": "simulate",
+      "formFactor": "mobile",
+      "lcpMs": 3289,
+      "cls": 0,
+      "tbtMs": 407,
+      "url": "http://localhost:3100/ar"
+    },
+    {
+      "group": "after",
+      "file": "home.report.json.gz",
+      "route": "home",
+      "method": "simulate",
+      "formFactor": "mobile",
+      "lcpMs": 4169,
+      "cls": 0,
+      "tbtMs": 435,
+      "url": "http://localhost:3100/ar"
+    },
+    {
+      "group": "after",
+      "file": "nat.devtools.report.json.gz",
+      "route": "nat",
+      "method": "devtools",
+      "formFactor": "mobile",
+      "lcpMs": 2279,
+      "cls": 0.0324,
+      "tbtMs": 498,
+      "url": "http://localhost:3100/ar/networking/nat"
+    },
+    {
+      "group": "after",
+      "file": "nat.report.json.gz",
+      "route": "nat",
+      "method": "simulate",
+      "formFactor": "mobile",
+      "lcpMs": 2891,
+      "cls": 0,
+      "tbtMs": 957,
+      "url": "http://localhost:3100/ar/networking/nat"
+    },
+    {
+      "group": "after",
+      "file": "py-loops.devtools.report.json.gz",
+      "route": "py-loops",
+      "method": "devtools",
+      "formFactor": "mobile",
+      "lcpMs": 2297,
+      "cls": 0.0378,
+      "tbtMs": 376,
+      "url": "http://localhost:3100/ar/python/py-loops"
+    },
+    {
+      "group": "after",
+      "file": "py-loops.report.json.gz",
+      "route": "py-loops",
+      "method": "simulate",
+      "formFactor": "mobile",
+      "lcpMs": 2589,
+      "cls": 0,
+      "tbtMs": 546,
+      "url": "http://localhost:3100/ar/python/py-loops"
+    },
+    {
+      "group": "after",
+      "file": "rb-ik-en.devtools.report.json.gz",
+      "route": "rb-ik-en",
+      "method": "devtools",
+      "formFactor": "mobile",
+      "lcpMs": 2296,
+      "cls": 0.0165,
+      "tbtMs": 526,
+      "url": "http://localhost:3100/en/robotics/rb-ik"
+    },
+    {
+      "group": "after",
+      "file": "rb-ik.devtools.report.json.gz",
+      "route": "rb-ik",
+      "method": "devtools",
+      "formFactor": "mobile",
+      "lcpMs": 2294,
+      "cls": 0.0189,
+      "tbtMs": 554,
+      "url": "http://localhost:3100/ar/robotics/rb-ik"
+    },
+    {
+      "group": "after",
+      "file": "rb-ik.lantern.report.json.gz",
+      "route": "rb-ik",
+      "method": "simulate",
+      "formFactor": "mobile",
+      "lcpMs": 3655,
+      "cls": 0.0189,
+      "tbtMs": 814,
+      "url": "http://localhost:3100/ar/robotics/rb-ik"
+    },
+    {
+      "group": "after",
+      "file": "rb-ik.report.json.gz",
+      "route": "rb-ik",
+      "method": "simulate",
+      "formFactor": "mobile",
+      "lcpMs": 2060,
+      "cls": 0,
+      "tbtMs": 823,
+      "url": "http://localhost:3100/ar/robotics/rb-ik"
+    },
+    {
+      "group": "baseline",
+      "file": "longtasks.json",
+      "route": "ar-robotics-rb-ik",
+      "method": "longtask-harness-4x",
+      "lcpMs": null,
+      "cls": null,
+      "tbtMs": null,
+      "maxLongTaskMs": 158,
+      "longTasksOverBudget": 0
+    },
+    {
+      "group": "baseline",
+      "file": "longtasks.json",
+      "route": "ar-python-py-loops",
+      "method": "longtask-harness-4x",
+      "lcpMs": null,
+      "cls": null,
+      "tbtMs": null,
+      "maxLongTaskMs": 140,
+      "longTasksOverBudget": 0
+    },
+    {
+      "group": "baseline",
+      "file": "longtasks.json",
+      "route": "ar-networking-nat",
+      "method": "longtask-harness-4x",
+      "lcpMs": null,
+      "cls": null,
+      "tbtMs": null,
+      "maxLongTaskMs": 106,
+      "longTasksOverBudget": 0
+    },
+    {
+      "group": "after",
+      "file": "longtasks.json",
+      "route": "ar-robotics-rb-ik",
+      "method": "longtask-harness-4x",
+      "lcpMs": null,
+      "cls": null,
+      "tbtMs": null,
+      "maxLongTaskMs": 96,
+      "longTasksOverBudget": 0
+    },
+    {
+      "group": "after",
+      "file": "longtasks.json",
+      "route": "ar-python-py-loops",
+      "method": "longtask-harness-4x",
+      "lcpMs": null,
+      "cls": null,
+      "tbtMs": null,
+      "maxLongTaskMs": 111,
+      "longTasksOverBudget": 0
+    },
+    {
+      "group": "after",
+      "file": "longtasks.json",
+      "route": "ar-networking-nat",
+      "method": "longtask-harness-4x",
+      "lcpMs": null,
+      "cls": null,
+      "tbtMs": null,
+      "maxLongTaskMs": 110,
+      "longTasksOverBudget": 0
+    }
+  ]
+}

@@ -1,6 +1,6 @@
-role: lead   updated: 2026-10-25T11:22Z   state: working
+role: lead   updated: 2026-10-25T11:35Z   state: working
 task: D18 sweep — item #1 done (awaiting review); audit pass A published (20/45 below 8 px)   last commit: (this push, dev)   wip branch: wip/lead
 done since last update: root-caused the 10:51 PARTIAL verdict — the "empty white pill" behind the β/feedback FAB is the phone dock row (zoom dock) colliding with the fixed FAB band at first paint; the fine-pointer hint was cut by the same band. Fix: pure rule camera-fab-band.ts (FAB band = bottom-5 + h-13 → [772, 824] @ 844) + useDockFabClearance (measured, phone-only, idempotent, re-runs when the phone MQ engages) pushing the row 8 px below the band (nat: 832). camera-hints law 9 → 22 green: FAB constants pinned to the real FAB classes in tutor-panel/feedback-widget, 228-position sweep (390×844 + 360×740) asserts row ∩ band = ∅ always, nat case exact, hook wiring laws. Evidence re-shot 4× 390×844 (nat EN coarse+fine, rb-frames AR coarse+fine) with a live rendered bbox check in the script (row/hint ∩ tutor/feedback = ∅ on all four) and each shot viewed. gates:commit green (typecheck + lint + scan-smil + test:lazy + FULL test:ci 90 files).
 not pushed yet: nothing — this push carries code + laws + evidence + docs.
-next step: audit pass B (360×740) over the 15 narrow-composition concepts; item #1 review pending.
+next step: awaiting item #1 review; published list now 21 concepts (tcp-udp added from pass B) — all in w1/w2/w3 lanes.
 blocked by: nothing

@@ -1,0 +1,184 @@
+{
+ "generatedAt": "2026-10-25T11:09:40.550Z",
+ "lang": "en",
+ "viewport": "360x740",
+ "floor": 8,
+ "rows": [
+  {
+   "course": "networking",
+   "id": "tcp-udp",
+   "url": "/en/networking/tcp-udp",
+   "vw": 960,
+   "vh": 540,
+   "scale": 0.3229166666666667,
+   "maxFs": 24,
+   "renderedMax": 7.75,
+   "hOverflow": 0
+  },
+  {
+   "course": "python",
+   "id": "py-lists",
+   "url": "/en/python/py-lists",
+   "vw": 960,
+   "vh": 540,
+   "scale": 0.5231250127156576,
+   "maxFs": 20,
+   "renderedMax": 10.462500254313152,
+   "hOverflow": 0
+  },
+  {
+   "course": "robotics",
+   "id": "rb-sensors",
+   "url": "/en/robotics/rb-sensors",
+   "vw": 960,
+   "vh": 540,
+   "scale": 0.32083333333333336,
+   "maxFs": 44,
+   "renderedMax": 14.116666666666667,
+   "hOverflow": 0
+  },
+  {
+   "course": "robotics",
+   "id": "rb-slam",
+   "url": "/en/robotics/rb-slam",
+   "vw": 960,
+   "vh": 540,
+   "scale": 0.32083333333333336,
+   "maxFs": 44,
+   "renderedMax": 14.116666666666667,
+   "hOverflow": 0
+  },
+  {
+   "course": "robotics",
+   "id": "rb-actuators",
+   "url": "/en/robotics/rb-actuators",
+   "vw": 390,
+   "vh": 680,
+   "scale": 0.7948717948717948,
+   "maxFs": 18,
+   "renderedMax": 14.307692307692307,
+   "hOverflow": 0
+  },
+  {
+   "course": "robotics",
+   "id": "rb-pid",
+   "url": "/en/robotics/rb-pid",
+   "vw": 390,
+   "vh": 680,
+   "scale": 0.7948717948717948,
+   "maxFs": 18,
+   "renderedMax": 14.307692307692307,
+   "hOverflow": 0
+  },
+  {
+   "course": "robotics",
+   "id": "rb-frames",
+   "url": "/en/robotics/rb-frames",
+   "vw": 390,
+   "vh": 680,
+   "scale": 0.7948717948717948,
+   "maxFs": 18,
+   "renderedMax": 14.307692307692307,
+   "hOverflow": 0
+  },
+  {
+   "course": "robotics",
+   "id": "rb-kinematics",
+   "url": "/en/robotics/rb-kinematics",
+   "vw": 390,
+   "vh": 680,
+   "scale": 0.7948717948717948,
+   "maxFs": 18,
+   "renderedMax": 14.307692307692307,
+   "hOverflow": 0
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ik",
+   "url": "/en/robotics/rb-ik",
+   "vw": 390,
+   "vh": 680,
+   "scale": 0.7948717948717948,
+   "maxFs": 18,
+   "renderedMax": 14.307692307692307,
+   "hOverflow": 0
+  },
+  {
+   "course": "robotics",
+   "id": "rb-localization",
+   "url": "/en/robotics/rb-localization",
+   "vw": 390,
+   "vh": 680,
+   "scale": 0.7948717948717948,
+   "maxFs": 18,
+   "renderedMax": 14.307692307692307,
+   "hOverflow": 0
+  },
+  {
+   "course": "robotics",
+   "id": "rb-planning",
+   "url": "/en/robotics/rb-planning",
+   "vw": 390,
+   "vh": 680,
+   "scale": 0.7948717948717948,
+   "maxFs": 18,
+   "renderedMax": 14.307692307692307,
+   "hOverflow": 0
+  },
+  {
+   "course": "robotics",
+   "id": "rb-vision",
+   "url": "/en/robotics/rb-vision",
+   "vw": 390,
+   "vh": 680,
+   "scale": 0.7948717948717948,
+   "maxFs": 18,
+   "renderedMax": 14.307692307692307,
+   "hOverflow": 0
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ros",
+   "url": "/en/robotics/rb-ros",
+   "vw": 390,
+   "vh": 680,
+   "scale": 0.7948717948717948,
+   "maxFs": 18,
+   "renderedMax": 14.307692307692307,
+   "hOverflow": 0
+  },
+  {
+   "course": "robotics",
+   "id": "rb-ai",
+   "url": "/en/robotics/rb-ai",
+   "vw": 390,
+   "vh": 680,
+   "scale": 0.7948717948717948,
+   "maxFs": 18,
+   "renderedMax": 14.307692307692307,
+   "hOverflow": 0
+  },
+  {
+   "course": "robotics",
+   "id": "rb-safety",
+   "url": "/en/robotics/rb-safety",
+   "vw": 390,
+   "vh": 680,
+   "scale": 0.7948717948717948,
+   "maxFs": 18,
+   "renderedMax": 14.307692307692307,
+   "hOverflow": 0
+  },
+  {
+   "course": "networking",
+   "id": "nat",
+   "url": "/en/networking/nat",
+   "vw": 390,
+   "vh": 680,
+   "scale": 0.7948717948717948,
+   "maxFs": 19,
+   "renderedMax": 15.102564102564102,
+   "hOverflow": 0
+  }
+ ]
+}

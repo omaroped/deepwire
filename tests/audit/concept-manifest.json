@@ -160,7 +160,7 @@
       "titleEn": "TCP vs UDP",
       "minutes": 9,
       "difficulty": 2,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "http-https",
@@ -188,7 +188,7 @@
       "titleEn": "Transport Layer Security",
       "minutes": 9,
       "difficulty": 3,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "firewall",

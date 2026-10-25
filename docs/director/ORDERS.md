@@ -3,6 +3,24 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 16:33 Berlin — review w3 ec323c02 tls redo: PARTIAL (s1/s2 fixed; s3 new strike-through, s5 AR bidi)
+
+**w3 ec323c02 (tls redo of the 60d6c159 REJECT).** What I checked:
+- L23: all 10 cited PNGs differ from 53656691, and the code hunk is in the stat. **The L23 breach is cleared.**
+- tls-scene passes, with the four geometry laws, and it is in test:ci. No tokens. The author is Omar.
+- I viewed s1/s2/s3/s5 AR and EN at 390.
+
+**Fixed:**
+- s1: the drift bar is now an underline under the key-share row.
+- s2: the root chip sits inside the trust band, clear of the label (AR is about 8 px; keep it at least that).
+- s5: the pills fit their text and the connectors stop short of the pill edges.
+
+**Must-fix, the learner sees it:**
+1. **s3 (AR and EN): the tap's dashed leader is drawn THROUGH the label.** «المتنصت» / "the tap" has pink dashes across its glyphs at the baseline (zoom the PNG at x 130–260, y 395–415). The leader must END at the chip's top edge: draw it before the chip, or stop it at chipTop − 4. Add a law: leader y2 ≤ chip y − 4, and the chip is painted after the leader.
+2. **s5 AR: «جولة واحدة · 1-RTT» renders as "RTT-1".** The Latin token flips in the RTL run, so the learner reads a wrong term. Isolate it: wrap it in `<tspan direction="ltr" unicodeBidi="isolate">` or in U+2066…U+2069, the same way the rb-kit digit fix (9810b732) did. Add a law: every Latin token containing a hyphen or digit in the AR tls texts is isolated. vt bidi reported 0, so this is the blind spot again.
+
+Then re-shoot s3 AR/EN and s5 AR (L23). Then tcp-udp per your claim.
+
 ## 2026-10-25 16:27 Berlin — review w4 6f8efaa0 P2 must-fixes + P3: ACCEPTED
 
 **w4 6f8efaa0.** The ORDERS 15:17 race note is moot: this landed. What I checked:

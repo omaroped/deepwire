@@ -11,7 +11,8 @@
    of the desktop views — one fitView per phone box), the person
    walks the module's walkX and the rover's speed IS the module's
    speedAtT (the law test pins the ring crossings to that walk).
-   Nothing authored under 12.5 u. One importer:
+   Nothing authored under 16 u (the 17:25 fix lane: 16 u renders
+   ≈12.7 px @360 / ≈13.9 px @390). One importer:
    rb-safety-scene.tsx (useNarrowViewport(640)).
    ============================================================ */
 
@@ -37,14 +38,15 @@ const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 const INK2 = "var(--ink-2)";
 
-/* greedy wrap at 46 chars — the phone hint lane (y 48..90, ≤ 3 lines) */
+/* greedy wrap at 42 chars — at 16 u a 42-char line is ≈345 px,
+   inside the 390 lane with margins (the 16-u law) */
 const wrapLines = (s: string): string[] => {
-  if (s.length <= 46) return [s];
+  if (s.length <= 42) return [s];
   const out: string[] = [];
   let cur = "";
   for (const w of s.split(" ")) {
     const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 46 && cur) {
+    if (cand.length > 42 && cur) {
       out.push(cur);
       cur = w;
     } else {
@@ -57,11 +59,11 @@ const wrapLines = (s: string): string[] => {
 
 function Hint({ text }: { text: string }) {
   const lines = text.split(/: | — /).flatMap(wrapLines).slice(0, 3);
-  const ys = lines.length >= 3 ? [48, 69, 90] : lines.length === 2 ? [54, 76] : [58];
+  const ys = lines.length >= 3 ? [53, 74, 95] : lines.length === 2 ? [59, 81] : [62];
   return (
     <>
       {lines.map((ln, i) => (
-        <Lbl key={i} x={195} y={ys[i]} size={13.5} fill={INK2}>{ln}</Lbl>
+        <Lbl key={i} x={195} y={ys[i]} size={16} fill={INK2}>{ln}</Lbl>
       ))}
     </>
   );
@@ -72,7 +74,7 @@ function NoteLines({ text, y }: { text: string; y: number }) {
   return (
     <>
       {lines.map((ln, i) => (
-        <Lbl key={i} x={195} y={y + i * 19} size={13} fill={INK2}>{ln}</Lbl>
+        <Lbl key={i} x={195} y={y + i * 21} size={16} fill={INK2}>{ln}</Lbl>
       ))}
     </>
   );
@@ -130,7 +132,7 @@ function MCaged({ labels: L, stepT }: { labels: RbSafetyLabels; stepT: number })
       {[44, 84, 124, 164, 204, 244].map((px) => (
         <line key={px} x1={px} y1={124} x2={px} y2={108} stroke={AMBER} strokeWidth={3} strokeLinecap="round" />
       ))}
-      <Chip x={146} y={110} label={L.dangerChip} color={DANGER} fontSize={12.5} h={26} />
+      <Chip x={146} y={110} label={L.dangerChip} color={DANGER} fontSize={16} h={28} />
 
       {/* the arm: the kit fk swinging on the step clock — the view
           carries the placement (no translate group: it would double) */}
@@ -143,7 +145,7 @@ function MCaged({ labels: L, stepT }: { labels: RbSafetyLabels; stepT: number })
         <WorkerGlyph x={0} y={0} color={ACC} />
       </g>
 
-      <Lbl x={195} y={452} size={13} fill={INK2}>{L.armCap}</Lbl>
+      <Lbl x={195} y={452} size={16} fill={INK2}>{L.armCap}</Lbl>
       <NoteLines text={L.cagedNote} y={486} />
     </motion.g>
   );
@@ -165,7 +167,7 @@ function MCobot({ labels: L, stepT }: { labels: RbSafetyLabels; stepT: number })
           module (one scale with the arm), on the shared floor line */}
       <path d={`M ${q2(178 - M_COBOT_RING_PX)} 396 A ${M_COBOT_RING_PX} ${M_COBOT_RING_PX} 0 0 1 ${q2(178 + M_COBOT_RING_PX)} 396`}
         fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="7 6" opacity={0.75} />
-      <Chip x={195} y={218} label={L.cobotChip} color={GREEN} fontSize={12.5} h={26} />
+      <Chip x={195} y={218} label={L.cobotChip} color={GREEN} fontSize={16} h={28} />
 
       {/* the speed arcs shrink as the hand nears (the kit arm decays) */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1, duration: 0.4 }}>
@@ -194,11 +196,15 @@ function MStandards({ labels: L }: { labels: RbSafetyLabels }) {
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, ...EASE }}>
         <rect x={40} y={126} width={310} height={252} rx={14} fill="var(--card)" stroke={ACC} strokeWidth={2} className="dw-elev" />
         <rect x={52} y={138} width={286} height={228} rx={9} fill="none" stroke="var(--hairline)" strokeWidth={1.2} />
-        <Lbl x={195} y={170} size={15} weight={700} fill={ACC}>{L.certTitle}</Lbl>
-        <Chip x={195} y={214} label="ISO 10218" color={ACC} fontSize={14} h={28} />
-        <Chip x={195} y={260} label="TS 15066" color={CYAN} fontSize={14} h={28} />
-        <Lbl x={195} y={300} size={12.5} fill={INK2}>{L.editionLine}</Lbl>
-        <line x1={90} y1={320} x2={300} y2={320} stroke="var(--hairline)" strokeWidth={1.2} />
+        <Lbl x={195} y={170} size={16} weight={700} fill={ACC}>{L.certTitle}</Lbl>
+        <Chip x={195} y={214} label="ISO 10218" color={ACC} fontSize={16} h={30} />
+        <Chip x={195} y={260} label="TS 15066" color={CYAN} fontSize={16} h={30} />
+        {/* the edition line wraps inside the certificate card at 16 u
+            (88 AR chars ≈ 634 px on one line — two lines at 288/309) */}
+        {L.editionLine.split(": ").flatMap(wrapLines).slice(0, 2).map((ln, i) => (
+          <Lbl key={i} x={195} y={288 + i * 21} size={16} fill={INK2}>{ln}</Lbl>
+        ))}
+        <line x1={90} y1={322} x2={300} y2={322} stroke="var(--hairline)" strokeWidth={1.2} />
       </motion.g>
 
       {/* the seal pops in with the house ease */}
@@ -208,10 +214,10 @@ function MStandards({ labels: L }: { labels: RbSafetyLabels }) {
         <circle cx={300} cy={348} r={16.5} fill="none" stroke={AMBER} strokeWidth={1} strokeDasharray="2.5 3" />
         <Check x={300} y={348} size={24} color={AMBER} />
       </motion.g>
-      <Lbl x={252} y={348} size={12.5} fill={AMBER} anchor="end">{L.stampCap}</Lbl>
+      <Lbl x={252} y={348} size={16} fill={AMBER} anchor="end">{L.stampCap}</Lbl>
 
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.45, ...EASE }}>
-        <Chip x={195} y={430} label={L.certChip} color={GREEN} fontSize={13} h={30} />
+        <Chip x={195} y={430} label={L.certChip} color={GREEN} fontSize={16} h={30} />
       </motion.g>
       <NoteLines text={L.standardsNote} y={486} />
     </motion.g>
@@ -250,14 +256,14 @@ function MSss({ labels: L, stepT }: { labels: RbSafetyLabels; stepT: number }) {
       </g>
 
       {/* the zone legend — the radii printed FROM the module (fmtLen) */}
-      <Chip x={112} y={130} label={`${L.warnWord} ${fmtLen(ARM_WARN_M, L.lang)} · ${fmtLen(ROVER_WARN_M, L.lang)}`} color={AMBER} fontSize={12.5} h={26} />
-      <Chip x={112} y={162} label={`${L.stopWord} ${fmtLen(ARM_STOP_M, L.lang)} · ${fmtLen(ROVER_STOP_M, L.lang)}`} color={DANGER} fontSize={12.5} h={26} />
+      <Chip x={112} y={130} label={`${L.warnWord} ${fmtLen(ARM_WARN_M, L.lang)} · ${fmtLen(ROVER_WARN_M, L.lang)}`} color={AMBER} fontSize={16} h={28} />
+      <Chip x={112} y={162} label={`${L.stopWord} ${fmtLen(ARM_STOP_M, L.lang)} · ${fmtLen(ROVER_STOP_M, L.lang)}`} color={DANGER} fontSize={16} h={28} />
 
       {/* the speed readout: the module's state, at full phone size */}
-      <Lbl x={195} y={352} size={13} fill={INK2}>{L.speedLabel}</Lbl>
+      <Lbl x={195} y={352} size={16} fill={INK2}>{L.speedLabel}</Lbl>
       <Lbl x={195} y={384} size={19} weight={800} fill={stateColor}>{stateWord}</Lbl>
-      <Chip x={195} y={418} label={`${sep.toFixed(2)} m · ${speed.toFixed(2)} m/s`} color={stateColor} fontSize={13} h={26} />
-      <Lbl x={195} y={446} size={12.5} fill={INK2}>{L.sepLabel}</Lbl>
+      <Chip x={195} y={418} label={`${sep.toFixed(2)} m · ${speed.toFixed(2)} m/s`} color={stateColor} fontSize={16} h={28} />
+      <Lbl x={195} y={446} size={16} fill={INK2}>{L.sepLabel}</Lbl>
 
       <NoteLines text={L.sssNote} y={486} />
     </motion.g>
@@ -277,7 +283,7 @@ function MEthics({ labels: L }: { labels: RbSafetyLabels }) {
       {chips.map((c, i) => (
         <motion.g key={c.label} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 + i * 0.25, ...EASE }}>
-          <Chip x={195} y={c.y} label={c.label} color={c.color} fontSize={13} h={28} />
+          <Chip x={195} y={c.y} label={c.label} color={c.color} fontSize={16} h={30} />
           <line x1={195} y1={c.y + 15} x2={195} y2={c.y + 38} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="3 5" opacity={0.55} />
         </motion.g>
       ))}
@@ -289,7 +295,7 @@ function MEthics({ labels: L }: { labels: RbSafetyLabels }) {
       </motion.g>
 
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5, ...EASE }}>
-        <Chip x={195} y={480} label={L.verdict} color={GREEN} fontSize={13} h={30} />
+        <Chip x={195} y={480} label={L.verdict} color={GREEN} fontSize={16} h={30} />
       </motion.g>
     </motion.g>
   );

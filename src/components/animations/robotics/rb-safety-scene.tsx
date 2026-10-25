@@ -304,9 +304,12 @@ function StepSss({ labels: L, stepT }: { labels: RbSafetyLabels; stepT?: number 
       </g>
 
       {/* the zone legend — the radii printed FROM the module (fmtLen),
-          never hand-typed prose digits (the D8 prose-number law) */}
-      <Chip x={190} y={150} label={`${L.warnWord} ${fmtLen(ARM_WARN_M, L.lang)} · ${fmtLen(ROVER_WARN_M, L.lang)}`} color={AMBER} fontSize={12} h={26} />
-      <Chip x={190} y={184} label={`${L.stopWord} ${fmtLen(ARM_STOP_M, L.lang)} · ${fmtLen(ROVER_STOP_M, L.lang)}`} color={DANGER} fontSize={12} h={26} />
+          never hand-typed prose digits (the D8 prose-number law).
+          Sits under the yard's left edge: at the old (190,150/184) the
+          stop chip ran 0.47 under the arm's joint badge (the 1440 s4
+          overlap the regate caught) */}
+      <Chip x={250} y={466} label={`${L.warnWord} ${fmtLen(ARM_WARN_M, L.lang)} · ${fmtLen(ROVER_WARN_M, L.lang)}`} color={AMBER} fontSize={12} h={26} />
+      <Chip x={250} y={498} label={`${L.stopWord} ${fmtLen(ARM_STOP_M, L.lang)} · ${fmtLen(ROVER_STOP_M, L.lang)}`} color={DANGER} fontSize={12} h={26} />
 
       {/* right panel: the speed bar steps down at the ring crossings —
           its slow tick sits at 146·SLOW_MPS, from the module */}

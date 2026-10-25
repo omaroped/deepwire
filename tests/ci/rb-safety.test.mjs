@@ -219,8 +219,8 @@ ok("the phone robot is the rb-kit ArmGlyph/MobileRobotGlyph (one kit)",
 {
   const sizes = [...mobSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   const fonts = [...mobSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
-  ok(`every authored Lbl size ≥ 12 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 12);
-  ok(`every authored chip fontSize ≥ 12 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 12);
+  ok(`every authored Lbl size ≥ 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);
+  ok(`every authored chip fontSize ≥ 16 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 16);
 }
 {
   const xs = [...mobSrc.matchAll(/(?:^|[^.\w])x=\{(\d+)\}/g)].map((m) => Number(m[1]));

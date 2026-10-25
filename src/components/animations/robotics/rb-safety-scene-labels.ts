@@ -7,6 +7,9 @@
    ============================================================ */
 
 export interface RbSafetyLabels {
+  lang: "ar" | "en";
+  warnWord: string;
+  stopWord: string;
   title: string;
   s1Hint: string;
   s2Hint: string;
@@ -43,6 +46,9 @@ export interface RbSafetyLabels {
 
 export const RB_SAFETY_SCENE_LABELS: Record<"ar" | "en", RbSafetyLabels> = {
   ar: {
+    lang: "ar",
+    warnWord: "تحذير",
+    stopWord: "توقف",
     title: "السلامة والتطبيقات والأخلاق",
     s1Hint: "أسرع وأقوى من أي إنسان — والسياج شرط تشغيل لا يقبل النقاش",
     s2Hint: "حدود قوة في المفاصل وتوقف لحظة اللمس — هكذا صار التعاون ممكنًا",
@@ -72,6 +78,9 @@ export const RB_SAFETY_SCENE_LABELS: Record<"ar" | "en", RbSafetyLabels> = {
     verdict: "السلامة صفة للتطبيق كله لا للآلة",
   },
   en: {
+    lang: "en",
+    warnWord: "warning",
+    stopWord: "stop",
     title: "Safety, Applications & Ethics",
     s1Hint: "faster and stronger than any human — the fence is non-negotiable",
     s2Hint: "force limits in the joints, a stop at first touch — collaboration made possible",

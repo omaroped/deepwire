@@ -27,7 +27,8 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Check, Aura } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RbSafetyLabels } from "./rb-safety-scene-labels";
-import { ArmGlyph, WorkerGlyph, ScaleGlyph, arcPath } from "./rb-safety-kit";
+import { WorkerGlyph, ScaleGlyph, arcPath } from "./rb-safety-kit";
+import { ArmGlyph, MobileRobotGlyph, fitView, makeView, q2, type View } from "./rb-kit";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -41,6 +42,50 @@ const DANGER = "var(--danger)";
 /* the shared factory floor — both eras of robot stand on it */
 const FLOOR_Y = 396;
 
+/* ---------- D13: the ONE metre views (fitView — no hand placement) ----------
+   ARM_VIEW: the side-view plane of the 2-link arm (links 0.42 + 0.34 m,
+   the D5 links) mounted on a 0.12 m pedestal; the drawn arm IS the kit's
+   fk — no scene-side stick drawing survives (FINISH-LINE §8). */
+const ARM_LINKS = [0.42, 0.34] as const;
+const ARM_VIEW: View = (() => {
+  const r = ARM_LINKS[0] + ARM_LINKS[1];
+  const v = fitView({ minX: -r - 0.06, minY: -0.02, maxX: r + 0.06, maxY: r + 0.14 }, 300, 236, 16);
+  return makeView({ x: v.origin.x, y: v.origin.y }, v.pxPerM);
+})();
+/* the arm's base lands here on the floor line (screen px, derived once) */
+const ARM_BASE_PX = { x: 360, y: FLOOR_Y - q2(0.12 * ARM_VIEW.pxPerM) };
+
+/* the old swing choreography, now as DEGREES on the kit arm's q —
+   the same authored values, interpolated on the step clock (deterministic) */
+const SWING_T = [0, 0.25, 0.5, 0.75, 1];
+const SWING_Q1 = [-30, 26, -26, 30, -30];
+const SWING_Q2 = [16, -18, 16, -14, 16];
+const DECEL_T = [0, 0.14, 0.28, 0.42, 0.55, 0.68, 0.8, 0.9, 1];
+const DECEL_Q1 = [38, -32, 26, -18, 11, -5, 2, 0, 0];
+const DECEL_Q2 = [22, -18, 14, -10, 6, -3, 1, 0, 0];
+
+function interpKeys(times: number[], vals: number[], t: number): number {
+  const u = Math.min(Math.max(t, 0), 1);
+  let i = 0;
+  while (i < times.length - 2 && u > times[i + 1]) i++;
+  const k = (u - times[i]) / (times[i + 1] - times[i] || 1);
+  return q2((vals[i] + (vals[i + 1] - vals[i]) * k) * (Math.PI / 180));
+}
+
+/* ---------- the SSS yard: one top-down metre view for BOTH robots ----------
+   the arm on its pedestal (left) + the rover (right); rings at TRUE metre
+   radii around each; the person walks toward the rover (the §5 demo). */
+const YARD_VIEW: View = fitView({ minX: -0.2, minY: -0.2, maxX: 3.4, maxY: 2.4 }, 620, 300, 22);
+const ARM_AT: View = makeView(
+  { x: q2(YARD_VIEW.toScreen({ x: 0.55, y: 1.1 }).x), y: q2(YARD_VIEW.toScreen({ x: 0.55, y: 1.1 }).y) },
+  YARD_VIEW.pxPerM
+);
+const ROVER_HOME = { x: 2.55, y: 1.1 };
+const ARM_WARN_M = 0.9;
+const ARM_STOP_M = 0.5;
+const ROVER_WARN_M = 0.6;
+const ROVER_STOP_M = 0.3;
+
 export function RbSafetyScene({ step, stepT = 0, labels }: GuidedSceneProps<RbSafetyLabels>) {
   const L = labels;
   return (
@@ -48,8 +93,8 @@ export function RbSafetyScene({ step, stepT = 0, labels }: GuidedSceneProps<RbSa
       <Lbl x={480} y={54} size={20} weight={700}>
         {L.title}
       </Lbl>
-      {step === 0 ? <StepCaged labels={L} /> : null}
-      {step === 1 ? <StepCobot labels={L} /> : null}
+      {step === 0 ? <StepCaged labels={L} stepT={stepT} /> : null}
+      {step === 1 ? <StepCobot labels={L} stepT={stepT} /> : null}
       {step === 2 ? <StepStandards labels={L} /> : null}
       {step === 3 ? <StepSss labels={L} stepT={stepT} /> : null}
       {step === 4 ? <StepEthics labels={L} /> : null}
@@ -59,7 +104,7 @@ export function RbSafetyScene({ step, stepT = 0, labels }: GuidedSceneProps<RbSa
 
 /* ---------- Step 1: caged — the giant behind the fence ---------- */
 
-function StepCaged({ labels: L }: { labels: RbSafetyLabels }) {
+function StepCaged({ labels: L, stepT }: { labels: RbSafetyLabels; stepT?: number }) {
   const posts = [140, 206, 272, 338, 404, 470, 536, 600];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -80,16 +125,17 @@ function StepCaged({ labels: L }: { labels: RbSafetyLabels }) {
       {/* the floor */}
       <line x1={100} y1={FLOOR_Y} x2={860} y2={FLOOR_Y} stroke="var(--ink-3)" strokeWidth={1.4} opacity={0.6} />
 
-      {/* the arm: fast, aggressive swings on an endless cycle */}
-      <path d={arcPath(360, 386, 108, -118, -62)} fill="none" stroke={AMBER} strokeWidth={1.6} strokeDasharray="5 6" opacity={0.5} />
-      <path d={arcPath(360, 386, 88, -114, -66)} fill="none" stroke={AMBER} strokeWidth={1.4} strokeDasharray="4 7" opacity={0.3} />
-      <ArmGlyph
-        bx={360}
-        by={386}
-        color={AMBER}
-        shoulder={{ rotate: [-30, 26, -26, 30, -30], transition: { duration: 2.2, times: [0, 0.25, 0.5, 0.75, 1], ease: "easeInOut", repeat: Infinity } }}
-        elbow={{ rotate: [16, -18, 16, -14, 16], transition: { duration: 2.2, times: [0, 0.25, 0.5, 0.75, 1], ease: "easeInOut", repeat: Infinity } }}
-      />
+      {/* the arm: the kit's real fk, swinging on the step clock (D13 swap) */}
+      <path d={arcPath(ARM_BASE_PX.x, ARM_BASE_PX.y, q2(1.0 * ARM_VIEW.pxPerM), -118, -62)} fill="none" stroke={AMBER} strokeWidth={1.6} strokeDasharray="5 6" opacity={0.5} />
+      <path d={arcPath(ARM_BASE_PX.x, ARM_BASE_PX.y, q2(0.82 * ARM_VIEW.pxPerM), -114, -66)} fill="none" stroke={AMBER} strokeWidth={1.4} strokeDasharray="4 7" opacity={0.3} />
+      <g transform={`translate(${ARM_BASE_PX.x} ${ARM_BASE_PX.y})`}>
+        <ArmGlyph
+          q={[interpKeys(SWING_T, SWING_Q1, stepT ?? 0), interpKeys(SWING_T, SWING_Q2, stepT ?? 0)]}
+          links={ARM_LINKS as unknown as number[]}
+          view={ARM_VIEW}
+          lang={L.lang}
+        />
+      </g>
 
       {/* the worker — safely outside the fence */}
       <WorkerGlyph x={720} y={FLOOR_Y} color={ACC} />
@@ -116,7 +162,7 @@ function StepCaged({ labels: L }: { labels: RbSafetyLabels }) {
 const DECEL_TIMES = [0, 0.14, 0.28, 0.42, 0.55, 0.68, 0.8, 0.9, 1];
 const COBOT_DUR = 3.4;
 
-function StepCobot({ labels: L }: { labels: RbSafetyLabels }) {
+function StepCobot({ labels: L, stepT }: { labels: RbSafetyLabels; stepT?: number }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s2Hint}</Lbl>
@@ -130,23 +176,24 @@ function StepCobot({ labels: L }: { labels: RbSafetyLabels }) {
 
       {/* the speed arcs shrink as the hand nears */}
       <motion.g
-        style={{ transformOrigin: "330px 386px" }}
+        style={{ transformOrigin: `${ARM_BASE_PX.x - 30}px ${ARM_BASE_PX.y}px` }}
         initial={{ scale: 1, opacity: 0 }}
         animate={{ scale: [1, 1, 0.78, 0.5, 0.3], opacity: [0, 0.85, 0.55, 0.3, 0.18] }}
         transition={{ duration: COBOT_DUR, times: [0, 0.35, 0.55, 0.78, 1], ease: "linear" }}
       >
-        <path d={arcPath(330, 386, 108, -118, -62)} fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="5 6" />
-        <path d={arcPath(330, 386, 88, -114, -66)} fill="none" stroke={GREEN} strokeWidth={1.5} strokeDasharray="4 7" />
+        <path d={arcPath(ARM_BASE_PX.x - 30, ARM_BASE_PX.y, q2(1.0 * ARM_VIEW.pxPerM), -118, -62)} fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="5 6" />
+        <path d={arcPath(ARM_BASE_PX.x - 30, ARM_BASE_PX.y, q2(0.82 * ARM_VIEW.pxPerM), -114, -66)} fill="none" stroke={GREEN} strokeWidth={1.5} strokeDasharray="4 7" />
       </motion.g>
 
-      {/* the arm's swings decay to a full stop */}
-      <ArmGlyph
-        bx={330}
-        by={386}
-        color={CYAN}
-        shoulder={{ rotate: [38, -32, 26, -18, 11, -5, 2, 0, 0], transition: { duration: COBOT_DUR, times: DECEL_TIMES, ease: "easeInOut" } }}
-        elbow={{ rotate: [22, -18, 14, -10, 6, -3, 1, 0, 0], transition: { duration: COBOT_DUR, times: DECEL_TIMES, ease: "easeInOut" } }}
-      />
+      {/* the arm's swings decay to a full stop — the kit fk, q decays (D13) */}
+      <g transform={`translate(${ARM_BASE_PX.x - 30} ${ARM_BASE_PX.y})`}>
+        <ArmGlyph
+          q={[interpKeys(DECEL_T, DECEL_Q1, stepT ?? 0), interpKeys(DECEL_T, DECEL_Q2, stepT ?? 0)]}
+          links={ARM_LINKS as unknown as number[]}
+          view={ARM_VIEW}
+          lang={L.lang}
+        />
+      </g>
 
       {/* the worker walks in and stops close to the stopped arm */}
       <motion.g
@@ -202,45 +249,57 @@ function StepStandards({ labels: L }: { labels: RbSafetyLabels }) {
   );
 }
 
-/* ---------- Step 4: sss — coexistence by numbers (stepT-driven) ---------- */
-
-/* ring crossings land exactly on the deterministic thresholds:
-   outer crossed at 0.33, mid at 0.66, inner at the stop (≈1.0) */
-function StepSss({ labels: L, stepT }: { labels: RbSafetyLabels; stepT: number }) {
-  const t = Math.max(0, Math.min(1, stepT));
-  const dotX =
-    t <= 0.33
-      ? 700 + ((470 - 700) * t) / 0.33
-      : t <= 0.66
-        ? 470 + ((430 - 470) * (t - 0.33)) / 0.33
-        : 430 + ((386 - 430) * (t - 0.66)) / 0.34;
-  const speed = t >= 0.98 ? 0 : t >= 0.66 ? 0.25 : t >= 0.33 ? 0.55 : 1;
-  const stateColor = t >= 0.66 ? DANGER : t >= 0.33 ? AMBER : GREEN;
-  const stateWord = t >= 0.98 ? L.spdStop : t >= 0.33 ? L.spdSlow : L.spdFast;
-  const sep = ((dotX - 330) / 100).toFixed(1);
-  const fillH = 146 * speed;
+/* ---------- Step 4: sss — coexistence by numbers (stepT-driven) ----------
+   ONE top-down metre yard: the arm on its pedestal AND the rover, each
+   inside its TRUE warning/stop rings (metres — the kit palette); the
+   person walks toward the ROVER, the rover's speed drops at the warning
+   ring and reaches 0.00 m/s at the stop ring (the §5 demo). The arm's
+   rings teach that the same rule guards both machines. */
+function StepSss({ labels: L, stepT }: { labels: RbSafetyLabels; stepT?: number }) {
+  const t = Math.max(0, Math.min(1, stepT ?? 0));
+  /* the person's walk: from the yard's east edge to the stop ring's edge,
+     the ring crossings land on the deterministic thresholds 0.45 / 0.8 */
+  const pathT = Math.min(1, t / 0.8);
+  const wx = q2(3.25 - pathT * (3.25 - (ROVER_HOME.x + ROVER_STOP_M + 0.05)));
+  const wy = ROVER_HOME.y;
+  const speed = t >= 0.8 ? 0 : t >= 0.45 ? 0.45 : 1.0;
+  const stateColor = t >= 0.8 ? DANGER : t >= 0.45 ? AMBER : GREEN;
+  const stateWord = t >= 0.8 ? L.spdStop : t >= 0.45 ? L.spdSlow : L.spdFast;
+  const sep = q2(Math.max(0, wx - ROVER_HOME.x));
+  const fillH = q2(146 * speed);
+  const ringPx = (m: number) => q2(m * YARD_VIEW.pxPerM);
+  const toS = (p: { x: number; y: number }) => YARD_VIEW.toScreen(p);
+  const armBase = toS({ x: 0.55, y: 1.1 });
+  const roverC = toS(ROVER_HOME);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s4Hint}</Lbl>
 
-      {/* the approach line + the three monitoring rings */}
-      <line x1={386} y1={316} x2={694} y2={316} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="2 6" opacity={0.6} />
-      <circle cx={330} cy={316} r={140} fill="none" stroke={GREEN} strokeWidth={2} opacity={t >= 0.33 ? 0.95 : 0.55} />
-      <circle cx={330} cy={316} r={100} fill="none" stroke={AMBER} strokeWidth={2} opacity={t >= 0.66 ? 0.95 : 0.55} />
-      <circle cx={330} cy={316} r={56} fill="none" stroke={DANGER} strokeWidth={2} opacity={t >= 0.98 ? 0.95 : 0.55} />
+      {/* the yard floor line (side reference) */}
+      <line x1={170} y1={430} x2={790} y2={430} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="2 6" opacity={0.5} />
 
-      {/* the floor + the monitored robot */}
-      <line x1={140} y1={FLOOR_Y} x2={560} y2={FLOOR_Y} stroke="var(--ink-3)" strokeWidth={1.4} opacity={0.6} />
-      <Aura x={330} y={318} r={46} color={CYAN} pulse={false} />
-      <ArmGlyph bx={330} by={386} color={CYAN} l1={64} l2={48} />
-
-      {/* the worker dot rides stepT across the rings */}
-      <g transform={`translate(${dotX} 316)`}>
-        <circle r={9} fill="none" stroke={ACC} strokeWidth={1.6} opacity={0.6} />
-        <circle r={5} fill={ACC} className="dw-glow-robotics" />
+      {/* the arm + its TRUE rings (warning 0.90 m, stop 0.50 m) */}
+      <circle cx={armBase.x} cy={armBase.y} r={ringPx(ARM_WARN_M)} fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray="7 5" opacity={0.7} />
+      <circle cx={armBase.x} cy={armBase.y} r={ringPx(ARM_STOP_M)} fill="none" stroke={DANGER} strokeWidth={2} opacity={0.7} />
+      <g transform={`translate(${armBase.x} ${armBase.y})`}>
+        <ArmGlyph q={[interpKeys(DECEL_T, DECEL_Q1, 0.9), interpKeys(DECEL_T, DECEL_Q2, 0.9)]} links={ARM_LINKS as unknown as number[]} view={ARM_AT} lang={L.lang} />
       </g>
 
-      {/* right panel: the speed bar steps down at 0.33 / 0.66 / stop */}
+      {/* the rover + its rings (warning 0.60 m, stop 0.30 m) */}
+      <circle cx={roverC.x} cy={roverC.y} r={ringPx(ROVER_WARN_M)} fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray="7 5" opacity={0.7} />
+      <circle cx={roverC.x} cy={roverC.y} r={ringPx(ROVER_STOP_M)} fill="none" stroke={DANGER} strokeWidth={2} opacity={0.7} />
+      <MobileRobotGlyph pose={{ x: ROVER_HOME.x, y: ROVER_HOME.y, th: Math.PI }} view={YARD_VIEW} lang={L.lang} />
+
+      {/* the person walks in along the lane (the kit person, side icon) */}
+      <g transform={`translate(${q2(toS({ x: wx, y: wy }).x)} ${q2(toS({ x: wx, y: wy }).y)})`}>
+        <WorkerGlyph x={0} y={0} color={ACC} />
+      </g>
+
+      {/* the zone legend (metres — never hand-typed prose digits) */}
+      <Chip x={190} y={150} label={`${L.warnWord} 0.90 m · 0.60 m`} color={AMBER} fontSize={12} h={26} />
+      <Chip x={190} y={184} label={`${L.stopWord} 0.50 m · 0.30 m`} color={DANGER} fontSize={12} h={26} />
+
+      {/* right panel: the rover's speed steps down at the ring crossings */}
       <rect x={706} y={166} width={168} height={226} rx={12} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.4} />
       <Lbl x={790} y={188} size={13} weight={700} fill="var(--ink)">{L.speedLabel}</Lbl>
       <rect x={770} y={202} width={40} height={150} rx={8} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.4} />
@@ -249,9 +308,9 @@ function StepSss({ labels: L, stepT }: { labels: RbSafetyLabels; stepT: number }
       {fillH > 0 ? <rect x={773} y={349 - fillH} width={34} height={fillH} rx={6} fill={stateColor} opacity={0.85} /> : null}
       <Lbl x={790} y={374} size={13} weight={700} fill={stateColor}>{stateWord}</Lbl>
 
-      {/* the separation readout */}
+      {/* the separation readout in real metres + the speed in m/s */}
       <Lbl x={790} y={418} size={12} fill="var(--ink-2)">{L.sepLabel}</Lbl>
-      <Chip x={790} y={446} label={`${sep} m`} color={stateColor} fontSize={13.5} h={26} />
+      <Chip x={790} y={446} label={`${sep.toFixed(2)} m · ${speed.toFixed(2)} m/s`} color={stateColor} fontSize={13} h={26} />
 
       <Lbl x={480} y={486} size={12.5} fill="var(--ink-2)">{L.sssNote}</Lbl>
     </motion.g>

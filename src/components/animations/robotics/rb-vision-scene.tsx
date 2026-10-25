@@ -31,7 +31,7 @@ import type { RbVisionLabels } from "./rb-vision-scene-labels";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import {
-  CELL, EDGE, GCX, GCY, KEYPOINTS, MUG_BODY, MUG_HANDLE_D, PIX,
+  CELL, EDGE, GCX, GCY, KEYPOINTS, MUG_BODY, MUG_HANDLE_D, PIX, PIX_COLS, PIX_ROWS, sobelEdges,
   cellX, cellY, KeyCross, levelFill, MugGlyph,
 } from "./rb-vision-kit";
 
@@ -102,10 +102,12 @@ function StepPixels({ labels: L }: { labels: RbVisionLabels }) {
         {PIX.map((v, k) => {
           const f = levelFill(v);
           return (
-            <motion.rect key={k} x={cellX(k % 10)} y={cellY(Math.floor(k / 10))} width={CELL} height={CELL} rx={5}
+            <motion.rect key={k} x={cellX(k % PIX_COLS)} y={cellY(Math.floor(k / PIX_COLS))} width={CELL} height={CELL} rx={5}
               fill={f.fill} fillOpacity={f.op}
               initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-              transition={{ delay: 1.0 + ((k % 10) + Math.floor(k / 10)) * 0.042, duration: 0.32 }} />
+              transition={{ delay: 1.0 + ((k % 10) + Math.floor(k / 10)) * 0.042, duration: 0.32 }}>
+              <title>{`${v}`}</title>
+            </motion.rect>
           );
         })}
         {SAMPLES.map(([c, r, n], k) => (
@@ -128,15 +130,22 @@ function StepPixels({ labels: L }: { labels: RbVisionLabels }) {
 /* ---------- Step 2: edges — the contour lights where brightness jumps ---------- */
 
 function StepEdges({ labels: L }: { labels: RbVisionLabels }) {
+  /* the REAL edge computation (§5): Sobel over the authored 10×7 image */
+  const sob = sobelEdges();
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s2Hint}</Lbl>
 
-      {/* the illuminated grid: same silhouette, left→right gradient */}
+      {/* the computed edges: a real Sobel over PIX renders here (D13 §5) —
+          each cell carries its magnitude as a hover title */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
-        {EDGE.map((v, k) => {
+        {sob.map((v, k) => {
           const f = levelFill(v);
-          return <rect key={k} x={cellX(k % 10)} y={cellY(Math.floor(k / 10))} width={CELL} height={CELL} rx={5} fill={f.fill} fillOpacity={f.op} />;
+          return (
+            <rect key={k} x={cellX(k % PIX_COLS)} y={cellY(Math.floor(k / PIX_COLS))} width={CELL} height={CELL} rx={5} fill={f.fill} fillOpacity={f.op}>
+              <title>{`${v}`}</title>
+            </rect>
+          );
         })}
       </motion.g>
 

@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 08:30 — lead D8 evidence (2849070): REJECTED, caption still clipped; numeric fix still owed
+
+- 10 full 390×844 shots were viewed, and s4-en has the numbers right for its 15° pan: P in camera (0.43, 0.18) matches `poses.ts` (0.4307, 0.1846).
+- **Defect, the original D8 reopen item, still open:** in `rb-frames-s4-en-390-full.png` the caption "the ball never moved a centimeter" runs past the arena's inner frame and through the right ruler border ("centimeter" is cut by the tick border). The "camera" label also touches the rover sprite. Shorten or wrap the caption, or anchor it to the frame centre, and move the camera label clear of the sprite.
+- **Law to add:** at the 390 mobile layout, in en and ar and for every step, each caption and frame-label bbox lies inside the arena's inner rect with ≥ 4 px clearance and does not intersect the rover sprite bbox.
+- **Still owed from the earlier 3a4f507 order:** the base prose still says `(0.42, 0.20)` in content.yaml, quiz.yaml, `src/content/robotics/rb-frames.ts` and the generated file. The correct value is **(0.42, 0.21)**. Add the prose-vs-poses number law.
+- Re-shoot all 10 after both fixes. D8 stays REOPENED.
+
 ## 2026-10-25 08:26 — w2 D10 visual fixes (512c636): ACCEPTED → D10 DONE (one cleanup)
 
 - s4: the check badge is now at the card's top-right corner, and both FOV labels (٦٠° and ٢٠°) read clean in the 390×844 shot (viewed). The new law checks that the check bbox stays inside the card and clears all 4 labels by at least 20 u. Green.

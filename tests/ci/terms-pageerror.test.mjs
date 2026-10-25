@@ -30,18 +30,17 @@
  *      failed) when chromium is absent on the machine — same tolerance
  *      as visual-truth-fixture (ORDERS 16:57: "environment, not code").
  *
- * Build policy: reuses .next/standalone unless a file under src/ is
- * newer than the build stamp (then rebuilds once, the same `bun run
- * build` the deploy uses — never a bespoke weaker pipeline).
+ * Server harness: the shared standalone-server helper (build-or-reuse
+ * by src/ freshness, spawn on a free port — the same `bun run build`
+ * the deploy uses).
  *
  *   Run: bun tests/ci/terms-pageerror.test.mjs
  */
-import net from "node:net";
-import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { ensureStandaloneServer, launchChromium } from "./standalone-server.mjs";
 
-const repo = path.resolve(import.meta.dir, "..", "..");
+const repo = path.resolve(import.meta.dirname, "..", "..");
 const read = (p) => fs.readFileSync(path.join(repo, p), "utf8");
 
 let failures = 0;
@@ -72,72 +71,21 @@ expect("the banner imports them from @/lib/terms", /import \{ TERMS_VERSION, TER
 const layoutSrc = read("src/app/[locale]/layout.tsx");
 expect("the layout imports the constants from @/lib/terms (server-safe)", /import \{ TERMS_VERSION, TERMS_HASH \} from "@\/lib\/terms"/.test(layoutSrc));
 
-/* ---------- build (reuse unless src/ is newer than the stamp) ---------- */
+/* ---------- phases 1 + 2 — real pages over HTTP, then a browser ---------- */
 
-const standalone = path.join(repo, ".next", "standalone", "server.js");
-const stamp = path.join(repo, ".next", "BUILD_ID");
-const buildId = fs.existsSync(stamp) ? fs.statSync(stamp).mtimeMs : 0;
-let srcNewest = 0;
-const walk = (dir) => {
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) walk(p);
-    else srcNewest = Math.max(srcNewest, fs.statSync(p).mtimeMs);
-  }
-};
-walk(path.join(repo, "src"));
-const needsBuild = !fs.existsSync(standalone) || srcNewest > buildId;
-if (needsBuild) {
-  console.log("… building (standalone missing or stale — src/ newer than BUILD_ID)");
-  const b = spawnSync("bun", ["run", "build"], { cwd: repo, encoding: "utf8", timeout: 600_000 });
-  if (b.status !== 0 || !fs.existsSync(standalone)) {
-    console.log("✗ the production build failed — cannot serve pages for the law");
-    console.log((b.stdout || "").split("\n").slice(-25).join("\n"));
-    console.log((b.stderr || "").split("\n").slice(-25).join("\n"));
-    process.exit(1);
-  }
-} else {
-  console.log("… reusing the current standalone build");
-}
-
-/* ---------- phase 1 — server truth over real HTTP ---------- */
-
-const freePort = await new Promise((res) => {
-  const s = net.createServer();
-  s.listen(0, "127.0.0.1", () => {
-    const p = s.address().port;
-    s.close(() => res(p));
-  });
-});
-const serverLogs = [];
-const server = spawn("bun", [standalone], {
-  cwd: path.dirname(standalone),
-  env: { ...process.env, PORT: String(freePort), HOSTNAME: "127.0.0.1", NODE_ENV: "production", NEXT_TELEMETRY_DISABLED: "1" },
-  stdio: ["ignore", "pipe", "pipe"],
-});
-server.stdout.on("data", (d) => serverLogs.push(String(d)));
-server.stderr.on("data", (d) => serverLogs.push(String(d)));
-const base = `http://127.0.0.1:${freePort}`;
-
-let up = false;
-for (let i = 0; i < 120 && !up; i++) {
-  await new Promise((r) => setTimeout(r, 500));
-  try {
-    const h = await fetch(`${base}/ar`, { signal: AbortSignal.timeout(4000) });
-    if (h.status === 200) up = true;
-  } catch {}
-}
+const server = await ensureStandaloneServer();
+const browser = await launchChromium();
 try {
-  expect("the standalone production server is up", up);
-  if (!up) {
-    console.log("SERVER LOG TAIL:", serverLogs.join("").split("\n").slice(-20).join("\n"));
+  expect("the standalone production server is up", server.up);
+  if (!server.up) {
+    console.log("SERVER LOG TAIL:", server.logs.join("").split("\n").slice(-20).join("\n"));
   } else {
     /* the routes are /[locale]/[course]/[concept] (src/app/[locale]/[course]/[concept])
      * — the dns concept page the ORDERS 17:25 spec names (its /learn/ spelling
      * does not exist in the router; /en/networking/dns is the live URL). */
     const routes = ["/ar", "/en", "/en/networking/dns", "/ar/networking/dns"];
     for (const route of routes) {
-      const res = await fetch(base + route, { signal: AbortSignal.timeout(20_000) });
+      const res = await fetch(server.base + route, { signal: AbortSignal.timeout(20_000) });
       const html = await res.text();
       expect(`${route}: HTTP 200`, res.status === 200);
       expect(`${route}: the pre-paint terms check interpolates the LITERAL "beta-1"`, html.includes('terms.version === "beta-1"'));
@@ -148,63 +96,43 @@ try {
 
   /* ---------- phase 2 — browser truth (Playwright, chromium) ---------- */
 
-  if (up) {
-    let chromium = null;
-    try {
-      ({ chromium } = await import("playwright"));
-    } catch {
-      chromium = null;
-    }
-    if (!chromium) {
-      skip("playwright not importable in this environment");
+  if (server.up) {
+    if (!browser) {
+      skip("playwright/chromium unavailable in this environment");
     } else {
-      let browser = null;
-      try {
-        browser = await chromium.launch({ timeout: 30_000 });
-      } catch (e) {
-        browser = null;
-        console.log(`⊘ chromium not launchable here (${String(e).split("\n")[0].slice(0, 140)}) — browser phase skipped, environment not code`);
-        skipped++;
-      }
-      if (browser) {
-        const acceptedRecord = JSON.stringify({
-          version: "beta-1",
-          hash: "p1aceh0lder-d0tn0t-5h1p-bef0re-c0unse1",
-          acceptedAt: new Date().toISOString(),
-        });
-        for (const route of ["/ar", "/en"]) {
-          for (const withAcceptance of [true, false]) {
-            const context = await browser.newContext();
-            if (withAcceptance) {
-              await context.addInitScript(`try { localStorage.setItem("deepwire-terms-v1", ${JSON.stringify(acceptedRecord)}); } catch (e) {}`);
-            }
-            const page = await context.newPage();
-            const errors = [];
-            page.on("pageerror", (e) => errors.push(String(e)));
-            await page.goto(base + route, { waitUntil: "load", timeout: 45_000 });
-            await page.waitForTimeout(1200);
-            expect(`${route}${withAcceptance ? " (accepted)" : " (fresh)"}: ZERO pageerror`, errors.length === 0);
-            if (errors.length) console.log("   pageerrors:", errors.slice(0, 3).join(" | ").slice(0, 400));
-            const accepted = await page.evaluate(() => document.documentElement.getAttribute("data-terms-accepted"));
-            if (withAcceptance) {
-              expect(`${route}: a stored acceptance sets html[data-terms-accepted] pre-paint`, accepted === "1");
-            } else {
-              const bannerCount = await page.evaluate(() => document.querySelectorAll("body [class*='terms'], body [data-terms]").length);
-              expect(`${route}: fresh visit renders the terms banner (acceptance flow intact)`, bannerCount >= 1);
-            }
-            await context.close();
+      const acceptedRecord = JSON.stringify({
+        version: "beta-1",
+        hash: "p1aceh0lder-d0tn0t-5h1p-bef0re-c0unse1",
+        acceptedAt: new Date().toISOString(),
+      });
+      for (const route of ["/ar", "/en"]) {
+        for (const withAcceptance of [true, false]) {
+          const context = await browser.newContext();
+          if (withAcceptance) {
+            await context.addInitScript(`try { localStorage.setItem("deepwire-terms-v1", ${JSON.stringify(acceptedRecord)}); } catch (e) {}`);
           }
+          const page = await context.newPage();
+          const errors = [];
+          page.on("pageerror", (e) => errors.push(String(e)));
+          await page.goto(server.base + route, { waitUntil: "load", timeout: 45_000 });
+          await page.waitForTimeout(1200);
+          expect(`${route}${withAcceptance ? " (accepted)" : " (fresh)"}: ZERO pageerror`, errors.length === 0);
+          if (errors.length) console.log("   pageerrors:", errors.slice(0, 3).join(" | ").slice(0, 400));
+          const accepted = await page.evaluate(() => document.documentElement.getAttribute("data-terms-accepted"));
+          if (withAcceptance) {
+            expect(`${route}: a stored acceptance sets html[data-terms-accepted] pre-paint`, accepted === "1");
+          } else {
+            const bannerCount = await page.evaluate(() => document.querySelectorAll("body [class*='terms'], body [data-terms]").length);
+            expect(`${route}: fresh visit renders the terms banner (acceptance flow intact)`, bannerCount >= 1);
+          }
+          await context.close();
         }
-        await browser.close();
       }
     }
   }
 } finally {
-  server.kill("SIGTERM");
-  await new Promise((r) => setTimeout(r, 300));
-  try {
-    server.kill("SIGKILL");
-  } catch {}
+  if (browser) await browser.close().catch(() => {});
+  await server.stop();
 }
 
 /* ---------- verdict ---------- */

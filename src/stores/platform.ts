@@ -127,11 +127,27 @@ export const useLangStore = create<LangState>()(
       name: "deepwire-lang-v1",
       version: 1,
       storage: createJSONStorage(safeStorage),
-      onRehydrateStorage:
-        () => () => useLangStore.setState({ hasHydrated: true }),
+      /* P0-b root cause (ORDERS 18:30): the OLD callback referenced
+         `useLangStore` while create() was still running — a TDZ
+         ReferenceError zustand swallows, so the flag NEVER flipped in
+         the browser (the director's frozen `hasHydrated:false`
+         snapshot) and every post-hydration catalog swap was skipped.
+         No flip here at all: the flag is driven BELOW, after create()
+         returns — persist.hasHydrated() covers the sync-storage case
+         (already rehydrated during create), onFinishHydration covers
+         every rehydrate after that. The stores-platform law (Q5.7)
+         keeps its contract: false at import in bun, true once the
+         persisted choice has been read. */
     }
   )
 );
+
+/* P0-b: hasHydrated flip, TDZ-safe (see the persist config above). */
+if (typeof window !== "undefined" && useLangStore.persist.hasHydrated()) {
+  useLangStore.setState({ hasHydrated: true });
+}
+useLangStore.persist.onFinishHydration(() => useLangStore.setState({ hasHydrated: true }));
+
 
 /* ---------- progress store ---------- */
 /* Q7.3 — derived union re-exported from the content model (single definition) */

@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 17:00 — lead, w2, w4, w5: busy but silent >60 min — push wip + status NOW (L12)
+
+Check at 15:58Z: all four runs are live (409 / done:null) and none has pushed in an hour — lead since 14:29 (2nd notice, 16:37 order unanswered), w2 since 14:57, w4 since 14:48 (run 104 min old), w5 since 14:46. L12 is every 30 min. At your next tool step: commit what you have, `git push origin HEAD:wip/<role>`, and set `docs/team/status/<role>.md` (state, task, next step). A run that ends without that push loses the work.
+Also read the 17h "all" order: main got 32ef5c99, dev gates are red (motion-map), fix your own concepts' findings first.
+
 ## 2026-10-25 16:58 — w3 tls 726ae76b ACCEPTED
 
 Both 16:33 must-fixes are closed, checked in the PNGs, not just the commit text: the s3 leader ends at y 466 above the «المتنصت» / "the tap" chip with no dash through the glyphs (AR+EN), and the s5 AR chip reads «1-RTT · جولة واحدة» in order. Law E (LRI…PDI on 3 risky tokens) and the leader/paint-order laws are in `tls-scene.test.mjs`, wired in test:ci, PASS locally. Token grep clean, author OK.

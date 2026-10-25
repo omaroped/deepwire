@@ -37,6 +37,7 @@ import {
   typeOfLiteral, beats, announceWindow, outroWindow, plateauOk, lampDip,
 } from "../../src/lib/python/types-clock.ts";
 import { readFileSync } from "node:fs";
+import { PY_TYPES_LOOP_TEXTS } from "../../src/components/animations/ambient/python/py-types-loop-texts.ts";
 
 const near = (a, b) => Math.abs(a - b) < 1e-9;
 
@@ -158,6 +159,86 @@ ok("no user-visible literals — the component holds no Arabic text", !/[\u0600-
 ok("labels render from the texts file", loopSrc.includes("L.values") && loopSrc.includes("L.onward") && loopSrc.includes("L.theNameOwns") && loopSrc.includes("L.theBadgeRides"));
 const textsSrc = readFileSync(new URL("../../src/components/animations/ambient/python/py-types-loop-texts.ts", import.meta.url), "utf8");
 ok("the texts file keeps its inherited keys (additive-only contract)", ["values:", "onward:", "theNameOwns:", "theBadgeRides:"].every((k) => textsSrc.includes(k)));
+
+/* ---------- the font law (Director 08:42) ----------
+   The ambient stage renders 340 px inside the 390 phone card
+   (measured), scale 340/480 = 0.7083 — an authored size u renders
+   0.7083·u px, so ≥ 11 px needs u ≥ 15.53 → 16. */
+const MIN_U = Math.ceil((11 * 480) / 340);
+strictEq("the font floor is 16 u at the measured 340 px render", MIN_U, 16);
+const sizes = [...loopSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+ok(`every authored label size ≥ ${MIN_U} u (${sizes.length} labels found)`, sizes.length >= 4 && sizes.every((s) => s >= MIN_U));
+
+/* ---------- the no-overlap law (Director 08:42, estimator style) ----------
+   Authored coords + the bbox estimator: ~0.55 u/char latin, ~0.52
+   u/char arabic, vertical half-extent 0.6 u (dominant-baseline
+   middle). The bench point parses from the component; the 76×44 value
+   box, the 88×78 announce frame, the 44×22 type badge, the tag row
+   (y 34..62) and the caption column (x 379) are restated here and
+   PINNED to the source with includes() checks so the law cannot
+   drift silently. */
+const charW = (ch, u) => (/[\u0600-\u06FF]/.test(ch) ? 0.52 : 0.55) * u;
+const textW = (s, u) => [...s].reduce((w, ch) => w + charW(ch, u), 0);
+const halfH = (u) => 0.6 * u;
+const span = (s, u, x) => [x - textW(s, u) / 2, x + textW(s, u) / 2];
+const num = (name) => {
+  const m = loopSrc.match(new RegExp(`const ${name} = (\\d+)`));
+  if (!m) throw new Error(`law cannot parse ${name} from the component`);
+  return Number(m[1]);
+};
+const BENCH_X_C = num("BENCH_X"), BENCH_Y_C = num("BENCH_Y"), QUEUE_X_C = num("QUEUE_X");
+ok("the bench point is the pinned inspection centre (240, 122)", BENCH_X_C === 240 && BENCH_Y_C === 122);
+ok(
+  "the font-law containers are authored in the source (tag y 34, caption x 379, box 76×44, frame 88×78 @ BENCH_Y−54, badge 44×22 @ BENCH_Y−51, three 16 u rows @ BENCH_Y+62, bottom caption y 236)",
+  loopSrc.includes("x={206} y={34} width={68} height={28}") &&
+  loopSrc.includes("x={379} y={44} size={16}") &&
+  loopSrc.includes("x={-38} y={-22} width={76} height={44}") &&
+  loopSrc.includes("BENCH_X - 44} y={BENCH_Y - 54} width={88} height={78}") &&
+  loopSrc.includes("BENCH_Y - 51} width={44} height={22}") &&
+  (loopSrc.match(/y=\{BENCH_Y \+ 62\} size=\{16\}/g) || []).length === 3 &&
+  loopSrc.includes("y={236} size={16}"),
+);
+
+/* the value box honestly holds every REAL specimen at 16 u */
+for (const b of bs) {
+  const v = SPECIMENS[b.index].v;
+  ok(`the value box holds "${v}" at ${MIN_U} u (76 wide, 8 padding)`, textW(v, MIN_U) <= 76 - 8 && 2 * halfH(MIN_U) <= 44);
+}
+/* the type badge honestly holds the REAL type name at 16 u */
+for (const b of bs) {
+  const t = SPECIMENS[b.index].t;
+  ok(`the type badge holds "${t}" at ${MIN_U} u (44 wide, 8 padding)`, textW(t, MIN_U) <= 44 - 8 && 2 * halfH(MIN_U) <= 22);
+}
+/* the frame surrounds the settled box; the stacks keep their gaps:
+   tag (34..62) → badge (71..93) → box (100..144), frame 68..146 */
+ok("the announce frame surrounds the 76×44 value box",
+  BENCH_X_C - 44 <= BENCH_X_C - 38 - 4 && BENCH_X_C + 44 >= BENCH_X_C + 38 + 4 &&
+  BENCH_Y_C - 54 <= BENCH_Y_C - 22 - 8 && BENCH_Y_C - 54 + 78 >= BENCH_Y_C + 22 + 1);
+ok("the type badge clears the value box below it (stack ≥ 2)", BENCH_Y_C - 51 + 22 <= BENCH_Y_C - 22 - 2);
+ok("the name tag clears the badge stack below it (stack ≥ 6)", 34 + 28 <= BENCH_Y_C - 51 - 6);
+ok("the value box enters from the queue inside the viewBox", QUEUE_X_C - 38 >= 2 && BENCH_X_C + 38 <= 478);
+
+/* the static captions, both locales: inside the stage, and the
+   co-visible rows never touch. The 184 row (values | type(x) |
+   onward) holds for the WHOLE cycle in overlapping windows. */
+const typeLine = `type(x) → <class '${SPECIMENS[bs[0].index].t}'>`;
+for (const lang of ["ar", "en"]) {
+  const T = PY_TYPES_LOOP_TEXTS[lang];
+  for (const [key, x, y] of [["values", 90, BENCH_Y_C + 62], ["onward", 390, BENCH_Y_C + 62], ["theNameOwns", 379, 44], ["theBadgeRides", 240, 236]]) {
+    const [l, r] = span(T[key], MIN_U, x);
+    ok(`[${lang}] "${T[key]}" lies inside the 480 stage (x ${l.toFixed(0)}..${r.toFixed(0)})`, l >= 4 && r <= 476);
+    ok(`[${lang}] "${T[key]}" sits inside the 270 stage (y band ${(y - halfH(MIN_U)).toFixed(1)}..${(y + halfH(MIN_U)).toFixed(1)})`, y - halfH(MIN_U) >= 2 && y + halfH(MIN_U) <= 268);
+  }
+  const vr = span(T.values, MIN_U, 90)[1];
+  const [tl, tr] = span(typeLine, MIN_U, BENCH_X_C);
+  const ol = span(T.onward, MIN_U, 390)[0];
+  ok(`[${lang}] the readout row: values clears type(x) by ≥ 8 (gap ${(tl - vr).toFixed(1)})`, tl - vr >= 8);
+  ok(`[${lang}] the readout row: type(x) clears onward by ≥ 8 (gap ${(ol - tr).toFixed(1)})`, ol - tr >= 8);
+  const nl = span(T.theNameOwns, MIN_U, 379)[0];
+  ok(`[${lang}] the name-owns caption clears the 68-wide tag by ≥ 8 (gap ${(nl - 274).toFixed(1)})`, nl - 274 >= 8);
+  ok(`[${lang}] the name-owns caption clears the announce frame below it (≥ 6)`, 44 + halfH(MIN_U) <= BENCH_Y_C - 54 - 6);
+  ok(`[${lang}] the bottom caption clears the readout row above it (≥ 6)`, 236 - halfH(MIN_U) >= BENCH_Y_C + 62 + halfH(MIN_U) + 6);
+}
 
 const f = failures();
 if (f) {

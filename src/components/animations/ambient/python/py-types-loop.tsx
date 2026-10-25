@@ -37,6 +37,13 @@
    L2 fill: the bench spans 400/480 = 83 % of the stage width;
    the tag → bench → console stack fills it vertically.
 
+   FONT LAW (Director 08:42): the 480-wide stage renders 340 px
+   inside the 390 phone card (measured), so an authored size u shows
+   at 0.7083·u px and the 11 px floor is 16 u — every label below is
+   16 u and every container is sized honestly around the bbox
+   estimator (0.55 u/char latin, 0.52 u/char arabic); the CI law
+   (tests/ci/py-types-loop.test.mjs) re-derives every number.
+
    prefers-reduced-motion is the Amb engine's pauseAnimations()
    hold (shared.tsx) — a static composed frame, never a broken
    page. py-types declares no motionIdeas in content, so this
@@ -101,24 +108,26 @@ export function PyTypesLoop({ lang }: AmbientSceneProps) {
           </circle>
         );
       })}
-      <ALbl x={90} y={BENCH_Y + 62} size={12} fill="var(--ink-2)">
+      <ALbl x={90} y={BENCH_Y + 62} size={16} fill="var(--ink-2)">
         {L.values}
       </ALbl>
-      <ALbl x={390} y={BENCH_Y + 62} size={12} fill="var(--ink-2)">
+      <ALbl x={390} y={BENCH_Y + 62} size={16} fill="var(--ink-2)">
         {L.onward}
       </ALbl>
 
-      {/* the name tag — fixed above the bench, badge-less */}
-      <rect x={206} y={44} width={68} height={28} rx={8} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.4} />
-      <ALbl x={240} y={58} size={13} fill={VIOLET}>
+      {/* the name tag — fixed above the bench, badge-less. The tag
+          row sits at y 34..62 so the 16 u announcement badge keeps a
+          9 u stack gap below it (the CI stack law). */}
+      <rect x={206} y={34} width={68} height={28} rx={8} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.4} />
+      <ALbl x={240} y={48} size={16} fill={VIOLET}>
         x
       </ALbl>
-      <line x1={240} y1={72} x2={240} y2={80} stroke={VIOLET} strokeWidth={1.2} strokeDasharray="3 4" />
-      {/* Q4.8: caption parked right of the name tag — at 12px nominal the
-        * EN line spans ~143 units, which reaches the "x" glyph if centered
-        * on x=310 (left edge ≈ 239 vs glyph right edge ≈ 243). x=395 keeps
-        * ≥50 units clearance at both viewports. */}
-      <ALbl x={395} y={58} size={12} fill="var(--ink-2)">
+      <line x1={240} y1={62} x2={240} y2={68} stroke={VIOLET} strokeWidth={1.2} strokeDasharray="3 4" />
+      {/* Q4.8 × 08:42: caption parked right of the name tag, font law
+        * size. At 16 u the EN line spans ~194 units, so x moves 395 →
+        * 379: the left edge ≈ 282 still clears the tag (right edge 274)
+        * by ≥ 8 u and the right edge ≈ 476 stays inside the 480 stage. */}
+      <ALbl x={379} y={44} size={16} fill="var(--ink-2)">
         {L.theNameOwns}
       </ALbl>
 
@@ -133,8 +142,11 @@ export function PyTypesLoop({ lang }: AmbientSceneProps) {
             <g opacity={0}>
               <animate attributeName="opacity" values={visible.values} keyTimes={visible.keyTimes}
                 dur={`${DUR}s`} repeatCount="indefinite" />
-              <rect x={-34} y={-22} width={68} height={44} rx={9} fill="var(--card)" stroke={col} strokeWidth={1.8} />
-              <ALbl x={0} y={2} size={14} fill="var(--stage-ink)">
+              {/* the 76-wide envelope honestly holds the widest
+                  specimen (the quoted greeting ≈ 59 u at 16 u)
+                  with 8 u padding */}
+              <rect x={-38} y={-22} width={76} height={44} rx={9} fill="var(--card)" stroke={col} strokeWidth={1.8} />
+              <ALbl x={0} y={2} size={16} fill="var(--stage-ink)">
                 {sp.v}
               </ALbl>
               <animateMotion
@@ -155,13 +167,16 @@ export function PyTypesLoop({ lang }: AmbientSceneProps) {
                 <g key={`ann-${sp.v}`} opacity={0}>
                   <animate attributeName="opacity" values={ann.values} keyTimes={ann.keyTimes}
                     dur={`${DUR}s`} repeatCount="indefinite" />
-                  <rect x={BENCH_X - 42} y={BENCH_Y - 40} width={84} height={64} rx={10}
+                  {/* the announce frame grew upward (y 68..146) so the
+                      22-tall badge welds INSIDE its top edge while the
+                      76×44 value box keeps a 7 u clearance below it */}
+                  <rect x={BENCH_X - 44} y={BENCH_Y - 54} width={88} height={78} rx={10}
                     fill="none" stroke={col} strokeWidth={1.6} />
-                  <rect x={BENCH_X - 34} y={BENCH_Y - 36} width={44} height={17} rx={6} fill={col} />
-                  <ALbl x={BENCH_X - 12} y={BENCH_Y - 27.5} size={12} fill="var(--card)">
+                  <rect x={BENCH_X - 34} y={BENCH_Y - 51} width={44} height={22} rx={6} fill={col} />
+                  <ALbl x={BENCH_X - 12} y={BENCH_Y - 40} size={16} fill="var(--card)">
                     {sp.t}
                   </ALbl>
-                  <ALbl x={BENCH_X} y={BENCH_Y + 62} size={12} fill={GREEN}>
+                  <ALbl x={BENCH_X} y={BENCH_Y + 62} size={16} fill={GREEN}>
                     {`type(x) → <class '${sp.t}'>`}
                   </ALbl>
                 </g>
@@ -171,7 +186,7 @@ export function PyTypesLoop({ lang }: AmbientSceneProps) {
         );
       })}
 
-      <ALbl x={240} y={236} size={12} fill={AMBER}>
+      <ALbl x={240} y={236} size={16} fill={AMBER}>
         {L.theBadgeRides}
       </ALbl>
     </Amb>

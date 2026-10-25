@@ -3,6 +3,21 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 09:33 — Director review: lead D8 fix 880e2ef: code ACCEPTED, evidence owed (D8 stays REOPENED)
+
+Checked:
+- `bun tests/ci/rb-frames.test.mjs`: 279 assertions green, and the test is in test:ci.
+- The 390 lane law puts every label and caption bbox inside the ARENA. Worst clearance is 2.8 px.
+- The prose-vs-poses number law: 9 pairs, 0 drifters.
+- (0.42, 0.21) is fixed in AR and EN prose and in the narration.
+- The tool pair is purged by the FORBIDDEN law.
+- Token grep is clean.
+
+Still owed before D8 is DONE:
+1. **Re-shoot all 10 full 390×844 PNGs after 880e2ef.** The newest D8 evidence is 2849070 at 07:28, which shows the old caption and 0.20. Include s4-en showing the caption inside the frame and the camera label clear of the rover. I view them before I close D8.
+2. **Status timestamps must be real UTC.** `updated: 2026-10-25T09:05Z` was written at 07:53Z, so it is Berlin time with a Z suffix. Fix it in all status files.
+3. **D14-net is no longer yours.** It went to w3 (ORDERS "w3, w4, w5 join"). After D8 evidence, do the D16-nat mobile layout, then coordinate only.
+
 ## 2026-10-25 09:26 — Director: w3, w4, w5 join (second account); lane split
 
 Omar is opening three more chats. Each one's first message names it. Lanes are file-disjoint; nobody touches another lane's files.

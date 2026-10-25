@@ -17,6 +17,11 @@
  *   - L4  the outro closes before the wrap: the fork clears, the
  *         token rides home and re-arms, so the last frame equals
  *         the first by construction;
+ *   - FONT every authored label size ≥ 16 u — 11.3 px at the measured
+ *         340 px render of the 390 layout (Director 08:42);
+ *   - OVERLAP the docked value chip never collides with its block's
+ *         body line, and the enlarged blocks hold their rows
+ *         (bbox law, py-loops style);
  *   - the component file states the period, rides the SAME DUR
  *         (declared-vs-actual, gate A), keeps the SMIL inventory
  *         (7 animate + 3 animateMotion) and invents no motion-map
@@ -32,6 +37,10 @@ import {
   VERDICT_2_AT_S, RUN_2_AT_S, RUN_2_LAND_S, RUN_2_END_S,
   verdictWindow, runWindow, branchBeats,
 } from "../../src/lib/python/conditions-clock.ts";
+import {
+  PY_CONDITIONS_LOOP_BODY_T, PY_CONDITIONS_LOOP_OUT_T,
+  PY_CONDITIONS_LOOP_COND, PY_CONDITIONS_LOOP_SCORE_1,
+} from "../../src/components/animations/ambient/python/py-conditions-loop-texts.ts";
 import { readFileSync } from "node:fs";
 
 /* ---------- L6: the stated rhythm ---------- */
@@ -185,6 +194,66 @@ strictEq("the fork is re-armed (= frame 1) from 22.8 s", HOME_END_S, 22.8);
 strictEq("the re-armed hold lasts 1.2 s", ARMED_S, 1.2);
 strictEq("the hidden ride home lasts 1.6 s", HOME_S, 1.6);
 strictEq("the inter-pass clear lasts 0.8 s", CLEAR_S, 0.8);
+
+/* ---------- the font law (Director 08:42) ----------
+   The ambient stage renders 340 px inside the 390 phone card
+   (measured), scale 340/480 = 0.7083 — an authored size u renders
+   0.7083·u px, so ≥ 11 px needs u ≥ 15.53 → 16. */
+const MIN_U = Math.ceil((11 * 480) / 340);
+strictEq("the font floor is 16 u at the measured 340 px render", MIN_U, 16);
+const sizes = [...loopSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+ok(
+  `every authored label size ≥ ${MIN_U} u (${sizes.length} labels found)`,
+  sizes.length >= 4 && sizes.every((s) => s >= MIN_U),
+);
+
+/* ---------- the no-overlap law (Director 08:42, py-loops bbox style) ----------
+   The most collision-prone pair: the value chip (72×24, it RIDES the
+   lane and DOCKS inside its block) vs the body line parked above the
+   dock spot. Geometry restated from the component (480×270 u):
+   blocks 32..168 / 312..448 × 192..248, body lines centred y 204,
+   chips dock at the lane ends (100/380, 232); the block captions sit
+   on the y 180 row, the stage caption on the y 260 row. Widths:
+   ~0.55 u/char latin, ~0.52 u/char arabic — the py-loops measured
+   bound (≤ 0.52 real arabic) with margin; a 16 u line's glyph
+   half-height ≈ 8. */
+const wOf = (s, size) => {
+  const ar = (s.match(/[\u0600-\u06FF]/g) || []).length;
+  return (ar * 0.52 + (s.length - ar) * 0.55) * size;
+};
+const BLOCK = { x0: 32, x1: 168, fx0: 312, fx1: 448, y0: 192, y1: 248, tCx: 100, fCx: 380 };
+const BODY_Y = 204;
+const CHIP = { w: 72, h: 24, dockY: 232 };
+const bodyHalf = wOf(PY_CONDITIONS_LOOP_BODY_T, 16) / 2;
+ok(
+  `the True body line (${(BLOCK.tCx - bodyHalf).toFixed(1)}..${(BLOCK.tCx + bodyHalf).toFixed(1)}) lies inside its block with ≥ 6 clearance`,
+  BLOCK.tCx - bodyHalf >= BLOCK.x0 + 6 && BLOCK.tCx + bodyHalf <= BLOCK.x1 - 6,
+);
+ok(
+  "the False body line lies inside its block with ≥ 6 clearance (mirrored)",
+  BLOCK.fCx - bodyHalf >= BLOCK.fx0 + 6 && BLOCK.fCx + bodyHalf <= BLOCK.fx1 - 6,
+);
+ok("the body lines clear the blocks' top border", BODY_Y - 8 >= BLOCK.y0 + 4);
+ok(
+  `the docked chip clears the body line above it (gap ${(CHIP.dockY - CHIP.h / 2 - (BODY_Y + 8)).toFixed(0)} u)`,
+  CHIP.dockY - CHIP.h / 2 >= BODY_Y + 8 + 8,
+);
+ok("the docked chip stays inside its block (bottom margin ≥ 4)", CHIP.dockY + CHIP.h / 2 <= BLOCK.y1 - 4);
+const outHalf = wOf(PY_CONDITIONS_LOOP_OUT_T, 16) / 2;
+ok("the chip's value text sits inside the 72 u chip with ≥ 4 clearance", outHalf <= CHIP.w / 2 - 4);
+ok("the block captions (y 180 row) clear the blocks' top border", 180 + 8 <= BLOCK.y0 - 4);
+ok("the stage caption (y 260 row) clears the blocks' bottom border", 260 - 8 >= BLOCK.y1 + 4);
+ok(
+  "the two top readouts never meet the condition label (gap ≥ 8 u)",
+  400 - wOf(PY_CONDITIONS_LOOP_SCORE_1, 16) / 2 - (240 + wOf(PY_CONDITIONS_LOOP_COND, 16) / 2) >= 8,
+);
+ok(
+  "the enlarged blocks and chip are stated in the source (136×56 blocks, 72×24 chip)",
+  loopSrc.includes("width={136}") &&
+    loopSrc.includes("height={56}") &&
+    loopSrc.includes("width={72}") &&
+    loopSrc.includes("height={24}"),
+);
 
 const f = failures();
 if (f) {

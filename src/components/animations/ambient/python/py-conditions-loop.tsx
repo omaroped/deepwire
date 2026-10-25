@@ -35,7 +35,19 @@
    chip holds 4.4 s; the bottom captions are static (always
    full contrast).
 
-   L2 fill: the two blocks span 42–438 px = 82.5 % of the stage.
+   L2 fill: the two blocks span 32–448 px = 86.7 % of the stage.
+
+   Font law (Director 08:42): the ambient stage renders 340 px wide
+   inside the 390 phone card (measured), scale 0.7083 — so every
+   authored size here is 16 u, which renders 11.3 px. Containers were
+   enlarged honestly for the bigger text: the body blocks grew
+   116→136 u wide and 38→56 u tall, the value chips 20→24 u tall, the
+   body rows re-spaced above the docked chip, and the block captions
+   moved above their blocks (the docked chip owns the block's lower
+   half). No label was shrunk. The Code primitive (role-pinned 12.5 u,
+   no size prop) cannot meet the floor, so — like the retrofitted
+   py-functions/py-oop/py-dicts/py-tuples loops — every label renders
+   through ALbl/MixedLbl, which keeps per-string direction + isolation.
 
    prefers-reduced-motion is the Amb engine's pauseAnimations()
    hold (shared.tsx) — a static composed frame, never a broken
@@ -47,7 +59,6 @@
 import React from "react";
 export { PY_CONDITIONS_LOOP_LABELS } from "./py-conditions-loop-texts";
 import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
-import { Code } from "../../scene-text";
 import type { AmbientSceneProps } from "../../registry";
 import {
   PY_CONDITIONS_LOOP_TEXTS,
@@ -78,8 +89,8 @@ const DANGER = "var(--danger)";
 /* the diamond center */
 const CX = 240;
 const CY = 132;
-const TRUE_LANE = `M ${CX} ${CY} C 228 164 142 202 100 237`;
-const FALSE_LANE = `M ${CX} ${CY} C 252 164 338 202 380 237`;
+const TRUE_LANE = `M ${CX} ${CY} C 228 164 142 202 100 232`;
+const FALSE_LANE = `M ${CX} ${CY} C 252 164 338 202 380 232`;
 const IN_LANE = `M 60 ${CY} L ${CX - 34} ${CY}`;
 
 /** seconds → the loop's keyTimes fraction */
@@ -160,20 +171,26 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
     <Amb title={PY_CONDITIONS_LOOP_TITLES[lang ?? "ar"]}>
       {/* incoming lane */}
       <line x1={60} y1={CY} x2={CX - 34} y2={CY} stroke="var(--ink-3)" strokeWidth={1.4} opacity={0.5} />
-      <ALbl x={62} y={CY - 14} size={12} fill="var(--ink-2)">
+      <ALbl x={62} y={CY - 14} size={16} fill="var(--ink-2)">
         {L.token}
       </ALbl>
 
-      {/* the condition hangs over the fork */}
-      <Code x={CX} y={62} text={PY_CONDITIONS_LOOP_COND} align="center" fill={CYAN} />
+      {/* the condition hangs over the fork (16 u font floor — the
+          keyword text rides ALbl; MixedLbl keeps direction + isolate) */}
+      <ALbl x={CX} y={62} size={16} fill={CYAN}>
+        {PY_CONDITIONS_LOOP_COND}
+      </ALbl>
 
       {/* the diamond */}
       <path
         d={`M ${CX} ${CY - 30} L ${CX + 40} ${CY} L ${CX} ${CY + 30} L ${CX - 40} ${CY} Z`}
         fill="var(--card)" stroke={AMBER} strokeWidth={2}
       />
-      {/* Q3.8 — a standalone code keyword is ALWAYS ltr + isolated + mono */}
-      <Code x={CX} y={CY + 1} text={PY_CONDITIONS_LOOP_IF} align="center" fill={AMBER} />
+      {/* the standalone keyword stays ltr + isolated through MixedLbl;
+          the 16 u font floor (Director 08:42) sets its face here */}
+      <ALbl x={CX} y={CY + 1} size={16} fill={AMBER}>
+        {PY_CONDITIONS_LOOP_IF}
+      </ALbl>
 
       {/* the lamp — the verdict: green (pass 1) then red (pass 2) */}
       <circle cx={CX} cy={CY - 44} r={7} fill={GREEN} opacity={0.15} />
@@ -196,20 +213,26 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
 
       {/* the blocks — the bodies with their printed lines (static furniture) */}
       <rect
-        x={42} y={210} width={116} height={38} rx={8}
+        x={32} y={192} width={136} height={56} rx={8}
         fill="var(--card)" stroke={GREEN} strokeWidth={1.4} strokeDasharray="5 4"
       />
-      <Code x={100} y={221} text={PY_CONDITIONS_LOOP_BODY_T} align="center" fill={GREEN} />
-      <ALbl x={100} y={262} size={12} fill={GREEN}>
+      {/* the block captions sit ABOVE their blocks — the docked value
+          chip owns the block's lower half (no-overlap law, CI) */}
+      <ALbl x={100} y={180} size={16} fill={GREEN}>
         {L.trueBlock}
       </ALbl>
+      <ALbl x={100} y={204} size={16} fill={GREEN}>
+        {PY_CONDITIONS_LOOP_BODY_T}
+      </ALbl>
       <rect
-        x={322} y={210} width={116} height={38} rx={8}
+        x={312} y={192} width={136} height={56} rx={8}
         fill="var(--card)" stroke={DANGER} strokeWidth={1.4} strokeDasharray="5 4"
       />
-      <Code x={380} y={221} text={PY_CONDITIONS_LOOP_BODY_F} align="center" fill={DANGER} />
-      <ALbl x={380} y={262} size={12} fill={DANGER}>
+      <ALbl x={380} y={180} size={16} fill={DANGER}>
         {L.falseBlock}
+      </ALbl>
+      <ALbl x={380} y={204} size={16} fill={DANGER}>
+        {PY_CONDITIONS_LOOP_BODY_F}
       </ALbl>
 
       {/* the ONE token: armed ride in, park for the verdict, hidden ride
@@ -231,8 +254,10 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
       {/* the True body's value chip: rides the TRUE lane and docks (the
           branch runs — the verdict's visible effect) */}
       <g opacity={0}>
-        <rect x={-36} y={-10} width={72} height={20} rx={7} fill="var(--card)" stroke={GREEN} strokeWidth={1.6} />
-        <Code x={0} y={1} text={PY_CONDITIONS_LOOP_OUT_T} align="center" fill={GREEN} />
+        <rect x={-36} y={-12} width={72} height={24} rx={7} fill="var(--card)" stroke={GREEN} strokeWidth={1.6} />
+        <ALbl x={0} y={0.5} size={16} fill={GREEN}>
+          {PY_CONDITIONS_LOOP_OUT_T}
+        </ALbl>
         <animate attributeName="opacity" values={chipTrue.values} keyTimes={chipTrue.keyTimes}
           dur={`${DUR}s`} repeatCount="indefinite"
         />
@@ -247,8 +272,10 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
       </g>
       {/* the False body's value chip: the second pass, mirrored */}
       <g opacity={0}>
-        <rect x={-36} y={-10} width={72} height={20} rx={7} fill="var(--card)" stroke={DANGER} strokeWidth={1.6} />
-        <Code x={0} y={1} text={PY_CONDITIONS_LOOP_OUT_F} align="center" fill={DANGER} />
+        <rect x={-36} y={-12} width={72} height={24} rx={7} fill="var(--card)" stroke={DANGER} strokeWidth={1.6} />
+        <ALbl x={0} y={0.5} size={16} fill={DANGER}>
+          {PY_CONDITIONS_LOOP_OUT_F}
+        </ALbl>
         <animate attributeName="opacity" values={chipFalse.values} keyTimes={chipFalse.keyTimes}
           dur={`${DUR}s`} repeatCount="indefinite"
         />
@@ -268,17 +295,21 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
         <animate attributeName="opacity" values={readTrue.values} keyTimes={readTrue.keyTimes}
           dur={`${DUR}s`} repeatCount="indefinite"
         />
-        <Code x={400} y={70} text={PY_CONDITIONS_LOOP_SCORE_1} align="center" fill={CYAN} />
+        <ALbl x={400} y={70} size={16} fill={CYAN}>
+          {PY_CONDITIONS_LOOP_SCORE_1}
+        </ALbl>
       </g>
       <g opacity={0}>
         <animate attributeName="opacity" values={readFalse.values} keyTimes={readFalse.keyTimes}
           dur={`${DUR}s`} repeatCount="indefinite"
         />
-        <Code x={400} y={70} text={PY_CONDITIONS_LOOP_SCORE_2} align="center" fill={CYAN} />
+        <ALbl x={400} y={70} size={16} fill={CYAN}>
+          {PY_CONDITIONS_LOOP_SCORE_2}
+        </ALbl>
       </g>
 
       {/* static bottom caption */}
-      <ALbl x={240} y={262} size={12} fill={AMBER}>
+      <ALbl x={240} y={260} size={16} fill={AMBER}>
         {L.bottom}
       </ALbl>
     </Amb>

@@ -5,6 +5,13 @@
 > why it stopped · what the Director did.
 
 ---
+## 2026-10-25 17:56 Berlin — lead stopped after its stop report, restarted by the nudge (200)
+
+- **lead:** f4452839 at 16:13Z set `state: stopping` correctly. The run then ended and stayed idle for about 40 min. The nudge was accepted at 16:56Z and a new reply started.
+- **Next:** ORDERS 4439f549, the phone-only `phoneHidden` flag plus `tests/ci/hidden-concepts.test.mjs`, before any phone compositions (ORDERS 17:21).
+- **Same check:** w1 is still busy (send blocked), w2 pushed 16:46Z, and the browser was signed out of z.ai from ~16:36Z until Omar signed in again.
+
+---
 ## 2026-10-25 15:58 Berlin — lead and w3 found stopped, both restarted by the nudge (200)
 
 - **lead:** it pushed D18 (9810b732) and a working status at 14:36Z, then the run ended with no handoff. Its status still said `working`, which is a §11 miss. The nudge got 200 at 14:57Z. Next: P1 learner-path walk (net and py rows plus the `hidden` flag; w2 does the robotics rows).

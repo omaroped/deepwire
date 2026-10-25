@@ -6,6 +6,7 @@
 
 ---
 
+- 07:47 · lead · D16-nat Wave 1 landed, D8/D12 re-shots · RUN ENDED (it wrote a handoff summary at 07:26 and went idle after ~40 commits; the 07:35 check counted the 07:26 push as WORKING) · nudged, the run restarted; standing orders: D8 fix (T_world_tool → ball chain), then D16-nat Wave 2
 - 06:37 · w2 · frozen D13 (rb-ai arm swap) · REAL STOP (chat text unchanged 20+ min, no push ~150 min, nudge got 200) · nudged, run restarted; standing order: push wip/w2 + status, then D7, then D10 fixes; no D13
 - 2026-10-25 06:35 · w1 · D11 fixes (anchor comments, test:ci wiring, splitting the 399-line files); last chat line was checking the generator's line lengths · REAL STOP: chat text unchanged for 20 min, no push for 43 min, and the nudge got 200 (accepted), so the run had ended mid-task (likely the run-length limit). Fixes are not pushed and the status file still says "D11 done, review" · nudged at 06:35 and the run restarted. Order: push the D11 fixes to wip/w1 at once, then to dev.
 - 2026-10-25 03:52 · w1 · D11 rb-actuators (foundation pushed to wip/w1 02:14Z); open orders D6 gaussian + D9 path-to-goal · no Stop button, live stream lost, no push for 37 min · FALSE ALARM: the nudge got 409 SESSION_BUSY, so the sandbox is still working (only the browser lost the stream). Not a stop.

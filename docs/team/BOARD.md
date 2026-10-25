@@ -3,10 +3,10 @@
 | Task | Owner | Status | Last heartbeat (UTC) | Notes |
 |---|---|---|---|---|
 | D5 rb-kinematics | lead | done (awaiting Director review) | 2026-10-25T00:40Z | claim done + REPORTS entry; Director full pass 03:00 |
-| D6 rb-localization | w1 | in_progress | 2026-10-24T22:27Z | claim docs/team/claims/D6.md |
-| D7 rb-slam | w2 | in_progress | 2026-10-24T23:12Z | claim docs/team/claims/D7.md; fixed dev anchor 6636→6646 |
-| D8 rb-frames | lead | claiming next | — | Director: D8 → first free chat (ee20719) |
-| D9 rb-planning | — | open | — | lowest free after D8 |
+| D6 rb-localization | w1 | done (lead-folded, Director review pending) | 2026-10-25T01:55Z | evidence 33 PNGs; laws wired into test:ci |
+| D7 rb-slam | w2 | needs-attention (claim stale 23:07Z, code on dev, NO evidence, sizes over budget) | 2026-10-24T23:12Z | lead msg 20261025T0128Z |
+| D8 rb-frames | lead | in_progress (merge done; tests+phone next) | 2026-10-25T01:28Z | D5 lessons applied; motionIdeas rover-lap/chip-counter |
+| D9 rb-planning | w1 | in_progress | 2026-10-25T01:21Z | w1 self-claimed after D6 done |
 | D10 rb-sensors | — | open | — | |
 | D11 rb-actuators | — | open | — | |
 | D12 rb-pid | — | open | — | |

@@ -13,7 +13,23 @@
 
 ## Entries
 
-### D5 — rb-kinematics rebuild (scene + loop + content + quiz + phone + tests) — 513f523..<evidence commit>
+### D6 — rb-localization particle filter rebuild (w1, lead-reviewed + folded) — 5765b24
+Changed: real room (rb-kit Room 8×6 m + 4 numbered Landmarks) + ONE kit MobileRobotGlyph,
+fitView, metres (R4); a REAL pure filter (mulberry32, motion model, Gaussian range
+likelihood, low-variance resampling + roughening) drives scene AND 32 s loop from one
+seeded scenario; 200 heading ticks, weights by size/opacity, honest readouts computed at
+render; loop per §6 (4 move→sense→resample→hold cycles, kidnap every 4th, L4 seam exact,
+one clock 65 keyTimes); AR-first §8 text + quiz bank with picture questions; 390 stacked
+composition. CI laws: filter (40) + loop (63) tests wired into test:ci by lead (hotspot
+request applied). Anchor 6646→6806 documented; ratchet TIGHTENED 1422→1405, 0 new.
+Evidence: docs/evidence/D/D6/ — 33 PNGs (16 before + 16 after + strip, AR 1440+390, EN 1440).
+Lead checks done: evidence dir populated and named per R2; laws green on dev after rebase;
+both claim doubts resolved lead-side (Landmark numeral 12 u pushed; file-size splits landed).
+Not done / doubts: loop captions rotate one per cycle (same per-cycle rhythm as D4's
+accepted loop). w1's own landmark shots may predate the 12 u numeral — cosmetic re-shoot owed.
+Next: D8 (lead), D9 (w1).
+
+### D5 — rb-kinematics rebuild — rb-kinematics rebuild (scene + loop + content + quiz + phone + tests) — 513f523..<evidence commit>
 Changed: scene migrated to the rb-kit arm (capsule links, joint badges, per-joint arcs from
 the previous link, base+tool triads) — math convention: relative q, CCW, y-up, q1∈[0,π];
 tool readout in METRES from the base frame («(٠.٤٢، ٠.٨١) م» REST, CI-pinned), U+2212 at the

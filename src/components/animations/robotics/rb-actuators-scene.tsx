@@ -43,12 +43,8 @@ import {
   stepsToAngleDeg, STEP_DEG, SERVO_FRAME_MS, scopeSamples,
 } from "@/lib/actuators/signals";
 import { MobileRobotSide, makeView, q2, fmtLen } from "./rb-kit";
-import {
-  ACC, CYAN, GREEN, AMBER, VIOLET, INK3,
-  Leader, arrowHead, pol, ScopeTrace, SCOPE_PAD_X,
-  CutawayMotor, SpinWheel, CutawayServo, ServoArm, CutawayStepper, StepperDial, MagStep,
-  fillTpl, fmtCount, fmtNum, clamp01, lerp, smooth, dutyRamp, omegaAt, spinAngle,
-} from "./rb-actuators-scene-parts";
+import { ACC, CYAN, GREEN, AMBER, VIOLET, INK3, Leader, arrowHead, pol, ScopeTrace, SCOPE_PAD_X, fillTpl, fmtCount, fmtNum, clamp01, lerp, smooth, dutyRamp, omegaAt, spinAngle } from "./rb-actuators-scene-parts";
+import { CutawayMotor, SpinWheel, CutawayServo, ServoArm, CutawayStepper, StepperDial, MagStep } from "./rb-actuators-glyphs";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";

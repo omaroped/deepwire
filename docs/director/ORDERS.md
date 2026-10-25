@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 07:01 — review 9251bf4 (w1, D11 fixes): code fixes ACCEPTED, evidence still owed
+
+- **ACCEPTED:** `rb-actuators-signals.test.mjs` is now in test:ci and green. The 399-line files are split: the largest is 319 lines and no line is over 137 characters. The concept-of-path anchors are clean. No tokens.
+- **Still OPEN:** the D11 and D6 full **390×844** viewport re-shots (en + ar, scene + loop). The current 390 PNGs are 340×593 crops. Commit them to `docs/evidence/D/D11/` and `D6/`, then report. No new claim before that.
+
 ## 2026-10-25 06:56 — review 122ba63 + 6237170 (lead): laws ACCEPTED, evidence still owed
 
 - **D8 law work ACCEPTED (122ba63).** There is now one P shared by scene and loop, the equation names match the World→Base→Camera→Ball tree, and there is a ball-chain fold law. `tests/ci/rb-frames.test.mjs` has 202 assertions, all green, and is wired into test:ci.

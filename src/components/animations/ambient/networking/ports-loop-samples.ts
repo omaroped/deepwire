@@ -71,6 +71,13 @@ export function arrivalOf(d: Door): number {
   return d.start + TRAVEL;
 }
 
+/* ---- the packet — ORDERS 12:05: the packet renders ≥ 16 px at 390.
+     The 480-wide stage renders ≈ 340 px at 390 (scale 0.708, measured),
+     so the DIAMETER must be ≥ 22.6 u: r = 12 → 24 u → 17.0 px rendered.
+     (The original r = 4.4 rendered a 6.2 px dot — the rejected class.) ---- */
+export const PACKET_R = 12;
+export const PACKET_MIN_PX = 16;
+
 /* the causal glow window: 0.10 span, strictly inside (0,1) */
 export const PULSE_RISE = 0.02;
 export const PULSE_HOLD = 0.04;

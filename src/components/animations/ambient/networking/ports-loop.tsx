@@ -20,8 +20,8 @@
 
    LABELS (Law 2): below 520 px the 480-wide stage renders ≈ 340 px,
    so text lands near 0.71 × its units — every label goes through
-   fs() = ×1.42 in the small mode, so the smallest 12 u label
-   RENDERs ≈ 12 px at 390 — ≥ 11 px (the nat/D4l law).
+   fs() = ×1.42 in the small mode, so the smallest 13 u label
+   RENDERs ≈ 13 px at 390 — ≥ 12 px (ORDERS 12:05; was 11.5 u ≈ 8 px).
 
    LANG (Law 1): strings route through PORTS_LOOP_TEXTS[lang]. The
    door tokens (443 · HTTPS…) stay Latin protocol tokens (R6).
@@ -38,7 +38,7 @@ import { PORTS_LOOP_LABELS, PORTS_LOOP_TEXTS } from "./ports-loop-texts";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import {
   DOORS, TRAVEL, arrivalOf, PULSE_RISE, PULSE_HOLD, PULSE_FALL,
-  NODE_POS, WALL, DOOR, PORT_RANGE, railPath,
+  NODE_POS, WALL, DOOR, PORT_RANGE, railPath, PACKET_R,
 } from "./ports-loop-samples";
 
 const DOOR_COLOR: Record<string, string> = {
@@ -66,18 +66,18 @@ export function PortsLoop({ lang }: AmbientSceneProps) {
   return (
     <Amb title={L.t1}>
       {/* the 16-bit range */}
-      <AChip x={88} y={40} label={PORT_RANGE} color="var(--ink-3)" fontSize={fs(12)} />
+      <AChip x={88} y={40} label={PORT_RANGE} color="var(--ink-3)" fontSize={fs(13)} />
 
       {/* the network origin */}
       <circle cx={NODE_POS.x} cy={NODE_POS.y} r={7} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.6} />
       <circle cx={NODE_POS.x} cy={NODE_POS.y} r={2.6} fill="var(--ink-2)" />
-      <ALbl x={NODE_POS.x} y={NODE_POS.y + 36} size={fs(12)} fill="var(--ink-2)">
+      <ALbl x={NODE_POS.x} y={NODE_POS.y + 36} size={fs(13)} fill="var(--ink-2)">
         {L.net}
       </ALbl>
 
       {/* the wall */}
       <rect x={WALL.x} y={WALL.y} width={WALL.w} height={WALL.h} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} />
-      <ALbl x={WALL.x + WALL.w / 2} y={34} size={fs(12)} fill="var(--ink-2)" weight={600}>
+      <ALbl x={WALL.x + WALL.w / 2} y={34} size={fs(13)} fill="var(--ink-2)" weight={600}>
         {L.wall}
       </ALbl>
 
@@ -95,9 +95,9 @@ export function PortsLoop({ lang }: AmbientSceneProps) {
             <rect x={DOOR.x} y={d.cy - DOOR.h / 2} width={DOOR.w} height={DOOR.h} rx={6} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.2} />
             {/* Q3.8 — rich tspan children; ALbl routes element
                 children through Lbl verbatim (direction + isolate) */}
-            <ALbl x={WALL.x + WALL.w / 2} y={d.cy} size={fs(12)} weight={700}>
+            <ALbl x={WALL.x + WALL.w / 2} y={d.cy} size={fs(13)} weight={700}>
               <tspan fill={color}>{d.port}</tspan>
-              <tspan fill="var(--ink-2)" fontSize={fs(12)} fontWeight={400}>
+              <tspan fill="var(--ink-2)" fontSize={fs(13)} fontWeight={400}>
                 {` ${d.svc}`}
               </tspan>
             </ALbl>

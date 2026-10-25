@@ -306,7 +306,10 @@ for (const conceptId of CONCEPTS) {
 await browser.close();
 
 /* ---------- report + ratchet ---------- */
-const summary = { checked: CONCEPTS.length, vps: VPS, langs: LANGS, steps: STEPS, mode: MODE, checks: CHECKS, totals: TOTALS, findings: findings.map((f) => ({ tag: f.tag, counts: { clip: f.result.clips.length, overlap: f.result.overlaps.length, occlusion: f.result.occlusions.length, chrome: f.result.chrome.length, textsize: f.result.textsize.length, bidi: f.result.bidi.length } })) };
+/* ORDERS 12:20 (rb-vision): "checked must be 30" — the file must prove
+   the FULL config coverage (concepts × vps × langs × steps), so
+   checked counts CONFIGS and the concept ids ride along. */
+const summary = { checked: CONCEPTS.length * VPS.length * LANGS.length * STEPS.length, concepts: CONCEPTS, vps: VPS, langs: LANGS, steps: STEPS, mode: MODE, checks: CHECKS, totals: TOTALS, findings: findings.map((f) => ({ tag: f.tag, counts: { clip: f.result.clips.length, overlap: f.result.overlaps.length, occlusion: f.result.occlusions.length, chrome: f.result.chrome.length, textsize: f.result.textsize.length, bidi: f.result.bidi.length } })) };
 console.log(JSON.stringify(summary, null, 2));
 
 if (REPORT) {

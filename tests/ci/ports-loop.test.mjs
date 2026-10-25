@@ -21,8 +21,8 @@
  *         0.99-unit fall crossed the wrap and its clamped keyTimes
  *         jumped at the seam (the packets defect class);
  *   - L2  the composed scene fills ≥ 55 % of the stage;
- *   - Law 2 (labels): every label size is ≥ 12 u and the tsx scales
- *         it ×1.42 below 520 px, so it RENDERs ≥ 11 px at 390;
+ *   - ORDERS 12:05: the packet renders ≥ 16 px at 390 (r = 12 u →
+ *         24 u → 17 px) and every label ≥ 13 u (≥ 13 px rendered);
  *   - ONE kit: the loop imports ONLY the ambient kit (no guided-
  *         barrel Lbl) and renders the samples module by reference
  *         through the `lang` prop.
@@ -32,6 +32,7 @@ import {
   DUR, DOORS, TRAVEL, arrivalOf, WELL_KNOWN_MAX,
   PULSE_RISE, PULSE_HOLD, PULSE_FALL, PULSE_SPAN,
   STAGE_W, COMPOSED_SPAN_PX, NODE_POS, WALL, DOOR, railPath,
+  PACKET_R, PACKET_MIN_PX,
 } from "../../src/components/animations/ambient/networking/ports-loop-samples.ts";
 import { readFileSync } from "node:fs";
 
@@ -78,12 +79,20 @@ ok("the doors sit inside the wall", DOORS.every((d) => d.cy - DOOR.h / 2 > WALL.
 const fillPct = (COMPOSED_SPAN_PX / STAGE_W) * 100;
 ok(`the composed scene spans ${fillPct.toFixed(1)} % of the stage ≥ 55 % (L2)`, fillPct >= 55);
 
-/* ---------- Law 2: labels render ≥ 11 px at 390 ---------- */
+/* ---------- ORDERS 12:05: the packet renders ≥ 16 px at 390 ---------- */
+strictEq("the packet radius is a module constant", PACKET_R, 12);
+{
+  const scale = 340 / 480; /* the 480-wide stage renders ~340 px at 390 (measured) */
+  const renderedPx = PACKET_R * 2 * scale;
+  ok(`the packet renders ${renderedPx.toFixed(1)} px ≥ ${PACKET_MIN_PX} px at 390 (was 6.2 px)`, renderedPx >= PACKET_MIN_PX);
+}
+
+/* ---------- Law 2: labels render ≥ 12 px at 390 (ORDERS 12:05) ---------- */
 ok("the loop scales labels below 520 px (the D4l/nat law)", TSX.includes("useNarrowViewport(520)"));
 ok("the scale factor is ×1.42 (the accepted law)", /u \* 1\.42/.test(TSX));
 const sizes = [...TSX.matchAll(/f?s\((\d+(?:\.\d+)?)\)/g)].map((m) => Number(m[1]));
 ok(`the tsx routes ${sizes.length} label sites through fs() (chip, NET, wall, 4 doors)`, sizes.length >= 5);
-sizes.forEach((s, i) => ok(`label size ${i} is ${s} u ≥ 12 u (renders ≥ 12 px at 390 with ×1.42)`, s >= 12));
+sizes.forEach((s, i) => ok(`label size ${i} is ${s} u ≥ 13 u (renders ≥ 13 px at 390 with ×1.42)`, s >= 13));
 ok("no raw font-size attribute in the tsx (sizes route through the kit)", !/font-size="/.test(TSX));
 
 /* ---------- ONE kit + ONE source of truth ---------- */

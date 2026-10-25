@@ -1,0 +1,19 @@
+{
+ "generatedAt": "2026-10-25T11:47:23.428Z",
+ "lang": "en",
+ "viewport": "390x844",
+ "floor": 8,
+ "rows": [
+  {
+   "course": "networking",
+   "id": "ports",
+   "url": "/en/networking/ports",
+   "vw": 960,
+   "vh": 540,
+   "scale": 0.35208333333333336,
+   "maxFs": 40,
+   "renderedMax": 14.083333333333334,
+   "hOverflow": 0
+  }
+ ]
+}

@@ -19,24 +19,37 @@ import type { GuidedSceneProps } from "../registry";
 import type { PortsLabels } from "./ports-labels";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import {
+  MPortsStage, MStepWhy, MStepScale, MStepWellKnown, MStepSocket, MStepDispatch, PROGRAMS,
+} from "./ports-scene-mobile";
 
 const GREEN = "var(--net-green)";
 const CYAN = "var(--net-cyan)";
 const VIOLET = "var(--net-violet)";
 const AMBER = "var(--net-amber)";
 
-/* dispatch sandbox programs — real-world port assignments */
-const PROGRAMS = [
-  { port: 51234, key: "browser", color: GREEN },
-  { port: 5004, key: "videoCall", color: CYAN },
-  { port: 27015, key: "game", color: AMBER },
-] as const;
-
 type ProgKey = (typeof PROGRAMS)[number]["key"];
 
 export function PortsScene({ step, stepT = 0, labels }: GuidedSceneProps<PortsLabels>) {
   const L = labels;
   const [sel, setSel] = useState(0);
+  /* ORDERS 12:05 + L13: at phone widths the 960×540 stage shrank to
+     ~340 px with 7 px labels — the authored stacked phone composition
+     renders instead (its own vertical layout, ≥ 12.7 px text, HTML
+     teaching panel; the dispatch sandbox keeps its HTML tap targets). */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <MPortsStage labels={L}>
+        {step === 0 ? <MStepWhy labels={L} /> : null}
+        {step === 1 ? <MStepScale labels={L} stepT={stepT} /> : null}
+        {step === 2 ? <MStepWellKnown labels={L} /> : null}
+        {step === 3 ? <MStepSocket labels={L} /> : null}
+        {step === 4 ? <MStepDispatch labels={L} sel={sel} onSelect={setSel} /> : null}
+      </MPortsStage>
+    );
+  }
   return (
     <Scene title={L.title} dwg="DWG NET-03 · PORTS" accentVar="var(--mod-networking)">
       <Lbl x={480} y={54} size={20} weight={700}>

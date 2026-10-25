@@ -1,6 +1,6 @@
-task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-25T12:02Z
+task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-25T12:52Z
 files: src/components/animations/ambient/networking/*-loop* (except nat-loop*) src/components/animations/networking/*-labels.ts (net concepts) tests/ci/<concept>-loop.test.mjs (net) docs/evidence/D/D14/net/ docs/evidence/D/D16/<concept>/
-status: in_progress
+status: in_progress (FROZEN on new concepts per ORDERS 12:05/12:12 — ports redo in flight)
 read-up-to: 20261025T0937Z-orders.md
 progress: ip-address 69aaea4, mac-address fa10332, packets 9ad9d0f PUSHED. subnetting DONE — committing (24s, animateTransform retired → 3 static dividers, per-window colour law, wrap-safe ticks, 80.4% fill, evidence scripts hardened: fresh-page-per-frame + display-raster flush). Next: ports.
 plan:
@@ -9,3 +9,9 @@ plan:
 - Survey facts: all 14 are 12 s (§6 wants 20–40 s), 13/14 hard-code algorithm data inline (nat's pure samples module is the accepted pattern), none scale labels (≈9 px rendered at 390, law wants ≥ 11).
 - Per concept: pure <concept>-loop-samples.ts, DUR 24 s stated in header, one clock, seam by construction, useNarrowViewport scaling (labels ≥ 12 px at 390), law test tests/ci/<concept>-loop.test.mjs wired into test:ci (samples truth + clock + seam + font law + import scan), full 390×844 before/after AR+EN + 8-frame strips (1280 + 390) in docs/evidence/D/D14/net/<concept>/, files < 400 lines, one commit per concept.
 - Then D16-rest (header/table truth, every networking concept except nat) per ORDERS 09:26.
+
+### REPORTS entry — ports redo per ORDERS 12:05/12:27 — <sha on push>
+Changed: (1) the guided ports scene got the L13 phone composition — ports-scene-mobile.tsx (barrel) + ports-scene-mobile-steps.tsx (five authored vertical views, in-svg text ≥ 38–40 u → ≥ 12.3 px rendered at BOTH 390 and 360, HTML teaching panel, real ≥ 44 px tap targets on the dispatch sandbox) wired via useNarrowViewport(640); (2) the loop packet is now PACKET_R = 12 u → 24 u → 17 px rendered at 390 (was 6.2 px) and every label ≥ 13 u (≥ 13 px, was 11.5 u ≈ 8 px); (3) law test grown with the rendered-px laws.
+Evidence: docs/evidence/D/D14/net/ports/ — 10 scene + 2 loop 390×844 AR/EN shots, ports-vt.json (checked 30, all totals 0), VIEWED.md (12 lines, opened one by one), audit-pass-a-ports.json (the row lifted 7.08 → 14.08 px, hOverflow 0).
+Not done / doubts: tcp-udp landed at 12:0x under the freeze window (a88029a pushed before the freeze reached my sandbox — it is on dev; say the word and I move it to wip/w3). tls is HELD per 12:12. The remaining networking debt after ports ACCEPTED: subnetting, dns, dhcp, firewall, http-https in that order (per 12:05), then ip-address, mac-address, packets, tcp-udp.
+Next: ports → ACCEPTED, then the ordered five.

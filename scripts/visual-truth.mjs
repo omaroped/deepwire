@@ -59,7 +59,7 @@ const SLEEP = Number(arg("sleep", "1800"));
 /* ---------- in-page measurement ---------- */
 function pageChecks(rootSelector) {
   const root = document.querySelector(rootSelector);
-  if (!root) return { scope: "none", clips: [], overlaps: [], occlusions: [], chrome: [], textsize: [], bidi: [] };
+  if (!root) return { scope: "none", clips: [], overlaps: [], occlusions: [], chrome: [], textsize: [], bidi: [], stageclip: [] };
   /* Q4.4 — layer taxonomy (ADR-0014): resolve the declared layer of an
      element by walking up to the nearest [data-dw-layer] carrier; the
      "mid" fallback matches the primitives' default (structure). */
@@ -230,14 +230,34 @@ function pageChecks(rootSelector) {
     if (dir !== "rtl" || !arabicFont) bidi.push({ kind: "bidi", text: t.slice(0, 30), dir, font: fam.slice(0, 60) });
   }
 
-  return { scope: rootSelector, clips, overlaps, occlusions, chrome, textsize, bidi };
+  /* 12:20 verdict — text ⊂ stage: a visible svg text node whose bbox
+     escapes its host svg's rect is clipped at the stage edge (the
+     phone stages render the 960×540 viewBox full-width, so a label
+     outside the rect reads as "dback…"/"ome robot" cut-offs) */
+  const stageclip = [];
+  for (const el of root.querySelectorAll("svg text")) {
+    if (!txt(el) || effOpacity(el) < 0.35) continue;
+    const svg = el.ownerSVGElement;
+    if (!svg) continue;
+    const sb = svg.getBoundingClientRect();
+    const b = box(el);
+    const TOL = 1.5;
+    if (b.w === 0 && b.h === 0) continue;
+    const outs = [sb.x - b.x, b.y - sb.y, b.x + b.w - (sb.x + sb.w), b.y + b.h - (sb.y + sb.h)];
+    if (outs.some((v) => !Number.isFinite(v))) continue;
+    const worst = Math.max(...outs);
+    if (worst > TOL)
+      stageclip.push({ kind: "stageclip", text: txt(el).slice(0, 30), out: Number(worst.toFixed(1)) });
+  }
+
+  return { scope: rootSelector, clips, overlaps, occlusions, chrome, textsize: textsize, bidi, stageclip };
 }
 
 /* ORDERS 12:12/12:24 — `checked` proves the full config coverage;
    the URLs are the app's [locale] routes — the retired root-URL +
    localStorage approach rendered AR on the EN visits (false
    evidence; the EN runs now verify bidi 0). */
-const TOTALS = { clip: 0, overlap: 0, occlusion: 0, chrome: 0, textsize: 0, bidi: 0 };
+const TOTALS = { clip: 0, overlap: 0, occlusion: 0, chrome: 0, textsize: 0, bidi: 0, stageclip: 0 };
 function tally(page) {
   if (CHECKS.includes("clip")) TOTALS.clip += page.clips.length;
   if (CHECKS.includes("overlap")) TOTALS.overlap += page.overlaps.length;
@@ -245,6 +265,7 @@ function tally(page) {
   if (CHECKS.includes("chrome")) TOTALS.chrome += page.chrome.length;
   if (CHECKS.includes("textsize")) TOTALS.textsize += page.textsize.length;
   if (CHECKS.includes("bidi")) TOTALS.bidi += page.bidi.length;
+  if (CHECKS.includes("stageclip")) TOTALS.stageclip += (page.stageclip ?? []).length;
 }
 function print(page, tag, max) {
   for (const [key, list] of Object.entries(page)) {
@@ -295,7 +316,7 @@ for (const conceptId of CONCEPTS) {
         await page.waitForTimeout(SLEEP);
         const result = await page.evaluate(pageChecks, '[role="dialog"]');
         const tag = `${conceptId}/${lang}/${vp}/${MODE === "loop" ? "loop" : `s${step}`}`;
-        const n = (result.clips?.length ?? 0) + (result.overlaps?.length ?? 0) + (result.occlusions?.length ?? 0) + (result.chrome?.length ?? 0) + (result.textsize?.length ?? 0) + (result.bidi?.length ?? 0);
+        const n = (result.clips?.length ?? 0) + (result.overlaps?.length ?? 0) + (result.occlusions?.length ?? 0) + (result.chrome?.length ?? 0) + (result.textsize?.length ?? 0) + (result.bidi?.length ?? 0) + (result.stageclip?.length ?? 0);
         if (n > 0) {
           findings.push({ tag, result });
           print(result, tag, MAX);
@@ -313,7 +334,7 @@ await browser.close();
    the FULL config coverage (concepts × vps × langs × steps), so
    checked counts CONFIGS and the concept ids ride along (the lead's
    landed convention; w5 keeps the [locale] URL fix — see below). */
-const summary = { checked: CONCEPTS.length * VPS.length * LANGS.length * STEPS.length, concepts: CONCEPTS, vps: VPS, langs: LANGS, steps: STEPS, mode: MODE, checks: CHECKS, totals: TOTALS, findings: findings.map((f) => ({ tag: f.tag, counts: { clip: f.result.clips.length, overlap: f.result.overlaps.length, occlusion: f.result.occlusions.length, chrome: f.result.chrome.length, textsize: f.result.textsize.length, bidi: f.result.bidi.length } })) };
+const summary = { checked: CONCEPTS.length * VPS.length * LANGS.length * STEPS.length, concepts: CONCEPTS, vps: VPS, langs: LANGS, steps: STEPS, mode: MODE, checks: CHECKS, totals: TOTALS, findings: findings.map((f) => ({ tag: f.tag, counts: { clip: f.result.clips.length, overlap: f.result.overlaps.length, occlusion: f.result.occlusions.length, chrome: f.result.chrome.length, textsize: f.result.textsize.length, bidi: f.result.bidi.length, stageclip: (f.result.stageclip ?? []).length } })) };
 console.log(JSON.stringify(summary, null, 2));
 
 if (REPORT) {

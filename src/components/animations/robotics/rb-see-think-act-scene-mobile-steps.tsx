@@ -1,13 +1,34 @@
 "use client";
 
 /* ============================================================
-   Rb-see-think-act scene — MOBILE steps (D13 390 redo).
-   Split from the rb-fsm phone pattern: the stage svg keeps the
-   960×540 viewBox rendered full-width (≈ 358 px at 390 → in-svg
-   text ≥ 32 u renders ≥ 12 px) and the teaching panel is real
-   HTML stacked under it. Five steps mirror the desktop's five;
-   every number comes from src/lib/sta/sta.ts; the metre worlds
-   stay metre through the kit's derived views.
+   Rb-see-think-act scene — MOBILE steps (D13 390 redo v2, per
+   the 12:20 verdict: sta REJECTED on clip + overlap + tiny
+   bodies). Measured at 390×844: the 960 u stage renders 338 px
+   wide (scale ≈ 0.352, STA_MOBILE_SCALE_390), so text needs
+   ≥ 34 u for 12 px — every in-svg label/chip here is 36–40 u.
+
+   Fixes the verdict item by item:
+   - s1: the node glyphs were drawn at their DESKTOP module
+     coords (EYE 480/THINK 700/ACT 260) INSIDE the per-node
+     translate — the eye landed at x ≈ 1008 (the clipped node
+     circle at the right edge), the think box fully off-stage.
+     Each glyph is now re-centred on its ring: translate(
+     NODE_X − G.x·s, y − G.y·s) scale(s). The feedback label no
+     longer clips at the left: it splits on " — " into two 36 u
+     lines on a small plate inside the return bow's concavity.
+   - s2/s3/s5: the metre worlds are shown through ZOOM windows
+     (fitView over a sub-bounds of the module's world) so the
+     0.40 m rover renders ≥ 24 px (blind 275 px/m → 38.8 px,
+     converge 182 px/m → 25.6 px, trio 195 px/m → 27.5 px) and
+     the 0.35 m box 33.9 px. The live error bar becomes a fixed
+     stage HUD so it can never clip at the path end.
+   - s4: the clock rows' labels anchor middle at x 180 — the
+     longest string spans 18..342 u, inside the stage (they were
+     anchored end at x 140 and clipped to "ome robot"…).
+   - s5: the three body labels sit on separate rows (bodies at
+     +50 u, the cobot under its envelope) — pairwise ∅.
+   Every number comes from src/lib/sta/sta.ts; the metre worlds
+   stay metre through fitView derivations (the d13 law).
    ============================================================ */
 
 import React from "react";
@@ -15,16 +36,13 @@ import { motion } from "framer-motion";
 import { Lbl, Chip, Aura } from "../shared";
 import type { RbSeeThinkActLabels } from "./rb-see-think-act-labels";
 import {
-  BEAT, BLIND_POSE, BLIND_TIMES, BLIND_X, CLOCK_ROWS,
-  CONVERGE_PATH, CORRIDOR, DRIVE_Y, LANE, OBSTACLE,
-  TRIO_POSES, bezPts, blindPose, clamp01, convergeControls,
-  convergeErr, convergePose,
+  BEAT, BLIND_POSE, CLOCK_ROWS, EYE, THINK, ACT,
+  CONVERGE_PATH, DRIVE_Y, LANE, OBSTACLE, TRIO_POSES,
+  ARM_ENVELOPE, ARM_Q, ARM_LINKS, bezPts, blindPose, clamp01,
+  convergeControls, convergeErr, convergePose,
 } from "@/lib/sta/sta";
-import {
-  ARM_VIEW, CONVERGE_VIEW, CORRIDOR_VIEW, TRIO_VIEW,
-  ActMotorGlyph, EyeGlyph, ThinkGlyph,
-} from "./rb-see-think-act-kit";
-import { ArmGlyph, MobileRobotGlyph } from "./rb-kit";
+import { ActMotorGlyph, EyeGlyph, ThinkGlyph } from "./rb-see-think-act-kit";
+import { ArmGlyph, MobileRobotGlyph, fitView, makeView, type Bounds, type View } from "./rb-kit";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import { MStage, MPanel, MHint, MRow, MSwatch, StageBg } from "./rb-mobile-stage";
 
@@ -40,28 +58,62 @@ interface MStepProps<L> {
   stepT?: number;
 }
 
+/* ---------- the mobile zoom views (fitView over module sub-bounds) ----------
+   The stage IS the band: 960×540 at pad 12 — the phone svg has no
+   header/footer lanes inside it (title + panel are HTML around it). */
+export const STA_MOBILE_SCALE_390 = 0.352; /* measured: 960 u → 338 px at 390 */
+const mFit = (win: Bounds): View => fitView(win, 960, 540, 12);
+
+/* s2 — the strike zone: 3.4 m of the corridor centred on the hit,
+   1.1 m tall (lane + box + impact mark) → 275 px/m, width-bound
+   (rover 38.8 px, box 33.9 px at 390) */
+const BLIND_WIN: Bounds = { minX: BLIND_POSE.x - 1.7, maxX: BLIND_POSE.x + 1.7, minY: 0, maxY: 1.1 };
+/* s3 — the converge floor: the module's path span + footprint margin */
+const CONV_WIN: Bounds = { minX: 0.2, maxX: 5.35, minY: 0.1, maxY: 2.15 };
+/* s5 — the trio platform: both bodies + the arm's envelope */
+const TRIO_WIN: Bounds = { minX: -0.3, maxX: 4.5, minY: -0.1, maxY: 2.2 };
+
+const M_BLIND_VIEW = mFit(BLIND_WIN);
+const M_CONV_VIEW = mFit(CONV_WIN);
+const M_TRIO_VIEW = mFit(TRIO_WIN);
+/* law-facing exports: the real views the pixels draw (CI reads these) */
+export const STA_MOBILE_VIEWS = { blind: M_BLIND_VIEW, conv: M_CONV_VIEW, trio: M_TRIO_VIEW };
+
+/* the cobot arm rides the TRIO platform scale (one scale for all
+   three bodies): its fit envelope centred on the arm spot */
+const ARM_SPOT = { x: 3.6, y: 1.15 }; /* the kit's card slot, mobile */
+const M_ARM_VIEW = (() => {
+  const px = M_TRIO_VIEW.pxPerM;
+  const cx = (ARM_ENVELOPE.minX + ARM_ENVELOPE.maxX) / 2;
+  const cy = (ARM_ENVELOPE.minY + ARM_ENVELOPE.maxY) / 2;
+  const s = M_TRIO_VIEW.toScreen(ARM_SPOT);
+  return makeView({ x: s.x - cx * px, y: s.y + cy * px }, px);
+})();
+
 /* the vertical cycle: the desktop triangle laid onto one centreline —
-   see (top) → think (middle) → act (bottom), the module's own node
-   coordinates only as the glyph ANCHORS; the arrows are the module's
-   S2T/T2A beat windows with the same pop timing */
+   see (top) → think (middle) → act (bottom); the module's EYE/THINK/
+   ACT coords are the GLYPH anchors, re-centred per node here. */
 const NODE_X = 480;
+const NODE_S = 1.1;
+const NODE_R = 58;
 const NODE_YS = { see: 130, think: 280, act: 430 };
 
 function CycleNodes({ labels: L, pulse }: { labels: RbSeeThinkActLabels; pulse: boolean }) {
   return (
     <g>
-      {[
-        { y: NODE_YS.see, Glyph: EyeGlyph, label: L.see, color: CYAN },
-        { y: NODE_YS.think, Glyph: ThinkGlyph, label: L.think, color: VIOLET },
-        { y: NODE_YS.act, Glyph: ActMotorGlyph, label: L.act, color: GREEN },
-      ].map(({ y, Glyph, label, color }) => (
+      {([
+        { y: NODE_YS.see, G: EYE, Glyph: EyeGlyph, label: L.see, color: CYAN },
+        { y: NODE_YS.think, G: THINK, Glyph: ThinkGlyph, label: L.think, color: VIOLET },
+        { y: NODE_YS.act, G: ACT, Glyph: ActMotorGlyph, label: L.act, color: GREEN },
+      ] as const).map(({ y, G, Glyph, label, color }) => (
         <g key={label}>
-          <circle cx={NODE_X} cy={y} r={46} fill="var(--card)" stroke={color} strokeWidth={3} />
-          <g transform={`translate(${NODE_X} ${y}) scale(1.1)`}><Glyph /></g>
-          <Lbl x={NODE_X + 86} y={y + 2} size={32} weight={700} fill={color}>{label}</Lbl>
+          <circle cx={NODE_X} cy={y} r={NODE_R} fill="var(--card)" stroke={color} strokeWidth={3} />
+          {/* re-centre the module-coord glyph on this ring */}
+          <g transform={`translate(${NODE_X - G.x * NODE_S} ${y - G.y * NODE_S}) scale(${NODE_S})`}><Glyph /></g>
+          <Lbl x={NODE_X + 110} y={y + 2} size={38} weight={700} fill={color}>{label}</Lbl>
         </g>
       ))}
-      {pulse ? <Aura x={NODE_X} y={NODE_YS.see} r={54} color={CYAN} pulse peak={0.5} /> : null}
+      {pulse ? <Aura x={NODE_X} y={NODE_YS.see} r={62} color={CYAN} pulse peak={0.5} /> : null}
     </g>
   );
 }
@@ -69,7 +121,19 @@ function CycleNodes({ labels: L, pulse }: { labels: RbSeeThinkActLabels; pulse: 
 /* ---------- M-step 1: the pure cycle — vertical, on the beat ---------- */
 
 export function MStepPure({ labels: L }: MStepProps<RbSeeThinkActLabels>) {
-  const cmd = { x: NODE_X + 86, y: (NODE_YS.think + NODE_YS.act) / 2 };
+  /* the chip spawns BELOW the think label's row (258..306 u) so the
+     two never share a sample instant — it materialises beside the
+     t2a arrow and rides its last stretch to the midpoint (355) */
+  const cmd = { x: 620, y: 355 };
+  const cmdY0 = 324;
+  /* the feedback label splits on " — " (both langs carry it) so the
+     two 36 u lines fit the bow's concavity — the single long line
+     clipped at the stage's left edge (the 12:20 defect). NOTE: no
+     member-?? here — an SWC temp-var leak (_fb_ undefined) fires
+     when `arr[i] ?? x` sits inside JSX (the rb-kit comment) */
+  const fb = L.feedback.split(" — ");
+  const fb1 = fb.length > 0 ? fb[0] : "";
+  const fb2 = fb.length > 1 ? fb[1] : "";
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
@@ -78,22 +142,27 @@ export function MStepPure({ labels: L }: MStepProps<RbSeeThinkActLabels>) {
         {/* the forward arrows: see→think, think→act (module beat windows) */}
         {([["s2t", NODE_YS.see, NODE_YS.think, CYAN], ["t2a", NODE_YS.think, NODE_YS.act, VIOLET]] as const).map(([id, y1, y2, color]) => (
           <g key={id}>
-            <line x1={NODE_X} y1={y1 + 52} x2={NODE_X} y2={y2 - 54} stroke={color} strokeWidth={3.5} strokeLinecap="round" />
-            <polygon points={`${NODE_X},${y2 - 44} ${NODE_X - 9},${y2 - 60} ${NODE_X + 9},${y2 - 60}`} fill={color} />
+            <line x1={NODE_X} y1={y1 + 62} x2={NODE_X} y2={y2 - 62} stroke={color} strokeWidth={3.5} strokeLinecap="round" />
+            <polygon points={`${NODE_X},${y2 - 52} ${NODE_X - 9},${y2 - 68} ${NODE_X + 9},${y2 - 68}`} fill={color} />
           </g>
         ))}
         {/* the feedback return: one big left bow act→see (the module's a2e) */}
         <path d={`M ${NODE_X - 40} ${NODE_YS.act} C 150 ${NODE_YS.act - 40}, 150 ${NODE_YS.see + 40}, ${NODE_X - 40} ${NODE_YS.see + 10}`}
           fill="none" stroke={INK3} strokeWidth={3.5} strokeDasharray="10 9" strokeLinecap="round" />
         <polygon points={`${NODE_X - 44},${NODE_YS.see + 6} ${NODE_X - 62},${NODE_YS.see + 18} ${NODE_X - 56},${NODE_YS.see - 2}`} fill={INK3} />
-        <Lbl x={158} y={(NODE_YS.see + NODE_YS.act) / 2} size={32} fill={INK3} anchor="middle">{L.feedback}</Lbl>
+        {/* the label plate inside the bow's concavity + the two lines
+            (54 u row gap — at 38 u the em boxes are ~49 u, so 40 u
+            overlapped by 22%; the plate stays clear of the think ring) */}
+        <rect x={122} y={220} width={296} height={122} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.5} />
+        <Lbl x={270} y={254} size={38} weight={700} fill={INK3}>{fb1}</Lbl>
+        <Lbl x={270} y={308} size={38} weight={700} fill={INK3}>{fb2}</Lbl>
         {/* the command chip rides think→act on the module's beat window */}
         <motion.g
           initial={{ opacity: 0 }}
-          animate={{ opacity: [0, 1, 1, 0], y: [NODE_YS.think, NODE_YS.think, cmd.y, cmd.y] }}
+          animate={{ opacity: [0, 1, 1, 0], y: [cmdY0, cmdY0, cmd.y, cmd.y] }}
           transition={{ delay: BEAT.t2a.headAt, duration: 1.4, times: [0, 0.12, 0.9, 1], ease: "linear" }}
         >
-          <Chip x={cmd.x} y={0} label={L.motionCmd} color={GREEN} fontSize={32} h={44} />
+          <Chip x={cmd.x} y={0} label={L.motionCmd} color={GREEN} fontSize={38} h={44} />
         </motion.g>
       </MStage>
       <MPanel>
@@ -109,37 +178,31 @@ export function MStepPure({ labels: L }: MStepProps<RbSeeThinkActLabels>) {
   );
 }
 
-/* ---------- M-step 2: the confident blind — the corridor strip ---------- */
+/* ---------- M-step 2: the confident blind — the strike zone ---------- */
 
 export function MStepBlind({ labels: L, stepT }: MStepProps<RbSeeThinkActLabels>) {
   const t = clamp01(stepT ?? 0);
-  /* the module's 4-keyframe recoil ride, times from BLIND_TIMES */
-  const pose = blindPose(t);
-  const x0 = BLIND_X.map((x) => (x - BLIND_POSE.x) * CORRIDOR_VIEW.pxPerM);
+  const pose = blindPose(t); /* the module's 4-keyframe recoil ride */
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        {/* the corridor: floor + lane + obstacle (module metres, kit view) */}
-        <rect x={CORRIDOR_VIEW.toScreen({ x: 0, y: 0 }).x} y={CORRIDOR_VIEW.toScreen({ x: 0, y: CORRIDOR.h }).y}
-          width={CORRIDOR.w * CORRIDOR_VIEW.pxPerM} height={CORRIDOR.h * CORRIDOR_VIEW.pxPerM} fill="var(--panel)" />
-        <line x1={CORRIDOR_VIEW.toScreen({ x: LANE.x0, y: DRIVE_Y }).x} y1={CORRIDOR_VIEW.toScreen({ x: LANE.x0, y: DRIVE_Y }).y}
-          x2={CORRIDOR_VIEW.toScreen({ x: LANE.x1, y: DRIVE_Y }).x} y2={CORRIDOR_VIEW.toScreen({ x: LANE.x1, y: DRIVE_Y }).y}
+        {/* the strike-zone window: floor + lane + box (module metres) */}
+        <rect x={M_BLIND_VIEW.toScreen({ x: BLIND_WIN.minX, y: 0 }).x} y={M_BLIND_VIEW.toScreen({ x: 0, y: BLIND_WIN.maxY }).y}
+          width={(BLIND_WIN.maxX - BLIND_WIN.minX) * M_BLIND_VIEW.pxPerM} height={(BLIND_WIN.maxY - BLIND_WIN.minY) * M_BLIND_VIEW.pxPerM}
+          fill="var(--panel)" />
+        <line x1={M_BLIND_VIEW.toScreen({ x: LANE.x0, y: DRIVE_Y }).x} y1={M_BLIND_VIEW.toScreen({ x: LANE.x0, y: DRIVE_Y }).y}
+          x2={M_BLIND_VIEW.toScreen({ x: LANE.x1, y: DRIVE_Y }).x} y2={M_BLIND_VIEW.toScreen({ x: LANE.x1, y: DRIVE_Y }).y}
           stroke={INK3} strokeWidth={2.4} strokeDasharray="9 9" opacity={0.7} />
-        <rect x={CORRIDOR_VIEW.toScreen({ x: OBSTACLE.x0, y: OBSTACLE.y0 }).x} y={CORRIDOR_VIEW.toScreen({ x: OBSTACLE.x0, y: OBSTACLE.y1 }).y}
-          width={(OBSTACLE.x1 - OBSTACLE.x0) * CORRIDOR_VIEW.pxPerM} height={(OBSTACLE.y1 - OBSTACLE.y0) * CORRIDOR_VIEW.pxPerM}
+        <rect x={M_BLIND_VIEW.toScreen({ x: OBSTACLE.x0, y: OBSTACLE.y1 }).x} y={M_BLIND_VIEW.toScreen({ x: OBSTACLE.x0, y: OBSTACLE.y1 }).y}
+          width={(OBSTACLE.x1 - OBSTACLE.x0) * M_BLIND_VIEW.pxPerM} height={(OBSTACLE.y1 - OBSTACLE.y0) * M_BLIND_VIEW.pxPerM}
           fill={DANGER} opacity={0.75} rx={4} />
-        {/* the programmed path + the blind rover riding it (recoil keyframes) */}
-        <motion.g
-          initial={{ opacity: 0, x: x0[0] }}
-          animate={{ opacity: 1, x: x0 }}
-          transition={{ delay: 0.5, duration: 1.5, opacity: { delay: 0.5, duration: 0.2 }, x: { delay: 0.5, duration: 1.5, times: [...BLIND_TIMES], ease: "linear" } }}
-        >
-          <MobileRobotGlyph pose={pose} view={CORRIDOR_VIEW} />
-        </motion.g>
+        {/* the blind rover rides the module's metre keyframes through
+            the zoom view (a pure function of stepT — one clock) */}
+        <MobileRobotGlyph pose={pose} view={M_BLIND_VIEW} />
         {/* the impact mark where the box gets slammed */}
-        <Lbl x={CORRIDOR_VIEW.toScreen({ x: BLIND_POSE.x, y: OBSTACLE.y0 - 0.25 }).x}
-          y={CORRIDOR_VIEW.toScreen({ x: BLIND_POSE.x, y: OBSTACLE.y0 - 0.25 }).y} size={40} weight={800} fill={DANGER}>!</Lbl>
+        <Lbl x={M_BLIND_VIEW.toScreen({ x: BLIND_POSE.x, y: OBSTACLE.y0 - 0.25 }).x}
+          y={M_BLIND_VIEW.toScreen({ x: BLIND_POSE.x, y: OBSTACLE.y0 - 0.25 }).y} size={40} weight={800} fill={DANGER}>!</Lbl>
       </MStage>
       <MPanel>
         <MHint text={L.s2Hint} />
@@ -157,10 +220,9 @@ export function MStepClosed({ labels: L, stepT }: MStepProps<RbSeeThinkActLabels
   const { pose, err } = convergePose(t);
   const ctrl = convergeControls(err);
   const toPts = (pts: ReadonlyArray<[number, number]>) =>
-    pts.map(([px, py]) => { const s = CONVERGE_VIEW.toScreen({ x: px, y: py }); return `${s.x},${s.y}`; }).join(" ");
+    pts.map(([px, py]) => { const s = M_CONV_VIEW.toScreen({ x: px, y: py }); return `${s.x},${s.y}`; }).join(" ");
   const actual = toPts(bezPts(CONVERGE_PATH.from, ctrl.c1, ctrl.c2, CONVERGE_PATH.to, 32));
   const desired = toPts(bezPts(CONVERGE_PATH.from, CONVERGE_PATH.c1, CONVERGE_PATH.c2, CONVERGE_PATH.to, 32));
-  const errT = CONVERGE_VIEW.toScreen({ x: CONVERGE_PATH.to[0], y: CONVERGE_PATH.to[1] + 0.35 });
   const danger = err >= 0.4;
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -168,10 +230,11 @@ export function MStepClosed({ labels: L, stepT }: MStepProps<RbSeeThinkActLabels
         <StageBg />
         <polyline points={desired} fill="none" stroke={INK3} strokeWidth={2.6} strokeDasharray="9 9" opacity={0.75} />
         <polyline points={actual} fill="none" stroke={ACC} strokeWidth={3.2} strokeLinecap="round" />
-        <MobileRobotGlyph pose={pose} view={CONVERGE_VIEW} />
-        {/* the error bar, live on the player clock */}
-        <rect x={errT.x - 60} y={errT.y - 12} width={120} height={24} rx={12} fill="none" stroke="var(--hairline)" strokeWidth={2} />
-        <rect x={errT.x - 60} y={errT.y - 12} width={120 * clamp01(err / 1.15)} height={24} rx={12}
+        <MobileRobotGlyph pose={pose} view={M_CONV_VIEW} />
+        {/* the live error bar: a fixed stage HUD (never clips at the
+            path end), shrinking as the loop closes */}
+        <rect x={640} y={40} width={280} height={24} rx={12} fill="none" stroke="var(--hairline)" strokeWidth={2} />
+        <rect x={640} y={40} width={280 * clamp01(err / 1.15)} height={24} rx={12}
           fill={danger ? DANGER : ACC} opacity={0.85} />
       </MStage>
       <MPanel>
@@ -198,8 +261,10 @@ export function MStepClock({ labels: L }: MStepProps<RbSeeThinkActLabels>) {
           const labels = [L.homeRobot, L.selfDriving, L.motorCurrent];
           return (
             <g key={r.hz}>
-              <Lbl x={140} y={y} size={32} fill="var(--ink-2)" anchor="end">{labels[i]}</Lbl>
-              <Chip x={NODE_X + 40} y={y} label={r.hz} color={color} fontSize={32} h={46} />
+              {/* anchor middle at 180: the longest label spans 18..342 u —
+                  inside the stage (the end-anchored x 140 clipped) */}
+              <Lbl x={180} y={y} size={38} fill="var(--ink-2)" anchor="middle">{labels[i]}</Lbl>
+              <Chip x={520} y={y} label={r.hz} color={color} fontSize={38} h={46} />
               {/* the tick band: r.ticks sweeps across the 12 s step clock */}
               {Array.from({ length: r.ticks }, (_, k) => (
                 <rect key={k} x={640 + (k * 280) / r.ticks} y={y - 14} width={6} height={28} rx={3} fill={color}
@@ -224,23 +289,30 @@ export function MStepClock({ labels: L }: MStepProps<RbSeeThinkActLabels>) {
 /* ---------- M-step 5: every robot, one loop — the trio ---------- */
 
 export function MStepBodies({ labels: L }: MStepProps<RbSeeThinkActLabels>) {
-  const home = TRIO_VIEW.toScreen(TRIO_POSES.vacuum);
+  const home = M_TRIO_VIEW.toScreen(TRIO_POSES.vacuum);
+  const roverS = M_TRIO_VIEW.toScreen(TRIO_POSES.rover);
+  const armS = M_TRIO_VIEW.toScreen(ARM_SPOT);
+  /* the cobot label rides under the arm view's envelope bottom (the
+     ground line) — its own row, clear of the bodies' label row (+50 u) */
+  const armGroundY = M_ARM_VIEW.toScreen({ x: 0, y: ARM_ENVELOPE.minY }).y;
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        {/* vacuum + rover ride the kit glyph; the cobot is the kit arm */}
-        <MobileRobotGlyph pose={TRIO_POSES.vacuum} view={TRIO_VIEW} />
-        <Lbl x={home.x} y={home.y + 46} size={32} fill="var(--ink-2)">{L.vacuum}</Lbl>
-        <MobileRobotGlyph pose={TRIO_POSES.rover} view={TRIO_VIEW} />
-        <Lbl x={TRIO_VIEW.toScreen(TRIO_POSES.rover).x} y={TRIO_VIEW.toScreen(TRIO_POSES.rover).y + 46} size={32} fill="var(--ink-2)">{L.rover}</Lbl>
-        <g transform={`translate(${TRIO_VIEW.toScreen({ x: 3.6, y: 1.15 }).x} ${TRIO_VIEW.toScreen({ x: 3.6, y: 1.15 }).y})`}>
-          <ArmGlyph q={[0.9, 0.7]} links={[0.5, 0.4]} view={ARM_VIEW} />
-        </g>
-        <Lbl x={TRIO_VIEW.toScreen({ x: 3.6, y: 1.15 }).x} y={TRIO_VIEW.toScreen({ x: 3.6, y: 1.15 }).y + 52} size={32} fill="var(--ink-2)">{L.cobot}</Lbl>
+        {/* vacuum + rover ride the kit glyph; the cobot is the kit arm
+            at the TRIO platform scale (M_ARM_VIEW) */}
+        <MobileRobotGlyph pose={TRIO_POSES.vacuum} view={M_TRIO_VIEW} />
+        <MobileRobotGlyph pose={TRIO_POSES.rover} view={M_TRIO_VIEW} />
+        <ArmGlyph q={ARM_Q} links={ARM_LINKS} view={M_ARM_VIEW} badges={false} />
+        {/* the three labels on SEPARATE rows — pairwise overlap ∅; the
+            cobot label rides under the arm's GROUND line (its own view's
+            envelope bottom), clear of the link and of the rover row */}
+        <Lbl x={home.x} y={home.y + 50} size={38} fill="var(--ink-2)">{L.vacuum}</Lbl>
+        <Lbl x={roverS.x} y={roverS.y + 50} size={38} fill="var(--ink-2)">{L.rover}</Lbl>
+        <Lbl x={armS.x + 40} y={armGroundY + 70} size={38} fill="var(--ink-2)">{L.cobot}</Lbl>
         {/* one pulse sweeps all three bodies */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0] }} transition={{ delay: 0.6, duration: 2.2, times: [0, 0.5, 1] }}>
-          <Aura x={home.x} y={home.y} r={54} color={ACC} pulse={false} peak={0.5} />
+          <Aura x={home.x} y={home.y} r={62} color={ACC} pulse={false} peak={0.5} />
         </motion.g>
       </MStage>
       <MPanel>

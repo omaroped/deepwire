@@ -188,13 +188,18 @@ export function StepBlind({ labels: L }: { labels: RbSeeThinkActLabels }) {
             <line key={k} x1={p.x} y1={p.y} x2={impB[k].x} y2={impB[k].y} stroke={DANGER} strokeWidth={2.4} strokeLinecap="round" />
           ))}
         </motion.g>
+        {/* impact marks + the collision verdict stamp (the CROSS pops
+            with the scale beat; the label fades in unscaled — a scaled
+            12 u label samples below 12 px in the visual-truth run) */}
         <motion.g
           initial={{ opacity: 0, scale: 0.6 }}
           animate={{ opacity: 1, scale: [0.6, 1.15, 1] }}
-          transition={{ delay: 1.85, duration: 0.35, times: [0, 0.55, 1], opacity: { delay: 1.85, duration: 0.15 } }}
+          transition={{ delay: 1.85, duration: 0.35, times: [0, 0.55, 1] }}
           style={{ transformOrigin: `${crossP.x}px ${crossP.y}px` }}
         >
           <Cross x={crossP.x} y={crossP.y} size={20} />
+        </motion.g>
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.05, duration: 0.15 }}>
           <Lbl x={crossP.x} y={crossLblY} size={12} weight={700} fill={DANGER}>{L.collision}</Lbl>
         </motion.g>
         {/* the severed feedback arrow */}

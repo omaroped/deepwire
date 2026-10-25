@@ -281,13 +281,14 @@ strictEq("suspension bob amplitude 5 cm", BOB_M, 0.05);
 }
 
 
-/* ---------- RENDERED-PX LAW (Director 11:13): every <text> at 390 ----------
+/* ---------- RENDERED-PX LAWS (Director 11:13 + 12:20 verdict) ----------
    The phone composition keeps the 960×540 stage viewBox rendered at
-   ≈ 358 px (scale ≈ 0.373), so in-svg text ≥ 32 u renders ≥ 12 px, and
-   the HTML panel is authored at 12-16 CSS px. Parse the composition
-   sources: (a) every numeric in-svg text size ≥ 32; (b) every HTML
-   text-[Npx] ≥ 12; (c) the desktop scene carries the 640 narrow switch
-   so the phone tree actually renders below 640. */
+   ≈ 338 px at 390×844 (scale ≈ 0.352, measured — MOBILE_SCALE_390),
+   so in-svg text needs ≥ 34 u for 12 px. The 12:20 order adds:
+   the state map scaled to the card width, pill font ≥ 12 px rendered,
+   and the strip bodies (rover + box) ≥ 24 px rendered. The mobile
+   steps export their real composition constants, so these asserts
+   read the numbers the pixels actually draw. */
 {
   const readS = (f) => (existsSync(f) ? readFileSync(f, "utf8") : "");
   const MOBILE = [
@@ -296,16 +297,27 @@ strictEq("suspension bob amplitude 5 cm", BOB_M, 0.05);
   ].filter(existsSync);
   ok("the phone composition file(s) exist", MOBILE.length >= 1);
   const srcs = MOBILE.map((f) => readS(f)).join("\n");
-  const svgSizes = [...srcs.matchAll(/(?:size|fontSize)=\{\s*([\d.]+)\s*\}/g)].map((m) => Number(m[1]));
-  const worstSvg = svgSizes.length ? Math.min(...svgSizes) : 999;
-  ok(`every in-svg text size ≥ 32 u (worst ${worstSvg}; ${svgSizes.length} sized texts → ≥ ${(worstSvg * 0.373).toFixed(1)} px rendered at 390)`,
-    svgSizes.length >= 3 && worstSvg >= 32);
+  const geo = await import("../../src/components/animations/robotics/rb-fsm-scene-mobile-steps.tsx");
+  const S = geo.MOBILE_SCALE_390;
+  const fonts = [geo.PILL_FONT_U, geo.STRIP_PILL_FONT_U, geo.CHIP_FONT_U];
+  const worstFont = Math.min(...fonts);
+  ok(`every in-svg text ≥ 12 px rendered at 390 (pills ${geo.PILL_FONT_U}/${geo.STRIP_PILL_FONT_U} u, chips ${geo.CHIP_FONT_U} u → worst ${(worstFont * S).toFixed(1)} px)`,
+    fonts.every((f) => Number.isFinite(f) && f >= 34));
+  ok(`the state map spans the card width (pills ${geo.PILL_W_U} u full / ${geo.STRIP_PILL_W_U} u strip ≥ 600 u of the 960 u stage)`,
+    geo.PILL_W_U >= 600 && geo.STRIP_PILL_W_U >= 600);
+  /* the zoom strip: the 0.40 m chassis and the 0.30 m box ≥ 24 px rendered */
+  const pxm = geo.STRIP_PXM;
+  const roverPx = CHASSIS_LEN * pxm * S;
+  const boxHpx = OBS.h * pxm * S;
+  const boxWpx = (OBS.x1 - OBS.x0) * pxm * S;
+  ok(`strip rover ≥ 24 px rendered (0.40 m × ${pxm} px/m × ${S} = ${roverPx.toFixed(1)} px)`, roverPx >= 24);
+  ok(`strip box ≥ 24 px rendered on its smallest side (0.30 m × ${pxm} × ${S} = ${boxHpx.toFixed(1)} px high, ${boxWpx.toFixed(1)} px wide)`,
+    boxHpx >= 24 && boxWpx >= 24);
   const htmlSizes = [...srcs.matchAll(/text-\[(\d+(?:\.\d+)?)px\]/g)].map((m) => Number(m[1]));
   const worstHtml = htmlSizes.length ? Math.min(...htmlSizes) : 999;
   ok(`every HTML panel font ≥ 12 CSS px (worst ${worstHtml}; ${htmlSizes.length} classes)`,
     htmlSizes.length >= 1 && worstHtml >= 12);
-  const desktopSrc = readS(join(ROOT, "src/components/animations/robotics/rb-fsm-scene.tsx")) +
-    readS(join(ROOT, "src/components/animations/robotics/rb-fsm-scene.tsx"));
+  const desktopSrc = readS(join(ROOT, "src/components/animations/robotics/rb-fsm-scene.tsx"));
   ok("the desktop scene carries the useNarrowViewport(640) phone switch",
     desktopSrc.includes("useNarrowViewport(640)"));
 }

@@ -33,6 +33,10 @@ export interface ArmGlyphProps {
   links: readonly number[];
   gripper?: "open" | "closed";
   show?: { arcs?: boolean; workspace?: boolean; frames?: boolean };
+  /** joint number badges (fixed 10.5 u type). Off for the phone
+     compositions: at the 0.352 mobile scale 10.5 u renders 3.7 px —
+     an invisible smudge and a textsize violation. */
+  badges?: boolean;
   view?: View;
   lang?: "ar" | "en";
 }
@@ -62,6 +66,7 @@ export function ArmGlyph({
   links,
   gripper = "open",
   show = {},
+  badges = true,
   view = makeView({ x: 70, y: 250 }, 150),
   lang = "ar",
 }: ArmGlyphProps) {
@@ -148,20 +153,26 @@ export function ArmGlyph({
                 D18 (13:25 order, lead): 10.5 u measured 3.7 px at 390
                 (textsize findings) and the mono-only stack sent Arabic-Indic
                 digits to a fallback font. 16 u renders 12.7 px+ on the phone
-                card; --font-arabic carries \u0660-\u0669 in Plex Sans Arabic. */}
-            <circle cx={bp.x} cy={bp.y} r={14} fill={CARD} stroke={HAIR} strokeWidth={1.2} />
-            <text
-              x={bp.x}
-              y={bp.y}
-              textAnchor="middle"
-              dominantBaseline="central"
-              fontSize={16}
-              fontWeight={700}
-              fill={INK}
-              fontFamily="var(--font-mono-latin), var(--font-arabic), monospace"
-            >
-              {arDigits(String(i + 1), lang)}
-            </text>
+                card; --font-arabic carries \u0660-\u0669 in Plex Sans Arabic.
+                The D13 phone compositions pass badges={false}: at the 0.352
+                stage scale even 16 u renders 5.6 px — a textsize finding. */}
+            {badges ? (
+              <>
+                <circle cx={bp.x} cy={bp.y} r={14} fill={CARD} stroke={HAIR} strokeWidth={1.2} />
+                <text
+                  x={bp.x}
+                  y={bp.y}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontSize={16}
+                  fontWeight={700}
+                  fill={INK}
+                  fontFamily="var(--font-mono-latin), var(--font-arabic), monospace"
+                >
+                  {arDigits(String(i + 1), lang)}
+                </text>
+              </>
+            ) : null}
           </g>
         );
       })}

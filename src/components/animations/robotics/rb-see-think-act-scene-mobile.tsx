@@ -4,9 +4,9 @@
    Rb-see-think-act scene — MOBILE composition (D13 390 redo,
    < 640 px). Authored AT the phone width, not a shrunk desktop:
    the stage keeps the desktop 960×540 viewBox rendered full-width
-   (≈ 358 px at 390 → scale ≈ 0.373, so in-svg text ≥ 32 u renders
-   ≥ 12 px), and the teaching panel is a real HTML card stacked
-   UNDER the stage (the accepted rb-slam phone pattern).
+   (measured 338 px at 390 → scale ≈ 0.352, so in-svg text ≥ 36 u
+   renders ≥ 12 px), and the teaching panel is a real HTML card
+   stacked UNDER the stage (the accepted rb-slam phone pattern).
 
    The hero is the sense→think→act cycle, authored VERTICAL: the
    module's three node glyphs (EyeGlyph / ThinkGlyph / ActMotorGlyph)
@@ -21,7 +21,7 @@
    number comes from src/lib/sta/sta.ts; all prose lives in the
    HTML panel from rb-see-think-act-labels.ts (existing keys only).
 
-   Text law: in-SVG labels are ≥ 32 u (≥ 12 px rendered at 390);
+   Text law: in-SVG labels are ≥ 36 u (≥ 12 px rendered at 390);
    panel text 12–16 CSS px. Deterministic from stepT only.
    One importer: rb-see-think-act-scene.tsx (useNarrowViewport(640)):
 

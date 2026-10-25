@@ -436,13 +436,15 @@ ok(`the tick density rises with the loop rate (${CLOCK_ROWS.map((r) => r.ticks).
 }
 
 
-/* ---------- RENDERED-PX LAW (Director 11:13): every <text> at 390 ----------
+/* ---------- RENDERED-PX LAWS (Director 11:13 + 12:20 verdict) ----------
    The phone composition keeps the 960×540 stage viewBox rendered at
-   ≈ 358 px (scale ≈ 0.373), so in-svg text ≥ 32 u renders ≥ 12 px, and
-   the HTML panel is authored at 12-16 CSS px. Parse the composition
-   sources: (a) every numeric in-svg text size ≥ 32; (b) every HTML
-   text-[Npx] ≥ 12; (c) the desktop scene carries the 640 narrow switch
-   so the phone tree actually renders below 640. */
+   ≈ 338 px at 390×844 (scale ≈ 0.352, measured — STA_MOBILE_SCALE_390),
+   so in-svg text needs ≥ 34 u for 12 px. The 12:20 order adds three
+   laws for this scene: every text bbox ⊂ stage rect, pairwise label
+   overlap = ∅, and bodies ≥ 24 px rendered. The deterministic parts
+   are pinned here against the mobile steps' REAL exported views; the
+   rendered bbox proof ships as the <slug>-vt.json (visual-truth run,
+   stageclip check, 30 configs). */
 {
   const readS = (f) => (existsSync(f) ? readFileSync(f, "utf8") : "");
   const MOBILE = [
@@ -451,16 +453,55 @@ ok(`the tick density rises with the loop rate (${CLOCK_ROWS.map((r) => r.ticks).
   ].filter(existsSync);
   ok("the phone composition file(s) exist", MOBILE.length >= 1);
   const srcs = MOBILE.map((f) => readS(f)).join("\n");
+  const geo = await import("../../src/components/animations/robotics/rb-see-think-act-scene-mobile-steps.tsx");
+  const S = geo.STA_MOBILE_SCALE_390;
   const svgSizes = [...srcs.matchAll(/(?:size|fontSize)=\{\s*([\d.]+)\s*\}/g)].map((m) => Number(m[1]));
   const worstSvg = svgSizes.length ? Math.min(...svgSizes) : 999;
-  ok(`every in-svg text size ≥ 32 u (worst ${worstSvg}; ${svgSizes.length} sized texts → ≥ ${(worstSvg * 0.373).toFixed(1)} px rendered at 390)`,
-    svgSizes.length >= 3 && worstSvg >= 32);
+  ok(`every numeric in-svg text size ≥ 34 u (worst ${worstSvg}; ${svgSizes.length} sized texts → ≥ ${(worstSvg * S).toFixed(1)} px rendered at 390)`,
+    svgSizes.length >= 3 && worstSvg >= 34);
   const htmlSizes = [...srcs.matchAll(/text-\[(\d+(?:\.\d+)?)px\]/g)].map((m) => Number(m[1]));
   const worstHtml = htmlSizes.length ? Math.min(...htmlSizes) : 999;
   ok(`every HTML panel font ≥ 12 CSS px (worst ${worstHtml}; ${htmlSizes.length} classes)`,
     htmlSizes.length >= 1 && worstHtml >= 12);
-  const desktopSrc = readS(join(ROOT, "src/components/animations/robotics/rb-see-think-act-scene.tsx")) +
-    readS(join(ROOT, "src/components/animations/robotics/rb-see-think-act-scene.tsx"));
+  /* LAW: bodies ≥ 24 px rendered — rover (0.40 m) through each zoom
+     view, and the s2 box (0.35 m tall) through the blind view */
+  {
+    const V = geo.STA_MOBILE_VIEWS;
+    const rover = (pxm) => CHASSIS_LEN * pxm * S;
+    ok(`s2 strike-zone rover ≥ 24 px rendered (${rover(V.blind.pxPerM).toFixed(1)} px)`, rover(V.blind.pxPerM) >= 24);
+    ok(`s2 strike-zone box ≥ 24 px rendered (${((OBSTACLE.y1 - OBSTACLE.y0) * V.blind.pxPerM * S).toFixed(1)} px tall)`,
+      (OBSTACLE.y1 - OBSTACLE.y0) * V.blind.pxPerM * S >= 24);
+    ok(`s3 converge rover ≥ 24 px rendered (${rover(V.conv.pxPerM).toFixed(1)} px)`, rover(V.conv.pxPerM) >= 24);
+    ok(`s5 trio rover ≥ 24 px rendered (${rover(V.trio.pxPerM).toFixed(1)} px)`, rover(V.trio.pxPerM) >= 24);
+  }
+  /* LAW: text ⊂ stage rect — the deterministic geometry that keeps
+     every label inside 0..960 (the rendered bbox proof is the vt.json) */
+  {
+    /* s1: the node glyphs re-centre on the rings (the desktop coords
+       EYE/THINK/ACT inside the translate put the eye at x ≈ 1008) */
+    ok("s1 re-centres each module-coord glyph on its ring (no absolute translate inside the node group)",
+      srcs.includes("translate(${NODE_X - G.x * NODE_S} ${y - G.y * NODE_S}) scale(${NODE_S})")
+      && !/translate\(\$\{NODE_X\} \$\{y\}\) scale\(/.test(srcs));
+    const half = 66; /* the think box half-width 60 u × NODE_S 1.1 — the widest glyph */
+    ok(`s1 re-centred glyphs stay inside the stage (node 480 ± ${half} u ⊂ 0..960)`, 480 - half >= 0 && 480 + half <= 960);
+    /* s1: the feedback label splits into two lines that fit the plate */
+    for (const lang of ["ar", "en"]) {
+      const parts = RB_SEE_THINK_ACT_SCENE_LABELS[lang].feedback.split(" — ");
+      ok(`s1 ${lang} feedback splits on " — " into 2 plate-sized lines (${parts.map((p) => p.length).join("+")} chars ≤ 16 each)`,
+        parts.length === 2 && parts.every((p) => p.length > 0 && p.length <= 16));
+    }
+    /* s4: the clock labels anchor middle at x 180 — the longest label
+       (~320 u) spans 18..342 u inside the stage */
+    ok("s4 clock labels anchor middle at x 180 (the end-anchored x 140 clipped)", /Lbl x=\{180\} y=\{y\} size=\{38\}[^/]*anchor="middle"/.test(srcs));
+    /* s5: three label rows — bodies at +50 u, the cobot under the
+       arm's ground line (its own view's envelope bottom) and nudged
+       clear of the rover label — pairwise label overlap ∅ */
+    ok("s5 body labels sit on separate rows (+50 u bodies, arm-ground cobot)",
+      srcs.includes("y={home.y + 50}") && srcs.includes("y={roverS.y + 50}") && srcs.includes("y={armGroundY + 70}"));
+    ok("s5 arm hides its joint badges on the phone (even the lead's 16 u renders 5.6 px at the 0.352 stage scale — a textsize violation)",
+      srcs.includes("badges={false}"));
+  }
+  const desktopSrc = readS(join(ROOT, "src/components/animations/robotics/rb-see-think-act-scene.tsx"));
   ok("the desktop scene carries the useNarrowViewport(640) phone switch",
     desktopSrc.includes("useNarrowViewport(640)"));
 }

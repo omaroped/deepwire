@@ -1,12 +1,19 @@
 "use client";
 
 /* ============================================================
-   Rb-fsm scene — MOBILE steps (D13 390 redo, < 640 px).
-   Five M-steps, ids/count identical to the desktop's five. The
-   machine is authored VERTICAL at phone width; the corridor the
-   desktop strips under the map is a full-width mini-strip here.
-   Every metre number comes from src/lib/fsm/fsm.ts; every chip
-   renders at ≥ 32 u (≥ 12 px at 390); prose lives in the panel.
+   Rb-fsm scene — MOBILE steps (D13 390 redo v2, per the 12:20
+   verdict: fsm PARTIAL — pill labels ~10 px, robot/box tiny,
+   the map floating in an empty card). Measured at 390×844: the
+   960 u stage renders 338 px wide (scale ≈ 0.352, MOBILE_SCALE_390),
+   so text needs ≥ 34 u for 12 px rendered — pills 40–44 u, chips
+   40 u. Full map (steps 1/5): 640 u pills on x 480, elbows on the
+   x 840 rail, loop-backs on x 112/60. Strip steps (2/3/4): the
+   compressed map over a ZOOM corridor strip — a 4.0 m window of
+   the module's BOUNDS at 234 px/m (0.40 m chassis ≈ 33 px, the
+   0.30 m box ≈ 25 px — the ≥ 24 px body law); the window rides
+   the rover in the mission step, pins the box zone in event/react.
+   Every metre number comes from src/lib/fsm/fsm.ts; prose lives
+   in the HTML panel. One importer: rb-fsm-scene.tsx.
    ============================================================ */
 
 import { motion } from "framer-motion";
@@ -14,7 +21,7 @@ import { Aura, Chip, Cross } from "../shared";
 import type { RbFsmLabels } from "./rb-fsm-scene-labels";
 import { MobileRobotGlyph, fitView, makeView, type View } from "./rb-kit";
 import {
-  BOUNDS, DETOUR, FREEZE, LOOP_SEQUENCE, OBS, ROUTE_LEN,
+  BOUNDS, DETOUR, FREEZE, LOOP_SEQUENCE, MARGIN, OBS, ROUTE_LEN,
   STATES, missionPose, ridePose,
   type FsmEvent, type FsmState,
 } from "@/lib/fsm/fsm";
@@ -35,28 +42,49 @@ const INK3 = "var(--ink-3)";
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const rad = (a: number) => (a * Math.PI) / 180;
 
-/* ---------- the vertical machine layout ----------
-   Five fixed-width pills (every edge lands true) stacked down the
-   x=330 centreline: idle → patrol → obstacle → avoid → resume,
-   the module's STATES order. The four forward transitions run as
-   rounded elbows out the right rail (x=700); resume→patrol and
-   patrol→idle loop back up two left rails (x=76 / x=40); the
-   entry arrow drops into idle from above. Two layouts: the
-   full-stage map (s0 moods / s4 loop) and the map compressed
-   over the corridor strip (s1/s2/s3). */
-const PILL_X = 330;
-const PILL_W = 420;
-const PILL_H = 44;
-const FULL_YS = [100, 176, 252, 328, 404] as const;
-const STRIP_YS = [76, 140, 204, 268, 332] as const;
+/* ---------- the vertical machine layout (scaled to the card) ----------
+   Five pills stacked down the x=480 centreline: idle → patrol →
+   obstacle → avoid → resume, the module's STATES order. The four
+   forward transitions are rounded elbows out the x=840 rail; the
+   two loop-backs run up the left rails; the entry arrow drops into
+   idle from above (full map only). Two layouts: the full-stage map
+   (640 u pills, steps 1/5) and the map compressed over the zoom
+   strip (600 u pills, steps 2/3/4). */
+const PILL_X = 480;
+const FULL_W = 640;
+const FULL_H = 64;
+const FULL_FONT = 44;
+const FULL_YS = [84, 180, 276, 372, 468] as const;
+const STRIP_W = 600;
+const STRIP_H_PILL = 46;
+const STRIP_FONT = 40;
+const STRIP_YS = [36, 88, 140, 192, 244] as const;
+const CHIP_FONT = 40;
+const CHIP_H = 48;
 
-/* the corridor strip: the module's metre BOUNDS (8.4 × 1.0 m)
-   fitted into the band y 380..528 — ONE strip view, the desktop's
-   fit-into-a-band pattern (≈ 110 px/m, the 0.4 m chassis ≈ 44 u) */
-const STRIP_Y = 380;
-const STRIP_H = 148;
-const _stripFit = fitView(BOUNDS, 960, STRIP_H, 16);
-const STRIP_VIEW: View = makeView({ x: _stripFit.origin.x, y: _stripFit.origin.y + STRIP_Y }, _stripFit.pxPerM);
+/* the zoom corridor strip: a 4.0 m window of the module's metre
+   BOUNDS fitted into the band y 276..536 (pad 12) — 234 px/m, so
+   the 0.40 m chassis is 94 u ≈ 33 px and the 0.30 m box 71 u ≈ 25 px
+   rendered at 390 (the ≥ 24 px body law). */
+export const MOBILE_SCALE_390 = 0.352; /* measured: 960 u → 338 px at 390 */
+const STRIP_Y = 276;
+const STRIP_H = 260;
+const STRIP_PAD = 12;
+const STRIP_WIN_M = 4.0;
+const stripView = (win0: number): View => {
+  const f = fitView({ minX: win0, minY: BOUNDS.minY, maxX: win0 + STRIP_WIN_M, maxY: BOUNDS.maxY }, 960, STRIP_H, STRIP_PAD);
+  return makeView({ x: f.origin.x, y: f.origin.y + STRIP_Y }, f.pxPerM);
+};
+export const STRIP_PXM = stripView(BOUNDS.minX).pxPerM; /* 234 — width-bound, win-independent */
+/* law-facing exports: the real composition constants the CI reads */
+export const PILL_FONT_U = FULL_FONT, STRIP_PILL_FONT_U = STRIP_FONT, CHIP_FONT_U = CHIP_FONT;
+export const PILL_W_U = FULL_W, STRIP_PILL_W_U = STRIP_W;
+
+/* window starts: mission rides the rover; event/react pin the box zone */
+const missionWin0 = (roverX: number) =>
+  Math.max(BOUNDS.minX, Math.min(roverX - STRIP_WIN_M / 2, ROUTE_LEN + MARGIN - STRIP_WIN_M));
+const EVENT_WIN0 = FREEZE.x - STRIP_WIN_M / 2; /* 1.7 — freeze + box in frame */
+const REACT_WIN0 = 2.25; /* detour 2.9..5.1 + the rejoin roll to 5.9 in frame */
 
 /* the pills' colour key + label keys (the desktop map's own) */
 const PILL_COLOR: Record<FsmState, string> = { idle: INK3, patrol: ACC, obstacle: AMBER, avoid: VIOLET, resume: CYAN };
@@ -80,48 +108,69 @@ function routeAt(route: Array<[number, number]>, u: number): [number, number] {
   return [route[i][0] + f * (route[i + 1][0] - route[i][0]), route[i][1] + f * (route[i + 1][1] - route[i][1])];
 }
 
-/* the rounded elbow: out the pill's right edge, down the x=700
+/* the rounded elbow: out the pill's right edge, down the x=840
    rail, back in (forward transitions, table order) */
-const elbowD = (y1: number, y2: number) =>
-  `M 556 ${y1} H 688 Q 700 ${y1} 700 ${y1 + 12} V ${y2 - 12} Q 700 ${y2} 688 ${y2} H 556`;
+const elbowD = (y1: number, y2: number, x0: number) =>
+  `M ${x0} ${y1} H 828 Q 840 ${y1} 840 ${y1 + 12} V ${y2 - 12} Q 840 ${y2} 828 ${y2} H ${x0}`;
 /* the inner left rail: resume → patrol (the re-acquisition hop) */
-const railAD = (y5: number, y2: number) =>
-  `M 112 ${y5 - 12} H 88 Q 76 ${y5 - 12} 76 ${y5 - 24} V ${y2 + 24} Q 76 ${y2 + 12} 88 ${y2 + 12} H 104`;
+const railAD = (y5: number, y2: number, x0: number, rail: number) =>
+  `M ${x0} ${y5 - 12} H ${rail + 12} Q ${rail} ${y5 - 12} ${rail} ${y5 - 24} V ${y2 + 24} Q ${rail} ${y2 + 12} ${rail + 12} ${y2 + 12} H ${x0}`;
 /* the outer left rail: patrol → idle (mission done closes the cycle) */
-const railBD = (y2: number, y1: number) =>
-  `M 112 ${y2 - 12} H 52 Q 40 ${y2 - 12} 40 ${y2 - 24} V ${y1 + 24} Q 40 ${y1 + 12} 52 ${y1 + 12} H 104`;
-/* the entry arrow into idle (the machine powers on) */
-const entryD = (y1: number) => `M 330 ${y1 - 62} V ${y1 - 36}`;
+const railBD = (y2: number, y1: number, x0: number, rail: number) =>
+  `M ${x0} ${y2 - 12} H ${rail + 16} Q ${rail} ${y2 - 12} ${rail} ${y2 - 24} V ${y1 + 24} Q ${rail} ${y1 + 12} ${rail + 16} ${y1 + 12} H ${x0}`;
+/* the entry arrow into idle (the machine powers on) — full map only */
+const entryD = (y1: number) => `M ${PILL_X} ${y1 - 62} V ${y1 - 36}`;
 
-/* the seven arrows + heads of the mobile map: the entry arrow +
-   one per module TRANSITIONS entry, in table order (the desktop
-   MapArrows, re-stacked) */
-function MMapArrows({ ys }: { ys: readonly number[] }) {
+/* the map's arrows: the entry arrow (full map) + one per module
+   TRANSITIONS entry, in table order (the desktop MapArrows, re-stacked) */
+function MMapArrows({ ys, full }: { ys: readonly number[]; full: boolean }) {
   const [y1, y2, y3, y4, y5] = ys;
+  const pl = PILL_X - (full ? FULL_W : STRIP_W) / 2;
+  const pr = PILL_X + (full ? FULL_W : STRIP_W) / 2;
+  const ra = full ? 112 : 132;
+  const rb = full ? 60 : 76;
   return (
     <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.7 }}>
       <g fill="none" stroke={INK3} strokeWidth={2.4}>
-        <path d={entryD(y1)} />
-        <path d={elbowD(y1, y2)} />
-        <path d={elbowD(y2, y3)} />
-        <path d={elbowD(y3, y4)} />
-        <path d={elbowD(y4, y5)} />
-        <path d={railAD(y5, y2)} />
-        <path d={railBD(y2, y1)} />
+        {full ? <path d={entryD(y1)} /> : null}
+        <path d={elbowD(y1, y2, pr + 12)} />
+        <path d={elbowD(y2, y3, pr + 12)} />
+        <path d={elbowD(y3, y4, pr + 12)} />
+        <path d={elbowD(y4, y5, pr + 12)} />
+        <path d={railAD(y5, y2, pl - 8, ra)} />
+        <path d={railBD(y2, y1, pl - 8, rb)} />
       </g>
-      {arrowHead(330, y1 - 28, 90, INK3)}
-      {arrowHead(548, y2, 180, INK3)}
-      {arrowHead(548, y3, 180, INK3)}
-      {arrowHead(548, y4, 180, INK3)}
-      {arrowHead(548, y5, 180, INK3)}
-      {arrowHead(112, y2 + 12, 0, INK3)}
-      {arrowHead(112, y1 + 12, 0, INK3)}
+      {full ? arrowHead(PILL_X, y1 - 28, 90, INK3) : null}
+      {arrowHead(pr + 8, y2, 180, INK3)}
+      {arrowHead(pr + 8, y3, 180, INK3)}
+      {arrowHead(pr + 8, y4, 180, INK3)}
+      {arrowHead(pr + 8, y5, 180, INK3)}
+      {arrowHead(pl - 4, y2 + 12, 0, INK3)}
+      {arrowHead(pl - 4, y1 + 12, 0, INK3)}
+    </motion.g>
+  );
+}
+
+/* one event chip riding its arrow (x/y keyframe pairs, the pop-in
+   opacity envelope shared by every ride) */
+function RideChip({ label, color, xs, ys, delay, dur }: {
+  label: string; color: string; xs: number[]; ys: number[]; delay: number; dur: number;
+}) {
+  return (
+    <motion.g initial={{ opacity: 0 }}
+      animate={{ opacity: [0, 1, 1, 0], x: xs, y: ys }}
+      transition={{ delay, duration: dur, times: [0, 0.1, 0.85, 1], ease: "linear",
+        x: { delay, duration: dur - 0.2, times: [0, 0.33, 0.66, 1], ease: "linear" },
+        y: { delay, duration: dur - 0.2, times: [0, 0.33, 0.66, 1], ease: "linear" } }}>
+      <Chip x={0} y={0} label={label} color={color} fontSize={CHIP_FONT} h={CHIP_H} />
     </motion.g>
   );
 }
 
 /* the five state pills — fixed width so every arrow lands true */
-function MPills({ labels: L, ys, pop = false }: { labels: RbFsmLabels; ys: readonly number[]; pop?: boolean }) {
+function MPills({ labels: L, ys, font, w, h, pop = false }: {
+  labels: RbFsmLabels; ys: readonly number[]; font: number; w: number; h: number; pop?: boolean;
+}) {
   return (
     <g>
       {STATES.map((s, i) => (
@@ -132,40 +181,41 @@ function MPills({ labels: L, ys, pop = false }: { labels: RbFsmLabels; ys: reado
           transition={{ delay: pop ? 0.1 + i * 0.25 : 0, ...EASE }}
           style={{ transformOrigin: `${PILL_X}px ${ys[i]}px` }}
         >
-          <Chip x={PILL_X} y={ys[i]} label={L[PILL_LABEL[s]]} color={PILL_COLOR[s]} fontSize={32} h={PILL_H} w={PILL_W} />
+          <Chip x={PILL_X} y={ys[i]} label={L[PILL_LABEL[s]]} color={PILL_COLOR[s]} fontSize={font} h={h} w={w} />
         </motion.g>
       ))}
     </g>
   );
 }
 
-/* the event chip's ride route per module event (s4 runs the table
+/* the event chip's ride route per module event (s5 runs the table
    in order; forward events ride the elbows, loop-backs the rails) */
 const [F1, F2, F3, F4, F5] = FULL_YS;
+const CHIP_RX = [820, 840]; /* out of the pill, onto the elbow rail */
 const HOP_ROUTES: Record<FsmEvent, Array<[number, number]>> = {
-  start: [[600, F1], [700, F1], [700, F2], [600, F2]],
-  see: [[600, F2], [700, F2], [700, F3], [600, F3]],
-  avoidCmd: [[600, F3], [700, F3], [700, F4], [600, F4]],
-  clear: [[600, F4], [700, F4], [700, F5], [600, F5]],
+  start: [[CHIP_RX[0], F1], [CHIP_RX[1], F1], [CHIP_RX[1], F2], [CHIP_RX[0], F2]],
+  see: [[CHIP_RX[0], F2], [CHIP_RX[1], F2], [CHIP_RX[1], F3], [CHIP_RX[0], F3]],
+  avoidCmd: [[CHIP_RX[0], F3], [CHIP_RX[1], F3], [CHIP_RX[1], F4], [CHIP_RX[0], F4]],
+  clear: [[CHIP_RX[0], F4], [CHIP_RX[1], F4], [CHIP_RX[1], F5], [CHIP_RX[0], F5]],
   resume: [[PILL_X, F5 - 12], [PILL_X, F3], [PILL_X, F2 + 12]],
   done: [[PILL_X, F2 - 12], [PILL_X, F1 + 12]],
 };
 const HOPS = LOOP_SEQUENCE.map((h) => ({ ...h, route: HOP_ROUTES[h.event] }));
 
-/* the strip's metre furniture through the ONE strip view */
-const routeD = (): string => {
-  const a = STRIP_VIEW.toScreen({ x: 0, y: 0 });
-  const b = STRIP_VIEW.toScreen({ x: ROUTE_LEN, y: 0 });
+/* the strip's metre furniture through the step's zoom view */
+const routeD = (v: View, win0: number): string => {
+  const a = v.toScreen({ x: win0, y: 0 });
+  const b = v.toScreen({ x: win0 + STRIP_WIN_M, y: 0 });
   return `M ${a.x} ${a.y} H ${b.x}`;
 };
-const obstacleRect = (): { x: number; y: number; w: number; h: number } => {
-  const tl = STRIP_VIEW.toScreen({ x: OBS.x0, y: OBS.h });
-  const br = STRIP_VIEW.toScreen({ x: OBS.x1, y: 0 });
+const obstacleRect = (v: View): { x: number; y: number; w: number; h: number } => {
+  const tl = v.toScreen({ x: OBS.x0, y: OBS.h });
+  const br = v.toScreen({ x: OBS.x1, y: 0 });
   return { x: tl.x, y: tl.y, w: br.x - tl.x, h: br.y - tl.y };
 };
-const detourD = (): string =>
+const detourD = (v: View): string =>
   DETOUR.map((w, i) => {
-    const p = STRIP_VIEW.toScreen({ x: w[0], y: w[1] });
+    const p = v.toScreen({ x: w[0], y: w[1] });
     return `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`;
   }).join(" ");
 
@@ -176,8 +226,8 @@ export function MStepMoods({ labels: L }: MStepProps<RbFsmLabels>) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <MMapArrows ys={FULL_YS} />
-        <MPills labels={L} ys={FULL_YS} pop />
+        <MMapArrows ys={FULL_YS} full />
+        <MPills labels={L} ys={FULL_YS} font={FULL_FONT} w={FULL_W} h={FULL_H} pop />
       </MStage>
       <MPanel>
         <MHint text={L.s1Hint} />
@@ -187,36 +237,29 @@ export function MStepMoods({ labels: L }: MStepProps<RbFsmLabels>) {
   );
 }
 
-/* ---------- M-step 2: mission start ---------- */
+/* ---------- M-step 2: mission start (the window rides the rover) ---------- */
 
 export function MStepMission({ labels: L, stepT }: MStepProps<RbFsmLabels>) {
   const pose = missionPose(stepT ?? 0);
-  const [y1, y2] = STRIP_YS;
+  const win0 = missionWin0(pose.x);
+  const v = stripView(win0);
+  const [, y2] = STRIP_YS;
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <MMapArrows ys={STRIP_YS} />
-        <Aura x={PILL_X} y={y1} r={48} color={ACC} pulse={false} />
+        <MMapArrows ys={STRIP_YS} full={false} />
+        <Aura x={PILL_X} y={STRIP_YS[0]} r={48} color={ACC} pulse={false} />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.1, duration: 0.5 }}>
           <Aura x={PILL_X} y={y2} r={48} color={ACC} pulse={false} />
         </motion.g>
-        <MPills labels={L} ys={STRIP_YS} />
+        <MPills labels={L} ys={STRIP_YS} font={STRIP_FONT} w={STRIP_W} h={STRIP_H_PILL} />
         {/* the event chip rides the idle→patrol elbow */}
-        <motion.g
-          initial={{ opacity: 0 }}
-          animate={{ opacity: [0, 1, 1, 0], x: [600, 700, 700, 600], y: [y1, y1, y2, y2] }}
-          transition={{
-            delay: 0.9, duration: 1.7, times: [0, 0.1, 0.85, 1], ease: "linear",
-            x: { delay: 0.9, duration: 1.5, times: [0, 0.33, 0.66, 1], ease: "linear" },
-            y: { delay: 0.9, duration: 1.5, times: [0, 0.33, 0.66, 1], ease: "linear" },
-          }}
-        >
-          <Chip x={0} y={0} label={L.evStart} color={ACC} fontSize={32} h={PILL_H} />
-        </motion.g>
-        {/* the corridor strip: the patrol route + the rover driving it */}
-        <path d={routeD()} fill="none" stroke={INK3} strokeWidth={2.4} strokeDasharray="9 9" opacity={0.7} />
-        <MobileRobotGlyph pose={pose} view={STRIP_VIEW} />
+        <RideChip label={L.evStart} color={ACC} xs={[CHIP_RX[0], CHIP_RX[1], CHIP_RX[1], CHIP_RX[0]]}
+          ys={[STRIP_YS[0], STRIP_YS[0], y2, y2]} delay={0.9} dur={1.7} />
+        {/* the zoom strip: the patrol route + the rover driving it */}
+        <path d={routeD(v, win0)} fill="none" stroke={INK3} strokeWidth={2.4} strokeDasharray="9 9" opacity={0.7} />
+        <MobileRobotGlyph pose={pose} view={v} />
       </MStage>
       <MPanel>
         <MHint text={L.s2Hint} />
@@ -229,23 +272,24 @@ export function MStepMission({ labels: L, stepT }: MStepProps<RbFsmLabels>) {
 /* ---------- M-step 3: the event flips everything ---------- */
 
 export function MStepEvent({ labels: L }: MStepProps<RbFsmLabels>) {
-  const centre = STRIP_VIEW.toScreen({ x: FREEZE.x, y: FREEZE.y });
-  const seen = STRIP_VIEW.toScreen({ x: (OBS.x0 + OBS.x1) / 2, y: OBS.h });
-  const ob = obstacleRect();
+  const centre = stripView(EVENT_WIN0).toScreen({ x: FREEZE.x, y: FREEZE.y });
+  const v = stripView(EVENT_WIN0);
+  const seen = v.toScreen({ x: (OBS.x0 + OBS.x1) / 2, y: OBS.h });
+  const ob = obstacleRect(v);
   const [, y2, y3] = STRIP_YS;
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <MMapArrows ys={STRIP_YS} />
+        <MMapArrows ys={STRIP_YS} full={false} />
         {/* obstacle-detected flashes amber */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0.3, 1] }} transition={{ delay: 0.6, duration: 1.2 }}>
           <Aura x={PILL_X} y={y3} r={50} color={AMBER} pulse={false} />
         </motion.g>
-        <MPills labels={L} ys={STRIP_YS} />
+        <MPills labels={L} ys={STRIP_YS} font={STRIP_FONT} w={STRIP_W} h={STRIP_H_PILL} />
         {/* the strip: box, the frozen rover, radar arcs out of its centre */}
         <rect x={ob.x} y={ob.y} width={ob.w} height={ob.h} rx={4} fill="var(--panel)" stroke={AMBER} strokeWidth={2} />
-        <MobileRobotGlyph pose={FREEZE} view={STRIP_VIEW} />
+        <MobileRobotGlyph pose={FREEZE} view={v} />
         {[0, 1, 2].map((k) => (
           <motion.circle key={k} cx={centre.x} cy={centre.y} r={10} fill="none" stroke={CYAN} strokeWidth={2.4}
             initial={{ opacity: 0.7, r: 10 }} animate={{ opacity: 0, r: 52 }}
@@ -254,23 +298,14 @@ export function MStepEvent({ labels: L }: MStepProps<RbFsmLabels>) {
         {/* the detection mark sits on the obstacle itself */}
         <Cross x={seen.x} y={seen.y} size={32} color={DANGER} />
         {/* the patrol→obstacle arrow fires amber */}
-        <motion.path d={elbowD(y2, y3)} fill="none" stroke={AMBER} strokeWidth={3.2}
+        <motion.path d={elbowD(y2, y3, PILL_X + STRIP_W / 2 + 12)} fill="none" stroke={AMBER} strokeWidth={3.2}
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85, duration: 0.4 }} />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85, duration: 0.2 }}>
-          {arrowHead(548, y3, 180, AMBER)}
+          {arrowHead(PILL_X + STRIP_W / 2 + 8, y3, 180, AMBER)}
         </motion.g>
         {/* the event chip rides it */}
-        <motion.g
-          initial={{ opacity: 0 }}
-          animate={{ opacity: [0, 1, 1, 0], x: [600, 700, 700, 600], y: [y2, y2, y3, y3] }}
-          transition={{
-            delay: 1.0, duration: 1.5, times: [0, 0.1, 0.85, 1], ease: "linear",
-            x: { delay: 1.0, duration: 1.3, times: [0, 0.33, 0.66, 1], ease: "linear" },
-            y: { delay: 1.0, duration: 1.3, times: [0, 0.33, 0.66, 1], ease: "linear" },
-          }}
-        >
-          <Chip x={0} y={0} label={L.evSee} color={AMBER} fontSize={32} h={PILL_H} />
-        </motion.g>
+        <RideChip label={L.evSee} color={AMBER} xs={[CHIP_RX[0], CHIP_RX[1], CHIP_RX[1], CHIP_RX[0]]}
+          ys={[y2, y2, y3, y3]} delay={1.0} dur={1.5} />
       </MStage>
       <MPanel>
         <MHint text={L.s3Hint} />
@@ -284,51 +319,41 @@ export function MStepEvent({ labels: L }: MStepProps<RbFsmLabels>) {
 
 export function MStepReact({ labels: L, stepT }: MStepProps<RbFsmLabels>) {
   const { pose, op } = ridePose(stepT ?? 0);
-  const ob = obstacleRect();
+  const v = stripView(REACT_WIN0);
+  const ob = obstacleRect(v);
   const [, y2, y3, y4, y5] = STRIP_YS;
   return (
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <MMapArrows ys={STRIP_YS} />
+        <MMapArrows ys={STRIP_YS} full={false} />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.5 }}>
           <Aura x={PILL_X} y={y4} r={48} color={VIOLET} pulse={false} />
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2, duration: 0.5 }}>
           <Aura x={PILL_X} y={y5} r={48} color={CYAN} pulse={false} />
         </motion.g>
-        <MPills labels={L} ys={STRIP_YS} />
+        <MPills labels={L} ys={STRIP_YS} font={STRIP_FONT} w={STRIP_W} h={STRIP_H_PILL} />
         {/* the strip: route + box + the self-drawing detour + the rover on it */}
-        <path d={routeD()} fill="none" stroke={INK3} strokeWidth={2.4} strokeDasharray="9 9" opacity={0.7} />
+        <path d={routeD(v, REACT_WIN0)} fill="none" stroke={INK3} strokeWidth={2.4} strokeDasharray="9 9" opacity={0.7} />
         <rect x={ob.x} y={ob.y} width={ob.w} height={ob.h} rx={4} fill="var(--panel)" stroke={AMBER} strokeWidth={2} />
-        <motion.path d={detourD()} fill="none" stroke={VIOLET} strokeWidth={3} strokeDasharray="8 8" strokeLinejoin="round"
+        <motion.path d={detourD(v)} fill="none" stroke={VIOLET} strokeWidth={3} strokeDasharray="8 8" strokeLinejoin="round"
           initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.5, duration: 1.2, ease: "linear" }} />
         <g opacity={op}>
-          <MobileRobotGlyph pose={pose} view={STRIP_VIEW} />
+          <MobileRobotGlyph pose={pose} view={v} />
         </g>
         {/* event chips: avoid command, path clear, route re-acquired */}
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [600, 700, 700, 600], y: [y3, y3, y4, y4] }}
-          transition={{ delay: 0.5, duration: 1.3, times: [0, 0.1, 0.85, 1], ease: "linear",
-            x: { delay: 0.5, duration: 1.1, times: [0, 0.33, 0.66, 1], ease: "linear" },
-            y: { delay: 0.5, duration: 1.1, times: [0, 0.33, 0.66, 1], ease: "linear" } }}>
-          <Chip x={0} y={0} label={L.evAvoidCmd} color={VIOLET} fontSize={32} h={PILL_H} />
-        </motion.g>
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [600, 700, 700, 600], y: [y4, y4, y5, y5] }}
-          transition={{ delay: 2.0, duration: 1.3, times: [0, 0.1, 0.85, 1], ease: "linear",
-            x: { delay: 2.0, duration: 1.1, times: [0, 0.33, 0.66, 1], ease: "linear" },
-            y: { delay: 2.0, duration: 1.1, times: [0, 0.33, 0.66, 1], ease: "linear" } }}>
-          <Chip x={0} y={0} label={L.evClear} color={CYAN} fontSize={32} h={PILL_H} />
-        </motion.g>
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [PILL_X, PILL_X, PILL_X, PILL_X], y: [y5 - 12, y4, y3, y2 + 12] }}
-          transition={{ delay: 2.6, duration: 1.6, times: [0, 0.1, 0.85, 1], ease: "linear",
-            y: { delay: 2.6, duration: 1.4, times: [0, 0.33, 0.66, 1], ease: "linear" } }}>
-          <Chip x={0} y={0} label={L.evResume} color={ACC} fontSize={32} h={PILL_H} />
-        </motion.g>
+        <RideChip label={L.evAvoidCmd} color={VIOLET} xs={[CHIP_RX[0], CHIP_RX[1], CHIP_RX[1], CHIP_RX[0]]}
+          ys={[y3, y3, y4, y4]} delay={0.5} dur={1.3} />
+        <RideChip label={L.evClear} color={CYAN} xs={[CHIP_RX[0], CHIP_RX[1], CHIP_RX[1], CHIP_RX[0]]}
+          ys={[y4, y4, y5, y5]} delay={2.0} dur={1.3} />
+        <RideChip label={L.evResume} color={ACC} xs={[PILL_X, PILL_X, PILL_X, PILL_X]}
+          ys={[y5 - 12, y4, y3, y2 + 12]} delay={2.6} dur={1.6} />
         {/* the re-acquisition arrow redraws cyan */}
-        <motion.path d={railAD(y5, y2)} fill="none" stroke={CYAN} strokeWidth={3.2}
+        <motion.path d={railAD(y5, y2, PILL_X - STRIP_W / 2 - 8, 132)} fill="none" stroke={CYAN} strokeWidth={3.2}
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.7, duration: 0.4 }} />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.7, duration: 0.2 }}>
-          {arrowHead(112, y2 + 12, 0, CYAN)}
+          {arrowHead(PILL_X - STRIP_W / 2 - 4, y2 + 12, 0, CYAN)}
         </motion.g>
       </MStage>
       <MPanel>
@@ -357,13 +382,13 @@ export function MStepLoop({ labels: L, stepT }: MStepProps<RbFsmLabels>) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <MMapArrows ys={ys} />
+        <MMapArrows ys={ys} full />
         {/* the glow hops the table: from-state for the first half of the
             hop, to-state for the second (the desktop's own beat) */}
         <Aura x={PILL_X} y={ys[STATES.indexOf(glow)]} r={50} color={ACC} pulse={false} />
-        <MPills labels={L} ys={ys} />
+        <MPills labels={L} ys={ys} font={FULL_FONT} w={FULL_W} h={FULL_H} />
         <g transform={`translate(${chipPos[0]} ${chipPos[1]})`} opacity={chipOp}>
-          <Chip x={0} y={0} label={evLabel[hop.event]} color={EV_COLOR[hop.event]} fontSize={32} h={PILL_H} />
+          <Chip x={0} y={0} label={evLabel[hop.event]} color={EV_COLOR[hop.event]} fontSize={CHIP_FONT} h={CHIP_H} />
         </g>
       </MStage>
       <MPanel>

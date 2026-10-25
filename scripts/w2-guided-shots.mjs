@@ -13,16 +13,21 @@ const tag = process.argv[4] ?? "shell";
 const OUT = resolve("docs/evidence/D", tag);
 mkdirSync(OUT, { recursive: true });
 
+import { courseOfConcept } from "../src/content/modules.ts";
+
 const browser = await chromium.launch();
+const course = process.argv[5] ?? courseOfConcept(concept) ?? "robotics";
+console.log(`course: ${course}`);
 for (const lang of ["ar", "en"]) {
   for (const s of steps) {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-    await page.goto(`${BASE}/${lang}/robotics/${concept}?step=${s}`, { waitUntil: "commit", timeout: 90000 });
+    const vp = Number(process.argv[6] ?? 390);
+    const page = await browser.newPage({ viewport: { width: vp, height: Math.round(vp * 844 / 390) } });
+    await page.goto(`${BASE}/${lang}/${course}/${concept}?step=${s}`, { waitUntil: "commit", timeout: 90000 });
     await page.waitForTimeout(2200);
     await page.locator(".terms-accept").click({ timeout: 4000 }).catch(() => {});
     await page.waitForTimeout(300);
     await page.waitForTimeout(1600);
-    const f = resolve(OUT, `w2-guided-${concept}-${lang}-s${s}-390.png`);
+    const f = resolve(OUT, `w2-guided-${concept}-${lang}-s${s}-${vp}.png`);
     await page.screenshot({ path: f, fullPage: true });
     console.log(`shot ${concept} ${lang} s${s}`);
     await page.close();

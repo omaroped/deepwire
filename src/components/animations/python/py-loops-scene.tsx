@@ -29,7 +29,8 @@ import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyLoopsLabels } from "./py-loops-labels";
 import { WORDS, PY_LOOPS_SCENE_T1, PY_LOOPS_SCENE_X2 } from "./py-loops-scene-texts";
-import { win, CodeRow, Dot, GlowBox, DrawPath, Stamp, FooterChip, HandGlyph, BeadGlyph, PrintRow, StatusRow, Magnifier, Lamp, TrackStop, BreakWall, ItemCell, PanelCard, ReadoutCard, DropBall, GateBall, CounterCard } from "./py-loops-kit";
+import { win, Dot, GlowBox, DrawPath, Stamp, FooterChip, HandGlyph, BeadGlyph, PrintRow, StatusRow, Magnifier, Lamp, TrackStop, BreakWall, ItemCell, PanelCard, ReadoutCard, DropBall, GateBall, CounterCard } from "./py-loops-kit";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
@@ -89,9 +90,26 @@ function StepFor({ labels: L, stepT }: { labels: PyLoopsLabels; stepT: number })
         {L.s1Hint}
       </Lbl>
 
-      {/* the code */}
-      <rect x={280} y={136} width={400} height={44} rx={10} fill="var(--panel)" />
-      <CodeRow x={306} y={158} parts={[["for ", AMBER], ["item", VIOLET], [" in ", AMBER], ["basket", CYAN], [":", INK2]]} />
+      {/* the code — the D15 shared panel: the running line carries
+          the highlight bar (painted under the glyphs) */}
+      <PyCodePanel
+        x={280}
+        y={128}
+        w={400}
+        active={0}
+        lines={[
+          [["for ", AMBER], ["item", VIOLET], [" in ", AMBER], ["basket", CYAN], [":", INK2]],
+        ]}
+      />
+      {/* the §8 variables table — item advances with the grip (the
+          fresh edge marks the write that just happened) */}
+      <PyVarsTable
+        x={760}
+        y={352}
+        w={176}
+        title={L.varsTitle}
+        rows={[{ name: L.loopVar, value: WORDS[idx], fresh: flash > 0.5 }]}
+      />
 
       {/* the bead wire */}
       <line x1={250} y1={300} x2={710} y2={300} stroke="var(--ink-3)" strokeWidth={2} />
@@ -175,8 +193,15 @@ function StepWhile({ labels: L }: { labels: PyLoopsLabels }) {
         {L.s3Hint}
       </Lbl>
 
-      <rect x={260} y={136} width={440} height={44} rx={10} fill="var(--panel)" />
-      <CodeRow x={286} y={158} parts={[["while ", AMBER], ["count > 0", CYAN], [":", INK2]]} />
+      <PyCodePanel
+        x={260}
+        y={128}
+        w={440}
+        active={0}
+        lines={[
+          [["while ", AMBER], ["count > 0", CYAN], [":", INK2]],
+        ]}
+      />
 
       <rect x={190} y={250} width={580} height={180} rx={16} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
 
@@ -301,23 +326,33 @@ function StepElse({ labels: L }: { labels: PyLoopsLabels }) {
         {L.s5Hint}
       </Lbl>
 
-      {/* the code */}
-      <rect x={260} y={136} width={440} height={44} rx={10} fill="var(--panel)" />
-      <CodeRow x={286} y={158} parts={[["for ", AMBER], ["item", VIOLET], [" in ", AMBER], ["box", CYAN], [" …", VIOLET]]} />
-      <rect x={260} y={190} width={440} height={44} rx={10} fill="var(--panel)" />
-      {/* code row (Q3.5 data-dw-code exemption; Arabic arg = CodeTspan island) */}
-      <text x={286} y={213} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
-        <tspan fill={AMBER}>else</tspan>
-        <tspan fill={INK2}>: </tspan>
-        <tspan fill={CYAN}>print(</tspan>
-        <tspan fill={GREEN}>
-          <CodeTspan text={PY_LOOPS_SCENE_X2} />
-        </tspan>
-        <tspan fill={CYAN}>)</tspan>
-      </text>
-      {/* the else line glows when the hunt ends without break */}
+      {/* the code — the D15 shared panel; the else print line rides
+          its Q3.5 CodeTspan island as a ReactNode row, and the bar
+          lands on line 2 only while the else branch glows (the
+          hunt ended without break) */}
+      <PyCodePanel
+        x={260}
+        y={128}
+        w={440}
+        active={1}
+        lines={[
+          [["for ", AMBER], ["item", VIOLET], [" in ", AMBER], ["box", CYAN], [" …", VIOLET]],
+          <text key="else-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={AMBER}>else</tspan>
+            <tspan fill={INK2}>: </tspan>
+            <tspan fill={CYAN}>print(</tspan>
+            <tspan fill={GREEN}>
+              <CodeTspan text={PY_LOOPS_SCENE_X2} />
+            </tspan>
+            <tspan fill={CYAN}>)</tspan>
+          </text>,
+        ]}
+      />
+      {/* the else line glows when the hunt ends without break —
+          aligned to the shared panel's line 2 (y 128 + 24 title skip
+          + 1×26 row pitch) */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.6, duration: 0.5 }}>
-        <GlowBox x={260} y={190} w={440} h={44} color={GREEN} tint={0.12} />
+        <GlowBox x={260} y={178} w={440} h={26} color={GREEN} tint={0.12} />
       </motion.g>
 
       {/* the inspected items — each gets its Cross stamp in sequence */}

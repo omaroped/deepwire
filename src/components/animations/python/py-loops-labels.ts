@@ -21,6 +21,7 @@ export interface PyLoopsLabels {
   elseRuns: string;
   noBreak: string;
   current: string;
+  varsTitle: string;
   rangeYields: string;
   exitLoop: string;
   kept: string;
@@ -48,6 +49,7 @@ export const PY_LOOPS_SCENE_LABELS: Record<"ar" | "en", PyLoopsLabels> = {
     elseRuns: "else يعمل",
     noBreak: "لم يُطلق break",
     current: "الحالي",
+    varsTitle: "المتغيرات",
     rangeYields: "range(5) يولّد من 0 إلى 4 فقط — خمسة أرقام",
     exitLoop: "عند الصفر: خروج من الحلقة",
     kept: "أُبقي",
@@ -73,6 +75,7 @@ export const PY_LOOPS_SCENE_LABELS: Record<"ar" | "en", PyLoopsLabels> = {
     elseRuns: "else runs",
     noBreak: "no break fired",
     current: "current",
+    varsTitle: "variables",
     rangeYields: "range(5) yields 0 through 4 only — five numbers",
     exitLoop: "at zero: exit the loop",
     kept: "kept",

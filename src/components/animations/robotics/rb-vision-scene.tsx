@@ -12,10 +12,11 @@
    3. features — violet corner crosses pop at rim/handle/base;
       a second mini-frame (model memory) slides in; dotted cyan
       match lines draw between corresponding features
-   4. detect — a bounding box snaps onto the mug with corner
-      handles; "mug · 0.94" chip + confidence bar filling on the
-      player clock (stepT); the low-confidence ghost box on the
-      jar fades out — keep searching
+   4. detect — a bounding box COMPUTED from the image (the mug
+      cluster's bbox — kit detectBox over PIX, §5) snaps onto the
+      mug with corner handles; "mug · 0.94" chip + confidence bar
+      filling on the player clock (stepT); the low-confidence ghost
+      box on the jar fades out — keep searching
    5. decide — the detection flies to the decision node; the chain
       see → decide → act lights up; a 2-link mini arm sweeps from
       rest to reach on the player clock (stepT-driven FK — both
@@ -32,7 +33,7 @@ import type { RbVisionLabels } from "./rb-vision-scene-labels";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import {
   CELL, EDGE, GCX, GCY, KEYPOINTS, MUG_BODY, MUG_HANDLE_D, PIX, PIX_COLS, PIX_ROWS, sobelEdges,
-  cellX, cellY, KeyCross, levelFill, MugGlyph,
+  cellX, cellY, detectBox, KeyCross, levelFill, MugGlyph,
 } from "./rb-vision-kit";
 
 const ACC = "var(--mod-robotics)";
@@ -75,12 +76,10 @@ export function RbVisionScene({ step, stepT = 0, labels }: GuidedSceneProps<RbVi
 
 /* ---------- Step 1: pixels — the mug dissolves into numbers ---------- */
 
-/* three cells whose sampled value is printed where it was read */
-const SAMPLES: Array<[number, number, string]> = [
-  [0, 0, "38"],
-  [9, 3, "12"],
-  [5, 6, "61"],
-];
+/* three cells whose sampled value is printed where it was read —
+   the printed number IS the cell's own brightness level in PIX
+   (D13 §5: pixel values on focus), not an authored constant */
+const SAMPLES: Array<[number, number]> = [[0, 0], [9, 3], [5, 6]];
 
 function StepPixels({ labels: L }: { labels: RbVisionLabels }) {
   return (
@@ -110,9 +109,9 @@ function StepPixels({ labels: L }: { labels: RbVisionLabels }) {
             </motion.rect>
           );
         })}
-        {SAMPLES.map(([c, r, n], k) => (
+        {SAMPLES.map(([c, r], k) => (
           <motion.g key={`${c}-${r}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.1 + k * 0.12, duration: 0.3 }}>
-            <Lbl x={cellX(c) + CELL / 2} y={cellY(r) + CELL / 2} size={12} weight={600} fill="var(--ink-2)">{n}</Lbl>
+            <Lbl x={cellX(c) + CELL / 2} y={cellY(r) + CELL / 2} size={12} weight={600} fill="var(--ink-2)">{`${PIX[r * PIX_COLS + c]}`}</Lbl>
           </motion.g>
         ))}
       </g>
@@ -234,7 +233,18 @@ function StepFeatures({ labels: L }: { labels: RbVisionLabels }) {
 
 function StepDetect({ labels: L, stepT }: { labels: RbVisionLabels; stepT: number }) {
   const conf = 0.94 * smooth(stepT / 0.6);
-  const handles: Array<[number, number]> = [[444, 188], [634, 188], [444, 396], [634, 396]];
+  /* the box is COMPUTED (D13 §5): the mug cluster's bbox from PIX, mapped
+     into this frame — the glyph renders the same object at the same
+     scale, so the mapping is the pure translation (560−GCX, 292−GCY) */
+  const box = detectBox();
+  const bx = box.x + 560 - GCX;
+  const by = box.y + 292 - GCY;
+  const handles: Array<[number, number]> = [
+    [bx, by],
+    [bx + box.w, by],
+    [bx, by + box.h],
+    [bx + box.w, by + box.h],
+  ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s4Hint}</Lbl>
@@ -257,8 +267,8 @@ function StepDetect({ labels: L, stepT }: { labels: RbVisionLabels; stepT: numbe
         <Lbl x={339} y={418} size={12} fill={AMBER}>{L.keepSearching}</Lbl>
       </motion.g>
 
-      {/* the bounding box snaps onto the mug */}
-      <motion.rect x={444} y={188} width={190} height={208} fill="none" stroke={ACC} strokeWidth={2.5} className="dw-glow-robotics"
+      {/* the computed detection box (detectBox: cluster bbox from PIX) snaps onto the mug */}
+      <motion.rect x={bx} y={by} width={box.w} height={box.h} fill="none" stroke={ACC} strokeWidth={2.5} className="dw-glow-robotics"
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.55, duration: 0.55, ease: "linear" }} />
       {handles.map(([hx, hy], k) => (
         <motion.rect key={k} x={hx - 4} y={hy - 4} width={8} height={8} fill="var(--card)" stroke={ACC} strokeWidth={1.8}

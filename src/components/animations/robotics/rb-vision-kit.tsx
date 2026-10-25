@@ -89,6 +89,33 @@ export function sobelEdges(): number[] {
   return raw.map((m) => (max === 0 ? 0 : Math.round((m / max) * 6)));
 }
 
+/* ---------- D13 §5: the detection box is COMPUTED from the image ----------
+   The object's pixel cluster = every cell at a mug level (≥ 3: wall +
+   handle + highlights, the PIX legend above); detectBox() is the
+   axis-aligned bounding box of that cluster in image coordinates.
+   (Thresholding the raw Sobel map instead would also catch the zero-pad
+   border response, so the cluster is segmented from the brightness
+   levels themselves.) Pure + deterministic — the detect step draws
+   THIS rectangle, never a hand-placed one. */
+export function detectBox(): { x: number; y: number; w: number; h: number } {
+  let c0 = PIX_COLS, r0 = PIX_ROWS, c1 = -1, r1 = -1;
+  for (let r = 0; r < PIX_ROWS; r++) {
+    for (let c = 0; c < PIX_COLS; c++) {
+      if (PIX[r * PIX_COLS + c] < 3) continue;
+      if (c < c0) c0 = c;
+      if (c > c1) c1 = c;
+      if (r < r0) r0 = r;
+      if (r > r1) r1 = r;
+    }
+  }
+  return {
+    x: cellX(c0),
+    y: cellY(r0),
+    w: (c1 - c0) * PITCH + CELL,
+    h: (r1 - r0) * PITCH + CELL,
+  };
+}
+
 /* ---------- level → sampled fill (gray ramp 0-4, violet highs 5-6) ---------- */
 const PIX_FILL: Array<[string, number]> = [
   ["var(--ink-3)", 0.14],

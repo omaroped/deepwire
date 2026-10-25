@@ -1270,3 +1270,18 @@ Hz TABLE (pipe → rate → where shown):
 Stage Summary:
 - rb-ros now teaches the §5 note literally: boxes = nodes, labelled pipes with real Hz, packets riding them at the true 3:2 ratio as a pure function of stepT; the retired box rovers are gone for the kit robot in a true metre world; loop made rate-honest without touching DUR
 - Open for the parent: (1) /scan is absent by design (no lidar node in the kept 5-step story) — confirm w2 is happy that the three EXISTING pipes all carry real Hz; (2) the scene display slowdown is 15× (loop 30×) — both documented in-file, ratios exact; if the Director wants a single repo-wide slowdown constant, the kit's PACKET_SLOW is the knob; (3) the driver's wheel keeps its decorative wall-clock spin (it is the motor, not a packet) — same as the retired scene, flagged for the D14 sweep if the audit probe ever objects
+---
+Task ID: 13-c
+Agent: w2 sub-agent 13-c (rb-vision §5)
+Task: D13 rb-vision — audit the §5 chain (sample → grayscale → edges → detection box → decide), make the detection box COMPUTED, pixel values from PIX.
+Work Log:
+- AUDIT: s1 pixels = sample+grayscale (0..6 levels on a gray ramp, violet emphasis 5-6; no separate grayscale step — step count frozen); s2 edges = REAL Sobel |Gx|+|Gy| over PIX (f509d41, verified); s3 features = extra teaching step (chain subsequence, honest); s4 detect = box was HAND-PLACED (x444 y188 190×208) → NOW COMPUTED; s5 decide = stepT-FK arm, honest.
+- MADE COMPUTED: kit gains pure detectBox() — axis-aligned bbox of the object's pixel cluster (PIX ≥ 3 = wall/handle/highlights per the kit's own legend) = cols 2..6 × rows 1..5 → {396,188,186,186} in image space; Sobel-map thresholding rejected (zero-pad border + 0/1 background speckle pollute the mass — documented in the kit).
+- StepDetect draws THAT box mapped by the pure translation (560−GCX, 292−GCY) = 448..634 × 199..385: fully contains the mug glyph (456..622 × 200..384), clears the chip by 21 px and the ghost box entirely; the 4 corner handles derive from it. The ghost box stays authored: it is the REJECTED hypothesis on a second object that has no cells in PIX, and it fades out (never a detection).
+- PIXEL VALUES ON FOCUS: SAMPLES carried fake strings 38/12/61 at cells whose PIX values are 1/0/2 — now rendered FROM PIX itself, same 3 cells/positions/delays, pure module math (q2-safe, deterministic).
+- UNCHANGED: 5 steps + ids, all label keys (ar+en), export names, 34 motion elements (== HEAD), chip/confidence/ghost composition; scene 385 L, kit 179 L.
+- 10×7-vs-12×9: the claim text says "12×9 real image" but the authored image is 10×7 (PIX_COLS 10 × PIX_ROWS 7) — image untouched (source of truth; the CI law will pin 10×7); discrepancy flagged for the Director.
+- Gates (exit 0): tsc · lint · scan-file-size (neither file listed) · no-drones (189 files) · scene-text PASS · /drone/i grep on rb-vision* = 0 · gate-motion-map 0 fresh rb-vision findings (11 fresh are nat/rb-sensors/rb-ros, sibling scope).
+- Note for the next motion:contrast run: baseline strings "38/12/61" (12 px ink-2) no longer render; the same-class "1/0/2" will surface as fresh ratchet findings — fold in with --update-baseline (gate not in test:ci, needs a live server).
+Stage Summary:
+- rb-vision now teaches §5 literally: the detect step's box IS the computation (cluster bbox from PIX), the printed pixel values ARE the image's numbers, edges already real; steps/ids/labels untouched; 10×7-vs-12×9 noted for the Director.

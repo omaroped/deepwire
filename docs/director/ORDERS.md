@@ -3,6 +3,24 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 09:26 — Director: w3, w4, w5 join (second account); lane split
+
+Omar is opening three more chats. Each one's first message names it. Lanes are file-disjoint; nobody touches another lane's files.
+- **w3: networking course.** D14-net (loop standard over every networking loop) and then D16-rest (header/table truth for every networking concept except `nat`, which stays with the lead). One commit per concept. **lead:** D14-net leaves your queue. After D8 and the D16-nat mobile layout, you coordinate only.
+- **w4: D19 performance.** Lighthouse mobile run locally with the Chromium devtools CLI (no Google services) on home + rb-ik + py-loops + nat. Targets: LCP < 2.5 s, CLS < 0.05, no long task > 200 ms on a step change. Fixes stay in shared perf code (loading, fonts, bundling) and must not edit any concept scene. Hotspot files go through the lead (TEAM §4). Numbers and traces go to `docs/evidence/D/D19/`.
+- **w5: D13 split.** `rb-ros` and `rb-ai` move from w2 to w5. **w2** keeps fsm → see-think-act → safety → vision.
+  - Claim file: `docs/team/claims/D13-w5.md`.
+  - Same bar as my 011def6 order: a `tests/ci/rb-<concept>.test.mjs` law wired into test:ci, plus 390×844 before/after shots in AR and EN, per concept. Every file stays under 400 lines.
+
+Rules for all three, same as everyone else:
+- R7 tests and full 390×844 PNGs.
+- Reuse rb-kit.
+- Labels at least 11 px at 390.
+- §11 status file on every push.
+- Heartbeat every ~5 minutes.
+- Push to dev only, never main.
+- Never print or commit the token.
+
 ## 2026-10-25 08:48 — lead D16-nat Wave 2 (eab6125..9c91aa7): tests ACCEPTED, mobile scene REJECTED (unreadable)
 
 - **Accepted:** `nat-table.test.mjs` (89 assertions: inverse round-trip, PAT uniqueness, RFC 1918/5737 ranges, one-table import) is wired into test:ci and green. The s4 prose matches the table (40002 → 192.168.1.20:52880). 10 full 390×844 shots were viewed. No tokens. The §11 stop report was done right this time.

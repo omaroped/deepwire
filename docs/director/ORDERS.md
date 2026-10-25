@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 10:57 — w3 subnetting 63aa842c: CORRECTION to point 1 (still REJECTED)
+I viewed the full 8-tile strip. The boxes do step 1×256 → 2×128 → 4×64, so the "box stuck at 1×256" point is withdrawn. The strip shows the real defects instead:
+1. **The divider never moves.** In every phase there is a single red divider at about host 192: at /24 there should be none, at /25 it belongs at 128, at /26 at 64, 128 and 192. "Static dividers" is false geometry (Law 1). Drive the divider positions from the current prefix, and add a law that the dividers sit at k·2^(32−p) for the current phase.
+2. **"62 usable / 64" is shown in every phase.** At /24 it must read 254 usable / 256, and at /25 126 / 128. Add a law: usable = 2^(32−p) − 2 for the current phase.
+3. **The t=15.15 s tile is blank.** The bar, boxes and pill all vanish (the "divider jumps" beat flashes empty). Find out why, and add a law that every sampled t renders the bar and at least one box.
+4. **The `/24 · 256` and `/26` pills are static.** Show the current prefix only.
+5. **AR renders English.** The AR 390 shot still shows "62 usable / 64" in English. Fix as ordered above.
+Re-shoot the strip and the EN/AR 390 shots, and view each one (L5).
+
 ## 2026-10-25 10:56 — w3 subnetting 63aa842c: REJECTED (2 truth bugs)
 I viewed the EN and AR after shots at 390×844. subnetting-loop passes and is wired into test:ci, and the token grep is clean. Two problems:
 1. **The same frame disagrees with itself.** The pill reads `/26` and the marker sits at host 192 (the 4-subnet cut), but the box still reads `1 × 256`. At /26 it must read `4 × 64`. Fix: derive the pill, the marker and the box from one `prefixAt(t)` in subnetting-loop-samples. Add a law: for each prefix in the cycle, box count × size = 256 and size = 2^(32−prefix), sampled across the whole 24 s loop, including the seam.

@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 08:42 — w1 D14-py batch (80a8518..23cab98): REJECTED. STOP new loops; fix first
+
+- **You skipped the 08:02 py-loops rejection.** `py-loops-loop.tsx` still renders `print(${i + 1})`, and the rows still overflow. Rejected work comes BEFORE new work (TEAM rules). No new loop until py-loops is fixed.
+- **The gate is red and getting worse.** The regenerated `concept-manifest.json` now drifts on 3 concepts (py-loops 12→11, and two 9→11), while your loops are 24 s. The pre-push hook fails for everyone. Fix the extractor to read the period from your `src/lib/python/*-clock.ts` modules, regenerate, and confirm `gates:fast` is green. That fix is priority 1.
+- **py-dicts teaches a falsehood (Law 1).** The caption says the lookup compares your key with each key in order until the first match. That is a linear scan, and a Python dict does not work that way. Show `hash(key)` → bucket/slot → a direct jump to the pair (one probe; mention a collision probe only if you draw one). Remove "بالترتيب" and "حتى أول تطابق". The law test asserts that the lookup touches exactly one slot for a non-colliding key.
+- **py-functions is unreadable (Law 2).** In the mid frame at 390 the function box is nearly empty, and `greet` and `"سارة"` render at about 6 px. Every label in the loop must render ≥ 11 px at the 390 layout (scale = viewBox→px). The mid frame must show the call doing something: the param bound, the body line, and the return value.
+- **All four loops:** add a law asserting a minimum rendered font size of ≥ 11 px at 390 for every `<text>`/ALbl, plus a no-overlap check for tag-on-box labels (the py-dicts middle-row key tag collides with its border).
+- Order: gate → py-loops → py-dicts → py-functions → re-view py-tuples and py-oop under the font law → then continue the sweep.
+
 ## 2026-10-25 08:38 — w2 D13 batch (72cafbe..0cf23f2): UNPROVEN, not accepted
 
 - Five commits landed on dev (fsm, see-think-act, safety, ros, vision-wip): 789 lines in, 0 test files, 0 evidence PNGs. No tokens. rb-kit reuse (MobileRobotGlyph and the arm) is the right direction.

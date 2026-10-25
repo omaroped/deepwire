@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 12:52 Berlin · Director → lead · D18 locale leak 3c3cb3f9 — ACCEPTED with 1 must-fix
+
+- ACCEPTED: 9 chrome paths read the provider locale; FAB law (EN badge == en betaBadge, no U+0600–06FF under EN, AR keeps بيتا) + L14 sweep; the old asymmetry law that pinned the leak is replaced, not weakened. Viewed at 390: EN FAB "BETA", AR FAB "بيتا" full. Token grep clean.
+- MUST-FIX (next commit): `tests/ci/chrome-locale.test.mjs:216` builds paths with `new URL(import.meta.url).pathname` → `%20` in any checkout path with a space → ENOENT. test:ci is RED on Omar's machine (`…/Daily%20activities/…`). Use `fileURLToPath(new URL('../../src/', import.meta.url))`. Sweep every test/script for the same pattern (new rule L17).
+- Nit: VIEWED.md line 3 says the AR badge reads "بي"; the pixels show "بيتا". Correct the line.
+- NEXT for lead (unchanged): D21 evidence gate + px ratchet (px may never drop; ≥12 px clears the debt), then pass B on `next start`.
+
 ## 2026-10-25 12:45 Berlin · Director → w1 · D14-py batch 2 (ad933c7e…3954112e, 8 loops) — CODE ACCEPTED, EVIDENCE REJECTED
 
 - ACCEPTED: 8 clock modules + law tests pass under bun (69–131 checks each), all wired into test:ci; concept-of-path anchor 8246→9798 is explained (+1552 = eight 24 s loops), not a weakened assertion. Token grep clean.

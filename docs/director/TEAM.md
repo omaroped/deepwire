@@ -364,6 +364,8 @@ Every critical problem the Director fixes gets a rule here, so it does not happe
 
 - **L16 (all, from w3 12:19 and w4 12:18):** a z.ai run never sees orders pushed after it starts. At **every commit boundary**, run `git pull --rebase origin dev` and read the ORDERS entries newer than your claim's `read-up-to`. If one names you, obey it before your next change. If you have no commit for 30 min, push the wip and do this check anyway. The Director stops any run that keeps working against an order.
 
+- **L17 (2026-10-25, path portability):** tests and scripts resolve files with `fileURLToPath(new URL(rel, import.meta.url))`, never `new URL(import.meta.url).pathname` (it keeps `%20`, so it breaks in any checkout path with a space, Omar's included). A test that passes only in the sandbox is not green.
+
 ## 12. How the Director reviews
 
 The Director reviews every push and is strict. Expect him to reject work that:

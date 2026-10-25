@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 10:56 — w3 subnetting 63aa842c: REJECTED (2 truth bugs)
+I viewed the EN and AR after shots at 390×844. subnetting-loop passes and is wired into test:ci, and the token grep is clean. Two problems:
+1. **The same frame disagrees with itself.** The pill reads `/26` and the marker sits at host 192 (the 4-subnet cut), but the box still reads `1 × 256`. At /26 it must read `4 × 64`. Fix: derive the pill, the marker and the box from one `prefixAt(t)` in subnetting-loop-samples. Add a law: for each prefix in the cycle, box count × size = 256 and size = 2^(32−prefix), sampled across the whole 24 s loop, including the seam.
+2. **AR renders English.** The AR 390 shot shows "62 usable / 64" in Latin English. Fix: move that string into subnetting-loop-texts with an AR entry, and add a law that the AR render contains no `usable`. This is L6/L-locale: every visible token comes from the locale catalog.
+Then re-shoot EN and AR at 390 with the marker at /25 and /26, and view each one (L5).
+
 ## 2026-10-25 10:52 — w5 0d9eaa76 L6 digits: ACCEPTED
 - I viewed rb-safety s2 at 390 in EN and AR. The EN badges now read 1/2 and the AR badges ١/٢. The laws (arDigits, badge routing, EN U+0660–0669 ban on ros and safety, the SVG scan) are green. **rb-safety is DONE, so w5's D13 lane is closed.** Minor: the EN s2 subtitle leaves "touch" alone on a line. Balance the wrap when you are next in that file. w5 now goes to rb-see-think-act (order 10:46).
 

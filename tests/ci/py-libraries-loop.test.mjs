@@ -23,12 +23,19 @@
  *         before the unseen home glide, every window closes by 23 s
  *         and the quiet frame holds to the wrap — the last frame
  *         equals the first;
- *   - the font law (Director 08:42): every authored label ≥ 16 u
- *         (≥ 11 px at the 340 px render inside the 390 card);
- *   - the no-overlap law (Director 08:42): disjoint code-row bands
- *         inside the card, the flying chip's box clears every label
- *         on its route, the landed chip sits inside the env bay,
- *         the caption rows never touch;
+ *   - the font law (Director 08:42 + ORDERS 14:36): every authored
+ *         label ≥ 16 u AND the narrow branch lifts every label
+ *         through fs() = ×1.42, so the smallest label RENDERs
+ *         ≈ 16 px at the 340 px stage inside the 390 card (≥ 12 px,
+ *         PRODUCT.md §2);
+ *   - the composition law (ORDERS 14:36, the L13 phone fix): the
+ *         component carries TWO pinned geometries — the wide
+ *         horizontal corridor AND the phone vertical stack
+ *         (PyPI → pip → env → code top-to-bottom) — and BOTH pass
+ *         the no-overlap laws: disjoint code-row bands inside the
+ *         card, the flying chip's box clears every label on its
+ *         route, the landed chip sits inside the env bay, the
+ *         caption rows never touch;
  *   - the component file states the period, rides the SAME DUR
  *         (declared-vs-actual, gate A) with no ad-hoc times, keeps
  *         the inherited SMIL inventory (1 animateMotion + 1 animate,
@@ -170,22 +177,32 @@ ok("labels render from the texts file (additive keys)", ["L.cloudLbl", "L.pipLbl
 ok("no motion-map claims — py-libraries declares no motionIdeas (unknown-idea would fail the gate)", !loopSrc.includes("data-motion-map"));
 ok("the texts own every prose string (the old inline captions are gone)", !textsSrc.includes("capRequests") && T.ar.capNeed.length > 0);
 
-/* ---------- the font law (Director 08:42) ----------
-   The ambient stage renders 340 px inside the 390 phone card
-   (measured), scale 340/480 = 0.7083 — an authored size u renders
-   0.7083·u px, so ≥ 11 px needs u ≥ 15.53 → 16. */
-const MIN_U = Math.ceil((11 * 480) / 340);
-strictEq("the font floor is 16 u at the measured 340 px render", MIN_U, 16);
-const sizes = [...loopSrc.matchAll(/[^f]size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
-ok(`every authored label size ≥ ${MIN_U} u (${sizes.length} labels found)`, sizes.length >= 8 && sizes.every((s) => s >= MIN_U));
-const chipSizes = [...loopSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
-ok(`the flying chip's label ≥ ${MIN_U} u too (${chipSizes.length} chip labels)`, chipSizes.length === 1 && chipSizes.every((s) => s >= MIN_U));
+/* ---------- the font law (Director 08:42 + ORDERS 14:36 phone fix) ----------
+   The ambient stage renders 340 px wide inside the 390 phone card
+   (measured), scale 340/480 = 0.7083 — a plain 16 u label lands
+   ≈ 11 px, under the 12 px learner law. The narrow branch lifts
+   EVERY label through fs() = ×1.42 (16 u → 22.72 u ≈ 16 px at 390,
+   ≈ 14.7 px at 360 — ≥ 12 everywhere), the accepted ports/dhcp D4l
+   lift. The law parses the multiplier from the source (no drift). */
+const liftMatch = loopSrc.match(/const fs = \(u: number\): number => \(small \? u \* ([\d.]+) : u\)/);
+ok("the fs() lift exists in the exact accepted form", !!liftMatch);
+const LIFT = liftMatch ? Number(liftMatch[1]) : 1;
+ok(`the lift is at least ×1.42 (got ×${LIFT})`, LIFT >= 1.42);
+const U_W = 16;
+const U_P = 16 * LIFT;
+const fsSizes = [...loopSrc.matchAll(/fs\((\d+(?:\.\d+)?)\)/g)].map((m) => Number(m[1]));
+ok(`every lifted label ≥ 16 u (${fsSizes.length} labels found)`, fsSizes.length >= 11 && fsSizes.every((s) => s >= 16));
+const bareSizes = [...loopSrc.matchAll(/[^f]size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+strictEq("no bare literal label sizes — every label rides fs()", bareSizes.length, 0);
 
-/* ---------- the no-overlap law (Director 08:42) ----------
-   The geometry constants are PARSED from the component (no drift).
-   Label bands use the same conservative glyph estimates as the
-   sibling laws: 0.55 u per glyph at 16 u (0.62 for the PyPI word),
-   ± 8 u around the baseline (MixedLbl is baseline-middle). */
+/* ---------- the composition + no-overlap laws (Director 08:42 + ORDERS 14:36) ----------
+   BOTH pinned geometries are PARSED from the component (no drift):
+   the wide horizontal corridor and the phone vertical stack. Each
+   layout is checked with its own font scale U (wide renders full
+   size on ≥ 640 px cards; the phone renders the lifted U_P). Label
+   bands use the same conservative glyph estimates as the sibling
+   laws: 0.55 u per glyph (0.62 for the PyPI word), ± 8 u around the
+   baseline (MixedLbl is baseline-middle). */
 const obj = (name) => {
   const m = loopSrc.match(new RegExp(`const ${name} = [{]([^}]*)[}]`));
   if (!m) throw new Error(`law cannot parse ${name} from the component`);
@@ -201,88 +218,138 @@ const scalar = (name) => {
   if (!m) throw new Error(`law cannot parse ${name} from the component`);
   return Number(m[1]);
 };
-const CLOUD = obj("CLOUD"), REST = obj("REST"), PIP = obj("PIP");
-const CARD = obj("CARD"), SHELF = obj("SHELF"), BAY = obj("BAY"), SEAT = obj("SEAT"), LAND = obj("LAND");
-const ROW_Y = arr("ROW_Y");
-const CLOUD_LBL_Y = scalar("CLOUD_LBL_Y"), PIP_LBL_Y = scalar("PIP_LBL_Y");
-const CARD_LBL_X = scalar("CARD_LBL_X"), SHELF_LBL_Y = scalar("SHELF_LBL_Y");
-const CAP_Y = scalar("CAP_Y"), IDEA_Y = scalar("IDEA_Y");
-ok("the stage furniture parses from the component (the law pins the drawn geometry)", ROW_Y.length === 4 && CLOUD.x === 96 && PIP.r === 13 && CARD.w === 210 && BAY.h === 30);
 
-const U = 16;
-const chipHW = (0.55 * U * LIBRARY.length + 18) / 2; /* AChip: measured + 18 padding */
-const band = (cx, halfW, cy) => ({ x0: cx - halfW, x1: cx + halfW, y0: cy - 8, y1: cy + 8 });
+/* the stage furniture parses from the component (the law pins BOTH
+   drawn geometries — the wide corridor AND the phone stack) */
+const W = {
+  U: U_W,
+  CLOUD: obj("W_CLOUD"), CLOUD_LBL_Y: scalar("W_CLOUD_LBL_Y"), REST: obj("W_REST"),
+  PIP: obj("W_PIP"), PIP_LBL_X: scalar("W_PIP_LBL_X"), PIP_LBL_Y: scalar("W_PIP_LBL_Y"),
+  CARD: obj("W_CARD"), ROW_Y: arr("W_ROW_Y"), CARD_LBL_X: scalar("W_CARD_LBL_X"),
+  SHELF: obj("W_SHELF"), SHELF_LBL_X: scalar("W_SHELF_LBL_X"), SHELF_LBL_Y: scalar("W_SHELF_LBL_Y"),
+  BAY: obj("W_BAY"), SEAT: obj("W_SEAT"), LAND: obj("W_LAND"),
+  CAP_Y: scalar("W_CAP_Y"), IDEA_Y: scalar("W_IDEA_Y"),
+};
+const P = {
+  U: U_P,
+  CLOUD: obj("P_CLOUD"), CLOUD_LBL_Y: scalar("P_CLOUD_LBL_Y"), REST: obj("P_REST"),
+  PIP: obj("P_PIP"), PIP_LBL_X: scalar("P_PIP_LBL_X"), PIP_LBL_Y: scalar("P_PIP_LBL_Y"),
+  CARD: obj("P_CARD"), ROW_Y: arr("P_ROW_Y"), CARD_LBL_X: scalar("P_CARD_LBL_X"),
+  SHELF: obj("P_SHELF"), SHELF_LBL_X: scalar("P_SHELF_LBL_X"), SHELF_LBL_Y: scalar("P_SHELF_LBL_Y"),
+  BAY: obj("P_BAY"), SEAT: obj("P_SEAT"), LAND: obj("P_LAND"),
+  CAP_Y: scalar("P_CAP_Y"), IDEA_Y: scalar("P_IDEA_Y"),
+};
+ok("both geometries parse with four code rows each", W.ROW_Y.length === 4 && P.ROW_Y.length === 4);
+strictEq("the wide cloud anchors the accepted corridor (left)", W.CLOUD.x, 96);
+strictEq("the phone cloud anchors the vertical stack (centre)", P.CLOUD.x, 240);
+strictEq("the phone stack centres the pip node", P.PIP.x, 240);
+strictEq("the phone stack centres the landing", P.LAND.x, 240);
+ok("the phone card is the wide card's full-width sibling", W.CARD.w === 210 && P.CARD.w === 312 && P.CARD.h === 88);
+ok("the env bay keeps its proportions in both layouts", W.BAY.h === 30 && P.BAY.h === 28);
+
 const intersect = (a, b) => a.x1 > b.x0 && a.x0 < b.x1 && a.y1 > b.y0 && a.y0 < b.y1;
+const band = (cx, halfW, cy) => ({ x0: cx - halfW, x1: cx + halfW, y0: cy - 8, y1: cy + 8 });
+const capHalf = (s, u) => (0.55 * u * [...s].length) / 2;
 
-/* the code card: four disjoint rows, each inside the card */
-for (let i = 0; i < ROW_Y.length; i++) {
-  ok(`code row ${i} sits inside the card with clearance`, ROW_Y[i] - 8 >= CARD.y + 6 && ROW_Y[i] + 8 <= CARD.y + CARD.h - 6);
-  if (i > 0) ok(`code row ${i} holds a disjoint band above row ${i - 1}`, ROW_Y[i] - 8 - (ROW_Y[i - 1] + 8) >= 4);
-}
-const lineLen = (s) => 0.55 * U * [...s].length;
-[T.ar.needLine, T.ar.importLine, T.ar.callLine, T.ar.answerLine].forEach((line, i) => {
-  const right = CARD_LBL_X + lineLen(line);
-  ok(`code row ${i} ("${line}") fits the card's inner width (right ${right.toFixed(0)})`, CARD_LBL_X >= CARD.x + 6 && right <= CARD.x + CARD.w - 6);
-});
+for (const G of [W, P]) {
+  const tag = G === W ? "wide" : "phone";
+  const chipHW = (0.55 * G.U * LIBRARY.length + 18) / 2; /* AChip: measured + 18 padding */
 
-/* the card clears the pip node and the waiting/flying chip */
-ok("the card clears the pip node", CARD.x - (PIP.x + PIP.r) >= 4);
-ok("the card clears the chip's half-width at the pip", CARD.x - (PIP.x + chipHW) >= 4);
-ok("the waiting chip stays on the cloud, clear of the PyPI label", REST.y - 12 >= CLOUD_LBL_Y + 8 && REST.x - chipHW >= CLOUD.x - CLOUD.rx + 4 && REST.x + chipHW <= CLOUD.x + CLOUD.rx - 4);
+  /* the code card: four disjoint rows, each inside the card */
+  for (let i = 0; i < G.ROW_Y.length; i++) {
+    ok(`[${tag}] code row ${i} sits inside the card with clearance`, G.ROW_Y[i] - 8 >= G.CARD.y + 6 && G.ROW_Y[i] + 8 <= G.CARD.y + G.CARD.h - 6);
+    if (i > 0) ok(`[${tag}] code row ${i} holds a disjoint band above row ${i - 1}`, G.ROW_Y[i] - 8 - (G.ROW_Y[i - 1] + 8) >= 4);
+  }
+  const lineLen = (s) => 0.55 * G.U * [...s].length;
+  [T.ar.needLine, T.ar.importLine, T.ar.callLine, T.ar.answerLine].forEach((line, i) => {
+    const right = G.CARD_LBL_X + lineLen(line);
+    ok(`[${tag}] code row ${i} ("${line}") fits the card's inner width (right ${right.toFixed(0)})`, G.CARD_LBL_X >= G.CARD.x + 6 && right <= G.CARD.x + G.CARD.w - 6);
+  });
 
-/* the pip label hangs below the corridor, clear of node and shelf */
-ok("the pip label clears the node above it", PIP_LBL_Y - 8 >= PIP.y + PIP.r + 4);
-ok("the pip label clears the shelf to its right", PIP.x + 14 <= SHELF.x - 6);
+  /* the waiting chip stays on the cloud, clear of the PyPI label */
+  ok(`[${tag}] the waiting chip clears the PyPI label above it`, G.REST.y - 12 >= G.CLOUD_LBL_Y + 8);
+  ok(`[${tag}] the waiting chip stays inside the cloud`, G.REST.x - chipHW >= G.CLOUD.x - G.CLOUD.rx + 4 && G.REST.x + chipHW <= G.CLOUD.x + G.CLOUD.rx - 4);
 
-/* the shelf: the env label above, the bay + seat inside, the landed chip in the bay */
-ok("the env label sits between the card and the shelf, touching neither", SHELF_LBL_Y - 8 >= CARD.y + CARD.h + 4 && SHELF_LBL_Y + 8 <= SHELF.y - 2);
-ok("the env bay stays inside the shelf", BAY.x >= SHELF.x + 6 && BAY.x + BAY.w <= SHELF.x + SHELF.w - 6 && BAY.y >= SHELF.y + 8 && BAY.y + BAY.h <= SHELF.y + SHELF.h - 6);
-ok("the seat stays inside the bay", SEAT.x >= BAY.x + 4 && SEAT.x + SEAT.w <= BAY.x + BAY.w - 4 && SEAT.y >= BAY.y + 1 && SEAT.y + SEAT.h <= BAY.y + BAY.h - 1);
-ok("the landed chip rests inside the bay", LAND.x - chipHW >= BAY.x + 6 && LAND.x + chipHW <= BAY.x + BAY.w - 6 && LAND.y - 12 >= BAY.y + 2 && LAND.y + 12 <= BAY.y + BAY.h - 2);
+  /* the env bay: inside the shelf; the seat and the landed chip inside the bay */
+  ok(`[${tag}] the env bay stays inside the shelf`, G.BAY.x >= G.SHELF.x + 6 && G.BAY.x + G.BAY.w <= G.SHELF.x + G.SHELF.w - 6 && G.BAY.y >= G.SHELF.y + 8 && G.BAY.y + G.BAY.h <= G.SHELF.y + G.SHELF.h - 6);
+  ok(`[${tag}] the seat stays inside the bay`, G.SEAT.x >= G.BAY.x + 4 && G.SEAT.x + G.SEAT.w <= G.BAY.x + G.BAY.w - 4 && G.SEAT.y >= G.BAY.y + 1 && G.SEAT.y + G.SEAT.h <= G.BAY.y + G.BAY.h - 1);
+  ok(`[${tag}] the landed chip rests inside the bay`, G.LAND.x - chipHW >= G.BAY.x + 6 && G.LAND.x + chipHW <= G.BAY.x + G.BAY.w - 6 && G.LAND.y - 12 >= G.BAY.y + 2 && G.LAND.y + 12 <= G.BAY.y + G.BAY.h - 2);
 
-/* the bottom rows: captions above the idea line, both inside the stage */
-ok("the caption row clears the shelf above it", CAP_Y - 8 >= SHELF.y + SHELF.h + 6);
-ok("the idea line clears the caption row above it", IDEA_Y - 8 >= CAP_Y + 8 + 4);
-ok("the idea line stays inside the stage", IDEA_Y + 8 <= 270 - 2);
-const capHalf = (s) => (0.55 * U * [...s].length) / 2;
-[T.ar.capNeed, T.ar.capCall].forEach((cap) => {
-  ok(`caption "${cap.slice(0, 12)}…" fits the stage width`, 240 - capHalf(cap) >= 12 && 240 + capHalf(cap) <= 468);
-});
-ok("the AR captions stay within the 40-char budget", [T.ar.capNeed, T.ar.capCall, T.ar.idea].every((s) => [...s].length <= 40));
-ok("the AR idea line fits the stage width", 240 - capHalf(T.ar.idea) >= 12 && 240 + capHalf(T.ar.idea) <= 468);
+  /* the caption row clears whatever sits above it and stays inside the stage */
+  const aboveBottom = tag === "wide" ? G.SHELF.y + G.SHELF.h : G.CARD.y + G.CARD.h;
+  ok(`[${tag}] the caption row clears the block above it`, G.CAP_Y - 8 >= aboveBottom + 6);
+  ok(`[${tag}] the caption row stays inside the stage`, G.CAP_Y + 8 <= 268);
+  [T.ar.capNeed, T.ar.capCall].forEach((cap) => {
+    const half = capHalf(cap, G.U);
+    ok(`[${tag}] caption "${cap.slice(0, 12)}…" fits the stage width`, 240 - half >= 12 && 240 + half <= 468);
+  });
 
-/* the flying chip's box clears every label on its route
-   (sampled along both legs; the bay is the DESTINATION, not a
-   collision, so only labels are in the exclusion set) */
-const labelBands = [
-  { name: "PyPI", ...band(CLOUD.x, 0.62 * U * 4, CLOUD_LBL_Y) },
-  { name: "pip", ...band(PIP.x, 0.55 * U * 3, PIP_LBL_Y) },
-  { name: "env", ...band(LAND.x, 0.55 * U * [...T.ar.env].length, SHELF_LBL_Y) },
-  ...ROW_Y.map((y, i) => ({ name: `code row ${i}`, x0: CARD_LBL_X - 4, x1: CARD.x + CARD.w - 6, y0: y - 8, y1: y + 8 })),
-  { name: "captions", x0: 240 - capHalf(T.ar.capNeed), x1: 240 + capHalf(T.ar.capNeed), y0: CAP_Y - 8, y1: CAP_Y + 8 },
-  { name: "idea", x0: 240 - capHalf(T.ar.idea), x1: 240 + capHalf(T.ar.idea), y0: IDEA_Y - 8, y1: IDEA_Y + 8 },
-];
-const legs = [
-  [REST.x, REST.y, PIP.x, PIP.y],
-  [PIP.x, PIP.y, LAND.x, LAND.y],
-];
-let flightClean = true;
-let flightHit = "";
-for (const [x0, y0, x1, y1] of legs) {
-  for (let s = 0; s <= 120 && flightClean; s++) {
-    const px = x0 + ((x1 - x0) * s) / 120;
-    const py = y0 + ((y1 - y0) * s) / 120;
-    const box = { x0: px - chipHW, x1: px + chipHW, y0: py - 12, y1: py + 12 };
-    for (const b of labelBands) {
-      if (intersect(box, b)) {
-        flightClean = false;
-        flightHit = `${b.name} near (${px.toFixed(0)}, ${py.toFixed(0)})`;
-        break;
+  /* the static idea line: below the captions on the desktop, the top
+     headline on the phone — either way inside the stage and clear */
+  if (tag === "wide") {
+    ok("[wide] the idea line clears the caption row above it", G.IDEA_Y - 8 >= G.CAP_Y + 12);
+    ok("[wide] the idea line stays inside the stage", G.IDEA_Y + 8 <= 268);
+  } else {
+    ok("[phone] the idea line is the top headline inside the stage", G.IDEA_Y - 8 >= 2 && G.IDEA_Y + 8 <= 268);
+    ok("[phone] the idea line clears the cloud label below it", G.CLOUD_LBL_Y - 8 >= G.IDEA_Y + 12);
+  }
+  ok(`[${tag}] the AR idea line fits the stage width`, 240 - capHalf(T.ar.idea, G.U) >= 12 && 240 + capHalf(T.ar.idea, G.U) <= 468);
+
+  /* layout structure: what clears what */
+  if (tag === "wide") {
+    /* the card hangs beside the pip, the env label between card and shelf,
+       the pip label below the corridor */
+    ok("[wide] the card clears the pip node", G.CARD.x - (G.PIP.x + G.PIP.r) >= 4);
+    ok("[wide] the card clears the chip's half-width at the pip", G.CARD.x - (G.PIP.x + chipHW) >= 4);
+    ok("[wide] the env label sits between the card and the shelf, touching neither", G.SHELF_LBL_Y - 8 >= G.CARD.y + G.CARD.h + 4 && G.SHELF_LBL_Y + 8 <= G.SHELF.y - 2);
+    ok("[wide] the pip label clears the node above it", G.PIP_LBL_Y - 8 >= G.PIP.y + G.PIP.r + 4);
+    ok("[wide] the pip label clears the shelf to its right", G.PIP.x + 14 <= G.SHELF.x - 6);
+  } else {
+    /* the corridor is the vertical centre line; the card hangs BELOW
+       the landing; the side labels sit clear of the swept corridor */
+    const corridorX1 = G.PIP.x + chipHW;
+    ok("[phone] the card hangs below the landing with clearance", G.CARD.y - (G.LAND.y + 12) >= 4);
+    ok("[phone] the pip label clears the swept corridor to its left", G.PIP_LBL_X - 0.55 * G.U * 3 >= corridorX1 + 2);
+    ok("[phone] the pip label stays inside the stage", G.PIP_LBL_X + 0.55 * G.U * 3 <= 468);
+    ok("[phone] the env label clears the shelf's right edge", G.SHELF_LBL_X - capHalf(T.ar.env, G.U) >= G.SHELF.x + G.SHELF.w + 2);
+    ok("[phone] the env label stays inside the stage", G.SHELF_LBL_X + capHalf(T.ar.env, G.U) <= 468);
+  }
+
+  /* the flying chip's box clears every label on its route
+     (sampled along both legs; the bay is the DESTINATION, not a
+     collision, so only labels are in the exclusion set) */
+  const labelBands = [
+    { name: "PyPI", ...band(G.CLOUD.x, 0.62 * G.U * 4, G.CLOUD_LBL_Y) },
+    { name: "pip", ...band(G.PIP_LBL_X, 0.55 * G.U * 3, G.PIP_LBL_Y) },
+    { name: "env", ...band(G.SHELF_LBL_X, 0.55 * G.U * [...T.ar.env].length, G.SHELF_LBL_Y) },
+    ...G.ROW_Y.map((y, i) => ({ name: `code row ${i}`, x0: G.CARD_LBL_X - 4, x1: G.CARD.x + G.CARD.w - 6, y0: y - 8, y1: y + 8 })),
+    { name: "captions", x0: 240 - capHalf(T.ar.capNeed, G.U), x1: 240 + capHalf(T.ar.capNeed, G.U), y0: G.CAP_Y - 8, y1: G.CAP_Y + 8 },
+    { name: "idea", x0: 240 - capHalf(T.ar.idea, G.U), x1: 240 + capHalf(T.ar.idea, G.U), y0: G.IDEA_Y - 8, y1: G.IDEA_Y + 8 },
+  ];
+  const legs = [
+    [G.REST.x, G.REST.y, G.PIP.x, G.PIP.y],
+    [G.PIP.x, G.PIP.y, G.LAND.x, G.LAND.y],
+  ];
+  let flightClean = true;
+  let flightHit = "";
+  for (const [x0, y0, x1, y1] of legs) {
+    for (let s = 0; s <= 120 && flightClean; s++) {
+      const px = x0 + ((x1 - x0) * s) / 120;
+      const py = y0 + ((y1 - y0) * s) / 120;
+      const box = { x0: px - chipHW, x1: px + chipHW, y0: py - 12, y1: py + 12 };
+      for (const b of labelBands) {
+        if (intersect(box, b)) {
+          flightClean = false;
+          flightHit = `${b.name} near (${px.toFixed(0)}, ${py.toFixed(0)})`;
+          break;
+        }
       }
     }
   }
+  ok(`[${tag}] the flying chip clears every label on its route${flightHit ? ` (hit: ${flightHit})` : ""}`, flightClean);
 }
-ok(`the flying chip clears every label on its route${flightHit ? ` (hit: ${flightHit})` : ""}`, flightClean);
+
+ok("the AR captions stay within the 40-char budget", [T.ar.capNeed, T.ar.capCall, T.ar.idea].every((s) => [...s].length <= 40));
 
 /* ---------- the intro/beat math the header quotes ---------- */
 strictEq("the need appears at 0.6 s", NEED_AT, 0.6);
@@ -298,4 +365,4 @@ if (f) {
   console.error(`✗ py-libraries-loop: ${f} law(s) broken`);
   process.exit(1);
 }
-console.log("✓ py-libraries-loop: all §6 loop laws green");
+console.log("✓ py-libraries-loop: all §6 loop laws green (wide + phone compositions)");

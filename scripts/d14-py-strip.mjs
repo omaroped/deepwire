@@ -203,16 +203,16 @@ const CONCEPT_BEATS = {
   },
   "py-libraries": {
     caps: [
-      "المشكلة: البرنامج يحتاج جذرًا تربيعيًا",
-      "الاستيراد: الريش يصل إلى رف المكتبة",
-      "الأداة الجاهزة تهبط في بيئة المشروع",
-      "النداء: math.sqrt(16) يعمل الآن",
-      "الأداة تحسب: الجذر 4.0 يخرج",
-      "الجواب استقر في البرنامج",
-      "لا تبني ما جاهزًا في المكتبة",
-      "الدورة تنتهي — المكتبة تبقى",
+      "البرنامج صامت — الحاجة لم تظهر بعد",
+      "الحاجة تظهر: r = ?(url) ينقص المكتبة",
+      "الشريحة تصل عبر pip نحو البيئة",
+      "import requests: الأداة حطّت في البيئة",
+      "النداء: r = requests.get(url)",
+      "الآلة الجاهزة تعمل الآن",
+      "الجواب: <Response [200]> استقر",
+      "الشريحة تعود خفيةً — دورة جديدة",
     ],
-    beats: [{ t: 2, tag: "begin" }, { t: 8, tag: "mid" }, { t: 17, tag: "end" }],
+    beats: [{ t: 2, tag: "begin" }, { t: 6, tag: "mid" }, { t: 17, tag: "end" }], /* mid = the REACH: the package visibly threads pip (ORDERS 14:36 #2) */
   },
 };
 
@@ -267,32 +267,35 @@ figcaption{font-size:9px;padding:2px;text-align:center;direction:rtl}</style>
   unlinkSync(resolve(OUT, "strip.html"));
   console.log(`  ${concept}-loop-strip.png (8 frames, ${FRAMES[0]}–${FRAMES[7]}s of ${DUR_BY_CONCEPT}s)`);
 
-  /* full 390×844 viewport page shots at the concept's three beats */
-  const ctx3 = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  const page3 = await ctx3.newPage();
-  for (const { t, tag } of cfg.beats) {
-    await page3.goto(`${BASE}/ar/python/${concept}?mode=loop`, { waitUntil: "networkidle" });
-    await page3.waitForTimeout(600);
-    const accept3 = page3.locator(".terms-accept");
-    if (await accept3.isVisible().catch(() => false)) { await accept3.click(); await page3.waitForTimeout(250); }
-    await page3.evaluate((tt) => {
-      const s = [...document.querySelectorAll("svg")].find((v) => v.querySelector("animate, animateMotion"));
-      s.pauseAnimations();
-      s.setCurrentTime(tt);
-    }, t);
-    await page3.waitForTimeout(500);
-    const name = `${concept}-loop-ar-390-${tag}.png`;
-    const file = resolve(OUT, name);
-    await page3.screenshot({ path: file }); /* the FULL 390×844 viewport */
-    const buf = readFileSync(file);
-    const w = buf.readUInt32BE(16);
-    const h = buf.readUInt32BE(20);
-    const kb = Math.round(statSync(file).size / 1024);
-    const ok = w === 390 && h === 844 && kb > 30;
-    if (!ok) bad++;
-    console.log(`  ${ok ? "✓" : "✗"} ${name} ${w}×${h} ${kb}KB @ t=${t}s`);
+  /* full 390×844 viewport page shots at the concept's three beats,
+     AR and EN (ORDERS 14:36: the EN evidence gap) */
+  for (const lang of ["ar", "en"]) {
+    const ctx3 = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page3 = await ctx3.newPage();
+    for (const { t, tag } of cfg.beats) {
+      await page3.goto(`${BASE}/${lang}/python/${concept}?mode=loop`, { waitUntil: "networkidle" });
+      await page3.waitForTimeout(600);
+      const accept3 = page3.locator(".terms-accept");
+      if (await accept3.isVisible().catch(() => false)) { await accept3.click(); await page3.waitForTimeout(250); }
+      await page3.evaluate((tt) => {
+        const s = [...document.querySelectorAll("svg")].find((v) => v.querySelector("animate, animateMotion"));
+        s.pauseAnimations();
+        s.setCurrentTime(tt);
+      }, t);
+      await page3.waitForTimeout(500);
+      const name = `${concept}-loop-${lang}-390-${tag}.png`;
+      const file = resolve(OUT, name);
+      await page3.screenshot({ path: file }); /* the FULL 390×844 viewport */
+      const buf = readFileSync(file);
+      const w = buf.readUInt32BE(16);
+      const h = buf.readUInt32BE(20);
+      const kb = Math.round(statSync(file).size / 1024);
+      const ok = w === 390 && h === 844 && kb > 30;
+      if (!ok) bad++;
+      console.log(`  ${ok ? "✓" : "✗"} ${name} ${w}×${h} ${kb}KB @ t=${t}s`);
+    }
+    await ctx3.close();
   }
-  await ctx3.close();
 }
 
 await browser.close();

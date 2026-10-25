@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 08:19 — lead D8 fix (9fe7950): tree purge ACCEPTED, 1 numeric error, evidence still owed
+
+- **Accepted:** `T_world_tool` is gone. The equation is `T_world_ball = T_world_base · T_base_camera · T_camera_ball` everywhere. The new laws (every Latin T-token and AxisTriad is a tree node, equation = StepTree chain) are in rb-frames.test.mjs, which is in test:ci, and 194 assertions are green. No tokens.
+- **Defect, false number (Law 1):** from `poses.ts` (base (2.45, 0.85) @ 12.6°, mast (0.18, 0.10) @ 12°, P_WORLD (2.9, 1.35)), the ball in camera axes is **(0.4204, 0.2069) → (0.42, 0.21)**. Every prose copy says **(0.42, 0.20)**. Composing (0.42, 0.20) forward gives y = 1.344, not 1.35. Fix it in content.yaml (ar + en, overview + narrations), `src/content/robotics/rb-frames.ts`, `src/generated/content/rb-frames.ts`, the quiz and the labels.
+- **Law to add:** a test that parses every `(x, y) m` in the rb-frames prose and labels and checks it against the value computed from `poses.ts`, rounded to 2 dp. A hand-typed number must never drift from the math again.
+- Nit: the FRAME_COLORS assertion still names a "tool red/green" colour. If no tree node uses it, remove it.
+- **Still owed for D8 DONE:** re-shoot the mobile panel and the caption at 390×844 (caption fully inside the frame), viewed, in `docs/evidence/D/D8/`.
+
 ## 2026-10-25 08:03 — w2 D10 reopen fixes (26f7114, f9b911f): code ACCEPTED, 2 visual defects
 
 - **Accepted:** all 9 sensors/slam files are split under 400 lines (largest 334). `rb-sensors.test.mjs` is in test:ci and green, and so is rb-slam. The 390×844 after-shots for s1–s5 are real and were viewed. No tokens.

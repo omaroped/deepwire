@@ -1,348 +1,295 @@
 "use client";
 
 /* ============================================================
-   Rb-actuators guided scene (960×540) — DWG RBT-05 · MOTORS
-   The through-line: every command ends as electricity in coils
-   and a turning shaft — three motor families, three personalities.
-   1. the conversion — a "75%" PWM command rides the chain:
-      chip → ESC → coil ring → shaft; three rotation arcs
-      intensify (opacity 0.3 → 1, staggered) as the dot lands
-   2. brushed — cross-section: the 6-segment commutator drum
-      spins (rotate 360×2, linear, 3s) under two carbon brushes;
-      3 amber sparks flicker at the contact; static WEAR 24/130
-   3. brushless — six coils in three phase groups fire A→B→C
-      (opacity pulses 1.2s apart) under the spinning 2-lobe
-      magnet rotor; the air gap gets its DimLine
-   4. servo — command an angle: the horn eases 0→90° while the
-      internal feedback dot rides its arc; stepT picks the phase
-      (A: hold 90°, B: ease back to 45°)
-   5. choose — three columns with living header glyphs
-      (continuous spin / fast spin / stepped snap) over rows of
-      cost, strength, precision and one verdict chip
+   Rb-actuators guided scene (960×540) — REBUILT per Director §5
+   (D11). Three motor families as clean cutaway icons (stator ·
+   rotor · shaft), each one DRIVING something visible, each input
+   signal drawn as a scope trace SYNCED to the motion — every
+   angle comes from src/lib/actuators/signals (CI-pinned laws),
+   never an ad-hoc formula.
+
+   1. convert — battery → driver → motor → wheel: four linked
+      blocks, the current pulse rides the chain on stepT; the
+      wheel turns by wheelAngle(duty 0.6) — the lesson's example
+   2. dc — CutawayMotor + SpinWheel on spinAngle (the duty ramp
+      0.25 → 1.0 integrated exactly); the PWM scope redraws at
+      the LIVE duty; readout chip duty % → ω (dutyToOmega)
+   3. servo — CutawayServo (the pot wiper mirrors the command) +
+      ServoArm sweeping 0→180° through pulseToAngleDeg(500 +
+      2000·f(stepT)), a visible hold at the end; the 20 ms pulse
+      train with the current width highlighted; chip µs → °
+   4. stepper — CutawayStepper + StepperDial jumping DISCRETELY:
+      count = floor(stepT·20) pulses → stepsToAngleDeg(count);
+      MagStep magnifies ONE 1.8° step ×40 (stated honestly); the
+      counted pulses light under the scope's clock cursor
+   5. choose — the kit MobileRobotSide rolling (wheels at
+      wheelAngle(0.6), the ground scrolling at the surface speed
+      v = ω·r), three job callouts, the comparison note, the
+      travelled chip (kit fmtLen) and the verdict
+
+   Determinism: render is a pure function of (step, stepT); q2
+   via the kit/parts; zero text literals (the labels tree owns
+   every string). Motion: framer INTRO per step entry, stepT-
+   driven re-render for the movers. Step clock constants are the
+   content durations (10/14/14/14/12 s).
    ============================================================ */
 
-import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, DimLine } from "../shared";
+import { Scene, Lbl, Chip, Note } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RbActuatorsLabels } from "./rb-actuators-scene-labels";
-import { arcPath, sectorPath, pt, rad, MiniBrushed, MiniBrushless, MiniServo } from "./rb-actuators-kit";
+import {
+  pwmHigh, servoHigh, stepperHigh, wheelAngle, pulseToAngleDeg,
+  stepsToAngleDeg, STEP_DEG, SERVO_FRAME_MS, scopeSamples,
+} from "@/lib/actuators/signals";
+import { MobileRobotSide, makeView, q2, fmtLen } from "./rb-kit";
+import {
+  ACC, CYAN, GREEN, AMBER, VIOLET, INK3,
+  Leader, arrowHead, pol, ScopeTrace, SCOPE_PAD_X,
+  CutawayMotor, SpinWheel, CutawayServo, ServoArm, CutawayStepper, StepperDial, MagStep,
+  fillTpl, fmtCount, fmtNum, clamp01, lerp, smooth, dutyRamp, omegaAt, spinAngle,
+} from "./rb-actuators-scene-parts";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
-const ACC = "var(--mod-robotics)";
-const CYAN = "var(--net-cyan)";
-const AMBER = "var(--net-amber)";
-const VIOLET = "var(--net-violet)";
-const DANGER = "var(--danger)";
+/* the lesson's own numbers (content.yaml / signals laws): duty
+   0.6 → ω 7.2 rad/s; one stepper pulse = 1.8°; the magnifier
+   states its power honestly instead of faking the arc */
+const T = [10, 14, 14, 14, 12]; /* step durations, s (content) */
+const N_PULSES = 20; /* stepper pulses per window → a 36° sweep */
+const PULSE_MS = 6; /* the counted train's pulse interval */
+const MAG = 40; /* magnifier power: one step = 1.8° ×40 = 72° */
+const WHEEL_R = 0.035; /* the kit UGV's wheel radius (m) — rb-kit truth */
 
-/* small filled triangle pointing along angleDeg (0 = +x) */
-function arrowHead(x: number, y: number, angleDeg: number, color: string, s = 8) {
-  const b1 = rad(angleDeg - 152);
-  const b2 = rad(angleDeg + 152);
-  /* q2: Node/browser trig differ in the last ULP (hydration law) */
-  const q2 = (v: number) => Math.round(v * 100) / 100;
-  const p = `${x} ${y} ${q2(x + s * Math.cos(b1))} ${q2(y + s * Math.sin(b1))} ${q2(x + s * Math.cos(b2))} ${q2(y + s * Math.sin(b2))}`;
-  return <polygon points={p} fill={color} />;
-}
+const SVX = 430 + SCOPE_PAD_X; /* the scope box's inner left edge */
+const SVW = 500 - 2 * SCOPE_PAD_X; /* its inner span */
 
 export function RbActuatorsScene({ step, stepT = 0, labels }: GuidedSceneProps<RbActuatorsLabels>) {
   const L = labels;
+  const hints = [L.s1Hint, L.s2Hint, L.s3Hint, L.s4Hint, L.s5Hint];
   return (
     <Scene title={L.title} dwg="DWG RBT-05 · MOTORS" accentVar={ACC}>
-      <Lbl x={480} y={54} size={20} weight={700}>
-        {L.title}
-      </Lbl>
-      {step === 0 ? <StepConvert labels={L} /> : null}
-      {step === 1 ? <StepBrushed labels={L} /> : null}
-      {step === 2 ? <StepBrushless labels={L} /> : null}
-      {step === 3 ? <StepServo labels={L} stepT={stepT} /> : null}
-      {step === 4 ? <StepChoose labels={L} /> : null}
+      <Lbl x={480} y={30} size={20} weight={700}>{L.title}</Lbl>
+      <Lbl x={480} y={56} size={14} fill="var(--ink-2)">{hints[step] ?? L.s1Hint}</Lbl>
+      {step === 0 ? <StepConvert labels={L} stepT={stepT} /> : null}
+      {step === 1 ? <StepDc labels={L} stepT={stepT} /> : null}
+      {step === 2 ? <StepServo labels={L} stepT={stepT} /> : null}
+      {step === 3 ? <StepStepper labels={L} stepT={stepT} /> : null}
+      {step === 4 ? <StepChoose labels={L} stepT={stepT} /> : null}
     </Scene>
   );
 }
 
-/* ---------- Step 1: command → electricity → rotation ---------- */
+/* ---------- Step 1 · convert: battery → driver → motor → wheel ---------- */
 
-function StepConvert({ labels: L }: { labels: RbActuatorsLabels }) {
-  /* chain arrow: line + head, all on the y=250 run */
+function StepConvert({ labels: L, stepT }: { labels: RbActuatorsLabels; stepT: number }) {
+  const t = clamp01(stepT);
+  /* the wheel wakes as the current arrives — the lesson's own example */
+  const deg = q2(wheelAngle(0.6, T[0] * t) * (180 / Math.PI));
+  /* three current dots ride the chain (4·p·(1-p) fades the ends) */
+  const dots = [0, 1, 2].map((i) => {
+    const p = (t * 1.6 + i / 3) % 1;
+    return { x: q2(lerp(204, 730, p)), op: q2(4 * p * (1 - p)) };
+  });
   const join = (x0: number, x1: number) => (
     <g>
-      <line x1={x0} y1={250} x2={x1 - 7} y2={250} stroke="var(--ink-3)" strokeWidth={1.8} />
-      {arrowHead(x1, 250, 0, "var(--ink-3)")}
+      <line x1={x0} y1={250} x2={x1 - 7} y2={250} stroke={INK3} strokeWidth={1.8} />
+      {arrowHead(x1, 250, 0, INK3)}
     </g>
   );
+  const enter = (i: number) => ({ delay: 0.1 + i * 0.25, ...EASE });
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s1Hint}</Lbl>
-
-      {/* the chain: PWM chip → ESC box → coil ring → shaft */}
-      <Lbl x={140} y={212} size={13} weight={700} fill={VIOLET}>PWM</Lbl>
-      <Chip x={140} y={250} label="75%" color={VIOLET} fontSize={15} h={30} />
-      {join(176, 244)}
-      <rect x={250} y={218} width={100} height={64} rx={10} fill="var(--card)" stroke={ACC} strokeWidth={2} />
-      <Lbl x={300} y={250} size={15} weight={700} fill={ACC}>ESC</Lbl>
-      {join(356, 420)}
-      <circle cx={470} cy={250} r={44} fill="var(--card)" stroke={CYAN} strokeWidth={2.5} />
-      <circle cx={470} cy={250} r={18} fill="none" stroke={CYAN} strokeWidth={1.2} strokeDasharray="3 4" />
-      {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => {
-        const [x0, y0] = pt(470, 250, 30, a);
-        const [x1, y1] = pt(470, 250, 44, a);
-        return <line key={a} x1={x0} y1={y0} x2={x1} y2={y1} stroke={CYAN} strokeWidth={1.6} opacity={0.7} />;
-      })}
-      {join(522, 554)}
-      <rect x={560} y={240} width={190} height={20} rx={5} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1.5} />
-      <line x1={572} y1={250} x2={738} y2={250} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="5 5" />
-
-      {/* the shaft's rotation arcs intensify as the dot lands */}
-      {[34, 48, 62].map((r, i) => (
-        <motion.path
-          key={r}
-          d={arcPath(785, 250, r, -55, 55)}
-          fill="none" stroke={ACC} strokeWidth={3} strokeLinecap="round"
-          initial={{ opacity: 0.3 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.9 + i * 0.25, duration: 0.4 }}
-        />
-      ))}
-
-      {/* the command dot rides the chain, linear */}
-      <motion.g
-        initial={{ opacity: 0, x: 140, y: 250 }}
-        animate={{ opacity: [0, 1, 1, 1], x: [140, 300, 470, 655], y: [250, 250, 250, 250] }}
-        transition={{ duration: 2.4, times: [0, 0.3, 0.65, 1], ease: "linear" }}
-      >
-        <circle r={5.5} fill={VIOLET} className="dw-glow-robotics" />
+      {/* the two zones: electric | mechanical */}
+      <line x1={92} y1={158} x2={400} y2={158} stroke={INK3} strokeWidth={1.2} strokeDasharray="5 5" opacity={0.7} />
+      <line x1={92} y1={151} x2={92} y2={165} stroke={INK3} strokeWidth={1.2} opacity={0.7} />
+      <line x1={400} y1={151} x2={400} y2={165} stroke={INK3} strokeWidth={1.2} opacity={0.7} />
+      <Lbl x={246} y={140} size={14} weight={700} fill="var(--ink-2)">{L.zoneElec}</Lbl>
+      <line x1={516} y1={158} x2={848} y2={158} stroke={INK3} strokeWidth={1.2} strokeDasharray="5 5" opacity={0.7} />
+      <line x1={516} y1={151} x2={516} y2={165} stroke={INK3} strokeWidth={1.2} opacity={0.7} />
+      <line x1={848} y1={151} x2={848} y2={165} stroke={INK3} strokeWidth={1.2} opacity={0.7} />
+      <Lbl x={682} y={140} size={14} weight={700} fill="var(--ink-2)">{L.zoneMech}</Lbl>
+      <motion.g initial={INTRO} animate={VISIBLE} transition={enter(0)}>
+        <rect x={92} y={218} width={100} height={64} rx={10} fill="var(--card)" stroke={AMBER} strokeWidth={2.2} />
+        <rect x={192} y={238} width={10} height={24} rx={2} fill={AMBER} />
+        <rect x={108} y={236} width={10} height={28} rx={2} fill={AMBER} opacity={0.85} />
+        <rect x={126} y={244} width={10} height={20} rx={2} fill={AMBER} opacity={0.55} />
+        <Lbl x={142} y={330} size={14} fill="var(--ink-2)">{L.capBattery}</Lbl>
       </motion.g>
-
-      {/* one caption band under the chain */}
-      <Lbl x={140} y={318} size={12} fill="var(--ink-2)">{L.pwmCap}</Lbl>
-      <Lbl x={300} y={318} size={12} fill="var(--ink-2)">{L.escCap}</Lbl>
-      <Lbl x={470} y={318} size={12} fill="var(--ink-2)">{L.coilCap}</Lbl>
-      <Lbl x={655} y={318} size={12} fill="var(--ink-2)">{L.shaftCap}</Lbl>
-      <Lbl x={480} y={482} size={12.5} fill="var(--ink-2)">{L.convertNote}</Lbl>
-    </motion.g>
-  );
-}
-
-/* ---------- Step 2: brushed cross-section ---------- */
-
-const SPARKS: Array<[number, number, number, number]> = [
-  [282, 282, 271, 275],
-  [282, 292, 268, 292],
-  [282, 302, 271, 309],
-];
-
-function StepBrushed({ labels: L }: { labels: RbActuatorsLabels }) {
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s2Hint}</Lbl>
-
-      {/* case ring + the rotating 6-segment commutator drum (360×2, linear, 3s) */}
-      <circle cx={360} cy={292} r={96} fill="none" stroke="var(--hairline)" strokeWidth={2} />
-      <motion.g
-        style={{ transformOrigin: "360px 292px" }}
-        animate={{ rotate: [0, 720] }}
-        transition={{ duration: 3, ease: "linear", repeat: Infinity }}
-      >
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <path
-            key={i}
-            d={sectorPath(360, 292, 34, 78, i * 60 + 4, (i + 1) * 60 - 4)}
-            fill={i % 2 ? "var(--panel)" : ACC}
-            fillOpacity={i % 2 ? 1 : 0.22}
-            stroke={ACC}
-            strokeWidth={1.6}
-          />
+      <motion.g initial={INTRO} animate={VISIBLE} transition={enter(1)}>
+        <rect x={300} y={218} width={100} height={64} rx={10} fill="var(--card)" stroke={CYAN} strokeWidth={2.2} />
+        <polyline
+          points="314,264 314,240 330,240 330,264 348,264 348,240 366,240 366,264 384,264 384,240 386,240 386,264"
+          fill="none" stroke={CYAN} strokeWidth={1.8}
+        />
+        <Lbl x={350} y={330} size={14} fill="var(--ink-2)">{L.capDriver}</Lbl>
+      </motion.g>
+      <motion.g initial={INTRO} animate={VISIBLE} transition={enter(2)}>
+        <circle cx={560} cy={250} r={44} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />
+        <rect x={540} y={238} width={40} height={24} rx={5} fill="var(--panel)" stroke={CYAN} strokeWidth={1.6} />
+        {[-12, -4, 4, 12].map((dx) => (
+          <line key={dx} x1={560 + dx} y1={242} x2={560 + dx} y2={258} stroke={CYAN} strokeWidth={1.3} opacity={0.7} />
         ))}
-        <circle cx={360} cy={292} r={34} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={2} />
-        <line x1={342} y1={292} x2={378} y2={292} stroke="var(--ink-3)" strokeWidth={1.2} />
-        <line x1={360} y1={274} x2={360} y2={310} stroke="var(--ink-3)" strokeWidth={1.2} />
+        <circle cx={560} cy={250} r={8} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.6} />
+        <Lbl x={560} y={330} size={14} fill="var(--ink-2)">{L.capMotor}</Lbl>
       </motion.g>
-
-      {/* two carbon brushes pressing + their supply wires */}
-      <line x1={261} y1={276} x2={261} y2={238} stroke="var(--ink-3)" strokeWidth={1.6} />
-      <circle cx={261} cy={234} r={3} fill={AMBER} />
-      <line x1={455} y1={276} x2={455} y2={238} stroke="var(--ink-3)" strokeWidth={1.6} />
-      <circle cx={455} cy={234} r={3} fill={AMBER} />
-      <rect x={250} y={276} width={32} height={32} rx={4} fill="var(--ink-2)" stroke="var(--ink)" strokeWidth={1.2} />
-      <rect x={438} y={276} width={32} height={32} rx={4} fill="var(--ink-2)" stroke="var(--ink)" strokeWidth={1.2} />
-
-      {/* three amber sparks flicker at the contact, staggered */}
-      {SPARKS.map(([x0, y0, x1, y1], i) => (
-        <motion.line
-          key={i}
-          x1={x0} y1={y0} x2={x1} y2={y1}
-          stroke={AMBER} strokeWidth={2} strokeLinecap="round"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: [0, 1, 0.15, 0] }}
-          transition={{ duration: 0.8, times: [0, 0.25, 0.6, 1], repeat: Infinity, delay: i * 0.27, ease: "linear" }}
-        />
+      <motion.g initial={INTRO} animate={VISIBLE} transition={enter(3)}>
+        <SpinWheel cx={790} cy={250} r={54} deg={deg} />
+        <Lbl x={790} y={368} size={14} fill="var(--ink-2)">{L.capWheel}</Lbl>
+      </motion.g>
+      {join(204, 296)}
+      {join(404, 512)}
+      {join(608, 732)}
+      {dots.map((d, i) => (
+        <circle key={i} cx={d.x} cy={250} r={5} fill={AMBER} opacity={d.op} className="dw-glow-robotics" />
       ))}
-
-      {/* static WEAR gauge: 24 of 130 filled */}
-      <Lbl x={758} y={196} size={13} weight={700} fill={DANGER}>WEAR</Lbl>
-      <rect x={648} y={208} width={220} height={16} rx={8} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.4} />
-      <rect x={648} y={208} width={41} height={16} rx={8} fill={DANGER} opacity={0.8} />
-      <Lbl x={758} y={246} size={12.5} fill="var(--ink)">24 / 130</Lbl>
-      <Lbl x={758} y={272} size={12} fill="var(--ink-2)">{L.wearCap}</Lbl>
-
-      <Lbl x={360} y={414} size={13.5} weight={700} fill={ACC}>{L.nameBrushed}</Lbl>
-      <Lbl x={360} y={438} size={12} fill="var(--ink-2)">{L.brushCap}</Lbl>
-      <Lbl x={480} y={482} size={12.5} fill="var(--ink-2)">{L.brushNote}</Lbl>
+      <Lbl x={480} y={486} size={14} weight={600} fill={ACC}>{L.convertLine}</Lbl>
     </motion.g>
   );
 }
 
-/* ---------- Step 3: brushless — phases fire in sequence ---------- */
+/* ---------- Step 2 · dc: the duty ramp drives wheel AND scope ---------- */
 
-const PHASE_ANGLES = [-90, 30, 150]; /* the three group centers */
-const PHASES = ["A", "B", "C"] as const;
-
-function StepBrushless({ labels: L }: { labels: RbActuatorsLabels }) {
+function StepDc({ labels: L, stepT }: { labels: RbActuatorsLabels; stepT: number }) {
+  const t = clamp01(stepT);
+  const duty = dutyRamp(t); /* 0.25 → 1.0, the ONE shared ramp */
+  const deg = q2(spinAngle(t, T[1]) * (180 / Math.PI));
+  const trace = scopeSamples((tt) => pwmHigh(duty, tt), 6); /* 3 PWM periods */
+  const readout = fillTpl(L.dcReadout, { d: fmtNum(duty * 100, L.lang), w: fmtNum(omegaAt(t), L.lang) });
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s3Hint}</Lbl>
-
-      {/* stator ring + air-gap boundary */}
-      <circle cx={450} cy={300} r={116} fill="none" stroke={ACC} strokeWidth={2.5} />
-      <circle cx={450} cy={300} r={87} fill="none" stroke="var(--ink-3)" strokeWidth={1} strokeDasharray="5 6" opacity={0.7} />
-
-      {/* six coils in three phase groups; groups pulse A then B then C (1.2s offsets) */}
-      {PHASE_ANGLES.map((base, g) => (
-        <motion.g
-          key={base}
-          initial={{ opacity: 0.25 }}
-          animate={{ opacity: [0.25, 1, 1, 0.25] }}
-          transition={{ duration: 3.6, times: [0, 0.05, 0.3, 0.34], repeat: Infinity, delay: g * 1.2, ease: "linear" }}
-        >
-          {[base - 16, base + 16].map((a) => {
-            const [x, y] = pt(450, 300, 102, a);
-            return (
-              <g key={a}>
-                <circle cx={x} cy={y} r={15} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
-                <circle cx={x} cy={y} r={4.5} fill={CYAN} />
-              </g>
-            );
-          })}
-        </motion.g>
-      ))}
-
-      {/* A / B / C chips at the group angles */}
-      {PHASE_ANGLES.map((a, i) => {
-        const [x, y] = pt(450, 300, 152, a);
-        return <Chip key={a} x={x} y={y} label={PHASES[i]} color={CYAN} filled={false} fontSize={13} h={26} />;
-      })}
-
-      {/* the 2-lobe magnet rotor spins */}
-      <motion.g
-        style={{ transformOrigin: "450px 300px" }}
-        animate={{ rotate: [0, 360] }}
-        transition={{ duration: 2.4, ease: "linear", repeat: Infinity }}
-      >
-        <rect x={428} y={236} width={44} height={62} rx={20} fill={VIOLET} opacity={0.85} />
-        <rect x={428} y={302} width={44} height={62} rx={20} fill={CYAN} opacity={0.85} />
-        <circle cx={450} cy={300} r={16} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={2} />
-      </motion.g>
-
-      {/* the air gap, dimensioned; the ESC that switches the coils */}
-      <DimLine x1={388.5} y1={238.5} x2={403.3} y2={253.3} color="var(--ink-3)" />
-      <Chip x={300} y={180} label={L.gapLabel} color="var(--ink-3)" filled={false} fontSize={12} h={26} />
-      <line x1={345} y1={190} x2={390} y2={240} stroke="var(--ink-3)" strokeWidth={1} strokeDasharray="3 4" />
-      <Chip x={195} y={280} label="ESC" color={AMBER} fontSize={13} h={26} />
-      <line x1={228} y1={282} x2={330} y2={296} stroke="var(--ink-3)" strokeWidth={1} strokeDasharray="3 4" />
-
-      <Lbl x={450} y={444} size={13.5} weight={700} fill={ACC}>{L.nameBrushless}</Lbl>
-      <Lbl x={480} y={482} size={12.5} fill="var(--ink-2)">{L.brushlessNote}</Lbl>
+      <CutawayMotor cx={235} cy={300} deg={deg} nMark={L.nMark} sMark={L.sMark} />
+      <Leader x1={128} y1={222} x2={152} y2={268} />
+      <Lbl x={100} y={210} size={14} weight={700} fill={VIOLET}>{L.dcStatorLabel}</Lbl>
+      <Leader x1={130} y1={390} x2={228} y2={386} />
+      <Lbl x={100} y={398} size={14} weight={700} fill="var(--ink-2)">{L.dcBrushLabel}</Lbl>
+      <Leader x1={370} y1={216} x2={266} y2={288} />
+      <Lbl x={398} y={208} size={14} weight={700} fill={CYAN}>{L.dcRotorLabel}</Lbl>
+      <Leader x1={370} y1={390} x2={248} y2={308} />
+      <Lbl x={398} y={398} size={14} weight={700} fill="var(--ink-2)">{L.dcShaftLabel}</Lbl>
+      <Lbl x={235} y={452} size={15} weight={700} fill={ACC}>{L.nameDc}</Lbl>
+      {/* the rotor's angle IS the wheel's angle — one number, two bodies */}
+      <SpinWheel cx={655} cy={245} r={88} deg={deg} />
+      <Chip x={655} y={402} label={readout} color={ACC} fontSize={14} glow />
+      <ScopeTrace x={430} y={452} w={500} h={66} samples={trace} title={L.scopePwmTitle} color={CYAN} />
+      <Note x={775} y={112} w={155} title={L.dcSyncTitle} lines={[L.dcSyncBody]} color={ACC} size={14} />
     </motion.g>
   );
 }
 
-/* ---------- Step 4: servo — command an angle ---------- */
+/* ---------- Step 3 · servo: the pulse width commands the angle ---------- */
 
 function StepServo({ labels: L, stepT }: { labels: RbActuatorsLabels; stepT: number }) {
-  /* deterministic phase gate: A holds 90°, B eases back to 45° */
-  const angle = stepT < 0.5 ? 90 : 45;
-  const move = { ...EASE, duration: 1.2 };
+  const t = clamp01(stepT);
+  /* sweep 500 → 2500 µs, then HOLD — the servo's whole personality */
+  const f = smooth(clamp01((t - 0.08) / 0.6));
+  const us = Math.round(500 + 2000 * f);
+  const ang = pulseToAngleDeg(us);
+  const trace = scopeSamples((tt) => servoHigh(us, tt), 2 * SERVO_FRAME_MS);
+  const readout = fillTpl(L.servoReadout, { u: fmtCount(us, L.lang), a: fmtNum(ang, L.lang) });
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s4Hint}</Lbl>
-
-      {/* the commanded-angle chip drives the box */}
-      <Lbl x={170} y={216} size={12.5} fill="var(--ink-2)">{L.cmdLabel}</Lbl>
-      <Chip x={170} y={250} label={`${angle}°`} color={VIOLET} fontSize={16} h={32} />
-      <line x1={212} y1={254} x2={286} y2={282} stroke={VIOLET} strokeWidth={1.6} strokeDasharray="5 5" />
-      {arrowHead(292, 284, 20, VIOLET)}
-
-      {/* servo box + internal feedback arc with its glowing sensor dot */}
-      <rect x={300} y={262} width={190} height={118} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2} />
-      <circle cx={330} cy={356} r={8} fill="none" stroke="var(--ink-3)" strokeWidth={1.6} />
-      <circle cx={352} cy={364} r={6} fill="none" stroke="var(--ink-3)" strokeWidth={1.6} />
-      <Lbl x={350} y={292} size={14} weight={700} fill={ACC}>{L.nameServo}</Lbl>
-      <path d={arcPath(395, 321, 24, 0, 90)} fill="none" stroke="var(--ink-3)" strokeWidth={1.6} />
-      <motion.g style={{ transformOrigin: "395px 321px" }} animate={{ rotate: angle }} transition={move}>
-        <circle cx={419} cy={321} r={5} fill={CYAN} className="dw-glow-robotics" />
-      </motion.g>
-
-      {/* the dial the horn sweeps (ticks at 0°, 45°, 90°) */}
-      <path d={arcPath(395, 262, 150, 0, 90)} fill="none" stroke="var(--ink-3)" strokeWidth={1.4} />
-      <line x1={545} y1={262} x2={557} y2={262} stroke="var(--ink-3)" strokeWidth={1.4} />
-      <line x1={501.1} y1={368.1} x2={509.5} y2={374.1} stroke="var(--ink-3)" strokeWidth={1.4} />
-      <line x1={395} y1={412} x2={395} y2={424} stroke="var(--ink-3)" strokeWidth={1.4} />
-
-      {/* the horn: 0 → 90 (phase A), ease back to 45 (phase B) */}
-      <circle cx={395} cy={262} r={11} fill="var(--card)" stroke={ACC} strokeWidth={2} />
-      <motion.g style={{ transformOrigin: "395px 262px" }} animate={{ rotate: angle }} transition={move}>
-        <rect x={399} y={256} width={70} height={12} rx={6} fill={ACC} opacity={0.9} className="dw-glow-robotics" />
-      </motion.g>
-      <circle cx={395} cy={262} r={5} fill={ACC} />
-
-      {/* the loop closes inside the box */}
-      <Lbl x={710} y={236} size={13.5} weight={600} fill={ACC}>{L.feedbackLabel}</Lbl>
-      <Lbl x={710} y={262} size={12} fill="var(--ink-2)">{L.feedbackNote}</Lbl>
-      <Lbl x={480} y={482} size={12.5} fill="var(--ink-2)">{L.servoNote}</Lbl>
+      <CutawayServo cx={250} cy={310} wiperDeg={ang} />
+      <Leader x1={128} y1={262} x2={172} y2={294} />
+      <Lbl x={100} y={254} size={14} weight={700} fill={CYAN}>{L.servoMotorLabel}</Lbl>
+      <Leader x1={128} y1={326} x2={199} y2={313} />
+      <Lbl x={100} y={334} size={14} weight={700} fill={VIOLET}>{L.servoGearsLabel}</Lbl>
+      <Leader x1={132} y1={398} x2={172} y2={366} />
+      <Lbl x={110} y={408} size={14} weight={700} fill={VIOLET}>{L.servoPotLabel}</Lbl>
+      <Leader x1={388} y1={356} x2={366} y2={313} />
+      <Lbl x={415} y={364} size={14} weight={700} fill="var(--ink-2)">{L.servoShaftLabel}</Lbl>
+      <Lbl x={250} y={452} size={15} weight={700} fill={ACC}>{L.nameServo}</Lbl>
+      <ServoArm cx={655} cy={245} r={95} deg={ang} />
+      <Chip x={655} y={402} label={readout} color={VIOLET} fontSize={14} glow />
+      <ScopeTrace x={430} y={452} w={500} h={66} samples={trace} title={L.scopeServoTitle} color={VIOLET} />
+      {/* the CURRENT width, marked on the trace (µs → px, honest scale) */}
+      <rect x={SVX} y={458} width={q2((SVW * (us / 1000)) / (2 * SERVO_FRAME_MS))} height={54} rx={3} fill={AMBER} opacity={0.16} />
+      <Note x={775} y={112} w={155} title={L.servoSyncTitle} lines={[L.servoSyncBody]} color={VIOLET} size={14} />
     </motion.g>
   );
 }
 
-/* ---------- Step 5: choose your family ---------- */
+/* ---------- Step 4 · stepper: counted pulses, discrete jumps ---------- */
 
-function StepChoose({ labels: L }: { labels: RbActuatorsLabels }) {
-  const rows: Array<{ lab: string; vals: [string, string, string] }> = [
-    { lab: L.rowCost, vals: [L.vCostBrushed, L.vCostBrushless, L.vCostServo] },
-    { lab: L.rowStrength, vals: [L.vStrBrushed, L.vStrBrushless, L.vStrServo] },
-    { lab: L.rowPrecision, vals: [L.vPreBrushed, L.vPreBrushless, L.vPreServo] },
-  ];
-  const cols = [
-    { x: 95, color: AMBER, glyph: MiniBrushed },
-    { x: 365, color: CYAN, glyph: MiniBrushless },
-    { x: 635, color: VIOLET, glyph: MiniServo },
-  ];
-  const names = [L.nameBrushed, L.nameBrushless, L.nameServo];
+function StepStepper({ labels: L, stepT }: { labels: RbActuatorsLabels; stepT: number }) {
+  const t = clamp01(stepT);
+  /* the honest counter: whole pulses only — the pointer JUMPS */
+  const count = Math.min(N_PULSES, Math.floor(t * N_PULSES));
+  const ang = stepsToAngleDeg(count);
+  const frac = q2(t * N_PULSES - count); /* inside the current interval */
+  const trace = scopeSamples((tt) => stepperHigh(0, PULSE_MS, tt), N_PULSES * PULSE_MS, 480);
+  const countChip = fillTpl(L.stepperCount, { n: fmtCount(count, L.lang), a: fmtNum(ang, L.lang) });
+  const magLbl = fillTpl(L.stepperMagLabel, { s: fmtNum(STEP_DEG, L.lang), m: fmtCount(MAG, L.lang) });
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s5Hint}</Lbl>
-      {cols.map((c, i) => {
-        const cx = c.x + 115;
-        const Glyph = c.glyph;
+      <CutawayStepper cx={235} cy={330} deg={ang} nMark={L.nMark} sMark={L.sMark} />
+      <Leader x1={128} y1={246} x2={186} y2={258} />
+      <Lbl x={100} y={238} size={14} weight={700} fill={GREEN}>{L.stepperStatorLabel}</Lbl>
+      <Leader x1={368} y1={246} x2={272} y2={296} />
+      <Lbl x={398} y={238} size={14} weight={700} fill={VIOLET}>{L.stepperRotorLabel}</Lbl>
+      <Leader x1={368} y1={412} x2={250} y2={340} />
+      <Lbl x={398} y={420} size={14} weight={700} fill="var(--ink-2)">{L.stepperShaftLabel}</Lbl>
+      <Lbl x={235} y={462} size={15} weight={700} fill={ACC}>{L.nameStepper}</Lbl>
+      <StepperDial cx={620} cy={398} r={122} deg={ang} spanDeg={q2(N_PULSES * STEP_DEG)} pulses={N_PULSES} />
+      <Chip x={620} y={285} label={countChip} color={GREEN} fontSize={14} glow />
+      <MagStep cx={815} cy={310} r={55} frac={frac} fullDeg={q2(STEP_DEG * MAG)} />
+      <Lbl x={815} y={386} size={14} weight={700} fill={GREEN}>{magLbl}</Lbl>
+      <ScopeTrace x={430} y={452} w={500} h={66} samples={trace} title={L.scopeStepperTitle} color={GREEN} cursor={t} />
+      {/* every pulse lights as the clock passes it — the count, drawn */}
+      {Array.from({ length: N_PULSES }, (_, k) => (
+        <circle key={k} cx={q2(SVX + (SVW * k) / N_PULSES)} cy={510} r={2.6}
+          fill={k < count ? GREEN : INK3} opacity={k < count ? 0.9 : 0.35} />
+      ))}
+      <Note x={775} y={112} w={155} title={L.stepperSyncTitle} lines={[L.stepperSyncBody]} color={GREEN} size={14} />
+    </motion.g>
+  );
+}
+
+/* ---------- Step 5 · choose: one robot, three families ---------- */
+
+const R5 = makeView({ x: 330, y: 430 }, 500); /* the UGV's kit view */
+
+function StepChoose({ labels: L, stepT }: { labels: RbActuatorsLabels; stepT: number }) {
+  const t = clamp01(stepT);
+  /* the kit axles/radius, the lesson's ω: the ground scrolls at v = ω·r
+     while the wheels spin at wheelAngle — a consistent rolling treadmill */
+  const rad = wheelAngle(0.6, T[4] * t);
+  const travel = rad * WHEEL_R;
+  const wdeg = q2(rad * (180 / Math.PI));
+  const off = q2((travel * R5.pxPerM) % 26);
+  const ticks: number[] = [];
+  for (let k = 0; k <= 13; k++) {
+    const x = q2(272 + k * 26 - off);
+    if (x >= 272 && x <= 588) ticks.push(x);
+  }
+  const travelLbl = fillTpl(L.travelChip, { d: fmtLen(travel, L.lang) });
+  return (
+    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
+      {ticks.map((x) => (
+        <line key={x} x1={x} y1={434} x2={x} y2={440} stroke={INK3} strokeWidth={1.6} opacity={0.8} />
+      ))}
+      <MobileRobotSide view={R5} />
+      {/* spokes inside the kit's 0.035 m wheels, at the kit's axles */}
+      {[0.05, 0.14, 0.26, 0.35].map((m) => {
+        const cx = q2(R5.origin.x + m * R5.pxPerM);
         return (
-          <motion.g key={c.x} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.25, ...EASE }}>
-            <rect x={c.x} y={148} width={230} height={292} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-            <Glyph cx={cx} cy={198} color={c.color} />
-            <Lbl x={cx} y={262} size={14} weight={700} fill={c.color}>{names[i]}</Lbl>
-            <line x1={cx - 95} y1={278} x2={cx + 95} y2={278} stroke="var(--hairline)" strokeWidth={1.2} />
-            {rows.map((r, k) => (
-              <g key={k}>
-                <Lbl x={cx} y={302 + k * 48} size={12} fill="var(--ink-3)">{r.lab}</Lbl>
-                <Lbl x={cx} y={324 + k * 48} size={12.5} weight={500} fill="var(--ink)">{r.vals[i]}</Lbl>
-              </g>
-            ))}
-          </motion.g>
+          <g key={m} transform={`rotate(${q2(-wdeg)} ${cx} 430)`}>
+            {[0, 90, 180, 270].map((a) => {
+              const [sx, sy] = pol(cx, 430, 13, a);
+              return <line key={a} x1={cx} y1={430} x2={sx} y2={sy} stroke="var(--card)" strokeWidth={2.2} opacity={0.9} />;
+            })}
+          </g>
         );
       })}
-      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, ...EASE }}>
-        <Chip x={480} y={480} label={L.verdict} color={ACC} fontSize={12.5} h={30} />
-      </motion.g>
+      <Chip x={215} y={470} label={L.jobDc} color={CYAN} fontSize={14} />
+      <Leader x1={230} y1={456} x2={352} y2={444} />
+      <Chip x={170} y={300} label={L.jobServo} color={AMBER} fontSize={14} />
+      <Leader x1={248} y1={306} x2={392} y2={358} />
+      <Chip x={665} y={300} label={L.jobStepper} color={GREEN} fontSize={14} />
+      <Leader x1={560} y1={304} x2={488} y2={291} />
+      <Note x={775} y={112} w={165} title={L.legTitle} lines={[L.legTorque, L.legSpeed, L.legPrecision]} color={ACC} size={14} />
+      <Chip x={480} y={480} label={travelLbl} color={ACC} fontSize={14} glow />
+      <Chip x={480} y={516} label={L.verdict} color={ACC} fontSize={14} />
     </motion.g>
   );
 }

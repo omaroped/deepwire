@@ -18,170 +18,170 @@ export const rbActuators: BilingualConcept = {
       "title": "المشغّلات والمحركات",
       "tagline": "كيف يحوّل الروبوت الأمر إلى حركة",
       "overview": [
-        "كل أمر يصدره حاسوب الروبوت — مهما بدا ذكيًا — ينتهي في النهاية كهرباء تجري في ملفات نحاسية فيدور عمود معدني. هذا هو المشغِّل: الجسر الوحيد بين القرار والحركة، وهو نصف أي روبوت على الإطلاق. في الدرس السابق رأينا صندوق «العمل» في حلقة الإحساس والتفكير والعمل؛ اليوم نفتح هذا الصندوق ونجد عائلات من المحركات تتزاحم، لكل منها شخصية مختلفة.",
-        "ثلاث عائلات تسيطر على عالم الروبوتات: محرك التيار المستمر بالفرش، وهو الرخيص البسيط الذي تبدّل فرشه الفحمية التيار داخل الملفات وتتهالك مع الاستخدام. والمحرك بلا فرش، وهو الأقوى والأكفأ وأطولها عمرًا، لكنه يحتاج مضبوطًا إلكترونيًا (ESC) يبدّل التيار نيابة عن الفرش. والسيرفو، وهو علبة مغلقة فيها محرك صغير وعلبة تروس ودائرة تحكم بتغذية راجعة داخلية: تأمرك بالزاوية لا بالدوران فيقف عندها بدقة.",
-        "والقاعدة التي تحكم الاختيار: هل تريدون دورانًا حرًا أم توجيهًا دقيقًا؟ محركا التيار المستمر — بالفرش وبلا فرش — يدوران بلا حدود ولا يعرفان زاويتهما، وإن أردتما معرفة الموضع فستحتاجان حساسًا خارجيًا يغلق الحلقة، وهذا درسنا القادم عن الحساسات. أما السيرفو فيغلق حلقة الموضع داخل العلبة نفسها. انتبهوا للمفهوم الخادع: المحرك وحده لا يعرف مكانه أبدًا."
+        "كل أمر يصدره حاسوب الروبوت — مهما بدا ذكيًا — يخرج في النهاية إشارة كهربائية على سلك، وتنتهي رحلتها في ملفات نحاسية يدور عمودها. هذا هو المشغِّل: الجسر الوحيد بين القرار والحركة، وهو نصف أي روبوت. لكن الإشارة وحدها ليست حركة؛ بينهما مترجم اسمه الدرايفر يقرأ ما وصل على السلك ويحوّله إلى تيار يجري في الملفات — وفي هذا الدرس نتعلم الثلاث لغات الإشارية التي تتكلم بها عائلات المحركات.",
+        "اللغة الأولى PWM: درايفر محرك التيار المستمر لا يغيّر الجهد بل يقصّه بموجة مربعة بدورة 2 ms وحاملة 500 Hz، وواجب التشغيل في الموجة هو أمر السرعة كله — 25% تعطي 3 rad/s و60% تعطي 7.2 و100% تعطي 12 rad/s. واللغة الثانية عرض النبضة: السيرفو يُقاد بنبضة من 500 إلى 2500 µs داخل إطار 20 ms ترسم زاوية 0–180°، ومقاومة متغيرة داخلية تقرأ الموضع فتغلق الحلقة. واللغة الثالثة العدّ: الستيبر يتحرك 1.8° لكل نبضة، فـ 200 نبضة دورة كاملة، ومن يعدّ يعرف الموضع بلا أي حساس.",
+        "والقاعدة التي تحكم الاختيار: هل تريدون دورانًا حرًا أم زاوية تُحفظ أم خطوات تُعدّ؟ محرك التيار المستمر يدور بلا حدود ولا يعرف زاويته، وإن أردتما معرفة موقعه فستحتاجان حساسًا خارجيًا يغلق الحلقة — وهذا درسنا القادم عن الحساسات. السيرفو يغلق حلقة الموضع داخل العلبة بمقاومته المتغيرة، والستيبر يغلقها بالعدّ وحده. انتبهوا للمفهوم الخادع: المحرك وحده لا يعرف مكانه أبدًا — ما يعرفه هو من يقرأ إشارته أو يعدّ نبضاته."
       ],
       "analogy": {
-        "title": "مروحة السقف والمصعد",
-        "text": "مروحة السقف تدور ساعات طويلة ولا تعرف زاوية أي ريشة — هكذا محرك التيار المستمر بلا قارئ زوايا. والمصعد يعرف طابقه ويتوقف عنده بدقة لأن علبة تروس وحساسات تقيس موقعه لحظة بلحظة — هكذا السيرفو بمغذّيّاته الراجعة الداخلية. والمراوح الحديثة الأقوى التي بلا فرش تحتاج دائرة إلكترونية تبدّل التيار حيث كانت الفرش تبدّله"
+        "title": "الصنبور والمصعد والدرج",
+        "text": "محرك التيار المستمر صنبور ماء: التشغيل 60% من كل 2 ms فتحةٌ نصفية تجعل الجريان متوسطًا متصلًا بـ 7.2 rad/s لا ماءً يقف ويجري. والسيرفو مصعد بأزرار مرقّمة: نبضة 1500 µs أمر «الطابق 90°» فيقف عنده ويحرسه بمقاومته المتغيرة. والستيبر درج سلم: كل نبضة درجة عرضها 1.8°، و200 درجة دورة كاملة — من يعدّ الدرجات يعرف مكانه حتى مغمض العينين"
       },
       "keyTerms": [
         {
           "term": "Actuator",
           "ar": "المشغِّل",
-          "definition": "عضو الحركة الذي يحوّل أمر الحاسوب إلى قوة في العالم الفيزيائي"
+          "definition": "عضو الحركة الذي يحوّل إشارة الحاسوب إلى قوة؛ ودرايفره هو المترجم الذي يقرأ الإشارة الكهربائية ويقود الملفات"
         },
         {
-          "term": "DC brushed motor",
-          "ar": "محرك التيار المستمر بالفرش",
-          "definition": "محرك رخيص بسيط يقوده سلكان؛ فرشه الفحمية تبدّل التيار وتتهالك مع الزمن"
+          "term": "PWM",
+          "ar": "تعديل عرض النبضة",
+          "definition": "موجة مربعة تقصّ الجهد الكامل جزءًا من الوقت؛ بدورة 2 ms وحاملة 500 Hz، وزمن بقائها مرتفعة هو أمر السرعة"
         },
         {
-          "term": "Brushless motor",
-          "ar": "المحرك بلا فرش",
-          "definition": "محرك قوي كفء طويل العمر لأن لا فرش فيه؛ يحتاج مضبوطًا إلكترونيًا يبدّل التيار"
-        },
-        {
-          "term": "ESC (Electronic Speed Controller)",
-          "ar": "المضبوط الإلكتروني",
-          "definition": "دائرة تُبدّل التيار بين ملفات المحرك بلا فرش وتتحكم بسرعة دورانه"
+          "term": "Duty",
+          "ar": "واجب التشغيل",
+          "definition": "نسبة الزمن المرتفع من كل دورة موجة؛ 60% من 2 ms تعطي سرعة 7.2 rad/s لأن السرعة duty × 12"
         },
         {
           "term": "Servo",
           "ar": "السيرفو",
-          "definition": "علبة مغلقة فيها محرك وتروس وتغذية راجعة داخلية: تأمرك بالزاوية فيقف عندها"
+          "definition": "علبة تغلق حلقة الموضع داخليًا: نبضة من 500 إلى 2500 µs داخل إطار 20 ms ترسم 0–180°"
         },
         {
-          "term": "Torque",
-          "ar": "عزم الدوران",
-          "definition": "القوة الدورانية التي ينتجها المحرك؛ عزم أعلى يحمل أثقل أجسامًا"
+          "term": "Potentiometer",
+          "ar": "المقاومة المتغيرة",
+          "definition": "مجهر الزاوية داخل السيرفو: يقرأ موضع العمود فتعرف العلبة أين تقف — التغذية الراجعة هي ما يجعلها سيرفو"
+        },
+        {
+          "term": "Stepper",
+          "ar": "الستيبر",
+          "definition": "محرك بخطوات منفصلة 1.8° لكل نبضة؛ 200 نبضة دورة كاملة، والعدّ مفتوح الحلقة هو الموضع كله"
         }
       ],
       "realWorld": [
-        "المسيّرات تحلّق بأربعة محركات بلا فرش، ولكل محرك مضبوط إلكتروني يستقبل أوامر السرعة ويبدّل التيار آلاف المرات في الثانية",
-        "روبوتات الفصول الدراسية في منظومات مثل LEGO وVEX تدير مفاصلها وأذرعها بسيرفوهات صغيرة تأمرها بالزاوية مباشرة",
-        "أشهر مقررات الروبوتات الجامعية مثل MIT 2.12 تفتح بمحاضرة «المشغّلات والمحرّكات» — لأن المشغّلات نصف أي روبوت"
+        "روبوتات nav2 المتنقلة تدفع عجلاتها بمحركات تروس صغيرة مثل N20 يقودها PWM بنفس موجة الدرس",
+        "أذرع الروبوتات التعليمية تدير مفاصلها بسيرفوهات هواة مثل SG90 تتلقى نبضات من 500 إلى 2500 µs",
+        "طابعات الحاسوب والماسحات الضوئية تحرك رؤوسها بستيبر 28BYJ-48 يعدّ نبضاته بلا أي حساس"
       ]
     },
     "en": {
       "title": "Actuators & Motors",
       "tagline": "How a robot turns a command into motion",
       "overview": [
-        "Every command a robot's computer issues — however clever it looks — ends the same way: electricity flowing through copper coils, and a metal shaft turns. That is the actuator: the only bridge between decision and motion, and half of any robot. In the previous lesson you saw the Act box of the Sense–Think–Act loop; today we open that box and find families of motors crowding inside, each with its own personality.",
-        "Three families dominate robotics: the brushed DC motor, the cheap simple workhorse whose carbon brushes switch the current inside its coils and wear out with use. The brushless motor, the strongest, most efficient and longest-lived, but it needs an electronic speed controller (ESC) to switch the current in the brushes' place. And the servo — a sealed box holding a small motor, a gearbox, and a control circuit with internal feedback: you command it by angle, not by spin, and it holds that angle precisely.",
-        "The rule that governs the choice: do you want free spinning or precise aiming? Brushed and brushless DC motors spin freely and have no idea of their own angle — if you want to know their position you need an external sensor to close the loop, which is exactly our next lesson on sensors. The servo closes the position loop inside its own box. Beware the seductive misconception: a motor by itself never knows where it is."
+        "Every command a robot's computer issues — however clever it looks — leaves as an electrical signal on a wire, and ends its journey in copper coils that turn a shaft. That is the actuator: the only bridge between decision and motion, and half of any robot. But the signal alone is not motion; between them sits a translator called the driver, reading what arrived on the wire and turning it into current through the coils — and this lesson teaches the three signal languages the motor families speak.",
+        "The first language is PWM: a DC motor's driver does not change the voltage, it chops it with a square wave of 2 ms period on a 500 Hz carrier, and the duty cycle of the wave is the whole speed command — 25% gives 3 rad/s, 60% gives 7.2, and 100% gives 12 rad/s. The second language is pulse width: a servo is driven by a pulse from 500 to 2500 µs inside a 20 ms frame drawing an angle of 0–180°, and an internal potentiometer reads the position and closes the loop. The third language is counting: a stepper moves 1.8° per pulse, so 200 pulses make one full turn, and whoever counts knows the position with no sensor at all.",
+        "And the rule that governs the choice: do you want free spinning, a held angle, or counted steps? A DC motor spins freely and has no idea of its own angle — to know its position you need an external sensor to close the loop, which is exactly our next lesson on sensors. The servo closes the position loop inside its box with its potentiometer, and the stepper closes it with counting alone. Beware the seductive misconception: a motor by itself never knows where it is — what knows is whoever reads its signal or counts its pulses."
       ],
       "analogy": {
-        "title": "The ceiling fan and the elevator",
-        "text": "A ceiling fan spins for hours and has no idea what angle any blade points at — that is a brushed DC motor with no angle reader. An elevator knows its floor and stops exactly there because a gearbox and sensors measure its position moment by moment — that is a servo with its internal feedback. And modern brushless fans need an electronic circuit to switch the current where the brushes used to"
+        "title": "The faucet, the elevator and the staircase",
+        "text": "A DC motor is a water faucet: 60% ON of every 2 ms is a half-open tap making a continuous average flow of 7.2 rad/s, not water that stops and gushes. A servo is an elevator with numbered buttons: a pulse of 1500 µs commands «floor 90°» and it stands there, guarded by its potentiometer. A stepper is a staircase: every pulse is one step of 1.8°, and 200 steps make a full turn — whoever counts the stairs knows where they are even with eyes closed"
       },
       "keyTerms": [
         {
           "term": "Actuator",
           "ar": "المشغِّل",
-          "definition": "The organ of motion that converts a computer's command into force in the physical world"
+          "definition": "The organ of motion that converts a computer's signal into force; its driver is the translator reading the electrical signal and driving the coils"
         },
         {
-          "term": "DC brushed motor",
-          "ar": "محرك التيار المستمر بالفرش",
-          "definition": "A cheap, simple motor driven by two wires; its carbon brushes switch the current and wear out over time"
+          "term": "PWM",
+          "ar": "تعديل عرض النبضة",
+          "definition": "A square wave chopping the full voltage for part of the time; a 2 ms period on a 500 Hz carrier, and its HIGH time is the speed command"
         },
         {
-          "term": "Brushless motor",
-          "ar": "المحرك بلا فرش",
-          "definition": "A strong, efficient, long-lived motor with no brushes; it needs an electronic controller to switch the current"
-        },
-        {
-          "term": "ESC (Electronic Speed Controller)",
-          "ar": "المضبوط الإلكتروني",
-          "definition": "A circuit that switches current between the coils of a brushless motor and controls its speed"
+          "term": "Duty",
+          "ar": "واجب التشغيل",
+          "definition": "The HIGH-time fraction of each wave cycle; 60% of 2 ms gives 7.2 rad/s because speed = duty × 12"
         },
         {
           "term": "Servo",
           "ar": "السيرفو",
-          "definition": "A sealed box of motor, gearbox and internal feedback: command it by angle and it holds that angle"
+          "definition": "A box that closes the position loop internally: a 500–2500 µs pulse inside a 20 ms frame draws 0–180°"
         },
         {
-          "term": "Torque",
-          "ar": "عزم الدوران",
-          "definition": "The rotational force a motor produces; more torque lifts heavier loads"
+          "term": "Potentiometer",
+          "ar": "المقاومة المتغيرة",
+          "definition": "The angle sensor inside a servo: it reads the shaft's position so the box knows where to stop — feedback is what makes it a servo"
+        },
+        {
+          "term": "Stepper",
+          "ar": "الستيبر",
+          "definition": "A motor of discrete 1.8° steps per pulse; 200 pulses make a full turn, and open-loop counting is the whole position"
         }
       ],
       "realWorld": [
-        "Remote-control cars and camera gimbals spin their brushless motors through an electronic speed controller that switches the current thousands of times per second",
-        "Classroom robot platforms like LEGO and VEX move their joints and arms with small servos commanded directly by angle",
-        "Famous university robotics courses like MIT 2.12 open with an Actuators and Drives lecture — because actuators are half of any robot"
+        "nav2 mobile robots push their wheels with small gearmotors like the N20, driven by the very PWM wave of this lesson",
+        "Classroom robot arms move their joints with hobby servos like the SG90, fed pulses from 500 to 2500 µs",
+        "Computer printers and scanners move their heads with a 28BYJ-48 stepper that counts its own pulses with no sensor at all"
       ]
     },
     "steps": {
       "ar": [
         {
           "id": "convert",
-          "title": "الأمر يصير دورانًا",
-          "narration": "كل أمر ينهي رحلته كهرباء في ملفات فيدور عمود — هذه هي حصة «العمل» من حلقة الروبوت. العائلات الثلاث تتفق على هذه اللحظة الأخيرة وتختلف في كل ما بعدها.",
+          "title": "الأمر يصير حركة",
+          "narration": "كل أمر يخرج من الحاسوب إشارة كهربائية على سلك، لكن الملفات النحاسية تفهم تيارًا يجري فيدور عمود. المُشغِّل هو المترجم: يقرأ الإشارة ويحوّلها إلى حركة. ثلاث لغات في هذا الدرس: موجة مربعة بدورة 2 ms يقودها واجب تشغيلها، ونبضة من 500 إلى 2500 µs تحدد زاوية سيرفو، ونبضة ستيبر تساوي 1.8°.",
           "duration": 10
         },
         {
-          "id": "brushed",
-          "title": "الرخيص المُجِدّ",
-          "narration": "محرك التيار المستمر بالفرش: سلكان يشغّلانه وثمنه زهيد، ولهذا يسكن كل شيء. لكن فرشه الفحمية تبدّل التيار بلمسٍ مادي وتنجرح مع كل دورة — عمرها محسوم بالتآكل.",
-          "duration": 11
-        },
-        {
-          "id": "brushless",
-          "title": "القوي الكفء",
-          "narration": "المحرك بلا فرش يسحب التآكل من المعادلة: أقوى وأكفأ وأهدأ. لكنه أعمى عن نفسه، ويحتاج مضبوطًا إلكترونيًا (ESC) يبدّل التيار بين ملفاته نيابة عن الفرش الغائبة.",
-          "duration": 11
+          "id": "dc",
+          "title": "واجب التشغيل هو السرعة",
+          "narration": "محرك التيار المستمر يفهم متوسط الجهد، والدرايفر يقصّه بموجة مربعة: دورة 2 ms وحاملة 500 Hz. اتساع زمن التشغيل هو الأمر: 25% تعطي ω = 3 rad/s، و60% تعطي 7.2، و100% تعطي 12 rad/s. خطأ شائع: أن الموجة المقطعة تعني حركة متقطعة — يلتحم في دوران ناعم. وفي الواقع: عجلات nav2 محركات تروس N20 يقودها PWM.",
+          "duration": 14
         },
         {
           "id": "servo",
-          "title": "الدقيق الذي يعرف زاويته",
-          "narration": "السيرفو ليست محركًا فحسب: محرك صغير، وعلبة تروس، وحساس داخلي يغلق حلقة الموضع داخل العلبة نفسها. تأمرك بزاوية فيتحرك إليها ويقف عندها — بلا أي حساس خارجي.",
-          "duration": 12
+          "title": "عرض النبضة هو الزاوية",
+          "narration": "السيرفو يُقاس بعرض نبضة داخل إطار 20 ms و50 Hz: النافذة 500–2500 µs ترسم 0–180°، و1500 µs تعني 90°. مقاومة متغيرة تقرأ الزاوية فتغلق الحلقة — التغذية الراجعة هي سر السيرفو. خطأ شائع: أن السيرفو يعرف زاويته تلقائيًا — لولا المقاومة المتغيرة لما عرف أين يقف. وفي الواقع: مفاصل الأذرع التعليمية سيرفوهات مثل SG90.",
+          "duration": 14
+        },
+        {
+          "id": "stepper",
+          "title": "نبضات تُعدّ ولا تُقاس",
+          "narration": "الستيبر يتحرك بخطوات: كل نبضة تحرّكه 1.8° — 200 نبضة دورة 360°، و12 نبضة تعني 21.6°. بلا أي حساس: من يعدّ النبضات يملك الموضع، والعدّ مفتوح الحلقة سر دقته. خطأ شائع: أن الدقة تحتاج حساسًا — الخطوة ثابتة ميكانيكيًا، لكن حمل زائد يُفقد خطوة فيكذب العدّاد. وفي الواقع: رؤوس الطابعات تتحرك بستيبر 28BYJ-48 بالنبضات نفسها.",
+          "duration": 14
         },
         {
           "id": "choose",
-          "title": "كيف تختار عائلتك؟",
-          "narration": "لا عائلة تفوز دائمًا: دوران حر بأقل ثمن فالفرش؛ قوة وكفاءة وعمر فبلا فرش؛ زوايا دقيقة بلا قياس خارجي فسيرفو. والروبوت الحقيقي يمزج العائلات الثلاث في جسد واحد.",
+          "title": "أي إشارة لأي عمل",
+          "narration": "القاعدة تختار الإشارة حسب المطلوب: دوران حر بأي سرعة فموجة PWM وواجب تشغيلها، وزاوية تُحفظ فنبضة عرضها يحددها، وخطوات تُعدّ فنبضات ستيبر. بالأرقام: عجلة عند 7.2 rad/s تعني duty 60%، ومفصل عند 90° يعني نبضة 1500 µs، ورأس يتحرك 21.6° يعني 12 نبضة. والروبوتات الحقيقية تمزج الثلاثة: عجلات بمحركات، ومفاصل بسيرفوهات، وأدوات بالستيبرات.",
           "duration": 12
         }
       ],
       "en": [
         {
           "id": "convert",
-          "title": "A command becomes rotation",
-          "narration": "Every command ends its journey as electricity in coils and a shaft turns — this is the robot's Act share of the loop. The three families agree on this final instant and differ in everything after it.",
+          "title": "A command becomes motion",
+          "narration": "Every command leaves the computer as an electrical signal on a wire, but copper coils understand current — and a shaft turns. The actuator is the translator: it reads the signal and turns it into motion. Three languages in this lesson: a square wave of 2 ms period driven by its duty, a pulse from 500 to 2500 µs naming a servo angle, and one stepper pulse worth 1.8°.",
           "duration": 10
         },
         {
-          "id": "brushed",
-          "title": "The cheap workhorse",
-          "narration": "The brushed DC motor: two wires drive it and it costs almost nothing, which is why it lives everywhere. But its carbon brushes switch the current by physical contact and get wounded with every turn — their lifetime is decided by abrasion.",
-          "duration": 11
-        },
-        {
-          "id": "brushless",
-          "title": "The strong and efficient one",
-          "narration": "The brushless motor removes abrasion from the equation: stronger, more efficient, quieter. But it is blind to itself and needs an electronic speed controller (ESC) to switch current between its coils in place of the missing brushes.",
-          "duration": 11
+          "id": "dc",
+          "title": "Duty is the speed",
+          "narration": "A DC motor understands one thing: the average voltage. The driver chops it with a square wave: 2 ms period, a 500 Hz carrier. The HIGH time is the command: 25% gives ω = 3 rad/s, 60% gives 7.2, and 100% gives 12 rad/s. Common mistake: a chopped wave means choppy motion — the average melts into smooth rotation. In real life: nav2 wheels turn on N20 gearmotors driven by this very PWM.",
+          "duration": 14
         },
         {
           "id": "servo",
-          "title": "The precise one that knows its angle",
-          "narration": "A servo is not just a motor: a small motor, a gearbox, and an internal sensor that closes the position loop inside the box itself. Command it by angle and it moves there and holds — with no external sensor at all.",
-          "duration": 12
+          "title": "Pulse width is the angle",
+          "narration": "A servo is commanded by one pulse's width inside a 20 ms frame at 50 Hz: the 500–2500 µs window maps 0–180°, so 1500 µs means 90°. An internal potentiometer reads the angle and closes the loop — feedback is what makes a servo a servo. Common mistake: a servo knows its angle automatically — without the potentiometer it would never know where to stop. In real life: classroom arm joints are SG90 hobby servos.",
+          "duration": 14
+        },
+        {
+          "id": "stepper",
+          "title": "Pulses counted, never measured",
+          "narration": "A stepper moves in discrete steps: every pulse advances it exactly 1.8° — 200 pulses make a full 360° turn, and 12 pulses mean 21.6°. No sensor: whoever counts the pulses owns the position — open-loop counting is the precision. Common mistake: precision needs a sensor — the step is mechanically fixed; an overload loses a step and the count starts lying. In real life: printer heads ride a 28BYJ-48 stepper driven by these pulses.",
+          "duration": 14
         },
         {
           "id": "choose",
-          "title": "Choosing your family",
-          "narration": "No family always wins: free rotation at the lowest price, choose brushed; strength, efficiency and lifetime, choose brushless; precise angles with no external measuring, choose servo. A real robot mixes all three families in one body.",
+          "title": "Which signal for which job",
+          "narration": "The job picks the signal: free spinning at any speed, choose a PWM wave and its duty; an angle to hold, choose a pulse whose width names it; counted steps, choose stepper pulses. In numbers: a wheel at 7.2 rad/s means duty 60%, a joint at 90° means a 1500 µs pulse, a head moving 21.6° means 12 pulses. Real robots mix all three: wheels on gearmotors, joints on servos, tools on steppers.",
           "duration": 12
         }
       ]
     },
     "loop": {
-      "ar": "محركات ثلاثة تتنفس بالتناوب: فرش يدور بلا توقف، وبلا فرش يسرع ويستقر، وسيرفو يلتفت إلى الزاوية المطلوبة ويقف عندها بدقة",
-      "en": "Three motors breathe in turn: a brushed one spins without stopping, a brushless one speeds and settles, a servo turns to the commanded angle and holds it precisely"
+      "ar": "على ساعة واحدة تتنفس ثلاث إشارات: موجة PWM تقصّ الجهد فيلفّ العجلة بسرعة واجبها، ونبضة عرضها يحدد الزاوية فيقف ذراع السيرفو عندها، وسلسلة نبضات تُعدّ فيقفز قرص الستيبر خطوة خطوة — ثم تعود الدورة إلى الأبد",
+      "en": "on one clock three signals breathe: a PWM wave chops the voltage and the wheel spins at its duty's speed, a pulse's width names the angle and the servo arm holds it, a pulse train is counted and the stepper dial steps forward — then the cycle restarts forever"
     }
   };

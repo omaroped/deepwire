@@ -1,130 +1,197 @@
 /* ============================================================
-   Rb-actuators scene labels (bilingual contract)
-   AR truth from courses/robotics/concepts/rb-actuators/content.yaml;
-   EN mirrors it. Every visible string lives here — the .tsx
-   carries geometry only; Latin identifiers (PWM, ESC, A/B/C,
-   WEAR, 75%, 90°, 45°) stay as literals in the scene.
+   Rb-actuators scene labels (bilingual contract) — D11 rebuild.
+   AR truth aligned with courses/robotics/concepts/rb-actuators/
+   content.yaml; EN mirrors the meaning (R6). Every visible string
+   on the guided stage lives here — the .tsx files carry geometry
+   only (zero text literals).
+
+   Numeric readouts are TEMPLATES: the scene fills them from the
+   SIGNALS module at render, never hardcoded —
+     {d} duty percent · {w} ω in rad/s   (dutyToOmega)
+     {u} pulse width µs · {a} angle °    (pulseToAngleDeg)
+     {n} pulse count · {a} = n·1.8°      (pulsesAt/stepsToAngleDeg)
+     {s} one step (STEP_DEG) · {m} magnification · {d} travel (fmtLen)
+
+   Digit convention (the rb-kit rule): stage numbers pass through
+   kit arDigits, so AR renders Arabic-Indic digits and EN Latin
+   ones — never mixed inside one label. Latin technical tokens
+   (PWM, duty, ω, µs, rad/s, N20, SG90, 28BYJ-48) stay Latin
+   inside Arabic sentences (R6).
    ============================================================ */
 
 export interface RbActuatorsLabels {
+  /** the labels tree knows its own language (kit formatters need it) */
+  lang: "ar" | "en";
   title: string;
   s1Hint: string;
   s2Hint: string;
   s3Hint: string;
   s4Hint: string;
   s5Hint: string;
-  /* step 1 — convert: the command chain captions + footer */
-  pwmCap: string;
-  escCap: string;
-  coilCap: string;
-  shaftCap: string;
-  convertNote: string;
-  /* step 2 — brushed: cross-section */
-  nameBrushed: string;
-  brushCap: string;
-  wearCap: string;
-  brushNote: string;
-  /* step 3 — brushless: stator + rotor */
-  nameBrushless: string;
-  gapLabel: string;
-  brushlessNote: string;
-  /* step 4 — servo: command an angle */
+  /* step 1 — convert: battery → driver → motor → wheel */
+  capBattery: string;
+  capDriver: string;
+  capMotor: string;
+  capWheel: string;
+  zoneElec: string;
+  zoneMech: string;
+  convertLine: string;
+  /* step 2 — DC: cutaway + spinning wheel + PWM scope */
+  nameDc: string;
+  dcStatorLabel: string;
+  dcRotorLabel: string;
+  dcShaftLabel: string;
+  dcBrushLabel: string;
+  nMark: string;
+  sMark: string;
+  /** "{d}" = duty %, "{w}" = ω rad/s — the same number twice (sync law) */
+  dcReadout: string;
+  scopePwmTitle: string;
+  dcSyncTitle: string;
+  dcSyncBody: string;
+  /* step 3 — servo: cutaway + arm dial + pulse scope */
   nameServo: string;
-  cmdLabel: string;
-  feedbackLabel: string;
-  feedbackNote: string;
-  servoNote: string;
-  /* step 5 — choose: comparison rows + verdict */
-  rowCost: string;
-  rowStrength: string;
-  rowPrecision: string;
-  vCostBrushed: string;
-  vCostBrushless: string;
-  vCostServo: string;
-  vStrBrushed: string;
-  vStrBrushless: string;
-  vStrServo: string;
-  vPreBrushed: string;
-  vPreBrushless: string;
-  vPreServo: string;
+  servoMotorLabel: string;
+  servoGearsLabel: string;
+  servoPotLabel: string;
+  servoShaftLabel: string;
+  /** "{u}" = pulse µs, "{a}" = commanded angle ° */
+  servoReadout: string;
+  scopeServoTitle: string;
+  servoSyncTitle: string;
+  servoSyncBody: string;
+  /* step 4 — stepper: cutaway + dials + pulse scope */
+  nameStepper: string;
+  stepperStatorLabel: string;
+  stepperRotorLabel: string;
+  stepperShaftLabel: string;
+  /** "{n}" = pulse count, "{a}" = stepsToAngleDeg(n) */
+  stepperCount: string;
+  /** "{s}" = one step in °, "{m}" = the stated magnification */
+  stepperMagLabel: string;
+  scopeStepperTitle: string;
+  stepperSyncTitle: string;
+  stepperSyncBody: string;
+  /* step 5 — choose: the UGV, job chips, comparison legend */
+  jobDc: string;
+  jobServo: string;
+  jobStepper: string;
+  legTitle: string;
+  legTorque: string;
+  legSpeed: string;
+  legPrecision: string;
+  /** "{d}" = travelled distance, kit fmtLen */
+  travelChip: string;
   verdict: string;
 }
 
 export const RB_ACTUATORS_SCENE_LABELS: Record<"ar" | "en", RbActuatorsLabels> = {
   ar: {
+    lang: "ar",
     title: "المشغّلات والمحركات",
-    s1Hint: "كل أمر ينهي رحلته كهرباءً في الملفات فيدور عمود — حصة «العمل» من الحلقة",
-    s2Hint: "فرش فحمية تبدّل التيار باللمس وتنجرح مع كل دورة — العمر محسوم بالتآكل",
-    s3Hint: "بلا فرش لا تآكل: أقوى وأكفأ وأهدأ — لكنه يحتاج ESC يبدّل التيار بدلها",
-    s4Hint: "تأمرك بالزاوية لا بالدوران: حلقة الموضع مغلقة داخل العلبة نفسها",
-    s5Hint: "لا عائلة تفوز دائمًا: اختر حسب المهمة — والروبوت الحقيقي يمزج الثلاثة",
-    pwmCap: "أمر السرعة",
-    escCap: "المضبوط الإلكتروني",
-    coilCap: "الملفات النحاسية",
-    shaftCap: "الدوران",
-    convertNote: "العائلات الثلاث تتفق على هذه اللحظة الأخيرة وتختلف في كل ما بعدها",
-    nameBrushed: "تيار مستمر بالفرش",
-    brushCap: "فرشتان تضغطان على المبدّل",
-    wearCap: "عمر الفرش محسوم بالتآكل",
-    brushNote: "كل دورة تجرح الفرش — لهذا يعيش المحرك بالفرش أقصر من إخوته",
-    nameBrushless: "المحرك بلا فرش",
-    gapLabel: "الفجوة الهوائية",
-    brushlessNote: "أقوى وأكفأ وأهدأ — لكنه أعمى عن نفسه: لا يعرف زاويته أبدًا",
+    s1Hint: "سلسلة الطاقة: من البطارية إلى العجلة",
+    s2Hint: "الواجب يفتح فيسرع الدوران — والمعاين يقرأ الموجة نفسها",
+    s3Hint: "عرض النبضة يأمر الزاوية — والذراع تصل وتقف",
+    s4Hint: "كل نبضة خطوة واحدة معدودة — والعدّ لا يتوقف",
+    s5Hint: "لكل مهمة مشغّلها — والروبوت الحقيقي يمزج الثلاثة",
+    capBattery: "البطارية",
+    capDriver: "المضبوط",
+    capMotor: "المحرك",
+    capWheel: "العجلة",
+    zoneElec: "كهرباء",
+    zoneMech: "ميكانيكا",
+    convertLine: "الأوامر كهرباء، والحركة ميكانيكا — والمضبوط يترجم بينهما",
+    nameDc: "تيار مستمر بالفرش",
+    dcStatorLabel: "القطبان الثابتان",
+    dcRotorLabel: "ملفّ الدوّار",
+    dcShaftLabel: "العمود",
+    dcBrushLabel: "الفرشتان",
+    nMark: "N",
+    sMark: "S",
+    dcReadout: "duty {d}٪ → ω {w} rad/s",
+    scopePwmTitle: "معاين PWM — الواجب يفتح مع الزمن",
+    dcSyncTitle: "متزامنان",
+    dcSyncBody: "رقم واحد يقود العجلة ويرسمه المعاين: أوسع duty، دوران أسرع",
     nameServo: "سيرفو",
-    cmdLabel: "الزاوية المطلوبة",
-    feedbackLabel: "حلقة مغلقة داخل العلبة",
-    feedbackNote: "حساس داخلي يقيس الزاوية فيقف عندها بدقة",
-    servoNote: "بلا أي حساس خارجي — العلبة وحدها تكفي",
-    rowCost: "الثمن",
-    rowStrength: "القوة والعمر",
-    rowPrecision: "الدقة",
-    vCostBrushed: "الأرخص",
-    vCostBrushless: "أعلى ثمنًا",
-    vCostServo: "متوسط",
-    vStrBrushed: "تتهالك مع الاستخدام",
-    vStrBrushless: "الأقوى وأطول عمرًا",
-    vStrServo: "تروس ترفع العزم",
-    vPreBrushed: "لا يعرف زاويته",
-    vPreBrushless: "أعمى عن نفسه",
-    vPreServo: "يغلق الحلقة داخله",
+    servoMotorLabel: "المحرك الصغير",
+    servoGearsLabel: "علبة التروس",
+    servoPotLabel: "مقسّم الزاوية",
+    servoShaftLabel: "عمود الخرج",
+    servoReadout: "النبضة {u} µs → {a}°",
+    scopeServoTitle: "معاين السيرفو — نبضة كل إطار",
+    servoSyncTitle: "العرض يأمر",
+    servoSyncBody: "عرض النبضة هو أمر الزاوية: أوسع نبضة، زاوية أوسع — والمقسّم يشهد",
+    nameStepper: "ستيبر",
+    stepperStatorLabel: "أسنان الثابت",
+    stepperRotorLabel: "قطبا الدوّار",
+    stepperShaftLabel: "العمود",
+    stepperCount: "{n} نبضة → {a}°",
+    stepperMagLabel: "خطوة واحدة: {s}° ×{m}",
+    scopeStepperTitle: "معاين النبضات — كل نبضة تُحسب",
+    stepperSyncTitle: "معدودة",
+    stepperSyncBody: "لا انزلاق ولا تقدير: العداد يعدّ النبضات والزاوية تجمعها",
+    jobDc: "عجلات القيادة — DC (N20)",
+    jobServo: "مفصل الكاميرا — سيرفو (SG90)",
+    jobStepper: "محور الصاري — ستيبر (28BYJ-48)",
+    legTitle: "ورقة المقارنة",
+    legTorque: "العزم: يُضاعَف بالتروس",
+    legSpeed: "السرعة: DC بلا حدود",
+    legPrecision: "الدقة: زاوية مغلقة أو خطوات",
+    travelChip: "المسافة: {d}",
     verdict: "لا عائلة تفوز دائمًا — والروبوت الحقيقي يمزج الثلاثة",
   },
   en: {
+    lang: "en",
     title: "Actuators & Motors",
-    s1Hint: "every command ends as electricity in coils — and a shaft turns",
-    s2Hint: "the brushes switch the current by touch — and wear with every turn",
-    s3Hint: "no brushes, no abrasion — but an ESC must switch the current instead",
-    s4Hint: "command an angle, not a spin — the position loop closes inside",
-    s5Hint: "no family always wins: choose by mission — real robots mix all three",
-    pwmCap: "speed command",
-    escCap: "electronic speed controller",
-    coilCap: "copper coils",
-    shaftCap: "rotation",
-    convertNote: "the three families share this final instant, and differ after it",
-    nameBrushed: "Brushed DC",
-    brushCap: "two carbon brushes press on the commutator",
-    wearCap: "brush lifetime is decided by abrasion",
-    brushNote: "every turn wounds the brushes, so the brushed motor lives shortest",
-    nameBrushless: "Brushless DC",
-    gapLabel: "air gap",
-    brushlessNote: "stronger, more efficient, quieter — but blind to its own angle",
+    s1Hint: "the energy chain: battery to wheel",
+    s2Hint: "wider duty, faster spin — the scope reads the same wave",
+    s3Hint: "the pulse width commands the angle — the arm reaches and holds",
+    s4Hint: "each pulse is one counted step — the counting never stops",
+    s5Hint: "every job has its motor — a real robot mixes all three",
+    capBattery: "battery",
+    capDriver: "driver",
+    capMotor: "motor",
+    capWheel: "wheel",
+    zoneElec: "electric",
+    zoneMech: "mechanical",
+    convertLine: "commands are electric, motion is mechanical — the driver translates",
+    nameDc: "Brushed DC",
+    dcStatorLabel: "stator magnets",
+    dcRotorLabel: "rotor coil",
+    dcShaftLabel: "shaft",
+    dcBrushLabel: "brushes",
+    nMark: "N",
+    sMark: "S",
+    dcReadout: "duty {d}% → ω {w} rad/s",
+    scopePwmTitle: "PWM scope — duty opens with time",
+    dcSyncTitle: "in sync",
+    dcSyncBody: "one number drives the wheel and draws the trace: wider duty, faster spin",
     nameServo: "Servo",
-    cmdLabel: "commanded angle",
-    feedbackLabel: "closed loop inside the box",
-    feedbackNote: "an internal sensor measures the angle and holds it",
-    servoNote: "no external sensor at all — the box is enough",
-    rowCost: "cost",
-    rowStrength: "strength & life",
-    rowPrecision: "precision",
-    vCostBrushed: "cheapest",
-    vCostBrushless: "pricier",
-    vCostServo: "mid",
-    vStrBrushed: "wears with use",
-    vStrBrushless: "strongest, longest-lived",
-    vStrServo: "gearbox raises torque",
-    vPreBrushed: "knows no angle",
-    vPreBrushless: "blind to itself",
-    vPreServo: "closes the loop inside",
+    servoMotorLabel: "motor",
+    servoGearsLabel: "gear train",
+    servoPotLabel: "potentiometer",
+    servoShaftLabel: "output shaft",
+    servoReadout: "pulse {u} µs → {a}°",
+    scopeServoTitle: "servo scope — one pulse per frame",
+    servoSyncTitle: "width commands",
+    servoSyncBody: "the pulse width is the angle command: wider pulse, wider angle — the pot witnesses",
+    nameStepper: "Stepper",
+    stepperStatorLabel: "stator teeth",
+    stepperRotorLabel: "rotor poles",
+    stepperShaftLabel: "shaft",
+    stepperCount: "{n} pulses → {a}°",
+    stepperMagLabel: "one step: {s}° ×{m}",
+    scopeStepperTitle: "pulse scope — every pulse counted",
+    stepperSyncTitle: "counted",
+    stepperSyncBody: "no slip, no guess: the counter tallies the pulses, the angle adds them up",
+    jobDc: "drive wheels — DC (N20)",
+    jobServo: "camera joint — servo (SG90)",
+    jobStepper: "mast axis — stepper (28BYJ-48)",
+    legTitle: "the comparison",
+    legTorque: "torque: geared up",
+    legSpeed: "speed: DC, unlimited",
+    legPrecision: "precision: closed angle or steps",
+    travelChip: "travelled: {d}",
     verdict: "no family always wins — a real robot mixes all three",
   },
 };

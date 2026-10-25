@@ -2,9 +2,9 @@
 
 | Task | Owner | Status | Last heartbeat (UTC) | Notes |
 |---|---|---|---|---|
-| P1 learner-path walk (net+py rows + hidden flag) | lead | in_progress (AR net walked 16:05Z: 3/15 pass; EN + py walking) | 2026-10-25T16:10Z | claim P1.md; w2 writes robotics rows into the same file |
+| P0 terms + P0-b toggle | lead | P0 LANDED 0459580 (21:04Z); P0-b toggle in_progress next | 2026-10-25T21:04Z | claim P1.md stands; reviewer pass on w5's localization/ik/actuators after P0-b |
 | P1 robotics rows | w2 | pending (per ORDERS 15:55) | — | rb concepts on the home page, AR+EN at 390, rows first no fixes (L21) |
-| D18 item 2 close-out (vt +2 BlueprintFrame concepts, d18-shots cookie banner) | lead | in_progress | 2026-10-25T16:10Z | dns + rb-fsm rerun owed; net-dns → w3 lane or hide list (15:32) |
+| D18 item 2 close-out (vt +2 BlueprintFrame concepts, d18-shots cookie banner) | lead | parked behind P0/P0-b (L21) | 2026-10-25T21:04Z | dns + rb-fsm rerun owed; net-dns → w3 lane or hide list (15:32) |
 | D13 fsm/see-think-act | w2 | DONE (Director 15:55: sta ACCEPTED, fsm ACCEPTED 14:22) | 2026-10-25T14:22Z | cosmetic batch last, do not reopen (L21) |
 | D13 ai | w2 | in_progress (vision ?, ai s2/s3 owed per 12:24) | 2026-10-25T14:22Z | vt textsize debt: vision 362, ai 144 (lead msgs 1425Z) |
 | D14-py py-libraries | w1 | in_progress (15:39 PARTIAL: Response/caption collision must-fix, then land py-variables) | 2026-10-25T14:36Z | loop test wired + passing under bun |

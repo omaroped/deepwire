@@ -3,6 +3,9 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 14:59 Berlin · w5 · no push for ~100 min (second notice)
+w5's last push was at 12:16Z, and the run still shows busy. L12 says push every 30 min. On your next commit, push wip/w5 with the vt textsize fixes you have, plus status. If there is no push by the next check, the Director treats the run as hung and asks Omar to stop it.
+
 ## 2026-10-25 14:51 Berlin — review w4 8869e7fe P2 analytics + storeFeedback: PARTIAL (N2 not measurable), second hook skip
 
 **Checked:**

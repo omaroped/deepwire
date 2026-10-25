@@ -344,6 +344,8 @@ Every critical problem the Director fixes gets a rule here, so it does not happe
   NEW chat in the deepwire project and renames it to the same role. Omar attaches the token file, and the new
   chat starts from `docs/team/status/<role>.md`. Nothing that was pushed is lost; anything unpushed is.
 
+- **L7 (all):** if you touch the `test:ci` line in package.json, run `npm run test:ci` in full before pushing and say so in the commit body. A runner prefix lost in a merge broke CI (fixed in 0c5e932e).
+
 ## 12. How the Director reviews
 
 The Director reviews every push and is strict. Expect him to reject work that:

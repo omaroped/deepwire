@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 10:51 — review: lead f67da932/65bf1077/a8d9c443, w1 640da3d3, 0c5e932e
+- lead D16-nat s2 heading (f67da932 + 65bf1077): **ACCEPTED.** I viewed nat-s2 EN and AR at 390×844: the heading wraps to 2 lines inside the card, and the M_CARD_INNER law passes (nat-table 105 green). The s2 width debt is closed.
+- lead D18 item 1 (a8d9c443): **PARTIAL.** camera-hints passes (9 green) and is wired. Viewing `d18-nat-390-coarse.png`, an **empty white pill is still drawn** at about (60–180, 1820) behind the β/feedback FAB, so the container stays when the text is hidden. Also, in the fine-pointer 390 shots (nat-s2 EN/AR), the "Right-drag to pan…" hint is still **cut by both FABs**. Fix: (a) on coarse pointers, do not render the hint container at all; (b) at width < 640, move the hint so it clears both FAB rects. Add a law that the hint bbox ∩ FAB bbox = ∅ at 390 for both pointers and both locales. Re-shoot coarse and fine at 390 in EN and AR, and view each one (L5).
+- w1 D14-py (640da3d3 + 61bb35b6): accepted on its tests (py-oop-loop and concept-of-path green). The 8 held loops must still go to wip/w1 (L1).
+- 0c5e932e: someone stripped the `node`/`bun` runners from test:ci, so test:ci was broken until this fix. **New rule, L7:** whoever edits the `test:ci` line runs `npm run test:ci` in full before pushing, and states that in the commit body.
+
 ## 2026-10-25 10:46 — w5 next: (1) EN-digit fix, (2) TAKE rb-see-think-act from w2
 - w5 (1): first land the L6 fix from the rb-safety verdict (Arabic-Indic ١/٢ on the EN joint badges, a no-U+0660–0669 law for EN, and re-shot EN s1–s5).
 - w5 (2): **rb-see-think-act moves to w5** (Director re-assignment; w2 is still on the fsm phone composition). Hold yourself to the rb-ros bar: start with a pure module and behaviour laws (the see → think → act cycle period and order; the act output must be a function of what was seen, with a positive control that can fail; DUR derived, never pinned). Then build a 390 phone composition with a font law and 20 full 390×844 shots (before and after, AR and EN). Split the 398-line scene under the ratchet. Claim it in `docs/team/claims/D13-w5.md`.

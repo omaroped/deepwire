@@ -4,8 +4,14 @@
    Rb-see-think-act ambient loop (480×270, pure SMIL, 9s)
    The perpetual cycle: a signal dot circulates the
    eye → chip → motor triangle forever. Each node glows exactly
-   when the dot arrives (pulse phases = exact ring fractions of the triangle), the motor's rotor spins while its node is lit,
+   when the dot arrives (pulse phases = the MODULE's ring arrival
+   fractions), the motor's rotor spins while its node is lit,
    and the feedback edge returns the dot to the eye.
+   D13: the ring nodes, the closed ring path, the arrival
+   fractions and the rotor lap come from src/lib/sta/sta.ts —
+   the drawn cycle and the laws cannot disagree. DUR 9 is
+   pre-D13 legacy and stays; the module's 2.25 s rotor lap tiles
+   it in exactly 4 laps (360°/rev closes at the wrap).
    ============================================================ */
 
 import React from "react";
@@ -13,6 +19,7 @@ export { RB_SEE_THINK_ACT_LOOP_LABELS } from "./rb-see-think-act-loop-texts";
 import { Amb, ALbl, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { RB_SEE_THINK_ACT_LOOP_TEXTS, RB_SEE_THINK_ACT_LOOP_LABELS } from "./rb-see-think-act-loop-texts";
+import { ARRIVAL, LOOP_NODES, LOOP_RING_D, ROTOR_LAP_S } from "@/lib/sta/sta";
 
 const DUR = 9;
 const CYAN = "var(--net-cyan)";
@@ -20,29 +27,19 @@ const GREEN = "var(--net-green)";
 const VIOLET = "var(--net-violet)";
 const ACC = "var(--mod-robotics)";
 
-/* triangle nodes: eye (top), chip (right), motor (left) */
-const EYE = { x: 240, y: 76 };
-const CHIP = { x: 372, y: 196 };
-const MOTOR = { x: 108, y: 196 };
-
-/* the ring path: eye → chip → motor → eye (straight edges,
-   the same path the signal dot travels) */
-const RING = `M ${EYE.x} ${EYE.y} L ${CHIP.x} ${CHIP.y} L ${MOTOR.x} ${MOTOR.y} Z`;
-
-/* perimeter of the triangle for exact arrival fractions */
-const d1 = Math.hypot(CHIP.x - EYE.x, CHIP.y - EYE.y);
-const d2 = Math.hypot(MOTOR.x - CHIP.x, MOTOR.y - CHIP.y);
-const d3 = Math.hypot(EYE.x - MOTOR.x, EYE.y - MOTOR.y);
-const PERIM = d1 + d2 + d3;
-const F_CHIP = d1 / PERIM;
-const F_MOTOR = (d1 + d2) / PERIM;
+/* triangle nodes (the MODULE's cycle ring): see (top) →
+   think (right) → act (left) → see — the same path the dot travels */
+const EYE = LOOP_NODES.see;
+const CHIP = LOOP_NODES.think;
+const MOTOR = LOOP_NODES.act;
+const RING = LOOP_RING_D;
 
 export function RbSeeThinkActLoop({ lang }: AmbientSceneProps) {
   const L = RB_SEE_THINK_ACT_LOOP_TEXTS[lang ?? "ar"];
-  /* node glow windows: arrival ± small dwell, computed exactly */
-  const eyeGlow = pulseAnim(0, 0.01, 0.1, 1);
-  const chipGlow = pulseAnim(F_CHIP - 0.03, 0.01, 0.1, 1);
-  const motorGlow = pulseAnim(F_MOTOR - 0.03, 0.01, 0.1, 1);
+  /* node glow windows: the MODULE's arrival fractions ± small dwell */
+  const eyeGlow = pulseAnim(ARRIVAL.see, 0.01, 0.1, 1);
+  const chipGlow = pulseAnim(ARRIVAL.think - 0.03, 0.01, 0.1, 1);
+  const motorGlow = pulseAnim(ARRIVAL.act - 0.03, 0.01, 0.1, 1);
   /* the motor rotor spins only while its node is active */
   return (
     <Amb title="The see-think-act cycle spinning forever: eye to chip to motor and back">
@@ -96,8 +93,8 @@ export function RbSeeThinkActLoop({ lang }: AmbientSceneProps) {
               transform={`rotate(${a} ${MOTOR.x} ${MOTOR.y})`}
             />
           ))}
-          {/* 2.25s tiles DUR=9 exactly (4 laps/loop) — was 2.4s; 360°/rev closes at the wrap */}
-          <animateTransform attributeName="transform" type="rotate" from={`0 ${MOTOR.x} ${MOTOR.y}`} to={`360 ${MOTOR.x} ${MOTOR.y}`} dur="2.25s" repeatCount="indefinite" />
+          {/* the MODULE's rotor lap tiles DUR exactly (4 laps/loop) */}
+          <animateTransform attributeName="transform" type="rotate" from={`0 ${MOTOR.x} ${MOTOR.y}`} to={`360 ${MOTOR.x} ${MOTOR.y}`} dur={`${ROTOR_LAP_S}s`} repeatCount="indefinite" />
         </g>
         <circle cx={MOTOR.x} cy={MOTOR.y} r={16} fill="none" stroke={ACC} strokeWidth={1.4} opacity={0}>
           <animate attributeName="opacity" values={motorGlow.values} keyTimes={motorGlow.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
@@ -107,7 +104,7 @@ export function RbSeeThinkActLoop({ lang }: AmbientSceneProps) {
         </ALbl>
       </g>
 
-      {/* the signal dot circulating */}
+      {/* the signal dot circulating the MODULE's ring */}
       <circle cx={0} cy={0} r={4.5} fill={GREEN}>
         <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={RING} calcMode="linear" />
       </circle>

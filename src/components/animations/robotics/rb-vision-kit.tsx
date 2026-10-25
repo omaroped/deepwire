@@ -89,19 +89,24 @@ export function sobelEdges(): number[] {
   return raw.map((m) => (max === 0 ? 0 : Math.round((m / max) * 6)));
 }
 
-/* ---------- D13 §5: the detection box is COMPUTED from the image ----------
-   The object's pixel cluster = every cell at a mug level (≥ 3: wall +
-   handle + highlights, the PIX legend above); detectBox() is the
-   axis-aligned bounding box of that cluster in image coordinates.
-   (Thresholding the raw Sobel map instead would also catch the zero-pad
-   border response, so the cluster is segmented from the brightness
-   levels themselves.) Pure + deterministic — the detect step draws
-   THIS rectangle, never a hand-placed one. */
+/* ---------- D13 §5 (Director 09:37 law): the detection box is
+   COMPUTED FROM THE EDGES — the axis-aligned bbox of the strong
+   interior edge cells of sobelEdges() (magnitude ≥ 4 of 6: the mug's
+   contour; the object's flat interior and the background stay below).
+   INTERIOR cells only (1..COLS-2 × 1..ROWS-2): the zero-padded border
+   responds to the image edge itself, not to the object — the standard
+   edge-following guard, documented for the CI law. Pure +
+   deterministic — the detect step draws THIS rectangle, never a
+   hand-placed one. (Audited: at TH 4 the box equals the PIX≥3 cluster
+   bbox — two independent derivations, one rectangle.) */
+export const DETECT_EDGE_TH = 4;
+
 export function detectBox(): { x: number; y: number; w: number; h: number } {
+  const edges = sobelEdges();
   let c0 = PIX_COLS, r0 = PIX_ROWS, c1 = -1, r1 = -1;
-  for (let r = 0; r < PIX_ROWS; r++) {
-    for (let c = 0; c < PIX_COLS; c++) {
-      if (PIX[r * PIX_COLS + c] < 3) continue;
+  for (let r = 1; r < PIX_ROWS - 1; r++) {
+    for (let c = 1; c < PIX_COLS - 1; c++) {
+      if (edges[r * PIX_COLS + c] < DETECT_EDGE_TH) continue;
       if (c < c0) c0 = c;
       if (c > c1) c1 = c;
       if (r < r0) r0 = r;

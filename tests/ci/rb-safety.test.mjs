@@ -48,6 +48,9 @@ import {
   WARN_CROSS_T, STOP_CROSS_T, SLOW_MPS,
 } from "../../src/components/animations/robotics/rb-safety-zones.ts";
 import { M_COBOT_RING_PX, M_COBOT_STOP_X } from "../../src/components/animations/robotics/rb-safety-scene-mobile.tsx";
+import { arDigits } from "../../src/components/animations/robotics/rb-kit/units.ts";
+import { RB_SAFETY_SCENE_LABELS } from "../../src/components/animations/robotics/rb-safety-scene-labels.ts";
+import { RB_SAFETY_LOOP_TEXTS } from "../../src/components/animations/ambient/robotics/rb-safety-loop-texts.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const near = (a, b, eps = 1e-9) => Math.abs(a - b) <= eps;
@@ -227,6 +230,28 @@ ok("the phone robot is the rb-kit ArmGlyph/MobileRobotGlyph (one kit)",
 }
 ok("the desktop scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
   sceneSrc.includes("useNarrowViewport(640)") && sceneSrc.includes("RbSafetyMobileScene"));
+
+/* ============================================================
+   F2. L6 LOCALE DIGITS (ORDERS 10:43): EN renders Latin digits
+   everywhere — the arm's joint badges route through the kit's
+   locale formatter, and no EN label carries U+0660–U+0669.
+   ============================================================ */
+
+strictEq("arDigits('1', 'en') stays Latin", arDigits("1", "en"), "1");
+strictEq("arDigits('2', 'ar') is Arabic-Indic", arDigits("2", "ar"), "\u0662");
+strictEq("arDigits('1') defaults to ar (every existing caller stays truthful)", arDigits("1"), "\u0661");
+{
+  const arm = readFileSync(join(ROOT, "src/components/animations/robotics/rb-kit/ArmGlyph.tsx"), "utf8");
+  ok("the kit arm's joint-number badge forwards its lang to the formatter",
+    arm.includes("arDigits(String(i + 1), lang)"));
+  const noArabicDigits = (s) => ![...s].some((ch) => ch >= "\u0660" && ch <= "\u0669");
+  for (const [name, L] of Object.entries(RB_SAFETY_SCENE_LABELS.en)) {
+    ok(`rb-safety EN label ${name} carries no Arabic-Indic digits`, noArabicDigits(L));
+  }
+  for (const [name, T] of Object.entries(RB_SAFETY_LOOP_TEXTS.en)) {
+    ok(`rb-safety EN loop text ${name} carries no Arabic-Indic digits`, noArabicDigits(T));
+  }
+}
 
 /* ============================================================
    F. FILE BUDGET

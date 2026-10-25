@@ -32,6 +32,13 @@ for (const lang of ["ar", "en"]) {
     const accept = page.locator(".terms-accept");
     if (await accept.isVisible().catch(() => false)) { await accept.click(); await page.waitForTimeout(250); }
     await page.waitForTimeout(1600);
+    /* L6 render-truth check: the EN page carries no Arabic-Indic digits
+       in its SVG text (the arm's joint badges included) */
+    const svgText = await page.evaluate(() =>
+      [...document.querySelectorAll("svg")].map((s) => s.textContent ?? "").join(" "));
+    if (lang === "en" && /[\u0660-\u0669]/.test(svgText)) {
+      failures.push(`${SLUG} s${step} en: Arabic-Indic digits found in the SVG render (L6)`);
+    }
     const file = `${SLUG}-s${step}-${lang}-390-full.png`;
     const path = resolve(OUT, file);
     await page.screenshot({ path });

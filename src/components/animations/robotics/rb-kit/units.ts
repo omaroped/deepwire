@@ -68,7 +68,8 @@ export function rot(p: WorldPt, th: number): WorldPt {
 const AR_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
 
 /** Latin digits → Arabic-Indic (R6: never mix digit systems in one label). */
-export function arDigits(s: string): string {
+export function arDigits(s: string, lang: "ar" | "en" = "ar"): string {
+  if (lang === "en") return s; /* L6 (TEAM §11a): EN renders Latin digits */
   return s.replace(/[0-9]/g, (d) => AR_DIGITS[Number(d)]);
 }
 

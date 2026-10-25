@@ -156,7 +156,7 @@ export function ArmGlyph({
               fill={INK}
               fontFamily="var(--font-mono-latin), monospace"
             >
-              {arDigits(String(i + 1))}
+              {arDigits(String(i + 1), lang)}
             </text>
           </g>
         );

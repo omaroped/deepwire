@@ -249,6 +249,18 @@ ok("the phone robot is the rb-kit MobileRobotGlyph (one kit)",
     scene.includes("RbRosMobileScene"));
 }
 
+/* ORDERS 10:43 (L6, "check rb-ros while you are there"): EN labels
+   carry no Arabic-Indic digits — the printed numbers stay Latin in EN */
+{
+  const noArabicDigits = (s) => ![...s].some((ch) => ch >= "\u0660" && ch <= "\u0669");
+  for (const [name, L] of Object.entries(RB_ROS_SCENE_LABELS.en)) {
+    ok(`rb-ros EN label ${name} carries no Arabic-Indic digits`, noArabicDigits(L));
+  }
+  for (const [name, T] of Object.entries(RB_ROS_LOOP_TEXTS.en)) {
+    ok(`rb-ros EN loop text ${name} carries no Arabic-Indic digits`, noArabicDigits(T));
+  }
+}
+
 /* ORDERS 10:19 fixes 1+2, CI-pinned: the wheel belongs to /driver, the
    TF chain is centred, the tf2 + rate pills ride the tree's span */
 {

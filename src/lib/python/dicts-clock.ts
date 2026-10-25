@@ -1,98 +1,174 @@
 /* ============================================================
-   The Python dict lookup clock (D14-py-c) — the pure, JSX-free
-   schedule of the py-dicts ambient loop. The loop shows ONE
-   real key lookup per cycle (L5): the dict sits complete, a key
-   is asked at the lookup gate, the lookup visits the pairs IN
-   ORDER comparing keys — a miss keeps scanning, the first hit
-   STOPS the scan (a dict never looks past its match) — and the
-   matched pair's value comes back. Then the lookup clears and
-   the dict sits complete again, so the LAST FRAME EQUALS THE
-   FIRST (L4 by construction, not by a crossfade).
+   The Python dict lookup clock (D14-py-e) — the pure, JSX-free
+   schedule AND hash table of the py-dicts ambient loop. THE HASH
+   TRUTH (the Director's 08:42 rejection of the linear-scan
+   story): the loop shows ONE real key lookup per cycle — the
+   dict sits complete, the key is asked at the gate, hash(key) is
+   COMPUTED with a real deterministic integer fold, the hash
+   NAMES the bucket (hash % BUCKET_COUNT), the lookup jumps
+   DIRECTLY to that one slot — one probe, no visiting of the
+   other pairs, no scan — and the pair at that slot answers with
+   its value. Then the lookup clears and the dict sits complete
+   again, so the LAST FRAME EQUALS THE FIRST (L4 by construction).
+
+   The fold is djb2 (D. J. Bernstein's documented hash): h starts
+   at 5381 and every UTF-8 byte b does h = (h × 33 + b) mod 2^32.
+   Why not the FNV-1a the order sketches: over these three drawn
+   keys FNV-1a collides at every small table size (mod 3 through
+   6 some pair shares a slot), and NO collision is drawn — djb2
+   sends the three keys to three DISTINCT slots mod 3, so the
+   drawn table is honest: every key in its real hash slot, one
+   probe. The CI test re-implements the fold from this comment
+   alone and pins the module to it.
 
    The same schedule math is what tests/ci/py-dicts-loop.test.mjs
-   asserts against, re-derived independently there. The dict
-   below is byte-identical to DRAWERS in py-dicts-loop-texts.ts —
-   the law test pins them together. Rhythm constants ride the
-   shared iteration standard (PY_LOOP_DUR, OUTRO_GLIDE_S, FADE_S,
-   PLATEAU_FLOOR_S, plateauS). No stochastic source — same
-   inputs → same numbers, everywhere (the seeded truth).
+   asserts against. The dict below is the stage's dict — the CI
+   law pins it to the texts file's DRAWERS. Rhythm constants ride
+   the shared iteration standard (PY_LOOP_DUR, OUTRO_GLIDE_S,
+   FADE_S, PLATEAU_FLOOR_S, plateauS). No stochastic source —
+   same inputs → same numbers, everywhere (the seeded truth).
 
    Beat schedule, one 24 s cycle:
-     0.0– 2.0  intro      the dict sits complete (the seam state)
-     2.0– 5.8  ask        the asked key stands at the lookup gate
-     5.8– 9.8  compare 0  pair 0: miss (الاسم ≠ المدينة)
-     9.8–13.8  compare 1  pair 1: hit  (المدينة = المدينة) — stop
-    13.8–20.4  answer     the value comes back to the gate
-    20.4–24.0  outro      the lookup clears, the dict is complete
+     0.0– 2.0  intro   the dict sits complete (the seam state)
+     2.0– 5.8  ask     the key stands at the gate; hash computes
+     5.8– 9.0  jump    hash names bucket 1 — ONE direct probe
+     9.0–20.4  answer  the pair at that bucket answers; the value
+                       returns to the gate
+    20.4–24.0  outro   the lookup clears, the dict is complete
    ============================================================ */
 
 import { PY_LOOP_DUR, OUTRO_GLIDE_S, FADE_S, PLATEAU_FLOOR_S, plateauS } from "./iteration";
 
 export interface DictPair {
-  k: string; /* the key — what the lookup compares */
+  k: string; /* the key — what the hash digests and the slot compares */
   v: string; /* the value — what the match returns (display-ready) */
 }
 
 /** the real dict on stage — byte-identical to the texts file's
- *  DRAWERS (same order, same pairs); the CI law test pins them */
+ *  DRAWERS (same pairs, same order); the CI law test pins them */
 export const DICT: DictPair[] = [
   { k: "الاسم", v: '"سارة"' },
   { k: "المدينة", v: '"الرياض"' },
   { k: "العمر", v: "27" },
 ];
 
-/** the asked key's index — a REAL miss then a REAL hit: the scan
- *  compares pair 0 (الاسم ≠ المدينة), then pair 1 (= the match),
- *  and stops there. One hit, no visits past it (early exit). */
+/** the drawn table's slot count — three pairs, three slots */
+export const BUCKET_COUNT = 3;
+
+/** djb2 (documented fold) over the key's UTF-8 bytes:
+ *  h = 5381; h = (h × 33 + byte) mod 2^32. Deterministic — the
+ *  same key → the same integer in the browser, this module and
+ *  the CI test (the seeded truth, no stochastic source). */
+export function hashKey(key: string): number {
+  const bytes = new TextEncoder().encode(key);
+  let h = 5381;
+  for (let i = 0; i < bytes.length; i++) h = (Math.imul(h, 33) + bytes[i]) >>> 0;
+  return h >>> 0;
+}
+
+/** the bucket a key lives in: hash(key) % BUCKET_COUNT */
+export const bucketOf = (key: string): number => hashKey(key) % BUCKET_COUNT;
+
+/** the drawn table: slot i holds the pair whose key hashes to i —
+ *  derived from the REAL hash, never hand-placed. If two of these
+ *  keys ever collided, this throw would force a redesign, since
+ *  no collision probe is drawn (Director 08:42). */
+function buildSlots(): DictPair[] {
+  const slots: Array<DictPair | null> = new Array(BUCKET_COUNT).fill(null);
+  for (const p of DICT) {
+    const b = bucketOf(p.k);
+    if (slots[b]) throw new Error(`hash collision: "${p.k}" and "${slots[b].k}" both land in bucket ${b}`);
+    slots[b] = p;
+  }
+  return slots as DictPair[];
+}
+
+/** the slots in bucket order — the drawn rows, badge i = bucket i */
+export const SLOTS: DictPair[] = buildSlots();
+
+/** the asked key's index in the dict (insertion order) */
 export const ASK_INDEX = 1;
 
-/** the pair the lookup finds — its key was asked, its value comes back */
+/** the pair the lookup finds — its key was asked, its value returns */
 export const FOUND: DictPair = DICT[ASK_INDEX];
 
-/** L6: the dict sits complete before the ask */
+export interface Probe {
+  bucket: number; /* the slot this probe touched */
+  key: string | null; /* the key that slot holds (null = empty) */
+  hit: boolean; /* the slot's key IS the asked key */
+}
+
+/** the REAL lookup as a probe walk: jump straight to
+ *  hash(key) % BUCKET_COUNT, compare THAT slot's key, stop at the
+ *  hit. The step loop is the open-addressing walk a collision
+ *  would need — the drawn keys never take a second step. For
+ *  المدينة this is exactly ONE probe: the hash names bucket 1 and
+ *  bucket 1 holds المدينة — no scan, no in-order comparisons. */
+export function lookupProbes(key: string): Probe[] {
+  const out: Probe[] = [];
+  const start = bucketOf(key);
+  for (let step = 0; step < BUCKET_COUNT; step++) {
+    const b = (start + step) % BUCKET_COUNT;
+    const p: DictPair | null = SLOTS[b] ?? null;
+    const hit = p !== null && p.k === key;
+    out.push({ bucket: b, key: p ? p.k : null, hit });
+    if (hit) break; /* the hit stops everything — one probe */
+  }
+  return out;
+}
+
+/** the cycle's real probe walk — the law pins its length to 1 */
+export const PROBES: Probe[] = lookupProbes(FOUND.k);
+
+/** how many slots the lookup touched: exactly ONE (the hash law) */
+export const PROBE_COUNT = PROBES.length;
+
+/** the one touched bucket — the trace's target, shown at the gate */
+export const TOUCHED_BUCKET = PROBES[0].bucket;
+
+/* ---------- L6: the beat constants (one 24 s clock) ---------- */
+
+/** the dict sits complete before the ask */
 export const INTRO_S = 2;
-/** the asked key stands at the lookup gate before the scan */
+/** the ask: the key stands at the gate while hash(key) computes */
 export const ASK_S = 3.8;
-/** one comparison: the scan visits one pair and compares keys */
-export const CMP_S = 4;
+/** the jump: the hash's one direct probe, gate → bucket */
+export const JUMP_S = 3.2;
 /** the answer holds — the value readout, the cycle's payoff */
-export const ANS_S = 6.6;
+export const ANS_S = 11.4;
 
 export interface Window {
   at: number;
   until: number;
 }
 
-export type Verdict = "miss" | "hit";
-
-export interface CompareStep extends Window {
-  /** the pair being visited */
-  index: number;
-  /** the real key comparison's result at this pair */
-  verdict: Verdict;
-}
-
-/** the real sequential lookup as contiguous visit windows: from
- *  pair 0 to the match, then early exit — no step past the hit. */
-export function compareSteps(): CompareStep[] {
-  const out: CompareStep[] = [];
-  for (let i = 0; i <= ASK_INDEX; i++) {
-    const at = INTRO_S + ASK_S + i * CMP_S;
-    out.push({ index: i, at, until: at + CMP_S, verdict: i === ASK_INDEX ? "hit" : "miss" });
-  }
-  return out;
-}
-
-/** the question stands from the ask until the hit answers it */
+/** the ask: the key stands at the gate while the hash computes */
 export function askWindow(): Window {
-  const steps = compareSteps();
-  return { at: INTRO_S, until: steps[steps.length - 1].until };
+  return { at: INTRO_S, until: INTRO_S + ASK_S };
 }
 
-/** the answer: the matched pair's value comes back AFTER the hit */
+/** the jump: ONE direct probe from the gate to the hashed bucket */
+export function probeWindow(): Window {
+  const ask = askWindow();
+  return { at: ask.until, until: ask.until + JUMP_S };
+}
+
+/** the question stands at the gate from the ask until the probe
+ *  lands (the compute readout stays while its effect travels) */
+export function questionWindow(): Window {
+  return { at: askWindow().at, until: probeWindow().until };
+}
+
+/** the answer: the pair at the touched bucket returns its value */
 export function answerWindow(): Window {
-  const hit = compareSteps()[ASK_INDEX];
-  return { at: hit.until, until: hit.until + ANS_S };
+  const probe = probeWindow();
+  return { at: probe.until, until: probe.until + ANS_S };
+}
+
+/** the lit window: the trace + the touched bucket's ring stay lit
+ *  from the jump through the answer (where the value came from) */
+export function litWindow(): Window {
+  return { at: probeWindow().at, until: answerWindow().until };
 }
 
 /** the outro: the lookup clears and the dict sits complete again —

@@ -366,6 +366,8 @@ Every critical problem the Director fixes gets a rule here, so it does not happe
 
 - **L17 (2026-10-25, path portability):** tests and scripts resolve files with `fileURLToPath(new URL(rel, import.meta.url))`, never `new URL(import.meta.url).pathname` (it keeps `%20`, so it breaks in any checkout path with a space, Omar's included). A test that passes only in the sandbox is not green.
 
+- **L18 (2026-10-25, claims match the commit):** before every push run `git show --stat HEAD`; every file, test and wiring the commit message claims must appear there. A message that claims a test the commit does not contain is rejected as a falsehood, even if the test exists in your sandbox.
+
 ## 12. How the Director reviews
 
 The Director reviews every push and is strict. Expect him to reject work that:

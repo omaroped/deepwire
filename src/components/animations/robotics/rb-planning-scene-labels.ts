@@ -56,6 +56,20 @@ export interface RbPlanningLabels {
   astarChip: string;
   nav2Title: string;
   nav2Body: string;
+  /* 9-d — the phone composition (390×680): the 26.91 px cells drop the
+     per-cell g/h text, so the frontier keeps tints + a legend row and
+     ONE selected cell — labelledCells(k)[0] — reads out in the stacked
+     panel (an amber ring marks it on the map). The f row reuses
+     ghLegend as its label. */
+  /** the frontier panel's selected-cell title */
+  mCellTitle: string;
+  /** the g / h rows — g/h/f stay Latin (R6); values pass fmtCount */
+  mRowG: string;
+  mRowH: string;
+  /* step 4 — the trip panel: values via kit fmtLen (metres) */
+  mTripTitle: string;
+  mTotal: string;
+  mRemaining: string;
 }
 
 export const RB_PLANNING_SCENE_LABELS: Record<"ar" | "en", RbPlanningLabels> = {
@@ -89,6 +103,12 @@ export const RB_PLANNING_SCENE_LABELS: Record<"ar" | "en", RbPlanningLabels> = {
     astarChip: "A*: {n} خطوة",
     nav2Title: "في الواقع",
     nav2Body: "مخطِّط nav2 العامّ في ROS 2 يشغّل A* أو Dijkstra على خريطة التكلفة قبل أول حركة",
+    mCellTitle: "الخلية الحالية",
+    mRowG: "g — الطريق المقطوع",
+    mRowH: "h — التقدير إلى الهدف",
+    mTripTitle: "رحلة الروبوت",
+    mTotal: "طول المسار",
+    mRemaining: "المتبقي حتى الهدف",
   },
   en: {
     lang: "en",
@@ -120,5 +140,11 @@ export const RB_PLANNING_SCENE_LABELS: Record<"ar" | "en", RbPlanningLabels> = {
     astarChip: "A*: {n} steps",
     nav2Title: "in real life",
     nav2Body: "nav2's global planner in ROS 2 runs A* or Dijkstra on the costmap before the first move",
+    mCellTitle: "current cell",
+    mRowG: "g — cost so far",
+    mRowH: "h — estimate to goal",
+    mTripTitle: "the robot's trip",
+    mTotal: "path length",
+    mRemaining: "remaining to goal",
   },
 };

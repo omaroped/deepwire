@@ -185,5 +185,13 @@ export const rbPlanning: BilingualConcept = {
   "loop": {
     "ar": "A* تغمر الشبكة من خلية البداية وتوسّع حدودها حتى الهدف، فيضيء المسار على شكل S عبر الفتحتين، ويسيره الروبوت خليةً خلية، ثم تُصفّر الخريطة وتعيش الدورة من جديد إلى الأبد",
     "en": "A* floods the grid from the start cell and expands its frontier until the goal, the S path lights through the two gaps, the robot traces it cell by cell, then the grid resets and the cycle lives again"
-  }
+  },
+  "motionIdeas": [
+    {
+      "id": "astar-cycle",
+      "ar": "الحدود الخضراء تغمر الشبكة من البداية والمفتوحة كهرمانية حتى تُغلق خلية الهدف، فيضيء مسار S بنفسجي ويسيره الروبوت خليةً خلية بينما يصطدم الخط الجشع بجدار B، ثم تُصفّر الشبكة وتعيش الدورة",
+      "en": "the green frontier floods the grid from the start with amber open cells until the goal closes, the S path lights violet and the robot drives it cell by cell while the greedy line slams wall B, then the grid resets and the cycle lives again",
+      "steps": []
+    }
+  ]
 };

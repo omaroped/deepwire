@@ -61,6 +61,8 @@ import {
 } from "./rb-planning-scene-parts";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { MStepMap, MStepExpand, MStepPath, MStepDrive, MStepGreedy } from "./rb-planning-scene-mobile";
 
 /* ---------- the ONE shared run (memoized inside the scenario) ---------- */
 
@@ -96,6 +98,24 @@ function drawnPath(upto: number, frac: number): WorldPt[] {
 
 export function RbPlanningScene({ step, stepT = 0, labels }: GuidedSceneProps<RbPlanningLabels>) {
   const L = labels;
+  /* 9-d (D18): at phone widths the desktop's 51 px cells fell to ~24 px and
+     every g/h label dropped under the 12 px law. The mobile composition is
+     authored AT the phone width (390×680 stacked — the rb-ik D4l /
+     rb-localization 6-d pattern). The hook is SSR-safe: the first client
+     render matches the server's desktop tree. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <Scene title={L.title} dwg="DWG RBT-11 · PLANNING" accentVar={ACC} w={390} h={680}>
+        <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
+        {step === 0 ? <MStepMap labels={L} /> : null}
+        {step === 1 ? <MStepExpand labels={L} stepT={stepT} /> : null}
+        {step === 2 ? <MStepPath labels={L} stepT={stepT} /> : null}
+        {step === 3 ? <MStepDrive labels={L} stepT={stepT} /> : null}
+        {step === 4 ? <MStepGreedy labels={L} stepT={stepT} /> : null}
+      </Scene>
+    );
+  }
   const hints = [L.s1Hint, L.s2Hint, L.s3Hint, L.s4Hint, L.s5Hint];
   return (
     <Scene title={L.title} dwg="DWG RBT-11 · PLANNING" accentVar={ACC}>

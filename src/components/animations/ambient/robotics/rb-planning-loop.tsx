@@ -1,127 +1,212 @@
 "use client";
 
 /* ============================================================
-   Rb-planning ambient loop (480×270, pure SMIL, 12s)
-   The wave → trace → smooth breath, tiled on the 12s clock:
-   flood 0–0.45 (rings appear in six group waves from the goal),
-   trace 0.45–0.7 (path cells light, the rover reads downhill),
-   smooth+drive 0.7–0.95 (the spline overtakes the blocky path),
-   reset fade 0.94–0.97. Ring groups come from an explicit
-   precomputed table — no runtime search anywhere.
+   Rb-planning ambient loop (480×270, pure SMIL, 24 s — §6 L6)
+   The REAL A* search, forever (§5 rb-planning). Every mover reads
+   rb-planning-loop-samples.ts — GENERATED from buildAstarRun() +
+   buildGreedyRun() (the same pure modules the guided scene and the
+   CI law run) through the kit's fitView map. Nothing here is hand-
+   animated and the React kit is NOT used: loops are hand-drawn SMIL
+   only. ONE clock: every element carries dur="24s" · begin at
+   document time 0 · repeatCount="indefinite" — no secondary clocks.
+
+   ONE cycle = 24 s (L6, stated):
+     EXPAND 0–9 s   the frontier floods the grid — 53 closes span
+                     the phase linearly (closeT = 9·k/53, the goal
+                     closes exactly at 9.00 s); a cell's amber OPEN
+                     tint appears at its first open event and
+                     switches to the green CLOSED tint at its close
+                     (discrete tints, one <animate> per layer).
+     PATH 9–12 s    the 25 path cells light violet in order while
+                     the polyline draws (dashoffset 1→0, linear).
+     DRIVE 12–20 s  the robot walks the path cell centres at
+                     1.5 m/s (translate linear); the greedy dashed
+                     line slams wall B — danger flash + X on (3,5)
+                     at 12.5 s, the contrast beat.
+     RESET 20–24 s  the LIT world fades out over 400 ms (the L4
+                     crossfade allowance), every tint layer snaps
+                     dim inside the hidden window, the robot hands
+                     back to its start pose and fades in there.
+
+   Laws (§6): L1 one idea per cycle — flood → path → drive → reset,
+   the cause→effect of planning vs the greedy foil. L2 the grid
+   spans 307.5 px of the 480 stage (64 %, ≥ 55 %; the §5-prescribed
+   fitView bounds). L3 ONE centred caption slot, one caption per
+   phase, each holding ≥ 2.5 s at FULL contrast after Timed's 3 %
+   fades (measured at generation). L4 the last frame EQUALS the
+   first — every emitted string has values[0] == values[last], the
+   robot's t=24 pose == its t=0 pose == the start cell centre
+   (asserted at generation); the two 400 ms masks below (OP_LIT/
+   OP_ROB literals — keep in sync with rb-planning-loop-samples.ts)
+   fade over coincident pixels. L5 the loop runs the real A* via
+   the generator. L6 period 24 s stated here; prefers-reduced-
+   motion is the Amb wrapper's hold — the SMIL clock pauses, we do
+   not fight it.
+
+   The D4 nested-child fix: the robot's heading rotate lives on a
+   CHILD <g> inside the translated one — an animateTransform
+   REPLACES its target's transform, so the pivot IS the robot's
+   centre. The translate g also carries the static START_POSE
+   transform as the no-SMIL fallback pose.
    ============================================================ */
 
 import React from "react";
 export { RB_PLANNING_LOOP_LABELS } from "./rb-planning-loop-texts";
-import { Amb, ALbl, Timed, PhaseDot, GlowNode } from "../shared";
+import { Amb, ALbl, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { RB_PLANNING_LOOP_TEXTS, RB_PLANNING_LOOP_LABELS } from "./rb-planning-loop-texts";
+import { RB_PLANNING_LOOP_TEXTS } from "./rb-planning-loop-texts";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import {
+  DUR, BOARD, GRID_D, BLOCKED_S, LAYERS,
+  PATH_D, GREEDY,
+  R_T, R_T_KT, R_ROT, R_ROT_KT, START_POSE, START_DOT, GOAL_DOT,
+  CH_W, CH_H,
+  CAP_FLOOD, CAP_PATH, CAP_DRIVE, CAP_RESET,
+} from "./rb-planning-loop-samples";
 
-const DUR = 12;
 const ACC = "var(--mod-robotics)";
-const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
+const GREEN = "var(--net-green)";
 const VIOLET = "var(--net-violet)";
+const DANGER = "var(--danger)";
 
-/* ---------- mini grid: 8×5 cells, 34×26 ---------- */
-const GX = 104;
-const GY = 78;
-const CW = 34;
-const CH = 26;
-const COLS = 8;
-const ROWS = 5;
-const GOAL: [number, number] = [7, 0];
-const START: [number, number] = [0, 4];
+type Layer = (typeof LAYERS)[number];
+const TINT: Record<Layer["role"], string> = { amber: AMBER, green: GREEN, violet: VIOLET };
 
-/* BFS ring numbers from the goal, row-major, -1 = blocked */
-const RINGS: number[] = [
-  7, 6, 5, 4, 3, 2, 1, 0,
-  8, 7, 6, -1, 4, 3, 2, 1,
-  9, 8, 7, -1, 5, 4, 3, 2,
-  10, 9, 8, 7, 6, -1, 4, 3,
-  11, 10, 9, 8, 7, 6, 5, 4,
-];
+/* ONE discrete opacity <animate> per tint layer — the strings are
+   GENERATED (values[0] == values[last] == 0, keyTimes span [0,1]). */
+function TintRect({ layer }: { layer: Layer }) {
+  return (
+    <rect x={layer.x} y={layer.y} width={layer.w} height={layer.h} rx={2.5} fill={TINT[layer.role]} opacity={0}>
+      <animate attributeName="opacity" values={layer.op} keyTimes={layer.kt} dur={`${DUR}s`} repeatCount="indefinite" calcMode="discrete" />
+    </rect>
+  );
+}
 
-/* the downhill chain (checked against RINGS: strict descent) */
-const PATH: Array<[number, number]> = [
-  [0, 4], [0, 3], [0, 2], [0, 1], [1, 1], [2, 1], [2, 0],
-  [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
-];
-
-const cc = (c: number, r: number): [number, number] => [GX + c * CW + CW / 2, GY + r * CH + CH / 2];
-const PATH_D = `M ${PATH.map(([c, r]) => cc(c, r).join(" ")).join(" L ")}`;
-const SPLINE_D = "M 121 195 C 117 160 112 130 138 117 L 172 117 C 182 117 180 91 189 91 L 344 91";
-/* the rover rides the spline in the smooth window */
-const DRIVE = "M 121 195 C 117 160 112 130 138 117 L 172 117 C 182 117 180 91 189 91 L 344 91";
+/* the simplified top-down robot glyph (kit style, hand-drawn): the
+   metre-true 0.40 × 0.30 m chassis, two dark drive-wheel bars, ONE
+   heading notch at the front (+x local). Shapes only — the texts
+   law holds here. */
+function RobotGlyph() {
+  const hw = CH_W / 2;
+  const hh = CH_H / 2;
+  return (
+    <>
+      <rect x={-CH_W * 0.18} y={-hh - 1.4} width={CH_W * 0.36} height={3.2} rx={1.4} fill="var(--ink)" opacity={0.9} />
+      <rect x={-CH_W * 0.18} y={hh - 1.8} width={CH_W * 0.36} height={3.2} rx={1.4} fill="var(--ink)" opacity={0.9} />
+      <rect x={-hw} y={-hh} width={CH_W} height={CH_H} rx={2} fill={ACC} stroke="var(--ink)" strokeWidth={1.4} opacity={0.95} />
+      <polygon points={`${hw + 4.6},0 ${hw - 1.5},-3 ${hw - 1.5},3`} fill="var(--net-green)" stroke="var(--ink)" strokeWidth={0.8} />
+    </>
+  );
+}
 
 export function RbPlanningLoop({ lang }: AmbientSceneProps) {
   const L = RB_PLANNING_LOOP_TEXTS[lang ?? "ar"];
-  /* flood wave groups: rings 0-1, 2-3, 4-5, 6-7, 8-9, 10-11 */
-  const waveGroups: Array<Array<[number, number]>> = [[], [], [], [], [], []];
-  RINGS.forEach((ring, idx) => {
-    if (ring >= 0) waveGroups[Math.floor(ring / 2)][idx % COLS] = waveGroups[Math.floor(ring / 2)][Math.floor(idx / COLS)] || [];
-    /* index math below builds cells directly instead */
-  });
-  /* build cells per group explicitly (deterministic) */
-  const cells: Array<{ c: number; r: number; g: number }> = [];
-  RINGS.forEach((ring, idx) => {
-    if (ring >= 0) cells.push({ c: idx % COLS, r: Math.floor(idx / COLS), g: Math.floor(ring / 2) });
-  });
-  const [gcx, gcy] = cc(...GOAL);
+  /* D4l: at 390 the 480-wide stage renders ≈ 340 px, so 12 u captions
+     land near 8 px — under the law. Below 520 px viewport the caption
+     sizes scale by 1.42 so they RENDER ≥ 12 px; the centred slot
+     still fits. */
+  const small = useNarrowViewport(520);
+  const fs = (u: number) => (small ? u * 1.42 : u);
   return (
     <Amb title={L.ariaTitle}>
-      {/* the whole board fades for the reset seam */}
-      <Timed start={0} end={0.97} dur={DUR}>
-        <g>
-          <rect x={GX} y={GY} width={COLS * CW} height={ROWS * CH} rx={6} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} />
-          {/* obstacles */}
-          {RINGS.map((ring, idx) =>
-            ring < 0 ? (
-              <rect key={`o${idx}`} x={GX + (idx % COLS) * CW + 2} y={GY + Math.floor(idx / COLS) * CH + 2} width={CW - 4} height={CH - 4} rx={3} fill={AMBER} opacity={0.32} />
-            ) : null
-          )}
-          {/* the flood: six group windows from the goal outward */}
-          {cells.map(({ c, r, g }) => (
-            <Timed key={`w${c}-${r}`} start={0.02 + g * 0.06} end={0.92} dur={DUR}>
-              <rect x={GX + c * CW + 2} y={GY + r * CH + 2} width={CW - 4} height={CH - 4} rx={3} fill={GREEN} opacity={0.2} />
-            </Timed>
+      {/* the static first-frame truth: board, hairline grid, walls,
+          start/goal dots — identical at t=0 and t=24 (L4) */}
+      <rect x={BOARD.x} y={BOARD.y} width={BOARD.w} height={BOARD.h} rx={6} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} />
+      <path d={GRID_D} fill="none" stroke="var(--hairline)" strokeWidth={1} opacity={0.55} />
+      {BLOCKED_S.map((b, i) => (
+        <rect key={`b${i}`} x={b.x} y={b.y} width={b.w} height={b.h} rx={3} fill="var(--ink)" opacity={0.24} />
+      ))}
+      <circle cx={GOAL_DOT.x} cy={GOAL_DOT.y} r={3.2} fill={VIOLET} />
+      <circle cx={START_DOT.x} cy={START_DOT.y} r={3.2} fill={ACC} />
+
+      {/* the LIT world — frontier + path + greedy foil. OP_LIT mask
+          (keep in sync with samples): fades out 400 ms at 20 s, back
+          in 400 ms at 23.6→24 s over coincident pixels (everything
+          inside is dim at both ends — L4). */}
+      <g>
+        <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.83333;0.85;0.98333;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
+
+        {/* the frontier flood: amber open tints → green closed tints,
+            each at its real event time from buildAstarRun().events */}
+        <g data-motion-map="frontier:astar-cycle">
+          {LAYERS.filter((l) => l.role !== "violet").map((l) => (
+            <TintRect key={`f${l.role}-${l.x}-${l.y}`} layer={l} />
           ))}
-          {/* the trace: path cells light against the current */}
-          {PATH.map(([c, r], i) => (
-            <Timed key={`p${i}`} start={0.45 + i * 0.012} end={0.9} dur={DUR}>
-              <rect x={GX + c * CW + 2} y={GY + r * CH + 2} width={CW - 4} height={CH - 4} rx={3} fill={GREEN} opacity={0.4} />
-            </Timed>
-          ))}
-          {/* the blocky path, then the smoothing curve over it */}
-          <Timed start={0.46} end={0.72} dur={DUR}>
-            <path d={PATH_D} fill="none" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="4 4" />
-          </Timed>
-          <Timed start={0.7} end={0.95} dur={DUR}>
-            <path d={SPLINE_D} fill="none" stroke={GREEN} strokeWidth={2.4} strokeLinecap="round" />
-          </Timed>
-          <circle cx={gcx} cy={gcy} r={3.5} fill={VIOLET} />
-          <circle cx={cc(...START)[0]} cy={cc(...START)[1]} r={3.5} fill={ACC} />
         </g>
-      </Timed>
-      <GlowNode x={gcx} y={gcy} r={4} color={VIOLET} dur={3} />
 
-      {/* the rover: reads the blocky chain, then drives the spline */}
-      <PhaseDot path={PATH_D} start={0.5} travel={0.16} dur={DUR} color={ACC} r={3.6} trail={true} />
-      <PhaseDot path={DRIVE} start={0.73} travel={0.17} dur={DUR} color={GREEN} r={3.6} trail={true} />
+        {/* the path: violet cells light in order + the polyline draws
+            (dasharray 1 1 on pathLength 1, span 2 = one dash period) */}
+        <g data-motion-map="path-cells:astar-cycle">
+          {LAYERS.filter((l) => l.role === "violet").map((l) => (
+            <TintRect key={`p${l.x}-${l.y}`} layer={l} />
+          ))}
+          <path d={PATH_D} pathLength={1} fill="none" stroke={VIOLET} strokeWidth={3} strokeDasharray="1 1" opacity={0.9}>
+            {/* draw-on 9→12 s, then hidden again inside the LIT mask's
+                opacity-0 window (DRAW_V/DRAW_KT in rb-planning-loop-
+                samples.ts — keep in sync; scan-smil verifies the dash
+                span 2 against the dash period 1+1 statically) */}
+            <animate attributeName="stroke-dashoffset" values="1;1;0;0;-1;-1" keyTimes="0;0.375;0.5;0.86;0.87;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
+          </path>
+        </g>
 
-      {/* one caption slot, three alternating phases */}
-      <Timed start={0.06} end={0.42} dur={DUR}>
-        <ALbl x={240} y={248} size={12} fill={GREEN}>
-          {L.flood}
+        {/* the greedy foil: the dashed straight line darts out at
+            12.2 s and slams wall B at 12.5 s (discrete windows —
+            keep in sync with samples GREEDY inT/hitT/flashOffT) */}
+        <g>
+          <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.5083;0.87;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="discrete" />
+          <line x1={GREEDY.x1} y1={GREEDY.y1} x2={GREEDY.x2} y2={GREEDY.y2} stroke={DANGER} strokeWidth={2} strokeDasharray="5 4" opacity={0.85} />
+        </g>
+        <g>
+          <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.5208;0.87;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="discrete" />
+          <line x1={GREEDY.hit.x + 5} y1={GREEDY.hit.y + 5} x2={GREEDY.hit.x + GREEDY.hit.w - 5} y2={GREEDY.hit.y + GREEDY.hit.h - 5} stroke={DANGER} strokeWidth={2.4} strokeLinecap="round" />
+          <line x1={GREEDY.hit.x + GREEDY.hit.w - 5} y1={GREEDY.hit.y + 5} x2={GREEDY.hit.x + 5} y2={GREEDY.hit.y + GREEDY.hit.h - 5} stroke={DANGER} strokeWidth={2.4} strokeLinecap="round" />
+        </g>
+        {/* the brief danger flash on the hit cell: 12.5→13.0 s */}
+        <rect x={GREEDY.hit.x} y={GREEDY.hit.y} width={GREEDY.hit.w} height={GREEDY.hit.h} rx={2.5} fill={DANGER} opacity={0}>
+          <animate attributeName="opacity" values="0;0.45;0;0" keyTimes="0;0.5208;0.5417;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="discrete" />
+        </rect>
+      </g>
+
+      {/* the robot — translate (outer g, linear, 25 cell-boundary
+          keyTimes) > rotate (child g, the D4 pivot fix) > glyph.
+          OP_ROB mask (keep in sync with samples): fades out with the
+          grid at 20 s, hands back to the start pose hidden, fades in
+          at the start 20.9→21.3 s — the wrap pose IS the first pose. */}
+      <g data-motion-map="robot:astar-cycle">
+        <animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.83333;0.85;0.87083;0.8875;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
+        <g transform={`translate(${START_POSE.x} ${START_POSE.y})`}>
+          <animateTransform attributeName="transform" type="translate" values={R_T} keyTimes={R_T_KT} dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
+          <g>
+            <animateTransform attributeName="transform" type="rotate" values={R_ROT} keyTimes={R_ROT_KT} dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
+            <RobotGlyph />
+          </g>
+        </g>
+      </g>
+
+      {/* one caption per phase, ONE centred slot (L3: each window
+          holds ≥ 2.5 s at full contrast after Timed's 3 % fades —
+          measured at generation). Safe area: centred at x = 240,
+          y = 252 — below the grid's south edge (y ≈ 237.5), above
+          the stage floor, clear of the floating corner buttons. */}
+      <Timed start={CAP_FLOOD[0]} end={CAP_FLOOD[1]} dur={DUR}>
+        <ALbl x={240} y={252} size={fs(12)} fill={GREEN}>
+          {L.capFlood}
         </ALbl>
       </Timed>
-      <Timed start={0.47} end={0.68} dur={DUR}>
-        <ALbl x={240} y={248} size={12} fill={ACC}>
-          {L.trace}
+      <Timed start={CAP_PATH[0]} end={CAP_PATH[1]} dur={DUR}>
+        <ALbl x={240} y={252} size={fs(12)} fill={VIOLET}>
+          {L.capPath}
         </ALbl>
       </Timed>
-      <Timed start={0.73} end={0.94} dur={DUR}>
-        <ALbl x={240} y={248} size={12} fill={GREEN}>
-          {L.smooth}
+      <Timed start={CAP_DRIVE[0]} end={CAP_DRIVE[1]} dur={DUR}>
+        <ALbl x={240} y={252} size={fs(12)} fill={ACC}>
+          {L.capDrive}
+        </ALbl>
+      </Timed>
+      <Timed start={CAP_RESET[0]} end={CAP_RESET[1]} dur={DUR}>
+        <ALbl x={240} y={252} size={fs(12)} fill="var(--ink-2)">
+          {L.capReset}
         </ALbl>
       </Timed>
     </Amb>

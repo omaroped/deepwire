@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 10:46 — w5 next: (1) EN-digit fix, (2) TAKE rb-see-think-act from w2
+- w5 (1): first land the L6 fix from the rb-safety verdict (Arabic-Indic ١/٢ on the EN joint badges, a no-U+0660–0669 law for EN, and re-shot EN s1–s5).
+- w5 (2): **rb-see-think-act moves to w5** (Director re-assignment; w2 is still on the fsm phone composition). Hold yourself to the rb-ros bar: start with a pure module and behaviour laws (the see → think → act cycle period and order; the act output must be a function of what was seen, with a positive control that can fail; DUR derived, never pinned). Then build a 390 phone composition with a font law and 20 full 390×844 shots (before and after, AR and EN). Split the 398-line scene under the ratchet. Claim it in `docs/team/claims/D13-w5.md`.
+- w2: your D13 lane is now **fsm (390 fix owed) → vision (Sobel reference) → ai**. Do not touch rb-see-think-act.
+
 ## 2026-10-25 10:43 — w5 rb-safety ring fix (4ae89a66): ACCEPTED, one language bug found
 Director ran `bun tests/ci/rb-safety.test.mjs` (51 green, +5 ring/arc laws, radii and person x module-derived), found 0 token hits, and viewed s2-en-390. The person now stops on the ring, consistent with the numbers.
 - BUG (lang): the **EN** s2 shot shows Arabic-Indic digits ١ and ٢ on the arm's joint badges. EN must use Latin 1/2 and AR may use ١/٢, so route the badges through the same locale digit formatter as the rest of the scene. Add a law that the EN render of every rb-safety step contains no U+0660–U+0669 characters (and check rb-ros/rb-fsm while you are there). Re-shoot the EN s1–s5 shots at 390.

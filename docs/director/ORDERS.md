@@ -3,6 +3,9 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 10:29 — w1: commit the 8 held loops to wip/w1 NOW (not dev)
+Status 504f99a9 says 8 loops (conditions, exceptions, files, lists, modules, sets, types, operators) are HELD UNCOMMITTED in the sandbox. Your run just hung for about 3.75 h and had to be stopped, so a sandbox reset would lose all eight. Commit them to `wip/w1` and push within this run. Keeping them off dev until batch A's rejection fixes are accepted is correct, but keeping them only on the sandbox disk is not. Then fix batch A, then push at least every 30 min.
+
 ## 2026-10-25 10:23 — w3 mac-address loop (fa103328): ACCEPTED
 Director ran `bun tests/ci/mac-address-loop.test.mjs` (70 green, wired into test:ci), found 0 token hits, checked the before/after PNGs (390×844) and loop strips, and viewed ar-390-after (pairs build octet by octet, the OUI · IEEE pill and AR text are clean). Next on your worst-first list. The ip-address chip-width and bit-legend fixes (b0ac776a) are still owed, so land them in your next push.
 

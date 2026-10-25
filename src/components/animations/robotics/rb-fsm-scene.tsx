@@ -9,6 +9,12 @@
    pills + arrows stay the screen-space diagram they always
    were, and every rover placement is a metre pose through
    that view (D13 swap: the retired 44 px box rover is gone).
+   The metre world + the machine live in src/lib/fsm/fsm.ts —
+   corridor, obstacle, detour, freeze, the mission/ride pose
+   functions and the STATES + TRANSITIONS table. This scene
+   draws ONLY from those exports (the slam pattern: the
+   drawing cannot disagree with the laws); pixels (the strip,
+   pills, arrows, hop routes) stay composition.
    1. moods — five state pills pop in (none active); rounded
       orthogonal transition arrows + the entry arrow into idle
    2. mission — idle glows, the "mission start" chip rides the
@@ -31,7 +37,12 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Aura, Cross } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RbFsmLabels } from "./rb-fsm-scene-labels";
-import { MobileRobotGlyph, fitView, makeView, type MobileRobotPose, type View } from "./rb-kit";
+import { MobileRobotGlyph, fitView, makeView, type View } from "./rb-kit";
+import {
+  BOUNDS, DETOUR, FREEZE, LOOP_SEQUENCE, OBS, ROUTE_LEN,
+  missionPose, ridePose,
+  type FsmEvent, type FsmState,
+} from "@/lib/fsm/fsm";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -46,27 +57,16 @@ const INK3 = "var(--ink-3)";
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const rad = (a: number) => (a * Math.PI) / 180;
 
-/* ---------- D13: the metre corridor + the ONE derived view ----------
-   The rover's world in metres (y-up): an 8 m patrol corridor along
-   y = 0, one 0.5 × 0.30 m obstacle box sitting on it (a fact of the
-   world from the event step on — the box is drawn in the react step,
-   and from that step on the rover never overlaps it: the freeze
-   stops 0.10 m short of the box, and the 0.6 m detour clears the
-   box top by the chassis half-width + 0.15 m). ONE view, derived
-   ONCE with fitView over the world bounds (+0.2 m margin) fitted
-   into the corridor strip of the stage — the strip that keeps the
-   route line on the spot where the retired pixel rover drove
-   (y 452, world x 0..8 → 120..840) at the corridor scale (90 px/m;
-   the 0.40 m chassis draws 36 px vs the retired 44 px box). Scale
-   and origin come from fitView; only the strip's place is
-   composition (the slam parts pattern: AREA band + fitView). */
-const ROUTE_LEN = 8;
-const HALF_W = 0.15;
-const OBS = { x0: 4.0, x1: 4.5, h: 0.3 } as const;
-const DETOUR_Y = OBS.h + HALF_W + HALF_W; /* 0.6 m — clears the box by 0.15 m */
-const DETOUR: Array<[number, number]> = [[2.9, 0], [3.2, DETOUR_Y], [4.8, DETOUR_Y], [5.1, 0]];
-const MARGIN = 0.2;
-const BOUNDS = { minX: -MARGIN, minY: -MARGIN, maxX: ROUTE_LEN + MARGIN, maxY: DETOUR_Y + MARGIN };
+/* ---------- D13: the ONE derived view over the module's metres ----------
+   The corridor world (8 m route, the 0.5 × 0.30 m box, the 0.6 m
+   detour, the 0.10 m-short freeze) is the MODULE's BOUNDS + poses.
+   ONE view, derived ONCE with fitView over BOUNDS fitted into the
+   corridor strip of the stage — the strip that keeps the route
+   line on the spot where the retired pixel rover drove (y 452,
+   world x 0..8 → 120..840) at the corridor scale (90 px/m; the
+   0.40 m chassis draws 36 px vs the retired 44 px box). Scale and
+   origin come from fitView; only the strip's place is composition
+   (the slam parts pattern: AREA band + fitView). */
 const BAND_Y = 356; /* the corridor strip: y 356..494 of the stage */
 const BAND_H = 138; /* the world's 1.0 m height + the 24 px fit pad on both sides */
 const _fit = fitView(BOUNDS, 960, BAND_H, 24);
@@ -96,50 +96,9 @@ function routeAt(route: Array<[number, number]>, u: number): [number, number] {
   return [route[i][0] + f * (route[i + 1][0] - route[i][0]), route[i][1] + f * (route[i + 1][1] - route[i][1])];
 }
 
-/* ---------- the rover's metre poses (every frame a pure function
-   of stepT — the same role poseAlongPath plays in the slam scene) ---------- */
-
-/* step 2 (mission): drive the corridor east with a 5 cm suspension
-   bob — screen 147→705, where the retired rover patrolled */
-const MISSION_X0 = 0.3;
-const MISSION_X1 = 6.5;
-const BOB_M = 0.05;
-function missionPose(stepT: number): MobileRobotPose {
-  const t = clamp01(stepT);
-  return {
-    x: MISSION_X0 + t * (MISSION_X1 - MISSION_X0),
-    y: BOB_M * Math.abs(Math.sin(t * Math.PI * 4)),
-    th: 0,
-  };
-}
-
-/* step 3 (event): frozen on the route, 0.10 m short of the box
-   (screen 453 — the retired rover froze at 458) */
-const FREEZE: MobileRobotPose = { x: 3.7, y: 0, th: 0 };
-
-/* step 4 (react): the detour ride. The old wall-clock keyframes
-   (delay 0.2 s, ride 3.2 s, times [0, .12, .3, .55, .7, .85] in the
-   12 s react step) become stepT fractions; the waypoints are the
-   metre detour — hold where it froze, climb, cross above the box,
-   rejoin, roll east. Headings snap at waypoints (in-place turns,
-   the slam-loop pattern). */
-const RIDE_START = 0.2 / 12;
-const RIDE_SPAN = 3.2 / 12;
-const RIDE_TIMES = [0, 0.12, 0.3, 0.55, 0.7, 0.85];
-/* hold at the freeze point, climb, cross above the box, rejoin, roll east */
-const RIDE_WAYPOINTS: Array<[number, number]> = [DETOUR[0], DETOUR[0], DETOUR[1], DETOUR[2], DETOUR[3], [5.9, 0]];
-function ridePose(stepT: number): { pose: MobileRobotPose; op: number } {
-  const u = clamp01((stepT - RIDE_START) / RIDE_SPAN);
-  let i = 0;
-  while (i < RIDE_TIMES.length - 2 && u >= RIDE_TIMES[i + 1]) i++;
-  const f = clamp01((u - RIDE_TIMES[i]) / (RIDE_TIMES[i + 1] - RIDE_TIMES[i]));
-  const [x0, y0] = RIDE_WAYPOINTS[i];
-  const [x1, y1] = RIDE_WAYPOINTS[i + 1];
-  return {
-    pose: { x: x0 + f * (x1 - x0), y: y0 + f * (y1 - y0), th: Math.atan2(y1 - y0, x1 - x0) },
-    op: clamp01((stepT - RIDE_START) / (0.3 / 12)),
-  };
-}
+/* ---------- the rover's metre poses come from the module
+   (missionPose / ridePose / FREEZE — every frame a pure function
+   of stepT, the same role poseAlongPath plays in the slam scene) ---------- */
 
 export function RbFsmScene({ step, stepT = 0, labels }: GuidedSceneProps<RbFsmLabels>) {
   const L = labels;
@@ -178,7 +137,8 @@ function StatePills({ labels: L, pop = true }: { labels: RbFsmLabels; pop?: bool
   );
 }
 
-/* the six transition arrows (rounded orthogonal routes) + entry arrow */
+/* the six transition arrows (rounded orthogonal routes) + entry arrow —
+   one per module TRANSITIONS entry, in table order */
 function MapArrows() {
   return (
     <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.7 }}>
@@ -363,25 +323,29 @@ function StepReact({ labels: L, stepT = 0 }: { labels: RbFsmLabels; stepT?: numb
 
 /* ---------- Step 5: the map runs itself ---------- */
 
-const HOPS: Array<{ src: keyof typeof POS; dst: keyof typeof POS; route: Array<[number, number]>; ev: 0 | 1 | 2 | 3 | 4 | 5 }> = [
-  { src: "idle", dst: "patrol", route: [[200, 264], [320, 226], [432, 198]], ev: 0 },
-  { src: "patrol", dst: "obstacle", route: [[540, 170], [700, 170], [788, 246]], ev: 1 },
-  { src: "obstacle", dst: "avoid", route: [[790, 340], [790, 386], [738, 405]], ev: 2 },
-  { src: "avoid", dst: "resume", route: [[588, 405], [480, 405], [376, 405]], ev: 3 },
-  { src: "resume", dst: "patrol", route: [[320, 372], [320, 338], [430, 338], [514, 300], [514, 210]], ev: 4 },
-  { src: "patrol", dst: "idle", route: [[436, 206], [320, 242], [210, 284]], ev: 5 },
-];
+/* the loop beat runs the MODULE's transition table in order
+   (LOOP_SEQUENCE — the drawn hop cannot disagree with the laws);
+   the chip rides each hop's screen route (screen furniture here) */
+const HOP_ROUTE: Record<FsmEvent, Array<[number, number]>> = {
+  start: [[200, 264], [320, 226], [432, 198]],
+  see: [[540, 170], [700, 170], [788, 246]],
+  avoidCmd: [[790, 340], [790, 386], [738, 405]],
+  clear: [[588, 405], [480, 405], [376, 405]],
+  resume: [[320, 372], [320, 338], [430, 338], [514, 300], [514, 210]],
+  done: [[436, 206], [320, 242], [210, 284]],
+};
+const HOPS = LOOP_SEQUENCE.map((h) => ({ ...h, route: HOP_ROUTE[h.event] }));
 
 function StepLoop({ labels: L, stepT }: { labels: RbFsmLabels; stepT: number }) {
   const t = clamp01(stepT);
   const k = Math.min(5, Math.floor(t * 6));
   const u = clamp01(t * 6 - k);
   const hop = HOPS[k];
-  const glowKey: keyof typeof POS = u < 0.5 ? hop.src : hop.dst;
+  const glowKey: FsmState = u < 0.5 ? hop.from : hop.to;
   const chipPos = routeAt(hop.route, u);
   const chipOp = clamp01(6 * Math.min(u, 1 - u));
-  const evLabels = [L.evStart, L.evSee, L.evAvoidCmd, L.evClear, L.evResume, L.evDone];
-  const evColors = [ACC, AMBER, VIOLET, CYAN, ACC, "var(--ink-2)"];
+  const evLabel: Record<FsmEvent, string> = { start: L.evStart, see: L.evSee, avoidCmd: L.evAvoidCmd, clear: L.evClear, resume: L.evResume, done: L.evDone };
+  const evColor: Record<FsmEvent, string> = { start: ACC, see: AMBER, avoidCmd: VIOLET, clear: CYAN, resume: ACC, done: "var(--ink-2)" };
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s5Hint}</Lbl>
@@ -389,7 +353,7 @@ function StepLoop({ labels: L, stepT }: { labels: RbFsmLabels; stepT: number }) 
       <Aura x={POS[glowKey][0]} y={POS[glowKey][1]} r={48} color={ACC} pulse={false} />
       <StatePills labels={L} pop={false} />
       <g transform={`translate(${chipPos[0]} ${chipPos[1]})`} opacity={chipOp}>
-        <Chip x={0} y={0} label={evLabels[hop.ev]} color={evColors[hop.ev]} fontSize={12} h={26} />
+        <Chip x={0} y={0} label={evLabel[hop.event]} color={evColor[hop.event]} fontSize={12} h={26} />
       </g>
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, ...EASE }}>
         <Chip x={480} y={478} label={L.footerChip} color={GREEN} fontSize={13} />

@@ -1,0 +1,283 @@
+/*
+ * RB-FSM — the D13 state-machine + corridor laws as a test
+ * (Director 09:37 order, item 1; master pattern: rb-slam.test.mjs).
+ *
+ *   Run: bun tests/ci/rb-fsm.test.mjs   (bun imports TS natively)
+ *
+ * The scene draws ONLY from src/lib/fsm/fsm.ts, so these asserts
+ * pin the module itself — the machine table it runs and the metre
+ * corridor world its steps render:
+ *   - TABLE TRUTH: five ordered states, six transitions pinned as
+ *     data (from → to + event), the loop hop sequence chains hop to
+ *     hop starting at the initial state;
+ *   - GUARDS FIRE EXACTLY: the input space is enumerated (all 2^6 =
+ *     64 FsmInput combos) — every guard is true exactly when its own
+ *     bit is set, and from+guard → to holds for every (state, input)
+ *     firing pair; nothing fires on the empty input;
+ *   - NO DEAD STATE: every state is reachable from the initial state
+ *     through the table, and every non-terminal state (all of them —
+ *     mission done closes the cycle) has ≥ 1 outgoing transition;
+ *   - CORRIDOR GEOMETRY: the 8 m route, the 0.5 × 0.30 m obstacle
+ *     rect, the 0.6 m detour waypoints, the 0.10 m-short freeze
+ *     (front edge, footprint clear), and the 0.15 m box-top clearance
+ *     are the module's exact numbers; the mission + detour rides are
+ *     continuous (no jumps between consecutive samples) and every
+ *     sampled pose — plus the freeze — stays inside BOUNDS; from the
+ *     event step on (ride + freeze) the chassis never overlaps the
+ *     box; the rides are deterministic;
+ *   - HYDRATION: every exported float (constants + sampled pose
+ *     outputs) carries ≤ 2 decimals (q2);
+ *   - KIT TRUTH: the scene imports its world from the module (poses,
+ *     corridor, table) and hand-places NO metre numbers; its glyphs
+ *   still come from "./rb-kit" through ONE module-scope fitView view;
+ *   - HYGIENE: /drone/i → zero in the fsm module + scene + labels.
+ */
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { ok, strictEq, failures } from "./assert.mjs";
+import {
+  ROUTE_LEN, CHASSIS_LEN, CHASSIS_WID, HALF_LEN, HALF_W,
+  OBS, DETOUR_Y, DETOUR, MARGIN, BOUNDS, FREEZE, FREEZE_GAP_M,
+  MISSION_X0, MISSION_X1, BOB_M, RIDE_TIMES, RIDE_WAYPOINTS,
+  missionPose, ridePose,
+  STATES, INITIAL_STATE, TERMINAL_STATES, TRANSITIONS, EVENT_FLAG,
+  nextState, LOOP_SEQUENCE,
+} from "../../src/lib/fsm/fsm.ts";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const near = (a, b, eps) => Math.abs(a - b) <= eps;
+
+/* ---------- A. TABLE TRUTH: the machine is the data ---------- */
+const FLAG_KEYS = ["started", "obstacleAhead", "avoidCommanded", "pathClear", "routeReacquired", "missionDone"];
+strictEq("five states, in the scene's pill order", JSON.stringify(STATES),
+  JSON.stringify(["idle", "patrol", "obstacle", "avoid", "resume"]));
+ok("INITIAL_STATE is a real state (idle)", STATES.includes(INITIAL_STATE) && INITIAL_STATE === "idle");
+strictEq("no terminal state — mission done closes the cycle back to idle", TERMINAL_STATES.length, 0);
+strictEq("six transitions (the six beats the steps teach)", TRANSITIONS.length, 6);
+strictEq("the table pinned exactly (from → to via event)",
+  JSON.stringify(TRANSITIONS.map((t) => [t.from, t.to, t.event])),
+  JSON.stringify([
+    ["idle", "patrol", "start"],
+    ["patrol", "obstacle", "see"],
+    ["obstacle", "avoid", "avoidCmd"],
+    ["avoid", "resume", "clear"],
+    ["resume", "patrol", "resume"],
+    ["patrol", "idle", "done"],
+  ]));
+ok("every transition's from/to is a real state, every event has its one flag",
+  TRANSITIONS.every((t) => STATES.includes(t.from) && STATES.includes(t.to)
+    && EVENT_FLAG[t.event] !== undefined
+    && TRANSITIONS.filter((u) => u.event === t.event).length === 1));
+strictEq("EVENT_FLAG maps each event to a distinct FsmInput bit (all six flags, one per event)",
+  JSON.stringify(TRANSITIONS.map((t) => EVENT_FLAG[t.event]).sort()),
+  JSON.stringify(FLAG_KEYS.slice().sort()));
+ok("the loop hop sequence chains hop to hop and starts at the initial state",
+  LOOP_SEQUENCE.length === 6 && LOOP_SEQUENCE[0].from === INITIAL_STATE
+  && LOOP_SEQUENCE.every((h, k) => k === 0 || h.from === LOOP_SEQUENCE[k - 1].to));
+
+/* ---------- B. GUARDS FIRE EXACTLY (enumerate the 2^6 input space) ---------- */
+const allInputs = [];
+for (let mask = 0; mask < 64; mask++) {
+  const input = {};
+  FLAG_KEYS.forEach((k, i) => { input[k] = Boolean(mask & (1 << i)); });
+  allInputs.push(input);
+}
+strictEq("input space enumerated: 2^6 = 64 FsmInput combos", allInputs.length, 64);
+{
+  let checked = 0;
+  let wrong = 0;
+  for (const t of TRANSITIONS) {
+    const flag = EVENT_FLAG[t.event];
+    let tWrong = 0;
+    for (const input of allInputs) {
+      checked++;
+      /* the guard is true EXACTLY when its own bit is set — no other
+         input bit may flip it, and it must not hold on silence */
+      if (t.guard(input) !== input[flag] || typeof t.guard(input) !== "boolean") tWrong++;
+    }
+    if (tWrong > 0) wrong++;
+    ok(`guard "${t.event}" fires exactly on its "${flag}" bit (all 64 combos)`, tWrong === 0);
+  }
+  ok(`guard law over all ${checked} (transition, input) pairs: 0 violations`, wrong === 0 && checked === 384);
+}
+{
+  /* from + guard → to: on the empty input nothing fires anywhere;
+     on each single-bit input, exactly the owning transition fires
+     and the machine lands on ITS `to` — nowhere else moves */
+  const empty = Object.fromEntries(FLAG_KEYS.map((k) => [k, false]));
+  let pairs = 0;
+  let wrong = 0;
+  const inputs = [empty, ...TRANSITIONS.map((t) => Object.fromEntries(FLAG_KEYS.map((k) => [k, k === EVENT_FLAG[t.event]])))];
+  for (const input of inputs) {
+    const firing = TRANSITIONS.filter((t) => t.guard(input));
+    if (firing.length > 1) wrong++; /* no input may fire two guards */
+    for (const state of STATES) {
+      pairs++;
+      const t = firing.find((tr) => tr.from === state);
+      if (nextState(state, input) !== (t ? t.to : null)) wrong++;
+    }
+  }
+  ok(`firing law over ${pairs} (state, input) pairs (7 inputs × 5 states): exactly one guard per event, from+guard → to everywhere, 0 wrong landings`,
+    wrong === 0 && pairs === 35);
+}
+ok("the empty input holds the machine at every state (guards need their event)",
+  STATES.every((s) => nextState(s, { started: false, obstacleAhead: false, avoidCommanded: false, pathClear: false, routeReacquired: false, missionDone: false }) === null));
+
+/* ---------- C. NO DEAD STATE ---------- */
+{
+  const edges = (s) => TRANSITIONS.filter((t) => t.from === s).map((t) => t.to);
+  const seen = new Set([INITIAL_STATE]);
+  const queue = [INITIAL_STATE];
+  while (queue.length > 0) {
+    for (const nxt of edges(queue.shift())) if (!seen.has(nxt)) { seen.add(nxt); queue.push(nxt); }
+  }
+  ok(`every state reachable from "${INITIAL_STATE}" through the table (${[...seen].join(" → ")})`,
+    STATES.every((s) => seen.has(s)));
+  for (const s of STATES) {
+    const outs = edges(s);
+    const terminal = TERMINAL_STATES.includes(s);
+    ok(`state "${s}" has ${outs.length} outgoing transition(s)${terminal ? " (terminal)" : ""}`,
+      terminal || outs.length >= 1);
+  }
+  ok("every transition lands on a reachable state (no orphan targets)",
+    TRANSITIONS.every((t) => seen.has(t.to)));
+}
+
+/* ---------- D. CORRIDOR GEOMETRY (metres, y-up) ---------- */
+strictEq("patrol route is 8 m", ROUTE_LEN, 8);
+strictEq("the chassis is the rb-kit 0.40 × 0.30 m box",
+  JSON.stringify([CHASSIS_LEN, CHASSIS_WID, HALF_LEN, HALF_W]), JSON.stringify([0.4, 0.3, 0.2, 0.15]));
+strictEq("obstacle rect pinned: x 4.0..4.5, 0.30 m tall, base on the route",
+  JSON.stringify(OBS), JSON.stringify({ x0: 4, x1: 4.5, h: 0.3 }));
+ok("the obstacle sits ON the route (inside 0..8)", OBS.x0 >= 0 && OBS.x1 <= ROUTE_LEN && OBS.x0 < OBS.x1);
+strictEq("detour path height 0.6 m", DETOUR_Y, 0.6);
+strictEq("detour waypoints pinned (leave, climb, cross, rejoin)",
+  JSON.stringify(DETOUR.map((w) => [...w])),
+  JSON.stringify([[2.9, 0], [3.2, 0.6], [4.8, 0.6], [5.1, 0]]));
+ok(`detour clears the box top: chassis bottom ${DETOUR_Y - HALF_W} − box top ${OBS.h} = ${(DETOUR_Y - HALF_W - OBS.h).toFixed(2)} m ≥ 0.15`,
+  near(DETOUR_Y - HALF_W - OBS.h, 0.15, 1e-9));
+strictEq("freeze pose pinned on the route (y 0, facing east)", JSON.stringify(FREEZE), JSON.stringify({ x: 3.7, y: 0, th: 0 }));
+strictEq("freeze gap is the module's worked number: 0.10 m", FREEZE_GAP_M, 0.1);
+ok(`freeze footprint clear: front edge ${FREEZE.x + HALF_LEN} m sits ${OBS.x0 - (FREEZE.x + HALF_LEN)} m short of the box`,
+  FREEZE.x + HALF_LEN < OBS.x0 && near(OBS.x0 - (FREEZE.x + HALF_LEN), 0.1, 1e-9));
+strictEq("view bounds pinned: the corridor + detour + 0.2 m margin",
+  JSON.stringify(BOUNDS), JSON.stringify({ minX: -0.2, minY: -0.2, maxX: 8.2, maxY: 0.8 }));
+ok("the bounds enclose route, obstacle and detour",
+  BOUNDS.minX <= 0 && BOUNDS.maxX >= ROUTE_LEN && BOUNDS.minY <= 0
+  && BOUNDS.maxY >= DETOUR_Y && BOUNDS.maxY >= OBS.h && BOUNDS.maxX >= OBS.x1);
+ok(`bounds extents: ${(BOUNDS.maxX - BOUNDS.minX).toFixed(1)} × ${(BOUNDS.maxY - BOUNDS.minY).toFixed(1)} m`,
+  near(BOUNDS.maxX - BOUNDS.minX, 8.4, 1e-9) && near(BOUNDS.maxY - BOUNDS.minY, 1, 1e-9));
+
+/* --- the rides: deterministic, continuous, inside the bounds --- */
+ok("missionPose is deterministic (two calls, same stepT, deep-equal)",
+  JSON.stringify(missionPose(0.37)) === JSON.stringify(missionPose(0.37)));
+ok("ridePose is deterministic (two calls, same stepT, deep-equal)",
+  JSON.stringify(ridePose(0.5)) === JSON.stringify(ridePose(0.5)));
+strictEq("the ride keeps the old wall-clock shape (times [0,.12,.3,.55,.7,.85])",
+  JSON.stringify(RIDE_TIMES), JSON.stringify([0, 0.12, 0.3, 0.55, 0.7, 0.85]));
+strictEq("ride waypoints pinned: hold at the detour entry, climb, cross, rejoin, roll east",
+  JSON.stringify(RIDE_WAYPOINTS.map((w) => [...w])),
+  JSON.stringify([[2.9, 0], [2.9, 0], [3.2, 0.6], [4.8, 0.6], [5.1, 0], [5.9, 0]]));
+strictEq("mission ride spans the corridor run 0.3 → 6.5 m", JSON.stringify([MISSION_X0, MISSION_X1]), JSON.stringify([0.3, 6.5]));
+strictEq("suspension bob amplitude 5 cm", BOB_M, 0.05);
+{
+  const N = 400;
+  const inBounds = (p) => p.x >= BOUNDS.minX - 1e-9 && p.x <= BOUNDS.maxX + 1e-9
+    && p.y >= BOUNDS.minY - 1e-9 && p.y <= BOUNDS.maxY + 1e-9;
+  const samples = (fn, key) => Array.from({ length: N + 1 }, (_, k) => fn(k / N)[key]);
+  let maxJumpMission = 0;
+  let maxJumpRide = 0;
+  let outside = 0;
+  let overlap = 0;
+  let prevM = null;
+  let prevR = null;
+  for (let k = 0; k <= N; k++) {
+    const t = k / N;
+    const m = missionPose(t);
+    const r = ridePose(t).pose;
+    if (prevM) maxJumpMission = Math.max(maxJumpMission, Math.hypot(m.x - prevM.x, m.y - prevM.y));
+    if (prevR) maxJumpRide = Math.max(maxJumpRide, Math.hypot(r.x - prevR.x, r.y - prevR.y));
+    if (!inBounds(m) || !inBounds(r)) outside++;
+    /* from the event step on (ride), the chassis footprint never
+       overlaps the box: if the x-spans touch, the chassis bottom
+       must be at or above the box top */
+    if (r.x + HALF_LEN > OBS.x0 && r.x - HALF_LEN < OBS.x1 && r.y - HALF_W < OBS.h - 1e-9) overlap++;
+    prevM = m;
+    prevR = r;
+  }
+  ok(`poses continuous along both rides (max consecutive jump mission ${maxJumpMission.toFixed(3)} m, ride ${maxJumpRide.toFixed(3)} m ≤ 0.1 over ${N} samples — no teleports)`,
+    maxJumpMission <= 0.1 && maxJumpRide <= 0.1);
+  ok(`all ${2 * (N + 1)} sampled poses (mission + ride) stay inside BOUNDS`, outside === 0);
+  ok("the freeze pose stays inside BOUNDS too", inBounds(FREEZE));
+  ok(`from the event step on the chassis never overlaps the box (0 overlaps over ${N + 1} ride samples, ${HALF_LEN} m half-length footprint)`,
+    overlap === 0);
+  ok("the ride ends east of the box, back on the route (rejoined)",
+    ridePose(1).pose.x > OBS.x1 && ridePose(1).pose.y === 0);
+  ok("the ride holds at the detour entry before it starts (op 0, parked at the first waypoint)",
+    ridePose(0).pose.x === RIDE_WAYPOINTS[0][0] && ridePose(0).pose.y === RIDE_WAYPOINTS[0][1] && ridePose(0).op === 0);
+  ok("the mission ride starts at MISSION_X0 on the route", missionPose(0).x === MISSION_X0 && missionPose(0).y === 0);
+}
+
+/* ---------- E. HYDRATION: every exported float is q2 ---------- */
+{
+  const twoDec = (v) => Math.abs(v * 100 - Math.round(v * 100)) <= 1e-6;
+  const floats = [];
+  const walk = (v) => {
+    if (typeof v === "number") { if (Number.isFinite(v)) floats.push(v); return; }
+    if (Array.isArray(v)) { v.forEach(walk); return; }
+    if (v && typeof v === "object") { Object.values(v).forEach(walk); return; }
+    /* functions, strings, booleans carry no exported float */
+  };
+  for (const v of [ROUTE_LEN, CHASSIS_LEN, CHASSIS_WID, HALF_LEN, HALF_W, OBS, DETOUR_Y, DETOUR,
+    MARGIN, BOUNDS, FREEZE, FREEZE_GAP_M, MISSION_X0, MISSION_X1, BOB_M, RIDE_TIMES, RIDE_WAYPOINTS]) walk(v);
+  for (let k = 0; k <= 40; k++) {
+    walk(missionPose(k / 40));
+    const r = ridePose(k / 40);
+    walk(r.pose);
+    walk([r.op]);
+  }
+  const bad = floats.filter((v) => !twoDec(v));
+  ok(`all ${floats.length} module floats (corridor constants + 41-sample pose outputs) pass q2 — v·100 integral within 1e-6`,
+    bad.length === 0);
+}
+
+/* ---------- F. KIT TRUTH: the scene draws the module, not its own metres ---------- */
+{
+  const SCENE = join(ROOT, "src/components/animations/robotics/rb-fsm-scene.tsx");
+  const source = existsSync(SCENE) ? readFileSync(SCENE, "utf8") : "";
+  const code = source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
+  ok("rb-fsm-scene imports its world from @/lib/fsm/fsm (the ONE pure module)",
+    source.includes('from "@/lib/fsm/fsm"'));
+  ok("the scene imports its poses from the module (missionPose, ridePose, FREEZE)",
+    /\bmissionPose\b/.test(code) && /\bridePose\b/.test(code) && /\bFREEZE\b/.test(code));
+  const handPlaced = code.match(/\b(OBS|DETOUR_Y|DETOUR|BOUNDS|FREEZE|MISSION_X0|MISSION_X1|BOB_M|RIDE_TIMES|RIDE_WAYPOINTS|HALF_W|HALF_LEN|CHASSIS_LEN|CHASSIS_WID|ROUTE_LEN|MARGIN)\s*=[^=]/g) ?? [];
+  ok(`the scene hand-places NO metre numbers (${handPlaced.length} owned-constant assignments in live code)`,
+    handPlaced.length === 0);
+  ok("the scene runs the module's transition table (LOOP_SEQUENCE drives the loop beat)",
+    /\bLOOP_SEQUENCE\b/.test(code));
+  ok("the scene's glyphs still come from ./rb-kit (the D13 kit swap holds)",
+    source.includes('from "./rb-kit"') && code.includes("view={"));
+  strictEq("rb-fsm-scene derives ONE view via fitView (module-scope, the d13 metre-view law)",
+    (source.match(/fitView\(/g) ?? []).length, 1);
+}
+
+/* ---------- G. HYGIENE: no "drone" in the fsm module + scene + labels ---------- */
+{
+  const files = [
+    join(ROOT, "src/lib/fsm/fsm.ts"),
+    join(ROOT, "src/components/animations/robotics/rb-fsm-scene.tsx"),
+    join(ROOT, "src/components/animations/robotics/rb-fsm-scene-labels.ts"),
+  ];
+  const scanned = [];
+  let droneHits = 0;
+  for (const f of files) {
+    if (!existsSync(f)) continue;
+    const n = (readFileSync(f, "utf8").match(/drone/gi) ?? []).length;
+    droneHits += n;
+    scanned.push(`${f.replace(`${ROOT}/`, "")} (${n})`);
+  }
+  ok(`hygiene: /drone/i → 0 matches across fsm module + scene + labels [${scanned.join(", ")}]`, droneHits === 0);
+}
+
+process.exit(failures() === 0 ? 0 : 1);

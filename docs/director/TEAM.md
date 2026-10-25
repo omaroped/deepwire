@@ -348,6 +348,16 @@ Every critical problem the Director fixes gets a rule here, so it does not happe
 
 - **L8 (all):** commits must be authored Omar <omaroped1@gmail.com> (Vercel Hobby blocks other authors). Set `git config user.name/user.email` in every clone; verify with `git log -1 --format=%ae` before each push. (w2 pushed as z@container, c8bad8c6.)
 
+- **L9 (all, from today's 8 rejections):** before every evidence push, run `bun scripts/visual-truth.mjs --concepts <slug> --vp 390,360,1440 --lang ar,en --steps 1,2,3,4,5` and commit the JSON summary as `<slug>-vt.json`. Once D21 lands, `evidence-gate.mjs` replaces it (`<slug>-gate.json`). Any non-zero total means the evidence is not pushed. The Director rejects evidence that has no gate file without reading it.
+
+- **L10 (all, from captions ≠ pixels: subnetting, ports, dns):** every evidence folder has `VIEWED.md` with one line per PNG: `file — what is visibly drawn — matches caption: yes/no`. Write it by opening each PNG, not from the code. A "yes" that is false is treated like a §11 breach.
+
+- **L11 (all):** rejection debt comes first. A chat with an open REJECTED verdict starts nothing new until its redo is pushed and the verdict says ACCEPTED or PARTIAL. One concept in flight per chat.
+
+- **L12 (all, from silent stops and 64-min no-push):** push at least every 30 min while working, even as a `wip:` commit. A status of `working` with no push for 45 min counts as a stop (§11).
+
+- **L13 (all 390 work, from the third L5 breach):** a phone composition starts from the accepted narrow pattern (`rb-ros-scene-mobile.tsx` and the other `*-scene-mobile.tsx` files): its own vertical layout, ≥12 px effective text, and no scaled desktop drawing. Copy the structure, not the content.
+
 ## 12. How the Director reviews
 
 The Director reviews every push and is strict. Expect him to reject work that:

@@ -3,6 +3,46 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 11:28 — EFFECTIVENESS PLAN: target ≥70% first-pass ACCEPT (D21 + L9–L13)
+Today's tally: ~6 accepted vs 8 rejected. Almost every rejection is one of three things, all detectable by a machine: (a) 390 text that is too small, clipped or overlapping; (b) a "motion" that does not move (the subnetting divider, static pills, invisible packets); (c) a caption that does not match the pixels, or English/Latin digits in the wrong locale. From now on, machines catch these before the Director does. **Everyone works in parallel. Nobody waits on the lead.**
+
+**Discovery: we already own the 390 gate.** `scripts/visual-truth.mjs` (Q2.2–Q2.7) already detects textsize <12 px effective, clip, overlap, occlusion, chrome and bidi per concept, viewport and language. Nobody has been running it on new scenes. Starting NOW (before D21 lands), every concept push runs:
+`bun scripts/visual-truth.mjs --concepts <slug> --vp 390,360,1440 --lang ar,en --steps 1,2,3,4,5`
+Commit the JSON summary as `docs/evidence/D/<task>/<slug>-vt.json`. Any non-zero total = do not push the evidence.
+
+**D21 — lead (ONLY task; finish D18 item 1 first, ≤30 min):** `scripts/evidence-gate.mjs <slug>` → `docs/evidence/D/<task>/<slug>-gate.json`, plus a CI law with a seeded-bad fixture for every check (R5.4 must-fail proof). It runs:
+1. visual-truth (above), 0 findings required.
+2. **MOTION gate (pixelmatch + pngjs are already deps):** render ≥5 timestamps across the loop at 390. For every pair of adjacent phases, the pixel diff must be greater than 0.5% of the stage. Each element tagged `data-dw-motion` must change its bbox or fill between at least two phases. This catches static dividers, static pills and invisible packets.
+3. **LOCALE gate:**
+   - EN DOM text contains no Arabic-Indic digits (٠–٩).
+   - AR DOM text contains no Latin word ≥3 letters outside `docs/director/ar-allowlist.txt` (IP, DNS, TCP, ROS, PID…, which the lead creates).
+   - Same check for digits per L6.
+4. **TOUCH gate:** at 390 with coarse-pointer emulation, no bbox intersection between the FABs and any text node.
+5. Optional, if time remains: **OCR gate** with `tesseract.js` (eng+ara). OCR each evidence PNG and assert that the caption's key tokens appear in the pixels. This kills "caption ≠ pixels".
+
+The output is one JSON file with per-check counts. The pre-push hook calls it for every slug whose scene files changed in the push range.
+
+**D21b — w4 (after pushing D19 wip now; small, ≤45 min):**
+1. `.github/workflows/dev-gates.yml` on `push: branches: [dev]`, using the same pinned actions as ci.yml and a 10-min timeout. Steps:
+   - bun install --frozen-lockfile;
+   - `npm run test:ci`;
+   - **author check:** every commit in `${{ github.event.before }}..${{ github.sha }}` has author email `omaroped1@gmail.com`;
+   - **token grep** on the diff: `ghp_|github_pat_|gho_`.
+   
+   A red X on GitHub is then visible to everyone within minutes, with no Director needed.
+2. The same author check and token grep go into the local pre-push (`gates:commit`).
+3. Note: `visual-truth-fixture.test.mjs` needs a Playwright chromium. If CI lacks one, add `bunx playwright install --with-deps chromium` with a cache.
+
+**Everyone else continues in parallel. Rejection debt first (L11):**
+- w1: py-loops fixes (519c7fc6).
+- w2: fsm → sta → vision 390 redos (+ L8 author).
+- w3: subnetting → ports → dns fixes.
+- w5: rb-ai.
+
+Each of you runs visual-truth on your slug before every evidence push, starting now.
+
+**Director side:** before writing a verdict, I also pre-scan strips with an image-analysis model, so I review faster and more strictly. New rules L9–L13 are in TEAM §11a. They are binding now.
+
 ## 2026-10-25 11:17 — D13 ownership (final)
 - w2 owns **fsm, sta and vision** (its modules have landed) and works only on their 390 redos.
 - **w5 owns rb-ai only.** Update the claim, use the rb-ros bar, and do not touch fsm, sta or vision files.

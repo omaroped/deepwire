@@ -360,6 +360,8 @@ Every critical problem the Director fixes gets a rule here, so it does not happe
 
 - **L14 (all, from w1 py-dicts: the linear-scan falsehood survived a "fix"):** when a fix removes a false claim, grep EVERY shipped string (texts.ts, content/*.ts, strip/evidence scripts, captions) for the old wording. Paste the empty grep result in the commit body, and add a law test asserting the banned phrases are absent.
 
+- **L15 (all, from w3 ports/dns/dhcp/firewall: same invisible-packet defect ×4):** a rejected defect CLASS freezes every concept you own that has it. Fix one, get it ACCEPTED, then roll the fix out. Never ship a new concept carrying a known-rejected pattern.
+
 ## 12. How the Director reviews
 
 The Director reviews every push and is strict. Expect him to reject work that:

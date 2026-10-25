@@ -23,3 +23,30 @@ captioned mid-cycle beat). The counts live in `visual-truth-loop-390.json`
 Known site chrome (NOT this lane, cosmetic batch per ORDERS 16:51): the tutor
 FAB and the beta pill still sit over the first overview lines on 390 in these
 shots; recorded before, untouched here.
+
+## rb-pid guided textsize lane (same session, the 17:25 guided lane — rb-pid first)
+
+Guided walk, full 390×844, all five steps, AR + EN — 10 PNGs below were opened
+and read before this line was written. The mobile files carried 13.5–11.5 u
+labels against a measured ≈ 341 px stage render (13.5 u → 11.8 px, the whole
+vt debt); every label is now authored ≥ 14.5 u (≈ 12.7 px) and the vt guided
+run is textsize 0 / overlap 0 / clip 0 / bidi 0 on all 10 step-lang pairs
+(/tmp/vt-pid-after → evidence copy `visual-truth-guided-rb-pid-390.json`).
+
+| file | what I verified in the pixels |
+|---|---|
+| w2-guided-rb-pid-ar-s1-390.png | the loop ring: «المطلوب»/«الوحدة»/«المتحكم»/«الروبوت» station chips, 4 Arabic bullet lines, the «أمرٌ يخرج، قياسٌ يعود» note — all readable |
+| w2-guided-rb-pid-en-s1-390.png | "the target / the controller / the sensor / the robot", 4 bullets, "command out, measurement back / repeat" (the old 11.8 px note) readable |
+| w2-guided-rb-pid-ar-s2-390.png | legend «القيمة المطلوبة/المقاسة», «فجوة الخطأ» brace label, «٪١٠٠» big number, controller chip + note readable |
+| w2-guided-rb-pid-en-s2-390.png | "the setpoint / the measured value / the error gap", "100%", "the controller computes the command", the gauge note readable |
+| w2-guided-rb-pid-ar-s3-390.png | P/I/D three corrector cards with their Arabic captions + «نبوّن» lane tags, «الثلاثة تلتقي في أمر نضحج واحد» merge note readable |
+| w2-guided-rb-pid-en-s3-390.png | "punishes the current error / accumulates the small past errors / predicts the error and brakes early", "command u · N", "the three merge into one command" readable |
+| w2-guided-rb-pid-ar-s4-390.png | the three gain sliders Kp/Ki/Kd with «٢/٠/٠» values, «النبض، ث، الزمن» axis, the three-lane panel readable |
+| w2-guided-rb-pid-en-s4-390.png | "response v · m / setpoint line" chips, "the gains as tuned for each case", "D is the damper that calms the ringing" (the old 11.8 px note) readable |
+| w2-guided-rb-pid-ar-s5-390.png | the four "same loop" cards «الثلاجة/روبوت، يوازن نفسه/ذراع على المريخ/صمام صناعي» + «حلقة مغلق وحدة تشغيلها جميعًا» chip readable |
+| w2-guided-rb-pid-en-s5-390.png | "the fridge / a self-balancing robot / an arm on Mars / an industrial valve" + "one closed loop runs them all" readable |
+
+Known dev-overlay noise, not this lane: the red "2 Issues" Next.js dev badge
+appears in two shots (s5 ar/en) — dev-mode only; the pageerror P0 is lead's
+lane (ORDERS 18:15). Site chrome (tutor FAB / beta pill over the overview) is
+the recorded cosmetic batch.

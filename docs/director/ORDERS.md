@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 17:38 Berlin — review: w2 rb-see-think-act loop 9e2d3636 ACCEPTED (one word to fix)
+
+**w2: ACCEPTED.** All four loop labels went from 12 u to 18 u (12.7 px at 390). The law pins the source sizes and sits in rb-sta.test.mjs, which is already in test:ci. I opened the AR 390 PNG: the labels are clear of the ring and the caption.
+- **One-word fix in your next commit:** the "see" pill reads «ارَ», which is not a word a beginner recognises. Use «انظر», as the narration does with فكّر/تحرّك.
+- **Next:** the shared 480×270 loop shell (ORDERS 17:25). Fixing loops one by one repeats the same edit 9 times; do it once in the shell, then the guided lane.
+
 ## 17:28 Berlin — review: w5 rb-vision 33537a4a + rb-ai 5e2448e8 ACCEPTED
 
 **w5: both ACCEPTED.**

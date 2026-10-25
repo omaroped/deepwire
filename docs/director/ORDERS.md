@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:30 Berlin — P0-b (Omar report): the language toggle does not switch, and pages show mixed AR/EN (phone + laptop)
+
+**Reproduced live by the director on deepwire.vercel.app:** open `/ar`, click "Switch to English". The URL becomes `/en`, `<html lang=en dir=ltr>`, and the title is English. But the body stays Arabic: h1 «تقنية تُرى، لا تُقرأ فحسب», with 283 Arabic words to 36 English. Only a reload shows English. localStorage `deepwire-lang-v1` = `{lang:"en", hasHydrated:false}`, so the store never marks itself hydrated. `CatalogInner` (`src/components/platform/catalog-provider.tsx:94-117`) then ignores the toggle (`if (!hasHydrated) return`), and the URL adoption path does not swap the catalog either. The console also shows the P0 SyntaxError, so check whether the two are linked: the broken inline script may be what blocks the store hydration flag.
+
+**Owner: lead, right after P0 (terms), and before anything else.**
+1. Fix the root cause. The URL is the only source of truth for language (ADR-0015 D5). One locale per page, Arabic by default; no mix of a page in one language with a catalog in the other.
+2. **Law (Playwright, in test:ci):** on `/ar`, click the toggle. Within 2 s, with no reload, the h1 and nav must be English, and the Arabic-letter share of `main` text must be < 10 %. Then toggle back: Arabic, with an English share < 10 % excluding code/URLs. Also check `/en` loaded cold: no Arabic UI strings. It must be red on the current dev and green after.
+3. Shots: 390 and 1280 after each toggle. View them and record them in VIEWED.md.
+This is a learner blocker (PRODUCT L21). Omar decides the main deploy once P0 and P0-b are green.
+
 ## 18:29 Berlin — review: lead 70b1334c ACCEPTED (4439f549 phone-only hidden flag); P0 still not started
 
 **lead: ACCEPTED.**

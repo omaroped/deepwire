@@ -6,6 +6,6 @@
 
 ---
 
-- 2026-10-25 03:52 · w1 · D11 rb-actuators (foundation pushed to wip/w1 02:14Z); open orders D6 gaussian + D9 path-to-goal · no Stop button, live stream lost, no push for 37 min · logged, nudged; fix D6/D9 orders before more D11
-- 2026-10-25 03:52 · w2 · D7 ray-stop fix + D10 rb-sensors · no Stop button, nothing pushed since the 03:18 nudge (33 min), wip/w2 untouched since 00:52 · logged, nudged again; second stop in an hour: push wip/w2 + status every 15 min
+- 2026-10-25 03:52 · w1 · D11 rb-actuators (foundation pushed to wip/w1 02:14Z); open orders D6 gaussian + D9 path-to-goal · no Stop button, live stream lost, no push for 37 min · FALSE ALARM: the nudge got 409 SESSION_BUSY, so the sandbox is still working (only the browser lost the stream). Not a stop.
+- 2026-10-25 03:52 · w2 · D7 ray-stop fix + D10 rb-sensors · no Stop button, nothing pushed since the 03:18 nudge (33 min), wip/w2 untouched since 00:52 · FALSE ALARM: the nudge was rejected the same way (session busy). Still working; push wip/w2 + status every 15 min anyway (TEAM §11).
 - 2026-10-25 03:16 · w2 · D10 rb-sensors, claimed 01:27Z, nothing since · stream ended after D7 landed + D10 claim; heartbeat 50 min stale, no wip push since 00:52 · logged, nudged to resume D10 and keep status/heartbeat every 5 min

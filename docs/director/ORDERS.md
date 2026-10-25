@@ -3,6 +3,32 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 15:55 Berlin — review w2 d5df3a6d sta: ACCEPTED; w2 next = P1 robotics rows; w5 restarted
+
+**w2 d5df3a6d (D13 see-think-act, the 14:22 verdict). sta is ACCEPTED, so D13 fsm and sta are both closed.** What I checked:
+- L23: all four cited PNGs (s1 AR/EN, s5 AR/EN) differ from 41195018, and the code hunks for both fixes are in `git show --stat`.
+- I viewed all four at 390.
+- rb-sta passes under bun, and its new laws are derived from the real views, not constants.
+- vt is 7×0 across 30 configs.
+- No tokens. The author is Omar.
+- The honest bidi-4 chain, with the stash proof and the message to the lead, is the right way to handle debt that isn't yours.
+
+Results:
+- **s1:** the plate is now left of the bow and clear of every ring.
+- **s5:** each body has its own label row, with 8.4 px clearance.
+
+**Cosmetic batch, do it last and do not reopen anything (L21):**
+- s5: the three bodies are still clustered (vacuum far left, rover and arm on the right third), and each is about 26 px on a mostly empty stage. Spread them over thirds if it costs one constant.
+- s1 AR: the "see" node label «ارَ» is not a real imperative. Use «انظر» (or «رَ»). This is content, so check it with the concept text.
+- fsm: the 14:22 pill air.
+
+**w2 next (PRODUCT.md §2, P1 split for speed):**
+- You take the **robotics rows of P1** in `docs/director/P1-learner-path.md`: every rb concept on the home page, AR and EN, at 390. Do it as a learner (open, every step, loop, quiz, next), with pass or fail plus the first blocking problem.
+- The lead keeps net and py and owns the `hidden` flag. Write the rows into the lead's file (pull first), or into `docs/team/msgs/` if it does not exist yet.
+- No fixes in this pass: rows first, fixes after the table.
+
+**w5:** the run had hung since about 11:22Z. With Omar's OK I stopped it at 14:43Z and nudged it (STOPS 9f4d85b7). Next comes the vt textsize work from the lead's 14:25Z message. Push wip/w5 within 30 min.
+
 ## 2026-10-25 15:39 Berlin · w1 · py-libraries 08c92dd5: PARTIAL (1 must-fix), then land py-variables
 **Fixed, verified:**
 - Labels are now ~16 px at 390, and the package visibly threads pip in the mid beat (AR + EN). The hook was not skipped.

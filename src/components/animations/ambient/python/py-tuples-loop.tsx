@@ -128,7 +128,7 @@ export function PyTuplesLoop({ lang }: AmbientSceneProps) {
         <g key={v}>
           <rect x={cellX(i)} y={TY - CH / 2} width={CW} height={CH} rx={8}
             fill="var(--card)" stroke={ACC} strokeWidth={1.6} />
-          <ALbl x={cellCx(i)} y={TY + 1} size={16} fill="var(--ink-2)">
+          <ALbl x={cellCx(i)} y={TY + 1} size={16} fill="var(--ink-2)" code>
             {v}
           </ALbl>
         </g>
@@ -143,7 +143,7 @@ export function PyTuplesLoop({ lang }: AmbientSceneProps) {
         <g key={`p${nm}`}>
           <rect x={cellCx(i) - 55} y={PLATE_Y} width={110} height={30} rx={8}
             fill="var(--panel)" stroke={VIOLET} strokeWidth={1.4} />
-          <ALbl x={cellCx(i) - 26} y={PLATE_Y + 15} size={16} fill={VIOLET}>
+          <ALbl x={cellCx(i) - 26} y={PLATE_Y + 15} size={16} fill={VIOLET} code>
             {nm}
           </ALbl>
         </g>
@@ -174,7 +174,7 @@ export function PyTuplesLoop({ lang }: AmbientSceneProps) {
             <animate attributeName="opacity" values={h.values} keyTimes={h.keyTimes}
               dur={`${DUR}s`} repeatCount="indefinite" />
             <circle cx={0} cy={0} r={13} fill="var(--card)" stroke={CYAN} strokeWidth={1.6} />
-            <ALbl x={0} y={1} size={16} fill={CYAN}>
+            <ALbl x={0} y={1} size={16} fill={CYAN} code>
               {v}
             </ALbl>
             <animateMotion
@@ -199,7 +199,7 @@ export function PyTuplesLoop({ lang }: AmbientSceneProps) {
             <animate attributeName="opacity" values={h.values} keyTimes={h.keyTimes}
               dur={`${DUR}s`} repeatCount="indefinite" />
             <circle cx={0} cy={0} r={12} fill="var(--card)" stroke={GREEN} strokeWidth={1.6} />
-            <ALbl x={0} y={1} size={16} fill={GREEN}>
+            <ALbl x={0} y={1} size={16} fill={GREEN} code>
               {TUPLE_VALS[i]}
             </ALbl>
             <animateMotion

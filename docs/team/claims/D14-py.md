@@ -1,4 +1,4 @@
-task: D14-py   owner: w1   claimed: 2026-10-25T06:37Z (assigned by Director)   heartbeat: 2026-10-25T18:15Z
+task: D14-py   owner: w1   claimed: 2026-10-25T06:37Z (assigned by Director)   heartbeat: 2026-10-25T19:20Z
 files: src/components/animations/ambient/python/py-*-loop*  tests/ci/py-*-loop*.test.mjs  src/lib/python/*  docs/evidence/D/D14/py/  scripts/d14-py-strip.mjs  scripts/gen-concept-manifest.ts (D14 extractor fix)  tests/audit/concept-manifest.json (regenerated)  tests/ci/concept-of-path.test.mjs (anchor 8246, documented)  package.json (test:ci wiring)
 status: in_progress   # batch A rejected 08:42 — the five fix items are DONE; the sweep resumes
 read-up-to: ORDERS 10:19 (2026-10-25T10:19Z)
@@ -33,3 +33,9 @@ plan:
 - FLAGGED (not silently fixed — shared-data decision for the lead): on the EN pages several loops render the AR-first running data (py-loops' station labels + حليب, py-functions' سارة, py-dicts' bucket keys, py-lists' fruit names, py-conditions' branch values, py-types' str value, py-files' file line). The compositions/laws are unaffected; whether the loop data should localize is a content decision above my pay grade (the guided scenes may already mirror).
 
 - STATUS: D14-py COMPLETE — 15/15 loops rebuilt on the §6 24 s standard, all 15 guided vt.json (checked=30) at 0, loop-mode vt at 0, AR+EN 390 evidence for ALL, VIEWED.md complete (every PNG opened), every named 12:45 defect verified fixed in the re-shot frames. Ready for the Director's review.
+
+
+### The 17:21 two defects fixed — <sha on push>
+- DEFECT 1 (bidi-reversed code lines) — swept across ALL 15 py loops: ALbl/MixedLbl gained the `code` mode (forced direction:ltr + unicodeBidi:isolate + data-dw-code="true" — the same Q3.5 exemption the guided Code primitive owns; Arabic fragments inside render as rtl-isolated tspans via the new codeLtrChildren). 77 code-line call sites marked (the two sub-agent sweeps + mine), each verified by the NEW law tests/ci/py-code-ltr.test.mjs (wired into test:ci same commit): per-site presence + per-file exact counts + the shared machinery, PROVEN RED by stripping one site (2 laws trip) and restored. Loop-mode vt (390/360 × AR/EN) after the fix for the 7 mixed-class loops: ALL ZERO (bidi stays 0 — the Arabic islands keep rtl). The named py-files defect re-shot and VIEWED: the card now reads f.write("السطر الأول") in true Python order.
+- DEFECT 2 (py-loops EN output collision): the console values moved 96+i·62 → 124+i·56 — the EN "output:" label (the longer of the two) clears the first value by ≥ 8 u in BOTH langs; the new law in py-loops-loop.test.mjs computes the gap per language (was −4.0 in EN, now ≥ 8).
+- The EN Arabic data stays as is (the Director's cosmetic batch).

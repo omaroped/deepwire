@@ -301,6 +301,29 @@ export function codeAwareChildren(text: string): ReactNode[] {
   );
 }
 
+/** Children builder for CODE lines (the inverse of codeAwareChildren):
+ * the whole run is Python source that READS left-to-right; Arabic
+ * fragments inside (string literals, dict keys) become rtl-isolated
+ * tspans so the UBA cannot reorder the call around them. Used with
+ * the parent's forced-ltr isolate + data-dw-code contract. */
+export function codeLtrChildren(text: string): ReactNode[] {
+  const parts = text.split(/([\u0600-\u06FF][\u0600-\u06FF\s\u0640]*)/g);
+  return parts
+    .filter((p) => p.length > 0)
+    .map((p, i) =>
+      /[\u0600-\u06FF]/.test(p) ? (
+        <tspan
+          key={`ar-${i}`}
+          style={{ direction: "rtl", unicodeBidi: "isolate" }}
+        >
+          {p}
+        </tspan>
+      ) : (
+        p
+      )
+    );
+}
+
 /** Lbl that isolates protocol tokens (.com, example.com, IPv4) inside
  * the sentence as LTR mono islands. Identical geometry to Lbl when the
  * string carries no token. `anchor` is LOGICAL — "start" is the
@@ -318,6 +341,7 @@ export function MixedLbl({
   opacity = 1,
   className,
   baseline = "middle",
+  code,
 }: {
   x: number;
   y: number;
@@ -333,11 +357,17 @@ export function MixedLbl({
   className?: string;
   /** Note rows keep the alphabetic baseline their wrap math assumes */
   baseline?: "middle" | "alphabetic";
+  /** CODE line (the Q3.5 data-dw-code contract, Director 17:21): the
+   * whole run reads left-to-right — forced ltr + isolate on the node
+   * (exempt from the rtl law like the guided Code primitive), Arabic
+   * fragments inside become rtl-isolated tspans so a string literal
+   * can never reorder the call around itself. */
+  code?: boolean;
 }) {
-  const dir = textDir(text);
+  const dir = code ? "ltr" : textDir(text);
   const physical: "start" | "middle" | "end" =
     phys ?? (anchor === "middle" ? "middle" : resolveAnchor(anchor, text));
-  const children = codeAwareChildren(text);
+  const children = code ? codeLtrChildren(text) : codeAwareChildren(text);
   return (
     <text
       x={x}
@@ -349,6 +379,7 @@ export function MixedLbl({
       dominantBaseline={baseline}
       fill={fill}
       opacity={opacity}
+      {...(code ? { "data-dw-code": "true" } : {})}
       style={{ direction: dir, unicodeBidi: "isolate", whiteSpace: "pre" }}
     >
       {children}

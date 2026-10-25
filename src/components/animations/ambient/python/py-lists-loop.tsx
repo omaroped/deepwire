@@ -147,7 +147,7 @@ export function PyListsLoop({ lang }: AmbientSceneProps) {
         </ALbl>
         {/* the real index math, made visible while the grown list rests
             (D14-py-font-2: moved onto the readout row, left of len) */}
-        <ALbl x={210} y={230} size={16} fill={CYAN}>
+        <ALbl x={210} y={230} size={16} fill={CYAN} code>
           {`fruits[${NEW_INDEX}] = "${NEW}"`}
         </ALbl>
       </g>
@@ -192,7 +192,7 @@ export function PyListsLoop({ lang }: AmbientSceneProps) {
         />
         <path d={`M ${newX + 34} ${Y - 52} L ${newX + 34} ${Y - 36}`} stroke={GREEN} strokeWidth={2} />
         <path d={`M ${newX + 34} ${Y - 30} L ${newX + 28} ${Y - 40} L ${newX + 40} ${Y - 40} Z`} fill={GREEN} />
-        <ALbl x={newX + 34} y={Y - 66} size={16} fill={GREEN}>
+        <ALbl x={newX + 34} y={Y - 66} size={16} fill={GREEN} code>
           {PY_LISTS_LOOP_APPEND}
         </ALbl>
       </g>
@@ -208,7 +208,7 @@ export function PyListsLoop({ lang }: AmbientSceneProps) {
         />
         <path d={`M ${newX + 34} ${Y - 36} L ${newX + 34} ${Y - 52}`} stroke={AMBER} strokeWidth={2} />
         <path d={`M ${newX + 34} ${Y - 58} L ${newX + 28} ${Y - 48} L ${newX + 40} ${Y - 48} Z`} fill={AMBER} />
-        <ALbl x={newX + 34} y={Y - 74} size={16} fill={AMBER}>
+        <ALbl x={newX + 34} y={Y - 74} size={16} fill={AMBER} code>
           {PY_LISTS_LOOP_POP}
         </ALbl>
       </g>
@@ -225,7 +225,7 @@ export function PyListsLoop({ lang }: AmbientSceneProps) {
               dur={`${DUR}s`}
               repeatCount="indefinite"
             />
-            <ALbl x={390} y={230} size={16} fill={CYAN}>{`len(fruits) = ${s.len}`}</ALbl>
+            <ALbl x={390} y={230} size={16} fill={CYAN} code>{`len(fruits) = ${s.len}`}</ALbl>
           </g>
         );
       })}

@@ -157,12 +157,12 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
   /* the four windowed panel layers, keyed by the module's window ids */
   const stageNodes: Record<StageWindow["id"], React.ReactNode> = {
     "import-line": (
-      <ALbl x={PANEL_CX} y={98} size={16} fill={AMBER}>
+      <ALbl x={PANEL_CX} y={98} size={16} fill={AMBER} code>
         {PY_MODULES_LOOP_STMT}
       </ALbl>
     ),
     "call-line": (
-      <ALbl x={PANEL_CX} y={210} size={16} fill={CYAN}>
+      <ALbl x={PANEL_CX} y={210} size={16} fill={CYAN} code>
         {PY_MODULES_LOOP_CALL}
       </ALbl>
     ),
@@ -178,7 +178,7 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
           x={PANEL_CX - 26} y={222} width={52} height={22} rx={7}
           fill="var(--card)" stroke={GREEN} strokeWidth={1.6}
         />
-        <ALbl x={PANEL_CX} y={233.5} size={16} fill={GREEN}>
+        <ALbl x={PANEL_CX} y={233.5} size={16} fill={GREEN} code>
           {PY_MODULES_LOOP_RES}
         </ALbl>
       </g>
@@ -194,7 +194,7 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
           fill="var(--card)" stroke={ACC} strokeWidth={2.2}
         />
         <rect x={CRATE.x - 44} y={CRATE.y - 58} width={88} height={24} rx={8} fill={ACC} />
-        <ALbl x={CRATE.x} y={CRATE.y - 45.5} size={16} fill="var(--card)">
+        <ALbl x={CRATE.x} y={CRATE.y - 45.5} size={16} fill="var(--card)" code>
           {PY_MODULES_LOOP_MODULE}
         </ALbl>
         {PY_MODULES_LOOP_SYMBOLS.map((s, i) => (
@@ -203,7 +203,7 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
               x={CRATE.x - 48} y={96 + i * 28} width={96} height={24} rx={5}
               fill="var(--panel)" stroke={GREEN} strokeWidth={1.1}
             />
-            <ALbl x={CRATE.x} y={108 + i * 28} size={16} fill={GREEN}>
+            <ALbl x={CRATE.x} y={108 + i * 28} size={16} fill={GREEN} code>
               {s}
             </ALbl>
           </g>
@@ -216,7 +216,7 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
           x={GATE.x - 38} y={GATE.y - 34} width={76} height={68} rx={9}
           fill="var(--card)" stroke={AMBER} strokeWidth={2}
         />
-        <ALbl x={GATE.x} y={GATE.y - 46} size={16} fill={AMBER}>
+        <ALbl x={GATE.x} y={GATE.y - 46} size={16} fill={AMBER} code>
           {PY_MODULES_LOOP_GATE}
         </ALbl>
       </g>
@@ -245,7 +245,7 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
               values={h.values} keyTimes={h.keyTimes}
               dur={`${DUR}s`} repeatCount="indefinite"
             />
-            <ALbl x={PANEL_CX} y={slotCY(i)} size={16} fill={GREEN}>
+            <ALbl x={PANEL_CX} y={slotCY(i)} size={16} fill={GREEN} code>
               {n}
             </ALbl>
           </g>
@@ -264,7 +264,7 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
               dur={`${DUR}s`} repeatCount="indefinite"
             />
             <rect x={-34} y={-13} width={68} height={26} rx={8} fill="var(--card)" stroke={GREEN} strokeWidth={1.6} />
-            <ALbl x={0} y={0.5} size={16} fill={GREEN}>
+            <ALbl x={0} y={0.5} size={16} fill={GREEN} code>
               {s}
             </ALbl>
             <animateMotion

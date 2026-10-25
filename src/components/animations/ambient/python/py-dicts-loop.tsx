@@ -218,7 +218,7 @@ export function PyDictsLoop({ lang }: AmbientSceneProps) {
         <ALbl x={GATE.x} y={76} size={16} fill={VIOLET}>
           {`"${FOUND.k}"`}
         </ALbl>
-        <ALbl x={GATE.x} y={106} size={16} fill={VIOLET}>
+        <ALbl x={GATE.x} y={106} size={16} fill={VIOLET} code>
           {`hash("${FOUND.k}")`}
         </ALbl>
       </g>
@@ -264,7 +264,7 @@ export function PyDictsLoop({ lang }: AmbientSceneProps) {
           dur={`${DUR}s`}
           repeatCount="indefinite"
         />
-        <ALbl x={190} y={238} size={16} fill={GREEN}>
+        <ALbl x={190} y={238} size={16} fill={GREEN} code>
           {`user["${FOUND.k}"] → ${FOUND.v}`}
         </ALbl>
       </g>

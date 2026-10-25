@@ -170,6 +170,7 @@ export function ALbl({
   fill = "var(--stage-ink)",
   weight = 500,
   anchor = "middle",
+  code,
 }: {
   x: number;
   y: number;
@@ -178,6 +179,11 @@ export function ALbl({
   fill?: string;
   weight?: number;
   anchor?: "start" | "middle" | "end";
+  /** CODE line — forwarded to MixedLbl's Q3.5 data-dw-code contract
+   * (Director 17:21): the run reads LTR, Arabic fragments inside stay
+   * rtl islands. Every code-line label in the py-*-loop files carries
+   * this (pinned by tests/ci/py-code-ltr.test.mjs). */
+  code?: boolean;
 }) {
   /* Q3.8 — same migration the guided scenes took in Q3.7: pure-string
      children route through MixedLbl, which enforces the three text
@@ -209,6 +215,7 @@ export function ALbl({
         weight={weight}
         anchor={anchor}
         baseline="middle"
+        code={code}
       />
     );
   }

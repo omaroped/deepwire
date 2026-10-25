@@ -145,10 +145,10 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
         x={CARD.x} y={CARD.y} width={CARD.w} height={CARD.h} rx={10}
         fill="none" stroke="var(--hairline)" strokeWidth={1.2} opacity={0.7}
       />
-      <ALbl x={52} y={36} size={16} fill={AMBER} anchor="start">
+      <ALbl x={52} y={36} size={16} fill={AMBER} anchor="start" code>
         {L.tryKw}
       </ALbl>
-      <ALbl x={52} y={61} size={16} fill="var(--ink-2)" anchor="start">
+      <ALbl x={52} y={61} size={16} fill="var(--ink-2)" anchor="start" code>
         {L.stmtRisky}
       </ALbl>
 
@@ -161,7 +161,7 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
         <circle r={10} fill={DANGER} />
         {/* the Err tag rides ABOVE the ball — a 16 u line cannot live
             inside a r 10 circle (font law, Director 08:42) */}
-        <ALbl x={0} y={-24} size={16} fill={DANGER}>
+        <ALbl x={0} y={-24} size={16} fill={DANGER} code>
           {L.ballLbl}
         </ALbl>
         <animateMotion
@@ -185,7 +185,7 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
           dur={`${DUR}s`} repeatCount="indefinite" calcMode="spline"
           keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"
         />
-        <ALbl x={NET.x} y={NET.y + 20} size={16} fill={GREEN}>
+        <ALbl x={NET.x} y={NET.y + 20} size={16} fill={GREEN} code>
           {L.exceptCaught}
         </ALbl>
       </g>
@@ -201,10 +201,10 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
           x={44} y={50} width={104} height={22} rx={5}
           fill="none" stroke={AMBER} strokeWidth={1.4}
         />
-        <ALbl x={52} y={83} size={16} fill="var(--ink-3)" anchor="start">
+        <ALbl x={52} y={83} size={16} fill="var(--ink-3)" anchor="start" code>
           {L.stmtNext}
         </ALbl>
-        <ALbl x={352} y={48} size={16} fill={AMBER}>
+        <ALbl x={352} y={48} size={16} fill={AMBER} code>
           {L.tryExec}
         </ALbl>
       </g>
@@ -218,7 +218,7 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
         />
         <g>
           <circle r={7} fill={GREEN} />
-          <ALbl x={0} y={-20} size={16} fill={GREEN}>
+          <ALbl x={0} y={-20} size={16} fill={GREEN} code>
             {L.resultValue}
           </ALbl>
           <animateMotion
@@ -227,7 +227,7 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
           />
         </g>
         <line x1={340} y1={96} x2={400} y2={96} stroke={CYAN} strokeWidth={2.4} strokeLinecap="round" />
-        <ALbl x={370} y={84} size={16} fill={CYAN}>
+        <ALbl x={370} y={84} size={16} fill={CYAN} code>
           {L.finallyCall}
         </ALbl>
       </g>
@@ -239,7 +239,7 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
           keyTimes={handler.keyTimes} dur={`${DUR}s`} repeatCount="indefinite"
         />
         <circle cx={NET.x} cy={NET.y - 8} r={16} fill="none" stroke={GREEN} strokeWidth={1.6} />
-        <ALbl x={344} y={200} size={16} fill={GREEN}>
+        <ALbl x={344} y={200} size={16} fill={GREEN} code>
           {L.handlerRuns}
         </ALbl>
       </g>

@@ -119,7 +119,7 @@ export function PyTypesLoop({ lang }: AmbientSceneProps) {
           row sits at y 34..62 so the 16 u announcement badge keeps a
           9 u stack gap below it (the CI stack law). */}
       <rect x={206} y={34} width={68} height={28} rx={8} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.4} />
-      <ALbl x={240} y={48} size={16} fill={VIOLET}>
+      <ALbl x={240} y={48} size={16} fill={VIOLET} code>
         x
       </ALbl>
       <line x1={240} y1={62} x2={240} y2={68} stroke={VIOLET} strokeWidth={1.2} strokeDasharray="3 4" />
@@ -146,7 +146,7 @@ export function PyTypesLoop({ lang }: AmbientSceneProps) {
                   specimen (the quoted greeting ≈ 59 u at 16 u)
                   with 8 u padding */}
               <rect x={-38} y={-22} width={76} height={44} rx={9} fill="var(--card)" stroke={col} strokeWidth={1.8} />
-              <ALbl x={0} y={2} size={16} fill="var(--stage-ink)">
+              <ALbl x={0} y={2} size={16} fill="var(--stage-ink)" code>
                 {sp.v}
               </ALbl>
               <animateMotion
@@ -173,10 +173,10 @@ export function PyTypesLoop({ lang }: AmbientSceneProps) {
                   <rect x={BENCH_X - 44} y={BENCH_Y - 54} width={88} height={78} rx={10}
                     fill="none" stroke={col} strokeWidth={1.6} />
                   <rect x={BENCH_X - 34} y={BENCH_Y - 51} width={44} height={22} rx={6} fill={col} />
-                  <ALbl x={BENCH_X - 12} y={BENCH_Y - 40} size={16} fill="var(--card)">
+                  <ALbl x={BENCH_X - 12} y={BENCH_Y - 40} size={16} fill="var(--card)" code>
                     {sp.t}
                   </ALbl>
-                  <ALbl x={BENCH_X} y={BENCH_Y + 62} size={16} fill={GREEN}>
+                  <ALbl x={BENCH_X} y={BENCH_Y + 62} size={16} fill={GREEN} code>
                     {`type(x) → <class '${sp.t}'>`}
                   </ALbl>
                 </g>

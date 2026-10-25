@@ -141,7 +141,7 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
         fill="var(--card)" stroke={ACC} strokeWidth={2.2}
       />
       <rect x={M.x - 58} y={M.y - H / 2 - 12} width={116} height={24} rx={8} fill={ACC} />
-      <ALbl x={M.x} y={M.y - H / 2} size={16} fill="var(--card)">
+      <ALbl x={M.x} y={M.y - H / 2} size={16} fill="var(--card)" code>
         {PY_FUNCTIONS_LOOP_FN}
       </ALbl>
       {/* funnel + slot */}
@@ -194,7 +194,7 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
         <ALbl x={240} y={112} size={16} fill="var(--ink-2)">
           {L.frame}
         </ALbl>
-        <ALbl x={240} y={136} size={16} fill={VIOLET}>
+        <ALbl x={240} y={136} size={16} fill={VIOLET} code>
           {PY_FUNCTIONS_LOOP_X1}</ALbl>
         {/* the body line executes — the real greet body */}
         <g opacity={0}>
@@ -202,7 +202,7 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
             values={retGlow.values} keyTimes={retGlow.keyTimes}
             dur={`${DUR}s`} repeatCount="indefinite"
           />
-          <ALbl x={240} y={160} size={16} fill={GREEN}>
+          <ALbl x={240} y={160} size={16} fill={GREEN} code>
             {PY_FUNCTIONS_LOOP_BODY}</ALbl>
         </g>
         {/* the exec phase word rides the frame window (no own animate) */}

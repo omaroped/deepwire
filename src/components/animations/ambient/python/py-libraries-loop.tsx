@@ -230,23 +230,23 @@ export function PyLibrariesLoop({ lang }: AmbientSceneProps) {
       <Timed {...win(needWindow())} dur={DUR}>
         <g>
           <animate attributeName="opacity" values={pulse.values.join(";")} keyTimes={pulse.times.map((t) => frac(t, DUR)).join(";")} dur={`${DUR}s`} repeatCount="indefinite" />
-          <ALbl x={CARD_LBL_X} y={ROW_Y[0]} size={fs(16)} fill={VIOLET} anchor="start">{L.needLine}</ALbl>
+          <ALbl x={CARD_LBL_X} y={ROW_Y[0]} size={fs(16)} fill={VIOLET} anchor="start" code>{L.needLine}</ALbl>
         </g>
       </Timed>
 
       {/* the import — names the tool the instant it ARRIVES */}
       <Timed {...win(importWindow())} dur={DUR}>
-        <ALbl x={CARD_LBL_X} y={ROW_Y[1]} size={fs(16)} fill={CYAN} anchor="start">{L.importLine}</ALbl>
+        <ALbl x={CARD_LBL_X} y={ROW_Y[1]} size={fs(16)} fill={CYAN} anchor="start" code>{L.importLine}</ALbl>
       </Timed>
 
       {/* the call — one line reaches for the ready machinery */}
       <Timed {...win(callWindow())} dur={DUR}>
-        <ALbl x={CARD_LBL_X} y={ROW_Y[2]} size={fs(16)} fill={CYAN} anchor="start">{L.callLine}</ALbl>
+        <ALbl x={CARD_LBL_X} y={ROW_Y[2]} size={fs(16)} fill={CYAN} anchor="start" code>{L.callLine}</ALbl>
       </Timed>
 
       {/* the answer — the ready-made result lands and rests */}
       <Timed {...win(answerWindow())} dur={DUR}>
-        <ALbl x={CARD_LBL_X} y={ROW_Y[3]} size={fs(16)} fill={GREEN} anchor="start">{L.answerLine}</ALbl>
+        <ALbl x={CARD_LBL_X} y={ROW_Y[3]} size={fs(16)} fill={GREEN} anchor="start" code>{L.answerLine}</ALbl>
       </Timed>
 
       {/* two caption slots — the need→import half, then the call→answer

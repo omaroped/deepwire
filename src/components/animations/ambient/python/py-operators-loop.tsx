@@ -195,7 +195,7 @@ export function PyOperatorsLoop({ lang }: AmbientSceneProps) {
                 dur={`${DUR}s`} repeatCount="indefinite"
               />
               <rect x={GATE.x - 12} y={GATE.y - 14} width={44} height={28} rx={8} fill={c} />
-              <ALbl x={GATE.x + 10} y={GATE.y + 1} size={16} fill="var(--card)">
+              <ALbl x={GATE.x + 10} y={GATE.y + 1} size={16} fill="var(--card)" code>
                 {e.op}
               </ALbl>
             </g>
@@ -260,7 +260,7 @@ export function PyOperatorsLoop({ lang }: AmbientSceneProps) {
                   keyTimes={`0;${(e.resAt / DUR).toFixed(4)};${(e.resSeat / DUR).toFixed(4)};1`}
                 />
               </g>
-              <ALbl x={slotX} y={EQ_Y} size={16} fill={c}>
+              <ALbl x={slotX} y={EQ_Y} size={16} fill={c} code>
                 {`${e.a} ${e.op} ${e.b} = ${e.result}`}
               </ALbl>
             </g>

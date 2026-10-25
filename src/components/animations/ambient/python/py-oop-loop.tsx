@@ -131,10 +131,10 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
           repeatCount="indefinite"
         />
         <rect x={FRAME.x - 116} y={FRAME.y - 40} width={232} height={80} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.2} strokeDasharray="8 4" />
-        <ALbl x={FRAME.x} y={FRAME.y - 14} size={16} fill={ACC}>
+        <ALbl x={FRAME.x} y={FRAME.y - 14} size={16} fill={ACC} code>
           {L.klass}
         </ALbl>
-        <ALbl x={FRAME.x} y={FRAME.y + 10} size={16} fill="var(--ink-2)">
+        <ALbl x={FRAME.x} y={FRAME.y + 10} size={16} fill="var(--ink-2)" code>
           {L.attrsLine}
         </ALbl>
         {/* the press ram — rides the frame dip + 10px of its own stroke */}
@@ -168,14 +168,14 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
         <animate attributeName="opacity" values={cardWin.values} keyTimes={cardWin.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         <g data-motion-map="card-body:card-birth">
           <rect x={-60} y={-42} width={120} height={86} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
-          <ALbl x={0} y={-26} size={16} fill={GREEN}>
+          <ALbl x={0} y={-26} size={16} fill={GREEN} code>
             {L.objName}
           </ALbl>
           {/* the object's own data — readable from birth, before any call */}
-          <ALbl x={0} y={-8} size={16} fill={VIOLET}>
+          <ALbl x={0} y={-8} size={16} fill={VIOLET} code>
             {L.attrName}
           </ALbl>
-          <ALbl x={0} y={10} size={16} fill={VIOLET}>
+          <ALbl x={0} y={10} size={16} fill={VIOLET} code>
             {L.attrBatteryCard}
           </ALbl>
           {/* the method's effect stamps in strictly AFTER the body ran (L5):
@@ -183,7 +183,7 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
           <g data-motion-map="card-attributes:attribute-stamp" opacity={0}>
             <animate attributeName="opacity" values={applyWin.values} keyTimes={applyWin.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
             <line x1={-52} y1={10} x2={52} y2={10} stroke={AMBER} strokeWidth={2} strokeLinecap="round" />
-            <ALbl x={0} y={28} size={16} fill={VIOLET}>
+            <ALbl x={0} y={28} size={16} fill={VIOLET} code>
               {L.attrBatteryNewCard}
             </ALbl>
           </g>
@@ -227,7 +227,7 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
               the claim (it owns the SMIL) */}
           <g data-motion-map="call-line:impact-flash" opacity={0}>
             <animate attributeName="opacity" values={callWin.values} keyTimes={callWin.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-            <ALbl x={180} y={-64} size={16} fill={CYAN}>
+            <ALbl x={180} y={-64} size={16} fill={CYAN} code>
               {L.callLine}
             </ALbl>
           </g>

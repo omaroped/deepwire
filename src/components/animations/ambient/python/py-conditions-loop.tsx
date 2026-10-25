@@ -177,7 +177,7 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
 
       {/* the condition hangs over the fork (16 u font floor — the
           keyword text rides ALbl; MixedLbl keeps direction + isolate) */}
-      <ALbl x={CX} y={62} size={16} fill={CYAN}>
+      <ALbl x={CX} y={62} size={16} fill={CYAN} code>
         {PY_CONDITIONS_LOOP_COND}
       </ALbl>
 
@@ -188,7 +188,7 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
       />
       {/* the standalone keyword stays ltr + isolated through MixedLbl;
           the 16 u font floor (Director 08:42) sets its face here */}
-      <ALbl x={CX} y={CY + 1} size={16} fill={AMBER}>
+      <ALbl x={CX} y={CY + 1} size={16} fill={AMBER} code>
         {PY_CONDITIONS_LOOP_IF}
       </ALbl>
 
@@ -221,7 +221,7 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
       <ALbl x={100} y={180} size={16} fill={GREEN}>
         {L.trueBlock}
       </ALbl>
-      <ALbl x={100} y={204} size={16} fill={GREEN}>
+      <ALbl x={100} y={204} size={16} fill={GREEN} code>
         {PY_CONDITIONS_LOOP_BODY_T}
       </ALbl>
       <rect
@@ -231,7 +231,7 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
       <ALbl x={380} y={180} size={16} fill={DANGER}>
         {L.falseBlock}
       </ALbl>
-      <ALbl x={380} y={204} size={16} fill={DANGER}>
+      <ALbl x={380} y={204} size={16} fill={DANGER} code>
         {PY_CONDITIONS_LOOP_BODY_F}
       </ALbl>
 
@@ -295,7 +295,7 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
         <animate attributeName="opacity" values={readTrue.values} keyTimes={readTrue.keyTimes}
           dur={`${DUR}s`} repeatCount="indefinite"
         />
-        <ALbl x={400} y={70} size={16} fill={CYAN}>
+        <ALbl x={400} y={70} size={16} fill={CYAN} code>
           {PY_CONDITIONS_LOOP_SCORE_1}
         </ALbl>
       </g>
@@ -303,7 +303,7 @@ export function PyConditionsLoop({ lang }: AmbientSceneProps) {
         <animate attributeName="opacity" values={readFalse.values} keyTimes={readFalse.keyTimes}
           dur={`${DUR}s`} repeatCount="indefinite"
         />
-        <ALbl x={400} y={70} size={16} fill={CYAN}>
+        <ALbl x={400} y={70} size={16} fill={CYAN} code>
           {PY_CONDITIONS_LOOP_SCORE_2}
         </ALbl>
       </g>

@@ -26,6 +26,7 @@ import {
   FADE_S, PLATEAU_FLOOR_S, iterationStations, outroStart, plateauS,
 } from "../../src/lib/python/iteration.ts";
 import { readFileSync } from "node:fs";
+import { PY_LOOPS_LOOP_TEXTS as T } from "../../src/components/animations/ambient/python/py-loops-loop-texts.ts";
 
 /* ---------- L6: the stated rhythm ---------- */
 ok(`period ${PY_LOOP_DUR} s is inside the 20–40 s band (L6)`, PY_LOOP_DUR >= 20 && PY_LOOP_DUR <= 40);
@@ -76,10 +77,10 @@ ok("no print( call text anywhere in the rendered labels", !loopSrc.includes("pri
 strictEq("print(item) appears exactly once (the code chip)", (loopSrc.match(/L\.printCode/g) || []).length, 1);
 
 /* the five output slots sit INSIDE the output box and never collide.
-   Slots: x = 96 + i·62, baseline y = 222, box 58..442 × 172..238.
+   Slots: x = 124 + i·56, baseline y = 222, box 58..442 × 172..238.
    Width: MEASURED in the browser (getBBox at 16 u): تمر 21.2, قهوة
    28.2, زنجبيل 40.9 → ≤ 0.52 u per char; the law uses 0.55 (margin). */
-const OUT = { x0: 58, x1: 442, y0: 172, y1: 238, slotY: 222, slotX: (i) => 96 + i * 62, size: 16 };
+const OUT = { x0: 58, x1: 442, y0: 172, y1: 238, slotY: 222, slotX: (i) => 124 + i * 56, size: 16 };
 const halfW = (b) => (0.55 * OUT.size * b.length) / 2;
 BEADS.forEach((b, i) => {
   const l = OUT.slotX(i) - halfW(b);
@@ -91,6 +92,15 @@ BEADS.forEach((b, i) => {
     ok(`output "${b}" clears its left neighbour (gap ${(l - prevR).toFixed(0)} u)`, l - prevR >= 8);
   }
 });
+/* the 17:21 defect-2 law: the row label (item:/output: — the EN
+   "output:" is the LONGER at 7 glyphs) clears the FIRST value by
+   ≥ 8 u in BOTH languages (the EN collision the Director opened) */
+for (const lg of ["ar", "en"]) {
+  const rowLabel = T[lg].output;
+  const labelR = 70 + (0.55 * OUT.size * [...rowLabel].length) / 2;
+  const firstL = OUT.slotX(0) - halfW(BEADS[0]);
+  ok(`[${lg}] the "${rowLabel}" row label clears the first output value by ≥ 8 u (gap ${(firstL - labelR).toFixed(1)})`, firstL - labelR >= 8);
+}
 
 /* ---------- the font law (Director 08:42) ----------
    The ambient stage renders 340 px inside the 390 phone card

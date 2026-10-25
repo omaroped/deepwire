@@ -142,13 +142,13 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
       <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 18} size={16} fill="var(--ink-2)">
         {L.prog}
       </ALbl>
-      <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 42} size={16} fill="var(--ink-2)">
+      <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 42} size={16} fill="var(--ink-2)" code>
         {PY_FILES_LOOP_WITH}
       </ALbl>
-      <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 66} size={16} fill="var(--ink-2)">
+      <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 66} size={16} fill="var(--ink-2)" code>
         {PY_FILES_LOOP_WRITE}
       </ALbl>
-      <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 90} size={16} fill="var(--ink-2)">
+      <ALbl x={PANEL.x + PANEL.w / 2} y={PANEL.y + 90} size={16} fill="var(--ink-2)" code>
         {PY_FILES_LOOP_READ}
       </ALbl>
 
@@ -157,7 +157,7 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
         x={CARD.x} y={CARD.y} width={CARD.w} height={CARD.h} rx={12}
         fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.8}
       />
-      <ALbl x={CARD.x + CARD.w / 2} y={CARD.y + 14} size={16} fill="var(--ink-2)">
+      <ALbl x={CARD.x + CARD.w / 2} y={CARD.y + 14} size={16} fill="var(--ink-2)" code>
         {PY_FILES_LOOP_FILE}
       </ALbl>
       {[0, 1, 2].map((i) => (
@@ -219,7 +219,7 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
           values={outW.values} keyTimes={outW.keyTimes}
           dur={`${DUR}s`} repeatCount="indefinite"
         />
-        <ALbl x={300} y={OUT.y + 22} size={16} fill={GREEN}>
+        <ALbl x={300} y={OUT.y + 22} size={16} fill={GREEN} code>
           {PY_FILES_LOOP_RETURN}
         </ALbl>
       </g>

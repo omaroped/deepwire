@@ -127,3 +127,10 @@ py-operators-loop-ar-390-end.png (t=16) — 10 and 24 rested in their slots, 6 *
 py-operators-loop-en-390-begin.png — operands/the machine/results labels — matches: yes
 py-operators-loop-en-390-mid.png — the gear turned, 7 + 3 = 10 out — matches: yes
 py-operators-loop-en-390-end.png — both results rested — matches: yes
+
+---
+
+# VIEWED — the 17:21 two-defect fixes (L10, opened one by one)
+
+py-files-loop-ar-390-mid.png (after the code-LTR sweep) — THE BIDI DEFECT IS GONE: the program card now reads in true Python order — `with open("data.txt") as f:` / `f.write("السطر الأول")` / `print(f.read())` — the call precedes its Arabic string literal (LTR-isolated run, the Arabic as an rtl island), the cursor still rides its clear rail above the written line — matches: yes
+py-loops-loop-en-390-mid.png (after the output-row fix) — "output:" sits clear of the first value تمر with ≥ 8 u to spare, the accumulated values تسلسل along the row, and the item readout `item = "حليب"` renders LTR-isolated (code order, the Arabic value inside) — matches: yes

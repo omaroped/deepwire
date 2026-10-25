@@ -193,15 +193,15 @@ export function PyVariablesLoop({ lang }: AmbientSceneProps) {
       <Timed {...win(bindyWindow())} dur={DUR}>
         <g>
           <path d={arrowD} fill="none" stroke={VIOLET} strokeWidth={1.8} strokeDasharray="5 4" />
-          <ALbl x={BIND_LBL.x} y={BIND_LBL.y} size={fs(16)} weight={700} fill={VIOLET}>{L.bindLbl}</ALbl>
+          <ALbl x={BIND_LBL.x} y={BIND_LBL.y} size={fs(16)} weight={700} fill={VIOLET} code>{L.bindLbl}</ALbl>
           <rect x={BOX_Y.x} y={BOX_Y.y} width={BOX_Y.w} height={BOX_Y.h} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={1.8} />
-          <ALbl x={nameX(BOX_Y)} y={BOX_Y.y + NAME_DY} size={fs(16)} weight={700} fill={VIOLET}>{Y_NAME}</ALbl>
+          <ALbl x={nameX(BOX_Y)} y={BOX_Y.y + NAME_DY} size={fs(16)} weight={700} fill={VIOLET} code>{Y_NAME}</ALbl>
         </g>
       </Timed>
 
       {/* box x's name rides the solid box (dashed box = no name yet) */}
       <Timed {...win(solidXWindow())} dur={DUR}>
-        <ALbl x={nameX(BOX_X)} y={BOX_X.y + NAME_DY} size={fs(16)} weight={700} fill={ACC}>{X_NAME}</ALbl>
+        <ALbl x={nameX(BOX_X)} y={BOX_X.y + NAME_DY} size={fs(16)} weight={700} fill={ACC} code>{X_NAME}</ALbl>
       </Timed>
 
       {/* THE FIRST VALUE — settles at create, departs at the rebind */}
@@ -242,19 +242,19 @@ export function PyVariablesLoop({ lang }: AmbientSceneProps) {
 
       {/* the readout — a read of x yields its value (the box is USED) */}
       <Timed {...win(readWindow())} dur={DUR}>
-        <ALbl x={READ.x} y={READ.y} size={fs(16)} fill={CYAN}>{L.readout}</ALbl>
+        <ALbl x={READ.x} y={READ.y} size={fs(16)} fill={CYAN} code>{L.readout}</ALbl>
       </Timed>
 
       {/* the statement row — the program's CURRENT statement, swapped
           per beat; the three windows never co-run (the law pins it) */}
       <Timed {...win(stmt5Window())} dur={DUR}>
-        <ALbl x={240} y={CAP_Y} size={fs(16)} weight={700} fill={ACC}>{L.stmt5}</ALbl>
+        <ALbl x={240} y={CAP_Y} size={fs(16)} weight={700} fill={ACC} code>{L.stmt5}</ALbl>
       </Timed>
       <Timed {...win(stmt7Window())} dur={DUR}>
-        <ALbl x={240} y={CAP_Y} size={fs(16)} weight={700} fill={GREEN}>{L.stmt7}</ALbl>
+        <ALbl x={240} y={CAP_Y} size={fs(16)} weight={700} fill={GREEN} code>{L.stmt7}</ALbl>
       </Timed>
       <Timed {...win(stmtYWindow())} dur={DUR}>
-        <ALbl x={240} y={CAP_Y} size={fs(16)} weight={700} fill={VIOLET}>{L.stmtY}</ALbl>
+        <ALbl x={240} y={CAP_Y} size={fs(16)} weight={700} fill={VIOLET} code>{L.stmtY}</ALbl>
       </Timed>
     </Amb>
   );

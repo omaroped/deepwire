@@ -117,7 +117,7 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
   return (
     <Amb title={PY_SETS_LOOP_TITLES[lang ?? "ar"]}>
       {/* the real algorithm line — the for..of that feeds s.add() */}
-      <ALbl x={114} y={18} size={16} fill="var(--ink-2)">
+      <ALbl x={114} y={18} size={16} fill="var(--ink-2)" code>
         {`for v in [${SOURCE.join(", ")}]:`}
       </ALbl>
 
@@ -147,7 +147,7 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
                 opacity={0.8}
               />
             ) : null}
-            <ALbl x={qx} y={QY + 1} size={16} fill={isDup ? DANGER : "var(--ink-2)"}>
+            <ALbl x={qx} y={QY + 1} size={16} fill={isDup ? DANGER : "var(--ink-2)"} code>
               {`${v}`}
             </ALbl>
           </g>
@@ -170,7 +170,7 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
 
       {/* the pool — the set body, my_set */}
       <ellipse cx={POOL.cx} cy={POOL.cy} rx={POOL.rx} ry={POOL.ry} fill="var(--card)" stroke={ACC} strokeWidth={2.4} />
-      <ALbl x={POOL.cx} y={50} size={16} fill={ACC}>
+      <ALbl x={POOL.cx} y={50} size={16} fill={ACC} code>
         {"my_set"}
       </ALbl>
 
@@ -202,7 +202,7 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
               stroke={CYAN}
               strokeWidth={1.8}
             />
-            <ALbl x={SEAT[i][0]} y={SEAT[i][1] + 1} size={16} fill={CYAN}>
+            <ALbl x={SEAT[i][0]} y={SEAT[i][1] + 1} size={16} fill={CYAN} code>
               {`${v}`}
             </ALbl>
           </g>
@@ -220,7 +220,7 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
         />
         <circle cx={lastSeat[0]} cy={lastSeat[1]} r={21} fill="none" stroke={GREEN} strokeWidth={1.6} opacity={0.55} />
         <circle cx={lastSeat[0]} cy={lastSeat[1]} r={16} fill="var(--panel)" stroke={CYAN} strokeWidth={1.8} />
-        <ALbl x={lastSeat[0]} y={lastSeat[1] + 1} size={16} fill={CYAN}>
+        <ALbl x={lastSeat[0]} y={lastSeat[1] + 1} size={16} fill={CYAN} code>
           {`${completeSet[completeSet.length - 1]}`}
         </ALbl>
       </g>
@@ -243,10 +243,10 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
           strokeWidth={1.8}
           strokeDasharray="5 4"
         />
-        <ALbl x={GATE.x} y={GATE.y + 1} size={16} fill={VIOLET}>
+        <ALbl x={GATE.x} y={GATE.y + 1} size={16} fill={VIOLET} code>
           {`${DUP.value}`}
         </ALbl>
-        <ALbl x={GATE.x - 6} y={GATE.y + 32} size={16} fill={VIOLET}>
+        <ALbl x={GATE.x - 6} y={GATE.y + 32} size={16} fill={VIOLET} code>
           {`s.add(${DUP.value})`}
         </ALbl>
         <ALbl x={GATE.x - 50} y={GATE.y - 28} size={16} fill="var(--ink-2)">
@@ -281,7 +281,7 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
           dur={`${DUR}s`}
           repeatCount="indefinite"
         />
-        <ALbl x={220} y={228} size={16} fill={CYAN}>
+        <ALbl x={220} y={228} size={16} fill={CYAN} code>
           {`my_set = {${grownSet.join(", ")}}`}
         </ALbl>
       </g>
@@ -293,7 +293,7 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
           dur={`${DUR}s`}
           repeatCount="indefinite"
         />
-        <ALbl x={220} y={228} size={16} fill={CYAN}>
+        <ALbl x={220} y={228} size={16} fill={CYAN} code>
           {`my_set = {${completeSet.join(", ")}}`}
         </ALbl>
       </g>
@@ -307,7 +307,7 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
           dur={`${DUR}s`}
           repeatCount="indefinite"
         />
-        <ALbl x={472} y={228} size={16} fill={GREEN} anchor="end">
+        <ALbl x={472} y={228} size={16} fill={GREEN} anchor="end" code>
           {`${probe.value} in my_set → ${probe.found ? "True" : "False"}`}
         </ALbl>
       </g>

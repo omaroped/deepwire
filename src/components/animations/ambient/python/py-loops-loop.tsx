@@ -137,7 +137,7 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
         return (
           <g key={`r${b}`} opacity={0} data-motion-map="item-readout:readout-sync+bead-window">
             <animate attributeName="opacity" values={h.values} keyTimes={h.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-            <ALbl x={210} y={188} size={16} fill={CYAN}>
+            <ALbl x={210} y={188} size={16} fill={CYAN} code>
               {`item = "${b}"`}
             </ALbl>
           </g>
@@ -155,7 +155,7 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
         return (
           <g key={`o${b}`} opacity={0} data-motion-map="console-line:output-accumulate">
             <animate attributeName="opacity" values={h.values} keyTimes={h.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-            <ALbl x={96 + i * 62} y={222} size={16} fill={GREEN}>
+            <ALbl x={124 + i * 56} y={222} size={16} fill={GREEN}>
               {b}
             </ALbl>
           </g>
@@ -164,7 +164,7 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
 
       {/* the CODE chip, shown once in the readout row (the outputs are
           the values themselves — the call text is not the output) */}
-      <ALbl x={430} y={188} size={16} fill="var(--ink-3)" anchor="end">
+      <ALbl x={430} y={188} size={16} fill="var(--ink-3)" anchor="end" code>
         {L.printCode}
       </ALbl>
 

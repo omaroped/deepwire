@@ -208,7 +208,9 @@ export function RbLocalizationScene({ step, stepT = 0, labels }: GuidedSceneProp
   if (narrow) {
     return (
       <Scene title={L.title} dwg="DWG RBT-09 · LOCALIZATION" accentVar={ACC} w={390} h={680}>
-        <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
+        {/* y 22: the 16-u hint block starts at 44 — the 18-u title's bbox
+            (11.2..32.8) clears it (the 42-char wrapped hints are 2 lines) */}
+        <Lbl x={195} y={22} size={18} weight={700}>{L.title}</Lbl>
         {step === 0 ? <MStepWhere labels={L} /> : null}
         {step === 1 ? <MStepMove labels={L} stepT={stepT} /> : null}
         {step === 2 ? <MStepSense labels={L} stepT={stepT} /> : null}
@@ -221,7 +223,9 @@ export function RbLocalizationScene({ step, stepT = 0, labels }: GuidedSceneProp
   return (
     <Scene title={L.title} dwg="DWG RBT-09 · LOCALIZATION" accentVar={ACC}>
       {/* the top band is the only label lane above the room */}
-      <Lbl x={480} y={30} size={20} weight={700}>{L.title}</Lbl>
+      {/* y 64: at y30 the title ran 0.6 under the floating top-centre
+          chrome pill (the 1440 chrome findings the regate caught) */}
+      <Lbl x={480} y={64} size={20} weight={700}>{L.title}</Lbl>
       <Lbl x={742} y={30} size={14} fill="var(--ink-2)">{hints[step] ?? L.s1Hint}</Lbl>
       {step === 0 ? <StepWhere labels={L} /> : null}
       {step === 1 ? <StepMove labels={L} stepT={stepT} /> : null}

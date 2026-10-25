@@ -125,7 +125,7 @@ export function RangeRays({ view, from, landmarks, ranges, fmt, color = AMBER, d
         return (
           <g key={lm.id}>
             <line x1={o.x} y1={o.y} x2={s.x} y2={s.y} stroke={color} strokeWidth={1.4} strokeDasharray="5 5" opacity={0.8} />
-            <Lbl x={q2(mx + px * RAY_LABEL_OFF)} y={q2(my + py * RAY_LABEL_OFF)} size={14} weight={700} fill={color}>
+            <Lbl x={q2(mx + px * RAY_LABEL_OFF)} y={q2(my + py * RAY_LABEL_OFF)} size={16} weight={700} fill={color}>
               {fmt(ranges[i])}
             </Lbl>
           </g>
@@ -218,7 +218,7 @@ export function MiniErrorPlot({ box, title, vals, idx, color = CYAN }: {
   const cur = Math.max(0, Math.min(vals.length - 1, idx));
   return (
     <g>
-      <Lbl x={box.x + 2} y={box.y - 8} size={14} anchor="start" fill={color}>{title}</Lbl>
+      <Lbl x={box.x + 2} y={box.y - 8} size={16} anchor="start" fill={color}>{title}</Lbl>
       <rect x={box.x} y={box.y} width={box.w} height={box.h} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} />
       {/* the 0-line axis */}
       <line x1={inner.x} y1={yOf(0)} x2={inner.x + inner.w} y2={yOf(0)} stroke={INK3} strokeWidth={1} strokeDasharray="3 4" opacity={0.7} />

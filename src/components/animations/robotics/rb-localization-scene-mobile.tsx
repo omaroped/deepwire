@@ -4,9 +4,10 @@
    Rb-localization scene — MOBILE composition (6-d, D18).
    At 390 the 960×540 room shrank to ~330 px and every label
    fell under the 12 px law. Authored AT the phone width
-   (viewBox 390×680, rendered ≈ 1:1 — author sizes ARE rendered
-   sizes, everything ≥ 12): the room fitted to a 390×400 stage
-   band (kit fitView, 16 px pad), the step's readouts stacked
+   (viewBox 390×680): nothing authored under 16 u — the vt
+   stage scale lands 16 u at ≈12.7 px @360 / ≈13.9 px @390
+   (the 17:25 fix lane). The room fitted to a 390×400 stage
+   band (kit fitView, 16 px pad, +6 px down for the hint lane), the step's readouts stacked
    BELOW the map (chip lane y ≈ 372 + panel 446..636) — the
    rb-ik D4l stacked-card architecture: same kit, same scenario,
    same beat-for-beat story, phone-shaped. One importer:
@@ -19,7 +20,7 @@ import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { Lbl, Chip, Note } from "../shared";
 import type { RbLocalizationLabels } from "./rb-localization-scene-labels";
-import { MobileRobotGlyph, Room, Landmark, arDigits, fitView, fmtLen, q2, type View } from "./rb-kit";
+import { MobileRobotGlyph, Room, Landmark, arDigits, fitView, makeView, fmtLen, q2, type View } from "./rb-kit";
 import { weightedEstimate } from "@/lib/localization/particle-filter";
 import { buildGuidedRun, buildRepeatRun, WALLS, LANDMARKS } from "@/lib/localization/scenario";
 import {
@@ -34,7 +35,11 @@ import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
    Same bounds as the desktop VIEW, fitted to 390×400 with a
    16 px pad: pxPerM = 40.68, origin (32.28, 322.04) — the walls
    land at x 32..358, y 78..322 and the hatches stay inside. */
-const MVIEW: View = fitView({ minX: -0.4, minY: -0.4, maxX: 8.4, maxY: 6.4 }, 390, 400, 16);
+const MVIEW_BASE: View = fitView({ minX: -0.4, minY: -0.4, maxX: 8.4, maxY: 6.4 }, 390, 400, 16);
+/* +6 px down: the 16-u hint block ends at 74.4 — the shifted walls (84)
+   and their hatches (≈77) clear it (the fit centres the room, so the
+   whole world moves through the ONE map) */
+const MVIEW: View = makeView({ x: MVIEW_BASE.origin.x, y: MVIEW_BASE.origin.y + 6 }, MVIEW_BASE.pxPerM);
 
 /* ---------- the shared run (memoized inside scenario — one build) ----------
    Mirrors of the desktop scene's module constants: one story, two
@@ -173,19 +178,45 @@ function MStageRoom({ lang }: { lang: "ar" | "en" }) {
   );
 }
 
-/* the hint lane: one 13 u line at y 56 — the top wall sits at y ≈ 78 and
-   its hatches reach y ≈ 71, so the lane stays clear of the room */
+/* the hint lane: the room's top wall sits at y ≈ 78 and its hatches
+   reach y ≈ 71, so the wrapped 16-u block (42-char greedy wrap) holds
+   two lines at y 42/63 — 70.4 bottom clears the hatches */
+const wrapLines = (s: string): string[] => {
+  if (s.length <= 42) return [s];
+  const out: string[] = [];
+  let cur = "";
+  for (const w of s.split(" ")) {
+    const cand = cur ? `${cur} ${w}` : w;
+    if (cand.length > 42 && cur) {
+      out.push(cur);
+      cur = w;
+    } else {
+      cur = cand;
+    }
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+
 function MHint({ text }: { text: string }) {
-  return <Lbl x={195} y={56} size={13} fill="var(--ink-2)">{text}</Lbl>;
+  const lines = text.split(/: | — /).flatMap(wrapLines).slice(0, 2);
+  const ys = lines.length === 2 ? [44, 65] : [55];
+  return (
+    <>
+      {lines.map((ln, i) => (
+        <Lbl key={i} x={195} y={ys[i]} size={16} fill="var(--ink-2)">{ln}</Lbl>
+      ))}
+    </>
+  );
 }
 
 /* the chip lane under the map (y 372 — below the hatches, above the band) */
-function MLaneChip({ label, color, glow = false, fontSize = 13, delay = 0.6 }: {
-  label: string; color: string; glow?: boolean; fontSize?: number; delay?: number;
+function MLaneChip({ label, color, glow = false, delay = 0.6 }: {
+  label: string; color: string; glow?: boolean; delay?: number;
 }) {
   return (
     <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, ...EASE }}>
-      <Chip x={195} y={372} label={label} color={color} fontSize={fontSize} h={30} glow={glow} />
+      <Chip x={195} y={372} label={label} color={color} fontSize={16} h={30} glow={glow} />
     </motion.g>
   );
 }
@@ -206,8 +237,8 @@ function MPanel({ children }: { children: ReactNode }) {
 function MReadout({ y, label, value, color }: { y: number; label: string; value: string; color?: string }) {
   return (
     <g>
-      <Lbl x={36} y={y} size={12.5} anchor="start" fill="var(--ink-3)">{label}</Lbl>
-      <Lbl x={354} y={y} size={13} weight={700} anchor="end" fill={color ?? "var(--ink)"}>{value}</Lbl>
+      <Lbl x={36} y={y} size={16} anchor="start" fill="var(--ink-3)">{label}</Lbl>
+      <Lbl x={354} y={y} size={16} weight={700} anchor="end" fill={color ?? "var(--ink)"}>{value}</Lbl>
     </g>
   );
 }
@@ -243,7 +274,7 @@ export function MStepWhere({ labels: L }: { labels: RbLocalizationLabels }) {
       <MLaneChip label={fillTpl(L.hypChip, { n: fmtCount(N, L.lang) })} color={VIOLET} delay={0.85} />
       {/* the paragraph card under the map (grow-aware exact-metric wrap) */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, ...EASE }}>
-        <Note x={16} y={452} w={358} lines={[fillTpl(L.mWhereBody, { n: fmtCount(N, L.lang) })]} color={VIOLET} size={13} />
+        <Note x={16} y={452} w={358} lines={[fillTpl(L.mWhereBody, { n: fmtCount(N, L.lang) })]} color={VIOLET} size={16} />
       </motion.g>
     </motion.g>
   );
@@ -266,9 +297,9 @@ export function MStepMove({ labels: L, stepT }: { labels: RbLocalizationLabels; 
       {/* the true robot glides truth0→truth1; the kit draws its trail */}
       <MobileRobotGlyph pose={pose} view={MVIEW} trail={legTrail(G.truth0, pose)} />
       {/* the desktop note collapsed to a compact chip line under the map */}
-      <MLaneChip label={L.motionNote} color={AMBER} fontSize={12.5} delay={0.45} />
+      <MLaneChip label={L.motionNote} color={AMBER} delay={0.45} />
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, ...EASE }}>
-        <Note x={16} y={452} w={358} lines={[L.motionNoteBody]} color={AMBER} size={13} />
+        <Note x={16} y={452} w={358} lines={[L.motionNoteBody]} color={AMBER} size={16} />
       </motion.g>
     </motion.g>
   );
@@ -304,16 +335,20 @@ export function MStepSense({ labels: L, stepT }: { labels: RbLocalizationLabels;
       <MobileRobotGlyph pose={G.truth1} view={MVIEW} />
       <MLaneChip label={L.senseChip} color={GREEN} glow delay={0.9} />
       <MPanel>
-        <Lbl x={36} y={478} size={13} weight={700} anchor="start" fill={GREEN}>{L.mRangesTitle}</Lbl>
+        <Lbl x={36} y={478} size={16} weight={700} anchor="start" fill={GREEN}>{L.mRangesTitle}</Lbl>
         {LANDMARKS.map((lm, i) => {
           const id = L.lang === "ar" ? arDigits(String(lm.id)) : String(lm.id);
           return (
             <Chip key={lm.id} x={CELL_X[i % 2]} y={CELL_Y[Math.floor(i / 2)]}
-              label={`${id} · ${fmtLen(G.ranges[i], L.lang)}`} color={AMBER} fontSize={12.5} h={30}
+              label={`${id} · ${fmtLen(G.ranges[i], L.lang)}`} color={AMBER} fontSize={16} h={30}
             />
           );
         })}
-        <Lbl x={195} y={614} size={12} fill="var(--ink-3)">{L.mRangeNote}</Lbl>
+        {/* the note wraps inside the panel at 16 u (82 AR chars ≈ 615 px
+            on one line — two greedy-wrapped lines at 596/617) */}
+        {wrapLines(L.mRangeNote).slice(0, 2).map((ln, i) => (
+          <Lbl key={i} x={195} y={596 + i * 21} size={16} fill="var(--ink-3)">{ln}</Lbl>
+        ))}
       </MPanel>
     </motion.g>
   );
@@ -335,7 +370,7 @@ export function MStepResample({ labels: L, stepT }: { labels: RbLocalizationLabe
       <BeliefEllipse view={MVIEW} cx={est.x} cy={est.y} sxx={est.sxx} syy={est.syy} sxy={est.sxy} />
       <circle cx={estS.x} cy={estS.y} r={4} fill={VIOLET} className="dw-glow-robotics" />
       <MobileRobotGlyph pose={G.truth1} view={MVIEW} />
-      <MLaneChip label={chip} color={GREEN} glow fontSize={12.5} delay={0.6} />
+      <MLaneChip label={chip} color={GREEN} glow delay={0.6} />
       <MPanel>
         <MReadout y={492} label={L.mErrBefore} value={fmtLen(G.errors.sensed, L.lang)} />
         <MReadout y={530} label={L.mErrAfter} value={fmtLen(G.errors.resampled, L.lang)} color={GREEN} />
@@ -391,8 +426,12 @@ export function MStepRepeat({ labels: L, stepT }: { labels: RbLocalizationLabels
       <MobileRobotGlyph pose={pose} view={MVIEW} trail={repeatTrail(k, smooth(mt))} />
       {/* the mini error plot: uniform → moved → first fix → 4 cycles */}
       <MiniErrorPlot box={PLOT_BOX_M} title={L.plotTitle} vals={R.fullErrSeries} idx={idx} color={CYAN} />
+      {/* the AMCL caption wraps to two 16-u lines (66 AR chars ≈ 462 px
+          — a one-line chip would run past the 390 edge) */}
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, ...EASE }}>
-        <Chip x={195} y={618} label={L.amclCaption} color={CYAN} fontSize={12.5} h={26} />
+        {L.amclCaption.split(/: /).flatMap(wrapLines).slice(0, 2).map((ln, i) => (
+          <Lbl key={i} x={195} y={606 + i * 21} size={16} fill={CYAN}>{ln}</Lbl>
+        ))}
       </motion.g>
     </motion.g>
   );

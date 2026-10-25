@@ -34,12 +34,18 @@ type BoundsSpec = { min: number; max: number; unit?: string; keys?: string[]; to
 function compile(domain: string, id: string, spec: BoundsSpec): CompiledMetric {
   const latin: RegExp[] = [], arabic: string[] = [], attach: { re: RegExp; m: number }[] = [];
   for (const t of spec.tokens ?? []) {
+    /* µ/μ-prefixed tokens (µs) cannot carry a LEADING \b — µ is a
+       non-word char, so the boundary never fires after a space or a
+       digit ("1500 µs"). Drop the leading \b for them; the trailing
+       one still keeps them off longer Latin words. */
+    const microPrefix = typeof t === "string" ? /^[µμ]/.test(t) : /^[µμ]/.test(t.t);
+    const lead = microPrefix ? "" : "\\b";
     if (typeof t === "string") {
-      if (/[a-zA-Z]/.test(t)) latin.push(new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"));
+      if (/[a-zA-Z]/.test(t)) latin.push(new RegExp(`${lead}${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"));
       else arabic.push(t);
     } else {
       const pat = t.t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const re = /[a-zA-Z]/.test(t.t) ? new RegExp(`\\b${pat}\\b`, "i") : new RegExp(pat);
+      const re = /[a-zA-Z]/.test(t.t) ? new RegExp(`${lead}${pat}\\b`, "i") : new RegExp(pat);
       attach.push({ re, m: t.m ?? 1 });
     }
   }

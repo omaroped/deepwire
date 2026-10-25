@@ -17,9 +17,9 @@ questions:
       - { ar: "180° — النبضة عند نهاية النافذة 500–2500 µs فأقصى مدى السيرفو", en: "180° — the pulse sits at the end of the 500–2500 µs window, the servo's full range" }
       - { ar: "90° — التسعون درجة عند النصف 1500 µs لا عند أقصى النافذة", en: "90° — ninety degrees sits at the middle 1500 µs, not at the window's end" }
       - { ar: "360° — السيرفو هواة يقف عند 180° ولا يكمل دورة كاملة", en: "360° — a hobby servo stops at 180° and never completes a full turn" }
-      - { ar: "2500° — العرض بوحدات µs والزاوية درجات: كل 11.1 µs تقريبًا درجة", en: "2500° — the width is in µs and the angle in degrees: about 11.1 µs per degree" }
+      - { ar: "الخلط بين الوحدتين: عرض النبضة 2500 µs ليس زاوية، وكل 11.1 µs تقريبًا تساوي درجة", en: "Mixed units: the 2500 µs width is not an angle — about 11.1 µs per degree" }
     correctIndex: 0
-    explanation: { ar: "الخريطة خطية: 500 µs → 0° و1500 µs → 90° و2500 µs → 180°، أي 11.1 µs لكل درجة تقريبًا. و2500° ليست وحدة زاوية، والدوران الكامل ليس من نصيب السيرفو.", en: "The mapping is linear: 500 µs → 0°, 1500 µs → 90°, 2500 µs → 180° — about 11.1 µs per degree. And 2500° is no angle unit; a full turn is not a hobby servo's job." }
+    explanation: { ar: "الخريطة خطية: 500 µs → 0° و1500 µs → 90° و2500 µs → 180°، أي 11.1 µs لكل درجة تقريبًا. والزاوية فوق 180° خارج نافذة السيرفو، والدوران الكامل ليس من نصيبه.", en: "The mapping is linear: 500 µs → 0°, 1500 µs → 90°, 2500 µs → 180° — about 11.1 µs per degree. An angle beyond 180° is outside the servo window; a full turn is not a hobby servo's job." }
   - id: rb-actuators-q3
     kind: mcq
     prompt: { ar: "لماذا يُعدّ الستيبر دقيق الموضع وهو بلا أي حساس؟", en: "Why is a stepper position-precise even with no sensor at all?" }

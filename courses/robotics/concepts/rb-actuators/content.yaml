@@ -114,3 +114,9 @@ loop:
   ar: "على ساعة واحدة تتنفس ثلاث إشارات: موجة PWM تقصّ الجهد فيلفّ العجلة بسرعة واجبها، ونبضة عرضها يحدد الزاوية فيقف ذراع السيرفو عندها، وسلسلة نبضات تُعدّ فيقفز قرص الستيبر خطوة خطوة — ثم تعود الدورة إلى الأبد"
 
   en: "on one clock three signals breathe: a PWM wave chops the voltage and the wheel spins at its duty's speed, a pulse's width names the angle and the servo arm holds it, a pulse train is counted and the stepper dial steps forward — then the cycle restarts forever"
+
+motionIdeas:
+  - id: signal-drive
+    ar: "على ساعة واحدة ثلاث إشارات تقود ثلاثة محركات: واجب تشغيل موجة PWM يتنفس 0%→100%→0% فيلفّ العجلة بسرعة واجبها تحت موجة 2 ms الساكنة، وعرض نبضة السيرفو يقفز 500→1500→2500 µs داخل إطار 20 ms فيلتفت الذراع إلى 90° ثم 180° ويثبت، وخمس نبضات ستيبر تُعدّ فيقفز قرص ×40 خطوة 72° حتى يكمل دورة كاملة — ثم يُصفَّر العدّ وتعيش الدورة"
+    en: "on one clock three signals drive three motors: a PWM duty breathes 0%→100%→0% and the wheel spins at its duty's speed over the static 2 ms carrier, the servo pulse width steps 500→1500→2500 µs inside the 20 ms frame and the arm turns to 90° then 180° and settles, five stepper pulses are counted and the ×40 dial jumps 72° per pulse through one full turn — then the count clears and the cycle lives again"
+    steps: []

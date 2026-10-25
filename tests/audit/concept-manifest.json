@@ -244,7 +244,7 @@
       "titleEn": "Actuators & Motors",
       "minutes": 7,
       "difficulty": 2,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "rb-sensors",

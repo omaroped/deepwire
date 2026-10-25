@@ -159,7 +159,16 @@ ok("state estimate equals the canonical state math for the full catalog", () => 
   // loop, full-390 shots) raised 7094 → 7222 (+128) — w2, commit cd4d823)
   // D12: rb-pid rebuilt on the real plant sim (400-step series in the scene, stacked
   // contribution traces, 24s settle loop with 28 keyTimes) raised 7222 → 7318 (+96))
-  assert(r.estimatedStates === 7318, `estimatedStates=${r.estimatedStates}`);
+  // D10: rb-sensors rebuilt on the pure module (5 sensors with live geometric
+  // readings + noise scatter, loop rebuilt 12s → 28s: loop states 2 langs ×
+  // 113 ticks vs 49) raised 7094 → 7222 (+128 = 2 langs × 64 ticks)
+  // D11: rb-actuators rebuilt on the pure signal mappings (cutaway scene with
+  // synced scopes, generated 24s three-panel loop, 390 composition) raised 7222 → 7318 (+96);
+  // motion-map ratchet: the loop's caption Timeds baselined, movers claimed via signal-drive)
+  // D11: rb-actuators rebuilt on the pure signal mappings (cutaway scene with
+  // synced scopes, generated 24s three-panel loop, 390 composition) raised 7318 → 7414 (+96);
+  // motion-map ratchet: the loop's caption Timeds baselined, movers claimed via signal-drive)
+  assert(r.estimatedStates === 7414, `estimatedStates=${r.estimatedStates}`);
 });
 
 /* ---------- 5. first-match-wins determinism ---------- */

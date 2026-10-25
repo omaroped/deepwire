@@ -51,6 +51,8 @@ import {
 } from "./rb-actuators-scene-parts";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { MStepConvert, MStepDc, MStepServo, MStepStepper, MStepChoose } from "./rb-actuators-scene-mobile";
 
 /* the lesson's own numbers (content.yaml / signals laws): duty
    0.6 → ω 7.2 rad/s; one stepper pulse = 1.8°; the magnifier
@@ -66,6 +68,24 @@ const SVW = 500 - 2 * SCOPE_PAD_X; /* its inner span */
 
 export function RbActuatorsScene({ step, stepT = 0, labels }: GuidedSceneProps<RbActuatorsLabels>) {
   const L = labels;
+  /* 11-d (D11): at phone widths the desktop's 112 u cutaways halve and
+     every label falls under the 12 px law. The mobile composition is
+     authored AT the phone width (390×680 stacked — the rb-localization
+     6-d / rb-planning 9-d pattern). The hook is SSR-safe: the first
+     client render matches the server's desktop tree. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <Scene title={L.title} dwg="DWG RBT-05 · MOTORS" accentVar={ACC} w={390} h={680}>
+        <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
+        {step === 0 ? <MStepConvert labels={L} stepT={stepT} /> : null}
+        {step === 1 ? <MStepDc labels={L} stepT={stepT} /> : null}
+        {step === 2 ? <MStepServo labels={L} stepT={stepT} /> : null}
+        {step === 3 ? <MStepStepper labels={L} stepT={stepT} /> : null}
+        {step === 4 ? <MStepChoose labels={L} stepT={stepT} /> : null}
+      </Scene>
+    );
+  }
   const hints = [L.s1Hint, L.s2Hint, L.s3Hint, L.s4Hint, L.s5Hint];
   return (
     <Scene title={L.title} dwg="DWG RBT-05 · MOTORS" accentVar={ACC}>

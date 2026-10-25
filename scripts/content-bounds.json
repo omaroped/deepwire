@@ -568,6 +568,32 @@
         "kg",
         "gram"
       ]
+    },
+    "pulse_us": {
+      "min": 1,
+      "max": 50000,
+      "unit": "µs",
+      "note": "servo pulses 500-2500 µs, per-degree conversions ~11 µs; a sub-microsecond or >50 ms microsecond-scale claim is impossible",
+      "tokens": [
+        "µs",
+        "μs",
+        "us",
+        "ميكروثانية",
+        "ميكرو ثانية",
+        "ميكروثان"
+      ]
+    },
+    "period_ms": {
+      "min": 0.1,
+      "max": 60000,
+      "unit": "ms",
+      "note": "PWM frame 2 ms (500 Hz), servo frame 20 ms (50 Hz), control loop periods — a millisecond timing claim outside [0.1, 60000] is impossible",
+      "tokens": [
+        "ms",
+        "مللي ثانية",
+        "ملليثانية",
+        "ملّي ثانية"
+      ]
     }
   },
   "python": {

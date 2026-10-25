@@ -1,33 +1,71 @@
 /* ============================================================
-   Rb-slam scene labels (bilingual contract)
-   AR truth first, EN mirror — every string grounded in
-   courses/robotics/concepts/rb-slam/content.yaml (the map ↔ pose
-   knot, the painting fan, drift, loop closure, where it serves you).
+   Rb-slam scene labels (bilingual contract) — D7 rebuild.
+   AR truth first, EN mirrors it. One key per Lbl/Chip usage —
+   the .tsx files (scene + parts + phone) carry geometry and
+   technical Latin tokens only, zero prose literals. `lang`
+   travels inside the tree so the kit formatters can localize
+   digits at the display boundary (never hand-typed digits).
+
+   Key → step map (desktop + phone share this tree):
+   - root: title · lang
+   - s0 puzzle: s1Hint · mapQ · poseQ · bothAtOnce · gridWord ·
+     cellsWord
+   - s1 fan: s2Hint · fanChip · painted · coverage · station ·
+     raysWord · rangeWord · pathWord
+   - s2 drift: s3Hint · driftChip · believed · truth
+   - s3 closure: s4Hint · closureChip · loopErrWord · odomEdge ·
+     matchEdge · startNode · straightChip · residual
+   - s4 everywhere: s5Hint · colLoc · colMap · colSlam · locLine ·
+     mapLine · slamLine · realWorld · vacuum · warehouse · indoor ·
+     footer
+   (`indoor` and `footer` are phone-composition keys; `painted`
+   and `station` label the s1 fan. Arabic keeps the technical
+   tokens Latin — SLAM — and ليدار is lidar in Arabic script.)
    ============================================================ */
 
 export interface RbSlamLabels {
   title: string;
+  /** the labels tree knows its own language — the formatters need it */
+  lang: "ar" | "en";
   s1Hint: string;
   s2Hint: string;
   s3Hint: string;
   s4Hint: string;
   s5Hint: string;
-  /* step 1 — the chicken-and-egg puzzle */
+  /* step 0 — the map ↔ pose knot */
   mapQ: string;
   poseQ: string;
   bothAtOnce: string;
-  /* step 2 — the fan paints */
+  gridWord: string;
+  cellsWord: string;
+  /* step 1 — the lidar fan paints */
   fanChip: string;
   painted: string;
-  /* step 3 — drift creeps in */
+  coverage: string;
+  station: string;
+  raysWord: string;
+  rangeWord: string;
+  pathWord: string;
+  /* step 2 — drift creeps in */
   driftChip: string;
   believed: string;
   truth: string;
-  /* step 4 — closing the loop */
+  /* step 3 — closing the loop */
   closureChip: string;
-  straightChip: string;
+  loopErrWord: string;
+  odomEdge: string;
+  matchEdge: string;
   startNode: string;
-  /* step 5 — where it serves you */
+  straightChip: string;
+  residual: string;
+  /* step 4 — where it serves you */
+  colLoc: string;
+  colMap: string;
+  colSlam: string;
+  locLine: string;
+  mapLine: string;
+  slamLine: string;
+  realWorld: string;
   vacuum: string;
   warehouse: string;
   indoor: string;
@@ -36,46 +74,84 @@ export interface RbSlamLabels {
 
 export const RB_SLAM_SCENE_LABELS: Record<"ar" | "en", RbSlamLabels> = {
   ar: {
-    title: "الرسم مع التحديد SLAM",
-    s1Hint: "خريطة أم موقع؟ كل واحدة تحتاج الأخرى — واللغز يُحل بالاثنين معًا",
-    s2Hint: "المروحة الليزرية تدور: كل مسحة ترسم جدارًا جديدًا على الورقة البيضاء",
-    s3Hint: "كل خطوة تضيف خطأ صغيرًا: الانحراف يتراكم والوضعية المعتقدة تنحرف",
-    s4Hint: "العودة إلى مكان قديم: التعرف يضيف قيدًا يشدّ الخريطة كلها فتستقيم",
-    s5Hint: "مكنسة البيت، روبوتات المستودعات، وكل روبوت داخلي — كلها SLAM",
-    mapQ: "خريطة؟",
-    poseQ: "موقع؟",
+    lang: "ar",
+    title: "الرسم والتحديد معًا — SLAM",
+    s1Hint: "أين الخريطة؟ وأين الموضع؟ كلٌّ منهما يحتاج الآخر — نبنيهما معًا",
+    s2Hint: "الروبوت يجول والليدار يرسم: الأشعة تفتح الخلايا الحرة وتتحبر عند الجدران",
+    s3Hint: "العودة في الممر نفسه: خطأ العجلات يتراكم فينحني الرسم المعتقد عن الحقيقة",
+    s4Hint: "عند البداية يتعرّف المسح على نفسه: قيدٌ واحد يشدّ الرسم كله على الحقيقة",
+    s5Hint: "خريطة نظيفة وموضع صحيح — غاية كل روبوت يعمل داخل مبنى",
+    mapQ: "الخريطة؟",
+    poseQ: "الموضع؟",
     bothAtOnce: "الاثنان معًا، خطوة بخطوة",
+    gridWord: "الشبكة",
+    cellsWord: "خلية",
     fanChip: "مروحة ليزرية",
     painted: "خطوط ترسمها الأشعة",
+    coverage: "التغطية",
+    station: "محطة المسح",
+    raysWord: "شعاعًا",
+    rangeWord: "المدى",
+    pathWord: "المسار",
     driftChip: "الانحراف يتسلل",
-    believed: "الوضعية المعتقدة",
+    believed: "المعتقد",
     truth: "الحقيقة",
     closureChip: "إغلاق الحلقة",
-    straightChip: "الخريطة تستقيم",
+    loopErrWord: "الخطأ",
+    odomEdge: "قياسات العدّاد",
+    matchEdge: "مطابقات المسح",
     startNode: "نقطة البداية",
+    straightChip: "الخريطة تستقيم",
+    residual: "أقصى متبقٍ بعد الاستقامة",
+    colLoc: "تحديد الموقع",
+    colMap: "الرسم",
+    colSlam: "SLAM",
+    locLine: "الخريطة معطاة: أين أنا الآن؟",
+    mapLine: "الموضع معطى: كيف تبدو الخريطة؟",
+    slamLine: "لا شيء معطى: نُثبت الخريطة والموضع معًا",
+    realWorld: "في العالم الحقيقي",
     vacuum: "مكنسة المنزل",
     warehouse: "مستودع الممرات",
     indoor: "قيادة داخل مبنى",
     footer: "لغز محلول تعيش عليه كل روبوت يعمل داخل مبنى",
   },
   en: {
-    title: "Mapping & SLAM",
-    s1Hint: "a map or a pose? each needs the other — the knot unties both at once",
-    s2Hint: "the laser fan turns: every sweep paints a new wall onto the blank sheet",
-    s3Hint: "every step adds a small error: drift piles up and the believed pose leans",
-    s4Hint: "returning to an old place: recognition adds a constraint that pulls it straight",
-    s5Hint: "home vacuums, warehouse robots, every indoor robot — all run SLAM",
-    mapQ: "map?",
-    poseQ: "pose?",
+    lang: "en",
+    title: "mapping and localization together — SLAM",
+    s1Hint: "where is the map? where is the pose? each needs the other — we build both together",
+    s2Hint: "the rover patrols and the lidar draws: rays open free cells and ink the walls",
+    s3Hint: "back down the same corridor: wheel odometry accumulates error and the believed map bends away from truth",
+    s4Hint: "at the start the scan recognizes itself: one constraint pulls the whole map true",
+    s5Hint: "a clean map and a true pose — the goal of every indoor robot",
+    mapQ: "the map?",
+    poseQ: "the pose?",
     bothAtOnce: "both at once, step by step",
+    gridWord: "grid",
+    cellsWord: "cells",
     fanChip: "laser fan",
     painted: "strokes painted by the beams",
+    coverage: "coverage",
+    station: "scan station",
+    raysWord: "rays",
+    rangeWord: "range",
+    pathWord: "path",
     driftChip: "drift creeps in",
-    believed: "believed pose",
+    believed: "believed",
     truth: "truth",
     closureChip: "loop closure",
-    straightChip: "the map snaps straight",
+    loopErrWord: "error",
+    odomEdge: "odometry edges",
+    matchEdge: "scan matches",
     startNode: "start node",
+    straightChip: "the map snaps true",
+    residual: "max residual after closure",
+    colLoc: "localization",
+    colMap: "mapping",
+    colSlam: "SLAM",
+    locLine: "the map is given: where am I now?",
+    mapLine: "the pose is given: what does the map look like?",
+    slamLine: "nothing is given: we prove the map and the pose together",
+    realWorld: "in the real world",
     vacuum: "home vacuum",
     warehouse: "warehouse aisles",
     indoor: "indoor driving",

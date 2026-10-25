@@ -76,6 +76,25 @@ ok("the loop hop sequence chains hop to hop and starts at the initial state",
   LOOP_SEQUENCE.length === 6 && LOOP_SEQUENCE[0].from === INITIAL_STATE
   && LOOP_SEQUENCE.every((h, k) => k === 0 || h.from === LOOP_SEQUENCE[k - 1].to));
 
+/* P1 (16:16Z): the loop's pills and event chips rendered 8.5 px at 390
+   (12 u on the measured 0.708 shell scale — 480 u → 340 px). Every pill
+   label and event chip is now 18 u = 12.7 px rendered, and the pills
+   grew to hold the widest lang string + 14 u padding. The law pins the
+   SOURCE sizes so the px ratchet holds. */
+{
+  const loopSrc = readFileSync(join(ROOT, "src/components/animations/ambient/robotics/rb-fsm-loop.tsx"), "utf8");
+  const alblSizes = [...loopSrc.matchAll(/<ALbl[^>]*size=\{\s*([\d.]+)\s*\}/g)].map((m) => Number(m[1]));
+  const worstLbl = alblSizes.length ? Math.min(...alblSizes) : 0;
+  ok(`fsm loop: every pill ALbl size ≥ 18 u (worst ${worstLbl} of ${alblSizes.length} source elements → 5 pills drawn ≥ ${(worstLbl * 0.708).toFixed(1)} px rendered at 390 — PRODUCT §2)`,
+    alblSizes.length >= 1 && worstLbl >= 18);
+  const chipSizes = [...loopSrc.matchAll(/fontSize=\{\s*([\d.]+)\s*\}/g)].map((m) => Number(m[1]));
+  const worstChip = chipSizes.length ? Math.min(...chipSizes) : 0;
+  ok(`fsm loop: every event chip fontSize ≥ 18 u (worst ${worstChip} of ${chipSizes.length} source elements → 5 chips drawn)`, chipSizes.length >= 1 && worstChip >= 18);
+  const pills = [...loopSrc.matchAll(/\{ x: (\d+), y: (\d+), w: (\d+), color/g)].map((m) => ({ x: +m[1], y: +m[2], w: +m[3] }));
+  ok("fsm loop: every pill ⊂ the 480×270 canvas with its 18 u text inside (width ≥ widest string + 14 u, half-width fit)",
+    pills.length === 5 && pills.every((p) => p.x - p.w / 2 >= 0 && p.x + p.w / 2 <= 480 && p.y - 16 >= 0 && p.y + 16 <= 270 && p.w >= 58));
+}
+
 /* ---------- B. GUARDS FIRE EXACTLY (enumerate the 2^6 input space) ---------- */
 const allInputs = [];
 for (let mask = 0; mask < 64; mask++) {

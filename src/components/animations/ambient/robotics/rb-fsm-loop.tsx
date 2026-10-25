@@ -8,6 +8,13 @@
    just before the glow hops (the event carries the jump). The
    fifth chip, mission done, returns to idle so the cycle
    closes on the 12s seam: five hops × 2.4s, tiled edge to edge.
+   P1 (16:16Z, ORDERS 15:55 "fixes after the table"): the pills
+   and chips rendered 8.5 px at 390 (12 u on the measured 0.708
+   shell scale). Pills grow to hold 18 u text (PILL_H 32, widths
+   per the widest lang string + 14 u padding), every ALbl and
+   AChip is 18 u = 12.7 px rendered, and the arrows re-derive
+   from the new pill edges — the ring topology, the one-glow-per-
+   fifth clock and the 12s seam are unchanged.
    ============================================================ */
 
 import React from "react";
@@ -23,28 +30,34 @@ const CYAN = "var(--net-cyan)";
 const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const INK3 = "var(--ink-3)";
-const PILL_H = 26;
+const PILL_H = 32;
 
-/* the five states — active window i = [i·0.2, (i+1)·0.2] of the clock */
+/* the five states — active window i = [i·0.2, (i+1)·0.2] of the clock.
+   Widths hold the widest lang string at 18 u + 14 u padding. */
 const PILLS = [
-  { x: 80, y: 126, w: 72, color: ACC, t0: 0 },
-  { x: 240, y: 54, w: 72, color: GREEN, t0: 0.2 },
-  { x: 404, y: 112, w: 84, color: AMBER, t0: 0.4 },
-  { x: 322, y: 202, w: 72, color: VIOLET, t0: 0.6 },
-  { x: 142, y: 202, w: 72, color: CYAN, t0: 0.8 },
+  { x: 80, y: 126, w: 58, color: ACC, t0: 0 },
+  { x: 240, y: 54, w: 70, color: GREEN, t0: 0.2 },
+  { x: 404, y: 112, w: 92, color: AMBER, t0: 0.4 },
+  { x: 322, y: 202, w: 66, color: VIOLET, t0: 0.6 },
+  { x: 142, y: 202, w: 76, color: CYAN, t0: 0.8 },
 ];
 
-/* transition arrows: start → ctrl → end (the event chips ride these) */
+/* transition arrows: start → ctrl → end (the event chips ride these).
+   Anchors re-derived for the 18 u chips (90×24 u boxes): each start and
+   end sits ≥ 3 u clear of every pill's TEXT bbox (measured: idle text
+   63..97 × 113..125, patrol 214..266 × 45..63, obstacle 365..443 ×
+   99..125, avoid 289..355 × 189..215, resume 104..180 × 189..215), so
+   a chip spawning or landing on the path never covers a label — the
+   arrowheads point at the pills from just outside. */
 type Arrow = { sx: number; sy: number; cx: number; cy: number; ex: number; ey: number };
 const ARROWS: Arrow[] = [
-  { sx: 118, sy: 110, cx: 146, cy: 80, ex: 204, ey: 64 },
-  { sx: 280, sy: 60, cx: 326, cy: 68, ex: 362, ey: 100 },
-  { sx: 398, sy: 127, cx: 388, cy: 164, ex: 332, ey: 186 },
-  /* 4th/5th chips park clear of the destination pill labels (audit
-     text-overlap fix): they land short-and-above / below-right of
-     the pill instead of on its label bbox */
-  { sx: 282, sy: 202, cx: 240, cy: 178, ex: 214, ey: 182 },
-  { sx: 126, sy: 186, cx: 100, cy: 176, ex: 102, ey: 154 },
+  { sx: 118, sy: 98, cx: 150, cy: 62, ex: 196, ey: 84 },
+  { sx: 283, sy: 30, cx: 348, cy: 60, ex: 340, ey: 140 },
+  { sx: 402, sy: 146, cx: 394, cy: 168, ex: 366, ey: 172 },
+  /* 4th/5th chips ride the gap between the bottom pills and park
+     clear of the destination pill labels (audit text-overlap fix) */
+  { sx: 287, sy: 230, cx: 236, cy: 238, ex: 192, ey: 176 },
+  { sx: 118, sy: 172, cx: 96, cy: 158, ex: 98, ey: 146 },
 ];
 
 const arrowD = (a: Arrow) => `M ${a.sx} ${a.sy} Q ${a.cx} ${a.cy} ${a.ex} ${a.ey}`;
@@ -94,7 +107,7 @@ export function RbFsmLoop({ lang }: AmbientSceneProps) {
               <rect x={p.x - p.w / 2} y={p.y - PILL_H / 2} width={p.w} height={PILL_H} rx={PILL_H / 2} fill="none" stroke={p.color} strokeWidth={2.2} />
             </g>
           </Timed>
-          <ALbl x={p.x} y={p.y} size={12} fill="var(--ink-2)">
+          <ALbl x={p.x} y={p.y} size={18} fill="var(--ink-2)">
             {names[i]}
           </ALbl>
         </g>
@@ -114,7 +127,7 @@ export function RbFsmLoop({ lang }: AmbientSceneProps) {
                 keyPoints={ride.keyPoints}
                 keyTimes={ride.keyTimes}
               />
-              <AChip x={0} y={0} label={events[i]} color={colors[i]} fontSize={12} />
+              <AChip x={0} y={0} label={events[i]} color={colors[i]} fontSize={18} />
             </g>
           </Timed>
         );

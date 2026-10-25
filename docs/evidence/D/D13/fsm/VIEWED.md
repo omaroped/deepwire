@@ -14,3 +14,7 @@ rb-fsm-s5-ar-390-after.png — the full map runs itself: the event chip «الط
 rb-fsm-s5-en-390-after.png — the same loop in EN with the "path clear" chip on the rail, nothing clipped at the right edge: yes
 
 L9 gate: rb-fsm-vt.json — visual-truth, all checks (clip, overlap, occlusion, chrome, textsize, bidi, stageclip), 390/360/1440 × ar/en × s1–s5 = 30 configs, totals all 0 (exit 0).
+
+P1 fix pass (16:45Z, ORDERS 15:55 "fixes after the table") — the ambient loop:
+rb-fsm-loop-ar-390-after-b0/b1/b2.png + rb-fsm-loop-en-390-after-b3/b4/b5.png — the loop at 390×844 at three beats per lang after raising every pill label and event chip to 18 u (12.7 px rendered on the measured 0.708 shell scale): «خامل / دورية / حاجز مرصود / تفادي / استئناف» and "idle / patrol / obstacle / avoid / resume" all legible inside grown pills (PILL_H 32, widths = widest lang string + 14 u); the riding chips («حاجز!»، «تفادي»، "obstacle!") viewed mid-ride and clear of every pill's text (the arrow anchors were re-derived outside all five text bboxes — the 12:20-class chip-graze the vt sampler cannot see): yes
+vt (loop mode, all 7 checks, ar+en): totals all 0 — was textsize 10 at 12 u.

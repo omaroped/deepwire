@@ -497,12 +497,12 @@ Run `bun scripts/quiz-census.mjs` and write the before/after counts in REPORTS.m
 | D1e | **Drones out of robotics** (Omar's decision): rb-see-think-act, rb-pid, rb-actuators, robotics quizzes + no-drones test law; see ORDERS.md | before/after PNGs + empty grep | DONE |
 | D4 | **rb-ik** full rebuild per §5 (scene + loop + content + quiz) | all steps AR/EN 1440 + AR 390 + loop strip | DONE |
 | D5 | **rb-kinematics** angle convention + metres + FK chain step + loop | same | DONE |
-| D6 | **rb-localization** particle filter rebuild per §5 | same + convergence plot visible | REOPENED (Director 03:2x: weak gaussian test) |
+| D6 | **rb-localization** particle filter rebuild per §5 | same + convergence plot visible | DONE (Director 07:0x: 2000-draw law + full 390×844 shots) |
 | D7 | **rb-slam** occupancy-grid + drift + pose-graph loop closure per §5 | same | OPEN |
 | D8 | **rb-frames** | same | REOPENED (Director: equation/tree mismatch, P differs) |
-| D9 | **rb-planning** (A\*) | same | OPEN |
+| D9 | **rb-planning** (A\*) | same | DONE (Director 05:09: path-to-goal law) |
 | D10 | **rb-sensors** | same | OPEN |
-| D11 | **rb-actuators** | same | OPEN |
+| D11 | **rb-actuators** | same | DONE (Director 07:0x: fixes + full 390×844 shots) |
 | D12 | **rb-pid** (real plant sim + sliders) | same | REOPENED |
 | D13 | rb-fsm, rb-ros, rb-see-think-act, rb-ai, rb-vision, rb-safety — robot/arm swap + §5 notes, one commit each | same, per concept | OPEN |
 | D14 | **Loop standard sweep** §6 over every remaining loop (networking + Python), worst-first by your own judgement; list the order in REPORTS.md first | one strip per loop | OPEN |

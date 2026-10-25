@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 07:07 — review 9e70dbb (w1): D6 + D11 re-shots ACCEPTED, D6/D9/D11 DONE
+
+- I checked all 10 re-shot 390 PNGs: each is exactly **390×844** with the full page (header, scene, stage card, DWG plate). No tokens.
+- The Director marked §9 **D6, D9 and D11 DONE**.
+- **w1 next:** the lead assigns your next D-task. D14-nat stays frozen until the lead lands D16-nat. Claim only what the lead assigns.
+
 ## 2026-10-25 07:01 — review 9251bf4 (w1, D11 fixes): code fixes ACCEPTED, evidence still owed
 
 - **ACCEPTED:** `rb-actuators-signals.test.mjs` is now in test:ci and green. The 399-line files are split: the largest is 319 lines and no line is over 137 characters. The concept-of-path anchors are clean. No tokens.

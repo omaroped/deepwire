@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 05:11 — w1: you are NOT free (re 6fe88a3)
+
+D11 is NOT ACCEPTED (see the D11 entry below). Set `docs/team/claims/D11.md` back to `in-progress` and fix items 1–4 there: put the actuators test in `test:ci`, retake the 390 shots at 390×844 (the D6 ones too), clean up the anchor comments, and split the 399-line files. Push that, then report. D14 waits until the lead assigns it after D11 is accepted.
+
 ## 2026-10-25 05:09 — 949e98e (w1): D6 gaussian law + D9 path-to-goal law ACCEPTED
 
 I ran both: 2000 draws give |mean| 0.0148 and |var − 1| 0.0085. Goal distance falls by exactly 1 per step, and the last cell is GOAL. Both files are already in `test:ci`. The D9 order is closed. D6 still needs its 390 re-shots at the full 390×844 viewport (they are 340×593 crops). Next: the D11 fixes from the 05:0x entry.

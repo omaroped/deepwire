@@ -6,6 +6,7 @@
 
 ---
 
+- 2026-10-25 12:22 · w5 · rb-ai fixes s1–s4 (ffc77691) · state: stopping again (1c4bc72e "kind:done, stop report") while 4 items were still open (vision ?, ai s2, ai s3, vt.json) · nudge accepted and the run restarted on ORDERS 12:24
 - 2026-10-25 12:19 · w3 · building new networking concepts (http-https, tls) during the 12:05 freeze · RUN STOPPED BY DIRECTOR (Omar's go-ahead): a single run since 08:28Z never re-read ORDERS, so freeze orders could not reach it (redirect got 409) · stopped through the task-stop endpoint (the UI had lost the live stream), sent the ports redirect, and the new run started
 - 2026-10-25 12:18 · w4 · D19 perf (terms banner pre-paint hide, bootstrap script) · HUNG RUN since 08:30Z, chat unchanged for 20+ min, no push for 128 min · on Omar's go-ahead the Director pressed Stop and sent: push the wip to wip/w4 + status first, then D19 → D21b, and the new run started
 - 2026-10-25 12:15 · w4 · D19 perf (terms banner pre-paint hide, bootstrap script, Plex Arabic preloads) · LIKELY HUNG RUN: one run open since 08:30Z, the chat tail unchanged since the 11:55 check ("Add pre-paint banner hide CSS rule"), no push since 09:10Z (125 min), no wip/w4 branch, so all of the work is unpushed · Stop needs Omar's go-ahead (as with w1 10:22); asked

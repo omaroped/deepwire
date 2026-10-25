@@ -2,7 +2,8 @@
 
 /* ============================================================
    Py-functions ambient loop (480×270, pure SMIL) — REBUILT to
-   the §6 loop standard (D14-py, task D14-py-a).
+   the §6 loop standard (D14-py, task D14-py-a; mid-frame fix
+   per Director 08:42).
 
    L6 rhythm: DUR = 24 s (stated here, inside 20–40), ONE clock —
    every SMIL element rides the same 24 s clock.
@@ -10,17 +11,28 @@
    L1 one idea per cycle: ONE full call of greet(..).
    Beginning: the call is armed — the argument waits at
    the call site (0–3 s). Middle: the argument dives into the
-   funnel, the machine executes the body step by step (the
-   parameter binds at 4.6 s, the return line runs at 8.6 s —
-   from the pure module) while the gear spins. End: return
-   fires the value out of the slot (12 s), it lands at the
-   call site (12.8 s), holds, fades — the argument re-arms and
-   the cycle starts over.
+   funnel and the frame opens showing the call DOING things —
+   the parameter binds at 4.6 s, the return line runs from
+   6.6 s, the return value forms inside the frame at 8.6 s —
+   all three coexist through 12.6 s (the module's mid-frame
+   intersection). End: return fires the value out of the slot
+   (12.6 s), it lands at the call site (13.4 s), holds, fades —
+   the argument re-arms and the cycle starts over.
 
    L5 truthful motion: the schedule is computed by
    src/lib/python/functions-clock.ts — the same pure module the
    CI law (tests/ci/py-functions-loop.test.mjs) asserts against.
    No ad-hoc times in this file; the windows ARE the call.
+
+   L2 fill: the machine spans the stage (128→352), the local
+   frame fills it with the three facts of the call, and the
+   value's flight sweeps 4→420 px — the subject spans ≈ 87 %
+   of the stage width.
+
+   L2 font law: every label renders at 16 u — 11.3 px at the
+   390 layout (the stage renders 340 px wide, scale 0.7083).
+   Boxes were enlarged to fit the bigger text honestly; no
+   label was shrunk.
 
    L4 seamless restart by construction: at t = 24 the argument
    is back at the call site, the frame is dark, the gear rests
@@ -31,7 +43,11 @@
    contrast after its 0.2 s edge fades (floor 2.5); the re-arm
    crossfade is 0.4 s, inside the cycle.
 
-   L2 fill: the subject spans 12→398 px = 80.4 % of the stage.
+   SMIL inventory (source order, preserved):
+   AT, A,A,A, AM, A, AM, A,A,A
+   = gear spin; frame window (frame box + bind row + exec
+   word), body-line row, dot opacity; dot ride home; value-row
+   window; ribbon flight; ribbon chip; call word; return word.
 
    prefers-reduced-motion is the Amb engine's pauseAnimations()
    hold (shared.tsx) — a static composed frame, never a broken
@@ -55,7 +71,7 @@ import {
 import {
   PY_LOOP_DUR, FADE_S,
   CALL_END_S, CALL_WORD_UNTIL_S, DIVE_END_S,
-  EXEC_AT_S, RET_AT_S, EXEC_END_S,
+  EXEC_AT_S, RET_AT_S, VALUE_AT_S, EXEC_END_S,
   LAND_S, RESULT_UNTIL_S, RESET_AT_S, HOME_END_S, REARM_S, GEAR_TURNS,
 } from "@/lib/python/functions-clock";
 
@@ -66,10 +82,10 @@ const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const ACC = "var(--mod-python)";
 
-const M = { x: 240, y: 148 }; /* machine center */
-const W = 220;
-const H = 108;
-const LAND = { x: 52, y: 100 }; /* where the return value touches down */
+const M = { x: 240, y: 150 }; /* machine center */
+const W = 224;
+const H = 132;
+const LAND = { x: 64, y: 98 }; /* where the return value touches down */
 const FUNNEL_D =
   `M ${M.x - W / 2 - 26} ${M.y - 14} L ${M.x - W / 2} ${M.y - 24}` +
   ` L ${M.x - W / 2} ${M.y + 24} L ${M.x - W / 2 - 26} ${M.y + 14} Z`;
@@ -98,8 +114,8 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
   /* the ONE call, from the pure module — the same numbers the CI law checks */
   const frameGlow = holdAnim(EXEC_AT_S, EXEC_END_S);
   const retGlow = holdAnim(RET_AT_S, EXEC_END_S);
+  const valueGlow = holdAnim(VALUE_AT_S, EXEC_END_S);
   const callWord = holdAnim(FADE_S, CALL_WORD_UNTIL_S);
-  const execWord = holdAnim(EXEC_AT_S, EXEC_END_S);
   const retWord = holdAnim(EXEC_END_S, RESULT_UNTIL_S);
 
   /* the argument: armed at the call site → consumed in the dive →
@@ -125,7 +141,7 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
         fill="var(--card)" stroke={ACC} strokeWidth={2.2}
       />
       <rect x={M.x - 58} y={M.y - H / 2 - 12} width={116} height={24} rx={8} fill={ACC} />
-      <ALbl x={M.x} y={M.y - H / 2 + 1} size={11} fill="var(--card)">
+      <ALbl x={M.x} y={M.y - H / 2} size={16} fill="var(--card)">
         {PY_FUNCTIONS_LOOP_FN}
       </ALbl>
       {/* funnel + slot */}
@@ -135,9 +151,11 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
         fill="var(--panel)" stroke={ACC} strokeWidth={1.4}
       />
 
-      {/* the gear — spins across the execution (nested: outer translate,
-          inner rotation about the local origin so it never flies off) */}
-      <g transform={`translate(${M.x - 40} ${M.y})`}>
+      {/* the gear — the machine's crank, mounted on the funnel mouth;
+          it spins across the execution (nested: outer translate, inner
+          rotation about the local origin so it never flies off). The
+          argument is already inside before it starts turning. */}
+      <g transform={`translate(${M.x - W / 2 - 13} ${M.y})`}>
         <g>
           {[0, 60, 120, 180, 240, 300].map((a) => {
             const q = (v: number) => Math.round(v * 100) / 100;
@@ -146,17 +164,17 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
             return (
               <line
                 key={a}
-                x1={q(ca * 8)}
-                y1={q(sa * 8)}
-                x2={q(ca * 14)}
-                y2={q(sa * 14)}
+                x1={q(ca * 6)}
+                y1={q(sa * 6)}
+                x2={q(ca * 12)}
+                y2={q(sa * 12)}
                 stroke={AMBER}
                 strokeWidth={2.2}
                 strokeLinecap="round"
               />
             );
           })}
-          <circle r={7} fill="var(--panel)" stroke={AMBER} strokeWidth={1.4} />
+          <circle r={6} fill="var(--panel)" stroke={AMBER} strokeWidth={1.4} />
           <animateTransform attributeName="transform" type="rotate"
             values={gearVals} keyTimes={gearKts.join(";")}
             dur={`${DUR}s`} repeatCount="indefinite"
@@ -164,29 +182,32 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
         </g>
       </g>
 
-      {/* the local frame — opens when the machine reacts; the binding is
-          its first fact, the return line joins when the body reaches it */}
+      {/* the local frame — opens when the machine reacts and stays open
+          through the body: the binding is its first fact (row 2), the
+          frame word rides the same window down at the phase line */}
       <g opacity={0}>
         <animate attributeName="opacity"
           values={frameGlow.values} keyTimes={frameGlow.keyTimes}
           dur={`${DUR}s`} repeatCount="indefinite"
         />
-        <rect x={224} y={122} width={122} height={56} rx={8} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.6} />
-        <ALbl x={285} y={140} size={11} fill="var(--ink-2)">
+        <rect x={134} y={96} width={212} height={116} rx={10} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.6} />
+        <ALbl x={240} y={112} size={16} fill="var(--ink-2)">
           {L.frame}
         </ALbl>
-        <ALbl x={285} y={156} size={11} fill={VIOLET}>
+        <ALbl x={240} y={136} size={16} fill={VIOLET}>
           {PY_FUNCTIONS_LOOP_X1}</ALbl>
+        {/* the body line executes — the real greet body */}
         <g opacity={0}>
           <animate attributeName="opacity"
             values={retGlow.values} keyTimes={retGlow.keyTimes}
             dur={`${DUR}s`} repeatCount="indefinite"
           />
-          <ALbl x={285} y={170} size={10} fill={GREEN}>
+          <ALbl x={240} y={160} size={16} fill={GREEN}>
             {PY_FUNCTIONS_LOOP_BODY}</ALbl>
         </g>
-        <ALbl x={M.x - 40} y={M.y + 40} size={12} fill={AMBER}>
-          {L.working}
+        {/* the exec phase word rides the frame window (no own animate) */}
+        <ALbl x={240} y={252} size={16} fill={AMBER}>
+          {L.execute}
         </ALbl>
       </g>
 
@@ -204,24 +225,35 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
             keyTimes={dotMoveKts.join(";")}
           />
         </circle>
-        <ALbl x={60} y={M.y - 16} size={12} fill={GREEN}>
+        <ALbl x={60} y={M.y - 22} size={16} fill={GREEN}>
           {PY_FUNCTIONS_LOOP_X2}</ALbl>
+      </g>
+
+      {/* the return value forms inside the frame while the body line
+          still runs — the third fact of the mid frame (own window) */}
+      <g opacity={0}>
+        <animate attributeName="opacity"
+          values={valueGlow.values} keyTimes={valueGlow.keyTimes}
+          dur={`${DUR}s`} repeatCount="indefinite"
+        />
+        <ALbl x={240} y={184} size={16} fill={GREEN}>
+          {PY_FUNCTIONS_LOOP_X3}</ALbl>
       </g>
 
       {/* the result ribbon pops out of the slot and lands at the call site */}
       <g>
-        <rect x={-40} y={-13} width={80} height={26} rx={8}
+        <rect x={-60} y={-16} width={120} height={32} rx={10}
           fill="var(--card)" stroke={GREEN} strokeWidth={1.8}
         />
-        <ALbl x={0} y={1} size={12} fill={GREEN}>
+        <ALbl x={0} y={1} size={16} fill={GREEN}>
           {PY_FUNCTIONS_LOOP_X3}</ALbl>
-        <animate attributeName="opacity"
-          values={ribVals.join(";")} keyTimes={ribKts.join(";")}
-          dur={`${DUR}s`} repeatCount="indefinite"
-        />
         <animateMotion dur={`${DUR}s`} repeatCount="indefinite"
           path={`M ${M.x + W / 2 + 8} ${M.y} C ${M.x + W / 2 + 8} 42 ${LAND.x} 42 ${LAND.x} ${LAND.y}`}
           calcMode="linear" keyPoints="0;0;1;1" keyTimes={ribMoveKts.join(";")}
+        />
+        <animate attributeName="opacity"
+          values={ribVals.join(";")} keyTimes={ribKts.join(";")}
+          dur={`${DUR}s`} repeatCount="indefinite"
         />
       </g>
 
@@ -231,17 +263,8 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
           values={callWord.values} keyTimes={callWord.keyTimes}
           dur={`${DUR}s`} repeatCount="indefinite"
         />
-        <ALbl x={240} y={252} size={12} fill={CYAN}>
+        <ALbl x={240} y={252} size={16} fill={CYAN}>
           {L.call}
-        </ALbl>
-      </g>
-      <g opacity={0}>
-        <animate attributeName="opacity"
-          values={execWord.values} keyTimes={execWord.keyTimes}
-          dur={`${DUR}s`} repeatCount="indefinite"
-        />
-        <ALbl x={240} y={252} size={12} fill={AMBER}>
-          {L.execute}
         </ALbl>
       </g>
       <g opacity={0}>
@@ -249,7 +272,7 @@ export function PyFunctionsLoop({ lang }: AmbientSceneProps) {
           values={retWord.values} keyTimes={retWord.keyTimes}
           dur={`${DUR}s`} repeatCount="indefinite"
         />
-        <ALbl x={240} y={252} size={12} fill={GREEN}>
+        <ALbl x={240} y={252} size={16} fill={GREEN}>
           {L.return}
         </ALbl>
       </g>

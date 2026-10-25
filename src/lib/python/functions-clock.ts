@@ -4,9 +4,19 @@
    shows ONE real function call per cycle (L5): the argument
    waits at the call site, dives into the machine, the body
    executes step by step (the parameter binds, then the return
-   line runs), return fires the value out of the slot, the
-   value lands at the call site — then the cycle resets so the
-   LAST FRAME EQUALS THE FIRST (L4 by construction).
+   line runs, then the value forms), return fires the value
+   out of the slot, the value lands at the call site — then
+   the cycle resets so the LAST FRAME EQUALS THE FIRST (L4 by
+   construction).
+
+   Mid-frame law (Director 08:42): the mid beat must show the
+   call DOING something — the parameter bound (the frame opens
+   at EXEC_AT_S), the body line running (RET_AT_S) and the
+   return value forming (VALUE_AT_S) all coexist visibly: the
+   three windows intersect over [VALUE_AT_S, EXEC_END_S], a
+   ≥ 1 s span inside the mid window (≈ 6–13 s). The order is
+   still the real call order: bind strictly before the body
+   line, the body line strictly before the value pops.
 
    The same schedule math is what tests/ci/py-functions-loop
    .test.mjs asserts against: the beats are contiguous, ordered
@@ -37,11 +47,16 @@ export const DIVE_END_S = snap(CALL_END_S + DIVE_S);
 export const REACT_S = 0.4;
 export const EXEC_AT_S = snap(DIVE_END_S + REACT_S);
 
-/** the return line appears — the body runs (the real greet body) */
-export const RET_AT_S = 8.6;
+/** the return line appears — the body runs (the real greet body);
+ *  pulled early off the old 8.6 so the mid frame carries the work */
+export const RET_AT_S = 6.6;
+
+/** the return expression's value forms (inside the frame) while the
+ *  body line still shows — the third fact of the mid frame */
+export const VALUE_AT_S = 8.6;
 
 /** the body ends; return fires the value out of the slot */
-export const EXEC_END_S = 12;
+export const EXEC_END_S = 12.6;
 
 /** the value's flight from the slot to the call site */
 export const POP_TRAVEL_S = 0.8;
@@ -84,7 +99,7 @@ export function callBeats(): CallBeat[] {
     { name: "call", at: 0, until: CALL_END_S }, /* the armed call */
     { name: "dive", at: CALL_END_S, until: DIVE_END_S }, /* the argument dives */
     { name: "bind", at: DIVE_END_S, until: RET_AT_S }, /* the parameter binds (frame opens EXEC_AT) */
-    { name: "return-line", at: RET_AT_S, until: EXEC_END_S }, /* the body's return runs */
+    { name: "return-line", at: RET_AT_S, until: EXEC_END_S }, /* the body's return runs, the value forms at VALUE_AT */
     { name: "pop", at: EXEC_END_S, until: LAND_S }, /* the value exits the slot */
     { name: "hold", at: LAND_S, until: RESULT_UNTIL_S }, /* the value sits at the call site */
     { name: "fade", at: RESULT_UNTIL_S, until: RESET_AT_S }, /* the cycle fades */

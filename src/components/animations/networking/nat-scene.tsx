@@ -31,6 +31,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Scene, Device, Wire, Lbl, Note, Cross } from "../shared";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import type { GuidedSceneProps } from "../registry";
 import type { NatLabels } from "./nat-labels";
 
@@ -40,9 +41,42 @@ import {
   ACC, FLOW_COLORS, CLOUD, DEVICES, GATE, House, HomeDevice, houseWireD, Trunk,
   StepReturn, StepTranslate,
 } from "./nat-scene-steps";
+import {
+  MStack, MStepInside, MStepOne, MStepReturn, MStepTranslate, MStepWalls,
+} from "./nat-scene-mobile";
 
 export function NatScene({ step, stepT = 0, labels }: GuidedSceneProps<NatLabels>) {
   const L = labels;
+
+  /* ---------- D16 Wave 3 phone (390): the stacked composition ----------
+     Below 640 px the 960×540 stage scaled the table to ~4-5 px —
+     unreadable (the Director's 08:48 Law 2 reject). Switch to the
+     phone-shaped layout of nat-scene-mobile: LAN → router → ISP
+     stacked on the top band, the table its own full-width card
+     below. SSR-safe like the accepted D5/D8 pattern: server and
+     first client render stay desktop, then matchMedia flips. The
+     SAME step plan + stepT clock feed both compositions. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    const mStep = (s: number) => {
+      switch (s) {
+        case 0: return <MStepOne labels={L} />;
+        case 1: return <MStepInside labels={L} />;
+        case 2: return <MStepTranslate labels={L} stepT={stepT} />;
+        case 3: return <MStepReturn labels={L} stepT={stepT} />;
+        case 4: return <MStepWalls labels={L} />;
+        default: return null;
+      }
+    };
+    return (
+      <Scene title={L.title} dwg="DWG NET-06 · NAT" accentVar={ACC} w={390} h={680}>
+        <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
+        <MStack labels={L} />
+        {mStep(step)}
+      </Scene>
+    );
+  }
+
   return (
     <Scene title={L.title} dwg="DWG NET-06 · NAT" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

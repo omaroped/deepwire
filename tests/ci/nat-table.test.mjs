@@ -53,6 +53,9 @@ import {
   S3_BEFORE_BOX, S3_GATEWAY_BOX, S3_AFTER_BOX, S3_PACKET_LANE, packetX,
   S3_TABLE_BOX, S3_TITLE_LANE, S3_ROW_H, S3_ROW_RECTS, S3_CAPTION_Y,
   S4_LOOKUP_BOX, S4_LOOKUP_ROWS,
+  M_SCALE, M_FONT_FLOOR, M_GATE, M_GATE_BOX, M_ISP, M_PACKET_X, M_PACKET_Y,
+  M_PACKET_Y0, M_PACKET_Y1, M_TABLE_BOX, M_TABLE_TITLE_Y, M_COLHEAD_Y,
+  M_ROW_RECTS, M_CAPTION_Y,
 } from "../../src/components/animations/networking/nat-table.ts";
 import {
   ROW_INSIDE, ROW_OUTSIDE, NAT_ROW, HDR_BEFORE, HDR_AFTER,
@@ -247,6 +250,64 @@ law("step 4: the lookup card stays inside the frame's inner brackets (bottom ≤
 law("step 4: the three lookup rows sit inside the card",
   S4_LOOKUP_ROWS.every((b) => b.x >= S4_LOOKUP_BOX.x && b.x + b.w <= S4_LOOKUP_BOX.x + S4_LOOKUP_BOX.w
     && b.y >= S4_LOOKUP_BOX.y && b.y + b.h <= S4_LOOKUP_BOX.y + S4_LOOKUP_BOX.h));
+
+/* ============================================================
+   F. MOBILE 390 LAWS (D16 Wave 3, ORDERS 08:48): the phone page
+   is authored AT 390 (viewBox 390×680, rendered ≈ 358 px in the
+   page card → scale 358/390). Law 2 fix: the desktop stage scaled
+   the table to 4-5 px; the mobile composition authors every font
+   ≥ 12 u (12 × 358/390 = 11.02 px rendered ≥ 11 px) and puts the
+   table rows inside their own full-width card. The lane flip law
+   mirrors the desktop packetX one, vertical: the chip's token
+   flips priv→pub EXACTLY on the gateway box centre.
+   ============================================================ */
+
+const M_SOURCE_FILES = [
+  "src/components/animations/networking/nat-scene-mobile.tsx",
+  "src/components/animations/networking/nat-scene-mobile-steps.tsx",
+];
+const fontLiterals = [];
+for (const rel of M_SOURCE_FILES) {
+  const src = readFileSync(join(HERE, "../..", rel), "utf8");
+  for (const m of src.matchAll(/(?:size|fontSize)=\{([0-9.]+)\}/g)) {
+    fontLiterals.push({ file: rel.split("/").pop(), u: Number(m[1]) });
+  }
+}
+law(`every authored font in the mobile modules is ≥ 12 u (${fontLiterals.length} literals, min ${Math.min(...fontLiterals.map((f) => f.u))} u)`,
+  fontLiterals.length > 0 && fontLiterals.every((f) => f.u >= M_FONT_FLOOR));
+law("the floor renders ≥ 11 px: 12 u × M_SCALE (358/390) = 11.02 px",
+  M_FONT_FLOOR * M_SCALE >= 11);
+/* the shared Device label (rendered inside the scaled stack) stays ≥ floor */
+const devSrc = readFileSync(join(HERE, "../../src/components/animations/devices.tsx"), "utf8");
+law("the shared Device/MixedLbl label is authored 14 u (≥ the 12 u mobile floor)",
+  /MixedLbl x=\{0\} y=\{labelBelow \? 44 : -38\} size=\{14\}/.test(devSrc));
+
+/* the table rows sit inside their full-width card */
+law("every mobile table row rect sits inside the card (M_TABLE_BOX)",
+  M_ROW_RECTS.every((b) => b.x >= M_TABLE_BOX.x && b.x + b.w <= M_TABLE_BOX.x + M_TABLE_BOX.w
+    && b.y >= M_TABLE_BOX.y && b.y + b.h <= M_TABLE_BOX.y + M_TABLE_BOX.h));
+law("the card stack never collides: title ≤ col heads ≤ row 0 … row 2 ≤ caption (2 wrapped lines)",
+  M_TABLE_TITLE_Y + 9 <= M_COLHEAD_Y - 7 && M_COLHEAD_Y + 7 <= M_ROW_RECTS[0].y
+  && M_ROW_RECTS[2].y + M_ROW_RECTS[2].h <= M_CAPTION_Y - 12);
+
+/* the vertical packet lane: the flip happens ON the machine */
+law("M_PACKET_Y(0) == the house bottom, M_PACKET_Y(0.5) == the gateway centre EXACTLY, M_PACKET_Y(1) == the cloud top",
+  M_PACKET_Y(0) === M_PACKET_Y0 && M_PACKET_Y(0.5) === M_GATE.y && M_PACKET_Y(1) === M_PACKET_Y1);
+law("the packet lane is monotone and crosses ONLY through the gateway box",
+  [0, 0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9, 1].every((f, i, a) => i === 0 || M_PACKET_Y(f) >= M_PACKET_Y(a[i - 1]))
+  && M_PACKET_X >= M_GATE_BOX.x && M_PACKET_X <= M_GATE_BOX.x + M_GATE_BOX.w
+  && M_GATE.y >= M_GATE_BOX.y && M_GATE.y <= M_GATE_BOX.y + M_GATE_BOX.h);
+
+/* the readable row layout: priv ends before the arrow, pub starts after it
+   (the documented width model: 0.58 u/char Latin, ×1.05 bold) */
+const mW = (s, size, bold) => s.length * 0.58 * size * (bold ? 1.05 : 1);
+{
+  const row = rowFor(FLOW_KEYS[0]);
+  const privEnd = 62 + mW(row.priv, 12.5, true);
+  const pubStart = 352 - mW(row.pub, 12.5, true);
+  law(`the s2 row tokens never collide: priv ends ${privEnd.toFixed(1)} ≤ 205, pub starts ${pubStart.toFixed(1)} ≥ 215`,
+    privEnd <= 205 && pubStart >= 215);
+}
 
 /* ---------- the verdict ---------- */
 const fails = failures();

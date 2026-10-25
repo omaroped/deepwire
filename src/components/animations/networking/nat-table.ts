@@ -148,6 +148,18 @@ export const flowPhase = (t: number, i: number): number => clamp01(clamp01(t) * 
    clears the DWG title block (block top = 502). Step 4: the
    lookup card stays inside the frame (inner brackets at 520). */
 
+/** LaneBox → valid <rect> props: SVG needs width/height, the lane
+ *  boxes carry w/h (the law reads .w/.h). Spreading a LaneBox straight
+ *  into <rect> rendered w=/h= attributes — 0×0, NOTHING painted (the
+ *  desktop table cards were invisible since the D16 rebuild; the row
+ *  text painted, the boxes never did). ALWAYS render via boxAttrs. */
+export const boxAttrs = (b: LaneBox): { x: number; y: number; width: number; height: number } => ({
+  x: b.x,
+  y: b.y,
+  width: b.w,
+  height: b.h,
+});
+
 export interface LaneBox {
   x: number;
   y: number;
@@ -188,3 +200,56 @@ export const S4_LOOKUP_ROWS: readonly LaneBox[] = [0, 1, 2].map((i) => ({
   w: S4_LOOKUP_BOX.w - 24,
   h: 18,
 }));
+
+/* ============================================================
+   M — the 390 MOBILE composition (D16 Wave 3, ORDERS 08:48).
+   The phone page is authored AT 390 (viewBox 390×680, rendered
+   ≈ 358 px in the page card → scale 358/390 ≈ 0.918), stacked
+   LAN → router → ISP on the top band, the translation table as
+   its own FULL-WIDTH card below. The CI law (nat-table.test.mjs,
+   group F) pins: every authored font ≥ 12 u (12 × 0.918 =
+   11.02 px rendered ≥ 11 px — the Law 2 floor), and every table
+   row rect sits inside its card. Same ONE-source discipline as
+   the desktop lanes: the scene consumes these constants, the
+   law recomputes them.
+   ============================================================ */
+
+/** the phone card scale: the 390-wide svg renders ≈ 358 px wide */
+export const M_SCALE = 358 / 390;
+/** authored font floor (u): 12 u renders 11.02 px ≥ 11 px */
+export const M_FONT_FLOOR = 12;
+
+/* the stacked stage band (y 100..430 of the 390×680 composition) */
+export const M_LAN_XS = [84, 195, 306] as const; /* laptop · phone · console */
+export const M_LAN_Y = 172;
+export const M_HOUSE = { x: 30, y: 116, w: 330, h: 136 } as const;
+export const M_GATE = { x: 195, y: 300 } as const; /* the router centre */
+export const M_GATE_BOX: LaneBox = { x: 143, y: 270, w: 104, h: 60 };
+export const M_ISP = { x: 195, y: 396 } as const; /* the cloud centre */
+/** the packet's vertical lane: house bottom → ISP top, the chip
+ *  flips priv→pub exactly at the gateway box centre (y 300) */
+export const M_PACKET_X = 195;
+export const M_PACKET_Y0 = M_HOUSE.y + M_HOUSE.h; /* 252 */
+export const M_PACKET_Y1 = M_ISP.y - 26; /* 370, the cloud's top edge */
+/** piecewise so the phase midpoint (f = 0.5) sits EXACTLY on the
+ *  gateway box centre (y 300) — the token flips priv→pub as the
+ *  chip crosses the machine (the desktop packetX law, vertical) */
+export const M_PACKET_Y = (f: number): number => {
+  const c = f < 0.5 ? f * 2 : (f - 0.5) * 2;
+  const to = f < 0.5 ? M_GATE.y : M_PACKET_Y1;
+  const from = f < 0.5 ? M_PACKET_Y0 : M_GATE.y;
+  return from + (to - from) * c;
+};
+
+/* the full-width table card below the band (the lesson's subject) */
+export const M_TABLE_BOX: LaneBox = { x: 16, y: 446, w: 358, h: 190 };
+export const M_TABLE_TITLE_Y = 470;
+export const M_COLHEAD_Y = 492;
+export const M_ROW_H = 34;
+export const M_ROW_RECTS: readonly LaneBox[] = [0, 1, 2].map((i) => ({
+  x: M_TABLE_BOX.x + 8,
+  y: 500 + i * M_ROW_H,
+  w: M_TABLE_BOX.w - 16,
+  h: 28,
+}));
+export const M_CAPTION_Y = 608;

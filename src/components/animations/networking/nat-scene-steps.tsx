@@ -25,7 +25,7 @@ import { Device, Wire, Lbl, Chip, Check } from "../shared";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import type { NatLabels } from "./nat-labels";
 import {
-  FLOW_KEYS, clamp01, flowAt, flowPhase, headerLines, packetX, rowFor,
+  boxAttrs, FLOW_KEYS, clamp01, flowAt, flowPhase, headerLines, packetX, rowFor,
   S3_AFTER_BOX, S3_BEFORE_BOX, S3_CAPTION_Y, S3_GATEWAY_BOX,
   S3_ROW_RECTS, S3_TABLE_BOX, S3_TITLE_LANE, S4_LOOKUP_BOX, S4_LOOKUP_ROWS,
 } from "./nat-table";
@@ -141,7 +141,7 @@ export function StepTranslate({ labels: L, stepT }: { labels: NatLabels; stepT: 
       </Lbl>
 
       {/* BEFORE card — the private source, field by field */}
-      <rect {...S3_BEFORE_BOX} rx={12} fill="var(--card)" stroke={flowColor} strokeWidth={2} />
+      <rect {...boxAttrs(S3_BEFORE_BOX)} rx={12} fill="var(--card)" stroke={flowColor} strokeWidth={2} />
       <Lbl x={155} y={166} size={12.5} weight={700} fill={flowColor}>
         {`${L.outboundPacket} · ${L.before}`}
       </Lbl>
@@ -159,7 +159,7 @@ export function StepTranslate({ labels: L, stepT }: { labels: NatLabels; stepT: 
       </Lbl>
 
       {/* the gateway machine + the wire stubs the packet rides */}
-      <rect {...S3_GATEWAY_BOX} rx={14} fill="var(--accent-tint)" stroke={ACC} strokeWidth={2} />
+      <rect {...boxAttrs(S3_GATEWAY_BOX)} rx={14} fill="var(--accent-tint)" stroke={ACC} strokeWidth={2} />
       <Device x={480} y={176} kind="router" color={ACC} scale={1.05} />
       <path d="M 290 194 L 396 194" stroke={flowColor} strokeWidth={2.4} strokeLinecap="round" />
       <path d="M 564 194 L 670 194" stroke={AMBER} strokeWidth={2.4} strokeLinecap="round" />
@@ -178,7 +178,7 @@ export function StepTranslate({ labels: L, stepT }: { labels: NatLabels; stepT: 
 
       {/* AFTER card — the public source, appears as the packet emerges */}
       <g opacity={afterOp}>
-        <rect {...S3_AFTER_BOX} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
+        <rect {...boxAttrs(S3_AFTER_BOX)} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
         <Lbl x={805} y={166} size={12.5} weight={700} fill={AMBER}>
           {`${L.translatedPacket} · ${L.after}`}
         </Lbl>
@@ -200,7 +200,7 @@ export function StepTranslate({ labels: L, stepT }: { labels: NatLabels; stepT: 
       <Lbl x={S3_TITLE_LANE.x + 2} y={S3_TITLE_LANE.y + 11} size={12} weight={700} anchor="start" fill="var(--ink-2)">
         {L.natTable}
       </Lbl>
-      <rect {...S3_TABLE_BOX} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.5} />
+      <rect {...boxAttrs(S3_TABLE_BOX)} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.5} />
       <Lbl x={380} y={326} size={11.5} fill="var(--ink-2)">
         {L.colPriv}
       </Lbl>
@@ -215,7 +215,7 @@ export function StepTranslate({ labels: L, stepT }: { labels: NatLabels; stepT: 
         return (
           <g key={key}>
             <rect
-              {...S3_ROW_RECTS[i]}
+              {...boxAttrs(S3_ROW_RECTS[i])}
               rx={8}
               fill={isActive ? tint(FLOW_COLORS[i]) : "var(--panel)"}
               stroke={isActive ? FLOW_COLORS[i] : "var(--hairline)"}
@@ -310,7 +310,7 @@ export function StepReturn({ labels: L, stepT }: { labels: NatLabels; stepT: num
       ) : null}
 
       {/* the inverse lookup card — the table read backwards */}
-      <rect {...S4_LOOKUP_BOX} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.5} />
+      <rect {...boxAttrs(S4_LOOKUP_BOX)} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.5} />
       <Lbl x={S4_LOOKUP_BOX.x + 20} y={S4_LOOKUP_BOX.y + 16} size={11.5} weight={700} anchor="start" fill="var(--ink-2)">
         {L.tableRowsTitle}
       </Lbl>
@@ -321,7 +321,7 @@ export function StepReturn({ labels: L, stepT }: { labels: NatLabels; stepT: num
         return (
           <g key={key}>
             <rect
-              {...lane}
+              {...boxAttrs(lane)}
               rx={5}
               fill={isActive ? tint(flowColor) : "transparent"}
               stroke={isActive ? flowColor : "transparent"}

@@ -1,36 +1,60 @@
 /* (ADR-0015 D4) loop texts — AR truth + EN mirror, picked once per mount.
-   Grounded in courses/python/concepts/py-libraries/content.yaml (loop + narration:
-   pip pulls from the PyPI cloud, the package settles in the project's
-   environment, the giants of paragraph 3 name the flying chips). */
+   Grounded in courses/python/concepts/py-libraries/content.yaml (loop +
+   narration: the need names itself, pip pulls the ready package from the
+   PyPI cloud into the project's environment, then import + one call line
+   put the tested machinery to work — the running example is requests).
+   The code lines are language-neutral Latin tokens (same in ar and en);
+   only the prose captions localize. */
 type LoopTexts = {
-  ariaTitle: string;
+  cloudLbl: string;
+  pipLbl: string;
+  libName: string;
   env: string;
-  capRequests: string;
-  capNumpy: string;
-  capPandas: string;
-  capSklearn: string;
+  needLine: string;
+  importLine: string;
+  callLine: string;
+  answerLine: string;
+  capNeed: string;
+  capCall: string;
+  idea: string;
 };
 
 export const PY_LIBRARIES_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
   ar: {
-    ariaTitle: "pip ينزّل مكتبة كل ربع دورة من سحابة PyPI إلى رف مشروعك: الشريحة تُطير عبر pip وتستقر في فتحة الرف بوميض وتموّج، وشريط التقدّم يمتلئ عبر الدورة ثم يُخفى عند الحدة",
-    env: "بيئة المشروع",
-    capRequests: "requests: جلب صفحة الويب بسطر واحد",
-    capNumpy: "numpy: حسابات الملايين بسرعة المصرَّفات",
-    capPandas: "pandas: الجداول مادة مطياعة للتحليل",
-    capSklearn: "scikit-learn: تعلّم آلة مبنيّ فوق numpy",
+    cloudLbl: "PyPI",
+    pipLbl: "pip",
+    libName: "requests",
+    env: "البيئة",
+    needLine: "r = ?(url)",
+    importLine: "import requests",
+    callLine: "r = requests.get(url)",
+    answerLine: "<Response [200]>",
+    capNeed: "حاجة البرنامج تظهر والحل جاهز على PyPI",
+    capCall: "سطر واحد يستدعي المكتبة فيأتي الجواب",
+    idea: "لا تعِد بناء ما حلّته المكتبة",
   },
   en: {
-    ariaTitle: "pip installs one library per quarter of the cycle from the PyPI cloud onto your project's shelf: the chip flies through pip and settles into its slot with a glow and a ripple while the progress rail fills across the cycle and hides at the seam",
+    cloudLbl: "PyPI",
+    pipLbl: "pip",
+    libName: "requests",
     env: "project env",
-    capRequests: "requests: a web page in one line",
-    capNumpy: "numpy: math over millions at compiled speed",
-    capPandas: "pandas: tables made pliable for analysis",
-    capSklearn: "scikit-learn: machine learning built on numpy",
+    needLine: "r = ?(url)",
+    importLine: "import requests",
+    callLine: "r = requests.get(url)",
+    answerLine: "<Response [200]>",
+    capNeed: "the program's need appears — the fix waits on PyPI",
+    capCall: "one line calls the library and the answer lands",
+    idea: "never rebuild what the library already solved",
   },
 };
 
 export const PY_LIBRARIES_LOOP_LABELS = {
   ar: "حزم تُسحب من سحابة PyPI عبر pip لتستقر داخل بيئة افتراضية معزولة، ثم تُستدعى بـ import",
   en: "A package is pulled from the PyPI cloud via pip to settle inside an isolated virtual environment, then called with import",
+};
+
+/* the Amb aria-label — AR truth + EN mirror, picked by lang */
+export const PY_LIBRARIES_LOOP_TITLES: Record<"ar" | "en", string> = {
+  ar: "حاجة تظهر في البرنامج، فتُسحب الحزمة الجاهزة من سحابة PyPI عبر pip إلى بيئة المشروع، ثم يستدعيها سطر واحد ويأتي الجواب — والدورة تُغلق بلا قفزة",
+  en: "A need appears in the program; the ready package is pulled from the PyPI cloud through pip into the project's environment; one line calls it and the answer lands — the cycle closes without a jump",
 };

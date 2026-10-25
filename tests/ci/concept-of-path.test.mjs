@@ -177,7 +177,7 @@ ok("state estimate equals the canonical state math for the full catalog", () => 
   // guided states at 24 s))
   // w3 firewall moved to the 24 s standard (director 1cd4ac7 regenerated
   // the concept-manifest) raised 9798 → 9990 (+192, one 24 s loop)
-  assert(r.estimatedStates === 9990, `estimatedStates=${r.estimatedStates}`);
+  assert(r.estimatedStates === 10086, `estimatedStates=${r.estimatedStates}`);
 });
 
 /* ---------- 5. first-match-wins determinism ---------- */

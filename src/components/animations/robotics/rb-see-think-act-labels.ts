@@ -3,6 +3,9 @@
    ============================================================ */
 
 export interface RbSeeThinkActLabels {
+  /* the labels tree knows its own language — the rb-kit formatters need it
+     (L6, Director 14:05: ArmGlyph digits ride the page locale) */
+  lang: "ar" | "en";
   title: string;
   /* step 1 — the cycle in its purest form */
   s1Hint: string;
@@ -41,6 +44,7 @@ export interface RbSeeThinkActLabels {
 
 export const RB_SEE_THINK_ACT_SCENE_LABELS: Record<"ar" | "en", RbSeeThinkActLabels> = {
   ar: {
+    lang: "ar",
     title: "ارَ – فكّر – تحرَّك",
     s1Hint: "الدورة في أنقى صورة: عين، فحساب، فمحرك — ثم يعود السهم من العالم إلى العين",
     see: "ارَ",
@@ -72,6 +76,7 @@ export const RB_SEE_THINK_ACT_SCENE_LABELS: Record<"ar" | "en", RbSeeThinkActLab
     oneLoop: "الدورة ذاتها",
   },
   en: {
+    lang: "en",
     title: "See – Think – Act",
     s1Hint: "the cycle in its purest form: an eye, a computation, a motor — and the arrow returns from the world to the eye",
     see: "see",

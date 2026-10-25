@@ -79,7 +79,7 @@ export function MStepDof({ labels: L, stepT }: { labels: RbKinematicsLabels; ste
               <g>
                 <motion.circle cx={end.x} cy={end.y} r={2.6} fill={AMBER} initial={{ scale: 0 }} animate={{ scale: [0, 1.7, 1] }} transition={{ duration: 0.35, times: [0, 0.6, 1], ease: "easeOut" }} style={{ transformOrigin: `${end.x}px ${end.y}px` }} />
                 <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.3 }}>
-                  <Lbl x={lp.x} y={lp.y} size={13.5} fill={AMBER} anchor={anchor}>{deg(ANCHORS[1][i], L.lang)}</Lbl>
+                  <Lbl x={lp.x} y={lp.y} size={16} fill={AMBER} anchor={anchor}>{deg(ANCHORS[1][i], L.lang)}</Lbl>
                 </motion.g>
               </g>
             ) : null}
@@ -87,12 +87,12 @@ export function MStepDof({ labels: L, stepT }: { labels: RbKinematicsLabels; ste
         );
       })}
       <Panel h={190}>
-        <Chip x={195} y={480} label="DOF" color={ACC} fontSize={13.5} h={28} w={84} />
+        <Chip x={195} y={480} label="DOF" color={ACC} fontSize={16} h={28} w={84} />
         <motion.g key={dof} initial={{ opacity: 0, scale: 1.45 }} animate={{ opacity: 1, scale: STAMP.scale }} transition={{ duration: 0.38, times: STAMP.times, ease: "easeOut" }} style={{ transformOrigin: "195px 524px" }}>
           <Lbl x={195} y={524} size={42} weight={800} fill={ACC}>{arDigits(`${dof}`)}</Lbl>
         </motion.g>
-        <Lbl x={195} y={562} size={14} fill="var(--ink-2)">{L.dofCount}</Lbl>
-        <Lbl x={195} y={590} size={14} fill={AMBER}>{L.oneArc}</Lbl>
+        <Lbl x={195} y={562} size={16} fill="var(--ink-2)">{L.dofCount}</Lbl>
+        <Lbl x={195} y={590} size={16} fill={AMBER}>{L.oneArc}</Lbl>
         {stepT > 0.9 ? (
           <motion.g initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: [0.5, 1.25, 1] }} transition={{ duration: 0.4, times: [0, 0.6, 1], ease: "easeOut" }} style={{ transformOrigin: "252px 516px" }}>
             <Check x={252} y={516} size={15} color={GREEN} />
@@ -123,7 +123,7 @@ export function MStepFk({ labels: L, stepT }: { labels: RbKinematicsLabels; step
       <Hint text={L.s3Hint} />
       {/* angles in: the chip points at the base joint */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.4 }}>
-        <Chip x={108} y={190} label={L.anglesIn} color={CYAN} fontSize={13.5} h={26} />
+        <Chip x={108} y={190} label={L.anglesIn} color={CYAN} fontSize={16} h={26} />
         <line x1={148} y1={205} x2={186} y2={250} stroke={CYAN} strokeWidth={2} />
         <path d="M 186 250 L 175.5 244.5 L 182.3 238.7 Z" fill={CYAN} />
       </motion.g>
@@ -148,26 +148,26 @@ export function MStepFk({ labels: L, stepT }: { labels: RbKinematicsLabels; step
       ) : null}
       {/* the metre readout card — the teaching point, under the stage */}
       <Panel h={190}>
-        <Lbl x={36} y={472} size={14.5} weight={700} anchor="start" fill={CYAN}>{L.toolXy}</Lbl>
-        <Chip x={300} y={472} label={L.positionOut} color={GREEN} fontSize={13} h={24} />
+        <Lbl x={36} y={472} size={16} weight={700} anchor="start" fill={CYAN}>{L.toolXy}</Lbl>
+        <Chip x={300} y={472} label={L.positionOut} color={GREEN} fontSize={16} h={24} />
         {[0, 1, 2].map((i) => {
           const y = 502 + i * 26;
           const knob = 128 + ((cur[i] * DEG + 90) / 180) * 112;
           return (
             <g key={i}>
-              <Lbl x={36} y={y} size={14.5} weight={700} anchor="start" fill={CYAN}>{`θ${i + 1}`}</Lbl>
+              <Lbl x={36} y={y} size={16} weight={700} anchor="start" fill={CYAN}>{`θ${i + 1}`}</Lbl>
               <line x1={128} y1={y} x2={240} y2={y} stroke="var(--ink-3)" strokeWidth={2} strokeLinecap="round" />
               {[0, 1, 2, 3, 4].map((t) => (
                 <line key={t} x1={128 + t * 28} y1={y - 5} x2={128 + t * 28} y2={y + 5} stroke="var(--ink-3)" strokeWidth={1.2} />
               ))}
               <circle cx={knob} cy={y} r={5.5} fill="var(--card)" stroke={CYAN} strokeWidth={2.2} />
-              <Lbl x={354} y={y} size={14.5} weight={700} anchor="end" fill="var(--ink)">{deg(cur[i], L.lang)}</Lbl>
+              <Lbl x={354} y={y} size={16} weight={700} anchor="end" fill="var(--ink)">{deg(cur[i], L.lang)}</Lbl>
             </g>
           );
         })}
         <Lbl x={195} y={586} size={17} weight={800} fill={ACC}>{fmtPt(tip, L.lang, L.unitM)}</Lbl>
-        <Lbl x={195} y={608} size={13.5} fill="var(--ink-3)">{L.toolPosM}</Lbl>
-        <Lbl x={195} y={628} size={14} fill="var(--ink-2)">{L.oneAnswer}</Lbl>
+        <Lbl x={195} y={608} size={16} fill="var(--ink-3)">{L.toolPosM}</Lbl>
+        <Lbl x={195} y={628} size={16} fill="var(--ink-2)">{L.oneAnswer}</Lbl>
       </Panel>
     </motion.g>
   );
@@ -231,7 +231,7 @@ export function MStepChain({ labels: L, stepT }: { labels: RbKinematicsLabels; s
       })()}
       {/* the ledger — three rows, one per transform, sums in metres */}
       <Panel h={190}>
-        <Lbl x={195} y={470} size={14.5} weight={700} fill={ACC}>{L.chainLedger}</Lbl>
+        <Lbl x={195} y={470} size={16} weight={700} fill={ACC}>{L.chainLedger}</Lbl>
         {CHAIN.map((t, i) => {
           const on = phase(i);
           const y = 506 + i * 32;
@@ -240,22 +240,22 @@ export function MStepChain({ labels: L, stepT }: { labels: RbKinematicsLabels; s
               <line x1={36} y1={y - 15} x2={354} y2={y - 15} stroke="var(--hairline)" strokeWidth={1} opacity={0.7} />
               {on ? (
                 <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.35, ...EASE }}>
-                  <Lbl x={36} y={y} size={14.5} anchor="start" fill="var(--ink-2)">{t.token}</Lbl>
-                  <Lbl x={354} y={y} size={14.5} weight={700} anchor="end" fill={ACC}>{fmtPt(t.sum, L.lang, L.unitM)}</Lbl>
+                  <Lbl x={36} y={y} size={16} anchor="start" fill="var(--ink-2)">{t.token}</Lbl>
+                  <Lbl x={354} y={y} size={16} weight={700} anchor="end" fill={ACC}>{fmtPt(t.sum, L.lang, L.unitM)}</Lbl>
                 </motion.g>
               ) : (
                 <g opacity={0.28}>
-                  <Lbl x={36} y={y} size={14.5} anchor="start" fill="var(--ink-3)">{t.token}</Lbl>
-                  <Lbl x={354} y={y} size={14.5} anchor="end" fill="var(--ink-3)">{"( — , — )"}</Lbl>
+                  <Lbl x={36} y={y} size={16} anchor="start" fill="var(--ink-3)">{t.token}</Lbl>
+                  <Lbl x={354} y={y} size={16} anchor="end" fill="var(--ink-3)">{"( — , — )"}</Lbl>
                 </g>
               )}
             </g>
           );
         })}
-        <Lbl x={195} y={596} size={13.5} fill="var(--ink-3)">{L.chainYNote}</Lbl>
+        <Lbl x={195} y={596} size={16} fill="var(--ink-3)">{L.chainYNote}</Lbl>
         {done ? (
           <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-            <Chip x={183} y={618} label={L.chainDone} color={GREEN} fontSize={13} h={24} />
+            <Chip x={183} y={618} label={L.chainDone} color={GREEN} fontSize={16} h={24} />
             <motion.g initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: [0.4, 1.25, 1] }} transition={{ delay: 0.25, duration: 0.4, times: [0, 0.6, 1], ease: "easeOut" }} style={{ transformOrigin: "310px 618px" }}>
               <Check x={310} y={618} size={15} color={GREEN} />
             </motion.g>
@@ -303,9 +303,9 @@ export function MStepWorkspace({ labels: L, stepT }: { labels: RbKinematicsLabel
          the label is authored ≥ 13.5 u, the DimLine's own 12 u label
          would render under the 12 px law at phone width */}
       <DimLine x1={base.x} y1={base.y + 56} x2={rimR.x} y2={base.y + 56} color={GREEN} />
-      <MixedLbl x={(base.x + rimR.x) / 2} y={base.y + 44} size={13.5} fill={GREEN} text={`R = ${fmtM(REACH.outer, L.lang, L.unitM)}`} />
+      <MixedLbl x={(base.x + rimR.x) / 2} y={base.y + 44} size={16} fill={GREEN} text={`R = ${fmtM(REACH.outer, L.lang, L.unitM)}`} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, ...EASE }}>
-        <Chip x={100} y={150} label={L.reachRing} color={GREEN} fontSize={13.5} h={26} />
+        <Chip x={100} y={150} label={L.reachRing} color={GREEN} fontSize={16} h={26} />
       </motion.g>
       {stepT > 0.92 ? (
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
@@ -330,14 +330,14 @@ function MPair({ x, y, label, color, on }: { x: number; y: number; label: string
   if (!on) {
     return (
       <g opacity={0.22}>
-        <Chip x={x} y={y} label={label} color={color} fontSize={13.5} h={30} w={54} />
+        <Chip x={x} y={y} label={label} color={color} fontSize={16} h={30} w={54} />
       </g>
     );
   }
   return (
     <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: [0.6, 1.15, 1] }} transition={{ duration: 0.4, times: [0, 0.55, 1], ease: "easeOut" }} style={{ transformOrigin: `${x}px ${y}px` }}>
       <Aura x={x} y={y} r={30} color={color} pulse={false} peak={0.4} />
-      <Chip x={x} y={y} label={label} color={color} fontSize={13.5} h={30} w={54} />
+      <Chip x={x} y={y} label={label} color={color} fontSize={16} h={30} w={54} />
     </motion.g>
   );
 }
@@ -366,15 +366,15 @@ export function MStepWhy({ labels: L, stepT }: { labels: RbKinematicsLabels; ste
         );
       })}
       <Panel h={190}>
-        <Lbl x={36} y={474} size={14} anchor="start" fill="var(--ink-2)">{"DOF"}</Lbl>
+        <Lbl x={36} y={474} size={16} anchor="start" fill="var(--ink-2)">{"DOF"}</Lbl>
         <motion.g key={dof6} initial={{ opacity: 0, scale: 1.4 }} animate={{ opacity: 1, scale: [1.4, 0.95, 1] }} transition={{ duration: 0.38, times: STAMP.times, ease: "easeOut" }} style={{ transformOrigin: "195px 516px" }}>
           <Lbl x={195} y={516} size={30} weight={800} fill={ACC}>{arDigits(`${dof6}`)}</Lbl>
         </motion.g>
-        <Lbl x={195} y={552} size={14} fill="var(--ink-2)">{"3 → 6"}</Lbl>
+        <Lbl x={195} y={552} size={16} fill="var(--ink-2)">{"3 → 6"}</Lbl>
         {u > 0.88 ? (
           <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
             <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: [0, 1, 1], y: [12, -3, 0] }} transition={{ duration: 0.5, times: [0, 0.6, 1], ease: "easeOut" }}>
-              <Chip x={175} y={596} label={L.verdict} color={GREEN} fontSize={13.5} h={26} />
+              <Chip x={175} y={596} label={L.verdict} color={GREEN} fontSize={16} h={26} />
             </motion.g>
             <motion.g initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: [0.4, 1.25, 1] }} transition={{ delay: 0.3, duration: 0.4, times: [0, 0.6, 1], ease: "easeOut" }} style={{ transformOrigin: "318px 596px" }}>
               <Check x={318} y={596} size={16} color={GREEN} />

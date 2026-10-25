@@ -397,10 +397,10 @@ ok(`the tick density rises with the loop rate (${CLOCK_ROWS.map((r) => r.ticks).
   ok("the scene keeps its exported name (RbSeeThinkActScene — the registry contract)",
     /export function RbSeeThinkActScene/.test(sceneSrc));
   const keys = Object.keys(RB_SEE_THINK_ACT_SCENE_LABELS.ar).sort();
-  strictEq("the scene label contract keeps its 29 keys",
+  strictEq("the scene label contract keeps its 30 keys (lang joined: the tree knows its own language — L6, the ai/sensors pattern)",
     JSON.stringify(keys),
     JSON.stringify(["act", "actualPath", "closedLoop", "cobot", "collision", "correction", "desiredPath",
-      "errorBar", "feedback", "homeRobot", "latencyNote", "motionCmd", "motorCurrent", "noChecking",
+      "errorBar", "feedback", "homeRobot", "lang", "latencyNote", "motionCmd", "motorCurrent", "noChecking",
       "oneLoop", "openLoop", "programmedPath", "rover", "s1Hint", "s2Hint", "s3Hint", "s4Hint", "s5Hint",
       "see", "selfDriving", "think", "title", "vacuum", "world"]));
   ok("AR and EN carry the same label keys (bilingual parity)",

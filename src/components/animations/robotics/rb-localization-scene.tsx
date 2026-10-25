@@ -70,12 +70,12 @@ const PLOT_BOX: PlotBox = { x: 20, y: 118, w: 160, h: 120 }; /* left column */
 
 /* ---------- the persistent room (walls + numbered landmarks) ---------- */
 
-function StageRoom() {
+function StageRoom({ lang }: { lang: "ar" | "en" }) {
   return (
     <g>
       <Room walls={WALLS} view={VIEW} />
       {LANDMARKS.map((lm) => (
-        <Landmark key={lm.id} id={lm.id} pos={lm} view={VIEW} />
+        <Landmark key={lm.id} id={lm.id} pos={lm} view={VIEW} lang={lang} />
       ))}
     </g>
   );
@@ -237,7 +237,7 @@ export function RbLocalizationScene({ step, stepT = 0, labels }: GuidedSceneProp
 function StepWhere({ labels: L }: { labels: RbLocalizationLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <StageRoom />
+      <StageRoom lang={L.lang} />
       {/* 200 uniform heading ticks — the whole cloud fades as ONE group */}
       <TickCloud
         view={VIEW}
@@ -275,7 +275,7 @@ function StepMove({ labels: L, stepT }: { labels: RbLocalizationLabels; stepT: n
   };
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <StageRoom />
+      <StageRoom lang={L.lang} />
       <TickCloud view={VIEW} ticks={moveTicks(stepT)} delay={0.2} />
       {/* the true robot glides truth0→truth1; the kit draws its trail */}
       <MobileRobotGlyph pose={pose} view={VIEW} trail={legTrail(G.truth0, pose)} />
@@ -291,7 +291,7 @@ function StepMove({ labels: L, stepT }: { labels: RbLocalizationLabels; stepT: n
 function StepSense({ labels: L, stepT }: { labels: RbLocalizationLabels; stepT: number }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <StageRoom />
+      <StageRoom lang={L.lang} />
       <TickCloud view={VIEW} ticks={senseTicks(stepT)} delay={0.2} />
       {/* the measured ranges — REAL numbers from G.ranges, landmark order */}
       <RangeRays
@@ -325,7 +325,7 @@ function StepResample({ labels: L, stepT }: { labels: RbLocalizationLabels; step
   });
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <StageRoom />
+      <StageRoom lang={L.lang} />
       <TickCloud view={VIEW} ticks={resampleTicks(stepT)} delay={0.2} />
       {/* the kit covariance ellipse + the estimate dot (the belief's landing) */}
       <BeliefEllipse view={VIEW} cx={est.x} cy={est.y} sxx={est.sxx} syy={est.syy} sxy={est.sxy} />
@@ -371,7 +371,7 @@ function StepRepeat({ labels: L, stepT }: { labels: RbLocalizationLabels; stepT:
 
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <StageRoom />
+      <StageRoom lang={L.lang} />
       <TickCloud view={VIEW} ticks={cycleTicks(k, u)} delay={0.2} />
       <BeliefEllipse
         view={VIEW}

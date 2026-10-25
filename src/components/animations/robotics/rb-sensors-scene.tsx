@@ -179,7 +179,7 @@ export function RbSensorsScene({ step, stepT = 0, labels }: GuidedSceneProps<RbS
               opacity={0.75}
             />
           ) : null}
-          <Landmark id={1} pos={LANDMARK} view={VIEW} />
+          <Landmark id={1} pos={LANDMARK} view={VIEW} lang={L.lang} />
           <LandmarkPulse pos={LANDMARK} active={seen} />
         </g>
       ) : null}

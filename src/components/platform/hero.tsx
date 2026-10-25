@@ -205,7 +205,7 @@ export function Hero({ moduleId, onStart }: { moduleId: ModuleId; onStart: () =>
                 (COURSE_LAZY_AMBIENT), so the rule's remount concern cannot
                 occur here */}
             {/* eslint-disable-next-line react-hooks/static-components */}
-            <Ambient />
+            <Ambient lang={lang} />
           </Suspense>
           <div className="absolute bottom-0 inset-x-0 flex items-center justify-between bg-[var(--card)]/85 px-4 py-2.5 backdrop-blur">
             <span className="font-mono text-[11px] text-[var(--ink-3)]" dir="ltr">

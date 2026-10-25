@@ -86,11 +86,13 @@ export function Hint({ text }: { text: string }) {
     return out;
   };
   const lines = text.split(/: | — /).flatMap(wrap).slice(0, 3);
-  const ys = lines.length >= 3 ? [48, 69, 90] : lines.length === 2 ? [54, 76] : [58];
+  /* D18 (vt rerun): the title band sits at y 24 — the hint lines start at
+     y 54 so the 16 u boxes clear it at both 390 (0.843) and 360 (0.764). */
+  const ys = lines.length >= 3 ? [54, 75, 96] : lines.length === 2 ? [60, 82] : [64];
   return (
     <>
       {lines.map((ln, i) => (
-        <Lbl key={i} x={195} y={ys[i]} size={13.5} fill="var(--ink-2)">{ln}</Lbl>
+        <Lbl key={i} x={195} y={ys[i]} size={16} fill="var(--ink-2)">{ln}</Lbl>
       ))}
     </>
   );
@@ -111,7 +113,7 @@ export function DotRow({ y, label, color = ACC, textColor = "var(--ink)" }: { y:
   return (
     <g>
       <circle cx={44} cy={y} r={3.5} fill={color} />
-      <Lbl x={58} y={y} size={14} anchor="start" fill={textColor}>{label}</Lbl>
+      <Lbl x={58} y={y} size={16} anchor="start" fill={textColor}>{label}</Lbl>
     </g>
   );
 }
@@ -122,8 +124,8 @@ export function Row({ y, label, value, valueColor = "var(--ink)", labelColor = "
 }) {
   return (
     <g>
-      <Lbl x={36} y={y} size={14} anchor="start" fill={labelColor}>{label}</Lbl>
-      <Lbl x={354} y={y} size={14.5} weight={700} anchor="end" fill={valueColor}>{value}</Lbl>
+      <Lbl x={36} y={y} size={16} anchor="start" fill={labelColor}>{label}</Lbl>
+      <Lbl x={354} y={y} size={16} weight={700} anchor="end" fill={valueColor}>{value}</Lbl>
     </g>
   );
 }

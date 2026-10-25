@@ -26,8 +26,11 @@ export interface GuidedSceneProps<L = Record<string, string>> {
 
 export interface AmbientSceneProps {
   labels?: Record<string, string>;
-  /** platform language — loops localize their teaching prose with it */
-  lang?: "ar" | "en";
+  /** platform language — loops localize their teaching prose with it.
+   *  L6 (Director 14:05): REQUIRED, no default — every mount threads the
+   *  page locale (journey cards, hero, concept overlay); tsc catches any
+   *  caller that forgets, so no loop can silently render the wrong tree. */
+  lang: "ar" | "en";
 }
 
 export interface GuidedSceneEntry {

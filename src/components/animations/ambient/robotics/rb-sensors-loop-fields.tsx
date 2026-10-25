@@ -108,7 +108,8 @@ export function Bracket() {
   );
 }
 
-export function Readout({ fs, lang }: { fs: (u: number) => number; lang?: "ar" | "en" }) {
+export function Readout({ fs, lang }: { fs: (u: number) => number; lang: "ar" | "en" }) {
+  /* L6 (Director 14:05): lang is REQUIRED — no silent "ar" fallback. */
   return (
     <>
       {/* the lidar READOUT — the countdown's DIGITAL voice: the
@@ -123,7 +124,7 @@ export function Readout({ fs, lang }: { fs: (u: number) => number; lang?: "ar" |
         <g key={`read${i}`} opacity={0}>
           <Fade win={r.fade} />
           <ALbl x={r.x} y={r.y} size={fs(11)} fill={CYAN} weight={600}>
-            {r.text[lang ?? "ar"]}
+            {r.text[lang]}
           </ALbl>
         </g>
       ))}

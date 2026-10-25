@@ -91,7 +91,9 @@ import { RoverRig } from "./rb-sensors-loop-rover";
 export const DUR = 28;
 
 export function RbSensorsLoop({ lang }: AmbientSceneProps) {
-  const L = RB_SENSORS_LOOP_TEXTS[lang ?? "ar"];
+  /* L6 (Director 14:05): AmbientSceneProps.lang is now REQUIRED — no silent
+     "ar" fallback; every mount threads the page locale. */
+  const L = RB_SENSORS_LOOP_TEXTS[lang];
   /* D4l: below 520 px the 480-wide stage renders ≈ 340 px, so 12 u
      captions land near 8 px — scale ×1.42 so they RENDER ≥ 12 px
      (the rb-ik / rb-kinematics / rb-slam law). */

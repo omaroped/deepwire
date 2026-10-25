@@ -131,7 +131,7 @@ function StepBodies({ labels: L }: { labels: RbSeeThinkActLabels }) {
       {/* cobot — the rb-kit arm at the module's q and links */}
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85, ...EASE }}>
         <rect x={630} y={190} width={240} height={270} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        <ArmGlyph q={ARM_Q} links={ARM_LINKS} view={ARM_VIEW} />
+        <ArmGlyph q={ARM_Q} links={ARM_LINKS} view={ARM_VIEW} lang={L.lang} />
         <Lbl x={750} y={456} size={12} fill="var(--ink-2)">{L.cobot}</Lbl>
       </motion.g>
 

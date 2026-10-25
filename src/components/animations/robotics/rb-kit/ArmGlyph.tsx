@@ -32,13 +32,15 @@ export interface ArmGlyphProps {
   /** link lengths, metres */
   links: readonly number[];
   gripper?: "open" | "closed";
-  show?: { arcs?: boolean; workspace?: boolean; frames?: boolean };
+  show?: { arcs?: boolean; workspace?: boolean; frames?: boolean; axisLabels?: boolean };
   /** joint number badges (fixed 10.5 u type). Off for the phone
      compositions: at the 0.352 mobile scale 10.5 u renders 3.7 px —
      an invisible smudge and a textsize violation. */
   badges?: boolean;
   view?: View;
-  lang?: "ar" | "en";
+  /** L6 (Director 14:05): REQUIRED, no default — a silently-"ar" default
+   *  rendered Arabic-Indic digits on EN pages. tsc now catches every caller. */
+  lang: "ar" | "en";
 }
 
 const INK = "var(--ink)";
@@ -68,7 +70,7 @@ export function ArmGlyph({
   show = {},
   badges = true,
   view = makeView({ x: 70, y: 250 }, 150),
-  lang = "ar",
+  lang,
 }: ArmGlyphProps) {
   /* the joint-1 mount limit lives here (D2b): a floor-mounted arm
      cannot send link 1 below the ground plane — clamp, then draw AND
@@ -168,6 +170,11 @@ export function ArmGlyph({
                   fontWeight={700}
                   fill={INK}
                   fontFamily="var(--font-mono-latin), var(--font-arabic), monospace"
+                  /* Q2.6 bidi law (D18 vt rerun): the node carries
+                     Arabic-Indic digits on AR, so it declares rtl + isolate
+                     — the MixedLbl Q3.7 pattern. A lone digit has no order
+                     to flip: zero visual delta. */
+                  style={{ direction: "rtl", unicodeBidi: "isolate" }}
                 >
                   {arDigits(String(i + 1), lang)}
                 </text>
@@ -213,10 +220,16 @@ export function ArmGlyph({
                 y={label.y}
                 textAnchor="middle"
                 dominantBaseline="central"
-                fontSize={11}
+                /* D18 (14:05 evidence rerun): 11 u rendered 11 px on the
+                   desktop stage and 8.8 px on the 0.8-scaled phone card —
+                   below the 12 px law. 16 u renders 16 / 12.8 px. */
+                fontSize={16}
                 fontWeight={700}
                 fill={BODY_SOFT}
                 fontFamily="var(--font-mono-latin), var(--font-arabic), monospace"
+                /* Q2.6 bidi law: Arabic-Indic digits + ° declare rtl +
+                   isolate (MixedLbl Q3.7 pattern) — native RTL rendering. */
+                style={{ direction: "rtl", unicodeBidi: "isolate" }}
               >
                 {fmtAngle(qq[i], lang)}
               </text>
@@ -232,8 +245,17 @@ export function ArmGlyph({
             <polygon points={`${o.x + 26},${o.y} ${o.x + 20},${o.y - 3} ${o.x + 20},${o.y + 3}`} fill="var(--danger)" />
             <line x1={o.x} y1={o.y} x2={o.x} y2={o.y - 22} stroke="var(--net-green)" strokeWidth={1.8} />
             <polygon points={`${o.x},${o.y - 26} ${o.x - 3},${o.y - 20} ${o.x + 3},${o.y - 20}`} fill="var(--net-green)" />
-            <text x={o.x + 30} y={o.y} fontSize={9} fill={INK} fontFamily="var(--font-mono-latin), monospace">x</text>
-            <text x={o.x + 5} y={o.y - 28} fontSize={9} fill={INK} fontFamily="var(--font-mono-latin), monospace">y</text>
+            {/* D18 (14:05 evidence rerun): 9 u rendered 7.2 px on the phone
+                card — textsize findings. The triad labels ride nested
+                scaled groups on the phone branch where NO authored u can
+                clear the 12 px law, so the phone composition hides them
+                (the badges={false} pattern); desktop keeps 16 u. */}
+            {show.axisLabels !== false ? (
+              <>
+                <text x={o.x + 30} y={o.y} fontSize={16} fill={INK} fontFamily="var(--font-mono-latin), monospace">x</text>
+                <text x={o.x + 5} y={o.y - 28} fontSize={16} fill={INK} fontFamily="var(--font-mono-latin), monospace">y</text>
+              </>
+            ) : null}
           </g>
         ))}
     </g>

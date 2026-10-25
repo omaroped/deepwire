@@ -120,9 +120,9 @@ export function RbKitSpecimen({ locale }: { locale: "ar" | "en" }) {
         <svg viewBox="0 0 710 400" className="w-full" role="img" aria-label="mobile robot in a room">
           <rect x={0} y={0} width={710} height={400} fill="var(--stage-bg)" />
           <Room walls={walls} view={roomView} />
-          <Landmark id={1} pos={{ x: -1.35, y: 0.62 }} view={roomView} />
-          <Landmark id={2} pos={{ x: 0.1, y: 0.62 }} view={roomView} />
-          <Landmark id={3} pos={{ x: 1.5, y: 0.62 }} view={roomView} />
+          <Landmark id={1} pos={{ x: -1.35, y: 0.62 }} view={roomView} lang={locale} />
+          <Landmark id={2} pos={{ x: 0.1, y: 0.62 }} view={roomView} lang={locale} />
+          <Landmark id={3} pos={{ x: 1.5, y: 0.62 }} view={roomView} lang={locale} />
           <MobileRobotGlyph
             pose={{ x: -0.9, y: -0.35, th: 0.35 }}
             view={roomView}
@@ -145,8 +145,8 @@ export function RbKitSpecimen({ locale }: { locale: "ar" | "en" }) {
           <rect x={0} y={0} width={560} height={330} fill="var(--stage-bg)" />
           <OccupancyGrid cells={gridCells} cols={cols} rows={rows} res={0.3} origin={{ x: -GRID_W / 2, y: -GRID_H / 2 }} view={gridView} />
           <Room walls={squareRoomWalls(0, 0, GRID_W, GRID_H)} view={gridView} />
-          <Landmark id={1} pos={{ x: -1.2, y: 0.8 }} view={gridView} />
-          <Landmark id={2} pos={{ x: 1.2, y: 0.8 }} view={gridView} />
+          <Landmark id={1} pos={{ x: -1.2, y: 0.8 }} view={gridView} lang={locale} />
+          <Landmark id={2} pos={{ x: 1.2, y: 0.8 }} view={gridView} lang={locale} />
           {/* D2c: was { x: 0.3, y: -0.1 } — inside the occupied wall column (col 6);
               now the free cell (col 3, row 4) centre, footprint clears every wall */}
           <MobileRobotGlyph pose={SPECIMEN_GRID_POSE} view={gridView} />

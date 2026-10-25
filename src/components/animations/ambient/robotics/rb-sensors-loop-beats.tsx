@@ -49,8 +49,9 @@ export function NoiseTruth() {
   );
 }
 
-export function Captions({ fs, lang }: { fs: (u: number) => number; lang?: "ar" | "en" }) {
-  const L = RB_SENSORS_LOOP_TEXTS[lang ?? "ar"];
+export function Captions({ fs, lang }: { fs: (u: number) => number; lang: "ar" | "en" }) {
+  /* L6 (Director 14:05): lang is REQUIRED — no silent "ar" fallback. */
+  const L = RB_SENSORS_LOOP_TEXTS[lang];
   return (
     <>
       {/* one caption per beat, ONE centred lane (L3: every window

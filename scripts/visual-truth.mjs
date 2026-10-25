@@ -270,7 +270,7 @@ function tally(page) {
 function print(page, tag, max) {
   for (const [key, list] of Object.entries(page)) {
     if (!Array.isArray(list) || list.length === 0) continue;
-    for (const v of list.slice(0, max)) console.log(`  ${tag} ${v.kind ?? key}: ${JSON.stringify(v).slice(0, 150)}`);
+    for (const v of list.slice(0, max)) console.log(`  ${tag} ${v.kind ?? key}: ${JSON.stringify(v).slice(0, 400)}`);
   }
 }
 

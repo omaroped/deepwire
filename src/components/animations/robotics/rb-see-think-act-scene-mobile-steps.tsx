@@ -303,7 +303,7 @@ export function MStepBodies({ labels: L }: MStepProps<RbSeeThinkActLabels>) {
             at the TRIO platform scale (M_ARM_VIEW) */}
         <MobileRobotGlyph pose={TRIO_POSES.vacuum} view={M_TRIO_VIEW} />
         <MobileRobotGlyph pose={TRIO_POSES.rover} view={M_TRIO_VIEW} />
-        <ArmGlyph q={ARM_Q} links={ARM_LINKS} view={M_ARM_VIEW} badges={false} />
+        <ArmGlyph q={ARM_Q} links={ARM_LINKS} view={M_ARM_VIEW} badges={false} lang={L.lang} />
         {/* the three labels on SEPARATE rows — pairwise overlap ∅; the
             cobot label rides under the arm's GROUND line (its own view's
             envelope bottom), clear of the link and of the rover row */}

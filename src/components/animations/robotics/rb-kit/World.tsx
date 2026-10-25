@@ -54,11 +54,12 @@ export interface LandmarkProps {
   pos: WorldPt;
   view: View;
   /** L6: digits ride the page locale — EN renders Latin, AR renders Arabic-Indic.
-   *  Defaults to "ar" (the AR-first source of truth); callers on EN pages MUST pass "en". */
-  lang?: "ar" | "en";
+   *  REQUIRED (Director 14:05): no default — tsc catches every caller so no
+   *  EN page can silently render Arabic-Indic landmark digits again. */
+  lang: "ar" | "en";
 }
 
-export function Landmark({ id, pos, view, lang = "ar" }: LandmarkProps) {
+export function Landmark({ id, pos, view, lang }: LandmarkProps) {
   const s = view.toScreen(pos);
   const label = arDigits(String(id), lang);
   return (
@@ -76,6 +77,10 @@ export function Landmark({ id, pos, view, lang = "ar" }: LandmarkProps) {
         fontWeight={700}
         fill="var(--ink)"
         fontFamily="var(--font-mono-latin), var(--font-arabic), monospace"
+        /* Q2.6 bidi law (D18 vt rerun): Arabic-Indic landmark digits on AR
+           declare rtl + isolate — the MixedLbl Q3.7 pattern; a lone digit
+           has no order to flip (zero visual delta). */
+        style={{ direction: "rtl", unicodeBidi: "isolate" }}
       >
         {label}
       </text>

@@ -1,0 +1,1151 @@
+{
+  "checked": 140,
+  "concepts": [
+    "rb-kinematics",
+    "rb-safety",
+    "rb-see-think-act",
+    "rb-localization",
+    "rb-sensors",
+    "rb-ai",
+    "rb-vision"
+  ],
+  "vps": [
+    360,
+    390
+  ],
+  "langs": [
+    "ar",
+    "en"
+  ],
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "mode": "guided",
+  "checks": [
+    "textsize",
+    "bidi",
+    "clip",
+    "overlap",
+    "occlusion",
+    "chrome"
+  ],
+  "totals": {
+    "clip": 0,
+    "overlap": 8,
+    "occlusion": 0,
+    "chrome": 0,
+    "textsize": 796,
+    "bidi": 0,
+    "stageclip": 0
+  },
+  "findings": [
+    {
+      "tag": "rb-safety/ar/360/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/ar/360/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/ar/360/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 9,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/ar/360/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 9,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/ar/360/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/en/360/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/en/360/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/en/360/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 10,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/en/360/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 9,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/en/360/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 9,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 9,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-safety/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/ar/360/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/ar/360/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/ar/360/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/ar/360/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/ar/360/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/en/360/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/en/360/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/en/360/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/en/360/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/en/360/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 2,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-localization/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 2,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-sensors/ar/360/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 1,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-sensors/ar/360/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 1,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-sensors/ar/360/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 2,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-sensors/ar/360/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-sensors/ar/360/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 1,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-sensors/en/360/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 1,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-sensors/en/360/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 1,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 3,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-sensors/en/360/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 2,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-sensors/en/360/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-sensors/en/360/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 1,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-sensors/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 1,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 0,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-sensors/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 1,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 0,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/ar/360/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/ar/360/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/ar/360/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/ar/360/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 9,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/ar/360/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 11,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/en/360/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/en/360/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 6,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/en/360/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/en/360/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 9,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/en/360/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 11,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 4,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-ai/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/360/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 25,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/360/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 26,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/360/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/360/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 26,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/360/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 10,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/360/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 26,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/360/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 26,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/360/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/360/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 26,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/360/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 10,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 25,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 26,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 25,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 26,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 26,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 5,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 25,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "rb-vision/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 7,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    }
+  ]
+}

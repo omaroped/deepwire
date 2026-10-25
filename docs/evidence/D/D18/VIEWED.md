@@ -6,3 +6,15 @@
 - 2026-10-25T11:42Z — d18-rb-frames-390-fine.png: VIEWED. AR page, fine: docked hint clear of both FABs (bbox ∅ verified live by the script), AR mirror intact.
 
 The script (scripts/d18-hint-evidence.mjs) measures the LIVE rendered rects per shot and asserts row/hint ∩ FAB = ∅ before saving; MD5SUMS.md5 regenerated on every run.
+
+## 14:05-order rerun (plate 16u + badge/landmark L6 + vt evidence), 2026-10-25T14:13Z
+
+- 2026-10-25T14:13Z — d18-plate-360-ar.png: VIEWED. AR 360×740, dns guided s2: the 336×26 plate "DWG NET-02 · DNS RESOLUTION" renders ≥12 px, sits on the stage bottom edge, does NOT overlap the resolver/server row above (clip/overlap 0 in vt). The small desktop-composition scene text around it is the known networking debt (w3's lane, published).
+- 2026-10-25T14:13Z — d18-plate-390-en.png: VIEWED. EN 390×844: plate legible, no stage-content collision; EN FAB reads BETA (locale fix holds).
+- 2026-10-25T14:13Z — d18-plate-1280-en.png: VIEWED. EN 1280: plate full-size, crisp mono digits, zero overlap.
+- 2026-10-25T14:13Z — d18-badge-360-ar.png: VIEWED. AR 360, rb-ai s3 SIM/METAL arms: joint badges render ARABIC-INDIC ١ ٢ through --font-arabic (Plex), ≥12 px, badges=false-free mobile branch keeps them on.
+- 2026-10-25T14:13Z — d18-badge-390-en.png: VIEWED. EN 390, rb-ai s3: badges render LATIN 1 2 (L6 fix: lang is REQUIRED now — no silent "ar" default), ≥12 px; SIM grid filled (w5's s3 fix live).
+- 2026-10-25T14:13Z — d18-badge-1280-en.png: VIEWED. EN 1280, rb-kinematics s3: badges 1 2 3 Latin, angle arcs + tool triad x/y at 16 u (this rerun's fix), plate crisp. 196 kit laws green.
+- 2026-10-25T14:13Z — d18-landmark-360-ar.png: VIEWED. AR 360, rb-localization s1: landmarks ١ ٢ ٣ ٤ Arabic-Indic ≥12 px, AR prose rtl, plate visible.
+- 2026-10-25T14:13Z — d18-landmark-390-en.png: VIEWED. EN 390: landmarks 1 2 3 4 LATIN on EN (the L6 bug — EN pages rendered Arabic-Indic before 8d0060a — is dead: lang REQUIRED, threaded through every caller).
+- 2026-10-25T14:13Z — d18-landmark-1280-en.png: VIEWED. EN 1280, rb-localization s1 desktop: landmarks 1–4 Latin ≥12 px, plate legible, room clean.

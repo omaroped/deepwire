@@ -127,7 +127,10 @@ export function Triad({ x, y, len = 20, gap = 4, labels = false }: { x: number; 
       <line x1={x} y1={iy} x2={x} y2={y - len} stroke="var(--net-green)" strokeWidth={1.6} />
       <polygon points={`${x},${y - len - 4} ${x - 2.6},${y - len + 2} ${x + 2.6},${y - len + 2}`} fill="var(--net-green)" />
       {labels ? (
-        <g className="svg-lbl" fontSize={9} fill="var(--ink-3)" textAnchor="middle">
+        /* D18 (14:05 evidence rerun): 9 u rendered 7.2–7.8 px on the phone
+           card (textsize findings); 16 u renders 13.5 px at 390 and
+           12.2 px at 360. */
+        <g className="svg-lbl" fontSize={16} fill="var(--ink-3)" textAnchor="middle">
           <text x={x + len + 10} y={y} dominantBaseline="central">x</text>
           <text x={x} y={y - len - 9} dominantBaseline="central">y</text>
         </g>

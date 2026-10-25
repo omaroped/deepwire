@@ -175,7 +175,9 @@ ok("state estimate equals the canonical state math for the full catalog", () => 
   // types, operators — each with its pure clock module + law test wired
   // into test:ci) raised 8246 → 9798 (+1552 = the eight full-cycle
   // guided states at 24 s))
-  assert(r.estimatedStates === 9798, `estimatedStates=${r.estimatedStates}`);
+  // w3 firewall moved to the 24 s standard (director 1cd4ac7 regenerated
+  // the concept-manifest) raised 9798 → 9990 (+192, one 24 s loop)
+  assert(r.estimatedStates === 9990, `estimatedStates=${r.estimatedStates}`);
 });
 
 /* ---------- 5. first-match-wins determinism ---------- */

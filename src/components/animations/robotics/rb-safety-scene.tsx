@@ -28,7 +28,15 @@ import { Scene, Lbl, Chip, Check, Aura } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RbSafetyLabels } from "./rb-safety-scene-labels";
 import { WorkerGlyph, ScaleGlyph, arcPath } from "./rb-safety-kit";
-import { ArmGlyph, MobileRobotGlyph, fitView, makeView, q2, type View } from "./rb-kit";
+import { ArmGlyph, MobileRobotGlyph, fitView, makeView, q2, fmtLen, type View } from "./rb-kit";
+import {
+  ARM_WARN_M, ARM_STOP_M, ROVER_WARN_M, ROVER_STOP_M,
+  ARM_AT_M, ROVER_HOME, ARM_LINKS,
+  SWING_T, SWING_Q1, SWING_Q2, DECEL_T, DECEL_Q1, DECEL_Q2, interpKeys,
+  walkX, separation, speedAtT, stateIndexAtT, SLOW_MPS,
+} from "./rb-safety-zones";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { RbSafetyMobileScene } from "./rb-safety-scene-mobile";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -43,10 +51,9 @@ const DANGER = "var(--danger)";
 const FLOOR_Y = 396;
 
 /* ---------- D13: the ONE metre views (fitView — no hand placement) ----------
-   ARM_VIEW: the side-view plane of the 2-link arm (links 0.42 + 0.34 m,
-   the D5 links) mounted on a 0.12 m pedestal; the drawn arm IS the kit's
-   fk — no scene-side stick drawing survives (FINISH-LINE §8). */
-const ARM_LINKS = [0.42, 0.34] as const;
+   ARM_VIEW: the side-view plane of the 2-link arm (links 0.42 + 0.34 m
+   from the zones module) mounted on a 0.12 m pedestal; the drawn arm IS
+   the kit's fk — no scene-side stick drawing survives (FINISH-LINE §8). */
 const ARM_VIEW: View = (() => {
   const r = ARM_LINKS[0] + ARM_LINKS[1];
   const v = fitView({ minX: -r - 0.06, minY: -0.02, maxX: r + 0.06, maxY: r + 0.14 }, 300, 236, 16);
@@ -55,39 +62,31 @@ const ARM_VIEW: View = (() => {
 /* the arm's base lands here on the floor line (screen px, derived once) */
 const ARM_BASE_PX = { x: 360, y: FLOOR_Y - q2(0.12 * ARM_VIEW.pxPerM) };
 
-/* the old swing choreography, now as DEGREES on the kit arm's q —
-   the same authored values, interpolated on the step clock (deterministic) */
-const SWING_T = [0, 0.25, 0.5, 0.75, 1];
-const SWING_Q1 = [-30, 26, -26, 30, -30];
-const SWING_Q2 = [16, -18, 16, -14, 16];
-const DECEL_T = [0, 0.14, 0.28, 0.42, 0.55, 0.68, 0.8, 0.9, 1];
-const DECEL_Q1 = [38, -32, 26, -18, 11, -5, 2, 0, 0];
-const DECEL_Q2 = [22, -18, 14, -10, 6, -3, 1, 0, 0];
-
-function interpKeys(times: number[], vals: number[], t: number): number {
-  const u = Math.min(Math.max(t, 0), 1);
-  let i = 0;
-  while (i < times.length - 2 && u > times[i + 1]) i++;
-  const k = (u - times[i]) / (times[i + 1] - times[i] || 1);
-  return q2((vals[i] + (vals[i + 1] - vals[i]) * k) * (Math.PI / 180));
-}
+/* the old swing choreography now lives in the pure zones module —
+   the scene, the phone composition and the law test read ONE source */
 
 /* ---------- the SSS yard: one top-down metre view for BOTH robots ----------
    the arm on its pedestal (left) + the rover (right); rings at TRUE metre
-   radii around each; the person walks toward the rover (the §5 demo). */
+   radii around each (the radii live in rb-safety-zones — the law test
+   pins the speed thresholds to THEIR crossings of the person's walk);
+   the person walks toward the rover (the §5 demo). */
 const YARD_VIEW: View = fitView({ minX: -0.2, minY: -0.2, maxX: 3.4, maxY: 2.4 }, 620, 300, 22);
 const ARM_AT: View = makeView(
-  { x: q2(YARD_VIEW.toScreen({ x: 0.55, y: 1.1 }).x), y: q2(YARD_VIEW.toScreen({ x: 0.55, y: 1.1 }).y) },
+  { x: q2(YARD_VIEW.toScreen(ARM_AT_M).x), y: q2(YARD_VIEW.toScreen(ARM_AT_M).y) },
   YARD_VIEW.pxPerM
 );
-const ROVER_HOME = { x: 2.55, y: 1.1 };
-const ARM_WARN_M = 0.9;
-const ARM_STOP_M = 0.5;
-const ROVER_WARN_M = 0.6;
-const ROVER_STOP_M = 0.3;
 
 export function RbSafetyScene({ step, stepT = 0, labels }: GuidedSceneProps<RbSafetyLabels>) {
   const L = labels;
+  /* ---------- D13 phone (390): the stacked composition ----------
+     Below 640 px the 960×540 stage fell under the 11-px law; the
+     authored 390 composition (the accepted D8 pattern) takes over.
+     SSR-safe: server and first client render stay desktop, then
+     matchMedia flips (useNarrowViewport). */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return <RbSafetyMobileScene step={step} stepT={stepT} labels={L} />;
+  }
   return (
     <Scene title={L.title} dwg="DWG RBT-14 · SAFETY" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>
@@ -159,7 +158,6 @@ function StepCaged({ labels: L, stepT }: { labels: RbSafetyLabels; stepT?: numbe
 
 /* ---------- Step 2: cobot — the colleague without a fence ---------- */
 
-const DECEL_TIMES = [0, 0.14, 0.28, 0.42, 0.55, 0.68, 0.8, 0.9, 1];
 const COBOT_DUR = 3.4;
 
 function StepCobot({ labels: L, stepT }: { labels: RbSafetyLabels; stepT?: number }) {
@@ -251,25 +249,27 @@ function StepStandards({ labels: L }: { labels: RbSafetyLabels }) {
 
 /* ---------- Step 4: sss — coexistence by numbers (stepT-driven) ----------
    ONE top-down metre yard: the arm on its pedestal AND the rover, each
-   inside its TRUE warning/stop rings (metres — the kit palette); the
-   person walks toward the ROVER, the rover's speed drops at the warning
-   ring and reaches 0.00 m/s at the stop ring (the §5 demo). The arm's
-   rings teach that the same rule guards both machines. */
+   inside its TRUE warning/stop rings (the radii come from the pure
+   rb-safety-zones module); the person's walk and the rover's speed are
+   the module's ONE law — the speed drops exactly when the walk crosses
+   the warning ring and reads 0.00 m/s from the stop crossing on (the
+   §5 demo; the arm's rings teach that the same rule guards both). */
 function StepSss({ labels: L, stepT }: { labels: RbSafetyLabels; stepT?: number }) {
   const t = Math.max(0, Math.min(1, stepT ?? 0));
-  /* the person's walk: from the yard's east edge to the stop ring's edge,
-     the ring crossings land on the deterministic thresholds 0.45 / 0.8 */
-  const pathT = Math.min(1, t / 0.8);
-  const wx = q2(3.25 - pathT * (3.25 - (ROVER_HOME.x + ROVER_STOP_M + 0.05)));
+  /* the person's walk + the rover's speed: the zones module's law —
+     the old inline `t >= 0.45 / t >= 0.8` pair crossed the rings at
+     the wrong instants; the crossings now EMERGE from the geometry */
+  const wx = q2(walkX(t));
   const wy = ROVER_HOME.y;
-  const speed = t >= 0.8 ? 0 : t >= 0.45 ? 0.45 : 1.0;
-  const stateColor = t >= 0.8 ? DANGER : t >= 0.45 ? AMBER : GREEN;
-  const stateWord = t >= 0.8 ? L.spdStop : t >= 0.45 ? L.spdSlow : L.spdFast;
-  const sep = q2(Math.max(0, wx - ROVER_HOME.x));
+  const speed = speedAtT(t);
+  const state = stateIndexAtT(t);
+  const stateColor = [GREEN, AMBER, DANGER][state];
+  const stateWord = [L.spdFast, L.spdSlow, L.spdStop][state];
+  const sep = q2(Math.max(0, separation(t)));
   const fillH = q2(146 * speed);
   const ringPx = (m: number) => q2(m * YARD_VIEW.pxPerM);
   const toS = (p: { x: number; y: number }) => YARD_VIEW.toScreen(p);
-  const armBase = toS({ x: 0.55, y: 1.1 });
+  const armBase = toS(ARM_AT_M);
   const roverC = toS(ROVER_HOME);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -278,14 +278,14 @@ function StepSss({ labels: L, stepT }: { labels: RbSafetyLabels; stepT?: number 
       {/* the yard floor line (side reference) */}
       <line x1={170} y1={430} x2={790} y2={430} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="2 6" opacity={0.5} />
 
-      {/* the arm + its TRUE rings (warning 0.90 m, stop 0.50 m) */}
+      {/* the arm + its TRUE rings (drawn from the module radii) —
+          ARM_AT carries the placement; a translate group around an
+          origin-carrying view would draw the arm off its rings */}
       <circle cx={armBase.x} cy={armBase.y} r={ringPx(ARM_WARN_M)} fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray="7 5" opacity={0.7} />
       <circle cx={armBase.x} cy={armBase.y} r={ringPx(ARM_STOP_M)} fill="none" stroke={DANGER} strokeWidth={2} opacity={0.7} />
-      <g transform={`translate(${armBase.x} ${armBase.y})`}>
-        <ArmGlyph q={[interpKeys(DECEL_T, DECEL_Q1, 0.9), interpKeys(DECEL_T, DECEL_Q2, 0.9)]} links={ARM_LINKS as unknown as number[]} view={ARM_AT} lang={L.lang} />
-      </g>
+      <ArmGlyph q={[interpKeys(DECEL_T, DECEL_Q1, 0.9), interpKeys(DECEL_T, DECEL_Q2, 0.9)]} links={ARM_LINKS as unknown as number[]} view={ARM_AT} lang={L.lang} />
 
-      {/* the rover + its rings (warning 0.60 m, stop 0.30 m) */}
+      {/* the rover + its TRUE rings (drawn from the module radii) */}
       <circle cx={roverC.x} cy={roverC.y} r={ringPx(ROVER_WARN_M)} fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray="7 5" opacity={0.7} />
       <circle cx={roverC.x} cy={roverC.y} r={ringPx(ROVER_STOP_M)} fill="none" stroke={DANGER} strokeWidth={2} opacity={0.7} />
       <MobileRobotGlyph pose={{ x: ROVER_HOME.x, y: ROVER_HOME.y, th: Math.PI }} view={YARD_VIEW} lang={L.lang} />
@@ -295,16 +295,17 @@ function StepSss({ labels: L, stepT }: { labels: RbSafetyLabels; stepT?: number 
         <WorkerGlyph x={0} y={0} color={ACC} />
       </g>
 
-      {/* the zone legend (metres — never hand-typed prose digits) */}
-      <Chip x={190} y={150} label={`${L.warnWord} 0.90 m · 0.60 m`} color={AMBER} fontSize={12} h={26} />
-      <Chip x={190} y={184} label={`${L.stopWord} 0.50 m · 0.30 m`} color={DANGER} fontSize={12} h={26} />
+      {/* the zone legend — the radii printed FROM the module (fmtLen),
+          never hand-typed prose digits (the D8 prose-number law) */}
+      <Chip x={190} y={150} label={`${L.warnWord} ${fmtLen(ARM_WARN_M, L.lang)} · ${fmtLen(ROVER_WARN_M, L.lang)}`} color={AMBER} fontSize={12} h={26} />
+      <Chip x={190} y={184} label={`${L.stopWord} ${fmtLen(ARM_STOP_M, L.lang)} · ${fmtLen(ROVER_STOP_M, L.lang)}`} color={DANGER} fontSize={12} h={26} />
 
-      {/* right panel: the rover's speed steps down at the ring crossings */}
+      {/* right panel: the speed bar steps down at the ring crossings —
+          its slow tick sits at 146·SLOW_MPS, from the module */}
       <rect x={706} y={166} width={168} height={226} rx={12} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.4} />
       <Lbl x={790} y={188} size={13} weight={700} fill="var(--ink)">{L.speedLabel}</Lbl>
       <rect x={770} y={202} width={40} height={150} rx={8} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.4} />
-      <line x1={760} y1={268.7} x2={770} y2={268.7} stroke="var(--ink-3)" strokeWidth={1.4} />
-      <line x1={760} y1={312.5} x2={770} y2={312.5} stroke="var(--ink-3)" strokeWidth={1.4} />
+      <line x1={760} y1={q2(349 - 146 * SLOW_MPS)} x2={770} y2={q2(349 - 146 * SLOW_MPS)} stroke="var(--ink-3)" strokeWidth={1.4} />
       {fillH > 0 ? <rect x={773} y={349 - fillH} width={34} height={fillH} rx={6} fill={stateColor} opacity={0.85} /> : null}
       <Lbl x={790} y={374} size={13} weight={700} fill={stateColor}>{stateWord}</Lbl>
 

@@ -95,3 +95,28 @@ bidi ALL 0 (`visual-truth-guided-rb-frames-390.json`).
 | w2-guided-rb-frames-en-s3-390.png | the TF tree + "T_world_base · / T_base_camera · T_camera_ball = T_world_ball" split equation complete, "T_world_base (2.45, 0.85) m …" rows readable |
 | w2-guided-rb-frames-en-s4-390.png | "the ball never moved", "rotation 15°", "(0.43, 0.19) m", "stays" chip readable |
 | w2-guided-rb-frames-en-s5-390.png | "world ··· tf2 / base / camera / ball" tree + "every robot speaks transforms" readable |
+
+## rb-planning guided textsize lane (same session)
+
+Guided walk, full 390×844, five steps, AR + EN — all 10 PNGs opened and read.
+The mobile file carried 12/12.5/13 u labels + the chip 13 u fontSize; all now
+≥ 14.5 u. (The 14 u literals in rb-planning-scene-parts.tsx are desktop-only —
+the mobile composition imports only constants from that module.) vt guided 390
+AR+EN: textsize/overlap ALL 0 (`visual-truth-guided-rb-planning-390.json`).
+
+| file | what I verified in the pixels |
+|---|---|
+| w2-guided-rb-planning-ar-s1-390.png | the grid + A/B cells, «لماذا لا نمشي مستقيمًا؟», «الخريطة معروفة» note readable |
+| w2-guided-rb-planning-ar-s2-390.png | «مفتوحة ١ / مغلقة ·٠» legend, the «f = g + h» chip, «الطاقة الحالية» g/h/f rows readable |
+| w2-guided-rb-planning-ar-s3-390.png | «التكلفة ٢٤ خطوة» + «مستقيمًا ١٨ خطوة» chips, «قراءة الجواب» note readable |
+| w2-guided-rb-planning-ar-s4-390.png | the S path + rover, «الروبوت على المسار / مضى: صفر», «رحلة الروبوت» ١٢٫٠٠ م rows readable |
+| w2-guided-rb-planning-ar-s5-390.png | «الجشع: فشل» + «A*: ٢٤ خطوة» chips, «في الواقع» nav2 note readable |
+| w2-guided-rb-planning-en-s1-390.png | "why not just walk straight?", "the map is known" + the SLAM note readable |
+| w2-guided-rb-planning-en-s2-390.png | "closed 0 / open 1", "f = g + h", "current cell" g 0 / h 18 / f 18 readable |
+| w2-guided-rb-planning-en-s3-390.png | "cost 24 steps" / "straight 18 steps" chips + "reading the answer" note readable |
+| w2-guided-rb-planning-en-s4-390.png | "the robot on the path" / "travelled 0 cm", "the robot's trip" 12.00 m rows readable |
+| w2-guided-rb-planning-en-s5-390.png | "greedy: failed" / "A*: 24 steps" + "in real life" nav2 note readable |
+
+— the 17:25 guided lane is CLOSED: rb-pid, rb-actuators, rb-frames,
+rb-planning all textsize 0 at 390 AR+EN with viewed PNGs; rb-sensors s5 was
+already closed (a3b6979e).

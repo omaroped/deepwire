@@ -1,0 +1,35 @@
+{
+  "checked": 10,
+  "concepts": [
+    "rb-planning"
+  ],
+  "vps": [
+    390
+  ],
+  "langs": [
+    "ar",
+    "en"
+  ],
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "mode": "guided",
+  "checks": [
+    "textsize"
+  ],
+  "totals": {
+    "clip": 0,
+    "overlap": 0,
+    "occlusion": 0,
+    "chrome": 0,
+    "textsize": 0,
+    "bidi": 0,
+    "stageclip": 0,
+    "codeorder": 0
+  },
+  "findings": []
+}

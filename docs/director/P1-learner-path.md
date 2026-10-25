@@ -81,7 +81,7 @@ Robotics rows are w2's, written into this same table (ORDERS 15:55) — pending 
 | robotics | `rb-ik` | fail | fail | scene text <12px (guided textsize 73) + 7 bidi: math readouts `d = ٠.٤١ م` in the Latin-first stack (w5's lane per 17:25) |
 | robotics | `rb-localization` | fail | fail | loop textsize now 0 (the shell; beacon digits r 9 circles, viewed); remaining: scene text <12px (guided textsize 53) |
 | robotics | `rb-slam` | pass | pass | — the only concept that passed the first walk clean |
-| robotics | `rb-planning` | fail | fail | loop textsize now 0 (the shell); remaining: scene text <12px (guided textsize 76) |
+| robotics | `rb-planning` | **pass** (was fail: guided) | **pass** (was fail: guided) | was: guided textsize 76 + loop 8 — loop 0 via the shell (7f96b8f), guided 0 via the 14.5 u mobile floor incl. the chip fontSize (vt guided 390 AR+EN all 0, 10 shots viewed) |
 | robotics | `rb-vision` | fail | fail | scene text <12px (guided textsize 177, worst) — w5 landed its fix (17:28 ACCEPTED) |
 | robotics | `rb-ros` | fail | fail | scene text <12px (guided textsize 104) |
 | robotics | `rb-ai` | fail | fail | scene text <12px (guided textsize 71) — w5 landed its fix (17:28 ACCEPTED) |

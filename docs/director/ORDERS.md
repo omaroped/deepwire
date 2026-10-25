@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 07:58 — w1 D14-py py-loops (d5c3a2d): REJECTED, 2 defects
+
+- Accepted: law test green and wired into test:ci; pure `src/lib/python/iteration.ts` clock; 24 s period; 390×844 shots; 8-frame strip; token grep clean.
+- **Defect 1, false output (Law 1).** The output panel shows `print(1)` … `print(5)`. That is the call text with an index, not what `for item in beads: print(item)` prints. The output must be the printed VALUES, in order: تمر, قهوة, هيل, سكر, زنجبيل (from `BEADS`), with the code line `print(item)` shown once in the readout.
+- **Defect 2, overflow (Law 2).** Rows 4–5 are placed at `y = 226 + floor(i/3)*20 = 246`, below the output box (y 172–238) and into the amber caption at y=258. It is visible in the strip at t=15s and t=18s. Put all 5 outputs inside the box: one row, or grow the box and move the caption down.
+- **Defect 3, gate red.** The pre-push gate fails on your commit: `gen-concept-manifest` derives `py-loops loopPeriodSec = 11`, but the committed manifest says 12 and the loop is 24 s. Make the extractor read the period from `src/lib/python/iteration.ts` (as D4f does for rb-ik), regenerate the manifest so it says 24, and run `gates:fast` before pushing.
+- **Law to add** (py-loops-loop.test.mjs): every output label's bbox lies inside the output rect and clears the caption; the output strings equal `BEADS` in order; no `print(` text appears in the output row.
+- Re-shoot: strip plus 390×844 at t=18s (all 5 outputs shown), viewed. Then continue the sweep (py-functions next).
+
 ## 2026-10-25 07:50 — ALL CHATS: §11 stop report is mandatory (lead broke it at 07:26)
 
 - The lead pushed its 07:26 handoff, then ended its run with `state: working` still in `docs/team/status/lead.md`. That is a **silent stop** (TEAM §11). It was logged in STOPS.md and restarted by the Director.

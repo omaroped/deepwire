@@ -1,6 +1,6 @@
 task: D14-nat   owner: w1   claimed: 2026-10-25T06:20Z   heartbeat: 2026-10-25T06:20Z
 files: src/components/animations/ambient/networking/nat-loop.tsx  nat-loop-texts.ts  nat-loop-samples.ts  scripts/d14-nat-samples.mjs  tests/ci/d14-nat-loop.test.mjs  scripts/d14-nat-strip.mjs  docs/evidence/D/D14/nat/
-status: frozen (Director: D11 fixes first, ORDERS 05:1x + 05:4x)
+status: dropped (ORDERS 06:27 — the frozen wip/w1 nat-loop work is dropped, NOT merged; wip/w1 deleted. The lead's D16-nat nat-loop rebuild landed on dev instead)
 read-up-to: 20261025T0610Z-pull.md
 plan:
 - D14 slice per the published order (REPORTS, lead's judgement): rebuild the nat loop to §6 — generated samples module (the D5–D12 architecture), one clock, 20–40 s, L1–L6, closure, caption lanes (≥ 2.5 s full contrast), strip at 1280+390, CI laws.

@@ -243,10 +243,10 @@ export function NatLoop({ lang }: AmbientSceneProps) {
       {/* the src field before/after — stacked above the gate so the
           small-mode widths can never collide; the crossfade AT the
           rewrite instant IS the field rewrite */}
-      <Timed start={CHIP_BEFORE_WINDOW[0]} end={CHIP_BEFORE_WINDOW[1]} dur={DUR} motionMap="chip-swap:nat-translate">
+      <Timed start={CHIP_BEFORE_WINDOW[0]} end={CHIP_BEFORE_WINDOW[1]} dur={DUR} motionMap="chip-swap:nat-translate+chip-swap">
         <AChip x={CHIP_BEFORE_POS.x} y={CHIP_BEFORE_POS.y} label={HDR_BEFORE} color={CYAN} fontSize={fs(11)} />
       </Timed>
-      <Timed start={CHIP_AFTER_WINDOW[0]} end={CHIP_AFTER_WINDOW[1]} dur={DUR} motionMap="chip-swap:nat-translate">
+      <Timed start={CHIP_AFTER_WINDOW[0]} end={CHIP_AFTER_WINDOW[1]} dur={DUR} motionMap="chip-swap:nat-translate+chip-swap">
         <AChip x={CHIP_AFTER_POS.x} y={CHIP_AFTER_POS.y} label={HDR_AFTER} color={AMBER} fontSize={fs(11)} />
       </Timed>
 
@@ -258,23 +258,23 @@ export function NatLoop({ lang }: AmbientSceneProps) {
 
       {/* the rewrite / inverse-lookup flashes at the gate */}
       {RIPPLES.map((r, i) => (
-        <Ripple key={i} x={r.x} y={r.y} start={r.start} dur={DUR} color={r.at === "out" ? AMBER : CYAN} maxR={RIPPLE_R} motionMap="gateway-pulse:nat-translate" />
+        <Ripple key={i} x={r.x} y={r.y} start={r.start} dur={DUR} color={r.at === "out" ? AMBER : CYAN} maxR={RIPPLE_R} motionMap="gateway-pulse:nat-translate+gateway-pulse" />
       ))}
 
       {/* one caption per beat, ONE centred lane (L3: ≥ 2.5 s at full
           contrast after Timed's 3 % fades; y = 252 stays inside the
           270 stage, clear of the table at 240) */}
-      <Timed start={CAPS[0][0]} end={CAPS[0][1]} dur={DUR} motionMap="caption-1:nat-translate">
+      <Timed start={CAPS[0][0]} end={CAPS[0][1]} dur={DUR} motionMap="caption-1:nat-translate+caption-beats">
         <ALbl x={240} y={CAPTION_Y} size={fs(12)} fill="var(--ink-2)">
           {caps[0]}
         </ALbl>
       </Timed>
-      <Timed start={CAPS[1][0]} end={CAPS[1][1]} dur={DUR} motionMap="caption-2:nat-translate">
+      <Timed start={CAPS[1][0]} end={CAPS[1][1]} dur={DUR} motionMap="caption-2:nat-translate+caption-beats">
         <ALbl x={240} y={CAPTION_Y} size={fs(12)} fill="var(--ink-2)">
           {caps[1]}
         </ALbl>
       </Timed>
-      <Timed start={CAPS[2][0]} end={CAPS[2][1]} dur={DUR} motionMap="caption-3:nat-translate">
+      <Timed start={CAPS[2][0]} end={CAPS[2][1]} dur={DUR} motionMap="caption-3:nat-translate+caption-beats">
         <ALbl x={240} y={CAPTION_Y} size={fs(12)} fill="var(--ink-2)">
           {caps[2]}
         </ALbl>

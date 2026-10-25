@@ -8,12 +8,10 @@ Every row: a moving element, the idea it teaches, and which guided steps the ide
 |---|---|---|---|---|
 | ambient | `packet-drive` | `nat-translate` | the packet crosses the gateway, its src field rewrites, and its table row lights (steps 2) | g |
 | ambient | `row-pulse` | `nat-translate` | the packet crosses the gateway, its src field rewrites, and its table row lights (steps 2) | rect |
-| ambient | `chip-swap` | `nat-translate` | the packet crosses the gateway, its src field rewrites, and its table row lights (steps 2) | Timed |
-| ambient | `chip-swap` | `nat-translate` | the packet crosses the gateway, its src field rewrites, and its table row lights (steps 2) | Timed |
-| ambient | `gateway-pulse` | `nat-translate` | the packet crosses the gateway, its src field rewrites, and its table row lights (steps 2) | Ripple |
-| ambient | `caption-1` | `nat-translate` | the packet crosses the gateway, its src field rewrites, and its table row lights (steps 2) | Timed |
-| ambient | `caption-2` | `nat-translate` | the packet crosses the gateway, its src field rewrites, and its table row lights (steps 2) | Timed |
-| ambient | `caption-3` | `nat-translate` | the packet crosses the gateway, its src field rewrites, and its table row lights (steps 2) | Timed |
-
-Declared but never visualized (the gate fails these as dead-ideas): `chip-swap`, `gateway-pulse`, `caption-beats`
+| ambient | `chip-swap` | `nat-translate` + `chip-swap` | the packet crosses the gateway, its src field rewrites, and its table row lights (steps 2) + the header chips before and after the rewrite — src is the field that changes (steps 2) | Timed |
+| ambient | `chip-swap` | `nat-translate` + `chip-swap` | the packet crosses the gateway, its src field rewrites, and its table row lights (steps 2) + the header chips before and after the rewrite — src is the field that changes (steps 2) | Timed |
+| ambient | `gateway-pulse` | `nat-translate` + `gateway-pulse` | the packet crosses the gateway, its src field rewrites, and its table row lights (steps 2) + the gateway's pulse at the rewrite and the reply (steps 2) | Ripple |
+| ambient | `caption-1` | `nat-translate` + `caption-beats` | the packet crosses the gateway, its src field rewrites, and its table row lights (steps 2) + the three caption beats ride the one clock (steps 2) | Timed |
+| ambient | `caption-2` | `nat-translate` + `caption-beats` | the packet crosses the gateway, its src field rewrites, and its table row lights (steps 2) + the three caption beats ride the one clock (steps 2) | Timed |
+| ambient | `caption-3` | `nat-translate` + `caption-beats` | the packet crosses the gateway, its src field rewrites, and its table row lights (steps 2) + the three caption beats ride the one clock (steps 2) | Timed |
 

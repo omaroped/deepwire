@@ -80,7 +80,7 @@ export function TlsLoop({ lang }: AmbientSceneProps) {
       ))}
 
       {/* the padlock appears after the handshake — steady, seam-safe */}
-      <Timed start={LOCK_WINDOW.start} end={LOCK_WINDOW.end} dur={DUR}>
+      <Timed start={LOCK_WINDOW.start} end={LOCK_WINDOW.end} dur={DUR} motionMap="padlock:lock-settles">
         <g>
           <rect x={LOCK_POS.x} y={LOCK_POS.y} width={LOCK_POS.w} height={LOCK_POS.h} rx={2.5} fill="var(--net-green)" />
           <path d={`M ${LOCK_POS.x + 2} ${LOCK_POS.y} L ${LOCK_POS.x + 2} ${LOCK_POS.y - 4} a 4 4 0 0 1 8 0 L ${LOCK_POS.x + 10} ${LOCK_POS.y - 4} L ${LOCK_POS.x + 10} ${LOCK_POS.y}`} fill="none" stroke="var(--net-green)" strokeWidth={2} />
@@ -92,14 +92,14 @@ export function TlsLoop({ lang }: AmbientSceneProps) {
 
       {/* encrypted application data crossing BOTH ways — the blocks
           are visible only inside their ride (the L4 fix) */}
-      <g>
+      <g data-motion-map="data-out:cipher-transit">
         <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={OUT_BLOCK_MOTION.path} begin="0s" keyPoints={OUT_BLOCK_MOTION.keyPoints} keyTimes={OUT_BLOCK_MOTION.keyTimes} calcMode="linear" />
         <animate attributeName="opacity" values="0;1;1;0" keyTimes={`0;${DATA_OP.start};${DATA_OP.end - 0.02};${DATA_OP.end}`} dur={`${DUR}s`} repeatCount="indefinite" />
         <rect x={-14} y={-4} width={8} height={8} rx={2} fill="var(--net-violet)" />
         <rect x={-4} y={-4} width={12} height={8} rx={2} fill="var(--ink-2)" />
         <rect x={10} y={-4} width={6} height={8} rx={2} fill="var(--net-violet)" />
       </g>
-      <g>
+      <g data-motion-map="data-ret:cipher-transit">
         <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={RET_BLOCK_MOTION.path} begin="0s" keyPoints={RET_BLOCK_MOTION.keyPoints} keyTimes={RET_BLOCK_MOTION.keyTimes} calcMode="linear" />
         <animate attributeName="opacity" values="0;1;1;0" keyTimes={`0;${DATA_OP.start};${DATA_OP.end - 0.02};${DATA_OP.end}`} dur={`${DUR}s`} repeatCount="indefinite" />
         <rect x={-12} y={-4} width={10} height={8} rx={2} fill="var(--net-violet)" />

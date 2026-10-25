@@ -106,3 +106,12 @@ steps:
 loop:
   ar: طلبات وردود تتناوب بين متصفح وخادم، ورموز حالة تومض فوق الشبكة، ثم يلتف نفق TLS فيصبح ما بين الطرفين مبهمًا ويظهر القفل.
   en: Requests and responses alternate between browser and server with status codes blinking overhead, then a TLS tunnel wraps the path, its middle turns scrambled, and the padlock appears.
+motionIdeas:
+  - id: tunnel-scramble
+    ar: "الحمولة تعبر النفق بايتاتٍ مبهمة وتخرج مقروءةً عند الطرفين"
+    en: "the payload crosses the tunnel as scrambled bytes and reads plain at both ends"
+    steps: []
+  - id: lock-window
+    ar: "يظهر القفل طوال نافذة الاتصال المشفّر ويختفي مع نهايتها"
+    en: "the padlock holds through the encrypted window and goes with its end"
+    steps: []

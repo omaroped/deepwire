@@ -112,3 +112,12 @@ steps:
 loop:
   ar: رسائل المصافحة تعبر بين عميل وخادم، وسلسلة الشهادة تتوهج حلقة حلقة، ثم يتشكل المفتاح المشترك عند الطرفين ويستقر القفل في الأعلى.
   en: Handshake messages cross between client and server, the certificate chain glows link by link, then the shared key forms at both ends and the padlock settles overhead.
+motionIdeas:
+  - id: cipher-transit
+    ar: "بيانات التطبيق المشفّرة تعبر باتجاهين ككتلٍ مبهمة لا تُرى خارج نافذة عبورها"
+    en: "the encrypted application data crosses both ways as scrambled blocks, visible only inside its ride window"
+    steps: []
+  - id: lock-settles
+    ar: "بعد اكتمال المصافحة يستقر القفل طوال الجلسة المختومة"
+    en: "once the handshake completes, the padlock settles for the whole sealed session"
+    steps: []

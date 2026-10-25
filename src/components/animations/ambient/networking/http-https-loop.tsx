@@ -92,7 +92,7 @@ export function HttpHttpsLoop({ lang }: AmbientSceneProps) {
 
       {/* outbound: plain → scrambled → plain (causal handovers) */}
       <PhaseDot path={`M ${BR.x + 12} ${BR.y} L ${TUN.x1} ${BR.y}`} start={OUT_IN.start} travel={OUT_IN.travel} dur={DUR} color={CYAN} r={4} />
-      <g>
+      <g data-motion-map="payload-out:tunnel-scramble">
         <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={OUT_BLOCK_MOTION.path} begin="0s" keyPoints={OUT_BLOCK_MOTION.keyPoints} keyTimes={OUT_BLOCK_MOTION.keyTimes} calcMode="linear" />
         <animate attributeName="opacity" values="0;1;1;0" keyTimes={`0;${OUT_BLOCK_OP.start};${OUT_BLOCK_OP.end - 0.02};${OUT_BLOCK_OP.end}`} dur={`${DUR}s`} repeatCount="indefinite" />
         <rect x={-16} y={-5} width={9} height={9} rx={2} fill={VIOLET} />
@@ -103,7 +103,7 @@ export function HttpHttpsLoop({ lang }: AmbientSceneProps) {
 
       {/* return: plain → scrambled → plain */}
       <PhaseDot path={`M ${SRV.x - 12} ${BR.y} L ${TUN.x2} ${BR.y}`} start={RET_IN.start} travel={RET_IN.travel} dur={DUR} color={GREEN} r={4} />
-      <g>
+      <g data-motion-map="payload-ret:tunnel-scramble">
         <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={RET_BLOCK_MOTION.path} begin="0s" keyPoints={RET_BLOCK_MOTION.keyPoints} keyTimes={RET_BLOCK_MOTION.keyTimes} calcMode="linear" />
         <animate attributeName="opacity" values="0;1;1;0" keyTimes={`0;${RET_BLOCK_OP.start};${RET_BLOCK_OP.end - 0.02};${RET_BLOCK_OP.end}`} dur={`${DUR}s`} repeatCount="indefinite" />
         <rect x={-15} y={-5} width={12} height={9} rx={2} fill={VIOLET} />
@@ -113,7 +113,7 @@ export function HttpHttpsLoop({ lang }: AmbientSceneProps) {
       <PhaseDot path={`M ${TUN.x1} ${BR.y} L ${BR.x + 12} ${BR.y}`} start={RET_OUT.start} travel={RET_OUT.travel} dur={DUR} color={GREEN} r={4} />
 
       {/* the padlock glows steadily while traffic is on the wire */}
-      <Timed start={LOCK_WINDOW.start} end={LOCK_WINDOW.end} dur={DUR}>
+      <Timed start={LOCK_WINDOW.start} end={LOCK_WINDOW.end} dur={DUR} motionMap="padlock:lock-window">
         <g>
           <rect x={BR.x - 7} y={200} width={14} height={12} rx={3} fill={GREEN} />
           <path d={`M ${BR.x - 4.5} 200 L ${BR.x - 4.5} 195 a 4.5 4.5 0 0 1 9 0 L ${BR.x + 4.5} 195 L ${BR.x + 4.5} 200`} fill="none" stroke={GREEN} strokeWidth={2.2} />

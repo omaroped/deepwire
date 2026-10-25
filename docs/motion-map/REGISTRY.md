@@ -21,6 +21,8 @@ reuse a canonical id there when the concept visualizes a canonical idea.
 | concept | ideas declared | claims |
 |---|---|---|
 | `nat` | `nat-translate`, `chip-swap`, `gateway-pulse`, `caption-beats` | 8 |
+| `http-https` | `tunnel-scramble`, `lock-window` | 3 |
+| `tls` | `cipher-transit`, `lock-settles` | 3 |
 | `rb-actuators` | `signal-drive` | 6 |
 | `rb-sensors` | `approach-drive`, `lidar-sweep`, `lidar-countdown`, `ultra-breathe`, `cam-glide`, `cam-lock`, `noise-scatter` | 0 |
 | `rb-pid` | `pid-settle` | 2 |
@@ -30,7 +32,7 @@ reuse a canonical id there when the concept visualizes a canonical idea.
 | `rb-slam` | `patrol-drive`, `drift-bend`, `loop-snap` | 5 |
 | `rb-planning` | `astar-cycle` | 9 |
 | `py-loops` | `bead-window`, `pointer-holds`, `readout-sync`, `output-accumulate` | 4 |
-| `py-oop` | `class-stamp`, `card-birth`, `attribute-stamp`, `impact-flash`, `belt-flow` | 6 |
+| `py-oop` | `class-stamp`, `card-birth`, `attribute-stamp`, `impact-flash`, `belt-flow` | 8 |
 
 ## Cross-concept usage (id → concepts, ≥2 = cross-concept)
 

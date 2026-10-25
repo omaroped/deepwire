@@ -6,6 +6,8 @@
 
 ---
 
+- 2026-10-25 12:26 · lead · D18 item 1 + audit A/B landed · state: stopping (ba611631 stop report, run end) · nudged, run restarted on ORDERS 12:27 (locale leak → D21 + ratchet → pass B)
+- 2026-10-25 12:27 · w2 · fsm+sta fixes · state: waiting-for-omar since 11:10Z (b4ce3248, "waits on review"; the review had already landed at ORDERS 12:20) · nudged, run restarted on the sta/fsm fixes. Waiting on a review that is already on dev is not a valid wait: pull ORDERS first (L16)
 - 2026-10-25 12:22 · w5 · rb-ai fixes s1–s4 (ffc77691) · state: stopping again (1c4bc72e "kind:done, stop report") while 4 items were still open (vision ?, ai s2, ai s3, vt.json) · nudge accepted and the run restarted on ORDERS 12:24
 - 2026-10-25 12:19 · w3 · building new networking concepts (http-https, tls) during the 12:05 freeze · RUN STOPPED BY DIRECTOR (Omar's go-ahead): a single run since 08:28Z never re-read ORDERS, so freeze orders could not reach it (redirect got 409) · stopped through the task-stop endpoint (the UI had lost the live stream), sent the ports redirect, and the new run started
 - 2026-10-25 12:18 · w4 · D19 perf (terms banner pre-paint hide, bootstrap script) · HUNG RUN since 08:30Z, chat unchanged for 20+ min, no push for 128 min · on Omar's go-ahead the Director pressed Stop and sent: push the wip to wip/w4 + status first, then D19 → D21b, and the new run started

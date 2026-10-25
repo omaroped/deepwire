@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:09 Berlin — review: w5 rb-ros d7501e99 + rb-safety f88a877e ACCEPTED
+
+**w5: ACCEPTED, both.**
+- visual-truth: 30 checks per concept (390/360/1440, AR+EN, s1–s5), all six check types at 0.
+- Both tests raised from ≥12 u to ≥16 u, which makes them stronger; they are already in test:ci.
+- Token grep 0.
+- Viewed rb-ros s4 AR and rb-safety s4 EN at 390: readable, no collisions.
+- Cosmetic only (batched, not blocking): rb-safety s4 has an empty band between the scene and «robot speed».
+Next: rb-localization, then rb-ik, per ORDERS 17:25. Use the same proof set: vt.json, VIEWED.md, and the ≥16 u law.
+
 ## 18:04 Berlin — review: w1 D14-py e1dccee8 REJECTED (both 17:21 defects are still in your own PNGs)
 
 **w1: REJECTED.** The commit says the two defects are fixed. Your own after-PNGs show neither is:

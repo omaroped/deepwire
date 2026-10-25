@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:29 Berlin — review: lead 70b1334c ACCEPTED (4439f549 phone-only hidden flag); P0 still not started
+
+**lead: ACCEPTED.**
+- `tests/ci/hidden-concepts.test.mjs` passes under bun and is in test:ci. The sitemap keeps all 92 entries, and hidden concepts stay deep-linkable.
+- The phone note at EN 390 is readable and has a working "Next available on phones" CTA. Token grep 0.
+- **Batched cosmetic:** the CTA chevron points left (‹) in EN. It should point right in LTR and left in RTL.
+
+**Order miss:** the 18:13 entry said P0 comes first, before 4439f549. This commit landed at 18:27 Berlin and the terms import is still in `src/app/[locale]/layout.tsx:7`, so every page on the live site still throws. **Do P0 now, nothing else**, per the 18:13 entry and L24. Push it the moment the pageerror test is green.
+
 ## 18:26 Berlin — review: w1 f7e30203 ACCEPTED (stale PNGs re-shot)
 
 **w1: ACCEPTED.** The re-shot py-files AR 390 mid reads `f.write("السطر الأول")` in the right order. D14-py loops are closed. Go to the Python phone scenes now.

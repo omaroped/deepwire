@@ -27,7 +27,12 @@
    after its 0.2 s edge fades (floor 2.5); the bottom caption is
    static (always full contrast).
 
-   L2 fill: the 5-bead chain spans 396/480 = 82.5 % of the stage.
+   L2 fill: the 5-bead chain spans 384/480 = 80 % of the stage.
+
+   Font law (Director 08:42): the ambient stage renders 340 px wide
+   inside the 390 phone card (measured), scale 0.7083 — so every
+   authored size here is ≥ 16 u, which renders ≥ 11.3 px. Pinned by
+   the law test (min-u = ceil(11 × 480 / 340) = 16).
 
    prefers-reduced-motion is the Amb engine's pauseAnimations()
    hold (shared.tsx) — a static composed frame, never a broken
@@ -102,12 +107,12 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
         const active = holdAnim(s.at + 0.1, s.until - 0.1);
         return (
           <g key={b}>
-            <circle cx={cx} cy={CHAIN_Y} r={22} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.5} />
-            <ALbl x={cx} y={CHAIN_Y + 1} size={12} fill="var(--ink-2)">
+            <circle cx={cx} cy={CHAIN_Y} r={28} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.5} />
+            <ALbl x={cx} y={CHAIN_Y + 1} size={16} fill="var(--ink-2)">
               {b}
             </ALbl>
             {/* the active glow — the loop's window on the CURRENT element */}
-            <circle cx={cx} cy={CHAIN_Y} r={27} fill="none" stroke={VIOLET} strokeWidth={2} opacity={0} data-motion-map="bead-glow:bead-window+pointer-holds">
+            <circle cx={cx} cy={CHAIN_Y} r={33} fill="none" stroke={VIOLET} strokeWidth={2} opacity={0} data-motion-map="bead-glow:bead-window+pointer-holds">
               <animate attributeName="opacity" values={active.values} keyTimes={active.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
             </circle>
           </g>
@@ -118,8 +123,8 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
       <g data-motion-map="item-pointer:pointer-holds+bead-window">
         <path d="M -14 -34 C -9 -22 9 -22 14 -34" fill="none" stroke={VIOLET} strokeWidth={2} strokeLinecap="round" />
         <line x1={0} y1={-22} x2={0} y2={-12} stroke={VIOLET} strokeWidth={1.8} />
-        <rect x={-24} y={-52} width={48} height={20} rx={6} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.2} />
-        <ALbl x={0} y={-41} size={12} fill={VIOLET}>
+        <rect x={-32} y={-54} width={64} height={22} rx={7} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.2} />
+        <ALbl x={0} y={-40} size={16} fill={VIOLET}>
           {L.item}
         </ALbl>
         <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={`M ${X0} ${CHAIN_Y} L ${X0 + (BEADS.length - 1) * STEP} ${CHAIN_Y}`} calcMode="linear" keyPoints={KP} keyTimes={KTF} />
@@ -132,14 +137,17 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
         return (
           <g key={`r${b}`} opacity={0} data-motion-map="item-readout:readout-sync+bead-window">
             <animate attributeName="opacity" values={h.values} keyTimes={h.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-            <ALbl x={240} y={186} size={12} fill={CYAN}>
+            <ALbl x={210} y={188} size={16} fill={CYAN}>
               {`item = "${b}"`}
             </ALbl>
           </g>
         );
       })}
 
-      {/* the output console — lines accumulate, then fade for the restart */}
+      {/* the output console — the printed VALUES accumulate in ONE row
+          inside the box (y 222, the box spans 172..238), then fade for
+          the restart. The CODE line lives in the readout row, shown
+          once — the outputs are the values, never the call text. */}
       {BEADS.map((b, i) => {
         const s = stations[i];
         const fadeAt = home + 0.5 + i * 0.15; /* the restart beat clears the console */
@@ -147,22 +155,28 @@ export function PyLoopsLoop({ lang }: AmbientSceneProps) {
         return (
           <g key={`o${b}`} opacity={0} data-motion-map="console-line:output-accumulate">
             <animate attributeName="opacity" values={h.values} keyTimes={h.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-            <ALbl x={240 + (i % 3) * 90} y={226 + Math.floor(i / 3) * 20} size={12} fill={GREEN}>
-              {`print(${i + 1})`}
+            <ALbl x={96 + i * 62} y={222} size={16} fill={GREEN}>
+              {b}
             </ALbl>
           </g>
         );
       })}
 
+      {/* the CODE chip, shown once in the readout row (the outputs are
+          the values themselves — the call text is not the output) */}
+      <ALbl x={430} y={188} size={16} fill="var(--ink-3)" anchor="end">
+        {L.printCode}
+      </ALbl>
+
       {/* console frame label */}
-      <ALbl x={70} y={186} size={12} fill="var(--ink-2)">
+      <ALbl x={70} y={188} size={16} fill="var(--ink-2)">
         {L.item2}
       </ALbl>
-      <ALbl x={70} y={226} size={12} fill="var(--ink-2)">
+      <ALbl x={70} y={224} size={16} fill="var(--ink-2)">
         {L.output}
       </ALbl>
       <rect x={58} y={172} width={384} height={66} rx={10} fill="none" stroke="var(--hairline)" strokeWidth={1.2} opacity={0.7} />
-      <ALbl x={240} y={258} size={12} fill={AMBER}>
+      <ALbl x={240} y={260} size={16} fill={AMBER}>
         {L.oneBeadAt}
       </ALbl>
     </Amb>

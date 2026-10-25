@@ -44,7 +44,7 @@ function phaseCaption(t) {
    and the three full-viewport beats {t, tag} */
 const STRIP_S = [0, 3, 6, 9, 12, 15, 18, 21];
 const CONCEPT_BEATS = {
-  "py-loops": { caps: null, beats: [{ t: 1, tag: "begin" }, { t: 12, tag: "mid" }, { t: 22, tag: "end" }] },
+  "py-loops": { caps: null, beats: [{ t: 1, tag: "begin" }, { t: 12, tag: "mid" }, { t: 18, tag: "end" }] }, /* t=18: all five outputs shown (Director 07:58) */
   "py-functions": {
     caps: [
       "النداء جاهز: الوسيطة «سارة» تنتظر",

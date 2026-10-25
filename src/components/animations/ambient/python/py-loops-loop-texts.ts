@@ -8,6 +8,7 @@ type LoopTexts = {
   item2: string;
   output: string;
   oneBeadAt: string;
+  printCode: string;
 };
 
 export const BEADS = ["تمر", "قهوة", "هيل", "سكر", "زنجبيل"];
@@ -18,12 +19,14 @@ export const PY_LOOPS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
     item2: "العنصر:",
     output: "الخرج:",
     oneBeadAt: "حبة واحدة في كل مرة",
+    printCode: "print(item)",
   },
   en: {
     item: "item",
     item2: "item:",
     output: "output:",
     oneBeadAt: "one bead at a time",
+    printCode: "print(item)",
   },
 };
 

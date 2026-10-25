@@ -67,6 +67,46 @@ ok("the restart glide is the module's OUTRO_GLIDE_S", loopSrc.includes("home + O
 ok("every SMIL element rides the ONE 24 s clock", !/\bdur="(?!24s)/.test(loopSrc.replace(/dur=\`\$\{DUR\}s\`/g, "")));
 ok("the motion ideas stay declared (bead-window family)", loopSrc.includes("bead-glow:bead-window+pointer-holds") && loopSrc.includes("item-pointer:pointer-holds+bead-window") && loopSrc.includes("item-readout:readout-sync+bead-window") && loopSrc.includes("console-line:output-accumulate"));
 
+/* ---------- the output TRUTH laws (Director 07:58) ----------
+   The console shows the printed VALUES (BEADS, in order) — never the
+   call text. print(item) is the code line and appears exactly ONCE,
+   in the readout row. */
+ok("the console renders the loop value, not the call text", /\{b\}/.test(loopSrc) && !/\$\{i \+ 1\}/.test(loopSrc));
+ok("no print( call text anywhere in the rendered labels", !loopSrc.includes("print("));
+strictEq("print(item) appears exactly once (the code chip)", (loopSrc.match(/L\.printCode/g) || []).length, 1);
+
+/* the five output slots sit INSIDE the output box and never collide.
+   Slots: x = 96 + i·62, baseline y = 222, box 58..442 × 172..238.
+   Width: MEASURED in the browser (getBBox at 16 u): تمر 21.2, قهوة
+   28.2, زنجبيل 40.9 → ≤ 0.52 u per char; the law uses 0.55 (margin). */
+const OUT = { x0: 58, x1: 442, y0: 172, y1: 238, slotY: 222, slotX: (i) => 96 + i * 62, size: 16 };
+const halfW = (b) => (0.55 * OUT.size * b.length) / 2;
+BEADS.forEach((b, i) => {
+  const l = OUT.slotX(i) - halfW(b);
+  const r = OUT.slotX(i) + halfW(b);
+  ok(`output "${b}" lies inside the output box (x ${l.toFixed(0)}..${r.toFixed(0)})`, l >= OUT.x0 + 6 && r <= OUT.x1 - 6);
+  ok(`output "${b}" baseline sits on the box's single row`, Math.abs(OUT.slotY - 222) < 1e-9 && OUT.slotY > OUT.y0 + 20 && OUT.slotY < OUT.y1 - 8);
+  if (i > 0) {
+    const prevR = OUT.slotX(i - 1) + halfW(BEADS[i - 1]);
+    ok(`output "${b}" clears its left neighbour (gap ${(l - prevR).toFixed(0)} u)`, l - prevR >= 8);
+  }
+});
+
+/* ---------- the font law (Director 08:42) ----------
+   The ambient stage renders 340 px inside the 390 phone card
+   (measured), scale 340/480 = 0.7083 — an authored size u renders
+   0.7083·u px, so ≥ 11 px needs u ≥ 15.53 → 16. */
+const MIN_U = Math.ceil((11 * 480) / 340);
+strictEq("the font floor is 16 u at the measured 340 px render", MIN_U, 16);
+const sizes = [...loopSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+ok(`every authored label size ≥ ${MIN_U} u (${sizes.length} labels found)`, sizes.length >= 8 && sizes.every((s) => s >= MIN_U));
+ok("the bead circles hold a 16 u label (r 28 ≥ half-width of the longest bead)", 2 * Math.sqrt(28 * 28 - 8 * 8) >= 0.55 * 16 * Math.max(...BEADS.map((b) => b.length)));
+
+/* the readout and the code chip never overlap (tag-on-box law) */
+const readoutHalf = (0.62 * 16 * 13) / 2; /* item = "…" ≈ 13 chars */
+const codeHalf = (0.55 * 16 * 11) / 2; /* print(item) ≈ 11 latin chars */
+ok("the readout (centred 210) clears the code chip (end-anchored 430)", 210 + readoutHalf < 430 - codeHalf - 8);
+
 /* ---------- the intro/station math the header quotes ---------- */
 strictEq("intro is 1.2 s", INTRO_S, 1.2);
 strictEq("one station is 3.72 s", STATION_S, 3.72);

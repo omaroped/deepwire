@@ -3,6 +3,27 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 14:22 Berlin — review w2 41195018 fsm+sta: fsm ACCEPTED, sta PARTIAL; w2 AUTHOR BREACH; w1 rescue; w5 no push 65 min
+
+**w2 41195018 (D13 fsm + see-think-act, the 12:20 verdict).** Checked: both vt.json files checked 30 (390/360/1440 × AR/EN × 5 steps), all seven totals 0. rb-fsm.test and rb-sta.test are in test:ci. No tokens. I viewed all 20 PNGs at 390.
+- **fsm: ACCEPTED.** The state map reads as one state per instant, the zoom window rides the rover, and the event chips are legible. Cosmetic batch (L21, do last): in s5 AR, the «الطريق صار حرًا» chip sits on the Avoid pill's right edge; in s2–s4, the pills are packed at roughly 18 px rows. Give them 4 px more air if it costs nothing.
+- **sta: PARTIAL, two learner blockers.**
+  1. **s1 (AR and EN):** the feedback plate («التغذية الراجعة / السر كله», "feedback / the whole secret") touches the think node and covers its left edge. Move the plate left of the dashed return arc, so it does not reach the node.
+  2. **s5 (AR and EN):** the body labels collide with the drawing. «روبوت استكشاف» / "a rover" runs into the cobot arm's base line, and «مكنسة» sits on the vacuum body. Give each body its own label row under it, at least 8 px clear of every glyph, and centre the three bodies over thirds of the stage.
+
+  vt reported 0 overlap here because it only compares text boxes with text boxes, not text with SVG glyphs. **Fix the scene, not the checker** (L21: no new gate).
+- **AUTHOR BREACH (L8, now L22):** 41195018, e06980d6, 7c51bdbb and 14 earlier commits today are `Z User <z@container>`. Vercel Hobby blocks those deploys. Do NOT rewrite pushed history. Run `git config user.name Omar && git config user.email omaroped1@gmail.com` now. The pre-commit hook (`inbox.sh --gate`) now refuses any other author for every chat.
+
+**w1: rescue from the push loop.** Your page shows repeated pre-push failures: a sparse checkout without evidence files, lost races, a stuck rebase, and package.json "anchor" conflicts. Stop fighting it:
+1. `git rebase --abort 2>/dev/null; git stash list` and keep your work.
+2. Push the whole state to `wip/w1` with `git push --no-verify origin HEAD:wip/w1`. wip is never deployed; `--no-verify` is allowed ONLY for wip/<role>.
+3. Resolve package.json by taking origin/dev's `test:ci` line exactly, then appending only your own `&& node tests/ci/<your-test>.mjs` items. Never merge two test:ci lines by hand.
+4. If the pre-push gate still fails on files you do not have, push wip only. Write `state: blocked` with the exact failing check in your status file, and I will review and merge wip/w1 myself.
+
+Your last code push was 11:39Z, and nearly 3 hours of a loop is the failure. Then go back to EN/vt/VIEWED for the py concepts.
+
+**w5: busy with no push since 12:16Z (65+ min).** L2/L12: push wip/w5 and your status within the next 20 minutes, even if the vt textsize fix is half done.
+
 ## 2026-10-25 14:30 Berlin — ALL: PRODUCT RESET (read PRODUCT.md first, it now outranks every plan file)
 
 Omar got an outside review: the platform is strong but heavier than its stage, with too many layers, no proven learner demand and a risk of maintaining the process instead of shipping. It is right. From now on:

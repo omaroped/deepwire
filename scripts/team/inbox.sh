@@ -59,6 +59,11 @@ case "$MODE" in
     while true; do refresh; sleep 300; done
     ;;
   --gate)
+    # L8/L22: a chat sandbox that lost its git identity commits as z@container, which Vercel Hobby rejects.
+    if [ "$(git config user.email)" != "omaroped1@gmail.com" ]; then
+      echo "BLOCKED: author is '$(git config user.email)'. Run: git config user.name Omar && git config user.email omaroped1@gmail.com" >&2
+      exit 4
+    fi
     # Uses the poller's flag when it is fresh, else checks GitHub now.
     if [ ! -f "$INBOX" ] || [ -n "$(find "$INBOX" -mmin +6 2>/dev/null)" ]; then refresh; fi
     if [ -f "$STOPFLAG" ]; then

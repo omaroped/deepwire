@@ -373,6 +373,7 @@ Every critical problem the Director fixes gets a rule here, so it does not happe
 - **L20 (2026-10-25, Omar's design: orders come through GitHub):** every run sets up the §11b inbox (role file, hook install, 5-min poller) before its first change and runs `scripts/team/inbox.sh` at every step and every commit. A Director `stop` in `docs/team/control/<role>.md` is obeyed at the next command: wip push, status `stopping`, end the reply.
 
 - **L21 (2026-10-25, product reset, PRODUCT.md §5): process freeze and process budget.** Nothing new of these kinds gets added without a written Director OK in ORDERS: a law, a gate, a CI workflow, an npm script, an evidence format or a plan file. Each new one must retire an old one in the same commit. At most ONE chat at a time works on process (gates, CI, audits, docs); every other chat works on something a learner sees. Every claim names the PRODUCT.md line it serves. A must-fix list is capped at what blocks a learner: cosmetic findings go in one batch at the end, they never reopen accepted work.
+- **L22 (2026-10-25, w2 pushed 17 commits as z@container):** the git identity is lost whenever a sandbox resets, so L8 alone is not enough. `scripts/team/inbox.sh --gate` (the existing pre-commit hook) now refuses every commit whose `git config user.email` is not omaroped1@gmail.com. Every run's setup starts with `git config user.name Omar && git config user.email omaroped1@gmail.com`. Never bypass it with `--no-verify`.
 
 ## 11b. The control channel: Director orders reach you through GitHub (L20)
 

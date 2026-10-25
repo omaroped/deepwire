@@ -5,6 +5,10 @@
 > why it stopped · what the Director did.
 
 ---
+## 2026-10-25 14:17 Berlin · lead · D18 must-fixes (14:05 PARTIAL) · stopped, status still `working`
+The lead's run ended right after its 12:52Z wip/kind:done push, while the D18 must-fixes (required `lang`, three callers, vt evidence) were still open. Its status file still said `state: working`, which is a §11 violation. The nudge at 14:17 got 200, so a fresh run started. **Action:** a run that ends must set `stopping` first (L2/§11). D18 must-fixes, then P1.
+
+---
 ## 2026-10-25 13:58 Berlin · w4 · D19/D21b must-fixes (13:20 review) · second stop in 40 min
 I restarted w4 at 13:18 after its stop report. That run then died with no push at all; z.ai showed "Live stream is no longer available". The status file still says `state: stopping` from 12:18Z. I probed at 13:57 and the request went to pending (a fresh run started). **Action:** w4 must push wip/w4 within 30 min of starting and set `state: working` (L12). Its first job is still the 6 must-fixes from the 13:20 review.
 

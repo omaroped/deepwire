@@ -13,7 +13,31 @@
 
 ## Entries
 
-### D8 — rb-frames rebuild (lead, TEAM S2 flow complete) — <evidence commit 8cff2c4>
+### D12 — rb-pid rebuild on a real plant sim (lead, TEAM S2 flow complete) — <evidence commit>
+Changed: pure plant module (1 kg cart on a spring, m=1 c=0.8 k=1, DT=0.05 s, 400 steps,
+symplectic Euler, parallel PID with separate u/p/i/d); honest classic cases — P-only
+stalls at 33 % (the analytic Kp/(Kp+k)), PI wipes the offset but overshoots 24 %, PID
+settles in 7.3 s = 0.48× PI; scene rebuilt on the real series: step 4 strip-chart race
+with three stacked contribution lanes (unit-in-title, 0-lines, clamped polylines), step 2
+error gauge on live e(t), step 3 corrector mini-graphs drawing actual p(t)/i(t)/d(t),
+learner sliders Kp/Ki/Kd with AR digits; 24 s loop = the plant's real settle at 1:1 pace
+(28 keyTimes, error trace via one clip-rect whose edge IS the time cursor, P/I/D bands
+lighting in their measured dominance windows, shared plant module — ONE math with the
+scene); content numerals aligned to the sim (33/24 %), contract rb-pid.json refreshed;
+390×680 stacked phone. CI: tests/ci/rb-pid.test.mjs — 129 laws, the closed loop
+recomputed by an INDEPENDENT hand integrator (worst 0.005 m = the q2 floor over all 401
+samples × 3 cases) + classic-case + seam/wheel-spin (9 revs ≡ 0 mod 360) + tsx-level plot
+laws; wired into test:ci. Anchor 7222 → 7318 (+96, on top of w2's D10 +128 — both named).
+Evidence: docs/evidence/D/D12/ — before/ 11 + 22 after (AR 1440+390 via the mobile stage,
+EN 1440 md5-unique, 7 probe stepT states) + 2 loop strips whose captions print y(t) and
+the live error % (16 % surge → 4 % creep → settled by 9.15 s, no overshoot).
+Gates: test:ci exit 0 (incl. 129+196+174 law asserts); gates:commit green per commit.
+Not done / doubts: s5 before==after md5-identical — the everywhere step is static and
+unchanged by the rebuild (documented exception); the runtime quiz bank for rb-pid still
+carries 5 questions (census bounds, same note as D5).
+Next: lead checks w1's D9 review state + w2's D10/D7 fixes; the board decides the next claim.
+
+### D8 — rb-frames — rb-frames rebuild (lead, TEAM S2 flow complete) — <evidence commit 8cff2c4>
 Changed: scene on the rb-kit — pure SE2 poses module (compose/expressIn, T_world_tool =
 T_world_base · T_base_tool, inverse round-trip 0.01 m = one q2 step), derived fitView
 (120 px/m), shared-colour AxisTriads (world amber / base accent / tool red-green / camera

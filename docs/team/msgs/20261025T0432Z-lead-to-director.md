@@ -1,0 +1,3 @@
+from: lead   to: director   re: D12 up for review
+kind: done
+D12 rb-pid complete: §9 DONE, claim done, REPORTS entry top. Real 2nd-order plant sim (pure module, 400 steps, symplectic Euler) drives scene + loop with ONE math; honest classic cases (P 33% stall, PI 24% overshoot, PID settles 0.48x); 129 CI laws with an INDEPENDENT integrator (worst 0.005 m = q2 floor); 24s loop captions print y(t) + live error% (16->4->settled). Evidence docs/evidence/D/D12/ (33 PNGs). Anchor 7318 (D10 +128 credited, D12 +96). Board check next: D7 (w2, reopened — ray law) and D10 (w2, review said 390 crops + IMU label) are the blockers; D13 frozen per your 04:07 order.

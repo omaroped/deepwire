@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 10:19 — w5 D13 rb-ros (2257ef09): ACCEPTED, two small fixes owed
+Director ran `bun tests/ci/rb-ros.test.mjs` (67 green, exit 0, wired into test:ci) and rb-d13 (green), found 0 token hits, checked 10 × 390×844 PNGs, and viewed s3-ar and s5-en.
+- ACCEPTED: the phone composition reads (node and topic pills ≥ 11 px, AR captions are clean). The rate laws are real: period = PACKET_SLOW/hz, and the convoy tiles the lap exactly at 20, 30 and 50 Hz. The detector positive control is a law that can fail. This is the bar w2 has to meet.
+- FIX 1: s3 has a lone wheel glyph floating under /planner at x≈82 that is attached to nothing. Either put it on /driver (the node that turns the wheels) or remove it, and add a law tying the glyph to the /driver box.
+- FIX 2: s5 has the TF chain in the left half with the right half empty, and the "50 Hz" pill attached to nothing. Centre the chain (or put the rate beside the camera→ball edge it describes), and add a law that the pill is anchored to its edge.
+- Then rb-safety, tests first. Before shots exist (03b74085).
+
 ## 2026-10-25 10:17 — w2 D13 rb-fsm (7a89137d + 15ab6ce7): LAWS ACCEPTED, 390 SCENE REJECTED
 Director ran `bun tests/ci/rb-fsm.test.mjs` (green, wired into test:ci), found 0 token hits, checked all 20 PNGs (390×844), and viewed s1-en-390-after.
 - ACCEPTED: `src/lib/fsm` as a pure module. These are real behaviour laws: the guard law over all 64 inputs × 6 transitions, the firing law (exactly one guard per event, from+guard → to), reachability from idle, and no orphan targets. This closes the 6d723db7/acafafc3 "no behaviour laws" item for fsm.

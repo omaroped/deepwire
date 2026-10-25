@@ -321,8 +321,8 @@ function MTf({ labels: L, stepT }: { labels: RbRosLabels; stepT: number }) {
         return (
           <g key={k}>
             <line x1={M_TF_X} y1={y1} x2={M_TF_X} y2={y2} stroke={edgeColors[k]} strokeWidth={2} opacity={0.2} />
-            <motion.path d={`M ${M_TF_X} ${y1} L ${M_TF_X} ${y2}`} fill="none" stroke={edgeColors[k]} strokeWidth={2.6}
-              strokeLinecap="round" pathLength={clamp01(stepT * 3 - k)} />
+            <path d={`M ${M_TF_X} ${y1} L ${M_TF_X} ${y2}`} fill="none" stroke={edgeColors[k]} strokeWidth={2.6}
+              strokeLinecap="round" pathLength={1} strokeDasharray={`${clamp01(stepT * 3 - k)} 1`} />
             <g opacity={clamp01(stepT * 3 - k - 0.7)}>
               <line x1={M_TF_X + 6} y1={mid} x2={M_TF_CHIP_X - 62} y2={mid} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="2 4" opacity={0.8} />
               <Chip x={M_TF_CHIP_X} y={mid} label={tfChips[k]} color={edgeColors[k]} fontSize={12.5} h={26} />

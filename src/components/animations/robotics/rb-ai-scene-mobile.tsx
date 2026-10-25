@@ -18,7 +18,7 @@ import { Scene, Lbl, Chip, Aura, Check, Cross } from "../shared";
 import type { RbAiLabels } from "./rb-ai-scene-labels";
 import { EyeGlyph, FlowDot, pathD, pointAt, ScriptArm, PickBox, Cookie, FlagGlyph, SimGrid, SkillGlyph, arrowHead } from "./rb-ai-kit";
 import { ARM_LINKS, METAL_Q, VLA_Q } from "./rb-ai-poses";
-import { ArmGlyph, fitView, makeView, type View } from "./rb-kit";
+import { ArmGlyph, fitView, makeView, fk, type View } from "./rb-kit";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 const ACC = "var(--mod-robotics)";
@@ -109,21 +109,24 @@ function MScripted({ labels: L }: { labels: RbAiLabels }) {
       <Lbl x={40} y={396} size={12.5} anchor="start" fill={INK2}>{L.beltLabel}</Lbl>
       <Lbl x={350} y={396} size={12.5} anchor="end" fill={INK2}>{L.binLabel}</Lbl>
 
-      {/* one scripted rep runs its written angles (the kit's keyframes) */}
+      {/* the scripted story: three clean reps, then the fourth grabs
+          air — the arm is VISIBLE mid-story at any shot moment */}
       <g transform={`translate(${M_ARM_TX} ${M_ARM_TY}) scale(${M_ARM_SCALE})`}>
-        <ScriptArm delay={0.6} />
+        {[0.8, 2.0, 3.2].map((d) => <ScriptArm key={d} delay={d} />)}
+        <ScriptArm delay={4.4} dim carry={false} />
       </g>
 
-      {/* the pick box waiting, the miss on the fourth */}
-      <PickBox delay={0.4} cx={pickX} cy={pickY} />
-      <motion.g initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 2.6, ...EASE }}
+      {/* a box waits on the pick spot per rep; the fourth box sits ELSEWHERE */}
+      {[0.6, 1.8, 3.0].map((d) => <PickBox key={d} delay={d} cx={pickX} cy={pickY} />)}
+      <PickBox delay={4.2} cx={pickX + 52} cy={pickY + 4} off />
+      <motion.g initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 4.9, ...EASE }}
         style={{ transformOrigin: `${pickX}px ${pickY}px` }}>
         <Cross x={pickX} y={pickY} size={18} color={DANGER} />
       </motion.g>
-      <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.8, ...EASE }}>
+      <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 5.2, ...EASE }}>
         <Chip x={195} y={430} label={L.brittleness} color={DANGER} fontSize={12.5} h={27} />
       </motion.g>
-      <NoteLines text={L.scriptNote} y={486} />
+      <NoteLines text={L.scriptNote} y={496} />
     </motion.g>
   );
 }
@@ -132,7 +135,7 @@ function MScripted({ labels: L }: { labels: RbAiLabels }) {
 
 function MRl({ labels: L, stepT }: { labels: RbAiLabels; stepT: number }) {
   const pathT = Math.max(0, Math.min(1, (stepT - 0.2) / 0.65));
-  const score = Math.floor(Math.max(0, Math.min(1, stepT)) * 100);
+  const score = Math.round(pathT * 100); /* counts up AS the policy improves */
   const path: Array<[number, number]> = [[70, 330], [140, 285], [230, 255], [300, 235], [350, 222]];
   const tip = pointAt(path, pathT);
   return (
@@ -150,8 +153,11 @@ function MRl({ labels: L, stepT }: { labels: RbAiLabels; stepT: number }) {
         const p = pointAt(path, u);
         return <Cookie key={u} x={p[0]} y={p[1]} op={pathT <= u ? 1 : Math.max(0, 1 - (pathT - u) * 14)} />;
       })}
-      {/* the policy path draws on the player clock */}
-      <motion.path d={pathD(path)} fill="none" stroke={GREEN} strokeWidth={3} strokeLinecap="round" pathLength={pathT} />
+      {/* the policy path is stepT-OWNED: pathLength=1 normalises the
+          path and the dash draws EXACTLY pathT of it — one clock with
+          the counter (a framer tween raced it; the L15 defect class) */}
+      <path d={pathD(path)} fill="none" stroke={GREEN} strokeWidth={3} strokeLinecap="round"
+        pathLength={1} strokeDasharray={`${pathT} 1`} />
       {pathT > 0 ? (
         <g transform={`translate(${tip[0]} ${tip[1]})`}>
           <Aura x={0} y={0} r={13} color={GREEN} pulse={false} peak={0.8} />
@@ -171,6 +177,8 @@ function MRl({ labels: L, stepT }: { labels: RbAiLabels; stepT: number }) {
 
 /* ---------- step 3: from fake to real (the module's metre poses) ---------- */
 
+const M_SIM_ARM_FIT = fitView({ minX: -0.35, minY: 0, maxX: 0.35, maxY: 0.62 }, 110, 70, 4);
+const M_SIM_ARM_VIEW: View = makeView({ x: 101, y: 330 }, M_SIM_ARM_FIT.pxPerM);
 const M_METAL_FIT = fitView({ minX: -0.35, minY: 0, maxX: 0.35, maxY: 0.62 }, 130, 96, 6);
 /* the view origin IS the arm's base screen point (the card's floor
    line) — the kit draws the pedestal + links up from there */
@@ -179,12 +187,15 @@ const M_METAL_VIEW: View = makeView({ x: 289, y: 330 }, M_METAL_FIT.pxPerM);
 function MSim2Real({ labels: L }: { labels: RbAiLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      {/* SIM: the grid world + randomization chips */}
+      {/* SIM: the grid world + THE SAME ARM learning inside it */}
       <motion.g initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1, ...EASE }}>
         <rect x={16} y={126} width={170} height={220} rx={12} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
         <Lbl x={101} y={150} size={14} weight={700} fill={CYAN}>{L.colSim}</Lbl>
-        <SimGrid x={41} y={168} cell={27} cols={4} rows={4} />
-        <Chip x={101} y={300} label={L.texLight} color={VIOLET} fontSize={12.5} h={24} />
+        <SimGrid x={56} y={162} cell={24} cols={3} rows={3} />
+        <Chip x={101} y={252} label={L.texLight} color={VIOLET} fontSize={12.5} h={24} />
+        <g opacity={0.85}>
+          <ArmGlyph q={METAL_Q} links={ARM_LINKS} view={M_SIM_ARM_VIEW} lang={L.lang} />
+        </g>
       </motion.g>
       {/* METAL: the real floor + the real arm at the module's waiting pose */}
       <motion.g initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1, ...EASE }}>
@@ -194,17 +205,20 @@ function MSim2Real({ labels: L }: { labels: RbAiLabels }) {
         <ArmGlyph q={METAL_Q} links={ARM_LINKS} view={M_METAL_VIEW} lang={L.lang} />
       </motion.g>
 
-      {/* the dashed transfer arc + the skill spark flying it */}
-      <motion.path d="M 186 220 C 240 150 320 150 350 216" fill="none" stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="5 6"
+      {/* the transfer runs BELOW the cards — the skill chip rides it,
+          clear of every box border (ORDERS 11:41 s3) */}
+      <motion.path d="M 101 350 C 150 405 240 405 289 350" fill="none" stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="5 6"
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.2, duration: 0.6, ease: "linear" }} />
-      <Lbl x={186} y={252} size={12.5} fill={VIOLET}>{L.skillChip}</Lbl>
-      <motion.g initial={{ opacity: 0, x: 186, y: 220 }} animate={{ opacity: [0, 1, 1], x: [186, 260, 350], y: [220, 168, 216] }}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5, duration: 0.3 }}>
+        <Chip x={195} y={412} label={L.skillChip} color={VIOLET} fontSize={12.5} h={26} />
+      </motion.g>
+      <motion.g initial={{ opacity: 0, x: 101, y: 350 }} animate={{ opacity: [0, 1, 1], x: [101, 195, 289], y: [350, 392, 350] }}
         transition={{ x: { delay: 1.7, duration: 1.2, times: [0, 0.5, 1], ease: "linear" }, y: { delay: 1.7, duration: 1.2, times: [0, 0.5, 1], ease: "linear" }, opacity: { delay: 1.6, duration: 0.3, times: [0, 0.5, 1] } }}>
         <SkillGlyph />
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.95, duration: 0.35 }}>
-        <Aura x={350} y={216} r={16} color={GREEN} pulse={false} />
-        <Check x={350} y={190} size={15} color={GREEN} />
+        <Aura x={289} y={350} r={14} color={GREEN} pulse={false} />
+        <Check x={316} y={352} size={15} color={GREEN} />
       </motion.g>
       <NoteLines text={L.drNote} y={486} />
     </motion.g>
@@ -234,19 +248,41 @@ function MVla({ labels: L }: { labels: RbAiLabels }) {
         <Lbl x={60} y={244} size={12.5} fill={INK2}>{L.imageCap}</Lbl>
       </motion.g>
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, ...EASE }}>
-        <Chip x={60} y={300} label={L.command} color={AMBER} fontSize={12.5} h={28} />
+        <Chip x={118} y={318} label={L.command} color={AMBER} fontSize={12.5} h={28} />
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.45 }}>
         <ArmGlyph q={VLA_Q} links={ARM_LINKS} view={M_VLA_VIEW} lang={L.lang} />
         <Lbl x={328} y={396} size={12.5} fill={INK2}>{L.motionCap}</Lbl>
       </motion.g>
 
-      {/* flowing dots: two streams in, motion out */}
+      {/* the cup — the motion's TARGET, at the arm's reaching tip
+          (the module's fk through the phone view) */}
+      <MCup x={M_VLA_TIP_PX.x + 7} y={M_VLA_TIP_PX.y - 4} />
+
+      {/* flowing dots: two streams in, motion out to the cup */}
       <FlowDot delay={0.9} from={[76, 214]} to={[150, 226]} color={CYAN} />
-      <FlowDot delay={1.15} from={[76, 296]} to={[150, 262]} color={AMBER} />
-      <FlowDot delay={1.5} from={[240, 260]} to={[300, 300]} color={GREEN} />
+      <FlowDot delay={1.15} from={[76, 314]} to={[150, 262]} color={AMBER} />
+      <FlowDot delay={1.5} from={[240, 260]} to={[330, 244]} color={GREEN} />
 
       <NoteLines text={L.vlaNote} y={486} />
+    </motion.g>
+  );
+}
+
+/* the blue cup: the VLA motion's target — the module's fk tip through
+   the phone view lands the gripper exactly at its rim */
+const M_VLA_TIP_PX = (() => {
+  const tip = fk(VLA_Q, ARM_LINKS).joints[2];
+  return { x: Math.round(322 + tip.x * M_VLA_FIT.pxPerM), y: Math.round(306 - tip.y * M_VLA_FIT.pxPerM) };
+})();
+
+function MCup({ x, y }: { x: number; y: number }) {
+  return (
+    <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
+      transition={{ delay: 1.2, ...EASE }} style={{ transformOrigin: `${x}px ${y}px` }}>
+      <path d={`M ${x - 9} ${y - 10} L ${x - 9} ${y + 6} Q ${x} ${y + 13} ${x + 9} ${y + 6} L ${x + 9} ${y - 10} Z`}
+        fill="var(--net-cyan)" fillOpacity={0.25} stroke={CYAN} strokeWidth={2} />
+      <path d={`M ${x + 9} ${y - 6} Q ${x + 17} ${y - 4} ${x + 9} ${y + 3}`} fill="none" stroke={CYAN} strokeWidth={1.8} />
     </motion.g>
   );
 }

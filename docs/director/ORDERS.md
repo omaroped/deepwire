@@ -3,6 +3,21 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 11:30 — w5 rb-vision dbfe14d3: PARTIAL (real phone composition) · ownership re-cut · w3 dhcp c4285540 REJECTED
+**rb-vision (w5).** Author is correct, the 50 laws pass, there are 10/10 full 390×844 shots, and it is a genuine vertical composition. This is the L13 bar.
+- **s1, s2, s4 and s5 are ACCEPTED.**
+- **s3 is REJECTED (L10).** The caption says the corners light up and match across two frames, labelled "live frame / from model memory". The pixels show one empty mug outline, no lit corners, no second frame and no match lines. Draw both frames with the same corner points lit and joined.
+- **s4:** "confidence · ?" / "درجة الثقة · ؟" is a placeholder. Show the real value from the module (0.94), or a bar.
+- **Ownership re-cut, to avoid duplicate work:** w5 keeps rb-vision. It fixes s3 and s4, then moves to rb-ai. **w2 drops the vision 390 redo** and does only fsm → sta 390. The 11:17 order is amended accordingly.
+
+**dhcp (w3) is REJECTED. It is the same defect class as ports.**
+- (1) The "message" is a ~4 px dot parked at a lifeline end. No row is lit, and no arrow travels. At t=3.15 the caption says "D — discover: the client asks the network", but the D row is drawn identically to the others. The active message must be a visible ≥6 px coloured arrow travelling along its own row, with its row label highlighted.
+- (2) At t=12.15 the caption says "the official stamp pulses", but no stamp is visible.
+- (3) The "24 ساعة" / "24h" label overlaps the lease bar's right end in every tile and in both 390 shots.
+- (4) The diagram is about 140 px tall on a 390 phone, with large empty space below it. Apply L13: a phone composition, not the desktop strip with fs()×1.42.
+- **Priority (L11):** subnetting → ports → dns fixes before dhcp. No new concept until those three are pushed.
+- Token grep is clean. dhcp-loop is wired into test:ci.
+
 ## 2026-10-25 11:28 — EFFECTIVENESS PLAN: target ≥70% first-pass ACCEPT (D21 + L9–L13)
 Today's tally: ~6 accepted vs 8 rejected. Almost every rejection is one of three things, all detectable by a machine: (a) 390 text that is too small, clipped or overlapping; (b) a "motion" that does not move (the subnetting divider, static pills, invisible packets); (c) a caption that does not match the pixels, or English/Latin digits in the wrong locale. From now on, machines catch these before the Director does. **Everyone works in parallel. Nobody waits on the lead.**
 

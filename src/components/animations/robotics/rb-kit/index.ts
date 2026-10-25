@@ -1,5 +1,6 @@
 /* RB-KIT barrel — the shared robotics visual kit (Director §4).
    Scenes import from here; nothing reaches past this file. */
+export { AxisTriad, FRAME_COLORS, type FrameId } from "./frames";
 export { ArmGlyph, SPECIMEN_ARM_POSES, type ArmGlyphProps } from "./ArmGlyph";
 export { MobileRobotGlyph, MobileRobotSide, type MobileRobotGlyphProps, type MobileRobotPose } from "./MobileRobotGlyph";
 export { Landmark, OccupancyGrid, Room, squareRoomWalls, useOccupancyGuard, type OccupancyGridProps } from "./World";

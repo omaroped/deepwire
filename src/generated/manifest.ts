@@ -584,7 +584,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Variables",
     "tagline": "صناديق تحمل أسماء",
     "taglineEn": "Boxes that carry names",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "py-types",

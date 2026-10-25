@@ -25,6 +25,8 @@ import type { GuidedSceneProps } from "../registry";
 import { PY_VARIABLES_SCENE_LABELS, type PyVariablesLabels } from "./py-variables-scene-texts";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { PyVariablesMobileScene } from "./py-variables-scene-mobile";
 
 const ACC = "var(--mod-python)";
 const GREEN = "var(--net-green)";
@@ -99,6 +101,17 @@ function BorderFlash({ x, y, w = 150, delay }: { x: number; y: number; w?: numbe
 
 export function PyVariablesScene({ step, stepT = 0, labels }: GuidedSceneProps<PyVariablesLabels>) {
   const L = labels;
+  /* ---------- D14-py phone (390): the stacked composition ----------
+     Below 640 px the 960×540 stage scaled the labels to ~4.6 px
+     (the P1 reject); switch to the authored-at-phone layout of
+     py-variables-scene-mobile (390×680, nothing under 16 u).
+     SSR-safe like the accepted rb-pid/rb-vision pattern (D4l):
+     the server render and the first client render are desktop,
+     then matchMedia flips — never the home page. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return <PyVariablesMobileScene step={step} stepT={stepT} labels={L} />;
+  }
   return (
     <Scene title={L.title} dwg="DWG PY-01 · VARIABLES" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>{L.title}</Lbl>

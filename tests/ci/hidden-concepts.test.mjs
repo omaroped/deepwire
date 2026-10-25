@@ -31,9 +31,11 @@ const expect = (name, ok) => {
 
 const { GENERATED_CONCEPTS } = await import("../../src/generated/manifest.ts");
 const phoneHiddenIds = GENERATED_CONCEPTS.filter((c) => c.phoneHidden === true).map((c) => c.id);
+/* count follows the P1 rows: py-variables un-hidden 2026-10-25 (w1, D14-py
+ * phone scene landed — the row passes AR+EN at 390, ORDERS 17:13) 27 → 26 */
 expect(
-  `the generated manifest carries phoneHidden with 27 flagged concepts (got ${phoneHiddenIds.length})`,
-  phoneHiddenIds.length === 27
+  `the generated manifest carries phoneHidden with 26 flagged concepts (got ${phoneHiddenIds.length})`,
+  phoneHiddenIds.length === 26
 );
 expect(
   "the retired `hidden` key is gone from the generated manifest",
@@ -163,17 +165,18 @@ expect(
 );
 
 /* phone-visible sets: networking keeps its 3 phone compositions,
-   python is fully phone-hidden today, robotics keeps all 15 */
+   python un-hides concepts as their D14-py phone scenes land (py-variables
+   2026-10-25 — ORDERS 17:13), robotics keeps all 15 */
 const netPhone = phoneVisibleSequence("networking");
 const pyPhone = phoneVisibleSequence("python");
 const rbPhone = phoneVisibleSequence("robotics");
 expect(
-  "phone-visible sets: networking 3 (ports/tcp-udp/tls) · python 0 · robotics 15",
-  netPhone.length === 3 && pyPhone.length === 0 && rbPhone.length === 15 &&
+  "phone-visible sets: networking 3 (ports/tcp-udp/tls) · python 1 (py-variables) · robotics 15",
+  netPhone.length === 3 && pyPhone.length === 1 && pyPhone[0] === "py-variables" && rbPhone.length === 15 &&
     netPhone.includes("ports") && netPhone.includes("tcp-udp") && netPhone.includes("tls")
 );
 expect(
-  "the flag lookup agrees with the manifest (27 phone-hidden)",
+  "the flag lookup agrees with the manifest (26 phone-hidden)",
   GENERATED_CONCEPTS.filter((c) => c.phoneHidden).every((c) => isPhoneHidden(c.id)) &&
     GENERATED_CONCEPTS.filter((c) => !c.phoneHidden).every((c) => !isPhoneHidden(c.id))
 );
@@ -190,11 +193,14 @@ expect(
   "a deep-linked phone-hidden concept gets a re-entry next (dns → ports)",
   pDns.prev === undefined && pDns.next === "ports"
 );
-/* a fully phone-hidden module hands over to the next module with phone-visible concepts */
-const pPy = phoneNeighbors("python", "py-variables");
+/* a phone-visible python concept now has an in-module phone neighbour:
+   py-variables is python's only phone-visible concept today, so the phone
+   sequence starts AND ends at it (prev and next both undefined — the pin
+   moves as the D14-py phone scenes land, each commit re-pins the truth) */
+const pPyVars = phoneNeighbors("python", "py-variables");
 expect(
-  "python (fully phone-hidden) hands the phone to the first networking phone-visible concept",
-  pPy.next === "ports" && pPy.prev === undefined
+  "py-variables starts and ends python's phone sequence (the only one yet)",
+  pPyVars.prev === undefined && pPyVars.next === undefined
 );
 expect(
   "nextPhoneVisibleFrom matches phoneNeighbors' re-entry for every phone-hidden concept",

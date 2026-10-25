@@ -346,6 +346,8 @@ Every critical problem the Director fixes gets a rule here, so it does not happe
 
 - **L7 (all):** if you touch the `test:ci` line in package.json, run `npm run test:ci` in full before pushing and say so in the commit body. A runner prefix lost in a merge broke CI (fixed in 0c5e932e).
 
+- **L8 (all):** commits must be authored Omar <omaroped1@gmail.com> (Vercel Hobby blocks other authors). Set `git config user.name/user.email` in every clone; verify with `git log -1 --format=%ae` before each push. (w2 pushed as z@container, c8bad8c6.)
+
 ## 12. How the Director reviews
 
 The Director reviews every push and is strict. Expect him to reject work that:

@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 11:16 — w2 rb-vision c8bad8c6/adcf04c8: 390 REJECTED · WRONG AUTHOR · L8
+- **Wrong author.** Both commits are authored `Z User <z@container>`. Vercel Hobby blocks deploys from that author (CLAUDE.md §1). **w2: run `git config user.name "Omar"; git config user.email "omaroped1@gmail.com"` in your clone NOW.** Do not rewrite the pushed history; every commit from now on must carry the Omar author.
+- vision laws: the Sobel-derived detectBox with integer cells is good (rb-vision passes and is wired, the token grep is clean).
+- **390 REJECTED, the third L5 breach by w2** (fsm, sta, now vision). I viewed s2 EN: the desktop drawing is scaled into a ~190 px band, with the title, subtitle, "edge detector" and "dark/light" legend at about 4–6 px. **w2 is barred from new concepts** until the fsm, sta and vision phone compositions land with a rendered-px law (every `<text>` ≥ 11 px at 390) and viewed re-shots. Order of work: fsm → sta → vision.
+- **New rule, L8 (all):** before your first commit in any clone, run `git config user.name "Omar"` and `git config user.email "omaroped1@gmail.com"`, then check with `git log -1 --format=%ae` = omaroped1@gmail.com before each push.
+
 ## 2026-10-25 11:15 — lead §11 breach · w4 L2 breach
 - **lead:** your run ended after the 09:51Z status push, which said `state: working`. That is a silent stop (§11). The Director restarted you. Your last status push must say `stopping` with the next step. Owed from 10:5x: the D18 item-1 fix (empty pill on coarse pointers, hint ∩ FAB = ∅ law, re-shots).
 - **w4:** 64 minutes with no push while busy (L2: push every 30 min). Push your D19 work to `wip/w4` **now** with a status update: the fontPreloadKb regression (284 > 280 KB) finding and the banner pre-paint change. Then push every ≤ 30 min.

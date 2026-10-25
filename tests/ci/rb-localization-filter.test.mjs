@@ -50,6 +50,16 @@ const TEST_BOUNDS = { minX: 0, minY: 0, maxX: 8, maxY: 6 };
   strictEq("gaussian stream reproducible", JSON.stringify(seq1), JSON.stringify(seq2));
   const mean = seq1.reduce((s, v) => s + v, 0) / seq1.length;
   ok("gaussian ≈ N(0,1) (|mean| < 0.6 over 20 draws)", Math.abs(mean) < 0.6);
+  /* the Director's 04:15 law: a 2000-draw sample must sit ON the
+     standard normal — |mean| < 0.05, |var − 1| < 0.1 */
+  {
+    const N = 2000;
+    const big = Array.from({ length: N }, gaussian(mulberry32(777)));
+    const mu = big.reduce((s, v) => s + v, 0) / N;
+    const varr = big.reduce((s, v) => s + (v - mu) ** 2, 0) / N;
+    ok(`gaussian 2000 draws: |mean| ${Math.abs(mu).toFixed(4)} < 0.05`, Math.abs(mu) < 0.05);
+    ok(`gaussian 2000 draws: |var−1| ${Math.abs(varr - 1).toFixed(4)} < 0.1`, Math.abs(varr - 1) < 0.1);
+  }
 }
 
 /* ---------- the guided run ---------- */

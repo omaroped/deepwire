@@ -93,6 +93,23 @@ ok("the path squeezes through wall A's gap (visits col 6 at rows 6–7)",
   R.path.some((c) => c.c === 6 && c.r >= 6));
 ok(`the detour is real (cost ${R.cost} > manhattan ${manhattan(START, GOAL)})`,
   R.cost > manhattan(START, GOAL));
+/* the path-to-goal law (Director 04:15): the oracle distance to the
+   goal falls by EXACTLY 1 at every step — the path never wanders,
+   every move is one step closer, and the last cell IS the goal. */
+{
+  /* distances TO the goal: BFS rooted at GOAL (the start-rooted oracle
+     measures the wrong gradient on an obstructed grid) */
+  const toGoal = bfsDistances(PLANNING_GRID, GOAL);
+  let monotone = true;
+  for (let i = 0; i < R.path.length; i++) {
+    const c = R.path[i];
+    if (toGoal[cellIdx(PLANNING_GRID, c.c, c.r)] !== R.cost - i) monotone = false;
+  }
+  ok("path-to-goal: goal-distance falls exactly 1 per step (cost−i)", monotone);
+  ok("path-to-goal: the final cell IS the goal at distance 0",
+    R.path[R.path.length - 1].c === GOAL.c && R.path[R.path.length - 1].r === GOAL.r
+    && toGoal[cellIdx(PLANNING_GRID, GOAL.c, GOAL.r)] === 0);
+}
 
 /* ---------- the greedy foil ---------- */
 const G = buildGreedyRun();

@@ -12,6 +12,6 @@ Every row: a moving element, the idea it teaches, and which guided steps the ide
 | ambient | `card-appear` | `card-birth` | a card stops under the press and rolls out as a labeled object — one instance born from one blueprint (steps 2) | g |
 | ambient | `card-body` | `card-birth` | a card stops under the press and rolls out as a labeled object — one instance born from one blueprint (steps 2) | g |
 | ambient | `card-attributes` | `attribute-stamp` | attributes stamp in after the impact — name and battery appear on the card (birth through __init__) (steps 3) | g |
-| ambient | `card-flash` | `impact-flash` | the amber birth flash: a spark at the exact moment the press contacts the card (steps 2) | rect |
-| ambient | `impact-spark` | `impact-flash` | the amber birth flash: a spark at the exact moment the press contacts the card (steps 2) | g |
+
+Declared but never visualized (the gate fails these as dead-ideas): `impact-flash`
 

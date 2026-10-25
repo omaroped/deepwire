@@ -22,7 +22,7 @@ reuse a canonical id there when the concept visualizes a canonical idea.
 |---|---|---|
 | `nat` | `nat-translate`, `chip-swap`, `gateway-pulse`, `caption-beats` | 8 |
 | `rb-actuators` | `signal-drive` | 6 |
-| `rb-sensors` | `approach-drive`, `lidar-sweep`, `lidar-countdown`, `ultra-breathe`, `cam-glide`, `cam-lock`, `noise-scatter` | 14 |
+| `rb-sensors` | `approach-drive`, `lidar-sweep`, `lidar-countdown`, `ultra-breathe`, `cam-glide`, `cam-lock`, `noise-scatter` | 0 |
 | `rb-pid` | `pid-settle` | 2 |
 | `rb-frames` | `rover-lap`, `chip-counter` | 4 |
 | `rb-kinematics` | `chain-term`, `sweep-arc` | 2 |
@@ -30,7 +30,7 @@ reuse a canonical id there when the concept visualizes a canonical idea.
 | `rb-slam` | `patrol-drive`, `drift-bend`, `loop-snap` | 5 |
 | `rb-planning` | `astar-cycle` | 9 |
 | `py-loops` | `bead-window`, `pointer-holds`, `readout-sync`, `output-accumulate` | 4 |
-| `py-oop` | `class-stamp`, `card-birth`, `attribute-stamp`, `impact-flash`, `belt-flow` | 8 |
+| `py-oop` | `class-stamp`, `card-birth`, `attribute-stamp`, `impact-flash`, `belt-flow` | 6 |
 
 ## Cross-concept usage (id → concepts, ≥2 = cross-concept)
 

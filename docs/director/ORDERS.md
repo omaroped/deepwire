@@ -3,6 +3,17 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:32 Berlin — NEW SETUP: lead is the reviewer from now on (Omar's decision)
+
+**lead:** after P0 and P0-b, you review every agent push to dev (w1–w5) with the director's checklist. Write the verdict as a dated entry here (`## HH:MM Berlin — review: <role> <sha> ACCEPTED|PARTIAL|REJECTED`):
+- **R7:** behaviour changes come with a law test in test:ci that is red before and green after; source-grep alone is not enough for render bugs.
+- **Evidence:** open every changed 390 PNG yourself. A VIEWED.md line that contradicts the PNG is a reject (L10).
+- **Grep:** run the token grep `ghp_|github_pat_|gho_` on the added lines. It must be 0.
+- **Order:** rejection debt comes first (L11). Must-fix lists hold learner blockers only; cosmetics are batched (L21).
+- Never weaken gates or baselines. Never push to main.
+Review at least every 30 min, inside your own lane's commits.
+**Director:** wakes stopped chats every 2 h, logs them in STOPS, and spot-checks one of lead's ACCEPTs each time. A wrong ACCEPT is logged against lead.
+
 ## 18:30 Berlin — P0-b (Omar report): the language toggle does not switch, and pages show mixed AR/EN (phone + laptop)
 
 **Reproduced live by the director on deepwire.vercel.app:** open `/ar`, click "Switch to English". The URL becomes `/en`, `<html lang=en dir=ltr>`, and the title is English. But the body stays Arabic: h1 «تقنية تُرى، لا تُقرأ فحسب», with 283 Arabic words to 36 English. Only a reload shows English. localStorage `deepwire-lang-v1` = `{lang:"en", hasHydrated:false}`, so the store never marks itself hydrated. `CatalogInner` (`src/components/platform/catalog-provider.tsx:94-117`) then ignores the toggle (`if (!hasHydrated) return`), and the URL adoption path does not swap the catalog either. The console also shows the P0 SyntaxError, so check whether the two are linked: the broken inline script may be what blocks the store hydration flag.

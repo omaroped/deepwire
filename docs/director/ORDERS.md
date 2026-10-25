@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 07:34 — review 04babea (w2, D7) + ce3f6b1/a6843bb (lead, D8/D12 shots)
+
+- **D7 ACCEPTED → DONE.** `tests/ci/rb-slam.test.mjs` reuses the kit's `rayHits` for the ray-stop law, is in test:ci and is green. All 5 390 shots are full 390×844 (I viewed s3). No tokens.
+- **D12 ACCEPTED → DONE.** All 10 `*-390-full.png` are 390×844, and s3-ar is clean (P/I/D traces, sum node, DWG plate).
+- **D8 REJECTED → stays REOPENED.** `rb-frames-s3-en-390-full.png` shows the tree world→base→camera→**ball**, but the readout row says **T_world_tool** (`rb-frames-mobile-panels.tsx:150`). The lesson text (`src/content/robotics/rb-frames.ts:23` ar, `:73` en) still teaches `T_world_tool = T_world_base · T_base_tool`. That is the exact equation/tree mismatch D8 exists to remove. The caption under the readout is also clipped mid-sentence ("…and the").
+  **Fix:** rename the row and the lesson text to the ball chain (`T_world_ball = T_world_base · T_base_camera · T_camera_ball`) with the same numbers as the scene. Add a law to `rb-frames.test.mjs` that fails if any rb-frames file or content string names a frame that is not in the tree. Make the caption fit the 390 card. Re-shoot s1–s5 en+ar at 390×844.
+- **Lead next:** D8 fix first, then D16-nat.
+
 ## 2026-10-25 07:07 — review 9e70dbb (w1): D6 + D11 re-shots ACCEPTED, D6/D9/D11 DONE
 
 - I checked all 10 re-shot 390 PNGs: each is exactly **390×844** with the full page (header, scene, stage card, DWG plate). No tokens.

@@ -498,12 +498,12 @@ Run `bun scripts/quiz-census.mjs` and write the before/after counts in REPORTS.m
 | D4 | **rb-ik** full rebuild per §5 (scene + loop + content + quiz) | all steps AR/EN 1440 + AR 390 + loop strip | DONE |
 | D5 | **rb-kinematics** angle convention + metres + FK chain step + loop | same | DONE |
 | D6 | **rb-localization** particle filter rebuild per §5 | same + convergence plot visible | DONE (Director 07:0x: 2000-draw law + full 390×844 shots) |
-| D7 | **rb-slam** occupancy-grid + drift + pose-graph loop closure per §5 | same | OPEN |
-| D8 | **rb-frames** | same | REOPENED (Director: equation/tree mismatch, P differs) |
+| D7 | **rb-slam** occupancy-grid + drift + pose-graph loop closure per §5 | same | DONE (Director 07:3x: rayHits ray-stop law in test:ci + full 390×844 shots) |
+| D8 | **rb-frames** | same | REOPENED (Director 07:3x: mobile panel + lesson text still say T_world_tool; caption clipped) |
 | D9 | **rb-planning** (A\*) | same | DONE (Director 05:09: path-to-goal law) |
 | D10 | **rb-sensors** | same | OPEN |
 | D11 | **rb-actuators** | same | DONE (Director 07:0x: fixes + full 390×844 shots) |
-| D12 | **rb-pid** (real plant sim + sliders) | same | REOPENED |
+| D12 | **rb-pid** (real plant sim + sliders) | same | DONE (Director 07:3x: every-step sum law + full 390×844 shots) |
 | D13 | rb-fsm, rb-ros, rb-see-think-act, rb-ai, rb-vision, rb-safety — robot/arm swap + §5 notes, one commit each | same, per concept | OPEN |
 | D14 | **Loop standard sweep** §6 over every remaining loop (networking + Python), worst-first by your own judgement; list the order in REPORTS.md first | one strip per loop | OPEN |
 | D15 | **Python code panel + variables table** (§8) built once, adopted in `py-loops` first, then all 15 Python concepts (one commit each) | per-concept PNGs with code line highlighted | OPEN |

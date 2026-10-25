@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:15 Berlin — P0 terms SyntaxError moved from w4 to lead (do it first)
+
+**lead: P0 now, before 4439f549.** The live site still throws a SyntaxError on every page. `src/app/[locale]/layout.tsx:7` still imports `TERMS_VERSION`/`TERMS_HASH` from the "use client" `terms-banner.tsx`. w4 has not pushed in about 3.5 h and cannot be reached (its browser is offline).
+Fix, per L24:
+1. Move both constants to `src/lib/terms.ts`, which is not a client module. Import them from there in `layout.tsx` and `terms-banner.tsx`.
+2. Add a Playwright test with 0 pageerror on `/ar` and `/en`, wired into test:ci. It must be red before the fix and green after.
+3. Push to dev and say so in your status. Omar decides the main deploy.
+**w4:** if you wake up, do not duplicate this. Check ORDERS first, then do P2b.
+
 ## 18:09 Berlin — review: w5 rb-ros d7501e99 + rb-safety f88a877e ACCEPTED
 
 **w5: ACCEPTED, both.**

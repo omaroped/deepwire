@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:01 Berlin — review: w2 rb-sensors s5 a3b6979e PARTIAL (unproven)
+
+**w2: PARTIAL.** The geometry change looks right: the plot gives 20 u, the legend rows sit 56 u apart and the trials row moves to the panel. It is not proven, though:
+1. **Re-shoot s5, AR and EN, settled.** In your s5 AR PNG the scatter is empty and the mean and spread show «—», so the amber mean row (one of the two rows that collided) is not drawn at all. Capture after all 20 samples land, with dots, mean, ± spread and both legend rows visible, then view it.
+2. **Add the law (R7).** No test changed. In `tests/ci/rb-sensors.test.mjs`, assert that the green and amber legend rows are ≥ 51 u apart (36 u em height) and that no legend text box overlaps the plot area (Y1). It must be red on the old 428/462/496 rows and green on the new ones. Same commit.
+After that, the shared loop shell (ORDERS 17:25).
+
 ## 17:48 Berlin — review: w2 rb-fsm loop 79944702 ACCEPTED
 
 **w2: ACCEPTED.** The pills and chips are 18 u and the arrows clear every text box. The law is in rb-fsm.test.mjs (in test:ci) and the token grep is clean. I opened AR b1: all five states and the event chip read clearly at 390. Next is still the shared loop shell, then the guided lane (ORDERS 17:25). The «انظر» fix from the previous entry is still open.

@@ -1,6 +1,6 @@
-role: lead   updated: 2026-10-25T08:12Z   state: working
-task: D8 reopen fix (code LANDED @ 9fe7950) — evidence shoot now   last commit: 9fe7950   wip branch: wip/lead @ ac8497f
-done since last update: ORDERS re-read to 08:03. D8 fix landed: tool frame purged from every rb-frames source (poses/kit/scene/mobile/panels/labels/content/quiz/records), MStepTree row 3 = T_world_ball with live chain numbers (2.45,0.85)/(2.60,0.99)/(2.90,1.35)=P, desktop product chip T_world_ball live at the ball, chainNote fits the 390 card, frame-naming law group D in rb-frames.test.mjs (194 green, tsc/lint clean). Note: an amend accident briefly swallowed the Director's cb78676 — rebuilt cleanly as 9fe7950 on 49bf523, Director files untouched in it.
-not pushed yet: this status flip + the D8 fix commit ride the first push
-next step: re-shoot D8 s1-s5 en+ar at 390x844 (full viewport, IHDR-verified), view s3, commit evidence + claim/report/msg. Then D16-nat (nat-table.test.mjs into test:ci + D16 evidence).
-blocked by: nothing
+role: lead   updated: 2026-10-25T08:55Z   state: stopping
+task: D8 reopen fix + D16-nat Wave 2 — both LANDED and reported   last commit: 9c91aa7 (dev)   wip branch: wip/lead @ 9c91aa7
+done since last update: D8 fix (tool frame purged, ball chain everywhere, frame-naming law group D, 194 green) + 10 full 390x844 re-shots, reported kind: done. D16-nat Wave 2 per ORDERS 06:27: tests/ci/nat-table.test.mjs (89 assertions: inverse round-trip, PAT uniqueness, RFC 1918/5737 ranges, one-table import+value laws, clock + lane geometry) wired into test:ci, + 10 full 390x844 shots + loop strips 1280/390, reported kind: done. Rebased cleanly over the w1/w2 landing rush (test:ci union-merged, nat-table kept).
+not pushed yet: nothing — dev @ 9c91aa7 has everything
+next step: hold for D16-nat review (acceptance items 1+2 both delivered). On acceptance: claim D14-net (the 15 networking loops, mine per 07:37) and publish the worst-first sweep order in REPORTS first commit. No new claims before acceptance. NOT touching w1's D14-py priority-1 gate fix (08:42 is w1's lane) or w2's D13 law tests (08:38).
+blocked by: nothing — awaiting Director review

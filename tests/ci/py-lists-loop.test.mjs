@@ -23,7 +23,11 @@
  *         renders only the pure module, keeps the exact SMIL
  *         element inventory (5 <animate>, 0 <animateMotion>,
  *         0 <animateTransform>) and emits no data-motion-map
- *         (py-lists declares no motionIdeas).
+ *         (py-lists declares no motionIdeas);
+ *   - the font law (Director 08:42): every authored label ≥ 16 u and
+ *         every 16 u label stays inside its box / clears its row
+ *         (estimator bbox law: ~0.55 u/char latin, ~0.52 u/char
+ *         arabic).
  */
 import { ok, strictEq, failures } from "./assert.mjs";
 import { PY_LOOP_DUR, FADE_S, PLATEAU_FLOOR_S, plateauS } from "../../src/lib/python/iteration.ts";
@@ -32,6 +36,9 @@ import {
   allWindows, lenSequence, listsMutations, newCellIndex,
 } from "../../src/lib/python/lists-clock.ts";
 import { readFileSync } from "node:fs";
+import {
+  BASE, NEW, PY_LISTS_LOOP_TEXTS, PY_LISTS_LOOP_APPEND, PY_LISTS_LOOP_POP,
+} from "../../src/components/animations/ambient/python/py-lists-loop-texts.ts";
 
 const BASE_LEN = 3; /* the loop's base list: three fruits */
 
@@ -102,6 +109,81 @@ strictEq("the inventory carries 0 <animateMotion>", (loopSrc.match(/<animateMoti
 strictEq("the inventory carries 0 <animateTransform>", (loopSrc.match(/<animateTransform(?![A-Za-z])/g) ?? []).length, 0);
 strictEq("no data-motion-map attrs (py-lists declares no motionIdeas)", (loopSrc.match(/data-motion-map="/g) ?? []).length, 0);
 ok("no Arabic literals in the component (prose lives in the texts file)", !/[\u0600-\u06FF]/.test(loopSrc));
+
+/* ---------- the font law (Director 08:42) ----------
+   The ambient stage renders 340 px wide inside the 390 phone card
+   (measured), scale 340/480 = 0.7083 — an authored size u renders
+   0.7083·u px, so ≥ 11 px needs u ≥ 15.53 → 16. */
+const MIN_U = Math.ceil((11 * 480) / 340);
+strictEq("the font floor is 16 u at the measured 340 px render", MIN_U, 16);
+const sizes = [...loopSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+ok(`every authored label size ≥ ${MIN_U} u (${sizes.length} labels found)`, sizes.length >= 4 && sizes.every((s) => s >= MIN_U));
+
+/* ---------- the no-overlap law (estimator style, Director 08:42) ----------
+   bbox law: ~0.55 u/char latin, ~0.52 u/char arabic at the authored
+   size; half-height = u/2. The STRINGS come from the texts module —
+   the same source the component renders; the COORDS are the authored
+   geometry, regex-pinned below against drift. */
+const W = (s, u = 16) =>
+  [...s].reduce(
+    (w, ch) => w + (ch.codePointAt(0) >= 0x0600 && ch.codePointAt(0) <= 0x06ff ? 0.52 : 0.55),
+    0,
+  ) * u;
+const CELL = 106;
+const X0 = 46;
+const CELL_W = 96;
+ok(
+  "the law's geometry is the component's authored geometry (D14-py-font-2)",
+  /const CELL = 106;/.test(loopSrc) &&
+    /const X0 = 46;/.test(loopSrc) &&
+    /const Y = 150;/.test(loopSrc) &&
+    /x=\{210\} y=\{230\}/.test(loopSrc) &&
+    /x=\{390\} y=\{230\}/.test(loopSrc) &&
+    /x=\{90\} y=\{230\}/.test(loopSrc) &&
+    /x=\{240\} y=\{258\}/.test(loopSrc),
+);
+
+/* every cell label fits its cell (the cells carry BASE/NEW in both languages) */
+for (const b of [...BASE, NEW]) {
+  ok(`cell "${b}" fits its ${CELL_W} u cell (w ${W(b).toFixed(0)} ≤ ${CELL_W - 12})`, W(b) <= CELL_W - 12);
+}
+
+/* the bottom readout row (y 230): state | fruits[3] | len(fruits) — one row, no collisions */
+const fruitsLine = `fruits[${newCellIndex(BASE.length)}] = "${NEW}"`;
+const lenLine = `len(fruits) = ${BASE.length + 1}`; /* the widest hold of the readout */
+const stateHalf = Math.max(W(PY_LISTS_LOOP_TEXTS.ar.state), W(PY_LISTS_LOOP_TEXTS.en.state)) / 2;
+ok(
+  `the state caption clears the fruits line (gap ${(210 - W(fruitsLine) / 2 - (90 + stateHalf)).toFixed(1)} u)`,
+  210 - W(fruitsLine) / 2 - (90 + stateHalf) >= 8,
+);
+ok(
+  `the fruits line clears the len readout (gap ${(390 - W(lenLine) / 2 - (210 + W(fruitsLine) / 2)).toFixed(1)} u)`,
+  390 - W(lenLine) / 2 - (210 + W(fruitsLine) / 2) >= 8,
+);
+ok(
+  `the len readout stays inside the stage (right edge ${(390 + W(lenLine) / 2).toFixed(0)} ≤ 474)`,
+  390 + W(lenLine) / 2 <= 480 - 6,
+);
+
+/* the vertical label bands clear one another: cells (151) / index row (194) / readout row (230) / caption (258) */
+for (const [a, b] of [[151, 194], [194, 230], [230, 258]]) {
+  ok(`the label bands ${a}→${b} clear vertically (gap ${b - a - 16} u)`, b - a >= 16 + 8);
+}
+
+/* the two cause chips never share the stage (disjoint windows), and each sits inside it */
+ok("the append and pop chips never co-appear (disjoint windows)", allWindows()[1].until <= allWindows()[3].at);
+const chipX = X0 + newCellIndex(BASE.length) * CELL + 34; /* the authored newX + 34 */
+const chipHalf = Math.max(W(PY_LISTS_LOOP_APPEND), W(PY_LISTS_LOOP_POP)) / 2;
+ok(
+  `the cause chips sit inside the stage (x ${(chipX - chipHalf).toFixed(0)}..${(chipX + chipHalf).toFixed(0)})`,
+  chipX - chipHalf >= 6 && chipX + chipHalf <= 480 - 6,
+);
+
+/* L2 fill, re-pinned on the authored geometry: the grown chain spans 414 u of 480 */
+ok(
+  `the grown chain keeps the L2 fill floor (${(((X0 + BASE.length * CELL + CELL_W - X0) / 480) * 100).toFixed(1)} % ≥ 55 %)`,
+  (X0 + BASE.length * CELL + CELL_W - X0) / 480 >= 0.55,
+);
 
 const f = failures();
 if (f) {

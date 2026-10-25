@@ -38,6 +38,14 @@
    L2 fill: the grown chain spans 414/480 = 86 % of the stage
    (the initial shelf holds 64 % — still above the 55 % floor).
 
+   Font law (Director 08:42): the ambient stage renders 340 px wide
+   inside the 390 phone card (measured), scale 340/480 = 0.7083 — so
+   every authored size here is ≥ 16 u (renders ≥ 11.3 px; the floor
+   is ceil(11 × 480 / 340) = 16, pinned by the law test). The bottom
+   readout row was re-laid to state | fruits[3] | len(fruits) so the
+   16 u labels clear one another — the text is never shrunk below
+   the floor (D14-py-font-2).
+
    prefers-reduced-motion is the Amb engine's pauseAnimations()
    hold (shared.tsx) — a static composed frame, never a broken
    page. py-lists declares no motionIdeas in content.yaml, so no
@@ -48,7 +56,7 @@ import React from "react";
 export { PY_LISTS_LOOP_LABELS } from "./py-lists-loop-texts";
 import { Amb, ALbl, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { BASE, NEW, PY_LISTS_LOOP_TEXTS, PY_LISTS_LOOP_LABELS, PY_LISTS_LOOP_TITLES } from "./py-lists-loop-texts";
+import { BASE, NEW, PY_LISTS_LOOP_APPEND, PY_LISTS_LOOP_POP, PY_LISTS_LOOP_TEXTS, PY_LISTS_LOOP_LABELS, PY_LISTS_LOOP_TITLES } from "./py-lists-loop-texts";
 import { PY_LOOP_DUR, FADE_S } from "@/lib/python/iteration";
 import {
   grownWindow, lenSequence, listsMutations, newCellIndex,
@@ -111,10 +119,10 @@ export function PyListsLoop({ lang }: AmbientSceneProps) {
             stroke="var(--ink-3)"
             strokeWidth={1.8}
           />
-          <ALbl x={cx(i)} y={Y + 1} size={11} fill="var(--ink-2)">
+          <ALbl x={cx(i)} y={Y + 1} size={16} fill="var(--ink-2)">
             {b}
           </ALbl>
-          <ALbl x={cx(i)} y={Y + 44} size={12} fill="var(--ink-2)">
+          <ALbl x={cx(i)} y={Y + 44} size={16} fill="var(--ink-2)">
             {`${i}`}
           </ALbl>
         </g>
@@ -131,14 +139,15 @@ export function PyListsLoop({ lang }: AmbientSceneProps) {
         />
         <rect x={newX} y={Y - 30} width={CELL_W} height={60} rx={10} fill={ACC} opacity={0.12} />
         <rect x={newX} y={Y - 30} width={CELL_W} height={60} rx={10} fill="none" stroke={GREEN} strokeWidth={2.2} />
-        <ALbl x={cx(NEW_INDEX)} y={Y + 1} size={11} fill={GREEN}>
+        <ALbl x={cx(NEW_INDEX)} y={Y + 1} size={16} fill={GREEN}>
           {NEW}
         </ALbl>
-        <ALbl x={cx(NEW_INDEX)} y={Y + 44} size={12} fill={GREEN}>
+        <ALbl x={cx(NEW_INDEX)} y={Y + 44} size={16} fill={GREEN}>
           {`${NEW_INDEX}`}
         </ALbl>
-        {/* the real index math, made visible while the grown list rests */}
-        <ALbl x={253} y={210} size={12} fill={CYAN}>
+        {/* the real index math, made visible while the grown list rests
+            (D14-py-font-2: moved onto the readout row, left of len) */}
+        <ALbl x={210} y={230} size={16} fill={CYAN}>
           {`fruits[${NEW_INDEX}] = "${NEW}"`}
         </ALbl>
       </g>
@@ -183,8 +192,8 @@ export function PyListsLoop({ lang }: AmbientSceneProps) {
         />
         <path d={`M ${newX + 34} ${Y - 52} L ${newX + 34} ${Y - 36}`} stroke={GREEN} strokeWidth={2} />
         <path d={`M ${newX + 34} ${Y - 30} L ${newX + 28} ${Y - 40} L ${newX + 40} ${Y - 40} Z`} fill={GREEN} />
-        <ALbl x={newX + 34} y={Y - 62} size={12} fill={GREEN}>
-          append
+        <ALbl x={newX + 34} y={Y - 66} size={16} fill={GREEN}>
+          {PY_LISTS_LOOP_APPEND}
         </ALbl>
       </g>
 
@@ -199,8 +208,8 @@ export function PyListsLoop({ lang }: AmbientSceneProps) {
         />
         <path d={`M ${newX + 34} ${Y - 36} L ${newX + 34} ${Y - 52}`} stroke={AMBER} strokeWidth={2} />
         <path d={`M ${newX + 34} ${Y - 58} L ${newX + 28} ${Y - 48} L ${newX + 40} ${Y - 48} Z`} fill={AMBER} />
-        <ALbl x={newX + 34} y={Y - 70} size={12} fill={AMBER}>
-          pop
+        <ALbl x={newX + 34} y={Y - 74} size={16} fill={AMBER}>
+          {PY_LISTS_LOOP_POP}
         </ALbl>
       </g>
 
@@ -216,15 +225,15 @@ export function PyListsLoop({ lang }: AmbientSceneProps) {
               dur={`${DUR}s`}
               repeatCount="indefinite"
             />
-            <ALbl x={330} y={230} size={11} fill={CYAN}>{`len(fruits) = ${s.len}`}</ALbl>
+            <ALbl x={390} y={230} size={16} fill={CYAN}>{`len(fruits) = ${s.len}`}</ALbl>
           </g>
         );
       })}
 
-      <ALbl x={90} y={230} size={12} fill="var(--ink-2)">
+      <ALbl x={90} y={230} size={16} fill="var(--ink-2)">
         {L.state}
       </ALbl>
-      <ALbl x={240} y={258} size={12} fill={ACC}>
+      <ALbl x={240} y={258} size={16} fill={ACC}>
         {L.growsAndShrinks}
       </ALbl>
     </Amb>

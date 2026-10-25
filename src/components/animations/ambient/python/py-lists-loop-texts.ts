@@ -12,6 +12,12 @@ export const BASE = ["تمر", "قهوة", "هيل"];
 
 export const NEW = "سكر";
 
+/* additive (D14-py-font-2): the two cause chips' code tokens — the
+   component renders them by reference (no bare literals in the JSX,
+   same law as every other loop label). */
+export const PY_LISTS_LOOP_APPEND = "append";
+export const PY_LISTS_LOOP_POP = "pop";
+
 export const PY_LISTS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
   ar: {
     state: "الحالة:",

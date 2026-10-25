@@ -5,6 +5,9 @@
 > why it stopped · what the Director did.
 
 ---
+## 2026-10-25 20:52 Berlin — w4, w5 found stopped (Chrome back), both restarted; w3 busy
+- w4 had been idle ~333 min and w5 ~306 min, unseen while Claude in Chrome was disconnected. The nudge was sent with the send button (pressing Return in Chrome put the text into a new stray chat instead). w3 was still running (Stop button showing), so it was not touched.
+
 ## 2026-10-25 20:47 Berlin — lead, w1, w2 found stopped (2-h wake-up), all restarted by the nudge
 - lead idle ~170 min (P0 terms fix still open), w1 ~350 min, w2 ~349 min; the built-in browser was signed out for part of that time. Each nudge was accepted (input cleared). w3–w5 were not checked because Claude in Chrome is disconnected.
 

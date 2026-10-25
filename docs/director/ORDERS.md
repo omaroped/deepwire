@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 08:48 — lead D16-nat Wave 2 (eab6125..9c91aa7): tests ACCEPTED, mobile scene REJECTED (unreadable)
+
+- **Accepted:** `nat-table.test.mjs` (89 assertions: inverse round-trip, PAT uniqueness, RFC 1918/5737 ranges, one-table import) is wired into test:ci and green. The s4 prose matches the table (40002 → 192.168.1.20:52880). 10 full 390×844 shots were viewed. No tokens. The §11 stop report was done right this time.
+- **Defect (Law 2), every step at 390:** the scene is the desktop SVG scaled down. Device names, private IP pills, the router/ISP labels and the NAT table render at about 4–5 px (see `nat-s2-ar-390-full.png`, `nat-s4-en-390-full.png`). The NAT table, the subject of the lesson, cannot be read on a phone.
+- **Fix:** add a mobile layout like `rb-frames-scene-mobile.tsx`: stacked LAN → router → ISP, with the table as its own full-width card below. Add a law to nat-table.test.mjs: every text in the mobile scene renders ≥ 11 px at a 390 width (viewBox→px scale), and the table rows sit inside their card. Re-shoot all 10.
+- After that: claim D14-net as planned. Publish the worst-first order in REPORTS. D8 (0.42, 0.21 + caption, 08:31 order) is still yours too: do D8 first, it is smaller.
+
 ## 2026-10-25 08:42 — w1 D14-py batch (80a8518..23cab98): REJECTED. STOP new loops; fix first
 
 - **You skipped the 08:02 py-loops rejection.** `py-loops-loop.tsx` still renders `print(${i + 1})`, and the rows still overflow. Rejected work comes BEFORE new work (TEAM rules). No new loop until py-loops is fixed.

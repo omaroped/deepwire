@@ -67,7 +67,11 @@ export function MStepHello({ labels: L }: { labels: TlsLabels }) {
         <Lbl x={140} y={452} size={40} fill="var(--ink-2)" anchor="start">
           {L.keyShareRow}
         </Lbl>
-        <rect x={560} y={440} width={240} height={12} rx={6} fill={VIOLET} opacity={0.8} />
+        {/* ORDERS 15:10 fix 1 (redo 15:37): the drift bar is the row's
+            UNDERLINE — top 482 is 8 u below the label's ink box
+            (measured bbox bottom = baseline 452 + 22) and 480 wide so it
+            underlines the whole EN string (measured 426 u) */}
+        <rect x={140} y={482} width={480} height={8} rx={4} fill={VIOLET} opacity={0.8} />
       </MStage>
       <MPanel>
         <MHint text={L.helloHint} />
@@ -108,14 +112,15 @@ export function MStepCert({ labels: L }: { labels: TlsLabels }) {
         {certCard(316, L.siteCert, VIOLET)}
         <path d="M 480 380 L 480 390" stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="5 5" />
         {certCard(390, L.intermediateCert, AMBER)}
-        {/* the trust store: label and root cert share ONE row, side by
-            side with a 30 u gap — the AR label reads right-to-left from
-            its own centre, so both bboxes stay apart (ORDERS 15:10) */}
+        {/* the trust store: label and root cert share ONE row — the chip
+            is 300 wide and ends 30 u inside the band's right edge
+            (880 − 850), clearing the label's ink by ≥ 41 u (ORDERS
+            15:37 redo; the AR label centres on its own x) */}
         <rect x={80} y={466} width={800} height={72} rx={14} fill="var(--accent-tint)" stroke={ACC} strokeWidth={2.2} strokeDasharray="8 6" />
         <Lbl x={300} y={502} size={40} fill="var(--accent-deep)">
           {L.trustStore}
         </Lbl>
-        <Chip x={740} y={502} label={L.rootCert} color={GREEN} fontSize={38} h={48} w={400} />
+        <Chip x={700} y={502} label={L.rootCert} color={GREEN} fontSize={38} h={48} w={300} />
       </MStage>
       <MPanel>
         <MHint text={L.certHint} />
@@ -143,18 +148,24 @@ export function MStepKeys({ labels: L }: { labels: TlsLabels }) {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        {keyCard(88, L.clientPrivate, CYAN, `${L.sendsLabel}: A = g^a`)}
-        {keyCard(258, L.serverPrivate, GREEN, `${L.sendsLabel}: B = g^b`)}
-        {/* what crosses the wire — A and B, never g^ab */}
-        <Chip x={300} y={452} label="A = g^a" color={CYAN} fontSize={40} h={66} w={300} />
-        <Chip x={660} y={452} label="B = g^b" color={GREEN} fontSize={40} h={66} w={300} />
-        {/* the tap in the middle sees nothing */}
-        <rect x={380} y={452} width={200} height={66} rx={12} fill="var(--card)" stroke={DANGER} strokeWidth={2.4} />
-        <Lbl x={480} y={478} size={40} fill={DANGER} weight={700}>
+        {keyCard(64, L.clientPrivate, CYAN, `${L.sendsLabel}: A = g^a`)}
+        {keyCard(224, L.serverPrivate, GREEN, `${L.sendsLabel}: B = g^b`)}
+        {/* what crosses the wire — A and B, never g^ab. The wire shows in
+            the 60 u gap between the chips (450–510) */}
+        <line x1={140} y1={416} x2={820} y2={416} stroke="var(--ink-3)" strokeWidth={2.6} />
+        <Chip x={300} y={416} label="A = g^a" color={CYAN} fontSize={40} h={66} w={300} />
+        <Chip x={660} y={416} label="B = g^b" color={GREEN} fontSize={40} h={66} w={300} />
+        {/* ORDERS 15:10 fix 3 (redo 15:37): the tap sits BELOW the wire
+            with its own dashed leader up to it (through the 450–510 gap,
+            covering nothing) — the scrambled bytes it sees are a strip
+            under its label */}
+        <line x1={480} y1={468} x2={480} y2={419} stroke={DANGER} strokeWidth={2.4} strokeDasharray="5 5" />
+        <rect x={384} y={470} width={192} height={62} rx={12} fill="var(--card)" stroke={DANGER} strokeWidth={2.4} />
+        <Lbl x={480} y={501} size={40} fill={DANGER} weight={700}>
           {L.tapLabel}
         </Lbl>
-        {BYTES.slice(0, 3).map(([bx, by, bw], i) => (
-          <rect key={i} x={404 + bx * 0.9} y={496 + by * 0.3} width={bw * 0.7} height={8} rx={2} fill={i % 2 ? "var(--ink-3)" : DANGER} opacity={0.5} />
+        {BYTES.slice(0, 3).map(([bx, , bw], i) => (
+          <rect key={i} x={402 + bx} y={514} width={bw * 0.55} height={6} rx={2} fill={i % 2 ? "var(--ink-3)" : DANGER} opacity={0.5} />
         ))}
       </MStage>
       <MPanel>
@@ -210,20 +221,26 @@ export function MStepFinished({ labels: L }: { labels: TlsLabels }) {
       <MStage ariaLabel={L.title}>
         <StageBg />
         <Endpoints labels={L} y={64} />
-        {/* server Finished rides right → left, client Finished answers on arrival */}
-        <line x1={790} y1={236} x2={170} y2={296} stroke={GREEN} strokeWidth={3.2} />
-        <Chip x={480} y={240} label={`${L.finishedMsg} · ${L.server}`} color={GREEN} fontSize={38} h={64} w={560} />
-        <line x1={170} y1={296} x2={790} y2={356} stroke={CYAN} strokeWidth={3.2} />
-        <Chip x={480} y={330} label={`${L.finishedMsg} · ${L.client}`} color={CYAN} fontSize={38} h={64} w={560} />
-        <Chip x={480} y={404} label={L.integritySeal} color={AMBER} fontSize={38} h={64} w={520} />
+        {/* ORDERS 15:10 fix 4 (redo 15:37): pills sized from their text
+            (documented model + ≥ 32 u headroom: 400/400/380/490) and the
+            connectors END 8 u short of the pill edges — never through the
+            text. Server Finished first; the client's answers on arrival
+            (causal order kept, arrows leave the senders). */}
+        <line x1={814} y1={196} x2={688} y2={196} stroke={GREEN} strokeWidth={3.2} />
+        <path d="M 706 186 L 688 196 L 706 206" fill="none" stroke={GREEN} strokeWidth={3.2} strokeLinecap="round" />
+        <Chip x={480} y={196} label={`${L.finishedMsg} · ${L.server}`} color={GREEN} fontSize={38} h={64} w={400} />
+        <line x1={146} y1={280} x2={272} y2={280} stroke={CYAN} strokeWidth={3.2} />
+        <path d="M 254 270 L 272 280 L 254 290" fill="none" stroke={CYAN} strokeWidth={3.2} strokeLinecap="round" />
+        <Chip x={480} y={280} label={`${L.finishedMsg} · ${L.client}`} color={CYAN} fontSize={38} h={64} w={400} />
+        <Chip x={480} y={364} label={L.integritySeal} color={AMBER} fontSize={38} h={64} w={380} />
         {/* the padlock + https */}
         <g>
-          <rect x={200} y={462} width={44} height={38} rx={7} fill={GREEN} />
-          <path d="M 210 462 L 210 452 a 12 12 0 0 1 24 0 L 234 452 L 234 462" fill="none" stroke={GREEN} strokeWidth={4} />
-          <Lbl x={330} y={482} size={48} weight={700} fill={GREEN}>
+          <rect x={200} y={424} width={44} height={38} rx={7} fill={GREEN} />
+          <path d="M 210 424 L 210 414 a 12 12 0 0 1 24 0 L 234 414 L 234 424" fill="none" stroke={GREEN} strokeWidth={4} />
+          <Lbl x={330} y={435} size={48} weight={700} fill={GREEN}>
             {L.padlockHttps}
           </Lbl>
-          <Chip x={720} y={482} label={L.oneRtt} color={AMBER} fontSize={38} h={60} w={260} />
+          <Chip x={480} y={500} label={L.oneRtt} color={AMBER} fontSize={38} h={56} w={490} />
         </g>
       </MStage>
       <MPanel>

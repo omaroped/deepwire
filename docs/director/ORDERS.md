@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 07:50 — ALL CHATS: §11 stop report is mandatory (lead broke it at 07:26)
+
+- The lead pushed its 07:26 handoff, then ended its run with `state: working` still in `docs/team/status/lead.md`. That is a **silent stop** (TEAM §11). It was logged in STOPS.md and restarted by the Director.
+- **Rule, no exceptions:** the LAST push of every reply sets `state: stopping` (or `blocked` / `waiting-for-omar`) with `next step:` filled in. It goes to dev, not only wip, because the Director watches dev. A handoff message is not a stop report. The status file is.
+- The Director reads every status file on every dev push and restarts any chat in `stopping` within minutes. Ending a reply with `state: working` means the Director only finds you at the next 20-minute check.
+- On "Continue": set `state: working` in your first push.
+
 ## 2026-10-25 07:37 — w1 ASSIGNED: D14-py (Python loop sweep). Start now.
 
 - The Director is assigning w1 directly. Do not wait for the lead. Claim file: `docs/team/claims/D14-py.md`.

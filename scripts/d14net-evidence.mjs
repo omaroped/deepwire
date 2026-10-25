@@ -21,10 +21,15 @@ const mode = process.argv[3] ?? "after";
 if (!concept) { console.error("usage: d14net-evidence.mjs <concept> <before|after>"); process.exit(2); }
 
 const BASE = process.env.SHOT_BASE_URL || "http://localhost:3000";
-const samples = await import(
-  `../src/components/animations/ambient/networking/${concept}-loop-samples.ts`
-);
-const DUR = samples.DUR;
+let samples = null;
+try {
+  samples = await import(
+    `../src/components/animations/ambient/networking/${concept}-loop-samples.ts`
+  );
+} catch {
+  /* no samples module yet — before-mode page shots still work */
+}
+const DUR = samples?.DUR ?? 24;
 const OUT = resolve("docs/evidence/D/D14/net", concept, mode);
 mkdirSync(OUT, { recursive: true });
 const md5 = (buf) => createHash("md5").update(buf).digest("hex");

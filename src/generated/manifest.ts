@@ -636,7 +636,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Loops",
     "tagline": "for و while — التكرار بلا تعب",
     "taglineEn": "for and while — repetition without fatigue",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "py-functions",

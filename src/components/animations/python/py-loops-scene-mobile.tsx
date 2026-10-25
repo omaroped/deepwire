@@ -37,7 +37,6 @@ const INK2 = "var(--ink-2)";
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const win = (t: number, a: number, b: number) => clamp01((t - a) / (b - a)); /* 0→1 across [a,b] of the step clock */
 
-/* greedy wrap at 40 chars — lines stay ≤ 333 px inside the 358 px stage */
 const wrapLines = (s: string): string[] => {
   if (s.length <= 40) return [s];
   const out: string[] = [];
@@ -113,7 +112,6 @@ export function PyLoopsMobileScene({ step, stepT = 0, labels: L }: {
   );
 }
 
-/* ---------- step 1: walking bead by bead (stepT-driven) ---------- */
 
 function StepFor({ labels: L, stepT }: { labels: PyLoopsLabels; stepT: number }) {
   const idx = Math.min(2, Math.floor(stepT * 3));
@@ -162,7 +160,6 @@ function StepFor({ labels: L, stepT }: { labels: PyLoopsLabels; stepT: number })
   );
 }
 
-/* ---------- step 2: the number factory ---------- */
 
 const SOCKETS = [166, 213, 260, 307, 354];
 
@@ -219,10 +216,13 @@ function StepWhile({ labels: L }: { labels: PyLoopsLabels }) {
       <MCode>
         <Lbl x={195} y={146} size={16} fill="var(--stage-ink)"><tspan fill={AMBER} fontWeight={700}>while </tspan><tspan fill={CYAN} fontWeight={700}>count &gt; 0</tspan><tspan fill={INK2}>:</tspan></Lbl>
       </MCode>
-      {/* the count card ticks 3 → 2 → 1 → 0 on one clock */}
+      {/* the count ticks 3→2→1→0 — DISCRETE swaps (never co-visible ≥ audit floor) */}
       <rect x={282} y={178} width={92} height={76} rx={10} fill="var(--card)" stroke={ACC} strokeWidth={1.8} />
       <Lbl x={328} y={198} size={16} fill={INK2}>count</Lbl>
-      {([["3", VIOLET, [1, 1, 0, 0], [0, 0.52, 0.54, 1]], ["2", VIOLET, [0, 0, 1, 0], [0, 0.52, 0.54, 1]], ["1", VIOLET, [0, 0, 1, 0], [0, 0.69, 0.71, 1]], ["0", DANGER, [0, 0, 1], [0, 0.86, 0.88]]] as const).map(([v, c, keys, times]) => (
+      {([["3", VIOLET, [1, 1, 0, 0], [0, 0.52, 0.535, 1]],
+        ["2", VIOLET, [0, 0, 1, 1, 0, 0], [0, 0.535, 0.55, 0.69, 0.705, 1]],
+        ["1", VIOLET, [0, 0, 1, 1, 0, 0], [0, 0.705, 0.72, 0.86, 0.875, 1]],
+        ["0", DANGER, [0, 0, 1, 1], [0, 0.875, 0.89, 1]]] as const).map(([v, c, keys, times]) => (
         <motion.g key={v} initial={{ opacity: keys[0] }} animate={{ opacity: [...keys] }} transition={{ duration: 4, times: [...times], ease: "linear" }}>
           <Lbl x={328} y={232} size={20} weight={800} fill={c}>{v}</Lbl>
         </motion.g>
@@ -234,13 +234,13 @@ function StepWhile({ labels: L }: { labels: PyLoopsLabels }) {
         <circle cx={80} cy={302} r={20} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
         <circle cx={80} cy={302} r={9} fill={GREEN} opacity={0.8} />
       </motion.g>
-      <Lbl x={80} y={344} size={16} fill={GREEN}>{L.condLamp}</Lbl>
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1] }} transition={{ duration: 4, times: [0, 0.86, 0.88, 1], ease: "linear" }}>
+      <motion.g initial={{ opacity: 1 }} animate={{ opacity: [1, 1, 0, 0] }} transition={{ duration: 4, times: [0, 0.86, 0.875, 1], ease: "linear" }}>
+        <Lbl x={80} y={344} size={16} fill={GREEN}>{L.condLamp}</Lbl>
+      </motion.g>
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1] }} transition={{ duration: 4, times: [0, 0.875, 0.89, 1], ease: "linear" }}>
         <line x1={80} y1={280} x2={80} y2={262} stroke={DANGER} strokeWidth={2} />
         <circle cx={80} cy={302} r={20} fill="var(--card)" stroke={DANGER} strokeWidth={2.2} />
         <circle cx={80} cy={302} r={9} fill={DANGER} opacity={0.8} />
-      </motion.g>
-      <motion.g initial={{ opacity: 1 }} animate={{ opacity: [1, 1, 0, 0] }} transition={{ duration: 4, times: [0, 0.86, 0.88, 1], ease: "linear" }}>
         <Lbl x={80} y={344} size={16} fill={DANGER}>{L.condLamp}</Lbl>
       </motion.g>
       {/* the body box */}

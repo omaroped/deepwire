@@ -187,13 +187,13 @@ function StepWhile({ labels: L }: { labels: PyLoopsLabels }) {
       <motion.g initial={{ scale: 1 }} animate={{ scale: [1, 1.18, 1, 1.18, 1] }} transition={{ delay: 0.25, duration: 0.9, times: [0, 0.25, 0.5, 0.75, 1] }} style={{ transformOrigin: "280px 320px" }}>
         <Lamp x={280} y={320} color={GREEN} />
       </motion.g>
-      <Lbl x={280} y={366} size={12} fill={GREEN}>
-        {L.condLamp}
-      </Lbl>
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1] }} transition={{ duration: 4, times: [0, 0.86, 0.88, 1], ease: "linear" }}>
-        <Lamp x={280} y={320} color={DANGER} />
+      <motion.g initial={{ opacity: 1 }} animate={{ opacity: [1, 1, 0, 0] }} transition={{ duration: 4, times: [0, 0.86, 0.875, 1], ease: "linear" }}>
+        <Lbl x={280} y={366} size={12} fill={GREEN}>
+          {L.condLamp}
+        </Lbl>
       </motion.g>
-      <motion.g initial={{ opacity: 1 }} animate={{ opacity: [1, 1, 0, 0] }} transition={{ duration: 4, times: [0, 0.86, 0.88, 1], ease: "linear" }}>
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1] }} transition={{ duration: 4, times: [0, 0.875, 0.89, 1], ease: "linear" }}>
+        <Lamp x={280} y={320} color={DANGER} />
         <Lbl x={280} y={366} size={12} fill={DANGER}>
           {L.condLamp}
         </Lbl>

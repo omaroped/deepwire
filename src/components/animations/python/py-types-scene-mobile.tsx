@@ -36,7 +36,6 @@ const DANGER = "var(--danger)";
 const INK2 = "var(--ink-2)";
 const INK3 = "var(--ink-3)";
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
-/* greedy wrap at 40 chars — lines stay ≤ 333 px inside the 358 px stage */
 const wrapLines = (s: string): string[] => {
   if (s.length <= 40) return [s];
   const out: string[] = [];

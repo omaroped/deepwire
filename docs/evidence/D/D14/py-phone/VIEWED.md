@@ -67,6 +67,30 @@ clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 · stagec
   end waypoint pulled to (252,344); re-shot s2/s4/s5, re-viewed.
 - vt: checked 30, ALL SIX CHECKS 0 (py-conditions-vt.json).
 
+## py-loops (10/10 opened) — commit 4 of the phone lane
+
+| file | what I saw |
+|---|---|
+| py-loops-s1-ar-390-after.png | «الحلقات في بايثون»; `for item in basket:` code row; item tag + bead rail تمر/قِرْبة/فيل; readout تمر/الحالي — readable |
+| py-loops-s1-en-390-after.png | EN mirror: "walking bead by bead" + current/تمر readout |
+| py-loops-s2-ar-390-after.png | range(5) factory: faucet box + 0..4 beads + red bound X + «الحد مستبعد»; note «range(5) يولّد 0 إلى 4 فقط — خمسة أرقام» |
+| py-loops-s2-en-390-after.png | EN mirror: "the bound is excluded" + note correct |
+| py-loops-s3-ar-390-after.png | while: `while count > 0:` + count card + lamp (فحص أول/مصباح الشرط) + the body `print(count) · count -= 1` + «عند الصفر: خروج من الحلقة» note |
+| py-loops-s3-en-390-after.png | EN mirror: "at zero: exit the loop" + count: 3 → 2 → 1 → 0 |
+| py-loops-s4-ar-390-after.png | continue/break rail: beads a–e, the continue leap over c, the break wall at d; readout أُبقي/قَفَز فوقه/break/لم يُصل إليه أبدًا |
+| py-loops-s4-en-390-after.png | EN mirror: kept/skipped/break/never reached |
+| py-loops-s5-ar-390-after.png | for/else: `for item in box…` + `else: print("لا مفقّد")` + four crossed beads + «لم ينطلق break ← else يعمل» verdict card |
+| py-loops-s5-en-390-after.png | EN mirror: "no break fired → else runs" + print line |
+
+- vt FIRST RUN: overlap=6 (s3, 390+360) — the count digits' opacity swaps
+  co-rendered two values ≥ 0.35 mid-cross, and the condLamp GREEN/DANGER
+  labels stacked (the DANGER copy faded OUT while the static GREEN never
+  yielded). FIXED discrete (outgoing reaches 0 before the next rises;
+  the label swap inverted to fade-out/in). The DESKTOP s3 had the same
+  inverted label swap (flagged only now that vt runs on py-loops at 1440)
+  — fixed in py-loops-scene.tsx the same way. vt RE-RUN: checked 30,
+  ALL SIX CHECKS 0 (py-loops-vt.json).
+
 ## Notes
 
 - The first s2 shots exposed a real collision (the `=` at x=288 sat under the

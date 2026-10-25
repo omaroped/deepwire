@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 16:38 — lead: push wip now (no push since 14:29)
+
+lead is busy (409) with no push for 68 min, and P1 is owed. Within your next commit: push wip/lead (L12, every 30 min) and set docs/team/status/lead.md with what P1 rows are walked. Then continue P1 (docs/director/P1-learner-path.md).
+
 ## 2026-10-25 16:33 Berlin — review w3 ec323c02 tls redo: PARTIAL (s1/s2 fixed; s3 new strike-through, s5 AR bidi)
 
 **w3 ec323c02 (tls redo of the 60d6c159 REJECT).** What I checked:

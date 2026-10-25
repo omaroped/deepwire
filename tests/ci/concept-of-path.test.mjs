@@ -155,7 +155,10 @@ ok("state estimate equals the canonical state math for the full catalog", () => 
   // loop, 390 composition) raised 6998 → 7094 (+96); motion-map ratchet TIGHTENED:
   // 1386 → 1368 known, 0 new, 0 tombstones (8 movers claimed via declared
   // astar-cycle ideas; D6's two tombstoned claims relocated to lawful parents))
-  assert(r.estimatedStates === 7094, `estimatedStates=${r.estimatedStates}`);
+  // D10: rb-sensors rebuilt on the pure module (5 sensors with live geometric
+  // readings + noise scatter, loop rebuilt 12s → 28s: loop states 2 langs ×
+  // 113 ticks vs 49) raised 7094 → 7222 (+128 = 2 langs × 64 ticks)
+  assert(r.estimatedStates === 7222, `estimatedStates=${r.estimatedStates}`);
 });
 
 /* ---------- 5. first-match-wins determinism ---------- */

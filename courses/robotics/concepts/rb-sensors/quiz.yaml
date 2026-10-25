@@ -2,55 +2,88 @@ concept: rb-sensors
 questions:
   - id: rb-sensors-q1
     kind: mcq
-    prompt: { ar: "المُشفِّر الذي يعدّ نقرات المفصل والعجلة — إلى أي عائلة حساسات ينتمي؟", en: "The encoder counting ticks at the joint and wheel — which sensor family does it belong to?" }
+    prompt: { ar: "في مشهد الممر: أي تصنيف صحيح لعائلتَي الحواس الخمس على الروبوت؟", en: "In the corridor scene: which classification of the rover's five senses into two families is correct?" }
     options:
-      - { ar: "الإحساس الخارجي: حواس تقيس العالم من حول الروبوت", en: "Exteroception: senses that measure the world around the robot" }
-      - { ar: "الإحساس الذاتي: حواس تقيس الروبوت نفسه", en: "Proprioception: senses that measure the robot itself" }
-      - { ar: "ليس حساسًا؛ إنه مشغّل صغير", en: "It is not a sensor; it is a small actuator" }
-      - { ar: "ينتمي إلى العائلتين معًا في كل لحظة", en: "It belongs to both families at once" }
-    correctIndex: 1
-    explanation: { ar: "المُشفِّر يجيب عن سؤال «كم دار المفصل؟» — سؤال عن الجسد بذاته، وهو إحساس ذاتي بامتياز مثل شعورك بموضع ذراعك وأنت مغمض العينين.", en: "The encoder answers «how far did the joint turn?» — a question about the body itself, pure proprioception like feeling your arm's position with eyes closed." }
+      - { ar: "داخلي الحسّ: المُشفِّر والـIMU — خارجي الحسّ: الليدار والألتراسونيك والكاميرا", en: "Proprioceptive: the encoder and IMU — exteroceptive: the lidar, ultrasonic and camera" }
+      - { ar: "داخلي الحسّ: الكاميرا والمُشفِّر — خارجي الحسّ: الـIMU والليدار والألتراسونيك", en: "Proprioceptive: the camera and encoder — exteroceptive: the IMU, lidar and ultrasonic" }
+      - { ar: "الحواس الخمس كلها خارجية لأنها تقيس رحلة نحو جدار خارجي", en: "All five senses are external because they measure a ride toward an outside wall" }
+      - { ar: "العائلة تتغير بالسرعة: القراءات البطيئة داخلية والسريعة خارجية", en: "The family changes with speed: slow readings are internal and fast ones external" }
+    correctIndex: 0
+    explanation: { ar: "المُشفِّر يعدّ نقرات العجلة والـIMU يقرأ الاتجاه: كلاهما يقرأ الجسد نفسه — داخلي. الليدار والألتراسونيك والكاميرا تقيس العالم أمام الروبوت — خارجي. العائلة صفة الحاسة لا صفة الرحلة ولا سرعتها.", en: "The encoder counts wheel ticks and the IMU reads heading: both read the body itself — proprioceptive. Lidar, ultrasonic and camera measure the world ahead — exteroceptive. The family belongs to the sense, not to the ride or its speed." }
   - id: rb-sensors-q2
     kind: mcq
-    prompt: { ar: "أين يَعمى الليدار — أين يخفق رغم دقته؟", en: "Where is LiDAR blind — where does it fail despite its precision?" }
+    prompt: { ar: "«اقرأ الصورة»: لقطة مجمدة من خطوة المُشفِّر — بطاقة جانبية فيها عجلة نصف قطرها 0.06 م عليها 12 نقرة وسهم يدور، عدّاد نقرات يصعد في سجل صغير، وقراءتان v = 0.30 م/ث و s تنمو مع الزمن، بينما يتقدم الروبوت نحو جدار خافت في الخلفية. أي قراءة تصف البطاقة كما هي؟", en: "«Read the picture»: a frozen frame from the encoder step — a side card holding a 0.06 m wheel with 12 ticks and a spinning arrow, a tick counter climbing in a small register, two readings v = 0.30 m/s and s growing with time, while the rover advances toward a faint wall behind. Which reading describes the card as it is?" }
     options:
-      - { ar: "في الظلام الدامس تمامًا", en: "In complete pitch darkness" }
-      - { ar: "على الأسطح العاكسة كالزجاج", en: "On reflective surfaces like glass" }
-      - { ar: "عند قياس المسافات القصيرة فقط", en: "Only when measuring short distances" }
-      - { ar: "حين يدور الروبوت بسرعة", en: "Whenever the robot turns fast" }
-    correctIndex: 1
-    explanation: { ar: "الليدار ينزعج من الأسطح العاكسة كالزجاج. أما الظلام الدامس فهو عمى الكاميرا، وخطأ يراكمه الزمن هو علة المُشفِّر والـIMU.", en: "LiDAR struggles with reflective surfaces like glass. Pitch darkness is the camera's blindness, while error piling up over time is the encoder's and IMU's ailment." }
+      - { ar: "النقرات تُترجم دورانًا إلى مسافة: كل لفة ≈ 0.377 م فتنمو s بلا أن ترى العجلة الجدار — هذا إحساس داخلي", en: "Ticks translate rotation into distance: one revolution ≈ 0.377 m so s grows without the wheel ever seeing the wall — an internal sense" }
+      - { ar: "العجلة ترى الجدار فتوقف العدّ عند مسافة أمان", en: "The wheel sees the wall and stops counting at a safe distance" }
+      - { ar: "النقرات صور للحركة تُقارن بجدار مرجعي خارجي", en: "The ticks are motion images compared against an external reference wall" }
+      - { ar: "العدّاد يقيس زمن الرحلة لا مسافتها", en: "The counter measures the ride's time, not its distance" }
+    correctIndex: 0
+    explanation: { ar: "العدّاد داخلي خالص: 12 نقرة للفة واللفة 2π×0.06 ≈ 0.377 م، فينمو s من الدوران وحده دون أي قياس خارجي. العجلة لا ترى شيئًا — ولهذا ينزلق عدّها على أرض مبللة — ولا تُقارن النقرات بجدار مرجعي ولا تقيس الزمن.", en: "Purely internal: 12 ticks per revolution, one revolution 2π×0.06 ≈ 0.377 m — s grows from rotation alone with no external measurement. The wheel sees nothing (its count slides on a wet floor), and ticks are never timed nor wall-referenced." }
   - id: rb-sensors-q3
     kind: mcq
-    prompt: { ar: "لماذا تمزج كل الروبوتات الحقيقية حزمة حساسات كاملة بدل الاعتماد على حساس أفضل؟", en: "Why do all real robots fuse a whole sensor suite instead of relying on one better sensor?" }
+    prompt: { ar: "عند التوقف يقرأ الليدار 0.40 م عن الجدار والألتراسونيك 40 سم — لماذا يوصف الثاني بأنه الخشن في هذه الحزمة؟", en: "At the stop the lidar reads 0.40 m to the wall and the ultrasonic 40 cm — why is the second called the coarse one in this suite?" }
     options:
-      - { ar: "لأن الحساسات المتعددة أرخص من حساس واحد جيد", en: "Because many cheap sensors cost less than one good one" }
-      - { ar: "لأن لكل حساس عمًى في مكان يغطيه الآخر — لا يوجد حساس كامل", en: "Because each sensor is blind somewhere the others cover — no sensor is complete" }
-      - { ar: "لأن البرمجية لا تستطيع قراءة أكثر من حساس واحد", en: "Because software cannot read more than one sensor" }
-      - { ar: "لأن الروبوت يحتاج حساسًا لكل مفصل على حدة", en: "Because a robot needs one sensor per joint" }
-    correctIndex: 1
-    explanation: { ar: "الوهم الأخطر هو الحساس الكامل: الليدار والزجاج، والمُشفِّر والانحراف التراكمي، والـIMU وخطأ يراكمه الزمن. الحل ليست حساسًا أفضل بل دمج الحساسات.", en: "The most dangerous illusion is the complete sensor: LiDAR versus glass, the encoder's cumulative drift, the IMU's error piling up with time. The answer is not a better sensor but sensor fusion." }
+      - { ar: "مخروطه باتساع 20° ومداه 0.60 م فقط ويقرأ أقرب شعاع بالسنتيمتر المقرب — خشن بالتصميم لا بعطل", en: "Its cone spans 20° with a 0.60 m reach and it reads the nearest ray in rounded centimetres — coarse by design, not by fault" }
+      - { ar: "لأنه يقيس بالصوت: الصوت أبطأ من الضوء بعشرات المرات فتضيع الدقة في الطريق", en: "Because it measures with sound: sound is tens of times slower than light, so precision is lost en route" }
+      - { ar: "لأنه يقرأ أمتارًا بينما يقرأ الليدار سنتيمترات", en: "Because it reads in metres while the lidar reads in centimetres" }
+      - { ar: "لأن قراءته متوسط خمس قياسات والليدار يقيس مرة واحدة", en: "Because its reading is an average of five measurements while the lidar measures once" }
+    correctIndex: 0
+    explanation: { ar: "مخروط الألتراسونيك باتساع 20° ومدى 0.60 م يقرأ أقرب عائق بالسنتيمتر المقرب — قِصَر المدى وعَرض المخروط يجعلانه خشنًا بالتصميم لا بعطل. الصوت أبطأ من الضوء فعلًا لكن دقة الحساسة هندستها، والوحدتان متكافئتان: 0.40 م = 40 سم.", en: "A 20° cone with a 0.60 m reach reading the nearest obstacle in rounded centimetres: short reach plus a wide cone make it coarse by design, not by fault. Sound is slower than light, but the precision is geometry — and 0.40 m = 40 cm." }
   - id: rb-sensors-q4
-    kind: ordering
-    prompt: { ar: "رتّبوا حزمة الحساسات من الأعمق (إحساس الجسد بذاته) إلى الأبعد (إحساس العالم):", en: "Order the sensor suite from the innermost (the body's own sense) to the outermost (the world's sense):" }
-    items:
-      - { ar: "المُشفِّر: عدّاد نقرات على المفصل والعجلة", en: "The encoder: a tick counter on the joint and wheel" }
-      - { ar: "الـIMU: يقيس الميل والدوران والتسارع", en: "The IMU: measuring tilt, spin and acceleration" }
-      - { ar: "الكاميرا: تلتقط الصورة الأغنى في الحزمة", en: "The camera: capturing the richest image in the suite" }
-      - { ar: "الليدار: يقيس المسافة ويرسم المحيط", en: "LiDAR: measuring distance and mapping surroundings" }
-    explanation: { ar: "الدرس يسير من الداخل إلى الخارج: حواس الجسد أولًا (المُشفِّر والـIMU) ثم حواس العالم (الكاميرا والليدار) — لا تُستبدل حاسة بأخرى، لكل منها سؤالها.", en: "The lesson runs from the inside out: the body's senses first (encoder, IMU), then the world's senses (camera, LiDAR) — no sense replaces another; each owns its question." }
+    kind: mcq
+    prompt: { ar: "«اقرأ الصورة»: لقطة مجمدة من خطوة الليدار — الروبوت واقف والجدار على 0.40 م، ورسم جانبي فيه 20 نقطة مبعثرة حول خط حقيقي أفقي عند 0.40 م وخط متوسط قربه، والقراءة «المتوسط ± التشتت». أي قراءة تصف اللقطة كما هي؟", en: "«Read the picture»: a frozen frame from the lidar step — the rover stopped with the wall 0.40 m away, and a side plot of 20 dots scattered around a horizontal true line at 0.40 m with a mean line near it, the reading «mean ± spread». Which reading describes the frame as it is?" }
+    options:
+      - { ar: "القياس الواحد نصف حقيقة: النقاط توزيع تشتت حول 0.40 م والمتوسط هو التقدير الجيد — والتشتت جزء من القراءة", en: "One measurement is half a truth: the dots are a scatter around 0.40 m and the mean is the good estimate — the spread is part of the reading" }
+      - { ar: "الخط الحقيقي هو أكثر النقاط تكرارًا والنقاط البعيدة أخطاء تُحذف", en: "The true line is the most repeated dot and the far-off dots are errors to be pruned" }
+      - { ar: "التشتت دليل عطل في الليدار فيجب استبداله بحساسة أدق", en: "The scatter proves the lidar is faulty and must be swapped for a finer sensor" }
+      - { ar: "المتوسط أضل من القياس الأول لأنه يراكم الأخطاء", en: "The mean misleads more than the first reading because it accumulates errors" }
+    correctIndex: 0
+    explanation: { ar: "عشرون قياسًا حول 0.40 م بمتوسط يستقر قرب الخط الحقيقي وتشتت بضعة أعشار من السنتيمتر: التشتت جزء من القراءة لا عطل. الخط الحقيقي معروف من الهندسة لا من التصويت، ولا شيء يُحذف، والمتوسط أفضل من قياس واحد لأنه يهدّئ العشوائية.", en: "Twenty measurements around 0.40 m with a mean settling near the true line: the spread is part of the reading, not a fault. The true line is known from geometry, not by voting; nothing is pruned; the mean beats one reading by calming noise." }
   - id: rb-sensors-q5
+    kind: mcq
+    prompt: { ar: "المعلم المرمّز عند (1.85, 0.95) والروبوت يمشي على y = 0.60 بمجال رؤية 60°: لماذا يعود عدّ المعالم صفرًا قرب نهاية الرحلة؟", en: "The tagged landmark sits at (1.85, 0.95) while the rover drives along y = 0.60 with a 60° field of view: why does the landmark count return to zero near the end of the ride?" }
+    options:
+      - { ar: "تتجاوز زاوية المعلم عن محور النظر حد ±30° عندما يقترب الروبوت — فيخرج من المخروط البصري ولا يُعدّ", en: "The landmark's angle off the viewing axis passes the ±30° limit as the rover closes in — it leaves the wedge and goes uncounted" }
+      - { ar: "الكاميرا تعمى في القرب: اقتراب المعلم أكثر من اللازم يطفئها", en: "The camera goes blind up close: the landmark getting too near switches it off" }
+      - { ar: "الكاميرا تحفظ معلمًا واحدًا كحد أقصى فيستبدل بعدّاد العجلات", en: "The camera holds at most one landmark, which is then swapped for the wheel counter" }
+      - { ar: "مجال الرؤية يتقلص كلما زادت السرعة ففقدته عند 0.30 م/ث", en: "The field of view narrows as speed rises, so it lost the landmark at 0.30 m/s" }
+    correctIndex: 0
+    explanation: { ar: "من الانطلاق كان المعلم على 13.6° داخل حدود ±30°، وبعد 0.84 م من السير بلغت زاويته 30° فخرج من المخروط — عدّ المعالم يحصي «من داخل مجال الرؤية» فقط. لا عمى قرب ولا حد للمعالم ولا علاقة للسرعة بزاوية الرؤية.", en: "From the start the landmark sat 13.6° off-axis inside ±30°; after 0.84 m its angle reached 30° and it left the wedge — the count tallies «inside the field of view» only. No near blindness, no landmark cap, and speed changes no angles." }
+  - id: rb-sensors-q6
+    kind: ordering
+    prompt: { ar: "رتّبوا أحداث الرحلة كما تجري في المشهد:", en: "Order the ride's events as they unfold in the scene:" }
+    items:
+      - { ar: "عند الانطلاق: الليدار يقرأ الجدار على 1.60 م والألتراسونيك صامت خارج مداه", en: "At the start: the lidar reads the wall at 1.60 m and the ultrasonic is silent beyond its reach" }
+      - { ar: "أثناء السير: عدّاد النقرات يملأ وs تنمو 0.30 م كل ثانية والـIMU يتمايل ±8°", en: "While driving: the tick counter fills, s grows 0.30 m each second and the IMU sways ±8°" }
+      - { ar: "بعد 0.84 م من السير: المعلم يخرج من مجال الرؤية فيعود عدّ الكاميرا صفرًا", en: "After 0.84 m of driving: the landmark leaves the field of view and the camera count returns to zero" }
+      - { ar: "قرب التوقف: يدخل الجدار مدى الألتراسونيك فيقرأ 40 سم عند الفجوة 0.40 م", en: "Near the stop: the wall enters the ultrasonic's reach and it reads 40 cm at the 0.40 m gap" }
+      - { ar: "عند التوقف: عشرون قياسًا للليدار تتوزع حول الخط الحقيقي والمتوسط يستقر", en: "At the stop: twenty lidar measurements scatter around the true line and the mean settles" }
+    explanation: { ar: "التسلسل الحقيقي للرحلة: قراءة بعيدة، عدّ داخلي أثناء الحركة، خروج المعلم من المخروط بعد 0.84 م، دخول الجدار مدى الألتراسونيك عند 0.60 م، ثم التشتت عند التوقف — كل حدث يسبق الذي يليه بالهندسة نفسها.", en: "The ride's true sequence: a far reading, internal counting during motion, the landmark leaving the wedge after 0.84 m, the wall entering the ultrasonic reach at 0.60 m, then the stop's scatter — every step follows from the same geometry." }
+  - id: rb-sensors-q7
     kind: matching
     prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
     pairs:
+      - left: { ar: "Proprioceptive", en: "Proprioceptive" }
+        right: { ar: "حواس تقيس الروبوت نفسه: نقرات العجلة وزاوية الاتجاه", en: "Senses measuring the rover itself: wheel ticks and heading angle" }
+      - left: { ar: "Exteroceptive", en: "Exteroceptive" }
+        right: { ar: "حواس تقيس العالم من حول الروبوت: المسافة والصورة والمحيط", en: "Senses measuring the world around the rover: distance, image, surroundings" }
       - left: { ar: "Encoder", en: "Encoder" }
-        right: { ar: "عدّاد نقرات على المفصل أو العجلة يترجم الدوران إلى زاوية ومسافة", en: "A tick counter on the joint or wheel turning rotation into angle and distance" }
+        right: { ar: "عدّاد نقرات على العجلة: 12 نقرة للفة واللفة ≈ 0.377 م", en: "A tick counter on the wheel: 12 ticks per revolution, one revolution ≈ 0.377 m" }
       - left: { ar: "IMU", en: "IMU" }
-        right: { ar: "يقيس الاتجاه والتسارع فيعرف الروبوت ميله ودورانه", en: "Measures orientation and acceleration so the robot knows its tilt and spin" }
-      - left: { ar: "Camera", en: "Camera" }
-        right: { ar: "عين تلتقط أغنى صورة — أرقام صمّاء بلا برمجية تفسر بكسلاتها", en: "The eye capturing the richest image — mute numbers without software to interpret its pixels" }
-      - left: { ar: "LiDAR", en: "LiDAR" }
-        right: { ar: "حساس مسافة يرسل نبضات ضوئية — دقيق لكنه ينزعج من الأسطح العاكسة", en: "A distance sensor sending light pulses — precise, but it struggles with reflective surfaces" }
-      - left: { ar: "Sensor fusion", en: "Sensor fusion" }
-        right: { ar: "مزج الحزمة كاملة لأن لكل حساس عمًى يغطيه الآخر", en: "Blending a whole suite because each sensor is blind where the others cover" }
-    explanation: { ar: "كل حساس يجيب عن سؤال مختلف: كم دار المفصل؟ بأي اتجاه أميل؟ ما الذي أمامي؟ كم تبعد العقبة؟ — ولهذا لا يعوّض أحدها الآخر بل يكمله.", en: "Each sensor answers a different question: how far did the joint turn? which way am I tilted? what is in front? how far is the obstacle? — so none replaces another; each completes the rest." }
+        right: { ar: "يقرأ الاتجاه والتسارع: هنا تمايل بين −8° و+8° كل ثانية", en: "Reads orientation and acceleration: here a sway between −8° and +8° every second" }
+      - left: { ar: "Ultrasonic cone", en: "Ultrasonic cone" }
+        right: { ar: "شعاع صوتي 20° بمدى 0.60 م يقرأ أقرب عقبة بالسنتيمتر الخشن", en: "A 20° sound cone with a 0.60 m reach reading the nearest obstacle in coarse centimetres" }
+      - left: { ar: "FOV", en: "FOV" }
+        right: { ar: "زاوية ما تراه الكاميرا — 60° هنا: ما يخرج من المخروط لا يُعدّ", en: "The angle the camera sees — 60° here: whatever leaves the wedge goes uncounted" }
+    explanation: { ar: "المصطلحات الستة قصة الممر: عائلتان تقسمان الحواس، وعدّاد داخلي، وميزان اتجاه، ومخروط صوتي قصير، ومخروط بصري واسع — كل واحد يجيب عن سؤال مختلف عن الجدار نفسه.", en: "The six terms are the corridor's story: two families splitting the senses, an internal counter, a heading balance, a short sound cone, and a wide visual wedge — each answering a different question about the very same wall." }
+  - id: rb-sensors-q8
+    kind: mcq
+    prompt: { ar: "لماذا لا يكفي حساس واحد مهما بلغت دقته — حتى ليدار المدى 2.2 م؟", en: "Why is one sensor never enough, however precise — even a 2.2 m lidar?" }
+    options:
+      - { ar: "لكل حساسة عمًى يغطيه جارتها: المُشفِّر لا يرى الجدار والليدار لا يشعر بالانزلاق — والمزج هو الجواب", en: "Each sensor is blind where its neighbour covers: the encoder never sees the wall and the lidar never feels wheel slip — fusion is the answer" }
+      - { ar: "لأن الليدار يكفي وحده في الداخل وينقصه شريك في الخارج فقط", en: "Because the lidar suffices indoors and only lacks a partner outdoors" }
+      - { ar: "لأن الروبوت يحتاج نسخًا احتياطية ليحل أحدها محل الآخر عند التعطل", en: "Because the robot needs backups, one sensor stepping in when another breaks" }
+      - { ar: "لأن الحساسات المتعددة ترفع السرعة لا الدقة", en: "Because multiple sensors raise speed, not precision" }
+    correctIndex: 0
+    explanation: { ar: "الحزمة تعيش على تكامل العمى: المُشفِّر يحسب المسافة ولا يعرف أن الجدار قريب، والليدار يرى الجدار ولا يعرف أن العجلة انزلقت، والـIMU يقرأ الميل ولا يرى شيئًا. الاحتياط فائدة ثانوية — الفكرة أن كل حساسة تخطئ بطريقة مختلفة فيصحّح بعضها بعضًا.", en: "Complementary blindness: the encoder computes distance, never knowing the wall is near; the lidar sees the wall, never feeling a slip; the IMU reads tilt, seeing nothing. Each errs differently — they correct one another." }

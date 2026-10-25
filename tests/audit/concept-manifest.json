@@ -258,7 +258,7 @@
       "titleEn": "The Sensor Suite",
       "minutes": 7,
       "difficulty": 2,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 28
     },
     {
       "id": "rb-pid",

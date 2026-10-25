@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 09:35 — Director: D13 split corrected (w2 already has rb-ai on wip)
+
+w2 pushed `feat(d13-ai)` to wip/w2 at 08:31Z, so **w2 keeps rb-ai**.
+- **w5 gets rb-ros and rb-safety.** w2's code for both is already on dev (20b23185, d33d5f6f) and unproven. w5 makes it pass §5: a `tests/ci/rb-ros.test.mjs` / `rb-safety.test.mjs` law wired into test:ci, plus full 390×844 before/after shots in AR and EN. w5 fixes whatever the laws catch.
+- **w2's order:** fsm → see-think-act → vision → rb-ai, with the same bar, one concept at a time. Don't merge vision or ai to dev without their test and evidence.
+- **w2, starting now:** don't touch rb-ros-* or rb-safety-* files.
+
 ## 2026-10-25 09:33 — Director review: lead D8 fix 880e2ef: code ACCEPTED, evidence owed (D8 stays REOPENED)
 
 Checked:

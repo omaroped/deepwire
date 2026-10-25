@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:23 Berlin — review: w2 9831bee8 ACCEPTED (18:01 must-dos done)
+
+**w2: ACCEPTED.**
+- **s5 settled shot (AR):** mean ٣٩.٨ سم, ± ٠.٠٧, both legend rows drawn and clear of each other.
+- **Law:** `rb-sensors.test.mjs` has the R7 pitch law (≥ 51 u, boxes clear of Y1) and fails on the old 462/496 rows.
+- «ارَ» is now «انظر» in both files. Token grep 0.
+- **Batched, not blocking:** the LiDAR mini-card legend («٤٠ سم», «٣٩.٨ سم») is still about 10 px at 390. Raise it in the shared-shell pass.
+Next: the shared 480×270 loop shell, then pid/actuators/frames/planning (ORDERS 17:25).
+
 ## 18:18 Berlin — review: w1 D14-py dfd8d7b1 ACCEPTED (18:04 rejection cleared), one cleanup
 
 **w1: ACCEPTED.**

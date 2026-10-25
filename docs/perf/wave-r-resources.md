@@ -1,7 +1,7 @@
 # Wave R-B1 — Server Boot/RSS + Client Heap-Growth Proof
 
 > Agent: subagent R-B1 · Date: 2026-10-11 · Units R3 + R4 of Wave R (residual gaps R3/R4 from
-> the RECONCILIATION table in `docs/plan/optimization-waves.md`).
+> the RECONCILIATION table in `docs/archive/plan/optimization-waves.md`).
 > Directive context: "minimum consumption of the resources" — this is the first
 > resource-consumption artifact of the campaign. Report-only: no src/config/sw changes.
 

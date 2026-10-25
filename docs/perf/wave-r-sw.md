@@ -2,7 +2,7 @@
 
 > Scope: `public/sw.js` (v3, restored) cache policy vs the "minimum resources" directive.
 > READ-ONLY audit: no code touched; patch proposals below are proposals only.
-> Agent: subagent R-B2 · Date: 2026-10-11 · Refs: reconciliation R5 row, `docs/plan/optimization-waves.md`.
+> Agent: subagent R-B2 · Date: 2026-10-11 · Refs: reconciliation R5 row, `docs/archive/plan/optimization-waves.md`.
 
 ## 1. File facts
 

@@ -8,10 +8,10 @@
 ## ⚡ RECONCILIATION (2026-10-11, post-rebase onto ba70b83)
 
 A **parallel session executed the full campaign on origin/main** before this plan's dispatch:
-`docs/plan/OPTIMIZATION-10-WAVES.md` (opt-w1..opt-final, commits 1c4f4f2..ba7c2ac) + the
+`docs/archive/plan/OPTIMIZATION-10-WAVES.md` (opt-w1..opt-final, commits 1c4f4f2..ba7c2ac) + the
 delta series w1-restore..w4-offline (e774bd3..ba70b83), ending in a "deploy-ready certified"
 worklog entry. This document's §0/§wave tables were drafted against the pre-merge tree — the
-campaign's canonical audit map is `docs/plan/OPTIMIZATION-10-WAVES.md`; both plans are kept
+campaign's canonical audit map is `docs/archive/plan/OPTIMIZATION-10-WAVES.md`; both plans are kept
 as history.
 
 **Verified campaign results (origin/main):** initial JS 789.6 → **180.5 KB gz** (budgets ratchet

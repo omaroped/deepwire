@@ -5,7 +5,7 @@ import "../globals.css";
 import { SwRegister } from "@/components/platform/sw-register";
 import { DiagnosticsCapture } from "@/components/platform/diagnostics-capture";
 import { TermsBanner, TERMS_VERSION, TERMS_HASH } from "@/components/platform/terms-banner";
-import { Analytics } from "@vercel/analytics/react";
+import { Analytics } from "@vercel/analytics/next"; /* P2 must-fix (ORDERS 14:51): App Router entry — route changes are tracked; `track` stays on /react */
 import { PauseProvider } from "@/components/platform/pause-control";
 import { getCatalog } from "@/lib/i18n/catalog/server";
 import { CatalogProvider } from "@/components/platform/catalog-provider";

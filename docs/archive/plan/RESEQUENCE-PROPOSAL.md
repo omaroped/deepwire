@@ -2,7 +2,7 @@
 
 > ## 🤝 NEEDS-OMAR — the whole doc is a proposal; **approval is the done-when** (Q10.1)
 > Nothing below executes until Omar approves or amends the order. On approval: transcribe the
-> order into `docs/plan/OPTIMIZATION-10-WAVES.md` as Wave 11+ rows (or a successor board), flip
+> order into `docs/archive/plan/OPTIMIZATION-10-WAVES.md` as Wave 11+ rows (or a successor board), flip
 > Q10.1 `NEEDS-OMAR → DONE`, and un-freeze only what the approved order names.
 > Date: 2026-10-04 · Written by the optimization campaign (Wave 10, process closure).
 

@@ -15,7 +15,7 @@ it must first be re-ingested into its derived home and this table updated.
 
 | raw file (in `upload/`, on disk only) | type | content lives now |
 |---|---|---|
-| `DEEPWIRE-AGENT-PROMPT.md` | prompt / constitution source | distilled into `docs/plan/DEEPWIRE-1000.md` + `docs/plan/PROGRESS.md` ledger; stable rules live in `src/content/ledger-snapshot.ts` (pointer text only — see `public/ledger/LAWS.md`) |
+| `DEEPWIRE-AGENT-PROMPT.md` | prompt / constitution source | distilled into `docs/archive/plan/DEEPWIRE-1000.md` + `docs/plan/PROGRESS.md` ledger; stable rules live in `src/content/ledger-snapshot.ts` (pointer text only — see `public/ledger/LAWS.md`) |
 | `DEEPWIRE-ARABIC-PLATFORM-PLAN.md` | plan source | same distillation target as above (`docs/plan/*`); referenced by name only in `ledger-snapshot.ts` |
 | `DEEPWIRE-MASTER-PLAN.md` | plan source | same distillation target as above (`docs/plan/*`) |
 | `Pasted Content_1789808910085.txt` | pasted transcript | superseded content ingested during the drones-course build (Q7.4 / opt-w8); see `courses/drones/course.yaml` |

@@ -405,9 +405,14 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
               accentVar={accentVar}
               bestScore={best}
               onAttempt={(passed, score) => {
+                /* P2/N2 firstTry (ORDERS 14:51 must-fix): read the attempt
+                   count BEFORE recordQuizAttempt writes — after the write
+                   every submit would look like a retake and N2 (first-try
+                   pass rate) could never be computed. */
+                const firstTry = (useAnalyticsStore.getState().quizAttempts[conceptId] ?? 0) === 0;
                 recordQuizAttempt(conceptId, passed);
-                /* P2/N2: first-try pass rate needs the score; a 0..1 number only */
-                track("quiz_submit", { conceptId, score });
+                /* P2/N2: first-try pass rate needs the score + the first-try flag; no personal data */
+                track("quiz_submit", { conceptId, score, firstTry });
               }}
               onPass={() => {
                 markSeen(conceptId);

@@ -8,7 +8,7 @@ the plan file (late-tick debt from the W0 sessions). One-off reconciliation.
 import re
 import sys
 
-PLAN = "/home/z/my-project/docs/plan/DEEPWIRE-1000.md"
+PLAN = "/home/z/my-project/docs/archive/plan/DEEPWIRE-1000.md"
 
 # VERIFIED in PROGRESS.md but unticked in the plan as of 2026-09-20.
 LATE = [

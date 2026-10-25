@@ -82,7 +82,7 @@ Severity scale: **P0** = learners see it now / blocks scale · **P1** = serious 
 | Commit mix | 268 commits in 4 days; 250 by the agent. After baseline: 214/267 touch no `src/` or `public/` file; only 22 touch any scene |
 | Churn | After baseline: `src` 9.1k lines changed vs tests 20.7k, docs/Markdown 15.3k, scripts 10.8k, other 10.2k |
 | Documentation mass | 282 files in `docs/`; ~320k words of Markdown; `worklog.md` 157 KB; `docs/legal/` (8 drafts), `docs/ops/` (21 runbooks incl. incident-comms drill, key rotation, HSTS ladder, minors-era checklist) |
-| Plan ordering | `docs/plan/DEEPWIRE-1000.md`: W0–W2 (286 steps) are release, quality and platform ops; W3 motion starts S287; **W5 Arabic/RTL starts S479**; the agent is around S305 |
+| Plan ordering | `docs/archive/plan/DEEPWIRE-1000.md`: W0–W2 (286 steps) are release, quality and platform ops; W3 motion starts S287; **W5 Arabic/RTL starts S479**; the agent is around S305 |
 | Gate weight | `gates:fast` chains ~25 commands incl. regeneration + `git diff --exit-code`; pre-push runs more |
 | Commit messages | Long, literary subjects ("the law's report side", "the mandatory first-false-alarm ritual") — hard to scan, hard to revert by intent |
 

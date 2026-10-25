@@ -7,7 +7,7 @@
 
 ## How to run this plan
 
-1. **This Q-track takes priority over `docs/plan/DEEPWIRE-1000.md`.** Finish Q-phases in order; you may interleave tasks inside a phase if they touch disjoint files. The 1,000-step plan resumes only as re-sequenced in Q10.
+1. **This Q-track takes priority over `docs/archive/plan/DEEPWIRE-1000.md`.** Finish Q-phases in order; you may interleave tasks inside a phase if they touch disjoint files. The 1,000-step plan resumes only as re-sequenced in Q10.
 2. **One task = one branch/PR (or one commit on main if solo) = one evidence entry.** Commit subject: `Q3.4: SceneText primitive with per-string direction` (short, plain, ≤ 72 chars; details in the body).
 3. **Evidence = screenshots + commands.** Every task that changes pixels attaches a contact sheet: **AR + EN × 390 px + 1440 px** (and terminal theme for color work). Store under `docs/evidence/Q<id>/` (PNG, max 1600 px wide, compressed), and link it in `docs/plan/Q-PROGRESS.md`.
 4. **Visual Inspection Division of Labor:** If the implementation agent lacks multimodal vision capabilities to inspect screenshots directly, it must generate the contact sheets into `docs/evidence/Q<id>/`, push them, and request visual inspection from Antigravity IDE (the inspection agent). The inspection agent will analyze the rendered images at 390px and 1440px across AR/EN, document any visual defects or overlaps, and push the inspection report to GitHub for the implementation agent to fix.

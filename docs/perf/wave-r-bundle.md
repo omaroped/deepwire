@@ -2,7 +2,7 @@
 
 > Agent: sub-agent R-A · Date: 2026-10-11 · Next.js 16.1.3 (Turbopack) · standalone output
 > Scope: residual units R1 (optimizer flags) + R2 (LazyMotion decision) from
-> `docs/plan/optimization-waves.md` RECONCILIATION. No app-code changes; `next.config.ts` only.
+> `docs/archive/plan/optimization-waves.md` RECONCILIATION. No app-code changes; `next.config.ts` only.
 
 ## 1. Flags applied (R1)
 

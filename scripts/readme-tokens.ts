@@ -45,7 +45,12 @@ for (const [key, value] of Object.entries(FIGURES)) {
     process.exit(2);
   }
   const shown = key === "goldensFmt" ? value.toLocaleString("en-US") : String(value);
-  const re = new RegExp(`(<!--COUNT:${key}-->)([\\s\\S]*?)(<!--/COUNT-->)`);
+  /* P3 (ORDERS 14:30): GLOBAL replace — the table duplicates the headline
+     spans (same figure twice on the page); the previous first-occurrence
+     rewrite left the second copies hand-frozen at the retired 62-concept
+     era (62/301 drifted while the producer said 45/218). Every span
+     interior is producer-driven now. */
+  const re = new RegExp(`(<!--COUNT:${key}-->)([\\s\\S]*?)(<!--/COUNT-->)`, "g");
   if (!re.test(text)) {
     console.error(`✗ readme-tokens: span <!--COUNT:${key}-->…<!--/COUNT--> missing from README.md — restore the token (hand-typed numbers are forbidden, F38/ADR-0002)`);
     process.exit(1);

@@ -134,3 +134,12 @@ py-operators-loop-en-390-end.png — both results rested — matches: yes
 
 py-files-loop-ar-390-mid.png (after the code-LTR sweep) — THE BIDI DEFECT IS GONE: the program card now reads in true Python order — `with open("data.txt") as f:` / `f.write("السطر الأول")` / `print(f.read())` — the call precedes its Arabic string literal (LTR-isolated run, the Arabic as an rtl island), the cursor still rides its clear rail above the written line — matches: yes
 py-loops-loop-en-390-mid.png (after the output-row fix) — "output:" sits clear of the first value تمر with ≥ 8 u to spare, the accumulated values تسلسل along the row, and the item readout `item = "حليب"` renders LTR-isolated (code order, the Arabic value inside) — matches: yes
+
+---
+
+# VIEWED — the render-truth probes (ORDERS 18:04, opened one by one)
+
+py-files-codeorder-ar-390.png (t=8, the probe's own shot) — the program card reads in true Python order: `with open("data.txt") as f:` / `f.write("السطر الأول")` / `print(f.read())` — the call precedes its Arabic literal, the cursor rides its rail above the line; the probe measured all 5 data-dw-code nodes reading LTR (first char x ≤ last char x) — matches: yes
+py-loops-codeorder-en-390.png (t=8) — `item = "قيمة"` renders LTR-isolated (item leftmost), "output:" clear of the first value تمر; the probe measured 6 nodes LTR and NO label/value box intersection — matches: yes
+py-files-codeorder-en-390.png — same card in EN, all 5 nodes LTR — matches: yes
+py-loops-codeorder-ar-390.png — same console in AR, 6 nodes LTR, no collision — matches: yes

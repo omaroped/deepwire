@@ -1,0 +1,28 @@
+{
+ "base": "http://localhost:3100",
+ "checked": 4,
+ "codeorderViolations": [],
+ "labelCollisions": [],
+ "shots": [
+  {
+   "name": "py-files-codeorder-ar-390.png",
+   "ok": true,
+   "kb": 61
+  },
+  {
+   "name": "py-files-codeorder-en-390.png",
+   "ok": true,
+   "kb": 53
+  },
+  {
+   "name": "py-loops-codeorder-ar-390.png",
+   "ok": true,
+   "kb": 59
+  },
+  {
+   "name": "py-loops-codeorder-en-390.png",
+   "ok": true,
+   "kb": 51
+  }
+ ]
+}

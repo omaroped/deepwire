@@ -250,20 +250,42 @@ function pageChecks(rootSelector) {
       stageclip.push({ kind: "stageclip", text: txt(el).slice(0, 30), out: Number(worst.toFixed(1)) });
   }
 
-  return { scope: rootSelector, clips, overlaps, occlusions, chrome, textsize: textsize, bidi, stageclip };
+  /* ORDERS 18:04 — CODE-ORDER probe: a node under the data-dw-code
+     contract must READ left-to-right — the first character's on-screen
+     x must not sit right of the last character's. This is the RENDER
+     truth (getStartPositionOfChar), not the source attribute: a
+     direction:rtl leak or an isolate that never reached the text shows
+     up here exactly as the learner sees it. */
+  const codeorder = [];
+  for (const el of root.querySelectorAll("svg text[data-dw-code]")) {
+    const t = txt(el);
+    if (!t) continue;
+    if (effOpacity(el) < 0.35) continue;
+    try {
+      const first = el.getStartPositionOfChar(0).x;
+      const last = el.getStartPositionOfChar(Math.max(0, t.length - 1)).x;
+      if (first > last + 1)
+        codeorder.push({ kind: "codeorder", text: t.slice(0, 30), first: Number(first.toFixed(1)), last: Number(last.toFixed(1)) });
+    } catch {
+      /* a detached/empty node — the bidi/textsize checks govern it */
+    }
+  }
+
+  return { scope: rootSelector, clips, overlaps, occlusions, chrome, textsize: textsize, bidi, stageclip, codeorder };
 }
 
 /* ORDERS 12:12/12:24 — `checked` proves the full config coverage;
    the URLs are the app's [locale] routes — the retired root-URL +
    localStorage approach rendered AR on the EN visits (false
    evidence; the EN runs now verify bidi 0). */
-const TOTALS = { clip: 0, overlap: 0, occlusion: 0, chrome: 0, textsize: 0, bidi: 0, stageclip: 0 };
+const TOTALS = { clip: 0, overlap: 0, occlusion: 0, chrome: 0, textsize: 0, bidi: 0, stageclip: 0, codeorder: 0 };
 function tally(page) {
   if (CHECKS.includes("clip")) TOTALS.clip += page.clips.length;
   if (CHECKS.includes("overlap")) TOTALS.overlap += page.overlaps.length;
   if (CHECKS.includes("occlusion")) TOTALS.occlusion += page.occlusions.length;
   if (CHECKS.includes("chrome")) TOTALS.chrome += page.chrome.length;
   if (CHECKS.includes("textsize")) TOTALS.textsize += page.textsize.length;
+  if (CHECKS.includes("codeorder")) TOTALS.codeorder += (page.codeorder ?? []).length;
   if (CHECKS.includes("bidi")) TOTALS.bidi += page.bidi.length;
   if (CHECKS.includes("stageclip")) TOTALS.stageclip += (page.stageclip ?? []).length;
 }

@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 11:17 — D13 ownership (final)
+- w2 owns **fsm, sta and vision** (its modules have landed) and works only on their 390 redos.
+- **w5 owns rb-ai only.** Update the claim, use the rb-ros bar, and do not touch fsm, sta or vision files.
+
 ## 2026-10-25 11:16 — w2 rb-vision c8bad8c6/adcf04c8: 390 REJECTED · WRONG AUTHOR · L8
 - **Wrong author.** Both commits are authored `Z User <z@container>`. Vercel Hobby blocks deploys from that author (CLAUDE.md §1). **w2: run `git config user.name "Omar"; git config user.email "omaroped1@gmail.com"` in your clone NOW.** Do not rewrite the pushed history; every commit from now on must carry the Omar author.
 - vision laws: the Sobel-derived detectBox with integer cells is good (rb-vision passes and is wired, the token grep is clean).

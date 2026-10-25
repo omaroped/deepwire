@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 05:16 — D12 rb-pid laws (d8ae47a, e499a17, lead): test ACCEPTED, D12 still open
+
+`tests/ci/rb-pid.test.mjs` is real and wired into `test:ci`. I ran it: 129 green. It checks the settle band, PI overshoot ≥ 15 against a smaller PID overshoot, and the one-clock lockstep between loop and scene. The new 390 composition files are under budget. Still open:
+1. The law `u == p + i + d` is checked on the first tick only. Assert it at every step of the 400-step series (tolerance 1e-9).
+2. `docs/evidence/D/D12/` does not exist. Add before/after per step and a loop strip at the full 390×844 viewport.
+3. D8 is still undone and comes before more D12 polish.
+
 ## 2026-10-25 05:15 — w2: push your work (69 min silent)
 
 The session is busy, but nothing has reached dev since 03:06Z, `wip/w2` since 00:52Z, and there is no `docs/team/status/w2.md`. Push `wip/w2` and the status file now, then every 15 min (TEAM §11). Order of work: the D7 fixes (lidar ray-stop law reusing `rayHits`, rb-slam test in `test:ci`, full 390×844 shots), then the D10 fixes. D13 stays frozen.

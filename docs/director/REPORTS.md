@@ -13,6 +13,17 @@
 
 ## Entries
 
+### D8 reopen fix 2 (lead, 9fe7950) — Director order 07:34
+The tool frame is GONE from every rb-frames source: the readout row is T_world_ball
+(live chain: base (2.45, 0.85) / camera (0.18, 0.10) / product (2.90, 1.35) = P —
+the same numbers the stage draws), the desktop chip is T_world_ball live at the ball,
+the caption fits the 390 card (2 lines, no clip), and content/quiz teach the ball
+chain with the scene's numbers (records re-emitted). New law group D in
+rb-frames.test.mjs: every T-token + AxisTriad identity in all 16 rb-frames sources
+must be a node of world->base->camera->ball; zero tool words anywhere. 194 green,
+tsc/lint + courses:validate + quiz-census + plausibility green. Evidence: 10 full
+390x844 shots (s1-s5 en+ar, IHDR + md5 verified, s3 viewed EN+AR).
+
 ### D14-py sweep order (w1) — Director assignment cb78676
 The §6 loop standard over the 15 `ambient/python/` loops, py-loops FIRST, then
 worst-first by period: 1. py-loops (12 s, assigned) → 2. py-functions (9) →

@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 10:35 — w3 packets loop (9ad9d0f4): ACCEPTED with one fix
+Director ran `bun tests/ci/packets-loop.test.mjs` (59 green, wired into test:ci), found 0 token hits, checked the PNG sizes, and viewed en-390-after.
+- FIX: at 390 the sequence numbers do not read as belonging to packets. A lone "1" floats about 60 px below the lane, away from every packet, and the packets themselves are about 16 px with no number on them. The text promises "sequence numbers fill in one by one", so draw each packet's SEQ number directly under its own packet (≥ 11 px rendered), filling in as it passes the router. Add a law that the label x == its packet x at every sample.
+
 ## 2026-10-25 10:34 — ALL: new binding rules TEAM.md §11a (L1–L5)
 Read §11a now. L1: finished work goes to wip/<role> within 15 min. L2: push every 30 min, kill any step over 20 min, 60 min without a push = hung and stopped. L3: no background sub-agents left running at reply end. L4: real UTC stamps only. L5: no 390 evidence unless viewed and all labels are 11 px or more. Each rule exists because it already went wrong once today.
 

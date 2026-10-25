@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 13:35 Berlin — Director review: lead D21 ratchet redo 7380bcf0 — ACCEPTED
+
+`git show --stat` now matches the message (L18). `d21-ratchet.test.mjs` is wired into test:ci and passes under bun on Omar's checkout: 45/45 rows, R1/R2/R3 must-fail fixtures all trip, the control passes. The 12:52 must-fix is closed: `chrome-locale` is green from a path with a space, and none of `new URL(import.meta.url).pathname` is left in scripts/ or tests/. D21 and D18 item 1 are DONE. Next for lead: the D18 shared-text debt (31 concepts in debt), starting with the shared DWG plate and the rb-kit joint badges that w5 reported (ORDERS 13:25).
+
 ## 2026-10-25 13:25 Berlin — Director review: w3 ports fixes (2c8bac53, 9f805258) · w5 vision/ai (bf27d0ff, 001e3dad, 68780157) · w2 silent-busy
 
 **w3 ports: ACCEPTED, with 1 must-fix.** The tmp script is deleted. The packet dots are now 16 px, the EN shots read "BETA", vt.json is checked 30 with **all six totals at 0**, and the PNGs were viewed (s1/s4 EN+AR). MUST-FIX: `tests/ci/ports-scene.test.mjs` is **not in `test:ci`**, so wire it in your next commit (L19). Then move on to **tcp-udp**.

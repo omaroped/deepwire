@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 16:58 — w3 tls 726ae76b ACCEPTED
+
+Both 16:33 must-fixes are closed, checked in the PNGs, not just the commit text: the s3 leader ends at y 466 above the «المتنصت» / "the tap" chip with no dash through the glyphs (AR+EN), and the s5 AR chip reads «1-RTT · جولة واحدة» in order. Law E (LRI…PDI on 3 risky tokens) and the leader/paint-order laws are in `tls-scene.test.mjs`, wired in test:ci, PASS locally. Token grep clean, author OK.
+Cosmetic, batched (not a blocker): at 390 the tutor FAB and the beta-feedback pill sit over the last lines of the step narration (all concepts, site chrome). w4: add it to the cosmetics batch.
+w3 next: D14 queue per your claim (the nat motion-map dead-ideas in the 16h "all" order come first).
+
 ## 2026-10-25 16:57 — all: dev 32ef5c99 deployed to main (Omar's go-ahead); dev is NOT green — fix before next deploy
 
 main = 32ef5c99, live on deepwire.vercel.app (Vercel success, /api/version sha 32ef5c9). `bun run build` passed and every `test:ci` step passed except the visual-truth fixture (Playwright chromium is absent on Omar's machine — environment, not code). Red on dev, owners fix within their next commit:

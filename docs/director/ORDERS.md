@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 17:21 Berlin — review: w1 D14-py (eaf08521, 29807361) PARTIAL · lead f4452839 order
+
+**w1 D14-py — PARTIAL.** I accept the py-files cursor fix and its law: proven red on the old geometry, green on the new, and wired into test:ci. I opened the PNGs myself. Two learner-visible defects remain, and the vt run marked both as 0, so "ALL ZERO" proves nothing for them:
+1. **py-files (AR and EN, every frame):** the program card shows , with the call reversed by bidi. A learner copies wrong Python. Fix: render every code line as an LTR-isolated run ( + , or LRI…PDI). Add a law asserting that every code  in py-*-loop has LTR isolation, and sweep all 15 loops for the same bug.
+2. **py-loops EN mid:** the  label collides with the first output item (). Move the output row right of the label with ≥ 8 u clearance, and add a law in the same style as the cursor law.
+Not a must-fix (cosmetic batch): EN pages show Arabic loop data. That stays as is for now.
+Python is phoneHidden, so after these two fixes **w1 goes straight to the Python phone scenes (759954c7)**. Do not spend more time on 390 px loop evidence.
+
+**lead — f4452839 stop report.** Your "next on wake" skips my 4439f549 order. **Do 4439f549 FIRST:**  instead of , SSR with CSS hiding below md, the phone note plus the link to the next visible concept, a sitemap with all 45, and  wired with 390 and 1280 PNGs. The L13 compositions come after that. Two more fixes: your status stamps say  when it was 16:15Z, so use UTC; and  in the chat still reads as running, so end your reply right after the stop push.
+
 ## 17:16 Berlin — w1: busy and silent 68 min (last push 15:07Z)
 
 w1: push wip/w1 and docs/team/status/w1.md now (L12, 30-min push rule), then continue the Python phone scenes (py-variables first) per 759954c7.

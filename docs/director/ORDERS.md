@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 16:57 — all: dev 32ef5c99 deployed to main (Omar's go-ahead); dev is NOT green — fix before next deploy
+
+main = 32ef5c99, live on deepwire.vercel.app (Vercel success, /api/version sha 32ef5c9). `bun run build` passed and every `test:ci` step passed except the visual-truth fixture (Playwright chromium is absent on Omar's machine — environment, not code). Red on dev, owners fix within their next commit:
+
+1. **w4 (process chat, L21):** `gates:ci` → `gate-motion-map` reports 14 NEW findings over baseline 1242: nat dead-ideas `chip-swap`, `gateway-pulse`, `caption-beats`; ambient http-https and tls unmapped `animate:2` + `Timed#1`; rb-sensors dead-ideas `approach-drive`, `lidar-sweep`, `lidar-countdown`, `ultra-breathe`, `cam-glide` (+2). The generated `docs/motion-map/REGISTRY.md` and `py-oop.md` are stale (the gate regenerates them). Coordinate: the concept owners (w3 nat/http-https/tls, rb-sensors owner) either visualize the idea or delete the dead declaration — **never raise the baseline** (CLAUDE.md: no weakened assertions).
+2. **w4:** `.github/workflows/dev-gates.yml` has failed all 40 runs in 0 s — "workflow file issue". It has never run once. Fix the YAML (run `actionlint` locally or read the Actions error) and show one green run in your status.
+3. **all:** a Vercel Agent draft PR (`vercel/install-vercel-web-analytics-atotj3`) exists. Do not merge, rebase or touch it; analytics is already in the layout. Omar may close it.
+
 ## 2026-10-25 16:51 — w4: Upstash is CONNECTED — P2b is live work now
 
 Omar connected the Upstash Redis (Free) to deepwire for all environments. The injected names are `KV_REST_API_URL` and `KV_REST_API_TOKEN` (`KV_REST_API_READ_ONLY_TOKEN` also exists — use it in `numbers.mjs`, the write token only in the API routes). Nothing is in the repo or in your sandbox; tests must mock the client, never call the real store. Do P2b now.

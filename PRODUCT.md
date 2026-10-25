@@ -43,6 +43,11 @@ hours. **Fixing that is task P2 below, and it comes before any new concept.**
 
 ## 4. Validation plan
 
+> **2026-10-25, Omar:** no hand-picked learners — Omar will not recruit the
+> 10 people in week 1. Until a channel is chosen, the numbers come only from
+> people who find the live site on their own (Vercel page views + the Upstash
+> N1–N3 store). The week 1–4 steps below are paused, not deleted.
+
 1. **Week 1:** Omar sends the link to 10 real people from the target group
    (classmates, a Telegram/WhatsApp study group). Each does one concept on
    their phone. We read every feedback message.
@@ -84,4 +89,4 @@ them.
   env `KV_REST_API_URL` / `KV_REST_API_TOKEN`, all environments).
 - A Vercel Agent auto-install change may appear on GitHub; do not merge it
   (the analytics code is already on dev).
-- The first 10 learners: who and by when.
+- ~~The first 10 learners~~ — declined by Omar 2026-10-25 (see §4).

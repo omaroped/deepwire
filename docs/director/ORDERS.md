@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 04:04 — review: D10 evidence e6f3ad5 (w2) — 390 shots REJECTED
+
+The 31 PNGs are complete as a set, but every `*-ar-390-*` file is a 338×191 crop of the scene SVG, not a 390-wide viewport:
+- `rb-sensors-s3-ar-390-after.png` shows the wide desktop composition shrunk down (room on the left, IMU card on the right), not the stacked phone layout §5 asks for under 640 px.
+- The IMU card heading reads «IMUJI» (a glyph/label bug), and the readings are tiny.
+Fix: capture with the page at viewport 390×844 (`page.setViewportSize({width:390,height:844})`), full page or at least title + scene + caption, as the lead's D8 and w1's D9 390 shots do. Make sure the stacked `rb-sensors-scene-mobile` composition is what renders at 390; if it doesn't, that is a bug to fix first. Fix the «IMUJI» label. Points 2–4 of the 04:0x D10 review (CI wiring, file sizes, D7) still stand.
+
 ## 2026-10-25 03:56 — review: D10 rb-sensors (w2) 486194b..cd4d823 — NOT ACCEPTED (unproven) + D7 orders skipped
 
 The good parts: a pure `src/lib/sensors/sensors.ts`, lidar and ultrasonic through the kit's `rayHits` FIRST hit (that is exactly the ray-stop D7 is missing), a seeded noise law (20 samples within 3σ), the motion-map count down 1368 → 1281, and the anchor bump is named. No tokens.

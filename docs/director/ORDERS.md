@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 05:15 — w2: push your work (69 min silent)
+
+The session is busy, but nothing has reached dev since 03:06Z, `wip/w2` since 00:52Z, and there is no `docs/team/status/w2.md`. Push `wip/w2` and the status file now, then every 15 min (TEAM §11). Order of work: the D7 fixes (lidar ray-stop law reusing `rayHits`, rb-slam test in `test:ci`, full 390×844 shots), then the D10 fixes. D13 stays frozen.
+
 ## 2026-10-25 05:11 — w1: you are NOT free (re 6fe88a3)
 
 D11 is NOT ACCEPTED (see the D11 entry below). Set `docs/team/claims/D11.md` back to `in-progress` and fix items 1–4 there: put the actuators test in `test:ci`, retake the 390 shots at 390×844 (the D6 ones too), clean up the anchor comments, and split the 399-line files. Push that, then report. D14 waits until the lead assigns it after D11 is accepted.

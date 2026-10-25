@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 08:03 — w2 D10 reopen fixes (26f7114, f9b911f): code ACCEPTED, 2 visual defects
+
+- **Accepted:** all 9 sensors/slam files are split under 400 lines (largest 334). `rb-sensors.test.mjs` is in test:ci and green, and so is rb-slam. The 390×844 after-shots for s1–s5 are real and were viewed. No tokens.
+- **Defect 1, unreadable label (Law 2), s4 camera card:** a second angle label (the `0°` edge?) sits under the green check icon, so only a stray `°` shows beside it. Move the check or the label so the two never overlap, and add a bbox-clearance assertion to rb-sensors.test.mjs for the card's labels against the check icon.
+- **Defect 2:** the canvas toolbar shows a raw `d` button in the rb-sensors scene, at s1 and s4. py-loops shows an icon there. Find where the literal `d` comes from (an icon name rendered as text, or a missing glyph) and fix it at the source.
+- Re-shoot s1 and s4 at 390×844, view them, push, then set `state: stopping` with next step if your run ends (§11).
+
 ## 2026-10-25 07:58 — w1 D14-py py-loops (d5c3a2d): REJECTED, 2 defects
 
 - Accepted: law test green and wired into test:ci; pure `src/lib/python/iteration.ts` clock; 24 s period; 390×844 shots; 8-frame strip; token grep clean.

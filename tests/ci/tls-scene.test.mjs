@@ -44,7 +44,7 @@ sizes.forEach((s, i) => ok(`text ${i} is ${s} u ≥ 34 u (≥ 12.3 px rendered a
 for (const key of ["clientHello", "serverHello", "certificate", "chosenSuite", "finishedMsg", "integritySeal", "oneRtt", "padlockHttps"]) {
   ok(`the label key ${key} is rendered by the mobile composition`, STEPS.includes(`L.${key}`));
 }
-strictEq("the trust-store band holds the root card", /trustStore[\s\S]{0,200}certCard\(444/.test(STEPS), true);
+strictEq("the trust-store band holds the root chip inside it", /trustStore[\s\S]{0,220}Chip x=\{740\} y=\{502\} label=\{L\.rootCert\}/.test(STEPS), true);
 
 /* L14 hygiene: no placeholder strings, no Arabic literals */
 ok("no ????-class placeholder rendered", !STEPS.includes('"????"') && !STEPS.includes(">????<"));

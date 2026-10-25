@@ -96,22 +96,26 @@ export function MStepCert({ labels: L }: { labels: TlsLabels }) {
         {/* ServerHello + Certificate ride right → left */}
         <line x1={820} y1={96} x2={140} y2={96} stroke={GREEN} strokeWidth={3.2} />
         <path d="M 158 86 L 140 96 L 158 106" fill="none" stroke={GREEN} strokeWidth={3.2} strokeLinecap="round" />
-        <Chip x={330} y={70} label={L.serverHello} color={GREEN} fontSize={38} h={64} w={380} />
-        <Chip x={700} y={70} label={L.certificate} color={VIOLET} fontSize={38} h={64} w={280} />
-        <Chip x={480} y={150} label={L.chosenSuite} color={GREEN} fontSize={40} h={66} w={620} />
+        <Chip x={330} y={62} label={L.serverHello} color={GREEN} fontSize={38} h={64} w={380} />
+        <Chip x={700} y={62} label={L.certificate} color={VIOLET} fontSize={38} h={64} w={280} />
+        {/* ORDERS 15:10 fix 2: the chosen suite has its OWN row, clear of
+            the ServerHello pill and its connector */}
+        <Chip x={480} y={172} label={L.chosenSuite} color={GREEN} fontSize={38} h={66} w={700} />
         {/* the chain of trust — site ← intermediate ← root in the store */}
-        <Lbl x={480} y={218} size={40} weight={700} fill="var(--ink)">
+        <Lbl x={480} y={286} size={40} weight={700} fill="var(--ink)">
           {L.chainTitle}
         </Lbl>
-        {certCard(244, L.siteCert, VIOLET)}
-        <path d="M 480 308 L 480 318" stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="5 5" />
-        {certCard(318, L.intermediateCert, AMBER)}
-        <path d="M 480 434 L 480 458" stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="5 5" />
-        <rect x={80} y={398} width={800} height={126} rx={14} fill="var(--accent-tint)" stroke={ACC} strokeWidth={2.2} strokeDasharray="8 6" />
-        <Lbl x={120} y={426} size={40} fill="var(--accent-deep)" anchor="start">
+        {certCard(316, L.siteCert, VIOLET)}
+        <path d="M 480 380 L 480 390" stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="5 5" />
+        {certCard(390, L.intermediateCert, AMBER)}
+        {/* the trust store: label and root cert share ONE row, side by
+            side with a 30 u gap — the AR label reads right-to-left from
+            its own centre, so both bboxes stay apart (ORDERS 15:10) */}
+        <rect x={80} y={466} width={800} height={72} rx={14} fill="var(--accent-tint)" stroke={ACC} strokeWidth={2.2} strokeDasharray="8 6" />
+        <Lbl x={300} y={502} size={40} fill="var(--accent-deep)">
           {L.trustStore}
         </Lbl>
-        {certCard(444, L.rootCert, GREEN)}
+        <Chip x={740} y={502} label={L.rootCert} color={GREEN} fontSize={38} h={48} w={400} />
       </MStage>
       <MPanel>
         <MHint text={L.certHint} />

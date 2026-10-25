@@ -1,4 +1,4 @@
-task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-25T14:55Z
+task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-25T15:40Z
 files: src/components/animations/ambient/networking/*-loop* (except nat-loop*) src/components/animations/networking/*-labels.ts (net concepts) tests/ci/<concept>-loop.test.mjs (net) docs/evidence/D/D14/net/ docs/evidence/D/D16/<concept>/
 status: review
 read-up-to: 20261025T0937Z-orders.md
@@ -36,3 +36,10 @@ Not done / doubts: none on this concept. Next per ORDERS 13:25: tls → http-htt
 Changed: (1) L13 phone composition: tls-scene-mobile.tsx + -steps.tsx (five authored vertical views, in-svg text ≥ 40 u → ≥ 12.9 px at 390 AND 360, HTML panel; the RFC 8446 truth kept — real suites, the chain of trust site ← intermediate ← root INSIDE the trust-store band, A/B cross but g^ab never does, causal Finished ×2); (2) NEW tests/ci/tls-scene.test.mjs wired into test:ci (verified with grep — the L19 lesson); (3) the "????" tap row replaced with real strings (the rb-vision L14 class); (4) three label sites were 34-36 u — now ≥ 40 u.
 Evidence: docs/evidence/D/D14/net/tls/ — 12 shots (opened one by one), tls-vt.json (checked 30, all totals 0), VIEWED.md, audit rerun ≥ 12 px.
 L7: full test:ci exit 0. Next per ORDERS 13:25: http-https to the same bar.
+
+### ORDERS 15:10 — the four tls collisions fixed — <sha on push>
+1. s1: the violet drift bar is now an UNDERLINE below "مفتاح مؤقت (ECDHE)" with an 8 u gap.
+2. s2: the chosen-suite pill has its OWN row (y 172) clear of the ServerHello pill + connector.
+3. s3: the tap sits BELOW the A/B chips with its own dashed leader to the wire — it never covers what crosses.
+4. s5: the Finished connectors END at the pill edges; the 1-RTT pill is sized from its text (w 440); the trust-store row keeps مخزن الثقة + شهادة جذر side by side with a 30 u gap (the AR RTL anchor collision is gone).
+tls-vt.json re-run: checked 30, all totals 0 (incl. stageclip). tls-scene.test.mjs PASS. All 12 PNGs re-shot + re-opened; VIEWED.md names each of the four by step.

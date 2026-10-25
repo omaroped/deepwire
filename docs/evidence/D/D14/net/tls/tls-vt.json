@@ -34,7 +34,8 @@
     "occlusion": 0,
     "chrome": 0,
     "textsize": 0,
-    "bidi": 0
+    "bidi": 0,
+    "stageclip": 0
   },
   "findings": []
 }

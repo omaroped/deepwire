@@ -1,89 +1,110 @@
 "use client";
 
 /* ============================================================
-   TLS ambient loop (480×270, pure SMIL, 12s)
-   The 1-RTT handshake cycle with strict causality:
-     ClientHello    0.02–0.12  client → server (cyan)
-     ServerHello+   0.12–0.24  server → client (green)  [on CH arrival]
-     Finished       0.24–0.34  client → server (violet) [on SH arrival]
-     padlock pulse  0.36
-     encrypted app data crosses both ways 0.42–0.9
-     (block glyphs riding the wire via windowed animateMotion)
+   TLS ambient loop (480×270, pure SMIL, 24 s — §6 rhythm)
+   ONE clock, ONE idea (§6 L1): the real TLS 1.3 1-RTT handshake in
+   three messages chained strictly causally — ClientHello,
+   ServerHello + Certificate, Finished — then the padlock appears
+   and encrypted application data crosses both ways. Every SMIL
+   string and every geometric constant is computed in
+   tls-loop-samples.ts (the accepted D12/D16-nat pattern) — this
+   file renders by reference.
+
+   SEAM (L4): the data blocks ride animateMotion with keyPoints
+   pinned to their ride window AND an opacity window that opens and
+   closes with it (they used to teleport across the wrap); the
+   padlock is a steady window resting at 0 on both ends (the old
+   1.09-span pulse crossed the wrap). No animateTransform anywhere.
+
+   FILL (L2): the conversation spans 340 px = 70.8 % of the stage.
+
+   LABELS (Law 2): below 520 px the 480-wide stage renders ≈ 340 px,
+   so text lands near 0.71 × its units — every label goes through
+   fs() = ×1.42 in the small mode, so the smallest 12 u label
+   RENDERs ≈ 12 px at 390 — ≥ 11 px (the nat/D4l law).
+
+   LANG (Law 1): strings route through TLS_LOOP_TEXTS[lang]. The
+   handshake message names and 1-RTT stay Latin protocol tokens (R6).
    ============================================================ */
 
 import React from "react";
 export { TLS_LOOP_LABELS } from "./tls-loop-texts";
-import { Amb, ALbl, AChip, PhaseDot, pulseAnim } from "../shared";
+import { Amb, ALbl, AChip, PhaseDot, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { TLS_LOOP_LABELS, TLS_LOOP_T1 } from "./tls-loop-texts";
+import { TLS_LOOP_LABELS, TLS_LOOP_TEXTS } from "./tls-loop-texts";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import {
+  CL, SV, LANES, LOCK_WINDOW, LOCK_POS, LOCK_LABEL_POS, LOCK_LABEL,
+  DATA_OP, OUT_BLOCK_MOTION, RET_BLOCK_MOTION,
+} from "./tls-loop-samples";
 
-const DUR = 12;
+const LANE_COLOR: Record<string, string> = {
+  cyan: "var(--net-cyan)",
+  green: "var(--net-green)",
+  violet: "var(--net-violet)",
+};
 
-const CL = 70;
-const SV = 410;
+/* The manifest generator (scripts/gen-concept-manifest.ts) greps THIS
+   file for `const DUR = N` — keep the declaration here, in lockstep
+   with the samples module (whose DUR the CI test and strip script
+   read). 24 s: one 1-RTT handshake plus the sealed channel — inside
+   the §6 20–40 s rhythm. */
+export const DUR = 24;
 
-const CYAN = "var(--net-cyan)";
-const GREEN = "var(--net-green)";
-const VIOLET = "var(--net-violet)";
+export function TlsLoop({ lang }: AmbientSceneProps) {
+  const L = TLS_LOOP_TEXTS[lang ?? "ar"];
+  /* D4l: below 520 px the 480-wide stage renders ≈ 340 px, so 12 u
+     text lands near 8.5 px — scale ×1.42 so it RENDERs ≥ 12 px at
+     390 (the accepted rb-ik/nat law). */
+  const small = useNarrowViewport(520);
+  const fs = (u: number): number => (small ? u * 1.42 : u);
 
-export function TlsLoop(_: AmbientSceneProps) {
-  const lock = pulseAnim(0.36, 0.02, 0.12, 0.95);
   return (
-    <Amb title={TLS_LOOP_T1}>
-      <AChip x={CL} y={44} label="client" color={CYAN} fontSize={12} />
-      <AChip x={SV} y={44} label="server" color={GREEN} fontSize={12} />
+    <Amb title={L.t1}>
+      <AChip x={CL} y={44} label={L.client} color="var(--net-cyan)" fontSize={fs(12)} />
+      <AChip x={SV} y={44} label={L.server} color="var(--net-green)" fontSize={fs(12)} />
 
       {/* lifelines */}
       <line x1={CL} y1={64} x2={CL} y2={230} stroke="var(--ink-3)" strokeWidth={1.1} strokeDasharray="3 5" opacity={0.6} />
       <line x1={SV} y1={64} x2={SV} y2={230} stroke="var(--ink-3)" strokeWidth={1.1} strokeDasharray="3 5" opacity={0.6} />
 
-      {/* handshake lanes with faint rails */}
-      {[
-        { y: 110, from: CL, to: SV, color: CYAN },
-        { y: 150, from: SV, to: CL, color: GREEN },
-        { y: 190, from: CL, to: SV, color: VIOLET },
-      ].map((l) => (
-        <line key={l.y} x1={Math.min(l.from, l.to)} y1={l.y} x2={Math.max(l.from, l.to)} y2={l.y} stroke={l.color} strokeWidth={1} opacity={0.2} />
+      {/* handshake lanes with faint rails + causal messages */}
+      {LANES.map((l) => (
+        <g key={l.name}>
+          <line x1={Math.min(l.from, l.to)} y1={l.y} x2={Math.max(l.from, l.to)} y2={l.y} stroke={LANE_COLOR[l.color]} strokeWidth={1} opacity={0.2} />
+          <PhaseDot path={`M ${l.from} ${l.y} L ${l.to} ${l.y}`} start={l.start} travel={l.travel} dur={DUR} color={LANE_COLOR[l.color]} r={4.4} />
+          <ALbl x={240} y={l.y - 14} size={fs(12)} fill={LANE_COLOR[l.color]}>
+            {l.name}
+          </ALbl>
+        </g>
       ))}
 
-      {/* CH → SH+cert (departs on CH arrival) → Finished (departs on SH arrival) */}
-      <PhaseDot path={`M ${CL} 110 L ${SV} 110`} start={0.02} travel={0.1} dur={DUR} color={CYAN} r={4.4} />
-      <PhaseDot path={`M ${SV} 150 L ${CL} 150`} start={0.12} travel={0.12} dur={DUR} color={GREEN} r={4.4} />
-      <PhaseDot path={`M ${CL} 190 L ${SV} 190`} start={0.24} travel={0.1} dur={DUR} color={VIOLET} r={4.4} />
-
-      {/* message labels */}
-      <ALbl x={240} y={96} size={12} fill={CYAN}>
-        ClientHello
-      </ALbl>
-      <ALbl x={240} y={136} size={12} fill={GREEN}>
-        ServerHello + Certificate
-      </ALbl>
-      <ALbl x={240} y={176} size={12} fill={VIOLET}>
-        Finished
+      {/* the padlock appears after the handshake — steady, seam-safe */}
+      <Timed start={LOCK_WINDOW.start} end={LOCK_WINDOW.end} dur={DUR}>
+        <g>
+          <rect x={LOCK_POS.x} y={LOCK_POS.y} width={LOCK_POS.w} height={LOCK_POS.h} rx={2.5} fill="var(--net-green)" />
+          <path d={`M ${LOCK_POS.x + 2} ${LOCK_POS.y} L ${LOCK_POS.x + 2} ${LOCK_POS.y - 4} a 4 4 0 0 1 8 0 L ${LOCK_POS.x + 10} ${LOCK_POS.y - 4} L ${LOCK_POS.x + 10} ${LOCK_POS.y}`} fill="none" stroke="var(--net-green)" strokeWidth={2} />
+        </g>
+      </Timed>
+      <ALbl x={LOCK_LABEL_POS.x} y={LOCK_LABEL_POS.y} size={fs(12)} fill="var(--net-green)">
+        {LOCK_LABEL}
       </ALbl>
 
-      {/* the padlock appears after the handshake */}
+      {/* encrypted application data crossing BOTH ways — the blocks
+          are visible only inside their ride (the L4 fix) */}
       <g>
-        <rect x={230} y={214} width={12} height={10} rx={2.5} fill={GREEN} />
-        <path d="M 232 214 L 232 210 a 4 4 0 0 1 8 0 L 240 210 L 240 214" fill="none" stroke={GREEN} strokeWidth={2} />
-        <animate attributeName="opacity" values={lock.values} keyTimes={lock.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-      </g>
-      <ALbl x={266} y={220} size={12} fill={GREEN}>
-        1-RTT
-      </ALbl>
-
-      {/* encrypted application data crossing both ways */}
-      <g>
-        <rect x={-14} y={-4} width={8} height={8} rx={2} fill={VIOLET} />
+        <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={OUT_BLOCK_MOTION.path} begin="0s" keyPoints={OUT_BLOCK_MOTION.keyPoints} keyTimes={OUT_BLOCK_MOTION.keyTimes} calcMode="linear" />
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes={`0;${DATA_OP.start};${DATA_OP.end - 0.02};${DATA_OP.end}`} dur={`${DUR}s`} repeatCount="indefinite" />
+        <rect x={-14} y={-4} width={8} height={8} rx={2} fill="var(--net-violet)" />
         <rect x={-4} y={-4} width={12} height={8} rx={2} fill="var(--ink-2)" />
-        <rect x={10} y={-4} width={6} height={8} rx={2} fill={VIOLET} />
-        <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={`M ${CL + 14} 228 L ${SV - 14} 228`} begin="0s" keyPoints="0;0;1;1" keyTimes="0;0.42;0.66;1" calcMode="linear" />
+        <rect x={10} y={-4} width={6} height={8} rx={2} fill="var(--net-violet)" />
       </g>
       <g>
-        <rect x={-12} y={-4} width={10} height={8} rx={2} fill={VIOLET} />
+        <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={RET_BLOCK_MOTION.path} begin="0s" keyPoints={RET_BLOCK_MOTION.keyPoints} keyTimes={RET_BLOCK_MOTION.keyTimes} calcMode="linear" />
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes={`0;${DATA_OP.start};${DATA_OP.end - 0.02};${DATA_OP.end}`} dur={`${DUR}s`} repeatCount="indefinite" />
+        <rect x={-12} y={-4} width={10} height={8} rx={2} fill="var(--net-violet)" />
         <rect x={0} y={-4} width={7} height={8} rx={2} fill="var(--ink-2)" />
-        <rect x={9} y={-4} width={13} height={8} rx={2} fill={VIOLET} />
-        <animateMotion dur={`${DUR}s`} repeatCount="indefinite" path={`M ${SV - 14} 228 L ${CL + 14} 228`} begin="0s" keyPoints="1;1;0;0" keyTimes="0;0.42;0.66;1" calcMode="linear" />
+        <rect x={9} y={-4} width={13} height={8} rx={2} fill="var(--net-violet)" />
       </g>
     </Amb>
   );

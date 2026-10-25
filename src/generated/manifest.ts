@@ -623,7 +623,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Conditions",
     "tagline": "if و elif و else — مفترق الطرق",
     "taglineEn": "if, elif, else — the crossroads",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "py-loops",

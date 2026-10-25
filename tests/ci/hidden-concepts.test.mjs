@@ -31,12 +31,12 @@ const expect = (name, ok) => {
 
 const { GENERATED_CONCEPTS } = await import("../../src/generated/manifest.ts");
 const phoneHiddenIds = GENERATED_CONCEPTS.filter((c) => c.phoneHidden === true).map((c) => c.id);
-/* count follows the P1 rows: py-variables + py-types un-hidden 2026-10-25
- * (w1, D14-py phone scenes landed — rows pass AR+EN at 390, ORDERS 17:13)
- * 27 → 26 → 25 */
+/* count follows the P1 rows: py-variables, py-types, py-conditions un-hidden
+ * 2026-10-25 (w1, D14-py phone scenes — rows pass AR+EN at 390, ORDERS 17:13)
+ * 27 → 26 → 25 → 24 */
 expect(
-  `the generated manifest carries phoneHidden with 25 flagged concepts (got ${phoneHiddenIds.length})`,
-  phoneHiddenIds.length === 25
+  `the generated manifest carries phoneHidden with 24 flagged concepts (got ${phoneHiddenIds.length})`,
+  phoneHiddenIds.length === 24
 );
 expect(
   "the retired `hidden` key is gone from the generated manifest",
@@ -167,17 +167,17 @@ expect(
 
 /* phone-visible sets: networking keeps its 3 phone compositions,
    python un-hides concepts as their D14-py phone scenes land (py-variables,
-   py-types — 2026-10-25, ORDERS 17:13), robotics keeps all 15 */
+   py-types, py-conditions — 2026-10-25, ORDERS 17:13), robotics keeps all 15 */
 const netPhone = phoneVisibleSequence("networking");
 const pyPhone = phoneVisibleSequence("python");
 const rbPhone = phoneVisibleSequence("robotics");
 expect(
-  "phone-visible sets: networking 3 (ports/tcp-udp/tls) · python 2 (py-variables, py-types) · robotics 15",
-  netPhone.length === 3 && pyPhone.length === 2 && pyPhone[0] === "py-variables" && pyPhone[1] === "py-types" && rbPhone.length === 15 &&
+  "phone-visible sets: networking 3 (ports/tcp-udp/tls) · python 3 (variables, types, conditions) · robotics 15",
+  netPhone.length === 3 && pyPhone.length === 3 && pyPhone[0] === "py-variables" && pyPhone[1] === "py-types" && pyPhone[2] === "py-conditions" && rbPhone.length === 15 &&
     netPhone.includes("ports") && netPhone.includes("tcp-udp") && netPhone.includes("tls")
 );
 expect(
-  "the flag lookup agrees with the manifest (25 phone-hidden)",
+  "the flag lookup agrees with the manifest (24 phone-hidden)",
   GENERATED_CONCEPTS.filter((c) => c.phoneHidden).every((c) => isPhoneHidden(c.id)) &&
     GENERATED_CONCEPTS.filter((c) => !c.phoneHidden).every((c) => !isPhoneHidden(c.id))
 );
@@ -198,8 +198,8 @@ expect(
    pinned per commit to the current truth */
 const pyPhoneSeq = phoneVisibleSequence("python");
 expect(
-  "python's phone sequence walks py-variables → py-types (both phone scenes landed)",
-  pyPhoneSeq[0] === "py-variables" && pyPhoneSeq[1] === "py-types" && pyPhoneSeq.length === 2
+  "python's phone sequence walks py-variables → py-types → py-conditions",
+  pyPhoneSeq[0] === "py-variables" && pyPhoneSeq[1] === "py-types" && pyPhoneSeq[2] === "py-conditions" && pyPhoneSeq.length === 3
 );
 expect(
   "nextPhoneVisibleFrom matches phoneNeighbors' re-entry for every phone-hidden concept",

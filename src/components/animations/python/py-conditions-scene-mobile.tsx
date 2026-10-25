@@ -104,7 +104,7 @@ function MDot() {
 /* traveling dot on a waypoint route (linear + times) */
 function MTravel({ xs, ys, times, delay, dur }: { xs: number[]; ys: number[]; times: number[]; delay: number; dur: number }) {
   return (
-    <motion.g initial={{ opacity: 0, x: xs[0], y: ys[0] }} animate={{ opacity: 1, x: xs, y: ys }} transition={{ delay, duration: dur, times, ease: "linear", opacity: { duration: 0.2, delay } }}>
+    <motion.g initial={{ opacity: 0, x: xs[0], y: ys[0] }} animate={{ opacity: [0, 1, 1, 0], x: xs, y: ys }} transition={{ delay, duration: dur, times, ease: "linear", opacity: { duration: dur, delay, times: [0, 0.08, 0.88, 1] } }}>
       <MDot />
     </motion.g>
   );
@@ -209,7 +209,7 @@ function StepTwo({ labels: L }: { labels: PyConditionsLabels }) {
       <MStamp x={270} y={361} delay={2.85}><Lbl x={270} y={361} size={18} weight={800} fill={GREEN}>{PY_CONDITIONS_SCENE_X1.trim()}</Lbl></MStamp>
       <MStamp x={350} y={326} delay={3.0}><Check x={350} y={326} size={16} color={GREEN} /></MStamp>
       {/* the execution dot — leaves the if test, crosses the body, docks in the cell */}
-      <MTravel xs={[60, 95, 145, 195, 230, 258]} ys={[136, 176, 196, 246, 300, 352]} times={[0, 0.16, 0.34, 0.56, 0.78, 1]} delay={0.9} dur={1.9} />
+      <MTravel xs={[60, 95, 145, 195, 230, 252]} ys={[136, 176, 196, 246, 300, 344]} times={[0, 0.16, 0.34, 0.56, 0.78, 1]} delay={0.9} dur={1.9} />
       <MCard>
         <Lbl x={195} y={478} size={16} weight={700} fill={GREEN}>{`${L.ifBranch} · ${L.executed}`}</Lbl>
         <Lbl x={195} y={512} size={16} weight={700} fill={DANGER}>{`${L.elseBranch} · ${L.skipped}`}</Lbl>

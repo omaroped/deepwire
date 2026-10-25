@@ -46,6 +46,27 @@ clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 · stagec
   contract), re-shot s1/s4/s5, re-viewed; vt RE-RUN: checked 30, ALL SIX 0
   (py-types-vt.json).
 
+## py-conditions (10/10 opened) — commit 3 of the phone lane
+
+| file | what I saw |
+|---|---|
+| py-conditions-s1-ar-390-after.png | «الشرط في بايثون» + hint 3 lines; the question fork: `score >= 90` lamp card + True/False branches + bool note — readable |
+| py-conditions-s1-en-390-after.png | EN mirror: "the question fork" + bool note correct |
+| py-conditions-s2-ar-390-after.png | two branches: if/else rows + `grade = "ممتاز"` body, leap ribbon with skipped chip, grade cell + stamp «"ممتاز"», note if/else verdicts |
+| py-conditions-s2-en-390-after.png | EN mirror — "the if branch · executed / the else branch · skipped" + readout |
+| py-conditions-s3-ar-390-after.png | the chain: if/elif/else ladder with pass marks + `grade = "جيد"` + «لا شيء بعده يُقرأ أصلًا» chip + note |
+| py-conditions-s3-en-390-after.png | EN mirror: "the first true check alone runs" + readout correct |
+| py-conditions-s4-ar-390-after.png | nesting: `if logged_in:` → `if score >= 90:` → `badge = "نجح"` + «أعمق» badge; badge cell + note «عاد مصعودًا: الانكماش أُغلق» |
+| py-conditions-s4-en-390-after.png | EN mirror: "climbs back up: the block closed" + readout correct |
+| py-conditions-s5-ar-390-after.png | ternary: `label = "نجاح" if … else "راسب"` card + seesaw True/False + landing cell + note |
+| py-conditions-s5-en-390-after.png | EN mirror: "the one-line ternary" + readout correct |
+
+- FIRST s2 shots showed the execution DOT landing ON the grade name label
+  (the MTravel end waypoint sat inside the cell's name band) → MTravel now
+  fades out over its last stretch (opacity [0,1,1,0] on its own times), the
+  end waypoint pulled to (252,344); re-shot s2/s4/s5, re-viewed.
+- vt: checked 30, ALL SIX CHECKS 0 (py-conditions-vt.json).
+
 ## Notes
 
 - The first s2 shots exposed a real collision (the `=` at x=288 sat under the

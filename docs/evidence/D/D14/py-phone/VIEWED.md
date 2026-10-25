@@ -91,6 +91,29 @@ clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 · stagec
   — fixed in py-loops-scene.tsx the same way. vt RE-RUN: checked 30,
   ALL SIX CHECKS 0 (py-loops-vt.json).
 
+## py-functions (10/10 opened) — commit 5 of the phone lane
+
+| file | what I saw |
+|---|---|
+| py-functions-s1-ar-390-after.png | «الدوال في بايثون»; `def greet(name):` + the greet machine + name port + «مُعرَّف، وليس مُنفَّذ» note — readable |
+| py-functions-s1-en-390-after.png | EN mirror: "defined, not executed" + note correct |
+| py-functions-s2-ar-390-after.png | the call: `greet("سارة")` + value flight into the frame + the local frame card `name = "سارة"` + note «إطار جديد يُفتح لكلcalls» |
+| py-functions-s2-en-390-after.png | EN mirror: "the local frame" + readout correct |
+| py-functions-s3-ar-390-after.png | return: `return greeting` + `print("لن يعمل")` + the result box + «النتيجة» note with «"أهلًا سارة"» |
+| py-functions-s3-en-390-after.png | EN mirror: "the result" + readout correct |
+| py-functions-s4-ar-390-after.png | default/scope: `def tea(count, cups = 3):` + `tea(2) # cups = 3` + global/local cards + «قيمة افتراضية» note + `cups = 3` foot |
+| py-functions-s4-en-390-after.png | EN mirror — FIRST SHOT had the note foot `cups = 3` colliding with the 2nd wrapped prose line → MNote now computes the foot y from the wrapped line count (noteFootY), re-shot, re-viewed clean |
+| py-functions-s5-ar-390-after.png | docstring: def + «"""تحيّة قصيرة للضيف"""» highlighted + msg/return rows + help(greet) card + «واجهة الدالة أمام العالم» note |
+| py-functions-s5-en-390-after.png | EN mirror: "the function's interface to the world" + readout correct |
+
+- vt FIRST RUN: overlap=1 at 1440/s4 — a PRE-EXISTING desktop transient
+  (exposed now that vt runs on py-functions): the flying `cups = 3` chip
+  grazed the local scope's `count = 2` row mid-flight (x 722 vs the row at
+  700). FIXED in py-functions-scene.tsx: the route swings right (x ≥ 762
+  until below y 360) before diving into the gap; re-ran vt: checked 30,
+  ALL SIX CHECKS 0 (py-functions-vt.json); the mid-flight and settled
+  desktop frames re-viewed clean.
+
 ## Notes
 
 - The first s2 shots exposed a real collision (the `=` at x=288 sat under the

@@ -649,7 +649,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Functions",
     "tagline": "def — صناديق الأكواد القابلة لإعادة الاستخدام",
     "taglineEn": "def — reusable code blocks",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "py-lists",

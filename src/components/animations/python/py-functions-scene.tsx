@@ -274,8 +274,10 @@ function StepScope({ labels: L }: { labels: PyFunctionsLabels }) {
       {/* the missing-argument gap glows */}
       <motion.rect x={584} y={370} width={232} height={32} rx={8} fill="none" stroke={AMBER} strokeWidth={1.6} strokeDasharray="5 4"
         initial={{ opacity: 0.25 }} animate={{ opacity: [0.25, 0.7, 0.25] }} transition={{ delay: 1.0, duration: 1.2, repeat: Infinity, ease: "linear" }} />
-      {/* the default cup slides in from the def line and fills the gap */}
-      <motion.g initial={{ opacity: 0, x: 745, y: 167 }} animate={{ opacity: [0, 1, 1, 1], x: [745, 730, 722, 700], y: [167, 290, 340, 386] }}
+      {/* the default cup slides in from the def line and fills the gap —
+          the route swings RIGHT of the local count row (x ≥ 762 until below
+          y 360) so the chip never grazes `count = 2` mid-flight */}
+      <motion.g initial={{ opacity: 0, x: 745, y: 167 }} animate={{ opacity: [0, 1, 1, 1], x: [745, 772, 762, 700], y: [167, 300, 360, 386] }}
         transition={{ delay: 1.7, duration: 0.9, times: [0, 0.45, 0.75, 1], ease: "linear", opacity: { delay: 1.7, duration: 0.2 } }}>
         <Chip x={0} y={0} label="cups = 3" color={GREEN} fontSize={12} h={26} lift />
       </motion.g>

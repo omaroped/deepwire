@@ -58,6 +58,9 @@ const wrapLines = (s: string): string[] => {
   return out;
 };
 
+/* note-card foot row y: below the wrapped prose lines */
+const noteFootY = (text: string): number => 508 + wrapLines(text).slice(0, 3).length * 24;
+
 function Hint({ text }: { text: string }) {
   const lines = wrapLines(text).slice(0, 3);
   const ys = lines.length >= 3 ? [54, 76, 98] : lines.length === 2 ? [58, 80] : [62];
@@ -79,7 +82,7 @@ function MCard({ children }: { children: React.ReactNode }) {
   );
 }
 
-function MNote({ title, text, color = ACC }: { title: string; text: string; color?: string }) {
+function MNote({ title, text, color = ACC, foot }: { title: string; text: string; color?: string; foot?: React.ReactNode }) {
   const lines = wrapLines(text).slice(0, 3);
   return (
     <>
@@ -87,11 +90,11 @@ function MNote({ title, text, color = ACC }: { title: string; text: string; colo
       {lines.map((ln, i) => (
         <Lbl key={i} x={195} y={508 + i * 24} size={16} fill={INK2}>{ln}</Lbl>
       ))}
+      {foot ? <g>{foot}</g> : null}
     </>
   );
 }
 
-/* a code panel band: full width, LTR island under data-dw-code */
 function MCode({ h = 48, children }: { h?: number; children: React.ReactNode }) {
   return (
     <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1, duration: 0.3 }}>
@@ -139,7 +142,6 @@ export function PyFunctionsMobileScene({ step, stepT = 0, labels: L }: {
   );
 }
 
-/* ---------- step 1: def builds the machine, nothing runs ---------- */
 
 function StepDef({ labels: L }: { labels: PyFunctionsLabels }) {
   return (
@@ -182,7 +184,6 @@ function StepDef({ labels: L }: { labels: PyFunctionsLabels }) {
   );
 }
 
-/* ---------- step 2: the call & the argument ---------- */
 
 function StepCall({ labels: L }: { labels: PyFunctionsLabels }) {
   return (
@@ -342,8 +343,9 @@ function StepScope({ labels: L }: { labels: PyFunctionsLabels }) {
         </CodeText>
       </motion.g>
       <MCard>
-        <MNote title={L.defaultValue} color={GREEN} text={L.diesWithFrame} />
-        <Lbl x={195} y={532} size={16} fill={GREEN}>cups = 3</Lbl>
+        <MNote title={L.defaultValue} color={GREEN} text={L.diesWithFrame} foot={
+          <Lbl x={195} y={noteFootY(L.diesWithFrame)} size={16} fill={GREEN}>cups = 3</Lbl>
+        } />
       </MCard>
     </motion.g>
   );

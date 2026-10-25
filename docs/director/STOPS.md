@@ -6,6 +6,7 @@
 
 ---
 
+- 06:37 · w2 · frozen D13 (rb-ai arm swap) · REAL STOP (chat text unchanged 20+ min, no push ~150 min, nudge got 200) · nudged, run restarted; standing order: push wip/w2 + status, then D7, then D10 fixes; no D13
 - 2026-10-25 06:35 · w1 · D11 fixes (anchor comments, test:ci wiring, splitting the 399-line files); last chat line was checking the generator's line lengths · REAL STOP: chat text unchanged for 20 min, no push for 43 min, and the nudge got 200 (accepted), so the run had ended mid-task (likely the run-length limit). Fixes are not pushed and the status file still says "D11 done, review" · nudged at 06:35 and the run restarted. Order: push the D11 fixes to wip/w1 at once, then to dev.
 - 2026-10-25 03:52 · w1 · D11 rb-actuators (foundation pushed to wip/w1 02:14Z); open orders D6 gaussian + D9 path-to-goal · no Stop button, live stream lost, no push for 37 min · FALSE ALARM: the nudge got 409 SESSION_BUSY, so the sandbox is still working (only the browser lost the stream). Not a stop.
 - 2026-10-25 03:52 · w2 · D7 ray-stop fix + D10 rb-sensors · no Stop button, nothing pushed since the 03:18 nudge (33 min), wip/w2 untouched since 00:52 · FALSE ALARM: the nudge was rejected the same way (session busy). Still working; push wip/w2 + status every 15 min anyway (TEAM §11).

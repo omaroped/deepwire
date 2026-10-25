@@ -1,4 +1,4 @@
-task: P2b   owner: w4   claimed: 2026-10-25T1556Z   heartbeat: 2026-10-25T1608Z
+task: P2b   owner: w4   claimed: 2026-10-25T1556Z   heartbeat: 2026-10-25T1709Z
 files: package.json (@upstash/redis dep + test:ci line), bun.lock, src/lib/feedback-store.ts (sink selection), src/app/api/event/route.ts (new), src/components/concept/concept-overlay.tsx (event call next to track), scripts/team/numbers.mjs (new — the one L21-allowed script), tests/ci/p2b-upstash.test.mjs (new)
 status: review
 read-up-to: 20261025T1735Z-ORDERS.md

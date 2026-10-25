@@ -1,20 +1,52 @@
 "use client";
 
 /* ============================================================
-   Py-oop ambient loop (480×270, pure SMIL, 11s)
-   The blueprint stamping press — all phases derived from ONE
-   set of segment constants (Part 6.1 law: no drifting cycles):
-   for card i, seg0 = 0.02 + i·0.326:
-     [seg0,      seg0+0.10]  card approaches the press (x 70→160)
-     [seg0+0.10, seg0+0.12]  ram descends onto the class frame
-     seg0+0.12               IMPACT — spark at contact + card
-                             border flashes amber
-     [seg0+0.12, seg0+0.15]  ram holds pressed (frame dipped 34)
-     seg0+0.155              attributes stamp in (name/battery)
-     [seg0+0.15, seg0+0.17]  ram retracts
-     seg0+0.17               stamped card departs (x 160→415)
-   Causality is exact: the ram is bottomed exactly when each
-   card is under the press — verified by phase arithmetic.
+   Py-oop ambient loop (480×270, pure SMIL) — REBUILT to the
+   §6 loop standard (D14-py-d, Task ID D14-py-d).
+
+   L6 rhythm: DUR = 24 s (stated here, inside 20–40), ONE clock —
+   every SMIL element rides the same 24 s keyTimes.
+
+   L1 one idea per cycle: ONE method call on ONE object.
+   Beginning: the object is born on the belt carrying its
+   attributes (name = "r1", battery = 100) and parks under the
+   class frame. Middle: the call r1.speak() is placed, the press
+   descends and LANDS (the spark fires at the exact contact
+   moment), the body runs on the object's own data and the
+   object speaks. End: the method's effect stamps into the
+   object — battery = 100 struck out, battery = 90 stamped in —
+   the changed object rests, then departs while the empty belt
+   glides home. Cause → effect is exact: the ram bottoms at the
+   instant the execute beat opens, and the attribute change
+   lands strictly after the body window closes.
+
+   L5 truthful motion: every time on this stage comes from
+   src/lib/python/oop-clock.ts — the pure method-call clock the
+   CI law (tests/ci/py-oop-loop.test.mjs) asserts against. No
+   ad-hoc times in this file; the windows ARE the method call.
+
+   L4 seamless restart by construction: every values/keyPoints
+   sequence starts and ends at its resting value; the card fades
+   out by 23.25 s and the motion glides home invisibly by
+   23.75 s, so t = 24 renders exactly like t = 0 (no jump, no
+   crossfade needed).
+
+   L3 captions: the call line, the speech bubble and the stamped
+   battery each hold ≥ 4.1 s FULL contrast after their 0.2 s
+   edge fades (floor 2.5); the bottom caption is static.
+
+   L2 fill: the object's full journey spans 70→415 = 71.9 % of
+   the stage width; at rest the class frame + parked card +
+   speech bubble span 4→347 ≥ 57 %.
+
+   SMIL inventory preserved from the stamping-press build
+   (source level): 5 animate + 1 animateMotion + 2
+   animateTransform elements, same relative order; the belt-roller
+   animate still lives inside one .map() (counts once).
+   prefers-reduced-motion is the Amb engine's pauseAnimations()
+   hold — a static composed frame, never a broken page. Motion
+   ideas declared in content.yaml: class-stamp, card-birth,
+   attribute-stamp, impact-flash, belt-flow.
    ============================================================ */
 
 import React from "react";
@@ -22,8 +54,11 @@ export { PY_OOP_LOOP_LABELS } from "./py-oop-loop-texts";
 import { Amb, ALbl, pulseAnim as loopPulse, sanitizeKeyTimes } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { PY_OOP_LOOP_TEXTS, PY_OOP_LOOP_LABELS, PY_OOP_LOOP_TITLES } from "./py-oop-loop-texts";
+import { OOP_DUR, oopReadWindows, pressTimeline, cardPath } from "@/lib/python/oop-clock";
+import { FADE_S } from "@/lib/python/iteration";
 
-const DUR = 11;
+const DUR = OOP_DUR; /* L6: 24 s, stated — the ONE clock */
+const CYAN = "var(--net-cyan)";
 const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
@@ -31,55 +66,49 @@ const ACC = "var(--mod-python)";
 
 const FRAME = { x: 160, y: 74 };
 const BELT_Y = 200;
+const PATH_X0 = 70;
+const PATH_X1 = 415;
 
-const SEG0 = [0.02, 0.346, 0.672];
-const SEG_LEN = 0.326;
 /** path fraction at which the card center sits under the press */
-const REACH = ((FRAME.x - 70) / (415 - 70)).toFixed(4);
+const REACH = (FRAME.x - PATH_X0) / (PATH_X1 - PATH_X0);
 
-function holdAnim(at: number, until: number): { values: string; keyTimes: string } {
-  const a = Math.max(0, at);
-  const u = Math.max(a + 0.04, until);
-  const kts = sanitizeKeyTimes([0, a, Math.min(a + 0.02, u), Math.max(u - 0.02, a + 0.02), u, 1]);
-  const vals = kts.map((t) => (t <= a || t >= u ? 0 : 1));
+/** discrete hold: fully visible exactly inside [at, until] (seconds) */
+function holdWindow(atS: number, untilS: number, fade: number = FADE_S): { values: string; keyTimes: string } {
+  const f = (t: number) => Math.min(1, Math.max(0, t / DUR));
+  const a = Math.max(0, atS);
+  const u = Math.min(DUR, Math.max(a + 2 * fade + 0.04, untilS));
+  const kts = sanitizeKeyTimes([
+    0,
+    f(a),
+    f(Math.min(a + fade, u)),
+    f(Math.max(u - fade, a + fade)),
+    f(u),
+    1,
+  ]);
+  const vals = kts.map((t) => (t <= f(a) || t >= f(u) ? 0 : 1));
   return { values: vals.join(";"), keyTimes: kts.join(";") };
 }
 
-/** one 0→peak→0 pulse inside the 11s cycle (used for impact flashes) */
-function pulseAnim(at: number, peak: number, until: number): { values: string; keyTimes: string } {
-  const kts = sanitizeKeyTimes([0, at, at + 0.005, until, 1]);
-  return { values: `0;0;${peak};0;0`, keyTimes: kts.join(";") };
-}
-
-/** the press timeline — dip [s+0.10, s+0.12], hold, retract [s+0.15, s+0.17] */
-function pressKeyTimes(): { keyTimes: string; frameValues: string; ramValues: string } {
-  const flat: number[] = [0];
-  for (const s of SEG0) flat.push(s + 0.1, s + 0.12, s + 0.15, s + 0.17);
-  flat.push(1);
-  const kts = sanitizeKeyTimes(flat);
-  const frame: string[] = [];
-  const ram: string[] = [];
-  kts.forEach((t) => {
-    const dipping = SEG0.some((s) => t >= s + 0.12 && t <= s + 0.15);
-    frame.push(dipping ? "0 34" : "0 0");
-    ram.push(dipping ? "0 10" : "0 0");
-  });
-  return { keyTimes: kts.join(";"), frameValues: frame.join(";"), ramValues: ram.join(";") };
-}
-
-const PRESS = pressKeyTimes();
-
-const NAMES = ["r1", "r2", "r3"];
+/* the ONE method call, from the pure module — the numbers the CI law checks */
+const READ = oopReadWindows(); /* the four readable windows (L3) */
+const PRESS = pressTimeline(); /* the call lands, holds, releases */
+const RIDE = cardPath(REACH); /* born at the belt start, glides home empty */
 
 export function PyOopLoop({ lang }: AmbientSceneProps) {
   const L = PY_OOP_LOOP_TEXTS[lang ?? "ar"];
+  const cardWin = holdWindow(READ.card.at, READ.card.until);
+  const callWin = holdWindow(READ.callText.at, READ.callText.until);
+  const fireWin = holdWindow(READ.fire.at, READ.fire.until);
+  const applyWin = holdWindow(READ.apply.at, READ.apply.until);
+
   return (
     <Amb title={PY_OOP_LOOP_TITLES[lang ?? "ar"]}>
-      {/* the stamping axis — a faint guide rail anchoring press to belt.
+      {/* the press axis — a faint guide rail anchoring frame to belt.
           Ends at y=144: fully covered by the dipped frame (bottom 148)
-          during impact, so it never merges with the spark glyph. */}
+          at contact, so it never merges with the spark glyph. */}
       <line x1={FRAME.x} y1={116} x2={FRAME.x} y2={144} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="2 3" opacity={0.3} />
-      {/* the class frame (the press anvil) — dips 34px on each stamp */}
+
+      {/* the class frame (the press) — dips while the call is landed */}
       <g data-motion-map="press-frame:class-stamp">
         <animateTransform
           attributeName="transform"
@@ -91,10 +120,10 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
         />
         <rect x={FRAME.x - 90} y={FRAME.y - 40} width={180} height={80} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2.2} strokeDasharray="8 4" />
         <ALbl x={FRAME.x} y={FRAME.y - 14} size={12} fill={ACC}>
-          class Robot:
+          {L.klass}
         </ALbl>
         <ALbl x={FRAME.x} y={FRAME.y + 10} size={12} fill="var(--ink-2)">
-          name · battery · speak()
+          {L.attrsLine}
         </ALbl>
         {/* the press ram — rides the frame dip + 10px of its own stroke */}
         <g data-motion-map="press-ram:class-stamp">
@@ -111,11 +140,8 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
         </g>
       </g>
 
-      {/* the conveyor belt */}
+      {/* the conveyor belt — rollers breathe on the ONE 24 s clock */}
       <rect x={40} y={BELT_Y + 26} width={400} height={12} rx={6} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.2} />
-      {/* the 1.5s staggered-begin self-pulse never closed at the 11s wrap
-          (seam gate: circle:19 Δ0.2208) — each roller now dips once inside its own
-          window of the full loop, resting at its base opacity 0.35 (11s tiles). */}
       {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => {
         const dip = loopPulse(0.04 + i * 0.1, 0.05, 0.07, 0.12, 0.35);
         return (
@@ -125,72 +151,67 @@ export function PyOopLoop({ lang }: AmbientSceneProps) {
         );
       })}
 
-      {/* the instance cards — stop under the press, stamp, roll out */}
-      {NAMES.map((nm, i) => {
-        const seg0 = SEG0[i];
-        const seg1 = seg0 + SEG_LEN;
-        const visible = holdAnim(seg0 + 0.01, seg1);
-        const filled = holdAnim(seg0 + 0.155, seg1);
-        const flash = pulseAnim(seg0 + 0.12, 0.95, seg0 + 0.15);
-        return (
-          <g key={nm} data-motion-map="card-appear:card-birth" opacity={0}>
-            <animate attributeName="opacity" values={visible.values} keyTimes={visible.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-            <g data-motion-map="card-body:card-birth">
-              <rect x={-50} y={-40} width={100} height={80} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
-              <ALbl x={0} y={-20} size={11} fill={GREEN}>
-                {nm}
-              </ALbl>
-              {/* the attributes stamp in AFTER the impact */}
-              <g data-motion-map="card-attributes:attribute-stamp" opacity={0}>
-                <animate attributeName="opacity" values={filled.values} keyTimes={filled.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-                <ALbl x={0} y={2} size={12} fill={VIOLET}>
-                  name = "r"
-                </ALbl>
-                <ALbl x={0} y={22} size={12} fill={VIOLET}>
-                  battery = 100
-                </ALbl>
-              </g>
-              {/* the amber impact flash on the card border (never crosses text) */}
-              <rect data-motion-map="card-flash:impact-flash" x={-50} y={-40} width={100} height={80} rx={12} fill="none" stroke={AMBER} strokeWidth={2.6} opacity={0}>
-                <animate attributeName="opacity" values={flash.values} keyTimes={flash.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
-              </rect>
-              <animateMotion
-                dur={`${DUR}s`}
-                repeatCount="indefinite"
-                path={`M 70 ${BELT_Y} L ${FRAME.x} ${BELT_Y} L 415 ${BELT_Y}`}
-                calcMode="linear"
-                keyPoints={`0;0;${REACH};${REACH};1;1`}
-                keyTimes={`0;${seg0.toFixed(4)};${(seg0 + 0.1).toFixed(4)};${(seg0 + 0.17).toFixed(4)};${seg1.toFixed(4)};1`}
-              />
-            </g>
+      {/* THE object — born on the belt, parks under the class for its call */}
+      <g data-motion-map="card-appear:card-birth" opacity={0}>
+        <animate attributeName="opacity" values={cardWin.values} keyTimes={cardWin.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
+        <g data-motion-map="card-body:card-birth">
+          <rect x={-50} y={-40} width={100} height={80} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
+          <ALbl x={0} y={-22} size={11} fill={GREEN}>
+            {L.objName}
+          </ALbl>
+          {/* the object's own data — readable from birth, before any call */}
+          <ALbl x={0} y={-2} size={12} fill={VIOLET}>
+            {L.attrName}
+          </ALbl>
+          <ALbl x={0} y={18} size={12} fill={VIOLET}>
+            {L.attrBattery}
+          </ALbl>
+          {/* the method's effect stamps in strictly AFTER the body ran (L5):
+              battery = 100 struck out, battery = 90 stamped beneath it */}
+          <g data-motion-map="card-attributes:attribute-stamp" opacity={0}>
+            <animate attributeName="opacity" values={applyWin.values} keyTimes={applyWin.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
+            <line x1={-46} y1={18} x2={46} y2={18} stroke={AMBER} strokeWidth={2} strokeLinecap="round" />
+            <ALbl x={0} y={32} size={12} fill={VIOLET}>
+              {L.attrBatteryNew}
+            </ALbl>
           </g>
-        );
-      })}
-
-      {/* the impact spark at the contact point — one pulse per stamp */}
-      <g>
-        {(() => {
-          const kts: number[] = [0];
-          const vals: string[] = ["0"];
-          for (const s of SEG0) {
-            kts.push(s + 0.12, s + 0.125, s + 0.145);
-            vals.push("0", "0.9", "0");
-          }
-          kts.push(1);
-          vals.push("0");
-          const kt = sanitizeKeyTimes(kts).join(";");
-          return (
-            <g data-motion-map="impact-spark:impact-flash" opacity={0}>
-              <animate attributeName="opacity" values={vals.join(";")} keyTimes={kt} dur={`${DUR}s`} repeatCount="indefinite" />
-              <line x1={FRAME.x - 5} y1={154} x2={FRAME.x + 5} y2={154} stroke={AMBER} strokeWidth={1.6} strokeLinecap="round" />
-              <line x1={FRAME.x} y1={149} x2={FRAME.x} y2={159} stroke={AMBER} strokeWidth={1.6} strokeLinecap="round" />
-              <line x1={FRAME.x - 4} y1={150} x2={FRAME.x - 7} y2={147} stroke={AMBER} strokeWidth={1.4} strokeLinecap="round" />
-              <line x1={FRAME.x + 4} y1={150} x2={FRAME.x + 7} y2={147} stroke={AMBER} strokeWidth={1.4} strokeLinecap="round" />
-              <line x1={FRAME.x - 4} y1={158} x2={FRAME.x - 7} y2={161} stroke={AMBER} strokeWidth={1.4} strokeLinecap="round" />
-              <line x1={FRAME.x + 4} y1={158} x2={FRAME.x + 7} y2={161} stroke={AMBER} strokeWidth={1.4} strokeLinecap="round" />
+          {/* the call fires: border flash + spark at the exact contact
+              moment, and the object speaks — the body using self */}
+          <g opacity={0}>
+            <animate attributeName="opacity" values={fireWin.values} keyTimes={fireWin.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
+            <rect data-motion-map="card-flash:impact-flash" x={-50} y={-40} width={100} height={80} rx={12} fill="none" stroke={AMBER} strokeWidth={2.6} />
+            <g data-motion-map="impact-spark:impact-flash">
+              <line x1={-5} y1={-46} x2={5} y2={-46} stroke={AMBER} strokeWidth={1.6} strokeLinecap="round" />
+              <line x1={0} y1={-51} x2={0} y2={-41} stroke={AMBER} strokeWidth={1.6} strokeLinecap="round" />
+              <line x1={-4} y1={-50} x2={-7} y2={-53} stroke={AMBER} strokeWidth={1.4} strokeLinecap="round" />
+              <line x1={4} y1={-50} x2={7} y2={-53} stroke={AMBER} strokeWidth={1.4} strokeLinecap="round" />
+              <line x1={-4} y1={-42} x2={-7} y2={-39} stroke={AMBER} strokeWidth={1.4} strokeLinecap="round" />
+              <line x1={4} y1={-42} x2={7} y2={-39} stroke={AMBER} strokeWidth={1.4} strokeLinecap="round" />
             </g>
-          );
-        })()}
+            <polygon points="55,-22 50,-18 55,-14" fill="var(--panel)" stroke={GREEN} strokeWidth={1.2} />
+            <rect x={55} y={-36} width={132} height={28} rx={9} fill="var(--panel)" stroke={GREEN} strokeWidth={1.4} />
+            <ALbl x={121} y={-22} size={12} fill={GREEN}>
+              {L.speech}
+            </ALbl>
+          </g>
+          {/* born at the belt start, parks under the class, departs changed;
+              the empty belt then glides home so the path closes on itself */}
+          <animateMotion
+            dur={`${DUR}s`}
+            repeatCount="indefinite"
+            path={`M ${PATH_X0} ${BELT_Y} L ${FRAME.x} ${BELT_Y} L ${PATH_X1} ${BELT_Y}`}
+            calcMode="linear"
+            keyPoints={RIDE.keyPoints}
+            keyTimes={RIDE.keyTimes}
+          />
+          {/* the call line — placed left of the object during the call beat */}
+          <g opacity={0}>
+            <animate attributeName="opacity" values={callWin.values} keyTimes={callWin.keyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
+            <ALbl x={-125} y={-60} size={12} fill={CYAN}>
+              {L.callLine}
+            </ALbl>
+          </g>
+        </g>
       </g>
 
       <ALbl x={240} y={258} size={12} fill="var(--ink-2)">

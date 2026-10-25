@@ -74,7 +74,7 @@ const codeOf = new Map(files.map((f) => [f, stripComments(readFileSync(f, "utf8"
 /* ---------- A. RETIRED-GLYPH HYGIENE: zero live code occurrences ---------- */
 const RETIRED = ["MiniArm", "RoverMini", "BoxRover", "RoverGlyph", "VacuumGlyph",
   "CobotGlyph", "RoverReal", "RoverFake", "GridWorld"];
-strictEq("six-concept file set found in the tree (scenes+kits+loops+labels)", files.length, 29);
+strictEq("six-concept file set found in the tree (scenes+kits+loops+labels; 29 audited + w5's D13 split: rb-ros-scene-tf + rb-ros-scene-mobile now, rb-safety-scene-mobile + rb-safety-zones next)", files.length, 31);
 for (const name of RETIRED) {
   const hits = [...codeOf.values()].reduce((n, s) => n + (s.match(new RegExp(`\\b${name}\\b`, "g")) ?? []).length, 0);
   strictEq(`retired glyph "${name}" → 0 code occurrences across the ${files.length} six-concept files`, hits, 0);

@@ -35,6 +35,13 @@ const q2 = (v: number) => Math.round(v * 100) / 100;
    command stream; /tf: the transform broadcast at 50 Hz. */
 export const ROS_HZ = { image: 30, cmdVel: 20, tf: 50 } as const;
 
+/* the step clocks (the course yaml's durations for the topics/flow
+   steps) — the packet phases are a pure function of stepT over these.
+   Exported for the scene, the phone composition and the law test:
+   the stage clock must equal the yaml's step durations. */
+export const TOPICS_DUR = 12;
+export const FLOW_DUR = 12;
+
 /* Display slowdown: 30 Hz would draw as a solid blur, so the stage
    streams run PACKET_SLOW× slower — but the RATIO between pipes is
    the real one (images : commands = 30 : 20 = 3 : 2) and the printed

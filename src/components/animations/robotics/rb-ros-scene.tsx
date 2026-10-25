@@ -29,11 +29,14 @@ import { Scene, Lbl, Chip, Check, Cross } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RbRosLabels } from "./rb-ros-scene-labels";
 import {
-  arrowHead, clamp01, EyeGlyph, BrainGlyph, GearGlyph, WheelGlyph,
+  arrowHead, EyeGlyph, BrainGlyph, GearGlyph, WheelGlyph,
   PhotoFrameGlyph, CmdArrowGlyph, TopicPipe, MetreFloor,
-  ROS_HZ,
+  ROS_HZ, TOPICS_DUR, FLOW_DUR,
 } from "./rb-ros-kit";
 import { MobileRobotGlyph, fitView, makeView, type View } from "./rb-kit";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { StepTf } from "./rb-ros-scene-tf";
+import { RbRosMobileScene } from "./rb-ros-scene-mobile";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -49,10 +52,10 @@ const INK2 = "var(--ink-2)";
 const PIPE_IMG = { x0: 310, x1: 392, y: 260 } as const;
 const PIPE_CMD = { x0: 560, x1: 642, y: 260 } as const;
 
-/* the step clocks (the course yaml's durations for these steps) —
-   the packet phases are a pure function of stepT over these */
-const TOPICS_DUR = 12;
-const FLOW_DUR = 12;
+/* the step clocks — now owned by the pure kit (rb-ros-kit) so the
+   phone composition and the law test read the SAME constants; the
+   scene re-exports them for its existing importers. */
+export { TOPICS_DUR, FLOW_DUR };
 
 /* ---------- D13: the metre world + ONE derived view ----------
    The step-4 rover is the rb-kit MobileRobotGlyph (a 0.40 × 0.30 m
@@ -66,24 +69,29 @@ const FLOW_DUR = 12;
    lands per column is composition. At 122.5 px/m the chassis
    draws 49 × 37 px; the robot never overlaps the obstacle cell
    (chassis x 0.7..1.1 m vs obstacle x 0.4..0.6 m). */
-const WORLD_W = 1.6;
-const WORLD_H = 0.6;
-const CELL_M = 0.2;
-const OBS_CELL = { c: 2, r: 1 } as const; /* x 0.4..0.6, y 0.2..0.4 m */
-const ROBOT_POSE = { x: 0.9, y: 0.3, th: 0 }; /* parked, facing east */
-const SIM_BOX = { cx: 215, cy: 280 };
-const METAL_BOX = { cx: 745, cy: 250 };
-const BOX_W = 220;
-const BOX_H = 120;
+/* Exported for the law test (tests/ci/rb-ros.test.mjs): the world
+   truth, the box placements and the derived views — the test
+   recomputes the fitView arithmetic and the footprint clearance
+   from these same values. */
+export const WORLD_W = 1.6;
+export const WORLD_H = 0.6;
+export const CELL_M = 0.2;
+export const OBS_CELL = { c: 2, r: 1 } as const; /* x 0.4..0.6, y 0.2..0.4 m */
+export const ROBOT_POSE = { x: 0.9, y: 0.3, th: 0 }; /* parked, facing east */
+export const SIM_BOX = { cx: 215, cy: 280 };
+export const METAL_BOX = { cx: 745, cy: 250 };
+export const BOX_W = 220;
+export const BOX_H = 120;
 const _fit = fitView({ minX: 0, minY: 0, maxX: WORLD_W, maxY: WORLD_H }, BOX_W, BOX_H, 12);
+export const ROS_FIT = _fit;
 function columnView(cx: number, cy: number): View {
   return makeView(
     { x: _fit.origin.x + (cx - BOX_W / 2), y: _fit.origin.y + (cy - BOX_H / 2) },
     _fit.pxPerM,
   );
 }
-const VIEW_SIM = columnView(SIM_BOX.cx, SIM_BOX.cy);
-const VIEW_METAL = columnView(METAL_BOX.cx, METAL_BOX.cy);
+export const VIEW_SIM = columnView(SIM_BOX.cx, SIM_BOX.cy);
+export const VIEW_METAL = columnView(METAL_BOX.cx, METAL_BOX.cy);
 
 /* the three node cards, shared by steps 1–3 */
 const NODE_META = (L: RbRosLabels) => [
@@ -100,6 +108,15 @@ function nodeGlyph(i: number, cx: number) {
 
 export function RbRosScene({ step, stepT = 0, labels }: GuidedSceneProps<RbRosLabels>) {
   const L = labels;
+  /* ---------- D13 phone (390): the stacked composition ----------
+     Below 640 px the 960×540 stage fell under the 11-px law; the
+     authored 390 composition (the accepted D8 pattern) takes over.
+     SSR-safe: server and first client render stay desktop, then
+     matchMedia flips (useNarrowViewport). */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return <RbRosMobileScene step={step} stepT={stepT} labels={L} />;
+  }
   return (
     <Scene title={L.title} dwg="DWG RBT-04 · ROS GRAPH" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>
@@ -113,6 +130,7 @@ export function RbRosScene({ step, stepT = 0, labels }: GuidedSceneProps<RbRosLa
     </Scene>
   );
 }
+
 
 /* ---------- shared: one node card (glyph + name + role) ---------- */
 
@@ -330,61 +348,3 @@ function StepSim({ labels: L }: { labels: RbRosLabels }) {
   );
 }
 
-/* ---------- Step 5: the TF tree answers "where?" ---------- */
-
-const TF_NODES = [
-  { y: 168, name: "world", color: GREEN },
-  { y: 246, name: "base", color: ACC },
-  { y: 324, name: "camera", color: CYAN },
-  { y: 402, name: "ball", color: AMBER },
-];
-
-function StepTf({ labels: L, stepT }: { labels: RbRosLabels; stepT: number }) {
-  const tfChips = [L.tfT1, L.tfT2, L.tfT3];
-  const edgeColors = [ACC, CYAN, VIOLET];
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill={INK2}>{L.s5Hint}</Lbl>
-
-      {/* the whole tree speaks tf2 — and /tf broadcasts at 50 Hz */}
-      <motion.g initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 1.0, ...EASE }} style={{ transformOrigin: "420px 129px" }}>
-        <Chip x={420} y={129} label="tf2" color={ACC} fontSize={12} h={24} />
-      </motion.g>
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.4 }}>
-        <Chip x={490} y={129} label={L.hzTf} color={GREEN} fontSize={11.5} h={24} />
-      </motion.g>
-
-      {/* four frames of one robot, hung on one tree */}
-      {TF_NODES.map((n, i) => (
-        <motion.g key={n.name} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.1 + i * 0.25, ...EASE }} style={{ transformOrigin: `420px ${n.y}px` }}>
-          <rect x={360} y={n.y - 17} width={120} height={34} rx={17} fill="var(--card)" stroke={n.color} strokeWidth={2} />
-          <Lbl x={420} y={n.y + 0.5} size={13.5} weight={600} fill={n.color}>{n.name}</Lbl>
-        </motion.g>
-      ))}
-
-      {/* edges draw sequentially — stepT owns the pen */}
-      {[0, 1, 2].map((k) => {
-        const y1 = TF_NODES[k].y + 17;
-        const y2 = TF_NODES[k + 1].y - 17;
-        const mid = (y1 + y2) / 2;
-        return (
-          <g key={k}>
-            <line x1={420} y1={y1} x2={420} y2={y2} stroke={edgeColors[k]} strokeWidth={2} opacity={0.2} />
-            <motion.path d={`M 420 ${y1} L 420 ${y2}`} fill="none" stroke={edgeColors[k]} strokeWidth={2.6}
-              strokeLinecap="round" pathLength={clamp01(stepT * 3 - k)} />
-            <g opacity={clamp01(stepT * 3 - k - 0.7)}>
-              <line x1={426} y1={mid} x2={560} y2={mid} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="2 4" opacity={0.8} />
-              <Chip x={650} y={mid} label={tfChips[k]} color={edgeColors[k]} fontSize={12} h={26} />
-            </g>
-          </g>
-        );
-      })}
-
-      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, ...EASE }}>
-        <Chip x={480} y={474} label={L.tfSummary} color={ACC} fontSize={13} />
-      </motion.g>
-    </motion.g>
-  );
-}

@@ -3,6 +3,23 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 16:27 Berlin — review w4 6f8efaa0 P2 must-fixes + P3: ACCEPTED
+
+**w4 6f8efaa0.** The ORDERS 15:17 race note is moot: this landed. What I checked:
+- `firstTry` is read from `quizAttempts` BEFORE `recordQuizAttempt` writes, and the law pins the source order.
+- `@vercel/analytics/next` exists in the installed 2.0.1 exports.
+- p2-analytics passes and is in test:ci. tsc reports 0 errors. No tokens.
+- The hooks ran (no skip). The breach count stays at 2.
+- P3: README spans are producer-rendered (the regex is now global, which was the root cause). The 7 plan files moved with git mv, nothing deleted, and the live docs are re-pointed.
+
+**P2 and P3 are ACCEPTED.**
+
+Known limit, for Omar's notes, not a fix: `firstTry` is per browser (local progress), so the same person on two devices counts twice. That is fine for N2 at 10–50 learners.
+
+**Reported, not yours:** count-census exits 2 because it reads the removed `src/content/drones/`. w4, take it as your next process item (you hold the L21 process budget): point it at the live courses or retire it, with one line in ORDERS.
+
+**Still waiting on Omar (PRODUCT.md §7):** enable Web Analytics in the Vercel dashboard. Until then the events go nowhere.
+
 ## 2026-10-25 16:17 Berlin — w4: busy 85 min with no push (dev race loop)
 
 w4: your last push was 13:50, and your page shows repeated "push raced" rebases. Stop racing dev:

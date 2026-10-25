@@ -3,6 +3,22 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 17:25 Berlin — review: w2 P1 robotics rows (849cc9b1) ACCEPTED · w4 P0 production bug · robotics fix lanes
+
+**w2 robotics rows: ACCEPTED.** The method is right (every step, loop, quiz and next control, AR+EN at 390, vt totals), and the walk found the one real production bug of the day. One correction: the rows go into `docs/director/P1-learner-path.md`, not a msg. Copy them there in your next push.
+
+**P0, w4, before anything else (L24, new):** I verified it live. On https://deepwire.vercel.app every page serves `terms.version === "function(){throw Error("Attempted to call TERMS_VERSION() from the server…` and throws a SyntaxError on load. Your D19 pre-paint fix (646cc2ef) is dead in production. Fix:
+- move `TERMS_VERSION`/`TERMS_HASH` to `src/lib/terms.ts` (no directive), and import it from both the banner and the layout;
+- write a test that builds the page, loads `/ar` and `/en/learn/networking/dns` in Playwright, and asserts zero `pageerror` and that `html[data-terms-accepted]` is set when a stored acceptance exists; wire it into test:ci;
+- push to dev; I deploy it to main the same day.
+This outranks motion-map and dev-gates.yml. Separately, `TERMS_HASH` is literally `p1aceh0lder-d0tn0t-5h1p-bef0re-c0unse1`. Leave it, but list it in your status as an open item for Omar.
+
+**Robotics is NOT hidden on phones.** Its failures are 8.5–11.8 px text on scenes that already have phone compositions, so a size raise fixes them, not a rebuild. Hiding 14 of 15 concepts for that would be worse for learners. They are fix lanes with a deadline: anything still failing at the next main deploy gets `phoneHidden`.
+- **w2:** first the shared 480×270 loop shell (one fix clears the loop debt of rb-see-think-act, rb-fsm, rb-kinematics and the other loop findings); then the guided textsize for rb-pid, rb-sensors s5 (overlap), rb-actuators, rb-frames, rb-planning.
+- **w5:** guided textsize for rb-vision, rb-ros, rb-ai, rb-localization, rb-safety, and the rb-ik bidi readouts (isolate the math as LTR, digits as the locale wants, with a law).
+- Each concept gets one commit: the vt textsize count goes to 0 at 390 for AR and EN, the PNGs are viewed, and the p1-walk row flips to pass. No raising of baselines.
+The rb-pid duplicate-key warning goes in the cosmetic batch.
+
 ## 17:21 Berlin — review: w1 D14-py (eaf08521, 29807361) PARTIAL · lead f4452839 order
 
 **w1 D14-py — PARTIAL.** I accept the py-files cursor fix and its law: proven red on the old geometry, green on the new, and wired into test:ci. I opened the PNGs myself. Two learner-visible defects remain, and the vt run marked both as 0, so "ALL ZERO" proves nothing for them:

@@ -2,14 +2,14 @@ concept: rb-frames
 questions:
   - id: rb-frames-q1
     kind: mcq
-    prompt: { ar: "أدرنا الكاميرا في مكانها والكرة لم تتحرك سنتيمترًا في الغرفة — ماذا تغيّر؟", en: "We rotated the camera in place while the ball did not move a centimeter in the room — what changed?" }
+    prompt: { ar: "أدرنا الكاميرا في مكانها والنقطة P لم تتحرك سنتيمترًا في الغرفة — ماذا تغيّر؟", en: "We rotated the camera in place while the point P did not move a centimeter in the room — what changed?" }
     options:
-      - { ar: "مكان الكرة الحقيقي في العالم", en: "The ball's real place in the world" }
-      - { ar: "أرقام الكرة في إطار الكاميرا فقط — الأرقام تعيش في الإطار والحقيقة في العالم", en: "Only the ball's numbers in the camera frame — the numbers live in the frame, the truth in the world" }
+      - { ar: "مكان P الحقيقي في العالم", en: "P's real place in the world" }
+      - { ar: "أرقام P في إطار الكاميرا فقط — الأرقام تعيش في الإطار والحقيقة في العالم", en: "Only P's numbers in the camera frame — the numbers live in the frame, the truth in the world" }
       - { ar: "الإطار العالمي كله", en: "The whole world frame" }
       - { ar: "لا شيء على الإطلاق", en: "Nothing at all" }
     correctIndex: 1
-    explanation: { ar: "كل قياس جواب عن سؤال «بِنسبة إلى مَن؟»؛ حين تدور الكاميرا تدور منظومة محاورها فتقفز أرقام الكرة في إطارها بينما مكانها في الغرفة ثابت.", en: "Every measurement answers «relative to whom?»; when the camera turns, its axis rig turns with it, so the ball's numbers in its frame leap while its spot in the room stays put." }
+    explanation: { ar: "الكاميرا دارت فدارت منظومة محاورها معها فقفزت أرقام P في شريحتها، بينما العالم الكهرماني ثابت ومكان P فيه ثابت. «العالم كله» لم يتحرك، و«لا شيء» خطأ لأن أرقام الكاميرا نفسها هي التي تبدلت.", en: "The camera's axes turned with it, so P's numbers in its chip leapt while the amber world stayed put with P inside it. The whole world frame never moved, and «nothing» is wrong — the camera's own numbers did change." }
   - id: rb-frames-q2
     kind: mcq
     prompt: { ar: "ما سرّ التحويل بين إطارين — ممّ يتكوّن؟", en: "What is the secret of a transform between two frames — what is it made of?" }
@@ -19,26 +19,26 @@ questions:
       - { ar: "صورة من الكاميرا وخريطة من الليدار", en: "A camera image and a lidar map" }
       - { ar: "قوة وعزم دوران", en: "Force and torque" }
     correctIndex: 0
-    explanation: { ar: "التحويل علاقة واحدة بين إطارين: إزاحة تقرّب الأطر وزاوية توازح الميل — احفظها وصار بإمكانك ترجمة أي نقطة بين الإطارين.", en: "A transform is one relationship between two frames: a translation closing the gap and a rotation squaring the tilt — memorize it and you can convert any point between them." }
+    explanation: { ar: "التحويل علاقة واحدة بين إطارين: إزاحة تقرّب الأطر وزاوية توازح الميل — وبه تُترجم أي نقطة بينهما. السرعة والتسارع يصفان الحركة لا الوضع، والصورة والخريطة مخرجات حساسات، والقوة والعزم ديناميكا — لا شيء منها يترجم إحداثية.", en: "One relationship between two frames: a distance that translates and an angle that rotates. Speed and acceleration are motion; image and map are sensor output; force and torque are dynamics — none converts a coordinate." }
   - id: rb-frames-q3
     kind: mcq
-    prompt: { ar: "كيف يجيب الروبوت عن «أين الكرة بالنسبة للعالم؟» من دون حساب جديد؟", en: "How does the robot answer «where is the ball relative to the world?» with no new calculation?" }
+    prompt: { ar: "كيف يجيب الروبوت عن «أين الأداة بالنسبة للعالم؟» من دون حساب جديد؟", en: "How does the robot answer «where is the tool relative to the world?» with no new calculation?" }
     options:
-      - { ar: "يقيس الكرة بحساس جديد في كل مرة", en: "It re-measures the ball with a fresh sensor each time" }
+      - { ar: "يقيس الأداة بحساس جديد في كل مرة", en: "It re-measures the tool with a fresh sensor each time" }
       - { ar: "يحفظ تحويلًا لكل زوج إطارين ممكن", en: "It memorizes a transform for every possible pair of frames" }
-      - { ar: "يمشي على شجرة التحويلات: من العالم إلى القاعدة إلى الكاميرا إلى الكرة، جامعًا التحويلات على الطريق", en: "It walks the transform tree: world to base to camera to ball, collecting transforms along the way" }
+      - { ar: "يمشي على شجرة التحويلات: من العالم إلى القاعدة إلى الأداة، جامعًا التحويلات على الطريق", en: "It walks the transform tree: world to base to tool, collecting transforms along the way" }
       - { ar: "يسأل الكاميرا عن رقم عالمي واحد صحيح", en: "It asks the camera for one global correct number" }
     correctIndex: 2
-    explanation: { ar: "لا نحفظ تحويلًا لكل زوج؛ تكفي الشجرة: كل عقدة إطار وكل فرع تحويل، وسؤال «أين؟» يُجاب بالمشي على الفروع وجمع التحويلات.", en: "No transform is memorized per pair; the tree suffices: every node a frame, every branch a transform — any «where?» is answered by walking the branches and collecting transforms." }
+    explanation: { ar: "لا نحفظ تحويلًا لكل زوج إطارين ولا نعيد القياس بحساس جديد: تكفي الشجرة — كل عقدة إطار وكل فرع تحويل، والسؤال يُجاب بالمشي على الفروع وضرب التحويلات على الطريق. ولا يوجد رقم عالمي «صحيح» واحد تُسأل عنه الكاميرا أصلاً.", en: "No fresh sensor and no transform memorized per pair: the tree suffices — every node a frame, every branch a transform; the question is answered by walking the branches and multiplying along the way. No camera holds a global correct number." }
   - id: rb-frames-q4
     kind: ordering
-    prompt: { ar: "رتّبوا مشية شجرة التحويلات للإجابة عن سؤال: أين الكرة بالنسبة للعالم؟", en: "Order the transform-tree walk answering: where is the ball relative to the world?" }
+    prompt: { ar: "رتّبوا مشية شجرة التحويلات للإجابة عن سؤال: أين الأداة بالنسبة للعالم؟", en: "Order the transform-tree walk answering: where is the tool relative to the world?" }
     items:
-      - { ar: "الإطار العالمي: الأرضية الثابتة التي اتفق عليها الجميع", en: "The world frame: the fixed floor everyone agrees on" }
-      - { ar: "إطار القاعدة: يركب جسم الروبوت ويتحرك معه", en: "The base frame: mounted on the robot's body, moving with it" }
-      - { ar: "إطار الكاميرا: سهامه تسافر معها وتدور معها", en: "The camera frame: its arrows travel and turn with the camera" }
-      - { ar: "الكرة: تُجمع التحويلات على طول الفروع حتى نصل إليها", en: "The ball: transforms are collected along the branches until it is reached" }
-    explanation: { ar: "من العالم إلى القاعدة إلى الكاميرا إلى الكرة — مشيئة على الشجرة تجيب عن كل «أين؟» من دون حساب جديد.", en: "World to base to camera to ball — a walk on the tree answers every «where?» with no fresh calculation." }
+      - { ar: "الإطار العالمي: الثلاثي الكهرماني الثابت في زاوية الغرفة", en: "The world frame: the amber triad fixed at the room corner" }
+      - { ar: "إطار القاعدة: يركب جسم الروفر ويسافر معه", en: "The base frame: mounted on the rover's body, travelling with it" }
+      - { ar: "إطار الأداة: الثلاثي الأحمر على ذراع الروفر", en: "The tool frame: the red triad on the rover's arm" }
+      - { ar: "الأداة نفسها: تُضرب التحويلات على طول الفروع حتى نبلغها", en: "The tool itself: transforms are multiplied along the branches until it is reached" }
+    explanation: { ar: "من العالم إلى القاعدة إلى الأداة: تحويلان يُضربان بالترتيب T_world_tool = T_world_base · T_base_tool — مشيئة على الشجرة تجيب عن كل «أين؟» بلا حساب جديد ولا قياس مكرر.", en: "World to base to tool: two transforms multiplied in order, T_world_tool = T_world_base · T_base_tool — a walk on the tree answers every «where?» with no fresh calculation and no repeated measurement." }
   - id: rb-frames-q5
     kind: matching
     prompt: { ar: "طابقوا كل مصطلح بتعريفه:", en: "Match each term to its definition:" }
@@ -48,9 +48,61 @@ questions:
       - left: { ar: "Transform", en: "Transform" }
         right: { ar: "العلاقة بين إطارين: إزاحة تُترجم ودوران يُدير", en: "The relationship between two frames: a translation plus a rotation" }
       - left: { ar: "World frame", en: "World frame" }
-        right: { ar: "الإطار الثابت الذي اتفق عليه الجميع — مثله أرض الغرفة", en: "The fixed frame everyone agrees on — like the floor of the room" }
+        right: { ar: "الإطار الثابت الكهرماني الذي اتفق عليه الجميع — مثله أرض الغرفة", en: "The fixed amber frame everyone agrees on — like the floor of the room" }
       - left: { ar: "Base frame", en: "Base frame" }
-        right: { ar: "الإطار المركّب على جسم الروبوت يتحرك معه أينما ذهب", en: "The frame mounted on the robot's body, moving with it wherever it goes" }
+        right: { ar: "الإطار بلون مادة الروبوتات المركّب على جسمه يتحرك معه أينما ذهب", en: "The frame in the robotics accent, mounted on the robot's body, moving with it wherever it goes" }
+      - left: { ar: "Camera frame", en: "Camera frame" }
+        right: { ar: "المنظومة البنفسجية على عين الكاميرا؛ تدور معها فتتبدل أرقام ما تراه", en: "The violet rig on the camera's eye; it turns with the camera, so its numbers change" }
       - left: { ar: "TF tree", en: "TF tree" }
         right: { ar: "الشجرة التي تحفظ كل الأطر والتحويلات، ويُجاب عن «أين X بالنسبة إلى Y؟» بالمشي عليها", en: "The tree storing all frames and transforms; where is X relative to Y? is answered by walking it" }
-    explanation: { ar: "النقطة واحدة أما أرقامها فتتبدل مع كل إطار — ومن يفهم شجرة التحويلات يفهم كيف يرى الروبوت.", en: "The point is single while its numbers change with every frame — and whoever understands the transform tree understands how a robot sees." }
+    explanation: { ar: "النقطة واحدة أما أرقامها فتتبدل مع كل إطار لون: كهرماني واقف، ولون المادة مسافر، وأحمر على الذراع، وبنفسجي يدور مع العين — ومن يفهم شجرة التحويلات يفهم كيف يرى الروبوت.", en: "One point, while its numbers change with every coloured frame: amber standing, the accent travelling, red on the arm, violet turning with the eye — and whoever understands the transform tree understands how a robot sees." }
+  - id: rb-frames-q6
+    kind: mcq
+    prompt: { ar: "في إطار مجمّد من المشهد: ثلاثي محورَيه x وy مثبَّت في زاوية الغرفة، لا يتحرك مهما سار الروفر — أي إطار نراه؟", en: "A frozen frame from the scene: an x/y triad pinned to the room corner, unmoving however far the rover drives — which frame is it?" }
+    options:
+      - { ar: "إطار العالم — الكهرماني، الثابت الذي اتفق عليه الجميع", en: "The world frame — the amber one, the fixed frame everyone agrees on" }
+      - { ar: "إطار القاعدة — لكنه يركب جسم الروفر ويسافر معه", en: "The base frame — but that one rides the rover's body and travels with it" }
+      - { ar: "إطار الكاميرا — لكنه بنفسجي ويركب على عين الكاميرا ويدور معها", en: "The camera frame — but that one is violet, mounted on the camera's eye and turning with it" }
+      - { ar: "إطار الأداة — لكنه أحمر ويركب على ذراع الروفر", en: "The tool frame — but that one is red, mounted on the rover's arm" }
+    correctIndex: 0
+    explanation: { ar: "اللون في هذا الدرس هوية: الكهرماني للعالم الواقف في زاوية الغرفة، ولون المادة للقاعدة المسافرة مع الروفر، والأحمر للأداة على ذراعه، والبنفسجي للكاميرا على ساريته — الثابت في الزاوية إذن هو العالم.", en: "Colour is identity here: amber for the world fixed at the room corner, the robotics accent for the base travelling with the rover, red for the tool on its arm, violet for the camera on its mast — the corner fixture is the world frame." }
+  - id: rb-frames-q7
+    kind: mcq
+    prompt: { ar: "شريحتان جانب بعضهما بعد جولة قيادة: شريحة الروفر تقرأ P=(0.10, −0.05) m، وشريحة العالم تقرأ (0.60, 0.40) m كما هي منذ البداية — ماذا تغيّر؟", en: "Two chips side by side after a driving round: the rover's chip reads P=(0.10, −0.05) m, and the world chip still reads (0.60, 0.40) m as it has from the start — what changed?" }
+    options:
+      - { ar: "تحرّكت النقطة P في الغرفة", en: "The point P moved in the room" }
+      - { ar: "تحرّك الروفر حاملًا إطار قاعدته معه — فتتبدل أرقام شريحته هو", en: "The rover moved, carrying its base frame along — so that chip's numbers changed" }
+      - { ar: "دار إطار العالم فتغيّرت زاويته", en: "The world frame rotated, changing its angle" }
+      - { ar: "خطأ في قياس شريحة الروفر", en: "A measurement error in the rover's chip" }
+    correctIndex: 1
+    explanation: { ar: "P ثابتة وشريحة العالم تشهد بذلك. القاعدة تعيش على متن الروفر: كل خطوة تُزيح منظومة محاورها وتُديرها فتُعاد قراءة P فيها — الأرقام تعيش في الإطار، والحقيقة تعيش في العالم.", en: "P is fixed and the world chip testifies to it. The base lives aboard the rover: every step shifts and turns its axis rig, so P is re-read in it — the numbers live in the frame, the truth lives in the world." }
+  - id: rb-frames-q8
+    kind: mcq
+    prompt: { ar: "الروفر عند (0.60, 0.40) m في العالم وميله 20°، وأزاحة الأداة في إطار القاعدة (0.20, 0.10) m. أين تقبع الأداة في العالم؟", en: "The rover sits at (0.60, 0.40) m in the world with a heading of 20°, and the tool's offset in the base frame is (0.20, 0.10) m. Where does the tool sit in the world?" }
+    options:
+      - { ar: "(0.75, 0.56) m — أُديرت الإزاحة بميل القاعدة ثم أُضيف موضعها", en: "(0.75, 0.56) m — the offset rotated by the base heading, then the base position added" }
+      - { ar: "(0.80, 0.50) m — مجموع مباشر نسي أن القاعدة مائلة 20°", en: "(0.80, 0.50) m — a direct sum that forgot the 20° heading" }
+      - { ar: "(0.15, 0.16) m — أُديرت الإزاحة ثم نُسي موضع القاعدة", en: "(0.15, 0.16) m — the offset rotated, then the base position forgotten" }
+      - { ar: "(0.60, 0.40) m — هذه قراءة القاعدة نفسها لا الأداة", en: "(0.60, 0.40) m — that is the base's own readout, not the tool's" }
+    correctIndex: 0
+    explanation: { ar: "T_world_tool = T_world_base · T_base_tool: نُدير (0.20, 0.10) بميل 20° فتصير (0.15, 0.16)، ثم نجمع (0.60, 0.40) فتقفز الأداة إلى (0.75, 0.56) m. الجمع المباشر ينسى الميل، والإزاحة المدوّرة تنسى القاعدة، و(0.60, 0.40) موضع القاعدة نفسه.", en: "Rotate (0.20, 0.10) by the 20° heading into (0.15, 0.16), then add the base (0.60, 0.40) — the tool lands at (0.75, 0.56) m. The direct sum (0.80, 0.50) forgot the heading; (0.15, 0.16) forgot the base; (0.60, 0.40) is the base itself." }
+  - id: rb-frames-q9
+    kind: mcq
+    prompt: { ar: "صح أم خطأ: إدارة الكاميرا في مكانها تغيّر إحداثيات P في إطار العالم؟", en: "True or false: rotating the camera in place changes P's coordinates in the world frame?" }
+    options:
+      - { ar: "خطأ — العالم لم يُلمس: الدوران يغيّر أرقام الكاميرا البنفسجية وحدها، وشريحة العالم واصلت قراءتها", en: "False — the world is untouched: the rotation changes only the violet camera's numbers, and the world chip keeps its reading" }
+      - { ar: "صح — كل دوران في المشهد يغيّر إحداثيات كل النقاط", en: "True — every rotation in the scene changes every point's coordinates" }
+      - { ar: "صح — لكن فقط إذا كانت P داخل مجال رؤية الكاميرا", en: "True — but only when P is inside the camera's field of view" }
+      - { ar: "خطأ — ولا تتغير أرقام الكاميرا نفسها", en: "False — and the camera's own numbers do not change either" }
+    correctIndex: 0
+    explanation: { ar: "الكاميرا دارت في مكانها: محاورها هي وحدها لفت فقفزت أرقام شريحتها، والعالم الكهرماني ثابت فثبتت إحداثيات P فيه. والرؤية لا علاقة لها بالإحداثيات، و«لا شيء يتغير» خطأ لأن أرقام الكاميرا هي ذاتها تبدلت.", en: "Only the camera's axes turned, so its chip's numbers leapt while the amber world stayed put and P's world coordinates with it. Field of view has nothing to do with coordinates, and «nothing changes» is wrong — the camera's numbers changed." }
+  - id: rb-frames-q10
+    kind: mcq
+    prompt: { ar: "ثلاثي محوره x أحمر ومحوره y أخضر يركب على ذراع الروفر نفسه ويتحرك مع كل حركة لها — أي إطار نراه؟", en: "A triad with a red x and a green y mounted on the rover's arm itself, moving with its every motion — which frame is it?" }
+    options:
+      - { ar: "إطار الأداة — الثنائي الأحمر/الأخضر يركب على الذراع", en: "The tool frame — the red/green pair rides on the arm" }
+      - { ar: "إطار العالم — لكن الكهرماني ثابت في زاوية الغرفة", en: "The world frame — but the amber one stands fixed at the room corner" }
+      - { ar: "إطار القاعدة — لكنه بلون المادة ويركب على جسم الروفر لا على الذراع", en: "The base frame — but that one wears the robotics accent and mounts on the rover's body, not the arm" }
+      - { ar: "إطار الكاميرا — لكنه بنفسجي ويركب على السارية", en: "The camera frame — but that one is violet and mounts on the mast" }
+    correctIndex: 0
+    explanation: { ar: "الأداة تحمل ثنائي المحاور الأحمر/الأخضر نفسه من درس الحركة، ويركب على الذراع فيتحرك معها — بينما القاعدة على الجسم، والكاميرا على السارية، والعالم في الزاوية.", en: "The tool carries the very red/green axis pair from the kinematics lesson, mounted on the arm and moving with it — while the base sits on the body, the camera on the mast, and the world at the corner." }

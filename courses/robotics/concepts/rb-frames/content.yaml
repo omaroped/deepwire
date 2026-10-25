@@ -3,9 +3,9 @@ ar:
   tagline: أين أنا؟ يعتمد على من تسأل
   body:
     paragraphs:
-      - "اسألوا صديقًا عن منزله فيجيبكم من زاوية المدينة، واسألوا سائحًا ضلّ طريقه فيجيبكم من الزاوية التي يقف عندها — العنوان نفسه بوصفين مختلفين. الروبوت يعيش هذا كله في لحظة واحدة: الكرة أمام أنفه، لكن إحداثياتها في إطار العالم شيء، وفي إطار قاعدة الروبوت شيء آخر، وفي إطار الكاميرا شيء ثالث. لا يوجد رقم «صحيح» واحد — كل قياس هو جواب عن سؤال «بِنسبة إلى مَن؟»، والإطار المرجعي (Frame) هو منظومة المحاور التي يُقاس فيها الجواب."
-      - "والجسر بين هذه الأجوبة اسمه التحويل (Transform): مسافة تُترجم، وزاوية تُدير — هذا كل سرّه. تخيَّلوا مِحورًا صغيرًا من سهام ملونة يُركَّب مع كل جزء كما يُركَّب القبعة مع الرأس: سهام الكاميرا تسافر معها وتدور معها. لذلك حين تدور الكاميرا في مكانها تتغير أرقام الكرة في إطارها، بينما مكانها في الغرفة لم يتحرك سنتيمترًا — الأرقام تعيش في الإطار، والحقيقة تعيش في العالم."
-      - "وحتى لا يضيع الروبوت بين هذه الأطر تُحفظ كل العلاقات في شجرة واحدة اسمها شجرة التحويلات (TF): كل عقدة إطار، وكل فرع تحويل بين إطارين. سؤال «أين الكرة بالنسبة للعالم؟» لا يحتاج حسابًا جديدًا، بل مشيئة على الشجرة: من العالم إلى القاعدة إلى الكاميرا إلى الكرة، وتُجمع التحويلات على طول الطريق. لهذا يعدُّها المبتدئون في أنظمة الروبوتات من أوائل ما يُتقَن: من يفهم الشجرة يفهم كيف يرى الروبوت."
+      - "اسألوا صديقًا عن منزله فيجيبكم من زاوية المدينة، واسألوا سائحًا ضلّ طريقه فيجيبكم من الزاوية التي يقف عندها — العنوان نفسه بوصفين مختلفين. الروبوت يعيش هذا كله في لحظة واحدة: النقطة P ثابتة في الغرفة، لكن شريحة العالم تقرأها بأرقام، وشريحة القاعدة على متن الروفر تقرأها بأرقام أخرى تتبدل مع كل خطوة، وشريحة الكاميرا بأرقام ثالثة. لا يوجد رقم «صحيح» واحد — كل قياس هو جواب عن سؤال «بِنسبة إلى مَن؟»، والإطار المرجعي (Frame) هو منظومة المحاور التي يُقاس فيها الجواب."
+      - "وحتى لا يضيع الروبوت بين هذه الأطر لِكل إطار لون واحد ثابت في كل دروس الروبوتات: العالم كهرماني مثبَّت في زاوية الغرفة، والقاعدة بلون مادة الروبوتات تركب جسم الروفر وتسافر معه، والأداة حمراء على ذراعه، والكاميرا بنفسجية على ساريته. والجسر بين أي إطارين اسمه التحويل (Transform): مسافة تُترجم وزاوية تُدير — هذا كل سرّه. لذلك حين تدور الكاميرا في مكانها تتغير أرقام P في شريحتها بينما شريحة العالم واصلت قراءتها بلا ذرة تغيّر — الأرقام تعيش في الإطار، والحقيقة تعيش في العالم."
+      - "وكل العلاقات تُحفظ في شجرة واحدة اسمها شجرة التحويلات (TF): كل عقدة إطار، وكل فرع تحويل. وسؤال «أين الأداة بالنسبة للعالم؟» يُجاب بضرب التحويلات على الطريق: T_world_tool = T_world_base · T_base_tool — روفر واقف عند (0.60, 0.40) m بميل 20° وأزاحة أداة (0.20, 0.10) m في إطار القاعدة تضع الأداة في العالم عند (0.75, 0.56) m. لهذا يعدُّ المبتدئون شجرة التحويلات من أوائل ما يُتقَن: من يفهم الشجرة يفهم كيف يرى الروبوت."
     analogy:
       title: "الاتجاهات في المدينة"
       text: "من باب الحي يقول لك «امشِ خطوات ثم انعطف يمينًا»، ومن مكانك الحالي يقول «هو خلفك مباشرة» — المطعم واحد ولا يتحرك، لكن الوصف يختلف باختلاف من يقف أين. التحويل هو فن الترجمة بين أي وصفين: إزاحة تقرب الفرق ودوران يوازح الميل"
@@ -18,13 +18,16 @@ ar:
         definition: "العلاقة بين إطارين: إزاحة تُترجم ودوران يُدير، وتكفي لترجمة أي نقطة بينهما"
       - term: World frame
         gloss: "الإطار العالمي"
-        definition: "الإطار الثابت الذي اتفق عليه الجميع — مثله أرض الغرفة لا تتحرك"
+        definition: "الإطار الثابت الكهرماني الذي اتفق عليه الجميع — مثبَّت في زاوية الغرفة لا يتحرك"
       - term: Base frame
         gloss: "إطار القاعدة"
-        definition: "الإطار الذي يركب جسم الروبوت نفسه ويتحرك معه أينما ذهب"
+        definition: "الإطار بلون مادة الروبوتات المركّب على جسمه ويتحرك معه أينما ذهب"
+      - term: Camera frame
+        gloss: "إطار الكاميرا"
+        definition: "المنظومة البنفسجية المركّبة على عين الكاميرا؛ تدور معها فتتبدل أرقام كل ما تراه"
       - term: TF
         gloss: "شجرة التحويلات"
-        definition: "الشجرة التي تحفظ كل الأطر والتحويلات بينها، ويُجاب عن «أين X بالنسبة إلى Y؟» بالمشي عليها"
+        definition: "الشجرة التي تحفظ كل الأطر والتحويلات بينها، ويُجاب عن «أين X بالنسبة إلى Y؟» بضرب التحويلات على طول الفرع"
     realWorld:
       - "في أنظمة الروبوتات الحديثة يبث كل روبوت تحويلاته إلى شجرة (TF) باستمرار، وكل حساس جديد يُضاف هو إطار جديد يعلّق على الفرع المناسب"
       - "سيارة ذاتية القيادة تلتقط الكاميرا والليدار قراءات من زوايا مختلفة؛ أول خطوة في دمجها تحويل كل القراءات إلى إطار مشترك واحد"
@@ -34,9 +37,9 @@ en:
   tagline: Where am I? It depends who you ask
   body:
     paragraphs:
-      - "Ask a friend for his home address and he answers from his side of the city; ask a lost tourist and she answers from the corner she is standing on — the same place, two different descriptions. A robot lives all of this in a single moment: the ball is in front of its nose, yet its coordinates in the world frame are one thing, in the robot base frame another, and in the camera frame a third. There is no single correct number — every measurement answers the question: relative to whom? And a coordinate frame is the axis system the answer is measured in."
-      - "The bridge between these answers is called a transform: a distance that translates plus an angle that rotates — that is its whole secret. Picture a small rig of colored arrows bolted onto every part the way a cap rides a head: the camera's arrows travel with it and turn with it. That is why, when the camera rotates in place, the ball's numbers inside its frame change while its spot in the room has not moved a centimeter — the numbers live in the frame, the truth lives in the world."
-      - "So the robot never gets lost among its frames, every relationship is kept in one tree: the transform tree. Every node is a frame, every branch a transform between two frames. The question: where is the ball relative to the world? needs no new calculation — just a walk on the tree: world to base to camera to ball, collecting transforms along the way. That is why beginners in robot software rank it among the first things to master: whoever understands the tree understands how a robot sees."
+      - "Ask a friend for his home address and he answers from his side of the city; ask a lost tourist and she answers from the corner she is standing on — the same place, two different descriptions. A robot lives all of this in a single moment: the point P is fixed in the room, yet the world chip reads it in one set of numbers, the base chip aboard the rover in another set that changes with every step, and the camera chip in a third. There is no single correct number — every measurement answers the question: relative to whom? And a coordinate frame is the axis system the answer is measured in."
+      - "So the robot never tangles its frames, every frame wears one fixed colour in every robotics lesson: the world amber, pinned to the room corner; the base in the robotics accent, riding the rover's body and travelling with it; the tool red on its arm; the camera violet on its mast. The bridge between any two frames is called a transform: a distance that translates plus an angle that rotates — that is its whole secret. That is why, when the camera rotates in place, P's numbers in its chip change while the world chip keeps its reading without an atom of change — the numbers live in the frame, the truth lives in the world."
+      - "And every relationship is kept in one tree: the transform tree. Every node is a frame, every branch a transform. Where is the tool relative to the world? is answered by multiplying the transforms along the way: T_world_tool = T_world_base · T_base_tool — a rover standing at (0.60, 0.40) m with a heading of 20° and a tool offset of (0.20, 0.10) m in the base frame puts the tool at (0.75, 0.56) m in the world. That is why beginners in robot software rank the transform tree among the first things to master: whoever understands the tree understands how a robot sees."
     analogy:
       title: "Directions in the city"
       text: "From the neighborhood gate someone says: walk a few steps then turn right; from where you stand someone says: it is right behind you — the restaurant is one and unmoved, but the description changes with who stands where. A transform is the craft of translating between any two descriptions: a translation closes the gap, a rotation evens out the tilt"
@@ -49,13 +52,16 @@ en:
         definition: "The relationship between two frames: a translation plus a rotation, enough to convert any point between them"
       - term: World frame
         gloss: "الإطار العالمي"
-        definition: "The fixed frame everyone agrees on — like the floor of the room, it never moves"
+        definition: "The fixed amber frame everyone agrees on — pinned to the room corner, never moving"
       - term: Base frame
         gloss: "إطار القاعدة"
-        definition: "The frame mounted on the robot's body itself, moving with it wherever it goes"
+        definition: "The frame in the robotics accent, mounted on the robot's body itself, moving with it wherever it goes"
+      - term: Camera frame
+        gloss: "إطار الكاميرا"
+        definition: "The violet rig mounted on the camera's eye; it turns with the camera, so the numbers of everything it sees change"
       - term: TF
         gloss: "شجرة التحويلات"
-        definition: "The tree that stores all frames and the transforms between them; where is X relative to Y? is answered by walking it"
+        definition: "The tree that stores all frames and the transforms between them; where is X relative to Y? is answered by multiplying the transforms along the branch"
     realWorld:
       - "In modern robot software every robot continuously broadcasts its transforms into the transform tree, and each new sensor joins as a new frame hung on the right branch"
       - "A self-driving car collects camera and lidar readings from different angles; the first step of fusing them is converting every reading into one shared frame"
@@ -63,46 +69,55 @@ en:
 steps:
   ar:
     - id: frames
-      title: "نقطة واحدة، ثلاثة أجوبة"
-      narration: "هذه الكرة أمام أنفسكم: في إطار العالم تقبع عند أرقام، وفي إطار الروبوت أرقام أخرى، وفي إطار الكاميرا أرقام ثالثة. النقطة واحدة لا تتحرك — من يختلف هو الإطار الذي تُقاس فيه."
+      title: "نقطة واحدة، قراءتان حيّتان"
+      narration: "لِكل إطار لون واحد في كل دروس الروبوتات: العالم كهرماني مثبَّت في زاوية الغرفة، والقاعدة بلون مادة الروبوتات تركب جسم الروفر، والأداة حمراء على ذراعه، والكاميرا بنفسجية على ساريته. النقطة P ثابتة في الغرفة، لكن شريحتين حيّتين تقرأانها معًا: كهرمانية من العالم، وقاعدية تتبدل أرقامها مع كل خطوة يسيرها الروفر."
       duration: 11
     - id: transform
       title: "التحويل: ترجمة ودوران"
-      narration: "بين أي إطارين علاقة واحدة تسمى التحويل: مسافة تُقرّب الأطر لتلتقي، وزاوية تُديرها لتتوافق. احفظوا التحويل بين إطارين وصار بإمكانكم ترجمة أي نقطة بينهما."
+      narration: "بين الشريحتين علاقة واحدة اسمها التحويل: إزاحة تُترجم ودوران يُدير. نكتبه T_world_base — وضع إطار القاعدة داخل العالم. حين يسير الروفر تتغير الإزاحة والزاوية معًا فتلاحق شريحة القاعدة أرقامها: احفظ التحويل بين إطارين وصار بإمكانك ترجمة أي نقطة بينهما — ومنها P."
       duration: 11
     - id: tree
-      title: "الشجرة تجيب"
-      narration: "لا نحفظ تحويلًا لكل زوج إطارين؛ يكفي أن تُبنى الشجرة: العالم فالقاعدة فالكاميرا فالكرة. سؤال «أين الكرة بالنسبة للعالم؟» يُجاب بالمشي على الفروع وجمع التحويلات."
+      title: "الشجرة تضرب التحويلات"
+      narration: "الروفر واقف عند (0.60, 0.40) m في العالم وميله 20°، وأزاحة الأداة في إطار القاعدة (0.20, 0.10) m. القانون: T_world_tool = T_world_base · T_base_tool — نُدير الإزاحة بالميل أولًا فتصير (0.15, 0.16)، ثم نجمع موضع القاعدة فتقفز الأداة إلى (0.75, 0.56) m في العالم. الشجرة نفسها: من العالم إلى القاعدة إلى الأداة، والتحويلات تُضرب على الطريق."
       duration: 12
     - id: rotate
       title: "أدر الكاميرا، تتغير الأرقام"
-      narration: "أدرنا الكاميرا في مكانها: الكرة لم تتحرك في الغرفة إطلاقًا، لكن أرقامها في إطار الكاميرا قفزت. درس اليوم في جملة: الأرقام تعيش في الإطار، والحقيقة تعيش في العالم."
-      duration: 10
+      narration: "أدرنا الكاميرا البنفسجية على ساريتها والنقطة P لم تتحرك سنتيمترًا: شريحة الكاميرا قفزت أرقامها لأن محاورها دارت معها، بينما الشريحة الكهرمانية واصلت قراءتها نفسها من دون ذرة تغيّر. الدرس في جملة: الأرقام تعيش في الإطار، والحقيقة تعيش في العالم."
+      duration: 11
     - id: everywhere
       title: "اللغة المشتركة للروبوتات"
-      narration: "ذراع يلتقط قطعة، ومركبة تتفادى حاجزًا، وكاميرا ترصد وجهًا — كلها أسئلة بين أطر. لذلك تبدأ هندسة الحركة من هنا: من يملك الأطر والتحويلات يملك هندسة الروبوت."
+      narration: "الرمز الملون نفسه في كل درس: كهرماني للعالم، ولون المادة للقاعدة، أحمر للأداة، بنفسجي للكاميرا — لغة واحدة يتكلمها الروبوت كله. ذراع يلتقط قطعة، ومركبة تتفادى حاجزًا، وكاميرا ترصد وجهًا: كلها أسئلة «أين؟» بين إطارين، وكلها تُحلّ بسلسلة التحويلات نفسها."
       duration: 10
   en:
     - id: frames
-      title: "One point, three answers"
-      narration: "Here is the ball in front of you: in the world frame it sits at one set of numbers, in the robot frame at another, in the camera frame at a third. The point is single and unmoving — what differs is the frame it is measured in."
+      title: "One point, two live readouts"
+      narration: "Every frame wears one colour in every robotics lesson: the world amber, pinned to the room corner; the base in the robotics accent, riding the rover's body; the tool red on its arm; the camera violet on its mast. The point P is fixed in the room, yet two live chips read it together: the amber one from the world, and the base one whose numbers change with every step the rover takes."
       duration: 11
     - id: transform
       title: "A transform: translation + rotation"
-      narration: "Between any two frames lives one relationship called a transform: a distance that brings the frames together, an angle that squares them up. Memorize the transform between two frames and you can translate any point between them."
+      narration: "Between the two chips lives one relationship called a transform: a translation that shifts and a rotation that turns. We write it T_world_base — the base frame's pose inside the world. As the rover drives, the translation and the angle change together and the base chip chases its numbers: memorize the transform between two frames and you can convert any point between them — P included."
       duration: 11
     - id: tree
-      title: "The tree answers"
-      narration: "We do not memorize a transform for every pair of frames; it suffices to build the tree: world, then base, then camera, then ball. Where is the ball relative to the world? is answered by walking the branches and collecting transforms."
+      title: "The tree multiplies transforms"
+      narration: "The rover stands at (0.60, 0.40) m in the world with a heading of 20°, and the tool's offset in the base frame is (0.20, 0.10) m. The law: T_world_tool = T_world_base · T_base_tool — rotate the offset by the heading first and it becomes (0.15, 0.16), then add the base position and the tool lands at (0.75, 0.56) m in the world. The same tree: world to base to tool, multiplying the transforms along the way."
       duration: 12
     - id: rotate
       title: "Turn the camera, the numbers jump"
-      narration: "We rotated the camera in place: the ball has not moved in the room at all, yet its numbers in the camera frame leapt. Today's lesson in one sentence: the numbers live in the frame, the truth lives in the world."
-      duration: 10
+      narration: "We turned the violet camera on its mast while the point P did not move a centimeter: the camera chip's numbers leapt because its axes turned with it, while the amber chip kept reading the very same numbers without an atom of change. The lesson in one sentence: the numbers live in the frame, the truth lives in the world."
+      duration: 11
     - id: everywhere
       title: "The robots' shared language"
-      narration: "An arm picking a part, a rover dodging an obstacle, a camera spotting a face — all are questions between frames. That is why motion engineering starts here: whoever owns the frames and transforms owns robot geometry."
+      narration: "The same colour code in every lesson: amber for the world, the robotics accent for the base, red for the tool, violet for the camera — one language the whole robot speaks. An arm picking a part, a rover dodging an obstacle, a camera spotting a face: all are where? questions between two frames, and all are solved by the same chain of transforms."
       duration: 10
 loop:
-  ar: "نقطة واحدة تنعكس على ثلاثة أطر: أرقامها تتبدل مع كل إطار بينما هي لا تتحرك، وفروع شجرة التحويلات تضيء واحدًا بعد الآخر مع كل سؤال «أين؟»"
-  en: "One point reflected across three frames: its numbers change with each frame while the point itself never moves, and the transform-tree branches light up one after another with every where? question"
+  ar: "الروفر يجول في الغرفة وثلاثياته تلحق به: القاعدة والأداة والكاميرا تنزلق وتلفّ معه بينما الكهرماني يثبت في زاوية الغرفة، وقراءة النقطة P تتبدل في شريحة القاعدة وتثبت في شريحة العالم — الأرقام تتحرك والحقيقة لا تتحرك"
+  en: "The rover roams the room while its triads ride along: base, tool and camera slide and turn with it while the amber one stays fixed at the room corner — P's readout changes on the base chip and holds steady on the world chip; the numbers move, the truth does not"
+motionIdeas:
+  - id: rover-lap
+    ar: "المركبة تدور لفتها المغلقة حاملةً إطاراتها: القاعدة والكاميرا يرافقانها في كل موضع"
+    en: "the rover drives its closed lap carrying its frames: base and camera ride along"
+    steps: []
+  - id: chip-counter
+    ar: "رقعة القراءة المرافقة تبقى أُفقية داخل إطار المركبة الدوّار"
+    en: "the riding readout chip stays level inside the rover's rotating frame"
+    steps: []

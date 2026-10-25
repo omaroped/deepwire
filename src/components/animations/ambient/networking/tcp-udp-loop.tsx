@@ -1,65 +1,99 @@
 "use client";
 
 /* ============================================================
-   Tcp-udp ambient loop (480×270, pure SMIL, 12s)
-   Phase A (0–0.5): the TCP three-way handshake with causal
-   truth — SYN departs, SYN-ACK departs exactly on arrival,
-   ACK completes, then data flows.
-   Phase B (0.5–1): UDP datagrams stream fast and free.
+   Tcp-udp ambient loop (480×270, pure SMIL, 24 s — §6 rhythm)
+   ONE clock, ONE idea (§6 L1): two siblings, one contrast — Phase A
+   shows TCP's three-way handshake with causal truth (SYN departs,
+   SYN-ACK departs exactly on its arrival, ACK completes), Phase B
+   shows UDP streaming fast and free with no handshake and one lost
+   datagram. The contrast IS the lesson: connection vs connectionless.
+   Every SMIL string and every geometric constant is computed in
+   tcp-udp-loop-samples.ts (the accepted D12/D16-nat pattern) — this
+   file renders by reference.
+
+   SEAM (L4): both phase windows are Timed (rest at 0 on BOTH cycle
+   ends); every UDP pulse is a 0.10-span window strictly inside
+   (0,1) — the old 1.05-unit spans crossed the wrap. No
+   animateTransform anywhere.
+
+   FILL (L2): the composed scene spans 340 px = 70.8 % of the stage.
+
+   LABELS (Law 2): below 520 px the 480-wide stage renders ≈ 340 px,
+   so text lands near 0.71 × its units — every label goes through
+   fs() = ×1.42 in the small mode, so the smallest 12 u label
+   RENDERs ≈ 12 px at 390 — ≥ 11 px (the nat/D4l law).
+
+   LANG (Law 1): the title routes through TCP_UDP_LOOP_TEXTS[lang].
+   SYN / SYN-ACK / ACK / TCP / UDP stay Latin protocol tokens (R6).
    ============================================================ */
 
 import React from "react";
+export { TCP_UDP_LOOP_LABELS } from "./tcp-udp-loop-texts";
 import { Amb, ALbl, AChip, Timed, PhaseDot, pulseAnim } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { TCP_UDP_LOOP_LABELS, TCP_UDP_LOOP_T1 } from "./tcp-udp-loop-texts";
+import { TCP_UDP_LOOP_LABELS, TCP_UDP_LOOP_TEXTS } from "./tcp-udp-loop-texts";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import {
+  CX, SX, LIFELINE, PHASE_A, PHASE_B, HANDSHAKE,
+  UDP_ROWS, udpPulseStart, LOSS_END_X, LOSS_X,
+  PULSE_RISE, PULSE_HOLD, PULSE_FALL,
+} from "./tcp-udp-loop-samples";
 
-const DUR = 12;
-const CX = 130;
-const SX = 350;
+const ROW_COLOR: Record<string, string> = {
+  amber: "var(--net-amber)",
+  danger: "var(--danger)",
+};
+const HANDSHAKE_CHIP: Record<number, { label: string; color: string }> = {
+  0: { label: "SYN", color: "var(--net-green)" },
+  1: { label: "SYN-ACK", color: "var(--net-cyan)" },
+  2: { label: "ACK", color: "var(--net-violet)" },
+};
 
-const SYN_PATH = `M ${CX} 200 L ${SX} 150`;
-const SYNACK_PATH = `M ${SX} 150 L ${CX} 120`;
-const ACK_PATH = `M ${CX} 120 L ${SX} 90`;
+/* The manifest generator (scripts/gen-concept-manifest.ts) greps THIS
+   file for `const DUR = N` — keep the declaration here, in lockstep
+   with the samples module (whose DUR the CI test and strip script
+   read). 24 s: one handshake phase plus one stream phase — inside
+   the §6 20–40 s rhythm. */
+export const DUR = 24;
 
-export function TcpUdpLoop(_: AmbientSceneProps) {
+export function TcpUdpLoop({ lang }: AmbientSceneProps) {
+  const L = TCP_UDP_LOOP_TEXTS[lang ?? "ar"];
+  /* D4l: below 520 px the 480-wide stage renders ≈ 340 px, so 12 u
+     text lands near 8.5 px — scale ×1.42 so it RENDERs ≥ 12 px at
+     390 (the accepted rb-ik/nat law). */
+  const small = useNarrowViewport(520);
+  const fs = (u: number): number => (small ? u * 1.42 : u);
+
   return (
-    <Amb title={TCP_UDP_LOOP_T1}>
+    <Amb title={L.t1}>
       {/* lifelines */}
-      <line x1={CX} y1={60} x2={CX} y2={240} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="3 5" />
-      <line x1={SX} y1={60} x2={SX} y2={240} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="3 5" />
-      <ALbl x={CX} y={48} size={13} fill="var(--ink-2)">
+      <line x1={CX} y1={LIFELINE.top} x2={CX} y2={LIFELINE.bottom} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="3 5" />
+      <line x1={SX} y1={LIFELINE.top} x2={SX} y2={LIFELINE.bottom} stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="3 5" />
+      <ALbl x={CX} y={48} size={fs(13)} fill="var(--ink-2)">
         TCP
       </ALbl>
 
       {/* ---- Phase A: handshake (0 → 0.5) ---- */}
-      <Timed start={0} end={0.5} dur={DUR}>
-        <AChip x={(CX + SX) / 2} y={186} label="SYN" color="var(--net-green)" fontSize={13} />
-        <PhaseDot path={SYN_PATH} start={0.02} travel={0.12} dur={DUR} color="var(--net-green)" r={4} />
-        {/* SYN-ACK departs exactly when SYN arrives (start = 0.14) */}
-        <AChip x={(CX + SX) / 2} y={138} label="SYN-ACK" color="var(--net-cyan)" fontSize={13} />
-        <PhaseDot path={SYNACK_PATH} start={0.14} travel={0.12} dur={DUR} color="var(--net-cyan)" r={4} />
-        {/* ACK departs exactly when SYN-ACK arrives */}
-        <AChip x={(CX + SX) / 2} y={100} label="ACK" color="var(--net-violet)" fontSize={13} />
-        <PhaseDot path={ACK_PATH} start={0.26} travel={0.12} dur={DUR} color="var(--net-violet)" r={4} />
+      <Timed start={PHASE_A.start} end={PHASE_A.end} dur={DUR}>
+        {HANDSHAKE.map((leg, i) => (
+          <g key={i}>
+            <AChip x={(CX + SX) / 2} y={leg.chipY} label={HANDSHAKE_CHIP[i].label} color={HANDSHAKE_CHIP[i].color} fontSize={fs(13)} />
+            <PhaseDot path={leg.path} start={leg.start} travel={leg.travel} dur={DUR} color={HANDSHAKE_CHIP[i].color} r={4} />
+          </g>
+        ))}
       </Timed>
 
       {/* ---- Phase B: UDP stream (0.5 → 1) ---- */}
-      <Timed start={0.5} end={1} dur={DUR}>
-        <ALbl x={SX} y={48} size={13} fill="var(--net-amber)">
+      <Timed start={PHASE_B.start} end={PHASE_B.end} dur={DUR}>
+        <ALbl x={SX} y={48} size={fs(13)} fill="var(--net-amber)">
           UDP
         </ALbl>
-        {[
-          { y: 210, c: "var(--net-amber)" },
-          { y: 190, c: "var(--net-amber)" },
-          { y: 170, c: "var(--danger)" },
-          { y: 150, c: "var(--net-amber)" },
-          { y: 130, c: "var(--net-amber)" },
-        ].map((row, i) => {
-          /* lawful windowed pulse — keyTimes span [0,1], first 0, last 1 */
-          const pulse = pulseAnim(0.52 + i * 0.06, 0.06, 0.14, 0.85);
+        {UDP_ROWS.map((row, i) => {
+          /* lawful windowed pulse — strictly inside (0,1) */
+          const pulse = pulseAnim(udpPulseStart(i), PULSE_RISE, PULSE_HOLD, PULSE_FALL);
           return (
             <g key={i}>
-              <line x1={CX + 10} y1={row.y} x2={row.c === "var(--danger)" ? 250 : SX - 8} y2={row.y - 6} stroke={row.c} strokeWidth={1.8} opacity={0.85}>
+              <line x1={CX + 10} y1={row.y} x2={row.lost ? LOSS_END_X : SX - 8} y2={row.y - 6} stroke={ROW_COLOR[row.color]} strokeWidth={1.8} opacity={0.85}>
                 <animate
                   attributeName="opacity"
                   values={pulse.values}
@@ -72,7 +106,7 @@ export function TcpUdpLoop(_: AmbientSceneProps) {
           );
         })}
         {/* lost datagram marker */}
-        <ALbl x={288} y={158} size={12} fill="var(--danger)">
+        <ALbl x={LOSS_X} y={158} size={fs(12)} fill="var(--danger)">
           ✗
         </ALbl>
       </Timed>

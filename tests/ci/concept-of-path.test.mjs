@@ -155,9 +155,11 @@ ok("state estimate equals the canonical state math for the full catalog", () => 
   // loop, 390 composition) raised 6998 → 7094 (+96); motion-map ratchet TIGHTENED:
   // 1386 → 1368 known, 0 new, 0 tombstones (8 movers claimed via declared
   // astar-cycle ideas; D6's two tombstoned claims relocated to lawful parents))
+  // D10: rb-sensors rebuilt per §5 (real field shapes + live readings, generated 24s
+  // loop, full-390 shots) raised 7094 → 7222 (+128) — w2, commit cd4d823)
   // D12: rb-pid rebuilt on the real plant sim (400-step series in the scene, stacked
-  // contribution traces, 24s settle loop with 28 keyTimes) raised 7094 → 7190 (+96))
-  assert(r.estimatedStates === 7190, `estimatedStates=${r.estimatedStates}`);
+  // contribution traces, 24s settle loop with 28 keyTimes) raised 7222 → 7318 (+96))
+  assert(r.estimatedStates === 7318, `estimatedStates=${r.estimatedStates}`);
 });
 
 /* ---------- 5. first-match-wins determinism ---------- */

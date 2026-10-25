@@ -5,25 +5,35 @@
    The through-line: one giant program splits into a talking graph.
    1. nodes — the monolith (crossed out) bursts into three node
       cards: /camera the eye, /planner the brain, /driver the gear
-   2. topics — named wires with flow: /image rides camera→planner
-      in cyan, /cmd_vel rides planner→driver in violet
-   3. flow — photo frames park and dissolve into the planner, cmd
-      arrows dash into the driver, the wheel spins — messages race
-   4. sim — SIM grid world vs METAL rover; the hovering 3-node
-      graph hops into the metal column one node at a time: same code
+   2. topics — named PIPES with their pinned real rates: /image
+      rides camera→planner in cyan (30 Hz), /cmd_vel rides
+      planner→driver in violet (20 Hz); the packet streams are a
+      pure function of stepT (the kit's packet engine, 3:2 convoy)
+   3. flow — the payloads ride the same pipes at the same real-rate
+      ratio: photo frames camera→planner, cmd arrows planner→driver,
+      the wheel spins — every packet phase deterministic in stepT
+   4. sim — SIM grid world vs METAL; the hovering 3-node graph hops
+      into the metal column one node at a time: same code. D13: the
+      retired box rovers are the rb-kit MobileRobotGlyph now — a
+      0.40 × 0.30 m chassis parked at a metre pose on a 1.6 × 0.6 m
+      floor patch, through ONE fitView-derived scale (the fsm
+      pattern); the same world stands in both columns
    5. tf — the world→base→camera→ball tree draws edge by edge
-      (stepT owns the pen), each edge wearing its transform chip
+      (stepT owns the pen), each edge wearing its transform chip,
+      and the tf2 badge carries the /tf broadcast rate (50 Hz)
    ============================================================ */
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, Wire, Check, Cross } from "../shared";
+import { Scene, Lbl, Chip, Check, Cross } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RbRosLabels } from "./rb-ros-scene-labels";
 import {
   arrowHead, clamp01, EyeGlyph, BrainGlyph, GearGlyph, WheelGlyph,
-  PhotoFrameGlyph, CmdArrowGlyph, RoverReal, RoverFake, GridWorld,
+  PhotoFrameGlyph, CmdArrowGlyph, TopicPipe, MetreFloor,
+  ROS_HZ,
 } from "./rb-ros-kit";
+import { MobileRobotGlyph, fitView, makeView, type View } from "./rb-kit";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -34,6 +44,46 @@ const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 const INK2 = "var(--ink-2)";
+
+/* the two pipes (screen px), camera→planner and planner→driver */
+const PIPE_IMG = { x0: 310, x1: 392, y: 260 } as const;
+const PIPE_CMD = { x0: 560, x1: 642, y: 260 } as const;
+
+/* the step clocks (the course yaml's durations for these steps) —
+   the packet phases are a pure function of stepT over these */
+const TOPICS_DUR = 12;
+const FLOW_DUR = 12;
+
+/* ---------- D13: the metre world + ONE derived view ----------
+   The step-4 rover is the rb-kit MobileRobotGlyph (a 0.40 × 0.30 m
+   chassis) parked on a 1.6 × 0.6 m floor patch (0.2 m grid, one
+   0.2 m obstacle cell — the retired GridWorld, now in metres).
+   ONE fitView derives the scale over the world bounds into a
+   220 × 120 px content box; each column then places the SAME world
+   at its own origin (composition, the fsm BAND_Y pattern): the sim
+   box centred at (215, 280), the metal box at (745, 250). Scale
+   and the box-fit origin come from fitView; only where the box
+   lands per column is composition. At 122.5 px/m the chassis
+   draws 49 × 37 px; the robot never overlaps the obstacle cell
+   (chassis x 0.7..1.1 m vs obstacle x 0.4..0.6 m). */
+const WORLD_W = 1.6;
+const WORLD_H = 0.6;
+const CELL_M = 0.2;
+const OBS_CELL = { c: 2, r: 1 } as const; /* x 0.4..0.6, y 0.2..0.4 m */
+const ROBOT_POSE = { x: 0.9, y: 0.3, th: 0 }; /* parked, facing east */
+const SIM_BOX = { cx: 215, cy: 280 };
+const METAL_BOX = { cx: 745, cy: 250 };
+const BOX_W = 220;
+const BOX_H = 120;
+const _fit = fitView({ minX: 0, minY: 0, maxX: WORLD_W, maxY: WORLD_H }, BOX_W, BOX_H, 12);
+function columnView(cx: number, cy: number): View {
+  return makeView(
+    { x: _fit.origin.x + (cx - BOX_W / 2), y: _fit.origin.y + (cy - BOX_H / 2) },
+    _fit.pxPerM,
+  );
+}
+const VIEW_SIM = columnView(SIM_BOX.cx, SIM_BOX.cy);
+const VIEW_METAL = columnView(METAL_BOX.cx, METAL_BOX.cy);
 
 /* the three node cards, shared by steps 1–3 */
 const NODE_META = (L: RbRosLabels) => [
@@ -56,8 +106,8 @@ export function RbRosScene({ step, stepT = 0, labels }: GuidedSceneProps<RbRosLa
         {L.title}
       </Lbl>
       {step === 0 ? <StepNodes labels={L} /> : null}
-      {step === 1 ? <StepTopics labels={L} /> : null}
-      {step === 2 ? <StepFlow labels={L} /> : null}
+      {step === 1 ? <StepTopics labels={L} stepT={stepT} /> : null}
+      {step === 2 ? <StepFlow labels={L} stepT={stepT} /> : null}
       {step === 3 ? <StepSim labels={L} /> : null}
       {step === 4 ? <StepTf labels={L} stepT={stepT} /> : null}
     </Scene>
@@ -118,12 +168,12 @@ function StepNodes({ labels: L }: { labels: RbRosLabels }) {
   );
 }
 
-/* ---------- Step 2: topics are named wires ---------- */
+/* ---------- Step 2: topics are named pipes (with their real rates) ---------- */
 
-function StepTopics({ labels: L }: { labels: RbRosLabels }) {
+function StepTopics({ labels: L, stepT }: { labels: RbRosLabels; stepT: number }) {
   const topics = [
-    { x: 355, label: "/image", color: CYAN, cap: L.capImage, d: 0.9 },
-    { x: 605, label: "/cmd_vel", color: VIOLET, cap: L.capCmd, d: 1.15 },
+    { x: 355, label: "/image", color: CYAN, cap: L.capImage, hz: L.hzImage, d: 0.9 },
+    { x: 605, label: "/cmd_vel", color: VIOLET, cap: L.capCmd, hz: L.hzCmd, d: 1.15 },
   ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -133,15 +183,18 @@ function StepTopics({ labels: L }: { labels: RbRosLabels }) {
           glyph={nodeGlyph(i, n.cx)} delay={0.1 + i * 0.2} />
       ))}
 
-      {/* the two wires, flowing slowly toward the listeners */}
+      {/* the two pipes carry their packet streams — a pure function of
+          stepT at the real-rate ratio (3 image : 2 command packets) */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.5 }}>
-        <Wire d="M 310 260 L 392 260" color={CYAN} width={2} flow flowSpeed={6} glowClass="dw-glow-robotics" />
-        <Wire d="M 560 260 L 642 260" color={VIOLET} width={2} flow flowSpeed={6} glowClass="dw-glow-robotics" />
-        {arrowHead(394, 260, 0, CYAN, 8)}
-        {arrowHead(644, 260, 0, VIOLET, 8)}
+        <TopicPipe x0={PIPE_IMG.x0} x1={PIPE_IMG.x1} y={PIPE_IMG.y} color={CYAN}
+          hz={ROS_HZ.image} stepT={stepT} stepDur={TOPICS_DUR} />
+        <TopicPipe x0={PIPE_CMD.x0} x1={PIPE_CMD.x1} y={PIPE_CMD.y} color={VIOLET}
+          hz={ROS_HZ.cmdVel} stepT={stepT} stepDur={TOPICS_DUR} />
+        {arrowHead(394, PIPE_IMG.y, 0, CYAN, 8)}
+        {arrowHead(644, PIPE_CMD.y, 0, VIOLET, 8)}
       </motion.g>
 
-      {/* the topic chips parked on the wire midpoints */}
+      {/* the topic chips parked on the pipes, each wearing its pinned rate */}
       {topics.map((t) => (
         <g key={t.label}>
           <motion.g initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }}
@@ -149,6 +202,7 @@ function StepTopics({ labels: L }: { labels: RbRosLabels }) {
             <Chip x={t.x} y={260} label={t.label} color={t.color} fontSize={12.5} h={26} />
           </motion.g>
           <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: t.d + 0.25, duration: 0.4 }}>
+            <Lbl x={t.x} y={288} size={11.5} fill={INK2}>{t.hz}</Lbl>
             <Lbl x={t.x} y={336} size={12} fill={INK2}>{t.cap}</Lbl>
           </motion.g>
         </g>
@@ -161,9 +215,9 @@ function StepTopics({ labels: L }: { labels: RbRosLabels }) {
   );
 }
 
-/* ---------- Step 3: the message runs ---------- */
+/* ---------- Step 3: the message runs (deterministic packets) ---------- */
 
-function StepFlow({ labels: L }: { labels: RbRosLabels }) {
+function StepFlow({ labels: L, stepT }: { labels: RbRosLabels; stepT: number }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill={INK2}>{L.s3Hint}</Lbl>
@@ -180,33 +234,22 @@ function StepFlow({ labels: L }: { labels: RbRosLabels }) {
         />
       ))}
 
-      {/* photo frames: camera → planner, park at its edge, dissolve */}
-      {[0.5, 0.95, 1.4].map((d) => (
-        <motion.g key={`f${d}`} initial={{ opacity: 0, x: 326, y: 260 }}
-          animate={{ opacity: [0, 1, 1, 0], x: [326, 384, 384], y: 260 }}
-          transition={{
-            duration: 1.35, delay: d, ease: "linear",
-            x: { duration: 1.35, delay: d, times: [0, 0.55, 1], ease: "linear" },
-            opacity: { duration: 1.35, delay: d, times: [0, 0.08, 0.6, 1] },
-          }}
-        >
-          <PhotoFrameGlyph />
-        </motion.g>
-      ))}
+      {/* the pipes race their payloads at the real-rate ratio — every
+          packet phase a pure function of stepT (the kit's engine) */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.5 }}>
+        <TopicPipe x0={PIPE_IMG.x0} x1={PIPE_IMG.x1} y={PIPE_IMG.y} color={CYAN}
+          hz={ROS_HZ.image} stepT={stepT} stepDur={FLOW_DUR} payload={<PhotoFrameGlyph />} />
+        <TopicPipe x0={PIPE_CMD.x0} x1={PIPE_CMD.x1} y={PIPE_CMD.y} color={VIOLET}
+          hz={ROS_HZ.cmdVel} stepT={stepT} stepDur={FLOW_DUR} payload={<CmdArrowGlyph />} />
+        {arrowHead(394, PIPE_IMG.y, 0, CYAN, 8)}
+        {arrowHead(644, PIPE_CMD.y, 0, VIOLET, 8)}
+      </motion.g>
 
-      {/* cmd arrows: planner → driver */}
-      {[1.5, 1.95, 2.4].map((d) => (
-        <motion.g key={`c${d}`} initial={{ opacity: 0, x: 572, y: 260 }}
-          animate={{ opacity: [0, 1, 1, 0], x: [572, 636, 636], y: 260 }}
-          transition={{
-            duration: 1.2, delay: d, ease: "linear",
-            x: { duration: 1.2, delay: d, times: [0, 0.55, 1], ease: "linear" },
-            opacity: { duration: 1.2, delay: d, times: [0, 0.1, 0.65, 1] },
-          }}
-        >
-          <CmdArrowGlyph />
-        </motion.g>
-      ))}
+      {/* the pipes' pinned rates (the stream is a 15× slowdown of these) */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.4 }}>
+        <Lbl x={355} y={288} size={11.5} fill={INK2}>{L.hzImage}</Lbl>
+        <Lbl x={605} y={288} size={11.5} fill={INK2}>{L.hzCmd}</Lbl>
+      </motion.g>
 
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.4 }}>
         <Lbl x={480} y={442} size={12.5} fill={INK2}>{L.rateNote}</Lbl>
@@ -223,28 +266,30 @@ function StepFlow({ labels: L }: { labels: RbRosLabels }) {
 function StepSim({ labels: L }: { labels: RbRosLabels }) {
   const names = ["/camera", "/planner", "/driver"];
   const colors = [CYAN, VIOLET, AMBER];
-  const hopDy = [116, 94, 72]; /* hover y → landing slot y */
+  const slotY = [311, 351, 391]; /* landing slots under the metal rover */
+  const hopDy = [111, 89, 67]; /* hover y → landing slot y */
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill={INK2}>{L.s4Hint}</Lbl>
 
-      {/* SIM column: the grid world */}
+      {/* SIM column: the faked world (dashed metre grid) + the same rover */}
       <motion.g initial={{ opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1, ...EASE }}>
         <rect x={90} y={150} width={250} height={270} rx={12} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
         <Lbl x={215} y={178} size={15} weight={700} fill={CYAN}>{L.colSim}</Lbl>
         <Lbl x={215} y={198} size={12} fill={INK2}>{L.simNames}</Lbl>
-        <GridWorld />
-        <RoverFake x={190} y={300} />
+        <MetreFloor view={VIEW_SIM} wM={WORLD_W} hM={WORLD_H} cellM={CELL_M} obstacle={OBS_CELL} fake />
+        <MobileRobotGlyph pose={ROBOT_POSE} view={VIEW_SIM} />
         <Lbl x={215} y={384} size={12} fill={INK2}>{L.simSub}</Lbl>
       </motion.g>
 
-      {/* METAL column: the real rover + empty slots waiting to be filled */}
+      {/* METAL column: the real rover (same metre pose) + empty slots */}
       <motion.g initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1, ...EASE }}>
         <rect x={620} y={150} width={250} height={270} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={1.8} />
         <Lbl x={745} y={178} size={15} weight={700} fill={AMBER}>{L.colMetal}</Lbl>
         <Lbl x={745} y={198} size={12} fill={INK2}>{L.metalSub}</Lbl>
-        <RoverReal x={745} y={247} />
-        {[316, 356, 396].map((y) => (
+        <MetreFloor view={VIEW_METAL} wM={WORLD_W} hM={WORLD_H} cellM={CELL_M} obstacle={OBS_CELL} />
+        <MobileRobotGlyph pose={ROBOT_POSE} view={VIEW_METAL} />
+        {slotY.map((y) => (
           <motion.rect key={y} x={680} y={y - 16} width={130} height={32} rx={16} fill="none"
             stroke="var(--ink-3)" strokeWidth={1.2} strokeDasharray="4 4"
             initial={{ opacity: 0 }} animate={{ opacity: 0.55 }} transition={{ delay: 0.7, duration: 0.4 }} />
@@ -301,10 +346,13 @@ function StepTf({ labels: L, stepT }: { labels: RbRosLabels; stepT: number }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill={INK2}>{L.s5Hint}</Lbl>
 
-      {/* the whole tree speaks tf2 */}
+      {/* the whole tree speaks tf2 — and /tf broadcasts at 50 Hz */}
       <motion.g initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 1.0, ...EASE }} style={{ transformOrigin: "420px 129px" }}>
         <Chip x={420} y={129} label="tf2" color={ACC} fontSize={12} h={24} />
+      </motion.g>
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.4 }}>
+        <Chip x={490} y={129} label={L.hzTf} color={GREEN} fontSize={11.5} h={24} />
       </motion.g>
 
       {/* four frames of one robot, hung on one tree */}

@@ -60,6 +60,35 @@ export const EDGE: number[] = [
   1, 0, 0, 2, 3, 3, 2, 2, 2, 3,
 ];
 
+/* ---------- D13: the REAL edge operator (§5: "then edges") ----------
+   Sobel |Gx| + |Gy| over PIX with a zero-padded border, normalised to
+   the 0–6 display scale — the edges step renders THIS, never a
+   hand-authored matrix, so the drawn contour IS the computation. */
+export const PIX_COLS = 10;
+export const PIX_ROWS = 7;
+
+const at = (c: number, r: number): number =>
+  c < 0 || c >= PIX_COLS || r < 0 || r >= PIX_ROWS ? 0 : PIX[r * PIX_COLS + c];
+
+export function sobelEdges(): number[] {
+  const raw: number[] = [];
+  let max = 0;
+  for (let r = 0; r < PIX_ROWS; r++) {
+    for (let c = 0; c < PIX_COLS; c++) {
+      const gx =
+        at(c - 1, r - 1) + 2 * at(c - 1, r) + at(c - 1, r + 1) -
+        (at(c + 1, r - 1) + 2 * at(c + 1, r) + at(c + 1, r + 1));
+      const gy =
+        at(c - 1, r - 1) + 2 * at(c, r - 1) + at(c + 1, r - 1) -
+        (at(c - 1, r + 1) + 2 * at(c, r + 1) + at(c + 1, r + 1));
+      const m = Math.abs(gx) + Math.abs(gy);
+      raw.push(m);
+      if (m > max) max = m;
+    }
+  }
+  return raw.map((m) => (max === 0 ? 0 : Math.round((m / max) * 6)));
+}
+
 /* ---------- level → sampled fill (gray ramp 0-4, violet highs 5-6) ---------- */
 const PIX_FILL: Array<[string, number]> = [
   ["var(--ink-3)", 0.14],

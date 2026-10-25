@@ -2,24 +2,157 @@
 
 /* ============================================================
    Rb-ros glyph kit — node glyphs (eye / brain / gear / wheel),
-   message payloads (photo frame / cmd arrow), the fake & real
-   rovers, the sim grid world. Pure geometry only (no prose —
-   labels live in rb-ros-scene-labels.ts); imported by
+   message payloads (photo frame / cmd arrow), the TOPIC-PIPE
+   packet engine (real ROS 2 rates, deterministic in stepT) and
+   the metre floor the step-4 rover stands on. Pure geometry only
+   (no prose — labels live in rb-ros-scene-labels.ts); imported by
    rb-ros-scene.tsx exclusively.
+   D13 (rb-ros §5 + kit swap): the retired box rovers RoverReal /
+   RoverFake and the screen-space GridWorld are GONE — the robot
+   is the rb-kit MobileRobotGlyph on a metre floor drawn through
+   ONE derived view (the scene owns the fitView block).
    ============================================================ */
 
 import React from "react";
+import type { View } from "./rb-kit";
 
 const CYAN = "var(--net-cyan)";
 const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
-const ACC = "var(--mod-robotics)";
 const INK3 = "var(--ink-3)";
 
 export const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const rad = (a: number) => (a * Math.PI) / 180;
 /* quantize — Node/browser trig differ in the last ULP (hydration law) */
 const q2 = (v: number) => Math.round(v * 100) / 100;
+
+/* ============================================================
+   THE TOPIC PIPES — real ROS 2 rates, deterministic packets
+   ============================================================ */
+
+/* The pipes' pinned REAL rates (Hz). /image: a camera driver
+   publishing at the canonical 30 fps; /cmd_vel: the usual 20 Hz
+   command stream; /tf: the transform broadcast at 50 Hz. */
+export const ROS_HZ = { image: 30, cmdVel: 20, tf: 50 } as const;
+
+/* Display slowdown: 30 Hz would draw as a solid blur, so the stage
+   streams run PACKET_SLOW× slower — but the RATIO between pipes is
+   the real one (images : commands = 30 : 20 = 3 : 2) and the printed
+   Hz (the labels' hzImage / hzCmd / hzTf) carry the truth. */
+export const PACKET_SLOW = 15;
+
+/* One pipe lap = 2 × the /cmd_vel display period, so BOTH convoys
+   tile the lap exactly (3 image packets, 2 command packets) and the
+   3 : 2 ratio holds at every instant. */
+export const PACKET_LAP_S = (PACKET_SLOW / ROS_HZ.cmdVel) * 2; /* 1.5 s */
+
+export function packetPeriodS(hz: number): number {
+  return PACKET_SLOW / hz;
+}
+
+/* packets in flight on one pipe (lap / period — always exact here) */
+export function packetCount(hz: number): number {
+  return Math.round(PACKET_LAP_S / packetPeriodS(hz));
+}
+
+/* packet i's phase (0..1) along its pipe at step-clock t — a PURE
+   function of stepT (× the step's duration): no wall clock, no SMIL.
+   Packets depart every 1/period s; the negative-time branches make
+   the stream already full at stepT = 0. */
+const frac = (v: number) => v - Math.floor(v);
+export function packetPhase(stepT: number, stepDur: number, i: number, hz: number): number {
+  const t = clamp01(stepT) * stepDur;
+  return frac((t - i * packetPeriodS(hz)) / PACKET_LAP_S);
+}
+
+/* a topic pipe: faint base line + its packet stream (plain dots, or
+   the payload glyph riding each packet). Draw ORDER: the packets run
+   under whatever the scene parks on the pipe (topic chips etc.). */
+export function TopicPipe({
+  x0, x1, y, color, hz, stepT, stepDur, payload,
+}: {
+  x0: number; x1: number; y: number;
+  color: string;
+  hz: number;
+  stepT: number;
+  stepDur: number;
+  /** payload glyph instead of the plain dot (drawn centred at 0,0) */
+  payload?: React.ReactNode;
+}) {
+  const n = packetCount(hz);
+  const span = x1 - x0;
+  return (
+    <g>
+      <line x1={x0} y1={y} x2={x1} y2={y} stroke={color} strokeWidth={2} opacity={0.3} strokeLinecap="round" />
+      {Array.from({ length: n }, (_, i) => {
+        const u = packetPhase(stepT, stepDur, i, hz);
+        const x = q2(x0 + u * span);
+        const op = q2(Math.min(1, Math.min(u, 1 - u) * 7));
+        return (
+          <g key={i} transform={`translate(${x} ${y})`} opacity={op}>
+            {payload ?? <circle r={3.2} fill={color} className="dw-glow-robotics" />}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+/* ============================================================
+   THE METRE FLOOR — the sim/metal world under the kit robot
+   (the retired 4×4 screen grid, now true metres through the view)
+   ============================================================ */
+
+/* a wM × hM m floor patch with a cellM grid and one obstacle cell;
+   `fake` = the SIMULATED world (dashed grid) — the metal floor is
+   the same world with solid ink. Coordinates only through view. */
+export function MetreFloor({
+  view, wM, hM, cellM, obstacle, fake = false,
+}: {
+  view: View;
+  wM: number; hM: number; cellM: number;
+  obstacle?: { c: number; r: number };
+  fake?: boolean;
+}) {
+  const cols = Math.round(wM / cellM);
+  const rows = Math.round(hM / cellM);
+  let d = "";
+  for (let i = 0; i <= cols; i++) {
+    const p0 = view.toScreen({ x: i * cellM, y: hM });
+    const p1 = view.toScreen({ x: i * cellM, y: 0 });
+    d += `M ${p0.x} ${p0.y} L ${p1.x} ${p1.y} `;
+  }
+  for (let j = 0; j <= rows; j++) {
+    const p0 = view.toScreen({ x: 0, y: j * cellM });
+    const p1 = view.toScreen({ x: wM, y: j * cellM });
+    d += `M ${p0.x} ${p0.y} L ${p1.x} ${p1.y} `;
+  }
+  const tl = view.toScreen({ x: 0, y: hM });
+  const br = view.toScreen({ x: wM, y: 0 });
+  const ob = obstacle
+    ? (() => {
+        const otl = view.toScreen({ x: obstacle.c * cellM, y: (obstacle.r + 1) * cellM });
+        const obr = view.toScreen({ x: (obstacle.c + 1) * cellM, y: obstacle.r * cellM });
+        return (
+          <rect
+            x={otl.x} y={otl.y}
+            width={q2(obr.x - otl.x)} height={q2(obr.y - otl.y)}
+            rx={3} fill={AMBER} opacity={0.28}
+          />
+        );
+      })()
+    : null;
+  return (
+    <g>
+      <path d={d} fill="none" stroke={INK3} strokeWidth={1.1} opacity={0.55}
+        strokeDasharray={fake ? "4 3" : undefined} />
+      {ob}
+      {/* the floor's outline: solid on metal, dashed in sim */}
+      <rect x={tl.x} y={tl.y} width={q2(br.x - tl.x)} height={q2(br.y - tl.y)} fill="none"
+        stroke={INK3} strokeWidth={1.4} opacity={0.8} strokeDasharray={fake ? "5 4" : undefined} rx={4} />
+    </g>
+  );
+}
 
 /* small filled triangle pointing along `angleDeg` (0 = +x, y down) */
 export function arrowHead(x: number, y: number, angleDeg: number, color: string, s = 9) {
@@ -94,13 +227,14 @@ export function WheelGlyph({ x, y, color = AMBER, r = 14 }: { x: number; y: numb
   );
 }
 
-/* a message payload: the photo frame racing camera → planner */
+/* a message payload: the photo frame racing camera → planner
+   (slimmed in D13 — three of them convoy the 82 px pipe) */
 export function PhotoFrameGlyph({ color = CYAN }: { color?: string }) {
   return (
     <g className="dw-glow-robotics">
-      <rect x={-12} y={-9} width={24} height={18} rx={2.5} fill="var(--card)" stroke={color} strokeWidth={1.8} />
-      <circle cx={5.5} cy={-3.5} r={1.8} fill={color} />
-      <path d="M -9 5 L -3 -1 L 1 3 L 4 0 L 9 5" fill="none" stroke={color} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+      <rect x={-9} y={-7} width={18} height={14} rx={2} fill="var(--card)" stroke={color} strokeWidth={1.6} />
+      <circle cx={4.2} cy={-2.8} r={1.5} fill={color} />
+      <path d="M -7 4 L -2.5 -0.5 L 0.5 2.2 L 2.8 0 L 7 4" fill="none" stroke={color} strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round" />
     </g>
   );
 }
@@ -111,49 +245,6 @@ export function CmdArrowGlyph({ color = VIOLET }: { color?: string }) {
     <g className="dw-glow-robotics" fill="none" stroke={color} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
       <path d="M -9 0 H 4" />
       <path d="M -1 -5 L 7 0 L -1 5" />
-    </g>
-  );
-}
-
-/* METAL — the real rover (body center at x,y) */
-export function RoverReal({ x, y }: { x: number; y: number }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <line x1={0} y1={-19} x2={0} y2={-30} stroke={INK3} strokeWidth={2} />
-      <circle cy={-32} r={3} fill={ACC} />
-      <rect x={-45} y={-19} width={90} height={38} rx={10} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />
-      <circle cx={-23} cy={19} r={9} fill="var(--panel)" stroke={INK3} strokeWidth={1.8} />
-      <circle cx={23} cy={19} r={9} fill="var(--panel)" stroke={INK3} strokeWidth={1.8} />
-      <circle cx={22} cy={-4} r={3.2} fill={CYAN} />
-      <circle cx={10} cy={-4} r={3.2} fill={CYAN} opacity={0.55} />
-    </g>
-  );
-}
-
-/* SIM — the same rover, faked (dashed) */
-export function RoverFake({ x, y, color = ACC }: { x: number; y: number; color?: string }) {
-  return (
-    <g transform={`translate(${x} ${y})`} opacity={0.9}>
-      <rect x={-17} y={-9} width={34} height={18} rx={5} fill="none" stroke={color} strokeWidth={1.8} strokeDasharray="4 3" />
-      <circle cx={-8} cy={11} r={4.5} fill="none" stroke={INK3} strokeWidth={1.5} strokeDasharray="3 2.5" />
-      <circle cx={8} cy={11} r={4.5} fill="none" stroke={INK3} strokeWidth={1.5} strokeDasharray="3 2.5" />
-      <circle cx={10} cy={-1} r={2.2} fill="none" stroke={color} strokeWidth={1.5} strokeDasharray="2.5 2" />
-    </g>
-  );
-}
-
-/* SIM — the grid world (4×4, one amber obstacle cell) */
-export function GridWorld() {
-  const x = 155;
-  const y = 224;
-  const s = 30;
-  const n = 4;
-  let d = "";
-  for (let i = 0; i <= n; i++) d += `M ${x + i * s} ${y} V ${y + n * s} M ${x} ${y + i * s} H ${x + n * s} `;
-  return (
-    <g>
-      <path d={d} fill="none" stroke={INK3} strokeWidth={1.1} opacity={0.55} />
-      <rect x={x + 3 * s + 3} y={y + 3} width={s - 6} height={s - 6} rx={3} fill={AMBER} opacity={0.28} />
     </g>
   );
 }

@@ -4,6 +4,12 @@
    EN mirrors it. Every visible string lives here — the .tsx
    carries geometry only (Latin identifiers /camera, /image,
    tf2 … stay in the scene as terminology).
+   D13 (rb-ros §5 note): the pipes' rates are pinned REAL ROS 2
+   numbers — /image 30 Hz, /cmd_vel 20 Hz, /tf 50 Hz — as the
+   hzImage / hzCmd / hzTf keys; rateNote carries the same truth
+   plus the honest "stage runs slower" clause (the drawn packet
+   streams are a 15× slowdown; the ratio and the printed Hz are
+   the real ones).
    ============================================================ */
 
 export interface RbRosLabels {
@@ -19,9 +25,11 @@ export interface RbRosLabels {
   rolePlanner: string;
   roleDriver: string;
   splitNote: string;
-  /* step 2 — the named wires */
+  /* step 2 — the named pipes */
   capImage: string;
   capCmd: string;
+  hzImage: string;
+  hzCmd: string;
   wireNote: string;
   /* step 3 — the message runs */
   rateNote: string;
@@ -38,6 +46,7 @@ export interface RbRosLabels {
   tfT1: string;
   tfT2: string;
   tfT3: string;
+  hzTf: string;
   tfSummary: string;
 }
 
@@ -56,8 +65,10 @@ export const RB_ROS_SCENE_LABELS: Record<"ar" | "en", RbRosLabels> = {
     splitNote: "برامج صغيرة مستقلة، كل واحدة تبيع خدمة واحدة",
     capImage: "الكاميرا تنشر",
     capCmd: "المخطِّط يأمر",
+    hzImage: "٣٠ هرتز",
+    hzCmd: "٢٠ هرتز",
     wireNote: "المخطِّط يسمع من دون أن تعلّم الكاميرا بوجوده",
-    rateNote: "عشرات الرسائل في الثانية",
+    rateNote: "على الحديد: ٣٠ صورة و٢٠ أمر سرعة كل ثانية — الرسم أبطأ لتراه عينك",
     talkChip: "العقد تتكلم، ولا أحد يدخل داخل جاره",
     colSim: "المحاكي",
     simNames: "Gazebo · Isaac · Webots",
@@ -69,6 +80,7 @@ export const RB_ROS_SCENE_LABELS: Record<"ar" | "en", RbRosLabels> = {
     tfT1: "تحويل world → base",
     tfT2: "تحويل base → camera",
     tfT3: "تحويل camera → ball",
+    hzTf: "٥٠ هرتز",
     tfSummary: "سؤال واحد يتكرر في كل عقدة تتحرك",
   },
   en: {
@@ -85,8 +97,10 @@ export const RB_ROS_SCENE_LABELS: Record<"ar" | "en", RbRosLabels> = {
     splitNote: "small independent programs, each selling exactly one service",
     capImage: "camera publishes",
     capCmd: "planner commands",
+    hzImage: "30 Hz",
+    hzCmd: "20 Hz",
     wireNote: "the planner listens without the camera ever knowing it exists",
-    rateNote: "dozens of messages per second",
+    rateNote: "on metal: 30 images and 20 speed commands every second — the drawing runs slower so your eye can follow",
     talkChip: "nodes talk, nobody reaches inside",
     colSim: "SIM",
     simNames: "Gazebo · Isaac · Webots",
@@ -98,6 +112,7 @@ export const RB_ROS_SCENE_LABELS: Record<"ar" | "en", RbRosLabels> = {
     tfT1: "transform world → base",
     tfT2: "transform base → camera",
     tfT3: "transform camera → ball",
+    hzTf: "50 Hz",
     tfSummary: "one question, repeated in every moving node",
   },
 };

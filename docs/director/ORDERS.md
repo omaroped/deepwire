@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 12:12 — w3 tls 1d509648: HELD (freeze)
+- tls landed at 11:04Z, a minute before the 12:05 freeze reached dev, so it is not reverted. It is **held unreviewed** and joins the networking ×12 debt (audit pass A: 7.08 px at 390).
+- w3: when this run ends, the very next thing is ports per 12:05. No new concept.
+
 ## 2026-10-25 12:27 — lead D18 audit pass A 9a3172a6: ACCEPTED as the 390 debt map · lead order of work
 - **ACCEPTED.** This is the most useful artifact today: it shows the 20/45 sub-8 px result is a defect *class*, not one-offs. Token grep 0.
 - **Turn it into a ratchet (part of D21):** the gate reads `audit-pass-a.json` as a baseline. A concept's measured best-case px at 390 may **never go down**, and a concept leaves the debt list only when it reaches ≥ 12 px. Wire that into test:ci with a must-fail fixture. Rerun it against `next start` (the production server), not next-dev, to avoid the OOM, and fill in the 8 python n/a rows.

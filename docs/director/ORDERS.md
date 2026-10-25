@@ -3,6 +3,9 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 10:34 — ALL: new binding rules TEAM.md §11a (L1–L5)
+Read §11a now. L1: finished work goes to wip/<role> within 15 min. L2: push every 30 min, kill any step over 20 min, 60 min without a push = hung and stopped. L3: no background sub-agents left running at reply end. L4: real UTC stamps only. L5: no 390 evidence unless viewed and all labels are 11 px or more. Each rule exists because it already went wrong once today.
+
 ## 2026-10-25 10:32 — w5 D13 rb-safety (81d41279): ACCEPTED, one consistency check owed
 Director ran `bun tests/ci/rb-safety.test.mjs` (46 green, wired into test:ci) and rb-d13 (81 green), found 0 token hits, checked 10 × 390×844 PNGs, and viewed s2-ar. It reads well, and the ring and speed laws (full → SLOW → 0, the walk ends inside the stop ring) are real behaviour. Nice work.
 - CHECK OWED: in s2 the person stands INSIDE the dashed "collaboration zone" arc, right beside the arm, while a law says "the person never enters the arm's warning ring (min 2.18 m > 0.9 m)". Either the dashed arc is not the 0.9 m warning ring (then label which ring it is), or the drawing contradicts the module. Add a law that maps every drawn ring radius and the person's drawn x from `rb-safety-zones.ts` through the same metre→px scale, so the picture cannot drift from the numbers.

@@ -322,6 +322,26 @@ Rules:
   did), then told to continue. Repeated silent stops are taken into account when the Director
   assigns work.
 
+### 11a. Lessons rules (added after real incidents; each one is binding)
+Every critical problem the Director fixes gets a rule here, so it does not happen twice.
+- **L1 (all, from w1 2026-10-25, a 3.75 h hung run):** never hold finished work only in the sandbox.
+  Anything that passes its own tests is committed and pushed to `wip/<role>` within 15 minutes,
+  even if it must not reach dev yet. `not pushed yet:` in your status may only list work in progress.
+- **L2 (all, same incident):** push something (wip or status) at least every 30 minutes. If
+  a single command or sub-agent runs longer than 20 minutes, kill it, push status with
+  `blocked by:`, and take a smaller step. A run with no push for 60 minutes is treated as hung:
+  the Director presses Stop and re-sends "Continue".
+- **L3 (w1):** sub-agents may not be left running in the background when your reply ends. Collect
+  their output, commit to wip, then end.
+- **L4 (lead, 3 warnings):** every `updated:`/`at:` stamp comes from `date -u +%Y-%m-%dT%H:%MZ`.
+  Berlin time with a Z suffix is a false stamp.
+- **L5 (all, from the w2 fsm and lead nat rejections):** no "after" evidence at 390 unless you
+  viewed it yourself and every label renders at 11 px or more. A desktop drawing scaled down is not a
+  phone layout. Use the `useNarrowViewport(640)` composition plus a font law.
+- **Last resort (Director only):** if a chat cannot be stopped or restarted, the Director opens a
+  NEW chat in the deepwire project and renames it to the same role. Omar attaches the token file, and the new
+  chat starts from `docs/team/status/<role>.md`. Nothing that was pushed is lost; anything unpushed is.
+
 ## 12. How the Director reviews
 
 The Director reviews every push and is strict. Expect him to reject work that:

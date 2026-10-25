@@ -264,8 +264,8 @@ export function MStepPuzzle({ labels: L }: MStepProps) {
           </Lbl>
         </g>
         {/* the knot: map ↔ pose, arrows both ways */}
-        <Chip x={250} y={64} label={L.mapQ} color={CYAN} fontSize={32} h={52} />
-        <Chip x={710} y={64} label={L.poseQ} color={VIOLET} fontSize={32} h={52} />
+        <Chip x={250} y={64} label={L.mapQ} color={CYAN} fontSize={36} h={52} />
+        <Chip x={710} y={64} label={L.poseQ} color={VIOLET} fontSize={36} h={52} />
         <g fill="none" strokeWidth={3}>
           <path d="M 348 48 C 430 22 545 22 622 48" stroke={CYAN} />
           <path d="M 622 82 C 545 106 430 106 348 82" stroke={VIOLET} />
@@ -417,7 +417,7 @@ export function MStepClosure({ labels: L, stepT }: MStepProps) {
           const start = k === 0;
           return <circle key={k} cx={s.x} cy={s.y} r={start ? 20 : 16} fill="var(--card)" stroke={start ? GREEN : "var(--ink-2)"} strokeWidth={start ? 3.5 : 2.5} />;
         })}
-        <Chip x={300} y={486} label={L.startNode} color={GREEN} fontSize={32} h={50} />
+        <Chip x={300} y={486} label={L.startNode} color={GREEN} fontSize={36} h={50} />
       </MStage>
       <MPanel>
         <MHint text={L.s4Hint} />
@@ -448,7 +448,7 @@ export function MStepEverywhere({ labels: L }: MStepProps) {
         <Room walls={WALLS} view={VIEW} />
         <MobileRobotGlyph pose={GRAPH_NODES_RELAXED[0]} view={VIEW} />
         <Check x={home.x + 52} y={home.y - 40} size={44} color={GREEN} />
-        <Chip x={856} y={64} label={`${numIn(L.lang, String(cov))}%`} color={GREEN} fontSize={32} h={52} />
+        <Chip x={856} y={64} label={`${numIn(L.lang, String(cov))}%`} color={GREEN} fontSize={36} h={52} />
       </MStage>
       <MPanel>
         <MHint text={L.s5Hint} />

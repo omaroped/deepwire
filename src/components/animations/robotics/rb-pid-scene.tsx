@@ -32,6 +32,13 @@
    StepRing/StepLanes/StepEverywhere stay here (no plot boxes).
    All prose lives in rb-pid-scene-labels.ts; the .tsx carries
    geometry and Latin math tokens only.
+   - Below 640 px (D12 phone) the composition switches to the
+     authored-at-phone STACKED layout of rb-pid-scene-mobile
+     (+ rb-pid-mobile-panels, the barrel pattern): stage band
+     on top, the step's plot panel under it — same plant, same
+     plot law, all five steps. The hook is SSR-safe (the server
+     and the first client render stay desktop; matchMedia flips
+     after mount), the accepted rb-ik/rb-kinematics pattern.
    ============================================================ */
 
 import React from "react";
@@ -47,6 +54,10 @@ import {
   ACC, AMBER, CYAN, GREEN, VIOLET,
   StepError, StepRace, plotPath, seriesExtent,
 } from "./rb-pid-scene-steps";
+import {
+  MStepRing, MStepError, MStepLanes, MStepRace, MStepEverywhere,
+} from "./rb-pid-scene-mobile";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 
 const rad = (a: number) => (a * Math.PI) / 180;
 
@@ -61,6 +72,28 @@ function arrowHead(x: number, y: number, angleDeg: number, color: string, s = 9)
 
 export function RbPidScene({ step, stepT = 0, labels }: GuidedSceneProps<RbPidLabels>) {
   const L = labels;
+  /* ---------- D12 phone (390): the stacked composition ----------
+     Below 640 px the 960×540 stage fell under the 12 px law;
+     switch to the phone-shaped layout of rb-pid-scene-mobile —
+     stage band on top, the step's plot panel under it, same
+     plant data and the same plot geometry law. SSR-safe like
+     the accepted rb-ik pattern (D4l): the server render and
+     the first client render are desktop, then matchMedia
+     flips — never the home page. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <Scene title={L.title} dwg="DWG RBT-02 · PID LOOP" accentVar={ACC} w={390} h={680}>
+        <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
+        {step === 0 ? <MStepRing labels={L} /> : null}
+        {step === 1 ? <MStepError labels={L} stepT={stepT} /> : null}
+        {step === 2 ? <MStepLanes labels={L} /> : null}
+        {step === 3 ? <MStepRace labels={L} stepT={stepT} /> : null}
+        {step === 4 ? <MStepEverywhere labels={L} /> : null}
+      </Scene>
+    );
+  }
+
   return (
     <Scene title={L.title} dwg="DWG RBT-02 · PID LOOP" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

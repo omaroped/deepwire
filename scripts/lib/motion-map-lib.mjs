@@ -240,7 +240,7 @@ export function scanScene(src, scenePath, fallbackBase) {
     if (!parsed) { i++; return; } /* not JSX after all */
     const { attrs, selfClose } = parsed;
 
-    const claimAttr = attrs.get("data-motion-map");
+    const claimAttr = attrs.get("data-motion-map") ?? attrs.get("motionMap"); /* motionMap prop alias (D8, lead) */
     const claim = claimAttr && claimAttr.quoted ? claimAttr.v : claimAttr ? claimAttr.v.trim() : null;
 
     let selfMotion = false;

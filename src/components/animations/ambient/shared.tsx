@@ -355,15 +355,19 @@ export function GlowNode({
   r = 6,
   color = "var(--net-cyan)",
   dur = 9,
+  motionMap,
 }: {
   x: number;
   y: number;
   r?: number;
   color?: string;
   dur?: number;
+  /** motion-map claim "elementId:ideaId" (S300 law) — emitted as
+   *  data-motion-map on the root so the gate sees the claim. */
+  motionMap?: string;
 }) {
   return (
-    <g>
+    <g {...(motionMap ? { "data-motion-map": motionMap } : {})}>
       <circle cx={x} cy={y} r={r} fill={color}>
         <animate attributeName="r" values={`${r};${r * 1.45};${r}`} dur={`${dur}s`} repeatCount="indefinite" />
         <animate attributeName="opacity" values="1;.45;1" dur={`${dur}s`} repeatCount="indefinite" />

@@ -1,269 +1,285 @@
 "use client";
 
 /* ============================================================
-   Rb-planning guided scene (960×540) — DWG RBT-11 · PLANNING
-   The through-line: the floor becomes a grid, the wave floods it,
-   the path reads against the current, then grows wheels.
-   1. setup — 10×6 cells, three obstacle blocks, start and goal marked
-   2. the cost wave floods from the goal in ring order (precomputed
-      BFS table — the wave bends around every obstacle)
-   3. the trace — arrows point downhill, path cells light in order,
-      a rover dot rides the lit chain (position = stepT, deterministic)
-   4. the smoothing — the blocky polyline draws, the spline overtakes it,
-      the rover re-drives on the curve
-   5. alternatives — a precomputed RRT sprouts from the start; one
-      branch reaches the goal and glows
+   Rb-planning guided scene (960×540) — REBUILT per Director §5
+   (D9). The stage is the scenario's REAL occupancy grid — the
+   kit's OccupancyGrid primitive (the same grid world SLAM uses,
+   here fully KNOWN: free cells white, blocked dark), mapped by
+   the ONE kit view (24 px pad). Every number on stage is the
+   scenario's real run (src/lib/planning — CI-pinned against a
+   BFS oracle): the A* event stream, the g/h labels, the optimal
+   cost, the manhattan foil. The ONLY robot is the kit's
+   MobileRobotGlyph, driving the planner's own answer.
+
+   1. the map — grid + A (start) / B (goal) + the planner-knows
+      note; the greedy straight line GHOSTED (dashed danger) as
+      the question "why not just walk straight?"
+   2. A* expands — expansionAt(k) replayed with k =
+      floor(smooth(stepT) · cost): closed cells tinted green,
+      open cells amber (plain rects, recomputed per render),
+      g/h labels on ≤ 6 frontier cells (labelledCells(k)); the
+      legend counts are the replay's live open/closed counts
+   3. the path — the optimal path's cells light in order from
+      buildAstarRun().path as violet + the center polyline draws;
+      honest chips: cost vs manhattan, both computed
+   4. the robot drives — MobileRobotGlyph walks the path in
+      world metres at constant speed (segment-to-segment on
+      stepT), the kit trail behind, a live travelled-metres
+      readout (kit fmtLen)
+   5. greedy fails — the straight line draws and SLAMS into
+      wall B (buildGreedyRun().hit): danger X on the hit cell,
+      the A* path ghosts around it, comparison chips (greedy:
+      failed vs A* cost) + the nav2 real-life note
+
+   Determinism: render is a pure function of (step, stepT) plus
+   the precomputed scenario — no Math.random, no clock reads;
+   every coordinate passes the kit view (q2); U+2212 n/a (no
+   negatives on this stage). Motion: framer INTRO for step
+   entry, stepT-driven re-render for the frontier/path/robot —
+   no per-cell framer.
    ============================================================ */
 
-import React from "react";
 import { motion } from "framer-motion";
-import { Scene, Lbl, Chip, Aura, Check } from "../shared";
+import { Scene, Lbl, Chip, Note } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RbPlanningLabels } from "./rb-planning-scene-labels";
-import { GX0, GY0, CW, CH, COLS, ROWS, GOAL, START, RINGS, ringAt, cellCenter, PATH_CELLS, SAMPLES, RRT, RRT_GOAL_BRANCH, RRT_NODES, StepArrow, FlagGlyph, MiniRover } from "./rb-planning-kit";
+import { MobileRobotGlyph, fmtLen, q2, type WorldPt } from "./rb-kit";
+import {
+  buildAstarRun,
+  buildGreedyRun,
+  expansionAt,
+  labelledCells,
+  cellToWorld,
+  START,
+  GOAL,
+  RES,
+} from "@/lib/planning/scenario";
+import { manhattan } from "@/lib/planning/astar";
+import {
+  ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, INK3, VIEW,
+  clamp01, lerp, smooth, StageGrid, CellRect, WorldPath, fillTpl, fmtCount,
+} from "./rb-planning-scene-parts";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
-const ACC = "var(--mod-robotics)";
-const GREEN = "var(--net-green)";
-const AMBER = "var(--net-amber)";
-const VIOLET = "var(--net-violet)";
-const INK3 = "var(--ink-3)";
+/* ---------- the ONE shared run (memoized inside the scenario) ---------- */
 
-/* deterministic derivations of the precomputed table */
-const ALL_CELLS: Array<[number, number, number]> = [];
-const BLOCKED: Array<[number, number]> = [];
-RINGS.forEach((ring, idx) => {
-  const c = idx % COLS;
-  const r = Math.floor(idx / COLS);
-  if (ring < 0) BLOCKED.push([c, r]);
-  else ALL_CELLS.push([c, r, ring]);
-});
+const R = buildAstarRun();
+const GR = buildGreedyRun();
+const COST = R.cost; /* 24 steps on the shipped layout (CI-pinned) */
+const MANH = manhattan(START, GOAL); /* the straight-line fantasy */
+const N = R.path.length; /* path cells (cost + 1) */
 
-function GridFrame() {
-  return (
-    <g>
-      <rect x={GX0} y={GY0} width={COLS * CW} height={ROWS * CH} rx={8} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-      {Array.from({ length: COLS + 1 }).map((_, k) => (
-        <line key={`v${k}`} x1={GX0 + k * CW} y1={GY0} x2={GX0 + k * CW} y2={GY0 + ROWS * CH} stroke="var(--hairline)" strokeWidth={1} />
-      ))}
-      {Array.from({ length: ROWS + 1 }).map((_, k) => (
-        <line key={`h${k}`} x1={GX0} y1={GY0 + k * CH} x2={GX0 + COLS * CW} y2={GY0 + k * CH} stroke="var(--hairline)" strokeWidth={1} />
-      ))}
-      {BLOCKED.map(([c, r]) => (
-        <rect key={`b${c}-${r}`} x={GX0 + c * CW + 3} y={GY0 + r * CH + 3} width={CW - 6} height={CH - 6} rx={5} fill={AMBER} opacity={0.3} stroke={AMBER} strokeWidth={1.4} />
-      ))}
-    </g>
-  );
+const START_W = cellToWorld(START.c, START.r);
+const GOAL_W = cellToWorld(GOAL.c, GOAL.r);
+const HIT_W = GR.hit ? cellToWorld(GR.hit.c, GR.hit.r) : null;
+const TOTAL_M = (N - 1) * RES; /* the path's length in metres */
+
+const pathCenter = (i: number): WorldPt => cellToWorld(R.path[i].c, R.path[i].r);
+
+/* the drawn portion of the path polyline: `upto` whole segments
+   + a partial one — a pure function of the player clock */
+function drawnPath(upto: number, frac: number): WorldPt[] {
+  const pts: WorldPt[] = [];
+  for (let i = 0; i <= Math.min(upto, N - 1); i++) pts.push(pathCenter(i));
+  if (upto < N - 1 && frac > 0) {
+    const a = pathCenter(upto);
+    const b = pathCenter(upto + 1);
+    pts.push({ x: q2(lerp(a.x, b.x, frac)), y: q2(lerp(a.y, b.y, frac)) });
+  }
+  return pts;
 }
+
+/* ============================================================
+   The scene — 5 steps, exact GuidedSceneProps signature
+   ============================================================ */
 
 export function RbPlanningScene({ step, stepT = 0, labels }: GuidedSceneProps<RbPlanningLabels>) {
   const L = labels;
+  const hints = [L.s1Hint, L.s2Hint, L.s3Hint, L.s4Hint, L.s5Hint];
   return (
     <Scene title={L.title} dwg="DWG RBT-11 · PLANNING" accentVar={ACC}>
-      <Lbl x={480} y={54} size={20} weight={700}>
-        {L.title}
-      </Lbl>
-      {step === 0 ? <StepSetup labels={L} /> : null}
-      {step === 1 ? <StepWave labels={L} /> : null}
-      {step === 2 ? <StepTrace labels={L} stepT={stepT} /> : null}
-      {step === 3 ? <StepSmooth labels={L} /> : null}
-      {step === 4 ? <StepTree labels={L} /> : null}
+      {/* the top band is the only label lane above the grid */}
+      <Lbl x={480} y={30} size={20} weight={700}>{L.title}</Lbl>
+      <Lbl x={742} y={30} size={14} fill="var(--ink-2)">{hints[step] ?? L.s1Hint}</Lbl>
+      {step === 0 ? <StepMap labels={L} /> : null}
+      {step === 1 ? <StepExpand labels={L} stepT={stepT} /> : null}
+      {step === 2 ? <StepPath labels={L} stepT={stepT} /> : null}
+      {step === 3 ? <StepDrive labels={L} stepT={stepT} /> : null}
+      {step === 4 ? <StepGreedy labels={L} stepT={stepT} /> : null}
     </Scene>
   );
 }
 
-/* ---------- Step 1: the grid and the goal ---------- */
+/* ---------- Step 1: the map is known — why not walk straight? ---------- */
 
-function StepSetup({ labels: L }: { labels: RbPlanningLabels }) {
-  const [sc, sr] = cellCenter(...START);
-  const [gc, gr] = cellCenter(...GOAL);
+function StepMap({ labels: L }: { labels: RbPlanningLabels }) {
+  const a = VIEW.toScreen(START_W);
+  const b = VIEW.toScreen(GOAL_W);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s1Hint}
-      </Lbl>
-      <GridFrame />
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 0.5 }}>
-        <rect x={GX0 + START[0] * CW + 3} y={GY0 + START[1] * CH + 3} width={CW - 6} height={CH - 6} rx={5} fill={GREEN} opacity={0.2} stroke={GREEN} strokeWidth={1.6} />
-        <MiniRover x={sc} y={sr} />
-        <Chip x={sc} y={440} label={L.startCell} color={GREEN} fontSize={12} h={27} />
+      <StageGrid labels={L} />
+      {/* the greedy question — the straight line, ghosted */}
+      <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={DANGER} strokeWidth={2.4} strokeDasharray="7 7" opacity={0.5} />
+      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, ...EASE }}>
+        <Note x={784} y={136} w={156} title={L.knownMapTitle} lines={[L.knownMapBody]} color={ACC} size={14} />
       </motion.g>
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.65, duration: 0.5 }}>
-        <rect x={GX0 + GOAL[0] * CW + 3} y={GY0 + GOAL[1] * CH + 3} width={CW - 6} height={CH - 6} rx={5} fill={VIOLET} opacity={0.2} stroke={VIOLET} strokeWidth={1.6} />
-        <FlagGlyph x={gc} y={gr} />
-        <Chip x={gc} y={126} label={L.goalCell} color={VIOLET} fontSize={12} h={27} />
+      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, ...EASE }}>
+        <Chip x={610} y={516} label={L.ghostQ} color={DANGER} fontSize={14} h={30} />
       </motion.g>
     </motion.g>
   );
 }
 
-/* ---------- Step 2: the wave floods ---------- */
+/* ---------- Step 2: A* expands — the frontier floods the walls ---------- */
 
-function StepWave({ labels: L }: { labels: RbPlanningLabels }) {
-  const [gc, gr] = cellCenter(...GOAL);
+function StepExpand({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: number }) {
+  /* the replay clock: k closes revealed by the player clock (scenario law) */
+  const k = Math.max(0, Math.min(COST, Math.floor(smooth(stepT) * COST)));
+  const st = expansionAt(k);
+  const few = labelledCells(k);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s2Hint}
-      </Lbl>
-      <GridFrame />
-      {/* ring-order flood: each cell pops when its ring arrives */}
-      {ALL_CELLS.map(([c, r, ring]) => (
-        <motion.rect
-          key={`${c}-${r}`}
-          x={GX0 + c * CW + 2}
-          y={GY0 + r * CH + 2}
-          width={CW - 4}
-          height={CH - 4}
-          rx={5}
-          fill={GREEN}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.2 }}
-          transition={{ delay: 0.2 + ring * 0.16, duration: 0.35 }}
-        />
+      <StageGrid labels={L} />
+      {/* closed green / open amber — plain rects, recomputed per render */}
+      {st.closedCells.map((c, i) => (
+        <CellRect key={`cl${i}`} c={c.c} r={c.r} fill={GREEN} opacity={0.18} />
       ))}
-      {/* sample readouts: the counter the wave carries */}
-      {SAMPLES.map(([c, r]) => (
-        <motion.g key={`n${c}-${r}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 + ringAt(c, r) * 0.16, duration: 0.3 }}>
-          <Lbl x={cellCenter(c, r)[0]} y={cellCenter(c, r)[1] + 1} size={13} weight={700} fill={GREEN}>
-            {`${ringAt(c, r)}`}
-          </Lbl>
-        </motion.g>
+      {st.openCells.map((o, i) => (
+        <CellRect key={`op${i}`} c={o.cell.c} r={o.cell.r} fill={AMBER} opacity={0.24} />
       ))}
-      <Chip x={480} y={124} label={L.waveChip} color={GREEN} fontSize={12} h={27} />
-      <Chip x={gc} y={126} label={L.goalCell} color={VIOLET} fontSize={12} h={27} />
-    </motion.g>
-  );
-}
-
-/* ---------- Step 3: reading the path ---------- */
-
-function StepTrace({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: number }) {
-  const [gc, gr] = cellCenter(...GOAL);
-  /* the rover rides the lit chain — deterministic on the player clock */
-  const idx = Math.min(PATH_CELLS.length - 1, stepT * (PATH_CELLS.length - 1));
-  const i0 = Math.floor(idx);
-  const f = idx - i0;
-  const [ax, ay] = cellCenter(...PATH_CELLS[i0]);
-  const [bx, by] = cellCenter(...PATH_CELLS[Math.min(i0 + 1, PATH_CELLS.length - 1)]);
-  const rx = ax + (bx - ax) * f;
-  const ry = ay + (by - ay) * f;
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s3Hint}
-      </Lbl>
-      <GridFrame />
-      {/* path cells light sequentially toward the goal */}
-      {PATH_CELLS.map(([c, r], i) => (
-        <motion.rect
-          key={`p${c}-${r}`}
-          x={GX0 + c * CW + 2}
-          y={GY0 + r * CH + 2}
-          width={CW - 4}
-          height={CH - 4}
-          rx={5}
-          fill={GREEN}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.42 }}
-          transition={{ delay: 0.25 + i * 0.14, duration: 0.25 }}
-        />
-      ))}
-      {/* arrows read downhill: each cell points to its cheaper neighbor */}
-      {PATH_CELLS.slice(0, -1).map(([c, r], i) => {
-        const [nc, nr] = PATH_CELLS[i + 1];
-        const angle = nc > c ? 0 : nc < c ? 180 : nr < r ? -90 : 90;
-        const [cx, cy] = cellCenter(c, r);
+      {/* the g/h labels — ≤ 6, each inside its own cell (lane law) */}
+      {few.map((l, i) => {
+        const s = VIEW.toScreen(cellToWorld(l.cell.c, l.cell.r));
         return (
-          <motion.g key={`a${c}-${r}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 + i * 0.14, duration: 0.2 }}>
-            <StepArrow cx={cx} cy={cy} angle={angle} />
-          </motion.g>
+          <g key={`gh${i}`}>
+            <Lbl x={s.x} y={q2(s.y - 8)} size={14} weight={700} fill="var(--ink)">
+              {fillTpl(L.ghG, { g: fmtCount(l.g, L.lang) })}
+            </Lbl>
+            <Lbl x={s.x} y={q2(s.y + 9)} size={14} weight={700} fill="var(--ink-2)">
+              {fillTpl(L.ghH, { h: fmtCount(l.h, L.lang) })}
+            </Lbl>
+          </g>
         );
       })}
-      <MiniRover x={rx} y={ry} />
-      <Chip x={480} y={474} label={L.traceChip} color={GREEN} fontSize={12.5} h={28} />
-      <Chip x={gc} y={126} label={L.goalCell} color={VIOLET} fontSize={12} h={27} />
-    </motion.g>
-  );
-}
-
-/* ---------- Step 4: the smoothing ---------- */
-
-const BLOCKY = `M ${PATH_CELLS.map(([c, r]) => cellCenter(c, r).join(" ")).join(" L ")}`;
-const SPLINE = "M 219 392 C 215 320 210 260 248 226 C 290 196 350 172 423 172 L 741 172";
-
-function StepSmooth({ labels: L }: { labels: RbPlanningLabels }) {
-  const [sc] = cellCenter(...START);
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s4Hint}
-      </Lbl>
-      <GridFrame />
-      {/* the blocky grid path draws first */}
-      <motion.path d={BLOCKY} fill="none" stroke={INK3} strokeWidth={2} strokeDasharray="5 6" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.35, duration: 1.2, ease: "linear" }} />
-      {/* the spline overtakes it */}
-      <motion.path d={SPLINE} fill="none" stroke={GREEN} strokeWidth={3} strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.7, duration: 1.2, ease: "easeInOut" }} />
-      {/* the rover re-drives on the curve */}
-      <motion.g
-        initial={{ opacity: 0, x: sc, y: 392 }}
-        animate={{ opacity: 1, x: [219, 217, 240, 430, 741], y: [392, 310, 215, 172, 172] }}
-        transition={{ duration: 1.4, delay: 3.0, times: [0, 0.25, 0.5, 0.75, 1], ease: "linear", opacity: { duration: 0.2, delay: 3.0 } }}
-      >
-        <MiniRover x={0} y={0} />
-      </motion.g>
-      <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.5 }}>
-        <Chip x={300} y={474} label={L.gridPath} color={INK3} fontSize={12.5} h={28} />
-      </motion.g>
-      <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.9, duration: 0.5 }}>
-        <Chip x={620} y={474} label={L.smoothedPath} color={GREEN} fontSize={12.5} h={28} />
+      {/* the legend — the replay's LIVE open/closed counts */}
+      <rect x={930} y={133} width={14} height={14} rx={3} fill={GREEN} opacity={0.35} stroke={GREEN} strokeWidth={1.2} />
+      <Lbl x={870} y={141} size={14} weight={700} fill={GREEN}>{fillTpl(L.closedLegend, { n: fmtCount(st.closedCells.length, L.lang) })}</Lbl>
+      <rect x={930} y={163} width={14} height={14} rx={3} fill={AMBER} opacity={0.4} stroke={AMBER} strokeWidth={1.2} />
+      <Lbl x={870} y={171} size={14} weight={700} fill={AMBER}>{fillTpl(L.openLegend, { n: fmtCount(st.openCells.length, L.lang) })}</Lbl>
+      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, ...EASE }}>
+        <Chip x={870} y={216} label={L.ghLegend} color={AMBER} fontSize={14} h={30} />
       </motion.g>
     </motion.g>
   );
 }
 
-/* ---------- Step 5: when the tree? ---------- */
+/* ---------- Step 3: the path — the algorithm's own answer ---------- */
 
-function StepTree({ labels: L }: { labels: RbPlanningLabels }) {
-  const [gc, gr] = cellCenter(...GOAL);
+function StepPath({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: number }) {
+  const p = smooth(clamp01(stepT / 0.8));
+  const upto = Math.min(N - 1, Math.floor(p * (N - 1)));
+  const frac = p * (N - 1) - upto;
+  const lit = upto + (frac > 0 ? 1 : 0);
+  const cost = fillTpl(L.costChip, { n: fmtCount(COST, L.lang) });
+  const straight = fillTpl(L.straightChip, { n: fmtCount(MANH, L.lang) });
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s5Hint}
-      </Lbl>
-      <GridFrame />
-      {/* the sampled tree sprouts branch by branch */}
-      {RRT.map(([x1, y1, x2, y2], k) => (
-        <motion.path
-          key={`br${k}`}
-          d={`M ${x1} ${y1} L ${x2} ${y2}`}
-          fill="none"
-          stroke={k === RRT_GOAL_BRANCH ? GREEN : VIOLET}
-          strokeWidth={k === RRT_GOAL_BRANCH ? 2.8 : 1.8}
-          strokeLinecap="round"
-          opacity={k === RRT_GOAL_BRANCH ? 0.95 : 0.45}
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ delay: 0.25 + k * 0.22, duration: 0.45, ease: "linear" }}
-        />
+      <StageGrid labels={L} />
+      {R.path.slice(0, lit).map((c, i) => (
+        <CellRect key={`p${i}`} c={c.c} r={c.r} fill={VIOLET} opacity={0.4} />
       ))}
-      {RRT_NODES.map(([x, y], k) => (
-        <motion.circle key={`nd${k}`} cx={x} cy={y} r={2.6} fill={VIOLET} opacity={0.55} initial={{ opacity: 0 }} animate={{ opacity: 0.55 }} transition={{ delay: 0.3 + k * 0.18, duration: 0.3 }} />
+      <WorldPath pts={drawnPath(upto, frac)} color={VIOLET} width={3} opacity={0.9} />
+      {/* the honest readout: cost vs manhattan — both computed */}
+      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, ...EASE }}>
+        <Chip x={870} y={140} label={cost} color={VIOLET} fontSize={14} h={30} glow />
+      </motion.g>
+      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, ...EASE }}>
+        <Chip x={870} y={178} label={straight} color={INK3} fontSize={14} h={30} />
+      </motion.g>
+      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, ...EASE }}>
+        <Note x={784} y={224} w={156} title={L.pathNote} lines={[L.pathNoteBody]} color={VIOLET} size={14} />
+      </motion.g>
+    </motion.g>
+  );
+}
+
+/* ---------- Step 4: the robot drives the answer ---------- */
+
+function StepDrive({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: number }) {
+  /* constant speed along the path, world metres (segment-to-segment) */
+  const s = clamp01(stepT) * TOTAL_M;
+  const i = Math.min(N - 2, Math.floor(s / RES));
+  const u = clamp01(s / RES - i);
+  const a = pathCenter(i);
+  const b = pathCenter(i + 1);
+  const pose = {
+    x: q2(lerp(a.x, b.x, u)),
+    y: q2(lerp(a.y, b.y, u)),
+    th: q2(Math.atan2(b.y - a.y, b.x - a.x)),
+  };
+  const trail: WorldPt[] = [];
+  for (let j = 0; j <= i; j++) trail.push(pathCenter(j));
+  trail.push({ x: pose.x, y: pose.y });
+  return (
+    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <StageGrid labels={L} />
+      {/* the answer, ghosted under the wheels */}
+      {R.path.map((c, j) => (
+        <CellRect key={`g${j}`} c={c.c} r={c.r} fill={VIOLET} opacity={0.14} />
       ))}
-      <Aura x={gc} y={gr} r={34} color={GREEN} pulse={false} />
-      <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 2.5, ...EASE }} style={{ transformOrigin: `${gc}px ${gr}px` }}>
-        <Check x={gc + 26} y={gr - 22} size={16} color={GREEN} />
+      <WorldPath pts={R.path.map((_, j) => pathCenter(j))} color={VIOLET} width={2.4} opacity={0.32} />
+      <MobileRobotGlyph pose={pose} view={VIEW} trail={trail} />
+      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, ...EASE }}>
+        <Chip x={870} y={140} label={L.driveChip} color={ACC} fontSize={14} h={30} />
       </motion.g>
-      <Chip x={480} y={124} label={L.rrtChip} color={VIOLET} fontSize={12} h={27} />
-      <Lbl x={480} y={440} size={12.5} fill="var(--ink-2)">
-        {L.goldenRule}
+      {/* the live travelled readout — kit fmtLen, real metres (R4) */}
+      <Lbl x={870} y={184} size={14} weight={700} fill={ACC}>
+        {fillTpl(L.travelledLbl, { d: fmtLen(s, L.lang) })}
       </Lbl>
-      <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.8, duration: 0.5 }}>
-        <Chip x={300} y={474} label={L.tightChip} color={GREEN} fontSize={12} h={28} />
+    </motion.g>
+  );
+}
+
+/* ---------- Step 5: greedy fails, A* went around ---------- */
+
+function StepGreedy({ labels: L, stepT }: { labels: RbPlanningLabels; stepT: number }) {
+  /* the straight line draws, then slams: the X lands on the hit cell */
+  const drawT = smooth(clamp01(stepT / 0.45));
+  const end = HIT_W
+    ? { x: q2(lerp(START_W.x, HIT_W.x, drawT)), y: q2(lerp(START_W.y, HIT_W.y, drawT)) }
+    : { x: START_W.x, y: START_W.y };
+  const a = VIEW.toScreen(START_W);
+  const e = VIEW.toScreen(end);
+  const hs = HIT_W ? VIEW.toScreen(HIT_W) : null;
+  const xOp = clamp01((stepT - 0.5) / 0.15);
+  const astar = fillTpl(L.astarChip, { n: fmtCount(COST, L.lang) });
+  return (
+    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <StageGrid labels={L} />
+      {/* A*'s answer, ghosted — the way around */}
+      {R.path.map((c, j) => (
+        <CellRect key={`g${j}`} c={c.c} r={c.r} fill={VIOLET} opacity={0.15} />
+      ))}
+      <WorldPath pts={R.path.map((_, j) => pathCenter(j))} color={VIOLET} width={2.4} opacity={0.34} />
+      {/* the greedy line — it stops at the wall, it never reaches B */}
+      <line x1={a.x} y1={a.y} x2={e.x} y2={e.y} stroke={DANGER} strokeWidth={3} strokeLinecap="round" opacity={0.9} />
+      {hs && (
+        <g opacity={xOp}>
+          <circle cx={hs.x} cy={hs.y} r={13} fill="var(--card)" stroke={DANGER} strokeWidth={1.4} />
+          <line x1={q2(hs.x - 7)} y1={q2(hs.y - 7)} x2={q2(hs.x + 7)} y2={q2(hs.y + 7)} stroke={DANGER} strokeWidth={3.4} strokeLinecap="round" />
+          <line x1={q2(hs.x + 7)} y1={q2(hs.y - 7)} x2={q2(hs.x - 7)} y2={q2(hs.y + 7)} stroke={DANGER} strokeWidth={3.4} strokeLinecap="round" />
+        </g>
+      )}
+      {/* the comparison — failure vs the computed cost */}
+      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, ...EASE }}>
+        <Chip x={600} y={516} label={L.greedyChip} color={DANGER} fontSize={14} h={30} />
       </motion.g>
-      <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3.1, duration: 0.5 }}>
-        <Chip x={660} y={474} label={L.openChip} color={VIOLET} fontSize={12} h={28} />
+      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85, ...EASE }}>
+        <Chip x={760} y={516} label={astar} color={VIOLET} fontSize={14} h={30} glow />
+      </motion.g>
+      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, ...EASE }}>
+        <Note x={784} y={120} w={156} title={L.nav2Title} lines={[L.nav2Body]} color={CYAN} size={14} />
       </motion.g>
     </motion.g>
   );

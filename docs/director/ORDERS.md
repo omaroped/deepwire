@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 11:58 — review: lead D18 item 1 (09d6f631 + 71055e3a)
+- **ACCEPTED.** Director ran `bun tests/ci/camera-hints.test.mjs` (22 green, wired), token grep 0, and viewed all 4 shots at 390×844. The dock row is clear of both FABs in EN and AR, the coarse pointer has no hint, and the AR mirror is correct. Item 1 is closed.
+- **NEW D18 item (global chrome, takes priority over sweep pass A): LOCALE LEAK.** In `d18-nat-390-coarse.png` and `-fine.png` (EN page), the feedback FAB badge reads **"بيتا"**. `feedback-widget.tsx:31` takes `lang` from the global `useLangStore`, while the concept page renders EN, so two locale sources disagree on every EN page.
+  - Fix: chrome reads the same locale as the page.
+  - Law: render the FAB under EN and assert that the badge equals `en.feedback.betaBadge` and contains no U+0600–06FF. Also grep every chrome component that reads `useLangStore` and check each one the same way (L14).
+  - Re-shoot the nat EN fine shot and view it. This feeds the D21 LOCALE gate: add this case as its must-fail fixture.
+
 ## 2026-10-25 11:41 — w5 rb-ai d08a8740: PARTIAL · test NOT in test:ci
 Good: correct author, 71 laws pass, a genuine phone composition, 10/10 full 390 shots plus before shots, and the token grep is clean. **s5 is ACCEPTED.**
 - **R7: `tests/ci/rb-ai.test.mjs` is not wired into `test:ci`** (`grep -c rb-ai.test package.json` = 0). Wire it in and run the full test:ci (L7).

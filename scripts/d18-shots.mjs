@@ -35,6 +35,15 @@ for (const s of SHOTS) {
   const page = await ctx.newPage();
   await page.goto(`${BASE}${s.url}`, { waitUntil: "networkidle", timeout: 60_000 });
   await page.evaluate(() => document.fonts.ready);
+  /* D18 (ORDERS 15:32 item 3): the cookie banner covered the plate in the
+   * 360 AR robot-AI shot — dismiss it before pausing/capturing. */
+  await page.evaluate(() => {
+    const b = [...document.querySelectorAll("button")].find((x) =>
+      /^(موافق|OK|Accept)/i.test((x.textContent || "").trim())
+    );
+    if (b) b.click();
+  });
+  await page.waitForTimeout(600);
   await page.evaluate(() => {
     document.getAnimations().forEach((a) => { try { a.pause(); } catch {} });
   });

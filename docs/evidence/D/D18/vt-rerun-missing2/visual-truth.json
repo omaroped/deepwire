@@ -1,0 +1,283 @@
+{
+  "checked": 40,
+  "concepts": [
+    "dns",
+    "rb-fsm"
+  ],
+  "vps": [
+    360,
+    390
+  ],
+  "langs": [
+    "ar",
+    "en"
+  ],
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "mode": "guided",
+  "checks": [
+    "clip",
+    "overlap",
+    "occlusion",
+    "chrome",
+    "textsize",
+    "bidi",
+    "stageclip"
+  ],
+  "totals": {
+    "clip": 0,
+    "overlap": 0,
+    "occlusion": 0,
+    "chrome": 0,
+    "textsize": 197,
+    "bidi": 0,
+    "stageclip": 0
+  },
+  "findings": [
+    {
+      "tag": "dns/ar/360/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 11,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/ar/360/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 10,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/ar/360/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 11,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/ar/360/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 9,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/ar/360/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/en/360/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 12,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/en/360/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 10,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/en/360/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 11,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/en/360/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 9,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/en/360/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/ar/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 11,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/ar/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 10,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/ar/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 10,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/ar/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 9,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/ar/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/en/390/s1",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 12,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/en/390/s2",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 10,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/en/390/s3",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 11,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/en/390/s4",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 9,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    },
+    {
+      "tag": "dns/en/390/s5",
+      "counts": {
+        "clip": 0,
+        "overlap": 0,
+        "occlusion": 0,
+        "chrome": 0,
+        "textsize": 8,
+        "bidi": 0,
+        "stageclip": 0
+      }
+    }
+  ]
+}

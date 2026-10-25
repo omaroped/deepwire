@@ -13,7 +13,7 @@ import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motio
 import { ZoomIn, ZoomOut, RotateCcw, Box } from "lucide-react";
 import { FocusCamera } from "./focus-camera";
 import { type CamState, type CameraStageProps, IDENTITY, HintChip, MAX_ZOOM, MIN_ZOOM, ZOOM_STEP, clampPan } from "./camera-stage-kit";
-import { useCoarsePointer, usePhoneStage, usePointerPanOrbit, useTouchPinchPan, useWheelZoom } from "./camera-stage-hooks";
+import { useCoarsePointer, useDockFabClearance, usePhoneStage, usePointerPanOrbit, useTouchPinchPan, useWheelZoom } from "./camera-stage-hooks";
 
 export type { CameraStageProps };
 
@@ -197,6 +197,14 @@ export function CameraStage({
 
   const phone = usePhoneStage();
 
+  /* D18 (ORDERS 10:51): on phone the dock row must clear the fixed
+     FAB band — the empty zoom-dock arc behind the β/feedback FAB
+     (coarse) and the docked pan hint cut by both FABs (fine) are
+     the same collision. The pure rule lives in camera-fab-band.ts;
+     the hook measures the row and derives the margin-top. */
+  const dockRowRef = useRef<HTMLDivElement>(null);
+  const fabPush = useDockFabClearance(dockRowRef, resetKey);
+
   const cameraOn = phone && focus != null;
   const [camK, setCamK] = useState(1);
   const onScale = useCallback((k: number) => {
@@ -271,7 +279,12 @@ export function CameraStage({
           move BELOW the stage (outside the svg) so chrome never covers
           the framed region. */}
       {phone ? (
-        <div className="mt-2 flex flex-wrap items-center gap-2" data-dw-dock-row="true">
+        <div
+          ref={dockRowRef}
+          className="mt-2 flex flex-wrap items-center gap-2"
+          style={fabPush > 0 ? { marginTop: fabPush } : undefined}
+          data-dw-dock-row="true"
+        >
           {dockPill("flex items-center gap-1 rounded-full border border-[var(--hairline)] bg-[var(--card)]/95 py-1 ps-1 pe-1 shadow-sm backdrop-blur")}
           {cameraOn ? (
             <span

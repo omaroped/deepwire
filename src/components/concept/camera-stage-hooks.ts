@@ -17,6 +17,7 @@ import {
   PHONE_MQ,
   clampPan,
 } from "./camera-stage-kit";
+import { dockRowPush } from "./camera-fab-band";
 
 export function useWheelZoom(
   stageRef: RefObject<HTMLDivElement | null>,
@@ -229,4 +230,64 @@ export function usePhoneStage() {
     return () => mq.removeEventListener?.("change", update);
   }, []);
   return phone;
+}
+
+export function useDockFabClearance(
+  rowRef: RefObject<HTMLDivElement | null>,
+  resetKey: string,
+) {
+  /* ---------- D18 — dock row clears the fixed FAB band ----------
+     (ORDERS 2026-10-25 10:51 item: the empty zoom-dock arc behind
+     the β/feedback FAB on coarse pointers, the docked pan hint cut
+     by both FABs on fine pointers.) On phone viewports the dock
+     row's first-paint position (scroll 0) must not intersect the
+     fixed FAB band at the bottom of the viewport. The pure rule
+     lives in camera-fab-band.ts (law-pinned); this hook measures
+     the row and applies the derived margin-top. The measurement is
+     scroll-independent (document coords) and idempotent (the row's
+     current margin is subtracted back out), so re-measures on
+     resize / font-load / concept switch converge.
+     NOTE: the row mounts only once the phone MQ engages (phone
+     state flips post-hydration), so this hook tracks the MQ
+     itself and re-runs its effect on the flip — at mount the row
+     does not exist yet and rowRef.current is null. */
+  const [push, setPush] = useState(0);
+  const [phoneMq, setPhoneMq] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE_MQ);
+    const sync = () => setPhoneMq(mq.matches);
+    sync();
+    mq.addEventListener?.("change", sync);
+    return () => mq.removeEventListener?.("change", sync);
+  }, []);
+  useEffect(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    const mq = window.matchMedia(PHONE_MQ);
+    let raf = 0;
+    const update = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        if (!mq.matches) {
+          setPush(0);
+          return;
+        }
+        const r = el.getBoundingClientRect();
+        const applied = parseFloat(getComputedStyle(el).marginTop) || 0;
+        const rowTop = r.top + window.scrollY - applied;
+        const rowBottom = rowTop + r.height;
+        setPush(dockRowPush(rowTop, rowBottom, window.innerHeight));
+      });
+    };
+    update();
+    document.fonts?.ready?.then(update).catch(() => {});
+    window.addEventListener("resize", update);
+    mq.addEventListener?.("change", update);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", update);
+      mq.removeEventListener?.("change", update);
+    };
+  }, [rowRef, resetKey, phoneMq]);
+  return push;
 }

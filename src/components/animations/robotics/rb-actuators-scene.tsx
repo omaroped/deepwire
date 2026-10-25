@@ -45,10 +45,14 @@ import {
 import { MobileRobotSide, makeView, q2, fmtLen } from "./rb-kit";
 import {
   ACC, CYAN, GREEN, AMBER, VIOLET, INK3,
-  Leader, arrowHead, pol, ScopeTrace, SCOPE_PAD_X,
-  CutawayMotor, SpinWheel, CutawayServo, ServoArm, CutawayStepper, StepperDial, MagStep,
-  fillTpl, fmtCount, fmtNum, clamp01, lerp, smooth, dutyRamp, omegaAt, spinAngle,
+  pol, fillTpl, fmtCount, fmtNum, clamp01, lerp, smooth, dutyRamp, omegaAt, spinAngle,
+} from "./rb-actuators-scene-math";
+import {
+  Leader, arrowHead, ScopeTrace, SCOPE_PAD_X, CutawayMotor, SpinWheel,
 } from "./rb-actuators-scene-parts";
+import {
+  CutawayServo, ServoArm, CutawayStepper, StepperDial, MagStep,
+} from "./rb-actuators-scene-motors";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";

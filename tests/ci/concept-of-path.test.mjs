@@ -155,16 +155,11 @@ ok("state estimate equals the canonical state math for the full catalog", () => 
   // loop, 390 composition) raised 6998 → 7094 (+96); motion-map ratchet TIGHTENED:
   // 1386 → 1368 known, 0 new, 0 tombstones (8 movers claimed via declared
   // astar-cycle ideas; D6's two tombstoned claims relocated to lawful parents))
-  // D10: rb-sensors rebuilt per §5 (real field shapes + live readings, generated 24s
-  // loop, full-390 shots) raised 7094 → 7222 (+128) — w2, commit cd4d823)
-  // D12: rb-pid rebuilt on the real plant sim (400-step series in the scene, stacked
-  // contribution traces, 24s settle loop with 28 keyTimes) raised 7222 → 7318 (+96))
   // D10: rb-sensors rebuilt on the pure module (5 sensors with live geometric
   // readings + noise scatter, loop rebuilt 12s → 28s: loop states 2 langs ×
-  // 113 ticks vs 49) raised 7094 → 7222 (+128 = 2 langs × 64 ticks)
-  // D11: rb-actuators rebuilt on the pure signal mappings (cutaway scene with
-  // synced scopes, generated 24s three-panel loop, 390 composition) raised 7222 → 7318 (+96);
-  // motion-map ratchet: the loop's caption Timeds baselined, movers claimed via signal-drive)
+  // 113 ticks vs 49) raised 7094 → 7222 (+128 = 2 langs × 64 ticks) — w2, cd4d823)
+  // D12: rb-pid rebuilt on the real plant sim (400-step series in the scene, stacked
+  // contribution traces, 24s settle loop with 28 keyTimes) raised 7222 → 7318 (+96))
   // D11: rb-actuators rebuilt on the pure signal mappings (cutaway scene with
   // synced scopes, generated 24s three-panel loop, 390 composition) raised 7318 → 7414 (+96);
   // motion-map ratchet: the loop's caption Timeds baselined, movers claimed via signal-drive)

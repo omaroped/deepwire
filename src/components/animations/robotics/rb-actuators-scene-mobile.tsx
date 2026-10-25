@@ -14,12 +14,14 @@
    live chip) · sync note 512. Step 0 stacks the convert chain
    VERTICAL; step 4 mounts the kit MobileRobotSide at 360 px/m
    (the 0.64 m ground span centres on 195 with 80 px margins).
-   One importer: rb-actuators-scene.tsx (useNarrowViewport(640)).
+   The shared furniture (hint/chip/panel/note/scope/callout) and
+   the compact cutaways live in rb-actuators-scene-mobile-parts;
+   this file owns the five step compositions. One importer:
+   rb-actuators-scene.tsx (useNarrowViewport(640)).
    ============================================================ */
 
 import { motion } from "framer-motion";
-import type { ReactNode } from "react";
-import { Lbl, Chip, Note } from "../shared";
+import { Lbl, Chip } from "../shared";
 import type { RbActuatorsLabels } from "./rb-actuators-scene-labels";
 import { MobileRobotSide, makeView, fmtLen, q2 } from "./rb-kit";
 import {
@@ -27,10 +29,15 @@ import {
   stepsToAngleDeg, STEP_DEG, SERVO_FRAME_MS, scopeSamples,
 } from "@/lib/actuators/signals";
 import {
-  ACC, CYAN, GREEN, AMBER, VIOLET, INK3,
-  Leader, arrowHead, pol, ScopeTrace, SpinWheel, ServoArm, StepperDial, MagStep,
-  fillTpl, fmtCount, fmtNum, clamp01, smooth, dutyRamp, omegaAt, spinAngle,
-} from "./rb-actuators-scene-parts";
+  pol, fillTpl, fmtCount, fmtNum, clamp01, smooth, dutyRamp, omegaAt, spinAngle,
+  ACC, AMBER, CYAN, GREEN, INK3, VIOLET,
+} from "./rb-actuators-scene-math";
+import { SpinWheel, arrowHead } from "./rb-actuators-scene-parts";
+import { ServoArm, StepperDial, MagStep } from "./rb-actuators-scene-motors";
+import {
+  MX, MHint, MLaneChip, MPanel, MSyncNote, MScope, MCutLabel,
+  MCutDc, MCutServo, MCutStepper,
+} from "./rb-actuators-scene-mobile-parts";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 /* ---------- the shared clocks (mirrors of the desktop scene's
@@ -40,154 +47,6 @@ const N_PULSES = 20; /* stepper pulses per window → a 36° sweep */
 const PULSE_MS = 6; /* the counted train's pulse interval */
 const MAG = 40; /* magnifier power: one step = 1.8° ×40 = 72° */
 const WHEEL_R = 0.035; /* the kit UGV's wheel radius (m) — rb-kit truth */
-const MX = 195; /* the phone centreline */
-
-/* ---------- the shared phone furniture ---------- */
-
-function MHint({ text }: { text: string }) {
-  return <Lbl x={MX} y={54} size={12.5} fill="var(--ink-2)">{text}</Lbl>;
-}
-
-function MLaneChip({ y, label, color, glow = false, fontSize = 13, h = 30, delay = 0.55 }: {
-  y: number; label: string; color: string; glow?: boolean; fontSize?: number; h?: number; delay?: number;
-}) {
-  return (
-    <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, ...EASE }}>
-      <Chip x={MX} y={y} label={label} color={color} fontSize={fontSize} h={h} glow={glow} />
-    </motion.g>
-  );
-}
-
-/* the readout panel (410..498): the motor's name row pinned at
-   the left edge (x 36 — the Lbl box lands there in BOTH
-   languages), the live signal chip centred below it */
-function MPanel({ name, nameColor, children }: { name: string; nameColor: string; children: ReactNode }) {
-  return (
-    <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
-      <rect x={16} y={410} width={358} height={88} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-      <Lbl x={36} y={438} size={13} weight={700} anchor="start" fill={nameColor}>{name}</Lbl>
-      {children}
-    </motion.g>
-  );
-}
-
-/* the stacked note card (exact-metric wrap, grows downward —
-   512 + 2 rows stays clear of the DWG block at 642) */
-function MSyncNote({ title, body, color, y = 512, delay = 0.7 }: {
-  title?: string; body: string | string[]; color: string; y?: number; delay?: number;
-}) {
-  return (
-    <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, ...EASE }}>
-      <Note x={16} y={y} w={358} title={title} lines={Array.isArray(body) ? body : [body]} color={color} size={12.5} />
-    </motion.g>
-  );
-}
-
-/* the full-width signal scope (title lane ABOVE the box, y 296) */
-function MScope({ samples, title, color, cursor }: {
-  samples: ReadonlyArray<number>; title: string; color: string; cursor?: number;
-}) {
-  return <ScopeTrace x={15} y={306} w={360} h={80} samples={samples} title={title} color={color} cursor={cursor} />;
-}
-
-/* a cutaway callout: the label's LEFT edge pinned at x 188 (the
-   Lbl anchor law keeps that box identical in AR and EN), the
-   dashed leader reaches into the glyph at (tx, ty) */
-function MCutLabel({ y, color, label, tx, ty }: {
-  y: number; color: string; label: string; tx: number; ty: number;
-}) {
-  return (
-    <g>
-      <Leader x1={184} y1={y} x2={tx} y2={ty} />
-      <Lbl x={188} y={y} size={12.5} weight={700} anchor="start" fill={color}>{label}</Lbl></g>
-  );
-}
-
-/* ---------- compact cutaways — the desktop icons' anatomy
-   (stator · rotor · shaft) at phone scale; the gears suggest
-   teeth with dashed strokes; angles still come from the
-   signals module, coordinates pass pol/q2 ---------- */
-function MCutDc({ deg, nMark, sMark }: { deg: number; nMark: string; sMark: string }) {
-  const cx = 112, cy = 168, r = 58, rb = q2(r * 0.84);
-  return (
-    <g>
-      <circle cx={cx} cy={cy} r={r} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />
-      {[180, 0].map((a) => {
-        const [x0, y0] = pol(cx, cy, rb, a - 38);
-        const [x1, y1] = pol(cx, cy, rb, a + 38);
-        return <path key={a} d={`M ${x0} ${y0} A ${rb} ${rb} 0 0 0 ${x1} ${y1}`} fill="none" stroke={VIOLET} strokeWidth={10} opacity={0.4} strokeLinecap="round" />;
-      })}
-      <Lbl x={pol(cx, cy, rb, 180)[0]} y={pol(cx, cy, rb, 180)[1] + 0.5} size={12} weight={800} fill="var(--ink)">{nMark}</Lbl>
-      <Lbl x={pol(cx, cy, rb, 0)[0]} y={pol(cx, cy, rb, 0)[1] + 0.5} size={12} weight={800} fill="var(--ink)">{sMark}</Lbl>
-      <circle cx={cx} cy={cy} r={35} fill="none" stroke={INK3} strokeWidth={1} strokeDasharray="4 6" opacity={0.5} />
-      <g transform={`rotate(${q2(-deg)} ${cx} ${cy})`}>
-        <g transform={`rotate(18 ${cx} ${cy})`}>
-          <rect x={cx - 20} y={cy - 13} width={40} height={26} rx={6} fill="var(--panel)" stroke={CYAN} strokeWidth={1.8} />
-          {[-15, -9, -3, 3, 9, 15].map((dx) => (
-            <line key={dx} x1={q2(cx + dx)} y1={cy - 8} x2={q2(cx + dx)} y2={cy + 8} stroke={CYAN} strokeWidth={1.4} opacity={0.75} />
-          ))}
-        </g>
-      </g>
-      <rect x={cx - 8} y={cy - 49} width={16} height={8} rx={2} fill="var(--ink-2)" />
-      <rect x={cx - 8} y={cy + 41} width={16} height={8} rx={2} fill="var(--ink-2)" />
-      <line x1={cx} y1={cy - 49} x2={cx} y2={cy - r - 3} stroke={INK3} strokeWidth={1.4} />
-      <line x1={cx} y1={cy + 49} x2={cx} y2={cy + r + 3} stroke={INK3} strokeWidth={1.4} />
-      <circle cx={cx} cy={cy - r - 3} r={2.6} fill={AMBER} /><circle cx={cx} cy={cy + r + 3} r={2.6} fill={AMBER} />
-      <circle cx={cx} cy={cy} r={8} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.8} />
-      <line x1={cx - 4} y1={cy} x2={cx + 4} y2={cy} stroke="var(--ink-3)" strokeWidth={1.2} />
-      <line x1={cx} y1={cy - 4} x2={cx} y2={cy + 4} stroke="var(--ink-3)" strokeWidth={1.2} />
-    </g>
-  );
-}
-
-function MCutServo({ wiperDeg }: { wiperDeg: number }) {
-  const cx = 112, cy = 170, potX = 70, potY = 200;
-  const wiper = pol(potX, potY, 11, wiperDeg);
-  return (
-    <g>
-      <rect x={46} y={128} width={132} height={84} rx={10} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />
-      <rect x={58} y={152} width={30} height={32} rx={4} fill="var(--panel)" stroke={INK3} strokeWidth={1.4} />
-      <line x1={63} y1={164} x2={83} y2={164} stroke={INK3} strokeWidth={1} opacity={0.7} />
-      <line x1={63} y1={172} x2={83} y2={172} stroke={INK3} strokeWidth={1} opacity={0.7} />
-      {[[88, cy, 5], [106, cy, 13], [130, cy, 7]].map(([gx, gy, gr], i) => (
-        <g key={i}>
-          <circle cx={gx} cy={gy} r={gr} fill="var(--panel)" stroke={VIOLET} strokeWidth={1.6} strokeDasharray="2.4 2.4" />
-          <circle cx={gx} cy={gy} r={2} fill={VIOLET} /></g>
-      ))}
-      <path d={`M ${potX + 11} ${potY} A 11 11 0 0 0 ${potX - 11} ${potY}`} fill="none" stroke={INK3} strokeWidth={1.4} />
-      <line x1={potX} y1={potY} x2={wiper[0]} y2={wiper[1]} stroke={VIOLET} strokeWidth={2.2} strokeLinecap="round" />
-      <circle cx={potX} cy={potY} r={2.2} fill={VIOLET} />
-      <line x1={137} y1={cy} x2={188} y2={cy} stroke="var(--ink-2)" strokeWidth={4} strokeLinecap="round" />
-    </g>
-  );
-}
-
-function MCutStepper({ deg, nMark, sMark }: { deg: number; nMark: string; sMark: string }) {
-  const cx = 112, cy = 168;
-  const toothArc = (base: number) => (
-      <path
-        d={`M ${pol(cx, cy, 44, base - 34)[0]} ${pol(cx, cy, 44, base - 34)[1]} A 44 44 0 0 0 ${pol(cx, cy, 44, base + 34)[0]} ${pol(cx, cy, 44, base + 34)[1]}`}
-        fill="none" stroke={GREEN} strokeWidth={9} strokeDasharray="3 3" opacity={0.5} strokeLinecap="round" />
-  );
-  return (
-    <g>
-      <circle cx={cx} cy={cy} r={56} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />
-      {toothArc(90)}
-      {toothArc(270)}
-      <circle cx={cx} cy={cy} r={30} fill="none" stroke={INK3} strokeWidth={1} strokeDasharray="4 6" opacity={0.5} />
-      <g transform={`rotate(${q2(-deg)} ${cx} ${cy})`}>
-        <path d={`M ${cx} ${q2(cy - 26)} A 26 26 0 0 0 ${cx} ${q2(cy + 26)}`} fill={VIOLET} opacity={0.4} />
-        <path d={`M ${cx} ${q2(cy + 26)} A 26 26 0 0 0 ${cx} ${q2(cy - 26)}`} fill={CYAN} opacity={0.4} />
-        <circle cx={cx} cy={cy} r={26} fill="none" stroke="var(--ink-2)" strokeWidth={1.4} />
-        <Lbl x={pol(cx, cy, 15, 180)[0]} y={pol(cx, cy, 15, 180)[1] + 0.5} size={12} weight={800} fill="var(--ink)">{nMark}</Lbl>
-        <Lbl x={pol(cx, cy, 15, 0)[0]} y={pol(cx, cy, 15, 0)[1] + 0.5} size={12} weight={800} fill="var(--ink)">{sMark}</Lbl>
-      </g>
-      <circle cx={cx} cy={cy} r={7} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.6} />
-      <line x1={cx - 3.5} y1={cy} x2={cx + 3.5} y2={cy} stroke="var(--ink-3)" strokeWidth={1.1} />
-      <line x1={cx} y1={cy - 3.5} x2={cx} y2={cy + 3.5} stroke="var(--ink-3)" strokeWidth={1.1} />
-    </g>
-  );
-}
 
 /* ---------- step 1 · convert — the chain, stacked VERTICAL ---------- */
 
@@ -204,7 +63,10 @@ export function MStepConvert({ labels: L, stepT }: { labels: RbActuatorsLabels; 
     return { y, op: q2(4 * p * (1 - p)) };
   });
   const arrow = (y0: number, y1: number) => (
-    <g><line x1={110} y1={y0} x2={110} y2={q2(y1 - 6)} stroke={INK3} strokeWidth={1.8} />{arrowHead(110, y1, -90, INK3)}</g>
+    <g>
+      <line x1={110} y1={y0} x2={110} y2={q2(y1 - 6)} stroke={INK3} strokeWidth={1.8} />
+      {arrowHead(110, y1, -90, INK3)}
+    </g>
   );
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -234,13 +96,19 @@ export function MStepConvert({ labels: L, stepT }: { labels: RbActuatorsLabels; 
         <circle cx={110} cy={318} r={17} fill="var(--panel)" stroke={CYAN} strokeWidth={1.6} />
         <rect x={101} y={310} width={18} height={16} rx={3} fill="var(--card)" stroke={CYAN} strokeWidth={1.3} />
         {[-6, 0, 6].map((dx) => (
-          <line key={dx} x1={q2(110 + dx)} y1={312} x2={q2(110 + dx)} y2={324} stroke={CYAN} strokeWidth={1.1} opacity={0.7} />
+          <line
+            key={dx} x1={q2(110 + dx)} y1={312} x2={q2(110 + dx)} y2={324}
+            stroke={CYAN} strokeWidth={1.1} opacity={0.7}
+          />
         ))}
       </motion.g>
       <motion.g initial={INTRO} animate={VISIBLE} transition={enter(3)}>
         <circle cx={110} cy={420} r={30} fill="none" stroke="var(--ink-2)" strokeWidth={6} opacity={0.92} />
         <g transform={`rotate(${q2(-deg)} 110 420)`}>
-          <line x1={110} y1={420} x2={pol(110, 420, 24, 90)[0]} y2={pol(110, 420, 24, 90)[1]} stroke={CYAN} strokeWidth={3} strokeLinecap="round" />
+          <line
+            x1={110} y1={420} x2={pol(110, 420, 24, 90)[0]} y2={pol(110, 420, 24, 90)[1]}
+            stroke={CYAN} strokeWidth={3} strokeLinecap="round"
+          />
           <circle cx={pol(110, 420, 24, 270)[0]} cy={pol(110, 420, 24, 270)[1]} r={2.6} fill={CYAN} />
         </g>
         <circle cx={110} cy={420} r={7} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.8} />
@@ -303,7 +171,10 @@ export function MStepServo({ labels: L, stepT }: { labels: RbActuatorsLabels; st
       <ServoArm cx={312} cy={168} r={44} deg={ang} />
       <MScope samples={trace} title={L.scopeServoTitle} color={VIOLET} />
       {/* the CURRENT width, marked on the trace (µs → px, honest scale) */}
-      <rect x={27} y={311} width={q2((336 * (us / 1000)) / (2 * SERVO_FRAME_MS))} height={70} rx={3} fill={AMBER} opacity={0.16} />
+      <rect
+        x={27} y={311} width={q2((336 * (us / 1000)) / (2 * SERVO_FRAME_MS))} height={70}
+        rx={3} fill={AMBER} opacity={0.16}
+      />
       <MPanel name={L.nameServo} nameColor={VIOLET}>
         <MLaneChip y={470} label={readout} color={VIOLET} glow delay={0.55} />
       </MPanel>
@@ -337,8 +208,10 @@ export function MStepStepper({ labels: L, stepT }: { labels: RbActuatorsLabels; 
       <MScope samples={trace} title={L.scopeStepperTitle} color={GREEN} cursor={t} />
       {/* every pulse lights as the clock passes it — the count, drawn */}
       {Array.from({ length: N_PULSES }, (_, k) => (
-        <circle key={k} cx={q2(27 + (336 * k) / N_PULSES)} cy={396} r={2.6}
-          fill={k < count ? GREEN : INK3} opacity={k < count ? 0.9 : 0.35} />))}
+        <circle
+          key={k} cx={q2(27 + (336 * k) / N_PULSES)} cy={396} r={2.6}
+          fill={k < count ? GREEN : INK3} opacity={k < count ? 0.9 : 0.35}
+        />))}
       <MPanel name={L.nameStepper} nameColor={GREEN}>
         <MLaneChip y={470} label={countChip} color={GREEN} glow delay={0.55} />
       </MPanel>
@@ -379,14 +252,19 @@ export function MStepChoose({ labels: L, stepT }: { labels: RbActuatorsLabels; s
           <g key={m} transform={`rotate(${q2(-wdeg)} ${cx} 190)`}>
             {[0, 90, 180, 270].map((a) => {
               const [sx, sy] = pol(cx, 190, 9, a);
-              return <line key={a} x1={cx} y1={190} x2={sx} y2={sy} stroke="var(--card)" strokeWidth={2} opacity={0.9} />;
+              return (
+                <line key={a} x1={cx} y1={190} x2={sx} y2={sy} stroke="var(--card)" strokeWidth={2} opacity={0.9} />
+              );
             })}</g>
         );
       })}
       <MLaneChip y={222} label={travelLbl} color={ACC} glow h={28} delay={0.45} />
       {/* the three job → motor chips (the text names the part) */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
-        <rect x={16} y={252} width={358} height={142} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+        <rect
+          x={16} y={252} width={358} height={142} rx={12}
+          fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6}
+        />
         <Chip x={MX} y={286} label={L.jobDc} color={CYAN} fontSize={12.5} h={28} />
         <Chip x={MX} y={324} label={L.jobServo} color={AMBER} fontSize={12.5} h={28} />
         <Chip x={MX} y={362} label={L.jobStepper} color={GREEN} fontSize={12.5} h={28} />

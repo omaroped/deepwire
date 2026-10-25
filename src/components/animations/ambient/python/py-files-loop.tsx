@@ -43,6 +43,17 @@
    enlarged / re-laid so every 16 u label stays inside its container
    — the text is never shrunk below the floor (D14-py-font-2).
 
+   Cursor clearance (ORDERS 2026-10-25 12:45 #2): the old ride sent
+   the handle glyph straight through the written line in slot 0 (and
+   grazed the with-row's band on the exit diagonal). The ride is now
+   an orthogonal detour — park → under the panel → up the file
+   card's left edge → a read rail ABOVE the written line → the line's
+   left edge → its right edge — authored as CURSOR_WAYPOINTS in the
+   pure module; the law samples the whole polyline against every
+   label band (both languages) and requires ≥ 2 u of clearance. To
+   open the rail corridor the card title moved up to CARD.y+14 and
+   the landed line sits at y=100; the cursor rect tightened to 20×16.
+
    prefers-reduced-motion is the Amb engine's pauseAnimations()
    hold (shared.tsx) — a static composed frame, never a broken
    page. content.yaml declares no motionIdeas for py-files,
@@ -66,7 +77,7 @@ import {
 import { PY_LOOP_DUR, FADE_S } from "@/lib/python/iteration";
 import {
   OPEN_AT, CLOSE_AT, LAND_AT, RETURN_AT, OUTRO_AT,
-  CURSOR_BEATS, cursorKeyPoints,
+  CURSOR_BEATS, cursorKeyPoints, filesCursorPath,
 } from "@/lib/python/files-clock";
 
 const DUR = PY_LOOP_DUR; /* L6: 24 s, stated — the ONE clock */
@@ -78,15 +89,14 @@ const VIOLET = "var(--net-violet)";
    (D14-py-font-2) enlarged for the 16 u font floor: the program
    panel widened to 252 u (the 27-char with-line needs ~238 u at the
    law's 0.55 u/char estimator), the file card re-laid beside it,
-   the slots and the output row re-spaced. The cursor's path
-   geometry (park → slot-left → slot-right) tracks the new rows. */
+   the slots and the output row re-spaced. The handle cursor's ride
+   geometry (park → under-panel → card edge → read rail → the line's
+   edges) lives in the pure module — filesCursorPath/cursorKeyPoints
+   — so the component and the CI law sample the SAME polyline. */
 const PANEL = { x: 8, y: 48, w: 252, h: 114 }; /* the program panel */
 const CARD = { x: 268, y: 48, w: 204, h: 146 }; /* the file card */
 const SLOT = { x: 276, w: 188, h: 28, dy: 34 }; /* the file's line slots */
 const OUT = { x: 16, y: 202, w: 448, h: 42 }; /* the output panel */
-const PARK = { x: 24, y: 114 }; /* the cursor parks at the f.write call */
-const SLOT_L = { x: 280, y: 94 }; /* the first slot's left edge */
-const SLOT_R = { x: 460, y: 94 }; /* the first slot's right edge */
 
 /** seconds → the loop's keyTimes fraction */
 const ft = (t: number) => t / DUR;
@@ -116,12 +126,11 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
 
   /* the handle cursor: parked at f.write → streams the line to the
      file (the write) → sweeps back along it (the read) → releases
-     and glides home (the close). fb = the slot-left share of the
-     path length; the fraction list starts and ends at the park. */
-  const leg = Math.hypot(SLOT_L.x - PARK.x, SLOT_L.y - PARK.y);
-  const fb = leg / (leg + (SLOT_R.x - SLOT_L.x));
+     and glides home (the close). The ride's polyline and its
+     distance-proportional fractions come from the pure module — the
+     fractions list starts and ends at the park (the L4 seam). */
   const cursorKts = sanitizeKeyTimes(CURSOR_BEATS.map(ft));
-  const cursorKps = cursorKeyPoints(fb).map((p) => p.toFixed(4)).join(";");
+  const cursorKps = cursorKeyPoints().map((p) => p.toFixed(4)).join(";");
 
   return (
     <Amb title={PY_FILES_LOOP_TITLES[lang ?? "ar"]}>
@@ -148,7 +157,7 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
         x={CARD.x} y={CARD.y} width={CARD.w} height={CARD.h} rx={12}
         fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.8}
       />
-      <ALbl x={CARD.x + CARD.w / 2} y={CARD.y + 18} size={16} fill="var(--ink-2)">
+      <ALbl x={CARD.x + CARD.w / 2} y={CARD.y + 14} size={16} fill="var(--ink-2)">
         {PY_FILES_LOOP_FILE}
       </ALbl>
       {[0, 1, 2].map((i) => (
@@ -171,14 +180,16 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
         </ALbl>
       </g>
 
-      {/* the handle cursor — writes, reads, then the green light goes home */}
+      {/* the handle cursor — writes, reads, then the green light goes home.
+          The 20×16 box rides the module's band-clear polyline: it never
+          enters any label band (the law samples every leg × 120 steps). */}
       <g>
-        <rect x={-11} y={-9} width={22} height={18} rx={5} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
+        <rect x={-10} y={-8} width={20} height={16} rx={5} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
         <circle cx={0} cy={0} r={3.5} fill={GREEN} />
         <animateMotion
           dur={`${DUR}s`}
           repeatCount="indefinite"
-          path={`M ${PARK.x} ${PARK.y} L ${SLOT_L.x} ${SLOT_L.y} L ${SLOT_R.x} ${SLOT_R.y}`}
+          path={filesCursorPath()}
           calcMode="linear"
           keyPoints={cursorKps}
           keyTimes={cursorKts.join(";")}
@@ -191,7 +202,7 @@ export function PyFilesLoop({ lang }: AmbientSceneProps) {
           values={lineW.values} keyTimes={lineW.keyTimes}
           dur={`${DUR}s`} repeatCount="indefinite"
         />
-        <ALbl x={370} y={94} size={16} fill="var(--ink-2)">
+        <ALbl x={370} y={100} size={16} fill="var(--ink-2)">
           {LINES[0]}
         </ALbl>
       </g>

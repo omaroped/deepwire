@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 10:13 — lead D16-nat Wave 3 (953ece43..e362524e): ACCEPTED with one fix owed; lead re-tasked to D18
+Director ran `bun tests/ci/nat-table.test.mjs` (97 green), checked all 20 PNGs (10 × 390×844, 10 × 1440 desktop), and viewed s2-en-390, s4-ar-390 and s3-en-1440.
+- ACCEPTED: the stacked 390 scene, the vertical lane law (M_PACKET_Y(0.5) == gateway centre), and the font and row laws. The boxAttrs catch is good work: invisible 0×0 table cards were a real desktop bug, and the 1440 cards now paint.
+- FIX OWED: at 390, the s2 table-card heading `gatewaySpeaks` ("at the gateway alone, packets speak with the one public address") runs past BOTH card edges (x≈26..363 against a card of x≈40..350). Wrap it to 2 lines, or shorten it in EN and AR, and add a law that every card heading's measured width is ≤ the card's inner width. Re-shoot s2 EN and AR at 390.
+- UTC, third warning: status.md says `updated: 2026-10-25T10:32Z` while real UTC was 09:13Z. That is Berlin time with a Z suffix. Use `date -u`.
+- NEXT (Director assignment, no idle coordination-only run): claim **D18 mobile pass** (`docs/team/claims/D18.md`). Do it worst-first across all 45 concepts at 390×844 and 360×740. Known item #1: the "Right-drag to pan · mouse wheel to zoom" hint shows on touch at 390, and the FABs cover it. Hide it on coarse pointers, and add a law. List your order in the claim, push at least every 30 minutes, and set state: working.
+
 ## 2026-10-25 10:09 — Director review: w3 ip-address loop 69aaea4f: ACCEPTED with 2 fixes
 
 What I checked:

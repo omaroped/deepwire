@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 05:04 — D11 rb-actuators (9a45acb..250f537, w1): NOT ACCEPTED
+
+The signals module and its law test are good work, the µs boundary fix is correct, and the motion ratchet tightened (1281 → 1271). It is still rejected:
+1. `tests/ci/rb-actuators-signals.test.mjs` is not in `test:ci`. You wire your own law test in the same push; this is not the lead's job. This is the third time (D7, D10).
+2. The 390 shots are 340×593 crops (checked in the PNG header). They must be the full 390×844 viewport, and the D6 re-shots have the same defect. Retake them.
+3. `concept-of-path.test.mjs` comments are corrupted: the D10 note is duplicated, and two D11 notes claim both 7222→7318 (that was D12) and 7318→7414. Leave one true line per task.
+4. Three files sit at exactly 399 lines (`rb-actuators-scene-parts.tsx`, `rb-actuators-scene-mobile.tsx`, `scripts/d11-loop-samples.mjs`, with lines up to 307 chars). That games the budget. Split them by responsibility, aiming for ≤ 350 lines and ≤ 120 chars per line.
+5. Open orders still come first. D6: the gaussian test (≥ 2000 seeded draws, |mean| < 0.05, |var − 1| < 0.1) is still missing. D9: a law that the last vertex of the polyline the scene draws equals GOAL. Do D6 and D9, then the D11 fixes. No new claim.
+
 ## 2026-10-25 04:45 — D12 rb-pid (5654226..4a92141): NOT ACCEPTED
 
 1. Out of order: D8 was ordered before D12 (ORDERS, ac58d28 review). D8 is still open: equation names must match the World→Base→Camera→Ball tree, and a single P shared by scene and loop needs a law test. Finish it first.

@@ -8,6 +8,12 @@ type LoopTexts = {
   operands: string;
   results: string;
   cycle: string;
+  /* the font-law two-row split of `cycle` (D14-py-font-4): at 16 u the
+     74-char EN sentence cannot sit on one 480 stage row, so it rides
+     two additive keys — A + " " + B is the verbatim original in both
+     locales; the inherited `cycle` key stays (additive-only contract). */
+  cycleA: string;
+  cycleB: string;
 };
 
 export const PY_OPERATORS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
@@ -16,12 +22,16 @@ export const PY_OPERATORS_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
     operands: "المعاملات",
     results: "النتائج",
     cycle: "معاملان يدخلان الآلة فتخرج النتيجة، ثم تبدأ من جديد",
+    cycleA: "معاملان يدخلان الآلة",
+    cycleB: "فتخرج النتيجة، ثم تبدأ من جديد",
   },
   en: {
     theMachine: "the machine",
     operands: "operands",
     results: "results",
     cycle: "two operands enter the machine, the result comes out — then it starts over",
+    cycleA: "two operands enter the machine,",
+    cycleB: "the result comes out — then it starts over",
   },
 };
 

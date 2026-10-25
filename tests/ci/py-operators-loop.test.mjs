@@ -35,6 +35,7 @@ import {
   operatorEvals, operatorsOutroStart, resultsClearAt, applyOperator,
 } from "../../src/lib/python/operators-clock.ts";
 import { readFileSync } from "node:fs";
+import { PY_OPERATORS_LOOP_TEXTS } from "../../src/components/animations/ambient/python/py-operators-loop-texts.ts";
 
 /* ---------- L6: the stated rhythm ---------- */
 ok(`period ${PY_LOOP_DUR} s is inside the 20–40 s band (L6)`, PY_LOOP_DUR >= 20 && PY_LOOP_DUR <= 40);
@@ -149,6 +150,98 @@ ok("the EN mirror carries no Arabic", enTexts != null && !/[\u0600-\u06FF]/.test
 const clockSrc = readFileSync(new URL("../../src/lib/python/operators-clock.ts", import.meta.url), "utf8");
 ok("the module computes results with applyOperator (no hardcoded result strings)", /result:\s*applyOperator\(/.test(clockSrc));
 ok("the module reuses the shared iteration clock", clockSrc.includes(`from "./iteration`));
+
+/* ---------- the font law (Director 08:42) ----------
+   The ambient stage renders 340 px inside the 390 phone card
+   (measured), scale 340/480 = 0.7083 — an authored size u renders
+   0.7083·u px, so ≥ 11 px needs u ≥ 15.53 → 16. */
+const MIN_U = Math.ceil((11 * 480) / 340);
+strictEq("the font floor is 16 u at the measured 340 px render", MIN_U, 16);
+const sizes = [...loopSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+ok(`every authored label size ≥ ${MIN_U} u (${sizes.length} labels found)`, sizes.length >= 4 && sizes.every((s) => s >= MIN_U));
+
+/* ---------- the no-overlap law (Director 08:42, estimator style) ----------
+   Authored coords + the bbox estimator: ~0.55 u/char latin, ~0.52
+   u/char arabic, vertical half-extent 0.6 u (dominant-baseline
+   middle). The machine centre, tray row, slot columns and caption
+   rows parse from the component; the 44×28 badge, 52×32 result chip,
+   r-13 operand circles and the y 54/80/198 headers are restated here
+   and PINNED with includes() checks so the law cannot drift. */
+const charW = (ch, u) => (/[\u0600-\u06FF]/.test(ch) ? 0.52 : 0.55) * u;
+const textW = (s, u) => [...s].reduce((w, ch) => w + charW(ch, u), 0);
+const halfH = (u) => 0.6 * u;
+const span = (s, u, x) => [x - textW(s, u) / 2, x + textW(s, u) / 2];
+const num = (name) => {
+  const m = loopSrc.match(new RegExp(`const ${name} = (\\d+)`));
+  if (!m) throw new Error(`law cannot parse ${name} from the component`);
+  return Number(m[1]);
+};
+const GATE_M = loopSrc.match(/const GATE = \{ x: (\d+), y: (\d+) \}/);
+const TRAY_M = loopSrc.match(/const TRAY = \{ seatX: (\d+), yA: GATE\.y - (\d+), yB: GATE\.y \+ (\d+), r: (\d+) \}/);
+ok("the machine centre and tray row parse from the component",
+  GATE_M != null && Number(GATE_M[1]) === 240 && Number(GATE_M[2]) === 118 &&
+  TRAY_M != null && Number(TRAY_M[1]) === 88 && Number(TRAY_M[4]) === 13);
+const GY = Number(GATE_M[2]), SEATX = Number(TRAY_M[1]), TR = Number(TRAY_M[4]);
+const SX0 = num("RES_SLOT_X0"), SDX = num("RES_SLOT_DX"), EQY = num("EQ_Y");
+const CAPY = num("CAPTION_Y"), CAPY2 = num("CAPTION_Y2");
+ok("the slot columns sit where the equation law pins them (330 + i·98)", SX0 === 330 && SDX === 98);
+ok("the caption rows sit where the stack law pins them (228 / 254)", CAPY === 228 && CAPY2 === 254);
+ok("the static headers are authored at the pinned rows (y 54, y 80, nameplate GATE.y + 80)",
+  loopSrc.includes("x={TRAY.seatX} y={54} size={16}") &&
+  loopSrc.includes("y={80} size={16}") &&
+  loopSrc.includes("y={GATE.y + 80} size={16}"));
+ok("the loop renders the two-row caption from the additive keys", loopSrc.includes("L.cycleA") && loopSrc.includes("L.cycleB"));
+ok("the cycle split keys exist in the texts file (additive)", textsSrc.includes("cycleA:") && textsSrc.includes("cycleB:"));
+
+/* the equations co-run (both rest 15.4 → 21.2 s) yet never touch */
+ok("the co-run premise holds: both equations rest on stage together", Math.max(...evals.map((e) => e.resAt)) < clearAt);
+evals.forEach((e, i) => {
+  const s = `${e.a} ${e.op} ${e.b} = ${e.result}`;
+  const cx = SX0 + e.index * SDX;
+  const l = cx - textW(s, MIN_U) / 2, r = cx + textW(s, MIN_U) / 2;
+  ok(`equation "${s}" lies inside the 480 stage (x ${l.toFixed(0)}..${r.toFixed(0)})`, l >= 4 && r <= 476);
+  ok(`equation "${s}" clears the machine body above it`, EQY - halfH(MIN_U) >= GY + 40 + 2);
+  if (i > 0) {
+    const p = evals[i - 1];
+    const prevR = SX0 + p.index * SDX + textW(`${p.a} ${p.op} ${p.b} = ${p.result}`, MIN_U) / 2;
+    ok(`equation "${s}" clears its left neighbour by ≥ 8 (gap ${(l - prevR).toFixed(1)})`, l - prevR >= 8);
+  }
+});
+
+/* the chips hold their 16 u labels (the py-loops bead-chord math for
+   the circles: the pessimistic half-chord at ±0.5 u covers the glyph) */
+ok(`the operand circles hold a 16 u digit (r ${TR} chord)`,
+  evals.every((e) => [e.a, e.b].every((d) => 2 * Math.sqrt(TR * TR - (0.5 * MIN_U) ** 2) >= 0.55 * MIN_U * String(d).length)));
+evals.forEach((e) => {
+  ok(`the operator badge holds "${e.op}" at ${MIN_U} u (44×28, 8 padding)`, textW(e.op, MIN_U) <= 44 - 8 && 2 * halfH(MIN_U) <= 28);
+  ok(`the result chip holds "${e.result}" at ${MIN_U} u (52×32, 8 padding)`, textW(String(e.result), MIN_U) <= 52 - 8 && 2 * halfH(MIN_U) <= 32);
+});
+
+/* the static captions, both locales, against the geometry they share
+   rows with: headers clear the trays (y 74) / slots (y 100), the
+   nameplate clears the equation row, the caption stack closes the
+   stage inside the 270-tall viewBox. */
+const trayTop = GY - 26 - 18, slotTop = GY - 18;
+for (const lang of ["ar", "en"]) {
+  const T = PY_OPERATORS_LOOP_TEXTS[lang];
+  const [opl, opr] = span(T.operands, MIN_U, SEATX);
+  ok(`[${lang}] "${T.operands}" lies inside the 480 stage (x ${opl.toFixed(0)}..${opr.toFixed(0)})`, opl >= 4 && opr <= 476);
+  ok(`[${lang}] "${T.operands}" clears the tray row below it (≥ 6)`, 54 + halfH(MIN_U) <= trayTop - 6);
+  const [rl, rr] = span(T.results, MIN_U, SX0 + SDX);
+  ok(`[${lang}] "${T.results}" lies inside the 480 stage (x ${rl.toFixed(0)}..${rr.toFixed(0)})`, rl >= 4 && rr <= 476);
+  ok(`[${lang}] "${T.results}" clears the slot row below it (≥ 6)`, 80 + halfH(MIN_U) <= slotTop - 6);
+  const [ml, mr] = span(T.theMachine, MIN_U, 240 - 29);
+  ok(`[${lang}] "${T.theMachine}" lies inside the 480 stage (x ${ml.toFixed(0)}..${mr.toFixed(0)})`, ml >= 4 && mr <= 476);
+  ok(`[${lang}] the machine nameplate clears the equation row vertically (≥ 4)`, 198 - halfH(MIN_U) >= EQY + halfH(MIN_U) + 4);
+  ok(`[${lang}] the machine nameplate clears caption row A vertically (≥ 6)`, CAPY - halfH(MIN_U) >= 198 + halfH(MIN_U) + 6);
+  ok(`[${lang}] the cycle split is the verbatim sentence (A + " " + B)`, `${T.cycleA} ${T.cycleB}` === T.cycle);
+  for (const [key, y] of [["cycleA", CAPY], ["cycleB", CAPY2]]) {
+    const [l, r] = span(T[key], MIN_U, 240);
+    ok(`[${lang}] "${T[key]}" lies inside the 480 stage (x ${l.toFixed(0)}..${r.toFixed(0)})`, l >= 4 && r <= 476);
+    ok(`[${lang}] "${T[key]}" sits inside the 270 stage (row y ${y})`, y - halfH(MIN_U) >= 2 && y + halfH(MIN_U) <= 268);
+  }
+  ok(`[${lang}] the caption rows keep a ≥ 4 u vertical gap`, CAPY2 - CAPY >= 2 * halfH(MIN_U) + 4);
+}
 
 const f = failures();
 if (f) {

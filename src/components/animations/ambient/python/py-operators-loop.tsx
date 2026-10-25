@@ -30,13 +30,21 @@
    24 — the last frame EQUALS the first (no jump, no
    crossfade needed).
 
-   L3 captions: the four static labels hold full contrast the
+   L3 captions: the static labels hold full contrast the
    whole cycle; each per-eval equation rides the result
    window (plateau ≥ 5.4 s after the 0.2 s edge fades; floor
    2.5).
 
    L2 fill: trays (68) → slot 2 outline (456) spans
    388/480 = 80.8 % of the stage.
+
+   FONT LAW (Director 08:42): the 480-wide stage renders 340 px
+   inside the 390 phone card (measured), so an authored size u shows
+   at 0.7083·u px and the 11 px floor is 16 u — every label below is
+   16 u and every container/row is sized honestly around the bbox
+   estimator (0.55 u/char latin, 0.52 u/char arabic); the EN cycle
+   caption (74 chars) no longer fits one row, so it rides the two
+   additive texts keys cycleA/cycleB (the AR truth splits verbatim).
 
    prefers-reduced-motion is the Amb engine's pauseAnimations()
    hold (shared.tsx) — a static composed frame, never a broken
@@ -67,10 +75,14 @@ const TRAY = { seatX: 88, yA: GATE.y - 26, yB: GATE.y + 26, r: 13 };
 const ROLL_FROM_X = 28; /* operands enter at the stage's left edge */
 const SLIDE_TO_X = 180; /* the machine takes them in just before the gear */
 const RES_Y = GATE.y;
-const RES_SLOT_X0 = 334; /* the result rest slots — one per evaluation */
-const RES_SLOT_DX = 94;
+/* the result rest slots — one per evaluation. Spaced 98 apart (was
+   94) so the two 16 u equations (≈ 88 u each) clear each other by
+   ≥ 8 u while both rest on stage 15.4–21.2 s. */
+const RES_SLOT_X0 = 330;
+const RES_SLOT_DX = 98;
 const EQ_Y = 172; /* the equation line under each rest slot */
-const CAPTION_Y = 238; /* the static cycle caption */
+const CAPTION_Y = 228; /* the static cycle caption — row A */
+const CAPTION_Y2 = 254; /* the static cycle caption — row B */
 const EVAL_COLORS = [GREEN, VIOLET];
 /* the machine body — a rounded bullet: flat mouth left, gate right */
 const BODY_D =
@@ -158,7 +170,7 @@ export function PyOperatorsLoop({ lang }: AmbientSceneProps) {
           />
         </g>
       </g>
-      <ALbl x={GATE.x - 29} y={GATE.y + 68} size={12} fill="var(--ink-2)">
+      <ALbl x={GATE.x - 29} y={GATE.y + 80} size={16} fill="var(--ink-2)">
         {L.theMachine}
       </ALbl>
 
@@ -183,7 +195,7 @@ export function PyOperatorsLoop({ lang }: AmbientSceneProps) {
                 dur={`${DUR}s`} repeatCount="indefinite"
               />
               <rect x={GATE.x - 12} y={GATE.y - 14} width={44} height={28} rx={8} fill={c} />
-              <ALbl x={GATE.x + 10} y={GATE.y + 1} size={14} fill="var(--card)">
+              <ALbl x={GATE.x + 10} y={GATE.y + 1} size={16} fill="var(--card)">
                 {e.op}
               </ALbl>
             </g>
@@ -195,7 +207,7 @@ export function PyOperatorsLoop({ lang }: AmbientSceneProps) {
                 dur={`${DUR}s`} repeatCount="indefinite"
               />
               <circle r={TRAY.r} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
-              <ALbl x={0} y={1} size={12} fill={CYAN}>
+              <ALbl x={0} y={1} size={16} fill={CYAN}>
                 {e.a}
               </ALbl>
               <animateMotion
@@ -215,7 +227,7 @@ export function PyOperatorsLoop({ lang }: AmbientSceneProps) {
                 dur={`${DUR}s`} repeatCount="indefinite"
               />
               <circle r={TRAY.r} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
-              <ALbl x={0} y={1} size={12} fill={CYAN}>
+              <ALbl x={0} y={1} size={16} fill={CYAN}>
                 {e.b}
               </ALbl>
               <animateMotion
@@ -236,7 +248,7 @@ export function PyOperatorsLoop({ lang }: AmbientSceneProps) {
               />
               <g>
                 <rect x={-26} y={-16} width={52} height={32} rx={9} fill="var(--card)" stroke={c} strokeWidth={2} />
-                <ALbl x={0} y={1} size={14} fill={c}>
+                <ALbl x={0} y={1} size={16} fill={c}>
                   {e.result}
                 </ALbl>
                 <animateMotion
@@ -248,7 +260,7 @@ export function PyOperatorsLoop({ lang }: AmbientSceneProps) {
                   keyTimes={`0;${(e.resAt / DUR).toFixed(4)};${(e.resSeat / DUR).toFixed(4)};1`}
                 />
               </g>
-              <ALbl x={slotX} y={EQ_Y} size={12} fill={c}>
+              <ALbl x={slotX} y={EQ_Y} size={16} fill={c}>
                 {`${e.a} ${e.op} ${e.b} = ${e.result}`}
               </ALbl>
             </g>
@@ -256,15 +268,20 @@ export function PyOperatorsLoop({ lang }: AmbientSceneProps) {
         );
       })}
 
-      {/* static labels — full contrast the whole cycle (L3) */}
-      <ALbl x={TRAY.seatX} y={58} size={12} fill="var(--ink-2)">
+      {/* static labels — full contrast the whole cycle (L3). The
+          operand/result headers ride 4 u higher than their 12 u era so
+          their 16 u bands keep ≥ 6 u clearance to the trays/slots. */}
+      <ALbl x={TRAY.seatX} y={54} size={16} fill="var(--ink-2)">
         {L.operands}
       </ALbl>
-      <ALbl x={RES_SLOT_X0 + RES_SLOT_DX} y={84} size={12} fill="var(--ink-2)">
+      <ALbl x={RES_SLOT_X0 + RES_SLOT_DX} y={80} size={16} fill="var(--ink-2)">
         {L.results}
       </ALbl>
-      <ALbl x={240} y={CAPTION_Y} size={12} fill={AMBER}>
-        {L.cycle}
+      <ALbl x={240} y={CAPTION_Y} size={16} fill={AMBER}>
+        {L.cycleA}
+      </ALbl>
+      <ALbl x={240} y={CAPTION_Y2} size={16} fill={AMBER}>
+        {L.cycleB}
       </ALbl>
     </Amb>
   );

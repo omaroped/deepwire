@@ -31,6 +31,7 @@ import {
   DUR, CX, SX, PHASE_A, PHASE_B, HANDSHAKE, arrivalOf,
   UDP_ROWS, udpPulseStart, UDP_START0, UDP_STEP, LOSS_END_X, LOSS_X,
   PULSE_RISE, PULSE_HOLD, PULSE_FALL, PULSE_SPAN, STAGE_W,
+  PACKET_R, PACKET_MIN_PX,
 } from "../../src/components/animations/ambient/networking/tcp-udp-loop-samples.ts";
 import { readFileSync } from "node:fs";
 
@@ -79,8 +80,16 @@ ok("the loop scales labels below 520 px (the D4l/nat law)", TSX.includes("useNar
 ok("the scale factor is ×1.42 (the accepted law)", /u \* 1\.42/.test(TSX));
 const sizes = [...TSX.matchAll(/f?s\((\d+(?:\.\d+)?)\)/g)].map((m) => Number(m[1]));
 ok(`the tsx routes ${sizes.length} label sites through fs() (6 rendered labels: TCP, 3 chips, UDP, ✗)`, sizes.length >= 4);
-sizes.forEach((s, i) => ok(`label size ${i} is ${s} u ≥ 12 u (renders ≥ 12 px at 390 with ×1.42)`, s >= 12));
+sizes.forEach((s, i) => ok(`label size ${i} is ${s} u ≥ 13 u (renders ≥ 13 px at 390 with ×1.42)`, s >= 13));
 ok("no raw font-size attribute in the tsx (sizes route through the kit)", !/font-size="/.test(TSX));
+
+/* ---------- ORDERS 12:05/13:25: the packets render ≥ 16 px at 390 ---------- */
+strictEq("the handshake packet radius is a module constant", PACKET_R, 12);
+{
+  const scale = 340 / 480;
+  const renderedPx = PACKET_R * 2 * scale;
+  ok(`the handshake packets render ${renderedPx.toFixed(1)} px ≥ ${PACKET_MIN_PX} px at 390 (was 5.7 px)`, renderedPx >= PACKET_MIN_PX);
+}
 
 /* ---------- ONE source of truth: render by reference ---------- */
 ok("the tsx imports the samples module", TSX.includes("./tcp-udp-loop-samples"));

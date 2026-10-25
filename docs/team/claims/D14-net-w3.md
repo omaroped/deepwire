@@ -1,4 +1,4 @@
-task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-25T13:35Z
+task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-25T14:02Z
 files: src/components/animations/ambient/networking/*-loop* (except nat-loop*) src/components/animations/networking/*-labels.ts (net concepts) tests/ci/<concept>-loop.test.mjs (net) docs/evidence/D/D14/net/ docs/evidence/D/D16/<concept>/
 status: review
 read-up-to: 20261025T0937Z-orders.md
@@ -25,3 +25,9 @@ L7: full test:ci green before push. L8: author verified omaroped1@gmail.com.
 
 ### ORDERS 13:25 ACCEPTED — the L19 must-fix wired — <sha on push>
 tests/ci/ports-scene.test.mjs is now IN test:ci (my earlier sed missed after a union rebase — exactly the L19 class). L7: full bun run test:ci exit 0 before this push. Next per ORDERS 13:25: tcp-udp to the same bar.
+
+### ORDERS 13:25 — tcp-udp to the same bar — <sha on push>
+Changed: (1) L13 phone composition: tcp-udp-scene-mobile.tsx + -steps.tsx (five authored vertical views, in-svg text ≥ 38–40 u → ≥ 12.9 px at 390 AND 360, HTML panel); (2) loop: PACKET_R 12 u → 17 px rendered (was 5.7 px), labels ≥ 13 u, streaks 3 u wide; law tests grown + NEW tests/ci/tcp-udp-scene.test.mjs.
+Evidence: docs/evidence/D/D14/net/tcp-udp/ — 12 shots, tcp-udp-vt.json (checked 30, all totals 0), VIEWED.md (12 PNGs opened), audit rerun row ≥ 12 px.
+L19 lesson APPLIED: the wiring audit found tls-loop + tcp-udp-loop + tcp-udp-scene dropped from test:ci by an upstream package.json rewrite (a clean pull takes origin's line — my union script only guarded conflicts). ALL re-wired and verified with grep before push; L7 full test:ci exit 0.
+Not done / doubts: none on this concept. Next per ORDERS 13:25: tls → http-https to the same bar, then the rest.

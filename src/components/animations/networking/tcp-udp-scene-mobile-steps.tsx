@@ -1,0 +1,235 @@
+"use client";
+
+/* ============================================================
+   TCP-UDP scene — MOBILE step views (L13; see
+   tcp-udp-scene-mobile.tsx for the contract). Five authored
+   vertical compositions in the desktop 960×540 viewBox: every
+   in-SVG label ≥ 38 u (≥ 12.3 px rendered at 390 AND 360); the
+   teaching panel is HTML at 12–16 CSS px.
+   ============================================================ */
+
+import { motion } from "framer-motion";
+import { Device, Lbl, Chip, Check, Cross } from "../shared";
+import { MStage, StageBg, MPanel, MHint, MRow } from "../robotics/rb-mobile-stage";
+import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import type { TcpUdpLabels } from "./tcp-udp-labels";
+
+const GREEN = "var(--net-green)";
+const CYAN = "var(--net-cyan)";
+const VIOLET = "var(--net-violet)";
+const AMBER = "var(--net-amber)";
+const DANGER = "var(--danger)";
+
+/* ---------- Step 1: two transport protocols (stacked cards) ---------- */
+
+export function MStepProtocols({ labels: L }: { labels: TcpUdpLabels }) {
+  const card = (y: number, name: string, color: string, icon: React.ReactNode) => (
+    <g>
+      <rect x={60} y={y} width={840} height={196} rx={20} fill="var(--card)" stroke={color} strokeWidth={2.6} />
+      <Lbl x={110} y={y + 62} size={52} weight={700} fill={color}>
+        {name}
+      </Lbl>
+      {icon}
+    </g>
+  );
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
+      <MStage ariaLabel={L.title}>
+        <StageBg />
+        {card(70, "TCP", GREEN, (
+          <g>
+            {[0, 1, 2, 3].map((i) => (
+              <rect key={i} x={560 + i * 84} y={132} width={62} height={62} rx={10} fill="none" stroke={GREEN} strokeWidth={3} />
+            ))}
+            {[0, 1, 2].map((i) => (
+              <line key={i} x1={622 + i * 84} y1={163} x2={644 + i * 84} y2={163} stroke={GREEN} strokeWidth={3} />
+            ))}
+          </g>
+        ))}
+        {card(296, "UDP", AMBER, (
+          <g>
+            {[[600, 348], [648, 376], [700, 344], [752, 380], [800, 352]].map(([x, y], i) => (
+              <circle key={i} cx={x} cy={y} r={17} fill="none" stroke={AMBER} strokeWidth={3} />
+            ))}
+          </g>
+        ))}
+      </MStage>
+      <MPanel>
+        <MRow label="TCP" value={L.tcpTraits} color={GREEN} />
+        <MRow label="UDP" value={L.udpTraits} color={AMBER} />
+        <MHint text={L.ordered} />
+        <MHint text={L.unordered} />
+      </MPanel>
+    </motion.div>
+  );
+}
+
+/* ---------- Step 2: the causal three-way handshake ---------- */
+
+export function MStepHandshake({ labels: L }: { labels: TcpUdpLabels }) {
+  const cx = 120;
+  const sx = 840;
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
+      <MStage ariaLabel={L.title}>
+        <StageBg />
+        <Device x={cx} y={110} kind="laptop" color={GREEN} scale={1.6} />
+        <Device x={sx} y={110} kind="server" color={GREEN} scale={1.6} />
+        <Lbl x={cx} y={178} size={40} weight={700} fill="var(--ink)">
+          {L.client}
+        </Lbl>
+        <Lbl x={sx} y={178} size={40} weight={700} fill="var(--ink)">
+          {L.server}
+        </Lbl>
+        <line x1={cx} y1={196} x2={cx} y2={512} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        <line x1={sx} y1={196} x2={sx} y2={512} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        {/* SYN: seq=1000 */}
+        <line x1={cx} y1={236} x2={sx} y2={300} stroke={GREEN} strokeWidth={3} />
+        <path d={`M ${sx - 18} ${292} L ${sx} ${300} L ${sx - 18} ${308}`} fill="none" stroke={GREEN} strokeWidth={3} />
+        <Chip x={480} y={244} label="SYN seq=1000" color={GREEN} fontSize={38} h={66} w={470} />
+        {/* SYN-ACK: seq=2000 ack=1001 — departs exactly at arrival */}
+        <line x1={sx} y1={300} x2={cx} y2={386} stroke={CYAN} strokeWidth={3} />
+        <path d={`M ${cx + 18} ${378} L ${cx} ${386} L ${cx + 18} ${394}`} fill="none" stroke={CYAN} strokeWidth={3} />
+        <Chip x={480} y={344} label="SYN-ACK seq=2000 ack=1001" color={CYAN} fontSize={38} h={66} w={680} />
+        {/* ACK */}
+        <line x1={cx} y1={386} x2={sx} y2={452} stroke={VIOLET} strokeWidth={3} />
+        <path d={`M ${sx - 18} ${444} L ${sx} ${452} L ${sx - 18} ${460}`} fill="none" stroke={VIOLET} strokeWidth={3} />
+        <Chip x={480} y={430} label="ACK ack=2001" color={VIOLET} fontSize={38} h={66} w={440} />
+        <Lbl x={480} y={506} size={40} weight={700} fill={GREEN}>
+          {L.established}
+        </Lbl>
+      </MStage>
+      <MPanel>
+        <MHint text={L.established} />
+      </MPanel>
+    </motion.div>
+  );
+}
+
+/* ---------- Step 3: reliability (loss → silence → retransmit) ---------- */
+
+export function MStepReliability({ labels: L }: { labels: TcpUdpLabels }) {
+  const cx = 120;
+  const sx = 840;
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
+      <MStage ariaLabel={L.title}>
+        <StageBg />
+        <Device x={cx} y={90} kind="laptop" color={GREEN} scale={1.5} />
+        <Device x={sx} y={90} kind="server" color={GREEN} scale={1.5} />
+        <Lbl x={cx} y={158} size={38} weight={700} fill="var(--ink)">
+          {L.client}
+        </Lbl>
+        <Lbl x={sx} y={158} size={38} weight={700} fill="var(--ink)">
+          {L.server}
+        </Lbl>
+        <line x1={cx} y1={176} x2={cx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        <line x1={sx} y1={176} x2={sx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        {/* delivered */}
+        <line x1={cx} y1={216} x2={sx} y2={252} stroke={GREEN} strokeWidth={3} />
+        <Chip x={480} y={214} label="seq=1000 ✓" color={GREEN} fontSize={38} h={62} w={400} />
+        <Check x={sx} y={252} size={38} color={GREEN} />
+        {/* lost */}
+        <line x1={cx} y1={296} x2={430} y2={318} stroke={DANGER} strokeWidth={3} strokeDasharray="8 8" />
+        <Chip x={330} y={282} label="seq=2000 ✗" color={DANGER} fontSize={38} h={62} w={400} />
+        <Cross x={452} y={322} size={38} color={DANGER} />
+        {/* the visible SILENCE GAP */}
+        <rect x={60} y={348} width={840} height={68} rx={12} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={2} />
+        <Lbl x={480} y={382} size={38} fill="var(--ink-2)">
+          {L.timeoutSilence}
+        </Lbl>
+        {/* retransmission after the gap */}
+        <line x1={cx} y1={452} x2={sx} y2={492} stroke={AMBER} strokeWidth={3} />
+        <Chip x={480} y={466} label="seq=2000 ⟳" color={AMBER} fontSize={38} h={62} w={400} />
+        <Check x={sx} y={492} size={38} color={GREEN} />
+      </MStage>
+      <MPanel>
+        <MHint text={L.timeoutSilence} />
+        <MHint text={L.timeoutHint} />
+      </MPanel>
+    </motion.div>
+  );
+}
+
+/* ---------- Step 4: UDP speed (free stream, one lost) ---------- */
+
+export function MStepSpeed({ labels: L }: { labels: TcpUdpLabels }) {
+  const cx = 120;
+  const sx = 840;
+  const rows = [226, 290, 354, 418, 482];
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
+      <MStage ariaLabel={L.title}>
+        <StageBg />
+        <Device x={cx} y={104} kind="laptop" color={AMBER} scale={1.5} />
+        <Device x={sx} y={104} kind="server" color={AMBER} scale={1.5} />
+        <Lbl x={cx} y={172} size={38} weight={700} fill="var(--ink)">
+          {L.client}
+        </Lbl>
+        <Lbl x={sx} y={172} size={38} weight={700} fill="var(--ink)">
+          {L.server}
+        </Lbl>
+        <line x1={cx} y1={190} x2={cx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        <line x1={sx} y1={190} x2={sx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        {rows.map((y, i) => (
+          <g key={i}>
+            <line x1={cx} y1={y} x2={i === 2 ? 470 : sx} y2={y} stroke={i === 2 ? DANGER : AMBER} strokeWidth={3.2} strokeDasharray={i === 2 ? "8 8" : undefined} />
+            {i === 2 ? (
+              <>
+                <Cross x={492} y={y} size={38} color={DANGER} />
+                <Lbl x={530} y={y} size={40} fill={DANGER} anchor="start">
+                  {L.lostNoRetry}
+                </Lbl>
+              </>
+            ) : (
+              <Lbl x={530} y={y} size={40} fill="var(--ink-2)" anchor="start">
+                {`datagram ${i + 1}`}
+              </Lbl>
+            )}
+          </g>
+        ))}
+      </MStage>
+      <MPanel>
+        <MHint text={L.udpHint} />
+      </MPanel>
+    </motion.div>
+  );
+}
+
+/* ---------- Step 5: when to use which (stacked rows) ---------- */
+
+export function MStepUseCases({ labels: L }: { labels: TcpUdpLabels }) {
+  const cases = [
+    { label: "HTTP/HTTPS", use: "TCP", color: GREEN },
+    { label: "SSH", use: "TCP", color: GREEN },
+    { label: "Email SMTP", use: "TCP", color: GREEN },
+    { label: "Video Stream", use: "UDP", color: AMBER },
+    { label: "VoIP Calls", use: "UDP", color: AMBER },
+    { label: "Online Gaming", use: "UDP", color: AMBER },
+  ];
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
+      <MStage ariaLabel={L.title}>
+        <StageBg />
+        {cases.map((c, i) => {
+          const y = 76 + i * 76;
+          return (
+            <g key={c.label}>
+              <rect x={60} y={y} width={840} height={60} rx={14} fill="var(--card)" stroke={c.color} strokeWidth={2.2} />
+              <text x={100} y={y + 32} className="svg-lbl" fontSize={38} fontWeight={600} textAnchor="start" dominantBaseline="middle" fill="var(--stage-ink)">
+                {c.label}
+              </text>
+              <rect x={780} y={y + 10} width={100} height={40} rx={20} fill={c.color} opacity={0.18} />
+              <text x={830} y={y + 32} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={c.color}>
+                {c.use}
+              </text>
+            </g>
+          );
+        })}
+      </MStage>
+      <MPanel>
+        <MHint text={L.useCaseHint} />
+      </MPanel>
+    </motion.div>
+  );
+}

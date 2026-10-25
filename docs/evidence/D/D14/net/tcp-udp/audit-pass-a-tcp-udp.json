@@ -1,0 +1,19 @@
+{
+ "generatedAt": "2026-10-25T12:37:15.750Z",
+ "lang": "en",
+ "viewport": "390x844",
+ "floor": 8,
+ "rows": [
+  {
+   "course": "networking",
+   "id": "tcp-udp",
+   "url": "/en/networking/tcp-udp",
+   "vw": 960,
+   "vh": 540,
+   "scale": 0.35208333333333336,
+   "maxFs": 52,
+   "renderedMax": 18.308333333333334,
+   "hOverflow": 0
+  }
+ ]
+}

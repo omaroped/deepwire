@@ -81,6 +81,11 @@ export const UDP_STEP = 0.06;
 export function udpPulseStart(i: number): number {
   return UDP_START0 + i * UDP_STEP;
 }
+/* the handshake packets — ORDERS 12:05/13:25: packets render >= 16 px
+   at 390 (the 480-wide stage ~ 340 px -> scale 0.708; r = 12 -> 24 u
+   -> 17 px). The original r = 4 rendered a 5.7 px dot. */
+export const PACKET_R = 12;
+export const PACKET_MIN_PX = 16;
 export const LOSS_END_X = 250; /* the lost datagram's streak stops short */
 export const LOSS_X = 288; /* the ✗ marker */
 

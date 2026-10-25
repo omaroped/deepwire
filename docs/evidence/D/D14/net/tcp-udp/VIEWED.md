@@ -1,0 +1,17 @@
+# VIEWED — tcp-udp after shots (L10, opened one by one; not from code)
+
+tcp-udp-s1-ar-390-after.png — two stacked protocol cards: TCP (chain-of-4 icon) and UDP (five free circles), big 52 u names; panel: الموثوق · مرتَّب · بطيء نسبيًا / سريع · بلا اتصال · بلا ضمان rows + the two traits — matches caption (two protocols, two philosophies): yes
+tcp-udp-s1-en-390-after.png — TCP and UDP cards with the same icons, "Reliable · ordered · slower" / "Fast · connectionless · no guarantees" — matches caption: yes
+tcp-udp-s2-ar-390-after.png — العميل/الخادم lifelines with the three causal chips carrying the REAL fields (SYN seq=1000, SYN-ACK seq=2000 ack=1001, ACK ack=2001) and "الاتصال ESTABLISHED ✓" — matches caption (the three-way handshake): yes
+tcp-udp-s2-en-390-after.png — Client/Server lifelines, the same three chips in English, "Connection ESTABLISHED ✓" — matches caption: yes
+tcp-udp-s3-ar-390-after.png — seq=1000 ✓ delivered (check), seq=2000 ✗ lost (cross), the full-width "… صمت … لا إعادة إرسال قبل انتهاء المهلة" silence band, seq=2000 ⟳ retransmitted — matches caption (the price of reliability): yes
+tcp-udp-s3-en-390-after.png — same story in English with the silence band "… silence … no retransmit until the timeout expires" — matches caption: yes
+tcp-udp-s4-ar-390-after.png — five datagram rows streaming client → server, row 3 dashed red with ✗ and "ضاعت — ولا إعادة إرسال"; panel: the udpHint — matches caption (UDP speed, one lost without ceremony): yes
+tcp-udp-s4-en-390-after.png — "datagram 1…5" rows, the third dashed red with "Lost — and never retried" — matches caption: yes
+tcp-udp-s5-ar-390-after.png — six full-width use-case rows (HTTP/HTTPS, SSH, Email SMTP → TCP; Video Stream, VoIP Calls, Online Gaming → UDP); panel: "القاعدة: الكمال يختار TCP، والآنية تختار UDP" — matches caption (when to use which): yes
+tcp-udp-s5-en-390-after.png — the same six rows in English — matches caption: yes
+tcp-udp-loop-ar-390-after.png — the loop at 390: TCP/UDP lifelines, the three handshake chips (SYN, SYN-ACK, ACK) at 13 u+ rendered, the 17 px packet dot on the right lifeline — matches the loop caption (handshake alternating with UDP flow): yes
+tcp-udp-loop-en-390-after.png — same loop in English with the 17 px packet visible — matches caption: yes
+
+L9 gate: tcp-udp-vt.json — checked 30 (1 concept × 3 vps × 2 langs × 5 steps), totals clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 (exit 0).
+D18 rerun: audit-pass-a-tcp-udp.json — the tcp-udp row lifted to ≥ 12 px rendered at 390 (hOverflow 0).

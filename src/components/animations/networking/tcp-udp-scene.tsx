@@ -15,8 +15,27 @@ import type { GuidedSceneProps } from "../registry";
 import { TCP_UDP_SCENE_LABELS, type TcpUdpLabels } from "./tcp-udp-labels";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import {
+  MTcpUdpStage, MStepProtocols, MStepHandshake, MStepReliability, MStepSpeed, MStepUseCases,
+} from "./tcp-udp-scene-mobile";
 
 export function TcpUdpScene({ step, labels }: GuidedSceneProps<TcpUdpLabels>) {
+  /* ORDERS 13:25 (tcp-udp to the ports bar): the authored stacked phone
+     composition renders below 640 px (its own vertical layout, ≥ 38 u
+     in-svg text, HTML teaching panel). */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <MTcpUdpStage labels={labels}>
+        {step === 0 ? <MStepProtocols labels={labels} /> : null}
+        {step === 1 ? <MStepHandshake labels={labels} /> : null}
+        {step === 2 ? <MStepReliability labels={labels} /> : null}
+        {step === 3 ? <MStepSpeed labels={labels} /> : null}
+        {step === 4 ? <MStepUseCases labels={labels} /> : null}
+      </MTcpUdpStage>
+    );
+  }
   return (
     <Scene title={labels.title} dwg="DWG NET-11 · TCP/UDP" accentVar="var(--mod-networking)">
       <Lbl x={480} y={54} size={20} weight={700}>

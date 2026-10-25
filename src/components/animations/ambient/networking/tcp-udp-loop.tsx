@@ -20,8 +20,9 @@
 
    LABELS (Law 2): below 520 px the 480-wide stage renders ≈ 340 px,
    so text lands near 0.71 × its units — every label goes through
-   fs() = ×1.42 in the small mode, so the smallest 12 u label
-   RENDERs ≈ 12 px at 390 — ≥ 11 px (the nat/D4l law).
+   fs() = ×1.42 in the small mode, so the smallest 13 u label
+   RENDERs ≈ 13 px at 390 — ≥ 12 px (ORDERS 12:05; the handshake
+   packets render 17 px, was 5.7 px).
 
    LANG (Law 1): the title routes through TCP_UDP_LOOP_TEXTS[lang].
    SYN / SYN-ACK / ACK / TCP / UDP stay Latin protocol tokens (R6).
@@ -36,7 +37,7 @@ import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import {
   CX, SX, LIFELINE, PHASE_A, PHASE_B, HANDSHAKE,
   UDP_ROWS, udpPulseStart, LOSS_END_X, LOSS_X,
-  PULSE_RISE, PULSE_HOLD, PULSE_FALL,
+  PULSE_RISE, PULSE_HOLD, PULSE_FALL, PACKET_R,
 } from "./tcp-udp-loop-samples";
 
 const ROW_COLOR: Record<string, string> = {
@@ -78,7 +79,7 @@ export function TcpUdpLoop({ lang }: AmbientSceneProps) {
         {HANDSHAKE.map((leg, i) => (
           <g key={i}>
             <AChip x={(CX + SX) / 2} y={leg.chipY} label={HANDSHAKE_CHIP[i].label} color={HANDSHAKE_CHIP[i].color} fontSize={fs(13)} />
-            <PhaseDot path={leg.path} start={leg.start} travel={leg.travel} dur={DUR} color={HANDSHAKE_CHIP[i].color} r={4} />
+            <PhaseDot path={leg.path} start={leg.start} travel={leg.travel} dur={DUR} color={HANDSHAKE_CHIP[i].color} r={PACKET_R} />
           </g>
         ))}
       </Timed>
@@ -93,7 +94,7 @@ export function TcpUdpLoop({ lang }: AmbientSceneProps) {
           const pulse = pulseAnim(udpPulseStart(i), PULSE_RISE, PULSE_HOLD, PULSE_FALL);
           return (
             <g key={i}>
-              <line x1={CX + 10} y1={row.y} x2={row.lost ? LOSS_END_X : SX - 8} y2={row.y - 6} stroke={ROW_COLOR[row.color]} strokeWidth={1.8} opacity={0.85}>
+              <line x1={CX + 10} y1={row.y} x2={row.lost ? LOSS_END_X : SX - 8} y2={row.y - 6} stroke={ROW_COLOR[row.color]} strokeWidth={3} opacity={0.85}>
                 <animate
                   attributeName="opacity"
                   values={pulse.values}
@@ -106,7 +107,7 @@ export function TcpUdpLoop({ lang }: AmbientSceneProps) {
           );
         })}
         {/* lost datagram marker */}
-        <ALbl x={LOSS_X} y={158} size={fs(12)} fill="var(--danger)">
+        <ALbl x={LOSS_X} y={158} size={fs(13)} fill="var(--danger)">
           ✗
         </ALbl>
       </Timed>

@@ -5,6 +5,9 @@
 > why it stopped · what the Director did.
 
 ---
+## 2026-10-25 20:47 Berlin — lead, w1, w2 found stopped (2-h wake-up), all restarted by the nudge
+- lead idle ~170 min (P0 terms fix still open), w1 ~350 min, w2 ~349 min; the built-in browser was signed out for part of that time. Each nudge was accepted (input cleared). w3–w5 were not checked because Claude in Chrome is disconnected.
+
 ## 18:26 Berlin · w3 · stopped after its tls must-fix "kind:done" push (wip 17:02 Berlin) · status file still says "state: working" (an L-rule §11 miss: no stopping state) · cause: the z.ai run ended after its budget; Chrome was disconnected from about 16:30 to 18:30, so it could not be probed · action: nudge accepted (200), so it is restarted; next is the lane in its claim and ORDERS
 
 ## 2026-10-25 17:56 Berlin — lead stopped after its stop report, restarted by the nudge (200)

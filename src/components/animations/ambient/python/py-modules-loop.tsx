@@ -30,8 +30,16 @@
    after its 0.2 s edge fades (floor 2.5); the bottom caption is
    static (always full contrast).
 
-   L2 fill: the stage subject spans 48→448 px = 83.3 % of the
+   L2 fill: the stage subject spans 48→458 px = 85.4 % of the
    stage width.
+
+   Font law (Director 08:42): the ambient stage renders 340 px wide
+   inside the 390 phone card (measured), scale 0.7083 — so every
+   authored label here is ≥ 16 u, which renders ≥ 11.3 px. The
+   containers were enlarged honestly for the bigger type (panel
+   326..458, shelf slots 104×26, gate opening 76 u, flight chips
+   68×26); no label sits below the floor. Pinned by the law test
+   (min-u = ceil(11 × 480 / 340) = 16).
 
    prefers-reduced-motion is the Amb engine's pauseAnimations()
    hold (shared.tsx) — a static composed frame, never a broken
@@ -71,13 +79,16 @@ const ACC = "var(--mod-python)";
 const CRATE = { x: 110, y: 122 };
 /* the import gate (middle) — every name crosses it */
 const GATE = { x: 250, y: 122 };
-/* the program panel (right): the written lines + the namespace shelf */
-const PANEL_L = 336;
+/* the program panel (right): the written lines + the namespace shelf.
+   Sized for the 16 u font law: the panel spans 326..458 so the
+   written call fits its row, and each shelf slot is 104×26 so the
+   dotted namespace names fit with air (rows at y 112/141/170). */
+const PANEL_L = 326;
 const PANEL_CX = 392;
-const SLOT_X = 350;
-const SLOT_W = 84;
-const SLOT_H = 24;
-const slotY = (i: number) => 106 + i * 28;
+const SLOT_X = 340;
+const SLOT_W = 104;
+const SLOT_H = 26;
+const slotY = (i: number) => 112 + i * 29;
 const slotCY = (i: number) => slotY(i) + SLOT_H / 2;
 /* the tool the written call runs — sqrt, the second shelf name */
 const RUN_SLOT = 1;
@@ -146,12 +157,12 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
   /* the four windowed panel layers, keyed by the module's window ids */
   const stageNodes: Record<StageWindow["id"], React.ReactNode> = {
     "import-line": (
-      <ALbl x={PANEL_CX} y={96} size={11} fill={AMBER}>
+      <ALbl x={PANEL_CX} y={98} size={16} fill={AMBER}>
         {PY_MODULES_LOOP_STMT}
       </ALbl>
     ),
     "call-line": (
-      <ALbl x={PANEL_CX} y={206} size={11} fill={CYAN}>
+      <ALbl x={PANEL_CX} y={210} size={16} fill={CYAN}>
         {PY_MODULES_LOOP_CALL}
       </ALbl>
     ),
@@ -164,10 +175,10 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
     result: (
       <g>
         <rect
-          x={PANEL_CX - 26} y={216} width={52} height={22} rx={7}
+          x={PANEL_CX - 26} y={222} width={52} height={22} rx={7}
           fill="var(--card)" stroke={GREEN} strokeWidth={1.6}
         />
-        <ALbl x={PANEL_CX} y={231} size={12} fill={GREEN}>
+        <ALbl x={PANEL_CX} y={233.5} size={16} fill={GREEN}>
           {PY_MODULES_LOOP_RES}
         </ALbl>
       </g>
@@ -179,20 +190,20 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
       {/* the crate — the module keeps its tools; only names cross */}
       <g>
         <rect
-          x={CRATE.x - 62} y={CRATE.y - 44} width={124} height={96} rx={12}
+          x={CRATE.x - 62} y={CRATE.y - 42} width={124} height={104} rx={12}
           fill="var(--card)" stroke={ACC} strokeWidth={2.2}
         />
         <rect x={CRATE.x - 44} y={CRATE.y - 58} width={88} height={24} rx={8} fill={ACC} />
-        <ALbl x={CRATE.x} y={CRATE.y - 45.5} size={11} fill="var(--card)">
+        <ALbl x={CRATE.x} y={CRATE.y - 45.5} size={16} fill="var(--card)">
           {PY_MODULES_LOOP_MODULE}
         </ALbl>
         {PY_MODULES_LOOP_SYMBOLS.map((s, i) => (
           <g key={s}>
             <rect
-              x={CRATE.x - 48} y={104 + i * 20} width={96} height={17} rx={5}
+              x={CRATE.x - 48} y={96 + i * 28} width={96} height={24} rx={5}
               fill="var(--panel)" stroke={GREEN} strokeWidth={1.1}
             />
-            <ALbl x={CRATE.x} y={116.5 + i * 20} size={12} fill={GREEN}>
+            <ALbl x={CRATE.x} y={108 + i * 28} size={16} fill={GREEN}>
               {s}
             </ALbl>
           </g>
@@ -202,18 +213,18 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
       {/* the import gate */}
       <g>
         <rect
-          x={GATE.x - 18} y={GATE.y - 34} width={36} height={68} rx={9}
+          x={GATE.x - 38} y={GATE.y - 34} width={76} height={68} rx={9}
           fill="var(--card)" stroke={AMBER} strokeWidth={2}
         />
-        <ALbl x={GATE.x} y={GATE.y - 46} size={12} fill={AMBER}>
+        <ALbl x={GATE.x} y={GATE.y - 46} size={16} fill={AMBER}>
           {PY_MODULES_LOOP_GATE}
         </ALbl>
       </g>
 
       {/* the program panel: written lines + the namespace shelf */}
       <g>
-        <rect x={PANEL_L} y={56} width={112} height={190} rx={12} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
-        <ALbl x={PANEL_CX} y={74} size={12} fill={CYAN}>
+        <rect x={PANEL_L} y={56} width={132} height={190} rx={12} fill="var(--card)" stroke={CYAN} strokeWidth={2} />
+        <ALbl x={PANEL_CX} y={72} size={16} fill={CYAN}>
           {L.program}
         </ALbl>
         {PY_MODULES_LOOP_SYMBOLS.map((s, i) => (
@@ -234,7 +245,7 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
               values={h.values} keyTimes={h.keyTimes}
               dur={`${DUR}s`} repeatCount="indefinite"
             />
-            <ALbl x={PANEL_CX} y={slotY(i) + 16} size={11} fill={GREEN}>
+            <ALbl x={PANEL_CX} y={slotCY(i)} size={16} fill={GREEN}>
               {n}
             </ALbl>
           </g>
@@ -252,8 +263,8 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
               values={h.values} keyTimes={h.keyTimes}
               dur={`${DUR}s`} repeatCount="indefinite"
             />
-            <rect x={-26} y={-10} width={52} height={20} rx={6} fill="var(--card)" stroke={GREEN} strokeWidth={1.6} />
-            <ALbl x={0} y={0.5} size={12} fill={GREEN}>
+            <rect x={-34} y={-13} width={68} height={26} rx={8} fill="var(--card)" stroke={GREEN} strokeWidth={1.6} />
+            <ALbl x={0} y={0.5} size={16} fill={GREEN}>
               {s}
             </ALbl>
             <animateMotion
@@ -282,7 +293,7 @@ export function PyModulesLoop({ lang }: AmbientSceneProps) {
         );
       })}
 
-      <ALbl x={240} y={258} size={12} fill="var(--ink-2)">
+      <ALbl x={240} y={258} size={16} fill="var(--ink-2)">
         {L.cycle}
       </ALbl>
     </Amb>

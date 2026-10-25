@@ -30,6 +30,8 @@ import {
 } from "../../src/lib/python/modules-clock.ts";
 import {
   PY_MODULES_LOOP_TEXTS,
+  PY_MODULES_LOOP_MODULE,
+  PY_MODULES_LOOP_GATE,
   PY_MODULES_LOOP_SYMBOLS,
   PY_MODULES_LOOP_NAMES,
   PY_MODULES_LOOP_STMT,
@@ -162,6 +164,69 @@ strictEq("the returned value is the real one", PY_MODULES_LOOP_RES, "4.0");
 strictEq("the written statement is the real one", PY_MODULES_LOOP_STMT, "import math");
 ok("the old caption keys survive (additive change only)", "program" in PY_MODULES_LOOP_TEXTS.ar && "importMathSymbols" in PY_MODULES_LOOP_TEXTS.ar);
 ok("the new cycle caption exists in AR truth and EN mirror", Boolean(PY_MODULES_LOOP_TEXTS.ar.cycle) && Boolean(PY_MODULES_LOOP_TEXTS.en.cycle));
+
+/* ---------- the font law (Director 08:42) ----------
+   The ambient stage renders 340 px inside the 390 phone card
+   (measured), scale 340/480 = 0.7083 — an authored size u renders
+   0.7083·u px, so ≥ 11 px needs u ≥ 15.53 → 16. */
+const MIN_U = Math.ceil((11 * 480) / 340);
+strictEq("the font floor is 16 u at the measured 340 px render", MIN_U, 16);
+const labelSizes = [...loopSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+ok(`every authored label size ≥ ${MIN_U} u (${labelSizes.length} labels found)`, labelSizes.length >= 4 && labelSizes.every((s) => s >= MIN_U));
+
+/* ---------- the no-overlap law (Director 08:42, estimator style) ----------
+   Authored geometry, parsed from the component where it is a const
+   (no drift), plus the shared estimator: ~0.55 u/char latin,
+   ~0.52 u/char arabic, at the authored 16 u. The containers were
+   enlarged honestly for the bigger type: panel 326..458, shelf
+   slots 104×26, gate opening 76 u, flight chips 68×26. */
+const num = (name) => {
+  const m = loopSrc.match(new RegExp(`const ${name} = (\\d+)`));
+  if (!m) throw new Error(`law cannot parse ${name} from the component`);
+  return Number(m[1]);
+};
+const PANEL_L_C = num("PANEL_L"), PANEL_CX_C = num("PANEL_CX");
+const SLOT_X_C = num("SLOT_X"), SLOT_W_C = num("SLOT_W");
+strictEq("the panel/slot consts parse from the component (the honest enlargements)", `${PANEL_L_C}/${PANEL_CX_C}/${SLOT_X_C}/${SLOT_W_C}`, "326/392/340/104");
+ok("the panel is authored 132 u wide, shelf rows y 112 pitch 29, 26 u slots",
+  loopSrc.includes("width={132}") && loopSrc.includes("=> 112 + i * 29") && loopSrc.includes("const SLOT_H = 26"));
+const estHalf = (text) => ((/[\u0600-\u06FF]/.test(text) ? 0.52 : 0.55) * 16 * text.length) / 2;
+
+/* the top row (y 64..88): the crate tab "math" (centred 110), the
+   gate label (centred 250) and the panel title (centred 392) share
+   one band — measured with the WIDER of the AR/EN strings */
+const tabHalf = estHalf(PY_MODULES_LOOP_MODULE);
+const gateHalf = estHalf(PY_MODULES_LOOP_GATE);
+const progHalf = Math.max(estHalf(PY_MODULES_LOOP_TEXTS.ar.program), estHalf(PY_MODULES_LOOP_TEXTS.en.program));
+ok(`the crate tab clears the gate label (gap ${(250 - gateHalf - (110 + tabHalf)).toFixed(0)} u)`, 110 + tabHalf + 8 <= 250 - gateHalf);
+ok(`the gate label clears the panel title (gap ${(392 - progHalf - (250 + gateHalf)).toFixed(0)} u)`, 250 + gateHalf + 8 <= 392 - progHalf);
+
+/* the flying chip fits its own box AND the gate opening (both were
+   widened for the 16 u type: box 68 u, opening 76 u) */
+const chipW = 2 * Math.max(...PY_MODULES_LOOP_SYMBOLS.map((s) => estHalf(s)));
+ok(`the flying chip (${chipW.toFixed(0)} u wide) fits its 68 u box with ≥ 4 u air`, chipW + 4 <= 68);
+ok(`the flying chip (${chipW.toFixed(0)} u wide) fits the widened 76 u gate opening`, chipW + 4 <= 76);
+
+/* the widest landed name sits inside its shelf slot, and the slots
+   sit inside the panel (containment, the py-loops output style) */
+const slotCx = SLOT_X_C + SLOT_W_C / 2;
+const nameHalf = Math.max(...PY_MODULES_LOOP_NAMES.map((n) => estHalf(n)));
+ok(`the widest landed name (${(2 * nameHalf).toFixed(0)} u) sits inside the ${SLOT_W_C} u slot with ≥ 4 u air`, slotCx - nameHalf >= SLOT_X_C + 4 && slotCx + nameHalf <= SLOT_X_C + SLOT_W_C - 4);
+ok("the shelf slots stay inside the panel with ≥ 8 u air", SLOT_X_C >= PANEL_L_C + 8 && SLOT_X_C + SLOT_W_C <= PANEL_L_C + 132 - 8);
+
+/* the panel's stacked rows never collide (glyph bands ≈ ±8 u at 16 u):
+   title 64..80 · statement 90..106 · shelf 112..196 · call 202..218 ·
+   result chip 222..244 (panel floor 246) */
+ok("the panel rows are authored where this law reads them", loopSrc.includes("y={98}") && loopSrc.includes("y={210}") && loopSrc.includes("y={222} width={52} height={22}"));
+ok("the statement row clears the panel title above it", 98 - 8 >= 72 + 8);
+ok("the statement row clears the first shelf slot below it", 98 + 8 <= 112);
+ok("the call row clears the last shelf slot above it", 210 - 8 >= 170 + 26);
+ok("the call row clears the result chip below it", 210 + 8 <= 222);
+ok("the result chip rests above the panel's floor", 222 + 22 <= 246);
+
+/* the bottom caption (centred 240) stays inside the stage */
+const cycleHalf = Math.max(estHalf(PY_MODULES_LOOP_TEXTS.ar.cycle), estHalf(PY_MODULES_LOOP_TEXTS.en.cycle));
+ok(`the bottom caption (w ${(2 * cycleHalf).toFixed(0)} u) stays inside the 480 u stage`, 240 - cycleHalf >= 0 && 240 + cycleHalf <= 480);
 
 /* ---------- the pinned schedule the evidence strip shoots at ---------- */
 strictEq("the statement stamps at 1.2 s", IMPORT_AT_S, 1.2);

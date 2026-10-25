@@ -17,6 +17,11 @@
  *         edge fades;
  *   - L4  the outro closes before the wrap and the first frame is
  *         restored before t = 24 — the seam closes by construction;
+ *   - FONT every authored label size ≥ 16 u — 11.3 px at the measured
+ *         340 px render of the 390 layout (Director 08:42);
+ *   - OVERLAP the net's caption (it rides the catch dip) never
+ *         collides with the static bottom line (bbox law, py-loops
+ *         style);
  *   - the component file states the period, rides the SAME DUR (gate A)
  *         with no ad-hoc times, and keeps the SMIL element inventory,
  *         the texts imports and the (absent) motion-map claims intact.
@@ -29,6 +34,7 @@ import {
   exceptionBeats, tryLiveSegments,
 } from "../../src/lib/python/exceptions-clock.ts";
 import { readFileSync } from "node:fs";
+import { PY_EXCEPTIONS_LOOP_TEXTS } from "../../src/components/animations/ambient/python/py-exceptions-loop-texts.ts";
 
 /* ---------- L6: the stated rhythm ---------- */
 ok(`period ${PY_LOOP_DUR} s is inside the 20–40 s band (L6)`, PY_LOOP_DUR >= 20 && PY_LOOP_DUR <= 40);
@@ -161,6 +167,60 @@ ok(
   TRY_AT < RAISE_AT && RAISE_AT < NET_AT && NET_AT < RESULT_AT
     && RESULT_AT < OUTRO_AT && OUTRO_AT < RESTORE_AT && RESTORE_AT < PY_LOOP_DUR,
 );
+
+/* ---------- the font law (Director 08:42) ----------
+   The ambient stage renders 340 px inside the 390 phone card
+   (measured), scale 340/480 = 0.7083 — an authored size u renders
+   0.7083·u px, so ≥ 11 px needs u ≥ 15.53 → 16. */
+const MIN_U = Math.ceil((11 * 480) / 340);
+strictEq("the font floor is 16 u at the measured 340 px render", MIN_U, 16);
+const sizes = [...loopSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+ok(
+  `every authored label size ≥ ${MIN_U} u (${sizes.length} labels found)`,
+  sizes.length >= 4 && sizes.every((s) => s >= MIN_U),
+);
+
+/* ---------- the no-overlap law (Director 08:42, py-loops bbox style) ----------
+   The most collision-prone pair: the net's caption — it RIDES the
+   catch dip (+6 u translate at peak, the animateTransform below) —
+   vs the static bottom line. The estimator puts both on overlapping
+   x-ranges, so the VERTICAL clearance is the load-bearing law:
+   ~0.52 u/char arabic, ~0.55 latin (py-loops' measured bound with
+   margin); a 16 u line's glyph half-height ≈ 8. */
+const wOf = (s, size) => {
+  const ar = (s.match(/[\u0600-\u06FF]/g) || []).length;
+  return (ar * 0.52 + (s.length - ar) * 0.55) * size;
+};
+const NET_PT = { x: 190, y: 210 }; /* authored: const NET in the component */
+const NET_LBL = { y: NET_PT.y + 20, dip: 6, halfH: 8 };
+const BOTTOM = { cx: 240, y: 260, halfH: 8 };
+ok(
+  "the pair's x-ranges really do overlap (the vertical law is load-bearing)",
+  NET_PT.x + wOf(PY_EXCEPTIONS_LOOP_TEXTS.ar.exceptCaught, 16) / 2 >
+    BOTTOM.cx - wOf(PY_EXCEPTIONS_LOOP_TEXTS.ar.bottomLine, 16) / 2,
+);
+ok(
+  `the dipped net label (glyph bottom ${NET_LBL.y + NET_LBL.dip + NET_LBL.halfH}) clears the bottom line (glyph top ${BOTTOM.y - BOTTOM.halfH}) with ≥ 6 u`,
+  NET_LBL.y + NET_LBL.dip + NET_LBL.halfH <= BOTTOM.y - BOTTOM.halfH - 6,
+);
+ok(
+  "the dip amplitude and the label/caption rows are stated in the source",
+  loopSrc.includes('values="0 0; 0 0; 0 6; 0 0; 0 0"') &&
+    loopSrc.includes("y={NET.y + 20}") &&
+    loopSrc.includes("y={260}"),
+);
+["ar", "en"].forEach((lg) => {
+  const capHalf = wOf(PY_EXCEPTIONS_LOOP_TEXTS[lg].bottomLine, 16) / 2;
+  ok(
+    `bottomLine (${lg}) stays inside the stage (240 ± ${capHalf.toFixed(0)})`,
+    BOTTOM.cx - capHalf >= 6 && BOTTOM.cx + capHalf <= 474,
+  );
+  const runHalf = wOf(PY_EXCEPTIONS_LOOP_TEXTS[lg].handlerRuns, 16) / 2;
+  ok(
+    `handlerRuns (${lg}) stays inside the stage and clear of the net's arms (344 ± ${runHalf.toFixed(0)}, y 200)`,
+    344 - runHalf >= 219 && 344 + runHalf <= 474,
+  );
+});
 
 const f = failures();
 if (f) {

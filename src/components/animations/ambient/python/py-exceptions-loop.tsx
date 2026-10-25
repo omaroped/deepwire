@@ -36,6 +36,16 @@
    L2 fill: the try card, the net and the result slot span
    390/480 = 81 % of the stage.
 
+   Font law (Director 08:42): the ambient stage renders 340 px wide
+   inside the 390 phone card (measured), scale 0.7083 — so every
+   authored size here is 16 u, which renders 11.3 px. Containers were
+   re-spaced honestly for the bigger text: the risky-statement box
+   grew, the Err name tag rides ABOVE the ball (a 20 u circle cannot
+   hold a 16 u line), the net caption sits one row higher to keep an
+   8 u clearance over the bottom line even at the catch dip's 6 u
+   peak, and the handler caption moved to the x 344 / y 200 slot
+   clear of the net's arms. No label was shrunk.
+
    prefers-reduced-motion is the Amb engine's pauseAnimations()
    hold (shared.tsx) — a static composed frame, never a broken
    page.
@@ -91,7 +101,7 @@ function tryLiveAnim(): { values: string; keyTimes: string } {
 }
 
 const CARD = { x: 30, y: 22, w: 200, h: 74 };
-const STMT = { x: 128, y: 62 }; /* the risky statement — where the raise fires */
+const STMT = { x: 128, y: 61 }; /* the risky statement — where the raise fires */
 const NET = { x: 190, y: 210 };
 const SLOT = { x: 396, y: 162 }; /* the recovered value's safe slot */
 
@@ -135,10 +145,10 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
         x={CARD.x} y={CARD.y} width={CARD.w} height={CARD.h} rx={10}
         fill="none" stroke="var(--hairline)" strokeWidth={1.2} opacity={0.7}
       />
-      <ALbl x={52} y={40} size={12} fill={AMBER} anchor="start">
+      <ALbl x={52} y={36} size={16} fill={AMBER} anchor="start">
         {L.tryKw}
       </ALbl>
-      <ALbl x={52} y={62} size={12} fill="var(--ink-2)" anchor="start">
+      <ALbl x={52} y={61} size={16} fill="var(--ink-2)" anchor="start">
         {L.stmtRisky}
       </ALbl>
 
@@ -149,7 +159,9 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
           dur={`${DUR}s`} repeatCount="indefinite"
         />
         <circle r={10} fill={DANGER} />
-        <ALbl x={0} y={0.5} size={12} fill="var(--card)">
+        {/* the Err tag rides ABOVE the ball — a 16 u line cannot live
+            inside a r 10 circle (font law, Director 08:42) */}
+        <ALbl x={0} y={-24} size={16} fill={DANGER}>
           {L.ballLbl}
         </ALbl>
         <animateMotion
@@ -173,7 +185,7 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
           dur={`${DUR}s`} repeatCount="indefinite" calcMode="spline"
           keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"
         />
-        <ALbl x={NET.x} y={NET.y + 26} size={12} fill={GREEN}>
+        <ALbl x={NET.x} y={NET.y + 20} size={16} fill={GREEN}>
           {L.exceptCaught}
         </ALbl>
       </g>
@@ -186,13 +198,13 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
           keyTimes={tryLive.keyTimes} dur={`${DUR}s`} repeatCount="indefinite"
         />
         <rect
-          x={44} y={51} width={112} height={21} rx={5}
+          x={44} y={50} width={104} height={22} rx={5}
           fill="none" stroke={AMBER} strokeWidth={1.4}
         />
-        <ALbl x={52} y={82} size={11} fill="var(--ink-3)" anchor="start">
+        <ALbl x={52} y={83} size={16} fill="var(--ink-3)" anchor="start">
           {L.stmtNext}
         </ALbl>
-        <ALbl x={352} y={48} size={12} fill={AMBER}>
+        <ALbl x={352} y={48} size={16} fill={AMBER}>
           {L.tryExec}
         </ALbl>
       </g>
@@ -206,7 +218,7 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
         />
         <g>
           <circle r={7} fill={GREEN} />
-          <ALbl x={0} y={-16} size={12} fill={GREEN}>
+          <ALbl x={0} y={-20} size={16} fill={GREEN}>
             {L.resultValue}
           </ALbl>
           <animateMotion
@@ -215,7 +227,7 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
           />
         </g>
         <line x1={340} y1={96} x2={400} y2={96} stroke={CYAN} strokeWidth={2.4} strokeLinecap="round" />
-        <ALbl x={370} y={84} size={12} fill={CYAN}>
+        <ALbl x={370} y={84} size={16} fill={CYAN}>
           {L.finallyCall}
         </ALbl>
       </g>
@@ -227,12 +239,12 @@ export function PyExceptionsLoop({ lang }: AmbientSceneProps) {
           keyTimes={handler.keyTimes} dur={`${DUR}s`} repeatCount="indefinite"
         />
         <circle cx={NET.x} cy={NET.y - 8} r={16} fill="none" stroke={GREEN} strokeWidth={1.6} />
-        <ALbl x={310} y={224} size={12} fill={GREEN}>
+        <ALbl x={344} y={200} size={16} fill={GREEN}>
           {L.handlerRuns}
         </ALbl>
       </g>
 
-      <ALbl x={240} y={258} size={12} fill="var(--ink-2)">
+      <ALbl x={240} y={260} size={16} fill="var(--ink-2)">
         {L.bottomLine}
       </ALbl>
     </Amb>

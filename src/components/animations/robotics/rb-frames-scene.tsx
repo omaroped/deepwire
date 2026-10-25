@@ -18,8 +18,9 @@
      composed chain, never literals;
    - step 2 shows the chaining ON STAGE: the measured mast run
      + the camera yaw arc (T_base_camera = t + R) and the
-     equation line T_world_tool = T_world_base · T_base_tool
-     with the tool's world readout updating as the rover drives;
+     equation line T_world_base · T_base_camera · T_camera_ball
+     = T_world_ball (the tree's node names, D8) with the tool's
+     world readout still updating as the rover drives;
    - step 4 rotates the camera in place: the camera readout of P
      swings while the world readout stays — numbers move, truth
      doesn't.
@@ -52,7 +53,7 @@ import {
   arrowHead, BallGlyph, CamGlyph, FrameChip, MountDot, RotTriad,
 } from "./rb-frames-kit";
 import {
-  baseAt, chainFrom, expressIn, panAt,
+  baseAt, chainFrom, panAt,
   DRIVE_PATH, MAST_LEN, P_WORLD, PAN_FROM, PAN_TO, ROOM_WALLS,
 } from "./rb-frames-poses";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
@@ -114,8 +115,9 @@ export function RbFramesScene({ step, stepT = 0, labels }: GuidedSceneProps<RbFr
   const base = chain.worldBase;
   const cam = chain.worldCam;
   const tool = chain.worldTool;
-  /* the live readout: the INVERSE transform of the composed chain */
-  const pCam = expressIn(cam, P_WORLD);
+  /* the live readout: the INVERSE transform of the composed chain —
+     literally the T_camera_ball translation (the violet hop's t) */
+  const pCam = chain.cameraBall;
   const pan = b4[3];
 
   const baseS = VIEW.toScreen(base);
@@ -272,8 +274,9 @@ function StepFrames({ labels: L }: { labels: RbFramesLabels }) {
 /* ---------- Step 2 (idx 1): the transform, and the chaining ----------
    The mast run measured (DimLine, metres) + the camera yaw arc =
    T_base_camera (a translation + a rotation); the equation line
-   composes the chain and the tool chip shows its translation
-   updating as the rover drives. */
+   composes the tree's chain to the ball (D8: the tokens are the
+   tree's node names) and the tool chip keeps the arm frame's
+   world readout updating as the rover drives. */
 
 function StepTransform({
   labels: L,

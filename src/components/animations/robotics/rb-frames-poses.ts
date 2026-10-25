@@ -15,14 +15,23 @@
    mast ride bolted on it; a ball P never moves. The scene
    renders ONLY what these transforms compute:
 
-     T_world_tool  = T_world_base · T_base_tool   (compose — the
-                   chaining equation shown on stage)
+     T_world_ball  = T_world_base · T_base_camera · T_camera_ball
+                   (compose — the chaining equation shown on stage;
+                   the Latin tokens ARE the tree's node names
+                   world→base→camera→ball, D8 — and the product's
+                   translation is P itself: the chain closes ON the
+                   ball)
+     T_world_tool  = T_world_base · T_base_tool   (the tool chain —
+                   the tool is still the arm's frame; drawn and read
+                   out exactly as before)
      P in camera   = R(th)ᵀ · (P − t)   (expressIn — the live
-                   readout chip, updated per stepT tick)
+                   readout chip, updated per stepT tick; it IS the
+                   T_camera_ball translation)
 
    so the drawing and the readouts can never disagree, and CI
    verifies the chaining independently (compose ∘ expressIn
-   round-trip, exact anchors, inverse-of-compose law).
+   round-trip, exact anchors, inverse-of-compose law, the ball
+   chain closing on P).
    ============================================================ */
 
 import { q2, type WorldPt } from "./rb-kit/units";
@@ -174,37 +183,63 @@ export function baseAt(step: number, stepT: number): SE2 {
 export interface FrameChain {
   /** T_world_base — the drive pose */
   worldBase: SE2;
-  /** T_base_tool — the tool mount (constant) */
+  /** T_base_tool — the tool mount (constant; the tool is still the
+   *  arm's frame — only the BALL chain naming aligns with the tree) */
   baseTool: SE2;
   /** T_base_camera — the mount yaw + the live pan */
-  baseCam: SE2;
-  /** T_world_tool = T_world_base · T_base_tool (the equation's LHS) */
+  baseCamera: SE2;
+  /** T_world_tool = T_world_base · T_base_tool (the tool chain, still drawn) */
   worldTool: SE2;
-  /** T_world_camera = T_world_base · T_base_camera */
+  /** T_world_camera = T_world_base · T_base_camera (the composed camera
+   *  the stage draws; the chain's middle product) */
   worldCam: SE2;
+  /** T_camera_ball — the tree's LAST hop: the ball's frame expressed in
+   *  the camera. Its translation IS the "P in camera" readout (expressIn
+   *  of P_WORLD); its yaw unwinds the composed camera exactly, so the
+   *  ball frame stays world-aligned. */
+  cameraBall: SE2;
+  /** T_world_ball = T_world_base · T_base_camera · T_camera_ball — the
+   *  chaining equation's product: its translation is P (the ball never
+   *  moves) and its yaw is 0 — the chain closes ON the ball. */
+  worldBall: SE2;
 }
 
 /** compose the chain from an explicit base pose + pan — the scene's
  *  morph clock tweens exactly this pair, and the whole chain
- *  recomputes from it every frame (nothing is lerped but the base). */
+ *  recomputes from it every frame (nothing is lerped but the base).
+ *  The BALL chain folds left along the tree: (world·base)·camera, then
+ *  ·ball — cameraBall is expressIn(worldCam, P) as a translation with
+ *  the yaw −worldCam.th, so the product maps P to ITSELF (CI verifies
+ *  the closure within the q2 floor). */
 export function chainFrom(worldBase: SE2, pan: number): FrameChain {
-  const baseCam: SE2 = {
+  const baseCamera: SE2 = {
     x: T_BASE_CAMERA.x,
     y: T_BASE_CAMERA.y,
     th: q2(T_BASE_CAMERA.th + pan),
   };
+  const worldCam: SE2 = compose(worldBase, baseCamera);
+  const pCam = expressIn(worldCam, P_WORLD);
+  const cameraBall: SE2 = {
+    x: pCam.x,
+    y: pCam.y,
+    th: q2(-worldCam.th),
+  };
   return {
     worldBase,
     baseTool: T_BASE_TOOL,
-    baseCam,
+    baseCamera,
     worldTool: compose(worldBase, T_BASE_TOOL),
-    worldCam: compose(worldBase, baseCam),
+    worldCam,
+    cameraBall,
+    worldBall: compose(worldCam, cameraBall),
   };
 }
 
 /** the chain at any step moment — the CI surface:
  *  chainAt(s, t).worldTool MUST equal
- *  compose(chainAt(s, t).worldBase, T_BASE_TOOL). */
+ *  compose(chainAt(s, t).worldBase, T_BASE_TOOL), and
+ *  chainAt(s, t).worldBall's translation MUST be P (the ball chain
+ *  closes on the ball — the D8 law). */
 export const chainAt = (step: number, stepT: number): FrameChain =>
   chainFrom(baseAt(step, stepT), panAt(step, stepT));
 
@@ -214,11 +249,13 @@ export const chainAt = (step: number, stepT: number): FrameChain =>
  *  surface symmetry with pInCam; it NEVER moves (that is the lesson). */
 export const pInWorld = (_step: number, _stepT: number): WorldPt => P_WORLD;
 
-/** P in the CAMERA frame — expressIn of the COMPOSED chain: the
- *  numbers update as the rover drives AND as the camera pans,
- *  while the world readout above stays exactly still. */
-export const pInCam = (step: number, stepT: number): WorldPt =>
-  expressIn(chainAt(step, stepT).worldCam, P_WORLD);
+/** P in the CAMERA frame — the T_camera_ball translation of the
+ *  COMPOSED chain: the numbers update as the rover drives AND as the
+ *  camera pans, while the world readout above stays exactly still. */
+export const pInCam = (step: number, stepT: number): WorldPt => {
+  const cb = chainAt(step, stepT).cameraBall;
+  return { x: cb.x, y: cb.y };
+};
 
 /** P in the BASE frame — the chain's middle read (the link the
  *  equation composes through). */

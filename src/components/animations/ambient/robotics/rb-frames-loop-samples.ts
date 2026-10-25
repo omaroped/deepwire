@@ -11,6 +11,10 @@
    The law this module embodies (Director §5 rb-frames): a rover
    drives a CLOSED path inside the room carrying the BASE and
    CAMERA frames (rb-kit AxisTriads); the point P never moves.
+   ONE-PLANT (D8): P is NOT re-declared here — this module imports
+   and re-exports the guided scene's P_WORLD (rb-frames-poses.ts,
+   the single source), so the scene's ball and the loop's star are
+   THE SAME point by construction; the CI law asserts the identity.
    ONE constant world-coords chip sits near P; ONE rover-coords
    chip rides the rover — the numbers' contrast IS the lesson:
      screen = (BX + x·PX_PER_M, BY − y·PX_PER_M)   (y-down px)
@@ -39,6 +43,7 @@
    ============================================================ */
 
 import { q2, type WorldPt } from "../../robotics/rb-kit/units";
+import { P_WORLD } from "../../robotics/rb-frames-poses";
 
 /* ---- the clock — keep in lockstep with `export const DUR = 24`
    inside rb-frames-loop.tsx (the manifest generator greps the
@@ -62,10 +67,13 @@ export const ROOM = { x0: 0, y0: 0, x1: 3.6, y1: 1.9 } as const;
    speed — x(t) = cx + a·cos(2πt), y(t) = cy + b·sin(2πt) */
 export const LAP = { cx: 1.8, cy: 0.92, a: 1.5, b: 0.42 } as const;
 
-/* the ONE measured point — fixed in the world (that is the lesson);
-   it rides INSIDE the lap near the path's top-right, so the rover
-   passes close and the two chips' contrast reads from afar */
-export const P_WORLD: WorldPt = { x: 2.9, y: 1.62 };
+/* the ONE point of the lesson — fixed in the world (that is the
+   lesson), IMPORTED and RE-EXPORTED from the guided scene's poses
+   module (the single source; there is deliberately NO `const
+   P_WORLD` here — the D8 ONE-PLANT law asserts the identity).
+   It sits just off the lap's top-right arc, so the rover passes
+   within ≈ 0.14 m and the two chips' contrast reads up close. */
+export { P_WORLD };
 
 /* the camera mount bolted ON the rover (body-frame metres, the
    rb-frames scene's T_base_camera translation, pan-free here) */
@@ -154,7 +162,8 @@ export function expressIn(T: { x: number; y: number; th: number }, p: WorldPt): 
 }
 
 /* P in the rover's (base) frame at every keyTime — the riding
-   chip's truth source; P in the WORLD frame is P_WORLD (constant) */
+   chip's truth source; P in the WORLD frame is the SHARED P_WORLD
+   re-exported above (constant, ONE-PLANT) */
 export const BASE_POSE: Array<{ x: number; y: number; th: number }> = X_M.map((x, i) => ({
   x,
   y: Y_M[i],
@@ -183,8 +192,11 @@ export const CAPS: Array<[number, number]> = [
 
 /* ---- static stage anchors (px, derived — never hand-placed) ---- */
 
-/* P on stage + the world chip parked above-left of it, clear of the
-   whole lap (the nearest curve point passes ≥ 17 px below) */
+/* P on stage + the world chip parked above-left of it. The chip stays
+   clear of the whole lap (the highest curve point under it passes
+   ≈ 25 px below the chip's bottom edge); the star itself rides ≈ 13 px
+   off the dotted guide — close on purpose: the rover passes within
+   0.14 m of P at the lap's t = 0.125 vertex (the beat-1 fly-by). */
 export const P_PX: WorldPt = { x: q2(BX + P_WORLD.x * PX_PER_M), y: q2(BY - P_WORLD.y * PX_PER_M) };
 export const WORLD_CHIP_PX = { x: 300, y: 32 };
 

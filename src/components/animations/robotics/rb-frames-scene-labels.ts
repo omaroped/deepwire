@@ -33,7 +33,9 @@ export interface RbFramesLabels {
   pInCam: string;
   s0Footer: string;
   /* step 2 — the transform between two frames + the chaining equation */
-  /** the chaining equation — Latin math tokens, language-neutral */
+  /** the chaining equation — Latin math tokens, language-neutral;
+   *  D8: the tokens ARE the tree's node names (world→base→camera→ball),
+   *  and the product's translation is the ball itself */
   chainEq: string;
   /** the note under it: composition is multiply-along-the-way */
   chainNote: string;
@@ -76,8 +78,8 @@ export const RB_FRAMES_SCENE_LABELS: Record<"ar" | "en", RbFramesLabels> = {
     pName: "P",
     pInWorld: "P في إطار العالم",
     pInCam: "P في إطار الكاميرا",
-    chainEq: "T_world_tool = T_world_base · T_base_tool",
-    chainNote: "تُضرب التحويلات على الطريق: ميل القاعدة يُدير إزاحة الأداة",
+    chainEq: "T_world_base · T_base_camera · T_camera_ball = T_world_ball",
+    chainNote: "تُضرب التحويلات على الطريق: ميل القاعدة يُدير إزاحة الكاميرا، ودورانها يُدير إزاحة الكرة",
     toolInWorld: "الأداة في إطار العالم",
     rDotT: "R · t",
     s0Footer: "نقطة واحدة وثلاثة أجوبة — أرقام توضيحية",
@@ -111,8 +113,8 @@ export const RB_FRAMES_SCENE_LABELS: Record<"ar" | "en", RbFramesLabels> = {
     pName: "P",
     pInWorld: "P in world",
     pInCam: "P in camera",
-    chainEq: "T_world_tool = T_world_base · T_base_tool",
-    chainNote: "multiplied along the way: the base heading turns the tool's offset",
+    chainEq: "T_world_base · T_base_camera · T_camera_ball = T_world_ball",
+    chainNote: "multiplied along the way: the base heading turns the camera's offset, and the camera's pan turns the ball's",
     toolInWorld: "tool in world",
     rDotT: "R · t",
     s0Footer: "one point, three answers (schematic)",

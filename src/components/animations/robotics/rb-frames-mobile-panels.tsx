@@ -21,7 +21,7 @@ import {
   MiniTaskGlyph, TreeChain, arrowHead, fmtAngle, fmtLen, fmtPt,
   type WorldPt,
 } from "./rb-frames-kit";
-import { MAST_LEN, PAN_FROM, PAN_TO, P_WORLD, T_BASE_TOOL, type SE2 } from "./rb-frames-poses";
+import { MAST_LEN, PAN_FROM, PAN_TO, P_WORLD, T_BASE_TOOL, T_BASE_CAMERA, type SE2 } from "./rb-frames-poses";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import { MVIEW, NoteLines, Panel, Row, arcEndM, arcPathM, Hint } from "./rb-frames-scene-mobile";
 
@@ -144,9 +144,9 @@ export function MStepTree({ labels: L, base, tool }: { labels: RbFramesLabels; b
 
       {/* the chaining equation + its worked numbers */}
       <Panel>
-        <Lbl x={195} y={472} size={14} weight={700} fill={ACC}>{L.chainEq}</Lbl>
+        <Lbl x={195} y={472} size={12} weight={700} fill={ACC}>{L.chainEq}</Lbl>
         <Row y={508} label="T_world_base" value={fmtPt(base, L.lang, L.unitM)} />
-        <Row y={540} label="T_base_tool" value={fmtPt(T_BASE_TOOL, L.lang, L.unitM)} />
+        <Row y={540} label="T_base_camera" value={fmtPt(T_BASE_CAMERA, L.lang, L.unitM)} />
         <Row y={572} label="T_world_tool" value={fmtPt(tool, L.lang, L.unitM)} valueColor={ACC} />
         <NoteLines text={L.chainNote} y={602} />
       </Panel>

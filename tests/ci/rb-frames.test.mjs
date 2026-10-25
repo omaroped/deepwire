@@ -13,8 +13,10 @@
  *      compose/inverse, no shared code, no rounding) — identity,
  *      associativity, the expressIn ∘ compose round trip over the
  *      room corners + P, the CHAIN law (worldTool/worldCam == hand
- *      compose of the published base with the mounts; baseCam ==
- *      bolt + live pan), pInWorld frozen exactly, pInCam/pInBase ==
+ *      compose of the published base with the mounts; baseCamera ==
+ *      bolt + live pan), the BALL chain (D8: worldBase · baseCamera ·
+ *      cameraBall == worldBall, whose translation IS P — the chain
+ *      closes on the ball), pInWorld frozen exactly, pInCam/pInBase ==
  *      hand inverses of the PUBLISHED frames; room/walls/paths/
  *      bounds geometry; the shared rb-kit surface (makeView y-flip,
  *      fitView derivation, fmtLen/fmtAngle U+2212 law, FRAME_COLORS
@@ -26,7 +28,10 @@
  *      (ROT == f2(−th), CROT == f2(+th)); ROVER_PX/CAM_PX re-derive
  *      from the world compose inside 0.05 px; the four riding-chip
  *      takeovers are honest keyed recomputations of expressIn(base
- *      at the takeover keyTime, P) while the world chip's P never
+ *      at the takeover keyTime, P) — and, ONE-PLANT (D8), of the
+ *      POSES module's expressIn with THE shared P (the loop's P IS
+ *      the poses module's P_WORLD object, re-exported: identity of
+ *      source, asserted as ===) — while the world chip's P never
  *      moves (grepped in the loop tsx, the DUR-lockstep pattern);
  *      the documented fill metric (285 px = 59.4 % ≥ 55 % of the
  *      480 px stage).
@@ -48,11 +53,17 @@
  *     their INTERMEDIATES independently, so 1e-9 is unreachable once
  *     compose quantizes (the mount-only triple is exact at 1e-9) —
  *     the grid law is the meaningful truth, see the header note;
+ *   - the BALL chain (D8): hand fold vs the published worldBall worst
+ *     0.0074 m ≤ 0.0121 (two independent q2 roundings); worldBall's
+ *     translation vs P and expressIn(worldBall, P) both measured 0 at
+ *     every sample (the floor stays the honest two-q2 0.0121);
  *   - pInCam/pInBase vs hand inverses of the PUBLISHED frames: worst
  *     0.0049 m (one q2 rounding, floor 0.0051);
  *   - screen truth: ROVER_PX worst 0.0000 px, CAM_PX worst 0.0048 px
  *     (floor 0.05 px);
- *   - riding-chip takeovers vs hand expressIn: worst 0.0000027 m;
+ *   - riding-chip takeovers vs hand expressIn: worst 0.0000027 m; and
+ *     vs the POSES module's expressIn with THE shared P: exactly 0
+ *     (ONE-PLANT: same code, same inputs, same doubles);
  *   - lap seam: one full +2π turn measured 6.283188 rad (the 6-dec
  *     unwrap accumulation drifts 2.7e-6 from 2π; floor 1e-3).
  */
@@ -257,13 +268,13 @@ TRIP_POINTS.forEach((p, i) => {
     d <= 0.01);
 });
 const chainMid = chainAt(3, 0.6);
-const tripFrame2 = compose(chainMid.worldBase, chainMid.baseCam);
+const tripFrame2 = compose(chainMid.worldBase, chainMid.baseCamera);
 let worstTrip2 = 0;
 for (const p of TRIP_POINTS) {
   const back = handCompose({ x: tripFrame2.x, y: tripFrame2.y, th: tripFrame2.th }, expressIn(tripFrame2, p));
   worstTrip2 = Math.max(worstTrip2, Math.abs(back.x - p.x), Math.abs(back.y - p.y));
 }
-law(`round trip through the PANNED camera (base ∘ baseCam, step 3 @ t=0.6): hand inverse worst ${worstTrip2.toFixed(5)} m over the 9 points (≤ 0.01)`,
+law(`round trip through the PANNED camera (base ∘ baseCamera, step 3 @ t=0.6): hand inverse worst ${worstTrip2.toFixed(5)} m over the 9 points (≤ 0.01)`,
   worstTrip2 <= 0.01);
 let worstFw = 0;
 let worstBk = 0;
@@ -354,9 +365,9 @@ for (const [s, t] of CHAIN_SAMPLES) {
   worstToolChain = Math.max(worstToolChain, dT);
   law(`chain [step ${s} @ t=${t}]: worldTool == hand compose(worldBase, T_BASE_TOOL) within the q2 floor (worst ${dT.toFixed(5)})`,
     dT <= Q2_M + 1e-9);
-  law(`chain [step ${s} @ t=${t}]: baseCam == the bolted mount + the live pan (t == (0.18, 0.10) exactly, th == q2(0 + pan))`,
-    ch.baseCam.x === T_BASE_CAMERA.x && ch.baseCam.y === T_BASE_CAMERA.y
-    && Math.abs(ch.baseCam.th - (T_BASE_CAMERA.th + pan)) <= 1e-9);
+  law(`chain [step ${s} @ t=${t}]: baseCamera == the bolted mount + the live pan (t == (0.18, 0.10) exactly, th == q2(0 + pan))`,
+    ch.baseCamera.x === T_BASE_CAMERA.x && ch.baseCamera.y === T_BASE_CAMERA.y
+    && Math.abs(ch.baseCamera.th - (T_BASE_CAMERA.th + pan)) <= 1e-9);
   const cam = handCompose(ch.worldBase, { x: T_BASE_CAMERA.x, y: T_BASE_CAMERA.y, th: T_BASE_CAMERA.th + pan });
   const dC = Math.max(
     Math.abs(cam.x - ch.worldCam.x),
@@ -387,9 +398,9 @@ for (const [s, t] of CHAIN_SAMPLES) {
 law(`pInBase == hand inverse of the PUBLISHED worldBase within one q2 rounding (worst ${worstPBase.toFixed(5)} ≤ ${Q2_READ})`,
   worstPBase <= Q2_READ);
 const parked = chainFrom(baseAt(2, 0.5), 0);
-law("pan 0 ⇒ baseCam IS T_BASE_CAMERA exactly (at rest the mount yaw is the whole story)",
-  parked.baseCam.x === T_BASE_CAMERA.x && parked.baseCam.y === T_BASE_CAMERA.y
-  && parked.baseCam.th === T_BASE_CAMERA.th);
+law("pan 0 ⇒ baseCamera IS T_BASE_CAMERA exactly (at rest the mount yaw is the whole story)",
+  parked.baseCamera.x === T_BASE_CAMERA.x && parked.baseCamera.y === T_BASE_CAMERA.y
+  && parked.baseCamera.th === T_BASE_CAMERA.th);
 const parkedCam = handCompose(parked.worldBase, T_BASE_CAMERA);
 law("pan 0 ⇒ worldCam == compose(worldBase, T_BASE_CAMERA) recomputed within the q2 floor",
   Math.max(
@@ -397,6 +408,45 @@ law("pan 0 ⇒ worldCam == compose(worldBase, T_BASE_CAMERA) recomputed within t
     Math.abs(parkedCam.y - parked.worldCam.y),
     Math.abs(parkedCam.th - parked.worldCam.th),
   ) <= Q2_M + 1e-9);
+
+/* ---------- the BALL chain (D8): the equation names ARE the tree's nodes ----------
+   T_world_base · T_base_camera · T_camera_ball = T_world_ball — cameraBall
+   is the ball expressed in the camera (expressIn of the composed worldCam,
+   as a translation; its yaw unwinds the camera), and the product must map
+   P to ITSELF: the chain closes ON the ball. */
+let worstBallFold = 0;
+let worstBallP = 0;
+let worstBallBack = 0;
+for (const [s, t] of CHAIN_SAMPLES) {
+  const ch = chainAt(s, t);
+  law(`ball chain [step ${s} @ t=${t}]: cameraBall's translation IS the published "P in camera" readout (bit-exact — one source)`,
+    ch.cameraBall.x === pInCam(s, t).x && ch.cameraBall.y === pInCam(s, t).y);
+  law(`ball chain [step ${s} @ t=${t}]: cameraBall yaw == −worldCam yaw EXACTLY (the ball frame stays world-aligned)`,
+    ch.cameraBall.th === -ch.worldCam.th);
+  const fold = handCompose(handCompose(ch.worldBase, ch.baseCamera), ch.cameraBall);
+  worstBallFold = Math.max(
+    worstBallFold,
+    Math.abs(fold.x - ch.worldBall.x),
+    Math.abs(fold.y - ch.worldBall.y),
+    Math.abs(fold.th - ch.worldBall.th),
+  );
+  worstBallP = Math.max(
+    worstBallP,
+    Math.abs(ch.worldBall.x - P_WORLD.x),
+    Math.abs(ch.worldBall.y - P_WORLD.y),
+  );
+  const back = expressIn(ch.worldBall, P_WORLD);
+  worstBallBack = Math.max(worstBallBack, Math.abs(back.x), Math.abs(back.y));
+}
+law(`BALL chain fold: hand compose(worldBase · baseCamera · cameraBall) == the published worldBall within the two-q2 floor (worst ${worstBallFold.toFixed(5)} ≤ ${Q2_TWO})`,
+  worstBallFold <= Q2_TWO + 1e-9);
+law(`BALL chain closes ON the ball: worldBall's translation IS P within the two-q2 floor (worst ${worstBallP.toFixed(5)} ≤ ${Q2_TWO})`
+  + " — the composed T_world_ball maps P to ITSELF (measured 0 at writing time)",
+  worstBallP <= Q2_TWO + 1e-9);
+law(`BALL chain, read back: expressIn(worldBall, P) is the ball's own origin within the two-q2 floor (worst ${worstBallBack.toFixed(5)} ≤ ${Q2_TWO}; measured 0 at writing time)`,
+  worstBallBack <= Q2_TWO + 1e-9);
+law("BALL chain yaw: worldBall.th == 0 EXACTLY at every sample (cameraBall's unwind cancels the composed camera yaw — the ball frame is world-aligned)",
+  CHAIN_SAMPLES.every(([s, t]) => chainAt(s, t).worldBall.th === 0));
 
 /* ---------- the heading/pan bounds ---------- */
 let headGrid = true;
@@ -431,6 +481,27 @@ law("the pan plan: steps ≠ 3 hold PAN_REST; the rotate step sweeps PAN_FROM �
 /* ============================================================
    B. LOOP SAMPLES — the ambient truth (the closed lap)
    ============================================================ */
+
+/* ---------- the ONE-PLANT law (D8): ONE P for the scene and the loop ----------
+   The guided scene's ball and the ambient loop's star are THE SAME point:
+   the samples module imports and re-exports rb-frames-poses.ts's P_WORLD
+   (the single source) instead of declaring its own — identity of SOURCE,
+   not a value comparison. */
+law("ONE-PLANT identity: the loop samples' P IS the poses module's P_WORLD — the same re-exported OBJECT, not a copy (LOOP_P === P_WORLD)",
+  LOOP_P === P_WORLD);
+lawEq("ONE-PLANT value: the ONE P == (2.90, 1.35) m (the scene's ball IS the loop's star)",
+  JSON.stringify(LOOP_P), JSON.stringify({ x: 2.9, y: 1.35 }));
+const samplesSrc = readFileSync(join(HERE, "../../src/components/animations/ambient/robotics/rb-frames-loop-samples.ts"), "utf8");
+law("ONE-PLANT source: the samples module declares NO local P — no `const P_WORLD` anywhere in it (it re-exports the poses module's)",
+  !/const\s+P_WORLD\s*[:=]/.test(samplesSrc));
+law("ONE-PLANT takeovers: every riding-chip value == the POSES module's expressIn(base at the takeover keyTime, THE shared P_WORLD) bit-exact (same code, same inputs)",
+  P_IN_BASE_CHIP.every((chip, k) => {
+    const rec = expressIn(BASE_POSE[CHIP_KEYS[k]], P_WORLD);
+    return chip.x === rec.x && chip.y === rec.y;
+  }));
+law("ONE-PLANT star: P_PX maps THE shared P_WORLD within 0.05 px (the star sits where the scene's ball stands)",
+  Math.abs(P_PX.x - (BX + P_WORLD.x * PX_PER_M)) <= 0.05
+  && Math.abs(P_PX.y - (BY - P_WORLD.y * PX_PER_M)) <= 0.05);
 
 /* ---------- the clock ---------- */
 lawEq("DUR = 24 s (three 8 s beats, inside the 20–40 s rhythm)", DUR, 24);
@@ -635,6 +706,8 @@ law("loop ARIA labels: non-empty ar and en strings present",
   && RB_FRAMES_LOOP_LABELS.ar.length > 0 && RB_FRAMES_LOOP_LABELS.en.length > 0);
 lawEq("the chaining equation is language-neutral Latin math (ar == en)",
   RB_FRAMES_SCENE_LABELS.ar.chainEq, RB_FRAMES_SCENE_LABELS.en.chainEq);
+lawEq("the chaining equation IS the tree's chain: its Latin T-tokens are the StepTree's node names, world→base→camera→ball (D8 alignment law)",
+  RB_FRAMES_SCENE_LABELS.en.chainEq, "T_world_base · T_base_camera · T_camera_ball = T_world_ball");
 lawEq("R · t is language-neutral (ar == en)",
   RB_FRAMES_SCENE_LABELS.ar.rDotT, RB_FRAMES_SCENE_LABELS.en.rDotT);
 lawEq("scene unit word: ar reads the Arabic meem (U+0645), en reads m (coordinates stay in metres, R4)",

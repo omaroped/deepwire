@@ -134,7 +134,9 @@ export function RbFramesLoop({ lang }: AmbientSceneProps) {
 
       {/* beat accents (Timed thirds — 3 % fades, L3) */}
       <Timed start={CAPS[0][0]} end={CAPS[0][1]} dur={DUR}>
-        <circle cx={P_PX.x} cy={P_PX.y} r={13} fill="none" stroke={FRAME_COLORS.world} strokeWidth={1.6} strokeDasharray="3 4" opacity={0.9} />
+        {/* r = 11: the shared P now sits ≈ 13 px off the lap guide, so the
+            beat-1 ring keeps ≈ 2 px clear of the dotted curve it contrasts */}
+        <circle cx={P_PX.x} cy={P_PX.y} r={11} fill="none" stroke={FRAME_COLORS.world} strokeWidth={1.6} strokeDasharray="3 4" opacity={0.9} />
       </Timed>
       <Timed start={CAPS[2][0]} end={CAPS[2][1]} dur={DUR}>
         <circle cx={START_PX.x} cy={START_PX.y} r={16} fill="none" stroke={FRAME_COLORS.base} strokeWidth={1.6} strokeDasharray="3 4" opacity={0.9} />

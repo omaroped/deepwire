@@ -16,7 +16,8 @@ const argv = process.argv.slice(2);
 const val = (n, d) => { const f = argv.find((a) => a.startsWith(`--${n}=`)); return f ? f.split("=")[1] : d; };
 const CONCEPT = val("concept", "ros");            // ros | safety
 const PHASE = val("phase", "before");             // before | after
-const SLUG = CONCEPT === "ros" ? "rb-ros" : "rb-safety";
+const SLUGS = { ros: "rb-ros", safety: "rb-safety", sta: "rb-see-think-act" };
+const SLUG = SLUGS[CONCEPT] ?? "rb-ros";
 const OUT = resolve("docs/evidence/D/D13", CONCEPT, PHASE === "before" ? "before" : "");
 mkdirSync(OUT, { recursive: true });
 const md5 = (buf) => createHash("md5").update(buf).digest("hex");

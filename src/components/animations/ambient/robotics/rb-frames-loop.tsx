@@ -36,7 +36,6 @@ import React from "react";
 export { RB_FRAMES_LOOP_LABELS } from "./rb-frames-loop-texts";
 import { Amb, ALbl, AChip, Timed, GlowNode } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { RB_FRAMES_LOOP_TEXTS } from "./rb-frames-loop-texts";
 import {
   AxisTriad,
@@ -117,8 +116,6 @@ export function RbFramesLoop({ lang }: AmbientSceneProps) {
   /* D4l: below 520 px the 480-wide stage renders ≈ 340 px, so 12 u
      text lands near 8 px — scale ×1.42 so it RENDERs ≥ 12 px (the
      accepted rb-ik/rb-kinematics law). */
-  const small = useNarrowViewport(520);
-  const fs = (u: number) => (small ? u * 1.42 : u);
   const caps = [L.capBeat1, L.capBeat2, L.capBeat3];
 
   return (
@@ -145,7 +142,7 @@ export function RbFramesLoop({ lang }: AmbientSceneProps) {
       {/* the fixed point P — a star that never moves (world amber) */}
       <GlowNode x={P_PX.x} y={P_PX.y} r={4.5} color={FRAME_COLORS.world} dur={8} />
       <polygon points={STAR_PTS} fill="var(--card)" stroke={FRAME_COLORS.world} strokeWidth={1.6} strokeLinejoin="round" />
-      <ALbl x={P_PX.x + 12} y={P_PX.y - 10} size={fs(11)} weight={700} fill={FRAME_COLORS.world} anchor="start">
+      <ALbl x={P_PX.x + 12} y={P_PX.y - 10} size={11} weight={700} fill={FRAME_COLORS.world} anchor="start">
         P
       </ALbl>
       {/* the callout leader: the constant chip reads THIS star */}
@@ -167,7 +164,7 @@ export function RbFramesLoop({ lang }: AmbientSceneProps) {
         y={WORLD_CHIP_PX.y}
         label={`${L.worldFrame} · ${numStr(l, P_WORLD, L.unit)}`}
         color={FRAME_COLORS.world}
-        fontSize={fs(12)}
+        fontSize={12}
       />
 
       {/* the world frame's triad at the world origin (axis-aligned) */}
@@ -229,7 +226,7 @@ export function RbFramesLoop({ lang }: AmbientSceneProps) {
                     y={0}
                     label={`${L.roverFrame} · ${numStr(l, P_IN_BASE_CHIP[k], L.unit)}`}
                     color={FRAME_COLORS.base}
-                    fontSize={fs(12)}
+                    fontSize={12}
                   />
                 </Timed>
               ))}
@@ -243,7 +240,7 @@ export function RbFramesLoop({ lang }: AmbientSceneProps) {
           y = 258 safe area, clear of the room floor at 208) */}
       {CAPS.map(([s, e], i) => (
         <Timed key={i} start={s} end={e} dur={DUR}>
-          <ALbl x={240} y={250} size={fs(12)} fill="var(--ink-2)">
+          <ALbl x={240} y={250} size={12} fill="var(--ink-2)">
             {caps[i]}
           </ALbl>
         </Timed>

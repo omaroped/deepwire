@@ -127,10 +127,10 @@ export function MCamCard({ lang, seen, title }: { lang: "ar" | "en"; seen: boole
       </Lbl>
       {sector(752, ((CAM_FOV_DEG / 2) * Math.PI) / 180, AMBER)}
       {sector(872, ((ULTRA_FOV_DEG / 2) * Math.PI) / 180, GREEN)}
-      <Lbl x={752} y={322} size={36} fill="var(--ink-2)">
+      <Lbl x={752} y={322} size={44} fill="var(--ink-2)">
         {numIn(lang, `${CAM_FOV_DEG}°`)}
       </Lbl>
-      <Lbl x={872} y={322} size={36} fill="var(--ink-2)">
+      <Lbl x={872} y={322} size={44} fill="var(--ink-2)">
         {numIn(lang, `${ULTRA_FOV_DEG}°`)}
       </Lbl>
       {seen ? <Aura x={CARD_CX} y={404} r={52} color={AMBER} pulse peak={0.55} /> : null}
@@ -190,13 +190,13 @@ export function MScatterCard({ lang, dots, title }: { lang: "ar" | "en"; dots: n
       {/* the trials summary moved to the panel (an MRow below) — the two
           legend rows pitch 56 u: every text bbox disjoint (the P1 fix) */}
       <line x1={700} y1={423} x2={736} y2={423} stroke={GREEN} strokeWidth={3} strokeDasharray="9 7" />
-      <Lbl x={830} y={424} size={36} fill={GREEN}>
+      <Lbl x={830} y={424} size={44} fill={GREEN}>
         {fmtLen(trueV, lang)}
       </Lbl>
       {dots > 0 ? (
         <g>
           <line x1={700} y1={479} x2={736} y2={479} stroke={AMBER} strokeWidth={3} />
-          <Lbl x={830} y={480} size={36} fill={AMBER}>
+          <Lbl x={830} y={480} size={44} fill={AMBER}>
             {fmtLen(STATS.mean, lang)}
           </Lbl>
         </g>

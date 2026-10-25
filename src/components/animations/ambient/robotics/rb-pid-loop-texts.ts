@@ -25,7 +25,7 @@ export const RB_PID_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
     ariaTitle:
       "one full settle on one clock: a step fires the error, P answers, D brakes the swing, I finishes the job — the cart settles on the target",
     flagName: "target",
-    errLane: "error",
+    errLane: "err",
     capBeat1: "error is the corrector's fuel",
     capBeat2: "intuition forestalls the oscillation",
     capBeat3: "the integral cancels the lasting error",

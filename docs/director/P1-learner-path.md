@@ -72,16 +72,16 @@ Robotics rows are w2's, written into this same table (ORDERS 15:55) — pending 
 | robotics | concept | AR 390 | EN 390 | first blocking problem |
 |---|---|---|---|---|
 | robotics | `rb-see-think-act` | **pass** (was fail: loop) | **pass** (was fail: loop) | was: loop state pills 8.5 px (12 u in the 480×270 shell) — fixed 9e2d3636 (labels 18 u), re-walked pass |
-| robotics | `rb-actuators` | fail | fail | scene text <12px (guided textsize 94, worst 10.5–11.8: captions, battery/driver labels, N/S compass) |
+| robotics | `rb-actuators` | fail | fail | loop textsize now 0 (the shared 480×270 shell, w2); remaining: scene text <12px (guided textsize 94, worst 10.5–11.8: captions, battery/driver labels, N/S compass) |
 | robotics | `rb-sensors` | **pass** (was fail: s5) | **pass** (was fail: s5) | was: s5 legend rows pitched 35 u vs 51 u em (caption × «٤٠ سم» 22 % overlap) — fixed a3b6979e (+R7 law), re-walked pass |
-| robotics | `rb-pid` | fail | fail | scene text <12px (guided textsize 120, worst of the course) + React duplicate-key console warning (cosmetic batch) |
+| robotics | `rb-pid` | fail | fail | loop textsize now 0 (the shell; err/P/I/D re-pitched 21 u, viewed); remaining: scene text <12px (guided textsize 120, worst of the course) + React duplicate-key console warning (cosmetic batch) |
 | robotics | `rb-fsm` | **pass** (was fail: loop) | **pass** (was fail: loop) | was: loop pills + event chips 8.5 px — fixed 79944702 (18 u + arrows off all text bboxes), re-walked pass |
-| robotics | `rb-frames` | fail | fail | scene text <12px (guided textsize 73, worst s3: 13) |
-| robotics | `rb-kinematics` | fail | fail | loop text <12px (loop textsize 6; guided clean) |
+| robotics | `rb-frames` | fail | fail | loop textsize now 0 (the shell); remaining: scene text <12px (guided textsize 73, worst s3: 13) |
+| robotics | `rb-kinematics` | **pass** (was fail: loop) | **pass** (was fail: loop) | was: loop text <12px (loop textsize 6; guided clean) — fixed by the shared 480×270 loop shell (LOOP_FLOOR_U 17 at ≤520 px, `rb-loop-shell.test.mjs`), vt loop 390 AR+EN all 0, shots viewed (docs/evidence/D/shell/) |
 | robotics | `rb-ik` | fail | fail | scene text <12px (guided textsize 73) + 7 bidi: math readouts `d = ٠.٤١ م` in the Latin-first stack (w5's lane per 17:25) |
-| robotics | `rb-localization` | fail | fail | scene text <12px (guided textsize 53) |
+| robotics | `rb-localization` | fail | fail | loop textsize now 0 (the shell; beacon digits r 9 circles, viewed); remaining: scene text <12px (guided textsize 53) |
 | robotics | `rb-slam` | pass | pass | — the only concept that passed the first walk clean |
-| robotics | `rb-planning` | fail | fail | scene text <12px (guided textsize 76) |
+| robotics | `rb-planning` | fail | fail | loop textsize now 0 (the shell); remaining: scene text <12px (guided textsize 76) |
 | robotics | `rb-vision` | fail | fail | scene text <12px (guided textsize 177, worst) — w5 landed its fix (17:28 ACCEPTED) |
 | robotics | `rb-ros` | fail | fail | scene text <12px (guided textsize 104) |
 | robotics | `rb-ai` | fail | fail | scene text <12px (guided textsize 71) — w5 landed its fix (17:28 ACCEPTED) |

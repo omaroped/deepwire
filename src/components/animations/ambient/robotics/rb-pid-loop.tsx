@@ -34,7 +34,6 @@ export { RB_PID_LOOP_LABELS } from "./rb-pid-loop-texts";
 import { Amb, ALbl, Timed } from "../shared";
 import { Aura } from "../../shared";
 import type { AmbientSceneProps } from "../../registry";
-import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { RB_PID_LOOP_TEXTS } from "./rb-pid-loop-texts";
 import {
   BX,
@@ -81,8 +80,6 @@ export function RbPidLoop({ lang }: AmbientSceneProps) {
   /* D4l: below 520 px the 480-wide stage renders ≈ 340 px, so 12 u
      text lands near 8 px — scale ×1.42 so it RENDERs ≥ 12 px (the
      accepted rb-ik/rb-kinematics law). */
-  const small = useNarrowViewport(520);
-  const fs = (u: number) => (small ? u * 1.42 : u);
   /* the record's clip id must be unique per mounted loop — 15
      ambient loops share the page, and a shared animated clipPath
      would couple their SMIL clocks through the first match */
@@ -99,7 +96,7 @@ export function RbPidLoop({ lang }: AmbientSceneProps) {
           three stories (pole behind the cart by paint order) */}
       <line x1={SETPOINT_PX} y1={70} x2={SETPOINT_PX} y2={BY} stroke="var(--net-green)" strokeWidth={2.2} strokeLinecap="round" />
       <path d={`M ${SETPOINT_PX} 70 L ${SETPOINT_PX + 30} 80 L ${SETPOINT_PX} 90 Z`} fill="var(--net-green)" />
-      <ALbl x={SETPOINT_PX} y={58} size={fs(12)} fill="var(--net-green)">
+      <ALbl x={SETPOINT_PX} y={58} size={12} fill="var(--net-green)">
         {L.flagName}
       </ALbl>
       <line x1={SETPOINT_PX} y1={BY + 4} x2={SETPOINT_PX} y2={238} stroke="var(--net-green)" strokeWidth={1} strokeDasharray="2 4" opacity={0.3} />
@@ -144,16 +141,16 @@ export function RbPidLoop({ lang }: AmbientSceneProps) {
       </defs>
 
       {/* the lane labels (latin term letters are code tokens) */}
-      <ALbl x={445} y={160} size={fs(10)} fill={C_E} anchor="start">
+      <ALbl x={445} y={160} size={12} fill={C_E} anchor="start">
         {L.errLane}
       </ALbl>
-      <ALbl x={445} y={BAND_ROWS[0].mid} size={fs(10)} weight={700} fill={C_P} anchor="start">
+      <ALbl x={445} y={192} size={12} weight={700} fill={C_P} anchor="start">
         P
       </ALbl>
-      <ALbl x={445} y={BAND_ROWS[1].mid} size={fs(10)} weight={700} fill={C_I} anchor="start">
+      <ALbl x={445} y={213} size={12} weight={700} fill={C_I} anchor="start">
         I
       </ALbl>
-      <ALbl x={445} y={BAND_ROWS[2].mid} size={fs(10)} weight={700} fill={C_D} anchor="start">
+      <ALbl x={445} y={234} size={12} weight={700} fill={C_D} anchor="start">
         D
       </ALbl>
 
@@ -209,7 +206,7 @@ export function RbPidLoop({ lang }: AmbientSceneProps) {
           the y = 258 safe area, clear of the D band at 238) */}
       {CAPS.map(([s, e], i) => (
         <Timed key={i} start={s} end={e} dur={DUR}>
-          <ALbl x={240} y={250} size={fs(12)} fill="var(--ink-2)">
+          <ALbl x={240} y={250} size={12} fill="var(--ink-2)">
             {caps[i]}
           </ALbl>
         </Timed>

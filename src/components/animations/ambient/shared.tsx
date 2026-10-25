@@ -11,7 +11,7 @@
    Zero JS per frame — 15 loops run simultaneously on cards.
    ============================================================ */
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useMeasuredTextWidth, MixedLbl } from "../scene-text";
 import { modTextSafe, Lbl } from "../shared";
 import { useSettingsStore } from "@/stores/platform";
@@ -21,6 +21,58 @@ import { SUSPENDED_ATTR } from "@/lib/ambient-visibility";
 
 export const AMB_W = 480;
 export const AMB_H = 270;
+
+/* ============================================================
+   THE LOOP TEXT SHELL (ORDERS 17:25 — one fix clears the loop
+   textsize debt). Every authored label/chip in every ambient
+   loop routes through ALbl/AChip below; at phone widths the
+   480-wide stage renders ≈ 340 px (scale ≈ 0.706), so a label
+   needs ≥ 17 u to RENDER ≥ 12 px — the vt textsize threshold.
+   The shell clamps the size at the render boundary, so no loop
+   can leak a sub-12 px label again and no caller duplicates the
+   narrow-viewport dance (the 9 local fs() copies are gone).
+   LOOP_FLOOR_U is the ONLY floor: labels already ≥ 17 u render
+   exactly as authored (the accepted ≥16 u laws are untouched).
+   ============================================================ */
+
+/** Below this viewport width the 480 u stage is phone-scaled. */
+export const LOOP_NARROW_MAX = 520;
+/** The authored-size floor that guarantees a ≥ 12 px RENDER at 390. */
+export const LOOP_FLOOR_U = 17;
+
+/* One shared matchMedia for every ambient label on the page (15
+   loops × ~10 labels — a listener per ALbl would be 150 listeners
+   on the same query). Same SSR contract as useNarrowViewport:
+   false on the server AND on the first client render, so the SSR
+   HTML and the hydrating tree agree; the effect flips it after. */
+let loopNarrowMq: MediaQueryList | null = null;
+const loopNarrowSubs = new Set<() => void>();
+function getLoopNarrowMq(): MediaQueryList | null {
+  if (typeof window === "undefined") return null;
+  if (!loopNarrowMq) {
+    loopNarrowMq = window.matchMedia(`(max-width: ${LOOP_NARROW_MAX}px)`);
+    loopNarrowMq.addEventListener("change", () => loopNarrowSubs.forEach((fn) => fn()));
+  }
+  return loopNarrowMq;
+}
+
+/** The shell's one narrow flag — loops that need it for POSITION
+    tweaks (rb-ik chip offsets) use this instead of importing
+    useNarrowViewport themselves. */
+export function useLoopNarrow(): boolean {
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = getLoopNarrowMq();
+    if (!mq) return;
+    const fn = () => setNarrow(mq.matches);
+    loopNarrowSubs.add(fn);
+    fn();
+    return () => {
+      loopNarrowSubs.delete(fn);
+    };
+  }, []);
+  return narrow;
+}
 
 /* ---------- bilingual caption picker (law: loops localize prose) ----------
    DELETED in (ADR-0015 D4): the ambText(lang, ar, en) helper carried
@@ -201,6 +253,12 @@ export function ALbl({
      5→7 swap). Those route through Lbl, which renders children
      verbatim while still deriving per-string direction from the
      string parts. */
+  /* THE SHELL FLOOR: at phone widths no ambient label may render
+     below 12 px (vt textsize). Clamp here, at the render boundary —
+     the one place every loop label passes — instead of trusting
+     every caller. Labels ≥ 17 u pass through untouched. */
+  const narrow = useLoopNarrow();
+  const sizeU = narrow ? Math.max(size, LOOP_FLOOR_U) : size;
   const parts = Array.isArray(children) ? children : [children];
   const s = parts.filter((c): c is string => typeof c === "string").join("");
   const hasElements = parts.some((c) => React.isValidElement(c));
@@ -210,7 +268,7 @@ export function ALbl({
         x={x}
         y={y}
         text={s}
-        size={size}
+        size={sizeU}
         fill={fill}
         weight={weight}
         anchor={anchor}
@@ -220,7 +278,7 @@ export function ALbl({
     );
   }
   return (
-    <Lbl x={x} y={y} size={size} fill={fill} weight={weight} anchor={anchor} baseline="middle">
+    <Lbl x={x} y={y} size={sizeU} fill={fill} weight={weight} anchor={anchor} baseline="middle">
       {children}
     </Lbl>
   );
@@ -239,9 +297,14 @@ export function AChip({
   color?: string;
   fontSize?: number;
 }) {
+  /* THE SHELL FLOOR — same law as ALbl: no ambient chip renders
+     below 12 px at phone widths; ≥ 17 u chips pass through. */
+  const narrow = useLoopNarrow();
+  const fs = narrow ? Math.max(fontSize, LOOP_FLOOR_U) : fontSize;
   /* Q3.6 — measured width, same law as the guided Chip (no char-count
-     guesses across scripts) */
-  const [measured, measureEl] = useMeasuredTextWidth(label, fontSize, 500, true);
+     guesses across scripts) — measured at the FLOORED size so the
+     pill grows with the label it carries */
+  const [measured, measureEl] = useMeasuredTextWidth(label, fs, 500, true);
   const w = measured != null ? Math.max(40, measured + 18) : 40;
   const h = 24;
   return (
@@ -254,7 +317,7 @@ export function AChip({
         x={x}
         y={y + 0.5}
         text={label}
-        size={fontSize}
+        size={fs}
         fill={modTextSafe(color)}
         weight={500}
         anchor="middle"

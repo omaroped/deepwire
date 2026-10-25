@@ -47,7 +47,6 @@ export { RB_LOCALIZATION_LOOP_LABELS } from "./rb-localization-loop-texts";
 import { Amb, ALbl, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { RB_LOCALIZATION_LOOP_TEXTS } from "./rb-localization-loop-texts";
-import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import {
   DUR, KT, P_VALUES, P_VALUES_KID, R_T, R_ROT,
   WALLS_S, LM_S, ROBOT_B, CH_W, CH_H,
@@ -88,8 +87,6 @@ export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
      land near 8 px — under the law. Below 520 px viewport the caption
      sizes scale by 1.42 so they RENDER ≥ 12 px; the centred slot still
      fits (the longest caption ≈ 240 u at the scaled size). */
-  const small = useNarrowViewport(520);
-  const fs = (u: number) => (small ? u * 1.42 : u);
   return (
     <Amb title={L.ariaTitle}>
       {/* the room — 4 walls (screen-precomputed by the generator) */}
@@ -99,8 +96,8 @@ export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
       {/* 4 numbered beacons (Latin digits, kit style) */}
       {LM_S.map((lm) => (
         <g key={`lm${lm.id}`}>
-          <circle cx={lm.x} cy={lm.y} r={5.2} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.3} />
-          <ALbl x={lm.x} y={lm.y} size={fs(8.5)} weight={600} fill="var(--ink-2)">
+          <circle cx={lm.x} cy={lm.y} r={9} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.3} />
+          <ALbl x={lm.x} y={lm.y} size={12} weight={600} fill="var(--ink-2)">
             {`${lm.id}`}
           </ALbl>
         </g>
@@ -162,22 +159,22 @@ export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
           wall (y ≈ 245.3), above the stage floor, clear of the floating
           buttons that cover the bottom corners. */}
       <Timed start={CAP_MOVE[0]} end={CAP_MOVE[1]} dur={DUR}>
-        <ALbl x={240} y={256} size={fs(12)} fill={AMBER}>
+        <ALbl x={240} y={256} size={12} fill={AMBER}>
           {L.capMove}
         </ALbl>
       </Timed>
       <Timed start={CAP_SENSE[0]} end={CAP_SENSE[1]} dur={DUR}>
-        <ALbl x={240} y={256} size={fs(12)} fill={GREEN}>
+        <ALbl x={240} y={256} size={12} fill={GREEN}>
           {L.capSense}
         </ALbl>
       </Timed>
       <Timed start={CAP_RES[0]} end={CAP_RES[1]} dur={DUR}>
-        <ALbl x={240} y={256} size={fs(12)} fill={VIOLET}>
+        <ALbl x={240} y={256} size={12} fill={VIOLET}>
           {L.capRes}
         </ALbl>
       </Timed>
       <Timed start={CAP_KID[0]} end={CAP_KID[1]} dur={DUR}>
-        <ALbl x={240} y={256} size={fs(12)} fill="var(--danger)">
+        <ALbl x={240} y={256} size={12} fill="var(--danger)">
           {L.capKid}
         </ALbl>
       </Timed>

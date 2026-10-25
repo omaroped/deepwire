@@ -49,7 +49,7 @@ export function NoiseTruth() {
   );
 }
 
-export function Captions({ fs, lang }: { fs: (u: number) => number; lang: "ar" | "en" }) {
+export function Captions({ lang }: { lang: "ar" | "en" }) {
   /* L6 (Director 14:05): lang is REQUIRED — no silent "ar" fallback. */
   const L = RB_SENSORS_LOOP_TEXTS[lang];
   return (
@@ -60,7 +60,7 @@ export function Captions({ fs, lang }: { fs: (u: number) => number; lang: "ar" |
           corridor box) */}
       {CAPS.map(([s, e], i) => (
         <Timed key={`cap${i}`} start={s} end={e} dur={DUR}>
-          <ALbl x={240} y={15} size={fs(12)} fill={CAPTION_COLORS[i]}>
+          <ALbl x={240} y={15} size={12} fill={CAPTION_COLORS[i]}>
             {i === 0 ? L.capApproach : i === 1 ? L.capRead : L.capBack}
           </ALbl>
         </Timed>

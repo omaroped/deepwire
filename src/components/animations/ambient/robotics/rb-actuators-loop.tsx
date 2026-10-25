@@ -62,7 +62,6 @@ export { RB_ACTUATORS_LOOP_LABELS } from "./rb-actuators-loop-texts";
 import { Amb, ALbl, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { RB_ACTUATORS_LOOP_TEXTS } from "./rb-actuators-loop-texts";
-import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import {
   DUR, CARD_XS, PANEL_W, CARD_Y, CARD_H, ICON_CY,
   SCOPE_Y, SCOPE_H, BOX_INSET, SCOPE_IN_PAD,
@@ -209,8 +208,6 @@ export function RbActuatorsLoop({ lang }: AmbientSceneProps) {
      land near 8 px — under the law. Below 520 px viewport the caption
      sizes scale by 1.42 so they RENDER ≥ 12 px; the centred slot
      still fits. */
-  const small = useNarrowViewport(520);
-  const fs = (u: number) => (small ? u * 1.42 : u);
   return (
     <Amb title={L.ariaTitle}>
       {/* the three static panels + name lane — identical at t=0 and
@@ -218,13 +215,13 @@ export function RbActuatorsLoop({ lang }: AmbientSceneProps) {
       {CARD_XS.map((x, i) => (
         <rect key={`c${i}`} x={x} y={CARD_Y} width={PANEL_W} height={CARD_H} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} />
       ))}
-      <ALbl x={cxOf(0)} y={32} size={fs(13)} weight={600} fill={CYAN}>
+      <ALbl x={cxOf(0)} y={32} size={13} weight={600} fill={CYAN}>
         {L.nameDc}
       </ALbl>
-      <ALbl x={cxOf(1)} y={32} size={fs(13)} weight={600} fill={VIOLET}>
+      <ALbl x={cxOf(1)} y={32} size={13} weight={600} fill={VIOLET}>
         {L.nameServo}
       </ALbl>
-      <ALbl x={cxOf(2)} y={32} size={fs(13)} weight={600} fill={GREEN}>
+      <ALbl x={cxOf(2)} y={32} size={13} weight={600} fill={GREEN}>
         {L.nameStepper}
       </ALbl>
 
@@ -238,17 +235,17 @@ export function RbActuatorsLoop({ lang }: AmbientSceneProps) {
           y = 254 — below the panels (222), above the stage floor,
           clear of the floating corner buttons. */}
       <Timed start={CAP_DC[0]} end={CAP_DC[1]} dur={DUR}>
-        <ALbl x={240} y={254} size={fs(12)} fill={CYAN}>
+        <ALbl x={240} y={254} size={12} fill={CYAN}>
           {L.capDc}
         </ALbl>
       </Timed>
       <Timed start={CAP_SERVO[0]} end={CAP_SERVO[1]} dur={DUR}>
-        <ALbl x={240} y={254} size={fs(12)} fill={VIOLET}>
+        <ALbl x={240} y={254} size={12} fill={VIOLET}>
           {L.capServo}
         </ALbl>
       </Timed>
       <Timed start={CAP_STEPPER[0]} end={CAP_STEPPER[1]} dur={DUR}>
-        <ALbl x={240} y={254} size={fs(12)} fill={GREEN}>
+        <ALbl x={240} y={254} size={12} fill={GREEN}>
           {L.capStepper}
         </ALbl>
       </Timed>

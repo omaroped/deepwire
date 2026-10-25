@@ -39,10 +39,9 @@
 
 import React from "react";
 export { RB_KINEMATICS_LOOP_LABELS } from "./rb-kinematics-loop-texts";
-import { Amb, ALbl, Timed, GlowNode } from "../shared";
+import { Amb, useLoopNarrow, ALbl, Timed, GlowNode } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { RB_KINEMATICS_LOOP_TEXTS } from "./rb-kinematics-loop-texts";
-import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import {
   BX,
   BY,
@@ -221,8 +220,7 @@ export function RbKinematicsLoop({ lang }: AmbientSceneProps) {
   /* D4l: below 520 px the 480-wide stage renders ≈ 340 px, so 12 u
      captions land near 8 px — scale ×1.42 so they RENDER ≥ 12 px
      (same law as rb-ik-loop). */
-  const small = useNarrowViewport(520);
-  const fs = (u: number) => (small ? u * 1.42 : u);
+  const small = useLoopNarrow();
   const [b1, b2, b3] = BEATS;
   const chipW = small ? 86 : 64;
 
@@ -308,14 +306,14 @@ export function RbKinematicsLoop({ lang }: AmbientSceneProps) {
           (nearest label corner ≈ 216 px from the base vs REACH 203:
           no drawn curve — ring, trail, rail, arm — can enter it;
           the DOF chip mirrors it top-right) */}
-      <ALbl x={68} y={38} size={fs(12)} fill="var(--ink-2)">
+      <ALbl x={68} y={38} size={12} fill="var(--ink-2)">
         {L.ringName}
       </ALbl>
 
       {/* steady counters — three joints, three degrees (truthful) */}
       <g>
         <rect x={408 - chipW / 2} y={30} width={chipW} height={27} rx={13.5} fill="var(--card)" stroke={ACC} strokeWidth={1.4} />
-        <ALbl x={408} y={44} size={fs(13)} fill={ACC} weight={700}>
+        <ALbl x={408} y={44} size={13} fill={ACC} weight={700}>
           DOF 3
         </ALbl>
       </g>
@@ -326,7 +324,7 @@ export function RbKinematicsLoop({ lang }: AmbientSceneProps) {
           the y = 260 safe area) */}
       {CAPS.map(([s, e], i) => (
         <Timed key={i} start={s} end={e} dur={DUR}>
-          <ALbl x={240} y={252} size={fs(12)} fill={BEAT_COLORS[i]}>
+          <ALbl x={240} y={252} size={12} fill={BEAT_COLORS[i]}>
             {i === 0 ? L.capBeat1 : i === 1 ? L.capBeat2 : L.capBeat3}
           </ALbl>
         </Timed>

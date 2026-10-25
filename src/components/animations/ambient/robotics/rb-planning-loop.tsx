@@ -55,7 +55,6 @@ export { RB_PLANNING_LOOP_LABELS } from "./rb-planning-loop-texts";
 import { Amb, ALbl, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { RB_PLANNING_LOOP_TEXTS } from "./rb-planning-loop-texts";
-import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import {
   DUR, BOARD, GRID_D, BLOCKED_S, LAYERS,
   PATH_D, GREEDY,
@@ -106,8 +105,6 @@ export function RbPlanningLoop({ lang }: AmbientSceneProps) {
      land near 8 px — under the law. Below 520 px viewport the caption
      sizes scale by 1.42 so they RENDER ≥ 12 px; the centred slot
      still fits. */
-  const small = useNarrowViewport(520);
-  const fs = (u: number) => (small ? u * 1.42 : u);
   return (
     <Amb title={L.ariaTitle}>
       {/* the static first-frame truth: board, hairline grid, walls,
@@ -192,22 +189,22 @@ export function RbPlanningLoop({ lang }: AmbientSceneProps) {
           y = 252 — below the grid's south edge (y ≈ 237.5), above
           the stage floor, clear of the floating corner buttons. */}
       <Timed start={CAP_FLOOD[0]} end={CAP_FLOOD[1]} dur={DUR}>
-        <ALbl x={240} y={252} size={fs(12)} fill={GREEN}>
+        <ALbl x={240} y={252} size={12} fill={GREEN}>
           {L.capFlood}
         </ALbl>
       </Timed>
       <Timed start={CAP_PATH[0]} end={CAP_PATH[1]} dur={DUR}>
-        <ALbl x={240} y={252} size={fs(12)} fill={VIOLET}>
+        <ALbl x={240} y={252} size={12} fill={VIOLET}>
           {L.capPath}
         </ALbl>
       </Timed>
       <Timed start={CAP_DRIVE[0]} end={CAP_DRIVE[1]} dur={DUR}>
-        <ALbl x={240} y={252} size={fs(12)} fill={ACC}>
+        <ALbl x={240} y={252} size={12} fill={ACC}>
           {L.capDrive}
         </ALbl>
       </Timed>
       <Timed start={CAP_RESET[0]} end={CAP_RESET[1]} dur={DUR}>
-        <ALbl x={240} y={252} size={fs(12)} fill="var(--ink-2)">
+        <ALbl x={240} y={252} size={12} fill="var(--ink-2)">
           {L.capReset}
         </ALbl>
       </Timed>

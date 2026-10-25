@@ -324,7 +324,7 @@ ok(`all ${floatCount} exported floats (constants, poses, corridor segments — $
   const cardsSrc = readFileSync(join(ROOT, "src/components/animations/robotics/rb-sensors-scene-mobile-cards.tsx"), "utf8");
   const scatter = cardsSrc.slice(cardsSrc.indexOf("export function MScatterCard"));
   const y1 = scatter.match(/const Y1 = (\d+)/);
-  const legendRows = [...scatter.matchAll(/<Lbl x=\{830\} y=\{(\d+)\} size=\{36\}/g)].map((m) => Number(m[1]));
+  const legendRows = [...scatter.matchAll(/<Lbl x=\{830\} y=\{(\d+)\} size=\{44\}/g)].map((m) => Number(m[1]));
   ok("scatter card: plot Y1 and both legend rows found with literal geometry", !!y1 && legendRows.length === 2);
   if (y1 && legendRows.length === 2) {
     const [green, amber] = legendRows;

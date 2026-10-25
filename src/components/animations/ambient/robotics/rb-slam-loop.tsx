@@ -64,7 +64,6 @@ export { RB_SLAM_LOOP_LABELS } from "./rb-slam-loop-texts";
 import { Amb, ALbl, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { RB_SLAM_LOOP_TEXTS } from "./rb-slam-loop-texts";
-import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import {
   KT,
   ROVER_T,
@@ -106,8 +105,6 @@ export function RbSlamLoop({ lang }: AmbientSceneProps) {
   /* D4l: below 520 px the 480-wide stage renders ≈ 340 px, so 12 u
      captions land near 8 px — scale ×1.42 so they RENDER ≥ 12 px
      (the rb-ik / rb-kinematics law). */
-  const small = useNarrowViewport(520);
-  const fs = (u: number) => (small ? u * 1.42 : u);
 
   return (
     <Amb title={L.ariaTitle}>
@@ -324,7 +321,7 @@ export function RbSlamLoop({ lang }: AmbientSceneProps) {
           lane the fill law cleared above the room box) */}
       {CAPS.map(([s, e], i) => (
         <Timed key={`cap${i}`} start={s} end={e} dur={DUR}>
-          <ALbl x={240} y={15} size={fs(12)} fill={CAPTION_COLORS[i]}>
+          <ALbl x={240} y={15} size={12} fill={CAPTION_COLORS[i]}>
             {i === 0 ? L.capExplore : i === 1 ? L.capDrift : i === 2 ? L.capClosure : L.capClear}
           </ALbl>
         </Timed>

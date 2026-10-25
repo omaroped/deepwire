@@ -76,7 +76,6 @@ export { RB_SENSORS_LOOP_LABELS } from "./rb-sensors-loop-texts";
 import { Amb } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { RB_SENSORS_LOOP_TEXTS } from "./rb-sensors-loop-texts";
-import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { CORRIDOR_LINES, CORRIDOR_RECT, TRAIL_PTS } from "./rb-sensors-loop-samples";
 import { ACC, INK } from "./rb-sensors-loop-rover";
 import { Bracket, CamLock, CamWedge, LidarFan, Readout, UltraCone } from "./rb-sensors-loop-fields";
@@ -97,8 +96,6 @@ export function RbSensorsLoop({ lang }: AmbientSceneProps) {
   /* D4l: below 520 px the 480-wide stage renders ≈ 340 px, so 12 u
      captions land near 8 px — scale ×1.42 so they RENDER ≥ 12 px
      (the rb-ik / rb-kinematics / rb-slam law). */
-  const small = useNarrowViewport(520);
-  const fs = (u: number) => (small ? u * 1.42 : u);
 
   return (
     <Amb title={L.ariaTitle}>
@@ -140,14 +137,14 @@ export function RbSensorsLoop({ lang }: AmbientSceneProps) {
         />
       ))}
       <Bracket />
-      <Readout fs={fs} lang={lang} />
+      <Readout lang={lang} />
       <LidarFan />
       <UltraCone />
       <CamWedge />
       <CamLock />
       <NoiseTruth />
       <RoverRig />
-      <Captions fs={fs} lang={lang} />
+      <Captions lang={lang} />
     </Amb>
   );
 }

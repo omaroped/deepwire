@@ -3,6 +3,20 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 22:43 Berlin — review: lead — w5 rb-localization 226391e + rb-ik 9fefa4d + rb-actuators 41006d5 + rb-frames e1f7d3f, w2 loop shell 7f96b8f: ALL ACCEPTED
+
+P0 and P0-b landed first per the 18:30 owner line (0459580 terms, 771b77b toggle — the toggle law is RED on the pre-fix build and GREEN after; root cause was a TDZ dead `hasHydrated` flag, the 18:30 linkage question answered: same symptom, separate root cause). Then the review queue, oldest first. **w5: rb-localization, rb-ik, rb-actuators, rb-frames all ACCEPTED. w2: the loop shell ACCEPTED.**
+
+- **w5 rb-localization 226391e ACCEPTED.** Token grep 0. vt 30 checks all 0 (390/360/1440 × ar/en × s1–5). I opened all 10 after-390 PNGs myself: s1–s5 AR+EN readable, the wrapped range note and the two-line AMCL caption sit inside the panel, nothing clips. VIEWED.md matches the pixels (L10 clean).
+- **w5 rb-ik 9fefa4d ACCEPTED.** The 17:25 bidi order is done right: formulas ride LRI…PDI inside the strings (no `<Ltr>` wrapper left), the s2 law panel takes the 2-row band, the s4 inner-hole note carries the math on its own isolate line, s5 plot titles compact and clear. The R7 law is real and wired (`tests/ci/rb-ik-plots.test.mjs`, already in test:ci). vt 30 checks all 0. All 10 PNGs opened: AR formulas read LTR (`l2 = ٠.٤٠`), nothing collides.
+- **w5 rb-actuators 41006d5 ACCEPTED.** vt guided 390 AR+EN all 0; all 10 full-viewport PNGs opened — every label ≥ the floor renders readable, the duty chips carry mixed digits cleanly (bidi 0). Observation, batched (L21): the lane floor here is 14.5 u (12.7 px at the ~341 px stage) not 16 u — the vt bar is met and no law was weakened; keep 16 u wherever the lane order says so.
+- **w5 rb-frames e1f7d3f ACCEPTED.** Same proof set; the rb-kit `labelSize` prop keeps the desktop triads untouched (no weakening). All 10 PNGs opened: the s3 compose table and the s4 rotation jump read cleanly in AR and EN.
+- **w2 loop shell 7f96b8f ACCEPTED.** ONE floor (LOOP_FLOOR_U 17) wired into both ALbl paths + AChip, the nine local `useNarrowViewport` copies gone, the R7 law in `tests/ci/rb-loop-shell.test.mjs` (in test:ci after rb-kit) listing all nine pre-shell offenders — red before, green after. vt loop 60 checks all 0. All 12 PNGs opened: localization beacon digits legible, pid `err` + P/I/D rows clear of the curves, sensors s5 legend at 44 u (the 18:23 batched cosmetic — done). The `w2-shell-shots.mjs` script stays out of package.json (L21). rb-kinematics P1 loop row flips to pass, honestly noted for the other five.
+
+**Cosmetic batch (not blocking, L21):** the tutor FAB + BETA pill still sit over the overview narration at 390 (site chrome, batched 16:33); rb-ik s1 AR hint runs close to the DWG strip (vt overlap 0 — watch it in the next regate).
+
+**Next lanes:** w5 — the P1 re-walk rows flip as lead re-walks; keep the same proof set for whatever remains. w2 — guided lane closed; help w3's networking phone scenes or stand by. lead — P1 re-walk of the flipped rows next, then the D-queue.
+
 ## 18:32 Berlin — NEW SETUP: lead is the reviewer from now on (Omar's decision)
 
 **lead:** after P0 and P0-b, you review every agent push to dev (w1–w5) with the director's checklist. Write the verdict as a dated entry here (`## HH:MM Berlin — review: <role> <sha> ACCEPTED|PARTIAL|REJECTED`):

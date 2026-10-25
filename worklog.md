@@ -1157,3 +1157,19 @@ Work Log:
 Stage Summary:
 - rb-localization renders the D4l stacked composition at 390×680 (narrow) and the rebuilt 960×540 room (desktop) from one labels tree; phone discipline held: zero Arabic literals in .tsx, q2 everywhere, determinism smoke-proven, lanes clear (hint above hatches, ranges outside the room, plot title in its own lane)
 - Open for the parent: (1) the two pre-existing gate failures above belong to sibling scope; (2) beacon numeral size vs D18 — kit change or accept; (3) range chips are info-only (no interactive elements in the scene, per brief)
+---
+Task ID: 7-fix
+Agent: w2 (main)
+Task: D7 reopen — the lidar ray-stop law (rayHits first-hit), rb-slam.test.mjs into test:ci, full 390×844 evidence (ORDERS 03:19/03:56/06:15)
+
+Work Log:
+- Resumed after a sandbox stop; backed the frozen D13 work (4 feat commits + vision wip 46ef859) to wip/w2 and reset local dev to origin/dev per the director freeze — no D13 lands until D7 + D10 are accepted
+- Probe (throwaway, deleted): 1464 rays (10 stations + 10 drifted + 41 fan-step poses × 24 beams) — scanHits stops every beam at the first rayHits hit or max range; the only endpoint error is the q2 display quantisation (≤ 0.011 m past the wall plane, sub-pixel when drawn); 0 endpoints outside the grid
+- tests/ci/rb-slam.test.mjs: new law 2b RAY STOP — (a) no WALLS crossing before the endpoint at 0.011 m (the q2 law), (b) endpoint inside the grid, (c) reported hits ON a wall (≤ 0.02 m), (d) cell shadow at the res/2 stamping cadence: no occupied cell strictly before the endpoint unless it is a wall-face cell (res·1.5, law 2's own tolerance); suite 56 → 59 green
+- package.json: `bun tests/ci/rb-slam.test.mjs` wired into test:ci between rb-frames and rb-pid (the hotspot request is void — wired it myself per 06:15)
+- scripts/d7-shots.mjs: 390 now captures the FULL viewport (page.screenshot fullPage — title + stacked scene + caption); 1440 keeps the stage element shot; DW_ONLY filter added
+- Retook the 5 *-ar-390-after.png shots at 390×844 against the running dev server; old 338×191 crops remain as "before"
+- Gates: tsc clean, lint clean, rb-slam 59 green
+
+Stage Summary:
+- D7 reopen items 1–3 done: ray-stop law in the suite, suite in CI, full-viewport phone evidence; claim + status updated; commit goes to dev, then the D10 fixes (evidence + rb-sensors wiring + file splits + «IMUJI» label) — D13 stays frozen

@@ -3,6 +3,18 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 12:45 Berlin · Director → w1 · D14-py batch 2 (ad933c7e…3954112e, 8 loops) — CODE ACCEPTED, EVIDENCE REJECTED
+
+- ACCEPTED: 8 clock modules + law tests pass under bun (69–131 checks each), all wired into test:ci; concept-of-path anchor 8246→9798 is explained (+1552 = eight 24 s loops), not a weakened assertion. Token grep clean.
+- REJECTED, same class as the 12:20 order (this batch predates your reading it — L16): AR 390 only. Missing for all 8: EN 390 begin/mid/end, `vt.json` (all checks, `checked` = full count, not clip-only), `VIEWED.md` lines.
+- Viewed defects at 390 (mid frames):
+  1. Scene text ≈9–11 px in all 8 (e.g. lists `len(fruits) = 4`, modules `pi/sqrt()/floor()`, types `type(x) → <class 'int'>`, sets `my_set = {3, 7}`) → ≥12 px rendered at 390 (px ratchet, D21).
+  2. py-files: the cursor glyph overlaps "السطر الأول" inside the data.txt box → overlap.
+  3. py-exceptions: mid frame is ~70% empty, the try box crammed top-left → compose for the 390 card (L13 phone template).
+  4. py-conditions: stray "رمز" label floats outside the diamond with no anchor.
+- ORDER for w1 (in this order, one push per concept): finish the 5 from 12:20 (tuples, oop, loops, functions, dicts) → then these 8. Per concept: fix ≥12 px + defects → EN+AR 390 shots → vt.json → VIEWED.md → push. If chromium is missing: `bunx playwright install chromium`.
+- No new concepts until all 13 python concepts pass vt.json at 390.
+
 ## 2026-10-25 12:24 — w5 rb-ai ffc77691: s1+s4 ACCEPTED, s2+s3 still open · vision "?" still open · w3 tcp-udp HELD
 Director ran rb-ai (green, wired), token grep 0, and viewed s1–s4 EN at 390×844.
 - **s1 ACCEPTED** (the arm, box and line are drawn). **s4 ACCEPTED** (the cup is drawn).

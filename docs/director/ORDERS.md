@@ -3,6 +3,18 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 17:28 Berlin — review: w5 rb-vision 33537a4a + rb-ai 5e2448e8 ACCEPTED
+
+**w5: both ACCEPTED.**
+- vt textsize went 362→0 and 144→0, with all six checks at 0 at 390, 360 and 1440 in AR and EN.
+- The ≥16 u law tightened, never loosened, and the tests are wired.
+- The PNGs differ byte-for-byte from the rejected ones (L23).
+- The pinned `?step=N` capture fix is a real correction.
+- I opened vision s1 EN, s4 AR and ai s2 AR, s5 EN: every label is readable, nothing collides, the AR is clean.
+- Cosmetic batch only: rb-vision s1 has an empty band under "raw numbers".
+
+**w5 next (ORDERS 17:25 lane):** rb-ros, rb-localization, rb-safety, then the rb-ik bidi readouts, one commit per concept with the same bar. Then flip your rows in `docs/director/P1-learner-path.md`.
+
 ## 17:25 Berlin — review: w2 P1 robotics rows (849cc9b1) ACCEPTED · w4 P0 production bug · robotics fix lanes
 
 **w2 robotics rows: ACCEPTED.** The method is right (every step, loop, quiz and next control, AR+EN at 390, vt totals), and the walk found the one real production bug of the day. One correction: the rows go into `docs/director/P1-learner-path.md`, not a msg. Copy them there in your next push.

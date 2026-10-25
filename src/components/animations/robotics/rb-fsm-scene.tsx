@@ -3,16 +3,24 @@
 /* ============================================================
    Rb-fsm guided scene (960×540) — DWG RBT-03 · STATE MAP
    The through-line: one map, five islands, events as ferries.
+   The rover is the rb-kit MobileRobotGlyph (a 0.40 × 0.30 m
+   chassis) living in a METRE corridor world through ONE
+   derived view (fitView — the view block below); the state
+   pills + arrows stay the screen-space diagram they always
+   were, and every rover placement is a metre pose through
+   that view (D13 swap: the retired 44 px box rover is gone).
    1. moods — five state pills pop in (none active); rounded
       orthogonal transition arrows + the entry arrow into idle
    2. mission — idle glows, the "mission start" chip rides the
-      idle→patrol arrow, patrol activates, and a rover bobs
-      along the mini patrol route (position driven by stepT)
-   3. event — radar arcs from the frozen rover, obstacle-detected
+      idle→patrol arrow, patrol activates, and the rover drives
+      the patrol corridor (a metre pose driven by stepT)
+   3. event — the rover freezes just short of the obstacle box,
+      radar arcs sweep out of its true centre, obstacle-detected
       flashes amber, the patrol→obstacle arrow fires
-   4. react — the dashed detour draws itself around the box, the
-      rover follows it keyframe-by-keyframe, then resume activates
-      and the route re-acquisition arrow carries it home
+   4. react — the dashed detour draws itself around the box,
+      the rover rides it waypoint-by-waypoint (in-place turns),
+      then resume activates and the route re-acquisition arrow
+      carries it home
    5. loop — the whole map runs on stepT: the glow hops
       idle→patrol→obstacle→avoid→resume→patrol→idle with event
       chips riding every arrow in sequence
@@ -23,6 +31,7 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Aura, Cross } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RbFsmLabels } from "./rb-fsm-scene-labels";
+import { MobileRobotGlyph, fitView, makeView, type MobileRobotPose, type View } from "./rb-kit";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -37,7 +46,33 @@ const INK3 = "var(--ink-3)";
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const rad = (a: number) => (a * Math.PI) / 180;
 
-/* state pill centers + the transition routes (waypoints) */
+/* ---------- D13: the metre corridor + the ONE derived view ----------
+   The rover's world in metres (y-up): an 8 m patrol corridor along
+   y = 0, one 0.5 × 0.30 m obstacle box sitting on it (a fact of the
+   world from the event step on — the box is drawn in the react step,
+   and from that step on the rover never overlaps it: the freeze
+   stops 0.10 m short of the box, and the 0.6 m detour clears the
+   box top by the chassis half-width + 0.15 m). ONE view, derived
+   ONCE with fitView over the world bounds (+0.2 m margin) fitted
+   into the corridor strip of the stage — the strip that keeps the
+   route line on the spot where the retired pixel rover drove
+   (y 452, world x 0..8 → 120..840) at the corridor scale (90 px/m;
+   the 0.40 m chassis draws 36 px vs the retired 44 px box). Scale
+   and origin come from fitView; only the strip's place is
+   composition (the slam parts pattern: AREA band + fitView). */
+const ROUTE_LEN = 8;
+const HALF_W = 0.15;
+const OBS = { x0: 4.0, x1: 4.5, h: 0.3 } as const;
+const DETOUR_Y = OBS.h + HALF_W + HALF_W; /* 0.6 m — clears the box by 0.15 m */
+const DETOUR: Array<[number, number]> = [[2.9, 0], [3.2, DETOUR_Y], [4.8, DETOUR_Y], [5.1, 0]];
+const MARGIN = 0.2;
+const BOUNDS = { minX: -MARGIN, minY: -MARGIN, maxX: ROUTE_LEN + MARGIN, maxY: DETOUR_Y + MARGIN };
+const BAND_Y = 356; /* the corridor strip: y 356..494 of the stage */
+const BAND_H = 138; /* the world's 1.0 m height + the 24 px fit pad on both sides */
+const _fit = fitView(BOUNDS, 960, BAND_H, 24);
+const VIEW: View = makeView({ x: _fit.origin.x, y: _fit.origin.y + BAND_Y }, _fit.pxPerM);
+
+/* ---------- state pill centers + the transition routes (waypoints) ---------- */
 const POS = {
   idle: [170, 290],
   patrol: [480, 170],
@@ -61,16 +96,49 @@ function routeAt(route: Array<[number, number]>, u: number): [number, number] {
   return [route[i][0] + f * (route[i + 1][0] - route[i][0]), route[i][1] + f * (route[i + 1][1] - route[i][1])];
 }
 
-/* the patrol rover (absolute coords, group translated by caller) */
-function RoverMini() {
-  return (
-    <g>
-      <rect x={-22} y={416} width={44} height={24} rx={7} fill="var(--card)" stroke={ACC} strokeWidth={2} />
-      <circle cx={-11} cy={446} r={6} fill="var(--card)" stroke={INK3} strokeWidth={1.5} />
-      <circle cx={11} cy={446} r={6} fill="var(--card)" stroke={INK3} strokeWidth={1.5} />
-      <circle cx={13} cy={427} r={2.6} fill={CYAN} />
-    </g>
-  );
+/* ---------- the rover's metre poses (every frame a pure function
+   of stepT — the same role poseAlongPath plays in the slam scene) ---------- */
+
+/* step 2 (mission): drive the corridor east with a 5 cm suspension
+   bob — screen 147→705, where the retired rover patrolled */
+const MISSION_X0 = 0.3;
+const MISSION_X1 = 6.5;
+const BOB_M = 0.05;
+function missionPose(stepT: number): MobileRobotPose {
+  const t = clamp01(stepT);
+  return {
+    x: MISSION_X0 + t * (MISSION_X1 - MISSION_X0),
+    y: BOB_M * Math.abs(Math.sin(t * Math.PI * 4)),
+    th: 0,
+  };
+}
+
+/* step 3 (event): frozen on the route, 0.10 m short of the box
+   (screen 453 — the retired rover froze at 458) */
+const FREEZE: MobileRobotPose = { x: 3.7, y: 0, th: 0 };
+
+/* step 4 (react): the detour ride. The old wall-clock keyframes
+   (delay 0.2 s, ride 3.2 s, times [0, .12, .3, .55, .7, .85] in the
+   12 s react step) become stepT fractions; the waypoints are the
+   metre detour — hold where it froze, climb, cross above the box,
+   rejoin, roll east. Headings snap at waypoints (in-place turns,
+   the slam-loop pattern). */
+const RIDE_START = 0.2 / 12;
+const RIDE_SPAN = 3.2 / 12;
+const RIDE_TIMES = [0, 0.12, 0.3, 0.55, 0.7, 0.85];
+/* hold at the freeze point, climb, cross above the box, rejoin, roll east */
+const RIDE_WAYPOINTS: Array<[number, number]> = [DETOUR[0], DETOUR[0], DETOUR[1], DETOUR[2], DETOUR[3], [5.9, 0]];
+function ridePose(stepT: number): { pose: MobileRobotPose; op: number } {
+  const u = clamp01((stepT - RIDE_START) / RIDE_SPAN);
+  let i = 0;
+  while (i < RIDE_TIMES.length - 2 && u >= RIDE_TIMES[i + 1]) i++;
+  const f = clamp01((u - RIDE_TIMES[i]) / (RIDE_TIMES[i + 1] - RIDE_TIMES[i]));
+  const [x0, y0] = RIDE_WAYPOINTS[i];
+  const [x1, y1] = RIDE_WAYPOINTS[i + 1];
+  return {
+    pose: { x: x0 + f * (x1 - x0), y: y0 + f * (y1 - y0), th: Math.atan2(y1 - y0, x1 - x0) },
+    op: clamp01((stepT - RIDE_START) / (0.3 / 12)),
+  };
 }
 
 export function RbFsmScene({ step, stepT = 0, labels }: GuidedSceneProps<RbFsmLabels>) {
@@ -83,7 +151,7 @@ export function RbFsmScene({ step, stepT = 0, labels }: GuidedSceneProps<RbFsmLa
       {step === 0 ? <StepMoods labels={L} /> : null}
       {step === 1 ? <StepMission labels={L} stepT={stepT} /> : null}
       {step === 2 ? <StepEvent labels={L} /> : null}
-      {step === 3 ? <StepReact labels={L} /> : null}
+      {step === 3 ? <StepReact labels={L} stepT={stepT} /> : null}
       {step === 4 ? <StepLoop labels={L} stepT={stepT} /> : null}
     </Scene>
   );
@@ -134,6 +202,26 @@ function MapArrows() {
   );
 }
 
+/* the patrol route ink + the metre obstacle + the metre detour,
+   all placed through the one view (steps 2 and 4 share them) */
+function routeLineD(): string {
+  const a = VIEW.toScreen({ x: 0, y: 0 });
+  const b = VIEW.toScreen({ x: ROUTE_LEN, y: 0 });
+  return `M ${a.x} ${a.y} H ${b.x}`;
+}
+
+function obstacleRect(): { x: number; y: number; w: number; h: number } {
+  const tl = VIEW.toScreen({ x: OBS.x0, y: OBS.h });
+  const br = VIEW.toScreen({ x: OBS.x1, y: 0 });
+  return { x: tl.x, y: tl.y, w: br.x - tl.x, h: br.y - tl.y };
+}
+
+function detourPathD(): string {
+  return DETOUR.map((w) => VIEW.toScreen({ x: w[0], y: w[1] }))
+    .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`)
+    .join(" ");
+}
+
 /* ---------- Step 1: five moods, none active ---------- */
 
 function StepMoods({ labels: L }: { labels: RbFsmLabels }) {
@@ -149,8 +237,7 @@ function StepMoods({ labels: L }: { labels: RbFsmLabels }) {
 /* ---------- Step 2: mission start ---------- */
 
 function StepMission({ labels: L, stepT }: { labels: RbFsmLabels; stepT: number }) {
-  const x = 150 + clamp01(stepT) * 560;
-  const bob = -5 * Math.abs(Math.sin(clamp01(stepT) * Math.PI * 4));
+  const pose = missionPose(stepT);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s2Hint}</Lbl>
@@ -170,12 +257,10 @@ function StepMission({ labels: L, stepT }: { labels: RbFsmLabels; stepT: number 
         <Chip x={0} y={0} label={L.evStart} color={ACC} fontSize={12} h={26} />
       </motion.g>
 
-      {/* the mini patrol route + the rover bobbing along (stepT drives it) */}
-      <path d="M 120 452 H 840" fill="none" stroke={INK3} strokeWidth={1.6} strokeDasharray="7 7" opacity={0.7} />
+      {/* the patrol route + the kit rover driving it (stepT drives it) */}
+      <path d={routeLineD()} fill="none" stroke={INK3} strokeWidth={1.6} strokeDasharray="7 7" opacity={0.7} />
       <Lbl x={480} y={480} size={12} fill="var(--ink-2)">{L.patrolPath}</Lbl>
-      <g transform={`translate(${x} ${bob})`}>
-        <RoverMini />
-      </g>
+      <MobileRobotGlyph pose={pose} view={VIEW} />
     </motion.g>
   );
 }
@@ -183,23 +268,25 @@ function StepMission({ labels: L, stepT }: { labels: RbFsmLabels; stepT: number 
 /* ---------- Step 3: the event flips everything ---------- */
 
 function StepEvent({ labels: L }: { labels: RbFsmLabels }) {
+  const centre = VIEW.toScreen({ x: FREEZE.x, y: FREEZE.y });
+  const seen = VIEW.toScreen({ x: (OBS.x0 + OBS.x1) / 2, y: OBS.h });
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s3Hint}</Lbl>
       <MapArrows />
       <StatePills labels={L} pop={false} />
 
-      {/* the rover freezes mid-route; radar arcs sweep out of it */}
-      <g transform="translate(458 0)">
-        <RoverMini />
-        {[0, 1, 2].map((k) => (
-          <motion.circle key={k} cx={0} cy={440} r={10} fill="none" stroke={CYAN} strokeWidth={1.8}
-            initial={{ opacity: 0.7, r: 10 }} animate={{ opacity: 0, r: 46 }}
-            transition={{ duration: 1.4, repeat: Infinity, delay: k * 0.35, ease: "linear" }} />
-        ))}
-      </g>
-      <Cross x={516} y={424} size={16} color={DANGER} />
-      <Chip x={458} y={492} label={L.freezeChip} color={DANGER} fontSize={12} h={26} />
+      {/* the rover freezes short of the box; radar arcs sweep out of
+          its true centre (the glyph is centred on the metre pose) */}
+      <MobileRobotGlyph pose={FREEZE} view={VIEW} />
+      {[0, 1, 2].map((k) => (
+        <motion.circle key={k} cx={centre.x} cy={centre.y} r={10} fill="none" stroke={CYAN} strokeWidth={1.8}
+          initial={{ opacity: 0.7, r: 10 }} animate={{ opacity: 0, r: 46 }}
+          transition={{ duration: 1.4, repeat: Infinity, delay: k * 0.35, ease: "linear" }} />
+      ))}
+      {/* the detection mark sits on the obstacle itself (through the view) */}
+      <Cross x={seen.x} y={seen.y} size={16} color={DANGER} />
+      <Chip x={centre.x} y={492} label={L.freezeChip} color={DANGER} fontSize={12} h={26} />
 
       {/* obstacle-detected flashes amber; the arrow fires */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0.3, 1] }} transition={{ delay: 0.6, duration: 1.2 }}>
@@ -223,7 +310,9 @@ function StepEvent({ labels: L }: { labels: RbFsmLabels }) {
 
 /* ---------- Step 4: avoid, then resume ---------- */
 
-function StepReact({ labels: L }: { labels: RbFsmLabels }) {
+function StepReact({ labels: L, stepT = 0 }: { labels: RbFsmLabels; stepT?: number }) {
+  const { pose, op } = ridePose(stepT);
+  const ob = obstacleRect();
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s4Hint}</Lbl>
@@ -236,26 +325,20 @@ function StepReact({ labels: L }: { labels: RbFsmLabels }) {
       </motion.g>
       <StatePills labels={L} pop={false} />
 
-      {/* patrol route + the obstacle box + the self-drawing detour */}
-      <path d="M 120 452 H 840" fill="none" stroke={INK3} strokeWidth={1.6} strokeDasharray="7 7" opacity={0.7} />
-      <rect x={448} y={426} width={44} height={26} rx={4} fill="var(--panel)" stroke={AMBER} strokeWidth={2} />
+      {/* patrol route + the metre obstacle box + the self-drawing detour */}
+      <path d={routeLineD()} fill="none" stroke={INK3} strokeWidth={1.6} strokeDasharray="7 7" opacity={0.7} />
+      <rect x={ob.x} y={ob.y} width={ob.w} height={ob.h} rx={4} fill="var(--panel)" stroke={AMBER} strokeWidth={2} />
       <motion.path
-        d="M 380 452 C 380 424 396 412 416 412 L 524 412 C 544 412 560 424 560 452"
-        fill="none" stroke={VIOLET} strokeWidth={2.2} strokeDasharray="6 6"
+        d={detourPathD()}
+        fill="none" stroke={VIOLET} strokeWidth={2.2} strokeDasharray="6 6" strokeLinejoin="round"
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.5, duration: 1.2, ease: "linear" }}
       />
 
-      {/* the rover rides the detour, then rejoins behind the box */}
-      <motion.g
-        initial={{ opacity: 0, x: 300, y: 0 }}
-        animate={{ opacity: 1, x: [380, 380, 416, 524, 560, 640], y: [0, -28, -40, -40, -28, 0] }}
-        transition={{
-          delay: 0.2, duration: 3.2, times: [0, 0.12, 0.3, 0.55, 0.7, 0.85], ease: "linear",
-          opacity: { delay: 0.2, duration: 0.3 },
-        }}
-      >
-        <RoverMini />
-      </motion.g>
+      {/* the rover rides the detour (stepT-driven metre pose through
+          the view), then rejoins east of the box */}
+      <g opacity={op}>
+        <MobileRobotGlyph pose={pose} view={VIEW} />
+      </g>
 
       {/* event chips: avoid command, path clear, route re-acquired */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], x: [790, 790, 738, 738], y: [340, 386, 405, 405] }}

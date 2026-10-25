@@ -55,10 +55,11 @@ export const BY5 = AREA_Y + S5 * (ARM.l1 + ARM.l2) + 6;
 export const w2s = (w: WorldPt, oy = BY, sc = S, ox = BX) => ({ x: ox + w.x * sc, y: oy - w.y * sc });
 export const s2w = (x: number, y: number, oy = BY, sc = S, ox = BX): WorldPt => ({ x: (x - ox) / sc, y: (oy - y) / sc });
 
-/* FIX 4: an LTR isolate for every formula/number run inside RTL prose */
-export function Ltr({ children }: { children: React.ReactNode }) {
-  return <tspan direction="ltr" style={{ unicodeBidi: "isolate" }}>{children}</tspan>;
-}
+/* FIX 4 (superseded 17:25): the LTR isolate used to be a tspan wrapper
+   component — but an Lbl fed an element child computed NO string, so the
+   node never declared rtl and the bidi detector flagged every formula.
+   The isolates now ride INSIDE the strings (\u2066…\u2069): the math
+   reads LTR, the node declares rtl, the detector passes. */
 
 /* the drag clamp: keep the handle on the visible stage */
 export const clampTgt = (w: WorldPt): WorldPt => ({
@@ -162,7 +163,7 @@ export function TargetHandle({
       <circle cx={p.x} cy={p.y} r={22} fill="transparent" />
       <circle cx={p.x} cy={p.y} r={16} fill="none" stroke={color} strokeWidth={1.6} strokeDasharray="3 4" opacity={0.9} />
       <circle cx={p.x} cy={p.y} r={6.5} fill={color} className="dw-glow-robotics" />
-      <Lbl x={p.x} y={p.y + 34} size={11} anchor="middle" fill="var(--ink-3)">{labels.dragMe}</Lbl>
+      <Lbl x={p.x} y={p.y + 34} size={16} anchor="middle" fill="var(--ink-3)">{labels.dragMe}</Lbl>
     </g>
   );
 }
@@ -184,8 +185,8 @@ export function Annulus({ breachOuter, breachInner, oy, sc, ox }: { breachOuter:
 export function Readout({ x, y, label, value, color }: { x: number; y: number; label: string; value: string; color?: string }) {
   return (
     <g>
-      <Lbl x={x} y={y} size={12} anchor="start" fill="var(--ink-3)">{label}</Lbl>
-      <Lbl x={x + 96} y={y} size={13} weight={700} anchor="start" fill={color ?? "var(--ink)"}>{value}</Lbl>
+      <Lbl x={x} y={y} size={16} anchor="start" fill="var(--ink-3)">{label}</Lbl>
+      <Lbl x={x + 104} y={y} size={16} weight={700} anchor="start" fill={color ?? "var(--ink)"}>{value}</Lbl>
     </g>
   );
 }

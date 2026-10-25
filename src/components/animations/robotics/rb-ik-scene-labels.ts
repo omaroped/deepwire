@@ -15,6 +15,9 @@ export interface RbIkLabels {
   dLabel: string;
   th1: string;
   th2: string;
+  th1Plot: string;
+  th2Plot: string;
+  dPlot: string;
   solved: string;
   outOfReach: string;
   /* step 2 — the geometry: triangle + law of cosines */
@@ -58,6 +61,9 @@ export const RB_IK_SCENE_LABELS: Record<"ar" | "en", RbIkLabels> = {
     ty: "الهدف y (م)",
     dLabel: "المسافة d",
     th1: "الزاوية θ1",
+    th1Plot: "θ1 · درجة",
+    th2Plot: "θ2 · درجة",
+    dPlot: "d · م",
     th2: "الزاوية θ2",
     solved: "لها حلّ — انظر الزاويتين",
     outOfReach: "لا حلّ — خارج المدى",
@@ -90,6 +96,9 @@ export const RB_IK_SCENE_LABELS: Record<"ar" | "en", RbIkLabels> = {
     ty: "target y (m)",
     dLabel: "distance d",
     th1: "angle θ1",
+    th1Plot: "θ1 · deg",
+    th2Plot: "θ2 · deg",
+    dPlot: "d · m",
     th2: "angle θ2",
     solved: "solvable — see the two angles",
     outOfReach: "no solution — out of reach",

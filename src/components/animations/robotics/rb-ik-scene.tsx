@@ -33,7 +33,7 @@ import { fk2Points, solveIK2, type IkBranch, type WorldPt } from "./rb-kit";
 import {
   ACC, AMBER, CYAN, DANGER, GREEN, INK3, VIOLET,
   ARM, BASE, BY, BY5, GEO, GEO_TGT, N, P0, P1, P2, P3, P4, P5, P6, S5, TRACK, TRACKED,
-  Annulus, Arm2, Ltr, Readout, TargetHandle, deg, fallbackPose, fmtM, num, outwardNormal, plotPath, w2s,
+  Annulus, Arm2, Readout, TargetHandle, deg, fallbackPose, fmtM, num, outwardNormal, plotPath, w2s,
   S5_PLOT_BOXES, S5_PLOT_INNER,
   type IkSolution,
 } from "./rb-ik-scene-parts";
@@ -54,7 +54,9 @@ export function RbIkScene({ step, stepT = 0, labels }: GuidedSceneProps<RbIkLabe
   if (narrow) {
     return (
       <Scene title={L.title} dwg="DWG RBT-08 · INVERSE KIN" accentVar={ACC} w={390} h={680}>
-        <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
+        {/* y 22: the 16-u hint block starts at 44 — the 18-u title's bbox
+            (11.2..32.8) clears it (the wrapped 3-line hints) */}
+        <Lbl x={195} y={22} size={18} weight={700}>{L.title}</Lbl>
         {step === 0 ? <MStepProblem labels={L} /> : null}
         {step === 1 ? <MStepGeometry labels={L} /> : null}
         {step === 2 ? <MStepTwo labels={L} /> : null}
@@ -157,11 +159,11 @@ function StepGeometry({ labels: L }: { labels: RbIkLabels }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.5 }}>
         <line x1={b.x} y1={b.y} x2={t.x} y2={t.y} stroke={AMBER} strokeWidth={1.8} strokeDasharray="6 6" />
         <DimLine x1={b.x} y1={b.y + 18} x2={t.x} y2={t.y + 18} color={AMBER} />
-        <Lbl x={(b.x + t.x) / 2} y={b.y + 40} size={12.5} weight={700} fill={AMBER}><Ltr>{`d = ${fmtM(GEO.d, L.lang, L.unitM)}`}</Ltr></Lbl>
-        <Lbl x={l1p.x} y={l1p.y} size={12.5} weight={700} fill={CYAN}><Ltr>{`l1 = ${fmtM(ARM.l1, L.lang, L.unitM)}`}</Ltr></Lbl>
-        <Lbl x={l2p.x} y={l2p.y} size={12.5} weight={700} fill={GREEN}><Ltr>{`l2 = ${fmtM(ARM.l2, L.lang, L.unitM)}`}</Ltr></Lbl>
+        <Lbl x={(b.x + t.x) / 2} y={b.y + 40} size={12.5} weight={700} fill={AMBER}>{`\u2066d = ${fmtM(GEO.d, L.lang, L.unitM)}\u2069`}</Lbl>
+        <Lbl x={l1p.x} y={l1p.y} size={12.5} weight={700} fill={CYAN}>{`\u2066l1 = ${fmtM(ARM.l1, L.lang, L.unitM)}\u2069`}</Lbl>
+        <Lbl x={l2p.x} y={l2p.y} size={12.5} weight={700} fill={GREEN}>{`\u2066l2 = ${fmtM(ARM.l2, L.lang, L.unitM)}\u2069`}</Lbl>
         <path d={`M ${b.x + rArc} ${b.y} A ${rArc} ${rArc} 0 0 0 ${b.x + rArc * Math.cos(up.a1)} ${b.y - rArc * Math.sin(up.a1)}`} fill="none" stroke={CYAN} strokeWidth={1.8} />
-        <Lbl x={b.x + (rArc + 30) * Math.cos(up.a1 / 2)} y={b.y - (rArc + 30) * Math.sin(up.a1 / 2)} size={11.5} fill={CYAN}><Ltr>{`θ1 = ${num(`${GEO.th1.toFixed(1)}°`, L.lang)}`}</Ltr></Lbl>
+        <Lbl x={b.x + (rArc + 30) * Math.cos(up.a1 / 2)} y={b.y - (rArc + 30) * Math.sin(up.a1 / 2)} size={11.5} fill={CYAN}>{`\u2066θ1 = ${num(`${GEO.th1.toFixed(1)}°`, L.lang)}\u2069`}</Lbl>
         <Arm2 pose={up} color={ACC} oy={view.oy} sc={view.sc} ox={view.ox} />
         <circle cx={t.x} cy={t.y} r={6} fill={AMBER} className="dw-glow-robotics" />
       </motion.g>
@@ -173,7 +175,7 @@ function StepGeometry({ labels: L }: { labels: RbIkLabels }) {
         {law.map((line, i) => (
           <motion.g key={i} initial={{ opacity: 0.14 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 + i * 0.8, duration: 0.35 }}>
             <rect x={632} y={200 + i * 50} width={292} height={40} rx={8} fill={i === 2 ? VIOLET : "var(--panel)"} opacity={i === 2 ? 0.14 : 0.6} />
-            <Lbl x={644} y={224 + i * 50} size={12.5} anchor="start" fill={i === 2 ? VIOLET : "var(--ink)"}><Ltr>{line}</Ltr></Lbl>
+            <Lbl x={644} y={224 + i * 50} size={12.5} anchor="start" fill={i === 2 ? VIOLET : "var(--ink)"}>{`\u2066${line}\u2069`}</Lbl>
           </motion.g>
         ))}
       </motion.g>
@@ -208,17 +210,19 @@ function StepTwo({ labels: L }: { labels: RbIkLabels }) {
         <g role="button" aria-label={L.elbowUp} style={{ cursor: "pointer" }} onClick={() => setBranch(1)}>
           <rect x={686} y={188} width={250} height={64} rx={10} fill="var(--card)" stroke={branch === 1 ? VIOLET : "var(--hairline)"} strokeWidth={branch === 1 ? 2.2 : 1.4} />
           <Lbl x={706} y={215} size={12.5} weight={700} anchor="start" fill={VIOLET}>{L.elbowUp}</Lbl>
-          <Lbl x={706} y={238} size={11} anchor="start" fill="var(--ink-3)"><Ltr>{`θ1 = ${num(deg(up.a1, L.lang), L.lang)} · θ2 = ${num(deg(up.rel2, L.lang), L.lang)}`}</Ltr></Lbl>
+          <Lbl x={706} y={238} size={11} anchor="start" fill="var(--ink-3)">{`\u2066θ1 = ${num(deg(up.a1, L.lang), L.lang)} · θ2 = ${num(deg(up.rel2, L.lang), L.lang)}\u2069`}</Lbl>
         </g>
         <g role="button" aria-label={L.elbowDown} style={{ cursor: "pointer" }} onClick={() => setBranch(-1)}>
           <rect x={686} y={266} width={250} height={64} rx={10} fill="var(--card)" stroke={branch === -1 ? CYAN : "var(--hairline)"} strokeWidth={branch === -1 ? 2.2 : 1.4} />
           <Lbl x={706} y={293} size={12.5} weight={700} anchor="start" fill={CYAN}>{L.elbowDown}</Lbl>
-          <Lbl x={706} y={316} size={11} anchor="start" fill="var(--ink-3)"><Ltr>{`θ1 = ${num(deg(dn.a1, L.lang), L.lang)} · θ2 = ${num(deg(dn.rel2, L.lang), L.lang)}`}</Ltr></Lbl>
+          <Lbl x={706} y={316} size={11} anchor="start" fill="var(--ink-3)">{`\u2066θ1 = ${num(deg(dn.a1, L.lang), L.lang)} · θ2 = ${num(deg(dn.rel2, L.lang), L.lang)}\u2069`}</Lbl>
         </g>
         <Lbl x={686} y={356} size={11} anchor="start" fill="var(--ink-3)">{L.pickToggle}</Lbl>
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.4 }}>
-        <Chip x={800} y={502} label={L.solverRule} color={VIOLET} fontSize={11} h={30} w={296} />
+        {/* y 462: at 502 the chip ran 0.34 under the floating bottom-right
+        chrome pill at 1440 (the regate caught it) */}
+      <Chip x={800} y={462} label={L.solverRule} color={VIOLET} fontSize={11} h={30} w={296} />
       </motion.g>
     </motion.g>
   );
@@ -257,7 +261,7 @@ function StepUnreachable({ labels: L }: { labels: RbIkLabels }) {
         <Readout x={686} y={292} label={L.minReach} value={fmtM(st.inner, L.lang, L.unitM)} />
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.4 }}>
-        <Lbl x={811} y={344} size={11.5} anchor="middle" fill="var(--ink-3)">{L.innerNote} <Ltr>{`|l2 − l1| = ${num("0.10", L.lang)} ${L.unitM}`}</Ltr></Lbl>
+        <Lbl x={811} y={344} size={11.5} anchor="middle" fill="var(--ink-3)">{`${L.innerNote}\u2066|l2 − l1| = ${num("0.10", L.lang)} ${L.unitM}\u2069`}</Lbl>
       </motion.g>
     </motion.g>
   );
@@ -276,7 +280,7 @@ function StepMotion({ labels: L, stepT }: { labels: RbIkLabels; stepT: number })
   ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s5Hint}</Lbl>
+      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.lang === "en" ? `\u2066${L.s5Hint}\u2069` : L.s5Hint}</Lbl>
       <Annulus breachOuter={false} breachInner={false} oy={BY5} sc={S5} />
 
       {/* the ب stroke the target rides — world path through w2s(·, BY5) */}
@@ -290,7 +294,7 @@ function StepMotion({ labels: L, stepT }: { labels: RbIkLabels; stepT: number })
           </g>
         );
       })()}
-      {(() => { const q = w2s(P0, BY5, S5); return <Lbl x={q.x + 4} y={q.y + 34} size={12} fill={CYAN}>{L.pathLabel}</Lbl>; })()}
+      {(() => { const q = w2s(P0, BY5, S5); return <Lbl x={q.x + 4} y={q.y + 34} size={12} fill={CYAN}>{L.lang === "en" ? `\u2066${L.pathLabel}\u2069` : L.pathLabel}</Lbl>; })()}
 
       {/* the tracked arm — the REAL solver at every frame (origin shifted up) */}
       <Arm2 pose={cur.pose} color={ACC} oy={BY5} sc={S5} />

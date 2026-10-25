@@ -15,8 +15,13 @@
  *   - the plot row stays clear of the DWG title block (00:24 #5) and
  *     of the ring above.
  */
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { ok, strictEq, failures } from "./assert.mjs";
 import { plotPath, S5_PLOT_BOXES, S5_PLOT_INNER, S5_TITLE_LANE, TRACKED } from "../../src/components/animations/robotics/rb-ik-scene-parts.tsx";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 const PLOT_VALUES = [TRACKED.map((p) => p.th1), TRACKED.map((p) => p.th2), TRACKED.map((p) => p.d)];
 const UNITS = ["درجة", "درجة", "م"];
@@ -76,5 +81,50 @@ S5_PLOT_BOXES.forEach((box, i) => {
    geometry: mobile title baseline = b.y − 9, curve starts b.y + 8 */
 ok("mobile plots: title lane above the curve top by construction",
   [16, 139, 262].every((x) => x + 112 <= 390));
+
+/* ============================================================
+   THE 17:25 FIX-LANE LAWS (ORDERS 17:25: "the rb-ik bidi readouts
+   (isolate the math as LTR, digits as the locale wants, with a law)")
+   ============================================================ */
+{
+  const read = (f) => readFileSync(join(root, "src/components/animations/robotics", f), "utf8");
+  const files = ["rb-ik-scene.tsx", "rb-ik-scene-mobile.tsx", "rb-ik-scene-parts.tsx"];
+  const all = files.map((f) => [f, read(f)]);
+
+  /* the <Ltr> tspan wrapper is GONE: an Lbl fed an element child computed
+     no string, so the node never declared rtl and the bidi detector
+     flagged every formula (the 14 bidi findings). The isolates now ride
+     inside the strings. */
+  for (const [f, src] of all) {
+    ok(`rb-ik ${f} carries no <Ltr> wrapper (the isolates ride the strings)`, !src.includes("<Ltr>"));
+  }
+
+  /* every formula template line carries the LRI...PDI isolate pair - the
+     math reads LTR, the digits follow the locale, the node declares rtl */
+  const FORMULA = /(l1 = |l2 = |θ1 = |θ2 = |d = |cos γ = |γ = acos|\|l2 − l1\| = )/;
+  let formulaLines = 0;
+  for (const [f, src] of all) {
+    /* the law arrays are DATA: their bare lines pass when the file wraps
+       them at the render site (\u2066${line}) — the isolate is applied there */
+    const wrapsAtRender = /\\u2066\$\{/.test(src);
+    for (const line of src.split("\n")) {
+      if (!FORMULA.test(line) || !line.includes("`")) continue;
+      formulaLines++;
+      ok(`rb-ik ${f}: formula line carries the LRI...PDI isolate (or rides the render wrap)`,
+        line.includes("\\u2066") || wrapsAtRender);
+    }
+  }
+  ok(`the law binds actual formula lines (${formulaLines} found)`, formulaLines >= 8);
+
+  /* the mobile composition's authored sizes: >= 16 u (12.7/13.9 px at
+     360/390 - the fix lane's floor) */
+  {
+    const mob = read("rb-ik-scene-mobile.tsx").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
+    const sizes = [...mob.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+    const fonts = [...mob.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+    ok(`every rb-ik mobile Lbl size >= 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);
+    ok(`every rb-ik mobile chip fontSize >= 16 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 16);
+  }
+}
 
 process.exit(failures() === 0 ? 0 : 1);

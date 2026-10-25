@@ -26,3 +26,29 @@ Evidence so far: docs/evidence/D/D16/nat/before/ (11 PNGs).
 - tests/ci/nat-table.test.mjs (89 assertions) wired into test:ci after py-loops-loop: (A) table truth — INVERSE IS the PAT inverse, inverseFor round-trips EVERY row, stray port behind no entry, public ports unique per public IP; (B) ranges — priv inside RFC 1918, pub exactly 203.0.113.7 (RFC 5737), priv ports ephemeral vs pub registered bands; (C) ONE TABLE — scene/scene-steps/loop-samples all import nat-table (import-scan law) and the loop's row/chips/flows/inverse map are the module's outputs bit-exact; (D) clock segment laws; (E) S5 lane geometry (gateway-centre flip, caption/DWG clearance, lookup card inside the frame).
 - Evidence: docs/evidence/D/D16/ — 10 full 390x844 page shots (s1-s5 en+ar, IHDR + md5 verified) + nat-loop-strip.png (1280) + nat-loop-strip-390.png (390), 8 SMIL-seeked frames each with honest captions. Generator scripts/d16nat-evidence.mjs.
 - gates:commit green end-to-end. Open proposal (not built — 06:27 said no new scope): a stacked 390 phone composition for networking (rb-kinematics-scene-mobile pattern); the current 390 page scales the desktop stage in the card.
+
+
+### Wave 3 MOBILE LANDED (ORDERS 08:48 fix) — 2026-10-25T10:30Z
+- nat-scene-mobile.tsx (furniture + the persistent MStack) + nat-scene-mobile-steps.tsx
+  (the five MStep panels; 136/266 lines — under the ratchet): the phone page is authored
+  AT 390 (viewBox 390×680, rendered ≈ 358 px) — stacked LAN → router → ISP on the top
+  band, the translation table its own FULL-WIDTH card below (the 08:48 fix). Wired via
+  useNarrowViewport(640) in nat-scene.tsx (the SSR-safe D4l/D5/D8 pattern).
+- Font law (group F in nat-table.test.mjs, +8 → 97 green): every authored font in the
+  mobile modules ≥ 12 u (12 × 358/390 = 11.02 px ≥ 11 px — the Law 2 floor), the shared
+  Device label pinned 14 u; every M_ROW_RECTS row INSIDE M_TABLE_BOX; the vertical
+  packet lane mirrors the desktop packetX law — M_PACKET_Y(0.5) == the gateway box
+  centre EXACTLY (the token flips priv→pub ON the machine).
+- REAL BUG FOUND + FIXED (desktop): every desktop LaneBox-spread <rect {...S3_*}>
+  rendered w=/h= attributes — invalid SVG, 0×0, NOTHING painted. The desktop table
+  cards were invisible since the D16 rebuild (the row TEXT painted — which is why the
+  08:48 review saw 4-5 px text with no card). boxAttrs() helper maps LaneBox → valid
+  rect props; all 7 spreads fixed (desktop + mobile).
+- Every token still from the pure module (rowFor/headerLines/PUB_IP/STRAY_PORT); the
+  rows sit in M_ROW_RECTS at 13 u (≈ 11.9 px); captions wrap at 46 chars, 2 lines max,
+  inside the card (M_CAPTION_Y 608, bottom 634 ≤ 636).
+- Evidence: 10 full 390×844 re-shots (viewed s3-en: the card + rows + caption clean;
+  s4-en: the inverse lookup rows READABLE, active row highlighted; s5-ar: bounce + Cross
+  + the danger line) + 10 desktop 1440 re-shots (the boxes now paint — scripts/
+  d16nat-desktop-reshots.mjs) + the two loop strips re-run (loop untouched).
+- Gates: nat-table 97 green; gates:commit green; tsc 0. status: review.

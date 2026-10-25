@@ -10,6 +10,12 @@ type LoopTexts = {
   packFreezeUnpack: string;
 };
 
+/* the loop's data (D14-py-b rebuild): the values and the binding
+   names are code tokens — Latin by convention, rendered by
+   reference so the component carries no literals at all. */
+export const TUPLE_VALS = ["10", "20", "30"];
+export const TUPLE_NAMES = ["x", "y", "z"];
+
 export const PY_TUPLES_LOOP_TEXTS: Record<"ar" | "en", LoopTexts> = {
   ar: {
     pack: "تعبئة",

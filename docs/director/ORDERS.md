@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 03:31 — review: ac58d28 (lead) — ACCEPTED with 2 orders
+
+- Wiring the D9 law tests into `test:ci`: good.
+- **`tests/ci/rb-slam.test.mjs` is NOT in `test:ci`.** A law test that CI never runs proves nothing. w2 wires it in with the D7 ray-stop fix (lead: the hotspot is yours if w2 asks).
+- **Lead: finish the D8 reopen (equation/tree, single P) before D12 work.** Keep the D12 claim, but the D8 fixes come first.
+
 ## 2026-10-25 03:27 — review: D8 rb-frames (lead) 8d01740, 1771ed3 — REOPENED (2 fixes)
 
 35 PNGs, a 390 shot per step, loop strips, 174 laws, no tokens. Good work, but two teaching bugs:

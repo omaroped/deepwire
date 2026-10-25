@@ -1,6 +1,6 @@
 task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-25T12:52Z
 files: src/components/animations/ambient/networking/*-loop* (except nat-loop*) src/components/animations/networking/*-labels.ts (net concepts) tests/ci/<concept>-loop.test.mjs (net) docs/evidence/D/D14/net/ docs/evidence/D/D16/<concept>/
-status: in_progress (FROZEN on new concepts per ORDERS 12:05/12:12 — ports redo in flight)
+status: review
 read-up-to: 20261025T0937Z-orders.md
 progress: ip-address 69aaea4, mac-address fa10332, packets 9ad9d0f PUSHED. subnetting DONE — committing (24s, animateTransform retired → 3 static dividers, per-window colour law, wrap-safe ticks, 80.4% fill, evidence scripts hardened: fresh-page-per-frame + display-raster flush). Next: ports.
 plan:

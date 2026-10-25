@@ -28,8 +28,8 @@ export function QuizPanel({
   dict: Dictionary;
   accentVar: string;
   onPass: () => void;
-  /** Analytics: fired once per completed attempt (submit) */
-  onAttempt?: (passed: boolean) => void;
+  /** Analytics: fired once per completed attempt (submit); carries the score (0..1) */
+  onAttempt?: (passed: boolean, score: number) => void;
   bestScore?: number;
 }) {
   const [answers, setAnswers] = useState<Record<string, QuizAnswer>>({});
@@ -55,7 +55,7 @@ export function QuizPanel({
     const finalScore = gradeQuiz(questions, answers);
     const passed = finalScore >= PASS_THRESHOLD;
     if (passed) onPass();
-    onAttempt?.(passed);
+    onAttempt?.(passed, finalScore);
   };
 
   const retry = () => {

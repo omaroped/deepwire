@@ -5,6 +5,7 @@ import "../globals.css";
 import { SwRegister } from "@/components/platform/sw-register";
 import { DiagnosticsCapture } from "@/components/platform/diagnostics-capture";
 import { TermsBanner, TERMS_VERSION, TERMS_HASH } from "@/components/platform/terms-banner";
+import { Analytics } from "@vercel/analytics/react";
 import { PauseProvider } from "@/components/platform/pause-control";
 import { getCatalog } from "@/lib/i18n/catalog/server";
 import { CatalogProvider } from "@/components/platform/catalog-provider";
@@ -271,6 +272,8 @@ export default async function LocaleLayout({
             <TermsBanner />
           </CatalogProvider>
         </PauseProvider>
+      {/* P2 (PRODUCT.md §3 N1–N3): cookieless Vercel Web Analytics — Omar enables it in the dashboard; the component is a no-op until then */}
+      <Analytics />
       </body>
     </html>
   );

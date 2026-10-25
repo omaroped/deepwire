@@ -28,6 +28,7 @@ import { focusRectFor } from "@/content/focus-rects";
 import { TerminalFrame, PlayerBar, NarrationPanel, LoopPanel } from "./terminal-frame";
 import { DeepDive } from "./deep-dive";
 import { QuizPanel } from "./quiz/quiz-panel";
+import { track } from "@vercel/analytics/react"; /* P2 (PRODUCT.md §3): N1/N2 events, no personal data */
 import { TutorPanel } from "./tutor-panel";
 
 /* prev/next titles (module scope — the SWC optional-chain hotfix shape) */
@@ -104,9 +105,11 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
       return;
     }
     if (reportedStep.current === step1Based || !onStepChange) return;
+    /* P2/N1: a forward move means the previous step was walked through */
+    if (step1Based > reportedStep.current) track("step_complete", { conceptId, step: step1Based - 1 });
     reportedStep.current = step1Based;
     onStepChange(step1Based);
-  }, [onStepChange, steps.length, player.state.stepIndex]);
+  }, [onStepChange, steps.length, player.state.stepIndex, conceptId]);
 
   /* When the global pause is on, a lesson must not keep auto-advancing
      steps — the player stops while the pause setting is active */
@@ -119,6 +122,8 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
     if (content) {
       markSeen(conceptId);
       recordConceptOpen(conceptId);
+      /* P2/N1: the learner opened the concept — slug only, no personal data */
+      track("concept_start", { conceptId });
     }
   }, [conceptId, content, markSeen, recordConceptOpen]);
 
@@ -399,10 +404,16 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
               dict={d}
               accentVar={accentVar}
               bestScore={best}
-              onAttempt={(passed) => recordQuizAttempt(conceptId, passed)}
+              onAttempt={(passed, score) => {
+                recordQuizAttempt(conceptId, passed);
+                /* P2/N2: first-try pass rate needs the score; a 0..1 number only */
+                track("quiz_submit", { conceptId, score });
+              }}
               onPass={() => {
                 markSeen(conceptId);
                 recordBest(conceptId, 1);
+                /* P2/N1: steps + quiz done — the finish number */
+                track("concept_complete", { conceptId });
               }}
             />
           ) : null}

@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { hit } from "@/lib/api-guard";
+import { storeFeedback } from "@/lib/feedback-store";
 
 /* ============================================================
    /api/feedback: beta feedback sink.
-   Validates + logs a structured record (the beta ships with server logs as the sink — swap in a database/table by replacing ONLY the console.info call below).
+   Validates + shapes a structured record, then stores it through the ONE pluggable seam (src/lib/feedback-store.ts — console sink is the beta default).
    ============================================================ */
 
 export const runtime = "nodejs";
@@ -102,8 +103,14 @@ export async function POST(req: Request) {
     serverTs: new Date().toISOString(),
   };
 
-  /* ---- beta sink: structured JSON with the [api/*] prefix convention (swap for a DB by replacing ONLY this call) ---- */
-  console.info(`[api/feedback] ${JSON.stringify(record)}`);
+  /* P2 (PRODUCT.md §3 N3): storage is pluggable behind ONE function
+     (src/lib/feedback-store.ts). The console sink is the beta default;
+     swapping to GitHub issues or KV touches only the sink, not this route. */
+  try {
+    await storeFeedback(record);
+  } catch {
+    return NextResponse.json({ ok: false, error: "sink-failed" }, { status: 500 });
+  }
 
   return NextResponse.json({ ok: true, id: record.id });
 }

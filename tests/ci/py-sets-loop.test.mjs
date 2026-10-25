@@ -35,6 +35,7 @@ import {
   arriveWindow, grownWindow, attemptWindow, rejectWindow, completeWindow, checkWindow,
   allWindows, windowPlateau, isReadable, sizeSequence, outroClose,
 } from "../../src/lib/python/sets-clock.ts";
+import { PY_SETS_LOOP_TEXTS } from "../../src/components/animations/ambient/python/py-sets-loop-texts.ts";
 import { readFileSync } from "node:fs";
 
 /* ---------- L6: the stated rhythm ---------- */
@@ -106,6 +107,69 @@ strictEq("the inventory carries 0 <animateMotion>", (loopSrc.match(/<animateMoti
 strictEq("the inventory carries 0 <animateTransform>", (loopSrc.match(/<animateTransform(?![A-Za-z])/g) ?? []).length, 0);
 strictEq("no data-motion-map attrs (py-sets declares no motionIdeas)", (loopSrc.match(/data-motion-map="/g) ?? []).length, 0);
 ok("no Arabic literals in the component (prose lives in the texts file)", !/[\u0600-\u06FF]/.test(loopSrc));
+
+/* ---------- the font law (Director 08:42) ----------
+   The ambient stage renders 340 px inside the 390 phone card
+   (measured), scale 340/480 = 0.7083 — an authored size u renders
+   0.7083·u px, so ≥ 11 px needs u ≥ 15.53 → 16. */
+const MIN_U = Math.ceil((11 * 480) / 340);
+strictEq("the font floor is 16 u at the measured 340 px render", MIN_U, 16);
+const labelSizes = [...loopSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+ok(`every authored label size ≥ ${MIN_U} u (${labelSizes.length} labels found)`, labelSizes.length >= 4 && labelSizes.every((s) => s >= MIN_U));
+
+/* ---------- the no-overlap law (Director 08:42, estimator style) ----------
+   Authored coords + the shared estimator: ~0.55 u/char latin,
+   ~0.52 u/char arabic, at the authored 16 u. For the bigger type
+   the gate vignette was re-anchored (gate 190/134, attempt caption
+   140/106, s.add call 184/166, verdict 160/190) and the readout row
+   re-spaced (grown/complete centred 220, check end-anchored 472). */
+const estHalf = (text) => ((/[\u0600-\u06FF]/.test(text) ? 0.52 : 0.55) * 16 * text.length) / 2;
+const POOL_C = { cx: 330, cy: 134, rx: 112, ry: 72 }; /* authored ellipse */
+const rimLeft = (y) => POOL_C.cx - POOL_C.rx * Math.sqrt(1 - ((y - POOL_C.cy) / POOL_C.ry) ** 2);
+ok("the pool and gate are authored where this law reads them",
+  loopSrc.includes("const POOL = { cx: 330, cy: 134, rx: 112, ry: 72 }") && loopSrc.includes("const GATE = { x: 190, y: 134 }"));
+ok("the vignette anchors are authored where this law reads them",
+  loopSrc.includes("x={GATE.x - 50} y={GATE.y - 28}") && loopSrc.includes("x={GATE.x - 6} y={GATE.y + 32}") && loopSrc.includes("x={GATE.x - 30} y={GATE.y + 56}"));
+
+/* digits hold inside their circles (the py-loops bead-chord math) */
+const digitHalf = estHalf("3");
+ok(`a 16 u digit fits the r-15 queue circles (chord ${(2 * Math.sqrt(15 * 15 - 8 * 8)).toFixed(1)} u)`, 2 * digitHalf <= 2 * Math.sqrt(15 * 15 - 8 * 8));
+ok(`a 16 u digit fits the r-16 seat/gate circles (chord ${(2 * Math.sqrt(16 * 16 - 8 * 8)).toFixed(1)} u)`, 2 * digitHalf <= 2 * Math.sqrt(16 * 16 - 8 * 8));
+
+/* the seats stay inside the pool (authored SEAT coords) */
+ok("the three seats sit inside the pool ellipse",
+  [[292, 112], [368, 112], [330, 162]].every(([sx, sy]) => ((sx - POOL_C.cx) / POOL_C.rx) ** 2 + ((sy - POOL_C.cy) / POOL_C.ry) ** 2 <= 1));
+
+/* the top rows: the code line (centred 114, band 10..26) clears the
+   queue caption (centred 114, band 30..46), both above the circles */
+ok("the code row clears the queue caption below it (y bands)", 18 + 8 <= 38 - 8);
+ok("the queue caption clears the queue circles below it", 38 + 8 <= 76 - 15);
+
+/* the left corridor stack, top to bottom (glyph bands ≈ ±8 u at 16 u):
+   queue row (76±15) · attempt caption 98..114 · gate circle 118..150 ·
+   s.add() call 158..174 · verdict 182..198 · readout row 220..236 */
+const attemptHalf = Math.max(estHalf(PY_SETS_LOOP_TEXTS.ar.attempt), estHalf(PY_SETS_LOOP_TEXTS.en.attempt));
+ok("the attempt caption clears the queue row above it", 106 - 8 >= 76 + 15 + 4);
+ok("the attempt caption clears the gate circle below it", 106 + 8 <= 134 - 16 - 2);
+ok(`the attempt caption clears the pool rim at y 106 (${rimLeft(106).toFixed(0)})`, 140 + attemptHalf + 6 <= rimLeft(106));
+const callHalf = estHalf("s.add(3)");
+ok("the s.add() call clears the gate circle above it", 166 - 8 >= 134 + 16 + 2);
+ok(`the s.add() call clears the pool rim at y 166 (${rimLeft(166).toFixed(0)})`, 184 + callHalf + 6 <= rimLeft(166));
+const rejectedHalf = Math.max(estHalf(PY_SETS_LOOP_TEXTS.ar.rejected), estHalf(PY_SETS_LOOP_TEXTS.en.rejected));
+ok("the verdict clears the s.add() call above it", 190 - 8 >= 166 + 8 + 2);
+ok(`the verdict clears the pool rim at y 190 (${rimLeft(190).toFixed(0)})`, 160 + rejectedHalf + 6 <= rimLeft(190));
+
+/* the readout row: the completed readout (centred 220) clears the
+   end-anchored membership check (ends at 472), all inside the stage */
+const completeHalf = estHalf("my_set = {3, 7, 9}");
+const checkHalf = estHalf("3 in my_set → True");
+ok(`the completed readout clears the check line (gap ${(472 - 2 * checkHalf - (220 + completeHalf)).toFixed(0)} u)`, 220 + completeHalf + 8 <= 472 - 2 * checkHalf);
+ok("the check line ends ≥ 6 u inside the stage's right edge", 472 <= 480 - 6);
+ok("the readout row clears the pool above it", 228 - 8 >= 134 + 72);
+
+/* the bottom lesson stays inside the stage */
+const lessonHalf = Math.max(estHalf(PY_SETS_LOOP_TEXTS.ar.lesson), estHalf(PY_SETS_LOOP_TEXTS.en.lesson));
+ok(`the lesson (w ${(2 * lessonHalf).toFixed(0)} u) stays inside the 480 u stage`, 240 - lessonHalf >= 0 && 240 + lessonHalf <= 480);
 
 const f = failures();
 if (f) {

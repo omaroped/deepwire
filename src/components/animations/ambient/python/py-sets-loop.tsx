@@ -40,6 +40,15 @@
    L2 fill: the source queue + the gate vignette + the pool span
    409/480 ≈ 85 % of the stage.
 
+   Font law (Director 08:42): the ambient stage renders 340 px wide
+   inside the 390 phone card (measured), scale 0.7083 — so every
+   authored label here is ≥ 16 u, which renders ≥ 11.3 px. The gate
+   vignette was re-anchored for the bigger type (gate 190, the
+   attempt caption at 140/106, the s.add call at 184/166, the
+   verdict at 160/190, the readouts at 220) and the left corridor
+   rows were re-spaced; no label sits below the floor. Pinned by
+   the law test (min-u = ceil(11 × 480 / 340) = 16).
+
    prefers-reduced-motion is the Amb engine's pauseAnimations()
    hold (shared.tsx) — a static composed frame, never a broken
    page. py-sets declares no motionIdeas in content.yaml, so no
@@ -65,7 +74,7 @@ const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 const POOL = { cx: 330, cy: 134, rx: 112, ry: 72 };
-const GATE = { x: 202, y: 134 }; /* the refused copy stops just outside the left rim */
+const GATE = { x: 190, y: 134 }; /* the refused copy stops just outside the left rim */
 const QY = 76; /* the source queue's row */
 const QX0 = 48;
 const QSTEP = 44;
@@ -108,7 +117,7 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
   return (
     <Amb title={PY_SETS_LOOP_TITLES[lang ?? "ar"]}>
       {/* the real algorithm line — the for..of that feeds s.add() */}
-      <ALbl x={114} y={38} size={12} fill="var(--ink-2)">
+      <ALbl x={114} y={18} size={16} fill="var(--ink-2)">
         {`for v in [${SOURCE.join(", ")}]:`}
       </ALbl>
 
@@ -138,21 +147,21 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
                 opacity={0.8}
               />
             ) : null}
-            <ALbl x={qx} y={QY + 1} size={12} fill={isDup ? DANGER : "var(--ink-2)"}>
+            <ALbl x={qx} y={QY + 1} size={16} fill={isDup ? DANGER : "var(--ink-2)"}>
               {`${v}`}
             </ALbl>
           </g>
         );
       })}
-      <ALbl x={114} y={108} size={11} fill="var(--ink-2)">
+      <ALbl x={114} y={38} size={16} fill="var(--ink-2)">
         {L.queue}
       </ALbl>
       {/* the lane from the queue to the gate */}
       <line
-        x1={196}
-        y1={80}
-        x2={222}
-        y2={116}
+        x1={197}
+        y1={82}
+        x2={218}
+        y2={112}
         stroke="var(--ink-3)"
         strokeWidth={1.2}
         strokeDasharray="3 5"
@@ -161,7 +170,7 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
 
       {/* the pool — the set body, my_set */}
       <ellipse cx={POOL.cx} cy={POOL.cy} rx={POOL.rx} ry={POOL.ry} fill="var(--card)" stroke={ACC} strokeWidth={2.4} />
-      <ALbl x={POOL.cx} y={50} size={12} fill={ACC}>
+      <ALbl x={POOL.cx} y={50} size={16} fill={ACC}>
         {"my_set"}
       </ALbl>
 
@@ -193,7 +202,7 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
               stroke={CYAN}
               strokeWidth={1.8}
             />
-            <ALbl x={SEAT[i][0]} y={SEAT[i][1] + 1} size={13} fill={CYAN}>
+            <ALbl x={SEAT[i][0]} y={SEAT[i][1] + 1} size={16} fill={CYAN}>
               {`${v}`}
             </ALbl>
           </g>
@@ -211,7 +220,7 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
         />
         <circle cx={lastSeat[0]} cy={lastSeat[1]} r={21} fill="none" stroke={GREEN} strokeWidth={1.6} opacity={0.55} />
         <circle cx={lastSeat[0]} cy={lastSeat[1]} r={16} fill="var(--panel)" stroke={CYAN} strokeWidth={1.8} />
-        <ALbl x={lastSeat[0]} y={lastSeat[1] + 1} size={13} fill={CYAN}>
+        <ALbl x={lastSeat[0]} y={lastSeat[1] + 1} size={16} fill={CYAN}>
           {`${completeSet[completeSet.length - 1]}`}
         </ALbl>
       </g>
@@ -234,13 +243,13 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
           strokeWidth={1.8}
           strokeDasharray="5 4"
         />
-        <ALbl x={GATE.x} y={GATE.y + 1} size={13} fill={VIOLET}>
+        <ALbl x={GATE.x} y={GATE.y + 1} size={16} fill={VIOLET}>
           {`${DUP.value}`}
         </ALbl>
-        <ALbl x={GATE.x} y={GATE.y + 32} size={12} fill={VIOLET}>
+        <ALbl x={GATE.x - 6} y={GATE.y + 32} size={16} fill={VIOLET}>
           {`s.add(${DUP.value})`}
         </ALbl>
-        <ALbl x={GATE.x - 10} y={GATE.y - 30} size={11} fill="var(--ink-2)">
+        <ALbl x={GATE.x - 50} y={GATE.y - 28} size={16} fill="var(--ink-2)">
           {L.attempt}
         </ALbl>
       </g>
@@ -258,7 +267,7 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
         <circle cx={GATE.x} cy={GATE.y} r={16} fill="none" stroke={DANGER} strokeWidth={1.4} strokeDasharray="5 4" />
         <line x1={GATE.x - 8} y1={GATE.y - 8} x2={GATE.x + 8} y2={GATE.y + 8} stroke={DANGER} strokeWidth={2.4} />
         <line x1={GATE.x - 8} y1={GATE.y + 8} x2={GATE.x + 8} y2={GATE.y - 8} stroke={DANGER} strokeWidth={2.4} />
-        <ALbl x={GATE.x - 6} y={GATE.y + 54} size={12} fill={DANGER}>
+        <ALbl x={GATE.x - 30} y={GATE.y + 56} size={16} fill={DANGER}>
           {L.rejected}
         </ALbl>
       </g>
@@ -272,7 +281,7 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
           dur={`${DUR}s`}
           repeatCount="indefinite"
         />
-        <ALbl x={240} y={228} size={12} fill={CYAN}>
+        <ALbl x={220} y={228} size={16} fill={CYAN}>
           {`my_set = {${grownSet.join(", ")}}`}
         </ALbl>
       </g>
@@ -284,7 +293,7 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
           dur={`${DUR}s`}
           repeatCount="indefinite"
         />
-        <ALbl x={240} y={228} size={12} fill={CYAN}>
+        <ALbl x={220} y={228} size={16} fill={CYAN}>
           {`my_set = {${completeSet.join(", ")}}`}
         </ALbl>
       </g>
@@ -298,13 +307,13 @@ export function PySetsLoop({ lang }: AmbientSceneProps) {
           dur={`${DUR}s`}
           repeatCount="indefinite"
         />
-        <ALbl x={392} y={228} size={12} fill={GREEN}>
+        <ALbl x={472} y={228} size={16} fill={GREEN} anchor="end">
           {`${probe.value} in my_set → ${probe.found ? "True" : "False"}`}
         </ALbl>
       </g>
 
       {/* the lesson — static, always full contrast */}
-      <ALbl x={240} y={258} size={12} fill={AMBER}>
+      <ALbl x={240} y={258} size={16} fill={AMBER}>
         {L.lesson}
       </ALbl>
     </Amb>

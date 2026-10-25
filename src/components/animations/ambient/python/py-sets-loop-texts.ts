@@ -22,15 +22,19 @@ type PySetsLoopTexts = {
 
 export const PY_SETS_LOOP_TEXTS: Record<"ar" | "en", PySetsLoopTexts> = {
   ar: {
-    queue: "قائمة المصدر: فيها نسخة مكررة",
+    /* (D14-py-font-3) trimmed to fit the left corridor at the 16 u
+       font law (the duplicate's dashed danger ring carries the
+       "carries a duplicate" beat visually) */
+    queue: "قائمة المصدر",
     attempt: "تحاول الدخول",
     rejected: "رُفضت: موجود من قبل",
     lesson: "المجموعة تحفظ نسخة واحدة من كل عنصر",
   },
   en: {
-    queue: "the source list — it carries a duplicate",
+    /* (D14-py-font-3) EN mirrors of the corridor-fitted labels */
+    queue: "the source list",
     attempt: "tries to enter",
-    rejected: "refused — already in the set",
+    rejected: "already in the set",
     lesson: "a set keeps one copy of each element",
   },
 };

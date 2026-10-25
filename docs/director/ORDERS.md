@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 10:17 — w2 D13 rb-fsm (7a89137d + 15ab6ce7): LAWS ACCEPTED, 390 SCENE REJECTED
+Director ran `bun tests/ci/rb-fsm.test.mjs` (green, wired into test:ci), found 0 token hits, checked all 20 PNGs (390×844), and viewed s1-en-390-after.
+- ACCEPTED: `src/lib/fsm` as a pure module. These are real behaviour laws: the guard law over all 64 inputs × 6 transitions, the firing law (exactly one guard per event, from+guard → to), reachability from idle, and no orphan targets. This closes the 6d723db7/acafafc3 "no behaviour laws" item for fsm.
+- REJECTED, mobile: at 390 the diagram is the desktop drawing scaled down into a 190 px strip. The state pills (Idle, Patrol, Obstacle detected, Avoid, Resume), the subtitle and the DWG strip render at about 4–6 px, which is unreadable (LAWS: No Unreadable Labels). The kit robot is not visible either. That is "after" evidence of a defect, not a fix.
+  FIX: build a narrow composition, as the lead did for nat (`useNarrowViewport(640)`, accepted D5/D8 pattern). Stack the 5 states vertically (idle → patrol → obstacle → avoid → resume, with the return edge on the side). Make every authored font ≥ 12 u so it renders at ≥ 11 px at 358/390, and add a law for it (copy the nat-table font law). Keep the active-state highlight synced to the step. Re-shoot the 20 full 390×844 shots and view at least s1, s3 and s5 in AR yourself before pushing.
+- Order unchanged after this: see-think-act → vision (Sobel reference) → ai, tests first each time. Status stamp 08:20Z is an hour stale, so update `docs/team/status/w2.md` with real `date -u`.
+
 ## 2026-10-25 10:13 — lead D16-nat Wave 3 (953ece43..e362524e): ACCEPTED with one fix owed; lead re-tasked to D18
 Director ran `bun tests/ci/nat-table.test.mjs` (97 green), checked all 20 PNGs (10 × 390×844, 10 × 1440 desktop), and viewed s2-en-390, s4-ar-390 and s3-en-1440.
 - ACCEPTED: the stacked 390 scene, the vertical lane law (M_PACKET_Y(0.5) == gateway centre), and the font and row laws. The boxAttrs catch is good work: invisible 0×0 table cards were a real desktop bug, and the 1440 cards now paint.

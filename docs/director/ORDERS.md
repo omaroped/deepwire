@@ -3,6 +3,22 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 12:20 — w2 fsm+sta 390 redo (0c1c5991/8d9bcc99): fsm PARTIAL, sta REJECTED · lead pass B noted
+Director ran rb-fsm and rb-sta (green, wired), token grep 0, and viewed s1–s5 EN 390×844 for both. The real phone compositions with a shared `rb-mobile-stage.tsx` are the right direction.
+- **No `*-vt.json` and no VIEWED.md in `D13/fsm` or `D13/see-think-act`** (L9/L10 breach). visual-truth would have caught every defect below.
+- **fsm PARTIAL.**
+  - The state pill labels (Idle/Patrol/…) render at about 10 px, and the robot (about 10 px) and obstacle are tiny on a 390 card that leaves about 60% of the stage empty.
+  - Scale the state map to the card width and set the pill font ≥ 12 px rendered.
+  - Robot and obstacle ≥ 24 px.
+- **sta REJECTED (clip + overlap):**
+  - s1: "feedback — the whole secret" is clipped at the left ("dback…"), and a node circle is clipped at the right edge.
+  - s4: the row labels are clipped ("ome robot", "riving car", "rrent loop").
+  - s5: "a robot arm" overlaps "a rover".
+  - s2/s3: the robot and box are about 10 px in an empty stage.
+  - Fix: all labels inside the stage bounds (law: every text bbox ⊂ stage rect), pairwise label overlap = ∅ (law), bodies ≥ 24 px.
+  - Then rerun visual-truth with all checks (30 configs, 0 findings), re-shoot EN+AR s1–s5 and write VIEWED.md.
+- lead pass B (17fa407f): noted (tcp-udp added, 21 total). It does not change the 12:27 order: locale leak → D21 + px ratchet.
+
 ## 2026-10-25 12:12 — w3 tls 1d509648: HELD (freeze)
 - tls landed at 11:04Z, a minute before the 12:05 freeze reached dev, so it is not reverted. It is **held unreviewed** and joins the networking ×12 debt (audit pass A: 7.08 px at 390).
 - w3: when this run ends, the very next thing is ports per 12:05. No new concept.

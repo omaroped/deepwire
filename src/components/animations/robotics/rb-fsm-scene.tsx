@@ -45,6 +45,8 @@ import {
 } from "@/lib/fsm/fsm";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { MFsmStage, MStepMoods, MStepMission, MStepEvent, MStepReact, MStepLoop } from "./rb-fsm-scene-mobile";
 
 const ACC = "var(--mod-robotics)";
 const CYAN = "var(--net-cyan)";
@@ -102,6 +104,22 @@ function routeAt(route: Array<[number, number]>, u: number): [number, number] {
 
 export function RbFsmScene({ step, stepT = 0, labels }: GuidedSceneProps<RbFsmLabels>) {
   const L = labels;
+  /* D13 390 redo (Director 11:13): at phone widths the 960×540 stage
+     shrank to ~340 px with 4-6 px labels — the authored stacked phone
+     composition renders instead (vertical states, ≥ 12 px text). */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <MFsmStage labels={L}>
+        {step === 0 ? <MStepMoods labels={L} /> : null}
+        {step === 1 ? <MStepMission labels={L} stepT={stepT} /> : null}
+        {step === 2 ? <MStepEvent labels={L} /> : null}
+        {step === 3 ? <MStepReact labels={L} stepT={stepT} /> : null}
+        {step === 4 ? <MStepLoop labels={L} stepT={stepT} /> : null}
+      </MFsmStage>
+    );
+  }
+
   return (
     <Scene title={L.title} dwg="DWG RBT-03 · STATE MAP" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

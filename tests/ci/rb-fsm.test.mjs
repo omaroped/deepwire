@@ -280,4 +280,34 @@ strictEq("suspension bob amplitude 5 cm", BOB_M, 0.05);
   ok(`hygiene: /drone/i → 0 matches across fsm module + scene + labels [${scanned.join(", ")}]`, droneHits === 0);
 }
 
+
+/* ---------- RENDERED-PX LAW (Director 11:13): every <text> at 390 ----------
+   The phone composition keeps the 960×540 stage viewBox rendered at
+   ≈ 358 px (scale ≈ 0.373), so in-svg text ≥ 32 u renders ≥ 12 px, and
+   the HTML panel is authored at 12-16 CSS px. Parse the composition
+   sources: (a) every numeric in-svg text size ≥ 32; (b) every HTML
+   text-[Npx] ≥ 12; (c) the desktop scene carries the 640 narrow switch
+   so the phone tree actually renders below 640. */
+{
+  const readS = (f) => (existsSync(f) ? readFileSync(f, "utf8") : "");
+  const MOBILE = [
+    join(ROOT, "src/components/animations/robotics/rb-fsm-scene-mobile.tsx"),
+    join(ROOT, "src/components/animations/robotics/rb-fsm-scene-mobile-steps.tsx")
+  ].filter(existsSync);
+  ok("the phone composition file(s) exist", MOBILE.length >= 1);
+  const srcs = MOBILE.map((f) => readS(f)).join("\n");
+  const svgSizes = [...srcs.matchAll(/(?:size|fontSize)=\{\s*([\d.]+)\s*\}/g)].map((m) => Number(m[1]));
+  const worstSvg = svgSizes.length ? Math.min(...svgSizes) : 999;
+  ok(`every in-svg text size ≥ 32 u (worst ${worstSvg}; ${svgSizes.length} sized texts → ≥ ${(worstSvg * 0.373).toFixed(1)} px rendered at 390)`,
+    svgSizes.length >= 3 && worstSvg >= 32);
+  const htmlSizes = [...srcs.matchAll(/text-\[(\d+(?:\.\d+)?)px\]/g)].map((m) => Number(m[1]));
+  const worstHtml = htmlSizes.length ? Math.min(...htmlSizes) : 999;
+  ok(`every HTML panel font ≥ 12 CSS px (worst ${worstHtml}; ${htmlSizes.length} classes)`,
+    htmlSizes.length >= 1 && worstHtml >= 12);
+  const desktopSrc = readS(join(ROOT, "src/components/animations/robotics/rb-fsm-scene.tsx")) +
+    readS(join(ROOT, "src/components/animations/robotics/rb-fsm-scene.tsx"));
+  ok("the desktop scene carries the useNarrowViewport(640) phone switch",
+    desktopSrc.includes("useNarrowViewport(640)"));
+}
+
 process.exit(failures() === 0 ? 0 : 1);

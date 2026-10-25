@@ -37,11 +37,28 @@ import { ARM_VIEW, TRIO_VIEW } from "./rb-see-think-act-kit";
 import { ArmGlyph, MobileRobotGlyph } from "./rb-kit";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { MStaStage, MStepPure, MStepBlind, MStepClosed, MStepClock, MStepBodies } from "./rb-see-think-act-scene-mobile";
 import { ACC, CYAN, GREEN, AMBER, VIOLET } from "./rb-see-think-act-scene-parts";
 import { StepPure, StepBlind, StepClosed } from "./rb-see-think-act-scene-steps";
 
 export function RbSeeThinkActScene({ step, stepT = 0, labels }: GuidedSceneProps<RbSeeThinkActLabels>) {
   const L = labels;
+  /* D13 390 redo (Director 11:13): the authored stacked phone
+     composition (vertical cycle, ≥ 12 px text) renders below 640 px. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <MStaStage labels={L}>
+        {step === 0 ? <MStepPure labels={L} /> : null}
+        {step === 1 ? <MStepBlind labels={L} stepT={stepT} /> : null}
+        {step === 2 ? <MStepClosed labels={L} stepT={stepT} /> : null}
+        {step === 3 ? <MStepClock labels={L} /> : null}
+        {step === 4 ? <MStepBodies labels={L} /> : null}
+      </MStaStage>
+    );
+  }
+
   return (
     <Scene title={L.title} dwg="DWG RBT-07 · SEE THINK ACT" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>{L.title}</Lbl>

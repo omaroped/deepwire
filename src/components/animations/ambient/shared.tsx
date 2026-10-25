@@ -444,12 +444,15 @@ export function Timed({
   end,
   dur = 12,
   children,
+  motionMap,
 }: {
   /** window [start, end] as cycle fractions */
   start: number;
   end: number;
   dur?: number;
   children: React.ReactNode;
+  /** motion-map claim "elementId:ideaId" (S300) — emitted as data-motion-map. */
+  motionMap?: string;
 }) {
   const s = cl01(start);
   const e = cl01(end);
@@ -460,7 +463,7 @@ export function Timed({
   const kts = sanitizeKeyTimes([0, s, tIn, tOutStart, e, 1]);
   const ovs = kts.map((t) => (t <= s ? 0 : t < tIn ? 1 : t <= tOutStart ? 1 : t < e ? 0 : 0));
   return (
-    <g>
+    <g {...(motionMap ? { "data-motion-map": motionMap } : {})}>
       <animate
         attributeName="opacity"
         values={ovs.join(";")}
@@ -482,6 +485,7 @@ export function Ripple({
   dur = 12,
   color = "var(--net-cyan)",
   maxR = 60,
+  motionMap,
 }: {
   x: number;
   y: number;
@@ -489,6 +493,8 @@ export function Ripple({
   dur?: number;
   color?: string;
   maxR?: number;
+  /** motion-map claim "elementId:ideaId" (S300) — emitted as data-motion-map. */
+  motionMap?: string;
 }) {
   /* Step 8 — REAL BUG FIX: the r animation previously carried 2
      values against 4 keyTimes; per SMIL, a mismatched keyTimes
@@ -504,9 +510,11 @@ export function Ripple({
   const ovs = kts.map((t) => (t <= s ? 0 : t < e ? 0.85 : 0));
   const rvs = kts.map((t) => (t <= s ? 0 : t < e ? maxR : maxR));
   return (
+    <g {...(motionMap ? { "data-motion-map": motionMap } : {})}>
     <circle cx={x} cy={y} r={0} fill="none" stroke={color} strokeWidth={1.6}>
       <animate attributeName="r" values={rvs.join(";")} keyTimes={kts.join(";")} dur={`${dur}s`} repeatCount="indefinite" />
       <animate attributeName="opacity" values={ovs.join(";")} keyTimes={kts.join(";")} dur={`${dur}s`} repeatCount="indefinite" />
     </circle>
+    </g>
   );
 }

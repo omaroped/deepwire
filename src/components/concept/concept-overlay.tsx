@@ -414,11 +414,23 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
                 /* P2/N2: first-try pass rate needs the score + the first-try flag; no personal data */
                 track("quiz_submit", { conceptId, score, firstTry });
               }}
-              onPass={() => {
+              onPass={(score) => {
+                /* firstTry read BEFORE recordQuizAttempt writes — the panel
+                   fires onPass before onAttempt, so the attempt count still
+                   holds previous attempts only (same rule as quiz_submit). */
+                const firstTry = (useAnalyticsStore.getState().quizAttempts[conceptId] ?? 0) === 0;
                 markSeen(conceptId);
                 recordBest(conceptId, 1);
                 /* P2/N1: steps + quiz done — the finish number */
                 track("concept_complete", { conceptId });
+                /* P2b (ORDERS 16:47): Hobby drops custom events, so the
+                   durable N1/N2 counters live in Upstash via /api/event.
+                   Fire-and-forget — analytics must never break the quiz. */
+                void fetch("/api/event", {
+                  method: "POST",
+                  headers: { "content-type": "application/json" },
+                  body: JSON.stringify({ conceptId, firstTry, score, lang }),
+                }).catch(() => {});
               }}
             />
           ) : null}

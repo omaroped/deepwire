@@ -17,6 +17,8 @@
       tick bands sweeping in at their densities
    5. every robot, one loop — vacuum, rover, cobot; one pulse
       sweeps all three bodies, one verdict badge
+   D13 kit swap: every robot is the rb-kit ONE robot (MobileRobotGlyph) or the rb-kit
+   arm (ArmGlyph) at a metre pose through derived fitView views — the box figures are gone.
    ============================================================ */
 
 import React from "react";
@@ -24,7 +26,8 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Check, Cross, Aura } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RbSeeThinkActLabels } from "./rb-see-think-act-labels";
-import { A2E, ACT, EYE, S2T, T2A, THINK, ActMotorGlyph, CobotGlyph, EyeGlyph, RoverGlyph, ThinkGlyph, VacuumGlyph, bez, clamp01 } from "./rb-see-think-act-kit";
+import { A2E, ACT, ARM_LINKS, ARM_Q, ARM_VIEW, BLIND_POSE, CONVERGE, CONVERGE_PATH, CONVERGE_VIEW, CORRIDOR, CORRIDOR_VIEW, DRIVE, DRIVE_Y, EYE, OBSTACLE, S2T, T2A, THINK, TRIO_POSES, TRIO_VIEW, ActMotorGlyph, EyeGlyph, ThinkGlyph, bez, bezPts, clamp01, type Pt } from "./rb-see-think-act-kit";
+import { ArmGlyph, MobileRobotGlyph, q2 } from "./rb-kit";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -171,47 +174,57 @@ function StepPure({ labels: L }: { labels: RbSeeThinkActLabels }) {
 /* ---------- Step 2: the confident blind ---------- */
 
 function StepBlind({ labels: L }: { labels: RbSeeThinkActLabels }) {
+  const V = CORRIDOR_VIEW;
+  /* floor, lane, box, labels — metres through the derived view */
+  const f0 = V.toScreen({ x: 0, y: 0 }), f1 = V.toScreen({ x: CORRIDOR.w, y: CORRIDOR.h });
+  const lane0 = V.toScreen({ x: 0.55, y: DRIVE_Y }), lane1 = V.toScreen({ x: 6.15, y: DRIVE_Y });
+  const box0 = V.toScreen({ x: OBSTACLE.x0, y: OBSTACLE.y1 }), box1 = V.toScreen({ x: OBSTACLE.x1, y: OBSTACLE.y0 });
+  const boxMid = V.toScreen({ x: OBSTACLE.x0, y: (OBSTACLE.y0 + OBSTACLE.y1) / 2 });
+  const pathLbl = V.toScreen({ x: 1.85, y: 0.72 });
+  /* the drive keyframes: metre offsets replayed through the view's scale */
+  const driveX = [q2((DRIVE.from - DRIVE.hit) * V.pxPerM), 0, q2(-DRIVE.recoil * V.pxPerM), 0];
+  /* impact strokes + verdict, anchored on the lane through the view */
+  const impMid = V.toScreen({ x: 3.57, y: 0.51 }), crossP = V.toScreen({ x: 3.95, y: 1.0 }), crossLblY = V.toScreen({ x: 0, y: 1.31 }).y;
+  const impA = [0, 1, 2].map((k) => V.toScreen({ x: 3.52, y: 0.66 - k * 0.135 }));
+  const impB = [0, 1, 2].map((k) => V.toScreen({ x: 3.62, y: 0.6 - k * 0.135 }));
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s2Hint}</Lbl>
-      <Chip x={180} y={170} label={L.openLoop} color={DANGER} fontSize={13} h={30} w={150} />
+      <Chip x={180} y={158} label={L.openLoop} color={DANGER} fontSize={13} h={30} w={150} />
 
-      {/* the corridor */}
+      {/* the corridor floor */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
-        <rect x={150} y={190} width={660} height={270} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
+        <rect x={f0.x} y={f1.y} width={q2(f1.x - f0.x)} height={q2(f0.y - f1.y)} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
         {/* the programmed path — a straight repeat, fixed by design */}
-        <path d="M 200 410 L 770 410" fill="none" stroke={DANGER} strokeWidth={2} strokeDasharray="10 7" />
-        <Lbl x={330} y={388} size={12} fill={DANGER}>{L.programmedPath}</Lbl>
+        <path d={`M ${lane0.x} ${lane0.y} L ${lane1.x} ${lane1.y}`} fill="none" stroke={DANGER} strokeWidth={2} strokeDasharray="10 7" />
+        <Lbl x={pathLbl.x} y={pathLbl.y} size={12} fill={DANGER}>{L.programmedPath}</Lbl>
         {/* the box in the way */}
         <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, ...EASE }}>
-          <rect x={520} y={376} width={52} height={34} rx={4} fill="var(--panel)" stroke={AMBER} strokeWidth={2} />
-          <line x1={520} y1={393} x2={572} y2={393} stroke={AMBER} strokeWidth={1.2} opacity={0.6} />
+          <rect x={box0.x} y={box0.y} width={q2(box1.x - box0.x)} height={q2(box1.y - box0.y)} rx={4} fill="var(--panel)" stroke={AMBER} strokeWidth={2} />
+          <line x1={box0.x} y1={boxMid.y} x2={box1.x} y2={boxMid.y} stroke={AMBER} strokeWidth={1.2} opacity={0.6} />
         </motion.g>
         {/* BEAT — the blind rover drives its repeat, SLAMS the box, recoils */}
         <motion.g
-          initial={{ opacity: 0, x: -80 }}
-          animate={{ opacity: 1, x: [-80, 0, -7, 0] }}
+          initial={{ opacity: 0, x: driveX[0] }}
+          animate={{ opacity: 1, x: driveX }}
           transition={{ delay: 0.5, duration: 1.5, opacity: { delay: 0.5, duration: 0.2 }, x: { delay: 0.5, duration: 1.5, times: [0, 0.72, 0.86, 1], ease: "linear" } }}
         >
-          <rect x={430} y={388} width={54} height={26} rx={7} fill="var(--card)" stroke={ACC} strokeWidth={2} />
-          <circle cx={446} cy={416} r={7} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.6} />
-          <circle cx={470} cy={416} r={7} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.6} />
-          <rect x={442} y={396} width={22} height={12} rx={3} fill={ACC} opacity={0.25} />
+          <MobileRobotGlyph pose={BLIND_POSE} view={V} />
         </motion.g>
         {/* impact marks + the collision verdict stamp */}
-        <motion.g initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.6, duration: 0.25 }} style={{ transformOrigin: "516px 400px" }}>
+        <motion.g initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.6, duration: 0.25 }} style={{ transformOrigin: `${impMid.x}px ${impMid.y}px` }}>
           {[0, 1, 2].map((k) => (
-            <line key={k} x1={504} y1={384 + k * 14} x2={514} y2={390 + k * 14} stroke={DANGER} strokeWidth={2.4} strokeLinecap="round" />
+            <line key={k} x1={impA[k].x} y1={impA[k].y} x2={impB[k].x} y2={impB[k].y} stroke={DANGER} strokeWidth={2.4} strokeLinecap="round" />
           ))}
         </motion.g>
         <motion.g
           initial={{ opacity: 0, scale: 0.6 }}
           animate={{ opacity: 1, scale: [0.6, 1.15, 1] }}
           transition={{ delay: 1.85, duration: 0.35, times: [0, 0.55, 1], opacity: { delay: 1.85, duration: 0.15 } }}
-          style={{ transformOrigin: "548px 332px" }}
+          style={{ transformOrigin: `${crossP.x}px ${crossP.y}px` }}
         >
-          <Cross x={548} y={348} size={20} />
-          <Lbl x={548} y={316} size={12} weight={700} fill={DANGER}>{L.collision}</Lbl>
+          <Cross x={crossP.x} y={crossP.y} size={20} />
+          <Lbl x={crossP.x} y={crossLblY} size={12} weight={700} fill={DANGER}>{L.collision}</Lbl>
         </motion.g>
         {/* the severed feedback arrow */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 0.85 }} transition={{ delay: 1.35, duration: 0.5 }}>
@@ -229,41 +242,48 @@ function StepBlind({ labels: L }: { labels: RbSeeThinkActLabels }) {
 /* ---------- Step 3: closing the loop ---------- */
 
 function StepClosed({ labels: L, stepT }: { labels: RbSeeThinkActLabels; stepT: number }) {
+  const V = CONVERGE_VIEW, P = CONVERGE_PATH;
   /* deterministic on the player clock: the error sags the actual path,
-     then the correction pulls it onto the desired one (inset → 0) */
+     then the correction pulls it onto the desired one (sag → 0) */
   const t = clamp01(stepT);
   const err = Math.max(0, 1 - t * 1.15);
-  const barW = 40 + err * 160;
-  const inset = err * 26;
-  /* BEAT — the rover advances along its own converging path (stepT-driven) */
-  const rover = bez([200, 400], [320 - inset * 1.4, 340 + inset * 2.6], [480 - inset * 0.8, 300 + inset * 1.8], [660, 286], t);
+  const inset = err * P.sag;
+  const c1: Pt = [q2(P.c1[0] - inset * 1.4), q2(P.c1[1] - inset * 2.6)];
+  const c2: Pt = [q2(P.c2[0] - inset * 0.8), q2(P.c2[1] - inset * 1.8)];
+  const floor0 = V.toScreen({ x: 0, y: 0 }), floor1 = V.toScreen({ x: CONVERGE.w, y: CONVERGE.h });
+  const curveD = (a: Pt, b: Pt, c: Pt, d: Pt) => {
+    const [s0, s1, s2, s3] = [a, b, c, d].map((p) => V.toScreen({ x: p[0], y: p[1] }));
+    return `M ${s0.x} ${s0.y} C ${s1.x} ${s1.y} ${s2.x} ${s2.y} ${s3.x} ${s3.y}`;
+  };
+  /* the error wedge between the two curves, sampled in metres */
+  const wedge = [...bezPts(P.from, P.c1, P.c2, P.to, 12), ...bezPts(P.from, c1, c2, P.to, 12).reverse()]
+    .map((p) => { const s = V.toScreen({ x: p[0], y: p[1] }); return `${s.x},${s.y}`; })
+    .join(" ");
+  /* BEAT — the rover advances along its own converging path (stepT-driven);
+     the metre pose rides the actual curve, heading from its tangent */
+  const rover = bez(P.from, c1, c2, P.to, t);
+  const ra = bez(P.from, c1, c2, P.to, Math.max(0, t - 0.008)), rb = bez(P.from, c1, c2, P.to, Math.min(1, t + 0.008));
+  const roverPose = { x: rover[0], y: rover[1], th: Math.atan2(rb[1] - ra[1], rb[0] - ra[0]) };
+  const endS = V.toScreen({ x: P.to[0], y: P.to[1] });
+  const desiredLbl = V.toScreen({ x: 4.3, y: 2.2 }), actualLbl = V.toScreen({ x: 0.75, y: 0.15 });
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s3Hint}</Lbl>
       <Chip x={180} y={170} label={L.closedLoop} color={GREEN} fontSize={13} h={30} w={150} />
 
-      {/* two paths converging */}
+      {/* two paths converging (metres through the derived view) */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
-        <rect x={150} y={190} width={560} height={270} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
+        <rect x={floor0.x} y={floor1.y} width={q2(floor1.x - floor0.x)} height={q2(floor0.y - floor1.y)} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
         {/* BEAT — the desired path draws itself (the target) */}
-        <motion.path d="M 200 400 C 320 340 480 300 660 286" fill="none" stroke={GREEN} strokeWidth={2.6} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.45, duration: 0.9, ease: "linear" }} />
-        <Lbl x={600} y={258} size={12} fill={GREEN}>{L.desiredPath}</Lbl>
+        <motion.path d={curveD(P.from, P.c1, P.c2, P.to)} fill="none" stroke={GREEN} strokeWidth={2.6} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.45, duration: 0.9, ease: "linear" }} />
+        <Lbl x={desiredLbl.x} y={desiredLbl.y} size={12} fill={GREEN}>{L.desiredPath}</Lbl>
         {/* the actual path — sags, then converges onto the desired as stepT advances */}
-        <motion.path
-          d={`M 200 400 C ${320 - inset * 1.4} ${340 + inset * 2.6} ${480 - inset * 0.8} ${300 + inset * 1.8} 660 286`}
-          fill="none" stroke={CYAN} strokeWidth={2.6}
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.35, duration: 0.45 }}
-        />
-        <Lbl x={300} y={452} size={12} fill={CYAN}>{L.actualPath}</Lbl>
+        <motion.path d={curveD(P.from, c1, c2, P.to)} fill="none" stroke={CYAN} strokeWidth={2.6} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.35, duration: 0.45 }} />
+        <Lbl x={actualLbl.x} y={actualLbl.y} size={12} fill={CYAN}>{L.actualPath}</Lbl>
         {/* the error wedge between them */}
-        <path
-          d={`M 200 400 C ${320 - inset * 1.4} ${340 + inset * 2.6} ${480 - inset * 0.8} ${300 + inset * 1.8} 660 286 L 660 286 C 480 300 320 340 200 400 Z`}
-          fill={DANGER} opacity={err * 0.16}
-        />
-        {/* the rover riding the actual path */}
-        <g transform={`translate(${rover[0]} ${rover[1]})`}>
-          <RoverGlyph />
-        </g>
+        <polygon points={wedge} fill={DANGER} opacity={err * 0.16} />
+        {/* the rover riding the actual path (metre pose + tangent heading) */}
+        <MobileRobotGlyph pose={roverPose} view={V} />
       </motion.g>
 
       {/* the error bar — shrinks with stepT */}
@@ -271,7 +291,7 @@ function StepClosed({ labels: L, stepT }: { labels: RbSeeThinkActLabels; stepT: 
         <rect x={740} y={240} width={170} height={180} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
         <Lbl x={825} y={268} size={12} fill="var(--ink-2)">{L.errorBar}</Lbl>
         <rect x={766} y={286} width={120} height={16} rx={8} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.2} />
-        <rect x={768} y={288} width={Math.max(8, (barW / 200) * 116)} height={12} rx={6} fill={err > 0.4 ? DANGER : GREEN} />
+        <rect x={768} y={288} width={Math.max(8, ((40 + err * 160) / 200) * 116)} height={12} rx={6} fill={err > 0.4 ? DANGER : GREEN} />
         <Lbl x={825} y={332} size={17} weight={800} anchor="middle" fill={err > 0.4 ? DANGER : GREEN}>{`${(err * 100).toFixed(0)}%`}</Lbl>
         <Chip x={825} y={372} label={L.correction} color={CYAN} fontSize={12} h={24} w={110} />
       </motion.g>
@@ -287,8 +307,8 @@ function StepClosed({ labels: L, stepT }: { labels: RbSeeThinkActLabels; stepT: 
 
       {/* landing verdict — the loop closes (stepT-gated) */}
       {err <= 0 ? (
-        <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.25 }} style={{ transformOrigin: "676px 254px" }}>
-          <Check x={676} y={254} size={16} color={GREEN} />
+        <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.25 }} style={{ transformOrigin: `${q2(endS.x + 16)}px ${q2(endS.y - 16)}px` }}>
+          <Check x={q2(endS.x + 16)} y={q2(endS.y - 16)} size={16} color={GREEN} />
         </motion.g>
       ) : null}
     </motion.g>
@@ -336,32 +356,30 @@ function StepBodies({ labels: L }: { labels: RbSeeThinkActLabels }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s5Hint}</Lbl>
 
-      {/* vacuum */}
+      {/* vacuum — the kit robot in its home role */}
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <rect x={110} y={190} width={240} height={270} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        <VacuumGlyph />
+        <MobileRobotGlyph pose={TRIO_POSES.vacuum} view={TRIO_VIEW} />
         <Lbl x={210} y={456} size={12} fill="var(--ink-2)">{L.vacuum}</Lbl>
       </motion.g>
 
-      {/* rover (D1e) */}
+      {/* rover (D1e) — the kit robot */}
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, ...EASE }}>
         <rect x={370} y={190} width={240} height={270} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        <g transform="translate(490 384) scale(2.1)">
-          <RoverGlyph />
-        </g>
+        <MobileRobotGlyph pose={TRIO_POSES.rover} view={TRIO_VIEW} />
         <Lbl x={490} y={456} size={12} fill="var(--ink-2)">{L.rover}</Lbl>
       </motion.g>
 
-      {/* cobot */}
+      {/* cobot — the rb-kit arm (CobotGlyph retired, D13) */}
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85, ...EASE }}>
         <rect x={630} y={190} width={240} height={270} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        <CobotGlyph />
+        <ArmGlyph q={ARM_Q} links={ARM_LINKS} view={ARM_VIEW} />
         <Lbl x={750} y={456} size={12} fill="var(--ink-2)">{L.cobot}</Lbl>
       </motion.g>
 
       {/* BEAT — the same loop sweeps through all three bodies */}
       <motion.g
-        initial={{ opacity: 0, x: 130, y: 322 }}
+        initial={{ opacity: 0, x: 130, y: 358 }}
         animate={{ opacity: [0, 1, 1, 0], x: [130, 230, 230, 460, 460, 720, 720] }}
         transition={{
           delay: 1.15, duration: 2.1, times: [0, 0.16, 0.3, 0.48, 0.62, 0.8, 1], ease: "linear",

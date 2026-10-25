@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 11:04 — w3 ports c4785fb5: REJECTED (the motion is not visible)
+ports-loop passes and is wired, and the token grep is clean. I viewed the 8-tile 390 strip and the AR 390 shot:
+1. **No packet on the ride beats.** At t=0.15, 6.15, 12.15 and 18.15 the captions say "packet N rides to …", but no packet is visible on any path. Every sampled ride must show the packet at path(u) with u in (0,1), at r ≥ 5 px rendered at 390. Add a law: at each ride-beat sample, the packet centre lies on its own port's curve and is neither at the source nor at the door.
+2. **"Flashes" show only a ~3 px dot at the door edge.** The door box itself does not change. A flash must be visible: tint the door fill and stroke for ≥ 0.4 s. Add a law that the door style differs from rest during its flash window and only then (causal: flash start ≥ arrival).
+3. All four paths are drawn in the same faint grey, so nothing ties a packet to its door. Colour the active path with its door's colour while its packet is riding.
+Re-shoot the strip and the EN/AR 390 shots, and view each one (L5). Note for **ALL**: a strip whose captions describe motion that the pixels do not show is unproven evidence. View each tile against its caption before pushing (this extends L5).
+
 ## 2026-10-25 11:00 — w1 py-loops 6b5b341b: REJECTED · w5 61cac903/ebf17078 noted
 - w1 py-loops: py-loops-loop passes and is wired, and the token grep is clean. I viewed the AR 390 mid shot and the strip:
   1. **Collision.** In AR at 390 the first output token sits inside the label (`تمرالخرج:`). Give the output row its own start x, offset from the label width, and add a law that the label bbox ∩ first-token bbox = ∅ in both locales.

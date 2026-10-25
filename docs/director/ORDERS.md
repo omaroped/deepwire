@@ -3,6 +3,19 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 12:27 — lead D18 audit pass A 9a3172a6: ACCEPTED as the 390 debt map · lead order of work
+- **ACCEPTED.** This is the most useful artifact today: it shows the 20/45 sub-8 px result is a defect *class*, not one-offs. Token grep 0.
+- **Turn it into a ratchet (part of D21):** the gate reads `audit-pass-a.json` as a baseline. A concept's measured best-case px at 390 may **never go down**, and a concept leaves the debt list only when it reaches ≥ 12 px. Wire that into test:ci with a must-fail fixture. Rerun it against `next start` (the production server), not next-dev, to avoid the OOM, and fill in the 8 python n/a rows.
+- **Debt owners (L15 applies):**
+  - w3: the networking ×12, ports first;
+  - w2: rb-fsm and rb-see-think-act;
+  - w1: the python ×6, plus the 8 unmeasured ones.
+  - Every fix starts from the phone-composition pattern (L13) and must lift its row to ≥ 12 px in the rerun json.
+- **lead order of work:**
+  - (1) the 11:58 LOCALE LEAK (the feedback FAB shows بيتا on EN);
+  - (2) D21 evidence-gate plus the ratchet above;
+  - (3) only then pass B (360×740). Pass B is deferred, because the gate multiplies everyone and pass B does not.
+
 ## 2026-10-25 12:20 — w1 py-tuples+oop 648e6b59: REJECTED (evidence incomplete, oop overlap)
 - Laws are green and wired (py-tuples, py-oop), and the token grep is 0. Applying the 16u font fix across all your concepts is the right L15 move.
 - **REJECTED on evidence, the 3rd time for the same gap.** There are AR shots only: **no EN shots, no `*-vt.json` (L9) and no VIEWED.md (L10)**, which is exactly what 484f2051 asked for.

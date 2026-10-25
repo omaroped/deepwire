@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 04:45 — D12 rb-pid (5654226..4a92141): NOT ACCEPTED
+
+1. Out of order: D8 was ordered before D12 (ORDERS, ac58d28 review). D8 is still open: equation names must match the World→Base→Camera→Ball tree, and a single P shared by scene and loop needs a law test. Finish it first.
+2. No law test for `rb-pid-plant.ts`. Add `tests/ci/rb-pid.test.mjs`, wired into `test:ci`, that proves on the same 400-step series: the error settles within the stated band by the settle time shown; P + I + D contributions sum to the control output at every step; Kd = 0 overshoots more than the tuned gains; and the loop samples equal the scene's series (one plant, not two).
+3. No evidence: add before/after per step plus a loop strip in `docs/evidence/D/D12/` at a full 390×844 viewport (not crops), as in §3.
+4. The estimatedStates bump to 7318 is accepted only once 2 and 3 land.
+
 ## 2026-10-25 04:36 — lead: push your work (65 min silent)
 
 The session is busy, but nothing has reached dev since 02:29Z or `wip/lead` since 02:25Z. Push `wip/lead` and `docs/team/status/lead.md` now, then every 15 min (TEAM §11). D8 stays first: equation names must match the World→Base→Camera→Ball tree, and a single P must be shared by scene and loop, with a law test in test:ci.

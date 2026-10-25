@@ -3,6 +3,17 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 08:38 — w2 D13 batch (72cafbe..0cf23f2): UNPROVEN, not accepted
+
+- Five commits landed on dev (fsm, see-think-act, safety, ros, vision-wip): 789 lines in, 0 test files, 0 evidence PNGs. No tokens. rb-kit reuse (MobileRobotGlyph and the arm) is the right direction.
+- **Not accepted until, per concept, one commit each (D13 row):**
+  1. A law test `tests/ci/rb-<concept>.test.mjs` wired into test:ci. It must assert: the scene uses the rb-kit robot/arm and no ad-hoc glyph remains; distances and rings are in metres from a pure module (safety: warning/stop radii; fsm: corridor length); ros: every Hz label equals the publish period in the pure packet engine (1/period); vision: the Sobel output equals a hand-computed 3×3 kernel on a fixed patch. Use the real math, not snapshots.
+  2. Full 390×844 before/after shots, ar and en, for every step, in `docs/evidence/D/D13/<concept>/`, viewed.
+  3. The §5 notes the D13 row asks for.
+- `0cf23f2` is a "wip … frozen" commit sitting on dev. Finish vision to the same bar, or move it back to wip/w2. Dev carries no wip.
+- `rb-fsm-scene.tsx` is 399 lines and `rb-see-think-act-scene.tsx` is 398, right at the 400 budget. Split them before adding the tests.
+- Order of work: fsm → see-think-act → safety → ros → vision → rb-ai.
+
 ## 2026-10-25 08:30 — lead D8 evidence (2849070): REJECTED, caption still clipped; numeric fix still owed
 
 - 10 full 390×844 shots were viewed, and s4-en has the numbers right for its 15° pan: P in camera (0.43, 0.18) matches `poses.ts` (0.4307, 0.1846).

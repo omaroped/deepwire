@@ -503,7 +503,7 @@ Run `bun scripts/quiz-census.mjs` and write the before/after counts in REPORTS.m
 | D9 | **rb-planning** (A\*) | same | OPEN |
 | D10 | **rb-sensors** | same | OPEN |
 | D11 | **rb-actuators** | same | OPEN |
-| D12 | **rb-pid** (real plant sim + sliders) | same | DONE |
+| D12 | **rb-pid** (real plant sim + sliders) | same | REOPENED |
 | D13 | rb-fsm, rb-ros, rb-see-think-act, rb-ai, rb-vision, rb-safety — robot/arm swap + §5 notes, one commit each | same, per concept | OPEN |
 | D14 | **Loop standard sweep** §6 over every remaining loop (networking + Python), worst-first by your own judgement; list the order in REPORTS.md first | one strip per loop | OPEN |
 | D15 | **Python code panel + variables table** (§8) built once, adopted in `py-loops` first, then all 15 Python concepts (one commit each) | per-concept PNGs with code line highlighted | OPEN |

@@ -440,7 +440,7 @@
       "titleEn": "Variables",
       "minutes": 5,
       "difficulty": 1,
-      "loopPeriodSec": 10
+      "loopPeriodSec": 24
     },
     {
       "id": "py-types",

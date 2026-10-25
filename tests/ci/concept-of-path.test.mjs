@@ -176,8 +176,14 @@ ok("state estimate equals the canonical state math for the full catalog", () => 
   // into test:ci) raised 8246 → 9798 (+1552 = the eight full-cycle
   // guided states at 24 s))
   // w3 firewall moved to the 24 s standard (director 1cd4ac7 regenerated
-  // the concept-manifest) raised 9798 → 9990 (+192, one 24 s loop)
-  assert(r.estimatedStates === 10086, `estimatedStates=${r.estimatedStates}`);
+  // the concept-manifest) raised 9798 → 9990 (+192, one 24 s loop))
+  // D14-py: py-libraries rebuilt on the need→import→call→answer cycle
+  // (its period was already 24 s — the manifest reconciled, no bump)
+  // D14-py: py-variables rebuilt on the §6 24 s standard (bind→rebind
+  // lifecycle with its pure variables-clock module + law test wired
+  // into test:ci) raised 10086 → 10198 (+112 = 2 langs × 56 ticks,
+  // 10 s → 24 s))
+  assert(r.estimatedStates === 10198, `estimatedStates=${r.estimatedStates}`);
 });
 
 /* ---------- 5. first-match-wins determinism ---------- */

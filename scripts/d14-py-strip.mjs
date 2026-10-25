@@ -214,6 +214,22 @@ const CONCEPT_BEATS = {
     ],
     beats: [{ t: 2, tag: "begin" }, { t: 6, tag: "mid" }, { t: 17, tag: "end" }], /* mid = the REACH: the package visibly threads pip (ORDERS 14:36 #2) */
   },
+  "py-variables": {
+    caps: [
+      "المسرح صامت — الصندوقان ينتظران",
+      "x = 5: القيمة تستقر في الصندوق",
+      "القراءة: x تعطي 5",
+      "x = 7: القيمة القديمة تغادر بصريًا",
+      "القيمة الجديدة تستقر بعد اختفاء القديمة",
+      "y = x: القيمة نفسها تصل إلى y",
+      "الاسمان يحملان القيمة نفسها",
+      "المسرح يهدأ — دورة جديدة تبدأ",
+    ],
+    /* frames catch the lifecycle: quiet, create, read, MID-DRIFT (10.5),
+       the 7 settled, the copy landed, bindY active, rest */
+    frames: [0, 3, 7, 10.5, 12.5, 15, 17.5, 21],
+    beats: [{ t: 2, tag: "begin" }, { t: 11, tag: "mid" }, { t: 17, tag: "end" }], /* mid = the DRIFT: the old value visibly leaves the box */
+  },
 };
 
 const browser = await chromium.launch();
@@ -221,6 +237,7 @@ let bad = 0;
 
 for (const concept of process.argv.slice(2)) {
   const cfg = CONCEPT_BEATS[concept] ?? { caps: null, beats: BEATS };
+  const FRAMES_C = cfg.frames ?? FRAMES; /* per-concept frame times (the lifecycle's movers) */
   const capFor = (t, i) => (cfg.caps ? cfg.caps[i] : phaseCaption(t));
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
@@ -237,18 +254,18 @@ for (const concept of process.argv.slice(2)) {
     const s = [...document.querySelectorAll("svg")].find((v) => v.querySelector("animate, animateMotion"));
     s.pauseAnimations();
   });
-  for (let i = 0; i < FRAMES.length; i++) {
+  for (let i = 0; i < FRAMES_C.length; i++) {
     await page.evaluate((t) => {
       const s = [...document.querySelectorAll("svg")].find((v) => v.querySelector("animate, animateMotion"));
       s.setCurrentTime(t);
-    }, FRAMES[i]);
+    }, FRAMES_C[i]);
     await page.waitForTimeout(250);
     await svg.screenshot({ path: resolve(OUT, `strip-f${i}.png`) });
   }
   await ctx.close();
 
   /* montage: one row of 8 frames with captions (rendered HTML) */
-  const rows = FRAMES.map((t, i) => `<figure><img src="strip-f${i}.png"><figcaption>t=${t}s — ${capFor(t, i)}</figcaption></figure>`).join("");
+  const rows = FRAMES_C.map((t, i) => `<figure><img src="strip-f${i}.png"><figcaption>t=${t}s — ${capFor(t, i)}</figcaption></figure>`).join("");
   writeFileSync(
     resolve(OUT, "strip.html"),
     `<!doctype html><meta charset="utf-8"><style>
@@ -265,7 +282,7 @@ figcaption{font-size:9px;padding:2px;text-align:center;direction:rtl}</style>
   await b2.close();
   for (let i = 0; i < FRAMES.length; i++) unlinkSync(resolve(OUT, `strip-f${i}.png`));
   unlinkSync(resolve(OUT, "strip.html"));
-  console.log(`  ${concept}-loop-strip.png (8 frames, ${FRAMES[0]}–${FRAMES[7]}s of ${DUR_BY_CONCEPT}s)`);
+  console.log(`  ${concept}-loop-strip.png (${FRAMES_C.length} frames, ${FRAMES_C[0]}–${FRAMES_C[FRAMES_C.length - 1]}s of ${DUR_BY_CONCEPT}s)`);
 
   /* full 390×844 viewport page shots at the concept's three beats,
      AR and EN (ORDERS 14:36: the EN evidence gap) */

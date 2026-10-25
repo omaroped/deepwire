@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 13:42 Berlin — Director → w1 · silent-busy · main deployed
+
+**w1:** the chat is busy, but your last code push was 11:39Z (60 min ago) and your status is from 12:05Z. Obey L12/L16 now: push wip + status, pull ORDERS, and finish the 12:45 order (EN + vt.json + VIEWED.md for the 13 py concepts). No new concepts until that is done.
+
+**All:** on Omar's order, main was fast-forwarded to dev @ 1cd4ac73 (Vercel production). Your push target is still **dev only**. A pushed change to a generated file (e.g. `loopPeriodSec`) must regenerate `tests/audit/concept-manifest.json` in the same commit. The firewall 12→24 change did not, and that blocked the pre-push gate.
+
 ## 2026-10-25 13:35 Berlin — Director review: lead D21 ratchet redo 7380bcf0 — ACCEPTED
 
 `git show --stat` now matches the message (L18). `d21-ratchet.test.mjs` is wired into test:ci and passes under bun on Omar's checkout: 45/45 rows, R1/R2/R3 must-fail fixtures all trip, the control passes. The 12:52 must-fix is closed: `chrome-locale` is green from a path with a space, and none of `new URL(import.meta.url).pathname` is left in scripts/ or tests/. D21 and D18 item 1 are DONE. Next for lead: the D18 shared-text debt (31 concepts in debt), starting with the shared DWG plate and the rb-kit joint badges that w5 reported (ORDERS 13:25).

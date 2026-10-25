@@ -45,6 +45,15 @@ export const REGISTRY_ABS = new Map(
 
 export const ANIM_IN_BODY = /<animate[\s>]|<animateTransform[\s>]|<animateMotion[\s>]|<set[\s>]|motion\.[a-z]/;
 
+/* per-component body redirects (W6-P6.1 splits): a registered component
+   whose BODY moved to a sibling barrel module. Key "module/Component",
+   value = the file that now holds the real body. The registration itself
+   stays under the module id scenes import from, so the capability
+   detector keeps seeing every usage. (D8 lead — GlowNode split.) */
+export const REGISTRY_BODY_REDIRECT = {
+  "animations/ambient/shared/GlowNode": "src/components/animations/ambient/shared-glow.tsx",
+};
+
 /* self-check: split each shared file on export boundaries and compare
    against the registry — instrument truth, never baselined */
 export function checkRegistry() {
@@ -55,13 +64,24 @@ export function checkRegistry() {
     registryErrors.push(`registry: shared file missing: ${rel}`);
     continue;
   }
-  const src = fs.readFileSync(abs, "utf8");
-  const segments = src.split(/^export /m).slice(1);
+  const filesToScan = [rel];
+  for (const [rk, rv] of Object.entries(REGISTRY_BODY_REDIRECT)) {
+    if (rk.startsWith(`${key}/`)) filesToScan.push(rv);
+  }
   const animating = new Set();
-  for (const seg of segments) {
-    const m = seg.match(/^(?:async )?function ([A-Za-z0-9_]+)/);
-    if (!m) continue;
-    if (ANIM_IN_BODY.test(seg)) animating.add(m[1]);
+  for (const relFile of filesToScan) {
+    const absFile = path.join(REPO, relFile);
+    if (!fs.existsSync(absFile)) {
+      registryErrors.push(`registry: shared file missing: ${relFile}`);
+      continue;
+    }
+    const src = fs.readFileSync(absFile, "utf8");
+    const segments = src.split(/^export /m).slice(1);
+    for (const seg of segments) {
+      const m = seg.match(/^(?:async )?function ([A-Za-z0-9_]+)/);
+      if (!m) continue;
+      if (ANIM_IN_BODY.test(seg)) animating.add(m[1]);
+    }
   }
   for (const [name, mode] of Object.entries(REGISTRY[key] ?? {})) {
     const has = animating.has(name);

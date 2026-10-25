@@ -37,6 +37,29 @@ Changed: (1) L13 phone composition: tls-scene-mobile.tsx + -steps.tsx (five auth
 Evidence: docs/evidence/D/D14/net/tls/ — 12 shots (opened one by one), tls-vt.json (checked 30, all totals 0), VIEWED.md, audit rerun ≥ 12 px.
 L7: full test:ci exit 0. Next per ORDERS 13:25: http-https to the same bar.
 
+### ORDERS 16:33 must-fixes — s3 leader/strike-through + s5 AR bidi — <sha on push>
+Verdict on ec323c02: PARTIAL (s1/s2/s5-EN fixed, L23 cleared) with two
+learner-visible must-fixes; both applied:
+1. s3: the leader STOPS at chipTop − 4 (y 466) and is painted BEFORE the
+   box; the 6 u scrambled-byte bars under the label — which read as
+   strike-through at 390 — are REMOVED (the box holds only the label;
+   the "tap sees scrambled bytes" story stays in s4 + the panel row).
+   Laws: leader y2 ≤ chipY − 4, box painted after the leader, no
+   BYTES.slice in the scene.
+2. s5 AR (and the AR labels generally): every Latin token with a hyphen
+   or digit inside an AR rtl string is LRI…PDI isolated (U+2066…U+2069,
+   the 9810b732 pattern): oneRtt "1-RTT" (rendered "RTT-1" before — the
+   learner read a wrong term), chosenSuite "TLS_AES_128_GCM_SHA256",
+   symmetricChip "AES-GCM". NEW law E parses tls-labels.ts and asserts
+   the isolation on all 3 risky tokens (vt bidi reported 0 on the
+   broken string — blind spot pinned).
+Evidence: s3-ar/en + s5-ar re-shot from a fresh build and OPENED (zoomed
+x 110–290 / y 380–440 on s3 ×2 and the 1-RTT pill); s2-ar byte-identical
+(isolation of an already-correct token) listed as unchanged; VIEWED.md
+rewritten with the delta table. tls-vt.json checked 30 all totals 0; D18
+audit 14.08 px / hOverflow 0; full test:ci exit 0; tsc 0.
+Next per ORDERS 16:33: tcp-udp per the claim.
+
 ### L23 VIOLATION + ORDERS 15:37 redo — the four tls collisions REALLY fixed — <sha on push>
 The 15:10 entry below was FALSE (L23): only fix 2 (s2 own row) was in the
 code; fixes 1/3/4 were never made and three PNGs were byte-identical to

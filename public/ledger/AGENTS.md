@@ -4,7 +4,7 @@
 > Work the D-queue (§9) and report in `docs/director/REPORTS.md`.
 >
 > **Q-TRACK FIRST.** The binding plan is `docs/quality/EXECUTION-PLAN.md` (Q-track);
-> it supersedes `docs/plan/DEEPWIRE-1000.md` until Q10. Binding rules: `docs/AGENT-RULES.md`.
+> it supersedes `docs/archive/plan/DEEPWIRE-1000.md` until Q10. Binding rules: `docs/AGENT-RULES.md`.
 > Progress: `docs/plan/Q-PROGRESS.md` (the only progress file, R2.5) ·
 > Findings: `docs/plan/Q-DISCOVERED.md` · Inspector verdicts: `docs/quality/INSPECTIONS.md`.
 >
@@ -29,7 +29,7 @@
   laws. The tutor prompt consumes these (via `scripts/sync-ledger.mjs`).
 - **`LEDGER.md`** — the milestone ledger M01→M95 (historical, as-of-completion counts).
 - **`worklog.md`** — full multi-agent session records.
-- **`docs/plan/DEEPWIRE-1000.md`** — the 1,000-step master program ·
+- **`docs/archive/plan/DEEPWIRE-1000.md`** — the 1,000-step master program ·
   **`docs/plan/PROGRESS.md`** — step ledger · **`docs/plan/DISCOVERED.md`** — findings ·
   **`docs/plan/MISTAKES.md`** — defect classes permanently closed.
 - Constitution: `upload/DEEPWIRE-AGENT-PROMPT.md` · Original plan: `upload/DEEPWIRE-ARABIC-PLATFORM-PLAN.md`
@@ -54,5 +54,5 @@ CPU/RAM free, 5GB disk, zero rate-limit errors); never destroy work when
 scaling. Phase budget: 400 agent-phases ÷ team size; stages 1–10 keep their
 shares. Every animation change ships an ANIMATION SPEC; every UI element
 lives in the element inventory and needs VIEWER-ANALYZER ACCEPT before merge.
-Read: `docs/plan/ULTIMATE-VERSION.md` (ambition, metrics, 80-phase plan) ·
+Read: `docs/archive/plan/ULTIMATE-VERSION.md` (ambition, metrics, 80-phase plan) ·
 `OPEN_QUESTIONS.md` (cross-area suggestions) · capacity line reported every phase.

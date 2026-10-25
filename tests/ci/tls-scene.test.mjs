@@ -54,9 +54,12 @@ const LBL = readFileSync(
   new URL("../../src/components/animations/networking/tls-labels.ts", import.meta.url),
   "utf8",
 );
+const AR_BLOCK = LBL.slice(LBL.indexOf("ar: {"), LBL.indexOf("en: {"));
+const EN_BLOCK = LBL.slice(LBL.indexOf("en: {"));
 const labelOf = (lang, key) => {
-  const m = LBL.match(new RegExp(`^    ${key}: "([^"]+)",`, "m"));
-  return m ? m[1] : "";
+  const m = (lang === "ar" ? AR_BLOCK : EN_BLOCK).match(new RegExp(`^    ${key}: "((?:[^"\\\\]|\\\\.)*)",`, "m"));
+  /* unescape \uXXXX so width estimates measure the rendered string */
+  return m ? m[1].replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCodePoint(parseInt(h, 16))) : "";
 };
 const estW = (s, size) =>
   [...s].reduce((u, ch) => u + (ch === " " ? 0.3 : /[\u0600-\u06FF]/.test(ch) ? 0.52 : 0.58), 0) * size;
@@ -92,20 +95,25 @@ const estW = (s, size) =>
 }
 
 /* Law C (s3): the tap sits BELOW the wire row with its own dashed
-   leader reaching it through the 450–510 chip gap — never on top of
-   what crosses. */
+   leader that STOPS at chipTop − 4 and is painted BEFORE the box —
+   never through the label (ORDERS 16:33 must-fix 1; the 6 u byte bars
+   that read as strike-through are banned too). */
 {
   const chips = [...STEPS.matchAll(/Chip x=\{(300|660)\} y=\{(\d+)\} label="[^"]*" [^\n]*h=\{66\}/g)];
   const tapY = Number(/<rect x=\{384\} y=\{(\d+)\} width=\{192\} height=\{62\}/.exec(STEPS)?.[1]);
-  const leader = /<line x1=\{480\} y1=\{468\} x2=\{480\} y2=\{(\d+)\}/.exec(STEPS);
+  const leader = /<line x1=\{480\} y1=\{(\d+)\} x2=\{480\} y2=\{(\d+)\}/.exec(STEPS);
   ok("s3: both key chips, the tap box and its leader are authored", chips.length === 2 && Number.isFinite(tapY) && !!leader);
   if (chips.length === 2 && Number.isFinite(tapY) && leader) {
     const chipY = Number(chips[0][2]);
+    const [leaderTop, leaderEnd] = [Number(leader[1]), Number(leader[2])];
     ok(`s3: the tap is below the chip row (${tapY} ≥ ${chipY + 33 + 12})`, tapY >= chipY + 33 + 12);
-    ok(`s3: the leader reaches the wire (${Number(leader[1])} ≤ ${chipY + 3})`, Number(leader[1]) <= chipY + 3);
+    ok(`s3: the leader reaches the wire (${leaderEnd} ≤ ${chipY + 3})`, leaderEnd <= chipY + 3);
+    ok(`s3: the leader stops at chipTop − 4 (${leaderTop} ≤ ${tapY - 4})`, leaderTop <= tapY - 4);
+    ok("s3: the box is painted after the leader", STEPS.indexOf("x1={480} y1={466}") < STEPS.indexOf('<rect x={384} y={470}'));
     ok("s3: the leader runs through the chip gap (450 < 480 < 510)", chips.every((c) => Number(c[1]) !== 480));
   }
   ok("s3: the old on-the-chips tap is gone", !/rect x=\{380\} y=\{452\}/.test(STEPS));
+  ok("s3: no byte bars inside the tap box (the 16:33 strike-through)", !STEPS.includes("BYTES.slice"));
 }
 
 /* Law D (s5): the Finished/seal/1-RTT pills are sized from their text
@@ -131,6 +139,30 @@ const estW = (s, size) =>
   ok("s5: the server connector ends at the pill edge (688 − 680 ∈ [4, 24])", tip1 - (480 + 200) >= 4 && tip1 - (480 + 200) <= 24);
   ok("s5: the client connector ends at the pill edge (280 − 272 ∈ [4, 24])", 480 - 200 - tip2 >= 4 && 480 - 200 - tip2 <= 24);
   ok("s5: no connector rides through a pill", !/line x1=\{790\} y1=\{236\}/.test(STEPS) && !/line x1=\{170\} y1=\{296\}/.test(STEPS));
+}
+
+/* Law E (bidi, ORDERS 16:33 must-fix 2): every Latin token with a
+   hyphen or digit inside an AR rtl string is isolated LRI…PDI
+   (U+2066…U+2069) so «1-RTT» can never render as "RTT-1". vt bidi
+   reported 0 on the broken string — this is the blind-spot law. */
+{
+  const arBlock = LBL.slice(LBL.indexOf("ar: {"), LBL.indexOf("en: {"));
+  const unesc = (raw) => raw.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCodePoint(parseInt(h, 16)));
+  const checked = [];
+  const bare = [];
+  for (const m of arBlock.matchAll(/^    (\w+): "((?:[^"\\]|\\.)*)",?\s*$/gm)) {
+    const s = unesc(m[2]);
+    if (!/[\u0600-\u06FF]/.test(s)) continue; /* only rtl runs */
+    for (const t of s.matchAll(/[A-Za-z0-9_-]+/g)) {
+      const tok = t[0];
+      if (!/-/.test(tok) && !(/\d/.test(tok) && /[A-Za-z]/.test(tok))) continue;
+      checked.push(`${m[1]}:${tok}`);
+      const i = t.index, n = tok.length;
+      if (s[i - 1] !== "\u2066" || s[i + n] !== "\u2069") bare.push(`${m[1]}:${tok}`);
+    }
+  }
+  ok(`law E: ${checked.length} risky Latin tokens in the AR rtl strings (≥ 3)`, checked.length >= 3);
+  ok(`law E: every risky token is LRI…PDI isolated${bare.length ? ` — bare: ${bare.join(", ")}` : ""}`, bare.length === 0);
 }
 
 /* L14 hygiene: no placeholder strings, no Arabic literals */

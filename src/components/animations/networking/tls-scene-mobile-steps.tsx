@@ -155,18 +155,15 @@ export function MStepKeys({ labels: L }: { labels: TlsLabels }) {
         <line x1={140} y1={416} x2={820} y2={416} stroke="var(--ink-3)" strokeWidth={2.6} />
         <Chip x={300} y={416} label="A = g^a" color={CYAN} fontSize={40} h={66} w={300} />
         <Chip x={660} y={416} label="B = g^b" color={GREEN} fontSize={40} h={66} w={300} />
-        {/* ORDERS 15:10 fix 3 (redo 15:37): the tap sits BELOW the wire
-            with its own dashed leader up to it (through the 450–510 gap,
-            covering nothing) — the scrambled bytes it sees are a strip
-            under its label */}
-        <line x1={480} y1={468} x2={480} y2={419} stroke={DANGER} strokeWidth={2.4} strokeDasharray="5 5" />
+        {/* ORDERS 16:33 must-fix 1: the leader STOPS at chipTop − 4
+            (466) and is painted BEFORE the box — no dash ever touches
+            the label. The tap's scrambled-bytes strip is gone: at 390
+            the 6 u bars read as strike-through under the glyphs. */}
+        <line x1={480} y1={466} x2={480} y2={419} stroke={DANGER} strokeWidth={2.4} strokeDasharray="5 5" />
         <rect x={384} y={470} width={192} height={62} rx={12} fill="var(--card)" stroke={DANGER} strokeWidth={2.4} />
         <Lbl x={480} y={501} size={40} fill={DANGER} weight={700}>
           {L.tapLabel}
         </Lbl>
-        {BYTES.slice(0, 3).map(([bx, , bw], i) => (
-          <rect key={i} x={402 + bx} y={514} width={bw * 0.55} height={6} rx={2} fill={i % 2 ? "var(--ink-3)" : DANGER} opacity={0.5} />
-        ))}
       </MStage>
       <MPanel>
         <MHint text={L.keysHint} />

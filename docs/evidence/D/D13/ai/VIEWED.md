@@ -27,3 +27,5 @@ rb-ai-s5-ar-390-full.png — the timeline unchanged — matches caption: yes
 rb-ai-s5-en-390-full.png — the timeline unchanged — matches caption: yes
 
 L9 gate: rb-ai-vt.json re-run with ALL checks (clip,overlap,occlusion,chrome,textsize,bidi) over --vp 390,360,1440 --lang ar,en --steps 1,2,3,4,5 → checked 30. clip 0 · overlap 0 · occlusion 0 · chrome 0; textsize 196 findings = the pre-existing sub-12 rendered class (hints/notes/chips at 390/360 + the shared DWG plate + the rb-kit joint badges) — the D18 pass-A debt class; bidi 16 = the rb-kit arm badges' Arabic-Indic digits (١/٢, jetbrainsMono, ltr) on the arm-bearing steps — rb-kit is shared, reported to the director.
+
+Refresh on the rebased dev (077f4d1: the lead's FAB leak fix 3c3cb3f + w3 ports in frame) — all 10 re-shot and re-opened: s2 counter 3 == the three crossed attempts, s3 filled grid + legend, s4 cup at the tip; the EN FAB badge now reads "BETA" (no بيتا). rb-ai-vt.json regenerated: checked 30 + concepts field, totals unchanged (clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 196 + bidi 16 = the pre-existing shared-badge class).

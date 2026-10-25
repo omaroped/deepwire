@@ -27,3 +27,5 @@ rb-vision-s5-ar-390-full.png — see/يقرر/يفعل chain unchanged — match
 rb-vision-s5-en-390-full.png — see/decide/act chain unchanged — matches caption: yes
 
 L9 gate: rb-vision-vt.json re-run with ALL checks (clip,overlap,occlusion,chrome,textsize,bidi) over --vp 390,360,1440 --lang ar,en --steps 1,2,3,4,5 → checked 30. clip 0 · overlap 0 · occlusion 0 · chrome 0 · bidi 0; textsize 382 findings = the pre-existing sub-12 rendered class at 390/360 (the grid's printed pixel/sobel numerals + caption lines — the D18 pass-A debt class; the shared DWG plate included). No placeholder "?" in any pack (L14 law added to rb-vision.test.mjs).
+
+Refresh on the rebased dev (077f4d1: the lead's FAB leak fix 3c3cb3f + w3 ports in frame) — all 10 re-shot and re-opened: unchanged scenes, the EN FAB badge now reads "BETA" (no بيتا), AR keeps بيتا. rb-vision-vt.json regenerated: checked 30 + concepts field, totals unchanged (clip 0 · overlap 0 · occlusion 0 · chrome 0 · bidi 0 · textsize 382 = the pre-existing class).

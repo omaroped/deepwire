@@ -1,5 +1,8 @@
 {
   "checked": 30,
+  "concepts": [
+    "rb-vision"
+  ],
   "vps": [
     390,
     360,

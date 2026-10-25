@@ -45,3 +45,9 @@ export const PY_FUNCTIONS_LOOP_X2 = "\"سارة\"\n        ";
 
 export const PY_FUNCTIONS_LOOP_X3 = "\"أهلًا سارة\"\n        ";
 
+/* (D14-py-a) additive: the machine's name + the real body line —
+   code tokens, language-neutral, same style as the X slices above. */
+export const PY_FUNCTIONS_LOOP_FN = "greet";
+
+export const PY_FUNCTIONS_LOOP_BODY = "return \"أهلًا \" + name";
+

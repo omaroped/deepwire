@@ -40,10 +40,71 @@ function phaseCaption(t) {
   return "الدورة تبدأ من جديد";
 }
 
+/* per-concept strip captions (AR, from each rebuild's beat schedule)
+   and the three full-viewport beats {t, tag} */
+const STRIP_S = [0, 3, 6, 9, 12, 15, 18, 21];
+const CONCEPT_BEATS = {
+  "py-loops": { caps: null, beats: [{ t: 1, tag: "begin" }, { t: 12, tag: "mid" }, { t: 22, tag: "end" }] },
+  "py-functions": {
+    caps: [
+      "النداء جاهز: الوسيطة «سارة» تنتظر",
+      "الوسيطة تغطس إلى داخل الآلة",
+      "الربط: name تأخذ قيمتها في الإطار",
+      "سطر return يظهر ويبدأ التركيب",
+      "return يطلق القيمة من الفتحة",
+      "النتيجة «أهلًا سارة» تهبط عند النداء",
+      "قيمة النداء ظاهرة والآلة تسكن",
+      "النتيجة ذابت: الآلة تنتظر النداء التالي",
+    ],
+    beats: [{ t: 1, tag: "begin" }, { t: 12, tag: "mid" }, { t: 22, tag: "end" }],
+  },
+  "py-tuples": {
+    caps: [
+      "البداية: القيم منفصلة والأقواس مفتوحة",
+      "التعبئة: القيم تتوارد إلى الصف",
+      "مجمّد: الأقواس أُغلقت والقفل أشتعل",
+      "التفريغ: الصف يفتح قيمه على الأسماء",
+      "الاسم الثاني y يستقبل قيمته",
+      "الاسم الثالث z يستقبل قيمته",
+      "نهاية الدورة: القيم تترك الأسماء",
+      "الراحة: القيم عادت منفصلة كأول إطار",
+    ],
+    beats: [{ t: 1, tag: "begin" }, { t: 6, tag: "mid" }, { t: 22, tag: "end" }],
+  },
+  "py-dicts": {
+    caps: [
+      "البداية: القاموس كامل، كل مفتاح مع قيمته",
+      "طلب المفتاح «المدينة» عند بوابة المقارنة",
+      "الزوج الأول يُقارن: الاسم ≠ المدينة",
+      "لا تطابق عند الزوج الأول — ينتقل المسح",
+      "تطابق! المسح يتوقف عند الزوج المطابق",
+      "القيمة تعود إلى بوابة المقارنة",
+      "القراءة تثبت: المدينة → الرياض",
+      "النهاية: الخزانة عادت كاملة — حلقة مغلقة",
+    ],
+    beats: [{ t: 1, tag: "begin" }, { t: 11, tag: "mid" }, { t: 22, tag: "end" }],
+  },
+  "py-oop": {
+    caps: [
+      "لحظة الولادة: الكائن يظهر من الصنف",
+      "الكائن يتدحرج حاملًا اسمه وبطاريته",
+      "النداء يُكتب: r1.speak()",
+      "المكبس يهبط ليصل النداء إلى الكائن",
+      "شرارة النداء: الجسم يقرأ self فينطق",
+      "انتهى الجسم: الأثر يُختم في الكائن",
+      "البطارية صارت 90: حالة الكائن تغيّرت",
+      "الكائن المتغيّر يرتاح ثم تُعاد الدورة",
+    ],
+    beats: [{ t: 3, tag: "begin" }, { t: 12, tag: "mid" }, { t: 21, tag: "end" }],
+  },
+};
+
 const browser = await chromium.launch();
 let bad = 0;
 
 for (const concept of process.argv.slice(2)) {
+  const cfg = CONCEPT_BEATS[concept] ?? { caps: null, beats: BEATS };
+  const capFor = (t, i) => (cfg.caps ? cfg.caps[i] : phaseCaption(t));
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   await page.goto(`${BASE}/ar/python/${concept}?mode=loop`, { waitUntil: "networkidle" });
@@ -70,7 +131,7 @@ for (const concept of process.argv.slice(2)) {
   await ctx.close();
 
   /* montage: one row of 8 frames with captions (rendered HTML) */
-  const rows = FRAMES.map((t, i) => `<figure><img src="strip-f${i}.png"><figcaption>t=${t}s — ${phaseCaption(t)}</figcaption></figure>`).join("");
+  const rows = FRAMES.map((t, i) => `<figure><img src="strip-f${i}.png"><figcaption>t=${t}s — ${capFor(t, i)}</figcaption></figure>`).join("");
   writeFileSync(
     resolve(OUT, "strip.html"),
     `<!doctype html><meta charset="utf-8"><style>
@@ -89,10 +150,10 @@ figcaption{font-size:9px;padding:2px;text-align:center;direction:rtl}</style>
   unlinkSync(resolve(OUT, "strip.html"));
   console.log(`  ${concept}-loop-strip.png (8 frames, ${FRAMES[0]}–${FRAMES[7]}s of ${DUR_BY_CONCEPT}s)`);
 
-  /* full 390×844 viewport page shots at the three beats */
+  /* full 390×844 viewport page shots at the concept's three beats */
   const ctx3 = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page3 = await ctx3.newPage();
-  for (const { t, tag } of BEATS) {
+  for (const { t, tag } of cfg.beats) {
     await page3.goto(`${BASE}/ar/python/${concept}?mode=loop`, { waitUntil: "networkidle" });
     await page3.waitForTimeout(600);
     const accept3 = page3.locator(".terms-accept");

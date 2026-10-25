@@ -23,6 +23,7 @@ export { RB_AI_LOOP_LABELS } from "./rb-ai-loop-texts";
 import { Amb, ALbl, AChip, Timed, PhaseDot, GlowNode, Ripple } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { RB_AI_LOOP_TEXTS, RB_AI_LOOP_LABELS } from "./rb-ai-loop-texts";
+import { MobileRobotSide, fitView, makeView } from "../../robotics/rb-kit";
 
 const DUR = 12;
 const ACC = "var(--mod-robotics)";
@@ -56,6 +57,15 @@ const TRANSFER = "M 216 128 Q 264 72 310 168";
 const IMG_IN = "M 308 100 Q 352 116 386 146";
 const LANG_IN = "M 358 192 Q 376 176 387 162";
 const MOTION_IN = "M 428 96 Q 424 126 398 146";
+
+/* D13: the Q3 metal robot is the rb-kit side-view robot now, drawn in
+   real metres through ONE fitView-derived view (world: ground y 0, the
+   0.4 m deck 0..0.4, mast to 0.29). Scale + in-box origin come from
+   fitView; the ground line lands on the retired floor y 192 — the
+   band pattern: the world's place on the stage is composition. */
+const ROBOT_BOX = { x: 292, y: 168, w: 48, h: 26 };
+const ROBOT_FIT = fitView({ minX: -0.12, minY: 0, maxX: 0.52, maxY: 0.3 }, ROBOT_BOX.w, ROBOT_BOX.h, 0);
+const ROBOT_VIEW = makeView({ x: ROBOT_BOX.x + ROBOT_FIT.origin.x, y: 192 }, ROBOT_FIT.pxPerM);
 
 export function RbAiLoop({ lang }: AmbientSceneProps) {
   const L = RB_AI_LOOP_TEXTS[lang ?? "ar"];
@@ -137,11 +147,9 @@ export function RbAiLoop({ lang }: AmbientSceneProps) {
           <rect x={144} y={116} width={10} height={8} rx={2} fill={AMBER} opacity={0.5} />
           <rect x={166} y={146} width={10} height={8} rx={2} fill={VIOLET} opacity={0.5} />
           <rect x={184} y={120} width={10} height={8} rx={2} fill={CYAN} opacity={0.5} />
-          {/* real floor + the metal robot */}
+          {/* real floor + the metal robot (rb-kit MobileRobotSide, metre view) */}
           <line x1={272} y1={192} x2={368} y2={192} stroke="var(--ink-3)" strokeWidth={1.4} opacity={0.5} />
-          <rect x={300} y={172} width={26} height={16} rx={5} fill="var(--card)" stroke={ACC} strokeWidth={1.8} />
-          <circle cx={307} cy={190} r={3.5} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.2} />
-          <circle cx={319} cy={190} r={3.5} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.2} />
+          <MobileRobotSide view={ROBOT_VIEW} />
           {/* the dashed transfer arc */}
           <path d={TRANSFER} fill="none" stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="4 5" opacity={0.6} />
         </g>

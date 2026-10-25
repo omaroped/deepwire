@@ -3,7 +3,8 @@
 /* ============================================================
    Rb-ai glyph kit — the scripted arm rep (nested rotate chain),
    pick boxes, reward cookies, the goal flag, the sim grid, the
-   skill spark, the static mini arm and the flowing stream dot.
+   skill spark and the flowing stream dot. Abstract scene props
+   only: every ROBOT draws from ../rb-kit (D13 swap).
    Pure geometry + one deterministic keyframe rep; imported by
    rb-ai-scene.tsx exclusively.
    ============================================================ */
@@ -141,28 +142,6 @@ export function SkillGlyph() {
     <g className="dw-glow-robotics">
       <rect x={-15} y={-15} width={30} height={30} rx={8} fill="var(--card)" stroke="var(--net-violet)" strokeWidth={2} />
       <path d="M 2 -9 L -5 1 L 0 1 L -2 9 L 6 -2 L 1 -2 Z" fill="var(--net-violet)" />
-    </g>
-  );
-}
-
-/* ---------- shared: a static 2-link arm (real side / motion out) ---------- */
-
-export function MiniArm({ x, y, a1, a2, l1, l2, color }: { x: number; y: number; a1: number; a2: number; l1: number; l2: number; color: string }) {
-  const j = { x: x + l1 * Math.cos(rad(a1)), y: y + l1 * Math.sin(rad(a1)) };
-  const aa = rad(a1 + a2);
-  const w = { x: j.x + l2 * Math.cos(aa), y: j.y + l2 * Math.sin(aa) };
-  const px = -Math.sin(aa);
-  const py = Math.cos(aa);
-  return (
-    <g>
-      <rect x={x - 22} y={y - 2} width={44} height={10} rx={3} fill="var(--panel)" stroke={INK3} strokeWidth={1.6} />
-      <line x1={x} y1={y} x2={j.x} y2={j.y} stroke={color} strokeWidth={8} strokeLinecap="round" />
-      <line x1={x} y1={y} x2={j.x} y2={j.y} stroke="var(--card)" strokeWidth={3.5} strokeLinecap="round" />
-      <line x1={j.x} y1={j.y} x2={w.x} y2={w.y} stroke={color} strokeWidth={7} strokeLinecap="round" />
-      <line x1={j.x} y1={j.y} x2={w.x} y2={w.y} stroke="var(--card)" strokeWidth={3} strokeLinecap="round" />
-      <line x1={w.x + px * 7} y1={w.y + py * 7} x2={w.x - px * 7} y2={w.y - py * 7} stroke={INK2} strokeWidth={3.5} strokeLinecap="round" />
-      <circle cx={x} cy={y} r={5.5} fill="var(--card)" stroke={INK2} strokeWidth={2} />
-      <circle cx={j.x} cy={j.y} r={4.5} fill="var(--card)" stroke={INK2} strokeWidth={1.8} />
     </g>
   );
 }

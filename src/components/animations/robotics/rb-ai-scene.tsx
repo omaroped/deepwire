@@ -27,8 +27,9 @@ import type { RbAiLabels } from "./rb-ai-scene-labels";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import {
   arrowHead, clamp01, pathD, pointAt, ScriptArm, PickBox, Cookie,
-  FlagGlyph, SimGrid, SkillGlyph, MiniArm, EyeGlyph, FlowDot,
+  FlagGlyph, SimGrid, SkillGlyph, EyeGlyph, FlowDot,
 } from "./rb-ai-kit";
+import { ArmGlyph, fitView, makeView, q2 } from "./rb-kit";
 
 const ACC = "var(--mod-robotics)";
 const CYAN = "var(--net-cyan)";
@@ -37,6 +38,30 @@ const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 const INK2 = "var(--ink-2)";
+
+/* ---------- D13: the two static arms are rb-kit ArmGlyphs now ----------
+   Real metre poses (relative joint angles, rad, CCW y-up) through ONE
+   fitView-derived view each; the retired MiniArm's hand-placed screen
+   joints are gone. The kit draws its own pedestal + hatched ground, so
+   each view pins the ground line (world y 0) where the composition's
+   floor sits — scale and in-box origin come from fitView only. */
+const ARM_LINKS = [0.3, 0.26];
+/* step 3 METAL: the ground line lands exactly on the retired floor y 376 */
+const METAL_BOX = { x: 610, y: 216, w: 240, h: 160 };
+const METAL_FIT = fitView({ minX: -0.35, minY: 0, maxX: 0.35, maxY: 0.62 }, METAL_BOX.w, METAL_BOX.h, 24);
+const METAL_VIEW = makeView(
+  { x: METAL_BOX.x + METAL_FIT.origin.x, y: METAL_BOX.y + METAL_FIT.origin.y },
+  METAL_FIT.pxPerM,
+);
+const METAL_Q = [q2((68 * Math.PI) / 180), q2((34 * Math.PI) / 180)]; /* the retired waiting pose, world angles */
+/* step 4 motion-out: ground clears the motionCap label below */
+const VLA_BOX = { x: 700, y: 186, w: 180, h: 150 };
+const VLA_FIT = fitView({ minX: -0.35, minY: 0, maxX: 0.35, maxY: 0.6 }, VLA_BOX.w, VLA_BOX.h, 12);
+const VLA_VIEW = makeView(
+  { x: VLA_BOX.x + VLA_FIT.origin.x, y: VLA_BOX.y + VLA_FIT.origin.y },
+  VLA_FIT.pxPerM,
+);
+const VLA_Q = [q2((64 * Math.PI) / 180), q2((38 * Math.PI) / 180)]; /* the retired motion-out pose, world angles */
 
 /* step 1 — four identical reps on one clock; the fourth is dimmed */
 const REP_T = [0.5, 2.0, 3.5, 5.0];
@@ -241,7 +266,7 @@ function StepSim2Real({ labels: L }: { labels: RbAiLabels }) {
         {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
           <line key={i} x1={614 + i * 28} y1={384} x2={624 + i * 28} y2={392} stroke="var(--ink-3)" strokeWidth={1.2} opacity={0.55} />
         ))}
-        <MiniArm x={726} y={368} a1={-68} a2={-34} l1={48} l2={42} color={ACC} />
+        <ArmGlyph q={METAL_Q} links={ARM_LINKS} view={METAL_VIEW} />
       </motion.g>
 
       {/* the dashed transfer arc + the skill spark flying it */}
@@ -307,7 +332,7 @@ function StepVla({ labels: L }: { labels: RbAiLabels }) {
 
       {/* motion stream out (the arm) */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.45 }}>
-        <MiniArm x={775} y={330} a1={-64} a2={-38} l1={52} l2={46} color={GREEN} />
+        <ArmGlyph q={VLA_Q} links={ARM_LINKS} view={VLA_VIEW} />
         <Lbl x={788} y={374} size={12} fill={INK2}>{L.motionCap}</Lbl>
       </motion.g>
 

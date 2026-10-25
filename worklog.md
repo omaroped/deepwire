@@ -1285,3 +1285,18 @@ Work Log:
 - Note for the next motion:contrast run: baseline strings "38/12/61" (12 px ink-2) no longer render; the same-class "1/0/2" will surface as fresh ratchet findings — fold in with --update-baseline (gate not in test:ci, needs a live server).
 Stage Summary:
 - rb-vision now teaches §5 literally: the detect step's box IS the computation (cluster bbox from PIX), the printed pixel values ARE the image's numbers, edges already real; steps/ids/labels untouched; 10×7-vs-12×9 noted for the Director.
+---
+Task ID: 13-b
+Agent: w2 sub-agent 13-b (rb-ai kit swap)
+Task: D13 rb-ai — MiniArm → rb-kit ArmGlyph (scene), loop box robot → kit MobileRobotSide; metre poses, fitView views
+Work Log:
+- SURVEY (4 robots): scene s3+s4 MiniArms (static, hand-placed screen joints), loop Q3 box robot (rect + 2 wheel circles, side view), scene s1 ScriptArm ×4 + loop Q1 SMIL arm (animated scripted reps — NOT in the swap list, flagged below)
+- SCENE swap (369→394 L): both MiniArms → <ArmGlyph q links view />; MiniArm DELETED from rb-ai-kit.tsx (196→175 L); q = the retired pose in world angles, rad, q2'd (METAL [1.19,0.59], VLA [1.12,0.66]), links [0.3,0.26] m, ONE fitView view each (±0.35 × 0..0.62 m → 240×160 @ (610,216); ±0.35 × 0..0.6 → 180×150 @ (700,186)) — the fsm band pattern; the kit draws its own pedestal + hatched ground + joint badges + gripper
+- Numeric check (throwaway, deleted): METAL base (730,352), kit ground line lands EXACTLY on the retired floor y 376, tip (740,256) clear of the skill-landing Aura; VLA base (790,324), ground clears the motionCap label
+- LOOP swap (201→208 L): box robot → MobileRobotSide (side view matches the side-view floor; top-down would be the wrong plane) through ONE fitView view (0.64 × 0.29 m world → 48×26 @ (292,168), 75 px/m): deck 301..331 px standing on the retired floor y 192, mast top 170 — the transfer arc end + Ripple (310,168) still hit the puck exactly; DUR 12, beat timing unchanged
+- Truth law: no robot coordinate hand-placed — poses are metre constants q2-quantised through fitView views; no stepT robot in this concept (both arms are static props)
+- Labels: rb-ai-scene-labels.ts + rb-ai-loop-texts.ts UNTOUCHED (no key names a glyph, both locales checked); steps/ids, export names (RbAiScene · RbAiLoop), DUR unchanged
+- Gates (exit 0): tsc · lint · scan-file-size (394/175/208, none listed) · no-drones · scene-text · drone grep rb-ai* = 0; git = exactly the 3 owned files; no rb-kit/rb-vision edits, no commit/push
+- FLAG for the parent: ScriptArm (s1 ×4) + loop Q1 arm stay custom — converting = re-authoring s1/Q1 choreography (kit pedestal/badges change the production-line look); ArmGlyph has no color prop → s4 motion-out arm now robotics-accent (was green)
+Stage Summary:
+- rb-ai static robots now kit-drawn in true metres through fitView views; retired MiniArm + box robot gone; ScriptArm+Q1 flagged for adjudication

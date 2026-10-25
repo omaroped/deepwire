@@ -227,10 +227,15 @@ export function MStepLidar({ labels: L, stepT }: MStepProps) {
           <Room walls={CORRIDOR} view={VIEW} />
           <MobileRobotGlyph pose={pose} view={VIEW} rays={{ walls: CORRIDOR, ...LIDAR_FAN }} />
         </MCorridor>
-        <MScatterCard lang={lang} dots={dots} title={L.nameLidar} trials={L.trialWord} />
+        <MScatterCard lang={lang} dots={dots} title={L.nameLidar} />
       </MStage>
       <MPanel>
         <MHint text={L.s5Hint} />
+        <MRow
+          label={L.trialWord}
+          value={`${numIn(lang, "1")} .. ${numIn(lang, String(SAMPLES.length))}`}
+          color={CYAN}
+        />
         <MRow label={L.dWord} value={d != null ? `${numIn(lang, d.toFixed(2))} ${L.mUnit}` : "—"} color={CYAN} />
         <MRow label={L.trueLine} value={fmtLen(D_TRUE, lang)} color={GREEN} />
         <MRow label={L.meanLine} value={dots > 0 ? fmtLen(STATS.mean, lang) : "—"} color={AMBER} />

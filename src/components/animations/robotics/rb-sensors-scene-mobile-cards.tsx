@@ -163,14 +163,17 @@ export function MCamCard({ lang, seen, title }: { lang: "ar" | "en"; seen: boole
    the legend values ride fmtLen — never hand-typed. The words for
    these two lines live in the panel (36 u words cannot fit a 272 u
    card lane) — the colours key the two views together. */
-export function MScatterCard({ lang, dots, title, trials }: { lang: "ar" | "en"; dots: number; title: string; trials: string }) {
+export function MScatterCard({ lang, dots, title }: { lang: "ar" | "en"; dots: number; title: string }) {
   const trueV = GAP_M ?? STATS.mean;
   const lo = Math.min(...SAMPLES, trueV) - 0.008;
   const hi = Math.max(...SAMPLES, trueV) + 0.008;
   const X0 = 700;
   const X1 = 916;
   const Y0 = 200;
-  const Y1 = 400;
+  const Y1 = 380; /* P1: was 400 — the 3-row legend block needs the card's
+     lower band; the plot gives back 20 u so the two legend rows pitch
+     56 u apart (36 u em boxes are ~51 u tall: the old 428/462/496 rows
+     overlapped pairwise — the vt a=«١ .. ٢٠ محاولة» b=«٤٠ سم» 22 % find) */
   const yOf = (v: number) => q2(Y1 - ((v - lo) / (hi - lo)) * (Y1 - Y0));
   const xOf = (k: number) => q2(X0 + (k / (SAMPLES.length - 1)) * (X1 - X0));
   return (
@@ -184,17 +187,16 @@ export function MScatterCard({ lang, dots, title, trials }: { lang: "ar" | "en";
       {Array.from({ length: dots }, (_, k) => (
         <circle key={k} cx={xOf(k)} cy={yOf(SAMPLES[k])} r={7} fill={CYAN} opacity={0.9} />
       ))}
-      <Lbl x={CARD_CX} y={428} size={36} fill="var(--ink-2)">
-        {[numIn(lang, "1"), " .. ", numIn(lang, String(SAMPLES.length)), " ", trials]}
-      </Lbl>
-      <line x1={700} y1={462} x2={736} y2={462} stroke={GREEN} strokeWidth={3} strokeDasharray="9 7" />
-      <Lbl x={830} y={463} size={36} fill={GREEN}>
+      {/* the trials summary moved to the panel (an MRow below) — the two
+          legend rows pitch 56 u: every text bbox disjoint (the P1 fix) */}
+      <line x1={700} y1={423} x2={736} y2={423} stroke={GREEN} strokeWidth={3} strokeDasharray="9 7" />
+      <Lbl x={830} y={424} size={36} fill={GREEN}>
         {fmtLen(trueV, lang)}
       </Lbl>
       {dots > 0 ? (
         <g>
-          <line x1={700} y1={496} x2={736} y2={496} stroke={AMBER} strokeWidth={3} />
-          <Lbl x={830} y={497} size={36} fill={AMBER}>
+          <line x1={700} y1={479} x2={736} y2={479} stroke={AMBER} strokeWidth={3} />
+          <Lbl x={830} y={480} size={36} fill={AMBER}>
             {fmtLen(STATS.mean, lang)}
           </Lbl>
         </g>

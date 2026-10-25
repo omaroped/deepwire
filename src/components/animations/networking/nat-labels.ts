@@ -1,33 +1,54 @@
 /* ============================================================
-   NAT scene labels (bilingual contract)
+   NAT scene labels (bilingual contract) — D16 rebuild.
+   AR truth (DIRECTOR §8 networking): the packet's source is
+   rewritten at the gateway; the translation table records
+   priv ip:port → pub ip:port row by row; the reply walks the
+   INVERSE row (public port → private client); one public IP
+   serves many hosts because the PORTS disambiguate.
+   EN mirrors it.
+
+   Latin IPs/ports stay Latin inside Arabic (bidi isolate, R6):
+   one digit system per token — IP:port tokens never carry
+   Arabic-Indic digits; AR prose numerals are words (ثلاثة), and
+   the table's row indices go through the display layer's arNum.
+
+   Step map (five steps): 0 one · 1 inside · 2 translate ·
+   3 return · 4 walls.
    ============================================================ */
 
 export interface NatLabels {
+  /** the labels tree knows its own language — the digit formatters need it */
+  lang: "ar" | "en";
   title: string;
   home: string;
-  pc: string;
-  phone: string;
-  tv: string;
   laptop: string;
+  phone: string;
+  console: string;
   isp: string;
   publicCard: string;
-  publicIp: string;
+  /* step 0 — one public address */
   oneOnlyHint: string;
-  privateHint: string;
-  vanishTag: string;
+  /* step 1 — the private inside (the struck-chip metaphor is gone) */
+  insideHint: string;
+  gatewaySpeaks: string;
+  /* step 2 — the translation moment: the REAL table */
+  translateHint: string;
   outboundPacket: string;
   translatedPacket: string;
   before: string;
   after: string;
   srcLabel: string;
   dstLabel: string;
+  colPriv: string;
+  colPub: string;
   natTable: string;
-  tableRowNew: string;
   sameInstant: string;
+  /* step 3 — the reply walks the inverse row */
   returnHint: string;
-  replyTo: string;
-  fourDevices: string;
+  replyTag: string;
   tableRowsTitle: string;
+  repliesDone: string;
+  /* step 4 — the wall */
   unsolicited: string;
   noEntry: string;
   bounced: string;
@@ -37,31 +58,32 @@ export interface NatLabels {
 
 export const NAT_SCENE_LABELS: Record<"ar" | "en", NatLabels> = {
   ar: {
+    lang: "ar",
     title: "ترجمة عناوين الشبكة NAT",
     home: "المنزل",
-    pc: "الحاسوب",
-    phone: "الهاتف",
-    tv: "التلفاز الذكي",
     laptop: "الحاسوب المحمول",
+    phone: "الهاتف",
+    console: "جهاز الألعاب",
     isp: "مزوِّد الخدمة",
     publicCard: "العنوان العام الوحيد",
-    publicIp: "203.0.113.7",
     oneOnlyHint: "أجهزة كثيرة… وعنوان عام واحد فقط عند البوابة",
-    privateHint: "الداخل كله خاص 192.168 — والعالم الخارجي لا يرى منه شيئًا",
-    vanishTag: "تختفي هنا",
+    insideHint: "الداخل كله عناوين 192.168 خاصة — والعالم الخارجي لا يرى منها شيئًا",
+    gatewaySpeaks: "عند البوابة فقط تتكلم الحزم بالعنوان العام الوحيد",
+    translateHint: "ثلاث حزم تعبر البوابة واحدة واحدة — والجدول يُقيَّد صفًا صفًا",
     outboundPacket: "الحزمة الصادرة",
     translatedPacket: "بعد الترجمة",
     before: "قبل البوابة",
     after: "بعد البوابة",
     srcLabel: "المصدر",
     dstLabel: "الوجهة",
+    colPriv: "المصدر الخاص",
+    colPub: "المصدر العام",
     natTable: "جدول الترجمة",
-    tableRowNew: "40001 → 192.168.1.10:51723",
-    sameInstant: "في اللحظة نفسها يُقيَّد الجدول: المنفذ 40001 يعني محادثة الحاسوب",
-    returnHint: "الرد يجد صاحبه — أربعة أجهزة طلبت معًا وكل رد وصل",
-    replyTo: "رد إلى :40001",
-    fourDevices: "أربعة طلبات، أربعة ردود، ولا خطأ",
-    tableRowsTitle: "المنفذ → العميل الداخلي",
+    sameInstant: "كل صف يُقيَّد في اللحظة نفسها التي تعبر فيها حزمته البوابة",
+    returnHint: "الرد يبحث عن صاحبه: المنفذ العام يقود إلى العنوان الخاص الصحيح",
+    replyTag: "الرد",
+    tableRowsTitle: "المنفذ العام → العميل الخاص",
+    repliesDone: "ثلاثة طلبات، وثلاثة ردود، ولا خطأ واحد",
     unsolicited: "حزمة غريبة غير مطلوبة",
     noEntry: "لا مقابلة في الجدول",
     bounced: "ارتدّت عند البوابة",
@@ -72,31 +94,32 @@ export const NAT_SCENE_LABELS: Record<"ar" | "en", NatLabels> = {
     ],
   },
   en: {
+    lang: "en",
     title: "Network Address Translation (NAT)",
     home: "the home",
-    pc: "computer",
-    phone: "phone",
-    tv: "smart TV",
     laptop: "laptop",
+    phone: "phone",
+    console: "games console",
     isp: "ISP",
     publicCard: "the only public address",
-    publicIp: "203.0.113.7",
     oneOnlyHint: "many devices… but a single public address at the gateway",
-    privateHint: "inside, everything is private 192.168 — the outside world sees none of it",
-    vanishTag: "they vanish here",
+    insideHint: "inside, everything is private 192.168 — the outside world sees none of it",
+    gatewaySpeaks: "at the gateway alone, packets speak with the one public address",
+    translateHint: "three packets cross the gateway one by one — the table fills row by row",
     outboundPacket: "outbound packet",
     translatedPacket: "after translation",
     before: "before the gateway",
     after: "after the gateway",
     srcLabel: "Source",
     dstLabel: "Destination",
-    natTable: "translation table",
-    tableRowNew: "40001 → 192.168.1.10:51723",
-    sameInstant: "in the same instant the table records: port 40001 means the computer's conversation",
-    returnHint: "the reply finds its owner — four devices asked at once, every reply arrived",
-    replyTo: "reply to :40001",
-    fourDevices: "four requests, four replies, zero errors",
-    tableRowsTitle: "port → internal client",
+    colPriv: "private source",
+    colPub: "public source",
+    natTable: "the translation table",
+    sameInstant: "each row is recorded in the same instant its packet crosses the gateway",
+    returnHint: "the reply finds its owner: the public port leads back to the right private address",
+    replyTag: "the reply",
+    tableRowsTitle: "public port → private client",
+    repliesDone: "three requests, three replies, zero errors",
     unsolicited: "an unsolicited packet",
     noEntry: "no entry in the table",
     bounced: "bounced off the gateway",

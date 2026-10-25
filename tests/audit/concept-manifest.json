@@ -90,7 +90,7 @@
       "titleEn": "Network Address Translation",
       "minutes": 8,
       "difficulty": 2,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "dhcp",

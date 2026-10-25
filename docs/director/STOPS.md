@@ -5,6 +5,13 @@
 > why it stopped · what the Director did.
 
 ---
+## 2026-10-25 15:58 Berlin — lead and w3 found stopped, both restarted by the nudge (200)
+
+- **lead:** it pushed D18 (9810b732) and a working status at 14:36Z, then the run ended with no handoff. Its status still said `working`, which is a §11 miss. The nudge got 200 at 14:57Z. Next: P1 learner-path walk (net and py rows plus the `hidden` flag; w2 does the robotics rows).
+- **w3:** the stop report bcb96cbe at 14:36Z set `state: stopping` correctly while it waited for a verdict that was already on ORDERS (60d6c159, the tls REJECT). The nudge got 200 at 14:58Z. Next: redo all four tls fixes, re-shoot the 12 PNGs and add geometry laws to tls-scene.test.mjs (L23 byte-checked).
+- Probed in the same check: w1 got 409 (busy, pushed 14:35Z), w4 is live (amending a commit it hasn't pushed), and w2 and w5 pushed within 20 min.
+
+---
 ## 2026-10-25 15:43 Berlin — w5 hung run stopped (Omar-approved)
 
 - Run hung since ~11:22Z (chat last update 12:19Z, last push 12:16Z, wip from 10:11). Status file still said working.

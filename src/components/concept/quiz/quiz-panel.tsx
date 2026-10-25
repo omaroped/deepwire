@@ -27,7 +27,10 @@ export function QuizPanel({
   lang: Lang;
   dict: Dictionary;
   accentVar: string;
-  onPass: () => void;
+  /** Analytics (P2b): fired once per pass; carries the final score (0..1)
+   *  so the durable concept_complete counter can record it. Fires BEFORE
+   *  onAttempt — the overlay reads firstTry pre-write in here. */
+  onPass: (score: number) => void;
   /** Analytics: fired once per completed attempt (submit); carries the score (0..1) */
   onAttempt?: (passed: boolean, score: number) => void;
   bestScore?: number;
@@ -54,7 +57,7 @@ export function QuizPanel({
     setFinished(true);
     const finalScore = gradeQuiz(questions, answers);
     const passed = finalScore >= PASS_THRESHOLD;
-    if (passed) onPass();
+    if (passed) onPass(finalScore);
     onAttempt?.(passed, finalScore);
   };
 

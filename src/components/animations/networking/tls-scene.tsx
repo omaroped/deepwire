@@ -21,6 +21,10 @@ import type { GuidedSceneProps } from "../registry";
 import type { TlsLabels } from "./tls-labels";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import {
+  MTlsStage, MStepHello, MStepCert, MStepKeys, MStepSession, MStepFinished,
+} from "./tls-scene-mobile";
 
 const CYAN = "var(--net-cyan)";
 const GREEN = "var(--net-green)";
@@ -37,6 +41,21 @@ const BYTES: Array<[number, number, number]> = [
 
 export function TlsScene({ step, labels }: GuidedSceneProps<TlsLabels>) {
   const L = labels;
+  /* ORDERS 13:25 (the HELD tls to the ACCEPTED bar): the authored
+     stacked phone composition renders below 640 px (its own vertical
+     layout, ≥ 40 u in-svg text, HTML teaching panel). */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <MTlsStage labels={L}>
+        {step === 0 ? <MStepHello labels={L} /> : null}
+        {step === 1 ? <MStepCert labels={L} /> : null}
+        {step === 2 ? <MStepKeys labels={L} /> : null}
+        {step === 3 ? <MStepSession labels={L} /> : null}
+        {step === 4 ? <MStepFinished labels={L} /> : null}
+      </MTlsStage>
+    );
+  }
   return (
     <Scene title={L.title} dwg="DWG NET-13 · TLS 1.3" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

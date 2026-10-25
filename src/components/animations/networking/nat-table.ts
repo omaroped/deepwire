@@ -209,15 +209,21 @@ export const S4_LOOKUP_ROWS: readonly LaneBox[] = [0, 1, 2].map((i) => ({
    its own FULL-WIDTH card below. The CI law (nat-table.test.mjs,
    group F) pins: every authored font ≥ 12 u (12 × 0.918 =
    11.02 px rendered ≥ 11 px — the Law 2 floor), and every table
-   row rect sits inside its card. Same ONE-source discipline as
+   row rect sits inside its card, and (P1 bar, ORDERS 17:11) every
+   authored font renders ≥ 12 px at 390 AND 360. Same ONE-source discipline as
    the desktop lanes: the scene consumes these constants, the
    law recomputes them.
    ============================================================ */
 
 /** the phone card scale: the 390-wide svg renders ≈ 358 px wide */
 export const M_SCALE = 358 / 390;
-/** authored font floor (u): 12 u renders 11.02 px ≥ 11 px */
-export const M_FONT_FLOOR = 12;
+/** the 360-wide phone: the card inner width shrinks to ≈ 328 px
+ *  (360 − 2 × 16 page padding) → scale 328/390 ≈ 0.841 */
+export const M_SCALE_360 = 328 / 390;
+/** authored font floor (u): 14.5 u renders 13.31 px at 390 and
+ *  12.19 px at 360 — ≥ 12 px rendered on BOTH phone widths (the
+ *  P1 learner-path bar; was 12 u → 11.02 px, the rejected class) */
+export const M_FONT_FLOOR = 14.5;
 
 /* the stacked stage band (y 100..430 of the 390×680 composition) */
 export const M_LAN_XS = [84, 195, 306] as const; /* laptop · phone · console */

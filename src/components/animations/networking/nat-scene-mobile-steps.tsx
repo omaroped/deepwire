@@ -8,7 +8,8 @@
    the full-width card below; EVERY token comes from nat-table.ts
    (rowFor/headerLines/PUB_IP/STRAY_PORT — zero hand-typed
    addresses) and every box/row from the M_* constants the CI
-   law recomputes. Nothing authored under 12 u.
+   law recomputes. Nothing authored under 14.5 u (≥ 12 px rendered
+   at 390 AND 360 — the P1 bar; the 10.5 px bounced label is gone).
    ONE importer: nat-scene-mobile.tsx (barrel re-export).
    ============================================================ */
 
@@ -28,7 +29,7 @@ import { MCard, MHint, MNoteLines, mWrapLines } from "./nat-scene-mobile";
 
 const tint = (c: string): string => `color-mix(in srgb, ${c} 12%, var(--card))`;
 
-/** the shared row baseline inside a row rect (12.5-13 u text) */
+/** the shared row baseline inside a row rect (14.5 u text) */
 const ROW_BASE = (r: { y: number }): number => r.y + 19;
 
 /* the LAN device keys/colours in M_LAN_XS order (= FLOW_KEYS order) */
@@ -43,10 +44,10 @@ export function MStepOne({ labels: L }: { labels: NatLabels }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MHint text={L.oneOnlyHint} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.4 }}>
-        <Chip x={M_PACKET_X} y={352} label={PUB_IP} color={ACC} fontSize={12.5} h={24} glow />
+        <Chip x={M_PACKET_X} y={352} label={PUB_IP} color={ACC} fontSize={14.5} h={26} glow />
       </motion.g>
       <MCard>
-        <Lbl x={195} y={M_TABLE_TITLE_Y} size={12.5} weight={700} fill="var(--ink-2)">{L.publicCard}</Lbl>
+        <Lbl x={195} y={M_TABLE_TITLE_Y} size={14.5} weight={700} fill="var(--ink-2)">{L.publicCard}</Lbl>
         <Lbl x={195} y={530} size={19} weight={700} fill={ACC}>{PUB_IP}</Lbl>
         <MNoteLines text={L.gatewaySpeaks} y={M_CAPTION_Y} />
       </MCard>
@@ -63,21 +64,21 @@ export function MStepInside({ labels: L }: { labels: NatLabels }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MHint text={L.insideHint} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.4 }}>
-        <Chip x={M_PACKET_X} y={352} label={PUB_IP} color={ACC} fontSize={12.5} h={24} glow />
+        <Chip x={M_PACKET_X} y={352} label={PUB_IP} color={ACC} fontSize={14.5} h={26} glow />
       </motion.g>
       <MCard>
         {mWrapLines(L.gatewaySpeaks).slice(0, 2).map((ln, i) => (
-          <Lbl key={i} x={195} y={459 + i * 19} size={12.5} weight={700} fill="var(--ink-2)">{ln}</Lbl>
+          <Lbl key={i} x={195} y={459 + i * 21} size={14.5} weight={700} fill="var(--ink-2)">{ln}</Lbl>
         ))}
         {M_ROW_RECTS.map((r, i) => {
           const row = rowFor(FLOW_KEYS[i]);
           return (
             <g key={FLOW_KEYS[i]}>
               <rect {...boxAttrs(r)} rx={8} fill="var(--panel)" stroke={DEV_COLORS[i]} strokeWidth={1.4} />
-              <Lbl x={62} y={ROW_BASE(r)} size={12.5} anchor="start" fill="var(--ink-2)">
+              <Lbl x={28} y={ROW_BASE(r)} size={14.5} anchor="start" fill="var(--ink-2)">
                 {L[DEV_KEYS[i]]}
               </Lbl>
-              <Lbl x={352} y={ROW_BASE(r)} size={13} weight={700} anchor="end" fill={DEV_COLORS[i]}>
+              <Lbl x={360} y={ROW_BASE(r)} size={14.5} weight={700} anchor="end" fill={DEV_COLORS[i]}>
                 {row.priv}
               </Lbl>
             </g>
@@ -114,19 +115,19 @@ export function MStepTranslate({ labels: L, stepT }: { labels: NatLabels; stepT:
           y={py}
           label={flight < 0.5 ? r.priv : r.pub}
           color={flight < 0.5 ? flowColor : AMBER}
-          fontSize={12}
-          h={24}
+          fontSize={14.5}
+          h={26}
           lift
           layer="fg"
         />
       ) : null}
 
       <MCard>
-        <Lbl x={20} y={M_TABLE_TITLE_Y} size={12.5} weight={700} anchor="start" fill="var(--ink-2)">
+        <Lbl x={20} y={M_TABLE_TITLE_Y} size={14.5} weight={700} anchor="start" fill="var(--ink-2)">
           {L.natTable}
         </Lbl>
-        <Lbl x={62} y={M_COLHEAD_Y} size={12} anchor="start" fill="var(--ink-3)">{L.colPriv}</Lbl>
-        <Lbl x={352} y={M_COLHEAD_Y} size={12} anchor="end" fill="var(--ink-3)">{L.colPub}</Lbl>
+        <Lbl x={28} y={M_COLHEAD_Y} size={14.5} anchor="start" fill="var(--ink-3)">{L.colPriv}</Lbl>
+        <Lbl x={360} y={M_COLHEAD_Y} size={14.5} anchor="end" fill="var(--ink-3)">{L.colPub}</Lbl>
         {M_ROW_RECTS.map((rr, i) => {
           const row = rowFor(FLOW_KEYS[i]);
           const pi = flowPhase(t, i);
@@ -139,14 +140,11 @@ export function MStepTranslate({ labels: L, stepT }: { labels: NatLabels; stepT:
                 stroke={isActive ? FLOW_COLORS[i] : "var(--hairline)"}
                 strokeWidth={isActive ? 1.8 : 1.2} />
               <g opacity={w} transform={`translate(0 ${(1 - w) * 6})`}>
-                <Lbl x={44} y={ROW_BASE(rr)} size={12} weight={700} fill="var(--ink-3)">
-                  {L.lang === "ar" ? String.fromCharCode(0x0660 + i + 1) : String(i + 1)}
-                </Lbl>
-                <Lbl x={62} y={ROW_BASE(rr)} size={12.5} weight={700} anchor="start" fill={FLOW_COLORS[i]}>
+                <Lbl x={26} y={ROW_BASE(rr)} size={14.5} weight={700} anchor="start" fill={FLOW_COLORS[i]}>
                   {row.priv}
                 </Lbl>
-                <Lbl x={210} y={ROW_BASE(rr)} size={12.5} fill="var(--ink-3)">→</Lbl>
-                <Lbl x={352} y={ROW_BASE(rr)} size={12.5} weight={700} anchor="end" fill={AMBER}>
+                <Lbl x={197} y={ROW_BASE(rr)} size={14.5} fill="var(--ink-3)">→</Lbl>
+                <Lbl x={360} y={ROW_BASE(rr)} size={14.5} weight={700} anchor="end" fill={AMBER}>
                   {row.pub}
                 </Lbl>
               </g>
@@ -182,8 +180,8 @@ export function MStepReturn({ labels: L, stepT }: { labels: NatLabels; stepT: nu
       {/* the reply on the lane: dst = the public ip:port pair */}
       {p > 0 ? (
         <g>
-          <Chip x={M_PACKET_X} y={ry} label={head.before.dst} color={AMBER} fontSize={12} h={24} lift layer="fg" />
-          <Lbl x={M_PACKET_X + 66} y={ry - 2} size={12} fill="var(--ink-3)">{L.replyTag}</Lbl>
+          <Chip x={M_PACKET_X} y={ry} label={head.before.dst} color={AMBER} fontSize={14.5} h={26} lift layer="fg" />
+          <Lbl x={M_PACKET_X + 96} y={ry - 2} size={14.5} fill="var(--ink-3)">{L.replyTag}</Lbl>
         </g>
       ) : null}
 
@@ -192,13 +190,13 @@ export function MStepReturn({ labels: L, stepT }: { labels: NatLabels; stepT: nu
         <g opacity={branchOp}>
           <path d={`M ${M_GATE.x} ${M_GATE_BOX.y} C ${M_GATE.x} 220 ${devX} 232 ${devX} ${M_LAN_Y + 34}`}
             fill="none" stroke={flowColor} strokeWidth={1.8} strokeDasharray="5 5" />
-          <Chip x={M_GATE.x} y={252} label={head.after.dst} color={flowColor} fontSize={12} h={22} lift />
+          <Chip x={M_GATE.x} y={252} label={head.after.dst} color={flowColor} fontSize={14.5} h={24} lift />
           {done > 0 ? <Check x={devX + 40} y={M_LAN_Y - 26} size={15} color={flowColor} /> : null}
         </g>
       ) : null}
 
       <MCard>
-        <Lbl x={20} y={M_TABLE_TITLE_Y} size={12.5} weight={700} anchor="start" fill="var(--ink-2)">
+        <Lbl x={20} y={M_TABLE_TITLE_Y} size={14.5} weight={700} anchor="start" fill="var(--ink-2)">
           {L.tableRowsTitle}
         </Lbl>
         {M_ROW_RECTS.map((rr, i) => {
@@ -209,14 +207,14 @@ export function MStepReturn({ labels: L, stepT }: { labels: NatLabels; stepT: nu
               <rect {...boxAttrs(rr)} rx={8}
                 fill={isActive ? tint(flowColor) : "transparent"}
                 stroke={isActive ? flowColor : "transparent"} strokeWidth={1.4} />
-              <Lbl x={44} y={ROW_BASE(rr)} size={12.5} weight={isActive ? 700 : 400} anchor="start"
+              <Lbl x={44} y={ROW_BASE(rr)} size={14.5} weight={isActive ? 700 : 400} anchor="start"
                 fill={isActive ? flowColor : "var(--ink-3)"}>
                 {`${row.pubPort} → ${row.priv}`}
               </Lbl>
             </g>
           );
         })}
-        <Lbl x={195} y={M_CAPTION_Y} size={12.5} weight={700} fill={ACC}>{L.repliesDone}</Lbl>
+        <Lbl x={195} y={M_CAPTION_Y} size={14.5} weight={700} fill={ACC}>{L.repliesDone}</Lbl>
       </MCard>
     </motion.g>
   );
@@ -229,11 +227,11 @@ export function MStepReturn({ labels: L, stepT }: { labels: NatLabels; stepT: nu
 export function MStepWalls({ labels: L }: { labels: NatLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <MHint text={`${L.unsolicited} · :${STRAY_PORT}`} />
+      <MHint text={`${L.unsolicited} · ${STRAY_PORT}`} />
 
       {/* the stray packet knocks from the ISP side */}
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <Chip x={M_PACKET_X} y={352} label={`:${STRAY_PORT}`} color="var(--danger)" fontSize={12.5} h={24} />
+        <Chip x={M_PACKET_X} y={352} label={`:${STRAY_PORT}`} color="var(--danger)" fontSize={14.5} h={26} />
         <path d={`M ${M_PACKET_X - 4} 340 L ${M_PACKET_X - 4} 334`} stroke="var(--danger)" strokeWidth={2.2} strokeLinecap="round" />
         <path d={`M ${M_PACKET_X - 9} 339 L ${M_PACKET_X - 4} 333 L ${M_PACKET_X + 1} 339`} fill="none" stroke="var(--danger)" strokeWidth={2.2} strokeLinecap="round" />
       </motion.g>
@@ -241,11 +239,11 @@ export function MStepWalls({ labels: L }: { labels: NatLabels }) {
       {/* bounce + reject at the box corner */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.35 }}>
         <Cross x={M_GATE_BOX.x + M_GATE_BOX.w - 6} y={M_GATE_BOX.y + 6} size={16} color="var(--danger)" />
-        <Lbl x={M_GATE.x + 66} y={M_GATE.y + 34} size={12} weight={700} fill="var(--danger)">{L.bounced}</Lbl>
+        <Lbl x={250} y={415} size={14.5} weight={700} anchor="start" fill="var(--danger)">{L.bounced}</Lbl>
       </motion.g>
 
       <MCard>
-        <Lbl x={20} y={M_TABLE_TITLE_Y} size={12.5} weight={700} anchor="start" fill="var(--ink-2)">
+        <Lbl x={20} y={M_TABLE_TITLE_Y} size={14.5} weight={700} anchor="start" fill="var(--ink-2)">
           {L.natTable}
         </Lbl>
         {M_ROW_RECTS.map((rr, i) => {
@@ -253,13 +251,13 @@ export function MStepWalls({ labels: L }: { labels: NatLabels }) {
           return (
             <g key={FLOW_KEYS[i]}>
               <rect {...boxAttrs(rr)} rx={8} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.2} />
-              <Lbl x={44} y={ROW_BASE(rr)} size={12.5} anchor="start" fill="var(--ink-3)">
+              <Lbl x={44} y={ROW_BASE(rr)} size={14.5} anchor="start" fill="var(--ink-3)">
                 {`${row.pubPort} → ${row.priv}`}
               </Lbl>
             </g>
           );
         })}
-        <Lbl x={195} y={M_CAPTION_Y} size={12.5} weight={700} fill="var(--danger)">
+        <Lbl x={195} y={M_CAPTION_Y} size={14.5} weight={700} fill="var(--danger)">
           {`${STRAY_PORT} · ${L.noEntry}`}
         </Lbl>
       </MCard>

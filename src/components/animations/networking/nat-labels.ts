@@ -122,7 +122,7 @@ export const NAT_SCENE_LABELS: Record<"ar" | "en", NatLabels> = {
     repliesDone: "three requests, three replies, zero errors",
     unsolicited: "an unsolicited packet",
     noEntry: "no entry in the table",
-    bounced: "bounced off the gateway",
+    bounced: "bounced",
     dualNatureTitle: "A double nature",
     dualNatureLines: [
       "Automatic protection: nothing unrequested crosses.",

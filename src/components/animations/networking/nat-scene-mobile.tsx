@@ -37,16 +37,18 @@ import { ACC, CYAN, FLOW_COLORS, GREEN, VIOLET } from "./nat-scene-steps";
 
 /* ---------- shared phone furniture ---------- */
 
-/* greedy wrap at 46 chars after the authored separators — every line
-   stays ≥ 12 u and ≤ 46 × 0.52 × 12.5 ≈ 299 px ≤ the card's 310 px
-   inner width (the group-F heading law; M_CARD_INNER in nat-table) */
+/* greedy wrap at 38 chars after the authored separators — every line
+   at the 14.5 u floor stays ≤ 38 × 0.52 × 14.5 ≈ 287 px (AR) and the
+   measured EN lines ≤ 274 px ≤ the card's 310 px inner width (the
+   group-F heading law; M_CARD_INNER in nat-table). 38 is the largest
+   limit whose WORST measured EN line still fits (lim 41 → 312 px). */
 export const mWrapLines = (s: string): string[] => {
-  if (s.length <= 46) return [s];
+  if (s.length <= 38) return [s];
   const out: string[] = [];
   let cur = "";
   for (const w of s.split(" ")) {
     const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > 46 && cur) {
+    if (cand.length > 38 && cur) {
       out.push(cur);
       cur = w;
     } else {
@@ -64,21 +66,21 @@ export function MHint({ text }: { text: string }) {
   return (
     <>
       {lines.map((ln, i) => (
-        <Lbl key={i} x={195} y={ys[i]} size={12.5} fill="var(--ink-2)">{ln}</Lbl>
+        <Lbl key={i} x={195} y={ys[i]} size={14.5} fill="var(--ink-2)">{ln}</Lbl>
       ))}
     </>
   );
 }
 
 /* a centred note inside the card: ≤ 2 wrapped lines from y down */
-export function MNoteLines({ text, y, size = 12.5, color = "var(--ink-2)" }: {
+export function MNoteLines({ text, y, size = 14.5, color = "var(--ink-2)" }: {
   text: string; y: number; size?: number; color?: string;
 }) {
   const lines = mWrapLines(text).slice(0, 2);
   return (
     <>
       {lines.map((ln, i) => (
-        <Lbl key={i} x={195} y={y + i * 19} size={size} fill={color}>{ln}</Lbl>
+        <Lbl key={i} x={195} y={y + i * 21} size={size} fill={color}>{ln}</Lbl>
       ))}
     </>
   );
@@ -108,7 +110,7 @@ export function MStack({ labels: L }: { labels: NatLabels }) {
       {/* the house — one compact outline around the device row */}
       <rect x={M_HOUSE.x} y={M_HOUSE.y} width={M_HOUSE.w} height={M_HOUSE.h} rx={10}
         fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
-      <Lbl x={M_HOUSE.x + 12} y={M_HOUSE.y + 18} size={12} weight={700} anchor="start" fill="var(--ink-2)">
+      <Lbl x={M_HOUSE.x + 12} y={M_HOUSE.y + 18} size={14.5} weight={700} anchor="start" fill="var(--ink-2)">
         {L.home}
       </Lbl>
 
@@ -128,7 +130,7 @@ export function MStack({ labels: L }: { labels: NatLabels }) {
         fill="var(--accent-tint)" stroke={ACC} strokeWidth={2} />
       <Device x={M_GATE.x} y={M_GATE.y} kind="router" color={ACC} scale={1.15} />
       <Device x={M_ISP.x} y={M_ISP.y} kind="cloud" color="var(--ink-2)" scale={1.1} />
-      <Lbl x={M_ISP.x + 62} y={M_ISP.y + 2} size={12} weight={700} fill="var(--ink-2)">{L.isp}</Lbl>
+      <Lbl x={M_ISP.x + 62} y={M_ISP.y + 2} size={14.5} weight={700} fill="var(--ink-2)">{L.isp}</Lbl>
     </g>
   );
 }

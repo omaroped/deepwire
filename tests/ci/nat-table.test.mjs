@@ -53,7 +53,7 @@ import {
   S3_BEFORE_BOX, S3_GATEWAY_BOX, S3_AFTER_BOX, S3_PACKET_LANE, packetX,
   S3_TABLE_BOX, S3_TITLE_LANE, S3_ROW_H, S3_ROW_RECTS, S3_CAPTION_Y,
   S4_LOOKUP_BOX, S4_LOOKUP_ROWS,
-  M_SCALE, M_FONT_FLOOR, M_GATE, M_GATE_BOX, M_ISP, M_PACKET_X, M_PACKET_Y,
+  M_SCALE, M_SCALE_360, M_FONT_FLOOR, M_GATE, M_GATE_BOX, M_ISP, M_PACKET_X, M_PACKET_Y,
   M_PACKET_Y0, M_PACKET_Y1, M_TABLE_BOX, M_TABLE_TITLE_Y, M_COLHEAD_Y,
   M_ROW_RECTS, M_CAPTION_Y, M_CARD_INNER,
 } from "../../src/components/animations/networking/nat-table.ts";
@@ -255,12 +255,15 @@ law("step 4: the three lookup rows sit inside the card",
 /* ============================================================
    F. MOBILE 390 LAWS (D16 Wave 3, ORDERS 08:48): the phone page
    is authored AT 390 (viewBox 390×680, rendered ≈ 358 px in the
-   page card → scale 358/390). Law 2 fix: the desktop stage scaled
+   page card → scale 358/390; at a 360 phone the card inner is
+   ≈ 328 px → scale 328/390). Law 2 fix: the desktop stage scaled
    the table to 4-5 px; the mobile composition authors every font
-   ≥ 12 u (12 × 358/390 = 11.02 px rendered ≥ 11 px) and puts the
-   table rows inside their own full-width card. The lane flip law
-   mirrors the desktop packetX one, vertical: the chip's token
-   flips priv→pub EXACTLY on the gateway box centre.
+   ≥ 14.5 u — 13.31 px rendered at 390 and 12.19 px at 360, BOTH
+   ≥ 12 px (the P1 learner-path bar, ORDERS 17:11; the old 12 u
+   floor measured 10.5 px on the bounced label and failed the walk)
+   — and puts the table rows inside their own full-width card.
+   The lane flip law mirrors the desktop packetX one, vertical:
+   the chip's token flips priv→pub EXACTLY on the gateway box centre.
    ============================================================ */
 
 const M_SOURCE_FILES = [
@@ -274,13 +277,15 @@ for (const rel of M_SOURCE_FILES) {
     fontLiterals.push({ file: rel.split("/").pop(), u: Number(m[1]) });
   }
 }
-law(`every authored font in the mobile modules is ≥ 12 u (${fontLiterals.length} literals, min ${Math.min(...fontLiterals.map((f) => f.u))} u)`,
+law(`every authored font in the mobile modules is ≥ ${M_FONT_FLOOR} u (${fontLiterals.length} literals, min ${Math.min(...fontLiterals.map((f) => f.u))} u)`,
   fontLiterals.length > 0 && fontLiterals.every((f) => f.u >= M_FONT_FLOOR));
-law("the floor renders ≥ 11 px: 12 u × M_SCALE (358/390) = 11.02 px",
-  M_FONT_FLOOR * M_SCALE >= 11);
+law(`the floor renders ≥ 12.3 px at 390: ${M_FONT_FLOOR} u × M_SCALE (358/390) = ${(M_FONT_FLOOR * M_SCALE).toFixed(2)} px`,
+  M_FONT_FLOOR * M_SCALE >= 12.3);
+law(`the floor renders ≥ 12 px at 360: ${M_FONT_FLOOR} u × M_SCALE_360 (328/390) = ${(M_FONT_FLOOR * M_SCALE_360).toFixed(2)} px`,
+  M_FONT_FLOOR * M_SCALE_360 >= 12);
 /* the shared Device label (rendered inside the scaled stack) stays ≥ floor */
 const devSrc = readFileSync(join(HERE, "../../src/components/animations/devices.tsx"), "utf8");
-law("the shared Device/MixedLbl label is authored 14 u (≥ the 12 u mobile floor)",
+law("the shared Device/MixedLbl label is authored 14 u → 12.85 px at 390 (≥ 12; shared kit — its 11.8 px at 360 is the lead's batched cosmetic)",
   /MixedLbl x=\{0\} y=\{labelBelow \? 44 : -38\} size=\{14\}/.test(devSrc));
 
 /* the table rows sit inside their full-width card */
@@ -299,15 +304,27 @@ law("the packet lane is monotone and crosses ONLY through the gateway box",
   && M_PACKET_X >= M_GATE_BOX.x && M_PACKET_X <= M_GATE_BOX.x + M_GATE_BOX.w
   && M_GATE.y >= M_GATE_BOX.y && M_GATE.y <= M_GATE_BOX.y + M_GATE_BOX.h);
 
-/* the readable row layout: priv ends before the arrow, pub starts after it
-   (the documented width model: 0.58 u/char Latin, ×1.05 bold) */
+/* the readable row layout at the 14.5 u floor (the documented width
+   model: 0.58 u/char Latin, ×1.05 bold):
+   - s2 rows: the device name starts at x28, the priv token END-anchors
+     at x360 — name must clear priv by ≥ 8 u;
+   - s3 rows: priv starts x26, the arrow sits at x197, pub END-anchors
+     at x360 — each token clears the arrow by ≥ 8 u. */
 const mW = (s, size, bold) => s.length * 0.58 * size * (bold ? 1.05 : 1);
 {
   const row = rowFor(FLOW_KEYS[0]);
-  const privEnd = 62 + mW(row.priv, 12.5, true);
-  const pubStart = 352 - mW(row.pub, 12.5, true);
-  law(`the s2 row tokens never collide: priv ends ${privEnd.toFixed(1)} ≤ 205, pub starts ${pubStart.toFixed(1)} ≥ 215`,
-    privEnd <= 205 && pubStart >= 215);
+  const privEnd = 26 + mW(row.priv, 14.5, true);
+  const pubStart = 360 - mW(row.pub, 14.5, true);
+  law(`the s3 row tokens never collide: priv ends ${privEnd.toFixed(1)} ≤ 189, pub starts ${pubStart.toFixed(1)} ≥ 205 (arrow at 197)`,
+    privEnd <= 189 && pubStart >= 205);
+  const name = NAT_SCENE_LABELS.ar.laptop;
+  const nameEnd = 28 + mW(name, 14.5, true);
+  const s2PrivStart = 360 - mW(row.priv, 14.5, true);
+  law(`the s2 row never collides: name ends ${nameEnd.toFixed(1)} ≤ ${s2PrivStart.toFixed(1)} − 8 (priv END-anchored at 360)`,
+    nameEnd <= s2PrivStart - 8);
+  const rowLine = 44 + mW(`${row.pubPort} → ${row.priv}`, 14.5, true);
+  law(`the s4/s5 row line fits its rect: ends ${rowLine.toFixed(1)} ≤ 362`,
+    rowLine <= 362);
 }
 
 /* --- F9. the card headings fit the card (the 10:13 review's s2 fix):
@@ -320,16 +337,39 @@ const mCharW = (ch) => {
   const c = ch.codePointAt(0);
   return c >= 0x0600 && c <= 0x06ff ? 0.52 : ch === " " ? 0.3 : 0.58;
 };
-const headW = (s) => [...s].reduce((a, ch) => a + mCharW(ch), 0) * 12.5;
+const headW = (s) => [...s].reduce((a, ch) => a + mCharW(ch), 0) * 14.5;
+
+/* the s5 bounce label lives in the free zone below the gateway box:
+   right of the trunk wire (x 195) and the gateway box (143..247),
+   below the stray chip (y ~339-365), above the card (y 446) — the
+   15:xx-position variant crossed the box, the wire AND the chip. */
+{
+  const m5 = readFileSync(join(HERE, "../../src/components/animations/networking/nat-scene-mobile-steps.tsx"), "utf8");
+  const m = /<Lbl x=\{250\} y=\{415\} size=\{14\.5\} weight=\{700\} anchor="start" fill="var\(--danger\)">\{L\.bounced\}<\/Lbl>/.test(m5);
+  law("the s5 bounce label sits at x 250 / y 415 (clear of box, wire, chip, card)", m);
+  const bounceW = [...NAT_SCENE_LABELS.ar.bounced].reduce((a, ch) => a + mCharW(ch), 0) * 14.5;
+  law(`the AR bounce label fits the stage edge (${(250 + bounceW).toFixed(0)} ≤ 390)`, 250 + bounceW <= 390);
+}
+
 for (const lang of ["ar", "en"]) {
   const L = NAT_SCENE_LABELS[lang];
   for (const k of ["publicCard", "natTable", "tableRowsTitle"]) {
     law(`${lang} card heading ${k} fits the card on ONE line (${headW(L[k]).toFixed(0)} ≤ ${M_CARD_INNER})`,
       headW(L[k]) <= M_CARD_INNER);
   }
+  /* EVERY string that renders inside the card (title/note/row/caption
+     sites) must fit at 14.5 u: one line if it measures ≤ M_CARD_INNER,
+     otherwise its 38-char wrap lines each ≤ M_CARD_INNER — nothing may
+     rely on the old 12.5 u widths. */
+  for (const k of ["publicCard", "natTable", "tableRowsTitle", "gatewaySpeaks", "sameInstant", "repliesDone", "noEntry"]) {
+    const s = L[k];
+    const lines = headW(s) <= M_CARD_INNER ? [s] : mWrapLines(s);
+    law(`${lang} card string ${k} fits at 14.5 u (${lines.map((w) => headW(w).toFixed(0)).join(" / ")} ≤ ${M_CARD_INNER})`,
+      lines.length >= 1 && lines.every((w) => headW(w) <= M_CARD_INNER));
+  }
   const wrapped = mWrapLines(L.gatewaySpeaks).slice(0, 2);
-  law(`${lang} card heading gatewaySpeaks WRAPS to lines inside the card (${wrapped.map((w) => headW(w).toFixed(0)).join(" / ")} ≤ ${M_CARD_INNER})`,
-    wrapped.length === 2 && wrapped.every((w) => headW(w) <= M_CARD_INNER));
+  law(`${lang} card heading gatewaySpeaks WRAPS to exactly 2 rendered lines inside the card (${wrapped.map((w) => headW(w).toFixed(0)).join(" / ")} ≤ ${M_CARD_INNER})`,
+    mWrapLines(L.gatewaySpeaks).length === 2 && wrapped.every((w) => headW(w) <= M_CARD_INNER));
 }
 
 /* ---------- the verdict ---------- */

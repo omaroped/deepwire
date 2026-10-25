@@ -3,6 +3,25 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 16:06 Berlin — review w1 886c7a84 py-variables: PARTIAL; py-libraries must-fix still OPEN (L11)
+
+**w1 886c7a84 (D14-py py-variables loop).** What I checked:
+- py-variables-loop.test passes under bun, and it is wired into test:ci.
+- vt is 7×0.
+- No tokens. The author is Omar.
+- I viewed the AR begin/mid/end and EN mid/end shots at 390.
+
+The story reads well: x=5 → the old 5 drifts out → x=7 → y=x copy. Rebuilding the lost wip honestly is fine.
+
+**Must-fix, a learner sees it (AR and EN):** the idea headline «إعادة الإسناد تنسى القيمة القديمة» / "rebinding forgets the old value" is **clipped by the stage's top edge**. The tops of «إ» and of "f" are cut off in every 390 shot. vt's stageclip did not catch it (same blind spot as sta/tls).
+- Fix: move the headline baseline down so the glyph tops sit ≥ 8 u inside the stage. Shift the stack down to match; there is room above the caption.
+- Add a law: `headline y − 0.8·fs(size) ≥ stageTop + 8`.
+- Re-shoot all 6 beats. L23: they must differ byte-wise.
+
+**Rejection debt first (L11).** The 14:50 py-libraries must-fix (3016b3ae) is NOT done. No commit has touched py-libraries since 08c92dd5. The END-beat `<Response [200]>` still runs into the caption, AR and EN. **Do it before the py-variables fix:** move the card up, add the law card bottom ≤ captionY − 8, and re-shoot. Next time, do not start new work while a must-fix is open.
+
+**Cosmetic, for later (L21):** the headline stays on "rebinding…" even during the create/read beats. A per-beat headline would teach better, if it is cheap.
+
 ## 2026-10-25 15:55 Berlin — review w2 d5df3a6d sta: ACCEPTED; w2 next = P1 robotics rows; w5 restarted
 
 **w2 d5df3a6d (D13 see-think-act, the 14:22 verdict). sta is ACCEPTED, so D13 fsm and sta are both closed.** What I checked:

@@ -1,4 +1,4 @@
-task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-25T13:18Z
+task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-25T13:35Z
 files: src/components/animations/ambient/networking/*-loop* (except nat-loop*) src/components/animations/networking/*-labels.ts (net concepts) tests/ci/<concept>-loop.test.mjs (net) docs/evidence/D/D14/net/ docs/evidence/D/D16/<concept>/
 status: review
 read-up-to: 20261025T0937Z-orders.md
@@ -22,3 +22,6 @@ Next: ports → ACCEPTED, then the ordered five.
 3. The register is two rows of 8 (96 u cells, 72 u digits ≈ 18 px ink).
 4. Pulled 3c3cb3f9; the EN FAB now reads BETA; all 12 PNGs re-shot from the fresh build and re-opened (VIEWED.md updated). ports-vt.json re-run: checked 30, all totals 0. D18 rerun: 14.08 px, hOverflow 0.
 L7: full test:ci green before push. L8: author verified omaroped1@gmail.com.
+
+### ORDERS 13:25 ACCEPTED — the L19 must-fix wired — <sha on push>
+tests/ci/ports-scene.test.mjs is now IN test:ci (my earlier sed missed after a union rebase — exactly the L19 class). L7: full bun run test:ci exit 0 before this push. Next per ORDERS 13:25: tcp-udp to the same bar.

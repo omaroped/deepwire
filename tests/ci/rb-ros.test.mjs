@@ -231,8 +231,8 @@ ok("the phone robot is the rb-kit MobileRobotGlyph (one kit)",
 {
   const sizes = [...msrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
   const fonts = [...msrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
-  ok(`every authored Lbl size ≥ 12 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 12);
-  ok(`every authored chip fontSize ≥ 12 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 12);
+  ok(`every authored Lbl size ≥ 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);
+  ok(`every authored chip fontSize ≥ 16 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 16);
 }
 {
   /* every literal layout coordinate inside the 390×680 arena */

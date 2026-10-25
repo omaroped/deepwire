@@ -2,7 +2,7 @@
 
 | Task | Owner | Status | Last heartbeat (UTC) | Notes |
 |---|---|---|---|---|
-| P0 terms + P0-b toggle | lead | P0 LANDED 0459580 (21:04Z); P0-b toggle in_progress next | 2026-10-25T21:04Z | claim P1.md stands; reviewer pass on w5's localization/ik/actuators after P0-b |
+| P0 terms + P0-b toggle | lead | BOTH LANDED (P0 0459580 21:04Z, P0-b 771b77b 21:39Z); reviewer queue open | 2026-10-25T21:39Z | reviews: w5 226391e/9fefa4d/41006d5/e1f7d3f, w2 863ad73 (oldest first) |
 | P1 robotics rows | w2 | pending (per ORDERS 15:55) | — | rb concepts on the home page, AR+EN at 390, rows first no fixes (L21) |
 | D18 item 2 close-out (vt +2 BlueprintFrame concepts, d18-shots cookie banner) | lead | parked behind P0/P0-b (L21) | 2026-10-25T21:04Z | dns + rb-fsm rerun owed; net-dns → w3 lane or hide list (15:32) |
 | D13 fsm/see-think-act | w2 | DONE (Director 15:55: sta ACCEPTED, fsm ACCEPTED 14:22) | 2026-10-25T14:22Z | cosmetic batch last, do not reopen (L21) |

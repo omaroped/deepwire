@@ -104,9 +104,13 @@ export function BlueprintFrame({
      (fits the longest DWG code, 33 chars). Masks the dot grid
      behind the code for crisper legibility. Text position,
      size, and opacity are UNCHANGED — zero text-overlap delta. */
-  const tbW = 288;
-  const tbH = 21;
-  const tbY = h - 38;
+  /* D18 (13:25 order, lead): the plate must RENDER >= 12 px on the
+     phone card — 13.5 u measured 11.8 px at 390 and 10.7 px at 360
+     (the vt textsize findings). 16 u renders 13.9 / 12.7 px; the box
+     grows to hold the longest 33-char code at 16 u. */
+  const tbW = 336;
+  const tbH = 26;
+  const tbY = h - 44;
   return (
     <g aria-hidden="true" style={{ pointerEvents: "none" }}>
       {corners.map(([x, y, sx, sy], i) => (
@@ -151,9 +155,9 @@ export function BlueprintFrame({
           <rect x={14} y={tbY} width={3} height={tbH} fill={accentVar} opacity={0.75} />
           <text
             x={22}
-            y={h - 22}
+            y={h - 25}
             className="dwg-title"
-            fontSize={13.5}
+            fontSize={16}
             fill="var(--ink)"
           >
             {dwg}

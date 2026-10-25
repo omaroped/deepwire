@@ -162,12 +162,12 @@ const repeatTrail = (k: number, mt: number) => {
 
 /* ---------- the persistent room + the shared phone furniture ---------- */
 
-function MStageRoom() {
+function MStageRoom({ lang }: { lang: "ar" | "en" }) {
   return (
     <g>
       <Room walls={WALLS} view={MVIEW} />
       {LANDMARKS.map((lm) => (
-        <Landmark key={lm.id} id={lm.id} pos={lm} view={MVIEW} />
+        <Landmark key={lm.id} id={lm.id} pos={lm} view={MVIEW} lang={lang} />
       ))}
     </g>
   );
@@ -219,7 +219,7 @@ export function MStepWhere({ labels: L }: { labels: RbLocalizationLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MHint text={L.s1Hint} />
-      <MStageRoom />
+      <MStageRoom lang={L.lang} />
       <TickCloud
         view={MVIEW}
         ticks={subTicks((i) => {
@@ -261,7 +261,7 @@ export function MStepMove({ labels: L, stepT }: { labels: RbLocalizationLabels; 
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MHint text={L.s2Hint} />
-      <MStageRoom />
+      <MStageRoom lang={L.lang} />
       <TickCloud view={MVIEW} ticks={mMoveTicks(stepT)} delay={0.2} />
       {/* the true robot glides truth0→truth1; the kit draws its trail */}
       <MobileRobotGlyph pose={pose} view={MVIEW} trail={legTrail(G.truth0, pose)} />
@@ -287,7 +287,7 @@ export function MStepSense({ labels: L, stepT }: { labels: RbLocalizationLabels;
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MHint text={L.s3Hint} />
-      <MStageRoom />
+      <MStageRoom lang={L.lang} />
       <TickCloud view={MVIEW} ticks={mSenseTicks(stepT)} delay={0.2} />
       {/* the dashed rays carry NO in-map labels: at ≈ 41 px/m the desktop's
           ray-midpoint lane would cross ticks and walls, so the four MEASURED
@@ -329,7 +329,7 @@ export function MStepResample({ labels: L, stepT }: { labels: RbLocalizationLabe
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MHint text={L.s4Hint} />
-      <MStageRoom />
+      <MStageRoom lang={L.lang} />
       <TickCloud view={MVIEW} ticks={mResampleTicks(stepT)} delay={0.2} />
       {/* the kit covariance ellipse + the estimate dot (the belief's landing) */}
       <BeliefEllipse view={MVIEW} cx={est.x} cy={est.y} sxx={est.sxx} syy={est.syy} sxy={est.sxy} />
@@ -381,7 +381,7 @@ export function MStepRepeat({ labels: L, stepT }: { labels: RbLocalizationLabels
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MHint text={L.s5Hint} />
-      <MStageRoom />
+      <MStageRoom lang={L.lang} />
       <TickCloud view={MVIEW} ticks={mCycleTicks(k, u)} delay={0.2} />
       <BeliefEllipse
         view={MVIEW} cx={ex} cy={ey}

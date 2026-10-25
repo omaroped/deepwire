@@ -53,11 +53,14 @@ export interface LandmarkProps {
   id: number;
   pos: WorldPt;
   view: View;
+  /** L6: digits ride the page locale — EN renders Latin, AR renders Arabic-Indic.
+   *  Defaults to "ar" (the AR-first source of truth); callers on EN pages MUST pass "en". */
+  lang?: "ar" | "en";
 }
 
-export function Landmark({ id, pos, view }: LandmarkProps) {
+export function Landmark({ id, pos, view, lang = "ar" }: LandmarkProps) {
   const s = view.toScreen(pos);
-  const label = arDigits(String(id));
+  const label = arDigits(String(id), lang);
   return (
     <g>
       <circle cx={s.x} cy={s.y} r={12} fill="var(--net-amber)" opacity={0.2} />
@@ -67,7 +70,9 @@ export function Landmark({ id, pos, view }: LandmarkProps) {
         y={s.y}
         textAnchor="middle"
         dominantBaseline="central"
-        fontSize={12}
+        /* D18: 12 u measured 10.4 px at 390 (textsize finding); 16 u renders
+           13.9 px at 390 / 12.7 px at 360 on the phone card. */
+        fontSize={16}
         fontWeight={700}
         fill="var(--ink)"
         fontFamily="var(--font-mono-latin), var(--font-arabic), monospace"

@@ -137,24 +137,28 @@ export function ArmGlyph({
         const r = Math.max(6.5, widths[Math.min(i, widths.length - 1)] * 0.62);
         const tickA0 = (i === 0 ? 0 : abs[i - 1]) + 0.5;
         const badgeDir = i === 0 ? -Math.PI / 2 : abs[Math.max(0, i - 1)] + Math.PI / 2;
-        const badgeDist = r + 15;
+        const badgeDist = r + 18;
         const bp = pol(j.x, j.y, badgeDist, badgeDir);
         return (
           <g key={`j${i}`}>
             <circle cx={j.x} cy={j.y} r={r} fill={CARD} stroke={INK} strokeWidth={1.6} />
             <circle cx={j.x} cy={j.y} r={r * 0.42} fill={INK} opacity={0.82} />
             <path d={arcPath(j.x, j.y, r + 4.5, tickA0, tickA0 + 1.1)} fill="none" stroke={BODY_SOFT} strokeWidth={2} />
-            {/* the number badge sits NEXT TO the joint, never on top */}
-            <circle cx={bp.x} cy={bp.y} r={9} fill={CARD} stroke={HAIR} strokeWidth={1.2} />
+            {/* the number badge sits NEXT TO the joint, never on top.
+                D18 (13:25 order, lead): 10.5 u measured 3.7 px at 390
+                (textsize findings) and the mono-only stack sent Arabic-Indic
+                digits to a fallback font. 16 u renders 12.7 px+ on the phone
+                card; --font-arabic carries \u0660-\u0669 in Plex Sans Arabic. */}
+            <circle cx={bp.x} cy={bp.y} r={14} fill={CARD} stroke={HAIR} strokeWidth={1.2} />
             <text
               x={bp.x}
               y={bp.y}
               textAnchor="middle"
               dominantBaseline="central"
-              fontSize={10.5}
+              fontSize={16}
               fontWeight={700}
               fill={INK}
-              fontFamily="var(--font-mono-latin), monospace"
+              fontFamily="var(--font-mono-latin), var(--font-arabic), monospace"
             >
               {arDigits(String(i + 1), lang)}
             </text>

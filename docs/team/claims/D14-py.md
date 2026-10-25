@@ -1,4 +1,4 @@
-task: D14-py   owner: w1   claimed: 2026-10-25T06:37Z (assigned by Director)   heartbeat: 2026-10-25T20:40Z
+task: D14-py   owner: w1   claimed: 2026-10-25T06:37Z (assigned by Director)   heartbeat: 2026-10-25T22:05Z
 files: src/components/animations/ambient/python/py-*-loop*  tests/ci/py-*-loop*.test.mjs  src/lib/python/*  docs/evidence/D/D14/py/  scripts/d14-py-strip.mjs  scripts/gen-concept-manifest.ts (D14 extractor fix)  tests/audit/concept-manifest.json (regenerated)  tests/ci/concept-of-path.test.mjs (anchor 8246, documented)  package.json (test:ci wiring)  — PHONE-SCENE LANE ADDS: src/components/animations/python/py-*-scene-mobile.tsx  py-*-scene.tsx (narrow branch)  tests/ci/py-*-scene-phone.test.mjs  docs/evidence/D/D14/py-phone/  courses/python/concepts/*/meta.yaml (phoneHidden flips)
 status: in_progress   # loops 15/15 DONE + accepted (ORDERS 18:18/18:26); the lane continues per 17:11/17:13: the Python PHONE SCENES
 read-up-to: ORDERS 18:32 (2026-10-25T18:32Z Berlin, newest first re-read on this wake)
@@ -50,4 +50,10 @@ plan:
   3. law test `tests/ci/py-<slug>-scene-phone.test.mjs` (the rb-vision test-D pattern: 390×680 pin, ≥16 u sizes, coord bounds, EN-no-Arabic-digits, file budget) wired into test:ci in the SAME commit;
   4. evidence: AR+EN 390×844 full-viewport PNGs for all 5 steps (docs/evidence/D/D14/py-phone/), every PNG opened (VIEWED.md), vt guided run 390/360/1440 × AR/EN all six checks 0 (<slug>-vt.json);
   5. the P1 row then passes AR+EN at 390 → `phoneHidden: true` flipped off `courses/python/concepts/<id>/meta.yaml`, manifest regenerated, hidden-concepts count law updated 27 → 26−… with the reason in the commit (behaviour change + law in one commit, R7).
-- STATUS: py-variables build starting now (this run). heartbeat 20:40Z.
+- LANDED (one commit per concept, each with law test wired into test:ci, 10 viewed full-viewport PNGs, vt checked=30 ALL SIX 0, phoneHidden flipped, hidden-concepts pins re-truthed):
+  1. py-variables 5f0a4f4 — VIEWING caught the = hidden under the "DeepWire" token (respaced); template for the lane.
+  2. py-types 10bd38f — note-card code readouts wrapped in data-dw-code (Q3.5) after vt bidi=1; re-shot, 0.
+  3. py-conditions e1c01f3 — the execution dot landed ON the grade name label; MTravel fades out over its final stretch.
+  4. py-loops 398df81 — count digits swap DISCRETE (never co-visible ≥ audit floor); condLamp GREEN/DANGER swap inverted→fixed; the DESKTOP s3 had the same inverted swap (fixed in py-loops-scene.tsx).
+  5. py-functions 4b174d2 — note foot y computed from wrapped lines (collision fix); the DESKTOP s4 flying cups chip grazed the local count row (route re-swing, fixed in py-functions-scene.tsx).
+- ORDER 17:11 first five COMPLETE. NEXT: operators, lists, dicts, sets, tuples, oop, modules, files, exceptions, libraries (sub-agents per concept, same bar).

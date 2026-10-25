@@ -55,6 +55,11 @@ import {
   baseAt, chainFrom, expressIn, panAt,
   DRIVE_PATH, MAST_LEN, P_WORLD, PAN_FROM, PAN_TO, ROOM_WALLS,
 } from "./rb-frames-poses";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import {
+  MStage,
+  MStepEverywhere, MStepFrames, MStepRotate, MStepTransform, MStepTree,
+} from "./rb-frames-scene-mobile";
 
 /* ---------- §7 D3: the step-morph adoption (T1/T2/T5) ----------
    The stage is ONE persistent object across the geometry steps —
@@ -198,6 +203,44 @@ export function RbFramesScene({ step, stepT = 0, labels }: GuidedSceneProps<RbFr
       default: return null;
     }
   };
+
+  /* ---------- D8 phone (390): the stacked composition ----------
+     Below 640 px the 960×540 stage fell under the 12 px law; switch
+     to the phone-shaped layout of rb-frames-scene-mobile — the stage
+     band on top (MStage on MVIEW, a fitView derivation of the SAME
+     WORLD_BOUNDS fitted to the phone band), the step's readout panel
+     stacked under it. SSR-safe like the accepted D5 pattern: the
+     server and the first client render stay desktop, then matchMedia
+     flips. The SAME morph clock + live chain feed both compositions —
+     the panels read the SAME tweened frames the stage draws. */
+  const narrow = useNarrowViewport(640);
+  const mStepContent = (s: number) => {
+    switch (s) {
+      case 0: return <MStepFrames labels={L} pCam={pCam} />;
+      case 1: return <MStepTransform labels={L} base={base} cam={cam} tool={tool} pan={pan} />;
+      case 2: return <MStepTree labels={L} base={base} tool={tool} />;
+      case 3: return <MStepRotate labels={L} base={base} cam={cam} pan={pan} pCam={pCam} />;
+      case 4: return <MStepEverywhere labels={L} />;
+      default: return null;
+    }
+  };
+  if (narrow) {
+    return (
+      <Scene title={L.title} dwg="DWG RBT-09 · FRAMES" accentVar={ACC} w={390} h={680}>
+        <Lbl x={195} y={30} size={18} weight={700}>{L.title}</Lbl>
+        {/* T2 leave: the outgoing step fades across the first 200 ms */}
+        {m.active ? <g opacity={1 - clamp01m(m.u / LEAVE_END)}>{mStepContent(m.from)}</g> : null}
+        {/* T1: the persistent stage — room/rover/frames/ball on the phone band */}
+        {hasStage(step) || (m.active && hasStage(m.from)) ? (
+          <g opacity={stageOpacity}>
+            <MStage labels={L} base={base} cam={cam} tool={tool} />
+          </g>
+        ) : null}
+        {/* T2 enter: the incoming step mounts after the morph settles */}
+        {!m.active ? mStepContent(step) : null}
+      </Scene>
+    );
+  }
 
   return (
     <Scene title={L.title} dwg="DWG RBT-09 · FRAMES" accentVar={ACC}>

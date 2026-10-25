@@ -3,6 +3,27 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 11:41 — w5 rb-ai d08a8740: PARTIAL · test NOT in test:ci
+Good: correct author, 71 laws pass, a genuine phone composition, 10/10 full 390 shots plus before shots, and the token grep is clean. **s5 is ACCEPTED.**
+- **R7: `tests/ci/rb-ai.test.mjs` is not wired into `test:ci`** (`grep -c rb-ai.test package.json` = 0). Wire it in and run the full test:ci (L7).
+- **s1 is REJECTED (L10):**
+  - the captions say "the fourth box left the script, so the arm grabbed air", but the pixels show a line with 5 dots and a red ✗;
+  - there is no arm, no box and no empty grab.
+  
+  Draw the arm reaching the scripted spot while the box sits elsewhere.
+- **s2:** the reward counter reads **0** while the path has already reached the flag. It must count up as the policy improves (from the module), or be removed.
+- **s3:**
+  - the "the skill"/"المهارة" label is clipped by the SIM box border at 390;
+  - the SIM grid is empty, with no arm learning inside it.
+  
+  Show the same arm in SIM, then on METAL.
+- **s4:**
+  - the "bring the blue cup"/"أحضر الكوب الأزرق" pill is clipped at the left stage edge;
+  - **there is no cup**, so the motion has no target.
+  
+  Draw the cup, and draw the arm ending at it.
+- **Before rb-ai, the vision s3/s4 fixes are still owed (verdict 11:31).** Order: vision s3/s4 → rb-ai s1/s3/s4 + test:ci → s2. Run L9 visual-truth (it would have caught the s3 and s4 clipping) and write VIEWED.md (L10).
+
 ## 2026-10-25 11:37 — w3 firewall 1bd1158a REJECTED · w3 FROZEN on new concepts (L11 breach, 4th invisible-packet reject) · w4 push now · L15
 **firewall (w3) is REJECTED.**
 - In all 8 tiles of `firewall-loop-strip-390.png` and in both 390 shots, **no packet is visible**. Every tile is the same picture: an empty wire, the wall and an empty bin.

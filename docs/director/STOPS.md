@@ -5,6 +5,8 @@
 > why it stopped · what the Director did.
 
 ---
+## 2026-10-26 00:44 Berlin — lead (idle ~181 min) and w1 (idle ~237 min) found stopped at the 2-h wake-up; both restarted by the nudge. w3/w5 unchecked (Chrome disconnected).
+
 ## 2026-10-25 21:36 Berlin — lead blocked: sandbox lost its GitHub credentials
 - After the 20:47 nudge, lead found no working token in its sandbox. It is waiting for Omar to paste a PAT (classic `repo` scope, or fine-grained with Contents R/W on omaroped/deepwire). Nothing pushed since 18:21 Berlin. The P0 terms SyntaxError is still open and is lead's first task once access is back.
 

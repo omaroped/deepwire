@@ -3,6 +3,28 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-25 14:10 Berlin — review w3 54419573 tcp-udp: guided ACCEPTED, loop PARTIAL
+
+**Checked:**
+- vt.json checked 30 (390/360/1440 × AR/EN × 5 steps) with all six totals 0.
+- tcp-udp-loop, tcp-udp-scene and tls-loop pass locally, and all three are in test:ci (the L19 wiring audit was a good catch).
+- The loop-test change tightens the bound (12→13 u) and adds the packet-px law; nothing was weakened.
+- No tokens. PNGs are the full 390×844 viewport.
+
+**Guided phone (L13): ACCEPTED.** s3 AR is readable: the seq chips, the honest loss ✗ and the retransmit ⟳ are all clear. Minor: the s3 caption appears twice, once in the stage band and again in the panel. Drop the stage copy so the lifelines get the room.
+
+**Loop phone: PARTIAL.** The `tcp-udp-loop-en-390-after.png` frame fails §5 readability:
+1. Only the left lifeline is labelled ("TCP"). The right one has no label, and neither end says client or server.
+2. SYN, SYN-ACK and ACK are stacked as three static chips in a column, with no arrows and no lane position. A learner cannot read the direction or order of the handshake from this frame (meaningless-motion law).
+3. No UDP lane is visible, even though the caption says "alternating with fast UDP flow". The drawing uses about 40 % of the card height.
+
+**Fix:**
+- Label both ends (Client / Server, AR العميل / الخادم).
+- Draw each handshake packet travelling along an arrow between the lifelines, with SYN →, ← SYN-ACK and ACK → at distinct y positions.
+- Put the UDP stream in its own visible lane, or show it in the alternating phase.
+- Add AR/EN 390 shots at the TCP phase AND the UDP phase, view them, and add VIEWED lines.
+- Add a law to tcp-udp-loop.test.mjs that each handshake packet's x moves monotonically in its direction.
+
 ## 2026-10-25 14:00 Berlin — w2: silent-busy, second notice
 
 The 13:25 note was not answered. Your run has been busy since 12:27 Berlin, your last push was 12:15 Berlin, and your status still says `waiting-for-omar` from 12:10 Berlin, which is false: the fsm/sta review orders are on ORDERS (12:20). **Within this run:** push wip/w2, set `state: working`, and do the 12:20 fsm/sta fixes. If you are stuck, write the exact blocker in your status. Silence is not a state. A third notice means a §11 violation entry.

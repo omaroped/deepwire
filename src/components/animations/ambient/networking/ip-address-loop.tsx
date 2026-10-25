@@ -1,84 +1,110 @@
 "use client";
 
 /* ============================================================
-   Ip-address ambient loop (480×270, pure SMIL, 12s)
+   Ip-address ambient loop (480×270, pure SMIL, 24 s — §6 rhythm)
+   ONE clock, ONE idea (§6 L1): the /24 split of ONE private
+   address — the read cursor walks the 32 bits of 192.168.1.10;
+   on the way out the NETWORK half (24 bits) lights, on the way
+   back the HOST half lights. Same bits, two readings — that IS
+   the lesson. Every SMIL string and every geometric constant is
+   computed in ip-address-loop-samples.ts (the accepted D12/D16-nat
+   pattern) — this file renders by reference.
+
    Named elements (semantic-motion law):
    - BitRegister: the 32 bits of 192.168.1.10 (four octets)
    - SweepCursor: the read cursor walking the address bits
    - NetworkHalf / HostHalf: the alternating split highlight
    - AddressChip: the address being decomposed
+
+   SEAM (L4): the cursor's x values are palindromic — it rests at
+   bit 0 with opacity 1 on BOTH cycle ends; both Timed windows rest
+   at opacity 0 across the wrap — first frame == last frame by
+   construction. No animateTransform anywhere.
+
+   FILL (L2): the register spans 385 px = 80.2 % of the stage.
+
+   LABELS (Law 2): below 520 px the 480-wide stage renders ≈ 340 px,
+   so text lands near 0.71 × its units — every label goes through
+   fs() = ×1.42 in the small mode, so the smallest 13 u label
+   RENDERs ≈ 13 px at 390 — ≥ 11 px (the nat/D4l law).
    ============================================================ */
 
 import React from "react";
+export { IP_ADDRESS_LOOP_LABELS } from "./ip-address-loop-texts";
 import { Amb, ALbl, AChip, Timed } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { IP_ADDRESS_LOOP_LABELS } from "./ip-address-loop-texts";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import {
+  ADDR, BITS, NET_BITS, BIT_SIZE, BIT_Y,
+  NET_WINDOW, HOST_WINDOW, NET_RECT, HOST_RECT,
+  NET_LABEL_POS, HOST_LABEL_POS,
+  OCTET_LABELS, OCTET_LABEL_POS, CURSOR, xOf,
+} from "./ip-address-loop-samples";
 
-const BITS = "11000000101010000000000100001010"; // 192.168.1.10
-const DUR = 12;
+/* The manifest generator (scripts/gen-concept-manifest.ts) greps THIS
+   file for `const DUR = N` — keep the declaration here, in lockstep
+   with the samples module (whose DUR the CI test and strip script
+   read). 24 s: one sweep out over the network half, one sweep back
+   over the host half — inside the §6 20–40 s rhythm. */
+export const DUR = 24;
 
-function IpAddressLoopBase({ labels }: { labels: Record<string, string> }) {
-  const size = 9;
-  const gap = 2.5;
-  const groupGap = 9;
-  const total = 32 * size + 28 * gap + 3 * groupGap;
-  const startX = (480 - total) / 2;
-  const bitY = 150;
-
-  const xOf = (i: number) => {
-    const g = Math.floor(i / 8);
-    const k = i % 8;
-    return startX + g * (8 * size + 7 * gap + groupGap) + k * (size + gap);
-  };
+export function IpAddressLoop({ lang }: AmbientSceneProps) {
+  const L = IP_ADDRESS_LOOP_LABELS[lang ?? "ar"];
+  /* D4l: below 520 px the 480-wide stage renders ≈ 340 px, so 13 u
+     text lands near 9 px — scale ×1.42 so it RENDERs ≥ 12 px at 390
+     (the accepted rb-ik/nat law). */
+  const small = useNarrowViewport(520);
+  const fs = (u: number): number => (small ? u * 1.42 : u);
 
   return (
-    <Amb title={labels.title}>
+    <Amb title={L.title}>
       {/* AddressChip — the address being decomposed */}
-      <AChip x={240} y={48} label="192.168.1.10" color="var(--mod-networking)" fontSize={15} />
+      <AChip x={240} y={48} label={ADDR} color="var(--mod-networking)" fontSize={fs(15)} />
 
-      {/* NetworkHalf highlight — first half of the cycle */}
-      <Timed start={0} end={0.5} dur={DUR}>
+      {/* NetworkHalf highlight — the cursor's way out (bits 0–23) */}
+      <Timed start={NET_WINDOW.start} end={NET_WINDOW.end} dur={DUR}>
         <rect
-          x={startX - 5}
-          y={bitY - 12}
-          width={xOf(23) + size - startX + 10}
-          height={size + 24}
+          x={NET_RECT.x}
+          y={NET_RECT.y}
+          width={NET_RECT.w}
+          height={NET_RECT.h}
           rx={7}
           fill="var(--mod-networking)"
           opacity={0.16}
         />
-        <ALbl x={startX + (xOf(23) + size - startX) / 2} y={bitY + 34} size={15} fill="var(--mod-networking-text)">
-          {labels.network}
+        <ALbl x={NET_LABEL_POS.x} y={NET_LABEL_POS.y} size={fs(15)} fill="var(--mod-networking-text)">
+          {L.network}
         </ALbl>
       </Timed>
 
-      {/* HostHalf highlight — second half of the cycle */}
-      <Timed start={0.5} end={1} dur={DUR}>
+      {/* HostHalf highlight — the cursor's way back (bits 24–31) */}
+      <Timed start={HOST_WINDOW.start} end={HOST_WINDOW.end} dur={DUR}>
         <rect
-          x={xOf(24) - 5}
-          y={bitY - 12}
-          width={xOf(31) + size - xOf(24) + 10}
-          height={size + 24}
+          x={HOST_RECT.x}
+          y={HOST_RECT.y}
+          width={HOST_RECT.w}
+          height={HOST_RECT.h}
           rx={7}
           fill="var(--accent)"
           opacity={0.18}
         />
-        <ALbl x={(xOf(24) + xOf(31) + size) / 2} y={bitY + 34} size={15} fill="var(--accent)">
-          {labels.host}
+        <ALbl x={HOST_LABEL_POS.x} y={HOST_LABEL_POS.y} size={fs(15)} fill="var(--accent)">
+          {L.host}
         </ALbl>
       </Timed>
 
-      {/* BitRegister — the 32 bits */}
+      {/* BitRegister — the 32 bits (the split derives from PREFIX) */}
       {BITS.split("").map((b, i) => {
-        const isNet = i < 24;
+        const isNet = i < NET_BITS;
         const color = isNet ? "var(--mod-networking)" : "var(--accent)";
         return (
           <rect
             key={i}
             x={xOf(i)}
-            y={bitY}
-            width={size}
-            height={size}
+            y={BIT_Y}
+            width={BIT_SIZE}
+            height={BIT_SIZE}
             rx={2}
             fill={b === "1" ? color : "var(--card)"}
             stroke={color}
@@ -88,13 +114,13 @@ function IpAddressLoopBase({ labels }: { labels: Record<string, string> }) {
         );
       })}
 
-      {/* SweepCursor — walks the 32 bits across the full cycle */}
+      {/* SweepCursor — walks the 32 bits, out and back (palindrome) */}
       <g>
         <rect
-          x={xOf(0) - 2}
-          y={bitY - 7}
-          width={size + 4}
-          height={size + 14}
+          x={CURSOR.x0}
+          y={CURSOR.y}
+          width={CURSOR.w}
+          height={CURSOR.h}
           rx={3}
           fill="none"
           stroke="var(--net-amber)"
@@ -102,26 +128,21 @@ function IpAddressLoopBase({ labels }: { labels: Record<string, string> }) {
         >
           <animate
             attributeName="x"
-            values={`${xOf(0) - 2};${xOf(31) - 2};${xOf(31) - 2};${xOf(0) - 2};${xOf(0) - 2}`}
-            keyTimes="0;0.46;0.5;0.96;1"
+            values={CURSOR.xValues}
+            keyTimes={CURSOR.xKeyTimes}
             dur={`${DUR}s`}
             repeatCount="indefinite"
           />
-          <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.46;0.48;0.98;1" dur={`${DUR}s`} repeatCount="indefinite" />
+          <animate attributeName="opacity" values={CURSOR.opValues} keyTimes={CURSOR.opKeyTimes} dur={`${DUR}s`} repeatCount="indefinite" />
         </rect>
       </g>
 
       {/* octet group markers */}
-      {[0, 1, 2, 3].map((g) => (
-        <ALbl key={g} x={xOf(g * 8) + (8 * size + 7 * gap) / 2} y={bitY - 20} size={13} fill="var(--ink-2)">
-          {["192", "168", "1", "10"][g]}
+      {OCTET_LABEL_POS.map((p, g) => (
+        <ALbl key={g} x={p.x} y={p.y} size={fs(13)} fill="var(--ink-2)">
+          {OCTET_LABELS[g]}
         </ALbl>
       ))}
     </Amb>
   );
-}
-
-export function IpAddressLoop({ labels }: AmbientSceneProps) {
-  const l = (labels ?? IP_ADDRESS_LOOP_LABELS.ar) as Record<string, string>;
-  return <IpAddressLoopBase labels={l} />;
 }

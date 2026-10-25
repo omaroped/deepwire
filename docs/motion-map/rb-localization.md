@@ -6,9 +6,7 @@ Every row: a moving element, the idea it teaches, and which guided steps the ide
 
 | scene | element | idea | teaches (steps) | carrier |
 |---|---|---|---|---|
-| ambient | `cloud-b` | `filter-cycle` | the cloud scatters with motion, sensing weighs it, resampling converges it — one full filter cycle every eight seconds, and the robot is kidnapped on the fourth so the cloud re-spreads (ambient rhythm) | g |
-| ambient | `cloud-a` | `filter-cycle` | the cloud scatters with motion, sensing weighs it, resampling converges it — one full filter cycle every eight seconds, and the robot is kidnapped on the fourth so the cloud re-spreads (ambient rhythm) | g |
+| ambient | `cloud-b` | `filter-cycle` + `cloud-morph` | the cloud scatters with motion, sensing weighs it, resampling converges it — one full filter cycle every eight seconds, and the robot is kidnapped on the fourth so the cloud re-spreads (steps 2, 3, 4) + every particle applies the same motion with its own noise; the belief ticks travel from spread to convergence frame by frame (steps 2, 3, 4) | g |
+| ambient | `cloud-a` | `filter-cycle` + `cloud-morph` | the cloud scatters with motion, sensing weighs it, resampling converges it — one full filter cycle every eight seconds, and the robot is kidnapped on the fourth so the cloud re-spreads (steps 2, 3, 4) + every particle applies the same motion with its own noise; the belief ticks travel from spread to convergence frame by frame (steps 2, 3, 4) | g |
 | ambient | `robot-b` | `filter-cycle` | the cloud scatters with motion, sensing weighs it, resampling converges it — one full filter cycle every eight seconds, and the robot is kidnapped on the fourth so the cloud re-spreads (ambient rhythm) | g |
-
-Declared but never visualized (the gate fails these as dead-ideas): `cloud-morph`, `err-drop`
 

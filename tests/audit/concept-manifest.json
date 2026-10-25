@@ -370,7 +370,7 @@
       "titleEn": "Path Planning",
       "minutes": 7,
       "difficulty": 3,
-      "loopPeriodSec": 12
+      "loopPeriodSec": 24
     },
     {
       "id": "rb-vision",

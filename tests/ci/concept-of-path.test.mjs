@@ -151,7 +151,11 @@ ok("state estimate equals the canonical state math for the full catalog", () => 
   // and chord dash claimed via declared motionIdeas patrol-drive/loop-snap/drift-bend;
   // the refresh drops the old rb-slam scene's retired entries)
   // D8: rb-frames rebuilt on the kit (SE2 transform chain + live P readouts, 24s closed-lap loop) raised 6902 → 6998)
-  assert(r.estimatedStates === 6998, `estimatedStates=${r.estimatedStates}`);
+  // D9: rb-planning rebuilt on the pure A* (frontier replay scene, generated 24s
+  // loop, 390 composition) raised 6998 → 7094 (+96); motion-map ratchet TIGHTENED:
+  // 1386 → 1368 known, 0 new, 0 tombstones (8 movers claimed via declared
+  // astar-cycle ideas; D6's two tombstoned claims relocated to lawful parents))
+  assert(r.estimatedStates === 7094, `estimatedStates=${r.estimatedStates}`);
 });
 
 /* ---------- 5. first-match-wins determinism ---------- */

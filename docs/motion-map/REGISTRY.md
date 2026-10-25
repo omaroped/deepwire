@@ -21,7 +21,9 @@ reuse a canonical id there when the concept visualizes a canonical idea.
 | concept | ideas declared | claims |
 |---|---|---|
 | `rb-kinematics` | `chain-term`, `sweep-arc` | 2 |
-| `rb-localization` | `filter-cycle`, `cloud-morph`, `err-drop` | 3 |
+| `rb-localization` | `filter-cycle`, `cloud-morph` | 3 |
+| `rb-slam` | `patrol-drive`, `drift-bend`, `loop-snap` | 5 |
+| `rb-planning` | `astar-cycle` | 1 |
 | `py-loops` | `bead-window`, `pointer-holds`, `readout-sync`, `output-accumulate` | 4 |
 | `py-oop` | `class-stamp`, `card-birth`, `attribute-stamp`, `impact-flash`, `belt-flow` | 8 |
 

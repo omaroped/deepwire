@@ -77,7 +77,7 @@ const TINT: Record<Layer["role"], string> = { amber: AMBER, green: GREEN, violet
    GENERATED (values[0] == values[last] == 0, keyTimes span [0,1]). */
 function TintRect({ layer }: { layer: Layer }) {
   return (
-    <rect x={layer.x} y={layer.y} width={layer.w} height={layer.h} rx={2.5} fill={TINT[layer.role]} opacity={0}>
+    <rect data-motion-map="frontier:astar-cycle" x={layer.x} y={layer.y} width={layer.w} height={layer.h} rx={2.5} fill={TINT[layer.role]} opacity={0}>
       <animate attributeName="opacity" values={layer.op} keyTimes={layer.kt} dur={`${DUR}s`} repeatCount="indefinite" calcMode="discrete" />
     </rect>
   );
@@ -124,12 +124,12 @@ export function RbPlanningLoop({ lang }: AmbientSceneProps) {
           (keep in sync with samples): fades out 400 ms at 20 s, back
           in 400 ms at 23.6→24 s over coincident pixels (everything
           inside is dim at both ends — L4). */}
-      <g>
+      <g data-motion-map="grid-fade:astar-cycle">
         <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.83333;0.85;0.98333;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
 
         {/* the frontier flood: amber open tints → green closed tints,
             each at its real event time from buildAstarRun().events */}
-        <g data-motion-map="frontier:astar-cycle">
+        <g>
           {LAYERS.filter((l) => l.role !== "violet").map((l) => (
             <TintRect key={`f${l.role}-${l.x}-${l.y}`} layer={l} />
           ))}
@@ -137,11 +137,11 @@ export function RbPlanningLoop({ lang }: AmbientSceneProps) {
 
         {/* the path: violet cells light in order + the polyline draws
             (dasharray 1 1 on pathLength 1, span 2 = one dash period) */}
-        <g data-motion-map="path-cells:astar-cycle">
+        <g>
           {LAYERS.filter((l) => l.role === "violet").map((l) => (
             <TintRect key={`p${l.x}-${l.y}`} layer={l} />
           ))}
-          <path d={PATH_D} pathLength={1} fill="none" stroke={VIOLET} strokeWidth={3} strokeDasharray="1 1" opacity={0.9}>
+          <path data-motion-map="path-cells:astar-cycle" d={PATH_D} pathLength={1} fill="none" stroke={VIOLET} strokeWidth={3} strokeDasharray="1 1" opacity={0.9}>
             {/* draw-on 9→12 s, then hidden again inside the LIT mask's
                 opacity-0 window (DRAW_V/DRAW_KT in rb-planning-loop-
                 samples.ts — keep in sync; scan-smil verifies the dash
@@ -153,17 +153,17 @@ export function RbPlanningLoop({ lang }: AmbientSceneProps) {
         {/* the greedy foil: the dashed straight line darts out at
             12.2 s and slams wall B at 12.5 s (discrete windows —
             keep in sync with samples GREEDY inT/hitT/flashOffT) */}
-        <g>
+        <g data-motion-map="path-cells:astar-cycle">
           <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.5083;0.87;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="discrete" />
           <line x1={GREEDY.x1} y1={GREEDY.y1} x2={GREEDY.x2} y2={GREEDY.y2} stroke={DANGER} strokeWidth={2} strokeDasharray="5 4" opacity={0.85} />
         </g>
-        <g>
+        <g data-motion-map="path-cells:astar-cycle">
           <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.5208;0.87;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="discrete" />
           <line x1={GREEDY.hit.x + 5} y1={GREEDY.hit.y + 5} x2={GREEDY.hit.x + GREEDY.hit.w - 5} y2={GREEDY.hit.y + GREEDY.hit.h - 5} stroke={DANGER} strokeWidth={2.4} strokeLinecap="round" />
           <line x1={GREEDY.hit.x + GREEDY.hit.w - 5} y1={GREEDY.hit.y + 5} x2={GREEDY.hit.x + 5} y2={GREEDY.hit.y + GREEDY.hit.h - 5} stroke={DANGER} strokeWidth={2.4} strokeLinecap="round" />
         </g>
         {/* the brief danger flash on the hit cell: 12.5→13.0 s */}
-        <rect x={GREEDY.hit.x} y={GREEDY.hit.y} width={GREEDY.hit.w} height={GREEDY.hit.h} rx={2.5} fill={DANGER} opacity={0}>
+        <rect data-motion-map="greedy-flash:astar-cycle" x={GREEDY.hit.x} y={GREEDY.hit.y} width={GREEDY.hit.w} height={GREEDY.hit.h} rx={2.5} fill={DANGER} opacity={0}>
           <animate attributeName="opacity" values="0;0.45;0;0" keyTimes="0;0.5208;0.5417;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="discrete" />
         </rect>
       </g>
@@ -176,10 +176,12 @@ export function RbPlanningLoop({ lang }: AmbientSceneProps) {
       <g data-motion-map="robot:astar-cycle">
         <animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.83333;0.85;0.87083;0.8875;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
         <g transform={`translate(${START_POSE.x} ${START_POSE.y})`}>
-          <animateTransform attributeName="transform" type="translate" values={R_T} keyTimes={R_T_KT} dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
-          <g>
-            <animateTransform attributeName="transform" type="rotate" values={R_ROT} keyTimes={R_ROT_KT} dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
-            <RobotGlyph />
+          <g data-motion-map="robot:astar-cycle">
+            <animateTransform attributeName="transform" type="translate" values={R_T} keyTimes={R_T_KT} dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
+            <g data-motion-map="robot-heading:astar-cycle">
+              <animateTransform attributeName="transform" type="rotate" values={R_ROT} keyTimes={R_ROT_KT} dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
+              <RobotGlyph />
+            </g>
           </g>
         </g>
       </g>

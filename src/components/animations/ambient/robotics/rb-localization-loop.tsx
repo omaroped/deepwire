@@ -145,12 +145,12 @@ export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
       {/* the true robot (cycles 1–3) — translate (outer g) > rotate
           (child g, the D4 nested-child pivot fix) > glyph. Fades out
           under the kidnap, fades back in on the coincident wrap pose. */}
-      <g>
+      <g data-motion-map="robot-a:filter-cycle">
         <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.75;0.7625;0.9875;1" dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
-        <g>
-          <animateTransform attributeName="transform" type="translate" values={R_T} keyTimes={KT} dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" data-motion-map="robot-a:filter-cycle" />
-          <g>
-            <animateTransform attributeName="transform" type="rotate" values={R_ROT} keyTimes={KT} dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" data-motion-map="robot-a-heading:filter-cycle" />
+        <g data-motion-map="robot-a:filter-cycle">
+          <animateTransform attributeName="transform" type="translate" values={R_T} keyTimes={KT} dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
+          <g data-motion-map="robot-a-heading:filter-cycle">
+            <animateTransform attributeName="transform" type="rotate" values={R_ROT} keyTimes={KT} dur={`${DUR}s`} repeatCount="indefinite" calcMode="linear" />
             <RobotGlyph />
           </g>
         </g>

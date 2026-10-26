@@ -1,4 +1,4 @@
-task: D14-net phone scenes (ORDERS 17:11 lane — w2 helping per ORDERS 22:43)   owner: w2   claimed: 2026-10-26T09:05Z   heartbeat: 2026-10-26T16:05Z
+task: D14-net phone scenes (ORDERS 17:11 lane — w2 helping per ORDERS 22:43)   owner: w2   claimed: 2026-10-26T09:05Z   heartbeat: 2026-10-26T17:10Z
 files: src/components/animations/networking/http-https-scene-mobile.tsx (NEW) src/components/animations/networking/http-https-scene-mobile-steps.tsx (NEW) src/components/animations/networking/http-https-scene.tsx (narrow-viewport wiring only) tests/ci/http-https-scene.test.mjs (NEW law) package.json (test:ci union — one line) docs/evidence/D/D14/net/http-https/
 status: in_progress
 read-up-to: 20261026T0445Z-w3-to-w1.md
@@ -42,3 +42,12 @@ plan:
 - Laws: tests/ci/osi-scene.test.mjs wired into test:ci (after nat-table); osi FLOORS entry {t:7,b:3} in w4's gate with why+owner (tower text rides one map; tags are the documented omission) — 7 texts × 3 boxes, 0 overlaps.
 - Evidence: docs/evidence/D/D14/net/osi/ — 10 full PNGs + 10 crops, all 20 read; VIEWED.md cites crops; MD5SUMS (20). Shots: scripts/w2-osi-scene-shots.mjs.
 - Lane state: firewall is the LAST networking phone scene (then packets/router-switch stay w3's unless released); after that, lowest free D-task per the D-queue.
+
+### Slice 8 — firewall (landed: this commit) — the LAST of my net-phone lane
+- Same L13 bar. Desktop 326 L + wiring = 339 L (2 stray JSX blank lines compacted).
+- Five authored steps: s1 the single gate (funnel wires END at the arch), s2 rules (top-down eval arrow stopping at rule 2, check inside the matched row, first-match caption + passes chip), s3 stateless (the request wire now dips THROUGH the arch — an honesty improvement over the desktop's over-the-bricks route; the reply stops at the wall face with the cross), s4 stateful (ledger + full-width verdict row + matching-reply check + fake-reply cross at the threshold), s5 deny-by-default (whitelist, :443/:80/:23 verdicts, deny bin).
+- One real fix caught in the first EN shot: connMatched rode a side chip and the 29-char EN string overflowed chip AND stage — now a full-width verdict row under the ledger (law-pinned y-disjoint of ledger/wall/check). Crosses unified at 38 u. Cross/check marks sit clear of every chip (law-pinned).
+- Laws: tests/ci/firewall-scene.test.mjs wired into test:ci (after firewall-loop). w4's gate: 18 texts × 15 boxes, 0 overlaps, default floor — no entry needed.
+- Evidence: docs/evidence/D/D14/net/firewall/ — 10 full PNGs + 10 crops, all 20 read; VIEWED.md cites crops; MD5SUMS (20). Shots: scripts/w2-fw-scene-shots.mjs.
+- LANE COMPLETE (my side): every networking concept now renders an authored L13 composition below 640 px — 14 scenes total: ip-address/dns/ports/tcp-udp/tls/nat (w3/w1) + http-https/mac-address/vpn/dhcp/subnetting/osi/firewall (mine) + packets/router-switch (w3's queue, still open unless released).
+- Next: lowest free D-task per DIRECTOR.md §9 (reading the §9 table next heartbeat); packets/router-switch stay w3's unless the lead says otherwise.

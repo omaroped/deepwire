@@ -17,6 +17,8 @@ import { motion } from "framer-motion";
 import { Scene, Device, Wire, Lbl, Chip, Note, Check, Cross } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { FirewallLabels } from "./firewall-labels";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { MFirewallStage, MStepWall, MStepRules, MStepStateless, MStepStateful, MStepDefault } from "./firewall-scene-mobile";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -53,6 +55,19 @@ function Wall({ x, y, w = 84, h = 170 }: { x: number; y: number; w?: number; h?:
 
 export function FirewallScene({ step, labels }: GuidedSceneProps<FirewallLabels>) {
   const L = labels;
+  /* L13 phone composition below 640 px — same steps, same truths. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <MFirewallStage labels={L}>
+        {step === 0 ? <MStepWall labels={L} /> : null}
+        {step === 1 ? <MStepRules labels={L} /> : null}
+        {step === 2 ? <MStepStateless labels={L} /> : null}
+        {step === 3 ? <MStepStateful labels={L} /> : null}
+        {step === 4 ? <MStepDefault labels={L} /> : null}
+      </MFirewallStage>
+    );
+  }
   return (
     <Scene title={L.title} dwg="DWG NET-14 · FIREWALL" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>
@@ -138,7 +153,6 @@ function StepRules({ labels }: { labels: FirewallLabels }) {
             <rect x={300} y={r.y - 22} width={260} height={38} rx={9} fill={i === 1 ? `color-mix(in srgb, ${GREEN} 14%, var(--card))` : "var(--panel)"} stroke={i === 1 ? GREEN : "transparent"} strokeWidth={1.6} />
             <Lbl x={316} y={r.y - 3} size={13.5} weight={700} anchor="start" fill={r.color}>
               {r.text}
-            
             </Lbl>
           </motion.g>
         ))}
@@ -232,8 +246,7 @@ function StepStateful({ labels }: { labels: FirewallLabels }) {
         />
         <Lbl x={480} y={182} size={12} weight={700} anchor="middle" fill={GREEN}>
           {labels.connRow}
-        
-            </Lbl>
+        </Lbl>
       </motion.g>
 
       <Device x={130} y={320} kind="laptop" color={CYAN} scale={1.25} />

@@ -96,17 +96,12 @@ const DEVICE_EXTENTS = {
 /* ---------- the explicit allow-list (why + owner, or it does not belong here) ---------- */
 /* text: the resolved string, or "L:<key>" when resolved through the labels module.
  * target: "<Kind>@<x>,<y>" for primitives, "<Local>@<x>,<y>" for scene glyphs. */
-const ALLOWED = [
-  {
-    scene: "vpn",
-    step: "MStepUnwrap",
-    locale: "en",
-    text: "L:wrapperRemoved",
-    target: "Check@604,172",
-    why: "ORDERS 14:07: the s4 check icon covers the 'w' of «wrapper removed» — w2 owns the fix (move the icon or pad the label, extend Law 7b). DELETE THIS ENTRY when the fix lands; the selftest keeps proving the detector still fires.",
-    owner: "w2",
-  },
-];
+/* The vpn EN s4 entry (Check@604,172 ∩ «wrapper removed», ORDERS 14:07)
+ * was DELETED per its own text: w2's fix landed (1b69c90 — Law 7c, icon
+ * 590 / label 782, re-shot AR+EN). The red-before proof lives on in the
+ * selftest below, which re-runs the detector on the documented rejected
+ * geometry. */
+const ALLOWED = [];
 
 /* ---------- text metrics (calibrated estimates, not lies: the model is stated) ---------- */
 const AR = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
@@ -451,20 +446,28 @@ for (const f of live) {
 ok(`no un-allow-listed text×icon/chip/glyph intersection in any networking phone scene (AR+EN)`, live.length === 0);
 
 /* ---------- selftest: the red-before proof (R7) ---------- */
-/* Re-run vpn with the allow-list bypassed: the detector MUST fire on the
- * exact pair the Director saw in the EN s4 PNG (Check over «wrapper
- * removed»), and MUST stay silent for the AR string — «نُزع الغلاف» is
- * shorter and clears the icon, so an AR firing would be a model false
- * positive. If the EN hit stops firing, the gate is blind and the
- * ALLOWED entry would be hiding a real miss. */
+/* The defect this gate was born from (vpn EN s4 Check ∩ «wrapper removed»,
+ * ORDERS 14:07) is FIXED — Law 7c moved the icon to x=590 and the label to
+ * x=782. The proof must not die with the defect: the selftest patches the
+ * two constants back to the DOCUMENTED rejected geometry (icon 604 / label
+ * 740 — the exact PNG the Director opened) and re-runs the detector on that
+ * fixture. It MUST fire on the EN pair there, and MUST stay silent for the
+ * AR string — «نُزع الغلاف» is shorter and clears the icon, so an AR firing
+ * would be a model false positive. If the EN hit stops firing, the gate is
+ * blind. A live EN firing would mean the fix regressed (the allow-list entry
+ * is gone, so the main run would fail red too). */
 {
   const vpnSrc = fs.readFileSync(path.join(NET, "vpn-scene-mobile-steps.tsx"), "utf8");
+  const stale = vpnSrc
+    .replace("<Check x={590} y={172}", "<Check x={604} y={172}")
+    .replace("<Lbl x={782} y={172} size={38} weight={700} anchor=\"middle\" fill={GREEN}>", "<Lbl x={740} y={172} size={38} weight={700} anchor=\"middle\" fill={GREEN}>");
+  ok(`selftest (fixture): the stale-geometry patch applied (icon 604 / label 740 — the ORDERS 14:07 PNG)`, stale !== vpnSrc && stale.includes("<Check x={604} y={172}") && stale.includes("<Lbl x={740} y={172}"));
   const labelsMod = await import(path.join(NET, "vpn-labels.ts"));
-  const raw = extractScene("vpn", vpnSrc, labelsMod.VPN_SCENE_LABELS);
+  const raw = extractScene("vpn", stale, labelsMod.VPN_SCENE_LABELS);
   const hit = (loc) => raw.findings.find((f) => f.step === "MStepUnwrap" && f.locale === loc && f.text === "L:wrapperRemoved" && f.target === "Check@604,172");
-  ok(`selftest (red-before): the detector fires on vpn EN s4 Check ∩ «wrapper removed» (ORDERS 14:07 PNG)`, hit("en") != null);
+  ok(`selftest (red-before): the detector fires on the rejected vpn EN s4 geometry (Check 604 ∩ «wrapper removed», ORDERS 14:07 PNG)`, hit("en") != null);
   ok(`selftest (precision): the shorter AR string «نُزع الغلاف» clears the icon — no false positive`, hit("ar") == null);
-  ok(`selftest (tightness): every live finding is the allow-listed vpn EN pair — the list is not a dumping ground`, live.every((f) => f.scene === "vpn" && f.step === "MStepUnwrap" && f.locale === "en" && f.text === "L:wrapperRemoved"));
+  ok(`selftest (green-after): the live vpn scene has no Check ∩ «wrapper removed» finding in either locale (w2's Law-7c fix holds)`, ("en ar".split(" ")).every((loc) => reports.find((r) => r.slug === "vpn").findings.find((f) => f.step === "MStepUnwrap" && f.locale === loc && f.text === "L:wrapperRemoved" && f.target.startsWith("Check@")) == null));
 }
 
 console.log(`scene-overlap: ${reports.length} scenes · ${totalTexts} texts × ${totalTargets} boxes checked (AR+EN) · ${live.length} un-allow-listed overlap(s) · ${totalSkipped} dynamic sites skipped`);

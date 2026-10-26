@@ -105,3 +105,12 @@ plan:
 ### py-libraries landed — 15th un-hidden (12 flagged) — THE 15/15 SWEEP IS COMPLETE — <sha on push> (2026-10-26)
 - One commit: scene-mobile (391 L) + narrow branch (desktop 396 L) + law test (wired same commit) + 10 VIEWED full-viewport PNGs + vt checked=30 ALL SEVEN 0 + codeorder 0 FIRST TRY (py-libraries-vt.json). No defects.
 - D14-py lane state: ALL 15 python concepts now have an authored-at-390 phone scene, a wired law test, viewed AR+EN evidence, and phoneHidden flipped. The lane goes to review (the 12:07/14:07 four-scene SPLIT is next in this claim, then the L21 py-lists s3 leader cosmetic).
+
+### The 12:07/14:07 four-scene split LANDED — lists/dicts/sets/tuples — <sha on push> (2026-10-26)
+- The phone compositions were ALREADY in their own modules (py-*-scene-mobile.tsx landed with the lane); the real residue was w3's compaction damage: over-160-char lines (7/5/8/6 in the desktop scenes) and file budgets that left no room to unwrap. The split is now REAL module extraction, on the accepted D6 pattern:
+  - desktop: py-<slug>-scene.tsx + py-<slug>-scene-parts.tsx (the biggest step moved out: comprehension/comprehension/race/dict-key);
+  - mobile: py-<slug>-scene-mobile.tsx + py-<slug>-scene-mobile-parts.tsx (shared phone primitives + the later steps moved out);
+  - every over-160-char line wrapped (imports, header comments, JSX prop rows, tspan runs) — 40+ lines across the 16 files.
+- FINAL STATE (16 files): desktop 326/358/335/323, desktop-parts 104/63/86/113, mobile 189/206/183/160, mobile-parts 239/234/249/300 — ALL ≤400, ZERO lines >160 chars in all 16. Headers readable (the packed step-5+Phone header lines unwrapped).
+- Zero content change (the sub-agent wrap was proven byte-identical on non-whitespace; the extractions move code verbatim, verified by typecheck + the four scene-phone laws + the four loop laws + lint + a render probe (8/8 clean: 4 concepts × AR/EN, 0 pageerrors) + a smoke vt at 390 AR+EN × 5 steps = 40 pages ALL SEVEN 0).
+- w3's ≤160-char line law can now land green on all of them.

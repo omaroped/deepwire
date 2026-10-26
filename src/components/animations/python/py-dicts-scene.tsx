@@ -3,10 +3,13 @@
 /* Py-dicts guided scene (960×540) — DWG PY-08 · DICTS
    The through-line: a dict is a cabinet of labeled drawers.
    1. the cabinet assembles — the frame draws itself, labeled drawers slide in, each key plate STAMPS onto its drawer
-   2. the split-stage race — left: a scanner sweeps a list cell by cell to find "city"; right: the key chip flies STRAIGHT to its drawer in one beat — the jump wins
+   2. the split-stage race — left: a scanner sweeps a list cell by cell to find "city"; right: the key
+      chip flies STRAIGHT to its drawer in one beat — the jump wins
    3. .get() fallback — the key queries a MISSING drawer (danger-dashed); the fallback value pops from the side pocket and fills the answer slot — no crash
    4. insertion order (stepT-driven): pairs insert one by one, queue stamps 1,2,3 land per drawer, then print(user) highlights its rows in the SAME order
-   5. a comprehension cabinet — the code line sweeps its glow, drawers pop as it executes, final cabinet Aura Phone (D14-py): below 640 px the scene renders the authored-at-phone 390×680 composition of py-dicts-scene-mobile via the SSR-safe useNarrowViewport(640) branch (D4l — server + first client render stay desktop).
+   5. a comprehension cabinet — the code line sweeps its glow, drawers pop as it executes, final cabinet Aura
+   Phone (D14-py): below 640 px the scene renders the authored-at-phone 390×680 composition of
+   py-dicts-scene-mobile via the SSR-safe useNarrowViewport(640) branch (D4l — server + first client render stay desktop).
 */
 
 import React from "react";
@@ -15,13 +18,21 @@ import { Scene, Lbl, Chip, Check, Cross, Aura, useMeasuredTextWidth } from "../s
 import { CodeTspan, useMeasuredWidths } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyDictsLabels } from "./py-dicts-labels";
-import { PY_DICTS_SCENE_T1, PY_DICTS_SCENE_T2, PY_DICTS_SCENE_T3, PY_DICTS_SCENE_X4, PY_DICTS_SCENE_T5, PY_DICTS_SCENE_X6, PY_DICTS_SCENE_T7, PY_DICTS_SCENE_T8, PY_DICTS_SCENE_T9, PY_DICTS_SCENE_T10, PY_DICTS_SCENE_T11 } from "./py-dicts-scene-texts";
-import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, lerp, win, flyerAt, Pop, Fade, ScanCell, Drawer, MissingSlot, SlotDashed, KeyChip, StampBadge } from "./py-dicts-kit";
+import {
+  PY_DICTS_SCENE_T1, PY_DICTS_SCENE_T2, PY_DICTS_SCENE_T3, PY_DICTS_SCENE_X4, PY_DICTS_SCENE_T5,
+  PY_DICTS_SCENE_X6, PY_DICTS_SCENE_T7, PY_DICTS_SCENE_T8, PY_DICTS_SCENE_T9, PY_DICTS_SCENE_T10,
+  PY_DICTS_SCENE_T11,
+} from "./py-dicts-scene-texts";
+import {
+  ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, lerp, win, flyerAt,
+  Pop, Fade, ScanCell, Drawer, MissingSlot, SlotDashed, KeyChip, StampBadge,
+} from "./py-dicts-kit";
 import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { PyDictsMobileScene } from "./py-dicts-scene-mobile";
+import { StepComprehension } from "./py-dicts-scene-parts";
 
 export function PyDictsScene({ step, stepT = 0, labels }: GuidedSceneProps<PyDictsLabels>) {
   const L = labels;
@@ -325,7 +336,8 @@ function StepOrder({ labels: L, stepT }: { labels: PyDictsLabels; stepT: number 
           return (
             <g key={`row-${i}`}>
               <rect x={536} y={245 + i * 34} width={328} height={26} rx={6} fill={GREEN} opacity={0.14 * vis} />
-              <text x={550} y={258 + i * 34} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true" opacity={0.35 + 0.65 * vis}>
+              <text x={550} y={258 + i * 34} className="svg-lbl" fontSize={12.5} dominantBaseline="middle"
+                fill="var(--stage-ink)" data-dw-code="true" opacity={0.35 + 0.65 * vis}>
                 <CodeTspan text={keys[i]} fill={GREEN} />
                 <tspan fill="var(--ink-2)">: </tspan>
                 <CodeTspan text={p.v} fill={CYAN} />
@@ -341,55 +353,6 @@ function StepOrder({ labels: L, stepT }: { labels: PyDictsLabels; stepT: number 
         <Chip x={480} y={470} label={L.insertionOrder} color={AMBER} fontSize={11.5} h={27} />
       </g>
       {wEl}
-    </motion.g>
-  );
-}
-
-/* ---------- Step 5: a cabinet born in one line ---------- */
-
-const COMP_Y = [216, 294, 372];
-
-function StepComprehension({ labels: L }: { labels: PyDictsLabels }) {
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
-        {L.s5Hint}
-      </Lbl>
-      <Fade delay={0.25} y={-8}>
-        {/* the D15 shared panel — the comprehension row runs */}
-        <PyCodePanel x={250} y={154} w={460} active={0} lines={[
-          <text key="comp-row" className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
-            <tspan fill={VIOLET}>squares</tspan>
-            <tspan fill="var(--ink-2)"> = {"{"}</tspan>
-            <tspan fill={VIOLET}>n</tspan>
-            <tspan fill="var(--ink-2)">: </tspan>
-            <tspan fill={CYAN}>n**2</tspan>
-            <tspan fill={AMBER}> for </tspan>
-            <tspan fill={VIOLET}>n</tspan>
-            <tspan fill={AMBER}> in </tspan>
-            <tspan fill={CYAN}>(1, 2, 3)</tspan>
-            <tspan fill="var(--ink-2)">{"}"}</tspan>
-          </text>,
-        ]} />
-        {/* the code line sweeps its glow as it executes — re-aligned
-            to the shared panel's row band (y 158–180) */}
-        <motion.rect x={258} y={158} width={110} height={22} rx={8} fill={ACC}
-          initial={{ opacity: 0.1, x: 0 }} animate={{ opacity: [0.1, 0.16, 0.1], x: [0, 170, 340] }}
-          transition={{ delay: 0.5, duration: 2.0, times: [0, 0.5, 1], ease: "linear" }} />
-      </Fade>
-      {/* final cabinet Aura (sanctioned pulse) */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.3, duration: 0.6 }}>
-        <Aura x={530} y={315} r={160} color={ACC} />
-      </motion.g>
-      {["1", "2", "3"].map((k, i) => (
-        <motion.g key={k} initial={{ opacity: 0, scale: 0.72 }} animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.95 + i * 0.25, ...EASE }} style={{ transformOrigin: `530px ${COMP_Y[i] + 29}px` }}>
-          <Drawer x={390} y={COMP_Y[i]} w={280} k={k} v={["1", "4", "9"][i]} platePop={1.2 + i * 0.25} />
-        </motion.g>
-      ))}
-      <Fade delay={2.55} y={8}>
-        <Chip x={480} y={470} label={L.comprehension} color={ACC} fontSize={12} h={27} />
-      </Fade>
     </motion.g>
   );
 }

@@ -3,11 +3,16 @@
 /* Py-tuples guided scene (960×540) — DWG PY-10 · TUPLES
    The through-line: a tuple is a frozen record — you can read
    it, unpack it, swap through it, and hash it — never mutate it.
-   1. freeze — three value chips stand, the seal band wraps around them (rect draws itself), a wax-seal Check stamps the clasp, and a t[0] = 99 chip BOUNCES off the band
-   2. read / readonly — the t[0] query arrow draws, 10 pops, a Check stamps; then t[0] = 99 fires: danger shock, the tuple SHAKES (x ±3 keyframes) and stays unchanged
+   1. freeze — three value chips stand, the seal band wraps around them (rect draws itself), a
+      wax-seal Check stamps the clasp, and a t[0] = 99 chip BOUNCES off the band
+   2. read / readonly — the t[0] query arrow draws, 10 pops, a Check stamps; then t[0] = 99 fires:
+      danger shock, the tuple SHAKES (x ±3 keyframes) and stays unchanged
    3. pack / unpack — values slide onto the tuple cells, then the arrows REVERSE and names pull value copies off into their slots; both directions labeled
    4. swap — a, b = b, a: two value dots launch together and CROSS mid-air on stepT, the swap arrows draw as they fly, the boxes trade values, a Check stamps
-   5. dict key — the tuple chip flies through the hash() gate (wax stamp) and docks into the dict drawer; a list chip is REJECTED at the gate (Cross + bounce) PHONE (D14-py): below 640 px PyTuplesMobileScene re-stacks this truth at 390×680 — same five steps and clocks, code rows stay data-dw-code islands.
+   5. dict key — the tuple chip flies through the hash() gate (wax stamp) and docks into the dict
+      drawer; a list chip is REJECTED at the gate (Cross + bounce).
+   PHONE (D14-py): below 640 px PyTuplesMobileScene re-stacks this truth at 390×680 — same five
+   steps and clocks, code rows stay data-dw-code islands.
 */
 
 import React from "react";
@@ -16,13 +21,20 @@ import { Scene, Lbl, Chip, Check, Cross, Aura } from "../shared";
 import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyTuplesLabels } from "./py-tuples-labels";
-import { PY_TUPLES_SCENE_T1, PY_TUPLES_SCENE_T2, PY_TUPLES_SCENE_T3, PY_TUPLES_SCENE_T4, PY_TUPLES_SCENE_T5, PY_TUPLES_SCENE_T6, PY_TUPLES_SCENE_T7 } from "./py-tuples-scene-texts";
-import { ValueDot, TupleCell, TupleStrip, TupleColumn, NameSlot, WaxSeal, Flight, Stamp, Fade, CodeT, SwapValue, arrowHead } from "./py-tuples-kit";
+import {
+  PY_TUPLES_SCENE_T1, PY_TUPLES_SCENE_T2, PY_TUPLES_SCENE_T3, PY_TUPLES_SCENE_T4,
+  PY_TUPLES_SCENE_T5, PY_TUPLES_SCENE_T6, PY_TUPLES_SCENE_T7,
+} from "./py-tuples-scene-texts";
+import {
+  ValueDot, TupleCell, TupleStrip, TupleColumn, NameSlot, WaxSeal,
+  Flight, Stamp, Fade, CodeT, SwapValue, arrowHead,
+} from "./py-tuples-kit";
 import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { PyTuplesMobileScene } from "./py-tuples-scene-mobile";
+import { StepKey } from "./py-tuples-scene-parts";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";
@@ -268,7 +280,8 @@ function StepSwap({ labels: L, stepT }: { labels: PyTuplesLabels; stepT: number 
       {/* the one line */}
       <Fade delay={0.15}>
         {/* the D15 shared panel — the swap line runs */}
-        <PyCodePanel x={370} y={124} w={220} active={0} size={14.5} lines={[[["a", VIOLET], [", ", INK2], ["b", CYAN], [" = ", INK2], ["b", CYAN], [", ", INK2], ["a", VIOLET]]]} />
+        <PyCodePanel x={370} y={124} w={220} active={0} size={14.5}
+          lines={[[["a", VIOLET], [", ", INK2], ["b", CYAN], [" = ", INK2], ["b", CYAN], [", ", INK2], ["a", VIOLET]]]} />
       </Fade>
 
       {/* the two slots (tags never move — only the values trade) */}
@@ -297,97 +310,13 @@ function StepSwap({ labels: L, stepT }: { labels: PyTuplesLabels; stepT: number 
       <SwapValue x={390} y={292} u={u} out="5" outColor={CYAN} inc="9" inColor={AMBER} />
       <SwapValue x={570} y={292} u={u} out="9" outColor={AMBER} inc="5" inColor={CYAN} />
       {u >= 0.97 ? (
-        <motion.g key="verdict" initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.25, ease: CURVE.standard }} style={{ transformOrigin: "480px 200px" }}>
+        <motion.g key="verdict" initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.25, ease: CURVE.standard }} style={{ transformOrigin: "480px 200px" }}>
           <Check x={480} y={200} size={17} color={GREEN} />
         </motion.g>
       ) : null}
       <Fade delay={0.4} dy={10}>
         <Chip x={480} y={470} label={L.swapChip} color={ACC} fontSize={12} h={27} />
-      </Fade>
-    </motion.g>
-  );
-}
-
-/* ---------- Step 5: a tuple as dict key ---------- */
-
-function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill={INK2}>{L.s5Hint}</Lbl>
-
-      {/* the dict literal — Q3.5 data-dw-code + CodeTspan LTR islands */}
-      <Fade delay={0.15}>
-        {/* the D15 shared panel — the dict key rides its Q3.5 islands */}
-        <PyCodePanel x={250} y={124} w={460} active={0} size={13.5} lines={[
-          <text key="dict-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
-            <tspan fill={VIOLET}>distances</tspan><tspan fill={INK2}>{" = {"}</tspan><tspan fill={CYAN}>(</tspan>
-            <CodeTspan text={PY_TUPLES_SCENE_T1} fill={GREEN} />, <CodeTspan text={PY_TUPLES_SCENE_T2} fill={GREEN} />
-            <tspan fill={CYAN}>)</tspan><tspan fill={INK2}>: </tspan><tspan fill={CYAN}>79</tspan><tspan fill={INK2}>{"}"}</tspan>
-          </text>,
-        ]} />
-      </Fade>
-
-      {/* the hash gate + the wax stamp that fires as the tuple crosses */}
-      <Fade delay={0.5}>
-        <rect x={444} y={210} width={96} height={60} rx={12} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
-        <Lbl x={492} y={244} size={12.5} weight={800} anchor="middle" fill={AMBER}>hash()</Lbl>
-      </Fade>
-      <motion.rect x={444} y={210} width={96} height={60} rx={12} fill="none" stroke={AMBER} strokeWidth={3}
-        initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1, 0] }} transition={{ delay: 1.5, duration: 0.55, times: [0, 0.2, 0.45, 0.75, 1] }} />
-      <Stamp x={492} y={210} delay={1.6} from={1.6}><WaxSeal x={492} y={210} r={14} color={AMBER} /></Stamp>
-
-      {/* the tuple chip flies through the gate and docks into the drawer */}
-      <Flight xs={[0, 150, 250, 308]} ys={[0, 0, 0, 0]} times={[0, 0.35, 0.62, 1]} delay={0.9} dur={1.5}>
-        <g transform="translate(0 240)">
-          <TupleStrip x={150} y={0} items={PY_TUPLES_SCENE_T3} w={108} gap={6} h={48} size={13.5} />
-        </g>
-      </Flight>
-      <Fade delay={0.4}>
-        <Lbl x={207} y={296} size={12.5} fill={INK2}>{L.frozen} ✓</Lbl>
-      </Fade>
-
-      {/* the dict drawer receives the key */}
-      <Fade delay={0.6} dx={24}>
-        <rect x={640} y={212} width={224} height={76} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
-      </Fade>
-      <Stamp x={752} y={211} delay={2.5} from={1.4}>
-        <rect x={656} y={198} width={192} height={26} rx={8} fill={VIOLET} />
-        <g data-dw-code="true">
-          <Lbl x={752} y={211} size={12} weight={700} anchor="middle" fill="var(--card)">
-            (<CodeTspan text={PY_TUPLES_SCENE_T4} />, <CodeTspan text={PY_TUPLES_SCENE_T5} />)
-          </Lbl>
-        </g>
-      </Stamp>
-      <Stamp x={752} y={262} delay={2.75} from={1.4}>
-        <Lbl x={752} y={262} size={17} weight={800} anchor="middle" fill={GREEN}>79 km</Lbl>
-      </Stamp>
-      <Stamp x={752} y={172} delay={2.95}><Check x={752} y={172} size={16} color={GREEN} /></Stamp>
-
-      {/* the list chip tries the gate — REJECTED (Cross + bounce) */}
-      <Flight xs={[330, 470, 490, 540, 590]} ys={[354, 300, 284, 320, 352]} times={[0, 0.3, 0.5, 0.72, 1]} delay={2.85} dur={1.15} hold>
-        <Chip x={0} y={0} label="list" color={DANGER} fontSize={12} h={27} />
-      </Flight>
-      <Stamp x={490} y={288} delay={3.6}><Cross x={490} y={288} size={17} color={DANGER} /></Stamp>
-      <Fade delay={3.8}>
-        <Lbl x={600} y={310} size={12.5} weight={700} fill={DANGER}>unhashable</Lbl>
-      </Fade>
-
-      {/* the list attempt row + footer verdicts */}
-      <Fade delay={2.2}>
-        {/* the D15 shared panel — the list-key attempt keeps its red edge */}
-        <PyCodePanel x={250} y={372} w={460} size={12.5} stroke={DANGER} lines={[
-          <text key="list-row" className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)">
-            <tspan fill={VIOLET}>distances</tspan><tspan fill={INK2}>{" = {"}</tspan><tspan fill={CYAN}>[</tspan>
-            <CodeTspan text={PY_TUPLES_SCENE_T6} fill={GREEN} />, <CodeTspan text={PY_TUPLES_SCENE_T7} fill={GREEN} />
-            <tspan fill={CYAN}>]</tspan><tspan fill={INK2}>: …{"}"}</tspan>
-          </text>,
-        ]} />
-      </Fade>
-      <Fade delay={2.35} dy={10}>
-        <Chip x={330} y={466} label={L.dictKeyChip} color={GREEN} fontSize={12} h={27} />
-      </Fade>
-      <Fade delay={3.95}>
-        <Lbl x={620} y={466} size={13} weight={700} fill={GREEN}>{L.hashable}</Lbl>
       </Fade>
     </motion.g>
   );

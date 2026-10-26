@@ -1397,3 +1397,18 @@ Stage Summary:
 - 12th un-hidden (15 flagged); scene-mobile 397 L, desktop 385 L, law test 35 asserts. VIEWING caught the s4 door-flap residual strip over run_tests() (vt-blind rect-over-text) — fixed (flap swing ends opacity 0) with an R7 law red-before/green-after; s4 re-shot both langs. vt checked=30 ALL SEVEN 0 on the fixed source.
 - Beat re-shoots for the 12:07 PARTIAL landed (dd85f56): dicts s4 / operators s3 / functions s3 at u≈0.6 (Play-click + 7.2 s); py-oop landed f700014 (11th). package.json rebase conflict resolved as the true union (upstream w2 law wirings + mine) after a --theirs side-swap scare in rebase; amended before push.
 - Remaining: files/exceptions/libraries evidence+flips, then the 12:07 split. Handoff notes in docs/team/claims/D14-py.md (Session handoff).
+
+---
+Task ID: 5-b
+Agent: Coder (sub-agent, mobile-wrap lane)
+Task: wrap >160-char lines in py-{lists,dicts,sets,tuples}-scene-mobile.tsx (+ audit py-*-scene-parts.tsx) — pure mechanical formatting, zero semantic change
+
+Work Log:
+- Wrapped 35 long lines: lists 8 (399→407 L), dicts 5 (400→405), sets 4 (399→403), tuples 18 (396→417); + 1 long line found & fixed in py-lists-scene-parts.tsx L57 (103→104 L); dicts/sets/tuples parts clean
+- Breaks only at safe boundaries: between JSX props, between tspan/CodeTspan runs (newline between tags is removed by JSX — no text node ever straddles a newline, so ", " literals stay intact), after ternary `:` (sets L127/L128), inside import braces; template literals (path d={`…`}) never broken
+- Byte-verified zero content change: non-whitespace char counts HEAD vs working tree identical for all four mobile files (17294/17095/17917/19639)
+- VERIFY: awk length>160 across all 8 files = 0; bun run typecheck PASS; the four phone law tests — every content assertion green (SSR branch, 16 u floor, coord bounds, labels, un-hide) but section E (W6-P6.1 ≤400-line budget) now RED on all four MOBILE files: 407/405/403/417
+- BUDGET CONFLICT for the parent: the mobile files were authored at 396–400 L WITH long lines, so the ≤160 law and the ≤400 budget cannot both hold without a mobile split (scene+scene-mobile-parts) or a budget re-pin; per orders I did NOT truncate content and did NOT touch tests or other files. git diff --stat shows only the four mobile files touched by me (the four scene.tsx modifications + untracked parts files pre-date this task, from the 12:07 split agent); no commit/push
+
+Stage Summary:
+- All 8 files now 0 long lines + typecheck green; the four phone law tests fail ONLY on the ≤400-line mobile budget (407/405/403/417) — needs parent call: mobile split vs budget re-pin

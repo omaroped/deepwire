@@ -9,6 +9,7 @@
 - 2026-10-26 02:43 Berlin — w3 (idle ~8 h), w4 (~6 h), w5 (~6 h) restarted via Chrome.
 - 2026-10-26 04:47 Berlin — lead idle ~150 min, restarted. w1/w3/w4/w5 busy, w2 pushing.
 - 2026-10-26 08:55 Berlin — all six idle (no push since 05:10Z); restarted. The 06:48 'all busy' was a misread: send is disabled while z.ai shows 'Workspace is starting up'.
+- 2026-10-26 10:45 Berlin — lead, w1, w4 idle; restarted. w2/w5 pushing, w3 busy.
 ## 2026-10-26 00:44 Berlin — lead (idle ~181 min) and w1 (idle ~237 min) found stopped at the 2-h wake-up; both restarted by the nudge. w3/w5 unchecked (Chrome disconnected).
 
 ## 2026-10-25 21:36 Berlin — lead blocked: sandbox lost its GitHub credentials

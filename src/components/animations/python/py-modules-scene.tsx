@@ -28,6 +28,7 @@ import {
   Fade, Pop, Crate, CrateRow, CodeRow, FileDoc, DoorFrame, DoorFlap,
   FolderBack, FolderFlap, arrowHead, routeAt, win, clamp01,
 } from "./py-modules-kit";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
@@ -112,11 +113,13 @@ function StepImport({ labels: L }: { labels: PyModulesLabels }) {
 
       {/* the import line */}
       <Fade delay={0.2}>
-        <rect x={330} y={126} width={300} height={44} rx={10} fill="var(--panel)" />
-        <CodeRow x={356} y={148} size={14}>
-          <tspan fill={AMBER}>import</tspan>
-          <tspan fill={CYAN}> math</tspan>
-        </CodeRow>
+        {/* the D15 shared panel — the import line runs */}
+        <PyCodePanel x={330} y={134} w={300} active={0} size={14} lines={[
+          [["import", AMBER], [" math", CYAN]],
+        ]} />
+        {/* the §8 variables table — the module binding */}
+        <PyVarsTable x={660} y={134} w={180} title={L.varsTitle}
+          rows={[{ name: "math", value: "module", fresh: true }]} />
       </Fade>
 
       {/* the namespace shelf draws itself */}
@@ -193,15 +196,10 @@ function StepFromImport({ labels: L, stepT }: { labels: PyModulesLabels; stepT: 
 
       {/* the line */}
       <Fade delay={0.2}>
-        <rect x={250} y={126} width={460} height={44} rx={10} fill="var(--panel)" />
-        <CodeRow x={276} y={148} size={13.5}>
-          <tspan fill={AMBER}>from</tspan>
-          <tspan fill={CYAN}> math</tspan>
-          <tspan fill={AMBER}> import</tspan>
-          <tspan fill={GREEN}> sqrt</tspan>
-          <tspan fill={AMBER}> as</tspan>
-          <tspan fill={VIOLET}> root</tspan>
-        </CodeRow>
+        {/* the D15 shared panel — the from-import line runs */}
+        <PyCodePanel x={250} y={134} w={460} active={0} size={13.5} lines={[
+          [["from", AMBER], [" math", CYAN], [" import", AMBER], [" sqrt", GREEN], [" as", AMBER], [" root", VIOLET]],
+        ]} />
       </Fade>
 
       {/* the math crate — the gate sits on its right wall */}
@@ -269,14 +267,11 @@ function StepMainGuard({ labels: L }: { labels: PyModulesLabels }) {
 
       {/* the shared guard line + chip */}
       <Fade delay={0.2}>
-        <rect x={280} y={126} width={400} height={46} rx={10} fill="var(--panel)" />
-        <CodeRow x={480} y={149} size={13.5} anchor="middle">
-          <tspan fill={AMBER}>if</tspan>
-          <tspan fill={CYAN}> __name__</tspan>
-          <tspan fill="var(--ink-2)"> == </tspan>
-          <tspan fill={GREEN}>&quot;__main__&quot;</tspan>
-          <tspan fill="var(--ink-2)">:</tspan>
-        </CodeRow>
+        {/* the D15 shared panel — the guard line (the authored centre
+            anchor becomes the panel's start anchor; same tokens) */}
+        <PyCodePanel x={280} y={135} w={400} active={0} size={13.5} lines={[
+          [["if", AMBER], [" __name__", CYAN], [" == ", "var(--ink-2)"], ['"__main__"', GREEN], [":", "var(--ink-2)"]],
+        ]} />
       </Fade>
       <Pop x={480} y={200} delay={0.6}><Chip x={480} y={200} label={L.mainGuard} color={ACC} fontSize={12.5} h={27} /></Pop>
 

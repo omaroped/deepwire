@@ -52,7 +52,7 @@ const arabic = panel.match(/[\u0600-\u06FF]/);
 ok(`no Arabic literals in the shared panel (found: ${arabic ? "YES" : "none"})`, !arabic);
 
 /* ---------- L4: the adoption ledger ---------- */
-const ADOPTED = ["py-loops", "py-functions", "py-lists", "py-dicts", "py-sets", "py-conditions", "py-tuples", "py-libraries", "py-files", "py-variables", "py-types"];
+const ADOPTED = ["py-loops", "py-functions", "py-lists", "py-dicts", "py-sets", "py-conditions", "py-tuples", "py-libraries", "py-files", "py-variables", "py-types", "py-modules"];
 for (const c of ADOPTED) {
   const scene = join(sceneDir, `${c}-scene.tsx`);
   ok(`${c}: desktop scene imports the shared panel`, existsSync(scene) && readFileSync(scene, "utf8").includes('from "./py-code-panel"'));

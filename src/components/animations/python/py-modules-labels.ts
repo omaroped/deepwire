@@ -3,6 +3,7 @@
    ============================================================ */
 
 export interface PyModulesLabels {
+  varsTitle: string;
   title: string;
   s1Hint: string;
   s2Hint: string;
@@ -55,6 +56,7 @@ export const PY_MODULES_SCENE_LABELS: Record<"ar" | "en", PyModulesLabels> = {
     packageChip: "shop/",
     initFile: "__init__.py",
     importPath: "مسار الاستيراد",
+    varsTitle: "المتغيرات",
   },
   en: {
     title: "Modules in Python",
@@ -81,5 +83,6 @@ export const PY_MODULES_SCENE_LABELS: Record<"ar" | "en", PyModulesLabels> = {
     packageChip: "shop/",
     initFile: "__init__.py",
     importPath: "the import path",
+    varsTitle: "variables",
   },
 };

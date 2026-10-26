@@ -1,4 +1,4 @@
-task: D14-py   owner: w1   claimed: 2026-10-25T06:37Z (assigned by Director)   heartbeat: 2026-10-26T11:05Z
+task: D14-py   owner: w1   claimed: 2026-10-25T06:37Z (assigned by Director)   heartbeat: 2026-10-26T14:20Z
 files: src/components/animations/ambient/python/py-*-loop*  tests/ci/py-*-loop*.test.mjs  src/lib/python/*  docs/evidence/D/D14/py/  scripts/d14-py-strip.mjs  scripts/gen-concept-manifest.ts (D14 extractor fix)  tests/audit/concept-manifest.json (regenerated)  tests/ci/concept-of-path.test.mjs (anchor 8246, documented)  package.json (test:ci wiring)  — PHONE-SCENE LANE ADDS: src/components/animations/python/py-*-scene-mobile.tsx  py-*-scene.tsx (narrow branch)  tests/ci/py-*-scene-phone.test.mjs  docs/evidence/D/D14/py-phone/  courses/python/concepts/*/meta.yaml (phoneHidden flips)
 status: in_progress   # loops 15/15 DONE + accepted (ORDERS 18:18/18:26); the lane continues per 17:11/17:13: the Python PHONE SCENES
 read-up-to: ORDERS 22:43 + STOPS 08:55 restart + w3 msg 20261026T0445Z (2026-10-26T09:47Z wake: fresh sparse clone, pulled --rebase origin dev @ 431224b, ORDERS/BOARD/NOTES/FINISH-LINE/STOPS re-read)
@@ -86,3 +86,7 @@ plan:
 - SERVER RULE (learned the hard way): after EVERY `gates:commit`/commit, the standalone build is replaced under a running server → ChunkLoadError 404s + NoFallbackError + EMPTY pages. ALWAYS pkill + restart :3100 from the fresh .next/standalone before any shoot.
 - THEN (the 12:07 order): the ≤400 SPLIT of py-lists/py-dicts/py-sets/py-tuples — move the phone composition + helpers into their own modules, restore readable headers (w3 adds the ≤160-char line-cap law green after my split). w3's compaction precedent: comment-only; my split must be real module extraction.
 - The 12:07 L21 cosmetics owed later: py-lists s3 append leader ends in empty space.
+
+### Session wake (2026-10-26T14:20Z) — fresh sandbox, resuming
+- Fresh sparse clone @ c77a448, pull --rebase clean, ORDERS re-read to 15:07 (heartbeat rule, w4 overlap law, VIEWED crops noted — my per-frame VIEWED lines will cite the PNG they cover).
+- IN FLIGHT NOW: landing the last three authored phone scenes from wip/w1 @ d002528 (py-files → py-exceptions → py-libraries), one commit per concept, the a6b6e2d shape. THEN the 12:07/14:07 four-scene split (py-lists/py-dicts/py-sets/py-tuples → real module extraction + readable headers).

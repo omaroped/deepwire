@@ -230,11 +230,12 @@ export function MStepUnwrap({ labels: L }: { labels: VpnLabels }) {
           <Wire d="M 168 280 L 512 280" color={VIOLET} width={2.6} flow flowSpeed={3.2} glowClass="dw-glow-violet" />
           <MWrapped x={330} y={280} />
         </motion.g>
-        {/* the unwrap moment */}
+        {/* the unwrap moment — the icon sits in its own left gutter, the
+            label centred clear of it in both languages (Law 7c) */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85, duration: 0.35 }}>
-          <rect x={566} y={136} width={364} height={72} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
-          <Check x={604} y={172} size={38} color={GREEN} />
-          <Lbl x={740} y={172} size={38} weight={700} anchor="middle" fill={GREEN}>
+          <rect x={554} y={136} width={398} height={72} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
+          <Check x={590} y={172} size={38} color={GREEN} />
+          <Lbl x={782} y={172} size={38} weight={700} anchor="middle" fill={GREEN}>
             {L.wrapperRemoved}
           </Lbl>
         </motion.g>

@@ -104,6 +104,33 @@ ok("the branch office box rides the map", STEPS.includes("{L.branchOffice}"));
   );
 }
 
+/* ---------- Law 7c (R7): the s4 check icon clears the wrapper-removed label ----------
+ * The Director's 14:07 PARTIAL on 0e3c1ab1: in w2-vpn-m-en-s4-390.png the s4
+ * check icon covered the "w" of «wrapper removed». The icon's circle bbox and
+ * the label's text bbox must stay horizontally disjoint in BOTH languages.
+ * The label width is modelled conservatively at 0.52 em per code point (a UI
+ * sans average; the rendered evidence shows ~0.41 em) so the law stays green
+ * with real slack. RED on the old geometry (icon 604 / label 740), GREEN after. */
+{
+  const iconX = Number(STEPS.match(/Check x=\{(\d+)\} y=\{172\} size=\{38\} color=\{GREEN\}/)[1]);
+  const lblX = Number(STEPS.match(/Lbl x=\{(\d+)\} y=\{172\} size=\{38\} weight=\{700\} anchor="middle" fill=\{GREEN\}/)[1]);
+  const ICON_R = 11 * (38 / 18); /* Check renders r=11, scaled by size/18 */
+  const CHAR = 38 * 0.52; /* conservative per-code-point advance */
+  const LABELS = readFileSync(
+    new URL("../../src/components/animations/networking/vpn-labels.ts", import.meta.url),
+    "utf8",
+  );
+  const strings = [...LABELS.matchAll(/wrapperRemoved: "([^"]+)"/g)].map((m) => m[1]);
+  strictEq("wrapperRemoved is authored for both languages", strings.length, 2);
+  for (const s of strings) {
+    const half = (s.length * CHAR) / 2;
+    ok(
+      `the s4 check icon clears the «${s}» label (icon right ${iconX + ICON_R} < label left ${lblX - half})`,
+      iconX + ICON_R < lblX - half,
+    );
+  }
+}
+
 /* ---------- Law 8: deterministic + barrel complete ---------- */
 ok("no Math.random anywhere in the mobile steps", (STEPS.match(/Math\.random\(/g) || []).length === 0);
 ok("the barrel re-exports every step the scene wires", ["MStepOpen", "MStepSeal", "MStepTunnel", "MStepUnwrap", "MStepMap"].every((s) => BARREL.includes(s)));

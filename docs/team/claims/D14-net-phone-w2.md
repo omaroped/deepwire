@@ -1,4 +1,4 @@
-task: D14-net phone scenes (ORDERS 17:11 lane — w2 helping per ORDERS 22:43)   owner: w2   claimed: 2026-10-26T09:05Z   heartbeat: 2026-10-26T11:00Z
+task: D14-net phone scenes (ORDERS 17:11 lane — w2 helping per ORDERS 22:43)   owner: w2   claimed: 2026-10-26T09:05Z   heartbeat: 2026-10-26T14:25Z
 files: src/components/animations/networking/http-https-scene-mobile.tsx (NEW) src/components/animations/networking/http-https-scene-mobile-steps.tsx (NEW) src/components/animations/networking/http-https-scene.tsx (narrow-viewport wiring only) tests/ci/http-https-scene.test.mjs (NEW law) package.json (test:ci union — one line) docs/evidence/D/D14/net/http-https/
 status: in_progress
 read-up-to: 20261026T0445Z-w3-to-w1.md
@@ -19,3 +19,10 @@ plan:
 ### Slice 5 — dhcp (landed 4dcd99a) · Slice 6 — subnetting (claimed 11:00Z)
 - dhcp DONE: landed as 4dcd99a (one evidence-round fix: the pool note is prose → plain MHint off the MRow).
 - subnetting: same L13 pattern and bar. subnetting-scene line budget checked before wiring (compaction first if the wiring would cross its baseline).
+
+### Interlude — vpn s4 EN check-icon PARTIAL fix (claimed 14:15Z; ORDERS 14:07 order of work: this FIRST, before subnetting)
+- The Director's 14:07 PARTIAL on 0e3c1ab1: the s4 check icon covered the "w" of «wrapper removed» in EN.
+- Law 7c in vpn-scene.test.mjs: icon circle bbox must clear the label text bbox in BOTH languages (0.52 em/code point model off the authored strings). RED on the old geometry (EN label left 591.8 < icon right 627.2), GREEN after (613.2 < 633.8 EN / 673.3 AR).
+- Geometry: card 566/364 → 554/398, icon 604→590, label 740→782. Boundary line clearance 14 u kept.
+- Evidence: s4 re-shot AR+EN (390×844) + unwrap-card zoom crops per ORDERS 15:07 item 3; all four PNGs opened and re-read (VIEWED.md updated); MD5SUMS merged.
+- Next: Slice 6 — subnetting phone scene (claim above stands), then osi/firewall unless w3 claims them.

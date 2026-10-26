@@ -8,6 +8,8 @@
    instrument, same as w3-nat-scene-shots.mjs). No product code
    changes; once the P1 row passes the flag comes off and the same
    URL renders this un-aided.
+   DW_ONLY=<lang>-<step> (e.g. en-s4) retakes just that frame and its
+   zoom crop (ORDERS 15:07 item 3: VIEWED lines cite zoom crops).
    Usage: DW_BASE=http://localhost:3210 bun scripts/w2-vpn-scene-shots.mjs */
 import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -15,6 +17,7 @@ import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 
 const BASE = process.env.DW_BASE ?? "http://localhost:3210";
+const ONLY = process.env.DW_ONLY ?? "";
 const OUT = resolve("docs/evidence/D/D14/net/vpn");
 mkdirSync(OUT, { recursive: true });
 
@@ -23,6 +26,7 @@ const hashes = [];
 const failures = [];
 for (const lang of ["ar", "en"]) {
   for (let step = 1; step <= 5; step++) {
+    if (ONLY && ONLY !== `${lang}-s${step}`) continue;
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await page.goto(`${BASE}/${lang}/networking/vpn?step=${step}`, { waitUntil: "networkidle", timeout: 90000 });
     /* MEASUREMENT INSTRUMENT (documented) — see header. */
@@ -44,10 +48,34 @@ for (const lang of ["ar", "en"]) {
     await page.screenshot({ path: f, fullPage: true });
     hashes.push(`${createHash("md5").update(await (await import("node:fs/promises")).readFile(f)).digest("hex")}  ${f.split("/").pop()}`);
     console.log(`shot ${lang} s${step}${stageOk ? "" : "  (STAGE MISSING)"}`);
+    /* the zoom crop proves the tightest label (ORDERS 15:07 item 3):
+       the s4 unwrap card (stage coords 554,136 398×72 of 960×540) at 2× */
+    if (step === 4) {
+      const clip = await page.evaluate(() => {
+        const svg = [...document.querySelectorAll("svg")].find((s) => s.getBoundingClientRect().height > 150);
+        const b = svg.getBoundingClientRect();
+        return { x: b.left + (554 / 960) * b.width, y: b.top + (136 / 540) * b.height, width: (398 / 960) * b.width, height: (72 / 540) * b.height };
+      });
+      const pad = 6;
+      const crop = resolve(OUT, `w2-vpn-m-${lang}-s4-zoom-unwrap-card.png`);
+      await page.screenshot({
+        path: crop,
+        clip: { x: clip.x - pad, y: clip.y - pad, width: clip.width + 2 * pad, height: clip.height + 2 * pad },
+      });
+      hashes.push(`${createHash("md5").update(await (await import("node:fs/promises")).readFile(crop)).digest("hex")}  ${crop.split("/").pop()}`);
+      console.log(`shot ${lang} s4 zoom crop`);
+    }
     await page.close();
   }
 }
-writeFileSync(resolve(OUT, "MD5SUMS.txt"), hashes.join("\n") + "\n");
+/* merge: keep the untouched frames' sums, replace only the retaken ones */
+const sumsPath = resolve(OUT, "MD5SUMS.txt");
+const keep = (await import("node:fs/promises")).readFile;
+let oldLines = [];
+try { oldLines = (await keep(sumsPath, "utf8")).split("\n").filter((l) => l.trim()); } catch {}
+const retaken = new Set(hashes.map((h) => h.split("  ")[1]));
+const merged = [...oldLines.filter((l) => !retaken.has(l.split("  ").slice(1).join("  "))), ...hashes];
+writeFileSync(sumsPath, merged.join("\n") + "\n");
 await browser.close();
 if (failures.length) { console.error(failures.join("\n")); process.exit(1); }
 console.log("done");

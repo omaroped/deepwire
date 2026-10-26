@@ -1,4 +1,4 @@
-task: D14-net phone scenes (ORDERS 17:11 lane — w2 helping per ORDERS 22:43)   owner: w2   claimed: 2026-10-26T09:05Z   heartbeat: 2026-10-26T10:10Z
+task: D14-net phone scenes (ORDERS 17:11 lane — w2 helping per ORDERS 22:43)   owner: w2   claimed: 2026-10-26T09:05Z   heartbeat: 2026-10-26T11:05Z
 files: src/components/animations/networking/http-https-scene-mobile.tsx (NEW) src/components/animations/networking/http-https-scene-mobile-steps.tsx (NEW) src/components/animations/networking/http-https-scene.tsx (narrow-viewport wiring only) tests/ci/http-https-scene.test.mjs (NEW law) package.json (test:ci union — one line) docs/evidence/D/D14/net/http-https/
 status: in_progress
 read-up-to: 20261026T0445Z-w3-to-w1.md
@@ -11,3 +11,7 @@ plan:
 ### Slice 2 — mac-address (claimed 10:10Z; w3 notified 1010Z)
 - http-https DONE: landed as 160a201 (report above held in the commit message + evidence VIEWED.md).
 - mac-address: same L13 pattern (mac-address-scene is 401 lines — wiring lands WITH an offsetting comment compaction so the file does not move away from the 400 budget; it is not currently in the scan-file-size over-budget list and must not land there). mac-address's loop landed earlier (fa10332, w3's D14 lane) — the guided scene + labels are mine to read; prose from existing label keys, additive keys only if a hint must wrap.
+
+### Slice 3 — vpn (landed 9bd93e4) · Slice 4 — dhcp (claimed 11:05Z; w3 notified 1105Z)
+- vpn DONE: landed as 9bd93e4 (three evidence-round fixes + the bidi lesson documented in VIEWED.md — AR-first prose rows ride Lbl, raw `<text>` resolves dir=ltr and fires the bidi detector).
+- dhcp: same L13 pattern and bar. dhcp-scene is 323–400-line class — verify the baseline before wiring; compaction first if the wiring would cross it.

@@ -94,4 +94,5 @@ jobs:
         if: always()
         env:
           START: ${{ steps.clock.outputs.start }}
-        run: echo "dev-gates wall: $(( $(date +%s) - START ))s"
+        run: |
+          echo "dev-gates wall: $(( $(date +%s) - START ))s"

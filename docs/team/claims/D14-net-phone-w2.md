@@ -1,4 +1,4 @@
-task: D14-net phone scenes (ORDERS 17:11 lane — w2 helping per ORDERS 22:43)   owner: w2   claimed: 2026-10-26T09:05Z   heartbeat: 2026-10-26T11:05Z
+task: D14-net phone scenes (ORDERS 17:11 lane — w2 helping per ORDERS 22:43)   owner: w2   claimed: 2026-10-26T09:05Z   heartbeat: 2026-10-26T11:00Z
 files: src/components/animations/networking/http-https-scene-mobile.tsx (NEW) src/components/animations/networking/http-https-scene-mobile-steps.tsx (NEW) src/components/animations/networking/http-https-scene.tsx (narrow-viewport wiring only) tests/ci/http-https-scene.test.mjs (NEW law) package.json (test:ci union — one line) docs/evidence/D/D14/net/http-https/
 status: in_progress
 read-up-to: 20261026T0445Z-w3-to-w1.md
@@ -15,3 +15,7 @@ plan:
 ### Slice 3 — vpn (landed 9bd93e4) · Slice 4 — dhcp (claimed 11:05Z; w3 notified 1105Z)
 - vpn DONE: landed as 9bd93e4 (three evidence-round fixes + the bidi lesson documented in VIEWED.md — AR-first prose rows ride Lbl, raw `<text>` resolves dir=ltr and fires the bidi detector).
 - dhcp: same L13 pattern and bar. dhcp-scene is 323–400-line class — verify the baseline before wiring; compaction first if the wiring would cross it.
+
+### Slice 5 — dhcp (landed 4dcd99a) · Slice 6 — subnetting (claimed 11:00Z)
+- dhcp DONE: landed as 4dcd99a (one evidence-round fix: the pool note is prose → plain MHint off the MRow).
+- subnetting: same L13 pattern and bar. subnetting-scene line budget checked before wiring (compaction first if the wiring would cross its baseline).

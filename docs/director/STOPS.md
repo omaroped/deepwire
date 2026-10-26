@@ -5,6 +5,7 @@
 > why it stopped · what the Director did.
 
 ---
+- 2026-10-26 02:16 Berlin — lead, w1, w2 idle ~90 min / ~5 h after last nudge; restarted. w3–w5 unchecked (Chrome).
 ## 2026-10-26 00:44 Berlin — lead (idle ~181 min) and w1 (idle ~237 min) found stopped at the 2-h wake-up; both restarted by the nudge. w3/w5 unchecked (Chrome disconnected).
 
 ## 2026-10-25 21:36 Berlin — lead blocked: sandbox lost its GitHub credentials

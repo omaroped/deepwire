@@ -10,6 +10,8 @@
       arrives (shared timeline), green stamp lands
    5. the lease — 24h draining bar, T1 renewal at the midpoint,
       pool return on early departure
+   Below 640 px the authored phone composition renders instead
+   (dhcp-scene-mobile, L13 — ORDERS 17:11 phone scenes).
    ============================================================ */
 
 import React from "react";
@@ -17,6 +19,8 @@ import { motion } from "framer-motion";
 import { Scene, Device, Wire, Lbl, Chip, Note, Check } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { DhcpLabels } from "./dhcp-labels";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { MDhcpStage, MStepGuest, MStepDiscover, MStepOffer, MStepRequest, MStepLease } from "./dhcp-scene-mobile";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -28,6 +32,19 @@ const ACC = "var(--mod-networking)";
 
 export function DhcpScene({ step, stepT = 0, labels }: GuidedSceneProps<DhcpLabels>) {
   const L = labels;
+  /* L13 phone composition below 640 px — same steps, same truths. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <MDhcpStage labels={L}>
+        {step === 0 ? <MStepGuest labels={L} /> : null}
+        {step === 1 ? <MStepDiscover labels={L} /> : null}
+        {step === 2 ? <MStepOffer labels={L} /> : null}
+        {step === 3 ? <MStepRequest labels={L} /> : null}
+        {step === 4 ? <MStepLease stepT={stepT} labels={L} /> : null}
+      </MDhcpStage>
+    );
+  }
   return (
     <Scene title={L.title} dwg="DWG NET-07 · DHCP" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

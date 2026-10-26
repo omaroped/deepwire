@@ -23,6 +23,7 @@ export interface PyConditionsLabels {
   notRead: string;
   firstTrue: string;
   s4Return: string;
+  varsTitle: string;
 }
 
 export const PY_CONDITIONS_SCENE_LABELS: Record<"ar" | "en", PyConditionsLabels> = {
@@ -47,6 +48,7 @@ export const PY_CONDITIONS_SCENE_LABELS: Record<"ar" | "en", PyConditionsLabels>
     notRead: "ما بعدها لا يُقرأ أصلًا",
     firstTrue: "أول شرط يصدق وحده يُنفَّذ",
     s4Return: "عاد صعودًا: الكتلة أُغلقت",
+    varsTitle: "المتغيرات",
   },
   en: {
     title: "Conditions in Python",
@@ -69,5 +71,6 @@ export const PY_CONDITIONS_SCENE_LABELS: Record<"ar" | "en", PyConditionsLabels>
     notRead: "nothing past it is even read",
     firstTrue: "the first true check alone runs",
     s4Return: "climbs back up: the block closed",
+    varsTitle: "variables",
   },
 };

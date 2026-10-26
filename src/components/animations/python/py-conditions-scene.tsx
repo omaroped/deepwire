@@ -31,6 +31,7 @@ import type { PyConditionsLabels } from "./py-conditions-labels";
 import {
   CodeRow, Dot, Bulb, BulbPulse, MemoryCell, GlowBox, DrawPath, Stamp, FooterChip, Valve, Row, TravelDot, GateBand,
 } from "./py-conditions-kit";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 import {
   PY_CONDITIONS_SCENE_X1, PY_CONDITIONS_SCENE_X2, PY_CONDITIONS_SCENE_X3, PY_CONDITIONS_SCENE_X4, PY_CONDITIONS_SCENE_X5,
   PY_CONDITIONS_SCENE_T6, PY_CONDITIONS_SCENE_T7, PY_CONDITIONS_SCENE_T8, PY_CONDITIONS_SCENE_T9,
@@ -160,6 +161,12 @@ function StepTwo({ labels: L }: { labels: PyConditionsLabels }) {
       <motion.g initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, ...EASE }}>
         <MemoryCell x={620} y={162} w={220} h={76} name="grade" />
       </motion.g>
+      {/* the §8 variables table — grade carries the value the taken
+          body just wrote (fresh); the machine cell keeps its dock */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.9, duration: 0.5 }}>
+        <PyVarsTable x={690} y={290} w={200} title={L.varsTitle}
+          rows={[{ name: "grade", value: PY_CONDITIONS_SCENE_X1.trim(), fresh: true }]} />
+      </motion.g>
       <Stamp x={730} y={205} delay={2.85}>
         <Lbl x={730} y={205} size={18} weight={800} fill={GREEN}>{PY_CONDITIONS_SCENE_X1.trim()}</Lbl>
       </Stamp>
@@ -236,8 +243,9 @@ function StepChain({ labels: L }: { labels: PyConditionsLabels }) {
       </motion.g>
       {/* the accepted block appears — the dot parks inside it */}
       <Stamp x={315} y={313} delay={2.2} dur={0.4}>
-        <rect x={190} y={296} width={250} height={34} rx={8} fill="var(--card)" stroke={GREEN} strokeWidth={1.6} />
-        <CodeRow x={206} y={313} parts={PY_CONDITIONS_SCENE_T7} />
+        {/* the accepted block — the D15 shared panel; the row is the
+            line the chain actually ran */}
+        <PyCodePanel x={190} y={297} w={250} active={0} lines={[PY_CONDITIONS_SCENE_T7]} />
       </Stamp>
       {/* the dot enters the top, falls gate to gate, then turns into the winner */}
       <TravelDot xs={S2_DOT.xs} ys={S2_DOT.ys} times={S2_DOT.times} delay={0.9} dur={2.2} />
@@ -333,9 +341,10 @@ function StepTernary({ labels: L }: { labels: PyConditionsLabels }) {
       <Lbl x={480} y={128} size={12.5} fill={INK2}>{L.ternaryLine}</Lbl>
       {/* the one-line ternary (code row, data-dw-code exemption) */}
       <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, ...EASE }}>
-        <rect x={170} y={140} width={620} height={56} rx={12} fill="var(--panel)" stroke={ACC} strokeWidth={1.8} />
-        <g data-dw-code="true">
-          <Lbl x={196} y={168} size={15} anchor="start" fill="var(--stage-ink)">
+        {/* the one-line ternary — the D15 shared panel; the row keeps
+            its tspans (all-ASCII fragments) at the authored 15 u */}
+        <PyCodePanel x={170} y={154} w={620} size={15} active={0} lines={[
+          <text key="ternary-row" className="svg-lbl" fontSize={15} dominantBaseline="middle" fill="var(--stage-ink)">
             <tspan fill={VIOLET}>label</tspan>
             <tspan fill={INK2}> = </tspan>
             <tspan fill={GREEN}>{PY_CONDITIONS_SCENE_X3}</tspan>
@@ -343,8 +352,8 @@ function StepTernary({ labels: L }: { labels: PyConditionsLabels }) {
             <tspan fill={CYAN}>score {">="} 60</tspan>
             <tspan fill={AMBER}> else </tspan>
             <tspan fill={DANGER}>{PY_CONDITIONS_SCENE_X4}</tspan>
-          </Lbl>
-        </g>
+          </text>,
+        ]} />
       </motion.g>
       {/* the lamp feeds the relay */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.4 }}>

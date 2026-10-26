@@ -1,21 +1,16 @@
 "use client";
-
-/* ============================================================
-   Py-lists guided scene (960×540) — DWG PY-07 · LISTS
-   The through-line: a list is a numbered shelf that lives in place.
-   1. the shelf assembles cell by cell; index tags stamp 0,1,2 and
-      the zero-origin bracket draws itself under them
-   2. addressing — a query dot flies dead-straight into [0]; the
-      [-1] dot hops backward cell by cell to the far end
-   3. in-place growth — an append cell slides in and docks (len 3→4),
-      a pop cell lifts out and fades (len 4→3); the shelf never moves
-   4. the slice window (stepT-driven): glides right over the cells,
-      settles on 1..2, the left gate draws in, the right gate stays
-      EXCLUDED (danger), ghost copies rise to a newborn shelf
-   5. the comprehension conveyor — each source dot rides into the
-      n**2 machine, the rotor spins, results pop onto the result
-      shelf while the code line sweeps its glow word by word
-   ============================================================ */
+/* Py-lists guided scene (960×540) — DWG PY-07 · LISTS
+   A list is a numbered shelf that lives in place:
+   1 the shelf assembles cell by cell, index tags 0,1,2, the zero-
+     origin bracket draws itself under them · 2 addressing: a query
+     dot flies dead-straight into [0], the [-1] dot hops backward
+     cell by cell · 3 in-place growth: an append cell docks (3→4),
+     a pop cell lifts out and fades (4→3), the shelf never moves ·
+   4 the slice window (stepT-driven): glides over the cells,
+     settles 1..2, right gate EXCLUDED, ghosts rise to a newborn
+     shelf · 5 comprehension conveyor: source dots ride the n**2
+     machine, results pop onto the result shelf, the code line
+     sweeps its glow word by word. */
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -26,15 +21,12 @@ import type { PyListsLabels } from "./py-lists-labels";
 import { FRUITS, PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3, PY_LISTS_SCENE_T4, PY_LISTS_SCENE_T5, PY_LISTS_SCENE_T6, PY_LISTS_SCENE_X7, PY_LISTS_SCENE_X8, PY_LISTS_SCENE_T9, PY_LISTS_SCENE_T10, PY_LISTS_SCENE_T11, PY_LISTS_SCENE_T12, PY_LISTS_SCENE_T13 } from "./py-lists-scene-texts";
 import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, Cell, GhostCell, Pop, Fade, StampRow, NumDot, Rotor, QueryFlight, DrawPath } from "./py-lists-kit";
 import { PyCodePanel, PyVarsTable } from "./py-code-panel";
-
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { PyListsMobileScene } from "./py-lists-scene-mobile";
-
 export function PyListsScene({ step, stepT = 0, labels }: GuidedSceneProps<PyListsLabels>) {
   const L = labels;
-  /* D14-py phone (390): below 640 px switch to py-lists-scene-mobile
-     (390×680, ≥16 u). SSR-safe D4l: first render stays desktop. */
+  /* D14-py phone (390): below 640 px the mobile scene renders (SSR-safe D4l). */
   const narrow = useNarrowViewport(640);
   if (narrow) {
     return <PyListsMobileScene step={step} stepT={stepT} labels={L} />;

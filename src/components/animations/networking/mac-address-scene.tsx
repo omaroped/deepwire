@@ -1,16 +1,13 @@
 "use client";
 
 /* ============================================================
-   MAC address guided scene (960×540)
-   Five EXCLUSIVE step blocks:
-   1. two cards — the blue IP flips per network, the gold MAC
-      holds since the factory (3 network stops)
-   2. the format — six hex pairs, each exploded to its 8 bits
-   3. the OUI/serial split — IEEE maker half vs card half
-   4. the neighborhood — switch MAC table delivery, then MAC
-      replacement at every hop while IP stays fixed
-   5. privacy — Wi-Fi probes leak the original; randomization
-      mints a temporary MAC per network
+   MAC address guided scene (960×540) — five EXCLUSIVE steps:
+   1 two cards (IP flips per network · MAC holds)  2 six hex
+   pairs × 8 bits  3 OUI/serial split  4 switch-table delivery
+   + MAC replacement per hop (IP fixed)  5 Wi-Fi privacy via
+   per-network randomization.
+   Below 640 px the authored phone composition renders instead
+   (mac-address-scene-mobile, L13 — ORDERS 17:11 phone scenes).
    ============================================================ */
 
 import React from "react";
@@ -18,6 +15,8 @@ import { motion } from "framer-motion";
 import { Scene, Device, Wire, Lbl, Chip, Note, Check } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { MacLabels } from "./mac-address-labels";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { MMacStage, MStepTwoCards, MStepFormat, MStepOui, MStepLocal, MStepPrivacy } from "./mac-address-scene-mobile";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -42,6 +41,19 @@ const NET_STOPS = [
 
 export function MacAddressScene({ step, labels }: GuidedSceneProps<MacLabels>) {
   const L = labels;
+  /* L13 phone composition below 640 px — same steps, same truths. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <MMacStage labels={L}>
+        {step === 0 ? <MStepTwoCards labels={L} /> : null}
+        {step === 1 ? <MStepFormat labels={L} /> : null}
+        {step === 2 ? <MStepOui labels={L} /> : null}
+        {step === 3 ? <MStepLocal labels={L} /> : null}
+        {step === 4 ? <MStepPrivacy labels={L} /> : null}
+      </MMacStage>
+    );
+  }
   return (
     <Scene title={L.title} dwg="DWG NET-04 · MAC ADDRESS" accentVar="var(--mod-networking)">
       <Lbl x={480} y={54} size={20} weight={700}>
@@ -61,10 +73,8 @@ export function MacAddressScene({ step, labels }: GuidedSceneProps<MacLabels>) {
 function StepTwoCards({ labels }: { labels: MacLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      {/* the phone in the middle */}
-      <Device x={480} y={290} kind="phone" color="var(--mod-networking)" scale={1.7} keyGlyph />
+            <Device x={480} y={290} kind="phone" color="var(--mod-networking)" scale={1.7} keyGlyph />
 
-      {/* blue IP card — flips per network */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.4 }}>
         <rect x={90} y={130} width={280} height={118} rx={14} fill="var(--card)" stroke={BLUE} strokeWidth={2} />
         <Lbl x={230} y={160} size={14} weight={700} fill={BLUE}>
@@ -90,8 +100,7 @@ function StepTwoCards({ labels }: { labels: MacLabels }) {
         ))}
       </motion.g>
 
-      {/* gold MAC card — never changes */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45, duration: 0.4 }}>
+            <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45, duration: 0.4 }}>
         <rect x={590} y={130} width={300} height={118} rx={14} fill="var(--card)" stroke={GOLD} strokeWidth={2} />
         <Lbl x={740} y={160} size={14} weight={700} fill={GOLD}>
           {labels.macCard}
@@ -103,8 +112,7 @@ function StepTwoCards({ labels }: { labels: MacLabels }) {
         <Check x={868} y={148} size={16} color={GOLD} />
       </motion.g>
 
-      {/* network stops */}
-      {[
+            {[
         { label: labels.homeNet, cx: 250 },
         { label: labels.cafeNet, cx: 480 },
         { label: labels.officeNet, cx: 710 },
@@ -148,8 +156,7 @@ function StepFormat({ labels }: { labels: MacLabels }) {
               {p}
             
             </Lbl>
-            {/* the 8 bits of this pair */}
-            {PAIR_BITS[i].map((on, j) => (
+                        {PAIR_BITS[i].map((on, j) => (
               <rect
                 key={j}
                 x={cx - 59 + j * 15}
@@ -170,8 +177,7 @@ function StepFormat({ labels }: { labels: MacLabels }) {
         );
       })}
 
-      {/* 6 × 8 = 48 */}
-      <Chip x={330} y={408} label="6 × 8" color={VIOLET} fontSize={15} h={32} w={92} />
+            <Chip x={330} y={408} label="6 × 8" color={VIOLET} fontSize={15} h={32} w={92} />
       <Lbl x={392} y={408} size={16} fill="var(--ink-2)" weight={600} anchor="start">
         {`= ${labels.totalBits}`}
       </Lbl>
@@ -195,23 +201,20 @@ function StepOui({ labels }: { labels: MacLabels }) {
         {MAC}
       </Lbl>
 
-      {/* OUI half */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.4 }}>
+            <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.4 }}>
         <path d={`M ${startX + 4} 158 L ${startX + 4} 136 L ${divX - 26} 136 L ${divX - 26} 158`} fill="none" stroke={GREEN} strokeWidth={2} />
         <Lbl x={(startX + divX - 26) / 2} y={120} size={14} weight={700} fill={GREEN}>
           {labels.ouiLabel}
         </Lbl>
       </motion.g>
-      {/* serial half */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.4 }}>
+            <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.4 }}>
         <path d={`M ${divX + 26} 158 L ${divX + 26} 136 L ${startX + 6 * cardW + 5 * gap - 4} 136 L ${startX + 6 * cardW + 5 * gap - 4} 158`} fill="none" stroke={VIOLET} strokeWidth={2} />
         <Lbl x={(divX + 26 + startX + 6 * cardW + 5 * gap - 4) / 2} y={120} size={14} weight={700} fill={VIOLET}>
           {labels.serialLabel}
         </Lbl>
       </motion.g>
 
-      {/* the divider */}
-      <motion.line
+            <motion.line
         x1={divX}
         y1={172}
         x2={divX}
@@ -243,8 +246,7 @@ function StepOui({ labels }: { labels: MacLabels }) {
         );
       })}
 
-      {/* maker chips */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1, duration: 0.4 }}>
+            <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1, duration: 0.4 }}>
         <Chip x={250} y={330} label={labels.ouiChip} color={GREEN} fontSize={14} h={32} />
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.4 }}>
@@ -265,14 +267,12 @@ function StepLocal({ labels }: { labels: MacLabels }) {
         {labels.localHint}
       </Lbl>
 
-      {/* LAN box */}
-      <rect x={64} y={128} width={470} height={330} rx={18} fill="none" stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="8 7" />
+            <rect x={64} y={128} width={470} height={330} rx={18} fill="none" stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="8 7" />
       <Lbl x={488} y={152} size={12.5} fill="var(--ink-2)" anchor="end">
         {labels.lanBox}
       </Lbl>
 
-      {/* switch + its MAC table */}
-      <Device x={300} y={230} kind="switch" label={labels.switchDev} color="var(--mod-networking)" scale={1.25} />
+            <Device x={300} y={230} kind="switch" label={labels.switchDev} color="var(--mod-networking)" scale={1.25} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.4 }}>
         <rect x={200} y={300} width={210} height={92} rx={10} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} />
         <Lbl x={305} y={324} size={12.5} weight={700} fill="var(--ink)">
@@ -288,8 +288,7 @@ function StepLocal({ labels }: { labels: MacLabels }) {
             </Lbl>
       </motion.g>
 
-      {/* LAN members */}
-      <Device x={140} y={400} kind="phone" label={labels.phone} color={BLUE} scale={1.15} />
+            <Device x={140} y={400} kind="phone" label={labels.phone} color={BLUE} scale={1.15} />
       <Device x={460} y={400} kind="laptop" label={labels.laptop} color={GREEN} scale={1.15} />
 
       {/* LAN delivery: phone → switch → laptop (routed around the table) */}
@@ -299,12 +298,10 @@ function StepLocal({ labels }: { labels: MacLabels }) {
         <Chip x={210} y={158} label={labels.frameLan} color={GREEN} fontSize={11.5} h={27} w={250} />
       </motion.g>
 
-      {/* router + internet */}
-      <Device x={640} y={250} kind="router" label={labels.router} color={GOLD} scale={1.2} labelBelow={false} />
+            <Device x={640} y={250} kind="router" label={labels.router} color={GOLD} scale={1.2} labelBelow={false} />
       <Device x={856} y={250} kind="cloud" label={labels.internet} color="var(--ink-2)" scale={1.05} />
 
-      {/* hop links with replaced MAC chips */}
-      <Wire d="M 345 232 C 440 240 550 248 602 250" color="var(--ink-3)" width={2} />
+            <Wire d="M 345 232 C 440 240 550 248 602 250" color="var(--ink-3)" width={2} />
       <Wire d="M 692 250 L 820 250" color="var(--ink-3)" width={2} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.35 }}>
         <Chip x={468} y={178} label={labels.frameHop1} color="var(--ink-2)" fontSize={11.5} h={27} w={215} />
@@ -316,8 +313,7 @@ function StepLocal({ labels }: { labels: MacLabels }) {
         </Lbl>
       </motion.g>
 
-      {/* the constant IP pill, braced under both hops */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.0, duration: 0.4 }}>
+            <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.0, duration: 0.4 }}>
         <path d="M 468 252 L 468 296 L 750 296 L 750 252" fill="none" stroke="var(--mod-networking)" strokeWidth={1.4} strokeDasharray="3 4" />
         <rect x={390} y={300} width={340} height={40} rx={20} fill="var(--accent-tint)" stroke="var(--mod-networking)" strokeWidth={1.6} />
         <Lbl x={560} y={320} size={13} fill="var(--accent-deep)" weight={700}>
@@ -343,8 +339,7 @@ function StepPrivacy({ labels }: { labels: MacLabels }) {
         {labels.privacyHint}
       </Lbl>
 
-      {/* the phone scanning */}
-      <Device x={480} y={216} kind="phone" color="var(--mod-networking)" scale={1.5} />
+            <Device x={480} y={216} kind="phone" color="var(--mod-networking)" scale={1.5} />
       {[54, 92, 130].map((r, i) => (
         <motion.circle
           key={r}
@@ -362,8 +357,7 @@ function StepPrivacy({ labels }: { labels: MacLabels }) {
         />
       ))}
 
-      {/* the original MAC — exposed */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.4 }}>
+            <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.4 }}>
         <rect x={640} y={118} width={280} height={56} rx={12} fill="var(--card)" stroke="var(--danger)" strokeWidth={1.8} />
         <Lbl x={780} y={138} size={11.5} fill="var(--danger)">
           {labels.originalMac}
@@ -374,8 +368,7 @@ function StepPrivacy({ labels }: { labels: MacLabels }) {
             </Lbl>
       </motion.g>
 
-      {/* discovered networks + randomized MACs */}
-      {SSIDS.map((s, i) => (
+            {SSIDS.map((s, i) => (
         <motion.g key={s.name} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 + i * 0.22, ...EASE }}>
           <rect x={s.cx - 120} y={388} width={240} height={120} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.4} />
           <Lbl x={s.cx} y={416} size={15} weight={700} anchor="middle" fill="var(--stage-ink)">

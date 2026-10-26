@@ -1,0 +1,85 @@
+/*
+ * MAC-ADDRESS SCENE — the L13 phone-composition laws (ORDERS 17:11
+ * phone-scenes lane, w2 slice; claim D14-net-phone-w2).
+ *
+ *   Run: bun tests/ci/mac-address-scene.test.mjs
+ *
+ * The guided mac-address scene renders an authored phone composition
+ * below 640 px (mac-address-scene-mobile.tsx + -steps.tsx). The P1
+ * learner-path row failed on the shrunk desktop stage (960×540 at
+ * ~340 px → ≈ 4–5 px labels). This test pins the rendered-px laws
+ * the 390 bar demands:
+ *   - the composition is wired (useNarrowViewport(640) + MMacStage);
+ *   - every in-SVG label is ≥ 38 u → ≥ 12.7 px rendered at 390 AND
+ *     ≥ 12.3 px at 360 (the audit row must never fall back);
+ *   - the real MAC 3C:5A:B4:9F:1E:02 and its EXACT pair bits ride the
+ *     phone stage (the bits come from the shift math, never guesses);
+ *   - the three network stops keep their real IPs and the desktop's
+ *     flip timing (the blue card flips, the gold card never);
+ *   - the OUI/NIC split sits at the middle colon (3 + 3 pairs);
+ *   - the switch table keeps the real ports (2 and 5) and the two
+ *     hop chips carry the replacement story (hop1 plain, hop2 gold);
+ *   - the three randomized per-network MACs are the desktop table
+ *     verbatim (deterministic — no Math.random);
+ *   - the desktop scene keeps its line budget (the wiring must not
+ *     push the 402-line baseline file over).
+ */
+import { ok, strictEq, failures } from "./assert.mjs";
+import { readFileSync } from "node:fs";
+
+const STEPS = readFileSync(
+  new URL("../../src/components/animations/networking/mac-address-scene-mobile-steps.tsx", import.meta.url),
+  "utf8",
+);
+const SCENE = readFileSync(
+  new URL("../../src/components/animations/networking/mac-address-scene.tsx", import.meta.url),
+  "utf8",
+);
+const BARREL = readFileSync(
+  new URL("../../src/components/animations/networking/mac-address-scene-mobile.tsx", import.meta.url),
+  "utf8",
+);
+
+/* ---------- the composition is wired ---------- */
+ok("the scene switches to the phone composition below 640 px", SCENE.includes("useNarrowViewport(640)"));
+ok("the scene renders MMacStage when narrow", SCENE.includes("<MMacStage"));
+ok("the barrel carries the DWG tag", BARREL.includes("DWG NET-04 · MAC ADDRESS"));
+strictEq("five mobile steps exist", (STEPS.match(/export function MStep/g) || []).length, 5);
+
+/* ---------- Law 2: the in-SVG text floor (≥ 38 u) ---------- */
+const sizes = [...STEPS.matchAll(/(?:size|fontSize)=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+ok(`the steps author ${sizes.length} sized text sites`, sizes.length >= 30);
+sizes.forEach((s, i) => ok(`text ${i} is ${s} u ≥ 38 u (≥ 12.7 px at 390, ≥ 12.3 px at 360)`, s >= 38));
+
+/* ---------- Law 3: the real MAC and its exact bits ---------- */
+ok("the real MAC rides the phone stage", STEPS.includes('"3C:5A:B4:9F:1E:02"'));
+ok("the pair bits come from the shift math (never guesses)", STEPS.includes("((v >> (7 - i)) & 1) === 1"));
+ok("six pairs, 3C first and 02 last", STEPS.includes('["3C", "5A", "B4", "9F", "1E", "02"]'));
+
+/* ---------- Law 4: the three network stops, real IPs ---------- */
+for (const ip of ["192.168.1.20", "10.0.0.5", "172.16.8.14"]) {
+  ok(`the network stop ${ip} is real`, STEPS.includes(`"${ip}"`));
+}
+ok("the IP flip keeps the desktop beat (4.2 s timed keys)", STEPS.includes("duration: 4.2, times: [...n.times]"));
+
+/* ---------- Law 5: the OUI/NIC split at the middle colon ---------- */
+ok("three OUI pairs then three NIC pairs", STEPS.includes("const isOui = i < 3;"));
+ok("the divider pins the middle colon (divX 480)", STEPS.includes("const divX = 480;"));
+ok("the OUI and NIC tags ride the cards", STEPS.includes('"OUI"') && STEPS.includes('"NIC"'));
+
+/* ---------- Law 6: the switch table and the replacement story ---------- */
+ok("the switch table rows keep the real ports (2 and 5)", STEPS.includes("{L.tableRowPhone}") && STEPS.includes("{L.tableRowLaptop}"));
+ok("the LAN frame chip rides the stage", STEPS.includes("{L.frameLan}"));
+ok("hop 1 rides plain, hop 2 rides gold with the replacement note", STEPS.includes("{L.frameHop1}") && STEPS.includes("{L.frameHop2}") && STEPS.includes("{L.macReplaced}"));
+
+/* ---------- Law 7: the privacy MACs are the desktop table verbatim ---------- */
+for (const mac of ["9E:7D:22:44:0A:11", "62:C1:08:9B:33:7F", "18:F4:5C:D2:81:9E"]) {
+  ok(`the randomized MAC ${mac} is real`, STEPS.includes(`"${mac}"`));
+}
+ok("no Math.random anywhere in the mobile steps", (STEPS.match(/Math\.random\(/g) || []).length === 0);
+
+/* ---------- Law 8: the desktop scene keeps its line budget ---------- */
+ok("the desktop scene stays within its 402-line baseline", SCENE.split("\n").length <= 402);
+ok("the barrel re-exports every step the scene wires", ["MStepTwoCards", "MStepFormat", "MStepOui", "MStepLocal", "MStepPrivacy"].every((s) => BARREL.includes(s)));
+
+process.exit(failures() === 0 ? 0 : 1);

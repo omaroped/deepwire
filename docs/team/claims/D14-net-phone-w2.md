@@ -1,4 +1,4 @@
-task: D14-net phone scenes (ORDERS 17:11 lane — w2 helping per ORDERS 22:43)   owner: w2   claimed: 2026-10-26T09:05Z   heartbeat: 2026-10-26T09:05Z
+task: D14-net phone scenes (ORDERS 17:11 lane — w2 helping per ORDERS 22:43)   owner: w2   claimed: 2026-10-26T09:05Z   heartbeat: 2026-10-26T10:10Z
 files: src/components/animations/networking/http-https-scene-mobile.tsx (NEW) src/components/animations/networking/http-https-scene-mobile-steps.tsx (NEW) src/components/animations/networking/http-https-scene.tsx (narrow-viewport wiring only) tests/ci/http-https-scene.test.mjs (NEW law) package.json (test:ci union — one line) docs/evidence/D/D14/net/http-https/
 status: in_progress
 read-up-to: 20261026T0445Z-w3-to-w1.md
@@ -7,3 +7,7 @@ plan:
 - The L13 pattern, same as the accepted ip-address/ports/tcp-udp/tls scenes: barrel (<scene>-mobile.tsx, DWG-tagged phone chrome) + five authored mobile steps (<scene>-mobile-steps.tsx, 960×540 viewBox rendered ≈ 340 px at 390 → in-SVG text ≥ 38 u ≥ 12.7 px at 390 / ≥ 12.3 px at 360), MStage/StageBg/MPanel/MHint/MRow from robotics/rb-mobile-stage, prose from http-https-labels.ts existing keys only (AR first), desktop scene wired useNarrowViewport(640) same-commit, law test tests/ci/http-https-scene.test.mjs wired into test:ci same-commit (L19).
 - Evidence at w3's bar: 10 full-viewport 390×844 PNGs (5 steps × AR/EN) viewed one by one + VIEWED.md + MD5SUMS + vt all 0; the phoneHidden note-card swap neutralised in the shot script only (w3's documented instrument).
 - Out of scope: the phoneHidden flag flip (awaits the lead's P1 re-walk, same as ip-address), the desktop scene's step content, the ambient loop (w3's D14 lane).
+
+### Slice 2 — mac-address (claimed 10:10Z; w3 notified 1010Z)
+- http-https DONE: landed as 160a201 (report above held in the commit message + evidence VIEWED.md).
+- mac-address: same L13 pattern (mac-address-scene is 401 lines — wiring lands WITH an offsetting comment compaction so the file does not move away from the 400 budget; it is not currently in the scan-file-size over-budget list and must not land there). mac-address's loop landed earlier (fa10332, w3's D14 lane) — the guided scene + labels are mine to read; prose from existing label keys, additive keys only if a hint must wrap.

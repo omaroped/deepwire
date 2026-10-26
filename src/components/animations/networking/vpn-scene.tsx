@@ -12,6 +12,8 @@
       forwarded with its first address; reply wraps back
    5. the wide map — Remote Access (employee) + Site-to-Site
       (whole branch), both on the same network
+   Below 640 px the authored phone composition renders instead
+   (vpn-scene-mobile, L13 — ORDERS 17:11 phone scenes).
    ============================================================ */
 
 import React from "react";
@@ -19,6 +21,8 @@ import { motion } from "framer-motion";
 import { Scene, Device, Wire, Lbl, Chip, Note, Check } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { VpnLabels } from "./vpn-labels";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { MVpnStage, MStepOpen, MStepSeal, MStepTunnel, MStepUnwrap, MStepMap } from "./vpn-scene-mobile";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -58,6 +62,19 @@ function WrappedPacket({ x, y, color = VIOLET }: { x: number; y: number; color?:
 
 export function VpnScene({ step, labels }: GuidedSceneProps<VpnLabels>) {
   const L = labels;
+  /* L13 phone composition below 640 px — same steps, same truths. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <MVpnStage labels={L}>
+        {step === 0 ? <MStepOpen labels={L} /> : null}
+        {step === 1 ? <MStepSeal labels={L} /> : null}
+        {step === 2 ? <MStepTunnel labels={L} /> : null}
+        {step === 3 ? <MStepUnwrap labels={L} /> : null}
+        {step === 4 ? <MStepMap labels={L} /> : null}
+      </MVpnStage>
+    );
+  }
   return (
     <Scene title={L.title} dwg="DWG NET-15 · VPN" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

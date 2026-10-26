@@ -74,3 +74,8 @@ plan:
 - 11th concept un-hidden (17 → 16 flagged; python phone seq 11 = vars, types, operators, conditions, loops, functions, lists, dicts, sets, tuples, oop). One commit: scene-mobile (398 L) + narrow branch (desktop 371 L) + law test (32 asserts, wired into test:ci same commit) + 10 VIEWED full-viewport PNGs + vt checked=30 ALL SEVEN 0 + codeorder 0 (py-oop-vt.json).
 - D15 consistency: the mobile s2/s3/s5 code bands hand-drawn MCode islands (data-dw-code, ≥ 16 u) mirroring w2's PyCodePanel semantics — flashes painted after rows on the 26 u pitch, no active bar; s5's ①② order chips reuse the desktop's exact win(u, 0.78/0.86/0.92) windows (mid-step flash, pinned-state convention).
 - TOOLS: w1-land-step.py date stamp updated 2026-10-25 → 2026-10-26 for the remaining flips; the stale "(19 phone-hidden)" label in hidden-concepts.test.mjs truth-fixed to the real pin (17 at flip time; assertion untouched).
+
+### py-modules landed — <sha on push> (2026-10-26)
+- 12th un-hidden (16 → 15 flagged; python phone seq 12 = …, oop, modules). One commit: scene-mobile (397 L) + narrow branch (385 L) + law test (35 asserts, wired same commit) + 10 VIEWED PNGs + vt checked=30 ALL SEVEN 0 (py-modules-vt.json, run AFTER the defect fix).
+- DEFECT FIXED (found in VIEWING, vt-blind): s4's ajar-door flap kept a residual strip over run_tests() and the X4 comment row in BOTH langs; swing now ends opacity 0 — R7 law in the phone test (red 1 fail before, green 35/35 after), s4 AR+EN re-shot + re-viewed.
+- D15 consistency: the s2 vars table is phone-local (varsTitle from labels); code bands hand-drawn data-dw-code islands ≥ 16 u.

@@ -727,7 +727,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Modules",
     "tagline": "import — تقسيم البرنامج إلى ملفات",
     "taglineEn": "import — splitting programs into files",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "py-files",

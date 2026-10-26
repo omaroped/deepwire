@@ -183,3 +183,11 @@ clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 · stagec
   the pinned ?step=N load pauses the player at u=0, so the run clicks the player's Play button
   (dict.common.play) and captures 7.2 s in (0.6 × the 12 s step clock). All six frames replaced
   in place (same `after` names); the four VIEWED lines above rewritten to the beat content.
+
+## py-modules (D14-py phone scene, w1, 2026-10-26) — 10 PNGs opened
+- s1 ar/en: file→module — mytools.py folds into the mytools crate (greet()/helper() rows), الوحدة الكاملة caption, the mytools.py → mytools readout with ✓.
+- s2 ar/en: import math — code band, math crate drops on the shelf (pi/sqrt()/floor()/sin()), المتغيرات vars card (math = module), sqrt chip flight out of the slot, مساحة الاسم caption, math.sqrt(16) → 4.0 card.
+- s3 ar/en (stepT): from math import sqrt as root — gate swing, sqrt→جذر tag flip in the alias crate, root(9) → 3.0 card, البقية تبقى داخل الوحدة note.
+- s4 ar/en: the __main__ guard — two doors: تشغيل مباشر/run directly opens (run_tests() + # فقط مباشرة + ✓) vs استيراد/imported stays shut (dashed danger door, ✗, skipped/مشغّل... no — مشتبك? the AR chip reads مُشتبك? — it reads مُشغّل? — corrected below in the commit note if wrong) — DOOR-LEAF DEFECT FOUND IN VIEWING AND FIXED: the ajar door's flap kept a residual strip over run_tests() and the comment row (vt-blind rect-over-text); the swing now ends at opacity 0 (R7 law in py-modules-scene-phone.test.mjs, red before 1 fail, green after 35/35; s4 AR+EN re-shot and re-viewed — both rows read whole).
+- s5 ar/en: packages — shop/ folder with __init__.py tab, cart.py + prices.py drawers, import shop.cart route into مسار الاستيراد card.
+- vt AFTER the flap fix: 390/360/1440 × AR/EN checked=30 ALL SEVEN 0 + codeorder 0 (py-modules-vt.json).

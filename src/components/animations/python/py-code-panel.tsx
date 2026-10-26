@@ -49,6 +49,7 @@ export function PyCodePanel({
   size = 13.5,
   lineNumbers = true,
   title,
+  stroke,
 }: {
   x: number;
   y: number;
@@ -67,6 +68,10 @@ export function PyCodePanel({
   /** optional panel title (caller's locale — usually the
       filename, e.g. loop.py) */
   title?: string;
+  /** optional panel border colour override — the default is
+      var(--ink-3); a caller may carry a semantic edge (D15
+      py-tuples: the danger-red rejected-write panels) */
+  stroke?: string;
 }) {
   const h = lines.length * ROW_H + 2 * BAR_PAD_Y + (title ? 24 : 0);
   const rowsY = y + (title ? 24 : 0);
@@ -74,7 +79,7 @@ export function PyCodePanel({
   const inRange = active >= 0 && active < lines.length;
   return (
     <g data-dw-code="true">
-      <rect x={x} y={y} width={w} height={h} rx={10} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1} opacity={0.98} />
+      <rect x={x} y={y} width={w} height={h} rx={10} fill="var(--panel)" stroke={stroke ?? "var(--ink-3)"} strokeWidth={stroke ? 1.6 : 1} opacity={0.98} />
       {title ? (
         <Lbl x={x + PAD_X} y={y + 14} size={size * 0.78} anchor="start" fill="var(--ink-3)">
           {title}

@@ -9,6 +9,7 @@ export interface PyTuplesLabels {
   s3Hint: string;
   s4Hint: string;
   s5Hint: string;
+  varsTitle: string;
   frozen: string;
   iceLock: string;
   mutationRejected: string;
@@ -39,6 +40,7 @@ export const PY_TUPLES_SCENE_LABELS: Record<"ar" | "en", PyTuplesLabels> = {
     swapChip: "التبادل بسطر",
     dictKeyChip: "مفتاح قاموس",
     hashable: "قابل للتجزئة",
+    varsTitle: "المتغيرات",
   },
   en: {
     title: "Tuples in Python",
@@ -57,5 +59,6 @@ export const PY_TUPLES_SCENE_LABELS: Record<"ar" | "en", PyTuplesLabels> = {
     swapChip: "the one-line swap",
     dictKeyChip: "a dictionary key",
     hashable: "hashable",
+    varsTitle: "variables",
   },
 };

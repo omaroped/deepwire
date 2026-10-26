@@ -28,7 +28,8 @@ import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyTuplesLabels } from "./py-tuples-labels";
 import { PY_TUPLES_SCENE_T1, PY_TUPLES_SCENE_T2, PY_TUPLES_SCENE_T3, PY_TUPLES_SCENE_T4, PY_TUPLES_SCENE_T5, PY_TUPLES_SCENE_T6, PY_TUPLES_SCENE_T7 } from "./py-tuples-scene-texts";
-import { ValueDot, TupleCell, TupleStrip, TupleColumn, NameSlot, WaxSeal, Flight, Stamp, Fade, CodeRow, CodeT, SwapValue, arrowHead } from "./py-tuples-kit";
+import { ValueDot, TupleCell, TupleStrip, TupleColumn, NameSlot, WaxSeal, Flight, Stamp, Fade, CodeT, SwapValue, arrowHead } from "./py-tuples-kit";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
@@ -66,9 +67,12 @@ function StepFreeze({ labels: L }: { labels: PyTuplesLabels }) {
 
       {/* the code line */}
       <Fade delay={0.15}>
-        <CodeRow x={356} y={124} w={248} h={40} tx={384} ty={144}>
-          <tspan fill={VIOLET} fontWeight={700}>t</tspan><tspan fill={INK2}> = (</tspan><tspan fill={CYAN} fontWeight={600}>10, 20, 30</tspan><tspan fill={INK2}>)</tspan>
-        </CodeRow>
+        {/* the D15 shared panel — the binding line runs; the §8 table
+            beside it: the tuple is born immutable */}
+        <PyCodePanel x={356} y={124} w={248} active={0} size={14.5} lines={[[["t", VIOLET], [" = (", INK2], ["10, 20, 30", CYAN], [")", INK2]]]} />
+        {/* the table sits below the rejection preview (Cross/TypeError
+            own the top-right corner at y 172–210) */}
+        <PyVarsTable x={630} y={300} w={200} title={L.varsTitle} rows={[{ name: "t", value: "(10, 20, 30)" }]} />
       </Fade>
 
       {/* the seal band wraps around the row (draws itself) */}
@@ -127,9 +131,8 @@ function StepRead({ labels: L }: { labels: PyTuplesLabels }) {
 
       {/* the read: the t[0] query arrow draws, the value pops, a Check stamps */}
       <Fade delay={0.6} dy={12}>
-        <CodeRow x={150} y={336} w={300} h={52} tx={176} ty={362}>
-          <tspan fill={VIOLET} fontWeight={700}>t</tspan><tspan fill={CYAN} fontWeight={600}>[0]</tspan><tspan fill="var(--ink-3)"> → </tspan>
-        </CodeRow>
+        {/* the D15 shared panel — the read row runs */}
+        <PyCodePanel x={150} y={336} w={300} active={0} size={14.5} lines={[[["t", VIOLET], ["[0]", CYAN], [" → ", "var(--ink-3)"]]]} />
       </Fade>
       <Stamp x={292} y={362} delay={1.35} from={1.4}>
         <Lbl x={292} y={362} size={15} weight={800} anchor="middle" fill={GREEN}>10</Lbl>
@@ -145,9 +148,8 @@ function StepRead({ labels: L }: { labels: PyTuplesLabels }) {
 
       {/* the write attempt: danger row, shock ring, shake, Cross, unchanged */}
       <Fade delay={1.9} dy={12}>
-        <CodeRow x={560} y={336} w={300} h={52} tx={596} ty={362} stroke={DANGER}>
-          <tspan fill={VIOLET} fontWeight={700}>t</tspan><tspan fill={CYAN} fontWeight={600}>[0]</tspan><tspan fill={INK2}> = </tspan><tspan fill={CYAN} fontWeight={600}>99</tspan>
-        </CodeRow>
+        {/* the D15 shared panel — the rejected write keeps its red edge */}
+        <PyCodePanel x={560} y={336} w={300} size={14.5} stroke={DANGER} lines={[[["t", VIOLET], ["[0]", CYAN], [" = ", INK2], ["99", CYAN]]]} />
       </Fade>
       <motion.circle cx={310} cy={216} r={20} fill="none" stroke={DANGER} strokeWidth={2}
         initial={{ opacity: 0.7, r: 20 }} animate={{ opacity: 0, r: 48 }} transition={{ delay: 2.15, duration: 0.6, ease: "linear" }} />
@@ -272,9 +274,8 @@ function StepSwap({ labels: L, stepT }: { labels: PyTuplesLabels; stepT: number 
 
       {/* the one line */}
       <Fade delay={0.15}>
-        <CodeRow x={370} y={124} w={220} h={40} tx={426} ty={144}>
-          <tspan fill={VIOLET} fontWeight={700}>a</tspan><tspan fill={INK2}>, </tspan><tspan fill={CYAN} fontWeight={700}>b</tspan><tspan fill={INK2}> = </tspan><tspan fill={CYAN} fontWeight={700}>b</tspan><tspan fill={INK2}>, </tspan><tspan fill={VIOLET} fontWeight={700}>a</tspan>
-        </CodeRow>
+        {/* the D15 shared panel — the swap line runs */}
+        <PyCodePanel x={370} y={124} w={220} active={0} size={14.5} lines={[[["a", VIOLET], [", ", INK2], ["b", CYAN], [" = ", INK2], ["b", CYAN], [", ", INK2], ["a", VIOLET]]]} />
       </Fade>
 
       {/* the two slots (tags never move — only the values trade) */}
@@ -323,11 +324,14 @@ function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
 
       {/* the dict literal — Q3.5 data-dw-code + CodeTspan LTR islands */}
       <Fade delay={0.15}>
-        <CodeRow x={250} y={124} w={460} h={40} tx={270} ty={144} size={13.5}>
-          <tspan fill={VIOLET}>distances</tspan><tspan fill={INK2}>{" = {"}</tspan><tspan fill={CYAN}>(</tspan>
-          <CodeTspan text={PY_TUPLES_SCENE_T1} fill={GREEN} />, <CodeTspan text={PY_TUPLES_SCENE_T2} fill={GREEN} />
-          <tspan fill={CYAN}>)</tspan><tspan fill={INK2}>: </tspan><tspan fill={CYAN}>79</tspan><tspan fill={INK2}>{"}"}</tspan>
-        </CodeRow>
+        {/* the D15 shared panel — the dict key rides its Q3.5 islands */}
+        <PyCodePanel x={250} y={124} w={460} active={0} size={13.5} lines={[
+          <text key="dict-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>distances</tspan><tspan fill={INK2}>{" = {"}</tspan><tspan fill={CYAN}>(</tspan>
+            <CodeTspan text={PY_TUPLES_SCENE_T1} fill={GREEN} />, <CodeTspan text={PY_TUPLES_SCENE_T2} fill={GREEN} />
+            <tspan fill={CYAN}>)</tspan><tspan fill={INK2}>: </tspan><tspan fill={CYAN}>79</tspan><tspan fill={INK2}>{"}"}</tspan>
+          </text>,
+        ]} />
       </Fade>
 
       {/* the hash gate + the wax stamp that fires as the tuple crosses */}
@@ -377,11 +381,14 @@ function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
 
       {/* the list attempt row + footer verdicts */}
       <Fade delay={2.2}>
-        <CodeRow x={250} y={372} w={460} h={44} tx={270} ty={394} size={12.5} stroke={DANGER}>
-          <tspan fill={VIOLET}>distances</tspan><tspan fill={INK2}>{" = {"}</tspan><tspan fill={CYAN}>[</tspan>
-          <CodeTspan text={PY_TUPLES_SCENE_T6} fill={GREEN} />, <CodeTspan text={PY_TUPLES_SCENE_T7} fill={GREEN} />
-          <tspan fill={CYAN}>]</tspan><tspan fill={INK2}>: …{"}"}</tspan>
-        </CodeRow>
+        {/* the D15 shared panel — the list-key attempt keeps its red edge */}
+        <PyCodePanel x={250} y={372} w={460} size={12.5} stroke={DANGER} lines={[
+          <text key="list-row" className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>distances</tspan><tspan fill={INK2}>{" = {"}</tspan><tspan fill={CYAN}>[</tspan>
+            <CodeTspan text={PY_TUPLES_SCENE_T6} fill={GREEN} />, <CodeTspan text={PY_TUPLES_SCENE_T7} fill={GREEN} />
+            <tspan fill={CYAN}>]</tspan><tspan fill={INK2}>: …{"}"}</tspan>
+          </text>,
+        ]} />
       </Fade>
       <Fade delay={2.35} dy={10}>
         <Chip x={330} y={466} label={L.dictKeyChip} color={GREEN} fontSize={12} h={27} />

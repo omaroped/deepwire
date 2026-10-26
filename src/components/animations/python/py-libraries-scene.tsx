@@ -2,22 +2,17 @@
 
 /* ============================================================
    Py-libraries guided scene (960×540) — DWG PY-15 · LIBRARIES
-   The through-line: a library is code others wrote and tested —
-   you climb, you don't dig.
-   1. shoulders — the lone coder stands at the bottom; a
-      staircase of three shoulder-cards draws itself upward and
-      the climber dot (stepT) scales it to the high shelf:
-      few lines, high results
-   2. stdlib — the batteries-included shelf: math / random /
-      datetime crates; import math pulls the math chip down
-      into the program card and the sqrt result stamps
-   3. pip/PyPI — the terminal types pip install requests, the
-      download dot flies from the PyPI cloud to the local
-      packages shelf while the progress bar fills; installed
-   4. the giants — three one-liner cards play their mini glyph
-      plays (globe ping / number grid flash / table rows)
-   5. community — the constellation: library stars connect into
-      a network that plugs into the glowing program card
+   A library is code others wrote and tested — you climb, not dig.
+   1. shoulders — the shoulder-card staircase draws upward; the
+      climber dot (stepT) scales it to the high shelf
+   2. stdlib — math/random/datetime crates; import math pulls the
+      chip down, the sqrt result stamps
+   3. pip — pip install requests types on, the download dot flies
+      cloud → local shelf, the progress bar fills
+   4. giants — three one-liner cards play mini glyph plays
+   5. community — library stars network into the program card
+   PHONE (D14-py): below 640 px PyLibrariesMobileScene re-stacks
+      this truth at 390×680 — same five steps and clocks.
    ============================================================ */
 
 import React from "react";
@@ -29,6 +24,8 @@ import { Dot, DrawPath, FooterChip, Stamp, CrateGlyph, CoderGlyph, StarGlyph, cl
 import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { PyLibrariesMobileScene } from "./py-libraries-scene-mobile";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";
@@ -40,6 +37,8 @@ const INK3 = "var(--ink-3)";
 
 export function PyLibrariesScene({ step, stepT = 0, labels }: GuidedSceneProps<PyLibrariesLabels>) {
   const L = labels;
+  const narrow = useNarrowViewport(640);
+  if (narrow) { return <PyLibrariesMobileScene step={step} stepT={stepT} labels={L} />; } /* D14-py phone */
   return (
     <Scene title={L.title} dwg="DWG PY-15 · LIBRARIES" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

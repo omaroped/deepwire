@@ -37,8 +37,8 @@ const phoneHiddenIds = GENERATED_CONCEPTS.filter((c) => c.phoneHidden === true).
  * (same lane, same bar) 22 → 21; py-lists (w1 sub-agent 16-a) + py-dicts
  * (its own lane) un-hidden 2026-10-26, same bar → 21 → 19 */
 expect(
-  `the generated manifest carries phoneHidden with 13 flagged concepts (got ${phoneHiddenIds.length})`,
-  phoneHiddenIds.length === 13
+  `the generated manifest carries phoneHidden with 12 flagged concepts (got ${phoneHiddenIds.length})`,
+  phoneHiddenIds.length === 12
 );
 expect(
   "the retired `hidden` key is gone from the generated manifest",
@@ -176,12 +176,12 @@ const netPhone = phoneVisibleSequence("networking");
 const pyPhone = phoneVisibleSequence("python");
 const rbPhone = phoneVisibleSequence("robotics");
 expect(
-  "phone-visible sets: networking 3 (ports/tcp-udp/tls) · python 14 (variables, types, operators, conditions, loops, functions, lists, dicts, sets, tuples, oop, modules, files, exceptions) · robotics 15",
-  netPhone.length === 3 && pyPhone.length === 14 && pyPhone[0] === "py-variables" && pyPhone[1] === "py-types" && pyPhone[2] === "py-operators" && pyPhone[3] === "py-conditions" && pyPhone[4] === "py-loops" && pyPhone[5] === "py-functions" && pyPhone[6] === "py-lists" && pyPhone[7] === "py-dicts" && pyPhone[8] === "py-sets" && pyPhone[9] === "py-tuples" && pyPhone[10] === "py-oop" && pyPhone[11] === "py-modules" && pyPhone[12] === "py-files" && pyPhone[13] === "py-exceptions" && rbPhone.length === 15 &&
+  "phone-visible sets: networking 3 (ports/tcp-udp/tls) · python 15 (variables, types, operators, conditions, loops, functions, lists, dicts, sets, tuples, oop, modules, files, exceptions, libraries) · robotics 15",
+  netPhone.length === 3 && pyPhone.length === 15 && pyPhone[0] === "py-variables" && pyPhone[1] === "py-types" && pyPhone[2] === "py-operators" && pyPhone[3] === "py-conditions" && pyPhone[4] === "py-loops" && pyPhone[5] === "py-functions" && pyPhone[6] === "py-lists" && pyPhone[7] === "py-dicts" && pyPhone[8] === "py-sets" && pyPhone[9] === "py-tuples" && pyPhone[10] === "py-oop" && pyPhone[11] === "py-modules" && pyPhone[12] === "py-files" && pyPhone[13] === "py-exceptions" && pyPhone[14] === "py-libraries" && rbPhone.length === 15 &&
     netPhone.includes("ports") && netPhone.includes("tcp-udp") && netPhone.includes("tls")
 );
 expect(
-  "the flag lookup agrees with the manifest (13 phone-hidden)",
+  "the flag lookup agrees with the manifest (12 phone-hidden)",
   GENERATED_CONCEPTS.filter((c) => c.phoneHidden).every((c) => isPhoneHidden(c.id)) &&
     GENERATED_CONCEPTS.filter((c) => !c.phoneHidden).every((c) => !isPhoneHidden(c.id))
 );
@@ -202,8 +202,8 @@ expect(
    pinned per commit to the current truth */
 const pyPhoneSeq = phoneVisibleSequence("python");
 expect(
-  "python's phone sequence: py-variables, py-types, py-operators, py-conditions, py-loops, py-functions, py-lists, py-dicts, py-sets, py-tuples, py-oop, py-modules, py-files, py-exceptions",
-  pyPhoneSeq[0] === "py-variables" && pyPhoneSeq[1] === "py-types" && pyPhoneSeq[2] === "py-operators" && pyPhoneSeq[3] === "py-conditions" && pyPhoneSeq[4] === "py-loops" && pyPhoneSeq[5] === "py-functions" && pyPhoneSeq[6] === "py-lists" && pyPhoneSeq[7] === "py-dicts" && pyPhoneSeq[8] === "py-sets" && pyPhoneSeq[9] === "py-tuples" && pyPhoneSeq[10] === "py-oop" && pyPhoneSeq[11] === "py-modules" && pyPhoneSeq[12] === "py-files" && pyPhoneSeq[13] === "py-exceptions" && pyPhoneSeq.length === 14
+  "python's phone sequence: py-variables, py-types, py-operators, py-conditions, py-loops, py-functions, py-lists, py-dicts, py-sets, py-tuples, py-oop, py-modules, py-files, py-exceptions, py-libraries",
+  pyPhoneSeq[0] === "py-variables" && pyPhoneSeq[1] === "py-types" && pyPhoneSeq[2] === "py-operators" && pyPhoneSeq[3] === "py-conditions" && pyPhoneSeq[4] === "py-loops" && pyPhoneSeq[5] === "py-functions" && pyPhoneSeq[6] === "py-lists" && pyPhoneSeq[7] === "py-dicts" && pyPhoneSeq[8] === "py-sets" && pyPhoneSeq[9] === "py-tuples" && pyPhoneSeq[10] === "py-oop" && pyPhoneSeq[11] === "py-modules" && pyPhoneSeq[12] === "py-files" && pyPhoneSeq[13] === "py-exceptions" && pyPhoneSeq[14] === "py-libraries" && pyPhoneSeq.length === 15
 );
 expect(
   "nextPhoneVisibleFrom matches phoneNeighbors' re-entry for every phone-hidden concept",

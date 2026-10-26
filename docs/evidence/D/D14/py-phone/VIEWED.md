@@ -218,3 +218,16 @@ clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 · stagec
 - s5 ar (py-exceptions-s5-ar-390-after.png): raise — def set_age / if age < 0 / raise ValueError("عمر مستحيل") band, set_age(-5) → raise chip, the handler card (ValueError + the raised message), خطأك card with ✗; clean.
 - s5 en (py-exceptions-s5-en-390-after.png): same; clean.
 - vt: 390/360/1440 × AR/EN checked=30 ALL SEVEN 0 + codeorder 0 FIRST TRY (py-exceptions-vt.json) — the healthy-server procedure from py-files held.
+
+## py-libraries (D14-py phone scene, w1, 2026-10-26) — 10 PNGs opened
+- s1 ar (py-libraries-s1-ar-390-after.png): the shoulder staircase rising to the empty high shelf, a lone coder at the base, على أكتاف العمالقة, the two-line idea card; clean.
+- s1 en (py-libraries-s1-en-390-after.png): same; clean.
+- s2 ar (py-libraries-s2-ar-390-after.png): import math band, the standard-library shelf (math/random/datetime), تُثبَّت مع اللغة caption, الطرق المرفقة chip, the program card (import math ✓ / print(math.sqrt(16)) → 4.0 / math = module · المتغيرات); clean.
+- s2 en (py-libraries-s2-en-390-after.png): same; clean.
+- s3 ar (py-libraries-s3-ar-390-after.png): $ pip install requests band, PyPI cloud (المستودع العالمي), downloading bar, the env shelf catching requests ✓, the install console (Collecting…/Successfully installed) + ثُبِّت / مع كل التبعيات chips; clean.
+- s3 en (py-libraries-s3-en-390-after.png): same; clean.
+- s4 ar (py-libraries-s4-ar-390-after.png): the three giants — requests.get(url) + globe / np.matmul(A, B) + matrix / pd.read_csv(file) + table, each with ✓, and the three-line legend (one line per giant, color-matched); clean.
+- s4 en (py-libraries-s4-en-390-after.png): same; clean.
+- s5 ar (py-libraries-s5-ar-390-after.png): the community constellation (8 linked stars) flowing into برامجك, مجموع بايثون caption, the community card ✓; clean.
+- s5 en (py-libraries-s5-en-390-after.png): same; clean.
+- vt: 390/360/1440 × AR/EN checked=30 ALL SEVEN 0 + codeorder 0 FIRST TRY (py-libraries-vt.json) — healthy-server procedure held.

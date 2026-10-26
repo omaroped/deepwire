@@ -766,7 +766,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Libraries",
     "tagline": "الوقوف على أكتاف الآخرين",
     "taglineEn": "Standing on the shoulders of others",
-    "phoneHidden": true
+    "phoneHidden": false
   }
 ] as const;
 

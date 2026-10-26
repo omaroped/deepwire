@@ -101,3 +101,7 @@ plan:
 ### py-exceptions landed — 14th un-hidden (13 flagged) — <sha on push> (2026-10-26)
 - One commit: scene-mobile (379 L) + narrow branch (desktop 395 L) + law test (wired same commit) + 10 VIEWED full-viewport PNGs + vt checked=30 ALL SEVEN 0 + codeorder 0 FIRST TRY (py-exceptions-vt.json) — no defects; the py-files server procedure (pkill -f next-server + size sanity check) held.
 - s2 note (VIEWED): the recovered-rows card rides the same win(u,0.75,0.12) window as the desktop's recovered box — title-only at the pinned rest state, desktop-tracked convention.
+
+### py-libraries landed — 15th un-hidden (12 flagged) — THE 15/15 SWEEP IS COMPLETE — <sha on push> (2026-10-26)
+- One commit: scene-mobile (391 L) + narrow branch (desktop 396 L) + law test (wired same commit) + 10 VIEWED full-viewport PNGs + vt checked=30 ALL SEVEN 0 + codeorder 0 FIRST TRY (py-libraries-vt.json). No defects.
+- D14-py lane state: ALL 15 python concepts now have an authored-at-390 phone scene, a wired law test, viewed AR+EN evidence, and phoneHidden flipped. The lane goes to review (the 12:07/14:07 four-scene SPLIT is next in this claim, then the L21 py-lists s3 leader cosmetic).

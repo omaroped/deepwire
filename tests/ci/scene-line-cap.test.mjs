@@ -45,12 +45,16 @@ const CAP = 160;
 
 /* the pinned ratchet: file → [current max line length, current
    over-count]. Both numbers may only go DOWN; the set may only
-   SHRINK. Counts from the 14:20Z survey on tip 5640deba. */
+   SHRINK. Counts from the 14:20Z survey on tip 5640deba.
+   2026-10-26 w1: the four-scene split LANDED (3be61ea) — every line
+   of all four files is ≤ 160, so each entry's over-count is 0 and
+   the max is re-pinned to the split files' real maxima (the pure
+   cap is now enforced; the ratchet keeps holding the floor). */
 const RATCHET = {
-  "py-lists-scene.tsx": [299, 7],
-  "py-dicts-scene.tsx": [321, 5],
-  "py-sets-scene.tsx": [326, 7],
-  "py-tuples-scene.tsx": [306, 6],
+  "py-lists-scene.tsx": [160, 0],
+  "py-dicts-scene.tsx": [160, 0],
+  "py-sets-scene.tsx": [160, 0],
+  "py-tuples-scene.tsx": [159, 0],
 };
 
 /* the four files of the 12:07 review item — the law's whole scope */

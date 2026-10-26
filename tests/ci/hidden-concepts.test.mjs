@@ -33,10 +33,12 @@ const { GENERATED_CONCEPTS } = await import("../../src/generated/manifest.ts");
 const phoneHiddenIds = GENERATED_CONCEPTS.filter((c) => c.phoneHidden === true).map((c) => c.id);
 /* count follows the P1 rows: py-variables, py-types, py-conditions, py-loops,
  * py-functions un-hidden 2026-10-25 (w1, D14-py phone scenes — rows pass
- * AR+EN at 390, ORDERS 17:13) 27 → 26 → 25 → 24 → 23 → 22 */
+ * AR+EN at 390, ORDERS 17:13) 27 → 26 → 25 → 24 → 23 → 22; py-operators
+ * (same lane, same bar) 22 → 21; py-lists (w1 sub-agent 16-a) + py-dicts
+ * (its own lane) un-hidden 2026-10-26, same bar → 21 → 19 */
 expect(
-  `the generated manifest carries phoneHidden with 21 flagged concepts (got ${phoneHiddenIds.length})`,
-  phoneHiddenIds.length === 21
+  `the generated manifest carries phoneHidden with 17 flagged concepts (got ${phoneHiddenIds.length})`,
+  phoneHiddenIds.length === 17
 );
 expect(
   "the retired `hidden` key is gone from the generated manifest",
@@ -167,17 +169,18 @@ expect(
 
 /* phone-visible sets: networking keeps its 3 phone compositions,
    python un-hides concepts as their D14-py phone scenes land (py-variables,
-   py-types, py-conditions, py-loops, py-functions — 2026-10-25, ORDERS 17:13), robotics keeps all 15 */
+   py-types, py-conditions, py-loops, py-functions — 2026-10-25; py-operators,
+   py-lists, py-dicts — 2026-10-26, ORDERS 17:13), robotics keeps all 15 */
 const netPhone = phoneVisibleSequence("networking");
 const pyPhone = phoneVisibleSequence("python");
 const rbPhone = phoneVisibleSequence("robotics");
 expect(
-  "phone-visible sets: networking 3 (ports/tcp-udp/tls) · python 6 (vars, types, operators, conditions, loops, functions) · robotics 15",
-  netPhone.length === 3 && pyPhone.length === 6 && pyPhone[0] === "py-variables" && pyPhone[1] === "py-types" && pyPhone[2] === "py-operators" && pyPhone[3] === "py-conditions" && pyPhone[4] === "py-loops" && pyPhone[5] === "py-functions" && rbPhone.length === 15 &&
+  "phone-visible sets: networking 3 (ports/tcp-udp/tls) · python 10 (vars, types, operators, conditions, loops, functions, lists, dicts, sets, tuples) · robotics 15",
+  netPhone.length === 3 && pyPhone.length === 10 && pyPhone[0] === "py-variables" && pyPhone[1] === "py-types" && pyPhone[2] === "py-operators" && pyPhone[3] === "py-conditions" && pyPhone[4] === "py-loops" && pyPhone[5] === "py-functions" && pyPhone[6] === "py-lists" && pyPhone[7] === "py-dicts" && pyPhone[8] === "py-sets" && pyPhone[9] === "py-tuples" && rbPhone.length === 15 &&
     netPhone.includes("ports") && netPhone.includes("tcp-udp") && netPhone.includes("tls")
 );
 expect(
-  "the flag lookup agrees with the manifest (21 phone-hidden)",
+  "the flag lookup agrees with the manifest (19 phone-hidden)",
   GENERATED_CONCEPTS.filter((c) => c.phoneHidden).every((c) => isPhoneHidden(c.id)) &&
     GENERATED_CONCEPTS.filter((c) => !c.phoneHidden).every((c) => !isPhoneHidden(c.id))
 );
@@ -198,8 +201,8 @@ expect(
    pinned per commit to the current truth */
 const pyPhoneSeq = phoneVisibleSequence("python");
 expect(
-  "python's phone sequence: vars, types, operators, conditions, loops, functions",
-  pyPhoneSeq[0] === "py-variables" && pyPhoneSeq[1] === "py-types" && pyPhoneSeq[2] === "py-operators" && pyPhoneSeq[3] === "py-conditions" && pyPhoneSeq[4] === "py-loops" && pyPhoneSeq[5] === "py-functions" && pyPhoneSeq.length === 6
+  "python's phone sequence: vars, types, operators, conditions, loops, functions, lists, dicts",
+  pyPhoneSeq[0] === "py-variables" && pyPhoneSeq[1] === "py-types" && pyPhoneSeq[2] === "py-operators" && pyPhoneSeq[3] === "py-conditions" && pyPhoneSeq[4] === "py-loops" && pyPhoneSeq[5] === "py-functions" && pyPhoneSeq[6] === "py-lists" && pyPhoneSeq[7] === "py-dicts" && pyPhoneSeq[8] === "py-sets" && pyPhoneSeq[9] === "py-tuples" && pyPhoneSeq.length === 10
 );
 expect(
   "nextPhoneVisibleFrom matches phoneNeighbors' re-entry for every phone-hidden concept",

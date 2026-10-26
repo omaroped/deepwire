@@ -19,6 +19,8 @@
    5. dict key — the tuple chip flies through the hash() gate
       (wax stamp) and docks into the dict drawer; a list chip
       is REJECTED at the gate (Cross + bounce)
+   PHONE (D14-py): below 640 px PyTuplesMobileScene re-stacks this truth
+   at 390×680 — same five steps and clocks, code rows stay data-dw-code islands.
    ============================================================ */
 
 import React from "react";
@@ -32,6 +34,8 @@ import { ValueDot, TupleCell, TupleStrip, TupleColumn, NameSlot, WaxSeal, Flight
 import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { PyTuplesMobileScene } from "./py-tuples-scene-mobile";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";
@@ -46,6 +50,8 @@ const q2 = (v: number) => Math.round(v * 100) / 100;
 
 export function PyTuplesScene({ step, stepT = 0, labels }: GuidedSceneProps<PyTuplesLabels>) {
   const L = labels;
+  const narrow = useNarrowViewport(640);
+  if (narrow) { return <PyTuplesMobileScene step={step} stepT={stepT} labels={L} />; } /* D14-py phone */
   return (
     <Scene title={L.title} dwg="DWG PY-10 · TUPLES" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>{L.title}</Lbl>

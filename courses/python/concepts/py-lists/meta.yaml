@@ -10,5 +10,4 @@ title:
 tagline:
   ar: تسلسل مرتب قابل للتغيير
   en: An ordered, mutable sequence
-# P1 learner-path fail (docs/director/P1-learner-path.md) — unlisted until it passes
-phoneHidden: true
+# P1 learner-path row PASSES AR+EN at 390 (D14-py phone scene, 2026-10-26) — phoneHidden removed per ORDERS 17:13

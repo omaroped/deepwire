@@ -16,6 +16,10 @@
       highlights its rows in the SAME order
    5. a comprehension cabinet — the code line sweeps its glow,
       drawers pop as it executes, final cabinet Aura
+   Phone (D14-py): below 640 px the scene renders the
+   authored-at-phone 390×680 composition of
+   py-dicts-scene-mobile via the SSR-safe useNarrowViewport(640)
+   branch (D4l — server + first client render stay desktop).
    ============================================================ */
 
 import React from "react";
@@ -29,9 +33,17 @@ import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, lerp, win, flyerAt, P
 import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { PyDictsMobileScene } from "./py-dicts-scene-mobile";
 
 export function PyDictsScene({ step, stepT = 0, labels }: GuidedSceneProps<PyDictsLabels>) {
   const L = labels;
+  /* D14-py phone (390): below 640 px render the authored-at-phone
+     390×680 composition — SSR-safe D4l, same 5 steps/truth. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return <PyDictsMobileScene step={step} stepT={stepT} labels={L} />;
+  }
   return (
     <Scene title={L.title} dwg="DWG PY-08 · DICTS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

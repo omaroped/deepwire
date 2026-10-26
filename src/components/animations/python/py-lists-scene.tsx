@@ -28,9 +28,17 @@ import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, Cell, GhostCell, Pop,
 import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { PyListsMobileScene } from "./py-lists-scene-mobile";
 
 export function PyListsScene({ step, stepT = 0, labels }: GuidedSceneProps<PyListsLabels>) {
   const L = labels;
+  /* D14-py phone (390): below 640 px switch to py-lists-scene-mobile
+     (390×680, ≥16 u). SSR-safe D4l: first render stays desktop. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return <PyListsMobileScene step={step} stepT={stepT} labels={L} />;
+  }
   return (
     <Scene title={L.title} dwg="DWG PY-07 · LISTS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

@@ -19,6 +19,8 @@
       dot TELEPORTS one beat through the hash gate (Aura) while
       the list scanner sweeps five cells linearly; verdict chips
       land under both tracks
+   Phone (D14-py): below 640 px the authored-at-phone layout
+   (py-sets-scene-mobile, 390×680, ≥16 u) serves the same 5 steps.
    ============================================================ */
 
 import React from "react";
@@ -30,9 +32,18 @@ import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, VENN, ValueDot, Empty
 import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { PySetsMobileScene } from "./py-sets-scene-mobile";
 
 export function PySetsScene({ step, stepT = 0, labels }: GuidedSceneProps<PySetsLabels>) {
   const L = labels;
+  /* D14-py phone (390): the 960×540 stage scaled its labels to
+     ~4.6 px below 640 px (the P1 reject) — hand off to the mobile
+     scene. SSR-safe (D4l): server + first render stay desktop. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return <PySetsMobileScene step={step} stepT={stepT} labels={L} />;
+  }
   return (
     <Scene title={L.title} dwg="DWG PY-09 · SETS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>{L.title}</Lbl>

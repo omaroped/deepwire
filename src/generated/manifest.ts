@@ -662,7 +662,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Lists",
     "tagline": "تسلسل مرتب قابل للتغيير",
     "taglineEn": "An ordered, mutable sequence",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "py-dicts",
@@ -675,7 +675,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Dictionaries",
     "tagline": "مفتاح يقود إلى قيمة",
     "taglineEn": "A key that leads to a value",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "py-sets",
@@ -688,7 +688,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Sets",
     "tagline": "عناصر فريدة بلا ترتيب",
     "taglineEn": "Unique items without order",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "py-tuples",
@@ -701,7 +701,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Tuples",
     "tagline": "تسلسل ثابت لا يتغير",
     "taglineEn": "A sequence that never changes",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "py-oop",

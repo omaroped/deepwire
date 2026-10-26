@@ -137,3 +137,35 @@ clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 · stagec
 - py-operators-s5-en-390-after.png: same tree pair EN; precedence note + "parentheses win" chip clear; nothing touches the DWG strip.
 - All ten opened by w1 on this wake; site-chrome FAB/BETA over the last narration line is the known batched cosmetic (ORDERS 16:33), not this lane.
 - vt (390/360/1440 × AR/EN × s1–5, all six checks + stageclip): checked=30, ALL ZERO — py-operators-vt.json. Probe note for the parent: the guided stage's intro camera zoom (dw-stage-cam scale 1.22→0.87, settles ~2 s) makes default-sleep (1800 ms) vt samples land mid-zoom where in-flight rects sweep across each other — two flaky false findings (textsize 360/s4, overlap 390/s5 frac 0.59) appeared on default sleep and vanished at --sleep 6500 (settled composition). No source defect; sampling-after-settle is the honest measurement.
+
+## py-lists (D14-py phone scene, w1, 2026-10-26) — 10 PNGs opened
+- s1 ar/en: shelf 0/1/2 under three fruit boxes, `fruits = [...]` LTR, `len(fruits) → 3` note; EN hint wraps inside the lane.
+- s2 ar/en: `fruits[0]` / `fruits[-1]` chips over the shelf, -3..-1 reverse row, both note lines clear.
+- s3 ar/en: `append("سكّر")` flight chip with leader line, `pop() → "سكّر"` chip below, len 3 row; nothing collides.
+- s4 ar/en: slice `[1:3]` chip, four-box shelf with indices, "excluded/مستثنى" note; readable.
+- s5 ar/en: comprehension machine n**2 + rotor over beads 1/4/9, `squares → [1, 4, 9]`; the faint pill at the code row's tail is the sweep-glow rest state (by design).
+- Note: the first agent shoot came out mid-camera-zoom (the py-lists Prototype-B focus rects drove the ADR-0013 magnifier against the 390 composition) — ROOT-CAUSED and FIXED in concept-overlay.tsx (focusRectFor is consulted only above the 640 narrow flip; R7 law tests/ci/py-phone-focus-camera.test.mjs, red-before proven live: HUD "camera ×1.62" at 390). These PNGs are post-fix re-shoots; vt 390/360/1440 × AR/EN checked=30 ALL SIX 0 (py-lists-vt.json).
+
+## py-dicts (D14-py phone scene, w1, 2026-10-26) — 10 PNGs opened
+- s1 ar/en: user dict card, three key→value drawers (الاسم→سارة ✓, المدينة→الرياض, العمر→27), `user = {...}` LTR, key:value note.
+- s2 ar/en: list scan row (4 scans) vs dict direct jump — المدينة drawer highlighted ✓, probe line clear, "the hash jump/قفزة مباشرة" note.
+- s3 ar/en: `user.get("الرياض", "—")` LTR, missing-key dashed red box with the "—" default chip, safe-get chip, "missing → fallback / no crash" chips.
+- s4 ar/en: insertion-order step at the pinned u=0 state — dashed slots await the beat (the drawers fill when the step plays; the same pinned-state convention as py-operators s3), print(user) rows visible, order chain note.
+- s5 ar/en: dict comprehension rows 1/2/3 → 1/4/9 with key chips, result `{1: 1, 2: 4, 3: 9}` in the note.
+- vt 390/360/1440 × AR/EN checked=30 ALL SIX 0 (py-dicts-vt.json).
+
+## py-sets (D14-py phone scene, w1, 2026-10-26) — 10 PNGs opened
+- s1 ar/en: set gate ellipse receiving 3/7/9, «التكرار دُهِب»/duplicates-dissolve chip, `my_set = {3, 7, 9}` LTR.
+- s2 ar/en: add 5 (green check slot) + discard 7 (dashed empty), membership note (True/False/len), «الحذف الآمن لا يُغضب»/safe-deletion chip.
+- s3 ar/en: Venn union — s1 ∪ s2 with the shared 3, `s1 | s2 = {1, 2, 3, 4, 5}` LTR, tint flood note.
+- s4 ar/en: intersection & — only the shared region glows, `s1 & s2 = {3}`, dims note.
+- s5 ar/en: hash-jump race — set row (5 in my_set → hash → 5) vs list scan row; the result card shows the headline at the pinned u=0 state (the race values fill on play — pinned-state convention).
+- vt 390/360/1440 × AR/EN checked=30 ALL SIX 0 (py-sets-vt.json).
+
+## py-tuples (D14-py phone scene, w1, 2026-10-26) — 10 PNGs opened
+- s1 ar/en: ice-lock — `t = (10, 20, 30)` LTR, three sealed cells, rejected `t[0] = 99` chip with TypeError!, "frozen/مجمّد ✓" note.
+- s2 ar/en: index read t[0] → 10 (green chip) vs the red write box with the X on cell 0, read-only note.
+- s3 ar/en: pack/unpack — three cells spread onto x/y/z chips, `point = (10, 20, 30)` + `x, y, z = point` LTR.
+- s4 ar/en: one-line swap `a, b = b, a`, boxes a=5/b=9 at the pinned pre-swap state, swap result note (a → 9 · b → 5).
+- s5 ar/en: tuple as dict key — hash() gate with wax seal, the docked violet key pill + 79 km (the flying strip now FADES at dock — vt fix, was a stable 0.85–0.95 overlap against the pill), rejected list chip + unhashable; distances note complete.
+- vt 390/360/1440 × AR/EN checked=30 ALL SIX 0 (py-tuples-vt.json) after the dock-fade fix; the 8 pre-fix overlaps are documented in this lane's worklog.

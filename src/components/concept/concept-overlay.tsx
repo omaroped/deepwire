@@ -22,6 +22,7 @@ import { useConceptAssets } from "@/components/animations/lazy-registry";
 import { moduleOfConcept, neighbors, phoneNeighbors, isPhoneHidden } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { usePlayer } from "@/hooks/usePlayer";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { CameraStage } from "./camera-stage";
 import { focusRectFor } from "@/content/focus-rects";
@@ -137,8 +138,18 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
 
   /* Q4.6 — the authored active region for the current guided step
      (ADR-0013 Option B). Null for loop mode and unauthored concepts:
-     the camera stays off, never guesses. */
-  const focusRect = mode === "guided" ? focusRectFor(conceptId, player.state.stepIndex) : null;
+     the camera stays off, never guesses.
+     D14-py (ORDERS 17:11 phone scenes): below 640 px the MOBILE
+     compositions are authored AT 390 — nothing under 16 u — so the
+     ADR-0013 magnifier has nothing to magnify, and its authored rects
+     are 960×540 desktop units (py-lists Prototype B), meaningless
+     against a 390×680 stage (they drove a ×1.62 zoom onto off-canvas
+     and cropped the composition). The camera is a desktop-scene tool:
+     it engages only above the 640 px narrow flip — the SAME threshold
+     useNarrowViewport(640) the scenes use, so the phone composition
+     and the camera decision can never disagree. */
+  const narrowViewport = useNarrowViewport(640);
+  const focusRect = mode === "guided" && !narrowViewport ? focusRectFor(conceptId, player.state.stepIndex) : null;
 
   /* ---------- keyboard controls (RTL-aware) ---------- */
   /* P04-B1 — the trap owns Tab cycling + focus restore; Escape stays

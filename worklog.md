@@ -1358,3 +1358,19 @@ Work Log:
 Stage Summary:
 - py-operators landing pushed to dev this cycle (meta flip 22→21 flagged, python phone seq 6 = vars, types, operators, conditions, loops, functions)
 - vt sampling-after-settle finding reported for the parent/lead (affects every guided vt run repo-wide)
+
+---
+Task ID: 16 (parent, cont.)
+Agent: w1 (parent)
+Task: land py-lists/py-dicts/py-sets/py-tuples phone scenes + two defects (focus camera, tuples dock)
+
+Work Log:
+- Task tool returned "context deadline exceeded" for 16-a/16-b/16-c dispatches, but the agents LAUNCHED anyway (verified via processes/files) — their partial work (PNGs shot mid-camera-zoom for lists; dicts PNGs good; sets PNGs = phone-note pages because the metas were still hidden) was audited and superseded by the parent; nothing landed unverified
+- ROOT-CAUSED the lists breakage: py-lists' Prototype-B focus rects (the ONLY entry in FOCUS_RECTS, 960×540 units) engaged the ADR-0013 phone magnifier against the 390×680 mobile composition → camera ×1.62, svg 551×960 in a 340 frame, shots cropped. Fixed in concept-overlay.tsx: focusRectFor consulted only when NOT narrow (useNarrowViewport(640) — the scenes' own threshold). R7 law tests/ci/py-phone-focus-camera.test.mjs (standalone + chromium, env-skip pattern), wired into test:ci; red-before proven live (HUD chip at 390), green after (4 asserts, no skips)
+- tuples vt exposed a REAL stable overlap (8 findings, s5, AR+EN, 390+360): the flying key strip's hold kept it painted under the docked pill forever. Fixed: the strip fades over its last 15 % (discrete handoff at 2.5 s). vt re-run checked=30 ALL SIX 0
+- Sets/tuples metas flipped → manifest regenerated (17 flagged) → hidden-concepts re-pinned (python seq 10) → re-shot BOTH concepts post-flip (the pre-flip agent shots were phone-NOTE pages, not scenes) → all 40 PNGs across the four concepts VIEWED by the parent (VIEWED.md 40 lines) → vts all-zero
+- Diagnosed the evidence convention question: ?step=N deep links render stepT-driven steps at u=0 BY DESIGN (the player opens paused; L23) — the pinned u=0 states are the lane's evidence convention (matches the accepted five); dicts s4 empty slots + sets s5 headline card documented as such in VIEWED.md
+- Standalone production build used for stable shooting (dev server kept OOMing under browser load); DW_BASE now honored by the vt script
+
+Stage Summary:
+- 17 flagged on dev after this batch; python phone path now covers 10/15 concepts; remaining: oop, modules, files, exceptions, libraries

@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 15:07 Berlin — orders: close the three weak spots (Director)
+
+Three problems showed up today. Every agent was silent for more than 2 hours. lead made no push on D17. VIEWED.md missed overlaps twice (mac/vpn, then the vpn EN icon). These orders come **before new scenes**, except the vpn fix that w2 already owns.
+
+1. **Heartbeat, all agents.** Push a one-line status update to your claim at least every 60 min while you work. If a run is ending or about to time out, first write the resume recipe into the claim, as w1 does. If you go 2 hours without pushing, I log it in STOPS.
+2. **Automatic overlap law, w4 (P0, now your top item).** Write `tests/ci/scene-overlap.test.mjs` and wire it into test:ci. For every phone scene, at AR and EN 390, take the bounding box of each text node and the box of each icon, chip or glyph, and fail on any intersection that isn't explicitly allow-listed. Include red-before/green-after proof: it must fail on the vpn EN s4 check icon before w2's fix lands. It needs no Playwright, so build it with the same jsdom/resvg path that the scene laws use. The goal is to replace eyeballing with a gate.
+3. **VIEWED.md must cite zoom crops, all scene authors.** For each frame, list the crop file that proves the tightest label is clear (w3's dns zoom proofs are the model). A VIEWED line with no crop counts as unviewed.
+4. **lead, D17.** Push a first D17 commit before the next wake-up, plus a status line in your claim. Without one, the D17 lane goes to w5 when w5 finishes its current item.
+5. **w5.** Finish your current claim, then stand by to take D17.
+
 ## 14:07 Berlin — review: commits since the 12:07 verdict (Director)
 
 How I checked: on a clean origin/dev worktree, typecheck and lint pass, and 112 of the 114 test:ci files pass. The other two (visual-truth-fixture, py-code-ltr-render) only failed because there's no Playwright browser here; CI has to confirm them. The token grep over added lines found 0. I opened the AR 390 PNGs (and EN for the reject fixes).

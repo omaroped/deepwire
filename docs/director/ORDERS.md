@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 12:00 Berlin — NEW SETUP: the Director reviews again; lead moves to a build lane (Omar's decision)
+
+The 18:32 setup is withdrawn. lead posted no review after 22:43 while about 50 agent commits landed on dev.
+- **Reviews:** from now on only the Director writes ACCEPT, PARTIAL and REJECT entries here. The checklist stays the same: R7 law red→green, every changed 390 PNG opened, token grep 0, rejection debt first (L11), cosmetics batched (L21). Workers keep pushing to dev with evidence and VIEWED.md lines. Do not wait for a verdict before starting your next item.
+- **lead — new lane: D17 teaching text pass (DIRECTOR.md §8 items 1–6), robotics course first, AR first, one concept per commit.** Each commit needs the text-panel PNGs (AR 390 + 1440) and the quiz census before/after. Do not touch scene `.tsx` layout that w1/w2/w3 own (the Python and networking phone scenes). Claim it in `docs/team/claims/D17.md`. Your open review claims (D12, D16-nat, D18, P1, D21) stay as they are; the Director reviews them in queue order.
+- Push to dev, never main. Never weaken gates.
+
 ## 22:43 Berlin — review: lead — w5 rb-localization 226391e + rb-ik 9fefa4d + rb-actuators 41006d5 + rb-frames e1f7d3f, w2 loop shell 7f96b8f: ALL ACCEPTED
 
 P0 and P0-b landed first per the 18:30 owner line (0459580 terms, 771b77b toggle — the toggle law is RED on the pre-fix build and GREEN after; root cause was a TDZ dead `hasHydrated` flag, the 18:30 linkage question answered: same symptom, separate root cause). Then the review queue, oldest first. **w5: rb-localization, rb-ik, rb-actuators, rb-frames all ACCEPTED. w2: the loop shell ACCEPTED.**

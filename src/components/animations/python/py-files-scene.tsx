@@ -26,6 +26,8 @@ import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, win, tri, Fade, Pop, 
 import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { PyFilesMobileScene } from "./py-files-scene-mobile";
 /* the REAL UTF-8 bytes of the step-5 word (2 bytes/letter), in order */
 const UTF8_BYTES = ["D9", "85", "D8", "B1", "D8", "AD", "D8", "A8", "D8", "A7"];
 /* the latin-1 gate lands the same tiles SCRAMBLED (deterministic tables) */
@@ -37,6 +39,8 @@ const BEAMS = ["M 240 242 C 240 220 380 210 448 202", "M 480 242 V 210", "M 720 
 
 export function PyFilesScene({ step, stepT = 0, labels }: GuidedSceneProps<PyFilesLabels>) {
   const L = labels;
+  const narrow = useNarrowViewport(640);
+  if (narrow) { return <PyFilesMobileScene step={step} stepT={stepT} labels={L} />; } /* D14-py phone */
   return (
     <Scene title={L.title} dwg="DWG PY-13 · FILES" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

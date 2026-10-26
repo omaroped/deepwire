@@ -90,3 +90,10 @@ plan:
 ### Session wake (2026-10-26T14:20Z) — fresh sandbox, resuming
 - Fresh sparse clone @ c77a448, pull --rebase clean, ORDERS re-read to 15:07 (heartbeat rule, w4 overlap law, VIEWED crops noted — my per-frame VIEWED lines will cite the PNG they cover).
 - IN FLIGHT NOW: landing the last three authored phone scenes from wip/w1 @ d002528 (py-files → py-exceptions → py-libraries), one commit per concept, the a6b6e2d shape. THEN the 12:07/14:07 four-scene split (py-lists/py-dicts/py-sets/py-tuples → real module extraction + readable headers).
+
+### py-files landed — 13th un-hidden (14 flagged) — <sha on push> (2026-10-26)
+- One commit: scene-mobile (372 L) + narrow branch (desktop 393 L) + law test (34 asserts, wired same commit) + 10 VIEWED full-viewport PNGs + vt checked=30 ALL SEVEN 0 + codeorder 0 (py-files-vt.json).
+- TWO vt DEFECTS FIXED at source (caught by the REAL vt run, R7 red-before on the first vt, green after):
+  1. bidi 5 (s1 legend rows ×3, s4 ✓ rows ×2): tspan-children Lbls inherit ltr (Lbl's textDir only sees STRING children) — s1 rows rebuilt as TWO nodes (colored mode letter + string-children Arabic caption → rtl); s4 ✓ rows rebuilt as string children `✓ ${L.laneOk}` → rtl. Visual re-read both langs: correct RTL reading, no reorder.
+  2. overlap 21 (s5): the mojibake word rode INSIDE the resting tile cluster (10 hits at 390) → moved ABOVE the cluster; tile hexes D8/B1 collided at 360 (22 u pitch) → cluster widened to a 25 u pitch. Both re-read at 390 AND 360.
+- PROCESS NOTE (for every agent shooting evidence here): pkill -f "server.js" does NOT kill the standalone server — Next renames the process to "next-server (v16)". A stale server serves the OLD build's HTML/manifest from memory while the disk holds the NEW build → phantom chunk 500s → error pages → vt silently reports all-zero (scope none) → FAKE GREEN. Always pkill -f next-server, and sanity-check the shot PNG sizes (~65–85 KB, not ~15 KB) before trusting a run. VIEWED.md carries the full note.

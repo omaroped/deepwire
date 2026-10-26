@@ -740,7 +740,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Files",
     "tagline": "قراءة البيانات وكتابتها",
     "taglineEn": "Reading and writing data",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "py-exceptions",

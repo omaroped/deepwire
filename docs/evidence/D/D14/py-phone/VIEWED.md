@@ -169,3 +169,11 @@ clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 · stagec
 - s4 ar/en: one-line swap `a, b = b, a`, boxes a=5/b=9 at the pinned pre-swap state, swap result note (a → 9 · b → 5).
 - s5 ar/en: tuple as dict key — hash() gate with wax seal, the docked violet key pill + 79 km (the flying strip now FADES at dock — vt fix, was a stable 0.85–0.95 overlap against the pill), rejected list chip + unhashable; distances note complete.
 - vt 390/360/1440 × AR/EN checked=30 ALL SIX 0 (py-tuples-vt.json) after the dock-fade fix; the 8 pre-fix overlaps are documented in this lane's worklog.
+
+## py-oop (D14-py phone scene, w1, 2026-10-26) — 10 PNGs opened
+- s1 ar/en: blueprint — class Robot: frame draws with attributes (name/battery) + methods (move()/charge()) wings, __init__(self) row, "blueprint · no instances yet" caption, sketch panel reads class Robot: / لا كائنات بعد.
+- s2 ar/en: birth — r1 = Robot("رفيق") code band (رفيق rides the rtl island inside the LTR line), class Robot + r1 instance card stamps (robot glyph, name = "رفيق", battery = 100), الميلاد/birth readout.
+- s3 ar/en: call — r1.move() band, attributes card (name/battery/_battery 🔒) + methods card (charge()/move() highlighted) with the call-dot trail into move(), "the robot moves/تحرك الروبوت" chip + readout.
+- s4 ar/en: inheritance — class Robot (name/battery/move() chips) → bridge with الوراثة/inheritance tag → class Drone(Robot) (name/battery/move() dashed-copied + fly() added), "addition without demolition/زيادة دون هدم" note, copied-by-inheritance readout.
+- s5 ar/en: super() — 2-row code band (def __init__(self, name): / super().__init__(name)), Robot.__init__ (name · battery = 100) → super() chip → Drone.__init__ (altitude = 0); the ①② order chips are mid-step flashes (win 0.78/0.86/0.92) exactly like the desktop scene — the card shows the super() title at rest (pinned-state convention, desktop-tracked windows).
+- vt 390/360/1440 × AR/EN checked=30 ALL SEVEN 0 + codeorder 0 (py-oop-vt.json).

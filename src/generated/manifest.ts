@@ -714,7 +714,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Objects & Classes",
     "tagline": "الأصناف والكائنات والوراثة",
     "taglineEn": "Classes, objects and inheritance",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "py-modules",

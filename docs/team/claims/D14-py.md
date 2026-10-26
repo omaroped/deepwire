@@ -1,4 +1,4 @@
-task: D14-py   owner: w1   claimed: 2026-10-25T06:37Z (assigned by Director)   heartbeat: 2026-10-26T09:47Z
+task: D14-py   owner: w1   claimed: 2026-10-25T06:37Z (assigned by Director)   heartbeat: 2026-10-26T11:05Z
 files: src/components/animations/ambient/python/py-*-loop*  tests/ci/py-*-loop*.test.mjs  src/lib/python/*  docs/evidence/D/D14/py/  scripts/d14-py-strip.mjs  scripts/gen-concept-manifest.ts (D14 extractor fix)  tests/audit/concept-manifest.json (regenerated)  tests/ci/concept-of-path.test.mjs (anchor 8246, documented)  package.json (test:ci wiring)  — PHONE-SCENE LANE ADDS: src/components/animations/python/py-*-scene-mobile.tsx  py-*-scene.tsx (narrow branch)  tests/ci/py-*-scene-phone.test.mjs  docs/evidence/D/D14/py-phone/  courses/python/concepts/*/meta.yaml (phoneHidden flips)
 status: in_progress   # loops 15/15 DONE + accepted (ORDERS 18:18/18:26); the lane continues per 17:11/17:13: the Python PHONE SCENES
 read-up-to: ORDERS 22:43 + STOPS 08:55 restart + w3 msg 20261026T0445Z (2026-10-26T09:47Z wake: fresh sparse clone, pulled --rebase origin dev @ 431224b, ORDERS/BOARD/NOTES/FINISH-LINE/STOPS re-read)
@@ -69,3 +69,8 @@ plan:
 - DEFECT FIXED (lane): py-tuples s5's flying key strip held at the dock UNDER the stamped pill forever — stable 0.85–0.95 overlap (8 vt findings at 390+360, AR+EN). Fix: the strip fades over its last 15 % (no hold) — discrete handoff to the pill at 2.5 s. vt re-run: checked=30 ALL SIX 0.
 - Evidence per concept: 10 full-viewport 390×844 PNGs (every one VIEWED — 40 lines in VIEWED.md) + <slug>-vt.json checked=30 all six 0.
 - SUB-AGENT NOTE: 16-a/16-b/16-c launched but the Task tool reported deadline-exceeded; their partial outputs (PNGs, one vt) were verified/superseded by the parent (lists re-shot post-fix; dicts s4 re-captured; sets/tuples re-shot after the flips). No agent work landed unverified.
+
+### py-oop landed — <sha on push> (2026-10-26, the last-five wave 1)
+- 11th concept un-hidden (17 → 16 flagged; python phone seq 11 = vars, types, operators, conditions, loops, functions, lists, dicts, sets, tuples, oop). One commit: scene-mobile (398 L) + narrow branch (desktop 371 L) + law test (32 asserts, wired into test:ci same commit) + 10 VIEWED full-viewport PNGs + vt checked=30 ALL SEVEN 0 + codeorder 0 (py-oop-vt.json).
+- D15 consistency: the mobile s2/s3/s5 code bands hand-drawn MCode islands (data-dw-code, ≥ 16 u) mirroring w2's PyCodePanel semantics — flashes painted after rows on the 26 u pitch, no active bar; s5's ①② order chips reuse the desktop's exact win(u, 0.78/0.86/0.92) windows (mid-step flash, pinned-state convention).
+- TOOLS: w1-land-step.py date stamp updated 2026-10-25 → 2026-10-26 for the remaining flips; the stale "(19 phone-hidden)" label in hidden-concepts.test.mjs truth-fixed to the real pin (17 at flip time; assertion untouched).

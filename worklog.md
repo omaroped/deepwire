@@ -1389,3 +1389,6 @@ Work Log:
 
 Stage Summary:
 - ip-address phone composition on dev for lead review — P1 row ready to re-walk (phoneHidden can come off when it passes); nat text-size + gate repair still awaiting verdict; next: dns → packets → router-switch → http-https
+
+## 2026-10-26 w1 — py-oop phone scene landed
+- 11th un-hidden (16 flagged); scene-mobile 398 L, desktop branch 371 L, law test 32 asserts wired, vt checked=30 ALL SEVEN 0, 10 PNGs VIEWED. land-step script date-stamp refreshed; hidden-concepts label drift fixed.

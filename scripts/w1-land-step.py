@@ -12,7 +12,7 @@ seq = sys.argv[3].split(",")
 meta = f"courses/python/concepts/{slug}/meta.yaml"
 s = open(meta).read()
 old = "# P1 learner-path fail (docs/director/P1-learner-path.md) — unlisted until it passes\nphoneHidden: true"
-new = "# P1 learner-path row PASSED AR+EN at 390 (D14-py phone scene, 2026-10-25) — phoneHidden removed per ORDERS 17:13"
+new = "# P1 learner-path row PASSED AR+EN at 390 (D14-py phone scene, 2026-10-26) — phoneHidden removed per ORDERS 17:13"
 assert old in s, f"{slug}: phoneHidden block not found"
 open(meta, "w").write(s.replace(old, new))
 
@@ -39,6 +39,12 @@ checks = " && ".join([f'pyPhoneSeq[{i}] === "{c}"' for i, c in enumerate(seq)] +
 new_block = f'''  "python's phone sequence: {', '.join(seq)}",
   {checks}'''
 s = re.sub(r'  "python\'s phone sequence[^"]*",\n  pyPhoneSeq\[0\][^\n]*\n', new_block + "\n", s)
+# the phone-visible sets block (label + per-index pins) — kept in the same commit
+s = re.sub(r'python \d+ \([^)]*\) · robotics 15',
+           f'python {len(seq)} ({", ".join(c[3:] for c in seq)}) · robotics 15', s, count=1)
+chain = " && ".join([f'pyPhone[{i}] === "{c}"' for i, c in enumerate(seq)])
+s = re.sub(r'pyPhone\.length === \d+ && .*? && rbPhone\.length === 15',
+           f'pyPhone.length === {len(seq)} && {chain} && rbPhone.length === 15', s, count=1)
 open(p, "w").write(s)
 print("pins updated")
 

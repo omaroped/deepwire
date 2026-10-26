@@ -16,6 +16,9 @@
    5. super() (stepT-driven) — the call dot dives child→parent,
       the parent init flashes and runs first, the dot returns,
       order readout ① parent · ② child
+   PHONE (D14-py): below 640 px PyOopMobileScene re-stacks this
+      truth at 390×680 — same five steps and clocks, nothing under
+      16 u; code rows stay hand-drawn data-dw-code islands.
    ============================================================ */
 
 import React from "react";
@@ -29,9 +32,13 @@ import { ACC, CYAN, GREEN, AMBER, VIOLET, clamp01, win, routeAt, arrowHead, Pop,
 import { PyCodePanel } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { PyOopMobileScene } from "./py-oop-scene-mobile";
 
 export function PyOopScene({ step, stepT = 0, labels }: GuidedSceneProps<PyOopLabels>) {
   const L = labels;
+  const narrow = useNarrowViewport(640);
+  if (narrow) { return <PyOopMobileScene step={step} stepT={stepT} labels={L} />; } /* D14-py phone */
   return (
     <Scene title={L.title} dwg="DWG PY-11 · OOP" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

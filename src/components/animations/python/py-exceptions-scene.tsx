@@ -27,9 +27,13 @@ import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, win, bez, Pop, Fade, 
 import { PyCodePanel } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { PyExceptionsMobileScene } from "./py-exceptions-scene-mobile";
 
 export function PyExceptionsScene({ step, stepT = 0, labels }: GuidedSceneProps<PyExceptionsLabels>) {
   const L = labels;
+  const narrow = useNarrowViewport(640);
+  if (narrow) { return <PyExceptionsMobileScene step={step} stepT={stepT} labels={L} />; } /* D14-py phone */
   return (
     <Scene title={L.title} dwg="DWG PY-14 · EXCEPTIONS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

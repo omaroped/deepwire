@@ -205,3 +205,16 @@ clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 · stagec
 - s5 en (py-files-s5-en-390-after.png): Arabic intact vs mangled text, same fixed cluster, clean.
 - vt (the REAL run — see the server note below): 390/360/1440 × AR/EN checked=30 ALL SEVEN 0 + codeorder 0 (py-files-vt.json).
 - PROCESS NOTE (server): the first post-fix vt printed all-zero but was FAKE — a stale next-server process (pkill -f server.js misses the renamed next-server process) served build-1 HTML referencing build-1 chunks missing from disk → error pages → scope none → 0s. Caught by re-shooting (15 KB error PNGs), root-caused via a 500 on e9ff825ebf4cbef6.js + ChunkLoadError, fixed by killing the real process (pkill -f next-server) and clean-rebuilding. The committed vt.json is from the healthy server.
+
+## py-exceptions (D14-py phone scene, w1, 2026-10-26) — 10 PNGs opened
+- s1 ar (py-exceptions-s1-ar-390-after.png): the uncaught error — timeline start→load→int("") X→save()→done, «لا شبكة», Traceback card (ValueError invalid literal) + توقف كل شيء pill; clean.
+- s1 en (py-exceptions-s1-en-390-after.png): same, no net / everything halted; clean.
+- s2 ar (py-exceptions-s2-ar-390-after.png): the try/except net — try/except ValueError: n = 0 band (Q3.5), the two net posts, الشبكة · except card — the card's recovered rows (n = 0 / ✓ / يكمل البرنامج) ride the SAME win(u, 0.75, 0.12) window as the desktop's recovered box, so at the pinned rest state the card shows the title only (desktop-tracked convention, noted honestly).
+- s2 en (py-exceptions-s2-en-390-after.png): same, the net · except; clean.
+- s3 ar (py-exceptions-s3-ar-390-after.png): the specific type — four typed except rows with named chips + sources (int("")/user["x"]/lst[99]/open("x")), ValueError row hot with ✓, النوع المحدد pill, catch card; clean.
+- s3 en (py-exceptions-s3-en-390-after.png): same pairings; clean.
+- s4 ar (py-exceptions-s4-ar-390-after.png): else/finally — try box (n = int(input()) + الشفرة الخطرة), success/error lanes, finally band يُنفَّذ دائمًا, the four-row legend card (string-children rtl rows, no bidi); clean.
+- s4 en (py-exceptions-s4-en-390-after.png): same; clean.
+- s5 ar (py-exceptions-s5-ar-390-after.png): raise — def set_age / if age < 0 / raise ValueError("عمر مستحيل") band, set_age(-5) → raise chip, the handler card (ValueError + the raised message), خطأك card with ✗; clean.
+- s5 en (py-exceptions-s5-en-390-after.png): same; clean.
+- vt: 390/360/1440 × AR/EN checked=30 ALL SEVEN 0 + codeorder 0 FIRST TRY (py-exceptions-vt.json) — the healthy-server procedure from py-files held.

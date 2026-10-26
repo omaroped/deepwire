@@ -753,7 +753,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Exceptions",
     "tagline": "try و except — التعامل مع الأخطاء",
     "taglineEn": "try and except — handling errors",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "py-libraries",

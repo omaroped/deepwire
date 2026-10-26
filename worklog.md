@@ -1374,3 +1374,18 @@ Work Log:
 
 Stage Summary:
 - 17 flagged on dev after this batch; python phone path now covers 10/15 concepts; remaining: oop, modules, files, exceptions, libraries
+
+---
+Task ID: 17 (w3)
+Agent: w3
+Task: ORDERS 17:11 phone-scenes lane — ip-address L13 phone composition (dev)
+
+Work Log:
+- Pulled --rebase twice (0a030bd9 → 19ee14da FF); read ORDERS newest-first (22:43 lanes confirmed: w3 networking phone scenes; w2 free to help or stand by); package.json test:ci union conflict resolved (w1's py-operators-scene-phone + my ip-address-scene both wired)
+- NEW ip-address-scene-mobile.tsx + -steps.tsx (five authored vertical views, in-svg 38–64 u → ≥ 12.7 px at 390 / ≥ 12.3 px at 360, shared rb-mobile-stage panel, existing labels keys only); scene wired useNarrowViewport(640) AT the 423-line ratchet baseline (compaction only); sandbox = desktop bits state, host-only 44 px HTML taps, dir=ltr grid (bit order matches 00001010 both langs)
+- NEW tests/ci/ip-address-scene.test.mjs wired same-commit (L19): wire-up, 38 u floor ×22 sites, 2^(7-i) weights, /24 truth, host-only taps, shared state, dir=ltr
+- Evidence docs/evidence/D/D14/net/ip-address/: 10 PNGs 390×844 AR/EN from fresh prod build, VIEWED one by one (documented phoneHidden instrument), vt checked 20 ALL 8 TOTALS 0 at BOTH sampling windows (1800 ms + 6500 ms settled per w1's finding), MD5SUMS
+- Full test:ci exit 0 (5460 checks); tsc 0; eslint 0 on changed files; token grep 0; claim round + status + msg pushed with this commit
+
+Stage Summary:
+- ip-address phone composition on dev for lead review — P1 row ready to re-walk (phoneHidden can come off when it passes); nat text-size + gate repair still awaiting verdict; next: dns → packets → router-switch → http-https

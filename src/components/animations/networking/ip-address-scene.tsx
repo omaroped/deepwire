@@ -1,24 +1,16 @@
 "use client";
 
-/* ============================================================
-   Ip-address guided scene (960×540)
-   Five EXCLUSIVE step blocks — one beat's DOM at a time.
-   Step 5 is a live what-if sandbox: clickable bit cells.
-   Readouts render from the same React state as the SVG.
-   ============================================================ */
+/* Ip-address guided scene (960×540) — five EXCLUSIVE step blocks;
+   step 5 is a live what-if sandbox over the shared bits state.
+   Below 640 px the authored phone composition renders instead
+   (ip-address-scene-mobile, L13 — ORDERS 17:11 phone scenes). */
 
 import React, { useMemo, useState } from "react";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { MIpStage, MStepWhat, MStepOctets, MStepBinary, MStepSplit, MStepTry } from "./ip-address-scene-mobile";
 export { IP_ADDRESS_SCENE_LABELS } from "./ip-address-labels";
 import { motion } from "framer-motion";
-import {
-  Scene,
-  Device,
-  Wire,
-  Lbl,
-  Chip,
-  Note,
-  BitCell,
-} from "../shared";
+import { Scene, Device, Wire, Lbl, Chip, Note, BitCell } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import { IP_ADDRESS_SCENE_LABELS, type SceneLabels } from "./ip-address-labels";
 
@@ -32,7 +24,6 @@ function toBits(octets: number[]): boolean[] {
   }
   return bits;
 }
-
 function bitsToOctets(bits: boolean[]): number[] {
   const out: number[] = [];
   for (let g = 0; g < 4; g++) {
@@ -42,7 +33,6 @@ function bitsToOctets(bits: boolean[]): number[] {
   }
   return out;
 }
-
 const octetStr = (o: number[]) => o.join(".");
 
 export function IpAddressScene({ step, labels }: GuidedSceneProps<SceneLabels>) {
@@ -52,10 +42,21 @@ export function IpAddressScene({ step, labels }: GuidedSceneProps<SceneLabels>) 
     () => [octets[0], octets[1], octets[2], 0],
     [octets]
   );
-
   const toggleBit = (i: number) =>
     setBits((b) => b.map((v, j) => (j === i ? !v : v)));
-
+  /* L13 phone composition below 640 px — same steps, same state. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <MIpStage labels={labels}>
+        {step === 0 ? <MStepWhat labels={labels} /> : null}
+        {step === 1 ? <MStepOctets labels={labels} /> : null}
+        {step === 2 ? <MStepBinary labels={labels} /> : null}
+        {step === 3 ? <MStepSplit labels={labels} /> : null}
+        {step === 4 ? <MStepTry labels={labels} bits={bits} octets={octets} networkOctets={networkOctets} onToggle={toggleBit} /> : null}
+      </MIpStage>
+    );
+  }
   return (
     <Scene title={labels.title} dwg="DWG NET-01 · IP ADDRESS" accentVar="var(--mod-networking)">
       <Lbl x={480} y={54} size={20} weight={700}>

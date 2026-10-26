@@ -3,6 +3,7 @@
    ============================================================ */
 
 export interface PyFilesLabels {
+  varsTitle: string;
   title: string;
   s1Hint: string;
   s2Hint: string;
@@ -55,6 +56,7 @@ export const PY_FILES_SCENE_LABELS: Record<"ar" | "en", PyFilesLabels> = {
     safeArabic: "العربية سليمة",
     brokenText: "نص مشوه",
     agreeVsGuess: "اتفاق صريح لا تخمين",
+    varsTitle: "المتغيرات",
   },
   en: {
     title: "Files in Python",
@@ -81,5 +83,6 @@ export const PY_FILES_SCENE_LABELS: Record<"ar" | "en", PyFilesLabels> = {
     safeArabic: "Arabic intact",
     brokenText: "mangled text",
     agreeVsGuess: "an explicit agreement, not a guess",
+    varsTitle: "variables",
   },
 };

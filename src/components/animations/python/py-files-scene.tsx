@@ -22,7 +22,8 @@ import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyFilesLabels } from "./py-files-labels";
 import { PY_FILES_SCENE_T3, PY_FILES_SCENE_T5, PY_FILES_SCENE_T6, PY_FILES_SCENE_T7, PY_FILES_SCENE_X4 } from "./py-files-scene-texts";
-import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, win, tri, Fade, Pop, Flyer, PopCheck, FileGlyph, KeyCard, DoorGlyph, CupGlyph, RackChip, PlatterGlyph, Gate, TileFlight, ResultRow, pathD, CodeRow } from "./py-files-kit";
+import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, win, tri, Fade, Pop, Flyer, PopCheck, FileGlyph, KeyCard, DoorGlyph, CupGlyph, RackChip, PlatterGlyph, Gate, TileFlight, ResultRow, pathD } from "./py-files-kit";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 /* the REAL UTF-8 bytes of the step-5 word (2 bytes/letter), in order */
@@ -112,17 +113,23 @@ function StepWrite({ labels: L }: { labels: PyFilesLabels }) {
 
       {/* the write() call — the \n is what moves writing to a new line */}
       <Fade delay={0.25}>
-        <rect x={140} y={142} width={400} height={46} rx={10} fill="var(--panel)" />
-        <CodeRow x={164} y={166}>
-          <tspan fill={VIOLET}>f</tspan>
-          <tspan fill="var(--ink-2)">.write(</tspan>
-          <tspan fill={GREEN}>&quot;</tspan>
-          <tspan fill={GREEN}><CodeTspan text={PY_FILES_SCENE_T3[0]} /></tspan>
-          <tspan fill={GREEN}>&quot;</tspan>
-          <tspan fill="var(--ink-2)"> + </tspan>
-          <tspan fill={CYAN}>{'"\\n"'}</tspan>
-          <tspan fill="var(--ink-2)">)</tspan>
-        </CodeRow>
+        {/* the D15 shared panel — the write row runs; the Arabic
+            literal keeps its Q3.5 CodeTspan island */}
+        <PyCodePanel x={140} y={152} w={400} active={0} lines={[
+          <text key="write-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>f</tspan>
+            <tspan fill="var(--ink-2)">.write(</tspan>
+            <tspan fill={GREEN}>&quot;</tspan>
+            <tspan fill={GREEN}><CodeTspan text={PY_FILES_SCENE_T3[0]} /></tspan>
+            <tspan fill={GREEN}>&quot;</tspan>
+            <tspan fill="var(--ink-2)"> + </tspan>
+            <tspan fill={CYAN}>{'"\\n"'}</tspan>
+            <tspan fill="var(--ink-2)">)</tspan>
+          </text>,
+        ]} />
+        {/* the §8 variables table — the file the handle writes */}
+        <PyVarsTable x={140} y={258} w={170} size={12.5} titleSize={13.5} title={L.varsTitle}
+          rows={[{ name: "data.txt", value: `"\u2066${PY_FILES_SCENE_T3[0]}\u2069"` }]} />
       </Fade>
 
       {/* the buffer card */}
@@ -279,20 +286,12 @@ function StepWith({ labels: L, stepT }: { labels: PyFilesLabels; stepT: number }
 
       {/* the with block */}
       <Fade delay={0.25}>
-        <rect x={250} y={136} width={460} height={78} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2.2} />
-        <CodeRow x={280} y={162}>
-          <tspan fill={AMBER}>with</tspan>
-          <tspan fill={CYAN}> open(</tspan>
-          <tspan fill={GREEN}>&quot;data.txt&quot;</tspan>
-          <tspan fill="var(--ink-2)">) as </tspan>
-          <tspan fill={VIOLET}>f</tspan>
-          <tspan fill="var(--ink-2)">:</tspan>
-        </CodeRow>
-        <CodeRow x={310} y={192}>
-          <tspan fill={CYAN}>process(</tspan>
-          <tspan fill={VIOLET}>f</tspan>
-          <tspan fill={CYAN}>)</tspan>
-        </CodeRow>
+        {/* the D15 shared panel — the with block keeps its green edge
+            (additive stroke prop); the body line keeps its indent */}
+        <PyCodePanel x={250} y={140} w={460} active={0} stroke={GREEN} lines={[
+          [["with ", AMBER], ["open(", CYAN], ['"data.txt"', GREEN], [") as ", "var(--ink-2)"], ["f", VIOLET], [":", "var(--ink-2)"]],
+          [["    process(", CYAN], ["f", VIOLET], [")", CYAN]],
+        ]} />
       </Fade>
 
       {/* two lanes, one clock */}

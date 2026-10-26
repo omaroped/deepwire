@@ -58,11 +58,9 @@ export function Fade({ delay = 0, y = 10, children }: { delay?: number; y?: numb
   );
 }
 
-/* ---------- furniture ---------- */
-
-export function CodePanel({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
-  return <rect x={x} y={y} width={w} height={h} rx={10} fill="var(--panel)" />;
-}
+/* ---------- furniture ----------
+   (the D15 shared panel lives in ./py-code-panel — the local
+   CodePanel rect copy is retired) */
 
 /** empty dashed slot the drawer will fill (insertion-order step) */
 export function SlotDashed({ x, y, w = 280, h = 58 }: { x: number; y: number; w?: number; h?: number }) {

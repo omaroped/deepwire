@@ -25,7 +25,8 @@ import { CodeTspan, useMeasuredWidths } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyDictsLabels } from "./py-dicts-labels";
 import { PY_DICTS_SCENE_T1, PY_DICTS_SCENE_T2, PY_DICTS_SCENE_T3, PY_DICTS_SCENE_X4, PY_DICTS_SCENE_T5, PY_DICTS_SCENE_X6, PY_DICTS_SCENE_T7, PY_DICTS_SCENE_T8, PY_DICTS_SCENE_T9, PY_DICTS_SCENE_T10, PY_DICTS_SCENE_T11 } from "./py-dicts-scene-texts";
-import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, lerp, win, flyerAt, Pop, Fade, CodePanel, ScanCell, Drawer, MissingSlot, SlotDashed, KeyChip, StampBadge } from "./py-dicts-kit";
+import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, lerp, win, flyerAt, Pop, Fade, ScanCell, Drawer, MissingSlot, SlotDashed, KeyChip, StampBadge } from "./py-dicts-kit";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
@@ -56,15 +57,21 @@ function StepCabinet({ labels: L }: { labels: PyDictsLabels }) {
         {L.s1Hint}
       </Lbl>
       <Fade delay={0.25} y={-8}>
-        <CodePanel x={300} y={146} w={420} h={44} />
-        <text x={326} y={168} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
-          <tspan fill={VIOLET}>user</tspan>
-          <tspan fill="var(--ink-2)"> = {"{"}</tspan>
-          <CodeTspan text={PY_DICTS_SCENE_T1} fill={GREEN} />
-          <tspan fill="var(--ink-2)">: </tspan>
-          <CodeTspan text={PY_DICTS_SCENE_T2} fill={CYAN} />
-          <tspan fill="var(--ink-2)">, …{"}"}</tspan>
-        </text>
+        {/* the D15 shared panel — the dict-literal row runs */}
+        <PyCodePanel x={300} y={154} w={420} active={0} lines={[
+          <text key="dict-row" className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>user</tspan>
+            <tspan fill="var(--ink-2)"> = {"{"}</tspan>
+            <CodeTspan text={PY_DICTS_SCENE_T1} fill={GREEN} />
+            <tspan fill="var(--ink-2)">: </tspan>
+            <CodeTspan text={PY_DICTS_SCENE_T2} fill={CYAN} />
+            <tspan fill="var(--ink-2)">, …{"}"}</tspan>
+          </text>,
+        ]} />
+        {/* the §8 variables table — the name binds to the cabinet;
+            the pair value rides one LRI…PDI isolate (rb-ik pattern) */}
+        <PyVarsTable x={740} y={140} w={180} size={12.5} titleSize={13.5} title={L.varsTitle}
+          rows={[{ name: "user", value: `\u2066{${PY_DICTS_SCENE_T1}: ${PY_DICTS_SCENE_T2}}\u2069` }]} />
       </Fade>
       {/* the cabinet frame draws itself first */}
       <motion.rect x={318} y={200} width={294} height={268} rx={14} fill="var(--panel)" stroke={ACC} strokeWidth={2}
@@ -107,11 +114,13 @@ function StepJump({ labels: L }: { labels: PyDictsLabels }) {
         {L.s2Hint}
       </Lbl>
       <Fade delay={0.25} y={-8}>
-        <CodePanel x={360} y={146} w={240} h={44} />
-        <text x={386} y={168} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
-          <tspan fill={VIOLET}>user</tspan>
-          <CodeTspan text={PY_DICTS_SCENE_X4} fill={CYAN} />
-        </text>
+        {/* the D15 shared panel — the hash-lookup row runs */}
+        <PyCodePanel x={360} y={154} w={240} active={0} lines={[
+          <text key="hash-row" className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>user</tspan>
+            <CodeTspan text={PY_DICTS_SCENE_X4} fill={CYAN} />
+          </text>,
+        ]} />
       </Fade>
       <Fade delay={0.9}>
         <Lbl x={300} y={170} size={12} fill={GREEN}>{L.hashJump}</Lbl>
@@ -183,15 +192,17 @@ function StepGet({ labels: L }: { labels: PyDictsLabels }) {
         {L.s3Hint}
       </Lbl>
       <Fade delay={0.25} y={-8}>
-        <CodePanel x={280} y={146} w={400} h={44} />
-        <text x={306} y={168} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
-          <tspan fill={VIOLET}>user</tspan>
-          <tspan fill={CYAN}>.get(</tspan>
-          <CodeTspan text={PY_DICTS_SCENE_T7} fill={GREEN} />
-          <tspan fill={CYAN}>, </tspan>
-          <CodeTspan text={'"—"'} fill={GREEN} />
-          <tspan fill={CYAN}>)</tspan>
-        </text>
+        {/* the D15 shared panel — the .get default row runs */}
+        <PyCodePanel x={280} y={154} w={400} active={0} lines={[
+          <text key="get-row" className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>user</tspan>
+            <tspan fill={CYAN}>.get(</tspan>
+            <CodeTspan text={PY_DICTS_SCENE_T7} fill={GREEN} />
+            <tspan fill={CYAN}>, </tspan>
+            <CodeTspan text={'"—"'} fill={GREEN} />
+            <tspan fill={CYAN}>)</tspan>
+          </text>,
+        ]} />
       </Fade>
       {PY_DICTS_SCENE_T3.map((d, i) => (
         <motion.g key={d.k} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 + i * 0.25, duration: 0.4 }}>
@@ -261,17 +272,19 @@ function StepOrder({ labels: L, stepT }: { labels: PyDictsLabels; stepT: number 
         {L.s4Hint}
       </Lbl>
       <Fade delay={0.25} y={-8}>
-        <CodePanel x={220} y={146} w={520} h={44} />
-        <text x={246} y={168} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
-          <tspan fill={VIOLET}>user</tspan>
-          <tspan fill="var(--ink-2)"> = {"{"}</tspan>
-          <CodeTspan text={PY_DICTS_SCENE_T9} fill={GREEN} />
-          <tspan fill="var(--ink-2)">: …, </tspan>
-          <CodeTspan text={PY_DICTS_SCENE_T10} fill={GREEN} />
-          <tspan fill="var(--ink-2)">: …, </tspan>
-          <CodeTspan text={PY_DICTS_SCENE_T11} fill={GREEN} />
-          <tspan fill="var(--ink-2)">: … {"}"}</tspan>
-        </text>
+        {/* the D15 shared panel — the rebuilt-cabinet row runs */}
+        <PyCodePanel x={220} y={154} w={520} active={0} lines={[
+          <text key="rebuild-row" className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>user</tspan>
+            <tspan fill="var(--ink-2)"> = {"{"}</tspan>
+            <CodeTspan text={PY_DICTS_SCENE_T9} fill={GREEN} />
+            <tspan fill="var(--ink-2)">: …, </tspan>
+            <CodeTspan text={PY_DICTS_SCENE_T10} fill={GREEN} />
+            <tspan fill="var(--ink-2)">: …, </tspan>
+            <CodeTspan text={PY_DICTS_SCENE_T11} fill={GREEN} />
+            <tspan fill="var(--ink-2)">: … {"}"}</tspan>
+          </text>,
+        ]} />
       </Fade>
       <Fade delay={0.4}>
         {ORDER_Y.map((y) => (
@@ -344,21 +357,24 @@ function StepComprehension({ labels: L }: { labels: PyDictsLabels }) {
         {L.s5Hint}
       </Lbl>
       <Fade delay={0.25} y={-8}>
-        <CodePanel x={250} y={146} w={460} h={44} />
-        <text x={276} y={168} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
-          <tspan fill={VIOLET}>squares</tspan>
-          <tspan fill="var(--ink-2)"> = {"{"}</tspan>
-          <tspan fill={VIOLET}>n</tspan>
-          <tspan fill="var(--ink-2)">: </tspan>
-          <tspan fill={CYAN}>n**2</tspan>
-          <tspan fill={AMBER}> for </tspan>
-          <tspan fill={VIOLET}>n</tspan>
-          <tspan fill={AMBER}> in </tspan>
-          <tspan fill={CYAN}>(1, 2, 3)</tspan>
-          <tspan fill="var(--ink-2)">{"}"}</tspan>
-        </text>
-        {/* the code line sweeps its glow as it executes */}
-        <motion.rect x={258} y={150} width={110} height={36} rx={8} fill={ACC}
+        {/* the D15 shared panel — the comprehension row runs */}
+        <PyCodePanel x={250} y={154} w={460} active={0} lines={[
+          <text key="comp-row" className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>squares</tspan>
+            <tspan fill="var(--ink-2)"> = {"{"}</tspan>
+            <tspan fill={VIOLET}>n</tspan>
+            <tspan fill="var(--ink-2)">: </tspan>
+            <tspan fill={CYAN}>n**2</tspan>
+            <tspan fill={AMBER}> for </tspan>
+            <tspan fill={VIOLET}>n</tspan>
+            <tspan fill={AMBER}> in </tspan>
+            <tspan fill={CYAN}>(1, 2, 3)</tspan>
+            <tspan fill="var(--ink-2)">{"}"}</tspan>
+          </text>,
+        ]} />
+        {/* the code line sweeps its glow as it executes — re-aligned
+            to the shared panel's row band (y 158–180) */}
+        <motion.rect x={258} y={158} width={110} height={22} rx={8} fill={ACC}
           initial={{ opacity: 0.1, x: 0 }} animate={{ opacity: [0.1, 0.16, 0.1], x: [0, 170, 340] }}
           transition={{ delay: 0.5, duration: 2.0, times: [0, 0.5, 1], ease: "linear" }} />
       </Fade>

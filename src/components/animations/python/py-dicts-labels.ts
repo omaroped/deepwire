@@ -19,6 +19,7 @@ export interface PyDictsLabels {
   noCrash: string;
   insertionOrder: string;
   comprehension: string;
+  varsTitle: string;
 }
 
 export const PY_DICTS_SCENE_LABELS: Record<"ar" | "en", PyDictsLabels> = {
@@ -39,6 +40,7 @@ export const PY_DICTS_SCENE_LABELS: Record<"ar" | "en", PyDictsLabels> = {
     noCrash: "بلا انهيار",
     insertionOrder: "ترتيب الإدراج محفوظ",
     comprehension: "فهم بالقواميس",
+    varsTitle: "المتغيرات",
   },
   en: {
     title: "Dictionaries in Python",
@@ -57,5 +59,6 @@ export const PY_DICTS_SCENE_LABELS: Record<"ar" | "en", PyDictsLabels> = {
     noCrash: "no crash",
     insertionOrder: "insertion order preserved",
     comprehension: "dict comprehension",
+    varsTitle: "variables",
   },
 };

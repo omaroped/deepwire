@@ -22,6 +22,7 @@ export interface PyListsLabels {
   originalStays: string;
   comprehension: string;
   bornInOneLine: string;
+  varsTitle: string;
 }
 
 export const PY_LISTS_SCENE_LABELS: Record<"ar" | "en", PyListsLabels> = {
@@ -45,6 +46,7 @@ export const PY_LISTS_SCENE_LABELS: Record<"ar" | "en", PyListsLabels> = {
     originalStays: "الأصل بقى كاملًا في مكانه",
     comprehension: "فهم بالقوائم",
     bornInOneLine: "تولد في سطر",
+    varsTitle: "المتغيرات",
   },
   en: {
     title: "Lists in Python",
@@ -66,5 +68,6 @@ export const PY_LISTS_SCENE_LABELS: Record<"ar" | "en", PyListsLabels> = {
     originalStays: "the original stays whole in place",
     comprehension: "comprehension",
     bornInOneLine: "born in one line",
+    varsTitle: "variables",
   },
 };

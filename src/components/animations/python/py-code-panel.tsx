@@ -134,6 +134,7 @@ export function PyVarsTable({
   rows,
   size = 13.5,
   rowH = 26,
+  titleSize,
 }: {
   x: number;
   y: number;
@@ -146,12 +147,16 @@ export function PyVarsTable({
   rows: Array<{ name: string; value: string; fresh?: boolean }>;
   size?: number;
   rowH?: number;
+  /** optional override for the caption size — the default rides
+      size × 0.82, which drops under the 12 px floor when a caller
+      shrinks `size` for a long value (D15 py-lists) */
+  titleSize?: number;
 }) {
   const h = rows.length * rowH + 40;
   return (
     <g data-dw-vars="true">
       <rect x={x} y={y} width={w} height={h} rx={10} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1} opacity={0.98} />
-      <Lbl x={x + PAD_X} y={y + 16} size={size * 0.82} weight={700} anchor="start" fill="var(--ink-2)">
+      <Lbl x={x + PAD_X} y={y + 16} size={titleSize ?? size * 0.82} weight={700} anchor="start" fill="var(--ink-2)">
         {title}
       </Lbl>
       {rows.map((r, i) => {

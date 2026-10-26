@@ -24,7 +24,8 @@ import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyListsLabels } from "./py-lists-labels";
 import { FRUITS, PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3, PY_LISTS_SCENE_T4, PY_LISTS_SCENE_T5, PY_LISTS_SCENE_T6, PY_LISTS_SCENE_X7, PY_LISTS_SCENE_X8, PY_LISTS_SCENE_T9, PY_LISTS_SCENE_T10, PY_LISTS_SCENE_T11, PY_LISTS_SCENE_T12, PY_LISTS_SCENE_T13 } from "./py-lists-scene-texts";
-import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, Cell, GhostCell, Pop, Fade, StampRow, NumDot, Rotor, CodePanel, QueryFlight, DrawPath } from "./py-lists-kit";
+import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, Cell, GhostCell, Pop, Fade, StampRow, NumDot, Rotor, QueryFlight, DrawPath } from "./py-lists-kit";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
@@ -67,24 +68,30 @@ function StepShelf({ labels: L }: { labels: PyListsLabels }) {
       {/* index tags stamp in */}
       <StampRow xs={[373, 469, 565]} y={340} values={[0, 1, 2]} delay={1.15} color={CYAN} />
 
-      {/* the zero-origin bracket draws itself under the tags */}
+      {/* the zero-origin bracket draws itself under the tags (the
+          zero stamp rides 13.5 u — the 1440 stage scale puts 12 u
+          under the 12 px floor; vt caught it on unmodified dev) */}
       <DrawPath d="M 336 358 H 602" color={CYAN} delay={1.75} dur={0.6} />
-      <Pop x={330} y={382} delay={2.3}><Lbl x={330} y={382} size={12} weight={700} fill={CYAN}>0</Lbl></Pop>
+      <Pop x={330} y={382} delay={2.3}><Lbl x={330} y={382} size={13.5} weight={700} fill={CYAN}>0</Lbl></Pop>
 
-      {/* the code — data-dw-code: Python source is intentionally LTR.
-          Each Arabic literal is a CodeTspan LTR island (Q3.5): without
-          isolation the ", " neutrals between two RTL runs resolve RTL
-          (UAX#9 N1) and the list displays in reversed order. */}
+      {/* the code — the D15 shared panel, the binding line runs.
+          data-dw-code: Python source is intentionally LTR; each Arabic
+          literal is a CodeTspan LTR island (Q3.5, UAX#9 N1). */}
       <Fade delay={0.9}>
-        <CodePanel x={300} y={404} w={360} h={46} />
-        <text x={326} y={428} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
-          <tspan fill={VIOLET}>fruits</tspan>
-          <tspan fill="var(--ink-2)"> = [</tspan>
-          <tspan fill={GREEN}>
-            <CodeTspan text={PY_LISTS_SCENE_T1} />, <CodeTspan text={PY_LISTS_SCENE_T2} />, <CodeTspan text={PY_LISTS_SCENE_T3} />
-          </tspan>
-          <tspan fill="var(--ink-2)">]</tspan>
-        </text>
+        <PyCodePanel x={300} y={414} w={360} active={0} lines={[
+          <text key="bind-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>fruits</tspan>
+            <tspan fill="var(--ink-2)"> = [</tspan>
+            <tspan fill={GREEN}><CodeTspan text={PY_LISTS_SCENE_T1} />, <CodeTspan text={PY_LISTS_SCENE_T2} />, <CodeTspan text={PY_LISTS_SCENE_T3} /></tspan>
+            <tspan fill="var(--ink-2)">]</tspan>
+          </text>,
+        ]} />
+        {/* the §8 variables table — the name is born bound to the shelf.
+            The composed list value rides ONE LRI…PDI isolate (the rb-ik
+            bidi pattern): the quoted Arabic items keep code order LTR
+            inside the table's Lbl instead of re-resolving RTL (UAX#9 N1). */}
+        <PyVarsTable x={690} y={396} w={180} size={12.5} titleSize={13.5} title={L.varsTitle}
+          rows={[{ name: "fruits", value: `\u2066[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]\u2069` }]} />
       </Fade>
 
       <Fade delay={1.4} y={10}>
@@ -284,18 +291,17 @@ function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: number 
       <Lbl x={643} y={210} size={12.5} weight={700} fill={GREEN} opacity={clamp01((u - 0.82) / 0.1)}>0</Lbl>
       <Lbl x={739} y={210} size={12.5} weight={700} fill={GREEN} opacity={clamp01((u - 0.9) / 0.1)}>1</Lbl>
 
-      {/* code + result */}
+      {/* code + result — the D15 shared panel on the slice line */}
       <Fade delay={0.4} y={14}>
-        <CodePanel x={280} y={386} w={400} h={46} />
-        <text x={306} y={410} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
-          <tspan fill={VIOLET}>fruits</tspan>
-          <tspan fill={CYAN}>[1:3]</tspan>
-          <tspan fill="var(--ink-2)"> = [</tspan>
-          <tspan fill={GREEN}>
-            <CodeTspan text={PY_LISTS_SCENE_T9} />, <CodeTspan text={PY_LISTS_SCENE_T10} />
-          </tspan>
-          <tspan fill="var(--ink-2)">]</tspan>
-        </text>
+        <PyCodePanel x={280} y={396} w={400} active={0} lines={[
+          <text key="slice-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>fruits</tspan>
+            <tspan fill={CYAN}>[1:3]</tspan>
+            <tspan fill="var(--ink-2)"> = [</tspan>
+            <tspan fill={GREEN}><CodeTspan text={PY_LISTS_SCENE_T9} />, <CodeTspan text={PY_LISTS_SCENE_T10} /></tspan>
+            <tspan fill="var(--ink-2)">]</tspan>
+          </text>,
+        ]} />
         <Check x={720} y={410} size={18} color={GREEN} />
       </Fade>
 
@@ -315,20 +321,22 @@ function StepComprehension({ labels: L }: { labels: PyListsLabels }) {
         {L.s5Hint}
       </Lbl>
 
-      {/* the code + its sweeping glow */}
+      {/* the code + its sweeping glow — the D15 shared panel; the
+          sweep rides the new row band (y 164–188) */}
       <Fade delay={0.2} y={-8}>
-        <CodePanel x={240} y={150} w={480} h={46} />
-        <text x={266} y={174} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
-          <tspan fill={VIOLET}>squares</tspan>
-          <tspan fill="var(--ink-2)"> = [</tspan>
-          <tspan fill={CYAN}>n**2</tspan>
-          <tspan fill={AMBER}> for</tspan>
-          <tspan fill={VIOLET}> n</tspan>
-          <tspan fill={AMBER}> in</tspan>
-          <tspan fill={CYAN}> (1, 2, 3)</tspan>
-          <tspan fill="var(--ink-2)">]</tspan>
-        </text>
-        <motion.rect x={248} y={154} width={120} height={38} rx={8} fill={ACC}
+        <PyCodePanel x={240} y={160} w={480} active={0} lines={[
+          <text key="comp-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>squares</tspan>
+            <tspan fill="var(--ink-2)"> = [</tspan>
+            <tspan fill={CYAN}>n**2</tspan>
+            <tspan fill={AMBER}> for</tspan>
+            <tspan fill={VIOLET}> n</tspan>
+            <tspan fill={AMBER}> in</tspan>
+            <tspan fill={CYAN}> (1, 2, 3)</tspan>
+            <tspan fill="var(--ink-2)">]</tspan>
+          </text>,
+        ]} />
+        <motion.rect x={248} y={164} width={120} height={24} rx={8} fill={ACC}
           initial={{ opacity: 0.1, x: 0 }} animate={{ opacity: [0.1, 0.14, 0.1], x: [0, 180, 340] }}
           transition={{ delay: 0.5, duration: 2.2, times: [0, 0.5, 1], ease: "linear" }} />
       </Fade>

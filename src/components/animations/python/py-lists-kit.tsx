@@ -93,7 +93,7 @@ export function Tag({
   weight?: number;
 }) {
   return (
-    <Lbl x={x} y={y} size={12.5} weight={weight} anchor="middle" fill={color}>
+    <Lbl x={x} y={y} size={13.5} weight={weight} anchor="middle" fill={color}>
       {children}
     </Lbl>
   );
@@ -179,19 +179,10 @@ export function Rotor({ x, y, spin, r = 8 }: { x: number; y: number; spin: numbe
   );
 }
 
-/* ---------- code furniture ---------- */
-
-export function CodePanel({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
-  return <rect x={x} y={y} width={w} height={h} rx={10} fill="var(--panel)" />;
-}
-
-export function CodeText({ x, y, children, size = 13.5 }: { x: number; y: number; children: React.ReactNode; size?: number }) {
-  return (
-    <text x={x} y={y} className="svg-lbl" fontSize={size} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
-      {children}
-    </text>
-  );
-}
+/* ---------- code furniture ----------
+   (retired: the D15 shared panel lives in ./py-code-panel — the
+   local CodePanel/CodeText copies are gone; the scene's code rows
+   render through PyCodePanel) */
 
 /* ---------- arrowhead (trig → q2 quantizer) ---------- */
 

@@ -1,27 +1,14 @@
 "use client";
 
-/* ============================================================
-   Py-tuples guided scene (960×540) — DWG PY-10 · TUPLES
+/* Py-tuples guided scene (960×540) — DWG PY-10 · TUPLES
    The through-line: a tuple is a frozen record — you can read
    it, unpack it, swap through it, and hash it — never mutate it.
-   1. freeze — three value chips stand, the seal band wraps
-      around them (rect draws itself), a wax-seal Check stamps
-      the clasp, and a t[0] = 99 chip BOUNCES off the band
-   2. read / readonly — the t[0] query arrow draws, 10 pops, a
-      Check stamps; then t[0] = 99 fires: danger shock, the
-      tuple SHAKES (x ±3 keyframes) and stays unchanged
-   3. pack / unpack — values slide onto the tuple cells, then
-      the arrows REVERSE and names pull value copies off into
-      their slots; both directions labeled
-   4. swap — a, b = b, a: two value dots launch together and
-      CROSS mid-air on stepT, the swap arrows draw as they fly,
-      the boxes trade values, a Check stamps
-   5. dict key — the tuple chip flies through the hash() gate
-      (wax stamp) and docks into the dict drawer; a list chip
-      is REJECTED at the gate (Cross + bounce)
-   PHONE (D14-py): below 640 px PyTuplesMobileScene re-stacks this truth
-   at 390×680 — same five steps and clocks, code rows stay data-dw-code islands.
-   ============================================================ */
+   1. freeze — three value chips stand, the seal band wraps around them (rect draws itself), a wax-seal Check stamps the clasp, and a t[0] = 99 chip BOUNCES off the band
+   2. read / readonly — the t[0] query arrow draws, 10 pops, a Check stamps; then t[0] = 99 fires: danger shock, the tuple SHAKES (x ±3 keyframes) and stays unchanged
+   3. pack / unpack — values slide onto the tuple cells, then the arrows REVERSE and names pull value copies off into their slots; both directions labeled
+   4. swap — a, b = b, a: two value dots launch together and CROSS mid-air on stepT, the swap arrows draw as they fly, the boxes trade values, a Check stamps
+   5. dict key — the tuple chip flies through the hash() gate (wax stamp) and docks into the dict drawer; a list chip is REJECTED at the gate (Cross + bounce) PHONE (D14-py): below 640 px PyTuplesMobileScene re-stacks this truth at 390×680 — same five steps and clocks, code rows stay data-dw-code islands.
+*/
 
 import React from "react";
 import { motion } from "framer-motion";

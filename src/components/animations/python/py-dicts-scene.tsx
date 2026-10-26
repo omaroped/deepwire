@@ -1,26 +1,13 @@
 "use client";
 
-/* ============================================================
-   Py-dicts guided scene (960×540) — DWG PY-08 · DICTS
+/* Py-dicts guided scene (960×540) — DWG PY-08 · DICTS
    The through-line: a dict is a cabinet of labeled drawers.
-   1. the cabinet assembles — the frame draws itself, labeled
-      drawers slide in, each key plate STAMPS onto its drawer
-   2. the split-stage race — left: a scanner sweeps a list
-      cell by cell to find "city"; right: the key chip flies
-      STRAIGHT to its drawer in one beat — the jump wins
-   3. .get() fallback — the key queries a MISSING drawer
-      (danger-dashed); the fallback value pops from the side
-      pocket and fills the answer slot — no crash
-   4. insertion order (stepT-driven): pairs insert one by one,
-      queue stamps 1,2,3 land per drawer, then print(user)
-      highlights its rows in the SAME order
-   5. a comprehension cabinet — the code line sweeps its glow,
-      drawers pop as it executes, final cabinet Aura
-   Phone (D14-py): below 640 px the scene renders the
-   authored-at-phone 390×680 composition of
-   py-dicts-scene-mobile via the SSR-safe useNarrowViewport(640)
-   branch (D4l — server + first client render stay desktop).
-   ============================================================ */
+   1. the cabinet assembles — the frame draws itself, labeled drawers slide in, each key plate STAMPS onto its drawer
+   2. the split-stage race — left: a scanner sweeps a list cell by cell to find "city"; right: the key chip flies STRAIGHT to its drawer in one beat — the jump wins
+   3. .get() fallback — the key queries a MISSING drawer (danger-dashed); the fallback value pops from the side pocket and fills the answer slot — no crash
+   4. insertion order (stepT-driven): pairs insert one by one, queue stamps 1,2,3 land per drawer, then print(user) highlights its rows in the SAME order
+   5. a comprehension cabinet — the code line sweeps its glow, drawers pop as it executes, final cabinet Aura Phone (D14-py): below 640 px the scene renders the authored-at-phone 390×680 composition of py-dicts-scene-mobile via the SSR-safe useNarrowViewport(640) branch (D4l — server + first client render stay desktop).
+*/
 
 import React from "react";
 import { motion } from "framer-motion";

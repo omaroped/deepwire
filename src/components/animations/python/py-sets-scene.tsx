@@ -1,27 +1,14 @@
 "use client";
 
-/* ============================================================
-   Py-sets guided scene (960×540) — DWG PY-09 · SETS
+/* Py-sets guided scene (960×540) — DWG PY-09 · SETS
    The through-line: a set is a hash-gated pool where every
    element gets at most one seat — and membership is instant.
-   1. duplicates dissolve — 3, 7, 3, 9 walk to the gate; the
-      second 3 dissolves in a ghost fade + scale-down while the
-      survivors pass; the set settles on {3, 7, 9}
-   2. add()/discard() — the add(5) chip flies in and the empty
-      slot glows green and fills; discard(7) dims and empties
-      the 7 slot; the len readout ticks 4 → 3
-   3. union — both venn circles draw themselves (pathLength),
-      the | chip drops between, the union region floods with
-      tint and the member dots pop in (0.25 stagger)
-   4. intersection — the shared lens ignites amber while its two
-      true arcs draw themselves; 3 lights up, everything else dims
-   5. the speed race (deterministic stepT choreography): the set
-      dot TELEPORTS one beat through the hash gate (Aura) while
-      the list scanner sweeps five cells linearly; verdict chips
-      land under both tracks
-   Phone (D14-py): below 640 px the authored-at-phone layout
-   (py-sets-scene-mobile, 390×680, ≥16 u) serves the same 5 steps.
-   ============================================================ */
+   1. duplicates dissolve — 3, 7, 3, 9 walk to the gate; the second 3 dissolves in a ghost fade + scale-down while the survivors pass; the set settles on {3, 7, 9}
+   2. add()/discard() — the add(5) chip flies in and the empty slot glows green and fills; discard(7) dims and empties the 7 slot; the len readout ticks 4 → 3
+   3. union — both venn circles draw themselves (pathLength), the | chip drops between, the union region floods with tint and the member dots pop in (0.25 stagger)
+   4. intersection — the shared lens ignites amber while its two true arcs draw themselves; 3 lights up, everything else dims
+   5. the speed race (deterministic stepT choreography): the set dot TELEPORTS one beat through the hash gate (Aura) while the list scanner sweeps five cells linearly; verdict chips land under both tracks Phone (D14-py): below 640 px the authored-at-phone layout (py-sets-scene-mobile, 390×680, ≥16 u) serves the same 5 steps.
+*/
 
 import React from "react";
 import { motion } from "framer-motion";

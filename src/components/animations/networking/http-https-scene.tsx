@@ -10,6 +10,8 @@
    5. HTTPS — the same request inside the TLS tunnel: scrambled
       bytes on the wire (geometric blocks, no font gambles),
       padlock drawn with paths in the browser bar
+   Below 640 px the authored phone composition renders instead
+   (http-https-scene-mobile, L13 — ORDERS 17:11 phone scenes).
    ============================================================ */
 
 import React from "react";
@@ -17,6 +19,8 @@ import { motion } from "framer-motion";
 import { Scene, Device, Wire, Lbl, Chip, Note } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { HttpHttpsLabels } from "./http-https-labels";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { MHttpStage, MStepRequest, MStepResponse, MStepMethods, MStepCodes, MStepHttps } from "./http-https-scene-mobile";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -37,6 +41,19 @@ const BYTES: Array<[number, number, number]> = [
 
 export function HttpHttpsScene({ step, labels }: GuidedSceneProps<HttpHttpsLabels>) {
   const L = labels;
+  /* L13 phone composition below 640 px — same steps, same truths. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <MHttpStage labels={L}>
+        {step === 0 ? <MStepRequest labels={L} /> : null}
+        {step === 1 ? <MStepResponse labels={L} /> : null}
+        {step === 2 ? <MStepMethods labels={L} /> : null}
+        {step === 3 ? <MStepCodes labels={L} /> : null}
+        {step === 4 ? <MStepHttps labels={L} /> : null}
+      </MHttpStage>
+    );
+  }
   return (
     <Scene title={L.title} dwg="DWG NET-12 · HTTP/HTTPS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

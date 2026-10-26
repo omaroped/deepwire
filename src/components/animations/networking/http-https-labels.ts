@@ -17,6 +17,8 @@ export interface HttpHttpsLabels {
   bodyLabel: string;
   weatherPage: string;
   methodsHint: string;
+  verbsLine1: string;
+  verbsLine2: string;
   methodGet: string;
   methodPost: string;
   methodPut: string;
@@ -32,6 +34,8 @@ export interface HttpHttpsLabels {
   family4: string;
   family5: string;
   httpsHint: string;
+  tunnelLine1: string;
+  tunnelLine2: string;
   tunnelLabel: string;
   scrambled: string;
   padlockLabel: string;
@@ -54,6 +58,8 @@ export const HTTP_HTTPS_SCENE_LABELS: Record<"ar" | "en", HttpHttpsLabels> = {
     bodyLabel: "الجسم: صفحة الطقس",
     weatherPage: "صفحة الطقس",
     methodsHint: "أفعال الطلب — كل فعل تصرف مختلف على المورد نفسه",
+    verbsLine1: "أفعال الطلب —",
+    verbsLine2: "كل فعل تصرف مختلف على المورد نفسه",
     methodGet: "يجلب المورد",
     methodPost: "يرسل بيانات جديدة",
     methodPut: "يحدِّث المورد",
@@ -69,6 +75,8 @@ export const HTTP_HTTPS_SCENE_LABELS: Record<"ar" | "en", HttpHttpsLabels> = {
     family4: "4xx خطأ من طرفكم",
     family5: "5xx خطأ من الخادم",
     httpsHint: "الحوار ذاته داخل نفق TLS — لا وسيط يقرأه",
+    tunnelLine1: "الحوار ذاته داخل نفق TLS —",
+    tunnelLine2: "لا وسيط يقرأه",
     tunnelLabel: "نفق TLS",
     scrambled: "بايتات مبهمة",
     padlockLabel: "القفل",
@@ -89,6 +97,8 @@ export const HTTP_HTTPS_SCENE_LABELS: Record<"ar" | "en", HttpHttpsLabels> = {
     bodyLabel: "body: the weather page",
     weatherPage: "weather page",
     methodsHint: "the request verbs — each a different action on the same resource",
+    verbsLine1: "the request verbs —",
+    verbsLine2: "each a different action on the same resource",
     methodGet: "fetches the resource",
     methodPost: "submits new data",
     methodPut: "updates the resource",
@@ -104,6 +114,8 @@ export const HTTP_HTTPS_SCENE_LABELS: Record<"ar" | "en", HttpHttpsLabels> = {
     family4: "4xx your side's error",
     family5: "5xx server's error",
     httpsHint: "the same dialogue inside a TLS tunnel — no intermediary reads it",
+    tunnelLine1: "the same dialogue inside a TLS tunnel —",
+    tunnelLine2: "no intermediary reads it",
     tunnelLabel: "TLS tunnel",
     scrambled: "scrambled bytes",
     padlockLabel: "padlock",

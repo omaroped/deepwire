@@ -110,64 +110,64 @@ export const rbIk: BilingualConcept = {
     "ar": [
       {
         "id": "problem",
-        "title": "ما الزوايا التي تُوصل القابض إلى هنا؟",
-        "narration": "الأمامية تعطيك الزوايا فتطلب الموضع؛ هنا العكس: الهدف بين يديك — اسحبه إلى أي نقطة بالأمتار، والذراع تحسب فورًا الزاويتين اللتين تضعان القابض عليه. هذا هو سؤال الحركة العكسية كله.",
+        "title": "اسأل بالعكس: ما الزوايا؟",
+        "narration": "الفكرة: الأمامية تأخذ الزوايا وتعطيك الموضع، وهنا العكس — الهدف بين يديك: اسحبه إلى أي نقطة، والذراع تحسب فورًا الزاويتين اللتين تضعان القابض عليه. مثال بالأرقام: اسحبوا الهدف إلى 0.38 م يمينًا و0.28 م لأعلى، فتصير المسافة d ≈ 0.47 م. في الواقع: كل دورة «التقط وضع» في المصانع تبدأ بهذا السؤال بالضبط.",
         "duration": 12
       },
       {
         "id": "geometry",
-        "title": "مثلث واحد وقانون جيوب التمام",
-        "narration": "ارسموا المثلث: القاعدة إلى المرفق طول l1، والمرفق إلى الهدف طول l2، والضلع الثالث هو المسافة d إلى الهدف. قانون جيوب التمام يحل المثلث سطرًا سطرًا: جيب التمام، فالزاوية γ، فزوايا المفصلات — بأرقام هدفكم الحقيقي.",
+        "title": "مثلثٌ وقانون جيوب التمام",
+        "narration": "الفكرة: المثلث بين القاعدة والمرفق والهدف يُحل بالقانون نفسه في كل مرة، أيًّا كان هدفكم. مثال بالأرقام: اسحبوا الهدف إلى 0.38 م يمينًا و0.28 م لأعلى — فيصير d ≈ 0.47 م، فتُظهر اللوحة cos γ ≈ 0.47، ومنه γ ≈ 62°، ثم تُشتق زاويتا المفصلين. خطأ شائع: ظنُّ أن أي هدف على الشاشة يُبلغ — لا حلَّ يُحسب إلا داخل نطاق الذراع. في الواقع: حزم التخطيط مثل MoveIt تستدعي حلّال KDL الذي يمرّ بهذا المثلث نفسه.",
         "duration": 14
       },
       {
         "id": "two",
         "title": "حلّان لهدف واحد",
-        "narration": "المثلث نفسه يُحل مرتين: مرفق لأعلى أو مرفق لأسفل — وطرف الأداة على الهدف في الحالتين بالتمام. انقروا لتقليب الحل النشط؛ الحلّال الحقيقي يختار بقاعدة: حدود المفاصل، أو تصادم، أو أقصر حركة.",
+        "narration": "الفكرة: المثلث نفسه يُحل مرتين — مرفق لأعلى أو مرفق لأسفل — والقابض على الهدف في الحالتين بالتمام؛ انقروا لتقليب الحل النشط. مثال بالأرقام: عند هدفٍ واحد تبقى d ثابتة في الحلين — عند مثال 0.38/0.28 فهي d ≈ 0.47 م — بينما تتبدل قراءتا θ1 وθ2 على اللوحة: d لا تتغير والزوايا تتبادل. خطأ شائع: اعتبار أحد الحلين «صحيحًا» والآخر خطأ — كلاهما جواب تام، والاختيار تشغيلي: حدود المفاصل، أو تصادم، أو أقصر حركة. في الواقع: في الأذرع الفائضة درجات الحرية يختار الحلّال الحل الأبعد عن العوائق قبل أن يتحرك أي مفصل.",
         "duration": 12
       },
       {
         "id": "unreachable",
         "title": "حين يختفي الحل",
-        "narration": "اسحبوا الهدف إلى ما وراء دائرة l1+l2: تعتام الحدود وتتبسط الذراع نحوه وتتوقف — لا تركيب زوايا يبلغ. والصدمة الثانية: ثقب داخلي قطره |l1−l2|، أقرب مما يظن المبتدئون، لا يُبلغ هو الآخر.",
+        "narration": "الفكرة: اسحبوا الهدف إلى ما وراء دائرة l1+l2 فيتبسط الذراع نحوه وتتوقف — لا تركيب زوايا يبلغه. مثال بالأرقام: أقصى امتداد هنا 0.90 م؛ ضعوا الهدف عند 0.95 م فلا حل، وثقبٌ داخلي قطره 0.10 م حول القاعدة لا يُبلغ هو الآخر. خطأ شائع: حصر «المستحيل» خارج الذراع فقط — الثقب الداخلي |l1−l2| أقرب مما يظن المبتدئون. في الواقع: مخططات المسار ترفض الأهداف خارج النطاق قبل أن يتحرك أي محرك.",
         "duration": 13
       },
       {
         "id": "motion",
         "title": "الحلّال الحقيقي أثناء العمل",
-        "narration": "الآن يركض الهدف على حرف الباء والذراع تلاحقه إطارًا بإطار: المحلّل الحقيقي نفسه الذي اختبرناه بوحداته. راقبوا المنحنيات الحية: زاوية الكتف، وزاوية المرفق، والمسافة d — هذه هي لغة الحلّال داخل الروبوت.",
+        "narration": "الفكرة: الهدف يركض على حرف الباء والذراع تلاحقه إطارًا بإطار — المحلّل نفسه الذي اختبرناه بوحداته؛ راقبوا المنحنيات الحية: θ1 وθ2 وd. مثال بالأرقام: عند كل إطار يُعاد حل المثلث من جديد، فيمر مسارٌ من ثوانٍ بعشرات الحلول المتتالية. في الواقع: ذراع التعامل مع الصناديق يحسب هذا المسار عشرات المرات في الثانية. سؤال سريع: هدفٌ على بعد 0.80 م من القاعدة، وذراع l1 = 0.50 م وl2 = 0.40 م — هل يوجد حل؟ أ) نعم، فـ0.80 بين 0.10 و0.90 ب) لا، لأنه فوق 0.47 ج) لا، لأنه فوق 0.90. الجواب: أ.",
         "duration": 13
       }
     ],
     "en": [
       {
         "id": "problem",
-        "title": "Which angles put the gripper here?",
-        "narration": "The forward problem takes angles and gives you a position; here it is reversed: the target is in your hands — drag it anywhere in metres, and the arm re-solves the two angles that put the gripper on it. That is the whole inverse-kinematics question.",
+        "title": "Ask it backwards: which angles?",
+        "narration": "The idea: forward kinematics takes angles and gives you a position; here it is reversed — the target is in your hands: drag it anywhere and the arm instantly solves the two angles that put the gripper on it. Worked example: drag the target to 0.38 m right and 0.28 m up, and the distance becomes d ≈ 0.47 m. In real life: every pick-and-place cycle in a factory starts with exactly this question.",
         "duration": 12
       },
       {
         "id": "geometry",
         "title": "One triangle, the law of cosines",
-        "narration": "Draw the triangle: base to elbow is l1, elbow to target is l2, and the third side is the distance d to the target. The law of cosines solves it line by line: the cosine, then the angle γ, then the joint angles — with your actual target's numbers.",
+        "narration": "The idea: the triangle between base, elbow and target solves by the same law every time, whatever your target. Worked example: drag the target to 0.38 m right and 0.28 m up — d ≈ 0.47 m, and the law panel shows cos γ ≈ 0.47, hence γ ≈ 62°, then the two joint angles follow. Common mistake: assuming any target on screen is reachable — no solution is computed outside the arm's reach. In real life: planning stacks like MoveIt call the KDL solver, which walks through this same triangle.",
         "duration": 14
       },
       {
         "id": "two",
         "title": "Two answers to one target",
-        "narration": "The same triangle solves twice: elbow up or elbow down — the tool tip lands on the target in both. Click to toggle the active branch; a real solver picks by a rule: joint limits, a collision, or the shortest move.",
+        "narration": "The idea: the same triangle solves twice — elbow up or elbow down — with the gripper exactly on the target in both; click to toggle the active branch. Worked example: at one target d stays the same in both solutions — at the 0.38/0.28 example it is d ≈ 0.47 m — while the θ1 and θ2 readouts swap: d does not change, the angles trade places. Common mistake: calling one solution correct and the other wrong — both are complete answers, and the choice is operational: joint limits, collision, or the shortest move. In real life: on redundant arms the solver picks the solution farthest from obstacles before any joint moves.",
         "duration": 12
       },
       {
         "id": "unreachable",
         "title": "When the solution vanishes",
-        "narration": "Drag the target beyond the l1+l2 circle: the boundary goes red, the arm stretches straight toward it and stops — no combination of angles reaches. The second shock: an inner hole of diameter |l1−l2|, closer than beginners think, just as unreachable.",
+        "narration": "The idea: drag the target beyond the l1+l2 circle and the arm stretches straight toward it and stops — no combination of angles reaches it. Worked example: maximum reach here is 0.90 m; put the target at 0.95 m and there is no solution, and an inner hole of diameter 0.10 m around the base is just as unreachable. Common mistake: placing the impossible only outside the arm — the inner hole |l1−l2| is closer than beginners think. In real life: path planners reject out-of-reach targets before any motor moves.",
         "duration": 13
       },
       {
         "id": "motion",
         "title": "The real solver at work",
-        "narration": "Now the target runs the ب stroke and the arm tracks it frame by frame: the same real solver we unit-tested with its units. Watch the three live plots — shoulder angle, elbow angle, and the distance d. That is the solver's language inside every robot.",
+        "narration": "The idea: the target runs the B stroke and the arm tracks it frame by frame — the same solver we unit-tested with its units; watch the three live plots: θ1, θ2 and d. Worked example: the triangle is re-solved at every frame, so a path of a few seconds passes through dozens of consecutive solutions. In real life: a box-handling arm computes this path tens of times per second. Quick check: a target 0.80 m from the base on an arm with l1 = 0.50 m and l2 = 0.40 m — does a solution exist? a) Yes, 0.80 lies between 0.10 and 0.90. b) No, it is above 0.47. c) No, it is above 0.90. Answer: a.",
         "duration": 13
       }
     ]

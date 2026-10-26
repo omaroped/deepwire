@@ -35,8 +35,8 @@ const phoneHiddenIds = GENERATED_CONCEPTS.filter((c) => c.phoneHidden === true).
  * py-functions un-hidden 2026-10-25 (w1, D14-py phone scenes — rows pass
  * AR+EN at 390, ORDERS 17:13) 27 → 26 → 25 → 24 → 23 → 22 */
 expect(
-  `the generated manifest carries phoneHidden with 22 flagged concepts (got ${phoneHiddenIds.length})`,
-  phoneHiddenIds.length === 22
+  `the generated manifest carries phoneHidden with 21 flagged concepts (got ${phoneHiddenIds.length})`,
+  phoneHiddenIds.length === 21
 );
 expect(
   "the retired `hidden` key is gone from the generated manifest",
@@ -172,12 +172,12 @@ const netPhone = phoneVisibleSequence("networking");
 const pyPhone = phoneVisibleSequence("python");
 const rbPhone = phoneVisibleSequence("robotics");
 expect(
-  "phone-visible sets: networking 3 (ports/tcp-udp/tls) · python 5 (vars, types, conditions, loops, functions) · robotics 15",
-  netPhone.length === 3 && pyPhone.length === 5 && pyPhone[0] === "py-variables" && pyPhone[1] === "py-types" && pyPhone[2] === "py-conditions" && pyPhone[3] === "py-loops" && pyPhone[4] === "py-functions" && rbPhone.length === 15 &&
+  "phone-visible sets: networking 3 (ports/tcp-udp/tls) · python 6 (vars, types, operators, conditions, loops, functions) · robotics 15",
+  netPhone.length === 3 && pyPhone.length === 6 && pyPhone[0] === "py-variables" && pyPhone[1] === "py-types" && pyPhone[2] === "py-operators" && pyPhone[3] === "py-conditions" && pyPhone[4] === "py-loops" && pyPhone[5] === "py-functions" && rbPhone.length === 15 &&
     netPhone.includes("ports") && netPhone.includes("tcp-udp") && netPhone.includes("tls")
 );
 expect(
-  "the flag lookup agrees with the manifest (22 phone-hidden)",
+  "the flag lookup agrees with the manifest (21 phone-hidden)",
   GENERATED_CONCEPTS.filter((c) => c.phoneHidden).every((c) => isPhoneHidden(c.id)) &&
     GENERATED_CONCEPTS.filter((c) => !c.phoneHidden).every((c) => !isPhoneHidden(c.id))
 );
@@ -198,8 +198,8 @@ expect(
    pinned per commit to the current truth */
 const pyPhoneSeq = phoneVisibleSequence("python");
 expect(
-  "python's phone sequence walks vars → types → conditions → loops → functions",
-  pyPhoneSeq[0] === "py-variables" && pyPhoneSeq[1] === "py-types" && pyPhoneSeq[2] === "py-conditions" && pyPhoneSeq[3] === "py-loops" && pyPhoneSeq[4] === "py-functions" && pyPhoneSeq.length === 5
+  "python's phone sequence: vars, types, operators, conditions, loops, functions",
+  pyPhoneSeq[0] === "py-variables" && pyPhoneSeq[1] === "py-types" && pyPhoneSeq[2] === "py-operators" && pyPhoneSeq[3] === "py-conditions" && pyPhoneSeq[4] === "py-loops" && pyPhoneSeq[5] === "py-functions" && pyPhoneSeq.length === 6
 );
 expect(
   "nextPhoneVisibleFrom matches phoneNeighbors' re-entry for every phone-hidden concept",

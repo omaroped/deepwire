@@ -122,3 +122,18 @@ clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 · stagec
 - The pageerror SyntaxError seen in probes exists on EVERY page of dev
   (home, ports, py-variables) — the known P0/P0-b class, lead's lane
   (ORDERS 18:30), NOT introduced by this commit.
+
+## py-operators (D14-py phone scene, w1, 2026-10-26 wake) — 10 PNGs opened
+
+- py-operators-s1-ar-390-after.png: four tiles 7+2=9 · 7-2=5 · 7*2=14 · 7/2=3.5 with float chip; code order LTR correct, «حالة النتيجة» note clear of the DWG strip.
+- py-operators-s1-en-390-after.png: same rows, EN hint wraps to 3 lines inside the hint lane; nothing clips.
+- py-operators-s2-ar-390-after.png: 7 box, three pair-plates + dashed leftover pod «الباقي · 1», chips 7 // 2 = 3 / 7 % 2 = 1 in true Python order; note card clear.
+- py-operators-s2-en-390-after.png: plates · 3 / left over · 1 labels clear of each other and of the pod row.
+- py-operators-s3-ar-390-after.png: 2 ** 10 = 1024 banner LTR, climber dot mid-ramp on the dotted ladder, both compare rows (True ✓ / False ✗) readable.
+- py-operators-s3-en-390-after.png: same; "the climber rests at 16" note wraps to 2 lines inside the card.
+- py-operators-s4-ar-390-after.png: and/or/not gate rows with input+result chips, AR truthy note wraps 2 lines, code examples `0 · "" · [] → False` LTR.
+- py-operators-s4-en-390-after.png: gate rows readable, truthiness examples clear.
+- py-operators-s5-ar-390-after.png: both parse trees side by side, green bubble on the (+ 2 3) subtree, eval chips 3*4=12 / 2+12=14 vs 2+3=5 / 5*4=20, results 14/20 with auras, «الأقواس تغلب» chip clear.
+- py-operators-s5-en-390-after.png: same tree pair EN; precedence note + "parentheses win" chip clear; nothing touches the DWG strip.
+- All ten opened by w1 on this wake; site-chrome FAB/BETA over the last narration line is the known batched cosmetic (ORDERS 16:33), not this lane.
+- vt (390/360/1440 × AR/EN × s1–5, all six checks + stageclip): checked=30, ALL ZERO — py-operators-vt.json. Probe note for the parent: the guided stage's intro camera zoom (dw-stage-cam scale 1.22→0.87, settles ~2 s) makes default-sleep (1800 ms) vt samples land mid-zoom where in-flight rects sweep across each other — two flaky false findings (textsize 360/s4, overlap 390/s5 frac 0.59) appeared on default sleep and vanished at --sleep 6500 (settled composition). No source defect; sampling-after-settle is the honest measurement.

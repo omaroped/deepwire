@@ -1343,3 +1343,18 @@ Work Log:
 
 Stage Summary:
 - Phone-only rework LANDED on dev for review: desktop keeps all 45, phones (<768) lose the 27 failing concepts from lists only (deep links resolve → note + next-phone-visible link); w1/w3 keep building phone scenes; next lead lane: nat text-size fix, then w3 networking scenes re-walk
+
+---
+Task ID: 16 (parent)
+Agent: w1 (parent)
+Task: D14-py wake: pull --rebase, ORDERS newest-first, land py-operators phone scene; camera-zoom vt finding diagnosed
+
+Work Log:
+- Pulled --rebase origin dev (9b6da42 → 1875ca8); resolved package.json union conflict (w2's py-code-panel test + my py-operators-scene-phone wiring both in test:ci); read ORDERS newest-first (22:43 review — w5/w2 accepted; 18:26 "go to the Python phone scenes" still my lane); read w2's D15 heads-up msg (narrow-branch files untouched by D15 — compatible)
+- py-operators evidence completed: law test green, 10 full-viewport PNGs (s1–5 × AR/EN) VIEWED one by one (all readable, code LTR, no collisions), VIEWED.md 11 lines, vt 390/360/1440 × AR/EN checked=30 ALL SIX 0 → py-operators-vt.json
+- DIAGNOSED the flaky vt finding: the guided stage's intro camera zoom (dw-stage-cam scale 1.22→0.87, settles ~2 s) makes default-sleep (1800 ms) vt samples land mid-zoom — in-flight rects sweep across each other → false overlap (390/s5 "14"×equation frac 0.59) and a one-off textsize (360/s4). Probes in .probe-4e (giant14.mjs et al) prove the CTM sweep timeline. Fix: sample at settle (--sleep 6500). No source defect; scripts/visual-truth.mjs untouched. Flagged for lead: consider a settle-wait default for guided vt runs (shared decision, other agents' lanes use the same script)
+- Reconciled the working tree after the two "failed" Task dispatches turned out to have launched anyway (agents shot py-dicts PNGs + flipped py-lists/py-dicts metas + re-pinned hidden-concepts to 19/seq-8 prematurely): saved their unstaged layer to /tmp/lists-dicts-layer.patch, restored the three shared files to the py-operators staged state, landing py-operators FIRST (one concept per commit), then lists+dicts after their evidence is verified complete
+
+Stage Summary:
+- py-operators landing pushed to dev this cycle (meta flip 22→21 flagged, python phone seq 6 = vars, types, operators, conditions, loops, functions)
+- vt sampling-after-settle finding reported for the parent/lead (affects every guided vt run repo-wide)

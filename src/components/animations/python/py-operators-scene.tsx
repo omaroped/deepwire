@@ -14,6 +14,9 @@
       lights green/red per its truth row (staggered)
    5. parentheses settle it — two evaluation trees draw top-down,
       leaves compute first, root results stamp 14 vs 20
+   Phone (D14-py): below 640 px the same 5 steps render through
+   PyOperatorsMobileScene — authored at 390×680, nothing under
+   16 u, behind the SSR-safe useNarrowViewport(640) flip (D4l).
    ============================================================ */
 
 import React from "react";
@@ -24,6 +27,8 @@ import type { PyOperatorsLabels } from "./py-operators-labels";
 import { ExprTile, Stamp, Dot, CmpRow, LogicRow, TreeEval, q2, clamp01, smooth } from "./py-operators-kit";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { PyOperatorsMobileScene } from "./py-operators-scene-mobile";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";
@@ -34,6 +39,12 @@ const DANGER = "var(--danger)";
 
 export function PyOperatorsScene({ step, stepT = 0, labels }: GuidedSceneProps<PyOperatorsLabels>) {
   const L = labels;
+  /* D14-py phone (390): the authored-at-phone layout takes over
+     below 640 px — server and first client render stay desktop. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return <PyOperatorsMobileScene step={step} stepT={stepT} labels={L} />;
+  }
   return (
     <Scene title={L.title} dwg="DWG PY-03 · OPERATORS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>

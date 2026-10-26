@@ -610,7 +610,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Operators",
     "tagline": "الجمع والطرح... وما وراءهما",
     "taglineEn": "Plus, minus… and beyond",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "py-conditions",

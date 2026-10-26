@@ -200,7 +200,7 @@ function StepGrowShrink({ labels: L }: { labels: PyListsLabels }) {
       <Fade delay={0.85}>
         <Chip x={810} y={200} label={`${L.appendChip}${PY_LISTS_SCENE_T11}`} color={GREEN} fontSize={12} h={26} w={180} />
       </Fade>
-      <motion.path d="M 782 216 L 700 244" fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="5 4"
+      <motion.path d="M 782 216 L 690 254" fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="5 4"
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.0, duration: 0.5, ease: "linear" }} />
       {FRUITS.map((it, i) => (
         <Cell key={`r2-${it}`} x={310 + i * 96} y={242} label={it} />

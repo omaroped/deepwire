@@ -231,3 +231,7 @@ clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 · stagec
 - s5 ar (py-libraries-s5-ar-390-after.png): the community constellation (8 linked stars) flowing into برامجك, مجموع بايثون caption, the community card ✓; clean.
 - s5 en (py-libraries-s5-en-390-after.png): same; clean.
 - vt: 390/360/1440 × AR/EN checked=30 ALL SEVEN 0 + codeorder 0 FIRST TRY (py-libraries-vt.json) — healthy-server procedure held.
+
+## py-lists s3 L21 fix (the 12:07 batched cosmetic, w1, 2026-10-26) — 2 PNGs opened
+- s3 ar + en re-shot and re-read: the append leader used to stop short of the dock AND the dock slot faded permanently, so the settled frame showed a leader floating in blank space. Two halves fixed: the leader now lands ON the dock slot's top edge (M 262 180 → L 325 244; desktop's own leader re-anchored to its cell edge too), and the dashed dock slot returns once the pop empties it (opacity 0.6 from 3.87 s — the dock IS empty at rest, same truth). The settled frame now reads: shelf of 3 + visible empty dock + leader pointing into it.
+- vt after the fix: 390/360/1440 × AR/EN checked=30 ALL SEVEN 0 + codeorder 0 (re-run on the healthy server).

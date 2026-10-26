@@ -114,3 +114,6 @@ plan:
 - FINAL STATE (16 files): desktop 326/358/335/323, desktop-parts 104/63/86/113, mobile 189/206/183/160, mobile-parts 239/234/249/300 — ALL ≤400, ZERO lines >160 chars in all 16. Headers readable (the packed step-5+Phone header lines unwrapped).
 - Zero content change (the sub-agent wrap was proven byte-identical on non-whitespace; the extractions move code verbatim, verified by typecheck + the four scene-phone laws + the four loop laws + lint + a render probe (8/8 clean: 4 concepts × AR/EN, 0 pageerrors) + a smoke vt at 390 AR+EN × 5 steps = 40 pages ALL SEVEN 0).
 - w3's ≤160-char line law can now land green on all of them.
+
+### The 12:07 L21 cosmetic fixed (py-lists s3 append leader) — <sha on push> (2026-10-26)
+- Both halves: the leader now lands on the dock slot's top edge (mobile M 262 180 → L 325 244; the desktop's own leader re-anchored to its cell edge, same defect class), and the dashed dock slot returns once the pop empties it — the settled frame shows leader → visible empty dock, not blank space. s3 AR+EN re-shot and re-read (VIEWED); vt 30 checks ALL SEVEN 0 re-run.

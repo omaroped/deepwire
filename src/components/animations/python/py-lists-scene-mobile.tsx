@@ -152,7 +152,9 @@ function StepGrowShrink({ labels: L }: { labels: PyListsLabels }) {
       <Fade delay={0.85}>
         <Chip x={195} y={170} label={`${L.appendChip}${PY_LISTS_SCENE_T11}`} color={GREEN} fontSize={16} h={28} />
       </Fade>
-      <motion.path d="M 262 180 L 348 242" fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="5 4"
+      {/* the leader lands ON the dock slot's top edge (it used to stop
+          4 px short and float in empty space — the 12:07 L21 note) */}
+      <motion.path d="M 262 180 L 325 244" fill="none" stroke={GREEN} strokeWidth={2} strokeDasharray="5 4"
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.0, duration: 0.5, ease: "linear" }} />
       {/* ONE shelf row, four slots — the shelf itself never moves */}
       <Fade delay={0.25}>
@@ -166,8 +168,12 @@ function StepGrowShrink({ labels: L }: { labels: PyListsLabels }) {
         <Lbl x={54} y={266} size={16} weight={800} fill={GREEN} anchor="end">len 4</Lbl>
       </motion.g>
       <Pop x={54} y={266} delay={3.0}><Lbl x={54} y={266} size={16} weight={800} fill={AMBER} anchor="end">len 3</Lbl></Pop>
-      {/* the empty dock slot fades as the append cell slides in */}
-      <motion.g initial={{ opacity: 1 }} animate={{ opacity: [1, 1, 0] }} transition={{ duration: 1.5, times: [0, 0.77, 1] }}>
+      {/* the empty dock slot fades as the append cell slides in — and
+          returns once the pop empties it again (the dock IS empty at
+          rest; the leader then points at a visible slot, not at blank
+          space — the 12:07 L21 note, both halves) */}
+      <motion.g initial={{ opacity: 1 }} animate={{ opacity: [1, 1, 0, 0, 0.6] }}
+        transition={{ duration: 4.3, times: [0, 0.35, 0.42, 0.9, 1] }}>
         <rect x={291} y={246} width={68} height={40} rx={10} fill="none" stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="4 4" opacity={0.6} />
       </motion.g>
       {/* append: the new cell slides in and docks hot */}

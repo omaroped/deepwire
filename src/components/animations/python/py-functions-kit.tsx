@@ -103,11 +103,10 @@ export function Fade({ delay = 0, y = 10, children }: { delay?: number; y?: numb
   );
 }
 
-/* ---------- code furniture ---------- */
-
-export function CodePanel({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
-  return <rect x={x} y={y} width={w} height={h} rx={10} fill="var(--panel)" />;
-}
+/* ---------- code furniture ----------
+   (the D15 shared panel lives in ./py-code-panel — the local
+   CodePanel rect copy is retired; CodeText remains for the
+   scope-frame rows that are not code-panel rows) */
 
 /** code row — data-dw-code contract (Q3.5 LTR exemption); Arabic
  *  literals ride inside CodeTspan LTR islands supplied by the caller */

@@ -29,7 +29,8 @@ import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyFunctionsLabels } from "./py-functions-labels";
 import { PY_FUNCTIONS_SCENE_X1, PY_FUNCTIONS_SCENE_T2, PY_FUNCTIONS_SCENE_X4, PY_FUNCTIONS_SCENE_X5, PY_FUNCTIONS_SCENE_X6, PY_FUNCTIONS_SCENE_X7 } from "./py-functions-scene-texts";
-import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, Fade, Pop, Machine, CodePanel, CodeText, Gear, NamePlate, funnelD, routeAt, arrowHead, clamp01 } from "./py-functions-kit";
+import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, Fade, Pop, Machine, CodeText, Gear, NamePlate, funnelD, routeAt, arrowHead, clamp01 } from "./py-functions-kit";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
@@ -73,10 +74,14 @@ function StepDef({ labels: L }: { labels: PyFunctionsLabels }) {
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s1Hint}</Lbl>
 
       <Fade delay={0.2}>
-        <CodePanel x={270} y={142} w={420} h={50} />
-        <CodeText x={296} y={167}>
-          <tspan fill={AMBER}>def</tspan><tspan fill={CYAN}> greet</tspan><tspan fill="var(--ink-2)">(</tspan><tspan fill={VIOLET}>name</tspan><tspan fill="var(--ink-2)">):</tspan>
-        </CodeText>
+        {/* the D15 shared panel — the def line is the running line */}
+        <PyCodePanel
+          x={270}
+          y={153}
+          w={420}
+          active={0}
+          lines={[[["def ", AMBER], ["greet", CYAN], ["(", "var(--ink-2)"], ["name", VIOLET], ["):", "var(--ink-2)"]]]}
+        />
       </Fade>
       <Pop x={770} y={167} delay={0.55}>
         <Chip x={770} y={167} label={L.defBadge} color={AMBER} fontSize={12} h={26} />
@@ -124,10 +129,19 @@ function StepCall({ labels: L }: { labels: PyFunctionsLabels }) {
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s2Hint}</Lbl>
 
       <Fade delay={0.2}>
-        <CodePanel x={270} y={142} w={420} h={50} />
-        <CodeText x={296} y={167}>
-          <tspan fill={CYAN}>greet</tspan><tspan fill="var(--ink-2)">(</tspan><tspan fill={GREEN}><CodeTspan text={PY_FUNCTIONS_SCENE_X1} /></tspan><tspan fill="var(--ink-2)">)</tspan>
-        </CodeText>
+        {/* the D15 shared panel — the call row rides its Q3.5
+            CodeTspan island as a ReactNode row */}
+        <PyCodePanel
+          x={270}
+          y={153}
+          w={420}
+          active={0}
+          lines={[
+            <text key="call-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+              <tspan fill={CYAN}>greet</tspan><tspan fill="var(--ink-2)">(</tspan><tspan fill={GREEN}><CodeTspan text={PY_FUNCTIONS_SCENE_X1} /></tspan><tspan fill="var(--ink-2)">)</tspan>
+            </text>,
+          ]}
+        />
       </Fade>
       <Pop x={770} y={167} delay={0.45}>
         <Chip x={770} y={167} label={L.callNow} color={ACC} fontSize={12} h={26} />
@@ -156,11 +170,15 @@ function StepCall({ labels: L }: { labels: PyFunctionsLabels }) {
         <Aura x={535} y={330} r={60} color={VIOLET} pulse={false} />
       </motion.g>
       <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 2.1, ...EASE }} style={{ transformOrigin: "535px 330px" }}>
-        <rect x={455} y={296} width={160} height={68} rx={10} fill="var(--panel)" stroke={VIOLET} strokeWidth={2} />
-        <Lbl x={535} y={314} size={12} fill={VIOLET}>{L.frame}</Lbl>
-        <CodeText x={535} y={342} size={12.5} anchor="middle">
-          <tspan fill={VIOLET}>name</tspan><tspan fill="var(--ink-2)"> = </tspan><tspan fill={GREEN}><CodeTspan text={PY_FUNCTIONS_SCENE_X1} /></tspan>
-        </CodeText>
+        {/* the §8 variables table — the frame IS a variables table:
+            name carries the argument the call just bound (fresh) */}
+        <PyVarsTable
+          x={455}
+          y={296}
+          w={160}
+          title={L.frame}
+          rows={[{ name: "name", value: PY_FUNCTIONS_SCENE_X1, fresh: true }]}
+        />
       </motion.g>
 
       <Fade delay={2.5} y={10}><Note x={700} y={236} w={200} title={L.frame} lines={[L.frameOpens]} color={VIOLET} /></Fade>
@@ -183,16 +201,22 @@ function StepReturn({ labels: L, stepT }: { labels: PyFunctionsLabels; stepT: nu
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s3Hint}</Lbl>
 
-      {/* the body: return — then a line that is never reached */}
+      {/* the body: return — then a line that is never reached (the
+          D15 shared panel: the bar marks the return line, the line
+          after it dims to 0.35 as return stops execution) */}
       <Fade delay={0.2}>
-        <CodePanel x={180} y={142} w={330} h={100} />
-        <rect x={190} y={152} width={310} height={30} rx={8} fill={GREEN} opacity={clamp01((s - 0.04) / 0.05) * 0.13} />
-        <CodeText x={204} y={168}>
-          <tspan fill={AMBER}>return</tspan><tspan fill={CYAN}> greeting</tspan>
-        </CodeText>
-        <g opacity={1 - 0.65 * clamp01((s - 0.32) / 0.04)}>
-          <CodeText x={204} y={214} size={12.5} fill="var(--ink-2)"><CodeTspan text={PY_FUNCTIONS_SCENE_X4} /></CodeText>
-        </g>
+        <PyCodePanel
+          x={180}
+          y={142}
+          w={330}
+          active={0}
+          lines={[
+            [["return ", AMBER], ["greeting", CYAN]],
+            <g key="dead" opacity={1 - 0.65 * clamp01((s - 0.32) / 0.04)}>
+              <text className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--ink-2)"><CodeTspan text={PY_FUNCTIONS_SCENE_X4} /></text>
+            </g>,
+          ]}
+        />
       </Fade>
 
       {/* the call-site dock, waiting for the result */}
@@ -229,17 +253,24 @@ function StepScope({ labels: L }: { labels: PyFunctionsLabels }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s4Hint}</Lbl>
 
+      {/* the D15 shared panels — the def line sits idle (the default
+            lives there), the call line runs */}
       <Fade delay={0.2}>
-        <CodePanel x={240} y={142} w={480} h={50} />
-        <CodeText x={266} y={167}>
-          <tspan fill={AMBER}>def</tspan><tspan fill={CYAN}> tea</tspan><tspan fill="var(--ink-2)">(</tspan><tspan fill={VIOLET}>count</tspan><tspan fill="var(--ink-2)">, </tspan><tspan fill={VIOLET}>cups</tspan><tspan fill="var(--ink-2)"> = </tspan><tspan fill={CYAN}>3</tspan><tspan fill="var(--ink-2)">):</tspan>
-        </CodeText>
+        <PyCodePanel
+          x={240}
+          y={153}
+          w={480}
+          lines={[[["def ", AMBER], ["tea", CYAN], ["(", "var(--ink-2)"], ["count", VIOLET], [", ", "var(--ink-2)"], ["cups", VIOLET], [" = ", "var(--ink-2)"], ["3", CYAN], ["):", "var(--ink-2)"]]]}
+        />
       </Fade>
       <Fade delay={0.45}>
-        <CodePanel x={240} y={206} w={480} h={46} />
-        <CodeText x={266} y={230}>
-          <tspan fill={CYAN}>tea</tspan><tspan fill="var(--ink-2)">(</tspan><tspan fill={CYAN}>2</tspan><tspan fill="var(--ink-2)">)</tspan><tspan fill={GREEN}>   # cups = 3</tspan>
-        </CodeText>
+        <PyCodePanel
+          x={240}
+          y={216}
+          w={480}
+          active={0}
+          lines={[[["tea", CYAN], ["(", "var(--ink-2)"], ["2", CYAN], [")", "var(--ink-2)"], ["   # cups = 3", GREEN]]]}
+        />
       </Fade>
       <Fade delay={0.65} y={-6}>
         <Lbl x={480} y={270} size={12} fill={AMBER}>{L.gapEmpty}</Lbl>
@@ -315,33 +346,35 @@ function StepDoc({ labels: L }: { labels: PyFunctionsLabels }) {
         <rect x={210} y={150} width={420} height={190} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
       </Fade>
       <Fade delay={0.35}>
-        <CodeText x={238} y={188}>
-          <tspan fill={AMBER}>def</tspan><tspan fill={CYAN}> greet</tspan><tspan fill="var(--ink-2)">(</tspan><tspan fill={VIOLET}>name</tspan><tspan fill="var(--ink-2)">):</tspan>
-        </CodeText>
+        {/* the D15 shared panel — 4 rows, the docstring line is the
+            running line (row 2 carries the bar) */}
+        <PyCodePanel
+          x={238}
+          y={166}
+          w={364}
+          active={1}
+          lines={[
+            [["def ", AMBER], ["greet", CYAN], ["(", "var(--ink-2)"], ["name", VIOLET], ["):", "var(--ink-2)"]],
+            <text key="doc-row" className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill={GREEN}><CodeTspan text={DOC} /></text>,
+            <text key="msg-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+              <tspan fill={VIOLET}>msg</tspan><tspan fill="var(--ink-2)"> = </tspan><tspan fill={GREEN}><CodeTspan text={PY_FUNCTIONS_SCENE_X7} /></tspan><tspan fill="var(--ink-2)"> + </tspan><tspan fill={VIOLET}>name</tspan>
+            </text>,
+            [["return ", AMBER], ["msg", VIOLET]],
+          ]}
+        />
       </Fade>
 
-      {/* the docstring line glows */}
-      <motion.rect x={224} y={212} width={392} height={32} rx={8} fill={GREEN}
+      {/* the docstring line glows — re-aligned to the shared panel's
+          row 2 (bar band y 195–215, glow 193–217 centred on it) */}
+      <motion.rect x={224} y={193} width={392} height={24} rx={8} fill={GREEN}
         initial={{ opacity: 0 }} animate={{ opacity: [0, 0.13, 0.13] }} transition={{ delay: 0.9, duration: 1.2, times: [0, 0.4, 1] }} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.4 }}>
-        <Aura x={320} y={228} r={38} color={GREEN} />
+        <Aura x={320} y={206} r={38} color={GREEN} />
       </motion.g>
-      <Fade delay={0.6}>
-        <CodeText x={238} y={228} size={12.5} fill={GREEN}><CodeTspan text={DOC} /></CodeText>
-      </Fade>
-      <Fade delay={0.85}>
-        <CodeText x={238} y={276}>
-          <tspan fill={VIOLET}>msg</tspan><tspan fill="var(--ink-2)"> = </tspan><tspan fill={GREEN}><CodeTspan text={PY_FUNCTIONS_SCENE_X7} /></tspan><tspan fill="var(--ink-2)"> + </tspan><tspan fill={VIOLET}>name</tspan>
-        </CodeText>
-      </Fade>
-      <Fade delay={1.1}>
-        <CodeText x={238} y={312}>
-          <tspan fill={AMBER}>return</tspan><tspan fill={VIOLET}> msg</tspan>
-        </CodeText>
-      </Fade>
 
-      {/* the help() lens slides in along the doc line */}
-      <motion.g initial={{ opacity: 0, x: 700, y: 160 }} animate={{ opacity: [0, 1, 1], x: [700, 560, 460], y: [160, 200, 228] }}
+      {/* the help() lens slides in along the doc line — re-targeted to
+          the shared panel's row 2 (center y 206) */}
+      <motion.g initial={{ opacity: 0, x: 700, y: 160 }} animate={{ opacity: [0, 1, 1], x: [700, 560, 460], y: [160, 195, 206] }}
         transition={{ delay: 1.4, duration: 0.9, times: [0, 0.55, 1], ease: "linear", opacity: { delay: 1.4, duration: 0.25 } }}>
         <circle r={24} fill="none" stroke={GREEN} strokeWidth={2.5} />
         <line x1={-17} y1={17} x2={-31} y2={31} stroke={GREEN} strokeWidth={3} strokeLinecap="round" />

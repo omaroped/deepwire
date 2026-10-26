@@ -6,9 +6,14 @@
    a response departs exactly when its request arrives.
    Named elements: Browser, Resolver, RootServer, TldServer,
    AuthServer, QueryPkt, ResponsePkt, RecordCard.
+
+   Below 640 px the authored phone composition renders instead
+   (dns-scene-mobile, L13 — ORDERS 17:11 phone scenes).
    ============================================================ */
 
 import React from "react";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { MDnsStage, MStepName, MStepChain, MStepRoot, MStepAuth, MStepCache } from "./dns-scene-mobile";
 export { DNS_SCENE_LABELS } from "./dns-labels";
 import { motion } from "framer-motion";
 import { Scene, Device, Wire, Lbl, Chip, Note, Check, Aura, MixedLbl } from "../shared";
@@ -25,6 +30,19 @@ const R_TLD = { x: 790, y: 300 };
 const R_AUTH = { x: 790, y: 460 };
 
 export function DnsScene({ step, labels }: GuidedSceneProps<DNSLabels>) {
+  /* L13 phone composition below 640 px — same steps, desktop truth. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <MDnsStage labels={labels}>
+        {step === 0 ? <MStepName labels={labels} /> : null}
+        {step === 1 ? <MStepChain labels={labels} /> : null}
+        {step === 2 ? <MStepRoot labels={labels} /> : null}
+        {step === 3 ? <MStepAuth labels={labels} /> : null}
+        {step === 4 ? <MStepCache labels={labels} /> : null}
+      </MDnsStage>
+    );
+  }
   return (
     <Scene title={labels.title} dwg="DWG NET-02 · DNS RESOLUTION" accentVar="var(--mod-networking)">
       <Lbl x={480} y={54} size={20} weight={700}>

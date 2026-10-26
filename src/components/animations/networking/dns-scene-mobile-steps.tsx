@@ -1,0 +1,230 @@
+"use client";
+
+/* ============================================================
+   Dns scene — MOBILE step views (L13; ORDERS 17:11 phone scenes
+   lane, w3). See dns-scene-mobile.tsx for the contract. Five
+   authored vertical compositions in the desktop 960×540 viewBox
+   (rendered ≈ 340 px wide at 390, scale ≈ 0.354): every in-SVG
+   label is ≥ 38 u → ≥ 12.7 px rendered at 390 AND ≥ 12.3 px at
+   360 (the P1 row for dns failed in the shrunk-desktop 4.6 px
+   class — this composition replaces the desktop stage below
+   640). The teaching panel is HTML at 12–16 CSS px (MPanel/
+   MHint/MRow from robotics/rb-mobile-stage — the shared, label-
+   agnostic primitives). All prose comes from dns-labels.ts
+   (existing keys only, AR first); mixed Arabic+Latin strings
+   (".com", "example.com") ride MixedLbl — per-string direction
+   + isolate, the Q3.5 contract.
+
+   The desktop's five steps keep their causal truth here:
+   s1 name→address, s2 the resolver's three questions,
+   s3 root refers → TLD, s4 the authoritative answer,
+   s5 the cache payoff (TTL). The steps are read-only (the
+   stepper is app chrome): no interactive targets, so the
+   44 px tap law has no surface — same as the robotics M-steps.
+   ============================================================ */
+
+import { motion } from "framer-motion";
+import { Device, Wire, Lbl, Chip, MixedLbl } from "../shared";
+import { MStage, StageBg, MPanel, MHint, MRow } from "../robotics/rb-mobile-stage";
+import { SCENE_EASE as EASE } from "../motion";
+import type { DNSLabels } from "./dns-labels";
+
+const NET = "var(--mod-networking)";
+const RB = "var(--mod-robotics)";
+const CYAN = "var(--net-cyan)";
+const VIOLET = "var(--net-violet)";
+const AMBER = "var(--net-amber)";
+const GREEN = "var(--net-green)";
+
+/* ---------- Step 1: name → address ---------- */
+
+export function MStepName({ labels: L }: { labels: DNSLabels }) {
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
+      <MStage ariaLabel={L.title}>
+        <StageBg />
+        {/* the name chip and the unknown address */}
+        <Chip x={250} y={130} label="example.com" color={NET} fontSize={38} h={64} w={420} />
+        <Lbl x={480} y={130} size={44} fill="var(--ink-2)">
+          ?
+        </Lbl>
+        <Chip x={730} y={130} label="93.184.216.34" color={NET} fontSize={38} h={64} w={440} />
+        {/* your device ↔ the server it wants to reach */}
+        <Device x={250} y={300} kind="laptop" color={NET} scale={2.2} keyGlyph />
+        <Wire d="M 370 300 C 470 300 540 300 610 300" color="var(--ink-3)" width={2.6} flow flowSpeed={4.5} glowClass="dw-glow-networking" />
+        <Device x={730} y={300} kind="server" color={RB} scale={2.2} />
+        <Lbl x={250} y={406} size={38} weight={700} fill="var(--ink)">
+          {L.browser}
+        </Lbl>
+        <Lbl x={730} y={406} size={38} weight={700} fill="var(--ink)">
+          {L.host}
+        </Lbl>
+      </MStage>
+      <MPanel>
+        <MHint text={L.nameHint} />
+        <MHint text={L.whyText} />
+        <MRow label={L.browser} value="example.com" color={NET} />
+        <MRow label={L.host} value="93.184.216.34" color={RB} />
+      </MPanel>
+    </motion.div>
+  );
+}
+
+/* ---------- Step 2: the resolver's three questions ---------- */
+
+export function MStepChain({ labels: L }: { labels: DNSLabels }) {
+  const qs = [L.q1, L.q2, L.q3];
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
+      <MStage ariaLabel={L.title}>
+        <StageBg />
+        {/* the resolver hub: browser asks, resolver works for you */}
+        <Device x={150} y={116} kind="laptop" color={NET} scale={2.2} keyGlyph />
+        <Wire d="M 270 116 C 350 116 420 116 460 116" color="var(--ink-3)" width={2.6} flow flowSpeed={4} glowClass="dw-glow-networking" />
+        <Device x={570} y={116} kind="server" color={CYAN} scale={2.2} />
+        <Lbl x={150} y={222} size={38} weight={700} fill="var(--ink)">
+          {L.browser}
+        </Lbl>
+        <Lbl x={570} y={222} size={38} weight={700} fill="var(--ink)">
+          {L.resolver}
+        </Lbl>
+        {/* the recursion: the resolver walks the chain for you */}
+        <path d="M 640 58 C 700 26 760 18 834 24" fill="none" stroke={VIOLET} strokeWidth={2.6} strokeDasharray="7 7" />
+        <path d="M 820 16 L 836 24 L 820 34" fill="none" stroke={VIOLET} strokeWidth={2.6} strokeLinecap="round" />
+        <MixedLbl x={480} y={30} size={38} fill={VIOLET} text={L.recursion} />
+        {/* the three questions, one row each */}
+        {qs.map((q, i) => {
+          const y = 300 + i * 80;
+          return (
+            <motion.g
+              key={i}
+              initial={{ opacity: 0, y: -14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 + i * 0.14, ...EASE }}
+            >
+              <rect x={60} y={y} width={840} height={70} rx={14} fill={`color-mix(in srgb, ${CYAN} 8%, var(--card))`} stroke={CYAN} strokeWidth={2.2} />
+              <circle cx={115} cy={y + 35} r={26} fill={`color-mix(in srgb, ${CYAN} 18%, var(--card))`} stroke={CYAN} strokeWidth={2} />
+              <text x={115} y={y + 35} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={CYAN}>
+                {i + 1}
+              </text>
+              <MixedLbl x={545} y={y + 35} size={38} fill="var(--ink)" text={q} />
+            </motion.g>
+          );
+        })}
+      </MStage>
+      <MPanel>
+        <MHint text={L.chainHint} />
+        <MRow label={L.questions} value="1 → 2 → 3" color={CYAN} />
+      </MPanel>
+    </motion.div>
+  );
+}
+
+/* ---------- Step 3: root refers → TLD ---------- */
+
+export function MStepRoot({ labels: L }: { labels: DNSLabels }) {
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
+      <MStage ariaLabel={L.title}>
+        <StageBg />
+        {/* the chain, top → bottom: resolver → root → .com */}
+        <Device x={200} y={100} kind="server" color={CYAN} scale={1.6} />
+        <Lbl x={560} y={100} size={38} weight={700} fill="var(--ink)">
+          {L.resolver}
+        </Lbl>
+        <Wire d="M 200 152 C 200 190 200 214 200 246" color={AMBER} width={2.6} flow flowSpeed={5} glowClass="dw-glow-amber" />
+        <Device x={200} y={300} kind="server" color={AMBER} scale={1.6} />
+        <Lbl x={560} y={300} size={38} weight={700} fill="var(--ink)">
+          {L.root}
+        </Lbl>
+        <Chip x={830} y={300} label=".com ?" color={AMBER} fontSize={38} h={56} w={200} />
+        {/* the referral: root never answers — it points */}
+        <path d="M 200 352 L 200 442" fill="none" stroke={VIOLET} strokeWidth={2.6} strokeDasharray="7 7" />
+        <path d="M 192 428 L 200 444 L 208 428" fill="none" stroke={VIOLET} strokeWidth={2.6} strokeLinecap="round" />
+        <MixedLbl x={560} y={398} size={38} fill={VIOLET} text={L.referral} />
+        <Device x={200} y={490} kind="server" color={VIOLET} scale={1.6} />
+        <MixedLbl x={560} y={490} size={38} weight={700} fill="var(--ink)" text={L.tld} />
+      </MStage>
+      <MPanel>
+        <MHint text={L.rootNoteText} />
+        <MHint text={L.rootHint} />
+      </MPanel>
+    </motion.div>
+  );
+}
+
+/* ---------- Step 4: the authoritative answer ---------- */
+
+export function MStepAuth({ labels: L }: { labels: DNSLabels }) {
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
+      <MStage ariaLabel={L.title}>
+        <StageBg />
+        <Chip x={455} y={52} label="example.com ?" color={GREEN} fontSize={38} h={60} w={420} />
+        {/* the last query, and the server that owns the record */}
+        <Device x={170} y={120} kind="server" color={CYAN} scale={1.8} />
+        <Wire d="M 280 120 C 380 120 480 120 620 120" color={GREEN} width={2.6} flow flowSpeed={3.5} glowClass="dw-glow-green" />
+        <Device x={740} y={120} kind="db" color={GREEN} scale={1.8} />
+        <Lbl x={170} y={222} size={38} weight={700} fill="var(--ink)">
+          {L.resolver}
+        </Lbl>
+        <Lbl x={740} y={222} size={38} weight={700} fill="var(--ink)">
+          {L.auth}
+        </Lbl>
+        {/* the A record card */}
+        <motion.g initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, ...EASE }}>
+          <rect x={60} y={280} width={840} height={120} rx={14} fill="var(--card)" stroke={GREEN} strokeWidth={2.4} />
+          <MixedLbl x={480} y={322} size={38} fill="var(--ink-2)" text={L.recordType} />
+          <MixedLbl x={480} y={368} size={40} weight={600} fill={GREEN} text="example.com → 93.184.216.34" />
+        </motion.g>
+        {/* the answer rides back */}
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.4 }}>
+          <Chip x={470} y={470} label="93.184.216.34" color={CYAN} fontSize={38} h={56} w={360} lift />
+          <path d="M 660 470 L 300 470" stroke={CYAN} strokeWidth={2.6} fill="none" strokeDasharray="7 7" />
+          <path d="M 316 462 L 300 470 L 316 478" fill="none" stroke={CYAN} strokeWidth={2.6} strokeLinecap="round" />
+        </motion.g>
+      </MStage>
+      <MPanel>
+        <MHint text={L.authHint} />
+        <MRow label={L.recordType} value="example.com → 93.184.216.34" color={GREEN} />
+      </MPanel>
+    </motion.div>
+  );
+}
+
+/* ---------- Step 5: the cache payoff ---------- */
+
+export function MStepCache({ labels: L }: { labels: DNSLabels }) {
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
+      <MStage ariaLabel={L.title}>
+        <StageBg />
+        {/* the cache card the resolver keeps */}
+        <motion.g initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.25, ...EASE }} style={{ transformOrigin: "570px 74px" }}>
+          <rect x={260} y={24} width={620} height={100} rx={14} fill="var(--card)" stroke={AMBER} strokeWidth={2.4} />
+          <Lbl x={570} y={62} size={38} fill="var(--ink-2)">
+            {L.cache}
+          </Lbl>
+          <MixedLbl x={570} y={104} size={38} weight={600} fill={AMBER} text="example.com · 93.184.216.34" />
+        </motion.g>
+        <path d="M 640 145 L 640 124" stroke={AMBER} strokeWidth={2.2} strokeDasharray="3 6" />
+        {/* browser ↔ resolver, again — but this time it answers instantly */}
+        <Device x={200} y={200} kind="laptop" color={NET} scale={1.8} keyGlyph />
+        <Wire d="M 310 200 C 400 200 480 200 560 200" color="var(--ink-3)" width={2.6} flow flowSpeed={4} glowClass="dw-glow-networking" />
+        <Device x={640} y={200} kind="server" color={CYAN} scale={1.8} />
+        <Lbl x={200} y={310} size={38} weight={700} fill="var(--ink)">
+          {L.browser}
+        </Lbl>
+        <Lbl x={640} y={310} size={38} weight={700} fill="var(--ink)">
+          {L.resolver}
+        </Lbl>
+        {/* the TTL governs how long the memory holds */}
+        <Chip x={480} y={420} label="TTL 3600s" color={AMBER} fontSize={38} h={60} w={420} />
+      </MStage>
+      <MPanel>
+        <MHint text={L.cacheHint} />
+        <MRow label={L.cache} value="example.com · 93.184.216.34" color={AMBER} />
+      </MPanel>
+    </motion.div>
+  );
+}

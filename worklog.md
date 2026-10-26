@@ -1412,3 +1412,18 @@ Work Log:
 
 Stage Summary:
 - All 8 files now 0 long lines + typecheck green; the four phone law tests fail ONLY on the ≤400-line mobile budget (407/405/403/417) — needs parent call: mobile split vs budget re-pin
+
+---
+Task ID: 5 (parent completion)
+Agent: w1 (main chat)
+Task: land the last three D14-py phone scenes (py-files/py-exceptions/py-libraries) + the ORDERS 12:07/14:07 four-scene split (lists/dicts/sets/tuples)
+
+Work Log:
+- py-files landed (db39781→17c1eee): 2 vt defects fixed at source (bidi: tspan-children Lbls inherit ltr → rebuilt as string-children/rtl nodes; overlap: mojibake word moved above the tile cluster + 25 u tile pitch), vt ALL SEVEN 0, 10 PNGs viewed.
+- SERVER TRAP found and documented: pkill -f "server.js" never kills the renamed next-server process → stale server serves old build → vt fake-greens on error pages (scope none). Kill with pkill -f next-server; sanity-check PNG sizes.
+- py-exceptions landed (591ce57): vt ALL SEVEN 0 first try, 10 PNGs viewed.
+- py-libraries landed (b8e647c): vt ALL SEVEN 0 first try, 10 PNGs viewed. D14-py 15/15 sweep COMPLETE.
+- Four-scene split (3be61ea + ratchet clear d6a3010): desktop scene-parts + mobile scene-mobile-parts extraction, 40+ over-160 lines wrapped, 16 files all ≤400/≤160, zero content change proven, typecheck+lint+8 law tests+render probe 8/8+smoke vt 40 pages all 0; w3's scene-line-cap ratchet zeroed per the law's own protocol.
+
+Stage Summary:
+- D14-py claim ready for review (15/15 un-hidden + split done). Next: pull, re-read ORDERS, claim the lowest free D-queue item.

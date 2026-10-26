@@ -24,6 +24,7 @@ import type { GuidedSceneProps } from "../registry";
 import type { PyExceptionsLabels } from "./py-exceptions-labels";
 import { PY_EXCEPTIONS_SCENE_X1, PY_EXCEPTIONS_SCENE_X2, PY_EXCEPTIONS_SCENE_X3 } from "./py-exceptions-scene-texts";
 import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, win, bez, Pop, Fade, ErrorDot, TypedDot, NetGlyph, LaneBlock, ArrowHead, FlashRect, Ripple, TypeLine } from "./py-exceptions-kit";
+import { PyCodePanel } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -130,24 +131,27 @@ function StepNet({ labels: L, stepT }: { labels: PyExceptionsLabels; stepT: numb
         {L.s2Hint}
       </Lbl>
 
-      {/* the code */}
+      {/* the D15 shared panel — the try/except net code; the authored
+          green catch-flash stays (the caught semantic, painted after
+          the rows exactly as accepted, re-tracked onto the 26 u pitch) */}
       <Fade delay={0.2} y={-8}>
-        <rect x={270} y={136} width={420} height={84} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        <Lbl x={300} y={162} size={13} anchor="start" fill="var(--stage-ink)" data-dw-code="true">
-          <tspan fill={AMBER}>try</tspan>
-          <tspan fill="var(--ink-2)">:</tspan>
-          <tspan fill={CYAN}>  n = int(</tspan>
-          <tspan fill={GREEN}>&quot;&quot;</tspan>
-          <tspan fill={CYAN}>)</tspan>
-        </Lbl>
-        <Lbl x={300} y={196} size={13} anchor="start" fill="var(--stage-ink)" data-dw-code="true">
-          <tspan fill={AMBER}>except</tspan>
-          <tspan fill={VIOLET}> ValueError</tspan>
-          <tspan fill="var(--ink-2)">:</tspan>
-          <tspan fill={CYAN}>  n = 0</tspan>
-        </Lbl>
+        <PyCodePanel x={270} y={151} w={420} size={13.5} lines={[
+          <text key="try-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={AMBER}>try</tspan>
+            <tspan fill="var(--ink-2)">:</tspan>
+            <tspan fill={CYAN}>  n = int(</tspan>
+            <tspan fill={GREEN}>&quot;&quot;</tspan>
+            <tspan fill={CYAN}>)</tspan>
+          </text>,
+          <text key="except-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={AMBER}>except</tspan>
+            <tspan fill={VIOLET}> ValueError</tspan>
+            <tspan fill="var(--ink-2)">:</tspan>
+            <tspan fill={CYAN}>  n = 0</tspan>
+          </text>,
+        ]} />
         {/* the except row flashes green once the catch lands */}
-        <rect x={286} y={182} width={392} height={26} rx={6} fill={GREEN} opacity={0.16 * win(u, 0.62, 0.1)} />
+        <rect x={286} y={178} width={392} height={26} rx={6} fill={GREEN} opacity={0.16 * win(u, 0.62, 0.1)} />
       </Fade>
 
       {/* the arena */}
@@ -315,30 +319,32 @@ function StepRaise({ labels: L }: { labels: PyExceptionsLabels }) {
         {L.s5Hint}
       </Lbl>
 
-      {/* the function code */}
+      {/* the D15 shared panel — the raise function; the authored danger
+          flash stays (the raise semantic, painted after the rows exactly
+          as accepted, re-tracked onto the 26 u pitch); the if/raise rows
+          keep their Python indent in the token text */}
       <Fade delay={0.2} y={-8}>
-        <rect x={230} y={136} width={500} height={120} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-        <Lbl x={260} y={168} size={12.5} anchor="start" fill="var(--stage-ink)" data-dw-code="true">
-          <tspan fill={AMBER}>def</tspan>
-          <tspan fill={CYAN}> set_age</tspan>
-          <tspan fill="var(--ink-2)">(</tspan>
-          <tspan fill={VIOLET}>age</tspan>
-          <tspan fill="var(--ink-2)">):</tspan>
-        </Lbl>
-        <Lbl x={292} y={198} size={12.5} anchor="start" fill="var(--stage-ink)" data-dw-code="true">
-          <tspan fill={AMBER}>if</tspan>
-          <tspan fill={VIOLET}> age</tspan>
-          <tspan fill="var(--ink-2)"> &lt; 0:</tspan>
-        </Lbl>
-        <motion.rect x={310} y={212} width={330} height={32} rx={8} fill={DANGER} initial={{ opacity: 0 }} animate={{ opacity: 0.14 }} transition={{ delay: 1.1, duration: 0.5 }} />
-        <g data-dw-code="true">
-          <Lbl x={324} y={229} size={12.5} anchor="start" fill="var(--stage-ink)">
-            <tspan fill={DANGER}>raise</tspan>
+        <PyCodePanel x={230} y={160} w={500} size={13.5} lines={[
+          <text key="def-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={AMBER}>def</tspan>
+            <tspan fill={CYAN}> set_age</tspan>
+            <tspan fill="var(--ink-2)">(</tspan>
+            <tspan fill={VIOLET}>age</tspan>
+            <tspan fill="var(--ink-2)">):</tspan>
+          </text>,
+          <text key="if-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={AMBER}>    if</tspan>
+            <tspan fill={VIOLET}> age</tspan>
+            <tspan fill="var(--ink-2)"> &lt; 0:</tspan>
+          </text>,
+          <text key="raise-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={DANGER}>        raise</tspan>
             <tspan fill={VIOLET}> ValueError(</tspan>
             <tspan fill={GREEN}>{PY_EXCEPTIONS_SCENE_X1}</tspan>
             <tspan fill={VIOLET}>)</tspan>
-          </Lbl>
-        </g>
+          </text>,
+        ]} />
+        <motion.rect x={310} y={213} width={330} height={26} rx={6} fill={DANGER} initial={{ opacity: 0 }} animate={{ opacity: 0.14 }} transition={{ delay: 1.1, duration: 0.5 }} />
       </Fade>
 
       {/* the broadcast scene */}

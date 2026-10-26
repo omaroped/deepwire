@@ -17,6 +17,8 @@ import { motion } from "framer-motion";
 import { Scene, Device, Wire, Lbl, Chip, Note, Check, Cross } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RouterSwitchLabels } from "./router-switch-labels";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { MRouterSwitchStage, MStepLan, MStepLearn, MStepFlood, MStepGateway, MStepTeam } from "./router-switch-scene-mobile";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -29,6 +31,19 @@ const ACC = "var(--mod-networking)";
 
 export function RouterSwitchScene({ step, labels }: GuidedSceneProps<RouterSwitchLabels>) {
   const L = labels;
+  /* L13 phone composition below 640 px — same steps, same truths. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <MRouterSwitchStage labels={L}>
+        {step === 0 ? <MStepLan labels={L} /> : null}
+        {step === 1 ? <MStepLearn labels={L} /> : null}
+        {step === 2 ? <MStepFlood labels={L} /> : null}
+        {step === 3 ? <MStepGateway labels={L} /> : null}
+        {step === 4 ? <MStepTeam labels={L} /> : null}
+      </MRouterSwitchStage>
+    );
+  }
   return (
     <Scene title={L.title} dwg="DWG NET-10 · ROUTER/SWITCH" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>
@@ -128,18 +143,15 @@ function StepLearn({ labels }: { labels: RouterSwitchLabels }) {
         </Lbl>
         <Lbl x={632} y={210} size={11} anchor="start" fill="var(--ink-2)">
           {labels.tableHeader}
-        
-            </Lbl>
+          </Lbl>
         {MAC_ROWS.map((r, i) => (
           <motion.g key={r.mac} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.55 + i * 0.3, ...EASE }}>
             <rect x={632} y={224 + i * 30} width={256} height={26} rx={7} fill="var(--panel)" />
             <Lbl x={646} y={237 + i * 30} size={12.5} weight={700} anchor="start" fill={r.color}>
               {r.mac}
-            
             </Lbl>
             <Lbl x={790} y={237 + i * 30} size={12} anchor="start" fill="var(--ink-2)">
               {`→ ${r.port}`}
-            
             </Lbl>
           </motion.g>
         ))}
@@ -249,14 +261,12 @@ function StepGateway({ labels }: { labels: RouterSwitchLabels }) {
           <rect x={350} y={402} width={260} height={30} rx={8} fill="var(--panel)" />
           <Lbl x={480} y={417} size={12} anchor="middle" fill="var(--ink-2)">
             {labels.routeRow1}
-          
             </Lbl>
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.3 }}>
           <rect x={350} y={438} width={260} height={30} rx={8} fill={`color-mix(in srgb, ${GREEN} 14%, var(--card))`} stroke={GREEN} strokeWidth={1.6} />
           <Lbl x={480} y={453} size={12} weight={700} anchor="middle" fill={GREEN}>
             {labels.routeRow2}
-          
             </Lbl>
         </motion.g>
       </motion.g>

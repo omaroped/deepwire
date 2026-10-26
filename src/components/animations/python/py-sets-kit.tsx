@@ -56,17 +56,8 @@ export function EmptySlot({ r = 19, color = "var(--ink-3)" }: { r?: number; colo
 }
 
 /* ---------- code furniture (readout rows keep data-dw-code) ---------- */
-export function CodePanel({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
-  return <rect x={x} y={y} width={w} height={h} rx={10} fill="var(--panel)" />;
-}
-
-export function CodeText({ x, y, children, size = 13 }: { x: number; y: number; children: React.ReactNode; size?: number }) {
-  return (
-    <text x={x} y={y} className="svg-lbl" fontSize={size} textAnchor="middle" dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
-      {children}
-    </text>
-  );
-}
+/* (the D15 shared panel lives in ./py-code-panel — the local
+   CodePanel/CodeText copies are retired) */
 
 /* ---------- motion wrappers (the scene owns every timing) ---------- */
 

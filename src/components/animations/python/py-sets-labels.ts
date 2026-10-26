@@ -23,6 +23,7 @@ export interface PySetsLabels {
      S3 dims / S4 race verdicts) — */
   walkIn: string;
   uniqueVerdict: string;
+  varsTitle: string;
   slotGlows: string;
   emptiesQuiet: string;
   safeDelete: string;
@@ -52,6 +53,7 @@ export const PY_SETS_SCENE_LABELS: Record<"ar" | "en", PySetsLabels> = {
     inO1: "in → O(1)",
     walkIn: "العناصر تتجه إلى بوابة المجموعة",
     uniqueVerdict: "ثلاثة عناصر فريدة فقط",
+    varsTitle: "المتغيرات",
     slotGlows: "الخانة الفارغة تتوهج ثم تُملأ",
     emptiesQuiet: "الخانة تفرغ بهدوء",
     safeDelete: "الحذف الآمن لا يغضب",
@@ -79,6 +81,7 @@ export const PY_SETS_SCENE_LABELS: Record<"ar" | "en", PySetsLabels> = {
     inO1: "in → O(1)",
     walkIn: "the elements walk toward the set gate",
     uniqueVerdict: "three unique elements only",
+    varsTitle: "variables",
     slotGlows: "the empty slot glows green, then fills",
     emptiesQuiet: "the slot empties quietly",
     safeDelete: "safe deletion gets angry at no one",

@@ -26,7 +26,8 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Note, Check, Cross, Aura } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { PySetsLabels } from "./py-sets-labels";
-import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, VENN, ValueDot, EmptySlot, CodePanel, CodeText, Pop, Fade, ChipPop, MarkPop, ScanCell } from "./py-sets-kit";
+import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, VENN, ValueDot, EmptySlot, Pop, Fade, ChipPop, MarkPop, ScanCell } from "./py-sets-kit";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
@@ -94,8 +95,13 @@ function StepDissolve({ labels: L }: { labels: PySetsLabels }) {
 
       {/* the settled set — {3, 7, 9} */}
       <Fade delay={3.0} y={8}>
-        <CodePanel x={645} y={424} w={240} h={40} />
-        <CodeText x={765} y={444}>{`my_set = {3, 7, 9}`}</CodeText>
+        {/* the D15 shared panel — the settled binding line */}
+        <PyCodePanel x={645} y={430} w={240} active={0} lines={[[["my_set = {3, 7, 9}", "var(--stage-ink)"]]]} />
+        {/* the §8 variables table — the set is born deduped. Kept in
+            the bottom-left clear zone: the verdict chip stamps at
+            (480, 476) and would land on a table at the panel's foot. */}
+        <PyVarsTable x={60} y={424} w={200} title={L.varsTitle}
+          rows={[{ name: "my_set", value: "{3, 7, 9}" }]} />
       </Fade>
       <MarkPop x={856} y={200} delay={3.2} />
       <ChipPop x={480} y={476} delay={3.4} label={L.uniqueVerdict} color={GREEN} h={28} />
@@ -160,13 +166,18 @@ function StepAddDiscard({ labels: L }: { labels: PySetsLabels }) {
 
       {/* readouts: the len row ticks 4 → 3; membership note; captions */}
       <Fade delay={0.6} y={8}>
-        <CodePanel x={150} y={424} w={230} h={40} />
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ delay: 0, duration: 4.0, times: [0, 0.075, 0.85, 0.9] }}>
-          <CodeText x={265} y={444}>{`len(my_set) = 4`}</CodeText>
-        </motion.g>
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1] }} transition={{ delay: 0, duration: 4.0, times: [0, 0.9, 0.96] }}>
-          <CodeText x={265} y={444}>{`len(my_set) = 3`}</CodeText>
-        </motion.g>
+        {/* the D15 shared panel — the len readout row crossfades
+            4 → 3 as the duplicate dissolves (ReactNode row) */}
+        <PyCodePanel x={150} y={430} w={230} lines={[
+          <g key="len-row">
+            <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ delay: 0, duration: 4.0, times: [0, 0.075, 0.85, 0.9] }}>
+              <text className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">{`len(my_set) = 4`}</text>
+            </motion.g>
+            <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1] }} transition={{ delay: 0, duration: 4.0, times: [0, 0.9, 0.96] }}>
+              <text className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">{`len(my_set) = 3`}</text>
+            </motion.g>
+          </g>,
+        ]} />
       </Fade>
       <Fade delay={0.45} y={-6}>
         <Note x={630} y={150} w={270} title={L.memberChip} lines={["5 in my_set → True", "7 in my_set → False"]} color={ACC} />
@@ -231,13 +242,10 @@ function StepUnion({ labels: L }: { labels: PySetsLabels }) {
 
       {/* the union readout */}
       <Fade delay={3.3} y={8}>
-        <CodePanel x={300} y={440} w={380} h={42} />
-        <CodeText x={490} y={461}>
-          <tspan fill={CYAN}>s1</tspan>
-          <tspan fill={AMBER}> | </tspan>
-          <tspan fill={VIOLET}>s2</tspan>
-          <tspan fill="var(--ink-2)">{` = {1, 2, 3, 4, 5}`}</tspan>
-        </CodeText>
+        {/* the D15 shared panel — the union row runs */}
+        <PyCodePanel x={300} y={447} w={380} active={0} lines={[
+          [["s1", CYAN], [" | ", AMBER], ["s2", VIOLET], [" = {1, 2, 3, 4, 5}", "var(--ink-2)"]],
+        ]} />
       </Fade>
       <MarkPop x={706} y={461} delay={3.5} size={18} />
     </motion.g>
@@ -301,13 +309,10 @@ function StepIntersection({ labels: L }: { labels: PySetsLabels }) {
 
       {/* the intersection readout */}
       <Fade delay={2.6} y={8}>
-        <CodePanel x={300} y={440} w={380} h={42} />
-        <CodeText x={490} y={461}>
-          <tspan fill={CYAN}>s1</tspan>
-          <tspan fill={AMBER}> &amp; </tspan>
-          <tspan fill={VIOLET}>s2</tspan>
-          <tspan fill="var(--ink-2)">{` = {3}`}</tspan>
-        </CodeText>
+        {/* the D15 shared panel — the intersection row runs */}
+        <PyCodePanel x={300} y={447} w={380} active={0} lines={[
+          [["s1", CYAN], [" & ", AMBER], ["s2", VIOLET], [" = {3}", "var(--ink-2)"]],
+        ]} />
       </Fade>
       <MarkPop x={706} y={461} delay={2.8} size={18} />
     </motion.g>

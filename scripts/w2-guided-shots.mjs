@@ -26,7 +26,7 @@ for (const lang of ["ar", "en"]) {
     await page.waitForTimeout(2200);
     await page.locator(".terms-accept").click({ timeout: 4000 }).catch(() => {});
     await page.waitForTimeout(300);
-    await page.waitForTimeout(1600);
+    await page.waitForTimeout(3600);
     const f = resolve(OUT, `w2-guided-${concept}-${lang}-s${s}-${vp}.png`);
     await page.screenshot({ path: f, fullPage: true });
     console.log(`shot ${concept} ${lang} s${s}`);

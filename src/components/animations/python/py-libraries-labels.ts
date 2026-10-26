@@ -5,6 +5,7 @@
    ============================================================ */
 
 export interface PyLibrariesLabels {
+  varsTitle: string;
   title: string;
   s1Hint: string;
   s2Hint: string;
@@ -59,6 +60,7 @@ export const PY_LIBRARIES_SCENE_LABELS: Record<"ar" | "en", PyLibrariesLabels> =
     communityTag: "مجتمع بايثون",
     starsNote: "مئات آلاف المكتبات تنتظر على PyPI",
     verdict: "المجتمع يقف خلفك",
+    varsTitle: "المتغيرات",
   },
   en: {
     title: "Libraries in Python",
@@ -86,5 +88,6 @@ export const PY_LIBRARIES_SCENE_LABELS: Record<"ar" | "en", PyLibrariesLabels> =
     communityTag: "the Python community",
     starsNote: "hundreds of thousands of libraries wait on PyPI",
     verdict: "the community stands behind you",
+    varsTitle: "variables",
   },
 };

@@ -25,7 +25,8 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Check, Aura } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { PyLibrariesLabels } from "./py-libraries-labels";
-import { CodeRow, Dot, DrawPath, FooterChip, Stamp, CrateGlyph, CoderGlyph, StarGlyph, clamp01, routeAt } from "./py-libraries-kit";
+import { Dot, DrawPath, FooterChip, Stamp, CrateGlyph, CoderGlyph, StarGlyph, clamp01, routeAt } from "./py-libraries-kit";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
@@ -141,19 +142,25 @@ function StepStdlib({ labels: L }: { labels: PyLibrariesLabels }) {
       {/* the program card — import lands, then the result stamps */}
       <rect x={330} y={312} width={300} height={130} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={2} />
       <Lbl x={350} y={336} size={12.5} weight={700} anchor="start" fill={VIOLET}>{L.progCard}</Lbl>
+      {/* the D15 shared panel — two rows: the import lands, the print
+          runs and produces the stamped 4.0 (bar on the print row) */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.0, duration: 0.25 }}>
-        <CodeRow x={350} y={364} parts={[["import ", AMBER], ["math", ACC]]} />
+        <PyCodePanel x={330} y={346} w={300} active={1} size={13.5} lines={[
+          [["import ", AMBER], ["math", ACC]],
+          [["print(math.sqrt(", CYAN], ["16", AMBER], ["))", CYAN]],
+        ]} />
       </motion.g>
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2, duration: 0.25 }}>
-        <CodeRow x={350} y={396} parts={[["print(math.sqrt(", CYAN], ["16", AMBER], ["))", CYAN]]} />
-      </motion.g>
-      <Stamp x={572} y={396} delay={2.5}>
+      <Stamp x={572} y={386} delay={2.5}>
         <Lbl x={572} y={396} size={16} weight={800} anchor="middle" fill={GREEN}>4.0</Lbl>
       </Stamp>
       <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 2.8, duration: 0.3, ...EASE }} style={{ transformOrigin: "600px 336px" }}>
         <Check x={600} y={336} size={16} color={GREEN} />
       </motion.g>
+      {/* the §8 variables table — import math binds the name to the
+          module (the value is the binding's type, code-order LTR) */}
+      <PyVarsTable x={660} y={346} w={200} title={L.varsTitle}
+        rows={[{ name: "math", value: "module", fresh: true }]} />
 
       <FooterChip x={480} y={478} label={L.batteries} color={ACC} delay={3.1} fontSize={12.5} />
     </motion.g>

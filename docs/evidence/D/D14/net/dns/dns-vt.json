@@ -1,0 +1,41 @@
+{
+  "checked": 20,
+  "concepts": [
+    "dns"
+  ],
+  "vps": [
+    390,
+    360
+  ],
+  "langs": [
+    "ar",
+    "en"
+  ],
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "mode": "guided",
+  "checks": [
+    "clip",
+    "overlap",
+    "occlusion",
+    "chrome",
+    "textsize",
+    "bidi"
+  ],
+  "totals": {
+    "clip": 0,
+    "overlap": 0,
+    "occlusion": 0,
+    "chrome": 0,
+    "textsize": 0,
+    "bidi": 0,
+    "stageclip": 0,
+    "codeorder": 0
+  },
+  "findings": []
+}

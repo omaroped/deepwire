@@ -18,6 +18,8 @@ import { motion } from "framer-motion";
 import { Scene, Device, Wire, Lbl, Chip, Note, Check, Cross } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { PacketsLabels } from "./packets-labels";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { MPacketsStage, MStepDissolve, MStepAnatomy, MStepPaths, MStepReorder, MStepLoss } from "./packets-scene-mobile";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -28,10 +30,7 @@ const VIOLET = "var(--net-violet)";
 const ACC = "var(--mod-networking)";
 
 /* ---------- exact Liang–Barsky clip of a segment to a rect ---------- */
-function clipToRect(
-  x1: number, y1: number, x2: number, y2: number,
-  rx: number, ry: number, rw: number, rh: number
-): [number, number, number, number] | null {
+function clipToRect(x1: number, y1: number, x2: number, y2: number, rx: number, ry: number, rw: number, rh: number): [number, number, number, number] | null {
   let t0 = 0;
   let t1 = 1;
   const dx = x2 - x1;
@@ -73,6 +72,19 @@ const SCATTER: Array<[number, number, number]> = [
 
 export function PacketsScene({ step, labels }: GuidedSceneProps<PacketsLabels>) {
   const L = labels;
+  /* L13 phone composition below 640 px — same steps, same truths. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <MPacketsStage labels={L}>
+        {step === 0 ? <MStepDissolve labels={L} /> : null}
+        {step === 1 ? <MStepAnatomy labels={L} /> : null}
+        {step === 2 ? <MStepPaths labels={L} /> : null}
+        {step === 3 ? <MStepReorder labels={L} /> : null}
+        {step === 4 ? <MStepLoss labels={L} /> : null}
+      </MPacketsStage>
+    );
+  }
   return (
     <Scene title={L.title} dwg="DWG NET-05 · PACKETS" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>
@@ -102,20 +114,8 @@ function TileFragment({ i, j, color = ACC }: { i: number; j: number; color?: str
   );
 }
 
-function PacketGlyph({
-  x,
-  y,
-  seq,
-  showSeq,
-  color = CYAN,
-  w = 34,
-}: {
-  x: number;
-  y: number;
-  seq?: number;
-  showSeq?: boolean;
-  color?: string;
-  w?: number;
+function PacketGlyph({ x, y, seq, showSeq, color = CYAN, w = 34 }: {
+  x: number; y: number; seq?: number; showSeq?: boolean; color?: string; w?: number;
 }) {
   const h = 26;
   /* Step 8 — every packet glyph glows in its own accent while it
@@ -132,8 +132,7 @@ function PacketGlyph({
       {showSeq && seq !== undefined ? (
         <Lbl x={x + w / 2} y={y + h / 2 + 5} size={12} weight={700} anchor="middle" baseline="alphabetic" fill="var(--ink-2)">
           {`#${seq}`}
-        
-            </Lbl>
+        </Lbl>
       ) : null}
     </g>
   );
@@ -200,11 +199,9 @@ function StepAnatomy({ labels }: { labels: PacketsLabels }) {
             <rect x={314} y={f.y - 17} width={182} height={34} rx={6} fill="var(--panel)" />
             <Lbl x={324} y={f.y - 6} size={12} anchor="start" fill="var(--ink-2)">
               {f.label}
-            
             </Lbl>
             <Lbl x={324} y={f.y + 9} size={11.5} anchor="start" fill="var(--ink-2)">
               {f.value}
-            
             </Lbl>
           </g>
         ))}

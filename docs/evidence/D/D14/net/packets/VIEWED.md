@@ -1,0 +1,48 @@
+# VIEWED — packets phone scene (L13, claim D14-net-phone-packets)
+
+Every frame opened and read at full size; each frame's tightest label is
+proven by its zoom crop (ORDERS 15:07 item 3). 10 full-viewport 390×844
+PNGs (5 steps × AR/EN) + 10 crops. MD5SUMS.txt covers all 20.
+
+- s1 AR/EN — clean at the SETTLED state: the shot waits past the 1.6 s
+  A→B fade, so the frame shows the packet SWARM (the beat's end state);
+  the assembled 5×3 tile picture with its exact Liang–Barsky diagonal
+  clips is pinned by the law (grid constants + clipToRect in the steps
+  module) and plays live on load. Crops: `*-s1-zoom-tile-grid.png`
+  (the swarm — packets at ≥ 38 u-scale glyphs, no overlap).
+- s2 AR/EN — clean AFTER one fix caught in the first AR shot: the header
+  card clipped its third row (المصدر/الوجهة/التسلسل + values) — both
+  cards grown 330 → 360 u tall. Real addresses 192.168.1.10 →
+  93.184.216.34, #7, label-above-value. Crops:
+  `*-s2-zoom-header-card.png`.
+- s3 AR/EN — clean. «الموجهة تقرأ العنوان وتمرر فورًا» / "the router
+  reads the header and forwards instantly", three real polylines through
+  the cloud, routers at the waypoints, the three packets parked by the
+  server. Crops: `*-s3-zoom-router-cloud.png`.
+- s4 AR/EN — clean at the settled state (the arrival queue has emptied
+  into the slots by t = 3.25 of 3.4 — the arrival ORDER #4,#1,#3,#5,#2
+  is law-pinned in the source and plays live). Slots #1..#5 shelved in
+  order with numerals, «رقم التسلسل» / "sequence number" caption. Crops:
+  `*-s4-zoom-queue-slots.png`.
+- s5 AR/EN — clean AFTER two fixes: (1) the timeout card grew
+  (480..950) so the 25-char EN "… timeout … no packet #3" stays inside;
+  (2) w4's overlap gate caught the retransmit chip intruding the timeout
+  text (58.5×471 u model) — the chip moved left (250,452, w 380),
+  x-disjoint of the card; (3) the replacement chip rose to y 508 — it
+  poked the stage's bottom edge at 520. Strip #1 #2 #4 #5 #6 + dashed
+  #3 slot, loss cross, timer arc, replacement #3 lands with the check.
+  Crops: `*-s5-zoom-loss-timeout.png`.
+
+Phone omissions vs the desktop composition (documented, not drift): the
+s2 magnifier lens ring (the two cards shown directly) and the s1 Note
+card (MHint).
+
+Laws: tests/ci/packets-scene.test.mjs (wired into test:ci same-commit,
+after packets-loop): wiring, ≥38 u floor (24 sites), dissolve truth
+(grid + exact clipping + 15 packets), real header fields, three
+polylines, the arrival law [4,1,3,5,2], loss→timeout→retransmit→
+completion chain, authored-geometry disjointness (column labels↔packet
+row, numerals↔caption, check↔strip, timeout text inside its card),
+determinism, barrel, 467-line baseline (desktop 461 — shrink-only kept),
+steps lines ≤160. w4's overlap gate: 12 texts × 4 boxes, 0 overlaps
+AR+EN at the default floor.

@@ -31,7 +31,8 @@ import { Device, Lbl, Wire } from "../shared";
 import { SCENE_EASE as EASE } from "../motion";
 import type { NatLabels } from "./nat-labels";
 import {
-  M_GATE, M_GATE_BOX, M_HOUSE, M_ISP, M_LAN_XS, M_LAN_Y,
+  M_GATE, M_GATE_BOX, M_HOUSE, M_ISP, M_ISP_LBL_Y, M_LAN_XS, M_LAN_Y,
+  M_CLOUD_TOP,
 } from "./nat-table";
 import { ACC, CYAN, FLOW_COLORS, GREEN, VIOLET } from "./nat-scene-steps";
 
@@ -123,14 +124,14 @@ export function MStack({ labels: L }: { labels: NatLabels }) {
 
       {/* the vertical trunk: house → gateway → ISP (the ONE wire out) */}
       <Wire d={`M ${M_GATE.x} ${M_HOUSE.y + M_HOUSE.h} L ${M_GATE.x} ${M_GATE_BOX.y}`} color="var(--ink-3)" width={2} />
-      <Wire d={`M ${M_GATE.x} ${M_GATE_BOX.y + M_GATE_BOX.h} L ${M_GATE.x} ${M_ISP.y - 26}`} color="var(--ink-3)" width={2} flow flowSpeed={4} glowClass="dw-glow-networking" />
+      <Wire d={`M ${M_GATE.x} ${M_GATE_BOX.y + M_GATE_BOX.h} L ${M_GATE.x} ${M_CLOUD_TOP}`} color="var(--ink-3)" width={2} flow flowSpeed={4} glowClass="dw-glow-networking" />
 
       {/* the gateway machine + the ISP cloud (label beside the wire) */}
       <rect x={M_GATE_BOX.x} y={M_GATE_BOX.y} width={M_GATE_BOX.w} height={M_GATE_BOX.h} rx={12}
         fill="var(--accent-tint)" stroke={ACC} strokeWidth={2} />
       <Device x={M_GATE.x} y={M_GATE.y} kind="router" color={ACC} scale={1.15} />
       <Device x={M_ISP.x} y={M_ISP.y} kind="cloud" color="var(--ink-2)" scale={1.1} />
-      <Lbl x={M_ISP.x + 62} y={M_ISP.y + 2} size={14.5} weight={700} fill="var(--ink-2)">{L.isp}</Lbl>
+      <Lbl x={M_ISP.x} y={M_ISP_LBL_Y} size={14.5} weight={700} fill="var(--ink-2)">{L.isp}</Lbl>
     </g>
   );
 }

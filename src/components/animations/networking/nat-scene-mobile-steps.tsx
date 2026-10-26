@@ -19,8 +19,8 @@ import { Check, Chip, Cross, Lbl } from "../shared";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import type { NatLabels } from "./nat-labels";
 import {
-  M_CAPTION_Y, M_COLHEAD_Y, M_GATE, M_GATE_BOX, M_ISP, M_LAN_XS,
-  M_LAN_Y, M_PACKET_X, M_PACKET_Y, M_ROW_RECTS,
+  M_CAPTION_Y, M_COLHEAD_Y, M_GATE, M_GATE_BOX, M_LAN_XS,
+  M_LAN_Y, M_PACKET_X, M_PACKET_Y, M_PACKET_Y1, M_PUB_CHIP_Y, M_ROW_RECTS,
   M_TABLE_TITLE_Y, STRAY_PORT, boxAttrs, clamp01, flowAt, flowPhase,
   headerLines, rowFor, FLOW_KEYS, PUB_IP,
 } from "./nat-table";
@@ -44,7 +44,7 @@ export function MStepOne({ labels: L }: { labels: NatLabels }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MHint text={L.oneOnlyHint} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.4 }}>
-        <Chip x={M_PACKET_X} y={352} label={PUB_IP} color={ACC} fontSize={14.5} h={26} glow />
+        <Chip x={M_PACKET_X} y={M_PUB_CHIP_Y} label={PUB_IP} color={ACC} fontSize={14.5} h={26} glow />
       </motion.g>
       <MCard>
         <Lbl x={195} y={M_TABLE_TITLE_Y} size={14.5} weight={700} fill="var(--ink-2)">{L.publicCard}</Lbl>
@@ -64,7 +64,7 @@ export function MStepInside({ labels: L }: { labels: NatLabels }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MHint text={L.insideHint} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.4 }}>
-        <Chip x={M_PACKET_X} y={352} label={PUB_IP} color={ACC} fontSize={14.5} h={26} glow />
+        <Chip x={M_PACKET_X} y={M_PUB_CHIP_Y} label={PUB_IP} color={ACC} fontSize={14.5} h={26} glow />
       </motion.g>
       <MCard>
         {mWrapLines(L.gatewaySpeaks).slice(0, 2).map((ln, i) => (
@@ -172,7 +172,7 @@ export function MStepReturn({ labels: L, stepT }: { labels: NatLabels; stepT: nu
   const branchOp = clamp01((p - 0.5) / 0.2);
   const done = clamp01((p - 0.85) / 0.15);
   const devX = M_LAN_XS[active];
-  const ry = M_ISP.y - 26 - trunkF * (M_ISP.y - 26 - M_GATE.y);
+  const ry = M_PACKET_Y1 - trunkF * (M_PACKET_Y1 - M_GATE.y);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MHint text={L.returnHint} />
@@ -231,7 +231,7 @@ export function MStepWalls({ labels: L }: { labels: NatLabels }) {
 
       {/* the stray packet knocks from the ISP side */}
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <Chip x={M_PACKET_X} y={352} label={`:${STRAY_PORT}`} color="var(--danger)" fontSize={14.5} h={26} />
+        <Chip x={M_PACKET_X} y={M_PUB_CHIP_Y} label={`:${STRAY_PORT}`} color="var(--danger)" fontSize={14.5} h={26} />
         <path d={`M ${M_PACKET_X - 4} 340 L ${M_PACKET_X - 4} 334`} stroke="var(--danger)" strokeWidth={2.2} strokeLinecap="round" />
         <path d={`M ${M_PACKET_X - 9} 339 L ${M_PACKET_X - 4} 333 L ${M_PACKET_X + 1} 339`} fill="none" stroke="var(--danger)" strokeWidth={2.2} strokeLinecap="round" />
       </motion.g>
@@ -239,7 +239,7 @@ export function MStepWalls({ labels: L }: { labels: NatLabels }) {
       {/* bounce + reject at the box corner */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.35 }}>
         <Cross x={M_GATE_BOX.x + M_GATE_BOX.w - 6} y={M_GATE_BOX.y + 6} size={16} color="var(--danger)" />
-        <Lbl x={250} y={415} size={14.5} weight={700} anchor="start" fill="var(--danger)">{L.bounced}</Lbl>
+        <Lbl x={306} y={415} size={14.5} weight={700} anchor="middle" fill="var(--danger)">{L.bounced}</Lbl>
       </motion.g>
 
       <MCard>

@@ -56,6 +56,7 @@ import {
   M_SCALE, M_SCALE_360, M_FONT_FLOOR, M_GATE, M_GATE_BOX, M_ISP, M_PACKET_X, M_PACKET_Y,
   M_PACKET_Y0, M_PACKET_Y1, M_TABLE_BOX, M_TABLE_TITLE_Y, M_COLHEAD_Y,
   M_ROW_RECTS, M_CAPTION_Y, M_CARD_INNER,
+  M_CLOUD_TOP, M_CLOUD_BOTTOM, M_CLOUD_RIGHT, M_PUB_CHIP_Y, M_ISP_LBL_Y,
 } from "../../src/components/animations/networking/nat-table.ts";
 import {
   ROW_INSIDE, ROW_OUTSIDE, NAT_ROW, HDR_BEFORE, HDR_AFTER,
@@ -339,16 +340,72 @@ const mCharW = (ch) => {
 };
 const headW = (s) => [...s].reduce((a, ch) => a + mCharW(ch), 0) * 14.5;
 
-/* the s5 bounce label lives in the free zone below the gateway box:
-   right of the trunk wire (x 195) and the gateway box (143..247),
-   below the stray chip (y ~339-365), above the card (y 446) — the
-   15:xx-position variant crossed the box, the wire AND the chip. */
+/* the s5 bounce label lives in the free zone right of the ISP cloud,
+   CENTRE-anchored (dir-agnostic): AR «ارتدّت عند البوابة» models ~135 u
+   wide and rtl would flip a "start" anchor, so middle at x 306 is the
+   ONE placement that clears the cloud's right flank (≥ +3 u) AND the
+   stage edge (≤ 374) in BOTH languages — at x 250 the label's left
+   half rode the cloud glyph (ORDERS 12:07). */
 {
   const m5 = readFileSync(join(HERE, "../../src/components/animations/networking/nat-scene-mobile-steps.tsx"), "utf8");
-  const m = /<Lbl x=\{250\} y=\{415\} size=\{14\.5\} weight=\{700\} anchor="start" fill="var\(--danger\)">\{L\.bounced\}<\/Lbl>/.test(m5);
-  law("the s5 bounce label sits at x 250 / y 415 (clear of box, wire, chip, card)", m);
-  const bounceW = [...NAT_SCENE_LABELS.ar.bounced].reduce((a, ch) => a + mCharW(ch), 0) * 14.5;
-  law(`the AR bounce label fits the stage edge (${(250 + bounceW).toFixed(0)} ≤ 390)`, 250 + bounceW <= 390);
+  const m = /<Lbl x=\{306\} y=\{415\} size=\{14\.5\} weight=\{700\} anchor="middle" fill="var\(--danger\)">\{L\.bounced\}<\/Lbl>/.test(m5);
+  law("the s5 bounce label sits centred at x 306 / y 415 (clear of cloud, box, wire, chip, card)", m);
+  const arW = [...NAT_SCENE_LABELS.ar.bounced].reduce((a, ch) => a + mCharW(ch), 0) * 14.5;
+  const enW = [...NAT_SCENE_LABELS.en.bounced].reduce((a, ch) => a + mCharW(ch), 0) * 14.5;
+  law(`the AR bounce label clears the cloud AND the edge (${(306 - arW / 2).toFixed(1)} ≥ ${M_CLOUD_RIGHT + 3}, right ${(306 + arW / 2).toFixed(1)} ≤ 374)`,
+    306 - arW / 2 >= M_CLOUD_RIGHT + 3 && 306 + arW / 2 <= 374);
+  law(`the EN bounce label fits the stage edge (${(306 - enW / 2).toFixed(1)}..${(306 + enW / 2).toFixed(1)} ⊆ 374)`,
+    306 - enW / 2 >= 0 && 306 + enW / 2 <= 374);
+}
+
+/* --- F10. ORDERS 12:07 (the nat s1/s2 reject items): the public-address
+   chip zone must clear the lane furniture, and the ISP label must clear
+   the cloud glyph. The cloud glyph envelope at scale 1.1 comes from the
+   devices.tsx path (apex −32.7 path-u → −36 rendered, bottom +10 → +11,
+   right +27.6 → +31); the constants export it so scene and law share
+   ONE model. --- */
+{
+  lawEq("M_CLOUD_TOP == the cloud apex at scale 1.1 (M_ISP.y − 36)", M_CLOUD_TOP, M_ISP.y - 36);
+  lawEq("M_CLOUD_BOTTOM == the cloud's flat base (M_ISP.y + 11)", M_CLOUD_BOTTOM, M_ISP.y + 11);
+  lawEq("M_CLOUD_RIGHT == the cloud's right bulge (M_ISP.x + 31)", M_CLOUD_RIGHT, M_ISP.x + 31);
+
+  /* the static public-address chip (s1/s2 tag, the s5 stray knock —
+     the SAME slot the s3/s4 packet rests on): pill h 26 centred at
+     M_PUB_CHIP_Y on the lane. Its pill box must hold 3 u clear of the
+     gateway box above it (box bottom 330) and of the cloud below it
+     (the rejected layout had the cloud apex poking the pill's bottom
+     edge and the wire stubs reading through the IP text). */
+  const pillTop = M_PUB_CHIP_Y - 13;
+  const pillBot = M_PUB_CHIP_Y + 13;
+  law(`the static pub-IP pill clears the gateway box (top ${pillTop} ≥ box bottom ${M_GATE_BOX.y + M_GATE_BOX.h} + 3)`,
+    pillTop >= M_GATE_BOX.y + M_GATE_BOX.h + 3);
+  law(`the static pub-IP pill clears the cloud apex (bottom ${pillBot} ≤ cloud top ${M_CLOUD_TOP} − 3)`,
+    pillBot <= M_CLOUD_TOP - 3);
+  law(`the flying packet's rest chip clears the cloud too (M_PACKET_Y1 + 13 = ${M_PACKET_Y1 + 13} ≤ ${M_CLOUD_TOP - 3})`,
+    M_PACKET_Y1 + 13 <= M_CLOUD_TOP - 3);
+  law("the packet's rest IS the static tag slot (one public-address place on the lane)",
+    M_PACKET_Y1 === M_PUB_CHIP_Y);
+
+  /* the ISP label lives BELOW the cloud (the beside-the-cloud spot put
+     its left ink on the glyph's right bulge): ink box (baseline −11..
+     +4 at 14.5 u) holds 3 u off the cloud's base and 3 u off the card. */
+  law(`the ISP label clears the cloud base (ink top ${M_ISP_LBL_Y - 11} ≥ ${M_CLOUD_BOTTOM + 3})`,
+    M_ISP_LBL_Y - 11 >= M_CLOUD_BOTTOM + 3);
+  law(`the ISP label clears the table card (ink bottom ${M_ISP_LBL_Y + 4} ≤ card top ${M_TABLE_BOX.y} − 3)`,
+    M_ISP_LBL_Y + 4 <= M_TABLE_BOX.y - 3);
+
+  /* source greps: the geometry moved with the constants — no stale
+     hardcodes may keep the rejected layout alive */
+  const mob = readFileSync(join(HERE, "../../src/components/animations/networking/nat-scene-mobile.tsx"), "utf8");
+  const stp = readFileSync(join(HERE, "../../src/components/animations/networking/nat-scene-mobile-steps.tsx"), "utf8");
+  law("the trunk wire ends AT the cloud apex (M_CLOUD_TOP) — no stale −26 lane end",
+    mob.includes("${M_CLOUD_TOP}`") && !mob.includes("M_ISP.y - 26"));
+  law("the ISP label is anchored to the constants (x M_ISP.x, y M_ISP_LBL_Y) — the beside-the-cloud offset is gone",
+    mob.includes("x={M_ISP.x} y={M_ISP_LBL_Y}") && !mob.includes("M_ISP.x + 62"));
+  law("the reply chip rides the exported lane end (M_PACKET_Y1) — no stale M_ISP.y − 26 in the steps",
+    stp.includes("M_PACKET_Y1 - trunkF") && !stp.includes("M_ISP.y - 26"));
+  law("the three static chips use the ONE exported slot (M_PUB_CHIP_Y) — no stale y={352}",
+    (stp.match(/y=\{M_PUB_CHIP_Y\}/g) || []).length === 3 && !stp.includes("y={352}"));
 }
 
 for (const lang of ["ar", "en"]) {

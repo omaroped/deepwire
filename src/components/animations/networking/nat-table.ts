@@ -231,12 +231,34 @@ export const M_LAN_Y = 172;
 export const M_HOUSE = { x: 30, y: 116, w: 330, h: 136 } as const;
 export const M_GATE = { x: 195, y: 300 } as const; /* the router centre */
 export const M_GATE_BOX: LaneBox = { x: 143, y: 270, w: 104, h: 60 };
-export const M_ISP = { x: 195, y: 396 } as const; /* the cloud centre */
-/** the packet's vertical lane: house bottom → ISP top, the chip
- *  flips priv→pub exactly at the gateway box centre (y 300) */
+export const M_ISP = { x: 195, y: 408 } as const; /* the cloud centre — ORDERS 12:07: moved DOWN 12 u so the glyph's apex (y 372) clears the pub-IP chip slot above it (was 396: the apex poked the pill's bottom edge) */
+
+/* the cloud glyph's rendered envelope at scale 1.1 — from the
+   devices.tsx cloud path measured in path units: apex −32.7 → −36,
+   flat base +10 → +11, right bulge +27.6 → +31. ONE model for scene
+   and law (the F10 laws recompute these exact numbers). */
+export const M_CLOUD_TOP = M_ISP.y - 36; /* 372 */
+export const M_CLOUD_BOTTOM = M_ISP.y + 11; /* 419 */
+export const M_CLOUD_RIGHT = M_ISP.x + 31; /* 226 */
+
+/** the ONE static public-address chip slot on the lane: the s1/s2
+ *  tag, the s5 stray knock, AND the s3/s4 packet's rest (one place,
+ *  the teaching point). Pill h 26 centred here: top 339 clears the
+ *  gateway box bottom (330) by 9 u, bottom 365 clears the cloud apex
+ *  (372) by 7 u — the rejected layout had the cloud poking it. */
+export const M_PUB_CHIP_Y = 352;
+/** the ISP label baseline — BELOW the cloud (ORDERS 12:07: the
+ *  beside-the-cloud spot at x +62 put the label's left ink ON the
+ *  glyph's right bulge). Ink top 425 clears the base (419) by 6 u,
+ *  ink bottom 440 clears the card (446) by 6 u. */
+export const M_ISP_LBL_Y = M_ISP.y + 28; /* 436 */
+
+/** the packet's vertical lane: house bottom → the public-address
+ *  slot at the cloud's edge, the chip flips priv→pub exactly at the
+ *  gateway box centre (y 300) */
 export const M_PACKET_X = 195;
 export const M_PACKET_Y0 = M_HOUSE.y + M_HOUSE.h; /* 252 */
-export const M_PACKET_Y1 = M_ISP.y - 26; /* 370, the cloud's top edge */
+export const M_PACKET_Y1 = M_PUB_CHIP_Y; /* 352 — the packet rests ON the tag slot, 7 u above the cloud apex (was M_ISP.y − 26 = ON the old apex) */
 /** piecewise so the phase midpoint (f = 0.5) sits EXACTLY on the
  *  gateway box centre (y 300) — the token flips priv→pub as the
  *  chip crosses the machine (the desktop packetX law, vertical) */

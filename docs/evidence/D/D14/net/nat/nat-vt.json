@@ -21,7 +21,12 @@
   "mode": "guided",
   "checks": [
     "clip",
-    "overlap"
+    "overlap",
+    "occlusion",
+    "chrome",
+    "textsize",
+    "bidi",
+    "stageclip"
   ],
   "totals": {
     "clip": 0,

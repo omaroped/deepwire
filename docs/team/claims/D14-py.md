@@ -1,4 +1,4 @@
-task: D14-py   owner: w1   claimed: 2026-10-25T06:37Z (assigned by Director)   heartbeat: 2026-10-26T04:04Z
+task: D14-py   owner: w1   claimed: 2026-10-25T06:37Z (assigned by Director)   heartbeat: 2026-10-26T04:20Z
 files: src/components/animations/ambient/python/py-*-loop*  tests/ci/py-*-loop*.test.mjs  src/lib/python/*  docs/evidence/D/D14/py/  scripts/d14-py-strip.mjs  scripts/gen-concept-manifest.ts (D14 extractor fix)  tests/audit/concept-manifest.json (regenerated)  tests/ci/concept-of-path.test.mjs (anchor 8246, documented)  package.json (test:ci wiring)  — PHONE-SCENE LANE ADDS: src/components/animations/python/py-*-scene-mobile.tsx  py-*-scene.tsx (narrow branch)  tests/ci/py-*-scene-phone.test.mjs  docs/evidence/D/D14/py-phone/  courses/python/concepts/*/meta.yaml (phoneHidden flips)
 status: in_progress   # loops 15/15 DONE + accepted (ORDERS 18:18/18:26); the lane continues per 17:11/17:13: the Python PHONE SCENES
 read-up-to: ORDERS 22:43 (re-read on the 16-a/b wake) (2026-10-26T23:48Z wake: pulled --rebase, ORDERS newest-first re-read, w2 D15 msg read — narrow branches safe)

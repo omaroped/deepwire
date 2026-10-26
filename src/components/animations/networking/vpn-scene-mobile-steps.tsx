@@ -241,13 +241,13 @@ export function MStepUnwrap({ labels: L }: { labels: VpnLabels }) {
         {/* the original forwarded inside at its first address */}
         <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.15, ...EASE }}>
           <Wire d="M 668 280 L 786 280" color={CYAN} width={2.6} flow flowSpeed={2.6} glowClass="dw-glow-networking" />
-          <Chip x={727} y={246} label="10.0.1.20" color={CYAN} fontSize={38} h={54} w={250} />
+          <Chip x={800} y={505} label="10.0.1.20" color={CYAN} fontSize={38} h={54} w={250} />
         </motion.g>
         {/* the reply returns wrapped */}
         <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.55, ...EASE }}>
           <Wire d="M 786 452 C 640 466 360 466 172 442" color={VIOLET} width={2.4} dash="6 6" />
-          <MWrapped x={480} y={458} />
-          <Chip x={480} y={508} label={L.replyReturns} color={VIOLET} fontSize={38} h={52} w={520} />
+          <MWrapped x={480} y={446} />
+          <Chip x={440} y={508} label={L.replyReturns} color={VIOLET} fontSize={38} h={52} w={440} />
         </motion.g>
       </MStage>
       <MPanel>

@@ -78,6 +78,32 @@ ok("Remote Access rides the map", STEPS.includes("{L.remoteAccess}"));
 ok("Site-to-Site rides the map", STEPS.includes("{L.siteToSite}"));
 ok("the branch office box rides the map", STEPS.includes("{L.branchOffice}"));
 
+/* ---------- Law 7b (R7): the s4 chip clears the server; the packet clears the pill ----------
+ * The Director's L10 reject on 9bd93e48: the 10.0.1.20 chip sat on the server
+ * glyph and the returning packet sat on the reply pill. RED on the rejected
+ * geometry, GREEN after the re-layout. */
+{
+  const chipY = Number(STEPS.match(/Chip x=\{800\} y=\{(\d+)\} label=\"10\.0\.1\.20\"/)[1]);
+  const packetY = Number(STEPS.match(/MWrapped x=\{480\} y=\{(\d+)\}/g).slice(-1)[0].match(/y=\{(\d+)\}/)[1]);
+  const pillY = Number(STEPS.match(/Chip x=\{440\} y=\{(\d+)\} label=\{L\.replyReturns\}/)[1]);
+  const SERVER = { x: 840, halfW: 50, y: 280, halfH: 48 }; /* the 1.5-scale glyph bbox */
+  const CHIP_HALF = 27; /* the 54 u chip */
+  const PACK_HALF = 29; /* the scaled wrapped packet */
+  const PILL_HALF = 26; /* the 52 u pill */
+  const chipTop = chipY - CHIP_HALF;
+  const serverBottom = SERVER.y + SERVER.halfH;
+  ok(
+    'the 10.0.1.20 chip sits fully below the server glyph (y-disjoint)',
+    chipTop > serverBottom,
+    `chip top ${chipTop} vs server bottom ${serverBottom}`
+  );
+  ok(
+    'the returning packet clears the reply pill (packet bottom < pill top)',
+    packetY + PACK_HALF < pillY - PILL_HALF,
+    `packet bottom ${packetY + PACK_HALF} vs pill top ${pillY - PILL_HALF}`
+  );
+}
+
 /* ---------- Law 8: deterministic + barrel complete ---------- */
 ok("no Math.random anywhere in the mobile steps", (STEPS.match(/Math\.random\(/g) || []).length === 0);
 ok("the barrel re-exports every step the scene wires", ["MStepOpen", "MStepSeal", "MStepTunnel", "MStepUnwrap", "MStepMap"].every((s) => BARREL.includes(s)));

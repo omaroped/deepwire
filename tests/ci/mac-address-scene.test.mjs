@@ -78,6 +78,31 @@ for (const mac of ["9E:7D:22:44:0A:11", "62:C1:08:9B:33:7F", "18:F4:5C:D2:81:9E"
 }
 ok("no Math.random anywhere in the mobile steps", (STEPS.match(/Math\.random\(/g) || []).length === 0);
 
+/* ---------- Law 7b (R7): the s4 labels clear the chip row and the card ----------
+ * The Director's L10 reject on f53f0aca: the member labels (الهاتف/الحاسوب)
+ * were cut by the frame chip, and the lanBox label sat half under the
+ * switch-table card. These assertions read the authored constants and must
+ * stay disjoint — RED on the rejected geometry, GREEN after the re-layout. */
+{
+  const memberLabelY = Number(STEPS.match(/Lbl x=\{492\} y=\{(\d+)\}/)[1]);
+  const lanBoxY = Number(STEPS.match(/Lbl x=\{60\} y=\{(\d+)\} size=\{38\} fill=\"var\(--ink-2\)\" anchor=\"start\"/)[1]);
+  const frameLanY = Number(STEPS.match(/Chip x=\{480\} y=\{(\d+)\} label=\{L\.frameLan\}/)[1]);
+  const cardY = Number(STEPS.match(/rect x=\{250\} y=\{(\d+)\} width=\{670\}/)[1]);
+  const cardH = Number(STEPS.match(/rect x=\{250\} y=\{\d+\} width=\{670\} height=\{(\d+)\}/)[1]);
+  const HALF = 22; /* the 38 u label half-height with Arabic ascenders */
+  const CHIP_HALF = 26; /* the 52 u chip half-height */
+  ok(
+    'member labels clear the frame-chip row (label bottom < chip top)',
+    memberLabelY + HALF < frameLanY - CHIP_HALF,
+    `label bottom ${memberLabelY + HALF} vs chip top ${frameLanY - CHIP_HALF}`
+  );
+  ok(
+    'lanBox label clears the card rect (lanBox bottom < card top)',
+    lanBoxY + HALF < cardY,
+    `lanBox bottom ${lanBoxY + HALF} vs card top ${cardY}`
+  );
+}
+
 /* ---------- Law 8: the desktop scene keeps its line budget ---------- */
 ok("the desktop scene stays within its 402-line baseline", SCENE.split("\n").length <= 402);
 ok("the barrel re-exports every step the scene wires", ["MStepTwoCards", "MStepFormat", "MStepOui", "MStepLocal", "MStepPrivacy"].every((s) => BARREL.includes(s)));

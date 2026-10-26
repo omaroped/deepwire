@@ -124,7 +124,7 @@ function StepRequest({ labels }: { labels: HttpHttpsLabels }) {
             </Lbl>
         <line x1={352} y1={204} x2={608} y2={204} stroke="var(--hairline)" strokeWidth={1.2} />
         {[labels.hostRow, labels.agentRow, labels.langRow].map((row, i) => (
-          <text key={row} x={352} y={228 + i * 27} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--ink-2)">
+          <text key={row} x={352} y={228 + i * 36} className="svg-lbl" fontSize={12.5} dominantBaseline="middle" fill="var(--ink-2)">
             {row}
           </text>
         ))}

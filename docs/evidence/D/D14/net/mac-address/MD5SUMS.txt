@@ -1,10 +1,10 @@
 de7844609deef303c26cdd855af7882d  w2-mac-m-ar-s1-390.png
 3593ecec772134d2f3a816194be0fdfb  w2-mac-m-ar-s2-390.png
-5c1fdd154727181195a8552fe1510e1e  w2-mac-m-ar-s3-390.png
-7c1d523a04e17d83cd82851712c94768  w2-mac-m-ar-s4-390.png
+8250d7daf8b1b59ef414322dc31301ae  w2-mac-m-ar-s3-390.png
+85ffd76a297f3bbfd0c23fd2b60ab31c  w2-mac-m-ar-s4-390.png
 a2b00a1d9cf0263b27b23cba92c33bb7  w2-mac-m-ar-s5-390.png
 7bc00f3200be213793d7307896636e54  w2-mac-m-en-s1-390.png
 13558f73079c4c401affe108621c8a7d  w2-mac-m-en-s2-390.png
 dd38d01f8a2074281244b39146476492  w2-mac-m-en-s3-390.png
-5099bc3cb5db9a983ee046429da979c5  w2-mac-m-en-s4-390.png
-a9e5a873c8843c7f7f793425b9933195  w2-mac-m-en-s5-390.png
+87219cadf531d21e1200d3b387c437d2  w2-mac-m-en-s4-390.png
+9fcfbe25c8bc12e3fd12d88de753c369  w2-mac-m-en-s5-390.png

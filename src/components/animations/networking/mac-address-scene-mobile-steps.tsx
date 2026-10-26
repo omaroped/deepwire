@@ -239,49 +239,52 @@ export function MStepLocal({ labels: L }: { labels: MacLabels }) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        {/* the LAN box: switch + table + two members */}
-        <rect x={36} y={64} width={888} height={264} rx={18} fill="none" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="9 8" />
+        {/* the LAN box: switch + table + the two members (text rows) */}
+        <rect x={36} y={64} width={888} height={284} rx={18} fill="none" stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="9 8" />
         <Lbl x={60} y={94} size={38} fill="var(--ink-2)" anchor="start">
           {L.lanBox}
         </Lbl>
-        <Device x={120} y={160} kind="switch" color="var(--mod-networking)" scale={1.8} />
-        <Lbl x={120} y={238} size={38} weight={700} anchor="middle" fill="var(--ink)">
+        <Device x={120} y={168} kind="switch" color="var(--mod-networking)" scale={1.8} />
+        <Lbl x={120} y={246} size={38} weight={700} anchor="middle" fill="var(--ink)">
           {L.switchDev}
         </Lbl>
         {/* the switch table — real ports */}
         <motion.g initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, ...EASE }}>
-          <rect x={250} y={88} width={670} height={140} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-          <Lbl x={525} y={114} size={38} weight={700} fill="var(--ink)">
+          <rect x={250} y={124} width={670} height={126} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+          <Lbl x={525} y={152} size={38} weight={700} fill="var(--ink)">
             {L.switchTable}
           </Lbl>
-          <Lbl x={282} y={158} size={38} anchor="start" fill="var(--ink-2)">
+          <Lbl x={282} y={192} size={38} anchor="start" fill="var(--ink-2)">
             {L.tableRowPhone}
           </Lbl>
-          <Lbl x={282} y={204} size={38} anchor="start" fill={GREEN}>
+          <Lbl x={282} y={234} size={38} anchor="start" fill={GREEN}>
             {L.tableRowLaptop}
           </Lbl>
         </motion.g>
-        {/* the two members + the LAN delivery wires (under the card) */}
-        <Device x={490} y={262} kind="phone" color={BLUE} scale={1.3} />
-        <Lbl x={490} y={306} size={38} anchor="middle" fill="var(--ink)">
-          {L.phone}
-        </Lbl>
-        <Device x={800} y={262} kind="laptop" color={GREEN} scale={1.3} />
-        <Lbl x={800} y={306} size={38} anchor="middle" fill="var(--ink)">
-          {L.laptop}
-        </Lbl>
-        <Wire d="M 470 268 C 340 280 220 250 172 212" color={BLUE} width={2.4} flow flowSpeed={3} glowClass="dw-glow-networking" />
-        <Wire d="M 782 272 C 640 296 340 292 196 224" color={GREEN} width={2.4} flow flowSpeed={3} glowClass="dw-glow-green" />
-        {/* the LAN frame */}
-        <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.0, ...EASE }}>
-          <Chip x={480} y={340} label={L.frameLan} color={GREEN} fontSize={38} h={56} w={700} />
+        {/* the two members as label rows (dots, no glyphs — the labels
+            must clear the chip row below with real margin) */}
+        <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, ...EASE }}>
+          <circle cx={470} cy={310} r={7} fill={BLUE} />
+          <Lbl x={492} y={310} size={38} anchor="start" fill="var(--ink)">
+            {L.phone}
+          </Lbl>
+          <circle cx={770} cy={310} r={7} fill={GREEN} />
+          <Lbl x={792} y={310} size={38} anchor="start" fill="var(--ink)">
+            {L.laptop}
+          </Lbl>
         </motion.g>
-        {/* toward the outside: the MAC is replaced each hop */}
+        <Wire d="M 470 282 C 360 282 240 240 172 208" color={BLUE} width={2.4} flow flowSpeed={3} glowClass="dw-glow-networking" />
+        <Wire d="M 770 280 C 620 288 340 292 196 220" color={GREEN} width={2.4} flow flowSpeed={3} glowClass="dw-glow-green" />
+        {/* the LAN frame, then the two hops — the chips keep >= 24 u
+            clearance from the member labels above */}
+        <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.0, ...EASE }}>
+          <Chip x={480} y={384} label={L.frameLan} color={GREEN} fontSize={38} h={52} w={700} />
+        </motion.g>
         <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4, ...EASE }}>
-          <Chip x={480} y={414} label={L.frameHop1} color="var(--ink-2)" fontSize={38} h={56} w={640} filled={false} />
+          <Chip x={480} y={446} label={L.frameHop1} color="var(--ink-2)" fontSize={38} h={52} w={640} filled={false} />
         </motion.g>
         <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.8, ...EASE }}>
-          <Chip x={480} y={488} label={L.frameHop2} color={GOLD} fontSize={38} h={56} w={680} glow />
+          <Chip x={480} y={508} label={L.frameHop2} color={GOLD} fontSize={38} h={52} w={680} glow />
         </motion.g>
       </MStage>
       <MPanel>
@@ -292,8 +295,6 @@ export function MStepLocal({ labels: L }: { labels: MacLabels }) {
     </motion.div>
   );
 }
-
-/* ---------- Step 5: privacy — probes leak, randomization mints ---------- */
 
 const SSIDS = [
   { name: "HomeNet", mac: "9E:7D:22:44:0A:11" },

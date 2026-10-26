@@ -4,6 +4,7 @@
 /* ---------- labels ---------- */
 
 export interface PyVariablesLabels {
+  varsTitle: string;
   title: string;
   boxHint: string;
   boxNote: string;
@@ -32,6 +33,7 @@ export const PY_VARIABLES_SCENE_LABELS: Record<"ar" | "en", PyVariablesLabels> =
     bindHint: "في بايثون، الأسماء ملصقات تُلصق على الكائنات — والاسمان a و b يشيران الآن إلى الكائن نفسه",
     consoleLabel: "المخرجات الحية",
     tryHint: "انقروا الأزرار لتغيير القيمتين وشاهدوا المجموع يتحدث فورًا",
+    varsTitle: "المتغيرات",
   },
   en: {
     title: "Variables",
@@ -46,6 +48,7 @@ export const PY_VARIABLES_SCENE_LABELS: Record<"ar" | "en", PyVariablesLabels> =
     bindHint: "In Python, names are tags stuck on objects — both a and b now point at the very same object",
     consoleLabel: "Live output",
     tryHint: "Click the steppers to change both values and watch the sum update instantly",
+    varsTitle: "variables",
   },
 };
 

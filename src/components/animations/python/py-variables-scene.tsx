@@ -25,6 +25,7 @@ import type { GuidedSceneProps } from "../registry";
 import { PY_VARIABLES_SCENE_LABELS, type PyVariablesLabels } from "./py-variables-scene-texts";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { PyVariablesMobileScene } from "./py-variables-scene-mobile";
 
@@ -180,16 +181,18 @@ function StepAssign({ labels: L }: { labels: PyVariablesLabels }) {
 
       {/* the code line — Q3.5 data-dw-code: Python source reads LTR */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1, duration: 0.3 }}>
-        <rect x={290} y={148} width={380} height={48} rx={10} fill="var(--panel)" />
-        <g data-dw-code="true">
-          <Lbl x={340} y={173} size={18} weight={700} fill={VIOLET}>x</Lbl>
-          <Lbl x={378} y={173} size={18} fill="var(--ink-2)">=</Lbl>
-          <Lbl x={416} y={173} size={18} weight={800} fill={AMBER}>5</Lbl>
-          <Lbl x={444} y={173} size={18} fill="var(--ink-3)">·</Lbl>
-          <Lbl x={492} y={173} size={18} weight={700} fill={VIOLET}>name</Lbl>
-          <Lbl x={538} y={173} size={18} fill="var(--ink-2)">=</Lbl>
-          <Lbl x={604} y={173} size={17} weight={600} fill={GREEN}>{'"DeepWire"'}</Lbl>
-        </g>
+        {/* the D15 shared panel — the assignment line runs (the row
+            keeps the authored weights in one ReactNode) */}
+        <PyCodePanel x={290} y={160} w={380} active={0} size={18} lines={[
+          <text key="assign-row" className="svg-lbl" fontSize={18} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET} fontWeight={700}>x</tspan><tspan fill="var(--ink-2)"> = </tspan><tspan fill={AMBER} fontWeight={800}>5</tspan><tspan fill="var(--ink-3)"> · </tspan><tspan fill={VIOLET} fontWeight={700}>name</tspan><tspan fill="var(--ink-2)"> = </tspan><tspan fill={GREEN} fontWeight={600}>&quot;DeepWire&quot;</tspan>
+          </text>,
+        ]} />
+        {/* the §8 variables table — the two births side-on */}
+        <PyVarsTable x={60} y={336} w={170} title={L.varsTitle} rows={[
+          { name: "x", value: "5", fresh: true },
+          { name: "name", value: '"DeepWire"' },
+        ]} />
       </motion.g>
 
       {/* the two boxes stand empty until their values land */}
@@ -300,16 +303,17 @@ function StepBind({ labels: L, stepT }: { labels: PyVariablesLabels; stepT: numb
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.bindHint}</Lbl>
 
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1, duration: 0.3 }}>
-        <rect x={290} y={148} width={380} height={48} rx={10} fill="var(--panel)" />
-        <g data-dw-code="true">
-          <Lbl x={340} y={173} size={18} weight={700} fill={VIOLET}>a</Lbl>
-          <Lbl x={376} y={173} size={18} fill="var(--ink-2)">=</Lbl>
-          <Lbl x={420} y={173} size={18} weight={800} fill={AMBER}>100</Lbl>
-          <Lbl x={456} y={173} size={18} fill="var(--ink-3)">·</Lbl>
-          <Lbl x={496} y={173} size={18} weight={700} fill={CYAN}>b</Lbl>
-          <Lbl x={532} y={173} size={18} fill="var(--ink-2)">=</Lbl>
-          <Lbl x={568} y={173} size={18} weight={700} fill={VIOLET}>a</Lbl>
-        </g>
+        {/* the D15 shared panel — the aliasing line runs */}
+        <PyCodePanel x={290} y={160} w={380} active={0} size={18} lines={[
+          <text key="bind-row" className="svg-lbl" fontSize={18} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET} fontWeight={700}>a</tspan><tspan fill="var(--ink-2)"> = </tspan><tspan fill={AMBER} fontWeight={800}>100</tspan><tspan fill="var(--ink-3)"> · </tspan><tspan fill={CYAN} fontWeight={700}>b</tspan><tspan fill="var(--ink-2)"> = </tspan><tspan fill={VIOLET} fontWeight={700}>a</tspan>
+          </text>,
+        ]} />
+        {/* the §8 variables table — both names, one object */}
+        <PyVarsTable x={730} y={160} w={170} title={L.varsTitle} rows={[
+          { name: "a", value: "100" },
+          { name: "b", value: "100", fresh: true },
+        ]} />
       </motion.g>
 
       {/* the object both names bind to — it glows once both arrows land */}

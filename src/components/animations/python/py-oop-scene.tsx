@@ -26,6 +26,7 @@ import type { GuidedSceneProps } from "../registry";
 import type { PyOopLabels } from "./py-oop-labels";
 import { PY_OOP_SCENE_X1 } from "./py-oop-scene-texts";
 import { ACC, CYAN, GREEN, AMBER, VIOLET, clamp01, win, routeAt, arrowHead, Pop, Fade, BlueprintFrame, RobotGlyph, FieldRow, MethodBox, MethodLbl, GhostSlot, ClassBox } from "./py-oop-kit";
+import { PyCodePanel } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 
@@ -90,15 +91,16 @@ function StepBirth({ labels: L }: { labels: PyOopLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s2Hint}</Lbl>
-      {/* the call line */}
+      {/* the D15 shared panel — the birth call runs */}
       <Fade delay={0.25} y={-8}>
-        <rect x={280} y={136} width={360} height={46} rx={10} fill="var(--panel)" />
-        <text x={306} y={159} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
-          <tspan fill={VIOLET}>r1</tspan>
-          <tspan fill="var(--ink-2)"> = Robot(</tspan>
-          <CodeTspan text={PY_OOP_SCENE_X1} fill={GREEN} />
-          <tspan fill="var(--ink-2)">)</tspan>
-        </text>
+        <PyCodePanel x={280} y={145} w={360} active={0} size={13.5} lines={[
+          <text key="birth-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>r1</tspan>
+            <tspan fill="var(--ink-2)"> = Robot(</tspan>
+            <CodeTspan text={PY_OOP_SCENE_X1} fill={GREEN} />
+            <tspan fill="var(--ink-2)">)</tspan>
+          </text>,
+        ]} />
       </Fade>
       {/* the blueprint (left) + the ghost instance that will be born (right) */}
       <BlueprintFrame x={120} y={240} w={280} h={200} tab={L.className} tabW={150} delay={0.45} />
@@ -202,13 +204,14 @@ function StepCard({ labels: L }: { labels: PyOopLabels }) {
         initial={{ opacity: 0 }} animate={{ opacity: [0, 0.16, 0.07, 0.16] }} transition={{ delay: 2.7, duration: 1.1, times: [0, 0.3, 0.6, 1] }} />
       <motion.rect x={676} y={290} width={158} height={38} rx={9} fill="none" stroke={GREEN} strokeWidth={2.4} className="dw-glow-python"
         initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0.75, 1] }} transition={{ delay: 2.7, duration: 1.1, times: [0, 0.3, 0.6, 1] }} />
-      {/* the call row */}
+      {/* the D15 shared panel — the method call runs */}
       <Fade delay={1.4} y={10}>
-        <rect x={330} y={430} width={300} height={46} rx={10} fill="var(--panel)" />
-        <text x={445} y={453} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
-          <tspan fill={VIOLET}>r1</tspan>
-          <tspan fill={CYAN}>.move()</tspan>
-        </text>
+        <PyCodePanel x={330} y={439} w={300} active={0} size={13.5} lines={[
+          <text key="move-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>r1</tspan>
+            <tspan fill={CYAN}>.move()</tspan>
+          </text>,
+        ]} />
       </Fade>
       <Pop x={480} y={403} delay={3.3}><Chip x={480} y={403} label={L.moveResult} color={GREEN} fontSize={12} h={26} /></Pop>
       <Pop x={572} y={403} delay={3.5}><Check x={572} y={403} size={16} color={GREEN} /></Pop>
@@ -303,24 +306,27 @@ function StepSuper({ labels: L, stepT }: { labels: PyOopLabels; stepT: number })
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s5Hint}</Lbl>
-      {/* the child's __init__ code */}
+      {/* the D15 shared panel — the child's __init__; the authored green
+          flash stays (the super()-call semantic, painted after the rows
+          exactly as accepted, re-tracked onto the 26 u row pitch) */}
       <Fade delay={0.25} y={-8}>
-        <rect x={240} y={130} width={480} height={92} rx={12} fill="var(--panel)" />
-        <rect x={258} y={182} width={212} height={28} rx={6} fill={GREEN} opacity={flash * 0.16} />
-        <text x={268} y={156} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
-          <tspan fill={AMBER}>def </tspan>
-          <tspan fill={CYAN}>__init__</tspan>
-          <tspan fill="var(--ink-2)">(</tspan>
-          <tspan fill={VIOLET}>self, name</tspan>
-          <tspan fill="var(--ink-2)">):</tspan>
-        </text>
-        <text x={268} y={196} className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)" data-dw-code="true">
-          <tspan fill={GREEN}>super()</tspan>
-          <tspan fill={CYAN}>.__init__</tspan>
-          <tspan fill="var(--ink-2)">(</tspan>
-          <tspan fill={VIOLET}>name</tspan>
-          <tspan fill="var(--ink-2)">)</tspan>
-        </text>
+        <PyCodePanel x={240} y={149} w={480} size={13.5} lines={[
+          <text key="init-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={AMBER}>def </tspan>
+            <tspan fill={CYAN}>__init__</tspan>
+            <tspan fill="var(--ink-2)">(</tspan>
+            <tspan fill={VIOLET}>self, name</tspan>
+            <tspan fill="var(--ink-2)">):</tspan>
+          </text>,
+          <text key="super-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={GREEN}>super()</tspan>
+            <tspan fill={CYAN}>.__init__</tspan>
+            <tspan fill="var(--ink-2)">(</tspan>
+            <tspan fill={VIOLET}>name</tspan>
+            <tspan fill="var(--ink-2)">)</tspan>
+          </text>,
+        ]} />
+        <rect x={258} y={176} width={212} height={26} rx={6} fill={GREEN} opacity={flash * 0.16} />
       </Fade>
       <Fade delay={0.5} y={10}>
         <ClassBox x={330} y={270} w={300} h={76} color={ACC} title="Robot.__init__" sub="name · battery = 100" tint={pFlash} rowGlow={pRow} />

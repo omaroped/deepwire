@@ -99,8 +99,8 @@ clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 · stagec
 | py-functions-s1-en-390-after.png | EN mirror: "defined, not executed" + note correct |
 | py-functions-s2-ar-390-after.png | the call: `greet("سارة")` + value flight into the frame + the local frame card `name = "سارة"` + note «إطار جديد يُفتح لكلcalls» |
 | py-functions-s2-en-390-after.png | EN mirror: "the local frame" + readout correct |
-| py-functions-s3-ar-390-after.png | return: `return greeting` + `print("لن يعمل")` + the result box + «النتيجة» note with «"أهلًا سارة"» |
-| py-functions-s3-en-390-after.png | EN mirror: "the result" + readout correct |
+| py-functions-s3-ar-390-after.png | RE-SHOT AT THE BEAT (u≈0.6, the 12:07 PARTIAL fix): return mid-flight — `return greeting` + the dimmed `print("لن يعمل")` + the greet machine mid-run, the result "أهلًا سارة" boxed with النتيجة tag, return ينهي / ما بعده لا يعمل chips, النتيجة readout — the taught beat, not the pinned state |
+| py-functions-s3-en-390-after.png | RE-SHOT AT THE BEAT (u≈0.6): EN mirror — the call tagged, "the result" readout, return ends it / nothing after runs |
 | py-functions-s4-ar-390-after.png | default/scope: `def tea(count, cups = 3):` + `tea(2) # cups = 3` + global/local cards + «قيمة افتراضية» note + `cups = 3` foot |
 | py-functions-s4-en-390-after.png | EN mirror — FIRST SHOT had the note foot `cups = 3` colliding with the 2nd wrapped prose line → MNote now computes the foot y from the wrapped line count (noteFootY), re-shot, re-viewed clean |
 | py-functions-s5-ar-390-after.png | docstring: def + «"""تحيّة قصيرة للضيف"""» highlighted + msg/return rows + help(greet) card + «واجهة الدالة أمام العالم» note |
@@ -129,8 +129,8 @@ clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 · stagec
 - py-operators-s1-en-390-after.png: same rows, EN hint wraps to 3 lines inside the hint lane; nothing clips.
 - py-operators-s2-ar-390-after.png: 7 box, three pair-plates + dashed leftover pod «الباقي · 1», chips 7 // 2 = 3 / 7 % 2 = 1 in true Python order; note card clear.
 - py-operators-s2-en-390-after.png: plates · 3 / left over · 1 labels clear of each other and of the pod row.
-- py-operators-s3-ar-390-after.png: 2 ** 10 = 1024 banner LTR, climber dot mid-ramp on the dotted ladder, both compare rows (True ✓ / False ✗) readable.
-- py-operators-s3-en-390-after.png: same; "the climber rests at 16" note wraps to 2 lines inside the card.
+- py-operators-s3-ar-390-after.png: RE-SHOT AT THE BEAT (u≈0.6, the 12:07 PARTIAL fix): the ladder POPULATED — rungs 2/4/8/16/64/256, climber dot resting at 16, 2 ** 10 = 1024 banner, both compare rows (True ✓ / False ✗), readout with the ladder note — no longer the almost-empty pinned ramp.
+- py-operators-s3-en-390-after.png: RE-SHOT AT THE BEAT (u≈0.6): same populated ladder; "the climber rests at 16 — the ladder keeps growing to 1024" note wraps to 2 lines inside the card.
 - py-operators-s4-ar-390-after.png: and/or/not gate rows with input+result chips, AR truthy note wraps 2 lines, code examples `0 · "" · [] → False` LTR.
 - py-operators-s4-en-390-after.png: gate rows readable, truthiness examples clear.
 - py-operators-s5-ar-390-after.png: both parse trees side by side, green bubble on the (+ 2 3) subtree, eval chips 3*4=12 / 2+12=14 vs 2+3=5 / 5*4=20, results 14/20 with auras, «الأقواس تغلب» chip clear.
@@ -150,7 +150,7 @@ clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 · stagec
 - s1 ar/en: user dict card, three key→value drawers (الاسم→سارة ✓, المدينة→الرياض, العمر→27), `user = {...}` LTR, key:value note.
 - s2 ar/en: list scan row (4 scans) vs dict direct jump — المدينة drawer highlighted ✓, probe line clear, "the hash jump/قفزة مباشرة" note.
 - s3 ar/en: `user.get("الرياض", "—")` LTR, missing-key dashed red box with the "—" default chip, safe-get chip, "missing → fallback / no crash" chips.
-- s4 ar/en: insertion-order step at the pinned u=0 state — dashed slots await the beat (the drawers fill when the step plays; the same pinned-state convention as py-operators s3), print(user) rows visible, order chain note.
+- s4 ar/en: RE-SHOT AT THE BEAT (u≈0.6, the 12:07 PARTIAL fix): the drawers CARRY their pairs mid-beat — الاسم "سارة" / المدينة "الرياض" docked, العمر 27 mid-fill in the dashed slot, print(user) rows writing in insertion order, the ترتيب الإدراج محفوظ readout (AR and EN re-shot, not the empty pinned slots).
 - s5 ar/en: dict comprehension rows 1/2/3 → 1/4/9 with key chips, result `{1: 1, 2: 4, 3: 9}` in the note.
 - vt 390/360/1440 × AR/EN checked=30 ALL SIX 0 (py-dicts-vt.json).
 
@@ -177,3 +177,9 @@ clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 · stagec
 - s4 ar/en: inheritance — class Robot (name/battery/move() chips) → bridge with الوراثة/inheritance tag → class Drone(Robot) (name/battery/move() dashed-copied + fly() added), "addition without demolition/زيادة دون هدم" note, copied-by-inheritance readout.
 - s5 ar/en: super() — 2-row code band (def __init__(self, name): / super().__init__(name)), Robot.__init__ (name · battery = 100) → super() chip → Drone.__init__ (altitude = 0); the ①② order chips are mid-step flashes (win 0.78/0.86/0.92) exactly like the desktop scene — the card shows the super() title at rest (pinned-state convention, desktop-tracked windows).
 - vt 390/360/1440 × AR/EN checked=30 ALL SEVEN 0 + codeorder 0 (py-oop-vt.json).
+
+## Beat re-shoots (the Director's 12:07 PARTIAL fix, w1, 2026-10-26) — 6 PNGs opened
+- py-dicts s4 AR+EN, py-operators s3 AR+EN, py-functions s3 AR+EN re-shot AT THE BEAT (u≈0.6):
+  the pinned ?step=N load pauses the player at u=0, so the run clicks the player's Play button
+  (dict.common.play) and captures 7.2 s in (0.6 × the 12 s step clock). All six frames replaced
+  in place (same `after` names); the four VIEWED lines above rewritten to the beat content.

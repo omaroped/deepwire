@@ -16,6 +16,8 @@ import { motion } from "framer-motion";
 import { Check, Chip, Lbl, Note, Scene, glowClassOf } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { OsiLabels } from "./osi-labels";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { MOsiStage, MStepTower, MStepUpper, MStepLower, MStepDown, MStepUp } from "./osi-scene-mobile";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -41,6 +43,19 @@ function floorY(i: number) {
 
 export function OsiScene({ step, labels }: GuidedSceneProps<OsiLabels>) {
   const L = labels;
+  /* L13 phone composition below 640 px — same steps, same truths. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <MOsiStage labels={L}>
+        {step === 0 ? <MStepTower labels={L} /> : null}
+        {step === 1 ? <MStepUpper labels={L} /> : null}
+        {step === 2 ? <MStepLower labels={L} /> : null}
+        {step === 3 ? <MStepDown labels={L} /> : null}
+        {step === 4 ? <MStepUp labels={L} /> : null}
+      </MOsiStage>
+    );
+  }
   return (
     <Scene title={L.title} dwg="DWG NET-08 · OSI" accentVar="var(--mod-networking)">
       <Lbl x={480} y={54} size={20} weight={700}>

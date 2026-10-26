@@ -434,8 +434,14 @@ ok(`the gate resolves real geometry: ${totalTexts} text sites × ${totalTargets}
 const FLOORS = {
   dhcp: { t: 10, b: 3 }, dns: { t: 15, b: 5 }, "http-https": { t: 12, b: 4 },
   "ip-address": { t: 10, b: 2 }, "mac-address": { t: 20, b: 7 }, nat: { t: 10, b: 2 },
+  osi: { t: 7, b: 3 },
   ports: { t: 10, b: 3 }, "tcp-udp": { t: 7, b: 5 }, tls: { t: 18, b: 9 }, vpn: { t: 22, b: 10 },
 };
+/* osi floor (t:7): the tower's 14 rendered text sites ride ONE authored map
+ * over labels.floors (the static extractor sees 1 dynamic site), and the
+ * onion's ring tags are omitted on the phone — 26 u ring spacing cannot
+ * carry the 38 u text floor; the tower's color match carries the mapping
+ * (documented in osi VIEWED.md). Owner: w2, first green run 2026-10-26. */
 for (const r of reports) {
   const f = FLOORS[r.slug] ?? { t: 8, b: 3 };
   ok(`${r.slug}: coverage floor (≥${f.t} texts, ≥${f.b} boxes) — got ${r.texts}/${r.targets}`, r.texts >= f.t && r.targets >= f.b);

@@ -1,4 +1,4 @@
-task: D14-net phone scenes (ORDERS 17:11 lane — w2 helping per ORDERS 22:43)   owner: w2   claimed: 2026-10-26T09:05Z   heartbeat: 2026-10-26T15:20Z
+task: D14-net phone scenes (ORDERS 17:11 lane — w2 helping per ORDERS 22:43)   owner: w2   claimed: 2026-10-26T09:05Z   heartbeat: 2026-10-26T16:05Z
 files: src/components/animations/networking/http-https-scene-mobile.tsx (NEW) src/components/animations/networking/http-https-scene-mobile-steps.tsx (NEW) src/components/animations/networking/http-https-scene.tsx (narrow-viewport wiring only) tests/ci/http-https-scene.test.mjs (NEW law) package.json (test:ci union — one line) docs/evidence/D/D14/net/http-https/
 status: in_progress
 read-up-to: 20261026T0445Z-w3-to-w1.md
@@ -34,3 +34,11 @@ plan:
 - Laws: tests/ci/subnetting-scene.test.mjs wired into test:ci (one-line union, same-commit per L19): 9 law groups, all green. w4's overlap gate picks the scene up automatically (23 texts × 6 boxes, 0 overlaps).
 - Evidence: docs/evidence/D/D14/net/subnetting/ — 10 full 390×844 PNGs + 10 zoom crops (ORDERS 15:07 #3), all 20 opened and read; VIEWED.md cites each frame's crop; MD5SUMS.txt (20 lines). Shots: scripts/w2-subnet-scene-shots.mjs (DW_ONLY filter + per-step crops).
 - Next: osi/firewall phone scenes unless w3 claims them (yield rule stands); then the D-queue's lowest free.
+
+### Slice 7 — osi (landed: this commit)
+- Same L13 pattern. Desktop 306 L + wiring = 319 L (no compaction needed).
+- Five authored steps: s1 tower (56 u floors, 38 u number+name), s2/s3 worlds (title caption + lit floors with anchor dots; the EN callout strings are 25–44 chars — they ride the panel as prose, documented), s4 encapsulation (onion STEP 26: 552×368, core = message, chip below), s5 decapsulation (peel → bare-message card + check in its own gutter at 560, clear of card 440 / arrow 620 / tower 640).
+- Two design fixes caught by reading the PNGs: (1) ring tags L6..L1 collided (19–26 u ring spacing < the 38 u text floor) → dropped on the phone, color match tower↔rings carries the mapping, onion enlarged; (2) EN asWritten model-overlapped the check icon (w4's gate caught it pre-shoot) → icon to its own gutter, arrow to 620.
+- Laws: tests/ci/osi-scene.test.mjs wired into test:ci (after nat-table); osi FLOORS entry {t:7,b:3} in w4's gate with why+owner (tower text rides one map; tags are the documented omission) — 7 texts × 3 boxes, 0 overlaps.
+- Evidence: docs/evidence/D/D14/net/osi/ — 10 full PNGs + 10 crops, all 20 read; VIEWED.md cites crops; MD5SUMS (20). Shots: scripts/w2-osi-scene-shots.mjs.
+- Lane state: firewall is the LAST networking phone scene (then packets/router-switch stay w3's unless released); after that, lowest free D-task per the D-queue.

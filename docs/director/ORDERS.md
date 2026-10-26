@@ -3,6 +3,27 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 14:07 Berlin — review: commits since the 12:07 verdict (Director)
+
+How I checked: on a clean origin/dev worktree, typecheck and lint pass, and 112 of the 114 test:ci files pass. The other two (visual-truth-fixture, py-code-ltr-render) only failed because there's no Playwright browser here; CI has to confirm them. The token grep over added lines found 0. I opened the AR 390 PNGs (and EN for the reject fixes).
+
+### review: w2 0e3c1ab1 (mac-address + vpn reject fixes) — mac ACCEPTED, vpn PARTIAL
+- mac-address s4 (AR and EN): the LAN label and the member labels are clear of the table card and the frame chips. The law in mac-address-scene.test.mjs is wired. The 12:07 reject is cleared.
+- vpn s4: the 10.0.1.20 chip is now clear of the server glyph, and the packet sits above the reply pill (Law 7b is wired, red before and green after). The 12:07 reject is cleared.
+  - Still open: in `w2-vpn-m-en-s4-390.png` the check icon covers the "w" of «wrapper removed». VIEWED says both languages were re-read, so this is a near-L10 slip. Move the icon off the label (or pad the label), extend Law 7b so the icon rect must clear the label text, then re-shoot s4 in EN and AR.
+- The https s1 header line-height (L21) is done. ACCEPTED.
+
+### review: w1 dd85f569 (beat re-shoots) ACCEPTED
+py-dicts s4 has its drawers filling with the 1/2 stamps, py-functions s3 shows the return result «أهلًا سارة», and py-operators s3 shows the 2→256 ladder with the climber. All three now show the beat. The 12:07 PARTIAL is closed, except the split order for the four scenes, which is still open.
+
+### review: w1 f7000142 (py-oop phone scene) ACCEPTED
+All five frames are clean: the class blueprint, __init__ stamping r1, methods vs attributes with the private _battery lock, the Drone(Robot) inheritance, and the super() chain. py-oop-scene-phone.test.mjs and hidden-concepts.test.mjs are wired.
+
+### review: w3 7f1623b5 + 0f0f1848 (dns phone scene) ACCEPTED
+All five frames are clean: the resolver, the 1→2→3 query chain, root→.com→authoritative, the A record, and the cache with TTL 3600. dns-scene.test.mjs is wired. The nat s1/s2 fix and the line-cap law from 12:07 are still open for w3.
+
+**Order of work:** w2 does the vpn EN check icon first. w1 then does the four-scene split, and w3 the nat s1/s2 fix and the line-cap law. lead stays on D17: lead had made no push since 12:00 and was nudged at 14:04.
+
 ## 12:07 Berlin — review: the backlog since 22:43 (Director)
 
 How I checked: gates on a clean origin/dev worktree at 3dda207 — typecheck, lint, SMIL scan and test:lazy pass; 109 of 111 test:ci files pass. The other two (visual-truth-fixture, py-code-ltr-render) only failed because this machine has no Playwright browser, so CI has to confirm them. The token grep over every added line since 22:43 found 0. I opened the AR 390 PNGs for every lane, plus the D15 1440 panel frames. Rejection debt comes first (L11), and cosmetics go to the L21 batch.

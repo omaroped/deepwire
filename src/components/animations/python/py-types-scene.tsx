@@ -29,6 +29,7 @@ import type { GuidedSceneProps } from "../registry";
 import type { PyTypesLabels } from "./py-types-labels";
 import { PY_TYPES_SCENE_T1, PY_TYPES_SCENE_T2, PY_TYPES_SCENE_X4, PY_TYPES_SCENE_T5 } from "./py-types-scene-texts";
 import { TypedValue, BadgePill, GlowDot, CountBadge, DigitCell, SealMark } from "./py-types-kit";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, STAGGER } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
@@ -288,14 +289,14 @@ function StepStr({ labels: L }: { labels: PyTypesLabels }) {
 
       {/* the attempt, rejected */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, ...EASE }}>
-        <rect x={280} y={356} width={400} height={54} rx={10} fill="var(--panel)" />
-        <g data-dw-code="true">
-          <Lbl x={300} y={383} size={15} anchor="start" fill="var(--stage-ink)">
+        {/* the D15 shared panel — the rejected write runs */}
+        <PyCodePanel x={280} y={369} w={400} active={0} size={15} lines={[
+          <text key="reject-row" className="svg-lbl" fontSize={15} dominantBaseline="middle" fill="var(--stage-ink)">
             <tspan fill={VIOLET}>s</tspan>
             <tspan fill="var(--ink-2)">[0] = </tspan>
             <tspan fill={GREEN}>&quot;z&quot;</tspan>
-          </Lbl>
-        </g>
+          </text>,
+        ]} />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.35, duration: 0.2 }}>
           <Lbl x={430} y={383} size={12.5} weight={700} anchor="start" fill={DANGER}>{L.rejection}</Lbl>
         </motion.g>
@@ -317,9 +318,10 @@ function StepDynamic({ labels: L }: { labels: PyTypesLabels }) {
 
       {/* the code line */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25, duration: 0.4 }}>
-        <rect x={250} y={136} width={460} height={48} rx={10} fill="var(--panel)" />
-        <g data-dw-code="true">
-          <Lbl x={270} y={160} size={16} anchor="start" fill="var(--stage-ink)">
+        {/* the D15 shared panel — the rebinding line runs; the Arabic
+            string rides the row as on dev (scene text, not a loop site) */}
+        <PyCodePanel x={250} y={146} w={460} active={0} size={16} lines={[
+          <text key="dyn-row" className="svg-lbl" fontSize={16} dominantBaseline="middle" fill="var(--stage-ink)">
             <tspan fill={VIOLET}>x</tspan>
             <tspan fill="var(--ink-2)"> = </tspan>
             <tspan fill={CYAN}>5</tspan>
@@ -327,8 +329,12 @@ function StepDynamic({ labels: L }: { labels: PyTypesLabels }) {
             <tspan fill={VIOLET}>x</tspan>
             <tspan fill="var(--ink-2)"> = </tspan>
             <tspan fill={GREEN}>{PY_TYPES_SCENE_X4}</tspan>
-          </Lbl>
-        </g>
+          </text>,
+        ]} />
+        {/* the §8 variables table — the name kept its tag, the object changed */}
+        <PyVarsTable x={730} y={136} w={170} title={L.varsTitle} rows={[
+          { name: "x", value: `\u2066${PY_TYPES_SCENE_X4}\u2069`, fresh: true },
+        ]} />
       </motion.g>
 
       {/* the name tag x — FIXED, never moves */}

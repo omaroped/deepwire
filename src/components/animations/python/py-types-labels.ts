@@ -3,6 +3,7 @@
    ============================================================ */
 
 export interface PyTypesLabels {
+  varsTitle: string;
   title: string;
   s1Hint: string;
   intValue: string;
@@ -51,6 +52,7 @@ export const PY_TYPES_SCENE_LABELS: Record<"ar" | "en", PyTypesLabels> = {
     nameFlips: "الاسم يتحول",
     typeFollowsValue: "النوع يتبع القيمة",
     dynamicChip: "كتابة ديناميكية",
+    varsTitle: "المتغيرات",
   },
   en: {
     title: "Types in Python",
@@ -75,5 +77,6 @@ export const PY_TYPES_SCENE_LABELS: Record<"ar" | "en", PyTypesLabels> = {
     nameFlips: "the name flips",
     typeFollowsValue: "type follows the value",
     dynamicChip: "dynamic typing",
+    varsTitle: "variables",
   },
 };

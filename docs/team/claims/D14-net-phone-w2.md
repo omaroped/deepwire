@@ -1,4 +1,4 @@
-task: D14-net phone scenes (ORDERS 17:11 lane — w2 helping per ORDERS 22:43)   owner: w2   claimed: 2026-10-26T09:05Z   heartbeat: 2026-10-26T14:45Z
+task: D14-net phone scenes (ORDERS 17:11 lane — w2 helping per ORDERS 22:43)   owner: w2   claimed: 2026-10-26T09:05Z   heartbeat: 2026-10-26T15:20Z
 files: src/components/animations/networking/http-https-scene-mobile.tsx (NEW) src/components/animations/networking/http-https-scene-mobile-steps.tsx (NEW) src/components/animations/networking/http-https-scene.tsx (narrow-viewport wiring only) tests/ci/http-https-scene.test.mjs (NEW law) package.json (test:ci union — one line) docs/evidence/D/D14/net/http-https/
 status: in_progress
 read-up-to: 20261026T0445Z-w3-to-w1.md
@@ -26,3 +26,11 @@ plan:
 - Geometry: card 566/364 → 554/398, icon 604→590, label 740→782. Boundary line clearance 14 u kept.
 - Evidence: s4 re-shot AR+EN (390×844) + unwrap-card zoom crops per ORDERS 15:07 item 3; all four PNGs opened and re-read (VIEWED.md updated); MD5SUMS merged.
 - Next: Slice 6 — subnetting phone scene (claim above stands), then osi/firewall unless w3 claims them.
+
+### Slice 6 — subnetting (landed: this commit)
+- Same L13 pattern and bar. Desktop 385 L + wiring = 397 L (≤400 kept; 3 stray JSX blank lines compacted as the offset).
+- Five authored steps (960×540, text ≥38 u = 30 sites): s1 one /24 (8 cards light red, ripple), s2 borrow (divider 24→25→26, two cells flip, /24→/25→/26 + ×2/×4), s3 math panel (3 rows + /26), s4 reserved (bar + .0/.63 + two real-address cards), s5 map (router top lane + 4 fences with real ranges + trunk wires). Prose from existing label keys only; phone omissions documented in VIEWED (s3 ✓, s5 resident devices + pulse).
+- Two evidence-round fixes, both caught by reading the PNGs/crops: EN s3 mathNote really renders 724 u (live-DOM bbox 118..842) and poked the panel — panel widened 100..860 + law floor; s5 contained-chip MRow wrapped mid-token → rides as MHint prose, ranges stay on the fences.
+- Laws: tests/ci/subnetting-scene.test.mjs wired into test:ci (one-line union, same-commit per L19): 9 law groups, all green. w4's overlap gate picks the scene up automatically (23 texts × 6 boxes, 0 overlaps).
+- Evidence: docs/evidence/D/D14/net/subnetting/ — 10 full 390×844 PNGs + 10 zoom crops (ORDERS 15:07 #3), all 20 opened and read; VIEWED.md cites each frame's crop; MD5SUMS.txt (20 lines). Shots: scripts/w2-subnet-scene-shots.mjs (DW_ONLY filter + per-step crops).
+- Next: osi/firewall phone scenes unless w3 claims them (yield rule stands); then the D-queue's lowest free.

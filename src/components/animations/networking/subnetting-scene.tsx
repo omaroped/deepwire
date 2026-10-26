@@ -15,6 +15,8 @@ import { motion } from "framer-motion";
 import { Scene, Device, Wire, Lbl, Chip, Note, Check } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { SubnettingLabels } from "./subnetting-labels";
+import { useNarrowViewport } from "@/hooks/useNarrowViewport";
+import { MSubnetStage, MStepOne, MStepBorrow, MStepMath, MStepReserved, MStepMap } from "./subnetting-scene-mobile";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -27,6 +29,19 @@ const ACC = "var(--mod-networking)";
 
 export function SubnettingScene({ step, labels }: GuidedSceneProps<SubnettingLabels>) {
   const L = labels;
+  /* L13 phone composition below 640 px — same steps, same truths. */
+  const narrow = useNarrowViewport(640);
+  if (narrow) {
+    return (
+      <MSubnetStage labels={L}>
+        {step === 0 ? <MStepOne labels={L} /> : null}
+        {step === 1 ? <MStepBorrow labels={L} /> : null}
+        {step === 2 ? <MStepMath labels={L} /> : null}
+        {step === 3 ? <MStepReserved labels={L} /> : null}
+        {step === 4 ? <MStepMap labels={L} /> : null}
+      </MSubnetStage>
+    );
+  }
   return (
     <Scene title={L.title} dwg="DWG NET-09 · SUBNETTING" accentVar={ACC}>
       <Lbl x={480} y={54} size={20} weight={700}>
@@ -237,7 +252,6 @@ function StepMath({ labels }: { labels: SubnettingLabels }) {
             <rect x={306} y={l.y - 22} width={348} height={44} rx={10} fill="var(--panel)" />
             <Lbl x={480} y={l.y + 1} size={l.size} weight={700} anchor="middle" fill={l.color}>
               {l.text}
-            
             </Lbl>
           </motion.g>
         ))}
@@ -299,8 +313,7 @@ function StepReserved({ labels }: { labels: SubnettingLabels }) {
         </Lbl>
         <Lbl x={320} y={418} size={13.5} weight={700} anchor="middle" fill="var(--ink)">
           192.168.1.0
-        
-            </Lbl>
+        </Lbl>
         <Lbl x={320} y={440} size={11.5} fill="var(--ink-2)">
           {labels.networkAddr}
         </Lbl>
@@ -312,8 +325,7 @@ function StepReserved({ labels }: { labels: SubnettingLabels }) {
         </Lbl>
         <Lbl x={640} y={418} size={13.5} weight={700} anchor="middle" fill="var(--ink)">
           192.168.1.63
-        
-            </Lbl>
+        </Lbl>
         <Lbl x={640} y={440} size={11.5} fill="var(--ink-2)">
           {labels.broadcastAddr}
         </Lbl>

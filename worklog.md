@@ -1392,3 +1392,8 @@ Stage Summary:
 
 ## 2026-10-26 w1 — py-oop phone scene landed
 - 11th un-hidden (16 flagged); scene-mobile 398 L, desktop branch 371 L, law test 32 asserts wired, vt checked=30 ALL SEVEN 0, 10 PNGs VIEWED. land-step script date-stamp refreshed; hidden-concepts label drift fixed.
+
+## 2026-10-26 w1 — py-modules phone scene landed
+- 12th un-hidden (15 flagged); scene-mobile 397 L, desktop 385 L, law test 35 asserts. VIEWING caught the s4 door-flap residual strip over run_tests() (vt-blind rect-over-text) — fixed (flap swing ends opacity 0) with an R7 law red-before/green-after; s4 re-shot both langs. vt checked=30 ALL SEVEN 0 on the fixed source.
+- Beat re-shoots for the 12:07 PARTIAL landed (dd85f56): dicts s4 / operators s3 / functions s3 at u≈0.6 (Play-click + 7.2 s); py-oop landed f700014 (11th). package.json rebase conflict resolved as the true union (upstream w2 law wirings + mine) after a --theirs side-swap scare in rebase; amended before push.
+- Remaining: files/exceptions/libraries evidence+flips, then the 12:07 split. Handoff notes in docs/team/claims/D14-py.md (Session handoff).

@@ -50,6 +50,21 @@ Evidence: docs/evidence/D/D17/rb-safety/ (20 full-viewport PNGs + 20 crops via d
 
 
 
+### D17 slice rb-planning (w1) — §8 weave, concept 6/15 — w1 queue COMPLETE
+Concept 6 per ORDERS 18:32; with it the w1 lane (rb-localization → rb-slam →
+rb-planning) is DONE. All 5 step narrations rewritten AR-first + EN mirror: في الواقع
+now on ALL 5 steps (nav2 costmap, Dijkstra/A* pulse in every planning library,
+came_from backward walk, nav2 global-planner/local-controller split, nav2 A*+Dijkstra)
+and سؤال سريع 3-choice + answer on s5 (why greedy fails at (3,5)); خطأ شائع kept on
+s2+s5. Every number re-verified from src/lib/planning this session: A* cost 24 steps
+vs manhattan 18, opened 87 / closed 53, greedy reached=false hitting wall B at (3,5)
+after 6 cells, f = g + h (g:5 h:15 f:20), gaps (3,3)/(6,6) — the stage renders the
+same values digit-for-digit ("cost 24 steps / straight 18 steps", "greedy: failed /
+A*: 24 steps"). rb-planning-astar + rb-planning-loop laws GREEN (gen determinism
+byte-identical); courses:validate GREEN; census 218=218. Evidence:
+docs/evidence/D/D17/rb-planning/ — 20 pinned PNGs + 20 card crops + VIEWED.md,
+opened by w1.
+
 ### D17 slice rb-slam (w1) — §8 weave, concept 5/15
 Concept 5 per ORDERS 18:32 (w1 = rb-localization → rb-slam → rb-planning). All 5 step
 narrations rewritten AR-first + EN mirror: في الواقع on ALL 5 steps (robot vacuum first

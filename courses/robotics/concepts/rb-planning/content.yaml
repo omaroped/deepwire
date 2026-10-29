@@ -70,45 +70,45 @@ steps:
   ar:
     - id: map
       title: "الأرضية تصير شبكة"
-      narration: "نحوّل الأرضية إلى شبكة خلايا: 12 عمودًا في 8 صفوف، كل خلية 0.5 متر فتصير الغرفة 6 في 4 أمتار. الخريطة هنا معروفة سلفًا — عمل (SLAM) هو من يرسمها حين تُجهل — نعلّم فيها جدارين محجورين، ونضع البداية أسفل اليسار والهدف أعلى اليمين. الخط المتقطع المستقيم بينهما مغرٍ جدًا — وسنرى قريبًا لماذا خادع."
+      narration: "نحوّل الأرضية إلى شبكة خلايا: 12 عمودًا في 8 صفوف، كل خلية 0.5 متر فتصير الغرفة 6 في 4 أمتار. الخريطة هنا معروفة سلفًا — عمل (SLAM) هو من يرسمها حين تُجهل — نعلّم فيها جدارين محجورين، ونضع البداية أسفل اليسار والهدف أعلى اليمين. الخط المتقطع المستقيم بينهما مغرٍ جدًا — وسنرى قريبًا لماذا خادع. في الواقع: خريطة التكلفة (costmap) في nav2 هي الشبكة نفسها بمفهوم أغنى — كل خلية تحمل تكلفة عبور، لا مجرد محجوز أو حر."
       duration: 12
     - id: frontier
       title: "الحدود المفتوحة والمغلقة"
-      narration: "A* توسّع حدودها طبقةً طبقة: الخلايا المغلقة حُسمت أمورها، والمفتوحة هي الحدود. الخلية المفتوحة تحمل ثلاثة أعداد: g ما مشيت، h ما بقي، f مجموعهما — خلية عند g:5 وh:15 فf:20. خطأ شائع: أن أكبر f هو الأفضل — العكس؛ A* تسحب أصغر f دائمًا، فأغلقت 53 خلية وفتحت 87 قبل أن تلمس الهدف."
+      narration: "A* توسّع حدودها طبقةً طبقة: الخلايا المغلقة حُسمت أمورها، والمفتوحة هي الحدود. الخلية المفتوحة تحمل ثلاثة أعداد: g ما مشيت، h ما بقي، f مجموعهما — خلية عند g:5 وh:15 فf:20. خطأ شائع: أن أكبر f هو الأفضل — العكس؛ A* تسحب أصغر f دائمًا، فأغلقت 53 خلية وفتحت 87 قبل أن تلمس الهدف. في الواقع: هذا النبض نفسه يدير Dijkstra وA* في كل مكتبة تخطيط — من حزم الروبوتات إلى ألعاب الفيديو."
       duration: 14
     - id: path
       title: "المسار يضيق بين الفتحتين"
-      narration: "حين تُغلق خلية الهدف نقرأ الطريق عكس مؤشر «من أين أتيت»: يضيق المسار عبر فتحة جدار B العلوية عند (3,3)، ثم يلتف إلى فتحة جدار A السفلية عند (6,6) — حرف S كامل. والثمن بالأرقام: 24 خطوة بدل 18 على خط مستقيم — الالتفاف ليس هدرًا بل ثمن الجدران."
+      narration: "حين تُغلق خلية الهدف نقرأ الطريق عكس مؤشر «من أين أتيت»: يضيق المسار عبر فتحة جدار B العلوية عند (3,3)، ثم يلتف إلى فتحة جدار A السفلية عند (6,6) — حرف S كامل. والثمن بالأرقام: 24 خطوة بدل 18 على خط مستقيم — الالتفاف ليس هدرًا بل ثمن الجدران. في الواقع: الاسترجاع العكسي عبر مؤشرات «من أين أتيت» هو نفسه في كل تنفيذ لـ A*: مصفوفة came_from تُقرأ من الهدف إلى البداية."
       duration: 13
     - id: drive
       title: "الروبوت يسير الجواب"
-      narration: "المخطط أعطى الجواب والروبوت ينفذه: يسير الروبوت الصغير فوق المسار المضاء خليةً خلية من البداية إلى الهدف. بالأرقام: 24 خطوة بواقع 0.5 متر للخلية تعني 12 مترًا سيرًا داخل غرفة طولها 6 أمتار. والتخطيط منفصل عن التنفيذ: المخطط يعيد الحساب حين تتغير الخريطة، والعجلات تنفذ الجواب بلا جدال."
+      narration: "المخطط أعطى الجواب والروبوت ينفذه: يسير الروبوت الصغير فوق المسار المضاء خليةً خلية من البداية إلى الهدف. بالأرقام: 24 خطوة بواقع 0.5 متر للخلية تعني 12 مترًا سيرًا داخل غرفة طولها 6 أمتار. والتخطيط منفصل عن التنفيذ: المخطط يعيد الحساب حين تتغير الخريطة، والعجلات تنفذ الجواب بلا جدال. في الواقع: هذا الفصل هو معمارية nav2 — مخطط عالمي يحسب المسار، ومتتبع محلي ينفذ أجزاءه لحظة بلحظة."
       duration: 12
     - id: greedy
       title: "الجشع يصطدم بالجدار"
-      narration: "الخط المستقيم الجشع يمشي نحو الهدف بلا نظرة حوله، فيصطدم بجدار B عند الخلية (3,5) فاشلًا. خطأ شائع: أن الجشع يخطط — لا يخطط، إنه يمشي ولا يرى إلا الهدف. أما A* فتسحب أصغر f فتقرأ الفتحة قبل العبور. وفي الواقع: مخطط (nav2) العام يشغّل A* وDijkstra فوق خريطة التكلفة قبل أن تتحرك عجلة."
+      narration: "الخط المستقيم الجشع يمشي نحو الهدف بلا نظرة حوله، فيصطدم بجدار B عند الخلية (3,5) فاشلًا. خطأ شائع: أن الجشع يخطط — لا يخطط، إنه يمشي ولا يرى إلا الهدف. أما A* فتسحب أصغر f فتقرأ الفتحة قبل العبور. وفي الواقع: مخطط (nav2) العام يشغّل A* وDijkstra فوق خريطة التكلفة قبل أن تتحرك عجلة. سؤال سريع: لماذا فشل الجشع عند الخلية (3,5)؟ أ) لأن قيمة h كانت خاطئة ب) لأنه لا ينظر إلا إلى الهدف فلا يرى الجدار ج) لأن الخريطة كانت خاطئة. الجواب: ب — الجشع بلا ذاكرة حدود؛ A* تحمل f في قرأت الفتحة قبل العبور."
       duration: 14
 
   en:
     - id: map
       title: "The floor becomes a grid"
-      narration: "We turn the floor into a grid: 12 columns by 8 rows, each cell 0.5 metres, so the room is 6 by 4 metres. The map here is known in advance — drawing it is SLAM's job when it is unknown — with two walls marked blocked, the start at the bottom-left and the goal at the top-right. The dashed straight line between them is very tempting — and we will soon see why it deceives."
+      narration: "We turn the floor into a grid: 12 columns by 8 rows, each cell 0.5 metres, so the room is 6 by 4 metres. The map here is known in advance — drawing it is SLAM's job when it is unknown — with two walls marked blocked, the start at the bottom-left and the goal at the top-right. The dashed straight line between them is very tempting — and we will soon see why it deceives. In real life: the nav2 costmap is this same grid with a richer idea — every cell carries a traversal cost, not just blocked or free."
       duration: 12
     - id: frontier
       title: "Open and closed cells"
-      narration: "A* expands its frontier layer by layer: closed cells are settled, open ones are the frontier still under review. An open cell carries three numbers: g walked so far, h still to go, f their sum — a cell at g:5 and h:15 gives f:20. Common mistake: the largest f is the best — the opposite; A* always pops the smallest f, closing 53 cells and opening 87 before it touches the goal."
+      narration: "A* expands its frontier layer by layer: closed cells are settled, open ones are the frontier still under review. An open cell carries three numbers: g walked so far, h still to go, f their sum — a cell at g:5 and h:15 gives f:20. Common mistake: the largest f is the best — the opposite; A* always pops the smallest f, closing 53 cells and opening 87 before it touches the goal. In real life: this same pulse drives Dijkstra and A* in every planning library — from robot stacks to video games."
       duration: 14
     - id: path
       title: "The S path through both gaps"
-      narration: "When the goal cell closes we read the route backwards along the «where did I come from» pointers: the path squeezes through wall B's top gap at (3,3), then curls to wall A's bottom gap at (6,6) — a full S. And the price in numbers: 24 steps instead of 18 on a straight line — the detour is not waste but the price of the walls."
+      narration: "When the goal cell closes we read the route backwards along the «where did I come from» pointers: the path squeezes through wall B's top gap at (3,3), then curls to wall A's bottom gap at (6,6) — a full S. And the price in numbers: 24 steps instead of 18 on a straight line — the detour is not waste but the price of the walls. In real life: the backward walk through the came-from pointers is the same in every A* implementation: the came_from array is read from goal to start."
       duration: 13
     - id: drive
       title: "The robot drives the answer"
-      narration: "The planner has given its answer and the robot executes it: the little robot walks the lit path cell by cell from start to goal. In numbers: 24 steps at 0.5 metres per cell mean 12 metres of driving inside a 6-metre room. Planning and execution stay separate: the planner recomputes when the map changes, and the wheels carry the answer out without argument."
+      narration: "The planner has given its answer and the robot executes it: the little robot walks the lit path cell by cell from start to goal. In numbers: 24 steps at 0.5 metres per cell mean 12 metres of driving inside a 6-metre room. Planning and execution stay separate: the planner recomputes when the map changes, and the wheels carry the answer out without argument. In real life: this separation is the nav2 architecture — a global planner computes the route, and a local controller executes it piece by piece."
       duration: 12
     - id: greedy
       title: "Greedy slams into the wall"
-      narration: "The greedy straight line walks toward the goal without a single look around, so it slams into wall B at cell (3,5) and stops, failed. Common mistake: greedy plans — it does not; it only walks and sees nothing but the goal. A* pops the smallest f and so reads the gap before crossing it. In real life: nav2's global planner runs A* and Dijkstra over the costmap before any wheel turns."
+      narration: "The greedy straight line walks toward the goal without a single look around, so it slams into wall B at cell (3,5) and stops, failed. Common mistake: greedy plans — it does not; it only walks and sees nothing but the goal. A* pops the smallest f and so reads the gap before crossing it. In real life: the nav2 global planner runs A* and Dijkstra over the costmap before any wheel turns. Quick check: why did greedy fail at cell (3,5)? a) Because h was wrong. b) Because it looks only at the goal and never sees the wall. c) Because the map was wrong. Answer: b — greedy keeps no frontier memory; A* carries f and so read the gap before crossing."
       duration: 14
 
 loop:

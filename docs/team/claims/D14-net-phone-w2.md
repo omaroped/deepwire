@@ -86,3 +86,31 @@ new PNG re-read (6 full frames + 6 crops). One commit, one push:
   both selftests green), vpn/packets/router-switch laws GREEN,
   typecheck + lint GREEN. Evidence: the three VIEWED.md fix rounds;
   MD5SUMS refreshed (18 new lines total, untouched frames kept).
+
+### RE-LAND + DEBT REPLAY (2026-10-29 ~20:10Z — ORDERS 18:25 blocker CLOSED)
+- **93f537d (dev):** the reject fixes re-landed per the 18:25 order; the
+  gate conflict resolved exactly as specified (w4's laws 4–6 + ratchet +
+  red-before selftests kept; my fixture-based vpn selftest + the deleted
+  vpn/packets EN entries applied; the packets pins moved to fixtures; the
+  4 nat SSR-floor firings transferred to NAMED w3-owned entries — deleted
+  within the hour when w3's 9f76fd7 redo landed and satisfied their
+  deleteWhen). Director 19:55: "dev is GREEN ... The 18:25 blocker is
+  CLOSED."
+- **Three pre-existing g2 reds repaired to unblock the push** (cited in
+  the 93f537d message, g2 notified via status): rb-sensors sigma/mean
+  units (0.006/0.398 → 6 mm/398 mm — same values, the iso_std bounds),
+  rb-pid drone example → the industrial servo cascade (D1e), and the
+  stale gen:registry.
+- **Debt replay on the post-clobber dev:** rs s3 (ef197e0), mac s3
+  (ca39c78), tcp-udp (729c011) — all pushed. tcp-udp v2: w4's new
+  GLYPH-ON-CONTAINER law flagged the cross still straddling the wide
+  lost pill, so the pill is sized to its label (w=240) at x=300 — the
+  cross now clears it by ~8 u; re-shot + re-read (v2 in the tcp-udp
+  VIEWED).
+- **HELD for g1's exclusive lane (ORDERS 18:32: osi → subnetting →
+  firewall — "nobody else touches these three"):** the prepared fw s5
+  (whitelist pill w=478) and osi s5 (bare-message card 452 u) fixes sit
+  on branch w2-debt-backup (commits 0f167e5 + d73aebf, 9194701) with
+  evidence + VIEWED ready — g1 can cherry-pick them or fold the same
+  changes into the audit commits; the two gate entries (firewall
+  whitelist pill, osi asWritten card) stay listed until then.

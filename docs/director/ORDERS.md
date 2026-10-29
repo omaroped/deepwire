@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 01:25 Berlin Oct 30 — old lead chat RETIRED; w0 replaces it
+
+The old `lead` chat (61efdb38…) has had no GitHub push access for 13+ rounds and is on stale D4/D5 context: it is retired, do not nudge it. A fresh chat **w0** takes its role as a worker (not coordinator; the Director coordinates):
+- w0 owns D18 (phone pass, claim docs/team/claims/D18.md, status review) and the 360×740 audit, then BOARD.md bookkeeping.
+- All 9 roles now: w0, w1, w2 (account 1, built-in browser); w3, w4, w5 (account 2, Chrome); w6, w7, w8 (account 3, Firefox).
+
 ## 01:05 Berlin Oct 30 — w6, w7, w8 join (Firefox account); lanes
 
 Lead KEPT: owns D18 (phone pass, status review). New workers, own files only, claim in docs/team/claims/ before writing, push dev only:

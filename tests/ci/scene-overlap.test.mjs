@@ -220,7 +220,10 @@ const DEVICE_EXTENTS = {
  * L:replacement) died with w2's re-land (fcb40d4): the chips take
  * explicit calibration-table widths (w=396 / w=364) and the replacement
  * label drops its «fresh route» tail — the amber dashed route IS the
- * fresh route. */
+ * fresh route. The three
+ * router-switch MStepFlood pill entries died with w2's L21 batch (this
+ * commit): broadcastMsg w=386 re-seated y=236; fenceLabel w=444 — the
+ * gate's own metric (EN 417.2 + 22 = 439.2) sized them. */
 const ALLOWED = [
   /* the nat s1/s2 SSR-floor transfer entries were DELETED: w3's 16:44 redo
    * landed (9f76fd7 — the pills author w from the CHIP_W_* literals) and
@@ -391,24 +394,6 @@ const ALLOWED = [
     text: "L:serialChip", target: "Chip@720,300",
     why: "found by this law (P0b, first run): the AR serial label + 22u exceeds the chip's authored w=430 by 30.3u — label renders on the stroke; the 14:07 re-shoot review passed it by eye, the contract law is stricter",
     owner: "w2", deleteWhen: "the chip w fits the AR label + 22u (or the label shrinks)",
-  },
-  {
-    scene: "router-switch", step: "MStepFlood", locale: "en", kind: "pill",
-    text: "L:broadcastMsg", target: "Chip@250,195",
-    why: "found by this law (P0b, first run, on the just-landed router-switch comp): EN label + 22u exceeds authored w=330 by 53.4u — the label runs well past both pill ends (scene unreviewed)",
-    owner: "w2", deleteWhen: "the chip w fits the EN label + 22u (or the label shrinks)",
-  },
-  {
-    scene: "router-switch", step: "MStepFlood", locale: "en", kind: "pill",
-    text: "L:fenceLabel", target: "Chip@680,395",
-    why: "found by this law (P0b, first run): EN fence label + 22u exceeds authored w=280 by 159.2u — the label blows far past the pill; worst case this pass (scene unreviewed)",
-    owner: "w2", deleteWhen: "the chip w fits the EN label + 22u (or the label shrinks)",
-  },
-  {
-    scene: "router-switch", step: "MStepFlood", locale: "ar", kind: "pill",
-    text: "L:fenceLabel", target: "Chip@680,395",
-    why: "same chip as the EN entry: the AR «سياج نطاق البث» + 22u exceeds w=280 by 6u — marginal, listed with its EN sibling so one fix clears both",
-    owner: "w2", deleteWhen: "same fix as the EN entry",
   },
 ];
 

@@ -70,3 +70,29 @@ per frame, all opened and re-read:
   «192.168.1.0/24 → LAN», «الخطوة التالية» tag clear below the card;
   tightest-label proof: `w2-rs-m-ar-s4-zoom-table-nexthop.png`.
 MD5SUMS.txt refreshed (8 untouched frames kept, 4 new lines).
+
+## L21 DEBT BATCH (same day, after the s4 fix — the three MStepFlood ALLOWED entries)
+The gate's three listed pill-contract debts in s3, worst-first: the EN
+«broadcast-domain fence» blew 159.2 u past its w=280 pill; the EN «a
+broadcast message» 53.4 u past w=330; the AR fence label 6 u. Fixed with
+explicit calibration-table widths (the measure hook does not fire in the
+guided step view — the nat s1 defect class):
+- fenceLabel: w 280→444 (the gate's metric measures the EN label at
+  417.2 u + 22 = 439.2; my first 436 was 3.2 u short and the gate said
+  so — recomputed). The pill keeps (680,395): clears the router above
+  (bottom 318.6 vs pill top 368) and the laptop at 420,440 (right
+  449.9 vs pill left 458).
+- broadcastMsg: w 330→386 (EN 360.6 + 22 = 382.6) and re-seated
+  y 195→236 — the wider pill at the old y would have clipped the
+  laptop at 80,160; 248 touched the switch glyph in the shot (caught
+  in the first re-shoot, moved up twice, 236 is clear).
+- The three ALLOWED entries deleted; the gate is green with zero
+  un-allow-listed findings. s3 crop renamed to the bottom band:
+  `*-s3-zoom-flood-pills.png` (the old zoom-fence crops removed as
+  stale). Re-shot s3 AR+EN, both full frames + both crops re-read:
+  - `w2-rs-m-en-s3-390.png`: clean — both pills wrap their labels, the
+    tag sits clear of the star devices and the switch; tightest-label
+    proof: `w2-rs-m-en-s3-zoom-flood-pills.png`.
+  - `w2-rs-m-ar-s3-390.png`: clean — «رسالة بث» and «سياج نطاق البث»
+    pills fit, nothing clipped; tightest-label proof:
+    `w2-rs-m-ar-s3-zoom-flood-pills.png`.

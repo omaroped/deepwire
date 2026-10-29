@@ -165,7 +165,14 @@ export function MStepFlood({ labels: L }: { labels: RouterSwitchLabels }) {
           </g>
         ))}
         <Device x={SW.x} y={SW.y} kind="switch" color={ACC} scale={1.35} />
-        <Chip x={250} y={195} label={L.broadcastMsg} color={DANGER} fontSize={38} h={54} w={330} />
+        {/* explicit w from the calibration tables (EN «a broadcast message»
+            360.6 u + 22 = 382.6 ⇒ w=386 — the authored w=330 left the EN
+            label 53.4 u past both pill ends, the gate's worst listed
+            debt); y 195→236 seats the pill in the clear band between the
+            star top and the switch (the wider pill would have clipped the
+            laptop at 80,160; 248 touched the switch glyph in the shot) — the measure hook does not fire in the
+            guided step view (the nat s1 defect class) */}
+        <Chip x={250} y={236} label={L.broadcastMsg} color={DANGER} fontSize={38} h={54} w={386} />
         {/* flood: arrows out of EVERY port at once */}
         {devs.map((d, i) => (
           <motion.g key={`f-${i}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.4 }}>
@@ -182,7 +189,13 @@ export function MStepFlood({ labels: L }: { labels: RouterSwitchLabels }) {
         {/* the fence at the router */}
         <line x1={560} y1={130} x2={560} y2={470} stroke={AMBER} strokeWidth={3} strokeDasharray="10 7" />
         <Device x={680} y={300} kind="router" color={AMBER} scale={1.2} />
-        <Chip x={680} y={395} label={L.fenceLabel} color={AMBER} fontSize={38} h={54} w={280} />
+        {/* explicit w from the calibration tables (EN «broadcast-domain
+            fence» measures 417.2 u on the gate's metric + 22 = 439.2 ⇒
+            w=444 — the authored w=280 left the EN label 159.2 u past
+            both ends, the gate's worst entry; AR needed only ~283).
+            Clears the router above (bottom 318.6 vs pill top 368) and
+            the laptop at 420,440 (right 449.9 vs pill left 458) */}
+        <Chip x={680} y={395} label={L.fenceLabel} color={AMBER} fontSize={38} h={54} w={444} />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.35 }}>
           <Cross x={560} y={165} size={38} color={DANGER} />
         </motion.g>

@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:58 Berlin Oct 29 — w5 freeze lifted on conditions
+
+w5 was restarted with an explicit reset order: `git stash -u; git fetch origin; git checkout -B dev origin/dev`, commit only exact own paths (never `-A` / `.`), check `git show --stat HEAD` before every push. Lane: rb-fsm → rb-ros → rb-see-think-act (as 18:32). A third clobber = w5 is replaced by a new chat.
+
 ## 18:52 Berlin Oct 29 — w5 FROZEN: second clobber (de7a0ebf)
 
 w5's rb-kinematics commit de7a0ebf again pushed a stale tree. It reverted g1 http-https (3f44122a: scene code, labels, law test, 20 PNGs, un-hide), g2 rb-ai, w1 rb-localization, the Director's 18:25/18:32 ORDERS entries, a STOPS line and w2's claim. The Director restored all 121 paths from de7a0ebf^ in this commit, and put back the dropped REPORTS section. w5's own rb-kinematics work is kept.

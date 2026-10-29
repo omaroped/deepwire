@@ -94,7 +94,7 @@ export const VPN_SCENE_LABELS: Record<"ar" | "en", VpnLabels> = {
     unwrapHint: "unwrapping at the gateway — the reply returns the same way",
     gateway: "VPN gateway",
     wrapperRemoved: "wrapper removed",
-    originalForwarded: "the original forwarded with its first address",
+    originalForwarded: "forwarded with its first address",
     replyReturns: "the reply returns wrapped",
     mapHint: "a tunnel for every need — as if distance didn't exist",
     remoteAccess: "Remote Access",

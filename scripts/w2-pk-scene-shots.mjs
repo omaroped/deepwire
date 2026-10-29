@@ -28,7 +28,7 @@ const CROPS = {
   2: { x: 40, y: 158, w: 420, h: 330, name: "header-card" },
   3: { x: 340, y: 150, w: 300, h: 240, name: "router-cloud" },
   4: { x: 40, y: 190, w: 900, h: 130, name: "queue-slots" },
-  5: { x: 400, y: 210, w: 560, h: 160, name: "loss-timeout" },
+  5: { x: 30, y: 398, w: 930, h: 142, name: "pills-timeout" },
 };
 
 const browser = await chromium.launch();

@@ -81,11 +81,15 @@ ok("the branch office box rides the map", STEPS.includes("{L.branchOffice}"));
 /* ---------- Law 7b (R7): the s4 chip clears the server; the packet clears the pill ----------
  * The Director's L10 reject on 9bd93e48: the 10.0.1.20 chip sat on the server
  * glyph and the returning packet sat on the reply pill. RED on the rejected
- * geometry, GREEN after the re-layout. */
+ * geometry, GREEN after the re-layout. The 16:49 Oct 29 review rejected the
+ * same frame again (the pill's authored w=440 vs the 443.8 u EN label; the
+ * glyph grazing the pill top) — the pill now takes its MEASURED width (no
+ * authored w, the Chip contract; the scene-overlap gate's P0b selftest pins
+ * the rejected w=440 as its fixture) and the glyph rides the wire at y=432. */
 {
   const chipY = Number(STEPS.match(/Chip x=\{800\} y=\{(\d+)\} label=\"10\.0\.1\.20\"/)[1]);
   const packetY = Number(STEPS.match(/MWrapped x=\{480\} y=\{(\d+)\}/g).slice(-1)[0].match(/y=\{(\d+)\}/)[1]);
-  const pillY = Number(STEPS.match(/Chip x=\{440\} y=\{(\d+)\} label=\{L\.replyReturns\}/)[1]);
+  const pillY = Number(STEPS.match(/Chip x=\{415\} y=\{(\d+)\} label=\{L\.replyReturns\}/)[1]);
   const SERVER = { x: 840, halfW: 50, y: 280, halfH: 48 }; /* the 1.5-scale glyph bbox */
   const CHIP_HALF = 27; /* the 54 u chip */
   const PACK_HALF = 29; /* the scaled wrapped packet */

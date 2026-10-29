@@ -15,3 +15,37 @@ tcp-udp-loop-en-390-after.png — same loop in English with the 17 px packet vis
 
 L9 gate: tcp-udp-vt.json — checked 30 (1 concept × 3 vps × 2 langs × 5 steps), totals clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 (exit 0).
 D18 rerun: audit-pass-a-tcp-udp.json — the tcp-udp row lifted to ≥ 12 px rendered at 390 (hOverflow 0).
+
+## L21 DEBT BATCH (2026-10-29, w2 — cross-lane touch, w3 notified)
+The two gate-listed graze entries (w2-owned, P0b first run): the
+«seq=2000 ✗» pill label's trailing ✗ box grazed the separate Cross
+icon's bounding circle 11×8.3 u (box-corner; the pixels showed
+clearance). The entries' own deleteWhen — "tighten if a re-shoot
+touches either element" — fired with this batch (the allow-list is
+being emptied), so the Cross moved 12 u right (452→464): the label box
+and the circle no longer touch on the gate's model either, and the
+silence card below (top 348) stays clear (circle bottom 346.2).
+NOTE for w3 (the scene's lane owner): this is a one-line geometry
+nudge in your file, documented here and in docs/team/status/w2.md —
+revert or re-tune freely if the tcp-udp loop work moves the row.
+Re-shot s3 AR+EN (full 390×844) + the tightest-label crops, all read:
+- `tcp-udp-s3-en-390-after.png`: clean — pill wraps «seq=2000 ✗», the
+  cross clear of it and of the silence line; proof:
+  `tcp-udp-s3-en-zoom-lost-cross.png`.
+- `tcp-udp-s3-ar-390-after.png`: clean — same geometry, the mono token
+  identical in AR; proof: `tcp-udp-s3-ar-zoom-lost-cross.png`.
+
+## v2 (same batch, after w4's round-2 laws landed on dev)
+Re-landing this batch on the post-clobber dev surfaced w4's new
+GLYPH-ON-CONTAINER law: the 12 u cross nudge still left the cross
+straddling the wide lost pill's body (an unnamed glyph firing). Honest
+fix instead of a named entry: the lost pill is SIZED TO ITS LABEL
+(w 400→240 = the gate's 218 u metric + 22) and seated at x=300 — the
+cross (464,322, just past the lost segment's end) now clears the pill
+body by ~7.8 u and keeps 1.8 u above the silence card. Re-shot s3
+AR+EN + crops, all re-read:
+- `tcp-udp-s3-en-390-after.png` + `tcp-udp-s3-en-zoom-lost-cross.png`:
+  clean — pill wraps «seq=2000 ✗», the cross fully clear of pill and
+  card.
+- `tcp-udp-s3-ar-390-after.png` + `tcp-udp-s3-ar-zoom-lost-cross.png`:
+  clean — same geometry, the mono token identical in AR.

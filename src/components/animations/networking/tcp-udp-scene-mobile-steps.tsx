@@ -131,8 +131,19 @@ export function MStepReliability({ labels: L }: { labels: TcpUdpLabels }) {
         <Check x={sx} y={252} size={38} color={GREEN} />
         {/* lost */}
         <line x1={cx} y1={296} x2={430} y2={318} stroke={DANGER} strokeWidth={3} strokeDasharray="8 8" />
-        <Chip x={330} y={282} label="seq=2000 ✗" color={DANGER} fontSize={38} h={62} w={400} />
-        <Cross x={452} y={322} size={38} color={DANGER} />
+        {/* the pill is sized to its label (240 = the gate's 218 u metric
+            + 22) and seated at x=300 so the death cross (452,322 — just
+            past the lost segment's end) clears the pill body by 7.8 u:
+            w4's glyph law flagged the old wide pill (130..530) as a
+            container the cross sat on; the narrower pill removes the
+            straddle instead of naming it */}
+        <Chip x={300} y={282} label="seq=2000 ✗" color={DANGER} fontSize={38} h={62} w={240} />
+        {/* the cross sits 12 u further right of the label's trailing ✗ box
+            (the gate's listed graze, 11×8.3 u box-corner — tightened as the
+            entry's own deleteWhen required once a re-shoot touched this
+            scene); the silence card below (top 348) stays clear (circle
+            bottom 346.2) */}
+        <Cross x={464} y={322} size={38} color={DANGER} />
         {/* the visible SILENCE GAP */}
         <rect x={60} y={348} width={840} height={68} rx={12} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={2} />
         <Lbl x={480} y={382} size={38} fill="var(--ink-2)">

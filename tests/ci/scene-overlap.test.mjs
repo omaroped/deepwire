@@ -372,18 +372,6 @@ const ALLOWED = [
     owner: "w2", deleteWhen: "the unwrap card or the check changes geometry (re-check then)",
   },
   {
-    scene: "tcp-udp", step: "MStepReliability", locale: "en", kind: "overlap",
-    text: "seq=2000 ✗", target: "Cross@452,322",
-    why: "found by this law (P0b, first run): the pill label's trailing ✗ box grazes the separate Cross icon's bounding circle 11×8.3u — box-corner graze; the review PNGs show glyph clearance, so this is a listed graze, not approved overlap — tighten if a re-shoot touches either element",
-    owner: "w2", deleteWhen: "any geometry change to the pill or the Cross (re-measure then)",
-  },
-  {
-    scene: "tcp-udp", step: "MStepReliability", locale: "ar", kind: "overlap",
-    text: "seq=2000 ✗", target: "Cross@452,322",
-    why: "same graze as the EN entry — the string is a direction-neutral mono token, identical box in AR",
-    owner: "w2", deleteWhen: "same as the EN entry",
-  },
-  {
     scene: "firewall", step: "MStepDefault", locale: "ar", kind: "pill",
     text: "L:whitelist", target: "Chip@480,130",
     why: "found by this law (P0b, first run): the AR whitelist label + the 22u padding contract exceeds the chip's authored w by 32.3u — the label renders on the stroke (the exact defect class the Director rejected on vpn EN s4); scene landed 1a521ddd, not yet reviewed",

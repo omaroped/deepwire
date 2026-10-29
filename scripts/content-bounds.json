@@ -441,6 +441,26 @@
         "PWM"
       ]
     },
+    "control_loop_hz": {
+      "min": 1,
+      "max": 20000,
+      "unit": "Hz",
+      "note": "control-loop rates, not PWM: home robot ~5 Hz, self-driving car ~50 Hz, motor current loop 8 kHz — the rb-sta CLOCK_ROWS ladder (tests/ci/rb-sta.test.mjs pins [\"5 Hz\",\"50 Hz\",\"8 kHz\"])",
+      "tokens": [
+        "هرتز",
+        "Hz",
+        {
+          "t": "kHz",
+          "m": 1000
+        },
+        "كيلوهرتز",
+        {
+          "t": "MHz",
+          "m": 1000000
+        },
+        "ميجاهرتز"
+      ]
+    },
     "gear_ratio": {
       "min": 0.01,
       "max": 9999,

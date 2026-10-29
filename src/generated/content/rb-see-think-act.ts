@@ -121,31 +121,31 @@ export const rbSeeThinkAct: BilingualConcept = {
       {
         "id": "spine",
         "title": "الحلقة التي يُبنى عليها كل شيء",
-        "narration": "أمامكم الدورة في أنقى صورة: عين تتوهج، فسهم يدخل صندوق التفكير، فسهم يخرج إلى محرك يتحرك، فسهم يعود من العالم إلى العين. هذه الحلقة هي عمود المقرر كله: كل درس قادم سيتوسع في صندوق واحد منها — والعودة هي السر: بلا سهم العودة لا توجد دورة أصلًا.",
+        "narration": "الفكرة: ثلاث مراحل على حلقة واحدة — يحسّ فتفكّر فيعمل — ثم يعود سهم العالم إلى العين فيبدأ الدور من جديد؛ بلا سهم العودة لا توجد دورة أصلًا. مثال بالأرقام: ثلاث مراحل فقط (إحساس، تفكير، عمل) تكرر نفسها بلا توقف — والعودة هي الحلقة الرابعة الخفية. في الواقع: كل درس قادم في هذا المقرر يتوسع في صندوق واحد من هذه الحلقة — المشغّلات في العمل، والحساسات في الإحساس، والتحكم والسلوك في التفكير.",
         "duration": 11
       },
       {
         "id": "blind",
         "title": "المكنسة العمياء",
-        "narration": "خذوا مكنستكم المنزلية مثالًا واتخيلوها بلا عودة: مسار مبرمج تكرره بلا تحقق. تحركت قدم الكرسي بعد تشغيلها فتصطدم بها وتواصل كأن شيئًا لم يكن — الحلقة المفتوحة تنفّذ ولا تسأل عن النتيجة، وثقتها العمياء تنتظر أول مفاجأة.",
+        "narration": "الفكرة: بلا سهم العودة تنفّذ الحلقة ولا تسأل عن النتيجة — أول مفاجأة تصطدم بها بلا دفاع. مثال بالأرقام: المسار المبرمج يمتد من 0.55 إلى 6.15 م، والصندوق يقطعه عند 3.7–4.2 م — فتصطدم المكنسة به منتصف المسار وتواصل كأن شيئًا لم يكن. خطأ شائع: ظن أن التنفيذ الدقيق للمسار يغني عن الإحساس — الدقة في خطةٍ عن عالمٍ قديم لا تنفع إن تغيّر العالم. في الواقع: غسالات الصحون القديمة مؤقّتٌ أعمى يدير الدورة كاملة مهما كان الحمل — حلقة مفتوحة في مطبخكم.",
         "duration": 12
       },
       {
         "id": "closed",
         "title": "الحلقة تُغلق",
-        "narration": "المكنسة الحقيقية تغلق الحلقة: نبضة استشعار، فمقارنة بالمسار المطلوب، فخطأ صغير، فتصحيح لطيف. راقبوا شريط الخطأ يتقلص مع كل دورة حتى يلتصق المسار الفعلي بالمطلوب — التغذية الراجعة تصنع الدقة لحظة بلحظة.",
+        "narration": "الفكرة: المكنسة الحقيقية تغلق الحلقة: نبضة استشعار، فمقارنة بالمسار المطلوب، فخطأ صغير، فتصحيح لطيف — ثم من جديد. مثال بالأرقام: شريط الخطأ على الشاشة يبدأ عريضًا بعد تجاوز الصندوق (عند 4.2 م) ويتقلص دورة بعد دورة حتى يبلغ الصفر عند نهاية المضمار (6.15 م) فيلتصق المسار الفعلي بالمطلوب. خطأ شائع: انتظار التصحيح الكبير الواحد — الدقة تُصنع من آلاف التصحيحات الصغيرة المتلاحقة لا من قرار واحد عبقري. في الواقع: روبوتات المستودعات تمزج الكاميرا والليدار ووحدة القياس بالقصور في كل دورة من دورات هذه الحلقة.",
         "duration": 12
       },
       {
         "id": "clock",
         "title": "ساعة الحلقة",
-        "narration": "الشاشة تعرض ساعة الحلقة: بضع دورات في الثانية تكفي المكنسة، وعشرات تكفي السيارة الذاتية، وآلاف تُدير حلقة تيار المحرك. والقاعدة الحاكمة: حلقة سريعة بسيطة الذكاء تتفوق على حلقة بطيئة عبقرية — لأن القرار المتأخر قرارٌ عن عالم قديم، والتأخير يتحول اصطدامًا.",
+        "narration": "الفكرة: للحلقة إيقاع يُقاس بتردد التحكم — كم دورة مكتملة في الثانية — والقرار المتأخر قرارٌ عن عالم قديم. مثال بالأرقام: سُلّم الشاشة يتكلم بالأرقام: 5 Hz تكفي المكنسة المنزلية، و50 Hz للسيارة الذاتية، و8 kHz تدير حلقة تيار المحرك. خطأ شائع: ظن أن الذكاء الأقوى يحتاج حلقة أبطأ — الحلقة السريعة الرخيصة تهزم البطيئة العبقرية لأن التأخير يتحول اصطدامًا. في الواقع: حلقة تيار المحرك عند 8 kHz تجري على متحكم إشارات رقمية (DSP) مخصص أصغر من راحة اليد.",
         "duration": 12
       },
       {
         "id": "bodies",
         "title": "أجساد مختلفة، دورة واحدة",
-        "narration": "ثلاثة أجساد متجاورة: مكنسة تتفادى قدم الأريكة، وروبوت استكشاف يختار طريقه بين الحواجز، وذراع تعاونية تتراجع عند كل لمسة بشرية. تحت الجلود الثلاثة تعمل الدورة ذاتها — وفي الدروس القادمة ندخل إلى الصناديق واحدة واحدة: المشغّلات، فالحساسات، فالتصحيح، فالسلوك.",
+        "narration": "الفكرة: ثلاثة أجساد متجاورة — مكنسة تتفادى قدم الأريكة، وروفر يختار طريقه بين الحواجز، وذراع تعاونية تتراجع عند كل لمسة بشرية — وتحتها جميعًا الدورة ذاتها. مثال بالأرقام: جسم المكنسة 0.40 م وذاع الذراع التعاونية يُحسب في نافذة 0.95 م — أجساد مختلفة جداً ودورة واحدة لا تتغير. في الواقع: على الحدود البحثية تتعلم نماذج الرؤية واللغة والعمل الحلقة كلها من طرف إلى طرف في نموذج واحد. سؤال سريع: أي عنصر يحوّل التنفيذ إلى حلقة؟ أ) المحرك ب) سهم العودة من العالم إلى العين ج) صندوق التفكير — الجواب: ب.",
         "duration": 12
       }
     ],
@@ -153,31 +153,31 @@ export const rbSeeThinkAct: BilingualConcept = {
       {
         "id": "spine",
         "title": "The loop everything is built on",
-        "narration": "Before you is the cycle in its purest form: a sensing eye glows, an arrow enters the thinking box, an arrow leaves toward a moving motor, and an arrow returns from the world to the eye. This loop is the spine of the whole course: every coming lesson expands one of its boxes — and the return arrow is the secret: without it there is no cycle at all.",
+        "narration": "The idea: three phases on one ring — it senses, then thinks, then acts — and the world's arrow returns to the eye so the turn starts anew; without the return arrow there is no cycle at all. Worked example: just three phases (sense, think, act) repeat without pause — and the return is the hidden fourth stroke. In real life: every coming lesson in this course expands one box of this loop — actuators into Act, sensors into Sense, control and behavior into Think.",
         "duration": 11
       },
       {
         "id": "blind",
         "title": "The blind vacuum",
-        "narration": "Take your home vacuum and imagine it with no return: a programmed path repeated without checking. The chair leg moved after it started, so it strikes it and continues as if nothing happened — the open loop executes and never asks about the result, its blind confidence waiting for the first surprise.",
+        "narration": "The idea: with no return arrow the loop executes and never asks about the result — the first surprise hits it defenseless. Worked example: the programmed lane runs from 0.55 to 6.15 m and the box cuts it at 3.7–4.2 m — the vacuum slams into it mid-route and carries on as if nothing happened. Common mistake: assuming faithful execution of the path removes the need for sensing — precision about an old world is useless once the world changes. In real life: old dishwashers are blind timers that run the whole cycle whatever the load — an open loop in your kitchen.",
         "duration": 12
       },
       {
         "id": "closed",
         "title": "Closing the loop",
-        "narration": "The real vacuum closes the loop: a sensing pulse, a comparison with the desired path, a small error, a gentle correction. Watch the error bar shrink with every cycle until the actual path hugs the target — feedback manufactures precision moment by moment.",
+        "narration": "The idea: the real vacuum closes the loop: a sensing pulse, a comparison with the desired path, a small error, a gentle correction — then again. Worked example: the error bar on screen starts wide after passing the box (at 4.2 m) and shrinks cycle after cycle until it hits zero at the end of the lane (6.15 m), the actual path hugging the target. Common mistake: waiting for the one big correction — precision is manufactured by thousands of small consecutive fixes, not one brilliant decision. In real life: warehouse robots blend camera, lidar and wheel odometry into every single cycle of this loop.",
         "duration": 12
       },
       {
         "id": "clock",
         "title": "The loop's clock",
-        "narration": "The screen shows the loop's clock: a few cycles per second suffice for the vacuum, tens for the self-driving car, thousands drive a motor current loop. And the governing rule: a fast loop with simple brains beats a slow brilliant one — because a late decision is a decision about an old world, and delay becomes collision.",
+        "narration": "The idea: the loop has a rhythm measured by the control frequency — how many completed cycles per second — and a late decision is a decision about an old world. Worked example: the screen's ladder speaks in numbers: 5 Hz suffices for the home vacuum, 50 Hz for the self-driving car, and 8 kHz drives a motor current loop. Common mistake: assuming stronger intelligence needs a slower loop — the fast cheap loop beats the slow brilliant one, because delay turns into collision. In real life: the 8 kHz motor current loop runs on a dedicated DSP smaller than your palm.",
         "duration": 12
       },
       {
         "id": "bodies",
         "title": "Different bodies, one loop",
-        "narration": "Three bodies side by side: a vacuum dodging a sofa leg, a rover picking its way between obstacles, a collaborative arm easing away at every human touch. Under all three skins runs the same cycle — and in the coming lessons we enter the boxes one by one: actuators, then sensors, then control, then behavior.",
+        "narration": "The idea: three bodies side by side — a vacuum dodging a sofa leg, a rover picking its way between obstacles, a collaborative arm easing away at every human touch — and under them all runs the same cycle. Worked example: the vacuum's body is 0.40 m and the cobot arm is fitted in a 0.95 m window — very different bodies, one unchanged loop. In real life: on the research frontier, vision-language-action models learn the whole loop end to end inside one model. Quick check: which element turns execution into a loop? a) the motor b) the return arrow from the world to the eye c) the think box — Answer: b.",
         "duration": 12
       }
     ]

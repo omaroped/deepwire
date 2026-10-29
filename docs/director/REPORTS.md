@@ -559,3 +559,13 @@ pure modules (poses/fk) — no scene .tsx edits. Census before/after: 218 = 218
 (24 full viewports AR/EN × 390/1440 + 24 card crops + VIEWED.md). L21 framing fix
 applied (card anchored below the sticky header; title visible at 390). Concept 1
 rb-ik re-framed in the same series (ea07f2d4).
+
+### D17 rb-see-think-act §8 teaching text (w5, this push — final lane concept per ORDERS 19:55)
+5 steps rewritten AR-first, EN mirror; law-pinned numbers only (PHASES see/think/act,
+lane 0.55–6.15 m, obstacle 3.7–4.2 m, CLOCK_ROWS 5 Hz/50 Hz/8 kHz, err→0, chassis
+0.40 m, cobot 0.95 m). خطأ شائع s2/s3/s4, في الواقع every step, سؤال سريع on s5.
+Census 218 = 218 (45/45, robotics 75). One bounds addition: robotics.control_loop_hz
+in scripts/content-bounds.json (the pwm_hz 50 Hz floor flagged the law-pinned 5 Hz
+home-robot loop rate; note cites the rb-sta pin). Evidence:
+docs/evidence/D/D17/rb-see-think-act/ (20 fulls + 20 card crops + VIEWED.md, L21
+card-anchor framing).

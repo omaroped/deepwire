@@ -67,11 +67,13 @@
  *      center falls inside a CARD/PILL box (authored <rect> with
  *      rx and real size; Chip bodies; raw <text> sites count as
  *      text too), the text box must sit inside the box with poke
- *      ≤ CONTAIN_TOL units per axis. CONTAIN_TOL = 12 u ≈ 4.4 px
- *      at the 390 review width: below that a poke is flush-pixel
- *      territory — vpn s1 «your device» ends flush with the café
- *      zone edge (~8–11 u) and was NOT flagged at review; the s4
- *      pill overflow pokes ~17.5 u per side and was. The smallest
+ *      ≤ CONTAIN_TOL units per axis. CONTAIN_TOL = 4 u ≈ 1.5 px
+ *      at the 390 review width (ORDERS 2026-10-29 16:44 (b):
+ *      "CONTAIN_TOL=16 is too loose … drop it to ≤4 and handle
+ *      exceptions as named allow-list entries") — anything wider
+ *      than a flush-pixel graze is a finding; a by-eye-passed
+ *      rider lives in ALLOWED as a NAMED entry (debt you can
+ *      see), never in the tolerance (debt you cannot). The smallest
  *      containing box wins (a label in a pill inside a card answers
  *      to the pill).
  *
@@ -90,14 +92,45 @@
  *      rb-mobile-stage.tsx. Wider viewports only widen the card,
  *      so pinning 390 pins the review standard exactly.
  *
- * RED-BEFORE (R7): checks 1–3 must FAIL on vpn EN s4 as it stands
- * right now. The live defects sit in ALLOWED (why + owner w2 — the
- * L11 fix order), deleted when w2's fix lands; the selftest re-runs
- * the containment detector with the list bypassed and asserts the
- * two EN firings, and asserts the AR strings stay SILENT (precision
- * — «الرد يعود مغلفًا» is shorter than the pill, and the AR MRow
- * fits the budget). The AR packet-on-pill case is an OVERLAP defect
- * and stays w2's fix item, not a containment entry.
+ *   4. SSR-FLOOR (ORDERS 2026-10-29 16:44, the nat s1/s2 reject) —
+ *      an auto-width Chip (no authored w) PAINTS the component's
+ *      46u minimum pill until the client measure corrects it
+ *      (text-prims.tsx). nat s1/s2 proved the transient is
+ *      screenshot-real: nat-s1-ar-zoom.png shows «203.0.113.7»
+ *      (~76u rendered) inside the 46u first-paint pill. The law:
+ *      a chip with no authored w whose label needs more than
+ *      SSR_FLOOR + CONTAIN_TOL must carry an authored w (the
+ *      fix order: "size the pill to the measured text (or use
+ *      the Chip measure hook)").
+ *
+ *   5. CONTAINER PAIRS (the packets s5 reject class) — two
+ *      card/pill boxes in the same step must NEST (one properly
+ *      inside the other) or keep ≥ CONTAIN_TOL clearance;
+ *      partial overlap (boundaries crossing) or sub-tolerance
+ *      gap = finding. This is the law that sees a pill sitting
+ *      on a neighbouring pill/card — invisible to the text
+ *      passes above.
+ *
+ *   6. GLYPH ON CONTAINER (the packets s5 "dot glyph sits on the
+ *      card" reject) — icon-class glyphs (Check/Cross/timer dots)
+ *      must not sit on or cross a card/pill box. Device/zone
+ *      placements are semantic and stay out of this law.
+ *
+ * SKIPPED-SITES RATCHET (ORDERS 2026-10-29 16:44 (c)): the count
+ * of dynamic sites the extractor honestly skips may only go DOWN
+ * (SKIPPED_RATCHET below); it grew 111 → 198 when P0b landed —
+ * that direction stops here.
+ *
+ * RED-BEFORE (R7), per ORDERS 2026-10-29 16:44: the gate HOLDS RED on
+ * every Director-flagged rejection — the vpn EN s4 pill + panel row
+ * (their allow-list entries were REMOVED per (a): an allow-list must
+ * never absorb rejection debt), nat s1/s2 «203.0.113.7» (the SSR-floor
+ * law), packets s5 (the pair + glyph laws) and the rejected
+ * router-switch s4 (route rows + the «الخطة التالية» pill 100×37u into
+ * the routing-table card). The selftests pin each firing (and the AR
+ * precision strings stay SILENT) so the red cannot rot into silence;
+ * the green-after is w2's/w3's fixes landing and these findings
+ * disappearing from the live set.
  */
 import { ok, strictEq, failures } from "./assert.mjs";
 import fs from "node:fs";
@@ -107,15 +140,23 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const NET = path.join(__dirname, "../../src/components/animations/networking");
 const TOL = 4; /* units of required intrusion on BOTH axes (overlap pass) */
-/* P0b poke tolerance, calibrated on the shipped fonts (see the metric block
- * below): the tcp-udp s3 banner rides 13u over its hairline banner
- * (canvas-measured — invisible at the review width, passed by review
- * twice), while the osi s5 bare-message line rides 34.2u out of its card
- * (clearly visible in w2-osi-m-en-s5-390.png). 16u ≈ 6.0 px at 390 /
- * 5.1 px at 360 separates the two with honest margin on both sides. */
-const CONTAIN_TOL = 16;
+/* P0b poke tolerance — ORDERS 2026-10-29 16:44 (b): "CONTAIN_TOL=16 is
+ * too loose, and 'the Director passed it twice' is not a reason. Drop it
+ * to ≤4 and handle exceptions as named allow-list entries." So 4 u ≈ 1.5 px
+ * at the 390 review width: anything wider than a flush-pixel graze is a
+ * finding; a by-eye-passed rider (the tcp-udp s3 banner's measured 13u)
+ * lives in ALLOWED as a NAMED entry with why + owner + deleteWhen — an
+ * allow-list entry is debt you can see, a loose tolerance is debt you
+ * cannot. */
+const CONTAIN_TOL = 4;
 const MROW_BUDGET = 296; /* CSS px of MRow content width at the 390 review width (see header) */
 const CHIP_PAD = 22; /* the Chip component's own padding contract (text-prims.tsx: width = measured + 22) */
+const SSR_FLOOR = 46; /* the Chip component's SSR first-paint minimum (text-prims.tsx: max(46, measured+22)) */
+/* The skipped-dynamic-sites ratchet (ORDERS 2026-10-29 16:44 (c)): the
+ * count may only go DOWN. Pinned at the post-(c) run of this round;
+ * lower it as sites get resolved (map unrolls, helper evals), never
+ * raise it — a number that can go up is not a ratchet. */
+const SKIPPED_RATCHET = 142;
 
 /* ---------- scene discovery: every *-scene-mobile-steps.tsx ---------- */
 const stepFiles = fs.readdirSync(NET).filter((f) => f.endsWith("-scene-mobile-steps.tsx")).sort();
@@ -163,24 +204,156 @@ const DEVICE_EXTENTS = {
  * icon 590 / label 782, re-shot AR+EN). The red-before proof lives on in
  * the selftest below, which re-runs the detector on the documented
  * rejected geometry. */
+/* The TWO vpn EN s4 CONTAINMENT entries (the pill contract + the panel
+ * row — the ORDERS 16:49 L11 rejection debt) were DELETED per ORDERS
+ * 2026-10-29 16:44 (a): "An allow-list must never absorb rejection debt.
+ * Remove those entries so the gate goes red until w2's fix lands." The
+ * gate now HOLDS RED on those two firings (and on nat s1/s2 + packets s5
+ * — the other L10 rejects — via the ssrfloor/rects/glyph laws) until the
+ * fixes land; the selftests pin the exact firings so the red cannot
+ * rot into silence. */
 const ALLOWED = [
   {
-    scene: "vpn", step: "MStepUnwrap", locale: "en", kind: "pill",
-    text: "L:replyReturns", target: "Chip@440,508",
-    why: "ORDERS 16:49 review of 1b69c90: «the reply returns wrapped» pokes ~17u past BOTH ends of its authored w=440 pill (visible in w2-vpn-m-en-s4-390.png) — rejection debt L11, fix = wrap/shrink the label or widen the pill",
-    owner: "w2", deleteWhen: "the s4 re-shoot lands with the label inside the pill (it must pass this law)",
-  },
-  {
-    scene: "vpn", step: "MStepUnwrap", locale: "en", kind: "mrow",
-    text: "L:originalForwarded", target: "MRow(10.0.1.20)",
-    why: "ORDERS 16:49 review of 1b69c90: the row label (shrink-0) + mono value overflow the panel card's content width — the value clips to «10.0.1.2(» at the card's right edge in w2-vpn-m-en-s4-390.png — rejection debt L11",
-    owner: "w2", deleteWhen: "the s4 re-shoot lands with the row inside the card (shorter label or smaller value)",
+    scene: "tcp-udp", step: "MStepReliability", locale: "en", kind: "box",
+    text: "L:timeoutSilence", target: "rect@60,348 840×68",
+    why: "ORDERS 2026-10-29 16:44 (b): the s3 silence banner string measures 22.79em (canvas) in the 840u hairline banner — pokes ~13u per end, invisible at the review width and passed by eye twice (16:49 + 16:44 kept the scene ACCEPTED); under CONTAIN_TOL=4 it is a NAMED rider, not a loose tolerance — re-measure on any banner edit",
+    owner: "w2", deleteWhen: "any geometry or copy change to the s3 banner (re-shoot then)",
   },
   {
     scene: "osi", step: "MStepUp", locale: "en", kind: "box",
     text: "L:asWritten", target: "rect@100,240 340×100",
     why: "found by this law (P0b, first run): «exactly as it was written» measures 408.5u (canvas) in a 340u card — pokes 35u per side, visible in w2-osi-m-en-s5-390.png (the line starts left of the violet card edge)",
     owner: "w2", deleteWhen: "the s5 line fits its card (wrap, shrink, or widen)",
+  },
+  /* ---- riders surfaced by CONTAIN_TOL 16 → 4 (ORDERS 2026-10-29 16:44 (b)):
+   * by-eye-passed flush pokes, now NAMED entries instead of tolerance ---- */
+  {
+    scene: "firewall", step: "MStepStateful", locale: "en", kind: "box",
+    text: "L:connRow", target: "rect@170,105 620×100",
+    why: "first firing under CONTAIN_TOL=4: the EN conn-track row label pokes 6.6u (≈2.5px at 390) past its card — flush-pixel territory, the scene passed review; named per (b) instead of loosening the tolerance",
+    owner: "w2", deleteWhen: "any geometry or copy change to the conn-track card (re-measure then)",
+  },
+  {
+    scene: "firewall", step: "MStepStateful", locale: "ar", kind: "box",
+    text: "L:connRow", target: "rect@170,105 620×100",
+    why: "same rider as the EN entry — the AR row measures within 6.6u of it under the shaping model",
+    owner: "w2", deleteWhen: "same as the EN entry",
+  },
+  {
+    scene: "http-https", step: "MStepHttps", locale: "en", kind: "box",
+    text: "L:scrambled", target: "rect@360,150 300×180",
+    why: "first firing under CONTAIN_TOL=4: the EN scrambled-line label pokes 7.6u (≈2.9px) past the card — flush-pixel territory, scene ACCEPTED at review; named per (b)",
+    owner: "w2", deleteWhen: "any geometry or copy change to the https card (re-measure then)",
+  },
+  {
+    scene: "http-https", step: "MStepHttps", locale: "ar", kind: "box",
+    text: "L:scrambled", target: "rect@360,150 300×180",
+    why: "same rider as the EN entry — AR measures 9.8u under the shaping model",
+    owner: "w2", deleteWhen: "same as the EN entry",
+  },
+  {
+    scene: "mac-address", step: "MStepLocal", locale: "en", kind: "box",
+    text: "L:tableRowLaptop", target: "rect@250,124 670×126",
+    why: "first firing under CONTAIN_TOL=4: the EN laptop row pokes 7.6u (≈2.9px) past its table card — flush-pixel territory, scene ACCEPTED at review; named per (b)",
+    owner: "w2", deleteWhen: "any geometry or copy change to the local table (re-measure then)",
+  },
+  {
+    scene: "mac-address", step: "MStepLocal", locale: "ar", kind: "box",
+    text: "L:tableRowLaptop", target: "rect@250,124 670×126",
+    why: "same rider as the EN entry — AR measures 9.8u under the shaping model",
+    owner: "w2", deleteWhen: "same as the EN entry",
+  },
+  /* ---- by-design container/glyph geometry the new pair laws see (all in
+   * Director-ACCEPTED frames): documented here so the laws stay general ---- */
+  {
+    scene: "dhcp", step: "MStepOffer", locale: "en", kind: "glyph",
+    text: "Dot@160,333", target: "rect@110,258 740×266",
+    why: "the bundle row's own bullet dot (r=4.5, fill=b.color) inside the offer card — part of the row composition, not an overlay",
+    owner: "w2", deleteWhen: "the bundle rows change shape (re-check then)",
+  },
+  {
+    scene: "dhcp", step: "MStepOffer", locale: "en", kind: "glyph",
+    text: "Dot@160,333", target: "rect@140,316 680×34",
+    why: "the bundle row's own bullet dot inside its OWN row rect (the extractor's leading-term eval sees the i=0 row) — by construction",
+    owner: "w2", deleteWhen: "the bundle rows change shape (re-check then)",
+  },
+  {
+    scene: "dhcp", step: "MStepRequest", locale: "en", kind: "glyph",
+    text: "Check@196,507", target: "rect@150,478 660×58",
+    why: "the green ✓ badge INSIDE the official-lease card — the card's own design (rect+check+label composed as one)",
+    owner: "w2", deleteWhen: "the official-lease card changes shape (re-check then)",
+  },
+  {
+    scene: "firewall", step: "MStepRules", locale: "en", kind: "glyph",
+    text: "Check@600,290", target: "rect@60,172 600×250",
+    why: "the rule-matched ✓ inside the rules card — the card's own design, not an overlay",
+    owner: "w2", deleteWhen: "the rules card changes shape (re-check then)",
+  },
+  {
+    scene: "http-https", step: "MStepHttps", locale: "en", kind: "rects",
+    text: "Chip@510,150", target: "rect@360,150 300×180",
+    why: "the violet «tunnel» badge pinned ON the card's top edge (chip y 121..179 vs card y1=150 — half above, half below), centered — badge design, scene ACCEPTED",
+    owner: "w2", deleteWhen: "the badge or the card moves (re-check then)",
+  },
+  {
+    scene: "mac-address", step: "MStepTwoCards", locale: "en", kind: "glyph",
+    text: "Check@874,308", target: "rect@440,288 480×168",
+    why: "the gold ✓ at the MAC card's top-right corner, crossing the edge by ~5u — corner-badge design, scene ACCEPTED",
+    owner: "w2", deleteWhen: "the MAC card or the check moves (re-check then)",
+  },
+  {
+    scene: "mac-address", step: "MStepLocal", locale: "en", kind: "glyph",
+    text: "Dot@470,310", target: "rect@36,64 888×284",
+    why: "the blue legend dot (r=7) inside the local-table card — part of the legend composition",
+    owner: "w2", deleteWhen: "the legend changes (re-check then)",
+  },
+  {
+    scene: "mac-address", step: "MStepLocal", locale: "en", kind: "glyph",
+    text: "Dot@770,310", target: "rect@36,64 888×284",
+    why: "the green legend dot (r=7) inside the local-table card — same legend composition",
+    owner: "w2", deleteWhen: "the legend changes (re-check then)",
+  },
+  {
+    scene: "subnetting", step: "MStepOne", locale: "en", kind: "rects",
+    text: "Chip@790,166", target: "rect@60,125 840×335",
+    why: "the «/24 · 256» chip rides the big card's right edge (chip x2=915 vs card x2=900 — 15u poke), scene ACCEPTED at review — listed so the pair law stays general; tighten if a re-shoot touches either",
+    owner: "w2", deleteWhen: "the chip or the card changes geometry (re-measure then)",
+  },
+  {
+    scene: "subnetting", step: "MStepOne", locale: "en", kind: "glyph",
+    text: "Dot@480,296", target: "rect@60,125 840×335",
+    why: "the red borrowed-bits marker dot (r=10) inside the subnet map card — part of the map composition",
+    owner: "w2", deleteWhen: "the map changes (re-check then)",
+  },
+  {
+    scene: "tcp-udp", step: "MStepReliability", locale: "en", kind: "glyph",
+    text: "Cross@452,322", target: "Chip@330,282",
+    why: "the body-level sibling of the two allow-listed graze entries below (the seq pill's box grazes the Cross circle 11×8.3u) — same listed graze at container scale, review PNGs show glyph clearance",
+    owner: "w2", deleteWhen: "any geometry change to the pill or the Cross (re-measure then)",
+  },
+  {
+    scene: "vpn", step: "MStepTunnel", locale: "en", kind: "rects",
+    text: "Chip@480,204", target: "rect@230,236 500×110",
+    why: "the violet «tunnel» chip hangs 3u above its tunnel card (y2=233 vs card y1=236) — reads as attached by design, scene ACCEPTED; named so the pair law stays general",
+    owner: "w2", deleteWhen: "the chip or the tunnel card moves (re-measure then)",
+  },
+  {
+    scene: "ports", step: "MStepWhy", locale: "ar", kind: "overlap",
+    text: "L:device", target: "Device:pc@600,170",
+    why: "found when the Device quote-strip fix let literal-kind devices resolve (P0b round 2): the AR device label's box grazes the pc glyph's bounding box 91.7×4.3u — 4.3u on y is the box model's stroke-pad territory and the frame is Director-ACCEPTED; AR-only (the AR half-height model is 0.68 vs EN 0.62) — re-measure if the label or the device moves",
+    owner: "w2", deleteWhen: "any geometry change to the why-step device row (re-measure then)",
+  },
+  {
+    scene: "vpn", step: "MStepOpen", locale: "en", kind: "overlap",
+    text: "L:cafe", target: "Device:router@330,128",
+    why: "found when the Device quote-strip fix let literal-kind devices resolve (P0b round 2): the café label's box meets the router glyph's bounding box 7.6×29.8u — the router extents reach 33.5u up for the antenna tips while the visible body is clear; Director-ACCEPTED frame — re-measure if either moves",
+    owner: "w2", deleteWhen: "any geometry change to the open-step café or router (re-measure then)",
+  },
+  {
+    scene: "vpn", step: "MStepUnwrap", locale: "en", kind: "glyph",
+    text: "Check@590,172", target: "rect@554,136 398×72",
+    why: "Law 7c's re-positioned check (ORDERS 14:07 fix, icon 590 / label 782) lives INSIDE the unwrap card by design — the card composes icon + label; the glyph law flags any icon-on-card, so the reviewed design is named here",
+    owner: "w2", deleteWhen: "the unwrap card or the check changes geometry (re-check then)",
   },
   {
     scene: "tcp-udp", step: "MStepReliability", locale: "en", kind: "overlap",
@@ -332,15 +505,21 @@ function resolveChild(raw, labels, locale, consts, ctx) {
   let s = raw;
   if (s.startsWith("{") && s.endsWith("}")) s = s.slice(1, -1);
   if (!s.includes("{")) {
-    /* P0b fix: attr-path expressions arrive brace-stripped (parseAttrs
-     * label=, MRow label/value=) — a bare L.key there used to fall through
-     * to PLAIN TEXT, so every chip label's modeled width was the literal
-     * «L.key» string, not the real label. That is exactly how the vpn s4
-     * pill overflow (real string ~475u vs the literal's ~282u) slipped
-     * past the overlap pass. Resolve the bare key here; anything else
-     * that is not plain text stays an honest skip. */
+    /* P0b fix (round 2, ORDERS 2026-10-29): attr-path expressions arrive
+     * brace-stripped (parseAttrs label=, MRow label/value=) — a bare L.key
+     * there used to fall through to PLAIN TEXT (fixed in round 1); the same
+     * fall-through hit BARE STRING CONSTS: nat's Chip label={PUB_IP} was
+     * modeled as the literal «PUB_IP» (6 chars ≈ 50u) instead of the real
+     * «203.0.113.7» (~96u) — exactly how the nat s1/s2 SSR-floor defect
+     * stayed invisible to the pill passes. Resolve bare const identifiers
+     * here; anything else that is not plain text stays an honest skip. */
     const bareKey = s.trim().match(/^L\.(\w+)$/);
     if (bareKey) return resolveKey(bareKey[1], labels, locale, consts);
+    const bareConst = s.trim().match(/^(\w+)$/);
+    if (bareConst && consts.str.has(bareConst[1])) {
+      if (ctx) ctx.constKey = bareConst[1];
+      return consts.str.get(bareConst[1]);
+    }
     return s.trim().length ? s.trim() : null; /* plain text */
   }
   /* template / JSX expression: walk chunks */
@@ -445,7 +624,12 @@ function parseAttrs(attrSrc, labels, locale, consts) {
   el.scale = num(attrSrc, "scale");
   const anchor = attrRaw(attrSrc, "anchor");
   el.anchor = anchor ? anchor.replace(/["{}]/g, "") : "middle";
-  el.kind = attrRaw(attrSrc, "kind");
+  /* the kind attr feeds DEVICE_EXTENTS[kind] — strip the quotes/braces
+   * attrRaw keeps (a literal kind="laptop" used to stay "laptop"-with-quotes
+   * and miss the table, skipping EVERY literal Device — the biggest skip
+   * bucket in the pre-ratchet counter). Object/map kinds (kind={d.kind})
+   * stay unresolved and skip honestly. */
+  el.kind = (attrRaw(attrSrc, "kind") ?? null)?.replace(/["{}]/g, "") ?? null;
   el.w = num(attrSrc, "w");
   el.h = num(attrSrc, "h");
   const labelRaw = attrRaw(attrSrc, "label");
@@ -477,7 +661,8 @@ function extractScene(slug, stepsSrc, labels) {
     body: src.slice(mk.at, i + 1 < marks.length ? marks[i + 1].at : src.length),
   }));
 
-  const report = { slug, steps: [], texts: 0, targets: 0, skipped: 0, findings: [], contain: [], contained: 0, pillsChecked: 0, mrowsChecked: 0 };
+  const report = { slug, steps: [], texts: 0, targets: 0, skipped: 0, skips: {}, findings: [], contain: [], contained: 0, pillsChecked: 0, mrowsChecked: 0, rectsChecked: 0, glyphsChecked: 0 };
+  const skipIt = (why) => { report.skipped++; report.skips[why] = (report.skips[why] ?? 0) + 1; };
   const locals = LOCAL_GLYPHS[slug] ?? {};
 
   for (const step of steps) {
@@ -494,16 +679,16 @@ function extractScene(slug, stepsSrc, labels) {
         const ctxEn = {}, ctxAr = {};
         const en = resolveChild(mm[2], labels, "en", consts, ctxEn);
         const ar = resolveChild(mm[2], labels, "ar", consts, ctxAr);
-        if (en == null || ar == null) { report.skipped++; continue; }
-        if (el.x == null || el.y == null || el.size == null) { report.skipped++; continue; }
+        if (en == null || ar == null) { skipIt("lbl-label"); continue; }
+        if (el.x == null || el.y == null || el.size == null) { skipIt("lbl-pos"); continue; }
         const key = (mm[2].match(/L\.(\w+)/) || [])[1] ?? ctxEn.constKey ?? null;
         texts.push({ x: el.x, y: el.y, size: el.size, weight: el.weight, anchor: el.anchor, textEn: en, textAr: ar, key, where: `Lbl@${el.x},${el.y}` });
-      } catch { report.skipped++; }
+      } catch { skipIt("lbl-throw"); }
     }
     /* Chip: body box + its own label text (self-pair exempt) */
     for (const mm of body.matchAll(/<Chip\b([^>]*?)\/>/g)) {
       const el = parseAttrs(mm[1], labels, "en", consts);
-      if (el.x == null || el.y == null) { report.skipped++; continue; }
+      if (el.x == null || el.y == null) { skipIt("chip-pos"); continue; }
       const boxes = {};
       const labelsByLoc = {};
       let sizeRef = null;
@@ -515,8 +700,22 @@ function extractScene(slug, stepsSrc, labels) {
         boxes[loc] = { x1: el.x - w / 2, x2: el.x + w / 2, y1: el.y - h / 2, y2: el.y + h / 2 };
         labelsByLoc[loc] = e2.label;
         sizeRef = e2.size;
+        /* the SSR-FLOOR law (P0b round 2, ORDERS 2026-10-29): an auto-width
+         * chip paints the 46u minimum pill until the client measure lands;
+         * a label needing more than floor+TOL flashes out of the pill —
+         * screenshot-real (nat s1/s2). The fix is an authored w. */
+        if (e2.w == null) {
+          const need = textWidthUnits(e2.label, e2.size, 500) + CHIP_PAD;
+          if (need - SSR_FLOOR > CONTAIN_TOL) {
+            report.contain.push({
+              scene: slug, step: step.name, locale: loc, kind: "ssrfloor",
+              text: e2.labelKey ? `L:${e2.labelKey}` : e2.label,
+              container: `Chip@${el.x},${el.y}`, over: Math.round((need - SSR_FLOOR) * 10) / 10,
+            });
+          }
+        }
       }
-      if (!boxes.en && !boxes.ar) { report.skipped++; continue; }
+      if (!boxes.en && !boxes.ar) { skipIt("chip-label"); continue; }
       targets.push({ kind: "Chip", box: boxes.en ?? boxes.ar, boxAr: boxes.ar ?? boxes.en, desc: `Chip@${el.x},${el.y}` });
       if (boxes.en && boxes.ar) {
         texts.push({
@@ -528,17 +727,30 @@ function extractScene(slug, stepsSrc, labels) {
       /* the chip body is a containment parent for its own label (P0b pill fit) */
       if (boxes.en) rectBoxes.push({ box: boxes.en, desc: `Chip@${el.x},${el.y}`, chipAr: boxes.ar });
     }
-    /* Check / Cross icons */
+    /* Check / Cross icons — icon-class glyphs also feed the
+     * GLYPH-ON-CONTAINER law below (P0b round 2) */
+    const glyphBoxes = []; /* icon-class glyph boxes: Check/Cross/timer dots */
     for (const mm of body.matchAll(/<(Check|Cross)\b([^>]*?)\/>/g)) {
       const el = parseAttrs(mm[2], labels, "en", consts);
-      if (el.x == null || el.y == null) { report.skipped++; continue; }
+      if (el.x == null || el.y == null) { skipIt("icon-pos"); continue; }
       const r = 11 * ((el.size ?? 18) / 18) + 1.5;
-      targets.push({ kind: mm[1], box: { x1: el.x - r, x2: el.x + r, y1: el.y - r, y2: el.y + r }, desc: `${mm[1]}@${el.x},${el.y}` });
+      const box = { x1: el.x - r, x2: el.x + r, y1: el.y - r, y2: el.y + r };
+      targets.push({ kind: mm[1], box, desc: `${mm[1]}@${el.x},${el.y}` });
+      glyphBoxes.push({ box, desc: `${mm[1]}@${el.x},${el.y}` });
+    }
+    /* timer/progress dots (motion.circle et al) — the packets s5 class */
+    for (const mm of body.matchAll(/<(?:motion\.)?circle\b([^>]*?)\/>/g)) {
+      const numA = makeAttrNum(consts);
+      const cx = numA(mm[1], "cx"), cy = numA(mm[1], "cy"), rRaw = numA(mm[1], "r");
+      if (cx == null || cy == null || rRaw == null) { skipIt("circle-pos"); continue; }
+      const rr = rRaw + 1.5;
+      const box = { x1: cx - rr, x2: cx + rr, y1: cy - rr, y2: cy + rr };
+      glyphBoxes.push({ box, desc: `Dot@${cx},${cy}` });
     }
     /* Device glyphs */
     for (const mm of body.matchAll(/<Device\b([^>]*?)\/>/g)) {
       const el = parseAttrs(mm[1], labels, "en", consts);
-      if (el.x == null || el.y == null || !el.kind || !DEVICE_EXTENTS[el.kind]) { report.skipped++; continue; }
+      if (el.x == null || el.y == null || !el.kind || !DEVICE_EXTENTS[el.kind]) { skipIt("device"); continue; }
       const ext = DEVICE_EXTENTS[el.kind];
       const sc = el.scale ?? 1;
       targets.push({
@@ -552,7 +764,7 @@ function extractScene(slug, stepsSrc, labels) {
       const re = model.corner ? new RegExp(`<${name}\\b([^>]*?)/>`, "g") : new RegExp(`<${name}\\b([^>]*?)\\/>`, "g");
       for (const mm of body.matchAll(re)) {
         const el = parseAttrs(mm[1], labels, "en", consts);
-        if (el.x == null || el.y == null) { report.skipped++; continue; }
+        if (el.x == null || el.y == null) { skipIt("glyph-pos"); continue; }
         let box;
         if (model.corner) {
           const w = el.w ?? 300, h = el.h ?? 170;
@@ -572,7 +784,7 @@ function extractScene(slug, stepsSrc, labels) {
       const wEl = makeAttrNum(consts)(mm[1], "width");
       const hEl = makeAttrNum(consts)(mm[1], "height");
       const rxEl = makeAttrNum(consts)(mm[1], "rx");
-      if (el.x == null || el.y == null || wEl == null || hEl == null) { report.skipped++; continue; }
+      if (el.x == null || el.y == null || wEl == null || hEl == null) { skipIt("rect-pos"); continue; }
       if (rxEl == null) continue; /* square-corner rects are fills, not card/pill chrome */
       if (wEl < 60 || hEl < 24) continue; /* packets, slats, swatches */
       if (wEl >= 940 && hEl >= 500) continue; /* the stage sheet itself */
@@ -583,7 +795,7 @@ function extractScene(slug, stepsSrc, labels) {
     }
     /* raw <text> sites (the banner style) — same text model as Lbl */
     for (const mm of body.matchAll(/<text\b([^>]*?)>([\s\S]*?)<\/text>/g)) {
-      if (mm[2].includes("<")) { report.skipped++; continue; } /* tspan trees: not modelable source-honestly */
+      if (mm[2].includes("<")) { skipIt("text-tspan"); continue; } /* tspan trees: not modelable source-honestly */
       const el = parseAttrs(mm[1], labels, "en", consts);
       el.size = makeAttrNum(consts)(mm[1], "fontSize");
       el.weight = makeAttrNum(consts)(mm[1], "fontWeight");
@@ -594,26 +806,26 @@ function extractScene(slug, stepsSrc, labels) {
         const ctxEn = {}, ctxAr = {};
         const en = resolveChild(mm[2], labels, "en", consts, ctxEn);
         const ar = resolveChild(mm[2], labels, "ar", consts, ctxAr);
-        if (en == null || ar == null || el.x == null || el.y == null || el.size == null) { report.skipped++; continue; }
+        if (en == null || ar == null || el.x == null || el.y == null || el.size == null) { skipIt("text"); continue; }
         const key = (mm[2].match(/L\.(\w+)/) || [])[1] ?? ctxEn.constKey ?? null;
         texts.push({ x: el.x, y: el.y, size: el.size, weight: el.weight, anchor: el.anchor, textEn: en, textAr: ar, key, where: `text@${el.x},${el.y}` });
-      } catch { report.skipped++; }
+      } catch { skipIt("text-throw"); }
     }
     /* MRow flex rows — the HTML panel card under the stage */
     for (const mm of body.matchAll(/<MRow\b([^>]*?)\/>/g)) {
       const labelRaw = attrRaw(mm[1], "label");
       const valueRaw = attrRaw(mm[1], "value");
-      if (labelRaw == null || valueRaw == null) { report.skipped++; continue; }
+      if (labelRaw == null || valueRaw == null) { skipIt("mrow-attrs"); continue; }
       try {
         const strip = (r) => r.replace(/^["{`]+/, "").replace(/["}`]+$/, "");
         const ctxEn = {}, ctxAr = {};
         const labelEn = resolveChild(strip(labelRaw), labels, "en", consts, ctxEn);
         const labelAr = resolveChild(strip(labelRaw), labels, "ar", consts, ctxAr);
         const value = resolveChild(strip(valueRaw), labels, "en", consts, {});
-        if (labelEn == null || labelAr == null || value == null) { report.skipped++; continue; }
+        if (labelEn == null || labelAr == null || value == null) { skipIt("mrow-label"); continue; }
         const key = (labelRaw.match(/L\.(\w+)/) || [])[1] ?? null;
         mrows.push({ labelEn, labelAr, value, key });
-      } catch { report.skipped++; }
+      } catch { skipIt("mrow-throw"); }
     }
 
     report.texts += texts.length;
@@ -711,6 +923,62 @@ function extractScene(slug, stepsSrc, labels) {
           report.mrowsChecked++;
         }
       }
+
+      /* ---------- P0b round 2: CONTAINER PAIRS (ORDERS 2026-10-29 16:44, the packets s5 reject) ---------- */
+      /* Two card/pill boxes in one step must NEST (one fully inside the
+       * other) or keep ≥ CONTAIN_TOL clearance. Partial overlap (boundaries
+       * crossing, both axes > TOL) or a sub-tolerance gap = the finding —
+       * this is the law that sees a pill sitting on its neighbour
+       * («حزمة بديلة» over the timeout card) or merged with it (2u stroke
+       * merge reads as overlap at the review width). Sub-TOL single-axis
+       * grazes stay silent (the same both-axes>TOL rule the overlap pass
+       * uses). LOCALE-NEUTRAL GEOMETRY, run once at EN: authored rects are
+       * locale-free and every chip body the pair law has ever seen carries
+       * an authored w (identical at AR) — the auto-width chips (nat) have
+       * no pairs today, and their LABELS stay checked per-locale by the
+       * containment pass above. Findings key on the ordered pair
+       * (a.desc < b.desc) so the allow-list stays stable. */
+      if (loc === "en") {
+        for (let i = 0; i < containers.length; i++) {
+          for (let j = i + 1; j < containers.length; j++) {
+            const A = containers[i], B = containers[j];
+            if (A.desc === B.desc) continue;
+            report.rectsChecked++;
+            const ix = Math.min(A.box.x2, B.box.x2) - Math.max(A.box.x1, B.box.x1);
+            const iy = Math.min(A.box.y2, B.box.y2) - Math.max(A.box.y1, B.box.y1);
+            const nested = (A.box.x1 <= B.box.x1 && A.box.x2 >= B.box.x2 && A.box.y1 <= B.box.y1 && A.box.y2 >= B.box.y2)
+              || (B.box.x1 <= A.box.x1 && B.box.x2 >= A.box.x2 && B.box.y1 <= A.box.y1 && B.box.y2 >= A.box.y2);
+            if (nested) continue;
+            const [text, container] = A.desc < B.desc ? [A.desc, B.desc] : [B.desc, A.desc];
+            if (ix > CONTAIN_TOL && iy > CONTAIN_TOL) {
+              report.contain.push({ scene: slug, step: step.name, locale: loc, kind: "rects", text, container, ix: Math.round(ix * 10) / 10, iy: Math.round(iy * 10) / 10 });
+            } else if (ix <= 0 || iy <= 0) {
+              const dx = Math.max(A.box.x1 - B.box.x2, B.box.x1 - A.box.x2, 0);
+              const dy = Math.max(A.box.y1 - B.box.y2, B.box.y1 - A.box.y2, 0);
+              const gap = (dx > 0 && dy > 0) ? Math.hypot(dx, dy) : Math.max(dx, dy);
+              if (gap < CONTAIN_TOL) {
+                report.contain.push({ scene: slug, step: step.name, locale: loc, kind: "rects", text, container, gap: Math.round(gap * 10) / 10 });
+              }
+            }
+          }
+        }
+        /* ---------- P0b round 2: GLYPH ON CONTAINER (the packets s5 dot) ---------- */
+        /* An icon-class glyph (Check/Cross/timer dot) must not sit on or
+         * cross a card/pill box: fire on any intersection wider than TOL on
+         * both axes. Device/zone placements are semantic and are NOT in
+         * glyphBoxes (see the header, law 6). Locale-neutral — same EN-once
+         * rule as the pairs law. */
+        for (const g of glyphBoxes) {
+          for (const c of containers) {
+            const ix = Math.min(g.box.x2, c.box.x2) - Math.max(g.box.x1, c.box.x1);
+            const iy = Math.min(g.box.y2, c.box.y2) - Math.max(g.box.y1, c.box.y1);
+            if (ix > CONTAIN_TOL && iy > CONTAIN_TOL) {
+              report.glyphsChecked++;
+              report.contain.push({ scene: slug, step: step.name, locale: loc, kind: "glyph", text: g.desc, container: c.desc, ix: Math.round(ix * 10) / 10, iy: Math.round(iy * 10) / 10 });
+            }
+          }
+        }
+      }
     }
   }
   return report;
@@ -749,6 +1017,18 @@ for (const r of reports) for (const f of r.contain) {
 const totalTexts = reports.reduce((a, r) => a + r.texts, 0);
 const totalTargets = reports.reduce((a, r) => a + r.targets, 0);
 const totalSkipped = reports.reduce((a, r) => a + r.skipped, 0);
+/* SKIPPED-SITES RATCHET (ORDERS 2026-10-29 16:44 (c)): the skipped count
+ * grew 111 → 198 when P0b landed — this ratchet makes that direction a
+ * FAILURE. Lower SKIPPED_RATCHET as sites get resolved; never raise it. */
+ok(`skipped-sites ratchet: ${totalSkipped} ≤ ${SKIPPED_RATCHET} (the count may only go down — ORDERS 2026-10-29 (c))`, totalSkipped <= SKIPPED_RATCHET);
+/* per-scene visibility for the ratchet workers (SCENE_OVERLAP_VERBOSE=1):
+ * where the skips live and why, so the next resolution round is aimed. */
+if (process.env.SCENE_OVERLAP_VERBOSE) {
+  for (const r of reports) {
+    const whys = Object.entries(r.skips).map(([k, v]) => `${k}=${v}`).join(" ") || "none";
+    console.log(`  ${r.slug}: ${r.texts}t/${r.targets}b skipped=${r.skipped} (${whys}) contain=${r.contained} pills=${r.pillsChecked} rows=${r.mrowsChecked} pairs=${r.rectsChecked} glyph-checks=${r.glyphsChecked}`);
+  }
+}
 ok(`every networking phone scene parsed (${reports.length} files)`, reports.length >= 10);
 ok(`the gate resolves real geometry: ${totalTexts} text sites × ${totalTargets} boxes (${totalSkipped} dynamic sites skipped)`, totalTexts >= 140 && totalTargets >= 50);
 /* per-scene floors: a no-weakening ratchet pinned at the first green run
@@ -798,6 +1078,10 @@ for (const r of reports) {
 for (const f of liveContain) {
   const detail = f.kind === "mrow" ? `overflows ${f.container} by ${f.over}px`
     : f.kind === "pill" ? `breaks the pill contract in ${f.container} by ${f.over}u (label + ${CHIP_PAD}u padding > w)`
+    : f.kind === "ssrfloor" ? `first-paint pill (${SSR_FLOOR}u floor) is ${f.over}u too small in ${f.container} — author w from the measured text`
+    : f.kind === "rects" && f.ix != null ? `partially overlaps ${f.container} (${f.ix}×${f.iy}u — containers must nest or keep ≥${CONTAIN_TOL}u clearance)`
+    : f.kind === "rects" ? `clears ${f.container} by only ${f.gap}u (< ${CONTAIN_TOL}u — they read as merged at the review width)`
+    : f.kind === "glyph" ? `sits on ${f.container} (${f.ix}×${f.iy}u)`
     : `pokes ${Math.max(f.pokeX, f.pokeY)}u out of ${f.container}`;
   ok(`CONTAIN ${f.scene} ${f.step} [${f.locale}]: «${f.text}» ${detail} — not allow-listed`, false);
 }
@@ -857,13 +1141,36 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
   ok(`selftest (red-before): the panel-row law fires on the LIVE vpn EN s4 (label+value overflow the ${MROW_BUDGET}px card by ${mrowHit("en")?.over ?? "?"}px — the clipped «10.0.1.2(»)`, mrowHit("en") != null && mrowHit("en").over > 0);
   ok(`selftest (precision): the AR pill string «الرد يعود مغلفًا» satisfies the pill contract — no false positive`, pillHit("ar") == null);
   ok(`selftest (precision): the AR panel row fits the card — no false positive`, mrowHit("ar") == null);
-  ok(`selftest (precision): the tcp-udp s3 banner (13u over, canvas-measured) stays within CONTAIN_TOL=${CONTAIN_TOL} — the Director passed it twice`, !reports.find((r) => r.slug === "tcp-udp").contain.some((f) => f.kind === "box" && f.text === "L:timeoutSilence"));
+  ok(`selftest (precision): the tcp-udp s3 banner is the NAMED CONTAIN_TOL=4 rider (the ORDERS 16:44 (b) protocol — 13u over, canvas-measured, passed by eye twice)`, reports.find((r) => r.slug === "tcp-udp").contain.some((f) => f.kind === "box" && f.text === "L:timeoutSilence" && f.locale === "en") && ALLOWED.some((a) => a.kind === "box" && a.scene === "tcp-udp" && a.text === "L:timeoutSilence"));
   ok(`selftest (red-before): the osi s5 bare-message line pokes past CONTAIN_TOL (visible in w2-osi-m-en-s5-390.png) — the law sees it`, reports.find((r) => r.slug === "osi").contain.some((f) => f.kind === "box" && f.text === "L:asWritten" && f.locale === "en"));
   const exempt = (f) => ALLOWED.some((a) => (a.kind ?? "overlap") === f.kind && a.scene === f.scene && a.step === f.step && a.locale === f.locale && a.text === f.text && a.target === f.container);
-  ok(`selftest (list tightness): every live vpn containment firing is exactly the two allow-listed EN entries — nothing extra, nothing missing`, vpnLive.contain.every(exempt) && pillHit("en") != null && mrowHit("en") != null);
+  ok(`selftest (red-before): the two live vpn EN firings are UN-allow-listed — ORDERS 2026-10-29 16:44 (a) removed the entries, the gate holds the red until w2's fix lands`, vpnLive.contain.some((f) => f.kind === "pill" && !exempt(f)) && vpnLive.contain.some((f) => f.kind === "mrow" && !exempt(f)));
 }
 
-console.log(`scene-overlap: ${reports.length} scenes · ${totalTexts} texts × ${totalTargets} boxes checked (AR+EN) · ${live.length} un-allow-listed overlap(s) · ${totalContained} containment + ${totalPills} pill contracts + ${totalMrows} panel rows (${liveContain.length} un-allow-listed) · ${totalSkipped} dynamic sites skipped`);
+/* ---------- selftest: the ORDERS 2026-10-29 red-before proof ---------- */
+/* (a)+(the nat/packets rejects): the gate must FAIL on nat s1 «203.0.113.7»
+ * and packets s5 as they stand right now. The ssrfloor law fires on the
+ * nat PUB_IP chips (the 46u first-paint pill vs a ~96u label — visible in
+ * nat-s1-ar-zoom.png); the pair/glyph laws fire on the packets s5 timeout
+ * card (the «حزمة بديلة» pill 80×15u into the card, the retransmit pill
+ * merged at 2u, the timer dot sitting on the card). The AR ssrfloor pins
+ * precision (the label is locale-free; a missing AR firing means the
+ * per-locale loop broke). */
+{
+  const nat = reports.find((r) => r.slug === "nat");
+  const natHit = (step, loc) => nat.contain.find((f) => f.kind === "ssrfloor" && f.step === step && f.locale === loc && f.text === "L:PUB_IP" && f.container === "Chip@195,352");
+  ok(`selftest (red-before): the SSR-floor law fires on nat s1 «203.0.113.7» (auto-width chip, 46u first-paint pill vs a ~96u label — the nat-s1-ar-zoom.png defect)`, natHit("MStepOne", "en") != null && natHit("MStepOne", "en").over > SSR_FLOOR);
+  ok(`selftest (red-before): the same SSR-floor firing on nat s2 (both steps carry the PUB_IP chip)`, natHit("MStepInside", "en") != null);
+  ok(`selftest (precision): the SSR-floor law is per-locale complete (AR fires identically — the label is locale-free)`, natHit("MStepOne", "ar") != null);
+  const packets = reports.find((r) => r.slug === "packets");
+  const pRect = (text, container) => packets.contain.find((f) => f.kind === "rects" && f.step === "MStepLoss" && f.locale === "en" && f.text === text && f.container === container);
+  ok(`selftest (red-before): the pair law sees the packets s5 «حزمة بديلة» pill 80×15u INTO the timeout card`, pRect("Chip@340,508", "rect@480,420 470×76") != null && pRect("Chip@340,508", "rect@480,420 470×76").ix > 0);
+  ok(`selftest (red-before): the pair law sees the retransmit↔replacement pills merged (2u gap < ${CONTAIN_TOL}u — they read as overlap at the review width)`, pRect("Chip@250,452", "Chip@340,508") != null && pRect("Chip@250,452", "Chip@340,508").gap < CONTAIN_TOL);
+  const pGlyph = (container) => packets.contain.find((f) => f.kind === "glyph" && f.step === "MStepLoss" && f.locale === "en" && f.text === "Dot@515,472" && f.container === container);
+  ok(`selftest (red-before): the glyph law sees the timer dot sitting ON the «مهلة… لا حزمة #3» card`, pGlyph("rect@480,420 470×76") != null);
+}
+
+console.log(`scene-overlap: ${reports.length} scenes · ${totalTexts} texts × ${totalTargets} boxes checked (AR+EN) · ${live.length} un-allow-listed overlap(s) · ${totalContained} containment + ${totalPills} pill contracts + ${totalMrows} panel rows · ${reports.reduce((a, r) => a + r.rectsChecked, 0)} container pairs + ${reports.reduce((a, r) => a + r.glyphsChecked, 0)} glyph checks (${liveContain.length} un-allow-listed) · ${totalSkipped} dynamic sites skipped (ratchet ${SKIPPED_RATCHET})`);
 const failed = failures();
 if (failed > 0) {
   console.error(`scene-overlap: ✗ ${failed} failure(s)`);

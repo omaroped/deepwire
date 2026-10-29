@@ -56,7 +56,8 @@ import {
   M_SCALE, M_SCALE_360, M_FONT_FLOOR, M_GATE, M_GATE_BOX, M_ISP, M_PACKET_X, M_PACKET_Y,
   M_PACKET_Y0, M_PACKET_Y1, M_TABLE_BOX, M_TABLE_TITLE_Y, M_COLHEAD_Y,
   M_ROW_RECTS, M_CAPTION_Y, M_CARD_INNER,
-  M_CLOUD_TOP, M_CLOUD_BOTTOM, M_CLOUD_RIGHT, M_PUB_CHIP_Y, M_ISP_LBL_Y,
+  M_CLOUD_TOP, M_CLOUD_BOTTOM, M_CLOUD_RIGHT, M_PUB_CHIP_Y, M_ISP_LBL_Y, chipW,
+  CHIP_W_PUB, CHIP_W_PACKET, CHIP_W_STRAY,
 } from "../../src/components/animations/networking/nat-table.ts";
 import {
   ROW_INSIDE, ROW_OUTSIDE, NAT_ROW, HDR_BEFORE, HDR_AFTER,
@@ -406,6 +407,44 @@ const headW = (s) => [...s].reduce((a, ch) => a + mCharW(ch), 0) * 14.5;
     stp.includes("M_PACKET_Y1 - trunkF") && !stp.includes("M_ISP.y - 26"));
   law("the three static chips use the ONE exported slot (M_PUB_CHIP_Y) — no stale y={352}",
     (stp.match(/y=\{M_PUB_CHIP_Y\}/g) || []).length === 3 && !stp.includes("y={352}"));
+}
+
+/* --- F11. ORDERS 16:44 redo (the nat L10): a lane chip's pill must be
+   sized from the MEASURED text — the 46 u SSR minimum must never be a
+   chip's final width. The defect mechanism: nat mounts inside the
+   phoneHidden CSS swap (display:none at 390), the measure hook's
+   getComputedTextLength() reports 0 in a display:none subtree, and the
+   old hook pinned width at max(46, 0+22) = 46 FOREVER (its deps never
+   change afterwards), so «203.0.113.7» (~93 u at 14.5 u) overflowed its
+   pill on BOTH sides once the shot instrument revealed the scene; s5's
+   «:51400» only escapes it by being shorter than 46 u. The fix lives in
+   the shared hook (re-measure until the subtree is renderable, bounded);
+   these laws pin the mechanism so it cannot silently regress, and pin
+   the modeled pub-IP pill box inside the stage. --- */
+{
+  const prim = readFileSync(join(HERE, "../../src/components/animations/text-prims.tsx"), "utf8");
+  const hook = readFileSync(join(HERE, "../../src/components/animations/scene-text.tsx"), "utf8");
+  const stp = readFileSync(join(HERE, "../../src/components/animations/networking/nat-scene-mobile-steps.tsx"), "utf8");
+  law("the Chip width IS measured + 22 (the Q3.6 contract — no char-count guess)",
+    prim.includes("Math.max(46, measured + 22)"));
+  law("the measure hook only accepts widths > 0 — a 0 from a display:none subtree never pins the pill",
+    /w > 0/.test(hook));
+  law("the measure hook re-measures until the subtree is renderable (bounded rAF retry) — mounted-hidden pills cannot stick at the 46 u minimum",
+    /requestAnimationFrame\(measure\)/.test(hook) && /tries <= 600/.test(hook));
+  law("every nat mobile Chip authors w from the chipW model — SSR paints the pill already containing its text (the static gate's contract)",
+    stp.split("<Chip").slice(1).every((chunk) => chunk.slice(0, chunk.indexOf("/>")).includes("CHIP_W"))
+    && (stp.match(/<Chip/g) || []).length === 6);
+  lawEq("chipW(PUB_IP) == the modeled pill width (11 chars × 0.58 × 14.5 + 22)", +chipW(PUB_IP).toFixed(2), +(PUB_IP.length * 0.58 * M_FONT_FLOOR + 22).toFixed(2));
+  lawEq("CHIP_W_PUB == chipW(PUB_IP) — the authored literal cannot drift from the model", CHIP_W_PUB, +chipW(PUB_IP).toFixed(2));
+  lawEq("CHIP_W_PACKET == max(chipW(priv), chipW(pub)) (the riding chips' width)", CHIP_W_PACKET, +Math.max(chipW(rowFor(FLOW_KEYS[0]).priv), chipW(rowFor(FLOW_KEYS[0]).pub)).toFixed(2));
+  lawEq("CHIP_W_STRAY == chipW(':51400')", CHIP_W_STRAY, +chipW(`:${STRAY_PORT}`).toFixed(2));
+  /* the widest static lane chip's MODELED pill box (the F-group model:
+     0.58 u/char Latin, + 22 u padding) stays inside the stage; the
+     vertical clearances are pinned by F10 (the pill only grows
+     horizontally, centred on the lane at M_PACKET_X) */
+  const pillW = chipW(PUB_IP);
+  law(`the pub-IP pill (chipW w ${pillW.toFixed(1)} u for «${PUB_IP}» at 14.5 u) stays inside the stage (x ${(M_PACKET_X - pillW / 2).toFixed(1)}..${(M_PACKET_X + pillW / 2).toFixed(1)} ⊆ 0..390)`,
+    M_PACKET_X - pillW / 2 >= 0 && M_PACKET_X + pillW / 2 <= 390);
 }
 
 for (const lang of ["ar", "en"]) {

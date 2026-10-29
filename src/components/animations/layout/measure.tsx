@@ -25,13 +25,20 @@ export function useFontsTick(): number {
   const [fontsTick, setFontsTick] = useState(0);
   useEffect(() => {
     let alive = true;
+    const bump = () => {
+      if (alive) setFontsTick((n) => n + 1);
+    };
     if (typeof document !== "undefined" && document.fonts) {
-      document.fonts.ready.then(() => {
-        if (alive) setFontsTick((n) => n + 1);
-      });
+      document.fonts.ready.then(bump);
+      /* a font load that STARTS after `ready` resolved once must still
+         re-trigger measurement — otherwise measured geometry keeps the
+         fallback metrics forever (the nat pill headroom gap, ORDERS
+         16:44 redo). 'loadingdone' fires per finished load wave. */
+      document.fonts.addEventListener?.("loadingdone", bump);
     }
     return () => {
       alive = false;
+      document.fonts?.removeEventListener?.("loadingdone", bump);
     };
   }, []);
   return fontsTick;

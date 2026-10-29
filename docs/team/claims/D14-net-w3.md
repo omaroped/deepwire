@@ -157,3 +157,41 @@ AR tag in 390 u; documented with its crop, not silently shipped as "clean".
 Resume recipe: scripts/w3-nat-scene-shots.mjs is the shot harness (server on :3000
 required); law = tests/ci/nat-table.test.mjs; flag comes off meta.yaml only when
 the P1 row passes (Omar's call).
+
+### ORDERS 16:44 redo LANDED — the pill sized to the text, three layers — <sha on push>
+The L10 («203.0.113.7» overflows its pill both sides; my VIEWED was false):
+root cause found — the pill was the shared Chip's 46 u SSR MINIMUM. nat mounts
+inside the phoneHidden display:none swap; the measure hook's
+getComputedTextLength() reports 0 in a display:none subtree; the old hook pinned
+max(46, 0+22) = 46 and never re-measured (deps never change). s5 only escaped
+(«:51400» < 46 u). My 26 Oct clearances were pill-edge-to-furniture, never
+text-to-pill. Fixed in THREE layers, one commit:
+1. scene-text.tsx useMeasuredTextWidth: only accepts widths > 0 + re-measures
+   each frame until renderable (bounded 600 rAF ≈ 10 s, jsdom-safe — no loop
+   where the geometry API is absent). Mounted-hidden pills cannot stick.
+2. layout/measure.tsx useFontsTick: also bumps on document.fonts 'loadingdone' —
+   a late font load re-triggers measurement (the live probe caught the residual
+   fallback-metrics headroom gap after layer 1: pill 84.9 px vs text 76 px = 8.9,
+   below the +22 u contract; after: 19.2 px).
+3. nat-table.ts exports CHIP_W_PUB 114.51 / CHIP_W_PACKET 173.38 / CHIP_W_STRAY
+   72.46 (0.58 u/char × 14.5 + 22 u, the F-group model; each covers the gate's
+   per-char ADV400 need: 103.35 / 159.75 / 69.71) and ALL SIX nat mobile Chips
+   author w={CHIP_W_*} — SSR paints the pill already containing its text.
+Laws (nat-table.test.mjs, 147 assertions): F11 chip-containment group — RED
+first on the unfixed hook (exit 1 captured: the 2 hook laws), GREEN after; the
+CHIP_W_* literals pinned to the model (drift-proof); stage containment of the
+widened pub-IP pill. w4's scene-overlap gate: the 4 nat ssrfloor firings GONE,
+the selftest flipped to green-after (red-before stands in w4's P0b round 2 +
+the 16:44 review); the gate's remaining 12 failures are w2's three scenes
+(their 16:44 order — untouched). tsc 0, lint 0, scan-smil 0, test:lazy PASS.
+Evidence docs/evidence/D/D14/net/nat/: 10 PNGs re-shot from a fresh prod build
+(BUILD_ID O4Bh_qBC) of the final tree + 10 per-frame 3× crops, EVERY file
+opened (VIEWED.md line-per-file, honest s3 pre-write + s4 phase notes);
+nat-chip-containment.json (live DOM: 6 visible chips, headroom ≥ 19.2 px,
+bar ≥ 16, exit 0); MD5SUMS.md5 (frames + crops + probe JSON).
+Honest: the s4 replyTag graze (26 Oct, batched pass) deepens transiently with
+the widened riding chips — no static off-lane placement fits 173 u + the AR
+tag in 390 u; documented, not claimed clean. phoneHidden stays ON (Omar's call).
+Next per ORDERS 16:44: this was order #2 (nat s1/s2) — the lane returns to
+ip-address → dns phone-scene un-hide support (g3 has ip/mac/dns per 8592d75a —
+coordinating in the claim before touching those).

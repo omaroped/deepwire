@@ -1159,9 +1159,14 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
 {
   const nat = reports.find((r) => r.slug === "nat");
   const natHit = (step, loc) => nat.contain.find((f) => f.kind === "ssrfloor" && f.step === step && f.locale === loc && f.text === "L:PUB_IP" && f.container === "Chip@195,352");
-  ok(`selftest (red-before): the SSR-floor law fires on nat s1 «203.0.113.7» (auto-width chip, 46u first-paint pill vs a ~96u label — the nat-s1-ar-zoom.png defect)`, natHit("MStepOne", "en") != null && natHit("MStepOne", "en").over > SSR_FLOOR);
-  ok(`selftest (red-before): the same SSR-floor firing on nat s2 (both steps carry the PUB_IP chip)`, natHit("MStepInside", "en") != null);
-  ok(`selftest (precision): the SSR-floor law is per-locale complete (AR fires identically — the label is locale-free)`, natHit("MStepOne", "ar") != null);
+  /* green-after (w3's ORDERS 16:44 redo): the nat mobile chips now author
+   * w from the CHIP_W_* literals (nat-table.ts), so the SSR-floor law must
+   * be SILENT on nat in every locale/step. The red-before firing (46u
+   * first-paint pill vs a ~96u label — the nat-s1-ar-zoom.png defect, the
+   * 16:44 L10) was proven in P0b round 2 and stands in that review. */
+  ok(`selftest (green-after): the SSR-floor law is silent on nat s1/s2 AR+EN — the chips author w (was: the 46u first-paint pill vs a ~96u label, the nat-s1-ar-zoom.png defect)`,
+    natHit("MStepOne", "en") == null && natHit("MStepInside", "en") == null
+    && natHit("MStepOne", "ar") == null && natHit("MStepInside", "ar") == null);
   const packets = reports.find((r) => r.slug === "packets");
   const pRect = (text, container) => packets.contain.find((f) => f.kind === "rects" && f.step === "MStepLoss" && f.locale === "en" && f.text === text && f.container === container);
   ok(`selftest (red-before): the pair law sees the packets s5 «حزمة بديلة» pill 80×15u INTO the timeout card`, pRect("Chip@340,508", "rect@480,420 470×76") != null && pRect("Chip@340,508", "rect@480,420 470×76").ix > 0);

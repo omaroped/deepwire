@@ -55,10 +55,31 @@ export function useMeasuredTextWidth(
     if (!enabled) return;
     const el = ref.current;
     if (!el) return;
-    const w = el.getComputedTextLength?.() ?? null;
-    if (w != null) {
-      setWidth((prev) => (prev != null && Math.abs(prev - w) < 0.5 ? prev : w));
-    }
+    /* jsdom/node: no SVG geometry API — the SSR minimum stands, no loop */
+    const geom = el.getComputedTextLength?.bind(el);
+    if (!geom) return;
+    let raf = 0;
+    let tries = 0;
+    let alive = true;
+    const measure = (): void => {
+      if (!alive) return;
+      const w = geom();
+      if (w != null && w > 0) {
+        setWidth((prev) => (prev != null && Math.abs(prev - w) < 0.5 ? prev : w));
+        return;
+      }
+      /* width 0 = the subtree is not renderable yet (a display:none
+         ancestor — e.g. the phoneHidden CSS swap): the old code pinned
+         the pill at the 46 u SSR minimum FOREVER (the nat s1/s2
+         «203.0.113.7» overflow, ORDERS 16:44 L10). Retry each frame
+         until the element renders or the bound is hit (~10 s at 60fps). */
+      if (++tries <= 600) raf = requestAnimationFrame(measure);
+    };
+    measure();
+    return () => {
+      alive = false;
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, [text, fontSize, weight, fontsTick, enabled]);
   const measureEl = enabled ? (
     <text

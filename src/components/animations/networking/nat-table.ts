@@ -253,6 +253,25 @@ export const M_PUB_CHIP_Y = 352;
  *  ink bottom 440 clears the card (446) by 6 u. */
 export const M_ISP_LBL_Y = M_ISP.y + 28; /* 436 */
 
+/** the chip pill width model (ORDERS 16:44 redo — the L10 fix, and
+ *  the static overlap gate's contract "author w from the measured
+ *  text"): ONE model for scene and law — 0.58 u/char Latin (the F-group
+ *  width model) at the authored font size, + 22 u pill padding, floored
+ *  at the 46 u SSR minimum. Every nat mobile Chip authors its w from
+ *  this so SSR paints the pill ALREADY containing its text (the
+ *  mounted-hidden measure-0 path can never shrink it). */
+export const chipW = (s: string, size: number = M_FONT_FLOOR): number =>
+  Math.max(46, s.length * 0.58 * size + 22);
+
+/* the chip pill widths (ORDERS 16:44 redo): LITERAL numbers so the
+   static overlap gate resolves them (collectConsts: computed values
+   stay unresolved); the F11 laws pin each literal to the chipW model
+   so they cannot drift, and each covers the gate's per-char ADV400
+   need (PUB 103.35, packet 159.75, stray 69.71 — + 22 u pad). */
+export const CHIP_W_PUB = 114.51; /* chipW(PUB_IP): 11 ch × 0.58 × 14.5 + 22 = 92.51 + 22 */
+export const CHIP_W_PACKET = 173.38; /* max(chipW(priv), chipW(pub)): 18 ch */
+export const CHIP_W_STRAY = 72.46; /* chipW(':51400'): 6 ch × 0.58 × 14.5 + 22 */
+
 /** the packet's vertical lane: house bottom → the public-address
  *  slot at the cloud's edge, the chip flips priv→pub exactly at the
  *  gateway box centre (y 300) */

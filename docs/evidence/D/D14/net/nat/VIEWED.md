@@ -1,85 +1,85 @@
-# nat scene — the ORDERS 12:07 s1/s2 fixes (pub-IP chip zone + ISP label)
+# nat scene — the ORDERS 16:44 redo (the L10 pill overflow, FIXED and VIEWED)
 
 Every PNG below was opened one by one at capture time (the Read tool),
 not taken on faith, and each frame line cites its zoom crop (ORDERS
-15:07 item 3 — the w3 dns zoom proofs are the model). MD5s in
-MD5SUMS.md5. Build: fresh production build of the commit tree,
-standalone server on :3000, `scripts/w3-nat-scene-shots.mjs`.
+15:07 item 3). MD5s in MD5SUMS.md5 (frames + crops + the containment
+probe JSON). Build: fresh production build of the commit tree
+(BUILD_ID O4Bh_qBC), standalone server on :3000,
+`scripts/w3-nat-scene-shots.mjs` (the phoneHidden instrument documented
+in its header — reversed for the capture only).
 
-## What changed (the two reject items, ORDERS 12:07 + 14:07 order)
-1. **«203.0.113.7» was crossed by the antenna/wire line** — the pub-IP
-   chip's slot ON the trunk lane had the cloud apex poking its bottom
-   edge (cloud top y 363 vs pill bottom 365 at the old M_ISP.y 396) and
-   the wire stubs reading through the pill zone. Fix: the cloud moved
-   DOWN 12 u (M_ISP.y 396 → 408, new M_CLOUD_TOP/BOTTOM/RIGHT envelope
-   constants), the packet lane now RESTS on the chip slot
-   (M_PACKET_Y1 = M_PUB_CHIP_Y = 352, was M_ISP.y − 26 = on the old
-   apex), and the trunk wire ends AT the cloud apex (M_CLOUD_TOP).
-   The pill now holds 9 u off the gateway box and 7 u off the cloud;
-   the wire plugs into the pill border, never the text.
-2. **«مزوّد الخدمة» overlapped the cloud glyph** — the label sat beside
-   the cloud at x +62 with its left ink ON the glyph's right bulge
-   (label left ≈ 214 vs cloud right ≈ 225). Fix: the label moved BELOW
-   the cloud (x M_ISP.x, y M_ISP_LBL_Y = 436): ink top 425 clears the
-   cloud base 419 by 6 u, ink bottom 440 clears the card 446 by 6 u.
-3. **s5 knock-on** (same class, caught while fixing): the bounced label
-   at x 250 would have ridden the moved cloud's right flank — now
-   CENTRED at x 306 (dir-agnostic anchor=middle; the AR string is
-   ~135 u and rtl flips a "start" anchor), clearing the cloud right
-   flank by ≥ 12 u and the stage edge in both languages.
+## What the 16:44 verdict caught, and what changed
 
-## The law (R7, red before → green after, proven live)
-nat-table.test.mjs grew the F10 section + the bounced-label re-point:
-14 new assertions (138 total). RED first: the suite FAILED on the
-unfixed source (SyntaxError: M_CLOUD_RIGHT not found — the documented
-module-absent class, captured with exit 1), then the source landed and
-the same suite ran GREEN (138 assertions). The F10 laws pin the cloud
-envelope model, the pill's 3 u clearances (box + cloud), the packet
-rest = the tag slot, the ISP label's 3 u clearances (cloud base + card),
-the reply chip's exported lane end, and source greps that no stale
-hardcode (`M_ISP.y - 26`, `y={352}`, `x={M_ISP.x} + 62`) survives.
+The 26 Oct round fixed the chip ZONE (cloud down 12 u, lane on the tag
+slot, ISP label below the cloud) but MISSED the defect INSIDE the pill:
+«203.0.113.7» overflowed it on BOTH sides — visible in my own
+`nat-s1-ar-zoom.png` while VIEWED claimed "clear" (the L10).
 
-## The measurement instrument (documented, no product change)
-nat is `phoneHidden: true` (meta.yaml, Omar 17:13) — below md the guided
-scene is CSS-swapped for the phone note (pure CSS, concept-overlay.tsx
-`max-md:hidden` / `md:hidden`). The scene IS in the DOM, so the shot
-script reverses the swap for the capture only. Once the P1 row passes
-the flag comes off and the same URL renders un-aided.
+Root cause (diagnosed this run from the old PNGs + a live DOM probe):
+the pill was the shared Chip's **46 u SSR minimum**. nat mounts inside
+the phoneHidden CSS swap (display:none at 390), the measure hook's
+getComputedTextLength() reports 0 in a display:none subtree, and the
+old hook pinned max(46, 0+22) = 46 and never re-measured (its deps
+never change). s5's «:51400» only escaped because it is shorter than
+46 u. The 26 Oct clearances were measured pill-EDGE-to-furniture —
+never text-to-pill.
 
-## Frames (all opened one by one; crop = the tightest-label proof)
-- nat-s1-ar-390-after.png — the chip sits alone on the lane between box
-  and cloud; the wire plugs into the pill border; «مزوّد الخدمة» under
-  the cloud, clear of glyph and card. Crop: nat-s1-ar-zoom.png.
-- nat-s1-en-390-after.png — same story, EN; "ISP" below the cloud.
-  Crop: nat-s1-en-zoom.png.
-- nat-s2-ar-390-after.png — the chip zone clear; the card rows
-  (device name + priv token) untouched at 14.5 u. Crop:
-  nat-s2-ar-zoom.png.
-- nat-s2-en-390-after.png — same, EN. Crop: nat-s2-en-zoom.png.
-- nat-s3-ar-390-after.png / nat-s3-en-390-after.png — the MStack band
-  (the changed region) clean in the translation step; the table card
-  furniture (title, col heads, caption) unchanged. Known honest gap
-  unchanged: the gated row-write frame is not PNG'd (the player's rAF
-  never advances stepT under the P0 SyntaxError — lead's lane);
-  nat-s3-row-geometry.json stays the live-DOM substitute. Crops:
-  nat-s3-ar-zoom.png, nat-s3-en-zoom.png.
-- nat-s4-ar-390-after.png / nat-s4-en-390-after.png — the reply has
-  handed into the gateway at the sampled moment (trunkF = 1); the
-  inverse table with the active row lit, unchanged. The reply chip's
-  rest now rides the exported lane end (M_PACKET_Y1) — 7 u above the
-  cloud apex at the ride's start. Crops: nat-s4-ar-zoom.png,
-  nat-s4-en-zoom.png.
-- nat-s5-ar-390-after.png — the stray :51400 chip clear on the lane;
-  «ارتدّت عند البوابة» in its new centred zone clear of the cloud
-  flank. Crop: nat-s5-ar-zoom.png.
-- nat-s5-en-390-after.png — same, EN ("bounced"). Crop:
-  nat-s5-en-zoom.png.
+The fix (three layers, one commit):
+1. **The shared measure hook** (`scene-text.tsx`) only accepts widths
+   > 0 and re-measures each frame until the subtree is renderable
+   (bounded ~10 s, jsdom-safe) — the mounted-hidden pill cannot stick.
+2. **`useFontsTick`** also bumps on `document.fonts` `loadingdone` — a
+   font load that starts after `ready` resolved once re-triggers
+   measurement (the probe caught the residual fallback-metrics gap).
+3. **Every nat mobile Chip authors `w` from the CHIP_W_* literals**
+   (`nat-table.ts`: PUB 114.51, PACKET 173.38, STRAY 72.46 — the
+   0.58 u/char model + 22 u pad, pinned to the literals by the F11
+   laws) — SSR paints the pill ALREADY containing its text; the static
+   overlap gate resolves the literals (its ssrfloor law is now silent
+   on nat; the selftest flipped to green-after, red-before stands in
+   w4's P0b round 2 + the 16:44 review).
 
-## Audit
-- nat-vt.json — checked 20 (390 + 360 × ar/en × s1–s5), ALL EIGHT
-  TOTALS 0 (clip, overlap, occlusion, chrome, textsize, bidi,
-  stageclip, codeorder), findings [] — run AFTER the fix on this build.
-- MD5SUMS.md5 — the 10 frames + 10 crops, captured at rest.
-- nat-s3-row-geometry.json, nat-d18-audit.json — prior-run instruments,
-  unaffected by this layout change (the s3 row geometry lives in the
-  card, below the moved band).
+## The frames (all opened this run; crop = 3× LANCZOS of the tightest zone)
+
+- `nat-s1-ar-390-after.png` — s1 AR: «203.0.113.7» INSIDE its pill
+  (~12 px/side at 390), wire plugs the pill border, pill 9 u/7 u clear
+  of box/cloud, ISP label below the cloud. Crop:
+  `nat-s1-ar-zoom.png` (the tightest label = the pub-IP pill itself).
+- `nat-s1-en-390-after.png` — s1 EN: same geometry, "ISP" below the
+  cloud. Crop: `nat-s1-en-zoom.png`.
+- `nat-s2-ar-390-after.png` — s2 AR: the pub-IP chip sized in the lane;
+  the card's three priv rows clean (crop `nat-s2-ar-zoom.png`: name +
+  token clear of the row rects).
+- `nat-s2-en-390-after.png` — s2 EN: same. Crop: `nat-s2-en-zoom.png`.
+- `nat-s3-ar-390-after.png` / `nat-s3-en-390-after.png` — the table
+  pre-write state (empty rows) — the KNOWN honest gap (the row-write
+  moment is not PNG-able on this box; unchanged class, lead's lane).
+  Crops: `nat-s3-ar-zoom.png`, `nat-s3-en-zoom.png` (col heads +
+  caption clear of the card edges).
+- `nat-s4-ar-390-after.png` / `nat-s4-en-390-after.png` — the inverse
+  rows with the active row lit; the riding reply chip is not at a
+  visible phase at the captured moment (same class as the 26 Oct
+  evidence). Its geometry is now authored (CHIP_W_PACKET) and pinned by
+  F11. Crops: `nat-s4-ar-zoom.png`, `nat-s4-en-zoom.png`.
+- `nat-s5-ar-390-after.png` / `nat-s5-en-390-after.png` — the stray
+  «:51400» chip INSIDE its red pill (crop `nat-s5-ar-zoom.png` /
+  `nat-s5-en-zoom.png`: chip + bounce arrow + the «ارتدّت عند البوابة»
+  label clear of the cloud flank, box corner, and card).
+
+## The live containment probe (numbers, not eyeballs)
+
+`nat-chip-containment.json` — Playwright at 390, every VISIBLE chip
+measured: pill rect width vs the label's rendered text width.
+ALL 6 visible chips (s1/s2/s5 × ar/en): headroom ≥ 19.2 px (the pub-IP
+pill 99.8 px vs text 76 px = 23.8). The bar: ≥ 16 px (8 px/side). Exit 0.
+
+## Honest notes
+
+- The s4 replyTag graze (flagged 26 Oct for a batched pass) — the
+  widened riding chips deepen it during the TRANSIENT ride; no static
+  off-lane placement fits a 173 u chip + the AR tag in 390 u. Not
+  silently claimed clean; the crops show the true captured state.
+- w2's three scenes still hold red on w4's gate (packets s5,
+  router-switch s4, vpn s4) — their order per 16:44; untouched here.
+- The phoneHidden flag stays ON in meta.yaml (comes off when the P1
+  row passes — Omar's call).

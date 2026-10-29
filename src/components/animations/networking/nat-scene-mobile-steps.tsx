@@ -22,7 +22,8 @@ import {
   M_CAPTION_Y, M_COLHEAD_Y, M_GATE, M_GATE_BOX, M_LAN_XS,
   M_LAN_Y, M_PACKET_X, M_PACKET_Y, M_PACKET_Y1, M_PUB_CHIP_Y, M_ROW_RECTS,
   M_TABLE_TITLE_Y, STRAY_PORT, boxAttrs, clamp01, flowAt, flowPhase,
-  headerLines, rowFor, FLOW_KEYS, PUB_IP,
+  headerLines, rowFor, FLOW_KEYS, PUB_IP, CHIP_W_PUB, CHIP_W_PACKET,
+  CHIP_W_STRAY,
 } from "./nat-table";
 import { ACC, AMBER, CYAN, FLOW_COLORS, GREEN, VIOLET } from "./nat-scene-steps";
 import { MCard, MHint, MNoteLines, mWrapLines } from "./nat-scene-mobile";
@@ -44,7 +45,7 @@ export function MStepOne({ labels: L }: { labels: NatLabels }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MHint text={L.oneOnlyHint} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.4 }}>
-        <Chip x={M_PACKET_X} y={M_PUB_CHIP_Y} label={PUB_IP} color={ACC} fontSize={14.5} h={26} glow />
+        <Chip x={M_PACKET_X} y={M_PUB_CHIP_Y} label={PUB_IP} w={CHIP_W_PUB} color={ACC} fontSize={14.5} h={26} glow />
       </motion.g>
       <MCard>
         <Lbl x={195} y={M_TABLE_TITLE_Y} size={14.5} weight={700} fill="var(--ink-2)">{L.publicCard}</Lbl>
@@ -64,7 +65,7 @@ export function MStepInside({ labels: L }: { labels: NatLabels }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MHint text={L.insideHint} />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.4 }}>
-        <Chip x={M_PACKET_X} y={M_PUB_CHIP_Y} label={PUB_IP} color={ACC} fontSize={14.5} h={26} glow />
+        <Chip x={M_PACKET_X} y={M_PUB_CHIP_Y} label={PUB_IP} w={CHIP_W_PUB} color={ACC} fontSize={14.5} h={26} glow />
       </motion.g>
       <MCard>
         {mWrapLines(L.gatewaySpeaks).slice(0, 2).map((ln, i) => (
@@ -113,6 +114,7 @@ export function MStepTranslate({ labels: L, stepT }: { labels: NatLabels; stepT:
         <Chip
           x={M_PACKET_X}
           y={py}
+          w={CHIP_W_PACKET}
           label={flight < 0.5 ? r.priv : r.pub}
           color={flight < 0.5 ? flowColor : AMBER}
           fontSize={14.5}
@@ -180,7 +182,7 @@ export function MStepReturn({ labels: L, stepT }: { labels: NatLabels; stepT: nu
       {/* the reply on the lane: dst = the public ip:port pair */}
       {p > 0 ? (
         <g>
-          <Chip x={M_PACKET_X} y={ry} label={head.before.dst} color={AMBER} fontSize={14.5} h={26} lift layer="fg" />
+          <Chip x={M_PACKET_X} y={ry} w={CHIP_W_PACKET} label={head.before.dst} color={AMBER} fontSize={14.5} h={26} lift layer="fg" />
           <Lbl x={M_PACKET_X + 96} y={ry - 2} size={14.5} fill="var(--ink-3)">{L.replyTag}</Lbl>
         </g>
       ) : null}
@@ -190,7 +192,7 @@ export function MStepReturn({ labels: L, stepT }: { labels: NatLabels; stepT: nu
         <g opacity={branchOp}>
           <path d={`M ${M_GATE.x} ${M_GATE_BOX.y} C ${M_GATE.x} 220 ${devX} 232 ${devX} ${M_LAN_Y + 34}`}
             fill="none" stroke={flowColor} strokeWidth={1.8} strokeDasharray="5 5" />
-          <Chip x={M_GATE.x} y={252} label={head.after.dst} color={flowColor} fontSize={14.5} h={24} lift />
+          <Chip x={M_GATE.x} y={252} w={CHIP_W_PACKET} label={head.after.dst} color={flowColor} fontSize={14.5} h={24} lift />
           {done > 0 ? <Check x={devX + 40} y={M_LAN_Y - 26} size={15} color={flowColor} /> : null}
         </g>
       ) : null}
@@ -231,7 +233,7 @@ export function MStepWalls({ labels: L }: { labels: NatLabels }) {
 
       {/* the stray packet knocks from the ISP side */}
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
-        <Chip x={M_PACKET_X} y={M_PUB_CHIP_Y} label={`:${STRAY_PORT}`} color="var(--danger)" fontSize={14.5} h={26} />
+        <Chip x={M_PACKET_X} y={M_PUB_CHIP_Y} label={`:${STRAY_PORT}`} w={CHIP_W_STRAY} color="var(--danger)" fontSize={14.5} h={26} />
         <path d={`M ${M_PACKET_X - 4} 340 L ${M_PACKET_X - 4} 334`} stroke="var(--danger)" strokeWidth={2.2} strokeLinecap="round" />
         <path d={`M ${M_PACKET_X - 9} 339 L ${M_PACKET_X - 4} 333 L ${M_PACKET_X + 1} 339`} fill="none" stroke="var(--danger)" strokeWidth={2.2} strokeLinecap="round" />
       </motion.g>

@@ -5,6 +5,7 @@
 > why it stopped · what the Director did.
 
 ---
+- 00:50 Oct 30 — lead, w1, w2 restarted by Director nudge after ~6–8 h silence (laptop restart wiped the browser sign-in); read ORDERS 00:30 (g1/g2/g3 retired).
 - 2026-10-26 02:16 Berlin — lead, w1, w2 idle ~90 min / ~5 h after last nudge; restarted. w3–w5 unchecked (Chrome).
 - 2026-10-26 02:43 Berlin — w3 (idle ~8 h), w4 (~6 h), w5 (~6 h) restarted via Chrome.
 - 2026-10-26 04:47 Berlin — lead idle ~150 min, restarted. w1/w3/w4/w5 busy, w2 pushing.

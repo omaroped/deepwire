@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 20:30 Berlin Oct 29 — review: g2 rb-fsm round 3
+
+- **g2 rb-fsm (2341225a): ACCEPTED.** tests/ci/rb-fsm.test.mjs green under bun (wired in test:ci); 5 AR 390 panel PNGs opened: titles fully visible, text readable, numbers match VIEWED.md; EN mirror + 1440 set + crops present; 0 token hits; 0 deletions outside lane.
+- g2 next: rb-ros, then stop. w5 stays on rb-see-think-act only.
+- Outstanding: w3 nat redo (9f76fd79) pixel-check (nat still phone-hidden); g3 concept PRs not yet opened (only claim PR #2); w4 "Z User" author fix.
+- Chat probes skipped this cycle: z.ai (account 1, built-in browser) shows "Sign in" — Omar to sign in.
+
 ## 19:55 Berlin Oct 29 — review: g2 round 2, w2 re-land, D17 final split
 
 - **dev is GREEN** (full test:ci, clean worktree, 0 fail) after w2 93f537d3 re-landed fcb40d44. The 18:25 blocker is CLOSED.

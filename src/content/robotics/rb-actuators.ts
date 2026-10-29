@@ -118,65 +118,65 @@ export const rbActuators: BilingualConcept = {
       "ar": [
         {
           "id": "convert",
-          "title": "الأمر يصير حركة",
-          "narration": "كل أمر يخرج من الحاسوب إشارة كهربائية على سلك، لكن الملفات النحاسية تفهم تيارًا يجري فيدور عمود. المُشغِّل هو المترجم: يقرأ الإشارة ويحوّلها إلى حركة. ثلاث لغات في هذا الدرس: موجة مربعة بدورة 2 ms يقودها واجب تشغيلها، ونبضة من 500 إلى 2500 µs تحدد زاوية سيرفو، ونبضة ستيبر تساوي 1.8°.",
-          "duration": 10
+          "title": "المشغلات وتحويل الأمر إلى حركة",
+          "narration": "الفكرة: تُترجم المُشغِّلات الأوامر البرمجية الرقمية إلى حركة ميكانيكية وقوى فعلية عبر التحكم بالتيار الكهربائي المار في الملفات. مثال بالأرقام: تنقسم إشارات المشغلات إلى 3 لغات إشارية: موجة PWM بتردد 500 هرتز ودورة 2 مللي ثانية، ونبضة سيرفو بعرض 500 إلى 2500 ميكروثانية، ونبضات ستيبر تتحرك بمقدار 1.8° لكل نبضة. في الواقع: تتصل المشغلات بحواسب الروبوت عبر دوائر قيادة متخصصة (Motor Drivers) مثل رقاقات L298N أو TMC2209 التي تفصل الإشارات المنطقية عن تيارات القدرة العالية.",
+          "duration": 12
         },
         {
           "id": "dc",
-          "title": "واجب التشغيل هو السرعة",
-          "narration": "محرك التيار المستمر يفهم متوسط الجهد، والدرايفر يقصّه بموجة مربعة: دورة 2 ms وحاملة 500 Hz. اتساع زمن التشغيل هو الأمر: 25% تعطي ω = 3 rad/s، و60% تعطي 7.2، و100% تعطي 12 rad/s. خطأ شائع: أن الموجة المقطعة تعني حركة متقطعة — يلتحم في دوران ناعم. وفي الواقع: عجلات nav2 محركات تروس N20 يقودها PWM.",
+          "title": "محرك التيار المستمر وواجب التشغيل",
+          "narration": "الفكرة: يتحكم درايفر محرك التيار المستمر بالسرعة عبر تقطيع الجهد بموجة PWM؛ فكلما زادت نسبة واجب التشغيل ارتفع متوسط الجهد وسرعة الدوران. مثال بالأرقام: بموجة حاملة 500 هرتز ودورة 2 مللي ثانية وسرعة قصوى 12.0 راد/ث، يعطي واجب تشغيل 25% سرعة 3.0 راد/ث، و60% سرعة 7.2 راد/ث، و100% كامل السرعة 12.0 راد/ث. خطأ شائع: الاعتقاد بأن تقطيع الجهد يجعل دوران المحرك متقطعًا؛ فقصور المحرك الذاتي ومحاثة الملفات تنعمان التيار إلى دوران انسيابي متصل. في الواقع: تعتمد منصات الروبوتات المتنقلة مثل TurtleBot محركات تروس مصغرة مثل N20 تقاد بنبضات PWM عبر جسور H-Bridge للتحكم بالسرعة والاتجاه.",
           "duration": 14
         },
         {
           "id": "servo",
-          "title": "عرض النبضة هو الزاوية",
-          "narration": "السيرفو يُقاس بعرض نبضة داخل إطار 20 ms و50 Hz: النافذة 500–2500 µs ترسم 0–180°، و1500 µs تعني 90°. مقاومة متغيرة تقرأ الزاوية فتغلق الحلقة — التغذية الراجعة هي سر السيرفو. خطأ شائع: أن السيرفو يعرف زاويته تلقائيًا — لولا المقاومة المتغيرة لما عرف أين يقف. وفي الواقع: مفاصل الأذرع التعليمية سيرفوهات مثل SG90.",
+          "title": "محرك السيرفو وتحديد زاوية الموضع",
+          "narration": "الفكرة: يحدد محرك السيرفو زاوية العمود بدقة عبر إرسال نبضة موقوتة، حيث تغلق مقاومة متغيرة داخلية حلقة التحكم بالموضع. مثال بالأرقام: داخل إطار تحكم 20 مللي ثانية (تردد 50 هرتز)، تمتد النبضة من 500 إلى 2500 ميكروثانية لترسم زوايا بين 0° و180°، فتعطي نبضة 1500 ميكروثانية زاوية 90° ونبضة 2000 ميكروثانية زاوية 135°. خطأ شائع: افتراض أن محرك السيرفو يعرف موضعه دون مستشعر؛ فالمقاومة المتغيرة (Potentiometer) الداخلية هي التي تقيس الزاوية وتغلق حلقة التغذية الراجعة. في الواقع: تستخدم الأذرع الروبوتية الخفيفة سيرفوهات هواة قياسية مثل SG90 أو سيرفوهات رقمية صناعية مثل Dynamixel تتصل عبر بروتوكولات تسلسلية.",
           "duration": 14
         },
         {
           "id": "stepper",
-          "title": "نبضات تُعدّ ولا تُقاس",
-          "narration": "الستيبر يتحرك بخطوات: كل نبضة تحرّكه 1.8° — 200 نبضة دورة 360°، و12 نبضة تعني 21.6°. بلا أي حساس: من يعدّ النبضات يملك الموضع، والعدّ مفتوح الحلقة سر دقته. خطأ شائع: أن الدقة تحتاج حساسًا — الخطوة ثابتة ميكانيكيًا، لكن حمل زائد يُفقد خطوة فيكذب العدّاد. وفي الواقع: رؤوس الطابعات تتحرك بستيبر 28BYJ-48 بالنبضات نفسها.",
+          "title": "المحرك الخطوي وحساب الخطوات المنفصلة",
+          "narration": "الفكرة: يدور المحرك الخطوي (Stepper) بزوايا ثابتة ومتقطعة مع كل نبضة كهربائية، مما يتيح ضبط الموضع بمجرد عدّ النبضات دون الحاجة لمستشعر زاوية. مثال بالأرقام: يتحرك المحرك الخطوي بمقدار 1.8° لكل نبضة؛ فيحتاج 200 نبضة لإتمام دورة كاملة 360°، بينما تُحرّك 12 نبضة العمود بمقدار 21.6° بالضبط. خطأ شائع: الاعتقاد بأن المحرك الخطوي مستحيل أن يخطئ؛ فإذا تعرض المحرك لعزم مقاوم أعلى من قدرته فإنه يفقد خطوات (Skipped Steps) دون أن يدري الحاسوب. في الواقع: تعتمد طابعات البعد الثالث وماكينات CNC محركات خطوية مثل NEMA 17 و28BYJ-48 لدقتها العالية في تحديد المواقع بالعد المفتوح.",
           "duration": 14
         },
         {
           "id": "choose",
-          "title": "أي إشارة لأي عمل",
-          "narration": "القاعدة تختار الإشارة حسب المطلوب: دوران حر بأي سرعة فموجة PWM وواجب تشغيلها، وزاوية تُحفظ فنبضة عرضها يحددها، وخطوات تُعدّ فنبضات ستيبر. بالأرقام: عجلة عند 7.2 rad/s تعني duty 60%، ومفصل عند 90° يعني نبضة 1500 µs، ورأس يتحرك 21.6° يعني 12 نبضة. والروبوتات الحقيقية تمزج الثلاثة: عجلات بمحركات، ومفاصل بسيرفوهات، وأدوات بالستيبرات.",
-          "duration": 12
+          "title": "اختيار المشغل المناسب لكل مهمة",
+          "narration": "الفكرة: يختار مهندس الروبوتات نوع المحرك وفق المتطلبات: دوران حر وسرعة مستمرة لمحركات DC، أو زوايا محددة للسيرفو، أو خطوات متموضعة للستيبر. مثال بالأرقام: تتطلب عجلة تسير بسرعة 7.2 راد/ث واجب تشغيل 60%، بينما يتطلب مفصل يستقر عند 90° نبضة سيرفو 1500 ميكروثانية، وتتطلب أداة تتحرك 21.6° إرسال 12 نبضة ستيبر. في الواقع: تدمج روبوتات المناولة الصناعية الأنواع الثلاثة معًا: محركات DC للدفع على العجلات، ومحركات سيرفو لمفاصل الأذرع، ومحركات خطوية لتغذية الأدوات. سؤال سريع: ما المشكلة الأساسية التي تحدث عند زيادة الحمل الميكانيكي بشكل مفرط على محرك خطوي (Stepper)؟ أ) يفقد خطوات فيكذب عداد الموضع ب) يتحول فجأة إلى محرك تيار مستمر ج) تنخفض زاوية الخطوة من 1.8° إلى الصفر. الجواب: أ.",
+          "duration": 15
         }
       ],
       "en": [
         {
           "id": "convert",
-          "title": "A command becomes motion",
-          "narration": "Every command leaves the computer as an electrical signal on a wire, but copper coils understand current — and a shaft turns. The actuator is the translator: it reads the signal and turns it into motion. Three languages in this lesson: a square wave of 2 ms period driven by its duty, a pulse from 500 to 2500 µs naming a servo angle, and one stepper pulse worth 1.8°.",
-          "duration": 10
+          "title": "Actuators converting command to motion",
+          "narration": "The idea: Actuators translate digital software commands into mechanical motion and physical forces by steering electric current through internal coils. Worked example: Motor signals span 3 distinct control languages: a 500 Hz PWM square wave with a 2 ms period, an analog servo pulse spanning 500 to 2500 µs, and discrete stepper pulses worth 1.8° per step. In real life: Robotic actuators interface with onboard computers through dedicated motor drivers like L298N or TMC2209 chips that isolate sensitive digital logic from high-current power buses.",
+          "duration": 12
         },
         {
           "id": "dc",
-          "title": "Duty is the speed",
-          "narration": "A DC motor understands one thing: the average voltage. The driver chops it with a square wave: 2 ms period, a 500 Hz carrier. The HIGH time is the command: 25% gives ω = 3 rad/s, 60% gives 7.2, and 100% gives 12 rad/s. Common mistake: a chopped wave means choppy motion — the average melts into smooth rotation. In real life: nav2 wheels turn on N20 gearmotors driven by this very PWM.",
+          "title": "DC motor and duty cycle",
+          "narration": "The idea: A DC motor driver governs rotational speed by chopping DC voltage via PWM; higher duty cycle yields higher average voltage and shaft speed. Worked example: With a 500 Hz carrier, a 2 ms period, and top speed 12.0 rad/s, a 25% duty produces 3.0 rad/s, 60% produces 7.2 rad/s, and 100% delivers the full 12.0 rad/s. Common mistake: Believing pulsed voltage produces jerky rotational motion; mechanical inertia and coil inductance smooth the current into continuous spinning. In real life: Mobile robotics bases like TurtleBot utilize N20 DC gearmotors driven by PWM signals through H-bridge circuits for bidirectional velocity control.",
           "duration": 14
         },
         {
           "id": "servo",
-          "title": "Pulse width is the angle",
-          "narration": "A servo is commanded by one pulse's width inside a 20 ms frame at 50 Hz: the 500–2500 µs window maps 0–180°, so 1500 µs means 90°. An internal potentiometer reads the angle and closes the loop — feedback is what makes a servo a servo. Common mistake: a servo knows its angle automatically — without the potentiometer it would never know where to stop. In real life: classroom arm joints are SG90 hobby servos.",
+          "title": "Servo motors and target angle",
+          "narration": "The idea: A servo motor commands precise shaft angles via timed pulse widths, closing the positional feedback loop with an internal potentiometer. Worked example: Inside a 20 ms control frame (50 Hz), pulse widths from 500 to 2500 µs map linearly across 0° to 180°, where 1500 µs commands 90° and 2000 µs commands 135°. Common mistake: Assuming a servo knows its angle without feedback sensors; the internal potentiometer is what measures shaft orientation to close the feedback loop. In real life: Lightweight educational arms use standard hobby servos like the SG90, while industrial robotic limbs deploy smart servos like Robotis Dynamixel communicating over serial buses.",
           "duration": 14
         },
         {
           "id": "stepper",
-          "title": "Pulses counted, never measured",
-          "narration": "A stepper moves in discrete steps: every pulse advances it exactly 1.8° — 200 pulses make a full 360° turn, and 12 pulses mean 21.6°. No sensor: whoever counts the pulses owns the position — open-loop counting is the precision. Common mistake: precision needs a sensor — the step is mechanically fixed; an overload loses a step and the count starts lying. In real life: printer heads ride a 28BYJ-48 stepper driven by these pulses.",
+          "title": "Stepper motors and discrete steps",
+          "narration": "The idea: A stepper motor advances in discrete angular increments per electric pulse, enabling exact positioning simply by counting steps without an encoder. Worked example: The stepper advances 1.8° per pulse; completing a full 360° rotation requires 200 pulses, while 12 pulses advance the shaft by exactly 21.6°. Common mistake: Believing a stepper motor can never lose position; if external load exceeds motor torque, it skips steps and the open-loop step count drifts. In real life: 3D printers and CNC machines rely on NEMA 17 and 28BYJ-48 stepper motors for high-precision motion control using open-loop pulse trains.",
           "duration": 14
         },
         {
           "id": "choose",
-          "title": "Which signal for which job",
-          "narration": "The job picks the signal: free spinning at any speed, choose a PWM wave and its duty; an angle to hold, choose a pulse whose width names it; counted steps, choose stepper pulses. In numbers: a wheel at 7.2 rad/s means duty 60%, a joint at 90° means a 1500 µs pulse, a head moving 21.6° means 12 pulses. Real robots mix all three: wheels on gearmotors, joints on servos, tools on steppers.",
-          "duration": 12
+          "title": "Selecting the right actuator type",
+          "narration": "The idea: Roboticists select motor families to match mechanical needs: continuous speed for DC motors, held angles for servos, or indexed steps for steppers. Worked example: A wheel running at 7.2 rad/s requires a 60% DC duty cycle, a joint holding 90° requires a 1500 µs servo pulse, and a tool indexing 21.6° requires 12 stepper pulses. In real life: Industrial mobile manipulators combine all three: DC motors for base traction, servos for arm articulation, and steppers for precise end-effector tooling. Quick check: What primary failure occurs when mechanical load on an open-loop stepper motor exceeds its torque limit? a) It skips steps causing the position counter to become inaccurate b) It spontaneously converts into a DC brush motor c) Its step angle drops from 1.8° to zero. Answer: a.",
+          "duration": 15
         }
       ]
     },

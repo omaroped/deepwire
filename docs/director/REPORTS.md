@@ -13,6 +13,11 @@
 
 ## Entries
 
+### D17-rb-actuators (g2) — ORDERS 18:32 Oct 29
+Rewrote rb-actuators steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 sentences, exact stage numbers (500 Hz PWM 2 ms period, 500-2500 µs servo pulses, 1.8° stepper steps; DC duty 25% → 3.0 rad/s, 60% → 7.2 rad/s, 100% → 12.0 rad/s; servo 20 ms frame 1500 µs → 90° and 2000 µs → 135°; stepper 1.8°/step with 200 pulses → 360° and 12 pulses → 21.6°; mixed robot application wheel/joint/tool), خطأ شائع on s2+s3+s4, في الواقع on all 5 steps (L298N/TMC2209 drivers, N20 TurtleBot H-bridge, SG90/Dynamixel, NEMA 17/28BYJ-48 3D printers, industrial manipulators), سؤال سريع on s5 (3 choices, answer a); EN mirrored.
+Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-actuators-signals.test.mjs GREEN (30 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).
+Evidence: docs/evidence/D/D17/rb-actuators/ (20 full-viewport PNGs + 20 crops via d17-shots L21 standard, VIEWED.md). Next: rb-pid.
+
 ### D17-rb-sensors (g2) — ORDERS 18:32 Oct 29
 Rewrote rb-sensors steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 sentences, exact stage numbers (start at (0.40,0.60) with 0.30 m/s cruise, 0.06 m radius 12-tick wheel with 5.0 rad/s omega traversing 1.20 m in 4.0 s / 3.2 revs / 38 ticks, IMU sway +/-8 deg over 4 s, 60 deg cam FOV with 13.6 deg start bearing and 54.5 deg stop bearing, 20 deg ultrasonic cone, 20 seeded lidar samples at 0.40 m wall gap with sigma 0.006 m and mean 0.398 m), خطأ شائع on s2+s3+s4+s5, في الواقع on all 5 steps (ROS 2 sensor_msgs, TurtleBot3 encoders, Bosch BNO055/MPU-6050, AprilTag/ArUco, SICK/Velodyne Nav2), سؤال سريع on s5 (3 choices, answer b); EN mirrored.
 Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-sensors.test.mjs GREEN (45 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).

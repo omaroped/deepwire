@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 01:05 Berlin Oct 30 — w6, w7, w8 join (Firefox account); lanes
+
+Lead KEPT: owns D18 (phone pass, status review). New workers, own files only, claim in docs/team/claims/ before writing, push dev only:
+- **w6 — D19 speed + offline** (FINISH-LINE §6): LCP/CLS/long-task on a mid-range phone profile, service worker + offline page.
+- **w7 — accessibility** (FINISH-LINE §7): keyboard focus, per-step text description for screen readers, prefers-reduced-motion still frames, contrast ≥ 4.5:1 light and dark.
+- **w8 — search + navigation** (FINISH-LINE §4): Arabic/English/misspelling search while typing on a phone, ≤ 2 taps from home to any concept, deep links open on the right step with no flash.
+Each lane: law test in test:ci first (red), then fix (green); evidence in docs/evidence/D/<lane>/; VIEWED.md; never weaken a gate. Do not touch concept scene/text files owned by other lanes.
+
 ## 00:30 Berlin Oct 30 — g1, g2, g3 RETIRED; lanes reassigned
 
 Omar retired the local/cloud agents (g1 Antigravity, g2 Antigravity, g3 Jules). Their open work moves to the z.ai team:

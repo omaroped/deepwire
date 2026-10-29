@@ -48,22 +48,31 @@ for (const lang of ["ar", "en"]) {
     await page.screenshot({ path: f, fullPage: true });
     hashes.push(`${createHash("md5").update(await (await import("node:fs/promises")).readFile(f)).digest("hex")}  ${f.split("/").pop()}`);
     console.log(`shot ${lang} s${step}${stageOk ? "" : "  (STAGE MISSING)"}`);
-    /* the zoom crop proves the tightest label (ORDERS 15:07 item 3):
-       the s4 unwrap card (stage coords 554,136 398×72 of 960×540) at 2× */
+    /* the zoom crops prove the tightest labels (ORDERS 15:07 item 3):
+       s4 has two — the unwrap card (554,136 398×72) and, since the
+       16:49 reject, the reply pill (the MEASURED-width pill is the
+       frame's tightest fit: window 160,395 500×145 covers the riding
+       glyph, the pill and its label) */
     if (step === 4) {
-      const clip = await page.evaluate(() => {
-        const svg = [...document.querySelectorAll("svg")].find((s) => s.getBoundingClientRect().height > 150);
-        const b = svg.getBoundingClientRect();
-        return { x: b.left + (554 / 960) * b.width, y: b.top + (136 / 540) * b.height, width: (398 / 960) * b.width, height: (72 / 540) * b.height };
-      });
       const pad = 6;
-      const crop = resolve(OUT, `w2-vpn-m-${lang}-s4-zoom-unwrap-card.png`);
-      await page.screenshot({
-        path: crop,
-        clip: { x: clip.x - pad, y: clip.y - pad, width: clip.width + 2 * pad, height: clip.height + 2 * pad },
-      });
-      hashes.push(`${createHash("md5").update(await (await import("node:fs/promises")).readFile(crop)).digest("hex")}  ${crop.split("/").pop()}`);
-      console.log(`shot ${lang} s4 zoom crop`);
+      const crops = [
+        { x: 554, y: 136, w: 398, h: 72, name: "unwrap-card" },
+        { x: 160, y: 395, w: 500, h: 145, name: "reply-pill" },
+      ];
+      for (const c of crops) {
+        const clip = await page.evaluate(({ cx, cy, cw, ch }) => {
+          const svg = [...document.querySelectorAll("svg")].find((s) => s.getBoundingClientRect().height > 150);
+          const b = svg.getBoundingClientRect();
+          return { x: b.left + (cx / 960) * b.width, y: b.top + (cy / 540) * b.height, width: (cw / 960) * b.width, height: (ch / 540) * b.height };
+        }, { cx: c.x, cy: c.y, cw: c.w, ch: c.h });
+        const crop = resolve(OUT, `w2-vpn-m-${lang}-s4-zoom-${c.name}.png`);
+        await page.screenshot({
+          path: crop,
+          clip: { x: clip.x - pad, y: clip.y - pad, width: clip.width + 2 * pad, height: clip.height + 2 * pad },
+        });
+        hashes.push(`${createHash("md5").update(await (await import("node:fs/promises")).readFile(crop)).digest("hex")}  ${crop.split("/").pop()}`);
+        console.log(`shot ${lang} s4 zoom ${c.name}`);
+      }
     }
     await page.close();
   }

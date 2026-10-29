@@ -73,7 +73,7 @@ ok("the queue→slots arrow rides the middle", STEPS.includes("M 470 242 L 486 2
 /* ---------- Law 7: loss → timeout → retransmit → completion ---------- */
 ok("the arrived strip misses #3 (five packets + one dashed slot)", STEPS.includes("slots = [1, 2, 4, 5, 6]"));
 ok("the loss cross and the lost-packet label ride the cloud", STEPS.includes("{L.lostPacket}"));
-ok("the timeout card keeps the timer arc", STEPS.includes("pathLength") && STEPS.includes("{L.timeoutWait}"));
+ok("the timeout card is text-only (the bare timer arc read as a stray dot sitting on the card — ORDERS 16:44 Oct 29 reject; the «…» carry the waiting)", !STEPS.includes("pathLength") && STEPS.includes("{L.timeoutWait}"));
 ok("the retransmit request rides the reverse arrow", STEPS.includes("{L.retransmitAsk}"));
 ok("the replacement lands and #3 completes", STEPS.includes("{L.replacement}") && STEPS.includes("seq={3} showSeq color={AMBER}"));
 

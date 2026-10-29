@@ -348,25 +348,27 @@ export function MStepLoss({ labels: L }: { labels: PacketsLabels }) {
             {L.lostPacket}
           </Lbl>
         </motion.g>
-        {/* the timeout — a visible silence card with a timer arc */}
+        {/* the timeout — a visible silence card, TEXT ONLY: the bare timer
+            arc read as a stray dot sitting on the card (ORDERS 16:44 Oct 29
+            reject) and the EN label ran into it — removed; the «…» carry
+            the waiting. Label centred in the card (x 715). */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.15, duration: 0.35 }}>
           <rect x={480} y={420} width={470} height={76} rx={14} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.6} />
-          <Lbl x={730} y={452} size={38} fill="var(--ink-2)" anchor="middle">
+          <Lbl x={715} y={452} size={38} fill="var(--ink-2)" anchor="middle">
             {L.timeoutWait}
           </Lbl>
-          <motion.circle
-            cx={515} cy={472} r={12} fill="none" stroke={AMBER} strokeWidth={3}
-            initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
-            transition={{ delay: 1.15, duration: 1.0, ease: "linear" }}
-            transform="rotate(-90 515 472)"
-          />
         </motion.g>
         {/* the retransmit request (reverse dashed arrow) — the chip stays
-            left of the timeout card (the EN timeout text is 25 chars) */}
+            left of the timeout card; explicit w from the calibration
+            tables (EN label 372.0 u + 22 u Chip padding = 394 ⇒ w=396;
+            the measure hook does not fire in the guided step view — the
+            nat s1 defect class) and y=438 opens a 16 u gap above the
+            replacement pill (the pill-on-pill touch the 16:44 review
+            rejected) */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.3, duration: 0.35 }}>
           <path d="M 740 372 C 540 400 300 400 170 342" fill="none" stroke={VIOLET} strokeWidth={2.2} strokeDasharray="7 7" />
           <path d="M 180 352 L 168 338 L 184 334" fill="none" stroke={VIOLET} strokeWidth={2.2} strokeLinecap="round" />
-          <Chip x={250} y={452} label={L.retransmitAsk} color={VIOLET} fontSize={38} h={54} w={380} />
+          <Chip x={250} y={438} label={L.retransmitAsk} color={VIOLET} fontSize={38} h={54} w={396} />
         </motion.g>
         {/* the replacement packet on the fresh route */}
         <motion.g
@@ -385,7 +387,11 @@ export function MStepLoss({ labels: L }: { labels: PacketsLabels }) {
           <Check x={910} y={60} size={38} color={GREEN} />
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 4.5, duration: 0.4 }}>
-          <Chip x={340} y={508} label={L.replacement} color={AMBER} fontSize={38} h={54} w={440} />
+          {/* explicit w from the calibration tables (EN label 340.9 u +
+              22 u = 362.9 ⇒ w=364); the label drops the «fresh route»
+              tail — the amber dashed path IS the fresh route, drawn on
+              stage */}
+          <Chip x={270} y={508} label={L.replacement} color={AMBER} fontSize={38} h={54} w={364} />
         </motion.g>
       </MStage>
       <MPanel>

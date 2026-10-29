@@ -27,7 +27,7 @@ const CROPS = {
   1: { x: 60, y: 190, w: 860, h: 230, name: "lan-star" },
   2: { x: 430, y: 130, w: 500, h: 370, name: "mac-table" },
   3: { x: 380, y: 80, w: 580, h: 340, name: "fence" },
-  4: { x: 240, y: 60, w: 660, h: 330, name: "gateway-table" },
+  4: { x: 230, y: 280, w: 500, h: 260, name: "table-nexthop" },
   5: { x: 200, y: 150, w: 560, h: 260, name: "home-box" },
 };
 

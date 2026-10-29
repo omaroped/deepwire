@@ -244,11 +244,20 @@ export function MStepUnwrap({ labels: L }: { labels: VpnLabels }) {
           <Wire d="M 668 280 L 786 280" color={CYAN} width={2.6} flow flowSpeed={2.6} glowClass="dw-glow-networking" />
           <Chip x={800} y={505} label="10.0.1.20" color={CYAN} fontSize={38} h={54} w={250} />
         </motion.g>
-        {/* the reply returns wrapped */}
+        {/* the reply returns wrapped — explicit w sized from the font
+            calibration tables (the canvas-measured EN label is 443.8 u,
+            + 22 u Chip padding = 465.8 ⇒ w=470) after the ORDERS 16:49
+            reject (authored w=440 left the label poking past both ends).
+            The runtime measure hook does not fire in the guided step
+            view (the nat s1 «203.0.113.7» reject is the same defect),
+            so the width is authored, not hook-measured. x=415 keeps
+            ~25 u clear of the 10.0.1.20 chip; the glyph rides the
+            return wire 20 u above the pill top (the AR packet-on-pill
+            reject). */}
         <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.55, ...EASE }}>
           <Wire d="M 786 452 C 640 466 360 466 172 442" color={VIOLET} width={2.4} dash="6 6" />
-          <MWrapped x={480} y={446} />
-          <Chip x={440} y={508} label={L.replyReturns} color={VIOLET} fontSize={38} h={52} w={440} />
+          <MWrapped x={480} y={432} />
+          <Chip x={415} y={508} label={L.replyReturns} color={VIOLET} fontSize={38} h={52} w={470} />
         </motion.g>
       </MStage>
       <MPanel>

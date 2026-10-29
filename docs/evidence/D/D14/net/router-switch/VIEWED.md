@@ -42,3 +42,31 @@ disjointness (table rows inside the card, role labels above the box
 bottom, caption above the box, port-lit caption inside the stage),
 determinism, barrel, 400/160 budgets. w4's overlap gate: 17 texts ×
 7 boxes, 0 overlaps AR+EN at the default floor.
+
+## FIX ROUND (Director 16:44 Oct 29 reject: router-switch s4)
+The Director's 16:44 review rejected s4: (1) the «الخطوة التالية» pill
+sits ON the routing-table card's top-right corner; (2) the «جدول
+التوجيه» title overprints the «192.168.1.0/24 → LAN» row. Both confirmed
+by re-reading the old PNGs before touching anything. Fixed:
+- the card grew taller and moved up (240,320 480×160 → 240,296 480×172)
+  and the rows re-seat inside it: row1 378→364, row2 428→414 (row labels
+  keep their rect-centre y 386/436). Title bottom (AR box 353.8) now
+  clears the row-1 rect top (364) by ~10 u — the overprint is gone;
+- the next-hop pill moves OFF the card to BELOW it as the card's green
+  takeaway tag: (770,330 w=300) → (480,502 w=278 h=54) — the AR label
+  is 251.9 u + 22 = 273.9. Width AUTHORED from the calibration tables
+  (the runtime measure hook does not fire in the guided step view — the
+  nat s1 defect class); the gate's pill contract still checks it
+  (251.9 + 22 ≤ 278). The tag is 7 u below the card bottom (468) and
+  11 u above the stage edge (540), overlapping nothing;
+- the three MStepFlood ALLOWED entries are NOT touched (s3 stays as
+  listed L21 debt).
+Re-shot s4 AR+EN (390×844 full viewport) + the card-and-tag zoom crop
+per frame, all opened and re-read:
+- `w2-rs-m-en-s4-390.png`: clean — title clear of the LAN row, the
+  next-hop tag hangs clear below the card; tightest-label proof:
+  `w2-rs-m-en-s4-zoom-table-nexthop.png`.
+- `w2-rs-m-ar-s4-390.png`: clean — «جدول التوجيه» clear of
+  «192.168.1.0/24 → LAN», «الخطوة التالية» tag clear below the card;
+  tightest-label proof: `w2-rs-m-ar-s4-zoom-table-nexthop.png`.
+MD5SUMS.txt refreshed (8 untouched frames kept, 4 new lines).

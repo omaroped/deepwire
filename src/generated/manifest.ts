@@ -337,7 +337,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "HTTP/HTTPS",
     "tagline": "لغة الويب بين المتصفح والخادم",
     "taglineEn": "The web's browser–server language",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "tls",

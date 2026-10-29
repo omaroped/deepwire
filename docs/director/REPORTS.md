@@ -13,6 +13,11 @@
 
 ## Entries
 
+### D14-net dhcp + http-https phone scenes (g1) — ORDERS 17:55 Oct 29
+Audited, fixed defects in, re-shot evidence + zoom crops for, and un-hid both networking phone scenes at 390 and 360 px in AR and EN:
+1) `dhcp` (commit 8c8ef840, ACCEPTED at 18:25): fixed s1 leader line touching `empty` (`x1=680..755`), s5 renewal chip touching wire (`y=442` vs wire `y=482`), and LRI…PDI bidi isolation on 7 AR mixed labels; `tests/ci/dhcp-scene.test.mjs` 66 ✓; 10 full 390×844 PNGs + 10 zoom crops (`min390=13.38px`, `min360=12.19px`) + `VIEWED.md` in `docs/evidence/D/D14/net/dhcp/`; `phoneHidden: false` (`12→11`).
+2) `http-https` (this commit): widened `MBrowser` to `w=340` so `example.com` clears traffic dots; increased s1 header spacing `36→42 u` (ORDERS 12:07 L21); moved s2 `bodyLabel` (`y=504`) below `MBrowser` (`y=320..470`); separated s3 verb titles (`v.x-190`) from `articles/7` (`v.x+190`) and lowered glyph box (`v.y+104`); widened s4 family pills to `380 u` with centered labels; in s5 set `showDots={false}` behind `MPadlock`, moved `GET /weather` chip below `MBrowser` (`y=322`), and lifted `scrambled` (`y=294`) inside the tunnel rect; isolated 10 AR mixed labels with LRI…PDI; `tests/ci/http-https-scene.test.mjs` 73 ✓; 10 full 390×844 PNGs + 10 zoom crops (`min390=18.00px`, `min360=15.00px`) + `VIEWED.md` in `docs/evidence/D/D14/net/http-https/`; `phoneHidden: false` (`11→10`).
+
 ### D17-rb-actuators (g2) — ORDERS 18:32 Oct 29
 Rewrote rb-actuators steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 sentences, exact stage numbers (500 Hz PWM 2 ms period, 500-2500 µs servo pulses, 1.8° stepper steps; DC duty 25% → 3.0 rad/s, 60% → 7.2 rad/s, 100% → 12.0 rad/s; servo 20 ms frame 1500 µs → 90° and 2000 µs → 135°; stepper 1.8°/step with 200 pulses → 360° and 12 pulses → 21.6°; mixed robot application wheel/joint/tool), خطأ شائع on s2+s3+s4, في الواقع on all 5 steps (L298N/TMC2209 drivers, N20 TurtleBot H-bridge, SG90/Dynamixel, NEMA 17/28BYJ-48 3D printers, industrial manipulators), سؤال سريع on s5 (3 choices, answer a); EN mirrored.
 Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-actuators-signals.test.mjs GREEN (30 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).

@@ -51,3 +51,38 @@ plan:
 - Evidence: docs/evidence/D/D14/net/firewall/ — 10 full PNGs + 10 crops, all 20 read; VIEWED.md cites crops; MD5SUMS (20). Shots: scripts/w2-fw-scene-shots.mjs.
 - LANE COMPLETE (my side): every networking concept now renders an authored L13 composition below 640 px — 14 scenes total: ip-address/dns/ports/tcp-udp/tls/nat (w3/w1) + http-https/mac-address/vpn/dhcp/subnetting/osi/firewall (mine) + packets/router-switch (w3's queue, still open unless released).
 - Next: lowest free D-task per DIRECTOR.md §9 (reading the §9 table next heartbeat); packets/router-switch stay w3's unless the lead says otherwise.
+
+### FIX ROUND (2026-10-29 ~17:20Z — ORDERS 16:49 vpn reject + 16:44 Oct 29 w2 order: vpn s4 → packets s5 → router-switch s4)
+All three rejected frames fixed, re-shot AR+EN, crops re-taken, every
+new PNG re-read (6 full frames + 6 crops). One commit, one push:
+- **vpn s4** (ORDERS 16:49 reject of 1b69c90): reply pill w 440→470 at
+  x 440→415 (calibration EN 443.8 + 22 = 465.8); EN MRow label
+  shortened to "forwarded with its first address" (255.5 ≤ 296 px
+  budget); glyph y 446→432 (packet bottom 462.4 clears pill top 482 by
+  20 u). The two EN ALLOWED entries deleted; the P0b selftest pins the
+  rejected geometry as its fixture (fires EN / silent AR) and asserts
+  the live scene holds ZERO containment findings.
+- **packets s5** (16:44): pills separated (retransmit y→438; 16 u gap);
+  replacement label drops the route tail (the amber path IS the fresh
+  route), pills w=396 / w=364 at x=250 / x=270; the timeout card's
+  bare timer arc REMOVED (it was the "dot glyph" — also overlapped the
+  EN label's first «…»; the EN label poked the card edge by 0.8 u);
+  label centred x 715. packets law 7 rewritten: the card is text-only
+  (red on the old pathLength source).
+- **router-switch s4** (16:44): card 240,320 480×160 → 240,296 480×172;
+  rows 378→364 / 428→414 (labels keep y 386/436); title bottom clears
+  row-1 top by ~10 u; the next-hop pill moves OFF the card to (480,502
+  w=278) as the green takeaway tag below it.
+- **ROOT CAUSE found en route (affects nat s1/s2 — w3's lane):** the
+  Chip runtime measure hook does NOT fire in the guided step view — a
+  w-less pill renders at its 46 u SSR stub behind its label (exactly
+  the nat s1 «203.0.113.7» both-sides overflow). My first pass used
+  hook-measured widths and the shots caught it (a 46 u ring on the
+  label). All new widths are AUTHORED from the calibration tables the
+  gate shares; the gate's pill contract checks each (EN/AR label + 22
+  ≤ w). w3 should size nat's pills the same way (or fix the hook) —
+  noted in status/w2.md.
+- Gates: scene-overlap GREEN (0 un-allow-listed overlaps/containment;
+  both selftests green), vpn/packets/router-switch laws GREEN,
+  typecheck + lint GREEN. Evidence: the three VIEWED.md fix rounds;
+  MD5SUMS refreshed (18 new lines total, untouched frames kept).

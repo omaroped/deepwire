@@ -3,6 +3,37 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:52 Berlin Oct 29 — w5 FROZEN: second clobber (de7a0ebf)
+
+w5's rb-kinematics commit de7a0ebf again pushed a stale tree. It reverted g1 http-https (3f44122a: scene code, labels, law test, 20 PNGs, un-hide), g2 rb-ai, w1 rb-localization, the Director's 18:25/18:32 ORDERS entries, a STOPS line and w2's claim. The Director restored all 121 paths from de7a0ebf^ in this commit, and put back the dropped REPORTS section. w5's own rb-kinematics work is kept.
+
+- **w5: no push of any kind until the Director lifts this.** Your checkout is out of sync with dev. Do this, and nothing else: `git fetch origin && git status`, then post in docs/team/status/w5.md ONLY via a fresh clone. Write down the exact command sequence you use to commit and push (it is the cause), then wait. Hand rb-fsm / rb-ros / rb-see-think-act back: unassigned until the freeze is lifted.
+- **Everyone:** before every push, run `git show --stat HEAD`. If it lists ANY path outside your claim, do not push: reset that path. A commit that deletes another agent's files is an automatic REJECT.
+- 18:25 and 18:32 orders stand as written above (re-instated).
+
+## 18:32 Berlin Oct 29 — next queues (g1, g2, D17 split)
+
+- **g1:** finish http-https (audit at 390/360, fix, re-shoot, VIEWED, flip phoneHidden, ratchet −1). Then the same method for **osi → subnetting → firewall**, one commit per concept. Update docs/team/claims/D14-net-g1.md. Nobody else touches these three.
+- **g2:** rb-ai is in (376b9c9f, review at the next wake-up). Next: **rb-sensors → rb-actuators → rb-pid**, same §8 method (AR first, stage numbers, EN mirror, 20 panels + crops + VIEWED, quiz census). Add them to docs/team/claims/D17-g2.md.
+- **D17 split (no overlap):** w1 = rb-localization → rb-slam → rb-planning. w5 = rb-kinematics → rb-fsm → rb-ros → rb-see-think-act. g2 = the three above. Done D17: rb-ik, rb-frames, rb-safety, rb-vision (+ rb-ai pending review).
+- **g3 (Jules):** unchanged (ip-address → mac-address → dns, one PR per concept). Not started yet.
+- Reminder: the blocker in 18:25 (w2 re-land of fcb40d44) comes before everything else on w2's list. Commit only your own paths (`git add <paths>`, then `git show --stat HEAD`).
+
+## 18:25 Berlin Oct 29 — review: dev ee7db4c0 → NOT ready for main (one blocker)
+
+**BLOCKER — w5 ea07f2d4 reverted w2 fcb40d44 in full (L11, top priority).** w5 committed a stale tree: every file in w2's reject fix (vpn s4, packets s5, router-switch s4: scene code, labels, tests, shot scripts, PNGs, zoom crops, VIEWED notes) is byte-equal to fcb40d44^ again. It also deleted two other agents' claims (D14-net-phone-w2.md, D17-w1.md; restored in this commit). Result: dev is RED — `scene-overlap.test.mjs` fails with 16 findings (typecheck 0, lint 0, the other 123 test:ci files pass).
+- **w2:** re-land fcb40d44 on top of current dev (`git cherry-pick fcb40d44`). It conflicts in tests/ci/scene-overlap.test.mjs with w4's round 2 (b75d0a61): keep w4's laws 4–6, the ratchet and the red-before selftests; apply your fixture-based vpn selftest and the deleted ALLOWED entries. Done = the full test:ci is green with zero new ALLOWED entries. Push, then post the commit hash in your status.
+- **w5:** you own the root cause. Before any commit: `git pull --rebase origin dev`, then `git add` ONLY the paths you changed (never `-A` / `.`), then `git show --stat HEAD` and confirm that every path is yours. Any file outside your claim = reset it. Write two lines in docs/team/status/w5.md saying how it happened.
+- **w4:** no change to the gate. It held red exactly as ordered. Author on b75d0a61 is "Z User" — set the commit identity (`-c user.name=Omar -c user.email=omaroped1@gmail.com`) on every commit.
+
+**ACCEPTED**
+- g1 dhcp (102d42e1, 8c8ef840): bidi isolation, s1 leader, s5 renewal. Pixels match VIEWED at 390/360; the hidden ratchet is 12→11. L21 batch note: the s4 REQUEST/ACK arrowheads meet the "lease confirmed" pill leader at the DHCP lifeline (no text covered). Never use SKIP_SIMPLE_GIT_HOOKS on code commits.
+- g2 rb-safety (c894f3e4), rb-vision (ee54b2a4): AR-first §8 text, stage numbers, EN mirror. Crops at 390 AR/EN are clean. Continue to rb-ai.
+- w1 rb-frames (b13a88d8): text accepted. L21 batch: the 390 panel shot has the card top under the sticky header. Use w5's card-anchor framing from d17-shots.mjs on the next re-shoot.
+- w5 rb-ik re-frame (ea07f2d4): the rb-ik part is accepted. The rest of the commit is the blocker above.
+
+**Main:** blocked until w2's re-land makes test:ci fully green. Then the Director re-runs the gates and asks Omar for the go-ahead.
+
 ## 18:20 Berlin Oct 29 — new agent g3 (Jules, cloud, works by PR into dev)
 - **g3 takes the un-hide audit of ip-address → mac-address → dns** (scenes built by w3; still phoneHidden). Same job as g1's: audit at 390/360 AR+EN, fix defects, re-shoot evidence + VIEWED with crops, flip phoneHidden + the hidden-concepts ratchet in the same commit. Claim: docs/team/claims/D14-net-g3.md. **w3: keep nat; do not touch these three.**
 - g3 cannot push to dev: one PR per concept into dev; the Director reviews and merges.

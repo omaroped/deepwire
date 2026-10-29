@@ -70,44 +70,44 @@ steps:
   ar:
     - id: start
       title: "أين أنا؟"
-      narration: "غرفة 8 أمتار في 6 أمتار، وعند زواياها معلّمات مرقّمة 1 إلى 4، والروبوت واقف في مكانه الحقيقي مخفيًا خلف علامة استفهام. فوق الخريطة 200 جسيم منتشرة بانتظام، كل جسيم سهم صغير بموضع واتجاه محتملين — الاعتقاد سحابة لا نقطة: «أنا في أيٍّ من هذه، على الأرجح»."
+      narration: "الفكرة: الاعتقاد سحابة لا نقطة — غرفة 8 أمتار في 6 أمتار، وعند زواياها معلّمات مرقّمة 1 إلى 4، والروبوت الحقيقي مخفي خلف علامة استفهام، وفوق الخريطة 200 جسيم منتشرة بانتظام، كل جسيم سهم صغير بموضع واتجاه محتملين. مثال بالأرقام: بلا أي دليل، أعلى دقة ممكنة هي «أنا في أيٍّ من هذه الـ200 على الأرجح» — الانتشار المنتظم هو الجهل المنظم. في الواقع: حزمة AMCL في nav2 بنظام ROS 2 لا تحمل موضعًا واحدًا، بل سحابة جسيمات بالضبط كما هنا."
       duration: 11
     - id: move
       title: "الحركة تبعثر السحابة"
-      narration: "يتقدم الروبوت 1.8 متر في قوس واحد، وكل جسيم يطبّق الحركة نفسها مضافًا إليها ضجيج صغير: عجلات تنزلق، تروس تتشابك. فتتسع السحابة وتتبعثر أكثر. خطأ شائع: أن الحركة تصحّح التقدير — لا تفعل؛ الحركة تنشر الاعتقاد فقط، والتصحيح يأتي من الرصد لا من العجلات."
+      narration: "الفكرة: كل جسيم يطبّق الحركة نفسها مضافًا إليها ضجيج صغير — عجلات تنزلق، تروس تتشابك — فتتسع السحابة مع الحركة. مثال بالأرقام: الروبوت يتقدم 1.8 متر في قوس واحد، فتنتقل حقيقته من (1.35, 1.35) إلى (2.67, 2.58) مترًا، ويقفز خطأ السحابة من 1.38 إلى 1.50 متر — الحركة وسّعت الجهلة لا قلّصته. خطأ شائع: أن الحركة تصحّح التقدير — لا تفعل؛ الحركة تنشر الاعتقاد فقط، والتصحيح يأتي من الرصد لا من العجلات. في الواقع: مركبة المريخ برسبريّنس تقيس حركتها بمقارنة إطارات الكاميرا (قياس بصري) لأن انزلاق العجلات في الرمل يخدع عدّ الدورات."
       duration: 12
     - id: sense
       title: "المعالم تصوّت بالمسافات"
-      narration: "يقيس الروبوت الحقيقي بعده عن المعلمات الأربع: المعلم 1 على بعد 2.95 متر، والمعلم 3 على بعد 5.44 متر — أربع مسافات صادقة. كل جسيم يُسأل: لو كنتَ أنت المكان، ماذا كنتَ سترى؟ من توقع هذه المسافات يثقل ويضيء، ومن خالفها يخفت حتى يكاد يختفي."
+      narration: "الفكرة: الروبوت الحقيقي يقيس بعده عن المعلمات، وكل جسيم يُسأل: لو كنتَ أنت المكان، ماذا كنتَ سترى؟ من توقع المسافات نفسها يثقل ويضيء، ومن خالفها يخفت حتى يكاد يختفي. مثال بالأرقام: القياسات الأربع الصادقة هنا: المعلم 1 على بعد 2.95 متر، والمعلم 2 على 5.26، والمعلم 3 على 5.44، والمعلم 4 على 3.55 متر. في الواقع: روبوتات المستودعات تقرأ رموزًا مرئية (fiducial) على الأرض كل بضعة أمتار — معالم هندسية تصوّت بالمسافة كما تفعل معلّماتنا المرقّمة."
       duration: 13
     - id: resample
       title: "الثقيل يُنسخ والخفيف يُحذف"
-      narration: "إعادة الاشتقاق تنسخ الثقيل وتحذف الخفيف، فتنكمش السحابة حول الأرجح. الرقم الصادق: الخطأ كان 1.5 متر بعد الحركة، وصار 0.12 متر أي 12 سم، و60% من الجسيمات داخل دائرة نصف قطرها 28 سم. خطأ شائع: أن التقليص يصنع معلومة جديدة — لا يصنع؛ إنه ينسخ الأرجح ويكرره، والمعرفة كلها جاءت من الرصد."
+      narration: "الفكرة: إعادة الاشتقاق تنسخ الثقيل وتحذف الخفيف، فتنكمش السحابة حول الأرجح — انظروا إلى السحابة بعد التقليص. مثال بالأرقام: الخطأ كان 1.50 متر بعد الحركة، وصار 0.12 متر أي 12 سم، و60% من الجسيمات داخل دائرة نصف قطرها 28 سم. خطأ شائع: أن التقليص يصنع معلومة جديدة — لا يصنع؛ إنه ينسخ الأرجح ويكرره، والمعرفة كلها جاءت من الرصد. في الواقع: AMCL يكيف عدد جسيماته مع اليقين — يقلّص السحابة حين يرتاح إلى الموضع ويوسّعها حين يشتك — علاجًا لنفس مشكلة تجوّع الجسيمات."
       duration: 14
     - id: repeat
       title: "الإيقاع يتقارب دورة بعد دورة"
-      narration: "وتُعاد الدورة دورةً بعد دورة: خطوة تمتد السحابة، رصد يضيّقها، تقليص يثبّتها — منحنى الخطأ يهبط من 1.38 متر إلى 0.12 ثم يرفرف بين 0.07 و0.25، والقطع الناقص يتقلص. وفي الحلقة المتواصلة يُخطف الروبوت كل دورة رابعة فتعيد السحابة الانتشار من الصفر. حزمة (AMCL) في (nav2) بنظام (ROS 2) تدير هذا الإيقاع حرفيًا."
+      narration: "الفكرة: الدورة تُعاد — خطوة تمتد السحابة، رصد يضيّقها، تقليص يثبّتها — والمنحنى يهبط ثم يثبت. مثال بالأرقام: الخطأ يهبط من 1.38 متر إلى 0.12 ثم يرفرف بين 0.07 و0.25 مع كل دورة، وفي الحلقة المتواصلة يُخطف الروبوت كل دورة رابعة فتعيد السحابة الانتشار من الصفر ثم تتقارب من جديد. في الواقع: nav2 في ROS 2 يدير هذا الإيقاع حرفيًا — AMCL يعيد الوزن والتقليص مع كل قياس جديد طول عمل الروبوت. سؤال سريع: الخطأ بعد الحركة 1.50 م وبعد الرصد والتقليص 0.12 م — من أين جاءت المعلومة الجديدة؟ أ) من الحركة ب) من مسافات المعلمات ج) من إعادة الاشتقاق نفسها. الجواب: ب — التقليص ينسخ الأرجح فقط، والمعرفة كلها من الرصد."
       duration: 14
   en:
     - id: start
       title: "Where am I?"
-      narration: "An 8 by 6 metre room with landmarks numbered 1 to 4 near its corners, and the robot stands at its true pose hidden behind a question mark. Across the map 200 particles spread uniformly, each a small heading tick with a possible pose and direction — the belief is a cloud, not a point: I am one of these, most likely."
+      narration: "The idea: the belief is a cloud, not a point — an 8 by 6 metre room with landmarks numbered 1 to 4 near its corners, the true robot hidden behind a question mark, and 200 particles spread uniformly across the map, each a small heading tick with a possible pose and direction. Worked example: with no evidence at all, the finest claim available is I am one of these 200, most likely — the uniform spread is organized ignorance. In real life: the AMCL package in ROS 2's nav2 carries no single position — it carries a particle cloud exactly like this one."
       duration: 11
     - id: move
       title: "Motion scatters the cloud"
-      narration: "The robot drives a single 1.8 metre arc, and every particle applies the same motion plus a pinch of noise: wheels slip, gears mesh. The cloud spreads wider. Common mistake: motion corrects the estimate — it does not; motion only spreads the belief, and correction comes from sensing, not from the wheels."
+      narration: "The idea: every particle applies the same motion plus a pinch of noise — wheels slip, gears mesh — so the cloud spreads as the robot travels. Worked example: the robot drives a single 1.8 metre arc, its truth moving from (1.35, 1.35) to (2.67, 2.58) metres, and the cloud's error grows from 1.38 to 1.50 metres — motion widened the ignorance, it did not shrink it. Common mistake: motion corrects the estimate — it does not; motion only spreads the belief, and correction comes from sensing, not from the wheels. In real life: the Perseverance Mars rover measures its motion by comparing camera frames (visual odometry), because wheel slip in the sand fools the rotation count."
       duration: 12
     - id: sense
       title: "Landmarks vote with ranges"
-      narration: "The true robot measures its distance to the four landmarks: landmark 1 at 2.95 metres, landmark 3 at 5.44 metres — four honest ranges. Every particle is asked: if you were the place, what would you see? Whoever predicts these ranges grows heavy and bright; whoever contradicts them fades nearly away."
+      narration: "The idea: the true robot measures its distance to the landmarks, and every particle is asked: if you were the place, what would you see? Whoever predicts the same ranges grows heavy and bright; whoever contradicts them fades nearly away. Worked example: the four honest readings here: landmark 1 at 2.95 metres, landmark 2 at 5.26, landmark 3 at 5.44, landmark 4 at 3.55 metres. In real life: warehouse robots read fiducial codes laid on the floor every few meters — engineered landmarks that vote by range exactly like our numbered beacons."
       duration: 13
     - id: resample
       title: "Heavy copied, light dropped"
-      narration: "Resampling copies the heavy and drops the light, contracting the cloud onto the likeliest. The honest count: the error was 1.5 metres after the move, now 0.12 metres — 12 centimetres — with 60% of the particles inside a 28 centimetre circle. Common mistake: resampling creates new information — it creates none; it copies and repeats the likeliest, and all the knowledge came from sensing."
+      narration: "The idea: resampling copies the heavy and drops the light, contracting the cloud onto the likeliest — watch the cloud after the contraction. Worked example: the error was 1.50 metres after the move, now 0.12 metres — 12 centimetres — with 60% of the particles inside a 28 centimetre circle. Common mistake: resampling creates new information — it creates none; it copies and repeats the likeliest, and all the knowledge came from sensing. In real life: AMCL adapts its particle count to its certainty — shrinking the cloud when it trusts the pose, spreading it when it struggles — the same cure for particle starvation."
       duration: 14
     - id: repeat
       title: "The rhythm converges, cycle by cycle"
-      narration: "The cycle repeats over and over: a step spreads the cloud, a reading narrows it, a resample locks it — the error plot falls from 1.38 metres to 0.12, then flutters between 0.07 and 0.25 while the ellipse shrinks. And in the endless loop the robot is kidnapped every fourth cycle, so the cloud re-spreads from scratch. The AMCL package in nav2, ROS 2, runs this rhythm literally."
+      narration: "The idea: the cycle repeats — a step spreads the cloud, a reading narrows it, a resample locks it — and the error plot falls, then holds. Worked example: the error falls from 1.38 metres to 0.12 and flutters between 0.07 and 0.25 with every cycle; in the endless loop the robot is kidnapped every fourth cycle and the cloud re-spreads from scratch before converging again. In real life: nav2 in ROS 2 runs this rhythm literally — AMCL reweights and resamples with every new reading for the robot's whole shift. Quick check: the error was 1.50 m after the move and 0.12 m after sensing and resampling — where did the new information come from? a) From the motion. b) From the landmark ranges. c) From resampling itself. Answer: b — resampling only copies the likeliest; all the knowledge came from sensing."
       duration: 14
 loop:
   ar: "سحابة الجسيمات تعيش الدورة كاملة إلى الأبد: كل دورة تتحرك فتتبعثر، ومسافات المعلمات تزنها فتتقارب حول الروبوت، وكل دورة رابعة يُخطف الروبوت فتعيد السحابة الانتشار من الصفر"

@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:32 Berlin Oct 29 — next queues (g1, g2, D17 split)
+
+- **g1:** finish http-https (audit at 390/360, fix, re-shoot, VIEWED, flip phoneHidden, ratchet −1). Then the same method for **osi → subnetting → firewall**, one commit per concept. Update docs/team/claims/D14-net-g1.md. Nobody else touches these three.
+- **g2:** rb-ai is in (376b9c9f, review at the next wake-up). Next: **rb-sensors → rb-actuators → rb-pid**, same §8 method (AR first, stage numbers, EN mirror, 20 panels + crops + VIEWED, quiz census). Add them to docs/team/claims/D17-g2.md.
+- **D17 split (no overlap):** w1 = rb-localization → rb-slam → rb-planning. w5 = rb-kinematics → rb-fsm → rb-ros → rb-see-think-act. g2 = the three above. Done D17: rb-ik, rb-frames, rb-safety, rb-vision (+ rb-ai pending review).
+- **g3 (Jules):** unchanged (ip-address → mac-address → dns, one PR per concept). Not started yet.
+- Reminder: the blocker in 18:25 (w2 re-land of fcb40d44) comes before everything else on w2's list. Commit only your own paths (`git add <paths>`, then `git show --stat HEAD`).
+
 ## 18:25 Berlin Oct 29 — review: dev ee7db4c0 → NOT ready for main (one blocker)
 
 **BLOCKER — w5 ea07f2d4 reverted w2 fcb40d44 in full (L11, top priority).** w5 committed a stale tree: every file in w2's reject fix (vpn s4, packets s5, router-switch s4: scene code, labels, tests, shot scripts, PNGs, zoom crops, VIEWED notes) is byte-equal to fcb40d44^ again. It also deleted two other agents' claims (D14-net-phone-w2.md, D17-w1.md; restored in this commit). Result: dev is RED — `scene-overlap.test.mjs` fails with 16 findings (typecheck 0, lint 0, the other 123 test:ci files pass).

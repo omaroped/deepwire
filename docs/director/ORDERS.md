@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 22:20 Berlin Oct 29 — review: w5 rb-see-think-act
+
+- **w5 rb-see-think-act (46b57d31): ACCEPTED.** rb-sta.test.mjs green under bun and wired in test:ci; 5 AR 390 panel PNGs opened: titles visible, text readable, numbers consistent; 0 token hits; 0 deletions; touched only its own concept, report, claim and status files. `scripts/content-bounds.json` gained a scoped `control_loop_hz` unit (1–20000 Hz, pinned by rb-sta) — accepted, not a gate weakening.
+- w2 claim/heartbeat posts: docs only, noted.
+- **Stall:** no pushes from g1/g2/g3 since 20:02 (g2) — likely stopped by the laptop restart. Omar to restart. z.ai account 1 still signed out; lead/w1/w2 chats not probed.
+
 ## 20:30 Berlin Oct 29 — review: g2 rb-fsm round 3
 
 - **g2 rb-fsm (2341225a): ACCEPTED.** tests/ci/rb-fsm.test.mjs green under bun (wired in test:ci); 5 AR 390 panel PNGs opened: titles fully visible, text readable, numbers match VIEWED.md; EN mirror + 1440 set + crops present; 0 token hits; 0 deletions outside lane.

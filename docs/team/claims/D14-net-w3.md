@@ -134,3 +134,26 @@ Next per ORDERS 14:07 + 17:11: the line-cap law (state check 14:17Z: w1's four-s
 
 ### ORDERS 12:07 companion law — scene-line-cap (≤160, ratcheted) — <sha on push>
 NEW tests/ci/scene-line-cap.test.mjs wired into test:ci in the same commit (L19; verified by grep; JSON validity checked). Scope honesty: a repo-wide ≤160 scan (14:20Z, survey kept out of the repo) shows 106 animation .tsx files with SOME line over 160 (JSX closers, long classNames — the extreme majority 1-6 chars over); a repo-wide cap would be red on ~106 files across four agents' lanes. The order's own end state — "red on the current tip and green after w1's split" — scopes the law to THE FOUR FILES the 12:07 review named (py-lists/dicts/sets/tuples-scene.tsx, the ones my compaction deflated). The law: max line ≤ 160 in those four, with a PINNED ratchet (per-file max + over-count may only shrink; the set may only shrink; over-cap entries must be DELETED by w1's split). RED-before documented in the law header with the 14:20Z numbers (lists 299/7, dicts 321/5, sets 326/7, tuples 306/6) — the pure cap fails 4/4 on tip. Widening the scope is a Director call, flagged in the law header. Msg to w1 sent (the handoff: delete the entries when the split lands).
+
+### ORDERS 16:44 redo — nat s1/s2 pill overflow: root cause found — 2026-10-29T1622Z
+The 16:44 verdict (nat REJECTED L10) reproduced and diagnosed from my own PNGs
+(s1/s2 ar+en full + zooms, s4, s5 re-opened this run): the «203.0.113.7» pill is
+the shared Chip's 46 u SSR MINIMUM. Mechanism: nat mounts inside the phoneHidden
+CSS swap (meta.yaml phoneHidden: true → display:none at 390), the measure hook's
+getComputedTextLength() reports 0 in a display:none subtree, the old hook pinned
+max(46, 0+22) = 46 and NEVER re-measured (its deps never change), so the pill
+stayed minimum-sized after the shot instrument revealed the scene. The s5 chip
+only looks fine because «:51400» is shorter than 46 u. My 26 Oct "clear" VIEWED
+line was measured against clearances to box/cloud, not text-vs-pill — the L10.
+Fix in flight: (1) the shared measure hook re-measures when the subtree reports 0
+(bounded rAF retry, jsdom-safe — no behavior change for already-visible chips);
+(2) nat-table.test.mjs F11 chip-containment group, RED first on the unfixed hook:
+measured sizing pinned, retry mechanism pinned, no hand w on nat mobile chips,
+modeled pub-IP pill box inside the stage + vertical clearances re-pinned;
+(3) re-shoot s1–s5 AR/EN + per-frame crops + vt + MD5. Knock-on honesty: the s4
+replyTag graze (flagged 26 Oct for the batched pass) deepens during the TRANSIENT
+ride with the widened riding chips — no static placement fits a ~150 u chip + the
+AR tag in 390 u; documented with its crop, not silently shipped as "clean".
+Resume recipe: scripts/w3-nat-scene-shots.mjs is the shot harness (server on :3000
+required); law = tests/ci/nat-table.test.mjs; flag comes off meta.yaml only when
+the P1 row passes (Omar's call).

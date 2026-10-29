@@ -13,6 +13,11 @@
 
 ## Entries
 
+### D14-net dhcp + http-https phone scenes (g1) — ORDERS 17:55 Oct 29
+Audited, fixed defects in, re-shot evidence + zoom crops for, and un-hid both networking phone scenes at 390 and 360 px in AR and EN:
+1) `dhcp` (commit 8c8ef840, ACCEPTED at 18:25): fixed s1 leader line touching `empty` (`x1=680..755`), s5 renewal chip touching wire (`y=442` vs wire `y=482`), and LRI…PDI bidi isolation on 7 AR mixed labels; `tests/ci/dhcp-scene.test.mjs` 66 ✓; 10 full 390×844 PNGs + 10 zoom crops (`min390=13.38px`, `min360=12.19px`) + `VIEWED.md` in `docs/evidence/D/D14/net/dhcp/`; `phoneHidden: false` (`12→11`).
+2) `http-https` (this commit): widened `MBrowser` to `w=340` so `example.com` clears traffic dots; increased s1 header spacing `36→42 u` (ORDERS 12:07 L21); moved s2 `bodyLabel` (`y=504`) below `MBrowser` (`y=320..470`); separated s3 verb titles (`v.x-190`) from `articles/7` (`v.x+190`) and lowered glyph box (`v.y+104`); widened s4 family pills to `380 u` with centered labels; in s5 set `showDots={false}` behind `MPadlock`, moved `GET /weather` chip below `MBrowser` (`y=322`), and lifted `scrambled` (`y=294`) inside the tunnel rect; isolated 10 AR mixed labels with LRI…PDI; `tests/ci/http-https-scene.test.mjs` 73 ✓; 10 full 390×844 PNGs + 10 zoom crops (`min390=18.00px`, `min360=15.00px`) + `VIEWED.md` in `docs/evidence/D/D14/net/http-https/`; `phoneHidden: false` (`11→10`).
+
 ### D17-rb-ai (g2) — ORDERS 17:55 Oct 29
 Rewrote rb-ai steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 sentences, exact stage numbers (3 boxes at 349 px + 4th offset by 61 px grabbing air, 3 failed RL attempts + 5 reward cookies [215,330] to [742,186], 3 sim randomization factors light/shadow/friction flying skill spark to 0.56 m reach metal arm, VLA stream model mapping image+command to 2 joint angles, 4 milestones 1961->RL->sim2real->VLA), خطأ شائع on s2+s3, في الواقع on all 5 steps (GM Unimate, Stable-Baselines3/RLlib, Isaac Sim, RT-2/OpenVLA, Figure/Boston Dynamics), سؤال سريع on s5 (3 choices, answer b); EN mirrored.
 Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-ai.test.mjs GREEN (149 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).

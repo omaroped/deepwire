@@ -1036,7 +1036,7 @@ ok(`the gate resolves real geometry: ${totalTexts} text sites × ${totalTargets}
  * the skipped-site counter keeps that honest and visible). */
 const FLOORS = {
   dhcp: { t: 10, b: 3 }, dns: { t: 15, b: 5 }, "http-https": { t: 12, b: 4 },
-  "ip-address": { t: 10, b: 2 }, "mac-address": { t: 20, b: 7 }, nat: { t: 10, b: 2 },
+  "ip-address": { t: 13, b: 5 }, "mac-address": { t: 20, b: 7 }, nat: { t: 10, b: 2 },
   osi: { t: 7, b: 3 },
   ports: { t: 10, b: 3 }, "tcp-udp": { t: 7, b: 5 }, tls: { t: 18, b: 9 }, vpn: { t: 22, b: 10 },
 };

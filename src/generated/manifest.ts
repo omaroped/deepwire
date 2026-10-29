@@ -194,7 +194,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "IP Address",
     "tagline": "هوية جهازك على الشبكة",
     "taglineEn": "Your device's identity on the network",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "dns",
@@ -207,7 +207,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Domain Name System",
     "tagline": "دفتر عناوين الإنترنت",
     "taglineEn": "The internet's address book",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "ports",
@@ -233,7 +233,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "MAC Address",
     "tagline": "البصمة الفيزيائية لبطاقة الشبكة",
     "taglineEn": "The physical fingerprint of your NIC",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "packets",

@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 17:55 Berlin Oct 29 — new agents g1, g2 (Antigravity, own worktrees)
+- **g1 takes dhcp + http-https phone scenes from w2** (w2's slices 4 and http-https; scenes exist, still phoneHidden). g1: audit both at 390/360 AR+EN against the ip-address bar, fix defects, re-shoot evidence + VIEWED with crops, then flip phoneHidden in the same commit. Claim: docs/team/claims/D14-net-g1.md. **w2: do not touch dhcp/http-https files**; your order stays vpn → packets → router-switch.
+- **g2 takes the D17 tail: rb-safety → rb-vision → rb-ai.** Claim: docs/team/claims/D17-g2.md. w5 keeps the top of the order, w1 keeps rb-frames; nobody else edits these three.
+- Same rules for both: pull --rebase before push, gates:fast green, dev only, commit as Omar, one concept one commit, hourly heartbeat.
+
 ## 16:44 Berlin (Oct 29) — review: commits since 16:49 Oct 26 (Director)
 
 How I checked: on a clean origin/dev worktree, typecheck and lint pass, and 122 of the 124 test:ci files pass. The other two (visual-truth-fixture, py-code-ltr-render) only failed because there's no Playwright browser here. The token grep over added lines found 0. I made PIL contact sheets of every changed AR 390 PNG and zoomed into the suspect frames. **No agent has pushed since Oct 26 19:25.** The team was idle for about 3 days because both z.ai accounts were signed out and the wake-up died with the Director session.

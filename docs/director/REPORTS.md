@@ -13,6 +13,11 @@
 
 ## Entries
 
+### D17-rb-vision (g2) — ORDERS 17:55 Oct 29
+Rewrote rb-vision steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 sentences, exact stage numbers (10×7 grid with 70 px, Sobel 3×3 gradient |Gx|+|Gy| 0→6, 4 keypoint features at scale 0.42, 186×186 px bbox with 0.94 confidence, 2R mini arm 120/104 px swinging [-55°,-20°] to [-105°,-79°] with 14 px gripper gap), خطأ شائع on s2+s3, في الواقع on all 5 steps (GenICam, OpenCV, ORB/SIFT Visual SLAM, YOLOv8/RT-DETR, MoveIt), سؤال سريع on s5 (3 choices, answer b); EN mirrored.
+Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-vision.test.mjs GREEN (94 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).
+Evidence: docs/evidence/D/D17/rb-vision/ (20 full-viewport PNGs + 20 crops via d17-shots L21 standard, VIEWED.md). Next: rb-ai.
+
 ### D17-rb-safety (g2) — ORDERS 17:55 Oct 29
 Rewrote rb-safety steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 sentences, exact stage numbers (0.42/0.34 m reach 0.76 m, 0.90 m warn, 140 N limit, 0.60 m/0.45 m/s, 0.30 m/0.00 m/s), خطأ شائع on s2+s3, في الواقع on all 5 steps (GM, UR5, TÜV, SICK, IEEE), سؤال سريع on s5 (3 choices, answer b); EN mirrored.
 Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-safety.test.mjs GREEN (88 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).

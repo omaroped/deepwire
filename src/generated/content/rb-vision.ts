@@ -110,65 +110,65 @@ export const rbVision: BilingualConcept = {
     "ar": [
       {
         "id": "pixels",
-        "title": "عين بلا عقل",
-        "narration": "الكاميرا تفتح عينها على الطاولة فلا ترى إلا شبكة أرقام: سطوع كل نقطة صغيرة.",
-        "duration": 10
-      },
-      {
-        "id": "edges",
-        "title": "أين تبدأ الأشياء؟",
-        "narration": "الحواف تلتقط التغير الحاد في السطوع — هناك تختبئ حدود الأشياء.",
-        "duration": 10
-      },
-      {
-        "id": "features",
-        "title": "الملامح تتطابق",
-        "narration": "الزوايا والنقاط المميزة تُضاء كنجوم، ثم تُطابق مع ما تعلمه النموذج من آلاف الصور.",
+        "title": "الكاميرا ترى شبكة من الأرقام",
+        "narration": "الفكرة: لا ترى الكاميرا أشياء أو مفاهيم، بل تلتقط شبكة ضخمة من البكسلات يعبّر كل منها عن شدة إضاءة رقمية مجردة. مثال بالأرقام: شبكة الاستشعار المصغرة هنا 10×7 تحوي 70 بكسلًا بقيم سطوع بين 0 و4، مثل الخلية (0,0) بقيمة 0 والخلية (5,6) بقيمة 3. في الواقع: حساسات الكاميرات الصناعية في معيار GenICam وGigE Vision تُرسل مصفوفة بكسلات بدقة 1920×1080 وبقيم من 0 إلى 255.",
         "duration": 12
       },
       {
+        "id": "edges",
+        "title": "كشف الحواف بتدرج السطوع",
+        "narration": "الفكرة: تتشكل الحواف حيث يتغير سطوع البكسلات فجأة؛ فتُبرز خوارزمية سوبل الفروق المكانية لتكشف حدود الأجسام ومحيطها. مثال بالأرقام: تطبق نواة سوبل 3×3 لحساب التدرج |Gx| + |Gy|، فيرتفع مقياس الحافة من 0 في المساحات الملساء إلى 6 عند قفزة المحيط بين العمودين 2 و7. خطأ شائع: الاعتقاد بأن الحواف كافية لتمييز المجسم؛ فالظلال وانعكاسات الضوء تُنتج حوافًا وهمية لا تنتمي لأي جسم مادي. في الواقع: مكتبة OpenCV تُنفذ مرشح Canny ومصفوفة Sobel لمعالجة الإطارات اللحظية في خطوط فحص جودة التصنيع.",
+        "duration": 14
+      },
+      {
+        "id": "features",
+        "title": "مطابقة الملامح والزوايا المميزة",
+        "narration": "الفكرة: تركز الرؤية الحاسوبية على نقاط مميزة كالزوايا والانحناءات الثابتة، وتطابقها مع ملامح مخزنة في ذاكرة النموذج مهما تغير الحجم أو الزاوية. مثال بالأرقام: تُستخرج 4 نقاط رئيسية على حافة الكوب ومقبضه، ثم تُرسم خطوط مطابقة مع الإطار المرجعي المصغر بمقياس 0.42. خطأ شائع: البحث عن مطابقة بكسل ببكسل؛ فأي تغير طفيف في الإضاءة أو موضع الكاميرا يفسد المطابقة الخام بينما تصمد ملامح الزوايا. في الواقع: خوارزميات مثل ORB وSIFT تستخدم متجهات خصائص مقاومة لتغيرات الدوران والمقياس في ملاحة الروبوتات المرئية (Visual SLAM).",
+        "duration": 14
+      },
+      {
         "id": "detect",
-        "title": "أرى الكوب",
-        "narration": "يرتفع صندوق حول الكوب باسمه ودرجة ثقته — الأرقام صارت معنى.",
-        "duration": 10
+        "title": "التعرف بصندوق الإحاطة ونسبة الثقة",
+        "narration": "الفكرة: يجمع كاشف المجسمات الملامح المترابطة داخل صندوق إحاطة، ويمنح الجسم اسمًا مقرونًا بنسبة ثقة احتمالية تحسم صحة التعرف. مثال بالأرقام: يحيط صندوق بمقاس 186×186 بكسل بالكوب مع نسبة ثقة ترتفع إلى 0.94، بينما يتلاشى صندوق وهمي منخفض الثقة لم يبلغ العتبة. في الواقع: شبكات التعرف مثل YOLOv8 وRT-DETR تُخرج صناديق إحاطة واحتمالات تصنيف بمعدل يتجاوز 60 إطارًا في الثانية على بطاقات الحافة.",
+        "duration": 13
       },
       {
         "id": "decide",
-        "title": "القرار",
-        "narration": "فوق درجة الثقة: أمسك. تحتها: تابع البحث. رؤية بلا قرار مجرد صورة جميلة.",
-        "duration": 10
+        "title": "سلسلة القرار من الرؤية للحركة",
+        "narration": "الفكرة: تنتهي معالجة الصورة بلحظة القرار: فإذا تجاوزت نسبة الثقة العتبة المحددة، يُترجم موضع الصندوق إلى إحداثيات مكانية تقود محركات الذراع. مثال بالأرقام: عند تخطي عتبة 0.85 ينتقل القرار إلى ذراع بمفصلين (120 و104 بكسل) لتتحرك من زوايا [-55°,-20°] إلى [-105°,-79°] وينغلق القابض بفجوة 14 بكسل. في الواقع: في الروبوتات الصناعية، تستقبل حزمة MoveIt موضع الهدف من الكاميرا وتخطط مسار المفصل آليًا لتنفيذ الالتقاط والتفريغ. سؤال سريع: إذا التقطت الكاميرا جسمًا غامضًا بنسبة ثقة 0.42 وكانت عتبة أمان المصنع 0.80 — ماذا يفعل الروبوت؟ أ) يمسك به فورًا ب) يرفض القرار ويواصل البحث أو يطلب مساعدة ج) يزيد سرعة محركاته. الجواب: ب.",
+        "duration": 15
       }
     ],
     "en": [
       {
         "id": "pixels",
-        "title": "An eye without a mind",
-        "narration": "The camera opens its eye on the table and sees nothing but a grid of numbers: the brightness of every tiny point.",
-        "duration": 10
-      },
-      {
-        "id": "edges",
-        "title": "Where do things begin?",
-        "narration": "Edges catch the sharp change in brightness — that is where the borders of things hide.",
-        "duration": 10
-      },
-      {
-        "id": "features",
-        "title": "Features match",
-        "narration": "Corners and distinctive points light up like stars, then match against what the model learned from thousands of images.",
+        "title": "The camera sees a number grid",
+        "narration": "The idea: The camera does not see objects or concepts; it captures a dense grid of pixels where each value represents raw digital light intensity. Worked example: The miniature sensor grid here is 10×7 holding 70 pixels with brightness levels from 0 to 4, such as cell (0,0) at level 0 and cell (5,6) at level 3. In real life: Industrial camera sensors adhering to GenICam and GigE Vision stream pixel matrices of 1920×1080 resolution with values from 0 to 255.",
         "duration": 12
       },
       {
+        "id": "edges",
+        "title": "Detecting edges by intensity gradient",
+        "narration": "The idea: Edges emerge where pixel brightness changes abruptly; the Sobel operator highlights spatial gradients to outline the contours of physical objects. Worked example: A 3×3 Sobel kernel computes the gradient |Gx| + |Gy|, jumping from 0 on flat surfaces to 6 at the mug boundary between columns 2 and 7. Common mistake: Assuming edges alone uniquely identify an object; shadows and surface glare generate false edges that belong to no physical body. In real life: OpenCV provides hardware-accelerated Canny and Sobel functions used in real-time manufacturing defect inspection.",
+        "duration": 14
+      },
+      {
+        "id": "features",
+        "title": "Matching keypoint features across frames",
+        "narration": "The idea: Computer vision identifies distinctive invariant points like corners and curves, matching them against stored models regardless of scale or rotation. Worked example: 4 keypoint features are extracted on the mug rim and handle, linked by match lines to the reference model scaled at 0.42. Common mistake: Attempting pixel-by-pixel image comparison; slight lighting or viewpoint shifts break raw comparisons, whereas corner descriptors remain stable. In real life: Algorithms such as ORB and SIFT extract scale-invariant feature vectors used in Visual SLAM for autonomous robot navigation.",
+        "duration": 14
+      },
+      {
         "id": "detect",
-        "title": "I see the cup",
-        "narration": "A box rises around the cup with its name and confidence score — the numbers have become meaning.",
-        "duration": 10
+        "title": "Bounding box and detection confidence",
+        "narration": "The idea: Object detectors cluster associated features into a bounding box, assigning a category label alongside a statistical confidence score. Worked example: A bounding box of 186×186 pixels wraps the mug with confidence climbing to 0.94, while a low-confidence ghost box fades below the threshold. In real life: Modern neural networks like YOLOv8 and RT-DETR emit bounding boxes and class probabilities at over 60 FPS on embedded edge accelerators.",
+        "duration": 13
       },
       {
         "id": "decide",
-        "title": "The decision",
-        "narration": "Above the confidence score: grab. Below it: keep searching. Vision without decision is just a pretty picture.",
-        "duration": 10
+        "title": "Decision pipeline from vision to action",
+        "narration": "The idea: Visual processing concludes with decision-making: once confidence clears the threshold, bounding box coordinates convert into spatial motor targets. Worked example: Clearing the 0.85 threshold commands a two-link arm (lengths 120 and 104 px) to swing from [-55°,-20°] to [-105°,-79°], closing the gripper to a 14 px gap. In real life: In industrial automation, MoveIt takes camera pose estimates to plan collision-free joint trajectories for pick-and-place cycles. Quick check: If a camera detects an object with 0.42 confidence while factory safety requires a 0.80 threshold, what does the robot do? a) Grab immediately b) Reject the decision and continue searching or alert c) Accelerate joint motors. Answer: b.",
+        "duration": 15
       }
     ]
   },

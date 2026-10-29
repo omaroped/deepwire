@@ -13,6 +13,21 @@
 
 ## Entries
 
+### D17-rb-sensors (g2) — ORDERS 18:32 Oct 29
+Rewrote rb-sensors steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 sentences, exact stage numbers (start at (0.40,0.60) with 0.30 m/s cruise, 0.06 m radius 12-tick wheel with 5.0 rad/s omega traversing 1.20 m in 4.0 s / 3.2 revs / 38 ticks, IMU sway +/-8 deg over 4 s, 60 deg cam FOV with 13.6 deg start bearing and 54.5 deg stop bearing, 20 deg ultrasonic cone, 20 seeded lidar samples at 0.40 m wall gap with sigma 0.006 m and mean 0.398 m), خطأ شائع on s2+s3+s4+s5, في الواقع on all 5 steps (ROS 2 sensor_msgs, TurtleBot3 encoders, Bosch BNO055/MPU-6050, AprilTag/ArUco, SICK/Velodyne Nav2), سؤال سريع on s5 (3 choices, answer b); EN mirrored.
+Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-sensors.test.mjs GREEN (45 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).
+Evidence: docs/evidence/D/D17/rb-sensors/ (20 full-viewport PNGs + 20 crops via d17-shots L21 standard, VIEWED.md). Next: rb-actuators.
+
+### D17-rb-ai (g2) — ORDERS 17:55 Oct 29
+Rewrote rb-ai steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 sentences, exact stage numbers (3 boxes at 349 px + 4th offset by 61 px grabbing air, 3 failed RL attempts + 5 reward cookies [215,330] to [742,186], 3 sim randomization factors light/shadow/friction flying skill spark to 0.56 m reach metal arm, VLA stream model mapping image+command to 2 joint angles, 4 milestones 1961->RL->sim2real->VLA), خطأ شائع on s2+s3, في الواقع on all 5 steps (GM Unimate, Stable-Baselines3/RLlib, Isaac Sim, RT-2/OpenVLA, Figure/Boston Dynamics), سؤال سريع on s5 (3 choices, answer b); EN mirrored.
+Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-ai.test.mjs GREEN (149 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).
+Evidence: docs/evidence/D/D17/rb-ai/ (20 full-viewport PNGs + 20 crops via d17-shots L21 standard, VIEWED.md). D17 tail pass COMPLETE (all 3 concepts: rb-safety, rb-vision, rb-ai).
+
+### D17-rb-vision (g2) — ORDERS 17:55 Oct 29
+Rewrote rb-vision steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 sentences, exact stage numbers (10×7 grid with 70 px, Sobel 3×3 gradient |Gx|+|Gy| 0→6, 4 keypoint features at scale 0.42, 186×186 px bbox with 0.94 confidence, 2R mini arm 120/104 px swinging [-55°,-20°] to [-105°,-79°] with 14 px gripper gap), خطأ شائع on s2+s3, في الواقع on all 5 steps (GenICam, OpenCV, ORB/SIFT Visual SLAM, YOLOv8/RT-DETR, MoveIt), سؤال سريع on s5 (3 choices, answer b); EN mirrored.
+Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-vision.test.mjs GREEN (94 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).
+Evidence: docs/evidence/D/D17/rb-vision/ (20 full-viewport PNGs + 20 crops via d17-shots L21 standard, VIEWED.md). Next: rb-ai.
+
 ### D17-rb-safety (g2) — ORDERS 17:55 Oct 29
 Rewrote rb-safety steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 sentences, exact stage numbers (0.42/0.34 m reach 0.76 m, 0.90 m warn, 140 N limit, 0.60 m/0.45 m/s, 0.30 m/0.00 m/s), خطأ شائع on s2+s3, في الواقع on all 5 steps (GM, UR5, TÜV, SICK, IEEE), سؤال سريع on s5 (3 choices, answer b); EN mirrored.
 Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-safety.test.mjs GREEN (88 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).

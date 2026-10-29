@@ -10,6 +10,10 @@
 - 2026-10-26 04:47 Berlin — lead idle ~150 min, restarted. w1/w3/w4/w5 busy, w2 pushing.
 - 2026-10-26 08:55 Berlin — all six idle (no push since 05:10Z); restarted. The 06:48 'all busy' was a misread: send is disabled while z.ai shows 'Workspace is starting up'.
 - 2026-10-26 10:45 Berlin — lead, w1, w4 idle; restarted. w2/w5 pushing, w3 busy.
+## 2026-10-29 Berlin — restarts after idle since Oct 26 19:25
+- lead, w1, w2 (account 1): nudged, input 0 → restarted.
+- w3, w4, w5: blocked — Chrome is signed in to account 1 (omaroped1), which does not own these chats (403). Need account 2 in Chrome.
+
 ## 2026-10-26 16:52 Berlin — lead (silent 90 min, no D17 push), w4 (64) and w5 (97) were idle; all got the nudge and restarted. w1 and w3 were busy, so their nudges were cleared. w2 is pushing. D17 is reassigned to w5 per the 5243cfa4 review.
 
 ## 2026-10-26 15:15 Berlin — Omar signed in to account 1 again. lead (silent 70 min), w1 (133), w2 (149) and w3 (171, account 2) were idle; all got the nudge and restarted. Correction to the previous entry: w3 is on account 2, not account 1. All six agents are now running on the 82ac67af orders.

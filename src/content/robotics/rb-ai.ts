@@ -108,65 +108,65 @@ export const rbAi: BilingualConcept = {
       "ar": [
         {
           "id": "scripted",
-          "title": "أونيميت وهشاشة السيناريو الثابت",
-          "narration": "الفكرة: تعمل أذرع المصانع التقليدية بحركات مكررة ومبرمجة سلفًا؛ وهي دقيقة للغاية في عالم ثابت لكنها عاجزة عند حدوث أي مفاجأة. مثال بالأرقام: تلتقط الذراع 3 صناديق متتالية بنجاح من الموضع 349 بكسل، وحين ينحرف الصندوق الرابع بمقدار 61 بكسل تعجز عن التكيف وتلتقط الفراغ. في الواقع: أول ذراع Unimate عام 1961 في مصنع General Motors كانت تنفذ مسارات مسجلة على أسطوانة مغناطيسية بلا أي حساسات تكيفية.",
+          "title": "السيناريو الثابت",
+          "narration": "1961: أونيميت على خط الإنتاج — كل حركة مكتوبة سلفًا، وأي تغيّر في العالم يوقفها تمامًا.",
           "duration": 12
         },
         {
           "id": "rl",
-          "title": "التعلم المعزز وصياغة السياسة",
-          "narration": "الفكرة: في التعلم المعزز (RL) يكتشف الروبوت مسار الحركة بالتجربة والخطأ؛ فيتلقى مكافأة رقمية كلما اقترب من الهدف وعقابًا عند الفشل حتى تتبلور سياسة الحركة. مثال بالأرقام: بعد 3 محاولات فاشلة تنتهي باصطدامات، تكتشف الشبكة مسارًا ناجحًا يمر عبر 5 مكافآت ليصل من نقطة البداية (215) إلى الهدف (742). خطأ شائع: الاعتقاد بأن الروبوت يتعلم ذكائيًا من أول محاولة؛ بل يحتاج ملايين الإطارات ودوال مكافأة مصممة بعناية فائقة لتفادي السلوكيات العشوائية. في الواقع: حزم مثل Stable-Baselines3 وRLlib تُدرّب خوارزميات PPO وSAC لقيادة مفاصل الأذرع الروبوتية في بيئات المحاكاة.",
-          "duration": 14
+          "title": "التدريب بالمكافأة",
+          "narration": "داخل المحاكاة تجرب الشبكة آلاف المحاولات: مكافأة عند التقرب، عقاب عند الفشل، فتشكل سياسة حركة.",
+          "duration": 12
         },
         {
           "id": "sim2real",
-          "title": "من المحاكاة للواقع بتعشية النطاق",
-          "narration": "الفكرة: التدريب في المحاكاة سريع ورخيص، لكن الفجوة مع الواقع تُفشل السياسة؛ لذا تُنوَّع الإضاءة والاحتكاك والكتل عشوائيًا لتصمد المهارة على الحديد الحقيقي. مثال بالأرقام: تتدرب السياسة في المحاكاة الافتراضية عبر تنويع 3 معاملات (الضوء، والظلال، ومعامل الاحتكاك) ثم تُنقل بنجاح إلى الذراع الحقيقية. خطأ شائع: افتراض أن المحاكاة الفيزيائية تطابق الواقع تمامًا؛ فاختلافات الاحتكاك البسيطة وتأخير المحركات (Latency) قد تسبب انهيار السياسة ما لم تُدرَّب باحتياط كافٍ. في الواقع: منصات NVIDIA Isaac Sim وGym تُولّد آلاف البيئات المتوازية مع تعشية النطاق (Domain Randomization) لنقل تحكم الأيدي الميكانيكية إلى الواقع.",
-          "duration": 14
+          "title": "من المزيف إلى الحقيقي",
+          "narration": "المهارة تُبنى في محاكاة آمنة وسريعة ثم تنقل إلى الحديد — هكذا يتدرب الروبوت بلا كسر ولا خوف.",
+          "duration": 10
         },
         {
           "id": "vla",
-          "title": "نماذج الرؤية واللغة والعمل",
-          "narration": "الفكرة: تجمع نماذج (VLA) الرؤية واللغة والتحكم الحركي في شبكة عصبية موحدة؛ فتستقبل صورة المشهد والأمر البشري لتُنتج زوايا المفاصل مباشرة. مثال بالأرقام: يتدفق تيار الصور وأمر «أحضر الكوب الأزرق» إلى نموذج موحد، فيصدر مباشرة إحداثيات زوايا المفصلين لتحريك الذراع نحو الهدف. في الواقع: نماذج Google RT-2 وOpenVLA تعتمد بنية المحولات (Transformers) لتحويل الرموز اللغوية والبصرية إلى مسارات حركة روبوتية دون وسائط برمجية منفصلة.",
-          "duration": 13
+          "title": "عين ولسان ويد",
+          "narration": "نموذج واحد يأخذ الصورة والأمر اللغوي فيتحرك: «أحضر الكوب الأزرق» من دون برنامج لكل مهمة.",
+          "duration": 12
         },
         {
           "id": "today",
-          "title": "محطات تطور الذكاء المجسد",
-          "narration": "الفكرة: تطورت الروبوتات عبر 4 محطات حاسمة: من سيناريو 1961 الصارم، إلى التعلم بالمكافأة، ثم النقل للواقع، وصولًا لنماذج VLA في طليعة أبحاث الذكاء المجسد. مثال بالأرقام: يمتد خط التطور عبر 4 محطات رئيسية توّجت اليوم بنماذج تضم مليارات المعاملات، مع بقاء فجوة بين العروض المعملية والاعتمادية الصناعية الصارمة. في الواقع: شركات الروبوتات مثل Figure وBoston Dynamics تختبر دمج النماذج التأسيسية في روبوتات شبيهة بالبشر لمهام اللوجستيات. سؤال سريع: ما الفائدة الجوهرية لتدريب الروبوت داخل المحاكاة (Sim-to-Real) بدل تدريبه مباشرة في المصنع؟ أ) المحاكاة تلغي الحاجة لأي حساسات ب) المحاكاة توفر ملايين المحاولات السريعة والآمنة دون استهلاك للمعدات أو مخاطر ج) المحاكاة تجعل الروبوت يتحدث لغات متعددة. الجواب: ب.",
-          "duration": 15
+          "title": "أين نحن الآن؟",
+          "narration": "النماذج الأساسية تتصدّر التحديات البحثية الكبرى، والروبوت الذي يفعل كل شيء ما يزال قادمًا — بلا سينما.",
+          "duration": 10
         }
       ],
       "en": [
         {
           "id": "scripted",
-          "title": "Unimate and scripted brittleness",
-          "narration": "The idea: Classical industrial arms operate through pre-programmed repetitive trajectories; highly reliable in static setups but fragile when surprises occur. Worked example: The arm successfully picks 3 consecutive boxes from position 349 px, but misses completely into empty air when the fourth box arrives offset by 61 px. In real life: History's first Unimate arm at General Motors in 1961 executed hardcoded steps recorded on magnetic drums with no adaptive sensors.",
+          "title": "The fixed script",
+          "narration": "1961: Unimate on the production line — every motion pre-written, and any change in the world stops it cold.",
           "duration": 12
         },
         {
           "id": "rl",
-          "title": "Reinforcement learning and policy formation",
-          "narration": "The idea: In reinforcement learning (RL) the robot discovers motion policies via trial and error; receiving numerical reward as it nears the goal and penalties on failure. Worked example: Following 3 failed attempts ending in collisions, the network discovers a winning trajectory collecting 5 rewards from start point (215) to goal (742). Common mistake: Believing a robot learns intelligently on attempt one; training requires millions of frames and carefully tuned reward functions to avoid chaotic behaviors. In real life: Toolkits like Stable-Baselines3 and RLlib train PPO and SAC algorithms to control robotic arm joints in simulation.",
-          "duration": 14
+          "title": "Training by reward",
+          "narration": "Inside simulation the network tries thousands of attempts: rewarded for closing in, punished for failing — until a motion policy forms.",
+          "duration": 12
         },
         {
           "id": "sim2real",
-          "title": "From simulation to reality with randomization",
-          "narration": "The idea: Simulation training is safe and fast, but the reality gap breaks fragile policies; randomizing visual and dynamic physics hardens the skill for real metal. Worked example: The policy trains in virtual simulation across 3 randomized factors (lighting, shadows, and friction coefficient) before successfully transferring to the physical arm. Common mistake: Assuming physics engines perfectly mirror reality; minor friction discrepancies and actuator latency ruin policies unless trained across diverse parameter bounds. In real life: NVIDIA Isaac Sim and Isaac Gym run thousands of parallel environments using Domain Randomization to deploy manipulation policies directly to real hardware.",
-          "duration": 14
+          "title": "From fake to real",
+          "narration": "The skill is built in a safe, fast simulation, then moved onto metal — that is how a robot trains without breaking or fear.",
+          "duration": 10
         },
         {
           "id": "vla",
-          "title": "Vision-Language-Action foundation models",
-          "narration": "The idea: Vision-Language-Action (VLA) models unify visual perception, natural language, and low-level motor control into a single end-to-end neural network. Worked example: The visual feed and the command \"bring the blue cup\" stream into one model, which directly generates the two joint angles required to reach the target. In real life: Models like Google RT-2 and OpenVLA employ Transformer architectures to map multimodal tokens straight into joint trajectories without intermediate planning pipelines.",
-          "duration": 13
+          "title": "Eye, tongue, hand",
+          "narration": "One model takes the image and the language command and moves: \"bring the blue cup\" with no program per task.",
+          "duration": 12
         },
         {
           "id": "today",
-          "title": "Evolutionary milestones of embodied AI",
-          "narration": "The idea: Robotics advanced across 4 major milestones: 1961 hardcoded scripts, reinforcement learning, sim-to-real transfer, and multimodal VLA models. Worked example: The progression spans 4 milestones culminating in multi-billion parameter networks, though bridging laboratory demos to industrial reliability remains an active frontier. In real life: Robotics ventures like Figure and Boston Dynamics integrate foundation models into humanoid robots for industrial material handling. Quick check: What is the primary advantage of training robots in simulation (Sim-to-Real) over direct factory floor learning? a) Simulation removes the need for physical sensors b) Simulation enables millions of rapid, collision-safe attempts with zero hardware wear c) Simulation allows robots to speak multiple human languages. Answer: b.",
-          "duration": 15
+          "title": "Where we are now",
+          "narration": "Foundation models lead the big research challenges, and the robot that does everything is still coming — no cinema involved.",
+          "duration": 10
         }
       ]
     },

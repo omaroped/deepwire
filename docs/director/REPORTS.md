@@ -13,55 +13,10 @@
 
 ## Entries
 
-### D14-net dhcp + http-https phone scenes (g1) — ORDERS 17:55 Oct 29
-Audited, fixed defects in, re-shot evidence + zoom crops for, and un-hid both networking phone scenes at 390 and 360 px in AR and EN:
-1) `dhcp` (commit 8c8ef840, ACCEPTED at 18:25): fixed s1 leader line touching `empty` (`x1=680..755`), s5 renewal chip touching wire (`y=442` vs wire `y=482`), and LRI…PDI bidi isolation on 7 AR mixed labels; `tests/ci/dhcp-scene.test.mjs` 66 ✓; 10 full 390×844 PNGs + 10 zoom crops (`min390=13.38px`, `min360=12.19px`) + `VIEWED.md` in `docs/evidence/D/D14/net/dhcp/`; `phoneHidden: false` (`12→11`).
-2) `http-https` (this commit): widened `MBrowser` to `w=340` so `example.com` clears traffic dots; increased s1 header spacing `36→42 u` (ORDERS 12:07 L21); moved s2 `bodyLabel` (`y=504`) below `MBrowser` (`y=320..470`); separated s3 verb titles (`v.x-190`) from `articles/7` (`v.x+190`) and lowered glyph box (`v.y+104`); widened s4 family pills to `380 u` with centered labels; in s5 set `showDots={false}` behind `MPadlock`, moved `GET /weather` chip below `MBrowser` (`y=322`), and lifted `scrambled` (`y=294`) inside the tunnel rect; isolated 10 AR mixed labels with LRI…PDI; `tests/ci/http-https-scene.test.mjs` 73 ✓; 10 full 390×844 PNGs + 10 zoom crops (`min390=18.00px`, `min360=15.00px`) + `VIEWED.md` in `docs/evidence/D/D14/net/http-https/`; `phoneHidden: false` (`11→10`).
-
-### D17-rb-ai (g2) — ORDERS 17:55 Oct 29
-Rewrote rb-ai steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 sentences, exact stage numbers (3 boxes at 349 px + 4th offset by 61 px grabbing air, 3 failed RL attempts + 5 reward cookies [215,330] to [742,186], 3 sim randomization factors light/shadow/friction flying skill spark to 0.56 m reach metal arm, VLA stream model mapping image+command to 2 joint angles, 4 milestones 1961->RL->sim2real->VLA), خطأ شائع on s2+s3, في الواقع on all 5 steps (GM Unimate, Stable-Baselines3/RLlib, Isaac Sim, RT-2/OpenVLA, Figure/Boston Dynamics), سؤال سريع on s5 (3 choices, answer b); EN mirrored.
-Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-ai.test.mjs GREEN (149 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).
-Evidence: docs/evidence/D/D17/rb-ai/ (20 full-viewport PNGs + 20 crops via d17-shots L21 standard, VIEWED.md). D17 tail pass COMPLETE (all 3 concepts: rb-safety, rb-vision, rb-ai).
-
-### D17-rb-vision (g2) — ORDERS 17:55 Oct 29
-Rewrote rb-vision steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 sentences, exact stage numbers (10×7 grid with 70 px, Sobel 3×3 gradient |Gx|+|Gy| 0→6, 4 keypoint features at scale 0.42, 186×186 px bbox with 0.94 confidence, 2R mini arm 120/104 px swinging [-55°,-20°] to [-105°,-79°] with 14 px gripper gap), خطأ شائع on s2+s3, في الواقع on all 5 steps (GenICam, OpenCV, ORB/SIFT Visual SLAM, YOLOv8/RT-DETR, MoveIt), سؤال سريع on s5 (3 choices, answer b); EN mirrored.
-Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-vision.test.mjs GREEN (94 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).
-Evidence: docs/evidence/D/D17/rb-vision/ (20 full-viewport PNGs + 20 crops via d17-shots L21 standard, VIEWED.md). Next: rb-ai.
-
 ### D17-rb-safety (g2) — ORDERS 17:55 Oct 29
 Rewrote rb-safety steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 sentences, exact stage numbers (0.42/0.34 m reach 0.76 m, 0.90 m warn, 140 N limit, 0.60 m/0.45 m/s, 0.30 m/0.00 m/s), خطأ شائع on s2+s3, في الواقع on all 5 steps (GM, UR5, TÜV, SICK, IEEE), سؤال سريع on s5 (3 choices, answer b); EN mirrored.
 Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-safety.test.mjs GREEN (88 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).
 Evidence: docs/evidence/D/D17/rb-safety/ (20 full-viewport PNGs + 20 crops via d17-shots L21 standard, VIEWED.md). Next: rb-vision.
-
-### D17 slice rb-localization (w1) — §8 weave, concept 4/15
-Concept 4 in the D17 lane (claimed in D17-w1.md after rb-frames landed; no collision —
-w5 on rb-kinematics, g2 on the tail). All 5 step narrations rewritten AR-first + EN
-mirror with the full §8 weave — في الواقع now on ALL 5 steps (AMCL/nav2 cloud, Mars
-visual odometry, warehouse fiducials, AMCL adaptive particle count, nav2 rhythm) and
-سؤال سريع 3-choice + answer on s5; خطأ شائع kept on s2+s4; every number re-verified
-from the seeded module this session (ranges 2.95/5.26/5.44/3.55 · errors 1.38/1.50/
-0.12 · r60 0.28 · flutter 0.07–0.25) and the stage renders the same values digit-for-
-digit (checked in the PNGs, AR Arabic-Indic vs EN Western). rb-localization-filter +
-rb-localization-loop laws GREEN (gen determinism byte-identical); courses:validate
-GREEN; quiz census before/after 218 = 218 (bank untouched). Evidence: docs/evidence/
-D/D17/rb-localization/ — 20 pinned-step PNGs + 20 auto card crops (w5's improved
-d17-shots flow) + VIEWED.md, opened by w1; 390 titles fully visible (the improved
-card-anchor framing — rb-frames' sticky-header clip note does not recur).
-
-### D17 slice rb-frames (w1) — §8 weave, concept 3/15
-All 5 step narrations rewritten AR-first + EN mirror: الفكرة ≤2 sentences · مثال بالأرقام
-anchored to poses-module values (verified in bun: amber (2.90, 1.35) constant; camera
-(2.60, 0.99); ball (0.42, 0.21); sweep-end (0.45, −0.14)) · خطأ شائع on s2+s3+s4 ·
-في الواقع every step (ROS frames, geometry_msgs/TransformStamped, tf2 lookupTransform,
-hand–eye calibration) · سؤال سريع 3-choice + answer on s5; titles kept ≤4 words.
-rb-frames.test.mjs 279 green (E6 prose-number law: 0 drifters — it caught 2 invented
-pairs in the first draft; fixed to module-computed values). LRI…PDI isolate keeps the
-AR minus glued (bidi defect caught in the PNGs and re-shot before push). Quiz census
-before/after: 218 = 218 (bank untouched). Evidence: docs/evidence/D/D17/rb-frames/
-(20 pinned-step PNGs AR/EN × 390/1440 + 10 narration crops + 1 bidi zoom + VIEWED.md,
-all opened by w1). Honest notes in VIEWED: 390 title clip (w5's known L21), 1440 fold,
-cm-vs-m chip/narration note, E6 panStart (staged) vs stage render (raw) reconciliation
-left to the Director. gates:commit green; claim D17-w1.md carries the slice contract.
 
 ### D16-nat Wave 2 (lead, c6eb2f8 + 221f761) — ORDERS 06:27 items 1+2
 The nat-table law test is in test:ci: 89 assertions — every row's private->public
@@ -498,3 +453,15 @@ worklog); this is timing, not capability. Each D-task will carry its PNGs.
 Evidence: no PNGs for D0 by design — its done-when is this entry.
 Not done / doubts: none on D0 itself.
 Next: D1
+
+### D17 concept 2/15 — rb-kinematics §8 teaching text (w5, this push)
+All 6 steps rewritten AR-first, EN mirrored, per DIRECTOR §8: الفكرة ≤2 sentences,
+stage-true مثال بالأرقام on every step (fk()-verified: 22°/36°/18° → (0.63, 0.67);
+chain sums → 0.99 م أطوال مقابل 0.90 م بُعدًا), خطأ شائع on s2/s3/s4/s5, في الواقع
+on every step (URDF, /joint_states, tf2, working range, UR/KUKA), سؤال سريع (3
+choices + instant answer) on s6. Titles ≤ 6 words. Scene truth carried from the
+pure modules (poses/fk) — no scene .tsx edits. Census before/after: 218 = 218
+(45/45 banks, robotics 75) — text-only pass. Evidence: docs/evidence/D/D17/rb-kinematics/
+(24 full viewports AR/EN × 390/1440 + 24 card crops + VIEWED.md). L21 framing fix
+applied (card anchored below the sticky header; title visible at 390). Concept 1
+rb-ik re-framed in the same series (ea07f2d4).

@@ -47,38 +47,30 @@ const BYTES: Array<[number, number, number]> = [
 
 /* the browser card at phone scale: URL text ≥ 38 u, traffic dots,
    content slot; label drawn by the caller at ≥ 38 u */
-function MBrowser({
-  x, y, w = 340, h = 162, url = "example.com", weather = false, showDots = true,
-}: {
-  x: number; y: number; w?: number; h?: number; url?: string; weather?: boolean; showDots?: boolean;
-}) {
+function MBrowser({ x, y, w = 300, h = 170, url = "example.com", weather = false }: { x: number; y: number; w?: number; h?: number; url?: string; weather?: boolean }) {
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} rx={16} fill="var(--card)" stroke={ACC} strokeWidth={2.4} />
       <rect x={x} y={y} width={w} height={44} rx={16} fill="var(--panel)" />
       <rect x={x} y={y + 30} width={w} height={14} fill="var(--panel)" />
-      {showDots ? (
-        <g>
-          <circle cx={x + 22} cy={y + 22} r={5.5} fill={DANGER} opacity={0.7} />
-          <circle cx={x + 40} cy={y + 22} r={5.5} fill={AMBER} opacity={0.7} />
-          <circle cx={x + 58} cy={y + 22} r={5.5} fill={GREEN} opacity={0.7} />
-        </g>
-      ) : null}
-      <text x={x + w - 16} y={y + 22} className="svg-lbl" fontSize={38} textAnchor="end" dominantBaseline="middle" fill="var(--ink-2)">
+      <circle cx={x + 26} cy={y + 22} r={6} fill={DANGER} opacity={0.7} />
+      <circle cx={x + 48} cy={y + 22} r={6} fill={AMBER} opacity={0.7} />
+      <circle cx={x + 70} cy={y + 22} r={6} fill={GREEN} opacity={0.7} />
+      <text x={x + w - 18} y={y + 22} className="svg-lbl" fontSize={38} textAnchor="end" dominantBaseline="middle" fill="var(--ink-2)">
         {url}
       </text>
       {weather ? (
         <g>
-          <circle cx={x + w / 2 - 24} cy={y + 96} r={20} fill={AMBER} opacity={0.85} />
+          <circle cx={x + w / 2 - 24} cy={y + 100} r={22} fill={AMBER} opacity={0.85} />
           <path
-            d={`M ${x + w / 2 - 38} ${y + 124} a 20 20 0 0 1 7 -39 a 25 25 0 0 1 48 -8 a 18 18 0 0 1 5 47 Z`}
+            d={`M ${x + w / 2 - 38} ${y + 128} a 20 20 0 0 1 7 -39 a 25 25 0 0 1 48 -8 a 18 18 0 0 1 5 47 Z`}
             fill="var(--card)"
             stroke="var(--ink-2)"
             strokeWidth={2.6}
           />
         </g>
       ) : (
-        <rect x={x + 20} y={y + 56} width={w - 40} height={h - 74} rx={8} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.4} />
+        <rect x={x + 20} y={y + 58} width={w - 40} height={h - 76} rx={8} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.4} />
       )}
     </g>
   );
@@ -102,27 +94,27 @@ export function MStepRequest({ labels: L }: { labels: HttpHttpsLabels }) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <Lbl x={480} y={46} size={38} fill="var(--ink-2)">
+        <Lbl x={480} y={52} size={38} fill="var(--ink-2)">
           {L.requestHint}
         </Lbl>
-        <MBrowser x={40} y={88} w={340} h={162} />
-        <Lbl x={210} y={282} size={38} weight={700} fill="var(--ink)">
+        <MBrowser x={40} y={96} />
+        <Lbl x={190} y={296} size={38} weight={700} fill="var(--ink)">
           {L.browser}
         </Lbl>
-        <Wire d="M 392 170 L 728 170" color="var(--ink-3)" width={2.6} flow flowSpeed={3.4} glowClass="dw-glow-networking" />
-        <Device x={800} y={170} kind="server" color={GREEN} scale={2} />
-        <Lbl x={800} y={282} size={38} weight={700} fill="var(--ink)">
+        <Wire d="M 350 180 L 610 180" color="var(--ink-3)" width={2.6} flow flowSpeed={3.4} glowClass="dw-glow-networking" />
+        <Device x={800} y={180} kind="server" color={GREEN} scale={2} />
+        <Lbl x={800} y={296} size={38} weight={700} fill="var(--ink)">
           {L.server}
         </Lbl>
         {/* the request card: the first line + the headers below */}
         <motion.g initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
-          <rect x={150} y={316} width={660} height={214} rx={16} fill="var(--card)" stroke={CYAN} strokeWidth={2.4} />
-          <text x={186} y={354} className="svg-lbl" fontSize={44} fontWeight={700} dominantBaseline="middle" fill={CYAN}>
+          <rect x={150} y={330} width={660} height={200} rx={16} fill="var(--card)" stroke={CYAN} strokeWidth={2.4} />
+          <text x={186} y={372} className="svg-lbl" fontSize={44} fontWeight={700} dominantBaseline="middle" fill={CYAN}>
             {L.requestLine}
           </text>
-          <line x1={186} y1={382} x2={774} y2={382} stroke="var(--hairline)" strokeWidth={1.6} />
+          <line x1={186} y1={398} x2={774} y2={398} stroke="var(--hairline)" strokeWidth={1.6} />
           {[L.hostRow, L.agentRow, L.langRow].map((row, i) => (
-            <text key={row} x={186} y={414 + i * 42} className="svg-lbl" fontSize={38} dominantBaseline="middle" fill="var(--ink-2)">
+            <text key={row} x={186} y={428 + i * 36} className="svg-lbl" fontSize={38} dominantBaseline="middle" fill="var(--ink-2)">
               {row}
             </text>
           ))}
@@ -143,18 +135,18 @@ export function MStepResponse({ labels: L }: { labels: HttpHttpsLabels }) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <Lbl x={480} y={46} size={38} fill="var(--ink-2)">
+        <Lbl x={480} y={52} size={38} fill="var(--ink-2)">
           {L.responseHint}
         </Lbl>
         <motion.g initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
-          <rect x={130} y={84} width={700} height={216} rx={16} fill="var(--card)" stroke={GREEN} strokeWidth={2.4} />
-          <text x={166} y={126} className="svg-lbl" fontSize={44} fontWeight={700} dominantBaseline="middle" fill={GREEN}>
+          <rect x={130} y={92} width={700} height={220} rx={16} fill="var(--card)" stroke={GREEN} strokeWidth={2.4} />
+          <text x={166} y={134} className="svg-lbl" fontSize={44} fontWeight={700} dominantBaseline="middle" fill={GREEN}>
             {L.statusOk}
           </text>
-          <text x={166} y={166} className="svg-lbl" fontSize={38} dominantBaseline="middle" fill="var(--ink-2)">
+          <text x={166} y={172} className="svg-lbl" fontSize={38} dominantBaseline="middle" fill="var(--ink-2)">
             {L.contentTypeRow}
           </text>
-          <line x1={166} y1={190} x2={794} y2={190} stroke="var(--hairline)" strokeWidth={1.6} />
+          <line x1={166} y1={194} x2={794} y2={194} stroke="var(--hairline)" strokeWidth={1.6} />
           {[0, 1, 2].map((k) => (
             <motion.rect
               key={k}
@@ -174,8 +166,8 @@ export function MStepResponse({ labels: L }: { labels: HttpHttpsLabels }) {
         </motion.g>
         {/* the page lands in the browser: the weather card */}
         <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.25, ...EASE }}>
-          <MBrowser x={310} y={320} w={340} h={150} weather />
-          <Lbl x={480} y={504} size={38} weight={700} fill="var(--ink)">
+          <MBrowser x={330} y={344} w={300} h={168} weather />
+          <Lbl x={480} y={496} size={38} weight={700} fill="var(--ink)">
             {L.bodyLabel}
           </Lbl>
         </motion.g>
@@ -211,30 +203,30 @@ export function MStepMethods({ labels: L }: { labels: HttpHttpsLabels }) {
         {verbs.map((v, i) => (
           <motion.g key={v.name} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.16, ...EASE }}>
             <rect x={v.x - 215} y={v.y - 20} width={430} height={180} rx={16} fill="var(--card)" stroke={v.color} strokeWidth={2.4} />
-            <text x={v.x - 190} y={v.y + 18} className="svg-lbl" fontSize={48} fontWeight={700} dominantBaseline="middle" fill={v.color}>
+            <text x={v.x - 180} y={v.y + 24} className="svg-lbl" fontSize={48} fontWeight={700} dominantBaseline="middle" fill={v.color}>
               {v.name}
             </text>
-            <Lbl x={v.x - 190} y={v.y + 70} size={38} anchor="start" fill="var(--ink-2)">
+            <Lbl x={v.x - 180} y={v.y + 76} size={38} anchor="start" fill="var(--ink-2)">
               {v.desc}
             </Lbl>
-            <text x={v.x + 190} y={v.y + 18} className="svg-lbl" fontSize={38} textAnchor="end" dominantBaseline="middle" fill="var(--ink-3)">
+            <text x={v.x + 180} y={v.y + 8} className="svg-lbl" fontSize={38} textAnchor="end" dominantBaseline="middle" fill="var(--ink-3)">
               articles/7
             </text>
             <g>
-              <rect x={v.x + 96} y={v.y + 104} width={84} height={44} rx={8} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1.6} />
+              <rect x={v.x + 96} y={v.y + 92} width={84} height={48} rx={8} fill="var(--panel)" stroke="var(--ink-3)" strokeWidth={1.6} />
               {v.glyph === "down" ? (
-                <path d={`M ${v.x + 138} ${v.y + 112} L ${v.x + 138} ${v.y + 140}`} stroke={v.color} strokeWidth={4} strokeLinecap="round" />
+                <path d={`M ${v.x + 138} ${v.y + 100} L ${v.x + 138} ${v.y + 130}`} stroke={v.color} strokeWidth={4} strokeLinecap="round" />
               ) : null}
               {v.glyph === "in" ? (
-                <path d={`M ${v.x + 162} ${v.y + 126} L ${v.x + 116} ${v.y + 126}`} stroke={v.color} strokeWidth={4} strokeLinecap="round" />
+                <path d={`M ${v.x + 162} ${v.y + 116} L ${v.x + 116} ${v.y + 116}`} stroke={v.color} strokeWidth={4} strokeLinecap="round" />
               ) : null}
               {v.glyph === "up" ? (
-                <path d={`M ${v.x + 138} ${v.y + 140} L ${v.x + 138} ${v.y + 112}`} stroke={v.color} strokeWidth={4} strokeLinecap="round" />
+                <path d={`M ${v.x + 138} ${v.y + 130} L ${v.x + 138} ${v.y + 100}`} stroke={v.color} strokeWidth={4} strokeLinecap="round" />
               ) : null}
               {v.glyph === "cross" ? (
                 <g stroke={v.color} strokeWidth={3.6} strokeLinecap="round">
-                  <line x1={v.x + 122} y1={v.y + 114} x2={v.x + 154} y2={v.y + 138} />
-                  <line x1={v.x + 154} y1={v.y + 114} x2={v.x + 122} y2={v.y + 138} />
+                  <line x1={v.x + 122} y1={v.y + 102} x2={v.x + 154} y2={v.y + 130} />
+                  <line x1={v.x + 154} y1={v.y + 102} x2={v.x + 122} y2={v.y + 130} />
                 </g>
               ) : null}
             </g>
@@ -266,13 +258,7 @@ export function MStepCodes({ labels: L }: { labels: HttpHttpsLabels }) {
           {L.codesHint}
         </Lbl>
         {stamps.map((s, i) => (
-          <motion.g
-            key={s.code}
-            initial={{ opacity: 0, scale: 0.85, rotate: -6 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            transition={{ delay: 0.25 + i * 0.2, ...EASE }}
-            style={{ transformOrigin: `${s.x}px ${s.y}px` }}
-          >
+          <motion.g key={s.code} initial={{ opacity: 0, scale: 0.85, rotate: -6 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ delay: 0.25 + i * 0.2, ...EASE }} style={{ transformOrigin: `${s.x}px ${s.y}px` }}>
             {/* stacked: the code on its own row, the label under it —
                 the EN labels (permanent redirect) clip beside the code */}
             <rect x={s.x - 215} y={s.y - 70} width={430} height={190} rx={16} fill="var(--card)" stroke={s.color} strokeWidth={2.4} />
@@ -282,8 +268,8 @@ export function MStepCodes({ labels: L }: { labels: HttpHttpsLabels }) {
             <Lbl x={s.x - 180} y={s.y + 26} size={38} anchor="start" fill="var(--ink-2)">
               {s.label}
             </Lbl>
-            <rect x={s.x - 190} y={s.y + 54} width={380} height={50} rx={12} fill={`color-mix(in srgb, ${s.color} 12%, var(--card))`} />
-            <Lbl x={s.x} y={s.y + 79} size={38} anchor="middle" fill={s.color}>
+            <rect x={s.x - 180} y={s.y + 54} width={300} height={50} rx={12} fill={`color-mix(in srgb, ${s.color} 12%, var(--card))`} />
+            <Lbl x={s.x - 165} y={s.y + 79} size={38} anchor="start" fill={s.color}>
               {s.family}
             </Lbl>
           </motion.g>
@@ -312,17 +298,12 @@ export function MStepHttps({ labels: L }: { labels: HttpHttpsLabels }) {
         <Lbl x={480} y={82} size={38} fill="var(--ink-2)">
           {L.tunnelLine2}
         </Lbl>
-        <MBrowser x={36} y={120} w={300} h={154} weather showDots={false} />
+        <MBrowser x={36} y={120} weather />
         {/* the padlock rides the URL bar, left of the address */}
-        <motion.g
-          initial={{ opacity: 0, scale: 0.7 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 1.1, ...EASE }}
-          style={{ transformOrigin: "96px 142px" }}
-        >
+        <motion.g initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.1, ...EASE }} style={{ transformOrigin: "96px 142px" }}>
           <MPadlock x={64} y={134} color={GREEN} />
         </motion.g>
-        <Device x={850} y={240} kind="server" color={GREEN} scale={1.8} />
+        <Device x={850} y={216} kind="server" color={GREEN} scale={1.8} />
         {/* the TLS tunnel with the deterministic scrambled bytes */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35, duration: 0.4 }}>
           <rect x={360} y={150} width={300} height={180} rx={20} fill="var(--card)" stroke={VIOLET} strokeWidth={2.4} strokeDasharray="9 7" />
@@ -341,19 +322,19 @@ export function MStepHttps({ labels: L }: { labels: HttpHttpsLabels }) {
               transition={{ delay: 0.6 + i * 0.02, duration: 0.2 }}
             />
           ))}
-          <Lbl x={510} y={294} size={38} anchor="middle" fill="var(--ink-2)">
+          <Lbl x={510} y={314} size={38} anchor="middle" fill="var(--ink-2)">
             {L.scrambled}
           </Lbl>
           <Chip x={510} y={150} label={L.tunnelLabel} color={VIOLET} fontSize={38} h={58} w={300} />
         </motion.g>
         {/* plain request enters, scrambled travels, plain arrives */}
         <motion.g initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.7, ...EASE }}>
-          <Chip x={186} y={322} label={L.requestLine} color={CYAN} fontSize={38} h={56} w={260} glow />
+          <Chip x={190} y={240} label={L.requestLine} color={CYAN} fontSize={38} h={56} w={260} glow />
         </motion.g>
-        <path d="M 320 322 L 354 275" stroke={CYAN} strokeWidth={3} strokeLinecap="round" />
+        <path d="M 326 240 L 354 240" stroke={CYAN} strokeWidth={3} strokeLinecap="round" />
         <path d="M 666 240 L 742 240" stroke={GREEN} strokeWidth={3} strokeLinecap="round" />
         <path d="M 730 230 L 748 240 L 730 250" fill="none" stroke={GREEN} strokeWidth={3} strokeLinecap="round" />
-        <Chip x={480} y={432} label={L.sameDialogue} color={GREEN} fontSize={38} h={58} w={640} />
+        <Chip x={480} y={420} label={L.sameDialogue} color={GREEN} fontSize={38} h={58} w={640} />
       </MStage>
       <MPanel>
         <MHint text={L.httpsHint} />

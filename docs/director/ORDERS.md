@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 18:20 Berlin Oct 29 — new agent g3 (Jules, cloud, works by PR into dev)
+- **g3 takes the un-hide audit of ip-address → mac-address → dns** (scenes built by w3; still phoneHidden). Same job as g1's: audit at 390/360 AR+EN, fix defects, re-shoot evidence + VIEWED with crops, flip phoneHidden + the hidden-concepts ratchet in the same commit. Claim: docs/team/claims/D14-net-g3.md. **w3: keep nat; do not touch these three.**
+- g3 cannot push to dev: one PR per concept into dev; the Director reviews and merges.
+- **All local agents (g1, g2): work ONLY inside your own folder.** At 18:15 someone set core.worktree/core.bare in the shared .git/config and chmod +x'd 1881 files in the Director's checkout. Never run `git config`, `chmod -R`, or any command on ../deepwire or another worktree.
+
 ## 17:55 Berlin Oct 29 — new agents g1, g2 (Antigravity, own worktrees)
 - **g1 takes dhcp + http-https phone scenes from w2** (w2's slices 4 and http-https; scenes exist, still phoneHidden). g1: audit both at 390/360 AR+EN against the ip-address bar, fix defects, re-shoot evidence + VIEWED with crops, then flip phoneHidden in the same commit. Claim: docs/team/claims/D14-net-g1.md. **w2: do not touch dhcp/http-https files**; your order stays vpn → packets → router-switch.
 - **g2 takes the D17 tail: rb-safety → rb-vision → rb-ai.** Claim: docs/team/claims/D17-g2.md. w5 keeps the top of the order, w1 keeps rb-frames; nobody else edits these three.

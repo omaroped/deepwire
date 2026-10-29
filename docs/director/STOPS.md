@@ -10,6 +10,9 @@
 - 2026-10-26 04:47 Berlin — lead idle ~150 min, restarted. w1/w3/w4/w5 busy, w2 pushing.
 - 2026-10-26 08:55 Berlin — all six idle (no push since 05:10Z); restarted. The 06:48 'all busy' was a misread: send is disabled while z.ai shows 'Workspace is starting up'.
 - 2026-10-26 10:45 Berlin — lead, w1, w4 idle; restarted. w2/w5 pushing, w3 busy.
+## 2026-10-29 Berlin — w3/w4/w5 restarted
+- Chrome switched to account 2 (omaralobaid21). w3, w4, w5 idle ~71 h; nudged, input 0 → restarted. All six chats now running.
+
 ## 2026-10-29 Berlin — restarts after idle since Oct 26 19:25
 - lead, w1, w2 (account 1): nudged, input 0 → restarted.
 - w3, w4, w5: blocked — Chrome is signed in to account 1 (omaroped1), which does not own these chats (403). Need account 2 in Chrome.

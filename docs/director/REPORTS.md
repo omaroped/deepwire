@@ -38,6 +38,50 @@ Rewrote rb-safety steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 s
 Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-safety.test.mjs GREEN (88 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).
 Evidence: docs/evidence/D/D17/rb-safety/ (20 full-viewport PNGs + 20 crops via d17-shots L21 standard, VIEWED.md). Next: rb-vision.
 
+
+
+### D17 slice rb-slam (w1) — §8 weave, concept 5/15
+Concept 5 per ORDERS 18:32 (w1 = rb-localization → rb-slam → rb-planning). All 5 step
+narrations rewritten AR-first + EN mirror: في الواقع on ALL 5 steps (robot vacuum first
+run, GMapping/Cartographer grid stamping, warehouse dock recognition, Cartographer graph
+optimization, nav2+AMCL map provenance) and سؤال سريع 3-choice + answer on s5; خطأ شائع
+kept on s3+s4. Every number re-verified from src/lib/slam/slam.ts this session (grid
+52×32=1664 @10 cm · 24 rays · 270° · 2.2 m · path 15.00 m · drift 0.34 m · loop 0.320 m ·
+residual 7.0 cm · coverage 19%→81%) and the stage renders the same values digit-for-digit.
+Honest change: dropped the old "three strong constraints" count — unverified from the
+module (flagged for w5). rb-slam.test.mjs GREEN; courses:validate GREEN; census 218=218.
+Evidence: docs/evidence/D/D17/rb-slam/ — 20 pinned PNGs + 20 card crops + VIEWED.md,
+opened by w1.
+
+### D17 slice rb-localization (w1) — §8 weave, concept 4/15
+Concept 4 in the D17 lane (claimed in D17-w1.md after rb-frames landed; no collision —
+w5 on rb-kinematics, g2 on the tail). All 5 step narrations rewritten AR-first + EN
+mirror with the full §8 weave — في الواقع now on ALL 5 steps (AMCL/nav2 cloud, Mars
+visual odometry, warehouse fiducials, AMCL adaptive particle count, nav2 rhythm) and
+سؤال سريع 3-choice + answer on s5; خطأ شائع kept on s2+s4; every number re-verified
+from the seeded module this session (ranges 2.95/5.26/5.44/3.55 · errors 1.38/1.50/
+0.12 · r60 0.28 · flutter 0.07–0.25) and the stage renders the same values digit-for-
+digit (checked in the PNGs, AR Arabic-Indic vs EN Western). rb-localization-filter +
+rb-localization-loop laws GREEN (gen determinism byte-identical); courses:validate
+GREEN; quiz census before/after 218 = 218 (bank untouched). Evidence: docs/evidence/
+D/D17/rb-localization/ — 20 pinned-step PNGs + 20 auto card crops (w5's improved
+d17-shots flow) + VIEWED.md, opened by w1; 390 titles fully visible (the improved
+card-anchor framing — rb-frames' sticky-header clip note does not recur).
+
+### D17 slice rb-frames (w1) — §8 weave, concept 3/15
+All 5 step narrations rewritten AR-first + EN mirror: الفكرة ≤2 sentences · مثال بالأرقام
+anchored to poses-module values (verified in bun: amber (2.90, 1.35) constant; camera
+(2.60, 0.99); ball (0.42, 0.21); sweep-end (0.45, −0.14)) · خطأ شائع on s2+s3+s4 ·
+في الواقع every step (ROS frames, geometry_msgs/TransformStamped, tf2 lookupTransform,
+hand–eye calibration) · سؤال سريع 3-choice + answer on s5; titles kept ≤4 words.
+rb-frames.test.mjs 279 green (E6 prose-number law: 0 drifters — it caught 2 invented
+pairs in the first draft; fixed to module-computed values). LRI…PDI isolate keeps the
+AR minus glued (bidi defect caught in the PNGs and re-shot before push). Quiz census
+before/after: 218 = 218 (bank untouched). Evidence: docs/evidence/D/D17/rb-frames/
+(20 pinned-step PNGs AR/EN × 390/1440 + 10 narration crops + 1 bidi zoom + VIEWED.md,
+all opened by w1). Honest notes in VIEWED: 390 title clip (w5's known L21), 1440 fold,
+cm-vs-m chip/narration note, E6 panStart (staged) vs stage render (raw) reconciliation
+left to the Director. gates:commit green; claim D17-w1.md carries the slice contract.
 ### D16-nat Wave 2 (lead, c6eb2f8 + 221f761) — ORDERS 06:27 items 1+2
 The nat-table law test is in test:ci: 89 assertions — every row's private->public
 mapping inverts through inverseFor (key/priv/pub bit-exact), public ports unique per

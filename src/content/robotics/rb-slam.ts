@@ -119,31 +119,31 @@ export const rbSlam: BilingualConcept = {
         {
           "id": "puzzle",
           "title": "لغز الدجاجة والبيضة",
-          "narration": "غرفة على شكل شقة أبعادها 5.2 × 3.2 م مقسومة شبكة خلايا من 10 سم: 52 × 32 أي 1664 خلية، كلها مجهولة عند لحظة الانطلاق. الروبوت عند محطة البداية يسأل سؤالين متلازمين: أين أنا؟ وما شكل هذا المكان؟ — لا جواب لأحدهما دون الآخر، والخوارزمية تحلّهما معًا خطوة بخطوة.",
+          "narration": "الفكرة: الروبوت يسأل سؤالين متلازمين — أين أنا؟ وما شكل هذا المكان؟ — ولا جواب لأحدهما دون الآخر، والخوارزمية تحلّهما معًا خطوة بخطوة. مثال بالأرقام: غرفة على شكل شقة أبعادها 5.2 × 3.2 م مقسومة شبكة خلايا من 10 سم: 52 × 32 أي 1664 خلية، كلها مجهولة عند لحظة الانطلاق. في الواقع: مكنسة الروبوت ترسم خريطة شقتكم خلية خلية في أول تشغيل — بلا خريطة مسلّمة إليه وبلا إشارة مواقع داخل الجدران.",
           "duration": 12
         },
         {
           "id": "fan",
           "title": "24 شعاعًا تبني الشبكة",
-          "narration": "في كل محطة يبثّ الليدار 24 شعاعًا مروحةً باتساع 270° تصل إلى 2.2 م: الخلايا على طول كل شعاع تُختم حرة، وخلية الاصطدام تُختم مشغولة. المحطة الأولى وحدها تعرف 19% من 1664 خلية، وعشر محطات على درب 15 م ترفع التغطية إلى 81%.",
+          "narration": "الفكرة: الخلايا على طول كل شعاع تُختم حرة، وخلية الاصطدام تُختم مشغولة، فتنمو الشبكة محطة بعد محطة. مثال بالأرقام: في كل محطة يبثّ الليدار 24 شعاعًا مروحةً باتساع 270° تصل إلى 2.2 م — المحطة الأولى وحدها تعرف 19% من 1664 خلية، وعشر محطات على درب 15 م ترفع التغطية إلى 81%. في الواقع: حزم SLAM المفتوحة مثل GMapping وCartographer تختم شبكة الإشغال بالطريقة نفسها: الشعاع الحرّ يفرّغ الخلية، والاصطدام يمتلئها.",
           "duration": 12
         },
         {
           "id": "drift",
           "title": "أثر العدّادات ينحني",
-          "narration": "الروبوت يصدّق عدّادات عجلاته، وكل خطأ صغير فيها يتراكم ولا يُنسى: الأثر المعتقد ينحني عن الأثر الحقيقي حتى تبلغ الإزاحة 0.34 م في نهاية الجولة، فتنحني الخريطة المرسومة عن الوضعيات المعتقدة معها. خطأ شائع: الانحراف ليس عطلًا في الليدار — عدّادات العجلات نفسها هي من تنحرف.",
+          "narration": "الفكرة: كل خطأ صغير في عدّادات العجلات يتراكم ولا يُنسى، فتنحني الخريطة المرسومة عن الوضعيات المعتقدة مع صاحبتها. مثال بالأرقام: الأثر المعتقد ينحني عن الأثر الحقيقي حتى تبلغ الإزاحة 0.34 م في نهاية الجولة — نصف مترٍ تقريبًا على خريطة بعرض 5.2 م. خطأ شائع: الانحراف ليس عطلًا في الليدار — عدّادات العجلات نفسها هي من تنحرف. في الواقع: روبوتات المستودعات تعود إلى رصيف الشحن فتتعرف عليه فيُصحَّح انجراف عدّاداتها قبل أن يكبر — لذلك تظل خرائطها صالحة طوال اليوم.",
           "duration": 12
         },
         {
           "id": "closure",
           "title": "مخطط الوضعيات يُشدّ فتستقيم",
-          "narration": "عشر عُقد مرقّمة تعتلي الأثر المنحني، ومطابقة المسح في ممر العودة تُثبّت العُقد المتقابلة بثلاثة قيود قوية، ثم يأتي قيد الحلقة: ضلع متقطع يصل العقدة 9 بالعقدة 0 ويحمل تناقضًا قدره 0.32 م. الاسترخاء يوزّع الخطأ على العُقد كلها فتستقيم — والبقايا القصوى بعد الجذب 7 سم فقط. خطأ شائع: إغلاق الحلقة لا يرقّع الخريطة يدويًا بل يوزّع الخطأ على كل العُقد.",
+          "narration": "الفكرة: مطابقة المسح في ممر العودة تُثبّت العُقد المتقابلة بقيود قوية، ثم يجذب الاسترخاءُ العُقدَ كلها معًا فتتوزع الأخطاء وتستقيم الخريطة. مثال بالأرقام: عشر عُقد مرقّمة تعتلي الأثر المنحني، وضلع الحلقة المتقطع يصل العقدة 9 بالعقدة 0 حاملًا تناقضًا قدره 0.32 م — وبعد الجذب لا تبقى بقايا قصوى إلا 7 سم. خطأ شائع: إغلاق الحلقة لا يرقّع الخريطة يدويًا بل يوزّع الخطأ على كل العُقد. في الواقع: أدوات مثل Google Cartographer تحل مخطط الوضعيات بتحسين رسم بياني — والاسترخاء الذي رأيتموه هو نبضتها الأساسية.",
           "duration": 14
         },
         {
           "id": "everywhere",
           "title": "ثلاث مشكلات في جدول واحد",
-          "narration": "تستقر الشبكة على تغطية 81% بجدران مستقيمة، ويجيء الجدول المصغر بثلاثة أسطر: خريطة معلومة والمطلوب الموقع — هذا تحديد الموقع؛ وضعية معلومة والمطلوب الرسم — هذا رسم الخريطة؛ لا خريطة ولا موقع — وهذا SLAM يعملهما معًا. مكنسة بيتكم وروبوتات المستودعات تعيش هذا الجدول كل يوم.",
+          "narration": "الفكرة: ثلاث مشكلات في جدول واحد — خريطة معلومة والمطلوب الموقع: تحديد الموقع؛ وضعية معلومة والمطلوب الرسم: رسم الخريطة؛ لا خريطة ولا موقع: SLAM يعملهما معًا. مثال بالأرقام: الشبكة تستقر على تغطية 81% بجدران مستقيمة بعد جولة 15 م. في الواقع: nav2 في ROS يحدد الموقع بخريطة جاهزة عبر AMCL — والخريطة نفسها بنها SLAM في أول جولة استكشافية. سؤال سريع: ضلع الحلقة يحمل تناقضًا قدره 0.32 م — ماذا يفعل الاسترخاء به؟ أ) يرقّع خريطة العقدة 9 وحدها ب) يوزّعه على كل العُقد فتستقيم الخريطة ج) يحذف آخر مسحة ليدار. الجواب: ب — البقايا القصوى بعد الجذب 7 سم فقط.",
           "duration": 12
         }
       ],
@@ -151,31 +151,31 @@ export const rbSlam: BilingualConcept = {
         {
           "id": "puzzle",
           "title": "The chicken-and-egg puzzle",
-          "narration": "An apartment-shaped room 5.2 × 3.2 m diced into a grid of 10 cm cells: 52 × 32 — 1664 cells, every one unknown at the moment of departure. The rover stands at the start station asking two inseparable questions: where am I, and what does this place look like? Neither answer exists without the other, and the algorithm unties them together, step by step.",
+          "narration": "The idea: the rover asks two inseparable questions — where am I, and what does this place look like? — and neither answer exists without the other; the algorithm unties them together, step by step. Worked example: an apartment-shaped room 5.2 × 3.2 m diced into a grid of 10 cm cells: 52 × 32 — 1664 cells, every one unknown at the moment of departure. In real life: your robot vacuum draws an occupancy map of your apartment cell by cell on its first run — with no map handed over and no positioning signal indoors.",
           "duration": 12
         },
         {
           "id": "fan",
           "title": "24 beams build the grid",
-          "narration": "At every station the lidar casts 24 beams in a 270° fan reaching 2.2 m: cells along each beam are stamped free, and the hit cell is stamped occupied. The first station alone knows 19% of the 1664 cells; ten stations over a 15 m patrol lift the coverage to 81%.",
+          "narration": "The idea: cells along each beam are stamped free, the hit cell is stamped occupied, and the grid grows station by station. Worked example: at every station the lidar casts 24 beams in a 270° fan reaching 2.2 m — the first station alone knows 19% of the 1664 cells, and ten stations over a 15 m patrol lift the coverage to 81%. In real life: open-source SLAM stacks like GMapping and Cartographer stamp the occupancy grid the same way — a free ray clears the cell, a hit fills it.",
           "duration": 12
         },
         {
           "id": "drift",
           "title": "The counted trail bends",
-          "narration": "The rover believes its wheel counters, and every small error compounds, never forgotten: the believed trail bends away from the true one until the offset reaches 0.34 m by the end of the ride — and the map drawn from believed poses bends with it. Common mistake: drift is not a lidar fault — the wheel counters themselves are what stray.",
+          "narration": "The idea: every small error in the wheel counters compounds, never forgotten, and the map drawn from believed poses bends with its owner. Worked example: the believed trail bends away from the true one until the offset reaches 0.34 m by the end of the ride — half a metre on a map 5.2 m wide. Common mistake: drift is not a lidar fault — the wheel counters themselves are what stray. In real life: warehouse robots return to the charging dock, recognize it, and correct their wheel-counter drift before it grows — that is why their maps stay valid all day.",
           "duration": 12
         },
         {
           "id": "closure",
           "title": "The pose graph snaps tight",
-          "narration": "Ten numbered nodes ride the curved trail; scan matching on the retrace corridor pins the facing pairs with three strong constraints, then comes the loop edge: a dashed stroke joining node 9 to node 0, carrying a 0.32 m contradiction. Relaxation spreads the error over all the nodes and they straighten — the worst leftover after the pull is just 7 cm. Common mistake: loop closure does not patch the map by hand — it distributes the error across every node.",
+          "narration": "The idea: scan matching on the retrace corridor pins the facing node pairs with strong constraints, then relaxation tugs every node together — the errors distribute and the map straightens. Worked example: ten numbered nodes ride the curved trail, and the dashed loop edge joins node 9 to node 0 carrying a 0.32 m contradiction — after the pull the worst leftover is just 7 cm. Common mistake: loop closure does not patch the map by hand — it distributes the error across every node. In real life: tools like Google Cartographer solve the pose graph as a graph optimization — the relaxation you just watched is its heartbeat.",
           "duration": 14
         },
         {
           "id": "everywhere",
           "title": "Three problems, one table",
-          "narration": "The grid settles at 81% coverage with its walls drawn straight, and the mini table reads in three lines: map given, pose wanted — that is localization; pose given, map wanted — that is mapping; neither given — that is SLAM, doing both at once. Your vacuum and the warehouse robots live this table every day.",
+          "narration": "The idea: three problems in one table — map given, pose wanted: localization; pose given, map wanted: mapping; neither given: SLAM, doing both at once. Worked example: the grid settles at 81% coverage with straight walls after a 15 m patrol. In real life: nav2 in ROS localizes against a ready map through AMCL — and that map itself is what SLAM builds on its first exploratory run. Quick check: the loop edge carries a 0.32 m contradiction — what does relaxation do with it? a) Patches the map of node 9 alone. b) Distributes it over every node and the map straightens. c) Deletes the last lidar scan. Answer: b — the worst leftover after the pull is just 7 cm.",
           "duration": 12
         }
       ]

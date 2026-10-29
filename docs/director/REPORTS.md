@@ -33,6 +33,21 @@ Rewrote rb-safety steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 s
 Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-safety.test.mjs GREEN (88 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).
 Evidence: docs/evidence/D/D17/rb-safety/ (20 full-viewport PNGs + 20 crops via d17-shots L21 standard, VIEWED.md). Next: rb-vision.
 
+### D17 slice rb-localization (w1) — §8 weave, concept 4/15
+Concept 4 in the D17 lane (claimed in D17-w1.md after rb-frames landed; no collision —
+w5 on rb-kinematics, g2 on the tail). All 5 step narrations rewritten AR-first + EN
+mirror with the full §8 weave — في الواقع now on ALL 5 steps (AMCL/nav2 cloud, Mars
+visual odometry, warehouse fiducials, AMCL adaptive particle count, nav2 rhythm) and
+سؤال سريع 3-choice + answer on s5; خطأ شائع kept on s2+s4; every number re-verified
+from the seeded module this session (ranges 2.95/5.26/5.44/3.55 · errors 1.38/1.50/
+0.12 · r60 0.28 · flutter 0.07–0.25) and the stage renders the same values digit-for-
+digit (checked in the PNGs, AR Arabic-Indic vs EN Western). rb-localization-filter +
+rb-localization-loop laws GREEN (gen determinism byte-identical); courses:validate
+GREEN; quiz census before/after 218 = 218 (bank untouched). Evidence: docs/evidence/
+D/D17/rb-localization/ — 20 pinned-step PNGs + 20 auto card crops (w5's improved
+d17-shots flow) + VIEWED.md, opened by w1; 390 titles fully visible (the improved
+card-anchor framing — rb-frames' sticky-header clip note does not recur).
+
 ### D17 slice rb-frames (w1) — §8 weave, concept 3/15
 All 5 step narrations rewritten AR-first + EN mirror: الفكرة ≤2 sentences · مثال بالأرقام
 anchored to poses-module values (verified in bun: amber (2.90, 1.35) constant; camera

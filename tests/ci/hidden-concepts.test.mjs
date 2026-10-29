@@ -37,8 +37,8 @@ const phoneHiddenIds = GENERATED_CONCEPTS.filter((c) => c.phoneHidden === true).
  * (same lane, same bar) 22 → 21; py-lists (w1 sub-agent 16-a) + py-dicts
  * (its own lane) un-hidden 2026-10-26, same bar → 21 → 19 */
 expect(
-  `the generated manifest carries phoneHidden with 12 flagged concepts (got ${phoneHiddenIds.length})`,
-  phoneHiddenIds.length === 12
+  `the generated manifest carries phoneHidden with 11 flagged concepts (got ${phoneHiddenIds.length})`,
+  phoneHiddenIds.length === 11
 );
 expect(
   "the retired `hidden` key is gone from the generated manifest",
@@ -176,12 +176,12 @@ const netPhone = phoneVisibleSequence("networking");
 const pyPhone = phoneVisibleSequence("python");
 const rbPhone = phoneVisibleSequence("robotics");
 expect(
-  "phone-visible sets: networking 3 (ports/tcp-udp/tls) · python 15 (variables, types, operators, conditions, loops, functions, lists, dicts, sets, tuples, oop, modules, files, exceptions, libraries) · robotics 15",
-  netPhone.length === 3 && pyPhone.length === 15 && pyPhone[0] === "py-variables" && pyPhone[1] === "py-types" && pyPhone[2] === "py-operators" && pyPhone[3] === "py-conditions" && pyPhone[4] === "py-loops" && pyPhone[5] === "py-functions" && pyPhone[6] === "py-lists" && pyPhone[7] === "py-dicts" && pyPhone[8] === "py-sets" && pyPhone[9] === "py-tuples" && pyPhone[10] === "py-oop" && pyPhone[11] === "py-modules" && pyPhone[12] === "py-files" && pyPhone[13] === "py-exceptions" && pyPhone[14] === "py-libraries" && rbPhone.length === 15 &&
-    netPhone.includes("ports") && netPhone.includes("tcp-udp") && netPhone.includes("tls")
+  "phone-visible sets: networking 4 (ports/dhcp/tcp-udp/tls) · python 15 (variables, types, operators, conditions, loops, functions, lists, dicts, sets, tuples, oop, modules, files, exceptions, libraries) · robotics 15",
+  netPhone.length === 4 && pyPhone.length === 15 && pyPhone[0] === "py-variables" && pyPhone[1] === "py-types" && pyPhone[2] === "py-operators" && pyPhone[3] === "py-conditions" && pyPhone[4] === "py-loops" && pyPhone[5] === "py-functions" && pyPhone[6] === "py-lists" && pyPhone[7] === "py-dicts" && pyPhone[8] === "py-sets" && pyPhone[9] === "py-tuples" && pyPhone[10] === "py-oop" && pyPhone[11] === "py-modules" && pyPhone[12] === "py-files" && pyPhone[13] === "py-exceptions" && pyPhone[14] === "py-libraries" && rbPhone.length === 15 &&
+    netPhone[0] === "ports" && netPhone[1] === "dhcp" && netPhone[2] === "tcp-udp" && netPhone[3] === "tls"
 );
 expect(
-  "the flag lookup agrees with the manifest (12 phone-hidden)",
+  "the flag lookup agrees with the manifest (11 phone-hidden)",
   GENERATED_CONCEPTS.filter((c) => c.phoneHidden).every((c) => isPhoneHidden(c.id)) &&
     GENERATED_CONCEPTS.filter((c) => !c.phoneHidden).every((c) => !isPhoneHidden(c.id))
 );
@@ -189,8 +189,8 @@ expect(
 /* phone neighbours: inside the phone-visible sequence */
 const pPorts = phoneNeighbors("networking", "ports");
 expect(
-  "phone neighbours inside the sequence: ports → tcp-udp, no prev before it",
-  pPorts.next === "tcp-udp" && pPorts.prev === undefined
+  "phone neighbours inside the sequence: ports → dhcp, no prev before it",
+  pPorts.next === "dhcp" && pPorts.prev === undefined
 );
 /* a deep-linked phone-hidden concept re-enters the phone path (no dead end) */
 const pDns = phoneNeighbors("networking", "dns");

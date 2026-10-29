@@ -272,7 +272,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Dynamic Host Configuration Protocol",
     "tagline": "من يمنح جهازك عنوانه عند الاتصال؟",
     "taglineEn": "Who hands your device its address?",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "osi",

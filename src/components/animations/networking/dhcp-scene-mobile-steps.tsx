@@ -77,7 +77,7 @@ export function MStepGuest({ labels: L }: { labels: DhcpLabels }) {
               <Lbl x={492} y={r.y} size={38} anchor="start" fill="var(--ink-2)">
                 {r.label}
               </Lbl>
-              <line x1={700} y1={r.y + 14} x2={810} y2={r.y + 14} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="5 6" />
+              <line x1={680} y1={r.y + 14} x2={755} y2={r.y + 14} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="5 6" />
               <Lbl x={888} y={r.y} size={38} anchor="end" fill="var(--ink-3)">
                 {L.empty}
               </Lbl>
@@ -229,7 +229,12 @@ export function MStepRequest({ labels: L }: { labels: DhcpLabels }) {
           <Chip x={480} y={(t1 + t2) / 2 - 4} label={L.ackChip} color={GREEN} fontSize={38} h={54} w={520} glow />
         </motion.g>
         {/* the green stamp lands at t2 */}
-        <motion.g initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.3, ...EASE }} style={{ transformOrigin: "480px 505px" }}>
+        <motion.g
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 1.3, ...EASE }}
+          style={{ transformOrigin: "480px 505px" }}
+        >
           <rect x={150} y={478} width={660} height={58} rx={14} fill={`color-mix(in srgb, ${GREEN} 14%, var(--card))`} stroke={GREEN} strokeWidth={2.2} />
           <Check x={196} y={507} size={38} color={GREEN} />
           <Lbl x={490} y={507} size={38} weight={700} anchor="middle" fill={GREEN}>
@@ -270,7 +275,10 @@ export function MStepLease({ stepT = 0, labels: L }: { stepT?: number; labels: D
         </motion.g>
         {/* the draining bar (pure fn of stepT) */}
         <rect x={BAR.x} y={BAR.y} width={BAR.w} height={BAR.h} rx={16} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.6} />
-        <rect x={BAR.x} y={BAR.y} width={fillW} height={BAR.h} rx={16} fill={fillW > BAR.w / 2 + 2 ? GREEN : AMBER} opacity={0.85} className="dhcp-lease-fill" />
+        <rect
+          x={BAR.x} y={BAR.y} width={fillW} height={BAR.h} rx={16}
+          fill={fillW > BAR.w / 2 + 2 ? GREEN : AMBER} opacity={0.85} className="dhcp-lease-fill"
+        />
         <line x1={t1x} y1={BAR.y - 12} x2={t1x} y2={BAR.y + BAR.h + 12} stroke={AMBER} strokeWidth={2.2} strokeDasharray="5 5" />
         <Lbl x={t1x} y={290} size={38} anchor="middle" fill={AMBER}>
           {L.t1Mark}
@@ -283,10 +291,10 @@ export function MStepLease({ stepT = 0, labels: L }: { stepT?: number; labels: D
         </Lbl>
         {/* the quiet renewal at T1: device → server */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.4 }}>
-          <Device x={140} y={472} kind="phone" color={ACC} scale={1.3} />
-          <Device x={820} y={472} kind="server" color={GREEN} scale={1.3} />
-          <Wire d="M 186 472 L 774 472" color={VIOLET} width={2.2} dash="6 6" />
-          <Chip x={480} y={440} label={L.renewAsk} color={VIOLET} fontSize={38} h={54} w={520} />
+          <Device x={140} y={482} kind="phone" color={ACC} scale={1.3} />
+          <Device x={820} y={482} kind="server" color={GREEN} scale={1.3} />
+          <Wire d="M 186 482 L 774 482" color={VIOLET} width={2.2} dash="6 6" />
+          <Chip x={480} y={442} label={L.renewAsk} color={VIOLET} fontSize={38} h={54} w={520} />
         </motion.g>
       </MStage>
       <MPanel>

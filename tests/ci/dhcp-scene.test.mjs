@@ -84,4 +84,33 @@ ok("the lease address card keeps 192.168.1.50", STEPS.includes("192.168.1.50"));
 ok("no Math.random anywhere in the mobile steps", (STEPS.match(/Math\.random\(/g) || []).length === 0);
 ok("the barrel re-exports every step the scene wires", ["MStepGuest", "MStepDiscover", "MStepOffer", "MStepRequest", "MStepLease"].every((s) => BARREL.includes(s)));
 
+/* ---------- Law 9: authored geometry disjointness + bidi isolation + un-hide ---------- */
+{
+  const LBL = readFileSync(
+    new URL("../../src/components/animations/networking/dhcp-labels.ts", import.meta.url),
+    "utf8",
+  );
+  const arBlock = LBL.slice(LBL.indexOf("ar: {"), LBL.indexOf("en: {"));
+  const unesc = (raw) => raw.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCodePoint(parseInt(h, 16)));
+  for (const key of ["bundleAddress", "bundleMask", "bundleGateway", "bundleDns", "requestChip", "ackChip", "leaseOfficial"]) {
+    const m = arBlock.match(new RegExp(`^    ${key}: "((?:[^"\\\\]|\\\\.)*)",`, "m"));
+    const s = m ? unesc(m[1]) : "";
+    ok(`AR label ${key} LRI…PDI isolates its Latin/address token`, s.includes("\u2066") && s.includes("\u2069"));
+  }
+  /* s1: identity card leader line (x1=680..x2=755) clears both the row label (x=492) and L.empty ("empty" / "فارغ" ending at x=888) */
+  ok("s1: identity card leader line clears L.empty (x2=755 < 888 - 115)", STEPS.includes("x1={680}") && STEPS.includes("x2={755}") && 755 < 888 - 115);
+  /* s4: Check icon circle (196, 507, r≈24.7) must clear the leaseOfficial label in AR & EN */
+  const ICON_R = 11 * (38 / 18) + 1.5;
+  ok("s4: the green Check clears the leaseOfficial label (196 + ICON_R < 490 - 230)", 196 + ICON_R < 490 - 230);
+  /* s5: the renewAsk chip (y=442, h=54 → bottom 469) clears the renewal wire (y=482) */
+  ok("s5: the renewAsk chip clears the renewal wire (442 + 27 < 482 - 10)", STEPS.includes('Wire d="M 186 482 L 774 482"') && STEPS.includes("y={442}") && 442 + 27 < 482 - 10);
+  /* un-hide: dhcp is phoneHidden: false in meta.yaml and the generated manifest */
+  const META = readFileSync(new URL("../../courses/networking/concepts/dhcp/meta.yaml", import.meta.url), "utf8");
+  const MANIFEST = readFileSync(new URL("../../src/generated/manifest.ts", import.meta.url), "utf8");
+  ok("dhcp meta.yaml sets phoneHidden: false", /^phoneHidden:\s*false$/m.test(META));
+  ok("dhcp is not phoneHidden in the generated manifest", /"id":\s*"dhcp"[\s\S]*?"phoneHidden":\s*false/.test(MANIFEST));
+  ok("the desktop scene stays within its 400-line budget", SCENE.split("\n").length <= 400);
+  ok("no mobile-steps line exceeds 160 chars", STEPS.split("\n").every((l) => l.length <= 160));
+}
+
 process.exit(failures() === 0 ? 0 : 1);

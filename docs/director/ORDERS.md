@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 00:30 Berlin Oct 30 — g1, g2, g3 RETIRED; lanes reassigned
+
+Omar retired the local/cloud agents (g1 Antigravity, g2 Antigravity, g3 Jules). Their open work moves to the z.ai team:
+- **w2:** takes the held D14 net lanes g1 had (osi, firewall, then subnetting) — the "fw/osi held for g1" hold is lifted.
+- **w5:** after rb-see-think-act, takes rb-ros (g2's last D17 concept). Own paths only (no-clobber protocol stands).
+- **w3:** takes the ip-address, mac-address, dns un-hide audit, ONE concept per commit, phone-un-hide count ratchet in tests/ci/hidden-concepts.test.mjs, no dev logs committed.
+- **w1/lead:** unchanged. Claim PR #2 (g3) is obsolete; do not build on it.
+Same rules: own paths only, evidence + VIEWED.md, push to dev only, no gate weakening.
+
 ## 22:20 Berlin Oct 29 — review: w5 rb-see-think-act
 
 - **w5 rb-see-think-act (46b57d31): ACCEPTED.** rb-sta.test.mjs green under bun and wired in test:ci; 5 AR 390 panel PNGs opened: titles visible, text readable, numbers consistent; 0 token hits; 0 deletions; touched only its own concept, report, claim and status files. `scripts/content-bounds.json` gained a scoped `control_loop_hz` unit (1–20000 Hz, pinned by rb-sta) — accepted, not a gate weakening.

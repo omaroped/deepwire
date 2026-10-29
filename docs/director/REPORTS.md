@@ -13,6 +13,11 @@
 
 ## Entries
 
+### D17-rb-pid (g2) — ORDERS 18:32 Oct 29
+Rewrote rb-pid steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 sentences, exact stage numbers (dt 0.05 s, setpoint 1.0 m, 20 Hz loop, initial error 1.0 m, u = P + I + D with P=2.0 and D=-0.99, P-only stalls at 0.67 m with 33% droop, PI overshoots 24% settling in 15.25 s, PID eliminates overshoot to 0% and halves settling to 7.3 s within ±2% tolerance band), خطأ شائع on s2+s3+s4, في الواقع on all 5 steps (STM32/Arduino, ROS 2 Nav2 /odom, ros2_control, Ziegler-Nichols, PX4/ArduPilot), سؤال سريع on s5 (3 choices, answer a); EN mirrored.
+Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-pid.test.mjs GREEN (142 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).
+Evidence: docs/evidence/D/D17/rb-pid/ (20 full-viewport PNGs + 20 crops via d17-shots L21 standard, VIEWED.md). D17 round 2 COMPLETE (rb-sensors, rb-actuators, rb-pid).
+
 ### D14-net dhcp + http-https phone scenes (g1) — ORDERS 17:55 Oct 29
 Audited, fixed defects in, re-shot evidence + zoom crops for, and un-hid both networking phone scenes at 390 and 360 px in AR and EN:
 1) `dhcp` (commit 8c8ef840, ACCEPTED at 18:25): fixed s1 leader line touching `empty` (`x1=680..755`), s5 renewal chip touching wire (`y=442` vs wire `y=482`), and LRI…PDI bidi isolation on 7 AR mixed labels; `tests/ci/dhcp-scene.test.mjs` 66 ✓; 10 full 390×844 PNGs + 10 zoom crops (`min390=13.38px`, `min360=12.19px`) + `VIEWED.md` in `docs/evidence/D/D14/net/dhcp/`; `phoneHidden: false` (`12→11`).

@@ -53,7 +53,7 @@ export const PACKETS_SCENE_LABELS: Record<"ar" | "en", PacketsLabels> = {
     lostPacket: "حزمة ضائعة",
     timeoutWait: "… مهلة … لا حزمة #3",
     retransmitAsk: "طلب إعادة إرسال #3",
-    replacement: "حزمة بديلة",
+    replacement: "حزمة بديلة · طريق جديد",
     completeHint: "حين تصل البديلة تكتمل الصورة بلا فراغ",
   },
   en: {
@@ -79,7 +79,7 @@ export const PACKETS_SCENE_LABELS: Record<"ar" | "en", PacketsLabels> = {
     lostPacket: "lost packet",
     timeoutWait: "… timeout … no packet #3",
     retransmitAsk: "retransmit request #3",
-    replacement: "replacement packet",
+    replacement: "replacement · fresh route",
     completeHint: "when the replacement lands, the picture completes",
   },
 };

@@ -6,9 +6,7 @@ ecdf659abab5ec69d8311bc4d3d41b2f  w2-vpn-m-ar-s3-390.png
 a0dba3c466d9da8ec779a94a79d4d6b0  w2-vpn-m-en-s2-390.png
 c9b17947779bf847cee56e439f8f365b  w2-vpn-m-en-s3-390.png
 eded658f97191e7d823eac3d9d7f6dba  w2-vpn-m-en-s5-390.png
-9b578535e186ee2fc9627ef2845080d4  w2-vpn-m-ar-s4-390.png
-8b66d29867a84f292f84b390383ed724  w2-vpn-m-ar-s4-zoom-unwrap-card.png
-1717a27b58908a3cbf0a288eb41c1cc4  w2-vpn-m-ar-s4-zoom-reply-pill.png
-84f8f3e565954550ff744db74b35e192  w2-vpn-m-en-s4-390.png
+9b6d5f1ae42e9b95e59fbef753ef7303  w2-vpn-m-en-s4-390.png
 5d16c277cf8a72a19c27d10ba05eee51  w2-vpn-m-en-s4-zoom-unwrap-card.png
-a0df3e56f3f9cdaad44a7cc78c010241  w2-vpn-m-en-s4-zoom-reply-pill.png
+9e8ab883ed556118e97d3e38d2706973  w2-vpn-m-ar-s4-390.png
+8b66d29867a84f292f84b390383ed724  w2-vpn-m-ar-s4-zoom-unwrap-card.png

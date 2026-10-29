@@ -1,10 +1,14 @@
 /* D17 evidence — the teaching-text pass: per step, capture the TEXT
    PANEL (the sticky narration the learner reads), AR + EN, at 390×844
    and 1440×900. Same pinned-step flow as d13-shots (deep-linked
-   ?step=N, player paused, 6.5 s settle, terms accepted once). The
-   390 shot scrolls the narration panel into view (panel under the
-   scene); the 1440 shot frames the stage+panel grid from the top.
-   Full viewport, never an element crop (Director 09:37 law). */
+   ?step=N, player paused, 6.5 s settle, terms accepted once).
+   Framing (ORDERS 16:44 L21 fix): the 390 shot anchors the narration
+   CARD (title + text) below the sticky header — anchoring the bare
+   <p> left the card title clipped under the header. The 1440 shot
+   frames the stage+panel grid from the top (accepted rb-ik framing).
+   Full viewport, never an element crop (Director 09:37 law) — the
+   extra crops/ PNGs are ZOOM PROOFS of the tightest text (15:07 #3),
+   captured as exact clips of the narration card. */
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
@@ -14,7 +18,35 @@ const CONCEPT = process.env.DW_CONCEPT ?? "rb-ik";
 const TAG = process.env.DW_TAG ?? "after";
 const STEPS = process.env.DW_STEPS ? process.env.DW_STEPS.split(",").map(Number) : [1, 2, 3, 4, 5];
 const OUT = resolve(`docs/evidence/D/D17/${CONCEPT}`);
-mkdirSync(OUT, { recursive: true });
+const CROPS = resolve(OUT, "crops");
+mkdirSync(CROPS, { recursive: true });
+
+/** the narration card box (viewport coords) + its longest text-[15px]
+ *  <p>; the card is the <p>'s parent in NarrationPanel — title h2 and
+ *  narration <p> share it. Returns null when the panel is absent. */
+async function cardBox(page) {
+  return page.evaluate(() => {
+    let best = null, bestLen = 0;
+    for (const p of document.querySelectorAll("p")) {
+      const c = p.className ?? "";
+      if (typeof c === "string" && c.includes("text-[15px]") && (p.textContent ?? "").length > bestLen) {
+        bestLen = (p.textContent ?? "").length; best = p;
+      }
+    }
+    if (!best) return null;
+    const card = best.parentElement;
+    if (!card) return null;
+    const r = card.getBoundingClientRect();
+    const x = Math.max(0, Math.min(r.left, innerWidth - 40));
+    const y = Math.max(0, Math.min(r.top, innerHeight - 40));
+    return {
+      x, y,
+      width: Math.min(r.right, innerWidth) - x,
+      height: Math.min(r.bottom, innerHeight) - y,
+      title: card.querySelector("h2")?.textContent ?? "",
+    };
+  }).catch(() => null);
+}
 
 async function shoot(browser, { lang, vw, vh, step }, attempt = 1) {
   const page = await browser.newPage({ viewport: { width: vw, height: vh } });
@@ -27,26 +59,32 @@ async function shoot(browser, { lang, vw, vh, step }, attempt = 1) {
       await page.waitForTimeout(300);
     }
     await page.waitForTimeout(6500); // pinned-step settle (L23 flow)
-    const dlg = page.locator('[role="dialog"]').first();
     if (vw <= 480) {
-      /* phone: bring the narration <p> into view — it sits under the
-         player; scrollMarginTop keeps it clear of the fixed header */
-      await dlg.locator("p.text-\\[15px\\]").first()
-        .evaluateAll((ps) => {
-          let best = null, bestLen = 0;
-          for (const p of ps) { if ((p.textContent ?? "").length > bestLen) { bestLen = (p.textContent ?? "").length; best = p; } }
-          if (best) { best.style.scrollMarginTop = "88px"; best.scrollIntoView({ block: "start", behavior: "instant" }); return true; }
-          return false;
-        })
-        .catch(() => false);
-    } else {
-      /* desktop: stage + side panel share the first viewport; anchor
-         the dialog top so both are fully painted */
-      await dlg.evaluate((d) => { d.style.scrollMarginTop = "88px"; d.scrollIntoView({ block: "start", behavior: "instant" }); }).catch(() => false);
+      /* phone: anchor the narration CARD (title + text) just below the
+         sticky header — L21: anchoring the bare <p> clipped the title */
+      await page.evaluate(() => {
+        let best = null, bestLen = 0;
+        for (const p of document.querySelectorAll("p")) {
+          const c = p.className ?? "";
+          if (typeof c === "string" && c.includes("text-[15px]") && (p.textContent ?? "").length > bestLen) {
+            bestLen = (p.textContent ?? "").length; best = p;
+          }
+        }
+        const card = best?.parentElement;
+        if (card) { card.style.scrollMarginTop = "92px"; card.scrollIntoView({ block: "start", behavior: "instant" }); }
+      }).catch(() => false);
     }
     await page.waitForTimeout(400);
     await page.screenshot({ path: resolve(OUT, `${CONCEPT}-s${step}-${lang}-${vw}-panel-${TAG}.png`), timeout: 30000 });
-    console.log(`s${step} ${lang} ${vw} ok`);
+    const box = await cardBox(page);
+    if (box && box.height > 60) {
+      await page.screenshot({
+        path: resolve(CROPS, `${CONCEPT}-s${step}-${lang}-${vw}-narration-crop.png`),
+        clip: { x: box.x, y: box.y, width: box.width, height: box.height },
+        timeout: 30000,
+      });
+    }
+    console.log(`s${step} ${lang} ${vw} ok${box ? ` (card "${(box.title ?? "").slice(0, 24)}")` : ""}`);
   } catch (e) {
     if (attempt === 1) {
       console.log(`s${step} ${lang} ${vw} retry: ${String(e).slice(0, 80)}`);

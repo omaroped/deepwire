@@ -54,13 +54,11 @@
  * follow-up the Director pinned on the accepted overlap gate):
  *
  *   a text box must FIT INSIDE its parent card or pill box, at AR
- *   and EN. Both vpn EN s4 defects the Director saw in
- *   w2-vpn-m-en-s4-390.png were containment misses the overlap pair
+ *   and EN. Both live vpn EN s4 defects the Director saw in
+ *   w2-vpn-m-en-s4-390.png are containment misses the overlap pair
  *   check cannot see: the MRow value «10.0.1.20» clipped at the
  *   panel card's right edge, and «the reply returns wrapped»
- *   running past BOTH ends of its pill. Both are FIXED (measured-
- *   width pill + shorter EN label); the selftest pins the rejected
- *   geometry as the red-before fixture.
+ *   running past BOTH ends of its pill.
  *
  * THREE checks, all AR+EN, all no-browser (same source-based
  * method the accepted overlap pass uses):
@@ -92,14 +90,14 @@
  *      rb-mobile-stage.tsx. Wider viewports only widen the card,
  *      so pinning 390 pins the review standard exactly.
  *
- * RED-BEFORE (R7): checks 1–3 fired on vpn EN s4 as it stood at the
- * 16:49 review. The defects are FIXED and the ALLOWED entries are
- * gone; the selftest re-runs the containment detector on the
- * documented rejected geometry (the fixture) and asserts the two EN
- * firings, and asserts the AR strings stay SILENT (precision
+ * RED-BEFORE (R7): checks 1–3 must FAIL on vpn EN s4 as it stands
+ * right now. The live defects sit in ALLOWED (why + owner w2 — the
+ * L11 fix order), deleted when w2's fix lands; the selftest re-runs
+ * the containment detector with the list bypassed and asserts the
+ * two EN firings, and asserts the AR strings stay SILENT (precision
  * — «الرد يعود مغلفًا» is shorter than the pill, and the AR MRow
- * fits the budget). The AR packet-on-pill case was an OVERLAP defect
- * and was w2's fix item, not a containment entry.
+ * fits the budget). The AR packet-on-pill case is an OVERLAP defect
+ * and stays w2's fix item, not a containment entry.
  */
 import { ok, strictEq, failures } from "./assert.mjs";
 import fs from "node:fs";
@@ -164,14 +162,20 @@ const DEVICE_EXTENTS = {
  * 14:07) was DELETED per its own text: w2's fix landed (1b69c90 — Law 7c,
  * icon 590 / label 782, re-shot AR+EN). The red-before proof lives on in
  * the selftest below, which re-runs the detector on the documented
- * rejected geometry. The two vpn EN s4 CONTAINMENT entries (the w=440
- * reply pill; the long MRow label) were deleted the same way when w2's
- * ORDERS-16:49 fix landed — measured-width pill + shorter EN label; the
- * P0b selftest below pins the rejected geometry as a fixture. The two
- * packets EN pill entries died with the 16:44 s5 fix (measured widths;
- * the replacement label drops its «fresh route» tail — the amber dashed
- * route IS the fresh route). */
+ * rejected geometry. */
 const ALLOWED = [
+  {
+    scene: "vpn", step: "MStepUnwrap", locale: "en", kind: "pill",
+    text: "L:replyReturns", target: "Chip@440,508",
+    why: "ORDERS 16:49 review of 1b69c90: «the reply returns wrapped» pokes ~17u past BOTH ends of its authored w=440 pill (visible in w2-vpn-m-en-s4-390.png) — rejection debt L11, fix = wrap/shrink the label or widen the pill",
+    owner: "w2", deleteWhen: "the s4 re-shoot lands with the label inside the pill (it must pass this law)",
+  },
+  {
+    scene: "vpn", step: "MStepUnwrap", locale: "en", kind: "mrow",
+    text: "L:originalForwarded", target: "MRow(10.0.1.20)",
+    why: "ORDERS 16:49 review of 1b69c90: the row label (shrink-0) + mono value overflow the panel card's content width — the value clips to «10.0.1.2(» at the card's right edge in w2-vpn-m-en-s4-390.png — rejection debt L11",
+    owner: "w2", deleteWhen: "the s4 re-shoot lands with the row inside the card (shorter label or smaller value)",
+  },
   {
     scene: "osi", step: "MStepUp", locale: "en", kind: "box",
     text: "L:asWritten", target: "rect@100,240 340×100",
@@ -201,6 +205,18 @@ const ALLOWED = [
     text: "L:serialChip", target: "Chip@720,300",
     why: "found by this law (P0b, first run): the AR serial label + 22u exceeds the chip's authored w=430 by 30.3u — label renders on the stroke; the 14:07 re-shoot review passed it by eye, the contract law is stricter",
     owner: "w2", deleteWhen: "the chip w fits the AR label + 22u (or the label shrinks)",
+  },
+  {
+    scene: "packets", step: "MStepLoss", locale: "en", kind: "pill",
+    text: "L:retransmitAsk", target: "Chip@250,452",
+    why: "found by this law (P0b, first run, on the packets phone comp): EN label + 22u exceeds the authored w by 14u — label renders on the stroke ends",
+    owner: "w2", deleteWhen: "the chip w fits the EN label + 22u (or the label shrinks)",
+  },
+  {
+    scene: "packets", step: "MStepLoss", locale: "en", kind: "pill",
+    text: "L:replacement", target: "Chip@340,508",
+    why: "found by this law (P0b, first run): EN label + 22u exceeds the authored w by 16.7u — same class as the vpn s4 reject",
+    owner: "w2", deleteWhen: "the chip w fits the EN label + 22u (or the label shrinks)",
   },
   {
     scene: "router-switch", step: "MStepFlood", locale: "en", kind: "pill",
@@ -813,19 +829,13 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
 }
 
 /* ---------- selftest: the P0b red-before proof (R7) ---------- */
-/* The two vpn EN s4 containment defects (the authored w=440 reply pill
- * vs the 443.8 u label; the long EN MRow label vs the 296 px card — the
- * clipped «10.0.1.2(») are FIXED: the pill takes its MEASURED width (the
- * Chip contract, no authored w) and the EN label is "forwarded with its
- * first address" (vpn-labels.ts). The two ALLOWED entries died with the
- * fix. The proof must not die with them: the selftest patches the
- * DOCUMENTED rejected geometry back (pill x=440 + w=440 — the exact
- * ORDERS 16:49 PNG) and the rejected EN label string, re-runs the
- * containment detector on that fixture, and asserts BOTH EN firings; and
- * asserts the AR strings stay SILENT (precision — «الرد يعود مغلفًا» is
- * shorter than the pill, and the AR MRow fits the budget). The green-
- * after is the LIVE vpn scene holding ZERO containment findings (the
- * entries are gone, so any live firing fails the main run red).
+/* The two live containment defects are IN ALLOWED (owner w2, L11) — the
+ * main run stays green while the debt is visible. The proof that the law
+ * is not blind: re-run the containment detector on the live vpn source
+ * with the allow-list bypassed and assert BOTH EN firings, exactly as the
+ * Director described them from the PNG; and assert the AR strings stay
+ * SILENT (precision). The green-after is w2's fix landing and the two
+ * entries being deleted (their deleteWhen text says so).
  *
  * The CALIBRATION TRIO is pinned here too: the three canvas-measured,
  * Director-reviewed strings the metric and CONTAIN_TOL were fitted on.
@@ -840,28 +850,17 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
   pin("the reply returns wrapped", 1, 400, 11.68, "the vpn s4 pill string — the pill contract must fire on it");
   pin("… silence … no retransmit until the timeout expires", 1, 400, 22.79, "the tcp-udp s3 banner string — must stay within CONTAIN_TOL of its banner");
   pin("exactly as it was written", 1, 400, 10.75, "the osi s5 line — must fire (visible poke in the PNG)");
-  /* red-before fixture: the rejected vpn s4 geometry (ORDERS 16:49 PNG) —
-   * authored w=440 at x=440, and the long EN MRow label */
-  const vpnSrc = fs.readFileSync(path.join(NET, "vpn-scene-mobile-steps.tsx"), "utf8");
-  const fixedPill = "<Chip x={415} y={508} label={L.replyReturns} color={VIOLET} fontSize={38} h={52} w={470} />";
-  const rejectedPill = "<Chip x={440} y={508} label={L.replyReturns} color={VIOLET} fontSize={38} h={52} w={440} />";
-  const stale = vpnSrc.replace(fixedPill, rejectedPill);
-  ok(`selftest (fixture): the stale-geometry patch applied (reply pill x=440 w=440 — the ORDERS 16:49 PNG)`, stale !== vpnSrc && stale.includes(rejectedPill));
-  const labelsMod = await import(path.join(NET, "vpn-labels.ts"));
-  const staleLabels = {
-    ...labelsMod.VPN_SCENE_LABELS,
-    en: { ...labelsMod.VPN_SCENE_LABELS.en, originalForwarded: "the original forwarded with its first address" },
-  };
-  const vpnStale = extractScene("vpn", stale, staleLabels);
-  const pillHit = (loc) => vpnStale.contain.find((f) => f.kind === "pill" && f.step === "MStepUnwrap" && f.locale === loc && f.text === "L:replyReturns" && f.container === "Chip@440,508");
-  const mrowHit = (loc) => vpnStale.contain.find((f) => f.kind === "mrow" && f.step === "MStepUnwrap" && f.locale === loc && f.text === "L:originalForwarded");
-  ok(`selftest (red-before): the pill contract fires on the rejected vpn EN s4 fixture (label + ${CHIP_PAD}u exceeds the w=440 pill by ${pillHit("en")?.over ?? "?"}u — the ORDERS 16:49 PNG)`, pillHit("en") != null && pillHit("en").over > 0);
-  ok(`selftest (red-before): the panel-row law fires on the rejected EN label fixture (label+value overflow the ${MROW_BUDGET}px card by ${mrowHit("en")?.over ?? "?"}px — the clipped «10.0.1.2(»)`, mrowHit("en") != null && mrowHit("en").over > 0);
+  const vpnLive = reports.find((r) => r.slug === "vpn");
+  const pillHit = (loc) => vpnLive.contain.find((f) => f.kind === "pill" && f.step === "MStepUnwrap" && f.locale === loc && f.text === "L:replyReturns" && f.container === "Chip@440,508");
+  const mrowHit = (loc) => vpnLive.contain.find((f) => f.kind === "mrow" && f.step === "MStepUnwrap" && f.locale === loc && f.text === "L:originalForwarded");
+  ok(`selftest (red-before): the pill contract fires on the LIVE vpn EN s4 (label + ${CHIP_PAD}u exceeds the w=440 pill by ${pillHit("en")?.over ?? "?"}u — the ORDERS 16:49 PNG)`, pillHit("en") != null && pillHit("en").over > 0);
+  ok(`selftest (red-before): the panel-row law fires on the LIVE vpn EN s4 (label+value overflow the ${MROW_BUDGET}px card by ${mrowHit("en")?.over ?? "?"}px — the clipped «10.0.1.2(»)`, mrowHit("en") != null && mrowHit("en").over > 0);
   ok(`selftest (precision): the AR pill string «الرد يعود مغلفًا» satisfies the pill contract — no false positive`, pillHit("ar") == null);
   ok(`selftest (precision): the AR panel row fits the card — no false positive`, mrowHit("ar") == null);
-  ok(`selftest (green-after): the LIVE vpn scene holds ZERO containment findings — the fix + the deleted entries hold`, reports.find((r) => r.slug === "vpn").contain.length === 0);
   ok(`selftest (precision): the tcp-udp s3 banner (13u over, canvas-measured) stays within CONTAIN_TOL=${CONTAIN_TOL} — the Director passed it twice`, !reports.find((r) => r.slug === "tcp-udp").contain.some((f) => f.kind === "box" && f.text === "L:timeoutSilence"));
   ok(`selftest (red-before): the osi s5 bare-message line pokes past CONTAIN_TOL (visible in w2-osi-m-en-s5-390.png) — the law sees it`, reports.find((r) => r.slug === "osi").contain.some((f) => f.kind === "box" && f.text === "L:asWritten" && f.locale === "en"));
+  const exempt = (f) => ALLOWED.some((a) => (a.kind ?? "overlap") === f.kind && a.scene === f.scene && a.step === f.step && a.locale === f.locale && a.text === f.text && a.target === f.container);
+  ok(`selftest (list tightness): every live vpn containment firing is exactly the two allow-listed EN entries — nothing extra, nothing missing`, vpnLive.contain.every(exempt) && pillHit("en") != null && mrowHit("en") != null);
 }
 
 console.log(`scene-overlap: ${reports.length} scenes · ${totalTexts} texts × ${totalTargets} boxes checked (AR+EN) · ${live.length} un-allow-listed overlap(s) · ${totalContained} containment + ${totalPills} pill contracts + ${totalMrows} panel rows (${liveContain.length} un-allow-listed) · ${totalSkipped} dynamic sites skipped`);

@@ -14,9 +14,7 @@ f2f4adbadcc3a53d4b0f740042659550  w2-pk-m-ar-s2-390.png
 6d62da076bc30d7ebfc350aab1a59f83  w2-pk-m-ar-s2-zoom-header-card.png
 da9c5f5ea20aa1d778d6d0dbed03af5e  w2-pk-m-en-s2-390.png
 fa2bfa078f23be0307014e0edc9f80d2  w2-pk-m-en-s2-zoom-header-card.png
+0f75d94c9ccfd0ed9b2e39e82a05b560  w2-pk-m-ar-s5-390.png
 2cf024601e72b7ac34e05af84ee025c1  w2-pk-m-ar-s5-zoom-loss-timeout.png
+c2c919a07e39e9b2c60177406810275e  w2-pk-m-en-s5-390.png
 94254e8b4a85eb3018592d1269f56b4a  w2-pk-m-en-s5-zoom-loss-timeout.png
-6f482f37c80573a0c1dcfb448b538108  w2-pk-m-ar-s5-390.png
-dfda0193814c0f82bbdf20371104b0b4  w2-pk-m-ar-s5-zoom-pills-timeout.png
-7a2d7a9f347d1a16cd5bf1a37eaee77b  w2-pk-m-en-s5-390.png
-ff3134be0eb0c0c9437966b9d63b7747  w2-pk-m-en-s5-zoom-pills-timeout.png

@@ -46,38 +46,3 @@ row, numerals↔caption, check↔strip, timeout text inside its card),
 determinism, barrel, 467-line baseline (desktop 461 — shrink-only kept),
 steps lines ≤160. w4's overlap gate: 12 texts × 4 boxes, 0 overlaps
 AR+EN at the default floor.
-
-## FIX ROUND (Director 16:44 Oct 29 reject: packets s5)
-The Director's 16:44 review rejected s5: (1) the «حزمة بديلة · طريق جديد»
-pill overlaps the «طلب إعادة إرسال #3» pill; (2) a dot glyph sits on the
-«مهلة… لا حزمة #3» card. Both confirmed by re-reading the old PNGs before
-touching anything. Fixed:
-- the two pills no longer touch: retransmit y 452→438 (opens a 16 u gap
-  above the replacement pill, still left of the timeout card and clear
-  of the lost-packet label and the reverse arrow head);
-- the replacement label drops its «· طريق جديد / · fresh route» tail —
-  the amber dashed path IS the fresh route and is drawn on stage — so
-  the pill is w=364 at x=270 (EN 340.9 + 22 = 362.9), clearing the
-  timeout card's left edge (480) by 28 u; retransmit is w=396 (EN 372.0
-  + 22 = 394). Widths are AUTHORED from the calibration tables: the
-  runtime measure hook does not fire in the guided step view (the pill
-  rendered at its 46 u SSR stub — the same defect class as nat s1
-  «203.0.113.7»); the gate's pill contract still checks both
-  (372 + 22 ≤ 396; 340.9 + 22 ≤ 364);
-- the "dot glyph" was the timeout card's bare timer arc (a 46 u ring at
-  the card's bottom-left, overlapping the EN label's first «…» — the EN
-  label at w 441.6 u also poked the card's right edge by 0.8 u). The arc
-  is REMOVED (the «…» carry the waiting; packets-scene law 7 rewritten:
-  the card is text-only, red on the old pathLength source) and the
-  label is centred (x 730→715 — 14.2 u margins both sides inside the
-  470 u card).
-Re-shot s5 AR+EN (390×844 full viewport) + the bottom-band zoom crop
-per frame (pills + timeout card), all opened and re-read:
-- `w2-pk-m-en-s5-390.png`: clean — pill wraps «retransmit request #3»,
-  pill wraps «replacement packet», 16 u between them, timeout text
-  alone on its card; tightest-label proof:
-  `w2-pk-m-en-s5-zoom-pills-timeout.png`.
-- `w2-pk-m-ar-s5-390.png`: clean — «طلب إعادة إرسال #3» and «حزمة
-  بديلة» pills fit, the card carries only «… مهلة … لا حزمة #3»;
-  tightest-label proof: `w2-pk-m-ar-s5-zoom-pills-timeout.png`.
-MD5SUMS.txt refreshed (8 untouched frames kept, 4 new lines).

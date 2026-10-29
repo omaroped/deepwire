@@ -219,24 +219,21 @@ export function MStepGateway({ labels: L }: { labels: RouterSwitchLabels }) {
         {/* the actual path: device → gateway → server */}
         <Wire d="M 165 250 C 280 254 380 254 440 252" color={CYAN} width={2.6} flow flowSpeed={2.6} glowClass="dw-glow-networking" />
         <Wire d="M 522 252 C 620 254 740 254 806 250" color={GREEN} width={2.6} flow flowSpeed={2.6} glowClass="dw-glow-green" />
-        {/* the routing table — taller card (296..468) so the title clears
-            the 192.168.1.0/24 row (the 16:44 overprint reject), and the
-            next-hop pill moves BELOW the card as its green takeaway tag
-            (it used to sit ON the card's top-right corner) */}
+        {/* the routing table */}
         <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, ...EASE }}>
-          <rect x={240} y={296} width={480} height={172} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-          <Lbl x={480} y={328} size={38} weight={700} fill="var(--ink)" anchor="middle">
+          <rect x={240} y={320} width={480} height={160} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+          <Lbl x={480} y={356} size={38} weight={700} fill="var(--ink)" anchor="middle">
             {L.routingTable}
           </Lbl>
           <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.3 }}>
-            <rect x={265} y={364} width={430} height={44} rx={8} fill="var(--panel)" />
+            <rect x={265} y={378} width={430} height={44} rx={8} fill="var(--panel)" />
             <Lbl x={480} y={386} size={38} anchor="middle" fill="var(--ink-2)">
               {L.routeRow1}
             </Lbl>
           </motion.g>
           <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.3 }}>
             <rect
-              x={265} y={414} width={430} height={44} rx={8}
+              x={265} y={428} width={430} height={44} rx={8}
               fill={`color-mix(in srgb, ${GREEN} 14%, var(--card))`} stroke={GREEN} strokeWidth={1.8}
             />
             <Lbl x={480} y={436} size={38} weight={700} anchor="middle" fill={GREEN}>
@@ -244,12 +241,7 @@ export function MStepGateway({ labels: L }: { labels: RouterSwitchLabels }) {
             </Lbl>
           </motion.g>
         </motion.g>
-        {/* the next hop — the card's takeaway tag, centered below it;
-            explicit w from the calibration tables (the AR label is
-            251.9 u + 22 u Chip padding = 273.9 ⇒ w=278; the measure
-            hook does not fire in the guided step view — the nat s1
-            defect class) */}
-        <Chip x={480} y={502} label={L.nextHop} color={GREEN} fontSize={38} h={54} w={278} />
+        <Chip x={770} y={330} label={L.nextHop} color={GREEN} fontSize={38} h={54} w={300} />
       </MStage>
       <MPanel>
         <MHint text={L.gatewayHint} />

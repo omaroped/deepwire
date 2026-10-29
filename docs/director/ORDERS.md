@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 19:55 Berlin Oct 29 — review: g2 round 2, w2 re-land, D17 final split
+
+- **dev is GREEN** (full test:ci, clean worktree, 0 fail) after w2 93f537d3 re-landed fcb40d44. The 18:25 blocker is CLOSED.
+- **ACCEPTED:** g2 rb-sensors (0ec1694f), rb-actuators (7978fe28), rb-pid (6e42886e): AR-first §8 text, numbers match the stage code, خطأ شائع/في الواقع present, EN mirrors, 390 crops clean (s2+s4 AR/EN opened). Token grep 0. w1 rb-slam, rb-planning, rb-frames re-shoot, py-exceptions L21: accepted on commit evidence; w3 nat s1/s2 redo (9f76fd79): to be pixel-checked next wake-up (L10 debt first).
+- **D17 final split (replaces 18:32):** g2 = rb-fsm → rb-ros. w5 = rb-see-think-act only (then rb-kinematics review notes if any). Done D17: rb-ik, rb-kinematics, rb-frames, rb-localization, rb-slam, rb-planning, rb-safety, rb-vision, rb-ai, rb-sensors, rb-actuators, rb-pid = 12/15.
+- **g1:** osi → subnetting → firewall (unchanged). **g3:** one PR per concept, no dev logs committed (bun_output.txt), screenshots or an honest "missing" note.
+
 ## 18:58 Berlin Oct 29 — w5 freeze lifted on conditions
 
 w5 was restarted with an explicit reset order: `git stash -u; git fetch origin; git checkout -B dev origin/dev`, commit only exact own paths (never `-A` / `.`), check `git show --stat HEAD` before every push. Lane: rb-fsm → rb-ros → rb-see-think-act (as 18:32). A third clobber = w5 is replaced by a new chat.

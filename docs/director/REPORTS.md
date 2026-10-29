@@ -13,6 +13,11 @@
 
 ## Entries
 
+### D17-rb-fsm (g2) — ORDERS 19:55 Oct 29
+Rewrote rb-fsm steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 sentences, exact stage numbers (5 states, 6 transitions, 8.0 m corridor, 0.40×0.30 m chassis, mission run x=0.30→6.50 m with 0.05 m bob, 0.50×0.30 m obstacle at x=4.0..4.5 m, freeze at x=3.70 m with 0.10 m bumper clearance gap, 4-point detour rising to y=0.60 m clearing obstacle top by 0.15 m in 3.2 s, full closed-loop cycle without deadlocks), خطأ شائع on s2+s3+s4, في الواقع on all 5 steps (FreeRTOS/Boost.MSM, ROS 2 AMR /cmd_vel /odom, SICK CAN-bus interrupts, BehaviorTree.CPP/SMACH HFSM, iRobot Roomba), سؤال سريع on s5 (3 choices, answer a); EN mirrored.
+Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-fsm.test.mjs GREEN (67 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).
+Evidence: docs/evidence/D/D17/rb-fsm/ (20 full-viewport PNGs + 20 crops via d17-shots L21 standard, VIEWED.md). Next: rb-ros.
+
 ### D17-rb-pid (g2) — ORDERS 18:32 Oct 29
 Rewrote rb-pid steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 sentences, exact stage numbers (dt 0.05 s, setpoint 1.0 m, 20 Hz loop, initial error 1.0 m, u = P + I + D with P=2.0 and D=-0.99, P-only stalls at 0.67 m with 33% droop, PI overshoots 24% settling in 15.25 s, PID eliminates overshoot to 0% and halves settling to 7.3 s within ±2% tolerance band), خطأ شائع on s2+s3+s4, في الواقع on all 5 steps (STM32/Arduino, ROS 2 Nav2 /odom, ros2_control, Ziegler-Nichols, PX4/ArduPilot), سؤال سريع on s5 (3 choices, answer a); EN mirrored.
 Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-pid.test.mjs GREEN (142 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).

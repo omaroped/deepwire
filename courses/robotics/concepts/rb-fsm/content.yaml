@@ -63,45 +63,45 @@ en:
 steps:
   ar:
     - id: moods
-      title: "خمس حالات على الخريطة"
-      narration: "أمامكم الخريطة: خامل، دورية، حاجز مرصود، تفادي، استئناف. الروبوت يشغل حالة واحدة فقط في كل لحظة — والبقية تنتظر أحداثها في صمت."
+      title: "خمس حالات صريحة على الخريطة"
+      narration: "الفكرة: تمثل آلة الحالات (FSM) نموذجًا سلوكيًا حتميًا يشغل فيه الروبوت وضعًا واحدًا مسمّى فقط في أي لحظة، وتنقله الأحداث الخارجية بينها بوضوح.\n\nمثال بالأرقام: تضم الخريطة 5 حالات منضبطة (خامل، دورية، حاجز مرصود، تفادي، استئناف) و6 انتقالات مسموحة تمتد على مسار دورية بطول 8.0 م وبارتفاع أمان 0.60 م.\n\nفي الواقع: تستخدم برمجيات الأنظمة المدمجة مثل FreeRTOS ومكتبات Boost.MSM آلات الحالات لضمان استجابة النظام دون غموض أو استهلاك معالج عشوائي."
       duration: 10
     - id: mission
-      title: "بدء المهمة"
-      narration: "يصل الأمر فيحدث أول انتقال: من «خامل» إلى «دورية». الروبوت ينطلق في مساره الافتراضي وفحص الحساسات يعمل — هذه هي حالته الطبيعية أثناء العمل."
+      title: "انتقال بدء المهمة وانطلاق الدورية"
+      narration: "الفكرة: ينقل حدث «بدء المهمة» الروبوت من وضع السكون إلى حالة الدورية النشطة ليبدأ قطع مساره المحدد وفحص حساساته بانتظام.\n\nمثال بالأرقام: يتحرك الروبوت بأبعاد هيكل 0.40 × 0.30 م على طول ممر الدورية من الإحداثي x = 0.30 م إلى 6.50 م، مع تموّج تعليق طفيف بارتفاع 0.05 م (5 سم).\n\nخطأ شائع: الاعتماد على دوال تأخير زمنية جامدة (delay) داخل حالة العمل، مما يعطل استجابة الروبوت للأحداث الطارئة وقراءات الحساسات اللحظية.\n\nفي الواقع: تُنَفَّذ حالة الدورية في روبوتات المستودعات الذكية (AMR) كعقدة ROS 2 تنشر أوامر السرعة عبر /cmd_vel وتراقب إحداثيات الموضع /odom."
       duration: 10
     - id: event
-      title: "الحدث يقلب كل شيء"
-      narration: "ثم يقع الحدث: حساس المسافة يرى حاجزًا. الحالة تتبدل فورًا إلى «حاجز مرصود» — الروبوت لا يحزن على المسار الجميل الذي كان يمضيه؛ يستجيب لما الآن فقط."
+      title: "الحدث الحساس يوقف الحركة فجأة"
+      narration: "الفكرة: عندما ترصد الحساسات جسمًا يعترض الطريق، يطلق شرط الحراسة (Guard) حدثًا لحظيًا يقلب الحالة فورًا من «دورية» إلى «حاجز مرصود».\n\nمثال بالأرقام: يرصد الحساس عائقًا مستطيلًا بطول 0.50 م (بين x = 4.0 م و4.5 م) وارتفاع 0.30 م، فيتجمد الروبوت عند x = 3.70 م تاركًا مسافة أمان أمامية قدرها 0.10 م بالضبط.\n\nخطأ شائع: الاعتقاد بأن الروبوت يحتاج لتذكر تاريخ مساره السابق؛ فآلة الحالات النقية تتخذ قرارها الحالي بناءً على الحالة النشطة والمدخل اللحظي فقط.\n\nفي الواقع: ترسل حساسات الأمان مثل SICK Safety Laser Scanners إشارة انقطاع فورية (Interrupt) عبر حوافل CAN-bus لتبديل حالة التحكم خلال أقل من 10 مللي ثانية."
       duration: 11
     - id: react
-      title: "التفادي ثم الاستئناف"
-      narration: "حالة «حاجز مرصود» تفتح مخرجًا واحدًا: أمر التفادي إلى حالة «تفادي»، حيث ينحرف الروبوت حتى يصفو الطريق، ثم حدث «الطريق صار حرًا» يحمله إلى «استئناف» يعود فيه بلطف إلى مساره."
+      title: "مناورة التفادي ثم استئناف المسار"
+      narration: "الفكرة: تفتح حالة الخطر مخرجًا مدروسًا بنقل الروبوت إلى «تفادي» لتجاوز العائق، ثم إلى «استئناف» فور خلو المسار ليعود إلى خط سيره الأصلي.\n\nمثال بالأرقام: ينعطف الروبوت عبر 4 نقاط مسار ليرتفع إلى y = 0.60 م مجتازًا العائق ذا الارتفاع 0.30 م بهامش خلوص رأسي 0.15 م خلال 3.2 ثانية، قبل العودة إلى خط y = 0.\n\nخطأ شائع: نسيان إضافة حالة وسيطة للاستئناف والعودة للمسار، مما يدفع الروبوت للدوران الدائري أو تجاوز الهدف النهائي بعد تفادي العقبة.\n\nفي الواقع: تستخدم مكتبات السلوك المتقدمة مثل BehaviorTree.CPP أو SMACH في ROS 2 آلات حالات هرمية (HFSM) للتعافي والتفادي التلقائي في البيئات الديناميكية."
       duration: 12
     - id: loop
-      title: "الخريطة تدور وتُغلق"
-      narration: "من «استئناف» يعود إلى «دورية»، ومن «دورية» يغلقه حدث «انتهاء المهمة» إلى «خامل». انظروا: لا سطر واحد يدير كل شيء — خريطة حالات صغيرة صريحة أسهل قراءةً وتصحيحًا من شرطية عملاقة."
+      title: "إغلاق دورة الحالات وانتهاء المهمة"
+      narration: "الفكرة: تتكامل خريطة الحالات في حلقة مغلقة دائمة؛ فعند وصول الروبوت لنهاية المسار، ينقله حدث «انتهاء المهمة» بسلاسة من «دورية» إلى «خامل».\n\nمثال بالأرقام: تنفذ الآلة تسلسلًا حلقيًا كاملًا من 6 انتقالات تغطي الحالات الخمس بلا أي نهاية ميتة (Deadlock)، مع عودة كاملة إلى الإحداثي المرجعي بعد إتمام 8.0 م.\n\nفي الواقع: تعتمد مكانس iRobot Roomba الذكية وروبوتات التنظيف الصناعية حلقة FSM الدائرية للعودة إلى قاعدة الشحن والخمول فور تفريغ الحاوية أو اكتمال المهمة.\n\nسؤال سريع: لماذا توقفت العربة عند x = 3.70 م أمام العائق الذي يبدأ عند x = 4.0 م؟\nأ) لأن طول نصف الهيكل 0.20 م يترك مسافة أمان للمصد الأمامي قدرها 0.10 م\nب) لأن الحساس عاجز عن قياس المسافات الأقصر من متر واحد\nج) لأن محرك الروبوت انطفأ بسبب نفاد طاقة البطارية\nالجواب: أ."
       duration: 12
   en:
     - id: moods
-      title: "Five states on the map"
-      narration: "Before you lies the map: idle, patrol, obstacle-detected, avoid, resume. The robot runs exactly one state at any instant — the rest wait silently for their events."
+      title: "Five explicit states on map"
+      narration: "The idea: A finite state machine (FSM) is a deterministic behavioral model where the robot occupies exactly one named state at any moment, with external events driving clear transitions between them.\n\nWorked example: The map defines 5 disciplined states (idle, patrol, obstacle, avoid, resume) and 6 permitted transitions across an 8.0 m patrol corridor with a 0.60 m safety clearance height.\n\nIn real life: Embedded systems software like FreeRTOS and Boost.MSM use state machines to guarantee unambiguous responsiveness without unbounded processor looping."
       duration: 10
     - id: mission
-      title: "Mission start"
-      narration: "A command arrives and the first transition fires: from «idle» to «patrol». The robot advances along its planned route with its sensors scanning — this is its normal working state."
+      title: "Mission start and patrol rollout"
+      narration: "The idea: The «mission start» event transitions the robot from resting idle into active patrol, where it advances along its planned route while continuously sampling sensors.\n\nWorked example: The robot, sized at 0.40 × 0.30 m chassis dimensions, traverses the patrol corridor from x = 0.30 m to 6.50 m with a gentle 0.05 m (5 cm) suspension bob.\n\nCommon mistake: Using blocking delay functions inside the execution state, which blinds the robot to incoming emergency events and instantaneous sensor updates.\n\nIn real life: Autonomous mobile robots (AMRs) in smart warehouses execute patrol as a ROS 2 node publishing velocity commands over /cmd_vel while tracking /odom coordinates."
       duration: 10
     - id: event
-      title: "An event flips everything"
-      narration: "Then the event lands: the distance sensor sees an obstacle. The state flips instantly to «obstacle-detected» — the robot does not mourn the fine path it was following; it responds to now, and only now."
+      title: "Sensor event stops motion instantly"
+      narration: "The idea: When sensors detect an obstruction, a guard condition fires an immediate event, flipping the active state from «patrol» to «obstacle detected» without hesitation.\n\nWorked example: The distance sensor spots a 0.50 m wide obstacle (spanning x = 4.0 m to 4.5 m) with height 0.30 m, freezing the robot at x = 3.70 m with an exact 0.10 m front bumper margin.\n\nCommon mistake: Assuming the robot needs to remember past path history; a pure state machine decides current action based solely on the active state and immediate input.\n\nIn real life: Safety sensors like SICK Safety Laser Scanners fire immediate hardware interrupts over CAN-bus to transition controller states in under 10 milliseconds."
       duration: 11
     - id: react
-      title: "Avoid, then resume"
-      narration: "«Obstacle-detected» has one exit: the avoid command into «avoid», where the robot swerves until the path clears; then the path-clear event carries it to «resume», easing back onto its route."
+      title: "Avoidance detour then route resumption"
+      narration: "The idea: Obstacle detection opens a dedicated exit to «avoid» for circumventing the blockage, transitioning to «resume» once clear to rejoin the nominal path.\n\nWorked example: The robot maneuvers through 4 detour waypoints rising to y = 0.60 m, clearing the 0.30 m obstacle by a 0.15 m top margin over 3.2 seconds before returning to y = 0.\n\nCommon mistake: Omitting a dedicated resumption state after obstacle avoidance, causing the robot to orbit aimlessly or overshoot the goal when attempting to rejoin the path.\n\nIn real life: Advanced robotics frameworks like BehaviorTree.CPP or ROS 2 SMACH use hierarchical state machines (HFSM) for structured recovery and obstacle circumvention."
       duration: 12
     - id: loop
-      title: "The map turns and closes"
-      narration: "From «resume» back to «patrol», and from «patrol» the mission-complete event closes the day into «idle». Look: no single line runs everything — a small explicit state map is far easier to read and debug than a giant nested conditional."
+      title: "Closing the loop upon completion"
+      narration: "The idea: The state map forms a continuous closed cycle; upon reaching the goal, a «mission complete» event smoothly transitions the robot from «patrol» back to «idle».\n\nWorked example: The machine executes a complete 6-transition cycle across all 5 states with zero terminal deadlocks, returning to base coordinates after covering the full 8.0 m route.\n\nIn real life: Smart vacuums like iRobot Roomba rely on closed-cycle FSM loops to navigate back to charging docks and enter idle sleep once cleaning runs finish.\n\nQuick check: Why does the rover freeze at x = 3.70 m before the obstacle starting at x = 4.0 m?\na) Because the 0.20 m half-length leaves an exact 0.10 m front bumper clearance margin\nb) Because the range sensor cannot detect objects closer than one full metre\nc) Because the drive motors shut down due to complete battery exhaustion\nAnswer: a."
       duration: 12
 loop:
   ar: "ضوء نشط يقفز بين الحالات الخمس: خامل فدورية فحاجز مرصود فتفادي فاستئناف، وأحداث مسمّاة تحمل القفزات على الأسهم حتى تُغلق الدورة"

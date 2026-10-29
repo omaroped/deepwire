@@ -18,6 +18,21 @@ Rewrote rb-safety steps per DIRECTOR §8: titles ≤6 words, الفكرة ≤2 s
 Pipeline: scripts/emit-robotics-records.ts → gen:registry; courses:validate GREEN; tests/ci/rb-safety.test.mjs GREEN (88 assertions); quiz census before/after: 218 = 218 (robotics 75 unchanged).
 Evidence: docs/evidence/D/D17/rb-safety/ (20 full-viewport PNGs + 20 crops via d17-shots L21 standard, VIEWED.md). Next: rb-vision.
 
+### D17 slice rb-frames (w1) — §8 weave, concept 3/15
+All 5 step narrations rewritten AR-first + EN mirror: الفكرة ≤2 sentences · مثال بالأرقام
+anchored to poses-module values (verified in bun: amber (2.90, 1.35) constant; camera
+(2.60, 0.99); ball (0.42, 0.21); sweep-end (0.45, −0.14)) · خطأ شائع on s2+s3+s4 ·
+في الواقع every step (ROS frames, geometry_msgs/TransformStamped, tf2 lookupTransform,
+hand–eye calibration) · سؤال سريع 3-choice + answer on s5; titles kept ≤4 words.
+rb-frames.test.mjs 279 green (E6 prose-number law: 0 drifters — it caught 2 invented
+pairs in the first draft; fixed to module-computed values). LRI…PDI isolate keeps the
+AR minus glued (bidi defect caught in the PNGs and re-shot before push). Quiz census
+before/after: 218 = 218 (bank untouched). Evidence: docs/evidence/D/D17/rb-frames/
+(20 pinned-step PNGs AR/EN × 390/1440 + 10 narration crops + 1 bidi zoom + VIEWED.md,
+all opened by w1). Honest notes in VIEWED: 390 title clip (w5's known L21), 1440 fold,
+cm-vs-m chip/narration note, E6 panStart (staged) vs stage render (raw) reconciliation
+left to the Director. gates:commit green; claim D17-w1.md carries the slice contract.
+
 ### D16-nat Wave 2 (lead, c6eb2f8 + 221f761) — ORDERS 06:27 items 1+2
 The nat-table law test is in test:ci: 89 assertions — every row's private->public
 mapping inverts through inverseFor (key/priv/pub bit-exact), public ports unique per

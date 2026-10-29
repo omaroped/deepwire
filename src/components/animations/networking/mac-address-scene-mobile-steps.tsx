@@ -213,7 +213,11 @@ export function MStepOui({ labels: L }: { labels: MacLabels }) {
           <Chip x={240} y={300} label={L.ouiChip} color={GREEN} fontSize={38} h={58} w={430} />
         </motion.g>
         <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, ...EASE }}>
-          <Chip x={720} y={300} label={L.serialChip} color={VIOLET} fontSize={38} h={58} w={430} />
+          {/* explicit w from the calibration tables (the AR label measures
+              438.3 u on the gate's metric + 22 = 460.3 ⇒ w=466; the authored
+              w=430 left it 30.3 u past the pill ends — the measure hook does
+              not fire in the guided step view, the nat s1 defect class) */}
+          <Chip x={720} y={300} label={L.serialChip} color={VIOLET} fontSize={38} h={58} w={466} />
         </motion.g>
         {/* the brace labels under the chips */}
         <Lbl x={240} y={376} size={38} weight={700} anchor="middle" fill={GREEN}>

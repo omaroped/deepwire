@@ -15,6 +15,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 
 const BASE = process.env.DW_BASE ?? "http://localhost:3210";
+const ONLY = process.env.DW_ONLY ?? ""; /* e.g. en-s2 — retakes just that frame + its zoom crop */
 const OUT = resolve("docs/evidence/D/D14/net/mac-address");
 mkdirSync(OUT, { recursive: true });
 
@@ -23,6 +24,7 @@ const hashes = [];
 const failures = [];
 for (const lang of ["ar", "en"]) {
   for (let step = 1; step <= 5; step++) {
+    if (ONLY && ONLY !== `${lang}-s${step}`) continue;
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await page.goto(`${BASE}/${lang}/networking/mac-address?step=${step}`, { waitUntil: "networkidle", timeout: 90000 });
     /* MEASUREMENT INSTRUMENT (documented) — see header. */
@@ -43,10 +45,35 @@ for (const lang of ["ar", "en"]) {
     await page.screenshot({ path: f, fullPage: true });
     hashes.push(`${createHash("md5").update(await readFile(f)).digest("hex")}  ${f.split("/").pop()}`);
     console.log(`shot ${lang} s${step}${stageOk ? "" : "  (STAGE MISSING)"}`);
+    /* the zoom crop proves the tightest label (ORDERS 15:07 item 3):
+       s2 = the OUI/NIC chips row (the serial chip is the frame's
+       tightest fit: window 420,120 540×380 covers both chips + braces) */
+    if (step === 3) { /* MStepOui — the URL step is 1-indexed over the five exports */
+      const c = { x: 420, y: 120, w: 540, h: 380, name: "oui-nic-chips" };
+      const clip = await page.evaluate(({ cx, cy, cw, ch }) => {
+        const svg = [...document.querySelectorAll("svg")].find((s) => s.getBoundingClientRect().height > 150);
+        const b = svg.getBoundingClientRect();
+        return { x: b.left + (cx / 960) * b.width, y: b.top + (cy / 540) * b.height, width: (cw / 960) * b.width, height: (ch / 540) * b.height };
+      }, { cx: c.x, cy: c.y, cw: c.w, ch: c.h });
+      const pad = 6;
+      const crop = resolve(OUT, `w2-mac-m-${lang}-s3-zoom-${c.name}.png`);
+      await page.screenshot({
+        path: crop,
+        clip: { x: clip.x - pad, y: clip.y - pad, width: clip.width + 2 * pad, height: clip.height + 2 * pad },
+      });
+      hashes.push(`${createHash("md5").update(await readFile(crop)).digest("hex")}  ${crop.split("/").pop()}`);
+      console.log(`shot ${lang} s3 zoom ${c.name}`);
+    }
     await page.close();
   }
 }
-writeFileSync(resolve(OUT, "MD5SUMS.txt"), hashes.join("\n") + "\n");
+/* merge: keep the untouched frames' sums, replace only the retaken ones */
+const sumsPath = resolve(OUT, "MD5SUMS.txt");
+let oldLines = [];
+try { oldLines = (await (await import("node:fs/promises")).readFile(sumsPath, "utf8")).split("\n").filter((l) => l.trim()); } catch {}
+const retaken = new Set(hashes.map((h) => h.split("  ")[1]));
+const merged = [...oldLines.filter((l) => !retaken.has(l.split("  ").slice(1).join("  "))), ...hashes];
+writeFileSync(sumsPath, merged.join("\n") + "\n");
 await browser.close();
 if (failures.length) { console.error(failures.join("\n")); process.exit(1); }
 console.log("done");

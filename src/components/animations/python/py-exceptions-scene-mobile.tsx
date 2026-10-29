@@ -99,9 +99,18 @@ function MNet({ x, w, draw, s }: { x: number; w: number; draw: number; s: number
       <g transform={`translate(0 ${q2(y * (1 - s))}) scale(1 ${q2(s)})`}>
         <line x1={x} y1={y} x2={x + w} y2={y} stroke={GREEN} strokeWidth={2.6} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={q2(1 - clamp01(d * 1.6))} />
         <path d={`M ${x} ${y} Q ${cx} ${y + 36} ${x + w} ${y}`} fill="none" stroke={GREEN} strokeWidth={2.6} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={q2(1 - d)} />
-        {[0.2, 0.4, 0.6, 0.8].map((f) => (
-          <line key={f} x1={q2(x + w * f)} y1={y} x2={q2(x + w * f)} y2={q2(y + 72 * f * (1 - f))} stroke={GREEN} strokeWidth={1.4} opacity={0.55 * clamp01(d * 1.4 - 0.4)} />
-        ))}
+        {/* the woven mesh: six verticals riding the sag curve + two
+            horizontal weaves at the sag's third-points — the net must
+            READ as a net, not two posts and a rope (ORDERS 16:44 L21) */}
+        {[1, 2, 3, 4, 5, 6].map((k) => {
+          const f = k / 7;
+          return <line key={k} x1={q2(x + w * f)} y1={y} x2={q2(x + w * f)} y2={q2(y + 72 * f * (1 - f))} stroke={GREEN} strokeWidth={1.6} opacity={0.78 * clamp01(d * 1.4 - 0.3)} />;
+        })}
+        {[1 / 3, 2 / 3].map((t) => {
+          const yy = q2(y + 72 * t * (1 - t));
+          const half = q2(w * (0.5 - Math.abs(t - 0.5)) * 0.98);
+          return <line key={t} x1={q2(cx - half)} y1={yy} x2={q2(cx + half)} y2={yy} stroke={GREEN} strokeWidth={1.6} opacity={0.6 * clamp01(d * 1.4 - 0.3)} />;
+        })}
       </g>
     </g>
   );

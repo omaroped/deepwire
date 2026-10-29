@@ -14,6 +14,11 @@ const CONCEPT = process.env.DW_CONCEPT ?? "py-variables";
 const STEPS = process.env.DW_STEPS
   ? process.env.DW_STEPS.split(",").map(Number)
   : [1, 2, 3, 4, 5];
+/* DW_BEAT_MS: when set, the pinned load pauses the player at u=0 —
+   the run clicks Play (the transport toggle, EN "Play" / AR "تشغيل")
+   and captures BEAT_MS later, so the PNG shows the step's BEAT
+   (the 12:07 standard: u ≈ 0.6 → 7200 ms on a 12 s step). */
+const BEAT_MS = process.env.DW_BEAT_MS ? Number(process.env.DW_BEAT_MS) : 0;
 const OUT = resolve("docs/evidence/D/D14/py-phone");
 mkdirSync(OUT, { recursive: true });
 
@@ -29,7 +34,13 @@ async function shoot(browser, { lang, step }, attempt = 1) {
     }
     /* the phone scene settles by ~5.6 s (framer delays); 6.5 s gives the
        complete composition with the tour never started (the L23 law) */
-    await page.waitForTimeout(TAG === "before" ? 1500 : 6500);
+    if (BEAT_MS > 0) {
+      const playBtn = page.getByRole("button", { name: /play|\u062a\u0634\u063a\u064a\u0644/i }).first();
+      if (await playBtn.isVisible().catch(() => false)) await playBtn.click();
+      await page.waitForTimeout(BEAT_MS);
+    } else {
+      await page.waitForTimeout(TAG === "before" ? 1500 : 6500);
+    }
     /* frame the step: scroll the LARGEST svg (the 390×680 phone stage)
        to the scroller top under the fixed overlay header */
     await page

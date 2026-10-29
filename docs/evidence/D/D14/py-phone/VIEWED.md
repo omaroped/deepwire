@@ -209,8 +209,8 @@ clip 0 · overlap 0 · occlusion 0 · chrome 0 · textsize 0 · bidi 0 · stagec
 ## py-exceptions (D14-py phone scene, w1, 2026-10-26) — 10 PNGs opened
 - s1 ar (py-exceptions-s1-ar-390-after.png): the uncaught error — timeline start→load→int("") X→save()→done, «لا شبكة», Traceback card (ValueError invalid literal) + توقف كل شيء pill; clean.
 - s1 en (py-exceptions-s1-en-390-after.png): same, no net / everything halted; clean.
-- s2 ar (py-exceptions-s2-ar-390-after.png): the try/except net — try/except ValueError: n = 0 band (Q3.5), the two net posts, الشبكة · except card — the card's recovered rows (n = 0 / ✓ / يكمل البرنامج) ride the SAME win(u, 0.75, 0.12) window as the desktop's recovered box, so at the pinned rest state the card shows the title only (desktop-tracked convention, noted honestly).
-- s2 en (py-exceptions-s2-en-390-after.png): same, the net · except; clean.
+- s2 ar (py-exceptions-s2-ar-390-after.png): RE-SHOT AT THE BEAT (ORDERS 16:44 L21 fix, 2026-10-29): the pinned load pauses at u=0, so the run clicks Play and captures at 7.2 s (0.6 × the 12 s step clock, the dd85f569 beat standard). The frame now shows the BEAT: the error ball caught in the net's dip, «أُنقِذ» label, the except row flashed green. The net itself was enriched in the same pass (source change): six verticals riding the sag + two horizontal weaves at 1.6 u / 0.78 opacity — the mesh now READS as a net instead of "just two posts". Laws green (py-exceptions-loop + scene-phone; caption/loop relations untouched).
+- s2 en (py-exceptions-s2-en-390-after.png): same beat re-shoot — "caught" + the ball in the woven net + the flashed except row; clean.
 - s3 ar (py-exceptions-s3-ar-390-after.png): the specific type — four typed except rows with named chips + sources (int("")/user["x"]/lst[99]/open("x")), ValueError row hot with ✓, النوع المحدد pill, catch card; clean.
 - s3 en (py-exceptions-s3-en-390-after.png): same pairings; clean.
 - s4 ar (py-exceptions-s4-ar-390-after.png): else/finally — try box (n = int(input()) + الشفرة الخطرة), success/error lanes, finally band يُنفَّذ دائمًا, the four-row legend card (string-children rtl rows, no bidi); clean.

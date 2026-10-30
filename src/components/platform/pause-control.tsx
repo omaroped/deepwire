@@ -140,7 +140,7 @@ export function PauseButton({ className }: { className?: string }) {
       aria-label={paused ? d.common.resume : d.common.pause}
       className={
         className ??
-        "grid h-10 w-10 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+        "grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
       }
     >
       {paused ? <Play className="h-[18px] w-[18px]" aria-hidden="true" /> : <Pause className="h-[18px] w-[18px]" aria-hidden="true" />}

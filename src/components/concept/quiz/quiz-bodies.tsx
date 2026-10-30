@@ -109,7 +109,7 @@ function OrderingBody({
               onClick={() => move(pos, -1)}
               aria-label={dict.quiz.moveUp}
               disabled={pos === 0}
-              className="grid h-8 w-8 place-items-center rounded-lg border border-[var(--hairline)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)] disabled:opacity-30"
+              className="grid h-11 w-11 place-items-center rounded-lg border border-[var(--hairline)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)] disabled:opacity-30"
             >
               ↑
             </button>
@@ -117,7 +117,7 @@ function OrderingBody({
               onClick={() => move(pos, 1)}
               aria-label={dict.quiz.moveDown}
               disabled={pos === order.length - 1}
-              className="grid h-8 w-8 place-items-center rounded-lg border border-[var(--hairline)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)] disabled:opacity-30"
+              className="grid h-11 w-11 place-items-center rounded-lg border border-[var(--hairline)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)] disabled:opacity-30"
             >
               ↓
             </button>

@@ -146,7 +146,7 @@ function QuestionCard({
           <button
             onClick={check}
             disabled={!answer}
-            className="mt-4 rounded-full border border-[var(--hairline)] px-5 py-2 text-sm font-bold text-[var(--ink-2)] transition-colors enabled:hover:border-[var(--accent)] enabled:hover:text-[var(--accent-deep)] disabled:opacity-40"
+            className="mt-4 min-h-[44px] rounded-full border border-[var(--hairline)] px-5 py-2 text-sm font-bold text-[var(--ink-2)] transition-colors enabled:hover:border-[var(--accent)] enabled:hover:text-[var(--accent-deep)] disabled:opacity-40"
           >
             {answer ? dict.quiz.submit : dict.quiz.checkAnswer}
           </button>

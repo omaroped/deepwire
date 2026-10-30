@@ -164,8 +164,18 @@ if (!browser) {
               const h2s = [...dialog.querySelectorAll("h2")].map((h) => (h.textContent || "").trim()).filter(Boolean);
               const dots = [...dialog.querySelectorAll('[role="group"] button')];
               const fills = dots.map((b) => {
-                const span = b.querySelector("span");
-                return span ? parseFloat(getComputedStyle(span).width) / Math.max(1, b.getBoundingClientRect().width) : 0;
+                /* D18 (w7) repair, announced (msgs/20261030T1005Z-w7-to-w6.md):
+                   the seek button grew to a 44 px hit-area (tap floor) and the
+                   10 px visual bar now lives in an inner wrapper, so the FIRST
+                   span is the wrapper (100 %) — every dot read "full". Measure
+                   the FILL itself (the span inside the wrapper) against its
+                   own holder: same assertion, correct target, still fails loud
+                   when a dot is not full. */
+                const bar = b.querySelector("span");
+                const fill = bar ? bar.querySelector("span") ?? bar : null;
+                const holder = fill ? fill.parentElement : null;
+                if (!fill || !holder) return 0;
+                return (parseFloat(getComputedStyle(fill).width) || 0) / Math.max(1, holder.getBoundingClientRect().width);
               });
               return {
                 h2s,

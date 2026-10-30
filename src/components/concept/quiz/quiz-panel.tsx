@@ -103,7 +103,7 @@ export function QuizPanel({
           <button
             onClick={submitAll}
             disabled={!allAnswered}
-            className="rounded-full bg-[var(--cta-bg)] px-8 py-3 font-bold text-[var(--accent-on)] shadow-sm transition-all hover:scale-[1.03] hover:bg-[var(--cta-bg-hover)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100"
+            className="min-h-[44px] rounded-full bg-[var(--cta-bg)] px-8 py-3 font-bold text-[var(--accent-on)] shadow-sm transition-all hover:scale-[1.03] hover:bg-[var(--cta-bg-hover)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100"
           >
             {dict.quiz.submit}
           </button>
@@ -124,7 +124,7 @@ export function QuizPanel({
             ) : null}
             <button
               onClick={retry}
-              className="mt-4 inline-flex items-center gap-2 rounded-full border border-[var(--hairline)] px-6 py-2.5 text-sm font-bold text-[var(--ink-2)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-deep)]"
+              className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--hairline)] px-6 py-2.5 text-sm font-bold text-[var(--ink-2)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-deep)]"
             >
               <RefreshCw className="h-4 w-4" />
               {dict.quiz.retry}

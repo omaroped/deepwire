@@ -18,3 +18,15 @@ The script (scripts/d18-hint-evidence.mjs) measures the LIVE rendered rects per 
 - 2026-10-25T14:13Z — d18-landmark-360-ar.png: VIEWED. AR 360, rb-localization s1: landmarks ١ ٢ ٣ ٤ Arabic-Indic ≥12 px, AR prose rtl, plate visible.
 - 2026-10-25T14:13Z — d18-landmark-390-en.png: VIEWED. EN 390: landmarks 1 2 3 4 LATIN on EN (the L6 bug — EN pages rendered Arabic-Indic before 8d0060a — is dead: lang REQUIRED, threaded through every caller).
 - 2026-10-25T14:13Z — d18-landmark-1280-en.png: VIEWED. EN 1280, rb-localization s1 desktop: landmarks 1–4 Latin ≥12 px, plate legible, room clean.
+
+---
+
+# ROUND 2 — w7 owns D18 (ORDERS 07:55 re-point), 2026-10-30T09:4xZ
+
+Law: tests/ci/d18-phone.test.mjs (born RED af8dda6, 1121 rows / 158 keys
+frozen as the ratchet). Proof concept for the shared-chrome pass:
+python/py-operators (the birth's worst row count). All PNGs read at 100 %.
+
+- (before) py-operators-390-before.png = birth/d18-python-py-operators-390.png: PlayerBar mid-page below the fold (next-step off-screen y=938..974 @844), transport 36 px, mode tabs 28 px, seek segments 10 px tall, pause/close 40 px, quiz pills 38 px.
+- py-operators-390-after-b.png: after the stepper commit — the bar docked to the bottom edge (thumb zone), transport/seek/tabs 44 px; pause/close/quiz/camera still undersized.
+- py-operators-390-after-c.png: after the chrome pass — pause 44 (shrink-0 so long titles cannot squeeze it), close 44, camera dock 44, zoom chip 44, quiz submit/retry/check ≥ 44, ordering arrows 44. Remaining reds on this page: scene text (< 12 px code tokens) — the next commit.

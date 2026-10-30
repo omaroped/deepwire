@@ -303,7 +303,9 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
           (scale 1.12 over the 960 viewBox) so every nominal ≥ 11 px scene
           text renders ≥ 12 px effective at 1440. The stage column shares the
           width with narration below (unchanged grid). */}
-      <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-4 sm:px-6">
+      {/* D18 (w7): the player bar docks to the bottom edge below md — the
+          extra phone padding keeps the meta strip / nav cards clear of it. */}
+      <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-4 sm:px-6 max-md:pb-40">
         {/* overlay header */}
         <div className="sticky top-0 z-20 -mx-4 mb-5 flex items-center justify-between gap-3 bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
@@ -317,7 +319,7 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
           <button
             onClick={onClose}
             aria-label={d.common.close}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
           >
             <X className="h-5 w-5" />
           </button>

@@ -1,0 +1,18 @@
+FL2 — step changes never jump-cuts: the §7 T2 leave/enter contract
+— selftest: synthetic stage, the checker must bite every defect shape
+  ✓ good crossfade passes (clean)
+  ✓ missing leave layer FAILS (1 defect(s) caught)
+  ✓ mis-sized clone FAILS (1 defect(s) caught)
+  ✓ frozen ghost FAILS (instant contract) (1 defect(s) caught)
+— live: one specimen per course × {next, prev} × {run, paused, reduce-spot}
+… building (standalone missing or stale — src/ newer than BUILD_ID)
+  ✓ networking/dns next s1: contract holds
+  ✓ networking/dns prev s3: contract holds
+  ✓ robotics/rb-kinematics next s2: contract holds
+  ✓ robotics/rb-kinematics prev s3: contract holds
+  ✓ python/py-loops next s1: contract holds
+  ✓ python/py-loops prev s3: contract holds
+  ✓ networking/dns next s1 PAUSED: contract holds
+  ✓ robotics/rb-kinematics next s2 REDUCE: contract holds
+— summary
+motion-jumpcut: PASS — the leave/enter contract holds everywhere

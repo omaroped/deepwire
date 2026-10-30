@@ -401,6 +401,50 @@ html[data-paused="true"] [data-state][class*="animate-in"] {
   animation-delay: 0s !important;
 }
 
+/* FL2 (w6, FINISH-LINE §2 box 2 / DIRECTOR.md §7 T2): a step change
+   never jump-cuts. StepCrossfade (src/components/animations/step-
+   crossfade.tsx) clones the committed stage content into .dw-step-ghost
+   BEFORE the new step's first paint and fades it out over the 200 ms
+   leave budget, while the entering step fades in over 250 ms. The
+   clone is the real settled DOM — framer `initial` intros cannot
+   replay inside it (a re-rendered leave layer started at opacity 0,
+   which made the old content vanish in one frame — the RED law's
+   defect). Scene-internal morphs (useStepMorph, T1) keep running
+   underneath. Idle ghost: empty + transparent; React never manages
+   its children; aria-hidden + pointer-events-none from the JSX. */
+.dw-step-ghost {
+  opacity: 0;
+}
+.dw-step-ghost.dw-step-leave {
+  animation: dw-step-leave-fade 200ms ease-out forwards;
+}
+.dw-stage-step.dw-step-enter {
+  animation: dw-step-enter-fade 250ms ease-out;
+}
+@keyframes dw-step-leave-fade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes dw-step-enter-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dw-step-ghost.dw-step-leave,
+  .dw-stage-step.dw-step-enter {
+    animation-duration: 0.01ms !important;
+  }
+}
+/* the paused blanket above must not catch these one-shot step fades at
+   opacity 1 (the ghost would freeze covering the new step) — the exact
+   D21 arrival-exception pattern: they complete instantly instead */
+html[data-paused="true"] .dw-step-ghost.dw-step-leave,
+html[data-paused="true"] .dw-stage-step.dw-step-enter {
+  animation-play-state: running !important;
+  animation-duration: 0.01s !important;
+  animation-delay: 0s !important;
+}
+
 /* Terms notice is up: floating FABs hide while the consent bar
    shows, so nothing floats over the notice or the player controls. */
 /* D19: the consent bar is SSR-visible now (its text was the LCP element on

@@ -1,21 +1,18 @@
-FL2 — step changes never jump-cuts (FINISH-LINE §2 / §7)
-— selftest: the detector must bite a hard cut and pass gradual motion
-  ✓ hard swap flagged (cells 192, cliff 1)
-  ✓ crossfade passed (cliff 0.135)
-  ✓ moving band (morph signature) passed (cliff 0.187)
-— live: one specimen per course × {next, prev}, screencast metric
-… building (standalone missing or stale — src/ newer than BUILD_ID)
-  ✗ networking/dns s1→2 (next): JUMP-CUT (cells 73, cliff 0.62 > 0.35 — how-old-the-stage-looks collapsed in one frame step)
-  ✗ networking/dns s3→2 (prev): JUMP-CUT (cells 46, cliff 0.619 > 0.35 — how-old-the-stage-looks collapsed in one frame step)
-  ✗ robotics/rb-kinematics s2→3 (next): JUMP-CUT (cells 20, cliff 0.613 > 0.35 — how-old-the-stage-looks collapsed in one frame step)
-  ✗ robotics/rb-kinematics s3→2 (prev): JUMP-CUT (cells 29, cliff 0.75 > 0.35 — how-old-the-stage-looks collapsed in one frame step)
-  ✗ python/py-loops s1→2 (next): JUMP-CUT (cells 32, cliff 0.516 > 0.35 — how-old-the-stage-looks collapsed in one frame step)
-  ✗ python/py-loops s3→2 (prev): JUMP-CUT (cells 43, cliff 0.613 > 0.35 — how-old-the-stage-looks collapsed in one frame step)
+FL2 — step changes never jump-cuts: the §7 T2 leave/enter contract
+— selftest: synthetic stage, the checker must bite every defect shape
+  ✓ good crossfade passes (clean)
+  ✓ missing leave layer FAILS (1 defect(s) caught)
+  ✓ mis-sized clone FAILS (1 defect(s) caught)
+  ✓ frozen ghost FAILS (instant contract) (1 defect(s) caught)
+— live: one specimen per course × {next, prev} × {run, paused, reduce-spot}
+… reusing the current standalone build
+  ✗ networking/dns next s1: no .dw-step-ghost / .dw-stage-step in the page
+  ✗ networking/dns prev s3: no .dw-step-ghost / .dw-stage-step in the page
+  ✗ robotics/rb-kinematics next s2: no .dw-step-ghost / .dw-stage-step in the page
+  ✗ robotics/rb-kinematics prev s3: no .dw-step-ghost / .dw-stage-step in the page
+  ✗ python/py-loops next s1: no .dw-step-ghost / .dw-stage-step in the page
+  ✗ python/py-loops prev s3: no .dw-step-ghost / .dw-stage-step in the page
+  ✗ networking/dns next s1 PAUSED: no .dw-step-ghost / .dw-stage-step in the page
+  ✗ robotics/rb-kinematics next s2 REDUCE: no .dw-step-ghost / .dw-stage-step in the page
 — summary
-  networking/dns next s1→2: hardcut (cells 73, cliff 0.62)
-  networking/dns prev s3→2: hardcut (cells 46, cliff 0.619)
-  robotics/rb-kinematics next s2→3: hardcut (cells 20, cliff 0.613)
-  robotics/rb-kinematics prev s3→2: hardcut (cells 29, cliff 0.75)
-  python/py-loops next s1→2: hardcut (cells 32, cliff 0.516)
-  python/py-loops prev s3→2: hardcut (cells 43, cliff 0.613)
-motion-jumpcut: 6 FAILURE(S)
+motion-jumpcut: 8 FAILURE(S)

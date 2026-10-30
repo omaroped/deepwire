@@ -29,3 +29,4 @@ export * from "./devices";
 export * from "./note-card";
 export * from "./marks";
 export { useStepMorph, morphEase, lerp, clamp01m, MORPH_MS, MORPH_LEAVE_MS, LEAVE_END, type MorphState } from "./morph";
+export { StepCrossfade, STEP_LEAVE_MS, STEP_ENTER_MS } from "./step-crossfade";

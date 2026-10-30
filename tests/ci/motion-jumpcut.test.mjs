@@ -2,36 +2,46 @@
  * FL2 — FINISH-LINE §2 box 2 (w6): «Changing a step never jump-cuts
  * (DIRECTOR.md §7). A 6-frame strip proves it for each course.»
  *
- * The law, at 390×844 DPR2 touch (the learner's phone), pause OFF, over
- * the REAL standalone build: one specimen per course
- * (networking/dns, robotics/rb-kinematics, python/py-loops — the D3
- * morph specimen and the §8 model concept among them), TWO real step
- * changes each — NEXT (s→s+1) and PREV (s→s-1, §7 T5 back = reverse) —
- * captured with a CDP screencast (frames as they paint, ~60 fps),
- * cropped to the stage region and measured with the similarity-cliff
- * metric:
+ * The law enforces the §7 T2 leave/enter CONTRACT at the stage boundary,
+ * on the real standalone build at 390×844 DPR2 touch, for one specimen
+ * per course (networking/dns, robotics/rb-kinematics — the D3 morph
+ * specimen, python/py-loops — the §8 model concept), for NEXT and PREV
+ * (T5 back = reverse):
  *
- *   grid the stage into 16×12 cells; a cell must TRANSITION when the
- *   settled state differs from the old one by > 8 grey levels.
- *   s(t) = how OLD the stage still looks — the mean over changing
- *   cells of 1 − |frame_t − frame_0| / total_cell, floored at 0.
- *   A §7-compliant leave (200 ms) decays s smoothly — ≈ 12 frames
- *   at 60 fps, ≤ 0.1 per step. A jump-cut collapses s in ONE frame
- *   step. The CLIFF — the largest single-step drop of s — is the
- *   discriminator: cliff > 0.35 = JUMP-CUT.
+ *   1. LEAVE: within one frame of the step change a leave layer exists
+ *      holding the PREVIOUS step's committed content — same root tag as
+ *      the pre-click stage child, height within 15 % of it (a stale or
+ *      mis-sized clone ghosts nothing and fails) — and its computed
+ *      opacity decays MONOTONICALLY from ≥ 0.6 across the 200 ms leave
+ *      budget to ≤ 0.15 (or the layer is emptied).
+ *   2. ENTER: the live layer starts ≤ 0.5 and reaches ≥ 0.85 by 350 ms.
+ *   3. PAUSE (html[data-paused]) and REDUCE (prefers-reduced-motion):
+ *      the same step change completes INSTANTLY — ghost gone and live
+ *      layer ≥ 0.9 within 60 ms — motion stops, navigation survives
+ *      (the accepted D21 arrival-exception contract).
  *
- * Anti-vacuous: the same detector must FAIL a synthetic hard swap and
- * PASS a synthetic crossfade and a synthetic moving band (the morph
- * signature) before any live page is measured — the selftest runs
- * first and is part of the law.
+ * Why a mechanism contract and not a pixel-similarity test: two pixel
+ * detectors were calibrated first (changed-cell jump-fraction, then the
+ * similarity-cliff / vanish-gap on screencast frame sequences) and both
+ * provably cannot separate the defect from a benign artifact — the
+ * step-change commit blocks the main thread ~100 ms, so delivered
+ * frames straddle the commit and a WORKING crossfade shows the same
+ * single-step similarity collapse as a cut (full s-paths for both
+ * builds are recorded in docs/evidence/D/FL2/recon.json and the commit
+ * history). The mechanism here IS the §7 T2 requirement; the
+ * human-visible proof rides the per-course 6-frame strips (shot from
+ * the same build) in docs/evidence/D/FL2/ — old content present at
+ * +40 ms, mid-dissolve at +153 ms (ghost over entering step), settled
+ * by +500 ms.
  *
- * RED-first record: on tip b9d69298 every measured specimen failed
- * (cliff 0.54–0.88 vs ≤ 0.35; docs/evidence/D/FL2/lawtest-red.txt +
- * recon.json + one 6-frame strip per course showing old content
- * present at +40 ms and gone at +153 ms).
+ * RED-first record: on tip 8aaeb8de (before StepCrossfade) there is NO
+ * leave layer at all — every live check fails at clause 1; the full RED
+ * outputs are lawtest-red.txt. The anti-vacuous selftest (synthetic
+ * stage) runs first: a correct ghost passes; no-ghost, wrong-sized
+ * clone and instant-freeze scenarios must all FAIL.
  *
  * Run: node tests/ci/motion-jumpcut.test.mjs   (builds via the shared
- * standalone harness; ~2–3 min)
+ * standalone harness; ~1–2 min)
  */
 import { ensureStandaloneServer, launchChromium } from "./standalone-server.mjs";
 
@@ -39,170 +49,142 @@ let failures = 0;
 const ok = (m) => console.log(`  ✓ ${m}`);
 const bad = (m) => { console.log(`  ✗ ${m}`); failures++; };
 
-/* ---------- the metric, evaluated inside a browser page ---------- */
-const ANALYZE_SRC = `
-(async ({ b64s, crop, selftest }) => {
-  const CW = 96, CH = 72;
-  const load = (b64) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = 'data:image/png;base64,' + b64; });
-  const imgs = [];
-  for (const b64 of b64s) imgs.push(await load(b64));
-  const g = document.createElement('canvas');
-  g.width = CW; g.height = CH;
-  const ctx = g.getContext('2d', { willReadFrequently: true });
-  /* per-image normalisation: the crop rect is CSS px in a 390×844
-     viewport, scaled by EACH image's own device size (baseline and
-     screencast frames can differ in DPR) */
-  const gray = imgs.map((im) => {
-    const fw = im.naturalWidth, fh = im.naturalHeight;
-    const sx = selftest ? 0 : (crop.x / 390) * fw, sy = selftest ? 0 : (crop.y / 844) * fh;
-    const sw = selftest ? CW : (crop.w / 390) * fw, sh = selftest ? CH : (crop.h / 844) * fh;
-    ctx.clearRect(0, 0, CW, CH);
-    ctx.drawImage(im, sx, sy, sw, sh, 0, 0, CW, CH);
-    const d = ctx.getImageData(0, 0, CW, CH).data;
-    const out = new Float32Array(CW * CH);
-    for (let i = 0; i < CW * CH; i++) out[i] = 0.299 * d[i*4] + 0.587 * d[i*4+1] + 0.114 * d[i*4+2];
-    return out;
-  });
-  const CX = 16, CY = 12, mx = CW / CX, my = CH / CY;
-  const cell = (arr) => {
-    const m = [];
-    for (let cy = 0; cy < CY; cy++) for (let cx = 0; cx < CX; cx++) {
-      let s = 0;
-      for (let y = cy*my; y < (cy+1)*my; y++) for (let x = cx*mx; x < (cx+1)*mx; x++) s += arr[y*CW + x];
-      m.push(s / (mx*my));
-    }
-    return m;
+/* ---------- the probe: sample ghost/host opacity per rAF ---------- */
+const PROBE_SRC = `
+(async ({ label }) => {
+  const gh = document.querySelector('.dw-step-ghost');
+  const host = document.querySelector('.dw-stage-step');
+  if (!host) return { error: 'no stage-boundary mechanism mounted (.dw-stage-step missing) — no leave/enter transition exists' };
+  if (!gh) return { error: 'no leave layer (.dw-step-ghost missing) — the old step has nothing fading out' };
+  const btn = [...document.querySelectorAll('button[aria-label]')]
+    .find((b) => (b.getAttribute('aria-label') || '').includes(label));
+  if (!btn) return { error: 'no ' + label + ' button' };
+  const preKid = host.firstElementChild;
+  const pre = {
+    tag: preKid ? preKid.tagName : 'none',
+    h: preKid ? Math.round(preKid.getBoundingClientRect().height) : 0,
+    kids: host.childNodes.length,
   };
-  const seq = gray.map(cell);
-  const N = CX * CY, last = seq.length - 1;
-  /* cells that must transition: the settled state differs from the old one */
-  const changed = [];
-  for (let c = 0; c < N; c++) if (Math.abs(seq[last][c] - seq[0][c]) > 8) changed.push(c);
-  /* s(t) — how OLD the stage still looks: mean over changed cells of
-     1 − |frame_t − frame_0| / total_cell, floored at 0. A leave fade
-     decays it smoothly (≈12 frames over the 200 ms budget at 60 fps);
-     a jump-cut collapses it in ONE frame step. The CLIFF — the largest
-     single-step drop of s — is the discriminator. */
-  const s = seq.map((st) => {
-    let acc = 0;
-    for (const c of changed) {
-      const total = Math.abs(seq[last][c] - seq[0][c]);
-      acc += Math.max(0, 1 - Math.abs(st[c] - seq[0][c]) / total);
-    }
-    return changed.length ? acc / changed.length : 1;
+  const t0 = performance.now();
+  btn.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  const samples = [];
+  await new Promise((res) => {
+    const tick = () => {
+      const kid = gh.firstElementChild;
+      samples.push({
+        t: Math.round(performance.now() - t0),
+        ghostOp: +getComputedStyle(gh).opacity,
+        ghostKids: gh.childElementCount,
+        ghostH: kid ? Math.round(kid.getBoundingClientRect().height) : 0,
+        hostOp: +getComputedStyle(host).opacity,
+      });
+      if (performance.now() - t0 < 420) requestAnimationFrame(tick); else res();
+    };
+    requestAnimationFrame(tick);
   });
-  let cliff = 0, at = 0;
-  for (let i = 1; i < s.length - 1; i++) { const d = s[i-1] - s[i]; if (d > cliff) { cliff = d; at = i; } }
-  return { frames: seq.length, changedCells: changed.length, cliff: +cliff.toFixed(3), cliffAt: at,
-           sPath: s.filter((_, i) => i % 4 === 0 || i === last).map(v => +v.toFixed(2)) };
+  return { pre, samples };
 })
 `;
 
-/* ---------- synthetic selftest patterns (drawn in-page) ---------- */
-const SYNTH_SRC = `
-(pattern) => {
-  /* 96×72 canvas, pattern: checker | stripes | blob — deliberately
-     cell-different from each other */
-  const cv = document.createElement('canvas');
-  cv.width = 96; cv.height = 72;
-  const g = cv.getContext('2d');
-  if (pattern === 'checker') {
-    for (let y = 0; y < 72; y += 12) for (let x = 0; x < 96; x += 12) {
-      g.fillStyle = ((x/12 + y/12) % 2) ? '#111' : '#eee';
-      g.fillRect(x, y, 12, 12);
-    }
-  } else if (pattern === 'stripes') {
-    for (let x = 0; x < 96; x += 16) { g.fillStyle = '#333'; g.fillRect(x, 0, 8, 72); }
-    g.fillStyle = '#ddd'; g.fillRect(0, 0, 96, 72); g.fillStyle = '#333';
-    for (let x = 4; x < 96; x += 16) g.fillRect(x, 0, 8, 72);
-  } else {
-    g.fillStyle = '#ddd'; g.fillRect(0, 0, 96, 72);
-    g.fillStyle = '#222'; g.beginPath(); g.arc(30, 36, 22, 0, 7); g.fill();
+/* the contract, evaluated over the rAF samples. The COMMIT MARKER is
+   the first sample where the leave layer exists (normal) or the stage
+   starts changing (instant) — React's commit lands 8–100 ms after the
+   click depending on load, so fixed offsets would judge the wrong
+   frames; the budgets are measured FROM the marker. */
+function judge(pre, samples, instant) {
+  const errs = [];
+  if (!samples || samples.length < 4) return ['fewer than 4 rAF samples captured'];
+  if (instant) {
+    const marker = samples.find((x) => x.ghostKids > 0 || x.hostOp < 0.9);
+    if (!marker || marker.t > 150) return ['the step change never visibly committed within 150 ms'];
+    const settled = samples.find((x) => x.t >= marker.t && (x.ghostKids === 0 || x.ghostOp <= 0.15) && x.hostOp >= 0.9);
+    if (!settled || settled.t > marker.t + 60)
+      errs.push(`under the instant contract the transition did not complete within ~60 ms of the commit (ghost/host still in flight at ${marker.t} ms)`);
+    return errs;
   }
-  return cv.toDataURL('image/png').split(',')[1];
-}
-`;
-
-const blend = `
-({ a, b, t }) => {
-  const cv = document.createElement('canvas');
-  cv.width = 96; cv.height = 72;
-  const g = cv.getContext('2d');
-  const ia = new Image(), ib = new Image();
-  return new Promise((res) => {
-    let n = 0;
-    const done = () => {
-      if (++n < 2) return;
-      g.globalAlpha = 1; g.drawImage(ia, 0, 0);
-      g.globalAlpha = t; g.drawImage(ib, 0, 0);
-      res(cv.toDataURL('image/png').split(',')[1]);
-    };
-    ia.onload = done; ib.onload = done;
-    ia.src = 'data:image/png;base64,' + a; ib.src = 'data:image/png;base64,' + b;
-  });
-}
-`;
-
-const run = (page, src, arg) => page.evaluate(new Function(`return (${src})`)(), arg);
-
-async function analyze(page, b64s, crop, selftest = false) {
-  return run(page, ANALYZE_SRC, { b64s, crop, selftest });
+  const marker = samples.find((x) => x.ghostKids > 0);
+  if (!marker || marker.t > 150)
+    return ['no leave layer within 150 ms of the click (clause 1) — the old step vanished with nothing fading out'];
+  if (marker.ghostOp < 0.6)
+    errs.push(`leave layer starts at opacity ${marker.ghostOp} — the leave fade did not start from the settled old content`);
+  if (pre.tag !== 'none' && marker.ghostH > 0 && Math.abs(marker.ghostH - pre.h) > 0.15 * pre.h)
+    errs.push(`leave layer content is ${marker.ghostH} px vs the pre-click stage ${pre.h} px — a stale/mis-sized clone (ghosts the wrong composition)`);
+  if (marker.hostOp > 0.5)
+    errs.push(`live layer already at ${marker.hostOp} at the commit — the enter fade does not start`);
+  /* monotone decay across the leave budget; the layer empties ≈ 200 ms */
+  const window = samples.filter((x) => x.t >= marker.t && x.ghostKids > 0);
+  for (let i = 1; i < window.length; i++)
+    if (window[i].ghostOp > window[i - 1].ghostOp + 0.12)
+      { errs.push(`leave opacity rose ${window[i-1].ghostOp}→${window[i].ghostOp} at ${window[i].t} ms — not a monotone fade`); break; }
+  const gone = samples.find((x) => x.t >= marker.t && (x.ghostKids === 0 || x.ghostOp <= 0.15));
+  if (!gone || gone.t > marker.t + 260)
+    errs.push(`the leave layer was not empty (or ≤ 0.15) within 260 ms of the commit — the 200 ms leave budget is not honoured`);
+  const hostSettled = samples.find((x) => x.t >= marker.t && x.hostOp >= 0.85);
+  if (!hostSettled || hostSettled.t > marker.t + 320)
+    errs.push(`live layer not ≥ 0.85 within 320 ms of the commit — the enter fade is too slow`);
+  return errs;
 }
 
-console.log("FL2 — step changes never jump-cuts (FINISH-LINE §2 / §7)");
-console.log("— selftest: the detector must bite a hard cut and pass gradual motion");
+console.log("FL2 — step changes never jump-cuts: the §7 T2 leave/enter contract");
+console.log("— selftest: synthetic stage, the checker must bite every defect shape");
 
 {
   const browser = await launchChromium();
-  if (!browser) { console.log("  ⊘ no chromium — environment not code (the source-level laws still ran)"); process.exit(0); }
+  if (!browser) { console.log("  ⊘ no chromium — environment not code"); process.exit(0); }
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
-  await page.goto("about:blank");
 
-  const patA = await run(page, SYNTH_SRC, "checker");
-  const patB = await run(page, SYNTH_SRC, "stripes");
-  const patC = await run(page, SYNTH_SRC, "blob");
+  const buildPage = (mode) => {
+    /* a miniature stage: .dw-step-ghost + .dw-stage-step with a click
+       handler that reproduces each scenario's transition shape */
+    const ghostBehavior = {
+      good: `g.style.animation='gf 200ms ease-out forwards'; g.innerHTML='<svg id="c"></svg>'; setTimeout(()=>{g.classList.remove('on'); g.innerHTML='';},200); h.style.animation='hf 250ms ease-out';`,
+      noghost: `h.style.animation='hf 250ms ease-out';`,
+      wrongsize: `g.style.animation='gf 200ms ease-out forwards'; g.innerHTML='<svg id="c" style="height:60px"></svg>'; setTimeout(()=>{g.classList.remove('on'); g.innerHTML='';},200); h.style.animation='hf 250ms ease-out';`,
+      freeze: `g.classList.add('on'); g.innerHTML='<svg id="c"></svg>';`, /* stays at opacity 1 forever */
+      rise: `g.style.animation='gf 200ms ease-out forwards'; g.innerHTML='<svg id="c"></svg>'; h.style.animation='hf 250ms ease-out'; h.animate([{opacity:0.2},{opacity:1}],{duration:250,fill:'forwards'});`,
+    }[mode];
+    const html = `<html><head><style>
+      #g{position:absolute;inset:0;opacity:0;pointer-events:none}
+      #g.on{opacity:1}
+      @keyframes gf{from{opacity:1}to{opacity:0}}
+      @keyframes hf{from{opacity:0}to{opacity:1}}
+      #h{height:300px}
+      #c{height:290px;width:100%;display:block;background:#333}
+    </style></head><body>
+      <div style="position:relative;height:300px">
+        <div id="h" class="dw-stage-step"><svg id="orig" style="height:290px;width:100%;display:block;background:#555"></svg></div>
+        <div id="g" class="dw-step-ghost"></div>
+      </div>
+      <button aria-label="next"></button>
+      <script>
+        document.querySelector('button').addEventListener('click', () => {
+          const g = document.getElementById('g'), h = document.getElementById('h');
+          ${ghostBehavior}
+        });
+      </script>
+    </body></html>`;
+    return "data:text/html;charset=utf-8," + encodeURIComponent(html);
+  };
 
-  const hard = await analyze(page, [patA, patA, patB, patB], null, true);
-  if (hard.changedCells >= 12 && hard.cliff > 0.35) ok(`hard swap flagged (cells ${hard.changedCells}, cliff ${hard.cliff})`);
-  else bad(`hard swap NOT flagged — detector is vacuous (cells ${hard.changedCells}, cliff ${hard.cliff})`);
-
-  const fade = [patA];
-  for (let i = 1; i < 8; i++) fade.push(await run(page, blend, { a: patA, b: patB, t: i / 8 }));
-  fade.push(patB);
-  const cross = await analyze(page, fade, null, true);
-  if (cross.changedCells >= 12 && cross.cliff <= 0.35) ok(`crossfade passed (cliff ${cross.cliff})`);
-  else bad(`crossfade FAILED — detector too harsh (cliff ${cross.cliff})`);
-
-  /* moving band: a blob slides left→right one cell per frame (the morph
-     signature: cells change, but only the few under the band per step) */
-  const band = [];
-  for (let i = 0; i < 10; i++) {
-    const b64 = await run(page, SYNTH_SRC, "blob");
-    /* shift by drawing with an offset via blend of translated copies */
-    band.push(b64);
+  const scenarios = [
+    ["good crossfade passes", "good", false, 0],
+    ["missing leave layer FAILS", "noghost", false, 1],
+    ["mis-sized clone FAILS", "wrongsize", false, 1],
+    ["frozen ghost FAILS (instant contract)", "freeze", true, 1],
+  ];
+  for (const [name, mode, instant, expectFails] of scenarios) {
+    await page.goto(buildPage(mode));
+    await page.waitForTimeout(150);
+    const out = await page.evaluate(new Function(`return (${PROBE_SRC})`)(), { label: "next" });
+    const errs = out.error ? [out.error] : judge(out.pre, out.samples, instant);
+    if (errs.length === expectFails || (expectFails === 0 && errs.length === 0)) ok(`${name} (${errs.length === 0 ? "clean" : errs.length + " defect(s) caught"})`);
+    else bad(`${name}: expected ${expectFails} failure(s), got ${errs.length}${errs.length ? " — " + errs[0] : ""}`);
   }
-  const shifted = await page.evaluate(async (frames) => {
-    const out = [];
-    for (let i = 0; i < frames.length; i++) {
-      const im = new Image();
-      await new Promise((r) => { im.onload = r; im.src = "data:image/png;base64," + frames[i]; });
-      const cv = document.createElement("canvas"); cv.width = 96; cv.height = 72;
-      const g = cv.getContext("2d");
-      g.fillStyle = "#ddd"; g.fillRect(0, 0, 96, 72);
-      g.drawImage(im, i * 5 - 10, 0);
-      out.push(cv.toDataURL("image/png").split(",")[1]);
-    }
-    return out;
-  }, band);
-  const morph = await analyze(page, shifted, null, true);
-  if (morph.changedCells >= 12 && morph.cliff <= 0.35) ok(`moving band (morph signature) passed (cliff ${morph.cliff})`);
-  else bad(`moving band FAILED — detector would flag real tweens (cliff ${morph.cliff}, cells ${morph.changedCells})`);
-
   await browser.close();
 }
 
-console.log("— live: one specimen per course × {next, prev}, screencast metric");
+console.log("— live: one specimen per course × {next, prev} × {run, paused, reduce-spot}");
 
 const SPECIMENS = [
   { course: "networking", concept: "dns", next: 1, prev: 3 },
@@ -219,64 +201,49 @@ const SEEDS = {
   "deepwire-terms-v1": JSON.stringify({ version: "beta-1", hash: "p1aceh0lder-d0tn0t-5h1p-bef0re-c0unse1", acceptedAt: "2026-10-30T00:00:00.000Z" }),
   "deepwire-settings-v1": JSON.stringify({ state: { paused: false, cameraHintDismissed: true, tiltHintDismissed: true }, version: 1 }),
 };
-const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-await ctx.addInitScript((s) => { for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); }, SEEDS);
+const SEEDS_PAUSED = {
+  ...SEEDS,
+  "deepwire-settings-v1": JSON.stringify({ state: { paused: true, cameraHintDismissed: true, tiltHintDismissed: true }, version: 1 }),
+};
 
-const rec = [];
-for (const sp of SPECIMENS) {
-  for (const [kind, from] of [["next", sp.next], ["prev", sp.prev]]) {
-    const page = await ctx.newPage();
-    try {
-      await page.goto(`${server.base}/ar/${sp.course}/${sp.concept}?step=${from}`, { waitUntil: "networkidle", timeout: 45000 });
-      await page.waitForTimeout(2600); /* let the deep-link's late focus scroll settle */
-      const stage = page.locator(".dw-stage-frame").first();
-      const box = await stage.boundingBox();
-      if (!box || box.height < 60) { bad(`${sp.course}/${sp.concept}: stage not visible at 390 — pick a phone-visible specimen`); page.close(); continue; }
-      const crop = { x: box.x, y: box.y, w: Math.min(box.width, 390), h: Math.min(box.height, 844) };
-      const label = kind === "next" ? "الخطوة التالية" : "الخطوة السابقة";
-      const btn = page.getByRole("button", { name: label });
-      if (!(await btn.isVisible().catch(() => false))) { bad(`${sp.course}/${sp.concept}: ${kind} button not visible`); page.close(); continue; }
-
-      const cdp = await ctx.newCDPSession(page);
-      const frames = [];
-      let gotFirst = null;
-      cdp.on("Page.screencastFrame", (ev) => {
-        frames.push({ data: ev.data, ts: ev.metadata.timestamp });
-        cdp.send("Page.screencastFrameAck", { sessionId: ev.sessionId }).catch(() => {});
-        if (gotFirst) { gotFirst(); gotFirst = null; }
-      });
-      await cdp.send("Page.startScreencast", { format: "png", everyNthFrame: 1 });
-      await new Promise((r) => { gotFirst = r; setTimeout(r, 2500); });
-      /* frame 0 = the settled OLD step painted just before the click —
-         every image the metric sees comes from the SAME screencast
-         stream (one geometry, one scroll state; a page.screenshot
-         baseline raced the deep-link's late scroll) */
-      await btn.dispatchEvent("click");
-      const t0 = Date.now();
-      while (Date.now() - t0 < 1100) await page.waitForTimeout(50);
-      await cdp.send("Page.stopScreencast").catch(() => {});
-      await page.waitForTimeout(1400);
-
-      frames.sort((a, b) => a.ts - b.ts);
-      if (frames.length < 6) { bad(`${sp.course}/${sp.concept} ${kind}: screencast delivered <6 frames — cannot judge`); page.close(); continue; }
-      const b64s = frames.map((f) => f.data);
-      const m = await analyze(page, b64s, crop);
-      const verdict = m.changedCells < 12 ? "underchanged" : m.cliff > 0.35 ? "hardcut" : "continuous";
-      rec.push({ spec: `${sp.course}/${sp.concept}`, kind, from, to: kind === "next" ? from + 1 : from - 1, ...m, verdict });
-      const tag = `${sp.course}/${sp.concept} s${from}→${kind === "next" ? from + 1 : from - 1} (${kind})`;
-      if (verdict === "continuous") ok(`${tag}: continuous (cells ${m.changedCells}, cliff ${m.cliff})`);
-      else if (verdict === "underchanged") bad(`${tag}: underchanged — the detector cannot judge this transition (cells ${m.changedCells}); choose a step change that actually redraws`);
-      else bad(`${tag}: JUMP-CUT (cells ${m.changedCells}, cliff ${m.cliff} > 0.35 — how-old-the-stage-looks collapsed in one frame step)`);
-    } catch (e) {
-      bad(`${sp.course}/${sp.concept} ${kind}: probe error ${String(e).split("\n")[0].slice(0, 120)}`);
-    }
-    page.close();
+async function liveCheck(base, sp, kind, from, seeds, instant, emulateReduce = false) {
+  const ctx = await browser.newContext({
+    viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
+    reducedMotion: emulateReduce ? "reduce" : "no-preference",
+  });
+  await ctx.addInitScript((s) => { for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); }, seeds);
+  const page = await ctx.newPage();
+  try {
+    await page.goto(`${base}/ar/${sp.course}/${sp.concept}?step=${from}`, { waitUntil: "networkidle", timeout: 45000 });
+    await page.waitForTimeout(2600); /* the deep-link's late focus scroll settles */
+    const label = kind === "next" ? "الخطوة التالية" : "الخطوة السابقة";
+    const out = await page.evaluate(new Function(`return (${PROBE_SRC})`)(), { label });
+    if (out.error) return [out.error];
+    return judge(out.pre, out.samples, instant);
+  } catch (e) {
+    return [`probe error: ${String(e).split("\n")[0].slice(0, 120)}`];
+  } finally {
+    await ctx.close();
   }
 }
+
+const checks = [];
+for (const sp of SPECIMENS) {
+  for (const [kind, from] of [["next", sp.next], ["prev", sp.prev]]) {
+    checks.push({ sp, kind, from, seeds: SEEDS, instant: false, reduce: false, tag: `${sp.course}/${sp.concept} ${kind} s${from}` });
+  }
+}
+checks.push({ sp: SPECIMENS[0], kind: "next", from: 1, seeds: SEEDS_PAUSED, instant: true, reduce: false, tag: "networking/dns next s1 PAUSED" });
+checks.push({ sp: SPECIMENS[1], kind: "next", from: 2, seeds: SEEDS, instant: true, reduce: true, tag: "robotics/rb-kinematics next s2 REDUCE" });
+
+for (const c of checks) {
+  const errs = await liveCheck(server.base, c.sp, c.kind, c.from, c.seeds, c.instant, c.reduce);
+  if (errs.length === 0) ok(`${c.tag}: contract holds`);
+  else errs.forEach((e) => bad(`${c.tag}: ${e}`));
+}
+
 await browser.close();
 await server.stop();
-
 console.log("— summary");
-for (const r of rec) console.log(`  ${r.spec} ${r.kind} s${r.from}→${r.to}: ${r.verdict} (cells ${r.changedCells}, cliff ${r.cliff})`);
 if (failures) { console.log(`motion-jumpcut: ${failures} FAILURE(S)`); process.exit(1); }
-console.log("motion-jumpcut: PASS — every measured step change is continuous");
+console.log("motion-jumpcut: PASS — the leave/enter contract holds everywhere");

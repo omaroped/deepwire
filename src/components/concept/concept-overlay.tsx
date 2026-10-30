@@ -19,6 +19,7 @@ import { useProgressStore, useSettingsStore, useQuizStore } from "@/stores/platf
 import { type Locale, localeConceptPath } from "@/lib/i18n/locale-path";
 import { useAnalyticsStore } from "@/stores/analytics";
 import { useConceptAssets } from "@/components/animations/lazy-registry";
+import { StepCrossfade } from "@/components/animations/shared";
 import { moduleOfConcept, neighbors, phoneNeighbors, isPhoneHidden } from "@/content/modules";
 import { CONCEPT_SEEDS } from "@/content/seeds";
 import { usePlayer } from "@/hooks/usePlayer";
@@ -364,13 +365,15 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
                    untouched (the ambient loop stays usable on phones). */
                 <>
                   <div className="max-md:hidden h-full w-full">
-                    <guided.Scene
-                      step={player.state.stepIndex}
-                      stepT={player.state.stepT}
-                      labels={sceneLabels}
-                      stepTitle={step?.title}
-                      narration={step?.narration}
-                    />
+                    <StepCrossfade stepKey={player.state.stepIndex}>
+                      <guided.Scene
+                        step={player.state.stepIndex}
+                        stepT={player.state.stepT}
+                        labels={sceneLabels}
+                        stepTitle={step?.title}
+                        narration={step?.narration}
+                      />
+                    </StepCrossfade>
                   </div>
                   <div className="md:hidden flex min-h-[240px] w-full items-center justify-center p-6">
                     <div className="max-w-sm rounded-2xl border border-[var(--hairline)] bg-[var(--card)] p-5 text-center">
@@ -390,13 +393,15 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
                   </div>
                 </>
               ) : (
-                <guided.Scene
-                  step={player.state.stepIndex}
-                  stepT={player.state.stepT}
-                  labels={sceneLabels}
-                  stepTitle={step?.title}
-                  narration={step?.narration}
-                />
+                <StepCrossfade stepKey={player.state.stepIndex}>
+                  <guided.Scene
+                    step={player.state.stepIndex}
+                    stepT={player.state.stepT}
+                    labels={sceneLabels}
+                    stepTitle={step?.title}
+                    narration={step?.narration}
+                  />
+                </StepCrossfade>
               )
             ) : null}
             {mode === "loop" && ambient ? <ambient.Loop lang={lang} /> : null}

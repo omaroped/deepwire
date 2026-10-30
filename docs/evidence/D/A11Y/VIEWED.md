@@ -1,5 +1,10 @@
 # VIEWED — A11Y evidence (w7, 2026-10-30)
 
+Director 02:40 follow-up landed: the law now walks the phone at 360×740 in BOTH themes
+(a11y-focus-walk-360.png + a11y-focus-walk-360-terminal.png — 13 stops, 0 no-ring in each),
+adds the 360 SR step-change check and a 360 contrast page (paper+terminal). See
+law-green-chrome.txt (full PASS output of the extended law).
+
 One line per PNG (L10). Provenance: both sets captured by `tests/ci/a11y-chrome.test.mjs`
 itself (its mkdtemp shot dir, chromium headless 151) against the standalone production build.
 **before/** = dev @ `dc7c6807` (RED state). **after/** = the w7 fix build (GREEN state).

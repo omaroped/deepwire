@@ -191,12 +191,17 @@ try {
   } else if (!browser) {
     skip("chromium unavailable in this environment — the a11y chrome law is a browser law");
   } else {
-    /* ============ 1. KEYBOARD + VISIBLE FOCUS ============ */
-    for (const width of [1280, 390]) {
-      const ctx = await browser.newContext({ viewport: { width, height: width === 390 ? 720 : 900 } });
-      const page = await ctx.newPage();
+    /* ============ 1. KEYBOARD + VISIBLE FOCUS ============
+       Director 02:40 (acceptance follow-up): the phone law must hold at
+       360×740 as well as 390, and the walk must hold in BOTH themes — the
+       ring token flips with data-theme, so terminal gets its own walk. */
+    const walkPage = async (page, width, theme) => {
       await page.goto(`${server.base}/ar`, { waitUntil: "load", timeout: 45_000 });
       await page.waitForTimeout(1200);
+      if (theme === "terminal") {
+        await page.evaluate(() => { document.documentElement.dataset.theme = "terminal"; });
+        await page.waitForTimeout(350);
+      }
       const stops = [];
       for (let i = 0; i < 30; i++) {
         await page.keyboard.press("Tab");
@@ -204,21 +209,46 @@ try {
         if (!probe) break;
         stops.push(probe);
       }
-      expect(`@${width}: keyboard Tab walk reaches ≥ 10 real controls (got ${stops.length})`, stops.length >= 10);
+      return stops;
+    };
+    const assertWalk = (stops, width, theme) => {
+      const t = theme === "terminal" ? "/terminal" : "";
+      expect(`@${width}${t}: keyboard Tab walk reaches ≥ 10 real controls (got ${stops.length})`, stops.length >= 10);
       const noRing = stops.filter((s) => !s.ring);
-      expect(`@${width}: every tab stop shows a visible focus indicator (violations: ${noRing.length})`, noRing.length === 0);
+      expect(`@${width}${t}: every tab stop shows a visible focus indicator (violations: ${noRing.length})`, noRing.length === 0);
       if (noRing.length) console.log("   no-ring stops:", JSON.stringify(noRing.slice(0, 4)));
       const names = stops.map((s) => s.name).join(" | ");
-      expect(`@${width}: theme toggle reached`, /تبديل السمة|السمة/.test(names));
-      expect(`@${width}: language toggle reached`, /English|العربية/.test(names));
-      expect(`@${width}: a concept card CTA reached (start learning)`, stops.some((s) => /ابدأ|تعلم|Start|Learn/i.test(s.name || "")));
+      expect(`@${width}${t}: theme toggle reached`, /تبديل السمة|السمة/.test(names));
+      expect(`@${width}${t}: language toggle reached`, /English|العربية/.test(names));
+      expect(`@${width}${t}: a concept card CTA reached (start learning)`, stops.some((s) => /ابدأ|تعلم|Start|Learn/i.test(s.name || "")));
+    };
+    for (const width of [1280, 390, 360]) {
+      const ctx = await browser.newContext({ viewport: { width, height: width === 1280 ? 900 : 740 } });
+      const page = await ctx.newPage();
+      const stops = await walkPage(page, width, "paper");
+      assertWalk(stops, width, "paper");
       await page.screenshot({ path: join(shotsDir, `a11y-focus-walk-${width}.png`) });
+      if (width === 360) {
+        /* both themes on the smallest phone: same walk under terminal */
+        await page.evaluate(() => { document.documentElement.dataset.theme = "terminal"; });
+        await page.waitForTimeout(400);
+        const stopsT = [];
+        for (let i = 0; i < 30; i++) {
+          await page.keyboard.press("Tab");
+          const probe = await page.evaluate(focusProbe);
+          if (!probe) break;
+          stopsT.push(probe);
+        }
+        assertWalk(stopsT, width, "terminal");
+        await page.screenshot({ path: join(shotsDir, `a11y-focus-walk-${width}-terminal.png`) });
+      }
       await ctx.close();
     }
 
-    /* ============ 2. SCREEN READER: step description changes ============ */
-    for (const [path, width] of [["/ar/networking/ip-address", 1280], ["/en/python/py-functions", 1280], ["/ar/python/py-functions", 390]]) {
-      const ctx = await browser.newContext({ viewport: { width, height: width === 390 ? 720 : 900 } });
+    /* ============ 2. SCREEN READER: step description changes ============
+       Phone law at 390 AND 360 (Director 02:40). */
+    for (const [path, width] of [["/ar/networking/ip-address", 1280], ["/en/python/py-functions", 1280], ["/ar/python/py-functions", 390], ["/ar/python/py-functions", 360]]) {
+      const ctx = await browser.newContext({ viewport: { width, height: width === 1280 ? 900 : 740 } });
       const page = await ctx.newPage();
       await page.goto(`${server.base}${path}`, { waitUntil: "load", timeout: 45_000 });
       await waitForLive(page);
@@ -335,8 +365,8 @@ try {
     /* ============ 4. CONTRAST — chrome text, both themes ============ */
     const contrastFailures = [];
     let debtHits = 0;
-    for (const [path, width] of [["/ar", 1280], ["/en", 1280], ["/ar", 390], ["/ar/networking/ip-address", 1280]]) {
-      const ctx = await browser.newContext({ viewport: { width, height: width === 390 ? 720 : 900 } });
+    for (const [path, width] of [["/ar", 1280], ["/en", 1280], ["/ar", 390], ["/ar", 360], ["/ar/networking/ip-address", 1280]]) {
+      const ctx = await browser.newContext({ viewport: { width, height: width === 1280 ? 900 : 740 } });
       const page = await ctx.newPage();
       await page.goto(`${server.base}${path}`, { waitUntil: "load", timeout: 45_000 });
       await waitForStage(page); // the overlay lazy-loads its chunk

@@ -191,7 +191,9 @@ export function MStepWellKnown({ labels: L }: { labels: PortsLabels }) {
       <MStage ariaLabel={L.title}>
         <StageBg />
         <Chip x={480} y={64} label={L.wellKnown} color="var(--mod-networking)" fontSize={38} h={66} w={620} />
-        {/* four famous doors, one full-width row each */}
+        {/* four famous doors, one full-width row each. The old right-edge
+            color dots are gone (P0b-unroll: law 6 flags a glyph on a card;
+            the row already carries its color in the port number + border) */}
         {famous.map((f, i) => {
           const y = 124 + i * 100;
           return (
@@ -203,7 +205,6 @@ export function MStepWellKnown({ labels: L }: { labels: PortsLabels }) {
               <text x={220} y={y + 44} className="svg-lbl" fontSize={40} fontWeight={600} textAnchor="start" dominantBaseline="middle" fill="var(--ink)">
                 {f.svc}
               </text>
-              <circle cx={856} cy={y + 42} r={9} fill={f.color} />
             </g>
           );
         })}
@@ -222,7 +223,10 @@ export function MStepSocket({ labels: L }: { labels: PortsLabels }) {
   const card = (y: number, name: string, ip: string, port: string, portColor: string, tag: string) => (
     <g>
       <rect x={60} y={y} width={840} height={128} rx={16} fill="var(--card)" stroke="var(--hairline)" strokeWidth={2} />
-      <Lbl x={100} y={y + 40} size={38} weight={700} fill="var(--ink)">
+      {/* P0b-unroll: the name sat at x=100 middle — its box hung ~19u past
+          the card's left edge (60); x=140 keeps the top-left placement
+          inside at AR and EN */}
+      <Lbl x={140} y={y + 40} size={38} weight={700} fill="var(--ink)">
         {name}
       </Lbl>
       <Lbl x={860} y={y + 40} size={40} fill="var(--ink-2)" anchor="end">
@@ -265,7 +269,6 @@ export function MStepDispatch({
   onSelect: (i: number) => void;
 }) {
   const active = PROGRAMS[sel];
-  const nameOf = (k: ProgKey) => L[k];
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
       <MStage ariaLabel={L.title}>
@@ -280,21 +283,47 @@ export function MStepDispatch({
         <text x={480} y={214} className="svg-lbl" fontSize={64} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={active.color}>
           {`:${active.port}`}
         </text>
-        {/* delivery arrow to the selected program's colour anchor */}
-        {[0, 1, 2].map((i) => (
-          <g key={i} opacity={i === sel ? 1 : 0.3}>
-            <path d={`M 480 250 C 480 300 ${170 + i * 310} 290 ${170 + i * 310} 330`} fill="none" stroke={PROGRAMS[i].color} strokeWidth={3} strokeLinecap="round" />
-            <circle cx={170 + i * 310} cy={360} r={16} fill={PROGRAMS[i].color} />
-            <Lbl x={170 + i * 310} y={412} size={40} weight={600} fill="var(--ink)">
-              {nameOf(PROGRAMS[i].key)}
+        {/* the three delivery lanes — STATIC UNROLL (P0b-unroll: ports).
+            Was [0,1,2].map with computed coords and a nameOf(L[k]) lookup
+            the static extractor could not model (3 lbl-label skips);
+            unrolled to the SAME geometry at literal coords (170/480/790),
+            direct L.* labels, sel ternaries kept (runtime state). */}
+        <g opacity={sel === 0 ? 1 : 0.3}>
+          <path d="M 480 250 C 480 300 170 290 170 330" fill="none" stroke={GREEN} strokeWidth={3} strokeLinecap="round" />
+          <circle cx={170} cy={360} r={16} fill={GREEN} />
+          <Lbl x={170} y={412} size={40} weight={600} fill="var(--ink)">
+            {L.browser}
+          </Lbl>
+          {sel === 0 ? (
+            <Lbl x={170} y={474} size={40} fill={GREEN}>
+              {L.handedTo}
             </Lbl>
-            {i === sel ? (
-              <Lbl x={170 + i * 310} y={474} size={40} fill={PROGRAMS[i].color}>
-                {L.handedTo}
-              </Lbl>
-            ) : null}
-          </g>
-        ))}
+          ) : null}
+        </g>
+        <g opacity={sel === 1 ? 1 : 0.3}>
+          <path d="M 480 250 C 480 300 480 290 480 330" fill="none" stroke={CYAN} strokeWidth={3} strokeLinecap="round" />
+          <circle cx={480} cy={360} r={16} fill={CYAN} />
+          <Lbl x={480} y={412} size={40} weight={600} fill="var(--ink)">
+            {L.videoCall}
+          </Lbl>
+          {sel === 1 ? (
+            <Lbl x={480} y={474} size={40} fill={CYAN}>
+              {L.handedTo}
+            </Lbl>
+          ) : null}
+        </g>
+        <g opacity={sel === 2 ? 1 : 0.3}>
+          <path d="M 480 250 C 480 300 790 290 790 330" fill="none" stroke={AMBER} strokeWidth={3} strokeLinecap="round" />
+          <circle cx={790} cy={360} r={16} fill={AMBER} />
+          <Lbl x={790} y={412} size={40} weight={600} fill="var(--ink)">
+            {L.game}
+          </Lbl>
+          {sel === 2 ? (
+            <Lbl x={790} y={474} size={40} fill={AMBER}>
+              {L.handedTo}
+            </Lbl>
+          ) : null}
+        </g>
       </MStage>
       <MPanel>
         <MHint text={L.tryPorts} />
@@ -322,7 +351,7 @@ export function MStepDispatch({
         <div className="flex flex-col">
           {PROGRAMS.map((p, i) => (
             <div key={p.port} className={i === sel ? "" : "opacity-55"}>
-              <MRow label={String(p.port)} value={nameOf(p.key)} color={i === sel ? p.color : "var(--ink-2)"} />
+              <MRow label={String(p.port)} value={L[p.key]} color={i === sel ? p.color : "var(--ink-2)"} />
             </div>
           ))}
         </div>

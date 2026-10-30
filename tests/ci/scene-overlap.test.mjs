@@ -161,7 +161,7 @@ const SSR_FLOOR = 46; /* the Chip component's SSR first-paint minimum (text-prim
  * count may only go DOWN. Pinned at the post-(c) run of this round;
  * lower it as sites get resolved (map unrolls, helper evals), never
  * raise it — a number that can go up is not a ratchet. */
-const SKIPPED_RATCHET = 120; /* 142 → 120: P0b-unroll scene 1 (tcp-udp) resolved all 23 of its skips (ORDERS 2026-10-30 02:50); strict-mode attr-name lookbehind reclassified 1 mac-address site from a wrong suffix-match resolution to an honest skip — net −22 */
+const SKIPPED_RATCHET = 108; /* 142 → 120: P0b-unroll scene 1 (tcp-udp) resolved all 23 of its skips (ORDERS 2026-10-30 02:50); strict-mode attr-name lookbehind reclassified 1 mac-address site from a wrong suffix-match resolution to an honest skip — net −22. 120 → 108: P0b-unroll scene 2 (ports) resolved 12 — 2 circle + 2 rect + 2 text + 2 chip positions via map-unroll/helper-inline/strict-parseAttrs, 3 lbl-label via the static Dispatch unroll, 1 glyph-pos by removing the dead MSwatch model (the panel HTML swatches have no SVG coords — the panel is the MRow laws' domain). 4 sites stay honest skips: the s2 bit-grid rect + digit text and the climbing counter are runtime-animated (stepT), and the s5 incoming-port text is sel-driven — nothing static can model them without guessing. Never add an ALLOWED entry, never raise this number. */
 
 /* ---------- scene discovery: every *-scene-mobile-steps.tsx ---------- */
 const stepFiles = fs.readdirSync(NET).filter((f) => f.endsWith("-scene-mobile-steps.tsx")).sort();
@@ -179,9 +179,11 @@ const LOCAL_GLYPHS = {
      * targets). Its icon-part MPadlock IS a target. */
     MPadlock: { hw: 9.2 * 2 + 1.5, hh: 13 * 2 + 1.5 }, /* 16×26 body+shackle, scale 2 */
   },
-  ports: {
-    MSwatch: { hw: 20, hh: 20 }, /* color swatch square (ports steps) */
-  },
+  /* ports: no local glyphs. The MSwatch entry modeled the panel's HTML
+   * color swatches as SVG-positioned glyphs — they are flex-row items in
+   * MPanel with NO x/y (unresolvable by design → a permanent glyph-pos
+   * skip). Removed in the ports unroll (scene 2): the panel is governed
+   * by the MRow/panel laws, the stage by the six laws. */
 };
 
 /* ---------- Device extents per kind (local units, from devices.tsx, + stroke pad) ---------- */
@@ -647,7 +649,7 @@ function parseAttrs(attrSrc, labels, locale, consts, strict = false) {
  * scene itself authors as literals — any form that is not fully literal
  * keeps the honest skip. Scoped per scene (UNROLLED_SLUGS) so each unroll
  * commit's ratchet drop is exactly that scene's resolved sites. */
-const UNROLLED_SLUGS = new Set(["tcp-udp"]); /* ports joins in the next commit (one scene per commit) */
+const UNROLLED_SLUGS = new Set(["tcp-udp", "ports"]);
 
 function evalArith(s) {
   const t = s.replace(/\s+/g, "");
@@ -1709,6 +1711,39 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
   const poke = stalePillRep.contain.find((f) => f.kind === "box" && f.step === "MStepUseCases" && f.locale === "en" && f.text === "TCP" && f.container === "rect@780,86 100×40");
   ok(`selftest (red-before): the stricter parse fires on the stale 40-tall badge (the 40u label pokes ${poke ? poke.pokeY : "?"}u past its bottom — invisible while parseAttrs dropped strict)`, poke != null && poke.pokeY > 0);
   ok(`selftest (green-after): the live content-sized badge carries «TCP»/«UDP» — no MStepUseCases containment firing at AR or EN`, !reports.find((r) => r.slug === "tcp-udp").contain.some((f) => f.step === "MStepUseCases" && f.kind === "box"));
+}
+
+/* ---------- selftest: the ports unroll proof (P0b-unroll scene 2, ORDERS 02:50) ---------- */
+/* The strict extractor (parseAttrs now forwarding) + the scene's own authored
+ * forms resolve 12 of ports' 16 skips: map-unrolled inline arrays (the s1
+ * colour anchors, the s3 famous rows), the s4 card() helper, the s5 Dispatch
+ * lane map STATICALLY UNROLLED to the same geometry at literal coords (the
+ * nameOf(L[k]) lookups were 3 honest lbl-label skips), and the dead MSwatch
+ * glyph model removed. 4 sites stay honest skips — runtime-animated content
+ * (the s2 bit grid + counter ride stepT; the s5 incoming port is sel-driven).
+ * Red-before fixtures: the pre-unroll socket name at x=100 hung past its
+ * card's left edge, and the s3 row carried a glyph dot ON its card (law 6).
+ * Green-after: the live scene holds ZERO un-allow-listed firings. */
+{
+  const ports = reports.find((r) => r.slug === "ports");
+  ok(`selftest (unroll): ports skips 16 → ${ports.skipped} — only the 4 runtime-animated sites remain (s2 bit rect+digit, s2 counter, s5 incoming port)`, ports.skipped === 4);
+  ok(`selftest (unroll): the extractor sees the static Dispatch lanes (texts ${ports.texts} ≥ 33 — was 30 pre-unroll)`, ports.texts >= 33);
+  const portsLabelsMod = await import(path.join(NET, "ports-labels.ts"));
+  const portsSrc = fs.readFileSync(path.join(NET, "ports-scene-mobile-steps.tsx"), "utf8");
+  const staleName = portsSrc.replace('<Lbl x={140} y={y + 40} size={38} weight={700} fill="var(--ink)">', '<Lbl x={100} y={y + 40} size={38} weight={700} fill="var(--ink)">');
+  ok(`selftest (fixture): the stale-name patch applied (socket card name 140 → 100 — the pre-unroll position)`, staleName !== portsSrc && staleName.includes('<Lbl x={100} y={y + 40} size={38} weight={700}'));
+  const staleNameRep = extractScene("ports", staleName, portsLabelsMod.PORTS_SCENE_LABELS);
+  const namePoke = staleNameRep.contain.find((f) => f.kind === "box" && f.step === "MStepSocket" && f.locale === "en" && f.text === "L:server" && f.container === "rect@60,84 840×128");
+  ok(`selftest (red-before): the gate fires on the stale socket name (L:server pokes ${namePoke ? namePoke.pokeX : "?"}u past the card's left edge)`, namePoke != null && namePoke.pokeX > 0);
+  const staleDot = portsSrc.replace(
+    `<text x={220} y={y + 44} className="svg-lbl" fontSize={40} fontWeight={600} textAnchor="start" dominantBaseline="middle" fill="var(--ink)">\n                {f.svc}\n              </text>`,
+    `<text x={220} y={y + 44} className="svg-lbl" fontSize={40} fontWeight={600} textAnchor="start" dominantBaseline="middle" fill="var(--ink)">\n                {f.svc}\n              </text>\n              <circle cx={856} cy={y + 42} r={9} fill={f.color} />`,
+  );
+  ok(`selftest (fixture): the stale-dot patch applied (the s3 row dot restored — the pre-unroll geometry)`, staleDot !== portsSrc && staleDot.includes("cy={y + 42}"));
+  const staleDotRep = extractScene("ports", staleDot, portsLabelsMod.PORTS_SCENE_LABELS);
+  const dotHit = staleDotRep.contain.find((f) => f.kind === "glyph" && f.step === "MStepWellKnown" && f.locale === "en" && f.text === "Dot@856,166" && f.container === "rect@60,124 840×84");
+  ok(`selftest (red-before): the glyph law fires on the stale s3 row dot (Dot@856,166 sits INSIDE rect@60,124 840×84 — the unroll removed the dots instead of allow-listing them)`, dotHit != null);
+  ok(`selftest (green-after): the live ports holds ZERO un-allow-listed firings at AR and EN`, live.find((f) => f.scene === "ports") == null && liveContain.find((f) => f.scene === "ports") == null);
 }
 
 console.log(`scene-overlap: ${reports.length} scenes · ${totalTexts} texts × ${totalTargets} boxes checked (AR+EN) · ${live.length} un-allow-listed overlap(s) · ${totalContained} containment + ${totalPills} pill contracts + ${totalMrows} panel rows · ${reports.reduce((a, r) => a + r.rectsChecked, 0)} container pairs + ${reports.reduce((a, r) => a + r.glyphsChecked, 0)} glyph checks (${liveContain.length} un-allow-listed) · ${totalSkipped} dynamic sites skipped (ratchet ${SKIPPED_RATCHET})`);

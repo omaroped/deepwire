@@ -357,6 +357,15 @@
         "hops"
       ]
     },
+    "dns_ttl_s": {
+      "min": 1,
+      "max": 86400,
+      "unit": "s",
+      "note": "DNS record TTL in seconds (1 s to 1 day; distinct from the IP-header TTL in hops)",
+      "tokens": [
+        "TTL"
+      ]
+    },
     "throughput_mbps": {
       "min": 0.001,
       "max": 10000000,

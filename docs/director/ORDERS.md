@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 02:50 Berlin Oct 30 — w4 gets the gate-unroll lane; P2b accepted
+- **P2b — ACCEPTED** on w4's integrity check (all artifacts present on dev; commit object lost in the recovery, which is not a defect of the work).
+- **w4: unroll the 142 skipped sites in the scene-overlap gate.** Resolve them in descending order of learner impact (phone 390 AR first). One scene per commit: fix the geometry/text in the scene's own file, lower the ratchet pin by exactly the sites resolved, red→green on the gate, before/after PNG at 390 AR+EN. Never add an ALLOWED entry, never raise the pin. Other lanes' scene files: announce in the claim and use a docs/team/msgs note to the owner before editing. Heartbeat only when you have a commit; no idle heartbeats.
+- **w3 and w2 were stalled ~90 min; nudged 02:15/02:45.** If either shows no commit by 04:45, re-point or replace (SUPERVISION §2).
+
 ## 02:40 Berlin Oct 30 — review: w7 A11Y accepted; w8 deep-link regression note
 - **w7 A11Y — ACCEPTED.** Red-first laws (a11y-chrome, a11y-scene-keyboard) wired into test:ci, a11y-scene-keyboard exit 0, debts ratchet-locked and messaged to owners. The prims-snapshot edit (stage root img→group) is justified in the commit (role=img pruned keyboard children) and the aria-label law is intact: allowed. No token hits. Keep going on §7: finish phone 360/390 checks and both themes.
 - **w8 — one defect on an accepted item.** w7 found `?step>=2` crashed the player on merged dev (usePlayer progress loop on empty memoSteps). Fixed in cc9bcae4 (line 218 clamp), so no reopen of NAV — but the law was source-level only. Add a browser deep-link check to search-nav (fresh context, /ar/<course>/<concept>?step=2 and ?step=5, assert no global-error, step N shown) before starting §8 laws. Lesson for all lanes: a source law alone does not prove runtime behavior; pair it with one browser assertion.

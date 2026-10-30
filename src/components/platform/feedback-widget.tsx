@@ -129,7 +129,7 @@ export function FeedbackWidget({ context, hidden }: { context: FeedbackContext; 
             <button
               onClick={() => setOpen(false)}
               aria-label={f.close}
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[var(--hairline)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--hairline)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -137,7 +137,7 @@ export function FeedbackWidget({ context, hidden }: { context: FeedbackContext; 
 
           {state === "sent" ? (
             <div className="mt-5 rounded-xl bg-[var(--panel)] px-4 py-6 text-center">
-              <CheckCircle2 className="mx-auto h-8 w-8 text-[var(--accent)]" aria-hidden="true" />
+              <CheckCircle2 className="mx-auto h-11 w-11 text-[var(--accent)]" aria-hidden="true" />
               <p className="mt-2.5 text-sm font-bold text-[var(--ink)]">{f.sent}</p>
               <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)]">{f.sentBody}</p>
             </div>
@@ -152,7 +152,7 @@ export function FeedbackWidget({ context, hidden }: { context: FeedbackContext; 
                       key={c}
                       onClick={() => setCategory(c)}
                       aria-pressed={active}
-                      className={`rounded-full border px-3 py-1.5 text-xs font-bold transition-colors ${
+                      className={`min-h-[44px] rounded-full border px-3 py-1.5 text-xs font-bold transition-colors ${
                         active
                           ? "border-transparent bg-[var(--ink)] text-[var(--bg)]"
                           : "border-[var(--hairline)] text-[var(--ink-2)] hover:bg-[var(--panel)]"
@@ -208,7 +208,7 @@ export function FeedbackWidget({ context, hidden }: { context: FeedbackContext; 
                 <button
                   onClick={send}
                   disabled={state === "sending"}
-                  className="flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-bold text-[var(--accent-on)] transition-all hover:brightness-110 active:scale-[0.97] disabled:opacity-60"
+                  className="min-h-[44px] inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-bold text-[var(--accent-on)] transition-all hover:brightness-110 active:scale-[0.97] disabled:opacity-60"
                 >
                   {state === "sending" ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />

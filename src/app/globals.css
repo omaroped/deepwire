@@ -437,7 +437,9 @@ html[data-terms="1"] body {
   background: var(--cta-bg, #a8452e);
   color: var(--accent-on, #ffffff);
   border-radius: 8px;
-  padding: 5px 12px;
+  /* D18 (w7): 44px tap floor — was 5px 12px (≈33px tall). */
+  min-height: 44px;
+  padding: 8px 16px;
   transition:
     background-color var(--dur-micro) var(--ease-standard),
     filter var(--dur-micro) var(--ease-standard);
@@ -445,6 +447,10 @@ html[data-terms="1"] body {
 .terms-accept:hover {
   background: var(--cta-bg-hover, #8f3a26);
 }
+@media (max-width: 767px) {
+  :root { --d18-bar-clearance: 92px; }
+}
+
 .terms-accept:focus-visible {
   outline: 2px solid var(--ink, #1f1d1a);
   outline-offset: 2px;

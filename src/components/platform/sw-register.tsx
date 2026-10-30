@@ -26,7 +26,7 @@ function showUpdateToast(acceptLabel: string, onAccept?: () => void): void {
   const el = document.createElement("div");
   el.setAttribute("role", "status");
   el.style.cssText = [
-    "position:fixed", "bottom:16px", "inset-inline-start:16px", "z-index:70",
+    "position:fixed", "bottom:var(--d18-bar-clearance, 16px)", "inset-inline-start:16px", "z-index:70",
     /* w7 (A11Y lane): --surface was never a defined token (the #fff fallback
        held in dark mode too — 1.23:1); --card/--hairline are themed tokens. */
     "background:var(--card, #fff)", "color:var(--ink, #222)",
@@ -41,7 +41,7 @@ function showUpdateToast(acceptLabel: string, onAccept?: () => void): void {
   btn.textContent = "↻";
   /* Accessible name for the ↻ glyph (inventory #135, via the sw-register texts file like T1/T2) */
   btn.setAttribute("aria-label", SW_REGISTER_RELOAD);
-  btn.style.cssText = "cursor:pointer;font:inherit;border:none;background:var(--cta-bg, #a8452e);color:#fff;border-radius:8px;padding:6px 10px;";
+  btn.style.cssText = "cursor:pointer;font:inherit;border:none;background:var(--cta-bg, #a8452e);color:#fff;border-radius:8px;padding:10px 14px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;"; /* D18 (w7): 44px tap floor */
   btn.addEventListener("click", () => {
     onAccept?.();
     location.reload();

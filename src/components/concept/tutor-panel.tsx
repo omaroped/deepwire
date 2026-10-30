@@ -181,7 +181,7 @@ export function TutorPanel(props: TutorPanelProps) {
               <button
                 onClick={() => onOpenChange(false)}
                 aria-label={d.common.close}
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -203,7 +203,7 @@ export function TutorPanel(props: TutorPanelProps) {
                     <button
                       key={q}
                       onClick={() => void ask(q)}
-                      className="rounded-xl border border-[var(--hairline)] bg-[var(--card)] px-3.5 py-2.5 text-start text-xs font-semibold text-[var(--ink-2)] transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--ink)]"
+                      className="min-h-[44px] rounded-xl border border-[var(--hairline)] bg-[var(--card)] px-3.5 py-2.5 text-start text-xs font-semibold text-[var(--ink-2)] transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--ink)]"
                     >
                       {q}
                     </button>
@@ -272,7 +272,7 @@ export function TutorPanel(props: TutorPanelProps) {
               {messages.length > 0 ? (
                 <button
                   onClick={() => setMessages([])}
-                  className="mt-2 flex items-center gap-1 text-[11px] font-semibold text-[var(--ink-3)] transition-colors hover:text-[var(--ink-2)]"
+                  className="mt-2 inline-flex min-h-[44px] items-center gap-1 text-[11px] font-semibold text-[var(--ink-3)] transition-colors hover:text-[var(--ink-2)]"
                 >
                   <Eraser className="h-3 w-3" aria-hidden="true" />
                   {t.clear}

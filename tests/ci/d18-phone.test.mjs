@@ -48,110 +48,14 @@ import { GENERATED_CONCEPTS } from "../../src/generated/manifest.ts";
  * key `${course}/${id}@${w}:${check}` → max failing rows observed.
  * Counts may only shrink; a NEW key fails the ratchet. */
 const D18_RED = {
-  "networking/dhcp@360:tap<44": 2,
-  "networking/dhcp@390:tap<44": 2,
-  "networking/dns@360:tap<44": 2,
-  "networking/dns@390:tap<44": 2,
-  "networking/firewall@360:tap<44": 1,
-  "networking/firewall@390:tap<44": 1,
-  "networking/http-https@360:tap<44": 1,
-  "networking/http-https@390:tap<44": 1,
-  "networking/ip-address@360:tap<44": 1,
-  "networking/ip-address@390:tap<44": 1,
-  "networking/mac-address@360:tap<44": 1,
-  "networking/mac-address@390:tap<44": 1,
-  "networking/nat@360:tap<44": 2,
-  "networking/nat@390:tap<44": 2,
-  "networking/osi@360:tap<44": 1,
-  "networking/osi@390:tap<44": 1,
-  "networking/packets@360:tap<44": 1,
-  "networking/packets@390:tap<44": 1,
-  "networking/ports@360:tap<44": 1,
-  "networking/ports@390:tap<44": 1,
-  "networking/router-switch@360:tap<44": 2,
-  "networking/router-switch@390:tap<44": 2,
-  "networking/subnetting@360:tap<44": 2,
-  "networking/subnetting@390:tap<44": 1,
-  "networking/tcp-udp@360:tap<44": 2,
-  "networking/tcp-udp@390:tap<44": 1,
-  "networking/tls@360:tap<44": 2,
-  "networking/tls@390:tap<44": 2,
-  "networking/vpn@360:tap<44": 2,
-  "networking/vpn@390:tap<44": 2,
-  "python/py-conditions@360:tap<44": 1,
-  "python/py-conditions@390:tap<44": 1,
-  "python/py-dicts@360:tap<44": 1,
-  "python/py-dicts@390:tap<44": 1,
-  "python/py-exceptions@360:tap<44": 1,
-  "python/py-exceptions@390:tap<44": 1,
-  "python/py-files@360:tap<44": 1,
-  "python/py-files@390:tap<44": 1,
-  "python/py-functions@360:tap<44": 1,
-  "python/py-functions@360:text<12": 2,
-  "python/py-functions@390:tap<44": 1,
-  "python/py-functions@390:text<12": 2,
-  "python/py-libraries@360:tap<44": 1,
-  "python/py-libraries@390:tap<44": 1,
-  "python/py-lists@360:tap<44": 1,
-  "python/py-lists@360:text<12": 2,
-  "python/py-lists@390:tap<44": 1,
-  "python/py-lists@390:text<12": 3,
-  "python/py-loops@360:tap<44": 1,
-  "python/py-loops@390:tap<44": 1,
-  "python/py-modules@360:tap<44": 1,
-  "python/py-modules@390:tap<44": 1,
-  "python/py-oop@360:tap<44": 1,
-  "python/py-oop@390:tap<44": 1,
-  "python/py-operators@360:tap<44": 1,
-  "python/py-operators@360:text<12": 9,
-  "python/py-operators@390:tap<44": 1,
-  "python/py-operators@390:text<12": 6,
-  "python/py-sets@360:tap<44": 1,
-  "python/py-sets@360:text<12": 2,
-  "python/py-sets@390:tap<44": 1,
-  "python/py-sets@390:text<12": 2,
-  "python/py-tuples@360:tap<44": 1,
-  "python/py-tuples@390:tap<44": 1,
-  "python/py-types@360:tap<44": 1,
-  "python/py-types@390:tap<44": 1,
-  "python/py-variables@360:tap<44": 1,
-  "python/py-variables@390:tap<44": 1,
-  "robotics/rb-actuators@360:tap<44": 2,
+  "python/py-sets@360:text<12": 1,
+  "python/py-sets@390:text<12": 1,
   "robotics/rb-actuators@360:text<12": 9,
-  "robotics/rb-actuators@390:tap<44": 2,
-  "robotics/rb-ai@360:tap<44": 2,
-  "robotics/rb-ai@390:tap<44": 2,
-  "robotics/rb-frames@360:tap<44": 2,
   "robotics/rb-frames@360:text<12": 9,
-  "robotics/rb-frames@390:tap<44": 1,
-  "robotics/rb-fsm@360:tap<44": 2,
-  "robotics/rb-fsm@390:tap<44": 2,
-  "robotics/rb-ik@360:tap<44": 2,
-  "robotics/rb-ik@390:tap<44": 1,
-  "robotics/rb-kinematics@360:tap<44": 2,
-  "robotics/rb-kinematics@390:tap<44": 2,
-  "robotics/rb-localization@360:tap<44": 1,
-  "robotics/rb-localization@390:tap<44": 1,
-  "robotics/rb-pid@360:tap<44": 2,
   "robotics/rb-pid@360:text<12": 9,
-  "robotics/rb-pid@390:tap<44": 2,
-  "robotics/rb-planning@360:tap<44": 2,
   "robotics/rb-planning@360:text<12": 8,
-  "robotics/rb-planning@390:tap<44": 1,
-  "robotics/rb-ros@360:tap<44": 2,
-  "robotics/rb-ros@390:tap<44": 2,
-  "robotics/rb-safety@360:tap<44": 2,
-  "robotics/rb-safety@390:tap<44": 2,
-  "robotics/rb-see-think-act@360:tap<44": 2,
-  "robotics/rb-see-think-act@390:tap<44": 2,
-  "robotics/rb-sensors@360:tap<44": 2,
   "robotics/rb-sensors@360:text<12": 9,
-  "robotics/rb-sensors@390:tap<44": 1,
-  "robotics/rb-slam@360:tap<44": 2,
   "robotics/rb-slam@360:text<12": 4,
-  "robotics/rb-slam@390:tap<44": 2,
-  "robotics/rb-vision@360:tap<44": 2,
-  "robotics/rb-vision@390:tap<44": 1,
 };
 
 const VIEWPORTS = [[390, 844], [360, 740]];
@@ -169,7 +73,7 @@ const rows = []; // { key, course, id, w, check, detail }
 const shotPaths = [];
 
 /* ---------- in-page measurement helpers ---------- */
-const measure = () => {
+const measure = async () => {
   const vw = window.innerWidth, vh = window.innerHeight;
   const visible = (el) => {
     const r = el.getBoundingClientRect();
@@ -190,28 +94,50 @@ const measure = () => {
   if (root && root.scrollWidth > root.clientWidth + 1)
     hScroll.push(`overlay-root ${root.scrollWidth}>${root.clientWidth}`);
 
-  /* 2. rendered text < 12 px effective */
+  /* 2. rendered text < 12 px effective — measured at its STABLE size:
+     two samples 700 ms apart, a node is red only if < 12 px in BOTH.
+     A token that shrinks to vanish (py-sets' duplicate dissolving at
+     the gate, scale → 0.45 then opacity → 0) is a transient animation
+     state, not a reading surface; static small text stays red. */
   const smallText = [];
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  const seen = new Set();
-  while (walker.nextNode()) {
-    const t = walker.currentNode;
-    if (!t.textContent.trim()) continue;
-    const el = t.parentElement;
-    if (!el || seen.has(el)) continue;
-    seen.add(el);
-    const r = visible(el);
-    if (!r) continue;
-    const cs = getComputedStyle(el);
-    let px;
-    if (inSvg(el)) {
-      const ctm = el.getScreenCTM();
-      if (!ctm) continue;
-      px = parseFloat(cs.fontSize) * Math.abs(ctm.a);
-    } else {
-      px = parseFloat(cs.fontSize);
+  const textPx = () => {
+    const found = new Map();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const seen = new Set();
+    while (walker.nextNode()) {
+      const t = walker.currentNode;
+      if (!t.textContent.trim()) continue;
+      const el = t.parentElement;
+      if (!el || seen.has(el)) continue;
+      seen.add(el);
+      const r = visible(el);
+      if (!r) continue;
+      const key = `${t.textContent.trim().slice(0, 24)}@${Math.round(r.x)},${Math.round(r.y)}`;
+      const cs = getComputedStyle(el);
+      let px;
+      if (inSvg(el)) {
+        const ctm = el.getScreenCTM();
+        if (!ctm) continue;
+        px = parseFloat(cs.fontSize) * Math.abs(ctm.a);
+      } else {
+        px = parseFloat(cs.fontSize);
+      }
+      found.set(key, Math.max(found.get(key) ?? 0, px));
     }
-    if (px < 12 - 0.01) smallText.push(`${px.toFixed(1)}px "${t.textContent.trim().slice(0, 24)}"`);
+    return found;
+  };
+  const sampleA = textPx();
+  await new Promise((res) => setTimeout(res, 700));
+  const sampleB = textPx();
+  await new Promise((res) => setTimeout(res, 1500));
+  const sampleC = textPx();
+  /* red only if < 12 px in EVERY sample — a node gone by the late sample
+     (one-shot dissolve finished, opacity 0) was a transient state */
+  for (const [key, a] of sampleA) {
+    const b = sampleB.get(key), c = sampleC.get(key);
+    if (b === undefined || c === undefined) continue;
+    const px = Math.max(a, b, c);
+    if (px < 12 - 0.01) smallText.push(`${px.toFixed(1)}px "${key.split("@")[0]}"`);
   }
 
   /* 3. tap targets ≥ 44 px */
@@ -262,7 +188,12 @@ try {
         }
         /* the stage lazy-loads; phone-note pages never render it */
         await page.waitForSelector("svg.dw-stage-svg, .max-md\\:block, [role=dialog]", { timeout: 20_000 }).catch(() => {});
-        await page.waitForTimeout(1400);
+        /* D18 (w7): measure the SETTLED scene — framer entrances scale the
+           text groups while they run, and a 1.4 s sample caught groups
+           mid-entrance (py-operators "=" read 8.4 px mid-flight, 13.9 px
+           settled). 3 s + the render above = past every one-shot entrance
+           on the slowest concept. */
+        await page.waitForTimeout(3000);
         const m = await page.evaluate(measure);
         for (const d of m.hScroll) rows.push({ course: c.course, id: c.id, w, check: "h-scroll", detail: d });
         for (const d of m.smallText.slice(0, 8)) rows.push({ course: c.course, id: c.id, w, check: "text<12", detail: d });

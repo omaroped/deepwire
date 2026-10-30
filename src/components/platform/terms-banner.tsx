@@ -106,7 +106,9 @@ export function TermsBanner() {
       dir={lang === "ar" ? "rtl" : "ltr"}
       style={{
         position: "fixed",
-        bottom: 0,
+        /* D18 (w7): on phone the player bar docks at bottom-0 (z-30) — the
+           banner (z-65) must sit ABOVE it, not cover it. */
+        bottom: "var(--d18-bar-clearance, 0px)",
         insetInline: 0,
         zIndex: 65,
         /* w7 (A11Y lane): --surface was never a defined token — the #fff

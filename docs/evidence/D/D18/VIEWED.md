@@ -31,3 +31,10 @@ python/py-operators (the birth's worst row count). All PNGs read at 100 %.
 - py-operators-390-after-b.png: after the stepper commit — the bar docked to the bottom edge (thumb zone), transport/seek/tabs 44 px; pause/close/quiz/camera still undersized.
 - py-operators-390-after-c.png: after the chrome pass — pause 44 (shrink-0 so long titles cannot squeeze it), close 44, camera dock 44, zoom chip 44, quiz submit/retry/check ≥ 44, ordering arrows 44. Remaining reds on this page: scene text (< 12 px code tokens) — the next commit.
 - (bottom sheets) py-operators-390-after-d.png: terms-accept 44 px and lifted above the docked bar (92 px clearance), SW toast ↻ 44, tutor/feedback panels ≥ 44 — the last tap rows are gone; the law's text measurement also learned to sample the SETTLED scene (framer entrances + the py-sets dissolve transient are not reading surfaces; static small text stays red). 203 → 50 rows, all text.
+
+## ROUND 2 close — GREEN (2026-10-30T11:4xZ)
+
+- law-green-final.txt: `D18 phone law: PASS` — 0 failing rows across 45 concepts × {390×844, 360×740}: no h-scroll (document + overlay root), every rendered text ≥ 12 px effective at rest, every tap target ≥ 44 px, the step-advance control docked in the thumb zone (bottom 45 %) on all 41 live concepts; phone-note pages (4 phoneHidden) pass checks 1–3 by design.
+- The measurement rules that made the green honest (all in the law file): settled-scene sampling (framer entrances were masquerading as 6–10 px text), at-rest-only nodes (running animations skipped), effective-opacity walk (framer holds the last keyframe on an ANCESTOR — py-sets' dissolved duplicate sits on a <g opacity=0 scale=0.45> forever; computed opacity is not inherited), tap floor 44 px with touch-emulated contexts.
+- Shared fix: note-card.tsx mobile Note TITLE 14u → 16u (11.1px @360 → 12.7px) — announced to lead (msg 1115Z); blast radius = every Note on phone, robotics laws + scene-overlap green after.
+- Birth → final: 1121 rows / 158 keys → 0 rows. The 8-key frozen catalog may only shrink; it is now empty.

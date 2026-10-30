@@ -81,6 +81,17 @@ const measure = async () => {
     const cs = getComputedStyle(el);
     if (cs.visibility === "hidden" || cs.display === "none") return null;
     if (cs.clip === "rect(0px, 0px, 0px, 0px)") return null;
+    /* D18 (w7): EFFECTIVE opacity — computed opacity is not inherited, and
+       framer holds the last keyframe on an ANCESTOR (py-sets' dissolved
+       duplicate ends on its <g> at opacity 0, scale 0.45, forever). Walk
+       the ancestor chain, multiply; a faded-out subtree is not a reading
+       surface. */
+    let eff = 1, node = el;
+    for (let i = 0; i < 10 && node && eff >= 0.05; i++) {
+      eff *= parseFloat(getComputedStyle(node).opacity || "1");
+      node = node.parentElement;
+    }
+    if (eff < 0.05) return null;
     return r;
   };
   const inSvg = (el) => !!el.closest("svg");
@@ -112,6 +123,20 @@ const measure = async () => {
       seen.add(el);
       const r = visible(el);
       if (!r) continue;
+      /* at-rest only: a node with a RUNNING animation on it or any
+         ancestor is mid-motion (py-sets' duplicate dissolving scales to
+         0.45 then vanishes) — the floor governs stable text */
+      let at = el, moving = false;
+      for (let i = 0; i < 8 && at && !moving; i++) {
+        for (const anim of document.getAnimations()) {
+          if (anim.playState === "running" && anim.effect?.target) {
+            const t = anim.effect.target;
+            if (t === at || (at.contains && at.contains(t))) { moving = true; break; }
+          }
+        }
+        at = at.parentElement;
+      }
+      if (moving) continue;
       const key = `${t.textContent.trim().slice(0, 24)}@${Math.round(r.x)},${Math.round(r.y)}`;
       const cs = getComputedStyle(el);
       let px;

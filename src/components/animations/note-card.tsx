@@ -141,8 +141,9 @@ export function Note({
     <g data-dw-layer={layer}>
       <rect x={x} y={y} width={w} height={h} rx={10} fill="var(--card)" stroke={color} strokeWidth={1.4} className={lift ? "dw-elev" : undefined} />
       <rect x={barX} y={y} width={3.5} height={h} rx={2} fill={color} />
+      {/* D18 (w7): the title rode a hardcoded 14u — 11.1px rendered @360, under the phone text floor; the body already tracks the caller size. */}
       {title ? (
-        <MixedLbl x={textX} y={y + 24} size={14} weight={700} baseline="alphabetic" anchor="start" text={title} />
+        <MixedLbl x={textX} y={y + 24} size={16} weight={700} baseline="alphabetic" anchor="start" text={title} />
       ) : null}
       {rows.map((lineRows, i) =>
         lineRows.map((row, j) => {

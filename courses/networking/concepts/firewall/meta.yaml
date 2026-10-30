@@ -10,5 +10,5 @@ title:
 tagline:
   ar: حارس نقاط العبور
   en: Guardian of the crossing points
-# P1 learner-path fail (docs/director/P1-learner-path.md) — unlisted until it passes
-phoneHidden: true
+# phone scene passes the P1 bar (un-hide audit 2026-10-30, w2: 390+360 AR+EN)
+phoneHidden: false

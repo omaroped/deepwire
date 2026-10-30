@@ -238,18 +238,6 @@ const ALLOWED = [
   /* ---- riders surfaced by CONTAIN_TOL 16 → 4 (ORDERS 2026-10-29 16:44 (b)):
    * by-eye-passed flush pokes, now NAMED entries instead of tolerance ---- */
   {
-    scene: "firewall", step: "MStepStateful", locale: "en", kind: "box",
-    text: "L:connRow", target: "rect@170,105 620×100",
-    why: "first firing under CONTAIN_TOL=4: the EN conn-track row label pokes 6.6u (≈2.5px at 390) past its card — flush-pixel territory, the scene passed review; named per (b) instead of loosening the tolerance",
-    owner: "w2", deleteWhen: "any geometry or copy change to the conn-track card (re-measure then)",
-  },
-  {
-    scene: "firewall", step: "MStepStateful", locale: "ar", kind: "box",
-    text: "L:connRow", target: "rect@170,105 620×100",
-    why: "same rider as the EN entry — the AR row measures within 6.6u of it under the shaping model",
-    owner: "w2", deleteWhen: "same as the EN entry",
-  },
-  {
     scene: "http-https", step: "MStepHttps", locale: "en", kind: "box",
     text: "L:scrambled", target: "rect@360,150 300×180",
     why: "first firing under CONTAIN_TOL=4: the EN scrambled-line label pokes 7.6u (≈2.9px) past the card — flush-pixel territory, scene ACCEPTED at review; named per (b)",
@@ -364,12 +352,6 @@ const ALLOWED = [
     text: "Check@590,172", target: "rect@554,136 398×72",
     why: "Law 7c's re-positioned check (ORDERS 14:07 fix, icon 590 / label 782) lives INSIDE the unwrap card by design — the card composes icon + label; the glyph law flags any icon-on-card, so the reviewed design is named here",
     owner: "w2", deleteWhen: "the unwrap card or the check changes geometry (re-check then)",
-  },
-  {
-    scene: "firewall", step: "MStepDefault", locale: "ar", kind: "pill",
-    text: "L:whitelist", target: "Chip@480,130",
-    why: "found by this law (P0b, first run): the AR whitelist label + the 22u padding contract exceeds the chip's authored w by 32.3u — the label renders on the stroke (the exact defect class the Director rejected on vpn EN s4); scene landed 1a521ddd, not yet reviewed",
-    owner: "w2", deleteWhen: "the chip w fits the AR label + 22u (or the label shrinks)",
   },
   {
     scene: "mac-address", step: "MStepOui", locale: "ar", kind: "pill",
@@ -1593,6 +1575,30 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
     ok(`selftest (red-before): the detector fires on the rejected osi EN s5 card (340u card vs the 408.5u line — the old PNG)`, hit("en") != null);
     ok(`selftest (precision): the shorter AR «كما كُتبت تمامًا» clears the old card — no false positive`, hit("ar") == null);
     ok(`selftest (green-after): the live osi s5 holds NO containment firing for the bare-message card (the 452u card carries the 408.5u line — the un-hide audit fix)`, !reports.find((r) => r.slug === "osi").contain.some((f) => f.kind === "box" && f.text === "L:asWritten"));
+  }
+  { /* red-before fixtures: the rejected firewall s4/s5 geometry (the two
+       P0b riders — connRow EN+AR 6.6u poke off the old 580u band, and the
+       AR whitelist pill 32.3u over the old w=440 chip). The selftest patches
+       the live source back to the DOCUMENTED rejected geometry, re-runs the
+       detector on those fixtures, and asserts ALL THREE firings. Green-after:
+       the LIVE scene holds none of them (the entries are deleted — any live
+       firing fails the main run red). */
+    const fwSrc = fs.readFileSync(path.join(NET, "firewall-scene-mobile-steps.tsx"), "utf8");
+    const stale = fwSrc
+      .replace("x={170} y={96} width={620} height={110}", "x={170} y={105} width={620} height={100}")
+      .replace("<Lbl x={480} y={174} size={38} weight={700} anchor=\"middle\" fill={GREEN}>", "<Lbl x={480} y={188} size={38} weight={700} anchor=\"middle\" fill={GREEN}>")
+      .replace("x={175} y={150} width={610} height={50}", "x={190} y={161} width={580} height={38}")
+      .replace("<Chip x={480} y={130} label={L.whitelist} color={GREEN} fontSize={38} h={54} w={478} />", "<Chip x={480} y={130} label={L.whitelist} color={GREEN} fontSize={38} h={54} w={440} />");
+    ok(`selftest (fixture): the stale-geometry patches applied (band 580 @ y=188, whitelist w=440 — the P0b PNGs)`, stale !== fwSrc && stale.includes("width={580}") && stale.includes("w={440}"));
+    const labelsMod = await import(path.join(NET, "firewall-labels.ts"));
+    const fwStale = extractScene("firewall", stale, labelsMod.FIREWALL_SCENE_LABELS);
+    const connHit = (loc) => fwStale.contain.find((f) => f.kind === "box" && f.step === "MStepStateful" && f.locale === loc && f.text === "L:connRow");
+    const wlHit = (loc) => fwStale.contain.find((f) => f.kind === "pill" && f.step === "MStepDefault" && f.locale === loc && f.text === "L:whitelist");
+    ok(`selftest (red-before): the detector fires on the rejected firewall EN connRow band (580u band vs the ~593u line)`, connHit("en") != null);
+    ok(`selftest (red-before): the AR connRow rider fires on the same fixture`, connHit("ar") != null);
+    ok(`selftest (red-before): the AR whitelist pill contract fires on the rejected w=440 chip (label+22 > 440 by 32.3u)`, wlHit("ar") != null);
+    const fwLive = reports.find((r) => r.slug === "firewall");
+    ok(`selftest (green-after): the live firewall holds NONE of the three rejected firings (the 610u band + the w=478 chip — the un-hide audit fix)`, !fwLive.contain.some((f) => (f.step === "MStepStateful" && f.text === "L:connRow") || (f.step === "MStepDefault" && f.text === "L:whitelist" && f.kind === "pill")));
   }
   { /* the live vpn containment findings must ALL be allow-listed: the rejection debt (the pill contract + the panel row) died with this re-land; what remains are w4's NAMED by-design riders (the tunnel chip's 3u gap, the unwrap-card check icon's in-card placement — both carried why+owner+deleteWhen) */
     const vpnLiveNow = reports.find((r) => r.slug === "vpn");

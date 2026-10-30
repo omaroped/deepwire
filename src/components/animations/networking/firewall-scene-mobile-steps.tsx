@@ -228,19 +228,24 @@ export function MStepStateful({ labels: L }: { labels: FirewallLabels }) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        {/* the connection table above the gate — and its verdict row */}
+        {/* the connection table above the gate — and its verdict row.
+            Un-hide audit 2026-10-30: the card grows upward (y=96, h=112)
+            and the rule band widens to 610 u (x=175..785) — the connRow
+            token line measures ~593 u, the old 580 u band poked it 6.6 u
+            per side (the gate's EN+AR riders); connRow re-seats at y=174
+            inside the 150..200 band with clean margins both axes */}
         <motion.g initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
-          <rect x={170} y={105} width={620} height={100} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2} />
-          <Lbl x={480} y={135} size={38} weight={700} fill="var(--ink)" anchor="middle">
+          <rect x={170} y={96} width={620} height={110} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2} />
+          <Lbl x={480} y={120} size={38} weight={700} fill="var(--ink)" anchor="middle">
             {L.connTable}
           </Lbl>
           <motion.rect
-            x={190} y={161} width={580} height={38} rx={8}
+            x={175} y={150} width={610} height={50} rx={8}
             fill={`color-mix(in srgb, ${GREEN} 14%, var(--card))`}
             stroke={GREEN} strokeWidth={1.8}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1, duration: 0.3 }}
           />
-          <Lbl x={480} y={188} size={38} weight={700} anchor="middle" fill={GREEN}>
+          <Lbl x={480} y={174} size={38} weight={700} anchor="middle" fill={GREEN}>
             {L.connRow}
           </Lbl>
         </motion.g>
@@ -298,9 +303,11 @@ export function MStepDefault({ labels: L }: { labels: FirewallLabels }) {
         <Device x={110} y={300} kind="laptop" color={CYAN} scale={1.1} />
         <MWall x={440} y={180} h={260} />
         <Device x={830} y={300} kind="cloud" color="var(--ink-2)" scale={1.1} />
-        {/* the whitelist above the gate */}
+        {/* the whitelist above the gate — w=478: the AR label measures
+            ~450 u, the old 440 u chip put it 32.3 u over the pill contract
+            (the gate's AR rider — label rendered on the stroke) */}
         <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...EASE }}>
-          <Chip x={480} y={130} label={L.whitelist} color={GREEN} fontSize={38} h={54} w={440} />
+          <Chip x={480} y={130} label={L.whitelist} color={GREEN} fontSize={38} h={54} w={478} />
         </motion.g>
         {/* the packets and their verdicts */}
         {packets.map((p, i) => (

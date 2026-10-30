@@ -79,10 +79,32 @@ ok("the deny bin catches the dropped", STEPS.includes("{L.denyBin}") && STEPS.in
   ok("the first-match caption clears the passes chip (caption right < chip left)", 360 + 240 < 750 - 100, `caption right ${360 + 240} vs chip left ${750 - 100}`);
   /* s3: the reply-blocked chip must clear the stop cross */
   ok("the reply-blocked chip clears the stop cross (chip left > cross right)", 730 - 150 > 544 + ICON_R, `chip left ${730 - 150} vs cross right ${544 + ICON_R}`);
-  /* s4: the conn-matched verdict row (full-width, y 211..265) must clear the table (205), the wall (270) and the green check (363) */
-  ok("the conn-matched verdict clears the ledger above and the wall below (y-disjoint)", 238 - CHIP_HALF > 205 && 238 + CHIP_HALF < 270, `row ${238 - CHIP_HALF}..${238 + CHIP_HALF}`);
-  ok("the conn-matched verdict clears the green check (y-disjoint)", 238 + CHIP_HALF < 386 - ICON_R, `row bottom ${238 + CHIP_HALF} vs check top ${386 - ICON_R}`);
-  /* s5: the whitelist chip bottom must clear the :443 check top */
+  /* s4: the table card, the rule band and the connRow label — parsed from
+     the source (the un-hide audit geometry, 2026-10-30) */
+  const card = STEPS.match(/rect x=\{170\} y=\{(\d+)\} width=\{620\} height=\{(\d+)\}/);
+  const band = STEPS.match(/x=\{(\d+)\} y=\{(\d+)\} width=\{(\d+)\} height=\{(\d+)\} rx=\{8\}/);
+  const connRowY = Number(STEPS.match(/Lbl x=\{480\} y=\{(\d+)\} size=\{38\} weight=\{700\} anchor="middle" fill=\{GREEN\}/)[1]);
+  ok("the s4 table card is authored (y, h)", !!card && !!band);
+  if (card && band) {
+    const cardTop = Number(card[1]), cardBottom = cardTop + Number(card[2]);
+    const bandX = Number(band[1]), bandY = Number(band[2]), bandW = Number(band[3]), bandBottom = bandY + Number(band[4]);
+    const HALF = 22; /* the 38 u label half-height with Arabic ascenders */
+    /* the connRow token line measures ~593 u — the band must carry it with
+       margins on BOTH axes (the old 580 u band poked it 6.6 u per side) */
+    ok("the s4 rule band carries the ~593 u connRow line with ≥ 8 u per side", bandW >= 593 + 16, `band w ${bandW}`);
+    ok("the s4 connRow label sits inside the rule band", connRowY - HALF >= bandY && connRowY + HALF <= bandBottom, `label ${connRowY - HALF}..${connRowY + HALF} vs band ${bandY}..${bandBottom}`);
+    ok("the s4 rule band sits inside the table card", bandX >= 170 && bandX + bandW <= 170 + 620 && bandY >= cardTop && bandBottom <= cardBottom, `band ${bandX}..${bandX + bandW} × ${bandY}..${bandBottom} vs card 170..790 × ${cardTop}..${cardBottom}`);
+    /* the conn-matched verdict row (full-width, y 211..265) must clear the
+       card (≥ 4 u — the pair law's merge floor), the wall (270) and the
+       green check (363) */
+    ok("the conn-matched verdict clears the ledger above and the wall below (y-disjoint)", 238 - CHIP_HALF - cardBottom >= 4 && 238 + CHIP_HALF < 270, `gap ${238 - CHIP_HALF - cardBottom}, row ${238 - CHIP_HALF}..${238 + CHIP_HALF}`);
+    ok("the conn-matched verdict clears the green check (y-disjoint)", 238 + CHIP_HALF < 386 - ICON_R, `row bottom ${238 + CHIP_HALF} vs check top ${386 - ICON_R}`);
+  }
+  /* s5: the whitelist chip must carry the AR label (+ the 22 u padding
+     contract) — the AR label measures ~450.3 u, the old w=440 chip put it
+     32.3 u over (the label rendered on the stroke) */
+  const wlW = Number(STEPS.match(/Chip x=\{480\} y=\{130\} label=\{L\.whitelist\} color=\{GREEN\} fontSize=\{38\} h=\{54\} w=\{(\d+)\}/)[1]);
+  ok("the s5 whitelist chip carries the ~450 u AR label + 22 u contract", wlW >= 450.3 + 22, `chip w ${wlW}`);
   ok("the whitelist chip clears the :443 check (chip bottom < check top)", 130 + CHIP_HALF < 190 - ICON_R, `chip bottom ${130 + CHIP_HALF} vs check top ${190 - ICON_R}`);
   /* s5: the deny-default chip must clear the deny-bin label (y-disjoint) */
   ok("the deny-default chip clears the deny-bin label (chip bottom < label top)", 455 + CHIP_HALF < 514 - 22, `chip bottom ${455 + CHIP_HALF} vs label top ${514 - 22}`);

@@ -363,7 +363,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Firewall",
     "tagline": "حارس نقاط العبور",
     "taglineEn": "Guardian of the crossing points",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "vpn",

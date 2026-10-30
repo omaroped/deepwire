@@ -233,7 +233,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "MAC Address",
     "tagline": "البصمة الفيزيائية لبطاقة الشبكة",
     "taglineEn": "The physical fingerprint of your NIC",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "packets",

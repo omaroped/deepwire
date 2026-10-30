@@ -10,5 +10,5 @@ title:
 tagline:
   ar: البصمة الفيزيائية لبطاقة الشبكة
   en: The physical fingerprint of your NIC
-# P1 learner-path fail (docs/director/P1-learner-path.md) — unlisted until it passes
-phoneHidden: true
+# P1 learner-path row PASSED AR+EN at 390 (D14-net un-hide audit w3, 2026-10-30) — phoneHidden off per ORDERS 00:30
+phoneHidden: false

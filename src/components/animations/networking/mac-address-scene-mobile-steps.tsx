@@ -190,7 +190,8 @@ export function MStepOui({ labels: L }: { labels: MacLabels }) {
           {MAC}
         </text>
         {/* the divider at the middle colon */}
-        <motion.line x1={divX} y1={92} x2={divX} y2={308} stroke="var(--danger)" strokeWidth={3} strokeDasharray="8 7" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 0.35 }} />
+        <motion.line x1={divX} y1={92} x2={divX} y2={308} stroke="var(--danger)" strokeWidth={3} strokeDasharray="8 7"
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 0.35 }} />
         {PAIRS.map((p, i) => {
           const x = startX + i * (cardW + gap);
           const cx = x + cardW / 2;
@@ -254,14 +255,20 @@ export function MStepLocal({ labels: L }: { labels: MacLabels }) {
         </Lbl>
         {/* the switch table — real ports */}
         <motion.g initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, ...EASE }}>
-          <rect x={250} y={124} width={670} height={126} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-          <Lbl x={525} y={152} size={38} weight={700} fill="var(--ink)">
+          {/* un-hide audit fix (w3, ORDERS 00:30): the vt detector measured
+              the 38 u title overlapping row 1 by 21% at 40 u delta (the bold
+              AR title box is taller than its layout y suggests). Spread the
+              rows: title → row1 ≥ 48 u, row1 → row2 = 42 u (proven safe),
+              card grown 126 → 146 (bottom 270 still clears the 280 wires and
+              the 310 member rows). */}
+          <rect x={250} y={124} width={670} height={146} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
+          <Lbl x={525} y={148} size={38} weight={700} fill="var(--ink)">
             {L.switchTable}
           </Lbl>
-          <Lbl x={282} y={192} size={38} anchor="start" fill="var(--ink-2)">
+          <Lbl x={282} y={196} size={38} anchor="start" fill="var(--ink-2)">
             {L.tableRowPhone}
           </Lbl>
-          <Lbl x={282} y={234} size={38} anchor="start" fill={GREEN}>
+          <Lbl x={282} y={238} size={38} anchor="start" fill={GREEN}>
             {L.tableRowLaptop}
           </Lbl>
         </motion.g>

@@ -103,6 +103,32 @@ ok("no Math.random anywhere in the mobile steps", (STEPS.match(/Math\.random\(/g
   );
 }
 
+/* ---------- Law 7c (un-hide audit, w3): the s4 table rows are disjoint ----------
+ * The vt detector measured the 38 u bold title overlapping table row 1 by 21%
+ * (both langs, 390) at the authored 40 u delta — the re-layout spreads the
+ * rows (title 148 / row1 196 / row2 238, card 124+146). These pins keep the
+ * disjointness from regressing. */
+{
+  const titleY = Number(STEPS.match(/Lbl x=\{525\} y=\{(\d+)\} size=\{38\} weight=\{700\}/)[1]);
+  const row1Y = Number(STEPS.match(/Lbl x=\{282\} y=\{(\d+)\} size=\{38\} anchor="start" fill="var\(--ink-2\)"/)[1]);
+  const row2Y = Number(STEPS.match(/Lbl x=\{282\} y=\{(\d+)\} size=\{38\} anchor="start" fill=\{GREEN\}/)[1]);
+  const cardY = Number(STEPS.match(/rect x=\{250\} y=\{(\d+)\} width=\{670\}/)[1]);
+  const cardH = Number(STEPS.match(/rect x=\{250\} y=\{\d+\} width=\{670\} height=\{(\d+)\}/)[1]);
+  ok("s4: title clears row 1 (delta ≥ 46 u)", row1Y - titleY >= 46, `delta ${row1Y - titleY}`);
+  ok("s4: row 1 clears row 2 (delta ≥ 40 u)", row2Y - row1Y >= 40, `delta ${row2Y - row1Y}`);
+  ok("s4: row 2 stays inside the card (bottom + 26 ≤ card bottom)", row2Y + 26 <= cardY + cardH, `row2 bottom ${row2Y + 26} vs card bottom ${cardY + cardH}`);
+  ok("s4: card bottom clears the member wires (≤ 276)", cardY + cardH <= 276, `card bottom ${cardY + cardH}`);
+}
+
+/* ---------- Law 9: the un-hide (ORDERS 00:30, g1 dhcp Law-9 pattern) ---------- */
+{
+  const META = readFileSync(new URL("../../courses/networking/concepts/mac-address/meta.yaml", import.meta.url), "utf8");
+  const MANIFEST = readFileSync(new URL("../../src/generated/manifest.ts", import.meta.url), "utf8");
+  ok("mac-address meta.yaml sets phoneHidden: false", /^phoneHidden:\s*false$/m.test(META));
+  ok("mac-address is not phoneHidden in the generated manifest", /"id":\s*"mac-address"[\s\S]*?"phoneHidden":\s*false/.test(MANIFEST));
+  ok("no mobile-steps line exceeds 160 chars", STEPS.split("\n").every((l) => l.length <= 160));
+}
+
 /* ---------- Law 8: the desktop scene keeps its line budget ---------- */
 ok("the desktop scene stays within its 402-line baseline", SCENE.split("\n").length <= 402);
 ok("the barrel re-exports every step the scene wires", ["MStepTwoCards", "MStepFormat", "MStepOui", "MStepLocal", "MStepPrivacy"].every((s) => BARREL.includes(s)));

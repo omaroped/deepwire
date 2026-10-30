@@ -47,7 +47,12 @@ hazard note — the same fix applies here).
   (title clear of both rows), member dots + wires, the three replacement
   chips, panel (address replaced / IP × 3 hops). Crops:
   w2-mac-m-{ar,en}-s4-zoom-switch-table.png — the title/row gap is sharp
-  at 3× in both langs.
+  at 3× in both langs. CORRECTED 04:45 (the Director's graze): the member
+  wires' old cubics cut the card's bottom-left corner (they cleared their
+  START points, not the curve midpoints) — both wires are RE-ROUTED
+  through the corridor under the card (y ≥ 278 while x ≥ 244) and re-shot;
+  the fresh zooms show the card fully clear with both dashed links riding
+  below its bottom edge and lifting to the switch past its left corner.
 - w2-mac-m-ar-s5-390.png / w2-mac-m-en-s5-390.png: privacy — original
   address chip, HomeNet/CafeWiFi/MallFree rows, random temporary caption,
   panel (9E:7D:22:… per network / no one can follow your footsteps). Crops:

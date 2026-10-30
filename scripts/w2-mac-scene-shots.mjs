@@ -63,6 +63,31 @@ for (const lang of ["ar", "en"]) {
       hashes.push(`${createHash("md5").update(await readFile(crop)).digest("hex")}  ${crop.split("/").pop()}`);
       console.log(`shot ${lang} s3 zoom ${c.name}`);
     }
+    /* the s4 zoom (ORDERS 04:45, dsf ×3): the re-routed member wires and
+       the switch-table card — stage 36,90 888×260 covers the LAN box,
+       the card, both wire corridors and the lifts to the switch */
+    if (step === 4) {
+      const zpage = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+      await zpage.goto(`${BASE}/${lang}/networking/mac-address?step=4`, { waitUntil: "networkidle", timeout: 90000 });
+      await zpage.waitForTimeout(700);
+      const zaccept = zpage.locator(".terms-accept");
+      if (await zaccept.isVisible().catch(() => false)) { await zaccept.click(); await zpage.waitForTimeout(250); }
+      await zpage.waitForTimeout(3400);
+      const zclip = await zpage.evaluate(({ cx, cy, cw, ch }) => {
+        const svg = [...document.querySelectorAll("svg")].find((s) => s.getBoundingClientRect().height > 150);
+        const b = svg.getBoundingClientRect();
+        return { x: b.left + (cx / 960) * b.width, y: b.top + (cy / 540) * b.height, width: (cw / 960) * b.width, height: (ch / 540) * b.height };
+      }, { cx: 36, cy: 90, cw: 888, ch: 260 });
+      const zpad = 6;
+      const crop = resolve(OUT, `w2-mac-m-${lang}-s4-zoom-switch-table.png`);
+      await zpage.screenshot({
+        path: crop,
+        clip: { x: zclip.x - zpad, y: zclip.y - zpad, width: zclip.width + 2 * zpad, height: zclip.height + 2 * zpad },
+      });
+      hashes.push(`${createHash("md5").update(await readFile(crop)).digest("hex")}  ${crop.split("/").pop()}`);
+      console.log(`shot ${lang} s4 zoom switch-table`);
+      await zpage.close();
+    }
     await page.close();
   }
 }

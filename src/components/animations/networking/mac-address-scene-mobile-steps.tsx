@@ -284,8 +284,26 @@ export function MStepLocal({ labels: L }: { labels: MacLabels }) {
             {L.laptop}
           </Lbl>
         </motion.g>
-        <Wire d="M 470 282 C 360 282 240 240 172 208" color={BLUE} width={2.4} flow flowSpeed={3} glowClass="dw-glow-networking" />
-        <Wire d="M 770 280 C 620 288 340 292 196 220" color={GREEN} width={2.4} flow flowSpeed={3} glowClass="dw-glow-green" />
+        {/* ORDERS 04:45 graze fix (w3): both member wires are re-routed
+            through the corridor UNDER the switch-table card — they hold
+            y >= 278 while x >= 244 (card bottom 270) and only lift to the
+            switch past the card's left edge; Law 7d samples both paths. */}
+        <Wire
+          d="M 470 282 C 440 290 360 292 280 288 C 250 286 236 284 226 280 C 206 272 198 244 172 206"
+          color={BLUE}
+          width={2.4}
+          flow
+          flowSpeed={3}
+          glowClass="dw-glow-networking"
+        />
+        <Wire
+          d="M 770 280 C 690 280 560 282 420 278 C 330 278 262 278 232 278 C 210 273 200 250 196 222"
+          color={GREEN}
+          width={2.4}
+          flow
+          flowSpeed={3}
+          glowClass="dw-glow-green"
+        />
         {/* the LAN frame, then the two hops — the chips keep >= 24 u
             clearance from the member labels above */}
         <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.0, ...EASE }}>

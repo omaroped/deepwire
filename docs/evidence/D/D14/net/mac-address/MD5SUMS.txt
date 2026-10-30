@@ -5,8 +5,6 @@ fe2df93319a0cd254ede8e60ecb47aed  w2-mac-m-ar-s2-zoom-octet-cells.png
 37c37324d09952ed66994e1396f006e2  w2-mac-m-ar-s3-390.png
 9b56baebbc6e565c8507493167022bd4  w2-mac-m-ar-s3-zoom-oui-divider.png
 c4ab58ee8b962af3c69b0e4bbd180ba6  w2-mac-m-ar-s3-zoom-oui-nic-chips.png
-fce5e9b64932c98f9bc22f092d866b0c  w2-mac-m-ar-s4-390.png
-d7dd02ac3aa87aec05c41598b75fe088  w2-mac-m-ar-s4-zoom-switch-table.png
 634eae3ffefdab891df5b1c796776e0e  w2-mac-m-ar-s5-390.png
 b0ae9b493305430c7dfbdceb961f269f  w2-mac-m-ar-s5-zoom-network-rows.png
 95633496b5c3bba93fc836698337c4c4  w2-mac-m-en-s1-390.png
@@ -16,8 +14,10 @@ b0ae9b493305430c7dfbdceb961f269f  w2-mac-m-ar-s5-zoom-network-rows.png
 e90d86afe7f7ea4324c61e07bd099cfd  w2-mac-m-en-s3-390.png
 8b32103d9b7c0408d28c9f378156c688  w2-mac-m-en-s3-zoom-oui-divider.png
 3a03ceb8c82d9a7fc4469265bd185705  w2-mac-m-en-s3-zoom-oui-nic-chips.png
-c25d9eea384fb17fbdfaee6b77670a75  w2-mac-m-en-s4-390.png
-90585bbab1743b3ac4b283296f86ff13  w2-mac-m-en-s4-zoom-switch-table.png
 4372406f7961a9d71f653d4a932fa29d  w2-mac-m-en-s5-390.png
 48da0553624c3de24f1029d6933f6530  w2-mac-m-en-s5-zoom-network-rows.png
 0b748442fe199a77bbbe5dc4b0d04b41  mac-address-vt.json
+f9241d854dd4a148e509a402cbf8c320  w2-mac-m-ar-s4-390.png
+33f1be68c463fc958e2c7f99d92de342  w2-mac-m-ar-s4-zoom-switch-table.png
+42495e3096e950bc6ce4922377d4e484  w2-mac-m-en-s4-390.png
+f2ee3661b8b9a9e8a92d7b3d25471250  w2-mac-m-en-s4-zoom-switch-table.png

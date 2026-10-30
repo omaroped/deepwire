@@ -120,6 +120,69 @@ ok("no Math.random anywhere in the mobile steps", (STEPS.match(/Math\.random\(/g
   ok("s4: card bottom clears the member wires (≤ 276)", cardY + cardH <= 276, `card bottom ${cardY + cardH}`);
 }
 
+/* ---------- Law 7d (R7, ORDERS 04:45): the s4 member wires clear the
+ * switch-table card — the polyline∩box sampled disjointness assertion ---
+ * The Director's L10 graze (04:20, folded into this commit per 04:45):
+ * the dashed switch→device member links cut the switch-table card's
+ * bottom-left corner — the card bottom is 270 but the old cubics rose to
+ * y ≈ 240–257 while x ≥ 250 (they cleared the START points at y 280/282,
+ * not the curve midpoints). The fix re-routes both wires through the
+ * corridor under the card (y ≥ 276 while x ≥ 244) and only then lifts to
+ * the switch. These assertions sample both authored wire paths (de
+ * Casteljau, 24 steps per cubic segment) and fail if any sample enters
+ * the card box inflated by a 6 u margin: RED on the grazed geometry,
+ * GREEN after the re-route. The label∩polyline half: the member labels'
+ * tops sit at y 310 − 22 = 288 (the Law 7b half-height model), so the
+ * laptop wire must hold y ≤ 286 wherever it crosses the phone label's
+ * x-window (anchor 492, generous width bound). */
+{
+  const S4 = STEPS.slice(STEPS.indexOf("MStepLocal"), STEPS.indexOf("MStepPrivacy"));
+  const cardY = Number(STEPS.match(/rect x=\{250\} y=\{(\d+)\} width=\{670\}/)[1]);
+  const cardH = Number(STEPS.match(/rect x=\{250\} y=\{\d+\} width=\{670\} height=\{(\d+)\}/)[1]);
+  /* the wires wrap their attributes across lines (the ≤ 160-char pin) —
+     match the d="M …" literal itself: the only path data in MStepLocal
+     belongs to the two member wires */
+  const wires = [...S4.matchAll(/\s+d="([^"]+)"/g)].map((m) => m[1]);
+  ok("s4: both member wires are authored in MStepLocal", wires.length === 2);
+  const samplePath = (d) => {
+    const n = (d.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+    const pts = [[n[0], n[1]]];
+    let cx = n[0], cy = n[1];
+    for (let i = 2; i + 5 < n.length + 1; i += 6) {
+      const [x1, y1, x2, y2, x3, y3] = [n[i], n[i + 1], n[i + 2], n[i + 3], n[i + 4], n[i + 5]];
+      for (let k = 1; k <= 24; k++) {
+        const t = k / 24, u = 1 - t;
+        pts.push([
+          u * u * u * cx + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3,
+          u * u * u * cy + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3,
+        ]);
+      }
+      cx = x3; cy = y3;
+    }
+    return pts;
+  };
+  const MARGIN = 6;
+  const cardX0 = 250, cardX1 = 250 + 670;
+  wires.forEach((d, i) => {
+    const inside = samplePath(d).filter(
+      ([x, y]) => x >= cardX0 - MARGIN && x <= cardX1 + MARGIN && y >= cardY - MARGIN && y <= cardY + cardH + MARGIN,
+    );
+    ok(
+      `s4: member wire ${i + 1} clears the switch-table card (+${MARGIN} u margin — ${inside.length} sample(s) inside)`,
+      inside.length === 0,
+    );
+  });
+  if (wires.length === 2) {
+    const greenPts = samplePath(wires[1]); /* the laptop wire crosses the phone label's x-window */
+    const win = greenPts.filter(([x]) => x >= 488 && x <= 614);
+    const maxY = win.length ? Math.max(...win.map((p) => p[1])) : NaN;
+    ok(
+      `s4: the laptop wire stays clear of the phone label (max y ${Number.isNaN(maxY) ? "n/a" : maxY.toFixed(1)} ≤ 286 in x [488,614])`,
+      win.length > 0 && maxY <= 286,
+    );
+  }
+}
+
 /* ---------- Law 9: the un-hide (ORDERS 00:30, g1 dhcp Law-9 pattern) ---------- */
 {
   const META = readFileSync(new URL("../../courses/networking/concepts/mac-address/meta.yaml", import.meta.url), "utf8");

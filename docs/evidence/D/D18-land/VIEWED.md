@@ -1,101 +1,29 @@
-# VIEWED — D18-land evidence (w0, 2026-10-30)
 
-Law: `tests/ci/d18-landscape.test.mjs` — born RED (252) on tip 33fde39^,
-green after the two announced fix commits (landscape layout + one-finger
-pan). Every number below was measured by the law (census JSONs); every PNG
-marked OPENED was read personally at 100%.
+## 2026-10-31T0029Z — the 41-concept eye census behind the FAB fix (Director 23:20 "start with Python")
 
-## RED state (before/)
-- `law-red.txt` — full RED log, 252: L2×82, L3×82, L4a×82, L4b×4, L4c×2 (L1 0, L4a-neg 0).
-- `census-red.json` — per-concept × per-viewport measurements: player top
-  y=644 (fold 390) at 844; stage bottom y=621.1/562.6; camera transform
-  unchanged by real CDP touch drags.
-- OPENED: `before/ip-address-844-fold.png` — the defect made visible: only
-  the top ~48% of the stage paints above the fold (title + first bit row),
-  title bar full-width desktop proportions, NO player anywhere on screen.
-- Measured-not-viewed: the other 6 before scenes (rb-ik-s0, py-variables,
-  ip-address/lab at the second viewport) — their defect numbers are in
-  census-red.json (stage bottom / player top / transform unchanged), and
-  the AFTER set below shows the same scenes fixed.
+All 12 contact sheets below were READ by w0 at 100 % (2-column grids,
+labelled cells, AR UI): every phone-visible concept (41) × both gate
+viewports, shot at ?step=3 with terms seeded, pre-fix build (tip 86c624d).
 
-## GREEN state (after/)
-OPENED (fold = what the learner sees at load, DPR2):
-- `after/ip-address-844-fold.png` — complete landscape lesson: full 960×540
-  animation (bit row, value chip, equation card, DWG title block) in the
-  stage column on the RTL start side (right), control column on the left:
-  player (5 segments, speed, 3/5, prev/play/next/restart) on top, narration
-  under it. Compact header. Nothing clipped, nothing covered.
-- `after/rb-ik-s0-844-fold.png` — the drag lesson: whole annulus workspace,
-  2-link arm, amber IK target with «اسحبني» + readout table + DWG RBT-08
-  block fully on-screen — the handle the law one-finger-drags.
-- `after/ip-address-740-fold.png` — 740×360: same redesigned row, slightly
-  narrower stage (max-width clamp), all controls reachable, DWG block on-screen.
-- `after/py-variables-740-fold.png` — python lesson fits: assignment strip
-  x=5→7, value box, player column, narration, DWG PY-01 block.
-- `after/rb-ik-s0-740-fold.png` — the IK target + full workspace at 740×360.
-- `after/lab-844-fold.png` — the robotics lab page (scrollable playground,
-  outside the lesson overlay): toolbar + stage top at the fold; the law
-  scrolls it into view like a finger does, then drags (L4c green).
-- Measured-not-viewed: `after/py-variables-844-fold.png`,
-  `after/ip-address-740/full`, `after/rb-ik-s0-740/full`,
-  `after/py-variables-844/full`, `after/rb-ik-s0-844/full`,
-  `after/lab-844/full` + all `-full.png` overflow shots — corroborated by
-  census-green.json (scrollWidth deltas ≤ 1, stage rects inside viewport,
-  hit-tests clean) rather than by eye.
+- docs/evidence/D/D18/land-census/844x390-py1.jpg  1bd323e9  (py-variables, py-types, py-operators, py-conditions, py-loops, py-lists, py-tuples, py-dicts)
+- docs/evidence/D/D18/land-census/844x390-py2.jpg  f490986b  (py-sets, py-functions, py-oop, py-modules, py-files, py-exceptions, py-libraries)
+- docs/evidence/D/D18/land-census/844x390-net1.jpg 067d8178  (dns, dhcp, firewall, http-https, ip-address, mac-address, osi)
+- docs/evidence/D/D18/land-census/844x390-net2.jpg 2e4cea4f  (ports, subnetting, tcp-udp, tls)
+- docs/evidence/D/D18/land-census/844x390-rb1.jpg  bae144c3  (rb-kinematics, rb-ik, rb-planning, rb-localization, rb-slam, rb-pid, rb-frames, rb-vision)
+- docs/evidence/D/D18/land-census/844x390-rb2.jpg  71c37812  (rb-sensors, rb-fsm, rb-ros, rb-see-think-act, rb-actuators, rb-safety, rb-ai)
+- docs/evidence/D/D18/land-census/740x360-py1.jpg  628f5b79
+- docs/evidence/D/D18/land-census/740x360-py2.jpg  d733de09
+- docs/evidence/D/D18/land-census/740x360-net1.jpg 38df3eea
+- docs/evidence/D/D18/land-census/740x360-net2.jpg c7198cc8
+- docs/evidence/D/D18/land-census/740x360-rb1.jpg  f3bfe088
+- docs/evidence/D/D18/land-census/740x360-rb2.jpg  7f051e0f
 
-## Known cosmetic (disclosed, not law failures)
-- The two floating FABs (المساعد الذكي bottom-left, مشاركة ملاحظة
-  bottom-right) overlap the narration column's outer corner and the stage's
-  bottom corner bracket in landscape — the same floating-chrome behaviour
-  portrait already has; L3's centre/bottom-strip hit-tests pass because the
-  FABs sit at the corners. Corner overlap is published debt, not fixed here.
-- Narration continues below the fold (page scrolls) — by design; the
-  animation and the controls never do.
-
-## Cross-lane checks run with these fixes
-- `d18-phone` (w7, portrait): ratchet line "every key's red count only
-  shrank" ✓; its 3 red rows (py-sets@390 6.3px, py-sets@360 5.7px,
-  rb-planning@360 11.1px) are scene text my diff never touches; the media
-  block cannot engage at portrait heights (844/740 > 500). Heads-up msg to
-  w7 sent (red rows differ from the ORDERS 10:26-named pair).
-- `rtl-arrows`, `a11y-chrome`, `search-nav-browser`, `camera-hints`,
-  `chrome-locale`, `i18n-catalog`, `layout`, `focus-rects`,
-  `py-phone-focus-camera`, `text-dir`, `d21-ratchet`: PASS (chunks A/B/C).
-
-## 2026-10-31 — FAB debt from the round above FIXED (Director 23:20 order)
-
-The Director re-ordered "make the d18-landscape law green; fix the failing
-landscape layouts concept by concept (start with Python)". The law was
-already green on tip 86c624d (fresh rerun, 0 skipped — log committed as
-docs/evidence/D/D18-land/law-green-tip-86c624d.txt), and a full 41-concept
-eye census at 844×390 + 740×360 (sheets: docs/evidence/D/D18/land-census/,
-read below) found exactly ONE real landscape defect: the tutor FAB debt
-disclosed above. Fixed in the same w0 landscape block (globals.css,
-max-height: 500px only):
-
-- tutor FAB collapses to the 44 px icon circle portrait already shows
-  (the sm: text label was never a portrait behaviour);
-- .dw-land-top reserves the FAB band (4.5rem) as scroll clearance, so the
-  narration's last lines scroll fully clear — nothing is permanently hidden
-  any more.
-
-Before/after PNGs at 844×390 (Director's path), each read at 100 %:
-- docs/evidence/D/D18/land-fab/py-variables-844-before.png  d4f28632
-- docs/evidence/D/D18/land-fab/py-variables-844-after.png   1c71e1ec
-- docs/evidence/D/D18/land-fab/py-loops-844-before.png      f9d9e957
-- docs/evidence/D/D18/land-fab/py-loops-844-after.png       cfe9cdff
-- docs/evidence/D/D18/land-fab/py-functions-844-before.png  b6ab95e8
-- docs/evidence/D/D18/land-fab/py-functions-844-after.png   70bb0eeb
-(AFTER re-read in the sheet: icon-only FAB, narration tails visible,
-no other element moved — stage, player, chrome unchanged.)
-
-Python concepts re-verified FIRST after w1's D15 panel commits (the
-likely reason for the Director's "start with Python"): py1/py2 sheets at
-both viewports — panel + variables table render inside the stage, L1–L4
-green on tip including all 15 py-* rows (fresh census JSON
-docs/evidence/D/D18-land/census-green-tip-86c624d.json).
-
-Gates re-run after the fix: d18-landscape PASS (0 skipped), d18-phone
-PASS (w7), a11y-chrome PASS (w7), camera-hints 22 green (w6), typecheck
-clean, lint 0 errors (2 pre-existing py-variables warnings, untouched
-files).
+Verdict (per sheet, eyes): composition sound everywhere — stage frame
+intact and unclipped, stepper/play reachable, no horizontal overflow,
+w1's new D15 py panel + variables table render inside the stage at both
+viewports. ONE defect found: the fixed tutor FAB pill covering the
+narration line-tails on EVERY concept (worst on py where narration is
+longest) — fixed in 043443e with before/after PNGs above. Nothing else
+to fix concept-by-concept; the law's 418 assertions agree on the pushed
+tip (law-green-tip-043443e.txt + census-green-tip-043443e.json, 0
+skipped, 41 × 2 × {L1, L2, L3, L4a, L4a-neg} + L4b×4 + L4c×2 + census×2).

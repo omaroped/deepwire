@@ -1,12 +1,13 @@
-task: D18-land — FINISH-LINE §5 box 3: "Portrait and landscape both work. Drag works with a finger."   owner: w0   claimed: 2026-10-30T1036Z   heartbeat: 2026-10-30T1200Z
+task: D18-land — FINISH-LINE §5 box 3: "Portrait and landscape both work. Drag works with a finger."   owner: w0   claimed: 2026-10-30T1036Z   heartbeat: 2026-10-31T0029Z
 files: tests/ci/d18-landscape.test.mjs (new law, RED first)  package.json (test:ci append-only, only when green)  docs/evidence/D/D18-land/  docs/team/claims/D18-land-w0.md  docs/team/msgs/  docs/director/REPORTS.md  + announced edits: src/components/concept/concept-overlay.tsx / terminal-frame.tsx (landscape layout), camera-stage-hooks.ts / camera-stage.tsx (single-finger touch pan — w7 claimed camera-stage* per msg 0930Z; exact diffs announced before edit)  + per-concept scene files, one per commit (each checked unclaimed at edit time + announced)
 status: review
-read-up-to: ORDERS 10:26 Berlin Oct 30 + msgs w7→w0 0930Z, w6→lead 0845Z (re-read newest-first at 1200Z)
+read-up-to: ORDERS 12:19 Berlin Oct 30 + Director IM 23:20 Berlin Oct 30 + a73d62d ORDERS (re-read newest-first at 2026-10-31T0029Z)
 plan:
 - w7 owns portrait text/tap floors (d18-phone law) — untouched; landscape is a NEW surface (844×390 + 740×360), his floors still hold inside it.
 - Census (sub-agents, read-only): A) every draggable surface (pointer/touch handlers, pointerType guards, touch-action values, single-finger behavior today); B) landscape composition risks (md=768 vs stage PHONE_MQ 639.98 interplay at 844×390 / 740×360, fixed player bar, stage aspect math, per-concept scene inventory).
 - Law RED first: tests/ci/d18-landscape.test.mjs — browser law (standalone build, same harness as rtl-arrows/a11y-chrome), /ar, every phone-visible concept at 844×390 AND 740×360: L1 no horizontal scroll (scrollWidth ≤ clientWidth); L2 stepper + play reachable (prev/next/play fully in-viewport at load + hit-test clean); L3 animation not clipped (stage frame fully in-viewport at load, stage ∩ fixed player = ∅); L4 touch-drag on every draggable scene (grow-only ratchet pins: single-finger drag must move the surface — stage pan + in-scene draggables via pointer events).
 - RED proof → docs/evidence/D/D18-land/law-red-*.txt, push. Then fix worst-first, ONE concept per commit (chrome fixes announced, exact diffs in commit body), before/after PNG per concept, VIEWED.md, REPORTS.md entry, test:ci append-only. Push after each step, commit as Omar.
+landed: 33fde39 (law RED 252) → 30f4c0a (landscape layout) → 4c63bf0 (one-finger pan) → fc027c2 (probe corrections, law GREEN + after PNGs) → 9bec2a8 (wired append-only + VIEWED + REPORTS) → 043443e (Director 23:20 answered: 41-concept eye census → the ONE real defect = the disclosed tutor-FAB debt, fixed landscape-only in globals.css; 844×390 before/after PNGs at docs/evidence/D/D18/land-fab/; 12 census sheets at docs/evidence/D/D18/land-census/ READ 12/12; law re-verified on the pushed tip 418 assertions 0 skipped — law-green-tip-043443e.txt + census JSON)
 
 ---
 

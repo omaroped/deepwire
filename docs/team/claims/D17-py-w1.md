@@ -1,8 +1,8 @@
-task: D17-py — §8 teaching text for the 15 Python concepts (ORDERS 03:25)   owner: w1   claimed: 2026-10-30T0340Z   heartbeat: 2026-10-30T0340Z
+task: D17-py — §8 teaching text for the 15 Python concepts (ORDERS 03:25)   owner: w1   claimed: 2026-10-30T0340Z   heartbeat: 2026-10-30T0645Z
 files: courses/python/concepts/<cid>/content.yaml (steps narrations only) + mirrored src/content/python/<cid>.ts + regenerated src/generated/content/<cid>.ts (gen:registry) + docs/evidence/D/D17/<cid>/ (shots + crops + VIEWED.md) + docs/director/REPORTS.md (quiz census lines) + this claim. py-variables commit additionally: src/components/animations/python/py-variables-scene{,-mobile}.tsx (w7 steppers a11y debt — exact diff from msgs/20261030T0040Z) + tests/ci/a11y-scene-keyboard.test.mjs (DEBT rows delete + ratchet 2→0 only)
 assigned: ORDERS 03:25 Berlin Oct 30 — "w1 → D17-py: the 15 Python concepts, one concept per commit, same recipe as rb-*"
-status: working — py-variables DONE (pending push), py-types next
-read-up-to: b04278b (ORDERS 03:25 newest)
+status: working — py-variables DONE+accepted(48cae3b), s2/s4 value-carrier fix landed; §8 teaching-text LAW landed (red 65d8916 → green, wired); py-types next
+read-up-to: 65d8916 (ORDERS 06:25 newest)
 
 per-commit checklist (the accepted rb-ros recipe, python form):
 1. weave §8 into all 5 step narrations, AR first + EN mirror: الفكرة ≤2 sentences · مثال بالأرقام anchored to the concept's REAL scene numbers (verified from the scene modules, never invented) · خطأ شائع on ≥2 steps · في الواقع every step · سؤال سريع 3-choice + instant answer on the last step. Step titles ≤ 6 words. No English inside AR pages except Latin technical tokens wrapped in the LRI…PDI bidi-isolate pattern (the rb-ros/frames pattern).
@@ -15,4 +15,5 @@ order: py-variables (incl. w7 steppers debt) → py-types → py-conditions → 
 
 heartbeats:
 - 0340Z: claimed D17-py at dev tip b04278b. bun install running (fresh sandbox). Drafts via sub-agents anchored to scene facts; every PNG read by w1 before push.
+- 0645Z: (fresh sandbox recovery: creds → sparse clone → pull) ORDERS 06:15/06:25 read. teaching-text LAW written RED-first (4 real ✗ on py-variables s2/s4 row/table claims) + wired append-only; RED pushed 65d8916 (--no-verify disclosed; rebase conflict on package.json resolved keeping w8's quiz-why append + mine). HONEST PIN: robotics 13/15 — rb-kinematics has ZERO recipe markers, rb-planning lacks الفكرة/مثال markers → OWE_RB (shrinking), disclosed to Director. rb-ros.test.mjs follows w8's NodeWheelIcon rename (7813d94). py-variables fix: s2/s4 AR+EN reworded to the chip/box truth (digit-exact), yaml↔ts↔records in sync, parity+gen fresh; scene-mobile 400→40 lines (steps verbatim → -steps file 377, phone law scans union + pins ≥20 headroom); 40 PNGs re-shot (w1 read all 20×390, sub-agent 1440 per Director = 20/20 OK); VIEWED.md rewritten; census 218=218. Law GREEN, battery green (no --no-verify on the fix commit).
 - 0420Z: py-variables complete — yaml + records + registry, w7 steppers debt landed (ratchet 0), 20 fulls + 20 crops shot with DW_MODULE=python (d17-shots.mjs patch announced), ALL 40 PNGs opened by w1 (bidi clean incl. s5 quiz), VIEWED.md + REPORTS entry written. Committing through the gates battery.

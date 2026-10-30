@@ -170,8 +170,10 @@ for (const [module, ids] of Object.entries(RATCHET)) {
     /* ----- B. the value-carrier standard (the traveling chip) ----- */
     if (CHIP_CARRIER_NO_TABLE.has(cid)) {
       for (const i of teach) {
+        /* AR: جدول anywhere; صف as the ROW word only — not inside منتصف/
+           وصف/يصف/صفحة (the row forms carry suffixes: صفه/صفان/الصف/الصفوف) */
         ok(`${cid} s${i + 1} AR attributes the digits to the traveling value — no جدول/صف claim`,
-          !/جدول|صف/.test(bare(ar[i].narration)));
+          !/جدول|(?<![تصويأ])صف(?!ح)/.test(bare(ar[i].narration)));
         ok(`${cid} s${i + 1} EN attributes the digits to the traveling value — no row/table claim`,
           !/\brows?\b|\btables?\b/i.test(en[i].narration));
       }

@@ -127,7 +127,7 @@ export const pyVariables: BilingualConcept = {
       {
         "id": "assign",
         "title": "الإسناد بعلامة =",
-        "narration": "الفكرة: علامة ⁦=⁩ هنا ليست «يساوي» الرياضية بل أمرٌ تنفيذي: يأخذ ما على اليمين ويضعه تحت الاسم الذي على اليسار. على المسرح تطير كل قيمة من سطر الكود إلى صندوقها في جدول المتغيرات. مثال بالأرقام: في السطر ⁦x = 5⁩ تطير القيمة 5 من الكود إلى صندوق ⁦x⁩ فيظهر صفه جديدًا بالأخضر، وفي السطر ⁦name = \"DeepWire\"⁩ يطير النص إلى صندوق ⁦name⁩. خطأ شائع: من يقرأ ⁦=⁩ كـ«يساوي» يظن أن ⁦x = x + 1⁩ معادلةٌ متناقضة لا حلَّ لها، لكنها أمرٌ سليم تمامًا: احسبوا ⁦x + 1⁩ ثم خزّنوا الناتج في ⁦x⁩ من جديد. في الواقع: الإسناد أكثر جملةٍ تُنفَّذ في أي برنامج ⁦Python⁩، ولهذا يقرأ المحترفون السطر «⁦x⁩ يستلم 5» لا «⁦x⁩ يساوي 5».",
+        "narration": "الفكرة: علامة ⁦=⁩ هنا ليست «يساوي» الرياضية بل أمرٌ تنفيذي: يأخذ ما على اليمين ويضعه تحت الاسم الذي على اليسار. على المسرح تطير كل قيمة رقاقةً متوهجة من سطر الكود إلى صندوقها. مثال بالأرقام: في السطر ⁦x = 5⁩ تنطلق رقاقةٌ تحمل القيمة 5 من موضعها في سطر الكود نحو صندوق ⁦x⁩ — نص السطر يبقى مكانه والرقاقة هي التي تسافر — فيستقر الرقم 5 داخل الصندوق ويومض إطاره بالأخضر ويُختم الصح فوقه، وبعد أربعة أعشار الثانية تسافر رقاقة ⁦\"DeepWire\"⁩ بالطريقة نفسها إلى صندوق ⁦name⁩ فيستقر النص داخله. خطأ شائع: من يقرأ ⁦=⁩ كـ«يساوي» يظن أن ⁦x = x + 1⁩ معادلةٌ متناقضة لا حلَّ لها، لكنها أمرٌ سليم تمامًا: احسبوا ⁦x + 1⁩ ثم خزّنوا الناتج في ⁦x⁩ من جديد. في الواقع: الإسناد أكثر جملةٍ تُنفَّذ في أي برنامج ⁦Python⁩، ولهذا يقرأ المحترفون السطر «⁦x⁩ يستلم 5» لا «⁦x⁩ يساوي 5».",
         "duration": 10
       },
       {
@@ -139,7 +139,7 @@ export const pyVariables: BilingualConcept = {
       {
         "id": "bind",
         "title": "الأسماء ملصقات لا صناديق",
-        "narration": "الفكرة: انظروا إلى منتصف المسرح: بطاقة كائنٍ واحدة تحمل 100 وتشير إليها سهمان، واحدٌ من الوسم ⁦a⁩ وواحدٌ من الوسم ⁦b⁩. الأسماء ملصقات تُعلَّق على الكائنات لا صناديق تحفظها. مثال بالأرقام: السطر ⁦a = 100⁩ صنع الكائن 100 وعلّق عليه ⁦a⁩، ثم انطلقت بطاقة السطر ⁦b = a⁩ فوق السهم الثاني لتعلّق وسمًا ثانيًا على الكائن نفسه: صفان جديدان في الجدول يعرضان 100 و100، لكن الكائن واحد. خطأ شائع: يظن مبتدئٌ أن ⁦b = a⁩ ينسخ القيمة إلى صندوق ثانٍ مستقل، والصحيح أنه لا يُنسخ شيء: كائن واحد 100 عليه ملصقان، وهذا مهم لاحقًا مع القوائم والقواميس حيث يشترك اسمان في كائن واحد قابل للتغيير. في الواقع: هذا التشارك سببٌ شهير للعلل في ⁦Python⁩ الحقيقية، ولهذا يحتاج نسخ القائمة إلى أمرٍ صريحٍ مثل ⁦list.copy()⁩ أو التقطيع.",
+        "narration": "الفكرة: انظروا إلى منتصف المسرح: بطاقة كائنٍ واحدة تحمل 100 وتشير إليها سهمان، واحدٌ من الوسم ⁦a⁩ وواحدٌ من الوسم ⁦b⁩. الأسماء ملصقات تُعلَّق على الكائنات لا صناديق تحفظها. مثال بالأرقام: السطر ⁦a = 100⁩ صنع الكائن 100 وعلّق عليه ⁦a⁩، ثم انطلقت بطاقة السطر ⁦b = a⁩ فوق السهم الثاني لتعلّق وسمًا ثانيًا على الكائن نفسه — فيصير الكائن الواحد 100 يحمل الوسمين ⁦a⁩ و⁦b⁩ معًا: اسمان يشيران إلى كائنٍ واحد، لا كائنين. خطأ شائع: يظن مبتدئٌ أن ⁦b = a⁩ ينسخ القيمة إلى صندوق ثانٍ مستقل، والصحيح أنه لا يُنسخ شيء: كائن واحد 100 عليه ملصقان، وهذا مهم لاحقًا مع القوائم والقواميس حيث يشترك اسمان في كائن واحد قابل للتغيير. في الواقع: هذا التشارك سببٌ شهير للعلل في ⁦Python⁩ الحقيقية، ولهذا يحتاج نسخ القائمة إلى أمرٍ صريحٍ مثل ⁦list.copy()⁩ أو التقطيع.",
         "duration": 12
       },
       {
@@ -159,7 +159,7 @@ export const pyVariables: BilingualConcept = {
       {
         "id": "assign",
         "title": "Assignment with =",
-        "narration": "The idea: The = sign here is not math equality; it is an executable command: it takes what is on the right and puts it under the name on the left. On stage, every value flies from the code line into its box in the variables table. Worked example: In the line x = 5 the value 5 flies from the code into box x, so its row appears fresh and green; in the line name = \"DeepWire\" the text flies into box name. Common mistake: If you read = as \"equals\", then x = x + 1 looks like a contradictory equation with no solution — but it is a perfectly valid command: compute x + 1, then store the result back in x. In real life: Assignment is the most executed statement in any Python program, which is why professionals read the line as \"x gets 5\", not \"x equals 5\".",
+        "narration": "The idea: The = sign here is not math equality; it is an executable command: it takes what is on the right and puts it under the name on the left. On stage, every value flies as a glowing chip from the code line into its box. Worked example: In the line x = 5 a chip carrying the value 5 departs from its spot on the code line toward box x — the line keeps its text; the chip is what travels — so the 5 settles inside the box, the border flashes green and a check mark stamps above it; four tenths of a second later the \"DeepWire\" chip travels the same way into box name and the text settles inside. Common mistake: If you read = as \"equals\", then x = x + 1 looks like a contradictory equation with no solution — but it is a perfectly valid command: compute x + 1, then store the result back in x. In real life: Assignment is the most executed statement in any Python program, which is why professionals read the line as \"x gets 5\", not \"x equals 5\".",
         "duration": 10
       },
       {
@@ -171,7 +171,7 @@ export const pyVariables: BilingualConcept = {
       {
         "id": "bind",
         "title": "Names are tags, not boxes",
-        "narration": "The idea: Look at the middle of the stage: one object card holding 100 with two arrows pointing at it — one from tag a and one from tag b. Names are tags hung on objects, not boxes that store them. Worked example: The line a = 100 created the object 100 and hung a on it; then the chip of the line b = a travels along the second arrow to hang a second tag on that same object: two fresh table rows showing 100 and 100, yet only one object. Common mistake: Beginners think b = a copies the value into a second independent box — nothing is copied: one object 100 carries two tags, and this matters later with lists and dictionaries, where two names share one changeable object. In real life: This sharing is a famous source of real Python bugs, which is why copying a list for real needs an explicit command like list.copy() or slicing.",
+        "narration": "The idea: Look at the middle of the stage: one object card holding 100 with two arrows pointing at it — one from tag a and one from tag b. Names are tags hung on objects, not boxes that store them. Worked example: The line a = 100 created the object 100 and hung a on it; then the chip of the line b = a travels along the second arrow to hang a second tag on that very object — so the one object 100 ends up carrying both tags a and b: two names pointing at one object, not two objects. Common mistake: Beginners think b = a copies the value into a second independent box — nothing is copied: one object 100 carries two tags, and this matters later with lists and dictionaries, where two names share one changeable object. In real life: This sharing is a famous source of real Python bugs, which is why copying a list for real needs an explicit command like list.copy() or slicing.",
         "duration": 12
       },
       {

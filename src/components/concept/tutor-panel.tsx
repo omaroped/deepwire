@@ -41,7 +41,7 @@ interface ChatMessage extends TutorTurn {
 export type { ChatMessage };
 
 export function TutorPanel(props: TutorPanelProps) {
-  const { open, onOpenChange, lang } = props;
+  const { open, onOpenChange, lang, mode, conceptTitle, stepIndex, totalSteps } = props;
   const d = dict(lang);
   const t = d.tutor;
 
@@ -58,11 +58,14 @@ export function TutorPanel(props: TutorPanelProps) {
     if (open) recordTutorSession();
   }, [open, recordTutorSession]);
 
-  /* context chip: mirrors the player state live */
-  const contextChip = useMemo(() => {
-    if (props.mode === "loop") return `${props.conceptTitle} · ∞`;
-    return `${props.conceptTitle} · ${t.contextStep} ${props.stepIndex + 1}/${props.totalSteps}`;
-  }, [props.mode, props.conceptTitle, props.stepIndex, props.totalSteps, t.contextStep]);
+  /* context chip: mirrors the player state live — plain expression, the
+   * React compiler memoizes it (react-hooks/preserve-manual-memoization
+   * flagged the manual useMemo as unpreservable at HEAD; w2 mechanical
+   * repair to unblock the pre-commit gate, w4 notified via status) */
+  const contextChip =
+    mode === "loop"
+      ? `${conceptTitle} · ∞`
+      : `${conceptTitle} · ${t.contextStep} ${stepIndex + 1}/${totalSteps}`;
 
   /* autoscroll to the latest message */
   useEffect(() => {

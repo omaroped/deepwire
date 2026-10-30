@@ -82,16 +82,27 @@ ok("the bare message arrives exactly as written", STEPS.includes("{L.bareMessage
   /* s4: the enlarged onion must stay clear of the phone tower (x-disjoint) */
   ok("the onion clears the phone tower (onion left > tower right 320)", 660 - (240 + 2 * 6 * 26) / 2 > 320, `left ${660 - (240 + 2 * 6 * 26) / 2}`);
   /* s5: the bare-message card bottom must clear the decaps chip */
-  const cardBottom = 240 + 100;
-  const decapsChipY = Number(STEPS.match(/Chip x=\{300\} y=\{(\d+)\} label=\{L\.decapsChip\}/)[1]);
-  ok("the bare-message card clears the decapsulation chip (card bottom < chip top)", cardBottom < decapsChipY - CHIP_HALF, `bottom ${cardBottom} vs top ${decapsChipY - CHIP_HALF}`);
-  /* s5: the check icon must clear the bare-message card (the vpn s4 law) */
-  const checkX = Number(STEPS.match(/Check x=\{(\d+)\} y=\{290\} size=\{38\}/)[1]);
-  const cardRight = 100 + 340;
-  const ICON_R = 11 * (38 / 18);
-  ok("the s5 check icon clears the bare-message card (icon left > card right)", checkX - ICON_R > cardRight, `icon left ${checkX - ICON_R} vs card right ${cardRight}`);
-  ok("the s5 check icon clears the climb arrow (icon right < arrow 620)", checkX + ICON_R < 620, `icon right ${checkX + ICON_R}`);
-  ok("the s5 check icon clears the tower (icon right < tower left 640)", checkX + ICON_R < 640, `icon right ${checkX + ICON_R}`);
+  const card = STEPS.match(/x=\{(\d+)\} y=\{240\} width=\{(\d+)\} height=\{100\}/);
+  ok("the s5 bare-message card is authored (x, y=240, w, h=100)", !!card);
+  if (card) {
+    const [, cardXs, cardWs] = card;
+    const cardX = Number(cardXs), cardW = Number(cardWs);
+    const cardRight = cardX + cardW;
+    const decapsChipY = Number(STEPS.match(/Chip x=\{300\} y=\{(\d+)\} label=\{L\.decapsChip\}/)[1]);
+    ok("the bare-message card clears the decapsulation chip (card bottom < chip top)", 240 + 100 < decapsChipY - CHIP_HALF, `bottom ${240 + 100} vs top ${decapsChipY - CHIP_HALF}`);
+    /* un-hide audit 2026-10-30: the EN asWritten line measures 408.5 u — the
+       card must carry it with ≥ 20 u per side (the old 340 u card poked 35 u) */
+    const EN_ASWRITTEN_U = 408.5;
+    ok("the bare-message card fits the EN asWritten line with ≥ 20 u per side", cardW >= EN_ASWRITTEN_U + 40, `card w ${cardW} vs line ${EN_ASWRITTEN_U}`);
+    /* the two s5 labels ride the card centre (onion centre 300) */
+    ok("the s5 labels are centred on the card", cardX + cardW / 2 === 300, `centre ${cardX + cardW / 2}`);
+    /* the check icon must clear the bare-message card (the vpn s4 law) */
+    const checkX = Number(STEPS.match(/Check x=\{(\d+)\} y=\{290\} size=\{38\}/)[1]);
+    const ICON_R = 11 * (38 / 18);
+    ok("the s5 check icon clears the bare-message card (icon left > card right)", checkX - ICON_R > cardRight, `icon left ${checkX - ICON_R} vs card right ${cardRight}`);
+    ok("the s5 check icon clears the climb arrow (icon right < arrow 620)", checkX + ICON_R < 620, `icon right ${checkX + ICON_R}`);
+    ok("the s5 check icon clears the tower (icon right < tower left 640)", checkX + ICON_R < 640, `icon right ${checkX + ICON_R}`);
+  }
 }
 
 /* ---------- Law 8: deterministic + barrel complete + budgets ---------- */

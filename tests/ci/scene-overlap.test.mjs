@@ -235,12 +235,6 @@ const ALLOWED = [
     why: "ORDERS 2026-10-29 16:44 (b): the s3 silence banner string measures 22.79em (canvas) in the 840u hairline banner — pokes ~13u per end, invisible at the review width and passed by eye twice (16:49 + 16:44 kept the scene ACCEPTED); under CONTAIN_TOL=4 it is a NAMED rider, not a loose tolerance — re-measure on any banner edit",
     owner: "w2", deleteWhen: "any geometry or copy change to the s3 banner (re-shoot then)",
   },
-  {
-    scene: "osi", step: "MStepUp", locale: "en", kind: "box",
-    text: "L:asWritten", target: "rect@100,240 340×100",
-    why: "found by this law (P0b, first run): «exactly as it was written» measures 408.5u (canvas) in a 340u card — pokes 35u per side, visible in w2-osi-m-en-s5-390.png (the line starts left of the violet card edge)",
-    owner: "w2", deleteWhen: "the s5 line fits its card (wrap, shrink, or widen)",
-  },
   /* ---- riders surfaced by CONTAIN_TOL 16 → 4 (ORDERS 2026-10-29 16:44 (b)):
    * by-eye-passed flush pokes, now NAMED entries instead of tolerance ---- */
   {
@@ -1134,7 +1128,29 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
   ok(`selftest (precision): the AR pill string «الرد يعود مغلفًا» satisfies the pill contract — no false positive`, pillHit("ar") == null);
   ok(`selftest (precision): the AR panel row fits the card — no false positive`, mrowHit("ar") == null);
   ok(`selftest (precision): the tcp-udp s3 banner is the NAMED CONTAIN_TOL=4 rider (the ORDERS 16:44 (b) protocol — 13u over, canvas-measured, passed by eye twice)`, reports.find((r) => r.slug === "tcp-udp").contain.some((f) => f.kind === "box" && f.text === "L:timeoutSilence" && f.locale === "en") && ALLOWED.some((a) => a.kind === "box" && a.scene === "tcp-udp" && a.text === "L:timeoutSilence"));
-  ok(`selftest (red-before): the osi s5 bare-message line pokes past CONTAIN_TOL (visible in w2-osi-m-en-s5-390.png) — the law sees it`, reports.find((r) => r.slug === "osi").contain.some((f) => f.kind === "box" && f.text === "L:asWritten" && f.locale === "en"));
+  { /* red-before fixture: the rejected osi s5 bare-message card (the OLD
+       100..440 340u geometry — visible in w2-osi-m-en-s5-390.png). The selftest
+       patches the live source back to the documented rejected card + label
+       anchor, re-runs the containment detector on that fixture, and asserts
+       the EN firing (the 408.5u line in the 340u card) with the AR string
+       silent («كما كُتبت تمامًا» is shorter — a firing would be a model false
+       positive). Green-after: the LIVE scene holds no firing (the 452u card,
+       the ALLOWED entry deleted — any live firing fails the main run red). */
+    const osiSrc = fs.readFileSync(path.join(NET, "osi-scene-mobile-steps.tsx"), "utf8");
+    const fixedCard = "x={74} y={240} width={452} height={100}";
+    const rejectedCard = "x={100} y={240} width={340} height={100}";
+    const stale = osiSrc
+      .replace(fixedCard, rejectedCard)
+      .replaceAll("<Lbl x={300} y={276} size={38} weight={700} fill={FLOOR_COLORS[0]} anchor=\"middle\">", "<Lbl x={270} y={276} size={38} weight={700} fill={FLOOR_COLORS[0]} anchor=\"middle\">")
+      .replaceAll("<Lbl x={300} y={318} size={38} fill=\"var(--ink-2)\" anchor=\"middle\">", "<Lbl x={270} y={318} size={38} fill=\"var(--ink-2)\" anchor=\"middle\">");
+    ok(`selftest (fixture): the stale-geometry patch applied (card x=100 w=340, labels at 270 — the old PNG)`, stale !== osiSrc && stale.includes(rejectedCard));
+    const labelsMod = await import(path.join(NET, "osi-labels.ts"));
+    const osiStale = extractScene("osi", stale, labelsMod.OSI_SCENE_LABELS);
+    const hit = (loc) => osiStale.contain.find((f) => f.kind === "box" && f.step === "MStepUp" && f.locale === loc && f.text === "L:asWritten");
+    ok(`selftest (red-before): the detector fires on the rejected osi EN s5 card (340u card vs the 408.5u line — the old PNG)`, hit("en") != null);
+    ok(`selftest (precision): the shorter AR «كما كُتبت تمامًا» clears the old card — no false positive`, hit("ar") == null);
+    ok(`selftest (green-after): the live osi s5 holds NO containment firing for the bare-message card (the 452u card carries the 408.5u line — the un-hide audit fix)`, !reports.find((r) => r.slug === "osi").contain.some((f) => f.kind === "box" && f.text === "L:asWritten"));
+  }
   { /* the live vpn containment findings must ALL be allow-listed: the rejection debt (the pill contract + the panel row) died with this re-land; what remains are w4's NAMED by-design riders (the tunnel chip's 3u gap, the unwrap-card check icon's in-card placement — both carried why+owner+deleteWhen) */
     const vpnLiveNow = reports.find((r) => r.slug === "vpn");
     const exemptNow = (f) => ALLOWED.some((a) => (a.kind ?? "overlap") === f.kind && a.scene === f.scene && a.step === f.step && a.locale === f.locale && a.text === f.text && a.target === (f.container ?? f.target));

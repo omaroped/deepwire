@@ -285,7 +285,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "The OSI Model",
     "tagline": "طبقات الشبكة السبع",
     "taglineEn": "The seven layers of networking",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "subnetting",

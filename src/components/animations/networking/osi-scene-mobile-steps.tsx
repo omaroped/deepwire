@@ -256,17 +256,20 @@ export function MStepUp({ labels: L }: { labels: OsiLabels }) {
             transition={{ duration: 2.6, times: [0, (6 - idx) * 0.13 + 0.1, (6 - idx) * 0.13 + 0.3, 1] }}
           />
         ))}
-        {/* the bare message rises, exactly as written — the check rides
-            in its own right gutter, clear of the label (the vpn s4 law) */}
+        {/* the bare message rises, exactly as written — the card is 452 u
+            (un-hide audit 2026-10-30: the EN asWritten line measures 408.5 u,
+            the old 340 u card poked it 35 u per side) and sits centred on the
+            onion's own centre (300) — the check rides in its own right
+            gutter, clear of the card edge by ~11 u (the vpn s4 law) */}
         <motion.g initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.2, ...EASE }}>
           <rect
-            x={100} y={240} width={340} height={100} rx={12}
+            x={74} y={240} width={452} height={100} rx={12}
             fill={`color-mix(in srgb, ${FLOOR_COLORS[0]} 14%, var(--card))`} stroke={FLOOR_COLORS[0]} strokeWidth={2}
           />
-          <Lbl x={270} y={276} size={38} weight={700} fill={FLOOR_COLORS[0]} anchor="middle">
+          <Lbl x={300} y={276} size={38} weight={700} fill={FLOOR_COLORS[0]} anchor="middle">
             {L.bareMessage}
           </Lbl>
-          <Lbl x={270} y={318} size={38} fill="var(--ink-2)" anchor="middle">
+          <Lbl x={300} y={318} size={38} fill="var(--ink-2)" anchor="middle">
             {L.asWritten}
           </Lbl>
           <Check x={560} y={290} size={38} color={FLOOR_COLORS[0]} />

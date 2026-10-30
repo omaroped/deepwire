@@ -4,6 +4,39 @@ Every frame opened and read at full size; each frame's tightest label is
 proven by its zoom crop (ORDERS 15:07 item 3). 10 full-viewport 390×844
 PNGs (5 steps × AR/EN) + 10 crops. MD5SUMS.txt covers all 20.
 
+## UN-HIDE AUDIT ROUND (2026-10-30, w2 — ORDERS 00:30 takeover of g1's lane)
+
+Audited s1–s5 at **390 AND 360** px in **AR and EN** (20 audit frames read:
+the 390 set re-shot from the production build, the 360 set via the same
+instrument at 360×740). One real defect found and fixed:
+
+- **s5 EN containment (the P0b rider):** «exactly as it was written»
+  measures 408.5 u in the old 340 u bare-message card — poked 35 u per
+  side (visible in the pre-fix PNG, w2-osi-m-en-s5-390.png @ 8c8ef840^).
+  **Fix:** the card is 452 u wide now and sits centred on the onion's own
+  centre (x=74..526, labels at x=300) — the EN line fits with ≥ 20 u per
+  side; the check keeps its own right gutter (icon left 536.8 > card right
+  526), the climb arrow (620) and the tower (640) untouched. Re-shot from
+  the production build AR+EN and re-read: the line sits inside the card at
+  390 AND 360. The gate ALLOWED entry is deleted; the scene-overlap
+  selftest pins the rejected geometry as its fixture (red-before) and
+  asserts the live scene holds zero containment findings (green-after).
+- s1–s4 — clean at 390 and 360 in both locales (tower, worlds, onion,
+  chips); the s5 AR line «كما كُتبت تمامًا» fits both cards (fixture
+  precision pin stays silent on AR).
+- Laws: tests/ci/osi-scene.test.mjs extended to 46 assertions — the card
+  geometry is parsed from the source now (not hardcoded) and must carry
+  the 408.5 u line with ≥ 20 u per side, labels centred on the card.
+- `phoneHidden: false` (10 → 9 in tests/ci/hidden-concepts.test.mjs;
+  networking's phone-visible sequence grows to 6: ports, dhcp, **osi**,
+  tcp-udp, http-https, tls). Manifest regenerated (gen:registry).
+
+## L13 ROUND (the composition lane, claim D14-net-phone-w2)
+
+Every frame opened and read at full size; each frame's tightest label is
+proven by its zoom crop (ORDERS 15:07 item 3). 10 full-viewport 390×844
+PNGs (5 steps × AR/EN) + 10 crops. MD5SUMS.txt covers all 20.
+
 - s1 AR/EN — clean. The seven-floor tower (56 u floors), number + name per
   floor at 38 u, L7 summit → L1 base. Crops: `*-s1-zoom-tower-top.png`.
 - s2 AR/EN — clean. «الطوابق العليا» / "The upper floors" caption above the

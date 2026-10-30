@@ -35,10 +35,12 @@ const phoneHiddenIds = GENERATED_CONCEPTS.filter((c) => c.phoneHidden === true).
  * py-functions un-hidden 2026-10-25 (w1, D14-py phone scenes — rows pass
  * AR+EN at 390, ORDERS 17:13) 27 → 26 → 25 → 24 → 23 → 22; py-operators
  * (same lane, same bar) 22 → 21; py-lists (w1 sub-agent 16-a) + py-dicts
- * (its own lane) un-hidden 2026-10-26, same bar → 21 → 19 */
+ * (its own lane) un-hidden 2026-10-26, same bar → 21 → 19; net osi un-hidden
+ * 2026-10-30 (w2 takeover of g1's lane, ORDERS 00:30 — the un-hide audit bar:
+ * 390+360 AR+EN, s5 containment law, evidence + VIEWED) → 10 → 9 */
 expect(
-  `the generated manifest carries phoneHidden with 10 flagged concepts (got ${phoneHiddenIds.length})`,
-  phoneHiddenIds.length === 10
+  `the generated manifest carries phoneHidden with 9 flagged concepts (got ${phoneHiddenIds.length})`,
+  phoneHiddenIds.length === 9
 );
 expect(
   "the retired `hidden` key is gone from the generated manifest",
@@ -167,21 +169,22 @@ expect(
     neighbors("networking", "dns").next === "ports"
 );
 
-/* phone-visible sets: networking keeps its 3 phone compositions,
-   python un-hides concepts as their D14-py phone scenes land (py-variables,
-   py-types, py-conditions, py-loops, py-functions — 2026-10-25; py-operators,
-   py-lists, py-dicts, py-sets, py-tuples — 2026-10-26; py-oop — 2026-10-26,
-   ORDERS 17:13), robotics keeps all 15 */
+/* phone-visible sets: networking grows as the D14-net un-hide audits land
+   (osi — 2026-10-30, w2, ORDERS 00:30 lane; python un-hides concepts as their
+   D14-py phone scenes land (py-variables, py-types, py-conditions, py-loops,
+   py-functions — 2026-10-25; py-operators, py-lists, py-dicts, py-sets,
+   py-tuples — 2026-10-26; py-oop — 2026-10-26, ORDERS 17:13), robotics keeps
+   all 15 */
 const netPhone = phoneVisibleSequence("networking");
 const pyPhone = phoneVisibleSequence("python");
 const rbPhone = phoneVisibleSequence("robotics");
 expect(
-  "phone-visible sets: networking 5 (ports/dhcp/tcp-udp/http-https/tls) · python 15 (variables, types, operators, conditions, loops, functions, lists, dicts, sets, tuples, oop, modules, files, exceptions, libraries) · robotics 15",
-  netPhone.length === 5 && pyPhone.length === 15 && pyPhone[0] === "py-variables" && pyPhone[1] === "py-types" && pyPhone[2] === "py-operators" && pyPhone[3] === "py-conditions" && pyPhone[4] === "py-loops" && pyPhone[5] === "py-functions" && pyPhone[6] === "py-lists" && pyPhone[7] === "py-dicts" && pyPhone[8] === "py-sets" && pyPhone[9] === "py-tuples" && pyPhone[10] === "py-oop" && pyPhone[11] === "py-modules" && pyPhone[12] === "py-files" && pyPhone[13] === "py-exceptions" && pyPhone[14] === "py-libraries" && rbPhone.length === 15 &&
-    netPhone[0] === "ports" && netPhone[1] === "dhcp" && netPhone[2] === "tcp-udp" && netPhone[3] === "http-https" && netPhone[4] === "tls"
+  "phone-visible sets: networking 6 (ports/dhcp/osi/tcp-udp/http-https/tls) · python 15 (variables, types, operators, conditions, loops, functions, lists, dicts, sets, tuples, oop, modules, files, exceptions, libraries) · robotics 15",
+  netPhone.length === 6 && pyPhone.length === 15 && pyPhone[0] === "py-variables" && pyPhone[1] === "py-types" && pyPhone[2] === "py-operators" && pyPhone[3] === "py-conditions" && pyPhone[4] === "py-loops" && pyPhone[5] === "py-functions" && pyPhone[6] === "py-lists" && pyPhone[7] === "py-dicts" && pyPhone[8] === "py-sets" && pyPhone[9] === "py-tuples" && pyPhone[10] === "py-oop" && pyPhone[11] === "py-modules" && pyPhone[12] === "py-files" && pyPhone[13] === "py-exceptions" && pyPhone[14] === "py-libraries" && rbPhone.length === 15 &&
+    netPhone[0] === "ports" && netPhone[1] === "dhcp" && netPhone[2] === "osi" && netPhone[3] === "tcp-udp" && netPhone[4] === "http-https" && netPhone[5] === "tls"
 );
 expect(
-  "the flag lookup agrees with the manifest (10 phone-hidden)",
+  "the flag lookup agrees with the manifest (9 phone-hidden)",
   GENERATED_CONCEPTS.filter((c) => c.phoneHidden).every((c) => isPhoneHidden(c.id)) &&
     GENERATED_CONCEPTS.filter((c) => !c.phoneHidden).every((c) => !isPhoneHidden(c.id))
 );

@@ -92,24 +92,12 @@ function StepFor({ labels: L, stepT }: { labels: PyLoopsLabels; stepT: number })
 
       {/* the code — the D15 shared panel: the running line carries
           the highlight bar (painted under the glyphs) */}
-      <PyCodePanel
-        x={280}
-        y={128}
-        w={400}
-        active={0}
-        lines={[
-          [["for ", AMBER], ["item", VIOLET], [" in ", AMBER], ["basket", CYAN], [":", INK2]],
-        ]}
-      />
+      <PyCodePanel x={280} y={128} w={400} active={0} lines={[
+        [["for ", AMBER], ["item", VIOLET], [" in ", AMBER], ["basket", CYAN], [":", INK2]],
+      ]} />
       {/* the §8 variables table — item advances with the grip (the
           fresh edge marks the write that just happened) */}
-      <PyVarsTable
-        x={760}
-        y={352}
-        w={176}
-        title={L.varsTitle}
-        rows={[{ name: L.loopVar, value: WORDS[idx], fresh: flash > 0.5 }]}
-      />
+      <PyVarsTable x={760} y={352} w={176} title={L.varsTitle} rows={[{ name: L.loopVar, value: WORDS[idx], fresh: flash > 0.5 }]} />
 
       {/* the bead wire */}
       <line x1={250} y1={300} x2={710} y2={300} stroke="var(--ink-3)" strokeWidth={2} />
@@ -180,6 +168,13 @@ function StepRange({ labels: L }: { labels: PyLoopsLabels }) {
       </motion.g>
 
       <FooterChip x={480} y={452} label={L.rangeYields} color={CYAN} delay={4.0} fontSize={12} />
+
+      {/* D15 §8: the loop line runs; i holds the last drip (python3:
+          for i in range(5) → i ends at 4, the 5 never comes) */}
+      <PyCodePanel x={300} y={128} w={360} active={0} lines={[[["for ", AMBER], ["i", VIOLET], [" in ", AMBER], ["range", CYAN], ["(5)", INK2], [":", INK2]]]} />
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8, duration: 0.35 }}>
+        <PyVarsTable x={830} y={200} w={116} title={L.varsTitle} rows={[{ name: "i", value: "4", fresh: true }]} />
+      </motion.g>
     </motion.g>
   );
 }
@@ -193,15 +188,15 @@ function StepWhile({ labels: L }: { labels: PyLoopsLabels }) {
         {L.s3Hint}
       </Lbl>
 
-      <PyCodePanel
-        x={260}
-        y={128}
-        w={440}
-        active={0}
-        lines={[
+      <PyCodePanel x={260} y={128} w={440} active={0} lines={[
           [["while ", AMBER], ["count > 0", CYAN], [":", INK2]],
-        ]}
-      />
+          [["    print", CYAN], ["(count)", INK2]],
+          [["    count", VIOLET], [" -= ", INK2], ["1", AMBER]],
+      ]} />
+      {/* D15 §8: count after the lamp turns red (python3: 3 → 0) */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.6, duration: 0.35 }}>
+        <PyVarsTable x={56} y={250} w={124} title={L.varsTitle} rows={[{ name: "count", value: "0", fresh: true }]} />
+      </motion.g>
 
       <rect x={190} y={250} width={580} height={180} rx={16} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />
 
@@ -312,6 +307,18 @@ function StepLevers({ labels: L }: { labels: PyLoopsLabels }) {
       <StatusRow y={440} lx={310} rx={660} letter="c" status={L.skipped} statusFill={AMBER} delay={1.5} />
       <StatusRow y={460} lx={310} rx={660} letter="d" status={L.breakChip} statusFill={DANGER} delay={2.3} />
       <StatusRow y={480} lx={310} rx={660} letter="e" status={L.neverReached} statusFill="var(--ink-3)" dim delay={2.7} />
+
+      {/* D15 §8: the two levers as code; the break line runs (python3:
+          prints a, b; c skipped; ch stops at "d") */}
+      <PyCodePanel x={20} y={360} w={250} size={13} active={2} lines={[
+        [["for ", AMBER], ["ch", VIOLET], [" in ", AMBER], ['"abcde"', GREEN], [":", INK2]],
+        [["    if ", AMBER], ["ch", VIOLET], [' == "c": ', INK2], ["continue", AMBER]],
+        [["    if ", AMBER], ["ch", VIOLET], [' == "d": ', INK2], ["break", DANGER]],
+        [["    print", CYAN], ["(ch)", INK2]],
+      ]} />
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.3, duration: 0.35 }}>
+        <PyVarsTable x={700} y={384} w={150} title={L.varsTitle} rows={[{ name: "ch", value: '"d"', fresh: true }]} />
+      </motion.g>
     </motion.g>
   );
 }
@@ -353,6 +360,9 @@ function StepElse({ labels: L }: { labels: PyLoopsLabels }) {
           + 1×26 row pitch) */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.6, duration: 0.5 }}>
         <GlowBox x={260} y={178} w={440} h={26} color={GREEN} tint={0.12} />
+        {/* D15 §8: item keeps the last inspected value (python3: no
+            break → else runs, item = "سكر") */}
+        <PyVarsTable x={720} y={128} w={200} title={L.varsTitle} rows={[{ name: L.loopVar, value: `\u2066"${items[3]}"\u2069`, fresh: true }]} />
       </motion.g>
 
       {/* the inspected items — each gets its Cross stamp in sequence */}

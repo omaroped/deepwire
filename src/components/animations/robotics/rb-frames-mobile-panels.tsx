@@ -27,13 +27,13 @@ import { MVIEW, NoteLines, Panel, Row, arcEndM, arcPathM, Hint, mRotateNote, mRo
 
 /* a panel readout row with the frame's colour dot: label left,
    the frame's numbers right (the two live P rows are the
-   teaching point — they read at full 14.5 u under the stage) */
+   teaching point — they read at full 16 u under the stage) */
 function PRow({ y, label, value, color }: { y: number; label: string; value: string; color: string }) {
   return (
     <g>
       <circle cx={44} cy={y} r={3.5} fill={color} />
-      <Lbl x={58} y={y} size={14.5} anchor="start" fill="var(--ink-2)">{label}</Lbl>
-      <Lbl x={354} y={y} size={14.5} weight={700} anchor="end" fill={color}>{value}</Lbl>
+      <Lbl x={58} y={y} size={16} anchor="start" fill="var(--ink-2)">{label}</Lbl>
+      <Lbl x={354} y={y} size={16} weight={700} anchor="end" fill={color}>{value}</Lbl>
     </g>
   );
 }
@@ -53,7 +53,7 @@ export function MStepFrames({ labels: L, pCam }: { labels: RbFramesLabels; pCam:
         <PRow y={492} label={L.pInWorld} value={fmtPt(P_WORLD, L.lang, L.unitM)} color={AMBER} />
         <line x1={36} y1={514} x2={354} y2={514} stroke="var(--hairline)" strokeWidth={1} opacity={0.7} />
         <PRow y={540} label={L.pInCam} value={fmtPt(pCam, L.lang, L.unitM)} color={VIOLET} />
-        <Lbl x={195} y={586} size={14.5} fill="var(--ink-2)">{L.s0Footer}</Lbl>
+        <Lbl x={195} y={586} size={16} fill="var(--ink-2)">{L.s0Footer}</Lbl>
       </Panel>
     </motion.g>
   );
@@ -122,18 +122,18 @@ export function MStepTree({ labels: L, base, cam, ball }: { labels: RbFramesLabe
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Hint text={L.s3Hint} />
 
-      <TreeChain x={MTREE_X} ys={MTREE_YS} w={150} h={36} names={names} colors={colors} size={14.5} />
+      <TreeChain x={MTREE_X} ys={MTREE_YS} w={150} h={36} names={names} colors={colors} size={16} />
 
       {/* one transform chip rides each branch */}
       {MTREE_YS.slice(0, -1).map((y, i) => (
         <motion.g key={names[i]} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.1 + i * 0.15, ...EASE }} style={{ transformOrigin: `300px ${(y + MTREE_YS[i + 1]) / 2}px` }}>
-          <Chip x={300} y={(y + MTREE_YS[i + 1]) / 2} label={L.rDotT} color={colors[i + 1]} fontSize={14.5} h={26} />
+          <Chip x={300} y={(y + MTREE_YS[i + 1]) / 2} label={L.rDotT} color={colors[i + 1]} fontSize={16} h={26} />
         </motion.g>
       ))}
 
       {/* a query pulse walks ball→world, lighting every hop */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.25, duration: 0.4 }}>
-        <Lbl x={MTREE_X} y={384} size={14.5} fill={CYAN}>{L.query}</Lbl>
+        <Lbl x={MTREE_X} y={384} size={16} fill={CYAN}>{L.query}</Lbl>
       </motion.g>
       <motion.g initial={{ y: 344 }} animate={{ y: [344, 312, 280, 248, 216, 184, 152] }} transition={{ duration: 2.3, delay: 1.5, times: [0, 0.167, 0.333, 0.5, 0.667, 0.833, 1], ease: "linear" }}>
         <motion.circle cx={MTREE_X} r={5} fill={ACC} className="dw-glow-robotics" initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0, 1, 0, 1, 0] }} transition={{ duration: 2.3, delay: 1.5, times: [0, 0.08, 0.333, 0.383, 0.667, 0.717, 1] }} />
@@ -146,11 +146,11 @@ export function MStepTree({ labels: L, base, cam, ball }: { labels: RbFramesLabe
       {/* the chaining equation + its worked numbers — the SAME live
           chain the stage draws: the product's translation IS P */}
       <Panel>
-        {/* the equation is wider than the 390 card at 14.5 u (~431 u) —
+        {/* the equation is wider than the 390 card at 16 u (~431 u) —
             two centered lines, split at the middle dot; y 466/486 keep
             20 u pitch and clear the Rows below (508) */}
-        <Lbl x={195} y={466} size={14.5} weight={700} fill={ACC}>{L.chainEq.split(" · ")[0] + " ·"}</Lbl>
-        <Lbl x={195} y={486} size={14.5} weight={700} fill={ACC}>{L.chainEq.split(" · ").slice(1).join(" · ")}</Lbl>
+        <Lbl x={195} y={466} size={16} weight={700} fill={ACC}>{L.chainEq.split(" · ")[0] + " ·"}</Lbl>
+        <Lbl x={195} y={486} size={16} weight={700} fill={ACC}>{L.chainEq.split(" · ").slice(1).join(" · ")}</Lbl>
         <Row y={508} label="T_world_base" value={fmtPt(base, L.lang, L.unitM)} />
         <Row y={540} label="T_base_camera" value={fmtPt(cam, L.lang, L.unitM)} />
         <Row y={572} label="T_world_ball" value={fmtPt(ball, L.lang, L.unitM)} valueColor={CYAN} />
@@ -185,7 +185,7 @@ export function MStepRotate({ labels: L, base, cam, pan, pCam }: {
       />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.3 }}>
         {arrowHead(...end, VIOLET)}
-        <Lbl {...mRotLabel(camS)} size={14.5} weight={700} fill={VIOLET}>{`${L.rotLabel} ${fmtAngle(pan, L.lang)}`}</Lbl>
+        <Lbl {...mRotLabel(camS)} size={16} weight={700} fill={VIOLET}>{`${L.rotLabel} ${fmtAngle(pan, L.lang)}`}</Lbl>
       </motion.g>
 
       {/* the frozen truth, noted at the ball itself — anchor "end" puts
@@ -193,16 +193,16 @@ export function MStepRotate({ labels: L, base, cam, pan, pCam }: {
           languages (Lbl flips ar logically), so the note grows LEFT,
           away from the arena's right wall */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.5 }}>
-        <Lbl {...mRotateNote(pS)} size={14.5} anchor="end" fill="var(--ink-2)">{L.ballStatic}</Lbl>
+        <Lbl {...mRotateNote(pS)} size={16} anchor="end" fill="var(--ink-2)">{L.ballStatic}</Lbl>
       </motion.g>
 
       <Panel>
         <PRow y={486} label={L.pInWorld} value={fmtPt(P_WORLD, L.lang, L.unitM)} color={AMBER} />
         <line x1={36} y1={508} x2={354} y2={508} stroke="var(--hairline)" strokeWidth={1} opacity={0.7} />
         <PRow y={530} label={L.pInCam} value={fmtPt(pCam, L.lang, L.unitM)} color={VIOLET} />
-        <Lbl x={195} y={566} size={14.5} weight={600} fill={AMBER}>{L.stays}</Lbl>
+        <Lbl x={195} y={566} size={16} weight={600} fill={AMBER}>{L.stays}</Lbl>
         <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.0, duration: 0.5 }}>
-          <Chip x={195} y={600} label={L.verdict} color={ACC} fontSize={14.5} h={26} />
+          <Chip x={195} y={600} label={L.verdict} color={ACC} fontSize={16} h={26} />
         </motion.g>
       </Panel>
     </motion.g>
@@ -229,12 +229,12 @@ export function MStepEverywhere({ labels: L }: { labels: RbFramesLabels }) {
       <Hint text={L.s5Hint} />
 
       {/* the tree again — now a shared vocabulary */}
-      <TreeChain x={MTREE2_X} ys={MTREE2_YS} w={150} h={34} names={names} colors={colors} size={14.5} />
+      <TreeChain x={MTREE2_X} ys={MTREE2_YS} w={150} h={34} names={names} colors={colors} size={16} />
 
       {/* every robot broadcasts into tf2 */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.5 }}>
         <line x1={199} y1={150} x2={258} y2={150} stroke="var(--ink-3)" strokeWidth={1.4} strokeDasharray="3 5" />
-        <Chip x={290} y={150} label="tf2" color={ACC} fontSize={14.5} h={28} />
+        <Chip x={290} y={150} label="tf2" color={ACC} fontSize={16} h={28} />
       </motion.g>
 
       {/* questions between frames, everywhere */}
@@ -242,11 +242,11 @@ export function MStepEverywhere({ labels: L }: { labels: RbFramesLabels }) {
         {rows.map((r, i) => (
           <motion.g key={r.kind} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 + i * 0.25, ...EASE }}>
             <MiniTaskGlyph kind={r.kind} x={64} y={r.y} color={r.color} />
-            <Lbl x={104} y={r.y + 1} size={14.5} anchor="start" fill="var(--ink)">{r.name}</Lbl>
+            <Lbl x={104} y={r.y + 1} size={16} anchor="start" fill="var(--ink)">{r.name}</Lbl>
           </motion.g>
         ))}
         <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.7, duration: 0.5 }}>
-          <Chip x={195} y={616} label={L.summary} color={ACC} fontSize={14.5} h={24} />
+          <Chip x={195} y={616} label={L.summary} color={ACC} fontSize={16} h={24} />
         </motion.g>
       </Panel>
     </motion.g>

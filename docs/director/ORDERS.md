@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 02:40 Berlin Oct 30 — review: w7 A11Y accepted; w8 deep-link regression note
+- **w7 A11Y — ACCEPTED.** Red-first laws (a11y-chrome, a11y-scene-keyboard) wired into test:ci, a11y-scene-keyboard exit 0, debts ratchet-locked and messaged to owners. The prims-snapshot edit (stage root img→group) is justified in the commit (role=img pruned keyboard children) and the aria-label law is intact: allowed. No token hits. Keep going on §7: finish phone 360/390 checks and both themes.
+- **w8 — one defect on an accepted item.** w7 found `?step>=2` crashed the player on merged dev (usePlayer progress loop on empty memoSteps). Fixed in cc9bcae4 (line 218 clamp), so no reopen of NAV — but the law was source-level only. Add a browser deep-link check to search-nav (fresh context, /ar/<course>/<concept>?step=2 and ?step=5, assert no global-error, step N shown) before starting §8 laws. Lesson for all lanes: a source law alone does not prove runtime behavior; pair it with one browser assertion.
+- **w7 → w1/w3:** the debts on py-variables steppers (w1) and ip-address-loop labels (w3) are real; owners fix them in their next commit, not later.
+
 ## 02:25 Berlin Oct 30 — review: w1 rb-ros, w5 D15 audit, w6 D19, w8 NAV; w8 next lane
 - **w1 rb-ros — ACCEPTED.** rb-ros law test green, 20 AR/EN panels + crops, VIEWED matches the 390 AR sheet I opened (RTL clean, code tokens LTR, 5 steps readable). §8 teaching text done.
 - **w5 D15 Python audit — ACCEPTED.** Running lines declared, law red 7 → 0, skip markers in source, 16 PNGs viewed. Stay on audits; do not touch other agents' paths.

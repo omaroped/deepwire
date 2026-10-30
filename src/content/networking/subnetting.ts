@@ -90,35 +90,35 @@ export const subnetting: BilingualConcept = {
         id: "one",
         title: "شبكة واحدة ضخمة",
         narration:
-          "أمامكم شبكة واحدة ضخمة بقناع /24: 256 عنوانًا داخل نطاق بث واحد. لاحظوا الرسالة الحمراء: بمجرد إرسالها تضيء كل بطاقات الأجهزة معًا، لأن الجميع يسمع كل شيء. هذا هو الاضطراب الذي جاء التقسيم ليعالجه.",
+          "الفكرة: في شبكة واحدة كبيرة يشترك كل الأجهزة في نطاق بث واحد، فأي رسالة بث تصل إلى الجميع: على المسرح ثمانية أجهزة بعناوين من ⁦.10⁩ إلى ⁦.17⁩ تضيء كلها معًا حين تصدر رسالة واحدة. مثال بالأرقام: القناع ⁦/24⁩ يعني 24 بتًا للشبكة و8 بتات للمضيف، أي 2 أس 8 = 256 عنوانًا (القناع ⁦255.255.255.0⁩)، منها 254 فقط تصلح للأجهزة لأن عنوانين محجوزان. خطأ شائع: أن الشبكة الأكبر أفضل دائمًا لأنها تتسع لأجهزة أكثر — لا؛ كلما اتسع نطاق البث ازدادت الرسائل التي يضطر كل جهاز إلى سماعها بلا حاجة. في الواقع: كثير من موجِّهات المنازل تأتي بشبكة ⁦192.168.1.0/24⁩ واحدة بهذا الشكل، وعنوان البث فيها ⁦192.168.1.255⁩.",
         duration: 11,
       },
       {
         id: "borrow",
         title: "استعارة البتات",
         narration:
-          "الآن قناع الشبكة يتحرك: نستعير بتين من جزء المضيف ونضيفهما إلى جزء الشبكة. شاهدوا خط الفاصل وهو ينزاح يمينًا بتًا فبتًا؛ مع كل بت ينتقل، يتضاعف عدد الشبكات الفرعية ويصغر حجمها إلى النصف.",
+          "الفكرة: نحرك خط الفاصل بين جزء الشبكة وجزء المضيف نحو اليمين، فنستعير بتات من المضيف لتصير جزءًا من الشبكة: على المسرح شريط من 32 خلية ينزلق خطه من الحد 24 إلى 25 ثم 26 وتتلون خليتان. مثال بالأرقام: بت واحد يعطي ⁦/25⁩ أي القناع ⁦255.255.255.128⁩ وشبكتين من 128 عنوانًا (×2 ÷2)، وبتان يعطيان ⁦/26⁩ أي القناع ⁦255.255.255.192⁩ وأربع شبكات من 64 عنوانًا (×4 ÷4). خطأ شائع: أن الرقم بعد الشرطة هو عدد الأجهزة — لا؛ هو عدد بتات الشبكة، وعدد العناوين هو 2 أس (32 − الرقم)، فـ ⁦/26⁩ تعني 6 بتات مضيف أي 64 عنوانًا. في الواقع: هذه الكتابة بالشرطة هي نظام ⁦CIDR⁩ الموصوف في ⁦RFC 4632⁩ والذي حلّ محل الفئات A وB وC القديمة.",
         duration: 12,
       },
       {
         id: "math",
         title: "قانون البتات المستعارة",
         narration:
-          "بتان مستعاران يعنيان أربع شبكات فرعية. القناع أصبح /26 وكل شبكة فرعية تضم 64 عنوانًا. تتبعوا الحساب على اللوحة: 256 ÷ 4 = 64، وعدد الشبكات مضروبًا في حجمها يعيد دائمًا الأصل — لا عناوين جديدة، بل حدود أعيد رسمها.",
+          "الفكرة: التقسيم لا يخلق عناوين جديدة بل يعيد رسم الحدود، وحسابه ثلاثة أسطر تعرضها اللوحة: بتان مستعاران، ثم القسمة، ثم التحقق بالضرب. مثال بالأرقام: بتان تعطيان 2 أس 2 = 4 شبكات؛ 256 ÷ 4 = 64 عنوانًا لكل شبكة؛ و4 × 64 = 256 فيعود الأصل كاملًا، والقناع الناتج ⁦/26⁩ أي ⁦255.255.255.192⁩. خطأ شائع: أن أربع شبكات تعني أربعة أضعاف العناوين، 4 × 256 — لا؛ المجموع ثابت 256، وكل ما تغيّر أن الأصل قُسّم إلى أحياء. في الواقع: أدوات مثل ⁦ipcalc⁩ تجري هذا الحساب لكم، ومن الأرقام المحفوظة أن ⁦/27⁩ تعني 32 عنوانًا و⁦/28⁩ تعني 16 و⁦/30⁩ تعني 4 عناوين تصلح وصلةً بين موجِّهين بجهازين فقط.",
         duration: 13,
       },
       {
         id: "reserved",
         title: "العنوانان المحجوزان",
         narration:
-          "في كل شبكة فرعية عنوانان محجوزان: الأول هو عنوان الشبكة نفسها، والآخر هو عنوان البث — انظروا إلى الشبكة الأولى: 192.168.1.0 محجوز، و192.168.1.63 محجوز، فيبقى للأجهزة 62 عنوانًا صالحًا.",
+          "الفكرة: في كل شبكة فرعية عنوانان لا يُمنحان لجهاز: أول عنوان فيها يسمّي الشبكة نفسها، وآخر عنوان فيها هو البث إلى الجميع: على المسرح شريط الشبكة الأولى، أول خانة فيه حمراء وآخر خانة بنفسجية وبينهما الجزء الأخضر الصالح. مثال بالأرقام: الشبكة الأولى ⁦192.168.1.0/26⁩ محجوزة فيها ⁦192.168.1.0⁩ للشبكة و⁦192.168.1.63⁩ للبث، فيبقى 64 − 2 = 62 عنوانًا من ⁦.1⁩ إلى ⁦.62⁩. خطأ شائع: أن كل العناوين الأربعة والستين تصلح لأجهزة — لا؛ لو أُعطي جهاز عنوان البث لاستمع إلى رسائل الجميع، ولو أُعطي عنوان الشبكة لما عرف الموجِّه أي شيء يعنيه. في الواقع: خدمة ⁦AWS⁩ السحابية تحجز 5 عناوين في كل شبكة فرعية لا اثنين فقط، فاحسبوا 64 − 5 = 59 حين تخططون لها.",
         duration: 12,
       },
       {
         id: "map",
         title: "خريطة الأحياء الجديدة",
         narration:
-          "ها هي النتيجة النهائية: أربع شبكات فرعية — للمحاسبة، والهندسة، والإدارة، والضيوف — لكلٍّ سياجها وبطاقتها. حزمة من قسم المحاسبة لا تعود تُسمَع في قسم الهندسة، والموجِّه يتعامل مع كل حي كوحدة مستقلة.",
+          "الفكرة: النتيجة أحياء مستقلة لكل منها نطاق بث خاص بها وموجِّه يصل بينها: على المسرح أربع شبكات فرعية — المحاسبة والهندسة والإدارة والضيوف — حول موجِّه واحد، ونبضة البث في المحاسبة لا تغادرها. مثال بالأرقام: النطاقات ⁦.0 – .63⁩ و⁦.64 – .127⁩ و⁦.128 – .191⁩ و⁦.192 – .255⁩، في كل منها 62 عنوانًا صالحًا فالمجموع 4 × 62 = 248، مقابل 254 في الشبكة الواحدة — خسرنا 6 عناوين ثمنًا للعزل. خطأ شائع: أن الجهازين في حيّين مختلفين يتخاطبان مباشرة — لا؛ جهاز بعنوان ⁦.10⁩ في المحاسبة وآخر بعنوان ⁦.70⁩ في الهندسة يمر كلامهما عبر الموجِّه دائمًا. في الواقع: تُربط كل شبكة فرعية عادةً بشبكة محلية افتراضية ⁦VLAN⁩ خاصة بها في المحوّلات. سؤال سريع: ما أول عنوان صالح وآخر عنوان صالح في الشبكة ⁦192.168.1.64/26⁩؟ أ) من ⁦.64⁩ إلى ⁦.127⁩ ب) من ⁦.65⁩ إلى ⁦.126⁩ ج) من ⁦.65⁩ إلى ⁦.127⁩. الجواب: ب — ⁦.64⁩ عنوان الشبكة و⁦.127⁩ عنوان البث، فيبقى ⁦.65⁩ إلى ⁦.126⁩ أي 62 عنوانًا.",
         duration: 12,
       },
     ],
@@ -127,35 +127,35 @@ export const subnetting: BilingualConcept = {
         id: "one",
         title: "One huge network",
         narration:
-          "Before you is one huge /24 network: 256 addresses inside a single broadcast domain. Watch the red broadcast message: the moment it is sent, every device card lights up together, because everyone hears everything. That is the chaos subnetting exists to cure.",
+          "The idea: in one big network every device shares a single broadcast domain, so any broadcast message reaches everyone: on stage eight devices numbered .10 to .17 all light up together when one message is sent. Worked example: the /24 mask means 24 network bits and 8 host bits, i.e. 2 to the power 8 = 256 addresses (mask 255.255.255.0), of which only 254 are usable by devices because two are reserved. Common mistake: that a bigger network is always better because it fits more devices — no; the wider the broadcast domain, the more messages every device must hear for nothing. In real life: many home routers ship with exactly one such 192.168.1.0/24 network, whose broadcast address is 192.168.1.255.",
         duration: 11,
       },
       {
         id: "borrow",
         title: "Borrowing bits",
         narration:
-          "Now the mask moves: we borrow two bits from the host portion and hand them to the network portion. Watch the dividing line slide right one bit at a time; with each bit that crosses, the number of subnets doubles and their size halves.",
+          "The idea: we slide the divider between the network part and the host part to the right, borrowing bits from the host so they become part of the network: on stage a 32-cell bar whose line slides from bit 24 to 25 and then 26 while two cells change color. Worked example: one bit gives /25, i.e. mask 255.255.255.128 and two subnets of 128 addresses (×2 ÷2); two bits give /26, i.e. mask 255.255.255.192 and four subnets of 64 addresses (×4 ÷4). Common mistake: that the number after the slash is the number of devices — no; it is the number of network bits, and the address count is 2 to the power (32 − that number), so /26 means 6 host bits, i.e. 64 addresses. In real life: this slash notation is CIDR, described in RFC 4632, which replaced the old classes A, B and C.",
         duration: 12,
       },
       {
         id: "math",
         title: "The law of borrowed bits",
         narration:
-          "Two borrowed bits mean four subnets. The mask is now /26 and each subnet holds 64 addresses. Follow the panel's arithmetic: 256 ÷ 4 = 64, and subnets times size always returns the original — no new addresses, just redrawn borders.",
+          "The idea: subnetting creates no new addresses, it only redraws the borders, and the arithmetic is the three lines the panel shows: two borrowed bits, then the division, then the multiplication check. Worked example: two bits give 2 to the power 2 = 4 subnets; 256 ÷ 4 = 64 addresses per subnet; and 4 × 64 = 256, so the original returns whole, with the resulting mask /26, i.e. 255.255.255.192. Common mistake: that four subnets means four times the addresses, 4 × 256 — no; the total stays 256, and all that changed is that the original was divided into neighborhoods. In real life: tools such as ipcalc do this arithmetic for you, and worth memorizing: /27 means 32 addresses, /28 means 16, and /30 means 4, which suits a link between two routers with just two devices.",
         duration: 13,
       },
       {
         id: "reserved",
         title: "The two reserved addresses",
         narration:
-          "Each subnet reserves two addresses: its own network address and its broadcast address — look at the first subnet: 192.168.1.0 is reserved and 192.168.1.63 is reserved, leaving 62 usable addresses for devices.",
+          "The idea: every subnet has two addresses that are never given to a device: its first address names the network itself, and its last is the broadcast to everyone: on stage the first subnet's bar, its first cell red, its last cell violet and the usable green part between them. Worked example: in the first subnet 192.168.1.0/26 the address 192.168.1.0 is reserved for the network and 192.168.1.63 for broadcast, leaving 64 − 2 = 62 addresses from .1 to .62. Common mistake: that all 64 addresses can be given to devices — no; a device given the broadcast address would listen to everyone's messages, and one given the network address would leave the router unsure what it refers to. In real life: the AWS cloud reserves 5 addresses in every subnet, not just two, so compute 64 − 5 = 59 when planning for it.",
         duration: 12,
       },
       {
         id: "map",
         title: "The new neighborhood map",
         narration:
-          "Here is the final result: four subnets — accounting, engineering, administration, and guests — each with its own fence and card. A packet from accounting is no longer heard in engineering, and the router treats each neighborhood as an independent unit.",
+          "The idea: the result is independent neighborhoods, each with its own broadcast domain and a router joining them: on stage four subnets — accounting, engineering, admin and guests — around one router, and the broadcast pulse in accounting never leaves it. Worked example: the ranges are .0 – .63, .64 – .127, .128 – .191 and .192 – .255, each with 62 usable addresses, so the total is 4 × 62 = 248 against 254 in the single network — 6 addresses lost as the price of isolation. Common mistake: that two devices in different neighborhoods talk directly — no; a device at .10 in accounting and another at .70 in engineering always have their traffic pass through the router. In real life: each subnet is usually tied to its own VLAN in the switches. Quick check: what are the first and last usable addresses in the network 192.168.1.64/26? A) .64 to .127 B) .65 to .126 C) .65 to .127. Answer: B — .64 is the network address and .127 the broadcast, leaving .65 to .126, i.e. 62 addresses.",
         duration: 12,
       },
     ],

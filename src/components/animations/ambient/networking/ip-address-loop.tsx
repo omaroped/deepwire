@@ -89,7 +89,10 @@ export function IpAddressLoop({ lang }: AmbientSceneProps) {
           fill="var(--accent)"
           opacity={0.18}
         />
-        <ALbl x={HOST_LABEL_POS.x} y={HOST_LABEL_POS.y} size={fs(15)} fill="var(--accent)">
+        {/* w7 R10.1 (A11Y lane): accent-as-text fails 4.5:1 on the paper
+            stage (2.99:1) — accent-deep is the in-repo fix pattern
+            (≈4.8:1 paper / ≈8.9:1 terminal, same terracotta family). */}
+        <ALbl x={HOST_LABEL_POS.x} y={HOST_LABEL_POS.y} size={fs(15)} fill="var(--accent-deep)">
           {L.host}
         </ALbl>
       </Timed>

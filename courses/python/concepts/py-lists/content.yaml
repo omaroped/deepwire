@@ -70,44 +70,44 @@ steps:
   ar:
     - id: shelf
       title: رف يرقم من الصفر
-      narration: "أمامكم قائمة من ثلاثة عناصر: «تمر» في الفهرس 0، و«قهوة» في 1، و«هيل» في 2. الترتيب الذي ترونه هو ترتيب الإدخال نفسه — القائمة لا تعيد ترتيب نفسها أبدًا. ورقم الفهرس يبدأ من الصفر لا من الواحد."
+      narration: "الفكرة: القائمة رف مرتب يحفظ عناصره بترتيبها، ولكل عنصر فهرس يبدأ من الصفر. على المسرح السطر ⁦fruits = [\"تمر\", \"قهوة\", \"هيل\"]⁩ ويُبنى الرف خانة خانة، وتُختم تحته بطاقات الفهارس 0 و1 و2 مع عبارة «الترقيم من الصفر». مثال بالأرقام: في الرف 3 عناصر، فهارسها 0 و1 و2، و⁦len(fruits)⁩ يعطي 3. خطأ شائع: يظن مبتدئٌ أن أول عنصر فهرسه 1، والصحيح أنه 0، وأن آخر فهرس يساوي الطول ناقص 1. في الواقع: قائمة المهام أو سلة المشتريات في أي برنامج تُحفظ عادة قائمةً مرتبة بهذا الشكل."
       duration: 11
     - id: index
       title: العنوان المباشر والسالب
-      narration: "الآن نطلب fruits[0]: المؤشر يقفز إلى «تمر» مباشرة. وبضغطة سالبة ينعكس الاتجاه: fruits[-1] يقفز إلى «هيل» — آخر عنصر — دون المرور بالبقية. ولو طلبتم فهرسًا خارج الحدود أومض إنذار IndexError."
+      narration: "الفكرة: الفهرس الموجب يعدّ من بداية الرف، والفهرس السالب يعدّ من نهايته. على المسرح نقطة ⁦fruits[0]⁩ تطير مباشرة إلى الخانة الأولى فتقرأ ⁦\"تمر\"⁩، ونقطة ⁦fruits[-1]⁩ تقفز إلى الخلف خانة خانة حتى تقرأ ⁦\"هيل\"⁩، مع عبارتي «قفزة مباشرة» و«قفزة معكوسة». مثال بالأرقام: ⁦fruits[0]⁩ يعطي ⁦\"تمر\"⁩، و⁦fruits[-1]⁩ يعطي ⁦\"هيل\"⁩ وهو نفسه ⁦fruits[2]⁩ في رف من 3 عناصر. خطأ شائع: يظن مبتدئٌ أن ⁦fruits[3]⁩ يعطي آخر عنصر، والصحيح أنه يرفع ⁦IndexError: list index out of range⁩ لأن آخر فهرس هو 2. في الواقع: ⁦[-1]⁩ هي الطريقة المعتادة لقراءة آخر رسالة أو آخر قراءة في سجل دون معرفة طوله."
       duration: 12
     - id: mutate
       title: تنمو وتنكمش في مكانها
-      narration: "append يلحق «زعفران» في نهاية الرف: أربع خانات الآن. ثم remove يحذف «قهوة» فتنزاح الخانات إلى الأمام: «هيل» صار فهرسه 1. القائمة نفسها تتغير في مكانها — لا نسخ ولا استبدال."
+      narration: "الفكرة: القائمة تنمو وتنكمش في مكانها: ⁦append⁩ تضيف عنصرًا إلى النهاية، و⁦pop⁩ تنزع آخر عنصر وتعيده. على المسرح الرف يبدأ ⁦len 3⁩، فتلتحق خانة ⁦append(\"سكر\")⁩ ويصير ⁦len 4⁩، ثم ترتفع الخانة نفسها مع ⁦pop() → \"سكر\"⁩ ويعود ⁦len 3⁩، مع عبارة «تتغير في مكانها: لا نسخ ولا استبدال». مثال بالأرقام: الطول ينتقل من 3 إلى 4 ثم يعود إلى 3، و⁦pop()⁩ يعيد ⁦\"سكر\"⁩. خطأ شائع: يظن مبتدئٌ أن ⁦append⁩ تعيد قائمة جديدة فيكتب ⁦fruits = fruits.append(\"سكر\")⁩، والصحيح أنها تعدّل القائمة في مكانها وتعيد ⁦None⁩، فيضيع الرف من الاسم. في الواقع: الطوابير ومكدسات «تراجع» في المحررات تُبنى على إضافة عنصر إلى النهاية ونزعه منها."
       duration: 12
     - id: slice
       title: شريحة بحد مستثنى
-      narration: "المقصّ يهبط الآن: [1:3] يقتطع من الفهرس 1 حتى ما قبل 3 — عنصران فقط: «هيل» و«زعفران». حد البداية داخل، وحد النهاية خارج دائمًا. والقائمة الأصلية بقيت كاملة في مكانها؛ ما في يدكم نسخة مقصوصة."
+      narration: "الفكرة: الشريحة ⁦[1:3]⁩ تنسخ جزءًا من القائمة من الفهرس الأول حتى ما قبل الثاني، فالحد الأيمن مستثنى. على المسرح نافذة تنزلق فوق الرف ⁦تمر⁩ و⁦قهوة⁩ و⁦هيل⁩ و⁦سكر⁩ وتستقر بين البوابة اليسرى ⁦1 · ضمن⁩ واليمنى ⁦3 · خارج⁩ المعلّمة «مستثنى»، فترتفع نسختان إلى رف جديد ويظهر السطر ⁦fruits[1:3] = [\"قهوة\", \"هيل\"]⁩. مثال بالأرقام: من رف فيه 4 عناصر تأخذ الشريحة الفهرسين 1 و2، أي عنصرين اثنين، وهو 3 ناقص 1، ويبقى الأصل بعناصره الأربعة. خطأ شائع: يظن مبتدئٌ أن ⁦[1:3]⁩ تشمل الفهرس 3، والصحيح أنها تتوقف قبله فلا يدخل ⁦\"سكر\"⁩. في الواقع: الشريحة ⁦[:2]⁩ تأخذ أول عنصرين من أي قائمة، مثل أول نتيجتين في ترتيب."
       duration: 11
     - id: comprehension
       title: قائمة تولد في سطر
-      narration: "سطر واحد يتوهج: [x * x for x in range(5)] — المصدر يمرر 0 ثم 1 ثم 2، والتعبير يربّع كل رقم فتولد خانة جديدة: 0، 1، 4، 9، 16. خمس خانات وُلدت بلا حلقة تقليدية ولا append — هذه هي الصيغة التي يُعرف بها كود بايثون."
+      narration: "الفكرة: الفهم بالقوائم يبني قائمة كاملة في سطر واحد: تعبير يُطبَّق على كل عنصر من مصدر. على المسرح السطر ⁦squares = [n**2 for n in (1, 2, 3)]⁩، والنقاط 1 و2 و3 تركب السير إلى آلة ⁦n**2⁩ فتخرج 1 و4 و9 على رف النتائج، مع عبارة «تولد في سطر». مثال بالأرقام: 3 عناصر تدخل و3 تخرج، و⁦squares⁩ تساوي ⁦[1, 4, 9]⁩ ومجموعها 14. خطأ شائع: يظن مبتدئٌ أن الفهم بالقوائم يغيّر المصدر نفسه، والصحيح أنه يبني قائمة جديدة ويترك ⁦(1, 2, 3)⁩ كما هو. في الواقع: تحويل قائمة أسعار أو أسماء دفعة واحدة يُكتب غالبًا بهذا السطر بدل حلقة ⁦for⁩ من ثلاثة أسطر. سؤال سريع: ما قيمة ⁦squares[-1]⁩ على المسرح؟ أ) 3 ب) 9 ج) 1. الجواب: ب — آخر عنصر في ⁦[1, 4, 9]⁩ هو 9، أي ⁦3**2⁩."
       duration: 13
   en:
     - id: shelf
       title: A shelf numbered from zero
-      narration: 'A list of three items faces you: "dates" at index 0, "coffee" at 1, "cardamom" at 2. The order you see is exactly the order of entry — a list never reorders itself. And the index numbering starts from zero, not one.'
+      narration: "The idea: A list is an ordered shelf that keeps its items in order, and each item has an index that starts at zero. On stage the line fruits = [\"تمر\", \"قهوة\", \"هيل\"] runs and the shelf assembles cell by cell, with the index tags 0, 1 and 2 stamping beneath it and the words \"numbered from zero\". Worked example: the shelf holds 3 items, their indexes are 0, 1 and 2, and len(fruits) gives 3. Common mistake: Beginners think the first item's index is 1 — in truth it is 0, and the last index equals the length minus 1. In real life: a to-do list or a shopping cart in any program is usually kept as an ordered list like this."
       duration: 11
     - id: index
       title: Direct and negative addressing
-      narration: 'Now we request fruits[0]: the pointer jumps straight to "dates". One negative press flips the direction: fruits[-1] leaps to "cardamom" — the last element — without walking the rest. Ask for an index out of bounds and an IndexError alarm flashes.'
+      narration: "The idea: A positive index counts from the start of the shelf, and a negative index counts from its end. On stage the fruits[0] dot flies straight into the first cell and reads \"تمر\", while the fruits[-1] dot hops backward cell by cell until it reads \"هيل\", with the words \"direct jump\" and \"reverse jump\". Worked example: fruits[0] gives \"تمر\", and fruits[-1] gives \"هيل\", which is the same as fruits[2] on a shelf of 3 items. Common mistake: Beginners think fruits[3] gives the last item — in truth it raises IndexError: list index out of range, because the last index is 2. In real life: [-1] is the usual way to read the latest message or the latest reading in a log without knowing its length."
       duration: 12
     - id: mutate
       title: Growing and shrinking in place
-      narration: "append attaches \"saffron\" at the shelf's end: four slots now. Then remove deletes \"coffee\" and the slots shift forward: \"cardamom\" now holds index 1. The very same list is changing in place — no copy, no replacement."
+      narration: "The idea: A list grows and shrinks in place — append adds an item at the end, and pop removes the last item and returns it. On stage the shelf starts at len 3, the append(\"سكر\") cell docks and it becomes len 4, then that same cell lifts out with pop() → \"سكر\" and it is len 3 again, with the words \"changes in place: no copy, no replacement\". Worked example: the length goes from 3 to 4 and back to 3, and pop() returns \"سكر\". Common mistake: Beginners think append returns a new list and write fruits = fruits.append(\"سكر\") — in truth it changes the list in place and returns None, so the name loses the shelf. In real life: queues and the \"undo\" stacks in editors are built on adding an item at the end and removing it from there."
       duration: 12
     - id: slice
       title: A slice with an excluded bound
-      narration: 'The scissors come down now: [1:3] cuts from index 1 up to before 3 — two elements only: "cardamom" and "saffron". The start bound is in, the stop bound always out. The original list stays whole in its place; what you hold is a cut copy.'
+      narration: "The idea: The slice [1:3] copies part of the list from the first index up to just before the second — the right bound is excluded. On stage a window glides over the shelf تمر, قهوة, هيل and سكر and settles between the left gate 1 · ضمن and the right gate 3 · خارج, marked \"excluded\"; two copies rise to a new shelf and the line fruits[1:3] = [\"قهوة\", \"هيل\"] appears. Worked example: from a shelf of 4 items the slice takes indexes 1 and 2 — 2 items, which is 3 minus 1 — and the original keeps all four. Common mistake: Beginners think [1:3] includes index 3 — in truth it stops before it, so \"سكر\" does not get in. In real life: the slice [:2] takes the first two items of any list, such as the top two results of a ranking."
       duration: 11
     - id: comprehension
       title: A list born in one line
-      narration: "One line glows: [x * x for x in range(5)] — the source passes 0, then 1, then 2, and the expression squares each number as a new slot is born: 0, 1, 4, 9, 16. Five slots born with no classic loop and no append — this is the form Python code is known by."
+      narration: "The idea: A list comprehension builds a whole list in one line — an expression applied to every item of a source. On stage the line squares = [n**2 for n in (1, 2, 3)] runs; the dots 1, 2 and 3 ride the conveyor into the n**2 machine and 1, 4 and 9 come out onto the result shelf, with the words \"born in one line\". Worked example: 3 items go in and 3 come out, squares equals [1, 4, 9], and their sum is 14. Common mistake: Beginners think a comprehension changes the source itself — in truth it builds a new list and leaves (1, 2, 3) as it was. In real life: transforming a list of prices or names in one go is often written as this line instead of a three-line for loop. Quick check: what is squares[-1] on stage? a) 3 b) 9 c) 1. Answer: b — the last item of [1, 4, 9] is 9, which is 3**2."
       duration: 13
 loop:
   ar: عنصر يهبط بـ append في نهاية الرف، ثم يقصّ [1:3] شريحة تنبثق أمام القائمة الأصلية

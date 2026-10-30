@@ -28,7 +28,6 @@ const OWED = {
   "py-exceptions": "w5 (D15 py-exceptions lane)",
   /* steps found red by this law on its first run (30 Oct 2026), outside
      the D15 final batch — unassigned, for the lead to hand out */
-  "py-types s4": "unassigned (StepStr: panel, no vars table)",
 };
 
 /* the concept's desktop sources: scene + parts + kit (never mobile) */

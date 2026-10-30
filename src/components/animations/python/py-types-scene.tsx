@@ -327,6 +327,11 @@ function StepStr({ labels: L }: { labels: PyTypesLabels }) {
         </motion.g>
       </motion.g>
 
+      {/* §8 table (python3: s[0] = "z" → TypeError; s unchanged, no fresh row) */}
+      <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, ...EASE }}>
+        <PyVarsTable x={700} y={356} w={190} title={L.varsTitle} rows={[{ name: "s", value: `\u2066${PY_TYPES_SCENE_T1}\u2069` }]} />
+      </motion.g>
+
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3.2, ...EASE }}>
         <Chip x={480} y={452} label={L.immutable} color={GREEN} fontSize={12} h={27} />
       </motion.g>

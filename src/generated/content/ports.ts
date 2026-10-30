@@ -111,31 +111,31 @@ export const ports: BilingualConcept = {
       {
         "id": "why",
         "title": "جهاز واحد وخدمات كثيرة",
-        "narration": "أمامكم حاسوب واحد متصل بالشبكة، لكن ثلاثة برامج تعمل فيه الآن: متصفح ومكالمة مرئية ولعبة. عنوان الـIP واحد للجميع — لاحظوا الحزم الثلاث تتوافد على الجهاز نفسه، وكل واحدة موجهة إلى برنامج مختلف.",
+        "narration": "الفكرة: عنوان IP واحد يوصل الحزمة إلى الجهاز، لكن الجهاز يشغّل برامج كثيرة في وقت واحد، فيلزم رقم ثانٍ يحدد أي برنامج يستلمها: على المسرح حاسوب واحد عنوانه ⁦192.168.1.10⁩ وثلاث حزم تتجه إليه، كل حزمة إلى بطاقة برنامج مختلف: المتصفح ومكالمة الفيديو واللعبة. مثال بالأرقام: عنوان واحد وثلاثة برامج، أي أن ثلاث حزم تصل إلى ⁦192.168.1.10⁩ نفسه ثم تتفرق على ثلاثة أبواب. خطأ شائع: أن لكل برنامج عنوان IP خاصًا به — لا؛ عنوان الجهاز على هذه الشبكة واحد للجميع، والذي يميز البرامج بعضها عن بعض هو رقم المنفذ. في الواقع: حين تتصفحون موقعًا وتجرون مكالمة معًا، يفصل نظام التشغيل بين الاثنين بأرقام المنافذ وحدها.",
         "duration": 10
       },
       {
         "id": "number",
         "title": "رقم من 16 بتًا",
-        "narration": "المقياس يظهر الآن: المنفذ رقم من 0 إلى 65535 لأنه يُخزَّن في 16 بتًا. راقبوا عدّاد الأرقام يصعد حتى قمة المدى — أكثر من 65 ألف باب محتمل في جهازكم الواحد.",
+        "narration": "الفكرة: المنفذ رقم يُخزَّن في 16 خانة ثنائية (بت)، وكل خانة إما 0 أو 1، فعدد القيم الممكنة اثنان مرفوعان للقوة 16: على المسرح سجل من 16 خانة، وعدّاد كبير يصعد من 0 حتى ⁦65535⁩، وتحته المعادلة ⁦2^16 = 65,536⁩. مثال بالأرقام: ⁦65,536⁩ قيمة تبدأ من 0 وتنتهي عند ⁦65535⁩، لأن العدّ يبدأ من الصفر فتكون القيمة الأخيرة أقل من العدد الكلي بواحد. خطأ شائع: أن آخر رقم في المدى هو 65536 — لا؛ الصفر قيمة أيضًا، فآخر رقم تتسع له 16 خانة هو 65535. في الواقع: رأس كل حزمة TCP أو UDP يحمل منفذ المصدر ومنفذ الوجهة، وكل منهما حقل من 16 بتًا.",
         "duration": 10
       },
       {
         "id": "wellknown",
         "title": "الأبواب المعروفة",
-        "narration": "تتوهج الآن الأبواب الشهيرة في المدى 0–1023: الباب 80 لصفحات الويب، والباب 443 للنسخة المشفّرة HTTPS، والباب 53 لاستعلامات DNS، والباب 22 لجلسات SSH. هذه أرقام ثابتة يحفظها كل مهندس شبكات عن ظهر قلب.",
+        "narration": "الفكرة: الأرقام من 0 إلى 1023 محجوزة للخدمات المشهورة، فيعرف أي جهاز أي باب يطرق دون أن يسأل أحدًا: على المسرح أربعة أبواب مضيئة تحمل ⁦80⁩ و⁦443⁩ و⁦53⁩ و⁦22⁩، وخلفها أبواب باهتة بأرقام مثل ⁦21⁩ و⁦25⁩ و⁦110⁩ و⁦143⁩ و⁦389⁩ و⁦993⁩. مثال بالأرقام: الباب ⁦80⁩ للويب HTTP، و⁦443⁩ للويب المشفّر HTTPS، و⁦53⁩ لاستعلامات DNS، و⁦22⁩ لجلسات SSH — وكلها أصغر من 1023، أي داخل المدى المعروف. خطأ شائع: أن الرقم هو الذي يجعل البرنامج ما هو، فكل ما يعمل على الباب 80 ويب بالضرورة — لا؛ هذه اتفاقيات متعارف عليها وليست قانونًا، ويمكن لخادم أن يستمع على منفذ آخر. في الواقع: حين تفتحون عنوانًا يبدأ بـHTTPS دون ذكر رقم، يتصل المتصفح بالمنفذ ⁦443⁩ تلقائيًا لأنه الرقم المتفق عليه.",
         "duration": 12
       },
       {
         "id": "socket",
         "title": "المقبس الكامل",
-        "narration": "المحادثة مرسومة الآن كاملة: العميل على اليمين بعنوانه ومنفذه المؤقت 51234، والخادم على اليسار بعنوانه ومنفذه 443. كل زوج يكوّن مقبسًا (Socket) — هذان هما عنوانا الرسالة الحقيقيان.",
+        "narration": "الفكرة: العنوان وحده لا يعرّف طرف المحادثة؛ يلزم زوج من عنوان ومنفذ يسمى المقبس (Socket): على المسرح الخادم عند ⁦93.184.216.34⁩ على المنفذ الثابت ⁦443⁩، والعميل عند ⁦192.168.1.10⁩ على المنفذ المؤقت ⁦51234⁩، وبينهما شريحة مكتوب فيها ⁦93.184.216.34:443 · 192.168.1.10:51234⁩. مثال بالأرقام: مقبس الخادم ⁦93.184.216.34:443⁩ ومقبس العميل ⁦192.168.1.10:51234⁩، فتتعرّف المحادثة بعنوانين ومنفذين. خطأ شائع: أن منفذ العميل يساوي منفذ الخادم أو يُحفظ سلفًا — لا؛ منفذ الخادم ثابت معروف، أما منفذ العميل ⁦51234⁩ فيختاره نظام التشغيل وقت الاتصال من مدى مؤقت. في الواقع: توصي IANA بأن تكون المنافذ المؤقتة بين ⁦49152⁩ و⁦65535⁩، و⁦51234⁩ يقع في هذا المدى، ولذلك يختلف الرقم من اتصال إلى آخر.",
         "duration": 12
       },
       {
         "id": "dispatch",
         "title": "التوزيع عند الوصول",
-        "narration": "الحزمة العائدة تصل الآن إلى المنفذ 51234، فينظر نظام التشغيل في سجل المنافذ ويسلّمها للمتصفح وحده. جرِّبوا تغيير رقم المنفذ الوارد: ستذهب الحزمة إلى برنامج آخر — الباب هو الذي يحدد المستلم دائمًا.",
+        "narration": "الفكرة: حين تصل الحزمة ينظر نظام التشغيل إلى منفذ الوجهة ويبحث عنه في سجل المنافذ ليعرف أي برنامج يستلمها: على المسرح ثلاثة أسطر في السجل: ⁦51234⁩ للمتصفح و⁦5004⁩ لمكالمة الفيديو و⁦27015⁩ للعبة، والحزمة العائدة موجهة إلى ⁦51234⁩ فتُسلَّم للمتصفح وحده. مثال بالأرقام: غيّروا المنفذ الوارد من ⁦51234⁩ إلى ⁦5004⁩ فتنتقل الحزمة إلى مكالمة الفيديو، وإلى ⁦27015⁩ فتذهب إلى اللعبة — والعنوان ⁦192.168.1.10⁩ لم يتغير. خطأ شائع: أن الحزمة تصل إلى كل البرامج ثم يلتقط كل برنامج ما يخصه — لا؛ يسلّمها نظام التشغيل إلى برنامج واحد فقط بحسب المنفذ. في الواقع: ⁦27015⁩ هو المنفذ المعتاد لخوادم ألعاب Steam، و⁦5004⁩ منفذ شائع لبث الصوت والصورة بتقنية RTP. سؤال سريع: وصلت حزمة إلى ⁦192.168.1.10⁩ ووجهتها المنفذ ⁦27015⁩ — من يستلمها؟ أ) المتصفح ب) مكالمة الفيديو ج) اللعبة. الجواب: ج — المنفذ ⁦27015⁩ مربوط في السجل باللعبة، والعنوان وحده لا يحدد البرنامج.",
         "duration": 12
       }
     ],
@@ -143,31 +143,31 @@ export const ports: BilingualConcept = {
       {
         "id": "why",
         "title": "One device, many services",
-        "narration": "Here is a single computer connected to the network, yet three programs run on it right now: a browser, a video call, and a game. The IP address is one and the same for all — watch three packets arrive at the same device, each addressed to a different program.",
+        "narration": "The idea: one IP address gets the packet to the device, but the device runs many programs at once, so a second number must say which program receives it: on stage one computer at 192.168.1.10 and three packets heading to it, each to a different program card: the browser, the video call and the game. Worked example: one address and three programs, so three packets reach the same 192.168.1.10 and then fan out to three doors. Common mistake: that every program has its own IP address — no; the device has one address on this network for everyone, and what tells the programs apart is the port number. In real life: when you browse a site and take a call at the same time, the operating system separates the two by port numbers alone.",
         "duration": 10
       },
       {
         "id": "number",
         "title": "A 16-bit number",
-        "narration": "The scale appears now: a port is a number from 0 to 65535 because it is stored in 16 bits. Watch the counter climb to the top of the range — more than 65 thousand possible doors inside your single device.",
+        "narration": "The idea: a port is a number stored in 16 binary digits (bits), each either 0 or 1, so the number of possible values is two raised to the power 16: on stage a 16-cell register, a large counter climbing from 0 to 65535, and beneath it the equation 2^16 = 65,536. Worked example: 65,536 values that start at 0 and end at 65535, because counting begins at zero so the last value is one less than the total. Common mistake: that the last number in the range is 65536 — no; zero is a value too, so the last number 16 bits can hold is 65535. In real life: the header of every TCP or UDP packet carries a source port and a destination port, each a 16-bit field.",
         "duration": 10
       },
       {
         "id": "wellknown",
         "title": "The well-known doors",
-        "narration": "The famous doors in the 0–1023 range light up: port 80 for web pages, port 443 for encrypted HTTPS, port 53 for DNS queries, and port 22 for SSH sessions. These fixed numbers are memorized by every network engineer.",
+        "narration": "The idea: the numbers 0 to 1023 are reserved for famous services, so any device knows which door to knock on without asking anyone: on stage four lit doors carry 80, 443, 53 and 22, and behind them dim doors numbered 21, 25, 110, 143, 389 and 993. Worked example: door 80 is for web HTTP, 443 for encrypted web HTTPS, 53 for DNS queries and 22 for SSH sessions — all below 1023, inside the well-known range. Common mistake: that the number makes the program what it is, so anything on door 80 must be the web — no; these are agreed conventions, not law, and a server can listen on another port. In real life: when you open an HTTPS address without naming a number, the browser connects to port 443 automatically because that is the agreed one.",
         "duration": 12
       },
       {
         "id": "socket",
         "title": "The full socket",
-        "narration": "The conversation is drawn in full: the client on the right with its address and temporary port 51234, the server on the left with its address and port 443. Each pair forms a Socket — these two are the message's true addresses.",
+        "narration": "The idea: an address alone does not identify a conversation endpoint; you need an address-and-port pair called a socket: on stage the server at 93.184.216.34 on the fixed port 443, the client at 192.168.1.10 on the temporary port 51234, and between them a chip reading 93.184.216.34:443 · 192.168.1.10:51234. Worked example: the server socket is 93.184.216.34:443 and the client socket is 192.168.1.10:51234, so the conversation is identified by two addresses and two ports. Common mistake: that the client port equals the server port or is known in advance — no; the server port is fixed and well known, while the client port 51234 is picked by the operating system at connection time from a temporary range. In real life: IANA suggests temporary ports between 49152 and 65535, and 51234 sits in that range, which is why the number differs from one connection to the next.",
         "duration": 12
       },
       {
         "id": "dispatch",
         "title": "Dispatch on arrival",
-        "narration": "The returning packet now arrives at port 51234; the operating system checks its port registry and hands it to the browser alone. Try changing the incoming port number: the packet will go to a different program — the door always decides the recipient.",
+        "narration": "The idea: when the packet arrives, the operating system reads the destination port and looks it up in its port registry to learn which program receives it: on stage three registry rows: 51234 for the browser, 5004 for the video call and 27015 for the game, and the returning packet is addressed to 51234, so it is handed to the browser alone. Worked example: change the incoming port from 51234 to 5004 and the packet moves to the video call; change it to 27015 and it goes to the game — while the address 192.168.1.10 never changed. Common mistake: that the packet reaches every program and each one picks out what is its own — no; the operating system hands it to exactly one program, by port. In real life: 27015 is the usual port for Steam game servers, and 5004 is a common port for streaming audio and video with RTP. Quick check: a packet arrives at 192.168.1.10 addressed to port 27015 — who receives it? a) the browser b) the video call c) the game. Answer: c — port 27015 is tied to the game in the registry, and the address alone does not decide the program.",
         "duration": 12
       }
     ]

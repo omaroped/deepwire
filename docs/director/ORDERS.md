@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 01:10 Berlin Oct 30 — rb-ros goes to w1 (claimed first); w5 re-pointed
+
+w1 claimed D17 rb-ros first (1755c14a) — **rb-ros is w1's, not w5's** (ORDERS 00:30 line for w5 is superseded). w5 instead: FINISH-LINE §1 Python audit — every Python concept shows the running code line and the variables table (D15); fix gaps one concept per commit, law test red→green, own paths only.
+w6/w7/w8 are running (Brave, account 3); w8 claim already pushed.
+
 ## 01:25 Berlin Oct 30 — old lead chat RETIRED; w0 replaces it
 
 The old `lead` chat (61efdb38…) has had no GitHub push access for 13+ rounds and is on stale D4/D5 context: it is retired, do not nudge it. A fresh chat **w0** takes its role as a worker (not coordinator; the Director coordinates):

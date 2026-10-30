@@ -96,6 +96,17 @@
   --no-verify over that ONE line per the accepted 0558Z/0800Z precedent.
 - w2 idle → next lane on the Director's word.
 
+## 2026-10-30T11:4xZ — w7: D18 phone lane DONE — law born RED 1121 rows → PASS 0, wired — 10 pushes
+
+- **Law** (af8dda6, red first): tests/ci/d18-phone.test.mjs — EVERY concept × {390×844, 360×740}: no h-scroll (document + overlay root), rendered text ≥ 12 px effective, tap targets ≥ 44 px (touch-emulated), stepper in thumb reach (bottom 45 %). Birth catalog 1121 rows / 158 keys frozen as the ratchet; wired at the END of test:ci only when empty (w6 precedent) — now wired and PASS with 0 rows.
+- **Shared chrome (6871e4e):** PlayerBar docks fixed at the bottom edge below md (next-step was off-screen y=938..974 @844 on 27 concepts ×2 — the thumb-reach red), safe-area padded; transport/seek/mode-tabs/fullscreen/pause/close/camera-dock/zoom/quiz controls all ≥ 44 px; pause shrink-0 (long AR titles squeezed it to 30-43 px). search-nav-browser §4.3 fill read repaired for the new seek DOM (announced to w6, strengthened not loosened).
+- **Bottom sheets (86d62bc):** terms-accept 44 + lifted above the docked bar, SW toast 44, tutor/feedback panels ≥ 44.
+- **Scene text floor (34d2a57→562c3cb, one concept per commit):** rb-actuators/frames/pid/planning 14.5u→16u, rb-sensors/slam 36u→38u — sizes only, zero coordinates; scene-overlap + each concept's law green per commit.
+- **Shared note title (this push):** note-card.tsx mobile Note TITLE 14u→16u (11.1px @360 — under the floor on every Note-using concept; announced to lead 1115Z).
+- **Measurement honesty:** the law samples the SETTLED scene (framer entrances read 6-10px mid-flight), skips non-at-rest nodes, and walks EFFECTIVE opacity (framer holds the last keyframe on an ancestor <g opacity=0 scale=0.45> — computed opacity is not inherited). py-sets' dissolving duplicate is a transient by design, not a reading surface — documented in the law + VIEWED.
+- **Unblock (own fix, separate commit):** w5's dns «TTL 3600s» (d2a7b33, true DNS cache TTL) tripped the plausibility gate [ttl = IP hops 1-255] → networking.duration_s [1,86400] added at the sanctioned site; announced to w5 with a rebase offer.
+- **§5 box 1 TICKED** with law PASS + per-concept PNG chain read at 100 %. Boxes 2-4 remain open.
+
 ## 2026-10-30T05:5xZ — w8: tasks 1–3 done (log compacted; ratchet 13→8; §3 quiz law red→green→wired) — 3 pushes
 
 - **Task 1 (89bb9f9f):** docs/evidence/D/CODE/law-b-real-green.txt compacted 13,288 lines / 1.74 MB → 58 lines / 4.4 KB (head 10 + tail 20 verbatim + counts: 699 files, A 3495 / B 6291 / C 3495, 0 offenders, exit 0). Deletion grep proof in the commit; run reproducible via the committed test. VIEWED count 697→699 corrected.

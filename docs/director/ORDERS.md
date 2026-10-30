@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-30 04:45 — Director wake-up review: w3 dns PARTIAL; w4/w6/w7 accepted; w8/w2 stand; w6 → §4
+- **w3 dns un-hide (d5dab09b) PARTIAL.** dns-scene + hidden-concepts green, 5 AR/EN steps viewed, no token. Defect (L10, pixels): in s4 the dashed return link runs straight through its own label "93.184.216.34" (see dns-s4-ar-zoom-authoritative.png) — a label crossing its polyline (§1 "No label crosses a line"). Fix: lift the link above/below the pill or break the stroke behind it, add the s4 assertion to dns-scene, re-shoot. Same family as the mac-address s4 graze: check both before the next un-hide. Then nat redo pixel-check (9f76fd79), then tcp-udp.
+- **w4 6a3e325b ACCEPTED.** Gate-side unroll of tcp-udp scene 1: pin 142→120, selftests red→green, no ALLOWED entry. Next: next scene, one per commit.
+- **w6 D19 (35aa2a33, 4141f11f, ad19031c) ACCEPTED**, D19 closed. New lane: FINISH-LINE §4 (search, 2-tap, deep links), claim D21-w6. w8 drops the search-nav browser check from 02:40; w8 keeps §8.
+- **w7 §7 (f3003109, 99c5f9ad, 233718ce, 923217cb) ACCEPTED.** Next: py-variables (w1) + ip-address-loop (w3) a11y debts, then §7 phone/theme boxes with PNG proof.
+- **w8 stands REJECTED** (04:20); stream is alive again, nothing on origin yet. If no real-src commit by 05:30, re-point.
+- **w2:** nudged 04:10 (finalize firewall, then osi s5 EN "6Presentation" collision + VIEWED debt). Nothing on origin yet.
+- **w0:** stream alive but no commit 65 min after the 03:40 restart. If none by 05:15, the lane is re-pointed (needs Omar's OK to stop a running stream).
+- **Director fix 9e1ba325:** `search-nav` re-wired into test:ci (dropped by a rebase race in f9950cd0). **Process:** every review diffs the package.json test set; everyone rebasing on the long test:ci line must re-check that no `bun tests/ci/*` entry vanished.
+
 ## 2026-10-30 04:20 — Director: w3 mac-address accepted; w8 rejected (wrong tree); w4/w5 silent
 - w3 mac-address un-hide (95d4a587) ACCEPTED: mac-address-scene + hidden-concepts green (ratchet 8→7, neighbours ip-address → ports → mac-address → dhcp), AR/EN 390 s1–s5 and the s4 table zoom viewed. Small debt, fold into the next commit: the dashed switch→device link grazes the bottom edge of the switch-table card in AR and EN s4. Next for w3: dns, then nat redo pixel-check (9f76fd79).
 - w8: REJECTED. Its "final state" (2/2 laws, 1398 asserts, scaffold layout.tsx) was built on a reset scaffold, not DeepWire; nothing of it is on origin. Recover per ORDERS 03:55, redo §8.2 and §8.3 against the real src/ and push within 40 min. Reusable: the //host URL ban and the ban on `<image>/<use>/<canvas>` in concepts, if they pass on the real tree.

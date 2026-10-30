@@ -20,3 +20,10 @@ export {
   type WorldPt,
   type ScreenPt,
 } from "./units";
+/* LAW §8 consolidation — robot drawing moved INTO the kit (w8, ORDERS 03:55):
+   these were the last concept-local copies; the kit is the only robot drawing code. */
+export { MiniTaskGlyph } from "./mini-task-glyph";
+export { ScriptArm } from "./script-arm";
+export { WheelGlyph, ZoomWheel } from "./wheel-glyphs";
+export { SpinWheel, ServoArm } from "./actuator-glyphs";
+export { visionFk2 } from "./vision-arm";

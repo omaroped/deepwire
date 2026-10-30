@@ -130,33 +130,8 @@ export function UltrasoundCone({
   return <polygon points={pts.join(" ")} fill={GREEN} fillOpacity={fillOpacity} stroke={GREEN} strokeOpacity={0.5} strokeWidth={1} />;
 }
 
-/** the zoom-inset wheel: WHEEL_R at WHEEL_ZOOM× life size, TICKS
- *  ticks rotated by the module's ω·t (rolling forward = clockwise
- *  on the y-down card), the index tick amber */
-export function WheelGlyph({ cx, cy, r, angleDeg }: { cx: number; cy: number; r: number; angleDeg: number }) {
-  return (
-    <g>
-      <circle cx={cx} cy={cy} r={r} fill="var(--panel)" stroke={ACC} strokeWidth={2.4} />
-      {Array.from({ length: TICKS }, (_, k) => {
-        const a = ((angleDeg + (k * 360) / TICKS) * Math.PI) / 180;
-        const ri = r * 0.66;
-        return (
-          <line
-            key={k}
-            x1={q2(cx + ri * Math.cos(a))}
-            y1={q2(cy + ri * Math.sin(a))}
-            x2={q2(cx + r * Math.cos(a))}
-            y2={q2(cy + r * Math.sin(a))}
-            stroke={k === 0 ? AMBER : ACC}
-            strokeWidth={k === 0 ? 3 : 1.8}
-            strokeLinecap="round"
-          />
-        );
-      })}
-      <circle cx={cx} cy={cy} r={q2(r * 0.14)} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.4} />
-    </g>
-  );
-}
+/* the zoom-inset wheel MOVED to ../rb-kit/wheel-glyphs.tsx per LAW §8;
+   re-exported below so every call site is unchanged. */
 
 /** the small tick register under the inset wheel: TICKS cells,
  *  `filled` of them lit (the live count mod TICKS) */
@@ -263,3 +238,6 @@ export function LandmarkPulse({ pos, active }: { pos: WorldPt; active: boolean }
     />
   );
 }
+
+/* LAW §8 re-export shim — the kit owns the wheel drawing now */
+export { WheelGlyph } from "./rb-kit/wheel-glyphs";

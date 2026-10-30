@@ -20,8 +20,13 @@
  *   - KIT USAGE: each scene imports its glyphs from a kit module —
  *     "./rb-kit" for the five robot-swap scenes, "./rb-vision-kit" for
  *     rb-vision (whose through-line is the pixel chain, not a robot;
- *     its numbers/glyphs come from its own pure kit — audited deviation,
- *     rb-vision-scene.tsx imports nothing from rb-kit).
+ *     its numbers/glyphs come from its own pure kit). §8 UPDATE (w8,
+ *     ORDERS 03:55): the old "imports nothing from rb-kit" audited
+ *     deviation is NARROWED — the scene's local fk2 robot FK moved into
+ *     the shared kit (visionFk2, implemented on the kit's one fk), so
+ *     rb-vision now imports its robot FK from "./rb-kit" too; the
+ *     pixel-chain glyphs/numbers stay rb-vision-kit-local. Re-audit at
+ *     the next Director review.
  *   - VISION TRUTH (the pure module, imported here): sobelEdges() is
  *     deterministic (two calls deep-equal) with length PIX_COLS·PIX_ROWS;
  *     detectBox() deep-equals the audited rect {396,188,186,186} AND an
@@ -87,8 +92,10 @@ for (const p of ["rb-fsm", "rb-see-think-act", "rb-safety", "rb-ros", "rb-ai"]) 
 }
 {
   const s = src(join(SCENE_DIR, "rb-vision-scene.tsx"));
-  ok(`rb-vision-scene imports its glyphs+numbers from "./rb-vision-kit" (audited deviation: nothing from rb-kit)`,
-    !!s && s.includes('from "./rb-vision-kit"') && !s.includes('from "./rb-kit"'));
+  ok(`rb-vision-scene imports its glyphs+numbers from "./rb-vision-kit"`,
+    !!s && s.includes('from "./rb-vision-kit"'));
+  ok(`rb-vision-scene imports its robot FK from "./rb-kit" (§8: one FK repo-wide, visionFk2)`,
+    !!s && s.includes("visionFk2") && s.includes('from "./rb-kit"'));
 }
 
 /* ---------- C. VISION TRUTH: the printed numbers ARE the computation ---------- */

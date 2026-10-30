@@ -1,18 +1,17 @@
 "use client";
 
 /* ============================================================
-   Rb-safety glyph kit — the shared cast: the 2-link ArmGlyph
-   (drawn at the zero pose, both joints wrapped in framer rotate
-   groups so the scene passes keyframe arrays without the kit
-   knowing the choreography), the standing WorkerGlyph, and the
-   rocking balance ScaleGlyph for the ethics verdict, plus the
-   open-arc helper behind the speed arcs. Imported by
+   Rb-safety glyph kit — the shared cast: the standing WorkerGlyph
+   and the rocking balance ScaleGlyph for the ethics verdict, plus
+   the open-arc helper behind the speed arcs. Imported by
    rb-safety-scene.tsx exclusively.
+   The old local 2-link ArmGlyph copy was DELETED (LAW §8: the
+   rb-kit is the only robot drawing code) — it had zero importers;
+   deletion proof in the §8 green commit message.
    ============================================================ */
 
 import React from "react";
 import { motion } from "framer-motion";
-import type { Transition } from "framer-motion";
 
 const rad = (a: number) => (a * Math.PI) / 180;
 /* quantize — Node/browser trig differ in the last ULP (hydration law) */
@@ -25,57 +24,6 @@ export function arcPath(cx: number, cy: number, r: number, a0: number, a1: numbe
   const x1 = q2(cx + r * Math.cos(rad(a1)));
   const y1 = q2(cy + r * Math.sin(rad(a1)));
   return `M ${x0} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y1}`;
-}
-
-export interface JointSpin {
-  rotate: number[] | number;
-  transition: Transition;
-}
-
-/* 2-link revolute arm, links straight up from the base plate;
-   joint discs live INSIDE their rotating groups (rotation-symmetric)
-   so they stay welded to the links at every angle */
-export function ArmGlyph({
-  bx,
-  by,
-  color,
-  l1 = 84,
-  l2 = 64,
-  shoulder,
-  elbow,
-}: {
-  bx: number;
-  by: number;
-  color: string;
-  l1?: number;
-  l2?: number;
-  shoulder?: JointSpin;
-  elbow?: JointSpin;
-}) {
-  const ey = by - l1;
-  const tip = ey - l2;
-  return (
-    <g>
-      <rect x={bx - 30} y={by + 6} width={60} height={9} rx={4} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.5} />
-      <rect x={bx - 10} y={by - 8} width={20} height={16} rx={3} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.5} />
-      <motion.g style={{ transformOrigin: `${bx}px ${by}px` }} animate={{ rotate: shoulder?.rotate ?? 0 }} transition={shoulder?.transition}>
-        <line x1={bx} y1={by} x2={bx} y2={ey} stroke={color} strokeWidth={7} strokeLinecap="round" className="dw-glow-robotics" />
-        <circle cx={bx} cy={by} r={7} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.8} />
-        <motion.g style={{ transformOrigin: `${bx}px ${ey}px` }} animate={{ rotate: elbow?.rotate ?? 0 }} transition={elbow?.transition}>
-          <line x1={bx} y1={ey} x2={bx} y2={tip} stroke={color} strokeWidth={5.5} strokeLinecap="round" className="dw-glow-robotics" />
-          <path
-            d={`M ${bx - 8} ${tip + 5} L ${bx - 8} ${tip - 5} M ${bx + 8} ${tip + 5} L ${bx + 8} ${tip - 5}`}
-            fill="none"
-            stroke="var(--ink-2)"
-            strokeWidth={2.2}
-            strokeLinecap="round"
-          />
-          <circle cx={bx} cy={ey} r={5.5} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.6} />
-        </motion.g>
-      </motion.g>
-      <circle cx={bx} cy={by} r={3} fill={color} />
-    </g>
-  );
 }
 
 /* standing figure, feet at (x, y): hard hat, body, arms, legs */

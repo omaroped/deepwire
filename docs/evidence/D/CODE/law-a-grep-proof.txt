@@ -1,0 +1,15 @@
+== grep proof — LAW §8 fixes (captured 2026-10-30T04:21:16Z) ==
+-- deleted dead local ArmGlyph in rb-safety-kit.tsx --
+before: 2 name occurrences (def + doc) + 3 JointSpin occurrences, 0 importers:
+5
+after: only the doc note mentions the deletion:
+0
+-- local fk2 in rb-vision-scene.tsx --
+after (kit owns FK):
+0
+-- moved defs now in kit only:
+MiniTaskGlyph defs outside rb-kit: 0
+ScriptArm defs outside rb-kit: 0
+WheelGlyph defs outside rb-kit: 1
+SpinWheel defs outside rb-kit: 0
+ServoArm defs outside rb-kit: 0

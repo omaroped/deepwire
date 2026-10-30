@@ -27,6 +27,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Aura, Check, Bearing } from "../shared";
+import { visionFk2 } from "./rb-kit";
 import type { GuidedSceneProps } from "../registry";
 import type { RbVisionLabels } from "./rb-vision-scene-labels";
 
@@ -312,23 +313,16 @@ const LINK2 = 104;
 const REST: [number, number] = [-55, -20];
 const REACH: [number, number] = [-105.4, -79.2];
 
-function fk2(a1: number, a2: number) {
-  const j = { x: BASE.x + LINK1 * Math.cos(a1 * RAD), y: BASE.y + LINK1 * Math.sin(a1 * RAD) };
-  const aa = (a1 + a2) * RAD;
-  return {
-    j,
-    w: { x: j.x + LINK2 * Math.cos(aa), y: j.y + LINK2 * Math.sin(aa) },
-    dx: Math.cos(aa),
-    dy: Math.sin(aa),
-  };
-}
+/* fk2 MOVED to ../rb-kit/vision-arm.ts per LAW §8 (rb-kit is the only
+   robot drawing code) — one FK implementation repo-wide. The pose
+   constants below are data, not drawing. */
 
 function StepDecide({ labels: L, stepT }: { labels: RbVisionLabels; stepT: number }) {
   /* the reach: both joints sweep rest → reach on the player clock */
   const u = smooth(stepT / 0.55);
   const a1 = REST[0] + (REACH[0] - REST[0]) * u;
   const a2 = REST[1] + (REACH[1] - REST[1]) * u;
-  const { j, w, dx, dy } = fk2(a1, a2);
+  const { j, w, dx, dy } = visionFk2(BASE, LINK1, LINK2, a1, a2);
   const grip = smooth((stepT - 0.6) / 0.32);
   const gap = 30 - 16 * grip;
   const px = -dy;

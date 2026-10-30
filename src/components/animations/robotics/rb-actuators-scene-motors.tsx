@@ -69,38 +69,8 @@ export function CutawayServo({ cx, cy, wiperDeg }: { cx: number; cy: number; wip
   );
 }
 
-/* ---------- ServoArm — output shaft + horn on its 0..180° dial ---------- */
-
-export function ServoArm({ cx, cy, r, deg, color = VIOLET }: {
-  cx: number;
-  cy: number;
-  r: number;
-  deg: number;
-  color?: string;
-}) {
-  const [ax, ay] = pol(cx, cy, r, 0);
-  const [bx, by] = pol(cx, cy, r, 180);
-  const tip = pol(cx, cy, r - 16, deg);
-  const horn = pol(cx, cy, (r - 16) * 0.55, deg);
-  return (
-    <g>
-      <path d={`M ${ax} ${ay} A ${r} ${r} 0 0 0 ${bx} ${by}`} fill="none" stroke={INK3} strokeWidth={1.6} />
-      {[0, 45, 90, 135, 180].map((a) => {
-        const [x0, y0] = pol(cx, cy, r, a);
-        const [x1, y1] = pol(cx, cy, r + 8, a);
-        return <line key={a} x1={x0} y1={y0} x2={x1} y2={y1} stroke={INK3} strokeWidth={a % 90 === 0 ? 1.8 : 1.2} />;
-      })}
-      <line
-        x1={cx} y1={cy} x2={tip[0]} y2={tip[1]}
-        stroke={color} strokeWidth={7} strokeLinecap="round" opacity={0.92} className="dw-glow-robotics"
-      />
-      <circle cx={horn[0]} cy={horn[1]} r={6.5} fill="var(--card)" stroke={color} strokeWidth={2} />
-      <circle cx={tip[0]} cy={tip[1]} r={4} fill={color} />
-      <circle cx={cx} cy={cy} r={11} fill="var(--card)" stroke={ACC} strokeWidth={2.2} />
-      <circle cx={cx} cy={cy} r={3.4} fill={ACC} />
-    </g>
-  );
-}
+/* ServoArm MOVED to ../rb-kit/actuator-glyphs.tsx per LAW §8 (rb-kit is the
+   only robot drawing code); re-exported below, call sites unchanged. */
 
 /* ---------- CutawayStepper — toothed stator, polar rotor ----------
    Two toothed stator arcs (top / bottom) · the N/S rotor that
@@ -236,3 +206,6 @@ export function MagStep({ cx, cy, r, frac, fullDeg, color = GREEN }: {
     </g>
   );
 }
+
+/* LAW §8 re-export shim — the kit owns the servo horn drawing now */
+export { ServoArm } from "./rb-kit/actuator-glyphs";

@@ -4,7 +4,7 @@
 
 import { Aura, Check, Lbl } from "../shared";
 import type { ReactNode } from "react";
-import { fmtAngle, fmtLen, q2 } from "./rb-kit";
+import { fmtAngle, fmtLen, q2, ZoomWheel } from "./rb-kit";
 import { TICKS } from "@/lib/sensors/sensors";
 import {
   ACC,
@@ -47,25 +47,8 @@ export function MWheelCard({ lang, revs, ticks, title, unit }: { lang: "ar" | "e
       <Lbl x={cx} y={158} size={36} weight={700}>
         {title}
       </Lbl>
-      <circle cx={cx} cy={cy} r={80} fill="var(--panel)" stroke={ACC} strokeWidth={3} />
-      <g transform={`rotate(${q2(revs * 360)} ${cx} ${cy})`}>
-        {Array.from({ length: TICKS }, (_, k) => {
-          const a = (2 * Math.PI * k) / TICKS;
-          return (
-            <line
-              key={k}
-              x1={q2(cx + 62 * Math.cos(a))}
-              y1={q2(cy + 62 * Math.sin(a))}
-              x2={q2(cx + 78 * Math.cos(a))}
-              y2={q2(cy + 78 * Math.sin(a))}
-              stroke={k === 0 ? AMBER : ACC}
-              strokeWidth={k === 0 ? 6 : 4}
-              strokeLinecap="round"
-            />
-          );
-        })}
-      </g>
-      <circle cx={cx} cy={cy} r={12} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={2} />
+      {/* the wheel drawing itself is kit-owned per LAW §8 (was inline ticks) */}
+      <ZoomWheel cx={cx} cy={cy} r={80} angleDeg={revs * 360} />
       <Lbl x={cx} y={438} size={44} weight={800} fill={ACC}>
         {numIn(lang, String(Math.max(0, Math.floor(ticks))))}
       </Lbl>

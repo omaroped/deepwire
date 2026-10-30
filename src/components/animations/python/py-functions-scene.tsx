@@ -35,6 +35,7 @@ import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { PyFunctionsMobileScene } from "./py-functions-scene-mobile";
+import { ReturnVars, ScopeVars } from "./py-functions-scene-parts";
 
 /* trimmed views of the verbatim Arabic code constants (rendering hygiene) */
 const RESULT = PY_FUNCTIONS_SCENE_X5.trim();
@@ -72,6 +73,8 @@ function StepDef({ labels: L }: { labels: PyFunctionsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s1Hint}</Lbl>
+      {/* D15 skip: def only builds the machine — no call runs, so no
+          variable is bound yet (the body's names exist only once called) */}
 
       <Fade delay={0.2}>
         {/* the D15 shared panel — the def line is the running line */}
@@ -240,6 +243,7 @@ function StepReturn({ labels: L, stepT }: { labels: PyFunctionsLabels; stepT: nu
         <Check x={874} y={204} size={16} color={GREEN} />
       </g>
 
+      <ReturnVars labels={L} docked={s >= 0.36} />
       <g opacity={clamp01((s - 0.44) / 0.06)}><Chip x={300} y={472} label={L.returnEnds} color={AMBER} fontSize={12} h={26} /></g>
       <g opacity={clamp01((s - 0.5) / 0.06)}><Chip x={620} y={472} label={L.linesAfter} color={DANGER} fontSize={12} h={26} /></g>
     </motion.g>
@@ -294,35 +298,17 @@ function StepScope({ labels: L }: { labels: PyFunctionsLabels }) {
         <Cross x={352} y={401} size={16} />
       </Fade>
 
-      <Fade delay={0.85}>
-        <rect x={584} y={330} width={232} height={32} rx={8} fill="var(--panel)" />
-        <CodeText x={700} y={346} size={12.5} anchor="middle">
-          <tspan fill={VIOLET}>count</tspan><tspan fill="var(--ink-2)"> = </tspan><tspan fill={CYAN}>2</tspan>
-        </CodeText>
-      </Fade>
+      {/* the D15 §8 table — the local frame of tea(2) */}
+      <Fade delay={0.85}><ScopeVars labels={L} /></Fade>
 
-      {/* the missing-argument gap glows */}
-      <motion.rect x={584} y={370} width={232} height={32} rx={8} fill="none" stroke={AMBER} strokeWidth={1.6} strokeDasharray="5 4"
-        initial={{ opacity: 0.25 }} animate={{ opacity: [0.25, 0.7, 0.25] }} transition={{ delay: 1.0, duration: 1.2, repeat: Infinity, ease: "linear" }} />
       {/* the default cup slides in from the def line and fills the gap —
           the route swings RIGHT of the local count row (x ≥ 762 until below
           y 360) so the chip never grazes `count = 2` mid-flight */}
-      <motion.g initial={{ opacity: 0, x: 745, y: 167 }} animate={{ opacity: [0, 1, 1, 1], x: [745, 772, 762, 700], y: [167, 300, 360, 386] }}
-        transition={{ delay: 1.7, duration: 0.9, times: [0, 0.45, 0.75, 1], ease: "linear", opacity: { delay: 1.7, duration: 0.2 } }}>
+      <motion.g initial={{ opacity: 0, x: 745, y: 167 }} animate={{ opacity: [0, 1, 1, 0], x: [745, 772, 762, 700], y: [167, 300, 360, 386] }}
+        transition={{ delay: 1.7, duration: 0.9, times: [0, 0.45, 0.75, 1], ease: "linear", opacity: { delay: 1.7, duration: 1.05, times: [0, 0.2, 0.85, 1] } }}>
         <Chip x={0} y={0} label="cups = 3" color={GREEN} fontSize={12} h={26} lift />
       </motion.g>
-      <motion.rect x={584} y={370} width={232} height={32} rx={8} fill="none" stroke={GREEN} strokeWidth={2}
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.75, duration: 0.3 }} />
       <Pop x={860} y={386} delay={2.85}><Check x={860} y={386} size={16} color={GREEN} /></Pop>
-
-      {/* a local total is born inside the frame… and ghosts away at close */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0.45] }} transition={{ delay: 2.9, duration: 1.0, times: [0, 0.3, 0.65, 1] }}>
-        <rect x={584} y={410} width={232} height={32} rx={8} fill="var(--panel)" />
-        <rect x={584} y={410} width={232} height={32} rx={8} fill="none" stroke="var(--ink-3)" strokeWidth={1.3} strokeDasharray="4 4" opacity={0.55} />
-        <CodeText x={700} y={426} size={12.5} anchor="middle">
-          <tspan fill={GREEN}>total</tspan><tspan fill="var(--ink-2)"> = </tspan><tspan fill={GREEN}>5</tspan>
-        </CodeText>
-      </motion.g>
 
       <Pop x={700} y={478} delay={3.0}>
         <Chip x={700} y={478} label={L.defaultValue} color={GREEN} fontSize={12} h={26} />
@@ -340,6 +326,8 @@ function StepDoc({ labels: L }: { labels: PyFunctionsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s5Hint}</Lbl>
+      {/* D15 skip: this step only defines greet and reads its docstring
+          through help(); greet is never called, so msg is never bound */}
 
       <Fade delay={0.2}>
         <rect x={210} y={150} width={420} height={190} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.8} />

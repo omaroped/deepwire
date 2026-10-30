@@ -14,6 +14,7 @@ export interface PyFunctionsLabels {
   callNow: string;
   argument: string;
   frame: string;
+  varsTitle: string;
   result: string;
   returnEnds: string;
   linesAfter: string;
@@ -43,6 +44,7 @@ export const PY_FUNCTIONS_SCENE_LABELS: Record<"ar" | "en", PyFunctionsLabels> =
     callNow: "النداء",
     argument: "الوسيطة",
     frame: "الإطار المحلي",
+    varsTitle: "المتغيرات",
     result: "النتيجة",
     returnEnds: "return ينهي",
     linesAfter: "ما بعده لا يعمل",
@@ -70,6 +72,7 @@ export const PY_FUNCTIONS_SCENE_LABELS: Record<"ar" | "en", PyFunctionsLabels> =
     callNow: "the call",
     argument: "the argument",
     frame: "the local frame",
+    varsTitle: "variables",
     result: "the result",
     returnEnds: "return ends it",
     linesAfter: "nothing after runs",

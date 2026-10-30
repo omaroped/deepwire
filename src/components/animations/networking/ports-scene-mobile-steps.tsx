@@ -25,6 +25,26 @@ const CYAN = "var(--net-cyan)";
 const VIOLET = "var(--net-violet)";
 const AMBER = "var(--net-amber)";
 
+type Lang = "ar" | "en";
+
+/* ============================================================
+   D18-rtl (w0, FINISH-LINE §5 last box): in AR the horizontal
+   composition mirrors — the learner's device sits on the RTL start
+   side (right), the internet cloud on the left; the well-known
+   doors table reads right-to-left (port number FIRST, at the
+   right); socket cards mirror name/tag sides. Bit rows in step 2
+   keep MSB-first order (a binary token island, like code panels);
+   the step-2 counter line keeps its LTR number line; step 5's
+   dispatch fan is direction-neutral. Glyphs are never flipped —
+   mx() mirrors x, prose anchors swap start/end.
+   ============================================================ */
+
+/** mirror an authored x across the 960-wide stage */
+const mxOf = (lang: Lang) => (x: number) => (lang === "ar" ? 960 - x : x);
+/** prose labels swap their start/end anchor in AR */
+const maOf = (lang: Lang) => (a: "start" | "middle" | "end"): "start" | "middle" | "end" =>
+  lang === "ar" ? (a === "start" ? "end" : a === "end" ? "start" : "middle") : a;
+
 /* dispatch sandbox programs — the desktop's real assignments
    (51234 ephemeral browser, 5004 registered RTC, 27015 registered game) */
 export const PROGRAMS = [
@@ -37,7 +57,15 @@ type ProgKey = (typeof PROGRAMS)[number]["key"];
 
 /* ---------- Step 1: one device, many programs ---------- */
 
-export function MStepWhy({ labels: L }: { labels: PortsLabels }) {
+export function MStepWhy({ labels: L, lang = "en" }: { labels: PortsLabels; lang?: Lang }) {
+  const mx = mxOf(lang);
+  /* the device column: EN puts it at 600 (right of the cloud); AR mirrors
+     it onto the RTL start side at 740 — clamped so the 420 u IP chip and
+     the one-IP caption stay inside the 960 stage (790 overflowed 40 u). */
+  const devX = lang === "ar" ? 740 : 600;
+  const cloudX = lang === "ar" ? 360 : 170;
+  const wireStart = lang === "ar" ? 470 : 280; /* the cloud's near edge */
+  const wireEnd = lang === "ar" ? 630 : 490; /* the device's near edge */
   const programs: Array<{ key: ProgKey; color: string }> = [
     { key: "browser", color: GREEN },
     { key: "videoCall", color: CYAN },
@@ -47,18 +75,21 @@ export function MStepWhy({ labels: L }: { labels: PortsLabels }) {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        {/* internet cloud → the one device */}
-        <Device x={170} y={150} kind="cloud" color="var(--ink-2)" scale={1.8} />
-        <Wire d="M 280 150 C 360 130 420 130 490 140" color={GREEN} width={2.4} flow flowSpeed={3.2} glowClass="dw-glow-networking" />
-        <Wire d="M 280 165 C 360 165 420 165 490 172" color={CYAN} width={2.4} flow flowSpeed={3.2} glowClass="dw-glow-networking" />
-        <Wire d="M 280 180 C 360 200 420 200 490 204" color={AMBER} width={2.4} flow flowSpeed={3.2} glowClass="dw-glow-networking" />
-        <Device x={600} y={170} kind="pc" color="var(--mod-networking)" scale={2.2} />
-        <Lbl x={600} y={252} size={38} weight={700} fill="var(--ink)">
+        {/* internet cloud → the one device. AR: the learner's device is the
+            protagonist and sits on the RTL start side (right) — the SAME
+            side dhcp gives the client; the cloud takes the mirrored slot.
+            Flows keep their physics: internet → device. */}
+        <Device x={cloudX} y={150} kind="cloud" color="var(--ink-2)" scale={1.8} />
+        <Wire d={`M ${wireStart} 150 C ${wireStart + 60} 130 ${wireEnd - 70} 130 ${wireEnd} 140`} color={GREEN} width={2.4} flow flowSpeed={3.2} glowClass="dw-glow-networking" />
+        <Wire d={`M ${wireStart} 165 C ${wireStart + 60} 165 ${wireEnd - 70} 165 ${wireEnd} 172`} color={CYAN} width={2.4} flow flowSpeed={3.2} glowClass="dw-glow-networking" />
+        <Wire d={`M ${wireStart} 180 C ${wireStart + 60} 200 ${wireEnd - 70} 200 ${wireEnd} 204`} color={AMBER} width={2.4} flow flowSpeed={3.2} glowClass="dw-glow-networking" />
+        <Device x={devX} y={170} kind="pc" color="var(--mod-networking)" scale={2.2} />
+        <Lbl x={devX} y={252} size={38} weight={700} fill="var(--ink)">
           {L.device}
         </Lbl>
         {/* ONE IP for everything */}
-        <Chip x={600} y={310} label="192.168.1.10" color="var(--mod-networking)" fontSize={38} h={64} w={420} />
-        <Lbl x={600} y={372} size={40} fill="var(--ink-2)">
+        <Chip x={devX} y={310} label="192.168.1.10" color="var(--mod-networking)" fontSize={38} h={64} w={420} />
+        <Lbl x={devX} y={372} size={40} fill="var(--ink-2)">
           {L.oneIp}
         </Lbl>
         {/* delivery arrows fan out to three colour anchors */}
@@ -68,10 +99,10 @@ export function MStepWhy({ labels: L }: { labels: PortsLabels }) {
           { x: 760, c: AMBER },
         ].map((a, i) => (
           <g key={i}>
-            <path d={`M ${600} 400 C ${600} 450 ${a.x} 430 ${a.x} 462`} fill="none" stroke={a.c} strokeWidth={2.4} strokeDasharray="6 8" />
+            <path d={`M ${devX} 400 C ${devX} 450 ${mx(a.x)} 430 ${mx(a.x)} 462`} fill="none" stroke={a.c} strokeWidth={2.4} strokeDasharray="6 8" />
             {/* ORDERS 13:00 fix 2: the packet dots ARE packets — >= 16 px
                 rendered at 390 (r = 23 u -> 46 u -> 16.3 px at scale 0.354) */}
-            <circle cx={a.x} cy={486} r={23} fill={a.c} />
+            <circle cx={mx(a.x)} cy={486} r={23} fill={a.c} />
           </g>
         ))}
       </MStage>
@@ -179,7 +210,9 @@ export function MStepScale({ labels: L, stepT = 0 }: { labels: PortsLabels; step
 
 /* ---------- Step 3: the well-known doors (stacked rows) ---------- */
 
-export function MStepWellKnown({ labels: L }: { labels: PortsLabels }) {
+export function MStepWellKnown({ labels: L, lang = "en" }: { labels: PortsLabels; lang?: Lang }) {
+  const mx = mxOf(lang);
+  const ma = maOf(lang);
   const famous = [
     { port: "80", svc: "HTTP", color: GREEN },
     { port: "443", svc: "HTTPS", color: VIOLET },
@@ -197,12 +230,14 @@ export function MStepWellKnown({ labels: L }: { labels: PortsLabels }) {
         {famous.map((f, i) => {
           const y = 124 + i * 100;
           return (
-            <g key={f.port}>
+            <g key={f.port} data-dw-ports-row>
               <rect x={60} y={y} width={840} height={84} rx={14} fill={`color-mix(in srgb, ${f.color} 10%, var(--card))`} stroke={f.color} strokeWidth={2.4} />
-              <text x={130} y={y + 44} className="svg-lbl" fontSize={48} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={f.color}>
+              {/* D18-rtl: the port number is the row's FIRST read — at the
+                  right edge in AR; the service name follows leftward */}
+              <text x={mx(130)} y={y + 44} className="svg-lbl" fontSize={48} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={f.color}>
                 {f.port}
               </text>
-              <text x={220} y={y + 44} className="svg-lbl" fontSize={40} fontWeight={600} textAnchor="start" dominantBaseline="middle" fill="var(--ink)">
+              <text x={mx(220)} y={y + 44} className="svg-lbl" fontSize={40} fontWeight={600} textAnchor={ma("start")} dominantBaseline="middle" fill="var(--ink)">
                 {f.svc}
               </text>
             </g>
@@ -219,21 +254,23 @@ export function MStepWellKnown({ labels: L }: { labels: PortsLabels }) {
 
 /* ---------- Step 4: the full socket (stacked) ---------- */
 
-export function MStepSocket({ labels: L }: { labels: PortsLabels }) {
+export function MStepSocket({ labels: L, lang = "en" }: { labels: PortsLabels; lang?: Lang }) {
+  const mx = mxOf(lang);
+  const ma = maOf(lang);
   const card = (y: number, name: string, ip: string, port: string, portColor: string, tag: string) => (
     <g>
       <rect x={60} y={y} width={840} height={128} rx={16} fill="var(--card)" stroke="var(--hairline)" strokeWidth={2} />
       {/* P0b-unroll: the name sat at x=100 middle — its box hung ~19u past
           the card's left edge (60); x=140 keeps the top-left placement
-          inside at AR and EN */}
-      <Lbl x={140} y={y + 40} size={38} weight={700} fill="var(--ink)">
+          inside at AR and EN. D18-rtl: the name side mirrors in AR. */}
+      <Lbl x={mx(140)} y={y + 40} size={38} weight={700} fill="var(--ink)">
         {name}
       </Lbl>
-      <Lbl x={860} y={y + 40} size={40} fill="var(--ink-2)" anchor="end">
+      <Lbl x={mx(860)} y={y + 40} size={40} fill="var(--ink-2)" anchor={ma("end")}>
         {tag}
       </Lbl>
-      <Chip x={300} y={y + 92} label={ip} color="var(--ink-2)" fontSize={38} h={56} w={460} />
-      <Chip x={720} y={y + 92} label={port} color={portColor} fontSize={40} h={56} w={190} />
+      <Chip x={mx(300)} y={y + 92} label={ip} color="var(--ink-2)" fontSize={38} h={56} w={460} />
+      <Chip x={mx(720)} y={y + 92} label={port} color={portColor} fontSize={40} h={56} w={190} />
     </g>
   );
   return (

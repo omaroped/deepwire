@@ -33,6 +33,10 @@ type ProgKey = (typeof PROGRAMS)[number]["key"];
 
 export function PortsScene({ step, stepT = 0, labels }: GuidedSceneProps<PortsLabels>) {
   const L = labels;
+  /* D18-rtl (w0): the labels tree carries the lang key (the guided
+     boundary already narrowed PORTS_SCENE_LABELS[lang]) — the phone
+     composition mirrors its horizontal layout for AR. */
+  const lang: "ar" | "en" = L.lang;
   const [sel, setSel] = useState(0);
   /* ORDERS 12:05 + L13: at phone widths the 960×540 stage shrank to
      ~340 px with 7 px labels — the authored stacked phone composition
@@ -42,10 +46,10 @@ export function PortsScene({ step, stepT = 0, labels }: GuidedSceneProps<PortsLa
   if (narrow) {
     return (
       <MPortsStage labels={L}>
-        {step === 0 ? <MStepWhy labels={L} /> : null}
+        {step === 0 ? <MStepWhy labels={L} lang={lang} /> : null}
         {step === 1 ? <MStepScale labels={L} stepT={stepT} /> : null}
-        {step === 2 ? <MStepWellKnown labels={L} /> : null}
-        {step === 3 ? <MStepSocket labels={L} /> : null}
+        {step === 2 ? <MStepWellKnown labels={L} lang={lang} /> : null}
+        {step === 3 ? <MStepSocket labels={L} lang={lang} /> : null}
         {step === 4 ? <MStepDispatch labels={L} sel={sel} onSelect={setSel} /> : null}
       </MPortsStage>
     );

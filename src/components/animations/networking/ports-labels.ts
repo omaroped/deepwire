@@ -4,6 +4,9 @@
    ============================================================ */
 
 export interface PortsLabels {
+  /** D18-rtl (w0): the scene mirror key — the phone composition reads
+   *  this to run its horizontal layout right-to-left in AR. */
+  lang: "ar" | "en";
   title: string;
   device: string;
   oneIp: string;
@@ -34,6 +37,7 @@ export interface PortsLabels {
 
 export const PORTS_SCENE_LABELS: Record<"ar" | "en", PortsLabels> = {
   ar: {
+    lang: "ar",
     title: "المنافذ",
     device: "جهازكم",
     oneIp: "عنوان IP واحد للجميع",
@@ -65,6 +69,7 @@ export const PORTS_SCENE_LABELS: Record<"ar" | "en", PortsLabels> = {
     handedTo: "سُلِّمت إلى",
   },
   en: {
+    lang: "en",
     title: "Ports",
     device: "your device",
     oneIp: "one IP address for everyone",

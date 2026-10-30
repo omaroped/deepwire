@@ -20,6 +20,20 @@ const portsQuiz: QuizQuestion[] = [
       ar: ["65535", "255", "1023", "9999"],
       en: ["65535", "255", "1023", "9999"],
     },
+    wrongWhy: {
+      ar: [
+      "",
+      "أقصى ما تمثله 16 بتًا هو 65535، والرقم 255 يبقى بعيدًا عن قمة المدى من 0 إلى 65535.",
+      "أن تقع القيمة داخل المدى من 0 إلى 65535 لا يجعلها القصوى؛ فالقصوى هي نهايته: 65535.",
+      "شكل الرقم 9999 لا يوسّع سعة التخزين؛ فما تمثله 16 بتًا يبلغ أقصاه 65535، وهو أعلى منه.",
+      ],
+      en: [
+      "",
+      "The most 16 bits can hold is 65535, and 255 falls far short of the top of the 0–65535 range.",
+      "Falling inside the 0–65535 range doesn't make a value the maximum — the maximum is that range's end: 65535.",
+      "A tidy-looking number like 9999 doesn't expand the storage: what 16 bits represent tops out at 65535, above 9999.",
+      ],
+    },
     correctIndex: 0,
     explanation: {
       ar: "المنفذ يُخزَّن في 16 بتًا، وأكبر قيمة تمثلها 16 بتًا هي 65535 — ولذلك يتراوح المدى من 0 إلى 65535.",
@@ -37,6 +51,20 @@ const portsQuiz: QuizQuestion[] = [
     options: {
       ar: ["443", "80", "53", "22"],
       en: ["443", "80", "53", "22"],
+    },
+    wrongWhy: {
+      ar: [
+      "",
+      "المنفذ 80 يخدم صفحات HTTP العادية غير المشفّرة، لا HTTPS المشفّرة التي يستمع لها خادم الويب.",
+      "استعلامات DNS هي نصيب المنفذ 53، واختياره يحيل الطلب إلى خدمة أخرى غير HTTPS المشفّرة.",
+      "جلسات SSH هي ما يخدمه المنفذ 22، وليس الاستماع إلى HTTPS المشفّرة على خادم الويب.",
+      ],
+      en: [
+      "",
+      "Port 80 serves plain, unencrypted HTTP pages — not the encrypted HTTPS the web server listens for.",
+      "DNS queries are what port 53 serves, so picking it hands the request to a service other than encrypted HTTPS.",
+      "SSH sessions are what port 22 serves — not listening for encrypted HTTPS on the web server.",
+      ],
     },
     correctIndex: 0,
     explanation: {
@@ -64,6 +92,20 @@ const portsQuiz: QuizQuestion[] = [
         "To hide the real IP address from the server",
         "To double the page download speed",
         "Because well-known ports are always reserved for servers",
+      ],
+    },
+    wrongWhy: {
+      ar: [
+      "",
+      "مهمة المنفذ المؤقت تمييز المحادثة لا إخفاء شيء؛ به يعرف نظام التشغيل أن الرد بعينه يعود إلى المتصفح.",
+      "لا علاقة لهذا المنفذ بسرعة التنزيل؛ دوره أن يعود الرد إلى المتصفح لا إلى مكالمة أو لعبة تعمل معه.",
+      "طرف العميل يحصل على منفذ خاص به في المدى 49152–65535، فالمنافذ ليست حجزًا للخوادم وحدها — المتصفح نفسه يفتح واحدًا.",
+      ],
+      en: [
+      "",
+      "The ephemeral port's job is marking the conversation, not hiding anything — the OS uses it to know that exact reply belongs to the browser.",
+      "This port has nothing to do with download speed; its role is that the reply returns to the browser — not to a call or game running beside it.",
+      "The client side gets its own port in the 49152–65535 range, so ports aren't reserved for servers alone — the browser opens one itself.",
       ],
     },
     correctIndex: 0,
@@ -131,6 +173,20 @@ const macAddressQuiz: QuizQuestion[] = [
       ar: ["48 بتًا", "32 بتًا", "64 بتًا", "128 بتًا"],
       en: ["48 bits", "32 bits", "64 bits", "128 bits"],
     },
+    wrongWhy: {
+      ar: [
+      "",
+      "32 بتًا أقل من المطلوب؛ ستة أزواج سداسية عشرية تعني 48 بتًا كاملة.",
+      "الطول الصحيح يقسم العنوان إلى ثلاثة أزواج للشركة المصنعة وثلاثة للبطاقة نفسها، أي 48 بتًا لا 64.",
+      "الستة أزواج وحدها هي ما يُكتب في عنوان MAC، فـ 128 بتًا تتجاوز الطول الفعلي بكثير.",
+      ],
+      en: [
+      "",
+      "32 bits falls short; six hexadecimal pairs mean 48 bits in full.",
+      "The right length splits into three pairs for the manufacturer and three for the card itself — 48 bits, not 64.",
+      "Only six pairs are written into a MAC address; 128 bits goes far beyond the actual length.",
+      ],
+    },
     correctIndex: 0,
     explanation: {
       ar: "عنوان MAC طوله 48 بتًا تُكتب في ستة أزواج سداسية عشرية مثل 3C:5A:B4:9F:1E:02 — ثلاثة أزواج للشركة المصنعة وثلاثة للبطاقة نفسها.",
@@ -149,6 +205,20 @@ const macAddressQuiz: QuizQuestion[] = [
       ar: ["الشركة المصنعة للبطاقة", "مزود خدمة الإنترنت", "نظام التشغيل المثبت", "اسم مستخدم الجهاز"],
       en: ["The card's manufacturer", "The internet service provider", "The installed operating system", "The device's user name"],
     },
+    wrongWhy: {
+      ar: [
+      "",
+      "معرِّف المنظمة (OUI) تمنحه هيئة IEEE للشركة المصنعة، فلا علاقة له بمزود خدمة الإنترنت.",
+      "قراءة الأزواج الثلاثة الأولى تكشف من صنع البطاقة، ولا تخبر شيئًا عن نظام التشغيل المثبت.",
+      "النصف الأول يخص الشركة المصنعة وحدها؛ اسم مستخدم الجهاز لا علاقة له بصناعة البطاقة.",
+      ],
+      en: [
+      "",
+      "The OUI is granted by the IEEE to the manufacturer, so it has nothing to do with the internet service provider.",
+      "Reading the first three pairs reveals who built the card; it says nothing about the installed operating system.",
+      "The first half concerns the manufacturer alone; the device's user name has nothing to do with who built the card.",
+      ],
+    },
     correctIndex: 0,
     explanation: {
       ar: "الأزواج الثلاثة الأولى تسمى معرِّف المنظمة (OUI) وتمنحه هيئة IEEE للشركة المصنعة، فقراءتها وحدها تكشف من صنع البطاقة.",
@@ -166,6 +236,20 @@ const macAddressQuiz: QuizQuestion[] = [
     options: {
       ar: ["يُستبدل عند كل قفزة بينما يبقى عنوان IP ثابتًا", "يرافق الحزمة كما هو حتى وجهتها النهائية", "يُشفَّر بالكامل عند كل موجِّه", "يُحذف من الحزمة بعد القفزة الأولى"],
       en: ["It is replaced at every hop while the IP address stays fixed", "It accompanies the packet unchanged to the final destination", "It is fully encrypted at every router", "It is deleted from the packet after the first hop"],
+    },
+    wrongWhy: {
+      ar: [
+      "",
+      "عنوان MAC محلي المدى، فيتغير عند كل موجِّه؛ ما يثبت حتى نهاية الرحلة هو عنوانا IP للمصدر والوجهة.",
+      "ما يحدث عند كل موجِّه هو استبدال العنوان بعنوان القفزة التالية، لا تشفيره بالكامل.",
+      "العنوان لا يُحذف؛ الاستبدال عند كل موجِّه يعني أن الحزمة تحمل دائمًا عنوان MAC للقفزة التالية.",
+      ],
+      en: [
+      "",
+      "MAC scope is local, so it changes at every router; what stays fixed to the end of the journey is the source and destination IPs.",
+      "What happens at every router is a swap for the next hop's address, not full encryption.",
+      "The address is not deleted; the swap at every router means the packet always carries a MAC address for the next hop.",
+      ],
     },
     correctIndex: 0,
     explanation: {
@@ -244,6 +328,20 @@ const packetsQuiz: QuizQuestion[] = [
       ar: ["الرأس (Header)", "الحمولة (Payload)", "البايت الأخير فقط", "جدول التوجيه داخل الحزمة"],
       en: ["The Header", "The Payload", "Only the last byte", "The routing table inside the packet"],
     },
+    wrongWhy: {
+      ar: [
+      "",
+      "الحمولة تبقى مغلقة لا تُفتح في الطريق، والموجِّه يقرر طريق الحزمة من الرأس وحده.",
+      "قرار الطريق يُبنى على حقول الرأس — الوجهة والمصدر و TTL — لا على بايت واحد.",
+      "ما يقرؤه الموجِّه هو حقول الرأس — الوجهة والمصدر و TTL — لا جدول توجيه محمول داخل الحزمة.",
+      ],
+      en: [
+      "",
+      "The payload stays closed and is never opened en route; the router decides the packet's path from the header alone.",
+      "The path decision rests on the header's fields — destination, source, TTL — not on a single byte.",
+      "What the router reads is the header's fields — destination, source, TTL — not a routing table carried inside the packet.",
+      ],
+    },
     correctIndex: 0,
     explanation: {
       ar: "الموجِّه يقرأ حقول الرأس — الوجهة والمصدر و TTL — ويعيد توجيه الحزمة فورًا؛ أما الحمولة فتبقى مغلقة لا تُفتح في الطريق.",
@@ -272,6 +370,20 @@ const packetsQuiz: QuizQuestion[] = [
         "Because the receiver intentionally requests them reversed",
       ],
     },
+    wrongWhy: {
+      ar: [
+      "",
+      "التفاوت نتيجة توجيه كل حزمة باستقلال، لا نتيجة خلط عشوائي من الشبكة؛ رأس كل حزمة يُقرأ ويُوجَّه وحده.",
+      "لا توجد رحلة جماعية أصلًا: كل حزمة مواطن مستقل يقرأ الموجِّه رأسها ويوجهها، فحجم الحمولة ليس سبب اختلاف الترتيب.",
+      "أرقام الترتيب تصلح الاختلاف عند الوصول، وليس انعكاسًا مقصودًا من المستقبل؛ التفاوت أثر استقلال كل حزمة في التوجيه.",
+      ],
+      en: [
+      "",
+      "The variance results from routing each packet independently, not from a random shuffle by the network; each packet's header is read and forwarded alone.",
+      "There is no group journey in the first place: each packet is an independent citizen the router reads and forwards, so payload size is not the cause of the ordering difference.",
+      "Sequence numbers repair the difference on arrival — not an intentional reversal by the receiver; the variance is the effect of each packet's independent routing.",
+      ],
+    },
     correctIndex: 0,
     explanation: {
       ar: "لا توجد رحلة جماعية للحزم: كل حزمة مواطن مستقل يقرأ الموجِّه رأسها ويوجهها — فتتفاوت المسارات والزمن، ويصحح أرقام الترتيب الاختلاف عند الوصول.",
@@ -298,6 +410,20 @@ const packetsQuiz: QuizQuestion[] = [
         "It sets the packet's maximum payload size",
         "It carries the packet's sequence number",
         "It encrypts the packet's content from eavesdroppers",
+      ],
+    },
+    wrongWhy: {
+      ar: [
+      "",
+      "وظيفته ضمان ضد التيهان: لو دارت الحزمة في حلقة مغلقة لبلغ العداد صفرًا فتُتلف — بلا علاقة بحجم الحمولة.",
+      "العداد لا يحمل رقم ترتيب: قيمته تتناقص حتى الصفر فتُتلف الحزمة في الحلقة المغلقة، وهذا كل دوره.",
+      "أثره الظاهر هو رسائل انتهاء الوقت المفيدة للتشخيص لا إخفاء للمحتوى؛ دوره إتلاف الحزمة عند الصفر لا حمايتها من المتنصتين.",
+      ],
+      en: [
+      "",
+      "Its job is the guarantee against wandering: if the packet circled in a loop the counter hits zero and it dies — nothing to do with payload size.",
+      "The counter carries no sequence number: its value decrements to zero and the packet dies in the closed loop — that is all it does.",
+      "Its visible trace is the timeout messages useful for diagnosis, not content hiding; its role is the packet's destruction at zero, not protection from eavesdroppers.",
       ],
     },
     correctIndex: 0,
@@ -695,6 +821,20 @@ const osiQuiz: QuizQuestion[] = [
       ar: ["طبقة النقل (الرابعة)", "طبقة الشبكة (الثالثة)", "طبقة التطبيق (السابعة)", "طبقة ربط البيانات (الثانية)"],
       en: ["The Transport layer (4th)", "The Network layer (3rd)", "The Application layer (7th)", "The Data Link layer (2nd)"],
     },
+    wrongWhy: {
+      ar: [
+      "",
+      "هنا يسكن IP لا TCP؛ تقسيم الرسالة إلى مقاطع مرقّمة وضمان الوصول كاملة مهمة طبقة النقل فوقها.",
+      "تقع فوق موضع تقسيم الرسالة إلى مقاطع مرقّمة؛ ضمان وصولها كاملة يبقى في طبقة النقل دونها.",
+      "أدنى حتى من الشبكة التي يسكنها IP، وTCP لا ينزل عن طبقة النقل حيث يُضمن الوصول كاملة.",
+      ],
+      en: [
+      "",
+      "IP lives here, not TCP; splitting the message into numbered segments and guaranteeing completeness are the Transport layer's job above.",
+      "It sits above where the message splits into numbered segments; guaranteeing their complete arrival stays in the Transport layer below.",
+      "Lower even than the Network layer where IP dwells; TCP never leaves Transport, where complete arrival is guaranteed.",
+      ],
+    },
     correctIndex: 0,
     explanation: {
       ar: "TCP و UDP يعملان في طبقة النقل: هنا تُقسم الرسالة إلى مقاطع مرقّمة ويُضمن وصولها كاملة — أما IP فيسكن الطبقة الأدنى مباشرة (الشبكة).",
@@ -723,6 +863,20 @@ const osiQuiz: QuizQuestion[] = [
         "It is encrypted one additional time",
       ],
     },
+    wrongWhy: {
+      ar: [
+      "",
+      "التغليف يضيف ولا يحذف: الحزمة تتسمك في نزولها ولا يتقلص حجمها إلى النصف.",
+      "ما يقع في كل طبقة هو إضافة ترويسة حول معطيات الطبقة الأعلى، لا تحويل إلى نبضات كهربائية.",
+      "الحزمة تتسمك بترويسات متراكمة؛ التشفير ليس مما يحدث في هذا النزول طبقةً طبقة.",
+      ],
+      en: [
+      "",
+      "Encapsulation adds and never removes: the packet thickens on the way down instead of shrinking by half.",
+      "What happens at each layer is adding a header around the layer above's data, not converting into electrical pulses.",
+      "The packet thickens with stacked headers; encryption is not part of this layer-by-layer descent.",
+      ],
+    },
     correctIndex: 0,
     explanation: {
       ar: "هذا هو التغليف (Encapsulation): كل طبقة تضيف ترويستها حول معطيات الطبقة الأعلى، فتتسمك الحزمة في نزولها وتُنزع الأغلفة طابقًا طابقًا عند المستقبل.",
@@ -740,6 +894,20 @@ const osiQuiz: QuizQuestion[] = [
     options: {
       ar: ["الفيزيائية (الأولى)", "ربط البيانات (الثانية)", "الشبكة (الثالثة)", "العرض (السادسة)"],
       en: ["Physical (layer 1)", "Data Link (layer 2)", "Network (layer 3)", "Presentation (layer 6)"],
+    },
+    wrongWhy: {
+      ar: [
+      "",
+      "فوق القاع مباشرة، لكنها لا تلمس الواقع؛ الكابلات والنبضات والإشارات اللاسلكية شأن الطبقة الفيزيائية.",
+      "طبقة الشبكة تسكن أعلى من القاع، وتحويل البتات إلى نبضات كهربائية أو ضوئية يبقى عمل الفيزيائية.",
+      "الطبقة السادسة تبعد عن القاع الذي يبدأ عنده تشخيص الأعطال بسؤال «هل الكابل موصول؟».",
+      ],
+      en: [
+      "",
+      "Just above the floor, yet it never touches reality; cables, pulses and radio signals belong to the Physical layer.",
+      "The Network layer dwells above the floor; converting bits into electrical or optical pulses remains the Physical layer's job.",
+      "Layer 6 sits far from the floor where troubleshooting begins with \"is the cable plugged in?\".",
+      ],
     },
     correctIndex: 0,
     explanation: {

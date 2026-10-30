@@ -148,6 +148,20 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "Layer 4 — ports",
         ],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "قراءة عناوين IP والمسارات بين الشبكات من مهام الموجِّه؛ المبدِّل يتعامل مع الإطار وعنوان MAC لا مع الحزمة.",
+        "الإشارة الكهربائية وحدها لا تُظهر عنوانًا؛ عمل المبدِّل هو قراءة عنوان MAC داخل الإطار وتسليمه من المنفذ الصحيح.",
+        "المنافذ وسيلة التسليم عند المبدِّل لا طبقة عمله؛ طبقته هي الثانية، حيث يقرأ عنوان MAC داخل الإطار.",
+        ],
+        en: [
+        "",
+        "Reading IP addresses and paths between networks is the router's job; the switch works on the frame and MAC address, not the packet.",
+        "Electrical signals alone reveal no address; the switch's work is reading the MAC address inside the frame and delivering it out the right port.",
+        "Ports are just how the switch delivers, not a layer it works at; it operates at Layer 2, reading the MAC address inside the frame.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "المبدِّل جهاز طبقة ثانية: يقرأ عنوان MAC داخل الإطار ويسلّمه من المنفذ الصحيح؛ أما قراءة عناوين IP والمسارات بين الشبكات فمهمة الموجِّه.",
@@ -176,6 +190,20 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "Both pass it to every device",
         ],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "المبدِّل يغرق منافذه بالبث ولا يوقفه لأنه لا يعرف وجهته؛ الذي يعزل نطاقات البث ويوقفه هو الموجِّه.",
+        "الإيقاف ليس فعل المبدِّل؛ يغرق به كل منافذه لجهله بوجهته، والوقف عند الحدود شأن الموجِّه وحده.",
+        "الموجِّه يعزل نطاقات البث ويوقفه عند حدوده، فلا يعبُر إلى الشبكة التالية أبدًا.",
+        ],
+        en: [
+        "",
+        "The switch floods its ports with the broadcast rather than stopping it, since it can't map it; the one isolating broadcast domains and stopping it is the router.",
+        "Stopping is not the switch's act; it floods every port because it can't map it, and halting at the boundary is the router's role alone.",
+        "The router isolates broadcast domains and stops the broadcast at its boundary, so it never crosses to the next network.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "المبدِّل يغرق كل منافذه بالبث لأنه لا يعرف وجهته، أما الموجِّه فيعزل نطاقات البث؛ فالبث يتوقف عنده ولا يعبر الشبكة التالية.",
@@ -202,6 +230,20 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "Straight to the server through the switch",
           "To every device as a broadcast",
           "To the nearest internet router",
+        ],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "خروج الوجهة عن الشبكة المحلية يعني أن التسليم يكون إلى البوابة الافتراضية — عنوان الموجِّه المحلي — لا عبر المبدِّل.",
+        "الحزمة تُسلَّم إلى عنوان محدد هو البوابة الافتراضية — عنوان الموجِّه المحلي — لا تبث إلى كل الأجهزة.",
+        "التسليم الأول يكون إلى البوابة الافتراضية — عنوان الموجِّه المحلي — لا إلى موجِّه بعيد في الإنترنت؛ ثم يختار جدول التوجيه الخطوة التالية.",
+        ],
+        en: [
+        "",
+        "The destination being outside the local network means the packet is handed to the default gateway — the router's local address — not sent through the switch.",
+        "The packet is handed to one specific address — the default gateway, the router's local address — not broadcast to every device.",
+        "The first handoff is the default gateway — the router's local address — not a distant internet router; its routing table then picks the next hop.",
         ],
       },
       correctIndex: 0,

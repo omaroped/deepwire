@@ -38,7 +38,10 @@
  * in the §A/§B loops above is unchanged and hits every ratcheted concept
  * for every corpus it has. Red record (the old §C check cannot ratchet
  * bank-only concepts at all): docs/evidence/D/CODE/quiz-why-tranche2-red.txt;
- * green: quiz-why-tranche2-green.txt. Remaining concepts are tracked debt
+ * green: quiz-why-tranche2-green.txt.
+ *
+ * Third tranche: mac-address, osi, packets, ports, router-switch (bank-only,
+ * green: quiz-why-tranche3-green.txt). Remaining concepts are tracked debt
  * the ratchet must absorb.
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -52,7 +55,7 @@ const COURSES = join(ROOT, "courses");
 const BANKS = join(ROOT, "src/content/quizzes/index.ts");
 
 /* ---------- C. the ratchet (grow only) ---------- */
-const RATCHET = ["nat", "rb-pid", "rb-actuators", "rb-frames", "rb-ik", "rb-fsm", "dhcp", "dns", "firewall", "http-https", "ip-address"];
+const RATCHET = ["nat", "rb-pid", "rb-actuators", "rb-frames", "rb-ik", "rb-fsm", "dhcp", "dns", "firewall", "http-https", "ip-address", "mac-address", "osi", "packets", "ports", "router-switch"];
 
 const cap = (s) => s.length <= 240;
 const clean = (s) => typeof s === "string" && s.trim().length > 0 && s.trim() !== "»«";
@@ -150,8 +153,9 @@ const CORPUS = {
   nat: ["yaml", "bank"], "rb-pid": ["yaml", "bank"], "rb-actuators": ["yaml", "bank"],
   "rb-frames": ["yaml", "bank"], "rb-ik": ["yaml", "bank"], "rb-fsm": ["yaml", "bank"],
   dhcp: ["bank"], dns: ["bank"], firewall: ["bank"], "http-https": ["bank"], "ip-address": ["bank"],
+  "mac-address": ["bank"], osi: ["bank"], packets: ["bank"], ports: ["bank"], "router-switch": ["bank"],
 };
-strictEq("§C quiz-why ratchet (grow only — was 0 at birth, 6 at tranche 1; red records quiz-why-red.txt / quiz-why-tranche2-red.txt)", RATCHET.length, 11);
+strictEq("§C quiz-why ratchet (grow only — was 0 at birth, 6 at tranche 1, 11 at tranche 2; red records quiz-why-red.txt / quiz-why-tranche2-red.txt)", RATCHET.length, 16);
 for (const c of RATCHET) {
   ok(`§C ratcheted concept ${c}: listed in the corpus manifest with at least one corpus`, Array.isArray(CORPUS[c]) && CORPUS[c].length > 0);
   if (CORPUS[c].includes("yaml")) ok(`§C ratcheted concept ${c}: yaml corpus present`, existsSync(join(COURSES, "networking", "concepts", c, "quiz.yaml")) || existsSync(join(COURSES, "robotics", "concepts", c, "quiz.yaml")));

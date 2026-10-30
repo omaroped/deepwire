@@ -22,9 +22,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Check, Aura } from "../shared";
 import type { PyVariablesLabels } from "./py-variables-scene-texts";
-
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
-
 const ACC = "var(--mod-python)";
 const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";

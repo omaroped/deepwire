@@ -21,3 +21,5 @@ tcp-udp-s1-ar/en — the five UDP datagram rings (now Ring overlap targets, not 
 
 no dev overlay / error overlay in any shot (the dev indicator was CSS-hidden for capture).
 teaching-panel body clips at the 844 px fold in BOTH sets equally (page scroll — same as the accepted landing evidence; not a regression of this commit).
+
+tcp-udp-s5-ar/en-390-strictparse — AFTER the parseAttrs strict fix: the badge was content-sized (100×40 → 150×56, text centred y+30) because the stricter parse measured the 40u labels poking 6.8u past the stale badge's bottom edge (the gate's red-before fixture pins the stale geometry). Viewed both at 100%: the badge carries TCP/UDP with clear margins, rows and row texts unchanged, no overlays — the BEFORE reference is the accepted s5 set directly above.

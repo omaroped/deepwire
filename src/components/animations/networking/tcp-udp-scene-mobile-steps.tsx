@@ -230,8 +230,14 @@ export function MStepUseCases({ labels: L }: { labels: TcpUdpLabels }) {
               <text x={100} y={y + 32} className="svg-lbl" fontSize={38} fontWeight={600} textAnchor="start" dominantBaseline="middle" fill="var(--stage-ink)">
                 {c.label}
               </text>
-              <rect x={780} y={y + 10} width={100} height={40} rx={20} fill={c.color} opacity={0.18} />
-              <text x={830} y={y + 32} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={c.color}>
+              {/* P0b-unroll round 2: the stricter parseAttrs (strict now
+                  forwarded) measured the 40u protocol labels at halfH
+                  24.8u — the 40-tall pill poked them 6.8u past its bottom
+                  edge. The badge is content-sized now: 745..895 × y+2..y+58
+                  carries the y+30-centred label (8u side margins, nested in
+                  the 60-tall row). */}
+              <rect x={745} y={y + 2} width={150} height={56} rx={20} fill={c.color} opacity={0.18} />
+              <text x={820} y={y + 30} className="svg-lbl" fontSize={40} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={c.color}>
                 {c.use}
               </text>
             </g>

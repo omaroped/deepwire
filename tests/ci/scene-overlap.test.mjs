@@ -598,8 +598,13 @@ function physAnchor(anchor, _text) {
   return anchor;
 }
 
-function parseAttrs(attrSrc, labels, locale, consts) {
-  const num = makeAttrNum(consts);
+function parseAttrs(attrSrc, labels, locale, consts, strict = false) {
+  /* P0b-unroll round 2 (ports): the callers ALWAYS passed strict — the
+   * signature dropped it, so every Lbl/Chip/Device/glyph position still
+   * went through the legacy partial-match (`y={84 + 92}` read as 84, the
+   * exact "silent mis-model" the strict branch documents). Forwarding it
+   * here makes the strict contract real for every element kind. */
+  const num = makeAttrNum(consts, strict);
   const el = { locale };
   el.x = num(attrSrc, "x");
   el.y = num(attrSrc, "y");
@@ -642,7 +647,7 @@ function parseAttrs(attrSrc, labels, locale, consts) {
  * scene itself authors as literals — any form that is not fully literal
  * keeps the honest skip. Scoped per scene (UNROLLED_SLUGS) so each unroll
  * commit's ratchet drop is exactly that scene's resolved sites. */
-const UNROLLED_SLUGS = new Set(["tcp-udp"]);
+const UNROLLED_SLUGS = new Set(["tcp-udp"]); /* ports joins in the next commit (one scene per commit) */
 
 function evalArith(s) {
   const t = s.replace(/\s+/g, "");
@@ -1680,6 +1685,30 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
   const hit = staleRep.findings.find((f) => f.step === "MStepSpeed" && f.locale === "en" && f.text === "L:lostNoRetry" && f.target === "Cross@492,354");
   ok(`selftest (red-before): the unrolled gate fires on the fixture (the lost label pushed onto the Cross — a class invisible before the unroll)`, hit != null);
   ok(`selftest (green-after): the live tcp-udp holds ZERO un-allow-listed firings — the authored geometry is clean under the six laws`, live.find((f) => f.scene === "tcp-udp") == null && liveContain.find((f) => f.scene === "tcp-udp") == null);
+}
+
+/* ---------- selftest: parseAttrs forwards strict (the ports round-2 fix) ---------- */
+/* The unroll's callers ALWAYS passed strict into parseAttrs — the signature
+ * dropped it, so every Lbl/Chip/Device/glyph position went through the legacy
+ * partial-match: `y={84 + 92}` read as the leading 84 (the exact "silent
+ * mis-model" the strict makeAttrNum branch documents). The mis-model put the
+ * ports socket-card chips at y=84 (their card's top) instead of 176 and
+ * invented 40+ phantom findings; forwarding strict makes the contract real
+ * for every element kind. Red-before: the fixture restores the stale 100u
+ * use-case pill the stricter parse exposed («TCP» pokes 6.8u past each
+ * rounded end); green-after: the live content-sized badge carries the label. */
+{
+  const attrs = " x={300} y={84 + 92} label={\":443\"} fontSize={40} h={56} w={190}";
+  const empty = { num: new Map(), str: new Map() };
+  ok(`selftest (strict parseAttrs): y={84 + 92} parses as 176 (the ports socket card chip position) — not the legacy 84 prefix`, parseAttrs(attrs, {}, "en", empty, true).y === 176);
+  ok(`selftest (legacy parseAttrs): non-strict keeps the legacy prefix read (84) — no behavior change outside UNROLLED_SLUGS`, parseAttrs(attrs, {}, "en", empty).y === 84);
+  const tcpSrc2 = fs.readFileSync(path.join(NET, "tcp-udp-scene-mobile-steps.tsx"), "utf8");
+  const stalePill = tcpSrc2.replace("x={745} y={y + 2} width={150} height={56}", "x={780} y={y + 10} width={100} height={40}");
+  ok(`selftest (fixture): the stale-pill patch applied (use-case badge 745/150×56 → 780/100×40 — the pre-strict-parse geometry)`, stalePill !== tcpSrc2 && stalePill.includes("height={40}"));
+  const stalePillRep = extractScene("tcp-udp", stalePill, (await import(path.join(NET, "tcp-udp-labels.ts"))).TCP_UDP_SCENE_LABELS);
+  const poke = stalePillRep.contain.find((f) => f.kind === "box" && f.step === "MStepUseCases" && f.locale === "en" && f.text === "TCP" && f.container === "rect@780,86 100×40");
+  ok(`selftest (red-before): the stricter parse fires on the stale 40-tall badge (the 40u label pokes ${poke ? poke.pokeY : "?"}u past its bottom — invisible while parseAttrs dropped strict)`, poke != null && poke.pokeY > 0);
+  ok(`selftest (green-after): the live content-sized badge carries «TCP»/«UDP» — no MStepUseCases containment firing at AR or EN`, !reports.find((r) => r.slug === "tcp-udp").contain.some((f) => f.step === "MStepUseCases" && f.kind === "box"));
 }
 
 console.log(`scene-overlap: ${reports.length} scenes · ${totalTexts} texts × ${totalTargets} boxes checked (AR+EN) · ${live.length} un-allow-listed overlap(s) · ${totalContained} containment + ${totalPills} pill contracts + ${totalMrows} panel rows · ${reports.reduce((a, r) => a + r.rectsChecked, 0)} container pairs + ${reports.reduce((a, r) => a + r.glyphsChecked, 0)} glyph checks (${liveContain.length} un-allow-listed) · ${totalSkipped} dynamic sites skipped (ratchet ${SKIPPED_RATCHET})`);

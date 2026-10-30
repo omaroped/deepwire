@@ -161,7 +161,7 @@ const SSR_FLOOR = 46; /* the Chip component's SSR first-paint minimum (text-prim
  * count may only go DOWN. Pinned at the post-(c) run of this round;
  * lower it as sites get resolved (map unrolls, helper evals), never
  * raise it — a number that can go up is not a ratchet. */
-const SKIPPED_RATCHET = 142;
+const SKIPPED_RATCHET = 120; /* 142 → 120: P0b-unroll scene 1 (tcp-udp) resolved all 23 of its skips (ORDERS 2026-10-30 02:50); strict-mode attr-name lookbehind reclassified 1 mac-address site from a wrong suffix-match resolution to an honest skip — net −22 */
 
 /* ---------- scene discovery: every *-scene-mobile-steps.tsx ---------- */
 const stepFiles = fs.readdirSync(NET).filter((f) => f.endsWith("-scene-mobile-steps.tsx")).sort();
@@ -452,17 +452,35 @@ function collectConsts(slug, stepsSrc) {
   }
   return { num, str };
 }
-function makeAttrNum(consts) {
+/* attr-name lookbehind: `y=` must never match inside `key=` / `cx=` —
+ * the unroll's map expansion turns key={i} into key={0} and a suffix
+ * match would read the KEY as the geometry (the rect@560,0 class) */
+const ATTR_LB = "(?<![A-Za-z0-9_$])";
+
+function makeAttrNum(consts, strict = false) {
   return (attrs, name) => {
-    const m = attrs.match(new RegExp(`${name}=\\{?(-?\\d+(?:\\.\\d+)?)\\}?`));
+    if (strict) {
+      /* P0b-unroll strict mode: a brace attr is an EXPRESSION — bind known
+       * numeric consts, then literal-arithmetic only. The legacy path
+       * partial-matched `x={560 + i * 84}` as 560 (a silent mis-model);
+       * strict returns null (honest skip) for anything not fully literal. */
+      const expr = attrs.match(new RegExp(`${ATTR_LB}${name}=\\{([^{}]+)\\}`));
+      if (expr) {
+        const e = expr[1].replace(/([A-Za-z_$][\w$]*)/g, (id) => (consts.num.has(id) ? `(${consts.num.get(id)})` : id));
+        return evalArith(e);
+      }
+      const bare = attrs.match(new RegExp(`${ATTR_LB}${name}=(-?\\d+(?:\\.\\d+)?)`));
+      return bare ? Number(bare[1]) : null;
+    }
+    const m = attrs.match(new RegExp(`${ATTR_LB}${name}=\\{?(-?\\d+(?:\\.\\d+)?)\\}?`));
     if (m) return Number(m[1]);
-    const c = attrs.match(new RegExp(`${name}=\\{(\\w+)\\}`));
+    const c = attrs.match(new RegExp(`${ATTR_LB}${name}=\\{(\\w+)\\}`));
     if (c && consts.num.has(c[1])) return consts.num.get(c[1]);
     return null;
   };
 }
 function attrRaw(attrs, name) {
-  const m = attrs.match(new RegExp(name + '=\\{?("[^"]*"|`[^`]*`|[^\\s/>]+)\\}?'));
+  const m = attrs.match(new RegExp(ATTR_LB + name + '=\\{?("[^"]*"|`[^`]*`|[^\\s/>]+)\\}?'));
   return m ? m[1] : null;
 }
 
@@ -488,6 +506,8 @@ function resolveChild(raw, labels, locale, consts, ctx) {
       if (ctx) ctx.constKey = bareConst[1];
       return consts.str.get(bareConst[1]);
     }
+    const quoted = s.trim().match(/^"([^"]*)"$/);
+    if (quoted) return quoted[1].length ? quoted[1] : null; /* a fully-quoted literal IS its content (helper-arg substitution, P0b-unroll) */
     return s.trim().length ? s.trim() : null; /* plain text */
   }
   /* template / JSX expression: walk chunks */
@@ -521,8 +541,20 @@ function resolveChild(raw, labels, locale, consts, ctx) {
       if (i > 0) {
         const close = seg.indexOf("}");
         if (close === -1) return null;
-        segOut += resolveKey(seg.slice(0, close), labels, locale, consts);
+        const inner = seg.slice(0, close).trim();
         seg = seg.slice(close + 1);
+        const av = evalArith(inner);
+        if (/^L\.\w+$/.test(inner)) segOut += resolveKey(inner.slice(2), labels, locale, consts);
+        else if (av != null) segOut += String(av); /* literal arithmetic on bound map indices (P0b-unroll): `datagram ${0 + 1}` */
+        else if (/^(\w+)$/.test(inner) && consts.str.has(inner)) segOut += consts.str.get(inner);
+        else return null; /* unknown expression */
+      } else if (segs.length > 1) {
+        /* i=0 of a multi-seg template: the literal text before the first
+         * interpolation ("datagram " in `datagram ${i + 1}`) — the old
+         * walk returned null here, which made every template label an
+         * honest skip even after the unroll bound its index */
+        segOut += seg.replace(/[`"]/g, "");
+        continue;
       }
       /* a bare L.key segment, or literal text around it */
       const bare = seg.match(/^(?:\s*)L\.(\w+)(?:\s*)$/);
@@ -538,6 +570,8 @@ function resolveChild(raw, labels, locale, consts, ctx) {
       }
       const innerConst = seg.match(/^(\w+)$/);
       if (innerConst && consts.str.has(innerConst[1])) { segOut += consts.str.get(innerConst[1]); continue; }
+      const qseg = seg.match(/^"([^"]*)"$/);
+      if (qseg) { segOut += qseg[1]; continue; } /* a fully-quoted segment IS its content (helper-arg substitution) */
       if (seg.replace(/[`"\s]/g, "").length) return null; /* unknown expression */
     }
     out += segOut;
@@ -616,10 +650,403 @@ function parseAttrs(attrSrc, labels, locale, consts) {
   return el;
 }
 
+/* ---------- P0b-unroll static evaluation (ORDERS 2026-10-30 02:50) ----------
+ * The scenes author geometry through forms the pre-unroll extractor could
+ * not see: INDENTED step consts (`  const cx = 120;` — the file-level scan
+ * only matched column 0), local helper fns called with literal args
+ * (`card(70, "TCP", GREEN, …)`), .map() over authored const arrays
+ * (rows/cases), literal ternaries on the bound index, and literal
+ * arithmetic on all of the above. Everything below evaluates ONLY what the
+ * scene itself authors as literals — any form that is not fully literal
+ * keeps the honest skip. Scoped per scene (UNROLLED_SLUGS) so each unroll
+ * commit's ratchet drop is exactly that scene's resolved sites. */
+const UNROLLED_SLUGS = new Set(["tcp-udp"]);
+
+function evalArith(s) {
+  const t = s.replace(/\s+/g, "");
+  if (!t || !/^[-+*/().\d]+$/.test(t) || !/\d/.test(t)) return null;
+  let i = 0;
+  const primary = () => {
+    if (t[i] === "(") { i++; const v = expr(); if (t[i] !== ")") throw new Error("paren"); i++; return v; }
+    if (t[i] === "-") { i++; return -primary(); }
+    const m = /^\d+(\.\d+)?/.exec(t.slice(i));
+    if (!m) throw new Error("num");
+    i += m[0].length;
+    return parseFloat(m[0]);
+  };
+  const term = () => {
+    let v = primary();
+    while (t[i] === "*" || t[i] === "/") { const op = t[i++]; const r = primary(); if (op === "/" && r === 0) throw new Error("div0"); v = op === "*" ? v * r : v / r; }
+    return v;
+  };
+  const expr = () => {
+    let v = term();
+    while (t[i] === "+" || t[i] === "-") { const op = t[i++]; const r = term(); v = op === "+" ? v + r : v - r; }
+    return v;
+  };
+  try { const v = expr(); return i === t.length && Number.isFinite(v) ? v : null; } catch { return null; }
+}
+
+function matchDelim(src, start, open, close) {
+  if (src[start] !== open) return -1;
+  let d = 0;
+  for (let i = start; i < src.length; i++) {
+    if (src[i] === open) d++;
+    else if (src[i] === close) { d--; if (d === 0) return i; }
+  }
+  return -1;
+}
+function matchDelimBack(src, start, open, close) {
+  if (src[start] !== close) return -1;
+  let d = 0;
+  for (let i = start; i >= 0; i--) {
+    if (src[i] === close) d++;
+    else if (src[i] === open) { d--; if (d === 0) return i; }
+  }
+  return -1;
+}
+function splitTop(s) {
+  const out = [];
+  let d = 0, cur = "";
+  for (const ch of s) {
+    if ("([{".includes(ch)) d++;
+    else if (")]}".includes(ch)) d--;
+    if (ch === "," && d === 0) { out.push(cur); cur = ""; } else cur += ch;
+  }
+  if (cur.trim()) out.push(cur);
+  return out;
+}
+
+/* replace a param word with its bound literal, protecting: string literals
+ * (EXCEPT ${…} interpolation interiors — those must bind), `const NAME =`
+ * declaration names, and attribute-name positions (`y=` in `y={y}` — the
+ * 226={226} corruption class). Everything else binds: attr values, ternary
+ * conditions, const-decl arithmetic, template expressions. */
+function paramMask(text) {
+  const mask = new Array(text.length).fill(false);
+  for (const mm of text.matchAll(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g)) for (let i = mm.index; i < mm.index + mm[0].length; i++) mask[i] = true;
+  for (const mm of text.matchAll(/`(?:[^`\\]|\\.)*`/g)) {
+    let i = mm.index;
+    const end = mm.index + mm[0].length;
+    while (i < end) {
+      if (text[i] === "$" && text[i + 1] === "{") {
+        const close = matchDelim(text, i + 1, "{", "}");
+        i = close === -1 ? end : close + 1;
+      } else { mask[i] = true; i++; }
+    }
+  }
+  return mask;
+}
+function replaceParamWord(text, name, lit) {
+  const mask = paramMask(text);
+  const re = new RegExp(`\\b${name}\\b`, "g");
+  let out = "", last = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    const at = m.index;
+    if (mask[at]) continue;
+    if (/const\s+$/.test(text.slice(Math.max(0, at - 12), at))) continue; /* declaration LHS keeps its name */
+    if (text[at + m[0].length] === "=" && text[at + m[0].length + 1] !== "=") continue; /* attribute-name position */
+    out += text.slice(last, at) + lit;
+    last = at + m[0].length;
+  }
+  return out + text.slice(last);
+}
+
+/* inline local helper fns: const NAME = (p: T, …) => ( JSX ) — called with
+ * literal/const/JSX-fragment args. The def is replaced by the concatenation
+ * of its expanded call sites (the def itself must not be re-extracted). */
+function inlineHelpers(src) {
+  for (let pass = 0; pass < 8; pass++) {
+    const defRe = /(^|\n)[ \t]*const (\w+) = \(([^)]*)\)\s*(?::\s*[^=>\n]+)?=>\s*\(/g;
+    let acted = false, m;
+    while ((m = defRe.exec(src)) !== null) {
+      const bodyOpen = defRe.lastIndex - 1;
+      const bodyClose = matchDelim(src, bodyOpen, "(", ")");
+      if (bodyClose === -1) continue;
+      const params = m[3].split(",").map((p) => p.trim().split(/[:\s]/)[0].trim()).filter(Boolean);
+      if (!params.length) continue;
+      const name = m[2];
+      const callRe = new RegExp(`(?<![\\w.$])${name}\\s*\\(`, "g");
+      const calls = [];
+      let cm;
+      while ((cm = callRe.exec(src)) !== null) {
+        if (cm.index >= bodyOpen && cm.index <= bodyClose) continue; /* recursion guard */
+        const aOpen = cm.index + cm[0].length - 1;
+        const aClose = matchDelim(src, aOpen, "(", ")");
+        if (aClose === -1) continue;
+        const args = splitTop(src.slice(aOpen + 1, aClose));
+        if (args.length === params.length) calls.push({ start: cm.index, aClose, args });
+      }
+      if (!calls.length) continue;
+      const defStart = m.index + m[1].length;
+      const semi = src.slice(bodyClose + 1, bodyClose + 2) === ";" ? bodyClose + 1 : bodyClose;
+      let expanded = "";
+      for (const c of calls) {
+        let b = src.slice(bodyOpen + 1, bodyClose);
+        for (let p = 0; p < params.length; p++) b = replaceParamWord(b, params[p], c.args[p].trim());
+        expanded += "\n" + b + "\n";
+      }
+      const spans = [...calls.map((c) => ({ a: c.start, b: c.aClose + 1, text: "" })), { a: defStart, b: semi + 1, text: expanded }];
+      spans.sort((x, y) => y.a - x.a);
+      for (const s of spans) src = src.slice(0, s.a) + s.text + src.slice(s.b);
+      acted = true;
+      break;
+    }
+    if (!acted) break;
+  }
+  return src;
+}
+
+/* parse an authored array literal (numbers, strings, nested arrays, object
+ * literals whose values are literals or known consts) — null if any element
+ * escapes the model */
+function parseArrayLit(text, consts) {
+  const t = text.trim();
+  if (!t.startsWith("[") || !t.endsWith("]")) return null;
+  const inner = t.slice(1, -1);
+  if (!inner.trim()) return [];
+  return splitTop(inner).map((e) => {
+    const v = e.trim();
+    if (/^-?\d+(\.\d+)?$/.test(v)) return { num: Number(v) };
+    const sq = v.match(/^"([^"]*)"$/);
+    if (sq) return { str: sq[1] };
+    if (v.startsWith("[")) {
+      const close = matchDelim(v, 0, "[", "]");
+      if (close !== v.length - 1) return null;
+      const sub = parseArrayLit(v.slice(0, close + 1), consts);
+      return sub ? { arr: sub } : null;
+    }
+    if (v.startsWith("{")) {
+      const close = matchDelim(v, 0, "{", "}");
+      if (close !== v.length - 1) return null;
+      const obj = {};
+      for (const pair of splitTop(v.slice(1, close))) {
+        const ci = pair.indexOf(":");
+        if (ci === -1) return null;
+        const key = pair.slice(0, ci).trim();
+        const val = pair.slice(ci + 1).trim();
+        if (/^-?\d+(\.\d+)?$/.test(val)) obj[key] = { num: Number(val) };
+        else {
+          const sv = val.match(/^"([^"]*)"$/);
+          if (sv) obj[key] = { str: sv[1] };
+          else if (consts.str.has(val)) obj[key] = { str: consts.str.get(val) };
+          else if (consts.num.has(val)) obj[key] = { num: consts.num.get(val) };
+          else return null;
+        }
+      }
+      return { obj };
+    }
+    if (consts.num.has(v)) return { num: consts.num.get(v) };
+    if (consts.str.has(v)) return { str: consts.str.get(v) };
+    return null;
+  });
+}
+
+function collectArrayDecls(src) {
+  const out = new Map();
+  const re = /(?:^|\n)[ \t]*const (\w+) = \[/g;
+  let m;
+  while ((m = re.exec(src)) !== null) {
+    const open = re.lastIndex - 1;
+    const close = matchDelim(src, open, "[", "]");
+    if (close === -1 || src[close + 1] !== ";") continue;
+    out.set(m[1], src.slice(open, close + 1));
+  }
+  return out;
+}
+
+/* bind one element: numbers/strings/objects bind via replaceParamWord (the
+ * context-aware replacer — attr names, decl names and string literals stay);
+ * arrays feed destructured params; `i` gets the index. A bare object param
+ * (whole-object usage) refuses — honest. */
+function bindElement(body, params, elem, idx) {
+  const reps = [];
+  for (let p = 0; p < params.length; p++) {
+    const name = params[p];
+    const destructure = name.match(/^\[([^\]]+)\]$/);
+    if (destructure) {
+      const fields = destructure[1].split(",").map((s) => s.trim());
+      const arr = elem?.arr;
+      if (!arr || arr.length < fields.length) return null;
+      for (let f = 0; f < fields.length; f++) {
+        const cell = arr[f];
+        const lit = cell?.num != null ? String(cell.num) : cell?.str != null ? JSON.stringify(cell.str) : null;
+        if (lit == null) return null;
+        reps.push([fields[f], lit]);
+      }
+      continue;
+    }
+    if (name === "i" || name === "idx") { reps.push([name, String(idx)]); continue; }
+    if (elem?.num != null) { reps.push([name, String(elem.num)]); continue; }
+    if (elem?.str != null) { reps.push([name, JSON.stringify(elem.str)]); continue; }
+    if (elem?.obj != null) {
+      for (const [k, v] of Object.entries(elem.obj)) {
+        const lit = v.num != null ? String(v.num) : JSON.stringify(v.str);
+        reps.push([`${name}.${k}`, lit]);
+      }
+      const stripped = body.replace(new RegExp(`\\b${name}\\.\\w+`, "g"), "");
+      if (new RegExp(`\\b${name}\\b(?!\\.)`).test(stripped)) return null; /* bare object usage — refuse */
+      continue;
+    }
+    return null;
+  }
+  let out = body;
+  for (const [name2, lit] of reps) out = replaceParamWord(out, name2, lit);
+  return out;
+}
+
+/* bake a map element's OWN const decls into its text (each expanded element
+ * re-declares `const y = 76 + i * 76;` with a DIFFERENT value — a step-level
+ * consts map would mis-model 5 of the 6 rows). replaceParamWord's guards
+ * keep the decl LHS, attr names and strings intact; the uses become the
+ * baked number and makeAttrNum evaluates the remaining arithmetic. */
+function resolveLocalConsts(src) {
+  for (let pass = 0; pass < 6; pass++) {
+    let changed = false;
+    for (const m of [...src.matchAll(/(?:^|\n)([ \t]*)const (\w+) = ([^;\n]+);/g)]) {
+      const v = evalArith(m[3].trim());
+      if (v == null) continue;
+      const next = replaceParamWord(src, m[2], String(v));
+      if (next !== src) { src = next; changed = true; }
+    }
+    if (!changed) break;
+  }
+  return src;
+}
+
+/* expand .map() over authored const arrays or inline array literals —
+ * each element binds the callback params textually; the joined expansions
+ * replace the call. Receivers that are not fully literal keep their skips. */
+function expandMaps(src, consts) {
+  for (let pass = 0; pass < 8; pass++) {
+    let acted = false;
+    const mapRe = /\.\s*map\s*\(/g;
+    let m;
+    while ((m = mapRe.exec(src)) !== null) {
+      const aOpen = mapRe.lastIndex - 1;
+      const aClose = matchDelim(src, aOpen, "(", ")");
+      if (aClose === -1) continue;
+      const sig = src.slice(aOpen + 1, aClose);
+      const pm = sig.match(/^\s*\(([^)]*)\)\s*(?::\s*[^=>]+)?=>\s*([\s\S]*)$/);
+      if (!pm) continue;
+      const params = splitTop(pm[1]).map((p) => p.trim()).filter(Boolean);
+      if (!params.length) continue;
+      const cb = pm[2].trim();
+      let bodyText = null;
+      if (cb.startsWith("(")) { const c2 = matchDelim(cb, 0, "(", ")"); if (c2 === -1) continue; bodyText = cb.slice(1, c2); }
+      else if (cb.startsWith("{")) { const c2 = matchDelim(cb, 0, "{", "}"); if (c2 === -1) continue; bodyText = cb.slice(1, c2); }
+      else continue;
+      let j = m.index - 1;
+      while (j >= 0 && /\s/.test(src[j])) j--;
+      let elems = null, spliceStart = -1;
+      if (src[j] === "]") {
+        const open = matchDelimBack(src, j, "[", "]");
+        if (open === -1) continue;
+        elems = parseArrayLit(src.slice(open, j + 1), consts);
+        spliceStart = open;
+      } else {
+        let k = j;
+        while (k >= 0 && /[\w$]/.test(src[k])) k--;
+        const name = src.slice(k + 1, j + 1);
+        if (!/^[A-Za-z_$][\w$]*$/.test(name)) continue;
+        const decl = collectArrayDecls(src).get(name);
+        if (!decl) continue;
+        elems = parseArrayLit(decl, consts);
+        spliceStart = k + 1;
+      }
+      if (elems == null) continue;
+      let expanded = "";
+      for (let idx = 0; idx < elems.length; idx++) {
+        const b = bindElement(bodyText, params, elems[idx], idx);
+        if (b == null) { expanded = null; break; }
+        expanded += "\n" + resolveLocalConsts(b) + "\n";
+      }
+      if (expanded == null) continue;
+      src = src.slice(0, spliceStart) + "\n" + expanded.trim() + "\n" + src.slice(aClose + 1);
+      acted = true;
+      break;
+    }
+    if (!acted) break;
+  }
+  return src;
+}
+
+function evalOperand(s) {
+  const t = s.trim();
+  if (/^-?\d+(\.\d+)?$/.test(t)) return Number(t);
+  const q = t.match(/^"([^"]*)"$/);
+  return q ? q[1] : null;
+}
+
+/* fold literal ternaries: after map binding, `0 === 2 ? A : B` — evaluate
+ * and splice the live branch. Unresolvable conditions stay as written (the
+ * pre-unroll status quo, never an invented branch). */
+function foldTernaries(src) {
+  for (let pass = 0; pass < 8; pass++) {
+    let acted = false;
+    const re = /([\w.$]+|\d+)\s*===\s*("[^"]*"|[\w.$]+|\d+)\s*\?/g;
+    let m;
+    while ((m = re.exec(src)) !== null) {
+      const a = evalOperand(m[1]), b = evalOperand(m[2]);
+      if (a == null || b == null) continue;
+      const qAt = re.lastIndex - 1;
+      let d = 0, j = qAt + 1, colonA = -1;
+      for (; j < src.length; j++) {
+        const ch = src[j];
+        if (ch === '"' || ch === "'" || ch === "`") { const e = src.indexOf(ch, j + 1); if (e === -1) break; j = e; continue; }
+        if ("([{".includes(ch)) d++;
+        else if (")]}".includes(ch)) { if (d === 0) continue; d--; } /* a branch-A paren closes back to 0 — the colon follows it */
+        else if (ch === "?" && d === 0) break; /* nested ternary — leave unfolded */
+        else if (ch === ":" && d === 0) { colonA = j; break; }
+      }
+      if (colonA === -1) continue;
+      let d2 = 0, endB = -1;
+      for (let k = colonA + 1; k < src.length; k++) {
+        const ch = src[k];
+        if (ch === '"' || ch === "'" || ch === "`") { const e = src.indexOf(ch, k + 1); if (e === -1) break; k = e; continue; }
+        if ("([{".includes(ch)) d2++;
+        else if (")]}".includes(ch)) { if (d2 === 0) { endB = k; break; } d2--; }
+      }
+      if (endB === -1) continue;
+      const pick = (a === b ? src.slice(qAt + 1, colonA) : src.slice(colonA + 1, endB)).trim();
+      src = src.slice(0, m.index) + pick + src.slice(endB);
+      acted = true;
+      break;
+    }
+    if (!acted) break;
+  }
+  return src;
+}
+
+/* per-step consts: indented `const NAME = "str" | number | literal-arith;`
+ * — the L13 scenes author geometry consts INSIDE the step components
+ * (indented), which the column-0 file scan never saw (the unroll's root
+ * cause). File-level consts stay the base; step decls shadow them. */
+function collectStepConsts(src, base) {
+  const num = new Map(base.num), str = new Map(base.str);
+  for (const m of src.matchAll(/(?:^|\n)[ \t]*const (\w+) = ([^;\n]+);/g)) {
+    const name = m[1], v = m[2].trim();
+    if (str.has(name) || num.has(name)) continue;
+    const sq = v.match(/^"([^"]*)"$/);
+    if (sq) { str.set(name, sq[1]); continue; }
+    const n = evalArith(v);
+    if (n != null) num.set(name, n);
+  }
+  return { num, str };
+}
+
+function prepareStepSrc(body, sceneConsts) {
+  let src = inlineHelpers(body);
+  src = expandMaps(src, sceneConsts);
+  src = foldTernaries(src);
+  return { src, consts: collectStepConsts(src, sceneConsts) };
+}
+
 /* ---------- the extractor ---------- */
 function extractScene(slug, stepsSrc, labels) {
   const src = stripBlockComments(stepsSrc);
-  const consts = collectConsts(slug, stepsSrc);
+  const sceneConsts = collectConsts(slug, stepsSrc);
+  const strict = UNROLLED_SLUGS.has(slug);
   const stepRe = /^export function (\w+)\(/gm;
   const marks = [];
   let m;
@@ -638,11 +1065,17 @@ function extractScene(slug, stepsSrc, labels) {
     const targets = [];
     const rectBoxes = []; /* authored card/pill rects — containment parents (P0b) */
     const mrows = []; /* MRow flex rows — panel-row containment (P0b) */
-    const body = step.body;
+    let consts = sceneConsts;
+    let body = step.body;
+    if (strict) {
+      const prep = prepareStepSrc(step.body, sceneConsts);
+      body = prep.src;
+      consts = prep.consts;
+    }
 
     /* Lbl text sites (with children) */
     for (const mm of body.matchAll(/<Lbl\b([^>]*?)>([\s\S]*?)<\/Lbl>/g)) {
-      const el = parseAttrs(mm[1], labels, "en", consts);
+      const el = parseAttrs(mm[1], labels, "en", consts, strict);
       try {
         const ctxEn = {}, ctxAr = {};
         const en = resolveChild(mm[2], labels, "en", consts, ctxEn);
@@ -655,13 +1088,13 @@ function extractScene(slug, stepsSrc, labels) {
     }
     /* Chip: body box + its own label text (self-pair exempt) */
     for (const mm of body.matchAll(/<Chip\b([^>]*?)\/>/g)) {
-      const el = parseAttrs(mm[1], labels, "en", consts);
+      const el = parseAttrs(mm[1], labels, "en", consts, strict);
       if (el.x == null || el.y == null) { skipIt("chip-pos"); continue; }
       const boxes = {};
       const labelsByLoc = {};
       let sizeRef = null;
       for (const loc of ["en", "ar"]) {
-        const e2 = parseAttrs(mm[1], labels, loc, consts);
+        const e2 = parseAttrs(mm[1], labels, loc, consts, strict);
         if (e2.label == null || e2.size == null) { boxes[loc] = null; continue; }
         const w = e2.w ?? Math.max(46, textWidthUnits(e2.label, e2.size, 500) + 22);
         const h = e2.h ?? 30;
@@ -699,25 +1132,35 @@ function extractScene(slug, stepsSrc, labels) {
      * GLYPH-ON-CONTAINER law below (P0b round 2) */
     const glyphBoxes = []; /* icon-class glyph boxes: Check/Cross/timer dots */
     for (const mm of body.matchAll(/<(Check|Cross)\b([^>]*?)\/>/g)) {
-      const el = parseAttrs(mm[2], labels, "en", consts);
+      const el = parseAttrs(mm[2], labels, "en", consts, strict);
       if (el.x == null || el.y == null) { skipIt("icon-pos"); continue; }
       const r = 11 * ((el.size ?? 18) / 18) + 1.5;
       const box = { x1: el.x - r, x2: el.x + r, y1: el.y - r, y2: el.y + r };
       targets.push({ kind: mm[1], box, desc: `${mm[1]}@${el.x},${el.y}` });
       glyphBoxes.push({ box, desc: `${mm[1]}@${el.x},${el.y}` });
     }
-    /* timer/progress dots (motion.circle et al) — the packets s5 class */
+    /* timer/progress dots (motion.circle et al) — the packets s5 class.
+     * P0b-unroll classification: a STROKED ring (fill="none", not the
+     * animated timer-arc class) is authored CONTENT (the tcp-udp datagram
+     * puffs), not chrome — it joins the OVERLAP TARGETS (text must clear
+     * it) and stays out of the glyph law, exactly like Device/zone
+     * placements. The packets timer arc (motion.circle) and every filled
+     * dot keep the glyph classification (the packets selftest pins it). */
     for (const mm of body.matchAll(/<(?:motion\.)?circle\b([^>]*?)\/>/g)) {
-      const numA = makeAttrNum(consts);
+      const numA = makeAttrNum(consts, strict);
       const cx = numA(mm[1], "cx"), cy = numA(mm[1], "cy"), rRaw = numA(mm[1], "r");
       if (cx == null || cy == null || rRaw == null) { skipIt("circle-pos"); continue; }
       const rr = rRaw + 1.5;
       const box = { x1: cx - rr, x2: cx + rr, y1: cy - rr, y2: cy + rr };
-      glyphBoxes.push({ box, desc: `Dot@${cx},${cy}` });
+      if (!mm[0].startsWith("<motion.") && /\bfill=\{?["']?none["']?\}?/.test(mm[1])) {
+        targets.push({ kind: "Ring", box, desc: `Ring@${cx},${cy}` });
+      } else {
+        glyphBoxes.push({ box, desc: `Dot@${cx},${cy}` });
+      }
     }
     /* Device glyphs */
     for (const mm of body.matchAll(/<Device\b([^>]*?)\/>/g)) {
-      const el = parseAttrs(mm[1], labels, "en", consts);
+      const el = parseAttrs(mm[1], labels, "en", consts, strict);
       if (el.x == null || el.y == null || !el.kind || !DEVICE_EXTENTS[el.kind]) { skipIt("device"); continue; }
       const ext = DEVICE_EXTENTS[el.kind];
       const sc = el.scale ?? 1;
@@ -731,7 +1174,7 @@ function extractScene(slug, stepsSrc, labels) {
     for (const [name, model] of Object.entries(locals)) {
       const re = model.corner ? new RegExp(`<${name}\\b([^>]*?)/>`, "g") : new RegExp(`<${name}\\b([^>]*?)\\/>`, "g");
       for (const mm of body.matchAll(re)) {
-        const el = parseAttrs(mm[1], labels, "en", consts);
+        const el = parseAttrs(mm[1], labels, "en", consts, strict);
         if (el.x == null || el.y == null) { skipIt("glyph-pos"); continue; }
         let box;
         if (model.corner) {
@@ -748,10 +1191,10 @@ function extractScene(slug, stepsSrc, labels) {
     * Size floor keeps out packet squares and band slats; the full-stage
     * sheet (if any scene inlines one) is not a parent. */
     for (const mm of body.matchAll(/<rect\b([^>]*?)\/>/g)) {
-      const el = parseAttrs(mm[1], labels, "en", consts);
-      const wEl = makeAttrNum(consts)(mm[1], "width");
-      const hEl = makeAttrNum(consts)(mm[1], "height");
-      const rxEl = makeAttrNum(consts)(mm[1], "rx");
+      const el = parseAttrs(mm[1], labels, "en", consts, strict);
+      const wEl = makeAttrNum(consts, strict)(mm[1], "width");
+      const hEl = makeAttrNum(consts, strict)(mm[1], "height");
+      const rxEl = makeAttrNum(consts, strict)(mm[1], "rx");
       if (el.x == null || el.y == null || wEl == null || hEl == null) { skipIt("rect-pos"); continue; }
       if (rxEl == null) continue; /* square-corner rects are fills, not card/pill chrome */
       if (wEl < 60 || hEl < 24) continue; /* packets, slats, swatches */
@@ -764,9 +1207,9 @@ function extractScene(slug, stepsSrc, labels) {
     /* raw <text> sites (the banner style) — same text model as Lbl */
     for (const mm of body.matchAll(/<text\b([^>]*?)>([\s\S]*?)<\/text>/g)) {
       if (mm[2].includes("<")) { skipIt("text-tspan"); continue; } /* tspan trees: not modelable source-honestly */
-      const el = parseAttrs(mm[1], labels, "en", consts);
-      el.size = makeAttrNum(consts)(mm[1], "fontSize");
-      el.weight = makeAttrNum(consts)(mm[1], "fontWeight");
+      const el = parseAttrs(mm[1], labels, "en", consts, strict);
+      el.size = makeAttrNum(consts, strict)(mm[1], "fontSize");
+      el.weight = makeAttrNum(consts, strict)(mm[1], "fontWeight");
       const anchor = attrRaw(mm[1], "textAnchor");
       if (anchor) el.anchor = anchor.replace(/["{}]/g, "");
       else el.anchor = "start"; /* raw SVG <text> defaults to start, unlike Lbl's middle */
@@ -1207,6 +1650,30 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
   const pGlyph = (container) => pkStaleRep.contain.find((f) => f.kind === "glyph" && f.step === "MStepLoss" && f.locale === "en" && f.text === "Dot@515,472" && f.container === container);
   ok(`selftest (red-before): the glyph law sees the timer dot sitting ON the «مهلة… لا حزمة #3» card (on the fixture)`, pGlyph("rect@480,420 470×76") != null);
   ok(`selftest (green-after): the LIVE packets s5 holds none of the three rejected firings — w2's fix holds`, !reports.find((r) => r.slug === "packets").contain.some((f) => f.step === "MStepLoss" && ((f.kind === "rects" && (f.container === "rect@480,420 470×76" || f.container === "Chip@340,508")) || (f.kind === "glyph" && f.text === "Dot@515,472"))));
+}
+
+/* ---------- selftest: the P0b-unroll proof (ORDERS 2026-10-30 02:50) ---------- */
+/* The unroll teaches the extractor the tcp-udp scene's OWN authored forms:
+ * indented step consts (cx/sx/rows/cases), the card() helper called with
+ * literal args, the rows/cases const-array maps, literal ternaries and
+ * literal arithmetic. Red-before: a fixture pushes the s4 lost-row label
+ * ONTO the Cross (x 530→470) — a firing the pre-unroll gate could not
+ * produce (y={y} skipped the whole site, and the old partial-match model
+ * never read helper-expanded positions at all). Green-after: the LIVE
+ * scene holds ZERO un-allow-listed firings and every previously-skipped
+ * site resolved (skipped 23 → 0 — the ratchet pin drops by exactly 23). */
+{
+  const tcp = reports.find((r) => r.slug === "tcp-udp");
+  ok(`selftest (unroll): every tcp-udp dynamic site resolved — skipped 23 → ${tcp.skipped}`, tcp.skipped === 0);
+  ok(`selftest (unroll): the extractor now sees the helper-expanded card titles, the mapped datagram labels and the use-case rows (texts ${tcp.texts}, targets ${tcp.targets})`, tcp.texts >= 18 && tcp.targets >= 16);
+  const tcpSrc = fs.readFileSync(path.join(NET, "tcp-udp-scene-mobile-steps.tsx"), "utf8");
+  const stale = tcpSrc.replace('<Lbl x={530} y={y} size={40} fill={DANGER} anchor="start">', '<Lbl x={470} y={y} size={40} fill={DANGER} anchor="start">');
+  ok(`selftest (fixture): the stale-geometry patch applied (lost-row label 530 → 470, onto the Cross)`, stale !== tcpSrc && stale.includes('<Lbl x={470} y={y} size={40} fill={DANGER} anchor="start">'));
+  const tcpLabelsMod = await import(path.join(NET, "tcp-udp-labels.ts"));
+  const staleRep = extractScene("tcp-udp", stale, tcpLabelsMod.TCP_UDP_SCENE_LABELS);
+  const hit = staleRep.findings.find((f) => f.step === "MStepSpeed" && f.locale === "en" && f.text === "L:lostNoRetry" && f.target === "Cross@492,354");
+  ok(`selftest (red-before): the unrolled gate fires on the fixture (the lost label pushed onto the Cross — a class invisible before the unroll)`, hit != null);
+  ok(`selftest (green-after): the live tcp-udp holds ZERO un-allow-listed firings — the authored geometry is clean under the six laws`, live.find((f) => f.scene === "tcp-udp") == null && liveContain.find((f) => f.scene === "tcp-udp") == null);
 }
 
 console.log(`scene-overlap: ${reports.length} scenes · ${totalTexts} texts × ${totalTargets} boxes checked (AR+EN) · ${live.length} un-allow-listed overlap(s) · ${totalContained} containment + ${totalPills} pill contracts + ${totalMrows} panel rows · ${reports.reduce((a, r) => a + r.rectsChecked, 0)} container pairs + ${reports.reduce((a, r) => a + r.glyphsChecked, 0)} glyph checks (${liveContain.length} un-allow-listed) · ${totalSkipped} dynamic sites skipped (ratchet ${SKIPPED_RATCHET})`);

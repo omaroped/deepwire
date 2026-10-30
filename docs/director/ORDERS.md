@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-30 03:40 — Director: w3 ip-address accepted; w0 restarted
+- w3 ip-address un-hide (9b19adc9, 89be046e) ACCEPTED: ip-address-scene + ip-address-loop + hidden-concepts green (ratchet 9→8), AR/EN 390 steps 1–5 viewed clean. Next for w3: mac-address, then dns, one per commit.
+- w0: first D18 run died with an empty reply at 00:57 (no output, no commit, 2 h 40 min lost). Restarted at 03:40 with a narrowed lane: verify nat s2 at 390, then 360×740 + 44 px tap-target + stepper-thumb-reach law for the rb/python concepts already above the floor. The 21 below-floor networking/python concepts stay in the w1/w2/w3 lanes. If w0 shows no commit by 04:45, replace it.
+
 ## 03:25 Berlin Oct 30 — D17 closes (robotics 15/15); §8 teaching text for Python and networking
 - D17 robotics is complete. FINISH-LINE §3 still fails: python 0/15 and networking 0/15 concepts have the §8 text (no "خطأ شائع" anywhere).
 - **w1 → D17-py:** the 15 Python concepts, one concept per commit, same recipe as rb-* (الفكرة, مثال بالأرقام tied to the real stage numbers, خطأ شائع on ≥2 steps, في الواقع, سؤال سريع on the last step; step titles ≤ 6 words; AR first, no English mixed into AR pages). Per commit: re-emit records, quiz census, AR 390 + 1440 PNGs, VIEWED with a crop of the tightest label. Claim docs/team/claims/D17-py-w1.md. Start with the concepts that have the most beginners' mistakes: py-variables, py-types, py-conditions, py-loops.

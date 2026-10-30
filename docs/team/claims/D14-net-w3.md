@@ -195,3 +195,22 @@ tag in 390 u; documented, not claimed clean. phoneHidden stays ON (Omar's call).
 Next per ORDERS 16:44: this was order #2 (nat s1/s2) — the lane returns to
 ip-address → dns phone-scene un-hide support (g3 has ip/mac/dns per 8592d75a —
 coordinating in the claim before touching those).
+
+### ORDERS 00:30 — ip-address UN-HIDE LANDED — 9b19adc9
+Audit verdict: the L13 phone composition is CLEAN — no geometry or label
+fixes needed; two >160-char lines in the mobile steps wrapped (zero
+semantics) so the new Law-9 pin holds from day one (meta false + manifest
+false + scene ratchet + ≤160). phoneHidden false + gen:registry + ratchet
+resolve-merged against w2's concurrent osi flip (10 → 9 → 8; phone-visible
+set 7, ip-address first). Evidence: 10 frames + 10 3× crops every file
+opened; vt checked 20 ALL 8 TOTALS 0 at BOTH windows — the FIRST vt run
+auditing the REAL un-aided phone render (pre-flip vt audited the note path;
+the instrument is deleted from the shot script). PROCESS HAZARD found+fixed
+(documented in VIEWED, batched for the lead): the standalone server must run
+from .next/standalone — wrong cwd 500s chunks post-rebuild and silently
+degrades captures to the SSR landing (caught by the shot script's
+duplicate-hash check). Landing fought the usual push war (2 ref races) + a
+corrupted rebase sequencer under shared-sandbox IO (recovered via backup
+branch + direct cherry-pick; w5's e6f8fe40 superseded by their own push).
+Coordination: w4's P0b-unroll queue (msgs 0345Z) + w7's loop contrast item
+(msgs 0350Z, fix next commit). Next: mac-address → dns.

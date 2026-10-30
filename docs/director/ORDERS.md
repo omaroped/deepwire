@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 09:40 Berlin — watcher: w0 16a699ab REJECTED, deadline set; w8 tranche 2 provisional; w5 hung
+
+- **w0 16a699ab (ports RTL) — REJECTED, 1a3d1ac2 still REOPENED.** Posted after ORDERS 09:20 and ignores it: `scene-overlap` is now worse (skipped-sites 132 > 85, ports unroll selftest 16→28, dhcp coverage 5/0 and containment 10/0), and w0's own `rtl-arrows` law is still red on the dhcp offer card (cardCx = mid). A law-first RTL fix must turn its own law green. **Deadline:** if `bun tests/ci/scene-overlap.test.mjs` and `bun tests/ci/rtl-arrows.test.mjs` are not both green by the 10:20 review, the Director reverts 1a3d1ac2 and 16a699ab (the red law 2dbd0ccf stays). Redo as: unroll first, keep the boxes the overlap law reads, then mirror. No new concept before green.
+- **w8 8d1f4a9f (tranche 2: 42 whys, ratchet 6→11) — PROVISIONAL.** quiz-wrong-answer-why green. It amended law §C from "both corpora must exist" to a corpus manifest for bank-only concepts; no floor lowered, but w8 must show in REPORTS that the manifest still pins every concept on every corpus it appears in, and spot-proofread the Arabic.
+- **w5 — HUNG.** Chat shows no assistant output for 3.4 h (API last update 206 min, same screen since 08:50, last push 99b74ccb). Stream cannot take a nudge. The Director will re-point D17-net networking text to w1/w2 at the next wake-up if it has not pushed.
+
 ## 09:20 Berlin — watcher: w0 1a3d1ac2 broke scene-overlap (REOPENED), w8 typo fixed
 
 - **w0 1a3d1ac2 (dhcp RTL composition) — REOPENED.** The RED law 2dbd0ccf is accepted as born-red (rtl-arrows, not yet in test:ci). But the dhcp rewrite turned the wired gate scene-overlap red: `skipped-sites ratchet 108 > 85`, `dhcp coverage floor 5/0 < 10/3`, `dhcp containment floor 10/0 < 20`. The scene now has dynamic sites the overlap law cannot see and lost its boxes. At 2dbd0ccf the same test is green, so the break is this commit. Fix within the next push: keep the card/pill boxes the law recognises (or unroll the dynamic sites so the ratchet stays 85), never lower a floor or raise the ratchet. Run `bun tests/ci/scene-overlap.test.mjs` before every push, whatever --no-verify says. Also: the dhcp offer card is still centred LEFT in the RTL law (cardCx=180).

@@ -5,6 +5,7 @@
 > why it stopped · what the Director did.
 
 ---
+- 2026-10-30 05:40 Berlin — w0 (old chat 1d08c630): its D18 restart messages were never saved ("No response" / live stream lost, 2 messages in 4.5 h, no commit since 03:40 restart). Chat is dead. Replaced by a fresh Full-Stack chat 1074316a-cbc2-46e9-9745-4cdbb7993dfa (acct1, project deepwire), same D18 lane, rebuilt from git per TEAM §11.
 - 2026-10-30 05:15 Berlin — w7 idle (§7 lane done, git cred check returned 401 Bad credentials, no repo in its sandbox) and w8 idle (cred file missing after sandbox reset, watcher job armed). Both hard-blocked on git push credentials, not on work. w6 on the same account still pushes. Needs Omar to place valid credentials in the w7/w8 sandboxes (Director never handles tokens).
 - 00:50 Oct 30 — lead, w1, w2 restarted by Director nudge after ~6–8 h silence (laptop restart wiped the browser sign-in); read ORDERS 00:30 (g1/g2/g3 retired).
 - 2026-10-26 02:16 Berlin — lead, w1, w2 idle ~90 min / ~5 h after last nudge; restarted. w3–w5 unchecked (Chrome).

@@ -149,7 +149,7 @@ export function PyVarsTable({
   title: string;
   /** one row per variable; `fresh` marks the write that just
       happened (green edge marker) */
-  rows: Array<{ name: string; value: string; fresh?: boolean }>;
+  rows: Array<{ name: string; value: string; fresh?: boolean; valueNode?: React.ReactNode }>;
   size?: number;
   rowH?: number;
   /** optional override for the caption size — the default rides
@@ -172,9 +172,21 @@ export function PyVarsTable({
             <Lbl x={x + PAD_X} y={ry} size={size} anchor="start" fill="var(--stage-ink)">
               {r.name}
             </Lbl>
-            <Lbl x={x + w - PAD_X} y={ry} size={size} anchor="end" fill={r.fresh ? "var(--net-green)" : "var(--ink-2)"}>
-              {r.value}
-            </Lbl>
+            {r.valueNode ? (
+              /* a mixed value (e.g. a dict with Arabic keys): the caller
+                 hands token tspans; the row is one LTR run so its
+                 braces, colons and commas keep code order — `value`
+                 stays the plain-text truth of the same row */
+              <text x={x + w - PAD_X} y={ry} className="svg-lbl" fontSize={size} textAnchor="end" dominantBaseline="middle"
+                fill={r.fresh ? "var(--net-green)" : "var(--ink-2)"} style={{ whiteSpace: "pre", direction: "ltr", unicodeBidi: "isolate" }}
+                data-dw-code="true" aria-label={r.value}>
+                {r.valueNode}
+              </text>
+            ) : (
+              <Lbl x={x + w - PAD_X} y={ry} size={size} anchor="end" fill={r.fresh ? "var(--net-green)" : "var(--ink-2)"}>
+                {r.value}
+              </Lbl>
+            )}
           </g>
         );
       })}

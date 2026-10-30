@@ -9,7 +9,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Lbl, Chip, Aura } from "../shared";
 import { ACC, CYAN, AMBER, VIOLET, Drawer, Fade } from "./py-dicts-kit";
-import { PyCodePanel } from "./py-code-panel";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import type { PyDictsLabels } from "./py-dicts-labels";
 
@@ -55,6 +55,12 @@ export function StepComprehension({ labels: L }: { labels: PyDictsLabels }) {
           <Drawer x={390} y={COMP_Y[i]} w={280} k={k} v={["1", "4", "9"][i]} platePop={1.2 + i * 0.25} />
         </motion.g>
       ))}
+      {/* D15 §8: squares binds once the expression finishes
+          (python3: {n: n**2 for n in (1, 2, 3)} → {1: 1, 2: 4, 3: 9}) */}
+      <Fade delay={2.3} y={8}>
+        <PyVarsTable x={700} y={230} w={220} title={L.varsTitle}
+          rows={[{ name: "squares", value: "\u2066{1: 1, 2: 4, 3: 9}\u2069", fresh: true }]} />
+      </Fade>
       <Fade delay={2.55} y={8}>
         <Chip x={480} y={470} label={L.comprehension} color={ACC} fontSize={12} h={27} />
       </Fade>

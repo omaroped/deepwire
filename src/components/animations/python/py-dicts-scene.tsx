@@ -125,12 +125,19 @@ function StepJump({ labels: L }: { labels: PyDictsLabels }) {
       </Lbl>
       <Fade delay={0.25} y={-8}>
         {/* the D15 shared panel — the hash-lookup row runs */}
-        <PyCodePanel x={360} y={154} w={240} active={0} lines={[
+        <PyCodePanel x={360} y={154} w={270} active={0} lines={[
           <text key="hash-row" className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>city</tspan>
+            <tspan fill="var(--ink-2)"> = </tspan>
             <tspan fill={VIOLET}>user</tspan>
             <CodeTspan text={PY_DICTS_SCENE_X4} fill={CYAN} />
           </text>,
         ]} />
+      </Fade>
+      {/* D15 §8: the lookup binds city (python3: user["المدينة"] → "الرياض") */}
+      <Fade delay={2.0} y={8}>
+        <PyVarsTable x={90} y={380} w={260} title={L.varsTitle}
+          rows={[{ name: "city", value: `\u2066${PY_DICTS_SCENE_T5[1].v}\u2069`, fresh: true }]} />
       </Fade>
       <Fade delay={0.9}>
         <Lbl x={300} y={170} size={12} fill={GREEN}>{L.hashJump}</Lbl>
@@ -203,8 +210,10 @@ function StepGet({ labels: L }: { labels: PyDictsLabels }) {
       </Lbl>
       <Fade delay={0.25} y={-8}>
         {/* the D15 shared panel — the .get default row runs */}
-        <PyCodePanel x={280} y={154} w={400} active={0} lines={[
+        <PyCodePanel x={260} y={154} w={440} active={0} lines={[
           <text key="get-row" className="svg-lbl" fontSize={13} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>phone</tspan>
+            <tspan fill="var(--ink-2)"> = </tspan>
             <tspan fill={VIOLET}>user</tspan>
             <tspan fill={CYAN}>.get(</tspan>
             <CodeTspan text={PY_DICTS_SCENE_T7} fill={GREEN} />
@@ -261,6 +270,11 @@ function StepGet({ labels: L }: { labels: PyDictsLabels }) {
       <Fade delay={3.9}>
         <Chip x={480} y={472} label={L.noCrash} color={GREEN} fontSize={12} h={27} />
       </Fade>
+      {/* D15 §8: the fallback lands in phone (python3: user.get("الهاتف", "—") → "—") */}
+      <Fade delay={3.85} y={8}>
+        <PyVarsTable x={70} y={270} w={240} title={L.varsTitle}
+          rows={[{ name: "phone", value: `\u2066"—"\u2069`, fresh: true }]} />
+      </Fade>
       {qwEl}
     </motion.g>
   );
@@ -276,6 +290,7 @@ function StepOrder({ labels: L, stepT }: { labels: PyDictsLabels; stepT: number 
   const pairs = PY_DICTS_SCENE_T8;
   const keys = [PY_DICTS_SCENE_T9, PY_DICTS_SCENE_T10, PY_DICTS_SCENE_T11];
   const [widths, wEl] = useMeasuredWidths(keys, 12, 700, true);
+  const landed = pairs.filter((_, i) => u >= i * 0.25 + 0.16);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
@@ -348,6 +363,18 @@ function StepOrder({ labels: L, stepT }: { labels: PyDictsLabels; stepT: number 
         <g opacity={win(u, 0.86, 0.06)}>
           <Check x={858} y={210} size={15} color={GREEN} />
         </g>
+      </Fade>
+      {/* D15 §8: user grows pair by pair in insertion order (python3:
+          {"الاسم": "سارة", "المدينة": "الرياض", "العمر": 27}) */}
+      <Fade delay={0.55} y={10}>
+        <PyVarsTable x={500} y={380} w={400} size={12} titleSize={13} title={L.varsTitle} rows={landed.length ? [{
+          name: "user",
+          value: `{${landed.map((p, i) => `${keys[i]}: ${p.v}`).join(", ")}}`,
+          valueNode: <>{"{"}{landed.map((p, i) => (
+            <React.Fragment key={p.k}>{i ? ", " : ""}<CodeTspan text={keys[i]} />{": "}<CodeTspan text={p.v} /></React.Fragment>
+          ))}{"}"}</>,
+          fresh: u < 0.78,
+        }] : []} />
       </Fade>
       <g opacity={win(u, 0.9, 0.08)}>
         <Chip x={480} y={470} label={L.insertionOrder} color={AMBER} fontSize={11.5} h={27} />

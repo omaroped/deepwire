@@ -243,8 +243,13 @@ function MDecide({ labels: L }: { labels: RbVisionLabels }) {
           {i < 2 ? <line x1={195} y1={c.y + 24} x2={195} y2={c.y + 66} stroke="var(--ink-3)" strokeWidth={1.6} strokeDasharray="3 5" /> : null}
         </motion.g>
       ))}
-      <motion.g initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: [0.7, 1.1, 1] }}
-        transition={{ delay: 1.3, duration: 0.45, times: [0, 0.6, 1] }} style={{ transformOrigin: "195px 440px" }}>
+      {/* fade+lift entrance (the composition's own language): the old
+          scale [0.7,1.1,1] pop dipped the 16-u verdict label to
+          9.76 px rendered mid-flight (16 × 0.7 stage-scale 0.871) —
+          under the 12-px phone law while still visible. No nested
+          scale on text: every frame of this entrance now renders the
+          settled 13.9 px @390 / 12.7 px @360. */}
+      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, ...EASE }}>
         <Chip x={195} y={440} label={L.grabVerdict} color={GREEN} fontSize={16} h={28} w={220} />
         <Check x={314} y={440} size={16} color={GREEN} />
       </motion.g>

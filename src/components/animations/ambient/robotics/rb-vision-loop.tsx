@@ -13,7 +13,7 @@
 
 import React from "react";
 export { RB_VISION_LOOP_LABELS } from "./rb-vision-loop-texts";
-import { Amb, ALbl, Timed, AChip, PhaseDot, GlowNode, Ripple, pulseAnim } from "../shared";
+import { Amb, ALbl, Timed, AChip, PhaseDot, GlowNode, Ripple, pulseAnim, useLoopNarrow } from "../shared";
 import type { AmbientSceneProps } from "../../registry";
 import { RB_VISION_LOOP_TEXTS, RB_VISION_LOOP_LABELS } from "./rb-vision-loop-texts";
 
@@ -66,6 +66,15 @@ function FCross({ x, y, s, color, w }: { x: number; y: number; s: number; color:
 
 export function RbVisionLoop({ lang }: AmbientSceneProps) {
   const L = RB_VISION_LOOP_TEXTS[lang ?? "ar"];
+  /* D18 textsize: the 480-u stage renders ≈340 px @390 (scale 0.708)
+     and ≈310 px @360 (scale 0.646). The shell's 17-u floor lands the
+     captions at 12.0 px @390 — zero margin — and 10.98 px @360, UNDER
+     the 12-px phone law. Authoring 21 u here clears the floor for the
+     shell (max(21,17)) and renders ≈14.9 px @390 / ≈13.6 px @360;
+     desktop (narrow=false) keeps the authored 12/13 u unchanged. */
+  const narrow = useLoopNarrow();
+  const capSize = narrow ? 21 : 12;
+  const chipSize = narrow ? 21 : 13;
   /* the box lock-on flash */
   const snapFlash = pulseAnim(0.73, 0.02, 0.06, 0.25);
   return (
@@ -146,7 +155,7 @@ export function RbVisionLoop({ lang }: AmbientSceneProps) {
             <rect x={BOX.x} y={BOX.y} width={BOX.w} height={BOX.h} rx={4} fill={GREEN} />
           </g>
           <Timed start={0.75} end={0.94} dur={DUR}>
-            <AChip x={240} y={196} label={L.boxLabel} color={GREEN} />
+            <AChip x={240} y={196} label={L.boxLabel} color={GREEN} fontSize={chipSize} />
           </Timed>
           <Timed start={0.84} end={0.94} dur={DUR}>
             <g>
@@ -166,27 +175,27 @@ export function RbVisionLoop({ lang }: AmbientSceneProps) {
 
       {/* one caption slot, five windows */}
       <Timed start={0.04} end={0.16} dur={DUR}>
-        <ALbl x={240} y={248} size={12} fill="var(--ink-2)">
+        <ALbl x={240} y={248} size={capSize} fill="var(--ink-2)">
           {L.capEnter}
         </ALbl>
       </Timed>
       <Timed start={0.2} end={0.34} dur={DUR}>
-        <ALbl x={240} y={248} size={12} fill={VIOLET}>
+        <ALbl x={240} y={248} size={capSize} fill={VIOLET}>
           {L.capPixels}
         </ALbl>
       </Timed>
       <Timed start={0.38} end={0.52} dur={DUR}>
-        <ALbl x={240} y={248} size={12} fill={VIOLET}>
+        <ALbl x={240} y={248} size={capSize} fill={VIOLET}>
           {L.capEdges}
         </ALbl>
       </Timed>
       <Timed start={0.56} end={0.7} dur={DUR}>
-        <ALbl x={240} y={248} size={12} fill={CYAN}>
+        <ALbl x={240} y={248} size={capSize} fill={CYAN}>
           {L.capFeatures}
         </ALbl>
       </Timed>
       <Timed start={0.75} end={0.93} dur={DUR}>
-        <ALbl x={240} y={248} size={12} fill={GREEN}>
+        <ALbl x={240} y={248} size={capSize} fill={GREEN}>
           {L.capVerdict}
         </ALbl>
       </Timed>

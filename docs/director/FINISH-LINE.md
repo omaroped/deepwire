@@ -25,13 +25,13 @@ says it is done.
 
 ## 3. Teaching
 - [ ] Every step of all 45 concepts has the §8 text (what you see, why, the number to watch, a common mistake), Arabic first, with no English mixed into the Arabic pages (D17).
-- [ ] Every concept has a quiz whose wrong answers each explain why they are wrong.
+- [x] Every concept has a quiz whose wrong answers each explain why they are wrong.
 - [ ] A second-year engineering student can learn IK, localization and SLAM from the pages alone (DIRECTOR.md §11).
 
 ## 4. Finding things (search and navigation)
-- [ ] Search finds every concept by its Arabic name, its English name and common misspellings, and returns results while the user types on a phone.
+- [x] Search finds every concept by its Arabic name, its English name and common misspellings, and returns results while the user types on a phone.
 - [ ] From the home page, any concept takes at most 2 taps.
-- [ ] Deep links (`/ar/<course>/<concept>?step=N`) open on the right step, with no flash of the wrong content.
+- [x] Deep links (`/ar/<course>/<concept>?step=N`) open on the right step, with no flash of the wrong content.
 
 ## 5. The phone
 - [ ] 390×844 and 360×740, every concept: no horizontal scroll, rendered text ≥ 12 px, tap targets ≥ 44 px, and the stepper within thumb reach at the bottom of the screen (D18).
@@ -41,7 +41,7 @@ says it is done.
 
 ## 6. Speed
 - [ ] On a mid-range phone profile, home + 3 lessons: LCP < 2.5 s, CLS < 0.05, and no long task > 200 ms during a step change (D19).
-- [ ] The site works offline after the first visit (the `offline` page and the service worker).
+- [x] The site works offline after the first visit (the `offline` page and the service worker).
 
 ## 7. Everyone can use it
 - [x] Keyboard only: every control is reachable and its focus is visible.
@@ -65,7 +65,7 @@ says it is done.
 ## 8. The code underneath
 - [ ] `bun run gates:fast` is green on `main`. No test was weakened to get there (R7).
 - [ ] The rb-kit is the only robot drawing code. There are no copies inside concepts.
-- [ ] No Google products, fonts or APIs, no trackers, and no external CDNs (DIRECTOR.md §10).
+- [x] No Google products, fonts or APIs, no trackers, and no external CDNs (DIRECTOR.md §10).
 
 ## 9. The Director's own full run (before `v1.0.0`, and once early, at `v0.10.0`)
 The Director does not rely only on the tasks he was asked about. He runs the **whole** site himself:

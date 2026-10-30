@@ -28,8 +28,6 @@ const OWED = {
   "py-exceptions": "w5 (D15 py-exceptions lane)",
   /* steps found red by this law on its first run (30 Oct 2026), outside
      the D15 final batch — unassigned, for the lead to hand out */
-  "py-lists s4": "unassigned (StepSlice: panel, no vars table)",
-  "py-lists s5": "unassigned (StepComprehension: panel, no vars table)",
   "py-conditions s2": "unassigned (StepTwo: local CodeRow, no shared panel or table)",
   "py-types s4": "unassigned (StepStr: panel, no vars table)",
 };

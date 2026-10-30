@@ -281,6 +281,10 @@ function StepGrowShrink({ labels: L }: { labels: PyListsLabels }) {
 const sliceWindow = (u: number) => ({ x: 275 + clamp01(u / 0.45) * 96, w: 96 + clamp01((u - 0.45) / 0.25) * 96 });
 const cellSpan = (i: number) => ({ a: 280 + i * 96, b: 366 + i * 96 });
 
+/* Python's repr quotes str items with single quotes */
+const q = (v: string) => `'${v.slice(1, -1)}'`;
+const iso = (v: string) => `\u2066${v}\u2069`;
+
 function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: number }) {
   const u = clamp01(stepT);
   const win = sliceWindow(u);
@@ -342,18 +346,28 @@ function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: number 
       <Lbl x={643} y={210} size={12.5} weight={700} fill={GREEN} opacity={clamp01((u - 0.82) / 0.1)}>0</Lbl>
       <Lbl x={739} y={210} size={12.5} weight={700} fill={GREEN} opacity={clamp01((u - 0.9) / 0.1)}>1</Lbl>
 
-      {/* code + result — the D15 shared panel on the slice line */}
+      {/* code + result — the D15 shared panel on the slice line (a
+          slice READ binds a new list; fruits[1:3] = … would be a slice
+          assignment, so the line names its result) */}
       <Fade delay={0.4} y={14}>
-        <PyCodePanel x={280} y={396} w={400} active={0} lines={[
+        <PyCodePanel x={250} y={396} w={330} active={0} lines={[
           <text key="slice-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>part</tspan>
+            <tspan fill="var(--ink-2)"> = </tspan>
             <tspan fill={VIOLET}>fruits</tspan>
             <tspan fill={CYAN}>[1:3]</tspan>
-            <tspan fill="var(--ink-2)"> = [</tspan>
-            <tspan fill={GREEN}><CodeTspan text={PY_LISTS_SCENE_T9} />, <CodeTspan text={PY_LISTS_SCENE_T10} /></tspan>
-            <tspan fill="var(--ink-2)">]</tspan>
           </text>,
         ]} />
-        <Check x={720} y={410} size={18} color={GREEN} />
+        <Check x={610} y={410} size={18} color={GREEN} />
+      </Fade>
+      {/* §8 table (python3: part = fruits[1:3] → ['قهوة', 'هيل']; fruits keeps 4 items) */}
+      <Fade delay={0.4} y={14}>
+        <PyVarsTable x={640} y={388} w={250} size={12.5} titleSize={13} title={L.varsTitle} rows={[{
+          /* SVG text ignores CSS bidi isolation here, so the row carries
+             explicit LRI…PDI marks: one around the list, one per Arabic
+             item — code order stays LTR in both locales */
+          name: "part", value: `\u2066[${iso(q(PY_LISTS_SCENE_T9))}, ${iso(q(PY_LISTS_SCENE_T10))}]\u2069`, fresh: u >= 0.82,
+        }]} />
       </Fade>
 
       <Chip x={480} y={470} label={L.sliceSyntax} color={GREEN} fontSize={11.5} h={26} w={140} />

@@ -9,7 +9,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Lbl, Chip } from "../shared";
 import { ACC, CYAN, GREEN, AMBER, VIOLET, Cell, NumDot, Rotor, Pop, Fade } from "./py-lists-kit";
-import { PyCodePanel } from "./py-code-panel";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 import type { PyListsLabels } from "./py-lists-labels";
 
@@ -92,6 +92,13 @@ export function StepComprehension({ labels: L }: { labels: PyListsLabels }) {
           </Pop>
         </g>
       ))}
+
+      {/* §8 table (python3: [n**2 for n in (1, 2, 3)] → [1, 4, 9]);
+          squares binds once the last square lands on the shelf (3.0 s) */}
+      <Fade delay={3.0} y={8}>
+        <PyVarsTable x={640} y={376} w={220} size={12.5} titleSize={13} title={L.varsTitle}
+          rows={[{ name: "squares", value: "[1, 4, 9]", fresh: true }]} />
+      </Fade>
 
       <Fade delay={0.8}>
         <Chip x={480} y={430} label={L.comprehension} color={ACC} fontSize={11.5} h={27} w={170} />

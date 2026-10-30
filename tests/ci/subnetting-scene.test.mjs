@@ -117,6 +117,47 @@ ok("the broadcast-containment note rides the panel as prose", (STEPS.match(/MHin
   ok("the router label starts clear of the router glyph (label left > glyph right)", routerLblX > 508, `left ${routerLblX} vs glyph right 508`);
 }
 
+/* ---------- Law 8a (un-hide audit 2026-10-30): s1 zone containment ----------
+ * The s1 broadcast card is the composition's container; the /24 · 256 chip
+ * rides its top edge and the ripple origin dot its centre. RED on any
+ * regression of the gate's retired riders: the chip must sit FULLY inside
+ * the card (the old 840 u card let the chip's right edge poke 15 u past the
+ * card's stroke — the "Chip@790,166 vs rect@60,125 840×335" ALLOWED rider,
+ * retired 2026-10-30 by widening the card to 880 u), the dot stays a
+ * composition marker ≥ 40 u inside every card edge (the gate's remaining
+ * allow-listed glyph, re-measured this round), and the card itself may not
+ * over-widen into the stage margin.
+ */
+{
+  const card = STEPS.match(/rect x=\{(\d+)\} y=\{125\} width=\{(\d+)\} height=\{335\} rx=\{18\} fill="var\(--card\)"/);
+  const chip = STEPS.match(/Chip x=\{(\d+)\} y=\{(\d+)\} label="\/24 · 256"[^\n]*?h=\{(\d+)\} w=\{(\d+)\}/);
+  const dot = STEPS.match(/circle cx=\{(\d+)\} cy=\{(\d+)\} r=\{(\d+)\} fill=\{DANGER\} opacity=\{0\.9\}/);
+  if (card && chip && dot) {
+    const [, cardX, cardW] = card.map(Number);
+    const [chipX, chipY, chipH, chipW] = chip.slice(1).map(Number);
+    const [dotCx, dotCy, dotR] = dot.slice(1).map(Number);
+    const cardX1 = cardX, cardX2 = cardX + cardW, cardY1 = 125, cardY2 = 125 + 335;
+    const chipX1 = chipX - chipW / 2, chipX2 = chipX + chipW / 2, chipY1 = chipY - chipH / 2, chipY2 = chipY + chipH / 2;
+    ok(
+      "s1 the /24 · 256 chip sits fully inside the broadcast card (≥ 8 u per side)",
+      chipX1 - cardX1 >= 8 && cardX2 - chipX2 >= 8 && chipY1 - cardY1 >= 8 && cardY2 - chipY2 >= 8,
+      `chip ${chipX1}..${chipX2} vs card ${cardX1}..${cardX2}`,
+    );
+    ok(
+      "s1 the ripple origin dot stays ≥ 40 u inside the card edges (composition pin)",
+      dotCx - dotR - cardX1 >= 40 && cardX2 - (dotCx + dotR) >= 40 && dotCy - dotR - cardY1 >= 40 && cardY2 - (dotCy + dotR) >= 40,
+      `dot box ${dotCx - dotR}..${dotCx + dotR} × ${dotCy - dotR}..${dotCy + dotR}`,
+    );
+    ok(
+      "s1 the broadcast card keeps ≥ 16 u stage margin right (over-widening guard)",
+      960 - cardX2 >= 16,
+      `card right ${cardX2} vs stage 960`,
+    );
+  } else {
+    ok("s1 containment: card + chip + ripple dot all parsed from source", false, "a pattern went missing — the law cannot hold");
+  }
+}
+
 /* ---------- Law 9: deterministic + barrel complete + budget ---------- */
 ok("no Math.random anywhere in the mobile steps", (STEPS.match(/Math\.random\(/g) || []).length === 0);
 ok("the barrel re-exports every step the scene wires", ["MStepOne", "MStepBorrow", "MStepMath", "MStepReserved", "MStepMap"].every((s) => BARREL.includes(s)));

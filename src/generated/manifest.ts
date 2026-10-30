@@ -298,7 +298,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Subnetting",
     "tagline": "فن تجزئة الفضاء العنواني",
     "taglineEn": "The art of splitting address space",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "router-switch",

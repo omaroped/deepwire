@@ -47,8 +47,12 @@ export function MStepOne({ labels: L }: { labels: SubnettingLabels }) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        {/* the one broadcast domain */}
-        <rect x={60} y={125} width={840} height={335} rx={18} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} strokeDasharray="8 6" />
+        {/* the one broadcast domain — the card carries the /24 · 256 chip
+            fully inside its stroke (un-hide audit 2026-10-30: the chip's
+            right edge is 915 u, the old 840 u card ended at 900 u — a 15 u
+            poke that read as the pill crossing the zone border; 880 u puts
+            the edge at 940 with 25 u of clearance and 20 u of stage) */}
+        <rect x={60} y={125} width={880} height={335} rx={18} fill="var(--card)" stroke={DANGER} strokeWidth={1.8} strokeDasharray="8 6" />
         <Lbl x={90} y={166} size={38} anchor="start" fill={DANGER}>
           {L.broadcastDomain}
         </Lbl>

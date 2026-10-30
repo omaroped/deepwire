@@ -314,15 +314,9 @@ const ALLOWED = [
     owner: "w2", deleteWhen: "the legend changes (re-check then)",
   },
   {
-    scene: "subnetting", step: "MStepOne", locale: "en", kind: "rects",
-    text: "Chip@790,166", target: "rect@60,125 840×335",
-    why: "the «/24 · 256» chip rides the big card's right edge (chip x2=915 vs card x2=900 — 15u poke), scene ACCEPTED at review — listed so the pair law stays general; tighten if a re-shoot touches either",
-    owner: "w2", deleteWhen: "the chip or the card changes geometry (re-measure then)",
-  },
-  {
     scene: "subnetting", step: "MStepOne", locale: "en", kind: "glyph",
-    text: "Dot@480,296", target: "rect@60,125 840×335",
-    why: "the red borrowed-bits marker dot (r=10) inside the subnet map card — part of the map composition",
+    text: "Dot@480,296", target: "rect@60,125 880×335",
+    why: "the red borrowed-bits marker dot (r=10) inside the subnet map card — part of the map composition; re-measured 2026-10-30 (w2 un-hide: the card widened 840→880 to contain the /24 · 256 chip rider, deleted then — the dot box 470..490 × 286..306 stays ≥ 40 u inside every card edge)",
     owner: "w2", deleteWhen: "the map changes (re-check then)",
   },
   {

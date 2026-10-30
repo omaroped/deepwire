@@ -18,13 +18,18 @@ import { createHash } from "node:crypto";
 
 const BASE = process.env.DW_BASE ?? "http://localhost:3210";
 const ONLY = process.env.DW_ONLY ?? "";
-const OUT = resolve("docs/evidence/D/D14/net/subnetting");
+/* DW_VW/DW_VH + DW_OUT: the un-hide audit bar reads 390 AND 360 (firewall
+   precedent) — the 360 set is a read-only audit, pointed at /tmp via DW_OUT
+   so it is not committed; the committed evidence stays the 390 set. */
+const VW = Number(process.env.DW_VW ?? 390);
+const VH = Number(process.env.DW_VH ?? 844);
+const OUT = process.env.DW_OUT ? resolve(process.env.DW_OUT) : resolve("docs/evidence/D/D14/net/subnetting");
 mkdirSync(OUT, { recursive: true });
 
 /* the zoom-crop window per step, in stage coords of the 960×540
    viewBox — each one frames the frame's tightest label pair */
 const CROPS = {
-  1: { x: 60, y: 125, w: 840, h: 100, name: "zone-header" },
+  1: { x: 60, y: 125, w: 880, h: 100, name: "zone-header" },
   2: { x: 60, y: 280, w: 880, h: 180, name: "borrowed-chips" },
   3: { x: 140, y: 150, w: 680, h: 250, name: "math-panel" },
   4: { x: 70, y: 240, w: 820, h: 250, name: "reserved-cards" },
@@ -37,7 +42,7 @@ const failures = [];
 for (const lang of ["ar", "en"]) {
   for (let step = 1; step <= 5; step++) {
     if (ONLY && ONLY !== `${lang}-s${step}`) continue;
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const page = await browser.newPage({ viewport: { width: VW, height: VH } });
     await page.goto(`${BASE}/${lang}/networking/subnetting?step=${step}`, { waitUntil: "networkidle", timeout: 90000 });
     /* MEASUREMENT INSTRUMENT (documented) — see header. */
     await page.addStyleTag({
@@ -54,7 +59,7 @@ for (const lang of ["ar", "en"]) {
       return svgs.length > 0;
     });
     if (!stageOk) failures.push(`s${step} ${lang}: stage svg not visible`);
-    const f = resolve(OUT, `w2-subnet-m-${lang}-s${step}-390.png`);
+    const f = resolve(OUT, `w2-subnet-m-${lang}-s${step}-${VW}.png`);
     await page.screenshot({ path: f, fullPage: true });
     hashes.push(`${createHash("md5").update(await (await import("node:fs/promises")).readFile(f)).digest("hex")}  ${f.split("/").pop()}`);
     console.log(`shot ${lang} s${step}${stageOk ? "" : "  (STAGE MISSING)"}`);

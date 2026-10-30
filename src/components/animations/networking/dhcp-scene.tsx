@@ -32,16 +32,22 @@ const ACC = "var(--mod-networking)";
 
 export function DhcpScene({ step, stepT = 0, labels }: GuidedSceneProps<DhcpLabels>) {
   const L = labels;
+  /* D18-rtl (w0): the labels tree carries the lang key (the guided
+     boundary already narrowed DHCP_SCENE_LABELS[lang]) — the phone
+     composition mirrors its horizontal layout for AR. */
+  const lang: "ar" | "en" = L.lang;
   /* L13 phone composition below 640 px — same steps, same truths. */
   const narrow = useNarrowViewport(640);
   if (narrow) {
     return (
       <MDhcpStage labels={L}>
-        {step === 0 ? <MStepGuest labels={L} /> : null}
-        {step === 1 ? <MStepDiscover labels={L} /> : null}
-        {step === 2 ? <MStepOffer labels={L} /> : null}
-        {step === 3 ? <MStepRequest labels={L} /> : null}
-        {step === 4 ? <MStepLease stepT={stepT} labels={L} /> : null}
+        {/* D18-rtl: lang threads into the phone composition — AR mirrors
+            the horizontal layout (client on the RTL start side). */}
+        {step === 0 ? <MStepGuest labels={L} lang={lang} /> : null}
+        {step === 1 ? <MStepDiscover labels={L} lang={lang} /> : null}
+        {step === 2 ? <MStepOffer labels={L} lang={lang} /> : null}
+        {step === 3 ? <MStepRequest labels={L} lang={lang} /> : null}
+        {step === 4 ? <MStepLease stepT={stepT} labels={L} lang={lang} /> : null}
       </MDhcpStage>
     );
   }

@@ -3,6 +3,9 @@
    ============================================================ */
 
 export interface DhcpLabels {
+  /** D18-rtl (w0): the scene mirror key — the phone composition reads
+   *  this to run its horizontal layout right-to-left in AR. */
+  lang: "ar" | "en";
   title: string;
   guestHint: string;
   idCard: string;
@@ -37,6 +40,7 @@ export interface DhcpLabels {
 
 export const DHCP_SCENE_LABELS: Record<"ar" | "en", DhcpLabels> = {
   ar: {
+    lang: "ar",
     title: "التهيئة الآلية للعناوين DHCP",
     guestHint: "ضيف جديد بلا شيء: لا عنوان، ولا قناع، ولا يعرف مكان الخادم",
     idCard: "بطاقة الهوية",
@@ -69,6 +73,7 @@ export const DHCP_SCENE_LABELS: Record<"ar" | "en", DhcpLabels> = {
     poolChip: "مجموعة العناوين",
   },
   en: {
+    lang: "en",
     title: "Dynamic Host Configuration (DHCP)",
     guestHint: "a new guest with nothing: no address, no mask, no idea where the server is",
     idCard: "identity card",

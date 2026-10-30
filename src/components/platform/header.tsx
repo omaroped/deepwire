@@ -60,7 +60,9 @@ function LabsMenu({
   return (
     <div ref={rootRef} className="relative hidden sm:block">
       <button
-        aria-haspopup="menu"
+        /* w7 (A11Y lane): this is a disclosure popover, not an ARIA menu —
+           role=menu promises Arrow-key navigation the widget doesn't have.
+           Plain buttons in an expanded region are the truthful pattern. */
         aria-expanded={open}
         aria-label={menuTitle}
         onClick={() => setOpen((v) => !v)}
@@ -76,7 +78,6 @@ function LabsMenu({
       </button>
       {open ? (
         <div
-          role="menu"
           className="dw-pop-in absolute top-full z-50 mt-2 w-72 rounded-2xl border border-[var(--hairline)] bg-[var(--card)] p-1.5 shadow-xl end-0"
         >
           <p className="px-3 pb-1 pt-2 text-xs font-bold text-[var(--ink-3)]">{menuTitle}</p>
@@ -85,7 +86,6 @@ function LabsMenu({
             return (
               <button
                 key={lab.id}
-                role="menuitem"
                 onClick={() => {
                   setOpen(false);
                   onOpenLab(lab.id);

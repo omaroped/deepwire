@@ -29,7 +29,7 @@
    ============================================================ */
 
 import { useEffect } from "react";
-import { MotionConfig } from "framer-motion";
+import { MotionConfig, MotionGlobalConfig } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import { useSettingsStore } from "@/stores/platform";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
@@ -37,6 +37,19 @@ import { useCatalog } from "@/components/platform/catalog-provider";
 import { SUSPENDED_ATTR } from "@/lib/ambient-visibility";
 
 const PAUSE_SELECTOR = "input, textarea, select, [contenteditable], .monaco-editor";
+
+/* w7 (A11Y lane, FINISH-LINE §7): framer's MotionConfig only silences
+   transform and layout animations — OPACITY loops (the scenes' pulse and
+   glow keyframe loops) kept running under prefers-reduced-motion, so
+   "reduce" was not actually still frames. MotionGlobalConfig.skipAnimations
+   is framer's global kill switch: every animation — including opacity
+   loops — resolves instantly to its end state. The initial value is set at
+   MODULE scope (before any component mounts, so the first paint under a
+   reduce preference is already a still frame); the provider's effect below
+   keeps it in sync with the manual pause and live preference flips. */
+if (typeof window !== "undefined") {
+  MotionGlobalConfig.skipAnimations = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 function applySmilPause(on: boolean, root: ParentNode = document) {
   const svgs = root.querySelectorAll("svg");
@@ -56,6 +69,12 @@ export function PauseProvider({ children }: { children?: React.ReactNode }) {
      hold; both release through the same unpause path. */
   const reduced = usePrefersReducedMotion();
   const smilHold = paused || reduced;
+
+  /* keep framer's global skip switch in sync (see the module-scope note
+     above): manual pause and reduce both demand still frames */
+  useEffect(() => {
+    MotionGlobalConfig.skipAnimations = smilHold;
+  }, [smilHold]);
 
   /* <html data-paused> + SMIL clocks + future SVGs */
   useEffect(() => {

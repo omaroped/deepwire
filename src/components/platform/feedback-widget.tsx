@@ -164,11 +164,13 @@ export function FeedbackWidget({ context, hidden }: { context: FeedbackContext; 
                 })}
               </div>
 
-              {/* note */}
+              {/* note — named for screen readers (w7, FINISH-LINE §7):
+                  placeholder alone is not an accessible name */}
               <textarea
                 value={note}
                 onChange={(e) => setNote(e.target.value.slice(0, MAX_CHARS))}
                 placeholder={f.placeholder}
+                aria-label={f.placeholder}
                 rows={3}
                 className="mt-3 w-full resize-none rounded-xl border border-[var(--hairline)] bg-[var(--bg)] px-3.5 py-2.5 text-sm leading-relaxed text-[var(--ink)] outline-none placeholder:text-[var(--ink-3)] focus:border-[var(--accent)]"
               />
@@ -233,7 +235,7 @@ export function FeedbackWidget({ context, hidden }: { context: FeedbackContext; 
       >
         <MessageSquareHeart className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
         <span className="hidden sm:block">{f.open}</span>
-        <span className="rounded-full bg-[var(--accent)] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[var(--accent-on)]" dir="ltr">
+        <span className="rounded-full bg-[var(--cta-bg)] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[var(--accent-on)]" dir="ltr">
           {f.betaBadge}
         </span>
       </button>

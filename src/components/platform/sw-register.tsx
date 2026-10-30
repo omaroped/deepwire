@@ -27,8 +27,10 @@ function showUpdateToast(acceptLabel: string, onAccept?: () => void): void {
   el.setAttribute("role", "status");
   el.style.cssText = [
     "position:fixed", "bottom:16px", "inset-inline-start:16px", "z-index:70",
-    "background:var(--surface, #fff)", "color:var(--ink, #222)",
-    "border:1px solid var(--line, #ddd)", "border-radius:12px",
+    /* w7 (A11Y lane): --surface was never a defined token (the #fff fallback
+       held in dark mode too — 1.23:1); --card/--hairline are themed tokens. */
+    "background:var(--card, #fff)", "color:var(--ink, #222)",
+    "border:1px solid var(--hairline, #ddd)", "border-radius:12px",
     "padding:10px 14px", "font:inherit", "font-size:14px",
     "display:flex", "gap:10px", "align-items:center",
     "box-shadow:0 4px 16px rgba(0,0,0,.12)",
@@ -39,7 +41,7 @@ function showUpdateToast(acceptLabel: string, onAccept?: () => void): void {
   btn.textContent = "↻";
   /* Accessible name for the ↻ glyph (inventory #135, via the sw-register texts file like T1/T2) */
   btn.setAttribute("aria-label", SW_REGISTER_RELOAD);
-  btn.style.cssText = "cursor:pointer;font:inherit;border:none;background:var(--accent, #3E7CB1);color:#fff;border-radius:8px;padding:6px 10px;";
+  btn.style.cssText = "cursor:pointer;font:inherit;border:none;background:var(--cta-bg, #a8452e);color:#fff;border-radius:8px;padding:6px 10px;";
   btn.addEventListener("click", () => {
     onAccept?.();
     location.reload();

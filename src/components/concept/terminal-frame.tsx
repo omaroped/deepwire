@@ -257,7 +257,7 @@ export function PlayerBar({
           <button
             onClick={onToggle}
             aria-label={playing ? dict.common.pause : dict.common.play}
-            className="grid h-11 w-11 place-items-center rounded-full bg-[var(--accent)] text-[var(--accent-on)] shadow-sm transition-transform hover:scale-105 active:scale-95"
+            className="grid h-11 w-11 place-items-center rounded-full bg-[var(--cta-bg)] text-[var(--accent-on)] shadow-sm transition-transform hover:scale-105 active:scale-95"
           >
             {playing ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 ms-0.5 rtl:ms-0 rtl:me-0.5" />}
           </button>
@@ -366,7 +366,13 @@ export function LoopPanel({ desc, live }: { desc: string; live: string }) {
         </span>
         <span className="text-sm font-bold text-[var(--ink)]">{live}</span>
       </div>
-      <p className="mt-2 text-[15px] leading-[1.9] text-[var(--ink-2)]">{desc}</p>
+      {/* w7 (A11Y lane, FINISH-LINE §7): the loop's text description is a
+          live region — a screen reader announces what the ambient loop
+          depicts just like the guided narration panel does. The description
+          is per-concept (AmbientSceneEntry.desc) and stable while the loop
+          runs; the polite region also announces any swap to a different
+          loop description without a focus change. */}
+      <p aria-live="polite" className="mt-2 text-[15px] leading-[1.9] text-[var(--ink-2)]">{desc}</p>
     </div>
   );
 }

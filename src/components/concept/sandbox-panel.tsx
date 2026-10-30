@@ -213,7 +213,7 @@ export function SandboxPanel({
                           }}
                           className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-bold transition-all active:scale-[0.98] ${
                             primary
-                              ? "bg-[var(--accent)] text-[var(--accent-on)] shadow-sm hover:brightness-110"
+                              ? "bg-[var(--cta-bg)] text-[var(--accent-on)] shadow-sm hover:brightness-110"
                               : "border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] hover:text-[var(--ink)]"
                           }`}
                         >

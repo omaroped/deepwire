@@ -205,14 +205,42 @@ function StepTwo({ labels: L }: { labels: RbIkLabels }) {
       <Chip x={t.x} y={t.y - 42} label={L.target} color={AMBER} fontSize={12} h={26} />
       <Check x={t.x + 34} y={t.y - 22} size={15} color={GREEN} />
 
-      {/* the toggle: click a branch to make it the active solution */}
+        {/* the toggle: click a branch to make it the active solution.
+            w7 (A11Y lane): role=button alone is inert — keyboard users get
+            tabIndex + Enter/Space, exactly the marks.tsx BitCell pattern. */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
-        <g role="button" aria-label={L.elbowUp} style={{ cursor: "pointer" }} onClick={() => setBranch(1)}>
+        <g
+          role="button"
+          aria-label={L.elbowUp}
+          aria-pressed={branch === 1}
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setBranch(1);
+            }
+          }}
+          style={{ cursor: "pointer" }}
+          onClick={() => setBranch(1)}
+        >
           <rect x={686} y={188} width={250} height={64} rx={10} fill="var(--card)" stroke={branch === 1 ? VIOLET : "var(--hairline)"} strokeWidth={branch === 1 ? 2.2 : 1.4} />
           <Lbl x={706} y={215} size={12.5} weight={700} anchor="start" fill={VIOLET}>{L.elbowUp}</Lbl>
           <Lbl x={706} y={238} size={11} anchor="start" fill="var(--ink-3)">{`\u2066θ1 = ${num(deg(up.a1, L.lang), L.lang)} · θ2 = ${num(deg(up.rel2, L.lang), L.lang)}\u2069`}</Lbl>
         </g>
-        <g role="button" aria-label={L.elbowDown} style={{ cursor: "pointer" }} onClick={() => setBranch(-1)}>
+        <g
+          role="button"
+          aria-label={L.elbowDown}
+          aria-pressed={branch === -1}
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setBranch(-1);
+            }
+          }}
+          style={{ cursor: "pointer" }}
+          onClick={() => setBranch(-1)}
+        >
           <rect x={686} y={266} width={250} height={64} rx={10} fill="var(--card)" stroke={branch === -1 ? CYAN : "var(--hairline)"} strokeWidth={branch === -1 ? 2.2 : 1.4} />
           <Lbl x={706} y={293} size={12.5} weight={700} anchor="start" fill={CYAN}>{L.elbowDown}</Lbl>
           <Lbl x={706} y={316} size={11} anchor="start" fill="var(--ink-3)">{`\u2066θ1 = ${num(deg(dn.a1, L.lang), L.lang)} · θ2 = ${num(deg(dn.rel2, L.lang), L.lang)}\u2069`}</Lbl>

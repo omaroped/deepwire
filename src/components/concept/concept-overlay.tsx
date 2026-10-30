@@ -255,7 +255,7 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
       >
         <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col items-center justify-center gap-6 px-4">
           <div className="flex items-center gap-3">
-            <span className="rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: conceptModule ? `var(${conceptModule.accentVar})` : "var(--accent)" }}>
+            <span className="rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: conceptModule ? `var(${conceptModule.accentVar})` : "var(--cta-bg)" }}>
               {conceptModule ? (lang === "ar" ? conceptModule.title : conceptModule.titleEn) : ""}
             </span>
             <h1 className="font-serif text-lg font-bold text-[var(--ink)] sm:text-xl">{lang === "ar" ? seed.title : seed.titleEn}</h1>

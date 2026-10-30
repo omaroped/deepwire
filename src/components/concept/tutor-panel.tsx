@@ -142,7 +142,7 @@ export function TutorPanel(props: TutorPanelProps) {
             aria-label={t.open}
             title={t.open}
             data-tutor-fab
-            className="fixed bottom-5 end-5 z-40 flex h-13 items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-3 text-sm font-bold text-[var(--accent-on)] shadow-lg transition-all hover:brightness-110 active:scale-[0.97]"
+            className="fixed bottom-5 end-5 z-40 flex h-13 items-center gap-2 rounded-full bg-[var(--cta-bg)] px-4 py-3 text-sm font-bold text-[var(--accent-on)] shadow-lg transition-all hover:brightness-110 active:scale-[0.97]"
           >
             <GraduationCap className="h-5 w-5" aria-hidden="true" />
             <span className="hidden sm:block">{t.title}</span>
@@ -213,7 +213,7 @@ export function TutorPanel(props: TutorPanelProps) {
                       key={i}
                       className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 text-[12.5px] leading-relaxed ${
                         m.role === "user"
-                          ? "self-end bg-[var(--accent)] text-[var(--accent-on)]"
+                          ? "self-end bg-[var(--cta-bg)] text-[var(--accent-on)]"
                           : "self-start border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink)]"
                       }`}
                     >

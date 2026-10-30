@@ -103,7 +103,7 @@ export function QuizPanel({
           <button
             onClick={submitAll}
             disabled={!allAnswered}
-            className="rounded-full bg-[var(--accent)] px-8 py-3 font-bold text-[var(--accent-on)] shadow-sm transition-all hover:scale-[1.03] hover:bg-[var(--accent-deep)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100"
+            className="rounded-full bg-[var(--cta-bg)] px-8 py-3 font-bold text-[var(--accent-on)] shadow-sm transition-all hover:scale-[1.03] hover:bg-[var(--cta-bg-hover)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100"
           >
             {dict.quiz.submit}
           </button>

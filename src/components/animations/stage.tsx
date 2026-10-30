@@ -37,7 +37,12 @@ export function Scene({
     <svg
       viewBox={`0 0 ${w} ${h}`}
             className={`dw-stage-svg ${className ?? ""}`}
-      role="img"
+      /* w7 (A11Y lane, FINISH-LINE §7): the stage is a labelled GROUP, not
+         role="img" — guided scenes contain keyboard-operable controls
+         (BitCell bits, port chips, IK branch toggles) and role="img" maps
+         descendants to presentational, pruning them from the accessibility
+         tree. The accessible name still flows through aria-label. */
+      role="group"
       aria-label={title}
       style={{ display: "block", width: "100%", height: "auto", direction: "ltr" }}
     >

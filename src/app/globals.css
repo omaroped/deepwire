@@ -329,10 +329,16 @@ html[lang="en"] body {
 /* ============================================================
    Accessibility: visible RTL focus, reduced motion
    ============================================================ */
+/* w7 (A11Y lane, FINISH-LINE §7): the ring draws OUTSIDE the control
+   (offset 2), so its duty is contrast against the PAGE, not the control.
+   Coral --accent was ~2.8:1 on paper — under the 3:1 non-text minimum;
+   --accent-deep is the text-safe rung of the same family (paper #a8452e
+   ≈ 5.0:1 on bg, terminal #f6b9a3 ≈ 10:1 on bg). The old border-radius
+   override also deformed focused pills (9999px snapped to 4px) — removed:
+   the outline follows the element's own radius since it always did. */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-deep);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {

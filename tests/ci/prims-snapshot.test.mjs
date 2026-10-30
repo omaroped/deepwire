@@ -105,7 +105,11 @@ const firstRect = (html, x, y, w) =>
       "Scene: stage root is direction:ltr inline (geometry never mirrors)",
       /style="[^"]*direction:ltr/.test(scene)
     );
-    ok("Scene: role=img + Arabic aria-label flows through", scene.includes('role="img"') && scene.includes('aria-label="تحليل DNS"'));
+    /* w7 (A11Y lane): the stage root became role="group" — guided scenes
+       contain keyboard-operable controls and role="img" maps descendants
+       to presentational, pruning them from the a11y tree. The name-flow
+       law is unchanged: the Arabic aria-label still lands on the root. */
+    ok("Scene: role=group + Arabic aria-label flows through", scene.includes('role="group"') && scene.includes('aria-label="تحليل DNS"'));
     const frame = snapshot("BlueprintFrame", h(BlueprintFrame, { dwg: "DW-X", accentVar: "var(--accent)" }));
     if (frame) {
       ok("BlueprintFrame: aria-hidden chrome + pointerEvents none", frame.startsWith('<g aria-hidden="true" style="pointer-events:none"'));

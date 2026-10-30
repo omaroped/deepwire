@@ -109,8 +109,12 @@ export function TermsBanner() {
         bottom: 0,
         insetInline: 0,
         zIndex: 65,
-        background: "var(--surface, #fff)",
-        borderTop: "1px solid var(--line, #ddd)",
+        /* w7 (A11Y lane): --surface was never a defined token — the #fff
+           fallback held in BOTH themes, so terminal read light ink on white
+           at 1.23:1. --card is the themed surface (paper #fff, terminal
+           #26221e); ink clears 4.5:1 on it in both themes. */
+        background: "var(--card, #fff)",
+        borderTop: "1px solid var(--hairline, #ddd)",
         padding: "8px 14px",
         display: "flex",
         gap: 10,

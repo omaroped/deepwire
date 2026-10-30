@@ -362,6 +362,19 @@ function StepTry({
             initial={{ opacity: 0 }}
             animate={{ opacity: b ? 0.92 : 0.7 }}
             transition={{ duration: 0.2 }}
+            /* w7 (A11Y lane, FINISH-LINE §7): the bit cell is a real toggle —
+               keyboard users get the marks.tsx BitCell pattern (role + tabIndex
+               + Enter/Space + name + pressed state), not just cursor:pointer. */
+            role="button"
+            tabIndex={0}
+            aria-label={`bit ${i + 1} ${b ? "on" : "off"}`}
+            aria-pressed={b}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onToggle(i);
+              }
+            }}
             style={{ cursor: "pointer" }}
             onClick={() => onToggle(i)}
           />
@@ -375,7 +388,7 @@ function StepTry({
       <Lbl x={xOf(0) + (xOf(23) + size - xOf(0)) / 2} y={bitY - 22} size={14} fill="var(--mod-networking-text)">
         {labels.networkPortion}
       </Lbl>
-      <Lbl x={(xOf(24) + xOf(31) + size) / 2} y={bitY - 22} size={14} fill="var(--accent)">
+      <Lbl x={(xOf(24) + xOf(31) + size) / 2} y={bitY - 22} size={14} fill="var(--accent-deep)">
         {labels.hostPortion}
       </Lbl>
 
@@ -409,7 +422,7 @@ function StepTry({
           fontWeight={700}
           textAnchor="middle"
           dominantBaseline="middle"
-          fill="var(--accent)"
+          fill="var(--accent-deep)"
         >
           {octetStr(networkOctets)}
         </text>

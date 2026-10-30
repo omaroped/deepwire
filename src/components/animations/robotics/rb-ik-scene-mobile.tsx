@@ -209,12 +209,40 @@ export function MStepTwo({ labels: L }: { labels: RbIkLabels }) {
       <Chip x={t.x} y={t.y - 40} label={L.target} color={AMBER} fontSize={16} h={28} />
       <Check x={t.x + 30} y={t.y - 22} size={16} color={GREEN} />
       <Panel h={190}>
-        <g role="button" aria-label={L.elbowUp} style={{ cursor: "pointer" }} onClick={() => setBranch(1)}>
+        {/* w7 (A11Y lane): keyboard parity with the desktop scene —
+            tabIndex + Enter/Space on the branch toggles (BitCell pattern). */}
+        <g
+          role="button"
+          aria-label={L.elbowUp}
+          aria-pressed={branch === 1}
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setBranch(1);
+            }
+          }}
+          style={{ cursor: "pointer" }}
+          onClick={() => setBranch(1)}
+        >
           <rect x={28} y={458} width={334} height={58} rx={10} fill="var(--card)" stroke={branch === 1 ? VIOLET : "var(--hairline)"} strokeWidth={branch === 1 ? 2.2 : 1.4} />
           <Lbl x={44} y={481} size={16} weight={700} anchor="start" fill={VIOLET}>{L.elbowUp}</Lbl>
           <Lbl x={44} y={502} size={16} anchor="start" fill="var(--ink-3)">{`\u2066θ1 = ${num(deg(up.a1, L.lang), L.lang)} · θ2 = ${num(deg(up.rel2, L.lang), L.lang)}\u2069`}</Lbl>
         </g>
-        <g role="button" aria-label={L.elbowDown} style={{ cursor: "pointer" }} onClick={() => setBranch(-1)}>
+        <g
+          role="button"
+          aria-label={L.elbowDown}
+          aria-pressed={branch === -1}
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setBranch(-1);
+            }
+          }}
+          style={{ cursor: "pointer" }}
+          onClick={() => setBranch(-1)}
+        >
           <rect x={28} y={524} width={334} height={58} rx={10} fill="var(--card)" stroke={branch === -1 ? CYAN : "var(--hairline)"} strokeWidth={branch === -1 ? 2.2 : 1.4} />
           <Lbl x={44} y={547} size={16} weight={700} anchor="start" fill={CYAN}>{L.elbowDown}</Lbl>
           <Lbl x={44} y={568} size={16} anchor="start" fill="var(--ink-3)">{`\u2066θ1 = ${num(deg(dn.a1, L.lang), L.lang)} · θ2 = ${num(deg(dn.rel2, L.lang), L.lang)}\u2069`}</Lbl>

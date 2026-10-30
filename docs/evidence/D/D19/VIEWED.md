@@ -19,3 +19,19 @@ current build served via `PORT=3100 NODE_ENV=production bun .next/standalone/ser
 
 - home-ar-390-before-hydration.png — before build around hydration: the typewriter terminal is typing but the consent bar is NOT in the first viewport — the bar painted later at ~TTI and became the 5.7 s LCP element.
 - home-ar-390-before-1s.png — before build, +1 s: same first viewport, terminal now types "عنوان IP", still no consent bar — the probe pair that documents the before-state the fixes target.
+
+## w6 round (2026-10-30) — final-build 390×844 @2x shots (shots/)
+
+One line per PNG (L10). All taken by scripts/measure-d19-cwv.mjs /
+scripts/offline-proof.mjs on the production build (slow-4G + 4× CPU profile),
+viewed by w6 before this note was written.
+
+- cwv-390-ar.png — home /ar online: hero H1 + subtitle fully painted with real fonts, stats pill, CTA, terminal typing "الشف...", ambient canvas entering below, terms bar — no blank regions, no fallback-metric text.
+- cwv-390-ar-networking-nat.png — nat online: overlay chrome + phone-scene placeholder ("الرسوم التعليمية لهذا الدرس لم تجهز للهواتف بعد") + نظرة عامة paragraph fully painted — this paragraph IS the LCP element now (1700 ms).
+- cwv-390-ar-python-py-loops.png — py-loops online: for item in basket chip, تمير/قهوة/هيل bead path, الحالي output table, DWG PY-05 plate — clean, no clipped labels.
+- cwv-390-ar-robotics-rb-ik.png — rb-ik online: scene with الهدف target + اسحبني, math card (0.38 م / 0.28 م / 85.4° / ‎−118.0°), DWG RBT-08 · INVERSE KIN plate — identical to the w4 accepted shot.
+- cwv-390-en-robotics-rb-ik.png — EN spot: LTR chrome mirrored correctly ("the target"/"drag me"), math card in EN, EN terms bar — no RTL leaks.
+- offline-rb-ik-replay-390.png — rb-ik with the network CUT: byte-equivalent to the online page (scene + math card + plate all from cache) — the lesson fully works offline.
+- offline-home-replay-390.png — home offline: hero + terminal + ambient from the shell cache, 30 cards reachable — the landing works offline.
+- offline-fallback-page-390.png — a never-visited route offline: the SW's fallback chain served the cached /ar shell (a working page, not a dead end) — the /ar/offline page is the last resort below this.
+- offline-page-390.png — /ar/offline served from the install-time precache while offline: DW tile, "أنت غير متصل بالإنترنت", honest copy, أعد المحاولة button — the §6 fallback page exists and renders.

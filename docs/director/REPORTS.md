@@ -13,6 +13,15 @@
 
 ## Entries
 
+## Entries
+
+### D19 speed + offline (w6) — ca642231 + the perf commit
+Measured the mid-range phone profile (390×844 DPR2, slow-4G 150 ms/1.64 Mbps + 4× CPU, devtools method, budgets.json-driven harnesses) and fixed the worst, all in shared perf code — no concept scene/text file touched:
+1. Offline was fully broken (public/sw.js = the S219 kill-switch): restored the real worker (deepwire-v5, v4 lineage + current /<locale>/<course>/<concept> routes, cache caps, RSC replay, Range passthrough). tests/pwa-offline.mjs ALL PASS; offline page precached and verified.
+2. Lesson LCP 3.0–5.2 s: 400-only preloaded body face (--font-arabic-body) + the server-rendered concept brief restored as the first paint for JS visitors (absolute, under the z-50 overlay, no reflow). LCP now 1952/1716/1692/1700 ms, CLS ≤ 0.0003, step-change long tasks 115/126 ms — ALL within budget.
+3. Home CLS 0.19 was REAL instability the old invisible-text block period masked (hero canvas Suspense-glint collapse + a stale .next serving a CSS chunk that was never emitted); containers now own aspect-ratio 16/9. Home CLS 0.0000.
+4. Law test tests/ci/d19-offline.test.mjs went RED first (kill-switch shipping), now GREEN, wired into test:ci append-only; R5.4 must-fail corpus inside. Note for the Director: nat's step-change long task is not measurable on the phone view (D18 phoneHidden scene has no step control) — the harness records a loud skip; budgets.json d19.stepRoutes may want updating.
+Evidence: docs/evidence/D/D19/w6/ (README-w6.md, cwv/longtasks JSON, lawtest red+green, 9 viewed PNGs) + VIEWED.md w6 section.
 ### A11Y — FINISH-LINE §7: keyboard, SR step text, reduce stills, contrast (w7, this push)
 Changed: focus ring on --accent-deep (paper coral was ≈2.8:1) and no pill deformation; loop description is a live region; prefers-reduced-motion now freezes framer opacity loops too (MotionGlobalConfig.skipAnimations) — still frames that still render; terms bar + SW toast use the themed card token (were 1.23:1 in dark); tutor FAB/bubble, sandbox primary, quiz submit, player play, feedback badge → --cta-bg (3.12:1 → 5.9:1); labs popover = truthful disclosure; stage root role=group so scene controls stay in the a11y tree; ip-address bit cells + rb-ik branch toggles keyboard-operable (role/tabIndex/Enter-Space/name).
 Tests: tests/ci/a11y-scene-keyboard.test.mjs (AST source law, debt ratchet) + tests/ci/a11y-chrome.test.mjs (browser law: Tab-walk visible focus @1280+390, live region changes with End/Home, reduce stills + anti-vacuous controls, chrome text ≥ 4.5:1 both themes) — RED first on dev @ dc7c6807, then GREEN; wired at the END of test:ci (additive, no gate weakened; prims-snapshot stage assertion img→group, name-flow law unchanged).

@@ -29,9 +29,10 @@ import type { GuidedSceneProps } from "../registry";
 import type { PyOopLabels } from "./py-oop-labels";
 import { PY_OOP_SCENE_X1 } from "./py-oop-scene-texts";
 import { ACC, CYAN, GREEN, AMBER, VIOLET, clamp01, win, routeAt, arrowHead, Pop, Fade, BlueprintFrame, RobotGlyph, FieldRow, MethodBox, MethodLbl, GhostSlot, ClassBox } from "./py-oop-kit";
-import { PyCodePanel } from "./py-code-panel";
-/* D15 skip: no PyVarsTable in this scene — the instance card IS the
-   value display (D15 final report deviation; ORDERS 01:10 audit re-verified). */
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
+/* D15 §8: the instance's attributes ride a PyVarsTable on s2, s3, s5
+   (python3: Robot("رفيق") → name "رفيق", battery 100; Drone adds altitude 0). */
+const NAME_V = `\u2066${PY_OOP_SCENE_X1}\u2069`;
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
@@ -158,6 +159,9 @@ function StepBirth({ labels: L }: { labels: PyOopLabels }) {
       <motion.rect x={604} y={362} width={232} height={28} rx={7} fill={GREEN}
         initial={{ opacity: 0 }} animate={{ opacity: [0, 0.14, 0] }} transition={{ delay: 3.05, duration: 0.5, times: [0, 0.35, 1] }} />
       <Pop x={876} y={238} delay={3.35}><Check x={876} y={238} size={15} color={GREEN} /></Pop>
+      <Fade delay={3.1} y={8}>
+        <PyVarsTable x={610} y={424} w={250} title={L.varsTitle} rows={[{ name: "r1.name", value: NAME_V }, { name: "r1.battery", value: "100", fresh: true }]} />
+      </Fade>
       <Fade delay={3.5} y={8}><Chip x={480} y={482} label={L.birth} color={GREEN} fontSize={12} h={26} /></Fade>
     </motion.g>
   );
@@ -224,6 +228,9 @@ function StepCard({ labels: L }: { labels: PyOopLabels }) {
       </Fade>
       <Pop x={480} y={403} delay={3.3}><Chip x={480} y={403} label={L.moveResult} color={GREEN} fontSize={12} h={26} /></Pop>
       <Pop x={572} y={403} delay={3.5}><Check x={572} y={403} size={16} color={GREEN} /></Pop>
+      <Fade delay={1.0} y={8}>
+        <PyVarsTable x={770} y={372} w={176} title={L.varsTitle} rows={[{ name: "r1.name", value: NAME_V }, { name: "r1.battery", value: "100" }]} />
+      </Fade>
       <Fade delay={3.2}><Chip x={195} y={470} label={L.privateNote} color={AMBER} fontSize={12} h={26} /></Fade>
     </motion.g>
   );
@@ -365,6 +372,13 @@ function StepSuper({ labels: L, stepT }: { labels: PyOopLabels; stepT: number })
       <g opacity={win(u, 0.86, 0.06)}>
         <Chip x={790} y={340} label={`② ${L.thenChild}`} color={AMBER} fontSize={12} h={27} />
       </g>
+      {/* D15 §8: self's attributes appear as each init writes them */}
+      <Fade delay={0.8}>
+        <PyVarsTable x={690} y={372} w={250} title={L.varsTitle} rows={[
+          ...(pRow > 0 ? [{ name: "self.name", value: NAME_V }, { name: "self.battery", value: "100", fresh: aRow <= 0 }] : []),
+          ...(aRow > 0 ? [{ name: "self.altitude", value: "0", fresh: true }] : []),
+        ]} />
+      </Fade>
       <g opacity={win(u, 0.92, 0.06)}>
         <Check x={650} y={438} size={15} color={GREEN} />
       </g>

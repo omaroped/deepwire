@@ -26,6 +26,8 @@ export interface PyOopLabels {
   inheritedKit: string;
   ownAdd: string;
   droneInherits: string;
+  /** D15 §8 variables-table caption */
+  varsTitle: string;
 }
 
 export const PY_OOP_SCENE_LABELS: Record<"ar" | "en", PyOopLabels> = {
@@ -53,6 +55,7 @@ export const PY_OOP_SCENE_LABELS: Record<"ar" | "en", PyOopLabels> = {
     inheritedKit: "تُنسخ بالوراثة",
     ownAdd: "زيادة دون هدم",
     droneInherits: "Drone يرث كل شيء من Robot ويضيف طيرانه",
+    varsTitle: "المتغيرات",
   },
   en: {
     title: "Objects & Classes in Python",
@@ -78,5 +81,6 @@ export const PY_OOP_SCENE_LABELS: Record<"ar" | "en", PyOopLabels> = {
     inheritedKit: "copied by inheritance",
     ownAdd: "addition without demolition",
     droneInherits: "Drone inherits everything from Robot and adds flight",
+    varsTitle: "variables",
   },
 };

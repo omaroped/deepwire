@@ -1427,3 +1427,19 @@ Work Log:
 
 Stage Summary:
 - D14-py claim ready for review (15/15 un-hidden + split done). Next: pull, re-read ORDERS, claim the lowest free D-queue item.
+
+---
+Task ID: w8-NAV
+Agent: w8
+Task: FINISH-LINE §4 search + navigation lane (ORDERS 01:05 Oct 30)
+
+Work Log:
+- Law test tests/ci/search-nav.test.mjs written FIRST (red: 10 failing, commit 73c75f1f), then green, wired into test:ci append-only; 64 assertions, never weakened.
+- Search: pure matcher src/lib/search-match.ts — AR typing normalization (ta-marbuta↔ha, hamza carriers, ى/ئ, Persian ی, diacritics+tatweel) + bounded Damerau-Levenshtein fuzzy (≥6→2 edits, 4-5→1, 3→transposition, ≤2→none); palette binds it synchronously (results every keystroke), phone input attrs; command-palette-texts.ts retired (absorbed).
+- Navigation gap found on phone: drawer module tab closed the sheet before any card tap = 3 taps. New src/components/platform/drawer-concepts.tsx: every concept as a ≥44 px real link straight to the canonical route → drawer (1) → concept (2); P1 server-render/max-md:hidden laws kept; explicit router.push (unmounting <a> can cancel default nav).
+- Deep links: ?step grammar in src/lib/deep-link.ts (absent→undefined, garbage→1, clamp); deep link seeds the player's INITIAL index (usePlayer initialStepIndex) — post-paint seek deleted, no flash; empty-steps crash found live at /ar/robotics/rb-ik?step=4 (error boundary) → progress memo clamps to memoSteps.length, pinned.
+- Verified live (390×844 + 1440×900, agent-browser): typo queries AR+EN rank-1, 2-tap drawer path, ?step=4/99/abc, ?mode=loop, EN deep links; evidence docs/evidence/D/NAV/ (9 PNGs + VIEWED.md).
+
+Stage Summary:
+- NAV claim set to review (commits 35477194, 73c75f1f, d59b9484, f25312cd + docs). REPORTS.md entry + kind:done msg to lead.
+- For the lead: gates:ci was ALREADY red on dev before this lane — docs-lint 36 hits (ORDERS/old REPORTS/old claims) and scan-file-size (header 446/420, overlay 585/493, four scenes 401/400); both lead-owned, untouched; my lane adds zero new hits.

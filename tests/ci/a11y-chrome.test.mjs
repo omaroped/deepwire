@@ -271,7 +271,46 @@ try {
         return s ? (s.getAttribute("aria-label") || "").length > 0 : true; // phone-note pages have no stage svg
       });
       expect(`${path}@${width}: the stage carries an accessible name`, stageNamed);
+
+      /* SR double-read (ORDERS 03:15 — w6 landed the CSS, w7 adds the law):
+         the server-rendered crawler brief (.concept-seo) must LEAVE the
+         accessibility tree while the lesson overlay dialog is open, so a
+         screen reader never reads the same lesson twice (pre-overlay it
+         stays readable). visibility:hidden drops the subtree from AT. */
+      const briefState = await page.evaluate(() => {
+        const brief = document.querySelector(".concept-seo");
+        const dialog = document.querySelector(".concept-overlay-dialog[role=\"dialog\"]");
+        return {
+          dialogOpen: Boolean(dialog),
+          briefThere: Boolean(brief),
+          briefHidden: brief ? getComputedStyle(brief).visibility === "hidden" : false,
+        };
+      });
+      expect(`${path}@${width}: the lesson overlay dialog is open`, briefState.dialogOpen);
+      expect(`${path}@${width}: crawler brief is rendered but hidden from AT while the dialog is open`, briefState.briefThere && briefState.briefHidden);
       await page.screenshot({ path: join(shotsDir, `a11y-sr-${path.replace(/[^a-z]+/gi, "-")}-${width}.png`) });
+
+      /* anti-vacuous: delete the hiding rule in-page — the brief must
+         RE-ENTER the accessibility tree, proving this assertion would
+         catch a regression (if w6's rule were dropped, this law is RED). */
+      const unhidden = await page.evaluate(() => {
+        for (const sheet of document.styleSheets) {
+          let rules; try { rules = sheet.cssRules; } catch { continue; }
+          for (let i = rules.length - 1; i >= 0; i--) {
+            const r = rules[i];
+            if (r.selectorText && r.selectorText.includes("concept-seo") && r.style && r.style.visibility === "hidden") {
+              sheet.deleteRule(i);
+              return true;
+            }
+          }
+        }
+        return false;
+      });
+      const briefBack = unhidden && (await page.evaluate(() => {
+        const b = document.querySelector(".concept-seo");
+        return Boolean(b) && getComputedStyle(b).visibility !== "hidden";
+      }));
+      expect(`${path}@${width}: anti-vacuous — deleting the hiding rule re-exposes the brief`, briefBack);
       await ctx.close();
     }
 

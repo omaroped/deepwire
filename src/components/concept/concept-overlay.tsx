@@ -248,7 +248,7 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.25 }}
-        className="fixed inset-0 z-50 overflow-y-auto bg-[var(--bg)]"
+        className="concept-overlay-dialog fixed inset-0 z-50 overflow-y-auto bg-[var(--bg)]"
         role="dialog"
         aria-modal="true"
         aria-label={seed.title}
@@ -294,7 +294,7 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-50 overflow-y-auto bg-[var(--bg)] outline-none"
+      className="concept-overlay-dialog fixed inset-0 z-50 overflow-y-auto bg-[var(--bg)] outline-none"
       role="dialog"
       aria-modal="true"
       aria-label={localeContent.title}

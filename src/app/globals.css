@@ -646,8 +646,21 @@ html[data-focus="1"] [aria-label="terms notice"] {
    must leave the ACCESSIBILITY TREE so screen readers never read the same
    lesson twice. visibility:hidden keeps the layout (no shift, the overlay
    still covers the same box) and drops the subtree from AT. :has() needs
-   no JS and no remount; pre-overlay the brief stays visible and readable. */
-body:has([data-state="open"][role="dialog"]) [data-js="1"] .concept-seo {
+   no JS and no remount; pre-overlay the brief stays visible and readable.
+
+   w7 revision (msg 20261030T0712Z, law-enforced in a11y-chrome): the rule
+   was doubly dead on dev @ cf6225f. (1) The lesson overlay dialog roots
+   carry NO data-state attribute, so [data-state="open"] never matched;
+   data-state cannot be added either — the overlay keyboard gate
+   (concept-overlay.tsx:167) reads [data-state="open"][role="dialog"] as
+   "a Radix layer ABOVE owns the keys", so the overlay would match itself
+   and go silent. Fix: dedicated .concept-overlay-dialog class on both
+   overlay dialog roots (concept-overlay.tsx, additive only). Not
+   [role="dialog"] broadly: tutor/feedback/header dialogs must not toggle
+   this. (2) data-js="1" is set on <html>, and an attribute selector AFTER
+   body in a descendant chain can never match an ancestor of body — the
+   compound moved in front of body where html actually is. */
+[data-js="1"] body:has(.concept-overlay-dialog) .concept-seo {
   visibility: hidden;
 }
 

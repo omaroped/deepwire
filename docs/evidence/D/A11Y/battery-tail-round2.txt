@@ -1,0 +1,19 @@
+# battery tail (tests after the disclosed blocker), tree = commit-1 state @ cf6225f
+# blocker: tests/ci/py-variables-scene-phone.test.mjs §E — w1's py-variables-scene-mobile.tsx 402/400 (pre-existing on dev tip, disclosed msgs/20261030T0800Z-w7-to-w1.md; w2 disclosed same at 0558Z)
+# tests 1..97 green in the commit-hook run (hook stops at the blocker); the following run green:
+OK bun tests/ci/scene-line-cap.test.mjs
+OK bun tests/ci/scene-overlap.test.mjs
+OK bun tests/ci/d19-offline.test.mjs
+OK bun tests/ci/d21-ratchet.test.mjs
+OK bun tests/ci/perf-budget.test.mjs
+OK bun tests/ci/dev-gates.test.mjs
+OK bun tests/ci/p2-analytics.test.mjs
+OK bun tests/ci/p2-feedback-store.test.mjs
+OK bun tests/ci/hidden-concepts.test.mjs
+OK bun tests/ci/terms-pageerror.test.mjs
+OK bun tests/ci/p2b-upstash.test.mjs
+OK bun tests/ci/a11y-scene-keyboard.test.mjs
+OK bun tests/ci/lang-toggle.test.mjs
+OK bun tests/ci/search-nav.test.mjs
+OK bun tests/ci/py-phone-focus-camera.test.mjs
+RED (single line, foreign file) bun tests/ci/py-variables-scene-phone.test.mjs — «py-variables file py-variables-scene-mobile.tsx ≤ 400 lines (402)»; other 13 assertions of that law green

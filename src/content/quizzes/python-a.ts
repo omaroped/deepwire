@@ -33,6 +33,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
           "It automatically becomes a float in every operation",
         ],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "التخزين الثابت في 32 بت يناقض أن العدد الصحيح غير محدود؛ 2 ** 1000 يعمل مباشرة بلا مكتبة، والفيضان بعد 64 بت شأن لغات أخرى ذات عرض ثابت.",
+        "الشرح عن الحجم لا عن الإشارة: العدد الصحيح يشمل كل الأعداد، والسالبة منها أعداد صحيحة أيضًا.",
+        "2 ** 1000 يعمل مباشرة ويبقى عددًا صحيحًا كما في الشرح، فالعمليات لا تحوّل int تلقائيًا إلى float.",
+        ],
+        en: [
+        "",
+        "A fixed 32-bit store contradicts the unbounded int: 2 ** 1000 works directly with no library, while fixed-width languages overflow past 64 bits.",
+        "The teaching is about size, not sign — int represents all integers, and negative values are integers too.",
+        "As the explanation shows, 2 ** 1000 works directly and stays an integer — operations don't turn int into float.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "أعداد بايثون الصحيحة غير محدودة: 2 ** 1000 يعمل مباشرة بلا أي مكتبة، بينما تفيض لغات كثيرة بعد 64 بت.",
@@ -51,6 +65,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["5", "\"23\"", "TypeError", "23"],
         en: ["5", "\"23\"", "TypeError", "23"],
       },
+      wrongWhy: {
+        ar: [
+        "الحصول على 5 يتطلب تحويل \"3\" إلى رقم بصمت، لكن الشرح ينفي ذلك: بايثون لا تجمع رقمًا مع نص دون تحويل صريح بـ int(\"3\").",
+        "الدمج يحتاج طرفين نصين كما في \"2\" + \"3\"، لكن 2 هنا رقم لا نص، فلا يتكوّن \"23\".",
+        "",
+        "ضم القيمتين إلى 23 يحدث فقط في \"2\" + \"3\" لأن الطرفين نصان؛ أما رقم مع نص فمرفوض من البداية.",
+        ],
+        en: [
+        "Reaching 5 would require silently converting \"3\" to a number; the explanation rules that out — Python won't add a number to text without explicit int(\"3\").",
+        "That result needs both sides to be text, like \"2\" + \"3\"; here 2 is a number, so no \"23\" is ever built.",
+        "",
+        "Joining the digits into 23 happens only for \"2\" + \"3\" where both sides are strings; a number plus text is refused outright.",
+        ],
+      },
       correctIndex: 2,
       explanation: {
         ar: "بايثون لا يجمع رقمًا مع نص: عليكم تحويلًا صريحًا بـ int(\"3\") أو str(2). أما \"2\" + \"3\" فتعطي \"23\" لأن الطرفين نصان.",
@@ -68,6 +96,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
       options: {
         ar: ["TypeError", "4", "True3", "1"],
         en: ["TypeError", "4", "True3", "1"],
+      },
+      wrongWhy: {
+        ar: [
+        "لا رفض هنا: bool من عائلة الأعداد، فتُحسب True بقيمة 1 ويُقبل الجمع.",
+        "",
+        "True هنا تساوي العدد 1، فيكون الجمع حسابيًا ويعيد قيمة int هي 4، فلا يلتصق True بـ 3.",
+        "الرقم 1 هو قيمة True وحدها، والشرح يجمعها مع 3 فيكون الناتج 4 لا قيمة True فقط.",
+        ],
+        en: [
+        "No rejection happens: bool belongs to the number family, so True counts as 1 and the addition is accepted.",
+        "",
+        "True counts as the number 1, so the addition is arithmetic and returns the int 4 — nothing glues True and 3 together.",
+        "1 is just True's own value; the sum still adds 3, so the result lands on 4 rather than on True alone.",
+        ],
       },
       correctIndex: 1,
       explanation: {
@@ -140,6 +182,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["3", "3.5", "4", "1"],
         en: ["3", "3.5", "4", "1"],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "هذا ناتج 7 / 2 وليس ناتج //؛ فالقسمة الصحيحة تُنزل الناتج إلى أقرب عدد صحيح بالأسفل بدل إبقاء 3.5 كما هي.",
+        "الصعود إلى 4 يخالف القسمة الصحيحة //: فهي تُنزل الناتج إلى أقرب عدد صحيح بالأسفل، والعدد الصحيح أسفل 3.5 هو 3.",
+        "العدد 1 يتجاوز أقرب عدد صحيح بالأسفل؛ فالقسمة الصحيحة // تتوقف عند 3 لا أبعد من ذلك.",
+        ],
+        en: [
+        "",
+        "That's the result of 7 / 2, not of // — floor division drops the result to the nearest whole number below instead of keeping 3.5 as is.",
+        "Going up to 4 contradicts //: it drops the result to the nearest whole number below, and the whole below 3.5 is 3.",
+        "1 skips past the nearest whole below; floor division // stops at 3, not further down.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "القسمة الصحيحة // تُنزل الناتج إلى أقرب عدد صحيح بالأسفل؛ النازل من 3.5 هو 3 — أما 7 / 2 فتعطي 3.5.",
@@ -158,6 +214,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["20", "24", "14", "10"],
         en: ["20", "24", "14", "10"],
       },
+      wrongWhy: {
+        ar: [
+        "لا يتحقق 20 إلا بإحاطة 2 + 3 بين قوسين؛ والتعبير كما هو يحسب 3 * 4 = 12 أولًا.",
+        "هنا ضُربت 2 في الناتج (2 * 12) بدل جمعها؛ والخطوات الحقيقية: 3 * 4 = 12 ثم 2 + 12 = 14.",
+        "",
+        "الزوج المضروب هنا خطأ (2 * 3 + 4)؛ الضرب أسبق من الجمع فيُحسب 3 * 4 = 12 أولًا ثم 2 + 12 = 14.",
+        ],
+        en: [
+        "20 materializes only when 2 + 3 is wrapped in parentheses; the expression as written computes 3 * 4 = 12 first.",
+        "Here the 2 was multiplied into the product (2 * 12) instead of added; the real steps are 3 * 4 = 12 then 2 + 12 = 14.",
+        "",
+        "The wrong pair got multiplied (2 * 3 + 4); multiplication outranks addition, so 3 * 4 = 12 runs first, then 2 + 12 = 14.",
+        ],
+      },
       correctIndex: 2,
       explanation: {
         ar: "الضرب أسبق من الجمع: 3 * 4 = 12 أولًا ثم 2 + 12 = 14؛ وبإحاطة 2 + 3 بين قوسين تنقلب النتيجة إلى 20.",
@@ -175,6 +245,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
       options: {
         ar: ["100", "512", "1024", "20"],
         en: ["100", "512", "1024", "20"],
+      },
+      wrongWhy: {
+        ar: [
+        "تبادلت القاعدة والأس مكانيهما: صار 10 هي القاعدة، لكن القاعدة هنا هي 2 تُضرب في نفسها عشر مرات لتصل إلى 1024.",
+        "العدد 512 ينقصه ضربٌ واحد: عامل الأس ** يضرب القاعدة في نفسها المرات العشر كاملة لينتهي عند 1024.",
+        "",
+        "هذا يضرب العددين مباشرةً في بعضهما (2 ضرب 10)، لكن ** هو عامل الأس: القاعدة تُضرب في نفسها عشر مرات.",
+        ],
+        en: [
+        "Base and exponent swapped places: 10 became the base, but the base here is 2, multiplied by itself ten times to reach 1024.",
+        "512 falls one multiplication short: ** multiplies the base by itself the full ten times, ending at 1024.",
+        "",
+        "This multiplies the two numbers straight across (2 times 10), but ** is the power operator: the base multiplies itself ten times.",
+        ],
       },
       correctIndex: 2,
       explanation: {

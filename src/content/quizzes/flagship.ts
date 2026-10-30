@@ -383,6 +383,20 @@ export const pyVariablesQuiz: QuizQuestion[] = [
       ar: ["يستبدل القيمة 5 بالقيمة 7", "يجمع 7 إلى 5", "ينشئ متغيرًا جديدًا", "يسبب خطأ"],
       en: ["Replaces 5 with 7", "Adds 7 to 5", "Creates a new variable", "Raises an error"],
     },
+    wrongWhy: {
+      ar: [
+      "",
+      "الإسناد عملية استبدال لا حساب: لا يُجمع شيء، فالقيمة القديمة 5 تُنسى ويشير الاسم x إلى 7.",
+      "الاسم x موجود مسبقًا؛ الإسناد لا ينشئ متغيرًا جديدًا بل يعيد توجيهه إلى القيمة 7.",
+      "إعادة إسناد قيمة جديدة إلى اسم موجود أمر مشروع تمامًا في بايثون، فيحدث الاستبدال بلا أي خطأ.",
+      ],
+      en: [
+      "",
+      "Assignment is replacement, not arithmetic — nothing gets added; the old 5 is simply forgotten and x now points to 7.",
+      "The name x already exists; the assignment creates no new variable, it just repoints the same name to 7.",
+      "Reassigning a new value to an existing name is perfectly legal in Python, so replacement happens with no error.",
+      ],
+    },
     correctIndex: 0,
     explanation: {
       ar: "الإسناد يستبدل لا يعدِّل: القيمة القديمة 5 تُنسى، والاسم x يشير الآن إلى 7.",
@@ -400,6 +414,20 @@ export const pyVariablesQuiz: QuizQuestion[] = [
     options: {
       ar: ["يرتبط الاسمان بالكائن نفسه في الذاكرة", "تُنسخ القيمة إلى صندوق جديد", "يُحذف الاسم a", "تتغير قيمة a"],
       en: ["Both names bind to the same object in memory", "The value is copied into a new box", "The name a is deleted", "The value of a changes"],
+    },
+    wrongWhy: {
+      ar: [
+      "",
+      "متغيرات بايثون ملصقات لا صناديق؛ لا يُنسخ شيء، بل يُلصق الاسم b على الكائن نفسه الذي يشير إليه a.",
+      "الإسناد يضيف اسمًا ثانيًا ولا يحذف شيئًا؛ يبقى a مرتبطًا بالكائن كما كان.",
+      "b = a تقرأ قيمة a فقط ولا تعدِّلها؛ كل ما يحدث هو ربط اسم جديد بالكائن ذاته.",
+      ],
+      en: [
+      "",
+      "Python variables are tags, not boxes — nothing is copied; the name b is stuck onto the very object a already points to.",
+      "Assignment adds a second name and deletes nothing — a stays bound to the object exactly as before.",
+      "b = a only reads a's value and never modifies it; all that happens is binding a new name to that same object.",
+      ],
     },
     correctIndex: 0,
     explanation: {

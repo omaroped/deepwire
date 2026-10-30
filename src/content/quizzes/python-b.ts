@@ -22,6 +22,20 @@ export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["{1, 2, 3}", "{1, 2, 2, 3, 3, 3}", "خطأ لأن التكرار ممنوع", "{3}"],
         en: ["{1, 2, 3}", "{1, 2, 2, 3, 3, 3}", "An error, because duplicates are forbidden", "{3}"],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "استمرار التكرار في الناتج يناقض ذوبان التكرار لحظة الإنشاء: كل عنصر يُقبل مرة واحدة فقط.",
+        "لا يُرفع أي خطأ: المجموعة تستقر بهدوء على {1, 2, 3} بدل رفض القيم المكرّرة.",
+        "اختفاء 1 و 2 لا يحدث أصلًا: ما يُذاب هو التكرار، وكل عنصر مميز يبقى مرة واحدة في الناتج.",
+        ],
+        en: [
+        "",
+        "Keeping the duplicates in the result contradicts dissolving duplication at creation: each element is admitted exactly once.",
+        "No error is raised: the set calmly settles on {1, 2, 3} instead of rejecting the duplicated values.",
+        "Losing 1 and 2 never happens: what dissolves is duplication, and each distinct element stays once in the result.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "المجموعة تُذيب التكرار لحظة الإنشاء: كل عنصر يُقبل مرة واحدة فقط، فتستقر المجموعة على {1, 2, 3} دون أي خطأ.",
@@ -40,6 +54,20 @@ export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["discard()", "remove()", "pop()", "append()"],
         en: ["discard()", "remove()", "pop()", "append()"],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "remove() يحذف فعلًا لكنه يرفع KeyError عند غياب العنصر، فيسقط عن شرط عدم رفع خطأ.",
+        "الحذف الصامت عند الغياب مُنح في الشرح لـ discard() وحدها، و pop() لا يُوصف بذلك السلوك.",
+        "ليس append() أسلوب مجموعات أصلًا، فلا يمكن أن يكون أداة الحذف التي يطلبها السؤال.",
+        ],
+        en: [
+        "",
+        "remove() does delete, but it raises KeyError when the element is absent, failing the no-error condition.",
+        "Silent removal on absence is granted in the explanation to discard() alone; pop() isn't described with that behavior.",
+        "append() isn't a set method at all, so it can't be the removal tool the question asks for.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "discard() يحذف بهدوء إن وُجد العنصر ويصمت إن غاب، بينما remove() يرفع KeyError عند الغياب — و append() ليس أسلوب مجموعات أصلًا.",
@@ -57,6 +85,20 @@ export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]> = {
       options: {
         ar: ["O(1) — زمن ثابت", "O(n) — مسح كامل", "O(log n) — بحث ثنائي", "O(n²) — مقارنات متكررة"],
         en: ["O(1) — constant time", "O(n) — a full scan", "O(log n) — binary search", "O(n²) — repeated comparisons"],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "المسح الكامل يليق بالقائمة التي تمسح عناصرها واحدًا واحدًا؛ جدول التجزئة في المجموعة يقفز إلى الموقع مباشرةً.",
+        "خطوة بخطوة يظل البحث الثنائي بحثًا، بينما يحسب جدول التجزئة موقع العنصر مباشرةً ويقفز إليه.",
+        "لا تجري أي مقارنات متكررة هنا؛ احتساب الموقع مباشرةً يجعل الوصول قفزة واحدة ثابتة لا يتغير مع حجم المجموعة.",
+        ],
+        en: [
+        "",
+        "A full scan is the list's habit of checking item by item; the set's hash table jumps straight to the element's slot.",
+        "Step by step, binary search is still searching, while the hash table computes the element's slot directly and jumps to it.",
+        "No repeated comparisons occur here: computing the slot directly makes access one constant jump that doesn't change with the set's size.",
+        ],
       },
       correctIndex: 0,
       explanation: {
@@ -136,6 +178,20 @@ export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["(5,)", "(5)", "[5]", "{5}"],
         en: ["(5,)", "(5)", "[5]", "{5}"],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "بدون فاصلة يبقى مجرد رقم بين قوسين؛ الأقواس وحدها لا تصنع الصف، الفاصلة هي التي تصنعه.",
+        "الأقواس المربعة هي صيغة القائمة، فالناتج قائمة لا صف؛ صف العنصر الواحد يُكتب بفاصلة بين قوسين عاديين.",
+        "هذه صيغة مجموعة لا صف؛ لا فاصلة هنا، والفاصلة وحدها هي التي تصنع صفًّا من عنصر واحد.",
+        ],
+        en: [
+        "",
+        "Without a comma it stays just a number in parentheses; parentheses alone never make a tuple — the comma is what does.",
+        "Square brackets are list syntax, so the result is a list, not a tuple; a one-element tuple takes a trailing comma in plain parentheses.",
+        "This is set syntax, not a tuple; there's no comma here, and the comma alone is what creates a one-element tuple.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "الفاصلة هي التي تصنع الصف: (5,) صف من عنصر واحد، أما (5) فرقم بين قوسين، و [5] قائمة، و {5} مجموعة.",
@@ -162,6 +218,20 @@ export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "Because tuples are faster to create",
           "Because lists can't be indexed",
           "Because lists consume more memory",
+        ],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "لا ذكر للسرعة في الشرح؛ شرط المفتاح هو قابلية التجزئة ببصمة ثابتة، وهو ما يتحقق لأن الصف لا يتغير.",
+        "الشرح يرفض القائمة لأنها متقلبة فتبدل بصمتها مع كل تعديل، ولا علاقة للفهرس بهذا الرفض.",
+        "استهلاك الذاكرة لا يظهر في الشرح؛ المفتاح يُقبل ببصمة ثابتة يملكها الصف غير المتغير دون القائمة المتقلبة.",
+        ],
+        en: [
+        "",
+        "Speed is never mentioned in the explanation; the key requirement is hashability with a stable fingerprint, which holds because a tuple never changes.",
+        "The explanation rejects the list because it mutates — its fingerprint changes with every edit — with no role for indexing.",
+        "Memory use never enters the explanation; a key is accepted for a stable fingerprint, which the unchanging tuple has and the mutating list lacks.",
         ],
       },
       correctIndex: 0,

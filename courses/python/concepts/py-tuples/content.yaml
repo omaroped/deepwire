@@ -70,44 +70,44 @@ steps:
   ar:
     - id: frozen
       title: الصف يتجمّد
-      narration: "أمامكم صف (10, 20, 30) داخل قوسين، وتحته محاولة تعديل t[0] = 99. الضوء الأحمر يشتعل فورًا: TypeError — الصف لا يقبل الكتابة بعد ولادته. القيمة تبقى كما وُلدت مهما ألححتم."
+      narration: "الفكرة: الصف يُكتب بين قوسين ولا يقبل التعديل بعد إنشائه، فأي كتابة على أحد عناصره تُرفض. على المسرح السطر ⁦t = (10, 20, 30)⁩ تحيط به شريطة مختومة بقفل، ثم ترتد عنها المحاولة ⁦t[0] = 99⁩ وتظهر علامة ⁦TypeError⁩. مثال بالأرقام: في الصف 3 عناصر هي 10 و20 و30، ومحاولة واحدة لكتابة 99 مكان الأول فشلت، فبقي الصف ⁦(10, 20, 30)⁩ كما وُلد. خطأ شائع: يظن مبتدئٌ أن ⁦t[0] = 99⁩ تغيّر العنصر الأول كما تفعل مع القائمة، والصحيح أنها ترفع ⁦TypeError⁩ ويبقى الصف كما هو. في الواقع: رسالة بايثون الفعلية لهذه المحاولة هي ⁦'tuple' object does not support item assignment⁩."
       duration: 10
     - id: read
       title: القراءة بالفهرس
-      narration: "لا حزن على القيود: t[0] يقرأ العنصر الأول و t[-1] الأخير، والشريحة t[0:2] تُخرج صفًا فرعيًا. القراءة كلها مفتوحة — الممنوع الوحيد هو الكتابة فوق عنصر قائم."
+      narration: "الفكرة: القراءة بالفهرس مفتوحة للصف، والفهرس يبدأ من 0 لا من 1، أما الكتابة على عنصر قائم فممنوعة. على المسرح السطر ⁦t[0]⁩ يعطي ⁦10⁩ وتحت الخانات أرقام الفهارس 0 و1 و2، ثم تظهر المحاولة ⁦t[0] = 99⁩ فيهتز الشريط وتُرفض بعلامة ⁦TypeError!⁩. مثال بالأرقام: ⁦t[0]⁩ يعطي ⁦10⁩ و⁦t[1]⁩ يعطي ⁦20⁩ و⁦t[-1]⁩ يعطي ⁦30⁩ والشريحة ⁦t[0:2]⁩ تعطي ⁦(10, 20)⁩. خطأ شائع: يظن مبتدئٌ أن العنصر الأول هو ⁦t[1]⁩ فيقرأ ⁦20⁩ بدل ⁦10⁩، والصحيح أن العدّ يبدأ من الصفر. في الواقع: صيغة الفهرس نفسها تعمل في القوائم والنصوص في بايثون، والفرق أن الصف لا يقبل الكتابة بها."
       duration: 10
     - id: unpack
       title: التعبئة والتفريغ
-      narration: "القيمتان 3 و 5 تُعبَّآن الآن في صف واحد اسمه point، ثم يُفرَّغ الصف في الاسمين x و y بسهمين متزامنين. هكذا تُرجع الدوال عدة نتائج دفعة واحدة: ظرفٌ واحد يُفتح عند المستلم."
+      narration: "الفكرة: التعبئة تجمع عدة قيم في صف واحد، والتفريغ يوزّع عناصر الصف على أسماء في سطر واحد. على المسرح تنزلق القيم 10 و20 و30 إلى خلايا العمود في السطر ⁦point = (10, 20, 30)⁩، ثم تُسحب نسخ منها إلى الأسماء في السطر ⁦x, y, z = point⁩. مثال بالأرقام: بعد التفريغ يصير ⁦x⁩ يساوي ⁦10⁩ و⁦y⁩ يساوي ⁦20⁩ و⁦z⁩ يساوي ⁦30⁩، فكل عنصر من العناصر الثلاثة وجد اسمه. خطأ شائع: يظن مبتدئٌ أنه يستطيع كتابة ⁦x, y = point⁩ ليأخذ أول اسمين فقط، والصحيح أن عدد الأسماء يجب أن يساوي عدد العناصر وإلا ظهر ⁦ValueError: too many values to unpack (expected 2)⁩. في الواقع: الدالة ⁦divmod(17, 5)⁩ ترجع الصف ⁦(3, 2)⁩ فيُفرَّغ مباشرة في اسمين."
       duration: 11
     - id: swap
       title: التبادل بسطر واحد
-      narration: "لدينا a = 1 و b = 2، والسطر a, b = b, a يعمل الآن: الطرف الأيمن يُعبَّأ صفًا مؤقتًا ثم يُفرَّغ معكوسًا. راقبوا القيمتين وهما تتبادلان المقعدَين — دون أي متغير مؤقت."
+      narration: "الفكرة: السطر ⁦a, b = b, a⁩ يبدّل قيمتي الاسمين دون متغير ثالث، لأن الطرف الأيمن يُحسب كاملًا في صف مؤقت قبل أي إسناد. على المسرح الصندوقان ⁦a⁩ و⁦b⁩ يتبادلان القيمتين: تنطلق قيمتان وتتقاطعان في الهواء ثم تستقر كل واحدة في الصندوق المقابل. مثال بالأرقام: قبل السطر ⁦a⁩ يساوي ⁦5⁩ و⁦b⁩ يساوي ⁦9⁩، وبعده ⁦a⁩ يساوي ⁦9⁩ و⁦b⁩ يساوي ⁦5⁩. خطأ شائع: يظن مبتدئٌ أن كتابة ⁦a = b⁩ ثم ⁦b = a⁩ تبدّل القيمتين، والصحيح أن النتيجة تصير ⁦9⁩ في الاثنين لأن القيمة ⁦5⁩ ضاعت عند أول إسناد. في الواقع: توثيق بايثون يقول إن الطرف الأيمن يُقيَّم أولًا قبل الإسناد، ولهذا يعمل التبادل بلا متغير مؤقت."
       duration: 11
     - id: key
       title: الصف مفتاحًا للقاموس
-      narration: "قاموس الإحداثيات يكبر أمامكم: المفتاح (21.4225, 39.8262) يُقبل بضوء أخضر ويفتح قيمة «الكعبة»، بينما يُرفض مفتاح القائمة بخطأ أحمر. بصمة الصف الثابتة هي التي تمنحه هذا الامتياز."
+      narration: "الفكرة: الصف قابل للتجزئة لأنه لا يتغير، فيصلح مفتاحًا في القاموس، أما القائمة المتغيرة فلا تصلح. على المسرح القاموس ⁦distances = {(\"جدة\", \"مكة\"): 79}⁩ يمرّ مفتاحه الصف عبر بوابة ⁦hash()⁩ فيُقبل ويستقر في الدرج ومعه القيمة ⁦79 km⁩، بينما تُرفض القائمة بعلامة ⁦unhashable⁩. مثال بالأرقام: في القاموس مفتاح واحد من صف فيه عنصران، وقيمته ⁦79⁩، أما كتابة ⁦[\"جدة\", \"مكة\"]⁩ مفتاحًا فتعطي ⁦TypeError: unhashable type: 'list'⁩. خطأ شائع: يظن مبتدئٌ أن كل صف يصلح مفتاحًا، والصحيح أن الصف الذي يحوي قائمة مثل ⁦([1], 2)⁩ يُرفض أيضًا بالخطأ نفسه لأن تجزئته تشمل عناصره. في الواقع: الصفوف مفاتيح شائعة لإحداثيات الشبكات مثل ⁦(3, 4)⁩. سؤال سريع: ماذا يحدث عند تنفيذ ⁦{[1, 2]: \"x\"}⁩؟ أ) يعمل ويحفظ المفتاح ب) ⁦TypeError⁩ ج) يتحول المفتاح إلى صف. الجواب: ب — القائمة قابلة للتغيير فلا تُجزَّأ، فيرفض بايثون المفتاح."
       duration: 12
   en:
     - id: frozen
       title: The tuple freezes
-      narration: "Before you is the tuple (10, 20, 30) inside parentheses, with an attempt below to write t[0] = 99. The red light flares instantly: TypeError — the tuple accepts no writing after its birth. The value stays as it was born, however you insist."
+      narration: "The idea: A tuple is written in parentheses and cannot be modified after creation, so any write to one of its elements is rejected. On stage the line t = (10, 20, 30) sits inside a sealed band with a lock, then the attempt t[0] = 99 bounces off it and a TypeError mark appears. Worked example: the tuple holds 3 elements, 10, 20 and 30, and one attempt to write 99 over the first failed, so the tuple stays (10, 20, 30) as it was born. Common mistake: Beginners think t[0] = 99 changes the first element as it would in a list — in truth it raises a TypeError and the tuple stays as it is. In real life: the actual Python message for this attempt is 'tuple' object does not support item assignment."
       duration: 10
     - id: read
       title: Reading by index
-      narration: "No grief over the restrictions: t[0] reads the first element and t[-1] the last, while the slice t[0:2] pulls out a sub-tuple. All reading is open — the only forbidden act is writing over an existing element."
+      narration: "The idea: Reading a tuple by index is open, and the index starts at 0, not 1, while writing over an existing element is forbidden. On stage the line t[0] gives 10 and the index numbers 0, 1 and 2 sit under the cells, then the attempt t[0] = 99 appears, the strip shakes and it is rejected with a TypeError! mark. Worked example: t[0] gives 10, t[1] gives 20, t[-1] gives 30 and the slice t[0:2] gives (10, 20). Common mistake: Beginners think the first element is t[1] and read 20 instead of 10 — in truth counting starts at zero. In real life: the same index syntax works on lists and strings in Python, and the difference is that a tuple does not accept writing through it."
       duration: 10
     - id: unpack
       title: Packing and unpacking
-      narration: "The two values 3 and 5 are now packed into one tuple named point, then the tuple is unpacked into the names x and y by two synchronized arrows. That is how functions return several results at once: one envelope, opened by the receiver."
+      narration: "The idea: Packing gathers several values into one tuple, and unpacking spreads the tuple's elements over names in one line. On stage the values 10, 20 and 30 slide into the cells of the column in the line point = (10, 20, 30), then copies are pulled off to the names in the line x, y, z = point. Worked example: after unpacking x equals 10, y equals 20 and z equals 30, so each of the 3 elements found its name. Common mistake: Beginners think they can write x, y = point to take only the first two names — in truth the number of names must equal the number of elements, otherwise ValueError: too many values to unpack (expected 2) appears. In real life: the function divmod(17, 5) returns the tuple (3, 2), which unpacks straight into two names."
       duration: 11
     - id: swap
       title: Swapping in one line
-      narration: "We hold a = 1 and b = 2, and the line a, b = b, a is at work: the right side is packed into a temporary tuple, then unpacked reversed. Watch the two values trade seats — with no temporary variable."
+      narration: "The idea: The line a, b = b, a swaps the values of two names without a third variable, because the whole right side is computed into a temporary tuple before any assignment. On stage the boxes a and b trade values: two values launch, cross in mid-air, then each settles in the opposite box. Worked example: before the line a equals 5 and b equals 9, and after it a equals 9 and b equals 5. Common mistake: Beginners think writing a = b and then b = a swaps the values — in truth both end up as 9 because the 5 was lost at the first assignment. In real life: the Python documentation says the right side is evaluated first, before the assignment, which is why the swap works with no temporary variable."
       duration: 11
     - id: key
       title: A tuple as dictionary key
-      narration: "The coordinates dictionary grows before you: the key (21.4225, 39.8262) is accepted with a green light and unlocks the value \"Kaaba\", while a list key is rejected in red. The tuple's stable fingerprint grants it that privilege."
+      narration: "The idea: A tuple is hashable because it never changes, so it can serve as a dictionary key, while the changeable list cannot. On stage the dictionary distances = {(\"جدة\", \"مكة\"): 79} sends its tuple key through the hash() gate, where it is accepted and settles in the drawer with the value 79 km, while the list is rejected with an unhashable mark. Worked example: the dictionary holds 1 key, a tuple with 2 elements, whose value is 79, while writing [\"جدة\", \"مكة\"] as a key gives TypeError: unhashable type: 'list'. Common mistake: Beginners think every tuple works as a key — in truth a tuple containing a list such as ([1], 2) is rejected with the same error because its hash covers its elements. In real life: tuples are common keys for grid coordinates such as (3, 4). Quick check: what happens when you run {[1, 2]: \"x\"}? a) it works and stores the key b) a TypeError c) the key turns into a tuple. Answer: b — a list is changeable so it cannot be hashed, and Python rejects the key."
       duration: 12
 loop:
   ar: قيمتان تُعبَّآن في صف، يُفرَّغان في الاسمين x و y، ثم يقفز الصف مفتاحًا يفتح خانة في قاموس

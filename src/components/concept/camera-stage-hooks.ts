@@ -65,14 +65,57 @@ export function usePointerPanOrbit(
     let lastX = 0;
     let lastY = 0;
     let moved = false;
+    /* D18-land (FINISH-LINE §5 box 3: "Drag works with a finger."):
+       ONE touch finger pans the camera horizontally. The stage keeps
+       touch-action "pan-y", so the browser owns vertical scroll
+       (pointercancel ends the gesture and the lesson scrolls) and
+       hands horizontal gestures to pointer events. Two fingers are
+       the pinch hook's job (useTouchPinchPan) — a second finger
+       hands the gesture over and the single-finger pan stands down. */
+    const touchIds = new Set<number>();
 
     const isPanGesture = (b: number) =>
       b === 0 || (b === 2 && !tiltRef.current && !lastShift);
 
     let lastShift = false;
 
+    const endTouch = (e: PointerEvent) => {
+      touchIds.delete(e.pointerId);
+      if (active && touchIds.size === 0) {
+        active = false;
+        el.style.cursor = "";
+        try {
+          el.releasePointerCapture(e.pointerId);
+        } catch {
+          /* synthetic/test pointers have no live capture */
+        }
+        if (moved) dismissHints();
+      }
+    };
+
     const onPointerDown = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return; // touch handled separately
+      if (e.pointerType === "touch") {
+        touchIds.add(e.pointerId);
+        if (touchIds.size > 1) {
+          /* second finger → pinch gesture; stand down (the pinch hook
+             owns two-finger pan+zoom) */
+          active = false;
+          el.style.cursor = "";
+          return;
+        }
+        active = true;
+        moved = false;
+        button = 0;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        try {
+          el.setPointerCapture(e.pointerId);
+        } catch {
+          /* synthetic pointers (laws) carry no live capture target */
+        }
+        el.style.cursor = "grabbing";
+        return;
+      }
       if (e.button !== 0 && e.button !== 2) return;
       active = true;
       moved = false;
@@ -93,7 +136,8 @@ export function usePointerPanOrbit(
       lastY = e.clientY;
       lastShift = e.shiftKey;
 
-      const orbiting = button === 2 && (tiltRef.current || e.shiftKey);
+      const isTouch = e.pointerType === "touch";
+      const orbiting = !isTouch && button === 2 && (tiltRef.current || e.shiftKey);
       if (orbiting) {
         // orbit: yaw follows x, pitch follows y (inverted)
         yaw.set(Math.max(-35, Math.min(35, yaw.get() - dx * 0.22)));
@@ -101,10 +145,21 @@ export function usePointerPanOrbit(
         return;
       }
       const rect = el.getBoundingClientRect();
+      if (isTouch) {
+        /* one-finger pan is HORIZONTAL only: dy is left to the page
+           scroll (touch-action pan-y); two-finger pan still moves both
+           axes via useTouchPinchPan */
+        setCam((cur) => clampPan(cur.x + dx, cur.y, cur.zoom, rect.width, rect.height));
+        return;
+      }
       setCam((cur) => clampPan(cur.x + dx, cur.y + dy, cur.zoom, rect.width, rect.height));
     };
 
     const onPointerUp = (e: PointerEvent) => {
+      if (e.pointerType === "touch") {
+        endTouch(e);
+        return;
+      }
       if (!active) return;
       active = false;
       el.style.cursor = "";

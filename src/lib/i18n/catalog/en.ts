@@ -97,7 +97,7 @@ export const en: Catalog = {
       guidedMode: "Guided",
       loopMode: "Loop",
       hintPan: "Right-drag to pan · mouse wheel to zoom",
-      hintPanTouch: "Drag with two fingers · pinch to zoom",
+      hintPanTouch: "Drag sideways with one finger to pan · pinch with two to zoom",
       focusStage: "Fullscreen",
       exitFocusStage: "Exit fullscreen",
       hintTilt: "Right-drag to tilt the scene",

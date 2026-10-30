@@ -69,45 +69,45 @@ en:
 steps:
   ar:
     - id: stdlib
-      title: البطاريات مرفقة
-      narration: "صندوق بايثون يُفتح أمامكم وتخرج منه وحدات جاهزة بلا تنزيل: datetime تعطي الوقت الآن، و json يحوّل البيانات، و random يقرر عشوائيًا. هذه المكتبة القياسية تسلَّمت مع اللغة نفسها — مئات الأدوات تعمل فورًا."
+      title: الوقوف على أكتاف الآخرين
+      narration: "الفكرة: المكتبة شيفرة كتبها غيرك، تستدعيها بأسطر قليلة فتصل إلى ما كان يحتاج منك أسطرًا كثيرة. على المسرح مبرمج وحيد في الأسفل، وثلاث بطاقات تكوّن درجًا من الأكتاف، وتصعد عليها نقطة حتى تبلغ الرف العالي. مثال بالأرقام: بين المبرمج والرف 3 بطاقات، ولا يبدأ أحد من الصفر لأن كل بطاقة منها شيفرة جاهزة. في الواقع: المكتبة القياسية نفسها شيفرة بايثون عادية، فالوحدة ⁦random⁩ ملف اسمه ⁦random.py⁩ داخل مجلد بايثون."
       duration: 10
     - id: pypi
-      title: المستودع العالمي PyPI
-      narration: "أمامكم سحابة المستودع العالمي: مئات آلاف المكتبات مصنّفة بالأسماء والوصف وعدد التنزيلات. اذكروا حاجتكم — رسمًا بيانيًا، طلب ويب، تعلّم آلة — لتجدوا عشرات المكتبات تنتظر اختياركم."
+      title: البطاريات مرفقة
+      narration: "الفكرة: بايثون تأتيك ومعها وحدات جاهزة تسمى المكتبة القياسية، فتعمل بعد ⁦import⁩ دون أي تنزيل. على المسرح رف عليه ⁦math⁩ و⁦random⁩ و⁦datetime⁩، ثم يظهر السطران ⁦import math⁩ و⁦print(math.sqrt(16))⁩ وتخرج النتيجة ⁦4.0⁩. مثال بالأرقام: على الرف 3 وحدات وعدد ما نُزّل منها 0، وجذر 16 يعطي ⁦4.0⁩. خطأ شائع: يظن مبتدئٌ أنه يكتب ⁦math.sqrt(16)⁩ مباشرة دون سطر الاستيراد، والصحيح أن الاسم لا يُعرف فيظهر ⁦NameError: name 'math' is not defined⁩. في الواقع: الوحدتان ⁦json⁩ و⁦datetime⁩ تأتيان مع بايثون كذلك ولا تحتاجان تثبيتًا."
       duration: 11
     - id: pip
-      title: pip install ينزّل
-      narration: "الأمر pip install requests يُنفَّذ الآن: الحزمة تُسحب من المستودع ومعها كل تبعياتها، وتستقر داخل بيئة المشروع. دقيقة واحدة تفصلكم عن شيفرة جرّبها ملايين المطورين قبلكم."
+      title: التثبيت من المستودع العالمي
+      narration: "الفكرة: الأمر ⁦pip install requests⁩ يجلب مكتبة خارجية من المستودع العالمي إلى بيئتك، فتصير جاهزة للاستيراد. على المسرح الأمر يُكتب في الطرفية وسحابة المستودع تُنزّل الحزمة بشريط تقدم، ثم تستقر الشارة ⁦requests⁩ بين حزم البيئة وتظهر العبارة ⁦Successfully installed requests⁩. مثال بالأرقام: أمر واحد يثبّت حزمة واحدة، وفي الإصدار 2.34.2 تعتمد ⁦requests⁩ على 4 حزم أخرى هي ⁦certifi⁩ و⁦charset_normalizer⁩ و⁦idna⁩ و⁦urllib3⁩. خطأ شائع: يظن مبتدئٌ أن ⁦pip install requests⁩ سطر يُكتب داخل ملف بايثون، والصحيح أنه أمر طرفية، وكتابته في الملف تعطي ⁦SyntaxError: invalid syntax⁩. في الواقع: ⁦pip⁩ ينزّل من المستودع العالمي ⁦PyPI⁩ افتراضيًا."
       duration: 11
     - id: use
-      title: من import إلى الاستخدام
-      narration: "بعد التثبيت يصبح requests مواطنًا في شيفرتكم: السطر import requests يجلبها، ثم r = requests.get(url) يجلب صفحة الويب في سطر واحد. هكذا يُبنى فوق أكتاف الآخرين: أنتم تكتبون سطر المعنى، والمكتبة تكتب آلاف أسطر الآلية."
+      title: عمالقة المجتمع
+      narration: "الفكرة: المكتبات الكبيرة تختصر عملًا ضخمًا في استدعاء من سطر واحد. على المسرح ثلاث بطاقات، في كل واحدة سطر استدعاء: ⁦requests.get(url)⁩ وبجانبه كرة أرضية، و⁦np.matmul(A, B)⁩ وبجانبه شبكة، و⁦pd.read_csv(file)⁩ وبجانبه جدول. مثال بالأرقام: 3 مكتبات في 3 أسطر، لكل واحدة علامة صح بعد نجاح عملها. خطأ شائع: يظن مبتدئٌ أن ⁦requests.get(url)⁩ تعمل بعد التثبيت وحده، والصحيح أنه بلا سطر ⁦import requests⁩ يظهر ⁦NameError: name 'requests' is not defined⁩. في الواقع: المكتبات الثلاث ⁦requests⁩ و⁦numpy⁩ و⁦pandas⁩ ليست في المكتبة القياسية، فتحتاج تثبيتًا بـ⁦pip⁩."
       duration: 11
     - id: venv
-      title: البيئة الافتراضية تعزل
-      narration: "مشروعان متجاوران أمامكم: القديم يحتاج إصدارًا قديمًا والجديد يريد الأحدث — البيئة الافتراضية لكلٍّ منهما رفٌّ مغلق لا يرى الآخر. وملف requirements يسجل القائمة فيستطيع زميلكم إعادة بناء الرف نفسه بأمر واحد — التعاون يصبح وصفة قابلة للتنفيذ."
+      title: مجتمع بايثون خلفك
+      narration: "الفكرة: تحت برنامجك مجتمع كبير من المكتبات، وكل مكتبة تُثبَّت ثم تُستورد قبل أن تعمل. على المسرح بطاقة ⁦برنامجك⁩ في الوسط تضيء، وتتصل بها نجوم المكتبات بخيوط واحدًا بعد آخر، وتحتها عبارة «المجتمع يقف خلفك». مثال بالأرقام: 8 نجوم و8 خيوط تنتهي كلها عند بطاقة واحدة. خطأ شائع: يظن مبتدئٌ أن ⁦import⁩ وحده يجلب المكتبة من الإنترنت، والصحيح أنه لا يثبّت شيئًا، فإن لم تكن مثبتة ظهر ⁦ModuleNotFoundError: No module named 'requests'⁩. في الواقع: يمكن أن يجمع برنامج واحد وحدة قياسية مثل ⁦math⁩ ومكتبة مثبتة مثل ⁦requests⁩ جنبًا إلى جنب. سؤال سريع: ماذا يحدث عند ⁦import requests⁩ إن لم تُثبَّت المكتبة؟ أ) تُنزَّل تلقائيًا ب) ⁦ModuleNotFoundError⁩ ج) ⁦NameError⁩. الجواب: ب — ⁦import⁩ يبحث عن المكتبة المثبّتة ولا ينزّلها، ولهذا نبدأ بـ⁦pip install⁩."
       duration: 12
   en:
     - id: stdlib
-      title: Batteries included
-      narration: "Python's box opens before you and ready modules emerge with no download: datetime gives the time right now, json converts data, random decides by chance. This is the standard library that shipped with the language itself — hundreds of tools working instantly."
+      title: "Standing on others' shoulders"
+      narration: "The idea: A library is code someone else wrote, which you call in a few lines to reach what would take you many lines. On stage a lone coder stands at the bottom, three cards form a staircase of shoulders, and a dot climbs them until it reaches the high shelf. Worked example: there are 3 cards between the coder and the shelf, and nobody starts from zero because each card is ready-made code. In real life: the standard library itself is ordinary Python code, so the module random is a file named random.py inside Python's folder."
       duration: 10
     - id: pypi
-      title: The global repository PyPI
-      narration: "Before you is the repository's cloud: hundreds of thousands of libraries classified by name, description and download counts. Name your need — a chart, a web request, machine learning — and you'll find dozens of libraries awaiting your choice."
+      title: Batteries included
+      narration: "The idea: Python arrives with ready modules called the standard library, which work after import with no download. On stage a shelf holds math, random and datetime, then the lines import math and print(math.sqrt(16)) appear and the result 4.0 comes out. Worked example: the shelf holds 3 modules and the number downloaded is 0, and the square root of 16 gives 4.0. Common mistake: Beginners write math.sqrt(16) directly with no import line — in truth the name is unknown, so NameError: name 'math' is not defined appears. In real life: the modules json and datetime also ship with Python and need no installation."
       duration: 11
     - id: pip
-      title: pip install downloads
-      narration: "The command pip install requests is executing now: the package is pulled from the repository along with all its dependencies, settling inside the project's environment. One minute separates you from code millions of developers ran before you."
+      title: Installing from the global repository
+      narration: "The idea: The command pip install requests brings an outside library from the global repository into your environment so it is ready to import. On stage the command is typed in the terminal and the repository cloud downloads the package with a progress bar, then the chip requests settles among the environment's packages and the line Successfully installed requests appears. Worked example: one command installs one package, and in version 2.34.2 requests depends on 4 other packages, certifi, charset_normalizer, idna and urllib3. Common mistake: Beginners think pip install requests is a line written inside a Python file — in truth it is a terminal command, and writing it in the file gives SyntaxError: invalid syntax. In real life: pip downloads from the global repository PyPI by default."
       duration: 11
     - id: use
-      title: From import to usage
-      narration: "After installation, requests becomes a citizen of your code: the line import requests fetches it, then r = requests.get(url) pulls the web page in a single line. That's building on others' shoulders: you write the line of meaning, the library writes thousands of lines of machinery."
+      title: "The community's giants"
+      narration: "The idea: The big libraries compress huge work into a one-line call. On stage there are three cards, each with a call line: requests.get(url) beside a globe, np.matmul(A, B) beside a grid, and pd.read_csv(file) beside a table. Worked example: 3 libraries in 3 lines, each with a check mark once its work succeeds. Common mistake: Beginners think requests.get(url) works after installation alone — in truth without the import requests line NameError: name 'requests' is not defined appears. In real life: the three libraries requests, numpy and pandas are not in the standard library, so they need installing with pip."
       duration: 11
     - id: venv
-      title: The virtual environment isolates
-      narration: "Two neighboring projects are before you: the old one needs an old version, the new one the latest — each has a virtual environment, a closed shelf blind to the other. And the requirements file records the list so a colleague can rebuild the very shelf with one command — collaboration becomes an executable recipe."
+      title: The community behind you
+      narration: "The idea: Beneath your program stands a large community of libraries, and each library is installed and then imported before it works. On stage the your-program card glows in the middle, library stars connect to it with threads one after another, and beneath it reads \"the community stands behind you\". Worked example: 8 stars and 8 threads all end at one card. Common mistake: Beginners think import alone fetches the library from the internet — in truth it installs nothing, so if the library is not installed ModuleNotFoundError: No module named 'requests' appears. In real life: one program can combine a standard module like math and an installed library like requests side by side. Quick check: what happens on import requests if the library is not installed? a) it downloads automatically b) ModuleNotFoundError c) NameError. Answer: b — import looks for an installed library and does not download it, which is why we start with pip install."
       duration: 12
 loop:
   ar: حزمة تُسحب من سحابة PyPI عبر pip لتستقر داخل بيئة افتراضية معزولة، ثم تُستدعى بـ import

@@ -375,6 +375,8 @@ function StepTry({ labels: L }: { labels: PyVariablesLabels }) {
         { x: 740, d: +5, label: "+5" },
       ].map((b) => (
         <motion.g key={b.x} style={{ cursor: "pointer", transformOrigin: `${b.x}px 250px` }} whileTap={{ scale: 0.85 }}
+          role="button" aria-label={b.label} tabIndex={0}
+          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.x < 480 ? setVal((v) => v + b.d) : setOther((v) => v + b.d); } }}
           onClick={() => (b.x < 480 ? setVal((v) => v + b.d) : setOther((v) => v + b.d))}>
           <circle cx={b.x} cy={250} r={17} fill="var(--card)" stroke={ACC} strokeWidth={1.6} />
           <Lbl x={b.x} y={251} size={15} weight={700} fill="var(--mod-python-text)">{b.label}</Lbl>

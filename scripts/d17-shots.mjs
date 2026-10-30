@@ -15,6 +15,7 @@ import { resolve } from "node:path";
 
 const BASE = process.env.DW_BASE ?? "http://localhost:3200";
 const CONCEPT = process.env.DW_CONCEPT ?? "rb-ik";
+const MODULE = process.env.DW_MODULE ?? "robotics"; // D17-py lane: DW_MODULE=python
 const TAG = process.env.DW_TAG ?? "after";
 const STEPS = process.env.DW_STEPS ? process.env.DW_STEPS.split(",").map(Number) : [1, 2, 3, 4, 5];
 const OUT = resolve(`docs/evidence/D/D17/${CONCEPT}`);
@@ -51,7 +52,7 @@ async function cardBox(page) {
 async function shoot(browser, { lang, vw, vh, step }, attempt = 1) {
   const page = await browser.newPage({ viewport: { width: vw, height: vh } });
   try {
-    await page.goto(`${BASE}/${lang}/robotics/${CONCEPT}?step=${step}`, { waitUntil: "domcontentloaded", timeout: 60000 });
+    await page.goto(`${BASE}/${lang}/${MODULE}/${CONCEPT}?step=${step}`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await page.waitForTimeout(1500);
     const accept = page.locator(".terms-accept");
     if (await accept.isVisible().catch(() => false)) {

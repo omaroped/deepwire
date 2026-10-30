@@ -41,12 +41,11 @@ const ANIM = join(ROOT, "src", "components", "animations");
 /* Debt: file → which active lane owns the fix (msg ref). Locked total below.
  * When the owner lands the fix, they delete the row and lower the ratchet. */
 const DEBT = {
-  "src/components/animations/python/py-variables-scene.tsx":
-    "w1 D14-py phone-scene lane — msgs/ (exact diff sent 2026-10-30)",
-  "src/components/animations/python/py-variables-scene-mobile.tsx":
-    "w1 D14-py phone-scene lane — msgs/ (exact diff sent 2026-10-30)",
+  // py-variables-scene{,-mobile} steppers debt landed by w1 (D17-py py-variables
+  // commit) — the w7-prescribed diff (msgs/20261030T0040Z-w7-to-w1.md): role,
+  // tabIndex, Enter/Space, aria-label; ratchet closed 2 -> 0.
 };
-const DEBT_RATCHET = 2; // current debt sites; may only shrink
+const DEBT_RATCHET = 0; // debt sites; may only shrink
 
 const NATIVE = new Set(["button", "a", "input", "textarea", "select", "option"]);
 const WIDGET_ROLES = new Set([

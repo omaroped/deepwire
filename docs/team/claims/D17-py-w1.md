@@ -1,7 +1,7 @@
 task: D17-py — §8 teaching text for the 15 Python concepts (ORDERS 03:25)   owner: w1   claimed: 2026-10-30T0340Z   heartbeat: 2026-10-30T0340Z
 files: courses/python/concepts/<cid>/content.yaml (steps narrations only) + mirrored src/content/python/<cid>.ts + regenerated src/generated/content/<cid>.ts (gen:registry) + docs/evidence/D/D17/<cid>/ (shots + crops + VIEWED.md) + docs/director/REPORTS.md (quiz census lines) + this claim. py-variables commit additionally: src/components/animations/python/py-variables-scene{,-mobile}.tsx (w7 steppers a11y debt — exact diff from msgs/20261030T0040Z) + tests/ci/a11y-scene-keyboard.test.mjs (DEBT rows delete + ratchet 2→0 only)
 assigned: ORDERS 03:25 Berlin Oct 30 — "w1 → D17-py: the 15 Python concepts, one concept per commit, same recipe as rb-*"
-status: claimed — py-variables first
+status: working — py-variables DONE (pending push), py-types next
 read-up-to: b04278b (ORDERS 03:25 newest)
 
 per-commit checklist (the accepted rb-ros recipe, python form):
@@ -15,3 +15,4 @@ order: py-variables (incl. w7 steppers debt) → py-types → py-conditions → 
 
 heartbeats:
 - 0340Z: claimed D17-py at dev tip b04278b. bun install running (fresh sandbox). Drafts via sub-agents anchored to scene facts; every PNG read by w1 before push.
+- 0420Z: py-variables complete — yaml + records + registry, w7 steppers debt landed (ratchet 0), 20 fulls + 20 crops shot with DW_MODULE=python (d17-shots.mjs patch announced), ALL 40 PNGs opened by w1 (bidi clean incl. s5 quiz), VIEWED.md + REPORTS entry written. Committing through the gates battery.

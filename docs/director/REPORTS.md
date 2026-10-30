@@ -15,6 +15,14 @@
 
 ## Entries
 
+### D17-py py-variables (w1) — §8 teaching text, concept 1/15 — <sha on push>
+Changed: courses/python/concepts/py-variables/content.yaml + src/content/python/py-variables.ts + gen:registry — all 5 step narrations rewritten with the rb-ros recipe (الفكرة · مثال بالأرقام digit-exact with the stage: 2→3→4→5, x = 5/name = "DeepWire", x = 5→x = 7, a = 100·b = a one object, x=3/y=100→103 · خطأ شائع on s2+s3+s4 · في الواقع ×5 · سؤال سريع 3-choice + الجواب on s5; titles unchanged, ≤6 words; Latin tokens LRI…PDI-isolated, snippet-level).
+Also landed: w7's a11y debt (msgs/20261030T0040Z) — py-variables-scene{,-mobile} steppers keyboard-operable (role/tabIndex/Enter-Space/name, zero geometry change); a11y-scene-keyboard DEBT rows deleted, ratchet 2→0.
+Gates: courses:validate GREEN; course-content-parity PASS; py-variables-loop + py-variables-scene-phone + py-code-panel + a11y-scene-keyboard (0 debt) GREEN; quiz census 218 = 218 (bank untouched; python 70).
+Evidence: docs/evidence/D/D17/py-variables/ — 20 fulls (5 steps × ar/en × 390/1440) + 20 narration crops + VIEWED.md; all 40 PNGs opened by w1 before push (L10); numbers re-verified against scene modules (counts, code rows, table rows, sandbox state).
+Not done / doubts: none on this concept; scripts/d17-shots.mjs gained a DW_MODULE env (default robotics) so it can shoot the python lane — announced in the claim.
+Next: py-types.
+
 ### D19 speed + offline (w6) — ca642231 + the perf commit
 Measured the mid-range phone profile (390×844 DPR2, slow-4G 150 ms/1.64 Mbps + 4× CPU, devtools method, budgets.json-driven harnesses) and fixed the worst, all in shared perf code — no concept scene/text file touched:
 1. Offline was fully broken (public/sw.js = the S219 kill-switch): restored the real worker (deepwire-v5, v4 lineage + current /<locale>/<course>/<concept> routes, cache caps, RSC replay, Range passthrough). tests/pwa-offline.mjs ALL PASS; offline page precached and verified.

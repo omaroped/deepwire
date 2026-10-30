@@ -1,3 +1,26 @@
+## Audit round — ORDERS 2026-10-30 04:45 (w3, the pill∩line family)
+The dns s4 reject generalized: no line strikes through a pill; a pill
+that rides a line keeps the line painted BEHIND it. tcp-udp audit
+(w3's own walkthrough, one concept):
+- Law 10 in tests/ci/tcp-udp-scene.test.mjs (born green, red-proof via
+  the SELFTEST — the sampler must fire on the synthetic dns strike and
+  stay silent on the gapped fix): s2's three handshake chips ride their
+  arrows (samples inside each pill box) and every arrow paints BEFORE
+  its chip; the lifelines stay +2 u clear of all three pills; s3's
+  delivered/lost/retransmit pills ride their lines (paint order pinned)
+  and the lost line stays clear of the other two pills; s4's row
+  template paints its line behind the row label; s1/s5 have no
+  line∩pill surface (s1's only line is the TCP icon's chain ticks).
+- All 10 frames re-shot this run (s1–s5 × AR/EN, 390×844 un-aided,
+  IHDR + md5 uniqueness), MD5SUMS.txt merged. Read protocol: s2+s3
+  (the law-relevant steps) at 100 % full size in both langs; s1/s4/s5
+  via full-width 3-up sheets. Verdict: NO DEFECTS — the w4 fixes
+  (the s3 pill sized off the cross, 7.8 u clearance) and w2's graze
+  tightening hold in both langs; the handshake arrows enter/exit
+  behind their chips cleanly.
+- scripts/d14tcpudp-scene-shots.mjs added (the d14dns pattern, DW_ONLY
+  retakes + MD5SUMS.txt merge).
+
 # VIEWED — tcp-udp after shots (L10, opened one by one; not from code)
 
 tcp-udp-s1-ar-390-after.png — two stacked protocol cards: TCP (chain-of-4 icon) and UDP (five free circles), big 52 u names; panel: الموثوق · مرتَّب · بطيء نسبيًا / سريع · بلا اتصال · بلا ضمان rows + the two traits — matches caption (two protocols, two philosophies): yes

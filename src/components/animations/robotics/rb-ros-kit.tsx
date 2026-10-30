@@ -217,8 +217,12 @@ export function GearGlyph({ x, y, color = AMBER }: { x: number; y: number; color
   );
 }
 
-/* the driver's wheel — spins while commands land (scene owns rotation) */
-export function WheelGlyph({ x, y, color = AMBER, r = 14 }: { x: number; y: number; color?: string; r?: number }) {
+/* the driver's wheel — spins while commands land (scene owns rotation).
+   Renamed WheelGlyph → NodeWheelIcon per ORDERS 06:15 task 2 (retire the
+   ALLOWED ratchet entry): this is the ROS graph DRIVER-NODE icon (a static
+   3-spoke wheel marker), not robot drawing — it must not carry a robot-
+   drawing name from LAW §8's banned list. Drawing itself is unchanged. */
+export function NodeWheelIcon({ x, y, color = AMBER, r = 14 }: { x: number; y: number; color?: string; r?: number }) {
   return (
     <g transform={`translate(${x} ${y})`} className="dw-glow-robotics">
       <circle r={r} fill="var(--card)" stroke={color} strokeWidth={2.6} />

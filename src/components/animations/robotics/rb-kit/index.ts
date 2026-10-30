@@ -25,5 +25,5 @@ export {
 export { MiniTaskGlyph } from "./mini-task-glyph";
 export { ScriptArm } from "./script-arm";
 export { WheelGlyph, ZoomWheel } from "./wheel-glyphs";
-export { SpinWheel, ServoArm } from "./actuator-glyphs";
+export { SpinWheel, ServoArm, CutawayServo, CutawayStepper, StepperDial, MagStep } from "./actuator-glyphs";
 export { visionFk2 } from "./vision-arm";

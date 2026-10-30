@@ -29,7 +29,7 @@ import { Scene, Lbl, Chip, Check, Cross } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { RbRosLabels } from "./rb-ros-scene-labels";
 import {
-  arrowHead, EyeGlyph, BrainGlyph, GearGlyph, WheelGlyph,
+  arrowHead, EyeGlyph, BrainGlyph, GearGlyph, NodeWheelIcon,
   PhotoFrameGlyph, CmdArrowGlyph, TopicPipe, MetreFloor,
   ROS_HZ, TOPICS_DUR, FLOW_DUR,
 } from "./rb-ros-kit";
@@ -246,7 +246,7 @@ function StepFlow({ labels: L, stepT }: { labels: RbRosLabels; stepT: number }) 
           glyph={i < 2 ? nodeGlyph(i, n.cx) : (
             <motion.g animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 2.4, ease: "linear" }}
               style={{ transformOrigin: "730px 240px" }}>
-              <WheelGlyph x={730} y={240} />
+              <NodeWheelIcon x={730} y={240} />
             </motion.g>
           )}
         />

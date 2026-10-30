@@ -25,7 +25,7 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Check, Cross } from "../shared";
 import type { RbRosLabels } from "./rb-ros-scene-labels";
 import {
-  arrowHead, clamp01, EyeGlyph, BrainGlyph, GearGlyph, WheelGlyph,
+  arrowHead, clamp01, EyeGlyph, BrainGlyph, GearGlyph, NodeWheelIcon,
   PhotoFrameGlyph, CmdArrowGlyph, TopicPipe, MetreFloor,
   ROS_HZ, TOPICS_DUR, FLOW_DUR,
 } from "./rb-ros-kit";
@@ -237,7 +237,7 @@ function MFlow({ labels: L, stepT }: { labels: RbRosLabels; stepT: number }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.4 }}>
         <motion.g animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 2.4, ease: "linear" }}
           style={{ transformOrigin: `${M_DRIVER_X}px 374px` }}>
-          <WheelGlyph x={M_DRIVER_X} y={374} />
+          <NodeWheelIcon x={M_DRIVER_X} y={374} />
         </motion.g>
       </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5, duration: 0.4 }}>

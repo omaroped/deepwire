@@ -67,18 +67,25 @@ const SMUGGLED = /<image\b|<use\b|<canvas\b|getContext\s*\(|dangerouslySetInnerH
 /* Historical offenders the owning lane still has to move (ratchet: shrink only).
  * Each entry: file relative to ROOT, name, reason, owner, anchor (a string that
  * must still exist in the file — for entries whose banned-name def is gone or
- * never was a definition). */
+ * never was a definition).
+ *
+ * Retired 2026-10-30 per ORDERS 06:15 task 2 (owner gone or free — w8 did the
+ * debt, list SHRANK 13 → 8, never grows):
+ *   - rb-ros-kit.tsx WheelGlyph: ROS graph DRIVER-NODE icon, never robot drawing
+ *     — renamed NodeWheelIcon (drawing byte-identical); entry dead.
+ *   - rb-actuators-scene-motors.tsx CutawayServo/CutawayStepper/StepperDial/
+ *     MagStep: drawing moved verbatim into rb-kit/actuator-glyphs.tsx; the
+ *     scene keeps only the N/S shared-Lbl composition (kit cannot import
+ *     shared). grep proof in docs/evidence/D/CODE/ratchet-retire-grep-proof.txt.
+ *   - w1 (loop rovers ×3) and w5 (ActMotorGlyph) were ASKED FIRST per the same
+ *     order (docs/team/msgs/20261030T0528Z-w8-to-w1.md / -w8-to-w5.md); their
+ *     entries stay until they say otherwise. */
 const ALLOWED = [
   { file: "src/components/animations/ambient/robotics/rb-planning-loop.tsx", name: "RobotGlyph", reason: "byte-identical twin of the planning loop robot; w1's lane is ACTIVE (rb-localization/slam/planning) — move assigned to w1, not this law lane", owner: "w1" },
   { file: "src/components/animations/ambient/robotics/rb-localization-loop.tsx", name: "RobotGlyph", reason: "byte-identical twin of the localization loop robot; w1's lane is ACTIVE — move assigned to w1", owner: "w1" },
   { file: "src/components/animations/ambient/robotics/rb-slam-loop-parts.tsx", name: "Rover", reason: "SMIL-driven rover mirrored from the kit construction inside <animate> structure; w1's lane is ACTIVE — move assigned to w1", owner: "w1" },
   { file: "src/components/animations/ambient/robotics/rb-sensors-loop-rover.tsx", name: "Rover", reason: "SMIL rig split-file rover, dims from rb-sensors-loop-samples; move = parametrise dims through the kit; owner g2 (rb-sensors) next round", owner: "g2" },
-  { file: "src/components/animations/robotics/rb-ros-kit.tsx", name: "WheelGlyph", reason: "ROS graph NODE icon (driver-node wheel), self-documented as not a robot; g2's rb-ros lane is OPEN — g2 decides icon vs kit", owner: "g2" },
   { file: "src/components/animations/robotics/rb-see-think-act-kit.tsx", name: "ActMotorGlyph", anchor: "ActMotorGlyph", reason: "actuation-node icon, self-documented as not a robot; w5's rb-see-think-act lane is OPEN", owner: "w5" },
-  { file: "src/components/animations/robotics/rb-actuators-scene-motors.tsx", name: "CutawayServo", reason: "teaching cutaway panel mixing shared Lbl text with hardware; kit must not import shared (its own barrel law) — pure-drawing extraction is lead/g2 debt", owner: "lead" },
-  { file: "src/components/animations/robotics/rb-actuators-scene-motors.tsx", name: "CutawayStepper", reason: "same Lbl-mixed teaching panel — lead/g2 debt", owner: "lead" },
-  { file: "src/components/animations/robotics/rb-actuators-scene-motors.tsx", name: "StepperDial", reason: "same Lbl-mixed teaching panel — lead/g2 debt", owner: "lead" },
-  { file: "src/components/animations/robotics/rb-actuators-scene-motors.tsx", name: "MagStep", reason: "same Lbl-mixed teaching panel — lead/g2 debt", owner: "lead" },
   { file: "src/components/animations/robotics/rb-actuators-scene.tsx", name: "WheelSpokes", anchor: "pol(cx, 430, 13, a)", reason: "raw spoke lines augmenting the KIT's wheels at the R5 view, pixel-tied to the kit axle positions — needs a kit-side aug API; lead/g2 debt", owner: "lead" },
   { file: "src/components/animations/robotics/rb-actuators-scene-mobile.tsx", name: "WheelSpokes", anchor: "spokes at the kit's axles", reason: "phone twin of the spoke augmentation — lead/g2 debt", owner: "lead" },
   { file: "src/components/animations/robotics/rb-vision-scene.tsx", name: "VisionArmPose", anchor: "Bearing x={BASE.x}", reason: "2R arm pose JSX depends on shared Bearing joint discs; kit cannot import shared — move needs Bearing in kit or a parametrised disc; owner g2 (rb-vision is done, next g2 round)", owner: "g2" },
@@ -109,7 +116,8 @@ for (const f of scanFiles) {
 }
 
 // the ratchet itself: the ALLOWED list must not have grown past this committed size
-strictEq("allowlist ratchet (shrink only)", ALLOWED.length, 13);
+// (13 at birth a7516844 → 8 after the ORDERS 06:15 retire; shrink-only)
+strictEq("allowlist ratchet (shrink only)", ALLOWED.length, 8);
 
 // no ALLOWED entry may point at a file that no longer exists
 for (const a of ALLOWED) {

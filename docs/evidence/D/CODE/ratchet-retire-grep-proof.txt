@@ -1,0 +1,37 @@
+ALLOWED ratchet retire — grep proof (ORDERS 06:15 task 2, Director IM)
+w8, 2026-10-30T0528Z · law: tests/ci/rb-kit-only.test.mjs · ratchet 13 → 8
+
+1) ros WheelGlyph — renamed NodeWheelIcon (graph-node icon, never robot drawing)
+   before: grep -c "export function WheelGlyph"  rb-ros-kit.tsx        -> 1
+   after : grep -c "export function WheelGlyph"  rb-ros-kit.tsx        -> 0
+   after : grep -c "export function NodeWheelIcon" rb-ros-kit.tsx      -> 1
+   after : any  "function WheelGlyph" rb-ros-kit.tsx                   -> 0 (only the rename note prose)
+   before: WheelGlyph refs in rb-ros-scene{,-mobile}.tsx               -> 2+2 = 4 (2 imports + 2 usages)
+   after : WheelGlyph refs in rb-ros-scene{,-mobile}.tsx               -> 0
+   Drawing body unchanged (x/y/color/r props, same strokes) — only the name,
+   which was colliding with LAW §8's banned robot-drawing names.
+
+2) actuators Cutaway family — drawing moved VERBATIM into rb-kit/actuator-glyphs.tsx
+   before: grep -cE "^export function (CutawayServo|CutawayStepper|StepperDial|MagStep)" rb-actuators-scene-motors.tsx -> 4
+   after : same grep -> 1  (the ONE left is the CutawayStepper wrapper:
+           shared-Lbl composition only — zero hardware strokes; kit cannot import shared)
+   before: grep -c "<rect|<circle|<line|<path" rb-actuators-scene-motors.tsx -> 34
+   after : same grep -> 0
+   after : grep -cE "^export function (CutawayServo|CutawayStepper|StepperDial|MagStep)" rb-kit/actuator-glyphs.tsx -> 4
+   verbatim-move diff vs 89bb9f9f (python, def bodies extracted and compared):
+     CutawayServo  byte-identical = True
+     StepperDial   byte-identical = True
+     MagStep       byte-identical = True
+     CutawayStepper differs ONLY in the marks parameterization (signature
+       nMark/sMark:string -> marks:ReactNode; the two Lbl nodes moved to the
+       scene-side wrapper at the same pol(cx,cy,30,180/0)+0.5 literals; all
+       drawing lines identical).
+
+3) law state after retire
+   ALLOWED entries: 13 -> 8 (5 removed: ros WheelGlyph + 4 scene-motors Cutaway)
+   strictEq pin updated 13 -> 8 (shrink-only direction; never grows)
+   bun tests/ci/rb-kit-only.test.mjs -> "140 files scanned · allowlist 8" ✓
+   Typecheck green; rb-kit / rb-ros / rb-actuators-signals / rb-d13 /
+   no-external-resources all green after the move.
+   w1 (loop rovers x3) and w5 (ActMotorGlyph) were ASKED FIRST per the order —
+   docs/team/msgs/20261030T0528Z-w8-to-w1.md, -w8-to-w5.md; their 4 entries stay.

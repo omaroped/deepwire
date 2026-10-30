@@ -27,7 +27,7 @@ import {
 } from "./py-tuples-scene-texts";
 import {
   ValueDot, TupleCell, TupleStrip, TupleColumn, NameSlot, WaxSeal,
-  Flight, Stamp, Fade, CodeT, SwapValue, arrowHead,
+  Flight, Stamp, Fade, SwapValue, arrowHead,
 } from "./py-tuples-kit";
 import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
@@ -165,6 +165,10 @@ function StepRead({ labels: L }: { labels: PyTuplesLabels }) {
       <Fade delay={2.9}>
         <Lbl x={394} y={300} size={12.5} weight={700} fill={GREEN}>{L.staysUnchanged}</Lbl>
       </Fade>
+      {/* §8 table (python3: t[0] → 10; t[0] = 99 → TypeError, t stays) */}
+      <Fade delay={1.5} dy={8}>
+        <PyVarsTable x={560} y={392} w={300} title={L.varsTitle} rows={[{ name: "t", value: "(10, 20, 30)" }]} />
+      </Fade>
       <Fade delay={1.7} dy={10}>
         <Chip x={300} y={448} label={L.readByIndex} color={GREEN} fontSize={12} h={27} />
       </Fade>
@@ -181,6 +185,12 @@ const PACK_ROWS = [
 ];
 
 function StepPack({ labels: L }: { labels: PyTuplesLabels }) {
+  /* the unpack line runs once the names pull their copies (3.45 s) */
+  const [unpacked, setUnpacked] = React.useState(false);
+  React.useEffect(() => {
+    const id = setTimeout(() => setUnpacked(true), 3450);
+    return () => clearTimeout(id);
+  }, []);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill={INK2}>{L.s3Hint}</Lbl>
@@ -246,18 +256,21 @@ function StepPack({ labels: L }: { labels: PyTuplesLabels }) {
         </Stamp>
       ))}
 
-      {/* the two one-line truths + verdict */}
+      {/* the D15 shared panel — pack runs, then unpack (3.45 s) */}
       <Fade delay={2.05}>
-        <CodeT x={280} y={420}>
-          <tspan fill={VIOLET}>point</tspan><tspan fill={INK2}> = </tspan><tspan fill={CYAN}>10, 20, 30</tspan>
-        </CodeT>
+        <PyCodePanel x={130} y={392} w={300} active={unpacked ? 1 : 0} size={14} lines={[
+          [["point", VIOLET], [" = ", INK2], ["10, 20, 30", CYAN]],
+          [["x, y, z", VIOLET], [" = ", INK2], ["point", CYAN]],
+        ]} />
       </Fade>
-      <Fade delay={3.45}>
-        <CodeT x={680} y={420}>
-          <tspan fill={VIOLET}>x, y, z</tspan><tspan fill={INK2}> = </tspan><tspan fill={CYAN}>point</tspan>
-        </CodeT>
+      {/* §8 table (python3: point = 10, 20, 30 → (10, 20, 30); x, y, z = point → 10 20 30) */}
+      <Fade delay={2.05}>
+        <PyVarsTable x={600} y={378} w={300} size={12.5} titleSize={13} title={L.varsTitle} rows={[
+          { name: "point", value: "(10, 20, 30)", fresh: !unpacked },
+          ...(unpacked ? PACK_ROWS.map((r) => ({ name: r.name, value: r.val, fresh: true })) : []),
+        ]} />
       </Fade>
-      <Stamp x={480} y={420} delay={3.85}><Check x={480} y={420} size={17} color={GREEN} /></Stamp>
+      <Stamp x={480} y={421} delay={3.85}><Check x={480} y={421} size={17} color={GREEN} /></Stamp>
     </motion.g>
   );
 }
@@ -315,6 +328,11 @@ function StepSwap({ labels: L, stepT }: { labels: PyTuplesLabels; stepT: number 
           <Check x={480} y={200} size={17} color={GREEN} />
         </motion.g>
       ) : null}
+      {/* §8 table (python3: a, b = 5, 9; a, b = b, a → a 9, b 5) */}
+      <PyVarsTable x={680} y={392} w={200} title={L.varsTitle} rows={[
+        { name: "a", value: u >= 0.97 ? "9" : "5", fresh: u >= 0.97 },
+        { name: "b", value: u >= 0.97 ? "5" : "9", fresh: u >= 0.97 },
+      ]} />
       <Fade delay={0.4} dy={10}>
         <Chip x={480} y={470} label={L.swapChip} color={ACC} fontSize={12} h={27} />
       </Fade>

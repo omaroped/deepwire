@@ -16,7 +16,7 @@ import {
 import {
   WaxSeal, TupleStrip, Flight, Stamp, Fade,
 } from "./py-tuples-kit";
-import { PyCodePanel } from "./py-code-panel";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import type { PyTuplesLabels } from "./py-tuples-labels";
 
@@ -26,6 +26,8 @@ const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 const INK2 = "var(--ink-2)";
+/* Python's repr quotes str keys with single quotes */
+const q = (v: string) => `'${v.slice(1, -1)}'`;
 
 /* ---------- Step 5: a tuple as dict key ---------- */
 
@@ -89,6 +91,15 @@ export function StepKey({ labels: L }: { labels: PyTuplesLabels }) {
       <Stamp x={490} y={288} delay={3.6}><Cross x={490} y={288} size={17} color={DANGER} /></Stamp>
       <Fade delay={3.8}>
         <Lbl x={600} y={310} size={12.5} weight={700} fill={DANGER}>unhashable</Lbl>
+      </Fade>
+
+      {/* §8 table (python3: repr → {('جدة', 'مكة'): 79}; the list key
+          raises TypeError, so distances keeps its one tuple key) */}
+      <Fade delay={2.95}>
+        <PyVarsTable x={712} y={414} w={236} title={L.varsTitle} rows={[{
+          name: "distances", value: `{(${q(PY_TUPLES_SCENE_T4)}, ${q(PY_TUPLES_SCENE_T5)}): 79}`, fresh: true,
+          valueNode: <>{"{("}<CodeTspan text={q(PY_TUPLES_SCENE_T4)} />{", "}<CodeTspan text={q(PY_TUPLES_SCENE_T5)} />{"): 79}"}</>,
+        }]} />
       </Fade>
 
       {/* the list attempt row + footer verdicts */}

@@ -121,31 +121,31 @@ export const pyFiles: BilingualConcept = {
       {
         "id": "modes",
         "title": "ثلاثة أبواب للملف",
-        "narration": "أمامكم ملف وثلاثة مفاتيح: \"r\" يفتح للقراءة فقط، و \"w\" يفتح للكتابة من الصفر — انتبهوا للممحاة بجانبه — و \"a\" يفتح للإلحاق في نهاية المحتوى. اختيار المفتاح قرار جوهري: الباب الخطأ قد يمحو عمل يوم كامل.",
+        "narration": "الفكرة: الدالة ⁦open⁩ تطلب اسم الملف ثم وضع الفتح، والوضع هو المفتاح الذي يحدد ما يحق لكم فعله بالملف. على المسرح ثلاثة أبواب ومفتاح واحد يطير من ⁦r⁩ إلى ⁦w⁩ إلى ⁦a⁩. مثال بالأرقام: السطر ⁦open(\"data.txt\", mode)⁩ يمرّ فيه المفتاح على 3 أبواب بالترتيب، ويضيء مصباح كل باب لحظة وصوله، والملف ⁦data.txt⁩ واحد خلف الأبواب الثلاثة؛ ملف حجمه 70 بايت يصير فارغًا بمجرد فتحه بالوضع ⁦w⁩ قبل أن تكتبوا فيه حرفًا. خطأ شائع: يظن مبتدئٌ أن ⁦w⁩ تضيف في آخر الملف مثل ⁦a⁩، والصحيح أن ⁦w⁩ تمحو المحتوى كله عند الفتح، و⁦a⁩ وحدها تُلحق دون أن تمحو. في الواقع: الصنف ⁦logging.FileHandler⁩ في ⁦Python⁩ يفتح ملف السجل بالوضع ⁦a⁩ افتراضيًا كي يبقى تاريخ الأحداث كله.",
         "duration": 11
       },
       {
         "id": "write",
         "title": "الكتابة بـ write()",
-        "narration": "وضع \"w\" يعمل الآن: الملف يُفتح فارغًا، وكل نداء لـ write() يصبّ سطرًا في داخله. لاحظوا أن \\n في نهاية كل نص هي التي تنقل الكتابة إلى سطر جديد — وحدها، بلا وساطة.",
+        "narration": "الفكرة: ⁦write⁩ تضع النص في الملف كما هو دون إضافة، ولا تنتقل إلى سطر جديد إلا إذا كتبتم ⁦\\n⁩ بأنفسكم. على المسرح تمرّ ثلاثة أسطر عبر المخزن المؤقت ثم تستقر دفعةً واحدة على القرص. مثال بالأرقام: السطر ⁦f.write(\"السطر الأول\" + \"\\n\")⁩ يكتب 12 حرفًا (11 حرفًا و⁦\\n⁩ واحدة)؛ والأسطر الثلاثة معًا 11 + 12 + 12 = 35 حرفًا، تُضاف إليها 3 رموز ⁦\\n⁩ فيصير الإجمالي 38 حرفًا، وهي في ⁦UTF-8⁩ تشغل 70 بايت على القرص. خطأ شائع: يظن مبتدئٌ أن ⁦write⁩ تنزل بسطر جديد تلقائيًا كما تفعل ⁦print⁩، والصحيح أن ⁦write(\"a\")⁩ ثم ⁦write(\"b\")⁩ تعطيان ⁦ab⁩ في سطر واحد. في الواقع: المخزن المؤقت يقلل مرات الكتابة على القرص البطيء، ولهذا قد لا يظهر النص في الملف حتى يُغلق أو يُفرَّغ المخزن.",
         "duration": 11
       },
       {
         "id": "read",
         "title": "ثلاث درجات للقراءة",
-        "narration": "الملف المكتوب يُقرأ الآن بثلاث طرق: read() يعيده نصًا واحدًا كبيرًا، و readline() ينتزع سطرًا واحدًا فقط، و readlines() يفككه إلى قائمة أسطر. الطريقة نفسها تُختار بحسب حجم الملف وما تريدون فعله به.",
+        "narration": "الفكرة: القراءة بثلاث درجات على الملف نفسه: ⁦read()⁩ تعيد كل المحتوى نصًا واحدًا، و⁦readline()⁩ تعيد سطرًا واحدًا، و⁦readlines()⁩ تعيد قائمة أسطر. على المسرح يصبّ كل منها في وعائه الخاص. مثال بالأرقام: على ملفنا ذي الأسطر الثلاثة تعيد ⁦read()⁩ نصًا واحدًا طوله 38 حرفًا، وتعيد ⁦readline()⁩ السطر ⁦\"السطر الأول\\n\"⁩ بطول 12 حرفًا، وتعيد ⁦readlines()⁩ قائمة فيها 3 عناصر. خطأ شائع: يظن مبتدئٌ أن رمز ⁦\\n⁩ يُحذف عند القراءة فيكون طول السطر الأول 11، والصحيح أنه يبقى في آخر السطر فيكون الطول 12. في الواقع: الملف الذي يبلغ غيغابايت لا يُقرأ بـ⁦read()⁩ لأنه يُحمَّل كله في الذاكرة، بل تُقرأ أسطره واحدًا واحدًا بحلقة ⁦for line in f⁩.",
         "duration": 12
       },
       {
         "id": "with",
         "title": "with يغلق عنكم",
-        "narration": "كتلة with تعمل أمامكم: الملف يُفتح عند الدخول، ثم حتى حين ينفجر خطأ أحمر في منتصفها — انظروا — يُغلق الملف عند الخروج تلقائيًا. لا ملفات معلقة ولا موارد مُسرَّبة؛ الضمان يشمل كل المصائر.",
+        "narration": "الفكرة: كتلة ⁦with⁩ تفتح الملف عند الدخول وتغلقه عند الخروج مهما جرى داخلها. على المسرح مساران يمرّان بالباب نفسه: مسار سليم ومسار ينفجر فيه خطأ في المنتصف. مثال بالأرقام: السطر ⁦with open(\"data.txt\") as f:⁩ يليه السطر ⁦process(f)⁩؛ المساران 2، وعدد الأبواب المغلقة في النهاية 2 من 2، وبعد الخطأ تكون قيمة ⁦f.closed⁩ هي ⁦True⁩. خطأ شائع: يظن مبتدئٌ أن الخطأ في منتصف الكتلة يترك الملف مفتوحًا فيلزم ⁦close()⁩ يدويًا، والصحيح أن ⁦with⁩ تغلقه في كل الأحوال حتى مع الخطأ. في الواقع: توصي وثائق ⁦Python⁩ باستخدام ⁦with⁩ عند التعامل مع الملفات لأنها تضمن الإغلاق دون كود إضافي.",
         "duration": 12
       },
       {
         "id": "encoding",
         "title": "الترميز يحفظ العربية",
-        "narration": "النص العربي نفسه يُكتب الآن في ملفين: الأول بلا ترميز محدد فيظهر لاحقًا رموزًا مشوهة، والثاني بترميز encoding=\"utf-8\" فيُقرأ سليمًا حرفًا حرفًا. هذا هو الفرق بين اتفاق صريح وتخمين.",
+        "narration": "الفكرة: الملف حروف لكنه يُخزَّن بايتات، والترميز هو الاتفاق على أي بايتات تمثل أي حرف. على المسرح كلمة عربية واحدة تعبر بوابتين: ⁦UTF-8⁩ تعيدها سليمة و⁦latin-1⁩ تشوّهها. مثال بالأرقام: كلمة ⁦مرحبا⁩ فيها 5 حروف تُكتب في ⁦UTF-8⁩ بـ10 بايتات هي ⁦D9 85 D8 B1 D8 AD D8 A8 D8 A7⁩؛ فإذا قُرئت بترميز ⁦latin-1⁩ صارت 10 رموز مشوهة بدل 5 حروف، وتظهر على المسرح ⁦Ù…Ø±Ø­Ø¨Ø§⁩. خطأ شائع: يظن مبتدئٌ أن الملف يحمل معه اسم ترميزه فيُقرأ صحيحًا من تلقاء نفسه، والصحيح أن البايتات لا تحمل اسم الترميز، فلا بد أن يتفق عليه من يكتب ومن يقرأ، كما في ⁦encoding=\"utf-8\"⁩. في الواقع: يشترط معيار ⁦JSON⁩ (⁦RFC 8259⁩) أن تُتبادل النصوص بترميز ⁦UTF-8⁩، لأن الاتفاق الصريح يمنع التخمين. سؤال سريع: كم بايتًا تشغل كلمة ⁦مرحبا⁩ في ⁦UTF-8⁩ هنا؟ أ) 5 ب) 10 ج) 12. الجواب: ب — لكل حرف من الحروف الخمسة بايتان، فالمجموع 10.",
         "duration": 12
       }
     ],
@@ -153,31 +153,31 @@ export const pyFiles: BilingualConcept = {
       {
         "id": "modes",
         "title": "Three doors to a file",
-        "narration": "Before you are a file and three keys: \"r\" opens for reading only, \"w\" opens for writing from scratch — note the eraser beside it — and \"a\" opens for appending at the end of the content. Choosing the key is a weighty decision: the wrong door can erase a whole day's work.",
+        "narration": "The idea: open takes a file name and then an opening mode, and the mode is the key that decides what you may do with the file. On stage there are three doors and one key that flies from r to w to a. Worked example: in the line open(\"data.txt\", mode) the key passes 3 doors in order and each door's lamp lights the moment it arrives, while the one file data.txt waits behind all three; a file of 70 bytes becomes empty the moment it is opened with mode w, before you write a single character. Common mistake: Beginners think w adds at the end of the file like a does — in truth w wipes the whole content on open, and only a appends without wiping. In real life: the logging.FileHandler class in Python opens the log file in mode a by default so the whole history of events is kept.",
         "duration": 11
       },
       {
         "id": "write",
         "title": "Writing with write()",
-        "narration": "Mode \"w\" is at work now: the file opens empty, and each call to write() pours a line inside it. Notice that the \\n at the end of each text is what moves writing to a new line — it alone, with no intermediary.",
+        "narration": "The idea: write puts the text in the file exactly as given, with no extras, and it only moves to a new line if you write \\n yourself. On stage three lines cross the buffer and then settle on disk in one batch. Worked example: the line f.write(\"السطر الأول\" + \"\\n\") writes 12 characters (11 letters and one \\n); the three lines together are 11 + 12 + 12 = 35 characters, plus 3 \\n marks makes 38 in total, and in UTF-8 they take 70 bytes on disk. Common mistake: Beginners think write drops to a new line automatically the way print does — in truth write(\"a\") then write(\"b\") give ab on a single line. In real life: the buffer cuts the number of writes to the slow disk, which is why the text may not show in the file until it is closed or the buffer is flushed.",
         "duration": 11
       },
       {
         "id": "read",
         "title": "Three grades of reading",
-        "narration": "The written file is now being read three ways: read() returns it as one big text, readline() plucks a single line only, and readlines() breaks it into a list of lines. The method itself is chosen by the file's size and what you mean to do with it.",
+        "narration": "The idea: Reading comes in three grades on the same file: read() returns all the content as one string, readline() returns one line, and readlines() returns a list of lines. On stage each pours into its own vessel. Worked example: on our three-line file, read() returns one string 38 characters long, readline() returns the line \"السطر الأول\\n\" which is 12 characters long, and readlines() returns a list of 3 items. Common mistake: Beginners think the \\n mark is dropped on reading so the first line would have length 11 — in truth it stays at the end of the line, so the length is 12. In real life: a file that is a gigabyte is not read with read() because all of it would load into memory; its lines are read one at a time with a for line in f loop.",
         "duration": 12
       },
       {
         "id": "with",
         "title": "with closes for you",
-        "narration": "A with block is running before you: the file opens on entry, and then — watch — even when a red error explodes midway, the file closes automatically on exit. No dangling files, no leaked resources; the guarantee covers every fate.",
+        "narration": "The idea: A with block opens the file on entry and closes it on exit, whatever happens inside. On stage two lanes pass through the same door: a smooth one and one where an error explodes midway. Worked example: the line with open(\"data.txt\") as f: is followed by the line process(f); there are 2 lanes, the number of doors closed at the end is 2 of 2, and after the error the value of f.closed is True. Common mistake: Beginners think an error in the middle of the block leaves the file open so close() is needed by hand — in truth with closes it in every case, even on error. In real life: the Python documentation recommends using with when dealing with files because it guarantees closing without extra code.",
         "duration": 12
       },
       {
         "id": "encoding",
         "title": "Encoding keeps Arabic safe",
-        "narration": "The same Arabic text is being written into two files: the first with no encoding specified shows up later as garbled symbols, the second with encoding=\"utf-8\" reads back sound, letter by letter. That is the difference between an explicit agreement and a guess.",
+        "narration": "The idea: A file holds letters but is stored as bytes, and the encoding is the agreement on which bytes stand for which letter. On stage one Arabic word crosses two gates: UTF-8 returns it intact and latin-1 mangles it. Worked example: the word مرحبا has 5 letters and in UTF-8 it is written as 10 bytes, D9 85 D8 B1 D8 AD D8 A8 D8 A7; read with latin-1 it becomes 10 garbled symbols instead of 5 letters, and the stage shows Ù…Ø±Ø­Ø¨Ø§. Common mistake: Beginners think a file carries its own encoding name and so reads back correctly by itself — in truth bytes carry no encoding name, so the writer and the reader must agree on one, as with encoding=\"utf-8\". In real life: the JSON standard (RFC 8259) requires text to be exchanged in UTF-8, because an explicit agreement prevents guessing. Quick check: how many bytes does the word مرحبا take in UTF-8 here? a) 5 b) 10 c) 12. Answer: b — each of the five letters takes two bytes, so the total is 10.",
         "duration": 12
       }
     ]

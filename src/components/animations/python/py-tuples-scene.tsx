@@ -154,7 +154,7 @@ function StepRead({ labels: L }: { labels: PyTuplesLabels }) {
       {/* the write attempt: danger row, shock ring, shake, Cross, unchanged */}
       <Fade delay={1.9} dy={12}>
         {/* the D15 shared panel — the rejected write keeps its red edge */}
-        <PyCodePanel x={560} y={336} w={300} size={14.5} stroke={DANGER} lines={[[["t", VIOLET], ["[0]", CYAN], [" = ", INK2], ["99", CYAN]]]} />
+        <PyCodePanel x={560} y={336} w={300} size={14.5} stroke={DANGER} active={0} lines={[[["t", VIOLET], ["[0]", CYAN], [" = ", INK2], ["99", CYAN]]]} />
       </Fade>
       <motion.circle cx={310} cy={216} r={20} fill="none" stroke={DANGER} strokeWidth={2}
         initial={{ opacity: 0.7, r: 20 }} animate={{ opacity: 0, r: 48 }} transition={{ delay: 2.15, duration: 0.6, ease: "linear" }} />

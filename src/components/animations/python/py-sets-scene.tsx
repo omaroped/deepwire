@@ -182,8 +182,10 @@ function StepAddDiscard({ labels: L }: { labels: PySetsLabels }) {
       {/* readouts: the len row ticks 4 → 3; membership note; captions */}
       <Fade delay={0.6} y={8}>
         {/* the D15 shared panel — the len readout row crossfades
-            4 → 3 as the duplicate dissolves (ReactNode row) */}
-        <PyCodePanel x={150} y={430} w={230} lines={[
+            4 → 3 as the duplicate dissolves (ReactNode row); a value
+            readout, not a program line — active={-1} declared EXPLICITLY
+            (audit L7) */}
+        <PyCodePanel x={150} y={430} w={230} active={-1} lines={[
           <g key="len-row">
             <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ delay: 0, duration: 4.0, times: [0, 0.075, 0.85, 0.9] }}>
               <text className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">{`len(my_set) = 4`}</text>

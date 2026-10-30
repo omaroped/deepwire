@@ -30,6 +30,8 @@ import type { PyOopLabels } from "./py-oop-labels";
 import { PY_OOP_SCENE_X1 } from "./py-oop-scene-texts";
 import { ACC, CYAN, GREEN, AMBER, VIOLET, clamp01, win, routeAt, arrowHead, Pop, Fade, BlueprintFrame, RobotGlyph, FieldRow, MethodBox, MethodLbl, GhostSlot, ClassBox } from "./py-oop-kit";
 import { PyCodePanel } from "./py-code-panel";
+/* D15 skip: no PyVarsTable in this scene — the instance card IS the
+   value display (D15 final report deviation; ORDERS 01:10 audit re-verified). */
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
@@ -317,7 +319,7 @@ function StepSuper({ labels: L, stepT }: { labels: PyOopLabels; stepT: number })
           flash stays (the super()-call semantic, painted after the rows
           exactly as accepted, re-tracked onto the 26 u row pitch) */}
       <Fade delay={0.25} y={-8}>
-        <PyCodePanel x={240} y={149} w={480} size={13.5} lines={[
+        <PyCodePanel x={240} y={149} w={480} size={13.5} active={1} lines={[
           <text key="init-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
             <tspan fill={AMBER}>def </tspan>
             <tspan fill={CYAN}>__init__</tspan>

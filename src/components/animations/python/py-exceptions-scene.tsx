@@ -24,7 +24,7 @@ import type { GuidedSceneProps } from "../registry";
 import type { PyExceptionsLabels } from "./py-exceptions-labels";
 import { PY_EXCEPTIONS_SCENE_X1, PY_EXCEPTIONS_SCENE_X2, PY_EXCEPTIONS_SCENE_X3 } from "./py-exceptions-scene-texts";
 import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, win, bez, Pop, Fade, ErrorDot, TypedDot, NetGlyph, LaneBlock, ArrowHead, FlashRect, Ripple, TypeLine } from "./py-exceptions-kit";
-import { PyCodePanel } from "./py-code-panel";
+import { PyCodePanel } from "./py-code-panel"; /* D15 skip: no PyVarsTable — the recovered-n card IS the value display (D15 deviation, ORDERS 01:10 audit) */
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
@@ -124,6 +124,9 @@ function StepHalt({ labels: L }: { labels: PyExceptionsLabels }) {
 
 function StepNet({ labels: L, stepT }: { labels: PyExceptionsLabels; stepT: number }) {
   const u = clamp01(stepT);
+  /* D15-audit running line: try/int (row 0) until the catch lands at
+     the accepted 0.62 boundary, then except (row 1) — bar == flash row */
+  const active = win(u, 0.62, 0.1) > 0 ? 1 : 0;
   const draw = win(u, 0.05, 0.25);
   const stretch = 1 + 0.22 * Math.sin(Math.min(1, win(u, 0.55, 0.18)) * Math.PI);
   const fall = win(u, 0.3, 0.25);
@@ -139,7 +142,7 @@ function StepNet({ labels: L, stepT }: { labels: PyExceptionsLabels; stepT: numb
           green catch-flash stays (the caught semantic, painted after
           the rows exactly as accepted, re-tracked onto the 26 u pitch) */}
       <Fade delay={0.2} y={-8}>
-        <PyCodePanel x={270} y={151} w={420} size={13.5} lines={[
+        <PyCodePanel x={270} y={151} w={420} size={13.5} active={active} lines={[
           <text key="try-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
             <tspan fill={AMBER}>try</tspan>
             <tspan fill="var(--ink-2)">:</tspan>
@@ -328,7 +331,7 @@ function StepRaise({ labels: L }: { labels: PyExceptionsLabels }) {
           as accepted, re-tracked onto the 26 u pitch); the if/raise rows
           keep their Python indent in the token text */}
       <Fade delay={0.2} y={-8}>
-        <PyCodePanel x={230} y={160} w={500} size={13.5} lines={[
+        <PyCodePanel x={230} y={160} w={500} size={13.5} active={2} lines={[
           <text key="def-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
             <tspan fill={AMBER}>def</tspan>
             <tspan fill={CYAN}> set_age</tspan>

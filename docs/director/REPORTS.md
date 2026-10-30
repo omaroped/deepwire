@@ -570,18 +570,34 @@ home-robot loop rate; note cites the rb-sta pin). Evidence:
 docs/evidence/D/D17/rb-see-think-act/ (20 fulls + 20 card crops + VIEWED.md, L21
 card-anchor framing).
 
-### D17 rb-ros §8 teaching text (w1, this push — g2's retired concept, Omar 00:43 order)
-5 steps rewritten AR-first, EN mirror; law-pinned numbers only (ROS_HZ image 30 /
-cmdVel 20 / tf 50, 3:2 convoy at PACKET_SLOW 15, world 1.6 × 0.6 m on a 0.2 m grid,
-obstacle cell 0.2 m, chassis 0.40 × 0.30 m at (0.9, 0.3), TF 4 frames / 3 edges).
-خطأ شائع s1/s2/s3/s4, في الواقع every step, سؤال سريع on s5 (TF chaining) with
-instant answer. L10 caught a live bidi defect in the first shot round (leading
-slashes of /camera /planner /driver /image /cmd_vel /tf rendered trailing) — fixed
-with the rb-frames LRI…PDI isolate on all 10 AR tokens, evidence fully re-shot and
-re-verified. Census 218 = 218 (45/45, robotics 75) — text-only pass, banks untouched.
-Evidence: docs/evidence/D/D17/rb-ros/ (20 fulls + 20 card crops + VIEWED.md, L21
-card-anchor framing; D17 now 15/15 with rb-ros included). Disclosure: the rb-ros
-law's yaml duration check windows 400 bytes from id: to duration: — the §8 narrations
-outgrew it (accepted lane texts run 600–700 chars), so the duration: key was moved
-above narration: in this concept's yaml (order-free for YAML mappings and the schema
-shape() law; values still 12/12, law untouched, 106/106 green).
+### D15-audit — the Python code-panel/vars-table audit (w5, ORDERS 01:10 Berlin Oct 30)
+Re-audited w2's closed D15 lane at the current tip against FINISH-LINE §1 ("every
+Python concept shows the code line that is running and the variables table") and
+DIRECTOR §8 Python clause. Verdict: panel adopted + rendered in 14/14 adopted
+desktop scenes (ledger stands); <PyVarsTable rendered in 12/14 (py-oop and
+py-exceptions carry the documented D15 deviations — the instance card / the
+recovered-n card IS the value display; now marked in-source so the skip is
+machine-checkable); py-modules DOES render the table (the D15 report's skip
+line is stale); py-operators N/A verdict re-verified (ExprTile/CmpRow/LogicRow/
+TreeEval, no multi-line program); no kit defines a competing local CodePanel;
+all 15 py concepts phone-un-hidden (w1's audit).
+GAPS FOUND AND FIXED (law red→green, one fix commit):
+- py-exceptions rendered 2 panels with no running line (active defaulted −1).
+  s2 now drives the bar with stepT: row 0 (try: n = int("")) until the accepted
+  catch boundary (win 0.62), then row 1 (except: n = 0) — the bar lands on the
+  accepted catch-flash row; s5 bar on the raise row (active={2}).
+- py-tuples rejected-write panel: active={0} (the attempted line that raises);
+  py-oop super step: active={1}; py-functions def panel + py-sets len readout:
+  explicit active={-1} with in-source justification (an idle display is honest;
+  a silent one is not).
+- New laws in tests/ci/py-code-panel.test.mjs (tightening only): L6 vars-table
+  contract machine-checkable (renders <PyVarsTable OR an explicit "D15 skip:"
+  marker); L7 every <PyCodePanel usage declares active= (no silent −1) — RED
+  before the fix: 7 failures across py-functions/py-sets/py-tuples/py-oop/
+  py-exceptions; GREEN after: 0. L8 single machinery (no kit-local CodePanel).
+Census: not a quiz/bank pass — no yaml touched; banks unchanged (218/218
+per the D17 series; no census delta expected or made).
+Evidence: docs/evidence/D/D15-audit/ — 16 full-viewport PNGs (fix concept 8/8
+ar+en × 390/1440; 8 tip spot-checks ar 1440) + narration crops, ALL fulls opened
+(VIEWED.md); shots via the new scripts/d15-audit-shots.mjs (the d17 card-anchor
+flow, python URLs).

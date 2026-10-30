@@ -20,7 +20,16 @@
  *       w1's lane and are not required here) — py-loops is the §8
  *       model and must always be first in the list;
  *   L5  the variables table marks the write that just happened
- *       (the fresh edge marker exists in the source).
+ *       (the fresh edge marker exists in the source);
+ *   L6  (D15-audit, ORDERS 01:10) the vars-table contract is
+ *       machine-checkable: every adopted desktop scene renders
+ *       <PyVarsTable OR carries an explicit "D15 skip:" marker
+ *       comment naming the documented deviation;
+ *   L7  (D15-audit) every <PyCodePanel usage declares its running
+ *       line explicitly (active=) — the −1 default paints no bar,
+ *       and "the code line that is running" must be shown;
+ *   L8  (D15-audit) single machinery: no python kit defines a
+ *       competing local CodePanel.
  */
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -63,5 +72,34 @@ ok("py-loops uses BOTH the panel and the variables table", loopsScene.includes("
 
 /* ---------- L5: the fresh-write marker ---------- */
 ok("vars table marks the fresh write (green edge marker)", panel.includes("r.fresh") && panel.includes("var(--net-green)"));
+
+/* ---------- L6: the vars-table contract, machine-checkable ---------- */
+for (const c of ADOPTED) {
+  const scene = readFileSync(join(sceneDir, `${c}-scene.tsx`), "utf8");
+  ok(`${c}: renders <PyVarsTable or carries an explicit D15 skip marker`,
+    scene.includes("<PyVarsTable") || scene.includes("D15 skip:"));
+}
+
+/* ---------- L7: every panel declares its running line ---------- */
+for (const c of ADOPTED) {
+  const scene = readFileSync(join(sceneDir, `${c}-scene.tsx`), "utf8");
+  const chunks = scene.split("<PyCodePanel").slice(1);
+  let declared = 0, missing = [];
+  for (const ch of chunks) {
+    const stop = ch.indexOf("lines={");
+    const head = stop === -1 ? ch.slice(0, 400) : ch.slice(0, stop);
+    if (/active=\{/.test(head) || /active=\{/.test(ch.slice(0, 400))) declared++; else missing.push(c);
+  }
+  ok(`${c}: all ${chunks.length} panel usage(s) declare active= (no silent −1 bar)`,
+    chunks.length === 0 || missing.length === 0);
+}
+
+/* ---------- L8: single machinery — no competing local CodePanel ---------- */
+import { readdirSync } from "node:fs";
+for (const f of readdirSync(sceneDir)) {
+  if (!f.endsWith("-kit.tsx")) continue;
+  const src = readFileSync(join(sceneDir, f), "utf8");
+  ok(`${f}: defines no competing local CodePanel`, !/(function|const) CodePanel\b/.test(src));
+}
 
 process.exit(failures() === 0 ? 0 : 1);

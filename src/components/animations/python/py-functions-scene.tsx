@@ -253,13 +253,12 @@ function StepScope({ labels: L }: { labels: PyFunctionsLabels }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s4Hint}</Lbl>
 
-      {/* the D15 shared panels — the def line sits idle (the default
-            lives there), the call line runs */}
+      {/* the D15 shared panels — the def line sits idle (the default lives there), the call line runs; active={-1} explicit (audit L7) */}
       <Fade delay={0.2}>
         <PyCodePanel
           x={240}
           y={153}
-          w={480}
+          w={480} active={-1}
           lines={[[["def ", AMBER], ["tea", CYAN], ["(", "var(--ink-2)"], ["count", VIOLET], [", ", "var(--ink-2)"], ["cups", VIOLET], [" = ", "var(--ink-2)"], ["3", CYAN], ["):", "var(--ink-2)"]]]}
         />
       </Fade>

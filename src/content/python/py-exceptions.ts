@@ -64,35 +64,35 @@ export const pyExceptions: BilingualConcept = {
         id: "crash",
         title: "الخطأ يوقف كل شيء",
         narration:
-          "السطر int(\"abc\") يُنفَّذ الآن: بايثون ترفع كائنًا أحمر من نوع ValueError فيتوقف البرنامج كله فورًا — الأسطر التالية لا تُنفَّذ أبدًا. دون شبكة، خطأ صغير يُسقط برنامجًا كاملًا.",
+          "الفكرة: حين يفشل سطر ترفع ⁦Python⁩ استثناءً، وهو كائن خطأ، ويتوقف البرنامج عند ذلك السطر فلا يُنفَّذ ما بعده. على المسرح خط زمني من 5 محطات يحيا ثم يموت عند الانفجار. مثال بالأرقام: تنجح المحطتان ⁦start⁩ و⁦load⁩، وتفشل المحطة الثالثة ⁦int(\"\")⁩ برسالة ⁦ValueError: invalid literal for int() with base 10: ''⁩، فتبقى المحطتان ⁦save()⁩ و⁦done⁩ بلا تنفيذ: 2 نجحتا و1 فشلت و2 لم تُنفَّذ. خطأ شائع: يظن مبتدئٌ أن البرنامج يكمل الأسطر التالية رغم الخطأ، والصحيح أنه يتوقف كله عند السطر الفاشل ما لم يوجد من يلتقط الخطأ. في الواقع: نص ⁦Traceback⁩ الذي يطبعه ⁦Python⁩ يخبركم بنوع الخطأ وبالسطر الذي سقط عنده، وهو أول ما يُقرأ عند البحث عن عطل.",
         duration: 11,
       },
       {
         id: "catch",
         title: "شبكة try / except",
         narration:
-          "السطر الخطير نفسه محتمٍ الآن داخل try، وتحته except ValueError ممدودة. انظروا: الاستثناء يُرفع لكن الشبكة تتلقفه، وتُنفَّذ خطة الإنقاذ، ثم يواصل البرنامج أسطره التالية كأن شيئًا لم يكن.",
+          "الفكرة: الكتلة ⁦try⁩ تحمي السطر الخطر، والكتلة ⁦except⁩ تحدد ماذا يحدث إن رُفع الخطأ فيتابع البرنامج بعدها. على المسرح تُمدّ شبكة تلتقط كرة الخطأ الحمراء. مثال بالأرقام: السطر ⁦try:  n = int(\"\")⁩ يرفع ⁦ValueError⁩، فيُنفَّذ السطر ⁦except ValueError:  n = 0⁩، وتظهر على المسرح البطاقة ⁦n = 0⁩ ويتابع البرنامج بـ⁦n⁩ تساوي 0. خطأ شائع: يظن مبتدئٌ أن ⁦try⁩ تمنع حدوث الخطأ أصلًا، والصحيح أن الخطأ يحدث فعلًا ثم تلتقطه ⁦except⁩ فتحوّله إلى خطة بديلة. في الواقع: حقول الأرقام التي يكتبها المستخدم هي أشهر مصدر لـ⁦ValueError⁩، ولهذا تُحاط عادةً بـ⁦try⁩ و⁦except⁩.",
         duration: 11,
       },
       {
         id: "types",
         title: "التقطوا النوع المحدد",
         narration:
-          "أربعة أنواع شائعة تمرّ أمامكم: ValueError لقيمة فاسدة، و KeyError لمفتاح غائب، و FileNotFoundError لملف مفقود، و TypeError لنوع متضارب. كل نوع رسالة مختلفة — والمعالج الجيد يقرأ الرسالة قبل أن يرد.",
+          "الفكرة: لكل خطأ نوع واسمه يكشف سببه، و⁦except⁩ تلتقط النوع المحدد الذي تسمّيه فقط. على المسرح أربعة أنواع في أربعة صفوف، تطير نقطة ⁦ValueError⁩ إلى صفها فيتوهج ويُرسم عليه صح. مثال بالأرقام: النوع ⁦ValueError⁩ يأتي من ⁦int(\"\")⁩، و⁦KeyError⁩ من ⁦user[\"x\"]⁩ برسالة ⁦'x'⁩، و⁦IndexError⁩ من ⁦lst[99]⁩ على قائمة من 3 عناصر برسالة ⁦list index out of range⁩، و⁦FileNotFoundError⁩ من ⁦open(\"x\")⁩ برسالة ⁦No such file or directory: 'x'⁩؛ أي 4 أنواع وسطر التقاط واحد يطابق واحدًا منها. خطأ شائع: يظن مبتدئٌ أن ⁦except ValueError:⁩ تلتقط كل الأخطاء، والصحيح أنها تلتقط ⁦ValueError⁩ فقط، أما ⁦KeyError⁩ فيمرّ من أمامها ويُوقف البرنامج. في الواقع: التقاط النوع المحدد يمنع إخفاء أخطاء لم تكونوا تتوقعونها، فتظهر أمامكم بدل أن تضيع بصمت.",
         duration: 12,
       },
       {
         id: "else-finally",
         title: "else و finally",
         narration:
-          "مسارَان يظهران معًا: حين تنجح المحاولة تُنفَّذ كتلة else بعد try، وحين تفشل تُنفَّذ except — أما finally فيُنفَّذ في المسارين معًا. انظروا إلى الأسفل: إغلاق الملف داخل finally يعمل دائمًا، أيهما كان المصير.",
+          "الفكرة: بعد ⁦try⁩ يجتمع ثلاثة مسارات: ⁦else⁩ تعمل إذا نجحت المحاولة، و⁦except⁩ تعمل إذا فشلت، و⁦finally⁩ تعمل في الحالتين. على المسرح تنتهي الحارتان، حارة النجاح وحارة الخطأ، عند الشريط ⁦finally⁩ فيومض مرتين. مثال بالأرقام: جرّبنا مدخلين، ⁦\"7\"⁩ نجح فمرّ بـ⁦else⁩ ثم ⁦finally⁩، و⁦\"x\"⁩ فشل فمرّ بـ⁦except⁩ ثم ⁦finally⁩؛ فكانت النتيجة ⁦else, finally, except, finally⁩، وعدد مرات تنفيذ ⁦finally⁩ 2 من 2 محاولة. خطأ شائع: يظن مبتدئٌ أن ⁦finally⁩ تعمل عند الفشل فقط، أو أن ⁦else⁩ و⁦except⁩ تعملان معًا، والصحيح أن واحدة منهما فقط تعمل ثم ⁦finally⁩ دائمًا. في الواقع: الأعمال التي يجب أن تحدث مهما كانت النتيجة، كإغلاق ملف أو اتصال، توضع في ⁦finally⁩.",
         duration: 12,
       },
       {
         id: "raise",
         title: "raise تبثّ خطأكم",
         narration:
-          "دالة set_age(-5) تُستدعى الآن: الشرط اكتشف عمرًا مستحيلًا، وسطر raise ValueError(\"عمر غير صالح\") يرفع كائنًا أحمر يحمل الرسالة كاملة. هكذا يصنع المحترف خطأه الواضح بدل الصمت المضلل — ثم يبني على فلسفة EAFP: جرّبوا، وتلقّفوا.",
+          "الفكرة: ⁦raise⁩ تتيح لكم أن ترفعوا الخطأ بأنفسكم حين ترون قيمة مستحيلة، برسالة واضحة، بدل الصمت المضلل. على المسرح تُقذف كرة الخطأ بقوس عالٍ فتستقبلها الشبكة التي في الأعلى. مثال بالأرقام: عند ⁦set_age(-5)⁩ يكون الشرط ⁦age < 0⁩ صحيحًا لأن ‎-5 أقل من 0، فيُنفَّذ السطر ⁦raise ValueError(\"عمر مستحيل\")⁩ وتصل الرسالة ⁦عمر مستحيل⁩ إلى من ينادي الدالة. خطأ شائع: يظن مبتدئٌ أن ⁦raise⁩ تعني أن في الكود عطلًا لا علاج له، والصحيح أنها خطأ مقصود يستطيع من يستدعي الدالة أن يلتقطه بـ⁦except ValueError⁩ ويتصرف. في الواقع: فلسفة ⁦EAFP⁩ في ⁦Python⁩ أن تجرّبوا ثم تلتقطوا الخطأ بدل أن تفحصوا كل شيء مسبقًا، ولهذا ترفع المكتبات ⁦ValueError⁩ لمن يمرّر لها قيمة مرفوضة. سؤال سريع: ماذا يحدث عند تنفيذ ⁦set_age(-5)⁩؟ أ) تعيد ⁦-5⁩ ب) ترفع ⁦ValueError⁩ برسالة ⁦عمر مستحيل⁩ ج) تطبع ⁦0⁩. الجواب: ب — لأن ‎-5 < 0 صحيحة فيصل التنفيذ إلى سطر ⁦raise⁩.",
         duration: 12,
       },
     ],
@@ -101,35 +101,35 @@ export const pyExceptions: BilingualConcept = {
         id: "crash",
         title: "The error halts everything",
         narration:
-          "The line int(\"abc\") is executing now: Python raises a red object of type ValueError and the whole program stops instantly — the following lines never run at all. Without a net, one small error fells an entire program.",
+          "The idea: When a line fails, Python raises an exception, which is an error object, and the program stops at that line so nothing after it runs. On stage a timeline of 5 stops is alive and then dies at the blast. Worked example: the stops start and load succeed, and the third stop int(\"\") fails with the message ValueError: invalid literal for int() with base 10: '', so the stops save() and done never run: 2 succeeded, 1 failed and 2 never ran. Common mistake: Beginners think the program carries on with the lines after the error — in truth it stops entirely at the failing line unless something catches the error. In real life: the Traceback text Python prints tells you the type of the error and the line it fell on, which is the first thing to read when hunting a fault.",
         duration: 11,
       },
       {
         id: "catch",
         title: "The try / except net",
         narration:
-          "The same dangerous line is now sheltered inside try, with except ValueError stretched beneath it. Watch: the exception is raised, but the net catches it, the rescue plan runs, and the program continues to its next lines as if nothing happened.",
+          "The idea: The try block shelters the risky line, and the except block says what happens if the error is raised so the program carries on afterwards. On stage a net is stretched to catch the red error ball. Worked example: the line try:  n = int(\"\") raises ValueError, so the line except ValueError:  n = 0 runs, the card n = 0 appears on stage and the program carries on with n equal to 0. Common mistake: Beginners think try prevents the error from happening at all — in truth the error really happens and except then catches it and turns it into a fallback plan. In real life: number fields that users type into are the best-known source of ValueError, which is why they are usually wrapped in try and except.",
         duration: 11,
       },
       {
         id: "types",
         title: "Catch the specific type",
         narration:
-          "Four common types pass before you: ValueError for a corrupt value, KeyError for a missing key, FileNotFoundError for a lost file, TypeError for conflicting types. Each type is a different message — and a good handler reads the message before answering.",
+          "The idea: Every error has a type whose name reveals its cause, and except catches only the specific type you name. On stage four types sit in four rows; a ValueError dot flies to its row, which glows and gets a check mark. Worked example: the type ValueError comes from int(\"\"), KeyError from user[\"x\"] with the message 'x', IndexError from lst[99] on a list of 3 items with the message list index out of range, and FileNotFoundError from open(\"x\") with the message No such file or directory: 'x'; that is 4 types and one catching line that matches exactly one of them. Common mistake: Beginners think except ValueError: catches every error — in truth it catches ValueError only, while a KeyError passes right by it and halts the program. In real life: catching the specific type stops you hiding errors you never expected, so they show up in front of you instead of vanishing silently.",
         duration: 12,
       },
       {
         id: "else-finally",
         title: "else and finally",
         narration:
-          "Two paths appear together: when the attempt succeeds, the else block runs after try; when it fails, except runs — while finally runs on both paths alike. Look below: closing the file inside finally always happens, whichever the fate.",
+          "The idea: After try three paths meet: else runs if the attempt succeeded, except runs if it failed, and finally runs in both cases. On stage the two lanes, success and error, both end at the finally rail, which flashes twice. Worked example: we tried two inputs, \"7\" succeeded so it went through else then finally, and \"x\" failed so it went through except then finally; the result was else, finally, except, finally, and finally ran 2 times out of 2 attempts. Common mistake: Beginners think finally runs only on failure, or that else and except run together — in truth only one of them runs, then finally always. In real life: work that must happen whatever the outcome, such as closing a file or a connection, goes in finally.",
         duration: 12,
       },
       {
         id: "raise",
         title: "raise broadcasts your error",
         narration:
-          "The function set_age(-5) is being called now: the condition caught an impossible age, and the line raise ValueError(\"invalid age\") raises a red object carrying the full message. That's how a professional crafts a clear error instead of misleading silence — then builds on the EAFP philosophy: attempt, and catch.",
+          "The idea: raise lets you throw the error yourself when you see an impossible value, with a clear message, instead of a misleading silence. On stage the error ball is hurled in a high arc and the net above receives it. Worked example: at set_age(-5) the condition age < 0 is true because -5 is below 0, so the line raise ValueError(\"عمر مستحيل\") runs and the message عمر مستحيل reaches whoever called the function. Common mistake: Beginners think raise means the code has an unfixable fault — in truth it is a deliberate error that the caller can catch with except ValueError and act on. In real life: Python's EAFP philosophy is to try and then catch the error instead of checking everything beforehand, which is why libraries raise ValueError at anyone who passes them a rejected value. Quick check: what happens when set_age(-5) runs? a) it returns -5 b) it raises ValueError with the message عمر مستحيل c) it prints 0. Answer: b — because -5 < 0 is true, execution reaches the raise line.",
         duration: 12,
       },
     ],

@@ -319,11 +319,33 @@ expect(
   /case "concept":/.test(pageSrc) && pageSrc.includes("localeConceptPath(lang, target.id)")
 );
 
+/* the phone's tap-1 surface is the drawer — it must carry straight concept
+   links, or switching courses costs 3 taps (drawer → module → card) */
+const drawerSrc = read("src/components/platform/drawer-concepts.tsx");
+expect(
+  "nav: the drawer lists EVERY concept of the module as a real link to the canonical route (drawer tap 1 → concept tap 2)",
+  /moduleSequence\(moduleId\)\.map\(\(id\)/.test(drawerSrc) && drawerSrc.includes("localeConceptPath(lang, id)")
+);
+expect(
+  "nav: drawer concept rows are ≥ 44 px thumb targets",
+  /min-h-\[44px\]/.test(drawerSrc)
+);
+expect(
+  "nav: phone-hidden drawer rows leave the PHONE list via max-md:hidden (P1 server-render law, no JS sniffing)",
+  drawerSrc.includes('hidden ? "max-md:hidden" : ""') && drawerSrc.includes("isPhoneHidden(id)")
+);
+expect(
+  "nav: the header drawer renders the quick-list per module (phone tap-1 surface)",
+  headerSrc.includes("<DrawerConcepts")
+);
+
 /* the behavioural chain, explicit:
-   home → (tap 1) header course tab → (tap 2) journey concept card → concept route.
+   desktop: home → (tap 1) header course tab → (tap 2) journey concept card.
+   phone:   home → (tap 1) drawer → (tap 2) concept quick-link (DrawerConcepts),
+            or drawer → module tab → journey card for the tabbed path.
    every concept ∈ its course's moduleSequence (asserted above) ⇒ ≤ 2 taps (desktop);
-   every phone-visible concept ditto, and all 3 course tabs render on the phone
-   (each course keeps ≥1 phone-visible concept) ⇒ ≤ 2 taps (phone). */
+   phone-visible concepts likewise on the phone (hidden ones stay hidden per
+   PRODUCT.md and arrive via deep links / search, never as dead ends). */
 
 /* ============================================================
    §4.3 — deep links /ar/<course>/<concept>?step=N: right step, no flash
@@ -385,6 +407,10 @@ expect(
 expect(
   "deep-link: usePlayer keeps the render-time range clamp when steps arrive (deep link beyond the last step lands on it)",
   /Math\.min\(stepIndex,\s*memoSteps\.length - 1\)/.test(usePlayerSrc)
+);
+expect(
+  "deep-link: usePlayer guards the empty-steps window against a deep-linked initial index (the P01 law — no memoSteps[i] beyond the real length)",
+  /Math\.min\(safeIndex,\s*memoSteps\.length\)/.test(usePlayerSrc)
 );
 
 /* ---------- done ---------- */

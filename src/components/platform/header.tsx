@@ -19,6 +19,7 @@ import { useLangStore, useThemeStore, useProgressStore, type ModuleId } from "@/
 import { LAB_METAS } from "@/lib/playground/meta";
 import type { LabId } from "@/lib/playground/types";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
+import { DrawerConcepts } from "./drawer-concepts";
 
 const MODULE_ICONS = { network: Network, bot: Bot, code: Code2, plane: Plane } as const;
 const LAB_ICONS = { network: Network, bot: Bot, code: Code2 } as const;
@@ -356,8 +357,8 @@ export function Header({
                 {MODULE_IDS.map((m) => {
                   const phoneGone = phoneVisibleSequence(m).length === 0;
                   return (
+                    <div key={m}>
                     <button
-                      key={m}
                       onClick={() => {
                         onModule(m);
                         setDrawer(false);
@@ -369,6 +370,9 @@ export function Header({
                       {Ring(m)}
                       {MODULES[m][lang === "ar" ? "title" : "titleEn"]}
                     </button>
+                    {/* NAV-w8 §4.2 — straight concept links: drawer (tap 1) → concept (tap 2), any concept */}
+                    <DrawerConcepts moduleId={m} lang={lang} phoneGone={phoneGone} onNavigate={() => setDrawer(false)} />
+                    </div>
                   );
                 })}
               </div>

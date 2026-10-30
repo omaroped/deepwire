@@ -213,7 +213,10 @@ export function usePlayer(
 
   const progress = useMemo(() => {
     let acc = 0;
-    for (let i = 0; i < safeIndex; i++) acc += memoSteps[i].duration;
+    /* NAV-w8: a deep-linked initialStepIndex can exceed the (still empty)
+       steps array — hold to the real length, the P01 empty-steps law. */
+    const n = Math.min(safeIndex, memoSteps.length);
+    for (let i = 0; i < n; i++) acc += memoSteps[i].duration;
     const cur = memoSteps[safeIndex];
     return Math.min(1, (acc + (cur ? cur.duration * stepT : 0)) / (totalDuration || 1));
   }, [safeIndex, stepT, memoSteps, totalDuration]);

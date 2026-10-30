@@ -161,7 +161,7 @@ const SSR_FLOOR = 46; /* the Chip component's SSR first-paint minimum (text-prim
  * count may only go DOWN. Pinned at the post-(c) run of this round;
  * lower it as sites get resolved (map unrolls, helper evals), never
  * raise it — a number that can go up is not a ratchet. */
-const SKIPPED_RATCHET = 74; /* 142 → 120: P0b-unroll scene 1 (tcp-udp) resolved all 23 of its skips (ORDERS 2026-10-30 02:50); strict-mode attr-name lookbehind reclassified 1 mac-address site from a wrong suffix-match resolution to an honest skip — net −22. 120 → 108: P0b-unroll scene 2 (ports) resolved 12 — 2 circle + 2 rect + 2 text + 2 chip positions via map-unroll/helper-inline/strict-parseAttrs, 3 lbl-label via the static Dispatch unroll, 1 glyph-pos by removing the dead MSwatch model (the panel HTML swatches have no SVG coords — the panel is the MRow laws' domain). 4 sites stay honest skips: the s2 bit-grid rect + digit text and the climbing counter are runtime-animated (stepT), and the s5 incoming-port text is sel-driven — nothing static can model them without guessing. 120 → 95: P0b-unroll scene 3 (mac-address) resolved all 13 — module-level data tables now ride into every step's map expansion (PAIRS/SSIDS/NET_STOPS live OUTSIDE the step bodies; the per-step scan never saw them), object-literal values bind L.* refs verbatim, step-const decls evaluate through known-const substitution (startX/cx chains), the MRow strip no longer eats a template's closing brace, literal comparisons (i < 3) + numeric-truthy ternary folds join evalArith, and PAIR_BITS[i] expands over the now-authored literal bit rows (indexed-receiver form). Scene fixes (w3's file, disclosed): the 3 network-row bullets removed and the radar's outer ring 130→92 shrunk per law 6 (glyph on card). 95 → 85: P0b-unroll scene 4 (ip-address) resolved 10 of 12 gate-side — ZERO scene edits (the render is untouched): the round-3.5 const-expression evaluator (ternary decls on bound indices, modulo, numeric-array indexing rowY[row], Math.pow weight labels) + bare numeric text children ({192}) resolve the octet/binary/split rows; the 2 honest skips are the s5 sandbox's live React-state texts ({join(octets)} — the displayed IP changes as the learner taps). 85 → 74: P0b-unroll scene 5 (http-https) resolved all 11 gate-side — ZERO scene edits: the round-4 bare-L.*-element binding ([L.hostRow, L.agentRow, L.langRow].map — the header rows) rides the same verbatim rule the object values got in round 3; the strict positions + helper forms resolve the rest (texts 17 → 44, pairs 6 → 62). Never add an ALLOWED entry, never raise this number. */
+const SKIPPED_RATCHET = 63; /* 142 → 120: P0b-unroll scene 1 (tcp-udp) resolved all 23 of its skips (ORDERS 2026-10-30 02:50); strict-mode attr-name lookbehind reclassified 1 mac-address site from a wrong suffix-match resolution to an honest skip — net −22. 120 → 108: P0b-unroll scene 2 (ports) resolved 12 — 2 circle + 2 rect + 2 text + 2 chip positions via map-unroll/helper-inline/strict-parseAttrs, 3 lbl-label via the static Dispatch unroll, 1 glyph-pos by removing the dead MSwatch model (the panel HTML swatches have no SVG coords — the panel is the MRow laws' domain). 4 sites stay honest skips: the s2 bit-grid rect + digit text and the climbing counter are runtime-animated (stepT), and the s5 incoming-port text is sel-driven — nothing static can model them without guessing. 120 → 95: P0b-unroll scene 3 (mac-address) resolved all 13 — module-level data tables now ride into every step's map expansion (PAIRS/SSIDS/NET_STOPS live OUTSIDE the step bodies; the per-step scan never saw them), object-literal values bind L.* refs verbatim, step-const decls evaluate through known-const substitution (startX/cx chains), the MRow strip no longer eats a template's closing brace, literal comparisons (i < 3) + numeric-truthy ternary folds join evalArith, and PAIR_BITS[i] expands over the now-authored literal bit rows (indexed-receiver form). Scene fixes (w3's file, disclosed): the 3 network-row bullets removed and the radar's outer ring 130→92 shrunk per law 6 (glyph on card). 95 → 85: P0b-unroll scene 4 (ip-address) resolved 10 of 12 gate-side — ZERO scene edits (the render is untouched): the round-3.5 const-expression evaluator (ternary decls on bound indices, modulo, numeric-array indexing rowY[row], Math.pow weight labels) + bare numeric text children ({192}) resolve the octet/binary/split rows; the 2 honest skips are the s5 sandbox's live React-state texts ({join(octets)} — the displayed IP changes as the learner taps). 85 → 74: P0b-unroll scene 5 (http-https) resolved all 11 gate-side — ZERO scene edits: the round-4 bare-L.*-element binding ([L.hostRow, L.agentRow, L.langRow].map — the header rows) rides the same verbatim rule the object values got in round 3; the strict positions + helper forms resolve the rest (texts 17 → 44, pairs 6 → 62). 74 → 63: P0b-unroll scene 6 (tls) resolved all 9 gate-side — ZERO scene edits, plus 2 nat sites the same resolveChild fixes resolved at the legacy level (19 → 17). The round-5 machinery: literal TAILS after ${…} interpolations append verbatim (with L.* resolution), leading-${ templates (no prefix) walk correctly (the "$" of "${" is the opener, not content — the "$Finished·$server" artifact class), backtick template CHILDREN stay ONE expr for the segs path (depth-0-only ${ detection — the tcp-udp contract), JSX whitespace law (same-line " " is one space, newline buffers vanish), parseAttrs' label strip keeps template braces (the third strip copy), type-annotated array decls collect (BYTES: Array<[number,number,number]>), destructured callback params parse balanced (([bx, by, bw], i) ⇒), and EMPTY parsed arrays refuse expansion (a degenerate 0-element model must not vanish sites — the ports bits rect keeps its honest skip). Never add an ALLOWED entry, never raise this number. */
 
 /* ---------- scene discovery: every *-scene-mobile-steps.tsx ---------- */
 const stepFiles = fs.readdirSync(NET).filter((f) => f.endsWith("-scene-mobile-steps.tsx")).sort();
@@ -468,6 +468,10 @@ function resolveChild(raw, labels, locale, consts, ctx) {
   if (raw == null) return null;
   let s = raw;
   if (s.startsWith("{") && s.endsWith("}")) s = s.slice(1, -1);
+  /* round-5 (tls): a template CHILD arrives backtick-quoted ({`…`}) — the
+   * delimiters are not content; strip them before the ${ walk (the old
+   * tail-rejection hid this by failing the whole site). */
+  if (s.startsWith("`") && s.endsWith("`") && s.length >= 2) s = s.slice(1, -1);
   if (!s.includes("{")) {
     /* P0b fix (round 2, ORDERS 2026-10-29): attr-path expressions arrive
      * brace-stripped (parseAttrs label=, MRow label/value=) — a bare L.key
@@ -490,23 +494,50 @@ function resolveChild(raw, labels, locale, consts, ctx) {
   }
   /* template / JSX expression: walk chunks */
   let out = "";
-  /* split into literal and {expr} parts */
+  /* split into literal and {expr} parts. Round-5 (tls): "${" is ONE
+   * interpolation opener — the old char walk pushed the "$" as literal
+   * text, so a template STARTING with ${ resolved as "$Finished · $server"
+   * (the prefix-less form the tail fix let through). */
   const parts = [];
   let buf = "";
   let depth = 0;
-  for (const ch of s) {
-    if (ch === "{") { depth++; if (depth === 1) { if (buf.trim()) parts.push({ lit: buf }); buf = ""; continue; } }
+  /* JSX whitespace law: a whitespace-only buffer containing a NEWLINE is
+   * removed; same-line whitespace runs collapse to ONE space (the octet
+   * template's " " between exprs is real width — "Octet 1", not "Octet1") */
+  const pushLit = () => {
+    if (!buf.length) return;
+    if (buf.includes("\n")) { buf = ""; return; }
+    const lit = buf.replace(/[ \t]+/g, " ");
+    if (lit.trim().length || lit === " ") parts.push({ lit });
+    buf = "";
+  };
+  for (let si = 0; si < s.length; si++) {
+    const ch = s[si];
+    /* "${" opens a top-level interpolation ONLY at depth 0 — inside an
+     * expression container (depth ≥ 1) a backtick template body is ONE
+     * expr and its ${…} seams ride to the segs path (the contract the
+     * tcp-udp unroll was built on); the depth-0 form is the prefix-less
+     * template the round-5 tail fix let through. */
+    if (ch === "$" && s[si + 1] === "{" && depth === 0) {
+      pushLit();
+      depth++;
+      si++;
+      continue;
+    }
+    if (ch === "{") { depth++; if (depth === 1) { pushLit(); continue; } }
     if (ch === "}") { depth--; if (depth === 0) { parts.push({ expr: buf }); buf = ""; continue; } }
     buf += ch;
   }
-  if (buf.trim()) parts.push({ lit: buf });
+  pushLit();
   if (depth !== 0) return null;
   for (const p of parts) {
     if (p.lit != null) { out += p.lit.trim(); continue; }
     const e = p.expr.trim().replace(/^`|`$/g, "");
-    /* a bare NUMERIC literal is its own content ({192} — the bound map value
-     * of ip-address's octet rows; the round-3 numeric-child fix) */
-    if (/^-?\d+(\.\d+)?$/.test(e)) { out += e; continue; }
+    /* literal ARITHMETIC is its own content — ${0 + 1} → "1" (the round-5
+     * parts-walk hands exprs without the ${ seam the segs path needs; the
+     * tcp-udp datagram labels and the ip octet counters ride this) */
+    const partAv = evalArith(e);
+    if (partAv != null) { out += String(partAv); continue; }
     /* a bare string-const identifier: label={PUB_IP} */
     const bareConst = e.match(/^(\w+)$/);
     if (bareConst && consts.str.has(bareConst[1])) {
@@ -529,6 +560,13 @@ function resolveChild(raw, labels, locale, consts, ctx) {
         else if (av != null) segOut += String(av); /* literal arithmetic on bound map indices (P0b-unroll): `datagram ${0 + 1}` */
         else if (/^(\w+)$/.test(inner) && consts.str.has(inner)) segOut += consts.str.get(inner);
         else return null; /* unknown expression */
+        /* round-5 (tls): the LITERAL TAIL after this interpolation's closing
+         * brace rides in the same seg (`${L.sendsLabel}: A = g^a`) — it is
+         * authored literal text; append it verbatim instead of failing the
+         * whole template. The split on ${ consumed every interpolation, so
+         * the tail holds no more expressions. */
+        segOut += seg.replace(/[`"]/g, "").replace(/L\.(\w+)/g, (mm2, k2) => resolveKey(k2, labels, locale, consts) ?? mm2);
+        continue;
       } else if (segs.length > 1) {
         /* i=0 of a multi-seg template: the literal text before the first
          * interpolation ("datagram " in `datagram ${i + 1}`) — the old
@@ -622,7 +660,14 @@ function parseAttrs(attrSrc, labels, locale, consts, strict = false) {
   el.h = num(attrSrc, "h");
   const labelRaw = attrRaw(attrSrc, "label");
   if (labelRaw != null) {
-    const inner = labelRaw.replace(/^["{`]*/, "").replace(/["}`]*$/, "");
+    /* round-5 (tls): the OLD blanket trailing strip ate a TEMPLATE's own
+     * closing brace (label={`${a} · ${b}`} → "${a} · ${b" → unterminated →
+     * honest skip forever). attrRaw's \`\{?\` consumed the attr's OPENING
+     * brace, so strip ONE trailing brace then the quotes/backticks — a
+     * template's ${…} brace sits before the backtick, never last. */
+    let inner = labelRaw;
+    if (inner.endsWith("}")) inner = inner.slice(0, -1);
+    inner = inner.replace(/^["{`]*/, "").replace(/["`]+$/, "");
     try {
       const ctx = {};
       el.label = resolveChild(inner, labels, locale, consts, ctx);
@@ -646,7 +691,7 @@ function parseAttrs(attrSrc, labels, locale, consts, strict = false) {
  * scene itself authors as literals — any form that is not fully literal
  * keeps the honest skip. Scoped per scene (UNROLLED_SLUGS) so each unroll
  * commit's ratchet drop is exactly that scene's resolved sites. */
-const UNROLLED_SLUGS = new Set(["tcp-udp", "ports", "mac-address", "ip-address", "http-https"]);
+const UNROLLED_SLUGS = new Set(["tcp-udp", "ports", "mac-address", "ip-address", "http-https", "tls"]);
 
 function evalArith(s) {
   const t = s.replace(/\s+/g, "");
@@ -847,7 +892,10 @@ function parseArrayLit(text, consts) {
 
 function collectArrayDecls(src) {
   const out = new Map();
-  const re = /(?:^|\n)[ \t]*const (\w+) = \[/g;
+  /* round-5 (tls): a TYPE ANNOTATION joins the decl form
+   * (const BYTES: Array<[number, number, number]> = [ … ]) — [^=;]+ spans
+   * it and stops at the equals sign. */
+  const re = /(?:^|\n)[ \t]*const (\w+)(?::\s*[^=;\n]+)? = \[/g;
   let m;
   while ((m = re.exec(src)) !== null) {
     const open = re.lastIndex - 1;
@@ -1009,11 +1057,19 @@ function expandMaps(src, consts, fileArrays) {
       const aClose = matchDelim(src, aOpen, "(", ")");
       if (aClose === -1) continue;
       const sig = src.slice(aOpen + 1, aClose);
-      const pm = sig.match(/^\s*\(([^)]*)\)\s*(?::\s*[^=>]+)?=>\s*([\s\S]*)$/);
-      if (!pm) continue;
-      const params = splitTop(pm[1]).map((p) => p.trim()).filter(Boolean);
+      /* round-5 (tls): balanced-paren param parsing — the old [^)]* stopped
+       * at the first `)`, so destructured callbacks ([bx, by, bw], i) => …
+       * never matched and their sites skipped forever. */
+      const sigTrim = sig.trim();
+      if (!sigTrim.startsWith("(")) continue;
+      const pClose = matchDelim(sigTrim, 0, "(", ")");
+      if (pClose === -1) continue;
+      const paramText = sigTrim.slice(1, pClose);
+      const typeM = sigTrim.slice(pClose + 1).match(/^\s*(?::\s*[^=>]+)?=>\s*([\s\S]*)$/);
+      if (!typeM) continue;
+      const params = splitTop(paramText).map((p) => p.trim()).filter(Boolean);
       if (!params.length) continue;
-      const cb = pm[2].trim();
+      const cb = typeM[1].trim();
       let bodyText = null;
       if (cb.startsWith("(")) { const c2 = matchDelim(cb, 0, "(", ")"); if (c2 === -1) continue; bodyText = cb.slice(1, c2); }
       else if (cb.startsWith("{")) { const c2 = matchDelim(cb, 0, "{", "}"); if (c2 === -1) continue; bodyText = cb.slice(1, c2); }
@@ -1060,7 +1116,11 @@ function expandMaps(src, consts, fileArrays) {
         elems = parseArrayLit(decl, consts);
         spliceStart = k + 1;
       }
-      if (elems == null) continue;
+      /* round-5 integrity: an EMPTY parsed array (e.g. `const bits: boolean[] = []`
+       * — runtime-filled) would expand to NOTHING and the site would vanish
+       * from the skip counter — a degenerate model, not a resolution. Refuse:
+       * the site keeps its honest skip. */
+      if (elems == null || elems.length === 0) continue;
       let expanded = "";
       for (let idx = 0; idx < elems.length; idx++) {
         const b = bindElement(bodyText, params, elems[idx], idx);
@@ -2009,6 +2069,26 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
   const staleRowsRep = extractScene("http-https", staleRows, httpLabelsMod.HTTP_HTTPS_SCENE_LABELS);
   ok(`selftest (red-before): the opaque rows refuse (skipped ${staleRowsRep.skipped} > 0)`, staleRowsRep.skipped > 0);
   ok(`selftest (green-after): the live http-https holds ZERO un-allow-listed firings at AR and EN`, live.find((f) => f.scene === "http-https") == null && liveContain.find((f) => f.scene === "http-https") == null);
+}
+
+/* ---------- selftest: the tls unroll proof (P0b-unroll scene 6) ---------- */
+/* All 9 resolved gate-side with ZERO scene edits. The forms: literal tails
+ * after interpolations (`${L.sendsLabel}: A = g^a`), leading-${ chip labels
+ * (`${L.finishedMsg} · ${L.server}`), and the BYTES destructure rows
+ * (type-annotated array + ([bx, by, bw], i) callback). Red-before: the
+ * fixture restores the tail-rejecting shape (an opaque helper call in the
+ * tail) and the sites skip; green-after: live ZERO. */
+{
+  const tls = reports.find((r) => r.slug === "tls");
+  ok(`selftest (unroll): tls skips 9 → ${tls.skipped} — every dynamic site resolved`, tls.skipped === 0);
+  ok(`selftest (unroll): the extractor sees the handshake/cert/keys/session/finished rows (texts ${tls.texts} ≥ 28 — was 20 pre-unroll)`, tls.texts >= 28);
+  const tlsLabelsMod = await import(path.join(NET, "tls-labels.ts"));
+  const tlsSrc = fs.readFileSync(path.join(NET, "tls-scene-mobile-steps.tsx"), "utf8");
+  const staleTail = tlsSrc.replace("${L.sendsLabel}: A = g^a", "${L.sendsLabel}: A = ${opaqueOf(0)}");
+  ok(`selftest (fixture): the opaque-tail patch applied (the g^a literal → an opaque interpolation — the honest-skip shape)`, staleTail !== tlsSrc && staleTail.includes("opaqueOf(0)"));
+  const staleTailRep = extractScene("tls", staleTail, tlsLabelsMod.TLS_SCENE_LABELS);
+  ok(`selftest (red-before): the opaque interpolation refuses (skipped ${staleTailRep.skipped} > 0 \u2014 the round-5 tail fix renders literal tails, never unknown expressions)`.replace("\\u2014", "\u2014"), staleTailRep.skipped > 0);
+  ok(`selftest (green-after): the live tls holds ZERO un-allow-listed firings at AR and EN`, live.find((f) => f.scene === "tls") == null && liveContain.find((f) => f.scene === "tls") == null);
 }
 
 console.log(`scene-overlap: ${reports.length} scenes · ${totalTexts} texts × ${totalTargets} boxes checked (AR+EN) · ${live.length} un-allow-listed overlap(s) · ${totalContained} containment + ${totalPills} pill contracts + ${totalMrows} panel rows · ${reports.reduce((a, r) => a + r.rectsChecked, 0)} container pairs + ${reports.reduce((a, r) => a + r.glyphsChecked, 0)} glyph checks (${liveContain.length} un-allow-listed) · ${totalSkipped} dynamic sites skipped (ratchet ${SKIPPED_RATCHET})`);

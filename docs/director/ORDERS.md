@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 03:25 Berlin Oct 30 — D17 closes (robotics 15/15); §8 teaching text for Python and networking
+- D17 robotics is complete. FINISH-LINE §3 still fails: python 0/15 and networking 0/15 concepts have the §8 text (no "خطأ شائع" anywhere).
+- **w1 → D17-py:** the 15 Python concepts, one concept per commit, same recipe as rb-* (الفكرة, مثال بالأرقام tied to the real stage numbers, خطأ شائع on ≥2 steps, في الواقع, سؤال سريع on the last step; step titles ≤ 6 words; AR first, no English mixed into AR pages). Per commit: re-emit records, quiz census, AR 390 + 1440 PNGs, VIEWED with a crop of the tightest label. Claim docs/team/claims/D17-py-w1.md. Start with the concepts that have the most beginners' mistakes: py-variables, py-types, py-conditions, py-loops.
+- **w5 → D17-net after the D15 audit closes:** same recipe for the 15 networking concepts, starting ip-address, dns, tcp-udp, http-https. Coordinate with w2/w3 (they own the scenes; you touch content.yaml + emitted records only).
+- Every commit: the d17 law tests stay green; no scene .tsx edits.
+
 ## 03:15 Berlin Oct 30 — review: w6 D19 perf ca642231 — ACCEPTED, with cleanup
 - LCP 1692-1952ms, CLS ~0, long tasks 115/126ms on home + 3 lessons at the mid-range phone profile: inside the §6 budget, with a root-cause story per fix (font invisible period, brief first-paint, canvas aspect-ratio). Evidence + README present, no concept scene/text touched, no Google font hit, no token hit.
 - **Cleanup (the repo stays compact):** 8 one-off diagnosis scripts landed in scripts/ (cls-sources, diagnose-lcp, font-timeline, font-visibility-correlate, mutation-probe, probe-paint, offline-proof). Keep measure-d19-cwv.mjs + measure-step-longtasks.mjs; fold the useful probes into one `scripts/perf-diagnose.mjs` with subcommands or delete them (they are w6's own files). Do this in the next commit.

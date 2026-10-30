@@ -306,9 +306,9 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
           width with narration below (unchanged grid). */}
       {/* D18 (w7): the player bar docks to the bottom edge below md — the
           extra phone padding keeps the meta strip / nav cards clear of it. */}
-      <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-4 sm:px-6 max-md:pb-40">
+      <div className="dw-land-top mx-auto w-full max-w-6xl px-4 pb-16 pt-4 sm:px-6 max-md:pb-40">
         {/* overlay header */}
-        <div className="sticky top-0 z-20 -mx-4 mb-5 flex items-center justify-between gap-3 bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+        <div className="dw-land-header sticky top-0 z-20 -mx-4 mb-5 flex items-center justify-between gap-3 bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <span className="shrink-0 rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: accentVar }}>
               {lang === "ar" ? conceptModule.title : conceptModule.titleEn}
@@ -326,7 +326,12 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
           </button>
         </div>
 
-        {/* stage: terminal frame + camera */}
+        {/* stage: terminal frame + camera.
+            D18-land (w0): the row wrapper is inert at every portrait and
+            desktop viewport — only the max-height:500px landscape block in
+            globals.css turns it into a stage-column + control-column row. */}
+        <div className="dw-land-row">
+        <div className="dw-land-stage-col">
         <TerminalFrame
           lang={lang}
           dict={d}
@@ -407,13 +412,17 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
             {mode === "loop" && ambient ? <ambient.Loop lang={lang} /> : null}
           </CameraStage>
         </TerminalFrame>
+        </div>
 
         {/* player + narration (guided) / loop description (loop)
             P1 phone-only: the guided player row is meaningless under the
             phone note — it hides below md for phone-hidden concepts; text,
-            quiz and loop stay. */}
+            quiz and loop stay.
+            D18-land (w0): in landscape the side column carries the player
+            (top) and narration (under it) beside the stage. */}
+        <div className={`dw-land-side-col ${phoneHidden ? "max-md:hidden" : ""}`}>
         {mode === "guided" ? (
-          <div className={`mt-4 grid gap-4 lg:grid-cols-[1fr_1fr] ${phoneHidden ? "max-md:hidden" : ""}`}>
+          <div className={`mt-4 grid gap-4 lg:grid-cols-[1fr_1fr]`}>
             <PlayerBar
               steps={steps}
               stepIndex={player.state.stepIndex}
@@ -435,6 +444,8 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
             <LoopPanel desc={ambient ? ambient.desc[lang] : content.loop[lang]} live={`${d.common.live} ∞`} />
           </div>
         )}
+        </div>
+        </div>
 
         {/* meta strip */}
         <div className="mt-5 flex flex-wrap items-center gap-2.5 text-xs text-[var(--ink-3)]">

@@ -1000,3 +1000,55 @@ html[data-focus] svg.dw-stage-svg {
   animation: narration-fresh 1s ease-out both;
   border-radius: 6px;
 }
+
+/* ============================================================
+   D18-land (w0) — FINISH-LINE §5 box 3: "Portrait and landscape
+   both work." Landscape phones (844×390 / 740×360) are SHORT
+   viewports: the desktop composition put the player bar in flow
+   below the fold and clipped the 16:9 stage (law: d18-landscape,
+   born 252 red). This block engages ONLY at max-height: 500px —
+   every portrait floor (w7's 390×844 / 360×740 text ≥ 12 px and
+   44 px tap targets) and every desktop rule stays untouched,
+   because no portrait/desktop viewport is shorter than 500 px.
+   Layout is REDESIGNED for the short viewport, not just shrunk:
+   the lesson becomes a row — stage column + a 300 px control
+   column (player on top, narration under it) — with compact
+   chrome above and the stage svg capped to the remaining height
+   (the focus-mode svg rule is the precedent for the !important
+   override of stage.tsx's inline width/height).
+   ============================================================ */
+@media (max-height: 500px) {
+  :root { --dw-land-chrome: 140px; }
+  /* compact chrome above the stage */
+  .dw-land-top { padding-top: 0.5rem; padding-bottom: 1rem; }
+  .dw-land-header { padding-top: 0.25rem; padding-bottom: 0.25rem; margin-bottom: 0.5rem; }
+  .dw-land-titlebar { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+  .dw-land-stagepad { padding: 0.25rem; }
+  /* the stage svg fills the remaining height, width from the 960/540
+     aspect, centred — content complete, never clipped */
+  .dw-stage-frame svg.dw-stage-svg {
+    width: auto !important;
+    height: calc(100dvh - var(--dw-land-chrome)) !important;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  @supports not (height: 100dvh) {
+    .dw-stage-frame svg.dw-stage-svg {
+      height: calc(100vh - var(--dw-land-chrome)) !important;
+    }
+  }
+  /* lesson row: stage column + control column */
+  .dw-land-row { display: flex; align-items: flex-start; gap: 0.75rem; }
+  .dw-land-stage-col { flex: 1 1 62%; min-width: 0; }
+  .dw-land-side-col { flex: 0 0 300px; width: 300px; min-width: 0; display: flex; flex-direction: column; }
+  /* the player bar docks statically in the side column — the portrait
+     max-md:fixed docking does not apply to a column that is already
+     fully on-screen at load */
+  .dw-land-player {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    border-width: 1px;
+    border-radius: 0.75rem;
+  }
+}

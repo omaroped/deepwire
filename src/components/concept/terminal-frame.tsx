@@ -86,7 +86,7 @@ export function TerminalFrame({ dict, url, mode, onModeChange, children, deck }:
       }
     >
       {/* title bar */}
-      <div className="flex items-center gap-3 border-b border-[var(--hairline)] px-4 py-2.5" dir="ltr">
+      <div className="dw-land-titlebar flex items-center gap-3 border-b border-[var(--hairline)] px-4 py-2.5" dir="ltr">
         {/* traffic dots */}
         <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
           <span className="h-3 w-3 rounded-full bg-[var(--accent)] opacity-90" />
@@ -121,7 +121,7 @@ export function TerminalFrame({ dict, url, mode, onModeChange, children, deck }:
       {/* stage — focus mode: letterboxed presentation deck:
           100% containment, zero clipping, floating nav arrows */}
       <div
-        className={`bg-[var(--panel)] p-2 sm:p-3 ${
+        className={`dw-land-stagepad bg-[var(--panel)] p-2 sm:p-3 ${
           focused ? "dw-stage-holder relative flex min-h-0 flex-1 items-center justify-center overflow-hidden" : ""
         }`}
       >
@@ -215,7 +215,7 @@ export function PlayerBar({
 }) {
   const total = steps.length;
   return (
-    <div className="rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-3 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-30 max-md:rounded-b-none max-md:rounded-t-xl max-md:border-x-0 max-md:border-b-0 max-md:pb-[max(0.75rem,env(safe-area-inset-bottom))] max-md:shadow-[0_-8px_24px_rgba(0,0,0,0.08)]">
+    <div className="dw-land-player rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-3 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-30 max-md:rounded-b-none max-md:rounded-t-xl max-md:border-x-0 max-md:border-b-0 max-md:pb-[max(0.75rem,env(safe-area-inset-bottom))] max-md:shadow-[0_-8px_24px_rgba(0,0,0,0.08)]">
       {/* segmented progress — one segment per step, click to seek.
           P10-B1 (Q6.4, axe nested-interactive): this used to be
           role="progressbar", but a progressbar must not contain focusable

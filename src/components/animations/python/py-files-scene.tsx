@@ -21,19 +21,14 @@ import { Scene, Lbl, Chip, Check, Cross, Aura } from "../shared";
 import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyFilesLabels } from "./py-files-labels";
-import { PY_FILES_SCENE_T3, PY_FILES_SCENE_T5, PY_FILES_SCENE_T6, PY_FILES_SCENE_T7, PY_FILES_SCENE_X4 } from "./py-files-scene-texts";
+import { PY_FILES_SCENE_T3, PY_FILES_SCENE_T5, PY_FILES_SCENE_T6, PY_FILES_SCENE_T7 } from "./py-files-scene-texts";
 import { ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01, win, tri, Fade, Pop, Flyer, PopCheck, FileGlyph, KeyCard, DoorGlyph, CupGlyph, RackChip, PlatterGlyph, Gate, TileFlight, ResultRow, pathD } from "./py-files-kit";
 import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { PyFilesMobileScene } from "./py-files-scene-mobile";
-/* the REAL UTF-8 bytes of the step-5 word (2 bytes/letter), in order */
-const UTF8_BYTES = ["D9", "85", "D8", "B1", "D8", "AD", "D8", "A8", "D8", "A7"];
-/* the latin-1 gate lands the same tiles SCRAMBLED (deterministic tables) */
-const L1_X = [548, 584, 620, 656, 692, 548, 584, 620, 656, 692];
-const L1_Y = [384, 384, 384, 384, 384, 410, 410, 410, 410, 410];
-const L1_ROT = [14, -11, 18, -16, 9, -18, 12, -7, 16, -13];
+import { StepEncoding } from "./py-files-scene-parts";
 /* step-1 door beams (door top → the file's bottom corners) */
 const BEAMS = ["M 240 242 C 240 220 380 210 448 202", "M 480 242 V 210", "M 720 242 C 720 220 580 210 512 202"];
 
@@ -99,8 +94,14 @@ function StepDoors({ labels: L }: { labels: PyFilesLabels }) {
         <KeyCard />
       </motion.g>
 
+      {/* the D15 shared panel + §8 table — the read door opens
+          (python3: open("data.txt", "r") → TextIOWrapper mode='r') */}
       <Fade delay={0.6} y={10}>
-        <Chip x={480} y={474} label={'open("data.txt", mode)'} color={ACC} fontSize={12} h={27} />
+        <PyCodePanel x={230} y={452} w={310} active={0} lines={[
+          [["f", VIOLET], [" = ", "var(--ink-2)"], ["open(", CYAN], ['"data.txt"', GREEN], [", ", "var(--ink-2)"], ['"r"', GREEN], [")", CYAN]],
+        ]} />
+        <PyVarsTable x={560} y={440} w={240} title={L.varsTitle}
+          rows={[{ name: "f", value: "TextIOWrapper 'r'", fresh: true }]} />
       </Fade>
     </motion.g>
   );
@@ -259,6 +260,18 @@ function StepRead({ labels: L }: { labels: PyFilesLabels }) {
       ))}
       <PopCheck x={852} y={386} delay={3.88} color={AMBER} />
 
+      {/* the D15 shared panel + §8 table — read() binds the whole text
+          (python3: data == "السطر الأول\nالسطر الثاني\nالسطر الثالث") */}
+      <Fade delay={0.3}>
+        <PyCodePanel x={24} y={376} w={260} active={0} lines={[
+          [["data", VIOLET], [" = ", "var(--ink-2)"], ["f", VIOLET], [".read()", CYAN]],
+        ]} />
+      </Fade>
+      <Fade delay={1.8}>
+        <PyVarsTable x={24} y={416} w={260} size={12.5} titleSize={13.5} title={L.varsTitle}
+          rows={[{ name: "data", value: `\u2066"\u2068${lines[0]}\u2069\\n…"\u2069`, fresh: true }]} />
+      </Fade>
+
       {/* what each call returns */}
       {[{ y: 224, t: full5 }, { y: 338, t: PY_FILES_SCENE_T6 }, { y: 452, t: PY_FILES_SCENE_T7 }].map((r, i) => (
         <ResultRow key={i} x={400} y={r.y} delay={[1.8, 2.55, 3.75][i]} color={ROW_C[i]} text={r.t} />
@@ -282,6 +295,7 @@ function StepWith({ labels: L, stepT }: { labels: PyFilesLabels; stepT: number }
   const closeGlow = win(u, 0.76, 0.86) * (1 - win(u, 0.92, 0.98));
   const doneGate = win(u, 0.8, 0.88);
   const verdict = win(u, 0.86, 0.94);
+  const closed = u >= 0.75; /* the leaves finish closing at 0.75 */
   const dotX = (bx: number, seed: number) => bx + 55 * tri(u * 9 + seed);
   const dotY = 330 + 16 * tri(u * 13 + 1.5);
   return (
@@ -296,6 +310,9 @@ function StepWith({ labels: L, stepT }: { labels: PyFilesLabels; stepT: number }
           [["with ", AMBER], ["open(", CYAN], ['"data.txt"', GREEN], [") as ", "var(--ink-2)"], ["f", VIOLET], [":", "var(--ink-2)"]],
           [["    process(", CYAN], ["f", VIOLET], [")", CYAN]],
         ]} />
+        {/* §8 table — with closes f on exit (python3: f.closed False → True) */}
+        <PyVarsTable x={724} y={140} w={200} title={L.varsTitle}
+          rows={[{ name: "f.closed", value: closed ? "True" : "False", fresh: closed }]} />
       </Fade>
 
       {/* two lanes, one clock */}
@@ -342,52 +359,6 @@ function StepWith({ labels: L, stepT }: { labels: PyFilesLabels; stepT: number }
           <Chip x={480} y={472} label={L.withCloses} color={GREEN} fontSize={13} h={30} />
         </motion.g>
       ) : null}
-    </motion.g>
-  );
-}
-
-/* ---------- Step 5: encoding — UTF-8 keeps the word intact ---------- */
-
-function StepEncoding({ labels: L }: { labels: PyFilesLabels }) {
-  const word = PY_FILES_SCENE_X4.trim();
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s5Hint}</Lbl>
-
-      {/* UTF-8 lane: the word dissolves into ordered byte tiles, reassembles intact */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ duration: 1.2, times: [0, 0.2, 0.75, 1] }}>
-        <Chip x={150} y={210} label={word} color={GREEN} fontSize={13} h={30} />
-      </motion.g>
-      <Fade delay={0.4}><Gate y={210} label={L.utf8Chip} color={GREEN} /></Fade>
-      {UTF8_BYTES.map((hex, i) => (
-        <TileFlight key={hex + i} hex={hex} color={GREEN} delay={0.9 + i * 0.08} x0={350} y0={210} landX={640} landY={210} />
-      ))}
-      <Pop x={680} y={210} delay={2.35}>
-        <Lbl x={680} y={210} size={17} weight={700} anchor="middle" fill={GREEN}>{word}</Lbl>
-      </Pop>
-      <PopCheck x={790} y={210} delay={2.6} size={18} color={GREEN} />
-      <Fade delay={2.5} y={8}>
-        <Lbl x={680} y={248} size={12} anchor="middle" fill={GREEN}>{L.safeArabic}</Lbl>
-      </Fade>
-
-      {/* latin-1 lane: the same tiles arrive SCRAMBLED — mojibake */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ duration: 1.2, times: [0, 0.2, 0.75, 1] }}>
-        <Chip x={150} y={395} label={word} color={DANGER} fontSize={13} h={30} />
-      </motion.g>
-      <Fade delay={0.55}><Gate y={395} label="latin-1" color={DANGER} /></Fade>
-      {UTF8_BYTES.map((hex, i) => (
-        <TileFlight key={`s-${hex}-${i}`} hex={hex} color={DANGER} delay={1.1 + i * 0.08} x0={350} y0={395} landX={L1_X[i]} landY={L1_Y[i]} rot={L1_ROT[i]} rest />
-      ))}
-      <Pop x={770} y={395} delay={2.6}>
-        <Lbl x={770} y={395} size={15} weight={700} anchor="middle" fill={DANGER}>Ù…Ø±Ø­Ø¨Ø§</Lbl>
-      </Pop>
-      <Pop x={845} y={395} delay={2.85}><Cross x={845} y={395} size={18} color={DANGER} /></Pop>
-      <Fade delay={2.95} y={8}>
-        <Lbl x={710} y={433} size={12} anchor="middle" fill={DANGER}>{L.brokenText}</Lbl>
-      </Fade>
-      <Fade delay={3.2} y={8}>
-        <Lbl x={480} y={478} size={12.5} anchor="middle" fill="var(--ink-2)">{L.agreeVsGuess}</Lbl>
-      </Fade>
     </motion.g>
   );
 }

@@ -173,6 +173,22 @@ function StepAddressing({ labels: L }: { labels: PyListsLabels }) {
           <CodeTspan text={PY_LISTS_SCENE_T4} /> · <CodeTspan text={PY_LISTS_SCENE_T5} />
         </text>
       </Fade>
+
+      {/* D15 §8: the two reads run (python3: fruits[0] → "تمر", fruits[-1] → "هيل") */}
+      <Fade delay={0.6}>
+        <PyCodePanel x={660} y={140} w={270} active={1} lines={[
+          <text key="a-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>a</tspan><tspan fill="var(--ink-2)"> = </tspan>
+            <tspan fill={VIOLET}>fruits</tspan><tspan fill={CYAN}>[0]</tspan>
+          </text>,
+          <text key="b-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>b</tspan><tspan fill="var(--ink-2)"> = </tspan>
+            <tspan fill={VIOLET}>fruits</tspan><tspan fill={AMBER}>[-1]</tspan>
+          </text>,
+        ]} />
+        <PyVarsTable x={660} y={212} w={270} title={L.varsTitle}
+          rows={[{ name: "a", value: `\u2066${PY_LISTS_SCENE_T4}\u2069` }, { name: "b", value: `\u2066${PY_LISTS_SCENE_T5}\u2069`, fresh: true }]} />
+      </Fade>
     </motion.g>
   );
 }
@@ -234,6 +250,26 @@ function StepGrowShrink({ labels: L }: { labels: PyListsLabels }) {
 
       <Fade delay={0.5} y={10}>
         <Note x={600} y={128} w={300} title={L.inPlace} lines={[L.originalStays]} color={ACC} />
+      </Fade>
+
+      {/* D15 §8: append then pop run on the same list (python3: len 4 → pop
+          returns "سكر" → len 3, the original three stay) */}
+      <Fade delay={0.4}>
+        <PyCodePanel x={120} y={414} w={330} active={1} lines={[
+          <text key="app-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>fruits</tspan><tspan fill={GREEN}>.append</tspan>
+            <CodeTspan text={PY_LISTS_SCENE_T11} fill={GREEN} />
+          </text>,
+          <text key="pop-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET}>last</tspan><tspan fill="var(--ink-2)"> = </tspan>
+            <tspan fill={VIOLET}>fruits</tspan><tspan fill={AMBER}>.pop()</tspan>
+          </text>,
+        ]} />
+        <PyVarsTable x={480} y={410} w={360} size={12.5} titleSize={13.5} title={L.varsTitle}
+          rows={[
+            { name: "fruits", value: `\u2066[${PY_LISTS_SCENE_T1}, ${PY_LISTS_SCENE_T2}, ${PY_LISTS_SCENE_T3}]\u2069` },
+            { name: "last", value: `\u2066${PY_LISTS_SCENE_T12}\u2069`, fresh: true },
+          ]} />
       </Fade>
     </motion.g>
   );

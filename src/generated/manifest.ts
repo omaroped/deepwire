@@ -311,7 +311,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Router vs Switch",
     "tagline": "مَن يوجَّه ومَن يُبلِّغ؟",
     "taglineEn": "Who routes and who forwards?",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "tcp-udp",

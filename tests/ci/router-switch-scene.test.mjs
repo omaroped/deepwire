@@ -83,8 +83,6 @@ ok("the internet rides its amber wire (the toInternet label is the documented ph
 {
   const HALF = 22; /* the 38 u label half-height with Arabic ascenders */
   const CHIP_HALF = 27; /* the 54 u chip */
-  /* s2: the last table row must stay inside the card */
-  ok("the MAC table's last row stays inside the card (row bottom < card bottom 500)", 240 + 4 * 52 + 44 < 500, `row bottom ${240 + 4 * 52 + 44}`);
   /* s5: the role labels must clear the box bottom (label bottom < box bottom 410) */
   const roleLblY = Number(STEPS.match(/Lbl x=\{330\} y=\{(\d+)\} size=\{38\} fill=\{CYAN\}/)[1]);
   ok("the role labels clear the box bottom (label bottom < box bottom 410)", roleLblY + HALF < 410, `label bottom ${roleLblY + HALF}`);
@@ -100,10 +98,70 @@ ok("the internet rides its amber wire (the toInternet label is the documented ph
   ok("the port-lit caption stays inside the stage (caption bottom ≤ 540)", portLitY + HALF <= 540, `bottom ${portLitY + HALF}`);
 }
 
+/* ---------- Law 8b (R7, un-hide audit 2026-10-30): the MAC table's
+   header rides ABOVE row 0 — glyph bands, not baselines.
+   RED BEFORE the un-hide fix on the live tree: the header baseline 218
+   painted its Arabic/Latin descent (+13 u) onto row 0's glyph top
+   (baseline 248 − 30 u ascent) — a 13 u overprint of «العنوان →
+   المنفذ» / "address → port" on «3C:5A:B4», visible in BOTH locales at
+   390 and 360 (the crops w2-rs-m-*-s2-zoom-mac-table*.png). The law
+   parses the authored baselines and holds the glyph bands disjoint:
+   ascent 30 u, descent 13 u (the measured 38 u bands), ≥ 4 u slack.
+   The last-row-in-card check moved here from Law 8 so the row
+   literals have ONE parsed source. ---------- */
+{
+  const ASC = 30, DESC = 13;
+  const titleY = Number(STEPS.match(/Lbl x=\{680\} y=\{(\d+)\} size=\{38\} weight=\{700\} fill="var\(--ink\)" anchor="middle">\s*\n\s*\{L\.macTable\}/)?.[1]);
+  const headerY = Number(STEPS.match(/Lbl x=\{455\} y=\{(\d+)\} size=\{38\} anchor="start" fill="var\(--ink-2\)">\s*\n\s*\{L\.tableHeader\}/)?.[1]);
+  const rowTop = Number(STEPS.match(/rect x=\{450\} y=\{(\d+) \+ i \* (\d+)\} width=\{460\} height=\{(\d+)\}/)?.[1]);
+  const rowPitch = Number(STEPS.match(/rect x=\{450\} y=\{(\d+) \+ i \* (\d+)\} width=\{460\} height=\{(\d+)\}/)?.[2]);
+  const rowH = Number(STEPS.match(/rect x=\{450\} y=\{(\d+) \+ i \* (\d+)\} width=\{460\} height=\{(\d+)\}/)?.[3]);
+  const rowLbl = Number(STEPS.match(/Lbl x=\{470\} y=\{(\d+) \+ i \* (\d+)\} size=\{38\} weight=\{700\} anchor="start" fill=\{r\.color\}/)?.[1]);
+  ok("the s2 table literals parse (title/header/rows located)", titleY > 0 && headerY > 0 && rowTop > 0 && rowLbl > 0);
+  ok(
+    `the s2 header clears row 0's glyphs (header bottom ${headerY + DESC} ≤ row top ${rowLbl - ASC} − 4)`,
+    headerY + DESC <= rowLbl - ASC - 4
+  );
+  ok(
+    `the s2 header clears the table title's glyphs (title bottom ${titleY + DESC} ≤ header top ${headerY - ASC} − 2)`,
+    titleY + DESC <= headerY - ASC - 2
+  );
+  ok(
+    `the s2 last row stays inside the card (row bottom ${rowTop + 4 * rowPitch + rowH} ≤ 496)`,
+    rowTop + 4 * rowPitch + rowH <= 496
+  );
+  ok(
+    `the s2 row labels keep the +8 offset inside their rects (baseline ${rowLbl} = top ${rowTop} + 8)`,
+    rowLbl === rowTop + 8
+  );
+}
+
 /* ---------- Law 9: deterministic + barrel complete + budgets ---------- */
 ok("no Math.random anywhere in the mobile steps", (STEPS.match(/Math\.random\(/g) || []).length === 0);
 ok("the barrel re-exports every step the scene wires", ["MStepLan", "MStepLearn", "MStepFlood", "MStepGateway", "MStepTeam"].every((s) => BARREL.includes(s)));
 ok("the desktop scene stays within its 400-line budget", SCENE.split("\n").length <= 400);
 ok("no mobile-steps line exceeds 160 chars (readable headers law)", STEPS.split("\n").every((l) => l.length <= 160));
+
+
+/* ---------- Law 10 (desktop truth, the 1440 bar 2026-10-30): the
+   desktop compositions render their devices. The s1 caption says
+   "five devices, one switch" but the desktop devs map drew WIRES ONLY
+   (the documented omission in VIEWED — the mobile slice fixed its own
+   map and the desktop never followed). RED on the live tree: StepLan's
+   map holds a bare Wire. The per-step Device floors pin the rest so
+   the class cannot rot back. ---------- */
+{
+  const stepBlock = (name) => SCENE.split(`function ${name}`)[1]?.split("\nfunction ")[0] ?? "";
+  const lanBlock = stepBlock("StepLan");
+  ok(
+    "the desktop s1 devs map renders Device AND Wire (five satellites — the caption's truth)",
+    /devs\.map\(\(d, i\) => \(\s*<g key=\{i\}>\s*<Wire/.test(lanBlock) && (lanBlock.match(/<Device /g) || []).length === 2
+  );
+  const floors = { StepLan: 2, StepLearn: 2, StepFlood: 4, StepGateway: 3, StepTeam: 4 };
+  for (const [name, floor] of Object.entries(floors)) {
+    const n = (stepBlock(name).match(/<Device /g) || []).length;
+    ok(`the desktop ${name} keeps ≥ ${floor} Device sites (got ${n})`, n >= floor);
+  }
+}
 
 process.exit(failures() === 0 ? 0 : 1);

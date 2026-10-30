@@ -43,11 +43,12 @@ const phoneHiddenIds = GENERATED_CONCEPTS.filter((c) => c.phoneHidden === true).
  * firewall un-hidden 2026-10-30 (w2, same lane, same bar — the s4 band +
  * s5 pill riders fixed) → 6 → 5; net subnetting un-hidden 2026-10-30 (w2,
  * same lane — the s1 chip rider retired by the 880 u containment card)
- * → 5 → 4
+ * → 5 → 4; net router-switch un-hidden 2026-10-30 (w2, same lane — the
+ * s2 header/row-0 overprint re-spaced, Law 8b born red) → 4 → 3
 */
 expect(
-  `the generated manifest carries phoneHidden with 4 flagged concepts (got ${phoneHiddenIds.length})`,
-  phoneHiddenIds.length === 4
+  `the generated manifest carries phoneHidden with 3 flagged concepts (got ${phoneHiddenIds.length})`,
+  phoneHiddenIds.length === 3
 );
 expect(
   "the retired `hidden` key is gone from the generated manifest",
@@ -178,7 +179,7 @@ expect(
 
 /* phone-visible sets: networking grows as the D14-net un-hide audits land
    (ip-address + mac-address + dns — 2026-10-30, w3 audits; osi + firewall +
-   subnetting — 2026-10-30, w2, ORDERS 00:30 lane; python un-hides
+   subnetting + router-switch — 2026-10-30, w2, ORDERS 00:30 lane; python un-hides
    concepts as their D14-py phone scenes land (py-variables, py-types,
    py-conditions, py-loops, py-functions — 2026-10-25; py-operators,
    py-lists, py-dicts, py-sets, py-tuples — 2026-10-26; py-oop — 2026-10-26,
@@ -187,12 +188,12 @@ const netPhone = phoneVisibleSequence("networking");
 const pyPhone = phoneVisibleSequence("python");
 const rbPhone = phoneVisibleSequence("robotics");
 expect(
-  "phone-visible sets: networking 11 (ip-address/dns/ports/mac-address/dhcp/osi/subnetting/tcp-udp/http-https/tls/firewall) · python 15 (variables, types, operators, conditions, loops, functions, lists, dicts, sets, tuples, oop, modules, files, exceptions, libraries) · robotics 15",
-  netPhone.length === 11 && pyPhone.length === 15 && pyPhone[0] === "py-variables" && pyPhone[1] === "py-types" && pyPhone[2] === "py-operators" && pyPhone[3] === "py-conditions" && pyPhone[4] === "py-loops" && pyPhone[5] === "py-functions" && pyPhone[6] === "py-lists" && pyPhone[7] === "py-dicts" && pyPhone[8] === "py-sets" && pyPhone[9] === "py-tuples" && pyPhone[10] === "py-oop" && pyPhone[11] === "py-modules" && pyPhone[12] === "py-files" && pyPhone[13] === "py-exceptions" && pyPhone[14] === "py-libraries" && rbPhone.length === 15 &&
-    netPhone[0] === "ip-address" && netPhone[1] === "dns" && netPhone[2] === "ports" && netPhone[3] === "mac-address" && netPhone[4] === "dhcp" && netPhone[5] === "osi" && netPhone[6] === "subnetting" && netPhone[7] === "tcp-udp" && netPhone[8] === "http-https" && netPhone[9] === "tls" && netPhone[10] === "firewall"
+  "phone-visible sets: networking 12 (ip-address/dns/ports/mac-address/dhcp/osi/subnetting/router-switch/tcp-udp/http-https/tls/firewall) · python 15 (variables, types, operators, conditions, loops, functions, lists, dicts, sets, tuples, oop, modules, files, exceptions, libraries) · robotics 15",
+  netPhone.length === 12 && pyPhone.length === 15 && pyPhone[0] === "py-variables" && pyPhone[1] === "py-types" && pyPhone[2] === "py-operators" && pyPhone[3] === "py-conditions" && pyPhone[4] === "py-loops" && pyPhone[5] === "py-functions" && pyPhone[6] === "py-lists" && pyPhone[7] === "py-dicts" && pyPhone[8] === "py-sets" && pyPhone[9] === "py-tuples" && pyPhone[10] === "py-oop" && pyPhone[11] === "py-modules" && pyPhone[12] === "py-files" && pyPhone[13] === "py-exceptions" && pyPhone[14] === "py-libraries" && rbPhone.length === 15 &&
+    netPhone[0] === "ip-address" && netPhone[1] === "dns" && netPhone[2] === "ports" && netPhone[3] === "mac-address" && netPhone[4] === "dhcp" && netPhone[5] === "osi" && netPhone[6] === "subnetting" && netPhone[7] === "router-switch" && netPhone[8] === "tcp-udp" && netPhone[9] === "http-https" && netPhone[10] === "tls" && netPhone[11] === "firewall"
 );
 expect(
-  "the flag lookup agrees with the manifest (4 phone-hidden)",
+  "the flag lookup agrees with the manifest (3 phone-hidden)",
   GENERATED_CONCEPTS.filter((c) => c.phoneHidden).every((c) => isPhoneHidden(c.id)) &&
     GENERATED_CONCEPTS.filter((c) => !c.phoneHidden).every((c) => !isPhoneHidden(c.id))
 );

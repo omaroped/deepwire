@@ -77,7 +77,10 @@ function StepLan({ labels }: { labels: RouterSwitchLabels }) {
       </Lbl>
 
       {devs.map((d, i) => (
-        <Wire key={i} d={`M ${d.x} ${d.y} L ${SW.x} ${SW.y}`} color="var(--ink-3)" width={1.4} opacity={0.55} />
+        <g key={i}>
+          <Wire d={`M ${d.x} ${d.y} L ${SW.x} ${SW.y}`} color="var(--ink-3)" width={1.4} opacity={0.55} />
+          <Device x={d.x} y={d.y} kind={d.kind} color={d.color} scale={0.95} />
+        </g>
       ))}
       <Device x={SW.x} y={SW.y} kind="switch" label={labels.switchLabel} color={ACC} scale={1.5} />
 

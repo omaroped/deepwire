@@ -113,22 +113,27 @@ export function MStepLearn({ labels: L }: { labels: RouterSwitchLabels }) {
           </g>
         ))}
         <Device x={230} y={300} kind="switch" color={ACC} scale={1.35} />
-        {/* the MAC table filling entry by entry */}
+        {/* the MAC table filling entry by entry — the card re-spaced for
+            the un-hide audit (Law 8b): the header now rides ABOVE row 0
+            with ≥ 7 u of glyph clearance (the old 218/248 baselines
+            painted «address → port» onto «3C:5A:B4» in BOTH locales);
+            title 162, header 210, rows 252+50i h 42, last row 494 < card
+            bottom 500 */}
         <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, ...EASE }}>
           <rect x={430} y={130} width={500} height={370} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-          <Lbl x={680} y={172} size={38} weight={700} fill="var(--ink)" anchor="middle">
+          <Lbl x={680} y={162} size={38} weight={700} fill="var(--ink)" anchor="middle">
             {L.macTable}
           </Lbl>
-          <Lbl x={455} y={218} size={38} anchor="start" fill="var(--ink-2)">
+          <Lbl x={455} y={210} size={38} anchor="start" fill="var(--ink-2)">
             {L.tableHeader}
           </Lbl>
           {MAC_ROWS.map((r, i) => (
             <motion.g key={r.mac} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.55 + i * 0.3, ...EASE }}>
-              <rect x={450} y={240 + i * 52} width={460} height={44} rx={9} fill="var(--panel)" />
-              <Lbl x={470} y={248 + i * 52} size={38} weight={700} anchor="start" fill={r.color}>
+              <rect x={450} y={252 + i * 50} width={460} height={42} rx={9} fill="var(--panel)" />
+              <Lbl x={470} y={260 + i * 50} size={38} weight={700} anchor="start" fill={r.color}>
                 {r.mac}
               </Lbl>
-              <Lbl x={830} y={248 + i * 52} size={38} anchor="start" fill="var(--ink-2)">
+              <Lbl x={830} y={260 + i * 50} size={38} anchor="start" fill="var(--ink-2)">
                 {`→ ${r.port}`}
               </Lbl>
             </motion.g>

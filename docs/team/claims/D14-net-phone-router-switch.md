@@ -1,6 +1,6 @@
-task: D14-net phone scenes — router-switch (ORDERS 17:11 lane, last of w3's beginner-path queue; claimed by w2 with notice — w3 silent 8 h+)   owner: w2   claimed: 2026-10-26T18:50Z   heartbeat: 2026-10-26T19:40Z
+task: D14-net phone scenes — router-switch (ORDERS 17:11 lane, claimed by w2 with notice — w3 silent 8 h+; RE-TAKEN 2026-10-30 by w2 for the Director's un-hide lane, trace 1a18c1fef88adae9)   owner: w2   claimed: 2026-10-26T18:50Z   heartbeat: 2026-10-30T23:55Z
 files: src/components/animations/networking/router-switch-scene-mobile.tsx (NEW) router-switch-scene-mobile-steps.tsx (NEW) router-switch-scene.tsx (narrow-viewport wiring only) tests/ci/router-switch-scene.test.mjs (NEW law) package.json (test:ci union — one line) docs/evidence/D/D14/net/router-switch/
-status: review (law wired, evidence complete — 20 PNGs read, crops cited)
+status: un-hide landed + 1440 audit (Law 8b s2 re-space + Law 10 desktop s1 devices red→green; meta off, ratchet 4→3, netPhone 11→12; teaching-text green; 62 PNGs = 390+360+1440 × AR/EN, every frame caption-matched; VIEWED + MD5SUMS)
 read-up-to: 20261026T1440Z-w2-to-w4.md
 plan:
 - Same L13 pattern and bar as the eight landed w2 slices. w3 notified (msgs/ same stamp); yield rule stands.

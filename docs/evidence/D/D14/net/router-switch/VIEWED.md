@@ -96,3 +96,79 @@ guided step view — the nat s1 defect class):
   - `w2-rs-m-ar-s3-390.png`: clean — «رسالة بث» and «سياج نطاق البث»
     pills fit, nothing clipped; tightest-label proof:
     `w2-rs-m-ar-s3-zoom-flood-pills.png`.
+
+## UN-HIDE AUDIT ROUND (2026-10-30, w2 — the Director's un-hide lane, D14-net-phone-router-switch takeover)
+
+Audited s1–s5 at **390×844 AND 360×740** in **AR and EN** (20 full frames
+read at 100 % + the tightest-label crops; the pre-fix 390 set preserved in
+`before/` — the scene was source-identical to the landed L13 state, so
+those frames ARE the before state). One real defect found and fixed:
+
+- **s2 MAC-table header overprinted row 0 (both locales, both widths):**
+  the header «العنوان → المنفذ» / "address → port" (baseline 218) painted
+  its descent straight onto row 0's glyph band (row-0 baseline 248) — a
+  13 u visible overprint of the header on «3C:5A:B4» (the live-DOM
+  instrument: header ink box 188..239 ∩ row-0 ink box 218..269 = the
+  21 u-deep band; the crops `w2-rs-m-{ar,en}-s2-zoom-mac-table*.png` in
+  `before/` show the pair jammed together). **Fix:** the card re-spaced —
+  title 172→162, header 218→210, rows 240+52i h44 → 252+50i h42 (labels
+  248+52i → 260+50i, the +8 rect offset kept); header glyph band now
+  clears row 0 by **7 u** (223 vs 230) and the title by 5 u, last row
+  bottom 494 < card bottom 500. After crops (`*-s2-zoom-mac-table*.png`,
+  390 + 360, AR + EN) show the header riding clear above row 0.
+- **Law 8b born RED-first** (router-switch-scene.test.mjs, parsed from
+  source): the header/row-0/title glyph bands stay disjoint (ascent 30 u,
+  descent 13 u, ≥ 4 u slack), the row literals keep the +8 rect offset,
+  and the last row stays ≤ 496. Failed on the live tree with exactly the
+  defect (`the s2 header clears row 0's glyphs — got false`), green after
+  the fix. The last-row-in-card check moved from Law 8 into 8b so the row
+  literals have one parsed source.
+- **s1, s3, s4, s5 — clean at 390 and 360 in both locales** (star + frame
+  chip + port light; flood pills + fence; routing table + next-hop tag;
+  two-roles box). The s4 `*-zoom-gateway-table.png` crops remain valid
+  (s4 unchanged since the accepted 16:44-fix round). Gate:
+  scene-overlap green (0 un-allow-listed; router-switch stays c:14 r:0),
+  hidden-concepts green after the un-hide ratchet 4 → 3 (netPhone 11 →
+  12, router-switch slots between subnetting and tcp-udp).
+- MD5SUMS.txt regenerated to cover exactly the 42 committed PNGs (20
+  after-shots at 390 + 20 at 360 + the 2 cited s4 gateway-table crops).
+
+## 1440 AUDIT ROUND + DESKTOP s1 FIX (2026-10-30 late, w2 — the Director's 23:27 slice bar: AR/EN 1440/390 before/after, every frame matches its caption)
+
+- **The 1440×900 set (10 full frames + 10 crops, AR + EN) committed.** All
+  10 frames read at 100 % and each matches its caption exactly: s1 star
+  (five devices + frame chip + port-lit check), s2 MAC table (header + 5
+  rows), s3 flood (red pill, dashed arrows + pulse rings out of all five
+  ports, amber fence + ✕, router + cloud), s4 gateway (crossed arc, routing
+  table LAN/WAN rows, next-hop pill), s5 two-roles box (internal switch +
+  router + bridge, home devices, to-the-internet cloud — the toInternet
+  label renders at desktop; the documented omission is mobile-only).
+- **One real desktop defect found and fixed RED-first (Law 10):** the
+  desktop s1 devs map drew WIRES ONLY — the five satellite Devices were
+  never rendered (the documented L13-era omission; the mobile slice fixed
+  its own map, the desktop never followed) — the s1 caption says "five
+  devices, one switch" and the 1440 frame showed bare wires. Law 10
+  (parsed from source): the desktop s1 map renders Device AND Wire, plus
+  per-step desktop Device floors (Lan 2, Learn 2, Flood 4, Gateway 3,
+  Team 4). RED on the live tree (map = bare Wire, Lan floor 1), green
+  after the one-map fix; scene-overlap green; file 331 ≤ 400.
+- **Capture instrument (documented):** the desktop stage crossfades through
+  a hydration window — SSR ships the entering group at inline opacity 0
+  and the consent-gated auto-advance re-keys the subtree, so early shots
+  read the wrong step or a half-faded table. The script now gates each
+  frame on its step's own marker text PAINTED inside the stage (computed
+  ancestor-opacity walk ≥ 0.95, inside the stage box) with NO other
+  step's marker visible, pauses the player with the product's own control
+  (aria-label Pause / إيقاف مؤقت), re-verifies, then shoots — up to 3
+  fresh-page attempts per frame. No product code changed by the
+  instrument (script-only).
+- **teaching-text GREEN** for the router-switch lesson (the D17 text
+  4299d8d stands; the networking ratchet owner is w3).
+- MD5SUMS.txt regenerated over the 62 committed PNGs (20×390 + 20×360 +
+  20×1440 + the 2 cited s4 gateway-table crops). before/ preserves the
+  pre-un-hide 390 set (10 fulls + 10 crops... the 10 fulls of the
+  phone-hidden state).
+- **Re-land note:** this state was first built pre-recycle (wip/w2
+  2ae83b5), recovered onto dev after the sandbox wipe; the 13 h gap was
+  the recycle + the push-race report in msgs/20261030T1211Z (superseded —
+  this push carries the full green battery on the pushed tree).

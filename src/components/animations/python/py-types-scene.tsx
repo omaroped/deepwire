@@ -29,7 +29,7 @@ import type { GuidedSceneProps } from "../registry";
 import type { PyTypesLabels } from "./py-types-labels";
 import { PY_TYPES_SCENE_T1, PY_TYPES_SCENE_T2, PY_TYPES_SCENE_X4, PY_TYPES_SCENE_T5 } from "./py-types-scene-texts";
 import { TypedValue, BadgePill, GlowDot, CountBadge, DigitCell, SealMark } from "./py-types-kit";
-import { PyCodePanel, PyVarsTable } from "./py-code-panel";
+import { PyCodePanel, PyVarsTable, type PyCodeTok } from "./py-code-panel";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE, STAGGER } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
@@ -42,6 +42,10 @@ const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
 const INK3 = "var(--ink-3)";
+const INK2 = "var(--ink-2)";
+
+/* D15 §8: name VIOLET, op AMBER, literal CYAN; vars values via python3 */
+const asg = (name: string, ...rest: PyCodeTok[]): PyCodeTok[] => [[name, VIOLET], [" = ", INK2], ...rest];
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
@@ -111,6 +115,14 @@ function StepBadge({ labels: L }: { labels: PyTypesLabels }) {
       <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.3, ...EASE }}>
         <Chip x={480} y={424} label={L.badgePart} color={ACC} fontSize={12} h={27} />
       </motion.g>
+
+      {/* D15 §8: the program + its variables (python3: type(5) is int,
+          type of the T1 string is str); the Arabic literal rides a row island */}
+      <PyCodePanel x={24} y={150} w={200} lineNumbers={false} active={1} lines={[
+        asg("n", ["5", CYAN]),
+        <text key="s-row" className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)"><tspan fill={VIOLET}>s</tspan><tspan fill={INK2}> = </tspan><tspan fill={GREEN}>{PY_TYPES_SCENE_T1}</tspan></text>,
+      ]} />
+      <PyVarsTable x={24} y={226} w={200} title={L.varsTitle} rows={[{ name: "n", value: "5" }, { name: "s", value: `\u2066${PY_TYPES_SCENE_T1}\u2069`, fresh: true }]} />
     </motion.g>
   );
 }
@@ -182,6 +194,15 @@ function StepInt({ labels: L }: { labels: PyTypesLabels }) {
       <motion.g initial={{ opacity: 0, x: 36 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 2.35, ...EASE }}>
         <Note x={330} y={378} w={300} title={L.noOverflow} lines={[L.doubling]} color={GREEN} />
       </motion.g>
+
+      {/* D15 §8 (python3: 1 doubled four times == 16, len(str(16)) == 2) */}
+      <PyCodePanel x={40} y={366} w={250} lineNumbers={false} active={3} lines={[
+        asg("x", ["1", CYAN]),
+        [["for", AMBER], [" _ ", VIOLET], ["in", AMBER], [" range(", INK2], ["4", CYAN], ["):", INK2]],
+        [["    ", INK2], ["x", VIOLET], [" = ", INK2], ["x", VIOLET], [" * ", AMBER], ["2", CYAN]],
+        asg("d", ["len(str(", INK2], ["x", VIOLET], ["))", INK2]),
+      ]} />
+      <PyVarsTable x={670} y={366} w={180} title={L.varsTitle} rows={[{ name: "x", value: "16" }, { name: "d", value: "2", fresh: true }]} />
     </motion.g>
   );
 }
@@ -244,6 +265,10 @@ function StepFloat({ labels: L, stepT }: { labels: PyTypesLabels; stepT: number 
       <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.7, ...EASE }}>
         <Note x={390} y={390} w={400} title={L.bits64} lines={[L.floatMachine]} color={AMBER} />
       </motion.g>
+
+      {/* D15 §8 (python3: 0.1 + 0.2 == 0.30000000000000004) */}
+      <PyCodePanel x={410} y={146} w={180} lineNumbers={false} active={0} lines={[asg("r", ["0.1", CYAN], [" + ", AMBER], ["0.2", CYAN])]} />
+      <PyVarsTable x={610} y={130} w={240} title={L.varsTitle} rows={[{ name: "r", value: SUM, fresh: true }]} />
     </motion.g>
   );
 }

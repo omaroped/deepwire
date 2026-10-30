@@ -641,6 +641,15 @@ html[data-focus="1"] [aria-label="terms notice"] {
   top: 0;
   z-index: 1;
 }
+/* D19 (w6, ORDERS 03:15 ask): once a modal dialog covers the page — on
+   concept routes that is the lesson overlay itself — the first-paint brief
+   must leave the ACCESSIBILITY TREE so screen readers never read the same
+   lesson twice. visibility:hidden keeps the layout (no shift, the overlay
+   still covers the same box) and drops the subtree from AT. :has() needs
+   no JS and no remount; pre-overlay the brief stays visible and readable. */
+body:has([data-state="open"][role="dialog"]) [data-js="1"] .concept-seo {
+  visibility: hidden;
+}
 
 /* ============================================================
    T6 — deep-link backdrop (Director D1 ghosting fix)

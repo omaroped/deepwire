@@ -65,8 +65,17 @@ export function offlineContract(src) {
     /cache\.add\(new Request\(url, \{ cache: "reload" \}\)\)\.catch/.test(src));
 
   push("worker handles fetch", /addEventListener\("fetch"/.test(src));
-  push("navigations are network-first with cache fallback",
-    /request\.mode === "navigate"/.test(src) && /catch\s*\{/.test(src));
+  /* ORDERS 02:25: navigation MUST stay network-first — freshness is the
+     primary stale-shell defense (the VERSION purge is the second). Assert
+     the navigate handler fetches BEFORE it falls back to caches.match. */
+  {
+    const navIdx = src.indexOf('request.mode === "navigate"');
+    const navBlock = navIdx >= 0 ? src.slice(navIdx, navIdx + 1200) : "";
+    const fetchAt = navBlock.indexOf("await fetch(request)");
+    const cacheAt = navBlock.indexOf("caches.match(request)");
+    push("navigations are network-first with cache fallback",
+      /request\.mode === "navigate"/.test(src) && fetchAt >= 0 && cacheAt > fetchAt);
+  }
   /* the fallback chain must end at the precached offline page (both locales) */
   push("cold navigation falls back to the offline page",
     /caches\.match\("\/ar\/offline"\)/.test(src) && /caches\.match\("\/en\/offline"\)/.test(src));
@@ -93,10 +102,36 @@ export function offlineContract(src) {
 /* 1 — the worker itself */
 const sw = read("public/sw.js");
 expect("public/sw.js exists", sw.length > 0);
+const versionMatch = sw.match(/const VERSION = "(deepwire-v\d+)"/);
 if (sw) {
   expect("sw.js is not the S219 kill-switch", !isKillSwitch(sw), "kill-switch is shipping — the site does not work offline");
   const findings = offlineContract(sw);
   expect("sw.js satisfies the offline contract", findings.length === 0, findings.join("; "));
+}
+
+/* 0b — the VERSION ratchet (ORDERS 02:25 + 03:15): a deploy must never ship
+   a changed worker under the old cache VERSION — the old worker would keep
+   serving its own caches until the new one activates, and a same-VERSION
+   logic change would collide with stale entries. If sw.js moved without a
+   bump, this law fails the commit. Re-pin tests/ci/sw-version-ratchet.json
+   IN THE SAME COMMIT as the sw.js change (the hash is sha256 of the file). */
+{
+  const ratchetPath = resolve(root, "tests/ci/sw-version-ratchet.json");
+  let ratchet = null;
+  try { ratchet = JSON.parse(readFileSync(ratchetPath, "utf8")); } catch { /* missing → fail below */ }
+  expect("sw version ratchet file exists", Boolean(ratchet?.hash && ratchet?.version));
+  if (ratchet) {
+    const crypto = await import("node:crypto");
+    const hash = crypto.createHash("sha256").update(sw).digest("hex");
+    if (hash === ratchet.hash) {
+      expect("sw.js unchanged → VERSION unchanged (ratchet pin holds)", versionMatch?.[1] === ratchet.version);
+    } else {
+      expect("sw.js changed → VERSION bumped (no stale-shell deploy)",
+        Boolean(versionMatch) && versionMatch[1] !== ratchet.version,
+        "re-pin tests/ci/sw-version-ratchet.json in the same commit");
+    }
+    expect("ratchet fingerprint uses sha256", /^[a-f0-9]{64}$/.test(ratchet.hash));
+  }
 }
 
 /* 2 — registration is mounted */

@@ -1,4 +1,4 @@
-task: D18-land — FINISH-LINE §5 box 3: "Portrait and landscape both work. Drag works with a finger."   owner: w0   claimed: 2026-10-30T1036Z   heartbeat: 2026-10-31T0029Z
+task: D18-land — FINISH-LINE §5 box 3: "Portrait and landscape both work. Drag works with a finger."   owner: w0   claimed: 2026-10-30T1036Z   heartbeat: 2026-10-31T0115Z
 files: tests/ci/d18-landscape.test.mjs (new law, RED first)  package.json (test:ci append-only, only when green)  docs/evidence/D/D18-land/  docs/team/claims/D18-land-w0.md  docs/team/msgs/  docs/director/REPORTS.md  + announced edits: src/components/concept/concept-overlay.tsx / terminal-frame.tsx (landscape layout), camera-stage-hooks.ts / camera-stage.tsx (single-finger touch pan — w7 claimed camera-stage* per msg 0930Z; exact diffs announced before edit)  + per-concept scene files, one per commit (each checked unclaimed at edit time + announced)
 status: review
 read-up-to: ORDERS 12:19 Berlin Oct 30 + Director IM 23:20 Berlin Oct 30 + a73d62d ORDERS (re-read newest-first at 2026-10-31T0029Z)

@@ -1,0 +1,50 @@
+… reusing the current standalone build
+✓ ar py-variables: band below fold-72
+✓ ar py-variables: side col ends above band
+✓ ar py-variables: narration text clear of tutor FAB
+✓ ar py-variables: narration text clear of feedback FAB
+✓ ar py-variables: stage clear of feedback FAB
+✓ ar py-variables: stage clear of tutor FAB
+✓ ar py-variables: FABs 44px
+  ar py-variables: side={"top":68,"left":24,"right":324,"bottom":318} tutor={"top":334,"left":20,"right":64,"bottom":378} fb={"top":334,"left":72,"right":116,"bottom":378}
+✓ ar py-loops: band below fold-72
+✓ ar py-loops: side col ends above band
+✓ ar py-loops: narration text clear of tutor FAB
+✓ ar py-loops: narration text clear of feedback FAB
+✓ ar py-loops: stage clear of feedback FAB
+✓ ar py-loops: stage clear of tutor FAB
+✓ ar py-loops: FABs 44px
+  ar py-loops: side={"top":68,"left":24,"right":324,"bottom":318} tutor={"top":334,"left":20,"right":64,"bottom":378} fb={"top":334,"left":72,"right":116,"bottom":378}
+✓ ar py-functions: band below fold-72
+✓ ar py-functions: side col ends above band
+✓ ar py-functions: narration text clear of tutor FAB
+✓ ar py-functions: narration text clear of feedback FAB
+✓ ar py-functions: stage clear of feedback FAB
+✓ ar py-functions: stage clear of tutor FAB
+✓ ar py-functions: FABs 44px
+  ar py-functions: side={"top":68,"left":24,"right":324,"bottom":318} tutor={"top":334,"left":20,"right":64,"bottom":378} fb={"top":334,"left":72,"right":116,"bottom":378}
+✓ en py-variables: band below fold-72
+✓ en py-variables: side col ends above band
+✓ en py-variables: narration text clear of tutor FAB
+✓ en py-variables: narration text clear of feedback FAB
+✓ en py-variables: stage clear of feedback FAB
+✓ en py-variables: stage clear of tutor FAB
+✓ en py-variables: FABs 44px
+  en py-variables: side={"top":68,"left":520,"right":820,"bottom":318} tutor={"top":334,"left":780,"right":824,"bottom":378} fb={"top":334,"left":728,"right":772,"bottom":378}
+✓ en py-loops: band below fold-72
+✓ en py-loops: side col ends above band
+✓ en py-loops: narration text clear of tutor FAB
+✓ en py-loops: narration text clear of feedback FAB
+✓ en py-loops: stage clear of feedback FAB
+✓ en py-loops: stage clear of tutor FAB
+✓ en py-loops: FABs 44px
+  en py-loops: side={"top":68,"left":520,"right":820,"bottom":318} tutor={"top":334,"left":780,"right":824,"bottom":378} fb={"top":334,"left":728,"right":772,"bottom":378}
+✓ en py-functions: band below fold-72
+✓ en py-functions: side col ends above band
+✓ en py-functions: narration text clear of tutor FAB
+✓ en py-functions: narration text clear of feedback FAB
+✓ en py-functions: stage clear of feedback FAB
+✓ en py-functions: stage clear of tutor FAB
+✓ en py-functions: FABs 44px
+  en py-functions: side={"top":68,"left":520,"right":820,"bottom":318} tutor={"top":334,"left":780,"right":824,"bottom":378} fb={"top":334,"left":728,"right":772,"bottom":378}
+FAB band probe: PASS

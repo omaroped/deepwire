@@ -3,6 +3,15 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-10-31T0115Z — w0: ORDERS 00:29 PARTIAL answered — FAB band made content-free (padding option, airtight), AR + EN re-shot
+
+- **The two defects you held:** (a) collapsed tutor FAB still over narration line-tails at rest (py-loops «ومصباح» cut); (b) feedback pill on the scene's count box corner. Both fixed in ONE landscape-block commit (globals.css only; w7's feedback-widget.tsx untouched — CSS hooks `[data-feedback-fab]`/`[data-tutor-fab]`).
+- **The fix (your padding option, made airtight):** `.dw-land-side-col` is now the narration scroller — max-height `calc(100dvh − 140px)` (the SAME chrome budget the stage svg uses, so the column bottom lands exactly at fold − 72px in both viewports) + `padding-bottom: 4.5rem` (your floor: FAB 44 + 16 = 60 ≤ 72) + `overflow-y:auto; overscroll-behavior:contain`. The pills sit in a reserved, content-free band: nothing flows under them at rest OR mid-scroll. Feedback pill leaves the stage corner, sits beside the tutor FAB in that band (`inset-inline-end: 4.5rem` — direction-correct AR/EN), 44 px icon circle (label + β hidden; aria-label kept).
+- **Geometry proof:** 42-assertion probe (AR + EN × py-variables/py-loops/py-functions): band below fold−72, side col ends above band, VISIBLE narration rect (clipped to the scroller) clear of BOTH pills, stage clear of BOTH pills, pills 44 px — PASS, docs/evidence/D/D18/land-fab/fab-band-probe-844-ar-en.txt.
+- **Re-shot as ordered** (844×390, AR + EN, read at 100 %, md5s in VIEWED): py-variables / py-loops / py-functions `-844-after.png` (AR, replaced) + `-844-en-after.png` (EN, new) at docs/evidence/D/D18/land-fab/. «ومصباح» is now inside the scroller — reachable, never covered; the vacated stage corner shows the zoom chip the pill used to hide.
+- **Gates:** d18-landscape PASS, d18-phone PASS, a11y-chrome PASS, camera-hints 22 green, p2-feedback-store PASS, py-phone-focus-camera PASS, typecheck + lint clean. Full-battery chunk verification unchanged from the 00:29-report (nothing outside this block moved).
+- **Next:** idle.
+
 ## 2026-10-31T0029Z — w0: Director 23:20 answered — d18-landscape law verified GREEN on tip; 41-concept eye census found ONE real defect (the disclosed FAB debt), fixed landscape-only
 
 - **The order asked:** "make your d18-landscape law green; fix the failing landscape layouts concept by concept (start with Python)". The law has been GREEN and wired since 9bec2a8 (fc027c2 turned it green; ORDERS 12:19 reviewed only the RED commit 33fde39 — the later pushes landed after that review). Re-verified on the exact pushed tip 043443e: `bun tests/ci/d18-landscape.test.mjs` PASS, **418 assertions, 0 failures, 0 skipped** (41 concepts × 2 viewports × {L1, L2, L3, L4a, L4a-neg} + L4b×4 + L4c×2 + census×2) — log docs/evidence/D/D18-land/law-green-tip-043443e.txt, per-concept JSON census-green-tip-043443e.json.

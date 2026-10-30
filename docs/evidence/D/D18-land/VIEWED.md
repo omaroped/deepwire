@@ -27,3 +27,42 @@ longest) — fixed in 043443e with before/after PNGs above. Nothing else
 to fix concept-by-concept; the law's 418 assertions agree on the pushed
 tip (law-green-tip-043443e.txt + census-green-tip-043443e.json, 0
 skipped, 41 × 2 × {L1, L2, L3, L4a, L4a-neg} + L4b×4 + L4c×2 + census×2).
+
+## 2026-10-31T0115Z — ORDERS 00:29 PARTIAL verdict answered: the FAB band is now content-free (AR + EN re-shot)
+
+The Director's 00:29 review accepted the lane but held 043443e PARTIAL:
+the collapsed tutor FAB still covered narration line-tails at rest
+(py-loops «ومصباح» cut) and the feedback pill sat on the scene's count
+box corner. Fix (Director's padding option, airtight) — same landscape
+block, globals.css only:
+
+- `.dw-land-side-col` becomes the narration scroller: max-height
+  `calc(100dvh - 140px)` (the SAME chrome budget the stage svg already
+  uses, so column bottom = fold − 72px exactly) + `overflow-y: auto` +
+  `overscroll-behavior: contain` + `padding-bottom: 4.5rem` — the
+  Director's "FAB height + 16px" floor (44+16=60 ≤ 72). Nothing flows
+  under the pills at rest OR while scrolling: the pills sit in a
+  reserved, content-free band.
+- `[data-feedback-fab]` (platform chrome, CSS-only here — the file is
+  w7's): leaves the stage corner, sits beside the tutor FAB in the same
+  band via `inset-inline-end: 4.5rem` (direction-correct in AR and EN),
+  collapses to the 44 px icon circle (label + β badge spans hidden —
+  aria-label keeps the name). The stage corner it vacated shows the
+  zoom chip and scene content it used to cover.
+
+Geometry proof (42 assertions, AR + EN × py-variables/py-loops/
+py-functions): docs/evidence/D/D18/land-fab/fab-band-probe-844-ar-en.txt
+— PASS (band below fold−72, side col ends above band, VISIBLE narration
+rect (clipped to the scroller) clear of both FABs, stage clear of both
+FABs, both pills 44 px).
+
+Re-shot at 844×390, AR and EN, all read at 100 % (md5s):
+- py-variables-844-after.png     dd0bf419   py-variables-844-en-after.png     73fe2903
+- py-loops-844-after.png         b77067cf   py-loops-844-en-after.png         ccb1dbb3
+- py-functions-844-after.png     3f54815a   py-functions-844-en-after.png     4784f3f6
+(«ومصباح» line now INSIDE the scroller, reachable — never covered; the
+count box corner clean; player + stepper + play untouched.)
+
+Gates on the fix: d18-landscape PASS, d18-phone PASS (w7), a11y-chrome
+PASS (w7), camera-hints 22 green (w6), p2-feedback-store PASS,
+py-phone-focus-camera PASS, typecheck + lint clean.

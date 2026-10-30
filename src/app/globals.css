@@ -1062,6 +1062,38 @@ html[data-focus] svg.dw-stage-svg {
      whole narration stays readable (4.5rem on .dw-land-top above).
      Portrait floors (w7) and desktop are untouched: this block only
      engages at max-height 500 px. */
+  /* Director 00:29 PARTIAL verdict on 043443e: the collapsed FAB still
+     covered narration line-tails at rest (py-loops «ومصباح» cut) and the
+     feedback pill sat on the scene's count box corner. Fix = the
+     Director's padding option, made airtight: the side column becomes
+     the narration scroller, CAPPED to end exactly at the FAB band
+     (same 140px chrome budget as the stage svg) with padding-bottom
+     ≥ FAB height + 16px — nothing ever flows under the pills — and the
+     feedback pill leaves the stage corner to sit beside the tutor FAB
+     in that reserved band (START corner flips to the column side via
+     inset-inline-end). Portrait floors (w7) and desktop untouched:
+     this block only engages at max-height 500px. */
+  :root { --dw-land-fab-band: 4.5rem; }
+  .dw-land-side-col {
+    max-height: calc(100dvh - var(--dw-land-chrome));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: var(--dw-land-fab-band);
+  }
+  @supports not (height: 100dvh) {
+    .dw-land-side-col { max-height: calc(100vh - var(--dw-land-chrome)); }
+  }
+  [data-feedback-fab] {
+    bottom: 0.75rem;
+    inset-inline-start: auto;
+    inset-inline-end: 4.5rem;
+    height: 44px;
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  [data-feedback-fab] > span { display: none; }
   [data-tutor-fab] {
     bottom: 0.75rem;
     height: 44px;

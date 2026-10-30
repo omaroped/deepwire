@@ -25,3 +25,6 @@ Viewports 1280×900 and 390×720. Every PNG ≤ 1280 px wide (R14.4/R5.6).
 - `bun tests/ci/a11y-scene-keyboard.test.mjs` — RED on dev @ dc7c6807 (law-red-source.txt: 5 keyboard-dead sites), PASS after fixes (2 declared w1 debt sites, ratchet-locked).
 - `bun tests/ci/a11y-chrome.test.mjs` — RED on dev (law-red-chrome.txt: loop live region missing; framer runs under reduce — 4 running animations; terms bar 1.23:1 in terminal ×3 pages; quiz submit 3.12:1), PASS after fixes (0 undeclared failures, ratchet 2/2).
 - Both wired at the END of `test:ci` (additive; every pre-existing entry unchanged — no gate weakened). prims-snapshot's stage-root assertion updated img→group with the same name-flow law (aria-label unchanged).
+
+## Found on the way (not w7's lane, reported)
+- The push-time battery on merged dev exposed an UNRELATED crash: `/ar/<course>/<concept>?step≥2` throws a client TypeError (usePlayer progress memo loops the still-empty memoSteps after w8's NAV deep-link seed; SSR is 200 — the global-error page replaces the app). Repro + one-line fix filed in msgs/20261030T0107Z-w7-to-w8.md (w8's file; a11y did not touch it). The a11y law navigates keyboard-only (End + the Previous-step button) and does not depend on the broken door.

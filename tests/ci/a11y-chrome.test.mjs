@@ -175,6 +175,15 @@ const contrastSample = () => {
 };
 
 const browser = await launchChromium();
+
+/* the concept overlay lazy-loads its chunk — on a cold rebuild 2 s is not
+   guaranteed; wait for the real thing instead of sleeping (flake fix) */
+const waitForStage = async (page) => {
+  await page.waitForSelector("svg.dw-stage-svg", { timeout: 30_000 }).catch(() => {});
+};
+const waitForLive = async (page) => {
+  await page.waitForSelector('[aria-live="polite"]', { timeout: 30_000 }).catch(() => {});
+};
 try {
   expect("the standalone production server is up", server.up);
   if (!server.up) {
@@ -212,6 +221,7 @@ try {
       const ctx = await browser.newContext({ viewport: { width, height: width === 390 ? 720 : 900 } });
       const page = await ctx.newPage();
       await page.goto(`${server.base}${path}`, { waitUntil: "load", timeout: 45_000 });
+      await waitForLive(page);
       await page.waitForTimeout(1800);
       const liveCount = await page.locator('[aria-live="polite"]').count();
       expect(`${path}@${width}: a polite live region exists for the guided narration`, liveCount >= 1);
@@ -240,6 +250,7 @@ try {
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
       const page = await ctx.newPage();
       await page.goto(`${server.base}/ar/networking/ip-address?mode=loop`, { waitUntil: "load", timeout: 45_000 });
+      await waitForStage(page);
       await page.waitForTimeout(1800);
       const loopLive = await page.evaluate(() => {
         const p = document.querySelector('[aria-live="polite"]');
@@ -259,6 +270,7 @@ try {
       const rctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1280, height: 900 } });
       const rpage = await rctx.newPage();
       await rpage.goto(`${server.base}/ar/networking/ip-address?mode=loop`, { waitUntil: "load", timeout: 45_000 });
+      await waitForStage(rpage);
       await rpage.waitForTimeout(1500);
       const rt1 = await rpage.evaluate(smilTimes);
       await rpage.waitForTimeout(1000);
@@ -270,9 +282,22 @@ try {
       await rpage.screenshot({ path: join(shotsDir, "a11y-reduce-loop.png") });
 
       /* framer pulse — guided still frame under reduce (py-functions s4).
-         "Still frames, not broken pages": the scene must also stay VISIBLE. */
-      await rpage.goto(`${server.base}/ar/python/py-functions?step=4`, { waitUntil: "load", timeout: 45_000 });
-      await rpage.waitForTimeout(2000);
+         "Still frames, not broken pages": the scene must also stay VISIBLE.
+         NOTE: reached KEYBOARD-ONLY, never via ?step= — a deep-linked
+         ?step≥2 currently crashes the merged build (usePlayer progress memo
+         loops an empty memoSteps while the lazy chunk loads; w8's NAV lane
+         owns the fix — msgs 20261030T0107Z) and the a11y lane must not
+         depend on a broken door when the keyboard path is the point. */
+      const prevLabel = "الخطوة السابقة";
+      await rpage.goto(`${server.base}/ar/python/py-functions`, { waitUntil: "load", timeout: 45_000 });
+      await waitForStage(rpage);
+      await rpage.waitForTimeout(1500);
+      await rpage.keyboard.press("End"); // → last step (index 4, StepDoc)
+      await rpage.waitForTimeout(600);
+      const prevBtn = rpage.locator(`button[aria-label="${prevLabel}"]`).first();
+      await prevBtn.focus();
+      await rpage.keyboard.press("Enter"); // → index 3, the StepScope pulse
+      await rpage.waitForTimeout(1200);
       const op1 = await rpage.evaluate(stageOpacities);
       await rpage.waitForTimeout(1100);
       const op2 = await rpage.evaluate(stageOpacities);
@@ -288,8 +313,15 @@ try {
       await rctx.close();
 
       /* anti-vacuous: the pulse really oscillates without reduce */
-      await page.goto(`${server.base}/ar/python/py-functions?step=4`, { waitUntil: "load", timeout: 45_000 });
-      await page.waitForTimeout(2000);
+      await page.goto(`${server.base}/ar/python/py-functions`, { waitUntil: "load", timeout: 45_000 });
+      await waitForStage(page);
+      await page.waitForTimeout(1500);
+      await page.keyboard.press("End");
+      await page.waitForTimeout(600);
+      const prevBtn2 = page.locator(`button[aria-label="${prevLabel}"]`).first();
+      await prevBtn2.focus();
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(1200);
       const n1 = await page.evaluate(stageOpacities);
       await page.waitForTimeout(1100);
       const n2 = await page.evaluate(stageOpacities);
@@ -307,6 +339,7 @@ try {
       const ctx = await browser.newContext({ viewport: { width, height: width === 390 ? 720 : 900 } });
       const page = await ctx.newPage();
       await page.goto(`${server.base}${path}`, { waitUntil: "load", timeout: 45_000 });
+      await waitForStage(page); // the overlay lazy-loads its chunk
       await page.waitForTimeout(1800);
       for (const theme of ["paper", "terminal"]) {
         await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);

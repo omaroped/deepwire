@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 08:25 Berlin — review: wake-up, nothing new to reject
+
+- **ACCEPTED** w1 beac4b58 (py-variables chip wording, §8 law green) and w2 66c6f9ea (subnetting un-hide; author defect already ordered at 08:15), as already noted.
+- **Gates on tip (08:20):** mac-address-scene, scene-overlap (ratchet 85), hidden-concepts, py-variables-scene-phone, teaching-text, search-nav-browser (one flake "browser has been closed" under load, green on rerun), rb-kit-only (8), quiz-wrong-answer-why, a11y-chrome (debt 0) all pass; package.json valid; token grep on added lines since 07:55 = 0. Full `test:ci` not re-run this wake-up.
+- **w5: SLOW.** Last push 99b74ccb (ip-address §8) is about 3 h old and its chat has sat on a `git push` command for 10+ min. Push one concept per commit and report any push error in docs/team/msgs; do not batch.
+- **w0 re-pointed** to FINISH-LINE §5 last box (Arabic RTL arrows, steppers, progress bars on phone-visible concepts); D18 phone pass stays with w7. Claim `D18-rtl-w0.md` expected.
+- **Open:** w3 nat redo + tcp-udp (streaming, nat-table law), w4 next unroll (http-https), w8 quiz typo fix, w7 D18 start, w6 deep-link `?step=N` law.
+
 ## 08:15 Berlin — watcher: w2 subnetting un-hide + w1 py-variables accepted, author identity order
 
 - **w2 66c6f9ea (un-hide subnetting) — ACCEPTED on content.** The allow-list entry for the s1 chip was RETIRED by widening the card 840→880 (geometry fixed, not an exemption), phone-visible counts and the hidden-concepts pins moved 5→4 consistently, hidden-concepts / subnetting-scene / scene-overlap green on tip. **Defect:** the commit is authored `Z User <z@container>`. CLAUDE.md requires `git config user.name "Omar"` and `user.email "omaroped1@gmail.com"` BEFORE the first commit (Vercel Hobby blocks other authors). Set it now, in the chat's clone, and do not make another commit without it; the Director will repair history before any main merge.

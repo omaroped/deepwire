@@ -64,7 +64,7 @@ const GEN = join(HERE, "..", "..", "src", "generated", "content");
 const RATCHET = {
   robotics: [
     "rb-actuators", "rb-ai", "rb-frames", "rb-fsm", "rb-ik",
-    "rb-localization", "rb-ros", "rb-pid",
+    "rb-kinematics", "rb-localization", "rb-ros", "rb-pid",
     "rb-safety", "rb-see-think-act", "rb-sensors", "rb-slam", "rb-vision",
   ],
   python: ["py-variables"],
@@ -74,7 +74,7 @@ const RATCHET = {
 /* robotics concepts the law found WITHOUT the marker recipe (13/15 pin
    disclosure above) — they join the ratchet only when their texts follow
    the recipe; this list may only SHRINK */
-const OWE_RB = ["rb-kinematics", "rb-planning"];
+const OWE_RB = ["rb-planning"];
 
 /* steps whose worked example carries no digit (their numbers live in the
    في الواقع / سؤال سريع spans) — accepted 05:50; may only SHRINK */
@@ -188,9 +188,9 @@ for (const [module, ids] of Object.entries(RATCHET)) {
 }
 
 /* ----- C. the pinned ratchet floors (a silent shrink fails here) ----- */
-strictEq("robotics ratchet holds 13/15 (rb-kinematics + rb-planning owe the recipe)", RATCHET.robotics.length, 13);
-strictEq("the robotics owe-list is exactly rb-kinematics + rb-planning",
-  OWE_RB.join(","), "rb-kinematics,rb-planning");
+strictEq("robotics ratchet holds 14/15 (rb-planning owes the recipe)", RATCHET.robotics.length, 14);
+strictEq("the robotics owe-list is exactly rb-planning",
+  OWE_RB.join(","), "rb-planning");
 strictEq("python ratchet holds 1/15 (py-variables; py-types next)", RATCHET.python.length, 1);
 strictEq("networking ratchet floor 0/15 (w5's D17-net lane pending)", RATCHET.networking.length, 0);
 strictEq("the ratcheted robotics set excludes the owe-list",

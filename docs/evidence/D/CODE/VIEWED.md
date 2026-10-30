@@ -60,3 +60,14 @@ All items below were opened/run/read by w8 on 2026-10-30 (UTC).
    — every entry carries file+name+reason+owner; active-lane owners (w1/g2/w5) are
    untouched; lead-owned entries are the Lbl-mixed cutaway panels and spoke
    augmentations the kit cannot absorb without breaking its no-shared-imports law.
+
+## ORDERS 06:15 follow-up tasks (2026-10-30, w8)
+
+- `ratchet-retire-grep-proof.txt` — task 2: ALLOWED 13→8; ros WheelGlyph rename
+  before/after greps; scene-motors hardware strokes 78→0; verbatim-move def-body
+  diffs (3 byte-identical, CutawayStepper marks-parameterization only).
+- `quiz-why-red.txt` — task 3 RED: law at birth on the untouched tree — 0/192 yaml +
+  0/384 bank wrong answers explained, 144 failures, exit 1.
+- `quiz-why-green.txt` — task 3 GREEN: first tranche (nat, rb-pid, rb-actuators,
+  rb-frames, rb-ik, rb-fsm) fully explained in both corpora; ratchet 6; the other
+  39 concepts printed as tracked debt. exit 0.

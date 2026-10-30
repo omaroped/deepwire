@@ -4,9 +4,14 @@ files: docs/team/claims/CODE-w8.md  tests/ci/rb-kit-only.test.mjs  tests/ci/no-e
        src/components/animations/robotics/rb-safety-kit.tsx  rb-ai-kit.tsx  rb-frames-kit.tsx
        rb-sensors-scene-parts-draw.tsx  rb-sensors-scene-mobile-cards.tsx  rb-actuators-scene-parts.tsx
        rb-actuators-scene-motors.tsx  rb-vision-scene.tsx
-       docs/evidence/D/CODE/  docs/director/REPORTS.md (w8 entry only)
-status: done — pushed a7516844 (§8.2+§8.3 laws red→green→wired; evidence docs/evidence/D/CODE/)
-read-up-to: ORDERS 03:55 (Director IM via gateway) + repo tip 0c0ec42d (19:55 review)
+       rb-ros-kit.tsx  rb-ros-scene.tsx  rb-ros-scene-mobile.tsx (rename only, disclosed)
+       src/lib/quiz/types.ts  src/lib/i18n/catalog/{ar,en}.ts  src/components/concept/quiz/quiz-card.tsx
+       src/content/quizzes/{networking-a,robotics-new}.ts  courses/**/quiz.yaml (6 tranche concepts)
+       tests/ci/quiz-wrong-answer-why.test.mjs
+       docs/evidence/D/CODE/  docs/team/msgs/20261030T0528Z-w8-to-{w1,w5}.md  docs/director/REPORTS.md (w8 entry only)
+status: CODE lane done (a7516844) + ORDERS 06:15 tasks 1–3 done: 89bb9f9f (log compacted),
+7813d948 (ratchet 13→8 + w1/w5 asks), 42c35489+dae64121 (§3 quiz-why law red→green→wired, tranche 6)
+read-up-to: ORDERS 06:25 review + Director IM (tasks 1–3) + repo tip dae64121
 plan:
   1. Red first: law §8.2 rb-kit-only.test.mjs against the REAL tree — full true red list
      (15 sub-agent-verified offenders), with an explicit ALLOWED ratchet (file+name+reason+owner,

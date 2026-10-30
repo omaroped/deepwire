@@ -200,7 +200,8 @@ export function MStepCache({ labels: L }: { labels: DNSLabels }) {
       <MStage ariaLabel={L.title}>
         <StageBg />
         {/* the cache card the resolver keeps */}
-        <motion.g initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.25, ...EASE }} style={{ transformOrigin: "570px 74px" }}>
+        <motion.g initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.25, ...EASE }}
+          style={{ transformOrigin: "570px 74px" }}>
           <rect x={260} y={24} width={620} height={100} rx={14} fill="var(--card)" stroke={AMBER} strokeWidth={2.4} />
           <Lbl x={570} y={62} size={38} fill="var(--ink-2)">
             {L.cache}

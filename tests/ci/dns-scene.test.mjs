@@ -71,6 +71,16 @@ ok("the cache step keeps the TTL hint", STEPS.includes("L.cacheHint"));
 ok("the root step keeps both root notes", STEPS.includes("L.rootNoteText") && STEPS.includes("L.rootHint"));
 ok("the name step keeps the why prose", STEPS.includes("L.whyText") && STEPS.includes("L.nameHint"));
 
+/* ---------- Law 9: the un-hide (ORDERS 00:30, g1 dhcp Law-9 pattern) ---------- */
+{
+  const META = readFileSync(new URL("../../courses/networking/concepts/dns/meta.yaml", import.meta.url), "utf8");
+  const MANIFEST = readFileSync(new URL("../../src/generated/manifest.ts", import.meta.url), "utf8");
+  ok("dns meta.yaml sets phoneHidden: false", /^phoneHidden:\s*false$/m.test(META));
+  ok("dns is not phoneHidden in the generated manifest", /"id":\s*"dns"[\s\S]*?"phoneHidden":\s*false/.test(MANIFEST));
+  ok("the scene file stays within its 218-line ratchet baseline (split-count 219)", SCENE.split("\n").length <= 219);
+  ok("no mobile-steps line exceeds 160 chars", STEPS.split("\n").every((l) => l.length <= 160));
+}
+
 /* ---------- L14 hygiene: no scratch scripts on dev ---------- */
 const scripts = readdirSync(new URL("../../scripts/", import.meta.url)).join(",");
 ok("no w3 scratch scripts on dev", !scripts.includes("tmp-w3"));

@@ -207,7 +207,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Domain Name System",
     "tagline": "دفتر عناوين الإنترنت",
     "taglineEn": "The internet's address book",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "ports",

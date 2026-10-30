@@ -1,3 +1,60 @@
+# dns — UN-HIDE AUDIT (ORDERS 00:30, w3 — g3's retired queue)
+
+Every PNG below was opened one by one at capture time (the Read tool),
+not taken on faith. MD5s in MD5SUMS.md5. Build: fresh production build
+of the audit tree (phoneHidden flipped false + regenned manifest), the
+standalone server run from ITS OWN directory (see the ip-address VIEWED
+hazard note — the same fix applies here).
+
+## What changed in this audit
+- `phoneHidden: true → false` (meta.yaml) + `bun run gen:registry`
+  (src/generated/manifest.ts) + the hidden-concepts ratchet 7 → 6 and the
+  phone-visible/neighbour laws (dns IS on the phone path now: ip-address →
+  dns → ports; the deep-link re-entry law moved to packets, the first
+  still-hidden concept) — same commit as the evidence.
+- **NO scene defects** — the pre-audit sweep (30 frames across the three
+  concepts) and this un-aided audit found the dns composition clean; one
+  >160-char motion.g line in the mobile steps was wrapped (attributes
+  split, zero semantics) so the new ≤160 pin holds from day one. Law 9
+  pins meta false + manifest false + the 218-line scene ratchet (wc 218;
+  split-count 219 with the EOF part).
+- The shot script's CSS-reversal instrument is REMOVED
+  (scripts/d14dns-scene-shots.mjs): the captures are the real learner
+  render, viewport 390×844 (IHDR-checked in-script).
+
+## Frames (390×844, AR + EN, s1–s5) — each opened
+- dns-s1-ar-390-after.png / dns-s1-en-390-after.png: name↔address question
+  chips, browser/server labels, panel rows (Browser example.com / Server
+  93.184.216.34). Crops: dns-s1-{ar,en}-zoom-name-address.png.
+- dns-s2-ar-390-after.png / dns-s2-en-390-after.png: recursive query —
+  resolver card, the three numbered rows («من يعرف نطاق .com؟» islands
+  render correctly RTL), sequence row 3←2←1. Crops:
+  dns-s2-{ar,en}-zoom-query-rows.png (+ the legacy dns-s2-en-rows-zoom.png
+  from the composition landing — re-opened this cycle).
+- dns-s3-ar-390-after.png / dns-s3-en-390-after.png: the referral chain —
+  root (.com؟) → «إحاله إلى خادم .com» → خادم .com; EN mirror. Crops:
+  dns-s3-{ar,en}-zoom-referral-chain.png.
+- dns-s4-ar-390-after.png / dns-s4-en-390-after.png: authoritative server,
+  A-type record card (example.com → 93.184.216.34), returned chip, panel
+  (سجل نوع A / A-type record). Crops:
+  dns-s4-{ar,en}-zoom-authoritative.png.
+- dns-s5-ar-390-after.png / dns-s5-en-390-after.png: the cache — «الذاكرة
+  المؤقتة (Cache)» card, mapping, TTL 3600s pill, panel rows. Crops:
+  dns-s5-{ar,en}-zoom-cache-card.png (+ the legacy dns-s5-ar-card-zoom.png
+  from the composition landing — re-opened this cycle).
+
+No collisions, no clipped text, every rendered label ≥ 12 px on every
+frame — eyeballed at 1× AND via the 3× crops per frame (the 15:07 rule).
+
+## Verified in the detector, not just the eye (UN-AIDED)
+dns-vt.json: checked 20 (390 + 360 × ar/en × s1–s5), ALL EIGHT TOTALS 0 —
+clip 0, overlap 0, occlusion 0, chrome 0, textsize 0, bidi 0, stageclip 0,
+codeorder 0. Run TWICE on the un-aided build: 1800 ms (mid-intro) and
+settled 6500 ms; the settled run is the saved json; BOTH all zero. This is
+the FIRST dns vt run auditing the REAL phone render (the pre-flip runs
+audited the phone-note path — documented in the landing VIEWED history).
+
+## History (preserved below — the phone-composition landing rounds)
 # dns — L13 phone composition (ORDERS 17:11 phone-scenes lane, w3)
 
 Every PNG below was opened one by one at capture time (the Read tool),

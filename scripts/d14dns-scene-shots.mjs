@@ -19,15 +19,9 @@ for (const lang of ["ar", "en"]) {
   for (let step = 1; step <= 5; step++) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await page.goto(`${BASE}/${lang}/networking/dns?step=${step}`, { waitUntil: "networkidle" });
-    /* MEASUREMENT INSTRUMENT (documented, same as d14ipa-scene-shots):
-       dns is phoneHidden (meta.yaml, Omar 17:13) — below md the
-       guided scene is CSS-swapped for the phone note. The scene IS in
-       the DOM, so this script reverses the pure-CSS swap for the
-       capture only; no product code changes. Once the P1 row passes,
-       the flag comes off and the same URL renders un-aided. */
-    await page.addStyleTag({
-      content: "@media (max-width: 767px) { .max-md\\:hidden { display: block !important; } .md\\:hidden { display: none !important; } }",
-    });
+    /* UN-HIDE AUDIT (ORDERS 00:30): phoneHidden is false — the guided
+       scene renders un-aided below md; the CSS-reversal instrument is
+       removed (w3, same as d14ipa-scene-shots). */
     await page.waitForTimeout(700);
     const accept = page.locator(".terms-accept");
     if (await accept.isVisible().catch(() => false)) { await accept.click(); await page.waitForTimeout(250); }

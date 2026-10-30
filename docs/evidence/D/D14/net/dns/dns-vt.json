@@ -25,7 +25,9 @@
     "occlusion",
     "chrome",
     "textsize",
-    "bidi"
+    "codeorder",
+    "bidi",
+    "stageclip"
   ],
   "totals": {
     "clip": 0,

@@ -355,7 +355,7 @@ for (const t of [
   "ipconfig",
   "iptables",
   "json",
-  "latin-1",
+  "cp1252",
   "list index out of range",
   "list.copy()",
   "load",

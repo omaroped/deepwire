@@ -17,7 +17,7 @@ import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 /* the REAL UTF-8 bytes of the step-5 word (2 bytes/letter), in order */
 const UTF8_BYTES = ["D9", "85", "D8", "B1", "D8", "AD", "D8", "A8", "D8", "A7"];
-/* the latin-1 gate lands the same tiles SCRAMBLED (deterministic tables) */
+/* the cp1252 gate lands the same tiles SCRAMBLED (deterministic tables) */
 const L1_X = [548, 584, 620, 656, 692, 548, 584, 620, 656, 692];
 const L1_Y = [384, 384, 384, 384, 384, 410, 410, 410, 410, 410];
 const L1_ROT = [14, -11, 18, -16, 9, -18, 12, -7, 16, -13];
@@ -66,11 +66,11 @@ export function StepEncoding({ labels: L }: { labels: PyFilesLabels }) {
         <Lbl x={680} y={248} size={12} anchor="middle" fill={GREEN}>{L.safeArabic}</Lbl>
       </Fade>
 
-      {/* latin-1 lane: the same tiles arrive SCRAMBLED — mojibake */}
+      {/* cp1252 lane: the same tiles arrive SCRAMBLED — mojibake */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ duration: 1.2, times: [0, 0.2, 0.75, 1] }}>
         <Chip x={150} y={395} label={word} color={DANGER} fontSize={13} h={30} />
       </motion.g>
-      <Fade delay={0.55}><Gate y={395} label="latin-1" color={DANGER} /></Fade>
+      <Fade delay={0.55}><Gate y={395} label="cp1252" color={DANGER} /></Fade>
       {UTF8_BYTES.map((hex, i) => (
         <TileFlight key={`s-${hex}-${i}`} hex={hex} color={DANGER} delay={1.1 + i * 0.08} x0={350} y0={395} landX={L1_X[i]} landY={L1_Y[i]} rot={L1_ROT[i]} rest />
       ))}

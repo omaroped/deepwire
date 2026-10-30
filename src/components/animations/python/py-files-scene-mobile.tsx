@@ -333,7 +333,7 @@ function StepWith({ labels: L, stepT }: { labels: PyFilesLabels; stepT: number }
 /* ---------- step 5: encoding — UTF-8 keeps the word intact ---------- */
 
 /* the REAL UTF-8 bytes of the step-5 word (2 bytes/letter), in order —
-   the latin-1 gate lands the same tiles SCRAMBLED (deterministic tables) */
+   the cp1252 gate lands the same tiles SCRAMBLED (deterministic tables) */
 const UTF8_BYTES = ["D9", "85", "D8", "B1", "D8", "AD", "D8", "A8", "D8", "A7"];
 const L1_X = [260, 285, 310, 335, 360, 260, 285, 310, 335, 360]; /* 25 u pitch — the 2-glyph hex labels clear each other down to 360 */
 const L1_Y = [316, 316, 316, 316, 316, 344, 344, 344, 344, 344];
@@ -352,9 +352,9 @@ function StepEncoding({ labels: L }: { labels: PyFilesLabels }) {
       <Pop x={310} y={190} delay={2.35}><Lbl x={310} y={190} size={16} weight={700} fill={GREEN}>{word}</Lbl></Pop>
       <PopCheck x={352} y={190} delay={2.6} size={17} color={GREEN} />
       <Fade delay={2.5}><Lbl x={310} y={224} size={16} fill={GREEN}>{L.safeArabic}</Lbl></Fade>
-      {/* latin-1 lane: the same tiles arrive SCRAMBLED — mojibake */}
+      {/* cp1252 lane: the same tiles arrive SCRAMBLED — mojibake */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ duration: 1.2, times: [0, 0.2, 0.75, 1] }}><Chip x={80} y={330} label={word} color={DANGER} fontSize={16} h={30} /></motion.g>
-      <Fade delay={0.55}><GateM y={330} label="latin-1" color={DANGER} /></Fade>
+      <Fade delay={0.55}><GateM y={330} label="cp1252" color={DANGER} /></Fade>
       {UTF8_BYTES.map((hex, i) => (
         <TileM key={`s-${hex}-${i}`} hex={hex} color={DANGER} delay={1.1 + i * 0.08} x0={130} y0={330} landX={L1_X[i]} landY={L1_Y[i]} rot={L1_ROT[i]} rest />))}
       {/* the mojibake word rides ABOVE the resting tile cluster —
@@ -367,7 +367,7 @@ function StepEncoding({ labels: L }: { labels: PyFilesLabels }) {
         <Lbl x={36} y={478} size={16} weight={700} anchor="start" fill={GREEN}>{L.utf8Chip}</Lbl>
         <Check x={350} y={478} size={16} color={GREEN} />
         <Lbl x={36} y={516} size={16} anchor="start" fill={INK2}>{L.safeArabic}</Lbl>
-        <Lbl x={36} y={554} size={16} weight={700} anchor="start" fill={DANGER}>latin-1</Lbl>
+        <Lbl x={36} y={554} size={16} weight={700} anchor="start" fill={DANGER}>cp1252</Lbl>
         <Cross x={350} y={554} size={16} color={DANGER} />
         <Lbl x={36} y={592} size={16} anchor="start" fill={INK2}>{L.agreeVsGuess}</Lbl>
       </MCard>

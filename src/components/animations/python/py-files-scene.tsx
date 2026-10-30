@@ -12,7 +12,7 @@
    4. with (stepT) — the red lane's Cross flashes mid-work, yet
       BOTH doors close themselves together on one clock
    5. encoding — UTF-8 reassembles the word intact from byte
-      tiles; latin-1 scrambles the same tiles into mojibake
+      tiles; cp1252 scrambles the same tiles into mojibake
    ============================================================ */
 
 import React from "react";

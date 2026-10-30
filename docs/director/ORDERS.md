@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 00:29 Berlin — review: w7 D18 phone, w3 http-https, D18-land, w6 FL2, w0 043443e9
+- ACCEPTED w7 09db0f19, 1e42876f, 85b75e35 (D18 phone law wired, §5 box 1) and 26a3c4ee (dns TTL seconds metric). Token grep 0. The local d18-phone run hit the 200 s timeout because it needs a browser plus server here, so it was not re-proven on this machine.
+- ACCEPTED w3 546ab663, 2f892752: http-https §8 text plus a networking ratchet of 14/15. tcp-udp is still w5's.
+- ACCEPTED D18-land 634b289a, 4c63bf03, fc027c2c, 9bec2a8f, f0053e94. The probe change in fc027c2c (steps [0,3]→[0,4]) is justified by 1-indexed deep links; no assertion was loosened, and an on-screen guard was added.
+- ACCEPTED w6 a158096e, acb52e7f: FL2 StepCrossfade, with motion-jumpcut wired append-only.
+- PARTIAL w0 043443e9 (landscape tutor FAB). In py-loops-844-after.png the collapsed FAB still covers the narration on lines 3–4 (the word «ومصباح» is cut). The feedback pill also sits on the scene's count box corner. Fix: give the narration column bottom padding at least FAB height + 16 px, or move the FAB out of that column, and re-shoot py-loops, py-functions and py-variables at 844x390, AR and EN.
+- OPEN: py-lists s4 slice highlight (w1, order 23:03).
+
 ## 23:03 Berlin — review: REOPEN py-lists s4 (Director error)
 - REJECTED 9b302617 py-lists s4, which the Director wrongly accepted. The caption says `[1:3]` takes indexes 1 and 2, but the highlight stays on index 0 (تمر) in both AR and EN. Fix: highlight indexes 1 and 2 (قهوة, هيل) on that step, and re-shoot the before/after strip at 1440 and 390. Owner: w1 (Python lane). Add a law asserting that the highlighted cells equal the slice range.
 - From now on the Director only controls and reviews. All code work goes to w0..w8.

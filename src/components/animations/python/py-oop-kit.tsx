@@ -12,6 +12,7 @@ import { motion } from "framer-motion";
 import { Lbl } from "../shared";
 import { CodeTspan } from "../scene-text";
 import { SCENE_EASE as EASE } from "../motion";
+import { PyCodePanel, PyVarsTable, type PyCodeTok } from "./py-code-panel";
 
 /* ---------- palette tokens (CSS vars only) ---------- */
 export const ACC = "var(--mod-python)";
@@ -180,6 +181,19 @@ export function ClassBox({ x, y, w, h, color, title, sub, tint = 0, rowGlow = 0 
       <text x={x + w / 2} y={y + 54} className="svg-lbl" fontSize={12} textAnchor="middle" dominantBaseline="middle" fill="var(--ink-2)" opacity={0.45 + 0.55 * rowGlow} data-dw-code="true">
         {sub}
       </text>
+    </g>
+  );
+}
+
+/* ---------- D15 §8: the class statement that runs + the name it binds ---------- */
+/* s1 (class Robot:) and s4 (class Drone(Robot):) — python3 binds the class
+   name to <class '__main__.X'>; the table shows that real repr. */
+export function ClassCode({ x, y, w, line, name, title }: { x: number; y: number; w: number; line: PyCodeTok[]; name: string; title: string }) {
+  return (
+    <g>
+      <PyCodePanel x={x} y={y} w={w} active={0} lines={[line]} />
+      <PyVarsTable x={x} y={y + 44} w={w} size={12.5} titleSize={13.5} title={title}
+        rows={[{ name, value: `<class '__main__.${name}'>`, fresh: true }]} />
     </g>
   );
 }

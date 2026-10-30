@@ -28,7 +28,7 @@ import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyOopLabels } from "./py-oop-labels";
 import { PY_OOP_SCENE_X1 } from "./py-oop-scene-texts";
-import { ACC, CYAN, GREEN, AMBER, VIOLET, clamp01, win, routeAt, arrowHead, Pop, Fade, BlueprintFrame, RobotGlyph, FieldRow, MethodBox, MethodLbl, GhostSlot, ClassBox } from "./py-oop-kit";
+import { ACC, CYAN, GREEN, AMBER, VIOLET, clamp01, win, routeAt, arrowHead, Pop, Fade, BlueprintFrame, ClassCode, RobotGlyph, FieldRow, MethodBox, MethodLbl, GhostSlot, ClassBox } from "./py-oop-kit";
 import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 /* D15 §8: the instance's attributes ride a PyVarsTable on s2, s3, s5
    (python3: Robot("رفيق") → name "رفيق", battery 100; Drone adds altitude 0). */
@@ -63,6 +63,7 @@ function StepBlueprint({ labels: L }: { labels: PyOopLabels }) {
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s1Hint}</Lbl>
       <BlueprintFrame x={250} y={150} w={460} h={310} tab={L.className} tabW={170} delay={0.3} grid />
+      <Fade delay={0.6}><ClassCode x={14} y={160} w={226} line={[["class ", AMBER], ["Robot", ACC], [":", "var(--ink-2)"]]} name="Robot" title={L.varsTitle} /></Fade>
       {/* attributes drawn on paper — names only, no values (no instances) */}
       <Fade delay={1.15}><Lbl x={370} y={194} size={12.5} weight={700} fill={VIOLET}>{L.attributes}</Lbl></Fade>
       <Fade delay={1.2}><MethodLbl x={310} y={230} label="name" color={VIOLET} anchor="start" /></Fade>
@@ -263,6 +264,7 @@ function StepInherit({ labels: L }: { labels: PyOopLabels }) {
       ))}
       {/* the child frame + landing docks */}
       <BlueprintFrame x={280} y={330} w={400} h={132} tab={L.childClass} tabW={170} tabCX={370} tabColor={AMBER} delay={0.8} />
+      <Fade delay={0.9}><ClassCode x={20} y={330} w={240} line={[["class ", AMBER], ["Drone", AMBER], ["(", "var(--ink-2)"], ["Robot", ACC], ["):", "var(--ink-2)"]]} name="Drone" title={L.varsTitle} /></Fade>
       <Fade delay={1.0}>
         <g>{KIT.map((c) => <GhostSlot key={`s-${c.label}`} x={c.sx - 40} y={380} w={80} h={32} />)}</g>
       </Fade>

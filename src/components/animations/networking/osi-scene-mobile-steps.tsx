@@ -47,7 +47,12 @@ function floorY(i: number) {
   return TOWER_TOP + i * (FLOOR_H + FLOOR_GAP);
 }
 
-/* the phone tower: every floor 56 u tall, number + name at 38 u */
+/* the phone tower: every floor 56 u tall, number + name at 38 u.
+   Name column: centre offset +18 (ORDERS 03:05 debt — at +16 with the
+   280 u row the EN «Presentation» measured 230.3 u and its left edge
+   landed 4.6 u UNDER the digit: the row read «6Presentation»; +18 with
+   the widened 320 u rows gives the digit a 17.4 u gap and the rect a
+   26.8 u margin, widest AR «ربط البيانات» 210.6 u included) */
 function MTower({ x, w, litFrom, litTo, labels }: { x: number; w: number; litFrom?: number; litTo?: number; labels: OsiLabels }) {
   return (
     <g>
@@ -70,7 +75,7 @@ function MTower({ x, w, litFrom, litTo, labels }: { x: number; w: number; litFro
             <Lbl x={x + 34} y={floorY(i) + FLOOR_H / 2} size={38} weight={700} fill={lit ? color : "var(--ink-3)"} anchor="middle">
               {num}
             </Lbl>
-            <Lbl x={x + w / 2 + 16} y={floorY(i) + FLOOR_H / 2} size={38} weight={600} fill={lit ? "var(--ink)" : "var(--ink-2)"} anchor="middle">
+            <Lbl x={x + w / 2 + 18} y={floorY(i) + FLOOR_H / 2} size={38} weight={600} fill={lit ? "var(--ink)" : "var(--ink-2)"} anchor="middle">
               {name}
             </Lbl>
             {/* the callout anchor dot: marks the floors the panel prose describes */}
@@ -151,7 +156,11 @@ export function MStepLower({ labels: L }: { labels: OsiLabels }) {
 function onionRects(cx: number, cy: number) {
   const CORE_W = 240;
   const CORE_H = 56;
-  const STEP = 26;
+  /* STEP 27 (ORDERS 03:05 debt: enlarge the onion as far as the card
+     allows): the outer ring grows to 564×380 — it ends 18 u short of the
+     s5 tower edge (600), 8 u above the chips (470 vs 478), 18 u inside
+     the s4 right margin (942 vs 960). STEP 28 would poke the chip. */
+  const STEP = 27;
   const out: Array<{ k: number; x: number; y: number; w: number; h: number; color: string }> = [];
   for (let k = 0; k < 7; k++) {
     const w = CORE_W + 2 * k * STEP;
@@ -169,7 +178,9 @@ export function MStepDown({ labels: L }: { labels: OsiLabels }) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <MTower x={40} w={280} labels={L} />
+        {/* rows widen 280 → 320 (ORDERS 03:05 debt): the name slot needs
+            w ≥ 308 for «Presentation» once the column moves to +18 */}
+        <MTower x={40} w={320} labels={L} />
         {/* the descent arrow along the tower's left edge */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 0.4 }}>
           <path d={`M 20 ${floorY(0) + 24} L 20 ${floorY(6) + 24}`} stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="5 6" />
@@ -230,12 +241,21 @@ export function MStepUp({ labels: L }: { labels: OsiLabels }) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <MTower x={640} w={280} labels={L} />
-        {/* the climb arrow, between the message card and the tower */}
+        {/* the tower rides the right edge, widened 280 → 320 (ORDERS 03:05
+            debt: the tower filled under half the scene width) — the card
+            + check gutter floors its left edge at 600, the right edge
+            leaves the climb arrow its s4-mirror 20 u offset */}
+        <MTower x={600} w={320} labels={L} />
+        {/* the climb arrow rides the tower's RIGHT edge — the exact mirror
+            of the s4 descent arrow (20 u off the rect, 12 u off the
+            viewBox edge). It used to climb at x=620, 20 u off the rows:
+            at 390 px the dashes read glued to row 6's number+name (the
+            «6Presentation» debt) — the far side keeps the metaphor and
+            38.8 u of daylight past the widest name */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 0.4 }}>
-          <path d={`M 620 ${floorY(6) + 24} L 620 ${floorY(0) + 24}`} stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="5 6" />
+          <path d={`M 940 ${floorY(6) + 24} L 940 ${floorY(0) + 24}`} stroke="var(--ink-3)" strokeWidth={1.8} strokeDasharray="5 6" />
           <path
-            d={`M 612 ${floorY(0) + 36} L 620 ${floorY(0) + 22} L 628 ${floorY(0) + 36}`}
+            d={`M 932 ${floorY(0) + 36} L 940 ${floorY(0) + 22} L 948 ${floorY(0) + 36}`}
             fill="none" stroke="var(--ink-3)" strokeWidth={1.8} strokeLinecap="round"
           />
         </motion.g>

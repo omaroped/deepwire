@@ -2,15 +2,14 @@
    10 full-viewport 390×844 PNGs (5 steps × AR/EN) + a zoom crop per
    frame (ORDERS 15:07 item 3: every VIEWED line cites the crop that
    proves its tightest label) into docs/evidence/D/D14/net/osi/.
-   The concept is phoneHidden (meta.yaml) per Omar 17:13 — the guided
-   scene is in the DOM but CSS-swapped for the phone note below md.
-   These shots measure the SCENE ITSELF at 390 (the P1 re-walk bar),
-   so this script reverses the pure-CSS swap for the capture only
-   (w3's documented instrument, same as w2-vpn-scene-shots.mjs). No
-   product code changes; once the P1 row passes the flag comes off
-   and the same URL renders this un-aided.
+   The concept is UN-HIDDEN since a5b12d5 (phoneHidden: false) — the
+   same URL renders the scene natively; the style tag below stays as a
+   no-op safety for any md-swap regression.
+   INSTRUMENT NOTE (2026-10-30, ORDERS 03:05 re-shoot): the un-hidden
+   player keeps a live connection, so waitUntil is "load" + an explicit
+   stage-svg wait — networkidle never settles on the live page.
    DW_ONLY=<lang>-s<step> (e.g. en-s2) retakes just that frame + crop.
-   Usage: DW_BASE=http://localhost:3210 bun scripts/w2-subnet-scene-shots.mjs */
+   Usage: DW_BASE=http://localhost:3210 bun scripts/w2-osi-scene-shots.mjs */
 import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -28,7 +27,7 @@ const CROPS = {
   2: { x: 300, y: 40, w: 360, h: 180, name: "upper-world" },
   3: { x: 300, y: 220, w: 360, h: 290, name: "lower-world" },
   4: { x: 330, y: 130, w: 420, h: 250, name: "onion-tags" },
-  5: { x: 80, y: 220, w: 520, h: 140, name: "bare-message" },
+  5: { x: 74, y: 140, w: 846, h: 220, name: "bare-message" }, /* widened (ORDERS 03:05): now frames the card AND the s5 tower rows — row 6 is the defect site */
 };
 
 const browser = await chromium.launch();
@@ -38,7 +37,9 @@ for (const lang of ["ar", "en"]) {
   for (let step = 1; step <= 5; step++) {
     if (ONLY && ONLY !== `${lang}-s${step}`) continue;
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-    await page.goto(`${BASE}/${lang}/networking/osi?step=${step}`, { waitUntil: "networkidle", timeout: 90000 });
+    await page.goto(`${BASE}/${lang}/networking/osi?step=${step}`, { waitUntil: "load", timeout: 90000 });
+    /* the stage svg is the measurement target — wait for it explicitly */
+    await page.waitForSelector("svg", { timeout: 30000 }).catch(() => {});
     /* MEASUREMENT INSTRUMENT (documented) — see header. */
     await page.addStyleTag({
       content: "@media (max-width: 767px) { .max-md\\:hidden { display: block !important; } .md\\:hidden { display: none !important; } }",

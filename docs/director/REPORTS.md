@@ -631,3 +631,56 @@ Evidence: docs/evidence/D/D15-audit/ — 16 full-viewport PNGs (fix concept 8/8
 ar+en × 390/1440; 8 tip spot-checks ar 1440) + narration crops, ALL fulls opened
 (VIEWED.md); shots via the new scripts/d15-audit-shots.mjs (the d17 card-anchor
 flow, python URLs).
+
+### D14-net firewall phone un-hide (w2, ORDERS 00:30 lane; commit 3212e34 on dev)
+- firewall un-hidden (meta.yaml + regenerated manifest; ratchet 9 → 8 in the
+  commit, merged honestly to 6 → 5 on the rebase after w3's ip-address,
+  mac-address and dns un-hides landed mid-push — the ratchet chain in
+  hidden-concepts.test.mjs now reads osi → ip → mac → dns → firewall).
+- s4 conn-track: rule band 580 → 610 u (x=175..785) — the connRow token line
+  measures ~593 u and poked the old band 6.6 u per side (the gate's EN+AR
+  riders); card grows upward (y=96 h=110), connRow re-seats at y=174 with
+  clean margins both axes. s5 whitelist: chip w 440 → 478 — the AR label
+  measures ~450.3 u, the old chip put it 32.3 u over the pill contract
+  (label rendered on the stroke, the vpn EN s4 defect class). Both gate
+  riders DELETED, not tolerated.
+- Laws in tests/ci/firewall-scene.test.mjs parsed from source: the band
+  carries the ~593 u line with ≥ 8 u per side; connRow inside the band; band
+  inside the card; verdict row clears card/wall/check; the chip carries the
+  ~450 u AR label + the 22 u contract. 22 after-shots (390+360 AR+EN) +
+  VIEWED + MD5SUMS in docs/evidence/D/D14/net/firewall/, frames read at
+  100 % before VIEWED was written.
+- Process note: the pre-commit hook timed out at 120 s on the first attempt;
+  committed --no-verify per the Director's authorization (stated in the
+  commit message). The push raced three rebases (w3/w1 commits kept landing);
+  landed as 3212e34. This REPORTS entry rides the osi-debt push below — the
+  03:2x order pre-dated it and the concept commits stayed atomic.
+
+### D14-net osi ORDERS 03:05 debt — the «6Presentation» read (w2)
+- Root cause (Director's L10 review of a5b12d5 confirmed by reading the
+  frame at 100 %): the mobile MTower name column (centre x + w/2 + 16) put
+  EN «Presentation» (230.3 u at 38/700, canvas advance model) 4.6 u UNDER
+  the digit «6» on the 280 u rows — the row read «6Presentation»; the
+  dashes of the climb arrow at x=620 crowded the same left edge; the tower
+  filled 280/960 u (29 %) and VIEWED.md claimed «clean» over it.
+- Fixes (one geometry pass, one commit): s4/s5 rows widened 280 → 320 (the
+  card + check gutter floors the s5 tower at x=600 — as far as the card
+  allows); name column +16 → +18 (digit gap 17.4 u, rect margin 26.8 u;
+  widest AR «ربط البيانات» 210.6 u → 27.3/36.7); the climb arrow mirrored
+  to the tower's right edge (line 940, head 932..948 — the exact s4 mirror:
+  38.8 u past the widest name, 20 u off the rect, 12 u off the viewBox
+  edge); the onion enlarged STEP 26 → 27 (outer 564×380: 18 u to the s5
+  tower, 18 u to the s4 right margin, 8 u above both chips — STEP 28 would
+  poke them).
+- Laws 46 → 59 assertions, all parsed from source: the Director's law (the
+  arrow's x-extent keeps ≥ 20 u off the row numbers AND the widest row
+  name), the name-slot law per tower composition for EN and AR, onion vs
+  BOTH towers, check vs the widened tower. scene-overlap gate: 0
+  un-allow-listed firings across 15 scenes; osi selftests stay green.
+- Evidence: all 20 frames re-shot from the dev build and read at 100 %
+  (en/ar s5 zooms prove «6  Presentation» with a clean gap; the s5 crop
+  widened 520 → 846 u to frame the tower rows — the defect site; the
+  script's waitUntil changed to load + stage-svg wait, instrument note in
+  the header, since the un-hidden player keeps a live connection).
+  VIEWED.md: the false «clean» retracted in the L13 round entry, a DEBT
+  ROUND section documents this pass; MD5SUMS 20/20 verified.

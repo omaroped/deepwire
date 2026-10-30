@@ -51,7 +51,27 @@ sizes.forEach((s, i) => ok(`text ${i} is ${s} u ≥ 38 u (≥ 12.7 px at 390, �
 ok("the floors ride the labels contract (one map over labels.floors)", (STEPS.match(/labels\.floors\.map/g) || []).length === 1);
 ok("the phone floor is 56 u tall (7 floors + gaps fit 540)", STEPS.includes("const FLOOR_H = 56;"));
 ok("the tower reads L7 summit → L1 base (num = 7 - i)", STEPS.includes("const num = 7 - i;"));
-ok("every floor carries a number and a name at the floor", (STEPS.match(/Lbl x=\{x \+ 34\}/g) || []).length === 1 && (STEPS.match(/Lbl x=\{x \+ w \/ 2 \+ 16\}/g) || []).length === 1);
+ok("every floor carries a number and a name at the floor", (STEPS.match(/Lbl x=\{x \+ 34\}/g) || []).length === 1 && (STEPS.match(/Lbl x=\{x \+ w \/ 2 \+ 18\}/g) || []).length === 1);
+/* ORDERS 03:05 debt — the name column: at +16 with the 280 u rows the EN
+   «Presentation» (230.3 u at 38/700, canvas advance model) landed 4.6 u
+   UNDER the digit and the row read «6Presentation». The rows widen to
+   320 u and the column moves to +18: the widest EN and AR names must
+   keep ≥ 12 u off the digit and ≥ 20 u off the rect, in EVERY step. */
+{
+  const PRES_W = 230.3, AR_LINK_W = 210.6; /* 38/700 + AR shaping 0.85 */
+  const towers = [...STEPS.matchAll(/MTower x=\{(\d+)\} w=\{(\d+)\}/g)].map((m) => ({ x: Number(m[1]), w: Number(m[2]) }));
+  ok("all five tower compositions are authored (s1/s2/s3 + s4 + s5)", towers.length === 5, towers.map((t) => `${t.x}×${t.w}`).join(", "));
+  for (const t of towers) {
+    const centre = t.w / 2 + 18;
+    const digitGap = centre - PRES_W / 2 - (34 + (0.6 * 38) / 2);
+    const rectMargin = t.w - (centre + PRES_W / 2);
+    ok(`the ${t.x}×${t.w} tower carries «Presentation» ≥ 12 u off the digit, ≥ 20 u off the rect`, digitGap >= 12 && rectMargin >= 20, `gap ${digitGap.toFixed(1)}, margin ${rectMargin.toFixed(1)}`);
+    const arGap = centre - AR_LINK_W / 2 - (34 + (0.6 * 38) / 2);
+    const arMargin = t.w - (centre + AR_LINK_W / 2);
+    ok(`the ${t.x}×${t.w} tower carries «ربط البيانات» ≥ 12 u off the digit, ≥ 20 u off the rect`, arGap >= 12 && arMargin >= 20, `gap ${arGap.toFixed(1)}, margin ${arMargin.toFixed(1)}`);
+  }
+  ok("the s4 and s5 rows are widened to 320 (ORDERS 03:05: the tower filled under half the scene width)", towers.some((t) => t.x === 40 && t.w === 320) && towers.some((t) => t.x === 600 && t.w === 320));
+}
 
 /* ---------- Law 4: the two worlds ---------- */
 ok("the upper step lights L7–L5", STEPS.includes('litFrom={0} litTo={2}'));
@@ -61,9 +81,9 @@ ok("lit floors carry the callout anchor dot", STEPS.includes("cx={x + w - 16}"))
 /* ---------- Law 5: the onion is honest ---------- */
 strictEq("seven rings (core + 6 wrappers)", (STEPS.match(/k < 7/g) || []).length, 1);
 ok("the core is the message", STEPS.includes("{L.message}"));
-ok("the phone omits the ring tags — 26 u ring spacing cannot carry the 38 u text floor; the tower's color match (same scheme, same order) carries the mapping", !STEPS.includes(">L6</Lbl>"));
+ok("the phone omits the ring tags — 27 u ring spacing cannot carry the 38 u text floor; the tower's color match (same scheme, same order) carries the mapping", !STEPS.includes(">L6</Lbl>"));
 ok("the descent arrow rides the tower's left edge", STEPS.includes("M 20 ${floorY(0) + 24}"));
-ok("the climb arrow rides between onion and tower", STEPS.includes("M 620 ${floorY(6) + 24}"));
+ok("the climb arrow rides the tower's RIGHT edge — the exact s4 mirror (ORDERS 03:05: it read glued to row 6 at x=620)", STEPS.includes("M 940 ${floorY(6) + 24}"));
 ok("the peel fades outer rings first", STEPS.includes("animate={{ opacity: [1, 1, 0, 0] }}"));
 
 /* ---------- Law 6: the chips keep the real terms ---------- */
@@ -75,12 +95,13 @@ ok("the bare message arrives exactly as written", STEPS.includes("{L.bareMessage
 {
   const HALF = 22; /* the 38 u label half-height with Arabic ascenders */
   const CHIP_HALF = 27; /* the 54 u chip */
-  /* s4: the onion bottom (280 + 184) must clear the encaps chip */
-  const onionBottom = 280 + (56 + 2 * 6 * 26) / 2;
+  /* s4: the onion bottom (280 + 190 at STEP 27) must clear the encaps chip */
+  const onionBottom = 280 + (56 + 2 * 6 * 27) / 2;
   const encapsChipY = Number(STEPS.match(/Chip x=\{660\} y=\{(\d+)\} label=\{L\.encapsChip\}/)[1]);
   ok("the onion clears the encapsulation chip (onion bottom < chip top)", onionBottom < encapsChipY - CHIP_HALF, `bottom ${onionBottom} vs top ${encapsChipY - CHIP_HALF}`);
-  /* s4: the enlarged onion must stay clear of the phone tower (x-disjoint) */
-  ok("the onion clears the phone tower (onion left > tower right 320)", 660 - (240 + 2 * 6 * 26) / 2 > 320, `left ${660 - (240 + 2 * 6 * 26) / 2}`);
+  /* the enlarged onion (STEP 27, outer 564) must stay clear of BOTH towers */
+  ok("the onion clears the s4 tower (onion left > tower right 360)", 660 - (240 + 2 * 6 * 27) / 2 > 360, `left ${660 - (240 + 2 * 6 * 27) / 2}`);
+  ok("the onion clears the s5 tower (onion right < tower left 600)", 300 + (240 + 2 * 6 * 27) / 2 < 600, `right ${300 + (240 + 2 * 6 * 27) / 2}`);
   /* s5: the bare-message card bottom must clear the decaps chip */
   const card = STEPS.match(/x=\{(\d+)\} y=\{240\} width=\{(\d+)\} height=\{100\}/);
   ok("the s5 bare-message card is authored (x, y=240, w, h=100)", !!card);
@@ -96,12 +117,24 @@ ok("the bare message arrives exactly as written", STEPS.includes("{L.bareMessage
     ok("the bare-message card fits the EN asWritten line with ≥ 20 u per side", cardW >= EN_ASWRITTEN_U + 40, `card w ${cardW} vs line ${EN_ASWRITTEN_U}`);
     /* the two s5 labels ride the card centre (onion centre 300) */
     ok("the s5 labels are centred on the card", cardX + cardW / 2 === 300, `centre ${cardX + cardW / 2}`);
-    /* the check icon must clear the bare-message card (the vpn s4 law) */
+    /* the check icon must clear the bare-message card (the vpn s4 law)
+       and the widened s5 tower */
     const checkX = Number(STEPS.match(/Check x=\{(\d+)\} y=\{290\} size=\{38\}/)[1]);
     const ICON_R = 11 * (38 / 18);
     ok("the s5 check icon clears the bare-message card (icon left > card right)", checkX - ICON_R > cardRight, `icon left ${checkX - ICON_R} vs card right ${cardRight}`);
-    ok("the s5 check icon clears the climb arrow (icon right < arrow 620)", checkX + ICON_R < 620, `icon right ${checkX + ICON_R}`);
-    ok("the s5 check icon clears the tower (icon right < tower left 640)", checkX + ICON_R < 640, `icon right ${checkX + ICON_R}`);
+    ok("the s5 check icon clears the widened s5 tower (icon right + 12 ≤ tower left 600)", checkX + ICON_R + 12 <= 600, `icon right ${checkX + ICON_R}`);
+    /* ORDERS 03:05 law — the climb arrow's x-extent (head 932..948) must
+       keep ≥ 20 u off the row numbers AND the widest row name (it used to
+       read glued to row 6's «6Presentation» at x=620) */
+    const arrowLine = Number(STEPS.match(/M (9\d\d) \$\{floorY\(6\) \+ 24\}/)[1]);
+    const arrowHeadLeft = Number(STEPS.match(/M (9\d\d) \$\{floorY\(0\) \+ 36\}/)[1]);
+    const arrowHeadRight = arrowLine + 8;
+    const nameCentre = 600 + 320 / 2 + 18;
+    const nameRight = nameCentre + 230.3 / 2;
+    const numberRight = 600 + 34 + (0.6 * 38) / 2;
+    ok("the climb arrow keeps ≥ 20 u off the widest row name («Presentation»)", arrowHeadLeft - nameRight >= 20, `head ${arrowHeadLeft} vs name right ${nameRight.toFixed(1)}`);
+    ok("the climb arrow keeps ≥ 20 u off the row numbers", arrowHeadLeft - numberRight >= 20, `head ${arrowHeadLeft} vs number right ${numberRight.toFixed(1)}`);
+    ok("the climb arrow head stays inside the viewBox (head right ≤ 952)", arrowHeadRight <= 952, `head right ${arrowHeadRight}`);
   }
 }
 

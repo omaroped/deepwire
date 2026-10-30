@@ -74,7 +74,7 @@ steps:
       duration: 10
     - id: call
       title: النداء وتمرير الوسيطة
-      narration: "الفكرة: النداء ⁦greet(\"سارة\")⁩ يمرّر الوسيطة فتحل مكان المعامل داخل إطار جديد، ثم ينفَّذ الجسم بهذه القيمة. على المسرح السطر ⁦greet(\"سارة\")⁩ فتنزلق الشارة ⁦\"سارة\"⁩ إلى قمع الآلة، ويظهر في الإطار المحلي السطر ⁦name = \"سارة\"⁩. مثال بالأرقام: وسيطة واحدة تدخل معاملًا واحدًا، فتصير ⁦name⁩ تساوي ⁦\"سارة\"⁩ طوال هذا النداء، ولكل نداء إطار جديد. خطأ شائع: يظن مبتدئٌ أن النداء ⁦greet()⁩ بلا وسيطة يمر بسلام، والصحيح أنه يرفع ⁦TypeError: greet() missing 1 required positional argument: 'name'⁩. في الواقع: الدالة نفسها تخدم أي اسم تمرره لها، فالجسم واحد والمدخلات كثيرة."
+      narration: "الفكرة: النداء ⁦greet(\"سارة\")⁩ يمرّر الوسيطة فتحل مكان المعامل داخل إطار جديد، ثم ينفَّذ الجسم بهذه القيمة. على المسرح السطر ⁦greet(\"سارة\")⁩ فتنزلق الشارة ⁦\"سارة\"⁩ إلى قمع الآلة، ويظهر في الإطار المحلي السطر ⁦name = \"سارة\"⁩. مثال بالأرقام: وسيطة واحدة تدخل معاملًا واحدًا، فتصير ⁦name⁩ تساوي ⁦\"سارة\"⁩ طوال هذا النداء، وطول هذه القيمة 4 أحرف، ولكل نداء إطار جديد. خطأ شائع: يظن مبتدئٌ أن النداء ⁦greet()⁩ بلا وسيطة يمر بسلام، والصحيح أنه يرفع ⁦TypeError: greet() missing 1 required positional argument: 'name'⁩. في الواقع: الدالة نفسها تخدم أي اسم تمرره لها، فالجسم واحد والمدخلات كثيرة."
       duration: 12
     - id: return
       title: الإرجاع ينهي التنفيذ
@@ -86,7 +86,7 @@ steps:
       duration: 13
     - id: docstring
       title: سطر يوثق الآلة
-      narration: "الفكرة: النص بين ثلاث علامات تنصيص في أول جسم الدالة يسمى docstring، ويظهر عند طلب المساعدة. على المسرح سطر التوثيق ⁦\"\"\"تحيّة قصيرة للضيف\"\"\"⁩ يضيء تحت ⁦def greet(name):⁩ وتحته ⁦msg = \"أهلًا\" + name⁩ و⁦return msg⁩، وعدسة ⁦help(greet)⁩ تكبّره في بطاقة. مثال بالأرقام: في الدالة سطر توثيق واحد، وناتج ⁦help(greet)⁩ يعرض ترويسة ⁦greet(name)⁩ ثم هذا السطر نفسه. خطأ شائع: يظن مبتدئٌ أن التعليق ⁦#⁩ يقوم مقام التوثيق، والصحيح أن ⁦help⁩ و⁦__doc__⁩ يقرآن النص الأول فقط، أما التعليق فلا يظهر فيهما. في الواقع: أداة ⁦help⁩ تعرض هذا النص حين تطلبه. سؤال سريع: ماذا تعرض ⁦greet.__doc__⁩ للدالة أعلاه؟ أ) ⁦None⁩ ب) ⁦تحيّة قصيرة للضيف⁩ ج) ⁦NameError⁩. الجواب: ب — النص في أول الجسم يُحفظ في ⁦__doc__⁩، ولو لم يوجد لكانت القيمة ⁦None⁩."
+      narration: "الفكرة: النص بين ثلاث علامات تنصيص في أول جسم الدالة يسمى «نص التوثيق»، ويظهر عند طلب المساعدة. على المسرح سطر التوثيق ⁦\"\"\"تحيّة قصيرة للضيف\"\"\"⁩ يضيء تحت ⁦def greet(name):⁩ وتحته ⁦msg = \"أهلًا\" + name⁩ و⁦return msg⁩، وعدسة ⁦help(greet)⁩ تكبّره في بطاقة. مثال بالأرقام: في الدالة سطر توثيق واحد من 3 كلمات، وناتج ⁦help(greet)⁩ يعرض ترويسة ⁦greet(name)⁩ ثم هذا السطر نفسه. خطأ شائع: يظن مبتدئٌ أن التعليق ⁦#⁩ يقوم مقام التوثيق، والصحيح أن ⁦help⁩ و⁦__doc__⁩ يقرآن النص الأول فقط، أما التعليق فلا يظهر فيهما. في الواقع: أداة ⁦help⁩ تعرض هذا النص حين تطلبه. سؤال سريع: ماذا تعرض ⁦greet.__doc__⁩ للدالة أعلاه؟ أ) ⁦None⁩ ب) ⁦تحيّة قصيرة للضيف⁩ ج) ⁦NameError⁩. الجواب: ب — النص في أول الجسم يُحفظ في ⁦__doc__⁩، ولو لم يوجد لكانت القيمة ⁦None⁩."
       duration: 11
   en:
     - id: define
@@ -95,7 +95,7 @@ steps:
       duration: 10
     - id: call
       title: Calling and passing the argument
-      narration: "The idea: The call greet(\"سارة\") passes the argument, which takes the parameter's place inside a new frame, and then the body runs with that value. On stage the line greet(\"سارة\") sends the chip \"سارة\" sliding into the machine's funnel, and the local frame shows the line name = \"سارة\". Worked example: 1 argument enters 1 parameter, so name equals \"سارة\" for the whole of this call, and every call gets a fresh frame. Common mistake: Beginners think the call greet() with no argument passes quietly — in truth it raises TypeError: greet() missing 1 required positional argument: 'name'. In real life: the same function serves any name you pass it, so the body is one and the inputs are many."
+      narration: "The idea: The call greet(\"سارة\") passes the argument, which takes the parameter's place inside a new frame, and then the body runs with that value. On stage the line greet(\"سارة\") sends the chip \"سارة\" sliding into the machine's funnel, and the local frame shows the line name = \"سارة\". Worked example: 1 argument enters 1 parameter, so name equals \"سارة\" for the whole of this call, a value 4 letters long, and every call gets a fresh frame. Common mistake: Beginners think the call greet() with no argument passes quietly — in truth it raises TypeError: greet() missing 1 required positional argument: 'name'. In real life: the same function serves any name you pass it, so the body is one and the inputs are many."
       duration: 12
     - id: return
       title: Return ends execution
@@ -107,7 +107,7 @@ steps:
       duration: 13
     - id: docstring
       title: The line that documents
-      narration: "The idea: The text between three quotation marks at the top of a function body is called a docstring, and it shows when help is requested. On stage the documentation line \"\"\"تحيّة قصيرة للضيف\"\"\" glows beneath def greet(name): with msg = \"أهلًا\" + name and return msg under it, and a help(greet) lens magnifies it into a card. Worked example: the function has 1 documentation line, and the output of help(greet) shows the header greet(name) and then that same line. Common mistake: Beginners think a # comment does the work of documentation — in truth help and __doc__ read only the first text, while a comment does not appear in them. In real life: the help tool displays this text when you ask for it. Quick check: what does greet.__doc__ show for the function above? a) None b) تحيّة قصيرة للضيف c) NameError. Answer: b — the text at the top of the body is stored in __doc__, and without it the value would be None."
+      narration: "The idea: The text between three quotation marks at the top of a function body is called a docstring, and it shows when help is requested. On stage the documentation line \"\"\"تحيّة قصيرة للضيف\"\"\" glows beneath def greet(name): with msg = \"أهلًا\" + name and return msg under it, and a help(greet) lens magnifies it into a card. Worked example: the function has 1 documentation line of 3 words, and the output of help(greet) shows the header greet(name) and then that same line. Common mistake: Beginners think a # comment does the work of documentation — in truth help and __doc__ read only the first text, while a comment does not appear in them. In real life: the help tool displays this text when you ask for it. Quick check: what does greet.__doc__ show for the function above? a) None b) تحيّة قصيرة للضيف c) NameError. Answer: b — the text at the top of the body is stored in __doc__, and without it the value would be None."
       duration: 11
 loop:
   ar: النداء يمرر الوسيطة إلى الآلة فتدور وترمي النتيجة عبر return ثم تعود جاهزة لنداء جديد

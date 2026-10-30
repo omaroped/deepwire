@@ -41,8 +41,9 @@
  *    rb-planning carries خطأ شائع ×2 + the s5 quiz but no الفكرة/مثال
  *    markers) — so robotics pins 13/15 and OWE_RB holds the two concepts
  *    until their texts follow the recipe (the owning lane's work — the
- *    list may only shrink). python pins 8/15, networking 13/15 (D17
- *    ratchet 2026-10-30; py-dicts, py-functions owe — see the pins).
+ *    list may only shrink). python pins 10/15, networking 13/15 (D17
+ *    ratchet 2026-10-30; py-dicts, py-functions joined after their AR
+ *    prose/worked-digit fixes).
  * D. NO ENGLISH IN ARABIC PROSE (ORDERS 05:50): every Latin run in an AR
  *    narration of a ratcheted concept must be a member of ALLOW — the
  *    frozen vocabulary of the accepted texts (runs normalized: leading and
@@ -69,7 +70,8 @@ const RATCHET = {
   ],
   python: [
     "py-variables", "py-files", "py-sets", "py-exceptions", "py-oop",
-    "py-modules", "py-tuples", "py-libraries",
+    "py-modules", "py-tuples", "py-libraries", "py-dicts",
+    "py-functions",
   ],
   networking: [
     "ip-address", "dns", "ports", "dhcp", "mac-address", "osi", "subnetting",
@@ -98,7 +100,7 @@ const CHIP_CARRIER_NO_TABLE = new Set(["py-variables"]);
 /* AUTO-DERIVED from the 16 accepted concepts' AR narrations (2026-10-30,
    dev tip 7813d94) — the frozen §8 vocabulary.
    May only GROW; each added token needs a reviewable diff. */
-const ALLOW_FLOOR = 527; // 194 frozen + 333 D17 tokens; may only grow
+const ALLOW_FLOOR = 570; // 194 frozen + 333 D17 + 43 py-dicts/py-functions tokens; may only grow
 const ALLOW = new Set(["a", "A", "AMCL", "AMR", "AprilTag", "Arduino", "ArduPilot", "ArUco", "b", "B", "ball", "base", "BehaviorTree.CPP", "BNO055", "Boost.MSM", "Bosch", "Boston", "BYJ-48", "came_from", "camera", "CAN-bus", "Canny", "Cartographer", "Cascaded", "cmd_vel", "CNC", "Cobot", "cos", "cos(q1+q2", "cos(q1+q2+q3", "costmap", "d", "D", "data2", "DC", "Deadlock", "DeepWire", "delay", "Dijkstra", "Domain", "driver", "Drivers", "DSP", "Dynamics", "Dynamixel", "e", "Encoder", "f", "fiducial", "Figure", "FreeRTOS", "FSM", "g", "Gazebo", "General", "GenICam", "geometry_msgs/TransformStamped", "geometry_msgs/Twist", "GigE", "GMapping", "Google", "Guard", "Gx", "Gy", "Gym", "h", "H-Bridge", "HFSM", "Hz", "I", "IEEE", "image", "image_raw", "IMU", "Integrator", "Interrupt", "Interrupts", "iRobot", "Isaac", "ISO", "k", "Kd", "KDL", "kHz", "Ki", "Kp", "l1", "l1+l2", "l2", "L298N", "l3", "Laser", "Latency", "LiDAR", "list.copy", "lookupTransform", "Motor", "Motors", "MoveIt", "MPU-6050", "N20", "name", "nav2", "Nav2", "nav2_msgs", "NEMA", "NVIDIA", "odom", "Odometry", "OpenCV", "OpenVLA", "ORB", "P", "P-only", "PEP", "PID", "pid_controller", "planner", "Potentiometer", "PPO", "PWM", "PX4", "Python", "q1", "r", "R(q1", "R(q2", "R(q3", "Randomization", "rclcpp", "rclpy", "RL", "RLlib", "Robots", "Roomba", "ROS", "ros2", "ros2_control", "RT-2", "RT-DETR", "run", "S", "SAC", "Safety", "Scanners", "sensor_msgs/Imu", "sensor_msgs/LaserScan", "SG90", "SICK", "SIFT", "Sim", "Sim-to-Real", "Skipped", "SLAM", "SMACH", "snake_case", "Sobel", "SSM", "Stable-Baselines3", "Stepper", "Steps", "STM32", "t", "T", "T_base_camera", "T_camera_ball", "T_world_ball", "T_world_base", "tf", "TF", "tf2", "Timer", "TMC2209", "Transformers", "TS", "TurtleBot", "TurtleBot3", "u", "Unimate", "Universal", "UR5", "user_name", "V", "Velodyne", "Vision", "Visual", "VLA", "Webots", "Windup", "world", "x", "y", "YOLOv8", "Ziegler-Nichols"]);
 
 /* D17 extension (2026-10-30): the tokens of the networking (13) and python
@@ -442,6 +444,50 @@ for (const t of [
   "x, y, z = point",
   "z",
   "{[1, 2]: \"x\"}",
+  /* D17 py-dicts + py-functions (isolated code / Python output spans) */
+  "KeyError: 'الهاتف'",
+  "KeyError: 0",
+  "NameError: name 'total' is not defined",
+  "None",
+  "TypeError: greet() missing 1 required positional argument: 'name'",
+  "__doc__",
+  "count",
+  "count = 2",
+  "cups",
+  "cups = 3",
+  "def",
+  "def greet(name):",
+  "def tea(count, cups = 3):",
+  "for",
+  "for k, v in user.items()",
+  "get",
+  "greet",
+  "greet(\"سارة\")",
+  "greet(name)",
+  "greet.__doc__",
+  "help",
+  "help(greet)",
+  "len(user)",
+  "msg = \"أهلًا\" + name",
+  "name = \"سارة\"",
+  "print(\"لن يعمل\")",
+  "print(user)",
+  "return",
+  "return greeting",
+  "return msg",
+  "squares = {n: n**2 for n in (1, 2, 3)}",
+  "squares[3]",
+  "tea(2)",
+  "tea(2)   # cups = 3",
+  "tea(2, 5)",
+  "total",
+  "total = 5",
+  "user",
+  "user = {\"الاسم\": \"سارة\", …}",
+  "user.get(\"الهاتف\", \"—\")",
+  "user[\"المدينة\"]",
+  "user[\"الهاتف\"]",
+  "user[0]",
 ]) ALLOW.add(t);
 
 /* ============================================================
@@ -559,7 +605,7 @@ for (const [module, ids] of Object.entries(RATCHET)) {
 strictEq("robotics ratchet holds 15/15 (the owe-list is empty)", RATCHET.robotics.length, 15);
 strictEq("the robotics owe-list is empty (15/15 ratcheted)",
   OWE_RB.join(","), "");
-strictEq("python ratchet holds 8/15 (py-dicts owes s2 \"4 scans\"; py-functions owes s2,s5 worked digits)", RATCHET.python.length, 8);
+strictEq("python ratchet holds 10/15", RATCHET.python.length, 10);
 strictEq("networking ratchet holds 13/15", RATCHET.networking.length, 13);
 strictEq("ALLOW floor (may only grow)", ALLOW.size, ALLOW_FLOOR);
 

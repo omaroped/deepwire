@@ -24,6 +24,7 @@ import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Check, Aura } from "../shared";
 import type { GuidedSceneProps } from "../registry";
 import type { PyOperatorsLabels } from "./py-operators-labels";
+import { PyCodePanel, PyVarsTable, type PyCodeTok } from "./py-code-panel";
 import { ExprTile, Stamp, Dot, CmpRow, LogicRow, TreeEval, q2, clamp01, smooth } from "./py-operators-kit";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
@@ -36,6 +37,16 @@ const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
 const VIOLET = "var(--net-violet)";
 const DANGER = "var(--danger)";
+const INK2 = "var(--ink-2)";
+
+/* D15 §8: one code line per statement — name VIOLET, operator
+   AMBER, literal CYAN (the kit semantics). Values in every
+   PyVarsTable below were computed with python3, not by hand. */
+const asg = (name: string, ...rest: Array<[string, "op" | "lit" | "var"]>): PyCodeTok[] => [
+  [name, VIOLET],
+  [" = ", INK2],
+  ...rest.map(([t, k]): PyCodeTok => [t, k === "op" ? AMBER : k === "var" ? VIOLET : CYAN]),
+];
 
 export function PyOperatorsScene({ step, stepT = 0, labels }: GuidedSceneProps<PyOperatorsLabels>) {
   const L = labels;
@@ -81,6 +92,11 @@ function StepArith({ labels: L }: { labels: PyOperatorsLabels }) {
         <Chip x={744} y={396} label="float" color={DANGER} fontSize={12} h={24} />
       </Stamp>
       <Lbl x={480} y={444} size={12.5} fill="var(--ink-2)">{L.resultSlot}</Lbl>
+      {/* D15 §8: the program + its variables (python3: 7 / 2 == 3.5) */}
+      <PyCodePanel x={822} y={170} w={120} lineNumbers={false} active={2}
+        lines={[asg("a", ["7", "lit"]), asg("b", ["2", "lit"]), asg("r", ["a", "var"], [" / ", "op"], ["b", "var"])]} />
+      <PyVarsTable x={822} y={270} w={120} title={L.varsTitle}
+        rows={[{ name: "a", value: "7" }, { name: "b", value: "2" }, { name: "r", value: "3.5", fresh: true }]} />
     </motion.g>
   );
 }
@@ -155,6 +171,11 @@ function StepFloor({ labels: L }: { labels: PyOperatorsLabels }) {
         <Chip x={560} y={436} label="7 % 2 = 1" color={AMBER} fontSize={13} h={28} />
       </Stamp>
       <Lbl x={480} y={470} size={12.5} fill="var(--ink-2)">{L.floorHint}</Lbl>
+      {/* D15 §8 (python3: 7 // 2 == 3, 7 % 2 == 1) */}
+      <PyCodePanel x={800} y={150} w={140} lineNumbers={false} active={1}
+        lines={[asg("q", ["7", "lit"], [" // ", "op"], ["2", "lit"]), asg("m", ["7", "lit"], [" % ", "op"], ["2", "lit"])]} />
+      <PyVarsTable x={800} y={230} w={140} title={L.varsTitle}
+        rows={[{ name: "q", value: "3" }, { name: "m", value: "1", fresh: true }]} />
     </motion.g>
   );
 }
@@ -230,6 +251,11 @@ function StepPower({ labels: L, stepT }: { labels: PyOperatorsLabels; stepT: num
       {rows.map((r) => (
         <CmpRow key={r.op} y={r.y} expr={r.expr} op={r.op} ok={r.ok} res={r.res} at={r.at} />
       ))}
+      {/* D15 §8 (python3: 2 ** 10 == 1024, 7 >= 7 is True) */}
+      <PyCodePanel x={8} y={160} w={126} lineNumbers={false} active={t < 0.5 ? 0 : 1}
+        lines={[asg("x", ["2", "lit"], [" ** ", "op"], ["10", "lit"]), asg("ok", ["7", "lit"], [" >= ", "op"], ["7", "lit"])]} />
+      <PyVarsTable x={8} y={240} w={126} title={L.varsTitle}
+        rows={t < 0.5 ? [{ name: "x", value: "1024", fresh: true }] : [{ name: "x", value: "1024" }, { name: "ok", value: "True", fresh: true }]} />
     </motion.g>
   );
 }
@@ -245,11 +271,21 @@ function StepLogic({ labels: L }: { labels: PyOperatorsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s4Hint}</Lbl>
-      <motion.rect x={60} y={150} width={840} height={296} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6}
+      <motion.rect x={60} y={150} width={680} height={296} rx={14} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6}
         initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={EASE} />
       {rows.map((r) => (
         <LogicRow key={r.op} y={r.y} op={r.op} gateColor={r.gateColor} ins={r.ins} res={r.res} ok={r.ok} at={r.at} />
       ))}
+      {/* D15 §8 (python3: True and False → False, True or False → True, not True → False) */}
+      <PyCodePanel x={752} y={150} w={196} lineNumbers={false} active={3}
+        lines={[
+          [["p", VIOLET], [", ", INK2], ["q", VIOLET], [" = ", INK2], ["True", CYAN], [", ", INK2], ["False", CYAN]],
+          asg("a", ["p", "var"], [" and ", "op"], ["q", "var"]),
+          asg("o", ["p", "var"], [" or ", "op"], ["q", "var"]),
+          asg("n", ["not ", "op"], ["p", "var"]),
+        ]} />
+      <PyVarsTable x={752} y={276} w={196} title={L.varsTitle} rowH={24}
+        rows={[{ name: "p", value: "True" }, { name: "q", value: "False" }, { name: "a", value: "False" }, { name: "o", value: "True" }, { name: "n", value: "False", fresh: true }]} />
       <Lbl x={480} y={468} size={12.5} fill="var(--ink-2)">{L.truthyNote}</Lbl>
       <Lbl x={480} y={491} size={12} fill="var(--ink-3)">{'0 · "" · [] → False   ·   "hi" · 1 → True'}</Lbl>
     </motion.g>
@@ -305,8 +341,16 @@ function StepParens({ labels: L }: { labels: PyOperatorsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s5Hint}</Lbl>
-      <TreeEval {...left} />
-      <TreeEval {...right} />
+      {/* D15 §8: the trees slide 80 u left to free the code column */}
+      <g transform="translate(-80 0)">
+        <TreeEval {...left} />
+        <TreeEval {...right} />
+      </g>
+      {/* D15 §8 (python3: 2 + 3 * 4 == 14, (2 + 3) * 4 == 20) */}
+      <PyCodePanel x={792} y={150} w={160} lineNumbers={false} active={1}
+        lines={[asg("a", ["2", "lit"], [" + ", "op"], ["3", "lit"], [" * ", "op"], ["4", "lit"]), asg("b", ["(2", "lit"], [" + ", "op"], ["3)", "lit"], [" * ", "op"], ["4", "lit"])]} />
+      <PyVarsTable x={792} y={230} w={160} title={L.varsTitle}
+        rows={[{ name: "a", value: "14" }, { name: "b", value: "20", fresh: true }]} />
       <Lbl x={284} y={486} size={12.5} fill="var(--ink-2)">{L.precedence}</Lbl>
       <Stamp at={3.5} ox={390} oy={486} from={0.3}>
         <Check x={390} y={486} size={17} color={GREEN} />

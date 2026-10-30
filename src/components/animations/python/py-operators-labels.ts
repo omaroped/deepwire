@@ -17,6 +17,7 @@ export interface PyOperatorsLabels {
   truthyNote: string;
   precedence: string;
   parenthesesWin: string;
+  varsTitle: string;
 }
 
 export const PY_OPERATORS_SCENE_LABELS: Record<"ar" | "en", PyOperatorsLabels> = {
@@ -35,6 +36,7 @@ export const PY_OPERATORS_SCENE_LABELS: Record<"ar" | "en", PyOperatorsLabels> =
     truthyNote: "الصدقية: القيمة غير الصفرية وغير الفارغة تُعامَل كـ True",
     precedence: "الأسبقية",
     parenthesesWin: "الأقواس تغلب",
+    varsTitle: "المتغيرات",
   },
   en: {
     title: "Operators in Python",
@@ -51,5 +53,6 @@ export const PY_OPERATORS_SCENE_LABELS: Record<"ar" | "en", PyOperatorsLabels> =
     truthyNote: "truthiness: a non-zero, non-empty value counts as True",
     precedence: "precedence",
     parenthesesWin: "parentheses win",
+    varsTitle: "variables",
   },
 };

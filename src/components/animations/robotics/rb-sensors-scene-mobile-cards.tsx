@@ -44,7 +44,7 @@ export function MWheelCard({ lang, revs, ticks, title, unit }: { lang: "ar" | "e
   const cy = 296;
   return (
     <MCard>
-      <Lbl x={cx} y={158} size={36} weight={700}>
+      <Lbl x={cx} y={158} size={38} weight={700}>
         {title}
       </Lbl>
       {/* the wheel drawing itself is kit-owned per LAW §8 (was inline ticks) */}
@@ -52,7 +52,7 @@ export function MWheelCard({ lang, revs, ticks, title, unit }: { lang: "ar" | "e
       <Lbl x={cx} y={438} size={44} weight={800} fill={ACC}>
         {numIn(lang, String(Math.max(0, Math.floor(ticks))))}
       </Lbl>
-      <Lbl x={cx} y={478} size={36} fill="var(--ink-2)">
+      <Lbl x={cx} y={478} size={38} fill="var(--ink-2)">
         {unit}
       </Lbl>
     </MCard>
@@ -79,7 +79,7 @@ export function MTriadCard({ lang, th, title }: { lang: "ar" | "en"; th: number;
   };
   return (
     <MCard>
-      <Lbl x={CARD_CX} y={156} size={36} weight={700} fill={VIOLET}>
+      <Lbl x={CARD_CX} y={156} size={38} weight={700} fill={VIOLET}>
         {title}
       </Lbl>
       {zoom(248, 0, true)}
@@ -105,7 +105,7 @@ export function MCamCard({ lang, seen, title }: { lang: "ar" | "en"; seen: boole
   };
   return (
     <MCard>
-      <Lbl x={CARD_CX} y={158} size={36} weight={700} fill={AMBER}>
+      <Lbl x={CARD_CX} y={158} size={38} weight={700} fill={AMBER}>
         {title}
       </Lbl>
       {sector(752, ((CAM_FOV_DEG / 2) * Math.PI) / 180, AMBER)}
@@ -161,7 +161,7 @@ export function MScatterCard({ lang, dots, title }: { lang: "ar" | "en"; dots: n
   const xOf = (k: number) => q2(X0 + (k / (SAMPLES.length - 1)) * (X1 - X0));
   return (
     <MCard>
-      <Lbl x={CARD_CX} y={158} size={36} weight={700} fill={CYAN}>
+      <Lbl x={CARD_CX} y={158} size={38} weight={700} fill={CYAN}>
         {title}
       </Lbl>
       <rect x={X0 - 8} y={Y0 - 8} width={X1 - X0 + 16} height={Y1 - Y0 + 16} rx={10} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.4} />

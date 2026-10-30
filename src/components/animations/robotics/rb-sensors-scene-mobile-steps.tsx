@@ -52,8 +52,8 @@ export function MStepInsideOut({ labels: L }: { labels: RbSensorsLabels }) {
       <MStage ariaLabel={L.title}>
         <StageBg />
         {/* the two family chips own the top lane */}
-        <Chip x={240} y={60} label={L.chipIn} color={ACC} fontSize={36} h={52} />
-        <Chip x={720} y={60} label={L.chipOut} color={ACC} fontSize={36} h={52} />
+        <Chip x={240} y={60} label={L.chipIn} color={ACC} fontSize={38} h={52} />
+        <Chip x={720} y={60} label={L.chipOut} color={ACC} fontSize={38} h={52} />
         <MCorridor>
           <Room walls={CORRIDOR} view={VIEW} />
           {/* the four world/body fields at once, each colour-keyed to
@@ -63,7 +63,7 @@ export function MStepInsideOut({ labels: L }: { labels: RbSensorsLabels }) {
           <MobileRobotGlyph pose={pose} view={VIEW} rays={{ walls: CORRIDOR, ...LIDAR_FAN }} fov={CAM_FOV_DEG} />
           <Triad pose={pose} />
           <Beacon label={numIn(lang, String(LANDMARK_ID))} />
-          <Chip x={rover.x + 56} y={rover.y + 112} label={L.nameRover} color={ACC} fontSize={36} h={52} />
+          <Chip x={rover.x + 56} y={rover.y + 112} label={L.nameRover} color={ACC} fontSize={38} h={52} />
         </MCorridor>
         <MWheelCard lang={lang} revs={enc0.revs} ticks={enc0.ticks} title={L.wheelTitle} unit={L.ticksWord} />
       </MStage>
@@ -97,7 +97,7 @@ export function MStepEncoder({ labels: L, stepT }: MStepProps) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <Chip x={480} y={60} label={L.chipIn} color={ACC} fontSize={36} h={52} />
+        <Chip x={480} y={60} label={L.chipIn} color={ACC} fontSize={38} h={52} />
         <MCorridor>
           {/* the wall ahead stays faint context (the desktop's 0.45) —
               the wheel is the subject */}
@@ -138,7 +138,7 @@ export function MStepImu({ labels: L, stepT }: MStepProps) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <Chip x={480} y={60} label={L.chipIn} color={ACC} fontSize={36} h={52} />
+        <Chip x={480} y={60} label={L.chipIn} color={ACC} fontSize={38} h={52} />
         <MCorridor>
           <Room walls={CORRIDOR} view={VIEW} />
           {/* the drawn path IS the slight curve the wander produces — a
@@ -180,7 +180,7 @@ export function MStepCamera({ labels: L, stepT }: MStepProps) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <Chip x={480} y={60} label={L.chipOut} color={ACC} fontSize={36} h={52} />
+        <Chip x={480} y={60} label={L.chipOut} color={ACC} fontSize={38} h={52} />
         <MCorridor>
           <Room walls={CORRIDOR} view={VIEW} />
           <Cone pose={pose} d={ultra} />
@@ -222,7 +222,7 @@ export function MStepLidar({ labels: L, stepT }: MStepProps) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        <Chip x={480} y={60} label={L.chipOut} color={ACC} fontSize={36} h={52} />
+        <Chip x={480} y={60} label={L.chipOut} color={ACC} fontSize={38} h={52} />
         <MCorridor>
           <Room walls={CORRIDOR} view={VIEW} />
           <MobileRobotGlyph pose={pose} view={VIEW} rays={{ walls: CORRIDOR, ...LIDAR_FAN }} />

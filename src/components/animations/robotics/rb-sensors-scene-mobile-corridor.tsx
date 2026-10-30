@@ -89,7 +89,7 @@ export function Beacon({ label }: { label: string }) {
   return (
     <g>
       <circle cx={s.x} cy={s.y} r={22} fill={AMBER} opacity={0.28} stroke={AMBER} strokeWidth={2.5} />
-      <Lbl x={s.x} y={s.y + 0.5} size={36} weight={800} fill="var(--ink)">
+      <Lbl x={s.x} y={s.y + 0.5} size={38} weight={800} fill="var(--ink)">
         {label}
       </Lbl>
     </g>

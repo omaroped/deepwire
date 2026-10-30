@@ -1,0 +1,282 @@
+{
+ "taps-paused": {
+  "kind": "taps",
+  "total": 10,
+  "ok": 0,
+  "sample": [
+   {
+    "course": "networking",
+    "id": "ip-address",
+    "ok": false,
+    "paused": true,
+    "error": "TimeoutError: tap: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[role=\"dialog\"] a[href=\"/ar/networking/ip-address\"]')\n    - l"
+   },
+   {
+    "course": "networking",
+    "id": "dns",
+    "ok": false,
+    "paused": true,
+    "error": "TimeoutError: tap: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[role=\"dialog\"] a[href=\"/ar/networking/dns\"]')\n    - locator "
+   },
+   {
+    "course": "networking",
+    "id": "ports",
+    "ok": false,
+    "paused": true,
+    "error": "TimeoutError: tap: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[role=\"dialog\"] a[href=\"/ar/networking/ports\"]')\n    - locato"
+   }
+  ]
+ },
+ "search-paused": {
+  "kind": "search",
+  "total": 11,
+  "ok": 0,
+  "sample": [
+   {
+    "q": "عنوان IP",
+    "id": "ip-address",
+    "label": "ar-exact",
+    "ok": false,
+    "paused": true,
+    "error": "TimeoutError: tap: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[role=\"dialog\"] button').filter({ hasText: /\\u0628\\u062D\\u062"
+   },
+   {
+    "q": "IP Address",
+    "id": "ip-address",
+    "label": "en-exact",
+    "ok": false,
+    "paused": true,
+    "error": "TimeoutError: tap: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[role=\"dialog\"] button').filter({ hasText: /\\u0628\\u062D\\u062"
+   },
+   {
+    "q": "عنوا IP",
+    "id": "ip-address",
+    "label": "ar-typo",
+    "ok": false,
+    "paused": true,
+    "error": "TimeoutError: tap: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[role=\"dialog\"] button').filter({ hasText: /\\u0628\\u062D\\u062"
+   }
+  ]
+ },
+ "taps-networking": {
+  "kind": "taps",
+  "total": 10,
+  "ok": 10,
+  "sample": [
+   {
+    "course": "networking",
+    "id": "ip-address",
+    "ok": true,
+    "paused": false
+   },
+   {
+    "course": "networking",
+    "id": "dns",
+    "ok": true,
+    "paused": false
+   },
+   {
+    "course": "networking",
+    "id": "ports",
+    "ok": true,
+    "paused": false
+   }
+  ]
+ },
+ "search": {
+  "kind": "search",
+  "total": 11,
+  "ok": 11,
+  "sample": [
+   {
+    "q": "عنوان IP",
+    "id": "ip-address",
+    "label": "ar-exact",
+    "ok": true,
+    "paused": false
+   },
+   {
+    "q": "IP Address",
+    "id": "ip-address",
+    "label": "en-exact",
+    "ok": true,
+    "paused": false
+   },
+   {
+    "q": "عنوا IP",
+    "id": "ip-address",
+    "label": "ar-typo",
+    "ok": true,
+    "paused": false
+   }
+  ]
+ },
+ "deep-ar": {
+  "kind": "deep",
+  "total": 90,
+  "ok": 90,
+  "sample": [
+   {
+    "id": "ip-address",
+    "n": 2,
+    "locale": "ar",
+    "steps": 5,
+    "want": "أربع ثُمانيات",
+    "got": {
+     "h2s": [
+      "أربع ثُمانيات",
+      "نظرة عامة",
+      "تشبيه من الحياة",
+      "المصطلحات الأساسية",
+      "في الواقع",
+      "اختبر فهمك"
+     ],
+     "fullDots": 1,
+     "seen": [
+      {
+       "inDialog": true,
+       "text": "أربع ثُمانيات"
+      }
+     ]
+    },
+    "errs": []
+   },
+   {
+    "id": "ip-address",
+    "n": 5,
+    "locale": "ar",
+    "steps": 5,
+    "want": "جرِّبوا بأنفسكم",
+    "got": {
+     "h2s": [
+      "جرِّبوا بأنفسكم",
+      "نظرة عامة",
+      "تشبيه من الحياة",
+      "المصطلحات الأساسية",
+      "في الواقع",
+      "اختبر فهمك"
+     ],
+     "fullDots": 4,
+     "seen": [
+      {
+       "inDialog": true,
+       "text": "جرِّبوا بأنفسكم"
+      }
+     ]
+    },
+    "errs": []
+   },
+   {
+    "id": "dns",
+    "n": 2,
+    "locale": "ar",
+    "steps": 5,
+    "want": "سلسلة الاستعلام",
+    "got": {
+     "h2s": [
+      "سلسلة الاستعلام",
+      "نظرة عامة",
+      "تشبيه من الحياة",
+      "المصطلحات الأساسية",
+      "في الواقع",
+      "اختبر فهمك"
+     ],
+     "fullDots": 1,
+     "seen": [
+      {
+       "inDialog": true,
+       "text": "سلسلة الاستعلام"
+      }
+     ]
+    },
+    "errs": []
+   }
+  ]
+ },
+ "deep-en": {
+  "kind": "deep",
+  "total": 24,
+  "ok": 24,
+  "sample": [
+   {
+    "id": "dns",
+    "n": 2,
+    "locale": "ar",
+    "steps": 5,
+    "want": "سلسلة الاستعلام",
+    "got": {
+     "h2s": [
+      "سلسلة الاستعلام",
+      "نظرة عامة",
+      "تشبيه من الحياة",
+      "المصطلحات الأساسية",
+      "في الواقع",
+      "اختبر فهمك"
+     ],
+     "fullDots": 1,
+     "seen": [
+      {
+       "inDialog": true,
+       "text": "سلسلة الاستعلام"
+      }
+     ]
+    },
+    "errs": []
+   },
+   {
+    "id": "dns",
+    "n": 5,
+    "locale": "ar",
+    "steps": 5,
+    "want": "الذاكرة المؤقتة",
+    "got": {
+     "h2s": [
+      "الذاكرة المؤقتة",
+      "نظرة عامة",
+      "تشبيه من الحياة",
+      "المصطلحات الأساسية",
+      "في الواقع",
+      "اختبر فهمك"
+     ],
+     "fullDots": 4,
+     "seen": [
+      {
+       "inDialog": true,
+       "text": "الذاكرة المؤقتة"
+      }
+     ]
+    },
+    "errs": []
+   },
+   {
+    "id": "dns",
+    "n": 2,
+    "locale": "en",
+    "steps": 5,
+    "want": "The query chain",
+    "got": {
+     "h2s": [
+      "The query chain",
+      "Overview",
+      "Everyday analogy",
+      "Key terms",
+      "In the real world",
+      "Test your understanding"
+     ],
+     "fullDots": 1,
+     "seen": [
+      {
+       "inDialog": true,
+       "text": "The query chain"
+      }
+     ]
+    },
+    "errs": []
+   }
+  ]
+ },
+ "sheetProbe": {
+  "note": "paused drawer sheet geometry (390x844): top=844px = one full viewport below the screen; scrollHeight 2626, clientHeight 803, overflowY auto — the scroller itself never enters the viewport",
+  "source": "scripts/d21-recon probes / d21-sheet-debug"
+ }
+}

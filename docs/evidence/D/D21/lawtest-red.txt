@@ -1,0 +1,25 @@
+✓ §4.3 deep links: 90 fresh-context loads (?step=2 + ?step=5, every concept, pause ON) — right step, dots, no error, no flash (83s)
+✓ §4.3 ?step=99 clamps to the last step (dns: "الذاكرة المؤقتة"), no flash
+✓ §4.3 ?step=abc lands on step 1, never crashes (py-variables)
+✗ §4.2 drawer census: every phone-visible concept of all 3 courses is an on-screen ≥44px link — pause OFF and ON 
+     paused=true networking/ip-address n=1 visible=true onScreen=false h=45
+     paused=true networking/dns n=1 visible=true onScreen=false h=45
+     paused=true networking/ports n=1 visible=true onScreen=false h=45
+     paused=true networking/mac-address n=1 visible=true onScreen=false h=45
+     paused=true networking/dhcp n=1 visible=true onScreen=false h=45
+     paused=true networking/osi n=1 visible=true onScreen=false h=45
+     paused=true networking/tcp-udp n=1 visible=true onScreen=false h=45
+     paused=true networking/http-https n=1 visible=true onScreen=false h=45
+✗ §4.2 two taps home → concept (18 tap-throughs over both pause states) 
+     paused=true networking/ip-address: TimeoutError: tap: Timeout 10000ms exceeded. Call log:   - waiting for locator('[role="dialog"] a[href="/ar/networking/ip-address"]')     - locator re
+     paused=true networking/ports: TimeoutError: tap: Timeout 10000ms exceeded. Call log:   - waiting for locator('[role="dialog"] a[href="/ar/networking/ports"]')     - locator resolve
+     paused=true robotics/rb-see-think-act: TimeoutError: tap: Timeout 10000ms exceeded. Call log:   - waiting for locator('[role="dialog"] a[href="/ar/robotics/rb-see-think-act"]')     - locato
+     paused=true robotics/rb-pid: TimeoutError: tap: Timeout 10000ms exceeded. Call log:   - waiting for locator('[role="dialog"] a[href="/ar/robotics/rb-pid"]')     - locator resolved
+     paused=true python/py-variables: TimeoutError: tap: Timeout 10000ms exceeded. Call log:   - waiting for locator('[role="dialog"] a[href="/ar/python/py-variables"]')     - locator reso
+     paused=true python/py-conditions: TimeoutError: tap: Timeout 10000ms exceeded. Call log:   - waiting for locator('[role="dialog"] a[href="/ar/python/py-conditions"]')     - locator res
+✓ §4.1 results WHILE typing at 390, pause OFF: 25 queries (curated misspellings + exact AR/EN per course) surface their concept — no Enter
+✗ §4.1 the palette arrives under the global pause too (spot queries, pause ON) 
+     [paused=true+curated[0]] "عنوان IP" → ip-address: TimeoutError: tap: Timeout 10000ms exceeded. items=[]
+     [paused=true+curated[0]] "IP Address" → ip-address: TimeoutError: tap: Timeout 10000ms exceeded. items=[]
+
+3 search-nav browser assertion(s) failed

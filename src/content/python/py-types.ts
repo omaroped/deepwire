@@ -64,35 +64,35 @@ export const pyTypes: BilingualConcept = {
         id: "badge",
         title: "بطاقة النوع",
         narration:
-          "أمامكم قيمتان: الرقم 5 يحمل شارة int، والنص «مرحبا» يحمل شارة str. الشارة جزء من القيمة نفسها لا ملصق خارجي — وهذا ما تفحصونه الآن بدالة type().",
+          "الفكرة: كل قيمة في بايثون تحمل نوعها معها، والنوع يقرر ما يجوز فعله بها. على المسرح بطاقتا الاسمين ⁦n⁩ و⁦s⁩ تشيران إلى القيمتين ⁦5⁩ و⁦\"مرحبا\"⁩، فتُختم على الأولى شارة ⁦int⁩ وعلى الثانية شارة ⁦str⁩، وتحتهما عبارة «الشارة على القيمة». مثال بالأرقام: ⁦type(5)⁩ يعطي ⁦<class 'int'>⁩ و⁦type(\"مرحبا\")⁩ يعطي ⁦<class 'str'>⁩، أي قيمتان ونوعان مختلفان. خطأ شائع: يظن مبتدئٌ أن النوع مكتوب على الاسم ⁦n⁩ نفسه، والصحيح أن الشارة جزء من القيمة، والاسم مجرد بطاقة تشير إليها. في الواقع: الدالة ⁦type()⁩ هي أسرع طريقة لمعرفة نوع قيمة لا تعرف مصدرها أثناء تتبّع خطأ.",
         duration: 10,
       },
       {
         id: "int",
         title: "عدد صحيح بلا سقف",
         narration:
-          "الآن نضاعف الرقم أمامكم: 2 ثم 4 ثم 8 ثم مئات الخانات تتصاعد — ولا يظهر أي تحذير فيض. هذا هو int في بايثون 3: عدد صحيح ينمو بلا سقف، لا يحتاج نوعًا خاصًا للأرقام الضخمة.",
+          "الفكرة: العدد الصحيح ⁦int⁩ في بايثون 3 لا سقف له، فيكبر مهما ضاعفته دون فيض. على المسرح شريحة متوهجة تقفز بين الخانات فتصير قيمتها ⁦1⁩ ثم ⁦2⁩ ثم ⁦4⁩ ثم ⁦8⁩ ثم ⁦16⁩، وعدّاد «عدد الأرقام» تحتها يقرأ 1 ثم 1 ثم 1 ثم 1 ثم 2، وتظهر عبارتا «لا تحذير فيض» و«بلا سقف». مثال بالأرقام: أربع مضاعفات تحوّل ⁦1⁩ إلى ⁦16⁩، ومواصلة المضاعفة حتى ⁦2 ** 1000⁩ تعطي عددًا من 302 رقمًا. خطأ شائع: يظن مبتدئٌ أن العدد الكبير يحتاج نوعًا خاصًا أو يفيض كما في بعض اللغات، والصحيح أن ⁦int⁩ نفسه يتسع لأي حجم. في الواقع: حساب ⁦2 ** 1000⁩ يعمل مباشرة في سطر واحد بلا أي مكتبة.",
         duration: 11,
       },
       {
         id: "float",
         title: "عشري بدقة 64 بت",
         narration:
-          "قرصان صغيران يحملان 0.1 و 0.2 يدخلان آلة الجمع، والناتج يظهر بذيل عشري غير متوقع. float يخزَّن في 64 بت وفق معيار IEEE 754 — دقة عالية لكنها تقريبية، فالكسور العشرية لا تُمثَّل تمثيلًا تامًّا.",
+          "الفكرة: العدد العشري ⁦float⁩ يُخزَّن في 64 بت وفق معيار ⁦IEEE 754⁩، فهو دقيق جدًا لكنه تقريبي. على المسرح القرصان ⁦0.1⁩ و⁦0.2⁩ يتدحرجان إلى «آلة الجمع العشرية» فتظهر النتيجة ⁦0.30000000000000004⁩ رقمًا رقمًا، ويُعلَّم ذيلها بعبارة «ذيل غير متوقع». مثال بالأرقام: ⁦0.1 + 0.2⁩ يعطي ⁦0.30000000000000004⁩، والمقارنة ⁦0.1 + 0.2 == 0.3⁩ تعطي ⁦False⁩. في الواقع: لهذا تنصح وثائق بايثون بوحدة ⁦decimal⁩ في الحسابات المالية التي تحتاج دقة عشرية تامة.",
         duration: 12,
       },
       {
         id: "str",
         title: "نص يونيكود محكم",
         narration:
-          "النص العربي «مرحبا» يظهر محرفًا محرفًا، ومحاولة تبديل حرف فيه تُصدّ فورًا: str غير قابل للتعديل — الأصل يبقى سليمًا، وأي تغيير يعيد نصًّا جديدًا. لاحظوا الختم على الصندوق: مُغلَق بإحكام.",
+          "الفكرة: النص ⁦str⁩ سلسلة محارف يونيكود غير قابلة للتعديل، فكل «تغيير» يصنع نصًّا جديدًا. على المسرح الشريط المختوم ⁦\"مرحبا\"⁩ وتحته رموز محارفه من ⁦U+0645⁩ إلى ⁦U+0627⁩، ثم يطير الحرف ⁦z⁩ نحوه فيرتد، ويظهر السطر ⁦s[0] = \"z\"⁩ مع ⁦TypeError!⁩ وعبارة «غير قابل للتغيير». مثال بالأرقام: ⁦len(\"مرحبا\")⁩ يعطي 5 محارف، ومحاولة ⁦s[0] = \"z\"⁩ ترفع ⁦TypeError: 'str' object does not support item assignment⁩. خطأ شائع: يظن مبتدئٌ أنه يستطيع تبديل حرف داخل النص بالفهرس، والصحيح أن يبني نصًّا جديدًا ويعيد ربط الاسم به. في الواقع: بايثون 3 يعامل النص العربي يونيكود من الأساس، فيعمل ⁦\"مرحبا\"⁩ بلا أي إعداد.",
         duration: 12,
       },
       {
         id: "dynamic",
         title: "الاسم يتحول والقيمة تصفّ",
         narration:
-          "الاسم x يتحول الآن من رقم إلى نص أمامكم: الكتابة ديناميكية، فالنوع صفة القيمة لا الاسم. وبينما تُجمع True مع 3 لتعطي 4، يُصدّ جمع 3 مع نص بخطأ TypeError — القواعد صريحة منذ اللحظة الأولى.",
+          "الفكرة: الكتابة في بايثون ديناميكية، فالنوع صفة القيمة لا الاسم، والاسم الواحد قد يشير إلى أنواع مختلفة تباعًا. على المسرح السطر ⁦x = 5 … x = \"خمسة\"⁩، وبطاقة الاسم ⁦x⁩ ثابتة لا تتحرك بينما تخرج القيمة ⁦5⁩ وتدخل ⁦\"خمسة\"⁩ وتُختم عليها شارة ⁦str⁩، مع عبارة «النوع يتبع القيمة». مثال بالأرقام: بعد ⁦x = 5⁩ يعطي ⁦type(x)⁩ النوع ⁦int⁩، وبعد ⁦x = \"خمسة\"⁩ يعطي ⁦str⁩؛ و⁦True + 3⁩ يعطي 4، أما ⁦3 + \"خمسة\"⁩ فيرفع ⁦TypeError⁩. خطأ شائع: يظن مبتدئٌ أن بايثون يحوّل الرقم إلى نص تلقائيًا عند الجمع، والصحيح أنه يرفض ذلك ويطلب تحويلًا صريحًا مثل ⁦str(3)⁩. في الواقع: القيمة المقروءة من ⁦input()⁩ نص دائمًا، فتحتاج ⁦int()⁩ قبل الحساب بها. سؤال سريع: ما ناتج ⁦type(x)⁩ بعد السطر الظاهر على المسرح؟ أ) ⁦int⁩ ب) ⁦str⁩ ج) ⁦TypeError⁩. الجواب: ب — آخر قيمة رُبط بها ⁦x⁩ هي النص ⁦\"خمسة\"⁩، والنوع يتبع القيمة.",
         duration: 13,
       },
     ],
@@ -101,35 +101,35 @@ export const pyTypes: BilingualConcept = {
         id: "badge",
         title: "The type badge",
         narration:
-          "Two values stand before you: the number 5 wearing an int badge and the text \"hello\" wearing a str badge. The badge belongs to the value itself, not some external sticker — and this is exactly what you are inspecting now with type().",
+          "The idea: Every value in Python carries its own type, and the type decides what may be done with it. On stage the name tags n and s point to the values 5 and \"مرحبا\"; an int badge stamps onto the first and a str badge onto the second, with the words \"the badge rides the value\" beneath. Worked example: type(5) gives <class 'int'> and type(\"مرحبا\") gives <class 'str'> — 2 values, 2 different types. Common mistake: Beginners think the type is written on the name n itself — in truth the badge is part of the value, and the name is only a tag pointing at it. In real life: type() is the quickest way to learn the type of a value of unknown origin while tracking down a bug.",
         duration: 10,
       },
       {
         id: "int",
         title: "An integer with no ceiling",
         narration:
-          "Now the number doubles before your eyes: 2, then 4, then 8, then hundreds of digits climbing — and no overflow warning appears anywhere. This is int in Python 3: an integer that grows without a ceiling and needs no special type for huge numbers.",
+          "The idea: The int in Python 3 has no ceiling, so it grows however much you double it, with no overflow. On stage a glowing chip hops across the pads, its value becoming 1, then 2, 4, 8 and 16, while the \"digit count\" readout beneath reads 1, 1, 1, 1, then 2, and the notes \"no overflow warning\" and \"no ceiling\" appear. Worked example: 4 doublings turn 1 into 16, and doubling on up to 2 ** 1000 gives a number of 302 digits. Common mistake: Beginners think a big number needs a special type or overflows as in some languages — in truth int itself holds any size. In real life: computing 2 ** 1000 works directly in one line, without any library.",
         duration: 11,
       },
       {
         id: "float",
         title: "A 64-bit decimal",
         narration:
-          "Two small discs carrying 0.1 and 0.2 enter the adding machine, and the output shows an unexpected trailing tail. float lives in 64 bits under IEEE 754 — high precision yet approximate, for decimal fractions are never represented perfectly.",
+          "The idea: The float is stored in 64 bits under the IEEE 754 standard, so it is very precise yet approximate. On stage the discs 0.1 and 0.2 roll into \"the decimal adding machine\" and the result 0.30000000000000004 types out digit by digit, its tail marked \"an unexpected tail\". Worked example: 0.1 + 0.2 gives 0.30000000000000004, and the comparison 0.1 + 0.2 == 0.3 gives False. In real life: this is why Python's documentation points financial code that needs exact decimal arithmetic to the decimal module.",
         duration: 12,
       },
       {
         id: "str",
         title: "A sealed Unicode text",
         narration:
-          "The Arabic text \"مرحبا\" appears character by character, and an attempt to swap one letter is rejected on the spot: str is immutable — the original stays intact and any change returns a new string. Notice the seal on the box: locked tight.",
+          "The idea: A str is an immutable sequence of Unicode characters, so every \"change\" builds a new string. On stage the sealed strip \"مرحبا\" shows its code points from U+0645 to U+0627 beneath it, then the letter z flies at it and bounces off, and the line s[0] = \"z\" appears with TypeError! and the word \"immutable\". Worked example: len(\"مرحبا\") gives 5 characters, and the attempt s[0] = \"z\" raises TypeError: 'str' object does not support item assignment. Common mistake: Beginners think they can swap a letter inside a string by index — in truth they build a new string and rebind the name to it. In real life: Python 3 treats Arabic text as Unicode from the ground up, so \"مرحبا\" works with no setup.",
         duration: 12,
       },
       {
         id: "dynamic",
         title: "The name flips; the value declares",
         narration:
-          "The name x is flipping from number to text before your eyes: typing is dynamic — type belongs to the value, not the name. And while True joins 3 to give 4, adding 3 to text is rejected with a TypeError — the rules are explicit from the very first moment.",
+          "The idea: Typing in Python is dynamic — type belongs to the value, not the name, and one name may point to different types in turn. On stage the line x = 5 … x = \"خمسة\" runs; the name tag x stays fixed while the value 5 exits and \"خمسة\" enters and gets a str badge, with the words \"type follows the value\". Worked example: after x = 5, type(x) gives int, and after x = \"خمسة\" it gives str; True + 3 gives 4, while 3 + \"خمسة\" raises TypeError. Common mistake: Beginners think Python turns the number into text automatically when adding — in truth it refuses and asks for an explicit conversion such as str(3). In real life: the value read from input() is always text, so it needs int() before you calculate with it. Quick check: what is type(x) after the line shown on stage? a) int b) str c) TypeError. Answer: b — the last value bound to x is the text \"خمسة\", and the type follows the value.",
         duration: 13,
       },
     ],

@@ -121,31 +121,31 @@ export const dhcp: BilingualConcept = {
       {
         "id": "arrive",
         "title": "ضيف بلا عنوان",
-        "narration": "الهاتف أمامكم اقترب للتو من شبكة Wi-Fi جديدة — ولا يملك شيئًا: لا عنوان IP، ولا قناعًا، ولا يعرف مكان الخادم. كيف يسأل من لا عنوان له؟ انظروا إلى بطاقة الهوية الفارغة بجانبه.",
+        "narration": "الفكرة: الجهاز الذي ينضم إلى شبكة جديدة لا يملك شيئًا من إعداداتها، ولا يستطيع الكلام بالطريقة المعتادة لأن الكلام يحتاج عنوانًا: على المسرح هاتف قرب إشارة Wi-Fi، وبطاقة هوية بحواف متقطعة فيها ثلاثة أسطر: عنوان IP والقناع والخادم، وعلى كل سطر كلمة «فارغ». مثال بالأرقام: ثلاثة أسطر ولا قيمة في أيٍّ منها، أي 0 من 3 مملوءة — وفي نهاية الرحلة ستمتلئ الأسطر كلها. خطأ شائع: أن الهاتف يكمل بعنوانه القديم من الشبكة السابقة — لا؛ العنوان يخص الشبكة التي منحته، ولذلك يبدأ الجهاز في كل شبكة جديدة بطلب جديد. في الواقع: هذه الحال تتكرر كل مرة تنضمون فيها إلى شبكة، والذي يملأ الأسطر الثلاثة هو خادم DHCP.",
         "duration": 10
       },
       {
         "id": "discover",
         "title": "Discover: نداء في البهو",
-        "narration": "الرسالة الأولى تنطلق الآن مبثوثة إلى الجميع: اكتشاف (Discover) تجوب الشبكة كلها بحثًا عن خادم DHCP. لاحظوا خانة المصدر في رأسها — أصفار؛ فالجهاز لا يملك بعد شيئًا يُذكر.",
+        "narration": "الفكرة: الجهاز بلا عنوان، فيبثّ نداءه إلى الجميع بدل أن يخاطب خادمًا بعينه: على المسرح رسالة DISCOVER تنتشر من الهاتف نحو خادم DHCP، وتحتها ترويسة مكتوب فيها المصدر ⁦0.0.0.0⁩ والوجهة ⁦255.255.255.255⁩. مثال بالأرقام: المصدر ⁦0.0.0.0⁩ يعني «لا أملك عنوانًا بعد»، والوجهة ⁦255.255.255.255⁩ تعني «كل من على هذه الشبكة»، وهذه الرسالة الأولى من أربع رسائل في الصفقة. خطأ شائع: أن ⁦0.0.0.0⁩ عنوان جهاز حقيقي أو أن البث يصل إلى الإنترنت — لا؛ الصفر علامة مؤقتة معناها «بلا عنوان»، والبث لا يتجاوز الشبكة المحلية لأن الموجِّه لا يمرره. في الواقع: الرسالة تسافر داخل UDP من المنفذ ⁦68⁩ عند الجهاز إلى المنفذ ⁦67⁩ عند الخادم.",
         "duration": 11
       },
       {
         "id": "offer",
         "title": "Offer: عرض الغرفة",
-        "narration": "من عمق الشبكة يجيء الرد: عرض (Offer) يحمل باقة كاملة — العنوان 192.168.1.50، والقناع 255.255.255.0، والبوابة، وعنوانا خادمي DNS، ومدة إيجار 24 ساعة. تُعرض الباقة أمامكم الآن سطرًا سطرًا.",
+        "narration": "الفكرة: الخادم لا يعطي عنوانًا مجردًا بل باقة إعدادات كاملة يحتاجها الجهاز ليعمل فورًا: على المسرح بطاقة العرض OFFER تُكتب سطرًا سطرًا: العنوان ⁦192.168.1.50⁩، والقناع ⁦255.255.255.0⁩، والبوابة ⁦192.168.1.1⁩، وخادما DNS هما ⁦8.8.8.8⁩ و⁦1.1.1.1⁩، ومدة الإيجار 24 ساعة. مثال بالأرقام: القناع ⁦255.255.255.0⁩ يعني أن أول ثلاثة أرقام ⁦192.168.1⁩ تحدد الشبكة، والرقم الأخير يحدد الجهاز، فالعنوان ⁦.50⁩ هو الجهاز رقم 50 والبوابة ⁦.1⁩ جهاز آخر في الشبكة نفسها. خطأ شائع: أن العرض يعني أن العنوان صار لكم — لا؛ هو عرض فقط، ولا يصبح العنوان لكم حتى تقبلوه بطلب ويؤكد الخادم. في الواقع: في البيوت يكون خادم DHCP غالبًا داخل الموجِّه نفسه، وعنوان الموجِّه هو البوابة ⁦192.168.1.1⁩، و⁦8.8.8.8⁩ هو خادم DNS العام من Google.",
         "duration": 12
       },
       {
         "id": "request",
         "title": "Request ثم ACK",
-        "narration": "الهاتف يعلن قبوله: رسالة طلب (Request) تبث إلى الشبكة مؤكدة اختيار العرض المعروض. يرد الخادم بالإقرار (ACK) — التثبيت الأخضر يهبط على العنوان، والإيجار صار لكم رسميًا.",
+        "narration": "الفكرة: بعد العرض يعلن الجهاز قبوله، ثم يثبّت الخادم الحجز بإقرار: على المسرح خطّان بينهما زمن: REQUEST بنفسجي من الهاتف إلى الخادم، ثم ACK أخضر يغادر الخادم لحظة وصول الطلب، وينتهي المشهد بختم أخضر مكتوب عليه «الإيجار رسمي» بجانب ⁦192.168.1.50⁩. مثال بالأرقام: رسائل الصفقة الأربع بالترتيب: DISCOVER ثم OFFER ثم REQUEST ثم ACK، وهذه الخطوة هي الرسالتان 3 و4، والأخيرة هي التي تجعل ⁦192.168.1.50⁩ لكم فعلًا. خطأ شائع: أن الجهاز يستعمل العنوان فور رؤية العرض — لا؛ لا يستعمله إلا بعد وصول ACK، وإلا قد يعرض خادم آخر عنوانًا مختلفًا فيقع تضارب. في الواقع: الطلب يُبث إلى الجميع حتى تعلم الخوادم الأخرى التي قدّمت عروضًا أن عرضها لم يُقبل فتعيد عناوينها إلى مجموعتها.",
         "duration": 12
       },
       {
         "id": "renew",
         "title": "الإيجار والتجديد",
-        "narration": "عدّادة تظهر الآن فوق العنوان: 24 ساعة تنقص ببطء. عند منتصف المدة يبادر الجهاز بطلب التجديد بهدوء؛ ولو غادرتم الشبكة قبلها، عاد العنوان إلى المجموعة ليُعرض على ضيف آخر.",
+        "narration": "الفكرة: العنوان مؤجَّر لا مملوك، والجهاز يجدد الإيجار بنفسه قبل أن ينتهي: على المسرح شريط يمتد من 0 إلى 24 ساعة وهو ينقص ببطء حتى علامة T1 عند المنتصف، وعندها يظهر طلب تجديد هادئ إلى الخادم، وبجانبه مجموعة العناوين التي يعود إليها العنوان لو غادرتم مبكرًا. مثال بالأرقام: الإيجار 24 ساعة، فعلامة T1 عند الساعة 12 — أي بعد 12 ساعة يُطلب التجديد، وتبقى 12 ساعة أخرى قبل أن ينتهي الإيجار لو لم يردّ الخادم. خطأ شائع: أن الجهاز ينتظر حتى ينتهي الإيجار ثم يطلب عنوانًا جديدًا فينقطع الاتصال لحظة — لا؛ يجدد في منتصف المدة ويبقى متصلًا. في الواقع: إن لم يردّ الخادم عند T1 يعيد الجهاز المحاولة ببث عند T2، وهو 87.5% من المدة، أي عند الساعة 21 من 24. سؤال سريع: إيجار مدته 24 ساعة، متى يبدأ الجهاز عادةً بطلب التجديد؟ أ) عند الساعة 12 ب) عند الساعة 24 ج) بعد انتهاء الإيجار. الجواب: أ — علامة T1 في منتصف المدة، أي بعد 12 ساعة من بدء الإيجار.",
         "duration": 12
       }
     ],
@@ -153,31 +153,31 @@ export const dhcp: BilingualConcept = {
       {
         "id": "arrive",
         "title": "A guest with no address",
-        "narration": "The phone before you has just approached a new Wi-Fi network — and owns nothing: no IP address, no mask, no idea where the server is. How can the address-less even ask? Look at the empty identity card beside it.",
+        "narration": "The idea: a device joining a new network owns none of its settings, and it cannot speak the usual way because speaking needs an address: on stage a phone near a Wi-Fi signal, and an identity card with dashed edges holding three lines: IP address, mask and server, each marked empty. Worked example: three lines and no value in any of them, so 0 of 3 are filled — by the end of the journey all of them will be. Common mistake: that the phone carries on with its old address from the previous network — no; an address belongs to the network that granted it, so on every new network the device starts with a fresh request. In real life: this happens each time you join a network, and what fills the three lines is a DHCP server.",
         "duration": 10
       },
       {
         "id": "discover",
         "title": "Discover: a call across the lobby",
-        "narration": "The first message now launches, broadcast to everyone: a Discover sweeping the whole network in search of a DHCP server. Notice the source field in its header — all zeros; the device has nothing to declare yet.",
+        "narration": "The idea: the device has no address, so it broadcasts its call to everyone instead of addressing one particular server: on stage a DISCOVER message spreads from the phone toward the DHCP server, and beneath it a header reading source 0.0.0.0 and destination 255.255.255.255. Worked example: source 0.0.0.0 means \"I have no address yet\", destination 255.255.255.255 means \"everyone on this network\", and this is the first of the four messages in the deal. Common mistake: that 0.0.0.0 is a real device address or that the broadcast reaches the internet — no; the zero is a temporary marker meaning \"no address\", and the broadcast does not leave the local network because the router does not pass it on. In real life: the message travels inside UDP from port 68 at the device to port 67 at the server.",
         "duration": 11
       },
       {
         "id": "offer",
         "title": "Offer: the room proposal",
-        "narration": "From deep in the network the reply arrives: an Offer carrying a full bundle — address 192.168.1.50, mask 255.255.255.0, the gateway, two DNS server addresses, and a 24-hour lease. The bundle now unfolds before you line by line.",
+        "narration": "The idea: the server does not hand out a bare address but a full bundle of settings the device needs to work at once: on stage the OFFER card writes itself line by line: address 192.168.1.50, mask 255.255.255.0, gateway 192.168.1.1, two DNS servers 8.8.8.8 and 1.1.1.1, and a 24-hour lease. Worked example: the mask 255.255.255.0 means the first three numbers 192.168.1 name the network and the last number names the device, so .50 is device number 50 and the gateway .1 is another device on the same network. Common mistake: that the offer means the address is already yours — no; it is only an offer, and the address is not yours until you accept it with a request and the server confirms. In real life: at home the DHCP server is often inside the router itself, and the router's address is the gateway 192.168.1.1, while 8.8.8.8 is Google's public DNS server.",
         "duration": 12
       },
       {
         "id": "request",
         "title": "Request, then ACK",
-        "narration": "The phone announces acceptance: a Request broadcasts across the network confirming the offered choice. The server answers with the Acknowledgment — the green stamp lands on the address, and the lease is officially yours.",
+        "narration": "The idea: after the offer the device announces acceptance, and then the server pins the booking down with an acknowledgment: on stage two lines with time between them: a violet REQUEST from the phone to the server, then a green ACK that leaves the server the moment the request arrives, and the scene ends with a green stamp reading lease official beside 192.168.1.50. Worked example: the deal's four messages in order: DISCOVER, then OFFER, then REQUEST, then ACK; this step is messages 3 and 4, and the last one is what makes 192.168.1.50 truly yours. Common mistake: that the device uses the address the moment it sees the offer — no; it uses it only after the ACK arrives, otherwise another server might offer a different address and a clash would follow. In real life: the request is broadcast so that the other servers that made offers learn theirs was not accepted and return their addresses to their pools.",
         "duration": 12
       },
       {
         "id": "renew",
         "title": "The lease and its renewal",
-        "narration": "A counter now appears above the address: 24 hours draining slowly. At the halfway mark the device quietly initiates renewal; and if you left the network before then, the address would return to the pool for the next guest.",
+        "narration": "The idea: the address is rented, not owned, and the device renews the lease itself before it runs out: on stage a bar spanning 0 to 24 hours drains slowly to the T1 mark at the midpoint, where a quiet renewal request goes to the server, and beside it the address pool the address returns to if you leave early. Worked example: the lease is 24 hours, so the T1 mark sits at hour 12 — renewal is requested after 12 hours, with another 12 hours left before the lease ends if the server does not answer. Common mistake: that the device waits until the lease ends and then asks for a new address, cutting the connection for a moment — no; it renews at the midpoint and stays connected. In real life: if the server does not answer at T1, the device retries by broadcast at T2, which is 87.5% of the lease, that is hour 21 of 24. Quick check: for a 24-hour lease, when does the device normally start asking for renewal? a) at hour 12 b) at hour 24 c) after the lease expires. Answer: a — the T1 mark is the midpoint, 12 hours after the lease began.",
         "duration": 12
       }
     ]

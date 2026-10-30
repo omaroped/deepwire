@@ -53,8 +53,32 @@ sizes.forEach((s, i) => ok(`text ${i} is ${s} u ≥ 38 u (≥ 12.7 px at 390, �
 
 /* ---------- Law 3: the real MAC and its exact bits ---------- */
 ok("the real MAC rides the phone stage", STEPS.includes('"3C:5A:B4:9F:1E:02"'));
-ok("the pair bits come from the shift math (never guesses)", STEPS.includes("((v >> (7 - i)) & 1) === 1"));
 ok("six pairs, 3C first and 02 last", STEPS.includes('["3C", "5A", "B4", "9F", "1E", "02"]'));
+/* ORDERS 07:35 (the unroll reopen): the steps file now authors the bit rows
+ * as a LITERAL table (the unrolled scene-overlap extractor expands
+ * PAIR_BITS[i].map over authored rows — the hex-compute form was an honest
+ * skip forever). The law does NOT trust the table: it COMPUTES the true
+ * bits with the shift math here and holds the authored rows to them
+ * exactly. The selftest below flips one bit and proves the check bites. */
+const SHIFT_PAIRS = [0x3c, 0x5a, 0xb4, 0x9f, 0x1e, 0x02];
+const SHIFT_BITS = SHIFT_PAIRS.map((v) => Array.from({ length: 8 }, (_, i) => (v >> (7 - i)) & 1));
+const bitsMatchLaw = (rows) =>
+  Array.isArray(rows) && rows.length === 6 && rows.every((r) => r.length === 8 && r.every((b) => b === 0 || b === 1))
+  && rows.flat().every((b, i) => b === SHIFT_BITS.flat()[i]);
+const tableMatch = STEPS.match(/const PAIR_BITS = \[([\s\S]*?)\];/);
+ok("the pair bits are an authored literal table (PAIR_BITS = [ ... ])", tableMatch != null);
+if (tableMatch) {
+  const rows = [...tableMatch[1].matchAll(/\[([0-9,\s]+)\]/g)].map((m) => m[1].split(",").map((x) => Number(x.trim())).filter((b) => !Number.isNaN(b)));
+  ok("the table parses to six rows of eight 0/1 bits", rows.length === 6 && rows.every((r) => r.length === 8));
+  ok(bitsMatchLaw(rows)
+    ? "every authored bit equals the shift math (48/48 — 0x3c 0x5a 0xb4 0x9f 0x1e 0x02, never guesses)"
+    : "an authored bit DIVERGES from the shift math (never guesses)", bitsMatchLaw(rows));
+  if (rows.length === 6 && rows.every((r) => r.length === 8)) {
+    const flipped = rows.map((r) => [...r]);
+    flipped[0][0] = flipped[0][0] === 0 ? 1 : 0;
+    ok("selftest: the same law flips red on a one-bit mutation (0x3c bit 0 → 1)", !bitsMatchLaw(flipped));
+  }
+}
 
 /* ---------- Law 4: the three network stops, real IPs ---------- */
 for (const ip of ["192.168.1.20", "10.0.0.5", "172.16.8.14"]) {

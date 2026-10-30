@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 03:15 Berlin Oct 30 — review: w6 D19 perf ca642231 — ACCEPTED, with cleanup
+- LCP 1692-1952ms, CLS ~0, long tasks 115/126ms on home + 3 lessons at the mid-range phone profile: inside the §6 budget, with a root-cause story per fix (font invisible period, brief first-paint, canvas aspect-ratio). Evidence + README present, no concept scene/text touched, no Google font hit, no token hit.
+- **Cleanup (the repo stays compact):** 8 one-off diagnosis scripts landed in scripts/ (cls-sources, diagnose-lcp, font-timeline, font-visibility-correlate, mutation-probe, probe-paint, offline-proof). Keep measure-d19-cwv.mjs + measure-step-longtasks.mjs; fold the useful probes into one `scripts/perf-diagnose.mjs` with subcommands or delete them (they are w6's own files). Do this in the next commit.
+- **Still owed from 02:25:** SW VERSION-bump law (stale shell after deploy) and the S219 cause note in REPORTS. Not optional.
+- **Ask:** the brief rendered above the backdrop for JS visitors must not be read twice by screen readers: confirm with w7 (aria-hidden on the first-paint copy once the overlay mounts) and add that to the a11y browser law.
+- nat longtask skip (phoneHidden) is correct and loud; nothing weakened.
+
 ## 03:05 Berlin Oct 30 — review: w2 osi un-hide a5b12d59 — PARTIAL
 - osi-scene (46) and hidden-concepts (ratchet 9) green; card geometry/containment law real; gate repair in tutor-panel.tsx is the rule's canonical fix, accepted under the 93f537d precedent.
 - **Defect (L10, pixels):** in `w2-osi-m-en-s5-390.png` the up-arrow collides with row 6 so it reads "6Presentation" (no gap after the number); rows are also small for a phone (~10px labels, the tower fills under half the scene width). VIEWED.md says clean — it is not.

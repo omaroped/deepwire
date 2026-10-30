@@ -119,31 +119,31 @@ export const nat: BilingualConcept = {
       {
         "id": "one",
         "title": "عنوان عام واحد فقط",
-        "narration": "ثلاثة أجهزة في البيت تطلب الإنترنت في اللحظة نفسها — الحاسوب المحمول والهاتف وجهاز الألعاب — لكن مزود الخدمة منح البوابة عنوانًا عامًا واحدًا فقط: 203.0.113.7. كل ما يعبر إلى العالم الخارجي سيحمل هذه الهوية وحدها، فيلزم حيلة ذكية تفرِّق بين الثلاثة.",
+        "narration": "الفكرة: عنوان IPv4 عام مورد محدود، فيمنح المزود البيت عنوانًا واحدًا فقط تتشاركه كل الأجهزة: على المسرح ثلاثة أجهزة تطلب الإنترنت في اللحظة نفسها — الحاسوب المحمول والهاتف وجهاز الألعاب — والبوابة لا تملك إلا العنوان العام ⁦203.0.113.7⁩. مثال بالأرقام: 3 أجهزة وعنوان عام واحد، أي 3 ÷ 1؛ أما العناوين الممكنة في IPv4 كله فهي 2 أس 32 أي ⁦4294967296⁩، وهذا لا يكفي لأن يملك كل جهاز في الأرض عنوانًا عامًا. خطأ شائع: أن لكل جهاز في البيت عنوانًا عامًا خاصًا به — لا؛ المزود يمنح البوابة عنوانًا واحدًا، وكل ما يخرج يحمل هويته وحدها. في الواقع: حين تفتحون موقعًا يعرض «عنواني على الإنترنت» تروا عنوان البوابة، لا عنوان جهازكم.",
         "duration": 10
       },
       {
         "id": "inside",
         "title": "الداخل كله خاص",
-        "narration": "خلف الجدران تأخذ الأجهزة عناوين خاصة من مدى 192.168.0.0/16 لا يُوجَّه عبر الإنترنت. وكل حزمة صادرة تحمل هوية كاملة: ip ومنفذ src — الحاسوب المحمول 192.168.1.10 بمنفذ 51034، والهاتف 192.168.1.20 بمنفذ 52880، وجهاز الألعاب 192.168.1.30 بمنفذ 49152. العالم الخارجي لن يرى شيئًا من هذا كله.",
+        "narration": "الفكرة: خلف البوابة تأخذ الأجهزة عناوين خاصة، وكل حزمة صادرة تحمل عنوان ومنفذ مصدر: على المسرح الحاسوب المحمول ⁦192.168.1.10⁩ بمنفذ ⁦51034⁩، والهاتف ⁦192.168.1.20⁩ بمنفذ ⁦52880⁩، وجهاز الألعاب ⁦192.168.1.30⁩ بمنفذ ⁦49152⁩. مثال بالأرقام: المدى الخاص ⁦192.168.0.0/16⁩ يتسع 65536 عنوانًا (2 أس 16)، ومنافذ الأجهزة الثلاثة مختلفة، كلها من ⁦49152⁩ فما فوق. خطأ شائع: أن العنوان الخاص فريد في العالم — لا؛ ملايين البيوت تستخدم ⁦192.168.1.10⁩ نفسه، ولا يتعارض لأن أحدًا خارج البيت لا يراه. في الواقع: العناوين الخاصة ثلاثة نطاقات المحجوزة للشبكات الخاصة: ⁦10.0.0.0/8⁩ و⁦172.16.0.0/12⁩ و⁦192.168.0.0/16⁩.",
         "duration": 11
       },
       {
         "id": "translate",
         "title": "لحظة الترجمة",
-        "narration": "حزمة الحاسوب المحمول تبلغ البوابة فيُعاد كتابة الرأس حقلًا حقلًا: src يتغير من 192.168.1.10:51034 إلى 203.0.113.7:40001، وdst يبقى عنوان الخادم كما هو. وفي اللحظة نفسها يكتب جدول الترجمة سطره الأول: 40001 → 192.168.1.10:51034، ثم تضيف حزمة الهاتف السطر الثاني بمنفذ 40002، وحزمة جهاز الألعاب الثالث بمنفذ 40003 — ثلاثة أجهزة خلف عنوان واحد، والمنافذ هي التي تفرّق بينها: هذا هو PAT.",
+        "narration": "الفكرة: عند البوابة يُعاد كتابة المصدر ويُقيَّد في جدول الترجمة سطر يتذكره، وبهذا تتشارك ثلاثة أجهزة عنوانًا واحدًا وتفرّق بينها المنافذ، وهذا هو PAT: على المسرح يتغير مصدر حزمة الحاسوب المحمول فقط، ويُكتب سطر جديد في الجدول مع كل حزمة. مثال بالأرقام: المصدر ⁦192.168.1.10:51034⁩ يصير ⁦203.0.113.7:40001⁩ والوجهة ⁦93.184.216.34:443⁩ لا تتغير، وتتبعها السطور ⁦40002⁩ للهاتف و⁦40003⁩ لجهاز الألعاب: 3 حزم و3 سطور. خطأ شائع: أن البوابة تغيّر عنوان الوجهة — لا؛ في الاتجاه الصادر تغيّر المصدر وحده. في الواقع: على لينكس يعرض الأمر ⁦conntrack -L⁩ جدولًا شبيهًا، ولكل عنوان عام عشرات الآلاف من المنافذ يمكن توزيعها على الأجهزة.",
         "duration": 12
       },
       {
         "id": "return",
         "title": "الرد يجد صاحبه",
-        "narration": "الرد عاد من الخادم حاملًا dst = 203.0.113.7:40002 — فأي جهاز من الثلاثة يخص؟ العنوان وحده لا يجيب، فالثلاثة يتشاركونه. يفتح الموجِّه جدوله ويطبق المقابلة العكسية: السطر الثاني يقول 40002 → 192.168.1.20:52880، فيُعاد كتابة dst إلى هوية الهاتف الخاصة وتعبر الحزمة إلى الداخل صاحبةً مكانها. المنفذ هو الفيصل.",
+        "narration": "الفكرة: العنوان وحده لا يكفي لتوزيع الرد لأن الأجهزة الثلاثة تتشاركه، فيقرأ الموجِّه الجدول في الاتجاه المعاكس ويعيد كتابة الوجهة: على المسرح ردود تعود إلى ⁦203.0.113.7⁩ ويبحث كل رد عن سطره، وسطر مضيء يقود إلى صاحبه. مثال بالأرقام: رد وجهته ⁦203.0.113.7:40002⁩ يقابل السطر الثاني ⁦40002 → 192.168.1.20:52880⁩، فتصير وجهته ⁦192.168.1.20:52880⁩ ويدخل إلى الهاتف؛ وهكذا 3 ردود في 3 سطور بلا خطأ. خطأ شائع: أن العنوان العام يكفي لمعرفة صاحب الرد — لا؛ ثلاثة أجهزة تشترك فيه، والمنفذ هو الفيصل. في الواقع: يمسح الموجِّه السطر بعد مدة خمول، فلا يبقى الجدول ممتلئًا بمحادثات قديمة.",
         "duration": 12
       },
       {
         "id": "walls",
         "title": "بوابة لا تُفتح من الخارج",
-        "narration": "حزمة غريبة تصل من الإنترنت سائلةً عن منفذ 40007 — لا سطر لها في جدول الترجمة، فلا مقابلة عكسية تسمّي صاحبها، وترتد عند البوابة. هذه طبيعة NAT المزدوجة: ما لم تبدأ محادثته من الداخل لا يعبر — حماية تلقائية من جهة، وحاجز يعني أن استضافة خدمة في منزلكم تحتاج قاعدة تمرير ثابت Port Forwarding تكتبونها بأيديكم.",
+        "narration": "الفكرة: الحزمة التي لم تبدأ محادثتها من الداخل لا سطر لها في الجدول، فلا يعرف الموجِّه لمن يسلّمها وترتد عند البوابة: على المسرح حزمة غريبة غير مطلوبة تطرق المنفذ ⁦51400⁩، ولا مقابلة له في الجدول، فترتد. مثال بالأرقام: الجدول فيه 3 سطور فقط هي ⁦40001⁩ و⁦40002⁩ و⁦40003⁩، والمنفذ ⁦51400⁩ لا يطابق أيًّا منها. خطأ شائع: أن NAT جدار ناري كامل — لا؛ منع غير المطلوب أثر جانبي لطريقة عمله، وليس ضمانًا للأمان. في الواقع: من يستضيف خدمة في بيته يضيف قاعدة تمرير منفذ ⁦Port Forwarding⁩ يدويًا، أو يطلبها جهازه تلقائيًا عبر ⁦UPnP⁩. سؤال سريع: ردٌّ وجهته ⁦203.0.113.7:40003⁩ — كيف يعرف الموجِّه صاحبه؟ أ) من العنوان العام وحده ب) من المنفذ ⁦40003⁩ عبر سطر الجدول ج) من عنوان الخادم. الجواب: ب — السطر الثالث يقول ⁦40003 → 192.168.1.30:49152⁩ فيدخل إلى جهاز الألعاب.",
         "duration": 12
       }
     ],
@@ -151,31 +151,31 @@ export const nat: BilingualConcept = {
       {
         "id": "one",
         "title": "Only one public address",
-        "narration": "Three devices at home ask for the internet at the same instant — the laptop, the phone, the game console — yet the ISP granted the gateway a single public address: 203.0.113.7. Everything crossing to the outside will carry that one identity, so a clever trick is needed to tell the three apart.",
+        "narration": "The idea: a public IPv4 address is a scarce resource, so the ISP gives a home a single address that all its devices share: on stage three devices ask for the internet in the same instant — the laptop, the phone and the game console — while the gateway holds only the public address ⁦203.0.113.7⁩. Worked example: 3 devices and one public address, that is 3 ÷ 1; all of IPv4 has 2 to the power 32, that is ⁦4294967296⁩ addresses, which is not enough for every device on Earth to have a public one. Common mistake: that every device in the home has its own public address — no; the ISP gives the gateway one address and everything leaving carries that identity alone. In real life: open a site that shows \"my address on the internet\" and you see the gateway's address, not your device's.",
         "duration": 10
       },
       {
         "id": "inside",
         "title": "Inside, everything is private",
-        "narration": "Behind the walls the devices take private addresses from the 192.168.0.0/16 block, never routed across the internet. Every outbound packet carries a full identity: an ip plus a src port — the laptop 192.168.1.10 on port 51034, the phone 192.168.1.20 on port 52880, the console 192.168.1.30 on port 49152. The outside world sees none of this.",
+        "narration": "The idea: behind the gateway the devices take private addresses, and every outbound packet carries a source address and port: on stage the laptop ⁦192.168.1.10⁩ on port ⁦51034⁩, the phone ⁦192.168.1.20⁩ on port ⁦52880⁩ and the console ⁦192.168.1.30⁩ on port ⁦49152⁩. Worked example: the private block ⁦192.168.0.0/16⁩ holds 65536 addresses (2 to the power 16), and the three devices use three different ports, all ⁦49152⁩ or above. Common mistake: that a private address is unique worldwide — no; millions of homes use the very same ⁦192.168.1.10⁩, and it never clashes because nobody outside the home sees it. In real life: the private ranges are three blocks reserved for private networks: ⁦10.0.0.0/8⁩, ⁦172.16.0.0/12⁩ and ⁦192.168.0.0/16⁩.",
         "duration": 11
       },
       {
         "id": "translate",
         "title": "The moment of translation",
-        "narration": "The laptop's packet reaches the gateway and the header is rewritten field by field: src changes from 192.168.1.10:51034 to 203.0.113.7:40001, while dst keeps the server's address untouched. In the same instant the translation table writes its first row: 40001 → 192.168.1.10:51034; the phone's packet adds row two on port 40002 and the console's row three on port 40003 — three devices behind one address, told apart by ports: that is PAT.",
+        "narration": "The idea: at the gateway the source is rewritten and a row is recorded in the translation table so it can be remembered, so three devices share one address and ports tell them apart — that is PAT: on stage the laptop's packet has only its source changed, and a new table row is written with each packet. Worked example: the source ⁦192.168.1.10:51034⁩ becomes ⁦203.0.113.7:40001⁩ while the destination ⁦93.184.216.34:443⁩ does not change, followed by the rows ⁦40002⁩ for the phone and ⁦40003⁩ for the console: 3 packets and 3 rows. Common mistake: that the gateway changes the destination address — no; on the outbound leg it changes the source alone. In real life: on Linux the command ⁦conntrack -L⁩ lists a similar table, and each public address has tens of thousands of ports that can be shared out among devices.",
         "duration": 12
       },
       {
         "id": "return",
         "title": "The reply finds its owner",
-        "narration": "The reply returns from the server carrying dst = 203.0.113.7:40002 — which of the three owns it? The address alone cannot say, for all three share it. The router opens its table and applies the inverse lookup: row two reads 40002 → 192.168.1.20:52880 — dst is rewritten to the phone's private identity and the packet crosses inside to its rightful owner. The port is the disambiguator.",
+        "narration": "The idea: the address alone cannot route the reply because all three devices share it, so the router reads the table in reverse and rewrites the destination: on stage replies come back to ⁦203.0.113.7⁩ and each looks for its row, with a lit row leading to its owner. Worked example: a reply addressed to ⁦203.0.113.7:40002⁩ matches row two, ⁦40002 → 192.168.1.20:52880⁩, so its destination becomes ⁦192.168.1.20:52880⁩ and it enters to the phone; in all, 3 replies through 3 rows with no error. Common mistake: that the public address is enough to know the reply's owner — no; three devices share it, and the port is the disambiguator. In real life: the router deletes a row after a period of inactivity, so the table does not fill with stale conversations.",
         "duration": 12
       },
       {
         "id": "walls",
         "title": "A gate that won't open from outside",
-        "narration": "A strange packet arrives from the internet asking for port 40007 — it has no row in the translation table, no inverse lookup to name an owner, so it bounces off the gateway. That is NAT's double nature: nothing crosses unless its conversation began inside — automatic protection on one hand, and a barrier meaning a home-hosted service needs a Port Forwarding rule you write by hand.",
+        "narration": "The idea: a packet whose conversation did not begin inside has no row in the table, so the router does not know who to hand it to and it bounces off the gateway: on stage an unsolicited stranger packet knocks on port ⁦51400⁩, which has no counterpart in the table, so it bounces. Worked example: the table holds only 3 rows, ⁦40001⁩, ⁦40002⁩ and ⁦40003⁩, and port ⁦51400⁩ matches none of them. Common mistake: that NAT is a full firewall — no; blocking the unrequested is a side effect of how it works, not a security guarantee. In real life: anyone hosting a service at home adds a ⁦Port Forwarding⁩ rule by hand, or has their device request one automatically through ⁦UPnP⁩. Quick check: a reply addressed to ⁦203.0.113.7:40003⁩ — how does the router know its owner? a) from the public address alone b) from port ⁦40003⁩ through the table row c) from the server's address. Answer: b — row three reads ⁦40003 → 192.168.1.30:49152⁩, so it enters to the console.",
         "duration": 12
       }
     ]

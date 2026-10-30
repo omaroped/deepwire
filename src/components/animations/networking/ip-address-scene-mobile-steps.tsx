@@ -253,7 +253,9 @@ export function MStepTry({
         <Lbl x={480} y={126} size={38} fill="var(--ink-2)">
           {L.deviceAddress}
         </Lbl>
-        <text x={480} y={190} className="svg-lbl" fontSize={56} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={NET_TEXT} style={{ fontVariantNumeric: "tabular-nums" }}>
+        <text x={480} y={190} className="svg-lbl" fontSize={56} fontWeight={700}
+          textAnchor="middle" dominantBaseline="middle" fill={NET_TEXT}
+          style={{ fontVariantNumeric: "tabular-nums" }}>
           {join(octets)}
         </text>
         {/* the mask seam */}
@@ -264,7 +266,9 @@ export function MStepTry({
         <Lbl x={480} y={332} size={38} fill="var(--ink-2)">
           {L.networkAddress}
         </Lbl>
-        <text x={480} y={396} className="svg-lbl" fontSize={56} fontWeight={700} textAnchor="middle" dominantBaseline="middle" fill={HOST} style={{ fontVariantNumeric: "tabular-nums" }}>
+        <text x={480} y={396} className="svg-lbl" fontSize={56} fontWeight={700}
+          textAnchor="middle" dominantBaseline="middle" fill={HOST}
+          style={{ fontVariantNumeric: "tabular-nums" }}>
           {join(networkOctets)}
         </text>
         {/* colour key: network vs host */}

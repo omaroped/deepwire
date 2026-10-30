@@ -194,7 +194,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "IP Address",
     "tagline": "هوية جهازك على الشبكة",
     "taglineEn": "Your device's identity on the network",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "dns",

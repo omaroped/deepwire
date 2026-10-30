@@ -68,6 +68,20 @@ ok("the bit taps are ≥ 44 px HTML targets", STEPS.includes("min-h-[44px]"));
 ok("the bit grid pins dir=ltr (bit order matches 00001010 in both langs)", STEPS.includes('dir="ltr"'));
 ok("the sandbox readouts render the live octets", STEPS.includes("join(octets)"));
 
+/* ---------- Law 9: the un-hide (ORDERS 00:30, g1 dhcp Law-9 pattern) ---------- */
+{
+  const META = readFileSync(new URL("../../courses/networking/concepts/ip-address/meta.yaml", import.meta.url), "utf8");
+  const MANIFEST = readFileSync(new URL("../../src/generated/manifest.ts", import.meta.url), "utf8");
+  ok("ip-address meta.yaml sets phoneHidden: false", /^phoneHidden:\s*false$/m.test(META));
+  ok("ip-address is not phoneHidden in the generated manifest", /"id":\s*"ip-address"[\s\S]*?"phoneHidden":\s*false/.test(MANIFEST));
+  /* baseline 423 (w3, 5a6e428b) + 13 accepted a11y lines (w7 233718ce:
+ * role/tabIndex/onKeyDown on the desktop bit cells + two contrast fills) —
+ * the phone composition is untouched. wc -l says 436; split("\n") counts the
+ * EOF part too → 437 */
+  ok("the scene file stays within its 436-line ratchet baseline (split-count 437)", SCENE.split("\n").length <= 437);
+  ok("no mobile-steps line exceeds 160 chars", STEPS.split("\n").every((l) => l.length <= 160));
+}
+
 /* ---------- L14 hygiene: no scratch scripts on dev ---------- */
 const scripts = readdirSync(new URL("../../scripts/", import.meta.url)).join(",");
 ok("no w3 scratch scripts on dev", !scripts.includes("tmp-w3"));

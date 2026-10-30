@@ -70,44 +70,44 @@ steps:
   ar:
     - id: define
       title: آلة تحمل اسمًا
-      narration: أمامكم آلة تحمل الاسم greet ومعاملها name بين قوسين. تعريف def لا ينفّذ شيئًا بعد — الجسم مخفي داخل الآلة بانتظار أول نداء. الجهاز الآن جاهز لا يعمل.
+      narration: "الفكرة: السطر ⁦def⁩ يعرّف دالة باسمها ومعاملها ويحفظها لوقت لاحق، لكنه لا ينفّذ جسمها. على المسرح السطر ⁦def greet(name):⁩ وآلة تحمل الاسم ⁦greet⁩ يرسم هيكلها نفسه، وتحتها عبارة «عُرِّفت ولم تُنفَّذ». مثال بالأرقام: للدالة معامل واحد هو ⁦name⁩، وعدد أسطر جسمها المنفَّذة بعد التعريف 0. خطأ شائع: يظن مبتدئٌ أن ⁦def⁩ تطبع أو تشغّل ما في الجسم فور كتابتها، والصحيح أنها تحفظ الدالة فقط ولا يعمل الجسم إلا عند النداء. في الواقع: وضع ⁦print⁩ داخل جسم الدالة لا يطبع شيئًا عند التعريف، وإنما عند أول نداء."
       duration: 10
     - id: call
       title: النداء وتمرير الوسيطة
-      narration: 'الآن النداء: greet("سارة") — الوسيطة "سارة" تتقدم فتحل محل المعامل name، والآلة تدور: كل سطر في الجسم ينفَّذ بهذه القيمة. تتغير الوسيطة تتغير النتيجة — الجسم واحد والمدخلات لا تنتهي.'
+      narration: "الفكرة: النداء ⁦greet(\"سارة\")⁩ يمرّر الوسيطة فتحل مكان المعامل داخل إطار جديد، ثم ينفَّذ الجسم بهذه القيمة. على المسرح السطر ⁦greet(\"سارة\")⁩ فتنزلق الشارة ⁦\"سارة\"⁩ إلى قمع الآلة، ويظهر في الإطار المحلي السطر ⁦name = \"سارة\"⁩. مثال بالأرقام: وسيطة واحدة تدخل معاملًا واحدًا، فتصير ⁦name⁩ تساوي ⁦\"سارة\"⁩ طوال هذا النداء، ولكل نداء إطار جديد. خطأ شائع: يظن مبتدئٌ أن النداء ⁦greet()⁩ بلا وسيطة يمر بسلام، والصحيح أنه يرفع ⁦TypeError: greet() missing 1 required positional argument: 'name'⁩. في الواقع: الدالة نفسها تخدم أي اسم تمرره لها، فالجسم واحد والمدخلات كثيرة."
       duration: 12
     - id: return
       title: الإرجاع ينهي التنفيذ
-      narration: "شريط النتيجة يخرج من فتحة الآلة: أمر return أطلق القيمة إلى الخارج وأطفأ الآلة في الحال. لاحظوا السطر الذي بعد return داخل الجسم: لم يُلمس أبدًا. ولو خلت الدالة من return لخرج None صامتًا."
+      narration: "الفكرة: ⁦return⁩ يُخرج القيمة إلى مكان النداء وينهي تنفيذ الدالة في الحال، فلا يعمل أي سطر بعده. على المسرح السطر ⁦return greeting⁩ يطلق شريط النتيجة ⁦\"أهلًا سارة\"⁩ من الآلة إلى موضع النداء، ويخفت السطر ⁦print(\"لن يعمل\")⁩ بعده مع عبارة «ما بعده لا يعمل». مثال بالأرقام: من السطرين الظاهرين على المسرح ينفَّذ سطر واحد فقط، ويبقى سطر 1 لم يُلمس. خطأ شائع: يظن مبتدئٌ أن ما بعد ⁦return⁩ يُنفَّذ أيضًا، والصحيح أن الدالة تنتهي عنده. في الواقع: الدالة التي لا تحوي ⁦return⁩ تُرجع ⁦None⁩، فطباعة نتيجتها تعطي ⁦None⁩."
       duration: 12
     - id: default-scope
       title: قيمة افتراضية ونطاق محلي
-      narration: "الآن معاملان: count و cups = 3 — النداء بوسيطة واحدة يكفي، والقيمة الافتراضية تسد الفراغ. وفي نافذة النطاق: الأسماء الداخلية تضيء داخل الآلة وحدها، وخارجها لا أثر لها — ما يولد في الدالة يموت بانتهائها."
+      narration: "الفكرة: القيمة الافتراضية تسد معاملًا غاب عنه النداء، والنطاق المحلي يعني أن أسماء الدالة تموت بانتهائها. على المسرح السطران ⁦def tea(count, cups = 3):⁩ و⁦tea(2)   # cups = 3⁩، فتنزل الشارة ⁦cups = 3⁩ في الفراغ داخل الإطار المحلي، ويظهر فيه ⁦total = 5⁩ ثم يخفت، بينما النطاق العام لا يرى ⁦count = 2⁩. مثال بالأرقام: وسيطة واحدة من معاملين، فتصير ⁦count⁩ تساوي ⁦2⁩ و⁦cups⁩ تساوي ⁦3⁩ و⁦total⁩ تساوي ⁦5⁩. خطأ شائع: يظن مبتدئٌ أن الاسم المولود داخل الدالة يبقى متاحًا بعدها، والصحيح أن استخدامه خارجها يعطي ⁦NameError: name 'total' is not defined⁩. في الواقع: القيمة الافتراضية تجعل النداء ⁦tea(2)⁩ يكفي وتسمح بنداء ⁦tea(2, 5)⁩ حين تريد غيرها."
       duration: 13
     - id: docstring
       title: سطر يوثق الآلة
-      narration: "أول سطر داخل الجسم مضيء بلون التوثيق: docstring يشرح وظيفة الدالة بأسلوب الإنسان. حين تستدعون help() يظهر هذا النص بعينه — التوثيق ليس تعليقًا مهمَلًا بل واجهة الدالة أمام العالم."
+      narration: "الفكرة: النص بين ثلاث علامات تنصيص في أول جسم الدالة يسمى docstring، ويظهر عند طلب المساعدة. على المسرح سطر التوثيق ⁦\"\"\"تحيّة قصيرة للضيف\"\"\"⁩ يضيء تحت ⁦def greet(name):⁩ وتحته ⁦msg = \"أهلًا\" + name⁩ و⁦return msg⁩، وعدسة ⁦help(greet)⁩ تكبّره في بطاقة. مثال بالأرقام: في الدالة سطر توثيق واحد، وناتج ⁦help(greet)⁩ يعرض ترويسة ⁦greet(name)⁩ ثم هذا السطر نفسه. خطأ شائع: يظن مبتدئٌ أن التعليق ⁦#⁩ يقوم مقام التوثيق، والصحيح أن ⁦help⁩ و⁦__doc__⁩ يقرآن النص الأول فقط، أما التعليق فلا يظهر فيهما. في الواقع: أداة ⁦help⁩ تعرض هذا النص حين تطلبه. سؤال سريع: ماذا تعرض ⁦greet.__doc__⁩ للدالة أعلاه؟ أ) ⁦None⁩ ب) ⁦تحيّة قصيرة للضيف⁩ ج) ⁦NameError⁩. الجواب: ب — النص في أول الجسم يُحفظ في ⁦__doc__⁩، ولو لم يوجد لكانت القيمة ⁦None⁩."
       duration: 11
   en:
     - id: define
       title: A machine with a name
-      narration: Before you stands a machine bearing the name greet with its parameter name in parentheses. The def definition executes nothing yet — the body hides inside the machine awaiting its first call. The device is ready, not running.
+      narration: "The idea: The def line defines a function by its name and parameter and saves it for later, but it does not run its body. On stage the line def greet(name): and a machine named greet draws its own frame, with the words \"defined, not executed\" beneath. Worked example: the function has 1 parameter, name, and the number of body lines executed after the definition is 0. Common mistake: Beginners think def prints or runs the body the moment it is written — in truth it only saves the function, and the body runs only at the call. In real life: a print placed inside a function body prints nothing at definition, only at the first call."
       duration: 10
     - id: call
       title: Calling and passing the argument
-      narration: "Now the call: greet(\"Sara\") — the argument \"Sara\" steps forward, takes the parameter name's place, and the machine spins: every line of the body runs with this value. Change the argument and the result changes — one body, endless inputs."
+      narration: "The idea: The call greet(\"سارة\") passes the argument, which takes the parameter's place inside a new frame, and then the body runs with that value. On stage the line greet(\"سارة\") sends the chip \"سارة\" sliding into the machine's funnel, and the local frame shows the line name = \"سارة\". Worked example: 1 argument enters 1 parameter, so name equals \"سارة\" for the whole of this call, and every call gets a fresh frame. Common mistake: Beginners think the call greet() with no argument passes quietly — in truth it raises TypeError: greet() missing 1 required positional argument: 'name'. In real life: the same function serves any name you pass it, so the body is one and the inputs are many."
       duration: 12
     - id: return
       title: Return ends execution
-      narration: "A result ribbon slides out of the machine's slot: the return command launched the value outward and shut the machine down on the spot. Notice the line after return inside the body: it was never touched. Had the function lacked return, None would have slipped out silently."
+      narration: "The idea: return hands the value out to the call site and ends the function at once, so no line after it runs. On stage the line return greeting releases the result ribbon \"أهلًا سارة\" from the machine to the call site, and the line print(\"لن يعمل\") after it fades with the words \"nothing after runs\". Worked example: of the 2 lines shown on stage only 1 executes, and 1 line stays untouched. Common mistake: Beginners think what comes after return also runs — in truth the function ends there. In real life: a function with no return gives back None, so printing its result gives None."
       duration: 12
     - id: default-scope
       title: A default and a local scope
-      narration: "Two parameters now: count and cups = 3 — a call with one argument suffices, and the default fills the gap. In the scope window, the internal names glow inside the machine alone, with no trace of them outside — what's born in the function dies with it."
+      narration: "The idea: A default value fills a parameter the call left out, and local scope means a function's names die when it ends. On stage the lines def tea(count, cups = 3): and tea(2)   # cups = 3 appear, the chip cups = 3 drops into the gap inside the local frame, and total = 5 appears there and fades, while the global scope never sees count = 2. Worked example: 1 argument out of 2 parameters, so count equals 2, cups equals 3 and total equals 5. Common mistake: Beginners think a name born inside a function stays available after it — in truth using it outside gives NameError: name 'total' is not defined. In real life: the default makes the call tea(2) enough and still allows tea(2, 5) when you want something else."
       duration: 13
     - id: docstring
       title: The line that documents
-      narration: "The first line inside the body glows in documentation color: a docstring explaining the function's job in human style. Call help() and this exact text appears — documentation isn't a neglected comment but the function's interface to the world."
+      narration: "The idea: The text between three quotation marks at the top of a function body is called a docstring, and it shows when help is requested. On stage the documentation line \"\"\"تحيّة قصيرة للضيف\"\"\" glows beneath def greet(name): with msg = \"أهلًا\" + name and return msg under it, and a help(greet) lens magnifies it into a card. Worked example: the function has 1 documentation line, and the output of help(greet) shows the header greet(name) and then that same line. Common mistake: Beginners think a # comment does the work of documentation — in truth help and __doc__ read only the first text, while a comment does not appear in them. In real life: the help tool displays this text when you ask for it. Quick check: what does greet.__doc__ show for the function above? a) None b) تحيّة قصيرة للضيف c) NameError. Answer: b — the text at the top of the body is stored in __doc__, and without it the value would be None."
       duration: 11
 loop:
   ar: النداء يمرر الوسيطة إلى الآلة فتدور وترمي النتيجة عبر return ثم تعود جاهزة لنداء جديد

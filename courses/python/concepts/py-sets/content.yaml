@@ -70,44 +70,44 @@ steps:
   ar:
     - id: unique
       title: التكرار يذوب
-      narration: "المجموعة أمامكم تستقبل العناصر 3 و 7 و 3 و 9 — لكن انظروا: النسخة الثانية من العدد 3 تذوب لحظة دخولها، فتستقر المجموعة على ثلاثة عناصر فريدة. هذا هو القانون الأول: لا مقعد لعنصر مرتين."
+      narration: "الفكرة: المجموعة تُعطي كل عنصر مقعدًا واحدًا فقط، فإذا جاء عنصر موجود أصلًا ذاب ولم يُضَف. على المسرح تدخل الأعداد ⁦3⁩ و⁦7⁩ و⁦3⁩ و⁦9⁩ إلى بوابة المجموعة، فتذوب النسخة الثانية من ⁦3⁩ عند البوابة. مثال بالأرقام: دخل 4 أعداد وبقي 3 عناصر فريدة، فيستقر السطر على ⁦my_set = {3, 7, 9}⁩، وطول المجموعة 3 لا 4. خطأ شائع: يظن مبتدئٌ أن المجموعة تحفظ عناصرها بترتيب الإدخال، والصحيح أنها بلا ترتيب مضمون؛ وعند طباعة هذه المجموعة بالذات في ⁦Python⁩ ظهرت ⁦{9, 3, 7}⁩ لا ⁦{3, 7, 9}⁩. في الواقع: حذف التكرار من قائمة أسماء أو أرقام يتم عادةً بتمريرها إلى ⁦set⁩ لأن المجموعة ترفض المكرر بطبيعتها."
       duration: 10
     - id: membership
       title: add() و discard()
-      narration: "على يمين الشاشة أمر add(5) يُدخل عنصرًا جديدًا فتلألأ خانته، ثم أمر discard(7) يخرجه بهدوء. جرّبوا discard لعنصر غائب: لا شيء ينفجر — الحذف الآمن لا يغضب من أحد."
+      narration: "الفكرة: ⁦add⁩ تُدخل عنصرًا جديدًا في مقعد فارغ، و⁦discard⁩ تُخرج عنصرًا وتُفرغ مقعده بهدوء. على المسرح تتوهج الخانة الفارغة ثم يستقر فيها ⁦5⁩، ثم يخبو مقعد ⁦7⁩. مثال بالأرقام: مع ⁦add(5)⁩ يرتفع طول المجموعة من 3 إلى 4، ومع ⁦discard(7)⁩ ينزل من 4 إلى 3، فيصير الفحص ⁦5 in my_set⁩ صحيحًا ⁦True⁩ والفحص ⁦7 in my_set⁩ خاطئًا ⁦False⁩. خطأ شائع: يظن مبتدئٌ أن ⁦discard⁩ لعنصر غير موجود تُسبب خطأً، والصحيح أنها تمرّ بصمت؛ أما ⁦remove⁩ فهي التي ترفع ⁦KeyError⁩ إذا غاب العنصر. في الواقع: يستعمل المبرمجون المجموعات لتتبّع ما زاروه من عناصر، فيُضيفون ما زاروه ويحذفون ما انتهوا منه دون الحاجة إلى فهرس."
       duration: 11
     - id: union
       title: الاتحاد بالعامل |
-      narration: "دائرتان تمثّلان مجموعتين تتقاربان الآن: العامل | يصبّ عناصر كلتيهما في دائرة واحدة كبيرة، والأسماء المتكررة تُدمج في موضع واحد. هذه هي عملية الاتحاد — جمعٌ بلا تكرار."
+      narration: "الفكرة: الاتحاد يجمع عناصر المجموعتين في مجموعة واحدة، والمكرر يُدمج في مقعد واحد. على المسرح تتقارب دائرتان ويصبّ العامل ⁦|⁩ عناصرهما في دائرة كبيرة. مثال بالأرقام: السطر ⁦s1 | s2 = {1, 2, 3, 4, 5}⁩ يجمع 3 عناصر من الأولى و3 من الثانية، لكن العنصر ⁦3⁩ مشترك فيظهر مرة واحدة، فالناتج 5 عناصر لا 6. خطأ شائع: يظن مبتدئٌ أن الاتحاد يجمع الأعداد كلها فيحصل على 6، والصحيح أن العنصر المشترك يُحسب مرة واحدة فقط. في الواقع: كلمة ⁦UNION⁩ في لغة ⁦SQL⁩ تعمل الفكرة نفسها: دمج نتيجتي استعلامين مع إسقاط الصفوف المتطابقة."
       duration: 11
     - id: intersection
       title: التقاطع بالعامل &
-      narration: "الدائرتان تتقاطعان الآن، ولا يتوهج إلا الجزء المشترك بينهما: العامل & يُبقي ما ينتمي للمجموعتين معًا ويترك ما سواه باهتًا. هذا هو التقاطع — منطق الكلمات المشتركة بين نصين."
+      narration: "الفكرة: التقاطع يُبقي ما ينتمي إلى المجموعتين معًا ويترك ما سواه. على المسرح لا يتوهج إلا الجزء المشترك بين الدائرتين، وتخفت بقية العناصر. مثال بالأرقام: السطر ⁦s1 & s2 = {3}⁩ يُبقي عنصرًا واحدًا هو ⁦3⁩ من أصل 5 عناصر في الاتحاد، ويُسقط ⁦1⁩ و⁦2⁩ و⁦4⁩ و⁦5⁩ لأن كلًا منها في مجموعة واحدة فقط. خطأ شائع: يظن مبتدئٌ أن ⁦&⁩ تعطي نتيجة ⁦|⁩ نفسها، والصحيح أن ⁦|⁩ تعطي 5 عناصر و⁦&⁩ تعطي عنصرًا واحدًا. في الواقع: كلمة ⁦INTERSECT⁩ في ⁦SQL⁩ هي الفكرة نفسها، وهي طريقة إيجاد الكلمات المشتركة بين نصين."
       duration: 11
     - id: speed
       title: "سرّ السرعة: جدول التجزئة"
-      narration: "سباق أمامكم: فحص العضوية in داخل مجموعة يقفز مباشرةً إلى موقع العنصر في جدول التجزئة، بينما تفحص القائمة عنصرًا تلو الآخر. راقبوا المؤقت — الفارق يتضخم كلما كبرت البيانات، ولهذا تُزال التكرارات دائمًا بالمجموعات."
+      narration: "الفكرة: فحص العضوية ⁦in⁩ في المجموعة يقفز مباشرة إلى موقع العنصر عبر جدول التجزئة، أما القائمة فتفحص عنصرًا بعد عنصر. على المسرح سباق بين مسارين لإيجاد العدد نفسه. مثال بالأرقام: السطر ⁦5 in my_set⁩ يقفز قفزة واحدة ويعيد ⁦True⁩، بينما ⁦5 in my_list⁩ على القائمة ⁦[12, 9, 3, 7, 5]⁩ تفحص 5 خانات متتالية حتى تصل إلى ⁦5⁩ في الخانة الخامسة. خطأ شائع: يظن مبتدئٌ أن النتيجة ⁦True⁩ نفسها تعني السرعة نفسها، والصحيح أن الجواب واحد لكن التكلفة تختلف، والفرق يكبر كلما كبرت القائمة. في الواقع: تُبنى مجموعات ⁦Python⁩ على جدول تجزئة، ولهذا تُستعمل عندما يكثر السؤال «هل هذا العنصر موجود؟». سؤال سريع: كم عنصرًا يفحصه ⁦5 in my_list⁩ قبل أن يجد ⁦5⁩ في ⁦[12, 9, 3, 7, 5]⁩؟ أ) 1 ب) 3 ج) 5. الجواب: ج — يفحص ⁦12⁩ ثم ⁦9⁩ ثم ⁦3⁩ ثم ⁦7⁩ ثم ⁦5⁩، أي 5 عناصر."
       duration: 12
   en:
     - id: unique
       title: Duplicates dissolve
-      narration: "The set before you receives the elements 3, 7, 3 and 9 — but watch: the second copy of 3 dissolves the moment it enters, and the set settles on three unique elements. That is the first law: no element gets a seat twice."
+      narration: "The idea: A set gives each element only one seat, so an element that is already present dissolves and is not added. On stage the numbers 3, 7, 3 and 9 walk to the set's gate, and the second 3 dissolves at the gate. Worked example: 4 numbers went in and 3 unique elements remain, so the line settles on my_set = {3, 7, 9} and the length of the set is 3, not 4. Common mistake: Beginners think a set keeps its elements in the order they went in — in truth it has no guaranteed order; when this very set was printed in Python it showed {9, 3, 7}, not {3, 7, 9}. In real life: removing duplicates from a list of names or numbers is usually done by passing it to set, because a set refuses repeats by its nature."
       duration: 10
     - id: membership
       title: add() and discard()
-      narration: "On the right of the screen, add(5) inserts a new element and its slot glows; then discard(7) removes it calmly. Try discard on a missing element: nothing explodes — safe deletion gets angry at no one."
+      narration: "The idea: add puts a new element into an empty seat, and discard takes an element out and empties its seat quietly. On stage the empty slot glows and 5 settles in it, then the seat of 7 fades. Worked example: with add(5) the length of the set rises from 3 to 4, and with discard(7) it drops from 4 to 3, so the check 5 in my_set is True and the check 7 in my_set is False. Common mistake: Beginners think discard on a missing element causes an error — in truth it passes silently; remove is the one that raises KeyError if the element is absent. In real life: programmers use sets to track which items they have visited, adding what they visit and dropping what they are done with, without needing an index."
       duration: 11
     - id: union
       title: Union with |
-      narration: "Two circles representing two sets now draw close: the | operator pours both sets' elements into one large circle, and repeated names merge into a single spot. This is union — gathering without duplication."
+      narration: "The idea: Union gathers the elements of both sets into one set, and a repeat merges into a single seat. On stage two circles draw close and the | operator pours their elements into one big circle. Worked example: the line s1 | s2 = {1, 2, 3, 4, 5} gathers 3 elements from the first and 3 from the second, but the element 3 is shared so it appears once, which makes the result 5 elements, not 6. Common mistake: Beginners think union adds all the numbers up and gets 6 — in truth a shared element is counted only once. In real life: the word UNION in SQL applies the same idea: merging the results of two queries while dropping identical rows."
       duration: 11
     - id: intersection
       title: Intersection with &
-      narration: "The two circles now overlap, and only the shared region glows: the & operator keeps what belongs to both sets and leaves the rest dimmed. This is intersection — the logic of words two texts share."
+      narration: "The idea: Intersection keeps what belongs to both sets and leaves the rest. On stage only the region shared by the two circles glows, and the other elements dim. Worked example: the line s1 & s2 = {3} keeps one element, 3, out of the 5 elements in the union, and drops 1, 2, 4 and 5 because each belongs to only one set. Common mistake: Beginners think & gives the same result as | — in truth | gives 5 elements and & gives one element. In real life: the word INTERSECT in SQL is the same idea, and it is a way of finding the words two texts share."
       duration: 11
     - id: speed
       title: "The speed secret: hash table"
-      narration: "A race is on screen: membership testing with in inside a set jumps straight to the element's slot in the hash table, while the list scans one element after another. Watch the timer — the gap widens as data grows, which is why deduplication always happens with sets."
+      narration: "The idea: The membership test in on a set jumps straight to the element's place through a hash table, while a list checks one element after another. On stage two lanes race to find the same number. Worked example: the line 5 in my_set makes a single jump and returns True, while 5 in my_list on the list [12, 9, 3, 7, 5] checks 5 cells in a row until it reaches 5 in the fifth cell. Common mistake: Beginners think the same True means the same speed — in truth the answer is the same but the cost differs, and the gap grows as the list grows. In real life: Python sets are built on a hash table, which is why they are used when the question \"is this item present?\" is asked over and over. Quick check: how many elements does 5 in my_list check before it finds 5 in [12, 9, 3, 7, 5]? a) 1 b) 3 c) 5. Answer: c — it checks 12, then 9, then 3, then 7, then 5, which is 5 elements."
       duration: 12
 loop:
   ar: عناصر تدخل مجموعة بـ add() وتخرج بـ discard()، ودائرتان تتقاطعان فيتوهّج جزؤهما المشترك

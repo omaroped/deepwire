@@ -33,6 +33,20 @@ export const ROBOTICS_A_QUIZZES: Record<string, QuizQuestion[]> = {
           "The robot's body color",
         ],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "زيادة عدد المحركات تقوّي الفعل لكنها لا تُعيد قياسًا إلى المستشعرات — تبقى الأوامر خطًا مفتوحًا لا حلقة.",
+        "سرعة الاتصال لا تقيس الأثر ولا تقارنه بالمطلوب، فلا يُغلق السهم العائد الدائرة أبدًا وتبقى الأوامر خطًا مفتوحًا.",
+        "لون هيكل الروبوت لا علاقة له بالقياس ولا بالتصحيح، فتبقى الأوامر خطًا مفتوحًا لا حلقة.",
+        ],
+        en: [
+        "",
+        "More motors strengthen the act, but nothing is measured and returned to the sensors — commands stay an open line, not a loop.",
+        "Connection speed neither measures the effect nor compares it with the target, so the returning arrow never closes the circle — commands stay an open line.",
+        "Body color plays no part in measuring or correcting, so the commands remain an open line, not a loop.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "السهم العائد يغلق الدائرة: يقيس الأثر فيقارن بالمطلوب فيصحّح — وبلا عودة تبقى الأوامر خطًا مفتوحًا لا حلقة.",
@@ -61,6 +75,20 @@ export const ROBOTICS_A_QUIZZES: Record<string, QuizQuestion[]> = {
           "A quantum loop",
         ],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "الحلقة المغلقة تتطلب قياسًا للنتيجة وتصحيحًا على ضوئه، والروبوت هنا لا يتحقق من شيء — أمانه من القفص لا من التصحيح.",
+        "لا احتمال ولا حظ في مسار مبرمج يُكرر كما هو؛ الناقص هو قياس النتيجة، وحلقة بلا قياس تُسمى مفتوحة.",
+        "«الحلقة الكمومية» اسم منمق لا يشرح شيئًا: التنفيذ بلا قياس حلقة مفتوحة، وأول عائق جديد يصدمه الروبوت بلا توقف.",
+        ],
+        en: [
+        "",
+        "A closed loop demands measuring the result and correcting on its basis; this robot checks nothing — its safety comes from the cage, not correction.",
+        "No chance or probability governs a programmed path repeated as-is; what's missing is measuring the outcome — a loop without measurement is open.",
+        "A \"quantum loop\" is a fancy label explaining nothing: executing without measuring is an open loop, and the first new obstacle is struck without pause.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "التنفيذ بلا قياس للنتيجة حلقة مفتوحة: أمانها بالقفص لا بالتصحيح، وأول عائق جديد يصدمه الروبوت بلا توقف.",
@@ -87,6 +115,20 @@ export const ROBOTICS_A_QUIZZES: Record<string, QuizQuestion[]> = {
           "It carries a hundred sensors",
           "It consumes a hundred watts",
           "It weighs a hundred kilograms",
+        ],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "عدد المستشعرات مواصفة عتاد، أما الهرتز فيعدّ دورات ارَ–فكّر–تحرّك المكتملة في الثانية.",
+        "استهلاك كهرباء بمئة واط شيء، وإيقاع الحلقة شيء آخر — التردد لا يتحدث عن الاستهلاك بل عن تكرار الدورة في الثانية.",
+        "الوزن بالكيلوغرامات لا علاقة له بإيقاع الحلقة؛ المئة هنا عدد دورات متتالية في الثانية لا كيلوغرامات.",
+        ],
+        en: [
+        "",
+        "Sensor count is a hardware spec, while hertz counts completed see–think–act cycles per second.",
+        "A hundred watts of consumption is one thing, the loop's rhythm is another — frequency is about cycle repetition per second, not consumption.",
+        "Weight in kilograms has nothing to do with the loop's rhythm; the hundred counts consecutive cycles per second, not kilograms.",
         ],
       },
       correctIndex: 0,

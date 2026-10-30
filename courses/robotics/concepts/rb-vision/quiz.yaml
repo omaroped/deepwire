@@ -4,30 +4,30 @@ questions:
     kind: mcq
     prompt: { ar: "ما الذي تراه الكاميرا فعلًا حين «تنظر» إلى كوب على الطاولة؟", en: "What does a camera actually «see» when it looks at a cup on the table?" }
     options:
-      - { ar: "كوبًا باسمه ولونه", en: "A cup with its name and color" }
+      - { ar: "كوبًا باسمه ولونه", en: "A cup with its name and color", why: { ar: "الكاميرا لا تعرف الأسماء؛ فهي تسجّل أرقام سطوع البكسلات فقط، والكوب اسمٌ نستخرجه لاحقًا من تحويل هذه الأرقام إلى معنى.", en: "The camera knows no names; it records only pixel-brightness numbers, and calling it a cup is meaning we add later on that journey from numbers." } }
       - { ar: "شبكة ضخمة من الأرقام، كل رقم هو سطوع نقطة صغيرة", en: "A huge grid of numbers, each the brightness of a tiny point" }
-      - { ar: "رسومًا متجهة جاهزة للأشياء", en: "Ready-made vector drawings of objects" }
-      - { ar: "المسافة إلى كل جسم مباشرة", en: "The distance to every object directly" }
+      - { ar: "رسومًا متجهة جاهزة للأشياء", en: "Ready-made vector drawings of objects", why: { ar: "لا توجد رسوم جاهزة؛ الصورة أصلًا شبكة أرقام خام من سطوع البكسلات، وأي شكل متجهٍ يجب أن يُحسب منها لا أن يُسلَّم.", en: "Nothing arrives ready-made; the image is at heart a raw grid of pixel-brightness numbers, and any vector shape must be computed from it, not handed over." } }
+      - { ar: "المسافة إلى كل جسم مباشرة", en: "The distance to every object directly", why: { ar: "سطوعٌ فقط هو ما تلتقطه الكاميرا — شبكة أرقام لكل بكسل — بلا قياسٍ مباشر للمسافة في هذه الأرقام الصامتة.", en: "Brightness is all the camera captures — a grid of numbers, one per tiny point — with no direct distance measurement in those silent numbers." } }
     correctIndex: 1
     explanation: { ar: "الكاميرا لا ترى كوبًا؛ ترى ملايين البكسلات الصامتة. الرؤية الحاسوبية هي رحلة تحويل هذه الأرقام إلى معنى، وإلا بقيت عينًا بلا عقل.", en: "The camera sees no cup; it sees millions of silent pixels. Computer vision is the journey of turning those numbers into meaning — otherwise it stays an eye without a mind." }
   - id: rb-vision-q2
     kind: mcq
     prompt: { ar: "أين تختبئ حدود الأشياء في الصورة؟", en: "Where do the borders of things hide in an image?" }
     options:
-      - { ar: "في أفتح بكسل", en: "In the brightest pixel" }
+      - { ar: "في أفتح بكسل", en: "In the brightest pixel", why: { ar: "البكسل الأفتح مجرد قيمة سطوع عالية لا تغيّر فيها؛ والحدود تختبئ عند التغيّر الحاد في السطوع لا عند ذروته.", en: "The brightest pixel is just a high brightness value with no change in it; borders hide where brightness changes sharply, not where it peaks." } }
       - { ar: "عند الحواف — حيث يتغير السطوع بحدة", en: "At the edges — where brightness changes sharply" }
-      - { ar: "في أركان الصورة الأربعة", en: "In the image's four corners" }
-      - { ar: "في أدكن منطقة", en: "In the darkest region" }
+      - { ar: "في أركان الصورة الأربعة", en: "In the image's four corners", why: { ar: "أركان الإطار مواضع ثابتة لا علاقة لها بتغيّر السطوع؛ أما الزوايا المميزة فتُستخرج من حواف الأشياء أينما كانت.", en: "The frame's corners are fixed positions with nothing to do with brightness change; the distinctive corners meant here are drawn out of objects' edges wherever they sit." } }
+      - { ar: "في أدكن منطقة", en: "In the darkest region", why: { ar: "المنطقة الأدكن مستوى سطوع منخفض متجانس؛ وغياب التغيّر الحاد فيها يعني غياب الحافة — ومعها غياب حدود الأشياء.", en: "Darkness, too, is only a uniform low brightness level; with no sharp change inside it, no edge appears — and objects' borders with it." } }
     correctIndex: 1
     explanation: { ar: "الحافة خط تغيّر حاد في السطوع — غالبًا حدود شيء ما. وبعدها تضيء الملامح: زوايا ونقاط مميزة تُتعرف عليها من زوايا رؤية مختلفة.", en: "An edge is a sharp change in brightness — usually the border of something. After it, features light up: corners and distinctive points recognizable from other viewing angles." }
   - id: rb-vision-q3
     kind: mcq
     prompt: { ar: "طلع صندوق التعرف بدرجة ثقة منخفضة — ماذا يفعل الروبوت؟", en: "The detection box arrived with a low confidence score — what does the robot do?" }
     options:
-      - { ar: "يمسك الشيء فورًا احتياطًا", en: "Grabs the object right away, just in case" }
+      - { ar: "يمسك الشيء فورًا احتياطًا", en: "Grabs the object right away, just in case", why: { ar: "الصندوق منخفض الثقة يقع تحت الدرجة التي يُسمح عندها بالإمساك، والقاعدة واضحة: تابع البحث — فالإمساك الفوري يتجاهل قرار درجة الثقة.", en: "A low-confidence box sits below the level where grabbing is allowed, and the rule is clear: keep searching — grabbing at once ignores the confidence-score decision." } }
       - { ar: "يتابع البحث — القرار يمرّ أو يُرفض بدرجة الثقة", en: "Keeps searching — the decision passes or rejects by the confidence score" }
-      - { ar: "يغلق الكاميرا", en: "Shuts the camera off" }
-      - { ar: "يضاعف حجم الصندوق", en: "Doubles the box's size" }
+      - { ar: "يغلق الكاميرا", en: "Shuts the camera off", why: { ar: "ثقة منخفضة لا تعني عطلًا في الكاميرا؛ إطفاؤها يُسقط العين كلها بدل تابع البحث والتحقق الذي تفرضه القاعدة الذهبية.", en: "Low confidence doesn't mean the camera is broken; switching it off drops the whole eye instead of the keep-searching-and-verifying the golden rule demands." } }
+      - { ar: "يضاعف حجم الصندوق", en: "Doubles the box's size", why: { ar: "تكبير الصندوق لا يرفع درجة الثقة؛ فالقرار يُبنى على قيمة الدرجة لا على أبعاد صندوق التعرف، ويبقى تابع البحث هو الفعل الصحيح.", en: "Enlarging the box doesn't raise the confidence score; the decision rests on the score's value, not the box's dimensions — so the search goes on as the right move." } }
     correctIndex: 1
     explanation: { ar: "فوق درجة الثقة: أمسك؛ تحتها: تابع البحث. ورؤية بلا قرار مجرد صورة جميلة — والقاعدة الذهبية: لا تثق بعينيك بلا تحقق فتُدمج الرؤية مع الليدار.", en: "Above the confidence score: grab; below it: keep searching. Vision without decision is a pretty picture — and the golden rule is never trusting the eyes without verification, fusing vision with LiDAR." }
   - id: rb-vision-q4

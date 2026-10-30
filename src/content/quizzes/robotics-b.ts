@@ -33,6 +33,20 @@ export const ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "The solver hides them on purpose to save compute",
         ],
       },
+      wrongWhy: {
+        ar: [
+          "",
+          "الزمن لا يمنح صلاحية: الوزن يُكتسب بمطابقة المسافات المتوقعة لما قاسه الروبوت، لا بمرور الوقت.",
+          "معلم واحد لا يكفي: يثقل الجسيم فقط حين تطابق مسافاته المتوقعة القياسات إلى المعلمات الأربع جميعًا.",
+          "الحلّال لا يخفي شيئًا لتوفير الحساب: إنه يخفف فقط الجسيمات التي خالفت القياس في مسافاتها المتوقعة.",
+        ],
+        en: [
+          "",
+          "Age plays no role: weight is earned by matching the predicted distances to what the robot measured, not by staying valid over time.",
+          "One landmark is not enough: a particle grows heavy only when its predicted ranges agree with all four measured distances.",
+          "Nothing is hidden to save compute: the solver only lightens particles whose predictions contradict the measurement.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "الوزن ثمنُ المطابقة: الجسيم الذي تنبأ بمسافات قريبة من 2.95 و5.26 و5.44 و3.55 أمتار إلى المعلمات الأربع يثقل، وما خالفها يخفت. لا صلاحية بالزمن، ولا وزن لقرب معلم واحد، ولا اقتصاد حساب في القرار.",
@@ -61,6 +75,20 @@ export const ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "It archives them for the next sensing round",
         ],
       },
+      wrongWhy: {
+        ar: [
+          "",
+          "إعادة الاشتقاق لا تعيد تأهيل الأوزان: الجسيم الخافت يُحذف ولا يُرفع وزنه لينافس في الدورة التالية.",
+          "عمل الخطف هو من يعيد الانتشار العشوائي، أما إعادة الاشتقاق فتحذف وتنسخ حول الأرجح فحسب.",
+          "لا أرشيف: الجسيم الخافت انتهى دوره ومعرفته كلها جاءت من الرصد، فلا يُستأنف شيء عند الرصد التالي.",
+        ],
+        en: [
+          "",
+          "Resampling never rehabilitates weights: faint particles are removed, not retrained to compete again next cycle.",
+          "Random re-spread is the kidnap's job; resampling only deletes and copies, crowding the cloud around the likeliest.",
+          "No archive exists: the faint particle has finished its role and all its knowledge came from sensing, so nothing resumes at the next sensing round.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "إعادة الاشتقاق تحذف الخافت وتكرّر الثقيل: يبقى العدد 200 لكن النسخ تتكدس حول الأرجح. الأوزان لا تُعاد تأهيلها، ولا إعادة انتشار عشوائي — ذلك عمل الخطف — ولا أرشيف: الخفيف انتهى دوره ومعرفته كلها جاءت من الرصد.",
@@ -87,6 +115,20 @@ export const ROBOTICS_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "Odometry corrects the drift and sensing moves the particles — each playing the other's role",
           "Both weight the particles the same way, so there is no real difference",
           "Sensing fully replaces odometry: landmark ranges make wheel counting unnecessary",
+        ],
+      },
+      wrongWhy: {
+        ar: [
+          "",
+          "العدّ لا يصحّح شيئًا — إنه يتنبأ بمواضع الجسيمات وينشرها فقط، أما الوزن فعمل الرصد وحده.",
+          "الرصد وحده يزن الجسيمات، والعدّ يتنبأ بمواضعها وينشرها فحسب — فالفرق بينهما جوهري.",
+          "لا يعوّض أحدهما الآخر: بلا حركة لا فرضيات جديدة تُختبر، فمسافات المعلمات لا تغني عن تحريك الجسيمات.",
+        ],
+        en: [
+          "",
+          "Odometry never corrects anything — it only predicts and spreads the particles; weighing is sensing's job alone.",
+          "Only sensing weighs the particles; odometry merely predicts and spreads them — the difference between the two is fundamental.",
+          "Neither replaces the other: without motion there are no new hypotheses to test, whatever the landmark ranges offer.",
         ],
       },
       correctIndex: 0,

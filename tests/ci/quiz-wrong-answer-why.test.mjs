@@ -1,0 +1,153 @@
+/**
+ * LAW — FINISH-LINE §3: "Every concept has a quiz whose wrong answers
+ * each explain why they are wrong."
+ *
+ * Owner: w8 (docs/team/claims/CODE-w8.md). RED FIRST: on dev tip 7813d948
+ * not a single mcq wrong answer in either quiz corpus carried a per-option
+ * why (docs/evidence/D/CODE/quiz-why-red.txt — full red record). Never
+ * weaken: the ratchet only grows; a ratcheted concept may never regress.
+ *
+ * What it enforces, across BOTH quiz corpora:
+ *   A. courses/<course>/concepts/<id>/quiz.yaml (course-package format):
+ *      every mcq WRONG option (index ≠ correctIndex) carries
+ *      why: { ar, en } — non-empty, ≤ 240 chars per side (the census
+ *      explanation cap), and not a copy of the option text. The CORRECT
+ *      option must NOT carry why (its teaching lives in the explanation).
+ *   B. src/content/quizzes/*.ts (production banks behind quizFor):
+ *      every mcq question carries wrongWhy: { ar, en }[] parallel to
+ *      options — every wrong index a non-empty string, the correct
+ *      index "".
+ *   C. RATCHET (grow-only, ORDERS 05:50 pattern): RATCHET lists concepts
+ *      fully compliant in BOTH corpora; the size pin may only grow.
+ *      Any ratcheted concept failing A or B fails the law.
+ *   D. Anti-half-work: any question with PARTIAL why coverage (some
+ *      wrong options explained, others not) fails — finish it or strip it.
+ *   E. The debt is printed every run: non-ratcheted concepts with
+ *      unexplained wrong answers are counted aloud, never hidden.
+ *
+ * First tranche (this law's birth): nat, rb-pid, rb-actuators, rb-frames,
+ * rb-ik, rb-fsm — 48 mcq questions, 144 wrong answers, both corpora
+ * (docs/evidence/D/CODE/quiz-why-green.txt). The remaining concepts are
+ * tracked debt the ratchet must absorb.
+ */
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { parse } from "yaml";
+import { ok, strictEq, failures } from "./assert.mjs";
+
+const HERE = import.meta.dirname;
+const ROOT = join(HERE, "..", "..");
+const COURSES = join(ROOT, "courses");
+const BANKS = join(ROOT, "src/content/quizzes/index.ts");
+
+/* ---------- C. the ratchet (grow only) ---------- */
+const RATCHET = ["nat", "rb-pid", "rb-actuators", "rb-frames", "rb-ik", "rb-fsm"];
+
+const cap = (s) => s.length <= 240;
+const clean = (s) => typeof s === "string" && s.trim().length > 0 && s.trim() !== "»«";
+
+/* ---------- A. the yaml corpus ---------- */
+let yamlMcq = 0, yamlWrong = 0, yamlExplained = 0;
+const yamlDebt = new Map(); // concept -> [questionId, unexplained count]
+if (existsSync(COURSES)) {
+  for (const course of readdirSync(COURSES)) {
+    const conceptsDir = join(COURSES, course, "concepts");
+    if (!existsSync(conceptsDir)) continue;
+    for (const concept of readdirSync(conceptsDir)) {
+      const p = join(conceptsDir, concept, "quiz.yaml");
+      if (!existsSync(p)) continue;
+      let doc;
+      try { doc = parse(readFileSync(p, "utf8")); } catch (e) {
+        ok(`${course}/${concept}: quiz.yaml parses`, false);
+        continue;
+      }
+      const isRatcheted = RATCHET.includes(concept);
+      for (const q of doc.questions ?? []) {
+        if (q.kind !== "mcq") continue;
+        yamlMcq++;
+        const opts = q.options ?? [];
+        const whys = opts.map((o) => (o && typeof o === "object" ? o.why : undefined));
+        const explainedIdx = whys.map((w, i) => (w ? i : -1)).filter((i) => i >= 0 && i !== q.correctIndex);
+        const wrongIdx = opts.map((_, i) => i).filter((i) => i !== q.correctIndex);
+        yamlWrong += wrongIdx.length;
+        // D. all-or-nothing per question (any why present → all wrong ones must be)
+        if (explainedIdx.length > 0 && explainedIdx.length !== wrongIdx.length) {
+          ok(`§D ${course}/${concept} ${q.id}: PARTIAL why coverage — finish every wrong option or strip them all`, false);
+        }
+        // E. correct option must not carry why (junk guard)
+        if (whys[q.correctIndex]) {
+          ok(`§A ${course}/${concept} ${q.id}: the CORRECT option must not carry why — its teaching lives in the explanation`, false);
+        }
+        for (const i of wrongIdx) {
+          const w = whys[i];
+          const good = w && clean(w.ar) && clean(w.en) && cap(w.ar) && cap(w.en)
+            && w.ar !== opts[i].ar && w.en !== opts[i].en;
+          if (good) yamlExplained++;
+          else {
+            if (isRatcheted) ok(`§A ${course}/${concept} ${q.id} option[${i}]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement)`, false);
+            else if (!yamlDebt.has(concept)) yamlDebt.set(concept, [q.id]);
+          }
+        }
+        if (isRatcheted) ok(`§A ${course}/${concept} ${q.id}: explanation still teaches (bilingual)`, clean(q.explanation?.ar) && clean(q.explanation?.en));
+      }
+    }
+  }
+}
+
+/* ---------- B. the production TS banks ---------- */
+const { ALL_QUIZ_BANKS } = await import(BANKS);
+let tsMcq = 0, tsWrong = 0, tsExplained = 0;
+const tsDebt = new Map();
+for (const [concept, bank] of Object.entries(ALL_QUIZ_BANKS)) {
+  const isRatcheted = RATCHET.includes(concept);
+  for (const q of bank ?? []) {
+    if (q.type !== "mcq") continue;
+    tsMcq++;
+    const opts = q.options?.en ?? [];
+    const ww = q.wrongWhy;
+    const wrongIdx = opts.map((_, i) => i).filter((i) => i !== q.correctIndex);
+    tsWrong += wrongIdx.length;
+    const explained = wrongIdx.filter((i) =>
+      (typeof ww?.ar?.[i] === "string" && ww.ar[i].trim().length > 0) &&
+      (typeof ww?.en?.[i] === "string" && ww.en[i].trim().length > 0));
+    if (explained.length > 0 && explained.length !== wrongIdx.length) {
+      ok(`§D content/quizzes ${concept} ${q.id}: PARTIAL wrongWhy coverage — finish every wrong option or strip them all`, false);
+    }
+    if ((typeof ww?.ar?.[q.correctIndex] === "string" && ww.ar[q.correctIndex].trim().length > 0) ||
+        (typeof ww?.en?.[q.correctIndex] === "string" && ww.en[q.correctIndex].trim().length > 0)) {
+      ok(`§B content/quizzes ${concept} ${q.id}: wrongWhy at correctIndex must stay "" — its teaching lives in the explanation`, false);
+    }
+    for (const i of wrongIdx) {
+      const ar = ww?.ar?.[i], en = ww?.en?.[i];
+      const good =
+        typeof ar === "string" && ar.trim().length > 0 && ar.length <= 240 && ar !== (q.options?.ar ?? [])[i] &&
+        typeof en === "string" && en.trim().length > 0 && en.length <= 240 && en !== opts[i];
+      if (good) tsExplained++;
+      else {
+        if (isRatcheted) ok(`§B content/quizzes ${concept} ${q.id} wrongWhy[${i}]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars)`, false);
+        else if (!tsDebt.has(concept)) tsDebt.set(concept, q.id);
+      }
+    }
+  }
+}
+
+/* ---------- C. ratchet pins ---------- */
+strictEq("§C quiz-why ratchet (grow only — was 0 at birth, red record quiz-why-red.txt)", RATCHET.length, 6);
+for (const c of RATCHET) {
+  ok(`§C ratcheted concept ${c}: course-package quiz.yaml must exist`, existsSync(join(COURSES, "networking", "concepts", c, "quiz.yaml")) || existsSync(join(COURSES, "robotics", "concepts", c, "quiz.yaml")));
+  ok(`§C ratcheted concept ${c}: production bank must exist`, Array.isArray(ALL_QUIZ_BANKS[c]) && ALL_QUIZ_BANKS[c].length > 0);
+}
+
+/* ---------- verdict + visible debt ---------- */
+console.log(`quiz-wrong-answer-why: yaml ${yamlExplained}/${yamlWrong} wrong answers explained (${yamlMcq} mcq) · banks ${tsExplained}/${tsWrong} (${tsMcq} mcq) · ratchet ${RATCHET.length}`);
+const debt = new Set([...yamlDebt.keys(), ...tsDebt.keys()]);
+if (debt.size > 0) {
+  console.log(`quiz-wrong-answer-why: ⏳ tracked debt — concepts still to explain (ratchet must grow over them): ${[...debt].sort().join(", ")}`);
+}
+const n = failures();
+if (n > 0) {
+  console.error(`quiz-wrong-answer-why: ✗ ${n} failure(s) — FINISH-LINE §3`);
+  process.exit(1);
+}
+console.log("quiz-wrong-answer-why: ✓ every ratcheted quiz wrong answer explains why");
+process.exit(0);

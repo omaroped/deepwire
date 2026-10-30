@@ -1,0 +1,190 @@
+✗ §A networking/nat nat-q1 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A networking/nat nat-q1 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A networking/nat nat-q1 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A networking/nat nat-q1: explanation still teaches (bilingual)
+✗ §A networking/nat nat-q2 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A networking/nat nat-q2 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A networking/nat nat-q2 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A networking/nat nat-q2: explanation still teaches (bilingual)
+✗ §A networking/nat nat-q3 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A networking/nat nat-q3 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A networking/nat nat-q3 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A networking/nat nat-q3: explanation still teaches (bilingual)
+✗ §A networking/nat nat-q6 option[0]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A networking/nat nat-q6 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A networking/nat nat-q6 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A networking/nat nat-q6: explanation still teaches (bilingual)
+✗ §A networking/nat nat-q7 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A networking/nat nat-q7 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A networking/nat nat-q7 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A networking/nat nat-q7: explanation still teaches (bilingual)
+✗ §A networking/nat nat-q8 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A networking/nat nat-q8 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A networking/nat nat-q8 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A networking/nat nat-q8: explanation still teaches (bilingual)
+✗ §A networking/nat nat-q9 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A networking/nat nat-q9 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A networking/nat nat-q9 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A networking/nat nat-q9: explanation still teaches (bilingual)
+✗ §A robotics/rb-frames rb-frames-q1 option[0]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-frames rb-frames-q1 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-frames rb-frames-q1 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-frames rb-frames-q1: explanation still teaches (bilingual)
+✗ §A robotics/rb-frames rb-frames-q2 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-frames rb-frames-q2 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-frames rb-frames-q2 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-frames rb-frames-q2: explanation still teaches (bilingual)
+✗ §A robotics/rb-frames rb-frames-q3 option[0]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-frames rb-frames-q3 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-frames rb-frames-q3 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-frames rb-frames-q3: explanation still teaches (bilingual)
+✗ §A robotics/rb-frames rb-frames-q6 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-frames rb-frames-q6 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-frames rb-frames-q6 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-frames rb-frames-q6: explanation still teaches (bilingual)
+✗ §A robotics/rb-frames rb-frames-q7 option[0]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-frames rb-frames-q7 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-frames rb-frames-q7 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-frames rb-frames-q7: explanation still teaches (bilingual)
+✗ §A robotics/rb-frames rb-frames-q8 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-frames rb-frames-q8 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-frames rb-frames-q8 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-frames rb-frames-q8: explanation still teaches (bilingual)
+✗ §A robotics/rb-frames rb-frames-q9 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-frames rb-frames-q9 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-frames rb-frames-q9 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-frames rb-frames-q9: explanation still teaches (bilingual)
+✗ §A robotics/rb-frames rb-frames-q10 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-frames rb-frames-q10 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-frames rb-frames-q10 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-frames rb-frames-q10: explanation still teaches (bilingual)
+✗ §A robotics/rb-fsm rb-fsm-q1 option[0]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-fsm rb-fsm-q1 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-fsm rb-fsm-q1 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-fsm rb-fsm-q1: explanation still teaches (bilingual)
+✗ §A robotics/rb-fsm rb-fsm-q2 option[0]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-fsm rb-fsm-q2 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-fsm rb-fsm-q2 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-fsm rb-fsm-q2: explanation still teaches (bilingual)
+✗ §A robotics/rb-fsm rb-fsm-q3 option[0]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-fsm rb-fsm-q3 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-fsm rb-fsm-q3 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-fsm rb-fsm-q3: explanation still teaches (bilingual)
+✗ §A robotics/rb-pid rb-pid-q1 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-pid rb-pid-q1 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-pid rb-pid-q1 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-pid rb-pid-q1: explanation still teaches (bilingual)
+✗ §A robotics/rb-pid rb-pid-q2 option[0]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-pid rb-pid-q2 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-pid rb-pid-q2 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-pid rb-pid-q2: explanation still teaches (bilingual)
+✗ §A robotics/rb-pid rb-pid-q3 option[0]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-pid rb-pid-q3 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-pid rb-pid-q3 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-pid rb-pid-q3: explanation still teaches (bilingual)
+✗ §A robotics/rb-pid rb-pid-q6 option[0]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-pid rb-pid-q6 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-pid rb-pid-q6 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-pid rb-pid-q6: explanation still teaches (bilingual)
+✗ §A robotics/rb-pid rb-pid-q7 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-pid rb-pid-q7 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-pid rb-pid-q7 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-pid rb-pid-q7: explanation still teaches (bilingual)
+✗ §A robotics/rb-pid rb-pid-q9 option[0]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-pid rb-pid-q9 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-pid rb-pid-q9 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-pid rb-pid-q9: explanation still teaches (bilingual)
+✗ §A robotics/rb-ik rb-ik-q1 option[0]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-ik rb-ik-q1 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-ik rb-ik-q1 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-ik rb-ik-q1: explanation still teaches (bilingual)
+✗ §A robotics/rb-ik rb-ik-q2 option[0]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-ik rb-ik-q2 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-ik rb-ik-q2 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-ik rb-ik-q2: explanation still teaches (bilingual)
+✗ §A robotics/rb-ik rb-ik-q3 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-ik rb-ik-q3 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-ik rb-ik-q3 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-ik rb-ik-q3: explanation still teaches (bilingual)
+✗ §A robotics/rb-actuators rb-actuators-q1 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-actuators rb-actuators-q1 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-actuators rb-actuators-q1 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-actuators rb-actuators-q1: explanation still teaches (bilingual)
+✗ §A robotics/rb-actuators rb-actuators-q2 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-actuators rb-actuators-q2 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-actuators rb-actuators-q2 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-actuators rb-actuators-q2: explanation still teaches (bilingual)
+✗ §A robotics/rb-actuators rb-actuators-q3 option[1]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-actuators rb-actuators-q3 option[2]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✗ §A robotics/rb-actuators rb-actuators-q3 option[3]: wrong answer must explain why (bilingual, ≤ 240 chars, not a restatement) — got false, want true
+✓ §A robotics/rb-actuators rb-actuators-q3: explanation still teaches (bilingual)
+✗ §B content/quizzes nat nat-q1 wrongWhy[1]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes nat nat-q1 wrongWhy[2]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes nat nat-q1 wrongWhy[3]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes nat nat-q2 wrongWhy[1]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes nat nat-q2 wrongWhy[2]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes nat nat-q2 wrongWhy[3]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes nat nat-q3 wrongWhy[1]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes nat nat-q3 wrongWhy[2]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes nat nat-q3 wrongWhy[3]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-actuators rb-actuators-q1 wrongWhy[1]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-actuators rb-actuators-q1 wrongWhy[2]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-actuators rb-actuators-q1 wrongWhy[3]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-actuators rb-actuators-q2 wrongWhy[1]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-actuators rb-actuators-q2 wrongWhy[2]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-actuators rb-actuators-q2 wrongWhy[3]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-actuators rb-actuators-q3 wrongWhy[1]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-actuators rb-actuators-q3 wrongWhy[2]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-actuators rb-actuators-q3 wrongWhy[3]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-pid rb-pid-q1 wrongWhy[1]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-pid rb-pid-q1 wrongWhy[2]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-pid rb-pid-q1 wrongWhy[3]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-pid rb-pid-q2 wrongWhy[0]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-pid rb-pid-q2 wrongWhy[2]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-pid rb-pid-q2 wrongWhy[3]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-pid rb-pid-q3 wrongWhy[0]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-pid rb-pid-q3 wrongWhy[1]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-pid rb-pid-q3 wrongWhy[3]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-fsm rb-fsm-q1 wrongWhy[0]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-fsm rb-fsm-q1 wrongWhy[2]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-fsm rb-fsm-q1 wrongWhy[3]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-fsm rb-fsm-q2 wrongWhy[0]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-fsm rb-fsm-q2 wrongWhy[1]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-fsm rb-fsm-q2 wrongWhy[3]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-fsm rb-fsm-q3 wrongWhy[0]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-fsm rb-fsm-q3 wrongWhy[2]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-fsm rb-fsm-q3 wrongWhy[3]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-frames rb-frames-q1 wrongWhy[0]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-frames rb-frames-q1 wrongWhy[2]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-frames rb-frames-q1 wrongWhy[3]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-frames rb-frames-q2 wrongWhy[1]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-frames rb-frames-q2 wrongWhy[2]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-frames rb-frames-q2 wrongWhy[3]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-frames rb-frames-q3 wrongWhy[0]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-frames rb-frames-q3 wrongWhy[1]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-frames rb-frames-q3 wrongWhy[3]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-ik rb-ik-q1 wrongWhy[0]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-ik rb-ik-q1 wrongWhy[2]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-ik rb-ik-q1 wrongWhy[3]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-ik rb-ik-q2 wrongWhy[0]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-ik rb-ik-q2 wrongWhy[1]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-ik rb-ik-q2 wrongWhy[3]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-ik rb-ik-q3 wrongWhy[1]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-ik rb-ik-q3 wrongWhy[2]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✗ §B content/quizzes rb-ik rb-ik-q3 wrongWhy[3]: wrong answer must explain why (bilingual bank: one string per side, ≤ 240 chars) — got false, want true
+✓ §C quiz-why ratchet (grow only — was 0 at birth, red record quiz-why-red.txt)
+✓ §C ratcheted concept nat: course-package quiz.yaml must exist
+✓ §C ratcheted concept nat: production bank must exist
+✓ §C ratcheted concept rb-pid: course-package quiz.yaml must exist
+✓ §C ratcheted concept rb-pid: production bank must exist
+✓ §C ratcheted concept rb-actuators: course-package quiz.yaml must exist
+✓ §C ratcheted concept rb-actuators: production bank must exist
+✓ §C ratcheted concept rb-frames: course-package quiz.yaml must exist
+✓ §C ratcheted concept rb-frames: production bank must exist
+✓ §C ratcheted concept rb-ik: course-package quiz.yaml must exist
+✓ §C ratcheted concept rb-ik: production bank must exist
+✓ §C ratcheted concept rb-fsm: course-package quiz.yaml must exist
+✓ §C ratcheted concept rb-fsm: production bank must exist
+quiz-wrong-answer-why: yaml 0/192 wrong answers explained (64 mcq) · banks 0/384 (128 mcq) · ratchet 6
+quiz-wrong-answer-why: ⏳ tracked debt — concepts still to explain (ratchet must grow over them): dhcp, dns, firewall, http-https, ip-address, mac-address, osi, packets, ports, py-conditions, py-dicts, py-exceptions, py-files, py-functions, py-libraries, py-lists, py-loops, py-modules, py-oop, py-operators, py-sets, py-tuples, py-types, py-variables, rb-ai, rb-kinematics, rb-localization, rb-planning, rb-ros, rb-safety, rb-see-think-act, rb-sensors, rb-slam, rb-vision, router-switch, subnetting, tcp-udp, tls, vpn
+quiz-wrong-answer-why: ✗ 144 failure(s) — FINISH-LINE §3

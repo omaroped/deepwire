@@ -121,31 +121,31 @@ export const firewall: BilingualConcept = {
       {
         "id": "wall",
         "title": "الحارس عند البوابة",
-        "narration": "أمامكم الشبكة الداخلية يسارًا والإنترنت يمينًا، وبينهما بوابة واحدة عليها جدار الحماية. لاحظوا: كل الطرق بين النصفين تمر من هنا — لا طريق آخر، وهذا شرط عمل الجدار.",
+        "narration": "الفكرة: الجدار حارس واحد عند المعبر الوحيد بين الشبكة الداخلية والإنترنت، فلا يحكم إلا على ما يمر من عنده: على المسرح ثلاثة أجهزة (حاسوب ولابتوب وهاتف) تتجمع أسلاكها الثلاثة عند بوابة واحدة تقود إلى الإنترنت. مثال بالأرقام: 3 أجهزة و3 أسلاك و1 بوابة، ومسار واحد فقط إلى الخارج — لو وُجد مسار ثانٍ لا يمر بالجدار لفقد الجدار قيمته. خطأ شائع: أن الجدار يحمي من كل خطر داخل الشبكة — لا؛ الحزمة بين جهازين داخليين لا تعبر البوابة أصلًا فلا يراها. في الواقع: موجِّه منزلكم يؤدي دور هذه البوابة، وفي لينكس يقوم بالعمل نفسه ⁦nftables⁩ أو ⁦iptables⁩.",
         "duration": 10
       },
       {
         "id": "rules",
         "title": "قائمة القواعد",
-        "narration": "حزمة تصل الآن إلى البوابة فتُعرَض على القواعد من الأعلى: السطر الأول يمنع المنفذ 23، والسطر الثاني يسمح بالمنفذ 443 — حزمتنا على المنفذ 443، فالقاعدة الثانية تطابقها أولًا وتَمُر. القواعد تُفحص بالترتيب، وأول تطابق يحسم.",
+        "narration": "الفكرة: يفحص الجدار القواعد من الأعلى إلى الأسفل ويقف عند أول قاعدة تطابق: على المسرح حزمة على المنفذ 443 تُعرض على قائمة سطرها الأول يمنع المنفذ 23 وسطرها الثاني يسمح بالمنفذ 443، وسهم يهبط سطرًا بعد سطر. مثال بالأرقام: القاعدة 1 تسأل: هل المنفذ 23؟ الجواب لا، 443 ≠ 23 فلا تطابق؛ القاعدة 2 تسأل: هل هو 443؟ نعم، فتمر الحزمة بعد فحص قاعدتين فقط، ولا يُنظر إلى السطر الثالث. خطأ شائع: أن ترتيب القواعد لا يهم — لو وُضعت قاعدة «اسمح للجميع» في السطر 1 لمرّت حزمة المنفذ 23 أيضًا، لأن أول تطابق يحسم. في الواقع: المنفذ 23 للبروتوكول ⁦Telnet⁩ الذي يرسل كلماته بلا تشفير فيُمنع عادةً، والمنفذ 443 لـ ⁦HTTPS⁩.",
         "duration": 12
       },
       {
         "id": "stateless",
         "title": "الحارس الناسي",
-        "narration": "هذا جدار عديم الحالة: طلب خرج من الشبكة، ثم عاد رده — لكن الجدار لا يتذكر الطلب، فالرد غريب في نظره ويُوقف. لاحظوا المشكلة أمامكم: كل حزمة تُحكم عليها وحدها بلا سياق، والرد المشروع يعامَل كمتسلل.",
+        "narration": "الفكرة: الجدار عديم الحالة يحكم على كل حزمة وحدها دون ذاكرة، فلا يعرف أن هذا الرد جواب لطلب خرج قبل لحظات: على المسرح طلب أخضر يخرج من اللابتوب بسلام، ثم يعود الرد الأحمر المتقطع فيُوقف عند الجدار بعلامة ×. مثال بالأرقام: الرد يعود إلى منفذ مؤقت يختاره اللابتوب من المدى ⁦49152–65535⁩ الذي توصي به ⁦IANA⁩، وهو 16384 منفذًا؛ والجدار الناسي لا يعرف أيها فُتح، فلكي يمرر الردود يُضطر إلى فتح الـ 16384 كلها. خطأ شائع: أن إيقاف الرد خلل في الجدار — لا؛ هو يعمل كما صُمم، فالعيب في غياب الذاكرة لا في القاعدة. خطأ شائع آخر: أن العلاج فتح كل المنافذ الواردة — هذا يفتح الباب للمتسللين كما يفتحه للردود. في الواقع: كثير من قوائم التحكم بالوصول ⁦ACL⁩ على الموجِّهات عديمة الحالة، ولهذا تحتاج قاعدة عودة صريحة.",
         "duration": 12
       },
       {
         "id": "stateful",
         "title": "الحارس الذي يتذكّر",
-        "narration": "الآن جدول الاتصالات يظهر فوق البوابة: الطلب الخارج سُجّل فيه برقم تعريفه. حين يعود الرد يطابق الجدار رقمه مع الدفتر فيعبر فورًا — أما حزمة غريبة تدّعي أنها رد وليست في الدفتر، فتُوقف عند العتبة.",
+        "narration": "الفكرة: الجدار ذو الحالة يدوّن كل طلب خارج في جدول اتصالات، فيعرف الرد الأصيل من الدخيل: على المسرح صف أخضر في الجدول يقول ⁦conn 1 · :443 → 93.184.216.34⁩، والرد الذي يطابقه يعبر، أما الرد المزعوم ذو العلامة الكهرمانية فيُوقف عند العتبة. مثال بالأرقام: صف واحد في الجدول يكفي لإجازة رد واحد؛ وعلى المسرح يمر 1 ويُوقف 1 من أصل ردّين عائدين. خطأ شائع: أن الجدار ذا الحالة يثق بكل حزمة تدّعي أنها رد — لا؛ يطابقها مع صف في الجدول، وما لا صف له يُوقف. خطأ شائع آخر: أن الصف يبقى إلى الأبد — لا؛ ينتهي بمهلة ثم يُمحى. في الواقع: الجدول الحقيقي يحفظ خمسة حقول لكل اتصال: عنوان المصدر ومنفذه وعنوان الوجهة ومنفذها والبروتوكول، وفي لينكس يديره ⁦conntrack⁩.",
         "duration": 12
       },
       {
         "id": "default",
         "title": "المنع الافتراضي",
-        "narration": "المشهد الأخير يعرض الفلسفة الاحترافية: كل شيء ممنوع افتراضيًا، والقائمة البيضاء القصيرة تفتح ما يحتاجه العمل فقط. راقبوا اللوحة — كل حزمة بلا قاعدة صريحة تسقط في سلّة المنع، والاستثناءات وحدها تمر.",
+        "narration": "الفكرة: السياسة المحترفة هي المنع افتراضيًا: كل شيء ممنوع، وقائمة بيضاء قصيرة تفتح ما يحتاجه العمل فقط: على المسرح قائمة تضم ⁦:443⁩ و⁦:53⁩ فوق البوابة، وثلاث حزم تصل — واحدة تمر واثنتان تسقطان في سلة المنع. مثال بالأرقام: من أصل 65535 منفذًا تُفتح الاثنان 443 و53 فقط، فيبقى 65533 منفذًا مغلقًا؛ والحزم الثلاث :443 تمر و:80 و:23 تسقط، أي حزمة واحدة من ثلاث. خطأ شائع: أن حزمة :80 سقطت لأنها خطيرة — لا؛ سقطت لأنها ليست في القائمة، وكل ما لم يُسمح به صراحةً يُمنع دون سؤال عن نيته. خطأ شائع آخر: أن المنع الافتراضي يعطّل الشبكة — لا؛ القائمة تفتح ما يلزم، وكل جديد يُضاف بقاعدة مقصودة. في الواقع: الأمر ⁦ufw default deny incoming⁩ في لينكس يفعل هذا بسطر واحد. سؤال سريع: القائمة البيضاء فيها ⁦:443⁩ و⁦:53⁩ فقط، ووصلت حزمة على المنفذ 8080 — ما مصيرها؟ أ) تمر لأنها تشبه 80 ب) تسقط في سلة المنع ج) تمر لأنه لا قاعدة تمنعها. الجواب: ب — لا قاعدة تسمح بـ 8080 صراحةً، والأصل المنع.",
         "duration": 11
       }
     ],
@@ -153,31 +153,31 @@ export const firewall: BilingualConcept = {
       {
         "id": "wall",
         "title": "The guard at the gate",
-        "narration": "Before you lies the internal network on the left and the internet on the right, with a single gate between them where the firewall stands. Notice: every route between the two halves passes through here — there is no other path, and that is the firewall's working condition.",
+        "narration": "The idea: the firewall is one guard at the only crossing between the internal network and the internet, so it judges only what passes by it: on stage three devices (a PC, a laptop and a phone) whose three wires converge on one gate leading to the internet. Worked example: 3 devices, 3 wires, 1 gate, and a single route to the outside — if a second route existed that bypassed the firewall, the firewall would lose its value. Common mistake: that the firewall protects against every danger inside the network — no; a packet between two internal devices never crosses the gate, so the firewall never sees it. In real life: your home router plays the part of this gate, and on Linux nftables or iptables does the same job.",
         "duration": 10
       },
       {
         "id": "rules",
         "title": "The rules list",
-        "narration": "A packet reaches the gate now and is matched against the rules from the top: line one blocks port 23, line two allows port 443 — this packet is on port 443, so the second rule matches first and it passes. Rules are examined in order, and the first match decides.",
+        "narration": "The idea: the firewall checks rules from top to bottom and stops at the first one that matches: on stage a packet on port 443 meets a list whose first line denies port 23 and whose second line allows port 443, with an arrow descending line by line. Worked example: rule 1 asks: is the port 23? No, 443 ≠ 23, so no match; rule 2 asks: is it 443? Yes, so the packet passes after checking just 2 rules, and the third line is never looked at. Common mistake: that the order of rules does not matter — had an \"allow everyone\" rule sat on line 1, a port-23 packet would pass too, because the first match decides. In real life: port 23 belongs to Telnet, which sends its words unencrypted and is therefore usually blocked, and port 443 is for HTTPS.",
         "duration": 12
       },
       {
         "id": "stateless",
         "title": "The forgetful guard",
-        "narration": "This is a stateless firewall: a request left the network, its reply returned — but the firewall doesn't remember the request, so the reply looks like a stranger and is stopped. Watch the problem unfold: every packet is judged alone without context, and a legitimate reply is treated as an intruder.",
+        "narration": "The idea: a stateless firewall judges every packet alone, with no memory, so it does not know this reply answers a request that left moments ago: on stage a green request leaves the laptop safely, then the dashed red reply returns and is stopped at the wall with a cross. Worked example: the reply comes back to an ephemeral port the laptop picked from the range 49152–65535 that IANA recommends, which is 16384 ports; the forgetful firewall cannot know which one was opened, so to let replies in it would have to open all 16384. Common mistake: that stopping the reply is a bug in the firewall — no; it works as designed, and the flaw is the missing memory, not the rule. Another common mistake: that the cure is to open every inbound port — that opens the door to intruders as much as to replies. In real life: many ACLs on routers are stateless, which is why they need an explicit return rule.",
         "duration": 12
       },
       {
         "id": "stateful",
         "title": "The guard who remembers",
-        "narration": "Now a connection table appears above the gate: the outbound request was recorded in it with its identifier. When the reply returns, the firewall matches its number against the ledger and it passes instantly — while a strange packet claiming to be a reply, absent from the ledger, is stopped at the threshold.",
+        "narration": "The idea: a stateful firewall writes every outbound request into a connection table, so it can tell a genuine reply from an intruder: on stage a green row in the table reads conn 1 · :443 → 93.184.216.34, the reply that matches it crosses, while the amber fake reply is stopped at the threshold. Worked example: one row in the table is enough to admit one reply; on stage 1 passes and 1 is stopped out of 2 returning replies. Common mistake: that a stateful firewall trusts any packet claiming to be a reply — no; it matches it against a row in the table, and what has no row is stopped. Another common mistake: that the row stays forever — no; it expires after a timeout and is erased. In real life: the real table keeps five fields per connection: source address and port, destination address and port, and the protocol, and on Linux conntrack manages it.",
         "duration": 12
       },
       {
         "id": "default",
         "title": "Deny by default",
-        "narration": "The final scene shows the professional philosophy: everything is denied by default, and only a short whitelist opens exactly what work needs. Watch the panel — every packet without an explicit rule falls into the deny bin, and exceptions alone pass.",
+        "narration": "The idea: the professional policy is deny by default: everything is forbidden, and a short whitelist opens only what work needs: on stage a list holding :443 and :53 above the gate, and three packets arrive — one passes and two fall into the deny bin. Worked example: of 65535 ports only the two, 443 and 53, are opened, leaving 65533 closed; of the three packets :443 passes and :80 and :23 fall, i.e. one packet out of three. Common mistake: that the :80 packet fell because it is dangerous — no; it fell because it is not on the list, and whatever is not explicitly allowed is denied without asking its intent. Another common mistake: that deny-by-default disables the network — no; the list opens what is needed, and each new need is added by a deliberate rule. In real life: the command ufw default deny incoming on Linux does this in one line. Quick check: the whitelist holds only :443 and :53, and a packet arrives on port 8080 — what happens to it? A) it passes because it resembles 80 B) it falls into the deny bin C) it passes because no rule blocks it. Answer: B — no rule explicitly allows 8080, and the default is deny.",
         "duration": 11
       }
     ]

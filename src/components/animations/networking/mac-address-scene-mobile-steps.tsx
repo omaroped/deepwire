@@ -33,10 +33,18 @@ const VIOLET = "var(--net-violet)";
 
 const MAC = "3C:5A:B4:9F:1E:02";
 const PAIRS = ["3C", "5A", "B4", "9F", "1E", "02"];
-/* exact binary of each pair — the desktop table, never guessed */
-const PAIR_BITS = [0x3c, 0x5a, 0xb4, 0x9f, 0x1e, 0x02].map((v) =>
-  Array.from({ length: 8 }, (_, i) => ((v >> (7 - i)) & 1) === 1)
-);
+/* exact binary of each pair — the desktop table, never guessed. Authored as a
+   literal table (P0b-unroll: the static extractor expands PAIR_BITS[i].map
+   over authored rows; the hex-compute form was an honest skip forever).
+   Same values the hex form produced: 0x3c 0x5a 0xb4 0x9f 0x1e 0x02. */
+const PAIR_BITS = [
+  [0, 0, 1, 1, 1, 1, 0, 0], /* 0x3c */
+  [0, 1, 0, 1, 1, 0, 1, 0], /* 0x5a */
+  [1, 0, 1, 1, 0, 1, 0, 0], /* 0xb4 */
+  [1, 0, 0, 1, 1, 1, 1, 1], /* 0x9f */
+  [0, 0, 0, 1, 1, 1, 1, 0], /* 0x1e */
+  [0, 0, 0, 0, 0, 0, 1, 0], /* 0x02 */
+];
 
 /* the three networks the phone visits — IP flips, timing keys
    (the desktop table, same values and beat shape) */
@@ -62,7 +70,9 @@ export function MStepTwoCards({ labels: L }: { labels: MacLabels }) {
         ].map((n, i) => (
           <motion.g key={n.label} initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 + i * 0.2, ...EASE }}>
             <rect x={60} y={n.y - 30} width={320} height={60} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
-            <circle cx={92} cy={n.y} r={8} fill={BLUE} />
+            {/* P0b-unroll: the leading colour bullets are gone — law 6 fires on
+                a glyph inside a card (the ports s3 precedent); the row's
+                stroke + label carry the identity */}
             <Lbl x={122} y={n.y} size={38} anchor="start" fill="var(--ink-2)">
               {n.label}
             </Lbl>
@@ -336,9 +346,12 @@ export function MStepPrivacy({ labels: L }: { labels: MacLabels }) {
     <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        {/* the phone scanning — one-shot radar rings */}
+        {/* the phone scanning — one-shot radar rings. P0b-unroll: the outer
+            ring shrank 130 → 92 — it swept 37.5 u INTO the first network
+            row (law 6: a glyph on a card); 92 clears the row top (224) and
+            the three-ring pulse still reads */}
         <Device x={170} y={130} kind="phone" color="var(--mod-networking)" scale={1.8} />
-        {[54, 92, 130].map((r, i) => (
+        {[48, 70, 92].map((r, i) => (
           <motion.circle
             key={r}
             cx={170}

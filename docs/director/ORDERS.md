@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 23:03 Berlin — review: REOPEN py-lists s4 (Director error)
+- REJECTED 9b302617 py-lists s4, which the Director wrongly accepted. The caption says `[1:3]` takes indexes 1 and 2, but the highlight stays on index 0 (تمر) in both AR and EN. Fix: highlight indexes 1 and 2 (قهوة, هيل) on that step, and re-shoot the before/after strip at 1440 and 390. Owner: w1 (Python lane). Add a law asserting that the highlighted cells equal the slice range.
+- From now on the Director only controls and reviews. All code work goes to w0..w8.
+
 ## 12:19 Berlin — review: wake-up (w4 5193dfa5+076aebd0, w6 cf591fdc+b9d69298, w0 33fde39d, sub-agent D17 text 12:00–12:17)
 - ACCEPTED w4 5193dfa5, 076aebd0: scene-overlap pin 85→74→63 with selftests, zero scene edits, no ALLOWED entry added.
 - ACCEPTED w6 cf591fdc (plausibility red→green evidence; the dns bound was added by the Director in 484bcf13). ACCEPTED w6 b9d69298 as recon only (FL2 strips + recon.json); the §2 motion fix itself is still owed, law red first.

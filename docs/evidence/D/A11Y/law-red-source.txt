@@ -1,0 +1,20 @@
+A11Y SOURCE LAW — RED run, recorded 2026-10-30T00:25Z (bun tests/ci/a11y-scene-keyboard.test.mjs)
+against dev @ dc7c6807, BEFORE any w7 fix. Exit code 1 (5 undeclared violation sites + 2 declared debt sites):
+
+✗ every scene onClick element is keyboard-operable outside declared debt — got false, want true
+   ✗ src/components/animations/robotics/rb-ik-scene-mobile.tsx:212 <g> missing tabIndex, onKeyDown
+   ✗ src/components/animations/robotics/rb-ik-scene-mobile.tsx:217 <g> missing tabIndex, onKeyDown
+   ✗ src/components/animations/robotics/rb-ik-scene.tsx:210 <g> missing tabIndex, onKeyDown
+   ✗ src/components/animations/robotics/rb-ik-scene.tsx:215 <g> missing tabIndex, onKeyDown
+   ✗ src/components/animations/networking/ip-address-scene.tsx:352 <motion.rect> missing role, tabIndex, onKeyDown, name
+✓ debt ratchet: violation sites ≤ locked count (R16.3 — may only shrink)
+   debt sites: 2 (ratchet 2)
+   · src/components/animations/python/py-variables-scene.tsx:377 <motion.g> missing role, tabIndex, onKeyDown, name — owner row in DEBT
+   · src/components/animations/python/py-variables-scene-mobile.tsx:380 <motion.g> missing role, tabIndex, onKeyDown, name — owner row in DEBT
+EXIT:1
+
+After the w7 fixes (rb-ik ×4 + ip-address ×1 keyboard attrs) the same law reports:
+✓ every scene onClick element is keyboard-operable outside declared debt
+✓ debt ratchet: violation sites ≤ locked count (R16.3 — may only shrink)
+   debt sites: 2 (ratchet 2)  ← the two w1-owned py-variables steppers, msgs/20261030T0040Z-w7-to-w1.md
+EXIT:0

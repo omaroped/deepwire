@@ -1443,3 +1443,16 @@ Work Log:
 Stage Summary:
 - NAV claim set to review (commits 35477194, 73c75f1f, d59b9484, f25312cd + docs). REPORTS.md entry + kind:done msg to lead.
 - For the lead: gates:ci was ALREADY red on dev before this lane — docs-lint 36 hits (ORDERS/old REPORTS/old claims) and scan-file-size (header 446/420, overlay 585/493, four scenes 401/400); both lead-owned, untouched; my lane adds zero new hits.
+Task ID: w7-A11Y (lane)
+Agent: w7 (main chat)
+Task: FINISH-LINE §7 accessibility lane — keyboard reach+focus, per-step SR description, prefers-reduced-motion still frames, contrast ≥ 4.5:1 both themes
+
+Work Log:
+- Claimed docs/team/claims/A11Y-w7.md; read DIRECTOR/ORDERS 01:05/FINISH-LINE/TEAM; 4 explore sub-agents mapped chrome, scenes, test infra, a11y baseline.
+- Law tests FIRST (RED on dev @ dc7c6807): tests/ci/a11y-scene-keyboard.test.mjs (TypeScript-AST source law: every onClick SVG node needs role/tabIndex/Enter-Space/name; debt ratchet R16.3) and tests/ci/a11y-chrome.test.mjs (browser law on the standalone build: 30-stop Tab walk visible focus @1280+390, narration live region changes via End/Home @3 pages, loop desc live region, reduce = SMIL frozen + 0 running animations + framer stills + scene still rendered, anti-vacuous control runs, chrome text ≥ 4.5:1 paper+terminal).
+- RED findings: 7 keyboard-dead scene control sites (rb-ik ×4, ip-address bit rects, py-variables ×2 files); loop panel not a live region; framer opacity loops run under reduce (MotionConfig only blocks transforms); terms bar 1.23:1 in dark (--surface token never existed); quiz submit/tutor FAB/bubble/sandbox/play button white-on-coral 3.12:1.
+- Fixes: --accent-deep focus ring (drop radius artifact); MotionGlobalConfig.skipAnimations synced in PauseProvider (module-scope init + effect); LoopPanel aria-live; cta-bg swaps ×6; terms-banner + sw-register themed tokens; labs disclosure roles; stage root role=group (prims-snapshot assertion img→group, same name-flow); ip-address + rb-ik keyboard attrs (unclaimed files); feedback textarea aria-label; both tests wired at the END of test:ci (additive).
+- Debt ratchet-locked, msgs sent: py-variables steppers → w1; ip-address-loop accent labels → w3; module accent badge 4.43:1 → lead hotspot request. Evidence docs/evidence/D/A11Y/ (22 PNGs + law outputs, VIEWED.md).
+
+Stage Summary:
+- Both law tests GREEN; typecheck/lint/build green; full gates:commit battery run before push. No concept scene/text file owned by an active lane was edited. Next: claim → review; hold.

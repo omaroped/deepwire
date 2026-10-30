@@ -14,9 +14,14 @@ All items below were opened/run/read by w8 on 2026-10-30 (UTC).
   ROS node icon).
 - `law-b-scaffold-red.txt` — the honest red-first record for §8.3: the red state existed
   on the reset SCAFFOLD the Director rejected; kept as history only.
-- `law-b-green.txt` / `law-b-real-green.txt` — §8.3 GREEN on the real tree: 697
-  first-party files token-scanned, 0 offenders; loaders asserted local
-  (/pyodide/ indexURL, /monaco/vs loader.config, vendored OFL fonts R10).
+- `law-b-green.txt` — §8.3 GREEN on the real tree (kept full).
+- `law-b-real-green.txt` — §8.3 GREEN on the real tree, COMPACTED (ORDERS 06:15
+  task 1): head/tail + counts only — was 13,288 lines / 1.74 MB of per-file×token
+  ✓ lines, now 58 lines / 4.4 KB; counts preserved (699 unique first-party files
+  token-scanned — count corrected here from an earlier draft's 697 — A 3495 /
+  B 6291 / C 3495, 0 offenders, exit 0). The run is deterministic and
+  reproducible: `bun tests/ci/no-external-resources.test.mjs`; loaders asserted
+  local (/pyodide/ indexURL, /monaco/vs loader.config, vendored OFL fonts R10).
 - `testci-green.txt` — full `bun run test:ci` tail after the d13 update: rc=0,
   scene-overlap ✓ … (131 files incl. both new laws).
 

@@ -262,12 +262,16 @@ ok("the phone robot is the rb-kit MobileRobotGlyph (one kit)",
 }
 
 /* ORDERS 10:19 fixes 1+2, CI-pinned: the wheel belongs to /driver, the
-   TF chain is centred, the tf2 + rate pills ride the tree's span */
+   TF chain is centred, the tf2 + rate pills ride the tree's span.
+   2026-10-30 w1: the icon follows w8's accepted rename WheelGlyph →
+   NodeWheelIcon (7813d94 — byte-identical drawing, name-only change for
+   the §8.2 rb-kit-only law); the pinned meaning is unchanged: the wheel
+   icon still rides M_DRIVER_X inside the /driver column. */
 {
   strictEq("the wheel column IS the /driver column (one M_DRIVER_X)", M_DRIVER_X, 298);
   const wheelUses = (msrc.match(/M_DRIVER_X/g) ?? []).length;
   ok(`M_DRIVER_X drives both the /driver chip and its wheel (${wheelUses} uses)`,
-    wheelUses >= 2 && /WheelGlyph x=\{M_DRIVER_X\}/.test(msrc));
+    wheelUses >= 2 && /NodeWheelIcon x=\{M_DRIVER_X\}/.test(msrc));
   strictEq("the TF chain is centred on the composition centre", M_TF_X, 195);
   ok("the tf2 + rate pills ride INSIDE the tree's span (anchored, not floating)",
     M_TF2_X >= M_TF_X - 58 && M_TF2_X <= M_TF_X + 58

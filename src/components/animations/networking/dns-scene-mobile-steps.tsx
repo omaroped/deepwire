@@ -177,11 +177,15 @@ export function MStepAuth({ labels: L }: { labels: DNSLabels }) {
           <MixedLbl x={480} y={322} size={38} fill="var(--ink-2)" text={L.recordType} />
           <MixedLbl x={480} y={368} size={40} weight={600} fill={GREEN} text="example.com → 93.184.216.34" />
         </motion.g>
-        {/* the answer rides back */}
+        {/* the answer rides back — ORDERS 04:45 fix: the return stroke
+            BREAKS behind the pill instead of striking through the label
+            (§1 "No label crosses a line"): two segments stop 16 u short
+            of the pill box on each side and paint before it */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.4 }}>
+          <path d="M 692 470 L 666 470" stroke={CYAN} strokeWidth={2.6} fill="none" strokeDasharray="7 7" />
+          <path d="M 274 470 L 248 470" stroke={CYAN} strokeWidth={2.6} fill="none" strokeDasharray="7 7" />
+          <path d="M 264 462 L 248 470 L 264 478" fill="none" stroke={CYAN} strokeWidth={2.6} strokeLinecap="round" />
           <Chip x={470} y={470} label="93.184.216.34" color={CYAN} fontSize={38} h={56} w={360} lift />
-          <path d="M 660 470 L 300 470" stroke={CYAN} strokeWidth={2.6} fill="none" strokeDasharray="7 7" />
-          <path d="M 316 462 L 300 470 L 316 478" fill="none" stroke={CYAN} strokeWidth={2.6} strokeLinecap="round" />
         </motion.g>
       </MStage>
       <MPanel>

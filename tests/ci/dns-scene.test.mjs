@@ -81,6 +81,63 @@ ok("the name step keeps the why prose", STEPS.includes("L.whyText") && STEPS.inc
   ok("no mobile-steps line exceeds 160 chars", STEPS.split("\n").every((l) => l.length <= 160));
 }
 
+/* ---------- Law 4b (R7, ORDERS 04:45): the s4 return stroke breaks
+ * behind the pill — the label∩polyline disjointness assertion ----------
+ * The Director's L10 pixel reject on d5dab09b: the dashed return link ran
+ * straight through its own label pill "93.184.216.34" (§1 "No label
+ * crosses a line" — the zoom PNG shows a strikethrough). The fix breaks
+ * the stroke into two segments that stop 16 u short of the pill box on
+ * each side and paint BEFORE the pill. These assertions re-derive the
+ * pill box and both segments from the authored literals: RED on the
+ * rejected geometry (the old `M 660 470 L 300 470` strike), GREEN after. */
+{
+  const S4 = STEPS.slice(STEPS.indexOf("MStepAuth")); /* s1 rides the same IP chip — anchor to s4 */
+  const pill = S4.match(
+    /Chip x=\{(\d+)\} y=\{(\d+)\} label="93\.184\.216\.34"[^\n]*?h=\{(\d+)\} w=\{(\d+)\}/,
+  );
+  ok("s4: the answer pill keeps its authored box", !!pill);
+  if (pill) {
+    const cx = Number(pill[1]), cy = Number(pill[2]), ch = Number(pill[3]), cw = Number(pill[4]);
+    const x0 = cx - cw / 2, x1 = cx + cw / 2; /* pill box x-range (center + w/2 model) */
+    const y0 = cy - ch / 2, y1 = cy + ch / 2;
+    const segs = [...S4.matchAll(/<path d="M (\d+) 470 L (\d+) 470" stroke=\{CYAN\}/g)].map((m) => {
+      const a = Number(m[1]), b = Number(m[2]);
+      return [Math.min(a, b), Math.max(a, b)];
+    });
+    ok("s4: the return stroke is broken into two horizontal segments", segs.length === 2);
+    const MARGIN = 8; /* ≈ 2.8 px rendered at 390 — a visible break, not a graze */
+    segs.forEach(([a, b], i) => {
+      ok(
+        `s4: return segment ${i + 1} stops ${MARGIN} u clear of the pill (seg [${a},${b}] vs pill x [${x0},${x1}])`,
+        b < x0 - MARGIN || a > x1 + MARGIN,
+      );
+      ok(`s4: return segment ${i + 1} is a real stroke (≥ 20 u, len ${b - a})`, b - a >= 20);
+    });
+    if (segs.length === 2) {
+      const leftmost = Math.min(...segs.map((s) => s[0]));
+      const rightmost = Math.max(...segs.map((s) => s[1]));
+      ok(
+        `s4: the broken stroke still spans past the pill on both sides (span [${leftmost},${rightmost}] vs [${x0},${x1}])`,
+        leftmost < x0 && rightmost > x1,
+      );
+    }
+    /* the wire's y must not clip the pill box top/bottom either (same-y check) */
+    ok("s4: the stroke sits on the pill's center row, so the x-clearance is the disjointness", y0 < 470 && 470 < y1);
+    const arrow = S4.match(/<path d="M (\d+) 462 L (\d+) 470 L (\d+) 478"/);
+    ok(
+      `s4: the arrowhead tip stays outside the pill (tip ${arrow ? arrow[2] : "?"} vs pill left ${x0})`,
+      !!arrow && Number(arrow[2]) < x0,
+    );
+    /* paint order: the segments render before the pill (the stroke runs BEHIND it) */
+    const chipAt = S4.indexOf('label="93.184.216.34" color={CYAN}');
+    const firstStrokeAt = S4.indexOf('strokeDasharray="7 7"');
+    ok(
+      `s4: the stroke paints behind the pill (stroke ${firstStrokeAt} < chip ${chipAt})`,
+      chipAt > -1 && firstStrokeAt > -1 && firstStrokeAt < chipAt,
+    );
+  }
+}
+
 /* ---------- L14 hygiene: no scratch scripts on dev ---------- */
 const scripts = readdirSync(new URL("../../scripts/", import.meta.url)).join(",");
 ok("no w3 scratch scripts on dev", !scripts.includes("tmp-w3"));

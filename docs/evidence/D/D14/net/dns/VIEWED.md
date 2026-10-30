@@ -6,6 +6,24 @@ of the audit tree (phoneHidden flipped false + regenned manifest), the
 standalone server run from ITS OWN directory (see the ip-address VIEWED
 hazard note — the same fix applies here).
 
+## Fix round — ORDERS 2026-10-30 04:45 (the Director's L10 pixel reject)
+Defect (d5dab09b, dns PARTIAL): in s4 the dashed return link ran straight
+through its own label pill "93.184.216.34" — §1 "No label crosses a line";
+dns-s4-ar-zoom-authoritative.png showed a strikethrough, and the arrowhead
+poked inside the pill's left edge. Fix (one concept, this commit): the
+stroke is BROKEN behind the pill — two segments (692→666 and 274→248 at
+y 470) stop 16 u short of the pill box (x 290–650) on each side, paint
+BEFORE the pill, arrowhead tip at 248 outside. Re-shot this cycle:
+dns-s4-{ar,en}-390-after.png + dns-s4-{ar,en}-zoom-authoritative.png
+(dsf-3 clips of stage x 180–780 / y 270–530: the record card, both
+segments, the gap, the pill) — the zooms show clean dashes approaching
+the pill and stopping, no stroke over the label. Pinned by Law 4b in
+tests/ci/dns-scene.test.mjs (pill∩stroke disjointness from the authored
+literals, margin 8 u + span + paint-order + arrow-outside; RED on the
+rejected geometry, GREEN after). The dns-vt.json section below is the
+un-hide audit's run and predates this fix; the s4 pixel truth now rides
+on the four fresh PNGs + the law.
+
 ## What changed in this audit
 - `phoneHidden: true → false` (meta.yaml) + `bun run gen:registry`
   (src/generated/manifest.ts) + the hidden-concepts ratchet 7 → 6 and the
@@ -93,8 +111,11 @@ is clean too); the scene's own proof is the PNGs + the law test.
 - s4 (AR + EN): the authoritative answer. example.com ? chip above the
   green flow, resolver/auth devices labelled, the A-record card
   («سجل نوع A» + example.com → 93.184.216.34), the answer chip
-  93.184.216.34 riding the dashed return arrow (lift covers the line,
-  the desktop s4 pattern). Panel: authHint + the record row.
+  93.184.216.34 on the dashed return stroke — CORRECTED 04:45: the
+  stroke now BREAKS behind the pill (see the fix round below); the
+  original "lift covers the line" claim was wrong — the Director's
+  zoom showed the dashes striking through the label. Panel: authHint
+  + the record row.
 - s5 (AR + EN): the cache payoff. Cache card («الذاكرة المؤقتة
   (Cache)» — Arabic right, parenthesised island left, correct RTL;
   value example.com · 93.184.216.34 mono), dashed connector to the

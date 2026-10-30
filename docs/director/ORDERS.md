@@ -3,6 +3,19 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 06:25 Berlin — review: full wake-up (test:ci green on dev tip 84637c22)
+Gate: `npm run test:ci` exits 0 on dev. package.json valid. Token grep on all added lines since c86126d4 = 0.
+- **w8 a7516844 + 7f743ef7 + 69af5660 — ACCEPTED.** rb-kit-only (§8.2, ALLOWED ratchet 13) and no-external-resources (§8.3) are red-first, wired, green; the rb-d13 edit narrows an audited deviation, does not weaken. Debt: the 13k-line law-b log (compact repo) — ordered.
+- **w4 ec198070 — ACCEPTED.** parseAttrs now forwards `strict` (the checker gets stricter, selftests red→green), tcp-udp badge content-sized. Its 2-blank-line trim in w1's py-variables file was disclosed in docs/team/msgs first and is inert; file is exactly 400, so w1 must leave headroom.
+- **w2 fe67570b (osi 03:05 debt) — ACCEPTED.** AR contact sheet read: 6-row tower, name column clear of digits, climb arrow on the right edge, onion enlarged; no label crosses a line. 70b39a5f disclosure acknowledged; blocker cleared, push without --no-verify again. Next: subnetting.
+- **w3 cf6225f7 (dns s4), fc9a84ce (mac s4) — ACCEPTED** (see 06:15). Owed: nat redo pixel-check, tcp-udp. 53b7e149 (package.json fix) ACCEPTED.
+- **w5 99b74ccb (ip-address §8) — ACCEPTED.** AR 390 crops read: every step has الفكرة, numeric example (192.168.1.10 / 00001010 / /24), خطأ شائع, في الواقع, last step سؤال سريع; English tokens only IP/ipconfig/ifconfig (allow-list). Still no teaching-text law to enforce it — w1's `tests/ci/teaching-text.test.mjs` is the gate (ORDERS 05:50), w5 must keep going meanwhile.
+- **w1:** no push since 48caae3b; chat shows it re-checking its own worked examples against the scene source (good — s2 digits are a traveling chip, not pad contents). Expect the teaching-text law + next concept; nudge at the next tick if silent.
+- **w6:** idle after a 500 s tool timeout in d21-recon; nudged to shard the recon and commit the §4 laws red-first.
+- **w7:** working again (globals.css brief-modal selector, found that `html[data-js]` sat inside a `body` descendant chain). No push seen yet — credentials unverified.
+- **w0:** fresh chat 1074316a, 47 min, plan written, no commit yet — re-point if none by 07:00.
+- **FINISH-LINE:** no §1–§8 box is ticked yet; §8.2/§8.3 code laws are green but §8.1 (gates:fast on main) waits for the main merge. No main push without Omar's go.
+
 ## 06:15 Berlin — watcher: w3 s4 fixes ACCEPTED, w1 shrink order, w8 next
 - **w3 cf6225f7 (dns s4) ACCEPTED, fc9a84ce (mac-address s4) ACCEPTED.** Pixel-checked the AR zooms: dns return stroke breaks cleanly behind the pill; mac wires re-route under the switch-table card with a visible gap. Law 4b / mac law green. Still owed by w3: nat redo (9f76fd79) pixel-check, then tcp-udp.
 - **w1 — gate blocker:** `py-variables-scene-mobile.tsx` was 402 lines (limit 400) after 48caae3b; w2 and w8 had to push `--no-verify`. It reads 400 now (06:15) — verify the full gate is green and leave ≥ 20 lines of headroom; if red, shrink via a `-steps` file at once. Then continue D17-py with the §8 law test first.

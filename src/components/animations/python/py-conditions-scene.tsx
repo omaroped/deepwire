@@ -26,6 +26,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Scene, Lbl, Chip, Aura, Check, Cross } from "../shared";
+import { CodeTspan } from "../scene-text";
 import type { GuidedSceneProps } from "../registry";
 import type { PyConditionsLabels } from "./py-conditions-labels";
 import {
@@ -136,36 +137,41 @@ function StepFork({ labels: L }: { labels: PyConditionsLabels }) {
 /* ---------- Step 2: two branches, no third ---------- */
 
 const S1_DOT = {
-  xs: [280, 280, 348, 352, 352, 436, 560, 630],
-  ys: [176, 196, 206, 226, 236, 248, 214, 200],
+  xs: [300, 300, 352, 380, 400, 480, 560, 630],
+  ys: [192, 204, 212, 218, 224, 230, 214, 200],
   times: [0, 0.12, 0.26, 0.4, 0.5, 0.62, 0.82, 1],
 };
+
+/* an indented body line whose Arabic literal rides a CodeTspan LTR
+   island (Q3.5, UAX#9 N1) — the parts stay the scene-texts truth */
+function armLine(key: string, parts: [string, string][]) {
+  return (
+    <text key={key} className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)" style={{ whiteSpace: "pre" }}>
+      <tspan>{"    "}</tspan>
+      <tspan fill={parts[0][1]}>{parts[0][0]}</tspan>
+      <tspan fill={parts[1][1]}><CodeTspan text={parts[1][0]} /></tspan>
+    </text>
+  );
+}
 
 function StepTwo({ labels: L }: { labels: PyConditionsLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill={INK2}>{L.s2Hint}</Lbl>
-      {/* the code — rows stagger 0.25; the else arm dims once the leap is drawn */}
+      {/* the code — the D15 shared panel; the taken body (line 3) runs.
+          python3: score = 95 → the if arm writes grade = "ممتاز" */}
       <Row delay={0.25}>
-        <CodeRow x={140} y={176} parts={[["if ", AMBER], ["score >= 90", CYAN], [":", INK2]]} />
+        <PyCodePanel x={110} y={150} w={300} active={2} lines={[
+          [["score", VIOLET], [" = ", INK2], ["95", AMBER]],
+          [["if ", AMBER], ["score >= 90", CYAN], [":", INK2]],
+          armLine("if-body", PY_CONDITIONS_SCENE_T6),
+          [["else", AMBER], [":", INK2]],
+          armLine("else-body", PY_CONDITIONS_SCENE_T7),
+        ]} />
       </Row>
-      <Row delay={0.5}>
-        <CodeRow x={180} y={226} parts={PY_CONDITIONS_SCENE_T6} />
-      </Row>
-      <motion.g initial={{ opacity: 1 }} animate={{ opacity: 0.35 }} transition={{ delay: 2.5, duration: 0.5 }}>
-        <Row delay={0.75}>
-          <CodeRow x={140} y={292} parts={[["else", AMBER], [":", INK2]]} />
-        </Row>
-        <Row delay={1.0}>
-          <GlowBox x={168} y={322} w={200} h={40} color={INK3} />
-          <CodeRow x={180} y={342} parts={PY_CONDITIONS_SCENE_T7} />
-        </Row>
-      </motion.g>
-      {/* the true body breathes while the dot crosses */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0.6] }}
-        transition={{ delay: 0.5, duration: 2.3, times: [0, 0.25, 0.55, 1] }}>
-        <GlowBox x={168} y={206} w={200} h={40} color={GREEN} tint={0.2} />
-      </motion.g>
+      {/* the else arm (lines 4–5) dims once the leap is drawn */}
+      <motion.rect x={116} y={234} width={288} height={48} rx={6} fill="var(--panel)"
+        initial={{ opacity: 0 }} animate={{ opacity: 0.65 }} transition={{ delay: 2.5, duration: 0.5 }} />
       {/* the grade memory cell — the dot docks into its slot */}
       <motion.g initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, ...EASE }}>
         <MemoryCell x={620} y={162} w={220} h={76} name="grade" />
@@ -185,7 +191,7 @@ function StepTwo({ labels: L }: { labels: PyConditionsLabels }) {
       {/* the execution dot — leaves the if test, crosses the body, docks in the cell */}
       <TravelDot xs={S1_DOT.xs} ys={S1_DOT.ys} times={S1_DOT.times} delay={0.9} dur={1.9} />
       {/* the leap over else — dashed ribbon draws itself, the chip rides it */}
-      <DrawPath d="M 360 246 C 420 320 460 370 520 402" color={DANGER} width={2} dash="6 6" delay={2.0} dur={0.8} />
+      <DrawPath d="M 400 232 C 450 300 470 370 520 402" color={DANGER} width={2} dash="6 6" delay={2.0} dur={0.8} />
       <motion.g
         initial={{ opacity: 0, x: 380, y: 282 }}
         animate={{ opacity: [0, 1, 1, 0], x: [380, 450, 520, 520], y: [282, 350, 402, 402] }}

@@ -64,35 +64,35 @@ export const pyDicts: BilingualConcept = {
         id: "cabinet",
         title: "درج بكل ملصق",
         narration:
-          "خزانة من ثلاثة أدراج أمامكم، على كل درج ملصق فوق قيمته: «الاسم»، و«المدينة»، و«العمر». كل درج زوج مكتمل: مفتاح يقود إلى قيمة — هذا هو القاموس {key: value}.",
+          "الفكرة: القاموس يخزّن أزواجًا، كل مفتاح يقود إلى قيمته، ويُكتب بين أقواس معقوفة. على المسرح السطر ⁦user = {\"الاسم\": \"سارة\", …}⁩ وخزانة فيها 3 أدراج، على كل درج ملصق المفتاح فوق قيمته. مثال بالأرقام: في ⁦user⁩ ثلاثة أزواج هي الاسم والمدينة والعمر، وقيمة العمر ⁦27⁩، فيعطي ⁦len(user)⁩ الناتج ⁦3⁩. خطأ شائع: يظن مبتدئٌ أن القيمة تُقرأ بموقع رقمي مثل ⁦user[0]⁩، والصحيح أن المفتاح هو العنوان، فيظهر ⁦KeyError: 0⁩. في الواقع: القواميس هي الشكل الذي تصل به بيانات JSON إلى بايثون، وكل كائن فيها يصير قاموسًا.",
         duration: 11,
       },
       {
         id: "lookup",
         title: "القفزة المباشرة",
         narration:
-          "نطلب user[\"الاسم\"]: لا تفتيش متسلسل ولا عدّ — اليد تقفز إلى الدراج مباشرة. هذه سرعة القاموس: حساب التجزئة يقود إلى الموضع. وإن طلبتم مفتاحًا لا وجود له أومض إنذار KeyError فورًا.",
+          "الفكرة: القاموس يقفز إلى القيمة مباشرة من مفتاحها دون مسح الأدراج واحدًا واحدًا، أما القائمة فتفحص خانة بعد خانة. على المسرح السطر ⁦user[\"المدينة\"]⁩ يطلق شارة المفتاح فتهبط على الدرج مباشرة، بينما يمسح الإطار القائمة الموازية في ⁦4 scans⁩. مثال بالأرقام: القائمة احتاجت 4 فحوص لتصل إلى «المدينة»، والقاموس احتاج قفزة واحدة وأعطى ⁦\"الرياض\"⁩. خطأ شائع: يظن مبتدئٌ أن القاموس يبحث عن القيمة بمسح كل المفاتيح فيبطؤ كلما كبر، والصحيح أن التجزئة تقوده إلى الموضع مباشرة. في الواقع: طلب مفتاح غير موجود مثل ⁦user[\"الهاتف\"]⁩ يرفع ⁦KeyError: 'الهاتف'⁩.",
         duration: 12,
       },
       {
         id: "get",
         title: "جلب بلا انهيار",
         narration:
-          "الطلب نفسه بأداة أخرى: get(\"البريد\") يمرّ الآن — المفتاح غير موجود، فتعود القيمة الافتراضية بهدوء بدل الإنذار. هكذا تكتب الخدمات الحقيقية كودًا لا ينكسر عند نقص بيانات.",
+          "الفكرة: الدالة ⁦get⁩ تجلب القيمة وتعيد بديلًا تحدده أنت إن غاب المفتاح، فلا ينهار البرنامج. على المسرح السطر ⁦user.get(\"الهاتف\", \"—\")⁩ يبحث عن مفتاح ليس بين الأدراج الثلاثة، فتظهر علامة الغياب ثم تعود الشارة ⁦\"—\"⁩ إلى الجيب بدل الإنذار. مثال بالأرقام: النتيجة ⁦\"—\"⁩، وعدد الأزواج بعد الاستدعاء يبقى ⁦3⁩ كما كان. خطأ شائع: يظن مبتدئٌ أن ⁦get⁩ تضيف المفتاح المفقود إلى القاموس، والصحيح أنها تقرأ فقط، فيبقى ⁦len(user)⁩ يساوي ⁦3⁩. في الواقع: الكود الذي يقرأ إعدادات أو ردود خوادم ناقصة يستعمل ⁦get⁩ كي لا ينكسر عند فقد حقل.",
         duration: 11,
       },
       {
         id: "items",
         title: "الأزواج بترتيب الإدراج",
         narration:
-          "حلقة for مع items() تمرّ الآن على الأدراج الثلاثة: أول درج دخل أول درج يُستقبل، ثم الثاني ثم الثالث — منذ بايثون 3.7 هذا الترتيب مكفول بالتعريف لا بالحظ. كل دورة تسلّم متغيرين معًا: مفتاحًا وقيمته.",
+          "الفكرة: ⁦for k, v in user.items()⁩ تمرّ على الأزواج وتسلّم في كل دورة مفتاحًا وقيمته معًا، وبترتيب الإدراج الذي كُتبت به. على المسرح الأدراج الثلاثة تُعرض بالترتيب: الاسم ثم المدينة ثم العمر، والسطر ⁦print(user)⁩ تحته نتيجته مرتبة كذلك. مثال بالأرقام: الدورات 3، وفي الثالثة يكون المفتاح ⁦\"العمر\"⁩ وقيمته ⁦27⁩، ويطبع ⁦print(user)⁩ القاموس كله بالترتيب نفسه. خطأ شائع: يظن مبتدئٌ أن ترتيب القاموس عشوائي أو أبجدي، والصحيح أنه ترتيب الإضافة نفسه ولا يتغير بتغيير الحروف. في الواقع: توثيق بايثون يكفل منذ الإصدار 3.7 أن القاموس يحفظ ترتيب الإدراج.",
         duration: 12,
       },
       {
         id: "comprehension",
         title: "قاموس يولد في سطر",
         narration:
-          "سطر واحد يشتغل أمامكم: {name: len(name) for name in names} — كل اسم يمرّ عبر المصنع فيخرج مفتاحًا مع قيمة طوله. أدراج جديدة تُثبَّت بترتيب المرور: قاموس كامل وُلد من مصدر مسحته for واحدة.",
+          "الفكرة: فهم القاموس يبني قاموسًا جديدًا في سطر واحد من مصدر تمرّ عليه ⁦for⁩، فيتحول كل عنصر إلى مفتاح وقيمة. على المسرح السطر ⁦squares = {n: n**2 for n in (1, 2, 3)}⁩ يعمل فتُثبَّت الأدراج بترتيب المرور، وتحته الناتج ⁦{ 1: 1, 2: 4, 3: 9 }⁩. مثال بالأرقام: العناصر 3 فنتج 3 أزواج، وقيمة المفتاح ⁦3⁩ هي ⁦9⁩ لأن ⁦3**2⁩ تساوي ⁦9⁩. خطأ شائع: يظن مبتدئٌ أن الفهم يعدّل قاموسًا قديمًا، والصحيح أنه يبني قاموسًا جديدًا في كل مرة ولا يمسّ المصدر. في الواقع: يستعمل المبرمجون هذه الصيغة لقلب جدول بيانات إلى قاموس قابل للبحث بسطر واحد. سؤال سريع: كم يساوي ⁦squares[3]⁩ بعد هذا السطر؟ أ) ⁦6⁩ ب) ⁦9⁩ ج) ⁦KeyError⁩. الجواب: ب — المفتاح ⁦3⁩ موجود وقيمته ⁦3**2⁩ أي ⁦9⁩.",
         duration: 13,
       },
     ],
@@ -101,35 +101,35 @@ export const pyDicts: BilingualConcept = {
         id: "cabinet",
         title: "A label on every drawer",
         narration:
-          "A cabinet of three drawers stands before you, a label over its value on each: \"name\", \"city\", \"age\". Each drawer is a complete pair: a key leading to a value — this is the dictionary {key: value}.",
+          "The idea: A dictionary stores pairs, each key leading to its value, and is written in curly braces. On stage the line user = {\"الاسم\": \"سارة\", …} and a cabinet with 3 drawers, each with the key label above its value. Worked example: user holds three pairs, name, city and age, the age value is 27, so len(user) gives 3. Common mistake: Beginners think a value is read by numeric position like user[0] — in truth the key is the address, so KeyError: 0 appears. In real life: dictionaries are the shape in which JSON data arrives in Python, where every object becomes a dictionary.",
         duration: 11,
       },
       {
         id: "lookup",
         title: "The direct jump",
         narration:
-          "We request user[\"name\"]: no rummaging, no counting — the hand jumps straight to the drawer. That's the dictionary's speed: the hash computation leads to the slot. Ask for a key that doesn't exist and a KeyError alarm flashes at once.",
+          "The idea: A dictionary jumps straight to the value from its key without scanning the drawers one by one, while a list inspects cell after cell. On stage the line user[\"المدينة\"] launches the key chip which lands on its drawer directly, while the frame scans the parallel list in 4 scans. Worked example: the list needed 4 checks to reach \"city\", the dictionary needed one jump and gave \"الرياض\". Common mistake: Beginners think a dictionary looks for a value by scanning every key, so it slows as it grows — in truth hashing leads it straight to the slot. In real life: asking for a missing key such as user[\"الهاتف\"] raises KeyError: 'الهاتف'.",
         duration: 12,
       },
       {
         id: "get",
         title: "Fetching without crashing",
         narration:
-          "Same request, different tool: get(\"email\") passes through now — the key is missing, so the default value returns calmly instead of an alarm. This is how real services write code that doesn't shatter when data is incomplete.",
+          "The idea: The function get fetches the value and returns a fallback you choose if the key is missing, so the program does not crash. On stage the line user.get(\"الهاتف\", \"—\") looks for a key that is not among the three drawers, the missing mark appears, then the chip \"—\" returns to the pocket instead of an alarm. Worked example: the result is \"—\", and the number of pairs after the call stays 3 as it was. Common mistake: Beginners think get adds the missing key to the dictionary — in truth it only reads, so len(user) stays 3. In real life: code that reads settings or incomplete server replies uses get so it does not break when a field is missing.",
         duration: 11,
       },
       {
         id: "items",
         title: "Pairs in insertion order",
         narration:
-          "A for loop with items() is walking the three drawers now: the first drawer to enter is the first received, then the second, then the third — since Python 3.7 this order is guaranteed by definition, not luck. Each turn delivers two variables together: the key and its value.",
+          "The idea: for k, v in user.items() walks the pairs and hands over a key and its value together each turn, in the insertion order they were written in. On stage the three drawers show in order: name, then city, then age, and the line print(user) beneath carries its result in the same order. Worked example: there are 3 turns, in the third the key is \"العمر\" and its value 27, and print(user) prints the whole dictionary in the same order. Common mistake: Beginners think a dictionary's order is random or alphabetical — in truth it is the order of insertion and does not change with the letters. In real life: the Python documentation guarantees since version 3.7 that a dictionary keeps insertion order.",
         duration: 12,
       },
       {
         id: "comprehension",
         title: "A dictionary born in one line",
         narration:
-          "One line is at work before you: {name: len(name) for name in names} — each name passes through the factory and emerges as a key paired with its length. New drawers mount in pass order: an entire dictionary born from one source swept by a single for.",
+          "The idea: A dictionary comprehension builds a new dictionary in one line from a source that a for walks over, turning each item into a key and a value. On stage the line squares = {n: n**2 for n in (1, 2, 3)} runs and the drawers mount in pass order, with the result { 1: 1, 2: 4, 3: 9 } beneath. Worked example: there are 3 items so 3 pairs came out, and the value of key 3 is 9 because 3**2 equals 9. Common mistake: Beginners think the comprehension edits an old dictionary — in truth it builds a new dictionary each time and does not touch the source. In real life: programmers use this form to turn a table of data into a searchable dictionary in one line. Quick check: what does squares[3] equal after this line? a) 6 b) 9 c) KeyError. Answer: b — the key 3 exists and its value is 3**2, that is 9.",
         duration: 13,
       },
     ],

@@ -18,6 +18,20 @@ export const ipAddressQuiz: QuizQuestion[] = [
       ar: ["255", "256", "128", "999"],
       en: ["255", "256", "128", "999"],
     },
+    wrongWhy: {
+      ar: [
+      "",
+      "القيمة 256 تحتاج 9 بتات، بينما الثُمانية تُخزَّن في 8 بتات فقط.",
+      "128 تدخل فعليًا في 8 بتات لكنها ليست أكبر رقم يمثله 8 بتات؛ الأقصى هو 11111111 = 255.",
+      "يتجاوز 999 أقصى ما تمثله 8 بتات وهو 255، فلا يمكن تخزينه في ثُمانية واحدة.",
+      ],
+      en: [
+      "",
+      "256 would need 9 bits, while an octet is stored in only 8 bits.",
+      "128 does fit in 8 bits but is not the largest 8-bit number; the maximum is 11111111 = 255.",
+      "999 exceeds the most 8 bits can represent (255), so it cannot be stored in a single octet.",
+      ],
+    },
     correctIndex: 0,
     explanation: {
       ar: "الثُمانية تُخزَّن في 8 بتات، وأكبر رقم يمثله 8 بتات هو 11111111 أي 255. القيمة 256 تحتاج 9 بتات.",
@@ -35,6 +49,20 @@ export const ipAddressQuiz: QuizQuestion[] = [
     options: {
       ar: ["192.168.1.0", "192.168.0.0", "192.168.1.10", "192.168.1.255"],
       en: ["192.168.1.0", "192.168.0.0", "192.168.1.10", "192.168.1.255"],
+    },
+    wrongWhy: {
+      ar: [
+      "",
+      "التصفير هنا تجاوز الحد: صُفِّر جزء من الـ24 بت المخصصة للشبكة، والصحيح تصفير آخر 8 بتات (جزء المضيف) فقط.",
+      "هذا هو العنوان الأصلي دون تغيير؛ جزء المضيف في آخر 8 بتات لم يُصفَّر.",
+      "جزء المضيف هنا ضُبط على 255 بدلًا من تصفير آخر 8 بتات.",
+      ],
+      en: [
+      "",
+      "Zeroing went too far here: part of the 24-bit network portion was wiped, when only the last 8 bits (host portion) should be zeroed.",
+      "That is the original address unchanged; the host portion in the last 8 bits was never zeroed.",
+      "The host portion here is set to 255 instead of zeroing the last 8 bits.",
+      ],
     },
     correctIndex: 0,
     explanation: {
@@ -98,6 +126,20 @@ export const ipAddressQuiz: QuizQuestion[] = [
       ar: ["192.168.1.10", "8.8.8.8", "93.184.216.34", "1.1.1.1"],
       en: ["192.168.1.10", "8.8.8.8", "93.184.216.34", "1.1.1.1"],
     },
+    wrongWhy: {
+      ar: [
+      "",
+      "عنوان عام معروف لخادم DNS، وليس ضمن المدى الخاص 192.168.x.x المحجوز للشبكات المنزلية والمكتبية.",
+      "ليست ضمن المدى الخاص 192.168.x.x؛ فهي من العناوين العامة المعروفة لخوادم DNS.",
+      "المدى الخاص يقتصر على 192.168.x.x، وهذا من عناوين خوادم DNS العامة المعروفة أيضًا.",
+      ],
+      en: [
+      "",
+      "A well-known public DNS server address, not part of the private 192.168.x.x range reserved for home and office networks.",
+      "Not within the private 192.168.x.x range; it is one of the well-known public DNS server addresses.",
+      "The private range is only 192.168.x.x, and this is another well-known public DNS server address.",
+      ],
+    },
     correctIndex: 0,
     explanation: {
       ar: "المدى 192.168.x.x من العناوين الخاصة المحجوزة للشبكات المنزلية والمكتبية؛ البقية عناوين عامة معروفة لخوادم DNS.",
@@ -118,6 +160,20 @@ export const dnsQuiz: QuizQuestion[] = [
     options: {
       ar: ["يُحيل إلى خادم .com", "يجيب بالعنوان مباشرة", "يحفظ الاستعلام للتحقق", "يرفض الاستعلام"],
       en: ["Refers to the .com server", "Answers with the address directly", "Stores the query for verification", "Rejects the query"],
+    },
+    wrongWhy: {
+      ar: [
+      "",
+      "الجذر لا يعرف العناوين النهائية أصلًا، فلا يملك ما يُجيب به؛ دوره الإحالة لا تقديم العنوان.",
+      "حفظ الاستعلام للتحقق ليس من دور الجذر؛ دوره أن يحيل السائل إلى خادم النطاق الأعلى المسؤول عن الامتداد.",
+      "لا رفض هنا؛ الخادم الجذري يُحيل السائل إلى خادم .com المسؤول عن الامتداد.",
+      ],
+      en: [
+      "",
+      "The root never knows final addresses, so it has nothing to answer with — its role is referral, not handing out an address.",
+      "Storing the query for verification is not the root's role — it refers the asker to the TLD server responsible for the extension.",
+      "No rejection happens here — the root server refers the asker to the .com server responsible for the extension.",
+      ],
     },
     correctIndex: 0,
     explanation: {
@@ -153,6 +209,20 @@ export const dnsQuiz: QuizQuestion[] = [
     options: {
       ar: ["يحدد مدة صلاحية الإجابة المخزنة", "يشفّر الاستعلام", "يضاعف سرعة الشبكة", "يحوِّل الاسم إلى عنوان"],
       en: ["Sets how long the cached answer stays valid", "Encrypts the query", "Doubles network speed", "Converts names to addresses"],
+    },
+    wrongWhy: {
+      ar: [
+      "",
+      "التشفير خارج عمل TTL تمامًا؛ وظيفته الوحيدة منح الإجابة المخزنة صلاحية مؤقتة.",
+      "لا يضاعف TTL السرعة؛ دوره منح الإجابة صلاحية مؤقتة، وبعد انتهائها يجب إعادة الاستعلام.",
+      "دور سجل TTL ليس التحويل؛ هو يمنح الإجابة المخزنة صلاحية مؤقتة، وبعد انتهائها يجب إعادة الاستعلام.",
+      ],
+      en: [
+      "",
+      "Encryption is entirely outside TTL's job — its sole role is granting the stored answer temporary validity.",
+      "TTL does not double speed — its role is temporary validity for the answer, and once it expires the query must be repeated.",
+      "Conversion is not the TTL record's role — it grants the stored answer temporary validity, and once that expires the query must be repeated.",
+      ],
     },
     correctIndex: 0,
     explanation: {

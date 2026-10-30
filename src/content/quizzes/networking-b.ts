@@ -294,6 +294,20 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "2xx — the request succeeded",
         ],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "الـ 5xx مثل 500 مسؤوليتها على الخادم، بينما 404 خطأ في الطلب نفسه: العنوان المطلوب غير موجود.",
+        "إعادة التوجيه ليست معنى 404؛ فهو من فئة 4xx يعني أن العنوان المطلوب غير موجود أصلًا.",
+        "النجاح نقيض 404؛ فهو رمز خطأ يفيد بأن العنوان المطلوب غير موجود.",
+        ],
+        en: [
+        "",
+        "5xx errors like 500 are the server's fault, while 404 is a request error: the requested address doesn't exist.",
+        "Redirecting is not what 404 means; it belongs to the 4xx class: the requested address doesn't exist at all.",
+        "Success is the opposite of 404, which is an error code saying the requested address doesn't exist.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "فئة 4xx أخطاء الطلب نفسه و404 أشهرها: العنوان المطلوب غير موجود. أما 5xx مثل 500 فمسؤوليتها على الخادم.",
@@ -322,6 +336,20 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "They differ in name only",
         ],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "الفرق الجوهري في فعل الطلب لا في السرعة: GET يجلب المورد كما هو، وPOST يرسل بيانات لمعالجتها.",
+        "دور POST أوسع من الصور: يرسل بيانات ليعالجها الخادم كتسجيل نموذج أو رفع ملف.",
+        "الاختلاف في الفعل نفسه: GET يجلب موردًا دون تغييره، وPOST يرسل بيانات للمعالجة، فليس التسمية فقط.",
+        ],
+        en: [
+        "",
+        "The essential difference is the request's verb, not speed: GET fetches the resource unchanged, and POST submits data for processing.",
+        "POST's role is broader than images: it submits data for the server to process, like a form signup or upload.",
+        "The verbs themselves differ: GET fetches a resource unchanged and POST submits data for processing — it's not just the name.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "الطريقة هي فعل الطلب: GET يجلب موردًا كما هو، وPOST يرسل بيانات ليعالجها الخادم كتسجيل نموذج أو رفع ملف.",
@@ -348,6 +376,20 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "Faster page loading",
           "Compression of the exchanged data",
           "A cached copy of the site",
+        ],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "حرف الـ S لا يعني سرعة أكبر؛ معناه تشفير TLS يحول دون أن يفهم أي وسيط على الطريق المحتوى.",
+        "الضغط ليس مما يضيفه الـ S؛ وظيفته تشفير TLS يحمي المحتوى من أي وسيط على الطريق.",
+        "تخزين نسخة من الموقع ليس مما يضيفه الـ S؛ بل تشفير TLS مع الموثوقية عبر شهادة الخادم.",
+        ],
+        en: [
+        "",
+        "The S doesn't mean faster loading; it means TLS encryption that keeps any intermediary on the path from reading the content.",
+        "Compression is not what the S adds; its role is TLS encryption protecting the content from any intermediary on the path.",
+        "Storing a copy of the site is not what the S adds; rather TLS encryption with authenticity via the server's certificate.",
         ],
       },
       correctIndex: 0,
@@ -576,6 +618,20 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "There is no practical difference",
         ],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "جوهر الفرق في الذاكرة لا السرعة: ذو الحالة يمسك جدول اتصالات، وعديم الحالة بلا ذاكرة.",
+        "تعريف عديم الحالة هو الحكم على كل حزمة وحدها بلا ذاكرة — والفرق الجوهري في الذاكرة، لا في قراءة المحتوى.",
+        "عمليًا الفرق واضح: ذو الحالة وحده من يسجّل الطلب الصادر ويممر رده وحده.",
+        ],
+        en: [
+        "",
+        "The essential difference is memory, not speed: stateful keeps a connection table, while stateless has no such memory.",
+        "Stateless is defined as judging each packet alone with no memory — the essential difference is memory, not content reading.",
+        "Practically the difference is clear: it is the stateful firewall that records the outbound request and lets only its reply back in.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "الجدار ذو الحالة يمسك جدول اتصالات فيسجّل الطلب الصادر ويمرر رده وحده؛ أما عديم الحالة فيحكم على كل حزمة وحدها بلا ذاكرة.",
@@ -604,6 +660,20 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "Shut the internet off for the whole network",
         ],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "هذه هي السياسة المعاكسة تمامًا؛ «اسمح للكل» أوسع ثغرة، والمنع الافتراضي لا يمر إلا المذكور صراحة.",
+        "نطاق المنع الافتراضي الكل: حظر كل شيء إلا ما سمحت به قاعدة صريحة، فلا يقتصر على فئة كالأجهزة القديمة.",
+        "ما تسمح به القاعدة الصريحة يمرّ؛ فالمنع الافتراضي ليس قطعًا تامًا للإنترنت عن الشبكة كلها.",
+        ],
+        en: [
+        "",
+        "This is the exact opposite policy: allow-all is the widest hole, whereas default deny passes only the explicitly listed.",
+        "Default deny's scope is everything: block all except what an explicit rule permits, not just a subset like old devices.",
+        "What an explicit rule permits still passes; default deny is not a total cut-off of the internet for the whole network.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "المنع الافتراضي يقلب السؤال: لا يمر إلا المذكور صراحة، فتصغر القائمة البيضاء ويصبح الشذوذ واضحًا؛ وعكسه «اسمح للكل» أوسع ثغرة.",
@@ -630,6 +700,20 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "Allowed; the permit came later",
           "Held until a third rule is added",
           "Both rules apply simultaneously",
+        ],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "مكان السماح في السطر الثاني لا ينفعه؛ أول تطابق يوقف البحث قبل الوصول إليه.",
+        "لا انتظار لقاعدة ثالثة؛ أول تطابق يحسم النتيجة، والسطر الأول طابق الحزمتين فعلًا.",
+        "قاعدة واحدة تحسم لا اثنتان؛ الفحص يتوقف عند أول تطابق فلا تُطبَّق القاعدتان معًا.",
+        ],
+        en: [
+        "",
+        "The permit's later position doesn't help: the first match ends the search before it is ever reached.",
+        "No waiting for a third rule: the first match decides the result, and line 1 has already matched these packets.",
+        "One rule decides, not two: checking stops at the first match, so the rules are never applied together.",
         ],
       },
       correctIndex: 0,

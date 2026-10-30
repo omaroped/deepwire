@@ -27,8 +27,19 @@
  *
  * First tranche (this law's birth): nat, rb-pid, rb-actuators, rb-frames,
  * rb-ik, rb-fsm — 48 mcq questions, 144 wrong answers, both corpora
- * (docs/evidence/D/CODE/quiz-why-green.txt). The remaining concepts are
- * tracked debt the ratchet must absorb.
+ * (docs/evidence/D/CODE/quiz-why-green.txt).
+ *
+ * Second tranche: dhcp, dns, firewall, http-https, ip-address — BANK-ONLY
+ * concepts (the D16 networking rebuild keeps their quizzes in the production
+ * banks; no course-package quiz.yaml exists for them). §C amended from
+ * "both corpora must exist" to a corpus manifest: a ratcheted concept is
+ * pinned on EVERY corpus it participates in (≥ 1 required). This admits
+ * bank-only concepts without loosening anything — compliance enforcement
+ * in the §A/§B loops above is unchanged and hits every ratcheted concept
+ * for every corpus it has. Red record (the old §C check cannot ratchet
+ * bank-only concepts at all): docs/evidence/D/CODE/quiz-why-tranche2-red.txt;
+ * green: quiz-why-tranche2-green.txt. Remaining concepts are tracked debt
+ * the ratchet must absorb.
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -41,7 +52,7 @@ const COURSES = join(ROOT, "courses");
 const BANKS = join(ROOT, "src/content/quizzes/index.ts");
 
 /* ---------- C. the ratchet (grow only) ---------- */
-const RATCHET = ["nat", "rb-pid", "rb-actuators", "rb-frames", "rb-ik", "rb-fsm"];
+const RATCHET = ["nat", "rb-pid", "rb-actuators", "rb-frames", "rb-ik", "rb-fsm", "dhcp", "dns", "firewall", "http-https", "ip-address"];
 
 const cap = (s) => s.length <= 240;
 const clean = (s) => typeof s === "string" && s.trim().length > 0 && s.trim() !== "»«";
@@ -131,11 +142,20 @@ for (const [concept, bank] of Object.entries(ALL_QUIZ_BANKS)) {
   }
 }
 
-/* ---------- C. ratchet pins ---------- */
-strictEq("§C quiz-why ratchet (grow only — was 0 at birth, red record quiz-why-red.txt)", RATCHET.length, 6);
+/* ---------- C. ratchet pins (corpus manifest) ---------- */
+// Which corpora each ratcheted concept participates in. Compliance in every
+// listed corpus is enforced by the §A/§B loops above for ratcheted concepts;
+// the manifest only pins EXISTENCE so a corpus can never silently vanish.
+const CORPUS = {
+  nat: ["yaml", "bank"], "rb-pid": ["yaml", "bank"], "rb-actuators": ["yaml", "bank"],
+  "rb-frames": ["yaml", "bank"], "rb-ik": ["yaml", "bank"], "rb-fsm": ["yaml", "bank"],
+  dhcp: ["bank"], dns: ["bank"], firewall: ["bank"], "http-https": ["bank"], "ip-address": ["bank"],
+};
+strictEq("§C quiz-why ratchet (grow only — was 0 at birth, 6 at tranche 1; red records quiz-why-red.txt / quiz-why-tranche2-red.txt)", RATCHET.length, 11);
 for (const c of RATCHET) {
-  ok(`§C ratcheted concept ${c}: course-package quiz.yaml must exist`, existsSync(join(COURSES, "networking", "concepts", c, "quiz.yaml")) || existsSync(join(COURSES, "robotics", "concepts", c, "quiz.yaml")));
-  ok(`§C ratcheted concept ${c}: production bank must exist`, Array.isArray(ALL_QUIZ_BANKS[c]) && ALL_QUIZ_BANKS[c].length > 0);
+  ok(`§C ratcheted concept ${c}: listed in the corpus manifest with at least one corpus`, Array.isArray(CORPUS[c]) && CORPUS[c].length > 0);
+  if (CORPUS[c].includes("yaml")) ok(`§C ratcheted concept ${c}: yaml corpus present`, existsSync(join(COURSES, "networking", "concepts", c, "quiz.yaml")) || existsSync(join(COURSES, "robotics", "concepts", c, "quiz.yaml")));
+  if (CORPUS[c].includes("bank")) ok(`§C ratcheted concept ${c}: production bank present`, Array.isArray(ALL_QUIZ_BANKS[c]) && ALL_QUIZ_BANKS[c].length > 0);
 }
 
 /* ---------- verdict + visible debt ---------- */

@@ -1,0 +1,56 @@
+✓ §A networking/nat nat-q1: explanation still teaches (bilingual)
+✓ §A networking/nat nat-q2: explanation still teaches (bilingual)
+✓ §A networking/nat nat-q3: explanation still teaches (bilingual)
+✓ §A networking/nat nat-q6: explanation still teaches (bilingual)
+✓ §A networking/nat nat-q7: explanation still teaches (bilingual)
+✓ §A networking/nat nat-q8: explanation still teaches (bilingual)
+✓ §A networking/nat nat-q9: explanation still teaches (bilingual)
+✓ §A robotics/rb-frames rb-frames-q1: explanation still teaches (bilingual)
+✓ §A robotics/rb-frames rb-frames-q2: explanation still teaches (bilingual)
+✓ §A robotics/rb-frames rb-frames-q3: explanation still teaches (bilingual)
+✓ §A robotics/rb-frames rb-frames-q6: explanation still teaches (bilingual)
+✓ §A robotics/rb-frames rb-frames-q7: explanation still teaches (bilingual)
+✓ §A robotics/rb-frames rb-frames-q8: explanation still teaches (bilingual)
+✓ §A robotics/rb-frames rb-frames-q9: explanation still teaches (bilingual)
+✓ §A robotics/rb-frames rb-frames-q10: explanation still teaches (bilingual)
+✓ §A robotics/rb-fsm rb-fsm-q1: explanation still teaches (bilingual)
+✓ §A robotics/rb-fsm rb-fsm-q2: explanation still teaches (bilingual)
+✓ §A robotics/rb-fsm rb-fsm-q3: explanation still teaches (bilingual)
+✓ §A robotics/rb-pid rb-pid-q1: explanation still teaches (bilingual)
+✓ §A robotics/rb-pid rb-pid-q2: explanation still teaches (bilingual)
+✓ §A robotics/rb-pid rb-pid-q3: explanation still teaches (bilingual)
+✓ §A robotics/rb-pid rb-pid-q6: explanation still teaches (bilingual)
+✓ §A robotics/rb-pid rb-pid-q7: explanation still teaches (bilingual)
+✓ §A robotics/rb-pid rb-pid-q9: explanation still teaches (bilingual)
+✓ §A robotics/rb-ik rb-ik-q1: explanation still teaches (bilingual)
+✓ §A robotics/rb-ik rb-ik-q2: explanation still teaches (bilingual)
+✓ §A robotics/rb-ik rb-ik-q3: explanation still teaches (bilingual)
+✓ §A robotics/rb-actuators rb-actuators-q1: explanation still teaches (bilingual)
+✓ §A robotics/rb-actuators rb-actuators-q2: explanation still teaches (bilingual)
+✓ §A robotics/rb-actuators rb-actuators-q3: explanation still teaches (bilingual)
+✓ §C quiz-why ratchet (grow only — was 0 at birth, 6 at tranche 1; red records quiz-why-red.txt / quiz-why-tranche2-red.txt)
+✓ §C ratcheted concept nat: course-package quiz.yaml must exist
+✓ §C ratcheted concept nat: production bank must exist
+✓ §C ratcheted concept rb-pid: course-package quiz.yaml must exist
+✓ §C ratcheted concept rb-pid: production bank must exist
+✓ §C ratcheted concept rb-actuators: course-package quiz.yaml must exist
+✓ §C ratcheted concept rb-actuators: production bank must exist
+✓ §C ratcheted concept rb-frames: course-package quiz.yaml must exist
+✓ §C ratcheted concept rb-frames: production bank must exist
+✓ §C ratcheted concept rb-ik: course-package quiz.yaml must exist
+✓ §C ratcheted concept rb-ik: production bank must exist
+✓ §C ratcheted concept rb-fsm: course-package quiz.yaml must exist
+✓ §C ratcheted concept rb-fsm: production bank must exist
+✗ §C ratcheted concept dhcp: course-package quiz.yaml must exist — got false, want true
+✓ §C ratcheted concept dhcp: production bank must exist
+✗ §C ratcheted concept dns: course-package quiz.yaml must exist — got false, want true
+✓ §C ratcheted concept dns: production bank must exist
+✗ §C ratcheted concept firewall: course-package quiz.yaml must exist — got false, want true
+✓ §C ratcheted concept firewall: production bank must exist
+✗ §C ratcheted concept http-https: course-package quiz.yaml must exist — got false, want true
+✓ §C ratcheted concept http-https: production bank must exist
+✗ §C ratcheted concept ip-address: course-package quiz.yaml must exist — got false, want true
+✓ §C ratcheted concept ip-address: production bank must exist
+quiz-wrong-answer-why: yaml 90/192 wrong answers explained (64 mcq) · banks 96/384 (128 mcq) · ratchet 11
+quiz-wrong-answer-why: ⏳ tracked debt — concepts still to explain (ratchet must grow over them): mac-address, osi, packets, ports, py-conditions, py-dicts, py-exceptions, py-files, py-functions, py-libraries, py-lists, py-loops, py-modules, py-oop, py-operators, py-sets, py-tuples, py-types, py-variables, rb-ai, rb-kinematics, rb-localization, rb-planning, rb-ros, rb-safety, rb-see-think-act, rb-sensors, rb-slam, rb-vision, router-switch, subnetting, tcp-udp, tls, vpn
+quiz-wrong-answer-why: ✗ 5 failure(s) — FINISH-LINE §3

@@ -532,6 +532,20 @@ const dhcpQuiz: QuizQuestion[] = [
         "A brand-new MAC address",
       ],
     },
+    wrongWhy: {
+      ar: [
+      "",
+      "الباقة الكاملة تضم قناع الشبكة والبوابة وعناوين DNS ومدة الإيجار — لا اسم مستخدم ولا كلمة مرور.",
+      "في الرسالة الواحدة التي يرسلها خادم DHCP القناع والبوابة وعناوين DNS — لا رقم منفذ ثابت للجهاز.",
+      "ما يحتاجه الجهاز للعمل والخروج إلى الإنترنت هو القناع والبوابة وعناوين DNS ومدة الإيجار، لا عنوان MAC جديد.",
+      ],
+      en: [
+      "",
+      "The full bundle holds the subnet mask, gateway, DNS addresses and the lease — no user name or password among its items.",
+      "The one-message bundle from the DHCP server carries mask, gateway and DNS — not a fixed port number for the device.",
+      "What the device needs to work and reach the internet is the mask, gateway, DNS addresses and the lease — not a brand-new MAC.",
+      ],
+    },
     correctIndex: 0,
     explanation: {
       ar: "الباقة الكاملة تضم العنوان والقناع والبوابة وعناوين DNS ومدة الإيجار — كل ما يحتاجه الجهاز للعمل والخروج إلى الإنترنت في رسالة واحدة.",
@@ -560,6 +574,20 @@ const dhcpQuiz: QuizQuestion[] = [
         "Your public IP address has changed",
       ],
     },
+    wrongWhy: {
+      ar: [
+      "",
+      "السرعة ليست مما يدل عليه 169.254؛ المدى ذاته لافتة يقرؤها فنيو الدعم على أن خادم DHCP لم يجب.",
+      "لا صلة لشبكة الجيران بالأمر؛ معنى 169.254.x.x أن خادم DHCP لم يجيب فعيّن الجهاز لنفسه عنوانًا ذاتيًا.",
+      "العنوان الذاتي APIPA يظهر في إعدادات الجهاز حين لا يجيبه خادم DHCP؛ لا علاقة له بتغيُّر عنوان IP العام.",
+      ],
+      en: [
+      "",
+      "Speed isn't what 169.254 indicates; the range itself is the sign support techs read that no DHCP server answered.",
+      "Your neighbors' network has nothing to do with it; 169.254.x.x means no DHCP server answered, so the device self-assigned its own address.",
+      "The self-assigned APIPA address appears in the device's own settings when no DHCP server answers; it has nothing to do with your public IP changing.",
+      ],
+    },
     correctIndex: 0,
     explanation: {
       ar: "المدى 169.254.x.x هو العنوان الذاتي (APIPA): يظهر حين لا يجيبه خادم DHCP — لافتة يقرؤها فنيو الدعم فورًا قبل أي فحص آخر.",
@@ -577,6 +605,20 @@ const dhcpQuiz: QuizQuestion[] = [
     options: {
       ar: ["عند منتصف مدة الإيجار تقريبًا", "بعد انتهاء الإيجار بأسبوع", "كل ستين ثانية دون توقف", "عند إغلاق الجهاز فقط"],
       en: ["Around the halfway point of the lease", "A week after the lease expires", "Every sixty seconds nonstop", "Only when the device shuts down"],
+    },
+    wrongWhy: {
+      ar: [
+      "",
+      "الفرص المتعددة لا تبقى بعد انتهاء الإيجار؛ التجديد عند منتصف المدة هو ما يمنع انقطاع الشبكة.",
+      "لا داعي لتكرار التجديد كل ستين ثانية؛ التجديد المبكر عند منتصف المدة يجدد العنوان بصمت.",
+      "التجديد يجري أثناء عمل الجهاز عند منتصف المدة قبل انتهاء الإيجار، لا عند إغلاقه.",
+      ],
+      en: [
+      "",
+      "The several chances don't survive past lease expiry; it's the halfway renewal that keeps your connection from dropping.",
+      "No need to repeat renewal every sixty seconds; early renewal at the halfway mark renews the address silently.",
+      "Renewal happens while the device is working, at the halfway point before expiry — not only at shut-down.",
+      ],
     },
     correctIndex: 0,
     explanation: {

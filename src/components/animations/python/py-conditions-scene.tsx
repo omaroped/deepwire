@@ -40,6 +40,7 @@ import {
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { PyConditionsMobileScene } from "./py-conditions-scene-mobile";
+import { StepTernary } from "./py-conditions-scene-ternary";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";
@@ -120,6 +121,14 @@ function StepFork({ labels: L }: { labels: PyConditionsLabels }) {
         <circle cx={352} cy={164} r={19} fill="none" stroke={GREEN} strokeWidth={1.2} strokeDasharray="3 3" opacity={0.8} />
       </motion.g>
       <FooterChip x={480} y={478} label={L.s1Verdict} color={GREEN} delay={3.5} />
+      {/* D15 §8: the question as code; score = 95 makes it True (python3) */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.4 }}>
+        <PyCodePanel x={40} y={140} w={230} active={1} lines={[
+          [["score", VIOLET], [" = ", INK2], ["95", AMBER]],
+          [["if ", AMBER], ["score >= 90", CYAN], [":", INK2]],
+        ]} />
+        <PyVarsTable x={700} y={140} w={200} title={L.varsTitle} rows={[{ name: "score", value: "95", fresh: true }]} />
+      </motion.g>
     </motion.g>
   );
 }
@@ -165,7 +174,7 @@ function StepTwo({ labels: L }: { labels: PyConditionsLabels }) {
           body just wrote (fresh); the machine cell keeps its dock */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.9, duration: 0.5 }}>
         <PyVarsTable x={690} y={290} w={200} title={L.varsTitle}
-          rows={[{ name: "grade", value: PY_CONDITIONS_SCENE_X1.trim(), fresh: true }]} />
+          rows={[{ name: "score", value: "95" }, { name: "grade", value: PY_CONDITIONS_SCENE_X1.trim(), fresh: true }]} />
       </motion.g>
       <Stamp x={730} y={205} delay={2.85}>
         <Lbl x={730} y={205} size={18} weight={800} fill={GREEN}>{PY_CONDITIONS_SCENE_X1.trim()}</Lbl>
@@ -250,6 +259,13 @@ function StepChain({ labels: L }: { labels: PyConditionsLabels }) {
       {/* the dot enters the top, falls gate to gate, then turns into the winner */}
       <TravelDot xs={S2_DOT.xs} ys={S2_DOT.ys} times={S2_DOT.times} delay={0.9} dur={2.2} />
       <FooterChip x={480} y={478} label={L.firstTrue} color={GREEN} delay={3.6} />
+      {/* D15 §8: score = 85 fails 90, passes 80 → grade "جيد" (python3) */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.4, duration: 0.4 }}>
+        <PyVarsTable x={640} y={160} w={220} title={L.varsTitle} rows={[
+          { name: "score", value: "85" },
+          { name: "grade", value: `\u2066${PY_CONDITIONS_SCENE_T7[1][0]}\u2069`, fresh: true },
+        ]} />
+      </motion.g>
     </motion.g>
   );
 }
@@ -328,71 +344,15 @@ function StepNested({ labels: L, stepT }: { labels: PyConditionsLabels; stepT: n
       <g opacity={win(t, 0.88, 0.96)}>
         <Chip x={480} y={478} label={L.s4Return} color={ACC} fontSize={12.5} h={28} />
       </g>
-    </motion.g>
-  );
-}
-
-/* ---------- Step 5: choosing in one line ---------- */
-
-function StepTernary({ labels: L }: { labels: PyConditionsLabels }) {
-  return (
-    <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill={INK2}>{L.s5Hint}</Lbl>
-      <Lbl x={480} y={128} size={12.5} fill={INK2}>{L.ternaryLine}</Lbl>
-      {/* the one-line ternary (code row, data-dw-code exemption) */}
-      <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, ...EASE }}>
-        {/* the one-line ternary — the D15 shared panel; the row keeps
-            its tspans (all-ASCII fragments) at the authored 15 u */}
-        <PyCodePanel x={170} y={154} w={620} size={15} active={0} lines={[
-          <text key="ternary-row" className="svg-lbl" fontSize={15} dominantBaseline="middle" fill="var(--stage-ink)">
-            <tspan fill={VIOLET}>label</tspan>
-            <tspan fill={INK2}> = </tspan>
-            <tspan fill={GREEN}>{PY_CONDITIONS_SCENE_X3}</tspan>
-            <tspan fill={AMBER}> if </tspan>
-            <tspan fill={CYAN}>score {">="} 60</tspan>
-            <tspan fill={AMBER}> else </tspan>
-            <tspan fill={DANGER}>{PY_CONDITIONS_SCENE_X4}</tspan>
-          </text>,
-        ]} />
-      </motion.g>
-      {/* the lamp feeds the relay */}
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.4 }}>
-        <Bulb x={480} y={248} r={12} />
-        <BulbPulse x={480} y={248} color={GREEN} keys={[0, 1, 0.6]} times={[0, 0.45, 1]} delay={0.9} dur={0.9} />
-        <line x1={480} y1={260} x2={480} y2={292} stroke={INK3} strokeWidth={1.6} />
-        <polygon points="480 288, 464 316, 496 316" fill={ACC} opacity={0.9} />
-      </motion.g>
-      {/* the flip — the beam tilts and settles on the true side */}
-      <motion.g initial={{ rotate: 0 }} animate={{ rotate: [0, -9, 5, -9] }}
-        transition={{ delay: 1.5, duration: 1.3, times: [0, 0.4, 0.7, 1], ease: "easeInOut" }}
-        style={{ transformOrigin: "480px 318px" }}>
-        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.1, duration: 0.5 }}>
-          <Aura x={368} y={318} r={24} color={GREEN} pulse={false} />
-        </motion.g>
-        <line x1={368} y1={318} x2={592} y2={318} stroke={ACC} strokeWidth={3} strokeLinecap="round" />
-        <circle cx={368} cy={318} r={15} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
-        <motion.circle cx={368} cy={318} r={15} fill={GREEN}
-          initial={{ opacity: 0 }} animate={{ opacity: 0.9 }} transition={{ delay: 2.0, duration: 0.4 }} />
-        <motion.g initial={{ opacity: 1 }} animate={{ opacity: 0.4 }} transition={{ delay: 2.0, duration: 0.4 }}>
-          <circle cx={592} cy={318} r={15} fill="var(--card)" stroke={DANGER} strokeWidth={2} />
-        </motion.g>
-      </motion.g>
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.4 }}>
-        <Lbl x={368} y={366} size={12} weight={700} fill={GREEN}>{L.trueChip}</Lbl>
-      </motion.g>
-      <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0.45] }} transition={{ delay: 1.3, duration: 1.2, times: [0, 0.5, 1] }}>
-        <Lbl x={592} y={366} size={12} weight={700} fill={DANGER}>{L.falseChip}</Lbl>
-      </motion.g>
-      {/* the result stamps into the label cell */}
-      <motion.g initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4, ...EASE }}>
-        <MemoryCell x={700} y={296} w={180} h={84} name="label" />
-      </motion.g>
-      <Stamp x={790} y={347} delay={2.9}>
-        <Lbl x={790} y={347} size={18} weight={800} fill={GREEN}>{PY_CONDITIONS_SCENE_X5.trim()}</Lbl>
-      </Stamp>
-      <Stamp x={894} y={292} delay={3.15}>
-        <Check x={894} y={292} size={16} color={GREEN} />
-      </Stamp>
+      {/* D15 §8: the shared panel follows the dive (the bar sits on the
+          row the dot is at); python3: logged_in True, score 95 → "نجم" */}
+      <PyCodePanel x={470} y={290} w={230} size={13} active={t < 0.16 ? 0 : t < 0.5 ? 1 : 2} lines={rows.map((r) =>
+        [[" ".repeat((r.x - 140) / 15), INK2] as [string, string], ...r.parts])} />
+      <PyVarsTable x={720} y={290} w={210} title={L.varsTitle} rows={[
+        { name: "logged_in", value: "True" },
+        { name: "score", value: "95" },
+        ...(vWin > 0 ? [{ name: "badge", value: `\u2066${PY_CONDITIONS_SCENE_X2.trim()}\u2069`, fresh: true }] : []),
+      ]} />
     </motion.g>
   );
 }

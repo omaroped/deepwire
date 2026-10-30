@@ -112,13 +112,27 @@ expect(
 }
 
 /* must-fail (R5.4): a wrong-author commit in a temp clone must fail the gate.
- * The fixture string is itself built from split strings (MF#2). */
+ * The fixture string is itself built from split strings (MF#2).
+ * D18 (w0, 2026-10-30, R7 gate fix): this fixture only ever ran green
+ * standalone. Inside a real pre-commit hook git exports GIT_DIR /
+ * GIT_INDEX_FILE (and friends), the spawnSync calls inherited them, and
+ * the temp-clone fixture silently operated on the REAL repo's object
+ * database — the wrong-author/token commit never happened in tmp, so the
+ * must-fail proof failed on every hook commit and zero commits could
+ * land (hit live on the D18 chrome commit). The spawns now run with the
+ * GIT_* environment stripped, which is what the fixture always meant. */
+const cleanGitEnv = () => {
+  const env = { ...process.env };
+  for (const k of Object.keys(env)) if (k.startsWith("GIT_")) delete env[k];
+  return env;
+};
 {
   const tmp = mkdtempSync(join(tmpdir(), "d21b-law-"));
   try {
+    const gitEnv = cleanGitEnv();
     mkdirSync(join(tmp, "scripts"), { recursive: true });
     copyFileSync(gatePath, join(tmp, "scripts/gate-author-token.mjs"));
-    const run = (args) => spawnSync("git", args, { cwd: tmp, encoding: "utf8" });
+    const run = (args) => spawnSync("git", args, { cwd: tmp, encoding: "utf8", env: gitEnv });
     run(["init", "-q"]);
     run(["config", "user.name", "Omar"]);
     run(["config", "user.email", "omaroped1@gmail.com"]);
@@ -131,7 +145,7 @@ expect(
     run(["add", "b.txt"]);
     run(["commit", "-qm", "bad"]);
     run(["config", "user.email", "omaroped1@gmail.com"]);
-    const proc = spawnSync("node", [join(tmp, "scripts/gate-author-token.mjs")], { cwd: tmp, encoding: "utf8", timeout: 60_000 });
+    const proc = spawnSync("node", [join(tmp, "scripts/gate-author-token.mjs")], { cwd: tmp, encoding: "utf8", timeout: 60_000, env: gitEnv });
     expect("local gate FAILS a wrong-author clone (must-fail)", proc.status === 1, (proc.stdout ?? "").split("\n").filter((l) => l.includes("✗")).length + " ✗ lines");
     expect("local gate FAILS a token-bearing diff (must-fail)", TOKEN_RE.test(proc.stdout ?? "") || TOKEN_RE.test(proc.stderr ?? ""));
   } finally {

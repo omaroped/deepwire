@@ -1,0 +1,2882 @@
+{
+ "360": [
+  {
+   "id": "/ar/networking/ip-address",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/dns",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/ports",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/mac-address",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/dhcp",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/osi",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/subnetting",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/tcp-udp",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/http-https",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/tls",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/firewall",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-see-think-act",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-actuators",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-sensors",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-pid",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-fsm",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-frames",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-kinematics",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 6,
+    "firstL": 284,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 47,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 47,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-ik",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-localization",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-slam",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-planning",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-vision",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-ros",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-ai",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-safety",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-variables",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-types",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-operators",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-conditions",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-loops",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-functions",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-lists",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-dicts",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-sets",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-tuples",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-oop",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-modules",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-files",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-exceptions",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-libraries",
+   "stepper": {
+    "nextLeft": 203,
+    "prevLeft": 295,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 273.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 57.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  }
+ ],
+ "390": [
+  {
+   "id": "/ar/networking/ip-address",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/dns",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/ports",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/mac-address",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/dhcp",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/osi",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/subnetting",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/tcp-udp",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/http-https",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/tls",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/networking/firewall",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-see-think-act",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-actuators",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-sensors",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-pid",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-fsm",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-frames",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-kinematics",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 6,
+    "firstL": 309,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 52,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 52,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-ik",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-localization",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-slam",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-planning",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-vision",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-ros",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-ai",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/robotics/rb-safety",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-variables",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-types",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-operators",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-conditions",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-loops",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-functions",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-lists",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-dicts",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-sets",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-tuples",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-oop",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-modules",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-files",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-exceptions",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "/ar/python/py-libraries",
+   "stepper": {
+    "nextLeft": 233,
+    "prevLeft": 325,
+    "prevIcon": "-1 1|none",
+    "nextIcon": "-1 1|none"
+   },
+   "progress": {
+    "n": 5,
+    "firstL": 297.8,
+    "lastL": 29,
+    "fills": [
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 63.2,
+      "anchorRight": true,
+      "anchorLeft": true
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     },
+     {
+      "w": 0
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-task: D18-rtl — FINISH-LINE §5 last box: "Arabic reads right to left everywhere: arrows, steppers and progress bars too"   owner: w0   claimed: 2026-10-30T0900Z   heartbeat: 2026-10-30T0900Z
+task: D18-rtl — FINISH-LINE §5 last box: "Arabic reads right to left everywhere: arrows, steppers and progress bars too"   owner: w0   claimed: 2026-10-30T0900Z   heartbeat: 2026-10-30T1030Z
 files: tests/ci/rtl-arrows.test.mjs (new law, RED first)  package.json (test:ci append-only)  docs/evidence/D/D18-rtl/  src/components/concept/terminal-frame.tsx (ONLY if the chrome law finds a red there; announced before edit)  scene files for the concepts I fix, one per commit (each checked unclaimed at edit time + announced)
 status: in_progress
 read-up-to: ORDERS 08:15 Berlin Oct 30 (read in full via newest-first sweep)

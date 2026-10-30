@@ -12,6 +12,10 @@
    stage scale lands 16 u at ≈12.7 px @360 / ≈13.9 px @390 — the
    lead's 14:25Z per-file law (≥12 px at BOTH 360 AND 390).
    One importer: rb-ai-scene.tsx (useNarrowViewport(640)).
+   D18 law: NO scale() on a group that carries text — the audit
+   reads fs × getScreenCTM().a, and a pre-pop scale ancestor
+   rendered 16 u at 8.37 px (16 × svg scale × 0.6) at the capture.
+   Pops ride GLYPHS ONLY (circles/rects); text groups fade or lift.
    ============================================================ */
 
 import React from "react";
@@ -266,9 +270,10 @@ const M_VLA_VIEW: View = makeView({ x: 322, y: 306 }, M_VLA_FIT.pxPerM);
 function MVla({ labels: L }: { labels: RbAiLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      {/* one model card, centre */}
-      <motion.g initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15, ...EASE }}
-        style={{ transformOrigin: "195px 230px" }}>
+      {/* one model card, centre — the card FADES in; a scale pop here
+          would carry the vlaModel label + VLA chip through
+          getScreenCTM at 0.85 (≈11.9 px < 12 at the capture, D18) */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15, ...EASE }}>
         <rect x={105} y={172} width={180} height={116} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={2} />
         <Lbl x={195} y={206} size={16} weight={700} fill={VIOLET}>{L.vlaModel}</Lbl>
         <Chip x={195} y={248} label="VLA" color={VIOLET} fontSize={16} h={28} />
@@ -333,10 +338,17 @@ function MToday({ labels: L }: { labels: RbAiLabels }) {
         {arrowHead(70, 436, 90, "var(--ink-3)")}
       </motion.g>
       {tags.map((tag, i) => (
-        <motion.g key={tag} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.55 + i * 0.3, ...EASE }} style={{ transformOrigin: `70px ${150 + i * 72}px` }}>
-          <circle cx={70} cy={150 + i * 72} r={12} fill="var(--card)" stroke={colors[i]} strokeWidth={2.2} />
-          <circle cx={70} cy={150 + i * 72} r={4} fill={colors[i]} />
+        <motion.g key={tag} initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+          transition={{ delay: 0.55 + i * 0.3, ...EASE }}>
+          {/* the pop rides the node GLYPH only (D18: a scale on this
+              group shrank its tag + caption through getScreenCTM —
+              16 u × svg scale × 0.6 = 8.37 px at the capture) */}
+          <motion.g initial={{ scale: 0.6 }} animate={{ scale: 1 }}
+            transition={{ delay: 0.55 + i * 0.3, ...EASE }}
+            style={{ transformOrigin: `70px ${150 + i * 72}px` }}>
+            <circle cx={70} cy={150 + i * 72} r={12} fill="var(--card)" stroke={colors[i]} strokeWidth={2.2} />
+            <circle cx={70} cy={150 + i * 72} r={4} fill={colors[i]} />
+          </motion.g>
           <Lbl x={94} y={145 + i * 72} size={16} weight={700} anchor="start" fill={colors[i]}>{tag}</Lbl>
           <Lbl x={94} y={165 + i * 72} size={16} anchor="start" fill={INK2}>{caps[i]}</Lbl>
         </motion.g>

@@ -54,7 +54,11 @@
   --color-mod-python: var(--mod-python);
 
   /* Font slots */
-  --font-sans: var(--font-arabic), var(--font-latin), ui-sans-serif, system-ui, sans-serif;
+  /* D19 (w6): the preloaded 400 body face leads the stack so first-paint
+     prose matches a face that arrives WITH the document (no invisible
+     block period on a real network). Other weights fall through to
+     the 4-weight --font-arabic family (load on use, unchanged). */
+  --font-sans: var(--font-arabic-body), var(--font-arabic), var(--font-latin), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-arabic-serif), var(--font-latin), serif;
   --font-mono: var(--font-mono-latin), var(--font-arabic), ui-monospace, monospace;
 
@@ -218,7 +222,8 @@ body {
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-arabic), var(--font-latin), ui-sans-serif, system-ui, sans-serif;
+  /* D19 (w6): body face leads — see the --font-sans note above. */
+  font-family: var(--font-arabic-body), var(--font-arabic), var(--font-latin), ui-sans-serif, system-ui, sans-serif;
   /* Arabic type law: body line-height 1.75–1.95 */
   line-height: 1.85;
   -webkit-font-smoothing: antialiased;
@@ -615,12 +620,27 @@ html[data-focus="1"] [aria-label="terms notice"] {
 .dw-sheet-up { animation: dw-sheet-up 0.32s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 /* ============================================================
-   Crawler brief visibility
-   /concept/{id} pages server-render a full concept brief for
-   search engines; the pre-paint bootstrap marks data-js="1" so
-   human visitors (overlay experience) never see the duplicate.
+   Concept brief visibility (revised by D19 w6)
+   /concept/{id} pages server-render a full concept brief. It used
+   to be display:none for JS visitors — which made the LESSON's
+   first paint wait for the client overlay (hydration + lazy chunk
+   ≈ 3.2–5.0 s on a mid-range phone), and the LCP collapsed onto
+   whatever small element painted first. w4's font work already
+   treats the brief as the LCP element ("the lesson SEO article is
+   the LCP element on every concept page at 390") — this rule now
+   MATCHES that design: the brief is the first paint for humans too.
+   It renders out of flow (absolute) at the top of the page, above
+   the T6 backdrop (fixed, z-0) and below the overlay (z-50), so
+   when the overlay mounts it covers the brief IN PLACE — no
+   reflow, no scroll jump, document height unchanged. No-JS
+   visitors (crawlers) keep the exact in-flow brief as before.
    ============================================================ */
-[data-js="1"] .concept-seo { display: none; }
+[data-js="1"] .concept-seo {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 1;
+}
 
 /* ============================================================
    T6 — deep-link backdrop (Director D1 ghosting fix)
@@ -667,6 +687,31 @@ html[data-focus] svg.dw-stage-svg {
   html[data-focus] svg.dw-stage-svg {
     height: calc(100dvh - 96px) !important;
   }
+}
+
+/* ============================================================
+   D19 (w6) — lazy ambient canvases hold their own 16:9 box.
+   The hero canvas (.dw-scale-in) and the journey card previews
+   (.dw-card-prev) swap between the React.lazy Suspense fallback
+   and the loaded <svg class="amb-anim"> — and a re-suspension can
+   paint ONE frame with neither (fallback glint). Their height used
+   to come from whichever child was present, so that frame collapsed
+   the box and shifted everything below (home CLS 0.19 with first-
+   paint text visible — the w6 font preload unmasked what the old
+   font-block period hid). The container now owns the ratio; the svg
+   (viewBox 480×270 = 16:9) fills it absolutely, so fallback ⇄ svg ⇄
+   empty are all layout-identical.
+   ============================================================ */
+.dw-scale-in,
+.dw-card-prev {
+  aspect-ratio: 16 / 9;
+}
+.dw-scale-in > svg.amb-anim,
+.dw-card-prev > svg.amb-anim {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 /* ============================================================

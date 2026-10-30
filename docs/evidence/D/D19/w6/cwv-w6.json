@@ -1,0 +1,70 @@
+{
+  "throttle": 4,
+  "profile": "390x844 dpr2 slow-4G(150ms/1.64Mbps)+4xCPU",
+  "budgets": {
+    "lcpMs": 2500,
+    "cls": 0.05
+  },
+  "results": [
+    {
+      "route": "/ar",
+      "error": null,
+      "lcpMs": 1952,
+      "lcpOk": true,
+      "lcpElement": "P.dw-rise-solid mt-5 max-w-xl text-[16.5px",
+      "cls": 0,
+      "clsOk": true,
+      "loadLongTasks": 3,
+      "maxLoadTaskMs": 234,
+      "wallMs": 7269
+    },
+    {
+      "route": "/ar/robotics/rb-ik",
+      "error": null,
+      "lcpMs": 1716,
+      "lcpOk": true,
+      "lcpElement": "P.leading-[1.95] text-[var(--ink-2)]",
+      "cls": 0.0003,
+      "clsOk": true,
+      "loadLongTasks": 5,
+      "maxLoadTaskMs": 384,
+      "wallMs": 6825
+    },
+    {
+      "route": "/ar/python/py-loops",
+      "error": null,
+      "lcpMs": 1692,
+      "lcpOk": true,
+      "lcpElement": "P.leading-[1.95] text-[var(--ink-2)]",
+      "cls": 0.0003,
+      "clsOk": true,
+      "loadLongTasks": 7,
+      "maxLoadTaskMs": 193,
+      "wallMs": 6800
+    },
+    {
+      "route": "/ar/networking/nat",
+      "error": null,
+      "lcpMs": 1700,
+      "lcpOk": true,
+      "lcpElement": "P.leading-[1.95] text-[var(--ink-2)]",
+      "cls": 0.0003,
+      "clsOk": true,
+      "loadLongTasks": 8,
+      "maxLoadTaskMs": 201,
+      "wallMs": 6739
+    },
+    {
+      "route": "/en/robotics/rb-ik",
+      "error": null,
+      "lcpMs": 1620,
+      "lcpOk": true,
+      "lcpElement": "P.leading-[1.95] text-[var(--ink-2)]",
+      "cls": 0.0003,
+      "clsOk": true,
+      "loadLongTasks": 4,
+      "maxLoadTaskMs": 333,
+      "wallMs": 6804
+    }
+  ]
+}

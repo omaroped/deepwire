@@ -102,6 +102,26 @@ const plexArabic = localFont({
   display: "block",
 });
 
+/* D19 (w6): the FIRST-PAINT body weight, preloaded. The 4-weight call
+   above must stay preload:false (253 KB of critical path — over the
+   fontPreloadKb FAIL line). But its 400 face is what every first viewport
+   sets (concept brief/overview prose, home cards): with the face NOT
+   preloaded and display:block, all body text stays INVISIBLE until the
+   CSS-triggered fetch lands (~2.9 s on slow-4G + 4× CPU) — the lesson
+   LCP regression w6 measured (3.0–5.1 s, budget 2.5). A separate
+   one-weight call keeps next/font's per-call preload: only the 400 file
+   (~60 KB) rides the critical path; weights 500/600/700 keep loading on
+   use from the 4-weight family. The 400 face must be FIRST in the
+   --font-sans stack so body text matches it (font matching picks the
+   first family with the requested weight). */
+const plexArabicBody = localFont({
+  variable: "--font-arabic-body",
+  src: [
+    { path: "../fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-ArabicLatin-400.woff2", weight: "400", style: "normal" },
+  ],
+  display: "block", /* same measured reason: paint ONCE, no re-wrap */
+});
+
 const plexSans = localFont({
   variable: "--font-latin",
   src: [
@@ -264,7 +284,7 @@ export default async function LocaleLayout({
             references). 500/600 keep their render sites, load on use. */}
       </head>
       <body
-        className={`${tajawal.variable} ${plexArabic.variable} ${plexSans.variable} ${jetbrainsMono.variable} antialiased bg-bg text-ink font-sans`}
+        className={`${tajawal.variable} ${plexArabic.variable} ${plexArabicBody.variable} ${plexSans.variable} ${jetbrainsMono.variable} antialiased bg-bg text-ink font-sans`}
       >
         <PauseProvider>
           <CatalogProvider locale={locale}>

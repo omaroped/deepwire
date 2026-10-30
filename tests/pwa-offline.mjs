@@ -8,7 +8,7 @@
 import { chromium } from "playwright";
 import { readFileSync } from "node:fs";
 
-const BASE = "http://localhost:3100";
+const BASE = (process.env.AUDIT_BASE_URL || "http://localhost:3100").replace(/\/+$/, "");
 let failures = 0;
 const fail = (m) => { failures++; console.error("  ✗ " + m); };
 const ok = (m) => console.log("  ✓ " + m);

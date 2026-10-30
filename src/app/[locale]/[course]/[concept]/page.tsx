@@ -123,7 +123,10 @@ export default async function ConceptPage({ params }: ConceptPageProps) {
   const T = PAGE_TEXTS[locale];
 
   return (
-    <div dir={dirOf(locale)}>
+    /* D19 (w6): relative — the positioning context for the concept-seo
+       brief (absolute, first paint under the overlay; see globals.css
+       "Concept brief visibility (revised by D19 w6)"). */
+    <div dir={dirOf(locale)} className="relative">
       {/* D19: the brief's bold labels sit in the first viewport; their
           weight-700 file (stable /fonts/ URL, referenced by
           concept-fonts.module.css) preloads with the document. Weight 400

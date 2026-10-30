@@ -1,0 +1,20 @@
+✓ public/sw.js exists
+✓ sw.js is not the S219 kill-switch
+✓ sw.js satisfies the offline contract
+✓ sw-register.tsx registers /sw.js
+✓ registration is production-only (dev caching must not fight HMR)
+✓ SwRegister is imported in the [locale] layout
+✓ SwRegister is rendered in the [locale] layout
+✓ offline page exists under [locale]
+✓ offline page is a server component (zero client JS)
+✓ offline page is noindex (metadata lives in the texts module by convention)
+✓ offline copy lives in page-texts.ts (no-prose-literal law)
+✓ tests/pwa-offline.mjs exists (live offline harness)
+✓ harness checks the offline fallback page
+✓ package.json wires test:pwa
+✓ this law is wired into test:ci (ratchet)
+✓ detector rejects the kill-switch fixture
+✓ detector rejects a worker with no fetch handler
+✓ must-fail fixture fails on ≥5 laws (not a vacuous pass)
+✓ detector passes a lawful worker (zero findings)
+d19-offline: PASS

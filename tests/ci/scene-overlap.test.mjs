@@ -161,7 +161,7 @@ const SSR_FLOOR = 46; /* the Chip component's SSR first-paint minimum (text-prim
  * count may only go DOWN. Pinned at the post-(c) run of this round;
  * lower it as sites get resolved (map unrolls, helper evals), never
  * raise it — a number that can go up is not a ratchet. */
-const SKIPPED_RATCHET = 95; /* 142 → 120: P0b-unroll scene 1 (tcp-udp) resolved all 23 of its skips (ORDERS 2026-10-30 02:50); strict-mode attr-name lookbehind reclassified 1 mac-address site from a wrong suffix-match resolution to an honest skip — net −22. 120 → 108: P0b-unroll scene 2 (ports) resolved 12 — 2 circle + 2 rect + 2 text + 2 chip positions via map-unroll/helper-inline/strict-parseAttrs, 3 lbl-label via the static Dispatch unroll, 1 glyph-pos by removing the dead MSwatch model (the panel HTML swatches have no SVG coords — the panel is the MRow laws' domain). 4 sites stay honest skips: the s2 bit-grid rect + digit text and the climbing counter are runtime-animated (stepT), and the s5 incoming-port text is sel-driven — nothing static can model them without guessing. 120 → 95: P0b-unroll scene 3 (mac-address) resolved all 13 — module-level data tables now ride into every step's map expansion (PAIRS/SSIDS/NET_STOPS live OUTSIDE the step bodies; the per-step scan never saw them), object-literal values bind L.* refs verbatim, step-const decls evaluate through known-const substitution (startX/cx chains), the MRow strip no longer eats a template's closing brace, literal comparisons (i < 3) + numeric-truthy ternary folds join evalArith, and PAIR_BITS[i] expands over the now-authored literal bit rows (indexed-receiver form). Scene fixes (w3's file, disclosed): the 3 network-row bullets removed and the radar's outer ring 130→92 shrunk per law 6 (glyph on card). Never add an ALLOWED entry, never raise this number. */
+const SKIPPED_RATCHET = 85; /* 142 → 120: P0b-unroll scene 1 (tcp-udp) resolved all 23 of its skips (ORDERS 2026-10-30 02:50); strict-mode attr-name lookbehind reclassified 1 mac-address site from a wrong suffix-match resolution to an honest skip — net −22. 120 → 108: P0b-unroll scene 2 (ports) resolved 12 — 2 circle + 2 rect + 2 text + 2 chip positions via map-unroll/helper-inline/strict-parseAttrs, 3 lbl-label via the static Dispatch unroll, 1 glyph-pos by removing the dead MSwatch model (the panel HTML swatches have no SVG coords — the panel is the MRow laws' domain). 4 sites stay honest skips: the s2 bit-grid rect + digit text and the climbing counter are runtime-animated (stepT), and the s5 incoming-port text is sel-driven — nothing static can model them without guessing. 120 → 95: P0b-unroll scene 3 (mac-address) resolved all 13 — module-level data tables now ride into every step's map expansion (PAIRS/SSIDS/NET_STOPS live OUTSIDE the step bodies; the per-step scan never saw them), object-literal values bind L.* refs verbatim, step-const decls evaluate through known-const substitution (startX/cx chains), the MRow strip no longer eats a template's closing brace, literal comparisons (i < 3) + numeric-truthy ternary folds join evalArith, and PAIR_BITS[i] expands over the now-authored literal bit rows (indexed-receiver form). Scene fixes (w3's file, disclosed): the 3 network-row bullets removed and the radar's outer ring 130→92 shrunk per law 6 (glyph on card). 95 → 85: P0b-unroll scene 4 (ip-address) resolved 10 of 12 gate-side — ZERO scene edits (the render is untouched): the round-3.5 const-expression evaluator (ternary decls on bound indices, modulo, numeric-array indexing rowY[row], Math.pow weight labels) + bare numeric text children ({192}) resolve the octet/binary/split rows; the 2 honest skips are the s5 sandbox's live React-state texts ({join(octets)} — the displayed IP changes as the learner taps). Never add an ALLOWED entry, never raise this number. */
 
 /* ---------- scene discovery: every *-scene-mobile-steps.tsx ---------- */
 const stepFiles = fs.readdirSync(NET).filter((f) => f.endsWith("-scene-mobile-steps.tsx")).sort();
@@ -510,6 +510,9 @@ function resolveChild(raw, labels, locale, consts, ctx) {
   for (const p of parts) {
     if (p.lit != null) { out += p.lit.trim(); continue; }
     const e = p.expr.trim().replace(/^`|`$/g, "");
+    /* a bare NUMERIC literal is its own content ({192} — the bound map value
+     * of ip-address's octet rows; the round-3 numeric-child fix) */
+    if (/^-?\d+(\.\d+)?$/.test(e)) { out += e; continue; }
     /* a bare string-const identifier: label={PUB_IP} */
     const bareConst = e.match(/^(\w+)$/);
     if (bareConst && consts.str.has(bareConst[1])) {
@@ -649,14 +652,14 @@ function parseAttrs(attrSrc, labels, locale, consts, strict = false) {
  * scene itself authors as literals — any form that is not fully literal
  * keeps the honest skip. Scoped per scene (UNROLLED_SLUGS) so each unroll
  * commit's ratchet drop is exactly that scene's resolved sites. */
-const UNROLLED_SLUGS = new Set(["tcp-udp", "ports", "mac-address"]);
+const UNROLLED_SLUGS = new Set(["tcp-udp", "ports", "mac-address", "ip-address"]);
 
 function evalArith(s) {
   const t = s.replace(/\s+/g, "");
   /* P0b-unroll round 3 (mac-address): literal COMPARISONS join the model —
    * `const isOui = i < 3;` binds i → `0 < 3` → 1 (numeric truth, the same
    * literal-only contract; identifiers still refuse). */
-  if (!t || !/^[-+*/().<>=\d]+$/.test(t) || !/\d/.test(t)) return null;
+  if (!t || !/^[-+*/%().<>=\d]+$/.test(t) || !/\d/.test(t)) return null;
   if (/[<>]/.test(t) && !/^[-+*/().\d]+([<>]=?)[-+*/().\d]+$/.test(t)) return null; /* one comparison, both sides literal arith */
   let i = 0;
   const primary = () => {
@@ -669,7 +672,7 @@ function evalArith(s) {
   };
   const term = () => {
     let v = primary();
-    while (t[i] === "*" || t[i] === "/") { const op = t[i++]; const r = primary(); if (op === "/" && r === 0) throw new Error("div0"); v = op === "*" ? v * r : v / r; }
+    while (t[i] === "*" || t[i] === "/" || t[i] === "%") { const op = t[i++]; const r = primary(); if ((op === "/" || op === "%") && r === 0) throw new Error("div0"); v = op === "*" ? v * r : op === "/" ? v / r : v % r; }
     return v;
   };
   const expr = () => {
@@ -912,6 +915,67 @@ function bindElement(body, params, elem, idx) {
   return out;
 }
 
+/* ---------- P0b-unroll round 3.5: const-EXPRESSION evaluation ----------
+ * ip-address authors step geometry through const decls that need more than
+ * plain arithmetic: ternaries on bound indices (`const row = i < 4 ? 0 : 1`),
+ * modulo (`i % 4`), numeric-array indexing (`rowY[row]`), and Math.pow (the
+ * binary weight labels). All literal-only after map binding: every form
+ * below refuses unless its pieces are fully literal. */
+function substituteConstExpr(expr, consts) {
+  let s = expr;
+  for (let pass = 0; pass < 4; pass++) {
+    let changed = false;
+    s = s.replace(/([A-Za-z_$][\w$]*)/g, (id) => {
+      if (consts.num.has(id)) { changed = true; return `(${consts.num.get(id)})`; }
+      return id;
+    });
+    s = s.replace(/Math\.pow\(([^()]*)\)/g, (m, args) => {
+      const parts = splitTop(args);
+      if (parts.length !== 2) return m;
+      const a = evalArith(parts[0].trim()), b = evalArith(parts[1].trim());
+      if (a == null || b == null) return m;
+      changed = true;
+      return `(${Math.pow(a, b)})`;
+    });
+    s = s.replace(/\b([A-Za-z_$][\w$]*)\[([^\[\]]*)\]/g, (m, name, idx) => {
+      const arr = consts.arr?.get(name);
+      if (!arr) return m;
+      const iv = evalArith(idx.trim());
+      if (iv == null || !Number.isInteger(iv) || iv < 0 || iv >= arr.length) return m;
+      changed = true;
+      return `(${arr[iv]})`;
+    });
+    if (!changed) break;
+  }
+  return s;
+}
+/* evaluate a decl expr that may be a ternary: split the TOP-LEVEL ? and its
+ * matching :, evaluate the condition literally, recurse into the live branch */
+function evalDeclExpr(expr, consts) {
+  let s = substituteConstExpr(expr, consts).trim();
+  let depth = 0, qAt = -1;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if ("([{".includes(ch)) depth++;
+    else if (")]}".includes(ch)) depth--;
+    else if (ch === "?" && depth === 0) { qAt = i; break; }
+  }
+  if (qAt === -1) return evalArith(s);
+  depth = 0;
+  let colonA = -1;
+  for (let i = qAt + 1; i < s.length; i++) {
+    const ch = s[i];
+    if ("([{".includes(ch)) depth++;
+    else if (")]}".includes(ch)) { if (depth === 0) { colonA = -1; break; } depth--; }
+    else if (ch === ":" && depth === 0) { colonA = i; break; }
+  }
+  if (colonA === -1) return null;
+  const cond = evalArith(s.slice(0, qAt).trim());
+  if (cond == null) return null;
+  const picked = cond !== 0 ? s.slice(qAt + 1, colonA).trim() : s.slice(colonA + 1).trim();
+  return evalDeclExpr(picked, consts);
+}
+
 /* bake a map element's OWN const decls into its text (each expanded element
  * re-declares `const y = 76 + i * 76;` with a DIFFERENT value — a step-level
  * consts map would mis-model 5 of the 6 rows). replaceParamWord's guards
@@ -925,9 +989,7 @@ function resolveLocalConsts(src, consts) {
        * decl BEFORE evaluating — `startX = (960 - (6 * cardW + 5 * gap)) / 2`
        * evaluates once cardW/gap are known (the strict makeAttrNum already
        * does this for attr expressions; decls needed the same pass). */
-      let expr = m[3].trim();
-      if (consts) expr = expr.replace(/([A-Za-z_$][\w$]*)/g, (id) => (consts.num.has(id) ? `(${consts.num.get(id)})` : id));
-      const v = evalArith(expr);
+      const v = consts ? evalDeclExpr(m[3].trim(), consts) : evalArith(m[3].trim());
       if (v == null) continue;
       const next = replaceParamWord(src, m[2], String(v));
       if (next !== src) { src = next; changed = true; }
@@ -1111,28 +1173,37 @@ function foldTernaries(src) {
  * cause). File-level consts stay the base; step decls shadow them. */
 function collectStepConsts(src, base) {
   const num = new Map(base.num), str = new Map(base.str);
+  const arr = new Map(base.arr ?? []);
   for (let pass = 0; pass < 6; pass++) {
     let changed = false;
     for (const m of src.matchAll(/(?:^|\n)[ \t]*const (\w+) = ([^;\n]+);/g)) {
       const name = m[1];
-      let v = m[2].trim();
-      if (str.has(name) || num.has(name)) continue;
+      const v = m[2].trim();
+      if (str.has(name) || num.has(name) || arr.has(name)) continue;
       const sq = v.match(/^"([^"]*)"$/);
       if (sq) { str.set(name, sq[1]); continue; }
-      /* round-3: substitute known consts into the decl first — startX's
-       * `(960 - (6 * cardW + 5 * gap)) / 2` evaluates once cardW/gap land */
-      v = v.replace(/([A-Za-z_$][\w$]*)/g, (id) => (num.has(id) ? `(${num.get(id)})` : id));
-      const n = evalArith(v);
+      /* round-3.5: numeric ARRAY decls (rowY = [128, 268]) join the model —
+       * NAME[k] indexing evaluates against them (literal k only) */
+      if (v.startsWith("[") && v.endsWith("]")) {
+        const parsed = parseArrayLit(v, { num, str });
+        if (parsed && parsed.length && parsed.every((e) => e?.num != null)) { arr.set(name, parsed.map((e) => e.num)); changed = true; }
+        continue;
+      }
+      const n = evalDeclExpr(v, { num, str, arr });
       if (n != null) { num.set(name, n); changed = true; }
     }
     if (!changed) break;
   }
-  return { num, str };
+  return { num, str, arr };
 }
 
 function prepareStepSrc(body, sceneConsts, fileArrays) {
   let src = inlineHelpers(body);
-  src = expandMaps(src, sceneConsts, fileArrays);
+  /* round-3.5: the step's OWN consts (incl. numeric arrays like rowY) are
+   * collected FIRST so the map expansion's per-element baking sees them —
+   * a decl outside the map (rowY) must be visible inside it */
+  const stepBase = collectStepConsts(src, sceneConsts);
+  src = expandMaps(src, stepBase, fileArrays);
   src = foldTernaries(src);
   return { src, consts: collectStepConsts(src, sceneConsts) };
 }
@@ -1901,6 +1972,28 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
   const staleBitsRep = extractScene("mac-address", staleBits, macLabelsMod.MAC_ADDRESS_SCENE_LABELS);
   ok(`selftest (red-before): the computed PAIR_BITS refuses the indexed expansion (skipped ${staleBitsRep.skipped} = the 6 bit-row sites — why the table is authored literally)`, staleBitsRep.skipped === 6);
   ok(`selftest (green-after): the live mac-address holds ZERO un-allow-listed firings at AR and EN`, live.find((f) => f.scene === "mac-address") == null && liveContain.find((f) => f.scene === "mac-address") == null);
+}
+
+/* ---------- selftest: the ip-address unroll proof (P0b-unroll scene 4) ---------- */
+/* The round-3.5 const-expression evaluator resolves 10 of 12 gate-side with
+ * ZERO scene edits: ternary decls (row = i < 4 ? 0 : 1), modulo (i % 4),
+ * numeric-array indexing (rowY[row]), Math.pow weight labels, and bare
+ * numeric text children ({192}). The 2 honest skips are the s5 sandbox's
+ * live React-state texts (join(octets) — the learner's taps move them).
+ * Red-before: the fixture restores a pre-round-3.5 shape (the weight decl
+ * unreadable) and the weight text sites skip; green-after: live ZERO. */
+{
+  const ip = reports.find((r) => r.slug === "ip-address");
+  ok(`selftest (unroll): ip-address skips 12 → ${ip.skipped} — only the 2 sandbox live-state texts remain`, ip.skipped === 2);
+  ok(`selftest (unroll): the extractor sees the octet/binary/split rows (texts ${ip.texts} ≥ 49 — was 13 pre-unroll)`, ip.texts >= 49);
+  ok(`selftest (unroll): the containment pairs jumped with the resolved rows (pairs ${ip.rectsChecked} ≥ 50 — was 2)`, ip.rectsChecked >= 50);
+  const ipLabelsMod = await import(path.join(NET, "ip-address-labels.ts"));
+  const ipSrc = fs.readFileSync(path.join(NET, "ip-address-scene-mobile-steps.tsx"), "utf8");
+  const staleW = ipSrc.replace("const weight = Math.pow(2, 7 - i);", "const weight = weightOf(i);");
+  ok(`selftest (fixture): the opaque-weight patch applied (Math.pow → an unreadable helper call — the pre-round-3.5 shape)`, staleW !== ipSrc && staleW.includes("weightOf(i)"));
+  const staleWRep = extractScene("ip-address", staleW, ipLabelsMod.IP_ADDRESS_SCENE_LABELS);
+  ok(`selftest (red-before): the opaque weight refuses the binary rows (skipped ${staleWRep.skipped} > 2 — the honest-skip shape)`, staleWRep.skipped > 2);
+  ok(`selftest (green-after): the live ip-address holds ZERO un-allow-listed firings at AR and EN`, live.find((f) => f.scene === "ip-address") == null && liveContain.find((f) => f.scene === "ip-address") == null);
 }
 
 console.log(`scene-overlap: ${reports.length} scenes · ${totalTexts} texts × ${totalTargets} boxes checked (AR+EN) · ${live.length} un-allow-listed overlap(s) · ${totalContained} containment + ${totalPills} pill contracts + ${totalMrows} panel rows · ${reports.reduce((a, r) => a + r.rectsChecked, 0)} container pairs + ${reports.reduce((a, r) => a + r.glyphsChecked, 0)} glyph checks (${liveContain.length} un-allow-listed) · ${totalSkipped} dynamic sites skipped (ratchet ${SKIPPED_RATCHET})`);

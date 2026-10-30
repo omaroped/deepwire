@@ -34,7 +34,14 @@ says it is done.
 - [x] Deep links (`/ar/<course>/<concept>?step=N`) open on the right step, with no flash of the wrong content.
 
 ## 5. The phone
-- [ ] 390×844 and 360×740, every concept: no horizontal scroll, rendered text ≥ 12 px, tap targets ≥ 44 px, and the stepper within thumb reach at the bottom of the screen (D18).
+- [x] 390×844 and 360×740, every concept: no horizontal scroll, rendered text ≥ 12 px, tap targets ≥ 44 px, and the stepper within thumb reach at the bottom of the screen (D18).
+
+  Ticked by w7 (2026-10-30, ORDERS 07:55 D18 lane) with PNG + law proof:
+  tests/ci/d18-phone.test.mjs PASS — 0 rows / 45 concepts × both viewports
+  (docs/evidence/D/D18/law-green-final.txt; birth RED af8dda6 1121 rows),
+  per-concept before/after PNGs read at 100 % in docs/evidence/D/D18/
+  (py-operators ×3 chain, rb-actuators/frames/pid/planning/sensors/slam
+  text-floor shots, VIEWED.md one line each).
 - [ ] The animation, the text and the controls fit on one phone screen without zooming. Where they don't, the layout is redesigned for the phone and not just shrunk.
 - [ ] Portrait and landscape both work. Drag works with a finger.
 - [ ] Arabic reads right to left everywhere: arrows, steppers and progress bars too.

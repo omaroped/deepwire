@@ -41,8 +41,8 @@
  *    rb-planning carries خطأ شائع ×2 + the s5 quiz but no الفكرة/مثال
  *    markers) — so robotics pins 13/15 and OWE_RB holds the two concepts
  *    until their texts follow the recipe (the owning lane's work — the
- *    list may only shrink). python pins 1/15 (py-variables); networking
- *    0/15 (w5's D17-net lane).
+ *    list may only shrink). python pins 8/15, networking 13/15 (D17
+ *    ratchet 2026-10-30; py-dicts, py-functions owe — see the pins).
  * D. NO ENGLISH IN ARABIC PROSE (ORDERS 05:50): every Latin run in an AR
  *    narration of a ratcheted concept must be a member of ALLOW — the
  *    frozen vocabulary of the accepted texts (runs normalized: leading and
@@ -67,8 +67,14 @@ const RATCHET = {
     "rb-kinematics", "rb-localization", "rb-planning", "rb-ros", "rb-pid",
     "rb-safety", "rb-see-think-act", "rb-sensors", "rb-slam", "rb-vision",
   ],
-  python: ["py-variables"],
-  networking: [],
+  python: [
+    "py-variables", "py-files", "py-sets", "py-exceptions", "py-oop",
+    "py-modules", "py-tuples", "py-libraries",
+  ],
+  networking: [
+    "ip-address", "dns", "ports", "dhcp", "mac-address", "osi", "subnetting",
+    "firewall", "tls", "router-switch", "vpn", "packets", "nat",
+  ],
 };
 
 /* robotics concepts the law found WITHOUT the marker recipe (13/15 pin
@@ -92,7 +98,351 @@ const CHIP_CARRIER_NO_TABLE = new Set(["py-variables"]);
 /* AUTO-DERIVED from the 16 accepted concepts' AR narrations (2026-10-30,
    dev tip 7813d94) — the frozen §8 vocabulary.
    May only GROW; each added token needs a reviewable diff. */
+const ALLOW_FLOOR = 527; // 194 frozen + 333 D17 tokens; may only grow
 const ALLOW = new Set(["a", "A", "AMCL", "AMR", "AprilTag", "Arduino", "ArduPilot", "ArUco", "b", "B", "ball", "base", "BehaviorTree.CPP", "BNO055", "Boost.MSM", "Bosch", "Boston", "BYJ-48", "came_from", "camera", "CAN-bus", "Canny", "Cartographer", "Cascaded", "cmd_vel", "CNC", "Cobot", "cos", "cos(q1+q2", "cos(q1+q2+q3", "costmap", "d", "D", "data2", "DC", "Deadlock", "DeepWire", "delay", "Dijkstra", "Domain", "driver", "Drivers", "DSP", "Dynamics", "Dynamixel", "e", "Encoder", "f", "fiducial", "Figure", "FreeRTOS", "FSM", "g", "Gazebo", "General", "GenICam", "geometry_msgs/TransformStamped", "geometry_msgs/Twist", "GigE", "GMapping", "Google", "Guard", "Gx", "Gy", "Gym", "h", "H-Bridge", "HFSM", "Hz", "I", "IEEE", "image", "image_raw", "IMU", "Integrator", "Interrupt", "Interrupts", "iRobot", "Isaac", "ISO", "k", "Kd", "KDL", "kHz", "Ki", "Kp", "l1", "l1+l2", "l2", "L298N", "l3", "Laser", "Latency", "LiDAR", "list.copy", "lookupTransform", "Motor", "Motors", "MoveIt", "MPU-6050", "N20", "name", "nav2", "Nav2", "nav2_msgs", "NEMA", "NVIDIA", "odom", "Odometry", "OpenCV", "OpenVLA", "ORB", "P", "P-only", "PEP", "PID", "pid_controller", "planner", "Potentiometer", "PPO", "PWM", "PX4", "Python", "q1", "r", "R(q1", "R(q2", "R(q3", "Randomization", "rclcpp", "rclpy", "RL", "RLlib", "Robots", "Roomba", "ROS", "ros2", "ros2_control", "RT-2", "RT-DETR", "run", "S", "SAC", "Safety", "Scanners", "sensor_msgs/Imu", "sensor_msgs/LaserScan", "SG90", "SICK", "SIFT", "Sim", "Sim-to-Real", "Skipped", "SLAM", "SMACH", "snake_case", "Sobel", "SSM", "Stable-Baselines3", "Stepper", "Steps", "STM32", "t", "T", "T_base_camera", "T_camera_ball", "T_world_ball", "T_world_base", "tf", "TF", "tf2", "Timer", "TMC2209", "Transformers", "TS", "TurtleBot", "TurtleBot3", "u", "Unimate", "Universal", "UR5", "user_name", "V", "Velodyne", "Vision", "Visual", "VLA", "Webots", "Windup", "world", "x", "y", "YOLOv8", "Ziegler-Nichols"]);
+
+/* D17 extension (2026-10-30): the tokens of the networking (13) and python
+   (py-files, sets, exceptions, oop, modules, tuples, libraries) §8 texts,
+   plus the whole-isolate spans of the already-ratcheted py-variables and
+   rb-ros under the new tokenizer. Each is a protocol/product/tool name, a
+   header field or address, a Python code expression, or verbatim Python /
+   tool output — reviewed one by one; prose English ("4 scans", py-dicts s2)
+   was REFUSED, so py-dicts is not ratcheted. May only GROW. */
+for (const t of [
+  "\"DeepWire\"",
+  "\"__main__\"",
+  "\"mytools\"",
+  "\"x\"",
+  "\"السطر الأول\\n\"",
+  "'tuple' object does not support item assignment",
+  "'x'",
+  "(255).bit_length()",
+  ".com",
+  ".py",
+  "/camera",
+  "/cmd_vel",
+  "/driver",
+  "/etc/resolv.conf",
+  "/image",
+  "/image_raw",
+  "/planner",
+  "/tf",
+  "0.0.0.0/0 → WAN",
+  "0x1301",
+  "10.0.5.7 → 10.0.1.20 · GET /report",
+  "10.x.x.x",
+  "18:F4:5C:D2:81:9E",
+  "192.168.1.0/24 → LAN",
+  "192.168.x.x",
+  "1E",
+  "3C",
+  "3C-5A-B4-9F-1E-02",
+  "3C:5A:B4",
+  "3C:5A:B4:9F:1E:02",
+  "5 in my_list",
+  "5 in my_set",
+  "5A",
+  "62:C1:08:9B:33:7F",
+  "68:11:7B",
+  "7 in my_set",
+  "79 km",
+  "9E:7D:22:44:0A:11",
+  "9F",
+  "9F:1E:02",
+  "9F:22:0D",
+  "@dataclass",
+  "A = g^a",
+  "A4:E9:1C",
+  "ACK",
+  "ACL",
+  "AES",
+  "AES-128",
+  "AES-GCM",
+  "ARP",
+  "AWS",
+  "Anycast",
+  "B = g^b",
+  "B4",
+  "C",
+  "CIDR",
+  "CNAME",
+  "Certificate",
+  "ChaCha20",
+  "ClientHello",
+  "D9 85 D8 B1 D8 AD D8 A8 D8 A7",
+  "DHCP",
+  "DISCOVER",
+  "DNS",
+  "Drone",
+  "Drone(\"رفيق\")",
+  "Drone.__init__",
+  "E2:8F:44",
+  "EAFP",
+  "ECDHE",
+  "Ethernet",
+  "F",
+  "FCS",
+  "FF:FF:FF:FF:FF:FF",
+  "False",
+  "FileNotFoundError",
+  "Finished",
+  "GET /report",
+  "HMAC",
+  "HTTP",
+  "HTTPS",
+  "IANA",
+  "INTERSECT",
+  "IP",
+  "IPsec",
+  "IPv4",
+  "ISO 7498",
+  "IndexError",
+  "JSON",
+  "KeyError",
+  "L1",
+  "L6",
+  "MAC",
+  "MTU",
+  "MX",
+  "ModuleNotFoundError",
+  "ModuleNotFoundError: No module named 'requests'",
+  "NAT",
+  "NameError",
+  "NameError: name 'math' is not defined",
+  "NameError: name 'requests' is not defined",
+  "No such file or directory: 'x'",
+  "OFFER",
+  "OSI",
+  "OUI",
+  "OpenVPN",
+  "PAT",
+  "PEP 8",
+  "Port Forwarding",
+  "PyPI",
+  "REQUEST",
+  "RFC 4632",
+  "RFC 8259",
+  "RFC 8446",
+  "RSA",
+  "RTP",
+  "Remote Access",
+  "Robot",
+  "Robot(\"رفيق\")",
+  "Robot(...)",
+  "Robot.__init__",
+  "SHA-256",
+  "SQL",
+  "SSH",
+  "ServerHello",
+  "Site-to-Site",
+  "Socket",
+  "Steam",
+  "Successfully installed requests",
+  "Switch",
+  "SyntaxError: invalid syntax",
+  "T1",
+  "T2",
+  "TCP",
+  "TCP/IP",
+  "TLS",
+  "TLS 1.2",
+  "TLS 1.3",
+  "TLS_AES_128_GCM_SHA256",
+  "TTL",
+  "TTL 3600s",
+  "Telnet",
+  "Traceback",
+  "True",
+  "TypeError",
+  "TypeError!",
+  "TypeError: unhashable type: 'list'",
+  "UDP",
+  "UNION",
+  "UPnP",
+  "UTF-8",
+  "VLAN",
+  "VPN",
+  "ValueError",
+  "ValueError: invalid literal for int() with base 10: ''",
+  "ValueError: too many values to unpack (expected 2)",
+  "WAN",
+  "Wi-Fi",
+  "WireGuard",
+  "Wireshark",
+  "X.509",
+  "X25519",
+  "\\n",
+  "__init__",
+  "__init__(self)",
+  "__init__.py",
+  "__name__",
+  "_battery",
+  "a = 100",
+  "a = b",
+  "a, b = b, a",
+  "ab",
+  "add",
+  "add(5)",
+  "age < 0",
+  "altitude",
+  "altitude = 0",
+  "b = a",
+  "battery",
+  "battery = 100",
+  "cart.py",
+  "certifi",
+  "charge()",
+  "charset_normalizer",
+  "class",
+  "class Drone(Robot):",
+  "class Robot:",
+  "close()",
+  "conn 1 · :443 → 93.184.216.34",
+  "conntrack",
+  "conntrack -L",
+  "data.txt",
+  "datetime",
+  "def __init__(self, name):",
+  "default via",
+  "discard",
+  "discard(7)",
+  "distances = {(\"جدة\", \"مكة\"): 79}",
+  "divmod(17, 5)",
+  "done",
+  "else",
+  "else, finally, except, finally",
+  "encoding=\"utf-8\"",
+  "example.com",
+  "example.com → 93.184.216.34",
+  "except",
+  "except ValueError",
+  "except ValueError:",
+  "except ValueError:  n = 0",
+  "f.closed",
+  "f.write(\"السطر الأول\" + \"\\n\")",
+  "finally",
+  "floor",
+  "floor()",
+  "floor(2.7)",
+  "fly()",
+  "for line in f",
+  "from ... import ... as",
+  "from math import sqrt as root",
+  "g^ab",
+  "greet()",
+  "hash()",
+  "helper()",
+  "https",
+  "iOS",
+  "idna",
+  "if __name__ == \"__main__\":",
+  "ifconfig",
+  "import",
+  "import math",
+  "import requests",
+  "import shop.cart",
+  "in",
+  "int",
+  "int(\"\")",
+  "ip link",
+  "ip route",
+  "ipcalc",
+  "ipconfig",
+  "iptables",
+  "json",
+  "latin-1",
+  "list index out of range",
+  "list.copy()",
+  "load",
+  "logging.FileHandler",
+  "lst[99]",
+  "math",
+  "math.sqrt(16)",
+  "move()",
+  "my_set = {3, 7, 9}",
+  "mytools",
+  "mytools.py",
+  "n",
+  "n = 0",
+  "name = \"رفيق\"",
+  "nftables",
+  "np.matmul(A, B)",
+  "numpy",
+  "open",
+  "open(\"data.txt\", mode)",
+  "open(\"x\")",
+  "pandas",
+  "pandas as pd",
+  "pd.read_csv(file)",
+  "pi",
+  "pip",
+  "pip install",
+  "pip install requests",
+  "point = (10, 20, 30)",
+  "prices.py",
+  "print",
+  "print(math.sqrt(16))",
+  "process(f)",
+  "r1",
+  "r1 = Robot(\"رفيق\")",
+  "r1.move()",
+  "raise",
+  "raise ValueError(\"عمر مستحيل\")",
+  "random",
+  "random.py",
+  "read()",
+  "readline()",
+  "readlines()",
+  "remove",
+  "requests",
+  "requests.get(url)",
+  "root",
+  "root(9)",
+  "run_tests()",
+  "s1 | s2 = {1, 2, 3, 4, 5}",
+  "s1 & s2 = {3}",
+  "save()",
+  "self",
+  "server_name",
+  "set",
+  "set_age(-5)",
+  "shop/",
+  "sin()",
+  "sqrt",
+  "sqrt()",
+  "sqrt(16)",
+  "start",
+  "super()",
+  "super().__init__(name)",
+  "t = (10, 20, 30)",
+  "t[-1]",
+  "t[0:2]",
+  "t[0]",
+  "t[0] = 99",
+  "t[1]",
+  "traceroute",
+  "try",
+  "try:  n = int(\"\")",
+  "ufw default deny incoming",
+  "unhashable",
+  "urllib3",
+  "user[\"x\"]",
+  "w",
+  "with",
+  "with open(\"data.txt\") as f:",
+  "write",
+  "write(\"a\")",
+  "write(\"b\")",
+  "x + 1",
+  "x + y",
+  "x = 5",
+  "x = 7",
+  "x = x + 1",
+  "x, y = point",
+  "x, y, z = point",
+  "z",
+  "{[1, 2]: \"x\"}",
+]) ALLOW.add(t);
 
 /* ============================================================
    helpers
@@ -103,10 +453,28 @@ const workedSpan = (n, lang) =>
   lang === "ar"
     ? (n.match(/مثال بالأرقام:([\s\S]*?)(?=خطأ شائع:|في الواقع:|سؤال سريع:|$)/) ?? [])[1] ?? ""
     : (n.match(/Worked example:([\s\S]*?)(?=Common mistake:|In real life:|Quick check:|$)/) ?? [])[1] ?? "";
-const latinRuns = (n) =>
-  (bare(n).match(/[A-Za-z][A-Za-z0-9_./+()-]*/g) ?? [])
+/* D tokenizer. Three shapes are ONE token each (never split into words):
+   (1) a bidi-isolated span ⁦…⁩ that holds Latin — a code expression,
+       header field or literal tool output, whole and verbatim (trimmed);
+       it is NOT exempt: the whole span must be in ALLOW like any token;
+   (2) a MAC string — six hex pairs joined by ':' or '-';
+   (3) an identifier with underscores (__init__, snake_case).
+   Outside isolates every other Latin run is a token as before. */
+const MAC_RE = /\b[0-9A-Fa-f]{2}(?:([:-])[0-9A-Fa-f]{2})(?:\1[0-9A-Fa-f]{2}){4}\b/g;
+const plainRuns = (s) =>
+  (s.match(/[A-Za-z_][A-Za-z0-9_./+()-]*/g) ?? [])
     .map((t) => t.replace(/^[-./()']+|[-./()']+$/g, ""))
-    .filter(Boolean);
+    .filter((t) => /[A-Za-z]/.test(t));
+const latinRuns = (n) => {
+  const out = [];
+  const rest = n.replace(/\u2066([^\u2066-\u2069]*)\u2069/g, (_, inner) => {
+    const t = inner.trim();
+    if (/[A-Za-z]/.test(t)) out.push(t);
+    return " ";
+  });
+  const noMac = bare(rest).replace(MAC_RE, (m) => { out.push(m); return " "; });
+  return out.concat(plainRuns(noMac));
+};
 
 async function record(cid) {
   const m = await import(join(GEN, `${cid}.ts`));
@@ -181,7 +549,7 @@ for (const [module, ids] of Object.entries(RATCHET)) {
 
     /* ----- D. no English in Arabic prose (the frozen vocabulary) ----- */
     for (const i of teach) {
-      const unknown = [...new Set(latinRuns(ar[i].narration))].filter((t) => !ALLOW.has(t)).join(", ");
+      const unknown = [...new Set(latinRuns(ar[i].narration))].filter((t) => !ALLOW.has(t)).join(" | ");
       strictEq(`${cid} s${i + 1} AR Latin runs all in the §8 allow-list (unknown: ${unknown || "none"})`, unknown, "");
     }
   }
@@ -191,8 +559,24 @@ for (const [module, ids] of Object.entries(RATCHET)) {
 strictEq("robotics ratchet holds 15/15 (the owe-list is empty)", RATCHET.robotics.length, 15);
 strictEq("the robotics owe-list is empty (15/15 ratcheted)",
   OWE_RB.join(","), "");
-strictEq("python ratchet holds 1/15 (py-variables; py-types next)", RATCHET.python.length, 1);
-strictEq("networking ratchet floor 0/15 (w5's D17-net lane pending)", RATCHET.networking.length, 0);
+strictEq("python ratchet holds 8/15 (py-dicts owes s2 \"4 scans\"; py-functions owes s2,s5 worked digits)", RATCHET.python.length, 8);
+strictEq("networking ratchet holds 13/15", RATCHET.networking.length, 13);
+strictEq("ALLOW floor (may only grow)", ALLOW.size, ALLOW_FLOOR);
+
+/* ----- D. tokenizer selftests ----- */
+{
+  const has = (n, t) => latinRuns(n).includes(t);
+  ok("selftest: an un-isolated stray English word is a token and fails ALLOW",
+    has("الفكرة: هذا hello مثال", "hello") && !ALLOW.has("hello"));
+  ok("selftest: a stray English word inside an isolate still fails ALLOW (no code-span exemption)",
+    has("نص \u2066hello world\u2069 نص", "hello world") && !ALLOW.has("hello world"));
+  ok("selftest: a bare MAC string is one token",
+    has("العنوان 3C:5A:B4:9F:1E:02 هنا", "3C:5A:B4:9F:1E:02") && has("و 3C-5A-B4-9F-1E-02", "3C-5A-B4-9F-1E-02"));
+  ok("selftest: an isolated code expression is one token",
+    JSON.stringify(latinRuns("السطر \u2066x = x + 1\u2069 ينفذ")) === JSON.stringify(["x = x + 1"]));
+  ok("selftest: an underscore identifier is one token",
+    has("الدالة __init__ هنا", "__init__") && has("المتغير user_name", "user_name"));
+}
 strictEq("the ratcheted robotics set excludes the owe-list",
   RATCHET.robotics.filter((c) => OWE_RB.includes(c)).join(","), "");
 

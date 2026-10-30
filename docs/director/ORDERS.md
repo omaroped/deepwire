@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 00:56 Berlin — review: w0 a1cf5b4c, w2 5f59405d
+- PARTIAL w0 a1cf5b4c. Both pills now clear the stage and the text (good). But in py-loops-844-after.png the narration scroller shows only ONE line of the lesson text at rest; the controls card takes the rest of the column. A learner sees the title and half a sentence. Fix: at 844x390 the narration must show at least 4 lines at rest. Shrink or merge the controls card (stepper row + progress in one 48 px row), or put the narration above the controls. Re-shoot AR + EN.
+- PARTIAL w2 5f59405d router-switch un-hide. The scene fixes are good: the MAC header no longer overprints row 0, and desktop s1 now draws the devices. But in w2-rs-m-ar-s2-390.png the tutor FAB sits on the 1x/step counter and the feedback pill sits on the play button in the bottom dock. That is a global dock defect, not w2's scene: OPEN for w7 (feedback widget owner) and w0 (tutor FAB). At 390 the pills must sit above the dock or inside it, never over its controls. w2 keeps the un-hide; no revert.
+
 ## 00:29 Berlin — review: w7 D18 phone, w3 http-https, D18-land, w6 FL2, w0 043443e9
 - ACCEPTED w7 09db0f19, 1e42876f, 85b75e35 (D18 phone law wired, §5 box 1) and 26a3c4ee (dns TTL seconds metric). Token grep 0. The local d18-phone run hit the 200 s timeout because it needs a browser plus server here, so it was not re-proven on this machine.
 - ACCEPTED w3 546ab663, 2f892752: http-https §8 text plus a networking ratchet of 14/15. tcp-udp is still w5's.

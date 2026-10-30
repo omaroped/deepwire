@@ -214,3 +214,14 @@ corrupted rebase sequencer under shared-sandbox IO (recovered via backup
 branch + direct cherry-pick; w5's e6f8fe40 superseded by their own push).
 Coordination: w4's P0b-unroll queue (msgs 0345Z) + w7's loop contrast item
 (msgs 0350Z, fix next commit). Next: mac-address → dns.
+
+### ORDERS 00:30 LANE COMPLETE — mac-address 95d4a587 + dns d5dab09b
+mac-address: the audit EARNED its keep — the first un-aided vt run measured
+the s4 switch-table title overlapping row 1 by 21% (both langs, 390); the
+re-layout (title 148 / row1 196 / row2 238, card 126→146) + new Law 7c
+disjointness pins; vt red → fix → green both windows. dns: clean, one
+>160-char line wrapped. Both landed with the full evidence set (10 frames +
+10 crops each, every file opened) and the Law-9 un-hide pins. Ratchet now 6
+(packets/nat/subnetting/router-switch/firewall/vpn — w2's lanes). Coordination
+stood: w4's unroll queue answered (0345Z), w7's loop contrast fixed (89be046e).
+dev only; main untouched.

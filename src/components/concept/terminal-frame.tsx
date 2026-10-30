@@ -113,7 +113,7 @@ export function TerminalFrame({ dict, url, mode, onModeChange, children, deck }:
           onClick={() => setFocused((v) => !v)}
           aria-label={focusAria}
           aria-pressed={focused}
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+          className="grid h-9 w-9 max-md:h-11 max-md:w-11 shrink-0 place-items-center rounded-lg border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
         >
           {focused ? <Minimize2 className="h-4.5 w-4.5" aria-hidden="true" /> : <Maximize2 className="h-4.5 w-4.5" aria-hidden="true" />}
         </button>
@@ -167,7 +167,7 @@ function ModeTab({
       role="tab"
       aria-selected={active}
       onClick={onClick}
-      className={`relative flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+      className={`relative flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors max-md:min-h-[44px] ${
         active ? "bg-[var(--accent-tint)] text-[var(--accent-deep)]" : "text-[var(--ink-2)] hover:text-[var(--ink)]"
       }`}
     >
@@ -229,7 +229,12 @@ export function PlayerBar({
           return (
             <button
               key={s.id}
-              className="group relative h-2.5 flex-1 overflow-hidden rounded-full bg-[var(--panel)]"
+              /* D18 (FINISH-LINE §5): the seek segments are tap targets —
+                 at 390 the 10 px bar is unusable, so on the phone the
+                 button grows to the 44 px hit box while the visible
+                 track/fill stay a 10 px strip centred inside it
+                 (inset-y-[17px]). Desktop keeps the exact old pixels. */
+              className="group relative h-2.5 flex-1 max-md:h-11"
               onClick={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect();
                 const isRtl = document.documentElement.dir === "rtl";
@@ -239,8 +244,9 @@ export function PlayerBar({
               }}
               aria-label={dict.player.stepOf(i + 1, total)}
             >
+              <span className="absolute inset-0 rounded-full bg-[var(--panel)] max-md:inset-y-[17px]" aria-hidden="true" />
               <span
-                className="absolute inset-y-0 start-0 rounded-full bg-[var(--accent)]"
+                className="absolute inset-y-0 start-0 rounded-full bg-[var(--accent)] max-md:inset-y-[17px]"
                 style={{ width: `${fill * 100}%` }}
               />
             </button>
@@ -276,7 +282,7 @@ export function PlayerBar({
           <button
             onClick={onCycleSpeed}
             aria-label={`${dict.player.speed}: ${speed}x`}
-            className="flex items-center gap-1 rounded-full border border-[var(--hairline)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-2)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-deep)]"
+            className="flex items-center gap-1 rounded-full border border-[var(--hairline)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-2)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-deep)] max-md:min-h-[44px]"
           >
             <Gauge className="h-3.5 w-3.5" />
             <span className="font-mono">{speed}x</span>
@@ -303,7 +309,7 @@ function PlayerButton({
       onClick={onClick}
       aria-label={label}
       disabled={disabled}
-      className="grid h-9 w-9 place-items-center rounded-full text-[var(--ink-2)] transition-colors hover:bg-[var(--panel)] hover:text-[var(--ink)] disabled:opacity-30 disabled:hover:bg-transparent"
+      className="grid h-9 w-9 max-md:h-11 max-md:w-11 place-items-center rounded-full text-[var(--ink-2)] transition-colors hover:bg-[var(--panel)] hover:text-[var(--ink)] disabled:opacity-30 disabled:hover:bg-transparent"
     >
       {children}
     </button>

@@ -143,14 +143,14 @@ export function CameraStage({
             <button
               onClick={() => zoomBy(1 / ZOOM_STEP)}
               aria-label={a11y.zoomOut}
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
+              className="grid h-8 w-8 max-md:h-11 max-md:w-11 shrink-0 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
             >
               <ZoomOut className="h-4 w-4" />
             </button>
             <button
               onClick={() => zoomBy(ZOOM_STEP)}
               aria-label={a11y.zoomIn}
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
+              className="grid h-8 w-8 max-md:h-11 max-md:w-11 shrink-0 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
             >
               <ZoomIn className="h-4 w-4" />
             </button>
@@ -159,7 +159,7 @@ export function CameraStage({
               onClick={toggleTilt}
               aria-label={a11y.tilt}
               aria-pressed={tiltMode}
-              className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors ${
+              className={`grid h-8 w-8 max-md:h-11 max-md:w-11 shrink-0 place-items-center rounded-full transition-colors ${
                 tiltMode
                   ? "bg-[var(--accent-tint)] text-[var(--accent-deep)]"
                   : "text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)]"
@@ -170,7 +170,7 @@ export function CameraStage({
             <button
               onClick={resetCamera}
               aria-label={a11y.reset}
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
+              className="grid h-8 w-8 max-md:h-11 max-md:w-11 shrink-0 place-items-center rounded-full text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
             >
               <RotateCcw className="h-4 w-4" />
             </button>
@@ -181,7 +181,7 @@ export function CameraStage({
         onClick={() => setDockOpen((v) => !v)}
         aria-expanded={dockOpen}
         aria-label={`${zoomPct}%`}
-        className="grid h-8 min-w-[2.6rem] shrink-0 place-items-center rounded-full px-2 font-mono text-xs font-bold text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
+        className="grid h-8 max-md:h-11 min-w-[2.6rem] shrink-0 place-items-center rounded-full px-2 font-mono text-xs font-bold text-[var(--ink-2)] hover:bg-[var(--panel)] hover:text-[var(--ink)] transition-colors"
       >
         {zoomPct}%
       </button>

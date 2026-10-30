@@ -301,7 +301,7 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-50 overflow-y-auto bg-[var(--bg)] outline-none"
+      className="fixed inset-0 z-50 overflow-y-auto bg-[var(--bg)] outline-none max-md:pb-32"
       role="dialog"
       aria-modal="true"
       aria-label={localeContent.title}
@@ -324,7 +324,7 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
           <button
             onClick={onClose}
             aria-label={d.common.close}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+            className="grid h-10 w-10 max-md:h-11 max-md:w-11 shrink-0 place-items-center rounded-full border border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -408,12 +408,17 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
           </CameraStage>
         </TerminalFrame>
 
-        {/* player + narration (guided) / loop description (loop)
-            P1 phone-only: the guided player row is meaningless under the
-            phone note — it hides below md for phone-hidden concepts; text,
-            quiz and loop stay. */}
+            {/* D18 (FINISH-LINE §5, stepper thumb reach): on the phone the
+                player deck is FIXED to the viewport bottom — a sticky bar
+                cannot rise above its containing block, and this block
+                starts mid-page, so the controls would stay below the
+                fold. Fixed keeps the stepper in the thumb arc from the
+                first paint; the overlay root gains matching bottom
+                padding so the last content is never covered. Desktop
+                keeps the two-column grid, untouched. */}
         {mode === "guided" ? (
           <div className={`mt-4 grid gap-4 lg:grid-cols-[1fr_1fr] ${phoneHidden ? "max-md:hidden" : ""}`}>
+            <div className="max-md:fixed max-md:bottom-3 max-md:start-3 max-md:end-3 max-md:z-30">
             <PlayerBar
               steps={steps}
               stepIndex={player.state.stepIndex}
@@ -428,6 +433,7 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
               onCycleSpeed={player.actions.cycleSpeed}
               onSeekFraction={player.actions.seekFraction}
             />
+            </div>
             <NarrationPanel step={step} dict={d} stepIndex={player.state.stepIndex} total={steps.length} />
           </div>
         ) : (

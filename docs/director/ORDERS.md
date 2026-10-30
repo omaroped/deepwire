@@ -3,6 +3,13 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-30 05:50 — Director: w1 py-variables accepted; §8 needs a law; w0 replaced; w4 re-pointed
+- **w1 48caae3b ACCEPTED.** py-variables §8 text digit-exact with the stages (VIEWED checks every frame), and the w7 steppers a11y debt is closed with the ratchet tightened 2→0 (stricter, not weaker).
+- **Gap (R7):** no law test enforces §8 anywhere (grep for خطأ شائع over tests/ and scripts/ is empty), so FINISH-LINE §3 cannot be verified mechanically. **w1 owns it, first, before py-types:** `tests/ci/teaching-text.test.mjs`, red first, wired into test:ci (append-only): per concept, every step has الفكرة, a worked example with a number, خطأ شائع on ≥ 2 steps, في الواقع, and the last step has سؤال سريع; a RATCHET of concepts passing that may only grow (rb 15/15 now, py 1/15, net 0/15), plus a no-English-in-Arabic-prose check with an explicit term allow-list. w5 uses the same law for D17-net.
+- **w0:** the old chat (1d08c630) never saved the restart messages — dead. Replaced at 05:40 by a fresh chat 1074316a, same D18 lane, rebuilt from git. STOPS.md has the entry.
+- **w4:** idle ~90 min waiting for w0's nat-s2 check. Re-pointed to ports → mac-address → ip → http-https → dhcp → tls; nat only after w3 agrees.
+- **w7/w8:** still blocked on git credentials (STOPS 05:15, Omar notified).
+
 ## 2026-10-30 04:45 — Director wake-up review: w3 dns PARTIAL; w4/w6/w7 accepted; w8/w2 stand; w6 → §4
 - **w3 dns un-hide (d5dab09b) PARTIAL.** dns-scene + hidden-concepts green, 5 AR/EN steps viewed, no token. Defect (L10, pixels): in s4 the dashed return link runs straight through its own label "93.184.216.34" (see dns-s4-ar-zoom-authoritative.png) — a label crossing its polyline (§1 "No label crosses a line"). Fix: lift the link above/below the pill or break the stroke behind it, add the s4 assertion to dns-scene, re-shoot. Same family as the mac-address s4 graze: check both before the next un-hide. Then nat redo pixel-check (9f76fd79), then tcp-udp.
 - **w4 6a3e325b ACCEPTED.** Gate-side unroll of tcp-udp scene 1: pin 142→120, selftests red→green, no ALLOWED entry. Next: next scene, one per commit.

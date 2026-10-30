@@ -1,0 +1,420 @@
+… building (standalone missing or stale — src/ newer than BUILD_ID)
+✗ L4b 844 rb-ik@0: one-finger drag moves the IK target before={"x":378.5,"y":420.1} after={"x":378.5,"y":420.1}
+✗ L4b 844 rb-ik@3: handle present dashed ring not found
+✗ L4b 740 rb-ik@0: one-finger drag moves the IK target before={"x":332.4,"y":388.8} after={"x":332.4,"y":388.8}
+✗ L4b 740 rb-ik@3: handle present dashed ring not found
+✗ L4c 844: one-finger drag moves the lab target before={"x":582.4,"y":656.1} after={"x":582.4,"y":656.1}
+✗ L4c 740: one-finger drag moves the lab target before={"x":508.8,"y":659.8} after={"x":508.8,"y":659.8}
+✓ census 844x390: covers 41 phone-visible concepts
+✓ L1 844x390 ip-address: no horizontal scroll
+✗ L2 844x390 ip-address: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":335,"r":379,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 ip-address: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 ip-address: one-finger drag pans the stage 
+✓ L4a-neg 844x390 ip-address: stage touch-action stays pan-y
+✓ L1 844x390 dns: no horizontal scroll
+✗ L2 844x390 dns: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":252.5,"r":296.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 dns: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 dns: one-finger drag pans the stage 
+✓ L4a-neg 844x390 dns: stage touch-action stays pan-y
+✓ L1 844x390 ports: no horizontal scroll
+✗ L2 844x390 ports: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":339.5,"r":383.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 ports: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 ports: one-finger drag pans the stage 
+✓ L4a-neg 844x390 ports: stage touch-action stays pan-y
+✓ L1 844x390 mac-address: no horizontal scroll
+✗ L2 844x390 mac-address: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":323.5,"r":367.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 mac-address: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 mac-address: one-finger drag pans the stage 
+✓ L4a-neg 844x390 mac-address: stage touch-action stays pan-y
+✓ L1 844x390 dhcp: no horizontal scroll
+✗ L2 844x390 dhcp: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":247.5,"r":291.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 dhcp: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 dhcp: one-finger drag pans the stage 
+✓ L4a-neg 844x390 dhcp: stage touch-action stays pan-y
+✓ L1 844x390 osi: no horizontal scroll
+✗ L2 844x390 osi: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":326.5,"r":370.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 osi: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 osi: one-finger drag pans the stage 
+✓ L4a-neg 844x390 osi: stage touch-action stays pan-y
+✓ L1 844x390 subnetting: no horizontal scroll
+✗ L2 844x390 subnetting: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":298,"r":342,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 subnetting: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 subnetting: one-finger drag pans the stage 
+✓ L4a-neg 844x390 subnetting: stage touch-action stays pan-y
+✓ L1 844x390 tcp-udp: no horizontal scroll
+✗ L2 844x390 tcp-udp: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":304,"r":348,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 tcp-udp: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 tcp-udp: one-finger drag pans the stage 
+✓ L4a-neg 844x390 tcp-udp: stage touch-action stays pan-y
+✓ L1 844x390 http-https: no horizontal scroll
+✗ L2 844x390 http-https: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":315.5,"r":359.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 http-https: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 http-https: one-finger drag pans the stage 
+✓ L4a-neg 844x390 http-https: stage touch-action stays pan-y
+✓ L1 844x390 tls: no horizontal scroll
+✗ L2 844x390 tls: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":280,"r":324,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 tls: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 tls: one-finger drag pans the stage 
+✓ L4a-neg 844x390 tls: stage touch-action stays pan-y
+✓ L1 844x390 firewall: no horizontal scroll
+✗ L2 844x390 firewall: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":318,"r":362,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 firewall: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 firewall: one-finger drag pans the stage 
+✓ L4a-neg 844x390 firewall: stage touch-action stays pan-y
+✓ L1 844x390 rb-see-think-act: no horizontal scroll
+✗ L2 844x390 rb-see-think-act: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":230,"r":274,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 rb-see-think-act: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 rb-see-think-act: one-finger drag pans the stage 
+✓ L4a-neg 844x390 rb-see-think-act: stage touch-action stays pan-y
+✓ L1 844x390 rb-actuators: no horizontal scroll
+✗ L2 844x390 rb-actuators: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":274,"r":318,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 rb-actuators: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 rb-actuators: one-finger drag pans the stage 
+✓ L4a-neg 844x390 rb-actuators: stage touch-action stays pan-y
+✓ L1 844x390 rb-sensors: no horizontal scroll
+✗ L2 844x390 rb-sensors: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":295.5,"r":339.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 rb-sensors: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 rb-sensors: one-finger drag pans the stage 
+✓ L4a-neg 844x390 rb-sensors: stage touch-action stays pan-y
+✓ L1 844x390 rb-pid: no horizontal scroll
+✗ L2 844x390 rb-pid: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":282,"r":326,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 rb-pid: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 rb-pid: one-finger drag pans the stage 
+✓ L4a-neg 844x390 rb-pid: stage touch-action stays pan-y
+✓ L1 844x390 rb-fsm: no horizontal scroll
+✗ L2 844x390 rb-fsm: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":280,"r":324,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 rb-fsm: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 rb-fsm: one-finger drag pans the stage 
+✓ L4a-neg 844x390 rb-fsm: stage touch-action stays pan-y
+✓ L1 844x390 rb-frames: no horizontal scroll
+✗ L2 844x390 rb-frames: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":290,"r":334,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 rb-frames: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 rb-frames: one-finger drag pans the stage 
+✓ L4a-neg 844x390 rb-frames: stage touch-action stays pan-y
+✓ L1 844x390 rb-kinematics: no horizontal scroll
+✗ L2 844x390 rb-kinematics: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":240.5,"r":284.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 rb-kinematics: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 rb-kinematics: one-finger drag pans the stage 
+✓ L4a-neg 844x390 rb-kinematics: stage touch-action stays pan-y
+✓ L1 844x390 rb-ik: no horizontal scroll
+✗ L2 844x390 rb-ik: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":300.5,"r":344.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 rb-ik: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 rb-ik: one-finger drag pans the stage 
+✓ L4a-neg 844x390 rb-ik: stage touch-action stays pan-y
+✓ L1 844x390 rb-localization: no horizontal scroll
+✗ L2 844x390 rb-localization: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":312,"r":356,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 rb-localization: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 rb-localization: one-finger drag pans the stage 
+✓ L4a-neg 844x390 rb-localization: stage touch-action stays pan-y
+✓ L1 844x390 rb-slam: no horizontal scroll
+✗ L2 844x390 rb-slam: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":266,"r":310,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 rb-slam: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 rb-slam: one-finger drag pans the stage 
+✓ L4a-neg 844x390 rb-slam: stage touch-action stays pan-y
+✓ L1 844x390 rb-planning: no horizontal scroll
+✗ L2 844x390 rb-planning: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":304,"r":348,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 rb-planning: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 rb-planning: one-finger drag pans the stage 
+✓ L4a-neg 844x390 rb-planning: stage touch-action stays pan-y
+✓ L1 844x390 rb-vision: no horizontal scroll
+✗ L2 844x390 rb-vision: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":297,"r":341,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 rb-vision: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 rb-vision: one-finger drag pans the stage 
+✓ L4a-neg 844x390 rb-vision: stage touch-action stays pan-y
+✓ L1 844x390 rb-ros: no horizontal scroll
+✗ L2 844x390 rb-ros: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":276.5,"r":320.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 rb-ros: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 rb-ros: one-finger drag pans the stage 
+✓ L4a-neg 844x390 rb-ros: stage touch-action stays pan-y
+✓ L1 844x390 rb-ai: no horizontal scroll
+✗ L2 844x390 rb-ai: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":234.5,"r":278.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 rb-ai: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 rb-ai: one-finger drag pans the stage 
+✓ L4a-neg 844x390 rb-ai: stage touch-action stays pan-y
+✓ L1 844x390 rb-safety: no horizontal scroll
+✗ L2 844x390 rb-safety: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":241.5,"r":285.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 rb-safety: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 rb-safety: one-finger drag pans the stage 
+✓ L4a-neg 844x390 rb-safety: stage touch-action stays pan-y
+✓ L1 844x390 py-variables: no horizontal scroll
+✗ L2 844x390 py-variables: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":332.5,"r":376.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 py-variables: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 py-variables: one-finger drag pans the stage 
+✓ L4a-neg 844x390 py-variables: stage touch-action stays pan-y
+✓ L1 844x390 py-types: no horizontal scroll
+✗ L2 844x390 py-types: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":349,"r":393,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 py-types: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 py-types: one-finger drag pans the stage 
+✓ L4a-neg 844x390 py-types: stage touch-action stays pan-y
+✓ L1 844x390 py-operators: no horizontal scroll
+✗ L2 844x390 py-operators: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":337,"r":381,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 py-operators: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 py-operators: one-finger drag pans the stage 
+✓ L4a-neg 844x390 py-operators: stage touch-action stays pan-y
+✓ L1 844x390 py-conditions: no horizontal scroll
+✗ L2 844x390 py-conditions: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":341,"r":385,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 py-conditions: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 py-conditions: one-finger drag pans the stage 
+✓ L4a-neg 844x390 py-conditions: stage touch-action stays pan-y
+✓ L1 844x390 py-loops: no horizontal scroll
+✗ L2 844x390 py-loops: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":341.5,"r":385.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 py-loops: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 py-loops: one-finger drag pans the stage 
+✓ L4a-neg 844x390 py-loops: stage touch-action stays pan-y
+✓ L1 844x390 py-functions: no horizontal scroll
+✗ L2 844x390 py-functions: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":350,"r":394,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 py-functions: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 py-functions: one-finger drag pans the stage 
+✓ L4a-neg 844x390 py-functions: stage touch-action stays pan-y
+✓ L1 844x390 py-lists: no horizontal scroll
+✗ L2 844x390 py-lists: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":346,"r":390,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 py-lists: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 py-lists: one-finger drag pans the stage 
+✓ L4a-neg 844x390 py-lists: stage touch-action stays pan-y
+✓ L1 844x390 py-dicts: no horizontal scroll
+✗ L2 844x390 py-dicts: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":331.5,"r":375.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 py-dicts: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 py-dicts: one-finger drag pans the stage 
+✓ L4a-neg 844x390 py-dicts: stage touch-action stays pan-y
+✓ L1 844x390 py-sets: no horizontal scroll
+✗ L2 844x390 py-sets: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":327,"r":371,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 py-sets: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 py-sets: one-finger drag pans the stage 
+✓ L4a-neg 844x390 py-sets: stage touch-action stays pan-y
+✓ L1 844x390 py-tuples: no horizontal scroll
+✗ L2 844x390 py-tuples: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":338.5,"r":382.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 py-tuples: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 py-tuples: one-finger drag pans the stage 
+✓ L4a-neg 844x390 py-tuples: stage touch-action stays pan-y
+✓ L1 844x390 py-oop: no horizontal scroll
+✗ L2 844x390 py-oop: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":320.5,"r":364.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 py-oop: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 py-oop: one-finger drag pans the stage 
+✓ L4a-neg 844x390 py-oop: stage touch-action stays pan-y
+✓ L1 844x390 py-modules: no horizontal scroll
+✗ L2 844x390 py-modules: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":341.5,"r":385.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 py-modules: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 py-modules: one-finger drag pans the stage 
+✓ L4a-neg 844x390 py-modules: stage touch-action stays pan-y
+✓ L1 844x390 py-files: no horizontal scroll
+✗ L2 844x390 py-files: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":342,"r":386,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 py-files: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 py-files: one-finger drag pans the stage 
+✓ L4a-neg 844x390 py-files: stage touch-action stays pan-y
+✓ L1 844x390 py-exceptions: no horizontal scroll
+✗ L2 844x390 py-exceptions: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":323.5,"r":367.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 py-exceptions: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 py-exceptions: one-finger drag pans the stage 
+✓ L4a-neg 844x390 py-exceptions: stage touch-action stays pan-y
+✓ L1 844x390 py-libraries: no horizontal scroll
+✗ L2 844x390 py-libraries: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":719.1,"l":763,"r":807,"b":763.1},"inVp":false,"hit":false},"next":{"found":true,"rect":{"t":719.1,"l":663,"r":707,"b":763.1},"inVp":false,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":338,"r":382,"b":72},"inVp":true,"hit":true}}
+✗ L3 844x390 py-libraries: animation fully visible & unobscured {"t":188,"l":37,"r":807,"b":621.1}
+✗ L4a 844x390 py-libraries: one-finger drag pans the stage 
+✓ L4a-neg 844x390 py-libraries: stage touch-action stays pan-y
+✓ census 740x360: covers 41 phone-visible concepts
+✓ L1 740x360 ip-address: no horizontal scroll
+✗ L2 740x360 ip-address: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":283,"r":327,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 ip-address: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 ip-address: one-finger drag pans the stage 
+✓ L4a-neg 740x360 ip-address: stage touch-action stays pan-y
+✓ L1 740x360 dns: no horizontal scroll
+✗ L2 740x360 dns: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":200.5,"r":244.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 dns: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 dns: one-finger drag pans the stage 
+✓ L4a-neg 740x360 dns: stage touch-action stays pan-y
+✓ L1 740x360 ports: no horizontal scroll
+✗ L2 740x360 ports: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":287.5,"r":331.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 ports: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 ports: one-finger drag pans the stage 
+✓ L4a-neg 740x360 ports: stage touch-action stays pan-y
+✓ L1 740x360 mac-address: no horizontal scroll
+✗ L2 740x360 mac-address: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":271.5,"r":315.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 mac-address: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 mac-address: one-finger drag pans the stage 
+✓ L4a-neg 740x360 mac-address: stage touch-action stays pan-y
+✓ L1 740x360 dhcp: no horizontal scroll
+✗ L2 740x360 dhcp: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":195.5,"r":239.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 dhcp: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 dhcp: one-finger drag pans the stage 
+✓ L4a-neg 740x360 dhcp: stage touch-action stays pan-y
+✓ L1 740x360 osi: no horizontal scroll
+✗ L2 740x360 osi: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":274.5,"r":318.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 osi: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 osi: one-finger drag pans the stage 
+✓ L4a-neg 740x360 osi: stage touch-action stays pan-y
+✓ L1 740x360 subnetting: no horizontal scroll
+✗ L2 740x360 subnetting: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":246,"r":290,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 subnetting: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 subnetting: one-finger drag pans the stage 
+✓ L4a-neg 740x360 subnetting: stage touch-action stays pan-y
+✓ L1 740x360 tcp-udp: no horizontal scroll
+✗ L2 740x360 tcp-udp: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":252,"r":296,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 tcp-udp: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 tcp-udp: one-finger drag pans the stage 
+✓ L4a-neg 740x360 tcp-udp: stage touch-action stays pan-y
+✓ L1 740x360 http-https: no horizontal scroll
+✗ L2 740x360 http-https: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":263.5,"r":307.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 http-https: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 http-https: one-finger drag pans the stage 
+✓ L4a-neg 740x360 http-https: stage touch-action stays pan-y
+✓ L1 740x360 tls: no horizontal scroll
+✗ L2 740x360 tls: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":228,"r":272,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 tls: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 tls: one-finger drag pans the stage 
+✓ L4a-neg 740x360 tls: stage touch-action stays pan-y
+✓ L1 740x360 firewall: no horizontal scroll
+✗ L2 740x360 firewall: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":266,"r":310,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 firewall: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 firewall: one-finger drag pans the stage 
+✓ L4a-neg 740x360 firewall: stage touch-action stays pan-y
+✓ L1 740x360 rb-see-think-act: no horizontal scroll
+✗ L2 740x360 rb-see-think-act: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":178,"r":222,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 rb-see-think-act: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 rb-see-think-act: one-finger drag pans the stage 
+✓ L4a-neg 740x360 rb-see-think-act: stage touch-action stays pan-y
+✓ L1 740x360 rb-actuators: no horizontal scroll
+✗ L2 740x360 rb-actuators: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":222,"r":266,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 rb-actuators: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 rb-actuators: one-finger drag pans the stage 
+✓ L4a-neg 740x360 rb-actuators: stage touch-action stays pan-y
+✓ L1 740x360 rb-sensors: no horizontal scroll
+✗ L2 740x360 rb-sensors: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":243.5,"r":287.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 rb-sensors: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 rb-sensors: one-finger drag pans the stage 
+✓ L4a-neg 740x360 rb-sensors: stage touch-action stays pan-y
+✓ L1 740x360 rb-pid: no horizontal scroll
+✗ L2 740x360 rb-pid: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":230,"r":274,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 rb-pid: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 rb-pid: one-finger drag pans the stage 
+✓ L4a-neg 740x360 rb-pid: stage touch-action stays pan-y
+✓ L1 740x360 rb-fsm: no horizontal scroll
+✗ L2 740x360 rb-fsm: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":228,"r":272,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 rb-fsm: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 rb-fsm: one-finger drag pans the stage 
+✓ L4a-neg 740x360 rb-fsm: stage touch-action stays pan-y
+✓ L1 740x360 rb-frames: no horizontal scroll
+✗ L2 740x360 rb-frames: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":238,"r":282,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 rb-frames: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 rb-frames: one-finger drag pans the stage 
+✓ L4a-neg 740x360 rb-frames: stage touch-action stays pan-y
+✓ L1 740x360 rb-kinematics: no horizontal scroll
+✗ L2 740x360 rb-kinematics: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":188.5,"r":232.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 rb-kinematics: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 rb-kinematics: one-finger drag pans the stage 
+✓ L4a-neg 740x360 rb-kinematics: stage touch-action stays pan-y
+✓ L1 740x360 rb-ik: no horizontal scroll
+✗ L2 740x360 rb-ik: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":248.5,"r":292.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 rb-ik: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 rb-ik: one-finger drag pans the stage 
+✓ L4a-neg 740x360 rb-ik: stage touch-action stays pan-y
+✓ L1 740x360 rb-localization: no horizontal scroll
+✗ L2 740x360 rb-localization: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":260,"r":304,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 rb-localization: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 rb-localization: one-finger drag pans the stage 
+✓ L4a-neg 740x360 rb-localization: stage touch-action stays pan-y
+✓ L1 740x360 rb-slam: no horizontal scroll
+✗ L2 740x360 rb-slam: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":214,"r":258,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 rb-slam: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 rb-slam: one-finger drag pans the stage 
+✓ L4a-neg 740x360 rb-slam: stage touch-action stays pan-y
+✓ L1 740x360 rb-planning: no horizontal scroll
+✗ L2 740x360 rb-planning: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":252,"r":296,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 rb-planning: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 rb-planning: one-finger drag pans the stage 
+✓ L4a-neg 740x360 rb-planning: stage touch-action stays pan-y
+✓ L1 740x360 rb-vision: no horizontal scroll
+✗ L2 740x360 rb-vision: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":245,"r":289,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 rb-vision: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 rb-vision: one-finger drag pans the stage 
+✓ L4a-neg 740x360 rb-vision: stage touch-action stays pan-y
+✓ L1 740x360 rb-ros: no horizontal scroll
+✗ L2 740x360 rb-ros: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":224.5,"r":268.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 rb-ros: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 rb-ros: one-finger drag pans the stage 
+✓ L4a-neg 740x360 rb-ros: stage touch-action stays pan-y
+✓ L1 740x360 rb-ai: no horizontal scroll
+✗ L2 740x360 rb-ai: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":182.5,"r":226.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 rb-ai: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 rb-ai: one-finger drag pans the stage 
+✓ L4a-neg 740x360 rb-ai: stage touch-action stays pan-y
+✓ L1 740x360 rb-safety: no horizontal scroll
+✗ L2 740x360 rb-safety: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":189.5,"r":233.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 rb-safety: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 rb-safety: one-finger drag pans the stage 
+✓ L4a-neg 740x360 rb-safety: stage touch-action stays pan-y
+✓ L1 740x360 py-variables: no horizontal scroll
+✗ L2 740x360 py-variables: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":280.5,"r":324.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 py-variables: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 py-variables: one-finger drag pans the stage 
+✓ L4a-neg 740x360 py-variables: stage touch-action stays pan-y
+✓ L1 740x360 py-types: no horizontal scroll
+✗ L2 740x360 py-types: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":297,"r":341,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 py-types: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 py-types: one-finger drag pans the stage 
+✓ L4a-neg 740x360 py-types: stage touch-action stays pan-y
+✓ L1 740x360 py-operators: no horizontal scroll
+✗ L2 740x360 py-operators: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":285,"r":329,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 py-operators: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 py-operators: one-finger drag pans the stage 
+✓ L4a-neg 740x360 py-operators: stage touch-action stays pan-y
+✓ L1 740x360 py-conditions: no horizontal scroll
+✗ L2 740x360 py-conditions: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":289,"r":333,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 py-conditions: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 py-conditions: one-finger drag pans the stage 
+✓ L4a-neg 740x360 py-conditions: stage touch-action stays pan-y
+✓ L1 740x360 py-loops: no horizontal scroll
+✗ L2 740x360 py-loops: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":289.5,"r":333.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 py-loops: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 py-loops: one-finger drag pans the stage 
+✓ L4a-neg 740x360 py-loops: stage touch-action stays pan-y
+✓ L1 740x360 py-functions: no horizontal scroll
+✗ L2 740x360 py-functions: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":298,"r":342,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 py-functions: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 py-functions: one-finger drag pans the stage 
+✓ L4a-neg 740x360 py-functions: stage touch-action stays pan-y
+✓ L1 740x360 py-lists: no horizontal scroll
+✗ L2 740x360 py-lists: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":294,"r":338,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 py-lists: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 py-lists: one-finger drag pans the stage 
+✓ L4a-neg 740x360 py-lists: stage touch-action stays pan-y
+✓ L1 740x360 py-dicts: no horizontal scroll
+✗ L2 740x360 py-dicts: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":279.5,"r":323.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 py-dicts: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 py-dicts: one-finger drag pans the stage 
+✓ L4a-neg 740x360 py-dicts: stage touch-action stays pan-y
+✓ L1 740x360 py-sets: no horizontal scroll
+✗ L2 740x360 py-sets: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":275,"r":319,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 py-sets: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 py-sets: one-finger drag pans the stage 
+✓ L4a-neg 740x360 py-sets: stage touch-action stays pan-y
+✓ L1 740x360 py-tuples: no horizontal scroll
+✗ L2 740x360 py-tuples: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":286.5,"r":330.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 py-tuples: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 py-tuples: one-finger drag pans the stage 
+✓ L4a-neg 740x360 py-tuples: stage touch-action stays pan-y
+✓ L1 740x360 py-oop: no horizontal scroll
+✗ L2 740x360 py-oop: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":268.5,"r":312.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 py-oop: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 py-oop: one-finger drag pans the stage 
+✓ L4a-neg 740x360 py-oop: stage touch-action stays pan-y
+✓ L1 740x360 py-modules: no horizontal scroll
+✗ L2 740x360 py-modules: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":289.5,"r":333.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 py-modules: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 py-modules: one-finger drag pans the stage 
+✓ L4a-neg 740x360 py-modules: stage touch-action stays pan-y
+✓ L1 740x360 py-files: no horizontal scroll
+✗ L2 740x360 py-files: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":290,"r":334,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 py-files: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 py-files: one-finger drag pans the stage 
+✓ L4a-neg 740x360 py-files: stage touch-action stays pan-y
+✓ L1 740x360 py-exceptions: no horizontal scroll
+✗ L2 740x360 py-exceptions: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":271.5,"r":315.5,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 py-exceptions: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 py-exceptions: one-finger drag pans the stage 
+✓ L4a-neg 740x360 py-exceptions: stage touch-action stays pan-y
+✓ L1 740x360 py-libraries: no horizontal scroll
+✗ L2 740x360 py-libraries: stepper+play in-viewport & unobscured {"prev":{"found":true,"rect":{"t":304,"l":684,"r":728,"b":348},"inVp":true,"hit":false},"next":{"found":true,"rect":{"t":304,"l":584,"r":628,"b":348},"inVp":true,"hit":false},"playpause":{"found":true,"rect":{"t":28,"l":286,"r":330,"b":72},"inVp":true,"hit":true}}
+✗ L3 740x360 py-libraries: animation fully visible & unobscured {"t":188,"l":37,"r":703,"b":562.6}
+✗ L4a 740x360 py-libraries: one-finger drag pans the stage 
+✓ L4a-neg 740x360 py-libraries: stage touch-action stays pan-y
+d18-landscape: 252 FAILURES

@@ -69,7 +69,7 @@ questions:
     prompt: { ar: "إطار آخر من المخطط: الاستجابة استقرت مستوية تحت خط الهدف وأثر الخطأ مسطّح غير صفري. بأي مجموعة معاملات لا يبلغ الخطأ الصفر أبدًا؟", en: "Another frame from the plot: the response has settled flat below the setpoint line and the error trace is flat but not zero. With which gain set does the error never reach zero?" }
     options:
       - { ar: "P وحده", en: "P alone" }
-      - { ar: "P وI معًا", en: "P and I together", why: { ar: "P وI معًا يراكم الخطأ حتى يمحوه ولا يتركون باقيًا", en: "P and I together accumulate error until it's eliminated, no leftover" } }
+      - { ar: "P وI معًا", en: "P and I together", why: { ar: "P وI معًا يراكم الخطأ حتى يمحوه ولا يترك باقيًا", en: "P and I together accumulate error until it's eliminated, no leftover" } }
       - { ar: "P وI وD — المجموعة الكاملة", en: "P, I and D — the full set", why: { ar: "المجموعة الكاملة تصل للصفر أسرع لأن D يخمد التذبذب", en: "The full set reaches zero faster because D dampens oscillations" } }
       - { ar: "D وحده", en: "D alone", why: { ar: "D وحده مكبح لا يولد دفعًا ولا يصل للصفر", en: "D alone is a brake, it doesn't generate push and won't reach zero" } }
     correctIndex: 0
@@ -89,9 +89,9 @@ questions:
     kind: mcq
     prompt: { ar: "زاد أحدهم Kp إلى أقصاه راجيًا وصولًا أسرع بلا تجاوز — ماذا يكشف منحنى المحاكاة؟", en: "Someone maxed out Kp hoping for faster settling with no overshoot — what does the sim curve reveal?" }
     options:
-      - { ar: "أمله صائب: Kp الأكبر أسرع دائمًا ولا ثمن له", en: "The hope is right: more Kp is always faster and costs nothing", why: { ar: "Kp القياسي له ثمن: يزيد الرنين ويطيل زمن الاستقرار الحقيقي", en: "Maximal Kp has a price: it increases ringing and prolongs true settling" } }
+      - { ar: "أمله صائب: Kp الأكبر أسرع دائمًا ولا ثمن له", en: "The hope is right: more Kp is always faster and costs nothing", why: { ar: "Kp الأقصى له ثمن: يزيد الرنين ويطيل زمن الاستقرار الحقيقي", en: "Maximal Kp has a price: it increases ringing and prolongs true settling" } }
       - { ar: "خاطئ: Kp الأكبر يقصّر الانطلاقة لكنه يضخّم التجاوز والرنين حول الهدف، فيطول زمن الهدوء الحقيقي", en: "Wrong: more Kp shortens the first launch but amplifies the overshoot and ringing around the target — true settling takes longer" }
       - { ar: "خاطئ: التجاوز من صنيع I وحدها، فاترك Kp حره", en: "Wrong: overshoot is I's doing alone, so leave Kp free", why: { ar: "التجاوز ليس لـ I وحدها — P القوي يثيره أيضًا", en: "Overshoot isn't only I's doing — strong P excites it too" } }
-      - { ar: "خاطئ: Kp لا علاقة له بالسرعة أصلًا", en: "Wrong: Kp has nothing to do with speed in the first place", why: { ar: "Kp له علاقة مباشرة بالسرعة — كلما زادت Kp زادت السرعة", en: "Kp directly affects speed — higher Kp means faster response" } }
+      - { ar: "خاطئ: Kp لا علاقة له بالسرعة أصلًا", en: "Wrong: Kp has nothing to do with speed in the first place", why: { ar: "Kp له علاقة مباشرة بالسرعة — كلما زاد Kp زادت السرعة", en: "Kp directly affects speed — higher Kp means faster response" } }
     correctIndex: 1
     explanation: { ar: "قوة أكبر تعني سرعة أعلى وتجاورًا أخطر معًا: الرنين حول الهدف يطيل زمن الاستقرار الحقيقي. التجاوز ليس لـ I وحدها — P القوي يثيره أيضًا وD هو الذي يخمده — والسرعة أولًا أولًا من P.", en: "More force buys speed and danger together: the ringing around the target lengthens the true settling time. Overshoot is not I's alone — strong P excites it too and D damps it — and the first burst of speed comes from P." }

@@ -23,7 +23,7 @@ questions:
     prompt: { ar: "ماذا يفعل الموجِّه حين تخرج حزمة من جهاز داخلي إلى الإنترنت؟", en: "What does the router do when a packet leaves an internal device for the internet?" }
     options:
       - { ar: "يستبدل المصدر الخاص بعنوانه العام ومنفذ جديد ويسجل المقابلة", en: "Swaps the private source for its public address plus a new port and records the pairing" }
-      - { ar: "يحذف الحزمة لأن عنوانها غير صالح", en: "Drops the packet because its address is invalid", why: { ar: "الحذب خاطئ لأن العنوان الخاص صالح داخل الشبكة الداخلية.", en: "Dropping is wrong because the private address is valid inside the network." } }
+      - { ar: "يحذف الحزمة لأن عنوانها غير صالح", en: "Drops the packet because its address is invalid", why: { ar: "الحذف خاطئ لأن العنوان الخاص صالح داخل الشبكة الداخلية.", en: "Dropping is wrong because the private address is valid inside the network." } }
       - { ar: "ينسخ العنوان الخاص إلى حقل الوجهة", en: "Copies the private address into the destination field", why: { ar: "نسخ العنوان الخاص إلى حقل الوجهة يفسد التوجيه نحو الخادم.", en: "Copying the private address to the destination field misroutes to the server." } }
       - { ar: "يطلب من مزود الخدمة عنوانًا جديدًا لكل حزمة", en: "Asks the ISP for a new address per packet", why: { ar: "طلب عنوان جديد لكل حزمة يهدم فكرة مشاركة عنوان واحد.", en: "Requesting a new address per packet undermines the one-address-sharing concept." } }
     correctIndex: 0

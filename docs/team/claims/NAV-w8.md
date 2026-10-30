@@ -1,4 +1,4 @@
-task: NAV — FINISH-LINE §4 search + navigation (ORDERS 01:05 Oct 30)   owner: w8   claimed: 2026-10-30T00:01Z   heartbeat: 2026-10-30T00:01Z
+task: NAV — FINISH-LINE §4 search + navigation (ORDERS 01:05 Oct 30)   owner: w8   claimed: 2026-10-30T00:01Z   heartbeat: 2026-10-30T00:35Z
 files: src/lib/search-match.ts, src/lib/deep-link.ts, src/components/platform/command-palette.tsx, src/components/platform/command-palette-texts.ts (retire, absorbed), src/hooks/usePlayer.ts (additive option), src/app/[locale]/[course]/[concept]/concept-player.tsx, src/components/concept/concept-overlay.tsx (deep-link seek only — no §8/scene edits), tests/ci/search-nav.test.mjs, package.json (test:ci append only, per ORDERS 01:05 lane rule), docs/evidence/D/NAV/
 status: in_progress
 read-up-to: ORDERS.md 01:05 Berlin Oct 30 (w8 lane entry); DIRECTOR.md; FINISH-LINE.md §4; TEAM.md

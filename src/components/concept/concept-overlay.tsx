@@ -86,12 +86,15 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
     [content, lang]
   );
 
-  const player = usePlayer(steps, { autoAdvance: true, defaultSpeed });
-
-  /* deep-link initial step — only once the lazy steps exist */
-  useEffect(() => {
-    if (initialStep && initialStep > 0 && steps.length > 0) player.actions.seekStep(initialStep - 1);
-  }, [conceptId, initialStep, steps.length, player.actions]);
+  /* NAV-w8 §4.3 — a deep-linked ?step=N is the player's INITIAL index, not
+     an after-the-paint correction: the first render that has steps is
+     already on step N, so a direct link never flashes step 1. usePlayer
+     clamps the index into range when the lazy steps arrive. */
+  const player = usePlayer(steps, {
+    autoAdvance: true,
+    defaultSpeed,
+    initialStepIndex: initialStep !== undefined ? initialStep - 1 : undefined,
+  });
 
   /* Mirror the player position to the host route's ?step=.
      The first report after the steps arrive only records the baseline

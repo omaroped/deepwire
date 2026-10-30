@@ -42,7 +42,16 @@ export interface PlayerActions {
 
 export function usePlayer(
   steps: PlayerStep[],
-  opts?: { autoAdvance?: boolean; defaultSpeed?: number; onFinished?: () => void }
+  opts?: {
+    autoAdvance?: boolean;
+    defaultSpeed?: number;
+    onFinished?: () => void;
+    /** NAV-w8 §4.3 — deep links (?step=N) seed the INITIAL step index: the
+     *  first render that has steps is already on step N — no post-paint
+     *  seek, no flash of step 1. Clamped into range by safeIndex when the
+     *  lazy steps arrive. */
+    initialStepIndex?: number;
+  }
 ): { state: PlayerState; actions: PlayerActions; totalDuration: number } {
   const memoSteps = useMemo(
     () => steps.map((s) => ({ id: s.id, duration: Math.max(0.1, s.duration) })),
@@ -55,7 +64,12 @@ export function usePlayer(
   );
 
   const [playing, setPlaying] = useState(false);
-  const [stepIndex, setStepIndex] = useState(0);
+  /* NAV-w8 §4.3 — the deep-linked step is the player's BIRTH state, not an
+     after-the-paint correction (a post-paint seek flashes step 1 first). */
+  const [stepIndex, setStepIndex] = useState(() => {
+    const i = opts?.initialStepIndex;
+    return typeof i === "number" && Number.isFinite(i) ? Math.max(0, Math.floor(i)) : 0;
+  });
   const [stepT, setStepT] = useState(0);
   const [speed, setSpeedState] = useState(opts?.defaultSpeed ?? 1);
 

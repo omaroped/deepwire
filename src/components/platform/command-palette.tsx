@@ -34,46 +34,20 @@ import { useCatalog, useCatalogLocale } from "@/components/platform/catalog-prov
 import { useLangStore, useThemeStore, useSettingsStore, type ModuleId } from "@/stores/platform";
 import { MODULES } from "@/content/modules";
 import { PALETTE_MODULES, PALETTE_CONCEPTS, PALETTE_TERMS } from "@/lib/search-index";
+import { matchScore } from "@/lib/search-match";
 import { cn } from "@/lib/utils";
-import { COMMAND_PALETTE_T1, COMMAND_PALETTE_T2 } from "./command-palette-texts";
 
 const MODULE_ICONS = { network: Network, bot: Bot, code: Code2, plane: Plane } as const;
 
-/* ---------- Search filter (Arabic-aware, precise ranking) ----------
-   cmdk contract (verified in node_modules/cmdk/dist): the filter
-   returns a score; items scoring > 0 render, sorted descending.
-   We deliberately replace the default fuzzy matcher — it ranked
-   unrelated concepts above exact term matches. Ranking:
-     1000 exact · 900 prefix · 850/800 word(-start) · 700 substring
-   Arabic normalization: diacritics + tatweel stripped, alef and
-   ya variants unified — so typing «تعلم» finds «تعلُّم». */
-function norm(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/[\u064B-\u0652\u0640]/g, "")
-    .replace(/[\u0623\u0625\u0622]/g, COMMAND_PALETTE_T1)
-    .replace(/\u0649/g, COMMAND_PALETTE_T2)
-    .trim();
-}
-
-function dwFilter(value: string, search: string): number {
-  const q = norm(search);
-  if (!q) return 1;
-  const v = norm(value);
-  if (!v) return 0;
-  if (v === q) return 1000;
-  if (v.startsWith(q)) return 900;
-  let best = 0;
-  for (const w of v.split(/[\s\u060C(),./·:\-]+/)) {
-    if (w === q) best = Math.max(best, 850);
-    else if (w.startsWith(q)) best = Math.max(best, 800);
-  }
-  if (best === 0) {
-    const idx = v.indexOf(q);
-    if (idx >= 0) best = 700 - Math.min(80, idx);
-  }
-  return best;
-}
+/* ---------- Search filter (NAV-w8 §4.1) ----------
+   The matcher moved to src/lib/search-match.ts — pure, node-tested
+   by tests/ci/search-nav.test.mjs. cmdk contract (verified in
+   node_modules/cmdk/dist): the filter returns a score; items scoring
+   > 0 render, sorted descending. matchScore is SYNCHRONOUS, so the
+   list recomputes on every keystroke (results while typing, no
+   debounce). Tiers: exact 1000 · prefix 900 · word 850/800 ·
+   substring ≤700 · fuzzy ≤600 (Arabic typing normalization +
+   bounded Damerau-Levenshtein misspellings, both scripts). */
 
 export interface CommandPaletteProps {
   open: boolean;
@@ -151,7 +125,7 @@ export function CommandPalette({
           <CommandPrimitive
             className="flex min-h-0 flex-1 flex-col"
             label={d.palette.dialogTitle}
-            filter={dwFilter}
+            filter={matchScore}
           >
 
           {/* ---------- input row ---------- */}
@@ -160,6 +134,15 @@ export function CommandPalette({
             <CommandPrimitive.Input
               value={search}
               onValueChange={setSearch}
+              /* NAV-w8 §4.1 — phone keyboard: a search inputMode + search key,
+                 no autocorrect fighting Arabic/Latin queries, no spellcheck
+                 squiggles on concept names (cmdk's Input owns `type`) */
+              inputMode="search"
+              enterKeyHint="search"
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
               placeholder={d.palette.placeholder}
               aria-label={d.palette.searchLabel}
               className="h-10 w-full bg-transparent text-[15px] font-medium text-[var(--ink)] outline-none placeholder:text-[var(--ink-3)]"

@@ -19,6 +19,7 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import type { ModuleId } from "@/content/types";
 import { localeConceptPath, localePath, type Locale } from "@/lib/i18n/locale-path";
+import { parseStepParam } from "@/lib/deep-link";
 
 const ConceptOverlay = dynamic(
   () => import("@/components/concept/concept-overlay").then((m) => m.ConceptOverlay),
@@ -37,13 +38,13 @@ export function ConceptPlayer({
   const router = useRouter();
 
   /* ---- deep-link params: read once, client-side (SSG pages must
-          not read searchParams server-side) ---- */
+          not read searchParams server-side). The ?step= grammar is
+          owned by src/lib/deep-link.ts (NAV-w8 §4.3). ---- */
   const [initial] = useState(() => {
     if (typeof window === "undefined") return { step: undefined as number | undefined, mode: undefined as "loop" | undefined };
     const p = new URLSearchParams(window.location.search);
-    const stepRaw = p.get("step");
     return {
-      step: stepRaw ? Math.max(1, parseInt(stepRaw, 10) || 1) : undefined,
+      step: parseStepParam(p.get("step")),
       mode: p.get("mode") === "loop" ? ("loop" as const) : undefined,
     };
   });

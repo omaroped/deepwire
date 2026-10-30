@@ -164,9 +164,10 @@ if (SM) {
   /* ---------- derived typo for EVERY concept (fat-finger model) ---------- */
 
   const enTypo = (title) => {
+    /* letter-runs only: HTTP/HTTPS or Sense–Think–Act are several words,
+       not one mistypeable word */
     const words = title
-      .split(/\s+/)
-      .map((w) => w.replace(/[^A-Za-z]/g, ""))
+      .split(/[^A-Za-z]+/)
       .filter((w) => w.length >= 6)
       .sort((a, b) => b.length - a.length);
     if (!words.length) return null;
@@ -244,14 +245,18 @@ expect(
   /onValueChange=\{setSearch\}/.test(paletteSrc)
 );
 expect(
-  "palette: NO debounce anywhere in the typing path",
-  !/debounce/i.test(paletteSrc) && !/setTimeout[\s\S]{0,80}setSearch/.test(paletteSrc)
+  "palette: NO debounce anywhere in the typing path (code, comments stripped)",
+  (() => {
+    const code = paletteSrc.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    return !/debounce/i.test(code) && !/setTimeout[\s\S]{0,80}setSearch/.test(code);
+  })()
 );
 expect(
-  "palette: phone input attrs (type=search, inputMode, enterKeyHint, spellCheck off)",
-  /type="search"/.test(paletteSrc) &&
-    /inputMode="search"/.test(paletteSrc) &&
+  "palette: phone input attrs (inputMode=search keyboard, enterKeyHint, autocomplete/autocorrect/spellcheck off)",
+  /inputMode="search"/.test(paletteSrc) &&
     /enterKeyHint="search"/.test(paletteSrc) &&
+    /autoComplete="off"/.test(paletteSrc) &&
+    /autoCorrect="off"/.test(paletteSrc) &&
     /spellCheck=\{false\}/.test(paletteSrc)
 );
 expect(
@@ -367,8 +372,8 @@ expect(
   /initialStepIndex:\s*initialStep/.test(overlaySrc)
 );
 expect(
-  "deep-link: NO post-paint seek remains in the overlay (the flash of step 1 is structurally gone)",
-  !overlaySrc.includes("seekStep(") && !/useEffect\(\(\) => \{\s*if \(initialStep/.test(overlaySrc)
+  "deep-link: NO post-paint deep-link seek remains in the overlay (the flash of step 1 is structurally gone; Home/End shortcuts keep their seekStep)",
+  !/seekStep\(initialStep/.test(overlaySrc) && !/useEffect\(\(\) => \{\s*if \(initialStep/.test(overlaySrc)
 );
 
 /* the hook honours initialStepIndex and still clamps when steps arrive */

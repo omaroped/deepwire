@@ -8,6 +8,32 @@ probe JSON). Build: fresh production build of the commit tree
 `scripts/w3-nat-scene-shots.mjs` (the phoneHidden instrument documented
 in its header — reversed for the capture only).
 
+## Fix round — ORDERS 2026-10-30 04:45 (the pill∩line family, w3)
+The dns s4 reject generalized to a family law: a line never strikes
+through a pill; a pill that RIDES a line keeps the line painted BEHIND
+it. For nat that meant (Law 12 in tests/ci/nat-table.test.mjs, red
+first with a selftest — the sampler must fire on the dns strike
+geometry and stay silent on the gapped fix):
+- s4: the gateway branch path rides UNDER the hand-off pill — 21
+  sampled points inside its box, and the path renders BEFORE the chip
+  (paint order pinned). The reply chip's flight range (ry ∈
+  [M_GATE.y, M_PACKET_Y1]) stays clear of the branch (0 samples).
+- s5 RED → FIXED: the knock tick held its bottom 1 u INSIDE the stray
+  pill box (340 vs box top 339) and the arrow tips touched the edge —
+  both painted OVER the pill. Lifted 4 u (tick 336/330, arrow 335/329);
+  Law 12 now samples 0 inside, +1 u margin.
+- s1/s2: no static line is authored in the resting-pill steps at all
+  (0 lines — steps are separate compositions).
+All 10 frames re-shot this run (s1–s5 × AR/EN, 390×844, rows-written
+token verified pre-capture); the four fix-relevant frames (s4+s5 both
+langs) were read at 100 % full size, s1–s3 via full-width 3-up sheets
+(code unchanged there since the accepted 16:44 round). The s4/s5 zoom
+crops are refreshed 1× crops of the fresh fulls. Honest note carried
+from the pixels: the EN s4 side tag "the reply" sits 9 model-u (≈3 px
+rendered) right of the reply pill — modelled disjoint by the
+scene-overlap gate, pre-existing tightness, NOT touched in this
+one-concept commit.
+
 ## What the 16:44 verdict caught, and what changed
 
 The 26 Oct round fixed the chip ZONE (cloud down 12 u, lane on the tag

@@ -468,7 +468,155 @@ for (const lang of ["ar", "en"]) {
     mWrapLines(L.gatewaySpeaks).length === 2 && wrapped.every((w) => headW(w) <= M_CARD_INNER));
 }
 
+
+
 /* ---------- the verdict ---------- */
 const fails = failures();
 console.log(fails === 0 ? `${total} assertions green` : `${total} assertions, ${fails} FAILED`);
+
+/* ---------- Law 12 (R7, ORDERS 04:45 + Director): the pill∩line family ----------
+ * The dns s4 reject generalized: a line must never strike through a pill.
+ * nat's pills LEGITIMATELY ride lines (the packet ON the lane) — for a
+ * ride-pair the contract is paint order (the line renders BEFORE the
+ * pill, so the pill occludes it); every OTHER line must stay out of the
+ * pill box entirely. Static, from the authored source + nat-table
+ * constants (the s3/s4 flight chips are animated — the runtime occlusion
+ * is the visual-truth detector's job, this law pins the authored statics).
+ *
+ * SELFTEST (the detector must be able to fail): the sampler MUST fire on
+ * the synthetic dns strike (M 660 470 L 300 470 through the pill box) and
+ * MUST stay silent on the broken (gapped) form. */
+{
+  const STEPS = readFileSync(
+    new URL("../../src/components/animations/networking/nat-scene-mobile-steps.tsx", import.meta.url),
+    "utf8",
+  );
+  /* the constants are parsed from the module's text (no runtime import —
+     the static-law style; the module itself stays import-pure) */
+  const TBSRC = readFileSync(
+    new URL("../../src/components/animations/networking/nat-table.ts", import.meta.url),
+    "utf8",
+  );
+  const num = (name) => Number(TBSRC.match(new RegExp(`export const ${name} = ([\\d.]+)`))[1]);
+  const TB = {
+    M_PACKET_X: num("M_PACKET_X"),
+    M_PUB_CHIP_Y: num("M_PUB_CHIP_Y"),
+    M_PACKET_Y1: num("M_PUB_CHIP_Y"), /* M_PACKET_Y1 == M_PUB_CHIP_Y in the module (an alias, not a literal) */
+    M_LAN_Y: num("M_LAN_Y"),
+    CHIP_W_PUB: num("CHIP_W_PUB"),
+    CHIP_W_PACKET: num("CHIP_W_PACKET"),
+    CHIP_W_STRAY: num("CHIP_W_STRAY"),
+    M_GATE: (() => {
+      const m = TBSRC.match(/export const M_GATE = \{ x: ([\d.]+), y: ([\d.]+) \}/);
+      return { x: Number(m[1]), y: Number(m[2]) };
+    })(),
+    M_GATE_BOX: (() => {
+      const m = TBSRC.match(/export const M_GATE_BOX[^=]*= \{ x: ([\d.]+), y: ([\d.]+), w: ([\d.]+), h: ([\d.]+) \}/);
+      return { x: Number(m[1]), y: Number(m[2]), w: Number(m[3]), h: Number(m[4]) };
+    })(),
+    M_LAN_XS: (() => {
+      const m = TBSRC.match(/export const M_LAN_XS = \[([^\]]+)\]/);
+      return m[1].split(",").map((s) => Number(s.trim()));
+    })(),
+  };
+  const pillBox = (x, y, w, h) => ({ x0: x - w / 2, x1: x + w / 2, y0: y - h / 2, y1: y + h / 2 });
+  const insideBox = (px, py, b, inflate) =>
+    px >= b.x0 - inflate && px <= b.x1 + inflate && py >= b.y0 - inflate && py <= b.y1 + inflate;
+  /* token-based sampler: M positions, L segments (8 steps), C cubics
+     (24 de Casteljau steps) — the selftest's plain-line strike needs L */
+  const samplePath = (d) => {
+    const tokens = d.match(/[MLC]|-?\d+(?:\.\d+)?/g) || [];
+    const pts = [];
+    let cx = 0, cy = 0, i = 0;
+    while (i < tokens.length) {
+      const cmd = tokens[i];
+      if (cmd === "M") { cx = Number(tokens[i + 1]); cy = Number(tokens[i + 2]); pts.push([cx, cy]); i += 3; }
+      else if (cmd === "L") {
+        const x3 = Number(tokens[i + 1]), y3 = Number(tokens[i + 2]);
+        for (let k = 1; k <= 8; k++) pts.push([cx + ((x3 - cx) * k) / 8, cy + ((y3 - cy) * k) / 8]);
+        cx = x3; cy = y3; i += 3;
+      } else if (cmd === "C") {
+        const [x1, y1, x2, y2, x3, y3] = tokens.slice(i + 1, i + 7).map(Number);
+        for (let k = 1; k <= 24; k++) {
+          const t = k / 24, u = 1 - t;
+          pts.push([
+            u * u * u * cx + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3,
+            u * u * u * cy + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3,
+          ]);
+        }
+        cx = x3; cy = y3; i += 7;
+      } else i += 1;
+    }
+    return pts;
+  };
+  /* -- selftest: the detector fires on the dns strike, not on the fix -- */
+  {
+    const strike = samplePath("M 660 470 L 300 470");
+    const gapped = [...samplePath("M 692 470 L 666 470"), ...samplePath("M 274 470 L 248 470")];
+    const box = pillBox(470, 470, 360, 56);
+    const hit = (pts) => pts.filter(([x, y]) => insideBox(x, y, box, 0)).length;
+    law("selftest: the sampler fires on a synthetic strike (dns s4 reject geometry)", hit(strike) > 0);
+    law("selftest: the sampler stays silent on the gapped fix", hit(gapped) === 0);
+  }
+  /* -- the authored static lines (templates evaluated against nat-table) -- */
+  const tmpl = [...STEPS.matchAll(/d=\{`([^`]+)`\}/g)].map((m) => m[1]);
+  law("the authored template paths are present (s4 branch, s5 knock ×2)", tmpl.length === 3, );
+  const scope = {
+    M_PACKET_X: TB.M_PACKET_X, M_GATE: TB.M_GATE, M_GATE_BOX: TB.M_GATE_BOX,
+    M_LAN_XS: TB.M_LAN_XS, M_LAN_Y: TB.M_LAN_Y,
+  };
+  const evalD = (tpl, devX) =>
+    tpl.replace(/\$\{([^}]+)\}/g, (_, expr) => {
+      const v = Function("scope", "devX", `"use strict"; const { M_PACKET_X, M_GATE, M_GATE_BOX, M_LAN_XS, M_LAN_Y } = scope; return (${expr});`)(scope, devX);
+      return String(v);
+    });
+  /* -- the pills (authored literals + nat-table constants) -- */
+  const pubChip = pillBox(TB.M_PACKET_X, TB.M_PUB_CHIP_Y, TB.CHIP_W_PUB, 26);
+  const handoff = pillBox(TB.M_GATE.x, 252, TB.CHIP_W_PACKET, 24);
+  const stray = pillBox(TB.M_PACKET_X, TB.M_PUB_CHIP_Y, TB.CHIP_W_STRAY, 26);
+  const replyRange = pillBox(TB.M_PACKET_X, (TB.M_GATE.y + TB.M_PACKET_Y1) / 2, TB.CHIP_W_PACKET, TB.M_PACKET_Y1 - TB.M_GATE.y + 26);
+  /* -- s4: the branch path rides UNDER the hand-off pill (paint order) -- */
+  {
+    const branchTpl = tmpl.find((s) => s.includes("M_GATE_BOX.y"));
+    law("s4: the gateway branch path is authored", !!branchTpl);
+    if (branchTpl) {
+      const allPts = [...TB.M_LAN_XS].flatMap((devX) => samplePath(evalD(branchTpl, devX)));
+      const riding = allPts.filter(([x, y]) => insideBox(x, y, handoff, 1)).length;
+      law(`s4: the branch path rides the hand-off pill (${riding} sample(s) in its box)`, riding > 0);
+      const lineAt = STEPS.indexOf("M_GATE_BOX.y");
+      const chipAt = STEPS.indexOf('x={M_GATE.x} y={252}');
+      law(
+        `s4: the line paints BEHIND the pill (path ${lineAt} < chip ${chipAt})`,
+        lineAt > -1 && chipAt > -1 && lineAt < chipAt,
+      );
+      /* the reply chip's flight range must stay clear of the branch */
+      const replyHits = allPts.filter(([x, y]) => insideBox(x, y, replyRange, 0)).length;
+      law(`s4: the reply chip's flight range clears the branch path (${replyHits} sample(s) inside)`, replyHits === 0);
+    }
+  }
+  /* -- s5: the knock strokes must not enter the stray pill box -- */
+  {
+    const S5 = STEPS.slice(STEPS.indexOf("MStepWalls"));
+    const s5Tmpl = [...S5.matchAll(/d=\{`([^`]+)`\}/g)].map((m) => m[1]);
+    law("s5: both knock strokes are authored", s5Tmpl.length === 2);
+    s5Tmpl.forEach((tpl, i) => {
+      const pts = samplePath(evalD(tpl, [...TB.M_LAN_XS][0]));
+      const hits = pts.filter(([x, y]) => insideBox(x, y, stray, 1)).length;
+      law(
+        `s5: knock stroke ${i + 1} stays clear of the stray pill box (+1 u — ${hits} sample(s) inside)`,
+        hits === 0,
+      );
+    });
+  }
+  /* -- s1/s2: the resting pub pill — no static line is authored in its
+     steps at all (steps are separate compositions; the s5 knock strokes
+     live in s5 and are judged there) -- */
+  {
+    const S12 = STEPS.slice(STEPS.indexOf("MStepOne"), STEPS.indexOf("MStepTranslate"));
+    const s12Lines = [...S12.matchAll(/d=\{`([^`]+)`\}/g)].length;
+    law(`s1/s2: no static line is authored against the resting pub pill (${s12Lines} line(s) in s1/s2)`, s12Lines === 0);
+  }
+}
+
+
 process.exit(fails === 0 ? 0 : 1);

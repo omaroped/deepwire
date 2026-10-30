@@ -1,7 +1,8 @@
 task: D14-net   owner: w3   claimed: 2026-10-25T08:35Z   heartbeat: 2026-10-26T1417Z
 files: src/components/animations/ambient/networking/*-loop* (except nat-loop*) src/components/animations/networking/*-labels.ts (net concepts) tests/ci/<concept>-loop.test.mjs (net) docs/evidence/D/D14/net/ docs/evidence/D/D16/<concept>/
 status: review
-progress: ORDERS 04:45 round — dns s4 strike-through FIXED + pushed (cf6225f7: stroke broken behind the pill, Law 4b label∩polyline, re-shot AR/EN); mac s4 graze FIXED (wires re-routed under the card, Law 7d sampled disjointness, re-shot AR/EN, this commit). Next: nat redo pixel-check (9f76fd79) with the same assertion family, then tcp-udp audit. NOTE: package.json on a7516844 was corrupted (stray commit-message line) — hotfixed 53b7e149 + w8 msg.
+progress: ORDERS 04:45 round — dns s4 FIXED+pushed (cf6225f7), mac s4 FIXED+pushed (fc9a84ce), nat redo DONE (Law 12 pill∩line family: selftest + s4 ride paint-order + s5 knock lift, red→green; 10 frames re-shot+read, this commit). Next: tcp-udp scene audit. NOTE: shared checkout cannot pull --rebase (multiple lanes' unstaged work); pushes are surgical via a detached worktree; package.json test:ci conflict policy = keep both sides append-only (n/a — no package.json edits).
+ (fix(D14-net): nat pill∩line redo — Law 12 (ride paint-order + no-strike-through), s5 knock lifted (ORDERS 04:45) (w3))
 read-up-to: 20261025T0937Z-orders.md
 progress: ip-address 69aaea4, mac-address fa10332, packets 9ad9d0f PUSHED. subnetting DONE — committing (24s, animateTransform retired → 3 static dividers, per-window colour law, wrap-safe ticks, 80.4% fill, evidence scripts hardened: fresh-page-per-frame + display-raster flush). Next: ports.
 plan:

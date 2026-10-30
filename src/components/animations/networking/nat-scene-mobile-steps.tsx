@@ -234,8 +234,12 @@ export function MStepWalls({ labels: L }: { labels: NatLabels }) {
       {/* the stray packet knocks from the ISP side */}
       <motion.g initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, ...EASE }}>
         <Chip x={M_PACKET_X} y={M_PUB_CHIP_Y} label={`:${STRAY_PORT}`} w={CHIP_W_STRAY} color="var(--danger)" fontSize={14.5} h={26} />
-        <path d={`M ${M_PACKET_X - 4} 340 L ${M_PACKET_X - 4} 334`} stroke="var(--danger)" strokeWidth={2.2} strokeLinecap="round" />
-        <path d={`M ${M_PACKET_X - 9} 339 L ${M_PACKET_X - 4} 333 L ${M_PACKET_X + 1} 339`} fill="none" stroke="var(--danger)" strokeWidth={2.2} strokeLinecap="round" />
+        {/* ORDERS 04:45 pill∩line fix (w3): the knock strokes held their
+            lowest points ON the stray pill's top edge (tick bottom 340 vs
+            box top 339 — 1 u inside, arrow tips touching). Lifted 4 u so
+            the knock reads clear of the packet; Law 12 samples both. */}
+        <path d={`M ${M_PACKET_X - 4} 336 L ${M_PACKET_X - 4} 330`} stroke="var(--danger)" strokeWidth={2.2} strokeLinecap="round" />
+        <path d={`M ${M_PACKET_X - 9} 335 L ${M_PACKET_X - 4} 329 L ${M_PACKET_X + 1} 335`} fill="none" stroke="var(--danger)" strokeWidth={2.2} strokeLinecap="round" />
       </motion.g>
 
       {/* bounce + reject at the box corner */}

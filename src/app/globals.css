@@ -374,6 +374,33 @@ html[data-paused="true"] *::after {
   scroll-behavior: auto !important;
 }
 
+/* D21 (w6, FINISH-LINE §4): the blanket freeze above must not catch
+   ARRIVAL animations at their off-screen first keyframe. dw-sheet-up
+   starts at translateY(100%), so a paused learner's drawer opened one
+   full viewport BELOW the screen — tap 1 produced a sheet nobody could
+   see or reach (2-tap law 0/10, search palette 0/11 under pause;
+   docs/evidence/D/D21/recon-shards.json). Paused surfaces now COMPLETE
+   their one-shot entrance instantly — the exact pattern the
+   prefers-reduced-motion block already uses — so motion stops but
+   navigation survives. Decorative loops (animate-spin/pulse), SMIL
+   clocks and framer stay on the blanket freeze; the Radix panel
+   selectors catch the search palette's dw-panel-in/out and the
+   animate-in overlay fades by their class tokens. */
+html[data-paused="true"] .dw-sheet-up,
+html[data-paused="true"] .dw-fade,
+html[data-paused="true"] .dw-pop-in,
+html[data-paused="true"] .dw-rise,
+html[data-paused="true"] .dw-rise-80,
+html[data-paused="true"] .dw-rise-solid,
+html[data-paused="true"] .dw-scale-in,
+html[data-paused="true"] .dw-reveal[data-revealed="true"],
+html[data-paused="true"] [data-state][class*="dw-panel-"],
+html[data-paused="true"] [data-state][class*="animate-in"] {
+  animation-play-state: running !important;
+  animation-duration: 0.01s !important;
+  animation-delay: 0s !important;
+}
+
 /* Terms notice is up: floating FABs hide while the consent bar
    shows, so nothing floats over the notice or the player controls. */
 /* D19: the consent bar is SSR-visible now (its text was the LCP element on

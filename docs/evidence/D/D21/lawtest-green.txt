@@ -1,0 +1,9 @@
+✓ §4.3 deep links: 90 fresh-context loads (?step=2 + ?step=5, every concept, pause ON) — right step, dots, no error, no flash (87s)
+✓ §4.3 ?step=99 clamps to the last step (dns: "الذاكرة المؤقتة"), no flash
+✓ §4.3 ?step=abc lands on step 1, never crashes (py-variables)
+✓ §4.2 drawer census: every phone-visible concept of all 3 courses is an on-screen ≥44px link — pause OFF and ON
+✓ §4.2 two taps home → concept (18 tap-throughs over both pause states)
+✓ §4.1 results WHILE typing at 390, pause OFF: 25 queries (curated misspellings + exact AR/EN per course) surface their concept — no Enter
+✓ §4.1 the palette arrives under the global pause too (spot queries, pause ON)
+
+search-nav browser law: all assertions passed

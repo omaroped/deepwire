@@ -11,6 +11,7 @@ import { Lbl, Chip, Check, Cross, Aura } from "../shared";
 import { GREEN, AMBER, DANGER, clamp01, ScanCell, Fade } from "./py-sets-kit";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import type { PySetsLabels } from "./py-sets-labels";
+import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 
 /* ---------- Step 5: the speed race (deterministic stepT choreography) ----------
    Every frame is a pure function of stepT: the set dot teleports in one
@@ -79,7 +80,21 @@ export function StepRace({ labels: L, stepT }: { labels: PySetsLabels; stepT: nu
       </g>
 
       <Fade delay={0.55} y={8}>
-        <Lbl x={480} y={480} size={13} weight={700} fill={GREEN}>{L.raceResult}: {L.hashTable}</Lbl>
+        <Lbl x={130} y={480} size={13} weight={700} anchor="start" fill={GREEN}>{L.raceResult}: {L.hashTable}</Lbl>
+      </Fade>
+      {/* D15 §8: both membership lines run; the running line follows the
+          race (set first, the list scan after). python3:
+          5 in my_set → True (the 5 sits in its slot),
+          5 in [12, 9, 3, 7, 5] → True after five checks */}
+      <Fade delay={0.4} y={8}>
+        <PyCodePanel x={470} y={434} w={230} active={setVerdict < 1 ? 0 : 1} lines={[
+          [["in_set", "var(--stage-ink)"], [" = ", "var(--ink-2)"], ["5 in my_set", GREEN]],
+          [["in_list", "var(--stage-ink)"], [" = ", "var(--ink-2)"], ["5 in my_list", DANGER]],
+        ]} />
+        <PyVarsTable x={720} y={434} w={190} size={12.5} titleSize={13} title={L.varsTitle} rows={[
+          ...(trueOp > 0 ? [{ name: "in_set", value: "True", fresh: !found }] : []),
+          ...(found ? [{ name: "in_list", value: "True", fresh: true }] : []),
+        ]} />
       </Fade>
     </motion.g>
   );

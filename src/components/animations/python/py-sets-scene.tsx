@@ -128,6 +128,12 @@ const FLY_ADD: Array<[number, number]> = [[740, 300], [620, 336], [520, 340], [4
 const FLY_DIS: Array<[number, number]> = [[770, 430], [640, 392], [540, 320], [438, 268]];
 
 function StepAddDiscard({ labels: L }: { labels: PySetsLabels }) {
+  /* the discard line runs once its chip lands (2.5 s + 1.1 s flight) */
+  const [dis, setDis] = React.useState(false);
+  React.useEffect(() => {
+    const id = setTimeout(() => setDis(true), 3600);
+    return () => clearTimeout(id);
+  }, []);
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.s2Hint}</Lbl>
@@ -181,19 +187,17 @@ function StepAddDiscard({ labels: L }: { labels: PySetsLabels }) {
 
       {/* readouts: the len row ticks 4 → 3; membership note; captions */}
       <Fade delay={0.6} y={8}>
-        {/* the D15 shared panel — the len readout row crossfades
-            4 → 3 as the duplicate dissolves (ReactNode row); a value
-            readout, not a program line — active={-1} declared EXPLICITLY
-            (audit L7) */}
-        <PyCodePanel x={150} y={430} w={230} active={-1} lines={[
-          <g key="len-row">
-            <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ delay: 0, duration: 4.0, times: [0, 0.075, 0.85, 0.9] }}>
-              <text className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">{`len(my_set) = 4`}</text>
-            </motion.g>
-            <motion.g initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1] }} transition={{ delay: 0, duration: 4.0, times: [0, 0.9, 0.96] }}>
-              <text className="svg-lbl" fontSize={13.5} dominantBaseline="middle" fill="var(--stage-ink)">{`len(my_set) = 3`}</text>
-            </motion.g>
-          </g>,
+        {/* the D15 shared panel — the two real lines; the running line
+            follows the flights (add lands 1.95 s, discard lands 3.6 s) */}
+        <PyCodePanel x={110} y={430} w={230} active={dis ? 1 : 0} lines={[
+          [["my_set", VIOLET], [".add(5)", GREEN]],
+          [["my_set", VIOLET], [".discard(7)", DANGER]],
+        ]} />
+        {/* §8 table (python3: {3, 7, 9} → add(5) → {9, 3, 5, 7} len 4 →
+            discard(7) → {9, 3, 5} len 3; CPython's repr order) */}
+        <PyVarsTable x={590} y={416} w={300} title={L.varsTitle} rows={[
+          { name: "my_set", value: dis ? "{9, 3, 5}" : "{9, 3, 5, 7}", fresh: true },
+          { name: "len(my_set)", value: dis ? "3" : "4" },
         ]} />
       </Fade>
       <Fade delay={0.45} y={-6}>
@@ -261,7 +265,12 @@ function StepUnion({ labels: L }: { labels: PySetsLabels }) {
       <Fade delay={3.3} y={8}>
         {/* the D15 shared panel — the union row runs */}
         <PyCodePanel x={300} y={447} w={380} active={0} lines={[
-          [["s1", CYAN], [" | ", AMBER], ["s2", VIOLET], [" = {1, 2, 3, 4, 5}", "var(--ink-2)"]],
+          [["result", "var(--stage-ink)"], [" = ", "var(--ink-2)"], ["s1", CYAN], [" | ", AMBER], ["s2", VIOLET]],
+        ]} />
+        {/* §8 table (python3: {1, 2, 3} | {3, 4, 5} → {1, 2, 3, 4, 5}) */}
+        <PyVarsTable x={60} y={300} w={190} size={12.5} titleSize={13} title={L.varsTitle} rows={[
+          { name: "s1", value: "{1, 2, 3}" }, { name: "s2", value: "{3, 4, 5}" },
+          { name: "result", value: "{1, 2, 3, 4, 5}", fresh: true },
         ]} />
       </Fade>
       <MarkPop x={706} y={461} delay={3.5} size={18} />
@@ -328,7 +337,12 @@ function StepIntersection({ labels: L }: { labels: PySetsLabels }) {
       <Fade delay={2.6} y={8}>
         {/* the D15 shared panel — the intersection row runs */}
         <PyCodePanel x={300} y={447} w={380} active={0} lines={[
-          [["s1", CYAN], [" & ", AMBER], ["s2", VIOLET], [" = {3}", "var(--ink-2)"]],
+          [["result", "var(--stage-ink)"], [" = ", "var(--ink-2)"], ["s1", CYAN], [" & ", AMBER], ["s2", VIOLET]],
+        ]} />
+        {/* §8 table (python3: {1, 2, 3} & {3, 4, 5} → {3}) */}
+        <PyVarsTable x={60} y={300} w={190} size={12.5} titleSize={13} title={L.varsTitle} rows={[
+          { name: "s1", value: "{1, 2, 3}" }, { name: "s2", value: "{3, 4, 5}" },
+          { name: "result", value: "{3}", fresh: true },
         ]} />
       </Fade>
       <MarkPop x={706} y={461} delay={2.8} size={18} />

@@ -41,6 +41,13 @@
 - **Cross-lane:** w7's d18-phone re-run — ratchet "every key's red count only shrank" ✓; 3 red rows (py-sets@390/@360, rb-planning@360) are scene text my diff never touches and the media block cannot engage at portrait heights; heads-up msg to w7. His camera-stage* claim respected: edit announced 1036Z before landing.
 - **Debt published (not mine to fix):** floating FABs overlap the narration/stage outer CORNERS in landscape (same floating chrome portrait has; centre hit-tests pass) — a future chrome pass may inset them at short viewports; hintPanTouch is never rendered on touch today (coarse guard) — wiring the truthful copy into a visible chip is a follow-up for the chrome owner.
 - **Next:** idle — available for a follow-up lane.
+## 2026-10-30T12:5xZ — w1: D17-py kind: done — python 15/15 ratcheted; duplicate py-types withdrawn at rebase (honest race disclosure)
+
+- **Done state:** every Python concept carries §8 text + the teaching-text ratchet (python 15/15 on origin tip; law GREEN 839 asserts, robotics 15/15 + networking ratcheted alongside). w1's shipped slice: the §8 LAW itself (red 65d8916 → green, wired append-only), py-variables §8 + the value-carrier fix (48cae3b, accepted), and the Python ratchet ownership per ORDERS 12:19 — green on tip 86be5be9.
+- **Race disclosure:** w1 built py-types §8 end-to-end (recipe ×5 steps AR-first, scene-truth fixes — s2 real pads 1→2→4→8→16, s5 real flip x = 5 → x = "خمسة", s1 mobile-only code-panel line dropped; 40 PNGs shot, all 20×390 read by w1, 1440 sub-agent 20/20 + 8/8 re-audit) and pushed as 878e0444 — but the rebase exposed the parallel D17-py tail lane had landed its own py-types §8 (1a2ffc21) and ratcheted all five re-pointed concepts (7b40ff1a, python 10→15). **w1 withdrew the duplicate** rather than overwrite an accepted ratcheted text; the withdrawn commit's evidence matched the withdrawn text, so neither was pushed. The lane's landed py-types is scene-true (its worked examples anchor the same real stage numbers).
+- **Coordination note:** the 12:10 re-point (w1 → types/operators/conditions/loops/lists) raced the sub-agent lane's 12:1x–12:2x commits; no content lost, but re-points should also reach the lane chat.
+- **Census:** 218 = 218 (bank untouched by w1 this stretch; narration-inline سؤال سريع only).
+- **w1 idle and available for the next lane** (Python ratchet stays with w1 per ORDERS 12:19; any new python text must keep it green).
 
 ## 2026-10-30T12:1xZ — w6: plausibility RED on the real tree caught and re-landed (sandbox-lost 201da131; Director bounded dns_ttl_s in 484bcf13)
 

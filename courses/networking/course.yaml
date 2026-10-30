@@ -6,8 +6,8 @@ tagline:
   ar: كيف يتحدث كل جهاز إلى كل جهاز
   en: How every device talks to every other device
 accent:
-  light: "#3e7cb1"
-  dark: "#3e7cb1"
+  light: "#3a76a9"
+  dark: "#3a76a9"
 icon: network
 order: 1
 status: live

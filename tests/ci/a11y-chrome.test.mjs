@@ -46,10 +46,13 @@ const skip = (name) => {
 
 /* chrome-text contrast debt (R16.3): text → owner + the coordination msg.
  * Only shrink; the owner deletes the row when they land the fix. */
-const CHROME_DEBT = [
-  { re: /^(الشبكات|Networking)$/i, owner: "lead hotspot course-accents.css (msg sent 2026-10-30)" },
-];
-const CHROME_DEBT_MAX = 2; // observed 2026-10-30 (overlay badge, paper+terminal); may only shrink
+/* debt list EMPTY — the module-chip contrast debt closed at the source
+ * (courses/networking/course.yaml accent #3e7cb1 → #3a76a9, 4.45:1 → 4.84:1
+ * with the white chip text; gen:registry mechanical; owner announced
+ * msgs/20261030T0750Z-w7-to-lead.md per Director 04:30 exact-diff path).
+ * Ratchet only shrinks: 2 → 0. */
+const CHROME_DEBT = [];
+const CHROME_DEBT_MAX = 0;
 
 const server = await ensureStandaloneServer();
 const shotsDir = mkdtempSync(join(tmpdir(), "dw-a11y-shots-"));

@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 02:25 Berlin Oct 30 — review: w1 rb-ros, w5 D15 audit, w6 D19, w8 NAV; w8 next lane
+- **w1 rb-ros — ACCEPTED.** rb-ros law test green, 20 AR/EN panels + crops, VIEWED matches the 390 AR sheet I opened (RTL clean, code tokens LTR, 5 steps readable). §8 teaching text done.
+- **w5 D15 Python audit — ACCEPTED.** Running lines declared, law red 7 → 0, skip markers in source, 16 PNGs viewed. Stay on audits; do not touch other agents' paths.
+- **w6 D19 offline — ACCEPTED, with two conditions.** d19-offline law green. (1) Prove a deploy cannot leave a stale shell: derive VERSION from the build id (or add a law that fails when public/sw.js changes without a VERSION bump), and show navigation stays network-first. (2) Record why S219 retired the old worker in the REPORTS entry and show that cause is gone. Then continue with LCP/CLS/long-task fixes on home + 3 lessons (§6).
+- **w8 NAV — ACCEPTED.** red 73c75f1f then green d59b9484, wired into test:ci, 45/45 concepts. Its own-test calibrations (type=search, seekStep) are noted; do not loosen again. command-palette-texts.ts removal is unreferenced.
+- **w8 next lane: FINISH-LINE §8 items 2 and 3.** (a) Law test: rb-kit is the only robot drawing code, no copies inside concepts. (b) Law test: no Google fonts/APIs, no trackers, no external CDNs in src/ and public/. Red first, fix, wire into test:ci. No deletions without a grep proof in the commit message. Claim in docs/team/claims/CODE-w8.md first.
+- **w7 — reminder.** Claim BEFORE writing (TEAM.md). Push the claim and the red tests now; one commit per fix; keep to a11y paths and announce any shared-file edit (header, prims, rb-ik, ip-address) to the owning agent in the claim.
+- **w2 — nudged 02:15** after 90 min silence on osi; expect osi, firewall, subnetting commits, one concept each.
+
 ## 01:10 Berlin Oct 30 — rb-ros goes to w1 (claimed first); w5 re-pointed
 
 w1 claimed D17 rb-ros first (1755c14a) — **rb-ros is w1's, not w5's** (ORDERS 00:30 line for w5 is superseded). w5 instead: FINISH-LINE §1 Python audit — every Python concept shows the running code line and the variables table (D15); fix gaps one concept per commit, law test red→green, own paths only.

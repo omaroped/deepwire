@@ -64,35 +64,35 @@ export const pyOperators: BilingualConcept = {
         id: "arith",
         title: "عائلة الحساب",
         narration:
-          "على السبورة أربع خانات تتحرك: 7 + 2 تعطي 9، و 7 - 2 تعطي 5، و 7 * 2 تعطي 14. أما 7 / 2 فتعطي 3.5 — القسمة الحقيقية تعيد float دائمًا في بايثون 3، حتى لو كانت النتيجة عددًا صحيحًا ظهرت بلاحقة .0.",
+          "الفكرة: عمليات الحساب الأربع آلات صغيرة بقوانين دقيقة، والقسمة ⁦/⁩ وحدها تُخرج عددًا عشريًا دائمًا. على المسرح أربع بطاقات تحسب بالتتابع: ⁦7 + 2⁩ و⁦7 - 2⁩ و⁦7 * 2⁩ و⁦7 / 2⁩، وتُختم كل نتيجة في «خانة النتيجة»، وبجانب الأخيرة شارة ⁦float⁩. مثال بالأرقام: النتائج 9 و5 و14 و3.5، والأخيرة من نوع ⁦float⁩. خطأ شائع: يظن مبتدئٌ أن ⁦6 / 2⁩ يعطي العدد الصحيح 3، والصحيح أنه يعطي ⁦3.0⁩ لأن ⁦/⁩ تُخرج ⁦float⁩ دائمًا في بايثون 3. في الواقع: حساب متوسط الدرجات بالقسمة ⁦/⁩ يحفظ الكسر العشري ولا يقتطعه.",
         duration: 11,
       },
       {
         id: "floor-mod",
         title: "القسمة الصحيحة والباقي",
         narration:
-          "الآن يظهر العاملان الأثيران: 7 // 2 تعطي 3 — النزول إلى الصحيح بالأسفل — و 7 % 2 تعطي 1، ما تبقى بعد القسمة. لاحظوا مصباح الزوجية: n % 2 يساوي 0 يضيء أخضر مع الأعداد الزوجية.",
+          "الفكرة: القسمة الصحيحة ⁦//⁩ تعطي عدد المجموعات الكاملة، والباقي ⁦%⁩ يعطي ما يتبقى بعدها. على المسرح سبع نقاط تسقط مثنى مثنى على ثلاثة أطباق، والسابعة تهبط وحدها في ممر «الباقي» المتوهج، ثم تظهر الشارتان ⁦7 // 2 = 3⁩ و⁦7 % 2 = 1⁩. مثال بالأرقام: 7 نقاط في أزواج تعني 3 أطباق كاملة ونقطة واحدة باقية، و3 × 2 + 1 = 7. خطأ شائع: يظن مبتدئٌ أن ⁦//⁩ تقرّب إلى الأقرب، والصحيح أنها تنزل إلى الأرضية دائمًا، فـ⁦-7 // 2⁩ يعطي ⁦-4⁩ لا ⁦-3⁩. في الواقع: ⁦n % 2⁩ هو الاختبار المعتاد للعدد الزوجي، فالناتج 0 يعني زوجيًا و1 يعني فرديًا.",
         duration: 12,
       },
       {
         id: "power-compare",
         title: "الأس والمقارنة",
         narration:
-          "عامل الأس ** يرفع 2 إلى 10 فيظهر 1024 في خانة النتيجة. وبجانبه عوامل المقارنة: 3 < 5 تضيء True، و 5 == 5 تضيء True — لاحظوا علامتين للمساواة، وعلامة واحدة تعني الإسناد فقط.",
+          "الفكرة: الأس ⁦**⁩ يرفع العدد إلى قوة، ومقارنات مثل ⁦==⁩ و⁦<⁩ و⁦>=⁩ تعيد ⁦True⁩ أو ⁦False⁩. على المسرح سلّم ⁦2 ** 10 = 1024⁩ يُرسم عتبةً عتبةً من 2 إلى 1024، ومتسلق يقفز ثلاث عتبات ويستريح عند 16، وبجانبه بوابات ⁦7 == 7⁩ و⁦7 < 3⁩ و⁦7 >= 7⁩ تعطي ⁦True⁩ ثم ⁦False⁩ ثم ⁦True⁩. مثال بالأرقام: كل عتبة تضاعف السابقة، فالعتبة العاشرة 1024، وعتبة المتسلق ⁦2 ** 4⁩ تساوي 16. خطأ شائع: يظن مبتدئٌ أن ⁦=⁩ تقارن، والصحيح أن ⁦=⁩ إسناد وأن المقارنة بالمساواة هي ⁦==⁩. في الواقع: 1024 بايت تساوي كيلوبايت واحدًا في حساب الذاكرة، وهي ⁦2 ** 10⁩ بالضبط.",
         duration: 12,
       },
       {
         id: "logic",
         title: "المنطق والصدقية",
         narration:
-          "لوحة المنطق أمامكم: True and False تضيء False، و True or False تضيء True، و not True تنطفئ إلى False. وفي خانة الصدقية: 0 والنص الفارغ \"\" يقعان في الجهة الكاذبة، وأي قيمة ممتلئة تقف في الجهة الصادقة.",
+          "الفكرة: ⁦and⁩ تصدق إذا صدق الطرفان، و⁦or⁩ تصدق إذا صدق أحدهما، و⁦not⁩ تقلب القيمة. على المسرح نقاط الصدق تمر عبر البوابات: ⁦True and False⁩ تخرج ⁦False⁩، و⁦True or False⁩ تخرج ⁦True⁩، و⁦not True⁩ تخرج ⁦False⁩، وتحتها السطر ⁦0 · \"\" · [] → False · \"hi\" · 1 → True⁩. مثال بالأرقام: من 3 بوابات تخرج بوابة واحدة فقط ⁦True⁩، و⁦bool(0)⁩ يعطي ⁦False⁩ و⁦bool(1)⁩ يعطي ⁦True⁩. خطأ شائع: يظن مبتدئٌ أن القائمة الفارغة ⁦[]⁩ أو النص الفارغ ⁦\"\"⁩ صادقان لأنهما موجودان، والصحيح أن كل قيمة فارغة أو صفرية تُعامَل كـ⁦False⁩. في الواقع: الشرط ⁦if items:⁩ يكفي لفحص أن القائمة ليست فارغة.",
         duration: 12,
       },
       {
         id: "precedence",
         title: "الأقواس تحسم",
         narration:
-          "السطر 2 + 3 * 4 يُحسب الآن أمامكم: الضرب أسبق فيصير 2 + 12 ثم 14. وبمجرد إحاطة 2 + 3 بين قوسين ينعكس الأمر: (2 + 3) * 4 تعطي 20 — قاعدة واحدة تختصر كل جدل الأسبقية.",
+          "الفكرة: للعمليات أسبقية ثابتة، فالضرب قبل الجمع، والأقواس تحسم الترتيب. على المسرح شجرتا تقييم: ⁦2 + 3 * 4⁩ تحسب ⁦3*4=12⁩ ثم ⁦2+12=14⁩ فتُختم 14، و⁦(2 + 3) * 4⁩ تحسب ⁦2+3=5⁩ ثم ⁦5*4=20⁩ فتُختم 20، مع عبارة «الأقواس تغلب». مثال بالأرقام: الأرقام نفسها 2 و3 و4 تعطي 14 بلا أقواس و20 بالأقواس، والفرق 6. خطأ شائع: يظن مبتدئٌ أن بايثون يحسب من اليسار إلى اليمين دائمًا، والصحيح أنه يتبع الأسبقية، فـ⁦2 + 3 * 4⁩ لا تعطي 20. في الواقع: كتابة الأقواس حتى حين لا تلزم تجعل الصيغة أوضح لمن يقرأ الكود بعدك. سؤال سريع: ما ناتج ⁦(2 + 3) * 4⁩ على المسرح؟ أ) 14 ب) 20 ج) 24. الجواب: ب — الأقواس تُحسب أولًا فتعطي 5، ثم ⁦5 * 4⁩ تساوي 20.",
         duration: 12,
       },
     ],
@@ -101,35 +101,35 @@ export const pyOperators: BilingualConcept = {
         id: "arith",
         title: "The arithmetic family",
         narration:
-          "Four tiles move on the board: 7 + 2 gives 9, 7 - 2 gives 5, and 7 * 2 gives 14. And 7 / 2 gives 3.5 — true division always returns a float in Python 3, so even a whole result shows a .0 tail.",
+          "The idea: The four arithmetic operators are small machines with exact laws, and division / alone always gives back a decimal number. On stage four tiles compute in turn: 7 + 2, 7 - 2, 7 * 2 and 7 / 2, each result stamping into \"the result slot\", with a float badge beside the last. Worked example: the results are 9, 5, 14 and 3.5, and the last is of type float. Common mistake: Beginners think 6 / 2 gives the integer 3 — in truth it gives 3.0, because / always produces a float in Python 3. In real life: averaging grades with / keeps the decimal fraction instead of chopping it off.",
         duration: 11,
       },
       {
         id: "floor-mod",
         title: "Floor and remainder",
         narration:
-          "Now the two workhorses appear: 7 // 2 gives 3 — dropping to the whole below — and 7 % 2 gives 1, what's left over after division. Watch the parity lamp: n % 2 equal to 0 glows green for even numbers.",
+          "The idea: Floor division // gives the number of whole groups, and the remainder % gives what is left over. On stage seven dots drop two by two onto three plates, and the seventh lands alone in the glowing \"left over\" lane, then the chips 7 // 2 = 3 and 7 % 2 = 1 appear. Worked example: 7 dots in pairs means 3 full plates and 1 dot left, and 3 × 2 + 1 = 7. Common mistake: Beginners think // rounds to the nearest whole number — in truth it always goes down to the floor, so -7 // 2 gives -4, not -3. In real life: n % 2 is the usual even-number test — a result of 0 means even and 1 means odd.",
         duration: 12,
       },
       {
         id: "power-compare",
         title: "Power and comparison",
         narration:
-          "The power operator ** lifts 2 to the 10th and 1024 fills the result slot. Beside it, the comparisons: 3 < 5 lights True, and 5 == 5 lights True — note two equals signs for equality, a single one means assignment only.",
+          "The idea: The power operator ** raises a number to a power, and comparisons such as ==, < and >= return True or False. On stage the ladder 2 ** 10 = 1024 draws rung by rung from 2 to 1024, a climber hops 3 rungs and rests at 16, and beside it the gates 7 == 7, 7 < 3 and 7 >= 7 give True, then False, then True. Worked example: each rung doubles the one before, so the tenth rung is 1024, and the climber's rung 2 ** 4 equals 16. Common mistake: Beginners think = compares — in truth = is assignment and the equality comparison is ==. In real life: 1024 bytes make one kilobyte in memory arithmetic, which is exactly 2 ** 10.",
         duration: 12,
       },
       {
         id: "logic",
         title: "Logic and truthiness",
         narration:
-          "The logic board is live: True and False lights False, True or False lights True, and not True dims to False. In the truthiness bin, 0 and the empty string \"\" fall on the false side, while any filled value stands on the true side.",
+          "The idea: and is true when both sides are true, or is true when either side is, and not flips the value. On stage truth dots flow through the gates: True and False comes out False, True or False comes out True, and not True comes out False, with the line 0 · \"\" · [] → False · \"hi\" · 1 → True beneath. Worked example: of the 3 gates only 1 outputs True, and bool(0) gives False while bool(1) gives True. Common mistake: Beginners think an empty list [] or an empty string \"\" is true because it exists — in truth every empty or zero value counts as False. In real life: the condition if items: is enough to check that a list is not empty.",
         duration: 12,
       },
       {
         id: "precedence",
         title: "Parentheses settle it",
         narration:
-          "The line 2 + 3 * 4 is being computed before you: multiplication first, so 2 + 12, then 14. The moment 2 + 3 gets wrapped in parentheses the story flips: (2 + 3) * 4 gives 20 — one rule that settles every precedence debate.",
+          "The idea: Operators have a fixed precedence — multiplication before addition — and parentheses settle the order. On stage two evaluation trees draw: 2 + 3 * 4 computes 3*4=12, then 2+12=14 and stamps 14, while (2 + 3) * 4 computes 2+3=5, then 5*4=20 and stamps 20, with the words \"parentheses win\". Worked example: the same numbers 2, 3 and 4 give 14 without parentheses and 20 with them, a difference of 6. Common mistake: Beginners think Python always computes left to right — in truth it follows precedence, so 2 + 3 * 4 does not give 20. In real life: writing parentheses even when they are not needed makes a formula clearer to whoever reads the code after you. Quick check: what is (2 + 3) * 4 on stage? a) 14 b) 20 c) 24. Answer: b — the parentheses are computed first to give 5, then 5 * 4 equals 20.",
         duration: 12,
       },
     ],

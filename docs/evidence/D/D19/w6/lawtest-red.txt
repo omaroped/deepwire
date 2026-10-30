@@ -1,0 +1,21 @@
+✓ public/sw.js exists
+✗ sw.js is not the S219 kill-switch — kill-switch is shipping — the site does not work offline
+✗ sw.js satisfies the offline contract — kill-switch must not ship; worker self-unregister must not exist; worker declares a VERSION (deepwire-vN); install precaches "/ar"; install precaches "/en"; install precaches "/ar/offline"; install precaches "/en/offline"; install precaches "/manifest.webmanifest"; precache adds each asset individually (one 404 must not fail install); worker handles fetch; navigations are network-first with cache fallback; cold navigation falls back to the offline page; immutable /_next/static chunks are cache-first; RSC payloads are cached for offline replay; Range requests pass through untouched (206 never poisons cacheFirst); per-cache entry caps declared (SHELL/STATIC/RUNTIME lanes); precached shell entries are protected from the FIFO trim
+✓ sw-register.tsx registers /sw.js
+✓ registration is production-only (dev caching must not fight HMR)
+✓ SwRegister is imported in the [locale] layout
+✓ SwRegister is rendered in the [locale] layout
+✓ offline page exists under [locale]
+✓ offline page is a server component (zero client JS)
+✓ offline page is noindex (metadata lives in the texts module by convention)
+✓ offline copy lives in page-texts.ts (no-prose-literal law)
+✓ tests/pwa-offline.mjs exists (live offline harness)
+✓ harness checks the offline fallback page
+✓ package.json wires test:pwa
+✗ this law is wired into test:ci (ratchet)
+✓ detector rejects the kill-switch fixture
+✓ detector rejects a worker with no fetch handler
+✓ must-fail fixture fails on ≥5 laws (not a vacuous pass)
+✓ detector passes a lawful worker (zero findings)
+d19-offline: 3 FAILURES
+exit=1

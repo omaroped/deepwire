@@ -224,13 +224,18 @@ if (!browser) {
       await ctx.close();
     }
 
-    /* ---------- L4b: rb-ik in-scene handle, steps 0 and 3 ---------- */
+    /* ---------- L4b: rb-ik in-scene handle, lesson steps 1 and 4 ----------
+       Deep links are 1-indexed with clamp-at-0 (?step=N → lesson index
+       N−1, ?step=0 → index 0): the draggable IK target lives on lesson
+       indices 0 and 3 → ?step=0 and ?step=4. Probed live (census-red
+       counter readout 1/5..5/5); no assertion is loosened — the ring
+       must still MOVE under one finger. */
     for (const vp of VIEWPORTS) {
       const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
       await ctx.addInitScript(SEED);
       const page = await ctx.newPage();
       const cdp = await ctx.newCDPSession(page);
-      for (const step of [0, 3]) {
+      for (const step of [0, 4]) {
         const key = `rb-ik@${step}`;
         try {
           await page.goto(`${BASE}/ar/robotics/rb-ik?step=${step}`, { waitUntil: "load", timeout: 30000 });
@@ -244,6 +249,13 @@ if (!browser) {
           });
           if (!before) {
             expect(`L4b ${vp.width} ${key}: handle present`, false, "dashed ring not found");
+            continue;
+          }
+          /* the handle must be ON-SCREEN to be finger-draggable: the
+             lesson is one screen in landscape (L3), so no scroll is
+             needed — an off-viewport ring was exactly the pre-fix red. */
+          if (before.y < 0 || before.y > vp.height) {
+            expect(`L4b ${vp.width} ${key}: handle on-screen`, false, `ring y=${before.y} outside ${vp.height}`);
             continue;
           }
           await touchDragX(cdp, before.x, before.y, 40, 6);
@@ -273,6 +285,13 @@ if (!browser) {
         await page.goto(`${BASE}/ar?lab=robotics`, { waitUntil: "load", timeout: 30000 });
         await page.waitForSelector('[data-lab="robotics"]', { timeout: 15000 });
         await page.waitForTimeout(900);
+        /* the lab lives on a scrollable playground page (not the one-screen
+           lesson): a finger scrolls to it first, then drags — the probe
+           scrolls the surface into view exactly like a learner. */
+        await page.evaluate(() => {
+          document.querySelector('[data-lab="robotics"] .touch-none')?.scrollIntoView({ block: "center" });
+        });
+        await page.waitForTimeout(400);
         const before = await page.evaluate(() => {
           const el = document.querySelector('[data-lab="robotics"] .touch-none');
           if (!el) return null;

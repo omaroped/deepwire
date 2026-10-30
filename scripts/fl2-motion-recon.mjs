@@ -77,14 +77,15 @@ async function stageGrid(b64s, crop, cells = { cx: 16, cy: 12 }) {
       await new Promise((res, rej) => { im.onload = res; im.onerror = rej; im.src = "data:image/png;base64," + b64; });
       imgs.push(im);
     }
-    /* decode the first image once to learn the device-pixel size */
-    const fw = imgs[0].naturalWidth, fh = imgs[0].naturalHeight;
-    /* crop is in CSS px within a 390x844 viewport; scale to the frame */
-    const sx = (crop.x / 390) * fw, sy = (crop.y / 844) * fh;
-    const sw = (crop.w / 390) * fw, sh = (crop.h / 844) * fh;
+    /* per-image normalisation: the baseline page.screenshot is DPR2
+       while screencast frames are DPR1 — scale the CSS-px crop rect by
+       EACH image's own device size (one shared scale poisoned step 1) */
     const gray = imgs.map((im) => {
+      const fw = im.naturalWidth, fh = im.naturalHeight;
+      const isx = (crop.x / 390) * fw, isy = (crop.y / 844) * fh;
+      const isw = (crop.w / 390) * fw, ish = (crop.h / 844) * fh;
       g.clearRect(0, 0, CW, CH);
-      g.drawImage(im, sx, sy, sw, sh, 0, 0, CW, CH);
+      g.drawImage(im, isx, isy, isw, ish, 0, 0, CW, CH);
       const d = g.getImageData(0, 0, CW, CH).data;
       const out = new Float32Array(CW * CH);
       for (let i = 0; i < CW * CH; i++) out[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
@@ -111,10 +112,16 @@ async function stageGrid(b64s, crop, cells = { cx: 16, cy: 12 }) {
       if (total[c] > 8) changed.push(c);
     }
     const jumpFractions = [];
+    const stepMeans = [];
     for (let i = 1; i < cellSeq.length; i++) {
-      let jumps = 0;
-      for (const c of changed) if (Math.abs(cellSeq[i][c] - cellSeq[i - 1][c]) > 0.5 * total[c]) jumps++;
+      let jumps = 0, sum = 0;
+      for (const c of changed) {
+        const d = Math.abs(cellSeq[i][c] - cellSeq[i - 1][c]);
+        if (d > 0.5 * total[c]) jumps++;
+        sum += Math.min(1, d / total[c]);
+      }
       jumpFractions.push(changed.length ? jumps / changed.length : 0);
+      stepMeans.push(changed.length ? sum / changed.length : 0);
     }
     /* whole-frame consecutive diffs (diagnostic) */
     const frameDiffs = gray.map((a, i) => {
@@ -123,7 +130,7 @@ async function stageGrid(b64s, crop, cells = { cx: 16, cy: 12 }) {
       for (let p = 0; p < a.length; p++) s += Math.abs(a[p] - b[p]);
       return s / a.length;
     });
-    return { fw, fh, changedCells: changed.length, jumpFractions, frameDiffs };
+    return { changedCells: changed.length, jumpFractions, stepMeans, frameDiffs };
   }, { b64s, crop, cells });
 }
 
@@ -174,7 +181,7 @@ for (const spec of CONCEPTS) {
   const entry = { course, concept, phoneVisible: true, transitions: [] };
   try {
     await page.goto(`${BASE}/ar/${course}/${concept}?step=1`, { waitUntil: "networkidle", timeout: 45000 });
-    await page.waitForTimeout(1600);
+    await page.waitForTimeout(2600);
     const stage = page.locator(".dw-stage-frame").first();
     const box = await stage.boundingBox();
     if (!box || box.height < 60) { entry.phoneVisible = false; report.perConcept.push(entry); page.close(); continue; }
@@ -188,10 +195,6 @@ for (const spec of CONCEPTS) {
 
     for (let t = 0; t < TRANSES; t++) {
       const fromStep = t + 1, toStep = t + 2;
-      /* full-VIEWPORT captures — screencast frames are viewport-sized, so
-         every image the metric sees shares one geometry (the crop rect
-         normalizes by ratio; an element-sized shot would poison step 1) */
-      const baseline = await page.screenshot();
       const cdp = await ctx.newCDPSession(page);
       const frames = [];
       let firstFrame = null;
@@ -202,17 +205,23 @@ for (const spec of CONCEPTS) {
       });
       await cdp.send("Page.startScreencast", { format: "png", everyNthFrame: 1 });
       await new Promise((res) => { firstFrame = res; setTimeout(res, 2500); });
+      /* frame 0 = the settled OLD step, painted just before the click —
+         the baseline comes from the same screencast stream so every
+         image the metric sees shares one geometry and one scroll state
+         (a page.screenshot baseline raced the deep-link's late scroll) */
       const t0 = Date.now();
       await nextBtn.dispatchEvent("click");
       while (Date.now() - t0 < 1100) await page.waitForTimeout(60);
       await cdp.send("Page.stopScreencast").catch(() => {});
       await page.waitForTimeout(1400);
-      const after = await page.screenshot();
+      await page.screenshot().catch(() => {});
 
-      /* order frames, prepend the baseline as the pre-change state */
+      /* order frames; frame 0 is the pre-click baseline, the last frame
+         is the settled new step (the transition is long over by +1.1 s) */
       frames.sort((a, b) => a.ts - b.ts);
+      if (frames.length < 4) { entry.transitions.push({ from: fromStep, to: toStep, error: "screencast delivered <4 frames" }); continue; }
       const rel = frames.map((f) => ({ data: f.data, ms: Math.round((f.ts * 1000 - t0) /*s→ms approx*/), }));
-      const b64s = [baseline.toString("base64"), ...rel.map((f) => f.data), after.toString("base64")];
+      const b64s = rel.map((f) => f.data);
       const grid = await stageGrid(b64s, crop);
       /* verdict from the jump-fraction metric (baseline..screencast frames;
          the settled `after` frame anchors `total` but its step is excluded
@@ -227,6 +236,8 @@ for (const spec of CONCEPTS) {
         relMs: [0, ...rel.map((f) => f.ms)],
         changedCells: grid.changedCells,
         jumpFractions: jf.map((x) => Number(x.toFixed(3))),
+        stepMeans: grid.stepMeans.slice(0, grid.stepMeans.length - 1).map((x) => Number(x.toFixed(3))),
+        maxStepMean: Number(Math.max(...grid.stepMeans.slice(0, grid.stepMeans.length - 1)).toFixed(3)),
         maxJumpFraction: Number(maxJump.toFixed(3)),
         frameDiffs: grid.frameDiffs.map((x) => Number(x.toFixed(2))),
         verdict,
@@ -235,15 +246,15 @@ for (const spec of CONCEPTS) {
       if (SHOTS) {
         const dir = join(TMP, `${course}-${concept}-t${t + 1}`);
         mkdirSync(dir, { recursive: true });
-        writeFileSync(join(dir, "baseline-viewport.png"), baseline);
+        writeFileSync(join(dir, "baseline.png"), Buffer.from(rel[0].data, "base64"));
         rel.forEach((f, i) => writeFileSync(join(dir, `f${String(i).padStart(2, "0")}.png`), Buffer.from(f.data, "base64")));
-        writeFileSync(join(dir, "after.png"), after);
+        writeFileSync(join(dir, "after.png"), Buffer.from(rel[rel.length - 1].data, "base64"));
         writeFileSync(join(dir, "manifest.json"), JSON.stringify(tr, null, 2));
       }
 
       /* strip for transition 1 (the deliverable: baseline + 5 frames) */
       if (t === 0) {
-        const span = rel.filter((f) => f.ms <= 700);
+        const span = rel.slice(1).filter((f) => f.ms <= 700);
         const pick = [];
         const targets = [40, 150, 260, 370, 480];
         for (const tg of targets) {
@@ -251,7 +262,7 @@ for (const spec of CONCEPTS) {
           for (const f of span) { const d = Math.abs(f.ms - tg); if (d < bd) { bd = d; best = f; } }
           if (best && !pick.includes(best)) pick.push(best);
         }
-        const shotsB64 = [baseline.toString("base64"), ...pick.map((f) => f.data)];
+        const shotsB64 = [rel[0].data, ...pick.map((f) => f.data)];
         const cropped = await cropFrames(shotsB64, crop);
         const msLabels = ["baseline", ...pick.map((f) => `+${Math.max(0, f.ms)} ms`)];
         const stripShots = cropped.map((b64, i) => ({ b64, label: `${course}/${concept} · ${msLabels[i]}` }));
@@ -277,7 +288,7 @@ writeFileSync(outFile, JSON.stringify(report, null, 2));
 console.log("WROTE", outFile);
 for (const pc of report.perConcept) {
   for (const tr of pc.transitions) {
-    console.log(`${pc.course}/${pc.concept} s${tr.from}->s${tr.to}: ${tr.verdict} maxJump=${tr.maxJumpFraction} frames=${tr.frames} cells=${tr.changedCells}`);
+    console.log(`${pc.course}/${pc.concept} s${tr.from}->s${tr.to}: ${tr.verdict} maxJump=${tr.maxJumpFraction} maxStepMean=${tr.maxStepMean} frames=${tr.frames} cells=${tr.changedCells}`);
   }
   if (pc.error) console.log(`${pc.course}/${pc.concept}: ERROR ${pc.error}`);
 }

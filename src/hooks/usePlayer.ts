@@ -213,7 +213,14 @@ export function usePlayer(
 
   const progress = useMemo(() => {
     let acc = 0;
-    for (let i = 0; i < safeIndex; i++) acc += memoSteps[i].duration;
+    /* D18 (w0, 2026-10-30): the steps arrive LAZY — a deep link ?step=N
+       mounts with an empty memoSteps while the chunk loads, and this loop
+       read memoSteps[i].duration of undefined → TypeError → the whole
+       concept page crashed into the error boundary (live audit, every
+       concept, any N ≥ 2). Bound the loop to the steps that exist; when
+       the chunk lands, memoSteps changes and this recomputes. */
+    const bound = Math.min(safeIndex, memoSteps.length);
+    for (let i = 0; i < bound; i++) acc += memoSteps[i].duration;
     const cur = memoSteps[safeIndex];
     return Math.min(1, (acc + (cur ? cur.duration * stepT : 0)) / (totalDuration || 1));
   }, [safeIndex, stepT, memoSteps, totalDuration]);

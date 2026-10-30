@@ -8,7 +8,7 @@
    (y 100..428), the step's readout panel stacked UNDER it
    (y 446..636) — the accepted D5/D8 stacked pattern
    (rb-kinematics / rb-frames scene mobile). Body text 14 u
-   (≈ 12.9 px rendered), values 14.5 u, the scene title 18 u
+   (≈ 12.9 px rendered), values 16 u, the scene title 18 u
    (≈ 16.5 px) — nothing authored under 13.5 u.
 
    Same truth, zero copied data (TEAM §12): every number is
@@ -114,14 +114,14 @@ export function Hint({ text }: { text: string }) {
   return (
     <>
       {lines.map((ln, i) => (
-        <Lbl key={i} x={195} y={ys[i]} size={14.5} fill="var(--ink-2)">{ln}</Lbl>
+        <Lbl key={i} x={195} y={ys[i]} size={16} fill="var(--ink-2)">{ln}</Lbl>
       ))}
     </>
   );
 }
 
 /* a centred note inside a panel: ≤ 2 wrapped lines from y down */
-export function NoteLines({ text, y, size = 14.5, color = "var(--ink-2)" }: {
+export function NoteLines({ text, y, size = 16, color = "var(--ink-2)" }: {
   text: string; y: number; size?: number; color?: string;
 }) {
   const lines = text.split(/: | — /).flatMap(wrapLines).slice(0, 2);
@@ -149,7 +149,7 @@ export function DotRow({ y, label, color }: { y: number; label: string; color: s
   return (
     <g>
       <circle cx={44} cy={y} r={3.5} fill={color} />
-      <Lbl x={58} y={y} size={14.5} anchor="start" fill="var(--ink)">{label}</Lbl>
+      <Lbl x={58} y={y} size={16} anchor="start" fill="var(--ink)">{label}</Lbl>
     </g>
   );
 }
@@ -196,14 +196,14 @@ export function MStepRing({ labels: L }: { labels: RbPidLabels }) {
         <rect x={28} y={118} width={130} height={44} rx={12} fill="var(--card)" stroke={GREEN} strokeWidth={2} />
         <line x1={52} y1={128} x2={52} y2={148} stroke={GREEN} strokeWidth={2.4} strokeLinecap="round" />
         <path d="M 52 128 L 68 134 L 52 140 Z" fill={GREEN} />
-        <Lbl x={114} y={140} size={14.5} weight={700} fill={GREEN}>{L.stTarget}</Lbl>
+        <Lbl x={114} y={140} size={16} weight={700} fill={GREEN}>{L.stTarget}</Lbl>
       </motion.g>
 
       {/* controller box (top-right) */}
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...EASE }}>
         <rect x={232} y={118} width={130} height={44} rx={12} fill="var(--card)" stroke={ACC} strokeWidth={2} />
-        <Lbl x={297} y={133} size={14.5} weight={700} fill={ACC}>{L.stController}</Lbl>
-        <Lbl x={297} y={152} size={14.5} fill="var(--ink-2)">PID</Lbl>
+        <Lbl x={297} y={133} size={16} weight={700} fill={ACC}>{L.stController}</Lbl>
+        <Lbl x={297} y={152} size={16} fill="var(--ink-2)">PID</Lbl>
       </motion.g>
 
       {/* rover (bottom-right) — nudges right on every command arrival */}
@@ -220,7 +220,7 @@ export function MStepRing({ labels: L }: { labels: RbPidLabels }) {
         <circle cx={270} cy={350} r={7} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.6} />
         <circle cx={298} cy={350} r={7} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.6} />
         <circle cx={302} cy={326} r={2.5} fill={CYAN} />
-        <Lbl x={284} y={374} size={14.5} weight={700} fill={ACC}>{L.stRobot}</Lbl>
+        <Lbl x={284} y={374} size={16} weight={700} fill={ACC}>{L.stRobot}</Lbl>
       </motion.g>
 
       {/* sensor disc (bottom-left) */}
@@ -228,7 +228,7 @@ export function MStepRing({ labels: L }: { labels: RbPidLabels }) {
         <circle cx={86} cy={330} r={30} fill="var(--card)" stroke={CYAN} strokeWidth={2.4} />
         <circle cx={86} cy={330} r={4.5} fill={CYAN} />
         <path d="M 104 314 A 24 24 0 0 1 104 346" fill="none" stroke={CYAN} strokeWidth={1.6} opacity={0.7} />
-        <Lbl x={86} y={374} size={14.5} weight={700} fill={CYAN}>{L.stSensor}</Lbl>
+        <Lbl x={86} y={374} size={16} weight={700} fill={CYAN}>{L.stSensor}</Lbl>
       </motion.g>
 
       {/* two loop cycles on the same path: command out, measurement home */}
@@ -272,9 +272,9 @@ export function MStepError({ labels: L, stepT }: { labels: RbPidLabels; stepT: n
 
       {/* legend: swatch + label, two-line field */}
       <line x1={40} y1={156} x2={62} y2={156} stroke={GREEN} strokeWidth={3} strokeDasharray="7 5" />
-      <Lbl x={72} y={156} size={14.5} anchor="start" fill="var(--ink-2)">{L.setpointLabel}</Lbl>
+      <Lbl x={72} y={156} size={16} anchor="start" fill="var(--ink-2)">{L.setpointLabel}</Lbl>
       <line x1={40} y1={182} x2={62} y2={182} stroke={CYAN} strokeWidth={4} />
-      <Lbl x={72} y={182} size={14.5} anchor="start" fill="var(--ink-2)">{L.measuredLabel}</Lbl>
+      <Lbl x={72} y={182} size={16} anchor="start" fill="var(--ink-2)">{L.measuredLabel}</Lbl>
 
       {/* the gauge: setpoint line above, the measured bar tracking y(t) */}
       <line x1={MGAUGE.x} y1={MGAUGE.spY} x2={MGAUGE.x + MGAUGE.w} y2={MGAUGE.spY} stroke={GREEN} strokeWidth={2.5} strokeDasharray="8 6" />
@@ -282,7 +282,7 @@ export function MStepError({ labels: L, stepT }: { labels: RbPidLabels; stepT: n
 
       {/* the bracketed gap — the error itself */}
       <DimLine x1={318} y1={MGAUGE.spY} x2={318} y2={barY + MGAUGE.barH / 2} color={DANGER} />
-      <Lbl x={318} y={222} size={14.5} weight={600} fill={DANGER}>{L.gapLabel}</Lbl>
+      <Lbl x={318} y={222} size={16} weight={600} fill={DANGER}>{L.gapLabel}</Lbl>
 
       <Panel>
         {/* the REAL error number: big, live, above the controller chip */}
@@ -292,7 +292,7 @@ export function MStepError({ labels: L, stepT }: { labels: RbPidLabels; stepT: n
           </Lbl>
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.4 }}>
-          <Chip x={195} y={552} label={L.controllerChip} color={ACC} fontSize={14.5} h={28} />
+          <Chip x={195} y={552} label={L.controllerChip} color={ACC} fontSize={16} h={28} />
         </motion.g>
         <NoteLines text={L.gaugeNote} y={600} />
       </Panel>

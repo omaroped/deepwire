@@ -63,10 +63,10 @@ export function MStepLanes({ labels: L }: { labels: RbPidLabels }) {
           <motion.g key={ln.letter} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.25, ...EASE }}>
             <rect x={24} y={cy} width={342} height={92} rx={12} fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6} />
             <Lbl x={40} y={cy + 17} size={20} weight={800} anchor="start" fill={ln.color}>{ln.letter}</Lbl>
-            <Lbl x={64} y={cy + 17} size={14.5} anchor="start" fill="var(--ink-2)">{ln.role}</Lbl>
+            <Lbl x={64} y={cy + 17} size={16} anchor="start" fill="var(--ink-2)">{ln.role}</Lbl>
 
             {/* the real corrector trace: unit in the title lane, 0-line, clamped */}
-            <Lbl x={354} y={cy + 22} size={14.5} anchor="end" fill="var(--ink-3)">{L.unitN}</Lbl>
+            <Lbl x={354} y={cy + 22} size={16} anchor="end" fill="var(--ink-3)">{L.unitN}</Lbl>
             <rect {...box} rx={8} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.2} />
             <line x1={inner.x} y1={y0} x2={inner.x + inner.w} y2={y0} stroke="var(--ink-3)" strokeWidth={1} strokeDasharray="3 4" opacity={0.7} />
             <motion.path
@@ -85,7 +85,7 @@ export function MStepLanes({ labels: L }: { labels: RbPidLabels }) {
           <path d="M 95 466 C 130 484 160 490 186 492 M 195 466 L 195 490 M 295 466 C 260 484 230 490 204 492" fill="none" stroke="var(--ink-3)" strokeWidth={1.8} />
           {arrowHead(195, 498, 90, ACC)}
         </motion.g>
-        <Chip x={195} y={524} label={L.uChip} color={ACC} fontSize={14.5} h={28} />
+        <Chip x={195} y={524} label={L.uChip} color={ACC} fontSize={16} h={28} />
         <NoteLines text={L.mergeNote} y={576} />
       </Panel>
     </motion.g>
@@ -135,13 +135,13 @@ export function MStepRace({ labels: L, stepT }: { labels: RbPidLabels; stepT: nu
       <Hint text={L.s4Hint} />
 
       {/* the title lane: units where curves cannot enter (D4 law) */}
-      <Lbl x={MRACE_BOX.x + 2} y={116} size={14.5} anchor="start" fill="var(--ink-2)">{L.raceTitle}</Lbl>
-      <Lbl x={MRACE_BOX.x + MRACE_BOX.w - 2} y={116} size={14.5} anchor="end" fill={GREEN}>{L.legendSP}</Lbl>
+      <Lbl x={MRACE_BOX.x + 2} y={116} size={16} anchor="start" fill="var(--ink-2)">{L.raceTitle}</Lbl>
+      <Lbl x={MRACE_BOX.x + MRACE_BOX.w - 2} y={116} size={16} anchor="end" fill={GREEN}>{L.legendSP}</Lbl>
 
       {/* legend chips double as phase indicators */}
       {CASES.map((c, i) => (
         <g key={c.reveal} opacity={reveals[i] > 0.02 ? 1 : 0.45}>
-          <Chip x={75 + i * 120} y={136} label={[L.legendP, L.legendPI, L.legendPID][i]} color={c.color} fontSize={14.5} h={24} />
+          <Chip x={75 + i * 120} y={136} label={[L.legendP, L.legendPI, L.legendPID][i]} color={c.color} fontSize={16} h={24} />
         </g>
       ))}
 
@@ -160,9 +160,9 @@ export function MStepRace({ labels: L, stepT }: { labels: RbPidLabels; stepT: nu
       ) : null)}
 
       {/* the honest endings, placed from the data itself */}
-      <Lbl x={MRACE_INNER.x + MRACE_INNER.w - 8} y={raceYm(METRICS.p.yFinal) + 26} size={14.5} anchor="end" fill={AMBER} opacity={reveals[0] > 0.95 ? 1 : 0}>{L.stallLabel}</Lbl>
-      <Lbl x={raceXm(RUN_PI.t[PI_PEAK]) + 30} y={MRACE_BOX.y + 10} size={14.5} anchor="middle" fill={VIOLET} opacity={reveals[1] > 0.9 ? 1 : 0}>{L.overshootLabel}</Lbl>
-      <Lbl x={MRACE_INNER.x + MRACE_INNER.w - 8} y={fy + 22} size={14.5} anchor="end" fill={GREEN} opacity={kPID > 0.9 ? 1 : 0}>{L.settledLabel}</Lbl>
+      <Lbl x={MRACE_INNER.x + MRACE_INNER.w - 8} y={raceYm(METRICS.p.yFinal) + 26} size={16} anchor="end" fill={AMBER} opacity={reveals[0] > 0.95 ? 1 : 0}>{L.stallLabel}</Lbl>
+      <Lbl x={raceXm(RUN_PI.t[PI_PEAK]) + 30} y={MRACE_BOX.y + 10} size={16} anchor="middle" fill={VIOLET} opacity={reveals[1] > 0.9 ? 1 : 0}>{L.overshootLabel}</Lbl>
+      <Lbl x={MRACE_INNER.x + MRACE_INNER.w - 8} y={fy + 22} size={16} anchor="end" fill={GREEN} opacity={kPID > 0.9 ? 1 : 0}>{L.settledLabel}</Lbl>
 
       {/* the cart rides the PID tip */}
       {kPID > 0.01 ? (
@@ -180,22 +180,22 @@ export function MStepRace({ labels: L, stepT }: { labels: RbPidLabels; stepT: nu
         return (
           <g key={tick}>
             <line x1={x} y1={MRACE_BOX.y + MRACE_BOX.h + 2} x2={x} y2={MRACE_BOX.y + MRACE_BOX.h + 7} stroke="var(--ink-3)" strokeWidth={1.2} />
-            <Lbl x={x} y={MRACE_BOX.y + MRACE_BOX.h + 22} size={14.5} fill="var(--ink-3)">{L.lang === "ar" ? arDigits(`${tick}`) : `${tick}`}</Lbl>
+            <Lbl x={x} y={MRACE_BOX.y + MRACE_BOX.h + 22} size={16} fill="var(--ink-3)">{L.lang === "ar" ? arDigits(`${tick}`) : `${tick}`}</Lbl>
           </g>
         );
       })}
-      <Lbl x={195} y={356} size={14.5} fill="var(--ink-2)">{L.timeTitle}</Lbl>
+      <Lbl x={195} y={356} size={16} fill="var(--ink-2)">{L.timeTitle}</Lbl>
 
       {/* the learner sliders: the authored gain story, AR digits, U+2212 */}
-      <Lbl x={195} y={376} size={14.5} fill="var(--ink-3)">{L.gainsCaption}</Lbl>
+      <Lbl x={195} y={376} size={16} fill="var(--ink-3)">{L.gainsCaption}</Lbl>
       {MSLIDERS.map((s) => {
         const knob = s.x + (Math.max(0, Math.min(GAIN_MAX[s.key], gains[s.key])) / GAIN_MAX[s.key]) * 44;
         return (
           <g key={s.key}>
-            <Lbl x={s.x - 8} y={398} size={14.5} weight={700} anchor="end" fill={s.color}>{s.token}</Lbl>
+            <Lbl x={s.x - 8} y={398} size={16} weight={700} anchor="end" fill={s.color}>{s.token}</Lbl>
             <line x1={s.x} y1={398} x2={s.x + 44} y2={398} stroke="var(--ink-3)" strokeWidth={2} strokeLinecap="round" />
             <circle cx={knob} cy={398} r={5} fill="var(--card)" stroke={s.color} strokeWidth={2.4} />
-            <Lbl x={s.x + 52} y={398} size={14.5} weight={700} anchor="start" fill="var(--ink)">{fmtNum(gains[s.key], L.lang)}</Lbl>
+            <Lbl x={s.x + 52} y={398} size={16} weight={700} anchor="start" fill="var(--ink)">{fmtNum(gains[s.key], L.lang)}</Lbl>
           </g>
         );
       })}
@@ -203,7 +203,7 @@ export function MStepRace({ labels: L, stepT }: { labels: RbPidLabels; stepT: nu
 
       {/* the three stacked contribution lanes (the panel) */}
       <Panel>
-        <Lbl x={30} y={466} size={14.5} anchor="start" fill="var(--ink-2)">{L.contribTitle}</Lbl>
+        <Lbl x={30} y={466} size={16} anchor="start" fill="var(--ink-2)">{L.contribTitle}</Lbl>
         {MLANES.map((lane, i) => {
           const inner = laneInner(lane);
           const y0 = zeroLineY(inner, LANE_EXTENTS[i]);
@@ -212,7 +212,7 @@ export function MStepRace({ labels: L, stepT }: { labels: RbPidLabels; stepT: nu
             <g key={i}>
               <rect {...lane} rx={8} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.2} />
               <line x1={inner.x} y1={y0} x2={inner.x + inner.w} y2={y0} stroke="var(--ink-3)" strokeWidth={1} strokeDasharray="3 4" opacity={0.7} />
-              <Lbl x={lane.x + lane.w - LANE_LABEL_W / 2} y={lane.y + lane.h / 2} size={14.5} weight={800} fill={MLANE_COLORS[i]} opacity={k > 0.02 ? 1 : 0.35}>{MLANE_LETTERS[i]}</Lbl>
+              <Lbl x={lane.x + lane.w - LANE_LABEL_W / 2} y={lane.y + lane.h / 2} size={16} weight={800} fill={MLANE_COLORS[i]} opacity={k > 0.02 ? 1 : 0.35}>{MLANE_LETTERS[i]}</Lbl>
               {k > 0.01 ? <path d={plotPath(LANE_SERIES[i], inner, LANE_EXTENTS[i], k)} fill="none" stroke={MLANE_COLORS[i]} strokeWidth={2.2} /> : null}
             </g>
           );
@@ -279,13 +279,13 @@ export function MStepEverywhere({ labels: L }: { labels: RbPidLabels }) {
                 <line x1={cx - 5} y1={cy - 3} x2={cx + 5} y2={cy + 3} />
               </g>
             ) : null}
-            <Lbl x={cx} y={c.y + 94} size={14.5} weight={600} fill="var(--ink)">{names[i]}</Lbl>
+            <Lbl x={cx} y={c.y + 94} size={16} weight={600} fill="var(--ink)">{names[i]}</Lbl>
           </motion.g>
         );
       })}
       <Panel h={120}>
         <motion.g initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.35, duration: 0.5 }}>
-          <Chip x={195} y={506} label={L.summaryChip} color={ACC} fontSize={14.5} h={28} />
+          <Chip x={195} y={506} label={L.summaryChip} color={ACC} fontSize={16} h={28} />
         </motion.g>
       </Panel>
     </motion.g>

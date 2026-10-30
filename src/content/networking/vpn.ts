@@ -84,35 +84,35 @@ export const vpn: BilingualConcept = {
         id: "open",
         title: "طريق مكشوف",
         narration:
-          "هذا جهازكم في المقهى يحاول الوصول إلى خادم داخلي في شركتكم. انظروا إلى الحزمة وهي تعبر الشبكة العامة: عنوانها الظاهر مكشوف، ومحتواها مقروء — المتلصص على نقطة الواي فاي يرى كل شيء الآن.",
+          "الفكرة: دون VPN تعبر الحزمة الشبكة العامة كما هي، فيقرأ كل من يتنصت عليها ما فيها: على المسرح حزمة من جهازكم في المقهى إلى خادم داخلي في الشركة، وعليها مكتوب ⁦10.0.5.7 → 10.0.1.20 · GET /report⁩، والمتلصص على الواي فاي يرى كل شيء. مثال بالأرقام: ثلاثة أشياء مقروءة في الحزمة: المصدر ⁦10.0.5.7⁩ والوجهة ⁦10.0.1.20⁩ والطلب ⁦GET /report⁩. خطأ شائع: أن العنوان ⁦10.0.1.20⁩ يمكن الوصول إليه من المقهى مباشرة — لا؛ هو عنوان خاص داخل الشركة لا يُوجَّه عبر الإنترنت العام، ولهذا يلزم نفق. في الواقع: على شبكة واي فاي مفتوحة غير مشفَّرة يستطيع أي جهاز قريب التقاط ما يمر بها بأداة مثل ⁦Wireshark⁩.",
         duration: 11,
       },
       {
         id: "seal",
         title: "الختم والتغليف",
         narration:
-          "الآن تبدأ الشبكة الافتراضية عملها: الحزمة الأصلية تُغلَّف داخل حزمة خارجية جديدة، ووجهة الغلاف هي بوابة الشركة لا الخادم الداخلي. لاحظوا الحزمتين المتداخلتين على الشاشة — الداخلية نائمة داخل الخارجية.",
+          "الفكرة: الـVPN يضع الحزمة الأصلية داخل حزمة خارجية جديدة وجهتها بوابة الشركة لا الخادم، فلا يرى الطريق إلا الغلاف: على المسرح حزمتان متداخلتان، الخارجية نحو ⁦203.0.113.7⁩ (بوابة VPN) والداخلية نائمة داخلها نحو ⁦10.0.1.20⁩. مثال بالأرقام: حزمة واحدة بعنوانين: وجهة الغلاف ⁦203.0.113.7⁩ وهي التي يقرؤها كل موجِّه في الطريق، ووجهة الداخل ⁦10.0.1.20⁩ وهي مخفية. خطأ شائع: أن الغلاف يغيّر الحزمة الأصلية — لا؛ تبقى كما هي بعنوانها ومحتواها، ويُضاف حولها غلاف فقط. في الواقع: ⁦WireGuard⁩ يغلّف الحزم داخل ⁦UDP⁩ ومنفذه الافتراضي ⁦51820⁩، وتفعل ⁦IPsec⁩ و⁦OpenVPN⁩ الشيء نفسه بأشكال مختلفة.",
         duration: 12,
       },
       {
         id: "tunnel",
         title: "عبور النفق",
         narration:
-          "الحزمة المغلَّفة تعبر الإنترنت العام الآن، لكنها تحتمي بنفق مشفَّر: كل ما يراه المتلصص هو بايتات مبهمة تتجه إلى بوابة واحدة. راقبوا شريط التشفير الممتد على طول الطريق — لا فجوة فيه.",
+          "الفكرة: النفق ليس كابلًا خاصًا، بل مسار عبر الإنترنت نفسه لكن محتواه مشفَّر من أوله إلى آخره: على المسرح شريط تشفير يمتد على طول الطريق بين المقهى والبوابة دون فجوة، والمتلصص لا يرى إلا بايتات مبهمة. مثال بالأرقام: كان المتلصص يقرأ 3 أشياء في الخطوة الأولى (⁦10.0.5.7⁩ و⁦10.0.1.20⁩ و⁦GET /report⁩)، والآن يقرأ صفرًا منها، ويبقى أمامه وجهة واحدة هي ⁦203.0.113.7⁩. خطأ شائع: أن الـVPN يجعل صاحبه مجهولًا تمامًا — لا؛ الشبكة ما زالت ترى أنكم تتصلون بالبوابة ⁦203.0.113.7⁩ وتعرف حجم الحزم وتوقيتها، والمخفي هو المحتوى والوجهة الحقيقية. في الواقع: ⁦WireGuard⁩ يشفّر بخوارزمية ⁦ChaCha20⁩ بينما يستخدم ⁦IPsec⁩ غالبًا ⁦AES⁩.",
         duration: 11,
       },
       {
         id: "unwrap",
         title: "الفتح عند البوابة",
         narration:
-          "الحزمة بلغت بوابة VPN عند حافة الشركة: الغلاف يُنزع، والتشفير يُفك، والحزمة الأصلية تُمرَّر إلى الشبكة الداخلية بعنوانها الأول. والرد يعود بالطريقة نفسها — يُغلَّف ويُشفَّر ثم يصل إليكم.",
+          "الفكرة: عند البوابة ينتهي النفق: يُنزع الغلاف ويُفك التشفير وتُمرَّر الحزمة الأصلية إلى الشبكة الداخلية بعنوانها الأول، ويعود الرد بالطريقة نفسها. مثال بالأرقام: غلاف واحد يُنزع عند ⁦203.0.113.7⁩، فيصير العنوانان عنوانًا واحدًا وتخرج حزمة وجهتها ⁦10.0.1.20⁩، ثم يُغلَّف الرد مرة ثانية ويعود إلى المقهى. خطأ شائع: أن الرد يعود من الخادم إلى المقهى مباشرة — لا؛ يعود إلى البوابة أولًا لتغلّفه وتشفّره ثم يصلكم. في الواقع: حين تتصلون بشبكة جامعتكم أو شركتكم من البيت عبر برنامج VPN، فهذا الفتح والتغليف يتم عند بوابتها.",
         duration: 12,
       },
       {
         id: "map",
         title: "أنفاق لكل حاجة",
         narration:
-          "المشهد الأخير يوسّع الكادر: موظف متنقل واحد في الأعلى عبر نفق Remote Access، وفرع كامل في الأسفل موصول بنفق Site-to-Site. كلاهما يعمل الآن على الشبكة نفسها وكأن المسافة لا وجود لها.",
+          "الفكرة: فكرة النفق نفسها تخدم حاجتين: موظف متنقل واحد ينضم إلى شبكة الشركة، وفرع كامل يتصل بها دائمًا، فتبدو الشبكات كأن المسافة بينها غير موجودة. مثال بالأرقام: نفقان على المسرح: نفق ⁦Remote Access⁩ يصل جهازًا واحدًا (1) بالشركة، ونفق ⁦Site-to-Site⁩ يصل شبكة فرع كاملة بها، وكلاهما يعمل في الوقت نفسه. خطأ شائع: أن الـVPN يسرّع الاتصال أو يحميكم من الفيروسات — لا؛ هو يؤمّن المسار فقط ويضيف غلافًا قد يزيد الكلفة قليلًا. في الواقع: الموظف يشغّل برنامجًا على جهازه، أما الفرع فيُضبط النفق بين موجِّهه وبوابة الشركة فلا يحتاج موظفوه إلى شيء. سؤال سريع: موظف متنقل واحد يريد دخول شبكة الشركة من مقهى، أي نفق يناسبه؟ أ) ⁦Site-to-Site⁩ ب) ⁦Remote Access⁩ ج) لا يحتاج نفقًا. الجواب: ب — نفق الوصول عن بعد لجهاز واحد، أما ⁦Site-to-Site⁩ فيصل شبكة كاملة.",
         duration: 11,
       },
     ],
@@ -121,35 +121,35 @@ export const vpn: BilingualConcept = {
         id: "open",
         title: "An exposed road",
         narration:
-          "Here is your device at the café trying to reach an internal server at your company. Watch the packet cross the public network: its address is exposed, its contents readable — the snoop at the Wi-Fi hotspot sees everything right now.",
+          "The idea: without a VPN the packet crosses the public network as-is, so anyone eavesdropping reads what is in it: on stage a packet from your device at the café to an internal company server, labelled ⁦10.0.5.7 → 10.0.1.20 · GET /report⁩, and the Wi-Fi snoop sees everything. Worked example: three readable things in the packet: the source ⁦10.0.5.7⁩, the destination ⁦10.0.1.20⁩ and the request ⁦GET /report⁩. Common mistake: that ⁦10.0.1.20⁩ can be reached directly from the café — no; it is a private address inside the company that is not routed across the public internet, which is why a tunnel is needed. In real life: on an open, unencrypted Wi-Fi network any nearby device can capture what passes, with a tool such as ⁦Wireshark⁩.",
         duration: 11,
       },
       {
         id: "seal",
         title: "Sealing and wrapping",
         narration:
-          "Now the virtual private network goes to work: the original packet is wrapped inside a new outer packet, and the outer destination is the company gateway, not the internal server. Notice the two nested packets on screen — the inner one asleep inside the outer.",
+          "The idea: the VPN places the original packet inside a new outer packet addressed to the company gateway, not the server, so the road sees only the wrapper: on stage two nested packets, the outer one toward ⁦203.0.113.7⁩ (the VPN gateway) and the inner one asleep inside it toward ⁦10.0.1.20⁩. Worked example: one packet, two addresses: the wrapper's destination ⁦203.0.113.7⁩ is what every router on the path reads, and the inside destination ⁦10.0.1.20⁩ is hidden. Common mistake: that the wrapper changes the original packet — no; it stays as it was, address and contents, and a wrapper is merely added around it. In real life: ⁦WireGuard⁩ wraps packets inside ⁦UDP⁩ with the default port ⁦51820⁩, and ⁦IPsec⁩ and ⁦OpenVPN⁩ do the same in different forms.",
         duration: 12,
       },
       {
         id: "tunnel",
         title: "Crossing the tunnel",
         narration:
-          "The wrapped packet now crosses the public internet, but sheltered inside an encrypted tunnel: all the snoop sees is scrambled bytes bound for a single gateway. Watch the encryption band stretching along the entire route — not one gap in it.",
+          "The idea: the tunnel is not a private cable but a path across the same internet whose contents are encrypted end to end: on stage an encryption band runs the whole road between café and gateway with no gap, and the snoop sees only scrambled bytes. Worked example: the snoop read 3 things in step one (⁦10.0.5.7⁩, ⁦10.0.1.20⁩ and ⁦GET /report⁩); now he reads zero of them, and one destination remains in front of him: ⁦203.0.113.7⁩. Common mistake: that a VPN makes you fully anonymous — no; the network still sees you talking to the gateway ⁦203.0.113.7⁩ and still knows packet sizes and timing; what is hidden is the content and the real destination. In real life: ⁦WireGuard⁩ encrypts with the ⁦ChaCha20⁩ cipher while ⁦IPsec⁩ most often uses ⁦AES⁩.",
         duration: 11,
       },
       {
         id: "unwrap",
         title: "Unwrapping at the gateway",
         narration:
-          "The packet has reached the VPN gateway at the company's edge: the wrapper is removed, the encryption undone, and the original packet is forwarded onto the internal network with its first address. The reply returns the same way — wrapped, encrypted, and carried back to you.",
+          "The idea: the tunnel ends at the gateway: the wrapper comes off, the encryption is undone, and the original packet is forwarded onto the internal network with its first address, while the reply returns the same way. Worked example: one wrapper is removed at ⁦203.0.113.7⁩, so two addresses become one and a packet leaves addressed to ⁦10.0.1.20⁩; then the reply is wrapped a second time and returns to the café. Common mistake: that the reply goes from the server straight back to the café — no; it returns to the gateway first, which wraps and encrypts it before it reaches you. In real life: when you connect to your university or company network from home through a VPN program, this unwrapping and wrapping happens at its gateway.",
         duration: 12,
       },
       {
         id: "map",
         title: "A tunnel for every need",
         narration:
-          "The final scene widens the frame: a single traveling employee above via a Remote Access tunnel, and an entire branch below linked by a Site-to-Site tunnel. Both now operate on the same network as if distance didn't exist.",
+          "The idea: the same tunnel idea serves two needs: a single traveling employee joining the company network, and a whole branch linked permanently, so the networks behave as if the distance between them did not exist. Worked example: two tunnels on stage: a ⁦Remote Access⁩ tunnel joins one device (1) to the company, and a ⁦Site-to-Site⁩ tunnel joins an entire branch network to it, both working at the same time. Common mistake: that a VPN speeds up the connection or shields you from viruses — no; it secures the path only and adds a wrapper that can cost slightly more. In real life: the employee runs a program on their device, while for a branch the tunnel is configured between its router and the company gateway, so its staff need do nothing. Quick check: one traveling employee wants into the company network from a café — which tunnel fits? a) ⁦Site-to-Site⁩ b) ⁦Remote Access⁩ c) no tunnel needed. Answer: b — remote access serves a single device, while ⁦Site-to-Site⁩ joins a whole network.",
         duration: 11,
       },
     ],

@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 12:19 Berlin — review: wake-up (w4 5193dfa5+076aebd0, w6 cf591fdc+b9d69298, w0 33fde39d, sub-agent D17 text 12:00–12:17)
+- ACCEPTED w4 5193dfa5, 076aebd0: scene-overlap pin 85→74→63 with selftests, zero scene edits, no ALLOWED entry added.
+- ACCEPTED w6 cf591fdc (plausibility red→green evidence; the dns bound was added by the Director in 484bcf13). ACCEPTED w6 b9d69298 as recon only (FL2 strips + recon.json); the §2 motion fix itself is still owed, law red first.
+- ACCEPTED w0 33fde39d: d18-landscape law born RED (252 failures), correctly NOT wired in test:ci; wire it only when the fixes turn it green.
+- ACCEPTED Director-merged D17 text (rb-kinematics, rb-planning; networking ports, dhcp, mac-address, osi, subnetting, firewall, tls, router-switch, vpn, packets, nat; Python files, sets, exceptions, oop, modules). Gates green on the tip; token grep 0.
+- OPEN: networking and Python teaching-text ratchets are still empty, so these texts are unenforced. w3 owns the networking ALLOW + ratchet, w1 the Python one. Figures taken from memory (tls sizes, MAC aging 300 s, WireGuard 51820, "about 685 packets") need a fact check before any main merge. mac-address scene chip 3C:5A:B4 → Apple and 18:F4:5C:D2:81:9E as a "random MAC" look wrong (w3's scene).
+- Re-pointed at 12:10: w1 → py-types, operators, conditions, loops, lists (Director sub-agent holds tuples, dicts, libraries, functions); w2 restart router-switch, packets, vpn un-hide + fix author; w3 → http-https text, then the networking ratchet.
+
 ## 10:26 Berlin — review: wake-up (w0 00f3b626, w3 f34ad70d, w7 6871e4ed, w8 tranches 3–7)
 
 - **w0 00f3b626 — ACCEPTED; the 10:20 revert deadline is lifted.** scene-overlap (ratchet 85), rtl-arrows, dhcp-scene green on tip; mirror variants are literal, dhcp-scene assertions preserved (not weakened). FINISH-LINE §5 Arabic-RTL box: Director ticks after w0 shows the 390 AR contact sheet once more in VIEWED.

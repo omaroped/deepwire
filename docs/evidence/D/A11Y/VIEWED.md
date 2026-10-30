@@ -33,3 +33,33 @@ Viewports 1280×900 and 390×720. Every PNG ≤ 1280 px wide (R14.4/R5.6).
 
 ## Found on the way (not w7's lane, reported)
 - The push-time battery on merged dev exposed an UNRELATED crash: `/ar/<course>/<concept>?step≥2` throws a client TypeError (usePlayer progress memo loops the still-empty memoSteps after w8's NAV deep-link seed; SSR is 200 — the global-error page replaces the app). Repro + one-line fix filed in msgs/20261030T0107Z-w7-to-w8.md (w8's file; a11y did not touch it). The a11y law navigates keyboard-only (End + the Previous-step button) and does not depend on the broken door.
+
+---
+
+# ROUND 2 — final/ (2026-10-30 ~08:1xZ, Director 04:30 + ORDERS top)
+
+Provenance: captured by `tests/ci/a11y-chrome.test.mjs` itself (mkdtemp shot
+dir, chromium headless shell 151) against the standalone production build of
+the post-fix tree (SR double-read fix + badge accent #3a76a9; commits
+0c38efb + 7662bde). Full law PASS with 0 undeclared AND 0 declared contrast
+failures (law-green-badge.txt). Viewports 1280×900, 390×740, 360×740;
+paper + terminal. Every PNG ≤ 1280 px wide.
+
+## final/
+- a11y-focus-walk-1280.png — home /ar, paper, after the 28-stop keyboard Tab walk: every stop shows the visible ring; theme + language toggles and a concept CTA all reached keyboard-only.
+- a11y-focus-walk-390.png — same walk at 390×740: 17 stops, 0 without a visible ring.
+- a11y-focus-walk-360.png — the Director-02:40 phone law at 360×740 paper: 17 stops, ring on every one.
+- a11y-focus-walk-360-terminal.png — 360×740 TERMINAL theme: the walk holds on dark chrome (17 stops, 0 no-ring) — the phone+theme pair the §7 finish needed.
+- a11y-sr--en-python-py-functions-1280.png — guided overlay EN @1280: narration live region non-empty, CHANGES with End, returns with Home; the crawler brief is out of the accessibility tree while the lesson dialog is open (new SR double-read gate) and the anti-vacuous check proved the gate can fail (deleting the rule re-exposes the brief).
+- a11y-sr--ar-networking-ip-address-1280.png — same gates on the ip-address concept (AR @1280), the page whose overlay also carries the module chip.
+- a11y-sr--ar-python-py-functions-390.png — SR step-change + brief-hidden gates at 390×740.
+- a11y-sr--ar-python-py-functions-360.png — same at 360×740 (phone law).
+- a11y-reduce-loop.png — prefers-reduced-motion on ip-address ?mode=loop: every SMIL clock frozen, 0 running CSS animations; the non-reduced control run in the same session proved the clocks really advance (gate not vacuous).
+- a11y-reduce-guided.png — py-functions step 4 (reached KEYBOARD-ONLY via End + Previous-step) under reduce: still frame (23 static sub-1 opacity values), zero running animations, and the scene still renders (53 visible shapes) — still frames, not broken pages.
+- a11y-contrast--ar-1280.png / a11y-contrast--en-1280.png — home chrome text sampler: 0 failures below 4.5:1 (large 3:1) in paper AND terminal.
+- a11y-contrast--ar-390.png / a11y-contrast--ar-360.png — the same sampler at 390 and 360 in both themes: 0 failures (phone+theme finish).
+- a11y-contrast--ar-networking-ip-address-1280.png — the overlay in terminal theme: the الشبكات module chip now 4.84:1 (accent #3a76a9, was 4.45:1) — the declared debt is closed at the source, chrome DEBT ratchet 2 → 0.
+
+## Round 2 law status
+- a11y-scene-keyboard: PASS, debt ratchet 0 (both round-1 debts verified closed by their owners: w1 48cae3 steppers, w3 89be046 loop labels).
+- a11y-chrome: PASS incl. the new SR double-read gate (RED first on real dev @ cf6225f: law-red-dev-double-read.txt; mechanism proof law-red-rule-removed.txt; green: law-green-final.txt then law-green-badge.txt with the badge debt closed).

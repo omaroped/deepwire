@@ -569,3 +569,19 @@ in scripts/content-bounds.json (the pwm_hz 50 Hz floor flagged the law-pinned 5 
 home-robot loop rate; note cites the rb-sta pin). Evidence:
 docs/evidence/D/D17/rb-see-think-act/ (20 fulls + 20 card crops + VIEWED.md, L21
 card-anchor framing).
+
+### D17 rb-ros §8 teaching text (w1, this push — g2's retired concept, Omar 00:43 order)
+5 steps rewritten AR-first, EN mirror; law-pinned numbers only (ROS_HZ image 30 /
+cmdVel 20 / tf 50, 3:2 convoy at PACKET_SLOW 15, world 1.6 × 0.6 m on a 0.2 m grid,
+obstacle cell 0.2 m, chassis 0.40 × 0.30 m at (0.9, 0.3), TF 4 frames / 3 edges).
+خطأ شائع s1/s2/s3/s4, في الواقع every step, سؤال سريع on s5 (TF chaining) with
+instant answer. L10 caught a live bidi defect in the first shot round (leading
+slashes of /camera /planner /driver /image /cmd_vel /tf rendered trailing) — fixed
+with the rb-frames LRI…PDI isolate on all 10 AR tokens, evidence fully re-shot and
+re-verified. Census 218 = 218 (45/45, robotics 75) — text-only pass, banks untouched.
+Evidence: docs/evidence/D/D17/rb-ros/ (20 fulls + 20 card crops + VIEWED.md, L21
+card-anchor framing; D17 now 15/15 with rb-ros included). Disclosure: the rb-ros
+law's yaml duration check windows 400 bytes from id: to duration: — the §8 narrations
+outgrew it (accepted lane texts run 600–700 chars), so the duration: key was moved
+above narration: in this concept's yaml (order-free for YAML mappings and the schema
+shape() law; values still 12/12, law untouched, 106/106 green).

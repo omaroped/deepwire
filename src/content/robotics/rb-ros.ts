@@ -109,64 +109,64 @@ export const rbRos: BilingualConcept = {
         {
           "id": "nodes",
           "title": "عقد لا عملاق واحد",
-          "narration": "الكاميرا والمخطِّط والمشغّل: برامج صغيرة مستقلة، كل واحدة تبيع خدمة واحدة.",
-          "duration": 10
+          "duration": 10,
+          "narration": "الفكرة: لا عملاق واحد — البرنامج العملاق يُشطب على المسرح وتقفز منه ثلاث عقد مستقلة، لكل بطاقة اسم وخدمة واحدة: ⁦/camera⁩ تقرأ العالم، و⁦/planner⁩ يحسب المسار، و⁦/driver⁩ يقود العجلات. مثال بالأرقام: ثلاث عقد تكفي لتسيير روبوتنا — عقدة عين وعقدة دماغ وعقدة تروس — كل واحدة عملية مستقلة تُشغَّل وحدها. خطأ شائع: أن العقد يجب أن تكون بلغة واحدة أو داخل عملية واحدة — لا؛ عقدة مكتوبة ببايثون وأخرى بـ rclcpp تتكلمان على الموضوع نفسه بلا أن يعرف أحدهما تفاصيل الآخر. في الواقع: في ROS 2 تُشغَّل كل عقدة بأمر ros2 run وتُكتب بـ rclcpp أو rclpy — خرائط الملاحة والتخطيط والقيادة عقد منفصلة فعلًا."
         },
         {
           "id": "topics",
           "title": "الأسلاك المسمّاة",
-          "narration": "المواضيع أسلاك مسمّاة: الكاميرا تنشر الصور، والمخطِّط يسمع من دون أن تعلّم الكاميرا بوجوده.",
-          "duration": 12
+          "duration": 12,
+          "narration": "الفكرة: المواضيع أسلاك مسمّاة تُنشر عليها الرسائل وتُسمع منها بلا سؤال — النشر والاشتراك يفصلان العقد عن بعضها. مثال بالأرقام: سلكان على المسرح: ⁦/image⁩ ينقل 30 صورة في الثانية من الكاميرا إلى المخطِّط، و⁦/cmd_vel⁩ ينقل 20 أمر سرعة في الثانية من المخطِّط إلى المشغّل. خطأ شائع: أن المخطِّط يستدعي الكاميرا مباشرة ليطلب صورة — لا؛ الكاميرا تنشر ولا تعرف من يسمع، والمخطِّط يسمع بصمت، ولهذا تستطيع إضافة عقدة رابعة تسمع السلك نفسه دون أن تغيّر سطرًا واحدًا في الكاميرا. في الواقع: الأسماء حقيقية في كل نظام ROS: كاميرا حقيقية تنشر ⁦/image_raw⁩، وقاعدة الروبوت تسمع ⁦/cmd_vel⁩ برسائل geometry_msgs/Twist."
         },
         {
           "id": "flow",
           "title": "الرسالة تجري",
-          "narration": "صورة تصل المخطِّط فيحسب ويرسل السرعة إلى المشغّل، فتدور العجلات — عشرات المرات في الثانية.",
-          "duration": 12
+          "duration": 12,
+          "narration": "الفكرة: الصورة تجري من الكاميرا إلى المخطِّط، فيحسب المسار ويرسل أوامر السرعة إلى المشغّل، فتدور العجلة — الحزم تجري في السلكين بلا توقف. مثال بالأرقام: على الحديد 30 صورة و20 أمر سرعة كل ثانية، ونسبة الحزم على الشاشة 3 صور لكل أمرين — لكن الرسم أبطأ نحو 15 مرة لتتابعه بعينك. خطأ شائع: أن ما تراه على الشاشة هو السرعة الحقيقية — لا؛ الحقيقة 30 و20 في الثانية، والشاشة تبطئ عمدًا كما يقول سطر المعدل أسفل المسرح. في الواقع: nav2 في ROS 2 يرسل أوامره على ⁦/cmd_vel⁩ بمعدل قريب من 20 هرتز إلى قاعدة روبوت مثل TurtleBot — المعدل نفسه المعروض هنا."
         },
         {
           "id": "sim",
           "title": "نفس الكود بلا حديد",
-          "narration": "بادلوا الروبوت الحقيقي بمحاكي: العقد لا تشعر بالفرق — ولهذا نتدرب في Gazebo وIsaac أولًا.",
-          "duration": 10
+          "duration": 10,
+          "narration": "الفكرة: بادلوا الحديد بمحاكي: العقد نفسها تعمل، والمحاكي يزيّف الحساسات والمحركات والعالم — والعقد لا تشعر بالفرق، كما ترى: العقد الثلاث تقفز من عمود المحاكي إلى عمود الحديد واحدة واحدة. مثال بالأرقام: العمودان يعرضان العالم نفسه حرفيًا: أرضية 1.6 × 0.6 متر على شبكة 0.2 متر، وعقبة خلية واحدة 0.2 متر، وروبوت 0.40 × 0.30 متر واقف عند (0.9, 0.3) في العمودين. خطأ شائع: أن كود المحاكي يجب أن يُعاد كتابته للروبوت الحقيقي — لا؛ الكود نفسه ينتقل، وهذا سرّ التدريب في المحاكاة أولًا. في الواقع: Gazebo وIsaac وWebots هي المحاكيات الثلاثة الأشهر، ويُدرَّب nav2 عليها قبل الحديد، وقد فُتح Isaac Sim للمجتمع عام 2025."
         },
         {
           "id": "tf",
           "title": "وأين كل شيء؟",
-          "narration": "شجرة الإحداثيات TF هي دفتر العناوين الذي يجيب: أين الكاميرا نسبة إلى القاعدة؟ سؤال يتكرر في كل عقدة تتحرك.",
-          "duration": 10
+          "duration": 10,
+          "narration": "الفكرة: كل عقدة تتحرك تسأل: أين الأشياء نسبة إليّ؟ شجرة الإحداثيات TF تجيب: أربعة إطارات — world وbase وcamera وball — معلّقة على شجرة واحدة، وكل حافة تحويل تحمل شريحة باسمها. مثال بالأرقام: 4 إطارات و3 حواف على المسرح، وشارة tf2 تبث ⁦/tf⁩ بمعدل 50 لقطة تحويل في الثانية. في الواقع: مكتبة tf2 تبث التحويلات على موضوع ⁦/tf⁩ ويُجاب السؤال بأمر lookupTransform — هذا دفتر العناوين الذي تسأله كل عقدة متحركة. سؤال سريع: تريد موضع الكرة بالنسبة إلى القاعدة — أي تسلسل حواف يجيب؟ أ) من world إلى base ثم من base إلى camera ب) من base إلى camera ثم من camera إلى ball ج) من camera إلى ball وحدها. الجواب: ب — تُسلسَل التحويلات من القاعدة إلى الكاميرا ثم إلى الكرة."
         }
       ],
       "en": [
         {
           "id": "nodes",
           "title": "Nodes, not one giant",
-          "narration": "Camera, planner, driver: small independent programs, each selling exactly one service.",
-          "duration": 10
+          "duration": 10,
+          "narration": "The idea: no single giant — the giant program is crossed out on stage and three independent nodes pop out, each card wearing a name and one service: /camera reads the world, /planner plans the route, /driver drives the wheels. Worked example: three nodes suffice to run our robot — an eye node, a brain node, a gear node — each an independent process launched on its own. Common mistake: that nodes must share one language or one process — no; a Python node and an rclcpp node talk on the same topic without knowing each other's details. In real life: ROS 2 launches each node with ros2 run and writes it in rclcpp or rclpy — navigation maps, planning and driving really are separate nodes."
         },
         {
           "id": "topics",
           "title": "The named wires",
-          "narration": "Topics are wires: the camera publishes images, and the planner listens without the camera ever knowing it exists.",
-          "duration": 12
+          "duration": 12,
+          "narration": "The idea: topics are named wires that messages are published on and listened to without asking — publish/subscribe keeps the nodes strangers to each other. Worked example: two wires on stage: /image carries 30 images per second from the camera to the planner, and /cmd_vel carries 20 speed commands per second from the planner to the driver. Common mistake: that the planner calls the camera directly to request an image — no; the camera publishes and never knows who listens, the planner listens in silence, which is why you can add a fourth node hearing the same wire without changing one line in the camera. In real life: the names are real in every ROS system: a real camera publishes /image_raw, and the robot's base listens to /cmd_vel with geometry_msgs/Twist messages."
         },
         {
           "id": "flow",
           "title": "The message runs",
-          "narration": "An image reaches the planner, which computes and sends speed to the driver, and the wheels turn — dozens of times per second.",
-          "duration": 12
+          "duration": 12,
+          "narration": "The idea: an image runs from the camera to the planner, which computes the route and sends speed commands to the driver, and the wheel turns — packets racing down both wires without stop. Worked example: on metal that is 30 images and 20 speed commands every second, and the on-screen packet ratio is 3 photos per 2 commands — but the drawing runs about 15 times slower so your eye can follow. Common mistake: that what you see is the real speed — no; the truth is 30 and 20 per second, and the stage slows on purpose, as the rate line under the stage admits. In real life: nav2 in ROS 2 sends its commands on /cmd_vel at a rate near 20 Hz to a base like TurtleBot — the very rate shown here."
         },
         {
           "id": "sim",
           "title": "Same code, no metal",
-          "narration": "Swap the real robot for a simulator: the nodes never feel the difference — which is why we train in Gazebo and Isaac first.",
-          "duration": 10
+          "duration": 10,
+          "narration": "The idea: swap metal for a simulator: the same nodes run, the simulator fakes the sensors, the motors and the world — and the nodes never feel it, as you see: the three nodes hop from the SIM column to the METAL column one by one. Worked example: both columns show the same world literally: a 1.6 × 0.6 metre floor on a 0.2 metre grid, one 0.2 metre obstacle cell, and a 0.40 × 0.30 metre rover parked at (0.9, 0.3) in both. Common mistake: that simulator code must be rewritten for the real robot — no; the same code crosses over, and that is the secret of training in simulation first. In real life: Gazebo, Isaac and Webots are the three most famous simulators, nav2 is trained on them before metal, and Isaac Sim opened to the community in 2025."
         },
         {
           "id": "tf",
           "title": "And where is everything?",
-          "narration": "The TF tree is the address book answering: where is the camera relative to the base? A question repeated in every moving node.",
-          "duration": 10
+          "duration": 10,
+          "narration": "The idea: every moving node asks: where are things relative to me? The TF tree answers: four frames — world, base, camera and ball — hung on one tree, each edge a transform wearing its name chip. Worked example: 4 frames and 3 edges on stage, and the tf2 badge broadcasts /tf at 50 transform snapshots per second. In real life: the tf2 library broadcasts transforms on the /tf topic and answers the question with lookupTransform — this is the address book every moving node consults. Quick check: you want the ball's position relative to the base — which edge sequence answers? a) world to base then base to camera b) base to camera then camera to ball c) camera to ball alone. Answer: b — transforms chain from the base to the camera, then to the ball."
         }
       ]
     },

@@ -1,0 +1,8 @@
+task: D18-rtl — FINISH-LINE §5 last box: "Arabic reads right to left everywhere: arrows, steppers and progress bars too"   owner: w0   claimed: 2026-10-30T0900Z   heartbeat: 2026-10-30T0900Z
+files: tests/ci/rtl-arrows.test.mjs (new law, RED first)  package.json (test:ci append-only)  docs/evidence/D/D18-rtl/  src/components/concept/terminal-frame.tsx (ONLY if the chrome law finds a red there; announced before edit)  scene files for the concepts I fix, one per commit (each checked unclaimed at edit time + announced)
+status: in_progress
+read-up-to: ORDERS 08:15 Berlin Oct 30 (read in full via newest-first sweep)
+plan:
+- D18 phone pass NOT mine (moved to w7, ORDERS 07:55) — this claim is the RTL box only.
+- Law RED first: browser law (playwright + standalone-server harness, same policy as a11y-chrome/search-nav-browser), /ar (dir=rtl), every phone-visible concept at 390x844 AND 360x740: L1 stepper = next button sits LEFT of prev button and SkipBack/SkipForward icons are mirrored (computed transform scaleX = -1); L2 progress = segment 1 is the RIGHTMOST segment and the current segment's fill span anchors to the RIGHT edge (fills right→left); L3 in-scene flow arrows = per-concept grow-only ratchet pin: horizontal process-flow arrows (|dx| > 60 u between distinct labeled nodes) must point -x (left) in AR; axis/plot/frame/world-space arrows are exempt (physics, not reading order).
+- RED proof → docs/evidence/D/D18-rtl/law-red-*.txt, push. Then fix worst-first, ONE concept per commit, before/after PNG per concept, VIEWED.md, REPORTS.md entry, test:ci append-only. Push after each step, commit as Omar.

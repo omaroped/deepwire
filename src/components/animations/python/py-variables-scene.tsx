@@ -36,69 +36,7 @@ const CYAN = "var(--net-cyan)";
 const VIOLET = "var(--net-violet)";
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
-const q2 = (v: number) => Math.round(v * 100) / 100;
-
-/* point at fraction u along a waypoint route (deterministic) */
-function routeAt(route: Array<[number, number]>, u: number): [number, number] {
-  const t = clamp01(u) * (route.length - 1);
-  const i = Math.min(route.length - 2, Math.floor(t));
-  const f = t - i;
-  return [route[i][0] + f * (route[i + 1][0] - route[i][0]), route[i][1] + f * (route[i + 1][1] - route[i][1])];
-}
-
-const pathD = (pts: Array<[number, number]>) =>
-  `M ${pts[0][0]} ${pts[0][1]} ` + pts.slice(1).map((p) => `L ${p[0]} ${p[1]}`).join(" ");
-
-/* arrow head at a path tip — trig-derived points pass through q2 */
-function arrowHead(x: number, y: number, angleDeg: number, color: string, s = 9) {
-  const b1 = ((angleDeg - 152) * Math.PI) / 180;
-  const b2 = ((angleDeg + 152) * Math.PI) / 180;
-  const pts = `${x} ${y} ${q2(x + s * Math.cos(b1))} ${q2(y + s * Math.sin(b1))} ${q2(x + s * Math.cos(b2))} ${q2(y + s * Math.sin(b2))}`;
-  return <polygon points={pts} fill={color} />;
-}
-
-/* ---------- shared glyphs ---------- */
-
-/* the traveling value — a glowing disc carrying its literal */
-function ValueDot({ label, color, glow }: { label: string; color: string; glow: string }) {
-  return (
-    <g>
-      <circle r={14} fill="var(--card)" stroke={color} strokeWidth={2} className={glow} />
-      <Lbl x={0} y={1} size={13} weight={700} fill={color}>{label}</Lbl>
-    </g>
-  );
-}
-
-/* a named box: tag above, value slot below (stamps when valueAt is set) */
-function NamedBox({
-  x, y, name, value, color = ACC, w = 150, valueAt,
-}: {
-  x: number; y: number; name: string; value: string; color?: string; w?: number; valueAt?: number;
-}) {
-  return (
-    <g>
-      <rect x={x - w / 2} y={y - 52} width={w} height={32} rx={8} fill="var(--panel)" stroke={color} strokeWidth={1.4} />
-      <Lbl x={x} y={y - 36} size={16} weight={700} fill={modTextSafe(color)}>{name}</Lbl>
-      <rect x={x - w / 2} y={y - 16} width={w} height={56} rx={10} fill="var(--card)" stroke={color} strokeWidth={2} />
-      {valueAt === undefined ? (
-        <Lbl x={x} y={y + 14} size={22} weight={700} fill="var(--stage-ink)">{value}</Lbl>
-      ) : (
-        <motion.g initial={{ opacity: 0, scale: 1.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: valueAt, duration: 0.3 }} style={{ transformOrigin: `${x}px ${y + 14}px` }}>
-          <Lbl x={x} y={y + 14} size={22} weight={700} fill="var(--stage-ink)">{value}</Lbl>
-        </motion.g>
-      )}
-      <line x1={x} y1={y - 20} x2={x} y2={y - 16} stroke={color} strokeWidth={1.4} />
-    </g>
-  );
-}
-
-/* green border flash when a value lands in the box */
-function BorderFlash({ x, y, w = 150, delay }: { x: number; y: number; w?: number; delay: number }) {
-  return (
-    <motion.rect x={x - w / 2} y={y - 16} width={w} height={56} rx={10} fill="none" stroke={GREEN} strokeWidth={2.6}
-      initial={{ opacity: 0 }} animate={{ opacity: [0, 0, 1, 1, 0] }} transition={{ delay, duration: 0.9, times: [0, 0.25, 0.45, 0.75, 1] }} />
-  );
-}
+import { routeAt, pathD, arrowHead, ValueDot, NamedBox, BorderFlash } from "./py-variables-kit";
 
 export function PyVariablesScene({ step, stepT = 0, labels }: GuidedSceneProps<PyVariablesLabels>) {
   const L = labels;
@@ -164,6 +102,12 @@ function StepBox({ labels: L }: { labels: PyVariablesLabels }) {
 
       <motion.g initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, ...EASE }}>
         <Note x={330} y={378} w={300} title={L.boxNote} lines={[L.boxNoteText]} color={ACC} />
+      </motion.g>
+
+      {/* D15 §8: the line that builds the box runs (python3: x = 5 → 5) */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2, duration: 0.4 }}>
+        <PyCodePanel x={130} y={238} w={200} active={0} size={18} lines={[[["x", VIOLET], [" = ", "var(--ink-2)"], ["5", AMBER]]]} />
+        <PyVarsTable x={640} y={232} w={170} title={L.varsTitle} rows={[{ name: "x", value: "5", fresh: true }]} />
       </motion.g>
     </motion.g>
   );
@@ -231,7 +175,7 @@ function StepAssign({ labels: L }: { labels: PyVariablesLabels }) {
 
 /* ---------- Step 3: reassignment — replace, never modify ---------- */
 
-const FLY_7: Array<[number, number]> = [[572, 218], [636, 258], [600, 300], [496, 328]];
+const FLY_7: Array<[number, number]> = [[462, 176], [600, 236], [590, 300], [496, 328]];
 
 function StepReassign({ labels: L }: { labels: PyVariablesLabels }) {
   return (
@@ -239,19 +183,19 @@ function StepReassign({ labels: L }: { labels: PyVariablesLabels }) {
       <Lbl x={480} y={100} size={14} fill="var(--ink-2)">{L.reassignHint}</Lbl>
 
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1, duration: 0.3 }}>
-        <rect x={290} y={148} width={380} height={48} rx={10} fill="var(--panel)" />
-        <g data-dw-code="true">
-          <Lbl x={340} y={173} size={18} weight={700} fill={VIOLET}>x</Lbl>
-          <Lbl x={378} y={173} size={18} fill="var(--ink-2)">=</Lbl>
-          {/* the old 5 dims in the code line the moment it is replaced */}
-          <motion.g initial={{ opacity: 1 }} animate={{ opacity: [1, 1, 0.3] }} transition={{ delay: 2.9, duration: 0.5 }}>
-            <Lbl x={416} y={173} size={18} weight={800} fill={AMBER}>5</Lbl>
-          </motion.g>
-          <Lbl x={452} y={173} size={18} fill="var(--ink-3)">→</Lbl>
-          <Lbl x={496} y={173} size={18} weight={700} fill={VIOLET}>x</Lbl>
-          <Lbl x={534} y={173} size={18} fill="var(--ink-2)">=</Lbl>
-          <Lbl x={572} y={173} size={18} weight={800} fill={AMBER}>7</Lbl>
-        </g>
+        {/* D15 §8: the shared panel — line 2 (the reassignment) runs;
+            the old 5 dims in line 1 the moment it is replaced */}
+        <PyCodePanel x={400} y={136} w={160} active={1} size={18} lines={[
+          <text key="old-row" className="svg-lbl" fontSize={18} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET} fontWeight={700}>x</tspan><tspan fill="var(--ink-2)"> = </tspan>
+            <motion.tspan fill={AMBER} fontWeight={800} initial={{ opacity: 1 }} animate={{ opacity: [1, 1, 0.3] }} transition={{ delay: 2.9, duration: 0.5 }}>5</motion.tspan>
+          </text>,
+          <text key="new-row" className="svg-lbl" fontSize={18} dominantBaseline="middle" fill="var(--stage-ink)">
+            <tspan fill={VIOLET} fontWeight={700}>x</tspan><tspan fill="var(--ink-2)"> = </tspan><tspan fill={AMBER} fontWeight={800}>7</tspan>
+          </text>,
+        ]} />
+        {/* python3: x = 5; x = 7 → x is 7 (the 5 is gone) */}
+        <PyVarsTable x={100} y={276} w={170} title={L.varsTitle} rows={[{ name: "x", value: "7", fresh: true }]} />
       </motion.g>
 
       {/* the box: the name tag above never moves — only the slot swaps */}
@@ -395,6 +339,18 @@ function StepTry({ labels: L }: { labels: PyVariablesLabels }) {
         </motion.g>
       </motion.g>
       <Check x={716} y={423} size={20} color={GREEN} />
+
+      {/* D15 §8: the sandbox's program — the print line runs on every
+          change (python3: x = 3; y = 100; print(x + y) → 103) */}
+      <PyCodePanel x={40} y={330} w={200} active={2} size={15} lines={[
+        [["x", VIOLET], [" = ", "var(--ink-2)"], [String(val), AMBER]],
+        [["y", VIOLET], [" = ", "var(--ink-2)"], [String(other), AMBER]],
+        [["print", CYAN], ["(x + y)", "var(--stage-ink)"]],
+      ]} />
+      <PyVarsTable x={745} y={330} w={170} title={L.varsTitle} rows={[
+        { name: "x", value: String(val) },
+        { name: "y", value: String(other) },
+      ]} />
     </motion.g>
   );
 }

@@ -4,30 +4,30 @@ questions:
     kind: mcq
     prompt: { ar: "ما «الموضوع» (Topic) في ROS 2؟", en: "What is a «topic» in ROS 2?" }
     options:
-      - { ar: "برنامج صغير مستقل يفعل شيئًا واحدًا", en: "A small independent program doing one thing" }
+      - { ar: "برنامج صغير مستقل يفعل شيئًا واحدًا", en: "A small independent program doing one thing", why: { ar: "هذا وصف العقدة لا الموضوع؛ عقدة الكاميرا نفسها هي من تنشر صورها على الموضوع الذي تسمعه العقد المهتمة.", en: "That describes a node, not the topic; the camera node itself is what publishes its images on the topic that interested nodes listen to." } }
       - { ar: "سلك مسمّى تنشر عليه عقدة الرسائل وتستمع إليه العقد المهتمة", en: "A named wire on which a node publishes messages and interested nodes listen" }
-      - { ar: "شجرة الإحداثيات التي تجيب أين كل شيء", en: "The coordinate tree answering where everything is" }
-      - { ar: "حزمة البيانات التي تجري في الأسلاك", en: "The data packet racing through the wires" }
+      - { ar: "شجرة الإحداثيات التي تجيب أين كل شيء", en: "The coordinate tree answering where everything is", why: { ar: "شجرة الإحداثيات تجيب عن أين كل شيء؛ الموضوع في الدرس رفّ مشترك: عقدة تنشر عليه والعقد المهتمة تسمع.", en: "The coordinate tree answers where everything is; in the lesson the topic is a shared rail: a node publishes on it and interested nodes listen." } }
+      - { ar: "حزمة البيانات التي تجري في الأسلاك", en: "The data packet racing through the wires", why: { ar: "الحزمة هي ما تنشره عقدة الكاميرا، لا المكان الذي يُنشر عليه؛ الموضوع يبقى السلك المسمّى الذي تسمع منه العقد المهتمة.", en: "The packet is what the camera node publishes, not the place it is published to; the topic remains the named wire that interested nodes listen on." } }
     correctIndex: 1
     explanation: { ar: "عقدة الكاميرا تنشر صورها على موضوع، وأي عقدة مهتمة تسمع من دون أن تعلّم الأولى بوجودها — الرفّ المشترك في مطبخ المطعم هو الفكرة نفسها.", en: "The camera node publishes its images on a topic, and any interested node listens without the first ever knowing it exists — the restaurant kitchen's shared rail is the very idea." }
   - id: rb-ros-q2
     kind: mcq
     prompt: { ar: "ما ROS 2 بإيجاز الدرس؟", en: "What is ROS 2, in the lesson's words?" }
     options:
-      - { ar: "نظام تشغيل يقود المحركات مباشرة", en: "An operating system driving the motors directly" }
-      - { ar: "لغة برمجة خاصة بالروبوتات", en: "A programming language made for robots" }
+      - { ar: "نظام تشغيل يقود المحركات مباشرة", en: "An operating system driving the motors directly", why: { ar: "الدرس ينفي هذا حرفيًا: ROS ليس نظام تشغيل يقود المحركات مباشرة، بل منسّق كلام بين البرامج فوق لينكس.", en: "The lesson rules this out word for word: ROS is not an operating system driving motors directly, but a coordinator of talk between programs over Linux." } }
+      - { ar: "لغة برمجة خاصة بالروبوتات", en: "A programming language made for robots", why: { ar: "لغة برمجة لا تنظّم كلامًا بين البرامج؛ ROS كما وصفه الدرس منسّق فوق لينكس يجمع العقد والمواضيع والخدمات والإجراءات وشجرة TF.", en: "A programming language doesn't organize talk between programs; ROS as the lesson describes it is a coordinator over Linux gathering nodes, topics, services, actions and the TF tree." } }
       - { ar: "طبقة وسيطة فوق لينكس تنظّم الكلام بين البرامج: عقد ومواضيع وخدمات وإجراءات وشجرة TF", en: "A middleware layer over Linux organizing the talk between programs: nodes, topics, services, actions and the TF tree" }
-      - { ar: "محاكي ثلاثي الأبعاد بديل عن الحديد", en: "A 3D simulator replacing metal" }
+      - { ar: "محاكي ثلاثي الأبعاد بديل عن الحديد", en: "A 3D simulator replacing metal", why: { ar: "والمحاكي بحسب الدرس شيء آخر منفصل عن ROS؛ ليس هو ما يرتّب الكلام بين البرامج فوق لينكس.", en: "And the simulator, per the lesson, is a separate thing beside ROS; it is not what arranges talk between programs over Linux." } }
     correctIndex: 2
     explanation: { ar: "وانتبهوا إلى ما ليس ROS: ليس نظام تشغيل يقود المحركات مباشرة، بل منسّق كلام بين البرامج فوق لينكس — والمحاكي شيء آخر منفصل عنه.", en: "Mind what ROS is not: not an operating system driving motors directly, but a conversation coordinator over Linux — and the simulator is a separate thing beside it." }
   - id: rb-ros-q3
     kind: mcq
     prompt: { ar: "لماذا يتدرب الطلاب والمهندسون في المحاكاة أولًا ثم يزرعون الكود نفسه في الحديد؟", en: "Why do students and engineers train in simulation first, then plant the same code into metal?" }
     options:
-      - { ar: "لأن لغة الكود في المحاكي مختلفة", en: "Because the simulator uses a different code language" }
+      - { ar: "لأن لغة الكود في المحاكي مختلفة", en: "Because the simulator uses a different code language", why: { ar: "لو اختلفت اللغة لما انتقل الكود نفسه إلى الحديد؛ الدرس يجعل العقد نفسها تعمل في المزيف وعلى الحديد دون أي تعديل.", en: "If the language differed, the same code could never move to metal; the lesson has the very same nodes running in the fake and on the metal with no change." } }
       - { ar: "لأن العقد نفسها تعمل على الروبوت الحقيقي وعلى المحاكي؛ المحاكي يزيّف الحساسات والمحركات والعالم والعقد لا تشعر بالفرق", en: "Because the exact same nodes run on the real robot and the simulator; it fakes sensors, motors and the world, and the nodes never feel the difference" }
-      - { ar: "لأن الروبوت الحقيقي لا يقبل عقد ROS", en: "Because real robots refuse ROS nodes" }
-      - { ar: "لأن المحاكاة أبطأ فأكثر أمانًا", en: "Because simulation is slower and therefore safer" }
+      - { ar: "لأن الروبوت الحقيقي لا يقبل عقد ROS", en: "Because real robots refuse ROS nodes", why: { ar: "الدليل عكس ذلك: الكود يُزرع في الحديد ويعمل فيه، فالروبوت الحقيقي لا يرفض العقد أصلًا.", en: "The lesson shows the opposite: the code is planted into metal and runs there, so the real robot does not refuse nodes at all." } }
+      - { ar: "لأن المحاكاة أبطأ فأكثر أمانًا", en: "Because simulation is slower and therefore safer", why: { ar: "لا شيء في الدرس عن البطء؛ السبب المذكور أن المحاكي عالم مزيف كامل والعقد لا تشعر بالفرق.", en: "Nothing in the lesson mentions slowness; the stated reason is a complete fake world in which the nodes never feel the difference." } }
     correctIndex: 1
     explanation: { ar: "سر الجودة العظيم: المحاكي (Gazebo أو Isaac أو Webots) عالم مزيف كامل والعقد لا تشعر بالفرق — يتدربون في المزيف ثم يزرعون الكود في الحديد.", en: "The great trick: the simulator (Gazebo, Isaac or Webots) is a complete fake world and the nodes never feel the difference — train in the fake, then plant the code into metal." }
   - id: rb-ros-q4

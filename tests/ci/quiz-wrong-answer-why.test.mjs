@@ -48,7 +48,9 @@
  * tranche: py-libraries, py-lists, py-loops, py-modules, py-oop (green:
  * quiz-why-tranche6-green.txt). Seventh tranche: py-operators, py-sets,
  * py-tuples, py-types, py-variables — python debt closed (green:
- * quiz-why-tranche7-green.txt). Remaining concepts are tracked debt the
+ * quiz-why-tranche7-green.txt). Eighth tranche: rb-ai, rb-kinematics,
+ * rb-planning, rb-ros, rb-safety — BOTH corpora (green:
+ * quiz-why-tranche8-green.txt). Remaining concepts are tracked debt the
  * ratchet must absorb.
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -62,7 +64,7 @@ const COURSES = join(ROOT, "courses");
 const BANKS = join(ROOT, "src/content/quizzes/index.ts");
 
 /* ---------- C. the ratchet (grow only) ---------- */
-const RATCHET = ["nat", "rb-pid", "rb-actuators", "rb-frames", "rb-ik", "rb-fsm", "dhcp", "dns", "firewall", "http-https", "ip-address", "mac-address", "osi", "packets", "ports", "router-switch", "subnetting", "tcp-udp", "tls", "vpn", "py-conditions", "py-dicts", "py-exceptions", "py-files", "py-functions", "py-libraries", "py-lists", "py-loops", "py-modules", "py-oop", "py-operators", "py-sets", "py-tuples", "py-types", "py-variables"];
+const RATCHET = ["nat", "rb-pid", "rb-actuators", "rb-frames", "rb-ik", "rb-fsm", "dhcp", "dns", "firewall", "http-https", "ip-address", "mac-address", "osi", "packets", "ports", "router-switch", "subnetting", "tcp-udp", "tls", "vpn", "py-conditions", "py-dicts", "py-exceptions", "py-files", "py-functions", "py-libraries", "py-lists", "py-loops", "py-modules", "py-oop", "py-operators", "py-sets", "py-tuples", "py-types", "py-variables", "rb-ai", "rb-kinematics", "rb-planning", "rb-ros", "rb-safety"];
 
 const cap = (s) => s.length <= 240;
 const clean = (s) => typeof s === "string" && s.trim().length > 0 && s.trim() !== "»«";
@@ -165,8 +167,9 @@ const CORPUS = {
   "py-conditions": ["bank"], "py-dicts": ["bank"], "py-exceptions": ["bank"], "py-files": ["bank"], "py-functions": ["bank"],
   "py-libraries": ["bank"], "py-lists": ["bank"], "py-loops": ["bank"], "py-modules": ["bank"], "py-oop": ["bank"],
   "py-operators": ["bank"], "py-sets": ["bank"], "py-tuples": ["bank"], "py-types": ["bank"], "py-variables": ["bank"],
+  "rb-ai": ["yaml", "bank"], "rb-kinematics": ["yaml", "bank"], "rb-planning": ["yaml", "bank"], "rb-ros": ["yaml", "bank"], "rb-safety": ["yaml", "bank"],
 };
-strictEq("§C quiz-why ratchet (grow only — was 0 at birth, 6 at tranche 1, 11 at tranche 2, 16 at tranche 3, 20 at tranche 4, 25 at tranche 5, 30 at tranche 6; red records quiz-why-red.txt / quiz-why-tranche2-red.txt)", RATCHET.length, 35);
+strictEq("§C quiz-why ratchet (grow only — was 0 at birth, 6 at tranche 1, 11 at tranche 2, 16 at tranche 3, 20 at tranche 4, 25 at tranche 5, 30 at tranche 6, 35 at tranche 7; red records quiz-why-red.txt / quiz-why-tranche2-red.txt)", RATCHET.length, 40);
 for (const c of RATCHET) {
   ok(`§C ratcheted concept ${c}: listed in the corpus manifest with at least one corpus`, Array.isArray(CORPUS[c]) && CORPUS[c].length > 0);
   if (CORPUS[c].includes("yaml")) ok(`§C ratcheted concept ${c}: yaml corpus present`, existsSync(join(COURSES, "networking", "concepts", c, "quiz.yaml")) || existsSync(join(COURSES, "robotics", "concepts", c, "quiz.yaml")));

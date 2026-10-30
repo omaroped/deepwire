@@ -4,20 +4,20 @@ questions:
     kind: mcq
     prompt: { ar: "ما الروبوت التعاوني (Cobot)؟", en: "What is a collaborative robot (cobot)?" }
     options:
-      - { ar: "ذراع أسرع وأقوى من الإنسان تعمل خلف سياج زجاجي", en: "An arm faster and stronger than any human, working behind a glass fence" }
+      - { ar: "ذراع أسرع وأقوى من الإنسان تعمل خلف سياج زجاجي", en: "An arm faster and stronger than any human, working behind a glass fence", why: { ar: "هذه وصفة العزل القديمة، بينما الروبوت التعاوني وُلد لمهام يتقاسم فيها الإنسان والروبوت المكان نفسه، وتأمينه بحدود القوة المقننة لا بالسرعة ولا بالسياج.", en: "That is the old isolation recipe; the cobot was born for tasks where human and robot share the same place, kept safe by rated force limits rather than by speed or a fence." } }
       - { ar: "ذراع بحدود قوة مقننة في مفاصلها تتوقف لحظة لمسها أي شيء غير متوقع، تعمل بلا سياج إلى جانب العامل", en: "An arm with force limits rated into its joints that stops the instant it touches anything unexpected, working fenceless beside the operator" }
-      - { ar: "روبوت يُدار عن بُعد من غرفة تحكم", en: "A robot driven remotely from a control room" }
-      - { ar: "ذراع صناعية بسياج أرقى فحسب", en: "An industrial arm with a fancier fence" }
+      - { ar: "روبوت يُدار عن بُعد من غرفة تحكم", en: "A robot driven remotely from a control room", why: { ar: "التحكم عن بُعد يُبقي الإنسان خارج مكان الروبوت كليًا، والتعاوني عكس ذلك تمامًا: يعمل بجوار العامل في المكان نفسه.", en: "Remote control keeps the human out of the robot's place entirely; the cobot is defined by the opposite — working beside the operator in the same place." } }
+      - { ar: "ذراع صناعية بسياج أرقى فحسب", en: "An industrial arm with a fancier fence", why: { ar: "سياج أرقى يعني استمرار الفصل، أما فكرة الروبوت التعاوني فهي العمل بلا سياج معتمدةً على حدود القوة في المفاصل بدل الحواجز.", en: "A better fence still separates; the cobot's idea is going fenceless, trusting force limits in the joints instead of barriers." } }
     correctIndex: 1
     explanation: { ar: "المهام التي تحتاج إنسانًا وروبوتًا في المكان نفسه — التجميع الدقيق والتغذية اليدوية والمستشفيات — هي التي ولّدت الروبوت التعاوني بحدود قوته.", en: "Tasks needing a human and a robot in the same place — fine assembly, hand-feeding parts, hospitals — are what gave birth to the force-limited fenceless cobot." }
   - id: rb-safety-q2
     kind: mcq
     prompt: { ar: "بقول المعيارين ISO 10218 وTS 15066: سلامةُ ماذا تُشهد؟", en: "Per ISO 10218 and TS 15066: safety is certified as a property of what?" }
     options:
-      - { ar: "الآلة وحدها في الكتالوج", en: "The machine alone, in the catalog" }
+      - { ar: "الآلة وحدها في الكتالوج", en: "The machine alone, in the catalog", why: { ar: "الكتالوج يعرض الآلة على الورق، والمعايير تطلب قياس المخاطر في المكان، فما يُشهَد عليه هو التطبيق كله لا الآلة وحدها.", en: "The catalog shows the machine on paper, but the standards demand the risk be measured in the workplace — certification targets the whole application, not the bare machine." } }
       - { ar: "التطبيق كله في مكان عمله — لا يوجد «روبوت آمن» بمعزل عن استعماله", en: "The whole application in its workplace — there is no «safe robot» apart from its use" }
-      - { ar: "السياج لا الروبوت", en: "The fence, not the robot" }
-      - { ar: "قفازات المشغّل", en: "The operator's gloves" }
+      - { ar: "السياج لا الروبوت", en: "The fence, not the robot", why: { ar: "السياج حاجز واحد داخل التطبيق، والمُشهَد عليه وفق المعيارين هو التطبيق كله في مكان عمله مصمَّمًا بسلامة كوحدة واحدة.", en: "The fence is one barrier inside the application; what the standards certify is the whole application in its workplace, designed safe as a unit." } }
+      - { ar: "قفازات المشغّل", en: "The operator's gloves", why: { ar: "القفازات عدّة للمشغّل لا موضوع الشهادة، فالسلامة وفق المعيارين صفة للتطبيق كله في مكان عمله.", en: "Gloves are operator gear, not the certified subject; safety per these standards is a property of the whole application in its place of work." } }
     correctIndex: 1
     explanation: { ar: "السلامة صفة للتطبيق كله في مكان عمله لا للآلة وحدها — ونسخة 2025 من المعيار تؤكد ذلك: صمّموا التطبيق كله بسلامة وقيسوا المخاطر في المكان لا على الورق.", en: "Safety is a property of the whole application in its workplace, not of the machine alone — and the 2025 edition confirms it: design the application safe and measure the risk in the place, not on paper." }
   - id: rb-safety-q3
@@ -25,9 +25,9 @@ questions:
     prompt: { ar: "كيف يتصرف الروبوت في «مراقبة السرعة والمسافة»؟", en: "How does the robot behave under «speed-and-separation monitoring»?" }
     options:
       - { ar: "يبقى سريعًا في فراغه ثم يبطئ ويقف كلما اقتربتم — كزميل متأني لا كآلة عمياء", en: "It stays fast in its empty space, then slows and stops as you approach — like a considerate colleague, not a blind machine" }
-      - { ar: "يبقى سريعًا دائمًا مهما اقتربتم", en: "It stays fast no matter how close you come" }
-      - { ar: "يظل بطيئًا في كل مكان وزمان", en: "It stays slow everywhere and always" }
-      - { ar: "ينطفئ تمامًا لحظة رؤيته إنسانًا", en: "It switches off the moment it sees a human" }
+      - { ar: "يبقى سريعًا دائمًا مهما اقتربتم", en: "It stays fast no matter how close you come", why: { ar: "مراقبة السرعة والمسافة تربط السرعة بالمسافة، وثبات السرعة مهما اقتربتم يُبطل التباطؤ عند الاقتراب والوقوف عند الاقتراب الكامل.", en: "Speed-and-separation monitoring ties speed to distance; staying fast however close you come voids the slowing at approach and the stop at full closeness." } }
+      - { ar: "يظل بطيئًا في كل مكان وزمان", en: "It stays slow everywhere and always", why: { ar: "البطء الدائم يهدر السرعة المحفوظة للفراغ؛ فالقاعدة تتكيف مع المسافة: سريع حين تبعدون، تباطؤ عند الاقتراب.", en: "Constant slowness throws away the speed reserved for open space; the rule adapts to distance — fast when far, slowing on approach." } }
+      - { ar: "ينطفئ تمامًا لحظة رؤيته إنسانًا", en: "It switches off the moment it sees a human", why: { ar: "الانطفاء عند أول رؤية يتجاوز الاستجابة المتدرجة التي يحددها النمط: تباطؤ عند الاقتراب ووقف فقط عند الاقتراب الكامل.", en: "Switching off at first sight skips the graded response the mode defines: slowing at approach, stopping only at full closeness." } }
     correctIndex: 0
     explanation: { ar: "قواعد التعايش نوعان: حدود القوة والضغط في التصميم نفسه، ومراقبة السرعة والمسافة — سريع في الفراغ، يبطئ عند الاقتراب، ويقف عند الاقتراب الكامل.", en: "Coexistence's rules are two: force and pressure limits designed into the machine itself, and speed-and-separation monitoring — fast in open space, slowing as you approach, stopping at full closeness." }
   - id: rb-safety-q4

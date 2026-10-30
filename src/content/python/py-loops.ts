@@ -64,35 +64,35 @@ export const pyLoops: BilingualConcept = {
         id: "walk",
         title: "المسح حبةً حبة",
         narration:
-          "قائمة من ثلاث كلمات معلقة أمامكم: «تمر»، «قهوة»، «هيل». المتغير item يمسك الآن كلمة «تمر» — أول عنصر في المسار. مع كل دورة يترك كلمة ويمسك التالية، حتى ينفد آخر عنصر فتنتهي الحلقة.",
+          "الفكرة: حلقة ⁦for⁩ تمرّ على عناصر المجموعة واحدًا واحدًا، والمتغير ⁦item⁩ يمسك عنصرًا جديدًا في كل دورة. على المسرح السطر ⁦for item in basket:⁩ ويد ⁦item⁩ تمسك الحبات ⁦تمر⁩ ثم ⁦قهوة⁩ ثم ⁦هيل⁩، فتظهر كل كلمة في بطاقة «الحالي» وتُطبع في الطرفية عند وصول اليد إليها. مثال بالأرقام: في السلة 3 عناصر، فيدور الجسم 3 مرات ويطبع 3 أسطر، وبعد الحلقة تبقى ⁦item⁩ تساوي ⁦هيل⁩. خطأ شائع: يظن مبتدئٌ أنه يحتاج عدّادًا وفهرسًا ليمر على القائمة، والصحيح أن ⁦for item in basket⁩ تعطيه العنصر نفسه مباشرة. في الواقع: المرور على قائمة طلبات أو أسماء وطباعة كل واحد منها يُكتب بحلقة ⁦for⁩ من سطرين.",
         duration: 11,
       },
       {
         id: "range",
         title: "مصنع الأرقام",
         narration:
-          "range(5) يفتح صنبور الأرقام الآن: 0، 1، 2، 3، 4 — ثم يُغلق. خمسة أرقام لا ستة: حد التوقف مستثنى، والبدء من الصفر دائمًا. والعدّاد i يمسك الرقم الحالي في كل دورة.",
+          "الفكرة: ⁦range(5)⁩ مصنع أرقام يولّد من 0 حتى ما قبل 5، فالحد الأعلى مستثنى. على المسرح يقطر الصنبور ⁦0⁩ ثم ⁦1⁩ ثم ⁦2⁩ ثم ⁦3⁩ ثم ⁦4⁩ على السكة، ويتدحرج ⁦5⁩ إلى البوابة فيرتد ويختفي، مع عبارتي «الحد مستثنى» و«⁦range(5)⁩ يولّد من 0 إلى 4 فقط — خمسة أرقام». مثال بالأرقام: ⁦list(range(5))⁩ يعطي ⁦[0, 1, 2, 3, 4]⁩، أي 5 أرقام آخرها 4. خطأ شائع: يظن مبتدئٌ أن ⁦range(5)⁩ ينتهي بالرقم 5، والصحيح أنه يتوقف عند 4، ولذلك يطابق عدد عناصره الرقم 5 نفسه. في الواقع: ⁦for i in range(5):⁩ هي الطريقة المعتادة لتكرار عمل ما 5 مرات بالضبط.",
         duration: 10,
       },
       {
         id: "while",
         title: "ما دام الشرط صادقًا",
         narration:
-          "مصباح الشرط مضاء، فالجسم يعمل: الطباعة تظهر، والعدّاد يرتفع خطوة. المصباح يُفحص قبل كل دورة — وقد صار الشرط الآن كاذبًا فانطفأ، وتوقفت الحلقة من تلقاء نفسها. لو لم يتغير العدّاد لظل المصباح مضاءً إلى الأبد.",
+          "الفكرة: حلقة ⁦while⁩ تعيد جسمها ما دام شرطها صادقًا، والشرط يُفحص قبل كل دورة. على المسرح السطر ⁦while count > 0:⁩ ومصباح «يُفحص أولًا» ينبض، ثم تدور النقطة من المصباح إلى الجسم ⁦print(count) · count -= 1⁩ ثلاث دورات والعدّاد ينزل 3 ثم 2 ثم 1 ثم 0، وعند الصفر يصير المصباح أحمر مع عبارة «عند الصفر: خروج من الحلقة». مثال بالأرقام: تبدأ ⁦count⁩ من 3، فيطبع الجسم 3 ثم 2 ثم 1، أي 3 دورات، وتنتهي ⁦count⁩ عند 0. خطأ شائع: يظن مبتدئٌ أن الحلقة تتوقف وحدها، والصحيح أن نسيان ⁦count -= 1⁩ يُبقي الشرط صادقًا فتدور الحلقة بلا نهاية. في الواقع: ⁦while⁩ تناسب التكرار الذي لا تعرف عدد دوراته مسبقًا، مثل إعادة السؤال حتى يكتب المستخدم إجابة صحيحة.",
         duration: 12,
       },
       {
         id: "break-continue",
         title: "مسرّيا التحكم",
         narration:
-          "على المسار عائقان: لوحة continue تقفز فوق العنصر الحالي إلى التالي دون تنفيذ بقية الجسم، وحائط break يكسر الحلقة كلها فورًا. لاحظوا العنصر الموسوم بلوحة continue: لم يُطبع أبدًا، وما بعده واصل السير.",
+          "الفكرة: ⁦continue⁩ تقفز فوق بقية الدورة الحالية وتنتقل إلى التالية، و⁦break⁩ توقف الحلقة كلها فورًا. على المسرح عدّاء يجري على المحطات ⁦a⁩ و⁦b⁩ و⁦c⁩ و⁦d⁩ و⁦e⁩، فيقفز فوق ⁦c⁩ بقوس ⁦continue⁩ ويرتطم بجدار ⁦break⁩ عند ⁦d⁩، وتحته الحالات: ⁦a⁩ «أُبقي»، و⁦c⁩ «قُفز فوقه»، و⁦d⁩ ⁦break⁩، و⁦e⁩ «لم يُصل إليه أبدًا». مثال بالأرقام: من 5 محطات يُبقى 2 هما ⁦a⁩ و⁦b⁩، ويُقفز فوق 1، وتتوقف الحلقة عند الرابعة فلا تصل إلى الخامسة. خطأ شائع: يظن مبتدئٌ أن ⁦continue⁩ تُنهي الحلقة مثل ⁦break⁩، والصحيح أنها تتخطى عنصرًا واحدًا فقط وتكمل الدوران. في الواقع: البحث عن أول عنصر مطلوب يستخدم ⁦break⁩ لتوفير بقية المرور بعد العثور عليه.",
         duration: 12,
       },
       {
         id: "loop-else",
         title: "فرع الفشل الآمن",
         narration:
-          "الحلقة تمرّ على العناصر تبحث عن «مفتاح»؛ لم يوجد شيء بعد، و break لم يُطلق. اكتمل المسار، فالآن يتقدم فرز else ويطبع إعلان الفشل: لم يُوجد. لو انطلق break لقُفز فوق else كما يُقفز فوق كتلة شرط كاذب.",
+          "الفكرة: فرع ⁦else⁩ بعد الحلقة يعمل فقط إذا اكتملت الحلقة دون أن يُطلق ⁦break⁩. على المسرح السطر ⁦for item in box …⁩ ثم ⁦else: print(\"لا مفتاح\")⁩، والعدسة تفحص ⁦تمر⁩ و⁦قهوة⁩ و⁦هيل⁩ و⁦سكر⁩ وتُختم علامة خطأ على كل واحد، ثم تظهر عبارتا «لم يُطلق break» و«else يعمل». مثال بالأرقام: 4 عناصر فُحصت كلها و0 منها مفتاح، فلم يعمل ⁦break⁩ وطُبع ⁦لا مفتاح⁩ مرة واحدة. خطأ شائع: يظن مبتدئٌ أن ⁦else⁩ هنا تابعة لشرط داخل الجسم فتعمل مع كل عنصر لا يطابق، والصحيح أنها تابعة للحلقة نفسها وتعمل مرة واحدة بعد انتهائها بلا ⁦break⁩. في الواقع: هذا النمط يكتب رسالة «لم يُعثر عليه» دون متغير علم إضافي. سؤال سريع: لو كان في الصندوق عنصر يطابق فأُطلق ⁦break⁩، هل يُطبع ⁦لا مفتاح⁩؟ أ) نعم ب) لا ج) مرتين. الجواب: ب — ⁦break⁩ يقفز فوق فرع ⁦else⁩، فلا يعمل إلا إذا اكتملت الحلقة.",
         duration: 12,
       },
     ],
@@ -101,35 +101,35 @@ export const pyLoops: BilingualConcept = {
         id: "walk",
         title: "Walking bead by bead",
         narration:
-          "A list of three words hangs before you: \"dates\", \"coffee\", \"cardamom\". The variable item is holding \"dates\" right now — the first element on the path. Each turn it releases one word and grips the next, until the last element is spent and the loop ends.",
+          "The idea: A for loop passes over a collection's items one by one, and the variable item holds a new item on every pass. On stage the line for item in basket: runs, and the item hand grips the beads تمر, then قهوة, then هيل; each word shows in the \"current\" card and is printed to the console as the hand reaches it. Worked example: the basket holds 3 items, so the body runs 3 times and prints 3 lines, and after the loop item still equals هيل. Common mistake: Beginners think they need a counter and an index to walk a list — in truth for item in basket hands them the item itself directly. In real life: walking a list of orders or names and printing each one is a two-line for loop.",
         duration: 11,
       },
       {
         id: "range",
         title: "The number factory",
         narration:
-          "range(5) opens its number faucet now: 0, 1, 2, 3, 4 — then shuts. Five numbers, not six: the stop bound is excluded and counting starts at zero. The counter i holds the current number on every turn.",
+          "The idea: range(5) is a number factory that yields from 0 up to just before 5 — the upper bound is excluded. On stage the tap drips 0, then 1, 2, 3 and 4 onto the rail, and the 5 rolls to the gate, bounces back and fades, with the notes \"the bound is excluded\" and \"range(5) yields 0 through 4 only — five numbers\". Worked example: list(range(5)) gives [0, 1, 2, 3, 4] — 5 numbers, the last of which is 4. Common mistake: Beginners think range(5) ends with the number 5 — in truth it stops at 4, which is why its count of items matches 5 itself. In real life: for i in range(5): is the usual way to repeat a task exactly 5 times.",
         duration: 10,
       },
       {
         id: "while",
         title: "As long as the condition holds",
         narration:
-          "The condition lamp is lit, so the body works: output appears, the counter climbs a step. The lamp is checked before every round — and now, with the condition turned false, it has gone dark and the loop stopped on its own. Had the counter never changed, the lamp would have burned forever.",
+          "The idea: A while loop repeats its body as long as its condition holds, and the condition is checked before every pass. On stage the line while count > 0: runs and the \"checked first\" lamp pulses, then the dot runs from the lamp to the body print(count) · count -= 1 for three laps as the counter ticks 3, 2, 1, 0; at zero the lamp turns red with the words \"at zero: exit the loop\". Worked example: count starts at 3, so the body prints 3, then 2, then 1 — 3 passes — and count ends at 0. Common mistake: Beginners think the loop stops on its own — in truth forgetting count -= 1 keeps the condition true and the loop runs forever. In real life: while suits repetition whose number of passes you do not know in advance, such as asking again until the user types a valid answer.",
         duration: 12,
       },
       {
         id: "break-continue",
         title: "The two control levers",
         narration:
-          "Two obstacles sit on the track: a continue sign that leaps over the current item to the next without running the rest of the body, and a break wall that smashes the whole loop at once. Watch the item tagged with the continue sign: it never got printed, while everything after it carried on.",
+          "The idea: continue skips the rest of the current pass and moves to the next, and break stops the whole loop at once. On stage a runner runs the stops a, b, c, d and e, leaps over c on the continue arc and slams into the break wall at d, with the statuses beneath: a \"kept\", c \"skipped\", d break, and e \"never reached\". Worked example: of 5 stops 2 are kept, a and b, 1 is skipped, and the loop stops at the fourth, so it never reaches the fifth. Common mistake: Beginners think continue ends the loop like break — in truth it skips one item only and keeps looping. In real life: searching for the first matching item uses break to save the rest of the walk once it is found.",
         duration: 12,
       },
       {
         id: "loop-else",
         title: "The safe-failure branch",
         narration:
-          "The loop is walking the items hunting for a \"key\"; none has been found, so break never fired. The walk is complete, and now the else branch steps forward and prints the failure notice: not found. Had break fired, else would have been leapt over exactly like a false condition's block.",
+          "The idea: An else branch after a loop runs only if the loop finished without a break firing. On stage the line for item in box … then else: print(\"لا مفتاح\") runs; the magnifier checks تمر, قهوة, هيل and سكر and stamps a cross on each, then the notes \"no break fired\" and \"else runs\" appear. Worked example: 4 items all checked and 0 of them a key, so break never ran and لا مفتاح printed 1 time. Common mistake: Beginners think this else belongs to a condition inside the body and runs for every item that does not match — in truth it belongs to the loop itself and runs once, after the loop ends without break. In real life: this pattern writes a \"not found\" message without an extra flag variable. Quick check: if the box held a matching item so break fired, would لا مفتاح print? a) yes b) no c) twice. Answer: b — break jumps over the else branch, which runs only when the loop completes.",
         duration: 12,
       },
     ],

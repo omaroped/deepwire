@@ -23,6 +23,14 @@ import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import {
   MPortsStage, MStepWhy, MStepScale, MStepWellKnown, MStepSocket, MStepDispatch, PROGRAMS,
 } from "./ports-scene-mobile";
+/* D18-rtl (w0): the Arabic variant — the literal 960-x mirror of the
+   EN phone composition (the learner's device on the RTL start side).
+   s2 (binary island) and s5 (direction-neutral dispatch) are shared. */
+import {
+  MStepWhy as MStepWhyAr,
+  MStepWellKnown as MStepWellKnownAr,
+  MStepSocket as MStepSocketAr,
+} from "./ports-scene-mobile-steps-ar";
 
 const GREEN = "var(--net-green)";
 const CYAN = "var(--net-cyan)";
@@ -34,9 +42,9 @@ type ProgKey = (typeof PROGRAMS)[number]["key"];
 export function PortsScene({ step, stepT = 0, labels }: GuidedSceneProps<PortsLabels>) {
   const L = labels;
   /* D18-rtl (w0): the labels tree carries the lang key (the guided
-     boundary already narrowed PORTS_SCENE_LABELS[lang]) — the phone
-     composition mirrors its horizontal layout for AR. */
-  const lang: "ar" | "en" = L.lang;
+     boundary already narrowed PORTS_SCENE_LABELS[lang]) — AR renders the
+     mirrored steps (ports-scene-mobile-steps-ar); s2/s5 are shared. */
+  const isAr: boolean = L.lang === "ar";
   const [sel, setSel] = useState(0);
   /* ORDERS 12:05 + L13: at phone widths the 960×540 stage shrank to
      ~340 px with 7 px labels — the authored stacked phone composition
@@ -46,10 +54,10 @@ export function PortsScene({ step, stepT = 0, labels }: GuidedSceneProps<PortsLa
   if (narrow) {
     return (
       <MPortsStage labels={L}>
-        {step === 0 ? <MStepWhy labels={L} lang={lang} /> : null}
+        {step === 0 ? (isAr ? <MStepWhyAr labels={L} /> : <MStepWhy labels={L} />) : null}
         {step === 1 ? <MStepScale labels={L} stepT={stepT} /> : null}
-        {step === 2 ? <MStepWellKnown labels={L} lang={lang} /> : null}
-        {step === 3 ? <MStepSocket labels={L} lang={lang} /> : null}
+        {step === 2 ? (isAr ? <MStepWellKnownAr labels={L} /> : <MStepWellKnown labels={L} />) : null}
+        {step === 3 ? (isAr ? <MStepSocketAr labels={L} /> : <MStepSocket labels={L} />) : null}
         {step === 4 ? <MStepDispatch labels={L} sel={sel} onSelect={setSel} /> : null}
       </MPortsStage>
     );

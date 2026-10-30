@@ -32,6 +32,11 @@ const STEPS = readFileSync(
   new URL("../../src/components/animations/networking/dhcp-scene-mobile-steps.tsx", import.meta.url),
   "utf8",
 );
+/* D18-rtl (w0): the Arabic variant file — the literal 960-x mirror. */
+const STEPS_AR = readFileSync(
+  new URL("../../src/components/animations/networking/dhcp-scene-mobile-steps-ar.tsx", import.meta.url),
+  "utf8",
+);
 const SCENE = readFileSync(
   new URL("../../src/components/animations/networking/dhcp-scene.tsx", import.meta.url),
   "utf8",
@@ -46,7 +51,10 @@ ok("the scene switches to the phone composition below 640 px", SCENE.includes("u
 ok("the scene renders MDhcpStage when narrow", SCENE.includes("<MDhcpStage"));
 ok("the barrel carries the DWG tag", BARREL.includes("DWG NET-07 · DHCP"));
 strictEq("five mobile steps exist", (STEPS.match(/export function MStep/g) || []).length, 5);
-ok("stepT reaches the mobile lease bar", SCENE.includes("<MStepLease stepT={stepT}"));
+/* D18-rtl: the lease step receives stepT in BOTH compositions (the S
+   table wires the EN and AR Lease variants; the call passes stepT). */
+ok("stepT reaches the mobile lease bar",
+  SCENE.includes("stepT={stepT}") && SCENE.includes("Lease: MStepLeaseAr") && SCENE.includes("Lease: MStepLease"));
 
 /* ---------- Law 2: the in-SVG text floor (≥ 38 u) ---------- */
 const sizes = [...STEPS.matchAll(/(?:size|fontSize)=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
@@ -72,7 +80,10 @@ ok("the offered address is 192.168.1.50", SCENE.includes("192.168.1.50") && STEP
 
 /* ---------- Law 6: the REQUEST → ACK causality ---------- */
 ok("one shared timeline (t0/t1/t2) drives both arrows", STEPS.includes("const t0 = 250;") && STEPS.includes("const t1 = 330;") && STEPS.includes("const t2 = 410;"));
-ok("the ACK departs exactly at the REQUEST arrival (t1)", STEPS.includes("x1={830} y1={t1} x2={130} y2={t2}"));
+/* D18-rtl: the ACK's departure truth holds in BOTH compositions — the EN
+   authored line and the AR 960-x mirror (830↔130 swap, same t1/t2). */
+ok("the ACK departs exactly at the REQUEST arrival (t1)",
+  STEPS.includes("x1={830} y1={t1} x2={130} y2={t2}") && STEPS_AR.includes("x1={130} y1={t1} x2={830} y2={t2}"));
 ok("both chips ride the arrows", STEPS.includes("{L.requestChip}") && STEPS.includes("{L.ackChip}"));
 
 /* ---------- Law 7: the lease bar is a pure fn of stepT ---------- */
@@ -97,13 +108,17 @@ ok("the barrel re-exports every step the scene wires", ["MStepGuest", "MStepDisc
     const s = m ? unesc(m[1]) : "";
     ok(`AR label ${key} LRI…PDI isolates its Latin/address token`, s.includes("\u2066") && s.includes("\u2069"));
   }
-  /* s1: identity card leader line (x1=680..x2=755) clears both the row label (x=492) and L.empty ("empty" / "فارغ" ending at x=888) */
-  ok("s1: identity card leader line clears L.empty (x2=755 < 888 - 115)", STEPS.includes("x1={680}") && STEPS.includes("x2={755}") && 755 < 888 - 115);
+  /* s1: identity card leader line (x1=680..x2=755 authored; the AR mirror
+     carries 280..205) clears both the row label (x=492) and L.empty
+     ("empty" / "فارغ" ending at x=888) — the clearance is mirror-invariant */
+  ok("s1: identity card leader line clears L.empty (x2=755 < 888 - 115)",
+    STEPS.includes("x1={680}") && STEPS.includes("x2={755}") && STEPS_AR.includes("x1={280}") && STEPS_AR.includes("x2={205}") && 755 < 888 - 115);
   /* s4: Check icon circle (196, 507, r≈24.7) must clear the leaseOfficial label in AR & EN */
   const ICON_R = 11 * (38 / 18) + 1.5;
   ok("s4: the green Check clears the leaseOfficial label (196 + ICON_R < 490 - 230)", 196 + ICON_R < 490 - 230);
-  /* s5: the renewAsk chip (y=442, h=54 → bottom 469) clears the renewal wire (y=482) */
-  ok("s5: the renewAsk chip clears the renewal wire (442 + 27 < 482 - 10)", STEPS.includes('Wire d="M 186 482 L 774 482"') && STEPS.includes("y={442}") && 442 + 27 < 482 - 10);
+  /* s5: the renewAsk chip (y=442, h=54 → bottom 469) clears the renewal wire (y=482); EN wire 186→774, AR mirror 774→186 */
+  ok("s5: the renewAsk chip clears the renewal wire (442 + 27 < 482 - 10)",
+    STEPS.includes('Wire d="M 186 482 L 774 482"') && STEPS_AR.includes("M 774 482 L 186 482") && STEPS.includes("y={442}") && 442 + 27 < 482 - 10);
   /* un-hide: dhcp is phoneHidden: false in meta.yaml and the generated manifest */
   const META = readFileSync(new URL("../../courses/networking/concepts/dhcp/meta.yaml", import.meta.url), "utf8");
   const MANIFEST = readFileSync(new URL("../../src/generated/manifest.ts", import.meta.url), "utf8");

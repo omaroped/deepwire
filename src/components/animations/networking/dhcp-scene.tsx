@@ -21,6 +21,16 @@ import type { GuidedSceneProps } from "../registry";
 import type { DhcpLabels } from "./dhcp-labels";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { MDhcpStage, MStepGuest, MStepDiscover, MStepOffer, MStepRequest, MStepLease } from "./dhcp-scene-mobile";
+/* D18-rtl (w0): the Arabic variant — the literal 960-x mirror of the
+   EN phone composition (client on the RTL start side). Picked per lang
+   below; both files carry the same step names and label contract. */
+import {
+  MStepGuest as MStepGuestAr,
+  MStepDiscover as MStepDiscoverAr,
+  MStepOffer as MStepOfferAr,
+  MStepRequest as MStepRequestAr,
+  MStepLease as MStepLeaseAr,
+} from "./dhcp-scene-mobile-steps-ar";
 
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
@@ -33,21 +43,22 @@ const ACC = "var(--mod-networking)";
 export function DhcpScene({ step, stepT = 0, labels }: GuidedSceneProps<DhcpLabels>) {
   const L = labels;
   /* D18-rtl (w0): the labels tree carries the lang key (the guided
-     boundary already narrowed DHCP_SCENE_LABELS[lang]) — the phone
-     composition mirrors its horizontal layout for AR. */
-  const lang: "ar" | "en" = L.lang;
+     boundary already narrowed DHCP_SCENE_LABELS[lang]) — AR renders the
+     mirrored phone composition (dhcp-scene-mobile-steps-ar). */
+  const isAr: boolean = L.lang === "ar";
   /* L13 phone composition below 640 px — same steps, same truths. */
   const narrow = useNarrowViewport(640);
   if (narrow) {
+    const S = isAr
+      ? { Guest: MStepGuestAr, Discover: MStepDiscoverAr, Offer: MStepOfferAr, Request: MStepRequestAr, Lease: MStepLeaseAr }
+      : { Guest: MStepGuest, Discover: MStepDiscover, Offer: MStepOffer, Request: MStepRequest, Lease: MStepLease };
     return (
       <MDhcpStage labels={L}>
-        {/* D18-rtl: lang threads into the phone composition — AR mirrors
-            the horizontal layout (client on the RTL start side). */}
-        {step === 0 ? <MStepGuest labels={L} lang={lang} /> : null}
-        {step === 1 ? <MStepDiscover labels={L} lang={lang} /> : null}
-        {step === 2 ? <MStepOffer labels={L} lang={lang} /> : null}
-        {step === 3 ? <MStepRequest labels={L} lang={lang} /> : null}
-        {step === 4 ? <MStepLease stepT={stepT} labels={L} lang={lang} /> : null}
+        {step === 0 ? <S.Guest labels={L} /> : null}
+        {step === 1 ? <S.Discover labels={L} /> : null}
+        {step === 2 ? <S.Offer labels={L} /> : null}
+        {step === 3 ? <S.Request labels={L} /> : null}
+        {step === 4 ? <S.Lease stepT={stepT} labels={L} /> : null}
       </MDhcpStage>
     );
   }

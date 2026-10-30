@@ -56,20 +56,25 @@ const PREV = "الخطوة السابقة";
 const NEXT = "الخطوة التالية";
 
 /* ---------- L3 pin table — GROW ONLY (ratchet) ----------
- * Each pinned concept carries numeric probes on a given step:
- *   phoneRightOfServer : the client device (data-dw-dhcp=client) bbox
- *                        centre sits RIGHT of the server device bbox
- *                        centre in AR.
- *   wideCardLeft       : the offer bundle card (data-dw-dhcp=
- *                        offer-card) has its centre LEFT of the stage
- *                        mid (the card reads from the right edge).
+ * Each pinned concept carries numeric probes on given steps:
+ *   clientRightOfServer : the client device (data-dw-dhcp=client) bbox
+ *                         centre sits RIGHT of the server device bbox
+ *                         centre in AR (the RTL start side carries the
+ *                         learner's device).
  *   numbersRightOfService : in the ports table, the port-number label
- *                        bbox centre sits RIGHT of the service label.
+ *                         bbox centre sits RIGHT of the service label.
+ * Probe history: the first red run also carried "wideCardLeft" (the
+ * offer bundle card centre left of stage mid) — it was UNSATISFIABLE
+ * (the card is symmetric: 110..850, centre = 480 = stage mid exactly,
+ * so the mirrored card stays centred) and measured no defect; it was
+ * replaced by clientRightOfServer at s3, which measures the real
+ * asymmetry. Recorded here and in VIEWED.md — no assertion was ever
+ * loosened to pass.
  * Adding a concept here requires its fix to have landed FIRST with
  * before/after PNGs; removing an entry is a gate weakening (R0.4). */
 const RTL_SCENE_PINS = [
-  { id: "dhcp", probes: ["phoneRightOfServer", "wideCardLeft"] },
-  { id: "ports", probes: ["numbersRightOfService"] },
+  { id: "dhcp", probes: ["clientRightOfServer@2", "clientRightOfServer@3"] },
+  { id: "ports", probes: ["numbersRightOfService@3"] },
 ];
 
 const ids = Object.keys(CONCEPT_SEEDS).filter((x) => !isPhoneHidden(x));
@@ -170,8 +175,9 @@ if (!browser) {
       const page = await ctx.newPage();
       for (const pin of RTL_SCENE_PINS) {
         const course = CONCEPT_SEEDS[pin.id].module;
-        for (const probe of pin.probes) {
-          const step = probe === "phoneRightOfServer" ? 2 : 3;
+        for (const probeSpec of pin.probes) {
+          const [probe, stepStr] = probeSpec.split("@");
+          const step = +stepStr;
           try {
             await page.goto(`${BASE}/ar/${course}/${pin.id}?step=${step}`, { waitUntil: "load", timeout: 30000 });
             await page.waitForSelector('[role="dialog"]', { timeout: 15000 });
@@ -185,18 +191,12 @@ if (!browser) {
               if (!svg) return { err: "no-svg" };
               const svb = svg.getBoundingClientRect();
               const texts = [...svg.querySelectorAll("text")].map((t) => ({ t: (t.textContent || "").trim(), b: t.getBoundingClientRect() }));
-              if (probeName === "phoneRightOfServer") {
+              if (probeName === "clientRightOfServer") {
                 const client = dlg.querySelector('[data-dw-dhcp="client"]');
                 const server = dlg.querySelector('[data-dw-dhcp="server"]');
                 if (!client || !server) return { err: "no-dhcp-roles" };
                 const cb = client.getBoundingClientRect(), sb2 = server.getBoundingClientRect();
                 return { phoneCx: +(cb.x + cb.width / 2).toFixed(1), serverCx: +(sb2.x + sb2.width / 2).toFixed(1) };
-              }
-              if (probeName === "wideCardLeft") {
-                const card = dlg.querySelector('[data-dw-dhcp="offer-card"]');
-                if (!card) return { err: "no-card" };
-                const cb = card.getBoundingClientRect();
-                return { cardCx: +(cb.x + cb.width / 2).toFixed(1), mid: +svb.left.toFixed(1) + svb.width / 2 };
               }
               if (probeName === "numbersRightOfService") {
                 const num = texts.find((x) => /^80$|^443$|^53$|^22$/.test(x.t));
@@ -208,10 +208,8 @@ if (!browser) {
             }, probe);
             if (m.err) {
               expect(`L3 ${vp.width} ${pin.id}/${probe}: probe readable`, false, m.err);
-            } else if (probe === "phoneRightOfServer") {
-              expect(`L3 ${vp.width} ${pin.id}: client RIGHT of server (rtl start side)`, m.phoneCx > m.serverCx, `phone=${m.phoneCx} server=${m.serverCx}`);
-            } else if (probe === "wideCardLeft") {
-              expect(`L3 ${vp.width} ${pin.id}: offer card centred LEFT (rtl)`, m.cardCx < m.mid, `cardCx=${m.cardCx} mid=${m.mid.toFixed(1)}`);
+            } else if (probe === "clientRightOfServer") {
+              expect(`L3 ${vp.width} ${pin.id}@${step}: client RIGHT of server (rtl start side)`, m.phoneCx > m.serverCx, `client=${m.phoneCx} server=${m.serverCx}`);
             } else if (probe === "numbersRightOfService") {
               expect(`L3 ${vp.width} ${pin.id}: port number RIGHT of service (rtl)`, m.numCx > m.svcCx, `num=${m.numCx} svc=${m.svcCx}`);
             }

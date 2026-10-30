@@ -22,6 +22,20 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["/26", "/22", "/25", "/28"],
         en: ["/26", "/22", "/25", "/28"],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "الاستعارة تُطيل البادئة ولا تقصّرها؛ /22 أقصر حتى من /24 الأصلية.",
+        "هذه نتيجة استعارة بت واحد فقط؛ بتان يحوّلان /24 إلى /26.",
+        "بادئة أبعد من /26 تعني استعارة أكثر من البتين المطلوبين.",
+        ],
+        en: [
+        "",
+        "Borrowing lengthens the prefix, never shortens it — /22 is even shorter than /24.",
+        "That results from borrowing a single bit; two bits turn /24 into /26.",
+        "A prefix beyond /26 means borrowing more than the required two bits.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "كل بت مستعار يطيل البادئة واحدًا؛ بتان يحوّلان /24 إلى /26، وكل بت إضافي يضاعف عدد الشبكات ويصغّر حجمها إلى النصف.",
@@ -40,6 +54,20 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["62", "64", "32", "126"],
         en: ["62", "64", "32", "126"],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "64 هو إجمالي العناوين قبل الحجز؛ بعد حجز عنوان الشبكة وعنوان البث يتبقى 62.",
+        "أقل من مدى /26 البالغ 64 عنوانًا؛ الحجز يقتصر على عنوان الشبكة والبث فقط.",
+        "يفوق هذا العدد إجمالي عناوين /26 وهو 64؛ ولا يمكن لعدد الصالح للأجهزة أن يتجاوز الكلي.",
+        ],
+        en: [
+        "",
+        "64 is the total before reservations; after reserving the network and broadcast addresses, 62 remain.",
+        "That falls short of the 64 addresses a /26 spans; only the network and broadcast addresses are reserved.",
+        "126 exceeds the entire /26 span of 64 addresses — the usable count can't top the total.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "/26 تعني 64 عنوانًا؛ يُحجز أولها لعنوان الشبكة وآخرها للبث، فيتبقى 62 عنوانًا صالحًا للأجهزة.",
@@ -57,6 +85,20 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
       options: {
         ar: ["192.168.1.255", "192.168.1.192", "192.168.1.191", "192.168.1.128"],
         en: ["192.168.1.255", "192.168.1.192", "192.168.1.191", "192.168.1.128"],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "هذه بداية الشبكة الرابعة نفسها؛ عنوان البث آخر عنوان فيها لا أولها.",
+        "يقع قبل بداية الشبكة الرابعة 192.168.1.192 مباشرة، فهو خارج نطاقها.",
+        "خارج نطاق الشبكة الرابعة الذي يبدأ من 192.168.1.192 ويمتد عبر 64 عنوانًا.",
+        ],
+        en: [
+        "",
+        "That's where the fourth subnet starts; its broadcast is the last address, not the first.",
+        "It sits just before the fourth subnet's start at 192.168.1.192, so it lies outside its span.",
+        "Outside the fourth subnet's range, which starts at 192.168.1.192 and spans 64 addresses.",
+        ],
       },
       correctIndex: 0,
       explanation: {
@@ -524,6 +566,20 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "Fame, scaling, and redundancy",
         ],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "مزايا أداء لا وعود هي السرعة والضغط والتخزين المؤقت؛ ما يحققه TLS إخفاء المحتوى عن العيون ومنع تعديله وإثبات هوية الطرف الآخر.",
+        "التوجيه والتبديل والترجمة أعمال نقل وتحويل للبيانات، لا تخفي شيئًا عن العيون ولا تثبت هوية أحد عبر الشهادة.",
+        "لا صلة للشهرة والتوسع والتكرار بمنع التعديل في الطريق ولا بالشهادة التي تثبت هوية الطرف الآخر.",
+        ],
+        en: [
+        "",
+        "Speed, compression, and caching are performance perks, not promises; what TLS delivers is hiding content from eyes, preventing tampering, and proving identity.",
+        "None of routing, switching, or translation hides content from eyes or proves identity via the certificate — they only move and convert data.",
+        "Fame, scaling, and redundancy have no link to preventing tampering in transit or to the certificate proving the other side's identity.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "يخفي TLS المحتوى عن العيون (سرية)، ويمنع تعديله في الطريق (سلامة)، ويثبت هوية الطرف الآخر عبر الشهادة (موثوقية).",
@@ -552,6 +608,20 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "The number of headers in the reply",
         ],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "المقلّد قد يكون سريعًا أيضًا: سرعة الاستجابة أداء فقط، أما إثبات الهوية فبشهادة موقَّعة تربط النطاق بمفتاحه العام.",
+        "لا أهمية لطول اسم النطاق بذاته؛ الثقة تأتي من سلسلة تنتهي عند جهة جذر مثبتة مسبقًا في المتصفح.",
+        "عدد الترويسات وصف لشكل الرد، بلا توقيع يثبت الهوية وبلا ربط لاسم النطاق بمفتاحه العام.",
+        ],
+        en: [
+        "",
+        "An impostor can be just as fast: response speed is performance only, while identity is proven by a signed certificate binding the domain to its public key.",
+        "A domain name's length proves nothing by itself; trust comes from a chain ending at a root preinstalled in the browser.",
+        "The number of headers describes the reply's shape: no signature proving identity, no binding of the domain name to its public key.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "الشهادة وثيقة موقَّعة تربط اسم النطاق بمفتاحه العام، وسلسلة الثقة تنتهي عند جهة جذر مثبتة مسبقًا في المتصفح — هكذا تثبت الهوية.",
@@ -569,6 +639,20 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
       options: {
         ar: ["جولة واحدة", "جولتان", "ثلاث جولات", "خمس جولات"],
         en: ["One round trip", "Two round trips", "Three round trips", "Five round trips"],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "جولتان هي كلفة TLS 1.2 التي اختصرتها TLS 1.3 إلى جولة واحدة.",
+        "لا شيء في TLS 1.3 يكلّف ثلاث جولات؛ المصافحة القياسية جولة واحدة، و0-RTT استئناف للزوار العائدين لا مصافحة قياسية.",
+        "حتى TLS 1.2 لم تكن سوى جولتين قبل الاختصار، فخمس جولات رقم بلا سند في المصافحة.",
+        ],
+        en: [
+        "",
+        "Two round trips are TLS 1.2's cost, which TLS 1.3 cut down to one.",
+        "Nothing in TLS 1.3 costs three round trips: the standard handshake is one, and 0-RTT is resumption for returning visitors, not the standard handshake.",
+        "Even TLS 1.2 was only two before the cut, so five round trips is a number with no basis in the handshake.",
+        ],
       },
       correctIndex: 0,
       explanation: {
@@ -848,6 +932,20 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "Deleting the original packet's headers",
         ],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "التغليف يضيف غلافًا جديدًا حول حزمتكم بعنوانها الداخلي ولا يقلّص حجمها؛ فهي تُفك كما هي عند البوابة.",
+        "حزمتكم بعنوانها الداخلي تسافر كاملة داخل غلاف واحد وجهته البوابة، فلا تقسيم في التغليف.",
+        "لا يُحذف شيء من الحزمة؛ الغلاف الخارجي يُلفّ حولها كما هي لكي تُفك عند البوابة وتكمل طريقها الداخلي.",
+        ],
+        en: [
+        "",
+        "Encapsulation adds a new wrapper around your packet with its internal address; it doesn't shrink it — the packet is unwrapped intact at the gateway.",
+        "Your packet with its internal address travels whole inside one wrapper bound for the gateway — no splitting in encapsulation.",
+        "Nothing is deleted from the packet; the outer wrapper is wrapped around it as it is, to be unwrapped at the gateway and continue its inward path.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "التغليف جوهر النفق: حزمتكم بعنوانها الداخلي تسافر داخل غلاف جديد وجهته البوابة، فتُفك هناك وتواصل طريقها الداخلي.",
@@ -876,6 +974,20 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "Two sites can only be linked by cable",
         ],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "الوصول البعيد يخدم موظفًا متنقلًا واحدًا، أما ربط شبكتين كاملتين عبر بوابتيهما فهو دور النفق بين المواقع.",
+        "الفرعان يعملان كشبكة واحدة عبر نفق يصل بوابتيهما؛ فالربط بين الشبكتين الكاملتين لا يتم بإرسال رسالة لكل الأجهزة.",
+        "النفق بين المواقع يصل شبكتين كاملتين عبر بوابتيهما فيعمل الفرع والمقر كشبكة واحدة، دون كابل.",
+        ],
+        en: [
+        "",
+        "Remote access serves one traveling employee; joining two whole networks through their gateways is the site-to-site tunnel's job.",
+        "The branches act as one network through a tunnel joining their two gateways — linking two whole networks is not done by messaging every device.",
+        "A site-to-site tunnel joins the two whole networks through their gateways so the branch and headquarters act as one — no cable involved.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "النفق بين المواقع يصل شبكتين كاملتين عبر بوابتيهما فيعمل الفرعان كشبكة واحدة؛ أما الوصول البعيد فيخدم موظفًا متنقلًا واحدًا.",
@@ -902,6 +1014,20 @@ export const NETWORKING_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "No one at all can see your destination, not even the provider",
           "A VPN encrypts your whole device against viruses",
           "A VPN always increases connection speed",
+        ],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "لا، يرى طرف النفق الآخر — المزود — وجهاتكم الحقيقية؛ فالثقة انتقلت إليه ولم تختفِ.",
+        "التشفير هنا يخفي حركتكم عن مزودكم ونقطة الواي فاي، ولا يمتد إلى حماية جهازكم كله من الفيروسات.",
+        "ليس دور النفق زيادة السرعة؛ مهمته أن يخفي حركتكم عن مزودكم ونقطة الواي فاي.",
+        ],
+        en: [
+        "",
+        "No — the tunnel's other end, the provider, sees your real destinations; trust moved to it and didn't vanish.",
+        "Encryption here hides your traffic from your ISP and the hotspot; it doesn't extend to protecting your whole device from viruses.",
+        "Increasing speed is not the tunnel's role; its job is to hide your traffic from your ISP and the hotspot.",
         ],
       },
       correctIndex: 0,

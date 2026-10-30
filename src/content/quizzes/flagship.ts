@@ -289,6 +289,20 @@ export const tcpUdpQuiz: QuizQuestion[] = [
       ar: ["لأن الحزمة المتأخرة لا قيمة لها في البث المباشر", "لأنه لا يعرف العنوان", "لأن الشبكة تمنعه", "لأنها تُعاد تلقائيًا بالبروتوكولات الأخرى"],
       en: ["Because a late packet has no value in live streaming", "Because it doesn't know the address", "Because the network forbids it", "Because other protocols retransmit automatically"],
     },
+    wrongWhy: {
+      ar: [
+      "",
+      "المشكلة في التوقيت لا في العنوان؛ الحزمة المُعاد إرسالها تصل بعد فوات لحظة سماعها فلا فائدة منها.",
+      "الشبكة لا تحظر إعادة الإرسال؛ المانع فلسفي: الآنية أهم من الكمال، وحزمة صوت قديمة تصل متأخرة بلا قيمة.",
+      "لا تقاسم أدوار مع بروتوكولات أخرى؛ UDP نفسه يتخلى عن إعادة الإرسال لأن حزمة صوت قديمة تصل بعد فوات أوان سماعها فلا معنى لها.",
+      ],
+      en: [
+      "",
+      "The issue is timing, not addressing — a retransmitted packet arrives after its listening moment, so it has no value.",
+      "The network doesn't ban retransmission; the blocker is philosophical — liveness over completeness, and a stale voice packet arriving late has no value.",
+      "It's not a division of labor with other protocols — UDP itself forgoes retransmission because a stale voice packet arriving after its listening moment is pointless.",
+      ],
+    },
     correctIndex: 0,
     explanation: {
       ar: "فلسفة UDP أن الآنية أهم من الكمال: إعادة إرسال حزمة صوت قديمة سيجعلها تصل بعد فوات أوان سماعها، فلا فائدة منها.",
@@ -333,6 +347,20 @@ export const tcpUdpQuiz: QuizQuestion[] = [
     options: {
       ar: ["يعيد إرسال الحزمة غير المُؤكَّدة", "يغلق الاتصال فورًا", "يرسل حزمًا جديدة بدلها", "يحوِّل الاتصال إلى UDP"],
       en: ["Retransmits the unacknowledged packet", "Closes the connection immediately", "Sends new packets instead", "Switches the connection to UDP"],
+    },
+    wrongWhy: {
+      ar: [
+      "",
+      "انتهاء المهلة ليس نهاية للاتصال؛ هو صمت مقصود غايته إعادة الإرسال بعد التأكد من الضياع.",
+      "الحزم الجديدة لا تعالج الحزمة غير المُؤكَّدة؛ الصمت المقصود يسبق إعادة إرسال هذه الحزمة تحديدًا، لا إرسال بدائل عنها.",
+      "المهلة انتظار محسوب يسبق إعادة الإرسال ضمن TCP نفسه، وليست إشارة إلى التحول إلى UDP.",
+      ],
+      en: [
+      "",
+      "The timeout isn't the end of the connection — it's deliberate silence whose purpose is retransmission once loss is confirmed.",
+      "New packets don't fix the unacknowledged one — the deliberate silence precedes that packet's own retransmission, not the sending of substitutes.",
+      "The timeout is calculated waiting before retransmission within TCP itself, not a signal to switch to UDP.",
+      ],
     },
     correctIndex: 0,
     explanation: {

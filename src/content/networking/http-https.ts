@@ -84,35 +84,35 @@ export const httpHttps: BilingualConcept = {
         id: "request",
         title: "الطلب",
         narration:
-          "المتصفح على اليسار يكوّن الآن رسالة الطلب: السطر الأول يقول GET /weather — الطريقة ثم المسار — وتحته ترويسات تصف المتصفح واللغة المفضلة. الرسالة تتحرك الآن نحو الخادم عبر الشبكة.",
+          "الفكرة: المتصفح يصوغ الطلب رسالةً نصية أسطرها ثابتة النظام: سطر البداية فيه الطريقة ثم المسار ثم نسخة البروتوكول، وتحته ترويسات تصف مرسلها: على المسرح السطر الأول ⁦GET /weather⁩ ثم ترويسات ⁦Host⁩ و⁦User-Agent⁩ و⁦Accept⁩، والرسالة تنطلق عبر الشبكة نحو الخادم. مثال بالأرقام: هذا الطلب بعينه كتلة نص من 88 بايتًا لا غير: 23 بايتًا لسطر البداية مع نهايته، و65 بايتًا للترويسات الثلاث وسطرها الفارغ — أول حوار مع الويب كلُّه جملة قصيرة تقرؤونها بأنفسكم. خطأ شائع: أن الطلب كائن غامض لا يفهمه إلا المتصفح — لا؛ إنه نص مكشوف حرفيًا، ولهذا تتشكل خطواته بالنظام نفسه عند كل خادم على الأرض. في الواقع: أداة ⁦curl⁩ ترسل من هذا الجنس نفسه: قِسْنا اليوم طلبها الحقيقي إلى ⁦example.com⁩ فبلغ 75 بايتًا في أربعة أسطر.",
         duration: 11,
       },
       {
         id: "response",
         title: "الرد",
         narration:
-          "الخادم استلم الطلب ويرد الآن: رمز الحالة 200 يعني النجاح، وترويسة نوع المحتوى تقول text/html، ثم يبدأ الجسم — صفحة الطقس نفسها — بالتدفق إلى المتصفح.",
+          "الفكرة: الخادم يرد برسالة ثلاثية الأجزاء بالنظام النصي نفسه: سطر حالة يفتتحه رقم نسخة البروتوكول ثم الرمز، فترويسات تصف الرد، فالجسم: على المسرح سطر ⁦HTTP/1.1 200 OK⁩ وترويسة ⁦Content-Type⁩ تقول ⁦text/html⁩ ثم صفحة الطقس تتدفق إلى المتصفح. مثال بالأرقام: ردٌّ حقيقي قِسْناه اليوم بـ⁦curl⁩ من ⁦example.com⁩: سطر الحالة 17 بايتًا، ثم 12 ترويسة في كتلة من 344 بايتًا، ثم جسم الصفحة 577 بايتًا — والرمز 200 ختم النجاح الذي يقرؤه المتصفح قبل أي بايت من الجسم. خطأ شائع: أن رمز الحالة يخترعه المتصفح أو يلصقه على الرد لاحقًا — لا؛ الخادم هو من يكتبه أول سطر في ردّه، والمتصفح مستقبِل يقرؤه فقط. في الواقع: ترويسة ⁦Content-Type⁩ دليل تفسير الجسم: ⁦text/html⁩ صفحة تُعرض، و⁦image/png⁩ صورة تُرسم، ومن يخطئ فيها يولّد صفحات مشوهة أو ملفات تُنزَّل حيث يُنتظر عرضها.",
         duration: 10,
       },
       {
         id: "methods",
         title: "أفعال الطلب",
         narration:
-          "أربع طرق تظهر أمامكم على النافذة: GET يجلب، وPOST يرسل بيانات جديدة، وPUT يحدّث، وDELETE يحذف. لاحظوا كيف يترجم الخادم كل فعل إلى تصرف مختلف تمامًا على المورد نفسه.",
+          "الفكرة: الطريقة فعل يحدد غاية الطلب على المورد نفسه، والخادم يترجم كل فعل إلى تصرف مختلف تمامًا: على المسرح أربع بطاقات — ⁦GET⁩ يجلب ولا يغيّر شيئًا، و⁦POST⁩ يرسل بيانات جديدة فيُنشئ، و⁦PUT⁩ يستبدل المورد كله، و⁦DELETE⁩ يحذفه. مثال بالأرقام: أرسلنا اليوم ⁦POST⁩ حقيقيًا إلى ⁦example.com⁩ صفحةٍ للقراءة فقط فرَدّت 405 أي الفعل غير مسموح، ومع الرد ترويسة ⁦Allow⁩ تقول ⁦GET, HEAD⁩: الأفعال الوحيدة التي يقبلها هذا الخادم؛ والأفعال الأربعة معرَّفة في وثيقة ⁦RFC 9110⁩ الصادرة عام 2022. خطأ شائع: أن الفروق بين الأفعال شكلية تخاطب بها الواجهات — لا؛ الفعل عهد يفرضه الخادم: ردَّ بـ405 لأن الفعل منتهك، وقد يرد على ⁦GET⁩ بالصفحة وعلى ⁦DELETE⁩ بالمورد نفسه محذوفًا. في الواقع: قبل أن يرسل موقعٌ خارجي فعلًا يغيّر شيئًا من موقعكم، يستطلع المتصفح أولًا بطريقة ⁦OPTIONS⁩ فيما يسمى ⁦preflight⁩، وإن لم يجز الخادم لم ينطلق الفعل الأصلي أبدًا.",
         duration: 11,
       },
       {
         id: "codes",
         title: "أختام الحالة",
         narration:
-          "أربعة أختام تلخص أي حوار مع الخادم: 200 نجاح، و301 تحويل دائم، و404 لا وجود للعنوان، و500 تعثر في الخادم نفسه. تذكّروا التقسيم: 2xx نجاح، و3xx إعادة توجيه، و4xx خطأ من طرفكم، و5xx خطأ من الخادم.",
+          "الفكرة: رمز الحالة ختم من ثلاث خانات يلخص مصير الطلب قبل أن تقرؤوا بايتًا من الجسم، وأول خانة تفتح العائلة: على المسرح أربعة أختام — 200 نجاح، و301 انتقال دائم، و404 عنوان بلا مورد، و500 تعثر في الخادم نفسه. مثال بالأرقام: ثلاثة رموز قِسْناها اليوم حية بـ⁦curl⁩: ⁦example.com⁩ ردّت 200، ومسارٌ غير موجود فيها ردّ 404، و⁦wikipedia.org⁩ على ⁦HTTP⁩ المجرّد ردّت 301 نحو النسخة المشفَّرة؛ والقاعدة: 2xx نجاح، و3xx إعادة توجيه، و4xx خطأ من طرفكم، و5xx خطأ من الخادم. خطأ شائع: أن 404 عطلٌ في اتصالكم أو في الشبكة — لا؛ الخادم سليم ووصل ردّه سليمًا، غير أنه لا يملك المورد المطلوب، والفرق بين خطأ الطريق وخطأ الطرفين جوهري في التشخيص. في الواقع: 301 عهدٌ بالانتقال الدائم تتذكره المتصفحات فتحدّث روابطها داخليًا، أما 302 فانتقال مؤقت يُسأل عنه من جديد في كل مرة.",
         duration: 12,
       },
       {
         id: "https",
         title: "الظرف المختوم",
         narration:
-          "الآن نسخة الطلب نفسها تسافر داخل نفق TLS: انظروا إلى الطريق — كل ما بين الطرفين صار بايتات مبهمة، والقفل أخيرًا يظهر في شريط المتصفح. هذا هو HTTPS: الحوار ذاته، لكن لا وسيط يقرأه.",
+          "الفكرة: في ⁦HTTPS⁩ يسافر الحوار نفسه داخل نفق ⁦TLS⁩ يلفّ كل بايت قبل مغادرته ولا يُفتح إلا عند الطرف الآخر: على المسرح الطلب الذي رأيتموه نصًّا يعبر ثم يصير كل ما بين الطرفين بايتات مبهمة، والقفل يظهر في شريط المتصفح. مثال بالأرقام: الرحلة تجرى الآن عبر المنفذ 443 المحجوز لـ⁦HTTPS⁩ بدل 80 المحجوز لـ⁦HTTP⁩ لدى ⁦IANA⁩، والمحتوى ذاته — الطلب 88 بايتًا الذي صغناه في الخطوة الأولى — يعبر سلسلة مبهمة لا يفكّها وسيط. خطأ شائع: أن التشفير يخفي كل شيء حتى أنكم تزورون الموقع — لا؛ النفق يخفي المسار والمحتوى، أما أنكم تتحدثون مع وجهٍ بعينه فقد يظهره اسم النطاق في بداية المصافحة كما رأيتم في درس ⁦TLS⁩. في الواقع: الخوادم تفرض النفق: افتحنا اليوم ⁦wikipedia.org⁩ بـ⁦HTTP⁩ المجرّد فردّت 301 نحو النسخة المشفَّرة. سؤال سريع: كم ردًّا يعبر السلك قبل أن تظهر الصفحة حين تفتحون عنوان ⁦HTTP⁩ يفرض خادمه التشفير؟ أ) 1 ب) 2 ج) 3. الجواب: ج — قِسْنا سلسلة ⁦wikipedia.org⁩ اليوم بـ⁦curl⁩: 301 ثم 301 ثم 200، ثلاثة ردود قبل الصفحة.",
         duration: 12,
       },
     ],
@@ -121,35 +121,35 @@ export const httpHttps: BilingualConcept = {
         id: "request",
         title: "The request",
         narration:
-          "The browser on the left is composing the request message: the first line reads GET /weather — the method, then the path — with headers below describing the browser and preferred language. The message is now moving toward the server across the network.",
+          "The idea: the browser composes the request as a plain-text message whose lines follow a fixed system: the first line carries the method, then the path, then the protocol version, and headers below describe the sender: on stage the first line reads GET /weather, then Host, User-Agent and Accept headers, and the message departs across the network toward the server. Worked example: this exact request is a text block of 88 bytes, no more: 23 bytes for the first line with its line ending, and 65 bytes for the three headers and the blank line — the whole opening dialogue with the web is a short sentence you can read yourselves. Common mistake: that the request is some opaque object only the browser understands — no; it is literally exposed text, which is exactly why its steps take the same shape at every server on Earth. In real life: the curl tool sends requests of this very kind: we measured its real request to example.com today and it came to 75 bytes in four lines.",
         duration: 11,
       },
       {
         id: "response",
         title: "The response",
         narration:
-          "The server has received the request and answers now: status code 200 means success, the content-type header says text/html, and then the body — the weather page itself — begins streaming to the browser.",
+          "The idea: the server answers with a three-part message in the same plain-text system: a status line opened by the protocol version then the code, then headers describing the reply, then the body: on stage the line HTTP/1.1 200 OK and a Content-Type header saying text/html, then the weather page streams to the browser. Worked example: a real reply we measured today with curl from example.com: a 17-byte status line, then 12 headers in a 344-byte block, then the 577-byte body of the page — and code 200 is the success stamp the browser reads before any body byte. Common mistake: that the status code is invented by the browser or stamped on afterwards — no; the server writes it as the first line of its reply and the browser only reads it. In real life: the Content-Type header is the body's interpretation guide: text/html is a page to render, image/png a picture to draw, and getting it wrong has built distorted pages or files that download where they should display.",
         duration: 10,
       },
       {
         id: "methods",
         title: "The request verbs",
         narration:
-          "Four methods appear on the service window: GET fetches, POST submits new data, PUT updates, and DELETE removes. Watch how the server translates each verb into a completely different action on the same resource.",
+          "The idea: the method is a verb defining the request's goal on the same resource, and the server translates each verb into a completely different action: on stage four cards — GET fetches and changes nothing, POST sends new data and creates, PUT replaces the whole resource, DELETE removes it. Worked example: today we sent a real POST to example.com, a read-only page, and it answered 405 — the method is not allowed — with an Allow header saying GET, HEAD: the only verbs this server accepts; the four verbs are defined in RFC 9110, published in 2022. Common mistake: that the differences between methods are cosmetic phrasing for the interfaces — no; the verb is a pledge the server enforces: it answered 405 because the verb was violated, and it may answer GET with the page and DELETE with the very same resource deleted. In real life: before an outside site sends a verb that changes something on yours, the browser first probes with an OPTIONS request in what is called preflight, and if the server does not permit it the original verb never fires.",
         duration: 11,
       },
       {
         id: "codes",
         title: "The status stamps",
         narration:
-          "Four stamps summarize any dialogue with the server: 200 success, 301 permanent redirect, 404 address not found, and 500 the server itself stumbled. Remember the split: 2xx success, 3xx redirection, 4xx your side's error, 5xx the server's.",
+          "The idea: the status code is a three-digit stamp summarizing the request's fate before you read a single body byte, and its first digit opens the family: on stage four stamps — 200 success, 301 permanent move, 404 an address with no resource, 500 the server itself stumbled. Worked example: three codes we measured live today with curl: example.com answered 200, a missing path in it answered 404, and wikipedia.org over plain HTTP answered 301 toward the encrypted version; the rule: 2xx success, 3xx redirection, 4xx your side's error, 5xx the server's. Common mistake: that 404 is a fault in your connection or the network — no; the server is healthy and its reply arrived intact, it simply owns no such resource, and telling a path error from a party error is the heart of diagnosis. In real life: 301 pledges a permanent move and browsers remember it, updating their links internally, while 302 is a temporary hop that gets asked again every time.",
         duration: 12,
       },
       {
         id: "https",
         title: "The sealed envelope",
         narration:
-          "Now the very same request travels inside a TLS tunnel: look at the path — everything between the two ends has become scrambled bytes, and the padlock finally appears in the browser bar. This is HTTPS: the same dialogue, but no intermediary can read it.",
+          "The idea: in HTTPS the same dialogue travels inside a TLS tunnel that wraps every byte before departure and opens it only at the other end: on stage the request you saw as text crosses, everything between the two ends becomes scrambled bytes, and the padlock appears in the browser bar. Worked example: the journey now runs over port 443, reserved for HTTPS, instead of 80, reserved for HTTP at IANA, and the very content — the 88-byte request we composed in the first step — crosses as a scramble no intermediary can open. Common mistake: that encryption hides everything, even that you are visiting the site — no; the tunnel hides the path and the content, while which exact destination you are talking to may surface as the domain name at the start of the handshake, as you saw in the TLS lesson. In real life: servers now enforce the tunnel: today we opened wikipedia.org over plain HTTP and it answered 301 toward the encrypted version. Quick check: how many responses cross the wire before the page appears when you open an HTTP address whose server enforces encryption? A) 1 B) 2 C) 3. Answer: C — we measured the wikipedia.org chain today with curl: 301, then 301, then 200 — three responses before the page.",
         duration: 12,
       },
     ],

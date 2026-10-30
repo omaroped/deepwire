@@ -72,12 +72,12 @@ export function MStepConvert({ labels: L, stepT }: { labels: RbActuatorsLabels; 
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MHint text={L.s1Hint} />
       {caps.map((c, i) => (
-        <Lbl key={c} x={182} y={capY[i]} size={14.5} anchor="start" fill="var(--ink-2)">{c}</Lbl>))}
+        <Lbl key={c} x={182} y={capY[i]} size={16} anchor="start" fill="var(--ink-2)">{c}</Lbl>))}
       {/* the electric | mechanical divider (across the chain's mid-gap) */}
       <line x1={44} y1={270} x2={96} y2={270} stroke={INK3} strokeWidth={1.2} strokeDasharray="5 5" opacity={0.7} />
       <line x1={124} y1={270} x2={350} y2={270} stroke={INK3} strokeWidth={1.2} strokeDasharray="5 5" opacity={0.7} />
-      <Lbl x={354} y={256} size={14.5} weight={700} anchor="end" fill="var(--ink-2)">{L.zoneElec}</Lbl>
-      <Lbl x={354} y={286} size={14.5} weight={700} anchor="end" fill="var(--ink-2)">{L.zoneMech}</Lbl>
+      <Lbl x={354} y={256} size={16} weight={700} anchor="end" fill="var(--ink-2)">{L.zoneElec}</Lbl>
+      <Lbl x={354} y={286} size={16} weight={700} anchor="end" fill="var(--ink-2)">{L.zoneMech}</Lbl>
       <motion.g initial={INTRO} animate={VISIBLE} transition={enter(0)}>
         <rect x={58} y={108} width={104} height={52} rx={10} fill="var(--card)" stroke={AMBER} strokeWidth={2} />
         <rect x={70} y={124} width={12} height={20} rx={2} fill={AMBER} opacity={0.55} />
@@ -135,7 +135,7 @@ export function MStepDc({ labels: L, stepT }: { labels: RbActuatorsLabels; stepT
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
       <MHint text={L.s2Hint} />
       <MCutDc deg={deg} nMark={L.nMark} sMark={L.sMark} />
-      <Lbl x={112} y={96} size={14.5} weight={700} fill={VIOLET}>{L.dcStatorLabel}</Lbl>
+      <Lbl x={112} y={96} size={16} weight={700} fill={VIOLET}>{L.dcStatorLabel}</Lbl>
       <MCutLabel y={132} color={CYAN} label={L.dcRotorLabel} tx={146} ty={152} />
       <MCutLabel y={170} color={INK3} label={L.dcShaftLabel} tx={122} ty={168} />
       <MCutLabel y={208} color={INK3} label={L.dcBrushLabel} tx={118} ty={210} />
@@ -204,7 +204,7 @@ export function MStepStepper({ labels: L, stepT }: { labels: RbActuatorsLabels; 
       {/* the main dial (discrete jumps) + the honest magnifier */}
       <StepperDial cx={312} cy={148} r={40} deg={ang} spanDeg={q2(N_PULSES * STEP_DEG)} pulses={N_PULSES} />
       <MagStep cx={312} cy={220} r={32} frac={frac} fullDeg={q2(STEP_DEG * MAG)} />
-      <Lbl x={306} y={266} size={14.5} weight={700} fill={GREEN}>{magLbl}</Lbl>
+      <Lbl x={306} y={266} size={16} weight={700} fill={GREEN}>{magLbl}</Lbl>
       <MScope samples={trace} title={L.scopeStepperTitle} color={GREEN} cursor={t} />
       {/* every pulse lights as the clock passes it — the count, drawn */}
       {Array.from({ length: N_PULSES }, (_, k) => (
@@ -265,9 +265,9 @@ export function MStepChoose({ labels: L, stepT }: { labels: RbActuatorsLabels; s
           x={16} y={252} width={358} height={142} rx={12}
           fill="var(--card)" stroke="var(--hairline)" strokeWidth={1.6}
         />
-        <Chip x={MX} y={286} label={L.jobDc} color={CYAN} fontSize={14.5} h={28} />
-        <Chip x={MX} y={324} label={L.jobServo} color={AMBER} fontSize={14.5} h={28} />
-        <Chip x={MX} y={362} label={L.jobStepper} color={GREEN} fontSize={14.5} h={28} />
+        <Chip x={MX} y={286} label={L.jobDc} color={CYAN} fontSize={16} h={28} />
+        <Chip x={MX} y={324} label={L.jobServo} color={AMBER} fontSize={16} h={28} />
+        <Chip x={MX} y={362} label={L.jobStepper} color={GREEN} fontSize={16} h={28} />
       </motion.g>
       {/* the comparison one-liners + the verdict */}
       <MSyncNote y={414} title={L.legTitle} body={[L.legTorque, L.legSpeed, L.legPrecision]} color={ACC} delay={0.6} />

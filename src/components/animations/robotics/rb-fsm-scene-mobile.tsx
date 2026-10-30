@@ -22,8 +22,11 @@
    src/lib/fsm/fsm.ts; all prose lives in the HTML panel from
    rb-fsm-scene-labels.ts (existing keys only).
 
-   Text law: in-SVG labels are ≥ 32 u (≥ 12 px rendered at 390);
-   panel text 12–16 CSS px. Deterministic from stepT (the radar
+   Text law (D18): in-SVG labels are ≥ 42 u — ≥ 13.4 px rendered at
+   360×740 (the tighter shell, stage scale ≈ 0.3208) and ≥ 14.8 px at
+   390×844 — and the pill entrance carries no transform scale (a
+   scale pop dips mid-flight frames under the 12 px floor); panel
+   text 12–16 CSS px. Deterministic from stepT (the radar
    arcs and the s4 hop clock ride the desktop's own choreography).
    One importer: rb-fsm-scene.tsx (useNarrowViewport(640)):
 

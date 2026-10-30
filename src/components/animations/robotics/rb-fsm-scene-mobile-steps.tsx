@@ -2,18 +2,19 @@
 
 /* ============================================================
    Rb-fsm scene — MOBILE steps (D13 390 redo v2, per the 12:20
-   verdict: fsm PARTIAL — pill labels ~10 px, robot/box tiny,
-   the map floating in an empty card). Measured at 390×844: the
-   960 u stage renders 338 px wide (scale ≈ 0.352, MOBILE_SCALE_390),
-   so text needs ≥ 34 u for 12 px rendered — pills 40–44 u, chips
-   40 u. Full map (steps 1/5): 640 u pills on x 480, elbows on the
-   x 840 rail, loop-backs on x 112/60. Strip steps (2/3/4): the
-   compressed map over a ZOOM corridor strip — a 4.0 m window of
-   the module's BOUNDS at 234 px/m (0.40 m chassis ≈ 33 px, the
-   0.30 m box ≈ 25 px — the ≥ 24 px body law); the window rides
-   the rover in the mission step, pins the box zone in event/react.
-   Every metre number comes from src/lib/fsm/fsm.ts; prose lives
-   in the HTML panel. One importer: rb-fsm-scene.tsx.
+   verdict: fsm PARTIAL). Measured live: the 960 u stage renders
+   338 px wide at 390×844 (scale ≈ 0.352, MOBILE_SCALE_390) and
+   308 px at 360×740 (scale ≈ 0.3208 — the TIGHTER shell), so the
+   12 px floor needs ≥ 38 u and the D18 margin aim ≥ 13 px needs
+   ≥ 41 u: pills 42–44 u, chips 42 u. Pill entrances are
+   OPACITY-ONLY — a scale pop dips mid-flight frames under the
+   12 px floor (D18: 44 u × 0.352 × 0.70 = 10.84 px).
+   Steps 1/5 draw the full map (640 u pills); steps 2/3/4 compress
+   it over a ZOOM corridor strip — a 4.0 m window of the module's
+   BOUNDS at 234 px/m (the ≥ 24 px body law), riding the rover in
+   the mission step, pinning the box zone in event/react. Every
+   metre number comes from src/lib/fsm/fsm.ts; prose lives in the
+   HTML panel. One importer: rb-fsm-scene.tsx.
    ============================================================ */
 
 import { motion } from "framer-motion";
@@ -44,12 +45,12 @@ const rad = (a: number) => (a * Math.PI) / 180;
 
 /* ---------- the vertical machine layout (scaled to the card) ----------
    Five pills stacked down the x=480 centreline: idle → patrol →
-   obstacle → avoid → resume, the module's STATES order. The four
-   forward transitions are rounded elbows out the x=840 rail; the
-   two loop-backs run up the left rails; the entry arrow drops into
-   idle from above (full map only). Two layouts: the full-stage map
-   (640 u pills, steps 1/5) and the map compressed over the zoom
-   strip (600 u pills, steps 2/3/4). */
+   obstacle → avoid → resume (the module's STATES order). Forward
+   transitions are rounded elbows out the x=840 rail; two loop-backs
+   run up the left rails; the entry arrow drops into idle from above
+   (full map only). Two layouts: the full-stage map (640 u pills,
+   steps 1/5) and the map compressed over the zoom strip (600 u
+   pills, steps 2/3/4). */
 const PILL_X = 480;
 const FULL_W = 640;
 const FULL_H = 64;
@@ -57,15 +58,13 @@ const FULL_FONT = 44;
 const FULL_YS = [84, 180, 276, 372, 468] as const;
 const STRIP_W = 600;
 const STRIP_H_PILL = 46;
-const STRIP_FONT = 40;
+const STRIP_FONT = 42; /* D18: ≥ 13.4 px at 360 (scale 0.3208), ≥ 14.8 at 390 */
 const STRIP_YS = [36, 88, 140, 192, 244] as const;
-const CHIP_FONT = 40;
+const CHIP_FONT = 42;
 const CHIP_H = 48;
 
 /* the zoom corridor strip: a 4.0 m window of the module's metre
-   BOUNDS fitted into the band y 276..536 (pad 12) — 234 px/m, so
-   the 0.40 m chassis is 94 u ≈ 33 px and the 0.30 m box 71 u ≈ 25 px
-   rendered at 390 (the ≥ 24 px body law). */
+   BOUNDS fitted into the band y 276..536 — 234 px/m. */
 export const MOBILE_SCALE_390 = 0.352; /* measured: 960 u → 338 px at 390 */
 const STRIP_Y = 276;
 const STRIP_H = 260;
@@ -167,7 +166,9 @@ function RideChip({ label, color, xs, ys, delay, dur }: {
   );
 }
 
-/* the five state pills — fixed width so every arrow lands true */
+/* the five state pills — fixed width so every arrow lands true.
+   Entrance is OPACITY-ONLY on phone: a scale pop dips mid-flight
+   frames under the 12 px floor (D18: scale 0.70 → 10.84 px). */
 function MPills({ labels: L, ys, font, w, h, pop = false }: {
   labels: RbFsmLabels; ys: readonly number[]; font: number; w: number; h: number; pop?: boolean;
 }) {
@@ -176,10 +177,9 @@ function MPills({ labels: L, ys, font, w, h, pop = false }: {
       {STATES.map((s, i) => (
         <motion.g
           key={s}
-          initial={pop ? { opacity: 0, scale: 0.7 } : false}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={pop ? { opacity: 0 } : false}
+          animate={{ opacity: 1 }}
           transition={{ delay: pop ? 0.1 + i * 0.25 : 0, ...EASE }}
-          style={{ transformOrigin: `${PILL_X}px ${ys[i]}px` }}
         >
           <Chip x={PILL_X} y={ys[i]} label={L[PILL_LABEL[s]]} color={PILL_COLOR[s]} fontSize={font} h={h} w={w} />
         </motion.g>

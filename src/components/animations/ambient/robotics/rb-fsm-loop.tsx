@@ -15,6 +15,14 @@
    AChip is 18 u = 12.7 px rendered, and the arrows re-derive
    from the new pill edges — the ring topology, the one-glow-per-
    fifth clock and the 12s seam are unchanged.
+   D18 (360 shell): the loop svg fills the same camera stage, so
+   it renders ~340 px at 390 but ~310 px at 360×740 (scale ≈
+   0.646), where 18 u = 11.6 px — UNDER the 12 px floor. Pills
+   and chips grow to 21 u (≥ 13.5 px rendered at 360, ≥ 14.9 px
+   at 390) and the obstacle pill widens 92 → 106 u to hold
+   «حاجز مرصود» at 21 u; every arrow anchor re-checked ≥ 3 u
+   clear of the grown text boxes — topology, clock and seam are
+   untouched.
    ============================================================ */
 
 import React from "react";
@@ -33,22 +41,25 @@ const INK3 = "var(--ink-3)";
 const PILL_H = 32;
 
 /* the five states — active window i = [i·0.2, (i+1)·0.2] of the clock.
-   Widths hold the widest lang string at 18 u + 14 u padding. */
+   Widths hold the widest lang string at 21 u (D18: 18 u dipped under
+   the 12 px floor at 360) + padding; obstacle grew 92 → 106 u for
+   «حاجز مرصود» (98.8 u measured at 21 u). */
 const PILLS = [
   { x: 80, y: 126, w: 58, color: ACC, t0: 0 },
   { x: 240, y: 54, w: 70, color: GREEN, t0: 0.2 },
-  { x: 404, y: 112, w: 92, color: AMBER, t0: 0.4 },
+  { x: 404, y: 112, w: 106, color: AMBER, t0: 0.4 },
   { x: 322, y: 202, w: 66, color: VIOLET, t0: 0.6 },
   { x: 142, y: 202, w: 76, color: CYAN, t0: 0.8 },
 ];
 
 /* transition arrows: start → ctrl → end (the event chips ride these).
-   Anchors re-derived for the 18 u chips (90×24 u boxes): each start and
-   end sits ≥ 3 u clear of every pill's TEXT bbox (measured: idle text
-   63..97 × 113..125, patrol 214..266 × 45..63, obstacle 365..443 ×
-   99..125, avoid 289..355 × 189..215, resume 104..180 × 189..215), so
-   a chip spawning or landing on the path never covers a label — the
-   arrowheads point at the pills from just outside. */
+   Anchors re-derived for the 21 u chips (D18; P1 derived them for 18 u
+   90×24 u boxes): each start and end sits ≥ 3 u clear of every pill's
+   TEXT bbox (measured ≈ at 21 u: idle text 58..102 × 119..133, patrol
+   219..261 × 47..61, obstacle 355..453 × 105..119, avoid 298..346 ×
+   195..209, resume 108..176 × 195..209), so a chip spawning or landing
+   on the path never covers a label — the arrowheads point at the pills
+   from just outside. */
 type Arrow = { sx: number; sy: number; cx: number; cy: number; ex: number; ey: number };
 const ARROWS: Arrow[] = [
   { sx: 118, sy: 98, cx: 150, cy: 62, ex: 196, ey: 84 },
@@ -107,7 +118,7 @@ export function RbFsmLoop({ lang }: AmbientSceneProps) {
               <rect x={p.x - p.w / 2} y={p.y - PILL_H / 2} width={p.w} height={PILL_H} rx={PILL_H / 2} fill="none" stroke={p.color} strokeWidth={2.2} />
             </g>
           </Timed>
-          <ALbl x={p.x} y={p.y} size={18} fill="var(--ink-2)">
+          <ALbl x={p.x} y={p.y} size={21} fill="var(--ink-2)">
             {names[i]}
           </ALbl>
         </g>
@@ -127,7 +138,7 @@ export function RbFsmLoop({ lang }: AmbientSceneProps) {
                 keyPoints={ride.keyPoints}
                 keyTimes={ride.keyTimes}
               />
-              <AChip x={0} y={0} label={events[i]} color={colors[i]} fontSize={18} />
+              <AChip x={0} y={0} label={events[i]} color={colors[i]} fontSize={21} />
             </g>
           </Timed>
         );

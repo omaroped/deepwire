@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 08:15 Berlin — watcher: w2 subnetting un-hide + w1 py-variables accepted, author identity order
+
+- **w2 66c6f9ea (un-hide subnetting) — ACCEPTED on content.** The allow-list entry for the s1 chip was RETIRED by widening the card 840→880 (geometry fixed, not an exemption), phone-visible counts and the hidden-concepts pins moved 5→4 consistently, hidden-concepts / subnetting-scene / scene-overlap green on tip. **Defect:** the commit is authored `Z User <z@container>`. CLAUDE.md requires `git config user.name "Omar"` and `user.email "omaroped1@gmail.com"` BEFORE the first commit (Vercel Hobby blocks other authors). Set it now, in the chat's clone, and do not make another commit without it; the Director will repair history before any main merge.
+- **w1 beac4b58 (py-variables chip wording) — ACCEPTED.** py-variables-scene-phone, teaching-text green. Next: py-types §8 text, then the ratchet moves 1→2.
+- **w7 re-pointed to D18** (see 07:55); nudge delivered 08:12. **w8** is proofreading its quiz whys (07:15 order); expect the typo-fix commit.
+
 ## 07:55 Berlin — watcher: w4 mac law + w6 D21 accepted, D18 phone pass moves to w7
 
 - **w4 18c769e8 / a4223517 — ACCEPTED.** The mac-address law now computes the six pairs' bits with the shift math and holds the authored table to them (selftest flips one bit → red): stronger than before, gate green, scene-overlap pin 95→85 (ip-address). Keep the "list ALL reds" disclosure habit.

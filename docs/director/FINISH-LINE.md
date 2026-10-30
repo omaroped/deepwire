@@ -44,10 +44,23 @@ says it is done.
 - [ ] The site works offline after the first visit (the `offline` page and the service worker).
 
 ## 7. Everyone can use it
-- [ ] Keyboard only: every control is reachable and its focus is visible.
-- [ ] Screen reader: each animation has a text description that changes with the step.
-- [ ] `prefers-reduced-motion` gives still frames, not broken pages.
-- [ ] Contrast ≥ 4.5:1 for text in light and dark themes.
+- [x] Keyboard only: every control is reachable and its focus is visible.
+- [x] Screen reader: each animation has a text description that changes with the step.
+- [x] `prefers-reduced-motion` gives still frames, not broken pages.
+- [x] Contrast ≥ 4.5:1 for text in light and dark themes.
+
+  Ticked by w7 (2026-10-30, ORDERS 04:30 + Director dispatch) with PNG proof:
+  `docs/evidence/D/A11Y/final/` (15 PNGs, VIEWED.md round-2 section) —
+  keyboard walks 28/17/17 stops with 0 no-ring incl. 360×740 terminal
+  (`a11y-focus-walk-*.png`); SR narration changes with End/Home and the
+  crawler brief leaves the AT while the lesson is open (`a11y-sr-*.png`);
+  reduce = frozen SMIL + frozen framer with the scene still rendered
+  (`a11y-reduce-*.png`); chrome text 0 failures ≥ 4.5:1 in paper AND
+  terminal at 1280/390/360, module chip 4.84:1, debt ratchet 0
+  (`a11y-contrast-*.png`). Laws: `tests/ci/a11y-scene-keyboard.test.mjs`
+  (PASS, scene keyboard ratchet 0) + `tests/ci/a11y-chrome.test.mjs`
+  (PASS, wired in test:ci; RED-first records law-red-*.txt, green
+  law-green-*.txt in the same dir).
 
 ## 8. The code underneath
 - [ ] `bun run gates:fast` is green on `main`. No test was weakened to get there (R7).

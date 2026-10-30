@@ -247,6 +247,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
           "A single blank line",
         ],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "بايثون لا تستخدم الأقواس إطلاقًا؛ الإزاحة هي النحو، والكتلة تُغلق بعودة السطر إلى العمود السابق لا برمز.",
+        "لا توجد كلمة end في بايثون؛ أول سطر يعود إلى العمود السابق هو ما يغلق الكتلة.",
+        "السطر الفارغ لا يغيّر عمود الإزاحة، فالكتلة تبقى مفتوحة بعده.",
+        ],
+        en: [
+        "",
+        "Python uses no braces at all; indentation is the grammar, and the block closes when a line returns to the previous column.",
+        "There is no end keyword — the first line back at the previous column is what closes the block.",
+        "A blank line changes no indentation column, so the block stays open after it.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "الإزاحة هي النحو: ما يتزحزح يمينًا تحت if ينتمي إليه، وأول سطر يعود إلى العمود السابق يغلق الكتلة — بلا أقواس ولا end.",
@@ -264,6 +278,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
       options: {
         ar: ["ممتاز", "جيد جدًا", "جيد", "لا شيء"],
         en: ["excellent", "very good", "good", "nothing"],
+      },
+      wrongWhy: {
+        ar: [
+        "الفحص الأول 85 >= 90 فاشل، فيُقفز فوق فرع «ممتاز» مباشرة.",
+        "",
+        "«جيد» نصّ فرع else، وهو لا يعمل إلا إذا فشل الفحص 85 >= 80 — وقد صادق.",
+        "يُنفَّذ فرع واحد فقط في كل مرة، و85 >= 80 صادق فسيُطبع «جيد جدًا» حتمًا.",
+        ],
+        en: [
+        "The first check 85 >= 90 fails, so the \"excellent\" branch is skipped right away.",
+        "",
+        "\"good\" is the else branch, which runs only if the check 85 >= 80 fails — and it holds.",
+        "Exactly one branch runs each time, and 85 >= 80 holds, so \"very good\" is guaranteed to print.",
+        ],
       },
       correctIndex: 1,
       explanation: {
@@ -463,6 +491,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["معامل (Parameter) في التعريف", "وسيطة (Argument) مُمرَّرة", "متغير شامل (Global)", "قيمة إرجاع"],
         en: ["A parameter in the definition", "A passed argument", "A global variable", "A return value"],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "الوسيطة هي القيمة التي تملأ الخانة وقت الاستدعاء؛ أما name فهو على سطر التعريف، فهو الخانة نفسها لا القيمة المُمرَّرة.",
+        "الخانة المؤقتة التي تُملأ عند النداء ليست متغيرًا شاملًا؛ فهي مؤقتة ولا تعيش خارج النداء.",
+        "قيمة الإرجاع هي ما تعيده الدالة بعد النداء؛ أما name فمكتوب في سطر التعريف قبل أي استدعاء.",
+        ],
+        en: [
+        "",
+        "The argument is the value that fills the slot at call time; name sits on the definition line, so it is the slot itself, not the value passed in.",
+        "A temporary slot filled at call time is not a global variable; it is temporary and does not outlive the call.",
+        "A return value is what the function gives back after the call; name is written on the definition line before any call happens.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "الاسم في سطر التعريف معامل: خانة مؤقتة تُملأ عند النداء؛ والوسيطة هي القيمة التي تملؤها فعلًا — تعريف مقابل استدعاء.",
@@ -480,6 +522,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
       options: {
         ar: ["None", "0", "النص الفارغ \"\"", "خطأ SyntaxError"],
         en: ["None", "0", "The empty string \"\"", "A SyntaxError"],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "الصفر رقم لا يُنتَج هنا؛ فما يعود بصمت هو None وليس 0.",
+        "النص الفارغ قيمة نصية، لكن غياب return يعيد None — لا يُنتج أي نص إطلاقًا.",
+        "حذف return أمر صحيح: تعمل الدالة وتعيد None بصمت، فلا يظهر SyntaxError.",
+        ],
+        en: [
+        "",
+        "Zero is a number nothing here produces; what comes back silently is None, not 0.",
+        "The empty string is a text value, but a missing return gives back None — no text is produced at all.",
+        "Omitting return is valid: the function runs and silently returns None, so no SyntaxError is raised.",
+        ],
       },
       correctIndex: 0,
       explanation: {
@@ -502,6 +558,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
           "An error for the missing argument",
           "cups takes the value None",
           "cups takes the value 0",
+        ],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "القيمة الافتراضية تسدّ غياب الوسيطة، فيعمل tea() بالقيمة 3 — فغياب الوسيطة لا يسبب خطأ.",
+        "التعريف نفسه ينصّ على cups=3، فيملأها الاستدعاء tea() بالقيمة 3 — وليست None ما تمنحه القيمة الافتراضية.",
+        "الرقم المكتوب في التعريف هو 3، فتعمل tea() و cups تساوي 3، لا 0.",
+        ],
+        en: [
+        "",
+        "The default fills the gap, so tea() works with 3 — a missing argument is not an error.",
+        "The definition itself says cups=3, so the call tea() fills it with exactly 3 — None is not what the default gives.",
+        "The number written in the definition is 3, so tea() runs with cups equal to 3, not 0.",
         ],
       },
       correctIndex: 0,
@@ -697,6 +767,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["غير متوفر", "KeyError", "None", "سارة"],
         en: ["N/A", "KeyError", "None", "Sara"],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "حين يغيب المفتاح يعيد get الافتراضي بدل رفع KeyError — القاموس هنا هادئ.",
+        "الافتراضي الذي مررتموه هو \"N/A\"، و get يعيد ما حددتموه لا None.",
+        "سارة قيمة المفتاح name، أما email فمفتاح غاب فجاء الافتراضي.",
+        ],
+        en: [
+        "",
+        "When the key is absent, get returns your default instead of raising KeyError — the dictionary stays calm.",
+        "The default you passed is \"N/A\" — get returns exactly the default you specified, not None.",
+        "Sara is the value of key \"name\"; \"email\" is absent, so the default comes back.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "get يفحص المفتاح: إن وُجد أعاد قيمته، وإن غاب أعاد الافتراضي الذي حددتموه بدل رفع KeyError — هدوء القواميس.",
@@ -715,6 +799,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["(1, 2)", "[1, 2]", "{1, 2}", "{\"a\": 1}"],
         en: ["(1, 2)", "[1, 2]", "{1, 2}", "{\"a\": 1}"],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "المفتاح يجب أن يكون قابلًا للتجزئة، والقائمة قابلة للتغيير فتُرفض.",
+        "المجموعة مثل القائمة قابلة للتغيير، فلا تجتاز شرط المفتاح.",
+        "حتى القاموس نفسه قابل للتغيير، فيُحرم من أن يكون مفتاحًا.",
+        ],
+        en: [
+        "",
+        "A key must be hashable, and a list is mutable, so it gets rejected.",
+        "A set is mutable just like a list, failing the key requirement.",
+        "The dict itself is mutable, which disqualifies it as a key.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "المفتاح يجب أن يكون قابلًا للتجزئة: الصف (Tuple) ثابت فيصلح، أما القائمة والمجموعة والقاموس فقابلة للتغيير وتُرفض.",
@@ -732,6 +830,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
       options: {
         ar: ["3.7", "2.7", "3.0", "4.0"],
         en: ["3.7", "2.7", "3.0", "4.0"],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "2.7 تسبق الضمان: لم يصبح الترتيب جزءًا من تعريف اللغة إلا في 3.7.",
+        "في 3.0 لم يكن هناك ضمان للترتيب — تعريف اللغة وعد به اعتبارًا من 3.7.",
+        "متأخر جدًا: الضمان قائم منذ 3.7، و4.0 ليس الإصدار الذي قدمه.",
+        ],
+        en: [
+        "",
+        "2.7 predates the guarantee: insertion order only became part of the language definition in 3.7.",
+        "At 3.0 the ordering guarantee did not exist — the language definition promised it starting with 3.7.",
+        "Too late: the guarantee has held since 3.7, and 4.0 is not the version that introduced it.",
+        ],
       },
       correctIndex: 0,
       explanation: {

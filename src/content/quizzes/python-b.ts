@@ -454,6 +454,20 @@ export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["\"a\"", "\"r\"", "\"w\"", "\"rw\""],
         en: ["\"a\"", "\"r\"", "\"w\"", "\"rw\""],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "الوضع \"r\" للقراءة فقط كما يقرر الشرح، فلا كتابة به أصلًا يُضيف شيئًا في نهاية الملف.",
+        "\"w\" يمحو الملف كله ليبدأ من صفر قبل أن يكتب، فيضيع التاريخ الذي يطلب السؤال إبقاءه.",
+        "شكل \"rw\" ليس وضع الإلحاق الذي يشرحه الشرح؛ الكتابة في النهاية دون مسح هي عمل \"a\" وحده.",
+        ],
+        en: [
+        "",
+        "Per the explanation, \"r\" is reading only — no writing happens at all, so nothing is ever added at the end of the file.",
+        "\"w\" erases the whole file to start from zero before writing, so the history the question asks to keep is lost.",
+        "The \"rw\" form is not the append mode the explanation describes; writing at the end without erasing is \"a\"'s job alone.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "الإلحاق \"a\" يكتب بعد آخر سطر ويُبقي التاريخ، بينما \"w\" يمحو الملف كله ليبدأ من صفر — و \"r\" للقراءة فقط.",
@@ -471,6 +485,20 @@ export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]> = {
       options: {
         ar: ["إغلاق الملف تلقائيًا عند الخروج مهما حدث", "قراءة أسرع للملفات الكبيرة", "تحويل الملف إلى ترميز utf-8", "منع الأخطاء داخل الكتلة"],
         en: ["The file closes automatically on exit, whatever happens", "Faster reading of large files", "Converting the file to utf-8", "Preventing errors inside the block"],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "ما يضمنه with هو الإغلاق عند الخروج لا السرعة؛ لا وعد في الشرح بقراءة أسرع للملفات الكبيرة.",
+        "with يَعِد بشيء واحد: استدعاء الإغلاق عند مغادرة الكتلة، ولا ذكر في ذلك لتحويل الملف إلى utf-8.",
+        "الشرح صريح: قد ينفجر استثناء داخل الكتلة، والأخطاء تُدار بـ try و except لا يمنعها with.",
+        ],
+        en: [
+        "",
+        "What with guarantees is the close on exit, not speed — the explanation promises no faster reading of large files.",
+        "with promises one thing: the close call when leaving the block; converting the file to utf-8 has no part in it.",
+        "The explanation is explicit: an exception may still explode inside the block, and errors are managed by try and except, not prevented by with.",
+        ],
       },
       correctIndex: 0,
       explanation: {
@@ -498,6 +526,20 @@ export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]> = {
           "To make the file smaller",
           "To read the file ten times faster",
           "Because Python refuses to open without it",
+        ],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "السبب المُدرَّس هو اتفاق النص والبايتات الذي يمنع الرموز المشوهة، ولا علاقة له بصغر حجم الملف.",
+        "عمل utf-8 في الشرح أنه يحفظ كل اللغات ويمنع الرموز المشوهة، بلا أي وعد بسرعة قراءة مضاعفة.",
+        "الشرح يبرر تحديد utf-8 بمنع الرموز المشوهة، ولا يقول إن بايثون ترفض الفتح بدونه.",
+        ],
+        en: [
+        "",
+        "The reason taught is the text–bytes agreement that prevents garbled symbols; shrinking the file's size has nothing to do with it.",
+        "utf-8's job in the explanation is keeping all languages and preventing garbled symbols, with no promise of multiplied reading speed.",
+        "The explanation justifies specifying utf-8 by preventing garbled symbols; it never says Python refuses to open the file without it.",
         ],
       },
       correctIndex: 0,
@@ -580,6 +622,20 @@ export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["ValueError", "KeyError", "TypeError", "FileNotFoundError"],
         en: ["ValueError", "KeyError", "TypeError", "FileNotFoundError"],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "المشكلة هنا أن المحتوى غير صالح للتحويل، لا أن مفتاحًا ما مفقودًا — نوع النص نفسه سليم.",
+        "النوع سليم (نص)؛ TypeError تعني نوعًا خاطئًا، بينما الخلل هنا في محتوى غير صالح للتحويل.",
+        "لا يوجد أي ملف يُفتح في هذا السطر؛ الخطأ من محتوى النص غير القابل للتحويل، لا من ملف مفقود.",
+        ],
+        en: [
+        "",
+        "The failure here is invalid content for conversion, not a missing key — the string's type itself is fine.",
+        "The type is right (text); TypeError means a wrong type, while the defect here is content invalid for conversion.",
+        "No file is opened in this line; the error comes from unconvertible string content, not from a missing file.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "النوع سليم (نص) لكن المحتوى غير صالح للتحويل — وهذا بالضبط تعريف ValueError، لا TypeError.",
@@ -598,6 +654,20 @@ export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["finally", "else", "except", "try"],
         en: ["finally", "else", "except", "try"],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "else لا تجري إلا عند النجاح — فإن فشلت المحاولة لم تُنفَّذ أبدًا، فهي ليست الكتلة التي تجري دائمًا.",
+        "الفشل وحده هو موعد except — ومع السلامة وغياب الخطأ لا تُنفَّذ إطلاقًا.",
+        "try هي المحاولة نفسها التي قد يكون مصيرها الخطأ — وهي ليست النهاية الحتمية التي تُنفَّذ في كل حال.",
+        ],
+        en: [
+        "",
+        "else runs only on success — if the attempt fails it never runs, so it is not the always-running block.",
+        "Failure alone is except's trigger — with safety and no error it never executes at all.",
+        "try is the attempt itself whose fate may be error — it is not the inevitable ending that runs in every case.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "finally هي النهاية الحتمية: تُنفَّذ مع الخطأ ومع السلامة — أما else فلا تجري إلا عند النجاح، و except عند الفشل.",
@@ -615,6 +685,20 @@ export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]> = {
       options: {
         ar: ["جرّبوا العمل مباشرة وتلقّفوا الخطأ إن وقع", "افحصوا كل شرط قبل كل خطوة", "تجنّبوا الأخطاء بإبطاء البرنامج", "ارفعوا استثناء في كل دالة"],
         en: ["Attempt the action directly and catch the error if it happens", "Check every condition before every step", "Avoid errors by slowing the program", "Raise an exception in every function"],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "هذا هو فحص كل شرط مقدمًا — الأسلوب نفسه الذي يستبدله EAFP بمحاولة العمل وتلقّف الخطأ.",
+        "لا وعد في EAFP بتجنّب الأخطاء؛ هي تحاول العمل وتتلقّف الخطأ إن وقع — ولا شيء فيها عن سرعة البرنامج.",
+        "المقصود تلقّف الخطأ بعد محاولة العمل — لا رفع استثناء في كل دالة.",
+        ],
+        en: [
+        "",
+        "That is pre-checking every condition — the very style EAFP replaces with attempting the work and catching the error.",
+        "EAFP promises no avoidance of errors; it attempts the work and catches the error if it happens — nothing about the program's speed.",
+        "The point is catching the error after attempting the work — not raising an exception in every function.",
+        ],
       },
       correctIndex: 0,
       explanation: {

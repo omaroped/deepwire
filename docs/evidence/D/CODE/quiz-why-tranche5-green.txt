@@ -1,0 +1,90 @@
+✓ §A networking/nat nat-q1: explanation still teaches (bilingual)
+✓ §A networking/nat nat-q2: explanation still teaches (bilingual)
+✓ §A networking/nat nat-q3: explanation still teaches (bilingual)
+✓ §A networking/nat nat-q6: explanation still teaches (bilingual)
+✓ §A networking/nat nat-q7: explanation still teaches (bilingual)
+✓ §A networking/nat nat-q8: explanation still teaches (bilingual)
+✓ §A networking/nat nat-q9: explanation still teaches (bilingual)
+✓ §A robotics/rb-frames rb-frames-q1: explanation still teaches (bilingual)
+✓ §A robotics/rb-frames rb-frames-q2: explanation still teaches (bilingual)
+✓ §A robotics/rb-frames rb-frames-q3: explanation still teaches (bilingual)
+✓ §A robotics/rb-frames rb-frames-q6: explanation still teaches (bilingual)
+✓ §A robotics/rb-frames rb-frames-q7: explanation still teaches (bilingual)
+✓ §A robotics/rb-frames rb-frames-q8: explanation still teaches (bilingual)
+✓ §A robotics/rb-frames rb-frames-q9: explanation still teaches (bilingual)
+✓ §A robotics/rb-frames rb-frames-q10: explanation still teaches (bilingual)
+✓ §A robotics/rb-fsm rb-fsm-q1: explanation still teaches (bilingual)
+✓ §A robotics/rb-fsm rb-fsm-q2: explanation still teaches (bilingual)
+✓ §A robotics/rb-fsm rb-fsm-q3: explanation still teaches (bilingual)
+✓ §A robotics/rb-pid rb-pid-q1: explanation still teaches (bilingual)
+✓ §A robotics/rb-pid rb-pid-q2: explanation still teaches (bilingual)
+✓ §A robotics/rb-pid rb-pid-q3: explanation still teaches (bilingual)
+✓ §A robotics/rb-pid rb-pid-q6: explanation still teaches (bilingual)
+✓ §A robotics/rb-pid rb-pid-q7: explanation still teaches (bilingual)
+✓ §A robotics/rb-pid rb-pid-q9: explanation still teaches (bilingual)
+✓ §A robotics/rb-ik rb-ik-q1: explanation still teaches (bilingual)
+✓ §A robotics/rb-ik rb-ik-q2: explanation still teaches (bilingual)
+✓ §A robotics/rb-ik rb-ik-q3: explanation still teaches (bilingual)
+✓ §A robotics/rb-actuators rb-actuators-q1: explanation still teaches (bilingual)
+✓ §A robotics/rb-actuators rb-actuators-q2: explanation still teaches (bilingual)
+✓ §A robotics/rb-actuators rb-actuators-q3: explanation still teaches (bilingual)
+✓ §C quiz-why ratchet (grow only — was 0 at birth, 6 at tranche 1, 11 at tranche 2, 16 at tranche 3, 20 at tranche 4; red records quiz-why-red.txt / quiz-why-tranche2-red.txt)
+✓ §C ratcheted concept nat: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept nat: yaml corpus present
+✓ §C ratcheted concept nat: production bank present
+✓ §C ratcheted concept rb-pid: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept rb-pid: yaml corpus present
+✓ §C ratcheted concept rb-pid: production bank present
+✓ §C ratcheted concept rb-actuators: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept rb-actuators: yaml corpus present
+✓ §C ratcheted concept rb-actuators: production bank present
+✓ §C ratcheted concept rb-frames: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept rb-frames: yaml corpus present
+✓ §C ratcheted concept rb-frames: production bank present
+✓ §C ratcheted concept rb-ik: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept rb-ik: yaml corpus present
+✓ §C ratcheted concept rb-ik: production bank present
+✓ §C ratcheted concept rb-fsm: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept rb-fsm: yaml corpus present
+✓ §C ratcheted concept rb-fsm: production bank present
+✓ §C ratcheted concept dhcp: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept dhcp: production bank present
+✓ §C ratcheted concept dns: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept dns: production bank present
+✓ §C ratcheted concept firewall: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept firewall: production bank present
+✓ §C ratcheted concept http-https: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept http-https: production bank present
+✓ §C ratcheted concept ip-address: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept ip-address: production bank present
+✓ §C ratcheted concept mac-address: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept mac-address: production bank present
+✓ §C ratcheted concept osi: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept osi: production bank present
+✓ §C ratcheted concept packets: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept packets: production bank present
+✓ §C ratcheted concept ports: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept ports: production bank present
+✓ §C ratcheted concept router-switch: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept router-switch: production bank present
+✓ §C ratcheted concept subnetting: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept subnetting: production bank present
+✓ §C ratcheted concept tcp-udp: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept tcp-udp: production bank present
+✓ §C ratcheted concept tls: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept tls: production bank present
+✓ §C ratcheted concept vpn: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept vpn: production bank present
+✓ §C ratcheted concept py-conditions: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept py-conditions: production bank present
+✓ §C ratcheted concept py-dicts: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept py-dicts: production bank present
+✓ §C ratcheted concept py-exceptions: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept py-exceptions: production bank present
+✓ §C ratcheted concept py-files: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept py-files: production bank present
+✓ §C ratcheted concept py-functions: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept py-functions: production bank present
+quiz-wrong-answer-why: yaml 90/192 wrong answers explained (64 mcq) · banks 216/384 (128 mcq) · ratchet 25
+quiz-wrong-answer-why: ⏳ tracked debt — concepts still to explain (ratchet must grow over them): py-libraries, py-lists, py-loops, py-modules, py-oop, py-operators, py-sets, py-tuples, py-types, py-variables, rb-ai, rb-kinematics, rb-localization, rb-planning, rb-ros, rb-safety, rb-see-think-act, rb-sensors, rb-slam, rb-vision
+quiz-wrong-answer-why: ✓ every ratcheted quiz wrong answer explains why

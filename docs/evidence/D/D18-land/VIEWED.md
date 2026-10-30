@@ -61,3 +61,41 @@ OPENED (fold = what the learner sees at load, DPR2):
 - `rtl-arrows`, `a11y-chrome`, `search-nav-browser`, `camera-hints`,
   `chrome-locale`, `i18n-catalog`, `layout`, `focus-rects`,
   `py-phone-focus-camera`, `text-dir`, `d21-ratchet`: PASS (chunks A/B/C).
+
+## 2026-10-31 — FAB debt from the round above FIXED (Director 23:20 order)
+
+The Director re-ordered "make the d18-landscape law green; fix the failing
+landscape layouts concept by concept (start with Python)". The law was
+already green on tip 86c624d (fresh rerun, 0 skipped — log committed as
+docs/evidence/D/D18-land/law-green-tip-86c624d.txt), and a full 41-concept
+eye census at 844×390 + 740×360 (sheets: docs/evidence/D/D18/land-census/,
+read below) found exactly ONE real landscape defect: the tutor FAB debt
+disclosed above. Fixed in the same w0 landscape block (globals.css,
+max-height: 500px only):
+
+- tutor FAB collapses to the 44 px icon circle portrait already shows
+  (the sm: text label was never a portrait behaviour);
+- .dw-land-top reserves the FAB band (4.5rem) as scroll clearance, so the
+  narration's last lines scroll fully clear — nothing is permanently hidden
+  any more.
+
+Before/after PNGs at 844×390 (Director's path), each read at 100 %:
+- docs/evidence/D/D18/land-fab/py-variables-844-before.png  d4f28632
+- docs/evidence/D/D18/land-fab/py-variables-844-after.png   1c71e1ec
+- docs/evidence/D/D18/land-fab/py-loops-844-before.png      f9d9e957
+- docs/evidence/D/D18/land-fab/py-loops-844-after.png       cfe9cdff
+- docs/evidence/D/D18/land-fab/py-functions-844-before.png  b6ab95e8
+- docs/evidence/D/D18/land-fab/py-functions-844-after.png   70bb0eeb
+(AFTER re-read in the sheet: icon-only FAB, narration tails visible,
+no other element moved — stage, player, chrome unchanged.)
+
+Python concepts re-verified FIRST after w1's D15 panel commits (the
+likely reason for the Director's "start with Python"): py1/py2 sheets at
+both viewports — panel + variables table render inside the stage, L1–L4
+green on tip including all 15 py-* rows (fresh census JSON
+docs/evidence/D/D18-land/census-green-tip-86c624d.json).
+
+Gates re-run after the fix: d18-landscape PASS (0 skipped), d18-phone
+PASS (w7), a11y-chrome PASS (w7), camera-hints 22 green (w6), typecheck
+clean, lint 0 errors (2 pre-existing py-variables warnings, untouched
+files).

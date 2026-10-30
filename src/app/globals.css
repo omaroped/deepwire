@@ -1020,7 +1020,7 @@ html[data-focus] svg.dw-stage-svg {
 @media (max-height: 500px) {
   :root { --dw-land-chrome: 140px; }
   /* compact chrome above the stage */
-  .dw-land-top { padding-top: 0.5rem; padding-bottom: 1rem; }
+  .dw-land-top { padding-top: 0.5rem; padding-bottom: 4.5rem; }
   .dw-land-header { padding-top: 0.25rem; padding-bottom: 0.25rem; margin-bottom: 0.5rem; }
   .dw-land-titlebar { padding-top: 0.25rem; padding-bottom: 0.25rem; }
   .dw-land-stagepad { padding: 0.25rem; }
@@ -1051,4 +1051,24 @@ html[data-focus] svg.dw-stage-svg {
     border-width: 1px;
     border-radius: 0.75rem;
   }
+  /* the fixed tutor FAB (end-5, h-13 + py-3 ≈ 72 px band) sat on the
+     narration column in landscape — the 1rem page padding could never
+     scroll the last lines clear of it, so the FAB permanently covered
+     the paragraph tail (worst where narration is longest: the python
+     concepts; census sheets docs/evidence/D/D18/land-census/). In
+     landscape the FAB becomes the same 44 px icon circle the portrait
+     phone already shows (the sm: label is portrait-desktop only), and
+     the lesson page reserves the FAB band as scroll clearance so the
+     whole narration stays readable (4.5rem on .dw-land-top above).
+     Portrait floors (w7) and desktop are untouched: this block only
+     engages at max-height 500 px. */
+  [data-tutor-fab] {
+    bottom: 0.75rem;
+    height: 44px;
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  [data-tutor-fab] > span { display: none; }
 }

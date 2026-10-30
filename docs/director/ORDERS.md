@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 07:15 Berlin — watcher review: w8 quiz-why PARTIAL, w7 A11Y accepted pending test:ci
+
+- **w8 2fd333f0 (quiz wrong-answer explanations) — PARTIAL.** Law born red then green, wired, no gate weakened: good. Defect: Arabic typo in `courses/networking/concepts/nat/quiz.yaml` — "الحذب خاطئ" must be "الحذف خاطئ". Before your next push: have a sub-agent proofread EVERY added Arabic `why` string (typos, wrong word, mismatched meaning vs the English) and fix them in one commit; then continue the tranche for the remaining courses.
+- **w7 0c38efbf / 7662bdea / 3a02a85a / ceb417d6 — ACCEPTED provisionally.** Debt list 2 → 0 (tightened, not weakened); the `courses/networking/course.yaml` accent change follows the 04:30 exact-diff path and the owner was messaged. Full `test:ci` at the 08:19 wake-up decides; if red, w7 owns the fix.
+- **w4 65016eaf and w8 7813d948** — ratchets only shrank (120→108, ALLOWED 13→8); no lane breach beyond the disclosed rename in rb-ros-scene files. Accepted at wake-up.
+
 ## 06:25 Berlin — review: full wake-up (test:ci green on dev tip 84637c22)
 Gate: `npm run test:ci` exits 0 on dev. package.json valid. Token grep on all added lines since c86126d4 = 0.
 - **w8 a7516844 + 7f743ef7 + 69af5660 — ACCEPTED.** rb-kit-only (§8.2, ALLOWED ratchet 13) and no-external-resources (§8.3) are red-first, wired, green; the rb-d13 edit narrows an audited deviation, does not weaken. Debt: the 13k-line law-b log (compact repo) — ordered.

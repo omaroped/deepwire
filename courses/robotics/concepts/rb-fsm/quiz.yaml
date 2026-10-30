@@ -4,30 +4,30 @@ questions:
     kind: mcq
     prompt: { ar: "كم حالة يعيشها الروبوت في آلة الحالات في أي لحظة واحدة؟", en: "How many states does the robot occupy in a state machine at any single instant?" }
     options:
-      - { ar: "كل الحالات دفعة واحدة بأدوار صغيرة", en: "All of them at once, each with a small role" }
+      - { ar: "كل الحالات دفعة واحدة بأدوار صغيرة", en: "All of them at once, each with a small role", why: { ar: "الآلة لا تعيش في كل الحالات دفعة واحدة، بل تنتقل بينها عند حدوث حدث", en: "A state machine doesn't occupy all states simultaneously; it transitions between them on events" } }
       - { ar: "حالة واحدة فقط — والبقية تنتظر أحداثها في صمت", en: "Exactly one — the rest wait silently for their events" }
-      - { ar: "حالتان عند وقوع كل حدث", en: "Two whenever an event fires" }
-      - { ar: "بقدر عدد حساساته", en: "As many as its sensors" }
+      - { ar: "حالتان عند وقوع كل حدث", en: "Two whenever an event fires", why: { ar: "لا توجد حالتان تعيشان معًا عند حدوث حدث، بل انتقال من حالة واحدة فقط", en: "Two states don't coexist when an event fires; only one transition occurs at a time" } }
+      - { ar: "بقدر عدد حساساته", en: "As many as its sensors", why: { ar: "عدد الحالات لا يعتمد على عدد الحساسات، بل على تصميم الآلة", en: "State count isn't determined by sensor quantity, but by the machine's design" } }
     correctIndex: 1
     explanation: { ar: "قائمة أوضاع مسمّاة يعيش الروبوت واحدة منها فقط في كل لحظة، والانتقالات هي الأسهم المسموح بينها — خريطة يقفز فيها من جزيرة إلى جزيرة.", en: "A list of named modes of which the robot occupies exactly one at any instant, with transitions as the permitted arrows — a map it leaps across from island to island." }
   - id: rb-fsm-q2
     kind: mcq
     prompt: { ar: "ما «الحدث» الذي يقلب حالة الروبوت؟", en: "What is the «event» that flips a robot's state?" }
     options:
-      - { ar: "اسم الحالة التي يعيشها الروبوت", en: "The name of the state the robot lives in" }
-      - { ar: "السهم المسموح من حالة إلى أخرى", en: "The permitted arrow from one state to another" }
+      - { ar: "اسم الحالة التي يعيشها الروبوت", en: "The name of the state the robot lives in", why: { ar: "اسم الحالة لا يقلبها، بل الحدث الذي يحدث أثناء وجودها", en: "State names don't trigger transitions; events during state occupation do" } }
+      - { ar: "السهم المسموح من حالة إلى أخرى", en: "The permitted arrow from one state to another", why: { ar: "السهم هو الانتقال نفسه، وليس الحدث الذي يسببه", en: "The arrow represents the transition itself, not the event causing it" } }
       - { ar: "قراءة حساس، أو مؤقّت انتهى، أو أمر خارجي يصله", en: "A sensor reading, an expired timer, or an external command reaching it" }
-      - { ar: "سلوك الروبوت داخل الحالة الواحدة", en: "The robot's behavior inside one state" }
+      - { ar: "سلوك الروبوت داخل الحالة الواحدة", en: "The robot's behavior inside one state", why: { ar: "السلوك داخل الحالة لا يقلبها، بل الحدث الخارجي", en: "Intra-state behavior doesn't trigger transitions; external events do" } }
     correctIndex: 2
     explanation: { ar: "الحدث ما يقلب الحالة: حساس رصد حاجزًا، أو مؤقّت نفد، أو أمر بدء مهمة. أما الانتقال فهي القفزة نفسها، والحالة هي الموضع المسمّى.", en: "An event is what flips the state: a sensor spotting an obstacle, a timer expiring, a mission-start command. The transition is the jump itself; the state is the named place." }
   - id: rb-fsm-q3
     kind: mcq
     prompt: { ar: "لماذا نفضّل خريطة الحالات على شرطية عملاقة متشعبة؟", en: "Why do we prefer the state-machine map over a giant nested conditional?" }
     options:
-      - { ar: "لأنها تعمل بسرعة أكبر على المعالج", en: "Because it runs faster on the processor" }
+      - { ar: "لأنها تعمل بسرعة أكبر على المعالج", en: "Because it runs faster on the processor", why: { ar: "السرعة ليست سبب التفضيل، بل الوضوح والتصحيح", en: "Speed isn't the reason for preference; clarity and debuggability are" } }
       - { ar: "لأنها حتمية: من الحالة نفسها والحدث نفسه ينتج الانتقال نفسه دائمًا — فتسهل القراءة والتصحيح", en: "Because it is deterministic: the same state plus the same event always yields the same transition — easy to read and debug" }
-      - { ar: "لأنها تلغي الحاجة إلى الحساسات", en: "Because it removes the need for sensors" }
-      - { ar: "لأنها تجعل الروبوت يتنبأ بالمستقبل", en: "Because it lets the robot predict the future" }
+      - { ar: "لأنها تلغي الحاجة إلى الحساسات", en: "Because it removes the need for sensors", why: { ar: "الحساسات ضرورية للكشف عن الأحداث التي تقلب الحالات", en: "Sensors remain necessary to detect events that trigger state changes" } }
+      - { ar: "لأنها تجعل الروبوت يتنبأ بالمستقبل", en: "Because it lets the robot predict the future", why: { ar: "الروبوت لا يتنبأ بالمستقبل، بل يتفاعل مع الحاضر", en: "Robots don't predict the future; they react to present events" } }
     correctIndex: 1
     explanation: { ar: "كل حالة تعرف خروجها المسموح والسلوك حتمي قابل للتصحيح — بعكس الشرطية العملاقة التي تختنق في أعشاشها. والروبوت لا يندم على الماضي ولا يتوقع المستقبل.", en: "Every state knows its permitted exit and behavior stays predictable and debuggable — unlike a giant if/else nest that chokes on itself. The robot neither mourns the past nor predicts the future." }
   - id: rb-fsm-q4

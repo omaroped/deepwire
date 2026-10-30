@@ -130,6 +130,13 @@ function QuestionCard({
               {correct ? <Check className="h-4 w-4 shrink-0" /> : <X className="h-4 w-4 shrink-0" />}
               <p className="text-sm font-bold">{correct ? dict.quiz.correct : dict.quiz.wrong}</p>
             </div>
+            {!correct && q.type === "mcq" && answer?.type === "mcq" &&
+             answer.choice !== null && q.wrongWhy?.[lang]?.[answer.choice] ? (
+              <div className="mt-2 rounded-xl border-s-[3px] border-[var(--danger)]/60 bg-[var(--panel)] p-3.5">
+                <p className="text-xs font-bold text-[var(--ink-3)]">{dict.quiz.whyWrong}</p>
+                <p className="mt-1 text-sm leading-[1.85] text-[var(--ink-2)]">{q.wrongWhy[lang][answer.choice]}</p>
+              </div>
+            ) : null}
             <div className="mt-2 rounded-xl border-s-[3px] border-[var(--accent)] bg-[var(--panel)] p-3.5">
               <p className="text-xs font-bold text-[var(--ink-3)]">{dict.quiz.explanation}</p>
               <p className="mt-1 text-sm leading-[1.85] text-[var(--ink-2)]">{q.explanation[lang]}</p>

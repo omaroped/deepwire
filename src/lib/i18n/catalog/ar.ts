@@ -133,6 +133,7 @@ export const ar = {
       correct: "إجابة صحيحة!",
       wrong: "ليست الإجابة الصحيحة — حاول مرة أخرى",
       explanation: "التوضيح",
+      whyWrong: "لماذا هذا الخيار خطأ",
       score: "النتيجة",
       retry: "أعد المحاولة",
       finished: "أنهيت الاختبار",

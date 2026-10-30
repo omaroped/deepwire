@@ -35,7 +35,11 @@ export const ROBOTICS_NEW_QUIZZES: Record<string, QuizQuestion[]> = {
           "The pulse commands a new servo angle — a servo reads one pulse's width inside a 20 ms frame, not a continuous wave",
         ],
       },
-      correctIndex: 0,
+            wrongWhy: {
+        ar: ["", "التواتر ثابت عند 500 Hz، فالتغيير ليس في التواتر بل في زمن البقاء المرتفع.", "التباطؤ أمر مقصود وليس عطلًا، فالدرايفر يتحكم في السرعة بدقة.", "السيرفو يقرأ عرض نبضة واحدة فقط، لا موجة متتالية، فالإطار 20 ms وليس 2 ms."],
+        en: ["", "The frequency is fixed at 500 Hz, so the change is not in frequency but in the HIGH time.", "The slowdown is a commanded state, not a fault, so the driver precisely controls the speed.", "The servo reads only one pulse's width, not a continuous wave; the frame is 20 ms, not 2 ms."],
+      },
+correctIndex: 0,
       explanation: {
         ar: "اتساع الزمن المرتفع من كل دورة 2 ms يعني duty أكبر فجهدًا متوسطًا أعلى: 60% تعطي ω = 7.2 rad/s. التواتر ثابت عند 500 Hz، وأمر السيرفو نبضة واحدة في إطار 20 ms لا موجة.",
         en: "A wider HIGH slice of each 2 ms period means a larger duty and a higher average voltage: 60% gives ω = 7.2 rad/s. The frequency stays fixed at 500 Hz, and a servo command is one pulse in a 20 ms frame, not a wave.",
@@ -63,7 +67,11 @@ export const ROBOTICS_NEW_QUIZZES: Record<string, QuizQuestion[]> = {
           "Mixed units: the 2500 µs width is not an angle — about 11.1 µs per degree",
         ],
       },
-      correctIndex: 0,
+            wrongWhy: {
+        ar: ["", "زاوية السيرفو عند 90° عند النصف 1500 µs، لا عند أقصى النافذة 2500 µs.", "السيرفو هواة لا يدور 360°، بل يقتصر على 180° كحد أقصى.", "عرض النبضة 2500 µs ليس زاوية، بل يجب تحويله بمعامل 11.1 µs لكل درجة."],
+        en: ["", "The servo angle is 90° at the midpoint 1500 µs, not at the window's end 2500 µs.", "A hobby servo cannot rotate 360°; it's limited to 180° maximum.", "The pulse width of 2500 µs is not an angle; it must be converted using 11.1 µs per degree."],
+      },
+correctIndex: 0,
       explanation: {
         ar: "الخريطة خطية: 500 µs → 0° و1500 µs → 90° و2500 µs → 180°، أي 11.1 µs لكل درجة تقريبًا. والزاوية فوق 180° خارج نافذة السيرفو، والدوران الكامل ليس من نصيبه.",
         en: "The mapping is linear: 500 µs → 0°, 1500 µs → 90°, 2500 µs → 180° — about 11.1 µs per degree. An angle beyond 180° is outside the servo window; a full turn is not a hobby servo's job.",
@@ -91,7 +99,11 @@ export const ROBOTICS_NEW_QUIZZES: Record<string, QuizQuestion[]> = {
           "An overload pulls it back to the last correct step automatically — overload loses a step and the count starts lying",
         ],
       },
-      correctIndex: 0,
+            wrongWhy: {
+        ar: ["", "المقاومة المتغيرة للسيرفو، وليس للستيبر، فالستيبر يعتمد على العدّ وليس القياس.", "الستيبر لا يقيس أثناء الحركة، بل يتحرك خطوات ثابتة أو لا يتحرك إطلاقًا.", "الحمل الزائد لا يعيد الستيبر إلى آخر خطوة، بل يفقد خطوة فيكذب العدّ."],
+        en: ["", "The variable resistor is for the servo, not the stepper; the stepper relies on counting, not measurement.", "The stepper does not measure while moving; it moves in fixed steps or not at all.", "An overload doesn't return the stepper to the last step; it loses a step, making the count lie."],
+      },
+correctIndex: 0,
       explanation: {
         ar: "الدقة هنا هندسة لا قياس: الخطوة 1.8° ثابتة (200 نبضة = 360°)، فالعدّ يعرف الموضع مفتوح الحلقة. المقاومة المتغيرة للسيرفو، والحمل الزائد يفقد خطوات فيكذب العدّ.",
         en: "The precision is geometry, not measurement: the 1.8° step is fixed (200 pulses = 360°), so counting knows the position open-loop. The potentiometer belongs to the servo — and an overload loses steps, making the count lie.",
@@ -325,7 +337,11 @@ export const ROBOTICS_NEW_QUIZZES: Record<string, QuizQuestion[]> = {
           "The time the system takes to settle",
         ],
       },
-      correctIndex: 0,
+            wrongWhy: {
+        ar: ["", "المتحكم لا يتحكم في سرعة المحرك بل في الفرق بين القيمتين.", "عدد الحساسات ليس له علاقة بالخطأ الذي يعيش عليه المتحكم.", "زمن الاستقرار نتيجة للتحكم وليس الخطأ الذي يعيش عليه المتحكم."],
+        en: ["", "The controller controls the error, not the motor speed.", "Sensor count doesn't affect the controller's error signal.", "Settling time is a result, not the controller's error."],
+      },
+correctIndex: 0,
       explanation: {
         ar: "المتحكم لا يرى العالم؛ يرى رقمًا واحدًا: الفرق بين ما أريد وما أقيسه. كل قراره مشتق من هذا الرقم وحده.",
         en: "The controller cannot see the world; it sees one number: the gap between what is wanted and what is measured. Every decision derives from that number alone.",
@@ -353,7 +369,11 @@ export const ROBOTICS_NEW_QUIZZES: Record<string, QuizQuestion[]> = {
           "None of them; the sensor wipes the drift",
         ],
       },
-      correctIndex: 1,
+            wrongWhy: {
+        ar: ["P يعاقب الخطأ الحالي ولا يراكم أخطاء الماضي.", "", "D يستشعر سرعة تغير الخطأ ولا يراكم الأخطاء.", "الحساس يكتشف الخطأ لكنه لا يمحو الانحراف الدائم."],
+        en: ["P punishes current error but doesn't accumulate past errors.", "", "D senses error change rate but doesn't accumulate errors.", "The sensor detects error but doesn't eliminate drift."],
+      },
+correctIndex: 1,
       explanation: {
         ar: "التكامل I يراكم ذكرى الأخطاء الصغيرة حتى يمحو خطأ الحالة المستقرة — ثمنه أنه يبطئ الاستقرار. أما P فيعاقب الخطأ الحالي، وD يستشعر سرعة تغيره.",
         en: "The integral I accumulates the memory of small errors until steady-state error is gone — priced in slower settling. P punishes the current error; D senses how fast it changes.",
@@ -381,7 +401,11 @@ export const ROBOTICS_NEW_QUIZZES: Record<string, QuizQuestion[]> = {
           "No term does; only a faster sensor helps",
         ],
       },
-      correctIndex: 2,
+            wrongWhy: {
+        ar: ["زيادة P تزيد الاهتزاز لأنها تزيد القوة دون مكابح.", "I يبطئ الاستقرار ويمكن أن يزيد التذبذب إذا زاد.", "", "D هو المصحح الوحيد الذي يستشعر سرعة تغير الخطأ ويكبح."],
+        en: ["More P increases oscillation as it adds force without braking.", "I slows settling and may increase oscillation if raised.", "", "D is the only term sensing error change rate and braking."],
+      },
+correctIndex: 2,
       explanation: {
         ar: "P القوي يمنح سرعة واهتزازًا معًا، وD هو المكبح الذي يهدّئ الرنين — وإن ضُخّم فسيضخّم الضجيج بدل أن يخمده. الضبط فن لا ورقة.",
         en: "Strong P buys speed and shaking together; D is the brake that calms the ringing — pushed too far, it amplifies noise instead. Tuning is craft, not paper.",
@@ -469,7 +493,11 @@ export const ROBOTICS_NEW_QUIZZES: Record<string, QuizQuestion[]> = {
           "As many as its sensors",
         ],
       },
-      correctIndex: 1,
+            wrongWhy: {
+        ar: ["الآلة تُشغّل حالة واحدة بالضبط في كل لحظة — البقية صامتة تنتظر أحداثها، لا أدوار متزامنة", "", "الحدث يقلب انتقالًا واحدًا فقط — حالتان لا تعيشان معًا أبدًا", "عدد الحالات يعتمد على التصميم وليس على عدد الحساسات"],
+        en: ["The machine occupies exactly one state at any instant — the rest wait silently for their events, never roles in parallel", "", "An event flips exactly one transition — two states never coexist", "Number of states depends on design, not on sensor count"],
+      },
+correctIndex: 1,
       explanation: {
         ar: "قائمة أوضاع مسمّاة يعيش الروبوت واحدة منها فقط في كل لحظة، والانتقالات هي الأسهم المسموح بينها — خريطة يقفز فيها من جزيرة إلى جزيرة.",
         en: "A list of named modes of which the robot occupies exactly one at any instant, with transitions as the permitted arrows — a map it leaps across from island to island.",
@@ -497,7 +525,11 @@ export const ROBOTICS_NEW_QUIZZES: Record<string, QuizQuestion[]> = {
           "The robot's behavior inside one state",
         ],
       },
-      correctIndex: 2,
+            wrongWhy: {
+        ar: ["اسم الحالة هو الموضع وليس المحفز للانتقال", "السهم هو الانتقال وليس الحدث الذي يسبقه", "", "السلوك داخل الحالة هو نتيجة الحالة وليس محفزًا للتغيير"],
+        en: ["State name is the position, not the trigger for transition", "Arrow represents transition, not the event that triggers it", "", "Behavior within a state is a result of being in that state, not a trigger"],
+      },
+correctIndex: 2,
       explanation: {
         ar: "الحدث ما يقلب الحالة: حساس رصد حاجزًا، أو مؤقّت نفد، أو أمر بدء مهمة. أما الانتقال فهي القفزة نفسها، والحالة هي الموضع المسمّى.",
         en: "An event is what flips the state: a sensor spotting an obstacle, a timer expiring, a mission-start command. The transition is the jump itself; the state is the named place.",
@@ -525,7 +557,11 @@ export const ROBOTICS_NEW_QUIZZES: Record<string, QuizQuestion[]> = {
           "Because it lets the robot predict the future",
         ],
       },
-      correctIndex: 1,
+            wrongWhy: {
+        ar: ["السرعة تعتمد على التنفيذ وليس على بنية الآلة", "", "الحساسات ضرورية لتحديد الأحداث التي تسبب الانتقالات", "الآلة لا تنبأ بالمستقبل، فهي تستجيب للأحداث الحالية فقط"],
+        en: ["Performance depends on implementation, not machine structure", "", "Sensors are necessary to detect events that cause transitions", "State machines don't predict future; they only respond to current events"],
+      },
+correctIndex: 1,
       explanation: {
         ar: "كل حالة تعرف خروجها المسموح والسلوك حتمي قابل للتصحيح — بعكس الشرطية العملاقة التي تختنق في أعشاشها. والروبوت لا يندم على الماضي ولا يتوقع المستقبل.",
         en: "Every state knows its permitted exit and behavior stays predictable and debuggable — unlike a giant if/else nest that chokes on itself. The robot neither mourns the past nor predicts the future.",
@@ -615,7 +651,11 @@ export const ROBOTICS_NEW_QUIZZES: Record<string, QuizQuestion[]> = {
           "Nothing at all",
         ],
       },
-      correctIndex: 1,
+            wrongWhy: {
+        ar: ["مكان الكرة في الغرفة ثابت لم يتحرك — ما قفز هو رقمها داخل إطار الكاميرا الدائر", "", "الإطار العالمي ثابت، لم يتغير بتغيير موضع الكاميرا فقط.", "شيء تغير بالضبط، وهو مواقع الكائنات في إطار الكاميرا."],
+        en: ["The ball's spot in the room never moved — what leapt is its number inside the camera's turning frame", "", "The world frame is fixed; it didn't change with the camera's position change only.", "Something did change: the positions of objects in the camera's frame."],
+      },
+correctIndex: 1,
       explanation: {
         ar: "كل قياس جواب عن سؤال «بِنسبة إلى مَن؟»؛ حين تدور الكاميرا تدور منظومة محاورها فتقفز أرقام الكرة في إطارها بينما مكانها في الغرفة ثابت.",
         en: "Every measurement answers «relative to whom?»; when the camera turns, its axis rig turns with it, so the ball's numbers in its frame leap while its spot in the room stays put.",
@@ -643,7 +683,11 @@ export const ROBOTICS_NEW_QUIZZES: Record<string, QuizQuestion[]> = {
           "Force and torque",
         ],
       },
-      correctIndex: 0,
+            wrongWhy: {
+        ar: ["", "التحويل لا يتعلق بالسرعة أو التسارع، بل بالموقع والزاوية.", "التحويل لا يعتمد على بيانات الكاميرا أو الليدار، بل على العلاقة الهندسية.", "التحويل يتعلق بالموقع والزاوية، وليس بالقوى أو العزوم."],
+        en: ["", "Transforms relate to position and angle, not speed or acceleration.", "Transforms depend on geometric relationships, not camera or lidar data.", "Transforms concern position and angle, not forces or torques."],
+      },
+correctIndex: 0,
       explanation: {
         ar: "التحويل علاقة واحدة بين إطارين: إزاحة تقرّب الأطر وزاوية توازح الميل — احفظها وصار بإمكانك ترجمة أي نقطة بين الإطارين.",
         en: "A transform is one relationship between two frames: a translation closing the gap and a rotation squaring the tilt — memorize it and you can convert any point between them.",
@@ -671,7 +715,11 @@ export const ROBOTICS_NEW_QUIZZES: Record<string, QuizQuestion[]> = {
           "It asks the camera for one global correct number",
         ],
       },
-      correctIndex: 2,
+            wrongWhy: {
+        ar: ["لا يحتاج الروبوت لقياس جديد، بل يعتمد على التحويلات المحفوظة.", "لا يحفظ كل التحويلات الممكنة، بل يبنيها عند الحاجة.", "", "الكاميرا لا تعطي أرقامًا عالمية، بل تعطي أرقامًا في إطارها فقط."],
+        en: ["The robot doesn't need new measurements; it relies on stored transforms.", "It doesn't memorize all possible transforms; it builds them as needed.", "", "Cameras don't provide global numbers; they give numbers in their frame only."],
+      },
+correctIndex: 2,
       explanation: {
         ar: "لا نحفظ تحويلًا لكل زوج؛ تكفي الشجرة: كل عقدة إطار وكل فرع تحويل، وسؤال «أين؟» يُجاب بالمشي على الفروع وجمع التحويلات.",
         en: "No transform is memorized per pair; the tree suffices: every node a frame, every branch a transform — any «where?» is answered by walking the branches and collecting transforms.",
@@ -905,7 +953,11 @@ export const ROBOTICS_NEW_QUIZZES: Record<string, QuizQuestion[]> = {
           "The image is known — what is the object's name?",
         ],
       },
-      correctIndex: 1,
+            wrongWhy: {
+        ar: ["هذه هي المسألة الأمامية FK: الزوايا معلومة والموضع مجهول — عكس سؤال الاختيار العكسي تمامًا", "", "العزم ليس مجهولًا في العكسية، بل هو ناتج عنها وليس هدفها.", "التعرف على الصورة مهمة رؤية، وليست جزءًا من الحركة العكسية."],
+        en: ["That is forward FK: angles known, position unknown — the exact opposite of the inverse question", "", "Torque isn't the unknown in IK; it's a result of it, not its goal.", "Image recognition is a vision task, not part of inverse kinematics."],
+      },
+correctIndex: 1,
       explanation: {
         ar: "قلبوا السؤال رأسًا على عقب: في الأمامية تعرفون الزوايا وتبحثون عن الموضع؛ في العكسية الهدف أمامكم والزوايا هي المجهول — كل التقاط صندوق يبدأ بهذا السؤال.",
         en: "Flip the question upside down: forward takes angles to position; inverse takes the target in front of you and makes the angles the unknown — every box pick starts with it.",
@@ -933,7 +985,11 @@ export const ROBOTICS_NEW_QUIZZES: Record<string, QuizQuestion[]> = {
           "The solver grants both solutions together",
         ],
       },
-      correctIndex: 2,
+            wrongWhy: {
+        ar: ["رفع المرفق لا يحل مشكلة تجاوز الحد الأقصى للمدى.", "خفض المرفق لا يحل مشكلة تجاوز الحد الأقصى للمدى.", "", "الحلول المزدوجة موجودة فقط عندما يكون الهدف في المدى."],
+        en: ["Elbow-up doesn't solve the maximum reach problem.", "Elbow-down doesn't solve the maximum reach problem.", "", "Dual solutions exist only when the target is within reach."],
+      },
+correctIndex: 2,
       explanation: {
         ar: "تبسط الذراع مستقيمة وتتوقف — الهدف خارج نطاق الوصول ببساطة. لهذا يفحص الحلّال النطاق أولًا قبل أي حساب.",
         en: "The arm straightens and stops — the target is simply out of the workspace. That is why the solver checks the workspace before any math.",
@@ -961,7 +1017,11 @@ export const ROBOTICS_NEW_QUIZZES: Record<string, QuizQuestion[]> = {
           "A network error stopping the solver",
         ],
       },
-      correctIndex: 0,
+            wrongWhy: {
+        ar: ["", "الأهداف غير المرئية لا تسبب التفرد، بل قد لا توجد لها حلول.", "محرك يدور بلا توقف مشكلة في التحكم، وليست حالة تفرد.", "أخطاء الشبكة توقف الحلّال، لكنها لا تحدد حالات التفرد."],
+        en: ["", "Invisible targets don't cause singularities; they may just have no solution.", "A spinning motor is a control problem, not a singularity.", "Network errors stop the solver but don't define singularities."],
+      },
+correctIndex: 0,
       explanation: {
         ar: "عند الامتداد الكامل تنكمش حركتان في واحدة، وحركة صغيرة في الهدف تطلب تأرجحًا هائلًا في الزوايا — لهذا يختار الحلّال الأبعد عن التفرد والعوائق.",
         en: "At full extension two motions collapse into one, and a tiny move of the target demands a wild swing of the angles — so the solver picks the solution farthest from singularities and obstacles.",

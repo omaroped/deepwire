@@ -5,29 +5,29 @@ questions:
     prompt: { ar: "في حلقة التحكم المغلقة، ما «الخطأ» الذي يعيش عليه المتحكم؟", en: "In a closed control loop, what is the «error» the controller lives on?" }
     options:
       - { ar: "الفريق اللحظي بين القيمة المطلوبة والقيمة المقيسة", en: "The instantaneous gap between the setpoint and the measured value" }
-      - { ar: "سرعة دوران المحرك في تلك اللحظة", en: "The motor's spin speed at that instant" }
-      - { ar: "عدد الحساسات المتصلة بالمتحكم", en: "The number of sensors wired to the controller" }
-      - { ar: "الزمن الذي يأخذه النظام للاستقرار", en: "The time the system takes to settle" }
+      - { ar: "سرعة دوران المحرك في تلك اللحظة", en: "The motor's spin speed at that instant", why: { ar: "سرعة المحرك قراءة حساس لا تمثل الفرق بين القيمتين", en: "Motor speed is a sensor reading, not the gap between setpoint and measured" } }
+      - { ar: "عدد الحساسات المتصلة بالمتحكم", en: "The number of sensors wired to the controller", why: { ar: "عدد الحساسات لا يؤثر على الخطأ الذي يعيش عليه المتحكم", en: "Sensor count has no bearing on the controller's error calculation" } }
+      - { ar: "الزمن الذي يأخذه النظام للاستقرار", en: "The time the system takes to settle", why: { ar: "زمن الاستقرار نتيجة وليس الوقود الذي يعيش عليه المتحكم", en: "Settling time is a result, not the fuel the controller lives on" } }
     correctIndex: 0
     explanation: { ar: "المتحكم لا يرى العالم؛ يرى رقمًا واحدًا: الفرق بين ما أريد وما أقيسه، وكل قراره منه. سرعة المحرك قراءة حساس لا فروقًا، وعدّ الحساسات لا يدخل المعادلة، وزمن الاستقرار نتيجة لاحقة لا وقودًا.", en: "The controller sees one number: the gap between wanted and measured — every decision derives from it. Motor speed is a sensor reading, not a gap; sensor count never enters; settling time is a result, not fuel." }
   - id: rb-pid-q2
     kind: mcq
     prompt: { ar: "أي مصحّح في PID يراكم خطأ الماضي الصغير الذي لا ينتهي ويمحو الانحراف الدائم؟", en: "Which PID term accumulates the small past error that never dies and wipes out permanent drift?" }
     options:
-      - { ar: "التناسب P", en: "The proportional term P" }
+      - { ar: "التناسب P", en: "The proportional term P", why: { ar: "P يعاقب الخطأ الحالي ولا يراكم أخطاء الماضي", en: "P punishes the current error, it doesn't accumulate past errors" } }
       - { ar: "التكامل I", en: "The integral term I" }
-      - { ar: "الاشتقاق D", en: "The derivative term D" }
-      - { ar: "لا يفعل ذلك أي منها؛ الحساس هو الذي يمحو الانحراف", en: "None of them; the sensor wipes the drift" }
+      - { ar: "الاشتقاق D", en: "The derivative term D", why: { ar: "D يستشعر سرعة تغير الخطأ ولا يراكم قيمته", en: "D senses how fast the error changes, it doesn't accumulate its value" } }
+      - { ar: "لا يفعل ذلك أي منها؛ الحساس هو الذي يمحو الانحراف", en: "None of them; the sensor wipes the drift", why: { ar: "الحساس يقيس الخطأ ولا يمحوه ولا يراكمه", en: "The sensor only measures error, it doesn't wipe or accumulate it" } }
     correctIndex: 1
     explanation: { ar: "التكامل I يراكم ذكرى الأخطاء الصغيرة حتى يمحو خطأ الحالة المستقرة — ثمنه أنه يبطئ الاستقرار. أما P فيعاقب الخطأ الحالي، وD يستشعر سرعة تغيره، والحساس يقيس ولا يمحو.", en: "The integral I accumulates the memory of small errors until steady-state error is gone — priced in slower settling. P punishes the current error; D senses how fast it changes; the sensor only sees the drift." }
   - id: rb-pid-q3
     kind: mcq
     prompt: { ar: "زاد أحد المعاملات فصارت الاستجابة تتجاوز خط الهدف وترن حوله كسيارة على جليد — أي مصحّح يخمد هذا التذبذب؟", en: "One gain was raised and now the response overshoots the setpoint line and rings around it like a car on ice — which term damps this oscillation?" }
     options:
-      - { ar: "زيادة P أكثر — قوة أكبر تعني ثباتًا أكبر", en: "More P — more force means more stability" }
-      - { ar: "زيادة I ليمحو الانحراف", en: "More I, so the drift is wiped out" }
+      - { ar: "زيادة P أكثر — قوة أكبر تعني ثباتًا أكبر", en: "More P — more force means more stability", why: { ar: "زيادة P تزيد من الاهتزازات والتجاوز لا تثبت النظام", en: "More P increases oscillations and overshoot, it doesn't stabilize" } }
+      - { ar: "زيادة I ليمحو الانحراف", en: "More I, so the drift is wiped out", why: { ar: "زيادة I تزيد من التراكم مما يزيد التذبذب", en: "More I increases accumulation, which worsens oscillations" } }
       - { ar: "زيادة D — الاشتقاق يستشعر سرعة تغير الخطأ ويكبح قبل التجاوز", en: "More D — the derivative senses how fast the error changes and brakes before overshoot" }
-      - { ar: "لا مصحّح يفعل؛ الحل حساس أسرع فقط", en: "No term does; only a faster sensor helps" }
+      - { ar: "لا مصحّح يفعل؛ الحل حساس أسرع فقط", en: "No term does; only a faster sensor helps", why: { ar: "الحساس الأسرع لا يغير رياضيات الحلقة ولا يخمد الرنين", en: "A faster sensor doesn't change the loop math or dampen oscillations" } }
     correctIndex: 2
     explanation: { ar: "P القوي يمنح سرعة واهتزازًا معًا، وD هو المكبح الذي يهدّئ الرنين — وإن أُفرط فيه ضخّم الضجيج. وI يراكم فلا يخمد، والحساس الأسرع لا يغيّر رياضيات الحلقة — الضبط فن لا ورقة.", en: "Strong P buys speed and shaking together; D is the brake that calms the ringing — pushed too far, it amplifies noise instead. I accumulates, it never damps, and a faster sensor changes none of the loop's math. Tuning is craft, not paper." }
   - id: rb-pid-q4
@@ -58,10 +58,10 @@ questions:
     kind: mcq
     prompt: { ar: "في إطار مجمّد من مخطط الخطأ: ثلاثة آثار متراكبة — أثر يقفز لحظة ظهور الخطأ ويخفت معه، وأثر يصعد منحدرًا ما دام الخطأ فوق الصفر، وأثر ومضي يظهر عند التغير السريع فقط. أيّها يراكم ماضي الخطأ؟", en: "A frozen frame from the error plot: three stacked traces — one jumps the instant the error appears and fades with it, one climbs as a ramp as long as the error stays above zero, one blips only while the error changes fast. Which trace accumulates the error's past?" }
     options:
-      - { ar: "أثر P — القفزة التي تلاحق الخطأ الحالي", en: "The P trace — the jump that chases the current error" }
+      - { ar: "أثر P — القفزة التي تلاحق الخطأ الحالي", en: "The P trace — the jump that chases the current error", why: { ar: "P يعتمد على الخطأ الحالي فقط ولا يراكم الماضي", en: "P depends only on the current error, it doesn't accumulate past" } }
       - { ar: "أثر I — المنحدر الذي يصعد ما دام الخطأ حيًّا", en: "The I trace — the ramp that climbs as long as the error lives" }
-      - { ar: "أثر D — الومضة عند التغير السريع", en: "The D trace — the blip at fast change" }
-      - { ar: "خط الهدف المستوي", en: "The flat setpoint line" }
+      - { ar: "أثر D — الومضة عند التغير السريع", en: "The D trace — the blip at fast change", why: { ar: "D يعتمد على معدل تغير الخطأ وليس على تراكمه", en: "D depends on the rate of error change, not its accumulation" } }
+      - { ar: "خط الهدف المستوي", en: "The flat setpoint line", why: { ar: "خط الهدف هو القيمة المطلوبة وليس له أي تأثير تراكمي", en: "The setpoint line is the desired value, it has no cumulative effect" } }
     correctIndex: 1
     explanation: { ar: "المنحدر الصاعد بصمة I: يراكم الخطأ ما دام حيًّا ولا يهدأ حتى يموت. قفزة P محكومة بالخطأ الحالي فتخفت معه، وومضة D تعيش على التغير لا على التراكم، وخط الهدف مطلوبٌ لا مصحّح.", en: "The climbing ramp is I's signature: it accumulates the error while it lives. P's jump is bounded by the current error and fades with it; D's blip lives on change, not accumulation; the setpoint line is the target, not a corrector." }
   - id: rb-pid-q7
@@ -69,9 +69,9 @@ questions:
     prompt: { ar: "إطار آخر من المخطط: الاستجابة استقرت مستوية تحت خط الهدف وأثر الخطأ مسطّح غير صفري. بأي مجموعة معاملات لا يبلغ الخطأ الصفر أبدًا؟", en: "Another frame from the plot: the response has settled flat below the setpoint line and the error trace is flat but not zero. With which gain set does the error never reach zero?" }
     options:
       - { ar: "P وحده", en: "P alone" }
-      - { ar: "P وI معًا", en: "P and I together" }
-      - { ar: "P وI وD — المجموعة الكاملة", en: "P, I and D — the full set" }
-      - { ar: "D وحده", en: "D alone" }
+      - { ar: "P وI معًا", en: "P and I together", why: { ar: "P وI معًا يراكم الخطأ حتى يمحوه ولا يتركون باقيًا", en: "P and I together accumulate error until it's eliminated, no leftover" } }
+      - { ar: "P وI وD — المجموعة الكاملة", en: "P, I and D — the full set", why: { ar: "المجموعة الكاملة تصل للصفر أسرع لأن D يخمد التذبذب", en: "The full set reaches zero faster because D dampens oscillations" } }
+      - { ar: "D وحده", en: "D alone", why: { ar: "D وحده مكبح لا يولد دفعًا ولا يصل للصفر", en: "D alone is a brake, it doesn't generate push and won't reach zero" } }
     correctIndex: 0
     explanation: { ar: "بـ P وحده يتقلص الدفع مع تقلص الخطأ فيتوقف النظام تحت الخط بخطأ باقٍ — نحو ثلث الهدف في محاكاة الدرس. بمجرد دخول I يراكم هذا الباقي فينمو أمرها حتى يمحوه، وD وحده مكبح بلا دفع أصلا.", en: "With P alone the push shrinks as the error shrinks — the system stalls below the line with a leftover gap (a third of the target here). Once I joins it accumulates that leftover until the gap dies; D alone is a brake, never a push." }
   - id: rb-pid-q8
@@ -89,9 +89,9 @@ questions:
     kind: mcq
     prompt: { ar: "زاد أحدهم Kp إلى أقصاه راجيًا وصولًا أسرع بلا تجاوز — ماذا يكشف منحنى المحاكاة؟", en: "Someone maxed out Kp hoping for faster settling with no overshoot — what does the sim curve reveal?" }
     options:
-      - { ar: "أمله صائب: Kp الأكبر أسرع دائمًا ولا ثمن له", en: "The hope is right: more Kp is always faster and costs nothing" }
+      - { ar: "أمله صائب: Kp الأكبر أسرع دائمًا ولا ثمن له", en: "The hope is right: more Kp is always faster and costs nothing", why: { ar: "Kp القياسي له ثمن: يزيد الرنين ويطيل زمن الاستقرار الحقيقي", en: "Maximal Kp has a price: it increases ringing and prolongs true settling" } }
       - { ar: "خاطئ: Kp الأكبر يقصّر الانطلاقة لكنه يضخّم التجاوز والرنين حول الهدف، فيطول زمن الهدوء الحقيقي", en: "Wrong: more Kp shortens the first launch but amplifies the overshoot and ringing around the target — true settling takes longer" }
-      - { ar: "خاطئ: التجاوز من صنيع I وحدها، فاترك Kp حره", en: "Wrong: overshoot is I's doing alone, so leave Kp free" }
-      - { ar: "خاطئ: Kp لا علاقة له بالسرعة أصلًا", en: "Wrong: Kp has nothing to do with speed in the first place" }
+      - { ar: "خاطئ: التجاوز من صنيع I وحدها، فاترك Kp حره", en: "Wrong: overshoot is I's doing alone, so leave Kp free", why: { ar: "التجاوز ليس لـ I وحدها — P القوي يثيره أيضًا", en: "Overshoot isn't only I's doing — strong P excites it too" } }
+      - { ar: "خاطئ: Kp لا علاقة له بالسرعة أصلًا", en: "Wrong: Kp has nothing to do with speed in the first place", why: { ar: "Kp له علاقة مباشرة بالسرعة — كلما زادت Kp زادت السرعة", en: "Kp directly affects speed — higher Kp means faster response" } }
     correctIndex: 1
     explanation: { ar: "قوة أكبر تعني سرعة أعلى وتجاورًا أخطر معًا: الرنين حول الهدف يطيل زمن الاستقرار الحقيقي. التجاوز ليس لـ I وحدها — P القوي يثيره أيضًا وD هو الذي يخمده — والسرعة أولًا أولًا من P.", en: "More force buys speed and danger together: the ringing around the target lengthens the true settling time. Overshoot is not I's alone — strong P excites it too and D damps it — and the first burst of speed comes from P." }

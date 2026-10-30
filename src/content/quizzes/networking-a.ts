@@ -377,7 +377,11 @@ const natQuiz: QuizQuestion[] = [
       ar: ["172.16.4.9", "8.8.8.8", "1.1.1.1", "93.184.216.34"],
       en: ["172.16.4.9", "8.8.8.8", "1.1.1.1", "93.184.216.34"],
     },
-    correctIndex: 0,
+          wrongWhy: {
+        ar: ["", "هذا عنوان DNS العام لجوجل، ليس ضمن النطاق الخاص 172.16.0.0/12.", "هذا عنوان DNS العام لـ Cloudflare، ليس ضمن النطاق الخاص 172.16.0.0/12.", "هذا عنوان ويب عام مثال، ليس ضمن النطاق الخاص 172.16.0.0/12."],
+        en: ["", "This is Google's public DNS address, not in the private 172.16.0.0/12 range.", "This is Cloudflare's public DNS address, not in the private 172.16.0.0/12 range.", "This is an example public web address, not in the private 172.16.0.0/12 range."],
+      },
+correctIndex: 0,
     explanation: {
       ar: "المدى 172.16.0.0/12 (من 172.16 إلى 172.31) من العناوين الخاصة وفق RFC 1918؛ أما البقية فمن أشهر العناوين العامة لخوادم DNS والويب.",
       en: "The 172.16.0.0/12 block (172.16 through 172.31) is private per RFC 1918; the rest are famous public DNS and web server addresses.",
@@ -405,7 +409,11 @@ const natQuiz: QuizQuestion[] = [
         "Asks the ISP for a new address per packet",
       ],
     },
-    correctIndex: 0,
+          wrongWhy: {
+        ar: ["", "عناوين خاصة صالحة داخل الشبكة، والموجِّه لا يحذفها بل يترجمها.", "العنوان الخاص يبقى في حقل المصدر، بينما يُضاف عنوان عام جديد في حقل المصدر.", "المزوّد لا يعطي عنوانًا لكل حزمة — الموجِّه المنزلي هو من يترجم داخليًا"],
+        en: ["", "Private addresses are valid internally; the router doesn't drop them but translates them.", "The private address stays in source field; a new public address is added there.", "ISPs don't hand out an address per packet — the home router translates in-house"],
+      },
+correctIndex: 0,
     explanation: {
       ar: "هذه هي الترجمة بعينها: عنوان المصدر الخاص يختفي ويظهر زوج (العنوان العام + منفذ جديد)، ويقيَّد في جدول الترجمة ليعرف الموجِّه لمن يعيد الرد.",
       en: "This is the translation itself: the private source disappears, a (public address + new port) pair appears, and the translation table records it so the router knows who gets the reply.",
@@ -433,7 +441,11 @@ const natQuiz: QuizQuestion[] = [
         "Because your home address is fully encrypted abroad",
       ],
     },
-    correctIndex: 0,
+          wrongWhy: {
+        ar: ["", "سرعة الرفع قد تكون بطيئة لكنها ليست صفرًا، ويمكن الوصول إلى الخوادم المنزلية.", "خوادم الألعاب تعمل على أنظمة تشغيل متعددة وليس نظامًا واحدًا فقط.", "التشفير ليس الموضوع — الرد لا يعود إلا بسجلٍّ في جدول الترجمة عند البوابة"],
+        en: ["", "Upload speeds may be slow but not zero; home servers can be reached.", "Game servers run on multiple operating systems, not just one.", "Encryption isn't the issue — the reply can't come back without a translation-table entry at the gateway"],
+      },
+correctIndex: 0,
     explanation: {
       ar: "جدول NAT يعرف المحادثات التي بدأت من الداخل فقط؛ الحزم الواردة بلا سجل ترتد عند البوابة، والتقوية الوحيدة قاعدة تمرير ثابت توجهها لجهازكم.",
       en: "The NAT table only knows conversations started from inside; inbound packets with no record bounce at the gate, and only a port-forwarding rule steers them to your device.",

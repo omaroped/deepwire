@@ -18,6 +18,12 @@ export interface McqQuestion extends BaseQuestion {
   type: "mcq";
   options: Record<Lang, string[]>;
   correctIndex: number;
+  /** FINISH-LINE §3 — per-wrong-answer teaching: why each wrong option is
+   * wrong. Parallel to options.ar/options.en; every index ≠ correctIndex
+   * carries a non-empty sentence (≤ 240 chars, never a restatement of the
+   * option), the correctIndex stays "". Enforced by
+   * tests/ci/quiz-wrong-answer-why.test.mjs (grow-only ratchet). */
+  wrongWhy?: Record<Lang, string[]>;
 }
 
 export interface OrderingQuestion extends BaseQuestion {

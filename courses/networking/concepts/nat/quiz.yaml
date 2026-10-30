@@ -11,9 +11,9 @@ questions:
     prompt: { ar: "أي العناوين الآتية عنوان خاص (Private) لا يُوجَّه عبر الإنترنت؟", en: "Which of these is a Private address never routed across the internet?" }
     options:
       - { ar: "172.16.4.9", en: "172.16.4.9" }
-      - { ar: "8.8.8.8", en: "8.8.8.8" }
-      - { ar: "1.1.1.1", en: "1.1.1.1" }
-      - { ar: "93.184.216.34", en: "93.184.216.34" }
+      - { ar: "8.8.8.8", en: "8.8.8.8", why: { ar: "8.8.8.8 عنوان DNS عام قابل للتوجيه عبر الإنترنت.", en: "8.8.8.8 is a public DNS address routable across the internet." } }
+      - { ar: "1.1.1.1", en: "1.1.1.1", why: { ar: "1.1.1.1 عنوان DNS عام قابل للتوجيه عبر الإنترنت.", en: "1.1.1.1 is a public DNS address routable across the internet." } }
+      - { ar: "93.184.216.34", en: "93.184.216.34", why: { ar: "93.184.216.34 عنوان خادم ويب عام قابل للتوجيه عبر الإنترنت.", en: "93.184.216.34 is a public web server address routable across the internet." } }
     correctIndex: 0
     explanation:
       ar: "المدى 172.16.0.0/12 من العناوين الخاصة وفق RFC 1918 و172.16.4.9 داخله. أما 8.8.8.8 و1.1.1.1 فعنوانا خادمَي DNS عامين، و93.184.216.34 عنوان خادم ويب — الثلاثة كلها قابلة للتوجيه عبر الإنترنت."
@@ -23,9 +23,9 @@ questions:
     prompt: { ar: "ماذا يفعل الموجِّه حين تخرج حزمة من جهاز داخلي إلى الإنترنت؟", en: "What does the router do when a packet leaves an internal device for the internet?" }
     options:
       - { ar: "يستبدل المصدر الخاص بعنوانه العام ومنفذ جديد ويسجل المقابلة", en: "Swaps the private source for its public address plus a new port and records the pairing" }
-      - { ar: "يحذف الحزمة لأن عنوانها غير صالح", en: "Drops the packet because its address is invalid" }
-      - { ar: "ينسخ العنوان الخاص إلى حقل الوجهة", en: "Copies the private address into the destination field" }
-      - { ar: "يطلب من مزود الخدمة عنوانًا جديدًا لكل حزمة", en: "Asks the ISP for a new address per packet" }
+      - { ar: "يحذف الحزمة لأن عنوانها غير صالح", en: "Drops the packet because its address is invalid", why: { ar: "الحذب خاطئ لأن العنوان الخاص صالح داخل الشبكة الداخلية.", en: "Dropping is wrong because the private address is valid inside the network." } }
+      - { ar: "ينسخ العنوان الخاص إلى حقل الوجهة", en: "Copies the private address into the destination field", why: { ar: "نسخ العنوان الخاص إلى حقل الوجهة يفسد التوجيه نحو الخادم.", en: "Copying the private address to the destination field misroutes to the server." } }
+      - { ar: "يطلب من مزود الخدمة عنوانًا جديدًا لكل حزمة", en: "Asks the ISP for a new address per packet", why: { ar: "طلب عنوان جديد لكل حزمة يهدم فكرة مشاركة عنوان واحد.", en: "Requesting a new address per packet undermines the one-address-sharing concept." } }
     correctIndex: 0
     explanation:
       ar: "هذه هي الترجمة: src يُكتب من جديد — 192.168.1.10:51034 تصبح 203.0.113.7:40001 — والمقابلة تُقيَّد في جدول الترجمة. الحذف خطأ لأن العنوان الخاص سليم داخل الشبكة، ونسخه إلى dst يفسد التوجيه نحو الخادم، وعنوان لكل حزمة يهدم فكرة المشاركة."
@@ -35,9 +35,9 @@ questions:
     prompt: { ar: "لماذا لا يستطيع أصدقاؤكم الوصول إلى خادم ألعاب في منزلكم دون إعداد إضافي؟", en: "Why can't your friends reach a game server at your home without extra setup?" }
     options:
       - { ar: "لأن الاتصالات الواردة غير المسجلة في جدول الترجمة تُحجب، فيلزم تمرير ثابت", en: "Because unsolicited inbound traffic has no table entry and is blocked — port forwarding is required" }
-      - { ar: "لأن سرعة الرفع في المنازل صفر دائمًا", en: "Because home upload speed is always zero" }
-      - { ar: "لأن خوادم الألعاب تعمل بنظام التشغيل نفسه فقط", en: "Because game servers run on only one operating system" }
-      - { ar: "لأن عنوان المنزل يشفَّر بالكامل خارج البلد", en: "Because your home address is fully encrypted abroad" }
+      - { ar: "لأن سرعة الرفع في المنازل صفر دائمًا", en: "Because home upload speed is always zero", why: { ar: "سرعة الرفع ليست صفرًا فالمنزل يرسل بيانات باستمرار إلى الإنترنت.", en: "Upload speed is not zero; homes continuously send data to the internet." } }
+      - { ar: "لأن خوادم الألعاب تعمل بنظام التشغيل نفسه فقط", en: "Because game servers run on only one operating system", why: { ar: "نظام تشغيل الخادم غير ذي صلة بعملية توجيه حزم البيانات.", en: "The server's operating system is irrelevant to packet routing." } }
+      - { ar: "لأن عنوان المنزل يشفَّر بالكامل خارج البلد", en: "Because your home address is fully encrypted abroad", why: { ar: "العنوان المنزلي ليس مشفرًا — المشكلة هي غياب سجل في جدول الترجمة.", en: "The home address is not encrypted — the issue is the missing translation table entry." } }
     correctIndex: 0
     explanation:
       ar: "جدول NAT يعرف المحادثات التي بدأت من الداخل فقط؛ الوارد بلا سطر يرتد عند البوابة والحل قاعدة تمرير ثابت. الرفع ليس صفرًا فالمنزل يرفع باستمرار، ونظام تشغيل الخادم لا يدخل في التوجيه، ولا تشفير هنا — العلة غياب السطر."
@@ -75,10 +75,10 @@ questions:
     kind: mcq
     prompt: { ar: "إطار مجمّد من جدول الترجمة المكتمل بسطوره الثلاثة: رد يعود من الخادم إلى dst = 203.0.113.7:40002 — على أي جهاز داخلي يهبط بعد المقابلة العكسية؟", en: "A frozen frame of the translation table with its three rows complete: a reply returns from the server to dst = 203.0.113.7:40002 — which internal device does it land on after the inverse lookup?" }
     options:
-      - { ar: "الحاسوب المحمول 192.168.1.10:51034", en: "The laptop 192.168.1.10:51034" }
+      - { ar: "الحاسوب المحمول 192.168.1.10:51034", en: "The laptop 192.168.1.10:51034", why: { ar: "المنفذ 40001 يخص محادثة الحاسوب المحمول وليس الهاتف.", en: "Port 40001 belongs to the laptop's conversation, not the phone's." } }
       - { ar: "الهاتف 192.168.1.20:52880", en: "The phone 192.168.1.20:52880" }
-      - { ar: "جهاز الألعاب 192.168.1.30:49152", en: "The game console 192.168.1.30:49152" }
-      - { ar: "لا أحد — يرتد الرد عند البوابة", en: "No one — the reply bounces off the gateway" }
+      - { ar: "جهاز الألعاب 192.168.1.30:49152", en: "The game console 192.168.1.30:49152", why: { ar: "المنفذ 40003 يخص محادثة جهاز الألعاب وليس الهاتف.", en: "Port 40003 belongs to the game console's conversation, not the phone's." } }
+      - { ar: "لا أحد — يرتد الرد عند البوابة", en: "No one — the reply bounces off the gateway", why: { ar: "الرد يحمل منفذًا مسجلاً في جدول الترجمة لذا يُوجّه ولا يرتد.", en: "The reply carries a port registered in the translation table, so it's routed, not bounced." } }
     correctIndex: 1
     explanation:
       ar: "السطر الثاني في الجدول يقول 40002 → 192.168.1.20:52880 فهذا صاحب الرد. المنفذ 40001 يعني محادثة الحاسوب المحمول و40003 محادثة جهاز الألعاب، والارتداء لا يحدث إلا لحزمة بلا سطر أصلًا — و40002 له سطر."
@@ -88,9 +88,9 @@ questions:
     prompt: { ar: "إطار مجمّد لحزمة الحاسوب المحمول واقفة عند البوابة: في رأسها src = 192.168.1.10:51034 و dst = 93.184.216.34:443. أي حقول تعيد NAT كتابتها عند العبور؟", en: "A frozen frame of the laptop's packet standing at the gateway: its header reads src = 192.168.1.10:51034 and dst = 93.184.216.34:443. Which fields does NAT rewrite at the crossing?" }
     options:
       - { ar: "src وحده — يصبح 203.0.113.7:40001 ويبقى dst كما هو", en: "src alone — it becomes 203.0.113.7:40001 while dst stays as is" }
-      - { ar: "dst وحده — لأن العنوان الخاص يجب أن يبقى سرًا", en: "dst alone — the private address must stay secret" }
-      - { ar: "الحقلان معًا — الرأس كله يُعاد كتابته", en: "Both fields — the whole header is rewritten" }
-      - { ar: "لا حقول — يُضاف رأس جديد فوق الرأس القديم", en: "No fields — a new header is stacked over the old one" }
+      - { ar: "dst وحده — لأن العنوان الخاص يجب أن يبقى سرًا", en: "dst alone — the private address must stay secret", why: { ar: "تعديل dst يخرب التوجيه نحو الخادم الهدف.", en: "Modifying dst would break routing to the intended server." } }
+      - { ar: "الحقلان معًا — الرأس كله يُعاد كتابته", en: "Both fields — the whole header is rewritten", why: { ar: "لا يُعاد كتابة dst لأنه عنوان خادم ثابت خارجي.", en: "dst is not rewritten because it's a fixed external server address." } }
+      - { ar: "لا حقول — يُضاف رأس جديد فوق الرأس القديم", en: "No fields — a new header is stacked over the old one", why: { ar: "لا يُضاف رأس جديد — الكتابة تجري في الرأس الحالي فقط.", en: "No new header is added; rewriting occurs in the existing header only." } }
     correctIndex: 0
     explanation:
       ar: "عند الخروج تعيد NAT كتابة src فقط: 192.168.1.10:51034 → 203.0.113.7:40001. dst عنوان الخادم لا يُمس وإلا ضاعت الحزمة عن طريقها، ولا يُضاف رأس جديد — الكتابة تجري في الرأس نفسه، والسرية ليست وظيفة NAT أصلًا."
@@ -100,9 +100,9 @@ questions:
     prompt: { ar: "لو كانت NAT ترجم العناوين دون المنافذ — بلا PAT — لماذا كان هذا غير مكتمل لثلاثة أجهزة تتشارك العنوان العام نفسه؟", en: "If NAT translated addresses without ports — no PAT — why would that be incomplete for three devices sharing one public address?" }
     options:
       - { ar: "لأن كل الردود تعود إلى 203.0.113.7 نفسها، وبلا منفذ يميّزها لا يعرف الموجِّه أي جهاز داخلي يملك كل رد", en: "Because every reply returns to the same 203.0.113.7, and with no distinguishing port the router cannot tell which internal device owns each reply" }
-      - { ar: "لأن العناوين الخاصة مشفّرة والموجِّه لا يفك التشفير", en: "Because private addresses are encrypted and the router cannot decrypt them" }
-      - { ar: "لأن الموجِّه يحتاج عنوانًا عامًا إضافيًا لكل جهاز", en: "Because the router needs an extra public address per device" }
-      - { ar: "لأن جدول الترجمة يمتلئ بسرعة ولا يقبل السطر الرابع", en: "Because the translation table fills quickly and refuses a fourth row" }
+      - { ar: "لأن العناوين الخاصة مشفّرة والموجِّه لا يفك التشفير", en: "Because private addresses are encrypted and the router cannot decrypt them", why: { ar: "العناوين الخاصة غير مشفرة — الموجِّه يراها بوضوح.", en: "Private addresses are not encrypted — the router sees them clearly." } }
+      - { ar: "لأن الموجِّه يحتاج عنوانًا عامًا إضافيًا لكل جهاز", en: "Because the router needs an extra public address per device", why: { ar: "الموجِّه لا يحتاج عناوين عامة إضافية — المنافذ تكفي للمشاركة.", en: "The router doesn't need extra public addresses — ports suffice for sharing." } }
+      - { ar: "لأن جدول الترجمة يمتلئ بسرعة ولا يقبل السطر الرابع", en: "Because the translation table fills quickly and refuses a fourth row", why: { ar: "جدول الترجمة لا يمتلئ — المنافذ تسمح بمحادثات متعددة.", en: "The translation table doesn't fill — ports allow multiple conversations." } }
     correctIndex: 0
     explanation:
       ar: "اتجاه العودة ينهار: ثلاث محادثات نشطة تظهر كلها على هيئة 203.0.113.7، والرد لا يحمل ما يميز صاحبه. لا تشفير هنا أصلًا، والمشاركة بعنوان واحد هي الغاية وتحققها المنافذ 40001 و40002 و40003، والجدول ليس هو العلة."
@@ -112,9 +112,9 @@ questions:
     prompt: { ar: "يرد على محادثة جهاز الألعاب ردٌ من الإنترنت — بأي آلية تعيّن البوابة وجهته الداخلية؟", en: "A reply to the game console's conversation arrives from the internet — by what mechanism does the gateway pick its internal destination?" }
     options:
       - { ar: "يقرأ منفذ dst في الرأس الوارد (40003) ويبحثه في جدول الترجمة: السطر المقابل يقول 40003 → 192.168.1.30:49152", en: "It reads the dst port of the incoming header (40003) and looks it up in the translation table: the matching row says 40003 → 192.168.1.30:49152" }
-      - { ar: "يوزع الرد على الأجهزة الثلاثة كلها فيستلمه أقربها", en: "It hands the reply to all three devices and the nearest one keeps it" }
-      - { ar: "يسأل الخادم الخارجي عن الجهاز الذي بدأ المحادثة", en: "It asks the outside server which device started the conversation" }
-      - { ar: "يطابق عنوان dst مع عناوين الأجهزة الداخلية الثلاثة", en: "It matches the dst address against the three internal addresses" }
+      - { ar: "يوزع الرد على الأجهزة الثلاثة كلها فيستلمه أقربها", en: "It hands the reply to all three devices and the nearest one keeps it", why: { ar: "توزيع الرد على جميع الأجهزة خطر ولا يضمن التوجيه الصحيح.", en: "Distributing the reply to all devices is risky and doesn't ensure correct routing." } }
+      - { ar: "يسأل الخادم الخارجي عن الجهاز الذي بدأ المحادثة", en: "It asks the outside server which device started the conversation", why: { ar: "الخادم الخارجي لا يعرف عن الأجهزة الداخلية شيئًا.", en: "The external server knows nothing about the internal devices." } }
+      - { ar: "يطابق عنوان dst مع عناوين الأجهزة الداخلية الثلاثة", en: "It matches the dst address against the three internal addresses", why: { ar: "العنوان العام مشترك بين الأجهزة الثلاثة ولا يميز بينها.", en: "The public address is shared among the three devices and doesn't distinguish them." } }
     correctIndex: 0
     explanation:
       ar: "المنفذ الخارجي في dst هو مفتاح المقابلة العكسية، وهي تجري داخل الموجِّه وحده. العنوان 203.0.113.7 مشترك فلا يفصل بين الأجهزة، وتوزيع الرد على الجميع خطر لا آلية، والخادم لا يعرف عن الداخل شيئًا لأنه لم ير قط سوى العنوان العام."

@@ -129,6 +129,7 @@ export const en: Catalog = {
       correct: "Correct!",
       wrong: "Not quite — try again",
       explanation: "Explanation",
+      whyWrong: "Why this answer is wrong",
       score: "Score",
       retry: "Retry",
       finished: "Quiz complete",

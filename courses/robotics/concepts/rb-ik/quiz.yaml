@@ -4,20 +4,20 @@ questions:
     kind: mcq
     prompt: { ar: "ما السؤال الذي تجيب عنه الحركة العكسية (IK)؟", en: "What question does inverse kinematics (IK) answer?" }
     options:
-      - { ar: "الزوايا معلومة — فأين موضع الطرف؟", en: "The angles are known — where is the tip?" }
+      - { ar: "الزوايا معلومة — فأين موضع الطرف؟", en: "The angles are known — where is the tip?", why: { ar: "هذه هي المسألة الأمامية FK بالاتجاه المعاكس: من الزوايا إلى الموضع، والمطلوب هنا عكسه تمامًا", en: "That is the forward FK question run the other way — from angles to position; IK asks the exact opposite" } }
       - { ar: "الهدف معلوم على الطاولة — فما الزوايا التي توصل اليد إليه؟", en: "The target is known on the table — which angles bring the hand there?" }
-      - { ar: "السرعة معلومة — فما العزم اللازم؟", en: "The speed is known — what torque is needed?" }
-      - { ar: "الصورة معلومة — فما اسم الشيء فيها؟", en: "The image is known — what is the object's name?" }
+      - { ar: "السرعة معلومة — فما العزم اللازم؟", en: "The speed is known — what torque is needed?", why: { ar: "السرعة فالعزم مسألة ديناميكا — مجهول العكسية هو زوايا المفاصل لا عزم", en: "Speed→torque is a dynamics question — IK's unknown is the joint angles, never a torque" } }
+      - { ar: "الصورة معلومة — فما اسم الشيء فيها؟", en: "The image is known — what is the object's name?", why: { ar: "التعرف على الصورة هو مهمة رؤية حاسوبية، ليست علاقة بالحركة العكسية.", en: "Image recognition is a computer vision task, unrelated to inverse kinematics." } }
     correctIndex: 1
     explanation: { ar: "قلبوا السؤال رأسًا على عقب: في الأمامية تعرفون الزوايا وتبحثون عن الموضع؛ في العكسية الهدف أمامكم والزوايا هي المجهول — كل التقاط صندوق يبدأ بهذا السؤال.", en: "Flip the question upside down: forward takes angles to position; inverse takes the target in front of you and makes the angles the unknown — every box pick starts with it." }
   - id: rb-ik-q2
     kind: mcq
     prompt: { ar: "ابتعد الهدف إلى ما وراء أقصى امتداد الذراع — ماذا يحدث؟", en: "The target moved beyond the arm's maximum reach — what happens?" }
     options:
-      - { ar: "يمنحك الحلّال مرفقًا للأعلى", en: "The solver grants an elbow-up solution" }
-      - { ar: "يمنحك الحلّال مرفقًا للأسفل", en: "The solver grants an elbow-down solution" }
+      - { ar: "يمنحك الحلّال مرفقًا للأعلى", en: "The solver grants an elbow-up solution", why: { ar: "مرفق للأعلى هو حل محتمل لكنه لا يعمل عندما يكون الهدف خارج نطاق الوصول.", en: "Elbow-up is a possible solution but doesn't work when the target is out of reach." } }
+      - { ar: "يمنحك الحلّال مرفقًا للأسفل", en: "The solver grants an elbow-down solution", why: { ar: "مرفق للأسفل هو حل محتمل لكنه لا يعمل عندما يكون الهدف خارج نطاق الوصول.", en: "Elbow-down is a possible solution but doesn't work when the target is out of reach." } }
       - { ar: "يختفي الحل: لا زوايا في الوجود توصل اليد إلى هناك", en: "The solution vanishes: no angles in existence bring the hand there" }
-      - { ar: "يمنحك الحلّال الحلّين معًا", en: "The solver grants both solutions together" }
+      - { ar: "يمنحك الحلّال الحلّين معًا", en: "The solver grants both solutions together", why: { ar: "الحلول المزدوجة موجودة فقط عندما يكون الهدف في نطاق الوصول.", en: "Dual solutions only exist when the target is within reach." } }
     correctIndex: 2
     explanation: { ar: "تبسط الذراع مستقيمة وتتوقف — الهدف خارج نطاق الوصول ببساطة. لهذا يفحص الحلّال النطاق أولًا قبل أي حساب.", en: "The arm straightens and stops — the target is simply out of the workspace. That is why the solver checks the workspace before any math." }
   - id: rb-ik-q3
@@ -25,9 +25,9 @@ questions:
     prompt: { ar: "ما «نقطة التفرد» التي تنصبّ فيها فخّ الحلّالين؟", en: "What is the «singularity» that sets the solver's snare?" }
     options:
       - { ar: "وضع تبسط فيه الذراع كامل الامتداد فتفقد المفاصل استقلالها ويصبح التحكم هشًا", en: "A pose where the arm straightens to full extension, the joints lose their independence, and control turns fragile" }
-      - { ar: "هدف خلف ظهر الروبوت لا يُرى", en: "A target behind the robot's back, invisible" }
-      - { ar: "محرك يدور بلا توقف", en: "A motor spinning without end" }
-      - { ar: "خطأ في الشبكة يوقف الحلّال", en: "A network error stopping the solver" }
+      - { ar: "هدف خلف ظهر الروبوت لا يُرى", en: "A target behind the robot's back, invisible", why: { ar: "الأهداف غير المرئية ليست نقاط تفرد، فهي خارج نطاق الوصول فقط.", en: "Invisible targets aren't singularities; they're simply out of reach." } }
+      - { ar: "محرك يدور بلا توقف", en: "A motor spinning without end", why: { ar: "محرك يدور بلا توقف هو مشكلة في المحرك وليس نقطة تفرد في الحركة.", en: "A spinning motor is a motor issue, not a kinematic singularity." } }
+      - { ar: "خطأ في الشبكة يوقف الحلّال", en: "A network error stopping the solver", why: { ar: "خطأ في الشبكة يوقف الحلّال لكنه ليس نقطة تفرد في الحركة.", en: "A network error stops the solver but isn't a kinematic singularity." } }
     correctIndex: 0
     explanation: { ar: "عند الامتداد الكامل تنكمش حركتان في واحدة، وحركة صغيرة في الهدف تطلب تأرجحًا هائلًا في الزوايا — لهذا يختار الحلّال الأبعد عن التفرد والعوائق.", en: "At full extension two motions collapse into one, and a tiny move of the target demands a wild swing of the angles — so the solver picks the solution farthest from singularities and obstacles." }
   - id: rb-ik-q4

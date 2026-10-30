@@ -5,6 +5,7 @@
 > why it stopped · what the Director did.
 
 ---
+- 2026-10-30 05:15 Berlin — w7 idle (§7 lane done, git cred check returned 401 Bad credentials, no repo in its sandbox) and w8 idle (cred file missing after sandbox reset, watcher job armed). Both hard-blocked on git push credentials, not on work. w6 on the same account still pushes. Needs Omar to place valid credentials in the w7/w8 sandboxes (Director never handles tokens).
 - 00:50 Oct 30 — lead, w1, w2 restarted by Director nudge after ~6–8 h silence (laptop restart wiped the browser sign-in); read ORDERS 00:30 (g1/g2/g3 retired).
 - 2026-10-26 02:16 Berlin — lead, w1, w2 idle ~90 min / ~5 h after last nudge; restarted. w3–w5 unchecked (Chrome).
 - 2026-10-26 02:43 Berlin — w3 (idle ~8 h), w4 (~6 h), w5 (~6 h) restarted via Chrome.

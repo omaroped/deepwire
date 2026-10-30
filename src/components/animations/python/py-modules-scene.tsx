@@ -52,6 +52,8 @@ export function PyModulesScene({ step, stepT = 0, labels }: GuidedSceneProps<PyM
 
 /* ---------- Step 1: the file becomes a module ---------- */
 
+/* D15 skip: step 1 runs no code — it shows a file being saved as a
+   module, so there is no line to highlight and no variable bound yet. */
 function StepFileToModule({ labels: L }: { labels: PyModulesLabels }) {
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
@@ -204,6 +206,9 @@ function StepFromImport({ labels: L, stepT }: { labels: PyModulesLabels; stepT: 
         <PyCodePanel x={250} y={134} w={460} active={0} size={13.5} lines={[
           [["from", AMBER], [" math", CYAN], [" import", AMBER], [" sqrt", GREEN], [" as", AMBER], [" root", VIOLET]],
         ]} />
+        {/* §8 table (python3: root → <built-in function sqrt>) */}
+        <PyVarsTable x={724} y={134} w={200} title={L.varsTitle}
+          rows={[{ name: "root", value: "built-in sqrt", fresh: true }]} />
       </Fade>
 
       {/* the math crate — the gate sits on its right wall */}
@@ -276,6 +281,9 @@ function StepMainGuard({ labels: L }: { labels: PyModulesLabels }) {
         <PyCodePanel x={280} y={135} w={400} active={0} size={13.5} lines={[
           [["if", AMBER], [" __name__", CYAN], [" == ", "var(--ink-2)"], ['"__main__"', GREEN], [":", "var(--ink-2)"]],
         ]} />
+        {/* §8 table — the direct run (python3: __name__ → "__main__") */}
+        <PyVarsTable x={700} y={135} w={200} title={L.varsTitle}
+          rows={[{ name: "__name__", value: '"__main__"', fresh: true }]} />
       </Fade>
       <Pop x={480} y={200} delay={0.6}><Chip x={480} y={200} label={L.mainGuard} color={ACC} fontSize={12.5} h={27} /></Pop>
 
@@ -371,14 +379,14 @@ function StepPackages({ labels: L }: { labels: PyModulesLabels }) {
       <motion.circle r={5} fill={VIOLET} initial={{ opacity: 0, cx: 560, cy: 310 }} animate={{ opacity: [0, 1, 1, 0], cx: [560, 594, 618, 636], cy: [310, 310, 288, 288] }} transition={{ delay: 3.0, duration: 0.7, times: [0, 0.35, 0.75, 1], ease: "linear" }} />
       <Fade delay={3.35}>
         <rect x={640} y={236} width={250} height={124} rx={12} fill="var(--card)" stroke={VIOLET} strokeWidth={2} />
-        <CodeRow x={765} y={276} size={13.5} anchor="middle">
-          <tspan fill={AMBER}>import</tspan>
-          <tspan fill={CYAN}> shop</tspan>
-          <tspan fill="var(--ink-2)">.</tspan>
-          <tspan fill={GREEN}>cart</tspan>
-        </CodeRow>
+        <PyCodePanel x={656} y={250} w={218} active={0} size={13.5} lines={[
+          [["import", AMBER], [" shop", CYAN], [".", "var(--ink-2)"], ["cart", GREEN]],
+        ]} />
         <Lbl x={765} y={312} size={12.5} fill="var(--ink-2)">{L.importPath}</Lbl>
         <Pop x={765} y={342} delay={3.8}><Check x={765} y={342} size={16} color={GREEN} /></Pop>
+        {/* §8 table — import shop.cart binds the top name shop (python3) */}
+        <PyVarsTable x={640} y={378} w={250} title={L.varsTitle}
+          rows={[{ name: "shop", value: "package", fresh: true }]} />
       </Fade>
     </motion.g>
   );

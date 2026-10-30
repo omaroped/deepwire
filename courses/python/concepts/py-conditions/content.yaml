@@ -70,44 +70,44 @@ steps:
   ar:
     - id: fork
       title: مفترق السؤال
-      narration: "أمامكم مفترق: شرط score >= 90 معلَّق فوقه كمصباح. المصباح يُقيَّم الآن: صادق أم كاذب؟ الجواب bool لا ثالث له — وعليه وحده يتقرر الطريق."
+      narration: "الفكرة: الشرط سؤال يُقيَّم إلى قيمة ⁦bool⁩ واحدة، صادقة أو كاذبة، والبرنامج يختار طريقه بناءً عليها. على المسرح مصباح السؤال ⁦score >= 90⁩ يومض أخضر ثم أحمر، ثم يتفرع المسار إلى ذراعين ⁦True⁩ و⁦False⁩ ويستقر على ⁦True⁩، مع عبارة «الجواب bool — لا ثالث له». مثال بالأرقام: إذا كانت ⁦score⁩ تساوي 95 فإن ⁦95 >= 90⁩ يعطي ⁦True⁩، وإذا كانت 85 فإن ⁦85 >= 90⁩ يعطي ⁦False⁩. في الواقع: كل شرط في بايثون، مهما طال، ينتهي إلى جواب واحد من اثنين يحدد الكتلة التي تُنفَّذ."
       duration: 10
     - id: if-else
       title: فرعان لا ثالث لهما
-      narration: "المصباح أضاء: الكتلة المتزاحة تحت if تُنفَّذ الآن سطرًا سطرًا، ثم يقفز البرنامج فوق else كأنها غير موجودة. ولو بقي المصباح مطفأً لانعكس المشهد: قفزة فوق كتلة if وهبوط داخل كتلة else."
+      narration: "الفكرة: ⁦if⁩ و⁦else⁩ فرعان لا ثالث لهما، ينفَّذ أحدهما فقط ويُقفز فوق الآخر. على المسرح السطر ⁦if score >= 90:⁩ وتحته ⁦grade = \"ممتاز\"⁩، ثم ⁦else:⁩ وتحته ⁦grade = \"جيد\"⁩، فتعبر نقطة التنفيذ فرع ⁦if⁩ وتستقر القيمة ⁦\"ممتاز\"⁩ في خانة ⁦grade⁩، بينما يخفت فرع ⁦else⁩ تحت شريط «قُفز فوقه». مثال بالأرقام: من فرعين يُنفَّذ 1 ويُقفز فوق 1، فمع ⁦score⁩ تساوي 95 تصير ⁦grade⁩ تساوي ⁦\"ممتاز\"⁩. خطأ شائع: يظن مبتدئٌ أن ⁦else⁩ تحتاج شرطًا مثل ⁦else score < 90:⁩، والصحيح أن ⁦else⁩ تُكتب وحدها بنقطتين لأنها تلتقط كل ما لم يصدق عليه ⁦if⁩. في الواقع: الإزاحة تحت ⁦if⁩ هي ما يحدد الأسطر التابعة للفرع، فنسيانها يرفع ⁦IndentationError⁩."
       duration: 11
     - id: elif-chain
       title: سلسلة الفحوص
-      narration: "ثلاث لافتات معلقة بالترتيب: if ثم elif ثم else. يُفحص الأول فيفشل، فالثاني فيصدق — فتُنفَّذ كتلته وحدها. ما بعد اللافتة الصادقة لا يُقرأ أصلًا، و else لا تدخل إلا إن أخفقت اللافتات كلها."
+      narration: "الفكرة: سلسلة ⁦if⁩ ثم ⁦elif⁩ ثم ⁦else⁩ تُفحص بالترتيب، وأول شرط يصدق وحده يُنفَّذ ثم تُترك بقية السلسلة. على المسرح البوابة ⁦if score >= 90:⁩ ترفض بعلامة خطأ، ثم ⁦elif score >= 80:⁩ تقبل بعلامة صح فيعمل السطر ⁦grade = \"جيد\"⁩، وبوابة ⁦else:⁩ باهتة مع عبارة «ما بعدها لا يُقرأ أصلًا». مثال بالأرقام: مع ⁦score⁩ تساوي 85 يفشل الفحص الأول لأن 85 أقل من 90، ويصدق الثاني لأن 85 لا تقل عن 80، فتصير ⁦grade⁩ تساوي ⁦\"جيد\"⁩ بعد فحصين من 3. خطأ شائع: يظن مبتدئٌ أن ترتيب الشروط لا يهم، والصحيح أن وضع ⁦score >= 80⁩ أولًا يجعل الدرجة 95 تأخذ ⁦\"جيد\"⁩ ولا تصل إلى ⁦\"ممتاز\"⁩ أبدًا. في الواقع: تحويل العلامة إلى تقدير في أنظمة المدارس يُكتب عادة سلسلةَ ⁦elif⁩ من الأعلى إلى الأدنى."
       duration: 12
     - id: nesting
       title: شرط داخل شرط
-      narration: "الكتلة الخارجية مفتوحة الآن، وفي عمقها شرط داخلي بمستوى إزاحة أعمق. لاحظوا المسطرة على الحافة: ما بقي داخل المسافة بقي داخل الكتلة — الإزاحة هي التي تحدد الانتماء، لا الأقواس ولا الكلمات."
+      narration: "الفكرة: يمكن وضع شرط داخل شرط، والإزاحة الأعمق تفتح كتلة أعمق لا يُدخل إليها إلا إذا صدق الشرط الخارجي أولًا. على المسرح ⁦if logged_in:⁩ وتحته بإزاحة أعمق ⁦if score >= 90:⁩ ثم ⁦badge = \"نجم\"⁩، وفي فرع ⁦else:⁩ السطر ⁦badge = \"لا شيء\"⁩، فتهبط النقطة مستوى مستوى وتستقر ⁦\"نجم\"⁩ في خانة ⁦badge⁩ ثم تصعد مع عبارة «عاد صعودًا: الكتلة أُغلقت». مثال بالأرقام: مستويان من الإزاحة، فإذا كانت ⁦logged_in⁩ تساوي ⁦True⁩ و⁦score⁩ تساوي 95 صدق الشرطان معًا وصارت ⁦badge⁩ تساوي ⁦\"نجم\"⁩. في الواقع: التطبيقات تتحقق أولًا من تسجيل الدخول ثم من الصلاحية، وهذا شرط داخل شرط بالضبط."
       duration: 12
     - id: ternary
       title: اختيار في سطر
-      narration: 'سطر واحد يتقلب أمامكم: label = "ممتاز" if grade >= 90 else "جيد" — كلمتا if و else داخل التعبير نفسه. المصباح يتبدل بين صادق وكاذب، والقيمة المكتوبة في الصندوق تتبدل معه.'
+      narration: "الفكرة: التعبير الثلاثي يختار بين قيمتين في سطر واحد: القيمة الأولى إن صدق الشرط، والثانية إن كذب. على المسرح السطر ⁦label = \"ناجح\" if score >= 60 else \"راسب\"⁩، فينقلب المرحّل إلى الفرع الصادق وتُختم ⁦\"ناجح\"⁩ في خانة ⁦label⁩. مثال بالأرقام: مع ⁦score⁩ تساوي 72 يعطي السطر ⁦\"ناجح\"⁩، ومع 40 يعطي ⁦\"راسب\"⁩. خطأ شائع: يظن مبتدئٌ أن الترتيب يشبه لغات أخرى فيكتب الشرط أولًا، والصحيح في بايثون أن القيمة الصادقة تأتي أولًا ثم ⁦if⁩ ثم الشرط ثم ⁦else⁩. في الواقع: هذا السطر يناسب الاختيارات البسيطة، أما المنطق الطويل فيبقى أوضح في كتلة ⁦if⁩ كاملة. سؤال سريع: ما قيمة ⁦label⁩ إذا كانت ⁦score⁩ تساوي 60؟ أ) ⁦\"راسب\"⁩ ب) ⁦\"ناجح\"⁩ ج) ⁦None⁩. الجواب: ب — الشرط ⁦60 >= 60⁩ صادق، فتُختار القيمة الأولى ⁦\"ناجح\"⁩."
       duration: 12
   en:
     - id: fork
       title: The question fork
-      narration: "A fork stands before you: the condition score >= 90 hangs above it like a lamp. The lamp is being evaluated right now: true or false? The answer is a bool, nothing else — and on it alone the path is decided."
+      narration: "The idea: A condition is a question that evaluates to a single bool, true or false, and the program picks its path from it. On stage the question lamp score >= 90 flashes green and then red, then the path forks into the arms True and False and settles on True, with the words \"the answer is bool — no third\". Worked example: if score is 95 then 95 >= 90 gives True, and if it is 85 then 85 >= 90 gives False. In real life: every condition in Python, however long, ends in one answer out of two that decides which block runs."
       duration: 10
     - id: if-else
       title: Two branches, no third
-      narration: "The lamp lit: the indented block under if is executing line by line, then the program leaps over else as if it weren't there. Had the lamp stayed dark, the scene would mirror itself: a jump over if's block and a descent into else's."
+      narration: "The idea: if and else are two branches with no third — exactly one runs and the other is skipped. On stage the line if score >= 90: with grade = \"ممتاز\" under it, then else: with grade = \"جيد\" under it; the execution dot crosses the if branch and the value \"ممتاز\" lands in the grade box, while the else branch dims under a \"skipped\" ribbon. Worked example: of 2 branches 1 runs and 1 is skipped, so with score equal to 95 grade becomes \"ممتاز\". Common mistake: Beginners think else needs a condition such as else score < 90: — in truth else stands alone with a colon, because it catches everything the if did not. In real life: the indentation under if is what decides which lines belong to the branch, and forgetting it raises IndentationError."
       duration: 11
     - id: elif-chain
       title: The chain of checks
-      narration: "Three signs hang in order: if, then elif, then else. The first is tested and fails; the second proves true — and its block alone runs. Nothing past the winning sign is even read, and else enters only when every sign has failed."
+      narration: "The idea: An if, then elif, then else chain is checked in order, and the first check that holds alone runs; the rest of the chain is left. On stage the gate if score >= 90: rejects with a cross, then elif score >= 80: accepts with a check and the line grade = \"جيد\" runs, while the else: gate stays dim with the words \"nothing past it is even read\". Worked example: with score equal to 85 the first check fails because 85 is below 90, and the second holds because 85 is not below 80, so grade becomes \"جيد\" after 2 checks out of 3. Common mistake: Beginners think the order of checks does not matter — in truth putting score >= 80 first makes a 95 get \"جيد\" and never reach \"ممتاز\". In real life: turning a mark into a grade in school systems is usually written as an elif chain from highest to lowest."
       duration: 12
     - id: nesting
       title: A condition within a condition
-      narration: "The outer block is open now, and deep inside it sits an inner condition at one deeper indent level. Watch the ruler on the edge: what stays within the indent stays within the block — membership is decided by alignment, not braces or keywords."
+      narration: "The idea: A condition can sit inside a condition, and deeper indentation opens a deeper block that is entered only if the outer condition holds first. On stage if logged_in: has, one level deeper, if score >= 90: and then badge = \"نجم\", with badge = \"لا شيء\" in the else: branch; the dot descends level by level, \"نجم\" lands in the badge box, and the dot climbs back up with the words \"climbs back up: the block closed\". Worked example: 2 levels of indentation, so if logged_in is True and score is 95 both conditions hold and badge becomes \"نجم\". In real life: apps check the login first and the permission second, which is exactly a condition inside a condition."
       duration: 12
     - id: ternary
       title: Choosing in one line
-      narration: 'One line is flipping before you: label = "excellent" if grade >= 90 else "good" — the words if and else live inside the expression itself. The lamp toggles between true and false, and the value written into the box toggles with it.'
+      narration: "The idea: The ternary expression picks between two values in one line — the first if the condition holds, the second if it does not. On stage the line label = \"ناجح\" if score >= 60 else \"راسب\" runs, the relay flips to the true branch, and \"ناجح\" stamps into the label box. Worked example: with score equal to 72 the line gives \"ناجح\", and with 40 it gives \"راسب\". Common mistake: Beginners think the order follows other languages and write the condition first — in truth in Python the true value comes first, then if, then the condition, then else. In real life: this line suits simple choices, while long logic stays clearer in a full if block. Quick check: what is label when score equals 60? a) \"راسب\" b) \"ناجح\" c) None. Answer: b — the condition 60 >= 60 holds, so the first value \"ناجح\" is chosen."
       duration: 12
 loop:
   ar: مصباح الشرط يضيء فتُنفَّذ كتلة if المتزاحة، ثم ينطفئ فتتبادل معها كتلة else

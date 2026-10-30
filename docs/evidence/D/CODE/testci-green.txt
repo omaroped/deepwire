@@ -1,0 +1,4 @@
+✓ selftest (green-after): the LIVE packets s5 holds none of the three rejected firings — w2's fix holds
+scene-overlap: 15 scenes · 243 texts × 162 boxes checked (AR+EN) · 0 un-allow-listed overlap(s) · 148 containment + 146 pill contracts + 92 panel rows · 128 container pairs + 10 glyph checks (0 un-allow-listed) · 142 dynamic sites skipped (ratchet 142)
+scene-overlap: ✓ all pairs clear or explicitly allow-listed (entries carry why+owner); containment: text fits its card/pill
+(full run /tmp/testci2.log rc=0 after the d13 deviation-narrowing edit; see VIEWED.md)

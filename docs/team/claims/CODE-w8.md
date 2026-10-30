@@ -1,11 +1,11 @@
-task: FINISH-LINE §8 items 2+3 (CODE)   owner: w8   claimed: 2026-10-30T09:00Z   heartbeat: 2026-10-30T09:00Z
+task: FINISH-LINE §8 items 2+3 (CODE)   owner: w8   claimed: 2026-10-30T09:00Z   heartbeat: 2026-10-30T05:05Z
 files: docs/team/claims/CODE-w8.md  tests/ci/rb-kit-only.test.mjs  tests/ci/no-external-resources.test.mjs
        package.json (test:ci line only)  src/components/animations/robotics/rb-kit/** (new kit modules + barrel)
        src/components/animations/robotics/rb-safety-kit.tsx  rb-ai-kit.tsx  rb-frames-kit.tsx
        rb-sensors-scene-parts-draw.tsx  rb-sensors-scene-mobile-cards.tsx  rb-actuators-scene-parts.tsx
        rb-actuators-scene-motors.tsx  rb-vision-scene.tsx
        docs/evidence/D/CODE/  docs/director/REPORTS.md (w8 entry only)
-status: in_progress
+status: done — pushed a7516844 (§8.2+§8.3 laws red→green→wired; evidence docs/evidence/D/CODE/)
 read-up-to: ORDERS 03:55 (Director IM via gateway) + repo tip 0c0ec42d (19:55 review)
 plan:
   1. Red first: law §8.2 rb-kit-only.test.mjs against the REAL tree — full true red list

@@ -240,6 +240,20 @@ export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["إلى الكائن الذي استُدعي الأسلوب عليه", "إلى الصنف نفسه", "إلى آخر كائن أُنشئ", "إلى الوحدة الحالية"],
         en: ["The object the method was called on", "The class itself", "The most recently created object", "The current module"],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "مثال الشرح يُمرِّر r1 نفسه إلى self عند r1.move()، أي كائنًا من الصنف لا الصنف ذاته.",
+        "الربط يتبع الكائن الذي استُدعي عليه الأسلوب: r1.move() يجعل self هو r1، لا أحدث كائن أُنشئ.",
+        "self ضمير يربط الأسلوب بكائنه، فلا معنى لربطه بوحدة أو بأي شيء خارج الكائن.",
+        ],
+        en: [
+        "",
+        "The explanation's example passes r1 itself as self at r1.move() — an object of the class, not the class.",
+        "The binding follows the object the method is called on: r1.move() makes self be r1, not the newest object created.",
+        "self is the pronoun binding a method to its object, so tying it to a module or anything outside the object makes no sense.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "self هو الضمير الذي يربط الأسلوب بكائنه: حين تكتبون r1.move() فإن self داخل move() يكون r1 نفسه.",
@@ -258,6 +272,20 @@ export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["تلقائيًا عند إنشاء الكائن", "عند أول استدعاء لأسلوب ما", "عند حذف الكائن", "بأمر يدوي بعد الإنشاء"],
         en: ["Automatically when the object is created", "On the first method call", "When the object is deleted", "By a manual command after creation"],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "لحظة الميلاد هي r1 = Robot() نفسها، قبل أي استدعاء لأسلوب — فالتشغيل تلقائي لحظة الإنشاء.",
+        "الشرح يجعلها لحظة الميلاد لا الموت: تُنفَّذ فور r1 = Robot()، لا عند حذف الكائن.",
+        "بايثون تنفّذها تلقائيًا وتُمرر الكائن الجديد إليها باسم self؛ لا حاجة لأمر يدوي بعد الإنشاء.",
+        ],
+        en: [
+        "",
+        "The birth moment is r1 = Robot() itself, before any method call — it runs automatically at creation.",
+        "The explanation makes it the moment of birth, not death: it runs right at r1 = Robot(), not when the object is deleted.",
+        "Python runs it automatically and passes the new object to it as self; no manual command after creation is needed.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "__init__ هي لحظة الميلاد: بايثون تنفّذها تلقائيًا فور r1 = Robot() وتمرر الكائن الجديد إليها باسم self.",
@@ -275,6 +303,20 @@ export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]> = {
       options: {
         ar: ["استدعاء بادئة الأب دون إعادة كتابتها", "إنشاء كائنات أسرع", "حذف خصائص الأب", "منع الوراثة عن أحفاد"],
         en: ["Calling the parent's initializer without rewriting it", "Creating objects faster", "Deleting the parent's attributes", "Blocking inheritance from grandchildren"],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "الهدف هو تنفيذ أسلوب الأب ثم إعادة التحكم للابن ليضيف ما عنده — بلا تكرار سطر واحد، لا تسريع لأي شيء.",
+        "العكس تمامًا: super() يُنفّذ أسلوب الأب كما كُتب، والابن يضيف ما عنده فوقه دون حذف شيء.",
+        "super() جسر يصل الابن بأسلوب الأب فقط، ولا يقطع الوراثة أو يمنعها عن الأحفاد.",
+        ],
+        en: [
+        "",
+        "The goal is running the parent's method then handing control back to the child to add its own — no duplicated line, no speedup of anything.",
+        "The exact opposite: super() runs the parent's method as written, and the child adds its own on top — nothing gets deleted.",
+        "super() is only a bridge linking the child to the parent's method; it neither cuts nor blocks inheritance from grandchildren.",
+        ],
       },
       correctIndex: 0,
       explanation: {
@@ -356,6 +398,20 @@ export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["from math import sqrt", "import math", "import sqrt from math", "math as sqrt"],
         en: ["from math import sqrt", "import math", "import sqrt from math", "math as sqrt"],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "تستورد الوحدة نفسها فقط، فتبقى البادئة math.sqrt ملزِمة في كل نداء.",
+        "يعكس ترتيب الكلمات؛ هكذا لا تُكتب صيغة from ... import فلن يستقر الاسم في الفضاء المحلي.",
+        "ليست جملة استيراد كاملة بذاتها؛ لن يستقر اسم sqrt في الفضاء المحلي لتُستدعى مباشرة.",
+        ],
+        en: [
+        "",
+        "It imports the module itself only, so the math.sqrt prefix stays mandatory on every call.",
+        "It reverses the keyword order — from ... import is not written this way, so no name settles into your local space.",
+        "Not a complete import statement on its own; the sqrt name never settles into your local space for direct calls.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "from ... import تجلب الاسم وحده فيستقر في فضائكم المحلي، أما import math فتلزمكم البادئة math.sqrt في كل نداء.",
@@ -373,6 +429,20 @@ export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]> = {
       options: {
         ar: ["\"__main__\"", "اسم الملف بلا امتداد", "None", "\"__file__\""],
         en: ["\"__main__\"", "The file's name without extension", "None", "\"__file__\""],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "هذه حالة الاستيراد حيث تصير __name__ اسم الوحدة، لا نتيجة التشغيل المباشر.",
+        "التشغيل المباشر يضبط __name__ إلى القيمة النصية \"__main__\"، فلا تظل None أبدًا.",
+        "__file__ اسم مختلف تمامًا؛ الذي يضبطه التشغيل المباشر هو __name__ بقيمة \"__main__\".",
+        ],
+        en: [
+        "",
+        "That is the import case, where __name__ becomes the module's name — not what direct execution produces.",
+        "Direct execution sets __name__ to the string \"__main__\", so it is never left as None.",
+        "__file__ is an entirely different name; direct execution sets __name__ to \"__main__\".",
+        ],
       },
       correctIndex: 0,
       explanation: {
@@ -780,6 +850,20 @@ export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["pip install requests", "import requests", "python requests", "install pip requests"],
         en: ["pip install requests", "import requests", "python requests", "install pip requests"],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "الاستيراد ليس تثبيتًا: import لا يعمل إلا بعد أن تكون الحزمة مثبتة، وهو لا ينزّل شيئًا من PyPI.",
+        "ليس هذا أمر pip: لا ينزّل الحزمة وتبعياتها من PyPI، فالمثبّت في سطر الأوامر هو pip.",
+        "ترتيب الأمر مقلوب: pip هو المثبّت فيأتي أولًا ثم install، لا العكس.",
+        ],
+        en: [
+        "",
+        "import isn't installing: it only works after the package is installed, and it downloads nothing from PyPI.",
+        "That's not a pip command: it downloads no package or dependencies from PyPI — pip is the command-line installer.",
+        "The command is reversed: pip the installer comes first, then install — not the other way round.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "pip هو المثبّت من سطر الأوامر: ينزّل الحزمة وتبعياتها من PyPI؛ أما import فيعمل فقط بعد أن تكون الحزمة مثبتة.",
@@ -797,6 +881,20 @@ export const PYTHON_B_QUIZZES: Record<string, QuizQuestion[]> = {
       options: {
         ar: ["json", "requests", "numpy", "pandas"],
         en: ["json", "requests", "numpy", "pandas"],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "تُنزَّل requests من PyPI بـ pip، فهي لا تأتي مع بايثون نفسها ضمن «البطاريات المرفقة».",
+        "numpy تحتاج تثبيتًا عبر pip من PyPI، فهي ليست من المكتبة القياسية التي تعمل بلا تثبيت.",
+        "مثل requests و numpy، تحتاج pandas إلى التنزيل من PyPI بـ pip قبل استخدامها.",
+        ],
+        en: [
+        "",
+        "requests is downloaded from PyPI via pip; it doesn't come with Python itself as part of the \"batteries included\".",
+        "numpy needs installing via pip from PyPI; it isn't part of the standard library that works with no installation.",
+        "Like requests and numpy, pandas must be downloaded from PyPI via pip before you can use it.",
+        ],
       },
       correctIndex: 0,
       explanation: {

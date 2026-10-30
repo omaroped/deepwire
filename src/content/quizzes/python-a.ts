@@ -364,6 +364,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["0 و 1 و 2 و 3", "1 و 2 و 3 و 4", "0 و 1 و 2 و 3 و 4", "1 و 2 و 3"],
         en: ["0, 1, 2, 3", "1, 2, 3, 4", "0, 1, 2, 3, 4", "1, 2, 3"],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "هذا يُبقي حد التوقف 4 ويؤجّل البداية إلى 1، بينما range تبدأ من الصفر وتتوقف قبل الحد.",
+        "خمس قيم تعني أن الحد 4 نفسه تسلّل، لكن حد التوقف مستثنى دائمًا كما في التقطيع تمامًا — أربع قيم فقط.",
+        "البداية من 1 تُسقط الصفر فتترك ثلاث قيم، لكن range تبدأ من الصفر — وأول قيمها الأربع هو 0.",
+        ],
+        en: [
+        "",
+        "This keeps the stop bound 4 and delays the start to 1, while range starts at zero and stops before the bound.",
+        "Five values means the bound 4 itself got in, but the stop bound is always excluded, exactly as in slicing — four values only.",
+        "Starting at 1 drops zero and leaves three values, but range starts at zero — the first of its four values is 0.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "range تبدأ من الصفر وتتوقف قبل الحد: أربع قيم — حد التوقف مستثنى دائمًا، كما في التقطيع تمامًا.",
@@ -392,6 +406,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
           "No difference beyond the name",
         ],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "قلب الأدوار يجعل continue مُنهيًا للحلقة و break متخطيًا للدورة فقط — نقيض الخروج النهائي مقابل القفزة إلى الدورة التالية.",
+        "الخروج النهائي خاص بـ break وحده؛ أما continue فلا ينهي شيئًا — إنه يقفز فوق الدورة الحالية إلى التالية.",
+        "الفرق حقيقي: أحدهما يُنهي الحلقة كاملة، والآخر يرشّح فقط بتخطي دورة واحدة.",
+        ],
+        en: [
+        "",
+        "Swapping the roles would make continue terminate the loop and break merely skip — the reverse of a final exit versus a leap to the next iteration.",
+        "Only break is a final exit; continue never ends anything — it leaps over the current iteration into the next one.",
+        "The difference is real: one terminates the entire loop, the other just filters by skipping a single iteration.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "break خروج نهائي من الحلقة كاملة؛ و continue قفزة فوق الدورة الحالية إلى التالية — الأولى تُنهي والثانية تُرشّح.",
@@ -413,6 +441,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
           "If break fires",
           "On every iteration",
           "If the loop is empty to begin with",
+        ],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "break هو بالضبط ما يُلغي else: انطلاقه يعني أن الحلقة لم تكتمل دون كسر، فلا تُنفَّذ else.",
+        "else ليست جزءًا من تكرارات الحلقة — إنها للنهاية، وتعمل فقط حين تكتمل الحلقة دون break.",
+        "الفراغ ليس هو المُشغِّل — else مرتبطة بالاكتمال: يجب أن تنتهي الحلقة طبيعيًا دون break.",
+        ],
+        en: [
+        "",
+        "break is exactly what cancels else: firing it means the loop did not finish unbroken, so else is skipped.",
+        "else is not part of the loop's repetitions — it belongs to the end, running only when the loop completes without break.",
+        "Emptiness is not the trigger — else is tied to completion: the loop must end naturally without break.",
         ],
       },
       correctIndex: 0,
@@ -650,6 +692,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
         ar: ["30", "10", "20", "IndexError"],
         en: ["30", "10", "20", "IndexError"],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "10 أول عنصر في القائمة، والفهرس السالب يعدّ من النهاية، فيقع على آخر عنصر وهو 30.",
+        "20 هو العنصر الأوسط: العدّ من النهاية يعطيه عبر [-2]، بينما [-1] دائمًا آخر عنصر.",
+        "لا خطأ: الفهرسة السالبة صحيحة هنا، فهي اختصار عن كتابة nums[len(nums) - 1] التي تعطي 30.",
+        ],
+        en: [
+        "",
+        "10 sits at the head of the list, but a negative index counts from the end, landing on the last element, 30.",
+        "20 is the middle element: end-counting hands it over via [-2], while [-1] is always the last element.",
+        "No error: negative indexing is valid here — it's just a shortcut for nums[len(nums) - 1], which gives 30.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "الفهرس السالب يعدّ من النهاية: [-1] آخر عنصر و [-2] ما قبله — اختصار عن كتابة nums[len(nums) - 1].",
@@ -673,6 +729,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
           "Sorts the list ascending",
         ],
       },
+      wrongWhy: {
+        ar: [
+        "",
+        "القائمة تنمو من النهاية لا من المقدمة — وضع عنصر في المقدمة عمل insert(0, عنصر) لا append.",
+        "append يضيف ولا يحذف شيئًا — الإلحاق دائمًا في الذيل، فالقائمة تنمو لا تنقص.",
+        "الترتيب عملية أخرى تمامًا — append يلامس الذيل فقط، فيضع العنصر الجديد بعد الموجودين دون أي إعادة ترتيب.",
+        ],
+        en: [
+        "",
+        "The list grows from the end, never the start — placing an element at the front is insert(0, item)'s job, not append().",
+        "append adds, never deletes — appending always lands at the tail, so the list grows rather than shrinks.",
+        "Sorting is a separate operation — append touches only the tail, placing the new element after the existing ones without any rearranging.",
+        ],
+      },
       correctIndex: 0,
       explanation: {
         ar: "append إلحاق في الذيل دائمًا: القائمة تنمو من النهاية؛ ولو أردتم المقدمة فذلك insert(0, عنصر).",
@@ -690,6 +760,20 @@ export const PYTHON_A_QUIZZES: Record<string, QuizQuestion[]> = {
       options: {
         ar: ["[0, 1, 4]", "[1, 2, 3]", "[1, 4, 9]", "[0, 1, 2]"],
         en: ["[0, 1, 4]", "[1, 2, 3]", "[1, 4, 9]", "[0, 1, 2]"],
+      },
+      wrongWhy: {
+        ar: [
+        "",
+        "أعداد متتالية بلا تربيع — التعبير x * x يُطبَّق على كل عنصر من المصدر 0 و 1 و 2، فينتج 0 و 1 و 4.",
+        "تلك مربعات 1 و 2 و 3 — لكن المصدر هو 0 و 1 و 2، فتصير الخانة الأولى 0 لا 1.",
+        "هذه المصدر دون تمريره على التعبير، لكن يُربَّع كل عنصر قبل أن يشغل خانته، فيصير 2 هو 4.",
+        ],
+        en: [
+        "",
+        "A plain run of numbers skips the squaring — the expression x * x applies to every element of the source 0, 1, 2, producing 0, 1, 4.",
+        "Those are squares of 1, 2, 3 — but the source is 0, 1, 2, so the first slot becomes 0, not 1.",
+        "That's the source taken as-is, untouched by the expression — but each element is squared before filling its slot, so 2 ends up as 4.",
+        ],
       },
       correctIndex: 0,
       explanation: {

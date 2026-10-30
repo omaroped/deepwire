@@ -26,6 +26,7 @@ import { PyCodePanel, PyVarsTable } from "./py-code-panel";
 import { INTRO, VISIBLE, SCENE_EASE as EASE, EASE as CURVE } from "../motion";
 import { useNarrowViewport } from "@/hooks/useNarrowViewport";
 import { PyLibrariesMobileScene } from "./py-libraries-scene-mobile";
+import { GlobePlay, GridPlay, TablePlay } from "./py-libraries-scene-parts";
 
 const ACC = "var(--mod-python)";
 const CYAN = "var(--net-cyan)";
@@ -96,6 +97,12 @@ function StepShoulders({ labels: L, stepT }: { labels: PyLibrariesLabels; stepT:
         <Chip x={825} y={118} label={L.reachCap} color={ACC} fontSize={12} h={26} />
       </g>
 
+      {/* the D15 shared panel + §8 table — one import is the climb
+          (python3: import requests → <class 'module'>) */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.4 }}>
+        <PyCodePanel x={330} y={424} w={220} active={0} lines={[[["import ", AMBER], ["requests", CYAN]]]} />
+        <PyVarsTable x={690} y={414} w={200} title={L.varsTitle} rows={[{ name: "requests", value: "module", fresh: landed }]} />
+      </motion.g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.4, duration: 0.5 }}>
         <Lbl x={480} y={492} size={12.5} fill={INK2}>{L.zeroCap}</Lbl>
       </motion.g>
@@ -241,6 +248,12 @@ function StepPip({ labels: L }: { labels: PyLibrariesLabels }) {
       </motion.g>
       <FooterChip x={634} y={412} label={L.installed} color={GREEN} delay={3.35} fontSize={12} />
       <FooterChip x={775} y={412} label={L.depsChip} color={ACC} delay={3.5} fontSize={12} />
+      {/* the D15 shared panel + §8 table — once installed, the import
+          runs (python3: import requests → <class 'module'>) */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.6, duration: 0.35 }}>
+        <PyCodePanel x={380} y={452} w={180} active={0} lines={[[["import ", AMBER], ["requests", CYAN]]]} />
+        <PyVarsTable x={570} y={446} w={200} title={L.varsTitle} rows={[{ name: "requests", value: "module", fresh: true }]} />
+      </motion.g>
     </motion.g>
   );
 }
@@ -258,64 +271,6 @@ const CODE: Array<Array<[string, string]>> = [
   [["np.matmul(", GREEN], ["A", AMBER], [", ", GREEN], ["B", AMBER], [")", GREEN]],
   [["pd.read_csv(", VIOLET], ["file", AMBER], [")", VIOLET]],
 ];
-
-function GlobePlay() {
-  return (
-    <g>
-      <circle cx={230} cy={298} r={26} fill="var(--card)" stroke={CYAN} strokeWidth={1.8} />
-      <ellipse cx={230} cy={298} rx={26} ry={10} fill="none" stroke={CYAN} strokeWidth={1.1} opacity={0.7} />
-      <ellipse cx={230} cy={298} rx={10} ry={26} fill="none" stroke={CYAN} strokeWidth={1.1} opacity={0.7} />
-      {/* the page request flies in, then the globe pings twice */}
-      <motion.g
-        initial={{ opacity: 0, x: 296, y: 250 }}
-        animate={{ opacity: [0, 1, 1, 0], x: [296, 270, 244, 244], y: [250, 264, 284, 284] }}
-        transition={{ delay: 1.3, duration: 0.6, times: [0, 0.3, 0.9, 1], ease: "linear", opacity: { delay: 1.3, duration: 0.6, times: [0, 0.1, 0.8, 1] } }}
-      >
-        <circle r={4.5} fill={AMBER} />
-      </motion.g>
-      {[1.95, 2.4].map((d) => (
-        <motion.circle key={d} cx={230} cy={298} fill="none" stroke={CYAN} strokeWidth={1.8}
-          initial={{ r: 26, opacity: 0.75 }} animate={{ r: [26, 48], opacity: [0.75, 0] }}
-          transition={{ delay: d, duration: 0.65, times: [0, 1], ease: "linear" }} />
-      ))}
-    </g>
-  );
-}
-
-const GRID_X = 442;
-const GRID_Y = 262;
-
-function GridPlay() {
-  const cells: Array<[number, number]> = [];
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) cells.push([GRID_X + c * 27, GRID_Y + r * 27]);
-  return (
-    <g>
-      {cells.map(([cx, cy], i) => (
-        <motion.rect key={i} x={cx} y={cy} width={22} height={22} rx={4} fill={GREEN}
-          initial={{ opacity: 0.14 }} animate={{ opacity: [0.14, 0.85, 0.14] }}
-          transition={{ delay: 1.9 + i * 0.08, duration: 0.5, times: [0, 0.4, 1], ease: "linear" }} />
-      ))}
-      <motion.rect x={GRID_X - 3} y={GRID_Y - 3} width={82} height={82} rx={7} fill={GREEN}
-        initial={{ opacity: 0 }} animate={{ opacity: [0, 0.16, 0] }}
-        transition={{ delay: 2.75, duration: 0.45, times: [0, 0.4, 1], ease: "linear" }} />
-    </g>
-  );
-}
-
-function TablePlay() {
-  return (
-    <g>
-      {[0, 1, 2].map((i) => (
-        <motion.g key={i} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 2.0 + i * 0.25, duration: 0.4, ease: "linear" }}>
-          <rect x={655} y={264 + i * 26} width={130} height={18} rx={4}
-            fill={i === 0 ? AMBER : "var(--panel)"} stroke={INK3} strokeWidth={1} opacity={i === 0 ? 0.25 : 1} />
-          <rect x={664} y={269 + i * 26} width={i === 0 ? 40 : 70 - i * 18} height={8} rx={3} fill={INK3} opacity={0.35} />
-        </motion.g>
-      ))}
-    </g>
-  );
-}
 
 function StepGiants({ labels: L }: { labels: PyLibrariesLabels }) {
   const caps = [L.capRequests, L.capNumpy, L.capPandas];
@@ -338,6 +293,18 @@ function StepGiants({ labels: L }: { labels: PyLibrariesLabels }) {
           </motion.g>
         </motion.g>
       ))}
+      {/* the D15 shared panel + §8 table — the three imports bind the
+          names the cards call (python3: requests, np, pd → module) */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.4 }}>
+        <PyCodePanel x={115} y={406} w={300} active={1} lines={[
+          [["import ", AMBER], ["requests", CYAN]],
+          [["import ", AMBER], ["numpy", GREEN], [" as ", AMBER], ["np", GREEN]],
+          [["import ", AMBER], ["pandas", VIOLET], [" as ", AMBER], ["pd", VIOLET]],
+        ]} />
+        <PyVarsTable x={440} y={406} w={260} title={L.varsTitle} rows={[
+          { name: "requests", value: "module" }, { name: "np", value: "module", fresh: true }, { name: "pd", value: "module" },
+        ]} />
+      </motion.g>
     </motion.g>
   );
 }
@@ -385,6 +352,15 @@ function StepCommunity({ labels: L }: { labels: PyLibrariesLabels }) {
 
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.9, duration: 0.5 }}>
         <Lbl x={480} y={414} size={13.5} weight={700} fill={ACC}>{L.communityTag}</Lbl>
+      </motion.g>
+      {/* the D15 shared panel + §8 table — two community stars, one
+          import each (python3: requests, np → module) */}
+      <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.6, duration: 0.4 }}>
+        <PyCodePanel x={40} y={400} w={230} active={1} lines={[
+          [["import ", AMBER], ["requests", CYAN]],
+          [["import ", AMBER], ["numpy", GREEN], [" as ", AMBER], ["np", GREEN]],
+        ]} />
+        <PyVarsTable x={690} y={400} w={220} title={L.varsTitle} rows={[{ name: "requests", value: "module" }, { name: "np", value: "module", fresh: true }]} />
       </motion.g>
       <FooterChip x={480} y={478} label={L.verdict} color={GREEN} delay={3.3} fontSize={12.5} />
       <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}

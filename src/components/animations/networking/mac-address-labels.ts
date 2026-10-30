@@ -56,7 +56,7 @@ export const MAC_ADDRESS_SCENE_LABELS: Record<"ar" | "en", MacLabels> = {
     trillionNote: "أكثر من 281 تريليون احتمال مختلف",
     ouiLabel: "OUI · معرِّف المنظمة",
     serialLabel: "رقم البطاقة الفريد",
-    ouiChip: "3C:5A:B4 → Apple",
+    ouiChip: "3C:5A:B4 → Google",
     serialChip: "9F:1E:02 → رقم تسلسلي",
     makerNoteTitle: "نصف ونصف",
     makerNoteLines: [
@@ -97,7 +97,7 @@ export const MAC_ADDRESS_SCENE_LABELS: Record<"ar" | "en", MacLabels> = {
     trillionNote: "more than 281 trillion possible values",
     ouiLabel: "OUI · organization ID",
     serialLabel: "the card's unique number",
-    ouiChip: "3C:5A:B4 → Apple",
+    ouiChip: "3C:5A:B4 → Google",
     serialChip: "9F:1E:02 → serial",
     makerNoteTitle: "Half and half",
     makerNoteLines: [

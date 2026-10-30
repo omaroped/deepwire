@@ -97,7 +97,7 @@ ok("the LAN frame chip rides the stage", STEPS.includes("{L.frameLan}"));
 ok("hop 1 rides plain, hop 2 rides gold with the replacement note", STEPS.includes("{L.frameHop1}") && STEPS.includes("{L.frameHop2}") && STEPS.includes("{L.macReplaced}"));
 
 /* ---------- Law 7: the privacy MACs are the desktop table verbatim ---------- */
-for (const mac of ["9E:7D:22:44:0A:11", "62:C1:08:9B:33:7F", "18:F4:5C:D2:81:9E"]) {
+for (const mac of ["9E:7D:22:44:0A:11", "62:C1:08:9B:33:7F", "1A:F4:5C:D2:81:9E"]) {
   ok(`the randomized MAC ${mac} is real`, STEPS.includes(`"${mac}"`));
 }
 ok("no Math.random anywhere in the mobile steps", (STEPS.match(/Math\.random\(/g) || []).length === 0);

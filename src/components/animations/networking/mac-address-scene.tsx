@@ -329,7 +329,7 @@ function StepLocal({ labels }: { labels: MacLabels }) {
 const SSIDS = [
   { name: "HomeNet", mac: "9E:7D:22:44:0A:11", cx: 230 },
   { name: "CafeWiFi", mac: "62:C1:08:9B:33:7F", cx: 480 },
-  { name: "MallFree", mac: "18:F4:5C:D2:81:9E", cx: 730 },
+  { name: "MallFree", mac: "1A:F4:5C:D2:81:9E", cx: 730 },
 ];
 
 function StepPrivacy({ labels }: { labels: MacLabels }) {

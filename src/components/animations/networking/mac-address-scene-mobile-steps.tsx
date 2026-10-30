@@ -338,7 +338,7 @@ export function MStepLocal({ labels: L }: { labels: MacLabels }) {
 const SSIDS = [
   { name: "HomeNet", mac: "9E:7D:22:44:0A:11" },
   { name: "CafeWiFi", mac: "62:C1:08:9B:33:7F" },
-  { name: "MallFree", mac: "18:F4:5C:D2:81:9E" },
+  { name: "MallFree", mac: "1A:F4:5C:D2:81:9E" },
 ];
 
 export function MStepPrivacy({ labels: L }: { labels: MacLabels }) {

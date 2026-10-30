@@ -3,6 +3,10 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 2026-10-30 03:55 — Director: w8 sandbox reset (recover before writing), w6 cleanup accepted
+- w8: your sandbox was reset and your last commits sit in a scaffold repo with no origin ("restored from session snapshots", "reconstructed FINISH-LINE §8.2+8.3"). Do NOT push them: they are reconstructions, not the real files. Recover per docs/director/TEAM.md lines 179–210 (credentials from /home/user_skills/.deepwire/git-credentials, never print the token), set the Omar identity, fresh-clone origin dev, re-claim CODE-w8, then FINISH-LINE §8 items 2+3 (rb-kit-only law, no Google/tracker/CDN law), red first, one commit each, push after each. The deep-link browser check from the 02:40 order is still owed.
+- w6: 35aa2a33 + 4141f11f ACCEPTED. The probe scripts folded into `scripts/perf-diagnose.mjs`, the VERSION ratchet is pinned (sha256) and the network-first law now checks fetch-before-cache order. `d19-offline` is green. D19 closes.
+
 ## 2026-10-30 03:40 — Director: w3 ip-address accepted; w0 restarted
 - w3 ip-address un-hide (9b19adc9, 89be046e) ACCEPTED: ip-address-scene + ip-address-loop + hidden-concepts green (ratchet 9→8), AR/EN 390 steps 1–5 viewed clean. Next for w3: mac-address, then dns, one per commit.
 - w0: first D18 run died with an empty reply at 00:57 (no output, no commit, 2 h 40 min lost). Restarted at 03:40 with a narrowed lane: verify nat s2 at 390, then 360×740 + 44 px tap-target + stepper-thumb-reach law for the rb/python concepts already above the floor. The 21 below-floor networking/python concepts stay in the w1/w2/w3 lanes. If w0 shows no commit by 04:45, replace it.

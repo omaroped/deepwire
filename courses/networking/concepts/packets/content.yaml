@@ -70,44 +70,44 @@ steps:
   ar:
     - id: split
       title: لا ملف يسافر كاملًا
-      narration: "الصورة الكبيرة على الشاشة تتحلل الآن أمام أعينكم إلى مربعات صغيرة: كل مربع حزمة مستقلة تسافر وحدها. ما تعرفونه «صورة واحدة» يقطع الطريق في الحقيقة عشرات الحزم المنفصلة."
+      narration: "الفكرة: لا يسافر ملف كاملًا عبر الشبكة، بل يُقطَّع عند المرسل إلى قطع صغيرة كل واحدة حزمة مستقلة: على المسرح صورة تتحلل إلى 15 مربعًا (5 × 3)، كل مربع حزمة تسافر وحدها. مثال بالأرقام: 15 مربعًا على المسرح للتوضيح؛ أما صورة حقيقية حجمها 1 ميغابايت فتحتاج نحو 685 حزمة، لأن كل حزمة تحمل نحو 1460 بايتًا (مليون بايت ÷ ⁦1460⁩). خطأ شائع: أن الملف يسافر كتلة واحدة ثم يُقطَّع عند الوصول — لا؛ يُقطَّع عند المرسل، ويُجمَّع عند المستلم. في الواقع: أقصى حجم لحمولة إطار الإيثرنت عادةً 1500 بايت، ولهذا لا تتجاوز الحزمة هذا الحجم تقريبًا."
       duration: 10
     - id: anatomy
       title: تشريح الحزمة
-      narration: "حزمة واحدة تتوقف الآن تحت عدسة المكبِّرة: في مقدمتها الرأس (Header) بحقول مرسومة — المصدر والوجهة ورقم الترتيب — وخلفها الحمولة (Payload) بلون مغاير. الرأس هو المظروف، والحمولة هي الرسالة."
+      narration: "الفكرة: كل حزمة لها رأس ثم حمولة: الرأس هو المظروف الذي يقرؤه الموجِّه، والحمولة هي الرسالة التي لا تهم الطريق: على المسرح مكبِّرة تُظهر الرأس بثلاثة حقول وخلفه الحمولة بلون مغاير. مثال بالأرقام: الحقول الثلاثة: المصدر ⁦192.168.1.10⁩ والوجهة ⁦93.184.216.34⁩ ورقم الترتيب ⁦#7⁩. خطأ شائع: أن الحمولة هي التي توجّه الحزمة — لا؛ الموجِّه يقرأ الرأس وحده ولا يفتح الحمولة ليقرر. في الواقع: رأس ⁦IPv4⁩ لا يقل عن 20 بايتًا ورأس ⁦TCP⁩ لا يقل عن 20 أخرى، فيتبقى من 1500 بايت نحو 1460 للحمولة."
       duration: 11
     - id: paths
       title: كل حزمة تختار طريقها
-      narration: "الحزم تدخل الآن سحابة الموجِّهات: انظروا كيف تسلك الأولى طريقًا شرقيًا والثانية غربيًا والثالثة طريقًا ثالثًا. لا توجد رحلة جماعية — كل حزمة مواطن مستقل يقرأ الموجِّه رأسه ويوجّهه فورًا."
+      narration: "الفكرة: كل حزمة مواطن مستقل: تدخل سحابة الموجِّهات فيقرأ كل موجِّه رأسها ويقرر طريقها فورًا، وقد تسلك الحزم طرقًا مختلفة: على المسرح ثلاث حزم تسلك الأولى المسار العلوي والثانية المسار المستقيم في الوسط والثالثة المسار السفلي. مثال بالأرقام: 3 حزم و3 مسارات مختلفة، ولا يوجد مسار واحد تتبعه الثلاث معًا. خطأ شائع: أن الحزم المتتالية تسلك الطريق نفسه دائمًا — لا؛ كل موجِّه يقرر لكل حزمة على حدة، وقد يتغير الاختيار بين حزمة وأخرى. في الواقع: الأمر ⁦traceroute⁩ يُظهر مسار حزمة واحدة، لكن المسار قد يختلف في المرة التالية."
       duration: 12
     - id: reorder
       title: الوصول والترتيب
-      narration: "عند الوجهة تصل الحزم مبعثرة: الرابعة سبقت الأولى والثانية في المؤخرة. تظهر أرقام الترتيب الآن فوق كل حزمة، وتُرصف القطع في مواضعها واحدة بعد أخرى حتى تكتمل الصورة بلا فراغ."
+      narration: "الفكرة: الحزم تصل مبعثرة، ويعيد رقم الترتيب في الرأس كل قطعة إلى موضعها: على المسرح تصل الحزم بالترتيب #4 ثم #1 ثم #3 ثم #5 ثم #2، وتُرصف في خمسة مواضع من 1 إلى 5 حتى تكتمل الصورة. مثال بالأرقام: ترتيب الوصول 4 ثم 1 ثم 3 ثم 5 ثم 2، وترتيب الرصف 1 ثم 2 ثم 3 ثم 4 ثم 5. خطأ شائع: أن وصول الحزم مبعثرة يعني أنها تالفة — لا؛ هذا شائع وطبيعي، والرقم هو الذي يعيد الترتيب. في الواقع: ⁦TCP⁩ يرقّم البيانات في كل اتجاه ويرتّبها عند المستلم قبل تسليمها للتطبيق."
       duration: 12
     - id: loss
       title: الضياع وإعادة الإرسال
-      narration: حزمة واحدة ضاعت في السحابة ولم تصل مع أخواتها. المتلقي ينتظر مهلة قصيرة ثم يطلب إعادة إرسالها، فتنطلق حزمة بديلة تسلك طريقًا جديدًا — وحين تصل، تكتمل الصورة أخيرًا.
+      narration: "الفكرة: الشبكة قد تفقد حزمة، فيلاحظ المستلم الفجوة في الأرقام، وينتظر مهلة قصيرة، ثم يطلب إعادة إرسال الحزمة الناقصة وحدها: على المسرح تصل 5 حزم هي #1 و#2 و#4 و#5 و#6، وينقص #3، فيُطلب من جديد وتسلك البديلة طريقًا جديدًا. مثال بالأرقام: وصل 5 من 6 حزم، والناقص #3 وحده؛ وبعد وصول البديلة يصبح العدد 6 من 6. خطأ شائع: أن الضياع يعني إعادة إرسال الملف كله من البداية — لا؛ تُعاد الحزمة الناقصة وحدها. في الواقع: ⁦TCP⁩ يعيد الإرسال عند انتهاء مهلة، أو أسرع من ذلك حين تصله ثلاثة إقرارات مكررة. سؤال سريع: وصلت الحزم 1 و2 و4 و5 و6، فماذا يُعاد؟ أ) كل الحزم ب) الحزمة #3 وحدها ج) لا شيء. الجواب: ب — الرقم الناقص هو #3 فتُعاد وحدها."
       duration: 12
   en:
     - id: split
       title: No file travels whole
-      narration: 'The large image on screen is now dissolving before your eyes into small tiles: each tile is an independent packet traveling alone. What you know as "one picture" actually crosses the network as dozens of separate packets.'
+      narration: "The idea: a file never travels whole across the network; it is cut at the sender into small pieces, each an independent packet: on stage a picture dissolves into 15 tiles (5 × 3), each tile a packet traveling alone. Worked example: 15 tiles on stage for clarity; a real 1 MB picture needs about 685 packets, since each packet carries about 1460 bytes (مليون بايت ÷ ⁦1460⁩). Common mistake: that the file travels as one block and is cut up on arrival — no; it is cut at the sender and reassembled at the receiver. In real life: the largest Ethernet frame payload is typically 1500 bytes, which is why a packet stays about that size at most."
       duration: 10
     - id: anatomy
       title: Anatomy of a packet
-      narration: "A single packet now stops under the magnifying lens: at its front, the Header with its drawn fields — source, destination, sequence number — and behind it the Payload in a different color. The header is the envelope; the payload is the letter."
+      narration: "The idea: every packet has a header and a payload: the header is the envelope the router reads, and the payload is the letter the road does not care about: on stage a magnifier shows the header with three fields and the payload behind it in a different color. Worked example: the three fields: source ⁦192.168.1.10⁩, destination ⁦93.184.216.34⁩ and sequence number ⁦#7⁩. Common mistake: that the payload is what steers the packet — no; the router reads the header alone and does not open the payload to decide. In real life: an ⁦IPv4⁩ header is at least 20 bytes and a ⁦TCP⁩ header at least 20 more, leaving about 1460 of 1500 bytes for the payload."
       duration: 11
     - id: paths
       title: Every packet picks its path
-      narration: "The packets now enter the router cloud: watch the first take an eastern path, the second a western one, the third a route of its own. There is no group journey — each packet is an independent citizen whose header the router reads and forwards instantly."
+      narration: "The idea: every packet is an independent citizen: it enters the router cloud, each router reads its header and decides its route at once, and packets may take different roads: on stage three packets, the first taking the upper path, the second the straight path through the middle and the third the lower path. Worked example: 3 packets and 3 different paths, with no single path all three follow together. Common mistake: that consecutive packets always take the same road — no; each router decides for every packet separately, and the choice can change from one packet to the next. In real life: the ⁦traceroute⁩ command shows the path of one packet, but the path may differ next time."
       duration: 12
     - id: reorder
       title: Arrival and ordering
-      narration: "At the destination the packets arrive scattered: the fourth beat the first, and the second trails behind. Sequence numbers now appear above each packet, and the pieces are shelved into position one after another until the picture completes with no gaps."
+      narration: "The idea: packets arrive scattered, and the sequence number in the header returns each piece to its place: on stage the packets arrive in the order #4, #1, #3, #5, #2 and are shelved into five slots from 1 to 5 until the picture completes. Worked example: arrival order 4, 1, 3, 5, 2 and shelving order 1, 2, 3, 4, 5. Common mistake: that packets arriving scattered means they are damaged — no; this is common and normal, and the number is what restores the order. In real life: ⁦TCP⁩ numbers data in each direction and orders it at the receiver before handing it to the application."
       duration: 12
     - id: loss
       title: Loss and retransmission
-      narration: One packet got lost in the cloud and never arrived with its sisters. The receiver waits a short timeout, then requests it again — a replacement packet sets out on a fresh route, and when it lands, the picture finally completes.
+      narration: "The idea: the network can lose a packet, so the receiver notices the gap in the numbers, waits a short timeout, then asks for the missing packet alone to be sent again: on stage 5 packets arrive, #1, #2, #4, #5 and #6, with #3 missing, so it is requested again and the replacement takes a fresh route. Worked example: 5 of 6 packets arrived and #3 alone is missing; once the replacement lands the count becomes 6 of 6. Common mistake: that a loss means resending the whole file from the start — no; only the missing packet is resent. In real life: ⁦TCP⁩ retransmits after a timeout expires, or sooner when three duplicate acknowledgments arrive. Quick check: packets 1, 2, 4, 5 and 6 arrived — what is resent? a) all packets b) packet #3 alone c) nothing. Answer: b — the missing number is #3, so it alone is resent."
       duration: 12
 loop:
   ar: قطار حزم مرقّمة يتفكك داخل سحابة الموجِّهات وتتفرق عرباته على المسارات، ثم تجتمع الحزم عند الوجهة فتُرصف بأرقامها حتى تكتمل الصورة.

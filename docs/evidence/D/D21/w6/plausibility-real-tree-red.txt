@@ -1,0 +1,52 @@
+# Plausibility RED on the real tree — caught by w6, fixed by the Director in 484bcf13
+# Reproduction: scanner run on the real tree with the PRE-484bcf13 bounds table
+#   (git show 484bcf13~1:scripts/content-bounds.json — swapped in temporarily,
+#    restored byte-identical after capture; scripts/content-bounds.json untouched by w6).
+# The defect: dns «TTL 3600» (a RECORD TTL in seconds) measured against networking.ttl
+#   (the IP-header TTL in HOPS, 0 impossible) — 3600 hops is impossible => FAIL.
+# Command: bun scripts/scan-content-plausibility.ts   (exit 1)
+
+plausibility: 4103 numbers across 107 files — 2 impossible, 2243 unattributed
+  ✗ FAIL  3600  networking.ttl  courses/networking/concepts/dns/content.yaml :: content.steps.ar.4.narration
+  ✗ FAIL  3600  networking.ttl  courses/networking/concepts/dns/content.yaml :: content.steps.en.4.narration
+  ⚠ warn  8  ?  courses/networking/concepts/nat/meta.yaml :: meta.minutes
+  ⚠ warn  2  ?  courses/networking/concepts/nat/meta.yaml :: meta.difficulty
+  ⚠ warn  4.3  ?  courses/networking/concepts/nat/content.yaml :: content.ar.body.paragraphs.0
+  ⚠ warn  8  ?  courses/networking/concepts/nat/content.yaml :: content.ar.body.paragraphs.1
+  ⚠ warn  172.16  ?  courses/networking/concepts/nat/content.yaml :: content.ar.body.paragraphs.1
+  ⚠ warn  0  ?  courses/networking/concepts/nat/content.yaml :: content.ar.body.paragraphs.1
+  ⚠ warn  12  ?  courses/networking/concepts/nat/content.yaml :: content.ar.body.paragraphs.1
+  ⚠ warn  192.168  ?  courses/networking/concepts/nat/content.yaml :: content.ar.body.paragraphs.1
+  ⚠ warn  0  ?  courses/networking/concepts/nat/content.yaml :: content.ar.body.paragraphs.1
+  ⚠ warn  16  ?  courses/networking/concepts/nat/content.yaml :: content.ar.body.paragraphs.1
+  ⚠ warn  192.168  ?  courses/networking/concepts/nat/content.yaml :: content.ar.body.paragraphs.1
+  ⚠ warn  14  ?  courses/networking/concepts/nat/content.yaml :: content.ar.body.analogy.text
+  ⚠ warn  14  ?  courses/networking/concepts/nat/content.yaml :: content.ar.body.analogy.text
+  ⚠ warn  3  ?  courses/networking/concepts/nat/content.yaml :: content.ar.body.realWorld.0
+  ⚠ warn  4.3  ?  courses/networking/concepts/nat/content.yaml :: content.en.body.paragraphs.0
+  ⚠ warn  2011  ?  courses/networking/concepts/nat/content.yaml :: content.en.body.paragraphs.0
+  ⚠ warn  8  ?  courses/networking/concepts/nat/content.yaml :: content.en.body.paragraphs.1
+  ⚠ warn  172.16  ?  courses/networking/concepts/nat/content.yaml :: content.en.body.paragraphs.1
+  ⚠ warn  0  ?  courses/networking/concepts/nat/content.yaml :: content.en.body.paragraphs.1
+  ⚠ warn  12  ?  courses/networking/concepts/nat/content.yaml :: content.en.body.paragraphs.1
+  ⚠ warn  192.168  ?  courses/networking/concepts/nat/content.yaml :: content.en.body.paragraphs.1
+  ⚠ warn  0  ?  courses/networking/concepts/nat/content.yaml :: content.en.body.paragraphs.1
+  ⚠ warn  16  ?  courses/networking/concepts/nat/content.yaml :: content.en.body.paragraphs.1
+  ⚠ warn  192.168  ?  courses/networking/concepts/nat/content.yaml :: content.en.body.paragraphs.1
+  ⚠ warn  14  ?  courses/networking/concepts/nat/content.yaml :: content.en.body.analogy.text
+  ⚠ warn  14  ?  courses/networking/concepts/nat/content.yaml :: content.en.body.analogy.text
+  ⚠ warn  3  ?  courses/networking/concepts/nat/content.yaml :: content.en.body.realWorld.0
+  ⚠ warn  16  ?  courses/networking/concepts/nat/content.yaml :: content.steps.ar.1.narration
+  ⚠ warn  51034  ?  courses/networking/concepts/nat/content.yaml :: content.steps.ar.2.narration
+  ⚠ warn  203  ?  courses/networking/concepts/nat/content.yaml :: content.steps.ar.2.narration
+  ⚠ warn  113.7  ?  courses/networking/concepts/nat/content.yaml :: content.steps.ar.2.narration
+  ⚠ warn  40001  ?  courses/networking/concepts/nat/content.yaml :: content.steps.ar.2.narration
+  ⚠ warn  40001  ?  courses/networking/concepts/nat/content.yaml :: content.steps.ar.2.narration
+  ⚠ warn  192.168  ?  courses/networking/concepts/nat/content.yaml :: content.steps.ar.2.narration
+  ⚠ warn  1.1  ?  courses/networking/concepts/nat/content.yaml :: content.steps.ar.2.narration
+  ⚠ warn  51034  ?  courses/networking/concepts/nat/content.yaml :: content.steps.ar.2.narration
+  ⚠ warn  40002  ?  courses/networking/concepts/nat/content.yaml :: content.steps.ar.3.narration
+  ⚠ warn  40002  ?  courses/networking/concepts/nat/content.yaml :: content.steps.ar.3.narration
+plausibility: 2243 conversation(s) owed (unattributed numbers — extend content-bounds.json, never hand-wave)
+plausibility: FAIL
+scanner exit=1

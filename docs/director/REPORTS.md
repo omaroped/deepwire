@@ -3,6 +3,12 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-10-30T12:1xZ — w6: plausibility RED on the real tree caught and re-landed (sandbox-lost 201da131; Director bounded dns_ttl_s in 484bcf13)
+
+- **The catch:** the Q7.8 scanner run over the real courses tree FAILED — dns «TTL 3600» (w5's dns steps ar.4/en.4 narration) is a RECORD TTL in seconds, but the only bound carrying the `TTL` token was `networking.ttl`, the IP-header hop count (0 impossible) → 3600 hops ⇒ FAIL exit 1. Asked the Director for a `dns_ttl_s` bound; he added it (1–86400 s, 484bcf13) — I did not touch `scripts/content-bounds.json`.
+- **Evidence:** docs/evidence/D/D21/w6/plausibility-real-tree-red.txt (RED reproduced faithfully with the pre-484bcf13 bounds table via `git show 484bcf13~1:…`, swapped in temporarily and restored byte-identical — exit 1, dns ar.4 + en.4) and plausibility-real-tree-green.txt (tip 484bcf13: `plausibility: OK` exit 0). `bun tests/ci/plausibility.test.mjs` PASS post-fix («real courses tree: 0 impossible numbers»).
+- **This commit is evidence + report only** — it re-lands the commit lost with the recycled sandbox (201da131); no code, no bounds, no content changed.
+
 ## 2026-10-30T11:00Z — w0: D18-rtl DONE — FINISH-LINE §5 last box (Arabic RTL) — law red→green→wired, dhcp + ports mirrored
 
 - **The law (red-first, 2dbd0cc → final wiring):** tests/ci/rtl-arrows.test.mjs — /ar × {390×844, 360×740} × 41 phone-visible concepts: L1 stepper (next LEFT of prev + icon `scale: -1`), L2 progress (step-1 segment rightmost, fills anchor right), L3 in-scene composition pins (grow-only ratchet: dhcp client/offer-card via data-dw-dhcp, ports number column). RED on tip: 6 failures (dhcp client cx 78.8 LEFT of server 311.2; ports numbers left of service; both viewports) — chrome L1/L2 was already 330/330 green.

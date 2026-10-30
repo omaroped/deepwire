@@ -1,0 +1,11 @@
+# Same scanner on tip 484bcf13 (dns_ttl_s bound 1-86400 s present) — PASS, exit 0.
+# Command: bun scripts/scan-content-plausibility.ts
+
+plausibility: 4103 numbers across 107 files — 0 impossible, 2243 unattributed
+  ⚠ warn  8  ?  courses/networking/concepts/nat/meta.yaml :: meta.minutes
+  ⚠ warn  2  ?  courses/networking/concepts/nat/meta.yaml :: meta.difficulty
+  [...] (2243 warn lines — unattributed numbers owed, warn-not-fail)
+
+plausibility: 2243 conversation(s) owed (unattributed numbers — extend content-bounds.json, never hand-wave)
+plausibility: OK
+exit=0

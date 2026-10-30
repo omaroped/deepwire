@@ -1,0 +1,7849 @@
+[
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "34x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+20 more"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+17 more"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "32x32 button[انقل للأعلى]"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+12 more"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "35x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "32x32 button[انقل للأعلى]"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+12 more"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "33x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+25 more"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "39x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "32x32 button[انقل للأعلى]"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+12 more"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+16 more"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "39x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "31x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "32x32 button[انقل للأعلى]"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+12 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "30x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "37x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "39x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "39x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "32x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "52x10 button[الخطوة 1 من 6]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "52x10 button[الخطوة 2 من 6]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "52x10 button[الخطوة 3 من 6]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "52x10 button[الخطوة 4 من 6]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+22 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "38x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "31x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "32x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+18 more"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "text<12",
+  "detail": "8.4px \"=\""
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "text<12",
+  "detail": "8.9px \"5\""
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "text<12",
+  "detail": "7.4px \"*\""
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "text<12",
+  "detail": "8.4px \"=\""
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "text<12",
+  "detail": "8.9px \"14\""
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "text<12",
+  "detail": "6.3px \"/\""
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "text<12",
+  "detail": "8.4px \"=\""
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "text<12",
+  "detail": "8.9px \"3.5\""
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "text<12",
+  "detail": "+2 more"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+18 more"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 390,
+  "check": "text<12",
+  "detail": "10.5px \"name\""
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 390,
+  "check": "text<12",
+  "detail": "10.5px \"name\""
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 390,
+  "check": "text<12",
+  "detail": "10.5px \"2\""
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 390,
+  "check": "text<12",
+  "detail": "10.5px \"0\""
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 390,
+  "check": "text<12",
+  "detail": "9.8px \"التكرار يذوب\""
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 390,
+  "check": "text<12",
+  "detail": "9.8px \"التكرار يذوب\""
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+18 more"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+20 more"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "63x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 390,
+  "check": "tap<44",
+  "detail": "+20 more"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 390,
+  "check": "thumb",
+  "detail": "off-screen y=938..974"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "ip-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "30x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+20 more"
+ },
+ {
+  "course": "networking",
+  "id": "dns",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "ports",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+17 more"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "mac-address",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "32x32 button[انقل للأعلى]"
+ },
+ {
+  "course": "networking",
+  "id": "packets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+12 more"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "31x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "32x32 button[انقل للأعلى]"
+ },
+ {
+  "course": "networking",
+  "id": "nat",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+12 more"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "30x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "dhcp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "osi",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+25 more"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "39x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "subnetting",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "35x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "32x32 button[انقل للأعلى]"
+ },
+ {
+  "course": "networking",
+  "id": "router-switch",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+12 more"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "tcp-udp",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+16 more"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "http-https",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "35x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "tls",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "networking",
+  "id": "firewall",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "28x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "136x38 button"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "32x32 button[انقل للأعلى]"
+ },
+ {
+  "course": "networking",
+  "id": "vpn",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+12 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "27x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-see-think-act",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"سلسلة الطاقة: من البطاري\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"البطارية\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"المضبوط\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"المحرك\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"العجلة\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"كهرباء\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"ميكانيكا\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"الأوامر كهرباء، والحركة \""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "text<12",
+  "detail": "+1 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "34x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-actuators",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.6px \"داخلي الحسّ\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.6px \"داخلي الحسّ\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.6px \"خارجي الحسّ\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.6px \"خارجي الحسّ\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.6px \"١\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.6px \"الروبوت\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.6px \"الروبوت\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.6px \"عجلة المُشفِّر\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "text<12",
+  "detail": "+1 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "38x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-sensors",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"الحلقة المغلقة بأربع محط\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"هدف، متحكم، روبوت، حساس\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"ثم يعود القياس\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"الهدف المطلوب\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"المتحكم\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"PID\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"الروبوت\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"الحساس\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "text<12",
+  "detail": "+6 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "35x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-pid",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "35x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-fsm",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"x\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"y\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"العالم\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"القاعدة\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"الكاميرا\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"P\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"كرة واحدة لا تتحرك\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"إحداثياتها تختلف باختلاف\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "text<12",
+  "detail": "+5 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "37x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-frames",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "29x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "47x10 button[الخطوة 1 من 6]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "47x10 button[الخطوة 2 من 6]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "47x10 button[الخطوة 3 من 6]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "47x10 button[الخطوة 4 من 6]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+22 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-kinematics",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "39x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ik",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-localization",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.6px \"الخريطة؟\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.6px \"الخريطة؟\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.6px \"الموضع؟\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.6px \"الموضع؟\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "32x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-slam",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"A\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"B\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"لماذا لا نمشي مستقيمًا؟\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"لماذا لا نمشي مستقيمًا؟\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.1px \"الخريطة معروفة\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"على عكس SLAM، المخطِّط ي\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"يتحرك: كل خلية سالكة أو \""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.5px \"على عكس SLAM، المخطِّط ي\""
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-planning",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "39x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-vision",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "34x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ros",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "28x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-ai",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "29x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "robotics",
+  "id": "rb-safety",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+18 more"
+ },
+ {
+  "course": "python",
+  "id": "py-variables",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "python",
+  "id": "py-types",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.2px \"=\""
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 360,
+  "check": "text<12",
+  "detail": "11.9px \"14\""
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 360,
+  "check": "text<12",
+  "detail": "7.6px \"=\""
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 360,
+  "check": "text<12",
+  "detail": "8.1px \"3.5\""
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 360,
+  "check": "text<12",
+  "detail": "7.6px \"float\""
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 360,
+  "check": "text<12",
+  "detail": "7.6px \"float\""
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "python",
+  "id": "py-operators",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+18 more"
+ },
+ {
+  "course": "python",
+  "id": "py-conditions",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "python",
+  "id": "py-loops",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 360,
+  "check": "text<12",
+  "detail": "9.5px \"name\""
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 360,
+  "check": "text<12",
+  "detail": "9.5px \"name\""
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "python",
+  "id": "py-functions",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 360,
+  "check": "text<12",
+  "detail": "9.5px \"0\""
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 360,
+  "check": "text<12",
+  "detail": "9.5px \"1\""
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 360,
+  "check": "text<12",
+  "detail": "9.5px \"2\""
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 360,
+  "check": "text<12",
+  "detail": "9.5px \"0\""
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "python",
+  "id": "py-lists",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+19 more"
+ },
+ {
+  "course": "python",
+  "id": "py-dicts",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 360,
+  "check": "text<12",
+  "detail": "8.9px \"التكرار يذوب\""
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 360,
+  "check": "text<12",
+  "detail": "8.9px \"التكرار يذوب\""
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "python",
+  "id": "py-sets",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+18 more"
+ },
+ {
+  "course": "python",
+  "id": "py-tuples",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "python",
+  "id": "py-oop",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+20 more"
+ },
+ {
+  "course": "python",
+  "id": "py-modules",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "python",
+  "id": "py-files",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+21 more"
+ },
+ {
+  "course": "python",
+  "id": "py-exceptions",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إيقاف مؤقت]"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "40x40 button[إغلاق]"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "80x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "82x28 button"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "36x36 button[ملء الشاشة]"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "44x32 button[100%]"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 1 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 2 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 3 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "57x10 button[الخطوة 4 من 5]"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 360,
+  "check": "tap<44",
+  "detail": "+20 more"
+ },
+ {
+  "course": "python",
+  "id": "py-libraries",
+  "w": 360,
+  "check": "thumb",
+  "detail": "off-screen y=834..870"
+ }
+]

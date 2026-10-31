@@ -56,3 +56,33 @@ Evidence (py-lists-s4-*.png; standalone build served on :3200):
 - OBSERVATION (pre-existing, not this order): the gate labels X7/X8 («ضمن · 1» / «3 خارج»)
   ship Arabic-only constants and render on the EN page too (visible in accepted D15 before
   evidence) — flagging for the Director; not touched here (own-paths, scope discipline).
+
+## Round 2 — ORDERS 01:16 PARTIAL label collisions (w1, before-r2/after-r2)
+
+Defect (before evidence, viewed by w1): at 1440 AR t1 the «مستثنى» label overprinted the
+سكر box text and the copy's index «0» touched the سكر box top edge; at 390 EN rest
+«excluded» overprinted «سكر» inside its box.
+
+Fix (ORDERS 01:16, exact orders):
+- the exclusion label moved ABOVE the dashed line, clear of cell 3 (desktop label
+  (590,228)→(612,182), cross stays (590,200); mobile pair (341,246)/(341,276)→(341,214)/
+  (341,236)) — both locales, both viewports;
+- the copied cards lifted 16 u so their index labels clear row 0 (desktop GhostCells
+  y 132→116, copy indexes y 210→194, connector endpoints 162→146) — desktop only: the
+  mobile copy indexes (y 242) already cleared the shelf row (top 264), and lifting the
+  mobile ghosts would pin them against the code band (bottom edge 166).
+
+Evidence: py-lists-s4-{ar,en}-1440-t{0,1}-{before,after}-r2.png (probe) +
+py-lists-s4-{ar,en}-390-{entry,rest}-{before,after}-r2.png (real learner page).
+- PERSONALLY VIEWED (w1): after ALL 8 (both 1440 t-states, both 390 states, ar+en —
+  no overprint anywhere, copy indexes clear of row 0); before ar-1440-t1 (مستثنى on the
+  box) + en-390-rest (excluded on the box) + ar-390-rest (مستثنى on the box). The 4
+  remaining before frames are the entry/t0 states of the already-reviewed shipped
+  geometry (gate furniture invisible at u=0).
+- Probe-390 leg now OPT-IN (DW_PROBE_390=1) in scripts/d15-pylists-s4-shots.mjs: the
+  probe's AR-390 paint blanks intermittently (2 KB frames). The 4 probe-390 shots from
+  this round (1 blank + 3 usable) MOVED to before/ per the 01:16 note — nothing deleted;
+  the trusted 390 path stays the real learner page.
+- Laws: py-lists-slice-highlight PASS, py-lists-scene-phone PASS (385/197 lines ≤400).
+- OBSERVATION carried: X7/X8 gate labels still Arabic-only on the EN page (bilingual
+  fix is the next ordered commit, not this one — scope discipline).

@@ -157,8 +157,10 @@ export function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: 
         initial={{ pathLength: 0 }} animate={{ pathLength: gateL }} transition={{ duration: 0 }} />
       <g opacity={gateR}>
         <line x1={299} y1={246} x2={299} y2={330} stroke={DANGER} strokeWidth={2.4} strokeDasharray="5 4" />
-        <Cross x={341} y={246} size={18} />
-        <Lbl x={341} y={276} size={16} fill={DANGER}>{L.excluded}</Lbl>
+        {/* ORDERS 01:16: the exclusion label lives ABOVE the dashed line,
+            clear of cell 3 — it used to overprint the سكر box text */}
+        <Cross x={341} y={214} size={18} />
+        <Lbl x={341} y={236} size={16} fill={DANGER}>{L.excluded}</Lbl>
       </g>
       <Lbl x={131} y={384} size={16} fill={GREEN} opacity={gateL}>{PY_LISTS_SCENE_X7}</Lbl>
       <Lbl x={299} y={384} size={16} fill={DANGER} opacity={gateR}>{PY_LISTS_SCENE_X8}</Lbl>

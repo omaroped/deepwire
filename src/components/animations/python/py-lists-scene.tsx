@@ -325,10 +325,12 @@ function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: number 
       {/* the included left gate draws itself; the right gate stays excluded */}
       <motion.path d="M 371 184 V 288" fill="none" stroke={GREEN} strokeWidth={2.4} strokeLinecap="round"
         initial={{ pathLength: 0 }} animate={{ pathLength: gateL }} transition={{ duration: 0 }} />
+      {/* ORDERS 01:16: the exclusion label lives ABOVE the dashed line,
+          clear of cell 3 — it used to overprint the سكر box text */}
       <g opacity={gateR}>
         <line x1={548} y1={184} x2={548} y2={288} stroke={DANGER} strokeWidth={2.4} strokeDasharray="5 4" />
         <Cross x={590} y={200} size={14} />
-        <Lbl x={590} y={228} size={12} fill={DANGER}>
+        <Lbl x={612} y={182} size={12} fill={DANGER}>
           {L.excluded}
         </Lbl>
       </g>
@@ -340,16 +342,18 @@ function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: number 
       </Lbl>
 
       {/* ghost copies rise to a newborn shelf on the right */}
-      <motion.path d="M 419 240 C 480 170 540 150 598 162" fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="5 4"
+      <motion.path d="M 419 240 C 480 154 540 134 598 146" fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="5 4"
         initial={{ pathLength: 0 }} animate={{ pathLength: connectors }} transition={{ duration: 0 }} />
-      <motion.path d="M 515 240 C 570 186 640 166 694 162" fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="5 4"
+      <motion.path d="M 515 240 C 570 170 640 150 694 146" fill="none" stroke={GREEN} strokeWidth={1.8} strokeDasharray="5 4"
         initial={{ pathLength: 0 }} animate={{ pathLength: connectors }} transition={{ duration: 0 }} />
+      {/* ORDERS 01:16: the copied cards ride 16 u higher so their index
+          labels clear row 0 (the «0» tag touched the سكر box top edge) */}
       <g opacity={ghosts}>
-        <GhostCell x={600} y={132} label={PY_LISTS_SCENE_T9} />
-        <GhostCell x={696} y={132} label={PY_LISTS_SCENE_T10} />
+        <GhostCell x={600} y={116} label={PY_LISTS_SCENE_T9} />
+        <GhostCell x={696} y={116} label={PY_LISTS_SCENE_T10} />
       </g>
-      <Lbl x={643} y={210} size={12.5} weight={700} fill={GREEN} opacity={clamp01((u - 0.82) / 0.1)}>0</Lbl>
-      <Lbl x={739} y={210} size={12.5} weight={700} fill={GREEN} opacity={clamp01((u - 0.9) / 0.1)}>1</Lbl>
+      <Lbl x={643} y={194} size={12.5} weight={700} fill={GREEN} opacity={clamp01((u - 0.82) / 0.1)}>0</Lbl>
+      <Lbl x={739} y={194} size={12.5} weight={700} fill={GREEN} opacity={clamp01((u - 0.9) / 0.1)}>1</Lbl>
 
       {/* code + result — the D15 shared panel on the slice line (a
           slice READ binds a new list; fruits[1:3] = … would be a slice

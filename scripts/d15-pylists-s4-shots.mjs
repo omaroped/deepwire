@@ -52,7 +52,12 @@ async function shot(lang, w, h, t) {
 }
 
 for (const lang of ["ar", "en"]) {
-  for (const [w, h] of [[1440, 900], [390, 844]]) {
+  /* the probe 390 leg is opt-in (DW_PROBE_390=1): the centred-wrapper
+     CSS pin blanks the AR paint intermittently (2 KB frames, ORDERS
+     01:16 note) — the trusted 390 evidence path is the REAL learner
+     page: scripts/d15-pylists-s4-phone-shots.mjs */
+  const widths = process.env.DW_PROBE_390 === "1" ? [[1440, 900], [390, 844]] : [[1440, 900]];
+  for (const [w, h] of widths) {
     for (const t of [0, 1]) {
       await shot(lang, w, h, t);
     }

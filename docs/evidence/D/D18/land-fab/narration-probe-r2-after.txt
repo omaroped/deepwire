@@ -1,392 +1,151 @@
 {
  "suffix": "after",
- "base": "http://127.0.0.1:36315",
+ "base": "http://127.0.0.1:36707",
  "land": [
   {
-   "concept": "/ar/python/py-variables",
-   "sideCol": {
-    "rect": {
-     "t": 68,
-     "l": 24,
-     "r": 324,
-     "b": 318,
-     "w": 300,
-     "h": 250
-    },
-    "scrollClientH": 250,
-    "scrollH": 625,
-    "scrollsAtRest": true
-   },
-   "playerCard": {
-    "t": 68,
-    "l": 24,
-    "r": 324,
-    "b": 132,
-    "w": 300,
-    "h": 64
-   },
-   "narration": {
-    "paraRect": {
-     "t": 187,
-     "l": 37,
-     "r": 311,
-     "b": 586,
-     "w": 274,
-     "h": 399
-    },
-    "visibleH": 131,
-    "lineHeight": 28.5,
-    "fontSize": "15px",
-    "linesVisible": 4.6
-   },
-   "tutorFab": {
-    "t": 334.44,
-    "l": 20.44,
-    "r": 63.56,
-    "b": 377.56,
-    "w": 43.13,
-    "h": 43.13
-   },
-   "feedbackFab": {
-    "t": 334,
-    "l": 72,
-    "r": 116,
-    "b": 378,
-    "w": 44,
-    "h": 44
+   "concept": "py-functions",
+   "lang": "ar",
+   "seekLocal": 0.7,
+   "stage": true,
+   "markerCount": 2,
+   "markerOps": [
+    1,
+    1
+   ],
+   "markerPainted": true,
+   "ribbonFracX": 0.807,
+   "ribbonInDock": true,
+   "ghostEmpty": true,
+   "entering": false,
+   "narrationLines": 4.6,
+   "counter": "3/5",
+   "onStep3": true,
+   "gateOk": true,
+   "gate2": {
+    "gateOk": true,
+    "counter": "3/5"
    }
   },
   {
-   "concept": "/en/python/py-variables",
-   "sideCol": {
-    "rect": {
-     "t": 68,
-     "l": 520,
-     "r": 820,
-     "b": 318,
-     "w": 300,
-     "h": 250
-    },
-    "scrollClientH": 250,
-    "scrollH": 825,
-    "scrollsAtRest": true
-   },
-   "playerCard": {
-    "t": 68,
-    "l": 520,
-    "r": 820,
-    "b": 132,
-    "w": 300,
-    "h": 64
-   },
-   "narration": {
-    "paraRect": {
-     "t": 187,
-     "l": 533,
-     "r": 807,
-     "b": 785.5,
-     "w": 274,
-     "h": 598.5
-    },
-    "visibleH": 131,
-    "lineHeight": 28.5,
-    "fontSize": "15px",
-    "linesVisible": 4.6
-   },
-   "tutorFab": {
-    "t": 334,
-    "l": 780,
-    "r": 824,
-    "b": 378,
-    "w": 44,
-    "h": 44
-   },
-   "feedbackFab": {
-    "t": 334,
-    "l": 728,
-    "r": 772,
-    "b": 378,
-    "w": 44,
-    "h": 44
+   "concept": "py-functions",
+   "lang": "en",
+   "seekLocal": 0.7,
+   "stage": true,
+   "markerCount": 2,
+   "markerOps": [
+    1,
+    1
+   ],
+   "markerPainted": true,
+   "ribbonFracX": 0.807,
+   "ribbonInDock": true,
+   "ghostEmpty": true,
+   "entering": false,
+   "narrationLines": 4.6,
+   "counter": "3/5",
+   "onStep3": true,
+   "gateOk": true,
+   "gate2": {
+    "gateOk": true,
+    "counter": "3/5"
    }
   },
   {
-   "concept": "/ar/python/py-loops",
-   "sideCol": {
-    "rect": {
-     "t": 68,
-     "l": 24,
-     "r": 324,
-     "b": 318,
-     "w": 300,
-     "h": 250
-    },
-    "scrollClientH": 250,
-    "scrollH": 654,
-    "scrollsAtRest": true
-   },
-   "playerCard": {
-    "t": 68,
-    "l": 24,
-    "r": 324,
-    "b": 132,
-    "w": 300,
-    "h": 64
-   },
-   "narration": {
-    "paraRect": {
-     "t": 187,
-     "l": 37,
-     "r": 311,
-     "b": 614.5,
-     "w": 274,
-     "h": 427.5
-    },
-    "visibleH": 131,
-    "lineHeight": 28.5,
-    "fontSize": "15px",
-    "linesVisible": 4.6
-   },
-   "tutorFab": {
-    "t": 334,
-    "l": 20,
-    "r": 64,
-    "b": 378,
-    "w": 44,
-    "h": 44
-   },
-   "feedbackFab": {
-    "t": 334,
-    "l": 72,
-    "r": 116,
-    "b": 378,
-    "w": 44,
-    "h": 44
+   "concept": "py-variables",
+   "lang": "ar",
+   "seekLocal": 0.7,
+   "stage": true,
+   "markerCount": 4,
+   "markerOps": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "markerPainted": true,
+   "ghostEmpty": true,
+   "entering": false,
+   "narrationLines": 4.6,
+   "counter": "3/5",
+   "onStep3": true,
+   "gateOk": true,
+   "gate2": {
+    "gateOk": true,
+    "counter": "3/5"
    }
   },
   {
-   "concept": "/en/python/py-loops",
-   "sideCol": {
-    "rect": {
-     "t": 68,
-     "l": 520,
-     "r": 820,
-     "b": 318,
-     "w": 300,
-     "h": 250
-    },
-    "scrollClientH": 250,
-    "scrollH": 825,
-    "scrollsAtRest": true
-   },
-   "playerCard": {
-    "t": 68,
-    "l": 520,
-    "r": 820,
-    "b": 132,
-    "w": 300,
-    "h": 64
-   },
-   "narration": {
-    "paraRect": {
-     "t": 187,
-     "l": 533,
-     "r": 807,
-     "b": 785.5,
-     "w": 274,
-     "h": 598.5
-    },
-    "visibleH": 131,
-    "lineHeight": 28.5,
-    "fontSize": "15px",
-    "linesVisible": 4.6
-   },
-   "tutorFab": {
-    "t": 334,
-    "l": 780,
-    "r": 824,
-    "b": 378,
-    "w": 44,
-    "h": 44
-   },
-   "feedbackFab": {
-    "t": 334,
-    "l": 728,
-    "r": 772,
-    "b": 378,
-    "w": 44,
-    "h": 44
+   "concept": "py-variables",
+   "lang": "en",
+   "seekLocal": 0.7,
+   "stage": true,
+   "markerCount": 4,
+   "markerOps": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "markerPainted": true,
+   "ghostEmpty": true,
+   "entering": false,
+   "narrationLines": 4.6,
+   "counter": "3/5",
+   "onStep3": true,
+   "gateOk": true,
+   "gate2": {
+    "gateOk": true,
+    "counter": "3/5"
    }
   },
   {
-   "concept": "/ar/python/py-functions",
-   "sideCol": {
-    "rect": {
-     "t": 68,
-     "l": 24,
-     "r": 324,
-     "b": 318,
-     "w": 300,
-     "h": 250
-    },
-    "scrollClientH": 250,
-    "scrollH": 568,
-    "scrollsAtRest": true
-   },
-   "playerCard": {
-    "t": 68,
-    "l": 24,
-    "r": 324,
-    "b": 132,
-    "w": 300,
-    "h": 64
-   },
-   "narration": {
-    "paraRect": {
-     "t": 187,
-     "l": 37,
-     "r": 311,
-     "b": 529,
-     "w": 274,
-     "h": 342
-    },
-    "visibleH": 131,
-    "lineHeight": 28.5,
-    "fontSize": "15px",
-    "linesVisible": 4.6
-   },
-   "tutorFab": {
-    "t": 334,
-    "l": 20,
-    "r": 64,
-    "b": 378,
-    "w": 44,
-    "h": 44
-   },
-   "feedbackFab": {
-    "t": 334,
-    "l": 72,
-    "r": 116,
-    "b": 378,
-    "w": 44,
-    "h": 44
+   "concept": "py-loops",
+   "lang": "ar",
+   "seekLocal": 0.7,
+   "stage": true,
+   "markerCount": 6,
+   "markerOps": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "markerPainted": true,
+   "ghostEmpty": true,
+   "entering": false,
+   "narrationLines": 4.6,
+   "counter": "3/5",
+   "onStep3": true,
+   "gateOk": true,
+   "gate2": {
+    "gateOk": true,
+    "counter": "3/5"
    }
   },
   {
-   "concept": "/en/python/py-functions",
-   "sideCol": {
-    "rect": {
-     "t": 68,
-     "l": 520,
-     "r": 820,
-     "b": 318,
-     "w": 300,
-     "h": 250
-    },
-    "scrollClientH": 250,
-    "scrollH": 682,
-    "scrollsAtRest": true
-   },
-   "playerCard": {
-    "t": 68,
-    "l": 520,
-    "r": 820,
-    "b": 132,
-    "w": 300,
-    "h": 64
-   },
-   "narration": {
-    "paraRect": {
-     "t": 187,
-     "l": 533,
-     "r": 807,
-     "b": 643,
-     "w": 274,
-     "h": 456
-    },
-    "visibleH": 131,
-    "lineHeight": 28.5,
-    "fontSize": "15px",
-    "linesVisible": 4.6
-   },
-   "tutorFab": {
-    "t": 334,
-    "l": 780,
-    "r": 824,
-    "b": 378,
-    "w": 44,
-    "h": 44
-   },
-   "feedbackFab": {
-    "t": 334,
-    "l": 728,
-    "r": 772,
-    "b": 378,
-    "w": 44,
-    "h": 44
+   "concept": "py-loops",
+   "lang": "en",
+   "seekLocal": 0.7,
+   "stage": true,
+   "markerCount": 6,
+   "markerOps": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "markerPainted": true,
+   "ghostEmpty": true,
+   "entering": false,
+   "narrationLines": 4.6,
+   "counter": "3/5",
+   "onStep3": true,
+   "gateOk": true,
+   "gate2": {
+    "gateOk": true,
+    "counter": "3/5"
    }
   }
  ],
- "fabdock": {
-  "concept": "/ar/networking/router-switch",
-  "vw": 390,
-  "vh": 844,
-  "dock": {
-   "t": 719,
-   "l": 0,
-   "r": 390,
-   "b": 844,
-   "w": 390,
-   "h": 125
-  },
-  "speedPill": {
-   "t": 788,
-   "l": 12,
-   "r": 66,
-   "b": 832,
-   "w": 54,
-   "h": 44
-  },
-  "speedLabel": "سرعة التشغيل: 1x",
-  "speedHit": "BUTTON/المساعد الذكي",
-  "counter": {
-   "t": 802,
-   "l": 74,
-   "r": 95,
-   "b": 818,
-   "w": 21,
-   "h": 16
-  },
-  "counterHit": "SPAN",
-  "playBtn": {
-   "t": 788,
-   "l": 284,
-   "r": 328,
-   "b": 832,
-   "w": 44,
-   "h": 44
-  },
-  "playHit": "BUTTON/مشاركة ملاحظة",
-  "tutorFab": {
-   "t": 772.94,
-   "l": 20.94,
-   "r": 71.06,
-   "b": 823.06,
-   "w": 50.12,
-   "h": 50.12
-  },
-  "feedbackFab": {
-   "t": 776,
-   "l": 288,
-   "r": 370,
-   "b": 824,
-   "w": 82,
-   "h": 48
-  },
-  "tutorFab_overlapsDock": true,
-  "tutorFab_overlapsSpeed": true,
-  "tutorFab_overlapsCounter": false,
-  "feedbackFab_overlapsDock": true,
-  "feedbackFab_overlapsPlay": true
- }
+ "gateFailures": []
 }

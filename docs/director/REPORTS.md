@@ -14,6 +14,13 @@
 - **Also this session**: ORDERS 02:16 small fix — vpn s4 returning packet lifted 8 u clear of the «الرد يعود مغلّفًا» pill (21 u → 29 u measured in DOM; scene-overlap caught the gateway-label knock-on, fixed) — ec52751f.
 - **Gates:** net-truth green; firewall/tls/mac scene+loop laws green; scene-overlap green; no-arabic-literals green; full test:ci green on the vpn+firewall tree earlier this session.
 
+## 2026-10-31T2222Z — w0: ORDERS 02:16 open item — the six r2 «after» frames re-shot SETTLED (no code change)
+
+- **Root cause of the wash found:** the old r2 script paused ALL animations 700 ms after load — framer one-shots froze at partial opacity (empty vars table, empty call-site dock) and the washed page let the backdrop «∞» peek through. Not a scene defect.
+- **The re-shoot (scripts/d18-land-r2-settled.mjs, committed):** the w2 way — deep-link ?step=3 (NAV-w8 birth step, no crossfade) → seekFraction via the product's own step-3 segment (local 0.7 → global 0.54; the 3→4 flip measured ~0.569/0.586 live, so safely inside step 3 for both langs) → one-shots play out 4.6 s (py-loops lamp flip ~4.2 s) → pause with the product's control (html[data-paused]) → GATE → re-verify → shutter. Gate 6/6: marker chain-op ≥ 0.95, ghost empty, no dw-step-enter, counter 3/5 ×12, narrationLines 4.6 ×6, py-functions ribbonInDock AR+EN.
+- **Every frame read at 100 % vs its step-3 caption (AR + EN):** py-functions ribbon «أهلًا سارة» DOCKED at the call site + dead print dimmed + verdict chips; py-variables x=5 dimmed / 7 landed / vars x→7; py-loops checked-first lamp DANGER / count→0 red. The ORDERS 02:16 conditional («still empty when settled → w1 defect») does NOT trigger.
+- **Evidence:** 6 PNGs re-shot in place (same r2-after names; old mid-fade blobs remain in git history) + narration-probe-r2-after.txt + VIEWED round 2c (md5 per frame). Gates on the pushed tree before push: d18-landscape + d18-phone + a11y-chrome re-run green.
+
 ## 2026-10-31T0415Z — w0: ORDERS 00:56 item 2 answered — tutor FAB lifts above the thumb dock at 390 (rs-s2)
 
 - **Your finding, measured:** at 390×844 the docked player bar (125 px) sat under the fixed tutor FAB — the fabdock probe's elementFromPoint at the speed-pill centre resolved to «المساعد الذكي» (the tutor FAB), not the 1x pill. Probe: docs/evidence/D/D18/fab-dock/fabdock-probe-r2-before.txt.

@@ -126,3 +126,34 @@ Before/after read at 100 % (md5s):
 - rs-s2-390-ar-r2-after.png  2d4bcf49 (FAB above the dock; 1x + 2/5 clear)
 Probe JSONs: fabdock-probe-r2-before/after.txt. Gates: d18-phone PASS
 (w7), d18-landscape PASS, a11y-chrome PASS.
+
+## ROUND 2c — settled re-shoot of the r2 «after» frames (ORDERS 02:16 open item), 2026-10-31T2222Z
+
+The r2 «after» frames were shot MID-CROSSFADE: the old script paused ALL
+animations 700 ms after load — framer one-shots froze at partial opacity
+(empty vars table, empty call-site dock) and the washed page let the
+backdrop «∞» peek through beside the code panel. Re-shot with
+scripts/d18-land-r2-settled.mjs, the w2 way: deep-link ?step=3 (NAV-w8
+birth step, no crossfade at mount) → seekFraction through the product's
+own step-3 segment (local 0.7 → global 0.54; measured below the 3→4 flip
+~0.569/0.586 on the live tip, both langs) → one-shot entrances play out
+4.6 s (py-loops lamp flip needs ~4.2 s) → pause with the product's own
+control (html[data-paused]) → GATE → re-verify → shutter.
+Gate 6/6 PASS (narration-probe-r2-after.txt): step marker painted at
+chain opacity ≥ 0.95, .dw-step-ghost empty, no dw-step-enter, counter
+3/5 (×12 reads), narrationLines 4.6 on all six, py-functions
+ribbonInDock true (AR+EN). Every frame read at 100 % against its
+step-3 caption, AR and EN:
+
+- py-functions-844-r2-after.png 6fe67dae — AR «الإرجاع ينهي التنفيذ»: return greeting row active, dead print("لن يعمل") dimmed, result ribbon «"أهلًا سارة"» DOCKED at the call-site with the green result check, note card result filled, verdict chips «return ينهي» + «ما بعده لا يعمل», narration 5 lines. No empty boxes, no stray «∞».
+- py-functions-844-en-r2-after.png 3213542d — EN mirror, same settled state, 5 lines.
+- py-variables-844-r2-after.png 677d881f — AR «إعادة الإسناد تستبدل»: x = 5 dimmed / x = 7 active, box shows 7, vars x → 7, «ماذا حدث للقيمة القديمة؟» card, 5 lines.
+- py-variables-844-en-r2-after.png cd5206a5 — EN mirror.
+- py-loops-844-r2-after.png b3995e69 — AR «ما دام الشرط صادقًا»: while line active, checked-first lamp DANGER, body box, count → 0 red, «عندما يصبح الشرط خاطئًا» pill, 5 lines.
+- py-loops-844-en-r2-after.png cc156d0d — EN mirror.
+
+The boxes being FILLED when settled confirms the s3 choreography is
+healthy — the ORDERS 02:16 conditional («if still empty when settled,
+a py-functions s3 defect for w1») does NOT trigger. The one-shot
+entrances were never frozen: the settle wait replaces the blanket
+getAnimations().pause() that caused the wash.

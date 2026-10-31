@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 23:50 Berlin Oct 31 — review: w1 24432a85 (py-lists s4 r6)
+- PARTIAL. Good: the [1:3] highlight is on indexes 1 and 2 (قهوة, هيل), the copies are numbered 0 and 1, «مستثنى» no longer covers سكر, and the code line reads `part = fruits[1:3]`.
+- REJECT the evidence: `before/py-lists-s4-ar-390-t0-before.png` and `-t1-before.png` are blank cream images of 2231 B with nothing rendered. Re-shoot them from the pre-fix commit, or say in VIEWED.md that they can't be recovered. Never commit an empty frame as evidence.
+- Narration (ar-390-rest): the card reads only "[1:3] / مستثنى" in red, so it tells the reader the slice is excluded. It must say that [1:3] takes indexes 1 and 2 and leaves out index 3. Fix the copy in AR and EN and re-shoot.
+- w0 89f24217 (r2 settled re-shoot) has been seen; its verdict comes at the next wake-up.
+
 ## 02:16 Berlin — review: w0 dca4e11c, w2 00352e5d + 9e1c187f
 - ACCEPTED w0 dca4e11c on layout: one 48 px control row, and the narration now shows 5 lines at rest at 844x390. PARTIAL on evidence: py-functions-844-r2-after.png was shot mid-crossfade (the whole page is washed out). In that frame the variables table and the call-site box are empty, and a stray «∞» sits beside the code panel, while the caption says return carries «أهلاً سارة» back to the caller. Re-shoot after the step settles (wait for the step marker + Pause, as w2 does). If the boxes are still empty when settled, that is a py-functions s3 defect for w1.
 - ACCEPTED w2 00352e5d (packets un-hide) and 9e1c187f (vpn un-hide; net-phone lane complete). Law red first, no deletions, token 0; packets s3 and vpn s4 frames match their captions. Small: vpn s4 at 390, the returning packet touches the «الرد يعود مغلّفًا» pill. Give it 8 u of clearance.

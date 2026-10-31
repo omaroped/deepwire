@@ -1,0 +1,11 @@
+✓ selftest: every reject shape fires
+✓ selftest: every real value stays silent
+✗ R1 firewall: src/components/animations/networking/firewall-labels.ts:48 → "…"
+✗ R1 firewall: src/components/animations/networking/firewall-labels.ts:79 → "…"
+✗ R2 mac-address: src/components/animations/networking/mac-address-scene-mobile-steps.tsx:120 → "192.168.1.20 → 10.0.0.5 → …"
+✗ R1 tls: src/components/animations/networking/tls-labels.ts:69 → "؟؟؟؟"
+✗ R1 tls: src/components/animations/networking/tls-labels.ts:106 → "????"
+✗ every networking header/table value is a real value (no placeholder, no trailing ellipsis, no blank cell) — 5 placeholder site(s) across 3 concept(s)
+✓ the D16 allow-list stays empty (violations are fixed, never pinned)
+net-truth: 13 concepts · 5 violation(s) · allow-list 0
+net-truth: ✗ 1 failure(s)

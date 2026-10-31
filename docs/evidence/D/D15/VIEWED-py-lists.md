@@ -103,3 +103,30 @@ the assignment form). PERSONALLY VIEWED (w1): ALL 4 — `part = fruits[1:3]` on 
 frame, check parked after the text, highlight {1,2}, labels above the dashed line intact.
 Laws re-run green: slice-highlight, scene-phone, py-code-panel, py-code-ltr (77+ lines
 LTR-isolated), scene-overlap, teaching-text, hidden-concepts, typecheck, lint.
+
+## Round 4 — X7/X8 gate labels bilingual (w1, after-r5)
+
+Order: «fix X7/X8 gate labels to be bilingual» (Director, after the 01:16 PARTIAL round;
+the Arabic-only-on-EN defect was flagged in VIEWED round 1). 
+
+First attempt (r4, shot but superseded in the same working session): bilingual shared
+constants X7/X8 in scene-texts — the r4 PNGs exposed TWO problems: (a) the stage svg
+text base is RTL on BOTH locales (measured), which shuffled the segments to
+«out · خارج · 3» (digit pushed to the right edge), and (b) it put English inside the AR
+page, against the AR-first law.
+
+Fix as shipped: the gate labels moved into the per-locale typed catalog
+(PyListsLabels.gateIn/gateOut — labels-by-reference preserved):
+- AR keeps the pure-Arabic «1 · ضمن» / «3 · خارج» (byte-identical to the accepted form);
+- EN carries the bilingual gloss «1 · ضمن · in» / «3 · خارج · out» with an LRE…PDF
+  embedding pinning the digit-first pixel order on both viewports;
+- the desktop exclusion label nudged to (600,186) with the cross at (590,202) — the EN
+  gloss «excluded» is wider than «مستثنى» and the old spot grazed the X8 label;
+- the shared X7/X8 constants removed from scene-texts (no dead bilingual string).
+
+Evidence: py-lists-s4-{ar,en}-1440-t{0,1}-{after}-r5.png + py-lists-s4-{ar,en}-390-{entry,rest}-{after}-r5.png.
+PERSONALLY VIEWED (w1): ALL 8 — EN bilingual digit-first on both viewports; AR pure
+Arabic restored; no collision at either viewport (the r4 jumble is visible in the r4
+1440-t1/390-rest frames kept in tree as the honest before of this fix).
+Laws: slice-highlight, scene-phone (≤400: 387/197), no-arabic-literals, no-inline-bilingual,
+py-code-ltr, scene-line-cap, teaching-text, typecheck, lint — green.

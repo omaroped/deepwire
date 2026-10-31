@@ -15,9 +15,8 @@ export const PY_LISTS_SCENE_T5 = '"هيل"';
 
 export const PY_LISTS_SCENE_T6 = ["تمر", "قهوة", "هيل", "سكر"];
 
-export const PY_LISTS_SCENE_X7 = "1 · ضمن\n        ";
-
-export const PY_LISTS_SCENE_X8 = "3 · خارج\n        ";
+/* The gate labels moved to the per-locale labels catalog (gateIn/gateOut,
+   ORDERS 01:16 follow-up — bilingual on EN, pure Arabic on AR). */
 
 export const PY_LISTS_SCENE_T9 = '"قهوة"';
 

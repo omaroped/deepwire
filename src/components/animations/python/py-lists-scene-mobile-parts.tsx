@@ -10,7 +10,7 @@ import { motion } from "framer-motion";
 import { Lbl, Chip, Check, Cross } from "../shared";
 import { Pop, Fade, Rotor, ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01 } from "./py-lists-kit";
 import type { PyListsLabels } from "./py-lists-labels";
-import { PY_LISTS_SCENE_T6, PY_LISTS_SCENE_T9, PY_LISTS_SCENE_T10, PY_LISTS_SCENE_X7, PY_LISTS_SCENE_X8 } from "./py-lists-scene-texts";
+import { PY_LISTS_SCENE_T6, PY_LISTS_SCENE_T9, PY_LISTS_SCENE_T10 } from "./py-lists-scene-texts";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 
 const INK2 = "var(--ink-2)";
@@ -163,8 +163,8 @@ export function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: 
         <Cross x={341} y={214} size={18} />
         <Lbl x={341} y={236} size={16} fill={DANGER}>{L.excluded}</Lbl>
       </g>
-      <Lbl x={131} y={384} size={16} fill={GREEN} opacity={gateL}>{PY_LISTS_SCENE_X7}</Lbl>
-      <Lbl x={299} y={384} size={16} fill={DANGER} opacity={gateR}>{PY_LISTS_SCENE_X8}</Lbl>
+      <Lbl x={131} y={384} size={16} fill={GREEN} opacity={gateL}>{L.gateIn}</Lbl>
+      <Lbl x={299} y={384} size={16} fill={DANGER} opacity={gateR}>{L.gateOut}</Lbl>
       <Fade delay={0.4}><Chip x={195} y={416} label={L.sliceSyntax} color={GREEN} fontSize={16} h={28} /></Fade>
       <MCard>
         <Lbl x={195} y={478} size={16} weight={700} fill={GREEN}>{L.sliceSyntax}</Lbl>

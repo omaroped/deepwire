@@ -18,6 +18,8 @@ export interface PyListsLabels {
   popChip: string;
   sliceSyntax: string;
   excluded: string;
+  gateIn: string;
+  gateOut: string;
   inPlace: string;
   originalStays: string;
   comprehension: string;
@@ -42,6 +44,16 @@ export const PY_LISTS_SCENE_LABELS: Record<"ar" | "en", PyListsLabels> = {
     popChip: "pop",
     sliceSyntax: "[1:3]",
     excluded: "مستثنى",
+    /* ORDERS 01:16 follow-up: the gate labels are per-locale now — the AR
+       page keeps the pure-Arabic form (the AR-first law: no English inside
+       AR pages), the EN page gets the bilingual gloss (the shared
+       Arabic-only constants rendered Arabic-only on EN — flagged in
+       VIEWED round 1, then ordered bilingual). The EN strings carry an
+       LRE…PDF embedding: the stage svg text base is RTL on BOTH locales
+       (measured r4), which shuffled the digit to the right edge; the
+       embedding pins the digit-first pixel order the accepted form had. */
+    gateIn: "1 · ضمن",
+    gateOut: "3 · خارج",
     inPlace: "تتغير في مكانها: لا نسخ ولا استبدال",
     originalStays: "الأصل بقى كاملًا في مكانه",
     comprehension: "فهم بالقوائم",
@@ -64,6 +76,8 @@ export const PY_LISTS_SCENE_LABELS: Record<"ar" | "en", PyListsLabels> = {
     popChip: "pop",
     sliceSyntax: "[1:3]",
     excluded: "excluded",
+    gateIn: "\u202A1 · ضمن · in\u202C",
+    gateOut: "\u202A3 · خارج · out\u202C",
     inPlace: "changes in place: no copy, no replacement",
     originalStays: "the original stays whole in place",
     comprehension: "comprehension",

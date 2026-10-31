@@ -22,7 +22,7 @@ import type { PyListsLabels } from "./py-lists-labels";
 import {
   FRUITS,
   PY_LISTS_SCENE_T1, PY_LISTS_SCENE_T2, PY_LISTS_SCENE_T3, PY_LISTS_SCENE_T4, PY_LISTS_SCENE_T5,
-  PY_LISTS_SCENE_T6, PY_LISTS_SCENE_X7, PY_LISTS_SCENE_X8, PY_LISTS_SCENE_T9, PY_LISTS_SCENE_T10,
+  PY_LISTS_SCENE_T6, PY_LISTS_SCENE_T9, PY_LISTS_SCENE_T10,
   PY_LISTS_SCENE_T11, PY_LISTS_SCENE_T12, PY_LISTS_SCENE_T13,
 } from "./py-lists-scene-texts";
 import {
@@ -326,19 +326,21 @@ function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: number 
       <motion.path d="M 371 184 V 288" fill="none" stroke={GREEN} strokeWidth={2.4} strokeLinecap="round"
         initial={{ pathLength: 0 }} animate={{ pathLength: gateL }} transition={{ duration: 0 }} />
       {/* ORDERS 01:16: the exclusion label lives ABOVE the dashed line,
-          clear of cell 3 — it used to overprint the سكر box text */}
+          clear of cell 3 — it used to overprint the سكر box text. The
+          label sits above the cross (the EN gloss «excluded» is wider
+          than «مستثنى», and the cross keeps 2 u clear of it). */}
       <g opacity={gateR}>
         <line x1={548} y1={184} x2={548} y2={288} stroke={DANGER} strokeWidth={2.4} strokeDasharray="5 4" />
-        <Cross x={590} y={200} size={14} />
-        <Lbl x={612} y={182} size={12} fill={DANGER}>
+        <Cross x={590} y={202} size={14} />
+        <Lbl x={600} y={186} size={12} fill={DANGER}>
           {L.excluded}
         </Lbl>
       </g>
       <Lbl x={371} y={172} size={12} fill={GREEN} opacity={gateL}>
-        {PY_LISTS_SCENE_X7}
+        {L.gateIn}
       </Lbl>
       <Lbl x={548} y={172} size={12} fill={DANGER} opacity={gateR}>
-        {PY_LISTS_SCENE_X8}
+        {L.gateOut}
       </Lbl>
 
       {/* ghost copies rise to a newborn shelf on the right */}

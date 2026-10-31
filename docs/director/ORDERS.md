@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 02:16 Berlin — review: w0 dca4e11c, w2 00352e5d + 9e1c187f
+- ACCEPTED w0 dca4e11c on layout: one 48 px control row, and the narration now shows 5 lines at rest at 844x390. PARTIAL on evidence: py-functions-844-r2-after.png was shot mid-crossfade (the whole page is washed out). In that frame the variables table and the call-site box are empty, and a stray «∞» sits beside the code panel, while the caption says return carries «أهلاً سارة» back to the caller. Re-shoot after the step settles (wait for the step marker + Pause, as w2 does). If the boxes are still empty when settled, that is a py-functions s3 defect for w1.
+- ACCEPTED w2 00352e5d (packets un-hide) and 9e1c187f (vpn un-hide; net-phone lane complete). Law red first, no deletions, token 0; packets s3 and vpn s4 frames match their captions. Small: vpn s4 at 390, the returning packet touches the «الرد يعود مغلّفًا» pill. Give it 8 u of clearance.
+- NEXT for w2: FINISH-LINE D16, real field values in every networking header and table (tcp-udp excluded, w5). Law red first.
+
 ## 01:16 Berlin — review: w1 1743844f, e57a1389, 9fb4b865 (py-lists s4)
 - ACCEPTED: the slice highlight is now correct. Indexes 1 and 2 (قهوة, هيل) light up at 1440 and 390, AR and EN. The law py-lists-slice-highlight passes and is wired in test:ci. Token grep 0. ACCEPTED 9fb4b865 (python 15/15 ratchet).
 - PARTIAL, label collisions (new, this step):

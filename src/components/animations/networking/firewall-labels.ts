@@ -45,7 +45,13 @@ export const FIREWALL_SCENE_LABELS: Record<"ar" | "en", FirewallLabels> = {
     rulesHint: "القواعد تُفحص بالترتيب — وأول تطابق يحسم",
     ruleDeny23: "1 · DENY port 23",
     ruleAllow443: "2 · ALLOW port 443",
-    ruleMore: "…",
+    /* D16 (ORDERS 02:16): the third row was a bare «…» — a rules table
+       must show REAL policy. The default-deny tail is the real-world
+       semantics (the iptables default policy): first match wins, and
+       packet :443 matches rule 2 before this row is ever reached.
+       (Landed as a follow-up commit — the original evidence commit rode
+       a worktree clobbered by a concurrent session's git operation.) */
+    ruleMore: "3 · رفض كل الباقي",
     packet443: "حزمة :443",
     firstMatch: "أول تطابق يحسم",
     noMatch: "لا تطابق",
@@ -76,7 +82,10 @@ export const FIREWALL_SCENE_LABELS: Record<"ar" | "en", FirewallLabels> = {
     rulesHint: "rules are examined in order — the first match decides",
     ruleDeny23: "1 · DENY port 23",
     ruleAllow443: "2 · ALLOW port 443",
-    ruleMore: "…",
+    /* D16 (ORDERS 02:16): a real default-deny tail, not «…» — the
+       Arabic note above carries the rationale; :443 matches rule 2
+       first either way. */
+    ruleMore: "3 · DENY everything else",
     packet443: "packet :443",
     firstMatch: "the first match decides",
     noMatch: "no match",

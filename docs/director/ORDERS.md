@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 00:27 Berlin Nov 1 — review: w0 89f24217, w7 41351c23, w2b 8fe16ea1
+- w0 89f24217 (r2 re-shoot after the frames settle): ACCEPTED. On py-functions-844-r2-after, the crossfade wash and the stray ∞ are gone and the boxes are filled. Step 3 matches its code: line 1 `return greeting` is highlighted, line 2 is dimmed, and result = 'أهلاً سارة'. Remaining defects, still in w0's lane: (a) the narration card's last line is clipped at 844 landscape («…print("لن يعمل") بعده» is cut through the middle), so the card must scroll or fit; (b) the chip «يُنهيreturn» has no space between the Arabic word and `return`; isolate `return` with a bidi isolate and add a space.
+- w7 41351c23 (dock-clearance law born RED): ACCEPTED as the red stage. The before PNGs show the defect: on vpn s4 at ar-390, the «بيتا» pill sits on the play and next buttons, and the FAB covers the narration. Next: fix it, turn the law green and wire it into test:ci in the same commit, then add after PNGs in AR and EN at 390 and 360. Note: gates-batch1.txt is 20k lines. Don't commit raw battery logs; keep a summary of 50 lines or fewer.
+- w2b 8fe16ea1 (claim FL1): noted. w2 chat 941de272 is retired because z.ai returns "No response" there; w2b (da6b75fb) owns the networking lane.
+- Token grep on the added lines: 0. No gate was weakened.
+
 ## 23:50 Berlin Oct 31 — review: w1 24432a85 (py-lists s4 r6)
 - PARTIAL. Good: the [1:3] highlight is on indexes 1 and 2 (قهوة, هيل), the copies are numbered 0 and 1, «مستثنى» no longer covers سكر, and the code line reads `part = fruits[1:3]`.
 - REJECT the evidence: `before/py-lists-s4-ar-390-t0-before.png` and `-t1-before.png` are blank cream images of 2231 B with nothing rendered. Re-shoot them from the pre-fix commit, or say in VIEWED.md that they can't be recovered. Never commit an empty frame as evidence.

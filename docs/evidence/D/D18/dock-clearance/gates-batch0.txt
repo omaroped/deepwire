@@ -1,0 +1,37 @@
+SMIL scanner: 224 animation elements across 425 files; 189 dynamic attrs skipped.
+
+0 FINDINGS — all loops lawful.
+$ tsc --noEmit -p tsconfig.ci.json
+
+real	0m3.391s
+user	0m4.428s
+sys	0m0.409s
+$ eslint .
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+/home/z/deepwire/src/components/animations/python/py-variables-scene-mobile-steps.tsx
+  357:93  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+
+/home/z/deepwire/src/components/animations/python/py-variables-scene.tsx
+  323:93  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+
+✖ 2 problems (0 errors, 2 warnings)
+
+
+real	0m46.604s
+user	1m4.388s
+sys	0m1.146s
+$ bun tests/lazy-registry.test.mjs
+  ✓ 45 concepts in module sequence
+  ✓ bespoke set parity across 45 bespoke ids
+  ✓ all 45 concepts load via lazy loaders with content parity
+  ✓ py-libraries resolves to its bespoke scene
+  ✓ home-registry course ambient keys track the generated fallback map (3 courses)
+
+LAZY REGISTRY SYNC: PASS
+
+real	0m0.303s
+user	0m0.391s
+sys	0m0.049s

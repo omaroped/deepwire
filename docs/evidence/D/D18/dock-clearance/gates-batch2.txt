@@ -1,0 +1,470 @@
+=== BATCH 2 (entries 113..128) ===
+✓ the floating pan-hint renders only behind !phone && !coarsePointer (D18: no desktop pan prose on touch)
+✓ the docked pan-hint renders only behind !coarsePointer (the FAB-covered dock row)
+✓ every pan-hint render site is coarse-guarded (2/2)
+✓ there ARE pan-hint sites to guard (the law is not vacuous)
+✓ useCoarsePointer reads matchMedia("(pointer: coarse)") and listens for changes
+✓ en catalog keeps a non-empty hintPan string
+✓ en catalog keeps a non-empty hintPanTouch string
+✓ ar catalog keeps a non-empty hintPan string
+✓ ar catalog keeps a non-empty hintPanTouch string
+✓ the feedback launcher is fixed bottom-5 h-12 (band contract, FAB 1)
+✓ the tutor FAB is fixed bottom-5 end-5 h-13 (band contract, FAB 2)
+✓ FAB_INSET_PX matches bottom-5 (20 px)
+✓ FAB_TALL_PX matches the taller FAB h-13 (52 px)
+✓ FAB_CLEAR_GAP_PX keeps breathing room
+✓ the pushed dock row never intersects the FAB band (sweep 228 positions, 2 viewports)
+✓ the nat first-paint case pushes the row to 832 (8 px below the FAB band)
+✓ a row already clear of the band gets no push
+✓ the phone dock row carries the dockRowRef + derived marginTop
+✓ the clearance hook is imported and used by the stage
+✓ the hook measures in document coords and is idempotent (subtracts the applied margin)
+✓ the hook re-measures on resize + font load (the card height settles late)
+✓ the hook is phone-only (PHONE_MQ gate before applying any push)
+22 assertions green
+✓ focusRectFor: py-lists Prototype B rects untouched (desktop keeps the camera)
+… building (standalone missing or stale — src/ newer than BUILD_ID)
+✓ py-lists @390: no focus-camera HUD chip (authored-at-390 needs no magnifier)
+✓ py-lists @390: the 390×680 stage fits its frame (no camera zoom paints it wider)
+✓ py-operators @390: no focus-camera HUD chip (authored-at-390 needs no magnifier)
+✓ py-operators @390: the 390×680 stage fits its frame (no camera zoom paints it wider)
+py-phone focus-camera law: PASS — 4 assertions
+✓ baseline exists (D18 audit-pass-a.json)
+✓ prod rerun exists (D21 audit-390.json)
+✓ live ratchet green (R1 never-down + R2 stays-measured + R3 exit-at-12) — 45 rerun rows vs 45 baseline rows
+✓ rerun covers every baseline concept — 45 ids
+✓ rerun viewport is 390x844 — 390x844
+✓ rerun has a generatedAt stamp (prod rerun, not hand-typed)
+✓ fixture control: identical rerun passes
+✓ must-fail R1: px regression trips the gate
+✓ must-fail R2: missing row trips the gate
+✓ must-fail R2: n/a row trips the gate
+✓ must-fail R3: sub-12px debt exit trips the gate
+✓ R3 positive: >= 12 px exit passes
+d21-ratchet: PASS
+✓ budgets.json d19 block matches the D19 order (2500 / 0.05 / 200)
+✓ d19 routes cover home + rb-ik + py-loops + nat
+✓ judge passes a within-budget record
+✓ judge FAILS LCP over 2500
+✓ judge FAILS CLS over 0.05
+✓ judge FAILS long task over 200ms
+✓ long-task harness reads budgets.json d19 (fails closed on drift)
+✓ harness fails closed on an over-tight budget block (must-fail)
+perf-budget: PASS
+✓ dev-gates.yml exists
+✓ runs on push to dev
+✓ 10-minute timeout
+✓ bun install --frozen-lockfile
+✓ npm run test:ci
+✓ author check over event.before..sha
+✓ token grep pattern is split-built (workflow cannot self-trip)
+✓ token grep scans added lines only
+✓ playwright chromium installed for visual-truth fixture
+✓ pinned action actions/checkout matches ci.yml
+✓ pinned action oven-sh/setup-bun matches ci.yml
+✓ pinned action actions/cache matches ci.yml
+✓ scripts/gate-author-token.mjs exists
+✓ local gate checks author + tokens, fails closed
+✓ repo's own files contain no token-like literal (9496 tracked files scanned) — violations: none · allowlisted: docs/director/ORDERS.md, docs/plan/PROGRESS.md, scripts/secrets-in-bundle.mjs
+✓ local gate FAILS a wrong-author clone (must-fail) — 2 ✗ lines
+✓ local gate FAILS a token-bearing diff (must-fail)
+dev-gates: PASS
+✓ @vercel/analytics is a dependency
+✓ root layout renders <Analytics /> from @vercel/analytics/next (App Router entry)
+✓ root layout does NOT import <Analytics/> from @vercel/analytics/react
+✓ event "concept_start" is tracked
+✓ event "step_complete" is tracked
+✓ event "quiz_submit" is tracked
+✓ event "concept_complete" is tracked
+✓ all four events use object payloads — 4 calls
+✓ event payloads carry no personal-data keys (only conceptId/step/score/firstTry) — clean
+✓ quiz_submit carries the score (onAttempt: passed + score 0..1)
+✓ onAttempt handler exists in the concept shell
+✓ quiz_submit carries firstTry
+✓ firstTry is computed BEFORE recordQuizAttempt writes — read@368 write@432
+✓ quiz_submit fires AFTER the attempt is recorded — write@432 track@590
+✓ firstTry is true only on zero earlier attempts
+p2-analytics: PASS
+✓ route imports and awaits storeFeedback
+✓ the one seam exists with a swap + default
+✓ swapped sink receives the exact record
+✓ getFeedbackSink reflects the swap
+✓ a failing sink rejects (fail closed, never silent)
+✓ default sink is the console sink
+p2-feedback-store: PASS
+✓ the generated manifest carries phoneHidden with 1 flagged concept (got 1)
+✓ the retired `hidden` key is gone from the generated manifest
+✓ no meta.yaml still authors `hidden: true`
+✓ the validator rejects the retired meta.hidden key (fails loudly, never silently drops)
+✓ journey: every card is passed through the isPhoneHidden lookup (single source of truth)
+✓ journey: phone-hidden cards hide below the md breakpoint via max-md:hidden (no JS sniffing)
+✓ journey: a fully phone-hidden course leaves the PHONE view only (max-md:hidden section, never null)
+✓ journey: BOTH phase counts render — md:hidden phone count + max-md:hidden full count
+✓ journey: BOTH recap counts render (phone set below md, full set at md+)
+✓ hero: the ticker renders BOTH title sequences with a CSS breakpoint swap
+✓ header: EVERY module tab server-renders; a fully phone-hidden course leaves the phone tab via max-md:hidden
+✓ header: BOTH ring sets render (phone ring md:hidden, full ring max-md:hidden) with both sr-only counts
+✓ overlay: BOTH prev/next nav sets server-render with breakpoint classes
+✓ 45 concepts across 3 modules (15/15/15)
+✓ desktop neighbours walk the FULL sequence (ip-address → dns → ports…)
+✓ phone-visible sets: networking 14 (ip-address/dns/ports/mac-address/packets/dhcp/osi/subnetting/router-switch/tcp-udp/http-https/tls/firewall/vpn) · python 15 (variables, types, operators, conditions, loops, functions, lists, dicts, sets, tuples, oop, modules, files, exceptions, libraries) · robotics 15
+✓ the flag lookup agrees with the manifest (1 phone-hidden)
+✓ phone neighbours inside the sequence: ip-address → dns → ports → mac-address → dhcp
+✓ dns walks the phone path (ip-address → dns → ports)
+✓ packets walks the phone path (mac-address → packets → dhcp)
+✓ vpn ends the phone path (firewall → vpn, no next — the lane is complete)
+✓ python's phone sequence: py-variables, py-types, py-operators, py-conditions, py-loops, py-functions, py-lists, py-dicts, py-sets, py-tuples, py-oop, py-modules, py-files, py-exceptions, py-libraries
+✓ nextPhoneVisibleFrom matches phoneNeighbors' re-entry for every phone-hidden concept
+✓ phone note + next label exist in AR and EN catalogs, non-empty
+✓ overlay: the note renders for phone-hidden concepts only (guided scene swap), at ≥ 14 px, linking the next phone-visible concept
+✓ sitemap lists ALL concepts in both locales (92 entries = 2 home + 45×2 concept URLs)
+✓ every phone-hidden concept keeps its deep-linkable sitemap entry
+
+hidden-concepts: all assertions passed
+✓ src/lib/terms.ts exists (the server-safe constants module)
+✓ src/lib/terms.ts carries NO "use client" directive
+✓ src/lib/terms.ts exports TERMS_VERSION = "beta-1"
+✓ src/lib/terms.ts exports TERMS_HASH
+✓ the banner no longer EXPORTS the constants (no client-module re-export trap)
+✓ the banner imports them from @/lib/terms
+✓ the layout imports the constants from @/lib/terms (server-safe)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ /ar: HTTP 200
+✓ /ar: the pre-paint terms check interpolates the LITERAL "beta-1"
+✓ /ar: NO client-reference poison in the served HTML
+✓ /ar: the terms-accepted bootstrap path is present
+✓ /en: HTTP 200
+✓ /en: the pre-paint terms check interpolates the LITERAL "beta-1"
+✓ /en: NO client-reference poison in the served HTML
+✓ /en: the terms-accepted bootstrap path is present
+✓ /en/networking/dns: HTTP 200
+✓ /en/networking/dns: the pre-paint terms check interpolates the LITERAL "beta-1"
+✓ /en/networking/dns: NO client-reference poison in the served HTML
+✓ /en/networking/dns: the terms-accepted bootstrap path is present
+✓ /ar/networking/dns: HTTP 200
+✓ /ar/networking/dns: the pre-paint terms check interpolates the LITERAL "beta-1"
+✓ /ar/networking/dns: NO client-reference poison in the served HTML
+✓ /ar/networking/dns: the terms-accepted bootstrap path is present
+✓ /ar (accepted): ZERO pageerror
+✓ /ar: a stored acceptance sets html[data-terms-accepted] pre-paint
+✓ /ar (fresh): ZERO pageerror
+✓ /ar: fresh visit renders the terms banner (acceptance flow intact)
+✓ /en (accepted): ZERO pageerror
+✓ /en: a stored acceptance sets html[data-terms-accepted] pre-paint
+✓ /en (fresh): ZERO pageerror
+✓ /en: fresh visit renders the terms banner (acceptance flow intact)
+terms pageerror law: PASS
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ @1280: /ar sanity — the h1 IS Arabic before the toggle (arabic 21/21)
+✓ @1280: the EN toggle exists on /ar
+✓ @1280: within 2 s html.lang=en and Arabic share of main < 10% (got 0.4%)
+✓ @1280: NO reload — the same JS realm survived the toggle
+✓ @1280: the URL adopted /en (URL is the source of truth)
+✓ @1280: the title is English (no Arabic letters)
+✓ @1280: zero pageerror through the swap
+✓ @1280: the AR toggle exists after the swap
+✓ @1280: toggling back restores Arabic within 2 s (arabic share 79.0%)
+✓ @1280: zero pageerror through the swap back
+✓ @390: /ar sanity — the h1 IS Arabic before the toggle (arabic 21/21)
+✓ @390: the EN toggle exists on /ar
+✓ @390: within 2 s html.lang=en and Arabic share of main < 10% (got 0.5%)
+✓ @390: NO reload — the same JS realm survived the toggle
+✓ @390: the URL adopted /en (URL is the source of truth)
+✓ @390: the title is English (no Arabic letters)
+✓ @390: zero pageerror through the swap
+✓ @390: the AR toggle exists after the swap
+✓ @390: toggling back restores Arabic within 2 s (arabic share 83.5%)
+✓ @390: zero pageerror through the swap back
+✓ @1280: /en cold — Arabic share of the page < 10% (got 0.2%)
+✓ @390: /en cold — Arabic share of the page < 10% (got 0.2%)
+lang toggle law: PASS
+shots: /tmp/dw-lang-shots-r5ZCLM
+✓ @upstash/redis is a dependency
+✓ p2b-upstash.test is wired into test:ci
+✓ no env → no Upstash sink (null)
+✓ half pair (url only) → null
+✓ KV_REST_API_* pair → sink
+✓ UPSTASH_REDIS_REST_* pair → sink
+✓ default sink stays the console sink until swapped
+✓ the sink made exactly one REST call — 1
+✓ the command is LPUSH on the ONE list fb:v1 — lpush fb:v1 {"type":"beta-feedback","id":"fb-test","category
+✓ the payload is the exact record JSON
+[api/event] concept_complete dns firstTry=true score=1 lang=ar
+✓ valid concept_complete → 200 — 200
+✓ no env → honest no-op (stored:false) — {"ok":true,"stored":false}
+✓ the response carries no personal data
+✓ rejects: unknown conceptId (400) — 400
+✓ rejects: extra field (400) — 400
+✓ rejects: missing lang (400) — 400
+✓ rejects: score > 1 (400) — 400
+✓ rejects: score not finite-safe type (400) — 400
+✓ rejects: firstTry not boolean (400) — 400
+✓ rejects: bad lang (400) — 400
+[api/event] concept_complete dns firstTry=true score=1 lang=en
+[api/event] concept_complete dns firstTry=true score=1 lang=en
+[api/event] concept_complete dns firstTry=true score=1 lang=en
+[api/event] concept_complete dns firstTry=true score=1 lang=en
+[api/event] concept_complete dns firstTry=true score=1 lang=en
+[api/event] concept_complete dns firstTry=true score=1 lang=en
+[api/event] concept_complete dns firstTry=true score=1 lang=en
+[api/event] concept_complete dns firstTry=true score=1 lang=en
+[api/event] concept_complete dns firstTry=true score=1 lang=en
+[api/event] concept_complete dns firstTry=true score=1 lang=en
+✓ rate limit fires (429 with retry-after)
+✓ with env → stored:true — {"ok":true,"stored":true}
+✓ HINCRBY ev:v1:complete <conceptId> 1 — ["hincrby","ev:v1:complete","rb-ik",1]
+✓ firstTry → HINCRBY ev:v1:firsttry:pass
+✓ the REST calls never carry an IP or personal data
+✓ numbers.mjs uses only reads (no hincrby/lpush/set)
+✓ numbers.mjs uses the READ-ONLY token
+✓ numbers.mjs with no env → exit 1 + message (never a fake 0)
+p2b-upstash: PASS
+✓ the law's scope IS the ratchet set (no unwatched file, no invention)
+✓ py-lists-scene.tsx: max line 160 ≤ pinned 160 (only shrinks)
+✓ py-lists-scene.tsx: 0 lines over 160 ≤ pinned 0 (only shrinks)
+✓ py-lists-scene.tsx: over-cap entries REMOVED from the ratchet (w1's split landed)
+✓ py-dicts-scene.tsx: max line 160 ≤ pinned 160 (only shrinks)
+✓ py-dicts-scene.tsx: 0 lines over 160 ≤ pinned 0 (only shrinks)
+✓ py-dicts-scene.tsx: over-cap entries REMOVED from the ratchet (w1's split landed)
+✓ py-sets-scene.tsx: max line 160 ≤ pinned 160 (only shrinks)
+✓ py-sets-scene.tsx: 0 lines over 160 ≤ pinned 0 (only shrinks)
+✓ py-sets-scene.tsx: over-cap entries REMOVED from the ratchet (w1's split landed)
+✓ py-tuples-scene.tsx: max line 157 ≤ pinned 159 (only shrinks)
+✓ py-tuples-scene.tsx: 0 lines over 160 ≤ pinned 0 (only shrinks)
+✓ py-tuples-scene.tsx: over-cap entries REMOVED from the ratchet (w1's split landed)
+✓ dhcp: the steps file imports its labels module
+✓ dhcp: labels export DHCP_SCENE_LABELS carries ar + en
+✓ dns: the steps file imports its labels module
+✓ dns: labels export DNS_SCENE_LABELS carries ar + en
+✓ firewall: the steps file imports its labels module
+✓ firewall: labels export FIREWALL_SCENE_LABELS carries ar + en
+✓ http-https: the steps file imports its labels module
+✓ http-https: labels export HTTP_HTTPS_SCENE_LABELS carries ar + en
+✓ ip-address: the steps file imports its labels module
+✓ ip-address: labels export IP_ADDRESS_SCENE_LABELS carries ar + en
+✓ mac-address: the steps file imports its labels module
+✓ mac-address: labels export MAC_ADDRESS_SCENE_LABELS carries ar + en
+✓ nat: the steps file imports its labels module
+✓ nat: labels export NAT_SCENE_LABELS carries ar + en
+✓ osi: the steps file imports its labels module
+✓ osi: labels export OSI_SCENE_LABELS carries ar + en
+✓ packets: the steps file imports its labels module
+✓ packets: labels export PACKETS_SCENE_LABELS carries ar + en
+✓ ports: the steps file imports its labels module
+✓ ports: labels export PORTS_SCENE_LABELS carries ar + en
+✓ router-switch: the steps file imports its labels module
+✓ router-switch: labels export ROUTER_SWITCH_SCENE_LABELS carries ar + en
+✓ subnetting: the steps file imports its labels module
+✓ subnetting: labels export SUBNETTING_SCENE_LABELS carries ar + en
+✓ tcp-udp: the steps file imports its labels module
+✓ tcp-udp: labels export TCP_UDP_SCENE_LABELS carries ar + en
+✓ tls: the steps file imports its labels module
+✓ tls: labels export TLS_SCENE_LABELS carries ar + en
+✓ vpn: the steps file imports its labels module
+✓ vpn: labels export VPN_SCENE_LABELS carries ar + en
+✓ skipped-sites ratchet: 63 ≤ 63 (the count may only go down — ORDERS 2026-10-29 (c))
+✓ every networking phone scene parsed (15 files)
+✓ the gate resolves real geometry: 393 text sites × 185 boxes (63 dynamic sites skipped)
+✓ dhcp: coverage floor (≥10 texts, ≥3 boxes) — got 16/13
+✓ dns: coverage floor (≥15 texts, ≥5 boxes) — got 18/17
+✓ firewall: coverage floor (≥8 texts, ≥3 boxes) — got 18/22
+✓ http-https: coverage floor (≥12 texts, ≥4 boxes) — got 44/6
+✓ ip-address: coverage floor (≥10 texts, ≥2 boxes) — got 49/5
+✓ mac-address: coverage floor (≥20 texts, ≥7 boxes) — got 54/11
+✓ nat: coverage floor (≥10 texts, ≥2 boxes) — got 14/3
+✓ osi: coverage floor (≥7 texts, ≥3 boxes) — got 7/3
+✓ packets: coverage floor (≥8 texts, ≥3 boxes) — got 12/8
+✓ ports: coverage floor (≥10 texts, ≥3 boxes) — got 33/10
+✓ router-switch: coverage floor (≥8 texts, ≥3 boxes) — got 16/17
+✓ subnetting: coverage floor (≥8 texts, ≥3 boxes) — got 23/7
+✓ tcp-udp: coverage floor (≥7 texts, ≥5 boxes) — got 36/23
+✓ tls: coverage floor (≥18 texts, ≥9 boxes) — got 28/15
+✓ vpn: coverage floor (≥22 texts, ≥10 boxes) — got 25/25
+✓ no un-allow-listed text×icon/chip/glyph intersection in any networking phone scene (AR+EN)
+✓ the containment law resolves real parents: 384 text-in-box checks + 160 pill contracts + 94 panel rows (AR+EN)
+✓ the metric tables cover the actual strings: 0 unmodeled char(s) []
+✓ dhcp: containment floor (≥20 text-in-box checks, ≥0 panel rows) — got 20/0
+✓ dns: containment floor (≥2 text-in-box checks, ≥10 panel rows) — got 2/10
+✓ firewall: containment floor (≥6 text-in-box checks, ≥0 panel rows) — got 6/0
+✓ http-https: containment floor (≥8 text-in-box checks, ≥16 panel rows) — got 62/16
+✓ ip-address: containment floor (≥4 text-in-box checks, ≥16 panel rows) — got 60/16
+✓ mac-address: containment floor (≥24 text-in-box checks, ≥14 panel rows) — got 78/16
+✓ nat: containment floor (≥0 text-in-box checks, ≥0 panel rows) — got 0/0
+✓ osi: containment floor (≥4 text-in-box checks, ≥0 panel rows) — got 4/0
+✓ packets: containment floor (≥4 text-in-box checks, ≥0 panel rows) — got 4/0
+✓ ports: containment floor (≥2 text-in-box checks, ≥8 panel rows) — got 34/8
+✓ router-switch: containment floor (≥14 text-in-box checks, ≥0 panel rows) — got 14/0
+✓ subnetting: containment floor (≥16 text-in-box checks, ≥4 panel rows) — got 16/4
+✓ tcp-udp: containment floor (≥2 text-in-box checks, ≥4 panel rows) — got 30/4
+✓ tls: containment floor (≥12 text-in-box checks, ≥8 panel rows) — got 24/8
+✓ vpn: containment floor (≥30 text-in-box checks, ≥11 panel rows) — got 30/12
+✓ no un-allow-listed containment violation in any networking phone scene (AR+EN) — text fits its card/pill, panel rows fit the card
+✓ selftest (fixture): the stale-geometry patch applied (icon 604 / label 740 — the ORDERS 14:07 PNG)
+✓ selftest (red-before): the detector fires on the rejected vpn EN s4 geometry (Check 604 ∩ «wrapper removed», ORDERS 14:07 PNG)
+✓ selftest (precision): the shorter AR string «نُزع الغلاف» clears the icon — no false positive
+✓ selftest (green-after): the live vpn scene has no Check ∩ «wrapper removed» finding in either locale (w2's Law-7c fix holds)
+✓ calibration: «the reply returns wrappe…» measures 11.69em (canvas 11.68em ±0.15) — the vpn s4 pill string — the pill contract must fire on it
+✓ calibration: «… silence … no retransmi…» measures 22.81em (canvas 22.79em ±0.15) — the tcp-udp s3 banner string — must stay within CONTAIN_TOL of its banner
+✓ calibration: «exactly as it was writte…» measures 10.79em (canvas 10.75em ±0.15) — the osi s5 line — must fire (visible poke in the PNG)
+✓ selftest (fixture): the stale-geometry patch applied (reply pill x=440 w=440 — the ORDERS 16:49 PNG)
+✓ selftest (red-before): the pill contract fires on the rejected vpn EN s4 fixture (label + 22u exceeds the w=440 pill by 26.2u — the ORDERS 16:49 PNG)
+✓ selftest (red-before): the panel-row law fires on the rejected EN label fixture (label+value overflow the 296px card by 23px — the clipped «10.0.1.2(»)
+✓ selftest (precision): the AR pill string «الرد يعود مغلفًا» satisfies the pill contract — no false positive
+✓ selftest (precision): the AR panel row fits the card — no false positive
+✓ selftest (precision): the tcp-udp s3 banner is the NAMED CONTAIN_TOL=4 rider (the ORDERS 16:44 (b) protocol — 13u over, canvas-measured, passed by eye twice)
+✓ selftest (fixture): the stale-geometry patch applied (card x=100 w=340, labels at 270 — the old PNG)
+✓ selftest (red-before): the detector fires on the rejected osi EN s5 card (340u card vs the 408.5u line — the old PNG)
+✓ selftest (precision): the shorter AR «كما كُتبت تمامًا» clears the old card — no false positive
+✓ selftest (green-after): the live osi s5 holds NO containment firing for the bare-message card (the 452u card carries the 408.5u line — the un-hide audit fix)
+✓ selftest (fixture): the stale-geometry patches applied (band 580 @ y=188, whitelist w=440 — the P0b PNGs)
+✓ selftest (red-before): the detector fires on the rejected firewall EN connRow band (580u band vs the ~593u line)
+✓ selftest (red-before): the AR connRow rider fires on the same fixture
+✓ selftest (red-before): the AR whitelist pill contract fires on the rejected w=440 chip (label+22 > 440 by 32.3u)
+✓ selftest (green-after): the live firewall holds NONE of the three rejected firings (the 610u band + the w=478 chip — the un-hide audit fix)
+✓ selftest (green-after): the live vpn s4 holds NONE of the rejected firings (the pill contract + the panel row died with the re-land)
+✓ selftest (list tightness): every live vpn containment firing is a named ALLOWED entry — nothing un-listed
+✓ selftest (green-after): the SSR-floor law is silent on nat s1/s2 AR+EN — the chips author w (was: the 46u first-paint pill vs a ~96u label, the nat-s1-ar-zoom.png defect)
+✓ selftest (fixture): the packets stale-geometry patch applied (chips 452/340 + the timer arc restored — the ORDERS 16:44 PNG)
+✓ selftest (red-before): the pair law sees the packets s5 «حزمة بديلة» pill 80×15u INTO the timeout card (on the rejected fixture)
+✓ selftest (red-before): the pair law sees the retransmit↔replacement pills merged (2u gap < 4u — they read as overlap at the review width; on the fixture)
+✓ selftest (red-before): the glyph law sees the timer dot sitting ON the «مهلة… لا حزمة #3» card (on the fixture)
+✓ selftest (green-after): the LIVE packets s5 holds none of the three rejected firings — w2's fix holds
+✓ selftest (unroll): every tcp-udp dynamic site resolved — skipped 23 → 0
+✓ selftest (unroll): the extractor now sees the helper-expanded card titles, the mapped datagram labels and the use-case rows (texts 36, targets 23)
+✓ selftest (fixture): the stale-geometry patch applied (lost-row label 530 → 470, onto the Cross)
+✓ selftest (red-before): the unrolled gate fires on the fixture (the lost label pushed onto the Cross — a class invisible before the unroll)
+✓ selftest (green-after): the live tcp-udp holds ZERO un-allow-listed firings — the authored geometry is clean under the six laws
+✓ selftest (strict parseAttrs): y={84 + 92} parses as 176 (the ports socket card chip position) — not the legacy 84 prefix
+✓ selftest (legacy parseAttrs): non-strict keeps the legacy prefix read (84) — no behavior change outside UNROLLED_SLUGS
+✓ selftest (fixture): the stale-pill patch applied (use-case badge 745/150×56 → 780/100×40 — the pre-strict-parse geometry)
+✓ selftest (red-before): the stricter parse fires on the stale 40-tall badge (the 40u label pokes 4.8u past its bottom — invisible while parseAttrs dropped strict)
+✓ selftest (green-after): the live content-sized badge carries «TCP»/«UDP» — no MStepUseCases containment firing at AR or EN
+✓ selftest (unroll): ports skips 16 → 4 — only the 4 runtime-animated sites remain (s2 bit rect+digit, s2 counter, s5 incoming port)
+✓ selftest (unroll): the extractor sees the static Dispatch lanes (texts 33 ≥ 33 — was 30 pre-unroll)
+✓ selftest (fixture): the stale-name patch applied (socket card name 140 → 100 — the pre-unroll position)
+✓ selftest (red-before): the gate fires on the stale socket name (L:server pokes 18.5u past the card's left edge)
+✓ selftest (fixture): the stale-dot patch applied (the s3 row dot restored — the pre-unroll geometry)
+✓ selftest (red-before): the glyph law fires on the stale s3 row dot (Dot@856,166 sits INSIDE rect@60,124 840×84 — the unroll removed the dots instead of allow-listing them)
+✓ selftest (green-after): the live ports holds ZERO un-allow-listed firings at AR and EN
+✓ selftest (unroll): mac-address skips 13 → 0 — every dynamic site resolved
+✓ selftest (unroll): the extractor sees the expanded rows (texts 54 ≥ 54 — was 27 pre-unroll)
+✓ selftest (fixture): the row-dot patch applied (the TwoCards network bullet restored — the pre-unroll geometry)
+✓ selftest (red-before): the glyph law fires on the restored row bullet (Dot@92,300 sits INSIDE rect@60,270 320×60)
+✓ selftest (fixture): the radar patch applied (the outer ring back to r=130 — the pre-unroll sweep)
+✓ selftest (red-before): the glyph law fires on the restored r=130 ring (it swept 37.5u INTO the first SSIDS row)
+✓ selftest (fixture): the hex-compute patch applied (PAIR_BITS back to the computed form — the honest-skip shape)
+✓ selftest (red-before): the computed PAIR_BITS refuses the indexed expansion (skipped 6 = the 6 bit-row sites — why the table is authored literally)
+✓ selftest (green-after): the live mac-address holds ZERO un-allow-listed firings at AR and EN
+✓ selftest (unroll): ip-address skips 12 → 2 — only the 2 sandbox live-state texts remain
+✓ selftest (unroll): the extractor sees the octet/binary/split rows (texts 49 ≥ 49 — was 13 pre-unroll)
+✓ selftest (unroll): the containment pairs jumped with the resolved rows (pairs 50 ≥ 50 — was 2)
+✓ selftest (fixture): the opaque-weight patch applied (Math.pow → an unreadable helper call — the pre-round-3.5 shape)
+✓ selftest (red-before): the opaque weight refuses the binary rows (skipped 10 > 2 — the honest-skip shape)
+✓ selftest (green-after): the live ip-address holds ZERO un-allow-listed firings at AR and EN
+✓ selftest (unroll): http-https skips 11 → 0 — every dynamic site resolved
+✓ selftest (unroll): the extractor sees the request/response/methods/codes/https rows (texts 44 ≥ 44 — was 17 pre-unroll)
+✓ selftest (fixture): the opaque-rows patch applied (the L.* array → helper calls — the honest-skip shape)
+✓ selftest (red-before): the opaque rows refuse (skipped 1 > 0)
+✓ selftest (green-after): the live http-https holds ZERO un-allow-listed firings at AR and EN
+✓ selftest (unroll): tls skips 9 → 0 — every dynamic site resolved
+✓ selftest (unroll): the extractor sees the handshake/cert/keys/session/finished rows (texts 28 ≥ 28 — was 20 pre-unroll)
+✓ selftest (fixture): the opaque-tail patch applied (the g^a literal → an opaque interpolation — the honest-skip shape)
+✓ selftest (red-before): the opaque interpolation refuses (skipped 1 > 0 — the round-5 tail fix renders literal tails, never unknown expressions)
+✓ selftest (green-after): the live tls holds ZERO un-allow-listed firings at AR and EN
+scene-overlap: 15 scenes · 393 texts × 185 boxes checked (AR+EN) · 0 un-allow-listed overlap(s) · 384 containment + 160 pill contracts + 94 panel rows · 441 container pairs + 9 glyph checks (0 un-allow-listed) · 63 dynamic sites skipped (ratchet 63)
+scene-overlap: ✓ all pairs clear or explicitly allow-listed (entries carry why+owner); containment: text fits its card/pill
+✓ public/sw.js exists
+✓ sw.js is not the S219 kill-switch
+✓ sw.js satisfies the offline contract
+✓ sw version ratchet file exists
+✓ sw.js unchanged → VERSION unchanged (ratchet pin holds)
+✓ ratchet fingerprint uses sha256
+✓ sw-register.tsx registers /sw.js
+✓ registration is production-only (dev caching must not fight HMR)
+✓ SwRegister is imported in the [locale] layout
+✓ SwRegister is rendered in the [locale] layout
+✓ offline page exists under [locale]
+✓ offline page is a server component (zero client JS)
+✓ offline page is noindex (metadata lives in the texts module by convention)
+✓ offline copy lives in page-texts.ts (no-prose-literal law)
+✓ tests/pwa-offline.mjs exists (live offline harness)
+✓ harness checks the offline fallback page
+✓ package.json wires test:pwa
+✓ this law is wired into test:ci (ratchet)
+✓ detector rejects the kill-switch fixture
+✓ detector rejects a worker with no fetch handler
+✓ must-fail fixture fails on ≥5 laws (not a vacuous pass)
+✓ detector passes a lawful worker (zero findings)
+d19-offline: PASS
+✓ every scene onClick element is keyboard-operable outside declared debt
+✓ debt ratchet: violation sites ≤ locked count (R16.3 — may only shrink)
+   debt sites: 0 (ratchet 0)
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ @1280: keyboard Tab walk reaches ≥ 10 real controls (got 28)
+✓ @1280: every tab stop shows a visible focus indicator (violations: 0)
+✓ @1280: theme toggle reached
+✓ @1280: language toggle reached
+✓ @1280: a concept card CTA reached (start learning)
+✓ @390: keyboard Tab walk reaches ≥ 10 real controls (got 21)
+✓ @390: every tab stop shows a visible focus indicator (violations: 0)
+✓ @390: theme toggle reached
+✓ @390: language toggle reached
+✓ @390: a concept card CTA reached (start learning)
+✓ @360: keyboard Tab walk reaches ≥ 10 real controls (got 21)
+✓ @360: every tab stop shows a visible focus indicator (violations: 0)
+✓ @360: theme toggle reached
+✓ @360: language toggle reached
+✓ @360: a concept card CTA reached (start learning)
+✓ @360/terminal: keyboard Tab walk reaches ≥ 10 real controls (got 21)
+✓ @360/terminal: every tab stop shows a visible focus indicator (violations: 0)
+✓ @360/terminal: theme toggle reached
+✓ @360/terminal: language toggle reached
+✓ @360/terminal: a concept card CTA reached (start learning)
+✓ /ar/networking/ip-address@1280: a polite live region exists for the guided narration
+✓ /ar/networking/ip-address@1280: step description is non-empty
+✓ /ar/networking/ip-address@1280: description CHANGES with the step (End)
+✓ /ar/networking/ip-address@1280: description returns with Home
+✓ /ar/networking/ip-address@1280: the stage carries an accessible name
+✓ /ar/networking/ip-address@1280: the lesson overlay dialog is open
+✓ /ar/networking/ip-address@1280: crawler brief is rendered but hidden from AT while the dialog is open
+✓ /ar/networking/ip-address@1280: anti-vacuous — deleting the hiding rule re-exposes the brief
+✓ /en/python/py-functions@1280: a polite live region exists for the guided narration
+✓ /en/python/py-functions@1280: step description is non-empty
+✓ /en/python/py-functions@1280: description CHANGES with the step (End)
+✓ /en/python/py-functions@1280: description returns with Home
+✓ /en/python/py-functions@1280: the stage carries an accessible name
+✓ /en/python/py-functions@1280: the lesson overlay dialog is open
+✓ /en/python/py-functions@1280: crawler brief is rendered but hidden from AT while the dialog is open
+✓ /en/python/py-functions@1280: anti-vacuous — deleting the hiding rule re-exposes the brief
+✓ /ar/python/py-functions@390: a polite live region exists for the guided narration
+✓ /ar/python/py-functions@390: step description is non-empty
+✓ /ar/python/py-functions@390: description CHANGES with the step (End)
+✓ /ar/python/py-functions@390: description returns with Home
+✓ /ar/python/py-functions@390: the stage carries an accessible name
+✓ /ar/python/py-functions@390: the lesson overlay dialog is open
+✓ /ar/python/py-functions@390: crawler brief is rendered but hidden from AT while the dialog is open
+✓ /ar/python/py-functions@390: anti-vacuous — deleting the hiding rule re-exposes the brief
+✓ /ar/python/py-functions@360: a polite live region exists for the guided narration
+✓ /ar/python/py-functions@360: step description is non-empty
+✓ /ar/python/py-functions@360: description CHANGES with the step (End)
+✓ /ar/python/py-functions@360: description returns with Home
+✓ /ar/python/py-functions@360: the stage carries an accessible name
+✓ /ar/python/py-functions@360: the lesson overlay dialog is open
+✓ /ar/python/py-functions@360: crawler brief is rendered but hidden from AT while the dialog is open
+✓ /ar/python/py-functions@360: anti-vacuous — deleting the hiding rule re-exposes the brief
+✓ loop mode: the loop description is a live region with text
+✓ loop mode: the ambient animation carries an accessible name
+✓ control (no reduce): the ambient SMIL clock ADVANCES — the reduce law is not vacuous
+✓ reduce: every SMIL clock frozen (1 clocks)
+✓ reduce: zero running CSS animations (got 0)
+✓ reduce: guided scene framer opacity is a still frame (22 sub-1 values)
+✓ reduce: the still frame is a rendered scene, not a blank stage (51 shapes)
+✓ reduce (guided): zero running CSS animations (got 0)
+✓ control (no reduce): the framer pulse really oscillates — reduce law is not vacuous
+✓ chrome text contrast ≥ 4.5:1 (large ≥ 3:1) in paper AND terminal — undeclared failures: 0
+✓ declared chrome-debt hits ≤ 0 (got 0) — ratchet only shrinks
+shots: /tmp/dw-a11y-shots-93Twq8
+a11y chrome law: PASS

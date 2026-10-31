@@ -1,0 +1,652 @@
+[
+ {
+  "case": "networking/router-switch@390:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩الخطوة السابقة"
+ },
+ {
+  "case": "networking/router-switch@390:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩تشغيل"
+ },
+ {
+  "case": "networking/router-switch@390:ar",
+  "check": "occluder",
+  "detail": "الخطوة السابقة covered by feedback-pill"
+ },
+ {
+  "case": "networking/router-switch@390:ar",
+  "check": "occluder",
+  "detail": "تشغيل covered by feedback-pill"
+ },
+ {
+  "case": "networking/router-switch@390:ar",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "networking/router-switch@390:ar",
+  "check": "text-covered",
+  "detail": "«TCP مقابل UDP» under tutor-fab"
+ },
+ {
+  "case": "networking/vpn@s4@390:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩الخطوة السابقة"
+ },
+ {
+  "case": "networking/vpn@s4@390:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩تشغيل"
+ },
+ {
+  "case": "networking/vpn@s4@390:ar",
+  "check": "occluder",
+  "detail": "الخطوة السابقة covered by feedback-pill"
+ },
+ {
+  "case": "networking/vpn@s4@390:ar",
+  "check": "occluder",
+  "detail": "تشغيل covered by feedback-pill"
+ },
+ {
+  "case": "networking/vpn@s4@390:ar",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "networking/vpn@s4@390:ar",
+  "check": "text-covered",
+  "detail": "«المفهوم الأخير في » under tutor-fab"
+ },
+ {
+  "case": "networking/packets@390:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩الخطوة السابقة"
+ },
+ {
+  "case": "networking/packets@390:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩تشغيل"
+ },
+ {
+  "case": "networking/packets@390:ar",
+  "check": "occluder",
+  "detail": "الخطوة السابقة covered by feedback-pill"
+ },
+ {
+  "case": "networking/packets@390:ar",
+  "check": "occluder",
+  "detail": "تشغيل covered by feedback-pill"
+ },
+ {
+  "case": "networking/packets@390:ar",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "networking/packets@390:ar",
+  "check": "text-covered",
+  "detail": "«التهيئة الآلية للع» under tutor-fab"
+ },
+ {
+  "case": "python/py-loops@390:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩الخطوة السابقة"
+ },
+ {
+  "case": "python/py-loops@390:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩تشغيل"
+ },
+ {
+  "case": "python/py-loops@390:ar",
+  "check": "occluder",
+  "detail": "الخطوة السابقة covered by feedback-pill"
+ },
+ {
+  "case": "python/py-loops@390:ar",
+  "check": "occluder",
+  "detail": "تشغيل covered by feedback-pill"
+ },
+ {
+  "case": "python/py-loops@390:ar",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "python/py-loops@390:ar",
+  "check": "text-covered",
+  "detail": "«الدوال» under tutor-fab"
+ },
+ {
+  "case": "robotics/rb-pid@390:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩الخطوة السابقة"
+ },
+ {
+  "case": "robotics/rb-pid@390:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩تشغيل"
+ },
+ {
+  "case": "robotics/rb-pid@390:ar",
+  "check": "occluder",
+  "detail": "الخطوة السابقة covered by feedback-pill"
+ },
+ {
+  "case": "robotics/rb-pid@390:ar",
+  "check": "occluder",
+  "detail": "تشغيل covered by feedback-pill"
+ },
+ {
+  "case": "robotics/rb-pid@390:ar",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "robotics/rb-pid@390:ar",
+  "check": "text-covered",
+  "detail": "«آلات الحالة والسلو» under tutor-fab"
+ },
+ {
+  "case": "networking/router-switch@390:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Previous step"
+ },
+ {
+  "case": "networking/router-switch@390:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Play"
+ },
+ {
+  "case": "networking/router-switch@390:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Next step"
+ },
+ {
+  "case": "networking/router-switch@390:en",
+  "check": "occluder",
+  "detail": "Previous step covered by feedback-pill"
+ },
+ {
+  "case": "networking/router-switch@390:en",
+  "check": "occluder",
+  "detail": "Play covered by feedback-pill"
+ },
+ {
+  "case": "networking/router-switch@390:en",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "networking/router-switch@390:en",
+  "check": "text-covered",
+  "detail": "«TCP vs UDP» under tutor-fab"
+ },
+ {
+  "case": "networking/vpn@s4@390:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Previous step"
+ },
+ {
+  "case": "networking/vpn@s4@390:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Play"
+ },
+ {
+  "case": "networking/vpn@s4@390:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Next step"
+ },
+ {
+  "case": "networking/vpn@s4@390:en",
+  "check": "occluder",
+  "detail": "Previous step covered by feedback-pill"
+ },
+ {
+  "case": "networking/vpn@s4@390:en",
+  "check": "occluder",
+  "detail": "Play covered by feedback-pill"
+ },
+ {
+  "case": "networking/vpn@s4@390:en",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "networking/vpn@s4@390:en",
+  "check": "text-covered",
+  "detail": "«Last concept in th» under tutor-fab"
+ },
+ {
+  "case": "networking/packets@390:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Previous step"
+ },
+ {
+  "case": "networking/packets@390:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Play"
+ },
+ {
+  "case": "networking/packets@390:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Next step"
+ },
+ {
+  "case": "networking/packets@390:en",
+  "check": "occluder",
+  "detail": "Previous step covered by feedback-pill"
+ },
+ {
+  "case": "networking/packets@390:en",
+  "check": "occluder",
+  "detail": "Play covered by feedback-pill"
+ },
+ {
+  "case": "networking/packets@390:en",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "networking/packets@390:en",
+  "check": "text-covered",
+  "detail": "«Dynamic Host Confi» under tutor-fab"
+ },
+ {
+  "case": "python/py-loops@390:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Previous step"
+ },
+ {
+  "case": "python/py-loops@390:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Play"
+ },
+ {
+  "case": "python/py-loops@390:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Next step"
+ },
+ {
+  "case": "python/py-loops@390:en",
+  "check": "occluder",
+  "detail": "Previous step covered by feedback-pill"
+ },
+ {
+  "case": "python/py-loops@390:en",
+  "check": "occluder",
+  "detail": "Play covered by feedback-pill"
+ },
+ {
+  "case": "python/py-loops@390:en",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "python/py-loops@390:en",
+  "check": "text-covered",
+  "detail": "«Functions» under tutor-fab"
+ },
+ {
+  "case": "robotics/rb-pid@390:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Previous step"
+ },
+ {
+  "case": "robotics/rb-pid@390:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Play"
+ },
+ {
+  "case": "robotics/rb-pid@390:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Next step"
+ },
+ {
+  "case": "robotics/rb-pid@390:en",
+  "check": "occluder",
+  "detail": "Previous step covered by feedback-pill"
+ },
+ {
+  "case": "robotics/rb-pid@390:en",
+  "check": "occluder",
+  "detail": "Play covered by feedback-pill"
+ },
+ {
+  "case": "robotics/rb-pid@390:en",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "robotics/rb-pid@390:en",
+  "check": "text-covered",
+  "detail": "«State Machines & B» under tutor-fab"
+ },
+ {
+  "case": "networking/router-switch@360:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩الخطوة السابقة"
+ },
+ {
+  "case": "networking/router-switch@360:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩تشغيل"
+ },
+ {
+  "case": "networking/router-switch@360:ar",
+  "check": "occluder",
+  "detail": "الخطوة السابقة covered by feedback-pill"
+ },
+ {
+  "case": "networking/router-switch@360:ar",
+  "check": "occluder",
+  "detail": "تشغيل covered by feedback-pill"
+ },
+ {
+  "case": "networking/router-switch@360:ar",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "networking/router-switch@360:ar",
+  "check": "text-covered",
+  "detail": "«TCP مقابل UDP» under tutor-fab"
+ },
+ {
+  "case": "networking/vpn@s4@360:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩الخطوة السابقة"
+ },
+ {
+  "case": "networking/vpn@s4@360:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩تشغيل"
+ },
+ {
+  "case": "networking/vpn@s4@360:ar",
+  "check": "occluder",
+  "detail": "الخطوة السابقة covered by feedback-pill"
+ },
+ {
+  "case": "networking/vpn@s4@360:ar",
+  "check": "occluder",
+  "detail": "تشغيل covered by feedback-pill"
+ },
+ {
+  "case": "networking/vpn@s4@360:ar",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "networking/vpn@s4@360:ar",
+  "check": "text-covered",
+  "detail": "«المفهوم الأخير في » under tutor-fab"
+ },
+ {
+  "case": "networking/packets@360:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩الخطوة السابقة"
+ },
+ {
+  "case": "networking/packets@360:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩تشغيل"
+ },
+ {
+  "case": "networking/packets@360:ar",
+  "check": "occluder",
+  "detail": "الخطوة السابقة covered by feedback-pill"
+ },
+ {
+  "case": "networking/packets@360:ar",
+  "check": "occluder",
+  "detail": "تشغيل covered by feedback-pill"
+ },
+ {
+  "case": "networking/packets@360:ar",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "networking/packets@360:ar",
+  "check": "text-covered",
+  "detail": "«التهيئة الآلية للع» under tutor-fab"
+ },
+ {
+  "case": "python/py-loops@360:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩الخطوة السابقة"
+ },
+ {
+  "case": "python/py-loops@360:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩تشغيل"
+ },
+ {
+  "case": "python/py-loops@360:ar",
+  "check": "occluder",
+  "detail": "الخطوة السابقة covered by feedback-pill"
+ },
+ {
+  "case": "python/py-loops@360:ar",
+  "check": "occluder",
+  "detail": "تشغيل covered by feedback-pill"
+ },
+ {
+  "case": "python/py-loops@360:ar",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "python/py-loops@360:ar",
+  "check": "text-covered",
+  "detail": "«الدوال» under tutor-fab"
+ },
+ {
+  "case": "robotics/rb-pid@360:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩الخطوة السابقة"
+ },
+ {
+  "case": "robotics/rb-pid@360:ar",
+  "check": "covered",
+  "detail": "feedback-pill∩تشغيل"
+ },
+ {
+  "case": "robotics/rb-pid@360:ar",
+  "check": "occluder",
+  "detail": "الخطوة السابقة covered by feedback-pill"
+ },
+ {
+  "case": "robotics/rb-pid@360:ar",
+  "check": "occluder",
+  "detail": "تشغيل covered by feedback-pill"
+ },
+ {
+  "case": "robotics/rb-pid@360:ar",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "robotics/rb-pid@360:ar",
+  "check": "text-covered",
+  "detail": "«آلات الحالة والسلو» under tutor-fab"
+ },
+ {
+  "case": "networking/router-switch@360:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Previous step"
+ },
+ {
+  "case": "networking/router-switch@360:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Play"
+ },
+ {
+  "case": "networking/router-switch@360:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Next step"
+ },
+ {
+  "case": "networking/router-switch@360:en",
+  "check": "occluder",
+  "detail": "Previous step covered by feedback-pill"
+ },
+ {
+  "case": "networking/router-switch@360:en",
+  "check": "occluder",
+  "detail": "Play covered by feedback-pill"
+ },
+ {
+  "case": "networking/router-switch@360:en",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "networking/router-switch@360:en",
+  "check": "text-covered",
+  "detail": "«TCP vs UDP» under tutor-fab"
+ },
+ {
+  "case": "networking/vpn@s4@360:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Previous step"
+ },
+ {
+  "case": "networking/vpn@s4@360:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Play"
+ },
+ {
+  "case": "networking/vpn@s4@360:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Next step"
+ },
+ {
+  "case": "networking/vpn@s4@360:en",
+  "check": "occluder",
+  "detail": "Previous step covered by feedback-pill"
+ },
+ {
+  "case": "networking/vpn@s4@360:en",
+  "check": "occluder",
+  "detail": "Play covered by feedback-pill"
+ },
+ {
+  "case": "networking/vpn@s4@360:en",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "networking/vpn@s4@360:en",
+  "check": "text-covered",
+  "detail": "«Last concept in th» under tutor-fab"
+ },
+ {
+  "case": "networking/packets@360:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Previous step"
+ },
+ {
+  "case": "networking/packets@360:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Play"
+ },
+ {
+  "case": "networking/packets@360:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Next step"
+ },
+ {
+  "case": "networking/packets@360:en",
+  "check": "occluder",
+  "detail": "Previous step covered by feedback-pill"
+ },
+ {
+  "case": "networking/packets@360:en",
+  "check": "occluder",
+  "detail": "Play covered by feedback-pill"
+ },
+ {
+  "case": "networking/packets@360:en",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "networking/packets@360:en",
+  "check": "text-covered",
+  "detail": "«Dynamic Host Confi» under tutor-fab"
+ },
+ {
+  "case": "python/py-loops@360:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Previous step"
+ },
+ {
+  "case": "python/py-loops@360:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Play"
+ },
+ {
+  "case": "python/py-loops@360:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Next step"
+ },
+ {
+  "case": "python/py-loops@360:en",
+  "check": "occluder",
+  "detail": "Previous step covered by feedback-pill"
+ },
+ {
+  "case": "python/py-loops@360:en",
+  "check": "occluder",
+  "detail": "Play covered by feedback-pill"
+ },
+ {
+  "case": "python/py-loops@360:en",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "python/py-loops@360:en",
+  "check": "text-covered",
+  "detail": "«Functions» under tutor-fab"
+ },
+ {
+  "case": "robotics/rb-pid@360:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Previous step"
+ },
+ {
+  "case": "robotics/rb-pid@360:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Play"
+ },
+ {
+  "case": "robotics/rb-pid@360:en",
+  "check": "covered",
+  "detail": "feedback-pill∩Next step"
+ },
+ {
+  "case": "robotics/rb-pid@360:en",
+  "check": "occluder",
+  "detail": "Previous step covered by feedback-pill"
+ },
+ {
+  "case": "robotics/rb-pid@360:en",
+  "check": "occluder",
+  "detail": "Play covered by feedback-pill"
+ },
+ {
+  "case": "robotics/rb-pid@360:en",
+  "check": "panel-missing",
+  "detail": "[data-feedback-panel] absent"
+ },
+ {
+  "case": "robotics/rb-pid@360:en",
+  "check": "text-covered",
+  "detail": "«State Machines & B» under tutor-fab"
+ }
+]

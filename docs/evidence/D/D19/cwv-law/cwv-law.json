@@ -1,0 +1,68 @@
+{
+  "profile": "390x844 dpr2 mobile touch · slow-4G(150ms/1.6384Mbps/0.75Mbps) + 4xCPU, live CDP (devtools-method — the agreed budget-verdict profile)",
+  "budgets": {
+    "lcpMs": 2500,
+    "cls": 0.05,
+    "longtaskMs": 200,
+    "lcpRoutes": [
+      "/ar",
+      "/ar/robotics/rb-ik",
+      "/ar/python/py-loops",
+      "/ar/networking/nat"
+    ],
+    "stepRoutes": [
+      "/ar/robotics/rb-ik",
+      "/ar/python/py-loops",
+      "/ar/networking/nat"
+    ]
+  },
+  "results": [
+    {
+      "route": "/ar",
+      "error": null,
+      "lcpMs": 2000,
+      "lcpEl": "P.dw-rise-solid mt-5 max-w-xl text-[16.5px",
+      "cls": 0,
+      "wallMs": 7290
+    },
+    {
+      "route": "/ar/robotics/rb-ik",
+      "error": null,
+      "lcpMs": 1664,
+      "lcpEl": "P.leading-[1.95] text-[var(--ink-2)]",
+      "cls": 0.0003,
+      "wallMs": 6778
+    },
+    {
+      "route": "/ar/python/py-loops",
+      "error": null,
+      "lcpMs": 1652,
+      "lcpEl": "P.leading-[1.95] text-[var(--ink-2)]",
+      "cls": 0.0003,
+      "wallMs": 6809
+    },
+    {
+      "route": "/ar/networking/nat",
+      "error": null,
+      "lcpMs": 1676,
+      "lcpEl": "P.leading-[1.95] text-[var(--ink-2)]",
+      "cls": 0.0003,
+      "wallMs": 6745
+    },
+    {
+      "route": "/ar/robotics/rb-ik",
+      "maxLongTaskMs": 97,
+      "samples": 1
+    },
+    {
+      "route": "/ar/python/py-loops",
+      "maxLongTaskMs": 170,
+      "samples": 1,
+      "noisyFirstAttempt": true
+    },
+    {
+      "route": "/ar/networking/nat",
+      "skipped": "no next-step control on the phone view (phoneHidden scene, D18)"
+    }
+  ]
+}

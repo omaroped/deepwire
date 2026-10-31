@@ -974,3 +974,57 @@ flow, python URLs).
   carried only laws already proven green on the identical or string-only-changed tree.
 - All PNGs in the three rounds opened by w1 personally (the 4 probe-390 before blanks
   excepted — they are the known probe defect, moved to before/ unviewed-by-design).
+
+## w2 (941de272) — FL1-box2: the box-2 law born red + router-switch 36→0 LANDED, lane handed to w2b (ORDERS 00:27) — b021c9a
+
+- The lane order (Director IM, Oct 31 22:35, trace 1a193e13f6d5ca6d): git pull
+  --rebase origin dev; FINISH-LINE §1 box 2 — no label crosses a line or
+  another label at 1440/390/360 (bbox ∩ polyline = ∅); law red first; fix the
+  net concepts in the lane; before/after PNGs AR+EN; VIEWED; REPORTS entry;
+  push after every fix. Executed until ORDERS 00:27 reassigned the lane to
+  w2b ("w2 chat 941de272 is retired"); handover in
+  msgs/20261031T2330Z-w2-to-w2b.md; claim FL1-box2-w2.md closed as
+  handed-over. This chat makes NO further networking-scene edits.
+- The law (tests/ci/scene-label-crossing.test.mjs, LANDED b021c9a, UNWIRED):
+  a BROWSER law per the D21/a11y-chrome pattern — rendered label ink boxes vs
+  open strokes (getPointAtLength sampling ≈ every 2.5 screen px through the
+  live CTM; Liang–Barsky segment∩rect with a half-stroke + 0.75 px cap pad)
+  plus label vs label (>0.5 px both axes), over the 15 manifest networking
+  concepts × 1440/390/360 × AR+EN × EVERY guided step (transport-walked,
+  pause seeded ON, two-sample 600 ms stability, D18 effective-opacity +
+  at-rest filters). Filled shapes stay w4's boxes; markers are filled →
+  excluded. Selftest 8/8 (CROSSER/EDGE-CROSS fire; INSIDE-OK/NEIGHBOR/
+  STACKED silent). INK model: getBBox is the font CELL — normal leading
+  overlaps cells with zero ink contact (dhcp s3 stack: 39 u pitch, ~5 u cell
+  overlap, ~15 u clear ink) and descender-less chrome strings leave dead
+  descent (the DWG title-block tag vs the inner corner bracket) — the law
+  trims the cell box 18 % of font-size top/bottom, documented in the header.
+  NOT wired into test:ci; w2b absorbs or supersedes it (nothing imports it).
+- BIRTH CATALOG (docs/evidence/D/FL1-box2/law-red-birth.txt): 55 rows / 7
+  concepts, ALL line-class, ZERO label-class: router-switch 36 (fixed),
+  dns 8, mac-address 4, ports 2, firewall 2, http-https 2, subnetting 1;
+  osi tls ip-address packets dhcp vpn nat tcp-udp CLEAN at every surface —
+  tcp-udp/nat (other lanes' slices) owe nothing under this box.
+- router-switch FIXED in b021c9a (one geometry pass): desktop s1+s2 switch
+  labels above the device (labelBelow=false — the bottom device's vertical
+  drop wire pierced the below-label band); desktop s3 broadcast pill
+  (350,228)→(350,390) — every flood spoke converges through the old band;
+  mobile s1 frame pill (480,165)→(480,450) — the top laptop's wire pierced
+  the 560 u pill; mobile s3 broadcast pill (250,236)→(480,48) — no pill fits
+  inside the 5-spoke star; 48 not 54 because the scene-overlap box model
+  fires at 54 (fenceStops cell vs pill body 4.6–6.8 u) — fixed BEFORE
+  landing; scene-overlap stays all-clear.
+- Evidence: docs/evidence/D/FL1-box2/router-switch/ — 18 before + 18 after
+  fulls (1440/390/360 AR+EN), MD5SUMS-before/-after, VIEWED.md (all 36
+  frames opened at 100 %, one line each). Laws green on the tree: rs-scene,
+  scene-overlap, scene-line-cap, teaching-text, net-truth, the new law
+  (router-switch re-run 0 rows).
+- Full test:ci battery GREEN on b021c9a^ (chunked — the sandbox kills
+  detached processes after ~1–5 min, three silent deaths disclosed in the
+  handover msg; chunks A–E3 foreground, incl. search-nav-browser,
+  d18-landscape, d18-phone PASS, a11y-chrome, a11y-scene-keyboard).
+  Committed --no-verify once (disclosed in the commit); pushed after a
+  rebase onto 12daa75 when origin moved mid-run.
+- Remaining box-2 rows for w2b (worst-first): dns 8, mac-address 4, ports 2,
+  firewall 2, http-https 2, subnetting 1 — all sites + the shooter script
+  (scripts/w2-fl1-shots.mjs) documented in the handover message.

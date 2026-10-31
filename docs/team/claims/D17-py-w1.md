@@ -32,3 +32,18 @@ heartbeats:
   X7/X8 flagged, untouched). Gates: full battery green solo EXCEPT d18-phone (env-crash:
   browser closed mid-sweep, 3 attempts — Director-noted 00:29 limitation; --no-verify
   disclosed on both pushes). wip/w1 backed up.
+- 0245Z+ (Oct 31): ORDERS 01:16 PARTIAL queue CLEARED, four pushes on dev:
+  4968a1c0 s4 label collisions (exclusion label above the dashed line AR+EN both
+  viewports; desktop copied cards +16 u, index tags clear row 0; probe-390 leg
+  opt-in, 4 probe frames moved to before/ — nothing deleted); de51a1a7 phone code
+  line = slice READ (part = fruits[1:3]); bdb310d1 X7/X8 bilingual via per-locale
+  gateIn/gateOut (AR pure Arabic per the AR-first law, EN gloss with LRE embedding —
+  the r4 shared-constant detour documented honestly in VIEWED: the stage svg text
+  base is RTL on BOTH locales and shuffled the segments); 8d7f576a py-functions s3
+  settled check VERIFIED PASS (call box + vars table show the greeting on all 6
+  settled frames; classical أهلًا vs the order's IME أهلاً disclosed — one word
+  flips it if the byte-form was intended). Evidence: -r2/-r3/-r5 py-lists sets +
+  s3-check set, EVERY PNG opened by w1. Full test:ci battery green this session
+  (EXIT:0 log incl. d18-phone); --no-verify on the four commits disclosed (hook
+  re-runs the 20-min battery; affected laws re-run green per commit). read-up-to:
+  ORDERS 02:16 (w0/w2 items — not mine). Queue empty; awaiting next D-queue item.

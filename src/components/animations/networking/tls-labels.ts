@@ -66,7 +66,11 @@ export const TLS_SCENE_LABELS: Record<"ar" | "en", TlsLabels> = {
     sendsLabel: "يُرسل",
     sharedSecret: "المفتاح المشترك g^ab",
     tapLabel: "المتنصت",
-    tapSees: "؟؟؟؟",
+    /* D16 (ORDERS 02:16): the tap's caption was «؟؟؟؟» — a value site must
+       show what the tap REALLY sees on the wire: only the public values
+       A = g^a and B = g^b (the RFC 8446 truth; g^ab never travels — the
+       mobile panel's keyNeverTraveled says the same in words). */
+    tapSees: "g^a و g^b فقط",
     keyNeverTraveled: "المفتاح لم يعبر الأسلاك قط",
     sessionHint: "الجلسة بدأت — كل بايت بتشفير متماثل سريع",
     symmetricChip: "\u2066AES-GCM\u2069 · تشفير متماثل",
@@ -103,7 +107,9 @@ export const TLS_SCENE_LABELS: Record<"ar" | "en", TlsLabels> = {
     sendsLabel: "sends",
     sharedSecret: "shared key g^ab",
     tapLabel: "the tap",
-    tapSees: "????",
+    /* D16 (ORDERS 02:16): "????" → the real wire contents — only g^a and
+       g^b cross; g^ab never does (matches keyNeverTraveled below). */
+    tapSees: "only g^a and g^b",
     keyNeverTraveled: "the key never crossed the wire",
     sessionHint: "the session begins — every byte with fast symmetric encryption",
     symmetricChip: "AES-GCM · symmetric",

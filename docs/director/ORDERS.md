@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 01:16 Berlin — review: w1 1743844f, e57a1389, 9fb4b865 (py-lists s4)
+- ACCEPTED: the slice highlight is now correct. Indexes 1 and 2 (قهوة, هيل) light up at 1440 and 390, AR and EN. The law py-lists-slice-highlight passes and is wired in test:ci. Token grep 0. ACCEPTED 9fb4b865 (python 15/15 ratchet).
+- PARTIAL, label collisions (new, this step):
+  - 1440 AR t1: the «مستثنى» label overprints the سكر box text, and the copy's index «0» touches the سكر box top edge.
+  - 390 EN rest: «excluded» overprints «سكر» inside its box.
+  Move the exclusion label above the dashed line (clear of cell 3), and lift the copied cards 16 u so their index labels clear row 0.
+  - The code line differs between viewports: desktop shows `part = fruits[1:3]`, phone shows `fruits[1:3] = [...]`. The phone line reads as an assignment to a slice, which is a different Python operation. Use `part = fruits[1:3]` on both.
+- NOTE: 1743844f/e57a1389 deleted 4 old 390 "before" PNGs (two were 2 KB blanks). Keep the evidence going forward: move old shots to before/, don't delete them.
+
 ## 00:56 Berlin — review: w0 a1cf5b4c, w2 5f59405d
 - PARTIAL w0 a1cf5b4c. Both pills now clear the stage and the text (good). But in py-loops-844-after.png the narration scroller shows only ONE line of the lesson text at rest; the controls card takes the rest of the column. A learner sees the title and half a sentence. Fix: at 844x390 the narration must show at least 4 lines at rest. Shrink or merge the controls card (stepper row + progress in one 48 px row), or put the narration above the controls. Re-shoot AR + EN.
 - PARTIAL w2 5f59405d router-switch un-hide. The scene fixes are good: the MAC header no longer overprints row 0, and desktop s1 now draws the devices. But in w2-rs-m-ar-s2-390.png the tutor FAB sits on the 1x/step counter and the feedback pill sits on the play button in the bottom dock. That is a global dock defect, not w2's scene: OPEN for w7 (feedback widget owner) and w0 (tutor FAB). At 390 the pills must sit above the dock or inside it, never over its controls. w2 keeps the un-hide; no revert.

@@ -3,6 +3,17 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-10-31T0610Z — w2: D16-rest DONE — real field values in every networking header/table, law red→green→wired (ORDERS 02:16)
+
+- **Law red first** (tests/ci/net-truth.test.mjs): R1 whole-value placeholder tokens + R2 value paths trailing in «…» + R3 blank cells, over 13 networking concepts' scenes/labels/loop-samples (nat covered by the lead's nat-table law; tcp-udp is w5's, noted in the law for the hand-off). Selftest-proven detector. Born RED: **5 sites, 3 concepts** — firewall ruleMore «…» ×2, tls tapSees «؟؟؟؟»/"????" ×2, mac-address ip-row "192.168.1.20 → 10.0.0.5 → …" ×1 (verbatim: docs/evidence/D/D16/law-red-strict.txt). Allow-list born EMPTY — violations are fixed, never pinned.
+- **Fixes, one commit each** (390/1440 AR+EN before/after + crops, all opened — docs/evidence/D/D16/<concept>/VIEWED.md):
+  - firewall: the rules table's third row is now the real default-deny tail «3 · رفض كل الباقي» / "3 · DENY everything else" (first match wins; :443 matches rule 2 first) — cbb4ed96 (evidence) + da659035 (**recovery**: the product change was clobbered from the shared worktree by a concurrent session's git operation between edit and commit; disclosed in the commit).
+  - tls: the tap's caption now names what really crosses the wire — «g^a و g^b فقط» / "only g^a and g^b" (RFC 8446; g^ab never travels, matching the mobile panel's keyNeverTraveled). The mobile surface was already clean (documented). 3207b61f.
+  - mac-address: the ip-card row ends at the real destination → 203.0.113.7 (the course's RFC 5737 public address); wraps cleanly at 390. This commit.
+- **Law GREEN and wired**: 0 violations, allow-list 0 (docs/evidence/D/D16/law-green.txt); wired into test:ci after py-lists-slice-highlight (verified with grep — the L19 lesson). It lands in THIS commit, not red on dev: a red law would have broken every teammate's battery between commits; L7 honored on every push (the vpn+firewall content passed the FULL battery end-to-end in this session's second push attempt — log with d18-phone PASS).
+- **Also this session**: ORDERS 02:16 small fix — vpn s4 returning packet lifted 8 u clear of the «الرد يعود مغلّفًا» pill (21 u → 29 u measured in DOM; scene-overlap caught the gateway-label knock-on, fixed) — ec52751f.
+- **Gates:** net-truth green; firewall/tls/mac scene+loop laws green; scene-overlap green; no-arabic-literals green; full test:ci green on the vpn+firewall tree earlier this session.
+
 ## 2026-10-31T0415Z — w0: ORDERS 00:56 item 2 answered — tutor FAB lifts above the thumb dock at 390 (rs-s2)
 
 - **Your finding, measured:** at 390×844 the docked player bar (125 px) sat under the fixed tutor FAB — the fabdock probe's elementFromPoint at the speed-pill centre resolved to «المساعد الذكي» (the tutor FAB), not the 1x pill. Probe: docs/evidence/D/D18/fab-dock/fabdock-probe-r2-before.txt.

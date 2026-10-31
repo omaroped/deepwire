@@ -1,4 +1,8 @@
+783ea3febe1f2a7a49ef88ed39ed88c1  d16-firewall-ar-s2-after-390.png
 43fc87b53b781c263011ec1e87ce0063  d16-firewall-ar-s2-before-390.png
+3f7486f756916247ac29ecd8625ebf0f  d16-firewall-ar-s2-zoom-rules-table-after.png
 9461e5984037e973adf3a1adec73c2d5  d16-firewall-ar-s2-zoom-rules-table-before.png
+4d87a4eac429365e0e18a5181d0bdb6f  d16-firewall-en-s2-after-390.png
 bf5f9f3a67d9264a422283986650f848  d16-firewall-en-s2-before-390.png
+653802a957efdf02ec03ca54774e43bb  d16-firewall-en-s2-zoom-rules-table-after.png
 0b4205d046c07c1506390c051120ebaa  d16-firewall-en-s2-zoom-rules-table-before.png

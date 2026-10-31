@@ -1,4 +1,0 @@
-5b57c133e3e683485dbc77e35293774d  d16-tls-ar-s3-after-1440.png
-bce4ce221de15ae2a2797b4c223e0da6  d16-tls-ar-s3-zoom-tap-box-after.png
-58f814f5f976c656e5a07b690522e195  d16-tls-en-s3-after-1440.png
-4577dc08e85f1a1b2fb6b867ec745881  d16-tls-en-s3-zoom-tap-box-after.png

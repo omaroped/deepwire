@@ -1,4 +1,8 @@
+804c51a1c3a96b6770e4d58dc9c865d3  d16-mac-address-ar-s1-after-390.png
 2156ce85378cd622847bc9b124602668  d16-mac-address-ar-s1-before-390.png
+e559ff17e2195c22d864bee7d782133a  d16-mac-address-ar-s1-zoom-cards-rows-after.png
 8f2e0932fa2019e8569350451da00ac5  d16-mac-address-ar-s1-zoom-cards-rows-before.png
+dfb9dfe05cf83f3f32cb115cf0c3079d  d16-mac-address-en-s1-after-390.png
 f33ba7fd2091454c9f0eb1f29f32b553  d16-mac-address-en-s1-before-390.png
+5701acafa2a3a70686a29add548593b1  d16-mac-address-en-s1-zoom-cards-rows-after.png
 1cac288aa1a0dd40aa20286278b88cf2  d16-mac-address-en-s1-zoom-cards-rows-before.png

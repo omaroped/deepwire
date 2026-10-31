@@ -1,6 +1,10 @@
+5b57c133e3e683485dbc77e35293774d  d16-tls-ar-s3-after-1440.png
 1fcb285fe3f884164434296f8a4104ad  d16-tls-ar-s3-before-1440.png
 e2bd33ea13cedfd95e13c3725e962d3a  d16-tls-ar-s3-before-390.png
+bce4ce221de15ae2a2797b4c223e0da6  d16-tls-ar-s3-zoom-tap-box-after.png
 ffd62651843c140ba6df4ecad9de0d3c  d16-tls-ar-s3-zoom-tap-box-before.png
+58f814f5f976c656e5a07b690522e195  d16-tls-en-s3-after-1440.png
 0034dd534c3df011ac3b0e015f81be56  d16-tls-en-s3-before-1440.png
 6978377f07981c76e7648413f4598244  d16-tls-en-s3-before-390.png
+4577dc08e85f1a1b2fb6b867ec745881  d16-tls-en-s3-zoom-tap-box-after.png
 4b13be3d96a2ade2e526fb29974e15c5  d16-tls-en-s3-zoom-tap-box-before.png

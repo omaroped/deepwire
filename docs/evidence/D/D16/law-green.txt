@@ -1,0 +1,6 @@
+✓ selftest: every reject shape fires
+✓ selftest: every real value stays silent
+✓ every networking header/table value is a real value (no placeholder, no trailing ellipsis, no blank cell)
+✓ the D16 allow-list stays empty (violations are fixed, never pinned)
+net-truth: 13 concepts · 0 violation(s) · allow-list 0
+net-truth: ✓ headers and tables show real field values

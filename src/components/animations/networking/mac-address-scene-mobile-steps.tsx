@@ -117,7 +117,7 @@ export function MStepTwoCards({ labels: L }: { labels: MacLabels }) {
       </MStage>
       <MPanel>
         <MHint text={L.movesHint} />
-        <MRow label={L.ipCard} value="192.168.1.20 → 10.0.0.5 → …" color={BLUE} />
+        <MRow label={L.ipCard} value="192.168.1.20 → 10.0.0.5 → 203.0.113.7" color={BLUE} />
         <MRow label={L.macCard} value={MAC} color={GOLD} />
       </MPanel>
     </motion.div>

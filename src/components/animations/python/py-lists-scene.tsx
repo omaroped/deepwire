@@ -6,8 +6,9 @@
      dot flies dead-straight into [0], the [-1] dot hops backward
      cell by cell · 3 in-place growth: an append cell docks (3→4),
      a pop cell lifts out and fades (4→3), the shelf never moves ·
-   4 the slice window (stepT-driven): glides over the cells,
-     settles 1..2, right gate EXCLUDED, ghosts rise to a newborn
+   4 the slice window (stepT-driven): sits on indexes 1..2 from
+     entry (ORDERS 23:03 — the highlight IS the slice range), right
+     gate EXCLUDED, ghosts rise to a newborn
      shelf · 5 comprehension conveyor: source dots ride the n**2
      machine, results pop onto the result shelf, the code line
      sweeps its glow word by word. */
@@ -277,8 +278,11 @@ function StepGrowShrink({ labels: L }: { labels: PyListsLabels }) {
 
 /* ---------- Step 4: a slice with an excluded bound (stepT-driven) ---------- */
 
-/* pure functions of stepT — every frame a deterministic scrub */
-const sliceWindow = (u: number) => ({ x: 275 + clamp01(u / 0.45) * 96, w: 96 + clamp01((u - 0.45) / 0.25) * 96 });
+/* pure functions of stepT — every frame a deterministic scrub.
+   ORDERS 23:03: the highlight is the slice range from ENTRY — the
+   window sits on indexes 1 and 2 ([1:3], start included, stop
+   excluded) for the whole step; it never glides in from index 0. */
+const sliceWindow = (u: number) => ({ x: 371, w: 192 });
 const cellSpan = (i: number) => ({ a: 280 + i * 96, b: 366 + i * 96 });
 
 /* Python's repr quotes str items with single quotes */
@@ -299,10 +303,11 @@ function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: number 
         {L.s4Hint}
       </Lbl>
 
-      {/* the shelf — cells flash hot as the window passes over them */}
+      {/* the shelf — the kept cells stay hot under the window (the
+          slice range, no time gate: the highlight must survive rest) */}
       {items.map((it, i) => {
         const s = cellSpan(i);
-        const hot = win.x < s.b && win.x + win.w > s.a && u < 0.9;
+        const hot = win.x < s.b && win.x + win.w > s.a;
         return <Cell key={it} x={s.a} y={212} label={it} hot={hot} />;
       })}
       {items.map((_, i) => (
@@ -313,7 +318,7 @@ function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: number 
         </Pop>
       ))}
 
-      {/* the gliding selection window */}
+      {/* the selection window — static, on the slice range */}
       <rect x={win.x} y={206} width={win.w} height={70} rx={10} fill={GREEN} opacity={0.12} />
       <rect x={win.x} y={206} width={win.w} height={70} rx={10} fill="none" stroke={GREEN} strokeWidth={2.2} opacity={0.9} />
 

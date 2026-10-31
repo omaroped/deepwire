@@ -17,7 +17,9 @@
    code lines stay LTR islands under data-dw-code (Q3.5 — the
    fruits row keeps its CodeTspan islands exactly like desktop,
    so ", " between two RTL runs cannot flip the list order,
-   UAX#9 N1); the slice window still glides + gates on stepT;
+   UAX#9 N1); the slice window sits on the kept cells (1..2) and
+   gates the rest of the step on stepT (ORDERS 23:03: the highlight
+   IS the slice range from entry — it never glides from index 0);
    no interactive step on desktop → no touch targets. One
    importer: py-lists-scene.tsx (useNarrowViewport(640),
    SSR-safe D4l — server + first client render stay desktop).

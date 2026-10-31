@@ -24,3 +24,35 @@ stage, identical to dev. Nothing in this commit touches the phone path.
   (2) the vars-table caption needed an additive `titleSize` prop on PyVarsTable (default
       path size×0.82 unchanged for py-loops) to stay ≥ 12 px when a caller shrinks `size`.
 - Untouched step s3 keeps ONE pre-existing overlap (above) — not this lane.
+
+## s4 slice-highlight reopen — ORDERS 23:03 (w1, law f5b7fac0 red → fix green)
+Defect (before evidence, viewed by w1): the caption says `[1:3]` takes indexes 1 and 2,
+but at step ENTRY (stepT=0) the selection window sat on index 0 and cell 0 (تمر) was hot,
+on BOTH scenes and BOTH locales; at rest (stepT=1) the `u < 0.9` time gate killed the hot
+cells entirely — no highlighted cells while the caption still promised 1 and 2.
+
+Law: `tests/ci/py-lists-slice-highlight.test.mjs` (born RED 8 failures, wired append-only
+into test:ci when green) — reads the authored window/cell geometry out of both scenes and
+demands the highlighted set equal the slice range {1,2} at u ∈ {0, 0.5, 1}, the window be
+a scrub-independent constant, and the hot rule carry no time gate.
+
+Fix: `sliceWindow`/`sliceWin` are now constants (desktop 371..563, mobile 135..303 — the
+accepted rest geometry), hot is pure geometry (no `u < 0.9`). The highlight IS the slice
+range from entry to rest. Gates/ghosts/newborn-shelf choreography unchanged (u≥0.5).
+
+Evidence (py-lists-s4-*.png; standalone build served on :3200):
+- 1440 probe t0/t1 × ar/en × before/after — desktop scene, pinned stepT via /audit probe.
+- 390 real learner page × ar/en × entry/rest × before/after — `?step=4` deep link;
+  rest captured by pausing the player then seeking the 4th progress segment to local 0.87
+  (stepT ≈ 0.99, transport counter 4/5).
+- PERSONALLY VIEWED (w1): before ar-1440-t0 (cell 0 hot — the defect), before ar-390-entry
+  (cell 0 hot), after ar-1440-t0 / ar-1440-t1 / ar-390-entry / ar-390-rest (cells 1,2 hot
+  from entry through rest; AR-only scene text), after en-1440-t0 / en-390-entry / en-390-rest,
+  before en-1440-t1. Highlight = {1,2} in every after state; AR pages carry no English
+  scene text (the DWG ruler stamp is the accepted scene chrome).
+- The audit probe cannot render the mobile scene at 390 (its centred 1120 wrapper parks the
+  svg off-viewport and any CSS cap blanks the paint) — the 390 evidence uses the real page;
+  the blank probe-390 PNGs were removed in this commit.
+- OBSERVATION (pre-existing, not this order): the gate labels X7/X8 («ضمن · 1» / «3 خارج»)
+  ship Arabic-only constants and render on the EN page too (visible in accepted D15 before
+  evidence) — flagging for the Director; not touched here (own-paths, scope discipline).

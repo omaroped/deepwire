@@ -94,10 +94,13 @@ export function Bead({ x, y, n, color }: { x: number; y: number; n: number; colo
   </g>);
 }
 
-/* ---------- step 4: a slice with an excluded bound (stepT-driven) ---------- */
+/* ---------- step 4: a slice with an excluded bound (stepT-driven) ----------
+   ORDERS 23:03: the highlight is the slice range from ENTRY — the
+   window sits on indexes 1 and 2 for the whole step; it never glides
+   in from index 0. */
 
 /* pure functions of stepT — every frame a deterministic scrub */
-const sliceWin = (u: number) => ({ x: 51 + clamp01(u / 0.45) * 84, w: 84 + clamp01((u - 0.45) / 0.25) * 84 });
+const sliceWin = (u: number) => ({ x: 135, w: 168 });
 
 export function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: number }) {
   const u = clamp01(stepT);
@@ -134,13 +137,14 @@ export function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: 
         initial={{ pathLength: 0 }} animate={{ pathLength: connectors }} transition={{ duration: 0 }} />
       <motion.path d="M 260 262 C 278 246 272 234 262 224" fill="none" stroke={GREEN} strokeWidth={1.6} strokeDasharray="5 4"
         initial={{ pathLength: 0 }} animate={{ pathLength: connectors }} transition={{ duration: 0 }} />
-      {/* the shelf — cells flash hot as the window passes over them */}
+      {/* the shelf — the kept cells stay hot under the window (the
+          slice range, no time gate: the highlight must survive rest) */}
       {PY_LISTS_SCENE_T6.map((it, i) => {
         const a = 51 + i * 84;
-        const hot = win.x < a + 76 && win.x + win.w > a && u < 0.9;
+        const hot = win.x < a + 76 && win.x + win.w > a;
         return <ShelfCell key={it} x={a} y={264} w={76} h={48} label={it} hot={hot} />;
       })}
-      {/* the gliding selection window */}
+      {/* the selection window — static, on the slice range */}
       <rect x={win.x} y={258} width={win.w} height={60} rx={10} fill={GREEN} opacity={0.12} />
       <rect x={win.x} y={258} width={win.w} height={60} rx={10} fill="none" stroke={GREEN} strokeWidth={2.2} opacity={0.9} />
       {/* index badges — the kept ones go green */}

@@ -1,0 +1,67 @@
+{
+ "suffix": "after",
+ "base": "http://127.0.0.1:40013",
+ "land": [],
+ "fabdock": {
+  "concept": "/ar/networking/router-switch",
+  "vw": 390,
+  "vh": 844,
+  "dock": {
+   "t": 719,
+   "l": 0,
+   "r": 390,
+   "b": 844,
+   "w": 390,
+   "h": 125
+  },
+  "speedPill": {
+   "t": 788,
+   "l": 12,
+   "r": 66,
+   "b": 832,
+   "w": 54,
+   "h": 44
+  },
+  "speedLabel": "سرعة التشغيل: 1x",
+  "speedHit": "speed-pill",
+  "counter": {
+   "t": 802,
+   "l": 74,
+   "r": 95,
+   "b": 818,
+   "w": 21,
+   "h": 16
+  },
+  "counterHit": "SPAN",
+  "playBtn": {
+   "t": 788,
+   "l": 284,
+   "r": 328,
+   "b": 832,
+   "w": 44,
+   "h": 44
+  },
+  "playHit": "BUTTON/مشاركة ملاحظة",
+  "tutorFab": {
+   "t": 652,
+   "l": 20,
+   "r": 72,
+   "b": 704,
+   "w": 52,
+   "h": 52
+  },
+  "feedbackFab": {
+   "t": 776,
+   "l": 288,
+   "r": 370,
+   "b": 824,
+   "w": 82,
+   "h": 48
+  },
+  "tutorFab_overlapsDock": false,
+  "tutorFab_overlapsSpeed": false,
+  "tutorFab_overlapsCounter": false,
+  "feedbackFab_overlapsDock": true,
+  "feedbackFab_overlapsPlay": true
+ }
+}

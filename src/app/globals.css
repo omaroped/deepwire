@@ -1141,3 +1141,27 @@ html[data-focus] svg.dw-stage-svg {
   }
   [data-tutor-fab] > span { display: none; }
 }
+
+/* ============================================================
+   D18 (w0) — ORDERS 00:56 item 2: at 390 the tutor FAB sat on the
+   thumb dock's 1x / step counter (w2's router-switch s2 shot;
+   fabdock probe: the elementFromPoint at the speed-pill centre
+   resolved to the tutor FAB). Below md the player bar docks fixed
+   to the bottom edge (125 px tall + safe-area) — the fixed FAB
+   (bottom-5, z-40) floats OVER it. Fix: lift the FAB above the
+   dock (dock height 125 + 15 px clearance = 8.75rem, plus the
+   dock's own safe-area growth). Scoped so it engages ONLY where
+   the dock actually renders: guided mode (a .dw-land-player in
+   the DOM) AND a phone-visible concept (the side column without
+   max-md:hidden — phoneHidden concepts hide the player with the
+   column, so the FAB must stay put there). Landscape
+   (max-height ≤ 500px) keeps its own FAB band — the min-height
+   guard excludes it; loop mode has no dock and is excluded by
+   the player guard. The feedback pill over the play button is
+   w7's half (feedback widget owner) — untouched here.
+   ============================================================ */
+@media (max-width: 767.98px) and (min-height: 501px) {
+  body:has(.dw-land-player):has(.dw-land-side-col:not(.max-md\:hidden)) [data-tutor-fab] {
+    bottom: calc(8.75rem + env(safe-area-inset-bottom, 0px));
+  }
+}

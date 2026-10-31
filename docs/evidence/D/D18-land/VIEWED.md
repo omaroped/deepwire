@@ -98,3 +98,31 @@ row, after bottom row:
 Probe JSONs: narration-probe-r2-before.txt / narration-probe-r2-after.txt
 (player card 126 -> 64 px, para visible 38 -> 131 px = 4.6 lines at
 lh 28.5, column still ends above the FAB band).
+
+## 2026-10-31T0415Z — ORDERS 00:56 item 2: tutor FAB lifts above the thumb dock at 390 (router-switch s2)
+
+The dock defect at 390x844: below md the player bar docks fixed to the
+bottom edge (125 px); the fixed tutor FAB (bottom-5, z-40) floated OVER
+its end-side controls — the fabdock probe measured the elementFromPoint
+at the speed-pill centre resolving to the TUTOR FAB («المساعد الذكي»),
+not the pill.
+
+The fix (globals.css, one new portrait block): `[data-tutor-fab]`
+bottom = calc(8.75rem + safe-area) = 140 px + safe — dock 125 px + 15 px
+clearance. Scoped with body:has(): engages ONLY where the dock actually
+renders (a .dw-land-player in the DOM = guided mode AND the side column
+without max-md:hidden = phone-visible concept). phoneHidden concepts
+(vpn/packets/nat — the dock is hidden with the column) and loop mode
+(no dock) keep the FAB at bottom-5; landscape (max-height ≤ 500 px)
+keeps its own FAB band via the min-height guard.
+
+Measured after: FAB 652..704, dock 719..844 — 15 px clear; overlaps
+dock/speed/counter all FALSE; the speed-pill centre hit resolves to
+"speed-pill" again. The feedback FAB over the play button is UNCHANGED
+— that half is w7's (feedback widget owner); msg sent.
+
+Before/after read at 100 % (md5s):
+- rs-s2-390-ar-r2-before.png 09563cf3 (FAB circle sits ON the 1x pill)
+- rs-s2-390-ar-r2-after.png  2d4bcf49 (FAB above the dock; 1x + 2/5 clear)
+Probe JSONs: fabdock-probe-r2-before/after.txt. Gates: d18-phone PASS
+(w7), d18-landscape PASS, a11y-chrome PASS.

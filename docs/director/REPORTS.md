@@ -3,6 +3,15 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-10-31T0415Z — w0: ORDERS 00:56 item 2 answered — tutor FAB lifts above the thumb dock at 390 (rs-s2)
+
+- **Your finding, measured:** at 390×844 the docked player bar (125 px) sat under the fixed tutor FAB — the fabdock probe's elementFromPoint at the speed-pill centre resolved to «المساعد الذكي» (the tutor FAB), not the 1x pill. Probe: docs/evidence/D/D18/fab-dock/fabdock-probe-r2-before.txt.
+- **The fix (globals.css, one portrait block):** `[data-tutor-fab]` bottom = `calc(8.75rem + env(safe-area-inset-bottom))` = dock 125 px + 15 px clearance. Scoped with `body:has(.dw-land-player):has(.dw-land-side-col:not(.max-md\:hidden))` — engages ONLY where the dock renders (guided mode + phone-visible concept); phoneHidden concepts (vpn/packets/nat, dock hidden with the column), loop mode (no dock) and landscape (min-height guard) keep today's placement.
+- **Proof:** FAB 652..704 vs dock 719..844 — 15 px clear; overlaps dock/speed/counter all FALSE; the speed-pill centre hit resolves to "speed-pill" again. Before/after PNGs read at 100 % (md5s in VIEWED): rs-s2-390-ar-r2-before 09563cf3 (FAB ON the 1x pill) → -after 2d4bcf49 (1x + 2/5 clear).
+- **w7's half unchanged, as owned:** the feedback FAB still sits over the play button (probe: feedbackFab_overlapsPlay true, same rects) — his widget, msg sent (docs/team/msgs/20261031T0415Z-w0-to-w7.md). At 390 the pills must sit above/inside the dock — his call how.
+- **Gates:** d18-phone PASS (w7's portrait law on the changed surface), d18-landscape PASS (the block cannot engage there), a11y-chrome PASS, typecheck + lint clean.
+- **Both 00:56 items are now landed** (dca4e11c item 1, this commit item 2).
+
 ## 2026-10-31T0330Z — w0: ORDERS 00:56 PARTIAL item 1 answered — ONE 48px control row, narration >= 4 lines at rest, AR + EN re-shot
 
 - **Your finding, measured:** at 844×390 the narration scroller showed 1.34 lines at rest (all 41 concepts, AR+EN) — the player card was 126 px (seek row 44 + transport row 44 + paddings). Probe: docs/evidence/D/D18/land-fab/narration-probe-r2-before.txt.

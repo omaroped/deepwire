@@ -1,0 +1,392 @@
+{
+ "suffix": "before",
+ "base": "http://127.0.0.1:35843",
+ "land": [
+  {
+   "concept": "/ar/python/py-variables",
+   "sideCol": {
+    "rect": {
+     "t": 68,
+     "l": 24,
+     "r": 324,
+     "b": 318,
+     "w": 300,
+     "h": 250
+    },
+    "scrollClientH": 250,
+    "scrollH": 724,
+    "scrollsAtRest": true
+   },
+   "playerCard": {
+    "t": 84,
+    "l": 13,
+    "r": 324,
+    "b": 210,
+    "w": 311,
+    "h": 126
+   },
+   "narration": {
+    "paraRect": {
+     "t": 279.8,
+     "l": 30,
+     "r": 307,
+     "b": 678.8,
+     "w": 277,
+     "h": 399
+    },
+    "visibleH": 38.2,
+    "lineHeight": 28.5,
+    "fontSize": "15px",
+    "linesVisible": 1.34
+   },
+   "tutorFab": {
+    "t": 334,
+    "l": 20,
+    "r": 64,
+    "b": 378,
+    "w": 44,
+    "h": 44
+   },
+   "feedbackFab": {
+    "t": 334,
+    "l": 72,
+    "r": 116,
+    "b": 378,
+    "w": 44,
+    "h": 44
+   }
+  },
+  {
+   "concept": "/en/python/py-variables",
+   "sideCol": {
+    "rect": {
+     "t": 68,
+     "l": 520,
+     "r": 820,
+     "b": 318,
+     "w": 300,
+     "h": 250
+    },
+    "scrollClientH": 250,
+    "scrollH": 923,
+    "scrollsAtRest": true
+   },
+   "playerCard": {
+    "t": 84,
+    "l": 520,
+    "r": 831,
+    "b": 210,
+    "w": 311,
+    "h": 126
+   },
+   "narration": {
+    "paraRect": {
+     "t": 279,
+     "l": 537,
+     "r": 814,
+     "b": 877.5,
+     "w": 277,
+     "h": 598.5
+    },
+    "visibleH": 39,
+    "lineHeight": 28.5,
+    "fontSize": "15px",
+    "linesVisible": 1.37
+   },
+   "tutorFab": {
+    "t": 334,
+    "l": 780,
+    "r": 824,
+    "b": 378,
+    "w": 44,
+    "h": 44
+   },
+   "feedbackFab": {
+    "t": 334,
+    "l": 728,
+    "r": 772,
+    "b": 378,
+    "w": 44,
+    "h": 44
+   }
+  },
+  {
+   "concept": "/ar/python/py-loops",
+   "sideCol": {
+    "rect": {
+     "t": 68,
+     "l": 24,
+     "r": 324,
+     "b": 318,
+     "w": 300,
+     "h": 250
+    },
+    "scrollClientH": 250,
+    "scrollH": 752,
+    "scrollsAtRest": true
+   },
+   "playerCard": {
+    "t": 84,
+    "l": 13,
+    "r": 324,
+    "b": 210,
+    "w": 311,
+    "h": 126
+   },
+   "narration": {
+    "paraRect": {
+     "t": 279.8,
+     "l": 30,
+     "r": 307,
+     "b": 707.3,
+     "w": 277,
+     "h": 427.5
+    },
+    "visibleH": 38.2,
+    "lineHeight": 28.5,
+    "fontSize": "15px",
+    "linesVisible": 1.34
+   },
+   "tutorFab": {
+    "t": 334,
+    "l": 20,
+    "r": 64,
+    "b": 378,
+    "w": 44,
+    "h": 44
+   },
+   "feedbackFab": {
+    "t": 334,
+    "l": 72,
+    "r": 116,
+    "b": 378,
+    "w": 44,
+    "h": 44
+   }
+  },
+  {
+   "concept": "/en/python/py-loops",
+   "sideCol": {
+    "rect": {
+     "t": 68,
+     "l": 520,
+     "r": 820,
+     "b": 318,
+     "w": 300,
+     "h": 250
+    },
+    "scrollClientH": 250,
+    "scrollH": 894,
+    "scrollsAtRest": true
+   },
+   "playerCard": {
+    "t": 84,
+    "l": 520,
+    "r": 831,
+    "b": 210,
+    "w": 311,
+    "h": 126
+   },
+   "narration": {
+    "paraRect": {
+     "t": 279,
+     "l": 537,
+     "r": 814,
+     "b": 849,
+     "w": 277,
+     "h": 570
+    },
+    "visibleH": 39,
+    "lineHeight": 28.5,
+    "fontSize": "15px",
+    "linesVisible": 1.37
+   },
+   "tutorFab": {
+    "t": 334,
+    "l": 780,
+    "r": 824,
+    "b": 378,
+    "w": 44,
+    "h": 44
+   },
+   "feedbackFab": {
+    "t": 334,
+    "l": 728,
+    "r": 772,
+    "b": 378,
+    "w": 44,
+    "h": 44
+   }
+  },
+  {
+   "concept": "/ar/python/py-functions",
+   "sideCol": {
+    "rect": {
+     "t": 68,
+     "l": 24,
+     "r": 324,
+     "b": 318,
+     "w": 300,
+     "h": 250
+    },
+    "scrollClientH": 250,
+    "scrollH": 638,
+    "scrollsAtRest": true
+   },
+   "playerCard": {
+    "t": 84,
+    "l": 13,
+    "r": 324,
+    "b": 210,
+    "w": 311,
+    "h": 126
+   },
+   "narration": {
+    "paraRect": {
+     "t": 279.8,
+     "l": 30,
+     "r": 307,
+     "b": 593.3,
+     "w": 277,
+     "h": 313.5
+    },
+    "visibleH": 38.2,
+    "lineHeight": 28.5,
+    "fontSize": "15px",
+    "linesVisible": 1.34
+   },
+   "tutorFab": {
+    "t": 334,
+    "l": 20,
+    "r": 64,
+    "b": 378,
+    "w": 44,
+    "h": 44
+   },
+   "feedbackFab": {
+    "t": 334,
+    "l": 72,
+    "r": 116,
+    "b": 378,
+    "w": 44,
+    "h": 44
+   }
+  },
+  {
+   "concept": "/en/python/py-functions",
+   "sideCol": {
+    "rect": {
+     "t": 68,
+     "l": 520,
+     "r": 820,
+     "b": 318,
+     "w": 300,
+     "h": 250
+    },
+    "scrollClientH": 250,
+    "scrollH": 780,
+    "scrollsAtRest": true
+   },
+   "playerCard": {
+    "t": 84,
+    "l": 520,
+    "r": 831,
+    "b": 210,
+    "w": 311,
+    "h": 126
+   },
+   "narration": {
+    "paraRect": {
+     "t": 279,
+     "l": 537,
+     "r": 814,
+     "b": 735,
+     "w": 277,
+     "h": 456
+    },
+    "visibleH": 39,
+    "lineHeight": 28.5,
+    "fontSize": "15px",
+    "linesVisible": 1.37
+   },
+   "tutorFab": {
+    "t": 334,
+    "l": 780,
+    "r": 824,
+    "b": 378,
+    "w": 44,
+    "h": 44
+   },
+   "feedbackFab": {
+    "t": 334,
+    "l": 728,
+    "r": 772,
+    "b": 378,
+    "w": 44,
+    "h": 44
+   }
+  }
+ ],
+ "fabdock": {
+  "concept": "/ar/networking/router-switch",
+  "vw": 390,
+  "vh": 844,
+  "dock": {
+   "t": 719,
+   "l": 0,
+   "r": 390,
+   "b": 844,
+   "w": 390,
+   "h": 125
+  },
+  "speedPill": {
+   "t": 788,
+   "l": 12,
+   "r": 66,
+   "b": 832,
+   "w": 54,
+   "h": 44
+  },
+  "speedLabel": "سرعة التشغيل: 1x",
+  "speedHit": "BUTTON/المساعد الذكي",
+  "counter": {
+   "t": 802,
+   "l": 74,
+   "r": 95,
+   "b": 818,
+   "w": 21,
+   "h": 16
+  },
+  "counterHit": "SPAN",
+  "playBtn": {
+   "t": 788,
+   "l": 284,
+   "r": 328,
+   "b": 832,
+   "w": 44,
+   "h": 44
+  },
+  "playHit": "BUTTON/مشاركة ملاحظة",
+  "tutorFab": {
+   "t": 772.1,
+   "l": 20.1,
+   "r": 71.9,
+   "b": 823.9,
+   "w": 51.81,
+   "h": 51.81
+  },
+  "feedbackFab": {
+   "t": 776,
+   "l": 288,
+   "r": 370,
+   "b": 824,
+   "w": 82,
+   "h": 48
+  },
+  "tutorFab_overlapsDock": true,
+  "tutorFab_overlapsSpeed": true,
+  "tutorFab_overlapsCounter": false,
+  "feedbackFab_overlapsDock": true,
+  "feedbackFab_overlapsPlay": true
+ }
+}

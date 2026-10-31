@@ -58,7 +58,7 @@ const BASE = server.base;
 const out = { suffix: SUFFIX, base: BASE, land: [], fabdock: null };
 
 /* ---------- item A: landscape 844x390, python concepts, AR + EN ---------- */
-{
+if (!process.env.SKIP_LAND) {
   const ctx = await browser.newContext({ viewport: { width: 844, height: 390 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await ctx.addInitScript(SEED);
   const page = await ctx.newPage();
@@ -121,10 +121,12 @@ const out = { suffix: SUFFIX, base: BASE, land: [], fabdock: null };
   await page.goto(`${BASE}/ar/${course}/router-switch?step=2`, { waitUntil: "load", timeout: 30000 });
   await page.waitForSelector('[role="dialog"]', { timeout: 15000 });
   await page.evaluate(() => document.fonts.ready);
-  await page.evaluate(() => {
-    document.getAnimations().forEach((a) => { try { a.pause(); } catch {} });
-  });
-  await page.waitForTimeout(700);
+  /* NO getAnimations().pause() here: the tutor FAB mounts on hydration
+     and its 180 ms framer entrance can be frozen at opacity ~0 by a
+     pause that lands mid-flight (race) — the evidence PNG must show
+     the FAB. Wait the entrance out instead; the ambient loop may be
+     mid-flight, same as w2's original defect shot. */
+  await page.waitForTimeout(1400);
   const g = await page.evaluate((helpers) => {
     new Function(helpers)();
     const rect = window.__rect, overlap = window.__overlap;

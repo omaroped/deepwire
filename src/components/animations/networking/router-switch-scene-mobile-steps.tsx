@@ -58,10 +58,13 @@ export function MStepLan({ labels: L }: { labels: RouterSwitchLabels }) {
         <Lbl x={480} y={382} size={38} weight={700} fill={ACC} anchor="middle">
           {L.switchLabel}
         </Lbl>
-        {/* the frame: laptop → switch → phone — the chip rides full-width
-            under the top device (the AR string is 29 chars) */}
+        {/* the frame: laptop → switch → phone — the chip rides the clear
+            band UNDER the switch label (FL1-box2: at y=165 the top laptop's
+            wire M 300 80 L 480 300 pierced the 560u pill — the band 423..477
+            has no wires: the bottom devs' spokes end at y=300, switch-label
+            ink ends ≈ 396, portLit ink starts ≈ 505) */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.35 }}>
-          <Chip x={480} y={165} label={L.frameTo} color={CYAN} fontSize={38} h={54} w={560} />
+          <Chip x={480} y={450} label={L.frameTo} color={CYAN} fontSize={38} h={54} w={560} />
         </motion.g>
         <Wire d="M 165 215 C 280 250 380 275 448 293" color={CYAN} width={2.6} flow flowSpeed={2.6} glowClass="dw-glow-networking" />
         <Wire d="M 512 293 C 580 275 700 250 795 215" color={GREEN} width={2.6} flow flowSpeed={2.6} glowClass="dw-glow-green" />
@@ -173,11 +176,15 @@ export function MStepFlood({ labels: L }: { labels: RouterSwitchLabels }) {
         {/* explicit w from the calibration tables (EN «a broadcast message»
             360.6 u + 22 = 382.6 ⇒ w=386 — the authored w=330 left the EN
             label 53.4 u past both pill ends, the gate's worst listed
-            debt); y 195→236 seats the pill in the clear band between the
-            star top and the switch (the wider pill would have clipped the
-            laptop at 80,160; 248 touched the switch glyph in the shot) — the measure hook does not fire in the
+            debt). FL1-box2: y 236 → 48 — the star's three spokes ALL
+            converge on the switch through the 209..263 band, so no pill
+            fits inside the star; the top clear band right of the (250,90)
+            glyph (ink ends x≈276, pill starts 287) clears the fenceStops
+            label below (cell top ≈ 81 vs pill bottom 75 — the scene-overlap
+            gate's box model), the fence line (y from 130) and the stage
+            frame (y=1.5) — the measure hook does not fire in the
             guided step view (the nat s1 defect class) */}
-        <Chip x={250} y={236} label={L.broadcastMsg} color={DANGER} fontSize={38} h={54} w={386} />
+        <Chip x={480} y={48} label={L.broadcastMsg} color={DANGER} fontSize={38} h={54} w={386} />
         {/* flood: arrows out of EVERY port at once */}
         {devs.map((d, i) => (
           <motion.g key={`f-${i}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.4 }}>

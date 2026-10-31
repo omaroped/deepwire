@@ -1,0 +1,124 @@
+FL1-box2 — LAW RED BIRTH (FINISH-LINE §1 box 2, ORDERS Oct 31 22:35, trace 1a193e13f6d5ca6d)
+Law: tests/ci/scene-label-crossing.test.mjs @ dev 76412b6 (born this lane, selftest 8/8)
+Run: chunked foreground census against the standalone build of 76412b6 (AUDIT_BASE_URL attach)
+     dns + 5-concept chunks + firewall/vpn/nat/tcp-udp chunk — full coverage: 15 networking concepts × 1440/390/360 × AR+EN × every step, pause seeded ON, two-sample stability.
+Result: 55 crossing rows / 7 concepts, all check=line; ZERO label-vs-label rows; osi tls ip-address packets dhcp vpn nat tcp-udp clean at every surface.
+
+===== /tmp/dw-fl1-birth-c0-dns.log =====
+✓ the standalone production server is up
+✓ selftest: the CROSSER text crossing the 400u path fires (line)
+✓ selftest: the EDGE-CROSS text poking the polygon's edge fires (line)
+✓ selftest: INSIDE-OK inside the open rect stays silent (boxes are w4's law)
+✓ selftest: NEIGHBOR beside the path stays silent
+✓ selftest: OVERLAP-A ∩ OVERLAP-B fires (label)
+✓ selftest: CROSSER vs NEIGHBOR stay silent (label)
+✓ selftest: the 22u-pitch STACKED pair stays silent — cell overlap, INK clear (the ink model)
+FL1-box2 census: 8 crossing rows across 1 concepts (57s)
+     8  networking/dns
+   ✗ networking/dns@1440/ar/s2 line: «استعلام تِكراري» × <path> M 500 300 C 600 280 680 240 740 200 — 811,-4 87×17px stroke 2.0
+   ✗ networking/dns@1440/ar/s3 line: «الخادم الجذري» × <path> M 790 180 L 790 256 — 1024,-78 88×17px stroke 2.0
+   ✗ networking/dns@1440/ar/s4 line: «93.184.216.34» × <path> M 620 336 L 290 336 — 630,93 112×14px stroke 2.0
+   ✗ networking/dns@1440/en/s2 line: «Recursive query» × <path> M 500 300 C 600 280 680 240 740 200 — 797,-4 116×14px stroke 2.0
+   ✗ networking/dns@1440/en/s3 line: «Root server» × <path> M 790 180 L 790 256 — 1026,-78 84×14px stroke 2.0
+   ✗ networking/dns@1440/en/s3 line: «Referral to the .com serve» × <path> M 360 280 C 650 220 700 180 746 140 — 870,-40 195×16px stroke 2.0
+   ✗ networking/dns@1440/en/s3 line: «Referral to the .com serve» × <path> M 360 280 C 650 220 700 180 746 140 — 870,-40 195×16px stroke 3.0
+   ✗ networking/dns@1440/en/s4 line: «93.184.216.34» × <path> M 620 336 L 290 336 — 630,93 112×14px stroke 2.0
+shots: /tmp/dw-fl1-shots-SX7V5w
+BIRTH MODE — freeze the catalog into FL1_RED next commit (red-first evidence: law-red-birth.txt)
+FL1-box2 label-crossing law: 8 rows (birth / ratchet mode)
+
+===== /tmp/dw-fl1-birth-c1.log =====
+✓ the standalone production server is up
+✓ selftest: the CROSSER text crossing the 400u path fires (line)
+✓ selftest: the EDGE-CROSS text poking the polygon's edge fires (line)
+✓ selftest: INSIDE-OK inside the open rect stays silent (boxes are w4's law)
+✓ selftest: NEIGHBOR beside the path stays silent
+✓ selftest: OVERLAP-A ∩ OVERLAP-B fires (label)
+✓ selftest: CROSSER vs NEIGHBOR stay silent (label)
+✓ selftest: the 22u-pitch STACKED pair stays silent — cell overlap, INK clear (the ink model)
+FL1-box2 census: 6 crossing rows across 2 concepts (263s)
+     4  networking/mac-address
+     2  networking/ports
+   ✗ networking/ports@1440/en/s1 line: «each one addressed to a di» × <path> M 195 210 C 300 180 430 175 512 200 — 278,388 295×14px stroke 2.0
+   ✗ networking/ports@1440/en/s1 line: «each one addressed to a di» × <path> M 195 210 C 300 180 430 175 512 200 — 278,388 295×14px stroke 3.0
+   ✗ networking/mac-address@390/en/s4 line: «switch» × <path> M 470 282 C 440 290 360 292 280 288 C 250 28 — 47,306 42×13px stroke 2.4
+   ✗ networking/mac-address@390/en/s4 line: «switch» × <path> M 470 282 C 440 290 360 292 280 288 C 250 28 — 47,306 42×13px stroke 3.4
+   ✗ networking/mac-address@360/en/s4 line: «switch» × <path> M 470 282 C 440 290 360 292 280 288 C 250 28 — 46,300 37×11px stroke 2.4
+   ✗ networking/mac-address@360/en/s4 line: «switch» × <path> M 470 282 C 440 290 360 292 280 288 C 250 28 — 46,300 37×11px stroke 3.4
+shots: /tmp/dw-fl1-shots-eo97xy
+BIRTH MODE — freeze the catalog into FL1_RED next commit (red-first evidence: law-red-birth.txt)
+FL1-box2 label-crossing law: 6 rows (birth / ratchet mode)
+
+===== /tmp/dw-fl1-birth-c2.log =====
+✓ the standalone production server is up
+✓ selftest: the CROSSER text crossing the 400u path fires (line)
+✓ selftest: the EDGE-CROSS text poking the polygon's edge fires (line)
+✓ selftest: INSIDE-OK inside the open rect stays silent (boxes are w4's law)
+✓ selftest: NEIGHBOR beside the path stays silent
+✓ selftest: OVERLAP-A ∩ OVERLAP-B fires (label)
+✓ selftest: CROSSER vs NEIGHBOR stay silent (label)
+✓ selftest: the 22u-pitch STACKED pair stays silent — cell overlap, INK clear (the ink model)
+FL1-box2 census: 39 crossing rows across 3 concepts (271s)
+    36  networking/router-switch
+     2  networking/http-https
+     1  networking/subnetting
+   ✗ networking/router-switch@1440/ar/s1 line: «المبدِّل» × <path> M 480 480 L 480 300 — 688,585 64×22px stroke 1.4
+   ✗ networking/router-switch@1440/ar/s2 line: «المبدِّل» × <path> M 300 480 L 300 300 — 490,115 56×20px stroke 1.3
+   ✗ networking/router-switch@1440/ar/s3 line: «رسالة بث» × <path> M 350 140 L 350 300 — 551,-27 46×12px stroke 1.3
+   ✗ networking/router-switch@1440/ar/s3 line: «رسالة بث» × <path> M 350 300 L 350 140 — 551,-27 46×12px stroke 2.0
+   ✗ networking/http-https@1440/ar/s5 line: «https://example.com» × <path> M 87.5 228 L 87.5 223 a 5.5 5.5 0 0 1 11 0 L — 285,-22 123×13px stroke 2.4
+   ✗ networking/subnetting@1440/en/s3 line: «4 × 64 = 256 — the origina» × <path> M -5 0 L -1.5 4 L 6 -4 — 545,56 350×17px stroke 2.4
+   ✗ networking/router-switch@1440/en/s1 line: «Switch» × <path> M 480 480 L 480 300 — 684,585 72×22px stroke 1.4
+   ✗ networking/router-switch@1440/en/s2 line: «Switch» × <path> M 300 480 L 300 300 — 486,115 63×20px stroke 1.3
+   ✗ networking/router-switch@1440/en/s3 line: «a broadcast message» × <path> M 350 140 L 350 300 — 512,-27 124×12px stroke 1.3
+   ✗ networking/router-switch@1440/en/s3 line: «a broadcast message» × <path> M 350 300 L 350 140 — 512,-27 124×12px stroke 2.0
+   ✗ networking/http-https@1440/en/s5 line: «https://example.com» × <path> M 87.5 228 L 87.5 223 a 5.5 5.5 0 0 1 11 0 L — 285,-22 123×13px stroke 2.4
+   ✗ networking/router-switch@390/ar/s1 line: «إطار إلى MAC الهاتف» × <path> M 300 80 L 480 300 — 144,306 102×13px stroke 1.6
+   ✗ networking/router-switch@390/ar/s3 line: «رسالة بث» × <path> M 80 160 L 250 300 — 91,331 46×13px stroke 1.5
+   ✗ networking/router-switch@390/ar/s3 line: «رسالة بث» × <path> M 250 90 L 250 300 — 91,331 46×13px stroke 1.5
+   ✗ networking/router-switch@390/ar/s3 line: «رسالة بث» × <path> M 420 160 L 250 300 — 91,331 46×13px stroke 1.5
+   ✗ networking/router-switch@390/ar/s3 line: «رسالة بث» × <path> M 250 300 L 80 160 — 91,331 46×13px stroke 2.2
+   ✗ networking/router-switch@390/ar/s3 line: «رسالة بث» × <path> M 250 300 L 250 90 — 91,331 46×13px stroke 2.2
+   ✗ networking/router-switch@390/ar/s3 line: «رسالة بث» × <path> M 250 300 L 420 160 — 91,331 46×13px stroke 2.2
+   ✗ networking/router-switch@390/en/s1 line: «a frame to the phone's MAC» × <path> M 300 80 L 480 300 — 116,299 159×13px stroke 1.6
+   ✗ networking/router-switch@390/en/s3 line: «a broadcast message» × <path> M 80 160 L 250 300 — 52,324 124×13px stroke 1.5
+   ✗ networking/router-switch@390/en/s3 line: «a broadcast message» × <path> M 250 90 L 250 300 — 52,324 124×13px stroke 1.5
+   ✗ networking/router-switch@390/en/s3 line: «a broadcast message» × <path> M 420 160 L 250 300 — 52,324 124×13px stroke 1.5
+   ✗ networking/router-switch@390/en/s3 line: «a broadcast message» × <path> M 250 300 L 80 160 — 52,324 124×13px stroke 2.2
+   ✗ networking/router-switch@390/en/s3 line: «a broadcast message» × <path> M 250 300 L 250 90 — 52,324 124×13px stroke 2.2
+   ✗ networking/router-switch@390/en/s3 line: «a broadcast message» × <path> M 250 300 L 420 160 — 52,324 124×13px stroke 2.2
+   ✗ networking/router-switch@360/ar/s1 line: «إطار إلى MAC الهاتف» × <path> M 300 80 L 480 300 — 134,303 93×12px stroke 1.6
+   ✗ networking/router-switch@360/ar/s3 line: «رسالة بث» × <path> M 80 160 L 250 300 — 86,325 41×11px stroke 1.5
+   ✗ networking/router-switch@360/ar/s3 line: «رسالة بث» × <path> M 250 90 L 250 300 — 86,325 41×11px stroke 1.5
+   ✗ networking/router-switch@360/ar/s3 line: «رسالة بث» × <path> M 420 160 L 250 300 — 86,325 41×11px stroke 1.5
+   ✗ networking/router-switch@360/ar/s3 line: «رسالة بث» × <path> M 250 300 L 80 160 — 86,325 41×11px stroke 2.2
+   ✗ networking/router-switch@360/ar/s3 line: «رسالة بث» × <path> M 250 300 L 250 90 — 86,325 41×11px stroke 2.2
+   ✗ networking/router-switch@360/ar/s3 line: «رسالة بث» × <path> M 250 300 L 420 160 — 86,325 41×11px stroke 2.2
+   ✗ networking/router-switch@360/en/s1 line: «a frame to the phone's MAC» × <path> M 300 80 L 480 300 — 105,295 151×11px stroke 1.6
+   ✗ networking/router-switch@360/en/s3 line: «a broadcast message» × <path> M 80 160 L 250 300 — 50,318 113×11px stroke 1.5
+   ✗ networking/router-switch@360/en/s3 line: «a broadcast message» × <path> M 250 90 L 250 300 — 50,318 113×11px stroke 1.5
+   ✗ networking/router-switch@360/en/s3 line: «a broadcast message» × <path> M 420 160 L 250 300 — 50,318 113×11px stroke 1.5
+   ✗ networking/router-switch@360/en/s3 line: «a broadcast message» × <path> M 250 300 L 80 160 — 50,318 113×11px stroke 2.2
+   ✗ networking/router-switch@360/en/s3 line: «a broadcast message» × <path> M 250 300 L 250 90 — 50,318 113×11px stroke 2.2
+   ✗ networking/router-switch@360/en/s3 line: «a broadcast message» × <path> M 250 300 L 420 160 — 50,318 113×11px stroke 2.2
+shots: /tmp/dw-fl1-shots-kFZ3OH
+BIRTH MODE — freeze the catalog into FL1_RED next commit (red-first evidence: law-red-birth.txt)
+FL1-box2 label-crossing law: 39 rows (birth / ratchet mode)
+
+===== /tmp/dw-fl1-birth-c3.log =====
+✓ the standalone production server is up
+✓ selftest: the CROSSER text crossing the 400u path fires (line)
+✓ selftest: the EDGE-CROSS text poking the polygon's edge fires (line)
+✓ selftest: INSIDE-OK inside the open rect stays silent (boxes are w4's law)
+✓ selftest: NEIGHBOR beside the path stays silent
+✓ selftest: OVERLAP-A ∩ OVERLAP-B fires (label)
+✓ selftest: CROSSER vs NEIGHBOR stay silent (label)
+✓ selftest: the 22u-pitch STACKED pair stays silent — cell overlap, INK clear (the ink model)
+FL1-box2 census: 2 crossing rows across 1 concepts (263s)
+     2  networking/firewall
+   ✗ networking/firewall@1440/ar/s2 line: «أول تطابق يحسم» × <path> M -5 0 L -1.5 4 L 6 -4 — 881,17 83×13px stroke 2.4
+   ✗ networking/firewall@1440/en/s2 line: «the first match decides» × <path> M -5 0 L -1.5 4 L 6 -4 — 855,17 134×13px stroke 2.4
+shots: /tmp/dw-fl1-shots-vOHm5y
+BIRTH MODE — freeze the catalog into FL1_RED next commit (red-first evidence: law-red-birth.txt)
+FL1-box2 label-crossing law: 2 rows (birth / ratchet mode)
+

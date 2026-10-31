@@ -82,7 +82,7 @@ function StepLan({ labels }: { labels: RouterSwitchLabels }) {
           <Device x={d.x} y={d.y} kind={d.kind} color={d.color} scale={0.95} />
         </g>
       ))}
-      <Device x={SW.x} y={SW.y} kind="switch" label={labels.switchLabel} color={ACC} scale={1.5} />
+      <Device x={SW.x} y={SW.y} kind="switch" label={labels.switchLabel} color={ACC} scale={1.5} labelBelow={false} />
 
       {/* the frame: laptop → switch → phone */}
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.35 }}>
@@ -136,7 +136,11 @@ function StepLearn({ labels }: { labels: RouterSwitchLabels }) {
           <Device x={d.x} y={d.y} kind={d.kind} color={d.color} scale={0.95} />
         </g>
       ))}
-      <Device x={SW.x} y={SW.y} kind="switch" label={labels.switchLabel} color={ACC} scale={1.35} />
+      {/* FL1-box2: the label rides ABOVE the switch — the phone at (300,480)
+          drops its wire vertically through the below-label band (the law's
+          birth row «Switch» × M 300 480 L 300 300); above is the clear band
+          (nearest ink: the 120/480,190 glyphs top ≈ 214 vs label ink 240+). */}
+      <Device x={SW.x} y={SW.y} kind="switch" label={labels.switchLabel} color={ACC} scale={1.35} labelBelow={false} />
 
       {/* the MAC table filling entry by entry */}
       <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, ...EASE }}>
@@ -192,7 +196,11 @@ function StepFlood({ labels }: { labels: RouterSwitchLabels }) {
         </g>
       ))}
       <Device x={SW.x} y={SW.y} kind="switch" label={labels.switchLabel} color={ACC} scale={1.35} />
-      <Chip x={350} y={228} label={labels.broadcastMsg} color={DANGER} fontSize={11.5} h={25} />
+      {/* FL1-box2: the pill leaves the spoke junction — every flood spoke
+          converges at the switch through (350,228); (350,390) is the clear
+          band under the switch label (bottom spokes pass y=390 at x=186/514,
+          the pill spans 294..406; switch glyph bottom 341 vs pill top 378). */}
+      <Chip x={350} y={390} label={labels.broadcastMsg} color={DANGER} fontSize={11.5} h={25} />
 
       {/* flood: arrows out of EVERY port at once */}
       {devs.map((d, i) => (

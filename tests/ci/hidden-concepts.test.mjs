@@ -46,11 +46,13 @@ const phoneHiddenIds = GENERATED_CONCEPTS.filter((c) => c.phoneHidden === true).
  * → 5 → 4; net router-switch un-hidden 2026-10-30 (w2, same lane — the
  * s2 header/row-0 overprint re-spaced, Law 8b born red) → 4 → 3; net
  * packets un-hidden 2026-10-31 (w2, same lane — the 380-line headroom law
- * born red + the 1440×900 caption-matched audit) → 3 → 2
+ * born red + the 1440×900 caption-matched audit) → 3 → 2; net vpn
+ * un-hidden 2026-10-31 (w2, same lane — the desktop reply chip's missing
+ * calibrated w born red, Law 9) → 2 → 1
 */
 expect(
-  `the generated manifest carries phoneHidden with 2 flagged concepts (got ${phoneHiddenIds.length})`,
-  phoneHiddenIds.length === 2
+  `the generated manifest carries phoneHidden with 1 flagged concept (got ${phoneHiddenIds.length})`,
+  phoneHiddenIds.length === 1
 );
 expect(
   "the retired `hidden` key is gone from the generated manifest",
@@ -190,12 +192,12 @@ const netPhone = phoneVisibleSequence("networking");
 const pyPhone = phoneVisibleSequence("python");
 const rbPhone = phoneVisibleSequence("robotics");
 expect(
-  "phone-visible sets: networking 13 (ip-address/dns/ports/mac-address/packets/dhcp/osi/subnetting/router-switch/tcp-udp/http-https/tls/firewall) · python 15 (variables, types, operators, conditions, loops, functions, lists, dicts, sets, tuples, oop, modules, files, exceptions, libraries) · robotics 15",
-  netPhone.length === 13 && pyPhone.length === 15 && pyPhone[0] === "py-variables" && pyPhone[1] === "py-types" && pyPhone[2] === "py-operators" && pyPhone[3] === "py-conditions" && pyPhone[4] === "py-loops" && pyPhone[5] === "py-functions" && pyPhone[6] === "py-lists" && pyPhone[7] === "py-dicts" && pyPhone[8] === "py-sets" && pyPhone[9] === "py-tuples" && pyPhone[10] === "py-oop" && pyPhone[11] === "py-modules" && pyPhone[12] === "py-files" && pyPhone[13] === "py-exceptions" && pyPhone[14] === "py-libraries" && rbPhone.length === 15 &&
-    netPhone[0] === "ip-address" && netPhone[1] === "dns" && netPhone[2] === "ports" && netPhone[3] === "mac-address" && netPhone[4] === "packets" && netPhone[5] === "dhcp" && netPhone[6] === "osi" && netPhone[7] === "subnetting" && netPhone[8] === "router-switch" && netPhone[9] === "tcp-udp" && netPhone[10] === "http-https" && netPhone[11] === "tls" && netPhone[12] === "firewall"
+  "phone-visible sets: networking 14 (ip-address/dns/ports/mac-address/packets/dhcp/osi/subnetting/router-switch/tcp-udp/http-https/tls/firewall/vpn) · python 15 (variables, types, operators, conditions, loops, functions, lists, dicts, sets, tuples, oop, modules, files, exceptions, libraries) · robotics 15",
+  netPhone.length === 14 && pyPhone.length === 15 && pyPhone[0] === "py-variables" && pyPhone[1] === "py-types" && pyPhone[2] === "py-operators" && pyPhone[3] === "py-conditions" && pyPhone[4] === "py-loops" && pyPhone[5] === "py-functions" && pyPhone[6] === "py-lists" && pyPhone[7] === "py-dicts" && pyPhone[8] === "py-sets" && pyPhone[9] === "py-tuples" && pyPhone[10] === "py-oop" && pyPhone[11] === "py-modules" && pyPhone[12] === "py-files" && pyPhone[13] === "py-exceptions" && pyPhone[14] === "py-libraries" && rbPhone.length === 15 &&
+    netPhone[0] === "ip-address" && netPhone[1] === "dns" && netPhone[2] === "ports" && netPhone[3] === "mac-address" && netPhone[4] === "packets" && netPhone[5] === "dhcp" && netPhone[6] === "osi" && netPhone[7] === "subnetting" && netPhone[8] === "router-switch" && netPhone[9] === "tcp-udp" && netPhone[10] === "http-https" && netPhone[11] === "tls" && netPhone[12] === "firewall" && netPhone[13] === "vpn"
 );
 expect(
-  "the flag lookup agrees with the manifest (2 phone-hidden)",
+  "the flag lookup agrees with the manifest (1 phone-hidden)",
   GENERATED_CONCEPTS.filter((c) => c.phoneHidden).every((c) => isPhoneHidden(c.id)) &&
     GENERATED_CONCEPTS.filter((c) => !c.phoneHidden).every((c) => !isPhoneHidden(c.id))
 );
@@ -220,8 +222,8 @@ expect(
 );
 const pVpn = phoneNeighbors("networking", "vpn");
 expect(
-  "a deep-linked phone-hidden concept gets a re-entry next (vpn → ip-address, the phone path's first stop)",
-  pVpn.prev === undefined && pVpn.next === "ip-address"
+  "vpn ends the phone path (firewall → vpn, no next — the lane is complete)",
+  pVpn.prev === "firewall" && pVpn.next === undefined
 );
 /* the python phone sequence grows as the D14-py phone scenes land —
    pinned per commit to the current truth */

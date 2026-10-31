@@ -10,5 +10,3 @@ title:
 tagline:
   ar: نفق خاص عبر شبكة عامة
   en: A private tunnel over a public network
-# P1 learner-path fail (docs/director/P1-learner-path.md) — unlisted until it passes
-phoneHidden: true

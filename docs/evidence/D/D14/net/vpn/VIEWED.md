@@ -78,3 +78,28 @@ and re-read:
   label cut; tightest-label proofs: `w2-vpn-m-ar-s4-zoom-reply-pill.png`
   + `w2-vpn-m-ar-s4-zoom-unwrap-card.png`.
 MD5SUMS.txt refreshed (8 untouched frames kept, 6 new lines).
+
+## UN-HIDE AUDIT ROUND (2026-10-31, w2 — the Director's un-hide lane, vpn last of w2's three)
+
+- **Un-hidden** (meta + manifest + ratchet 2 → 1, netPhone 13 → 14, vpn ends
+  the phone path: firewall → vpn with no next — the deep-link re-entry pin
+  becomes the in-sequence tail pair).
+- **Audited s1–s5 at 390×844 AND 1440×900 in AR + EN** (20 full frames read
+  at 100 % + the s4 crops; the pre-un-hide 390 set preserved in
+  `before-phone/`). Every frame matches its caption: s1 the exposed road
+  (snoop eye + sight-lines, the exposed-packet chip), s2 the seal (outer +
+  inner packet cards, nested note), s3 the tunnel (the encrypted band with
+  the nested packet riding it, the snoop eye sees noise), s4 the unwrap
+  (wrapper removed + the reply returning wrapped), s5 the map (tunnels for
+  every need).
+- **Law 9 born RED-first** (vpn-scene.test.mjs): every desktop vpn Chip
+  carries an explicit calibrated w — the measure hook does not fire in the
+  guided step view (the nat s1 defect class), so the s4 reply chip
+  («الرد يعود مغلَّفًا» / "the reply returns wrapped") SSRs at the 46 u min
+  pill. RED: 1 bare chip of 5. **Fix:** w=160 authored from the measured
+  tables (AR 62 u + 22 = 84; EN 136 u + 22 = 158 ⇒ 160) — the after shots
+  show both locales fitting with clearance.
+- **teaching-text GREEN** (the D17 text stands). MD5SUMS regenerated over
+  the 28 committed PNGs (10×390 + 10×1440 + 8 s4 crops).
+- Instrument: the same marker-painted + product-Pause gates as
+  router-switch/packets (script-only, documented there).

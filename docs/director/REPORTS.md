@@ -55,6 +55,14 @@
 - **Evidence:** docs/evidence/D/D21/w6/plausibility-real-tree-red.txt (RED reproduced faithfully with the pre-484bcf13 bounds table via `git show 484bcf13~1:…`, swapped in temporarily and restored byte-identical — exit 1, dns ar.4 + en.4) and plausibility-real-tree-green.txt (tip 484bcf13: `plausibility: OK` exit 0). `bun tests/ci/plausibility.test.mjs` PASS post-fix («real courses tree: 0 impossible numbers»).
 - **This commit is evidence + report only** — it re-lands the commit lost with the recycled sandbox (201da131); no code, no bounds, no content changed.
 
+## 2026-10-31T01:05Z — w2: D14-net phone un-hide — vpn UN-HIDDEN (ratchet 2→1, netPhone 13→14; the lane COMPLETE) — Law 9 chip-w red→green
+
+- **Audit:** s1–s5 × AR/EN × 390×844 + 1440×900 read at 100 %, every frame caption-matched (exposed road / seal / tunnel / unwrap / the map); the pre-un-hide 390s preserved in `before-phone/`.
+- **Law 9 RED-first** (vpn-scene.test.mjs): every desktop vpn Chip carries an explicit calibrated w — the measure hook does not fire in the guided step view (the nat s1 defect class), so the s4 reply chip SSRs at the 46 u min pill. RED: 1 bare chip. Fix: w=160 authored from the measured tables (AR «الرد يعود مغلَّفًا» 62 u + 22 = 84; EN "the reply returns wrapped" 136 u + 22 = 158 ⇒ 160) — both locales fit with clearance (the after shots show it). scene-overlap + typecheck + teaching-text green; hidden-concepts green on the new ratchet (vpn ends the phone path: firewall → vpn, no next — the lane is complete).
+- **Lane summary:** router-switch + packets + vpn un-hidden across this run (ratchet 4→1, netPhone 11→14); Laws 8b/10(pk)/9 born red; teaching-text green on all three; every committed frame caption-matched. **nat stays w3** as ordered.
+- **Evidence:** docs/evidence/D/D14/net/vpn/ — 28 PNGs (10×390 + 10×1440 + 8 s4 crops) + VIEWED un-hide round + MD5SUMS 28.
+- **Identity:** Omar <omaroped1@gmail.com> repo-local (ORDERS 08:15). Gates verified individually (the 15-min hook exceeds the 10-min tool ceiling — the disclosed pattern; full test:ci green earlier this run).
+- **Next:** idle — the net-phone un-hide lane is done; awaiting the next lane.
 ## 2026-10-31T00:40Z — w2: D14-net phone un-hide — packets UN-HIDDEN (ratchet 3→2, netPhone 12→13) — Law 10 headroom red→green (403→378)
 
 - **Audit:** s1–s5 × AR/EN × 390×844 + 1440×900 (20 fulls read at 100 %, crops for the tightest labels; pre-un-hide 390s preserved in `before-phone/`). Every frame matches its caption. s4's settled frame shows the reorder half (slots #1–#5); the scattered-arrival half is the 3.4 s live beat — the documented end-state treatment (same as s1's swarm fade, fe41d36 precedent).

@@ -376,7 +376,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Virtual Private Network",
     "tagline": "نفق خاص عبر شبكة عامة",
     "taglineEn": "A private tunnel over a public network",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "rb-see-think-act",

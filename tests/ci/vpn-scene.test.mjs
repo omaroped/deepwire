@@ -139,4 +139,20 @@ ok("the branch office box rides the map", STEPS.includes("{L.branchOffice}"));
 ok("no Math.random anywhere in the mobile steps", (STEPS.match(/Math\.random\(/g) || []).length === 0);
 ok("the barrel re-exports every step the scene wires", ["MStepOpen", "MStepSeal", "MStepTunnel", "MStepUnwrap", "MStepMap"].every((s) => BARREL.includes(s)));
 
+/* ---------- Law 9 (R7, un-hide audit 2026-10-31): every desktop vpn
+   Chip carries an explicit calibrated w — the measure hook does not
+   fire in the guided step view (the nat s1 defect class), so a w-less
+   chip SSRs at the 46 u min pill and the AR/EN labels overhang both
+   ends. RED on the live tree: the s4 reply chip renders without w.
+   The floor: 4 desktop chip sites, all with w=«number». ---------- */
+{
+  const chips = [...SCENE.matchAll(/<Chip x=\{\d+\} y=\{\d+\} label=[^\n]*?\/?>/g)].map((m) => m[0]);
+  ok(`the desktop scene renders ${chips.length} chip sites (≥ 4)`, chips.length >= 4);
+  const bare = chips.filter((c) => !/ w=\{/.test(c));
+  ok(
+    `every desktop vpn chip carries an explicit w (bare: ${bare.length})`,
+    bare.length === 0
+  );
+}
+
 process.exit(failures() === 0 ? 0 : 1);

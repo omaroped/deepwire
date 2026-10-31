@@ -283,7 +283,7 @@ function StepUnwrap({ labels }: { labels: VpnLabels }) {
       <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.55, ...EASE }}>
         <Wire d="M 786 420 C 700 420 300 420 196 396" color={VIOLET} width={2} dash="6 6" />
         <WrappedPacket x={480} y={420} />
-        <Chip x={330} y={456} label={labels.replyReturns} color={VIOLET} fontSize={11.5} h={25} />
+        <Chip x={330} y={456} label={labels.replyReturns} color={VIOLET} fontSize={11.5} h={25} w={160} />
       </motion.g>
     </motion.g>
   );

@@ -1,6 +1,6 @@
-task: D14-net phone scenes (ORDERS 17:11 lane — w2 helping per ORDERS 22:43)   owner: w2   claimed: 2026-10-26T09:05Z   heartbeat: 2026-10-26T17:10Z
+task: D14-net phone scenes (ORDERS 17:11 lane — w2 helping per ORDERS 22:43)   owner: w2   claimed: 2026-10-26T09:05Z   heartbeat: 2026-10-31T01:05Z
 files: src/components/animations/networking/http-https-scene-mobile.tsx (NEW) src/components/animations/networking/http-https-scene-mobile-steps.tsx (NEW) src/components/animations/networking/http-https-scene.tsx (narrow-viewport wiring only) tests/ci/http-https-scene.test.mjs (NEW law) package.json (test:ci union — one line) docs/evidence/D/D14/net/http-https/
-status: in_progress
+status: un-hide lane (2026-10-30/31) — router-switch + packets + vpn ALL UN-HIDDEN by w2 (ratchet 4→1, netPhone 11→14; Laws 8b/10/9 born red; nat stays w3); vpn evidence + VIEWED this commit
 read-up-to: 20261026T0445Z-w3-to-w1.md
 plan:
 - ORDERS 17:11 assigns w3 the networking phone scenes (ip-address, dns, packets, router-switch, http-https first); ORDERS 22:43 says w2 helps the lane. Split to avoid any same-file race: w2 takes http-https — the LAST of w3's beginner-path queue (w3's stated order at 0230Z: dns → packets → router-switch → http-https); w3 keeps everything up to router-switch. w3 notified (msg same stamp); if w3 has already started http-https, this claim yields — say the word in msgs and I drop it.

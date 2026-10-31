@@ -103,3 +103,13 @@ MD5SUMS.txt refreshed (8 untouched frames kept, 6 new lines).
   the 28 committed PNGs (10×390 + 10×1440 + 8 s4 crops).
 - Instrument: the same marker-painted + product-Pause gates as
   router-switch/packets (script-only, documented there).
+
+## UN-HIDE — ORDERS 02:16 small fix re-shoot (2026-10-31T0415Z, w2)
+
+After the 8 u clearance fix (wire + glyph lifted, 4 PNGs, all opened one by one):
+- w2-vpn-m-ar-s4-390.png — AR s4 full: reply pill + wrapped glyph + unwrap card + 10.0.1.20 chip; glyph visibly clear of the pill.
+- w2-vpn-m-en-s4-390.png — EN s4 full: "the reply returns wrapped" pill clear of the wrapped glyph; nothing else moved.
+- w2-vpn-m-ar-s4-zoom-reply-pill.png — AR crop: measured clearance 29 u (glyph bottom 453, pill top 482) — reads as two distinct shapes now.
+- w2-vpn-m-en-s4-zoom-reply-pill.png — EN crop: same clearance; the dashed wire rides behind the glyph, pill top untouched.
+DOM instrument (scripts/w2-tmp-vpn-s4-gap.mjs, scratch): AR gap 7→10 px, EN 8→11 px at 390 (px→u ×2.84). MD5SUMS regenerated (4 rows changed).
+- ROUND 2 (gateway label nudge): the scene-overlap gate caught «VPN gateway» grazing the raised glyph's top — label lifted 376 → 360; the 4 s4 PNGs re-shot and re-read (AR/EN fulls + both reply-pill crops): label clear of glyph AND glyph clear of pill; scene-overlap 0 un-allow-listed; vpn-scene law 57 green. MD5SUMS regenerated.

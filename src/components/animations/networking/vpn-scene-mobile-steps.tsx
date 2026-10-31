@@ -221,7 +221,7 @@ export function MStepUnwrap({ labels: L }: { labels: VpnLabels }) {
         </Lbl>
         <Device x={120} y={280} kind="laptop" color={CYAN} scale={1.5} />
         <Device x={620} y={280} kind="router" color={GREEN} scale={1.7} />
-        <Lbl x={620} y={376} size={38} weight={700} anchor="middle" fill="var(--ink)">
+        <Lbl x={620} y={360} size={38} weight={700} anchor="middle" fill="var(--ink)">
           {L.gateway}
         </Lbl>
         <Device x={840} y={280} kind="server" color={GREEN} scale={1.5} />
@@ -251,12 +251,15 @@ export function MStepUnwrap({ labels: L }: { labels: VpnLabels }) {
             The runtime measure hook does not fire in the guided step
             view (the nat s1 «203.0.113.7» reject is the same defect),
             so the width is authored, not hook-measured. x=415 keeps
-            ~25 u clear of the 10.0.1.20 chip; the glyph rides the
-            return wire 20 u above the pill top (the AR packet-on-pill
-            reject). */}
+            ~25 u clear of the 10.0.1.20 chip. ORDERS 02:16 (the packet
+            touches the «الرد يعود مغلّفًا» pill at 390): wire + glyph
+            lifted 8 u — the glyph rides the return wire and its ink
+            now clears the pill top by 29 u (482 − 453), measured in
+            the rendered DOM at 390 AR + EN; the pill cannot move down
+            (its bottom would cross the 540 u stage edge). */}
         <motion.g initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.55, ...EASE }}>
-          <Wire d="M 786 452 C 640 466 360 466 172 442" color={VIOLET} width={2.4} dash="6 6" />
-          <MWrapped x={480} y={432} />
+          <Wire d="M 786 444 C 640 458 360 458 172 434" color={VIOLET} width={2.4} dash="6 6" />
+          <MWrapped x={480} y={424} />
           <Chip x={415} y={508} label={L.replyReturns} color={VIOLET} fontSize={38} h={52} w={470} />
         </motion.g>
       </MStage>

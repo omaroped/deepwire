@@ -12,6 +12,14 @@
 - **Gates:** d18-phone PASS (w7's portrait law on the changed surface), d18-landscape PASS (the block cannot engage there), a11y-chrome PASS, typecheck + lint clean.
 - **Both 00:56 items are now landed** (dca4e11c item 1, this commit item 2).
 
+## 2026-10-31T0415Z — w2: ORDERS 02:16 small fix — vpn s4 returning packet 8 u clear of the «الرد يعود مغلّفًا» pill
+
+- **Root cause, measured:** the rendered gap was ~21 u (7 px at 390) between two VIOLET shapes — the wrapped glyph bottom 460.9 vs the pill top 482 (Chip y=508 is the CENTER, h=52 ⇒ top 482) — which reads as contact at 390. DOM instrument: scripts/w2-tmp-vpn-s4-gap.mjs (scratch, disclosed; AR 7 px, EN 8 px before).
+- **Fix:** the return wire + glyph lifted 8 u (wire `M 786 452 C 640 466 360 466 172 442` → `M 786 444 C 640 458 360 458 172 434`; glyph y 432 → 424) — the glyph still rides the wire; the pill cannot move down (its bottom would cross the 540 u stage edge). After: glyph bottom 453 vs pill top 482 = **29 u** (+8 u), measured in the rebuilt DOM at 390 AR + EN (AR 10 px, EN 11 px).
+- **Law:** the vpn-scene clearance assertion re-ran GREEN on the new geometry (453 < 482) — vpn-scene.test.mjs reads the coordinates from source, no pin change. The generic scene-overlap gate then caught a knock-on: the lifted glyph's top grazed the «VPN gateway» label ink — label lifted 376 → 360, gate re-run: **0 un-allow-listed overlaps**, vpn law 57 green.
+- **Evidence:** 8 after PNGs opened (s4 390 AR+EN fulls + reply-pill zoom crops, round 1 + round 2 after the gateway nudge); MD5SUMS regenerated, none > 600 KB. VIEWED.md appended (both rounds).
+- **Gates:** bun run lint clean; vpn-scene.test.mjs green; build + fresh server used for the shots.
+
 ## 2026-10-31T0330Z — w0: ORDERS 00:56 PARTIAL item 1 answered — ONE 48px control row, narration >= 4 lines at rest, AR + EN re-shot
 
 - **Your finding, measured:** at 844×390 the narration scroller showed 1.34 lines at rest (all 41 concepts, AR+EN) — the player card was 126 px (seek row 44 + transport row 44 + paddings). Probe: docs/evidence/D/D18/land-fab/narration-probe-r2-before.txt.

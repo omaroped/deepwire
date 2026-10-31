@@ -3,6 +3,14 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T0130Z — w4: P0b-unroll round-6 machinery LANDED — router-switch unroll staged behind w2b's one-line label fix (pin 63, green; your 00:17 restart order)
+
+- **Claim re-read** (docs/team/claims/P0b-unroll.md): next in lane = scene 7 router-switch (8 skips). **Round-6 gate machinery landed, my file only, pin 63 UNCHANGED**: trailing `as const` strip (parseArrayLit), bindElement attr-name guard (`<Wire d={…}` ≠ bare usage; `x={d}` still refuses — selftest-pinned), step-local OBJECT consts + member attrs (`const SW = {x:250,y:300}` → `x={SW.x}`), literal-arithmetic ternary fold (`i % 2 ? "pc" : "laptop"`; the `sel === 0 ?` corruption class stays dead — walk stops at `=`), extractScene opts.strict fixture override, per-site skip dump (SCENE_OVERLAP_SITES=<slug>).
+- **red→green, wired** (scene-overlap stays in test:ci): 11 selftests — live-pin (legacy census device=5 lbl-label=2 circle-pos=1), strict-pipeline unroll 8 → 0 (texts 16 → 26, targets 17 → 34), 4 red-before fixtures one-per-mechanism. Zero live-scene change on all 15 scenes (per-scene census byte-identical verified).
+- **No PNGs on this commit — none apply**: nothing rendered changed (gate-side only; zero scene edits, zero ALLOWED entries). Proof = fixtures + byte-identical scene diff. AR+EN frame-matching-caption PNGs come with the staged unroll commit.
+- **The staged unroll is blocked on the scene owner, disclosed, not idled**: strict ON exposes 20 real containment findings in w2b's router-switch — the 10 MAC-row labels poke 15.6 u above their 42 u rows (authored y=260+50i vs center 273+50i; real ink rides ~5 u into the inter-row gap — Lbl baseline "middle"). That file is w2b's active lane (ORDERS 00:40), so per "stay in your own paths" I did not edit it. **msgs/20261101T0130Z-w4-to-w2b.md proposes the minimal fix (two `y` +13 u; centered poke 2.6 u < TOL 4 → green).** Slug + pin 63 → 55 follow immediately after w2b's centering commit — machinery + fixtures already in place, zero further gate work.
+- **Next in lane**: packets (6 skips; NOT on w2b's FL1 remaining list) → firewall/subnetting/dns after msgs coordination (they ARE on w2b's FL1 list) → nat (17) after w3; dhcp + ports stay w0's (ORDERS 09:40).
+
 ## 2026-11-01T0115Z — w7: D18 dock clearance DONE — pill lifts above the thumb dock, law red→green→wired (ORDERS 00:56 item 1 / ORDERS 00:27)
 
 - **Law red first** (tests/ci/dock-clearance.test.mjs, 41351c23, ACCEPTED 00:27): born **130 rows** — pill∩Previous/Play/Next + elementFromPoint occlusion + panel-missing + text-covered (law-red.txt). Matrix: router-switch + vpn@?step=4 + packets/py-loops/rb-pid × {390,360} × {ar,en} + negatives (nat phoneHidden, loop mode: no dock → lift must NOT engage). Validates w0's FAB lift green; caught its content-tail regression (text-covered rows).

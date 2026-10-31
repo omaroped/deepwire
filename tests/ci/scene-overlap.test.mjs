@@ -444,6 +444,15 @@ function makeAttrNum(consts, strict = false) {
        * strict returns null (honest skip) for anything not fully literal. */
       const expr = attrs.match(new RegExp(`${ATTR_LB}${name}=\\{([^{}]+)\\}`));
       if (expr) {
+        /* round-6 (router-switch): a MEMBER of a collected step-local object
+         * const (`x={SW.x}`) resolves only when that member is a literal
+         * number; anything else falls through to literal arithmetic (null →
+         * honest skip) — never guessed. */
+        const member = expr[1].trim().match(/^(\w+)\.(\w+)$/);
+        if (member) {
+          const cell = consts.obj?.get(member[1])?.[member[2]];
+          if (cell?.num != null) return cell.num;
+        }
         const e = expr[1].replace(/([A-Za-z_$][\w$]*)/g, (id) => (consts.num.has(id) ? `(${consts.num.get(id)})` : id));
         return evalArith(e);
       }
@@ -847,12 +856,19 @@ function inlineHelpers(src) {
  * literals whose values are literals or known consts) — null if any element
  * escapes the model */
 function parseArrayLit(text, consts) {
-  const t = text.trim();
+  /* round-6 (router-switch): a trailing ` as const` is a TYPE assertion with
+   * zero runtime effect — it made every object member unparseable and refused
+   * the whole map (the LAN star, the Learn devices, the Team row). Strip the
+   * SUFFIX only; a quoted value still ends with its own quote, so a string
+   * that merely contains " as const" never matches. A `const X = [ … ] as const;`
+   * DECL still refuses (collectArrayDecls needs `;` right after `]`) — honest. */
+  const stripAsConst = (s) => s.replace(/\s+as\s+const$/, "");
+  const t = stripAsConst(text.trim());
   if (!t.startsWith("[") || !t.endsWith("]")) return null;
   const inner = t.slice(1, -1);
   if (!inner.trim()) return [];
   return splitTop(inner).map((e) => {
-    const v = e.trim();
+    const v = stripAsConst(e.trim());
     if (/^-?\d+(\.\d+)?$/.test(v)) return { num: Number(v) };
     const sq = v.match(/^"([^"]*)"$/);
     if (sq) return { str: sq[1] };
@@ -871,7 +887,7 @@ function parseArrayLit(text, consts) {
         const ci = pair.indexOf(":");
         if (ci === -1) return null;
         const key = pair.slice(0, ci).trim();
-        const val = pair.slice(ci + 1).trim();
+        const val = stripAsConst(pair.slice(ci + 1).trim());
         if (/^-?\d+(\.\d+)?$/.test(val)) obj[key] = { num: Number(val) };
         else {
           const sv = val.match(/^"([^"]*)"$/);
@@ -949,7 +965,18 @@ function bindElement(body, params, elem, idx) {
         reps.push([`${name}.${k}`, lit]);
       }
       const stripped = body.replace(new RegExp(`\\b${name}\\.\\w+`, "g"), "");
-      if (new RegExp(`\\b${name}\\b(?!\\.)`).test(stripped)) return null; /* bare object usage — refuse */
+      /* round-6 (router-switch): an ATTR-NAME position (`<Wire d={…}`,
+       * `<path d={…}`) is not a bare VALUE usage of the bound element — the
+       * same guard replaceParamWord applies (next char `=`, and not `==`).
+       * A real bare usage (`x={d}`, `color={d}`) still refuses — honest. */
+      const bareRe = new RegExp(`\\b${name}\\b(?!\\.)`, "g");
+      let bm, bare = false;
+      while ((bm = bareRe.exec(stripped)) !== null) {
+        const at = bm.index + bm[0].length;
+        if (stripped[at] === "=" && stripped[at + 1] !== "=") continue;
+        bare = true; break;
+      }
+      if (bare) return null; /* bare object usage — refuse */
       continue;
     }
     return null;
@@ -1190,10 +1217,32 @@ function foldTernaries(src) {
      * fold — walk back over spaces; an operator/paren/comma before it means
      * it is not a standalone condition. */
     while ((m = truthyRe.exec(src)) !== null) {
-      let b = m.index - 1;
-      while (b >= 0 && /\s/.test(src[b])) b--;
-      if (b >= 0 && "=<>!+-*/%&,|:?".includes(src[b])) continue; /* operand of a wider expression — not a condition */
-      const truth = Number(m[1]);
+      /* round-6 (router-switch): the condition may be literal ARITHMETIC —
+       * `kind={i % 2 ? "pc" : "laptop"}` binds to `0 % 2 ? …`, which the
+       * bare-digit arm refused (its operator guard saw `%`). Walk back over
+       * digits/arithmetic (parens balanced); a fully-literal expression
+       * evaluates through evalArith and folds by numeric truth. A stop at
+       * `=`/identifier/comma/anything else (the `sel === 0 ?` corruption
+       * class) falls through to the ORIGINAL guard — byte-identical for
+       * every input the old code handled. */
+      let condStart = -1, truth = null;
+      let c = m.index - 1, wDepth = 0;
+      while (c >= 0 && /[\d\s.+\-*/%()]/.test(src[c])) {
+        if (src[c] === ")") wDepth++;
+        else if (src[c] === "(") { if (wDepth === 0) break; wDepth--; }
+        c--;
+      }
+      if (wDepth === 0 && c + 1 < m.index && (c < 0 || "{([".includes(src[c]))) {
+        const v = evalArith(src.slice(c + 1, m.index + m[1].length));
+        if (v != null) { condStart = c + 1; truth = v; }
+      }
+      if (truth == null) {
+        let b = m.index - 1;
+        while (b >= 0 && /\s/.test(src[b])) b--;
+        if (b >= 0 && "=<>!+-*/%&,|:?".includes(src[b])) continue; /* operand of a wider expression — not a condition */
+        condStart = m.index;
+        truth = Number(m[1]);
+      }
       const qAt = truthyRe.lastIndex - 1;
       let d = 0, j = qAt + 1, colonA = -1;
       for (; j < src.length; j++) {
@@ -1214,7 +1263,7 @@ function foldTernaries(src) {
       }
       if (endB === -1) continue;
       const pick = (truth !== 0 ? src.slice(qAt + 1, colonA) : src.slice(colonA + 1, endB)).trim();
-      src = src.slice(0, m.index) + pick + src.slice(endB);
+      src = src.slice(0, condStart) + pick + src.slice(endB);
       acted = true;
       break;
     }
@@ -1230,16 +1279,25 @@ function foldTernaries(src) {
 function collectStepConsts(src, base) {
   const num = new Map(base.num), str = new Map(base.str);
   const arr = new Map(base.arr ?? []);
+  const obj = new Map(base.obj ?? []); /* round-6: step-local OBJECT consts (SW = { x: 250, y: 300 }) */
   for (let pass = 0; pass < 6; pass++) {
     let changed = false;
     for (const m of src.matchAll(/(?:^|\n)[ \t]*const (\w+) = ([^;\n]+);/g)) {
       const name = m[1];
       const v = m[2].trim();
-      if (str.has(name) || num.has(name) || arr.has(name)) continue;
+      if (str.has(name) || num.has(name) || arr.has(name) || obj.has(name)) continue;
       const sq = v.match(/^"([^"]*)"$/);
       if (sq) { str.set(name, sq[1]); continue; }
-      /* round-3.5: numeric ARRAY decls (rowY = [128, 268]) join the model —
-       * NAME[k] indexing evaluates against them (literal k only) */
+      /* round-6 (router-switch): a literal OBJECT const joins the model —
+       * parsed through parseArrayLit (the SAME literal-only rules: num /
+       * quoted / L.* / known consts; any computed member refuses the whole
+       * decl — honest skip, never guessed). Members resolve via
+       * makeAttrNum's strict member path (x={SW.x}). */
+      if (v.startsWith("{") && v.endsWith("}")) {
+        const parsed = parseArrayLit(`[${v}]`, { num, str });
+        if (parsed && parsed.length === 1 && parsed[0]?.obj) { obj.set(name, parsed[0].obj); changed = true; }
+        continue;
+      }
       if (v.startsWith("[") && v.endsWith("]")) {
         const parsed = parseArrayLit(v, { num, str });
         if (parsed && parsed.length && parsed.every((e) => e?.num != null)) { arr.set(name, parsed.map((e) => e.num)); changed = true; }
@@ -1250,7 +1308,7 @@ function collectStepConsts(src, base) {
     }
     if (!changed) break;
   }
-  return { num, str, arr };
+  return { num, str, arr, obj };
 }
 
 function prepareStepSrc(body, sceneConsts, fileArrays) {
@@ -1265,12 +1323,15 @@ function prepareStepSrc(body, sceneConsts, fileArrays) {
 }
 
 /* ---------- the extractor ---------- */
-function extractScene(slug, stepsSrc, labels) {
+function extractScene(slug, stepsSrc, labels, opts = {}) {
   const src = stripBlockComments(stepsSrc);
   const sceneConsts = collectConsts(slug, stepsSrc);
   /* round-3: the module-level data tables ride into every step's map expansion */
   const fileArrays = collectArrayDecls(src);
-  const strict = UNROLLED_SLUGS.has(slug);
+  /* opts.strict: fixture override — a scene NOT yet in UNROLLED_SLUGS can be
+   * proven through the strict pipeline (the round-6 selftests) without
+   * changing the live gate's scope. Default stays the slug set. */
+  const strict = opts.strict ?? UNROLLED_SLUGS.has(slug);
   const stepRe = /^export function (\w+)\(/gm;
   const marks = [];
   let m;
@@ -1281,10 +1342,20 @@ function extractScene(slug, stepsSrc, labels) {
   }));
 
   const report = { slug, steps: [], texts: 0, targets: 0, skipped: 0, skips: {}, findings: [], contain: [], contained: 0, pillsChecked: 0, mrowsChecked: 0, rectsChecked: 0, glyphsChecked: 0 };
-  const skipIt = (why) => { report.skipped++; report.skips[why] = (report.skips[why] ?? 0) + 1; };
+  /* per-site skip visibility (SCENE_OVERLAP_SITES=<slug>): where a skip lives
+   * (step + element snippet), so the next resolution round is aimed — the
+   * scene-level verbose map only carries why-tag counts. */
+  let curStepName = "?";
+  const skipIt = (why, hint) => {
+    report.skipped++; report.skips[why] = (report.skips[why] ?? 0) + 1;
+    if (process.env.SCENE_OVERLAP_SITES === slug) {
+      console.log(`  [site] ${curStepName} ${why} :: ${(hint ?? "").replace(/\s+/g, " ").slice(0, 140)}`);
+    }
+  };
   const locals = LOCAL_GLYPHS[slug] ?? {};
 
   for (const step of steps) {
+    curStepName = step.name;
     const texts = [];
     const targets = [];
     const rectBoxes = []; /* authored card/pill rects — containment parents (P0b) */
@@ -1304,7 +1375,7 @@ function extractScene(slug, stepsSrc, labels) {
         const ctxEn = {}, ctxAr = {};
         const en = resolveChild(mm[2], labels, "en", consts, ctxEn);
         const ar = resolveChild(mm[2], labels, "ar", consts, ctxAr);
-        if (en == null || ar == null) { skipIt("lbl-label"); continue; }
+        if (en == null || ar == null) { skipIt("lbl-label", mm[0]); continue; }
         if (el.x == null || el.y == null || el.size == null) { skipIt("lbl-pos"); continue; }
         const key = (mm[2].match(/L\.(\w+)/) || [])[1] ?? ctxEn.constKey ?? null;
         texts.push({ x: el.x, y: el.y, size: el.size, weight: el.weight, anchor: el.anchor, textEn: en, textAr: ar, key, where: `Lbl@${el.x},${el.y}` });
@@ -1373,7 +1444,7 @@ function extractScene(slug, stepsSrc, labels) {
     for (const mm of body.matchAll(/<(?:motion\.)?circle\b([^>]*?)\/>/g)) {
       const numA = makeAttrNum(consts, strict);
       const cx = numA(mm[1], "cx"), cy = numA(mm[1], "cy"), rRaw = numA(mm[1], "r");
-      if (cx == null || cy == null || rRaw == null) { skipIt("circle-pos"); continue; }
+      if (cx == null || cy == null || rRaw == null) { skipIt("circle-pos", mm[0]); continue; }
       const rr = rRaw + 1.5;
       const box = { x1: cx - rr, x2: cx + rr, y1: cy - rr, y2: cy + rr };
       if (!mm[0].startsWith("<motion.") && /\bfill=\{?["']?none["']?\}?/.test(mm[1])) {
@@ -1385,7 +1456,7 @@ function extractScene(slug, stepsSrc, labels) {
     /* Device glyphs */
     for (const mm of body.matchAll(/<Device\b([^>]*?)\/>/g)) {
       const el = parseAttrs(mm[1], labels, "en", consts, strict);
-      if (el.x == null || el.y == null || !el.kind || !DEVICE_EXTENTS[el.kind]) { skipIt("device"); continue; }
+      if (el.x == null || el.y == null || !el.kind || !DEVICE_EXTENTS[el.kind]) { skipIt("device", mm[0]); continue; }
       const ext = DEVICE_EXTENTS[el.kind];
       const sc = el.scale ?? 1;
       targets.push({
@@ -2089,6 +2160,57 @@ ok(`no un-allow-listed containment violation in any networking phone scene (AR+E
   const staleTailRep = extractScene("tls", staleTail, tlsLabelsMod.TLS_SCENE_LABELS);
   ok(`selftest (red-before): the opaque interpolation refuses (skipped ${staleTailRep.skipped} > 0 \u2014 the round-5 tail fix renders literal tails, never unknown expressions)`.replace("\\u2014", "\u2014"), staleTailRep.skipped > 0);
   ok(`selftest (green-after): the live tls holds ZERO un-allow-listed firings at AR and EN`, live.find((f) => f.scene === "tls") == null && liveContain.find((f) => f.scene === "tls") == null);
+}
+
+/* ---------- selftest: P0b-unroll round 6 (router-switch) ----------
+ * The machinery (trailing ` as const` strip; the bindElement attr-name guard;
+ * step-local OBJECT consts + member attrs; the literal-arithmetic ternary
+ * fold) is proven on the router-switch source through the strict pipeline via
+ * opts.strict. The scene itself stays LEGACY in the live gate (pin 63 holds):
+ * resolving it EXPOSES a real pre-existing containment debt — the 10 MAC-row
+ * labels poke 15.6 u above their 42 u rows (authored y = 260 + 50i vs the row
+ * center 273 + 50i) — and that file is w2b's active lane (ORDERS 00:40). The
+ * slug + pin 63 → 55 land right after w2b centers the labels (msgs note
+ * 20261101T0130Z). Red-before per mechanism below. */
+{
+  const rs = reports.find((r) => r.slug === "router-switch");
+  ok(`selftest (live): router-switch stays legacy at 8 honest skips (device=5 lbl-label=2 circle-pos=1) — strict blocked on w2b's MAC-row label centering`, rs.skipped === 8 && rs.skips.device === 5 && rs.skips["lbl-label"] === 2 && rs.skips["circle-pos"] === 1);
+  ok(`selftest (green-after): the live router-switch holds ZERO un-allow-listed firings at AR and EN`, live.find((f) => f.scene === "router-switch") == null && liveContain.find((f) => f.scene === "router-switch") == null);
+
+  const rsLabelsMod = await import(path.join(NET, "router-switch-labels.ts"));
+  const rsSrc = fs.readFileSync(path.join(NET, "router-switch-scene-mobile-steps.tsx"), "utf8");
+  const strictRs = { strict: true };
+
+  /* the machinery resolves every site when strict is ON (the post-unroll shape) */
+  const strictRep = extractScene("router-switch", rsSrc, rsLabelsMod.ROUTER_SWITCH_SCENE_LABELS, strictRs);
+  ok(`selftest (unroll): router-switch strict skips 8 → ${strictRep.skipped} — the round-6 machinery resolves every dynamic site`, strictRep.skipped === 0);
+  ok(`selftest (unroll): the 5 MAC rows + 5 port labels resolved (texts ${strictRep.texts} ≥ 26 — was 16 pre-unroll)`, strictRep.texts >= 26);
+  ok(`selftest (unroll): the mapped devices joined the overlap surface (targets ${strictRep.targets} ≥ 34 — was 17)`, strictRep.targets >= 34);
+
+  /* red-before 1 (as-const strip): an opaque member value refuses the parse */
+  const staleKind = rsSrc.replace('kind: "laptop" as const, color: CYAN },', 'kind: laptopKind(), color: CYAN },');
+  ok(`selftest (fixture): the opaque-kind patch applied (the Lan devs member → laptopKind() — the pre-round-6 refusal shape)`, staleKind !== rsSrc && staleKind.includes("laptopKind()"));
+  const staleKindRep = extractScene("router-switch", staleKind, rsLabelsMod.ROUTER_SWITCH_SCENE_LABELS, strictRs);
+  ok(`selftest (red-before): the opaque member refuses the as-const strip (skipped ${staleKindRep.skipped} = the unexpanded Lan map's device site)`, staleKindRep.skipped === 1 && staleKindRep.skips.device === 1);
+
+  /* red-before 2 (object-const mechanism): an opaque SW refuses the member attr */
+  const staleSw = rsSrc.replace("const SW = { x: 250, y: 300 };", "const SW = swPos();");
+  ok(`selftest (fixture): the opaque-SW patch applied (swPos() — the pre-round-6 shape)`, staleSw !== rsSrc && staleSw.includes("const SW = swPos();"));
+  const staleSwRep = extractScene("router-switch", staleSw, rsLabelsMod.ROUTER_SWITCH_SCENE_LABELS, strictRs);
+  ok(`selftest (red-before): the opaque SW refuses the member attr x={SW.x} (skipped ${staleSwRep.skipped} = the Flood switch alone)`, staleSwRep.skipped === 1 && staleSwRep.skips.device === 1);
+
+  /* red-before 3 (arithmetic ternary fold): an opaque condition refuses the fold */
+  const staleTern = rsSrc.replace('kind={i % 2 ? "pc" : "laptop"}', 'kind={altKind(i)}');
+  ok(`selftest (fixture): the opaque-ternary patch applied (altKind(i) — the honest-skip shape)`, staleTern !== rsSrc && staleTern.includes("altKind(i)"));
+  const staleTernRep = extractScene("router-switch", staleTern, rsLabelsMod.ROUTER_SWITCH_SCENE_LABELS, strictRs);
+  ok(`selftest (red-before): the opaque condition refuses the arithmetic fold (skipped ${staleTernRep.skipped} = the 5 Flood map devices)`, staleTernRep.skipped === 5 && staleTernRep.skips.device === 5);
+
+  /* red-before 4 (attr-name guard is load-bearing, not a loosening): a real
+   * bare-value usage still refuses — x={d} keeps its honest skip */
+  const staleBare = rsSrc.replace('<Device x={75} y={d.y} kind={d.kind} color="var(--ink-2)" scale={0.95} />', "<Device x={75} y={d.y} kind={d.kind} color={d} scale={0.95} />");
+  ok(`selftest (fixture): the bare-value patch applied (Team color={d} — a real bare usage of the bound element)`, staleBare !== rsSrc && staleBare.includes("color={d}"));
+  const staleBareRep = extractScene("router-switch", staleBare, rsLabelsMod.ROUTER_SWITCH_SCENE_LABELS, strictRs);
+  ok(`selftest (red-before): the bare usage still refuses (skipped ${staleBareRep.skipped} = the unexpanded Team map's device site)`, staleBareRep.skipped === 1 && staleBareRep.skips.device === 1);
 }
 
 console.log(`scene-overlap: ${reports.length} scenes · ${totalTexts} texts × ${totalTargets} boxes checked (AR+EN) · ${live.length} un-allow-listed overlap(s) · ${totalContained} containment + ${totalPills} pill contracts + ${totalMrows} panel rows · ${reports.reduce((a, r) => a + r.rectsChecked, 0)} container pairs + ${reports.reduce((a, r) => a + r.glyphsChecked, 0)} glyph checks (${liveContain.length} un-allow-listed) · ${totalSkipped} dynamic sites skipped (ratchet ${SKIPPED_RATCHET})`);

@@ -3,6 +3,12 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 00:40 Berlin Nov 1 — review: w7 3bc93a81 + 223e63da, w2 b021c9ae + 9cfa5ad7
+- w7 dock-clearance: PARTIAL. Good: the law is appended at the end of test:ci, nothing was removed, the raw logs were dropped, and the play, prev and next buttons are clear at 390. Defect in after/dock-router-switch-ar-390: the lifted «بيتا» pill and the FAB now sit on the narration card. The step title is cut to «…ي الواحد» and the first body line is hidden. Extend the law: the pill and FAB must not intersect the narration title or text rects at 390 and 360. Fix it, then re-shoot AR and EN.
+- w2 b021c9ae router-switch FL1-box2: PARTIAL. At 390 AR the chip «إطار إلى MAC الهاتف» still lies across the wires from the top laptop and the left laptop to the switch, so bbox ∩ polyline ≠ ∅ at the phone width. Either the law doesn't cover 390 or the chip is exempt. w2b owns this now: make the law cover 390 and 360, then fix it.
+- w2 9cfa5ad7 handover to w2b: noted. The old w2 chat is retired; only w2b works the networking lane from now on.
+- Token grep: 0. No gate was weakened.
+
 ## 00:27 Berlin Nov 1 — review: w0 89f24217, w7 41351c23, w2b 8fe16ea1
 - w0 89f24217 (r2 re-shoot after the frames settle): ACCEPTED. On py-functions-844-r2-after, the crossfade wash and the stray ∞ are gone and the boxes are filled. Step 3 matches its code: line 1 `return greeting` is highlighted, line 2 is dimmed, and result = 'أهلاً سارة'. Remaining defects, still in w0's lane: (a) the narration card's last line is clipped at 844 landscape («…print("لن يعمل") بعده» is cut through the middle), so the card must scroll or fit; (b) the chip «يُنهيreturn» has no space between the Arabic word and `return`; isolate `return` with a bidi isolate and add a space.
 - w7 41351c23 (dock-clearance law born RED): ACCEPTED as the red stage. The before PNGs show the defect: on vpn s4 at ar-390, the «بيتا» pill sits on the play and next buttons, and the FAB covers the narration. Next: fix it, turn the law green and wire it into test:ci in the same commit, then add after PNGs in AR and EN at 390 and 360. Note: gates-batch1.txt is 20k lines. Don't commit raw battery logs; keep a summary of 50 lines or fewer.

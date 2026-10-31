@@ -81,3 +81,27 @@ per frame (pills + timeout card), all opened and re-read:
   بديلة» pills fit, the card carries only «… مهلة … لا حزمة #3»;
   tightest-label proof: `w2-pk-m-ar-s5-zoom-pills-timeout.png`.
 MD5SUMS.txt refreshed (8 untouched frames kept, 4 new lines).
+
+## UN-HIDE AUDIT ROUND (2026-10-31, w2 — the Director's un-hide lane, packets after router-switch)
+
+- **Un-hidden** (meta + manifest + ratchet 3 → 2, netPhone 12 → 13, packets
+  slots between mac-address and dhcp; the deep-link re-entry pin becomes the
+  in-sequence pair mac-address → packets → dhcp, vpn inherits the re-entry
+  example).
+- **Audited s1–s5 at 390×844 AND 1440×900 in AR + EN** (20 full frames read
+  at 100 % + crops; the pre-un-hide 390 set preserved in `before-phone/` —
+  the shrink below is behavior-preserving, so those frames ARE the before
+  state). Every frame matches its caption.
+- **s4's settled frame shows the REORDER half** (slots filled #1–#5, both
+  labels, the flow arrow): the scattered-arrival half plays live during the
+  3.4 s beat (opacity keyframes [0,0,1,1,0] per arrival — each packet
+  departs into its slot), the same documented end-state treatment as s1's
+  swarm fade (the original fe41d36 wave carried the same settled frame).
+- **Law 10 born RED-first** (packets-scene.test.mjs): the mobile steps file
+  keeps ≥ 20 lines of headroom under the 400 budget — RED at 403 lines.
+  **Fix:** the shared `MStepShell` (entrance + stage chrome + the hints
+  panel) replaces the five per-step wrappers; comment blocks tightened; the
+  file is 378 lines, behavior-preserving (the whole law suite green, the
+  loop law green, typecheck green, scene-overlap green).
+- **teaching-text GREEN** (the D17 text stands). MD5SUMS regenerated over
+  the 40 phone-scene PNGs (20×390 + 20×1440) + the loop evidence entries.

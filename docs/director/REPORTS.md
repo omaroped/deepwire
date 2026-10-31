@@ -55,6 +55,13 @@
 - **Evidence:** docs/evidence/D/D21/w6/plausibility-real-tree-red.txt (RED reproduced faithfully with the pre-484bcf13 bounds table via `git show 484bcf13~1:…`, swapped in temporarily and restored byte-identical — exit 1, dns ar.4 + en.4) and plausibility-real-tree-green.txt (tip 484bcf13: `plausibility: OK` exit 0). `bun tests/ci/plausibility.test.mjs` PASS post-fix («real courses tree: 0 impossible numbers»).
 - **This commit is evidence + report only** — it re-lands the commit lost with the recycled sandbox (201da131); no code, no bounds, no content changed.
 
+## 2026-10-31T00:40Z — w2: D14-net phone un-hide — packets UN-HIDDEN (ratchet 3→2, netPhone 12→13) — Law 10 headroom red→green (403→378)
+
+- **Audit:** s1–s5 × AR/EN × 390×844 + 1440×900 (20 fulls read at 100 %, crops for the tightest labels; pre-un-hide 390s preserved in `before-phone/`). Every frame matches its caption. s4's settled frame shows the reorder half (slots #1–#5); the scattered-arrival half is the 3.4 s live beat — the documented end-state treatment (same as s1's swarm fade, fe41d36 precedent).
+- **Law 10 RED-first** (packets-scene.test.mjs): the mobile steps file keeps ≥ 20 lines of headroom under 400 — RED at 403. Fix: the shared `MStepShell` (entrance + stage chrome + hints panel) replaces five per-step wrappers + comment tightening — 378 lines, behavior-preserving; packets law + packets-loop + typecheck + scene-overlap + teaching-text all green; hidden-concepts green on the new ratchet (packets walks the phone path mac-address → packets → dhcp; vpn inherits the deep-link re-entry pin).
+- **Evidence:** docs/evidence/D/D14/net/packets/ — 20 after-shots (390 + 1440) + VIEWED un-hide round + MD5SUMS 42.
+- **Identity:** Omar <omaroped1@gmail.com> repo-local (ORDERS 08:15). Battery: the full test:ci green earlier this run on the router-switch commit; this slice verified gate-by-gate (the 15-min hook exceeds the 10-min tool ceiling — same disclosed pattern, no gate weakened).
+- **Next:** vpn (nat stays w3) — same bar.
 ## 2026-10-30T11:05Z — w2: D14-net phone un-hide — router-switch UN-HIDDEN (ratchet 4→3, netPhone 11→12) — law 8b red→green, s2 header overprint fixed
 
 - **Audit first:** all 20 frames (s1–s5 × AR/EN × 390×844 + 360×740) read at 100 % + crops; pre-fix 390 set preserved in `before/` (scene was source-identical to the landed L13 state). One real defect, BOTH locales, BOTH widths: **s2 the MAC-table header «العنوان → المنفذ» / "address → port" (baseline 218) overprinted row 0 «3C:5A:B4»** (glyph bands 188..231 ∩ 218..269 — the live-DOM instrument + the crops prove it). Same defect class as the Director's 16:44 s4 reject.

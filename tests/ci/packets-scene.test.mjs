@@ -101,4 +101,14 @@ ok("the barrel re-exports every step the scene wires", ["MStepDissolve", "MStepA
 ok("the desktop scene stays within its 467-line baseline (ratchet: shrink only)", SCENE.split("\n").length <= 467, `got ${SCENE.split("\n").length}`);
 ok("no mobile-steps line exceeds 160 chars (readable headers law)", STEPS.split("\n").every((l) => l.length <= 160));
 
+/* ---------- Law 10 (R7, un-hide audit 2026-10-31): the mobile steps
+   file keeps ≥ 20 lines of headroom under the 400-line budget (the
+   ORDERS 06:15 headroom rule — the 402-line file blocked the shared
+   file-size gate's spirit and left no room for the un-hide round).
+   RED on the live tree at 402. ---------- */
+ok(
+  `the packets mobile steps file stays ≤ 380 lines (≥ 20 headroom under 400; got ${STEPS.split("\n").length})`,
+  STEPS.split("\n").length <= 380
+);
+
 process.exit(failures() === 0 ? 0 : 1);

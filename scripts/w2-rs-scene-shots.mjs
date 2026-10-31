@@ -58,7 +58,7 @@ for (const lang of ["ar", "en"]) {
     };
     let page = null;
     let gatesOk = !DESKTOP; /* mobile passes by default; desktop must earn it */
-    for (let attempt = 1; attempt <= (DESKTOP ? 3 : 1) && !gatesOk; attempt++) {
+    for (let attempt = 1; attempt <= (DESKTOP ? 3 : 1); attempt++) {
       if (page) await page.close();
       page = await browser.newPage({ viewport: { width: W, height: H } });
       await page.goto(`${BASE}/${lang}/networking/router-switch?step=${step}`, { waitUntil: "networkidle", timeout: 90000 });
@@ -122,6 +122,7 @@ for (const lang of ["ar", "en"]) {
         }, { mark: MARKS[lang][step], others: [1, 2, 3, 4, 5].filter((n) => n !== step).map((n) => MARKS[lang][n]) });
         await page.waitForTimeout(500);
       }
+      if (gatesOk) break;
     }
     if (!gatesOk) failures.push(`s${step} ${lang}: stage gates never passed (marker painted + others gone)`);
     /* the settle wait: the mobile composition is step-static (long settle);

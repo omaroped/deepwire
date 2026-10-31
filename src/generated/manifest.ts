@@ -246,7 +246,7 @@ export const GENERATED_CONCEPTS = [
     "titleEn": "Packets",
     "tagline": "كيف تسافر البيانات فعليًا",
     "taglineEn": "How data actually travels",
-    "phoneHidden": true
+    "phoneHidden": false
   },
   {
     "id": "nat",

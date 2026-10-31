@@ -1,32 +1,41 @@
 "use client";
 
-/* ============================================================
-   Packets scene — MOBILE step views (L13; ORDERS 17:11
-   phone-scenes lane, w2 slice — claim D14-net-phone-packets).
-   See packets-scene-mobile.tsx for the contract. Five authored
-   vertical compositions in the desktop 960×540 viewBox (rendered
-   ≈ 340 px wide at 390 → in-SVG text ≥ 38 u ≥ 12.7 px at 390 /
-   ≥ 12.3 px at 360). All prose from packets-labels.ts existing
-   keys only (AR first); IPs, seq numbers and ports are
-   direction-neutral tokens.
+/* Packets scene — MOBILE step views (L13; ORDERS 17:11 lane, w2 — claim
+   D14-net-phone-packets; contract in packets-scene-mobile.tsx). Five
+   authored vertical compositions in the desktop 960×540 viewBox (≈ 340 px
+   at 390 → in-SVG text ≥ 38 u ≥ 12.7 px at 390 / ≥ 12.3 px at 360); all
+   prose from packets-labels.ts existing keys only (AR first); IPs, seq
+   numbers and ports are direction-neutral tokens. Step truths carried
+   from the desktop unchanged: the picture dissolving into 15 independent
+   packets (the diagonal fragment per tile), the packet anatomy (header
+   fields with real values + the payload), per-packet routing (three real
+   polylines through the router cloud, linear keyframes), arrival out of
+   order (#4,#1,#3,#5,#2) with the sequence numbers shelving into slots,
+   and loss → timeout → retransmit → completion. Phone omissions,
+   documented: the desktop magnifier lens ring (s2 shows the two cards
+   directly) and the desktop s1 Note card (the MHint carries it). */
 
-   Step truths carried from the desktop scene unchanged: the
-   picture dissolving into 15 independent packets (the diagonal
-   fragment per tile), the packet anatomy (header fields with
-   real values + the payload), per-packet routing (three real
-   polylines through the router cloud, linear keyframes), arrival
-   out of order (#4,#1,#3,#5,#2) with sequence numbers shelving
-   into slots in order, and loss → timeout → retransmit →
-   completion. Phone omissions, documented: the desktop magnifier
-   lens ring (s2 shows the two cards directly) and the desktop
-   s1 Note card (the MHint carries it).
-   ============================================================ */
-
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { Device, Wire, Lbl, Chip, Check, Cross } from "../shared";
 import { MStage, StageBg, MPanel, MHint } from "../robotics/rb-mobile-stage";
 import { INTRO, VISIBLE, SCENE_EASE as EASE } from "../motion";
 import type { PacketsLabels } from "./packets-labels";
+
+/* the shared step shell: entrance + stage chrome + the teaching panel */
+function MStepShell({ title, hints, children }: { title: string; hints: string[]; children: ReactNode }) {
+  return (
+    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
+      <MStage ariaLabel={title}>
+        <StageBg />
+        {children}
+      </MStage>
+      <MPanel>
+        {hints.map((h) => <MHint key={h} text={h} />)}
+      </MPanel>
+    </motion.div>
+  );
+}
 
 const CYAN = "var(--net-cyan)";
 const GREEN = "var(--net-green)";
@@ -103,9 +112,8 @@ const SCATTER: Array<[number, number, number]> = [
 
 export function MStepDissolve({ labels: L }: { labels: PacketsLabels }) {
   return (
-    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <MStage ariaLabel={L.title}>
-        <StageBg />
+      <MStepShell title={L.title} hints={[L.dissolveHint, L.dozensNote]}>
+        
         {/* state A: the assembled picture */}
         <motion.g initial={{ opacity: 1 }} animate={{ opacity: [1, 1, 0, 0] }} transition={{ duration: 1.6, times: [0, 0.45, 0.62, 1] }}>
           <Lbl x={480} y={92} size={38} fill="var(--ink-2)" anchor="middle">
@@ -123,12 +131,7 @@ export function MStepDissolve({ labels: L }: { labels: PacketsLabels }) {
             </g>
           ))}
         </motion.g>
-      </MStage>
-      <MPanel>
-        <MHint text={L.dissolveHint} />
-        <MHint text={L.dozensNote} />
-      </MPanel>
-    </motion.div>
+      </MStepShell>
   );
 }
 
@@ -141,9 +144,7 @@ export function MStepAnatomy({ labels: L }: { labels: PacketsLabels }) {
     { y: 448, label: L.seqLabel, value: "#7" },
   ];
   return (
-    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <MStage ariaLabel={L.title}>
-        <StageBg />
+      <MStepShell title={L.title} hints={[L.envelopeNote]}>
         {/* the header — label above value, never colliding */}
         <motion.g initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25, ...EASE }}>
           <Lbl x={250} y={140} size={38} weight={700} fill={CYAN} anchor="middle">
@@ -161,7 +162,6 @@ export function MStepAnatomy({ labels: L }: { labels: PacketsLabels }) {
             </g>
           ))}
         </motion.g>
-        {/* the payload */}
         <motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, ...EASE }}>
           <Lbl x={710} y={140} size={38} weight={700} fill={AMBER} anchor="middle">
             {L.payloadLabel}
@@ -174,11 +174,7 @@ export function MStepAnatomy({ labels: L }: { labels: PacketsLabels }) {
             {L.payloadContent}
           </Lbl>
         </motion.g>
-      </MStage>
-      <MPanel>
-        <MHint text={L.envelopeNote} />
-      </MPanel>
-    </motion.div>
+      </MStepShell>
   );
 }
 
@@ -201,9 +197,8 @@ export function MStepPaths({ labels: L }: { labels: PacketsLabels }) {
     [390, 366],
   ];
   return (
-    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <MStage ariaLabel={L.title}>
-        <StageBg />
+      <MStepShell title={L.title} hints={[L.pathsHint, L.noGroupTrip]}>
+        
         <Lbl x={480} y={80} size={38} fill="var(--ink-2)" anchor="middle">
           {L.routerReads}
         </Lbl>
@@ -238,12 +233,7 @@ export function MStepPaths({ labels: L }: { labels: PacketsLabels }) {
             </motion.g>
           );
         })}
-      </MStage>
-      <MPanel>
-        <MHint text={L.pathsHint} />
-        <MHint text={L.noGroupTrip} />
-      </MPanel>
-    </motion.div>
+      </MStepShell>
   );
 }
 
@@ -262,9 +252,8 @@ const DUR4 = 3.4;
 
 export function MStepReorder({ labels: L }: { labels: PacketsLabels }) {
   return (
-    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <MStage ariaLabel={L.title}>
-        <StageBg />
+      <MStepShell title={L.title} hints={[L.reorderHint]}>
+        
         <Lbl x={265} y={110} size={38} fill="var(--ink-2)" anchor="middle">
           {L.arrivalOrder}
         </Lbl>
@@ -309,11 +298,7 @@ export function MStepReorder({ labels: L }: { labels: PacketsLabels }) {
         <Lbl x={480} y={400} size={38} fill="var(--ink-2)" anchor="middle">
           {L.seqShort}
         </Lbl>
-      </MStage>
-      <MPanel>
-        <MHint text={L.reorderHint} />
-      </MPanel>
-    </motion.div>
+      </MStepShell>
   );
 }
 
@@ -322,9 +307,8 @@ export function MStepReorder({ labels: L }: { labels: PacketsLabels }) {
 export function MStepLoss({ labels: L }: { labels: PacketsLabels }) {
   const slots = [1, 2, 4, 5, 6];
   return (
-    <motion.div initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <MStage ariaLabel={L.title}>
-        <StageBg />
+      <MStepShell title={L.title} hints={[L.completeHint]}>
+        
         <Device x={95} y={300} kind="laptop" color={ACC} scale={1.2} />
         <Device x={865} y={300} kind="server" color={ACC} scale={1.2} />
         {/* the cloud + the two routes */}
@@ -348,23 +332,20 @@ export function MStepLoss({ labels: L }: { labels: PacketsLabels }) {
             {L.lostPacket}
           </Lbl>
         </motion.g>
-        {/* the timeout — a visible silence card, TEXT ONLY: the bare timer
-            arc read as a stray dot sitting on the card (ORDERS 16:44 Oct 29
-            reject) and the EN label ran into it — removed; the «…» carry
-            the waiting. Label centred in the card (x 715). */}
+        {/* the timeout — a visible silence card, TEXT ONLY: the bare timer arc
+            read as a stray dot on the card (ORDERS 16:44 reject) and the EN
+            label ran into it — removed; the «…» carry the waiting. */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.15, duration: 0.35 }}>
           <rect x={480} y={420} width={470} height={76} rx={14} fill="var(--panel)" stroke="var(--hairline)" strokeWidth={1.6} />
           <Lbl x={715} y={452} size={38} fill="var(--ink-2)" anchor="middle">
             {L.timeoutWait}
           </Lbl>
         </motion.g>
-        {/* the retransmit request (reverse dashed arrow) — the chip stays
-            left of the timeout card; explicit w from the calibration
-            tables (EN label 372.0 u + 22 u Chip padding = 394 ⇒ w=396;
-            the measure hook does not fire in the guided step view — the
-            nat s1 defect class) and y=438 opens a 16 u gap above the
-            replacement pill (the pill-on-pill touch the 16:44 review
-            rejected) */}
+        {/* the retransmit request (reverse dashed arrow) — chip left of the
+            timeout card; explicit w from the calibration tables (EN 372.0 u
+            + 22 = 394 ⇒ w=396; the measure hook does not fire in the
+            guided step view — the nat s1 defect class); y=438 opens a 16 u
+            gap above the replacement pill (the 16:44 pill-on-pill touch). */}
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.3, duration: 0.35 }}>
           <path d="M 740 372 C 540 400 300 400 170 342" fill="none" stroke={VIOLET} strokeWidth={2.2} strokeDasharray="7 7" />
           <path d="M 180 352 L 168 338 L 184 334" fill="none" stroke={VIOLET} strokeWidth={2.2} strokeLinecap="round" />
@@ -387,16 +368,11 @@ export function MStepLoss({ labels: L }: { labels: PacketsLabels }) {
           <Check x={910} y={60} size={38} color={GREEN} />
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 4.5, duration: 0.4 }}>
-          {/* explicit w from the calibration tables (EN label 340.9 u +
-              22 u = 362.9 ⇒ w=364); the label drops the «fresh route»
-              tail — the amber dashed path IS the fresh route, drawn on
-              stage */}
+          {/* explicit w from the calibration tables (EN 340.9 u + 22 = 362.9 ⇒
+              w=364); the label drops the «fresh route» tail — the amber
+              dashed path IS the fresh route, drawn on stage */}
           <Chip x={270} y={508} label={L.replacement} color={AMBER} fontSize={38} h={54} w={364} />
         </motion.g>
-      </MStage>
-      <MPanel>
-        <MHint text={L.completeHint} />
-      </MPanel>
-    </motion.div>
+      </MStepShell>
   );
 }

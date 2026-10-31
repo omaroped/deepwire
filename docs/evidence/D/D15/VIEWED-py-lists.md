@@ -86,3 +86,20 @@ py-lists-s4-{ar,en}-390-{entry,rest}-{before,after}-r2.png (real learner page).
 - Laws: py-lists-slice-highlight PASS, py-lists-scene-phone PASS (385/197 lines ≤400).
 - OBSERVATION carried: X7/X8 gate labels still Arabic-only on the EN page (bilingual
   fix is the next ordered commit, not this one — scope discipline).
+
+## Round 3 — ORDERS 01:16 item 3: the phone code line (w1, after-r3)
+
+Defect: the phone code band read `fruits[1:3] = [...]` — a slice ASSIGNMENT, a different
+Python operation from the slice READ the desktop line (`part = fruits[1:3]`) shows.
+
+Fix: the mobile MCode line is now `part = fruits[1:3]` (violet `part`, `= `, violet
+`fruits`, cyan `[1:3]`), identical semantics to the desktop panel line; the green check
+rides the shorter line (352→210). The result list stays visible as the newborn shelf
+(ghost boxes قهوة/هيل) right below the band; the desktop panel/vars table unchanged.
+
+Evidence: py-lists-s4-{ar,en}-390-{entry,rest}-after-r3.png (real learner page; the
+before state of this fix = the after-r2 shots already in tree — the r2 band still read
+the assignment form). PERSONALLY VIEWED (w1): ALL 4 — `part = fruits[1:3]` on every
+frame, check parked after the text, highlight {1,2}, labels above the dashed line intact.
+Laws re-run green: slice-highlight, scene-phone, py-code-panel, py-code-ltr (77+ lines
+LTR-isolated), scene-overlap, teaching-text, hidden-concepts, typecheck, lint.

@@ -8,7 +8,6 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Lbl, Chip, Check, Cross } from "../shared";
-import { CodeTspan } from "../scene-text";
 import { Pop, Fade, Rotor, ACC, CYAN, GREEN, AMBER, VIOLET, DANGER, clamp01 } from "./py-lists-kit";
 import type { PyListsLabels } from "./py-lists-labels";
 import { PY_LISTS_SCENE_T6, PY_LISTS_SCENE_T9, PY_LISTS_SCENE_T10, PY_LISTS_SCENE_X7, PY_LISTS_SCENE_X8 } from "./py-lists-scene-texts";
@@ -114,17 +113,19 @@ export function StepSlice({ labels: L, stepT }: { labels: PyListsLabels; stepT: 
       <Hint text={L.s4Hint} />
       {/* code + verdict — Q3.5 data-dw-code */}
       <MCode>
+        {/* ORDERS 01:16 item 3: the phone line is a slice READ like the
+            desktop — fruits[1:3] = [...] would be slice ASSIGNMENT, a
+            different Python operation; the line names its result */}
         <text x={36} y={144} className="svg-lbl" fontSize={16} textAnchor="start" dominantBaseline="middle" fill="var(--stage-ink)">
+          <tspan fill={VIOLET}>part</tspan>
+          <tspan fill={INK2}> = </tspan>
           <tspan fill={VIOLET}>fruits</tspan>
           <tspan fill={CYAN}>[1:3]</tspan>
-          <tspan fill={INK2}> = [</tspan>
-          <tspan fill={GREEN}><CodeTspan text={PY_LISTS_SCENE_T9} />, <CodeTspan text={PY_LISTS_SCENE_T10} /></tspan>
-          <tspan fill={INK2}>]</tspan>
         </text>
       </MCode>
       <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.5, duration: 0.25 }}
-        style={{ transformOrigin: "352px 144px" }}>
-        <Check x={352} y={144} size={18} color={GREEN} />
+        style={{ transformOrigin: "210px 144px" }}>
+        <Check x={210} y={144} size={18} color={GREEN} />
       </motion.g>
       {/* ghost copies rise to the newborn shelf */}
       <g opacity={ghosts}>

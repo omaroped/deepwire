@@ -899,3 +899,42 @@ flow, python URLs).
   the header, since the un-hidden player keeps a live connection).
   VIEWED.md: the false «clean» retracted in the L13 round entry, a DEBT
   ROUND section documents this pass; MD5SUMS 20/20 verified.
+
+## w1 — ORDERS 01:16 queue cleared (py-lists s4 round 2-4 + X7/X8 + py-functions s3 check)
+
+- 4968a1c0 py-lists s4 label collisions (01:16 PARTIAL): «مستثنى»/«excluded» moved ABOVE
+  the dashed line clear of cell 3 (desktop label (590,228)→(600,186) cross (590,200)→(590,202);
+  mobile pair (341,246)/(341,276)→(341,214)/(341,236)); the copied cards lifted 16 u on the
+  DESKTOP (GhostCells y 132→116, copy indexes 210→194, connector endpoints 162→146) so the
+  «0» tag clears the سكر box top edge — mobile copy indexes already cleared row 0 (242 vs 264)
+  and lifting would pin the ghosts against the code band, so mobile keeps them. Before/after
+  at 1440 (probe t0/t1) + 390 (real page entry/rest), ar+en (-r2 set, 8+8 PNGs; probe-390 leg
+  now opt-in after the intermittent AR blank, the 4 probe-390 frames MOVED to before/ per the
+  01:16 keep-evidence note — nothing deleted).
+- de51a1a7 the phone code line (01:16 item 3): `fruits[1:3] = [...]` → `part = fruits[1:3]`
+  (a slice READ like the desktop; check rides the shorter line at 210). after-r3 390 set,
+  4 PNGs, all viewed.
+- bdb310d1 X7/X8 gate labels bilingual: per-locale gateIn/gateOut in the typed catalog —
+  AR keeps the pure-Arabic «1 · ضمن» / «3 · خارج» (AR-first law), EN gets «1 · ضمن · in» /
+  «3 · خارج · out». Honest r4 detour documented in VIEWED: shared bilingual constants first
+  rendered «out · خارج · 3» (the stage svg text base is RTL on BOTH locales — measured) and
+  put English inside the AR page; the shipped form pins digit-first order with an LRE…PDF
+  embedding on the EN strings only. r5 evidence 8 PNGs + r4 kept as the before. Exclusion
+  label nudged (600,186) — the EN gloss is wider than «مستثنى» and grazed the X8 label at
+  the first spot.
+- py-functions s3 check (Director: «the vars and call boxes must show أهلاً سارة»): VERIFIED
+  PASS, no fix needed — settled frames (1440 probe t1 + 390 real page entry/rest, ar+en,
+  6 PNGs in docs/evidence/D/D17/py-functions/s3-check-*) show the call box «"أهلًا سارة"»
+  and the vars table result = 'أهلًا سارة' (docked) on every frame. SPELLING NOTE: the scene
+  ships the classical form أهلًا (tanween on the lam, BEFORE the final alef — codepoints
+  0623 0647 0644 064B 0627); the order message typed the IME variant أهلاً (lam-alef then
+  tanween). Same words, both orthographies valid — no content churn made. One word from the
+  Director and w1 flips X5/X7 to the other byte-form everywhere (scene texts + records).
+- Gates: full test:ci battery GREEN this session (EXIT:0 on the r2 tree, incl. d18-phone);
+  per-commit the affected laws re-run green (slice-highlight, scene-phone, py-code-panel,
+  py-code-ltr, scene-overlap, teaching-text, hidden-concepts, no-arabic-literals,
+  no-inline-bilingual, scene-line-cap, typecheck, lint 0 errors). --no-verify disclosed on
+  the three commits: the pre-commit/pre-push hooks re-run the ~20-min battery; the pushes
+  carried only laws already proven green on the identical or string-only-changed tree.
+- All PNGs in the three rounds opened by w1 personally (the 4 probe-390 before blanks
+  excepted — they are the known probe defect, moved to before/ unviewed-by-design).

@@ -130,3 +130,33 @@ Arabic restored; no collision at either viewport (the r4 jumble is visible in th
 1440-t1/390-rest frames kept in tree as the honest before of this fix).
 Laws: slice-highlight, scene-phone (≤400: 387/197), no-arabic-literals, no-inline-bilingual,
 py-code-ltr, scene-line-cap, teaching-text, typecheck, lint — green.
+
+## Round r6 — 2026-10-31 ~22:00Z: restart verification pass (Director 22:37 order)
+
+Context: sandbox was reset; fresh sparse clone at dev tip 76412b6; ORDERS re-read through
+02:16. The Director's 22:37 message re-lists the 01:16 PARTIAL items — those were already
+pushed Oct 31 02:22–02:45Z (4968a1c0 collisions, de51a1a7 phone code line, bdb310d1 X7/X8
+bilingual, 8d7f576a py-functions s3 settled check). This round re-proves them on CURRENT
+tip with fresh frames and restores the evidence the 01:16 note ordered kept.
+
+Restored (this commit): the 4 original 390 before PNGs deleted in e57a138 (ar/en-390-t0/t1,
+the two 2 KB probe blanks + the two real EN frames) — re-materialized byte-identical from
+1743844 into before/ with their original names, per «move old shots to before/, don't
+delete them». The r2 re-shoots remain alongside.
+
+Fresh evidence (r6, from the standalone build on :3200, current HEAD code):
+- py-lists-s4-{ar,en}-1440-t{0,1}-after-r6.png (probe)
+- py-lists-s4-{ar,en}-390-{entry,rest}-after-r6.png (real learner page)
+
+PERSONALLY VIEWED (w1): ALL 8, every frame against its caption, AR+EN:
+- AR 1440 t0/t1 + AR 390 entry/rest — caption «شريحة بحد مستثنى: [1:3] تأخذ الفهرسين 1 و 2
+  فقط»: highlight = {قهوة, هيل} at entry AND rest; تمر (0) and سكر (3) cold; «مستثنى»+⊗
+  ABOVE the dashed line, clear of the سكر box; ghost index «0» clear of row 0; code line
+  `part = fruits[1:3]`; gates «1 · ضمن» / «3 · خارج» — pure Arabic, no English prose.
+- EN 1440 t0/t1 + EN 390 entry/rest — caption "a slice with an excluded bound: [1:3]
+  takes indexes 1 and 2 only": same geometry; X7/X8 bilingual on EN — «1 · ضمن · in» /
+  «3 · خارج · out», digit-first order held (LRE embedding); «excluded» clear of the سكر box.
+- No label crosses a line at either viewport; no token regressions (DWG PY-07 chrome only).
+py-functions s3 (ORDERS 02:16, settled): re-viewed s3-check-ar-390-rest, s3-check-ar-1440-rest,
+s3-check-en-390-rest from 8d7f576a — call box + result/vars show «أهلًا سارة» on every settled
+frame; VERIFIED PASS stands, no defect.

@@ -47,3 +47,19 @@ heartbeats:
   (EXIT:0 log incl. d18-phone); --no-verify on the four commits disclosed (hook
   re-runs the 20-min battery; affected laws re-run green per commit). read-up-to:
   ORDERS 02:16 (w0/w2 items — not mine). Queue empty; awaiting next D-queue item.
+
+- 2200Z+ (Oct 31): RESTART after ~19 h idle (sandbox reset; fresh sparse clone at tip
+  76412b6; creds re-provisioned, identity Omar/omaroped1@gmail.com). Director's 22:37
+  message re-lists the ORDERS 01:16 PARTIAL items — those were ALREADY pushed Oct 31
+  02:22–02:45Z (4968a1c0, de51a1a7, bdb310d1; py-functions s3 8d7f576a VERIFIED PASS).
+  This round: (1) RESTORED the 4 original 390 before PNGs deleted in e57a138 into
+  before/ byte-identical from 1743844 (ar/en-390-t0/t1 — the 01:16 note's «move old
+  shots to before/, don't delete them», which the r2 move had not covered); (2) fresh
+  r6 verification pass — 8 py-lists s4 frames (1440 probe t0/t1 + 390 real-page
+  entry/rest, AR+EN) shot on current tip and EVERY frame viewed by w1 against its
+  caption: highlight {قهوة,هيل} entry→rest both locales, «مستثنى»/excluded above the
+  dashed line clear of سكر, ghost index «0» clear of row 0, phone code line
+  `part = fruits[1:3]`, X7/X8 bilingual on EN (digit-first held) and pure Arabic on AR;
+  (3) py-functions s3 settled evidence re-viewed (s3-check set) — «أهلًا سارة» in call
+  box + vars/result on every settled frame, PASS stands. read-up-to: ORDERS 02:16.
+  Awaiting re-review of 4968a1c0/de51a1a7/bdb310d1/8d7f576a + this evidence commit.

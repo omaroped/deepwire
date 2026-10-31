@@ -16,7 +16,7 @@ says it is done.
 ## 1. Accuracy of every animation
 - [ ] Every robotics concept (D4–D13) is rebuilt to DIRECTOR.md §5. Geometry, units (metres, degrees) and numbers are true, and the CI geometry laws pass.
 - [ ] No label crosses a line or another label, at 1440, 390 and 360 (`bbox ∩ polyline = ∅`).
-- [ ] Every networking header and table shows real field values (D16).
+- [x] Every networking header and table shows real field values (D16). — law `net-truth` (R1 placeholder tokens / R2 trailing-«…» paths / R3 blank cells, 13 concepts) born red 5 sites → GREEN 0, allow-list 0, wired in test:ci; fixes firewall cbb4ed96+da659035, tls 3207b61f, mac-address a2f67d80; evidence docs/evidence/D/D16/ (w2, ORDERS 02:16).
 - [ ] Every Python concept shows the code line that is running and the variables table (D15).
 
 ## 2. Motion: loops and step changes

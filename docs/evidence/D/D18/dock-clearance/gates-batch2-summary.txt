@@ -1,0 +1,22 @@
+# gates batch 2 — summary (raw log replaced per ORDERS 00:27: no raw battery logs)
+✓ selftest (red-before): the pair law sees the packets s5 «حزمة بديلة» pill 80×15u INTO the timeout card (on the rejected fixture)
+✓ selftest (red-before): the pair law sees the retransmit↔replacement pills merged (2u gap < 4u — they read as overlap at the review width; on the fixture)
+✓ selftest (red-before): the glyph law sees the timer dot sitting ON the «مهلة… لا حزمة #3» card (on the fixture)
+✓ selftest (green-after): the live tcp-udp holds ZERO un-allow-listed firings — the authored geometry is clean under the six laws
+✓ selftest (red-before): the glyph law fires on the stale s3 row dot (Dot@856,166 sits INSIDE rect@60,124 840×84 — the unroll removed the dots instead of allow-listing them)
+✓ selftest (red-before): the glyph law fires on the restored row bullet (Dot@92,300 sits INSIDE rect@60,270 320×60)
+✓ selftest (red-before): the glyph law fires on the restored r=130 ring (it swept 37.5u INTO the first SSIDS row)
+✓ sw version ratchet file exists
+✓ sw.js unchanged → VERSION unchanged (ratchet pin holds)
+✓ ratchet fingerprint uses sha256
+✓ offline copy lives in page-texts.ts (no-prose-literal law)
+✓ this law is wired into test:ci (ratchet)
+✓ must-fail fixture fails on ≥5 laws (not a vacuous pass)
+✓ detector passes a lawful worker (zero findings)
+d19-offline: PASS
+✓ debt ratchet: violation sites ≤ locked count (R16.3 — may only shrink)
+✓ control (no reduce): the ambient SMIL clock ADVANCES — the reduce law is not vacuous
+✓ control (no reduce): the framer pulse really oscillates — reduce law is not vacuous
+✓ declared chrome-debt hits ≤ 0 (got 0) — ratchet only shrinks
+a11y chrome law: PASS
+exit-verdict: a11y chrome law: PASS

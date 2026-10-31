@@ -1,0 +1,22 @@
+# gates batch 1 — summary (raw log replaced per ORDERS 00:27: no raw battery logs)
+✓ the slot columns sit where the equation law pins them (330 + i·98)
+✓ the caption rows sit where the stack law pins them (228 / 254)
+✓ py-operators-loop: all §6 loop laws green
+✓ the loop scales labels below 520 px (the D4l/nat law)
+✓ the scale factor is ×1.42 (the accepted law)
+tls-loop: PASS
+✓ the pulse span is 0.10 (the D14 seam law)
+✓ the loop scales labels below 520 px (the D4l/nat law)
+✓ the scale factor is ×1.42 (the accepted law)
+tcp-udp-loop: PASS
+tcp-udp-scene: PASS
+✓ the band law (no gap) rides the panel
+✓ py-libraries-loop: all §6 loop laws green (wide + phone compositions)
+✓ both geometries parse (the law pins BOTH drawn layouts)
+✓ py-variables-loop: all §6 loop laws green (wide + phone compositions)
+✓ the shared hidden-concepts count law matches the manifest (1 flagged)
+py-code-ltr render: PASS (212 data-dw-code nodes over 30 renders)
+✓ law E: 3 risky Latin tokens in the AR rtl strings (≥ 3)
+✓ law E: every risky token is LRI…PDI isolated
+tls-scene: PASS
+exit-verdict: ✓ no drone word in 210 robotics files (content, scenes, labels, quizzes, emitted records)

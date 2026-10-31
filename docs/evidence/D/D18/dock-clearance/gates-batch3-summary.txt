@@ -1,0 +1,22 @@
+# gates batch 3 — summary (raw log replaced per ORDERS 00:27: no raw battery logs)
+✓ §C ratcheted concept rb-sensors: production bank present
+✓ §C ratcheted concept rb-slam: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept rb-slam: yaml corpus present
+✓ §C ratcheted concept rb-slam: production bank present
+✓ §C ratcheted concept rb-vision: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept rb-vision: yaml corpus present
+✓ §C ratcheted concept rb-vision: production bank present
+✓ §C ratcheted concept rb-localization: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept rb-localization: production bank present
+✓ §C ratcheted concept rb-see-think-act: listed in the corpus manifest with at least one corpus
+✓ §C ratcheted concept rb-see-think-act: production bank present
+quiz-wrong-answer-why: ✓ every ratcheted quiz wrong answer explains why
+✓ robotics ratchet holds 15/15 (the owe-list is empty)
+✓ the robotics owe-list is empty (15/15 ratcheted)
+✓ python ratchet holds 15/15
+✓ networking ratchet holds 14/15 (tcp-udp is w5's lane)
+✓ the ratcheted robotics set excludes the owe-list
+rtl-arrows: PASS
+motion-jumpcut: PASS — the leave/enter contract holds everywhere
+d18-landscape: PASS
+exit-verdict: Bun v1.3.14 (Linux x64 baseline)

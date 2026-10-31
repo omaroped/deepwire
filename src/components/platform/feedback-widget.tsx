@@ -116,6 +116,7 @@ export function FeedbackWidget({ context, hidden }: { context: FeedbackContext; 
       {/* slide-out panel */}
       {open ? (
         <div
+          data-feedback-panel
           className="dw-sheet-up fixed bottom-24 start-4 z-[60] w-[min(380px,calc(100vw-2rem))] rounded-2xl border border-[var(--hairline)] bg-[var(--card)] p-4 shadow-2xl sm:start-5"
           role="dialog"
           aria-modal="false"

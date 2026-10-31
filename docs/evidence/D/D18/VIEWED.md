@@ -38,3 +38,29 @@ python/py-operators (the birth's worst row count). All PNGs read at 100 %.
 - The measurement rules that made the green honest (all in the law file): settled-scene sampling (framer entrances were masquerading as 6–10 px text), at-rest-only nodes (running animations skipped), effective-opacity walk (framer holds the last keyframe on an ANCESTOR — py-sets' dissolved duplicate sits on a <g opacity=0 scale=0.45> forever; computed opacity is not inherited), tap floor 44 px with touch-emulated contexts.
 - Shared fix: note-card.tsx mobile Note TITLE 14u → 16u (11.1px @360 → 12.7px) — announced to lead (msg 1115Z); blast radius = every Note on phone, robotics laws + scene-overlap green after.
 - Birth → final: 1121 rows / 158 keys → 0 rows. The 8-key frozen catalog may only shrink; it is now empty.
+
+## ROUND 3 — dock clearance (ORDERS 00:56 item 1 / Director IM Oct 31 23:05; 2026-10-31T235xZ)
+
+law-red.txt: dock-clearance law born RED — 130 rows (covered 50 / occluder 40 / panel-missing 20 / text-covered 20); router-switch + vpn@step=4 + packets + py-loops + rb-pid × {390×844, 360×740} × {ar, en} + negatives (nat phoneHidden, loop mode: dock absent, lift not engaged ✓). pillOverPlay=true measured on all 8 before shots (pill band [776..824] over play top 788 @390). law-green.txt after the fix: PASS, 0 rows.
+
+before/ (8 PNG, read at 100 %):
+- dock-router-switch-ar-390.png: RTL — the β feedback pill (bottom-start) sits ON the docked play button (red CTA circle half-hidden behind it); tutor FAB already lifted by w0's band (over the narration card corner).
+- dock-router-switch-en-390.png: LTR mirror — BETA pill covers the play button (its red sliver below the pill), dock transport start side.
+- dock-vpn-s4-ar-390.png: vpn at ?step=4 — β pill on the play button; scene mid-crossfade («إنشاء المنفذ الصحيح…»); dock controls 1x/4/5, restart, skip visible around the pill.
+- dock-vpn-s4-en-390.png: vpn s4 EN — BETA pill on the play button; «wrapper removed» + 10.0.1.20 frame visible; progress row s4 filled.
+- dock-router-switch-ar-360.png: same defect at 360×740 — β pill over the play button (red circle peeking bottom-start).
+- dock-router-switch-en-360.png: 360 EN — BETA pill on the play button, red sliver under the pill.
+- dock-vpn-s4-ar-360.png: 360 AR vpn s4 — β pill over the play button; «إنشاء المنفذ» step settled.
+- dock-vpn-s4-en-360.png: 360 EN vpn s4 — BETA pill on the play button, 4/5 counter at end side.
+
+after/ (8 PNG, read at 100 %, pill bottom 704 = 844−140 → the 8.75rem band, SAME line as the tutor FAB; play top 788 → 84 px clearance):
+- dock-router-switch-ar-390.png: play button fully visible in the dock; β pill lifted to the FAB's row (start corner), dock controls all clear.
+- dock-router-switch-en-390.png: play button clear; BETA pill on the lifted row over the next card's corner (fixed chrome at rest — content clears it at scroll-bottom per the law's text check, pb-52 band).
+- dock-vpn-s4-ar-390.png: play visible; β pill lifted; scene settled (wrapper + packet + «الرد يعود مغلّفًا»).
+- dock-vpn-s4-en-390.png: play visible; BETA pill lifted beside the tutor FAB; s4 frame matches the caption.
+- dock-router-switch-ar-360.png: play clear at 360; β pill on the lifted row.
+- dock-router-switch-en-360.png: play clear; BETA pill lifted (over the card corner at rest, band reserved at scroll-bottom).
+- dock-vpn-s4-ar-360.png: play clear; β pill lifted beside the FAB.
+- dock-vpn-s4-en-360.png: play clear; BETA pill lifted; 4/5 counter clear.
+
+law-green-rows.json: empty array — 0 failing rows on the full matrix.

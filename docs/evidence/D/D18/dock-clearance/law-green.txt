@@ -1,0 +1,174 @@
+… reusing the current standalone build
+✓ the standalone production server is up
+✓ networking/router-switch@390:ar: docked player present with ≥5 controls (anti-vacuous)
+✓ networking/router-switch@390:ar: feedback pill on screen (anti-vacuous)
+✓ networking/router-switch@390:ar: tutor FAB on screen (anti-vacuous)
+✓ networking/router-switch@390:ar: no floater rect covers any dock control
+✓ networking/router-switch@390:ar: elementFromPoint at every control centre lands in the control
+✓ networking/router-switch@390:ar: feedback panel renders with the data hook (anti-vacuous)
+✓ networking/router-switch@390:ar: open feedback panel covers no dock control and not the pill
+✓ networking/router-switch@390:ar: no rendered text under the floaters at scroll-bottom
+✓ networking/vpn@s4@390:ar: docked player present with ≥5 controls (anti-vacuous)
+✓ networking/vpn@s4@390:ar: feedback pill on screen (anti-vacuous)
+✓ networking/vpn@s4@390:ar: tutor FAB on screen (anti-vacuous)
+✓ networking/vpn@s4@390:ar: no floater rect covers any dock control
+✓ networking/vpn@s4@390:ar: elementFromPoint at every control centre lands in the control
+✓ networking/vpn@s4@390:ar: feedback panel renders with the data hook (anti-vacuous)
+✓ networking/vpn@s4@390:ar: open feedback panel covers no dock control and not the pill
+✓ networking/vpn@s4@390:ar: no rendered text under the floaters at scroll-bottom
+✓ networking/packets@390:ar: docked player present with ≥5 controls (anti-vacuous)
+✓ networking/packets@390:ar: feedback pill on screen (anti-vacuous)
+✓ networking/packets@390:ar: tutor FAB on screen (anti-vacuous)
+✓ networking/packets@390:ar: no floater rect covers any dock control
+✓ networking/packets@390:ar: elementFromPoint at every control centre lands in the control
+✓ networking/packets@390:ar: feedback panel renders with the data hook (anti-vacuous)
+✓ networking/packets@390:ar: open feedback panel covers no dock control and not the pill
+✓ networking/packets@390:ar: no rendered text under the floaters at scroll-bottom
+✓ python/py-loops@390:ar: docked player present with ≥5 controls (anti-vacuous)
+✓ python/py-loops@390:ar: feedback pill on screen (anti-vacuous)
+✓ python/py-loops@390:ar: tutor FAB on screen (anti-vacuous)
+✓ python/py-loops@390:ar: no floater rect covers any dock control
+✓ python/py-loops@390:ar: elementFromPoint at every control centre lands in the control
+✓ python/py-loops@390:ar: feedback panel renders with the data hook (anti-vacuous)
+✓ python/py-loops@390:ar: open feedback panel covers no dock control and not the pill
+✓ python/py-loops@390:ar: no rendered text under the floaters at scroll-bottom
+✓ robotics/rb-pid@390:ar: docked player present with ≥5 controls (anti-vacuous)
+✓ robotics/rb-pid@390:ar: feedback pill on screen (anti-vacuous)
+✓ robotics/rb-pid@390:ar: tutor FAB on screen (anti-vacuous)
+✓ robotics/rb-pid@390:ar: no floater rect covers any dock control
+✓ robotics/rb-pid@390:ar: elementFromPoint at every control centre lands in the control
+✓ robotics/rb-pid@390:ar: feedback panel renders with the data hook (anti-vacuous)
+✓ robotics/rb-pid@390:ar: open feedback panel covers no dock control and not the pill
+✓ robotics/rb-pid@390:ar: no rendered text under the floaters at scroll-bottom
+✓ networking/nat@390:ar: no docked player renders (scoping)
+✓ networking/nat@390:ar: feedback pill stays at bottom-5 (lift must not engage without the dock)
+✓ networking/router-switch?mode=loop@390:ar: no docked player renders (scoping)
+✓ networking/router-switch?mode=loop@390:ar: feedback pill stays at bottom-5 (lift must not engage without the dock)
+✓ networking/router-switch@390:en: docked player present with ≥5 controls (anti-vacuous)
+✓ networking/router-switch@390:en: feedback pill on screen (anti-vacuous)
+✓ networking/router-switch@390:en: tutor FAB on screen (anti-vacuous)
+✓ networking/router-switch@390:en: no floater rect covers any dock control
+✓ networking/router-switch@390:en: elementFromPoint at every control centre lands in the control
+✓ networking/router-switch@390:en: feedback panel renders with the data hook (anti-vacuous)
+✓ networking/router-switch@390:en: open feedback panel covers no dock control and not the pill
+✓ networking/router-switch@390:en: no rendered text under the floaters at scroll-bottom
+✓ networking/vpn@s4@390:en: docked player present with ≥5 controls (anti-vacuous)
+✓ networking/vpn@s4@390:en: feedback pill on screen (anti-vacuous)
+✓ networking/vpn@s4@390:en: tutor FAB on screen (anti-vacuous)
+✓ networking/vpn@s4@390:en: no floater rect covers any dock control
+✓ networking/vpn@s4@390:en: elementFromPoint at every control centre lands in the control
+✓ networking/vpn@s4@390:en: feedback panel renders with the data hook (anti-vacuous)
+✓ networking/vpn@s4@390:en: open feedback panel covers no dock control and not the pill
+✓ networking/vpn@s4@390:en: no rendered text under the floaters at scroll-bottom
+✓ networking/packets@390:en: docked player present with ≥5 controls (anti-vacuous)
+✓ networking/packets@390:en: feedback pill on screen (anti-vacuous)
+✓ networking/packets@390:en: tutor FAB on screen (anti-vacuous)
+✓ networking/packets@390:en: no floater rect covers any dock control
+✓ networking/packets@390:en: elementFromPoint at every control centre lands in the control
+✓ networking/packets@390:en: feedback panel renders with the data hook (anti-vacuous)
+✓ networking/packets@390:en: open feedback panel covers no dock control and not the pill
+✓ networking/packets@390:en: no rendered text under the floaters at scroll-bottom
+✓ python/py-loops@390:en: docked player present with ≥5 controls (anti-vacuous)
+✓ python/py-loops@390:en: feedback pill on screen (anti-vacuous)
+✓ python/py-loops@390:en: tutor FAB on screen (anti-vacuous)
+✓ python/py-loops@390:en: no floater rect covers any dock control
+✓ python/py-loops@390:en: elementFromPoint at every control centre lands in the control
+✓ python/py-loops@390:en: feedback panel renders with the data hook (anti-vacuous)
+✓ python/py-loops@390:en: open feedback panel covers no dock control and not the pill
+✓ python/py-loops@390:en: no rendered text under the floaters at scroll-bottom
+✓ robotics/rb-pid@390:en: docked player present with ≥5 controls (anti-vacuous)
+✓ robotics/rb-pid@390:en: feedback pill on screen (anti-vacuous)
+✓ robotics/rb-pid@390:en: tutor FAB on screen (anti-vacuous)
+✓ robotics/rb-pid@390:en: no floater rect covers any dock control
+✓ robotics/rb-pid@390:en: elementFromPoint at every control centre lands in the control
+✓ robotics/rb-pid@390:en: feedback panel renders with the data hook (anti-vacuous)
+✓ robotics/rb-pid@390:en: open feedback panel covers no dock control and not the pill
+✓ robotics/rb-pid@390:en: no rendered text under the floaters at scroll-bottom
+✓ networking/router-switch@360:ar: docked player present with ≥5 controls (anti-vacuous)
+✓ networking/router-switch@360:ar: feedback pill on screen (anti-vacuous)
+✓ networking/router-switch@360:ar: tutor FAB on screen (anti-vacuous)
+✓ networking/router-switch@360:ar: no floater rect covers any dock control
+✓ networking/router-switch@360:ar: elementFromPoint at every control centre lands in the control
+✓ networking/router-switch@360:ar: feedback panel renders with the data hook (anti-vacuous)
+✓ networking/router-switch@360:ar: open feedback panel covers no dock control and not the pill
+✓ networking/router-switch@360:ar: no rendered text under the floaters at scroll-bottom
+✓ networking/vpn@s4@360:ar: docked player present with ≥5 controls (anti-vacuous)
+✓ networking/vpn@s4@360:ar: feedback pill on screen (anti-vacuous)
+✓ networking/vpn@s4@360:ar: tutor FAB on screen (anti-vacuous)
+✓ networking/vpn@s4@360:ar: no floater rect covers any dock control
+✓ networking/vpn@s4@360:ar: elementFromPoint at every control centre lands in the control
+✓ networking/vpn@s4@360:ar: feedback panel renders with the data hook (anti-vacuous)
+✓ networking/vpn@s4@360:ar: open feedback panel covers no dock control and not the pill
+✓ networking/vpn@s4@360:ar: no rendered text under the floaters at scroll-bottom
+✓ networking/packets@360:ar: docked player present with ≥5 controls (anti-vacuous)
+✓ networking/packets@360:ar: feedback pill on screen (anti-vacuous)
+✓ networking/packets@360:ar: tutor FAB on screen (anti-vacuous)
+✓ networking/packets@360:ar: no floater rect covers any dock control
+✓ networking/packets@360:ar: elementFromPoint at every control centre lands in the control
+✓ networking/packets@360:ar: feedback panel renders with the data hook (anti-vacuous)
+✓ networking/packets@360:ar: open feedback panel covers no dock control and not the pill
+✓ networking/packets@360:ar: no rendered text under the floaters at scroll-bottom
+✓ python/py-loops@360:ar: docked player present with ≥5 controls (anti-vacuous)
+✓ python/py-loops@360:ar: feedback pill on screen (anti-vacuous)
+✓ python/py-loops@360:ar: tutor FAB on screen (anti-vacuous)
+✓ python/py-loops@360:ar: no floater rect covers any dock control
+✓ python/py-loops@360:ar: elementFromPoint at every control centre lands in the control
+✓ python/py-loops@360:ar: feedback panel renders with the data hook (anti-vacuous)
+✓ python/py-loops@360:ar: open feedback panel covers no dock control and not the pill
+✓ python/py-loops@360:ar: no rendered text under the floaters at scroll-bottom
+✓ robotics/rb-pid@360:ar: docked player present with ≥5 controls (anti-vacuous)
+✓ robotics/rb-pid@360:ar: feedback pill on screen (anti-vacuous)
+✓ robotics/rb-pid@360:ar: tutor FAB on screen (anti-vacuous)
+✓ robotics/rb-pid@360:ar: no floater rect covers any dock control
+✓ robotics/rb-pid@360:ar: elementFromPoint at every control centre lands in the control
+✓ robotics/rb-pid@360:ar: feedback panel renders with the data hook (anti-vacuous)
+✓ robotics/rb-pid@360:ar: open feedback panel covers no dock control and not the pill
+✓ robotics/rb-pid@360:ar: no rendered text under the floaters at scroll-bottom
+✓ networking/nat@360:ar: no docked player renders (scoping)
+✓ networking/nat@360:ar: feedback pill stays at bottom-5 (lift must not engage without the dock)
+✓ networking/router-switch?mode=loop@360:ar: no docked player renders (scoping)
+✓ networking/router-switch?mode=loop@360:ar: feedback pill stays at bottom-5 (lift must not engage without the dock)
+✓ networking/router-switch@360:en: docked player present with ≥5 controls (anti-vacuous)
+✓ networking/router-switch@360:en: feedback pill on screen (anti-vacuous)
+✓ networking/router-switch@360:en: tutor FAB on screen (anti-vacuous)
+✓ networking/router-switch@360:en: no floater rect covers any dock control
+✓ networking/router-switch@360:en: elementFromPoint at every control centre lands in the control
+✓ networking/router-switch@360:en: feedback panel renders with the data hook (anti-vacuous)
+✓ networking/router-switch@360:en: open feedback panel covers no dock control and not the pill
+✓ networking/router-switch@360:en: no rendered text under the floaters at scroll-bottom
+✓ networking/vpn@s4@360:en: docked player present with ≥5 controls (anti-vacuous)
+✓ networking/vpn@s4@360:en: feedback pill on screen (anti-vacuous)
+✓ networking/vpn@s4@360:en: tutor FAB on screen (anti-vacuous)
+✓ networking/vpn@s4@360:en: no floater rect covers any dock control
+✓ networking/vpn@s4@360:en: elementFromPoint at every control centre lands in the control
+✓ networking/vpn@s4@360:en: feedback panel renders with the data hook (anti-vacuous)
+✓ networking/vpn@s4@360:en: open feedback panel covers no dock control and not the pill
+✓ networking/vpn@s4@360:en: no rendered text under the floaters at scroll-bottom
+✓ networking/packets@360:en: docked player present with ≥5 controls (anti-vacuous)
+✓ networking/packets@360:en: feedback pill on screen (anti-vacuous)
+✓ networking/packets@360:en: tutor FAB on screen (anti-vacuous)
+✓ networking/packets@360:en: no floater rect covers any dock control
+✓ networking/packets@360:en: elementFromPoint at every control centre lands in the control
+✓ networking/packets@360:en: feedback panel renders with the data hook (anti-vacuous)
+✓ networking/packets@360:en: open feedback panel covers no dock control and not the pill
+✓ networking/packets@360:en: no rendered text under the floaters at scroll-bottom
+✓ python/py-loops@360:en: docked player present with ≥5 controls (anti-vacuous)
+✓ python/py-loops@360:en: feedback pill on screen (anti-vacuous)
+✓ python/py-loops@360:en: tutor FAB on screen (anti-vacuous)
+✓ python/py-loops@360:en: no floater rect covers any dock control
+✓ python/py-loops@360:en: elementFromPoint at every control centre lands in the control
+✓ python/py-loops@360:en: feedback panel renders with the data hook (anti-vacuous)
+✓ python/py-loops@360:en: open feedback panel covers no dock control and not the pill
+✓ python/py-loops@360:en: no rendered text under the floaters at scroll-bottom
+✓ robotics/rb-pid@360:en: docked player present with ≥5 controls (anti-vacuous)
+✓ robotics/rb-pid@360:en: feedback pill on screen (anti-vacuous)
+✓ robotics/rb-pid@360:en: tutor FAB on screen (anti-vacuous)
+✓ robotics/rb-pid@360:en: no floater rect covers any dock control
+✓ robotics/rb-pid@360:en: elementFromPoint at every control centre lands in the control
+✓ robotics/rb-pid@360:en: feedback panel renders with the data hook (anti-vacuous)
+✓ robotics/rb-pid@360:en: open feedback panel covers no dock control and not the pill
+✓ robotics/rb-pid@360:en: no rendered text under the floaters at scroll-bottom
+dock-clearance catalog: 0 failing rows
+shots: /tmp/dw-dock-shots-xSLVhw
+✓ DOCK CLEARANCE: no floater ever covers a dock control (all viewports × locales)
+Dock clearance law: PASS

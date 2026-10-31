@@ -1165,3 +1165,30 @@ html[data-focus] svg.dw-stage-svg {
     bottom: calc(8.75rem + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* ============================================================
+   D18 (w7) — ORDERS 00:56 item 1 / Director IM Oct 31 23:05: the
+   feedback pill sat on the docked bar's play / prev / next at
+   390 and 360 (w2's rs-s2 shot; law dock-clearance.test.mjs born
+   130 red rows: pill∩Previous/Play/Next + elementFromPoint at the
+   play centre resolved to the pill). Same shape as the tutor FAB
+   lift above (b5699cec): the pill — AND its slide-out panel,
+   which anchors 96 px up and straddled the dock's progress row —
+   lift above the dock, the pill on the SAME 8.75rem line as the
+   tutor FAB so the two launchers read as one row. Scope
+   identical to the tutor FAB: portrait phones only (landscape
+   keeps its own FAB band), guided mode with a phone-visible
+   concept. Loop mode and phone-note pages keep bottom-5 (no dock
+   renders there). The concept overlay reserves the band with
+   max-md:pb-52 so scrolled content never sits under the lifted
+   launchers (was pb-40 < FAB top 192 px — the text-covered rows
+   in the law's birth run).
+   ============================================================ */
+@media (max-width: 767.98px) and (min-height: 501px) {
+  body:has(.dw-land-player):has(.dw-land-side-col:not(.max-md\:hidden)) [data-feedback-fab] {
+    bottom: calc(8.75rem + env(safe-area-inset-bottom, 0px));
+  }
+  body:has(.dw-land-player):has(.dw-land-side-col:not(.max-md\:hidden)) [data-feedback-panel] {
+    bottom: calc(12.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}

@@ -305,8 +305,12 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
           text renders ≥ 12 px effective at 1440. The stage column shares the
           width with narration below (unchanged grid). */}
       {/* D18 (w7): the player bar docks to the bottom edge below md — the
-          extra phone padding keeps the meta strip / nav cards clear of it. */}
-      <div className="dw-land-top mx-auto w-full max-w-6xl px-4 pb-16 pt-4 sm:px-6 max-md:pb-40">
+          extra phone padding keeps the meta strip / nav cards clear of it.
+          pb-52 (ORDERS 00:56 item 1): the lifted launchers top out at
+          8.75rem + 52 px ≈ 192 px (tutor FAB band, b5699cec + the feedback
+          pill lifted to the same line) — 208 px of scroll clearance keeps
+          rendered text out from under both (dock-clearance law). */}
+      <div className="dw-land-top mx-auto w-full max-w-6xl px-4 pb-16 pt-4 sm:px-6 max-md:pb-52">
         {/* overlay header */}
         <div className="dw-land-header sticky top-0 z-20 -mx-4 mb-5 flex items-center justify-between gap-3 bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">

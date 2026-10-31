@@ -1042,14 +1042,51 @@ html[data-focus] svg.dw-stage-svg {
   .dw-land-stage-col { flex: 1 1 62%; min-width: 0; }
   .dw-land-side-col { flex: 0 0 300px; width: 300px; min-width: 0; display: flex; flex-direction: column; }
   /* the player bar docks statically in the side column — the portrait
-     max-md:fixed docking does not apply to a column that is already
-     fully on-screen at load */
+     fixed docking does not apply to a column that is already fully
+     on-screen at load */
   .dw-land-player {
     position: static;
     inset: auto;
     z-index: auto;
     border-width: 1px;
     border-radius: 0.75rem;
+  }
+  /* ORDERS 00:56 PARTIAL on a1cf5b4c: the controls card ate the side
+     column — the narration showed ONE line of lesson text at rest
+     (measured 1.34, docs/evidence/D/D18/land-fab/law-red-l5-narration.txt).
+     The player compresses to ONE compact ~64 px block: the segmented
+     seek bar becomes a 6 px scrubber strip riding the SAME 44 px
+     transport row (the Director's "stepper row + progress in one
+     48 px row"), the speed pill collapses to its gauge icon
+     (aria-label kept), the step counter stays. The freed height goes
+     to the narration; the law's new L5 holds the floor — >= 4 lines
+     at rest at 844x390, >= 3 at 740x360 (30 px shorter viewport). */
+  .dw-land-side-col > div { margin-top: 0; gap: 0.75rem; }
+  .dw-land-player { padding: 0.3125rem 0.5rem; }
+  .dw-land-player > div:first-child {
+    height: 6px;
+    margin-bottom: 2px;
+    align-items: center;
+  }
+  .dw-land-player > div:first-child button { height: 6px; }
+  .dw-land-player > div:first-child button > span { height: 6px; }
+  .dw-land-player > div:last-child { margin-top: 0; }
+  /* the "1x" text span inside the speed pill — the counter span lives
+     OUTSIDE any button and stays visible */
+  .dw-land-player button .font-mono { display: none; }
+  /* narration card: tighter padding + a base-size title — every saved
+     px goes to the visible narration lines. The title is clamped to
+     ONE line (ellipsis, full text kept for assistive tech): on the
+     robotics concepts the Arabic step title wrapped to 2 lines in the
+     300 px column and ate exactly the 4th narration line. */
+  .dw-land-side-col > div > div:last-child { padding: 0.625rem 0.75rem; }
+  .dw-land-side-col > div > div:last-child h2 {
+    font-size: 1rem;
+    line-height: 1.5;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   /* the fixed tutor FAB (end-5, h-13 + py-3 ≈ 72 px band) sat on the
      narration column in landscape — the 1rem page padding could never

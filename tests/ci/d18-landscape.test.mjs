@@ -20,6 +20,15 @@
  *                     load, and hit-tests at its centre AND at its
  *                     bottom strip resolve INSIDE the stage wrapper —
  *                     the fixed player bar / FABs must not eat it.
+ *   L5 NARRATION    — at rest the lesson narration (the aria-live
+ *     AT REST         paragraph in the side column) shows at least
+ *                     4 visible lines at 844×390 and 3 at 740×360,
+ *                     clipped to the side-column scroller (ORDERS
+ *                     00:56: a1cf5b4c PARTIAL — the controls card ate
+ *                     the column, ONE line at rest). The 740×360 floor
+ *                     is one line lower because the viewport is 30 px
+ *                     shorter; a long narration still scrolls, but the
+ *                     FIRST screen is never a title plus half a line.
  *   L4 FINGER DRAG  — touch-drag works on every draggable scene:
  *     L4a the stage pans with ONE FINGER (horizontal CDP touch drag
  *         moves .dw-stage-cam's transform) on every concept, while
@@ -178,6 +187,20 @@ if (!browser) {
               out.stage = { missing: true };
             }
             out.stageTouchAction = frame ? getComputedStyle(frame).touchAction : null;
+            /* L5 — narration lines visible at rest (clipped to the
+               side-column scroller; the FAB band ends the scroller
+               above the pills, so the clip IS what a learner sees) */
+            const sideCol = document.querySelector(".dw-land-side-col");
+            const para = sideCol ? sideCol.querySelector('p[aria-live="polite"]') : null;
+            if (sideCol && para) {
+              const cr = sideCol.getBoundingClientRect();
+              const pr = para.getBoundingClientRect();
+              const visH = Math.max(0, Math.min(pr.bottom, cr.bottom, vh) - Math.max(pr.top, cr.top));
+              const lh = parseFloat(getComputedStyle(para).lineHeight) || 1;
+              out.narration = { visibleH: +visH.toFixed(1), lineHeight: +lh.toFixed(1), lines: +(visH / lh).toFixed(2) };
+            } else {
+              out.narration = null;
+            }
             return out;
           }, { PREV, NEXT, PLAY, PAUSE });
 
@@ -193,6 +216,8 @@ if (!browser) {
           row.checks.L3 = !!m.stage && !m.stage.missing && m.stage.inVp && m.stage.hitCenter && m.stage.hitBottom;
           row.stage = m.stage;
           row.stageTouchAction = m.stageTouchAction;
+          row.narration = m.narration;
+          row.checks.L5 = !!m.narration && m.narration.lines >= (vp.height >= 380 ? 4 : 3);
 
           /* L4a — one-finger horizontal stage pan (real CDP touch) */
           if (m.stage && !m.stage.missing && m.stage.camTransform !== null) {
@@ -218,7 +243,7 @@ if (!browser) {
           }
         } catch (e) {
           row.err = String(e).slice(0, 140);
-          row.checks = { L1: false, L2: false, L3: false, L4a: false };
+          row.checks = { L1: false, L2: false, L3: false, L5: false, L4a: false };
         }
       }
       await ctx.close();
@@ -331,6 +356,7 @@ if (!browser) {
         expect(`L1 ${vp.width}x${vp.height} ${r.id}: no horizontal scroll`, r.checks.L1, JSON.stringify(r.checks.L1_detail));
         expect(`L2 ${vp.width}x${vp.height} ${r.id}: stepper+play in-viewport & unobscured`, r.checks.L2, JSON.stringify(r.controls));
         expect(`L3 ${vp.width}x${vp.height} ${r.id}: animation fully visible & unobscured`, r.checks.L3, JSON.stringify(r.stage && r.stage.rect));
+        expect(`L5 ${vp.width}x${vp.height} ${r.id}: narration >= ${vp.height >= 380 ? 4 : 3} lines at rest`, r.checks.L5, JSON.stringify(r.narration));
         expect(`L4a ${vp.width}x${vp.height} ${r.id}: one-finger drag pans the stage`, r.checks.L4a, r.checks.L4a_err || "");
         expect(`L4a-neg ${vp.width}x${vp.height} ${r.id}: stage touch-action stays pan-y`, r.stageTouchAction === "pan-y", `got ${r.stageTouchAction}`);
       }

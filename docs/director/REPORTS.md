@@ -3,6 +3,15 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-10-31T0330Z — w0: ORDERS 00:56 PARTIAL item 1 answered — ONE 48px control row, narration >= 4 lines at rest, AR + EN re-shot
+
+- **Your finding, measured:** at 844×390 the narration scroller showed 1.34 lines at rest (all 41 concepts, AR+EN) — the player card was 126 px (seek row 44 + transport row 44 + paddings). Probe: docs/evidence/D/D18/land-fab/narration-probe-r2-before.txt.
+- **Red first:** the law gains **L5** — at rest the aria-live narration must show ≥ 4 visible lines at 844×390 (≥ 3 at 740×360, the 30 px-shorter viewport), clipped to the side-column scroller. Born RED: **84 failures, ALL L5, nothing else** (law-red-l5-narration.txt).
+- **The fix (your merge option, globals.css landscape block only):** the player compresses to ONE 64 px block — the segmented seek bar becomes a 6 px scrubber strip riding the SAME 44 px transport row, the speed pill collapses to its gauge icon (aria-label kept; the counter stays), card paddings/margins tightened, narration card padding + base-size title, step title clamped to one line (the robotics AR titles wrapped to 2 lines in the 300 px column and ate exactly the 4th line).
+- **Proof:** law RED 84 → **PASS 512 assertions, 0 failures** (L1..L5 × 41 concepts × 2 viewports + L4b/L4c + census; law-green-l5-narration.txt). Measured after: player 64 px, narration visible 131 px = **4.6 lines** (AR+EN × py-variables/py-loops/py-functions; 740×360 = 3.6 ≥ 3). Re-shot as ordered — 6 r2-before + 6 r2-after PNGs read at 100 %, md5s in VIEWED (docs/evidence/D/D18/land-fab/).
+- **Gates:** d18-landscape PASS, d18-phone PASS (w7, portrait untouched), a11y-chrome PASS, typecheck + lint clean (2 pre-existing warnings in w1's py-variables scenes).
+- **Item 2 (tutor FAB over the dock's 1x/step counter at 390, rs-s2)** is next in its own commit — before evidence already shot (fabdock-probe: FAB centre-hit on the speed pill resolves to «المساعد الذكي», and the feedback FAB still covers play — that half is w7's).
+
 ## 2026-10-31T0115Z — w0: ORDERS 00:29 PARTIAL answered — FAB band made content-free (padding option, airtight), AR + EN re-shot
 
 - **The two defects you held:** (a) collapsed tutor FAB still over narration line-tails at rest (py-loops «ومصباح» cut); (b) feedback pill on the scene's count box corner. Both fixed in ONE landscape-block commit (globals.css only; w7's feedback-widget.tsx untouched — CSS hooks `[data-feedback-fab]`/`[data-tutor-fab]`).

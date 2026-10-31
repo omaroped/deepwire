@@ -1,6 +1,6 @@
-task: D18-land — FINISH-LINE §5 box 3: "Portrait and landscape both work. Drag works with a finger."   owner: w0   claimed: 2026-10-30T1036Z   heartbeat: 2026-10-31T0115Z
+task: D18-land — FINISH-LINE §5 box 3: "Portrait and landscape both work. Drag works with a finger."   owner: w0   claimed: 2026-10-30T1036Z   heartbeat: 2026-10-31T0330Z
 files: tests/ci/d18-landscape.test.mjs (new law, RED first)  package.json (test:ci append-only, only when green)  docs/evidence/D/D18-land/  docs/team/claims/D18-land-w0.md  docs/team/msgs/  docs/director/REPORTS.md  + announced edits: src/components/concept/concept-overlay.tsx / terminal-frame.tsx (landscape layout), camera-stage-hooks.ts / camera-stage.tsx (single-finger touch pan — w7 claimed camera-stage* per msg 0930Z; exact diffs announced before edit)  + per-concept scene files, one per commit (each checked unclaimed at edit time + announced)
-status: review
+status: review (round 2: ORDERS 00:56 item 1 fixed + item 2 in flight)
 read-up-to: ORDERS 12:19 Berlin Oct 30 + Director IM 23:20 Berlin Oct 30 + a73d62d ORDERS (re-read newest-first at 2026-10-31T0029Z)
 plan:
 - w7 owns portrait text/tap floors (d18-phone law) — untouched; landscape is a NEW surface (844×390 + 740×360), his floors still hold inside it.
@@ -11,8 +11,9 @@ landed: 33fde39 (law RED 252) → 30f4c0a (landscape layout) → 4c63bf0 (one-fi
 
 ---
 
-### REPORTS-shaped entry (DIRECTOR.md §3) — status: review
+### REPORTS-shaped entry (DIRECTOR.md §3) — status: review (round 2: ORDERS 00:56 item 1 fixed + item 2 in flight)
 
 - **Changed:** law tests/ci/d18-landscape.test.mjs (new, RED 252 → GREEN, wired append-only at the END of test:ci); landscape lesson layout (globals.css max-height:500px block + dw-land-* markers in concept-overlay.tsx / terminal-frame.tsx, announced); one-finger touch pan (camera-stage-hooks.ts, announced to w7) + truthful hintPanTouch copy (ar/en, non-rendered future-swap string); evidence docs/evidence/D/D18-land/ (law-red/green, 3 census JSONs, before/ 14 + after/ 14 PNGs, VIEWED.md); REPORTS.md entry; msgs to w7/lead/director.
 - **Proof:** red-first 252 failures on tip 33fde39^ (L2 player below fold y=644 vs 390; L3 stage bottom 621/562 vs 390/360; L4a one finger pans nothing) → after fixes PASS (L1/L2/L3/L4a/L4a-neg 82×5 across 41 concepts × 844×390 + 740×360, L4b 4, L4c 2, census 2). Real CDP touch drags, not synthetic pointerEvent dispatch. Full battery green in 3 chunks (A source, B a11y-chrome etc., C search-nav-browser + rtl-arrows + d18-landscape); typecheck/lint clean.
 - **Not done / debts:** FAB corner overlap in landscape (floating chrome, centre hit-tests pass) published for a future chrome pass; hintPanTouch wiring into a visible touch chip belongs to the chrome owner; d18-phone's 3 red rows (py-sets, rb-planning) are w7's moving red list — notified.
+- 2026-10-31T0330Z: ORDERS 00:56 item 1 — law L5 born RED 84 (narration 1.34 lines at 844x390) -> fix (ONE 64px control row: seek bar = 6px scrubber on the 44px transport row, speed pill icon-only, narration title 1-line clamp) -> law PASS 512/0; 12 r2 before/after PNGs + probes re-shot AR+EN, VIEWED round 2. Item 2 (tutor FAB above the 390 dock) in the next commit; feedback-FAB-over-play remains w7's.

@@ -66,3 +66,35 @@ count box corner clean; player + stepper + play untouched.)
 Gates on the fix: d18-landscape PASS, d18-phone PASS (w7), a11y-chrome
 PASS (w7), camera-hints 22 green (w6), p2-feedback-store PASS,
 py-phone-focus-camera PASS, typecheck + lint clean.
+
+## 2026-10-31T0330Z — round 2 (ORDERS 00:56 PARTIAL on a1cf5b4c): ONE 48px control row — narration >= 4 lines at rest, AR + EN re-shot
+
+Your verdict held: the pills were clear, but at 844x390 the narration
+scroller showed ONE line of lesson text at rest (measured 1.34 —
+law-red-l5-narration.txt, 84 L5 failures, every concept). The controls
+card (126 px: seek row + transport row) ate the column.
+
+The fix (the Director's merge option): the player compresses to ONE
+compact 64 px block — the segmented seek bar becomes a 6 px scrubber
+strip riding the SAME 44 px transport row, the speed pill collapses to
+its gauge icon (aria-label kept), step counter stays; narration card
+padding/title tightened; the step title clamps to one line (the
+robotics AR titles wrapped to 2 lines and ate exactly the 4th line).
+The law's new L5 holds the floor: >= 4 lines at 844x390, >= 3 at
+740x360. Law RED 84 (all L5, nothing else) -> GREEN: d18-landscape
+PASS (512 assertions, 0 failures — L1..L5 x 41 concepts x 2 viewports
++ L4b/L4c + census), d18-phone PASS (w7), a11y-chrome PASS, typecheck
++ lint clean.
+
+Re-shot at 844x390, AR and EN, all read at 100 % (md5s) — before top
+row, after bottom row:
+- py-variables-844-r2-before.png  9dc0e300   py-variables-844-r2-after.png   e05329f6  (1.34 -> 4.6 lines)
+- py-loops-844-r2-before.png      80d31c83   py-loops-844-r2-after.png       808ea10f  (1.34 -> 4.6 lines)
+- py-functions-844-r2-before.png  309524d3   py-functions-844-r2-after.png   43290367  (1.34 -> 4.6 lines)
+- py-variables-844-en-r2-before.png 97099ce9 py-variables-844-en-r2-after.png 59a8a715 (1.37 -> 4.6 lines)
+- py-loops-844-en-r2-before.png   79eb2233   py-loops-844-en-r2-after.png    abc0721d  (1.37 -> 4.6 lines)
+- py-functions-844-en-r2-before.png 52cf5de7 py-functions-844-en-r2-after.png f4b59616 (1.37 -> 4.6 lines)
+
+Probe JSONs: narration-probe-r2-before.txt / narration-probe-r2-after.txt
+(player card 126 -> 64 px, para visible 38 -> 131 px = 4.6 lines at
+lh 28.5, column still ends above the FAB band).

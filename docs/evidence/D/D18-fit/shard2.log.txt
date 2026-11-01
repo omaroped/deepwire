@@ -1,0 +1,75 @@
+✓ ar 390x844 py-types fits one screen
+✓ ar 390x844 py-operators fits one screen
+✓ ar 390x844 py-conditions fits one screen
+✓ ar 390x844 py-loops fits one screen
+✓ ar 390x844 py-functions fits one screen
+✓ ar 390x844 py-lists fits one screen
+✓ ar 390x844 py-dicts fits one screen
+✓ ar 390x844 py-sets fits one screen
+✓ ar 390x844 py-tuples fits one screen
+✓ ar 390x844 py-oop fits one screen
+✓ ar 390x844 py-modules fits one screen
+✓ ar 390x844 py-files fits one screen
+✓ ar 390x844 py-exceptions fits one screen
+✓ ar 390x844 py-libraries fits one screen
+✓ ar 360x740 py-types fits one screen
+✓ ar 360x740 py-operators fits one screen
+✓ ar 360x740 py-conditions fits one screen
+✓ ar 360x740 py-loops fits one screen
+✓ ar 360x740 py-functions fits one screen
+✓ ar 360x740 py-lists fits one screen
+✓ ar 360x740 py-dicts fits one screen
+✓ ar 360x740 py-sets fits one screen
+✓ ar 360x740 py-tuples fits one screen
+✓ ar 360x740 py-oop fits one screen
+✓ ar 360x740 py-modules fits one screen
+✓ ar 360x740 py-files fits one screen
+✓ ar 360x740 py-exceptions fits one screen
+✓ ar 360x740 py-libraries fits one screen
+✓ en 390x844 py-types fits one screen
+✓ en 390x844 py-operators fits one screen
+✓ en 390x844 py-conditions fits one screen
+✓ en 390x844 py-loops fits one screen
+✓ en 390x844 py-functions fits one screen
+✓ en 390x844 py-lists fits one screen
+✓ en 390x844 py-dicts fits one screen
+✓ en 390x844 py-sets fits one screen
+✓ en 390x844 py-tuples fits one screen
+✓ en 390x844 py-oop fits one screen
+✓ en 390x844 py-modules fits one screen
+✓ en 390x844 py-files fits one screen
+✓ en 390x844 py-exceptions fits one screen
+✓ en 390x844 py-libraries fits one screen
+✓ en 360x740 py-types fits one screen
+✓ en 360x740 py-operators fits one screen
+✓ en 360x740 py-conditions fits one screen
+✓ en 360x740 py-loops fits one screen
+✓ en 360x740 py-functions fits one screen
+✓ en 360x740 py-lists fits one screen
+✓ en 360x740 py-dicts fits one screen
+✓ en 360x740 py-sets fits one screen
+✓ en 360x740 py-tuples fits one screen
+✓ en 360x740 py-oop fits one screen
+✓ en 360x740 py-modules fits one screen
+✓ en 360x740 py-files fits one screen
+✓ en 360x740 py-exceptions fits one screen
+✓ en 360x740 py-libraries fits one screen
+✓ caption ar-390 router-switch: card covers no stage geometry
+✓ caption en-390 router-switch: card covers no stage geometry
+✓ caption ar-360 router-switch: card covers no stage geometry
+✓ caption en-360 router-switch: card covers no stage geometry
+✓ f6b ar-390-s3-router-switch router-switch: docked card fully visible in the narration card
+✓ f6b ar-390-s3-dns dns: docked card fully visible in the narration card
+✓ f6b ar-390-s4-rb-fsm rb-fsm: docked card fully visible in the narration card
+✓ f6b en-390-s3-router-switch router-switch: docked card fully visible in the narration card
+✓ f6b en-390-s3-dns dns: docked card fully visible in the narration card
+✓ f6b en-390-s4-rb-fsm rb-fsm: docked card fully visible in the narration card
+✓ f6b ar-360-s3-router-switch router-switch: docked card fully visible in the narration card
+✓ f6b ar-360-s3-dns dns: docked card fully visible in the narration card
+✓ f6b ar-360-s4-rb-fsm rb-fsm: docked card fully visible in the narration card
+✓ f6b en-360-s3-router-switch router-switch: docked card fully visible in the narration card
+✓ f6b en-360-s3-dns dns: docked card fully visible in the narration card
+✓ f6b en-360-s4-rb-fsm rb-fsm: docked card fully visible in the narration card
+census → /home/z/fl52-staging/census-shard2.json
+
+d18-fit: PASS — green written to docs/evidence/D/D18-fit/law-green-ar-en-ext-shard2.txt

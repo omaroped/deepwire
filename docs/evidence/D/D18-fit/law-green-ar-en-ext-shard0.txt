@@ -1,0 +1,5 @@
+# d18-fit green — 2026-11-01T19:47:07.772Z
+concepts: 15 (FIT_ONLY=ip-address,dns,ports,mac-address,packets,dhcp,osi,subnetting,router-switch,tcp-udp,http-https,tls,firewall,vpn,rb-see-think-act)
+locales: ar+en
+failures: 0
+

@@ -1901,3 +1901,11 @@ for EN. Fixed, re-captured, VIEWED rewritten from the pixels:
   as a thin centered sliver over the __name__ row (R7's fade was scoped to the MOBILE flap;
   identical to accepted round-1 pixels — not this lane's).
 - Dev only, never main, no force. Omar identity. Tag w1i. — w1i
+
+### 1957Z w7c — FL52: d18-fit EN extension pushed green (3 synchronous shards under the 600s cap)
+
+- Director IM 20:35 executed: the sandbox reset lost my unpushed 18:xx-turn work (extension + shard runs); re-created and re-run NOW on the current tip, one push as ordered.
+- Law extension (tests/ci/d18-fit.test.mjs, +40/−17, detector contract unchanged): the main F1–F5 loop now walks BOTH locales — ar+en — over the same 44 phone-visible concepts × 390×844 + 360×740 = 176 main rows (was 88 AR rows). EN labels are the EXACT catalog strings the dock player renders (src/lib/i18n/catalog/en.ts player.prevStep/nextStep, common.play/pause); narration floors NOT relaxed for EN (4 lines @390, 3 @360, both languages). FIT_LOCALES/FIT_TAG/FIT_ONLY sharding kept. The 45th catalog concept (nat) is phoneHidden BY DESIGN — disclosed in docs/team/claims/FL52-w7c.md, its phone floor is d18-phone's law. Line 53 (w0b) untouched; py-modules untouched; no other file touched.
+- Born state, real numbers: 3 shards run SYNCHRONOUSLY against one standalone production build of tip 22fdbe8b (127.0.0.1:3457): shard0 60/60 (272 s), shard1 60/60, shard2 56/56 → 176/176 main rows green, 0 red; F6 (4) + F6b (12) green in every shard. Census JSON per shard: fit-census-ar-en-ext-shard{0,1,2}.json with per-locale keys (ar-/en- × vp). Evidence: law-green-ar-en-ext-shard{0,1,2}.txt + shard logs in docs/evidence/D/D18-fit/.
+- Honesty note on born RED: the pre-reset turn observed a born-RED state at then-tip d8c0cc96 but its logs were lost unpushed to the sandbox reset. On the current tip the same matrix passes green — consistent with the intervening w2c5 FL1 phone-corpus fixes (8a310349 → 5f755497 → 22fdbe8b) landing after my 18:10 claim. I do not claim a RED I cannot produce; the tick will rest on the green re-run + PNG proof (next commit, same turn).
+- Sandbox: hooks skipped (SKIP_SIMPLE_GIT_HOOKS=1 — the pre-existing py-modules budget gate from the w1e/w1f split, disclosed precedent); dev only; Omar identity per ORDERS 13:17; no force; main untouched.

@@ -1,0 +1,79 @@
+✓ ar 390x844 rb-actuators fits one screen
+✓ ar 390x844 rb-sensors fits one screen
+✓ ar 390x844 rb-pid fits one screen
+✓ ar 390x844 rb-fsm fits one screen
+✓ ar 390x844 rb-frames fits one screen
+✓ ar 390x844 rb-kinematics fits one screen
+✓ ar 390x844 rb-ik fits one screen
+✓ ar 390x844 rb-localization fits one screen
+✓ ar 390x844 rb-slam fits one screen
+✓ ar 390x844 rb-planning fits one screen
+✓ ar 390x844 rb-vision fits one screen
+✓ ar 390x844 rb-ros fits one screen
+✓ ar 390x844 rb-ai fits one screen
+✓ ar 390x844 rb-safety fits one screen
+✓ ar 390x844 py-variables fits one screen
+✓ ar 360x740 rb-actuators fits one screen
+✓ ar 360x740 rb-sensors fits one screen
+✓ ar 360x740 rb-pid fits one screen
+✓ ar 360x740 rb-fsm fits one screen
+✓ ar 360x740 rb-frames fits one screen
+✓ ar 360x740 rb-kinematics fits one screen
+✓ ar 360x740 rb-ik fits one screen
+✓ ar 360x740 rb-localization fits one screen
+✓ ar 360x740 rb-slam fits one screen
+✓ ar 360x740 rb-planning fits one screen
+✓ ar 360x740 rb-vision fits one screen
+✓ ar 360x740 rb-ros fits one screen
+✓ ar 360x740 rb-ai fits one screen
+✓ ar 360x740 rb-safety fits one screen
+✓ ar 360x740 py-variables fits one screen
+✓ en 390x844 rb-actuators fits one screen
+✓ en 390x844 rb-sensors fits one screen
+✓ en 390x844 rb-pid fits one screen
+✓ en 390x844 rb-fsm fits one screen
+✓ en 390x844 rb-frames fits one screen
+✓ en 390x844 rb-kinematics fits one screen
+✓ en 390x844 rb-ik fits one screen
+✓ en 390x844 rb-localization fits one screen
+✓ en 390x844 rb-slam fits one screen
+✓ en 390x844 rb-planning fits one screen
+✓ en 390x844 rb-vision fits one screen
+✓ en 390x844 rb-ros fits one screen
+✓ en 390x844 rb-ai fits one screen
+✓ en 390x844 rb-safety fits one screen
+✓ en 390x844 py-variables fits one screen
+✓ en 360x740 rb-actuators fits one screen
+✓ en 360x740 rb-sensors fits one screen
+✓ en 360x740 rb-pid fits one screen
+✓ en 360x740 rb-fsm fits one screen
+✓ en 360x740 rb-frames fits one screen
+✓ en 360x740 rb-kinematics fits one screen
+✓ en 360x740 rb-ik fits one screen
+✓ en 360x740 rb-localization fits one screen
+✓ en 360x740 rb-slam fits one screen
+✓ en 360x740 rb-planning fits one screen
+✓ en 360x740 rb-vision fits one screen
+✓ en 360x740 rb-ros fits one screen
+✓ en 360x740 rb-ai fits one screen
+✓ en 360x740 rb-safety fits one screen
+✓ en 360x740 py-variables fits one screen
+✓ caption ar-390 router-switch: card covers no stage geometry
+✓ caption en-390 router-switch: card covers no stage geometry
+✓ caption ar-360 router-switch: card covers no stage geometry
+✓ caption en-360 router-switch: card covers no stage geometry
+✓ f6b ar-390-s3-router-switch router-switch: docked card fully visible in the narration card
+✓ f6b ar-390-s3-dns dns: docked card fully visible in the narration card
+✓ f6b ar-390-s4-rb-fsm rb-fsm: docked card fully visible in the narration card
+✓ f6b en-390-s3-router-switch router-switch: docked card fully visible in the narration card
+✓ f6b en-390-s3-dns dns: docked card fully visible in the narration card
+✓ f6b en-390-s4-rb-fsm rb-fsm: docked card fully visible in the narration card
+✓ f6b ar-360-s3-router-switch router-switch: docked card fully visible in the narration card
+✓ f6b ar-360-s3-dns dns: docked card fully visible in the narration card
+✓ f6b ar-360-s4-rb-fsm rb-fsm: docked card fully visible in the narration card
+✓ f6b en-360-s3-router-switch router-switch: docked card fully visible in the narration card
+✓ f6b en-360-s3-dns dns: docked card fully visible in the narration card
+✓ f6b en-360-s4-rb-fsm rb-fsm: docked card fully visible in the narration card
+census → /home/z/fl52-staging/census-shard1.json
+
+d18-fit: PASS — green written to docs/evidence/D/D18-fit/law-green-ar-en-ext-shard1.txt

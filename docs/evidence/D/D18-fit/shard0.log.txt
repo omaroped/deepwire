@@ -1,0 +1,79 @@
+✓ ar 390x844 ip-address fits one screen
+✓ ar 390x844 dns fits one screen
+✓ ar 390x844 ports fits one screen
+✓ ar 390x844 mac-address fits one screen
+✓ ar 390x844 packets fits one screen
+✓ ar 390x844 dhcp fits one screen
+✓ ar 390x844 osi fits one screen
+✓ ar 390x844 subnetting fits one screen
+✓ ar 390x844 router-switch fits one screen
+✓ ar 390x844 tcp-udp fits one screen
+✓ ar 390x844 http-https fits one screen
+✓ ar 390x844 tls fits one screen
+✓ ar 390x844 firewall fits one screen
+✓ ar 390x844 vpn fits one screen
+✓ ar 390x844 rb-see-think-act fits one screen
+✓ ar 360x740 ip-address fits one screen
+✓ ar 360x740 dns fits one screen
+✓ ar 360x740 ports fits one screen
+✓ ar 360x740 mac-address fits one screen
+✓ ar 360x740 packets fits one screen
+✓ ar 360x740 dhcp fits one screen
+✓ ar 360x740 osi fits one screen
+✓ ar 360x740 subnetting fits one screen
+✓ ar 360x740 router-switch fits one screen
+✓ ar 360x740 tcp-udp fits one screen
+✓ ar 360x740 http-https fits one screen
+✓ ar 360x740 tls fits one screen
+✓ ar 360x740 firewall fits one screen
+✓ ar 360x740 vpn fits one screen
+✓ ar 360x740 rb-see-think-act fits one screen
+✓ en 390x844 ip-address fits one screen
+✓ en 390x844 dns fits one screen
+✓ en 390x844 ports fits one screen
+✓ en 390x844 mac-address fits one screen
+✓ en 390x844 packets fits one screen
+✓ en 390x844 dhcp fits one screen
+✓ en 390x844 osi fits one screen
+✓ en 390x844 subnetting fits one screen
+✓ en 390x844 router-switch fits one screen
+✓ en 390x844 tcp-udp fits one screen
+✓ en 390x844 http-https fits one screen
+✓ en 390x844 tls fits one screen
+✓ en 390x844 firewall fits one screen
+✓ en 390x844 vpn fits one screen
+✓ en 390x844 rb-see-think-act fits one screen
+✓ en 360x740 ip-address fits one screen
+✓ en 360x740 dns fits one screen
+✓ en 360x740 ports fits one screen
+✓ en 360x740 mac-address fits one screen
+✓ en 360x740 packets fits one screen
+✓ en 360x740 dhcp fits one screen
+✓ en 360x740 osi fits one screen
+✓ en 360x740 subnetting fits one screen
+✓ en 360x740 router-switch fits one screen
+✓ en 360x740 tcp-udp fits one screen
+✓ en 360x740 http-https fits one screen
+✓ en 360x740 tls fits one screen
+✓ en 360x740 firewall fits one screen
+✓ en 360x740 vpn fits one screen
+✓ en 360x740 rb-see-think-act fits one screen
+✓ caption ar-390 router-switch: card covers no stage geometry
+✓ caption en-390 router-switch: card covers no stage geometry
+✓ caption ar-360 router-switch: card covers no stage geometry
+✓ caption en-360 router-switch: card covers no stage geometry
+✓ f6b ar-390-s3-router-switch router-switch: docked card fully visible in the narration card
+✓ f6b ar-390-s3-dns dns: docked card fully visible in the narration card
+✓ f6b ar-390-s4-rb-fsm rb-fsm: docked card fully visible in the narration card
+✓ f6b en-390-s3-router-switch router-switch: docked card fully visible in the narration card
+✓ f6b en-390-s3-dns dns: docked card fully visible in the narration card
+✓ f6b en-390-s4-rb-fsm rb-fsm: docked card fully visible in the narration card
+✓ f6b ar-360-s3-router-switch router-switch: docked card fully visible in the narration card
+✓ f6b ar-360-s3-dns dns: docked card fully visible in the narration card
+✓ f6b ar-360-s4-rb-fsm rb-fsm: docked card fully visible in the narration card
+✓ f6b en-360-s3-router-switch router-switch: docked card fully visible in the narration card
+✓ f6b en-360-s3-dns dns: docked card fully visible in the narration card
+✓ f6b en-360-s4-rb-fsm rb-fsm: docked card fully visible in the narration card
+census → /home/z/fl52-staging/census-shard0.json
+
+d18-fit: PASS — green written to docs/evidence/D/D18-fit/law-green-ar-en-ext-shard0.txt

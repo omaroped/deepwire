@@ -4,8 +4,21 @@
  * the layout is redesigned for the phone and not just shrunk."
  *
  * Browser law over the REAL production pages (standalone build, same
- * policy as d18-landscape / a11y-chrome), AR locale, PORTRAIT phone
- * viewports 390×844 and 360×740, every phone-visible concept.
+ * policy as d18-landscape / a11y-chrome), PORTRAIT phone viewports
+ * 390×844 and 360×740, every phone-visible concept.
+ *
+ * FL52-w7c EN extension (Director IM 18:02): the main F1–F5 loop ran
+ * AR only (88 rows). It now walks BOTH locales — ar + en — over the
+ * same 44 phone-visible concepts × BOTH portrait viewports: 176 main
+ * rows. The 45th catalog concept (nat) is phoneHidden BY DESIGN (P1:
+ * below md the guided scene is replaced by the phone note; its phone
+ * floor is d18-phone's law) — disclosed in docs/team/claims/FL52-w7c.md,
+ * never silently dropped. EN labels are the EXACT catalog strings the
+ * dock player renders (src/lib/i18n/catalog/en.ts: player.prevStep /
+ * player.nextStep / common.play / common.pause) — the same exact-match
+ * contract the AR leg always had. Floors are NOT relaxed for EN: the
+ * same narration floor per viewport (4 lines @390, 3 @360) holds in
+ * both languages.
  *
  * At rest (deep-linked ?step=3 — a mid-lesson, long-narration step):
  *
@@ -36,6 +49,9 @@
  *
  * RED-first record: docs/evidence/D/D18-fit/ (law-red-*.txt before the
  * fixes, law-green-*.txt after). Census JSON via FIT_OUT=<path>.
+ * Sharding: FIT_ONLY=<csv of concept ids>, FIT_LOCALES=<csv, default
+ * ar,en>, FIT_TAG=<law txt tag> — the law stays shardable under the CI
+ * time cap (run synchronously, one shard per CI slot).
  *
  * Run: bun tests/ci/d18-fit.test.mjs
  */
@@ -60,10 +76,14 @@ const skip = (name) => {
 
 const TERMS = { version: "beta-1", hash: "p1aceh0lder-d0tn0t-5h1p-bef0re-c0unse1", acceptedAt: "2026-10-30T00:00:00.000Z" };
 const SEED = `try { localStorage.setItem("deepwire-terms-v1", ${JSON.stringify(JSON.stringify(TERMS))}); } catch {}`;
-const PREV = "الخطوة السابقة";
-const NEXT = "الخطوة التالية";
-const PLAY = "تشغيل";
-const PAUSE = "إيقاف مؤقت";
+/* per-locale dock-player labels — the EXACT catalog strings the player
+   renders (terminal-frame.tsx: aria-label={dict.player.prevStep} etc.);
+   the law's byLabel() match stays exact-match in both languages */
+const LOCALE_LABELS = {
+  ar: { prev: "الخطوة السابقة", next: "الخطوة التالية", play: "تشغيل", pause: "إيقاف مؤقت" },
+  en: { prev: "Previous step", next: "Next step", play: "Play", pause: "Pause" },
+};
+const LOCALES = (process.env.FIT_LOCALES || "ar,en").split(",");
 
 const VIEWPORTS = [
   { width: 390, height: 844, narrationFloor: 4 },
@@ -87,21 +107,23 @@ if (!browser) {
     const census = {};
     const redRows = [];
 
-    for (const vp of VIEWPORTS) {
+    for (const loc of LOCALES) {
+      const L = LOCALE_LABELS[loc];
+      for (const vp of VIEWPORTS) {
       /* serviceWorkers blocked: the offline SW must never serve a stale
          build to the law — the measurement is always the CURRENT tree */
       const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: "block" });
       await ctx.addInitScript(SEED);
       const page = await ctx.newPage();
       const rows = [];
-      census[`${vp.width}x${vp.height}`] = rows;
+      census[`${loc}-${vp.width}x${vp.height}`] = rows;
 
       for (const id of ids) {
         const course = CONCEPT_SEEDS[id].module;
         const row = { id, checks: {} };
         rows.push(row);
         try {
-          await page.goto(`${BASE}/ar/${course}/${id}?step=3`, { waitUntil: "load", timeout: 30000 });
+          await page.goto(`${BASE}/${loc}/${course}/${id}?step=3`, { waitUntil: "load", timeout: 30000 });
           await page.waitForSelector('[role="dialog"]', { timeout: 15000 });
           /* settled enough for layout rects: entrance delays ≤ ~0.5 s;
              the FIT law measures geometry, not choreography */
@@ -204,9 +226,9 @@ if (!browser) {
           /* read 1 is a WARM-UP: without the offline SW cache the CSS
              chunk can land late (FOUC) and early rects are pre-layout.
              The verdict is the SECOND read. */
-          await page.evaluate(MEASURE, { PREV, NEXT, PLAY, PAUSE });
+          await page.evaluate(MEASURE, { PREV: L.prev, NEXT: L.next, PLAY: L.play, PAUSE: L.pause });
           await page.waitForTimeout(900);
-          const m = await page.evaluate(MEASURE, { PREV, NEXT, PLAY, PAUSE });
+          const m = await page.evaluate(MEASURE, { PREV: L.prev, NEXT: L.next, PLAY: L.play, PAUSE: L.pause });
           row.m = m;
 
           /* ---- verdicts ---- */
@@ -245,17 +267,18 @@ if (!browser) {
           row.checks = c;
           const bad = Object.entries(c).filter(([, ok]) => !ok).map(([k]) => k);
           if (bad.length) {
-            redRows.push(`${vp.width}x${vp.height} ${id}: ${bad.join(",")}`);
-            expect(`${vp.width}x${vp.height} ${id} fits one screen`, false, `— ${bad.join(",")} ${JSON.stringify({ stage: m.stage, narration: m.narration, dockTop: m.narration && m.narration.dockTop })}`);
+            redRows.push(`${loc} ${vp.width}x${vp.height} ${id}: ${bad.join(",")}`);
+            expect(`${loc} ${vp.width}x${vp.height} ${id} fits one screen`, false, `— ${bad.join(",")} ${JSON.stringify({ stage: m.stage, narration: m.narration, dockTop: m.narration && m.narration.dockTop })}`);
           } else {
-            expect(`${vp.width}x${vp.height} ${id} fits one screen`, true);
+            expect(`${loc} ${vp.width}x${vp.height} ${id} fits one screen`, true);
           }
         } catch (e) {
-          redRows.push(`${vp.width}x${vp.height} ${id}: ERROR ${String(e).slice(0, 80)}`);
-          expect(`${vp.width}x${vp.height} ${id} loads`, false, String(e).slice(0, 80));
+          redRows.push(`${loc} ${vp.width}x${vp.height} ${id}: ERROR ${String(e).slice(0, 80)}`);
+          expect(`${loc} ${vp.width}x${vp.height} ${id} loads`, false, String(e).slice(0, 80));
         }
       }
       await ctx.close();
+      }
     }
 
     /* ---- F6: the in-scene caption card covers no stage geometry ----
@@ -424,7 +447,7 @@ if (!browser) {
     const outDir = path.join(repo, "docs/evidence/D/D18-fit");
     fs.mkdirSync(outDir, { recursive: true });
     const tag = failures ? "red" : "green";
-    fs.writeFileSync(path.join(outDir, `law-${tag}-${vpTag()}.txt`), `# d18-fit ${tag} — ${new Date().toISOString()}\nconcepts: ${ids.length}${process.env.FIT_ONLY ? ` (FIT_ONLY=${process.env.FIT_ONLY})` : ""}\nfailures: ${failures}\n${redRows.join("\n")}\n`);
+    fs.writeFileSync(path.join(outDir, `law-${tag}-${vpTag()}.txt`), `# d18-fit ${tag} — ${new Date().toISOString()}\nconcepts: ${ids.length}${process.env.FIT_ONLY ? ` (FIT_ONLY=${process.env.FIT_ONLY})` : ""}\nlocales: ${LOCALES.join("+")}\nfailures: ${failures}\n${redRows.join("\n")}\n`);
     console.log(`\nd18-fit: ${failures === 0 ? "PASS" : `FAIL (${failures} rows red)`} — ${tag} written to docs/evidence/D/D18-fit/law-${tag}-${vpTag()}.txt`);
     await server.stop();
   }

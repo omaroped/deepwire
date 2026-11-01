@@ -1,0 +1,10 @@
+980a55adbf46bada31d8d16c60afeb55  py-libraries/py-libraries-s1-ar-1440-panel-fl27.png
+21055dd25fb8124ebcbe53fc2ffd8425  py-libraries/py-libraries-s1-ar-390-panel-fl27.png
+571bec3fa8a6d1b6850548a7162424b3  py-libraries/py-libraries-s1-en-1440-panel-fl27.png
+6de3bb47f5f65de7008a6e40cbaa9921  py-libraries/py-libraries-s1-en-390-panel-fl27.png
+d2459b104ae1880ab9a4a21d2dbf98c6  py-libraries/py-libraries-s2-ar-1440-panel-fl27.png
+f6a5d4495fcb1dbcea65b870c8df3e5d  py-libraries/py-libraries-s2-ar-390-panel-fl27.png
+6545d28f76be751f977f0e1958036d46  py-libraries/py-libraries-s2-en-1440-panel-fl27.png
+5cf1c617246ee82f090f6ee3cef9595c  py-libraries/py-libraries-s2-en-390-panel-fl27.png
+9d399e7e405604093a8e0b5354a52362  law-after-py-libraries.txt
+d634b74141d1b936fa1a73d0b15803ca  law-red.txt

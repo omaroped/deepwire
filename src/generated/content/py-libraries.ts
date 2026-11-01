@@ -121,7 +121,7 @@ export const pyLibraries: BilingualConcept = {
       {
         "id": "stdlib",
         "title": "الوقوف على أكتاف الآخرين",
-        "narration": "الفكرة: المكتبة شيفرة كتبها غيرك، تستدعيها بأسطر قليلة فتصل إلى ما كان يحتاج منك أسطرًا كثيرة. على المسرح مبرمج وحيد في الأسفل، وثلاث بطاقات تكوّن درجًا من الأكتاف، وتصعد عليها نقطة حتى تبلغ الرف العالي. مثال بالأرقام: بين المبرمج والرف 3 بطاقات، ولا يبدأ أحد من الصفر لأن كل بطاقة منها شيفرة جاهزة. في الواقع: المكتبة القياسية نفسها شيفرة بايثون عادية، فالوحدة ⁦random⁩ ملف اسمه ⁦random.py⁩ داخل مجلد بايثون.",
+        "narration": "الفكرة: المكتبة شيفرة كتبها غيرك، تستدعيها بأسطر قليلة فتصل إلى ما كان يحتاج منك أسطرًا كثيرة. على المسرح مبرمج وحيد في الأسفل، وثلاث بطاقات تكوّن درجًا من الأكتاف، وتصعد عليها نقطة حتى تبلغ الرف العالي. مثال بالأرقام: بين المبرمج والرف 3 بطاقات، ولا يبدأ أحد من الصفر لأن كل بطاقة منها شيفرة جاهزة. خطأ شائع: يظن مبتدئٌ أنه يكتب كل دالة بنفسه من الصفر، والصحيح أنه يبحث أولًا عن مكتبة جاهزة يستدعيها بـ⁦import⁩ — فجذر العدد سطر واحد بـ⁦math.sqrt(16)⁩ بدل دالة تُكتب من جديد. في الواقع: المكتبة القياسية نفسها شيفرة بايثون عادية، فالوحدة ⁦random⁩ ملف اسمه ⁦random.py⁩ داخل مجلد بايثون.",
         "duration": 10
       },
       {
@@ -153,7 +153,7 @@ export const pyLibraries: BilingualConcept = {
       {
         "id": "stdlib",
         "title": "Standing on others' shoulders",
-        "narration": "The idea: A library is code someone else wrote, which you call in a few lines to reach what would take you many lines. On stage a lone coder stands at the bottom, three cards form a staircase of shoulders, and a dot climbs them until it reaches the high shelf. Worked example: there are 3 cards between the coder and the shelf, and nobody starts from zero because each card is ready-made code. In real life: the standard library itself is ordinary Python code, so the module random is a file named random.py inside Python's folder.",
+        "narration": "The idea: A library is code someone else wrote, which you call in a few lines to reach what would take you many lines. On stage a lone coder stands at the bottom, three cards form a staircase of shoulders, and a dot climbs them until it reaches the high shelf. Worked example: there are 3 cards between the coder and the shelf, and nobody starts from zero because each card is ready-made code. Common mistake: Beginners write every function themselves from zero — in truth you first look for a ready library to call with import: the square root is one line with math.sqrt instead of a function written anew. In real life: the standard library itself is ordinary Python code, so the module random is a file named random.py inside Python's folder.",
         "duration": 10
       },
       {

@@ -1,0 +1,2 @@
+784b608c18931f2c6206f9e28ec920c8  docs/evidence/D/D18-finger/law-red-finger-drag.txt
+5fd0b08371566ffe3f2493433f9a8edd  docs/evidence/D/D18-finger/census-finger-drag-red.json

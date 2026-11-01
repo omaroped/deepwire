@@ -1,0 +1,4164 @@
+{
+ "d1": [
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "ip-address",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "dns",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "ports",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "mac-address",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "packets",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "dhcp",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "osi",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "subnetting",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "router-switch",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "tcp-udp",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "http-https",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "tls",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "firewall",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "vpn",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-see-think-act",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-actuators",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-sensors",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-pid",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-fsm",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-frames",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-kinematics",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-ik",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-localization",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-slam",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-planning",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-vision",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-ros",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-ai",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-safety",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-variables",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-types",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-operators",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-conditions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-loops",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-functions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-lists",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-dicts",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-sets",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-tuples",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-oop",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-modules",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-files",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-exceptions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-libraries",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "ip-address",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "dns",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "ports",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "mac-address",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "packets",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "dhcp",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "osi",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "subnetting",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "router-switch",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "tcp-udp",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "http-https",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "tls",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "firewall",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "vpn",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-see-think-act",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-actuators",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-sensors",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-pid",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-fsm",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-frames",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-kinematics",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-ik",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-localization",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-slam",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-planning",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-vision",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-ros",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-ai",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-safety",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-variables",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-types",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-operators",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-conditions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-loops",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-functions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-lists",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-dicts",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-sets",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-tuples",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-oop",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-modules",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-files",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-exceptions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-libraries",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "ip-address",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "dns",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "ports",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "mac-address",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "packets",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "dhcp",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "osi",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "subnetting",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "router-switch",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "tcp-udp",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "http-https",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "tls",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "firewall",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "vpn",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-see-think-act",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-actuators",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-sensors",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-pid",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-fsm",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-frames",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-kinematics",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-ik",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-localization",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-slam",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-planning",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-vision",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-ros",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-ai",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-safety",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-variables",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-types",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-operators",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-conditions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-loops",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-functions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-lists",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-dicts",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-sets",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-tuples",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-oop",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-modules",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-files",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-exceptions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-libraries",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "ip-address",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "dns",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "ports",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "mac-address",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "packets",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "dhcp",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "osi",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "subnetting",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "router-switch",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "tcp-udp",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "http-https",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "tls",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "firewall",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "vpn",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-see-think-act",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-actuators",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-sensors",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-pid",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-fsm",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-frames",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-kinematics",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-ik",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-localization",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-slam",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-planning",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-vision",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-ros",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-ai",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-safety",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-variables",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-types",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-operators",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-conditions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-loops",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-functions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-lists",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-dicts",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-sets",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-tuples",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-oop",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-modules",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-files",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-exceptions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-libraries",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "dhcp",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "dhcp",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "dhcp",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "dhcp",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "dns",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "dns",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "dns",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "dns",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "firewall",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "firewall",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "firewall",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "firewall",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "http-https",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "http-https",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "http-https",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "http-https",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "ip-address",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "ip-address",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "ip-address",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "ip-address",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "mac-address",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "mac-address",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "mac-address",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "mac-address",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "osi",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "osi",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "osi",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "osi",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "packets",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "packets",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "packets",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "packets",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "ports",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "ports",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "ports",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "ports",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-conditions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-conditions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-conditions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-conditions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-dicts",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-dicts",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-dicts",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-dicts",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-exceptions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-exceptions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-exceptions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-exceptions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-files",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-files",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-files",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-files",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-functions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-functions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-functions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-functions",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-libraries",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-libraries",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-libraries",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-libraries",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-lists",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-lists",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-lists",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-lists",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-loops",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-loops",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-loops",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-loops",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-modules",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-modules",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-modules",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-modules",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-oop",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-oop",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-oop",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-oop",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-operators",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-operators",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-operators",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-operators",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-sets",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-sets",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-sets",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-sets",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-tuples",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-tuples",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-tuples",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-tuples",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-types",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-types",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-types",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-types",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "py-variables",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "py-variables",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "py-variables",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "py-variables",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-actuators",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-actuators",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-actuators",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-actuators",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-ai",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-ai",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-ai",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-ai",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-frames",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-frames",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-frames",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-frames",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-fsm",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-fsm",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-fsm",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-fsm",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-ik",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-ik",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-ik",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-ik",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-kinematics",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-kinematics",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-kinematics",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-kinematics",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-localization",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-localization",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-localization",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-localization",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-pid",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-pid",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-pid",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-pid",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-planning",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-planning",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-planning",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-planning",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-ros",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-ros",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-ros",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-ros",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-safety",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-safety",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-safety",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-safety",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-see-think-act",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-see-think-act",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-see-think-act",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-see-think-act",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-sensors",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-sensors",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-sensors",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-sensors",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-slam",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-slam",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-slam",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-slam",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "rb-vision",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "rb-vision",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "rb-vision",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "rb-vision",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "router-switch",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "router-switch",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "router-switch",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "router-switch",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "subnetting",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "subnetting",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "subnetting",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "subnetting",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "tcp-udp",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "tcp-udp",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "tcp-udp",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "tcp-udp",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "tls",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "tls",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "tls",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "tls",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "id": "vpn",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "id": "vpn",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "id": "vpn",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "id": "vpn",
+   "checks": {
+    "D1": true,
+    "pany": true
+   },
+   "camBefore": "matrix(1, 0, 0, 1, 0, 0)",
+   "camAfter": "matrix(1, 0, 0, 1, -80, 0)"
+  }
+ ],
+ "d2": [
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "step": 0,
+   "checks": {
+    "D2": true
+   },
+   "before": {
+    "x": 249.7,
+    "y": 303.9
+   },
+   "after": {
+    "x": 296.4,
+    "y": 303.9
+   }
+  },
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "step": 4,
+   "checks": {
+    "D2": true
+   },
+   "before": {
+    "x": 341.7,
+    "y": 304
+   },
+   "after": {
+    "x": 388.4,
+    "y": 304
+   }
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "step": 0,
+   "checks": {
+    "D2": true
+   },
+   "before": {
+    "x": 249.7,
+    "y": 303.9
+   },
+   "after": {
+    "x": 296.4,
+    "y": 303.9
+   }
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "step": 4,
+   "checks": {
+    "D2": true
+   },
+   "before": {
+    "x": 341.7,
+    "y": 304
+   },
+   "after": {
+    "x": 388.4,
+    "y": 304
+   }
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "step": 0,
+   "checks": {
+    "D2": true
+   },
+   "before": {
+    "x": 552.9,
+    "y": 195
+   },
+   "after": {
+    "x": 599.6,
+    "y": 195
+   }
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "step": 4,
+   "checks": {
+    "D2": true
+   },
+   "before": {
+    "x": 606.5,
+    "y": 195.3
+   },
+   "after": {
+    "x": 653.2,
+    "y": 195.3
+   }
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "step": 0,
+   "checks": {
+    "D2": true
+   },
+   "before": {
+    "x": 240.9,
+    "y": 195
+   },
+   "after": {
+    "x": 287.6,
+    "y": 195
+   }
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "step": 4,
+   "checks": {
+    "D2": true
+   },
+   "before": {
+    "x": 294.5,
+    "y": 195.3
+   },
+   "after": {
+    "x": 341.2,
+    "y": 195.3
+   }
+  }
+ ],
+ "d3": [
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "checks": {
+    "D3": true
+   },
+   "before": {
+    "x": 265.8,
+    "y": 464.9
+   },
+   "after": {
+    "x": 255,
+    "y": 422.4
+   }
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "checks": {
+    "D3": true
+   },
+   "before": {
+    "x": 265.8,
+    "y": 464.9
+   },
+   "after": {
+    "x": 255,
+    "y": 422.4
+   }
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "checks": {
+    "D3": true
+   },
+   "before": {
+    "x": 582.4,
+    "y": 291.1
+   },
+   "after": {
+    "x": 482,
+    "y": 194.8
+   }
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "checks": {
+    "D3": true
+   },
+   "before": {
+    "x": 582.4,
+    "y": 291.5
+   },
+   "after": {
+    "x": 482,
+    "y": 195.3
+   }
+  }
+ ],
+ "d4": [
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "checks": {
+    "D4": false
+   },
+   "err": "slider absent or too narrow after manual tap: null"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "checks": {
+    "D4": false
+   },
+   "err": "slider absent or too narrow after manual tap: null"
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "checks": {
+    "D4": false
+   },
+   "err": "slider absent or too narrow after manual tap: null"
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "checks": {
+    "D4": false
+   },
+   "err": "slider absent or too narrow after manual tap: null"
+  }
+ ],
+ "d5": [
+  {
+   "vp": "390x844",
+   "lang": "ar",
+   "checks": {
+    "D5": true
+   },
+   "before": {
+    "value": "0",
+    "label": "الخطوة 1 من 8"
+   },
+   "after": {
+    "value": "7",
+    "label": "الخطوة 8 من 8"
+   }
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "checks": {
+    "D5": true
+   },
+   "before": {
+    "value": "0",
+    "label": "Step 1 of 8"
+   },
+   "after": {
+    "value": "7",
+    "label": "Step 8 of 8"
+   }
+  },
+  {
+   "vp": "844x390",
+   "lang": "ar",
+   "checks": {
+    "D5": true
+   },
+   "before": {
+    "value": "0",
+    "label": "الخطوة 1 من 8"
+   },
+   "after": {
+    "value": "7",
+    "label": "الخطوة 8 من 8"
+   }
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "checks": {
+    "D5": true
+   },
+   "before": {
+    "value": "0",
+    "label": "Step 1 of 8"
+   },
+   "after": {
+    "value": "7",
+    "label": "Step 8 of 8"
+   }
+  }
+ ]
+}

@@ -1,0 +1,911 @@
+server up pid=3174
+--- chunk D1 ip-address ---
+✓ D1 390x844 ar ip-address: one finger pans the stage
+✓ D1-neg 390x844 ar ip-address: touch-action stays pan-y
+✓ D1 390x844 en ip-address: one finger pans the stage
+✓ D1-neg 390x844 en ip-address: touch-action stays pan-y
+✓ D1 844x390 ar ip-address: one finger pans the stage
+✓ D1-neg 844x390 ar ip-address: touch-action stays pan-y
+✓ D1 844x390 en ip-address: one finger pans the stage
+✓ D1-neg 844x390 en ip-address: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk ip-address exit=0
+--- chunk D1 dns ---
+✓ D1 390x844 ar dns: one finger pans the stage
+✓ D1-neg 390x844 ar dns: touch-action stays pan-y
+✓ D1 390x844 en dns: one finger pans the stage
+✓ D1-neg 390x844 en dns: touch-action stays pan-y
+✓ D1 844x390 ar dns: one finger pans the stage
+✓ D1-neg 844x390 ar dns: touch-action stays pan-y
+✓ D1 844x390 en dns: one finger pans the stage
+✓ D1-neg 844x390 en dns: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk dns exit=0
+--- chunk D1 ports ---
+✓ D1 390x844 ar ports: one finger pans the stage
+✓ D1-neg 390x844 ar ports: touch-action stays pan-y
+✓ D1 390x844 en ports: one finger pans the stage
+✓ D1-neg 390x844 en ports: touch-action stays pan-y
+✓ D1 844x390 ar ports: one finger pans the stage
+✓ D1-neg 844x390 ar ports: touch-action stays pan-y
+✓ D1 844x390 en ports: one finger pans the stage
+✓ D1-neg 844x390 en ports: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk ports exit=0
+--- chunk D1 mac-address ---
+✓ D1 390x844 ar mac-address: one finger pans the stage
+✓ D1-neg 390x844 ar mac-address: touch-action stays pan-y
+✓ D1 390x844 en mac-address: one finger pans the stage
+✓ D1-neg 390x844 en mac-address: touch-action stays pan-y
+✓ D1 844x390 ar mac-address: one finger pans the stage
+✓ D1-neg 844x390 ar mac-address: touch-action stays pan-y
+✓ D1 844x390 en mac-address: one finger pans the stage
+✓ D1-neg 844x390 en mac-address: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk mac-address exit=0
+--- chunk D1 packets ---
+✓ D1 390x844 ar packets: one finger pans the stage
+✓ D1-neg 390x844 ar packets: touch-action stays pan-y
+✓ D1 390x844 en packets: one finger pans the stage
+✓ D1-neg 390x844 en packets: touch-action stays pan-y
+✓ D1 844x390 ar packets: one finger pans the stage
+✓ D1-neg 844x390 ar packets: touch-action stays pan-y
+✓ D1 844x390 en packets: one finger pans the stage
+✓ D1-neg 844x390 en packets: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk packets exit=0
+--- chunk D1 dhcp ---
+✓ D1 390x844 ar dhcp: one finger pans the stage
+✓ D1-neg 390x844 ar dhcp: touch-action stays pan-y
+✓ D1 390x844 en dhcp: one finger pans the stage
+✓ D1-neg 390x844 en dhcp: touch-action stays pan-y
+✓ D1 844x390 ar dhcp: one finger pans the stage
+✓ D1-neg 844x390 ar dhcp: touch-action stays pan-y
+✓ D1 844x390 en dhcp: one finger pans the stage
+✓ D1-neg 844x390 en dhcp: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk dhcp exit=0
+--- chunk D1 osi ---
+✓ D1 390x844 ar osi: one finger pans the stage
+✓ D1-neg 390x844 ar osi: touch-action stays pan-y
+✓ D1 390x844 en osi: one finger pans the stage
+✓ D1-neg 390x844 en osi: touch-action stays pan-y
+✓ D1 844x390 ar osi: one finger pans the stage
+✓ D1-neg 844x390 ar osi: touch-action stays pan-y
+✓ D1 844x390 en osi: one finger pans the stage
+✓ D1-neg 844x390 en osi: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk osi exit=0
+--- chunk D1 subnetting ---
+✓ D1 390x844 ar subnetting: one finger pans the stage
+✓ D1-neg 390x844 ar subnetting: touch-action stays pan-y
+✓ D1 390x844 en subnetting: one finger pans the stage
+✓ D1-neg 390x844 en subnetting: touch-action stays pan-y
+✓ D1 844x390 ar subnetting: one finger pans the stage
+✓ D1-neg 844x390 ar subnetting: touch-action stays pan-y
+✓ D1 844x390 en subnetting: one finger pans the stage
+✓ D1-neg 844x390 en subnetting: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk subnetting exit=0
+--- chunk D1 router-switch ---
+✓ D1 390x844 ar router-switch: one finger pans the stage
+✓ D1-neg 390x844 ar router-switch: touch-action stays pan-y
+✓ D1 390x844 en router-switch: one finger pans the stage
+✓ D1-neg 390x844 en router-switch: touch-action stays pan-y
+✓ D1 844x390 ar router-switch: one finger pans the stage
+✓ D1-neg 844x390 ar router-switch: touch-action stays pan-y
+✓ D1 844x390 en router-switch: one finger pans the stage
+✓ D1-neg 844x390 en router-switch: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk router-switch exit=0
+--- chunk D1 tcp-udp ---
+✓ D1 390x844 ar tcp-udp: one finger pans the stage
+✓ D1-neg 390x844 ar tcp-udp: touch-action stays pan-y
+✓ D1 390x844 en tcp-udp: one finger pans the stage
+✓ D1-neg 390x844 en tcp-udp: touch-action stays pan-y
+✓ D1 844x390 ar tcp-udp: one finger pans the stage
+✓ D1-neg 844x390 ar tcp-udp: touch-action stays pan-y
+✓ D1 844x390 en tcp-udp: one finger pans the stage
+✓ D1-neg 844x390 en tcp-udp: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk tcp-udp exit=0
+--- chunk D1 http-https ---
+✓ D1 390x844 ar http-https: one finger pans the stage
+✓ D1-neg 390x844 ar http-https: touch-action stays pan-y
+✓ D1 390x844 en http-https: one finger pans the stage
+✓ D1-neg 390x844 en http-https: touch-action stays pan-y
+✓ D1 844x390 ar http-https: one finger pans the stage
+✓ D1-neg 844x390 ar http-https: touch-action stays pan-y
+✓ D1 844x390 en http-https: one finger pans the stage
+✓ D1-neg 844x390 en http-https: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk http-https exit=0
+--- chunk D1 tls ---
+✓ D1 390x844 ar tls: one finger pans the stage
+✓ D1-neg 390x844 ar tls: touch-action stays pan-y
+✓ D1 390x844 en tls: one finger pans the stage
+✓ D1-neg 390x844 en tls: touch-action stays pan-y
+✓ D1 844x390 ar tls: one finger pans the stage
+✓ D1-neg 844x390 ar tls: touch-action stays pan-y
+✓ D1 844x390 en tls: one finger pans the stage
+✓ D1-neg 844x390 en tls: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk tls exit=0
+--- chunk D1 firewall ---
+✓ D1 390x844 ar firewall: one finger pans the stage
+✓ D1-neg 390x844 ar firewall: touch-action stays pan-y
+✓ D1 390x844 en firewall: one finger pans the stage
+✓ D1-neg 390x844 en firewall: touch-action stays pan-y
+✓ D1 844x390 ar firewall: one finger pans the stage
+✓ D1-neg 844x390 ar firewall: touch-action stays pan-y
+✓ D1 844x390 en firewall: one finger pans the stage
+✓ D1-neg 844x390 en firewall: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk firewall exit=0
+--- chunk D1 vpn ---
+✓ D1 390x844 ar vpn: one finger pans the stage
+✓ D1-neg 390x844 ar vpn: touch-action stays pan-y
+✓ D1 390x844 en vpn: one finger pans the stage
+✓ D1-neg 390x844 en vpn: touch-action stays pan-y
+✓ D1 844x390 ar vpn: one finger pans the stage
+✓ D1-neg 844x390 ar vpn: touch-action stays pan-y
+✓ D1 844x390 en vpn: one finger pans the stage
+✓ D1-neg 844x390 en vpn: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk vpn exit=0
+--- chunk D1 rb-see-think-act ---
+✓ D1 390x844 ar rb-see-think-act: one finger pans the stage
+✓ D1-neg 390x844 ar rb-see-think-act: touch-action stays pan-y
+✓ D1 390x844 en rb-see-think-act: one finger pans the stage
+✓ D1-neg 390x844 en rb-see-think-act: touch-action stays pan-y
+✓ D1 844x390 ar rb-see-think-act: one finger pans the stage
+✓ D1-neg 844x390 ar rb-see-think-act: touch-action stays pan-y
+✓ D1 844x390 en rb-see-think-act: one finger pans the stage
+✓ D1-neg 844x390 en rb-see-think-act: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk rb-see-think-act exit=0
+--- chunk D1 rb-actuators ---
+✓ D1 390x844 ar rb-actuators: one finger pans the stage
+✓ D1-neg 390x844 ar rb-actuators: touch-action stays pan-y
+✓ D1 390x844 en rb-actuators: one finger pans the stage
+✓ D1-neg 390x844 en rb-actuators: touch-action stays pan-y
+✓ D1 844x390 ar rb-actuators: one finger pans the stage
+✓ D1-neg 844x390 ar rb-actuators: touch-action stays pan-y
+✓ D1 844x390 en rb-actuators: one finger pans the stage
+✓ D1-neg 844x390 en rb-actuators: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk rb-actuators exit=0
+--- chunk D1 rb-sensors ---
+✓ D1 390x844 ar rb-sensors: one finger pans the stage
+✓ D1-neg 390x844 ar rb-sensors: touch-action stays pan-y
+✓ D1 390x844 en rb-sensors: one finger pans the stage
+✓ D1-neg 390x844 en rb-sensors: touch-action stays pan-y
+✓ D1 844x390 ar rb-sensors: one finger pans the stage
+✓ D1-neg 844x390 ar rb-sensors: touch-action stays pan-y
+✓ D1 844x390 en rb-sensors: one finger pans the stage
+✓ D1-neg 844x390 en rb-sensors: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk rb-sensors exit=0
+--- chunk D1 rb-pid ---
+✓ D1 390x844 ar rb-pid: one finger pans the stage
+✓ D1-neg 390x844 ar rb-pid: touch-action stays pan-y
+✓ D1 390x844 en rb-pid: one finger pans the stage
+✓ D1-neg 390x844 en rb-pid: touch-action stays pan-y
+✓ D1 844x390 ar rb-pid: one finger pans the stage
+✓ D1-neg 844x390 ar rb-pid: touch-action stays pan-y
+✓ D1 844x390 en rb-pid: one finger pans the stage
+✓ D1-neg 844x390 en rb-pid: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk rb-pid exit=0
+--- chunk D1 rb-fsm ---
+✓ D1 390x844 ar rb-fsm: one finger pans the stage
+✓ D1-neg 390x844 ar rb-fsm: touch-action stays pan-y
+✓ D1 390x844 en rb-fsm: one finger pans the stage
+✓ D1-neg 390x844 en rb-fsm: touch-action stays pan-y
+✓ D1 844x390 ar rb-fsm: one finger pans the stage
+✓ D1-neg 844x390 ar rb-fsm: touch-action stays pan-y
+✓ D1 844x390 en rb-fsm: one finger pans the stage
+✓ D1-neg 844x390 en rb-fsm: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk rb-fsm exit=0
+--- chunk D1 rb-frames ---
+✓ D1 390x844 ar rb-frames: one finger pans the stage
+✓ D1-neg 390x844 ar rb-frames: touch-action stays pan-y
+✓ D1 390x844 en rb-frames: one finger pans the stage
+✓ D1-neg 390x844 en rb-frames: touch-action stays pan-y
+✓ D1 844x390 ar rb-frames: one finger pans the stage
+✓ D1-neg 844x390 ar rb-frames: touch-action stays pan-y
+✓ D1 844x390 en rb-frames: one finger pans the stage
+✓ D1-neg 844x390 en rb-frames: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk rb-frames exit=0
+--- chunk D1 rb-kinematics ---
+✓ D1 390x844 ar rb-kinematics: one finger pans the stage
+✓ D1-neg 390x844 ar rb-kinematics: touch-action stays pan-y
+✓ D1 390x844 en rb-kinematics: one finger pans the stage
+✓ D1-neg 390x844 en rb-kinematics: touch-action stays pan-y
+✓ D1 844x390 ar rb-kinematics: one finger pans the stage
+✓ D1-neg 844x390 ar rb-kinematics: touch-action stays pan-y
+✓ D1 844x390 en rb-kinematics: one finger pans the stage
+✓ D1-neg 844x390 en rb-kinematics: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk rb-kinematics exit=0
+--- chunk D1 rb-ik ---
+✓ D1 390x844 ar rb-ik: one finger pans the stage
+✓ D1-neg 390x844 ar rb-ik: touch-action stays pan-y
+✓ D1 390x844 en rb-ik: one finger pans the stage
+✓ D1-neg 390x844 en rb-ik: touch-action stays pan-y
+✓ D1 844x390 ar rb-ik: one finger pans the stage
+✓ D1-neg 844x390 ar rb-ik: touch-action stays pan-y
+✓ D1 844x390 en rb-ik: one finger pans the stage
+✓ D1-neg 844x390 en rb-ik: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk rb-ik exit=0
+--- chunk D1 rb-localization ---
+✓ D1 390x844 ar rb-localization: one finger pans the stage
+✓ D1-neg 390x844 ar rb-localization: touch-action stays pan-y
+✓ D1 390x844 en rb-localization: one finger pans the stage
+✓ D1-neg 390x844 en rb-localization: touch-action stays pan-y
+✓ D1 844x390 ar rb-localization: one finger pans the stage
+✓ D1-neg 844x390 ar rb-localization: touch-action stays pan-y
+✓ D1 844x390 en rb-localization: one finger pans the stage
+✓ D1-neg 844x390 en rb-localization: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk rb-localization exit=0
+--- chunk D1 rb-slam ---
+✓ D1 390x844 ar rb-slam: one finger pans the stage
+✓ D1-neg 390x844 ar rb-slam: touch-action stays pan-y
+✓ D1 390x844 en rb-slam: one finger pans the stage
+✓ D1-neg 390x844 en rb-slam: touch-action stays pan-y
+✓ D1 844x390 ar rb-slam: one finger pans the stage
+✓ D1-neg 844x390 ar rb-slam: touch-action stays pan-y
+✓ D1 844x390 en rb-slam: one finger pans the stage
+✓ D1-neg 844x390 en rb-slam: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk rb-slam exit=0
+--- chunk D1 rb-planning ---
+✓ D1 390x844 ar rb-planning: one finger pans the stage
+✓ D1-neg 390x844 ar rb-planning: touch-action stays pan-y
+✓ D1 390x844 en rb-planning: one finger pans the stage
+✓ D1-neg 390x844 en rb-planning: touch-action stays pan-y
+✓ D1 844x390 ar rb-planning: one finger pans the stage
+✓ D1-neg 844x390 ar rb-planning: touch-action stays pan-y
+✓ D1 844x390 en rb-planning: one finger pans the stage
+✓ D1-neg 844x390 en rb-planning: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk rb-planning exit=0
+--- chunk D1 rb-vision ---
+✓ D1 390x844 ar rb-vision: one finger pans the stage
+✓ D1-neg 390x844 ar rb-vision: touch-action stays pan-y
+✓ D1 390x844 en rb-vision: one finger pans the stage
+✓ D1-neg 390x844 en rb-vision: touch-action stays pan-y
+✓ D1 844x390 ar rb-vision: one finger pans the stage
+✓ D1-neg 844x390 ar rb-vision: touch-action stays pan-y
+✓ D1 844x390 en rb-vision: one finger pans the stage
+✓ D1-neg 844x390 en rb-vision: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk rb-vision exit=0
+--- chunk D1 rb-ros ---
+✓ D1 390x844 ar rb-ros: one finger pans the stage
+✓ D1-neg 390x844 ar rb-ros: touch-action stays pan-y
+✓ D1 390x844 en rb-ros: one finger pans the stage
+✓ D1-neg 390x844 en rb-ros: touch-action stays pan-y
+✓ D1 844x390 ar rb-ros: one finger pans the stage
+✓ D1-neg 844x390 ar rb-ros: touch-action stays pan-y
+✓ D1 844x390 en rb-ros: one finger pans the stage
+✓ D1-neg 844x390 en rb-ros: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk rb-ros exit=0
+--- chunk D1 rb-ai ---
+✓ D1 390x844 ar rb-ai: one finger pans the stage
+✓ D1-neg 390x844 ar rb-ai: touch-action stays pan-y
+✓ D1 390x844 en rb-ai: one finger pans the stage
+✓ D1-neg 390x844 en rb-ai: touch-action stays pan-y
+✓ D1 844x390 ar rb-ai: one finger pans the stage
+✓ D1-neg 844x390 ar rb-ai: touch-action stays pan-y
+✓ D1 844x390 en rb-ai: one finger pans the stage
+✓ D1-neg 844x390 en rb-ai: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk rb-ai exit=0
+--- chunk D1 rb-safety ---
+✓ D1 390x844 ar rb-safety: one finger pans the stage
+✓ D1-neg 390x844 ar rb-safety: touch-action stays pan-y
+✓ D1 390x844 en rb-safety: one finger pans the stage
+✓ D1-neg 390x844 en rb-safety: touch-action stays pan-y
+✓ D1 844x390 ar rb-safety: one finger pans the stage
+✓ D1-neg 844x390 ar rb-safety: touch-action stays pan-y
+✓ D1 844x390 en rb-safety: one finger pans the stage
+✓ D1-neg 844x390 en rb-safety: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk rb-safety exit=0
+--- chunk D1 py-variables ---
+✓ D1 390x844 ar py-variables: one finger pans the stage
+✓ D1-neg 390x844 ar py-variables: touch-action stays pan-y
+✓ D1 390x844 en py-variables: one finger pans the stage
+✓ D1-neg 390x844 en py-variables: touch-action stays pan-y
+✓ D1 844x390 ar py-variables: one finger pans the stage
+✓ D1-neg 844x390 ar py-variables: touch-action stays pan-y
+✓ D1 844x390 en py-variables: one finger pans the stage
+✓ D1-neg 844x390 en py-variables: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk py-variables exit=0
+--- chunk D1 py-types ---
+✓ D1 390x844 ar py-types: one finger pans the stage
+✓ D1-neg 390x844 ar py-types: touch-action stays pan-y
+✓ D1 390x844 en py-types: one finger pans the stage
+✓ D1-neg 390x844 en py-types: touch-action stays pan-y
+✓ D1 844x390 ar py-types: one finger pans the stage
+✓ D1-neg 844x390 ar py-types: touch-action stays pan-y
+✓ D1 844x390 en py-types: one finger pans the stage
+✓ D1-neg 844x390 en py-types: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk py-types exit=0
+--- chunk D1 py-operators ---
+✓ D1 390x844 ar py-operators: one finger pans the stage
+✓ D1-neg 390x844 ar py-operators: touch-action stays pan-y
+✓ D1 390x844 en py-operators: one finger pans the stage
+✓ D1-neg 390x844 en py-operators: touch-action stays pan-y
+✓ D1 844x390 ar py-operators: one finger pans the stage
+✓ D1-neg 844x390 ar py-operators: touch-action stays pan-y
+✓ D1 844x390 en py-operators: one finger pans the stage
+✓ D1-neg 844x390 en py-operators: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk py-operators exit=0
+--- chunk D1 py-conditions ---
+✓ D1 390x844 ar py-conditions: one finger pans the stage
+✓ D1-neg 390x844 ar py-conditions: touch-action stays pan-y
+✓ D1 390x844 en py-conditions: one finger pans the stage
+✓ D1-neg 390x844 en py-conditions: touch-action stays pan-y
+✓ D1 844x390 ar py-conditions: one finger pans the stage
+✓ D1-neg 844x390 ar py-conditions: touch-action stays pan-y
+✓ D1 844x390 en py-conditions: one finger pans the stage
+✓ D1-neg 844x390 en py-conditions: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk py-conditions exit=0
+--- chunk D1 py-loops ---
+✓ D1 390x844 ar py-loops: one finger pans the stage
+✓ D1-neg 390x844 ar py-loops: touch-action stays pan-y
+✓ D1 390x844 en py-loops: one finger pans the stage
+✓ D1-neg 390x844 en py-loops: touch-action stays pan-y
+✓ D1 844x390 ar py-loops: one finger pans the stage
+✓ D1-neg 844x390 ar py-loops: touch-action stays pan-y
+✓ D1 844x390 en py-loops: one finger pans the stage
+✓ D1-neg 844x390 en py-loops: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk py-loops exit=0
+--- chunk D1 py-functions ---
+✓ D1 390x844 ar py-functions: one finger pans the stage
+✓ D1-neg 390x844 ar py-functions: touch-action stays pan-y
+✓ D1 390x844 en py-functions: one finger pans the stage
+✓ D1-neg 390x844 en py-functions: touch-action stays pan-y
+✓ D1 844x390 ar py-functions: one finger pans the stage
+✓ D1-neg 844x390 ar py-functions: touch-action stays pan-y
+✓ D1 844x390 en py-functions: one finger pans the stage
+✓ D1-neg 844x390 en py-functions: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk py-functions exit=0
+--- chunk D1 py-lists ---
+✓ D1 390x844 ar py-lists: one finger pans the stage
+✓ D1-neg 390x844 ar py-lists: touch-action stays pan-y
+✓ D1 390x844 en py-lists: one finger pans the stage
+✓ D1-neg 390x844 en py-lists: touch-action stays pan-y
+✓ D1 844x390 ar py-lists: one finger pans the stage
+✓ D1-neg 844x390 ar py-lists: touch-action stays pan-y
+✓ D1 844x390 en py-lists: one finger pans the stage
+✓ D1-neg 844x390 en py-lists: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk py-lists exit=0
+--- chunk D1 py-dicts ---
+✓ D1 390x844 ar py-dicts: one finger pans the stage
+✓ D1-neg 390x844 ar py-dicts: touch-action stays pan-y
+✓ D1 390x844 en py-dicts: one finger pans the stage
+✓ D1-neg 390x844 en py-dicts: touch-action stays pan-y
+✓ D1 844x390 ar py-dicts: one finger pans the stage
+✓ D1-neg 844x390 ar py-dicts: touch-action stays pan-y
+✓ D1 844x390 en py-dicts: one finger pans the stage
+✓ D1-neg 844x390 en py-dicts: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk py-dicts exit=0
+--- chunk D1 py-sets ---
+✓ D1 390x844 ar py-sets: one finger pans the stage
+✓ D1-neg 390x844 ar py-sets: touch-action stays pan-y
+✓ D1 390x844 en py-sets: one finger pans the stage
+✓ D1-neg 390x844 en py-sets: touch-action stays pan-y
+✓ D1 844x390 ar py-sets: one finger pans the stage
+✓ D1-neg 844x390 ar py-sets: touch-action stays pan-y
+✓ D1 844x390 en py-sets: one finger pans the stage
+✓ D1-neg 844x390 en py-sets: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk py-sets exit=0
+--- chunk D1 py-tuples ---
+✓ D1 390x844 ar py-tuples: one finger pans the stage
+✓ D1-neg 390x844 ar py-tuples: touch-action stays pan-y
+✓ D1 390x844 en py-tuples: one finger pans the stage
+✓ D1-neg 390x844 en py-tuples: touch-action stays pan-y
+✓ D1 844x390 ar py-tuples: one finger pans the stage
+✓ D1-neg 844x390 ar py-tuples: touch-action stays pan-y
+✓ D1 844x390 en py-tuples: one finger pans the stage
+✓ D1-neg 844x390 en py-tuples: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk py-tuples exit=0
+--- chunk D1 py-oop ---
+✓ D1 390x844 ar py-oop: one finger pans the stage
+✓ D1-neg 390x844 ar py-oop: touch-action stays pan-y
+✓ D1 390x844 en py-oop: one finger pans the stage
+✓ D1-neg 390x844 en py-oop: touch-action stays pan-y
+✓ D1 844x390 ar py-oop: one finger pans the stage
+✓ D1-neg 844x390 ar py-oop: touch-action stays pan-y
+✓ D1 844x390 en py-oop: one finger pans the stage
+✓ D1-neg 844x390 en py-oop: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk py-oop exit=0
+--- chunk D1 py-modules ---
+✓ D1 390x844 ar py-modules: one finger pans the stage
+✓ D1-neg 390x844 ar py-modules: touch-action stays pan-y
+✓ D1 390x844 en py-modules: one finger pans the stage
+✓ D1-neg 390x844 en py-modules: touch-action stays pan-y
+✓ D1 844x390 ar py-modules: one finger pans the stage
+✓ D1-neg 844x390 ar py-modules: touch-action stays pan-y
+✓ D1 844x390 en py-modules: one finger pans the stage
+✓ D1-neg 844x390 en py-modules: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk py-modules exit=0
+--- chunk D1 py-files ---
+✓ D1 390x844 ar py-files: one finger pans the stage
+✓ D1-neg 390x844 ar py-files: touch-action stays pan-y
+✓ D1 390x844 en py-files: one finger pans the stage
+✓ D1-neg 390x844 en py-files: touch-action stays pan-y
+✓ D1 844x390 ar py-files: one finger pans the stage
+✓ D1-neg 844x390 ar py-files: touch-action stays pan-y
+✓ D1 844x390 en py-files: one finger pans the stage
+✓ D1-neg 844x390 en py-files: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk py-files exit=0
+--- chunk D1 py-exceptions ---
+✓ D1 390x844 ar py-exceptions: one finger pans the stage
+✓ D1-neg 390x844 ar py-exceptions: touch-action stays pan-y
+✓ D1 390x844 en py-exceptions: one finger pans the stage
+✓ D1-neg 390x844 en py-exceptions: touch-action stays pan-y
+✓ D1 844x390 ar py-exceptions: one finger pans the stage
+✓ D1-neg 844x390 ar py-exceptions: touch-action stays pan-y
+✓ D1 844x390 en py-exceptions: one finger pans the stage
+✓ D1-neg 844x390 en py-exceptions: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk py-exceptions exit=0
+--- chunk D1 py-libraries ---
+✓ D1 390x844 ar py-libraries: one finger pans the stage
+✓ D1-neg 390x844 ar py-libraries: touch-action stays pan-y
+✓ D1 390x844 en py-libraries: one finger pans the stage
+✓ D1-neg 390x844 en py-libraries: touch-action stays pan-y
+✓ D1 844x390 ar py-libraries: one finger pans the stage
+✓ D1-neg 844x390 ar py-libraries: touch-action stays pan-y
+✓ D1 844x390 en py-libraries: one finger pans the stage
+✓ D1-neg 844x390 en py-libraries: touch-action stays pan-y
+census rows: 8 (D1 4 concepts-cells + D1-neg 4 + D2 0 + D3 0 + D4 0 + D5 0)
+d18-finger-drag: PASS
+chunk py-libraries exit=0
+--- chunk D2-D5 ---
+✓ D1 390x844 ar ip-address: one finger pans the stage
+✓ D1-neg 390x844 ar ip-address: touch-action stays pan-y
+✓ D1 390x844 ar dns: one finger pans the stage
+✓ D1-neg 390x844 ar dns: touch-action stays pan-y
+✓ D1 390x844 ar ports: one finger pans the stage
+✓ D1-neg 390x844 ar ports: touch-action stays pan-y
+✓ D1 390x844 ar mac-address: one finger pans the stage
+✓ D1-neg 390x844 ar mac-address: touch-action stays pan-y
+✓ D1 390x844 ar packets: one finger pans the stage
+✓ D1-neg 390x844 ar packets: touch-action stays pan-y
+✓ D1 390x844 ar dhcp: one finger pans the stage
+✓ D1-neg 390x844 ar dhcp: touch-action stays pan-y
+✓ D1 390x844 ar osi: one finger pans the stage
+✓ D1-neg 390x844 ar osi: touch-action stays pan-y
+✓ D1 390x844 ar subnetting: one finger pans the stage
+✓ D1-neg 390x844 ar subnetting: touch-action stays pan-y
+✓ D1 390x844 ar router-switch: one finger pans the stage
+✓ D1-neg 390x844 ar router-switch: touch-action stays pan-y
+✓ D1 390x844 ar tcp-udp: one finger pans the stage
+✓ D1-neg 390x844 ar tcp-udp: touch-action stays pan-y
+✓ D1 390x844 ar http-https: one finger pans the stage
+✓ D1-neg 390x844 ar http-https: touch-action stays pan-y
+✓ D1 390x844 ar tls: one finger pans the stage
+✓ D1-neg 390x844 ar tls: touch-action stays pan-y
+✓ D1 390x844 ar firewall: one finger pans the stage
+✓ D1-neg 390x844 ar firewall: touch-action stays pan-y
+✓ D1 390x844 ar vpn: one finger pans the stage
+✓ D1-neg 390x844 ar vpn: touch-action stays pan-y
+✓ D1 390x844 ar rb-see-think-act: one finger pans the stage
+✓ D1-neg 390x844 ar rb-see-think-act: touch-action stays pan-y
+✓ D1 390x844 ar rb-actuators: one finger pans the stage
+✓ D1-neg 390x844 ar rb-actuators: touch-action stays pan-y
+✓ D1 390x844 ar rb-sensors: one finger pans the stage
+✓ D1-neg 390x844 ar rb-sensors: touch-action stays pan-y
+✓ D1 390x844 ar rb-pid: one finger pans the stage
+✓ D1-neg 390x844 ar rb-pid: touch-action stays pan-y
+✓ D1 390x844 ar rb-fsm: one finger pans the stage
+✓ D1-neg 390x844 ar rb-fsm: touch-action stays pan-y
+✓ D1 390x844 ar rb-frames: one finger pans the stage
+✓ D1-neg 390x844 ar rb-frames: touch-action stays pan-y
+✓ D1 390x844 ar rb-kinematics: one finger pans the stage
+✓ D1-neg 390x844 ar rb-kinematics: touch-action stays pan-y
+✓ D1 390x844 ar rb-ik: one finger pans the stage
+✓ D1-neg 390x844 ar rb-ik: touch-action stays pan-y
+✓ D1 390x844 ar rb-localization: one finger pans the stage
+✓ D1-neg 390x844 ar rb-localization: touch-action stays pan-y
+✓ D1 390x844 ar rb-slam: one finger pans the stage
+✓ D1-neg 390x844 ar rb-slam: touch-action stays pan-y
+✓ D1 390x844 ar rb-planning: one finger pans the stage
+✓ D1-neg 390x844 ar rb-planning: touch-action stays pan-y
+✓ D1 390x844 ar rb-vision: one finger pans the stage
+✓ D1-neg 390x844 ar rb-vision: touch-action stays pan-y
+✓ D1 390x844 ar rb-ros: one finger pans the stage
+✓ D1-neg 390x844 ar rb-ros: touch-action stays pan-y
+✓ D1 390x844 ar rb-ai: one finger pans the stage
+✓ D1-neg 390x844 ar rb-ai: touch-action stays pan-y
+✓ D1 390x844 ar rb-safety: one finger pans the stage
+✓ D1-neg 390x844 ar rb-safety: touch-action stays pan-y
+✓ D1 390x844 ar py-variables: one finger pans the stage
+✓ D1-neg 390x844 ar py-variables: touch-action stays pan-y
+✓ D1 390x844 ar py-types: one finger pans the stage
+✓ D1-neg 390x844 ar py-types: touch-action stays pan-y
+✓ D1 390x844 ar py-operators: one finger pans the stage
+✓ D1-neg 390x844 ar py-operators: touch-action stays pan-y
+✓ D1 390x844 ar py-conditions: one finger pans the stage
+✓ D1-neg 390x844 ar py-conditions: touch-action stays pan-y
+✓ D1 390x844 ar py-loops: one finger pans the stage
+✓ D1-neg 390x844 ar py-loops: touch-action stays pan-y
+✓ D1 390x844 ar py-functions: one finger pans the stage
+✓ D1-neg 390x844 ar py-functions: touch-action stays pan-y
+✓ D1 390x844 ar py-lists: one finger pans the stage
+✓ D1-neg 390x844 ar py-lists: touch-action stays pan-y
+✓ D1 390x844 ar py-dicts: one finger pans the stage
+✓ D1-neg 390x844 ar py-dicts: touch-action stays pan-y
+✓ D1 390x844 ar py-sets: one finger pans the stage
+✓ D1-neg 390x844 ar py-sets: touch-action stays pan-y
+✓ D1 390x844 ar py-tuples: one finger pans the stage
+✓ D1-neg 390x844 ar py-tuples: touch-action stays pan-y
+✓ D1 390x844 ar py-oop: one finger pans the stage
+✓ D1-neg 390x844 ar py-oop: touch-action stays pan-y
+✓ D1 390x844 ar py-modules: one finger pans the stage
+✓ D1-neg 390x844 ar py-modules: touch-action stays pan-y
+✓ D1 390x844 ar py-files: one finger pans the stage
+✓ D1-neg 390x844 ar py-files: touch-action stays pan-y
+✓ D1 390x844 ar py-exceptions: one finger pans the stage
+✓ D1-neg 390x844 ar py-exceptions: touch-action stays pan-y
+✓ D1 390x844 ar py-libraries: one finger pans the stage
+✓ D1-neg 390x844 ar py-libraries: touch-action stays pan-y
+✓ D1 390x844 en ip-address: one finger pans the stage
+✓ D1-neg 390x844 en ip-address: touch-action stays pan-y
+✓ D1 390x844 en dns: one finger pans the stage
+✓ D1-neg 390x844 en dns: touch-action stays pan-y
+✓ D1 390x844 en ports: one finger pans the stage
+✓ D1-neg 390x844 en ports: touch-action stays pan-y
+✓ D1 390x844 en mac-address: one finger pans the stage
+✓ D1-neg 390x844 en mac-address: touch-action stays pan-y
+✓ D1 390x844 en packets: one finger pans the stage
+✓ D1-neg 390x844 en packets: touch-action stays pan-y
+✓ D1 390x844 en dhcp: one finger pans the stage
+✓ D1-neg 390x844 en dhcp: touch-action stays pan-y
+✓ D1 390x844 en osi: one finger pans the stage
+✓ D1-neg 390x844 en osi: touch-action stays pan-y
+✓ D1 390x844 en subnetting: one finger pans the stage
+✓ D1-neg 390x844 en subnetting: touch-action stays pan-y
+✓ D1 390x844 en router-switch: one finger pans the stage
+✓ D1-neg 390x844 en router-switch: touch-action stays pan-y
+✓ D1 390x844 en tcp-udp: one finger pans the stage
+✓ D1-neg 390x844 en tcp-udp: touch-action stays pan-y
+✓ D1 390x844 en http-https: one finger pans the stage
+✓ D1-neg 390x844 en http-https: touch-action stays pan-y
+✓ D1 390x844 en tls: one finger pans the stage
+✓ D1-neg 390x844 en tls: touch-action stays pan-y
+✓ D1 390x844 en firewall: one finger pans the stage
+✓ D1-neg 390x844 en firewall: touch-action stays pan-y
+✓ D1 390x844 en vpn: one finger pans the stage
+✓ D1-neg 390x844 en vpn: touch-action stays pan-y
+✓ D1 390x844 en rb-see-think-act: one finger pans the stage
+✓ D1-neg 390x844 en rb-see-think-act: touch-action stays pan-y
+✓ D1 390x844 en rb-actuators: one finger pans the stage
+✓ D1-neg 390x844 en rb-actuators: touch-action stays pan-y
+✓ D1 390x844 en rb-sensors: one finger pans the stage
+✓ D1-neg 390x844 en rb-sensors: touch-action stays pan-y
+✓ D1 390x844 en rb-pid: one finger pans the stage
+✓ D1-neg 390x844 en rb-pid: touch-action stays pan-y
+✓ D1 390x844 en rb-fsm: one finger pans the stage
+✓ D1-neg 390x844 en rb-fsm: touch-action stays pan-y
+✓ D1 390x844 en rb-frames: one finger pans the stage
+✓ D1-neg 390x844 en rb-frames: touch-action stays pan-y
+✓ D1 390x844 en rb-kinematics: one finger pans the stage
+✓ D1-neg 390x844 en rb-kinematics: touch-action stays pan-y
+✓ D1 390x844 en rb-ik: one finger pans the stage
+✓ D1-neg 390x844 en rb-ik: touch-action stays pan-y
+✓ D1 390x844 en rb-localization: one finger pans the stage
+✓ D1-neg 390x844 en rb-localization: touch-action stays pan-y
+✓ D1 390x844 en rb-slam: one finger pans the stage
+✓ D1-neg 390x844 en rb-slam: touch-action stays pan-y
+✓ D1 390x844 en rb-planning: one finger pans the stage
+✓ D1-neg 390x844 en rb-planning: touch-action stays pan-y
+✓ D1 390x844 en rb-vision: one finger pans the stage
+✓ D1-neg 390x844 en rb-vision: touch-action stays pan-y
+✓ D1 390x844 en rb-ros: one finger pans the stage
+✓ D1-neg 390x844 en rb-ros: touch-action stays pan-y
+✓ D1 390x844 en rb-ai: one finger pans the stage
+✓ D1-neg 390x844 en rb-ai: touch-action stays pan-y
+✓ D1 390x844 en rb-safety: one finger pans the stage
+✓ D1-neg 390x844 en rb-safety: touch-action stays pan-y
+✓ D1 390x844 en py-variables: one finger pans the stage
+✓ D1-neg 390x844 en py-variables: touch-action stays pan-y
+✓ D1 390x844 en py-types: one finger pans the stage
+✓ D1-neg 390x844 en py-types: touch-action stays pan-y
+✓ D1 390x844 en py-operators: one finger pans the stage
+✓ D1-neg 390x844 en py-operators: touch-action stays pan-y
+✓ D1 390x844 en py-conditions: one finger pans the stage
+✓ D1-neg 390x844 en py-conditions: touch-action stays pan-y
+✓ D1 390x844 en py-loops: one finger pans the stage
+✓ D1-neg 390x844 en py-loops: touch-action stays pan-y
+✓ D1 390x844 en py-functions: one finger pans the stage
+✓ D1-neg 390x844 en py-functions: touch-action stays pan-y
+✓ D1 390x844 en py-lists: one finger pans the stage
+✓ D1-neg 390x844 en py-lists: touch-action stays pan-y
+✓ D1 390x844 en py-dicts: one finger pans the stage
+✓ D1-neg 390x844 en py-dicts: touch-action stays pan-y
+✓ D1 390x844 en py-sets: one finger pans the stage
+✓ D1-neg 390x844 en py-sets: touch-action stays pan-y
+✓ D1 390x844 en py-tuples: one finger pans the stage
+✓ D1-neg 390x844 en py-tuples: touch-action stays pan-y
+✓ D1 390x844 en py-oop: one finger pans the stage
+✓ D1-neg 390x844 en py-oop: touch-action stays pan-y
+✓ D1 390x844 en py-modules: one finger pans the stage
+✓ D1-neg 390x844 en py-modules: touch-action stays pan-y
+✓ D1 390x844 en py-files: one finger pans the stage
+✓ D1-neg 390x844 en py-files: touch-action stays pan-y
+✓ D1 390x844 en py-exceptions: one finger pans the stage
+✓ D1-neg 390x844 en py-exceptions: touch-action stays pan-y
+✓ D1 390x844 en py-libraries: one finger pans the stage
+✓ D1-neg 390x844 en py-libraries: touch-action stays pan-y
+✓ D1 844x390 ar ip-address: one finger pans the stage
+✓ D1-neg 844x390 ar ip-address: touch-action stays pan-y
+✓ D1 844x390 ar dns: one finger pans the stage
+✓ D1-neg 844x390 ar dns: touch-action stays pan-y
+✓ D1 844x390 ar ports: one finger pans the stage
+✓ D1-neg 844x390 ar ports: touch-action stays pan-y
+✓ D1 844x390 ar mac-address: one finger pans the stage
+✓ D1-neg 844x390 ar mac-address: touch-action stays pan-y
+✓ D1 844x390 ar packets: one finger pans the stage
+✓ D1-neg 844x390 ar packets: touch-action stays pan-y
+✓ D1 844x390 ar dhcp: one finger pans the stage
+✓ D1-neg 844x390 ar dhcp: touch-action stays pan-y
+✓ D1 844x390 ar osi: one finger pans the stage
+✓ D1-neg 844x390 ar osi: touch-action stays pan-y
+✓ D1 844x390 ar subnetting: one finger pans the stage
+✓ D1-neg 844x390 ar subnetting: touch-action stays pan-y
+✓ D1 844x390 ar router-switch: one finger pans the stage
+✓ D1-neg 844x390 ar router-switch: touch-action stays pan-y
+✓ D1 844x390 ar tcp-udp: one finger pans the stage
+✓ D1-neg 844x390 ar tcp-udp: touch-action stays pan-y
+✓ D1 844x390 ar http-https: one finger pans the stage
+✓ D1-neg 844x390 ar http-https: touch-action stays pan-y
+✓ D1 844x390 ar tls: one finger pans the stage
+✓ D1-neg 844x390 ar tls: touch-action stays pan-y
+✓ D1 844x390 ar firewall: one finger pans the stage
+✓ D1-neg 844x390 ar firewall: touch-action stays pan-y
+✓ D1 844x390 ar vpn: one finger pans the stage
+✓ D1-neg 844x390 ar vpn: touch-action stays pan-y
+✓ D1 844x390 ar rb-see-think-act: one finger pans the stage
+✓ D1-neg 844x390 ar rb-see-think-act: touch-action stays pan-y
+✓ D1 844x390 ar rb-actuators: one finger pans the stage
+✓ D1-neg 844x390 ar rb-actuators: touch-action stays pan-y
+✓ D1 844x390 ar rb-sensors: one finger pans the stage
+✓ D1-neg 844x390 ar rb-sensors: touch-action stays pan-y
+✓ D1 844x390 ar rb-pid: one finger pans the stage
+✓ D1-neg 844x390 ar rb-pid: touch-action stays pan-y
+✓ D1 844x390 ar rb-fsm: one finger pans the stage
+✓ D1-neg 844x390 ar rb-fsm: touch-action stays pan-y
+✓ D1 844x390 ar rb-frames: one finger pans the stage
+✓ D1-neg 844x390 ar rb-frames: touch-action stays pan-y
+✓ D1 844x390 ar rb-kinematics: one finger pans the stage
+✓ D1-neg 844x390 ar rb-kinematics: touch-action stays pan-y
+✓ D1 844x390 ar rb-ik: one finger pans the stage
+✓ D1-neg 844x390 ar rb-ik: touch-action stays pan-y
+✓ D1 844x390 ar rb-localization: one finger pans the stage
+✓ D1-neg 844x390 ar rb-localization: touch-action stays pan-y
+✓ D1 844x390 ar rb-slam: one finger pans the stage
+✓ D1-neg 844x390 ar rb-slam: touch-action stays pan-y
+✓ D1 844x390 ar rb-planning: one finger pans the stage
+✓ D1-neg 844x390 ar rb-planning: touch-action stays pan-y
+✓ D1 844x390 ar rb-vision: one finger pans the stage
+✓ D1-neg 844x390 ar rb-vision: touch-action stays pan-y
+✓ D1 844x390 ar rb-ros: one finger pans the stage
+✓ D1-neg 844x390 ar rb-ros: touch-action stays pan-y
+✓ D1 844x390 ar rb-ai: one finger pans the stage
+✓ D1-neg 844x390 ar rb-ai: touch-action stays pan-y
+✓ D1 844x390 ar rb-safety: one finger pans the stage
+✓ D1-neg 844x390 ar rb-safety: touch-action stays pan-y
+✓ D1 844x390 ar py-variables: one finger pans the stage
+✓ D1-neg 844x390 ar py-variables: touch-action stays pan-y
+✓ D1 844x390 ar py-types: one finger pans the stage
+✓ D1-neg 844x390 ar py-types: touch-action stays pan-y
+✓ D1 844x390 ar py-operators: one finger pans the stage
+✓ D1-neg 844x390 ar py-operators: touch-action stays pan-y
+✓ D1 844x390 ar py-conditions: one finger pans the stage
+✓ D1-neg 844x390 ar py-conditions: touch-action stays pan-y
+✓ D1 844x390 ar py-loops: one finger pans the stage
+✓ D1-neg 844x390 ar py-loops: touch-action stays pan-y
+✓ D1 844x390 ar py-functions: one finger pans the stage
+✓ D1-neg 844x390 ar py-functions: touch-action stays pan-y
+✓ D1 844x390 ar py-lists: one finger pans the stage
+✓ D1-neg 844x390 ar py-lists: touch-action stays pan-y
+✓ D1 844x390 ar py-dicts: one finger pans the stage
+✓ D1-neg 844x390 ar py-dicts: touch-action stays pan-y
+✓ D1 844x390 ar py-sets: one finger pans the stage
+✓ D1-neg 844x390 ar py-sets: touch-action stays pan-y
+✓ D1 844x390 ar py-tuples: one finger pans the stage
+✓ D1-neg 844x390 ar py-tuples: touch-action stays pan-y
+✓ D1 844x390 ar py-oop: one finger pans the stage
+✓ D1-neg 844x390 ar py-oop: touch-action stays pan-y
+✓ D1 844x390 ar py-modules: one finger pans the stage
+✓ D1-neg 844x390 ar py-modules: touch-action stays pan-y
+✓ D1 844x390 ar py-files: one finger pans the stage
+✓ D1-neg 844x390 ar py-files: touch-action stays pan-y
+✓ D1 844x390 ar py-exceptions: one finger pans the stage
+✓ D1-neg 844x390 ar py-exceptions: touch-action stays pan-y
+✓ D1 844x390 ar py-libraries: one finger pans the stage
+✓ D1-neg 844x390 ar py-libraries: touch-action stays pan-y
+✓ D1 844x390 en ip-address: one finger pans the stage
+✓ D1-neg 844x390 en ip-address: touch-action stays pan-y
+✓ D1 844x390 en dns: one finger pans the stage
+✓ D1-neg 844x390 en dns: touch-action stays pan-y
+✓ D1 844x390 en ports: one finger pans the stage
+✓ D1-neg 844x390 en ports: touch-action stays pan-y
+✓ D1 844x390 en mac-address: one finger pans the stage
+✓ D1-neg 844x390 en mac-address: touch-action stays pan-y
+✓ D1 844x390 en packets: one finger pans the stage
+✓ D1-neg 844x390 en packets: touch-action stays pan-y
+✓ D1 844x390 en dhcp: one finger pans the stage
+✓ D1-neg 844x390 en dhcp: touch-action stays pan-y
+✓ D1 844x390 en osi: one finger pans the stage
+✓ D1-neg 844x390 en osi: touch-action stays pan-y
+✓ D1 844x390 en subnetting: one finger pans the stage
+✓ D1-neg 844x390 en subnetting: touch-action stays pan-y
+✓ D1 844x390 en router-switch: one finger pans the stage
+✓ D1-neg 844x390 en router-switch: touch-action stays pan-y
+✓ D1 844x390 en tcp-udp: one finger pans the stage
+✓ D1-neg 844x390 en tcp-udp: touch-action stays pan-y
+✓ D1 844x390 en http-https: one finger pans the stage
+✓ D1-neg 844x390 en http-https: touch-action stays pan-y
+✓ D1 844x390 en tls: one finger pans the stage
+✓ D1-neg 844x390 en tls: touch-action stays pan-y
+✓ D1 844x390 en firewall: one finger pans the stage
+✓ D1-neg 844x390 en firewall: touch-action stays pan-y
+✓ D1 844x390 en vpn: one finger pans the stage
+✓ D1-neg 844x390 en vpn: touch-action stays pan-y
+✓ D1 844x390 en rb-see-think-act: one finger pans the stage
+✓ D1-neg 844x390 en rb-see-think-act: touch-action stays pan-y
+✓ D1 844x390 en rb-actuators: one finger pans the stage
+✓ D1-neg 844x390 en rb-actuators: touch-action stays pan-y
+✓ D1 844x390 en rb-sensors: one finger pans the stage
+✓ D1-neg 844x390 en rb-sensors: touch-action stays pan-y
+✓ D1 844x390 en rb-pid: one finger pans the stage
+✓ D1-neg 844x390 en rb-pid: touch-action stays pan-y
+✓ D1 844x390 en rb-fsm: one finger pans the stage
+✓ D1-neg 844x390 en rb-fsm: touch-action stays pan-y
+✓ D1 844x390 en rb-frames: one finger pans the stage
+✓ D1-neg 844x390 en rb-frames: touch-action stays pan-y
+✓ D1 844x390 en rb-kinematics: one finger pans the stage
+✓ D1-neg 844x390 en rb-kinematics: touch-action stays pan-y
+✓ D1 844x390 en rb-ik: one finger pans the stage
+✓ D1-neg 844x390 en rb-ik: touch-action stays pan-y
+✓ D1 844x390 en rb-localization: one finger pans the stage
+✓ D1-neg 844x390 en rb-localization: touch-action stays pan-y
+✓ D1 844x390 en rb-slam: one finger pans the stage
+✓ D1-neg 844x390 en rb-slam: touch-action stays pan-y
+✓ D1 844x390 en rb-planning: one finger pans the stage
+✓ D1-neg 844x390 en rb-planning: touch-action stays pan-y
+✓ D1 844x390 en rb-vision: one finger pans the stage
+✓ D1-neg 844x390 en rb-vision: touch-action stays pan-y
+✓ D1 844x390 en rb-ros: one finger pans the stage
+✓ D1-neg 844x390 en rb-ros: touch-action stays pan-y
+✓ D1 844x390 en rb-ai: one finger pans the stage
+✓ D1-neg 844x390 en rb-ai: touch-action stays pan-y
+✓ D1 844x390 en rb-safety: one finger pans the stage
+✓ D1-neg 844x390 en rb-safety: touch-action stays pan-y
+✓ D1 844x390 en py-variables: one finger pans the stage
+✓ D1-neg 844x390 en py-variables: touch-action stays pan-y
+✓ D1 844x390 en py-types: one finger pans the stage
+✓ D1-neg 844x390 en py-types: touch-action stays pan-y
+✓ D1 844x390 en py-operators: one finger pans the stage
+✓ D1-neg 844x390 en py-operators: touch-action stays pan-y
+✓ D1 844x390 en py-conditions: one finger pans the stage
+✓ D1-neg 844x390 en py-conditions: touch-action stays pan-y
+✓ D1 844x390 en py-loops: one finger pans the stage
+✓ D1-neg 844x390 en py-loops: touch-action stays pan-y
+✓ D1 844x390 en py-functions: one finger pans the stage
+✓ D1-neg 844x390 en py-functions: touch-action stays pan-y
+✓ D1 844x390 en py-lists: one finger pans the stage
+✓ D1-neg 844x390 en py-lists: touch-action stays pan-y
+✓ D1 844x390 en py-dicts: one finger pans the stage
+✓ D1-neg 844x390 en py-dicts: touch-action stays pan-y
+✓ D1 844x390 en py-sets: one finger pans the stage
+✓ D1-neg 844x390 en py-sets: touch-action stays pan-y
+✓ D1 844x390 en py-tuples: one finger pans the stage
+✓ D1-neg 844x390 en py-tuples: touch-action stays pan-y
+✓ D1 844x390 en py-oop: one finger pans the stage
+✓ D1-neg 844x390 en py-oop: touch-action stays pan-y
+✓ D1 844x390 en py-modules: one finger pans the stage
+✓ D1-neg 844x390 en py-modules: touch-action stays pan-y
+✓ D1 844x390 en py-files: one finger pans the stage
+✓ D1-neg 844x390 en py-files: touch-action stays pan-y
+✓ D1 844x390 en py-exceptions: one finger pans the stage
+✓ D1-neg 844x390 en py-exceptions: touch-action stays pan-y
+✓ D1 844x390 en py-libraries: one finger pans the stage
+✓ D1-neg 844x390 en py-libraries: touch-action stays pan-y
+✓ D2 390x844 ar step0: one finger drags the IK target
+✓ D2 390x844 ar step4: one finger drags the IK target
+✓ D2 390x844 en step0: one finger drags the IK target
+✓ D2 390x844 en step4: one finger drags the IK target
+✓ D2 844x390 ar step0: one finger drags the IK target
+✓ D2 844x390 ar step4: one finger drags the IK target
+✓ D2 844x390 en step0: one finger drags the IK target
+✓ D2 844x390 en step4: one finger drags the IK target
+✓ D3 390x844 ar: one finger drags the lab target
+✗ D4 390x844 ar: φ slider appears slider absent or too narrow after manual tap: null
+✓ D3 390x844 en: one finger drags the lab target
+✗ D4 390x844 en: φ slider appears slider absent or too narrow after manual tap: null
+✓ D3 844x390 ar: one finger drags the lab target
+✗ D4 844x390 ar: φ slider appears slider absent or too narrow after manual tap: null
+✓ D3 844x390 en: one finger drags the lab target
+✗ D4 844x390 en: φ slider appears slider absent or too narrow after manual tap: null
+✓ D5 390x844 ar: one finger drives the step scrubber
+✓ D5 390x844 en: one finger drives the step scrubber
+✓ D5 844x390 ar: one finger drives the step scrubber
+✓ D5 844x390 en: one finger drives the step scrubber
+census rows: 372 (D1 176 concepts-cells + D1-neg 176 + D2 8 + D3 4 + D4 4 + D5 4)
+d18-finger-drag: 4 FAILURES
+chunk checks exit=1
+STITCHED rows=372 redRows=4
+RED d4 390x844 ar 
+RED d4 390x844 en 
+RED d4 844x390 ar 
+RED d4 844x390 en 
+RUNNER_DONE

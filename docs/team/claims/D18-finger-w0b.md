@@ -1,0 +1,81 @@
+task: D18-finger-w0b — FINISH-LINE §5 box 3: "Portrait and landscape both
+work. Drag works with a finger." — ONE law that drives every draggable
+scene (sliders, scrubbers, draggable targets) with REAL touch events at
+390×844 portrait AND 844×390 landscape, AR+EN (ORDERS via Director IM
+14:28 "Next OPEN in your D18 lane"; the drag box is unclaimed — w4d
+holds D18-rtl L3, the last box, per FL47-w4d)
+  owner: w0b   claimed: 2026-11-01T15:4xZ   heartbeat: 2026-11-01T15:4xZ
+lane: w0 → w0b (db204dcb + bcea919d ACCEPTED 13:17; the systemic
+cap-occlusion round F6b closed by the same review)
+files (this commit = born RED, unwired): tests/ci/d18-finger-drag.test.mjs
+  (NEW browser law, NOT in package.json — test:ci untouched)
+  docs/evidence/D/D18-finger/{law-red-finger-drag.txt,
+  census-finger-drag-red.json, MD5SUMS-red.txt}. Nothing else — no src/
+  file touched, no gate touched.
+basis:
+- FINISH-LINE §5 line 46, box 3. The wired d18-landscape law asserts drag
+  (L4a stage pan, L4b rb-ik handle, L4c robotics lab) at LANDSCAPE AR only
+  — portrait 390×844 was never driven, EN was never driven, and the lab
+  sliders/scrubber were never driven at all. This law closes those cells.
+- Director IM 14:28: "Write a law that drives every draggable scene
+  (sliders, scrubbers, draggable targets) with touch events at 390×844
+  portrait AND 844×390 landscape, AR+EN: born RED if any drag fails, then
+  fix, wire in test:ci. Check claims first (w4d holds D18-rtl L3)."
+claim check (nobody else holds it): grep docs/team/claims/*.md +
+REPORTS.md for drag/touch/finger/landscape — d18-landscape (w0, closed
+rounds) owns the landscape-AR drag cells; w4d owns D18-rtl L3 only; no
+in-flight drag claim.
+inventory (every draggable surface in the shipped course, and what the
+law does with it):
+- D1 stage pan — CameraStage one-finger horizontal pan (camera-stage-hooks
+  touch pointerType path) for EVERY phone-visible concept (44) × 2
+  viewports × 2 langs = 176 cells, plus the touch-action "pan-y" negative
+  pin on the same 176 (the page keeps vertical scroll — never loosened).
+- D2 rb-ik in-scene IK target handle (TargetHandle, dashed ring) at
+  ?step=0 and ?step=4 × 2 viewports × 2 langs = 8 cells — scrollIntoView
+  first (the learner gesture), then one finger must move the ring ≥ 5 px.
+- D3 robotics lab canvas target (the .touch-none crosshair) × 4 cells.
+- D4 robotics lab gripper-angle φ slider — tap the φManual button (the
+  learner path), then touch-drag the range track left→right; the value
+  must move ≥ 100 (min −180, max 180, step 5; dir="ltr" so left = min in
+  both langs) × 4 cells.
+- D5 python lab step scrubber (input[type=range]) — one finger must move
+  the value AND the "step x of y" label × 4 cells.
+- Documented non-drag (by design, NOT failures): quiz ordering/matching
+  (arrow buttons), network-lab (no drag surface), PlayerBar seek segments
+  (tap-to-seek buttons), sandbox-panel range (rendered nowhere), /proto
+  prototype routes (outside the course manifest).
+census (this commit): 372 rows — D1 176 + D1-neg 176 + D2 8 + D3 4 +
+  D4 4 + D5 4. Born RED: 4 rows — D4 ALL FOUR cells ("φ slider appears …
+  slider absent or too narrow after manual tap: null"). D1/D1-neg/D2/D3/D5
+  all green (368/368).
+DISCLOSURE (the red's provenance, checked before any fix): live probe
+  (scratch w0b-probe-phi.mjs, not committed) shows the D4 red is a LAW
+  DRIVER bug, not a product bug: `[data-lab] [role="radiogroup"]` resolves
+  to the FIRST radiogroup — the elbow-up toggle («مرفق أعلى»), not the φ
+  group («زاوية القابض φ» / "Gripper angle φ") — so v1 tapped the elbow
+  button and the φ slider could never appear. The fix (next commit): scope
+  the group by its aria-label AND the button by the φManual label text
+  (imported from robotics-labels.ts, per-lang), re-run the full census
+  under the fixed law, then wire at the END of test:ci. The red is
+  published as-run; the claim never calls it a product failure.
+plan:
+1. (this commit) law born RED + census + MD5SUMS, unwired, push.
+2. law driver fix (φ group scoping) → full census re-run (all 44 D1
+   chunks + D2–D5 under the fixed file) → GREEN census + log → wire the
+   law at the END of test:ci → push.
+3. Frames per fixed scene: if the green census shows no product fix was
+   needed (expected — the 4 reds were driver-side), the evidence is the
+   census pair red/green + a per-cell spot re-check; any product red that
+   DOES surface gets before/after PNG frames AR+EN read against captions
+   + VIEWED.md + MD5SUMS. Claim completed + ONE REPORTS entry (real UTC
+   stamp), pull --rebase before each push, dev only, never main, no force.
+environment note (disclosed): this sandbox reaps long detached processes
+  (two full-run attempts were SIGKILLed mid-run, no OOM marks available)
+  and one standalone build was killed the same way; the census therefore
+  ran as a CHUNKED driver (scratch run-finger-red.sh, never committed):
+  standalone server up once, then DRAG_ONLY=<concept> per chunk (the
+  law's dev affordance; D1 only, byte-identical driver) + one DRAG_SKIP_D1
+  chunk for D2–D5, stitched into the published census. 45 chunk files,
+  all exit=0 except the checks chunk (exit=1 — the 4 D4 rows). No check,
+  viewport, lang or case was skipped: 44/44 concepts × 4 cells each.

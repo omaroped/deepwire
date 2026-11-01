@@ -1,0 +1,12 @@
+# RB3-w5 — gate-motion-map after the ambient-sibling-scan fix (2026-11-01T0545Z)
+# command: node scripts/gate-motion-map.mjs  (exit 1 — the 6 remaining findings are guided/py-* unmapped motion sources in w1b's lane, disclosed, not touched)
+# RB3-w5 scope GREEN: 0 rb-sensors findings (was 7 dead-ideas), 0 rb-slam findings, 0 new findings from the scan extension (the only sibling identity strings, ambient/rb-sensors Timed#1 + ambient/rb-slam Timed#1, were already baselined — no baseline bump, the baseline file is untouched)
+#
+✗ gate-motion-map: 6 NEW finding(s) (baseline 1242)
+  ✗ guided/py-types: unmapped motion.g#42
+  ✗ guided/py-conditions: unmapped motion.rect#2
+  ✗ guided/py-loops: unmapped motion.g#21
+  ✗ guided/py-loops: unmapped motion.g#22
+  ✗ guided/py-loops: unmapped motion.g#23
+  ✗ guided/py-libraries: unmapped motion.g#26
+# exit=1 (1 — w1b's 6 py findings stand; RB3-w5's 7 are closed)

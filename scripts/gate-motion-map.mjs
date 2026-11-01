@@ -26,7 +26,7 @@
    ============================================================ */
 import fs from "node:fs";
 import path from "node:path";
-import { checkRegistry, parseMotionIdeas, scanScene } from "./lib/motion-map-lib.mjs";
+import { ambientScanFiles, checkRegistry, parseMotionIdeas, scanScene } from "./lib/motion-map-lib.mjs";
 
 const REPO = process.cwd();
 const POSITIONAL = process.argv.slice(2).filter((a) => !a.startsWith("--"))[0];
@@ -46,7 +46,9 @@ let mapped = 0;
 
 for (const c of manifest.concepts) {
   const guided = path.join(ROOT, "src", "components", "animations", c.module, `${c.id}-scene.tsx`);
-  const ambient = path.join(ROOT, "src", "components", "animations", "ambient", c.module, `${c.id}-loop.tsx`);
+  /* ambient = the loop root + its sibling sub-modules (RB3-w5: the
+     claims live on the real bodies in <id>-loop-*.tsx) */
+  const ambientFiles = ambientScanFiles(ROOT, c.module, c.id);
   const content = path.join(ROOT, "src", "content", c.module, `${c.id}.ts`);
 
   const { ideas, schemaErrors } = parseMotionIdeas(content);
@@ -59,7 +61,7 @@ for (const c of manifest.concepts) {
   }
 
   const claimed = new Set();
-  for (const [kind, p] of [["guided", guided], ["ambient", ambient]]) {
+  for (const [kind, p] of [["guided", guided], ...ambientFiles.map((p) => ["ambient", p])]) {
     if (!fs.existsSync(p)) continue;
     filesScanned++;
     /* fixture scans fall back to the same relative position in the real

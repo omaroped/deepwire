@@ -21,7 +21,7 @@
    ============================================================ */
 import fs from "node:fs";
 import path from "node:path";
-import { checkRegistry, parseMotionIdeas, scanScene } from "./lib/motion-map-lib.mjs";
+import { ambientScanFiles, checkRegistry, parseMotionIdeas, scanScene } from "./lib/motion-map-lib.mjs";
 import { MOTION_VOCABULARY } from "../src/content/motion-vocabulary.ts";
 
 const REPO = process.cwd();
@@ -47,12 +47,14 @@ const usage = new Map(); /* idea id → Set<concept id> */
 for (const c of manifest.concepts) {
   const content = path.join(REPO, "src", "content", c.module, `${c.id}.ts`);
   const guided = path.join(REPO, "src", "components", "animations", c.module, `${c.id}-scene.tsx`);
-  const ambient = path.join(REPO, "src", "components", "animations", "ambient", c.module, `${c.id}-loop.tsx`);
+  /* ambient = the loop root + its sibling sub-modules (RB3-w5: the
+     claims live on the real bodies in <id>-loop-*.tsx) */
+  const ambientFiles = ambientScanFiles(REPO, c.module, c.id);
   const { ideas } = parseMotionIdeas(content);
   const ideaById = new Map(ideas.map((i) => [i.id, i]));
 
   const rows = [];
-  for (const [kind, p] of [["guided", guided], ["ambient", ambient]]) {
+  for (const [kind, p] of [["guided", guided], ...ambientFiles.map((p) => ["ambient", p])]) {
     if (!fs.existsSync(p)) continue;
     const records = scanScene(fs.readFileSync(p, "utf8"), p, path.dirname(p));
     for (const rec of records) {

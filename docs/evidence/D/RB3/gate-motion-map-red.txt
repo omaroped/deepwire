@@ -1,0 +1,19 @@
+# RB3-w5 — gate-motion-map BORN RED on tip 34fd0f8a (2026-11-01T0545Z)
+# command: node scripts/gate-motion-map.mjs  (exit 1)
+# the 7 rb-sensors dead-ideas are RB3-w5's to close; the 6 py-* unmapped are w1b's lane (disclosed, not touched)
+#
+✗ gate-motion-map: 13 NEW finding(s) (baseline 1242)
+  ✗ rb-sensors: dead-idea approach-drive (declared, never visualized)
+  ✗ rb-sensors: dead-idea lidar-sweep (declared, never visualized)
+  ✗ rb-sensors: dead-idea lidar-countdown (declared, never visualized)
+  ✗ rb-sensors: dead-idea ultra-breathe (declared, never visualized)
+  ✗ rb-sensors: dead-idea cam-glide (declared, never visualized)
+  ✗ rb-sensors: dead-idea cam-lock (declared, never visualized)
+  ✗ rb-sensors: dead-idea noise-scatter (declared, never visualized)
+  ✗ guided/py-types: unmapped motion.g#42
+  ✗ guided/py-conditions: unmapped motion.rect#2
+  ✗ guided/py-loops: unmapped motion.g#21
+  ✗ guided/py-loops: unmapped motion.g#22
+  ✗ guided/py-loops: unmapped motion.g#23
+  … and 1 more
+# exit=1

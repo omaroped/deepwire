@@ -24,7 +24,7 @@ reuse a canonical id there when the concept visualizes a canonical idea.
 | `http-https` | `tunnel-scramble`, `lock-window` | 3 |
 | `tls` | `cipher-transit`, `lock-settles` | 3 |
 | `rb-actuators` | `signal-drive` | 6 |
-| `rb-sensors` | `approach-drive`, `lidar-sweep`, `lidar-countdown`, `ultra-breathe`, `cam-glide`, `cam-lock`, `noise-scatter` | 0 |
+| `rb-sensors` | `approach-drive`, `lidar-sweep`, `lidar-countdown`, `ultra-breathe`, `cam-glide`, `cam-lock`, `noise-scatter` | 14 |
 | `rb-pid` | `pid-settle` | 2 |
 | `rb-frames` | `rover-lap`, `chip-counter` | 4 |
 | `rb-kinematics` | `chain-term`, `sweep-arc` | 2 |

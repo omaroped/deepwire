@@ -2,7 +2,7 @@
    motion-map shared library (S303/S304) — ONE parser for the gate
    and the table generator, so the law and its report cannot drift.
    Exports: REGISTRY, REGISTRY_FILES, checkRegistry(), scanScene(),
-   parseMotionIdeas(), SMIL, ID_RE.
+   parseMotionIdeas(), ambientScanFiles(), SMIL, ID_RE.
    ============================================================ */
 import fs from "node:fs";
 import path from "node:path";
@@ -346,6 +346,29 @@ export function scanScene(src, scenePath, fallbackBase) {
 
   scanUntil(null);
   return records;
+}
+
+/* ---------- the ambient scan list (RB3-w5 — GAPS §1.1) ----------
+   A loop's real bodies may live in sibling sub-modules (the W6-P6.1
+   split precedent: "the gate reads the sibling modules that hold the
+   real bodies"). The ambient scan is therefore <id>-loop.tsx PLUS the
+   sorted <id>-loop-*.tsx siblings — deterministic, concept-scoped
+   (the `<id>-loop-` prefix cannot match another concept), ONE
+   implementation for the gate AND the table generator so the law and
+   its report cannot drift. */
+export function ambientScanFiles(root, module, id) {
+  const dir = path.join(root, "src", "components", "animations", "ambient", module);
+  const main = path.join(dir, `${id}-loop.tsx`);
+  const files = fs.existsSync(main) ? [main] : [];
+  if (fs.existsSync(dir)) {
+    for (const f of fs.readdirSync(dir).sort()) {
+      if (f.startsWith(`${id}-loop-`) && f.endsWith(".tsx")) {
+        const p = path.join(dir, f);
+        if (!files.includes(p)) files.push(p);
+      }
+    }
+  }
+  return files;
 }
 
 /* ---------- content parsing ---------- */

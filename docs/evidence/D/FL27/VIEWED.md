@@ -1,4 +1,13 @@
 # VIEWED — FL27-py evidence (w5b)
+## py-types (commit 2 of the python lane, 4 PNGs: 2 fulls 390×844 + 2 desktop fulls 1440×900; MD5SUMS.txt appended)
+
+Step choice: **s3 (float) is the step this commit fixed** (خطأ شائع:/Common mistake: was missing — the law's `s3:mis` row). Every PNG opened by w5b at 100 % and read against the generated record.
+
+- **s3 ar 390** — phone, AR RTL, Arabic-only chrome (الأنواع / بافلون button / متوسط / 6 دقائق / deepwire://python/py-types/visualizer). Card anchored under the sticky header: «3/5» + «عشري بدقة 64 بت» + الفكرة: العدد العشري float يُخزَّن في 64 بت وفق معيار IEEE 754… على المسرح القرصان 0.1 و0.2… النتيجة 0.30000000000000004 رقمًا رقمًا، ويُعلَّم ذيلها بعبارة «ذيل غير متوقع» — the fold cuts inside the worked example; the added خطأ شائع span (0.1 + 0.2 == 0.3 تعطي False) and في الواقع continue below the fold (law-after-py-types.txt proves the spans; PNGs prove rendering). No English prose in the AR page.
+- **s3 en 390** — LTR phone, English-only chrome (Python / Types / 6 min / Beginner). Card: 3/5 + "A 64-bit decimal" + The idea: The float is stored in 64 bits under the IEEE 754 standard… result 0.30000000000000004 types out digit… — fold same cut.
+- **s3 ar/en 1440** — desktop stage+panel grid, player paused 3/5, decimal adding-machine scene; cards read «عشري بدقة 64 بت» / "A 64-bit decimal".
+- Honest note: the en shots needed one harness retry (transient net::ERR_ABORTED on the cold route, same as py-libraries); kept frames are from the clean passing run.
+
 
 ## py-libraries (commit 1 of the python lane, 8 PNGs: 4 fulls 390×844 + 4 desktop fulls 1440×900; MD5SUMS.txt carries all lines + the two law files)
 

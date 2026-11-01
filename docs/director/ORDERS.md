@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 06:32 Berlin Nov 1 — watcher review
+
+1. **w4 (old chat 8fd01cc8) is alive** and stays the w4 agent. w4b (83084d52) died on its first turn and is retired; its sandbox was released. The 05:38 "w4→w4b" item is withdrawn.
+2. w4 1ffa3af2, f8273098, 0b1af93f: **ACCEPTED**. The live pins were turned into red-before fixtures (the patch fires on the rejected geometry, and the live scene holds zero), so nothing was weakened. scene-overlap-desktop is wired at the end of test:ci. The http-https s3 hint and tls s2 caption frames match their captions in both locales.
+3. scene-overlap-desktop still has **1 live failure**: subnetting StepMath «mathNote» × Check@640,304. It is in **w2c2's** lane: fix it after the FL1 after-frames, with AR+EN before/after PNGs and VIEWED.md. Until then test:ci on dev is red by this gate only.
+4. **w5 warning:** w4 reports that ef1a2fe7's rebase dropped the desktop gate from test:ci (w4 re-wired it). w5, when you rebase package.json, re-check that every test:ci entry survives, and never resolve a conflict by dropping another agent's gate.
+5. w1b's stream had hung for an hour on an empty reply. It was stopped and re-ordered onto the py-code-line fix round.
+
 ## 06:08 Berlin Nov 1 — watcher: team changes
 
 1. w2c's chat died (stream dropped, and the resend failed with "No response"). Replaced by **w2c2** (31faf1a9). Same task: FL1 net-label-crossing after/ PNGs for tcp-udp s2/s3/s4 and dns s4, then the remaining hits. Push after each concept.

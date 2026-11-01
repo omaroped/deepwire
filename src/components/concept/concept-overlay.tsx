@@ -451,15 +451,18 @@ export function ConceptOverlay({ conceptId, locale, initialMode, initialStep, on
         </div>
         </div>
 
-        {/* meta strip — rides BELOW the fold at rest (ORDERS 07:40 + 08:18,
-            dock-feedback-chip law w7c): the lifted BETA pill band reaches
-            188px above the viewport bottom on portrait phones while the
-            lesson row ends 202px up, so the chips were born inside the pill
-            band. The strip top must clear the fold: it waits 240px after the
-            row (mt-[15rem]) and scrolls in ahead of the deep-dive. The strip
-            stays the dialog FIRST .lat-token host on purpose — the law
-            anchors its probe on it; never move it below DeepDive. */}
-        <div className="mt-[15rem] flex flex-wrap items-center gap-2.5 text-xs text-[var(--ink-3)]">
+        {/* meta strip — rides BELOW the fold at rest on portrait phones
+            (ORDERS 07:40 + 08:18, dock-feedback-chip law w7c): the lifted
+            BETA pill band reaches 188px above the viewport bottom on
+            portrait phones while the lesson row ends 202px up, so the chips
+            were born inside the pill band. The strip top must clear the
+            fold: on phones it waits 240px after the row
+            (max-sm:mt-[15rem] — Director IM 12:53 phone-scopes the wait;
+            desktop has no dock pill band, so the 15rem empty band is gone
+            there) and scrolls in ahead of the deep-dive. The strip stays
+            the dialog FIRST .lat-token host on purpose — the law anchors
+            its probe on it; never move it below DeepDive. */}
+        <div className="max-sm:mt-[15rem] flex flex-wrap items-center gap-2.5 text-xs text-[var(--ink-3)]">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-[var(--card)] px-3 py-1.5">
             <Clock className="h-3.5 w-3.5" />
             {content.meta.minutes} {d.common.minutes}

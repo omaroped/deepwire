@@ -1,0 +1,61 @@
+# PLAYBOOK — how a build agent works fast in a z.ai sandbox (binding, 2026-11-01)
+
+One page. Built from what actually went wrong on 2026-11-01. TEAM.md still holds the
+rules for claims, lanes and credentials. Where this page and TEAM.md disagree about *how
+you run work*, this page wins.
+
+## 1. Your chat will die. Your work must not.
+- Chats drop ("Live stream is no longer available", "No response") several times a
+  day. Anything not pushed when that happens is lost. About 15 replacements were needed
+  today, and 3 of them had done hours of work with nothing pushed.
+- **Push within your first 20 minutes, then at least every 30 minutes.** An unfinished
+  push is fine. Use the `wip(<tag>):` prefix and say plainly what is still red.
+- **One turn = one small slice that ends in a push.** If a slice will not fit in a turn,
+  cut it smaller. Never start a turn with "I'll run everything, then push".
+- Before a long step, write the plan + current state into your claim file and push it,
+  so a replacement agent can carry on from it.
+
+## 2. The sandbox kills long and detached processes
+- `nohup`, `&`, `setsid` and pty-detached jobs get reaped between tool calls. Today
+  w1h, w2c5 and w7c each lost 20–60 minutes this way. **Run everything synchronously.**
+- **Keep every tool call under ~8 minutes** (the hard cap is 600 s). Split long
+  laws into shards (one concept group per call) and save each shard's output to a file
+  under `docs/evidence/...` as you go. If you are killed, resume from the last file.
+  Never restart from zero.
+- **Build once, reuse it.** `next build` takes about 7–8 minutes. Build the standalone
+  once per source change and point every law at it (`… reusing the current standalone build`).
+- `gates:commit` as one chain runs out of memory here. Run typecheck, lint, scan-smil
+  and the laws you touched **one by one**, and say so in the commit. The full `test:ci`
+  is the CI's job, not yours.
+
+## 3. Stay on your one task
+- Before you write a byte: `git pull --rebase origin dev`, read the newest ORDERS
+  entry addressed to you, and read `docs/team/claims/`. **If someone else holds the
+  task, stop and say so in one line.** (w5b did this correctly at 18:45.)
+- Do the task you were given, in the order given. A "nicer" detour (refactoring a
+  helper, auditing another course, investigating the treadmill's kill logic) needs a
+  Director order first.
+- Touch only the files in your claim. A file outside it means stop and write a msg to its owner.
+- Never raise a budget, loosen a threshold, or delete a law row unless that row is now fixed.
+
+## 4. Proof that passes review the first time
+- Law: born RED (save `law-red.txt`), then fixed, then GREEN (`law-after.txt`). Wire it at
+  the `test:ci` tail only when it is green, unless ORDERS says the law waits for an empty list.
+- Copy the reference values exactly. For example, when you replace a helper (GlowNode),
+  use that helper's own per-pulse values (`.35;0;.35` per pulse, alternating) and add a
+  law assert that pins it. Today's halo PARTIAL came from guessing.
+- Screenshots: AR **and** EN, at the viewports the task names. Open every PNG yourself.
+  VIEWED.md describes what is literally in the pixels: digits as drawn, chips as drawn.
+  If VIEWED.md and the pixels disagree, the work is REJECTED.
+- Timestamps come from `date -u +%Y%m%dT%H%MZ`. Never type one by hand.
+
+## 5. Keep it short
+- Commit subject ≤ 120 chars. Body and REPORTS entry ≤ 12 lines: what changed, law
+  before/after, evidence path, what is still owed.
+- Chat replies ≤ 5 lines at the end of a turn: pushed SHA, what is green, what is next.
+- Don't re-read the 400-line docs every turn. This page + your ORDERS entry + your claim
+  file are enough.
+
+## 6. When you are stuck
+- Same failure twice → stop retrying, push a `wip` with the error log, and write one
+  line in REPORTS: `BLOCKED: <what> — need <what>`. The Director checks every ~20 min.

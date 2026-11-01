@@ -52,7 +52,15 @@ import {
   WALLS_S, LM_S, ROBOT_B, CH_W, CH_H,
   CAP_MOVE, CAP_SENSE, CAP_RES, CAP_KID,
 } from "./rb-localization-loop-samples";
-import { LoopRobotGlyph } from "@/components/animations/robotics/rb-kit";
+import { LoopRobotGlyph, arDigits } from "@/components/animations/robotics/rb-kit";
+
+/* the beacon-digit boundary of THIS loop (FL29 GAP-3): the guided
+   scene renders the same four beacons through the kit Landmark with
+   lang, so AR reads ١–٤ there while the loop hardcoded Latin "1–4"
+   — two digit systems in one page family. Same guarded-ternary
+   idiom as rb-frames-loop's display boundary. */
+const lmDigit = (id: number, lang: "ar" | "en"): string =>
+  lang === "ar" ? arDigits(`${id}`) : `${id}`;
 
 const ACC = "var(--mod-robotics)";
 const AMBER = "var(--net-amber)";
@@ -81,12 +89,13 @@ export function RbLocalizationLoop({ lang }: AmbientSceneProps) {
       {WALLS_S.map(([x1, y1, x2, y2], i) => (
         <line key={`w${i}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--ink-2)" strokeWidth={3} />
       ))}
-      {/* 4 numbered beacons (Latin digits, kit style) */}
+      {/* 4 numbered beacons (lang-aware digits — matches the guided
+          scene's Arabic-Indic ١–٤ in AR, Latin in EN) */}
       {LM_S.map((lm) => (
         <g key={`lm${lm.id}`}>
           <circle cx={lm.x} cy={lm.y} r={9} fill="var(--card)" stroke="var(--ink-2)" strokeWidth={1.3} />
           <ALbl x={lm.x} y={lm.y} size={12} weight={600} fill="var(--ink-2)">
-            {`${lm.id}`}
+            {lmDigit(lm.id, lang ?? "ar")}
           </ALbl>
         </g>
       ))}

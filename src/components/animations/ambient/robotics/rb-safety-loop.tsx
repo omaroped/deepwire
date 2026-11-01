@@ -4,7 +4,8 @@
    Rb-safety ambient loop (480×270, pure SMIL, 12s)
    Two facing panels + one verdict, all on the 12s clock:
    LEFT — the industrial giant: an amber arm swings at full
-   speed forever (rotate period 2s — 6 laps tile the cycle)
+   speed forever (6 integer swings tile the 12 s period — the
+   same 2 s beat, one clock, seamless at the wrap)
    inside a hatched fence zone (pattern id rb-safety-hatch),
    speed streaks constant.
    RIGHT — the fenceless colleague: the worker dot walks in on
@@ -27,10 +28,12 @@ const GREEN = "var(--net-green)";
 const AMBER = "var(--net-amber)";
 const CYAN = "var(--net-cyan)";
 
-/* LEFT panel — fenced industrial arm: constant 2s period (tiles 12 ×6) */
-const IND_T = "0;0.5;1";
-const IND_SH = "-28 135 198; 28 135 198; -28 135 198";
-const IND_EL = "22 135 168; -22 135 168; 22 135 168";
+/* LEFT panel — fenced industrial arm: 6 integer swings per the ONE 12 s
+   period (keyTimes = k/12, same 2 s beat; first key = last key closes
+   the wrap, so the constant speed is seamless by construction) */
+const IND_T = "0;0.0833;0.1667;0.25;0.3333;0.4167;0.5;0.5833;0.6667;0.75;0.8333;0.9167;1";
+const IND_SH = "-28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198; 28 135 198; -28 135 198";
+const IND_EL = "22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168; -22 135 168; 22 135 168";
 
 /* RIGHT panel — cobot rotate values keyed to the worker's 12s window:
    fast (±24, 1.92s period) → shrinking swings → full stop 0.47–0.58 → ramp back */
@@ -66,11 +69,11 @@ export function RbSafetyLoop({ lang }: AmbientSceneProps) {
       <path d="M 81 164 A 64 64 0 0 1 189 164" fill="none" stroke={AMBER} strokeWidth={1.4} strokeDasharray="4 7" opacity={0.35} />
       <rect x={121} y={200} width={28} height={6} rx={3} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.3} />
       <g>
-        <animateTransform attributeName="transform" type="rotate" values={IND_SH} keyTimes={IND_T} dur="2s" repeatCount="indefinite" />
+        <animateTransform attributeName="transform" type="rotate" values={IND_SH} keyTimes={IND_T} dur={`${DUR}s`} repeatCount="indefinite" />
         <line x1={135} y1={198} x2={135} y2={168} stroke={AMBER} strokeWidth={5} strokeLinecap="round" />
         <circle cx={135} cy={198} r={4.5} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.4} />
         <g>
-          <animateTransform attributeName="transform" type="rotate" values={IND_EL} keyTimes={IND_T} dur="2s" repeatCount="indefinite" />
+          <animateTransform attributeName="transform" type="rotate" values={IND_EL} keyTimes={IND_T} dur={`${DUR}s`} repeatCount="indefinite" />
           <line x1={135} y1={168} x2={135} y2={146} stroke={AMBER} strokeWidth={4} strokeLinecap="round" />
           <path d="M 129 144 L 129 136 L 133 133 M 141 144 L 141 136 L 137 133" fill="none" stroke={AMBER} strokeWidth={1.8} strokeLinecap="round" />
           <circle cx={135} cy={168} r={3.5} fill="var(--card)" stroke="var(--ink-3)" strokeWidth={1.3} />

@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-11-01T16:49:22.771Z",
+  "base": "http://127.0.0.1:3100",
+  "frames": [
+    {
+      "name": "rb-safety-loop-ar-1440.png",
+      "concept": "rb-safety",
+      "course": "robotics",
+      "locale": "ar",
+      "viewport": "1440",
+      "url": "http://127.0.0.1:3100/ar/robotics/rb-safety?mode=loop",
+      "stageBox": {
+        "x": 181,
+        "y": 188,
+        "w": 1078,
+        "h": 606
+      },
+      "desc": "لوحتان متقابلتان: ذراع صناعية خلف سياجها تعمل بسرعتها الكاملة، وروبوت تعاوني بلا سياج يبطئ كلما اقترب العامل ثم يستأنف — وخلاصة واحدة تشمل الاثنين: السلامة صفة للتطبيق",
+      "animateElements": 11,
+      "ok": true
+    },
+    {
+      "name": "rb-safety-loop-ar-390.png",
+      "concept": "rb-safety",
+      "course": "robotics",
+      "locale": "ar",
+      "viewport": "390",
+      "url": "http://127.0.0.1:3100/ar/robotics/rb-safety?mode=loop",
+      "stageBox": {
+        "x": 25,
+        "y": 184,
+        "w": 340,
+        "h": 191
+      },
+      "desc": "لوحتان متقابلتان: ذراع صناعية خلف سياجها تعمل بسرعتها الكاملة، وروبوت تعاوني بلا سياج يبطئ كلما اقترب العامل ثم يستأنف — وخلاصة واحدة تشمل الاثنين: السلامة صفة للتطبيق",
+      "animateElements": 11,
+      "ok": true
+    },
+    {
+      "name": "rb-safety-loop-en-1440.png",
+      "concept": "rb-safety",
+      "course": "robotics",
+      "locale": "en",
+      "viewport": "1440",
+      "url": "http://127.0.0.1:3100/en/robotics/rb-safety?mode=loop",
+      "stageBox": {
+        "x": 181,
+        "y": 188,
+        "w": 1078,
+        "h": 606
+      },
+      "desc": "Two facing panels: an industrial arm behind its fence running at full speed, and a fenceless cobot that slows whenever the worker approaches, then resumes — one verdict covers both: safety is a property of the application",
+      "animateElements": 11,
+      "ok": true
+    },
+    {
+      "name": "rb-safety-loop-en-390.png",
+      "concept": "rb-safety",
+      "course": "robotics",
+      "locale": "en",
+      "viewport": "390",
+      "url": "http://127.0.0.1:3100/en/robotics/rb-safety?mode=loop",
+      "stageBox": {
+        "x": 25,
+        "y": 184,
+        "w": 340,
+        "h": 191
+      },
+      "desc": "Two facing panels: an industrial arm behind its fence running at full speed, and a fenceless cobot that slows whenever the worker approaches, then resumes — one verdict covers both: safety is a property of the application",
+      "animateElements": 11,
+      "ok": true
+    }
+  ]
+}

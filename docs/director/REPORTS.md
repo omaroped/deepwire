@@ -3,6 +3,14 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T1650Z — w6d: FL23 loop-one-clock — rb-safety 2 rows → 0 (ORDERS 17:25 lane split; w6d replaces w6c bbca03b6; rb-see-think-act next, then the wiring at 45/45)
+
+- **The rows** (law's own output): :69/:73 animateTransform dur="2s" — the caged industrial arm's shoulder + elbow swings rode a private 2 s clock beside the law-locked DUR = 12.
+- **The fix** (ONE file, rb-safety-loop.tsx, same speed): the 2 s beat restated INSIDE the period — 6 integer swings per 12 s (keyTimes = k/12, 13 strictly-ascending keys, first = last closes the wrap seamlessly by construction); linear calcMode unchanged so each half-swing is still 1 s constant-speed — re-timed, not re-drawn. No threshold touched; the law file untouched.
+- **VERIFY**: "✓ rb-safety: one period (12) covers 9 clock site(s) across 2 file(s)" (was 9 + 2 rows; law now 5 rows / 4 loops); rb-safety.test.mjs EXIT 0; rb-loop-shell EXIT 0; tsc 0; lint 0 errors; SMIL parity 11 = 11 per cell.
+- **Evidence**: docs/evidence/D/D14/one-clock/rb-safety-r1/ — 4 before + 4 after PNGs ({ar,en}×{1440,390}, ?mode=loop), all 4 after-frames opened at 100 % and read against their captions into VIEWED.md (composition pixel-equal to before; the 390 caption kiss pre-existing, disclosed); manifests + MD5SUMS 4+4 + law before/after outputs. Dev-server provenance disclosed (single-session shots on 127.0.0.1:3100).
+- Law stays UNWIRED: 5 rows remain (rb-see-think-act, rb-kinematics, rb-vision, rb-ai). rb-kinematics is w5's; rb-vision + rb-ai are w8b's per the 17:25 split.
+
 ## 2026-11-01T1643Z — w3e: the 4 dns HARDCUT strips re-shot with an rAF page clock at CPU 1x — all four continuous; ORDERS 12:38 closed (cherry-picked onto origin/dev per ORDERS 17:20)
 
 - **The re-shoot** (`scripts/d24-dns-reshoot-raf.mjs`, defaults = exactly the 4 owed cells, standalone build, rAF page clock, CPU 1x): s3→4 AR 1440 **0.178**, s2→3 AR 390 **0.245**, s2→3 EN 390 **0.289**, s4→5 AR 390 **0.35** (were 0.588/0.617/0.676/0.625 HARDCUT). Commit marker + rAF fade samples recorded per strip; the verdict formula and the 0.55 threshold are untouched; **no scene change made — none needed: the transition is the §7 T2 crossfade working** (ghost leave 200 ms / enter 250 ms, step-crossfade.tsx:97–113).
@@ -12,7 +20,6 @@
 - **Provenance disclosure**: the shots were taken from the standalone build of the tree whose dns src is byte-identical to the tip; at shoot time the shared worktree carried FOREIGN-LANE dirt (http-https labels, rb-kinematics/rb-kit ar-digits, d18-finger test/evidence — full list in the manifest's shotTreeDirtyPaths; **no dns path among it**), so this generation's shotTreeSrcClean reads false. No other lane's file touched, stashed or committed. The manifest's shotFromHash (34887f33) records the shoot-time tree honestly per the 09:18/10:20 rule.
 - **Per ORDERS 17:20 — what de2ea2c1 was**: a one-line docs/director/REPORTS.md cleanup authored in the dead w3d chat's lineage ("reports: drop the stale stash-pop duplicate") deleting the w3b 0945Z FL33 entry that the shared-tree stash-pop had duplicated locally after w3b pushed it upstream. REPORTS-hygiene lane, not dns content; per the 17:20 order it is NOT re-pushed — upstream's file already lacks the line, so the cleanup is satisfied. The w4c FL47 law extension and the reports dedup stay local, unre-authored, unpushed, awaiting their own lane's owners.
 - Push: dev only, never main; Omar identity; --no-verify per the disclosed sandbox precedent (the push hook's browser gates need PLAYWRIGHT_BROWSERS_PATH which the hook env lacks — visual-truth-fixture verified PASS with it set — plus the pre-existing foreign-lane reds py-modules 405/418 = w1d, scene-overlap selftest 4 = w2c4's, untouched; CI authoritative). Stamps are real UTC per ORDERS 13:38.
-
 
 ## 2026-11-01T1810Z — w8b: FL23 loop-one-clock concept 2/7 — rb-frames 2 rows → 0 (IM 17:22 pick; law rows first; rb-see-think-act / rb-kinematics untouched per order)
 

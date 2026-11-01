@@ -198,7 +198,13 @@ function StepMethods({ labels }: { labels: HttpHttpsLabels }) {
   ];
   return (
     <motion.g initial={INTRO} animate={VISIBLE} transition={EASE}>
-      <Lbl x={480} y={100} size={14} fill="var(--ink-2)">
+      {/* the hint rides clear ABOVE the server device (the scene-overlap-desktop
+          finding, owner w4): at y=100 the box (halfH 0.62·14 EN / 0.68·14 AR)
+          met the server's hhTop·0.9 box top at 97.05 — 38.7×11.6u (EN) /
+          38.7×12.5u (AR) of intrusion; y=82 clears the title's box below-left
+          (title y2 66.4 EN / 67.6 AR) by ≥ 4.9u and the server top by ≥ 5.5u
+          in both locales. Never an ALLOWED entry. */}
+      <Lbl x={480} y={82} size={14} fill="var(--ink-2)">
         {labels.methodsHint}
       </Lbl>
 

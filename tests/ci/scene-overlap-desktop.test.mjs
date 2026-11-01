@@ -236,8 +236,24 @@ if (process.env.SCENE_OVERLAP_DESKTOP_VERBOSE) {
  * pin is retired with the fix commit (the same lifecycle as the phone
  * gate's green-after selftests, inverted for a born-red gate). */
 {
+  /* 1b. http-https — the w4 finding is FIXED in this commit (the hint
+   * rides y=82, clear of the server). The live pin died with the fix;
+   * the red-before proof is the fixture patching the rejected geometry
+   * (y=100) back onto the live source: the detector MUST fire both
+   * locales (exact rects), while the LIVE scene holds zero. */
   const hh = reports.find((r) => r.slug === "http-https");
-  ok(`selftest (live pin): http-https StepMethods hint × Device:server@480,120 EN+AR (owner w4)`, hh.findings.filter((fd) => fd.step === "StepMethods" && fd.text === "L:methodsHint" && fd.target === "Device:server@480,120").length === 2);
+  const hhSrc = fs.readFileSync(path.join(NET, "http-https-scene.tsx"), "utf8");
+  const hhStaleSrc = hhSrc.replace(
+    '<Lbl x={480} y={82} size={14} fill="var(--ink-2)">',
+    '<Lbl x={480} y={100} size={14} fill="var(--ink-2)">',
+  );
+  ok(`selftest (fixture): the rejected-geometry patch applied (hint y 82 → 100 — the retired live-pin geometry)`, hhStaleSrc !== hhSrc && hhStaleSrc.includes('<Lbl x={480} y={100} size={14} fill="var(--ink-2)">'));
+  const hhLabels = (await import(path.join(NET, "http-https-labels.ts"))).HTTP_HTTPS_SCENE_LABELS;
+  const hhStale = extractScene("http-https", hhStaleSrc.replace(/\blabels\./g, "L."), hhLabels, {
+    strict: true, stepRe: STEP_RE, stepFilter: isStepName, locals: DESKTOP_LOCALS["http-https"] ?? {},
+  });
+  ok(`selftest (red-before): the w4 StepMethods finding fires EN+AR on the rejected geometry — «methodsHint» × Device:server@480,120 (2 lines, exact rects)`, hhStale.findings.filter((fd) => fd.step === "StepMethods" && fd.text === "L:methodsHint" && fd.target === "Device:server@480,120").length === 2);
+  ok(`selftest (green-after): the live http-https StepMethods holds ZERO findings in both locales (this fix holds)`, ["en", "ar"].every((loc) => !hh.findings.some((fd) => fd.step === "StepMethods" && fd.locale === loc)));
   const sb = reports.find((r) => r.slug === "subnetting");
   ok(`selftest (live pin): subnetting StepMath EN «mathNote» × Check@640,304 (owner w2b)`, sb.findings.some((fd) => fd.step === "StepMath" && fd.locale === "en" && fd.text === "L:mathNote" && fd.target === "Check@640,304"));
   const tl = reports.find((r) => r.slug === "tls");

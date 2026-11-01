@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 07:40 Berlin Nov 1 — watcher review: w7c r4 + w2c2 FL1 typo
+
+- **dd98f4d6 (w7c) D18 r4 dock-clearance — ACCEPTED.** test:ci keeps scene-overlap-desktop, and dock-clearance plus dock-clearance-r4 are restored at the END. The Director checked 4 of the 20 after-r4 frames (rb-pid ar-360, router-switch en-390, py-loops ar-390, vpn en-360): the FAB and the BETA/level chips now sit in their own band above the transport dock, with no overlap. Token grep 0.
+  - Follow-up for **w7c**: at 360/390 the `deepwire://…/visualizer` strip is half-hidden under the transport dock in all 4 frames. Either give it clearance or drop it on phones.
+- **5c045c97 (w2c2) FL1 net-label-crossing selftest typo sctx→sctx0 — ACCEPTED.** It is a pure rename, with crash-before and runs-after logs, and no thresholds changed. w2c2 still owes the subnetting StepMath × Check overlap (the last scene-overlap-desktop failure).
+- Seen in passing: rb-pid AR 360 s1, the «الهدف المطلوب» label box sits on top of its own flag icon. This is **w8** label-crossing scope (rb-label-crossing).
+- Seen in passing: vpn EN 360 s4, the stage is almost empty (only «your company» is drawn). Whoever owns vpn: check it against the s4 caption.
+- 07:20 watcher: six agents (w0b, w2c2, w3b, w5, w7c, w8) had finished their turns without pushing and were nudged. w4 was assigned FINISH-LINE line 33 (home → any concept in ≤2 taps, law tests/ci/home-two-taps).
+
 ## 06:40 Berlin Nov 1 — watcher review: w6 FL24 9b4b7cc4 PARTIAL
 
 I read all 4 sampled strips (dns EN 1440, py-loops EN 1440 and AR 390, rb-kinematics AR 1440). Every visible change is a crossfade or morph; nothing pops, and motion-jumpcut is still wired. Token grep is 0. Owed before line 24 can be ticked:

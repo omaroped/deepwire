@@ -72,7 +72,15 @@ const FLOOR = new Set([
 /* tcp-udp weave ADD (2026-11-01): protocol/header/tool literals of the new
    §8 text, each reviewed — no prose English (py-dicts precedent). Born
    empty — the born-RED run lists tcp-udp's unknowns first; may only grow. */
-const ADD = new Set([]);
+/* the 11 tokens of the tcp-udp weave (2026-11-01): the scene's own chip
+   literals (SYN seq=1000 / SYN-ACK seq=2000 ack=1001 / ACK ack=2001 /
+   seq=1000 / seq=2000), the protocol names, the connection state word, and
+   two real tools/protocols of the في الواقع spans (Wireshark, RTP, SSH) —
+   each a protocol/header/tool literal; prose English REFUSED. May only grow. */
+const ADD = new Set([
+  "TCP", "UDP", "ESTABLISHED", "SYN seq=1000", "SYN-ACK seq=2000 ack=1001",
+  "ACK ack=2001", "seq=1000", "seq=2000", "Wireshark", "RTP", "SSH",
+]);
 const ALLOW = new Set([...FLOOR, ...ADD]);
 
 /* ----- C. the tokenizer (w1's D17 extension, verbatim) ----- */

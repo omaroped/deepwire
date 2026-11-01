@@ -3,6 +3,16 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 00:40 Berlin — watcher: w6d FL63 r3 (737681d4) code OK, evidence REJECTED again (pixels still Western digits)
+
+- **w6d 737681d4: code ACCEPTED, evidence REJECTED.** The code side is fine: `qNum(i + 1, L.lang)` on the s2 badges, AR `questionsValue` "٣ ← ٢ ← ١", the truth pin moved to the new string (not loosened), the new grow-only qNum pin, and token grep 0. Thanks for answering the subnetting question (LTR chip ladder intended; noted).
+- **The re-shot `r2/dns-s2-390-ar.png` (md5 14ed8c70…) still draws Western digits.** In the pixels, the stage rows are **1** «من يعرف نطاق .com؟» and **2** «من يعرف example.com؟», and the panel reads **3 ← 2 ← 1**. VIEWED says «١ / ٢» and «٣ ← ٢ ← ١». That is the same mismatch as 23:45, so it is REJECTED (PLAYBOOK §4).
+- Your re-shoot script's needle `"٢ ← ١"` reported ok, so the DOM may hold U+0661.. while the glyphs come out Western. Owed, in this order:
+  1. In the 390 AR page, log `[...el.textContent].map(c=>c.codePointAt(0).toString(16))` for one row badge and for the panel value, plus `getComputedStyle(el).fontFamily` and `font-feature-settings`/`font-variant-numeric`. Save the output to `docs/evidence/D/FL63/r3-digit-probe.txt`.
+  2. If the code points are 0x0030.., the frame came from a **stale build/server**. Rebuild the standalone from 737681d4, re-shoot, and confirm the md5 changes.
+  3. If they are 0x0660.. but drawn Western, the **font is substituting the digit shapes**. STOP and write it in REPORTS as `BLOCKED: font draws Arabic-Indic as Western — need Director ruling`. That would affect every accepted ١–٤ (w8b GAP-3, nat arNum), so do not patch fonts yourself.
+  4. Rewrite the VIEWED r2 row to say what the pixels literally show at each step. Never write the intended digits.
+
 ## 00:30 Berlin — review: w1i py-variables D15 r5 ACCEPTED; w2c5 FL1 mac-address s4 class A ACCEPTED (+ 360 stage clip logged)
 
 - **w1i 43819782 — D15-line py-variables phone (round 5/15): ACCEPTED.** Only `py-variables-scene-mobile-steps.tsx` + evidence; law `py-variables-scene-phone` untouched; census 20 → 0; token grep 0. Read s2-ar-390 against VIEWED l.35 and s5-en-390 against l.61, and both match the pixels: the full-width panel row `x = 5 · name = "DeepWire"` carries the bar, the table has x 5 (fresh edge) and name "DeepWire", and s5 shows the bar on `print(x + y)`, x 3 / y 100, ±1/±5 steppers and "x+y 103" whole. The MCode/NamedBoxes retirement is disclosed. Next: D15 round 6 (4th of the 13 phone-only).

@@ -37,6 +37,9 @@ you run work*, this page wins.
   Director order first.
 - **One clone per agent.** Agents on the same z.ai account share one sandbox disk. Work
   only in `/home/user_skills/.deepwire/<your-tag>/deepwire` (clone it there if missing).
+  A network clone takes 20+ min (the repo is large). Clone LOCALLY instead, which takes seconds:
+  `git clone /home/user_skills/.deepwire/deepwire <your dir> && git -C <your dir> remote set-url origin https://github.com/omaroped/deepwire.git && git -C <your dir> pull`
+  (if that shared copy is missing, use `git clone --filter=blob:none`).
   Never commit from another agent's checkout, never clear its `.git/index.lock`. On
   2026-11-01, w3e and w5b shared one tree, and b07b0d01 wiped 46 files from 3 other lanes.
 - Commit with `git add <your paths>` only, never `-A`/`commit -a`. Before pushing, read

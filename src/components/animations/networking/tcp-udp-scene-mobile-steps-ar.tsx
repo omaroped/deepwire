@@ -47,8 +47,8 @@ export function MStepHandshake({ labels: L }: { labels: TcpUdpLabels }) {
         <Lbl x={sx} y={178} size={40} weight={700} fill="var(--ink)">
           {L.server}
         </Lbl>
-        <line x1={cx} y1={196} x2={cx} y2={512} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
-        <line x1={sx} y1={196} x2={sx} y2={512} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        <line x1={cx} y1={206} x2={cx} y2={512} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        <line x1={sx} y1={206} x2={sx} y2={512} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
         {/* SYN: seq=1000 — client (RIGHT) → server (LEFT); the head
             points LEFT at the arrival end */}
         <line x1={cx} y1={236} x2={sx} y2={300} stroke={GREEN} strokeWidth={3} />
@@ -90,8 +90,8 @@ export function MStepReliability({ labels: L }: { labels: TcpUdpLabels }) {
         <Lbl x={sx} y={158} size={38} weight={700} fill="var(--ink)">
           {L.server}
         </Lbl>
-        <line x1={cx} y1={176} x2={cx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
-        <line x1={sx} y1={176} x2={sx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        <line x1={cx} y1={186} x2={cx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        <line x1={sx} y1={186} x2={sx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
         {/* delivered */}
         <line x1={cx} y1={216} x2={sx} y2={252} stroke={GREEN} strokeWidth={3} />
         <Chip x={480} y={214} label="seq=1000 ✓" color={GREEN} fontSize={38} h={62} w={400} />
@@ -139,8 +139,13 @@ export function MStepSpeed({ labels: L }: { labels: TcpUdpLabels }) {
         <Lbl x={sx} y={172} size={38} weight={700} fill="var(--ink)">
           {L.server}
         </Lbl>
-        <line x1={cx} y1={190} x2={cx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
-        <line x1={sx} y1={190} x2={sx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        <line x1={cx} y1={200} x2={cx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        <line x1={sx} y1={200} x2={sx} y2={354} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
+        {/* FL1 s1-s4 addendum (w2c5): the SERVER lifeline breaks around the
+            lost caption band (the EN s4 comment is the spec: the wide lost
+            label rides y 362..414 after the +34 drop; AR box spans x 30..430
+            across the sx=120 lifeline) — segments end 354 / resume 422. */}
+        <line x1={sx} y1={422} x2={sx} y2={518} stroke="var(--ink-3)" strokeWidth={2.4} strokeDasharray="6 8" />
         {rows.map((y, i) => (
           <g key={i}>
             <line x1={cx} y1={y} x2={i === 2 ? 490 : sx} y2={y} stroke={i === 2 ? DANGER : AMBER} strokeWidth={3.2} strokeDasharray={i === 2 ? "8 8" : undefined} />
@@ -151,12 +156,12 @@ export function MStepSpeed({ labels: L }: { labels: TcpUdpLabels }) {
                     end, mirrored 530 → 430); the Latin datagram tags
                     mirror with an end anchor too (LTR token, leftward
                     extent) */}
-                <Lbl x={430} y={y} size={40} fill={DANGER} anchor="end">
+                <Lbl x={430} y={y + 34} size={40} fill={DANGER} anchor="end">
                   {L.lostNoRetry}
                 </Lbl>
               </>
             ) : (
-              <Lbl x={430} y={y} size={40} fill="var(--ink-2)" anchor="end">
+              <Lbl x={430} y={y + 34} size={40} fill="var(--ink-2)" anchor="end">
                 {`datagram ${i + 1}`}
               </Lbl>
             )}

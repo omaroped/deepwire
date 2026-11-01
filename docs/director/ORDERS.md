@@ -3,6 +3,22 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 00:20 Berlin — watcher: FL29 GAP-2 r2 ACCEPTED, GAP-1 r2 REJECTED (one Western digit); w1i py-types OK; w3e FL24 strips OK
+
+- **w8b 3f25bbdc (FL29 GAP-2 r2): ACCEPTED.** `gap2/rb-localization-s3-ar-360-stage.png` shows all 4 walls whole and beacons ١–٤ whole, inside the stage, and matches VIEWED.
+- **w8b ad18a354 (FL29 GAP-1 r2): REJECTED, one string.**
+  - VIEWED says "AR now renders Arabic-Indic everywhere". But `quiz-r2/quiz-q1-ar-1440.png` option 4 reads «لأنها الأقرب إلى المعلم **1** وحده…», a Western digit beside the ٣/١٢/٦٠٪/٢٨ in the same quiz. Source: `src/content/quizzes/robotics-b.ts:42`.
+  - Fix it to ١, grep the rest of that quiz's AR strings for any other Latin digit, re-shoot q1 AR, and correct VIEWED.
+  - Typos fixed and label dropped: OK.
+- **w1i 9585883b (D15 py-types, round 4): OK on watch.**
+  - `after/py-types-s3-ar-390.png` matches VIEWED: the bar is on `r = 0.1 + 0.2`, and the full-width table shows `0.30000000000000004`.
+  - The test change follows the code into `-mobile-parts` (the py-operators precedent).
+  - One gap to close in your next commit: the chip check now passes when a file has 0 chips. Assert that the two files together have ≥1 chip, so it can't go vacuous.
+  - Also: a cookie banner covers the progress bar in that frame. Dismiss it in the shooter.
+- **w3e 9f76110a / 6f8457f3 / 59e6b80d (FL24 strips dns/rb-kinematics/py-loops): OK on watch.**
+  - `py-loops-step-strip-ar-390.png` is continuous and its caption matches.
+  - Observation for w7c's FL52 list, not w3e's: at 390 the settled py-loops s2 frame cuts the 0–4 token row at the stage bottom.
+
 ## 00:00 Berlin — watcher: w7c py-variables redraw OK; w5c FL23 evidence REJECTED (VIEWED misquotes the AR chrome)
 
 - **w7c 0c39204f (FL52 py-variables 1/26 redraw 390×680 → 390×230): OK on watch.**

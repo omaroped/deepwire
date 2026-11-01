@@ -457,43 +457,14 @@ if (!skipped) {
 
 /* ---------- ratchet (d18-phone pattern): the birth catalog may only shrink ---------- */
 const FL1_RED_BIRTH = {
-  /* FROZEN at the s1-s4 phone-corpus addendum birth (w2c5, 2026-11-01T1910Z):
-     132 defect rows over s1-s4 at 390+360, ar+en, cataloged in
-     docs/evidence/D/FL1/addendum-s1-s4/ (rows-*.json + logs + birth/).
-     The nat phone pass (390/360) hung the browser in both locales —
-     disclosed environment rows (log-nat-*.txt), not frozen defects.
-     The probe-error row (browser closed mid-wait) is an env flake, not
-     a defect — not frozen. Keys only shrink as fixes land. */
-  "dhcp@360:ar:s4:label-crosses-line:DHCP@51,317|line@68,320,0x87": 1,
-  "dhcp@360:en:s4:label-crosses-line:DHCP@276,310|line@292,313,0x87": 1,
-  "dhcp@390:ar:s4:label-crosses-line:DHCP@54,296|line@72,301,0x95": 1,
-  "dhcp@390:en:s4:label-crosses-line:DHCP@301,315|line@318,319,0x95": 1,
-  "http-https@360:ar:s2:label-crosses-label:HTTP/1.1 200 OK@171,261|Content-Type: text/html@150,275": 1,
-  "http-https@360:ar:s4:label-crosses-label:200@273,252|نجاح@291,275": 1,
-  "http-https@360:ar:s4:label-crosses-label:301@125,252|تحويل دائم@114,275": 1,
-  "http-https@360:ar:s4:label-crosses-label:404@273,319|لا وجود للعنوان@243,342": 1,
-  "http-https@360:ar:s4:label-crosses-label:500@125,319|تعثر في الخادم@103,342": 1,
-  "http-https@360:en:s2:label-crosses-label:HTTP/1.1 200 OK@79,258|Content-Type: text/html@79,272": 1,
-  "http-https@360:en:s4:label-crosses-label:200@48,248|success@48,272": 1,
-  "http-https@360:en:s4:label-crosses-label:301@196,248|permanent redirect@196,272": 1,
-  "http-https@360:en:s4:label-crosses-label:404@48,316|not found@48,339": 1,
-  "http-https@360:en:s4:label-crosses-label:500@196,316|server stumbled@196,339": 1,
-  "http-https@390:ar:s1:label-crosses-label:Host: example.com@185,366|User-Agent: Firefox@186,381": 1,
-  "http-https@390:ar:s1:label-crosses-label:User-Agent: Firefox@186,381|Accept-Language: ar@177,395": 1,
-  "http-https@390:ar:s2:label-crosses-label:HTTP/1.1 200 OK@182,263|Content-Type: text/html@166,278": 1,
-  "http-https@390:ar:s3:label-crosses-label:أفعال الطلب —@157,234|كل فعل تصرف مختلف على المور…@100,249": 1,
-  "http-https@390:ar:s4:label-crosses-label:200@297,254|نجاح@315,278": 1,
-  "http-https@390:ar:s4:label-crosses-label:301@135,254|تحويل دائم@124,278": 1,
-  "http-https@390:ar:s4:label-crosses-label:404@297,328|لا وجود للعنوان@264,352": 1,
-  "http-https@390:ar:s4:label-crosses-label:500@135,328|تعثر في الخادم@113,352": 1,
-  "http-https@390:en:s1:label-crosses-label:Host: example.com@91,363|User-Agent: Firefox@91,377": 1,
-  "http-https@390:en:s1:label-crosses-label:User-Agent: Firefox@91,377|Accept-Language: ar@91,392": 1,
-  "http-https@390:en:s2:label-crosses-label:HTTP/1.1 200 OK@84,260|Content-Type: text/html@84,275": 1,
-  "http-https@390:en:s3:label-crosses-label:the request verbs —@138,231|each a different action on …@67,246": 1,
-  "http-https@390:en:s4:label-crosses-label:200@51,250|success@51,275": 1,
-  "http-https@390:en:s4:label-crosses-label:301@213,250|permanent redirect@213,275": 1,
-  "http-https@390:en:s4:label-crosses-label:404@51,324|not found@51,349": 1,
-  "http-https@390:en:s4:label-crosses-label:500@213,324|server stumbled@213,349": 1,
+  /* FROZEN at the s1-s4 phone-corpus addendum birth (w2c5): 132 keys at
+     birth (docs/evidence/D/FL1/addendum-s1-s4/), shrunk as fixes land:
+     subnetting 28, http-https 26, dhcp 22 retired (law re-runs 0/0).
+     2026-11-02T0030Z repair: b07b0d01 (w3e FL27-net, a different law
+     file) re-added 26 retired http-https keys + kept 4 dhcp s4 keys
+     from a stale checkout — restored here to the true ledger (56).
+     nat phone pass hung the browser (disclosed, not frozen); the
+     probe-error flake is not frozen. Keys only shrink. */
   "ip-address@360:ar:s3:label-crosses-pill:32@192,282|pill@158,265": 1,
   "ip-address@360:ar:s3:label-crosses-pill:64@152,282|pill@158,265": 1,
   "ip-address@360:en:s3:label-crosses-pill:32@192,275|pill@158,258": 1,

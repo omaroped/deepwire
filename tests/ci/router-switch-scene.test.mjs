@@ -164,4 +164,249 @@ ok("no mobile-steps line exceeds 160 chars (readable headers law)", STEPS.split(
   }
 }
 
+/* ---------- Law 11 (ORDERS 00:40 Nov 1, the 390-chip order — w2b/w2c lane):
+   NO label and NO chip pill body crosses a wire in the phone composition,
+   at 390 AND 360, AR+EN. The Director's finding: a chip's pill BODY is a
+   filled rect, so the rendered browser law (scene-label-crossing) only
+   sees its TEXT — the pill body itself was exempt ("Either the law
+   doesn't cover 390 or the chip is exempt"). This law closes that class
+   statically over the authored 960×540 phone geometry: the MStage renders
+   one authored viewBox full-width at 390 and 360, so geometric relations
+   are scale-invariant and the authored-units check covers BOTH widths
+   (the FL1-w2 viewport note); the label widths are pinned per locale from
+   the live measurement (scripts/w2c-measure.mjs, getComputedTextLength
+   user units at the 38 u floor — re-measure when a string changes).
+
+   Model, per MStep block:
+   - WIRES  every <Wire d=…> (static numerics or the file's known
+     ${d.x}/${d.y}/${SW.x}/${SW.y} template shapes, expanded over the
+     block's devs array), every raw <line> (the s3 fence) and every raw
+     <path stroke fill=none> (the s4 blocked route, the s3 dashed spokes).
+     Corridor = strokeWidth/2 + 1 u (antialias pad). An unmodelled wire
+     template fails loudly — new geometry cannot bypass the law silently.
+   - LABELS every authored <Lbl …>{L.key}</Lbl> site (the two MAC_ROWS.map
+     sites pinned as the macRow/portRow classes): x-band from the pinned
+     locale width (anchor middle → x ± W/2; anchor start → [x, x+W] — the
+     Lbl rtl start→end flip keeps the forced-LTR box, text-prims.tsx),
+     y-band ± 22 u (Law 8's 38 u half-height with Arabic ascenders).
+   - CHIPS  every <Chip … w h> pill body (x ± w/2, y ± h/2 — the full
+     rect is conservative at the rounded caps) + the calibration pin:
+     the pill's inner label must fit (W + 22 ≤ w, the Chip padding).
+   - Device-prop labels (s4 gatewayChip) ride the shared Device
+     component's own placement — a wire ENDS at that glyph (the
+     connection itself), so they are out of scope here by construction.
+
+   RED BIRTH (the live tree before the fix): the s3 «سياج نطاق البث» /
+   "broadcast-domain fence" pill body (680,395 w444 h54 → 458..902 ×
+   368..422) is pierced by the fence line (x=560, y 130..470, sw 3) —
+   reach 0×54 u, confirmed on the live render at 390/360 AR+EN (probe +
+   the four before PNGs). 1 row. ---------- */
+{
+  const stepBlocks = {};
+  for (const name of ["MStepLan", "MStepLearn", "MStepFlood", "MStepGateway", "MStepTeam"]) {
+    stepBlocks[name] = STEPS.split(`export function ${name}`)[1]?.split("\nexport function ")[0] ?? "";
+  }
+
+  /* pinned locale label widths (user units at 38 u; scripts/w2c-measure.mjs
+     over the live 390 render, the house font stack; worst-of-rows pinned
+     for the two map classes). Keys must exist in BOTH locales of the
+     labels contract. */
+  const WIDTHS_LOCALE = {
+    switchLabel: { ar: 102.2, en: 122.1 },
+    frameTo: { ar: 289.7, en: 451.6 },
+    portLit: { ar: 485.7, en: 545.3 },
+    macTable: { ar: 178.9, en: 176.1 },
+    tableHeader: { ar: 242.4, en: 259.5 },
+    broadcastMsg: { ar: 130.7, en: 352.2 },
+    fenceLabel: { ar: 230.1, en: 406.2 },
+    fenceStops: { ar: 147.7, en: 377.8 },
+    directBlocked: { ar: 184.6, en: 232.9 },
+    routingTable: { ar: 204.5, en: 221.5 },
+    routeRow1: { ar: 398.7, en: 398.7 },
+    routeRow2: { ar: 307.8, en: 307.8 },
+    nextHop: { ar: 196.0, en: 144.9 },
+    homeRouter: { ar: 514.1, en: 627.7 },
+    insideSwitch: { ar: 167.6, en: 244.3 },
+    insideRouter: { ar: 73.8, en: 102.2 },
+  };
+  const ROW_W = { macRow: 164.7, portRow: 69.2 }; /* worst row label per class */
+  const HALF_H = 22; /* Law 8's 38 u label half-height */
+  const PAD = 1; /* antialias pad on every corridor */
+
+  /* --- geometry resolution per block --- */
+  const devsOf = (blk) => [...blk.matchAll(/\{ x: (\d+), y: (\d+)/g)].map((m) => ({ x: Number(m[1]), y: Number(m[2]) }));
+  const ysOf = (blk) => [...blk.matchAll(/\{ y: (\d+), kind/g)].map((m) => Number(m[1]));
+  const swOf = (blk) => ({ x: Number(blk.match(/const SW = \{ x: (\d+), y: (\d+)/)?.[1] ?? NaN), y: Number(blk.match(/const SW = \{ x: (\d+), y: (\d+)/)?.[2] ?? NaN) });
+
+  /* flatten a cubic Bézier to a polyline (8 segments — corridor-fine) */
+  const cubicPts = (p0, p1, p2, p3) => {
+    const pts = [];
+    for (let i = 0; i <= 8; i++) {
+      const t = i / 8, u = 1 - t;
+      pts.push([
+        u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0],
+        u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1],
+      ]);
+    }
+    return pts;
+  };
+
+  const wiresOf = (blk) => {
+    const devs = devsOf(blk);
+    const ys = ysOf(blk);
+    const SW = swOf(blk);
+    const wires = [];
+    /* Wire/path d attrs — static or the file's known template shapes */
+    for (const m of blk.matchAll(/(?:<Wire |<path )[^>]*?d=\{?(`[^`]*`|"[^"]*")\}?([^>]*?)\/>/g)) {
+      const raw = m[1];
+      const attrs = m[2];
+      const sw = Number(attrs.match(/(?:width|strokeWidth)=\{(\d+(?:\.\d+)?)\}/)?.[1] ?? 0);
+      if (raw.startsWith("`")) {
+        const tpl = raw.slice(1, -1);
+        if (tpl === "M ${d.x} ${d.y} L 480 300") devs.forEach((d) => wires.push({ pts: [[d.x, d.y], [480, 300]], sw }));
+        else if (tpl === "M ${d.x} ${d.y} L 230 300") devs.forEach((d) => wires.push({ pts: [[d.x, d.y], [230, 300]], sw }));
+        else if (tpl === "M ${d.x} ${d.y} L ${SW.x} ${SW.y}") devs.forEach((d) => wires.push({ pts: [[d.x, d.y], [SW.x, SW.y]], sw }));
+        else if (tpl === "M ${SW.x} ${SW.y} L ${d.x} ${d.y}") devs.forEach((d) => wires.push({ pts: [[SW.x, SW.y], [d.x, d.y]], sw }));
+        else if (tpl === "M 108 ${d.y} C 150 ${d.y} 170 280 200 280")
+          ys.forEach((y) => wires.push({ pts: cubicPts([108, y], [150, y], [170, 280], [200, 280]), sw }));
+        else {
+          ok("Law 11: every wire template in the phone steps is modelled (unmodelled template " + tpl.slice(0, 40) + ")", false);
+          continue;
+        }
+      } else {
+        const nums = raw.replace(/"/g, "").match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+        if (nums.length === 4) wires.push({ pts: [[nums[0], nums[1]], [nums[2], nums[3]]], sw });
+        else if (nums.length === 8) /* M + C: one cubic */
+          wires.push({ pts: cubicPts([nums[0], nums[1]], [nums[2], nums[3]], [nums[4], nums[5]], [nums[6], nums[7]]), sw });
+        else if (nums.length === 14) /* M + C + C: two cubics chained */
+          wires.push({ pts: cubicPts([nums[0], nums[1]], [nums[2], nums[3]], [nums[4], nums[5]], [nums[6], nums[7]]).concat(cubicPts([nums[6], nums[7]], [nums[8], nums[9]], [nums[10], nums[11]], [nums[12], nums[13]]).slice(1)), sw });
+        else {
+          ok(`Law 11: the static wire d="${raw.slice(0, 36)}" parses (M/L or M/C×2)`, false);
+          continue;
+        }
+      }
+    }
+    /* raw lines (the s3 fence) */
+    for (const m of blk.matchAll(/<line x1=\{(\d+)\} y1=\{(\d+)\} x2=\{(\d+)\} y2=\{(\d+)\}[^>]*strokeWidth=\{(\d+(?:\.\d+)?)\}/g))
+      wires.push({ pts: [[Number(m[1]), Number(m[2])], [Number(m[3]), Number(m[4])]], sw: Number(m[5]) });
+    return wires;
+  };
+
+  const chipsOf = (blk) =>
+    [...blk.matchAll(/<Chip x=\{(\d+)\} y=\{(\d+)\} label=\{L\.(\w+)\}[^>]*?h=\{(\d+)\}[^>]*?w=\{(\d+)\}[^>]*?\/>/g)].map((m) => ({
+      x: Number(m[1]), y: Number(m[2]), key: m[3], h: Number(m[4]), w: Number(m[5]),
+    }));
+  const lblsOf = (blk) => [
+    ...[...blk.matchAll(/<Lbl x=\{(\d+)\} y=\{(\d+)\} size=\{38\}[^>]*?anchor="(middle|start)"[^>]*?>\s*\n\s*\{L\.(\w+)\}/g)].map((m) => ({
+      x: Number(m[1]), y: Number(m[2]), anchor: m[3], key: m[4],
+    })),
+    ...[...blk.matchAll(/<Lbl x=\{(\d+)\} y=\{(\d+) \+ i \* (\d+)\} size=\{38\}[^>]*?anchor="start"/g)].map((m) => ({
+      x: Number(m[1]), y: Number(m[2]), pitch: Number(m[3]), anchor: "start", key: m[1] === "470" ? "macRow" : "portRow", rows: 5,
+    })),
+  ];
+
+  /* segment vs rect (Liang–Barsky), pad = corridor */
+  const segHits = (p, q, r, pad) => {
+    const x0 = r.x0 - pad, y0 = r.y0 - pad, x1 = r.x1 + pad, y1 = r.y1 + pad;
+    let t0 = 0, t1 = 1;
+    const dx = q[0] - p[0], dy = q[1] - p[1];
+    const clip = (den, num) => {
+      if (Math.abs(den) < 1e-12) return num >= 0;
+      const t = num / den;
+      if (den < 0) { if (t > t1) return false; if (t > t0) t0 = t; }
+      else { if (t < t0) return false; if (t < t1) t1 = t; }
+      return true;
+    };
+    return clip(-dx, p[0] - x0) && clip(dx, x1 - p[0]) && clip(-dy, p[1] - y0) && clip(dy, y1 - p[1]);
+  };
+  const boxOf = (site) => {
+    const w = site.key in WIDTHS_LOCALE ? WIDTHS_LOCALE[site.key][site.locale] : ROW_W[site.key];
+    const x0 = site.anchor === "start" ? site.x : site.x - w / 2;
+    return { x0, x1: x0 + w, y0: site.y - HALF_H, y1: site.y + HALF_H };
+  };
+  const pillOf = (chip) => ({ x0: chip.x - chip.w / 2, x1: chip.x + chip.w / 2, y0: chip.y - chip.h / 2, y1: chip.y + chip.h / 2 });
+  const hitsRect = (wire, r, pad) => {
+    if (wire.sw <= 0) return false;
+    for (const [px, py] of wire.pts) if (px >= r.x0 - pad && px <= r.x1 + pad && py >= r.y0 - pad && py <= r.y1 + pad) return true;
+    for (let i = 1; i < wire.pts.length; i++) if (segHits(wire.pts[i - 1], wire.pts[i], r, pad)) return true;
+    return false;
+  };
+
+  const crossings = [];
+  for (const [step, blk] of Object.entries(stepBlocks)) {
+    const wires = wiresOf(blk);
+    const chips = chipsOf(blk);
+    const lbls = lblsOf(blk);
+    ok(`Law 11: ${step} resolves (wires ${wires.length > 0}, chips ${chips.length}, labels ${lbls.length})`, wires.length > 0 && lbls.length > 0);
+    for (const locale of ["ar", "en"]) {
+      for (const chip of chips) {
+        const pill = pillOf(chip);
+        for (const w of wires)
+          if (hitsRect(w, pill, w.sw / 2 + PAD))
+            crossings.push(`${step}@390+360/${locale} chip «${chip.key}» pill ${pill.x0}..${pill.x1}×${pill.y0}..${pill.y1} × wire sw${w.sw} (corridor ${(w.sw / 2 + PAD).toFixed(1)})`);
+        /* the calibration pin: the pill's inner label must fit */
+        const iw = Math.max(WIDTHS_LOCALE[chip.key].ar, WIDTHS_LOCALE[chip.key].en);
+        ok(`Law 11: the ${step} chip «${chip.key}» carries its worst label (${iw} u + 22 ≤ w ${chip.w})`, iw + 22 <= chip.w);
+        /* the stage-edge pin: the pill body stays inside the 960×540 stage */
+        ok(`Law 11: the ${step} chip «${chip.key}» pill stays inside the stage (${pill.x0},${pill.y0}..${pill.x1},${pill.y1} ⊆ 0..960×0..540)`, pill.x0 >= 0 && pill.y0 >= 0 && pill.x1 <= 960 && pill.y1 <= 540);
+      }
+      for (const lbl of lbls) {
+        for (let i = 0; i < (lbl.rows ?? 1); i++) {
+          const site = { ...lbl, y: lbl.y + i * (lbl.pitch ?? 0), locale };
+          const box = boxOf(site);
+          for (const w of wires)
+            if (hitsRect(w, box, w.sw / 2 + PAD))
+              crossings.push(`${step}@390+360/${locale} label «${lbl.key}${lbl.rows ? `[${i}]` : ""}» ${Math.round(box.x0)}..${Math.round(box.x1)}×${Math.round(box.y0)}..${Math.round(box.y1)} × wire sw${w.sw}`);
+        }
+      }
+    }
+  }
+  ok(
+    `Law 11: no label/chip crosses a wire in the phone composition at 390+360 AR+EN (${crossings.length} rows)`,
+    crossings.length === 0,
+  );
+  for (const c of crossings.slice(0, 8)) console.log(`   ✗ Law 11: ${c}`);
+}
+
+/* ---------- Law 12 (w4 → w2b 0130Z/0310Z findings — the 20-row
+   MAC-row containment class, re-derived from the authored literals):
+   the s2 MAC-table row labels must sit INSIDE their 42 u row rects
+   under the scene-overlap gate's 0.62-halfH text model (box height
+   0.62 × 2 × 38 = 47.1 u), TOL 4. RED BIRTH: the labels are authored
+   y = 260 + 50i while the row center is 273 + 50i — the modeled box
+   pokes 15.6 u above the row top (10 sites × both locales = w4's 20
+   rows). The fix is w4's minimal one: y → 273 + i*50 on both Lbl
+   sites inside MAC_ROWS.map (centered poke 2.6 u < TOL 4). ---------- */
+{
+  const row = STEPS.match(/rect x=\{450\} y=\{(\d+) \+ i \* (\d+)\} width=\{460\} height=\{(\d+)\}/);
+  const macRow = STEPS.match(/Lbl x=\{470\} y=\{(\d+) \+ i \* (\d+)\} size=\{38\}/);
+  const portRow = STEPS.match(/Lbl x=\{830\} y=\{(\d+) \+ i \* (\d+)\} size=\{38\}/);
+  ok("Law 12: the s2 row/label literals parse", !!row && !!macRow && !!portRow);
+  if (row && macRow && portRow) {
+    const TOL = 4; /* the scene-overlap CONTAIN tolerance */
+    const HALF = 0.62 * 38; /* the gate's 0.62-halfH text model → 23.56 u */
+    const sites = [
+      { name: "mac", y: Number(macRow[1]) },
+      { name: "port", y: Number(portRow[1]) },
+    ];
+    const rows = 5;
+    const worst = { poke: 0, site: "", row: 0 };
+    for (const s of sites)
+      for (let i = 0; i < rows; i++) {
+        const top = Number(row[1]) + i * Number(row[2]);
+        const h = Number(row[3]);
+        const lblY = s.y + i * Number(macRow[2]);
+        const pokeTop = Math.max(0, top - (lblY - HALF)); /* row top above the modeled label top */
+        const pokeBot = Math.max(0, lblY + HALF - (top + h)); /* modeled label bottom below the row bottom */
+        const poke = Math.max(pokeTop, pokeBot);
+        if (poke > worst.poke) { worst.poke = poke; worst.site = s.name; worst.row = i; }
+      }
+    ok(
+      `Law 12: all ${sites.length * rows} s2 MAC-row label sites sit inside their rows (worst poke ${worst.poke.toFixed(1)} u ≤ TOL ${TOL})`,
+      worst.poke <= TOL,
+    );
+    if (worst.poke > TOL) console.log(`   ✗ Law 12: worst poke ${worst.poke.toFixed(1)} u on the ${worst.site} label of row ${worst.row} (TOL ${TOL})`);
+  }
+}
+
 process.exit(failures() === 0 ? 0 : 1);

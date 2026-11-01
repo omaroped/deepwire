@@ -62,6 +62,14 @@ you run work*, this page wins.
 - Don't re-read the 400-line docs every turn. This page + your ORDERS entry + your claim
   file are enough.
 
-## 6. When you are stuck
+## 6. Never wait for the Director
+- Your queue is in the newest ORDERS "QUEUES" entry. When a task is pushed with proof, mark
+  it `done-pending-review` in your claim and **start the next queue item right away**. Do
+  not wait for a verdict. If a review reopens something, it goes to the front of your queue.
+- Queue empty → write one line in REPORTS, `QUEUE EMPTY: <tag>`, then stop.
+- Your clone under /home/user_skills survives sandbox resets, and so do node_modules and the
+  build inside it. After a reset: `cd` into it and `git pull`. Do not re-clone or reinstall.
+
+## 7. When you are stuck
 - Same failure twice → stop retrying, push a `wip` with the error log, and write one
   line in REPORTS: `BLOCKED: <what> — need <what>`. The Director checks every ~20 min.

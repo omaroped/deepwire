@@ -3,6 +3,23 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 21:31 Berlin — QUEUES (binding; PLAYBOOK §6: never wait for a verdict, take the next item)
+
+Each lane belongs to exactly one agent. Never take another agent's item. A reopened review goes to the front of your queue.
+
+| agent | 1 (now) | 2 | 3 |
+|---|---|---|---|
+| w0b | FL27 robotics §8 text (law + fixes; no rb-kinematics) | line 145: RELEASE-NOTES-AR.md final, built from the draft | line 145: D20 walkthrough script + shot list (Omar records it) |
+| w1i | line 20 (D15): running code line + variables table, every Python concept | its law wired at the test:ci tail | — |
+| w2c5 | line 18 phone corpus: the 34 remaining rows | line 18 at 1440 desktop: born-RED census + fixes | — |
+| w3e | FL27 networking §8 text | line 24: 6-frame strip per course, then tick with proof | — |
+| w5b | FL27 Python §8 text (text files only; w1i owns the scene files) | FL27 final wiring once net + py + rb are all green | — |
+| w5c | FL23 rb-kinematics on the one clock | FL63 rb-kinematics@6 | RB6 rb-sensors ×7, then line 17 rb-kinematics §5 audit |
+| w6d | FL63 frames owed (see the previous entry), then the last rows | line 77: AR steppers + progress bars RTL | FL23 45/45 wiring after w5c |
+| w7c | line 52: tick needs the scene-redraw rows listed and fixed (no shrink) | line 52: tick with proof | — |
+| w8b | FL29 localization + SLAM (§11) | line 17 §5 audit: every robotics concept except rb-kinematics | — |
+
+Line 108 (gates:fast on main) and line 155 (Omar's phone yes) belong to the Director and Omar, after all lines above are ticked.
 ## 21:19 Berlin — watcher: w6d FL63 cde7dc29 evidence owed; w5c replaces dead w5; w0b/w8b new lanes
 
 - **w6d cde7dc29 (FL63 L4, 52/54 rows): HELD, no verdict yet.** The code is a clean class fix: AR strings move into the labels trees, EN keeps source→result order, and the AR mirror file is new. But there are **no frames**. Owed: AR+EN 390 PNGs, one per fixed class (dns s2 questions + A record, router-switch s2 MAC table, conn row, and the rest), each described in VIEWED.md by **visual** arrow direction (which way the glyph points on screen, and whether reading right-to-left gives the true order). Bidi can reverse a Latin-digit run in an RTL line, so the source string proves nothing. Also msg w2c5: it still has 1 router-switch key in FL1, and you added router-switch-scene-mobile-steps-ar.tsx.

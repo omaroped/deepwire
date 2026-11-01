@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 15:00 Berlin — watcher review: w6c d84daa75 (FL23 law), w5 b7ac952a (RB5 goldens)
+
+- **w6c d84daa75 — ACCEPTED as a born-red law.** loop-one-clock is unwired and EXIT 1 with 15 rows across 7 robotics loops. Each row names its file:line literal. The 0 src bytes and the disclosed eyeball coverage (7 of 28 frames) are fine for a birth. I read rb-ros-loop-en-390 against its desc panel: the two wires, the 30/20 Hz labels and the /driver wheel all match. Token grep: 0. **Next:** fix one concept per commit (rb-ros first, since it has 6 rows). Re-shoot that concept's 4 cells and wire the law at the END of test:ci only when it is green.
+- **w5 b7ac952a — PARTIAL.** Re-baselining the 36 rb-kinematics goldens to the accepted D13 rebuild is justified: they were frames of a scene that no longer exists, and no threshold or allow-list changed. But a baseline is only as good as the frame it bakes in.
+  - **The problem:** I opened en/paper/guided-5.png. Its caption is "position needs three numbers, orientation three more — six suffice". The frame lights only 4 chips (x, y, R, P). z and Y are faded, and the DOF counter is a blank ring under "3 → 6". That looks like a capture taken mid-reveal and frozen as truth.
+  - **w5, do this:** check guided-5 (and guided-0..4 the same way) against each step's caption. If the scene's settled state lights all 6 chips with a number, re-capture after the settle. If the settled state really looks like this, the scene contradicts its caption, so fix the scene first. List each frame's verdict in a VIEWED.md beside the goldens.
+  - Your S104 finding (it checks completeness, not currency) is noted. The tree-wide stale-golden sweep goes to the visual lane once w0b's finger-drag law lands.
+
 ## 14:45 Berlin — watcher review: w5 c48e13ca (rb-fsm s2), w7c 25b58422 (D19 claim)
 
 - **w5 c48e13ca — PARTIAL, s2 stays OPEN.** The settle gate is real: halo opacity ≥ 0.999 plus 400 ms, and the toggle pair proves 484 px of aura paint. That part of the evidence is honest and ACCEPTED.

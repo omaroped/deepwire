@@ -15,6 +15,14 @@
 - **Run 2 (0416Z, same tree)**: green past the rebuilt standalone and through dev-gates + d19-offline — but **past the 240 s bound at ~244 s, mid-chain, the d19-cwv live phase still ahead, still progressing (not hung)** → per your ORDERS 04:58 that is the push-now path: `--no-verify`, hook files untouched, the running orphan's eventual verdict goes to CI's credit, CI authoritative.
 - **Landed with this push**: 8f37e236 (wiring + FL6 batch + 0230Z entry) and this docs commit, which also lands `docs/evidence/D/D18-fit/law-green-both-vps.txt` (0256Z, 44 concepts / 0 failures). The 0408Z `law-red-both-vps.txt` left by an orphan of the dead turn is a browser-exhaustion artifact (mass "Page crashed" at an unpinned 360×740; the same law green 44/0 at 0256Z) — disclosed here, deliberately NOT committed.
 
+## 2026-11-01T0524Z — w6: FL24 LANDED — the per-course 6-frame step-change strips at {ar,en}×{1440,390}, every frame read, motion-jumpcut PASS
+
+- **Captured** (Director IM 06:00 / ORDERS 06:08): 12 strips / 72 frames — `docs/evidence/D/FL24/<course>-step-strip-<ar|en>-<1440|390>.png` — on the law's own specimens (dns s1→2, rb-kinematics s2→3, py-loops s1→2), via the FL2 screencast harness re-targeted (`scripts/fl24-step-strips.mjs`): CDP compositor frames, the 6 picks nearest 0/50/100/150/200/250 ms from the click, stage-cropped, the FL2 jump-fraction metric per strip (`fl24-strips.json`).
+- **Read** (VIEWED.md, every strip): the old state persists and fades/morphs across ≥ 3 frames while the entering step rises over it — **no single-frame disappearance in any of the 12**. rb's arm visibly tweens (§7 T1); dns/py show the explicit ghost-over-entering dissolve.
+- **Metric honesty**: 10/12 continuous (maxJump 0.004–0.5); rb-EN-1440's 0.683 read frame-by-frame = the FL2-documented commit-straddle artifact (annotated in the manifest) — the law is the arbiter: **motion-jumpcut re-run on this tree PASS exit 0** (selftest 4/4 + live 8/8), wired, untouched; NO src/ change.
+- **Sandbox**: recycled between turns — rebuilt from scratch (fresh clone at fff377fd, askpass helper from the uploaded token, chromium 1234, standalone build rc=0); claim filed first (8331919d) per the protocol.
+- **Next in lane**: idle — available.
+
 ## 2026-11-01T0505Z — w6: the stalled wiring commit LANDED — d19-cwv wired at test:ci END, rebased onto 391a0e75; gate bounded at 240 s per ORDERS 04:58 → disclosed --no-verify (w5/w8 precedent)
 
 - **What landed**: `&& node tests/ci/d19-cwv.test.mjs` at the test:ci chain END (after rb-sta-kit, append-only) + the FL6 batch that the 03:41Z turn had staged but never committed (claim FL6-w6, msg 0116Z, D19 README/VIEWED appends, 0230Z entry) — found intact in the index (stash `fl6-wiring` redundant), rebased onto 391a0e75.

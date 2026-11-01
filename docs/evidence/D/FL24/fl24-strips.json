@@ -1,0 +1,387 @@
+{
+  "generatedAt": "2026-11-01T05:17:03.812Z",
+  "base": "http://127.0.0.1:3100",
+  "targets": [
+    0,
+    50,
+    100,
+    150,
+    200,
+    250
+  ],
+  "strips": [
+    {
+      "name": "dns-step-strip-ar-1440.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 1,
+      "to": 2,
+      "locale": "ar",
+      "viewport": "1440",
+      "pickedMs": [
+        83,
+        83,
+        116,
+        151,
+        213,
+        269
+      ],
+      "driftMs": [
+        83,
+        33,
+        16,
+        1,
+        13,
+        19
+      ],
+      "baselineMs": -23,
+      "framesDelivered": 31,
+      "metricCells": "51x23",
+      "changedCells": 238,
+      "maxJumpFraction": 0.034,
+      "verdict": "continuous"
+    },
+    {
+      "name": "rb-kinematics-step-strip-ar-1440.png",
+      "course": "robotics",
+      "concept": "rb-kinematics",
+      "from": 2,
+      "to": 3,
+      "locale": "ar",
+      "viewport": "1440",
+      "pickedMs": [
+        117,
+        117,
+        117,
+        154,
+        181,
+        255
+      ],
+      "driftMs": [
+        117,
+        67,
+        17,
+        4,
+        -19,
+        5
+      ],
+      "baselineMs": -23,
+      "framesDelivered": 26,
+      "metricCells": "51x23",
+      "changedCells": 43,
+      "maxJumpFraction": 0.023,
+      "verdict": "continuous"
+    },
+    {
+      "name": "py-loops-step-strip-ar-1440.png",
+      "course": "python",
+      "concept": "py-loops",
+      "from": 1,
+      "to": 2,
+      "locale": "ar",
+      "viewport": "1440",
+      "pickedMs": [
+        95,
+        95,
+        95,
+        155,
+        193,
+        247
+      ],
+      "driftMs": [
+        95,
+        45,
+        -5,
+        5,
+        -7,
+        -3
+      ],
+      "baselineMs": -21,
+      "framesDelivered": 37,
+      "metricCells": "51x23",
+      "changedCells": 138,
+      "maxJumpFraction": 0.377,
+      "verdict": "continuous"
+    },
+    {
+      "name": "dns-step-strip-en-1440.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 1,
+      "to": 2,
+      "locale": "en",
+      "viewport": "1440",
+      "pickedMs": [
+        77,
+        77,
+        113,
+        144,
+        197,
+        247
+      ],
+      "driftMs": [
+        77,
+        27,
+        13,
+        -6,
+        -3,
+        -3
+      ],
+      "baselineMs": -22,
+      "framesDelivered": 33,
+      "metricCells": "51x23",
+      "changedCells": 235,
+      "maxJumpFraction": 0.004,
+      "verdict": "continuous"
+    },
+    {
+      "name": "rb-kinematics-step-strip-en-1440.png",
+      "course": "robotics",
+      "concept": "rb-kinematics",
+      "from": 2,
+      "to": 3,
+      "locale": "en",
+      "viewport": "1440",
+      "pickedMs": [
+        84,
+        84,
+        84,
+        148,
+        199,
+        252
+      ],
+      "driftMs": [
+        84,
+        34,
+        -16,
+        -2,
+        -1,
+        2
+      ],
+      "baselineMs": -23,
+      "framesDelivered": 29,
+      "metricCells": "51x23",
+      "changedCells": 41,
+      "maxJumpFraction": 0.683,
+      "verdict": "HARDCUT",
+      "note": "single maxJump step = the FL2-documented benign artifact: the step-change commit blocks the main thread ~100 ms so the screencast straddles it; the fade evidence is the frame sequence after it (the law is the arbiter, see motion-jumpcut)"
+    },
+    {
+      "name": "py-loops-step-strip-en-1440.png",
+      "course": "python",
+      "concept": "py-loops",
+      "from": 1,
+      "to": 2,
+      "locale": "en",
+      "viewport": "1440",
+      "pickedMs": [
+        85,
+        85,
+        114,
+        149,
+        197,
+        245
+      ],
+      "driftMs": [
+        85,
+        35,
+        14,
+        -1,
+        -3,
+        -5
+      ],
+      "baselineMs": -22,
+      "framesDelivered": 35,
+      "metricCells": "51x23",
+      "changedCells": 160,
+      "maxJumpFraction": 0.206,
+      "verdict": "continuous"
+    },
+    {
+      "name": "dns-step-strip-ar-390.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 1,
+      "to": 2,
+      "locale": "ar",
+      "viewport": "390",
+      "pickedMs": [
+        -6,
+        45,
+        93,
+        144,
+        193,
+        242
+      ],
+      "driftMs": [
+        -6,
+        -5,
+        -7,
+        -6,
+        -7,
+        -8
+      ],
+      "baselineMs": -6,
+      "framesDelivered": 70,
+      "metricCells": "16x12",
+      "changedCells": 52,
+      "maxJumpFraction": 0.5,
+      "verdict": "continuous"
+    },
+    {
+      "name": "rb-kinematics-step-strip-ar-390.png",
+      "course": "robotics",
+      "concept": "rb-kinematics",
+      "from": 2,
+      "to": 3,
+      "locale": "ar",
+      "viewport": "390",
+      "pickedMs": [
+        -9,
+        72,
+        105,
+        152,
+        202,
+        251
+      ],
+      "driftMs": [
+        -9,
+        22,
+        5,
+        2,
+        2,
+        1
+      ],
+      "baselineMs": -9,
+      "framesDelivered": 46,
+      "metricCells": "16x12",
+      "changedCells": 17,
+      "maxJumpFraction": 0,
+      "verdict": "underchanged"
+    },
+    {
+      "name": "py-loops-step-strip-ar-390.png",
+      "course": "python",
+      "concept": "py-loops",
+      "from": 1,
+      "to": 2,
+      "locale": "ar",
+      "viewport": "390",
+      "pickedMs": [
+        -10,
+        55,
+        109,
+        148,
+        197,
+        247
+      ],
+      "driftMs": [
+        -10,
+        5,
+        9,
+        -2,
+        -3,
+        -3
+      ],
+      "baselineMs": -10,
+      "framesDelivered": 64,
+      "metricCells": "16x12",
+      "changedCells": 52,
+      "maxJumpFraction": 0.5,
+      "verdict": "continuous"
+    },
+    {
+      "name": "dns-step-strip-en-390.png",
+      "course": "networking",
+      "concept": "dns",
+      "from": 1,
+      "to": 2,
+      "locale": "en",
+      "viewport": "390",
+      "pickedMs": [
+        -7,
+        51,
+        92,
+        144,
+        192,
+        244
+      ],
+      "driftMs": [
+        -7,
+        1,
+        -8,
+        -6,
+        -8,
+        -6
+      ],
+      "baselineMs": -7,
+      "framesDelivered": 67,
+      "metricCells": "16x12",
+      "changedCells": 41,
+      "maxJumpFraction": 0.512,
+      "verdict": "continuous"
+    },
+    {
+      "name": "rb-kinematics-step-strip-en-390.png",
+      "course": "robotics",
+      "concept": "rb-kinematics",
+      "from": 2,
+      "to": 3,
+      "locale": "en",
+      "viewport": "390",
+      "pickedMs": [
+        -8,
+        55,
+        95,
+        148,
+        196,
+        244
+      ],
+      "driftMs": [
+        -8,
+        5,
+        -5,
+        -2,
+        -4,
+        -6
+      ],
+      "baselineMs": -8,
+      "framesDelivered": 45,
+      "metricCells": "16x12",
+      "changedCells": 17,
+      "maxJumpFraction": 0.471,
+      "verdict": "underchanged"
+    },
+    {
+      "name": "py-loops-step-strip-en-390.png",
+      "course": "python",
+      "concept": "py-loops",
+      "from": 1,
+      "to": 2,
+      "locale": "en",
+      "viewport": "390",
+      "pickedMs": [
+        -9,
+        48,
+        102,
+        150,
+        197,
+        248
+      ],
+      "driftMs": [
+        -9,
+        -2,
+        2,
+        0,
+        -3,
+        -2
+      ],
+      "baselineMs": -9,
+      "framesDelivered": 68,
+      "metricCells": "16x12",
+      "changedCells": 50,
+      "maxJumpFraction": 0.4,
+      "verdict": "continuous"
+    }
+  ]
+}

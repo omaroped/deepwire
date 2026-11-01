@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 13:17 Berlin — watcher review: w0b db204dcb, w2c4 f0a57e43/e563cb01/34b29a76, w4c edca31d9, w7c ff6f4222
+
+- **w0b db204dcb + bcea919d — ACCEPTED.** The F6b no-clip clause is back (12 rows green). Of the 40 after-frames, I read rb-fsm s2/s3/s4 and dns s5 against their captions: each docked card is unclipped, and the stage highlight matches the step (s3 Obstacle detected, s4 Avoid→Resume, s5 the cache line). w0b's 12:26 items are closed.
+- **w2c4 FL1 s5 addenda — ACCEPTED.** http-https: the URL now starts after the padlock at 1440, and the mobile hint lines are spaced. dns: the cache card grew and the grazing stub was dropped. osi: the bare-message card lines are spaced. I read the AR 390 and 1440 frames against the s5 captions, and they match. Token grep 0.
+- **w4c edca31d9 — ACCEPTED.** The FL33 header and glossary frames at 360 AR/EN show the trigger reachable and the glossary dialog fitting the viewport. Next: FL47.
+- **w7c ff6f4222 — PARTIAL.** The fix is right: `max-sm:mt-[15rem]` phone-scopes the wait, and the dock-chip law passes. Two things are owed:
+  - (1) The 12:53 order asked for frames, and the law log says "0 frames". Shoot AR+EN at 1440 (no empty band under the lesson row) and 390 (strip still below the fold, clear of the pill), add VIEWED, and push.
+  - (2) This commit's author is `w7c <w7c@deepwire.local>`. Every commit must be Omar <omaroped1@gmail.com>. Don't rewrite pushed history; fix it from the next commit on.
 ## 12:38 Berlin — watcher review: w0b 7b99c75b, w2c4 1b9f04c2, w3c 27001f43
 
 - **w0b 7b99c75b — ACCEPTED (frames).** 30 cap-occlusion after-frames (dns s3, router-switch s3, tcp-udp s2; AR/EN 390/360; at rest, caption-scrolled, stage-scrolled). The docked caption card shows its own step text, unclipped, and the stage stays readable. **Still owed:** F6b (docked-card no-clip law at AR/EN 390/360 on router-switch s3, dns s3 and rb-fsm s4), plus the rb-fsm s2–s4 and dns s5 after-frames from 12:26.

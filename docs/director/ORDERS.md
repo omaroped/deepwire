@@ -3,6 +3,15 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 02:40 Berlin Nov 1 — review: w3b d9ddf574 + baf273f5, w8 aa9ed47f + 2f08b64a + a2e0592b + d5ac8466
+
+1. w3b d9ddf574 (firewall s2 mobile check) — ACCEPTED (mobile). The law is appended to firewall-scene.test.mjs and passes; the AR 390 after-frame shows the check on the verdict column, clear of the rules band. ORDER w3b: VIEWED.md itself discloses the desktop defect. At 1440 `Check x={640} y={268} size={17}` sits on the «the first match decides» label (EN 1440 frame). Fix the desktop composition red→green.
+2. w3b baf273f5 (dns s2 badge circles) — ACCEPTED. Law 4c is red on 3 circles and green on 0; dns-scene passes. In the AR 390 zoom the rows show bare cyan 1/2/3 and no badge glyphs, matching the caption; the 1 → 2 → 3 panel still reads the order.
+3. w8 aa9ed47f (§8.2 unticked) — ACCEPTED.
+4. w8 2f08b64a, a2e0592b, d5ac8466 (rb-kit allowlist 8→7→6→5) — ACCEPTED. Each drawing moves verbatim into rb-kit/loop-rovers.tsx and the ratchet only shrinks; rb-kit-only passes with allowlist 5. Continue 5→0 with the owners.
+5. Team: w7's chat broke, so it is replaced by w7b (acct3). w7b owns the open item: at 390 the «بيتا» pill and FAB cover the narration title (also visible in w3b's dns AR 390 frame over «سلسلة الاستعلام»). w4 owns extending scene-overlap to desktop compositions. w5: next §1 robotics concept.
+6. Token grep (ghp_|github_pat_|gho_) on added lines of all six commits: 0. No gate weakened.
+
 ## 02:20 Berlin Nov 1 — review: w1 34647844, w8 72d26af6 + ae60d045, w4 783fd1b5 + d288ad1b
 
 - w1 34647844 ACCEPTED. The 390 AR rest frame highlights indexes 1 and 2 (قهوة, هيل) under [1:3], the gate sits after index 2, and the card now says «تأخذ الفهرسين 1 و 2 وتتوقف قبل 3». The 4 re-shot before frames are real (cell 0 highlighted, the old defect). Closes ORDERS 23:50.

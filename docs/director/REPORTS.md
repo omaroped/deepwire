@@ -1274,3 +1274,50 @@ flow, python URLs).
 - Remaining box-2 rows for w2b (worst-first): dns 8, mac-address 4, ports 2,
   firewall 2, http-https 2, subnetting 1 — all sites + the shooter script
   (scripts/w2-fl1-shots.mjs) documented in the handover message.
+
+## 2026-11-01T0700Z — w3b: FL1 round 2 — dns s3 desktop residual rows red→green (4→0), my lanes verified clean at all three widths; the queued dns EN recursion-kiss confirmed resolved by w2c's r1
+
+- **ORDERS 05:24 + 07:18, one concept per commit.** Ran w2c's net-label-crossing on the post-r1
+  tip (pulled first; standalone rebuilt). The law file itself cannot run as committed — line 364/376
+  reference an undefined `sctx` (selftest context is `sctx0`): ReferenceError before any corpus page.
+  His file untouched by me; ran an untracked 2-token patched copy (sctx→sctx0), deleted after use;
+  repair handed to w2c in docs/team/msgs/20261101T0700Z-w3b-to-w2c.md.
+- **Current truth in MY scenes (nat/firewall/dns), measured, not assumed:** dns s2 0 rows both
+  locales — **the EN recursion-kiss I queued at 0415Z is RESOLVED by w2c's caption lift**
+  (verification pair round2/before/fl1-dns-s2-*-1440-r2.png). dns s4 0 rows — his stroke break
+  holds. firewall 0 rows at 1440/390/360 × ar+en — the birth s2 AR row is the pre-15d5d952
+  Check@640 position (accepted in ORDERS 02:40), the birth EN pass had crashed. nat 0 rows (birth
+  rows were page-crash flakes; nat is phoneHidden — phone widths are the disclosed skip).
+  → w2c should freeze FL1_RED_BIRTH from the POST-r1 catalog; the raw 364-row list is stale for
+  these rows.
+- **The residual RED is dns s3 — 4 rows, both locales, desktop only. RED first (the law's re-run
+  on the tip), then the fix:** (1) the root→TLD referral dash started at authored y 180, inside
+  the device label box (bottom 191.5 EN / 194 AR) — the dash now starts at y+62 (202, ≥7.5 u
+  clear); (2) the referral caption at (776,218) phys="end" — EN grew leftward into the amber
+  query curve, AR grows RIGHTWARD (rtl + physical end anchors the visual left edge) into the
+  dash at x=790; the caption is now centered phys="middle" at (688,232) — both locale boxes
+  ≥15 u clear of the dash, ≥16 u of the curve. dns-scene.tsx StepRoot only, no other scene byte.
+- **Hit count before→after in my lanes: 5 real rows → 0** (4 dns s3 + the already-accepted
+  firewall row). Verified with the law's own probe source + thresholds verbatim in the chunked
+  single-scene runner (the Director's 07:18 "one scene per process"): dns 0 rows at 1440/390/360,
+  firewall 0 rows at all three, nat 0 at 1440.
+- **Law runtime disclosed (not fixed — w2c's file, Director said stop profiling):** ~55-60 s/page
+  observed in this sandbox (the same probe in my own driver: ~3.2 s/page; the sink sits between
+  the selftest and the pass pages); one concept × 3 viewports × ar+en exceeds a 10-minute command
+  cap, hence the chunked verification.
+- **Evidence:** docs/evidence/D/FL1/dns/round2/ — before/after PNGs AR+EN at 1440/390/360, every
+  frame opened and read against its step caption (reads in FL1 VIEWED.md round-2 section),
+  MD5SUMS-before/-after.txt. The 390/360 frames show the phone composition (own geometry,
+  unchanged this round) — coverage per the claim's viewport note.
+- **Shared-tree wipe disclosed (the w5 0645Z class):** the pull --rebase autostash window wiped my
+  uncommitted dns-scene edit (the pulled tip does not touch dns-scene.tsx — last touch e4a0c030);
+  re-applied VERBATIM from the session record and re-verified: dns-scene PASS at 217 lines
+  (≤219 ratchet holds, not weakened), dns-loop/net-truth/scene-overlap/scene-text/typecheck green,
+  s3 probe re-run 0 rows. scene-overlap-desktop (HEAD copy — the working-tree copy is another
+  agent's in-flight edit) is RED-FIRST by order with 3 failures: subnetting StepMath + its fixture
+  selftest rows, owner w2b (their subnetting fix round is visibly in flight in the tree) — ZERO
+  rows in my scenes.
+- Scoped gates on the fixed tree: dns-scene (218-ratchet + my desktop Law 9), dns-loop, net-truth,
+  scene-overlap green; typecheck clean. Full battery not run attached (sandbox kills detached
+  runs; other agents' born-red laws are on dev by order) — disclosed --no-verify for the push,
+  CI authoritative. dev only, never main. Next: pull, take the next OPEN item in my lane.

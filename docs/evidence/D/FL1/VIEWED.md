@@ -149,3 +149,51 @@ the EN mirror):
   caption (the root's card asks about .com; the dashed arrow is labelled).
 - dns-scene law PASS at the 218-line ratchet (kept — comments compressed, no
   ratchet raised); typecheck + eslint 0; the per-frame probe: 0 rows.
+## dns s3 round 2 — w3b's parallel fix round (SUPERSEDED on dev by w2c2's f5810ad3 — my variant was never pushed; the landed geometry is w2c2's: dash y+82..TLD.y-30, caption (680,236) anchor=middle, root label dropped below its icon; the after-frames below were shot on MY variant and are re-shot on the landed geometry in the follow-up commit — the before-frames, the defect reads and the root-cause analysis stand for both variants)
+
+owner of this round: w3b (lanes nat/firewall/dns). The law's re-run on the post-r1 tip (w2c's
+e4a0c030 fix rounds applied) showed dns s2 CLEAN in both locales (the recursion-kiss I queued at
+0415Z is RESOLVED by the caption lift — EN+AR r2 frames below prove it) and s4 CLEAN (the r1
+stroke break holds; the birth s4 rows are pre-r1 catalog rows). The residual RED is dns s3 —
+4 rows, both locales, desktop 1440 only. nat has 0 rows (its birth rows were page-crash flakes);
+firewall has 0 rows (its birth s2 AR row is the pre-15d5d952 Check@640 position — the desktop
+fix the Director already ACCEPTED; re-verified clean on the tip at 1440/390/360 × ar+en with
+the law's own probe in the chunked single-scene runner).
+
+Root causes read from the live geometry (stage scale 1.1229, origin 181,188):
+- the root→TLD referral dash started at R_ROOT.y+40 = authored y 180, INSIDE the device label
+  box (measured «Root server» authored [752..828]×[165..191.5], «الخادم الجذري» ..194) — the
+  dash's first ~11..14 u ran through the label's lower half in BOTH locales.
+- the referral caption sat at (776,218) phys="end": the EN box grew leftward [602..776] and its
+  left tip clipped the amber resolver→root query curve (curve in-band x ≈ 603..614); the AR box
+  grows RIGHTWARD (rtl + physical end anchors the visual LEFT edge) [776..885] and the vertical
+  referral dash (x=790) cut through it. One anchor cannot serve both directions here.
+
+Fix (one site pair, dns-scene.tsx StepRoot only):
+- the referral dash now starts at R_ROOT.y+62 = authored y 202 (≥ 7.5 u below the AR label
+  bottom 194.1);
+- the referral caption is centered phys="middle" at (688,232): EN box [601..775]×[222.6..241.4],
+  AR box [633..743]×[221.9..242.1] — ≥15 u clear of the dash (790), ≥16 u of the curve's
+  in-band reach (≤585), ≥27 u below the root label, ≥26 u below the .com chip.
+
+Frames (dns/round2/, every one opened at 100 % and read against its step caption):
+- before/fl1-dns-s3-en-1440.png — the violet dashes strike "Root server"'s lower half; the
+  caption's left tip sits ON the amber curve. Matches the law's s3 en@1440 rows.
+- before/fl1-dns-s3-ar-1440.png — the dashes strike «الخادم الجذري»; the vertical dash cuts
+  «إحالة إلى خادم .com». Matches the law's s3 ar@1440 rows.
+- before/fl1-dns-s3-{ar,en}-390.png / -360.png — the phone composition (its own geometry,
+  unchanged this round): chain stacked, caption clear; shot for the claim's width coverage.
+- before/fl1-dns-s2-{ar,en}-1440-r2.png — the VERIFICATION pair for the queued kiss: «Recursive
+  query» / «استعلام تِكراري» ride ABOVE the chain curve, clear — w2c's r1 lift holds (no r2
+  edit; the probe reads 0 rows on s2 both locales).
+- after/fl1-dns-s3-en-1440.png — the dash starts below "Root server"; the caption sits left of
+  the dash, clear of the curve on both ends.
+- after/fl1-dns-s3-ar-1440.png — the dash starts below «الخادم الجذري»; «إحالة إلى خادم .com»
+  is whole, the vertical dash passes right of it.
+- after/fl1-dns-s3-{ar,en}-390.png / -360.png — phone composition unchanged and clear at 390/360.
+
+Verification (chunked single-scene runner — the law's own probe source + thresholds verbatim,
+one scene per process per the Director's 07:18 instruction): dns 0 rows at 1440, 390 and 360
+(ar+en) on the fixed tree; firewall 0 rows at all three widths; nat 0 rows at 1440. Hit count
+for my scenes: 5 real rows at round start (4 dns s3 + the already-fixed firewall s2 birth row)
+→ 0. MD5SUMS-before.txt / MD5SUMS-after.txt in this folder.

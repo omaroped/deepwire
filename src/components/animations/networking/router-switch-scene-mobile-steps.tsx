@@ -198,15 +198,25 @@ export function MStepFlood({ labels: L }: { labels: RouterSwitchLabels }) {
             />
           </motion.g>
         ))}
-        {/* the fence at the router */}
-        <line x1={560} y1={130} x2={560} y2={470} stroke={AMBER} strokeWidth={3} strokeDasharray="10 7" />
+        {/* the fence at the router — TWO segments (Law 11, ORDERS 00:40:
+            the stroke must break, not run behind the pill — the dns-s4
+            class): the fence pill (680,395, band 368..422) sits IN the
+            fence's line, so the dashes part around it — 130..364 above
+            (ink ≤ 366.5 vs pill top 368) and 426..470 below (ink ≥
+            423.5 vs pill bottom 422), the full 130..470 extent kept.
+            The band 368..422 also stays inside the 360 visible band
+            (the d18 one-screen narration overlay covers stage-y ≥ ~450
+            at 360 — measured), so the tag is visible at BOTH widths. */}
+        <line x1={560} y1={130} x2={560} y2={364} stroke={AMBER} strokeWidth={3} strokeDasharray="10 7" />
         <Device x={680} y={300} kind="router" color={AMBER} scale={1.2} />
+        {/* the fence's lower segment — the dashes resume under the pill */}
+        <line x1={560} y1={426} x2={560} y2={470} stroke={AMBER} strokeWidth={3} strokeDasharray="10 7" />
         {/* explicit w from the calibration tables (EN «broadcast-domain
             fence» measures 417.2 u on the gate's metric + 22 = 439.2 ⇒
             w=444 — the authored w=280 left the EN label 159.2 u past
             both ends, the gate's worst entry; AR needed only ~283).
-            Clears the router above (bottom 318.6 vs pill top 368) and
-            the laptop at 420,440 (right 449.9 vs pill left 458) */}
+            Keeps the position it was authored at (680,395) — the fence
+            parts around it (see the fence comment above). */}
         <Chip x={680} y={395} label={L.fenceLabel} color={AMBER} fontSize={38} h={54} w={444} />
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0, duration: 0.35 }}>
           <Cross x={560} y={165} size={38} color={DANGER} />

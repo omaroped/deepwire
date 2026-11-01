@@ -66,7 +66,14 @@ ok("every row keeps the → port form", (STEPS.match(/\{`→ \$\{r\.port\}`\}/g)
 /* ---------- Law 5: the flood and the fence ---------- */
 ok("the broadcast chip rides the switch", STEPS.includes("{L.broadcastMsg}"));
 ok("the flood leaves all five ports", (STEPS.match(/key={`f-\$\{i\}`}/g) || []).length === 1);
-ok("the fence starts at the router (vertical at x 560)", STEPS.includes('x1={560} y1={130} x2={560} y2={470}'));
+/* Law 5 pin moved WITH the Law 11 fix (disclosed): the fence parts around
+   the fence pill in two segments (the dns-s4 "stroke must break" class) —
+   130..364 + 426..470; the full 130..470 extent at x=560 is preserved and
+   now pinned on BOTH segments. The one-segment literal cannot return. */
+ok(
+  "the fence starts at the router (vertical at x 560, two segments 130..364 + 426..470 around the fence pill)",
+  STEPS.includes('x1={560} y1={130} x2={560} y2={364}') && STEPS.includes('x1={560} y1={426} x2={560} y2={470}'),
+);
 ok("the fence-stops cross rides the fence", STEPS.includes('Cross x={560} y={165} size={38}'));
 
 /* ---------- Law 6: the default gateway ---------- */

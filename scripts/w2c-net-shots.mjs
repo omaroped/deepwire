@@ -42,6 +42,21 @@ for (const lang of ["ar", "en"]) {
       });
       await page.goto(`${BASE}/${lang}/networking/${CONCEPT}?step=${step}`, { waitUntil: "networkidle", timeout: 90000 });
       await page.waitForTimeout(2800);
+      /* settle guard: every stage label at full opacity (entrances ≤ 1.35 s
+         after the step mounts; the deep-link mount can lag hydration) */
+      await page
+        .waitForFunction(
+          () => {
+            const svg = [...document.querySelectorAll("svg")]
+              .filter((s) => (s.viewBox?.baseVal?.width ?? 0) >= 400 && s.querySelector("text.svg-lbl"))
+              .sort((a, b) => b.querySelectorAll("text.svg-lbl").length - a.querySelectorAll("text.svg-lbl").length)[0];
+            if (!svg) return false;
+            const lbls = [...svg.querySelectorAll("text.svg-lbl")];
+            return lbls.length > 0 && lbls.every((t) => Number(getComputedStyle(t).opacity) >= 0.9);
+          },
+          { timeout: 9000 },
+        )
+        .catch(() => console.log(`warn: settle guard timeout ${lang} w${W} s${step} (shooting as-is)`));
       const accept = page.locator(".terms-accept");
       if (await accept.isVisible().catch(() => false)) { await accept.click().catch(() => {}); await page.waitForTimeout(250); }
       const pauseSel = lang === "ar" ? '[aria-label="إيقاف مؤقت"]' : '[aria-label="Pause"]';
@@ -77,15 +92,14 @@ for (const lang of ["ar", "en"]) {
             if (!svg) return null;
             return svg.getBoundingClientRect();
           });
-          if (box) {
-            const sx = box.width / 960;
-            clip = {
-              x: Math.max(0, box.x + c.x * sx),
-              y: Math.max(0, box.y + c.y * (box.height / 540)),
-              width: Math.min(c.w * sx, W * 2),
-              height: Math.min(c.h * (box.height / 540), H * 2),
-            };
-          }
+          if (!box) throw new Error(`w2c-net-shots: stage svg not found for ${lang} w${W} s${step} — shot would be bogus; refusing`);
+          const sx = box.width / 960;
+          clip = {
+            x: Math.max(0, box.x + c.x * sx),
+            y: Math.max(0, box.y + c.y * (box.height / 540)),
+            width: Math.min(c.w * sx, W * 2),
+            height: Math.min(c.h * (box.height / 540), H * 2),
+          };
         }
         const crop = `${OUT}/${PREFIX}-${CONCEPT}-${lang}-s${step}-zoom-${c.name}${TAG}-${W}.png`;
         await page.screenshot({ path: crop, clip });

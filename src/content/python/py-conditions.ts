@@ -64,7 +64,7 @@ export const pyConditions: BilingualConcept = {
         id: "fork",
         title: "مفترق السؤال",
         narration:
-          "الفكرة: الشرط سؤال يُقيَّم إلى قيمة ⁦bool⁩ واحدة، صادقة أو كاذبة، والبرنامج يختار طريقه بناءً عليها. على المسرح مصباح السؤال ⁦score >= 90⁩ يومض أخضر ثم أحمر، ثم يتفرع المسار إلى ذراعين ⁦True⁩ و⁦False⁩ ويستقر على ⁦True⁩، مع عبارة «الجواب ⁦bool⁩ — لا ثالث له». مثال بالأرقام: إذا كانت ⁦score⁩ تساوي 95 فإن ⁦95 >= 90⁩ يعطي ⁦True⁩، وإذا كانت 85 فإن ⁦85 >= 90⁩ يعطي ⁦False⁩. في الواقع: كل شرط في بايثون، مهما طال، ينتهي إلى جواب واحد من اثنين يحدد الكتلة التي تُنفَّذ.",
+          "الفكرة: الشرط سؤال يُقيَّم إلى قيمة ⁦bool⁩ واحدة، صادقة أو كاذبة، والبرنامج يختار طريقه بناءً عليها. على المسرح مصباح السؤال ⁦score >= 90⁩ يومض أخضر ثم أحمر، ثم يتفرع المسار إلى ذراعين ⁦True⁩ و⁦False⁩ ويستقر على ⁦True⁩، مع عبارة «الجواب ⁦bool⁩ — لا ثالث له». مثال بالأرقام: إذا كانت ⁦score⁩ تساوي 95 فإن ⁦95 >= 90⁩ يعطي ⁦True⁩، وإذا كانت 85 فإن ⁦85 >= 90⁩ يعطي ⁦False⁩. خطأ شائع: يظن مبتدئٌ أن الشرط قد يعيد شيئًا ثالثًا غير الصدق والكذب، والصحيح أنه يُقيَّم إلى قيمة واحدة من اثنتين هي ⁦True⁩ أو ⁦False⁩، ولا ثالث لهما. في الواقع: كل شرط في بايثون، مهما طال، ينتهي إلى جواب واحد من اثنين يحدد الكتلة التي تُنفَّذ.",
         duration: 10,
       },
       {
@@ -85,7 +85,7 @@ export const pyConditions: BilingualConcept = {
         id: "nesting",
         title: "شرط داخل شرط",
         narration:
-          "الفكرة: يمكن وضع شرط داخل شرط، والإزاحة الأعمق تفتح كتلة أعمق لا يُدخل إليها إلا إذا صدق الشرط الخارجي أولًا. على المسرح ⁦if logged_in:⁩ وتحته بإزاحة أعمق ⁦if score >= 90:⁩ ثم ⁦badge = \"نجم\"⁩، وفي فرع ⁦else:⁩ السطر ⁦badge = \"لا شيء\"⁩، فتهبط النقطة مستوى مستوى وتستقر ⁦\"نجم\"⁩ في خانة ⁦badge⁩ ثم تصعد مع عبارة «عاد صعودًا: الكتلة أُغلقت». مثال بالأرقام: مستويان من الإزاحة، فإذا كانت ⁦logged_in⁩ تساوي ⁦True⁩ و⁦score⁩ تساوي 95 صدق الشرطان معًا وصارت ⁦badge⁩ تساوي ⁦\"نجم\"⁩. في الواقع: التطبيقات تتحقق أولًا من تسجيل الدخول ثم من الصلاحية، وهذا شرط داخل شرط بالضبط.",
+          "الفكرة: يمكن وضع شرط داخل شرط، والإزاحة الأعمق تفتح كتلة أعمق لا يُدخل إليها إلا إذا صدق الشرط الخارجي أولًا. على المسرح ⁦if logged_in:⁩ وتحته بإزاحة أعمق ⁦if score >= 90:⁩ ثم ⁦badge = \"نجم\"⁩، وفي فرع ⁦else:⁩ السطر ⁦badge = \"لا شيء\"⁩، فتهبط النقطة مستوى مستوى وتستقر ⁦\"نجم\"⁩ في خانة ⁦badge⁩ ثم تصعد مع عبارة «عاد صعودًا: الكتلة أُغلقت». مثال بالأرقام: مستويان من الإزاحة، فإذا كانت ⁦logged_in⁩ تساوي ⁦True⁩ و⁦score⁩ تساوي 95 صدق الشرطان معًا وصارت ⁦badge⁩ تساوي ⁦\"نجم\"⁩. خطأ شائع: يظن مبتدئٌ أن الشرطين يُقيَّمان دفعة واحدة معًا، والصحيح أن الشرط الداخلي لا يُسأل إلا بعد صدق الشرط الخارجي أولًا. في الواقع: التطبيقات تتحقق أولًا من تسجيل الدخول ثم من الصلاحية، وهذا شرط داخل شرط بالضبط.",
         duration: 12,
       },
       {
@@ -101,7 +101,7 @@ export const pyConditions: BilingualConcept = {
         id: "fork",
         title: "The question fork",
         narration:
-          "The idea: A condition is a question that evaluates to a single bool, true or false, and the program picks its path from it. On stage the question lamp score >= 90 flashes green and then red, then the path forks into the arms True and False and settles on True, with the words \"the answer is bool — no third\". Worked example: if score is 95 then 95 >= 90 gives True, and if it is 85 then 85 >= 90 gives False. In real life: every condition in Python, however long, ends in one answer out of two that decides which block runs.",
+          "The idea: A condition is a question that evaluates to a single bool, true or false, and the program picks its path from it. On stage the question lamp score >= 90 flashes green and then red, then the path forks into the arms True and False and settles on True, with the words \"the answer is bool — no third\". Worked example: if score is 95 then 95 >= 90 gives True, and if it is 85 then 85 >= 90 gives False. Common mistake: Beginners think a condition may yield something other than true or false — in truth it evaluates to exactly one of two values, True or False, with no third. In real life: every condition in Python, however long, ends in one answer out of two that decides which block runs.",
         duration: 10,
       },
       {
@@ -122,7 +122,7 @@ export const pyConditions: BilingualConcept = {
         id: "nesting",
         title: "A condition within a condition",
         narration:
-          "The idea: A condition can sit inside a condition, and deeper indentation opens a deeper block that is entered only if the outer condition holds first. On stage if logged_in: has, one level deeper, if score >= 90: and then badge = \"نجم\", with badge = \"لا شيء\" in the else: branch; the dot descends level by level, \"نجم\" lands in the badge box, and the dot climbs back up with the words \"climbs back up: the block closed\". Worked example: 2 levels of indentation, so if logged_in is True and score is 95 both conditions hold and badge becomes \"نجم\". In real life: apps check the login first and the permission second, which is exactly a condition inside a condition.",
+          "The idea: A condition can sit inside a condition, and deeper indentation opens a deeper block that is entered only if the outer condition holds first. On stage if logged_in: has, one level deeper, if score >= 90: and then badge = \"نجم\", with badge = \"لا شيء\" in the else: branch; the dot descends level by level, \"نجم\" lands in the badge box, and the dot climbs back up with the words \"climbs back up: the block closed\". Worked example: 2 levels of indentation, so if logged_in is True and score is 95 both conditions hold and badge becomes \"نجم\". Common mistake: Beginners think both conditions are evaluated together at once — in truth the inner one is asked only after the outer one holds first. In real life: apps check the login first and the permission second, which is exactly a condition inside a condition.",
         duration: 12,
       },
       {

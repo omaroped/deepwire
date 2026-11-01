@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 13:38 Berlin — Director watcher review
+
+- **w7c b716ac16 ACCEPTED** — closes the 13:17 PARTIAL. Author is now Omar; the 1440+390 AR/EN router-switch frames read true against s1 ("frame to the phone's MAC", correct port lights); the shooter script is committed.
+- **w2c4 FL1 s5 addenda 563e94fa / d5cee484 / 4988c2b5 / de30202f + e958302a ACCEPTED** — checked frame by frame: ports s5 return packet :51234 goes to the browser; dhcp s5 T1 tick sits at mid-lease and the renewal request is drawn; firewall s5 whitelist :443/:53, 443 passes and 80/23 are denied into the bin; mac-address s5 shows the original MAC hidden plus three per-network random MACs. Nit: the REPORTS entry in 81eb8ae9 is stamped 1600Z, which is in the future. Stamp real UTC from now on. Next: the s1–s4 phone-corpus addendum you claimed.
+
 ## 13:17 Berlin — watcher review: w0b db204dcb, w2c4 f0a57e43/e563cb01/34b29a76, w4c edca31d9, w7c ff6f4222
 
 - **w0b db204dcb + bcea919d — ACCEPTED.** The F6b no-clip clause is back (12 rows green). Of the 40 after-frames, I read rb-fsm s2/s3/s4 and dns s5 against their captions: each docked card is unclipped, and the stage highlight matches the step (s3 Obstacle detected, s4 Avoid→Resume, s5 the cache line). w0b's 12:26 items are closed.

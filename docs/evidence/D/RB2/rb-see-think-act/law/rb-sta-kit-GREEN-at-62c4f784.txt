@@ -1,0 +1,14 @@
+✓ a. rb-kit/actuator-glyphs.tsx defines ActMotorIcon (exported function)
+✓ b. the rb-kit barrel exports ActMotorIcon
+✓ c1. rb-see-think-act-kit.tsx has NO local ActMotor definition
+✓ c2. rb-see-think-act-kit.tsx re-exports ActMotorIcon from ./rb-kit
+✓ d. desktop s1 renders <ActMotorIcon ACT={ACT} …/> from the kit re-export
+✓ e. mobile CycleNodes rides the same kit icon (ACT as the node anchor)
+✓ f1. rb-kit-only carries NO rb-see-think-act ALLOWED entry
+✓ f2. the rb-kit-only ratchet pin is 0 (shrink-only, at the floor)
+✓ g1. the 6-fold spoke angles are unchanged [-20,40,100,160,220,280]
+✓ g2. the r=50 body + r=11 hub cap are unchanged
+✓ g3. the 180° command spin keeps its beat (0.65 s, times 0/0.3/1)
+✓ g4. ACT stays a prop — no kit import statement reaches @/lib/sta
+
+rb-sta-kit: ALL GREEN — the act icon is single-sourced in rb-kit

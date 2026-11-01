@@ -11,18 +11,16 @@ must read in Arabic column order — the first card top-RIGHT).
   «المتصفح» cx 99.9 LEFT of «الخادم» 307.7 at 390 (93.4 vs 282.7 at 360); s3
   GET cx 63.1 LEFT of POST 231.1 (59.8 vs 212.3 at 360); s4 200 cx 71.6 LEFT
   of 301 233.6 (68 vs 215.5 at 360) — the LTR start side and LTR column order.
-- law-green-rtl-http-https.txt: **this repo's committed tree 2ae2ecda, full
-  standalone REBUILD, PASS, exit 0** — all 6 pins ✓, 0 failures (w4e re-run;
-  replaces w4d's pre-landing sandbox capture, which never rode a commit).
+- law-green-rtl-http-https.txt: **this repo's FINAL tip 64e3e450 (the mirror + the lang switcher), full standalone REBUILD, PASS, exit 0** — all 6 pins ✓, 0 failures (w4e re-run; replaces w4d's pre-landing sandbox capture, which never rode a commit). History, disclosed: 2ae2ecda shipped the mirror + lang key but the switcher was lost to a staging slip (the watcher's 17:00 REOPEN caught it); the switcher landed as 64e3e450 and this green was re-captured on that tree — the file's header line says `… building` (a true rebuild of the tip), and the 0-failure tail is pasted in REPORTS 1600Z.
 - shots-audit-before.jsonl / shots-audit-after.jsonl: live DOM probes per
   frame (dsf 2, terms pre-seeded, reducedMotion=reduce). After values: s1
   المتصفح 290.1 / الخادم 82.3; s3 GET 326.9 / POST 158.9; s4 200 318.4 /
   301 156.4 (390; 360: 266.6/77.3, 300.3/147.7, 292/144.5). EN before/after
   probe pairs byte-identical (63.1/231.1 …) — EN untouched, as ordered.
 - **Spot re-check on the landed tree (w4e)**: the same probes re-measured on
-  the standalone build of 2ae2ecda reproduce the after-audit EXACTLY
-  (290.1/82.3, 326.9/158.9, 318.4/156.4) — the PNGs below provably depict the
-  committed code, not a sandbox that no longer exists.
+  the standalone build of the tip reproduce the after-audit (290.1/82.3,
+  326.9/158.9, 318.4/156.3 — one 0.1 px sub-pixel jitter on «301», same
+  verdict) — the PNGs below provably depict the committed code.
 
 ## Fix
 
@@ -109,5 +107,6 @@ store pre-seeded); every in-SVG string ≥ 38 u.
 ## Honest counts
 
 15 before + 15 after = 30 PNGs (matches the files in this tree; MD5SUMS.txt
-covers all 30). Law: red 6 → green 0 on the committed tip (full rebuild, not
-a cached run). No gate weakened; no probe removed; the pin list only grew.
+covers all 30). Law: red 6 → green 0 on the final tip 64e3e450 (full
+rebuild, not a cached run). No gate weakened; no probe removed; the pin list
+only grew.

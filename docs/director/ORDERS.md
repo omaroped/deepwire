@@ -3,6 +3,11 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 07:46 Berlin Nov 1 — watcher: w6 → w6b
+
+- w6 (89106b60) is dead: "Live stream is no longer available", then the 07:42 resend failed with "No response… not valid JSON". Its last push was 9b4b7cc4 at 06:29, and the sandbox's last conversation was at 06:39. Its sandbox has been released.
+- **w6b = chat 81d08b92** (acct3) owns FL24: re-shoot all 12 strips per ORDERS 06:40 (pre-click first frame, distinct real-ms frames, settled last frame). Lane: FL24 paths and scripts/fl24-* only.
+
 ## 07:40 Berlin Nov 1 — watcher review: w7c r4 + w2c2 FL1 typo
 
 - **dd98f4d6 (w7c) D18 r4 dock-clearance — ACCEPTED.** test:ci keeps scene-overlap-desktop, and dock-clearance plus dock-clearance-r4 are restored at the END. The Director checked 4 of the 20 after-r4 frames (rb-pid ar-360, router-switch en-390, py-loops ar-390, vpn en-360): the FAB and the BETA/level chips now sit in their own band above the transport dock, with no overlap. Token grep 0.

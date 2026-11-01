@@ -214,16 +214,20 @@ export function MStepCache({ labels: L }: { labels: DNSLabels }) {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={EASE}>
       <MStage ariaLabel={L.title}>
         <StageBg />
-        {/* the cache card the resolver keeps */}
+        {/* the cache card the resolver keeps — FL1 s5 addendum: the card
+            grows 100 → 124 and the two labels space out (baselines
+            62/104 → 54/116): the size-38 boxes overlapped ~3 px page and
+            the card→server stub (M 640 145 L 640 124, sw 2.2) grazed the
+            record pill's bottom edge — the stub drops (the grown card
+            closes the gap it bridged). Text and colors unchanged. */}
         <motion.g initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.25, ...EASE }}
-          style={{ transformOrigin: "570px 74px" }}>
-          <rect x={260} y={24} width={620} height={100} rx={14} fill="var(--card)" stroke={AMBER} strokeWidth={2.4} />
-          <Lbl x={570} y={62} size={38} fill="var(--ink-2)">
+          style={{ transformOrigin: "570px 86px" }}>
+          <rect x={260} y={24} width={620} height={124} rx={14} fill="var(--card)" stroke={AMBER} strokeWidth={2.4} />
+          <Lbl x={570} y={54} size={38} fill="var(--ink-2)">
             {L.cache}
           </Lbl>
-          <MixedLbl x={570} y={104} size={38} weight={600} fill={AMBER} text="example.com · 93.184.216.34" />
+          <MixedLbl x={570} y={116} size={38} weight={600} fill={AMBER} text="example.com · 93.184.216.34" />
         </motion.g>
-        <path d="M 640 145 L 640 124" stroke={AMBER} strokeWidth={2.2} strokeDasharray="3 6" />
         {/* browser ↔ resolver, again — but this time it answers instantly */}
         <Device x={200} y={200} kind="laptop" color={NET} scale={1.8} keyGlyph />
         <Wire d="M 310 200 C 400 200 480 200 560 200" color="var(--ink-3)" width={2.6} flow flowSpeed={4} glowClass="dw-glow-networking" />

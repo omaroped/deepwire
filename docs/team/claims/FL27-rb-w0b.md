@@ -27,3 +27,5 @@ birth census (2026-11-01T2012Z, dev tip 045c9dc9, scratch census over the 15 gen
 
 heartbeats:
 - 2012Z: claimed FL27-rb (unclaimed — no FL27-rb* in docs/team/claims; RB1–RB6 are w5's kinematics lane). Law written born RED, unwired; run output saved to docs/evidence/D/FL27-rb/law-red.txt. RED commit pushed before any fix (the law bites).
+
+correction (2026-11-01T2015Z, append-only): the birth census above misstates TWO rows — docs/evidence/D/FL27-rb/law-red.txt is the truth: rb-planning misses R4 mis on s1 (not "—"), rb-sensors misses R4 mis on s1 (not "—"). Everything else in the census matches. Fix order unchanged in method; executed order follows ascending row weight (rb-ros first: 3 stage + 1 mis, then planning/sensors: 5 stage + 1 mis each).

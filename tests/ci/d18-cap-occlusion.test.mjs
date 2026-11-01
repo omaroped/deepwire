@@ -13,8 +13,12 @@
  *     card bbox ∩ (nodes ∪ connectors ∪ labels) = ∅
  *
  *   card   = the scene's own caption card, the shared MPanel teaching
- *            panel (marker class dw-scene-cap) rendered inside the
- *            stage frame by every mobile composition that carries one.
+ *            panel (marker class dw-scene-cap). The law finds it in
+ *            EITHER home: inside the stage frame (the born-red
+ *            geometry, f5e4034e's catalog) or docked below the stage
+ *            in the narration card (the ORDERS 08:58 fix, §7b r2) —
+ *            so a regression that pulls the card back over the scene
+ *            is measured again.
  *   nodes ∪ connectors ∪ labels = every rendered shape/text in the
  *            scene svg(s) inside the stage frame — circle, ellipse,
  *            line, path, polyline, polygon, rect, text, use — except:
@@ -89,7 +93,9 @@ const steps = STEPS.filter((s) => !process.env.CAP_STEPS || process.env.CAP_STEP
 const MEASURE = () => {
   const frame = document.querySelector(".dw-stage-frame");
   if (!frame) return { noFrame: true };
-  const cap = document.querySelector(".dw-stage-frame .dw-scene-cap");
+  const dlgEl = document.querySelector(".concept-overlay-dialog");
+  const cap = document.querySelector(".dw-stage-frame .dw-scene-cap")
+    || (dlgEl ? dlgEl.querySelector(".dw-narr-card .dw-scene-cap") : null);
   if (!cap) return { noCard: true };
   const rr = (el) => {
     const r = el.getBoundingClientRect();
@@ -99,6 +105,7 @@ const MEASURE = () => {
   /* 1 px grace on the card's painted box — touching edges are not a cover */
   const box = { t: card.t + 1, b: card.b - 1, l: card.l + 1, r: card.r - 1 };
   const out = {
+    where: frame.contains(cap) ? "in-frame" : "docked",
     card: { t: +card.t.toFixed(1), b: +card.b.toFixed(1), l: +card.l.toFixed(1), r: +card.r.toFixed(1) },
     svgCount: 0,
     shapes: 0,
@@ -195,6 +202,7 @@ for (const vp of vws) {
             const row = {
               key,
               verdict: ok ? "ok" : "COVERED",
+              where: a.where || b.where,
               card: (a.card || b.card),
               svgCount: (a.svgCount ?? b.svgCount),
               shapes: Math.max(a.shapes || 0, b.shapes || 0),

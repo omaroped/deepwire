@@ -1328,80 +1328,39 @@ html[data-focus] svg.dw-stage-svg {
 }
 
 /* ============================================================
-   §7b w0b (D18-fit F6 — ORDERS 03:00 item 1 → 06:08): the IN-SCENE
-   caption card fits the stage. Measured RED on every router-switch
-   step (docs/evidence/D/D18-fit/law-red-cap-red-rs.txt): the MPanel
-   caption card's bottom overhangs the bounded stage frame by
-   21–90 px at 390 and 122–177 px at 360 (frame scrollHeight 342–411
-   vs client 204–308 pre-r4) — the card was cut at the stage bottom
-   edge, unreadable without scrolling the whole stage.
+   §7b r2 w0b (D18 cap-occlusion — ORDERS 08:58 + Director IM
+   09:45): the r1 sticky band INSIDE the stage passed the old F6
+   containment check while COVERING the scene it pinned over —
+   the Director's systemic finding: dns s3 (card 329.6..423 over
+   13 shapes at 390 EN), tcp-udp s2 (the three handshake arrows),
+   router-switch at 360, the rb-fsm chips (w5: card 323..427 vs
+   chip 345..363). The born-red catalog (880 rows / 313 red,
+   docs/evidence/D/D18-cap-occlusion/) put the defect on every
+   in-scene card the corpus carries.
 
-   Why the shape: the frame cannot grow (the narration share and the
-   F3 floor sit above it, the fixed dock below it) and the svg keeps
-   its authored width-scale (the ≥ 12 px scene-text floor — never
-   shrunk). REDESIGNED for the phone, not shrunk: the caption card
-   docks as a bounded sticky band pinned to the frame's bottom (its
-   own internal scroller — the same bounded-internal-scroller
-   pattern as the narration card), the scene section scrolls the
-   drawing under it, and the redundant in-scene header (64–71 px:
-   the overlay header already carries the concept title, the
-   narration card the step title — triple chrome) hides below md
-   (router-switch-scene-mobile.tsx, announced to w2c).
+   THE FIX IS LAYOUT, never text: the card LEAVES the stage.
+   MPanel (rb-mobile-stage.tsx — announced to w5/w2c/w3b/w7c)
+   portals the card to the END of the overlay's narration card,
+   which sits BELOW the stage column on the phone: nothing of the
+   scene can ever sit under the card, and the stage frame keeps
+   its full r4 height (a slot INSIDE the stage card would have
+   pushed the 360 frame to ~90 px — under d18-fit F1's 120 px
+   floor — and re-splitting w7c's r4 reserve would have broken F3
+   or their wired law). No scene svg byte, no authored viewBox
+   unit, no font size, no row or narration share changed. The r1
+   sticky-band rules are retired — the geometry they served no
+   longer exists; the card's inline fallback (surfaces without a
+   narration card, e.g. loop mode) stacks exactly as before the
+   band ever did. The full-catalog law: tests/ci/d18-cap-occlusion
+   .test.mjs (wired at the END of test:ci once green).
 
-   POST-r4 NUMBERS (measured on the tree with w7c's D18 r4 block
-   above — the row reserves the launcher band, 19.125rem): frame
-   240 at 390 / 136 at 360. The band is content-sized (60.2/60.3 px
-   on the flood step) and sits INSIDE the frame at rest at BOTH
-   widths (F6 green). At 390 the svg's visible band is 173.8 of
-   190.1 px — the fence pill clears the band top by 25.2 px, the
-   portLit label scrolls. At 360 the svg's visible band is 70 of
-   173.3 px — the fence pill (svg-px ≤ 135.4) rests UNDER the band
-   (65.4 px) and is reachable by one swipe inside the stage; NO
-   band height fixes that (the pill needs 135.4 of the 136 px
-   frame), re-splitting w7c's reserve breaks F3 or their wired r4 —
-   DISCLOSED debt, published to w2c (their authored-geometry laws
-   are untouched) and w7c (msgs 0740Z). w2c's Laws 5/8b/11/12 pin
-   authored viewBox units — untouched. w7's camera chain is styled
-   structurally from CSS only (height:100% down the persp/orbit/cam
-   wrappers — the accepted div:has(> .dw-stage-frame) precedent),
-   camera-stage.tsx bytes untouched. Scoped exactly like the r4 and
-   d18-fit blocks above: phone portrait + guided + frames that
-   actually carry a scene caption card (the passive dw-scene-cap
-   marker) — landscape (min-height 501 excludes it), loop mode,
-   phoneHidden concepts, desktop and every non-MPanel scene
-   disengage.
+   Scope unchanged: phone portrait + guided + player only; the
+   landscape reserve (min-height 501) above disengages unchanged;
+   d18-fit F1–F5 geometry untouched (the narration keeps its full
+   12.5rem share and the docked card scrolls INSIDE it, below the
+   aria-live paragraph — the F3 floor measures the paragraph, not
+   the panel).
    ============================================================ */
-body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-frame:has(.dw-scene-cap) .dw-stage-persp,
-body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-frame:has(.dw-scene-cap) .dw-stage-orbit,
-body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-frame:has(.dw-scene-cap) .dw-stage-cam {
-  height: 100%;
-}
-body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-frame:has(.dw-scene-cap) section {
-  height: 100%;
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
-}
-body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-frame:has(.dw-scene-cap) .dw-scene-cap {
-  position: sticky;
-  bottom: 0;
-  z-index: 5;
-  max-height: 6.25rem;
-  padding: 0 0.5rem 0.25rem;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-frame:has(.dw-scene-cap) .dw-scene-cap > div {
-  padding: 0.5rem 0.75rem;
-}
-body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-frame:has(.dw-scene-cap) .dw-scene-cap p {
-  margin-bottom: 0.5rem;
-}
-body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-frame:has(.dw-scene-cap) .dw-scene-cap p:last-child {
-  margin-bottom: 0;
-}
-@media (max-width: 374.98px) {
-  body:has(.dw-land-player) .concept-overlay-dialog .dw-stage-frame:has(.dw-scene-cap) .dw-scene-cap {
-    max-height: 4rem;
-  }
+body:has(.dw-land-player) .concept-overlay-dialog .dw-narr-card .dw-scene-cap {
+  margin-top: 0.75rem;
 }

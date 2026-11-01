@@ -1,0 +1,6407 @@
+{
+ "counted": 880,
+ "noCardRows": 560,
+ "redRows": 0,
+ "rows": [
+  {
+   "key": "ar-390-s1-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 991.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 18
+  },
+  {
+   "key": "ar-390-s2-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 845.3,
+    "b": 969.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 17
+  },
+  {
+   "key": "ar-390-s3-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 845.3,
+    "b": 963,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 29
+  },
+  {
+   "key": "ar-390-s4-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 998,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 13
+  },
+  {
+   "key": "ar-390-s5-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 902.3,
+    "b": 1188.7,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 12
+  },
+  {
+   "key": "ar-390-s1-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 1085.4,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 17
+  },
+  {
+   "key": "ar-390-s2-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 1012.6,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 24
+  },
+  {
+   "key": "ar-390-s3-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 845.3,
+    "b": 978.7,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 28
+  },
+  {
+   "key": "ar-390-s4-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 845.3,
+    "b": 1010.7,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 24
+  },
+  {
+   "key": "ar-390-s5-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 930.8,
+    "b": 1096.2,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 18
+  },
+  {
+   "key": "ar-390-s1-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 1057.3,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "ar-390-s2-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 845.3,
+    "b": 964,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 39
+  },
+  {
+   "key": "ar-390-s3-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 902.3,
+    "b": 1020,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 14
+  },
+  {
+   "key": "ar-390-s4-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 930.8,
+    "b": 1042,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "ar-390-s5-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1016.3,
+    "b": 1300.9,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 13
+  },
+  {
+   "key": "ar-390-s1-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 902.3,
+    "b": 1086.2,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 16
+  },
+  {
+   "key": "ar-390-s2-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 959.3,
+    "b": 1077,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 68
+  },
+  {
+   "key": "ar-390-s3-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 1053.2,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 26
+  },
+  {
+   "key": "ar-390-s4-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 959.3,
+    "b": 1137.7,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 26
+  },
+  {
+   "key": "ar-390-s5-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1073.3,
+    "b": 1246.3,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 18
+  },
+  {
+   "key": "ar-390-s1-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 845.3,
+    "b": 999.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 53
+  },
+  {
+   "key": "ar-390-s2-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 788.3,
+    "b": 867.4,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 14
+  },
+  {
+   "key": "ar-390-s3-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 816.8,
+    "b": 929,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 25
+  },
+  {
+   "key": "ar-390-s4-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 788.3,
+    "b": 867.4,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 45
+  },
+  {
+   "key": "ar-390-s5-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 902.3,
+    "b": 981.4,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 49
+  },
+  {
+   "key": "ar-390-s1-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 1007.2,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 17
+  },
+  {
+   "key": "ar-390-s2-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 974,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 22
+  },
+  {
+   "key": "ar-390-s3-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 930.8,
+    "b": 1009.9,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 30
+  },
+  {
+   "key": "ar-390-s4-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 930.8,
+    "b": 1009.9,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 23
+  },
+  {
+   "key": "ar-390-s5-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 987.8,
+    "b": 1100,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 20
+  },
+  {
+   "key": "ar-390-s1-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 1007.2,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "ar-390-s2-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 845.3,
+    "b": 1023.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 25
+  },
+  {
+   "key": "ar-390-s3-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 1085.4,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 26
+  },
+  {
+   "key": "ar-390-s4-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 930.8,
+    "b": 1031,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 34
+  },
+  {
+   "key": "ar-390-s5-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 930.8,
+    "b": 1009.9,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 33
+  },
+  {
+   "key": "ar-390-s1-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 1007.2,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 48
+  },
+  {
+   "key": "ar-390-s2-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 1012.6,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 51
+  },
+  {
+   "key": "ar-390-s3-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 991.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 10
+  },
+  {
+   "key": "ar-390-s4-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 986,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 14
+  },
+  {
+   "key": "ar-390-s5-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 987.8,
+    "b": 1121.2,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 28
+  },
+  {
+   "key": "ar-390-s1-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 974,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 37
+  },
+  {
+   "key": "ar-390-s2-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 1007.2,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 34
+  },
+  {
+   "key": "ar-390-s3-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 974,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 51
+  },
+  {
+   "key": "ar-390-s4-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 902.3,
+    "b": 1002.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 31
+  },
+  {
+   "key": "ar-390-s5-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 930.8,
+    "b": 1031,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 32
+  },
+  {
+   "key": "ar-390-s1-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 617.3,
+    "b": 808.7,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 16
+  },
+  {
+   "key": "ar-390-s2-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 702.8,
+    "b": 781.9,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 25
+  },
+  {
+   "key": "ar-390-s3-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 674.3,
+    "b": 786.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 29
+  },
+  {
+   "key": "ar-390-s4-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 645.8,
+    "b": 746,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 24
+  },
+  {
+   "key": "ar-390-s5-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 645.8,
+    "b": 724.9,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 24
+  },
+  {
+   "key": "ar-390-s1-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 930.8,
+    "b": 1048.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 25
+  },
+  {
+   "key": "ar-390-s2-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 959.3,
+    "b": 1083.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 18
+  },
+  {
+   "key": "ar-390-s3-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 987.8,
+    "b": 1126.6,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 27
+  },
+  {
+   "key": "ar-390-s4-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 959.3,
+    "b": 1116.6,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "ar-390-s5-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1044.8,
+    "b": 1202.1,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 46
+  },
+  {
+   "key": "ar-390-s1-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 902.3,
+    "b": 981.4,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "ar-390-s2-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 930.8,
+    "b": 1048.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 22
+  },
+  {
+   "key": "ar-390-s3-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1016.3,
+    "b": 1155.1,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 14
+  },
+  {
+   "key": "ar-390-s4-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 902.3,
+    "b": 1093.7,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 26
+  },
+  {
+   "key": "ar-390-s5-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1016.3,
+    "b": 1095.4,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 27
+  },
+  {
+   "key": "ar-390-s1-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 845.3,
+    "b": 945.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 40
+  },
+  {
+   "key": "ar-390-s2-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 952.9,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 20
+  },
+  {
+   "key": "ar-390-s3-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 930.8,
+    "b": 1064.2,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 32
+  },
+  {
+   "key": "ar-390-s4-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 902.3,
+    "b": 1014.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 42
+  },
+  {
+   "key": "ar-390-s5-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1044.8,
+    "b": 1157,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 48
+  },
+  {
+   "key": "ar-390-s1-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 986,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 29
+  },
+  {
+   "key": "ar-390-s2-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 1052.2,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 12
+  },
+  {
+   "key": "ar-390-s3-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 991.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 45
+  },
+  {
+   "key": "ar-390-s4-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 816.8,
+    "b": 934.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 37
+  },
+  {
+   "key": "ar-390-s5-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 959.3,
+    "b": 1116.6,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 31
+  },
+  {
+   "key": "ar-390-s1-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 759.8,
+    "b": 926.4,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 32
+  },
+  {
+   "key": "ar-390-s2-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 788.3,
+    "b": 966.7,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 11
+  },
+  {
+   "key": "ar-390-s3-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 816.8,
+    "b": 1034.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 11
+  },
+  {
+   "key": "ar-390-s4-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 788.3,
+    "b": 1040.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 109
+  },
+  {
+   "key": "ar-390-s5-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 816.8,
+    "b": 934.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 44
+  },
+  {
+   "key": "ar-390-s1-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 788.3,
+    "b": 926.3,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 24
+  },
+  {
+   "key": "ar-390-s2-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 845.3,
+    "b": 975.9,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 34
+  },
+  {
+   "key": "ar-390-s3-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 1011.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 40
+  },
+  {
+   "key": "ar-390-s4-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 873.8,
+    "b": 1011.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 41
+  },
+  {
+   "key": "ar-390-s5-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 930.8,
+    "b": 1068.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 27
+  },
+  {
+   "key": "ar-390-s1-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s1-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s2-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s3-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s4-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-390-s5-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1044,
+    "b": 1180,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 18
+  },
+  {
+   "key": "en-390-s2-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 930,
+    "b": 1048.6,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 17
+  },
+  {
+   "key": "en-390-s3-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 930,
+    "b": 1044.9,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 29
+  },
+  {
+   "key": "en-390-s4-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1044,
+    "b": 1162.6,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 13
+  },
+  {
+   "key": "en-390-s5-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1158,
+    "b": 1438.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 12
+  },
+  {
+   "key": "en-390-s1-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1015.5,
+    "b": 1263.7,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 17
+  },
+  {
+   "key": "en-390-s2-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1044,
+    "b": 1180,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 24
+  },
+  {
+   "key": "en-390-s3-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1015.5,
+    "b": 1170,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 28
+  },
+  {
+   "key": "en-390-s4-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 987,
+    "b": 1146.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 24
+  },
+  {
+   "key": "en-390-s5-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1158,
+    "b": 1315.2,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 18
+  },
+  {
+   "key": "en-390-s1-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1015.5,
+    "b": 1191.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "en-390-s2-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 958.5,
+    "b": 1095.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 39
+  },
+  {
+   "key": "en-390-s3-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1044,
+    "b": 1180,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 14
+  },
+  {
+   "key": "en-390-s4-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1129.5,
+    "b": 1258.9,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "en-390-s5-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1215,
+    "b": 1511.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 13
+  },
+  {
+   "key": "en-390-s1-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1101,
+    "b": 1297.6,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 16
+  },
+  {
+   "key": "en-390-s2-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1072.5,
+    "b": 1187.4,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 68
+  },
+  {
+   "key": "en-390-s3-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1015.5,
+    "b": 1189.3,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 26
+  },
+  {
+   "key": "en-390-s4-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1158,
+    "b": 1399.6,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 26
+  },
+  {
+   "key": "en-390-s5-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1357.5,
+    "b": 1572.6,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 18
+  },
+  {
+   "key": "en-390-s1-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 930,
+    "b": 1084.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 53
+  },
+  {
+   "key": "en-390-s2-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 958.5,
+    "b": 1058.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 14
+  },
+  {
+   "key": "en-390-s3-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 987,
+    "b": 1120.4,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 25
+  },
+  {
+   "key": "en-390-s4-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 901.5,
+    "b": 1001.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 45
+  },
+  {
+   "key": "en-390-s5-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1044,
+    "b": 1144.3,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 49
+  },
+  {
+   "key": "en-390-s1-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 987,
+    "b": 1141.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 17
+  },
+  {
+   "key": "en-390-s2-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1072.5,
+    "b": 1172.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 22
+  },
+  {
+   "key": "en-390-s3-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1101,
+    "b": 1201.3,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 30
+  },
+  {
+   "key": "en-390-s4-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1129.5,
+    "b": 1250.9,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 23
+  },
+  {
+   "key": "en-390-s5-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1186.5,
+    "b": 1341,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 20
+  },
+  {
+   "key": "en-390-s1-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1015.5,
+    "b": 1148.9,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "en-390-s2-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1043.5,
+    "b": 1243.1,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 25
+  },
+  {
+   "key": "en-390-s3-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 987,
+    "b": 1240.9,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 26
+  },
+  {
+   "key": "en-390-s4-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1072.5,
+    "b": 1172.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 34
+  },
+  {
+   "key": "en-390-s5-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1158,
+    "b": 1258.3,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 33
+  },
+  {
+   "key": "en-390-s1-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 987,
+    "b": 1141.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 48
+  },
+  {
+   "key": "en-390-s2-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1015.5,
+    "b": 1151.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 51
+  },
+  {
+   "key": "en-390-s3-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1015.5,
+    "b": 1154.2,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 10
+  },
+  {
+   "key": "en-390-s4-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1072.5,
+    "b": 1205.9,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 14
+  },
+  {
+   "key": "en-390-s5-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1186.5,
+    "b": 1341,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 28
+  },
+  {
+   "key": "en-390-s1-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 987,
+    "b": 1087.3,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 37
+  },
+  {
+   "key": "en-390-s2-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 987,
+    "b": 1141.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 34
+  },
+  {
+   "key": "en-390-s3-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1044,
+    "b": 1144.3,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 51
+  },
+  {
+   "key": "en-390-s4-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1072.5,
+    "b": 1172.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 31
+  },
+  {
+   "key": "en-390-s5-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1186.5,
+    "b": 1286.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 32
+  },
+  {
+   "key": "en-390-s1-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 673.5,
+    "b": 883.1,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 16
+  },
+  {
+   "key": "en-390-s2-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 759,
+    "b": 838.1,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 25
+  },
+  {
+   "key": "en-390-s3-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 730.5,
+    "b": 885,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 29
+  },
+  {
+   "key": "en-390-s4-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 702,
+    "b": 802.3,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 25
+  },
+  {
+   "key": "en-390-s5-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 673.5,
+    "b": 773.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 24
+  },
+  {
+   "key": "en-390-s1-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1158,
+    "b": 1294,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 25
+  },
+  {
+   "key": "en-390-s2-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1158,
+    "b": 1276.6,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 18
+  },
+  {
+   "key": "en-390-s3-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1215,
+    "b": 1351,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 27
+  },
+  {
+   "key": "en-390-s4-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1158,
+    "b": 1309.7,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "en-390-s5-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1329,
+    "b": 1501.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 46
+  },
+  {
+   "key": "en-390-s1-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1015.5,
+    "b": 1115.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "en-390-s2-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1157.5,
+    "b": 1293.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 22
+  },
+  {
+   "key": "en-390-s3-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1215,
+    "b": 1374.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 14
+  },
+  {
+   "key": "en-390-s4-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1101,
+    "b": 1308,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 26
+  },
+  {
+   "key": "en-390-s5-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1215,
+    "b": 1315.3,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 27
+  },
+  {
+   "key": "en-390-s1-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 987,
+    "b": 1087.3,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 40
+  },
+  {
+   "key": "en-390-s2-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1015.5,
+    "b": 1115.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 20
+  },
+  {
+   "key": "en-390-s3-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1101,
+    "b": 1234.4,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 32
+  },
+  {
+   "key": "en-390-s4-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1072.5,
+    "b": 1205.9,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 42
+  },
+  {
+   "key": "en-390-s5-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1243.5,
+    "b": 1376.9,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 48
+  },
+  {
+   "key": "en-390-s1-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1015.5,
+    "b": 1148.9,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 29
+  },
+  {
+   "key": "en-390-s2-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1015.5,
+    "b": 1188.3,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 12
+  },
+  {
+   "key": "en-390-s3-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1015.5,
+    "b": 1151.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 45
+  },
+  {
+   "key": "en-390-s4-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1015.5,
+    "b": 1151.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 37
+  },
+  {
+   "key": "en-390-s5-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1186.5,
+    "b": 1359.3,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 31
+  },
+  {
+   "key": "en-390-s1-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 816,
+    "b": 1022.2,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 32
+  },
+  {
+   "key": "en-390-s2-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 901.5,
+    "b": 1074.3,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 11
+  },
+  {
+   "key": "en-390-s3-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 930,
+    "b": 1139.6,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 11
+  },
+  {
+   "key": "en-390-s4-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 901.5,
+    "b": 1145.3,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 109
+  },
+  {
+   "key": "en-390-s5-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 930,
+    "b": 1066,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 44
+  },
+  {
+   "key": "en-390-s1-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 901.5,
+    "b": 1037,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 24
+  },
+  {
+   "key": "en-390-s2-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 987,
+    "b": 1114.4,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 34
+  },
+  {
+   "key": "en-390-s3-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 987,
+    "b": 1122.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 40
+  },
+  {
+   "key": "en-390-s4-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1015,
+    "b": 1171.8,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 41
+  },
+  {
+   "key": "en-390-s5-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1101,
+    "b": 1236.5,
+    "l": 33,
+    "r": 357
+   },
+   "svgCount": 1,
+   "shapes": 27
+  },
+  {
+   "key": "en-390-s1-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s1-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s2-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s3-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s4-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-390-s5-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 916,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 18
+  },
+  {
+   "key": "ar-360-s2-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 769.8,
+    "b": 894,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 17
+  },
+  {
+   "key": "ar-360-s3-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 769.8,
+    "b": 887.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 29
+  },
+  {
+   "key": "ar-360-s4-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 922.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 13
+  },
+  {
+   "key": "ar-360-s5-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 855.3,
+    "b": 1141.7,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 12
+  },
+  {
+   "key": "ar-360-s1-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 1009.9,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 17
+  },
+  {
+   "key": "ar-360-s2-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 937.1,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 24
+  },
+  {
+   "key": "ar-360-s3-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 931.7,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 28
+  },
+  {
+   "key": "ar-360-s4-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 963.7,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 24
+  },
+  {
+   "key": "ar-360-s5-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 883.8,
+    "b": 1049.2,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 18
+  },
+  {
+   "key": "ar-360-s1-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 981.8,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "ar-360-s2-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 769.8,
+    "b": 888.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 39
+  },
+  {
+   "key": "ar-360-s3-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 855.3,
+    "b": 994.1,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 14
+  },
+  {
+   "key": "ar-360-s4-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 855.3,
+    "b": 966.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "ar-360-s5-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 940.8,
+    "b": 1278,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 13
+  },
+  {
+   "key": "ar-360-s1-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 855.3,
+    "b": 1060.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 16
+  },
+  {
+   "key": "ar-360-s2-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 912.3,
+    "b": 1030,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 68
+  },
+  {
+   "key": "ar-360-s3-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 977.7,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 26
+  },
+  {
+   "key": "ar-360-s4-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 912.3,
+    "b": 1117.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 26
+  },
+  {
+   "key": "ar-360-s5-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1026.3,
+    "b": 1225.9,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 18
+  },
+  {
+   "key": "ar-360-s1-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 769.8,
+    "b": 924.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 53
+  },
+  {
+   "key": "ar-360-s2-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 741.3,
+    "b": 820.4,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 14
+  },
+  {
+   "key": "ar-360-s3-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 741.3,
+    "b": 853.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 25
+  },
+  {
+   "key": "ar-360-s4-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 712.8,
+    "b": 791.9,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 45
+  },
+  {
+   "key": "ar-360-s5-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 826.8,
+    "b": 905.9,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 49
+  },
+  {
+   "key": "ar-360-s1-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 952.8,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 17
+  },
+  {
+   "key": "ar-360-s2-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 826.8,
+    "b": 927,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 22
+  },
+  {
+   "key": "ar-360-s3-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 883.8,
+    "b": 984,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 30
+  },
+  {
+   "key": "ar-360-s4-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 855.3,
+    "b": 934.4,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 23
+  },
+  {
+   "key": "ar-360-s5-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 940.8,
+    "b": 1074.2,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 20
+  },
+  {
+   "key": "ar-360-s1-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 931.7,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "ar-360-s2-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 769.8,
+    "b": 948.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 25
+  },
+  {
+   "key": "ar-360-s3-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 1009.9,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 26
+  },
+  {
+   "key": "ar-360-s4-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 883.8,
+    "b": 984,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 34
+  },
+  {
+   "key": "ar-360-s5-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 883.8,
+    "b": 962.9,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 33
+  },
+  {
+   "key": "ar-360-s1-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 931.7,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 48
+  },
+  {
+   "key": "ar-360-s2-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 826.8,
+    "b": 965.6,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 51
+  },
+  {
+   "key": "ar-360-s3-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 942.6,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 10
+  },
+  {
+   "key": "ar-360-s4-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 826.8,
+    "b": 960.2,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 14
+  },
+  {
+   "key": "ar-360-s5-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 940.8,
+    "b": 1074.2,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 28
+  },
+  {
+   "key": "ar-360-s1-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 898.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 37
+  },
+  {
+   "key": "ar-360-s2-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 952.8,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 34
+  },
+  {
+   "key": "ar-360-s3-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 898.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 51
+  },
+  {
+   "key": "ar-360-s4-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 826.8,
+    "b": 927,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 31
+  },
+  {
+   "key": "ar-360-s5-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 883.8,
+    "b": 984,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 32
+  },
+  {
+   "key": "ar-360-s1-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 513.3,
+    "b": 704.7,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 16
+  },
+  {
+   "key": "ar-360-s2-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 598.8,
+    "b": 677.9,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 25
+  },
+  {
+   "key": "ar-360-s3-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 570.3,
+    "b": 703.7,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 29
+  },
+  {
+   "key": "ar-360-s4-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 541.8,
+    "b": 642,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 24
+  },
+  {
+   "key": "ar-360-s5-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 570.3,
+    "b": 649.4,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 24
+  },
+  {
+   "key": "ar-360-s1-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 855.3,
+    "b": 994.1,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 25
+  },
+  {
+   "key": "ar-360-s2-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 912.3,
+    "b": 1036.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 18
+  },
+  {
+   "key": "ar-360-s3-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 940.8,
+    "b": 1079.6,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 27
+  },
+  {
+   "key": "ar-360-s4-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 883.8,
+    "b": 1041.1,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "ar-360-s5-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 997.8,
+    "b": 1155.1,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 46
+  },
+  {
+   "key": "ar-360-s1-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 826.8,
+    "b": 905.9,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "ar-360-s2-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 855.3,
+    "b": 973,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 22
+  },
+  {
+   "key": "ar-360-s3-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 969.3,
+    "b": 1108.1,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 14
+  },
+  {
+   "key": "ar-360-s4-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 855.3,
+    "b": 1046.7,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 26
+  },
+  {
+   "key": "ar-360-s5-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 940.8,
+    "b": 1041,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 27
+  },
+  {
+   "key": "ar-360-s1-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 741.3,
+    "b": 841.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 40
+  },
+  {
+   "key": "ar-360-s2-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 877.4,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 20
+  },
+  {
+   "key": "ar-360-s3-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 855.3,
+    "b": 988.7,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 32
+  },
+  {
+   "key": "ar-360-s4-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 826.8,
+    "b": 939,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 42
+  },
+  {
+   "key": "ar-360-s5-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 969.3,
+    "b": 1102.7,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 48
+  },
+  {
+   "key": "ar-360-s1-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 910.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 29
+  },
+  {
+   "key": "ar-360-s2-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 798.3,
+    "b": 976.7,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 12
+  },
+  {
+   "key": "ar-360-s3-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 826.8,
+    "b": 944.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 45
+  },
+  {
+   "key": "ar-360-s4-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 741.3,
+    "b": 859,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 37
+  },
+  {
+   "key": "ar-360-s5-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 883.8,
+    "b": 1041.1,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 31
+  },
+  {
+   "key": "ar-360-s1-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 684.3,
+    "b": 850.9,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 32
+  },
+  {
+   "key": "ar-360-s2-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 712.8,
+    "b": 891.2,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 11
+  },
+  {
+   "key": "ar-360-s3-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 741.3,
+    "b": 959.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 11
+  },
+  {
+   "key": "ar-360-s4-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 712.8,
+    "b": 965,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 109
+  },
+  {
+   "key": "ar-360-s5-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 741.3,
+    "b": 880.1,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 44
+  },
+  {
+   "key": "ar-360-s1-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 712.8,
+    "b": 850.8,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 24
+  },
+  {
+   "key": "ar-360-s2-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 827.1,
+    "b": 957.7,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 34
+  },
+  {
+   "key": "ar-360-s3-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 855.6,
+    "b": 993.6,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 40
+  },
+  {
+   "key": "ar-360-s4-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 827.1,
+    "b": 965.1,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 41
+  },
+  {
+   "key": "ar-360-s5-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 912.6,
+    "b": 1050.6,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 27
+  },
+  {
+   "key": "ar-360-s1-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s1-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s2-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s3-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s4-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "ar-360-s5-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 997,
+    "b": 1133,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 18
+  },
+  {
+   "key": "en-360-s2-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 883,
+    "b": 1001.6,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 17
+  },
+  {
+   "key": "en-360-s3-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 854.5,
+    "b": 969.4,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 29
+  },
+  {
+   "key": "en-360-s4-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 968.5,
+    "b": 1087.1,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 13
+  },
+  {
+   "key": "en-360-s5-ip-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1111,
+    "b": 1391.8,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 12
+  },
+  {
+   "key": "en-360-s1-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 940,
+    "b": 1188.2,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 17
+  },
+  {
+   "key": "en-360-s2-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 997,
+    "b": 1156.8,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 24
+  },
+  {
+   "key": "en-360-s3-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 940,
+    "b": 1094.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 28
+  },
+  {
+   "key": "en-360-s4-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 940,
+    "b": 1099.8,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 24
+  },
+  {
+   "key": "en-360-s5-dns",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1111,
+    "b": 1292,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 18
+  },
+  {
+   "key": "en-360-s1-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 968.5,
+    "b": 1165.6,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "en-360-s2-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 883,
+    "b": 1020,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 39
+  },
+  {
+   "key": "en-360-s3-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 968.5,
+    "b": 1104.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 14
+  },
+  {
+   "key": "en-360-s4-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1082.5,
+    "b": 1211.9,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "en-360-s5-ports",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1196.5,
+    "b": 1545.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 13
+  },
+  {
+   "key": "en-360-s1-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1054,
+    "b": 1250.6,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 16
+  },
+  {
+   "key": "en-360-s2-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1025.5,
+    "b": 1185.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 68
+  },
+  {
+   "key": "en-360-s3-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 968.5,
+    "b": 1163.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 26
+  },
+  {
+   "key": "en-360-s4-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1111,
+    "b": 1376.4,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 26
+  },
+  {
+   "key": "en-360-s5-mac-address",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1367.5,
+    "b": 1582.6,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 18
+  },
+  {
+   "key": "en-360-s1-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 883,
+    "b": 1058.6,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 53
+  },
+  {
+   "key": "en-360-s2-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 883,
+    "b": 983.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 14
+  },
+  {
+   "key": "en-360-s3-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 940,
+    "b": 1073.4,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 25
+  },
+  {
+   "key": "en-360-s4-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 854.5,
+    "b": 954.8,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 45
+  },
+  {
+   "key": "en-360-s5-packets",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 997,
+    "b": 1097.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 49
+  },
+  {
+   "key": "en-360-s1-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 940,
+    "b": 1094.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 17
+  },
+  {
+   "key": "en-360-s2-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 997,
+    "b": 1118.4,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 22
+  },
+  {
+   "key": "en-360-s3-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1054,
+    "b": 1154.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 30
+  },
+  {
+   "key": "en-360-s4-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1082.5,
+    "b": 1203.9,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 23
+  },
+  {
+   "key": "en-360-s5-dhcp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1168,
+    "b": 1322.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 20
+  },
+  {
+   "key": "en-360-s1-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 968.5,
+    "b": 1101.9,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "en-360-s2-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 968,
+    "b": 1167.6,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 25
+  },
+  {
+   "key": "en-360-s3-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 968,
+    "b": 1243,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 26
+  },
+  {
+   "key": "en-360-s4-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 997,
+    "b": 1097.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 34
+  },
+  {
+   "key": "en-360-s5-osi",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1111,
+    "b": 1211.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 33
+  },
+  {
+   "key": "en-360-s1-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 940,
+    "b": 1094.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 48
+  },
+  {
+   "key": "en-360-s2-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 968.5,
+    "b": 1149.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 51
+  },
+  {
+   "key": "en-360-s3-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 997,
+    "b": 1180.6,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 10
+  },
+  {
+   "key": "en-360-s4-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 997,
+    "b": 1130.4,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 14
+  },
+  {
+   "key": "en-360-s5-subnetting",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1139.5,
+    "b": 1315.1,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 28
+  },
+  {
+   "key": "en-360-s1-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 940,
+    "b": 1040.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 37
+  },
+  {
+   "key": "en-360-s2-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 940,
+    "b": 1094.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 34
+  },
+  {
+   "key": "en-360-s3-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 968.5,
+    "b": 1068.8,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 51
+  },
+  {
+   "key": "en-360-s4-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1025.5,
+    "b": 1125.8,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 31
+  },
+  {
+   "key": "en-360-s5-router-switch",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1168,
+    "b": 1289.4,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 32
+  },
+  {
+   "key": "en-360-s1-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 569.5,
+    "b": 824.1,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 16
+  },
+  {
+   "key": "en-360-s2-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 683.5,
+    "b": 762.6,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 25
+  },
+  {
+   "key": "en-360-s3-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 655,
+    "b": 809.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 29
+  },
+  {
+   "key": "en-360-s4-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 626.5,
+    "b": 726.8,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 25
+  },
+  {
+   "key": "en-360-s5-tcp-udp",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 598,
+    "b": 698.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 24
+  },
+  {
+   "key": "en-360-s1-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1111,
+    "b": 1247,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 25
+  },
+  {
+   "key": "en-360-s2-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1139.5,
+    "b": 1258.1,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 18
+  },
+  {
+   "key": "en-360-s3-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1196.5,
+    "b": 1332.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 27
+  },
+  {
+   "key": "en-360-s4-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1111,
+    "b": 1262.7,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "en-360-s5-http-https",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1310.5,
+    "b": 1483.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 46
+  },
+  {
+   "key": "en-360-s1-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 997,
+    "b": 1097.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 21
+  },
+  {
+   "key": "en-360-s2-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1110.5,
+    "b": 1246.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 22
+  },
+  {
+   "key": "en-360-s3-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1168,
+    "b": 1327.8,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 14
+  },
+  {
+   "key": "en-360-s4-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1054,
+    "b": 1261,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 26
+  },
+  {
+   "key": "en-360-s5-tls",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1196.5,
+    "b": 1296.8,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 27
+  },
+  {
+   "key": "en-360-s1-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 940,
+    "b": 1040.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 40
+  },
+  {
+   "key": "en-360-s2-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 940,
+    "b": 1040.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 20
+  },
+  {
+   "key": "en-360-s3-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1054,
+    "b": 1208.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 32
+  },
+  {
+   "key": "en-360-s4-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1025.5,
+    "b": 1158.9,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 42
+  },
+  {
+   "key": "en-360-s5-firewall",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1225,
+    "b": 1358.4,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 48
+  },
+  {
+   "key": "en-360-s1-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 968.5,
+    "b": 1101.9,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 29
+  },
+  {
+   "key": "en-360-s2-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 968.5,
+    "b": 1162.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 12
+  },
+  {
+   "key": "en-360-s3-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 968.5,
+    "b": 1104.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 45
+  },
+  {
+   "key": "en-360-s4-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 940,
+    "b": 1076,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 37
+  },
+  {
+   "key": "en-360-s5-vpn",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1139.5,
+    "b": 1336.1,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 31
+  },
+  {
+   "key": "en-360-s1-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 769,
+    "b": 975.2,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 32
+  },
+  {
+   "key": "en-360-s2-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 826,
+    "b": 1020,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 11
+  },
+  {
+   "key": "en-360-s3-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 854.5,
+    "b": 1085.3,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 11
+  },
+  {
+   "key": "en-360-s4-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 826,
+    "b": 1090.9,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 109
+  },
+  {
+   "key": "en-360-s5-rb-see-think-act",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 854.5,
+    "b": 990.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 44
+  },
+  {
+   "key": "en-360-s1-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-rb-actuators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-rb-sensors",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-rb-pid",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 854.5,
+    "b": 990,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 24
+  },
+  {
+   "key": "en-360-s2-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 940,
+    "b": 1088.6,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 34
+  },
+  {
+   "key": "en-360-s3-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 968,
+    "b": 1103.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 40
+  },
+  {
+   "key": "en-360-s4-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 968,
+    "b": 1124.8,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 41
+  },
+  {
+   "key": "en-360-s5-rb-fsm",
+   "verdict": "ok",
+   "where": "docked",
+   "card": {
+    "t": 1082,
+    "b": 1217.5,
+    "l": 33,
+    "r": 327
+   },
+   "svgCount": 1,
+   "shapes": 27
+  },
+  {
+   "key": "en-360-s1-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-rb-frames",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-rb-kinematics",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-rb-ik",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-rb-localization",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-rb-slam",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-rb-planning",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-rb-vision",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-rb-ros",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-rb-ai",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-rb-safety",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-py-variables",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-py-types",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-py-operators",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-py-conditions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-py-loops",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-py-functions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-py-lists",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-py-dicts",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-py-sets",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-py-tuples",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-py-oop",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-py-modules",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-py-files",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-py-exceptions",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s1-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s2-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s3-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s4-py-libraries",
+   "verdict": "no-card"
+  },
+  {
+   "key": "en-360-s5-py-libraries",
+   "verdict": "no-card"
+  }
+ ]
+}

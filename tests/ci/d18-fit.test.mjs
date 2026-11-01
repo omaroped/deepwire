@@ -258,35 +258,47 @@ if (!browser) {
       await ctx.close();
     }
 
-    /* ---- F6: the in-scene caption card fits inside the stage ----
-       ORDERS 03:00 item 1 (→ 06:08 task): «Make the in-scene caption
-       card fit inside the stage at 390/360 AR+EN.» The scene's own
-       caption card (the MPanel teaching panel the mobile compositions
-       render under their stage svg, marker class dw-scene-cap) was
-       measured CUT at the stage frame's bottom edge on every
-       router-switch step (frame scrollHeight 342–411 vs 204–308 client
-       — the Director's fit-after-390-ar-router-switch.png finding).
-       The assertion: the caption card's rect is fully inside the stage
-       frame's rect (± 1 px) at rest — no clipping, no below-the-fold —
-       AR AND EN, at BOTH portrait viewports, on the lawed step
-       (?step=3, the long-narration mid-lesson step). Fail-closed: a
-       missing marker or frame is red, never a skip. */
+    /* ---- F6: the in-scene caption card covers no stage geometry ----
+       ORDERS 03:00 item 1 (→ 06:08) born this check as CONTAINMENT
+       (the card fits inside the stage) and the r1 sticky band passed
+       it — while COVERING the scene it pinned over: the Director's
+       systemic review (ORDERS 08:58) measured the band hiding dns s3,
+       tcp-udp s2, router-switch and the rb chips. Amended to the
+       geometry that actually protects the learner: the card must not
+       intersect the stage frame NOR any scene svg's box, on the lawed
+       step (?step=3, the long-narration mid-lesson step), AR AND EN,
+       BOTH portrait viewports, on the F6 birth case (router-switch).
+       The FULL per-shape catalog (every phone-visible concept × step ×
+       viewport × locale) is the d18-cap-occlusion law — born red
+       unwired alongside this amendment (f5e4034e), wired at the END
+       of test:ci after its layout fix: the card DOCKS below the stage,
+       portaled to the end of the narration card (globals.css §7b r2,
+       rb-mobile-stage.tsx MPanel) — the side column sits below the
+       stage column, so nothing of the scene can sit under the card and
+       the frame keeps its full r4 height (F1's 120 px floor holds).
+       Fail-closed: a missing marker, frame or text is red, never a
+       skip. The card is found where the design puts it — inside the
+       frame (the born-red geometry) or docked in the narration card
+       (the fix). */
     const CAP_LOCALES = ["ar", "en"];
     const capMeasure = () => {
       const frame = document.querySelector(".dw-stage-frame");
-      const cap = document.querySelector(".dw-stage-frame .dw-scene-cap");
+      const dlg = document.querySelector(".concept-overlay-dialog");
+      const cap = (frame && frame.querySelector(".dw-scene-cap"))
+        || (dlg ? dlg.querySelector(".dw-narr-card .dw-scene-cap") : null);
       const rr = (x) => x ? { t: +x.top.toFixed(1), b: +x.bottom.toFixed(1), l: +x.left.toFixed(1), r: +x.right.toFixed(1) } : null;
-      const svg = document.querySelector(".dw-stage-frame svg");
+      const svgs = frame ? [...frame.querySelectorAll("svg")].filter((s) => (s.getAttribute("viewBox") || "").length > 0) : [];
       return {
         frame: rr(frame && frame.getBoundingClientRect()),
         cap: rr(cap && cap.getBoundingClientRect()),
+        capWhere: cap ? (frame && frame.contains(cap) ? "in-frame" : "docked") : null,
         capText: cap ? (cap.textContent || "").trim().slice(0, 50) : null,
-        capScroll: cap ? `${cap.scrollTop}|${cap.scrollHeight}|${cap.clientHeight}` : null,
-        svgH: svg ? +svg.getBoundingClientRect().height.toFixed(1) : null,
+        svgRects: svgs.map((s) => rr(s.getBoundingClientRect())),
       };
     };
     const capRows = {};
     census.caption = capRows;
+    const capOverlap = (a, b) => !!a && !!b && a.l < b.r - 1 && a.r > b.l + 1 && a.t < b.b - 1 && a.b > b.t + 1;
     for (const vp of VIEWPORTS) {
       for (const loc of CAP_LOCALES) {
         const key = `${loc}-${vp.width}`;
@@ -301,19 +313,19 @@ if (!browser) {
           await page.waitForTimeout(900);
           const m = await page.evaluate(capMeasure);
           capRows[key] = m;
-          const ok = !!(m.frame && m.cap && m.capText &&
-            m.cap.t >= m.frame.t - 1 && m.cap.b <= m.frame.b + 1 &&
-            m.cap.l >= m.frame.l - 1 && m.cap.r <= m.frame.r + 1);
+          const ok = !!(m.frame && m.cap && m.capText)
+            && !capOverlap(m.cap, m.frame)
+            && m.svgRects.every((s) => !capOverlap(m.cap, s));
           if (!ok) {
-            redRows.push(`caption ${key} router-switch: cap-outside-stage`);
-            expect(`caption ${key} router-switch: card fits inside stage`, false,
+            redRows.push(`caption ${key} router-switch: card-over-stage`);
+            expect(`caption ${key} router-switch: card covers no stage geometry`, false,
               `— ${JSON.stringify(m)}`);
           } else {
-            expect(`caption ${key} router-switch: card fits inside stage`, true);
+            expect(`caption ${key} router-switch: card covers no stage geometry`, true);
           }
         } catch (e) {
           redRows.push(`caption ${key} router-switch: ERROR ${String(e).slice(0, 80)}`);
-          expect(`caption ${key} router-switch: card fits inside stage`, false, String(e).slice(0, 80));
+          expect(`caption ${key} router-switch: card covers no stage geometry`, false, String(e).slice(0, 80));
         }
         await ctx.close();
       }

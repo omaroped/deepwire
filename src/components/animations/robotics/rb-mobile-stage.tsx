@@ -20,7 +20,8 @@
    like the slam/sensors families.
    ============================================================ */
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { modTextSafe } from "../shared";
 import { SCENE_EASE as EASE } from "../motion";
@@ -51,12 +52,37 @@ export function StageBg() {
 
 /* ---------- mobile chrome (the rb-ik/rb-slam stacked pattern) ---------- */
 
-/** the teaching panel card, stacked under the stage (HTML, 12–16 px).
-    dw-scene-cap: passive measurement marker (w0b, D18-fit F6 — the
-    in-scene caption card law); no behaviour of its own. Announced. */
+/** the teaching panel card — the scene's own caption card.
+    dw-scene-cap: passive measurement marker (the D18-fit F6 and the
+    D18-cap-occlusion laws); no behaviour of its own.
+
+    D18 cap-occlusion (ORDERS 08:58, w0b): the r1 sticky band INSIDE
+    the stage measured COVERING the scene on every MPanel composition
+    (dns s3, tcp-udp s2, router-switch, the rb chips — the Director's
+    systemic finding; born-red catalog in
+    docs/evidence/D/D18-cap-occlusion/). The card now DOCKS BELOW THE
+    STAGE: it portals to the end of the overlay's narration card — the
+    side column sits below the stage column on the phone, so nothing
+    of the scene can ever sit under the card, and the stage frame
+    keeps its full r4 height (a slot inside the stage card would have
+    pushed the 360 frame to ~90 px, under d18-fit F1's 120 px floor;
+    re-splitting w7c's r4 reserve would have broken F3 or their wired
+    law). Layout, never text: the panel's 12–16 px type and every
+    authored viewBox unit are untouched. Surfaces without a narration
+    card (desktop composition, loop mode) render the panel inline
+    exactly as before. *-scene-mobile authors: keep using <MPanel>
+    as-is — the docking is automatic. Announced to w5 (this file),
+    w2c (networking scene laws), w3b (dns), w7c (r4 reserve). */
 export function MPanel({ children }: { children: ReactNode }) {
-  return (
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const [narr, setNarr] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    const dlg = hostRef.current?.closest(".concept-overlay-dialog");
+    setNarr(dlg ? (dlg.querySelector(".dw-narr-card") as HTMLElement | null) : null);
+  }, []);
+  const body = (
     <motion.div
+      ref={hostRef}
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.35, ...EASE }}
@@ -65,6 +91,7 @@ export function MPanel({ children }: { children: ReactNode }) {
       <div className="rounded-xl border border-[var(--hairline)] bg-[var(--card)] p-4">{children}</div>
     </motion.div>
   );
+  return narr ? createPortal(body, narr) : body;
 }
 
 /** the step hint — body text at 13 px (Law 2 at phone width) */

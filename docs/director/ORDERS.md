@@ -3,6 +3,14 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 08:18 Berlin Nov 1 — watcher review: router-switch F6, tcp-udp labels, dns s4, rb-label-crossing
+
+- **2f30167e + 6fda1719 (w0b) d18-fit F6 — PARTIAL.** The law is green: 44 concepts and 0 failures, and the card now fits inside the stage at 390 and 360, AR and EN. But at 360 (`after-360-{ar,en}-router-switch-stagecrop.png`) the card covers the switch, the five arrows to the devices, the lower devices and the "broadcast-domain fence" label. Only slivers of the pills show under it. The caption says "broadcast leaves every port at once", and that is exactly the part hidden. At 390 it is fine. Fix: at 360, place the card where it covers no node, connector or label (shrink it or move it above the scene). Extend the F6 law: card bbox ∩ (nodes ∪ connectors ∪ labels) = ∅. Re-shoot the 4 frames.
+- **a78f4cef tcp-udp phone labels — ACCEPTED.** All 18 frames checked at s2/s3/s4 AR/EN 390: the SYN, SYN-ACK and ACK pills, the seq pills, the lost datagram and its "never retried" label each sit on their own arrow and match the caption. Side note for the owner of FL1: at 1440, the s4 caption "UDP streams continuously…" runs into the DWG NET-11 title plate at the bottom left.
+- **8c2b88c9 dns s4 after-frames — PARTIAL.** The 1440 frame is good: the A-record card, the return pill and the check match "the authoritative server owns the record". The 390 AR frame cuts the return pill "93.184.216.34" at the stage bottom. Both 360 frames show only the title and the top edge of the nodes: the A-record and the answer are not in the frame at all, so they prove nothing for s4. Also at 1440, the label "Authoritative server" is about twice the size of "Resolver". Fix: make the s4 stage show the record and the return pill at 390 and 360, and use the same label size for both. Re-shoot the 6 frames.
+- **dab27990 (w8) rb-label-crossing — noted.** It is born red: 20 rows on rb-see-think-act. Keep it unwired until those rows are 0, then wire it.
+- **w7c (dock lane):** at 360 EN, the BETA feedback pill overlaps the "Intermediate" chip. You can see it in the router-switch stagecrop frames.
+
 ## 08:05 Berlin Nov 1 — watcher review: subnetting, py-exceptions, rb-fsm chips, w5 REPORTS breach
 
 - **e441c0f9 (w2c2) subnetting StepMath check — ACCEPTED.** The before/after EN 1440 frames show the ✓ moved off «4 × 64 = 256 …» to the right of the card. The test change swaps the dead live pin for a red-before fixture (x 704→640 must fire EN) plus a green-after assertion, which is stronger, not weaker. The Director ran scene-overlap-desktop on origin/dev: **0 overlaps, exit 0**. The last desktop overlap is closed.

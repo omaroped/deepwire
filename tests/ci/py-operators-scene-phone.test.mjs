@@ -33,6 +33,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PY = "src/components/animations/python";
 const sceneSrc = readFileSync(join(ROOT, PY, "py-operators-scene.tsx"), "utf8");
 const mobSrc = readFileSync(join(ROOT, PY, "py-operators-scene-mobile.tsx"), "utf8");
+/* the W6-P6.1 barrel: the phone code the split moved verbatim into the
+   parts file stays under the SAME authored-at-phone checks (B) and the
+   file budget (E) — coverage follows the code, never shrinks */
+const mobPartsSrc = readFileSync(join(ROOT, PY, "py-operators-scene-mobile-parts.tsx"), "utf8");
 
 /* ============================================================
    A. the SSR-safe narrow branch
@@ -47,15 +51,15 @@ ok("the scene owns the SSR-safe narrow branch (useNarrowViewport 640)",
 
 ok("the mobile composition renders the 390×680 Scene",
   mobSrc.includes("w={390}") && mobSrc.includes("h={680}"));
-{
-  const sizes = [...mobSrc.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
-  const fonts = [...mobSrc.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
-  ok(`every authored Lbl size ≥ 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);
-  ok(`every authored chip fontSize ≥ 16 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 16);
-  const xs = [...mobSrc.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
-  const ys = [...mobSrc.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
-  ok(`all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
-  ok(`all ${ys.length} literal y coordinates inside 0..680`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
+for (const [tag, src] of [["mobile", mobSrc], ["mobile-parts", mobPartsSrc]]) {
+  const sizes = [...src.matchAll(/size=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+  const fonts = [...src.matchAll(/fontSize=\{(\d+(?:\.\d+)?)\}/g)].map((m) => Number(m[1]));
+  ok(`[${tag}] every authored Lbl size ≥ 16 u (min ${Math.min(...sizes)})`, sizes.length > 0 && Math.min(...sizes) >= 16);
+  ok(`[${tag}] every authored chip fontSize ≥ 16 u (min ${Math.min(...fonts)})`, fonts.length > 0 && Math.min(...fonts) >= 16);
+  const xs = [...src.matchAll(/(?:^|[^.\w])x=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
+  const ys = [...src.matchAll(/(?:^|[^.\w])y=\{(-?\d+)\}/g)].map((m) => Number(m[1]));
+  ok(`[${tag}] all ${xs.length} literal x coordinates inside 0..390`, xs.length > 0 && xs.every((v) => v >= 0 && v <= 390));
+  ok(`[${tag}] all ${ys.length} literal y coordinates inside 0..680`, ys.length > 0 && ys.every((v) => v >= 0 && v <= 680));
 }
 
 /* ============================================================
@@ -64,6 +68,8 @@ ok("the mobile composition renders the 390×680 Scene",
 
 ok("the mobile file imports the typed labels (no inline catalog)",
   mobSrc.includes("py-operators-labels") && !mobSrc.includes('"ar"'));
+ok("the mobile-parts file imports no inline catalog either",
+  mobPartsSrc.includes("py-operators-labels") && !mobPartsSrc.includes('"ar"'));
 {
   const noArabicDigits = (s) => ![...s].some((ch) => ch >= "\u0660" && ch <= "\u0669");
   for (const [name, L] of Object.entries(PY_OPERATORS_SCENE_LABELS.en)) {
@@ -78,6 +84,7 @@ ok("the mobile file imports the typed labels (no inline catalog)",
 for (const [f, src] of [
   ["py-operators-scene.tsx", sceneSrc],
   ["py-operators-scene-mobile.tsx", mobSrc],
+  ["py-operators-scene-mobile-parts.tsx", mobPartsSrc],
 ]) {
   const n = src.endsWith("\n") ? src.split("\n").length - 1 : src.split("\n").length;
   ok(`py-operators file ${f} ≤ 400 lines (${n})`, n <= 400);

@@ -21,3 +21,9 @@ plan:
 - py-modules (79ac2390): desktop s1 import mytools panel; phone: shared panels on all 5 steps + MVars rows-parametrized (math/root/__name__/shop). 6 frames read personally.
 - Harness truths landed with them: the census and shooter wait for the lazy SCENE's own data-dw-code (the stage SHELL svg renders first on cold chunks); the seek's re-render re-runs the inline animate one-shots (settles ≤ 4.5 s post-seek — measured), so the shooter waits them out and scrolls the click's scrollIntoView back up before capturing.
 - Next: py-operators, py-types, py-variables, py-conditions, py-loops, py-lists, py-tuples, py-dicts, py-sets, py-functions, py-libraries, py-files, py-oop — one per commit, then the green wire + py-code-census retirement.
+
+### Takeover + round heartbeat — 2026-11-01T2130Z, w1i (01243176)
+- w1i takes the lane (Director IM 21:40: TASK 2 = this file's remaining 13 phone-only rounds; TASK 1 py-modules split e00ecebd ACCEPTED).
+- Round 3/15 py-operators PUSHED: phone-only round — mobile 245 + mobile-parts 144 (new barrel), shared PyCodePanel + PyVarsTable on all 5 steps inside the ~270 u at-rest crop; census 20 → 0 (PY_CODE_LINE_ONLY, born-RED rows-red.json kept); phone law extended to the parts file (coverage-preserving); evidence + VIEWED (13 frames read) in docs/evidence/D/D15-line/py-operators/.
+- Order of the remaining 12 (worst first, the plan above): py-types, py-variables, py-conditions, py-loops, py-lists, py-tuples, py-dicts, py-sets, py-functions, py-libraries, py-files, py-oop — one commit each, push after each; law wiring at the test:ci tail only when the census is green on all 300 states.
+- Harness truth learned this round: the at-rest 390 stage crop is ~270 u (not the 350 u the exceptions note guessed) — panels AND tables must sit above it; the census's DOM-visibility check does NOT catch below-crop tables, so every round's frames MUST be eyeballed at 390 before push.

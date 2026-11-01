@@ -36,3 +36,5 @@ plan:
 - w1h pushed nothing (verified: no w1h-tagged commit on origin/dev); plan above executes
   as written. Round-2 evidence lands in after-r2/ beside w1b's round-1 after/ (append-only
   pixels); VIEWED.md gets a round-2 section, no round-1 line touched.
+
+status: DONE-ACCEPTED (Director IM 21:40: "py-modules split e00ecebd ACCEPTED"). Lane moved to the D15 phone rounds per D15-codeline-w1b.md — heartbeat there.

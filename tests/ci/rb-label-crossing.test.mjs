@@ -27,10 +27,13 @@
  *
  * DRIVER BOUNDS (ORDERS Nov 1 07:27 — the ar390 hang lesson): a FRESH
  * browser per viewport pass, closed after; EVERY goto/fonts/probe/
- * screenshot op is bounded at 30 s with logged errors; a hung op is
- * logged, its page SKIPPED (browser relaunched) and the skip count is
- * disclosed in the run summary — the run never stops on a wedged state.
- * Bounds are driver hygiene only; the detector math is unchanged.
+ * screenshot/close op is bounded at 30 s with logged errors; a hung op is
+ * logged, its page SKIPPED, the browser relaunched (SIGKILL on a hung
+ * close) AND the standalone server restarted (the wedged party is often
+ * the server — a stalled font request poisons every later page) — the
+ * skip count is disclosed in the run summary. The run never stops on a
+ * wedged state. Bounds are driver hygiene only; the detector math is
+ * unchanged.
  *
  * STEP COUNTS are derived at runtime from the content record (14 concepts ×
  * 5 steps + rb-kinematics × 6) — no hardcoded step table to drift.
@@ -82,6 +85,12 @@ const SETTLE_MS = 2400;  // past every one-shot entrance at reduce (d18 bar)
 const SHOT_CAP = 80;     // birth-run evidence screenshots
 const HUNG_MS = 30_000;  // per-op bound (ORDERS 07:27) — skip, never stop
 const FONTS_MS = 6_000;  // in-page fonts.ready cap (the ar390 lesson)
+/* RB_VW=390 — a per-VIEWPORT slice for the chunked birth run (the 10-min
+   tool-limit discipline: one slice cannot poison the next; the full corpus
+   is the default when unset). Driver knob only — the detector is identical
+   on every slice, and the slices' rows union into one catalog. */
+const VW_FILTER = parseInt(process.env.RB_VW || "0", 10);
+const VIEWPORTS_RUN = VIEWPORTS.filter(([w]) => !VW_FILTER || w === VW_FILTER);
 
 /* CONCEPTS=rb-frames — a per-concept filter for fix-round verification
    and the chunked birth run (the 10-min tool-limit discipline); the full
@@ -114,6 +123,19 @@ const closeHard = async (b, label) => {
     console.log(`  [skip] ${label} hung — SIGKILL the browser process, disclosed (ORDERS 07:27)`);
     try { b.process()?.kill("SIGKILL"); } catch {}
   }
+};
+
+/* restartServer() — after a wedged op the standalone server is often the
+   poisoned party (a font request that never completes stalls every later
+   page); stop it and spawn a fresh one (the build is reused, ~3 s). */
+const restartServer = async () => {
+  try { await server.stop(); } catch {}
+  const fresh = await ensureStandaloneServer();
+  server.base = fresh.base;
+  server.logs = fresh.logs;
+  server.up = fresh.up;
+  if (!fresh.up) { console.log("  [skip] the standalone server did not come back — pass abandoned"); return false; }
+  return true;
 };
 
 /* ---------- in-page probe (runs in the page; self-contained) ---------- */
@@ -391,7 +413,7 @@ if (!skipped) {
     process.exit(1);
   }
 
-  for (const [w, h] of VIEWPORTS) {
+  for (const [w, h] of VIEWPORTS_RUN) {
     for (const lang of ["ar", "en"]) {
       /* a FRESH browser per viewport pass, closed after (ORDERS 07:27):
          ~30-36 navigations per browser, never carried across passes */
@@ -411,6 +433,7 @@ if (!skipped) {
         console.log(`  [skip] ${why} hung >${HUNG_MS / 1000}s — ${lang}@${w} page skipped, browser relaunched (ORDERS 07:27)`);
         await bounded(ctx.close().catch(() => {}), "recover ctx close");
         await closeHard(browser, "recover browser close");
+        if (!(await restartServer())) { ctx = null; page = null; return false; }
         browser = await launchChromium();
         if (!browser) { ctx = null; page = null; return false; }
         ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce", deviceScaleFactor: 1 });
@@ -426,6 +449,7 @@ if (!skipped) {
             const url = `${server.base}/${lang}/${c.course}/${c.id}?step=${n}`;
             const g = await bounded(page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 }), `goto ${c.id} s${n} ${lang}@${w}`);
             if (g && g.__hung) { if (!(await recover(`goto ${c.id} s${n}`))) passDead = true; continue; }
+            if (!g) { rows.push({ id: c.id, vw: w, lang, step: n, kind: "probe-error", detail: "goto failed", sig: "err" }); hungSkips++; await restartServer(); continue; }
             if (g) {
               await page.waitForSelector("svg", { timeout: 20000 }).catch(() => {});
               /* the ar390 lesson: fonts.ready never resolves on some phone
@@ -515,7 +539,7 @@ for (const [k, v] of [...byKind.entries()].sort((a, b) => b[1] - a[1])) console.
 const perConcept = new Map();
 for (const r of rows) perConcept.set(r.id, (perConcept.get(r.id) || 0) + 1);
 console.log(
-  `rb-label-crossing: ${concepts.length} concepts × ${VIEWPORTS.map((v) => v[0]).join("/")} px × ar+en — ` +
+  `rb-label-crossing: ${concepts.length} concepts × ${VIEWPORTS_RUN.map((v) => v[0]).join("/")} px × ar+en — ` +
     `${rows.length} finding row(s) across ${perConcept.size} concepts` +
     (rows.length ? ` (worst: ${[...perConcept.entries()].sort((a, b) => b[1] - a[1])[0].join(" = ")})` : "") +
     (hiddenSkips ? ` — ${hiddenSkips} phoneHidden page(s) skipped-with-reason` : "") +

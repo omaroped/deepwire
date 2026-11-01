@@ -331,6 +331,91 @@ if (!browser) {
       }
     }
 
+    /* ---- F6b: the docked caption card is fully visible in its new home ----
+       ORDERS 12:26 item (a) on the F6 amendment: the old F6 asserted
+       «no clipping, no below-the-fold» for the card, and the amended F6
+       only proves the card is DISJOINT from the stage — nothing proved
+       the docked card is fully visible and unclipped inside the
+       narration card (a scroll container). F6b restores the clipping
+       clause at the card's new home, on the three named rows
+       (router-switch s3, dns s3, rb-fsm s4 — the s4 the red catalog
+       measured as the worst card row among the rb scenes' neighbours),
+       AR AND EN, BOTH portrait viewports:
+         1. the docked card lies inside the narration card's scroll
+            CONTENT (offsetTop ≥ 0 and offsetTop + height ≤
+            scrollHeight — the card is not cut by the container's end);
+         2. its full text is REACHABLE by scrolling (after the
+            container scrolls to its end, the card's bottom edge is
+            inside the container's visible box);
+         3. nothing is CLIPPED (the card's own scrollHeight equals its
+            clientHeight — no internal cut — and its width fits the
+            container).
+       Fail-closed: a missing narration card or docked card is red. */
+    const F6B_ROWS = [
+      { course: "networking", id: "router-switch", step: 3 },
+      { course: "networking", id: "dns", step: 3 },
+      { course: "robotics", id: "rb-fsm", step: 4 },
+    ];
+    const f6bMeasure = () => {
+      const narr = document.querySelector(".concept-overlay-dialog .dw-narr-card");
+      const cap = narr ? narr.querySelector(".dw-scene-cap") : null;
+      if (!narr || !cap) return { narrMissing: !narr, capMissing: !cap };
+      const nr = narr.getBoundingClientRect();
+      const cr = cap.getBoundingClientRect();
+      /* the card's top in the container's CONTENT coordinates — rect
+         diff + scrollTop (scroll-invariant; offsetTop would resolve
+         against the nearest positioned ancestor, not this container) */
+      const contentTop = cr.top - nr.top + narr.scrollTop;
+      const inContent = contentTop >= -1 && contentTop + cap.offsetHeight <= narr.scrollHeight + 1;
+      /* reachability: scroll the container to its end; the card's
+         bottom edge must then be inside the container's visible box */
+      narr.scrollTop = narr.scrollHeight;
+      const cr2 = cap.getBoundingClientRect();
+      const reachable = cr2.bottom <= nr.bottom + 1 && cr2.bottom >= nr.top;
+      const notClipped = cap.scrollHeight <= cap.clientHeight + 1 && cr.width <= nr.width + 1;
+      return {
+        inContent, reachable, notClipped,
+        contentTop: +contentTop.toFixed(1),
+        cardText: (cap.textContent || "").trim().slice(0, 40),
+        card: { t: +cr.top.toFixed(1), b: +cr.bottom.toFixed(1), h: +cr.height.toFixed(1) },
+        narrScroll: `${narr.scrollTop}|${narr.scrollHeight}|${narr.clientHeight}`,
+        cardScroll: `${cap.scrollHeight}|${cap.clientHeight}`,
+      };
+    };
+    const f6bRows = {};
+    census.f6b = f6bRows;
+    for (const vp of VIEWPORTS) {
+      for (const loc of CAP_LOCALES) {
+        for (const r of F6B_ROWS) {
+          const key = `${loc}-${vp.width}-s${r.step}-${r.id}`;
+          const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+          await ctx.addInitScript(SEED);
+          const page = await ctx.newPage();
+          try {
+            await page.goto(`${BASE}/${loc}/${r.course}/${r.id}?step=${r.step}`, { waitUntil: "load", timeout: 30000 });
+            await page.waitForSelector('[role="dialog"]', { timeout: 15000 });
+            await page.waitForTimeout(2200);
+            await page.evaluate(f6bMeasure);
+            await page.waitForTimeout(900);
+            const m = await page.evaluate(f6bMeasure);
+            f6bRows[key] = m;
+            const ok = !!(m.inContent && m.reachable && m.notClipped && m.cardText);
+            if (!ok) {
+              redRows.push(`f6b ${key} ${r.id}: docked card clipped or unreachable`);
+              expect(`f6b ${key} ${r.id}: docked card fully visible in the narration card`, false,
+                `— ${JSON.stringify(m)}`);
+            } else {
+              expect(`f6b ${key} ${r.id}: docked card fully visible in the narration card`, true);
+            }
+          } catch (e) {
+            redRows.push(`f6b ${key} ${r.id}: ERROR ${String(e).slice(0, 80)}`);
+            expect(`f6b ${key} ${r.id}: docked card fully visible in the narration card`, false, String(e).slice(0, 80));
+          }
+          await ctx.close();
+        }
+      }
+    }
+
     if (process.env.FIT_OUT) {
       fs.mkdirSync(path.dirname(path.resolve(process.env.FIT_OUT)), { recursive: true });
       fs.writeFileSync(process.env.FIT_OUT, JSON.stringify(census, null, 1) + "\n");

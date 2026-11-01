@@ -116,3 +116,61 @@ checked against its own caption; MD5SUMS in MD5SUMS-after.txt.
 - The scene svgs keep their authored scale everywhere (the ≥ 12 px
   text floor and w2c's authored viewBox units untouched —
   d18-phone re-ran green).
+
+---
+
+# ADDENDUM — ORDERS 12:26 items (a) + (b) (w0b)
+
+## (a) F6b — the docking clause restored (d18-fit, this round)
+
+The amended F6 proved the card DISJOINT from the stage but nothing
+proved the docked card fully visible and unclipped inside the
+narration card (the Director's 12:26 clip-clause point). **F6b** adds
+exactly that, on the three named rows (router-switch s3, dns s3,
+rb-fsm s4 — AR+EN × 390/360 = 12 rows, law-green-f6b.txt, all green):
+1. the card lies inside the narration card's scroll CONTENT
+   (contentTop ≥ 0 and contentTop + height ≤ scrollHeight);
+2. its full text is REACHABLE (after the container scrolls to its
+   end, the card's bottom edge is inside the container's visible box);
+3. nothing is CLIPPED (the card's scrollHeight == clientHeight, width
+   fits the container).
+Measurement note, disclosed: the first F6b formulation used offsetTop
+(resolves against the nearest POSITIONED ancestor, not the narr card)
+and produced 12 FALSE reds on an uncommitted run — corrected to
+scroll-invariant rect-diff math before landing; the false-red
+artifact (law-red-f6b.txt) was discarded, never committed.
+
+## (b) the (b)-list frames — dns s5 + rb-fsm s2–s4 (40 new PNG)
+
+Shot on the pushed tree (post-4a48c295), same harness, full-hash
+seed, per case: at-rest + caption-scrolled (+ stage-scrolled at 360).
+Every frame VIEWED at 100 % against its caption:
+
+- **dns s5 «The cache» / «الذاكرة المؤقّتة»** — the cache card
+  (example.com · 93.184.216.34), Browser↔Resolver dashed link and the
+  «TTL 3600s» pill whole at 390; the docked panel carries the step's
+  teaching line («الاستعلام الثاني عن الاسم نفسه يجاب فورًا من
+  الذاكرة قبل انتهاء مدة TTL» / "A second lookup … answered instantly
+  from cache until TTL expires") + the Cache row — matching the
+  scene's card. At 360 the at-rest frame shows the scene's top; the
+  stagescroll variant shows Browser/Resolver/TTL whole.
+- **rb-fsm s2 «Mission start and patrol rollout»** — the state map
+  (Idle/Patrol/Obstacle detected/Avoid/Resume) and the robot on its
+  route whole at 390; w5's chips uncovered (the red catalog had the
+  card 323..427 over the chips 345..363). Panel: "a command arrives
+  and the first transition fires: idle to patrol, onto the route" +
+  «مسار الدوربة ●» / "patrol route ●" — matches.
+- **rb-fsm s3 «Sensor event stops motion instantly»** — the robot at
+  the ✗ obstacle whole at 390; panel: "the sensor sees an obstacle —
+  the state flips instantly to obstacle-detected" + the guard chip
+  «يتحقق: يستجيب لما الآن فقط» / "frozen: it answers only now" —
+  matches. 360 stagescroll: robot + obstacle in frame.
+- **rb-fsm s4 «Avoidance detour then route resumption»** — the state
+  map + «الطريق صار حُرًّا» / "path clear" + «التقاط المسار» / "route
+  re-acquired" chips above the purple detour trapezoid whole at 390;
+  panel: "the avoid command, then path-clear — it picks its route
+  back up" + «ينتغرف حق يصحو الطريق ثم يلتقط مساره» / "it swerves
+  until the path clears, then rejoins its route" — matches. 360
+  stagescroll: the trapezoid + obstacle + lower chips in frame.
+
+MD5SUMS-after.txt now covers all 70 PNGs in this folder.

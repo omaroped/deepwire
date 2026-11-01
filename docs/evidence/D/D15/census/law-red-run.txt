@@ -1,0 +1,209 @@
+✓ selftest: isolates are the caption tokens
+✓ selftest: arabic-indic digits normalize
+✓ selftest: binding fires on a real value
+✓ selftest: binding stays silent on an unrelated stage
+… reusing the current standalone build
+✓ the manifest carries the 15 py concepts
+✓ py-variables: content steps are 5×ar + 5×en
+✓ py-types: content steps are 5×ar + 5×en
+✓ py-conditions: content steps are 5×ar + 5×en
+✓ py-loops: content steps are 5×ar + 5×en
+✓ py-functions: content steps are 5×ar + 5×en
+✓ py-lists: content steps are 5×ar + 5×en
+✓ py-dicts: content steps are 5×ar + 5×en
+✓ py-sets: content steps are 5×ar + 5×en
+✓ py-tuples: content steps are 5×ar + 5×en
+✓ py-operators: content steps are 5×ar + 5×en
+✓ py-oop: content steps are 5×ar + 5×en
+✓ py-exceptions: content steps are 5×ar + 5×en
+✓ py-files: content steps are 5×ar + 5×en
+✓ py-modules: content steps are 5×ar + 5×en
+✓ py-libraries: content steps are 5×ar + 5×en
+✓ the standalone production server is up
+CENSUS: 236 failing states across 15/15 concepts (120 seek misses skipped)
+  ⊘ seek miss: py-variables@1440:ar s2 (counter 1/5)
+  ⊘ seek miss: py-variables@1440:ar s3 (counter 1/5)
+  ⊘ seek miss: py-variables@1440:ar s4 (counter 1/5)
+  ⊘ seek miss: py-variables@1440:ar s5 (counter 1/5)
+  ⊘ seek miss: py-types@1440:ar s2 (counter 1/5)
+  ⊘ seek miss: py-types@1440:ar s3 (counter 1/5)
+  ⊘ seek miss: py-types@1440:ar s4 (counter 1/5)
+  ⊘ seek miss: py-types@1440:ar s5 (counter 1/5)
+  ⊘ seek miss: py-operators@1440:ar s2 (counter 1/5)
+  ⊘ seek miss: py-operators@1440:ar s3 (counter 1/5)
+  ⊘ seek miss: py-operators@1440:ar s4 (counter 1/5)
+  ⊘ seek miss: py-operators@1440:ar s5 (counter 1/5)
+  ✗ py-functions@1440:ar s1 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-modules@1440:ar s1 code: no visible data-dw-code island with text
+  ✗ py-modules@1440:ar s1 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-modules@1440:ar s1 bind: caption names ".py"/"mytools.py"/"mytools" — stage shows ""
+  ✗ py-exceptions@1440:ar s1 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-libraries@1440:ar s1 bind: caption names "random"/"random.py" — stage shows "import requests · module"
+  ✗ py-functions@1440:en s1 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-modules@1440:en s1 code: no visible data-dw-code island with text
+  ✗ py-modules@1440:en s1 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-modules@1440:en s1 bind: caption names "The"/"idea"/"Any" — stage shows ""
+  ✗ py-exceptions@1440:en s1 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-variables@390:ar s1 code: no visible data-dw-code island with text
+  ✗ py-variables@390:ar s1 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-variables@390:ar s1 bind: caption names "x"/"x"/"Python" — stage shows ""
+  ✗ py-variables@390:ar s2 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-variables@390:ar s3 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-variables@390:ar s4 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-variables@390:ar s5 code: no visible data-dw-code island with text
+  ✗ py-variables@390:ar s5 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-variables@390:ar s5 bind: caption names "x"/"y"/"x" — stage shows ""
+  ✗ py-types@390:ar s1 active: 2 rows, no highlight bar
+  ✗ py-types@390:ar s1 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-types@390:ar s2 code: no visible data-dw-code island with text
+  ✗ py-types@390:ar s2 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-types@390:ar s2 bind: caption names "int"/"1"/"2" — stage shows ""
+  ✗ py-types@390:ar s3 code: no visible data-dw-code island with text
+  ✗ py-types@390:ar s3 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-types@390:ar s3 bind: caption names "float"/"IEEE 754"/"0.1" — stage shows ""
+  ✗ py-types@390:ar s4 active: 2 rows, no highlight bar
+  ✗ py-types@390:ar s4 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-types@390:ar s5 active: 2 rows, no highlight bar
+  ✗ py-types@390:ar s5 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-operators@390:ar s1 active: 2 rows, no highlight bar
+  ✗ py-operators@390:ar s1 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-operators@390:ar s2 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-operators@390:ar s3 active: 2 rows, no highlight bar
+  ✗ py-operators@390:ar s3 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-operators@390:ar s4 active: 2 rows, no highlight bar
+  ✗ py-operators@390:ar s4 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-operators@390:ar s5 active: 2 rows, no highlight bar
+  ✗ py-operators@390:ar s5 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-conditions@390:ar s1 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-conditions@390:ar s2 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-conditions@390:ar s3 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-conditions@390:ar s4 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-conditions@390:ar s5 active: 2 rows, no highlight bar
+  ✗ py-conditions@390:ar s5 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-loops@390:ar s1 active: 3 rows, no highlight bar
+  ✗ py-loops@390:ar s1 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-loops@390:ar s2 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-loops@390:ar s3 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-loops@390:ar s4 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-loops@390:ar s5 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-functions@390:ar s1 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-functions@390:ar s2 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-functions@390:ar s3 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-functions@390:ar s4 active: 2 rows, no highlight bar
+  ✗ py-functions@390:ar s4 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-functions@390:ar s5 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-lists@390:ar s1 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-lists@390:ar s2 active: 2 rows, no highlight bar
+  ✗ py-lists@390:ar s2 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-lists@390:ar s3 code: no visible data-dw-code island with text
+  ✗ py-lists@390:ar s3 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-lists@390:ar s3 bind: caption names "append"/"pop"/"len 3" — stage shows ""
+  ✗ py-lists@390:ar s4 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-lists@390:ar s5 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-dicts@390:ar s1 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-dicts@390:ar s2 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-dicts@390:ar s3 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-dicts@390:ar s4 active: 2 rows, no highlight bar
+  ✗ py-dicts@390:ar s4 active: 2 rows, no highlight bar
+  ✗ py-dicts@390:ar s4 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-dicts@390:ar s5 active: 2 rows, no highlight bar
+  ✗ py-dicts@390:ar s5 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-sets@390:ar s1 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-sets@390:ar s2 active: 3 rows, no highlight bar
+  ✗ py-sets@390:ar s2 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-sets@390:ar s3 vars: no visible data-dw-vars table with a name/value pair
+  ✗ py-sets@390:ar s4 vars: no visible data-dw-vars table with a name/value pair
+shots: /tmp/dw-census-shots-o6DgqL
+BIRTH MODE — freeze this catalog into PY_CENSUS_RED next commit:
+{
+ "py-functions@1440:ar:vars": 1,
+ "py-modules@1440:ar:code": 1,
+ "py-modules@1440:ar:vars": 1,
+ "py-modules@1440:ar:bind": 1,
+ "py-exceptions@1440:ar:vars": 1,
+ "py-libraries@1440:ar:bind": 1,
+ "py-functions@1440:en:vars": 1,
+ "py-modules@1440:en:code": 1,
+ "py-modules@1440:en:vars": 1,
+ "py-modules@1440:en:bind": 1,
+ "py-exceptions@1440:en:vars": 1,
+ "py-variables@390:ar:code": 2,
+ "py-variables@390:ar:vars": 5,
+ "py-variables@390:ar:bind": 2,
+ "py-types@390:ar:active": 3,
+ "py-types@390:ar:vars": 5,
+ "py-types@390:ar:code": 2,
+ "py-types@390:ar:bind": 2,
+ "py-operators@390:ar:active": 4,
+ "py-operators@390:ar:vars": 5,
+ "py-conditions@390:ar:vars": 5,
+ "py-conditions@390:ar:active": 1,
+ "py-loops@390:ar:active": 1,
+ "py-loops@390:ar:vars": 5,
+ "py-functions@390:ar:vars": 5,
+ "py-functions@390:ar:active": 1,
+ "py-lists@390:ar:vars": 5,
+ "py-lists@390:ar:active": 1,
+ "py-lists@390:ar:code": 1,
+ "py-lists@390:ar:bind": 1,
+ "py-dicts@390:ar:vars": 5,
+ "py-dicts@390:ar:active": 3,
+ "py-sets@390:ar:vars": 5,
+ "py-sets@390:ar:active": 1,
+ "py-sets@390:ar:code": 1,
+ "py-sets@390:ar:bind": 1,
+ "py-tuples@390:ar:vars": 5,
+ "py-oop@390:ar:vars": 5,
+ "py-oop@390:ar:active": 1,
+ "py-modules@390:ar:vars": 4,
+ "py-files@390:ar:vars": 5,
+ "py-files@390:ar:bind": 2,
+ "py-files@390:ar:code": 1,
+ "py-exceptions@390:ar:vars": 5,
+ "py-exceptions@390:ar:active": 2,
+ "py-exceptions@390:ar:bind": 1,
+ "py-libraries@390:ar:code": 2,
+ "py-libraries@390:ar:vars": 5,
+ "py-libraries@390:ar:bind": 2,
+ "py-variables@390:en:code": 2,
+ "py-variables@390:en:vars": 5,
+ "py-variables@390:en:bind": 2,
+ "py-types@390:en:active": 3,
+ "py-types@390:en:vars": 5,
+ "py-types@390:en:code": 2,
+ "py-types@390:en:bind": 2,
+ "py-operators@390:en:active": 4,
+ "py-operators@390:en:vars": 5,
+ "py-conditions@390:en:vars": 5,
+ "py-conditions@390:en:active": 1,
+ "py-loops@390:en:active": 1,
+ "py-loops@390:en:vars": 5,
+ "py-loops@390:en:bind": 1,
+ "py-functions@390:en:vars": 5,
+ "py-functions@390:en:active": 1,
+ "py-lists@390:en:vars": 5,
+ "py-lists@390:en:active": 1,
+ "py-lists@390:en:code": 1,
+ "py-lists@390:en:bind": 1,
+ "py-dicts@390:en:vars": 5,
+ "py-dicts@390:en:active": 3,
+ "py-sets@390:en:vars": 5,
+ "py-sets@390:en:active": 1,
+ "py-sets@390:en:code": 1,
+ "py-sets@390:en:bind": 1,
+ "py-tuples@390:en:vars": 5,
+ "py-oop@390:en:vars": 5,
+ "py-oop@390:en:active": 1,
+ "py-modules@390:en:vars": 4,
+ "py-files@390:en:vars": 5,
+ "py-files@390:en:bind": 2,
+ "py-files@390:en:code": 1,
+ "py-exceptions@390:en:vars": 5,
+ "py-exceptions@390:en:active": 2,
+ "py-exceptions@390:en:bind": 1,
+ "py-libraries@390:en:code": 2,
+ "py-libraries@390:en:vars": 5,
+ "py-libraries@390:en:bind": 2
+}
+✗ birth mode: 236 red states catalogued (freeze them, then fix one concept per commit) — got false, want true
+py-code-census: 236 RED states (birth catalog / ratchet mode)

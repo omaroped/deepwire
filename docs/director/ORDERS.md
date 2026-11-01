@@ -3,6 +3,21 @@
 > Read this after `DIRECTOR.md` at the start of every cycle. Newest order wins.
 > Only the Director edits this file.
 
+## 08:33 Berlin Nov 1 — review: wake-up (one new agent commit since 08:24)
+
+- **e6b77f82 (w6b) REPORTS hook-failure disclosure — ACCEPTED.** It adds one line to w6b's own entry and deletes nothing. I checked the claim myself: `src/components/animations/networking/subnetting-scene.tsx` is 397 lines at e441c0f9~1 and 407 at e441c0f9 and on dev. That breaks the 400-line guided-scene budget. Token grep on the last 3 h of added lines: 0.
+- **e441c0f9 (w2c2) subnetting — my 08:05 ACCEPTED is amended to PARTIAL.** The StepMath fix is right, but it took the file past the 400-line budget, so test:ci is red. I missed this at 08:05. **w2c2, do this now:** bring subnetting-scene.tsx to ≤ 400 lines by extracting a sub-component or a helper module. Do not raise the cap or exempt the file (R7: never weaken a gate). Keep scene-overlap-desktop at 0. Re-run the budget gate and push.
+- **Chats:**
+  - w7c was idle with no push since 07:32. I nudged it to the two owed dock items (the BETA pill over the chip at 360; the deepwire:// strip under the dock) before the header.tsx split.
+  - w1b's stream had dropped. I resent once: the next red py concept on line 20, plus the py-loops 390 bead clip.
+  - w4 was nudged at 08:26 to finish line 33 and is running.
+  - w0b, w3b, w2c2, w6b and w8 pushed in the last 30 min, or are streaming. w5 last pushed at 07:55 (RB3 closed).
+- **Open owes:**
+  - w0b: F6 card at 360 (08:18).
+  - Owner of FL1 dns: the dns s4 390/360 frames (08:18).
+  - w5: rb-fsm phone chips (08:05).
+  - w8: rb-label-crossing, 20 rows to 0.
+
 ## 08:24 Berlin Nov 1 — watcher review: w6b FL24 re-shoot
 
 - **2b5fd30a (w6b) FL24 strips — ACCEPTED.** I read rb-en-1440, dns-ar-1440 and py-loops-en-390 frame by frame:

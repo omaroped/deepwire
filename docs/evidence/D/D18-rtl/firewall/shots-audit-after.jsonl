@@ -1,0 +1,8 @@
+{"file":"after-1440-ar-s1.png","url":"http://127.0.0.1:40685/ar/networking/firewall?step=1","vp":{"width":1440,"height":900},"probe":null}
+{"file":"after-390-ar-s1.png","url":"http://127.0.0.1:40685/ar/networking/firewall?step=1","vp":{"width":390,"height":844},"probe":{"الشبكة الداخلية":{"cx":300.6,"cy":288.2},"الإنترنت":{"cx":82.3,"cy":379.7}}}
+{"file":"after-360-ar-s1.png","url":"http://127.0.0.1:40685/ar/networking/firewall?step=1","vp":{"width":360,"height":740},"probe":{"الشبكة الداخلية":{"cx":276.3,"cy":283.1},"الإنترنت":{"cx":77.3,"cy":367.1}}}
+{"file":"after-1440-en-s1.png","url":"http://127.0.0.1:40685/en/networking/firewall?step=1","vp":{"width":1440,"height":900},"probe":null}
+{"file":"after-390-en-s1.png","url":"http://127.0.0.1:40685/en/networking/firewall?step=1","vp":{"width":390,"height":844},"probe":{"الشبكة الداخلية":null,"الإنترنت":null}}
+{"file":"after-360-en-s1.png","url":"http://127.0.0.1:40685/en/networking/firewall?step=1","vp":{"width":360,"height":740},"probe":{"الشبكة الداخلية":null,"الإنترنت":null}}
+{"file":"after-ss-360-ar-s1.png","url":"http://127.0.0.1:41233/ar/networking/firewall?step=1","vp":{"width":360,"height":740},"probe":{"الشبكة الداخلية":{"cx":276.3,"cy":240.1},"الإنترنت":{"cx":77.3,"cy":324.1}}}
+{"file":"after-390-ar-s3.png","url":"http://127.0.0.1:37287/ar/networking/firewall?step=3","vp":{"width":390,"height":844},"probe":{"طلب خارج":{"cx":268.9,"cy":303.2}}}

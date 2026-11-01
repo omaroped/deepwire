@@ -28,9 +28,27 @@
 import type { ReactNode } from "react";
 import type { FirewallLabels } from "./firewall-labels";
 
-export {
-  MStepWall, MStepRules, MStepStateless, MStepStateful, MStepDefault,
-} from "./firewall-scene-mobile-steps";
+/* D18-rtl (w4d, FL47): AR renders the MIRRORED steps (the internal
+   network on the RTL start side — the tcp-udp/dhcp switcher shape;
+   the labels tree carries the lang key). */
+import { MStepWall as MStepWallEn, MStepRules as MStepRulesEn, MStepStateless as MStepStatelessEn, MStepStateful as MStepStatefulEn, MStepDefault as MStepDefaultEn } from "./firewall-scene-mobile-steps";
+import { MStepWall as MStepWallAr, MStepRules as MStepRulesAr, MStepStateless as MStepStatelessAr, MStepStateful as MStepStatefulAr, MStepDefault as MStepDefaultAr } from "./firewall-scene-mobile-steps-ar";
+
+export function MStepWall({ labels: L }: { labels: FirewallLabels }) {
+  return L.lang === "ar" ? <MStepWallAr labels={L} /> : <MStepWallEn labels={L} />;
+}
+export function MStepRules({ labels: L }: { labels: FirewallLabels }) {
+  return L.lang === "ar" ? <MStepRulesAr labels={L} /> : <MStepRulesEn labels={L} />;
+}
+export function MStepStateless({ labels: L }: { labels: FirewallLabels }) {
+  return L.lang === "ar" ? <MStepStatelessAr labels={L} /> : <MStepStatelessEn labels={L} />;
+}
+export function MStepStateful({ labels: L }: { labels: FirewallLabels }) {
+  return L.lang === "ar" ? <MStepStatefulAr labels={L} /> : <MStepStatefulEn labels={L} />;
+}
+export function MStepDefault({ labels: L }: { labels: FirewallLabels }) {
+  return L.lang === "ar" ? <MStepDefaultAr labels={L} /> : <MStepDefaultEn labels={L} />;
+}
 
 /** Phone chrome for the firewall scene: 16 px title header + DWG
  * tag, then the active M-step (stage SVG over teaching panel). */

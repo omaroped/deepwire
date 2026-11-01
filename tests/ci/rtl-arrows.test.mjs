@@ -104,6 +104,25 @@ const RTL_SCENE_PINS = [
     id: "vpn",
     probes: ["startRightOfEnd:جهازكم|خادم داخلي@1", "startRightOfEnd:جهازكم|بوابة VPN@3"],
   },
+  /* w4d (FL47 commit 2): the internal network «الشبكة الداخلية» sits
+     LEFT of «الإنترنت» on the pre-fix tree — the wall's outgoing
+     request (طلب خارج) flows left→right, the LTR direction (the
+     published "طلب خارج left-flowing" defect). Lands WITH its AR
+     mirror (firewall-scene-mobile-steps-ar.tsx). */
+  {
+    id: "firewall",
+    probes: ["startRightOfEnd:الشبكة الداخلية|الإنترنت@1"],
+  },
+  /* w4d (FL47 commit 3): http-https — the browser «المتصفح» sits LEFT
+     of «الخادم» (s1, the LTR request direction), and the verb (s3)
+     and status-code (s4) 2×2 grids read LTR column order — GET/200
+     top-LEFT where Arabic reads the first card top-RIGHT (the
+     published "verb table (LTR column order)" defect). Land WITH the
+     AR mirror (http-https-scene-mobile-steps-ar.tsx). */
+  {
+    id: "http-https",
+    probes: ["startRightOfEnd:المتصفح|الخادم@1", "startRightOfEnd:GET|POST@3", "startRightOfEnd:200|301@4"],
+  },
 ];
 
 const ids = Object.keys(CONCEPT_SEEDS).filter((x) => !isPhoneHidden(x));

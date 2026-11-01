@@ -1,0 +1,374 @@
+… reusing the current standalone build
+✓ L1 390: census covers 44 phone-visible concepts
+✓ L1 390 /ar/networking/ip-address: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/ip-address: prev+next icons mirrored
+✓ L2 390 /ar/networking/ip-address: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/ip-address: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/dns: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/dns: prev+next icons mirrored
+✓ L2 390 /ar/networking/dns: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/dns: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/ports: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/ports: prev+next icons mirrored
+✓ L2 390 /ar/networking/ports: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/ports: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/mac-address: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/mac-address: prev+next icons mirrored
+✓ L2 390 /ar/networking/mac-address: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/mac-address: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/packets: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/packets: prev+next icons mirrored
+✓ L2 390 /ar/networking/packets: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/packets: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/dhcp: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/dhcp: prev+next icons mirrored
+✓ L2 390 /ar/networking/dhcp: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/dhcp: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/osi: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/osi: prev+next icons mirrored
+✓ L2 390 /ar/networking/osi: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/osi: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/subnetting: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/subnetting: prev+next icons mirrored
+✓ L2 390 /ar/networking/subnetting: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/subnetting: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/router-switch: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/router-switch: prev+next icons mirrored
+✓ L2 390 /ar/networking/router-switch: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/router-switch: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/tcp-udp: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/tcp-udp: prev+next icons mirrored
+✓ L2 390 /ar/networking/tcp-udp: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/tcp-udp: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/http-https: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/http-https: prev+next icons mirrored
+✓ L2 390 /ar/networking/http-https: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/http-https: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/tls: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/tls: prev+next icons mirrored
+✓ L2 390 /ar/networking/tls: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/tls: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/firewall: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/firewall: prev+next icons mirrored
+✓ L2 390 /ar/networking/firewall: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/firewall: fills anchor to the RIGHT edge
+✓ L1 390 /ar/networking/vpn: next LEFT of prev (rtl order)
+✓ L1 390 /ar/networking/vpn: prev+next icons mirrored
+✓ L2 390 /ar/networking/vpn: step-1 segment RIGHTMOST
+✓ L2 390 /ar/networking/vpn: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-see-think-act: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-see-think-act: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-see-think-act: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-see-think-act: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-actuators: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-actuators: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-actuators: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-actuators: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-sensors: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-sensors: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-sensors: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-sensors: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-pid: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-pid: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-pid: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-pid: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-fsm: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-fsm: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-fsm: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-fsm: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-frames: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-frames: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-frames: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-frames: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-kinematics: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-kinematics: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-kinematics: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-kinematics: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-ik: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-ik: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-ik: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-ik: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-localization: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-localization: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-localization: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-localization: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-slam: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-slam: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-slam: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-slam: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-planning: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-planning: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-planning: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-planning: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-vision: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-vision: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-vision: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-vision: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-ros: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-ros: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-ros: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-ros: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-ai: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-ai: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-ai: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-ai: fills anchor to the RIGHT edge
+✓ L1 390 /ar/robotics/rb-safety: next LEFT of prev (rtl order)
+✓ L1 390 /ar/robotics/rb-safety: prev+next icons mirrored
+✓ L2 390 /ar/robotics/rb-safety: step-1 segment RIGHTMOST
+✓ L2 390 /ar/robotics/rb-safety: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-variables: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-variables: prev+next icons mirrored
+✓ L2 390 /ar/python/py-variables: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-variables: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-types: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-types: prev+next icons mirrored
+✓ L2 390 /ar/python/py-types: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-types: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-operators: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-operators: prev+next icons mirrored
+✓ L2 390 /ar/python/py-operators: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-operators: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-conditions: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-conditions: prev+next icons mirrored
+✓ L2 390 /ar/python/py-conditions: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-conditions: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-loops: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-loops: prev+next icons mirrored
+✓ L2 390 /ar/python/py-loops: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-loops: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-functions: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-functions: prev+next icons mirrored
+✓ L2 390 /ar/python/py-functions: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-functions: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-lists: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-lists: prev+next icons mirrored
+✓ L2 390 /ar/python/py-lists: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-lists: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-dicts: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-dicts: prev+next icons mirrored
+✓ L2 390 /ar/python/py-dicts: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-dicts: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-sets: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-sets: prev+next icons mirrored
+✓ L2 390 /ar/python/py-sets: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-sets: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-tuples: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-tuples: prev+next icons mirrored
+✓ L2 390 /ar/python/py-tuples: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-tuples: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-oop: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-oop: prev+next icons mirrored
+✓ L2 390 /ar/python/py-oop: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-oop: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-modules: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-modules: prev+next icons mirrored
+✓ L2 390 /ar/python/py-modules: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-modules: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-files: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-files: prev+next icons mirrored
+✓ L2 390 /ar/python/py-files: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-files: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-exceptions: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-exceptions: prev+next icons mirrored
+✓ L2 390 /ar/python/py-exceptions: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-exceptions: fills anchor to the RIGHT edge
+✓ L1 390 /ar/python/py-libraries: next LEFT of prev (rtl order)
+✓ L1 390 /ar/python/py-libraries: prev+next icons mirrored
+✓ L2 390 /ar/python/py-libraries: step-1 segment RIGHTMOST
+✓ L2 390 /ar/python/py-libraries: fills anchor to the RIGHT edge
+✓ L1 360: census covers 44 phone-visible concepts
+✓ L1 360 /ar/networking/ip-address: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/ip-address: prev+next icons mirrored
+✓ L2 360 /ar/networking/ip-address: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/ip-address: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/dns: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/dns: prev+next icons mirrored
+✓ L2 360 /ar/networking/dns: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/dns: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/ports: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/ports: prev+next icons mirrored
+✓ L2 360 /ar/networking/ports: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/ports: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/mac-address: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/mac-address: prev+next icons mirrored
+✓ L2 360 /ar/networking/mac-address: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/mac-address: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/packets: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/packets: prev+next icons mirrored
+✓ L2 360 /ar/networking/packets: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/packets: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/dhcp: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/dhcp: prev+next icons mirrored
+✓ L2 360 /ar/networking/dhcp: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/dhcp: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/osi: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/osi: prev+next icons mirrored
+✓ L2 360 /ar/networking/osi: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/osi: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/subnetting: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/subnetting: prev+next icons mirrored
+✓ L2 360 /ar/networking/subnetting: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/subnetting: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/router-switch: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/router-switch: prev+next icons mirrored
+✓ L2 360 /ar/networking/router-switch: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/router-switch: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/tcp-udp: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/tcp-udp: prev+next icons mirrored
+✓ L2 360 /ar/networking/tcp-udp: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/tcp-udp: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/http-https: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/http-https: prev+next icons mirrored
+✓ L2 360 /ar/networking/http-https: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/http-https: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/tls: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/tls: prev+next icons mirrored
+✓ L2 360 /ar/networking/tls: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/tls: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/firewall: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/firewall: prev+next icons mirrored
+✓ L2 360 /ar/networking/firewall: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/firewall: fills anchor to the RIGHT edge
+✓ L1 360 /ar/networking/vpn: next LEFT of prev (rtl order)
+✓ L1 360 /ar/networking/vpn: prev+next icons mirrored
+✓ L2 360 /ar/networking/vpn: step-1 segment RIGHTMOST
+✓ L2 360 /ar/networking/vpn: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-see-think-act: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-see-think-act: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-see-think-act: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-see-think-act: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-actuators: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-actuators: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-actuators: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-actuators: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-sensors: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-sensors: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-sensors: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-sensors: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-pid: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-pid: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-pid: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-pid: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-fsm: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-fsm: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-fsm: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-fsm: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-frames: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-frames: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-frames: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-frames: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-kinematics: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-kinematics: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-kinematics: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-kinematics: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-ik: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-ik: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-ik: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-ik: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-localization: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-localization: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-localization: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-localization: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-slam: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-slam: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-slam: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-slam: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-planning: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-planning: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-planning: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-planning: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-vision: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-vision: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-vision: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-vision: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-ros: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-ros: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-ros: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-ros: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-ai: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-ai: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-ai: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-ai: fills anchor to the RIGHT edge
+✓ L1 360 /ar/robotics/rb-safety: next LEFT of prev (rtl order)
+✓ L1 360 /ar/robotics/rb-safety: prev+next icons mirrored
+✓ L2 360 /ar/robotics/rb-safety: step-1 segment RIGHTMOST
+✓ L2 360 /ar/robotics/rb-safety: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-variables: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-variables: prev+next icons mirrored
+✓ L2 360 /ar/python/py-variables: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-variables: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-types: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-types: prev+next icons mirrored
+✓ L2 360 /ar/python/py-types: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-types: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-operators: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-operators: prev+next icons mirrored
+✓ L2 360 /ar/python/py-operators: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-operators: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-conditions: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-conditions: prev+next icons mirrored
+✓ L2 360 /ar/python/py-conditions: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-conditions: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-loops: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-loops: prev+next icons mirrored
+✓ L2 360 /ar/python/py-loops: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-loops: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-functions: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-functions: prev+next icons mirrored
+✓ L2 360 /ar/python/py-functions: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-functions: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-lists: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-lists: prev+next icons mirrored
+✓ L2 360 /ar/python/py-lists: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-lists: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-dicts: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-dicts: prev+next icons mirrored
+✓ L2 360 /ar/python/py-dicts: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-dicts: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-sets: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-sets: prev+next icons mirrored
+✓ L2 360 /ar/python/py-sets: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-sets: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-tuples: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-tuples: prev+next icons mirrored
+✓ L2 360 /ar/python/py-tuples: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-tuples: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-oop: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-oop: prev+next icons mirrored
+✓ L2 360 /ar/python/py-oop: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-oop: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-modules: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-modules: prev+next icons mirrored
+✓ L2 360 /ar/python/py-modules: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-modules: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-files: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-files: prev+next icons mirrored
+✓ L2 360 /ar/python/py-files: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-files: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-exceptions: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-exceptions: prev+next icons mirrored
+✓ L2 360 /ar/python/py-exceptions: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-exceptions: fills anchor to the RIGHT edge
+✓ L1 360 /ar/python/py-libraries: next LEFT of prev (rtl order)
+✓ L1 360 /ar/python/py-libraries: prev+next icons mirrored
+✓ L2 360 /ar/python/py-libraries: step-1 segment RIGHTMOST
+✓ L2 360 /ar/python/py-libraries: fills anchor to the RIGHT edge
+✓ L3 390 dhcp@2: client RIGHT of server (rtl start side)
+✓ L3 390 dhcp@3: client RIGHT of server (rtl start side)
+✓ L3 390 ports: port number RIGHT of service (rtl)
+✓ L3 390 tcp-udp@2: start label RIGHT of end label (rtl sequence)
+✓ L3 390 tcp-udp@3: start label RIGHT of end label (rtl sequence)
+✓ L3 390 tcp-udp@4: start label RIGHT of end label (rtl sequence)
+✗ L3 390 vpn@1: start label RIGHT of end label (rtl sequence) start=75.3 end=287.2
+✗ L3 390 vpn@3: start label RIGHT of end label (rtl sequence) start=61.2 end=328.8
+✗ L3 390 firewall@1: start label RIGHT of end label (rtl sequence) start=89.4 end=307.7
+✓ L3 360 dhcp@2: client RIGHT of server (rtl start side)
+✓ L3 360 dhcp@3: client RIGHT of server (rtl start side)
+✓ L3 360 ports: port number RIGHT of service (rtl)
+✓ L3 360 tcp-udp@2: start label RIGHT of end label (rtl sequence)
+✓ L3 360 tcp-udp@3: start label RIGHT of end label (rtl sequence)
+✓ L3 360 tcp-udp@4: start label RIGHT of end label (rtl sequence)
+✗ L3 360 vpn@1: start label RIGHT of end label (rtl sequence) start=70.9 end=264.1
+✗ L3 360 vpn@3: start label RIGHT of end label (rtl sequence) start=58.1 end=302.4
+✗ L3 360 firewall@1: start label RIGHT of end label (rtl sequence) start=83.8 end=282.7
+rtl-arrows: 6 FAILURES

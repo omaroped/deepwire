@@ -3,6 +3,10 @@
    ============================================================ */
 
 export interface FirewallLabels {
+  /* D18-rtl (w4d): the lang key rides the labels tree — the phone
+     compositions mirror the sequence direction per lang (the tcp-udp/
+     dhcp precedent). */
+  lang: "ar" | "en";
   title: string;
   wallHint: string;
   internalNet: string;
@@ -36,6 +40,7 @@ export interface FirewallLabels {
 
 export const FIREWALL_SCENE_LABELS: Record<"ar" | "en", FirewallLabels> = {
   ar: {
+    lang: "ar",
     title: "جدار الحماية",
     wallHint: "كل الطرق بين النصفين تمر من بوابة واحدة — لا طريق آخر",
     internalNet: "الشبكة الداخلية",
@@ -73,6 +78,7 @@ export const FIREWALL_SCENE_LABELS: Record<"ar" | "en", FirewallLabels> = {
     onlyExceptions: "الاستثناءات وحدها تمر",
   },
   en: {
+    lang: "en",
     title: "Firewall",
     wallHint: "every route between the two halves passes one gate — no other path",
     internalNet: "internal network",

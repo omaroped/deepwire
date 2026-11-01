@@ -4,6 +4,10 @@
 /* ---------- labels ---------- */
 
 export interface TcpUdpLabels {
+  /* D18-rtl (w0b): the lang key rides the labels tree — the phone
+     compositions mirror the sequence direction per lang (the dhcp
+     precedent: dhcp-labels.ts lang key + -ar steps file). */
+  lang: "ar" | "en";
   title: string;
   tcpTraits: string;
   udpTraits: string;
@@ -21,6 +25,7 @@ export interface TcpUdpLabels {
 
 export const TCP_UDP_SCENE_LABELS: Record<"ar" | "en", TcpUdpLabels> = {
   ar: {
+    lang: "ar",
     title: "TCP مقابل UDP",
     tcpTraits: "موثوق · مرتَّب · بطيء نسبيًا",
     udpTraits: "سريع · بلا اتصال · بلا ضمان",
@@ -36,6 +41,7 @@ export const TCP_UDP_SCENE_LABELS: Record<"ar" | "en", TcpUdpLabels> = {
     useCaseHint: "القاعدة: الكمال يختار TCP، والآنية تختار UDP",
   },
   en: {
+    lang: "en",
     title: "TCP vs UDP",
     tcpTraits: "Reliable · ordered · slower",
     udpTraits: "Fast · connectionless · no guarantees",

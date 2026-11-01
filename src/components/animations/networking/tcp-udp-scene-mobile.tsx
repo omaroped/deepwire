@@ -28,9 +28,23 @@
 import type { ReactNode } from "react";
 import type { TcpUdpLabels } from "./tcp-udp-labels";
 
-export {
-  MStepProtocols, MStepHandshake, MStepReliability, MStepSpeed, MStepUseCases,
-} from "./tcp-udp-scene-mobile-steps";
+/* D18-rtl (w0b, GAPS §5.4): AR renders the MIRRORED sequence
+   steps (client on the RTL start side — the dhcp/ports switcher
+   shape; the labels tree carries the lang key). The symmetric
+   stacks (s1 protocol cards, s5 use-case rows) are shared. */
+export { MStepProtocols, MStepUseCases } from "./tcp-udp-scene-mobile-steps";
+import { MStepHandshake as MStepHandshakeEn, MStepReliability as MStepReliabilityEn, MStepSpeed as MStepSpeedEn } from "./tcp-udp-scene-mobile-steps";
+import { MStepHandshake as MStepHandshakeAr, MStepReliability as MStepReliabilityAr, MStepSpeed as MStepSpeedAr } from "./tcp-udp-scene-mobile-steps-ar";
+
+export function MStepHandshake({ labels: L }: { labels: TcpUdpLabels }) {
+  return L.lang === "ar" ? <MStepHandshakeAr labels={L} /> : <MStepHandshakeEn labels={L} />;
+}
+export function MStepReliability({ labels: L }: { labels: TcpUdpLabels }) {
+  return L.lang === "ar" ? <MStepReliabilityAr labels={L} /> : <MStepReliabilityEn labels={L} />;
+}
+export function MStepSpeed({ labels: L }: { labels: TcpUdpLabels }) {
+  return L.lang === "ar" ? <MStepSpeedAr labels={L} /> : <MStepSpeedEn labels={L} />;
+}
 
 /** Phone chrome for the tcp-udp scene: 16 px title header + DWG tag,
  *  then the active M-step (stage SVG over teaching panel). */

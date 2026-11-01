@@ -1,0 +1,7 @@
+c4bb8c4e7aa92d3c6a7c8edfbdbd0c70  before/before-360-ar-s2.png
+932e81881f4fdfcad28c0bbaa841ad07  before/before-390-ar-s2.png
+f905e2de72c7f0e5f2970a488b230b1a  before/before-390-ar-s4.png
+d3c2dd47f288e341be6284e32e801781  after/after-360-ar-s2.png
+ca0b2ddfc56a3cac3821775585ad0619  after/after-390-ar-s2.png
+8656274219f8c86bc1387893e94a301b  after/after-390-ar-s4.png
+1ca72d48ad6854e1df83103a4a45530c  after/after-390-en-s2-regression.png

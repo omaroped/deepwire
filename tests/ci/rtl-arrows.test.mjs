@@ -63,6 +63,11 @@ const NEXT = "الخطوة التالية";
  *                         learner's device).
  *   numbersRightOfService : in the ports table, the port-number label
  *                         bbox centre sits RIGHT of the service label.
+ *   startRightOfEnd:S|E@N : the rendered AR label S (the sequence's
+ *                         start role, e.g. «العميل») bbox centre sits
+ *                         RIGHT of label E's centre on step N — the
+ *                         generic text-pair probe for scenes without
+ *                         role markers (w0b, GAPS §5.4 L3 extension).
  * Probe history: the first red run also carried "wideCardLeft" (the
  * offer bundle card centre left of stage mid) — it was UNSATISFIABLE
  * (the card is symmetric: 110..850, centre = 480 = stage mid exactly,
@@ -75,6 +80,20 @@ const NEXT = "الخطوة التالية";
 const RTL_SCENE_PINS = [
   { id: "dhcp", probes: ["clientRightOfServer@2", "clientRightOfServer@3"] },
   { id: "ports", probes: ["numbersRightOfService@3"] },
+  /* w0b (GAPS §5.4 L3 extension): tcp-udp's s2/s3/s4 sequence
+     diagrams hard-code the client LEFT (cx=120) — the dhcp class.
+     The pin lands WITH its fix (tcp-udp-scene-mobile-steps-ar.tsx,
+     the dhcp/ports AR-mirror shape) — born red first
+     (law-red-rtl-tcp-udp.txt). The next ratchet growth (vpn,
+     firewall, http-https verb table) is published in the claim. */
+  {
+    id: "tcp-udp",
+    probes: [
+      "startRightOfEnd:العميل|الخادم@2",
+      "startRightOfEnd:العميل|الخادم@3",
+      "startRightOfEnd:العميل|الخادم@4",
+    ],
+  },
 ];
 
 const ids = Object.keys(CONCEPT_SEEDS).filter((x) => !isPhoneHidden(x));
@@ -176,13 +195,17 @@ if (!browser) {
       for (const pin of RTL_SCENE_PINS) {
         const course = CONCEPT_SEEDS[pin.id].module;
         for (const probeSpec of pin.probes) {
-          const [probe, stepStr] = probeSpec.split("@");
+          const [probeAndArgs, stepStr] = probeSpec.split("@");
           const step = +stepStr;
+          const colon = probeAndArgs.indexOf(":");
+          const probeName = colon === -1 ? probeAndArgs : probeAndArgs.slice(0, colon);
+          const probeArgs = colon === -1 ? null : probeAndArgs.slice(colon + 1);
+          const probe = probeAndArgs;
           try {
             await page.goto(`${BASE}/ar/${course}/${pin.id}?step=${step}`, { waitUntil: "load", timeout: 30000 });
             await page.waitForSelector('[role="dialog"]', { timeout: 15000 });
             await page.waitForTimeout(700);
-            const m = await page.evaluate((probeName) => {
+            const m = await page.evaluate(({ probeName, probeArgs }) => {
               const dlg = document.querySelector('[role="dialog"]');
               /* the STAGE svg is the 960×540 one — the dialog also holds
                  lucide icon svgs (pause, close, globe…) that must not win */
@@ -204,14 +227,25 @@ if (!browser) {
                 if (!num || !svc) return { err: "no-row-labels", n: texts.map((x) => x.t).slice(0, 12) };
                 return { numCx: +(num.b.x + num.b.width / 2).toFixed(1), svcCx: +(svc.b.x + svc.b.width / 2).toFixed(1) };
               }
+              if (probeArgs) {
+                /* startRightOfEnd:<start>|<end> — the AR role labels are
+                   rendered inside the stage svg (the MStage Lbl texts) */
+                const [startLbl, endLbl] = probeArgs.split("|");
+                const st = texts.find((x) => x.t === startLbl);
+                const en = texts.find((x) => x.t === endLbl);
+                if (!st || !en) return { err: "no-role-labels", want: [startLbl, endLbl], n: texts.map((x) => x.t).slice(0, 14) };
+                return { startCx: +(st.b.x + st.b.width / 2).toFixed(1), endCx: +(en.b.x + en.b.width / 2).toFixed(1) };
+              }
               return { err: "unknown-probe" };
-            }, probe);
+            }, { probeName, probeArgs });
             if (m.err) {
               expect(`L3 ${vp.width} ${pin.id}/${probe}: probe readable`, false, m.err);
             } else if (probe === "clientRightOfServer") {
               expect(`L3 ${vp.width} ${pin.id}@${step}: client RIGHT of server (rtl start side)`, m.phoneCx > m.serverCx, `client=${m.phoneCx} server=${m.serverCx}`);
             } else if (probe === "numbersRightOfService") {
               expect(`L3 ${vp.width} ${pin.id}: port number RIGHT of service (rtl)`, m.numCx > m.svcCx, `num=${m.numCx} svc=${m.svcCx}`);
+            } else if (probeName === "startRightOfEnd") {
+              expect(`L3 ${vp.width} ${pin.id}@${step}: start label RIGHT of end label (rtl sequence)`, m.startCx > m.endCx, `start=${m.startCx} end=${m.endCx}`);
             }
           } catch (e) {
             expect(`L3 ${vp.width} ${pin.id}/${probe}: page loads`, false, String(e).slice(0, 100));

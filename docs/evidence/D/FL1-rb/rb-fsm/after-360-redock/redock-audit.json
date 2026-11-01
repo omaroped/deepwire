@@ -1,139 +1,6 @@
 [
  {
   "lang": "ar",
-  "step": 2,
-  "variant": "rest",
-  "fonts": "loaded",
-  "state": {
-   "stageCardScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 246,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 635,
-    "clientHeight": 198
-   },
-   "svgRect": {
-    "t": 256.2,
-    "b": 429.4,
-    "h": 173.3
-   },
-   "capRect": {
-    "t": 827.1,
-    "b": 957.7,
-    "h": 130.6
-   },
-   "narrCardRect": {
-    "t": 338,
-    "b": 538,
-    "h": 200
-   },
-   "capOpacity": 1,
-   "capInNarr": true,
-   "termsBar": false,
-   "badge": "2/5",
-   "title": "انتقال بدء المهمة وانطلاق الدورية",
-   "caption": "الفكرة: ينقل حدث «بدء المهمة» الروبوت من وضع السكون إلى حالة الدورية النشطة ليبدأ قطع مساره المحدد وفحص حساساته بانتظام.\n\nمثال بالأرقام: يتحرك الروبوت بأبعاد هيكل 0.40 × 0.30 م على طول ممر الدورية من الإحداثي x = 0.30 م إلى 6.50 م، مع تموّج تعليق طفيف بارتفاع 0.05 م (5 سم).\n\nخطأ شائع: الاعتماد على دوال تأخير زمنية جامدة (delay) داخل حالة العمل، مما يعطل استجابة الروبوت للأحداث الطارئة وقراءات الحساسات اللحظية.\n\nفي الواقع: تُنَفَّذ حالة الدورية في روبوتات المستودعات الذكية (AMR) كعقدة ROS 2 تنشر أوامر السرعة عبر /cmd_vel وتراقب إحداثيات الموضع /odom.",
-   "capText": "يصل الأمر فيحدث أول انتقال: من «خامل» إلى «دورية» على المسارمسار الدورية",
-   "capVisibleInViewport": false
-  }
- },
- {
-  "lang": "ar",
-  "step": 2,
-  "variant": "stagescroll",
-  "stageScrolled": {
-   "scrollTop": 110,
-   "scrollHeight": 246,
-   "clientHeight": 136
-  },
-  "state": {
-   "stageCardScroll": {
-    "scrollTop": 110,
-    "scrollHeight": 246,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 635,
-    "clientHeight": 198
-   },
-   "svgRect": {
-    "t": 146.2,
-    "b": 319.4,
-    "h": 173.3
-   },
-   "capRect": {
-    "t": 827.1,
-    "b": 957.7,
-    "h": 130.6
-   },
-   "narrCardRect": {
-    "t": 338,
-    "b": 538,
-    "h": 200
-   },
-   "capOpacity": 1,
-   "capInNarr": true,
-   "termsBar": false,
-   "badge": "2/5",
-   "title": "انتقال بدء المهمة وانطلاق الدورية",
-   "caption": "الفكرة: ينقل حدث «بدء المهمة» الروبوت من وضع السكون إلى حالة الدورية النشطة ليبدأ قطع مساره المحدد وفحص حساساته بانتظام.\n\nمثال بالأرقام: يتحرك الروبوت بأبعاد هيكل 0.40 × 0.30 م على طول ممر الدورية من الإحداثي x = 0.30 م إلى 6.50 م، مع تموّج تعليق طفيف بارتفاع 0.05 م (5 سم).\n\nخطأ شائع: الاعتماد على دوال تأخير زمنية جامدة (delay) داخل حالة العمل، مما يعطل استجابة الروبوت للأحداث الطارئة وقراءات الحساسات اللحظية.\n\nفي الواقع: تُنَفَّذ حالة الدورية في روبوتات المستودعات الذكية (AMR) كعقدة ROS 2 تنشر أوامر السرعة عبر /cmd_vel وتراقب إحداثيات الموضع /odom.",
-   "capText": "يصل الأمر فيحدث أول انتقال: من «خامل» إلى «دورية» على المسارمسار الدورية",
-   "capVisibleInViewport": false
-  }
- },
- {
-  "lang": "ar",
-  "step": 2,
-  "variant": "caption",
-  "capScrolled": {
-   "tag": "DIV.dw-narr-card rounded-xl border border-[v",
-   "scrollTop": 437,
-   "scrollHeight": 635,
-   "clientHeight": 198
-  },
-  "capVisibleInViewport": true,
-  "state": {
-   "stageCardScroll": {
-    "scrollTop": 110,
-    "scrollHeight": 246,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 437,
-    "scrollHeight": 635,
-    "clientHeight": 198
-   },
-   "svgRect": {
-    "t": 146.2,
-    "b": 319.4,
-    "h": 173.3
-   },
-   "capRect": {
-    "t": 390.1,
-    "b": 520.7,
-    "h": 130.6
-   },
-   "narrCardRect": {
-    "t": 338,
-    "b": 538,
-    "h": 200
-   },
-   "capOpacity": 1,
-   "capInNarr": true,
-   "termsBar": false,
-   "badge": "2/5",
-   "title": "انتقال بدء المهمة وانطلاق الدورية",
-   "caption": "الفكرة: ينقل حدث «بدء المهمة» الروبوت من وضع السكون إلى حالة الدورية النشطة ليبدأ قطع مساره المحدد وفحص حساساته بانتظام.\n\nمثال بالأرقام: يتحرك الروبوت بأبعاد هيكل 0.40 × 0.30 م على طول ممر الدورية من الإحداثي x = 0.30 م إلى 6.50 م، مع تموّج تعليق طفيف بارتفاع 0.05 م (5 سم).\n\nخطأ شائع: الاعتماد على دوال تأخير زمنية جامدة (delay) داخل حالة العمل، مما يعطل استجابة الروبوت للأحداث الطارئة وقراءات الحساسات اللحظية.\n\nفي الواقع: تُنَفَّذ حالة الدورية في روبوتات المستودعات الذكية (AMR) كعقدة ROS 2 تنشر أوامر السرعة عبر /cmd_vel وتراقب إحداثيات الموضع /odom.",
-   "capText": "يصل الأمر فيحدث أول انتقال: من «خامل» إلى «دورية» على المسارمسار الدورية",
-   "capVisibleInViewport": true
-  }
- },
- {
-  "lang": "ar",
   "step": 3,
   "variant": "rest",
   "fonts": "loaded",
@@ -395,139 +262,6 @@
    "title": "مناورة التفادي ثم استئناف المسار",
    "caption": "الفكرة: تفتح حالة الخطر مخرجًا مدروسًا بنقل الروبوت إلى «تفادي» لتجاوز العائق، ثم إلى «استئناف» فور خلو المسار ليعود إلى خط سيره الأصلي.\n\nمثال بالأرقام: ينعطف الروبوت عبر 4 نقاط مسار ليرتفع إلى y = 0.60 م مجتازًا العائق ذا الارتفاع 0.30 م بهامش خلوص رأسي 0.15 م خلال 3.2 ثانية، قبل العودة إلى خط y = 0.\n\nخطأ شائع: نسيان إضافة حالة وسيطة للاستئناف والعودة للمسار، مما يدفع الروبوت للدوران الدائري أو تجاوز الهدف النهائي بعد تفادي العقبة.\n\nفي الواقع: تستخدم مكتبات السلوك المتقدمة مثل BehaviorTree.CPP أو SMACH في ROS 2 آلات حالات هرمية (HFSM) للتعافي والتفادي التلقائي في البيئات الديناميكية.",
    "capText": "أمر التفادي ثم «الطريق صار حرًا» — فيلتقط مساره من جديدينحرف حتى يصفو الطريق ثم يلتقط مساره",
-   "capVisibleInViewport": true
-  }
- },
- {
-  "lang": "en",
-  "step": 2,
-  "variant": "rest",
-  "fonts": "loaded",
-  "state": {
-   "stageCardScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 239,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 766,
-    "clientHeight": 198
-   },
-   "svgRect": {
-    "t": 249,
-    "b": 422.3,
-    "h": 173.3
-   },
-   "capRect": {
-    "t": 940,
-    "b": 1088.6,
-    "h": 148.6
-   },
-   "narrCardRect": {
-    "t": 338,
-    "b": 538,
-    "h": 200
-   },
-   "capOpacity": 1,
-   "capInNarr": true,
-   "termsBar": false,
-   "badge": "2/5",
-   "title": "Mission start and patrol rollout",
-   "caption": "The idea: The «mission start» event transitions the robot from resting idle into active patrol, where it advances along its planned route while continuously sampling sensors.\n\nWorked example: The robot, sized at 0.40 × 0.30 m chassis dimensions, traverses the patrol corridor from x = 0.30 m to 6.50 m with a gentle 0.05 m (5 cm) suspension bob.\n\nCommon mistake: Using blocking delay functions inside the execution state, which blinds the robot to incoming emergency events and instantaneous sensor updates.\n\nIn real life: Autonomous mobile robots (AMRs) in smart warehouses execute patrol as a ROS 2 node publishing velocity commands over /cmd_vel while tracking /odom coordinates.",
-   "capText": "a command arrives and the first transition fires: idle to patrol, onto the routepatrol route",
-   "capVisibleInViewport": false
-  }
- },
- {
-  "lang": "en",
-  "step": 2,
-  "variant": "stagescroll",
-  "stageScrolled": {
-   "scrollTop": 103,
-   "scrollHeight": 239,
-   "clientHeight": 136
-  },
-  "state": {
-   "stageCardScroll": {
-    "scrollTop": 103,
-    "scrollHeight": 239,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 0,
-    "scrollHeight": 766,
-    "clientHeight": 198
-   },
-   "svgRect": {
-    "t": 146,
-    "b": 319.3,
-    "h": 173.3
-   },
-   "capRect": {
-    "t": 940,
-    "b": 1088.6,
-    "h": 148.6
-   },
-   "narrCardRect": {
-    "t": 338,
-    "b": 538,
-    "h": 200
-   },
-   "capOpacity": 1,
-   "capInNarr": true,
-   "termsBar": false,
-   "badge": "2/5",
-   "title": "Mission start and patrol rollout",
-   "caption": "The idea: The «mission start» event transitions the robot from resting idle into active patrol, where it advances along its planned route while continuously sampling sensors.\n\nWorked example: The robot, sized at 0.40 × 0.30 m chassis dimensions, traverses the patrol corridor from x = 0.30 m to 6.50 m with a gentle 0.05 m (5 cm) suspension bob.\n\nCommon mistake: Using blocking delay functions inside the execution state, which blinds the robot to incoming emergency events and instantaneous sensor updates.\n\nIn real life: Autonomous mobile robots (AMRs) in smart warehouses execute patrol as a ROS 2 node publishing velocity commands over /cmd_vel while tracking /odom coordinates.",
-   "capText": "a command arrives and the first transition fires: idle to patrol, onto the routepatrol route",
-   "capVisibleInViewport": false
-  }
- },
- {
-  "lang": "en",
-  "step": 2,
-  "variant": "caption",
-  "capScrolled": {
-   "tag": "DIV.dw-narr-card rounded-xl border border-[v",
-   "scrollTop": 568,
-   "scrollHeight": 766,
-   "clientHeight": 198
-  },
-  "capVisibleInViewport": true,
-  "state": {
-   "stageCardScroll": {
-    "scrollTop": 103,
-    "scrollHeight": 239,
-    "clientHeight": 136
-   },
-   "narrScroll": {
-    "scrollTop": 568,
-    "scrollHeight": 766,
-    "clientHeight": 198
-   },
-   "svgRect": {
-    "t": 146,
-    "b": 319.3,
-    "h": 173.3
-   },
-   "capRect": {
-    "t": 372,
-    "b": 520.6,
-    "h": 148.6
-   },
-   "narrCardRect": {
-    "t": 338,
-    "b": 538,
-    "h": 200
-   },
-   "capOpacity": 1,
-   "capInNarr": true,
-   "termsBar": false,
-   "badge": "2/5",
-   "title": "Mission start and patrol rollout",
-   "caption": "The idea: The «mission start» event transitions the robot from resting idle into active patrol, where it advances along its planned route while continuously sampling sensors.\n\nWorked example: The robot, sized at 0.40 × 0.30 m chassis dimensions, traverses the patrol corridor from x = 0.30 m to 6.50 m with a gentle 0.05 m (5 cm) suspension bob.\n\nCommon mistake: Using blocking delay functions inside the execution state, which blinds the robot to incoming emergency events and instantaneous sensor updates.\n\nIn real life: Autonomous mobile robots (AMRs) in smart warehouses execute patrol as a ROS 2 node publishing velocity commands over /cmd_vel while tracking /odom coordinates.",
-   "capText": "a command arrives and the first transition fires: idle to patrol, onto the routepatrol route",
    "capVisibleInViewport": true
   }
  },
@@ -795,6 +529,394 @@
    "caption": "The idea: Obstacle detection opens a dedicated exit to «avoid» for circumventing the blockage, transitioning to «resume» once clear to rejoin the nominal path.\n\nWorked example: The robot maneuvers through 4 detour waypoints rising to y = 0.60 m, clearing the 0.30 m obstacle by a 0.15 m top margin over 3.2 seconds before returning to y = 0.\n\nCommon mistake: Omitting a dedicated resumption state after obstacle avoidance, causing the robot to orbit aimlessly or overshoot the goal when attempting to rejoin the path.\n\nIn real life: Advanced robotics frameworks like BehaviorTree.CPP or ROS 2 SMACH use hierarchical state machines (HFSM) for structured recovery and obstacle circumvention.",
    "capText": "the avoid command, then path-clear — it picks its route back upit swerves until the path clears, then rejoins its route",
    "capVisibleInViewport": true
+  }
+ },
+ {
+  "lang": "ar",
+  "step": 2,
+  "variant": "rest",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": {
+    "t": 256.2,
+    "b": 429.4,
+    "h": 173.3
+   },
+   "capRect": {
+    "t": 338,
+    "b": 538,
+    "h": 200
+   },
+   "termsBar": false,
+   "badge": "2/5",
+   "title": "انتقال بدء المهمة وانطلاق الدورية",
+   "caption": "الفكرة: ينقل حدث «بدء المهمة» الروبوت من وضع السكون إلى حالة الدورية النشطة ليبدأ قطع مساره المحدد وفحص حساساته بانتظام.\n\nمثال بالأرقام: يتحرك الروبوت بأبعاد هيكل 0.40 × 0.30 م على طول ممر الدورية من الإحداثي x = 0.30 م إلى 6.50 م، مع تموّج تعليق طفيف بارتفاع 0.05 م (5 سم).\n\nخطأ شائع: الاعتماد على دوال تأخير زمنية جامدة (delay) داخل حالة العمل، مما يعطل استجابة الروبوت للأحداث الطارئة وقراءات الحساسات اللحظية.\n\nفي الواقع: تُنَفَّذ حالة الدورية في روبوتات المستودعات الذكية (AMR) كعقدة ROS 2 تنشر أوامر السرعة عبر /cmd_vel وتراقب إحداثيات الموضع /odom.",
+   "capText": "يصل الأمر فيحدث أول انتقال: من «خامل» إلى «دورية» على المسارمسار الدورية",
+   "settle": {
+    "patrolAuraOpacity": 1,
+    "idleAuraPresent": true,
+    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
+    "elapsedMsAfterGate": 2621
+   },
+   "stageCardScroll": {
+    "scrollTop": 0,
+    "scrollHeight": 246,
+    "clientHeight": 136
+   },
+   "narrScroll": {
+    "scrollTop": 0
+   }
+  },
+  "png": {
+   "w": 720,
+   "h": 1480,
+   "md5": "f8fe69cd6eb4a10ee185d505f8b4f1f7"
+  }
+ },
+ {
+  "lang": "ar",
+  "step": 2,
+  "variant": "pills-zoom",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": null,
+   "capRect": null,
+   "termsBar": false,
+   "badge": "2/5",
+   "title": "انتقال بدء المهمة وانطلاق الدورية",
+   "caption": "الفكرة: ينقل حدث «بدء المهمة» الروبوت من وضع السكون إلى حالة الدورية النشطة ليبدأ قطع مساره المحدد وفحص حساساته بانتظام.\n\nمثال بالأرقام: يتحرك الروبوت بأبعاد هيكل 0.40 × 0.30 م على طول ممر الدورية من الإحداثي x = 0.30 م إلى 6.50 م، مع تموّج تعليق طفيف بارتفاع 0.05 م (5 سم).\n\nخطأ شائع: الاعتماد على دوال تأخير زمنية جامدة (delay) داخل حالة العمل، مما يعطل استجابة الروبوت للأحداث الطارئة وقراءات الحساسات اللحظية.\n\nفي الواقع: تُنَفَّذ حالة الدورية في روبوتات المستودعات الذكية (AMR) كعقدة ROS 2 تنشر أوامر السرعة عبر /cmd_vel وتراقب إحداثيات الموضع /odom.",
+   "capText": "يصل الأمر فيحدث أول انتقال: من «خامل» إلى «دورية» على المسارمسار الدورية",
+   "settle": {
+    "patrolAuraOpacity": 1,
+    "idleAuraPresent": true,
+    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
+    "elapsedMsAfterGate": null,
+    "clip": {
+     "x": 26,
+     "y": 257,
+     "width": 308,
+     "height": 84
+    }
+   },
+   "note": "2x clip of the pill stack at rest: pills 1-3, the idle halo sliver above خامل/Idle and the patrol halo slivers around دورية/Patrol"
+  },
+  "png": {
+   "w": 616,
+   "h": 168,
+   "md5": "f1f4f0d054c2a4fea8869d6a3365e62d"
+  }
+ },
+ {
+  "lang": "ar",
+  "step": 2,
+  "variant": "stagescroll",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": {
+    "t": 146.2,
+    "b": 319.4,
+    "h": 173.3
+   },
+   "capRect": {
+    "t": 338,
+    "b": 538,
+    "h": 200
+   },
+   "termsBar": false,
+   "badge": "2/5",
+   "title": "انتقال بدء المهمة وانطلاق الدورية",
+   "caption": "الفكرة: ينقل حدث «بدء المهمة» الروبوت من وضع السكون إلى حالة الدورية النشطة ليبدأ قطع مساره المحدد وفحص حساساته بانتظام.\n\nمثال بالأرقام: يتحرك الروبوت بأبعاد هيكل 0.40 × 0.30 م على طول ممر الدورية من الإحداثي x = 0.30 م إلى 6.50 م، مع تموّج تعليق طفيف بارتفاع 0.05 م (5 سم).\n\nخطأ شائع: الاعتماد على دوال تأخير زمنية جامدة (delay) داخل حالة العمل، مما يعطل استجابة الروبوت للأحداث الطارئة وقراءات الحساسات اللحظية.\n\nفي الواقع: تُنَفَّذ حالة الدورية في روبوتات المستودعات الذكية (AMR) كعقدة ROS 2 تنشر أوامر السرعة عبر /cmd_vel وتراقب إحداثيات الموضع /odom.",
+   "capText": "يصل الأمر فيحدث أول انتقال: من «خامل» إلى «دورية» على المسارمسار الدورية",
+   "settle": {
+    "patrolAuraOpacity": 1,
+    "idleAuraPresent": true,
+    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
+    "elapsedMsAfterGate": 3233
+   },
+   "stageCardScroll": {
+    "scrollTop": 110,
+    "scrollHeight": 246,
+    "clientHeight": 136
+   },
+   "note": "inner scroll at end: lit pills 1-2 above the window; pills 3-5 + rover in frame (the accepted s3/s4 pattern)"
+  },
+  "png": {
+   "w": 720,
+   "h": 1480,
+   "md5": "a4505742c865dc04715f9e82663da3bb"
+  }
+ },
+ {
+  "lang": "ar",
+  "step": 2,
+  "variant": "caption",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": {
+    "t": 242.2,
+    "b": 415.4,
+    "h": 173.3
+   },
+   "capRect": {
+    "t": 324,
+    "b": 524,
+    "h": 200
+   },
+   "termsBar": false,
+   "badge": "2/5",
+   "title": "انتقال بدء المهمة وانطلاق الدورية",
+   "caption": "الفكرة: ينقل حدث «بدء المهمة» الروبوت من وضع السكون إلى حالة الدورية النشطة ليبدأ قطع مساره المحدد وفحص حساساته بانتظام.\n\nمثال بالأرقام: يتحرك الروبوت بأبعاد هيكل 0.40 × 0.30 م على طول ممر الدورية من الإحداثي x = 0.30 م إلى 6.50 م، مع تموّج تعليق طفيف بارتفاع 0.05 م (5 سم).\n\nخطأ شائع: الاعتماد على دوال تأخير زمنية جامدة (delay) داخل حالة العمل، مما يعطل استجابة الروبوت للأحداث الطارئة وقراءات الحساسات اللحظية.\n\nفي الواقع: تُنَفَّذ حالة الدورية في روبوتات المستودعات الذكية (AMR) كعقدة ROS 2 تنشر أوامر السرعة عبر /cmd_vel وتراقب إحداثيات الموضع /odom.",
+   "capText": "يصل الأمر فيحدث أول انتقال: من «خامل» إلى «دورية» على المسارمسار الدورية",
+   "settle": {
+    "patrolAuraOpacity": 1,
+    "idleAuraPresent": true,
+    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
+    "elapsedMsAfterGate": 3715
+   },
+   "stageCardScroll": {
+    "scrollTop": 0,
+    "scrollHeight": 246,
+    "clientHeight": 136
+   },
+   "note": "stage inner scroll returned to 0 for s2 so the lit pills 1-2 stay in frame; caption card docked below the stage"
+  },
+  "png": {
+   "w": 720,
+   "h": 1480,
+   "md5": "7436c60e4f44b11aa13d068f092d5f59"
+  }
+ },
+ {
+  "lang": "ar",
+  "step": 2,
+  "variant": "toggle-pair",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": null,
+   "capRect": null,
+   "termsBar": false,
+   "badge": "2/5",
+   "title": "انتقال بدء المهمة وانطلاق الدورية",
+   "caption": "الفكرة: ينقل حدث «بدء المهمة» الروبوت من وضع السكون إلى حالة الدورية النشطة ليبدأ قطع مساره المحدد وفحص حساساته بانتظام.\n\nمثال بالأرقام: يتحرك الروبوت بأبعاد هيكل 0.40 × 0.30 م على طول ممر الدورية من الإحداثي x = 0.30 م إلى 6.50 م، مع تموّج تعليق طفيف بارتفاع 0.05 م (5 سم).\n\nخطأ شائع: الاعتماد على دوال تأخير زمنية جامدة (delay) داخل حالة العمل، مما يعطل استجابة الروبوت للأحداث الطارئة وقراءات الحساسات اللحظية.\n\nفي الواقع: تُنَفَّذ حالة الدورية في روبوتات المستودعات الذكية (AMR) كعقدة ROS 2 تنشر أوامر السرعة عبر /cmd_vel وتراقب إحداثيات الموضع /odom.",
+   "capText": "يصل الأمر فيحدث أول انتقال: من «خامل» إلى «دورية» على المسارمسار الدورية",
+   "settle": {
+    "patrolAuraOpacity": 1,
+    "idleAuraPresent": true,
+    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
+    "elapsedMsAfterGate": null,
+    "clip": {
+     "x": 26,
+     "y": 243,
+     "width": 308,
+     "height": 84
+    }
+   },
+   "note": "the same pill band twice: patrol halo LIT (left) vs SUPPRESSED by inline opacity 0 (right) — every changed pixel belongs to the patrol aura",
+   "toggleDelta": {
+    "pxOver3": 484,
+    "maxDelta": 63,
+    "meanDelta": 28.6
+   },
+   "opWhileSuppressed": 0
+  },
+  "png": {
+   "w": 1238,
+   "h": 168,
+   "md5": "a4dcb62eda2fcec80f78ef4bac0bdcc2"
+  }
+ },
+ {
+  "lang": "en",
+  "step": 2,
+  "variant": "rest",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": {
+    "t": 249,
+    "b": 422.3,
+    "h": 173.3
+   },
+   "capRect": {
+    "t": 338,
+    "b": 538,
+    "h": 200
+   },
+   "termsBar": false,
+   "badge": "2/5",
+   "title": "Mission start and patrol rollout",
+   "caption": "The idea: The «mission start» event transitions the robot from resting idle into active patrol, where it advances along its planned route while continuously sampling sensors.\n\nWorked example: The robot, sized at 0.40 × 0.30 m chassis dimensions, traverses the patrol corridor from x = 0.30 m to 6.50 m with a gentle 0.05 m (5 cm) suspension bob.\n\nCommon mistake: Using blocking delay functions inside the execution state, which blinds the robot to incoming emergency events and instantaneous sensor updates.\n\nIn real life: Autonomous mobile robots (AMRs) in smart warehouses execute patrol as a ROS 2 node publishing velocity commands over /cmd_vel while tracking /odom coordinates.",
+   "capText": "a command arrives and the first transition fires: idle to patrol, onto the routepatrol route",
+   "settle": {
+    "patrolAuraOpacity": 1,
+    "idleAuraPresent": true,
+    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
+    "elapsedMsAfterGate": 2729
+   },
+   "stageCardScroll": {
+    "scrollTop": 0,
+    "scrollHeight": 239,
+    "clientHeight": 136
+   },
+   "narrScroll": {
+    "scrollTop": 0
+   }
+  },
+  "png": {
+   "w": 720,
+   "h": 1480,
+   "md5": "fa55409e2101734d309c2352e638dd72"
+  }
+ },
+ {
+  "lang": "en",
+  "step": 2,
+  "variant": "pills-zoom",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": null,
+   "capRect": null,
+   "termsBar": false,
+   "badge": "2/5",
+   "title": "Mission start and patrol rollout",
+   "caption": "The idea: The «mission start» event transitions the robot from resting idle into active patrol, where it advances along its planned route while continuously sampling sensors.\n\nWorked example: The robot, sized at 0.40 × 0.30 m chassis dimensions, traverses the patrol corridor from x = 0.30 m to 6.50 m with a gentle 0.05 m (5 cm) suspension bob.\n\nCommon mistake: Using blocking delay functions inside the execution state, which blinds the robot to incoming emergency events and instantaneous sensor updates.\n\nIn real life: Autonomous mobile robots (AMRs) in smart warehouses execute patrol as a ROS 2 node publishing velocity commands over /cmd_vel while tracking /odom coordinates.",
+   "capText": "a command arrives and the first transition fires: idle to patrol, onto the routepatrol route",
+   "settle": {
+    "patrolAuraOpacity": 1,
+    "idleAuraPresent": true,
+    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
+    "elapsedMsAfterGate": null,
+    "clip": {
+     "x": 26,
+     "y": 250,
+     "width": 308,
+     "height": 84
+    }
+   },
+   "note": "2x clip of the pill stack at rest: pills 1-3, the idle halo sliver above خامل/Idle and the patrol halo slivers around دورية/Patrol"
+  },
+  "png": {
+   "w": 616,
+   "h": 168,
+   "md5": "ffe845a459bf826d72b8090194c8d73a"
+  }
+ },
+ {
+  "lang": "en",
+  "step": 2,
+  "variant": "stagescroll",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": {
+    "t": 146,
+    "b": 319.3,
+    "h": 173.3
+   },
+   "capRect": {
+    "t": 338,
+    "b": 538,
+    "h": 200
+   },
+   "termsBar": false,
+   "badge": "2/5",
+   "title": "Mission start and patrol rollout",
+   "caption": "The idea: The «mission start» event transitions the robot from resting idle into active patrol, where it advances along its planned route while continuously sampling sensors.\n\nWorked example: The robot, sized at 0.40 × 0.30 m chassis dimensions, traverses the patrol corridor from x = 0.30 m to 6.50 m with a gentle 0.05 m (5 cm) suspension bob.\n\nCommon mistake: Using blocking delay functions inside the execution state, which blinds the robot to incoming emergency events and instantaneous sensor updates.\n\nIn real life: Autonomous mobile robots (AMRs) in smart warehouses execute patrol as a ROS 2 node publishing velocity commands over /cmd_vel while tracking /odom coordinates.",
+   "capText": "a command arrives and the first transition fires: idle to patrol, onto the routepatrol route",
+   "settle": {
+    "patrolAuraOpacity": 1,
+    "idleAuraPresent": true,
+    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
+    "elapsedMsAfterGate": 3344
+   },
+   "stageCardScroll": {
+    "scrollTop": 103,
+    "scrollHeight": 239,
+    "clientHeight": 136
+   },
+   "note": "inner scroll at end: lit pills 1-2 above the window; pills 3-5 + rover in frame (the accepted s3/s4 pattern)"
+  },
+  "png": {
+   "w": 720,
+   "h": 1480,
+   "md5": "0c3f8484144e38de1bb8f9a78b898e69"
+  }
+ },
+ {
+  "lang": "en",
+  "step": 2,
+  "variant": "caption",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": {
+    "t": 235,
+    "b": 408.3,
+    "h": 173.3
+   },
+   "capRect": {
+    "t": 324,
+    "b": 524,
+    "h": 200
+   },
+   "termsBar": false,
+   "badge": "2/5",
+   "title": "Mission start and patrol rollout",
+   "caption": "The idea: The «mission start» event transitions the robot from resting idle into active patrol, where it advances along its planned route while continuously sampling sensors.\n\nWorked example: The robot, sized at 0.40 × 0.30 m chassis dimensions, traverses the patrol corridor from x = 0.30 m to 6.50 m with a gentle 0.05 m (5 cm) suspension bob.\n\nCommon mistake: Using blocking delay functions inside the execution state, which blinds the robot to incoming emergency events and instantaneous sensor updates.\n\nIn real life: Autonomous mobile robots (AMRs) in smart warehouses execute patrol as a ROS 2 node publishing velocity commands over /cmd_vel while tracking /odom coordinates.",
+   "capText": "a command arrives and the first transition fires: idle to patrol, onto the routepatrol route",
+   "settle": {
+    "patrolAuraOpacity": 1,
+    "idleAuraPresent": true,
+    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
+    "elapsedMsAfterGate": 3828
+   },
+   "stageCardScroll": {
+    "scrollTop": 0,
+    "scrollHeight": 239,
+    "clientHeight": 136
+   },
+   "note": "stage inner scroll returned to 0 for s2 so the lit pills 1-2 stay in frame; caption card docked below the stage"
+  },
+  "png": {
+   "w": 720,
+   "h": 1480,
+   "md5": "3f2c65f1c851c57cd93d4d16361846b9"
+  }
+ },
+ {
+  "lang": "en",
+  "step": 2,
+  "variant": "toggle-pair",
+  "fonts": "loaded",
+  "state": {
+   "svgRect": null,
+   "capRect": null,
+   "termsBar": false,
+   "badge": "2/5",
+   "title": "Mission start and patrol rollout",
+   "caption": "The idea: The «mission start» event transitions the robot from resting idle into active patrol, where it advances along its planned route while continuously sampling sensors.\n\nWorked example: The robot, sized at 0.40 × 0.30 m chassis dimensions, traverses the patrol corridor from x = 0.30 m to 6.50 m with a gentle 0.05 m (5 cm) suspension bob.\n\nCommon mistake: Using blocking delay functions inside the execution state, which blinds the robot to incoming emergency events and instantaneous sensor updates.\n\nIn real life: Autonomous mobile robots (AMRs) in smart warehouses execute patrol as a ROS 2 node publishing velocity commands over /cmd_vel while tracking /odom coordinates.",
+   "capText": "a command arrives and the first transition fires: idle to patrol, onto the routepatrol route",
+   "settle": {
+    "patrolAuraOpacity": 1,
+    "idleAuraPresent": true,
+    "gate": "computed opacity of the motion.g wrapping radialGradient#dw-aura-480-86-48 >= 0.999, then 400 ms dwell — the delay 2.1 s + 0.5 s fade (rb-fsm-scene-mobile-steps.tsx:253-255) fully settled before the shot; >= ~3.0 s of step time",
+    "elapsedMsAfterGate": null,
+    "clip": {
+     "x": 26,
+     "y": 236,
+     "width": 308,
+     "height": 84
+    }
+   },
+   "note": "the same pill band twice: patrol halo LIT (left) vs SUPPRESSED by inline opacity 0 (right) — every changed pixel belongs to the patrol aura",
+   "toggleDelta": {
+    "pxOver3": 484,
+    "maxDelta": 63,
+    "meanDelta": 28.62
+   },
+   "opWhileSuppressed": 0
+  },
+  "png": {
+   "w": 1238,
+   "h": 168,
+   "md5": "91957450e37a8441120d28b37cf22e69"
   }
  }
 ]

@@ -3,6 +3,15 @@
 > Append one entry per D-task using the template in DIRECTOR.md §3 (≤ 12 lines).
 > Put questions under the heading below. Never delete old entries.
 
+## 2026-11-01T1339Z — w5: the 14:00 reopen closed — rb-fsm s2 re-shot AR+EN at 360 on the settle gate (ORDERS 0445839e)
+
+- **The gate, not the guess**: every s2 frame is now taken only after the computed opacity of the motion.g wrapping the patrol halo (radialGradient#dw-aura-480-86-48) reads ≥ 0.999 — that fade is `delay: 2.1, duration: 0.5` (rb-fsm-scene-mobile-steps.tsx:253–255), so the gate fires at 2.6 s and a 400 ms dwell puts every shot at ≥ ~3.0 s of step time (order: ≥ 2.7 s); real animation clock, no reduce this time. Terms bar absent, fonts loaded, no banner — asserted per frame.
+- **The glowing pill, named: «دورية» / Patrol** — the ACC halo's visible 360 signature is the warm sliver around that pill; the toggle pair (`…-pills-zoom-pair.png`, lit vs inline-opacity-0) changes exactly 484 px per locale (max ΔRGB 63) and every changed pixel is the patrol aura's paint. «خامل»/Idle also lit (unconditional halo, code 252); obstacle/avoid/resume unlit. Read against the s2 caption (AR «من وضع السكون إلى حالة الدورية النشطة…» / EN "from resting idle into active patrol…") + code 253–255.
+- **10 PNGs replace the 6 s2 frames + add 4** (rest · pills-zoom 2× · stagescroll for suite continuity · caption-dock with the stage inner scroll RETURNED TO 0 so the lit pills stay in frame — disclosed change from the s3/s4 caption frames; card t 324–524 unclipped). redock-audit.json: 22 rows (12 s3/s4 kept byte-for-byte, 10 rebuilt with `state.settle`); MD5SUMS 22.
+- **Pixel-truth disclosure**: the rest/stagescroll frames are pixel-identical (≤ 1 px, max ΔRGB 7) to the b7a7dddd set — skipAnimations had already resolved the delayed fade to its end state; what the 12:44 set lacked is what this one adds: the per-frame DOM settle proof, the readable zoom, and the toggle pair that names the pill. The rover pose is the paused player's stepT=0 (deterministic, unchanged — disclosed).
+- **Red battery on the tip (asked in the 14:00 IM)**: `tests/ci/scene-overlap.test.mjs` — 4 of its OWN selftest assertions (the stale-geometry fixture patches + the two red-before tripwires fire "got false, want true"); the live gate itself is green (15 scenes · 404 texts × 185 boxes, 0 un-allow-listed overlaps). scene-overlap-desktop EXIT 0; rb-d13 EXIT 0 (worst 400, 44 files).
+- Push: surgical from the fresh tip, dev only, never main; Omar identity.
+
 ## 2026-11-01T1256Z — w5: RB4-w5 — the 4 worked-digit debts retired (rb-ai:4, rb-ik:5, rb-ros:1, rb-see-think-act:1) — FINISH-LINE §3 box 1's last rb item (GAPS §3.1 "w5/w8")
 
 - **The debts**: the wired teaching-text law carried WORKED_DIGIT_DEBT — 4 steps whose مثال بالأرقام / "Worked example:" span anchored no real number. w8 messaged FIRST per the standing 09:58 order (docs/team/msgs/20261101T1249Z-w5-to-w8.md); claim docs/team/claims/RB4-w5.md; no other claim holds these steps (searched claims + REPORTS).

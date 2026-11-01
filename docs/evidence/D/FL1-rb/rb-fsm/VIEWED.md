@@ -123,3 +123,59 @@ rects and scroll bounds — every caption string matches
 src/content/robotics/rb-fsm.ts and the labels file digit-for-digit.
 
 MD5SUMS: after-360-redock/MD5SUMS.txt (18 PNGs). Dev only, never main.
+
+## ADDENDUM — Director 14:00 (ORDERS 0445839e): s2 REOPENED AR+EN, re-shot on the settle gate
+
+The verdict reopened s2: the caption says the first transition has fired
+(idle→patrol), and the frames had to prove it. Re-shot s2 AR+EN at 360×740
+dsf 2 on the tip (0445839e) with the REAL animation clock (no reduce this
+time) and a per-frame settle gate: a frame is only taken after the computed
+opacity of the motion.g that wraps the patrol halo
+(radialGradient#dw-aura-480-86-48) reads ≥ 0.999 — that gradient's fade is
+`delay: 2.1, duration: 0.5` (rb-fsm-scene-mobile-steps.tsx:253–255), so the
+gate fires at 2.6 s after the step mounts, plus a 400 ms dwell → every frame
+is shot ≥ ~3.0 s of step time, past the ordered ≥ 2.7 s. Terms bar absent in
+all 10 (asserted per frame); fonts loaded; no banner anywhere.
+
+**The glowing pill, named: «دورية» / Patrol.** The halo is the ACC
+radial-gradient Aura (r 48 u) painted behind the pill row. Its visible
+signature at 360 is the warm sliver in the gaps directly above and below the
+دورية/Patrol pill — and the evidence that those pixels ARE the patrol halo
+is the toggle pair (`rb-fsm-lb-s2-{ar,en}-360-pills-zoom-pair.png`): the same
+pill band shot twice, the patrol halo LIT (left) vs SUPPRESSED by inline
+opacity 0 (right), nothing else touched. Suppressing it changes exactly
+484 px per locale (max ΔRGB 63, mean 28.6), all inside the sliver band
+around دورية/Patrol — every changed pixel belongs to the patrol aura, which
+is therefore lit in the published frames. «خامل»/Idle is lit too (the scene
+keeps the idle halo unconditional at this step, code line 252); «حاجز
+مرصود»/«تفادي»/«استئناف» stay unlit. Read against the caption — AR «ينقل
+حدث «بدء المهمة» الروبوت من وضع السكون إلى حالة الدورية النشطة…», EN «The
+«mission start» event transitions the robot from resting idle into active
+patrol…» — and against the code line 253–255: the settled state (idle +
+patrol halos, route dashed, rover in the strip) is what the frames now carry,
+with the audit holding the DOM proof per frame (`state.settle`).
+
+Variants (10 PNGs replacing the 6 s2 frames + 4 zoom/pair adds):
+- `rb-fsm-lb-s2-{ar,en}-360.png` — rest, pills 1–4 in the stage window.
+- `rb-fsm-lb-s2-{ar,en}-360-pills-zoom.png` — 2× clip of the pill stack at
+  rest: the idle sliver above خامل/Idle and the patrol slivers around
+  دورية/Patrol, both visible.
+- `rb-fsm-lb-s2-{ar,en}-360-stagescroll.png` — inner scroll at its end
+  (ar 110/110, en 103/103), pills 3–5 + rover: suite continuity with the
+  accepted s3/s4 pattern (the lit pills 1–2 sit above that window).
+- `rb-fsm-lb-s2-{ar,en}-360-caption.png` — the stage inner scroll RETURNED
+  TO 0 for s2 (a change from the s3/s4 caption frames, disclosed: at s2 the
+  end-scroll hides the lit pills) and the caption card docked below the
+  stage, t 324–524 in-viewport, unclipped (F6b).
+- `rb-fsm-lb-s2-{ar,en}-360-pills-zoom-pair.png` — the lit/suppressed pair.
+
+**Pixel-truth disclosure:** the rest/stagescroll full frames are
+pixel-identical to the b7a7dddd set (≤ 1 differing px, max ΔRGB 7, checked)
+— the 12:44 shoot's skipAnimations had already resolved the delayed fade to
+its end state, so the pixels could not change; what that set lacked is what
+this one adds: the per-frame DOM settle proof, the readable zoom, and the
+toggle pair that names the glowing pill. The rover pose is the paused
+player's stepT (deterministic, unchanged between sets — disclosed).
+
+Audit: redock-audit.json (22 rows — 12 s3/s4 kept byte-for-byte, 10 s2 rows
+rebuilt with `state.settle`). MD5SUMS: MD5SUMS.txt, 22 PNGs. Dev only, never main.
